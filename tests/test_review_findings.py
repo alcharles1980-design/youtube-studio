@@ -740,6 +740,20 @@ def test_finding_K2B_reread(t):
     r = check(); ok(r.returncode == 0 and '1 ledger file(s) compared row by row' in r.stdout, f'a seed row that differs from its report is no fault: {r.returncode} {r.stdout}{r.stderr}')
 
 
+def test_finding_K2A_4_ledger(t):
+    """A key written twice in a YAML page the ledger reads kept the last one in silence: a second block of names not counted dropped the first."""
+    for page, text in ((rf.NOT_COUNTED, 'why:\n- a\nwhy:\n- b\n'), (rf.OVERRIDES, '- {report: r, row: "one", kind: race, kind: logic, reason: x}\n'), (rf.KINDS, None)):
+        d = box(t); (d / page).write_text(text if text is not None else (d / page).read_text() + 'logic:\n  title: zebra\n')
+        r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok(r.returncode == 2 and 'stands twice' in r.stderr, f'{page}: {r.returncode} {r.stdout[:200]}{r.stderr[:300]}')
+
+
+def test_finding_K2B_remedy(t):
+    d = box(t); folder = d / 'reports'; folder.mkdir(); f = report(folder, 'r_review1')
+    ok(cli(d, 'review_findings.py', 'add', str(f), '--change', 'r').returncode == 0, 'added')
+    led = d / rf.LEDGER / 'r_review1.csv'; led.write_text(led.read_text().replace(',fail-open,', ',logic,'))
+    r = cli(d, 'review_findings.py', 'check', str(folder)); ok('restore it from git' in r.stdout and 'keep saved reports reading as they did' in r.stdout, f'the fault says what to do: {r.stdout}')
+
+
 def test_finding_real_tree(t):
     """Main was green while three saved reports were in neither the ledger nor the list: the check ran on no real tree."""
     faults, said = rf.check(ROOT / 'docs/reviews')

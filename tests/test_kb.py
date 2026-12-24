@@ -36,10 +36,13 @@ FILES = {
     'ops/design_rules.yaml': 'rules:\n  - id: DR01\n    text: Refuse a hand-typed cost row.\n    findings: ["rf:a_review1:R\x31"]\n',
 }
 
+# the fixture's one loosely read row is pilot row 2 (the real pages name their own)
+SRC = (ROOT / 'ops/kb_sources.yaml').read_text().replace('loose: ["50", "184"]', 'loose: ["2"]').replace('P\x327]', 'P\x327, F\x32]')
+
 
 def repo(d, **changes):
     d = pathlib.Path(d)
-    files = {**FILES, 'ops/kb_sources.yaml': (ROOT / 'ops/kb_sources.yaml').read_text(), **changes}
+    files = {**FILES, 'ops/kb_sources.yaml': SRC, **changes}
     for f, text in files.items():
         if text is None: continue
         (d / f).parent.mkdir(parents=True, exist_ok=True); (d / f).write_text(text)
@@ -109,7 +112,7 @@ def test_faults(tmp):
             ok(rc == 2 and word in o, f'{what}: {cmd} fails: {rc} {o[:300]}')
     d = repo(tmp / 'u', **{'docs/render_lessons.md': '- x\n'})
     rc, o, _ = run(d, 'check')
-    ok(rc == 0 and 'WARNING not covered' in o and 'docs/render_lessons.md' in o, f'a lessons file no source covers is named: {o}')
+    ok(rc == 2 and 'WARNING not covered' in o and 'docs/render_lessons.md' in o and 'check: FAIL' in o, f'a lessons file no source covers is named and fails `check`: {rc} {o}')
     d = repo(tmp / 's', **{'.claude/skills/new-one/LEARNINGS.md': '- a brand new skill lesson\n'})
     ok('brand new skill lesson' in run(d, 'search', 'brand new')[1], 'a new skill file is read by its pattern, with no list to edit')
     d = repo(tmp / 'none', **{'ops/kb_sources.yaml': None})
@@ -240,16 +243,16 @@ def test_finding_K6():
         ok('WHAT WE HAVE LEARNED' in body and 'send it too' not in body and not left, f'external: the section holds none of the private terms ({len(left)} left) and no export')
 
 
-QUESTIONS = [('merging lease', 'in:i479'), ('explain numbers', 'oc:h:c94247fade'), ('paid job launched twice', 'pl:PL\x3214'), ('git clone shallow', 'in:i264'), ('machine rebooted', 'pl:PL\x3200'),
+QUESTIONS = [('merging lease', 'in:i479'), ('explain numbers', '~always summarize when explaining financial numbers'), ('paid job launched twice', 'pl:PL\x3214'), ('git clone shallow', 'in:i264'), ('machine rebooted', 'pl:PL\x3200'),
              ('forged approval', 'dr:DR02'), ('time out', 'dr:DR10'), ('flat delivery', 'sf:V\x313'), ('double charge', 'pl:PL\x3214'), ('monotonous voice', 'pl:PL\x323'), ('robot voice', 'pl:PL\x31'),
-             ('rate limited', 'rf:film_review1:F\x36'), ('timing out', 'dr:DR10'), ('worker restarted', 'pl:PL\x341'), ('cloned shallow repo', 'mem:h:7bc7f35a10'), ('clone copies the whole history disk', 'in:i264'),
-             ('retyped review report', 'af:S\x35'), ('test hangs forever', 'rf:pcache_review3:S\x31'), ('time limit test hung', 'mem:h:0a0dedb413'), ('out of disk space', 'pl:PL\x386')]
+             ('rate limited', 'rf:film_review1:F\x36'), ('timing out', 'dr:DR10'), ('worker restarted', 'pl:PL\x341'), ('cloned shallow repo', '~Shallow clones don\'t track other branches'), ('clone copies the whole history disk', 'in:i264'),
+             ('retyped review report', 'af:S\x35'), ('test hangs forever', 'rf:pcache_review3:S\x31'), ('time limit test hung', '~re-runs the whole suite inside itself'), ('out of disk space', 'pl:PL\x386')]
 
 
 # Other entries that answer the same question, read and judged by hand on 24 Dec (the single id above was chosen before the register was a source).
-ALSO = {'merging lease': {'pb:P\x31'}, 'paid job launched twice': {'dr:DR06', 'rf:cloudon_review4:N\x31'}, 'git clone shallow': {'pb:P\x315', 'mem:h:7bc7f35a10'},
-        'time out': {'rt:d64dca78caa5:0', 'mem:h:2ab452baa5'}, 'timing out': {'rt:d64dca78caa5:0', 'mem:h:2ab452baa5'}, 'flat delivery': {'sf:F\x312', 'sf:F\x314', 'pl:PL\x375', 'pl:PL\x323'},
-        'double charge': {'dr:DR06', 'in:i315'}, 'monotonous voice': {'mem:h:ec713e8077', 'oc:h:485660580b'}, 'robot voice': {'mem:h:ec713e8077', 'oc:h:485660580b'},
+ALSO = {'merging lease': {'pb:P\x31'}, 'paid job launched twice': {'dr:DR06', 'rf:cloudon_review4:N\x31'}, 'git clone shallow': {'pb:P\x315', '~Shallow clones don\'t track other branches'},
+        'time out': {'rt:d64dca78caa5:0', '~CI job limit equal to ship.sh'}, 'timing out': {'rt:d64dca78caa5:0', '~CI job limit equal to ship.sh'}, 'flat delivery': {'sf:F\x312', 'sf:F\x314', 'pl:PL\x375', 'pl:PL\x323'},
+        'double charge': {'dr:DR06', 'in:i315'}, 'monotonous voice': {'~headline fragments and bullet-point narration', '~narration sounded robotic'}, 'robot voice': {'~headline fragments and bullet-point narration', '~narration sounded robotic'},
         'rate limited': {'pb:P\x310', 'rf:tail_early_attack:N\x32', 'rf:tail_review1a:TA4'}, 'cloned shallow repo': {'pb:P\x315'}, 'clone copies the whole history disk': {'pb:P\x315'},
         'test hangs forever': {'pb:P\x322', 'dr:DR10'}, 'time limit test hung': {'pb:P\x322', 'pb:P\x37'}}
 # Fifteen more, written before the ranking was changed: a check that the changes were not fitted to the twenty alone.
@@ -263,8 +266,10 @@ def measure():
     """-> {name: (in the top 10, answered first)} over the real sources: the twenty by their one id, the twenty by any answering entry, the fifteen."""
     records, _ = kb.load(ROOT)
     g = kb.synonyms(ROOT)
+    def ids(w):          # "~words" = the items that hold them: an h: id changes with any rewording, and MEMORY is condensed by rule
+        return {r['id'] for r in records if w[1:] in r['what']} if w.startswith('~') else {w}
     out = {}
-    for name, qs in (('one id', [(q, {w}) for q, w in QUESTIONS]), ('any answer', [(q, {w} | ALSO.get(q, set())) for q, w in QUESTIONS]), ('held out', HELD)):
+    for name, qs in (('one id', [(q, ids(w)) for q, w in QUESTIONS]), ('any answer', [(q, set().union(*map(ids, {w} | ALSO.get(q, set())))) for q, w in QUESTIONS]), ('held out', HELD)):
         hit = first = 0
         for q, want in qs:
             got = [{r['id'], *r.get('like', [])} for r in kb.once([r for _, r in kb.search(records, q, 60, g)])[:10]]
@@ -443,6 +448,83 @@ def test_broken_kb_stops_nothing(t):
     ok('kb' not in ast.dump(check).replace('learned_for_bundle', 'kb'), 'state.py check does not ask the knowledge base')
 
 
+def test_guards_attack2(t):
+    """Guards against silent loss that no test turned red (attack 2, part A), and the losses it found: each must fail `check` and be named."""
+    reg, inbox, flaws, pilot, mem = (FILES[f] for f in ('learning/PROBLEMS.md', 'evals/INBOX.md', 'channel/SCRIPT_FLAWS.md', 'channel/PILOT_LESSONS.md', 'memory/MEMORY.md'))
+    src = SRC
+    cases = (('a register id that is not P and a number', {'learning/PROBLEMS.md': reg + '| p2 | 24 Dec | zebra | c | f | OPEN | 1 |\n'}, 'no P-number'),
+             ('an inbox id that is not i and a number', {'evals/INBOX.md': inbox + '| 003 | 2026-12-16 | x | coach | zebra | N | 1 | open | d |\n'}, 'no i-number'),
+             ('a flaw id in small letters', {'channel/SCRIPT_FLAWS.md': flaws + '| f2 | zebra | y | z |\n'}, 'no flaw id'),
+             ('a pilot row whose number is not a number', {'channel/PILOT_LESSONS.md': pilot + '| PL\x33 | zebra | him | a rule |\n'}, 'no number'),
+             ('a register row with an empty problem', {'learning/PROBLEMS.md': reg + '| P\x32 | 24 Dec |  | c | f | OPEN | 1 |\n'}, 'with no text'),
+             ('an empty bullet', {'memory/MEMORY.md': mem + '- \n'}, 'with no text'),
+             ('a bullet above the three parts', {'memory/CORRECTIONS.md': '- 2026-12-14 · zebra\n' + FILES['memory/CORRECTIONS.md']}, 'outside the three parts'),
+             ('a retro file that is not text', {'learning/retros/b.jsonl': b'\xff\xfe\x00bad'}, 'learning/retros/b.jsonl'),
+             ('a skill lessons file that is not text', {'.claude/skills/check/LEARNINGS.md': b'\xff\xfe\x00bad'}, 'LEARNINGS.md'),
+             ('one damaged entry among good failures', {'learning/agent_failures.yaml': FILES['learning/agent_failures.yaml'] + '  - {id: S\x32, agent: x}\n'}, 'not a list of failures'),
+             ('one damaged entry among good rules', {'ops/design_rules.yaml': FILES['ops/design_rules.yaml'] + '  - {id: DR02, text: zebra}\n'}, 'not a list of rules'),
+             # the losses the attack found
+             ('a register row with neither outer bar', {'learning/PROBLEMS.md': reg + 'P\x32 | 24 Dec | zebra | c | f | OPEN | 1\n'}, 'first bar'),
+             ('a row without its first bar after a blank line', {'learning/PROBLEMS.md': reg + '\nP\x32 | 24 Dec | zebra | c | f | OPEN | 1 |\n'}, 'first bar'),
+             ('one more loosely read row than the known ones', {'ops/kb_sources.yaml': src.replace('loose: ["2"]', 'loose: []'), 'channel/PILOT_LESSONS.md': pilot + '| 3 | zebra cut | here | him | a rule |\n'}, 'not in the known list'),
+             ('an empty retro file', {'learning/retros/b.jsonl': ''}, 'no retro line'),
+             ('every retro gone', {'learning/retros/b.jsonl': None}, 'learning/retros'),
+             ('every skill lessons file gone', {'.claude/skills/check/LEARNINGS.md': None}, 'LEARNINGS.md'),
+             ('a second "rules:" block', {'ops/design_rules.yaml': FILES['ops/design_rules.yaml'] + 'rules:\n  - {id: DR02, text: zebra, findings: []}\n'}, 'ops/design_rules.yaml'),
+             ('a second "sources:" block', {'ops/kb_sources.yaml': src + 'sources:\n  - {type: bullets, glob: "memory/MEMORY.md"}\n'}, 'kb_sources.yaml'),
+             ('the inbox status column renamed', {'evals/INBOX.md': inbox.replace('status/decision', 'state')}, 'no "status" column'),
+             ('the flaw fix column renamed', {'channel/SCRIPT_FLAWS.md': flaws.replace('| Right |', '| Better |')}, 'does not know: "better"'),
+             ('the register date column renamed', {'learning/PROBLEMS.md': reg.replace('first seen', 'when')}, 'does not know: "when"'))
+    for n, (what, change, word) in enumerate(cases):
+        d = repo(t / f'g{n}', **{f: v for f, v in change.items() if not isinstance(v, bytes)})
+        for f, v in change.items():
+            if isinstance(v, bytes): (d / f).write_bytes(v)
+        rc, o = names(d, 'check'); ok(rc == 2 and word in o, f'attack 2, {what} ({word}): {rc} {o[:300]}')
+        rc, o = names(d, 'search', 'cost row'); ok('NOT READ' in o.splitlines()[0] or 'nothing could be read' in o, f'attack 2, {what}: search says so: {o[:200]}')
+    d = repo(t / 'gs', **{'ops/kb_synonyms.yaml': FILES['ops/kb_synonyms.yaml'] + 'groups:\n  - [zebra, horse]\n'})
+    ok(run(d, 'check')[0] == 2 and 'kb_synonyms' in run(d, 'search', 'cost')[1], 'attack 2: a second "groups:" block is named')
+    d = repo(t / 'gi', **{'evals/INBOX.md': inbox.replace('status/decision', 'status') + '| i003 | 2026-12-16 | x | coach | zebra idea | N | 1 | dropped: no | d |\n'})
+    ok('DROPPED' in run(d, 'search', 'zebra idea')[1], 'attack 2: a status column under a shorter name still marks a dropped row')
+    d = repo(t / 'gb', **{'channel/PILOT_LESSONS.md': pilot + '\n## What it taught\n- **Zebra watchers are not reviewers.** A bullet under the tables.\n',
+                          'channel/SCRIPT_FLAWS.md': flaws + '\n- F\x31 (zebra note): the check now runs before filming.\n'})
+    o = run(d, 'search', 'zebra watchers reviewers')[1]; ok('pl:h:' in o, f'attack 2: a bullet under the pilot tables is an item: {o}')
+    o = run(d, 'search', 'zebra note filming')[1]; ok('sf:h:' in o, f'attack 2: a bullet under the flaw tables is an item: {o}')
+    d = repo(t / 'gt'); o = run(d, 'for', 'tests/t.py')[1] + run(d, 'search', 'test:t.py')[1]
+    ok(o.count('in:i002') == 2, f'attack 2: the file an inbox row names as its check is found by `for` and by search: {o[:300]}')
+    o = run(repo(t / 'gn'), 'for', 'spend_guard.py')[1]; ok('rf:a_review1:R\x31' in o, f'attack 2: `for` with a bare file name finds the items that name the file: {o[:300]}')
+
+
+def test_guards_attack2_more(t):
+    """The rest of attack 2 and the damages its grid did not hold."""
+    reg, inbox, pilot = (FILES[f] for f in ('learning/PROBLEMS.md', 'evals/INBOX.md', 'channel/PILOT_LESSONS.md'))
+    src = SRC
+    known = src.replace('loose: ["2"]', 'loose: ["2", "7"]')
+    d = repo(t / 'ma', **{'ops/kb_sources.yaml': known, 'channel/PILOT_LESSONS.md': pilot + '| 7 | zebra cut | here | him | a rule |\n'})
+    ok(run(d, 'check')[0] == 0, f'the known loose row passes: {run(d, "check")[1]}')
+    cases = (('the known loose row repaired and another damaged', {'ops/kb_sources.yaml': known, 'channel/PILOT_LESSONS.md': pilot + '| 8 | zebra cut | here | him | a rule |\n'}, 'not in the known list'),
+             ('a known list that is a number', {'ops/kb_sources.yaml': src.replace('loose: ["2"]', 'loose: 2')}, 'has a source that is not'),
+             ('rules under another top key', {'ops/design_rules.yaml': FILES['ops/design_rules.yaml'] + 'more_rules:\n  - {id: DR02, text: zebra}\n'}, 'top key the reader does not know'),
+             ('failures under another top key', {'learning/agent_failures.yaml': FILES['learning/agent_failures.yaml'] + 'more:\n  - {id: S9}\n'}, 'top key the reader does not know'),
+             ('sources under another top key', {'ops/kb_sources.yaml': src + 'more_sources:\n  - {type: bullets, glob: "x.md"}\n'}, 'top key the reader does not know'),
+             ('one key twice inside one rule', {'ops/design_rules.yaml': FILES['ops/design_rules.yaml'] + '  - {id: DR02, text: a, text: zebra, findings: []}\n'}, 'not a list of rules'),
+             ('a register row written again with a new fix', {'learning/PROBLEMS.md': reg + reg.strip().splitlines()[-1].replace('| 7+ |', '| 9 |') + '\n'}, 'different words or fields'),
+             ('a lessons page under a name the owner used', {'memory/GOTCHAS.md': '- zebra\n'}, 'not covered by any source'),
+             ('an errors page', {'docs/errors.md': '- zebra\n'}, 'not covered by any source'), ('a bugs page', {'docs/BUGS.md': '- zebra\n'}, 'not covered by any source'),
+             ('a mistakes page', {'channel/MISTAKES.md': '- zebra\n'}, 'not covered by any source'))
+    for n, (what, change, word) in enumerate(cases):
+        d = repo(t / f'm{n}', **change); rc, o = names(d, 'check')
+        ok(rc == 2 and word in o, f'attack 2, {what} ({word}): {rc} {o[:300]}')
+    d = repo(t / 'mg', **{'ops/kb_synonyms.yaml': FILES['ops/kb_synonyms.yaml'] + 'more:\n  - [zebra, horse]\n'})
+    ok(run(d, 'check')[0] == 2, 'synonyms under another top key fail `check`')
+    d = repo(t / 'md', **{'learning/retros/b.jsonl': '{"id": "m1", "gotchas": {"one": "zebra words in a mapping"}}\n'})
+    ok('rt:m1:0' in run(d, 'search', 'zebra mapping')[1], 'the values of a gotchas mapping are read')
+    d = repo(t / 'mm')
+    for cmd in (('search', 'cost'), ('for', 'spend_guard.py')):
+        o = run(d, *cmd)[1]; ok(o.rstrip().endswith('full text and fix: kb.py show <id>'), f'{cmd[0]} says where the full text is: {o[-200:]}')
+    d = repo(t / 'mt', **{'.claude/skills/a/LEARNINGS.md': '- the same zebra line in two skills\n', '.claude/skills/b/LEARNINGS.md': '- the same zebra line in two skills\n'})
+    ok(run(d, 'check')[0] == 0, f'one line in two skills is one item, no fault: {run(d, "check")[1]}')
+
+
 def test_real():
     records, rep = kb.load(ROOT)
     ok(not rep['problems'], f'the real sources read whole: {rep["problems"]}')
@@ -455,7 +537,7 @@ if __name__ == '__main__':
     only = sys.argv[1:]      # test names: run these alone
     takes = {'test_good': lambda f: f(repo(tmp / 'good')), 'test_finding_K6': lambda f: f(), 'test_twenty': lambda f: f(), 'test_real': lambda f: f()}
     order = ['test_good', 'test_faults', 'test_nothing_dropped', 'test_named_losses', 'test_answers', 'test_processes', 'test_twenty',
-             *sorted(k for k in globals() if k.startswith('test_finding_')), 'test_ranking_weights', 'test_every_file_read_every_way', 'test_register_dates', 'test_broken_kb_stops_nothing', 'test_real']
+             *sorted(k for k in globals() if k.startswith('test_finding_')), 'test_ranking_weights', 'test_every_file_read_every_way', 'test_register_dates', 'test_broken_kb_stops_nothing', 'test_guards_attack2', 'test_guards_attack2_more', 'test_real']
     try:
         for n in only or order: takes.get(n, lambda f: f(tmp))(globals()[n])
     finally: shutil.rmtree(tmp, ignore_errors=True)

@@ -32,7 +32,7 @@ prevented only through a row of record "prevention".
 Exit: 0 added (or this exact report is already there), 1 the report is refused, 2 the ledger or the list of kinds cannot be read. The numbers:
 scripts/review_stats.py. ONE FILE PER REVIEW REPORT (<report name>.csv; 0_seed.csv is the history), so parallel branches never edit the same
 file; a file is written once and never changed. read_rows() and append_rows() are the only two functions that touch the folder."""
-import collections, csv, datetime, fcntl, functools, hashlib, io, itertools, os, pathlib, re, subprocess, sys
+import collections, collections.abc, csv, datetime, fcntl, functools, hashlib, io, itertools, os, pathlib, re, subprocess, sys
 import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock      # Albert's day
@@ -59,6 +59,22 @@ class Refused(Exception): pass      # the report is at fault
 class Unreadable(Exception): pass      # the check cannot run: never read as "fine"
 
 
+class Once(yaml.SafeLoader):
+    """YAML keeps the LAST of two equal keys and drops the first in silence (a second "rules:" block appended at the end, a union merge): refused."""
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for k, _ in node.value:
+            if k.tag == 'tag:yaml.org,2002:merge': continue
+            key = self.construct_object(k, deep=True)
+            if not isinstance(key, collections.abc.Hashable): continue      # refused by the loader itself
+            if key in seen: raise yaml.constructor.ConstructorError(None, None, f'the key "{key}" stands twice', k.start_mark)
+            seen.add(key)
+        return super().construct_mapping(node, deep)
+
+
+def read_yaml(text): return yaml.load(text, Loader=Once)
+
+
 def norm(s):
     s = re.sub(r'\([^()]*\)', ' ', s)
     s = ' '.join(re.sub(r'[^a-z0-9]+', ' ', s.lower()).split())
@@ -68,7 +84,7 @@ def norm(s):
 def kinds(root=ROOT):
     """-> (ids, {normalised name: id})."""
     try:
-        d = yaml.safe_load((root / KINDS).read_text())
+        d = read_yaml((root / KINDS).read_text())
         names = {norm(n): k for k, v in d.items() for n in [k, v['title'], *v.get('aliases', [])]}
     except (OSError, yaml.YAMLError, AttributeError, KeyError, TypeError) as e: raise Unreadable(f'{KINDS} cannot be read: {e}')
     if not d: raise Unreadable(f'{KINDS} names no kind')
@@ -195,7 +211,7 @@ def overrides(root=ROOT):
     if not (root / OVERRIDES).exists(): return {}
     names, out = kinds(root)[1], {}
     try:
-        for e in yaml.safe_load((root / OVERRIDES).read_text()) or []:
+        for e in read_yaml((root / OVERRIDES).read_text()) or []:
             report, row, kind, reason = (str(e[k]).strip() for k in ('report', 'row', 'kind', 'reason'))
             if not reason or norm(kind) not in names or (report, row) in out: raise ValueError(f'{report} {row}: needs a kind of the list and a reason, once')
             out[report, row] = (names[norm(kind)], reason)
@@ -475,7 +491,7 @@ def not_counted(root=ROOT):
     """-> {report name: why} of reports seen and left out; None when there is no list."""
     if not (root / NOT_COUNTED).exists(): return None
     try:
-        groups = yaml.safe_load((root / NOT_COUNTED).read_text())
+        groups = read_yaml((root / NOT_COUNTED).read_text())
         if not all(isinstance(v, list) for v in groups.values()): raise TypeError('every reason holds a list of names')
         return {str(r): str(why) for why, names in groups.items() for r in names}
     except (OSError, yaml.YAMLError, AttributeError, TypeError) as e: raise Unreadable(f'{NOT_COUNTED} cannot be read: {e}')
@@ -501,6 +517,10 @@ def override_line(rows, root=ROOT):
     return said, lost + [f'{OVERRIDES} says {r} {i} is {v[0]}, the ledger holds {kind.get((r, i), "no such row")}' for (r, i), v in mine.items() if kind.get((r, i)) != v[0]]
 
 
+REMEDY = ('. Either the ledger file was edited (restore it from git), or the reader now reads this saved report differently (then the reader change '
+          'must keep saved reports reading as they did)')
+
+
 def reread(folder, root=ROOT):
     """Every ledger file `add` wrote (never the hand-made seed) against its report, read again where the folder holds those very bytes:
     ids, labels and kinds, row by row. -> (files compared, faults)"""
@@ -514,9 +534,9 @@ def reread(folder, root=ROOT):
             n += 1
             have = [(r['id'], r['label'], r['kind']) for r in rows if r['record'] == 'finding']
             try: got = [tuple(' '.join(g[k].split()) for k in ('id', 'label', 'kind')) for g in parse_report(f, root, head['source'])[1]]
-            except Refused as e: faults.append(f'{LEDGER}/{led.name} cannot be compared: {f.name} is refused when read again ({e})'); continue
+            except Refused as e: faults.append(f'{LEDGER}/{led.name} cannot be compared: {f.name} is refused when read again ({e}){REMEDY}'); continue
             differ = next((p for p in itertools.zip_longest(have, got) if p[0] != p[1]), None)
-            if differ: faults.append(f'{LEDGER}/{led.name} does not hold what {f.name} says, first at: the file has {differ[0] or "no row"}, the report {differ[1] or "no row"}')
+            if differ: faults.append(f'{LEDGER}/{led.name} does not hold what {f.name} says, first at: the file has {differ[0] or "no row"}, the report {differ[1] or "no row"}{REMEDY}')
     return n, faults
 
 

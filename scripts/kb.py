@@ -9,8 +9,8 @@ Nothing is kept twice and nothing generated is tracked: each call reads the sour
 
 search, for, show, index and export answer from what can be read and name what could not (exit 2 only when nothing could be read).
 stats and check exit 2 on any source or row not read. Ids are the source's own; an id starting h: is a hash of the words and is UNSTABLE.
-Not covered: what nobody wrote down, chat and session notes, review reports never saved to the ledger, synonyms; two sources telling
-one mistake stay two items unless one names the other's id."""
+Not covered: what nobody wrote down, chat and session notes, review reports never saved to the ledger, meaning (words and the sayings of
+ops/kb_synonyms.yaml are matched); two sources telling one mistake stay two items unless one names the other's id."""
 import collections, csv, fnmatch, hashlib, json, math, os, pathlib, re, signal, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -23,9 +23,11 @@ except Exception as e:          # advisory tool: one line, never a traceback in 
     if __name__ != '__main__': raise
     print(f'kb: NOT AVAILABLE ({type(e).__name__}: {str(e).splitlines()[0] if str(e) else ""}); carry on. Needs: pip install -r requirements-agent-team.txt'); sys.exit(2)
 
+read_yaml = ledger.read_yaml          # refuses a key written twice
+
 FIELDS = ['id', 'date', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix', 'held', 'status', 'seen', 'source', 'also']
 CONFIG, SYNONYMS, QUERY_LOG = 'ops/kb_sources.yaml', 'ops/kb_synonyms.yaml', 'WORK/kb/queries.log'
-LOOKS = re.compile(r'(lesson|learning|flaw|problem|finding|retro|correction)', re.I)
+LOOKS = re.compile(r'(lesson|learning|flaw|problem|finding|retro|correction|error|bug|mistake|gotcha)', re.I)
 PATHISH = re.compile(r'(?<![\w/.-])((?:\.?[\w.-]+/)+[\w.-]+\.\w+|[\w-]+\.(?:py|sh|yml|yaml|md|jsonl?|csv))')
 ENDS = re.compile(r'^(PL\d+)\b|\((?:coach inbox )?(PL\d+|i\d{3})(?:, fixed)?\)\s*(?:_\([^)]*\)_)?\s*$')
 
@@ -33,7 +35,7 @@ ENDS = re.compile(r'^(PL\d+)\b|\((?:coach inbox )?(PL\d+|i\d{3})(?:, fixed)?\)\s
 def rec(i, kind, what, source, **kw):
     r = dict.fromkeys(FIELDS, '')
     r.update(id=i, kind=kind, what=' '.join(what.split()), source=source, seen=1, also=[], **kw)
-    if not r['files']: r['files'] = ';'.join(dict.fromkeys(PATHISH.findall(f"{r['what']} {r['fix']} {r['cause'] if kind != 'review-finding' else ''}")))
+    if not r['files']: r['files'] = ';'.join(dict.fromkeys(PATHISH.findall(f"{r['what']} {r['fix']} {r['cause'] + ' ' + r['status'] if kind != 'review-finding' else ''}")))
     return r
 
 
@@ -65,6 +67,16 @@ def cells(line):
     return [c.strip().replace('\\|', '|') for c in out[1:-1]] if cur.strip() == '' else [c.strip() for c in out[1:]]
 
 
+def bars(line):
+    """How many cell bars a line holds; a pipe inside `code` or written \\| is text."""
+    n, code, prev = 0, False, ''
+    for ch in line:
+        if ch == '`': code = not code
+        elif ch == '|' and not code and prev != '\\': n += 1
+        prev = ch
+    return n
+
+
 def table_rows(text, bad, loose=None):
     """-> {header name: cell} for every data row of every table. A header is a row with a |---| line under it, so a blank line inside a table
     never turns a row into a header. A row with another number of cells is named in `bad`; with `loose` (two append-only pages whose old rows
@@ -74,7 +86,8 @@ def table_rows(text, bad, loose=None):
     for n, line in enumerate(lines):
         if not line.lstrip().startswith('|'):
             if line.startswith('#'): head = None
-            elif head is not None and line.rstrip().endswith('|') and n and lines[n - 1].lstrip().startswith('|'): bad.append(f'line {n + 1}: looks like a table row without its first bar')
+            elif head is not None and line.strip() and ((line.rstrip().endswith('|') and n and lines[n - 1].lstrip().startswith('|')) or bars(line) >= len(head) - 1):
+                bad.append(f'line {n + 1}: looks like a table row without its first bar')
             continue
         if sep(line): continue
         c = cells(line)
@@ -83,7 +96,7 @@ def table_rows(text, bad, loose=None):
         if len(c) == len(head): yield dict(zip(head, c))
         elif loose is None or len(c) < 2: bad.append(f'line {n + 1}: {len(c)} cells where the table has {len(head)}')
         else:
-            loose.append(n + 1)
+            loose.append((n + 1, c[0]))
             yield dict(zip(head, c)) if len(c) < len(head) else dict(zip(head[:2], c[:2])) | {'~loose': True}
 
 
@@ -96,6 +109,15 @@ def need(row, bad, *wanted):
             if msg not in bad: bad.append(msg)
 
 
+def known(row, bad, *names):
+    """A column the reader takes nothing from is named once: a renamed column is otherwise read as empty."""
+    if row.get('~loose'): return
+    for k in row:
+        if not any(k.startswith(n) for n in names):
+            msg = f'a table has a column the reader does not know: "{k[:40]}" (renamed? its cells are not read)'
+            if msg not in bad: bad.append(msg)
+
+
 def pick(row, *names):
     return next((v for n in names for k, v in row.items() if k.startswith(n)), None)
 
@@ -104,9 +126,10 @@ def pick(row, *names):
 def read_inbox(path, text, bad):
     for r in table_rows(text, bad):
         need(r, bad, 'id', 'date', 'source', 'agent', 'suggestion', 'status')
+        known(r, bad, 'id', 'date', 'source', 'agent', 'suggestion', 'flaw id', 'seen', 'status', 'due')
         i = r.get('id', '')
         if not re.fullmatch(r'i\d+', i): bad.append(f'a row with no i-number: "{i[:30]}"'); continue
-        st = r.get('status/decision', '')
+        st = pick(r, 'status') or ''
         yield rec(f'in:{i}', 'lesson', r.get('suggestion', ''), path, date=r.get('date', ''), area=r.get('agent', ''), status=st,
                   held='check' if st.startswith('check:') else 'nothing' if st.startswith('open') else 'unknown',
                   cause=r.get('source', ''), recur=r.get('flaw id', '')) | {'seen': int(r['seen']) if r.get('seen', '').isdigit() else 1}
@@ -124,22 +147,26 @@ def read_pilot(path, text, bad):
     LOOSE[path] = loose
     for r in table_rows(text, bad, loose):
         need(r, bad, '#', 'what went|what happened', 'guard|rule', 'found by|who')
+        known(r, bad, '#', 'what went', 'what happened', 'guard', 'rule', 'found by', 'who', 'kind', 'how')
         i = r.get('#', '')
         what = pick(r, 'what went', 'what happened')
         if not i.isdigit() or what is None: bad.append(f'a row with no number or no "what" column: "{i[:30]}"'); continue
         h = held.get(i, '')
         yield rec(f'pl:PL{i}', 'lesson', what, path, fix=pick(r, 'guard', 'rule') or '', cause=pick(r, 'found by', 'who') or '',
                   held='check' if h.startswith(('tool', 'test', 'check')) else 'rule' if h else 'unknown', area='video')
+    for _, line in bullets(text): yield bullet('pl', 'lesson', line, path, 'video')          # the lessons and the row notes written under the tables
 
 
 def read_flaws(path, text, bad):
     LOOSE[path] = loose = []
     for r in table_rows(text, bad, loose):
         need(r, bad, 'id', 'flaw')
+        known(r, bad, 'id', 'flaw', 'wrong', 'example', 'right', 'fix', 'check')
         i = r.get('id', '')
         if not re.fullmatch(r'[A-Z]+\d+[a-z]?', i): bad.append(f'a row with no flaw id: "{i[:30]}"'); continue
         yield rec(f'sf:{i}', 'lesson', r.get('flaw', ''), path, recur=pick(r, 'wrong', 'example') or '', fix=pick(r, 'right', 'fix') or '', area='video script and pictures',
                   held='check' if '[auto]' in (pick(r, 'check') or '') else 'rule' if pick(r, 'check') is not None else 'unknown')
+    for _, line in bullets(text): yield bullet('sf', 'lesson', line, path, 'video script and pictures')
 
 
 def bullets(text, stray=None):
@@ -175,11 +202,13 @@ def read_bullets(path, text, bad):
 
 
 def read_retros(path, text, bad):
+    if not text.strip(): bad.append('holds no retro line (an empty file)')
     for n, line in enumerate(text.splitlines(), 1):
         if not line.strip(): continue
         try:
             d = json.loads(line)
             gs = d.get('gotchas') or []
+            if isinstance(gs, dict): gs = list(gs.values())          # a mapping's words are its values
             rid, got = d['id'], [*([gs] if isinstance(gs, str) else gs), *[d[k] for k in ('gotcha', 'time_lost_on', 'time_lost') if d.get(k)]]
             items = [x if isinstance(x, str) else json.dumps(x) for g in got for x in (g if isinstance(g, list) else [g])]
         except (ValueError, KeyError, TypeError): bad.append(f'line {n} is not a retro (JSON with an id)'); continue
@@ -201,6 +230,7 @@ def read_problems(path, text, bad):
             if 'id' in r: need(r, bad, 'problem')          # a table with an id column is meant to be the register
             continue
         need(r, bad, 'id', 'cause', 'fix', 'status', 'times')
+        known(r, bad, 'id', 'first seen', 'problem', 'cause', 'fix', 'status', 'times')
         if not re.fullmatch(r'P\d+', i): bad.append(f'a row with no P-number: "{i[:30]}"'); continue
         st, times = pick(r, 'status') or '', pick(r, 'times') or ''
         n = re.match(r'\d+', times)
@@ -221,9 +251,16 @@ def read_ledger(path, text, bad):
                   held='check' if x['prevention'].startswith('test:') else 'rule' if x['prevention'].startswith('reviewer') else 'unknown')
 
 
+def only_key(doc, key, bad):
+    more = [str(k) for k in doc if k != key] if isinstance(doc, dict) else []
+    if more: bad.append(f'a top key the reader does not know: "{more[0][:40]}" (what stands under it is not read)')
+
+
 def read_failures(path, text, bad):
     try:
-        for d in yaml.safe_load(text)['failures']:
+        doc = read_yaml(text)
+        only_key(doc, 'failures', bad)
+        for d in doc['failures']:
             yield rec(f'af:{d["id"]}', 'lesson', d['failure'], path, date=str(d.get('date', '')), area=d.get('agent', ''), fix=str(d.get('prevented_by', '')),
                       held='check' if d.get('prevented_by') else 'nothing')
     except (yaml.YAMLError, KeyError, TypeError) as e: bad.append(f'not a list of failures: {type(e).__name__}')
@@ -231,24 +268,34 @@ def read_failures(path, text, bad):
 
 def read_design(path, text, bad):
     try:
-        for d in yaml.safe_load(text)['rules']:
+        doc = read_yaml(text)
+        only_key(doc, 'rules', bad)
+        for d in doc['rules']:
             yield rec(f'dr:{d["id"]}', 'design-rule', d['text'], path, area='design', held='rule') | {'seen': len(d['findings']), 'also': list(d['findings'])}
     except (yaml.YAMLError, KeyError, TypeError) as e: bad.append(f'not a list of rules: {type(e).__name__}')
 
 
 READERS = {n[5:]: f for n, f in globals().items() if n.startswith('read_')}
 ROOT_OF = [ROOT]
+MORE = 'full text and fix: kb.py show <id>'
 LIMIT = 10          # seconds `for` may take before it gives up
-LOOSE = {}          # path -> line numbers read loosely in the last load()
+LOOSE = {}          # path -> (line number, id) of the rows read loosely in the last load()
 
 
 def conf_fault(conf):
     """Why ops/kb_sources.yaml cannot be used, or '' when every part of it can."""
     if not isinstance(conf, dict) or not isinstance(conf.get('sources'), list) or not conf['sources']: return 'holds no list of sources'
+    if set(conf) - {'sources', 'not_a_source'}: return f'has a top key the reader does not know: "{sorted(map(str, set(conf) - {"sources", "not_a_source"}))[0]}"'
     for s in conf['sources']:
-        if not isinstance(s, dict) or not isinstance(s.get('glob'), str) or s.get('type') not in READERS: return f'has a source that is not {{type: one of {", ".join(READERS)}; glob: text}}: {str(s)[:60]}'
+        if not isinstance(s, dict) or not isinstance(s.get('glob'), str) or s.get('type') not in READERS or not isinstance(s.get('loose', []), list): return f'has a source that is not {{type: one of {", ".join(READERS)}; glob: text}}: {str(s)[:60]}'
     skip = conf.get('not_a_source') or {}
     return '' if isinstance(skip, dict) and all(isinstance(g, str) for g in skip) else 'has a not_a_source that is not a list of "pattern": why'
+
+
+def same_item(a, b):
+    """Every field but where it was read. A bullet (h: id) takes its area from the skill it sits in, so two skills may hold one line."""
+    skip = {'source', 'also'} | ({'area', 'files'} if ':h:' in b['id'] else set())
+    return all(a[k] == b[k] for k in FIELDS if k not in skip) and (b['kind'] != 'design-rule' or a['also'] == b['also'])
 
 
 def load(root=ROOT):
@@ -256,7 +303,7 @@ def load(root=ROOT):
     ROOT_OF[0] = root = pathlib.Path(root)
     rep = dict(read={}, problems=[], uncovered=[], loose={})
     LOOSE.clear()
-    try: conf = yaml.safe_load((root / CONFIG).read_text())
+    try: conf = read_yaml((root / CONFIG).read_text())
     except (OSError, UnicodeError, yaml.YAMLError) as e: rep['problems'].append(f'{CONFIG} cannot be read ({type(e).__name__}): no source is read'); return [], rep
     if conf_fault(conf): rep['problems'].append(f'{CONFIG} {conf_fault(conf)}: no source is read'); return [], rep
     files = repo_files(root)
@@ -277,6 +324,8 @@ def load(root=ROOT):
                 got = list(READERS[s['type']](f, text, bad))
             except (OSError, UnicodeError) as e: bad.append(f'cannot be read ({type(e).__name__})')
             except Exception as e: bad.append(f'the reader failed ({type(e).__name__}: {str(e)[:80]})')
+            new = [n for n, i in LOOSE.get(f, []) if i not in map(str, s.get('loose', []))]
+            if new: bad.append(f'{len(new)} row(s) read loosely that are not in the known list (line {", ".join(map(str, new[:5]))}): another number of cells than the table; write a pipe inside a cell as \\|')
             empty = [r for r in got if not r['what']]
             if empty: bad.append(f'{len(empty)} item(s) with no text, e.g. {empty[0]["id"]}')
             if not got and not bad and s['type'] != 'retros': bad.append('no item found in it')
@@ -284,8 +333,8 @@ def load(root=ROOT):
             if got or not bad: rep['read'][f] = len(got)
             for r in got:
                 if r['id'] not in out: out[r['id']] = r
-                elif out[r['id']]['what'] == r['what']: out[r['id']]['also'].append(f)          # the same words twice: one item
-                else: rep['problems'].append(f'{f}: id {r["id"]} is used twice with different words')
+                elif same_item(out[r['id']], r): out[r['id']]['also'].append(f)          # the same item twice: one item
+                else: rep['problems'].append(f'{f}: id {r["id"]} is used twice with different words or fields')
     rep['loose'] = {f: len(v) for f, v in LOOSE.items() if v}
     skip = [glob_re(g) for g in conf.get('not_a_source') or {}]
     rep['uncovered'] = [f for f in files if LOOKS.search(f) and f not in taken and not f.endswith(('.py', '.sh', '.pyc'))
@@ -323,7 +372,10 @@ def words(text): return [stem(w) for w in re.findall(r'[a-z0-9_]+', text.lower()
 
 def synonyms(root):
     """-> [[phrase as stems]] per group of ops/kb_synonyms.yaml; None when it cannot be read."""
-    try: return [[words(p) for p in g] for g in yaml.safe_load((pathlib.Path(root) / SYNONYMS).read_text())['groups']]
+    try:
+        doc = read_yaml((pathlib.Path(root) / SYNONYMS).read_text())
+        if set(doc) != {'groups'}: return None
+        return [[words(p) for p in g] for g in doc['groups']]
     except (OSError, UnicodeError, yaml.YAMLError, KeyError, TypeError, AttributeError): return None
 
 
@@ -409,7 +461,7 @@ def head(records, rep):
 
 
 def areas(root):
-    try: got = {k: v or [] for k, v in (yaml.safe_load((pathlib.Path(root) / 'ops/fix_areas.yaml').read_text()) or {}).items()}
+    try: got = {k: v or [] for k, v in (read_yaml((pathlib.Path(root) / 'ops/fix_areas.yaml').read_text()) or {}).items()}
     except (OSError, UnicodeError, yaml.YAMLError, AttributeError): return None
     return got if got and all(isinstance(v, list) and all(isinstance(g, str) for g in v) for v in got.values()) else None
 
@@ -429,7 +481,7 @@ def about(records, target, amap):
     full = full_names(ROOT_OF[0])
     def hit(r):
         fs = [full.get(f, f) for f in r['files'].split(';') if f]
-        if any(f == t or f.startswith(t + '/') or t.endswith('/' + f) for f in fs): return 0
+        if any(f == t or f.startswith(t + '/') or t.endswith('/' + f) or ('/' not in t and f.rsplit('/', 1)[-1] == t) for f in fs): return 0
         if r['area'].lower() == t.lower() or t.lower() in re.split(r'[^a-z0-9]+', r['area'].lower()) or r['area'] in mine: return 1
         if any(fnmatch.fnmatch(f, g) for a in mine for g in amap[a] for f in fs): return 1
         return None
@@ -490,6 +542,7 @@ def main(argv, root=ROOT):
     print(head(records, rep), file=sys.stderr if cmd == 'export' else sys.stdout)
     if cmd == 'check':
         if load(root)[0] != records: rep['problems'].append('two builds differ')
+        if rep['uncovered']: rep['problems'].append(f'{len(rep["uncovered"])} lessons-like file(s) that no source covers')
         if areas(root) is None: rep['problems'].append('ops/fix_areas.yaml cannot be read'); print('ops/fix_areas.yaml cannot be read: `for` matches nothing by area')
         if synonyms(root) is None: rep['problems'].append(f'{SYNONYMS} cannot be read'); print(f'{SYNONYMS} cannot be read (every entry is text; quote words like "yes")')
         for f in rep['uncovered']: print(f'WARNING not covered by any source (add it to {CONFIG}, sources or not_a_source): {f}')
@@ -520,7 +573,7 @@ def main(argv, root=ROOT):
         missing = nowhere(keep, query)
         if missing: print(f'no item holds the word(s): {", ".join(missing)}')
         log_query(root, query, got)
-        print('\n'.join(map(line, got)) if got else f'no item holds these words (searched {len(keep)} items; synonyms are not matched)')
+        print('\n'.join(map(line, got)) + f'\n{MORE}' if got else f'no item holds these words (searched {len(keep)} items; only words and the sayings of {SYNONYMS} are matched)')
         return 0
     if cmd == 'show':
         by = {r['id']: r for r in records}
@@ -546,6 +599,7 @@ def main(argv, root=ROOT):
             kinds = collections.Counter(r['cause'] for r in records if r['kind'] == 'review-finding' and r['status'] == 'REAL')
             print(f'\n{t or "(no target)"}: no item is filed under it (try: kb.py search "{t}"). The three commonest review-finding kinds overall: ' + ', '.join(f'{k} {v}' for k, v in kinds.most_common(3)))
             print('The traps seen most:\n' + '\n'.join('- ' + line(r) for r in top(keep, 5)))
+    print(f'\n{MORE}')
     return 0
 
 
