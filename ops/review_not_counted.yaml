@@ -1,0 +1,56 @@
+# Review reports that were seen and are NOT in the findings ledger, by why. `review_stats.py` prints them; `review_findings.py check FOLDER`
+# names any report that is neither in the ledger nor here. A name leaves the printed list by itself once it is in the ledger.
+a confirmation or other report with no "Verdict:" line or no kind, not read:
+- ladder_review2_confirm
+- pcache_redesign_review
+- stall_review2_confirm
+- voice_review2_confirm
+written after or beside the first fill; to be added:
+- affected_review1
+- cpics_early_attack
+- fastmerge_review3a
+- fastmerge_review3b
+- fastmerge_review3c
+- ledger_review1
+- stagetime_review1
+- stall_review3
+- stall_review3_confirm_B
+- stall_review3_confirm_S
+- tail_early_attack
+- topicyes_early_attack2
+written before the ledger scope or on 22 Dec, not read (21 REAL in the seven changes of 22 Dec by the study, Appendix B):
+- agent_leases_review1
+- agent_leases_review2
+- agent_leases_review3
+- agent_leases_review4
+- cv2off_review
+- datefix_review1
+- datefix_review2
+- hf_cloud_v2_review1
+- hf_cloud_v2_review2
+- hf_cloud_v2_review3
+- hf_cloud_v2_review4
+- hf_cloud_v2_review5
+- hf_cloud_v2_review6
+- hf_phase1_review
+- hf_phase1_review10
+- hf_phase1_review2
+- hf_phase1_review3
+- hf_phase1_review4
+- hf_phase1_review5
+- hf_phase1_review6
+- hf_phase1_review7
+- hf_phase1_review8
+- hf_phase1_review9
+- hf_phase2a_review
+- hf_phase2a_review2
+- hf_setup_plan_review
+- paidjob_review
+- paidjob_review2
+- paidjob_review3
+- paidjob_review4
+- piccheck_review
+- piccheck_review2
+- structure_A_review
+- structure_A_review2
+- v4pack_review
