@@ -4,7 +4,7 @@ Before more than one builder starts, the main chat answers in writing: **what wi
 
 | Shared thing | Limit | Fix |
 |---|---|---|
-| Local CPU | 2 cores | no local test suites: single test files only |
+| Local CPU | 2 cores | no local test suites; every local test, generator or heavy run goes through the 2-slot queue `bash scripts/slot.sh <command>`; slow or many test files go to Hugging Face: `python3 pipeline/cloud_checks.py tests tests/a.py --commit <pushed sha>` |
 | Pre-push hook | ran the suite: 14-70 minutes under load | static checks only (branch ops/fast-merge; until it is on main: `git -c core.hooksPath=/home/claude/ys-fm/.githooks push ...`) |
 | GitHub jobs | 20 at once; one run is 10 | older runs of a branch cancel; the Hugging Face suite is the second lane (`python3 pipeline/cloud_checks.py suite --commit <pushed sha>`) |
 | Ship queue | one ship at a time | ship trains (ops/fast-merge) |
@@ -12,5 +12,7 @@ Before more than one builder starts, the main chat answers in writing: **what wi
 | Local disk | 6 GB floor | check before launch; scratch folders removed after use |
 | Hugging Face hub | call and commit limits, commit limit unpublished | test fan-out at 8 jobs before 12 |
 | Money | the month cap | total the planned paid runs before launch |
+
+**Measured, 23 Dec 2026 22:12 ET (reported by the main chat):** 15 agents and no queue put the load at 13.8 on 2 CPUs and every command ran about 6 times slower. The fix is the shared queue (`scripts/slot.sh`) plus the Hugging Face test lane above, which already existed but builders had not been told about it. GitHub tests a push only when the branch has an open change request: open it at the first push.
 
 **Stall rule:** a push, a hook or any command silent for 5 minutes is a stall to look into, not something to wait for.

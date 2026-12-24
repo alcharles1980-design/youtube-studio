@@ -29,4 +29,6 @@ Next step: bash scripts/ship.sh "Failure ladder"
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
 
-PENDING (builder-ladder1, 23 Dec 2026): docs/AGENTS_PARALLEL.md is leased by builder-fm1. When free, add under "## Getting unstuck": "- **Anything failed (test, review, job, hung step):** follow `docs/FAILURE_LADDER.md`; before parallel builders, `docs/PARALLEL_PREFLIGHT.md`. A refusal by a lease or guard is not to be worked around."
+PENDING (builder-ladder1, 23 Dec 2026 22:30 ET): docs/AGENTS_PARALLEL.md is leased by builder-fm1. When ops/fast-merge is on main, add under "## Getting unstuck":
+- **Anything failed (test, review, job, hung step):** follow `docs/FAILURE_LADDER.md`; before parallel builders, `docs/PARALLEL_PREFLIGHT.md`. A refusal by a lease or guard is not to be worked around.
+- **Local commands** (tests, generators, heavy runs) go through the shared 2-slot queue: `bash scripts/slot.sh <command>`; slow tests go to Hugging Face (`pipeline/cloud_checks.py tests`).
