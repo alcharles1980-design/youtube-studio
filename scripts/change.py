@@ -56,8 +56,14 @@ def current_branch(root):
 
 
 def full_history(root):
-    if git(root, 'rev-parse', '--is-shallow-repository') != 'false':
-        raise NoChange('this is a shallow copy: it cannot tell which cards are already on main. Run: git fetch --unshallow origin  (or state --change CR<N>)', 2)
+    """Refuse when history is cut off. git also calls a copy shallow when the mark sits on the very first commit, where nothing is missing (this
+    workspace's clone, 24 Dec 2026), so each marked commit is read: only one that has a parent hides anything."""
+    if git(root, 'rev-parse', '--is-shallow-repository') == 'false': return
+    mark = pathlib.Path(root, git(root, 'rev-parse', '--git-path', 'shallow'))
+    try: shas = mark.read_text().split()
+    except (OSError, UnicodeError): shas = []
+    cut = not shas or any(line.startswith('parent ') for sha in shas for line in git(root, 'cat-file', 'commit', sha).split('\n\n')[0].split('\n'))
+    if cut: raise NoChange('this is a shallow copy: it cannot tell which cards are already on main. Run: git fetch --unshallow origin  (or state --change CR<N>)', 2)
 
 
 def bases(root, ref='HEAD'):

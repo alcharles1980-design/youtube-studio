@@ -253,6 +253,13 @@ def test_shallow_and_no_main(r):
 
 
 @repo
+def test_shallow_mark_on_the_first_commit_hides_nothing(r):
+    r.branch('ops/a'); (r.w / '.git/shallow').write_text(r.g('rev-list', '--max-parents=0', 'HEAD') + '\n')
+    assert r.g('rev-parse', '--is-shallow-repository') == 'true'
+    assert r.card(1)[0] == 0 and r.run('current') == (0, 'CR1')
+
+
+@repo
 def test_git_cannot_run(r):
     r.branch('ops/a'); assert r.card(1)[0] == 0
     refused(r.run('current', PATH=str(r.d / 'bin')), 'could not run git', code=2)
