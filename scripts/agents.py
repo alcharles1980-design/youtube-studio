@@ -732,7 +732,8 @@ def cmd_hook_commit(a):
         theirs = git('rev-parse', '-q', '--verify', 'MERGE_HEAD^{commit}', check=False)
         if theirs and git('merge-base', '--is-ancestor', theirs, main_ref(), check=False) is not None:
             base = git('merge-base', 'HEAD', theirs)
-            staged = [f for f in staged if not (blob('', f) == blob(theirs, f) or is_record(f) or merged_lines_ok('HEAD', base, theirs, f, ''))]
+            staged = [f for f in staged if not ((blob('', f) == blob(theirs, f) and (blob('', f) or blob(base, f)))      # main's copy, or main's deletion
+                                              or (is_record(f) and f != 'ops/asks.yaml') or merged_lines_ok('HEAD', base, theirs, f, ''))]
         for f in staged:
             if any(fnmatch.fnmatch(f, p) for p in RECORDS): continue
             if f in APPEND_ONLY_RECORDS and appended_only('HEAD', f, ''): continue

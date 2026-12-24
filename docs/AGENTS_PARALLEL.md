@@ -21,7 +21,7 @@ A wake inside the chat's own session uses that chat's id. Any other job takes `a
 - A fresh reviewer (not the builder, not started by the builder) writes a report that names the commit and has the exact line `Verdict: PASS`, with nothing else on it. A report that also says FIX FIRST anywhere, or `REAL findings:` above 0, is refused. Record it: `AGENT_ID=<your id> python3 scripts/agents.py reviewed BRANCH REPORT COMMIT`.
 - `ship.sh` refuses when code changed after that commit. Record pages and a clean merge of main do not count (Albert, 23 Dec 2026: no new review when no code file changed on both sides); APPROVALS, schema files and video status pages do, and so does a DECISIONS line written after the review.
 - Merge main with `bash scripts/merge_main.sh` only (a builder may; the lease check lets main's files through). Several reviewed branches: `bash scripts/ship_train.sh` (the orchestrator).
-- Small low-risk change: `ship.sh --review-after` ships before its review, one debt at a time (docs/SHIPPING.md). A commit made while it is checking stops it before the push. `--no-review-check "why, in words"` goes into the log and the pull request.
+- Small low-risk change: `ship.sh --review-after` ships before its review, one debt at a time, only for the short allow list; records and plain docs need no review; a debt over 24 hours stops every ship (docs/SHIPPING.md). A commit made while it is checking stops it before the push. `--no-review-check "why, in words"` goes into the log and the pull request.
 - One ship lock for all worktrees. A ship cut off with its pull request open keeps its turn 90 minutes: `bash scripts/ship.sh --resume`.
 
 ## Getting unstuck

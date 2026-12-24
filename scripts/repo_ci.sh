@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Runs the repo's OWN tests (from .agent-team.yaml: ci_setup, then test). Used by CI and the pre-push hook.
+# Runs the repo's OWN tests (from .agent-team.yaml: ci_setup, then test). Used by CI and by the pre-push hook with AGENT_TEAM_PREPUSH_FULL=1.
 #   bash scripts/repo_ci.sh                  setup + test, everything (CI)
 #   bash scripts/repo_ci.sh --test           test only, everything (by hand; assumes the environment is ready)
-#   bash scripts/repo_ci.sh --test --fast    test only, skipping the files named in tests/slow_tests.txt (the pre-push hook; says which it skipped)
+#   bash scripts/repo_ci.sh --test --fast    test only, skipping the files named in tests/slow_tests.txt (the pre-push hook's full run; says which it skipped)
 # ship.sh warns when a branch changes this file: the check on GitHub reads the branch's own copy of it.
 set -euo pipefail
 cd "$(dirname "$0")/.."

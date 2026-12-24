@@ -71,7 +71,8 @@ old = 'SLUG=$(echo "${{ github.event.pull_request.head.ref }}" | tr \'/ \' \'--\
 if not UNTRUSTED.search(old): fails.append('selftest: the old archive-session line is not caught by the untrusted-text rule')
 
 pp = (ROOT / '.githooks/pre-push').read_text()
-if 'repo_ci.sh --test --fast' not in pp: fails.append('.githooks/pre-push does not run scripts/repo_ci.sh --test --fast, but .agent-team.yaml says it runs the repo test')
+if 'repo_ci.sh --test --fast' not in pp or 'AGENT_TEAM_PREPUSH_FULL' not in pp: fails.append('.githooks/pre-push must keep the full local run (scripts/repo_ci.sh --test --fast) behind AGENT_TEAM_PREPUSH_FULL=1')
+if 'secrets_in "$local_sha"' not in pp: fails.append('.githooks/pre-push must scan everything it pushes for secrets')
 if 'trap' not in pp or 'git worktree prune' not in pp: fails.append('.githooks/pre-push must remove its temporary work copy on every exit path (a trap) and prune stale ones')
 
 # The one required check is the job "test" (docs/SHIPPING.md). GitHub takes ANY Actions job of that name, in any workflow, as that check.

@@ -74,7 +74,7 @@ check('it is one merge commit holding main', len(b.g('rev-list', '--parents', '-
 carried = b.read('learning/carried/feat-x.txt')
 check('a retro that covered the work before the merge still covers it', f'{fp} {b.fp()}' in carried.splitlines(), f'{fp} {b.fp()} / {carried!r}')
 r = b.merge(); check('a second run has nothing to do', r.returncode == 0 and 'nothing to do' in r.stdout, r.stdout + r.stderr)
-shutil.rmtree(b.td)
+shutil.rmtree(b.td, ignore_errors=True)
 
 # a code conflict is left to the human; the record files are already settled; --continue finishes
 b = Box(); b.put('code.py', 'a = 3\n'); b.add(COSTS, 'mine-cost'); b.save('mine')
@@ -83,13 +83,13 @@ r = b.merge()
 check('a code conflict stops and names the file only', r.returncode == 1 and 'code.py' in r.stderr and 'costs.csv' not in r.stderr, r.stderr)
 b.put('code.py', 'a = 23\n'); b.g('add', 'code.py'); r = b.merge('--continue')
 check('--continue commits it, the rows in order', r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr + b.read(COSTS))
-shutil.rmtree(b.td)
+shutil.rmtree(b.td, ignore_errors=True)
 
 # a branch that rewrote an old row is not "fixed" by the helper
 b = Box(); b.put(COSTS, 'h\nCHANGED\n'); b.save('rewrite'); b.on_main(lambda: b.add(COSTS, 'main-cost'))
 r = b.merge()
 check('a rewritten history line is left to a human, never merged away', r.returncode == 1 and COSTS in r.stderr, r.stdout + r.stderr)
-shutil.rmtree(b.td)
+shutil.rmtree(b.td, ignore_errors=True)
 
 # a builder (leases) can commit the merge: main's files and record unions are not its edits
 b = Box(); both_sides(b); b.g('switch', '-q', 'main'); wt = b.td / 'wt'; b.g('worktree', 'add', '-q', str(wt), 'feat/x')
@@ -102,13 +102,65 @@ if reg.returncode == 0:
     (wt / 'code.py').write_text('a = 9\n'); sh(wt, 'git', 'add', '-A'); r = sh(wt, 'git', 'commit', '-qm', 'outside', AGENT_ID='b1')
     check('the lease check still refuses a file outside its lease', r.returncode != 0 and 'outside what b1 holds' in r.stdout + r.stderr, r.stdout + r.stderr)
 else: check('registering the stand-in builder', False, reg.stdout + reg.stderr)
-shutil.rmtree(b.td)
+# during a merge of main a builder may not delete a branch-only file, or edit the answers file, outside its lease
+for what in ('delete', 'asks'):
+    b = Box(); b.put('theirs.py', 't\n'); b.put('ops/asks.yaml', 'a\n'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n'))
+    b.g('switch', '-q', 'main'); wt = b.td / 'wt'; b.g('worktree', 'add', '-q', str(wt), 'feat/x')
+    sh(b.w, sys.executable, 'scripts/agents.py', 'register', 'b1', '--role', 'builder', '--parent', 'main-x', '--worktree', str(wt), '--area', 'feature.py')
+    hook = b.w / '.git/hooks/pre-commit'; hook.parent.mkdir(exist_ok=True); hook.write_text('#!/bin/sh\nexec python3 scripts/agents.py hook-commit\n'); hook.chmod(0o755)
+    b.g('config', 'core.hooksPath', str(hook.parent))
+    sh(wt, 'git', 'fetch', '-q', 'origin'); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main')
+    if what == 'delete': sh(wt, 'git', 'rm', '-q', 'theirs.py')
+    else: (wt / 'ops/asks.yaml').write_text('b\n'); sh(wt, 'git', 'add', 'ops/asks.yaml')
+    r = sh(wt, 'git', 'commit', '-qm', 'm', AGENT_ID='b1')
+    check(f'a merge does not let a builder {what} outside its lease', r.returncode != 0 and 'outside what b1 holds' in r.stdout + r.stderr, r.stdout + r.stderr)
+    shutil.rmtree(b.td, ignore_errors=True)
+shutil.rmtree(b.td, ignore_errors=True)
 
 # committing a review log or debt row after the retro does not stale it
 b = Box(); before = b.fp()
 for p in (ROUNDS, 'ops/review_debt.csv', 'docs/reviews/r.md', 'sessions/costs.csv', 'content/BOARD.md'): b.add(p, 'row')
 b.save('records'); check('record files (review logs, debt, costs, board) do not change the retro fingerprint', b.fp() == before, f'{before} {b.fp()}')
 b.put('code.py', 'a = 5\n'); check('a code change does', b.fp() != before)
-shutil.rmtree(b.td)
+shutil.rmtree(b.td, ignore_errors=True)
+
+# cut off before the line files were settled (the same state as a plain git merge): --continue settles them before it commits
+def rows_both(b):
+    b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: b.add(COSTS, 'main-cost')); b.g('fetch', '-q', 'origin')
+b = Box(); rows_both(b); b.g('merge', '-q', '--no-commit', '--no-ff', 'origin/main'); r = b.merge('--continue')
+check("after a cut-off merge, --continue commits main's rows first", r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr + b.read(COSTS))
+shutil.rmtree(b.td, ignore_errors=True)
+# a merge already committed in git's order is repaired by a re-run, not called "nothing to do"
+b = Box(); rows_both(b); b.g('merge', '-q', '--no-edit', 'origin/main'); r = b.merge()
+check('a finished merge with the lines in the wrong order is repaired by a re-run', r.returncode == 0 and 'repaired' in r.stdout and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n'
+      and b.g('status', '--porcelain', '--untracked-files=no') == '', r.stdout + r.stderr + b.read(COSTS))
+r = b.merge(); check('and then there is nothing to do', 'nothing to do' in r.stdout, r.stdout + r.stderr)
+shutil.rmtree(b.td, ignore_errors=True)
+# a rewritten line the tool stopped on is not committed untouched by --continue
+b = Box(); b.put(COSTS, 'h\nCHANGED\n'); b.save('rewrite'); b.on_main(lambda: b.add(COSTS, 'main-cost')); b.merge(); b.g('add', '-A'); r = b.merge('--continue')
+check('--continue does not commit a rewritten history line', r.returncode == 1 and COSTS in r.stderr, r.stdout + r.stderr)
+shutil.rmtree(b.td, ignore_errors=True)
+
+# files that were lying in the folder before the merge stay untracked
+b = Box(); both_sides(b); stray = ('sessions/active/other-chat.md', 'evals/tmp_probe.py', 'memory/scratch.md', 'learning/notes.txt')
+for p in stray: b.put(p, 'x\n')
+r = b.merge(); left = b.g('ls-files', '-o', '--exclude-standard').split()
+check("another chat's untracked files are not swept into the merge commit", r.returncode == 0 and all(p in left for p in stray), r.stdout + r.stderr + str(left))
+shutil.rmtree(b.td, ignore_errors=True)
+
+# a lesson the union merge brings back is dropped before learn.py can archive it a second time
+b = Box(); b.on_main(lambda: b.put('scripts/learn.py', "import pathlib\nm, a = pathlib.Path('memory/MEMORY.md'), pathlib.Path('memory/ARCHIVE.md')\nL = m.read_text().splitlines()\n"
+                 "old = [l for l in L if 'old lesson' in l]\nm.write_text(''.join(l + '\\n' for l in L if l not in old)); a.write_text(a.read_text() + ''.join(l + '\\n' for l in old))\n")); b.g('rebase', '-q', 'main')
+b.put('memory/MEMORY.md', '# M\n- 2026-01-01 old lesson\n- 2026-01-03 mine\n- 2026-01-02 kept\n'); b.save('mine')
+b.on_main(lambda: (b.put('memory/ARCHIVE.md', '# A\n- 2026-01-01 old lesson\n'), b.put('memory/MEMORY.md', '# M\n- 2026-01-02 kept\n')))
+r = b.merge()
+check('no lesson is archived twice', r.returncode == 0 and b.read('memory/ARCHIVE.md').count('old lesson') == 1, r.stdout + r.stderr + b.read('memory/ARCHIVE.md'))
+shutil.rmtree(b.td, ignore_errors=True)
+
+# a clone whose fetch settings leave main out still takes the new main
+b = Box(); b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: b.add(COSTS, 'main-cost'))
+b.g('update-ref', 'refs/remotes/origin/main', 'HEAD~1'); b.g('config', 'remote.origin.fetch', '+refs/heads/feat/*:refs/remotes/origin/feat/*'); r = b.merge()
+check('main is fetched by name', r.returncode == 0 and 'main-cost' in b.read(COSTS), r.stdout + r.stderr)
+shutil.rmtree(b.td, ignore_errors=True)
 
 print('\n'.join(fails) if fails else 'merge_main ok'); sys.exit(1 if fails else 0)

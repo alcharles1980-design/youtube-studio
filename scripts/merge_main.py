@@ -11,7 +11,7 @@
   --from REF --train   (scripts/ship_train.sh) merge a reviewed branch into a train instead: the train's lines first, no retro or state handling.
 A retro that covered the work before the merge still covers it after a merge that needed no hand work (learning/carried/<branch>.txt).
 GitHub's own merge ignores merge=union, so the merge commit is made here, where there is nothing left for GitHub to resolve."""
-import argparse, fnmatch, json, pathlib, subprocess, sys, tempfile
+import argparse, collections, fnmatch, json, pathlib, subprocess, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import agents
@@ -36,13 +36,18 @@ def run(*a, check=True, **kw):
     return r
 
 
-def git(*a, **kw): return run('git', *a, **kw)
+def git(*a, **kw): return run('git', '-c', 'core.quotepath=off', *a, **kw)
 def out(*a): return git(*a).stdout.strip()
 def has(ref): return git('rev-parse', '-q', '--verify', ref, check=False).returncode == 0
 def text(rev, path):
     r = git('show', f'{rev}:{path}', check=False)
     return r.stdout if r.returncode == 0 else None
 def unmerged(): return [f for f in out('diff', '--name-only', '--diff-filter=U').split('\n') if f]
+def untracked(): return set(f for f in out('ls-files', '-o', '--exclude-standard').split('\n') if f)
+def note_path(): return ROOT / out('rev-parse', '--git-path', 'merge_main_untracked')      # what was lying here before the merge
+def main_first(lines, path):
+    f = ROOT / path
+    return f.exists() and f.read_text().splitlines()[:len(lines)] == lines
 
 
 def slug():
@@ -97,6 +102,40 @@ def settle(base, first, other):
     return bad
 
 
+def check_lines(first, other):
+    """Before a merge is committed by --continue: every line file both sides added to starts with main's lines. One that git left in its own order
+    (the run was cut off before settling, or someone began with a plain git merge) is settled now; a rewritten one stops."""
+    base = out('merge-base', 'HEAD', 'MERGE_HEAD')
+    bad = []
+    for f in LINE_FILES:
+        want = text(first, f)
+        if want is None or text(other, f) is None or text(base, f) == text('HEAD', f) or text(base, f) == text('MERGE_HEAD', f): continue
+        if not main_first(want.splitlines(), f) and not settle_lines(f, base, first, other): bad.append(f)
+    if bad: raise Stop('these line files only grow and a side removed or changed an old line: ' + ', '.join(bad)
+                       + f'\nWrite each as all of {first}\'s lines, then the branch\'s own; git add; then  bash scripts/merge_main.sh --continue')
+
+
+def repair(ref):
+    """The branch already holds REF, but a merge committed by hand or by a cut-off run may have left the lines in git's order: put them right."""
+    fixed = []
+    for f in LINE_FILES:
+        want, have = text(ref, f), text('HEAD', f)
+        if want is None or have is None: continue
+        want, have = want.splitlines(), have.splitlines()
+        if have[:len(want)] == want: continue
+        need = collections.Counter(want)
+        if need - collections.Counter(have): raise Stop(f'{f}: lines that are on main are gone or changed here; these files only grow. Put them back by hand.')
+        own = []
+        for l in have:
+            if need[l]: need[l] -= 1
+            else: own.append(l)
+        (ROOT / f).write_text('\n'.join(want + own) + '\n'); git('add', '--', f); fixed.append(f)
+    if fixed:
+        git('-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', "merge_main.sh: main's lines first again", '-m', TRAILER)
+        print(f'merge_main: repaired the order of {", ".join(fixed)} (main\'s lines first) and committed it')
+    return fixed
+
+
 def clean_memory():
     """The MEMORY guard (tests/check_repo.py): no dated line that is already in ARCHIVE.md, and none twice. -> how many were dropped."""
     mem, arch = ROOT / 'memory/MEMORY.md', ROOT / 'memory/ARCHIVE.md'
@@ -114,9 +153,12 @@ def regenerate(train):
     """The generators, in the order scripts/ship.sh's prepare runs them; learn.py first. A generator that is not in this copy is skipped."""
     cmds = [['learn.py'], ['evals.py', 'lessons', '--write'], ['evals.py', 'cards', '--write'], ['rules.py', 'build'],
             ['engine.py', 'board', '--write'] if train else ['state.py', 'write']]
+    dropped = clean_memory()      # before learn.py, which would archive a brought-back line a second time
     for c in cmds:
-        if (ROOT / 'scripts' / c[0]).exists(): run(sys.executable, f'scripts/{c[0]}', *c[1:])
-    dropped = clean_memory()
+        if (ROOT / 'scripts' / c[0]).exists():
+            try: run(sys.executable, f'scripts/{c[0]}', *c[1:])
+            except Stop as e: raise Stop(f'{e}\nThe merge is still open: fix it, then  bash scripts/merge_main.sh --continue')
+    dropped += clean_memory()
     if dropped: print(f'merge_main: dropped {dropped} MEMORY.md line(s) that were archived or doubled')
 
 
@@ -135,10 +177,11 @@ def retro_covering(fp):
 
 
 def finish(ref, train, carried):
+    try: before = set(json.loads(note_path().read_text()))
+    except (OSError, ValueError): before = untracked()
     regenerate(train)
     git('add', '-u')
-    for f in out('ls-files', '-o', '--exclude-standard', '--', 'evals', 'learning', 'memory', 'sessions/active').split('\n'):
-        if f: git('add', '--', f)
+    for f in sorted(untracked() - before): git('add', '--', f)      # only what this tool's generators made; another chat's files stay as they are
     if carried:
         fp = fingerprint()
         if fp and fp != carried:
@@ -148,6 +191,7 @@ def finish(ref, train, carried):
     msg = f'Merge {ref} into {out("branch", "--show-current")} (merge_main.sh)'
     r = git('-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', msg, '-m', TRAILER, check=False)
     if r.returncode: raise Stop(f'the merge could not be committed (the merge is left staged):\n{(r.stdout + r.stderr).strip()[-900:]}\nFix it, then  bash scripts/merge_main.sh --continue')
+    note_path().unlink(missing_ok=True)
     print(f'merge_main: done, {out("rev-parse", "--short", "HEAD")}: {msg}')
 
 
@@ -156,11 +200,16 @@ def merge(ref, train):
     if not branch or branch in ('main', 'master'): raise Stop(f'you are on {branch or "no branch"}: switch to the branch that takes main in')
     if has('MERGE_HEAD'): raise Stop('a merge is already in progress: finish it (--continue) or  git merge --abort')
     if out('status', '--porcelain', '--untracked-files=no'): raise Stop('uncommitted changes to tracked files: commit them first (git status)')
-    if ref == 'origin/main' and git('fetch', '-q', 'origin', 'main', check=False).returncode: raise Stop('git fetch origin main failed: nothing was merged')
+    if ref == 'origin/main':      # by full name: a clone whose fetch settings leave main out would otherwise keep an old origin/main without a word
+        if git('fetch', '-q', 'origin', '+refs/heads/main:refs/remotes/origin/main', check=False).returncode: raise Stop('git fetch origin main failed: nothing was merged')
+        there = out('ls-remote', 'origin', 'refs/heads/main').split()
+        if not there or git('merge-base', '--is-ancestor', there[0], ref, check=False).returncode: raise Stop('origin/main here is behind the remote after the fetch: nothing was merged')
     if git('merge-base', '--is-ancestor', ref, 'HEAD', check=False).returncode == 0:
-        print(f'merge_main: {branch} already holds {ref}: nothing to do'); return
+        if train or not repair(ref): print(f'merge_main: {branch} already holds {ref}: nothing to do')
+        return
     carried = '' if train else retro_covering(fingerprint())
     base = out('merge-base', 'HEAD', ref)
+    note_path().write_text(json.dumps(sorted(untracked())))
     r = git('merge', '--no-commit', '--no-ff', ref, check=False)
     if not has('MERGE_HEAD'): raise Stop(f'git merge {ref} failed: {(r.stderr or r.stdout).strip()[-400:]}')
     first, other = ('HEAD', 'MERGE_HEAD') if train else ('MERGE_HEAD', 'HEAD')
@@ -182,6 +231,7 @@ def main(argv=None):
         if a.go_on:
             if not has('MERGE_HEAD'): raise Stop('no merge is in progress')
             if unmerged(): raise Stop('still in conflict: ' + ', '.join(unmerged()))
+            check_lines(*(('HEAD', 'MERGE_HEAD') if a.train else ('MERGE_HEAD', 'HEAD')))
             finish(a.ref, a.train, '')
         else: merge(a.ref, a.train)
     except Stop as e:

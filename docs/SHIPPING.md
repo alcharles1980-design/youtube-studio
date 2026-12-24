@@ -13,7 +13,44 @@
 
 **Trains** (Albert, same card: "Yes, ship in batches (Recommended)"). `bash scripts/ship_train.sh <branch> <branch> ...` or `--ready` (every reviewed branch not yet on main): one `train/` branch, one run of the tests, one merge. A branch that cannot join is named and left. A red train is split in halves until the breaking branch is alone; the others ship. Rhythm: the main chat runs it every 20 minutes while branches are ready, or at once when three are. Nothing schedules it.
 
-**Review after** (Albert, same card: "Yes, review after (Recommended)"). `bash scripts/ship.sh "<title>" --review-after "<what you checked>"`. Allowed only for at most 60 changed lines outside record pages, none in money, render, voice, pictures, publish or upload code, approvals, rules or the checks themselves (the lists are in `scripts/review_after.py`), and no line removed from a test. The debt goes into `ops/review_debt.csv` in the same ship; a second review-after ship is refused until `python3 scripts/review_after.py paid <report> <commit>` records a PASS. Findings are fixed forward. `review_after.py status` shows what is owed.
+**Three tiers of review.** Everything is review first unless a list below names it.
+
+| Tier | What | Allowed | Never (examples) |
+|---|---|---|---|
+| No review (Albert, 23 Dec 2026 about 21:10 ET, question card: records- and docs-only changes ship with no review: "Yes (Recommended)") | every changed file is a record or a plain doc | `sessions/**`, `memory/*.md`, `ops/*.csv`, `learning/**` (.md .jsonl .txt), `evals/` logs (.md .csv .jsonl), `docs/reviews/*.md`, `content/BOARD.md`, `projects/*/STATE.md`; a .md or .txt page under `docs/` that nothing names in AGENTS.md, `.claude/`, `channel/`, `continuity/`, `pipeline/`, `scripts/`, `.github/`, `.githooks/` or `.agent-team.yaml` | `memory/APPROVALS.md`, `ops/asks.yaml`, `learning/LOOP.md`, `evals/golden/`, `AGENTS.md`, `.claude/**`, `channel/**`, `content/_template/**`, this page, `docs/CLOUD_CHECKS.md`, `docs/AGENTS_PARALLEL.md`, `docs/redesign/`, any code or config. `memory/DECISIONS.md` and `ops/*.csv` count only when lines were added at the end |
+| Review after (Albert, 23 Dec 2026 20:28 ET: "Yes, review after (Recommended)") | `ship.sh "<title>" --review-after "<what you checked>"`, at most 60 changed lines outside records and plain docs | a NEW `tests/test_*.py`, a plain doc, `scripts/metrics.py` (`REPORTERS` in `scripts/review_after.py`), none of them holding code that can send or spend | every other file, any edit of an existing test |
+| Review first | everything else | a recorded fresh review | |
+
+**The review owed.** The debt goes into `ops/review_debt.csv` in the same ship. A second review-after ship is refused while one is owed. `python3 scripts/review_after.py paid <report> <commit>` records a PASS; it is refused for a builder (the same rule as `agents.py reviewed`), and a row written by hand closes nothing. A branch that only pays ships with no review and owes nothing new. A debt older than 24 hours stops every ship (the payment itself still goes). `review_after.py status` (also `open --json`), `state.py show` and `session.sh start` show count and age. Findings are fixed forward.
+
+**Failure modes and what catches each.**
+
+| What goes wrong | Caught by |
+|---|---|
+| The same code file changed on main and on the branch | `agents.py` review check, merged here or not |
+| A test switched off by an added line | only new test files ship before review |
+| The fast lane never reviewed | the 24 hour stop, the counts in `state.py show` |
+| A merge cut off half way, lines in git's order | `merge_main.sh --continue` settles first; a re-run repairs |
+| A key in a merge commit, an orphan branch, a deleted file | the pre-push scan of everything pushed; it refuses whenever it cannot read |
+| A train red | split in halves; a stop that is not the branches' code (main red, id push, review owed) blames none |
+| Merged, then main red | the train says MERGED |
+
+**The old push hook, guard by guard.**
+
+| Old guard | Now |
+|---|---|
+| Auto-merge armed refusal (start and end) | kept |
+| Block on main, with its opt-out | kept |
+| Clean copy of the pushed commit | kept |
+| Fast repo test (`check_repo.py --fast`) | moved: GitHub `shard (1..7)` run every file and `ship.sh` waits for that exact commit |
+| Its lints | syntax, MEMORY, append-only, two-round rule, board and rules pages stay in the hook; the rest run in ship preflight and the shards |
+| Its secret scan of the tree | replaced by the scan of everything pushed, before it goes out; the shards still scan the tree |
+| Hook self-tests | moved: GitHub job `hooks` on every pull request |
+| Ship's tested commit skips the checks | kept for the checks, never for the secret scan |
+
+A branch with no pull request gets no test run; it cannot reach main through `ship.sh` without the `test` check.
+
+**Known and left as it is.** `agents.py` identity is a convention (a builder that sets the chat's id can record a review). `merge_main.sh`: main's line endings in record files are rewritten; two rows with identical text count as one; a row main edited in a file the branch never touched is taken silently; `--continue` accepts a staged file that still holds conflict markers. Review-after line limit counts lines, not their length. The secret scan reads added lines only, not commit messages.
 
 **Stuck ships.** An unmergeable pull request stops the ship at once ("merge main"). A red job that failed only in its setup step (apt, pip) is re-run once.
 
