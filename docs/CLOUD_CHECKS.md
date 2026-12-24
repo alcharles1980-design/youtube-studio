@@ -31,9 +31,10 @@ Setting a job up (apt, node, pip) took a median 109 s on every call. The jobs ru
 - **`ci/image.lock`** (digest and input hash) is read from **origin/main**, so a branch cannot choose the image that judges it (`--image-lock REF` for a measurement, printed in the command).
 - **Any doubt means the old way:** other inputs, no lock, the digest gone, a private package, the registry down or slow (cut at 30 s): the job starts from plain `ubuntu:26.04`, installs, and says why. Nothing fails because an image is missing. The job checks the image's hash again before skipping anything. The image is not part of a run's key, so a change in the registry never buys a second job.
 - A job that died on the image: `--again` installs as usual. A check that fails only there: `--again --no-image`.
-- **Publishing:** `.github/workflows/ci-image.yml`, on a push to main that touches an input (or by hand, on main only), with the run's own token. It leaves an image of the same inputs alone.
+- **Publishing:** `.github/workflows/ci-image.yml`, on a push to main that touches an input (or by hand, on main only), with the run's own token. A push leaves an image of the same inputs alone; a start by hand builds it again (new apt and pip versions).
+- **Limit:** only main's workflow is meant to publish, and a fork's change request cannot. A branch of this repo that added its own workflow with `packages: write` could push to the package; jobs are not affected (they run the locked digest), but look at what `ci_image.py lock` pins.
 - **After a change of the inputs** has merged and the workflow is green: `python3 pipeline/ci_image.py lock`, then ship `ci/image.lock`. `tests/test_ci_image.py` turns red while the lock is stale and the newer image exists.
-- **Difference from GitHub:** Python and apt versions are those of the day the image was built (GitHub and the install path resolve them each run). Start the workflow by hand only rebuilds when the inputs changed. Follow-up, not built: a weekly "same result in the image as outside it" run.
+- **Difference from GitHub:** Python and apt versions are those of the day the image was built (GitHub and the install path resolve them each run). Follow-up, not built: a weekly "same result in the image as outside it" run.
 - GitHub's own test jobs do NOT use the image: measured 23 Dec 2026, four jobs each way, first test after a median 37 s in the container against 32 s with the cached apt install.
 - `pictures` has its own image and is unchanged.
 

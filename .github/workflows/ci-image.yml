@@ -25,5 +25,7 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-      - name: Build and push (nothing to do when an image of these inputs exists)
-        run: python3 pipeline/ci_image.py build --push
+      - name: Build and push (a push to main leaves an image of the same inputs alone; a start by hand builds it again)
+        env:
+          EVENT: ${{ github.event_name }}
+        run: python3 pipeline/ci_image.py build --push $([ "$EVENT" = workflow_dispatch ] && echo --force)

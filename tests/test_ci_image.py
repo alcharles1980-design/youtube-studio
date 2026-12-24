@@ -197,6 +197,20 @@ def test_the_job():
     expect(re.search(r'/opt/ys-ci/', (ROOT / 'ci/Dockerfile').read_text()) and m.BUILT == '/opt/ys-ci' and f'{m.BUILT}/venv' in (ROOT / 'ci/Dockerfile').read_text(), 'the job looks where the image puts things')
 
 
+def test_build():
+    """the builder: an image that is there is left alone, unless forced or the registry cannot say"""
+    want = ci_image.inputs_of(HEAD)
+    def built(reg, **kw):
+        ran = []; with_registry(reg, lambda: ci_image.build(HEAD, True, run=lambda cmd, **k: ran.append(cmd), **kw)); return ran
+    expect(built(Registry(want)) == [], 'an image of these inputs exists: nothing is built')
+    for why, reg, kw in (('forced', Registry(want), dict(force=True)), ('none there', Registry(want, '404'), {}), ('the registry is down', Registry(want, '503'), {}), ('the tag holds other inputs', Registry('1' * 64), {})):
+        ran = built(reg, **kw)
+        expect(len(ran) == 1 and '--push' in ran[0] and f'{ci_image.LABEL}={want}' in ran[0], f'{why}: built, labelled with the inputs: {ran}')
+    def fail(cmd, **k): raise subprocess.CalledProcessError(1, cmd)
+    try: with_registry(Registry(want, '404'), lambda: ci_image.build(HEAD, True, run=fail)); expect(False, 'a failed docker build must raise, so the workflow goes red')
+    except subprocess.CalledProcessError: pass
+
+
 def test_only_main_publishes():
     flows = {p.name: yaml.safe_load(p.read_text()) for p in (ROOT / '.github/workflows').glob('*.yml')}
     w = flows['ci-image.yml']; on = w.get('on', w.get(True))

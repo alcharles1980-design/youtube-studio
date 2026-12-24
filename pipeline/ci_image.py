@@ -3,7 +3,7 @@
 the image, the lock or the registry means the job installs as before, and says so.
 
   python3 pipeline/ci_image.py inputs          the input hash of HEAD
-  python3 pipeline/ci_image.py build [--push]  build the image of HEAD (.github/workflows/ci-image.yml, on main)
+  python3 pipeline/ci_image.py build [--push] [--force]  build the image of HEAD (.github/workflows/ci-image.yml, on main)
   python3 pipeline/ci_image.py lock [--tag T]  write ci/image.lock from the registry (default tag inputs-<hash of HEAD>)
   python3 pipeline/ci_image.py check           exit 1 when ci/image.lock is damaged, or stale although an image of HEAD's inputs exists
 
@@ -154,11 +154,11 @@ def write_context(folder, files, args):
     (pathlib.Path(folder) / 'inputs.sha256').write_text(inputs_hash(files, args) + '\n')
 
 
-def build(sha, push, tag_prefix='inputs', run=subprocess.run):
-    """-> the image's tag. With push, an image of these inputs that is already there is left alone."""
+def build(sha, push, tag_prefix='inputs', run=subprocess.run, force=False):
+    """-> the image's tag. With push, an image of these inputs that is already there is left alone (force: build it again)."""
     files, args = context(sha); want = inputs_hash(files, args)
     tag = f'{tag_prefix}-{want[:32]}'; ref = f'{HOST}/{NAME}:{tag}'
-    if push:
+    if push and not force:
         try:
             digest, label = bounded(lambda: image_info(tag))
             if label == want: print(f'already built: {ref} ({digest})'); return tag
@@ -179,13 +179,13 @@ def write_lock(digest, want):
 
 def main(argv):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('cmd', choices=('inputs', 'build', 'lock', 'check')); a.add_argument('--push', action='store_true'); a.add_argument('--tag', default='')
+    a.add_argument('cmd', choices=('inputs', 'build', 'lock', 'check')); a.add_argument('--push', action='store_true'); a.add_argument('--force', action='store_true'); a.add_argument('--tag', default='')
     o = a.parse_args(argv)
     sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
     try:
         sha = git('rev-parse', 'HEAD').stdout.strip()
         if o.cmd == 'inputs': print(inputs_of(sha))
-        elif o.cmd == 'build': print(build(sha, o.push))
+        elif o.cmd == 'build': print(build(sha, o.push, force=o.force))
         elif o.cmd == 'lock':
             want = inputs_of(sha); digest, label = bounded(lambda: image_info(o.tag or f'inputs-{want[:32]}'))
             if label != want: raise Unusable('that image was built from other inputs than HEAD\'s: lock not written')
