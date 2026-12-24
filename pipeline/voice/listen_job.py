@@ -1,4 +1,4 @@
-"""The listen-back INSIDE a Hugging Face CPU job (started by pipeline/voice/listen_cloud.py; plan item P14, docs/VOICE_SPEED.md). It runs the repo's own
+"""The listen-back INSIDE a Hugging Face CPU job (started by pipeline/voice/listen_cloud.py; docs/VOICE_SPEED.md). It runs the repo's own
 pipeline/qa/listen_check.py, unchanged, over the narration the launcher uploaded to the dataset: the full pass and the close listen of each part.
 It fails the job (never a partial pass) when a file is not the one that was launched, the pitch tool is missing, or any report is not written.
 Env: RUN_DIR (the run's folder on the dataset), SPEC (json: parts, {part: [modes]}; sha, {file name: sha256}), RUN_TAG."""

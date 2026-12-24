@@ -1,4 +1,4 @@
-"""The listen-back check as a Hugging Face CPU job (plan item P14, 23 Dec 2026; docs/VOICE_SPEED.md). Its reports are the record.
+"""The listen-back check as a Hugging Face CPU job (23 Dec 2026; docs/VOICE_SPEED.md). Its reports are the record.
 usage: python3 pipeline/voice/listen_cloud.py content/<video> [--audio DIR] [--parts hook,body] [--go] [--wait S] [--timeout S] [--again]
   After the takes are collected and assembled: DIR (default content/<video>/voice) holds hook.wav + hook_sentences.json and body.wav + body_sentences.json.
   Without --go a dry run. With --go the narration and the checker go to the dataset and ONE cpu-upgrade job runs pipeline/qa/listen_check.py on them (full pass and

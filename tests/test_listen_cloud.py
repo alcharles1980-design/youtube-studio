@@ -1,4 +1,4 @@
-"""The listen-back as a cloud job (plan item P14): the real listen_cloud.py, listen_job.py and listen_check.py run in a scratch copy with a FAKE HUB and FAKE
+"""The listen-back as a cloud job: the real listen_cloud.py, listen_job.py and listen_check.py run in a scratch copy with a FAKE HUB and FAKE
 SPEECH LIBRARIES (real ffmpeg); nothing is launched and nothing is spent. Run: python3 tests/test_listen_cloud.py"""
 import ast, atexit, csv, json, os, pathlib, shutil, site, subprocess, sys, tempfile, wave
 ROOT = pathlib.Path(__file__).resolve().parent.parent
