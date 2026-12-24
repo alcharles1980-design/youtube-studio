@@ -201,6 +201,7 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         if last:
             close_superseded(api, [r for r in mine if launched(r) < launched(last)], last)
             running = last['state'] == 'open' and last['stage'] not in paidjob.TERMINAL
+            if not o.again: note_later_launch(key, launched, last)
             if running or not o.again: return last
         from huggingface_hub import get_token
         token = get_token()
@@ -208,6 +209,7 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         nonce = None if mode == 'pictures' else secrets.token_hex(8)      # not in the key: the same check is the same job
         if nonce: spec['nonce'] = nonce
         def create(tag, labels):
+            o.sent = True      # from here a job may exist: no message of this call may then ask for --again once more
             if nonce: labels = dict(labels, **{NONCE_LABEL: nonce})      # the label is what collect reads: it survives a lost record
             with time_limit('the launch'):      # cut off here = a lost reply: paidjob keeps the launch mark, adopts the job if one was made, never launches again by itself
                 return api.run_job(image=image, command=['bash', '-c', BOOT, source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={} if nonce else {'HF_TOKEN': token}, timeout=timeout, labels=labels)      # a job that prints its result uses no token: it is given none
@@ -243,6 +245,22 @@ def close_superseded(api, older, last):
             with time_limit(f"the job of run {r['tag']}", 2): r = paidjob.resolve(api, r)
         except (Exception, HubSilent): continue
         if r['state'] == 'open' and r['stage'] == 'COMPLETED': paidjob._close(r, 'COMPLETED', reason=f"superseded by run {last['tag']}")
+
+
+def note_later_launch(key, launched, last):
+    """the plain command shows the newest run that has a job: a launch made after it that has none is said, so the earlier result is not taken for the new run's"""
+    for r in paidjob.records(KIND):
+        if r['key'] != key or r.get('job_id') or r['state'] == 'open' or launched(r) <= launched(last): continue
+        if r['stage'] == 'NEVER_LAUNCHED': print(f"NOTE: the run you asked for with --again never started (run {r['tag']}): this is the earlier run's result; add --again to start it.")
+        else: print(f"NOTE: run {r['tag']}, launched after this one, was abandoned and the hub never listed its job: this is the earlier run's result.")
+
+
+def missing_note(rec):
+    """'' or what to say of a run whose job the hub answers 404 for, while that is not yet taken as gone"""
+    r = paidjob.find(tag=rec['tag']) or rec
+    if r['state'] != 'open' or r.get('missing_since') is None: return ''
+    return (f"no verdict: the hub answers HTTP 404 for job {r['job_id']} (run {r['tag']}), first {(time.time() - r['missing_since']) / 60:.0f} min ago. One 404 proves nothing, so the run stays open; "
+            f"it is taken as gone if the hub still answers 404 {paidjob.GONE_AFTER_S // 60} min after the first. Run the same command again then (nothing is launched before that).")
 
 
 def job_source(): return (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
@@ -287,7 +305,11 @@ def launch_shards(api, o, sha, branch, url):
 
 def say(o, text):
     """print a message of this command. With --again, "the same command" would launch (and pay for) a new job once the run has ended: every such advice says to leave it off"""
-    print(str(text).replace('the same command again', 'the same command again without --again') if o.again else text)
+    text = str(text)
+    if o.again and 'the same command again' in text:
+        text = text.replace('the same command again', 'the same command again without --again')
+        if not o.sent: text += '\nNo new run was started by this call: once that has shown where things stand, add --again for one.'
+    print(text)
 
 
 def merge(files, results, n):
@@ -308,6 +330,8 @@ def suite_in_shards(api, o):
     done = [(wait(api, rec, max(0, end - time.time())), rec, check) for rec, check in jobs]
     running = [check for d, _, check in done if d is None]
     if running:
+        for d, rec, _ in done:
+            if d is None and missing_note(rec): say(o, missing_note(rec))
         say(o, f'STILL RUNNING: {len(running)} of {n} shards ({", ".join(running)}). Run the same command again; it does not launch another.'); return 3
     results, folders, recs, broken = {}, {}, [], []
     for d, _, check in done:
@@ -365,10 +389,12 @@ def time_limit(what, times=1, words='no answer'):
     old = signal.signal(signal.SIGALRM, stop); t0 = time.monotonic()      # setitimer, not alarm: whole seconds, put back after each short inner call, cut a total early or never
     outer = signal.setitimer(signal.ITIMER_REAL, seconds)[0]
     if outer and outer <= seconds: signal.signal(signal.SIGALRM, old); signal.setitimer(signal.ITIMER_REAL, outer)      # the outer limit ends first: its alarm and its words stand
+    late = False
     try: yield
+    except GeneratorExit: late = True; raise      # a cut landed between the block and this code, so it is closed later by the collector: the blocks around it have put things back already
     finally:
-        signal.setitimer(signal.ITIMER_REAL, 0); signal.signal(signal.SIGALRM, old)
-        if outer: signal.setitimer(signal.ITIMER_REAL, max(0.001, outer - (time.monotonic() - t0)))      # the outer limit goes on
+        if not late: signal.setitimer(signal.ITIMER_REAL, 0); signal.signal(signal.SIGALRM, old)
+        if not late and outer and not (sys.exc_info()[0] and time.monotonic() - t0 >= outer): signal.setitimer(signal.ITIMER_REAL, max(0.001, outer - (time.monotonic() - t0)))      # the outer limit goes on, unless its cut is already on its way
 
 
 def nonce_of(api, rec):
@@ -379,7 +405,7 @@ def nonce_of(api, rec):
     except (Exception, HubSilent) as e:
         if getattr(getattr(e, 'response', None), 'status_code', 0) == 404: return None, None      # not by the text: a job id may hold "404"
         raise NoVerdict(f"the job of run {rec['tag']} could not be read ({type(e).__name__}): run the same command again (nothing is launched)")
-    labels = job.labels or {}
+    labels = getattr(job, 'labels', None) or {}      # an empty answer is not this job's either
     if labels.get('ys_run') != rec['tag']: raise NoVerdict(f"the hub's answer about job {rec['job_id']} does not carry the labels of run {rec['tag']}: run the same command again (nothing is launched)")
     return labels.get(NONCE_LABEL), paidjob.stage_of(job)
 
@@ -407,7 +433,7 @@ def settle(rec, stage):
     with paidjob.locked():
         r = paidjob.find(tag=rec['tag']) or rec
         if r['state'] == 'open': paidjob.done(r)
-        elif r.get('stage') == 'NO_OUTPUT' or (r.get('stage') == 'DELETED' and stage == 'COMPLETED'): r.update(stage=stage or 'COMPLETED', fetched=True, reason=''); paidjob.save(r)
+        elif r.get('stage') == 'NO_OUTPUT' or (r.get('stage') == 'DELETED' and stage == 'COMPLETED') or (r.get('stage') == 'COMPLETED' and not r.get('fetched')): r.update(stage=stage or 'COMPLETED', fetched=True, reason=''); paidjob.save(r)
 
 
 def unbound(res, rec, check, sha, stage):
@@ -437,7 +463,7 @@ def collect_log(api, rec, nonce, check, sha, folder, stage):
             return res, folder
     tail = '\n  '.join(l[:300] for l in lines[-30:] if not l.startswith((nonce, 'YS-RESULT-')))      # the marker lines carry the nonce: not repeated in a message people paste
     head = f"run {rec['tag']} (job {rec['job_id']}, {stage}): {why}. "      # the stage the hub gives now: the record may hold an old answer
-    if refused or rec.get('abandoned'): raise NoVerdict(head + ('' if refused else 'This run was abandoned. ') + f"Reading it again gives the same: fix the cause, then add --again to launch a new one. Last job log lines:\n  {tail}")
+    if refused or (rec.get('abandoned') and stage != 'COMPLETED'): raise NoVerdict(head + ('' if refused else 'This run was abandoned. ') + f"Reading it again gives the same: fix the cause, then add --again to launch a new one. Last job log lines:\n  {tail}")
     raise NoVerdict(head + f"Run the same command again: reading the log costs nothing and launches nothing. Last job log lines:\n  {tail}\nIf the job itself broke (the lines say why), fix the cause and add --again to launch a new one.")
 
 
@@ -461,7 +487,7 @@ def collect(api, rec, check, sha):
         shutil.rmtree(base / d / 'pack', ignore_errors=True)
         names = res.get('pack') or []
         print(f"pictures pack of run {rec['tag']}: fetching {len(names)} files one at a time", flush=True)
-        with time_limit('the pictures pack, all its files together (a pack that needs longer: YS_HUB_LIMIT above 90 gives it more)', PACK_TIMES, 'not finished'):
+        with time_limit(f"the pictures pack, all its files together (a pack that needs longer: YS_HUB_LIMIT above {int(os.environ.get('YS_HUB_LIMIT') or HUB_LIMIT)} gives it more)", PACK_TIMES, 'not finished'):
             for name in names:      # only this run's files, one by one: snapshot_download answers an unreachable hub with the folder as it is
                 try: get(name)
                 except Exception as e:
@@ -470,11 +496,14 @@ def collect(api, rec, check, sha):
         settle(rec, stage)
         return res, base / d
     if rec['state'] == 'open' and rec['stage'] == 'COMPLETED' and stage == 'COMPLETED': paidjob.done(rec, False, 'the job completed but left no result')      # only when the hub itself showed the job, without a nonce label
-    if stage is None: raise NoVerdict(f"run {rec['tag']}: the hub does not know job {rec['job_id']} (HTTP 404) and the dataset holds no result of it. If the job is new, run the same command again (nothing is launched, the run stays as it is); a job older than about a month is gone: add --again.")
+    if stage is None:
+        ended = (paidjob.find(tag=rec['tag']) or rec)['state'] != 'open'      # one 404 closes nothing: an open record stays open, and only a closed run may be launched anew
+        raise NoVerdict(f"run {rec['tag']}: the hub does not know job {rec['job_id']} (HTTP 404) and the dataset holds no result of it. " + ('The run is closed: add --again to launch a new one.' if ended else 'The run stays as it is: run the same command again (nothing is launched).'))
+    if stage not in paidjob.TERMINAL: raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {stage}) has saved no result yet: run the same command again (nothing is launched)")
     try:
         with time_limit(f"the log of job {rec['job_id']}"): lines = list(api.fetch_job_logs(job_id=rec['job_id']))[-30:]
     except (Exception, HubSilent) as e: lines = [f'(job log not readable: {type(e).__name__})']
-    raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result. Last job log lines:\n  " + '\n  '.join(str(l).rstrip() for l in lines) + '\nFix the cause, then add --again to launch a new one.')
+    raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {stage}) left no result. Last job log lines:\n  " + '\n  '.join(str(l).rstrip() for l in lines) + '\nRun the same command again first: it asks the hub anew and launches nothing. If it says the same, fix the cause and add --again to launch a new one.')
 
 
 def booked(rec):
@@ -503,9 +532,9 @@ def main(argv, api=None):
     a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=WAIT_S); a.add_argument('--again', action='store_true')
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
-    o = a.parse_args(argv)
+    o = a.parse_args(argv); o.sent = False      # sent: this call has asked the hub for a job
     limit = os.environ.get('YS_HUB_LIMIT')
-    if limit and not (re.fullmatch(r'[0-9]{1,5}', limit) and int(limit) > 0): print(f'no verdict: YS_HUB_LIMIT={limit!r} must be a whole number of seconds above 0'); return 2
+    if limit and not (re.fullmatch(r'[0-9]{1,5}', limit) and int(limit) > 0): print(f'no verdict: YS_HUB_LIMIT={limit!r} must be a whole number of seconds, 1 to 99999'); return 2
     try:
         if api is None:
             os.environ['HF_HUB_DISABLE_XET'] = '1'      # before huggingface_hub is first imported, and only in this command (a cloud render imports this file): xet downloads are native code; plain HTTP is what the limits were tried on
@@ -517,7 +546,7 @@ def main(argv, api=None):
         rec, check, sha = launch(api, o)
         done = wait(api, rec, o.wait)
         if done is None:
-            say(o, f"STILL RUNNING: job {rec['job_id']} (run {rec['tag']}). Run the same command again; it does not launch another."); return 3
+            say(o, missing_note(rec) or f"STILL RUNNING: job {rec['job_id']} (run {rec['tag']}). Run the same command again; it does not launch another."); return 3
         res, folder = collect(api, done, check, sha)
         return report(res, paidjob.find(tag=done['tag']) or done, folder)
     except NoVerdict as e: say(o, e); return 2

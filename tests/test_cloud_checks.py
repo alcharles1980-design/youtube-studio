@@ -1,7 +1,7 @@
 """pipeline/cloud_checks.py (heavy checks on a Hugging Face CPU job) and pipeline/cloudjobs/run_check.py (the program in the job). FAKE HUB ONLY: the tool runs as its real command
 line in a scratch git repo with its own origin, with a stand-in `huggingface_hub` first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent.
 Run: python3 tests/test_cloud_checks.py"""
-import atexit, contextlib, csv, importlib.util, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time, types
+import atexit, contextlib, csv, importlib.util, io, json, os, pathlib, re, shutil, signal, subprocess, sys, tempfile, time, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 FAKE = r'''
@@ -18,6 +18,7 @@ def get_token(): return 'fake-secret-token'
 class RepositoryNotFoundError(Exception): response = types.SimpleNamespace(status_code=404)
 def _http(code, words):      # every stand-in hub error carries a status code: what the code may judge by. The words are noise on purpose
     e = OSError(words); e.response = types.SimpleNamespace(status_code=code); return e
+def _gone(i): return i in _word('gone', '').split()
 def _hang(n):
     if _word('hang', '') == n: time.sleep(20)
 def _job(j): return types.SimpleNamespace(id=j['id'], labels={k: v for k, v in j['labels'].items() if not (k == 'ys_nonce' and _word('old', ''))}, status=types.SimpleNamespace(stage=_word('stage', 'COMPLETED')), durations=types.SimpleNamespace(running_secs=600), started_at=None, finished_at=None)
@@ -28,19 +29,27 @@ class HfApi:
         if _word('refuse', ''): raise _http(402, 'no credit')      # the hub refuses to make the job
         _hang('run_job'); jobs = _load('jobs.json', []); j = dict(id='%024x' % (len(jobs) + 1), labels=k['labels'], image=k['image'], command=k['command'], env=k['env'], secrets=k['secrets'], timeout=k['timeout'], flavor=k['flavor']); jobs.append(j); _save('jobs.json', jobs)
         if os.environ.get('FAKE_CRASH'): os._exit(9)                                   # the process dies after the hub made the job, before the record got its id
+        if _word('losereply', ''): raise _http(503, 'bad gateway')      # the job is made; the answer is an error that is no refusal and no silence
         return _job(j)
     def list_jobs(self, labels=None, **k):
         _hang('list_jobs'); n = _load('lists.json', 0) + 1; _save('lists.json', n)
+        odd = _word('listodd', '')
+        if odd == 'empty': return []
+        if odd: raise _http(int(odd), 'list failed')
         if _word('listhang', '') == str(n): time.sleep(600)      # the hub answers the first list and never the next (paidjob.start asks again)
-        return [_job(j) for j in _load('jobs.json', []) if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
+        return [_job(j) for j in _load('jobs.json', []) if not _gone(j['id']) and all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
     def inspect_job(self, *, job_id):
         n = _load('inspects.json', 0) + 1; _save('inspects.json', n); w = _word('inspect', '')
         if w == 'down': raise _http(503, 'hub down')
         if w == 'hang%d' % n: time.sleep(600)
         if w == '404at%d' % n: raise _http(404, 'job not found')
         if w == 'text404at%d' % n: raise _http(500, 'timed out: /api/jobs/me/65a404b0')      # a job id may hold "404"
+        if w == '404': raise _http(404, 'job not found')
+        if w == 'text404': raise _http(500, 'timed out: /api/jobs/me/65a404b0')
+        if w == 'hang': time.sleep(600)
+        if w == 'empty': return types.SimpleNamespace(id=job_id)
         for j in _load('jobs.json', []):
-            if j['id'] == job_id:
+            if j['id'] == job_id and not _gone(job_id):
                 job = _job(j)
                 if w == 'nolabels': job.labels = None
                 return job
@@ -54,6 +63,8 @@ class HfApi:
         calls = _load('fetches.json', 0) + 1; _save('fetches.json', calls)
         if kind == 'down' or damage == 'fetch': raise _http(503, 'network down')
         if damage == 'hang': time.sleep(600)
+        if damage == 'gonelog': raise _http(404, 'job not found')
+        if damage == 'emptylog': return []
         if kind == 'none' or 'nonce' not in s: return ['the container ran out of memory']
         ns = {'__name__': 'in_job'}; exec(compile(j['command'][3], 'run_check', 'exec'), ns)
         res = _result(kind, s)
@@ -621,20 +632,19 @@ def test_a_newer_run_closes_the_older_one_it_supersedes():
 
 def test_one_404_at_the_poll_does_not_leave_the_record_saying_deleted():
     """review 2 part A, R2A-3: one HTTP 404 at the stage poll closed the record DELETED; the PASS was read and the record went on saying DELETED"""
-    R = Repo(); R.set('inspect', '404at1'); rc, out = R.tests(); rec = R.records()[0]
+    R = Repo(); R.set('inspect', '404at1'); R.tests(); rc, out = R.tests(); rec = R.records()[0]
     expect(rc == 0 and (rec['stage'], rec['fetched']) == ('COMPLETED', True), f'the result was read: the record says so: rc {rc}, {rec["stage"]} {rec["fetched"]}: {out[-300:]}')
-    R = Repo(); R.set('inspect', '404at1'); R.set('damage', 'noend'); rc, out = R.tests()
+    R = Repo(); R.set('inspect', '404at1'); R.set('damage', 'noend'); R.tests(); rc, out = R.tests()
     expect(rc == 2 and 'DELETED' not in out, f'the message gives the stage the hub gives now: rc {rc}: {out[-500:]}')
 
 
 def test_after_again_the_advice_never_leads_to_a_second_launch():
     """with --again, "run the same command again" launches (and pays) a new job once the run has ended: every such message has to say to leave --again off"""
-    def told(out): return 'same command again without --again' in out and out.count('same command again') == out.count('same command again without --again')
-    last = lambda out: out[out.rfind('\nno verdict') + 1:]      # paidjob prints its own line before the client's closing one
+    def told(out): return 'same command again without --again' in out and out.count('same command again') == out.count('same command again without --again')      # the WHOLE output, paidjob's lines too
     R = Repo(); R.set('stage', 'RUNNING'); rc, out = R.tests('--again'); expect(rc == 3 and told(out), f'still running: rc {rc}: {out[-400:]}')
     R = Repo(); R.set('damage', 'noend'); rc, out = R.tests('--again'); expect(rc == 2 and told(out), f'no verdict: rc {rc}: {out[-600:]}')
     R = Repo(); R.set('hang', 'list_jobs'); rc, out = R.tests('--again', YS_HUB_LIMIT='1'); expect(rc == 2 and told(out), f'a silent hub: rc {rc}: {out[-400:]}')
-    R = Repo(); (R.hub / 'jobs.json').write_text('{'); rc, out = R.tests('--again'); expect(rc == 2 and told(last(out)), f'any other error: rc {rc}: {out[-400:]}')
+    R = Repo(); (R.hub / 'jobs.json').write_text('{'); rc, out = R.tests('--again'); expect(rc == 2 and told(out), f'any other error: rc {rc}: {out[-400:]}')
     R = Repo(); d = R.r / '.git/ys_paid_runs'; R.tests(); rec = R.records()[0]; rec.update(job_id=None, state='open', stage=None, launching='x'); (d / (rec['tag'] + '.json')).write_text(json.dumps(rec)); (R.hub / 'jobs.json').unlink()
     rc, out = R.tests('--again'); expect(rc == 2 and 'abandon' in out, f'a launch that may exist stops: rc {rc}: {out[-400:]}')
     R = shard_repo(); R.set('stage', 'RUNNING'); rc, out = R.run('suite', '--again'); expect(rc == 3 and told(out), f'suite still running: rc {rc}: {out[-400:]}')
@@ -647,12 +657,179 @@ def test_after_again_the_advice_never_leads_to_a_second_launch():
     expect(rc == 2 and told(buf.getvalue()), f'a Stop: rc {rc}: {buf.getvalue()}')
 
 
+def advice(out):
+    """every line of the WHOLE output that tells the reader to run or add something -> [(what to do, the line)]; a line that speaks of running again and fits none is 'unknown'"""
+    got = []
+    for l in out.split('\n'):
+        do = []
+        if 'same command again without --again' in l: do.append('plain')
+        if re.search(r'same command again(?! without)', l): do.append('same')
+        if re.search(r'(?i)\badd --again', l): do.append('add')
+        if re.search(r'fetch (it|its results)', l): do.append('plain')
+        if 'run the command again (if it had already' in l: do.append('plain')
+        if not do and not re.search(r'paidjob\.py (abandon|reconcile|status)|abandon again', l) and re.search(r'(?i)\bagain\b|\bretry\b|\brerun\b|\brun (it|this|the)\b', l): do.append('unknown')
+        got += [(d, l.strip()) for d in do]
+    return got
+
+
+def jobs_made(R): return [j for j in R.jobs() if j['id'] not in ((R.hub / 'gone').read_text().split() if (R.hub / 'gone').exists() else [])]
+
+
+def hub_word(R, name, word):
+    if word is None: (R.hub / name).unlink(missing_ok=True)
+    else: R.set(name, word)
+
+
+def newest_state(R, row, older):
+    """leave the newest record of the check in one state of the record-state grid"""
+    na = ('--again',) if older else ()
+    d = R.r / '.git/ys_paid_runs'
+    def launch(**env): return R.tests(*na, **env)
+    def running(): hub_word(R, 'stage', 'RUNNING'); launch()
+    def newest():
+        if not older: return R.records()[0]
+        return next(r for r in R.records() if r['job_id'] == '000000000000000000000002')
+    def cut(launching):
+        running(); hub_word(R, 'stage', None); r = newest(); hub_word(R, 'gone', r['job_id'])
+        r.update(job_id=None, state='open', stage=None, launching=launching, actual_written=False, actual_usd=None); (d / (r['tag'] + '.json')).write_text(json.dumps(r))
+    if older: R.tests(); time.sleep(1.1); hub_word(R, 'result', 'fail')
+    if row == 'running': running()
+    elif row == 'ended, unread': running(); hub_word(R, 'stage', None)
+    elif row == 'closed, read': launch()
+    elif row == 'ERROR': hub_word(R, 'stage', 'ERROR'); launch()
+    elif row == 'abandoned': running(); hub_word(R, 'stage', 'CANCELED'); R.abandon()
+    elif row == 'DELETED by one 404': hub_word(R, 'inspect', '404at%d' % (R.count('inspects.json') + 1)); running(); hub_word(R, 'stage', None); hub_word(R, 'inspect', None)
+    elif row == 'NO_OUTPUT':
+        running(); hub_word(R, 'stage', None); r = newest(); r.update(state='closed', stage='NO_OUTPUT', actual_written=True, actual_usd=0.005); (d / (r['tag'] + '.json')).write_text(json.dumps(r))
+    elif row == 'refused at launch': hub_word(R, 'refuse', '1'); launch(); hub_word(R, 'refuse', None)
+    elif row == 'cut, abandoned': cut('x'); R.abandon()
+    elif row == 'cut, not abandoned': cut('x')
+    elif row == 'cut, job made': launch(FAKE_CRASH='1')
+    elif row == 'killed before launch': cut(None)
+    elif row == 'abandoned unlisted job, listed later': cut('x'); R.abandon(); hub_word(R, 'gone', None)
+    elif row == 'job gone from the hub': running(); hub_word(R, 'stage', None); hub_word(R, 'gone', newest()['job_id'])
+    else: raise ValueError(row)
+
+
+def test_a_run_abandoned_after_its_job_completed_is_read_again_not_paid_again():
+    """review 3 part A, R3A-2: one failed log fetch and the message said reading it again gives the same: add --again"""
+    R = Repo(); R.set('stage', 'RUNNING'); R.tests(); hub_word(R, 'stage', None); R.abandon(); R.set('damage', 'fetch')
+    rc, out = R.tests(); expect(rc == 2 and 'Run the same command again' in out and 'gives the same' not in out, f'rc {rc}: {out[-600:]}')
+    hub_word(R, 'damage', None); rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'the next read gives the verdict: rc {rc}: {out[-300:]}')
+
+
+def test_a_record_closed_unfetched_says_fetched_once_its_result_is_read():
+    """review 3 part A, R3A-3"""
+    R = Repo(); R.set('stage', 'RUNNING'); R.tests(); hub_word(R, 'stage', None); hub_word(R, 'refuse', '1'); R.tests('--again'); hub_word(R, 'refuse', None)
+    rc, out = R.tests(); rec = next(r for r in R.records() if r['job_id'])
+    expect(rc == 0 and (rec['fetched'], rec['reason']) == (True, ''), f'rc {rc}: {rec["state"]} {rec["stage"]} {rec["fetched"]} {rec.get("reason")!r}: {out[-300:]}')
+
+
+def test_paidjobs_own_lines_name_the_callers_switch():
+    """paidjob.py is every paid job's: after a lost reply it names the switch of the caller that has it on, and the lock's Stop cannot read as "launch again" either"""
+    for kind, again, say in (('voice', True, 'again without --again, it adopts'), ('tail', True, 'again without YS_TAIL_AGAIN=1, it adopts'), ('wan', False, 'run the same command again, it adopts')):
+        R = Repo(); R.set('losereply', '1')
+        code = ('import sys; sys.path.insert(0, "pipeline"); import paidjob; from huggingface_hub import HfApi; api = HfApi()\n'
+                f'paidjob.start(api, kind={kind!r}, video="youtube-studio", key="k", items=["i"], flavor="cpu-upgrade", price_h=0.03, timeout=600, est=0.01, what="w", again={again}, '
+                'create=lambda tag, labels: api.run_job(labels=labels, image="i", command=[], env={}, secrets={}, timeout=600, flavor="cpu-upgrade"))')
+        e = dict(os.environ, PYTHONPATH=str(R.d / 'fake'), FAKE_HUB=str(R.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(R.d / 'home'))
+        out = subprocess.run([sys.executable, '-c', code], cwd=R.r, env=e, capture_output=True, text=True, timeout=60).stdout
+        expect(say in out and ('without' in out) == again, f'{kind}, again={again}: {out[-400:]}')
+    c = client(); p = c.paidjob; d = pathlib.Path(tempfile.mkdtemp(prefix='ys_lock_')); atexit.register(shutil.rmtree, d, True)
+    real = (p.state_dir, p.LOCK_WAIT)
+    import fcntl
+    try:
+        p.state_dir = lambda: d; p.LOCK_WAIT = 0
+        with open(d / 'paid.lock', 'a+') as held:
+            fcntl.flock(held, fcntl.LOCK_EX)
+            try:
+                with p.locked(): said = 'the lock was had'
+            except p.Stop as e: said = str(e)
+    finally: p.state_dir, p.LOCK_WAIT = real
+    expect([x[0] for x in advice(said)] == ['plain'] and 'leave off its run-again switch: --again, or YS_TAIL_AGAIN=1' in said, said)
+
+
+def untouched(R, what, out, jobs):
+    """no verdict and nothing done: every record still open, no cost booked, no advice to launch anew, no new job"""
+    recs = R.records()
+    expect(len(jobs_made(R)) == jobs, f'{what}: {len(jobs_made(R))} jobs, not {jobs}: {out[-400:]}')
+    expect(all(r['state'] == 'open' for r in recs) and not [r for r in R.rows() if 'ACTUAL' in r['what']], f'{what}: a record was closed or a cost booked: {[(r["state"], r["stage"]) for r in recs]}: {out[-400:]}')
+    expect(not verdicts(out) and 'add --again' not in out.lower() and 'DELETED' not in out, f'{what}: {out[-500:]}')
+
+
+def aged(R, seconds):
+    d = R.r / '.git/ys_paid_runs'
+    for r in R.records():
+        if r.get('missing_since'): r['missing_since'] -= seconds; (d / (r['tag'] + '.json')).write_text(json.dumps(r))
+
+
+def test_a_job_is_gone_only_after_404s_fifteen_minutes_apart():
+    for path, cmd in (('tests', ('tests', 'tests/test_a.py')), ('pictures', ('pictures', f'content/{NAME}'))):
+        R = Repo(); R.set('stage', 'RUNNING'); R.set('result', 'none'); R.run(*cmd); R.set('inspect', '404')
+        for _ in (1, 2):
+            rc, out = R.run(*cmd); untouched(R, f'{path}, 404 asked at once', out, 1); expect(rc == 3 and '404' in out and 'taken as gone' in out, f'{path}: rc {rc}: {out[-400:]}')
+        aged(R, 890); rc, out = R.run(*cmd); untouched(R, f'{path}, 404 after 890 s', out, 1)
+        aged(R, 20); rc, out = R.run(*cmd); rec = R.records()[0]; act = [r for r in R.rows() if 'ACTUAL' in r['what']]
+        expect(rc == 2 and (rec['state'], rec['stage']) == ('closed', 'DELETED') and len(act) == 1 and 'add --again' in out and len(R.jobs()) == 1, f'{path}, 404 after 910 s: rc {rc}, {rec["state"]} {rec["stage"]}, {len(act)} rows: {out[-500:]}')
+    R = Repo(); R.set('stage', 'RUNNING'); R.tests(); R.set('inspect', '404'); R.tests(); aged(R, 1000); hub_word(R, 'inspect', None); R.tests(); R.set('inspect', '404'); rc, out = R.tests()
+    untouched(R, 'an answer in between starts the count again', out, 1)
+    R = Repo(); R.set('stage', 'RUNNING'); R.tests(); R.set('inspect', '404'); tag = R.records()[0]['tag']
+    e = dict(os.environ, PYTHONPATH=str(R.d / 'fake'), FAKE_HUB=str(R.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(R.d / 'home'))
+    pj = lambda *a: subprocess.run([sys.executable, str(R.r / 'pipeline/paidjob.py'), *a], capture_output=True, text=True, timeout=60, cwd=R.r, env=e)
+    for a in (('abandon', tag), ('reconcile',)):
+        p = pj(*a); untouched(R, f'paidjob.py {a[0]} on one 404', p.stdout, 1); expect(p.returncode == (1 if a[0] == 'abandon' else 0) and 'Traceback' not in p.stderr, f'{a[0]}: rc {p.returncode}: {p.stderr[-300:]}')
+    aged(R, 1000); p = pj('abandon', tag); expect(p.returncode == 0 and R.records()[0]['state'] == 'closed', f'gone for 1000 s: abandon closes it: {p.stdout[-300:]}')
+
+
+def test_a_new_run_that_never_started_is_said_beside_the_earlier_result():
+    """review 3 fresh, F3-3: --again cut before the launch, then the plain command showed the earlier PASS as if it were the answer"""
+    R = Repo(); R.tests(); time.sleep(1.1)
+    R.set('listodd', '503'); rc, out = R.tests('--again'); expect(rc == 2 and 'No new run was started' in out and len(R.jobs()) == 1, f'cut before any record: {out[-500:]}')
+    hub_word(R, 'listodd', None); R.set('refuse', '1'); R.tests('--again'); hub_word(R, 'refuse', None)
+    rc, out = R.tests(); expect(rc == 0 and 'never started' in out and 'add --again to start it' in out and out.index('never started') < out.index('PASS:'), f'refused: rc {rc}: {out[-600:]}')
+    R = Repo(); R.tests(); time.sleep(1.1); R.set('losereply', '1'); rc, out = R.tests('--again'); expect('No new run was started' not in out, f'a job may exist: never told to add --again: {out[-500:]}')
+    R = Repo(); newest_state(R, 'cut, abandoned', True); rc, out = R.tests()
+    expect('never listed its job' in out and 'add --again' not in out, f'abandoned unseen, a job may exist: {out[-600:]}')
+    R = Repo(); R.tests(); rc, out = R.tests(); expect('NOTE:' not in out, f'no later launch, no note: {out[-300:]}')
+
+
+def test_a_limit_that_has_fired_does_not_fire_a_second_time():
+    """review 3 fresh, F3-5: an outer limit that fired inside an inner block was armed again for 1 ms and cut whatever cleaned up next"""
+    c = client(); old = os.environ.get('YS_HUB_LIMIT'); os.environ['YS_HUB_LIMIT'] = '1'; got = []
+    try:
+        with c.time_limit('outer'):
+            try:
+                with c.time_limit('inner', 3): time.sleep(5)
+            finally: time.sleep(0.05); got.append('cleaned up')
+    except c.HubSilent as e: got.append(str(e))
+    finally:
+        if old is None: del os.environ['YS_HUB_LIMIT']
+        else: os.environ['YS_HUB_LIMIT'] = old
+    expect(got == ['cleaned up', 'outer: no answer in 1 s'], f'{got}')
+    os.environ['YS_HUB_LIMIT'] = '1'
+    try:      # R3B-4: after a shorter inner block the outer limit cuts with its own words
+        with c.time_limit('outer', 2):
+            with c.time_limit('inner'): pass
+            time.sleep(5)
+    except c.HubSilent as e: expect(str(e) == 'outer: no answer in 2 s', str(e))
+    try:      # R3B-1: a cut between an inner block and time_limit's own code leaves the inner generator for the collector: closed late, it arms nothing
+        outer = c.time_limit('outer', 2); outer.__enter__(); inner = c.time_limit('inner', 9); inner.__enter__()
+        outer.__exit__(None, None, None); left = (signal.getitimer(signal.ITIMER_REAL)[0], signal.getsignal(signal.SIGALRM))
+        inner.gen.close(); now = (signal.getitimer(signal.ITIMER_REAL)[0], signal.getsignal(signal.SIGALRM))
+        expect(left == now == (0, signal.SIG_DFL), f'no alarm outside every block: {left} then {now}')
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0); signal.signal(signal.SIGALRM, signal.SIG_DFL)
+        if old is None: os.environ.pop('YS_HUB_LIMIT', None)
+        else: os.environ['YS_HUB_LIMIT'] = old
+
+
 def test_a_result_that_cannot_change_is_not_answered_with_run_it_again():
     """a whole result that was refused reads the same every time: only a new run can give a verdict"""
     for word, value in (('damage', 'other-commit'), ('stage', 'ERROR')):
         R = Repo(); R.set(word, value); rc, out = R.tests()
         expect(rc == 2 and 'same command again' not in out and 'add --again' in out, f'{value}: rc {rc}: {out[-600:]}')
-    R = Repo(); R.set('inspect', '404at1'); R.set('stage', 'RUNNING'); rc, out = R.tests()      # a PASS refused only because the job has not ended yet: asking again can help
+    R = Repo(); R.set('stage', 'RUNNING'); R.tests(); rec = R.records()[0]; rec.update(state='closed', stage='COMPLETED', actual_written=True, actual_usd=0.005); (R.r / '.git/ys_paid_runs' / (rec['tag'] + '.json')).write_text(json.dumps(rec))
+    rc, out = R.tests()      # a PASS refused only because the hub says the job has not ended yet: asking again can help
     expect(rc == 2 and 'the job ended RUNNING' in out and 'Run the same command again' in out, f'not ended: rc {rc}: {out[-600:]}')
 
 
@@ -746,12 +923,12 @@ def test_the_pictures_pack_has_one_limit_for_all_its_files():
     """review 2 fresh and part B: 626 files each inside its own limit is hours; a crawling hub ends as no verdict with the run left open, after one line that says what is being fetched"""
     R = Repo(); a = ('pictures', f'content/{NAME}'); R.set('packfiles', ' '.join(f'p{i}.json' for i in range(15))); R.set('packslow', '0.9')
     t0 = time.time(); rc, out = R.run(*a, YS_HUB_LIMIT='1'); took = time.time() - t0
-    expect(rc == 2 and took < 25 and 'not finished in 7 s' in out and 'the pictures pack' in out and 'YS_HUB_LIMIT above 90' in out and R.records()[0]['state'] == 'open' and not verdicts(out), f'rc {rc}, {took:.0f} s: {out[-400:]}')
+    expect(rc == 2 and took < 25 and 'not finished in 7 s' in out and 'the pictures pack' in out and 'YS_HUB_LIMIT above 1' in out and R.records()[0]['state'] == 'open' and not verdicts(out), f'rc {rc}, {took:.0f} s: {out[-400:]}')
     expect(out.count('pictures pack of run') == 1 and 'fetching 15 files' in out, f'one progress line: {out[-600:]}')
     (R.hub / 'packslow').unlink(); rc, out = R.run(*a); expect(rc == 0 and len(R.jobs()) == 1, f'the next call reads it: rc {rc}: {out[-300:]}')
 
 
-def test_a_call_that_waits_and_fetches_the_largest_pack_stays_under_the_stall_limit():
+def test_the_longest_wait_plus_the_largest_pack_end_before_the_stall_limit():
     """two of our own systems: the stall monitor calls this command stalled after process.cloud_checks minutes, so its wait plus its pack limit must end before that.
     Not in the sum: the launch and the reads of the job, a few seconds on a hub that answers (each has its own limit)."""
     import yaml
@@ -768,7 +945,7 @@ def test_settle_acts_on_what_it_reads_inside_the_lock():
     old = dict(tag='t', state='open', stage='COMPLETED'); now = {}
     @contextlib.contextmanager
     def locked():
-        held.append(1); now.update(dict(old, state=other))      # what the other chat wrote while this one waited for the lock
+        held.append(1); now.update(dict(old, state=other, fetched=other == 'closed'))      # what the other chat wrote while this one waited for the lock
         try: yield
         finally: held.pop()
     try:
