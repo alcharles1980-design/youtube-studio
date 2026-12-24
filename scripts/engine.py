@@ -27,7 +27,7 @@ Settings (limits, budgets, re-check dates, start_without_asking): ops/engine.jso
 
 ONE function answers "may this video move, and what is its next step": moves(). state.py, `show`, the board, `next`, `start` and `brief` all call it;
 a video held by a STOP is never offered as work anywhere."""
-import csv, datetime, io, json, pathlib, re, shutil, subprocess, sys
+import csv, datetime, importlib.util, io, json, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -1049,7 +1049,8 @@ def lessons_for(agent, limit=12):
 def brief(snap, args):
     """The brief for the specialist who takes the next step of a video: everything a fresh agent needs in one print, read from the repo, nothing invented.
     No folder named: the video next_action() would offer (a held video is never offered). Under 800 words, then the stage's rules
-    block (stage_rules, at most RULES_CAP lines; 18 Dec 2026 pre-flight: every specialist sees every rule for its stage)."""
+    block (stage_rules: every rule, none cut; 18 Dec 2026 pre-flight: every specialist sees every rule for its stage).
+    Exit 0; 1 the video is held; 4 the rules block is over its budget (it is still printed whole); 5 both held and over budget."""
     pos = [x for x in args if not x.startswith('--')]
     agent_arg = next((x for x in pos if (ROOT / '.claude/agents' / f'{x}.md').is_file()), '')      # `brief voice-producer [FOLDER]`
     folders = [re.sub(r'^(\./)?content/', '', x).rstrip('/') for x in pos if x != agent_arg]      # `content/<folder>/` (tab-completed) is the same as `<folder>`
@@ -1084,18 +1085,31 @@ def brief(snap, args):
     stops = [i['message'] for i in items if i['level'] == 'STOP' and i['video'] in ('', v['folder']) and not (m['held'] and i['message'] == m['why'])]      # the STOP that holds the video was printed once, under HELD
     L += ['', '## Brakes on this video'] + ([f'- STOP: {x}' for x in stops] or ['- the STOP above (HELD)' if m['held'] else '- none'])
     L += ['', '## Write only', f'- content/{v["folder"]}/ (your stage\'s files), then tick the box with the date and what the check found; never tick a box that is Albert\'s; save the note in handoff/.']
-    while D and len(' '.join(L + D).split()) > 800 and len(D) > 3: D = D[:-2]      # keep it a brief: shorten only the quoted direction (never the lessons, handoff or brakes), say so
+    while D and len(' '.join(L + D).split()) > 800 and len(D) > 3: D = D[:-2]      # keep it a brief: shorten the quoted direction first (the lessons and brakes are never cut), say so
     if D and len(D) < len(b.read_text().splitlines()[:25]) + 2: D.append('[cut: the brief is limited to 800 words; read brief.md]')
-    rs = rules_stage(v['stage'], who if (ROOT / '.claude/agents' / f'{who}.md').is_file() else '')
-    R = stage_rules(rs)
+    if ho and len(' '.join(L + D).split()) > 800:      # still over: quote less of the handoff note (the lessons and brakes stay whole), say so
+        a = L.index('## Last handoff note') + 2      # first quoted line
+        z = L.index('## Brakes on this video') - 1
+        quoted = L[a:z]
+        while quoted and len(' '.join(L[:a] + quoted + L[z:] + D).split()) > 785: quoted.pop()
+        L[a:z] = quoted + [f'[cut: read content/{v["folder"]}/handoff/{ho.name}]']
+    card = who if (ROOT / '.claude/agents' / f'{who}.md').is_file() else ''
+    rs = rules_stage(v['stage'], card)
+    R = stage_rules(rs, agent=card or 'showrunner')
     if R and rs != v['stage']: R[1] += f" (your own section; this video is at {v['stage']})"
     other = [h.split('.')[0] for h in agent_sections(who) if h.split(' ')[0] != rs.split(' ')[0]] if R else []
     if other: R.append('- your other sections\' rules: ' + '; '.join(f'`python3 scripts/rules.py stage {k}`' for k in other))
-    text = '\n'.join(L + D + R)      # the rules block sits after the 800-word brief and has its own cap (40 lines)
-    print(text); return 1 if m['held'] else 0
+    text = '\n'.join(L + D + R)      # the rules block sits after the 800-word brief and is printed whole (never cut)
+    print(text)
+    over = OVER_MARK in text      # its own code, held or not: a STOP on the video must not hide that the job needs splitting
+    return (5 if m['held'] else 4) if over else (1 if m['held'] else 0)
 
 
-RULES_CAP = 40
+# size budget of the brief's rules block (23 Dec 2026, review 1 T7). Never a cut: a block over it is printed whole, the rules past the
+# budget are named and `brief` exits 4, or 5 when the video is also held (the job has more rules than one agent can hold: split it).
+RULES_CAP = 120          # lines
+RULES_CAP_WORDS = 2500
+OVER_MARK = 'OVER THE RULES BUDGET'
 
 
 def agent_sections(agent):
@@ -1114,25 +1128,31 @@ def rules_stage(stage, agent=''):
     return own[0]
 
 
-def stage_rules(stage, root=None):
-    """-> lines: every rule, flaw and lesson for this stage, read from channel/CURRENT_RULES.md (built by scripts/rules.py from the rule pages),
-    so the specialist sees its stage's rules in the brief (pre-flight of video 3, 18 Dec 2026, Albert: "have we run through all the learnings,
-    mistakes that we made, that we do not make them again?"). At most RULES_CAP lines: the first rules in full, the rest by id, and the
-    command that prints every rule's whole text. [] when the stage has no number (a finished video) or the file is missing."""
+def stage_rules(stage, root=None, agent='showrunner'):
+    """-> lines: every rule for this stage and every cross-cutting one for this agent, from the rules knowledge base (scripts/rules_kb.py `for`;
+    docs/RULES_KB.md), stamped with the ruleset version, so the specialist sees its rules in the brief (pre-flight of video 3, 18 Dec 2026, Albert:
+    "have we run through all the learnings, mistakes that we made, that we do not make them again?"; 23 Dec 2026: nothing is cut).
+    [] when the stage has no number (a finished video) or channel/CURRENT_RULES.md is missing. A copy without scripts/rules_kb.py (a scratch
+    fixture) prints the CURRENT_RULES section whole and says so."""
+    root = root or ROOT
     num = re.match(r'(\d+b?)\.', stage or '')
-    f = (root or ROOT) / 'channel/CURRENT_RULES.md'
+    f = root / 'channel/CURRENT_RULES.md'
     if not num or not f.is_file(): return []
-    text = f.read_text(); key = num.group(1)
-    sec = next((s for s in re.split(r'(?m)^(?=## )', text) if re.match(rf'## {re.escape(key)}\. ', s)), None)
-    if sec is None: return []
-    rules = [l for l in sec.splitlines() if l.startswith('- ')]
-    full = f'`python3 scripts/rules.py stage {key} --full`'
-    head = ['', f'## Rules for this stage ({len(rules)} in channel/CURRENT_RULES.md section {key}; each rule\'s whole text: {full}; cross-cutting: `python3 scripts/rules.py stage every`)']
-    if len(rules) <= RULES_CAP - 2: return head + rules
-    shown = rules[:RULES_CAP - 3]
-    rest = [m.group(1) for l in rules[RULES_CAP - 3:] for m in [re.match(r'- \*\*([^*]+)\*\*', l)] if m]
-    more = f'- and {len(rules) - len(shown)} more ({len(rest)} with an id: ' + (' '.join(rest) if rest else 'none') + f'); read each with {full}'
-    return head + shown + [more]
+    key = num.group(1); full = f'`python3 scripts/rules.py stage {key} --full`'
+    kbf = root / 'scripts/rules_kb.py'
+    if not kbf.is_file():
+        sec = next((s for s in re.split(r'(?m)^(?=## )', f.read_text()) if re.match(rf'## {re.escape(key)}\. ', s)), None)
+        if sec is None: return []
+        rules = [l for l in sec.splitlines() if l.startswith('- ')]
+        return ['', f'## Rules for this stage ({len(rules)} in channel/CURRENT_RULES.md section {key}, no rules knowledge base in this copy; whole text: {full})'] + rules
+    spec = importlib.util.spec_from_file_location('rules_kb_brief', kbf); kb = importlib.util.module_from_spec(spec); spec.loader.exec_module(kb)
+    reg = kb.Registry(root)
+    if reg.stage_key(key) is None: return []
+    n, m, lines, over = kb.brief_lines(reg, agent, key, RULES_CAP - 2, RULES_CAP_WORDS)
+    head = ['', f'## Rules for this stage (RULESET {reg.version}: {n} for section {key}, {m} cross-cutting; one rule: `python3 scripts/rules.py show <id>`; whole text: {full}; cross-cutting: `python3 scripts/rules.py stage every`)']
+    tail = [] if not over else [f'## {OVER_MARK}: this block is {len(lines) + 2} lines, {len(" ".join(lines).split())} words (budget {RULES_CAP} lines, {RULES_CAP_WORDS} words). Nothing is cut above. SPLIT THE JOB.',
+                                f'{len(over)} rules are past the budget; give them to a second pass: ' + ' '.join(over)]
+    return head + lines + tail
 
 
 def ask_box_warns(asks):

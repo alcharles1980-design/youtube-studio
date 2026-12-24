@@ -97,6 +97,29 @@ def test_merging_main_alone_does_not_void_the_review(b):
     b.g('checkout', 'main', '--', 'code.py'); b.save('drop the fix')
     refused(b, b.ship(), 'code.py')
 
+def test_generated_and_review_records_do_not_void_a_review(b):
+    (b.work / 'ops').mkdir(exist_ok=True); (b.work / 'ops/fix_rounds.csv').write_text('h\nr1\n'); b.save('log')
+    b.reviewed()
+    for f, text in (('channel/CURRENT_RULES.md', 'built\n'), ('docs/reviews/r2.md', 'report\n'), ('ops/fix_rounds.csv', 'h\nr1\nr2\n')):
+        (b.work / f).parent.mkdir(parents=True, exist_ok=True); (b.work / f).write_text(text)
+    b.save('records'); passed_gate(b, b.ship())
+    (b.work / 'ops/fix_rounds.csv').write_text('h\nr2\n'); b.save('a round removed')
+    refused(b, b.ship(), 'fix_rounds.csv')
+    for f in ('channel/RULES.md', 'docs/SHIPPING.md', 'ops/engine.json'):
+        b.reviewed()
+        (b.work / f).parent.mkdir(parents=True, exist_ok=True); (b.work / f).write_text('x\n'); b.save(f)
+        refused(b, b.ship(), f)
+
+def test_a_merge_of_main_stays_covered_when_main_moves_on(b):
+    b.reviewed()
+    def main_writes(text):
+        b.g('switch', '-q', 'main'); (b.work / 'other.py').write_text(text); b.save('main moves'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+    main_writes('o = 2\n'); b.g('merge', '-q', '--no-edit', 'main')
+    main_writes('o = 3\n')                               # after the merge, the same file changes on main again
+    passed_gate(b, b.ship())
+    (b.work / 'other.py').write_text('o = 99\n'); b.save('a change of our own on top')
+    refused(b, b.ship(), 'other.py')
+
 def test_reviewed_refuses_bad_records(b):
     sha = b.g('rev-parse', 'HEAD')
     for rep, c, needle, env in (
@@ -301,6 +324,56 @@ def test_a_report_that_also_says_fix_first_or_counts_real_findings_is_refused(b)
         assert r.returncode != 0, (v, r.stdout)
     r = b.agents('reviewed', 'feat/x', b.report('PASS\nREAL findings: 0', sha, 'ok.md'), sha)
     assert r.returncode == 0, r.stderr
+
+def test_generated_pages_are_records_for_every_committer(b):
+    """review 4 J2: ship's prepare commit must not be refused because an agent is live or holds only other paths."""
+    (b.work / 'ops').mkdir(exist_ok=True); (b.work / 'ops/fix_rounds.csv').write_text('h\nr1\n'); b.save('log')
+    d = b.folder('bld')
+    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(d), '--area', 'code.py').returncode == 0
+    def hook(paths, text='x\n'):
+        for f in paths:
+            (d / f).parent.mkdir(parents=True, exist_ok=True); (d / f).write_text(text)
+        sh(d, 'git', 'add', '-A')
+        r = sh(d, sys.executable, str(b.work / 'scripts/agents.py'), 'hook-commit', env=clean_env(AGENT_ID='bld'))
+        sh(d, 'git', 'reset', '-q', '--hard'); sh(d, 'git', 'clean', '-qfd')
+        return r
+    sh(d, 'git', 'checkout', '-q', '--detach', 'feat/x')
+    r = hook(['evals/LESSONS_INDEX.md', 'learning/agents/coach.md', 'channel/CURRENT_RULES.md', 'docs/reviews/r.md'])
+    assert r.returncode == 0, r.stderr
+    r = hook(['ops/fix_rounds.csv'], 'h\nr1\nr2\n'); assert r.returncode == 0, r.stderr
+    for f, text in (('ops/fix_rounds.csv', 'h\nr2\n'), ('channel/RULES.md', 'x\n'), ('learning/LOOP.md', 'x\n')):
+        r = hook([f], text); assert r.returncode != 0 and f in r.stderr, (f, r.returncode, r.stderr)
+
+# ---- the queue is not held while main's own run runs (22 Dec 2026) ----
+def stub_gh(b, sha):
+    """A gh that answers everything green and notes, at each look at main's run for the merge commit, whether the ship lock still exists."""
+    gh = b.td / 'gh'; seen = b.td / 'seen'
+    gh.write_text('#!/usr/bin/env python3\nimport json,sys,os\np=next((a for a in sys.argv if a.startswith("repos/")),"")\n'
+                  'ok=lambda ev: {"workflow_runs":[{"id":1,"name":"validate-agent-team","event":ev,"status":"completed","conclusion":"success"}]}\n'
+                  'if "/merge" in p: print(json.dumps({"sha":"%s"}))\n'
+                  'elif "head_sha=%s" in p:\n    open(%r,"a").write("held\\n" if os.path.exists(%r) else "free\\n"); print(json.dumps(ok("push")))\n'
+                  'elif "/actions/" in p: print(json.dumps(ok("pull_request")))\n'
+                  'elif "/pulls?" in p: print("[]")\nelif p.endswith("/pulls"): print(json.dumps({"number":7}))\nelse: print("{}")\n'
+                  % ('m' * 40, 'm' * 40, str(seen), str(b.lockfile())))
+    gh.chmod(0o755)
+    return gh, seen
+
+def test_the_queue_is_free_while_mains_run_is_watched(b):
+    b.reviewed(); gh, seen = stub_gh(b, b.g('rev-parse', 'HEAD'))
+    r = b.ship('title', GH=str(gh), SHIP_POLL='1')
+    assert r.returncode == 0 and 'SHIPPED: PR 7 merged, main green' in r.stdout, (r.stdout + r.stderr)[-900:]
+    assert seen.read_text().split() == ['free'], 'the lock was still held while main was watched: ' + seen.read_text()
+
+def test_resume_after_the_merge_needs_no_turn(b):
+    b.reviewed(); gh, seen = stub_gh(b, b.g('rev-parse', 'HEAD'))
+    (b.work / '.git/ship-state-feat-x').write_text('PR=7\nPHASE=merged\nMSHA=' + 'm' * 40 + '\n')
+    p = subprocess.Popen(['sleep', '60'])
+    try:
+        hold(b, 'ops/other', p.pid)
+        r = b.ship('--resume', GH=str(gh), SHIP_POLL='1')
+        assert r.returncode == 0 and 'SHIPPED' in r.stdout, (r.stdout + r.stderr)[-900:]
+        assert json.loads(b.lockfile().read_text())['branch'] == 'ops/other', "the other ship's turn must be untouched"
+    finally: p.kill(); p.wait()
 
 if __name__ == '__main__':
     bad = 0

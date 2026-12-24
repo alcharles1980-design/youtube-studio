@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""cloud_checks.py: run a heavy check of one PUSHED commit on a Hugging Face CPU job and bring the verdict back (docs/CLOUD_CHECKS.md; Albert, 22 Dec 2026: cloud first).
+
+  python3 pipeline/cloud_checks.py suite                         everything CI runs, split into jobs side by side as CI splits it (--shards: default CI's count + 1; 1 = one job)
+  python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py   those test files
+  python3 pipeline/cloud_checks.py pictures content/<folder>     media fetch, pictures pack, note / OCR / legibility checks
+  options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (pay for it again on purpose)  --timeout S  --flavor F
+
+Exit: 0 passed, 1 the check failed, 2 no verdict (refused, or the job broke), 3 still running: run the SAME command again (it polls that job; it never launches another).
+One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
+Each job has a timeout; its worst case (price x timeout) must be under $0.50. The job's program is pipeline/cloudjobs/run_check.py."""
+import argparse, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
+import paidjob
+import ci_shards      # CI's own split and its own "every file ran in exactly one shard" verdict (one shard logic)
+
+DATASET = 'Greattests/youtube-studio-media'
+IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'      # pictures
+CI_IMAGE = 'ubuntu:26.04'      # suite and tests: what validate.yml's `ubuntu-latest` is (22 Dec 2026)
+CI_RUNNERS = ('ubuntu-latest', 'ubuntu-26.04')
+# actions of validate.yml the job stands in for: checkout = the clone, gitleaks = the pinned release, upload-artifact = only shares files between CI jobs
+CI_USES = ('actions/checkout', 'gitleaks/gitleaks-action', 'actions/upload-artifact')
+BOOT = 'command -v python3 >/dev/null || (apt-get update -qq && apt-get install -y -qq python3 >/dev/null) || exit 1; exec python3 -c "$0"'      # ubuntu:26.04 has no python
+KIND = 'check'
+REPO_VIDEO = 'repo-checks'      # the name the run record and cost rows use for a check that belongs to no video
+PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (22 Dec 2026; used only when HfApi().list_jobs_hardware() is not reachable)
+JOB_CAP_USD = 0.50
+TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600}
+EXPECTED_MIN = {'suite': 60, 'shard': 12, 'tests': 4, 'pictures': 20}      # only for the estimate on the ESTIMATE row
+POLL = 15
+
+
+class NoVerdict(Exception):
+    pass
+
+
+def git(*a):
+    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+
+
+def origin_heads_with(sha):
+    """-> branch names at origin whose tip is or contains sha, asked of origin itself: a clone's tracking refs may cover only main, or be stale"""
+    r = git('ls-remote', '--heads', 'origin')
+    if r.returncode: raise NoVerdict('origin could not be asked (git ls-remote): ' + r.stderr.strip()[-200:] + ' Nothing was launched.')
+    heads = {ref.removeprefix('refs/heads/'): tip for tip, ref in (l.split('\t') for l in r.stdout.splitlines() if l)}
+    on = [b for b, tip in heads.items() if tip == sha]
+    if on: return on
+    here = lambda tip: git('cat-file', '-e', tip + '^{commit}').returncode == 0
+    missing = [b for b, tip in heads.items() if not here(tip)]
+    if missing: git('fetch', '-q', '--no-tags', 'origin', *[f'refs/heads/{b}' for b in missing])
+    return [b for b, tip in heads.items() if here(tip) and git('merge-base', '--is-ancestor', sha, tip).returncode == 0]
+
+
+def ci_plan(sha):
+    """-> (install commands, every command, the sharded step or None) of the CI workflow AT THE COMMIT, so the job cannot drift from CI. Anything this cannot reproduce is
+    refused, never skipped. The sharded step is {cmd: CI's own command, setup: the installs before it, shards: CI's count}."""
+    import yaml
+    def read(path):
+        r = git('show', f'{sha}:{path}')
+        if r.returncode: raise NoVerdict(f'{path} is not in commit {sha[:12]}: nothing to copy CI from. Nothing was launched.')
+        return yaml.safe_load(r.stdout) or {}
+    wf = read('.github/workflows/validate.yml')
+    def no(why): raise NoVerdict(f'REFUSED: .github/workflows/validate.yml {why}, which the cloud job does not reproduce. Teach pipeline/cloud_checks.py (ci_plan) first. Nothing was launched.')
+    def env_ok(e, where):
+        if set(e or {}) - {'SHARD', 'SHARDS'}: no(f'sets env {", ".join(sorted(set(e) - {"SHARD", "SHARDS"}))} on {where}')
+    env_ok(wf.get('env'), 'the workflow')
+    if 'defaults' in wf: no('has workflow-level defaults (shell or working directory)')
+    cmds = []; sharded = None
+    for name, job in wf['jobs'].items():
+        steps = job.get('steps') or []
+        if any(str(s.get('uses', '')).startswith('actions/download-artifact@') for s in steps):      # the gate job: it judges what the other jobs did (merge() does that here)
+            more = [s['run'] for s in steps if 'run' in s and 'needs.*.result' not in str(s.get('env')) and not re.fullmatch(r'python3 scripts/ci_shards\.py verify[^\n;&|]*', s['run'].strip())]
+            if more: no(f'job {name} gathers the artifacts and also runs {more[0][:60]!r}')
+            continue
+        if job.get('runs-on') not in CI_RUNNERS: no(f'job {name} runs on {job.get("runs-on")!r} (the job here is {CI_IMAGE})')
+        extra = set(job) - {'runs-on', 'steps', 'strategy', 'permissions', 'name', 'timeout-minutes', 'env', 'needs'}
+        if extra: no(f'job {name} has {", ".join(sorted(extra))}')
+        env_ok(job.get('env'), f'job {name}')
+        for s in steps:
+            if set(s) - {'name', 'run', 'uses', 'with', 'env', 'id'}: no(f'has a step with {", ".join(sorted(set(s) - {"name", "run", "uses", "with", "env", "id"}))}')
+            if 'uses' in s:
+                if s['uses'].split('@')[0] not in CI_USES: no(f'uses {s["uses"]}')
+                continue
+            cmd = s['run'].strip()
+            if re.search(CHECK_REPO_STEP, cmd) and 'CHECK_REPO_SHARD' in cmd:      # CI splits the test files over jobs; so does the suite here, with this very command
+                count = (wf.get('env') or {}).get('SHARDS')
+                if set(s.get('env') or {}) != {'SHARD'} or '${{' in cmd or not isinstance(count, int) or ((job.get('strategy') or {}).get('matrix') or {}).get('shard') != list(range(1, count + 1)):
+                    no(f'splits the repo check in a way this does not know (job {name}: env SHARD, SHARDS and the matrix 1..SHARDS are expected)')
+                sharded = dict(cmd=cmd, shards=count); cmd = 'bash scripts/repo_ci.sh'      # for the one-job suite: all shards = the whole run
+            else:
+                env_ok(s.get('env'), f'the step {cmd[:60]!r}')
+                if '${{' in cmd or re.search(r'\$\{?SHARDS?\b', cmd): no(f'has an expression in the step {cmd[:60]!r}')
+            if cmd not in cmds: cmds.append(cmd)
+    setup = [c for c in cmds if re.search(r'\b(apt-get|pip3?)\b[^\n]*\binstall\b', c)]
+    own = read('.agent-team.yaml').get('ci_setup')      # what scripts/repo_ci.sh runs before the tests (a `tests` run does not call it)
+    if sharded: sharded['setup'] = setup      # without ci_setup: the sharded command (scripts/repo_ci.sh) runs that itself, as in CI
+    return setup + ([own.strip()] if own else []), cmds, sharded
+
+
+CHECK_REPO_STEP = r'scripts/repo_ci\.sh|tests/check_repo\.py'
+
+
+def pushed_commit(ref):
+    """-> (full sha, branch name it is on at origin, repo url without credentials). Refuses a commit origin does not have: the job clones from GitHub."""
+    r = git('rev-parse', '--verify', f'{ref}^{{commit}}')
+    if r.returncode: raise NoVerdict(f'no commit {ref!r} here')
+    sha = r.stdout.strip()
+    on = origin_heads_with(sha)
+    if not on: raise NoVerdict(f'commit {sha[:12]} is on no origin branch: push it first (the job clones it from GitHub). Nothing was launched.')
+    mine = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+    branch = mine if mine in on else 'main' if 'main' in on else sorted(on)[0]
+    url = re.sub(r'^git@github\.com:', 'https://github.com/', git('remote', 'get-url', 'origin').stdout.strip())
+    url = re.sub(r'^https://[^/@]*@', 'https://', url)      # never send a token that sits in the remote URL
+    return sha, branch, url
+
+
+def plan(mode, targets, sha):
+    """-> (check name, run record's video, spec part for the job). Refuses a target the commit does not hold."""
+    has = lambda p: git('cat-file', '-e', f'{sha}:{p}').returncode == 0
+    if mode == 'suite':
+        if targets: raise NoVerdict('suite takes no target')
+        return 'suite', REPO_VIDEO, {}
+    if mode == 'tests':
+        files = sorted(set(targets))
+        if not files: raise NoVerdict('name at least one tests/<file>.py')
+        bad = [f for f in files if not re.fullmatch(r'tests/\w+\.py', f) or not has(f)]
+        if bad: raise NoVerdict(f'not a test file of commit {sha[:12]}: {", ".join(bad)}')
+        src = {f: git('show', f'{sha}:{f}').stdout for f in files}      # check_repo.py's rule: run as a script, such a file exits 0 having run nothing
+        quiet = [f for f in files if re.search(r'(?m)^def test_\w+\(', src[f]) and '__main__' not in src[f]]
+        if quiet: raise NoVerdict(f'REFUSED: {", ".join(quiet)} defines test_ functions but has no `if __name__ == "__main__":` runner, so none of its tests would run. Add the runner, push, and run this again. Nothing was launched.')
+        return 'tests-' + hashlib.sha256('\n'.join(files).encode()).hexdigest()[:8], REPO_VIDEO, {'files': files}
+    if len(targets) != 1: raise NoVerdict('pictures takes one content/<folder>')
+    name = pathlib.PurePosixPath(targets[0]).name
+    if not re.fullmatch(r'[\w.-]+', name) or not has(f'content/{name}/visuals/media_manifest.json'):
+        raise NoVerdict(f'content/{name}/visuals/media_manifest.json is not in commit {sha[:12]}: the job could not fetch the pictures')
+    return f'pictures-{name}', name, {'video': name}
+
+
+def price_min(api, flavor):
+    """dollars a minute: the hub's own price list, else the table above; None for a flavor neither knows"""
+    try:
+        for h in api.list_jobs_hardware():
+            if h.name == flavor and h.unit_label == 'minute' and h.unit_cost_usd > 0: return float(h.unit_cost_usd)
+    except Exception: pass
+    return PRICE_MIN.get(flavor)
+
+
+def cost_of(api, mode, flavor, timeout):
+    """-> (price an hour, estimate, worst). Refuses an unknown flavor, a timeout outside 300 s .. 4 h, or a worst case over the cap."""
+    price = price_min(api, flavor)
+    if price is None: raise NoVerdict(f'no price known for flavor {flavor!r}: one of {", ".join(PRICE_MIN)}')
+    if not 300 <= timeout <= 4 * 3600: raise NoVerdict(f'--timeout {timeout}: between 300 and 14400 s')
+    worst = timeout / 60 * price
+    if worst > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst:.2f} ({flavor}, {timeout} s) is over the ${JOB_CAP_USD:.2f} a check job may cost. Nothing was launched.')
+    return round(price * 60, 5), round(min(EXPECTED_MIN[mode] * price, worst), 4), worst
+
+
+def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, source, price_h, est, timeout, branch, url):
+    """the job of this exact check: adopted if there is one, launched if not -> its record"""
+    key = paidjob.key_of(KIND, sha, check, key_part, image, source, BOOT)
+    spec = dict(spec_part, mode=mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
+    what = f'{check} of commit {sha[:12]}'
+    common = dict(kind=KIND, video=video, key=key, items=[f'{sha[:12]}:{check}'], flavor=o.flavor, price_h=price_h, timeout=timeout, est=est, what=what, fetches=True,
+                  approved_by='agent within the $3 run limit (Albert 19 Dec 2026)')
+    with paidjob.locked():
+        known = {r.get('job_id') for r in paidjob.records()}
+        for job in api.list_jobs(labels={'ys_key': key}):      # a lost record (fresh clone): the job on the hub is taken over, not paid again
+            if job.id not in known and not (o.again and paidjob.stage_of(job) in paidjob.TERMINAL): paidjob.adopt(api, job, **common)
+        mine = [r for r in paidjob.records(KIND, video) if r['key'] == key]
+        last = mine[-1] if mine else None
+        if last and last['state'] == 'open': last = paidjob.resolve(api, last)
+        if last and last.get('stage') != 'NEVER_LAUNCHED':
+            running = last['state'] == 'open' and last['stage'] not in paidjob.TERMINAL
+            if running or not o.again: return last
+        from huggingface_hub import get_token
+        token = get_token()
+        if not token: raise NoVerdict('no Hugging Face token on this machine')
+        def create(tag, labels):
+            return api.run_job(image=image, command=['bash', '-c', BOOT, source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
+        def prepare(tag): api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True)
+        if o.again: shutil.rmtree(ROOT / 'WORK/cloud_checks' / spec['dir'], ignore_errors=True)      # the earlier run's outputs here
+        rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)
+        if not rec['adopted']: print(f"launched job {rec['job_id']} (run {rec['tag']}): {what}, {o.flavor}, timeout {timeout} s")
+        return rec
+
+
+def job_source(): return (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
+
+
+def launch(api, o):
+    """-> (record, check name, sha): one job"""
+    sha, branch, url = pushed_commit(o.commit)
+    check, video, part = plan(o.mode, o.targets, sha)
+    timeout = o.timeout or TIMEOUT[o.mode]; price_h, est, _ = cost_of(api, o.mode, o.flavor, timeout)
+    image = IMAGE if o.mode == 'pictures' else CI_IMAGE
+    if o.mode != 'pictures':
+        setup, steps, _ = ci_plan(sha)
+        part = dict(part, user='runner', setup=setup, **({'steps': steps} if o.mode == 'suite' else {}))
+    return launch_job(api, o, sha, video, check, part, part, o.mode, image, job_source(), price_h, est, timeout, branch, url), check, sha
+
+
+# ---------- the suite in shards ----------
+def files_at(sha):
+    """the test files tests/check_repo.py runs in a clean clone of the commit"""
+    return sorted(f for f in git('ls-tree', '--name-only', sha, 'tests/').stdout.split('\n') if re.fullmatch(r'tests/test_[^/]*\.py', f))
+
+
+def launch_shards(api, o, sha, branch, url):
+    """-> [(record, check name)]: job 1 runs CI's other steps, then one job per CI test shard. The whole suite's worst case is checked before the first launch."""
+    _, steps, split = ci_plan(sha)
+    if not split: raise NoVerdict('REFUSED: validate.yml at this commit has no sharded repo check step to split. Use --shards 1. Nothing was launched.')
+    n = o.shards - 1 if o.shards else split['shards']
+    if n <= len(ci_shards.ALONE): raise NoVerdict(f"--shards {o.shards}: 1, or at least {len(ci_shards.ALONE) + 2} (one job for CI's other steps, one for each file that runs alone, one for the rest)")
+    other = [c for c in steps if not re.search(CHECK_REPO_STEP, c)]
+    timeout = o.timeout or TIMEOUT['shard']; price_h, est, worst = cost_of(api, 'shard', o.flavor, timeout)
+    if worst * (n + 1) > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst * (n + 1):.2f} for {n + 1} shards is over the ${JOB_CAP_USD:.2f} a check may cost. Nothing was launched.')
+    print(f'suite of {sha[:12]}: {len(files_at(sha))} test files, CI\'s other steps in 1 job and the tests in {n}, worst case ${worst * (n + 1):.2f}')
+    source = job_source(); out = []
+    for i in range(1, n + 2):
+        check = f'suite-{i}of{n + 1}'
+        part = dict(user='runner', setup=split['setup'], **({'steps': other} if i == 1 else {'run': split['cmd'], 'shard': i - 1, 'of': n}))
+        key_part = dict(part, shard_job=check)
+        out.append((launch_job(api, o, sha, REPO_VIDEO, check, part, key_part, 'suite' if i == 1 else 'shard', CI_IMAGE, source, price_h, est, timeout, branch, url), check))
+    return out
+
+
+def merge(files, results, n):
+    """-> fault lines: every job reported, and every test file ran in exactly one (from what each job's tests/check_repo.py says it RAN). The judge is CI's: ci_shards.verify."""
+    faults = [f'no result from shard {i} of {n}' for i in range(1, n + 1) if f'suite-{i}of{n}' not in results]
+    with tempfile.TemporaryDirectory() as t:
+        for check, res in results.items():
+            if res.get('shard'): (pathlib.Path(t) / f'shard-{check}.json').write_text(json.dumps({'shard': res['shard'], 'ran': {pathlib.PurePosixPath(f).name: s for f, s in res['durations'].items()}}))
+        faults += ci_shards.verify([pathlib.PurePosixPath(f).name for f in files], n - 1, t)
+    return faults
+
+
+def suite_in_shards(api, o):
+    """-> exit code"""
+    t0 = time.time()
+    sha, branch, url = pushed_commit(o.commit)
+    jobs = launch_shards(api, o, sha, branch, url); n = len(jobs); end = time.time() + o.wait
+    done = [(wait(api, rec, max(0, end - time.time())), rec, check) for rec, check in jobs]
+    running = [check for d, _, check in done if d is None]
+    if running:
+        print(f'STILL RUNNING: {len(running)} of {n} shards ({", ".join(running)}). Run the same command again; it does not launch another.'); return 3
+    results, folders, recs, broken = {}, {}, [], []
+    for d, _, check in done:
+        try: results[check], folders[check] = collect(api, d, check, sha)
+        except NoVerdict as e: broken.append(f'{check}: {e}')
+        recs.append(paidjob.find(tag=d['tag']) or d)
+    for d, _, check in done:
+        if check in results: report(results[check], paidjob.find(tag=d['tag']) or d, folders[check])
+    faults = broken + merge(files_at(sha), results, n)
+    ok = not faults and len(results) == n and all(r['ok'] for r in results.values())
+    failed = any(not r['ok'] and not r.get('error') for r in results.values())
+    cost = sum(r.get('actual_usd') or 0 for r in recs)
+    ran = {f: s for r in results.values() for f, s in (r.get('durations') or {}).items()}
+    top = sorted(results.items(), key=lambda kv: -kv[1]['seconds'])[:1]
+    whole = dict(commit=sha, check='suite', ok=ok, shards=n, durations=ran, faults=faults, cost_usd=round(cost, 4), slowest_job_seconds=top[0][1]['seconds'] if top else None)
+    f = ROOT / 'WORK/cloud_checks/checks' / sha / 'suite/result.json'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(whole, indent=1))
+    for x in faults: print('  ' + x)
+    verdict = 'PASS' if ok else 'FAIL' if failed else 'NO VERDICT (a shard gave none or the files do not add up; add --again)'
+    slow = f'; slowest job {top[0][0]} {top[0][1]["seconds"] / 60:.1f} min' if top else ''
+    print(f'SUITE {verdict}: commit {sha[:12]}, {len(ran)} of {len(files_at(sha))} test files in {n} jobs{slow}; this call took {(time.time() - t0) / 60:.1f} min; ${cost:.4f}')
+    return 0 if ok else 1 if failed else 2
+
+
+def wait(api, rec, seconds):
+    """-> the record once its job has ended, or None when it is still running after `seconds`"""
+    end = time.time() + seconds
+    while True:
+        with paidjob.locked():
+            rec = paidjob.find(tag=rec['tag'])
+            if rec['state'] == 'open' or not rec.get('actual_written'): rec = paidjob.refresh(api, rec)
+        if rec['state'] == 'closed' or rec['stage'] in paidjob.TERMINAL: return rec
+        if time.time() >= end: return None
+        time.sleep(min(POLL, max(0.1, end - time.time())))
+
+
+def _missing(e):
+    return type(e).__name__ in ('EntryNotFoundError', 'RemoteEntryNotFoundError') or getattr(getattr(e, 'response', None), 'status_code', 0) == 404
+
+
+def collect(api, rec, check, sha):
+    """fetch result.json, log.txt (and the pack) of this run -> (result, local folder); NoVerdict when the job left none"""
+    from huggingface_hub import hf_hub_download, snapshot_download
+    base = ROOT / 'WORK/cloud_checks'; d = f'checks/{sha}/{check}'
+    res = None; gone = False
+    try:
+        res = json.loads(pathlib.Path(hf_hub_download(DATASET, f'{d}/result.json', repo_type='dataset', local_dir=str(base))).read_text())
+        if res.get('tag') != rec['tag']: res = None; gone = True
+        else:
+            hf_hub_download(DATASET, f'{d}/log.txt', repo_type='dataset', local_dir=str(base))
+            shutil.rmtree(base / d / 'pack', ignore_errors=True)
+            want = [glob.escape(f'{d}/{f}') for f in res.get('pack') or []]      # only this run's files, never what an earlier run left in the folder
+            if want: snapshot_download(DATASET, repo_type='dataset', local_dir=str(base), allow_patterns=want)
+    except Exception as e:
+        if not _missing(e): raise NoVerdict(f"the results of run {rec['tag']} could not be fetched ({type(e).__name__}): run the same command again (nothing is launched)")
+        gone = True
+    if not gone:
+        if rec['state'] == 'open': paidjob.done(rec)
+        return res, base / d
+    if rec['state'] == 'open' and rec['stage'] == 'COMPLETED': paidjob.done(rec, False, 'the job completed but left no result')
+    try: lines = list(api.fetch_job_logs(job_id=rec['job_id']))[-30:]
+    except Exception as e: lines = [f'(job log not readable: {type(e).__name__})']
+    raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result. Last job log lines:\n  " + '\n  '.join(str(l).rstrip() for l in lines) + '\nFix the cause, then add --again to launch a new one.')
+
+
+def report(res, rec, folder):
+    """print the verdict and the failing lines -> exit code"""
+    verdict = 'PASS' if res['ok'] else 'NO VERDICT (setup failed; add --again)' if res.get('error') else 'FAIL'
+    print(f"{verdict}: {res['check']} of commit {res['commit'][:12]} (job {rec['job_id']}, {res['seconds']:.0f} s in the job, ${rec.get('actual_usd') or 0:.4f})")
+    if res.get('error'): print('  ' + res['error'])
+    for s in res['steps']:
+        print(f"  {'ok  ' if s['ok'] else 'FAIL'} {s['name']} ({s['seconds']:.0f} s)")
+        for l in s['failing']: print('       ' + l)
+    d = sorted((res.get('durations') or {}).items(), key=lambda kv: -kv[1])
+    if d: print(f'  {len(d)} test files timed (all in {folder / "result.json"}); slowest: ' + '; '.join(f'{n} {s:.0f} s' for n, s in d[:3]))
+    if res.get('missing'): print('  NOT RUN (not in this commit): ' + ', '.join(res['missing']))
+    print(f'  full log: {folder / "log.txt"}')
+    return 0 if res['ok'] else 2 if res.get('error') else 1
+
+
+def main(argv, api=None):
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
+    a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
+    a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
+    o = a.parse_args(argv)
+    try:
+        if api is None:
+            from huggingface_hub import HfApi
+            api = HfApi()
+        if o.mode == 'suite' and o.shards != 1:
+            if o.targets: raise NoVerdict('suite takes no target')
+            return suite_in_shards(api, o)
+        rec, check, sha = launch(api, o)
+        done = wait(api, rec, o.wait)
+        if done is None:
+            print(f"STILL RUNNING: job {rec['job_id']} (run {rec['tag']}). Run the same command again; it does not launch another."); return 3
+        res, folder = collect(api, done, check, sha)
+        return report(res, paidjob.find(tag=done['tag']) or done, folder)
+    except NoVerdict as e: print(e); return 2
+    except paidjob.Stop as e: print(e); return 2      # the money guard, the off switch, a launch that needs a human: no verdict, never "the check failed"
+    except SystemExit: raise
+    except Exception as e:
+        print(f'no verdict ({type(e).__name__}: {str(e)[:200]}). Run the same command again: a job that exists is adopted, not relaunched.'); return 2
+
+
+if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

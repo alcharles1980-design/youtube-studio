@@ -1,6 +1,7 @@
 """A check the holder starts passes the disk floor, and a refused check is 'not run' at every caller, never a FAIL (docs/QUALITY_SYSTEM.md Q12; review 4 N1).
 Real code with the tool it calls stubbed to answer 3. Run: python3 tests/test_not_run_callers.py"""
 import importlib.util, io, contextlib, os, pathlib, shutil, subprocess, sys, tempfile, types
+import textwrap
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ENGINE = ROOT / 'pipeline/render/engine'
 for x in ('pipeline/qa', 'pipeline/render/engine', 'pipeline/voice', 'scripts'): sys.path.insert(0, str(ROOT / x))
@@ -86,10 +87,11 @@ def test_review_launch_shows_the_whole_reason():
 
 
 def test_render_video_says_not_run_for_the_holds():
-    src = (ENGINE / 'render_video.py').read_text(); a = src.index('rc_holds = subprocess.run('); b = src.index('_end = None', a)
-    end = src.index("print(('done:'"); last = src[end:src.index('\n', end)]
-    g = dict(subprocess=types.SimpleNamespace(run=answer3), py='p', HERE=ENGINE, work=pathlib.Path('/w'), video='v', rc=0)
-    with contextlib.redirect_stdout(io.StringIO()) as out: exec(src[a:b] + last, g)
+    src = (ENGINE / 'render_tail.py').read_text(); a = src.index('    rc_holds = subprocess.run('); b = src.index('    # PILOT_LESSONS 163', a)
+    g = dict(subprocess=types.SimpleNamespace(run=answer3), py='p', QA=ENGINE.parents[1] / 'qa', work=pathlib.Path('/w'), video='v', rc=0, made=lambda *a: None)
+    sys.path.insert(0, str(ENGINE)); import render_tail
+    with contextlib.redirect_stdout(io.StringIO()) as out: exec(textwrap.dedent(src[a:b]), g); print(render_tail.verdict_line(g['rc']))
+    assert 'print(render_tail.verdict_line(rc)' in (ENGINE / 'render_video.py').read_text()
     assert g['rc'] == 3 and 'NUMBER HOLDS NOT RUN' in out.getvalue() and 'CHECK DID NOT RUN' in out.getvalue() and 'CHECK FAILED' not in out.getvalue(), out.getvalue()
 
 

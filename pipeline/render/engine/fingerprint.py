@@ -10,8 +10,8 @@ or shoot.py could change and nothing re-filmed. The key of a paragraph now cover
   - the FACE and LOGO data (they sit inside the data block that the template hash cuts out);
   - noise.png, the bundled font files, shoot.py (encode settings, preload code) and the engine's render_env.json;
   - draft mode.
-A named picture that is not there raises FileNotFoundError: nothing hashes as 'missing'. The memo is keyed by (path, size, mtime_ns), never by path alone."""
-import hashlib, json, os, pathlib, re, sys
+A named picture that is not there raises FileNotFoundError: nothing hashes as 'missing'. The memo is keyed by (path, size, mtime_ns), never by path alone, and holds no file written in the last 2 s."""
+import hashlib, json, os, pathlib, re, sys, time
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -22,6 +22,7 @@ RAW_IMG = re.compile(r'bg/([\w\-]+(?:\.[\w\-]+)*?\.' + FILE_EXT + r')\b')      #
 
 def file_hash(p):
     p = pathlib.Path(p); st = p.stat()          # raises FileNotFoundError: a named file that is missing is an error, never 'missing'
+    if time.time_ns() - st.st_mtime_ns < 2_000_000_000: return hashlib.sha256(p.read_bytes()).hexdigest()[:16]      # just written: a rewrite within one timestamp tick keeps (size, mtime_ns), so no memo yet
     k = (str(p), st.st_size, st.st_mtime_ns)
     if k not in _MEMO: _MEMO[k] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
     return _MEMO[k]
