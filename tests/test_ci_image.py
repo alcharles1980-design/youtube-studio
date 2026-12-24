@@ -1,5 +1,5 @@
 """The prebuilt image of the Hugging Face check jobs: pipeline/ci_image.py, its part of pipeline/cloud_checks.py and pipeline/cloudjobs/run_check.py, ci/Dockerfile,
-ci/image.lock and .github/workflows/ci-image.yml. FAKE HUB and a FAKE REGISTRY on 127.0.0.1 (one test asks the real one, only when the lock is stale). Nothing is spent.
+ci/image.lock and .github/workflows/ci-image.yml. FAKE HUB and a FAKE REGISTRY on 127.0.0.1. Nothing is spent. A stale lock never fails here (a WARN).
 Run: python3 tests/test_ci_image.py"""
 import hashlib, http.server, importlib.util, json, os, pathlib, re, shutil, subprocess, sys, tempfile, threading, time, urllib.error
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -86,6 +86,8 @@ def test_choose_every_way_it_cannot_use_the_image():
     want = ci_image.inputs_of(HEAD, cloud_checks.ci_plan(HEAD)[0]); ok = Registry(want)
     lock = json.dumps({'digest': ok.digest, 'inputs': want})
     img, h, line = chosen(lock, ok); expect(img == f'ghcr.io/{ci_image.NAME}@{ok.digest}' and h == want and 'prebuilt image' in line, f'a good lock: {img} {line}')
+    n0 = ci_image.inputs_of(HEAD)
+    _, _, line = chosen(json.dumps({'digest': ok.digest, 'inputs': '0' * 64}), ok); expect('behind the requirements' in line and 'installs as usual' in line, f'the job says why: {line} {n0[:8]}')
     cases = [('no lock', None, ok), ('damaged lock', '{', ok), ('not a digest', json.dumps({'digest': 'latest', 'inputs': want}), ok),
              ('a digest with another image written after it', json.dumps({'digest': ok.digest + ' evil/img', 'inputs': want}), ok),
              ('other inputs', json.dumps({'digest': ok.digest, 'inputs': '0' * 64}), ok),
@@ -103,24 +105,29 @@ def test_choose_every_way_it_cannot_use_the_image():
 
 
 def test_check_of_the_lock():
-    want = ci_image.inputs_of(HEAD, cloud_checks.ci_plan(HEAD)[0]); setup = cloud_checks.ci_plan(HEAD)[0]
-    def judged(text, reg):
+    setup = cloud_checks.ci_plan(HEAD)[0]; want = ci_image.inputs_of(HEAD, setup)
+    def judged(text):
         real = ci_image.read_at; ci_image.read_at = lock_reader(text)
-        try: return with_registry(reg, lambda: ci_image.check(HEAD, setup))
+        try: return ci_image.check(HEAD, setup)
         finally: ci_image.read_at = real
-    ok = Registry(want); stale = json.dumps({'digest': ok.digest, 'inputs': '0' * 64})
-    expect(judged(json.dumps({'digest': ok.digest, 'inputs': want}), ok)[0] == [], 'a matching lock is fine')
-    expect(judged(stale, ok)[0] and 'ci_image.py lock' in judged(stale, ok)[0][0], 'stale although an image of these inputs exists: a problem')
-    p, n = judged(stale, Registry(want, '404')); expect(not p and 'no image of them exists yet' in n[0], f'stale with no image yet is allowed: {p} {n}')
-    for how in ('503', '401', 'hang'):
-        p, n = judged(stale, Registry(want, how)); expect(not p and 'NOT CHECKED' in n[0], f'{how}: said, never passed silently: {p} {n}')
-    expect(judged('{', ok)[0], 'a damaged lock is a problem')
-    expect(judged(None, ok)[0] == [], 'no lock yet is allowed')
+    lock = lambda h: json.dumps({'digest': 'sha256:' + 'a' * 64, 'inputs': h})
+    expect(judged(lock(want)) == ([], ['ci/image.lock matches the inputs']), 'a matching lock is fine')
+    p, n = judged(lock('0' * 64)); expect(not p and 'WARN' in n[0] and 'BEHIND' in n[0] and 'ci_image.py lock' in n[0], f'a stale lock warns loudly and never fails main: {p} {n}')
+    p, n = judged(None); expect(not p and 'WARN' in n[0], f'no lock: a WARN: {p} {n}')
+    expect(judged('{')[0], 'a damaged lock is a problem')
+
+
+def test_an_install_step_the_hash_cannot_see():
+    setup = cloud_checks.ci_plan(HEAD)[0]
+    for step in ('bash scripts/session.sh && sudo apt-get install -y zip', 'pip install -e .', 'pip install .', 'pip3 install -q ./scripts', 'python3 scripts/adapter.py check; pip install -q pyyaml'):
+        try: ci_image.context(HEAD, setup + [step]); expect(False, f'{step!r}: a change there would not change the hash, so no image may be used')
+        except ci_image.Unusable: pass
+    expect(ci_image.context(HEAD, setup), 'the real steps are covered')
 
 
 def test_the_lock_in_this_tree():
     problems, notes = ci_image.check(HEAD)
-    print('\n'.join(notes))
+    print('\n'.join(notes), flush=True)
     expect(not problems, '; '.join(problems))
 
 
@@ -166,6 +173,33 @@ def test_the_launch():
     n = len(R.jobs()); rc, out = R.tests('--again', '--image-lock', 'HEAD', **env); expect(rc == 2 and len(R.jobs()) == n, f'no option points the lock elsewhere: rc {rc} {out[-300:]}')
     # a work copy whose tracking ref is old (or gone) still reads today's lock
     git(R.r, 'update-ref', '-d', 'refs/remotes/origin/main'); rc, out = R.tests('--again', **env); expect(R.jobs()[-1]['image'] == built, f'a stale work copy: {out[-500:]}')
+
+
+def test_the_registry_is_never_asked_under_the_paid_job_lock():
+    """every other launch on the machine waits on that lock: also for a check whose last launch never happened"""
+    import contextlib, types
+    for records in ([], 'never'):
+        held = []; asked = []
+        @contextlib.contextmanager
+        def locked():
+            held.append(1)
+            try: yield
+            finally: held.pop()
+        P, C = cloud_checks.paidjob, cloud_checks
+        old = P.locked, P.records, P.start, P.key_of, C.ci_image.choose, C.ci_plan
+        P.locked = locked; P.key_of = lambda *a: 'k'
+        P.records = lambda *a: [dict(key='k', state='closed', stage='NEVER_LAUNCHED', job_id=None)] if records else []
+        def start(api, create=None, **kw): create('t', {}); return dict(adopted=True)
+        P.start = start
+        C.ci_image.choose = lambda *a: asked.append(bool(held)) or (None, '', 'none')
+        C.ci_plan = lambda sha: ([], [], None); C._CHOSEN.clear()
+        import huggingface_hub
+        api = types.SimpleNamespace(list_jobs=lambda **k: [], run_job=lambda **k: None)
+        had = huggingface_hub.get_token; huggingface_hub.get_token = lambda: 'x'
+        try: C.launch_job(api, types.SimpleNamespace(again=False, no_image=False, flavor='cpu-upgrade'), 'a' * 40, 'v', 'c', {}, {}, 'tests', C.CI_IMAGE, C.job_source(), 0.03, 0.001, 600, 'b', 'u')
+        finally:
+            P.locked, P.records, P.start, P.key_of, C.ci_image.choose, C.ci_plan = old; huggingface_hub.get_token = had; C._CHOSEN.clear()
+        expect(asked == [False], f'asked once, outside the lock (records: {records or "none"}): {asked}')
 
 
 # ---------- inside the job ----------

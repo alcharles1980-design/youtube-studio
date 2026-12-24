@@ -5,7 +5,7 @@ the image, the lock or the registry means the job installs as before, and says s
   python3 pipeline/ci_image.py inputs          the input hash of HEAD
   python3 pipeline/ci_image.py build [--push] [--force]  build the image of HEAD (.github/workflows/ci-image.yml, on main)
   python3 pipeline/ci_image.py lock [--tag T]  write ci/image.lock from the registry (default tag inputs-<hash of HEAD>)
-  python3 pipeline/ci_image.py check           exit 1 when ci/image.lock is damaged, or stale although an image of HEAD's inputs exists
+  python3 pipeline/ci_image.py check           exit 1 when ci/image.lock is damaged; a stale lock is a WARN (jobs install as before)
 
 Input hash: ci/Dockerfile, the requirements files, CI's install commands and `ci_setup` as the job runs them, RUNNER_APT and node (run_check.py)."""
 import argparse, hashlib, importlib.util, json, pathlib, posixpath, re, subprocess, sys, tempfile, threading, urllib.error, urllib.request
@@ -60,6 +60,12 @@ def context(sha, setup=None):
         if path.startswith(('/', '..')): raise Unusable(f'requirements file outside the repo: {path}')
         if path in files: continue
         wanted += [posixpath.join(posixpath.dirname(path), f) for f in re.findall(r'(?m)^\s*(?:-r|-c|--requirement|--constraint)[ =]+([\w./-]+)', need(path))]
+    for cmd in setup:      # anything else of the repo that an install step uses would change without changing the hash, and the job would skip it
+        if re.search(r'\bpip3?\b[^\n;&|]*\binstall\b[^\n;&|]*\s(-e|--editable|\.|\./\S*)(\s|$)', cmd): raise Unusable('an install step installs the repo itself: not covered by the input hash')
+        for word in set(re.findall(r'[\w./-]*[./][\w./-]*', cmd)):
+            path = posixpath.normpath(word)
+            if path not in files and not path.startswith(('/', '.')) and git('cat-file', '-t', f'{sha}:{path}').stdout.strip() == 'blob':
+                raise Unusable(f'an install step uses {path}, which the input hash does not cover')
     for i, cmd in enumerate(setup, 1): files[f'setup-{i:02d}.sh'] = cmd.rstrip('\n') + '\n'
     return files, run_check_constants()
 
@@ -119,7 +125,9 @@ def main_tip():
     r = git('ls-remote', 'origin', 'refs/heads/main')
     if r.returncode or not r.stdout.strip(): raise Unusable('origin could not be asked where its main is')
     tip = r.stdout.split()[0]
-    if git('cat-file', '-e', tip + '^{commit}').returncode: git('fetch', '-q', '--no-tags', 'origin', 'refs/heads/main')
+    if git('cat-file', '-e', tip + '^{commit}').returncode:
+        git('fetch', '-q', '--no-tags', 'origin', 'refs/heads/main')
+        if git('cat-file', '-e', tip + '^{commit}').returncode: raise Unusable('origin\'s main could not be fetched')
     return tip
 
 
@@ -130,7 +138,7 @@ def choose(sha, setup, lock_ref=None):
         if text is None: raise Unusable(f'no {LOCK} on origin\'s main')
         lock = parse_lock(text)
         want = inputs_of(sha, setup)
-        if lock['inputs'] != want: raise Unusable(f'no image for this commit\'s install inputs yet ({LOCK} on origin\'s main is for other inputs)')
+        if lock['inputs'] != want: raise Unusable(f'the image is behind the requirements or install steps ({LOCK} on origin\'s main is for other inputs)')
         _, label = bounded(lambda: image_info(lock['digest']))
         if label != want: raise Unusable('the image at that digest was built from other inputs')
         image = f'{HOST}/{NAME}@{lock["digest"]}'
@@ -141,20 +149,14 @@ def choose(sha, setup, lock_ref=None):
 
 
 def check(sha, setup=None, lock_ref=None):
-    """-> (problems, notes) of the lock in commit `sha`. A damaged lock is a problem. A stale one only once an image of the commit's inputs exists."""
+    """-> (problems, notes) of the lock in commit `sha`. Only a damaged lock is a problem. A stale lock only makes jobs slower (they install as before), so it is a
+    loud WARN and never turns main red: the image of new inputs can only be built after they have merged."""
     text = read_at(lock_ref or sha, LOCK)
-    if text is None: return [], [f'no {LOCK} yet: every job installs as usual']
+    if text is None: return [], [f'WARN: no {LOCK}: every job installs as before']
     try: lock = parse_lock(text)
     except Unusable as e: return [str(e)], []
-    want = inputs_of(sha, setup)
-    if lock['inputs'] == want: return [], [f'{LOCK} matches the inputs']
-    try: bounded(lambda: image_info(f'inputs-{want[:32]}'))
-    except urllib.error.HTTPError as e:
-        if e.code == 404: return [], ['the inputs changed and no image of them exists yet: jobs install as usual until main has built it']
-        return [], [f'NOT CHECKED: the registry answered {e.code}; whether a newer image exists is unknown (jobs install as usual meanwhile)']
-    except Exception as e:
-        return [], [f'NOT CHECKED: the registry could not be asked ({type(e).__name__}); jobs install as usual meanwhile']
-    return [f'{LOCK} is for other inputs, and an image of the current ones exists: python3 pipeline/ci_image.py lock'], []
+    if lock['inputs'] == inputs_of(sha, setup): return [], [f'{LOCK} matches the inputs']
+    return [], [f'WARN: THE IMAGE IS BEHIND THE INSTALL INPUTS: jobs install as before (slower, same result). After main has built the new image: python3 pipeline/ci_image.py lock, and ship {LOCK}']
 
 
 def write_context(folder, files, args):

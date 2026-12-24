@@ -194,7 +194,7 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
     spec = dict(spec_part, mode=mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
     what = f'{check} of commit {sha[:12]}'
     # the registry and origin are asked BEFORE the paid-job lock: every other launch on this machine waits on it
-    if image == CI_IMAGE and source == job_source() and not getattr(o, 'no_image', False) and (o.again or not any(r['key'] == key for r in paidjob.records(KIND, video))):
+    if image == CI_IMAGE and source == job_source() and not getattr(o, 'no_image', False) and (o.again or not any(r['key'] == key and r.get('stage') != 'NEVER_LAUNCHED' for r in paidjob.records(KIND, video))):
         try: chosen(sha)
         except Exception: pass      # pick_image says so and installs as usual
     common = dict(kind=KIND, video=video, key=key, items=[f'{sha[:12]}:{check}'], flavor=o.flavor, price_h=price_h, timeout=timeout, est=est, what=what, fetches=True,
