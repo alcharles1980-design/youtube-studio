@@ -87,6 +87,8 @@ def kinds(root=ROOT):
     """-> (ids, {normalised name: id})."""
     try:
         d = read_yaml((root / KINDS).read_text())
+        for k, v in d.items():      # a word where the list belongs would be read letter by letter, a mapping by its keys
+            if not isinstance(v.get('aliases', []), list) or not all(isinstance(n, str) for n in [k, v['title'], *v.get('aliases', [])]): raise TypeError(f'the kind "{k}" needs a title in words and aliases as a list of words')
         names = {norm(n): k for k, v in d.items() for n in [k, v['title'], *v.get('aliases', [])]}
     except (OSError, UnicodeError, yaml.YAMLError, AttributeError, KeyError, TypeError) as e: raise Unreadable(f'{KINDS} cannot be read: {e}')
     if not d: raise Unreadable(f'{KINDS} names no kind')
@@ -214,6 +216,7 @@ def overrides(root=ROOT):
     names, out = kinds(root)[1], {}
     try:
         for e in read_yaml((root / OVERRIDES).read_text()) or []:
+            if any(isinstance(e[k], (list, dict)) for k in ('report', 'row', 'kind', 'reason')): raise ValueError(f'{e.get("report")} {e.get("row")}: report, row, kind and reason are each one value, not a list')
             report, row, kind, reason = (str(e[k]).strip() for k in ('report', 'row', 'kind', 'reason'))
             if not reason or norm(kind) not in names or (report, row) in out: raise ValueError(f'{report} {row}: needs a kind of the list and a reason, once')
             out[report, row] = (names[norm(kind)], reason)
@@ -513,7 +516,7 @@ def not_counted(root=ROOT):
     if not (root / NOT_COUNTED).exists(): return None
     try:
         groups = read_yaml((root / NOT_COUNTED).read_text())
-        if not all(isinstance(v, list) for v in groups.values()): raise TypeError('every reason holds a list of names')
+        if not all(isinstance(v, list) and all(isinstance(r, str) for r in v) for v in groups.values()): raise TypeError('every reason holds a list of names, each one word')
         return {str(r): str(why) for why, names in groups.items() for r in names}
     except (OSError, UnicodeError, yaml.YAMLError, AttributeError, TypeError) as e: raise Unreadable(f'{NOT_COUNTED} cannot be read: {e}')
 

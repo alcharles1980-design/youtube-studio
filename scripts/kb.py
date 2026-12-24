@@ -271,6 +271,7 @@ def read_design(path, text, bad):
         doc = read_yaml(text)
         only_key(doc, 'rules', bad)
         for d in doc['rules']:
+            if not isinstance(d['findings'], list): raise TypeError('findings is a list')      # one word would be read letter by letter
             yield rec(f'dr:{d["id"]}', 'design-rule', d['text'], path, area='design', held='rule') | {'seen': len(d['findings']), 'also': list(d['findings'])}
     except (yaml.YAMLError, KeyError, TypeError) as e: bad.append(f'not a list of rules: {type(e).__name__}')
 
@@ -374,7 +375,7 @@ def synonyms(root):
     """-> [[phrase as stems]] per group of ops/kb_synonyms.yaml; None when it cannot be read."""
     try:
         doc = read_yaml((pathlib.Path(root) / SYNONYMS).read_text())
-        if set(doc) != {'groups'}: return None
+        if set(doc) != {'groups'} or not isinstance(doc['groups'], list) or not all(isinstance(g, list) and all(isinstance(p, str) for p in g) for g in doc['groups']): return None      # a word where a list belongs would be read letter by letter
         return [[words(p) for p in g] for g in doc['groups']]
     except (OSError, UnicodeError, yaml.YAMLError, KeyError, TypeError, AttributeError): return None
 

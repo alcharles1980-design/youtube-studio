@@ -538,6 +538,15 @@ def test_finding_export_cannot_write(t):
     rc, o, e = run(d, 'export', '--out', str(d / 'new/deep/x.jsonl')); ok(rc == 0 and (d / 'new/deep/x.jsonl').read_text().count('\n') == len(kb.load(d)[0]), f'a path that can be written still is: {rc} {e}')
 
 
+def test_finding_wrong_type(t):
+    """A word where a list belongs was read letter by letter: a synonym group of single letters, a design rule seen once per letter."""
+    for n, (name, text) in enumerate((('groups as one word', 'groups: zebra\n'), ('a group as one word', 'groups:\n  - double charge\n  - [pay twice, bill twice]\n'), ('a phrase that is a list', 'groups:\n  - [[a, b], pay twice]\n'))):
+        d = repo(t / f'w{n}', **{'ops/kb_synonyms.yaml': text}); rc, o, e = run(d, 'check')
+        ok(kb.synonyms(d) is None and rc == 2 and 'ops/kb_synonyms.yaml cannot be read' in o, f'synonyms, {name}: {rc} {kb.synonyms(d)}')
+    d = repo(t / 'wd', **{'ops/design_rules.yaml': 'rules:\n  - id: DR01\n    text: Refuse a hand-typed cost row.\n    findings: "rf:a_review1:x"\n'}); records, rep = kb.load(d)
+    ok(not [r for r in records if r['kind'] == 'design-rule'] and any('ops/design_rules.yaml' in p and 'not a list of rules' in p for p in rep['problems']) and run(d, 'check')[0] == 2, f'findings as one word: {rep["problems"]}')
+
+
 def test_real():
     records, rep = kb.load(ROOT)
     ok(not rep['problems'], f'the real sources read whole: {rep["problems"]}')
