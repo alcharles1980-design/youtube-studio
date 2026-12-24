@@ -24,7 +24,7 @@ Exit 0 = nothing stalled, 1 = something is, 2 = nothing found stalled but a sour
 | Agent leases | no heartbeat for 30 min, or the machine restarted | nothing: resume the agent or close it |
 | Agents silent together | every open agent (two or more) silent for 15 min AND a reboot or a new Claude worker process; one quiet agent is only shown with its age (a worker restart stops them all and changes nothing else that can be seen) | nothing: names them; resume each by its id |
 | Shared local queue (`slot.sh`) | a slot held past the holder's limit (15 min unless `SLOT_TIMEOUT`), or its slot.sh gone with the lock still held | nothing |
-| Paid Hugging Face jobs | past timeout; ended but not booked; finished but not collected 15 min; a running job with no record (4 h) | nothing: prints `paidjob.py reconcile`, and the collect command where it cannot launch anything |
+| Paid Hugging Face jobs | past timeout; ended but not booked; finished but not collected 15 min; a running job with no record (4 h) | nothing: prints `paidjob.py reconcile`, and the collect command where it cannot launch anything (it carries `YS_PAID_JOBS=off`, so a copy pasted later cannot either) |
 | Heavy lock, paid-job lock | holder dead, or held past 90 / 20 min | frees the heavy lock of a dead holder |
 | Free disk and scratch | warns under 10 GB free on /tmp; stalled under 7 GB (pre-push and heavy jobs refuse under 6) | nothing: lists the largest old unused folders (below) |
 | Step files | no beat for the step's own limit, or its process gone | nothing |

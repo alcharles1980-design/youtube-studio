@@ -116,7 +116,7 @@ def suite_instead(c, sha):
         except (ValueError, KeyError, TypeError, OSError): unread = True
     def of_this(r):      # a record holds the first 12 characters of the commit, GitHub sends all 40
         short, _, check = str((r.get('items') or [''])[0]).partition(':')
-        return check.startswith('suite-') and bool(re.fullmatch(SHA, short)) and sha.startswith(short)
+        return (check == 'suite' or check.startswith('suite-')) and bool(re.fullmatch(SHA, short)) and sha.startswith(short)
     mine = [r for r in recs if r['kind'] == 'check' and r['state'] == 'open' and of_this(r)]
     if mine:
         cmds = [collect_command(r, c.get('hf'), recs) for r in mine]
@@ -366,7 +366,7 @@ def collect_command(r, api=None, recs=()):
     sha, _, check = str((r.get('items') or [''])[0]).partition(':')
     held = lambda x: x.get('kind') == 'check' and x.get('state') == 'open' and x.get('job_id') and x.get('root') == root
     if not (held(r) and re.fullmatch(SHA, sha)): return none
-    cmd = f'cd {q(root)} && python3 pipeline/cloud_checks.py'
+    cmd = f'cd {q(root)} && YS_PAID_JOBS=off python3 pipeline/cloud_checks.py'      # the off switch: it can still adopt and collect, it cannot launch
     m = re.fullmatch(r'suite-\d+of(\d+)', check)
     if m:
         n = int(m.group(1))
@@ -405,7 +405,7 @@ def check_paid(c):
         stage = paidjob.inspect_stage(api, r['job_id'])
         if stage == 'UNKNOWN': out.append(unknown('paid-job', f'{tag}: the hub could not be asked about job {r["job_id"]}')); continue
         if stage not in paidjob.TERMINAL:
-            out.append(item('paid-job', tag, what + f': {stage}, launched {age / 60:.0f} min ago, timeout {r["timeout"] / 60:.0f} min', age, r['timeout'] + cfg['paid_grace'] * 60, unstick=abandon)); continue
+            out.append(item('paid-job', tag, what + f': {stage}, launched {age / 60:.0f} min ago, timeout {r["timeout"] / 60:.0f} min', age, r['timeout'] + cfg['paid_grace'] * 60, unstick=abandon)); out[-1]['billing'] = True; continue
         ended = None
         with contextlib.suppress(Exception): ended = api.inspect_job(job_id=r['job_id']).finished_at.timestamp()
         idle = now - ended if ended else age
@@ -436,15 +436,18 @@ def check_heavy_lock(c):
     except FileNotFoundError: return []
     try: rec = json.loads(t); rec['pid'], rec['start'], rec['boot'], rec['name']
     except (ValueError, KeyError, TypeError):
-        return [item('heavy-lock', lock, 'the heavy lock cannot be read, so every heavy job is refused', 1, 0, stalled=True, unstick=f'pgrep -af "render_video|pictures_pack"; if nothing heavy runs: rm {q(lock)}')]
-    if heavylock.stale(rec):
+        return [item('heavy-lock', lock, 'the heavy lock cannot be read, so every heavy job is refused', 1, 0, stalled=True, unstick=f'cat {q(lock)}; ps -p <the pid in it>; the lock stays while that pid lives')]
+    def dead(r):      # stale by the lock's own rule AND the holder is seen gone: with an unreadable boot id that rule calls a live holder stale
+        now_pid = heavylock.stat_of(r['pid'])
+        return heavylock.stale(r) and (now_pid is None or now_pid[0] == 'Z' or now_pid[2] != r['start']) and not heavylock.children_alive(r)
+    if dead(rec):
         def fix():
             with heavylock._guard(lock):
                 cur = read_json(lock, None)
-                if not cur or not heavylock.stale(cur): return 'left alone: the lock changed meanwhile'
+                if not cur or not dead(cur): return 'left alone: the lock changed meanwhile'
                 lock.unlink()
             return 'heavy lock freed'
-        return [item('heavy-lock', rec['pid'], f'heavy lock of "{rec["name"]}" held by a dead process', 1, 0, stalled=True, unstick=f'rm {q(lock)}', fix=fix)]
+        return [item('heavy-lock', rec['pid'], f'heavy lock of "{rec["name"]}" held by a dead process', 1, 0, stalled=True, unstick='python3 scripts/stall.py check --fix', fix=fix)]
     s = heavylock.stat_of(rec['pid'])
     age = float(pathlib.Path('/proc/uptime').read_text().split()[0]) - s[2] / os.sysconf('SC_CLK_TCK') if s else None
     return [item('heavy-lock', rec['pid'], f'heavy lock held by "{rec["name"]}" (pid {rec["pid"]})', age, c['cfg']['heavy_lock'] * 60, unstick=f'ps -o pid,etime,stat,args -p {num(rec["pid"])}; if it is stuck: kill {num(rec["pid"])}')]
@@ -717,10 +720,12 @@ def collect(c, github_only=False, fix=False, emit=None):
         c['found'] = []
         if name == ('github' if github_only else 'paid jobs') and emit: emit(list(out))
         limit = min(c['cfg']['hub_deadline_s' if name == 'paid jobs' else 'source_deadline_s'], end - time.monotonic())
+        n0 = len(out)
         try:
             if limit <= 0: raise RuntimeError('not reached: the whole check ran out of time')
             with deadline(limit): out += fn(c)
         except (Exception, SystemExit, Hung) as e: out += c['found'] + [unknown(name, f'{type(e).__name__}: {str(e)[:200]}')]      # one broken source never hides what was found
+        for i in out[n0:]: i['source'] = name
     for i in out:
         act = i.pop('_fix')
         if not (fix and act): continue
@@ -732,7 +737,7 @@ def collect(c, github_only=False, fix=False, emit=None):
     return out
 
 
-def key_of_stall(i): return f'{i["kind"]} {i["id"]}'
+def key_of_stall(i): return f'{i.get("source", "")}|{i["kind"]} {i["id"]}' + (' not-said' if 'has not said' in i['what'] else '')
 
 
 def read_keys(path):
@@ -749,7 +754,8 @@ def mark_new(items, known):
 def save_keys(path, items, known):
     """when something could not be read its old stalls are kept, so they do not come back as new"""
     keys = {key_of_stall(i) for i in items if i['stalled'] and not i['fixed']}
-    if any(i['unknown'] for i in items): keys |= known
+    unread = {i.get('source', '') for i in items if i['unknown']}
+    keys |= known if '' in unread else {k for k in known if k.partition('|')[0] in unread}      # only the sources that could not be read
     tmp = path.with_name(path.name + '.tmp'); tmp.write_text(json.dumps(sorted(keys))); os.replace(tmp, path)
 
 
@@ -760,6 +766,7 @@ def latest_lines(folder, now=None, limit=6):
     except OSError: return ['stall watch: no loop running (no report yet). Start one: python3 scripts/stall.py watch --start']
     if age > 10: return [f'stall watch: no loop running (last report {age:.0f} min old). Start one: python3 scripts/stall.py watch --start']
     bad = [clean(l)[:200] for l in text.splitlines() if l.startswith(('STALLED', 'UNKNOWN'))]
+    if not any(l.startswith('stall check:') for l in text.splitlines()): bad.append(f'UNKNOWN the last check did not finish: {clean(text.splitlines()[0] if text else "empty report")[:150]}')
     bad.sort(key=lambda l: not l.startswith('STALLED NEW'))
     more = [f'  ... {len(bad) - limit} more: cat {q(f)}'] if len(bad) > limit else []
     return [f'stall watch ({max(0, age):.0f} min old): ' + (f'{len(bad)} stalled or unreadable' if bad else 'nothing stalled')] + ['  ' + l for l in bad[:limit]] + more
@@ -784,16 +791,16 @@ def show(items, everything=False, total=None):
     """total: the whole list, for the count line; None prints no count line"""
     groups = {}
     for i in items:
-        if i['kind'] in GROUPED and i['stalled'] and not i['fixed']: groups.setdefault(i['kind'], []).append(i)
+        if i['kind'] in GROUPED and i['stalled'] and not i['fixed'] and not i.get('billing'): groups.setdefault(i['kind'], []).append(i)
     groups = {k: v for k, v in groups.items() if len(v) > 3 and not everything}
     done = set()
     for i in sorted(items, key=rank):
-        if i['kind'] in groups and i['stalled'] and not i['fixed']:
+        if i['kind'] in groups and i['stalled'] and not i['fixed'] and not i.get('billing'):
             if i['kind'] in done: continue
             done.add(i['kind'])
             rows = sorted(groups[i['kind']], key=lambda x: -(x['idle_s'] or 0)); new = [x for x in rows if x.get('new')]
-            names = lambda some: ', '.join(f'{x["id"]} ({(x["idle_s"] or 0) / 60:.0f} min)' for x in some[:3])
-            print(f'STALLED{" NEW" if new else ""} {i["kind"]}: {len(rows)} lines' + (f', {len(new)} new: {names(new)}' if new else '') + f'; the three oldest: {names(rows)}')
+            names = lambda some: ', '.join(f'{x["id"]} ({(x["idle_s"] or 0) / 60:.0f} min)' for x in some)
+            print(f'STALLED{" NEW" if new else ""} {i["kind"]}: {len(rows)} lines' + (f', {len(new)} new: {names(new)}' if new else '') + f'; the three oldest: {names(rows[:3])}')
             print(f'        unstick (the oldest): {rows[0]["unstick"]}')
             print('        all of them: python3 scripts/stall.py check --all')
             continue

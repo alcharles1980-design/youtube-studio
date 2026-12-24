@@ -330,6 +330,21 @@ def test_heavy_lock_dead_is_freed_live_is_kept():
         i = one(stall.collect(dict(c, cfg=dict(CFG, heavy_lock=-1)), fix=True), 'heavy-lock'); assert i['stalled'] and (d / 'heavy.lock').exists() and 'kill' in i['unstick']
 
 
+def test_the_heavy_lock_is_never_offered_for_rm():
+    with scratch() as d:
+        c = ctx(d); (d / 'heavy.lock').write_text(json.dumps(dict(pid=os.getpid())))      # cut off, holder alive
+        i = one(stall.check_heavy_lock(c), 'heavy-lock'); assert i['stalled'] and 'rm ' not in i['unstick'] and i['unstick'].startswith('cat '), i
+        heavy(d, DEAD, 1); i = one(stall.check_heavy_lock(c), 'heavy-lock'); assert i['unstick'] == 'python3 scripts/stall.py check --fix', i
+        heavy(d, os.getpid(), heavylock.stat_of(os.getpid())[2])
+        old = os.environ.get('YS_BOOT_ID_FILE'); os.environ['YS_BOOT_ID_FILE'] = str(d / 'no-such-file')      # the boot id cannot be read
+        try:
+            i = one(stall.collect(c, fix=True), 'heavy-lock')
+            assert (d / 'heavy.lock').exists() and not i['fixed'] and 'rm ' not in i['unstick'] and '--fix' not in i['unstick'], i
+        finally:
+            if old is None: del os.environ['YS_BOOT_ID_FILE']
+            else: os.environ['YS_BOOT_ID_FILE'] = old
+
+
 def test_paid_lock_held_too_long():
     with scratch() as d:
         c = ctx(d); f = d / 'paid/paid.lock'; f.write_text(f'pid {os.getpid()} (x) since {iso(30 * MIN)}')
@@ -467,7 +482,8 @@ def test_names_from_files_are_quoted_in_every_command():
         assert quoted_only(by['ship-queue']['unstick'], str(odd)) and "heartbeat 'a;id'" in by['agent']['unstick'] and "done 'a;id'" in by['agent']['unstick']
         cmds = [i['unstick'] for i in out if i['kind'] == 'paid-job' and i['stalled']]
         assert any(f"cd '{odd}' &&" in x for x in cmds), cmds
-        assert f"rm '{d}/h;id.lock'" == by['heavy-lock']['unstick'] and "done 's;id' --work" in by['step']['unstick'] and f"'{odd}'" in by['step']['unstick']
+        c['heavy'].write_text('{'); assert f"cat '{d}/h;id.lock';" in one(stall.check_heavy_lock(c), 'heavy-lock')['unstick']
+        assert by['heavy-lock']['unstick'] == 'python3 scripts/stall.py check --fix' and "done 's;id' --work" in by['step']['unstick'] and f"'{odd}'" in by['step']['unstick']
         assert 'rm -rf /' not in by['step']['unstick'] and "'rm -rf /'" in by['step']['note'] and "tail '/tmp/a;id.log'" in by['process']['unstick']
 
 
@@ -1012,8 +1028,9 @@ def printed_commands(R):
 
 def run_printed(R, cmd):
     """the printed line, run as it stands (the fake hub and scratch ledger stand in for the real ones)"""
-    assert cmd.startswith(f'cd {R.r} && python3 pipeline/cloud_checks.py '), cmd
-    return R.run(*shlex.split(cmd.split('&& ', 1)[1])[2:])
+    assert cmd.startswith(f'cd {R.r} && YS_PAID_JOBS=off python3 pipeline/cloud_checks.py '), cmd
+    words = shlex.split(cmd.split('&& ', 1)[1])      # the off switch is handed on as printed (R.run drops every YS_ variable of this process)
+    return R.run(*words[3:], **dict([words[0].split('=', 1)]))
 
 
 def finished(*args):
@@ -1055,6 +1072,103 @@ def test_a_queued_run_does_not_print_a_launch_while_its_suite_is_open():
     assert 'this LAUNCHES paid jobs' in line()      # collected, so no suite is open any more
     (paid / 'broken.json').write_text('{')
     assert 'cloud_checks' not in line()
+
+
+def test_an_open_one_job_suite_silences_the_launch_line_too():
+    R = finished('suite', '--shards', '1'); paid = R.r / '.git/ys_paid_runs'
+    short, _, check = json.loads(next(paid.glob('*.json')).read_text())['items'][0].partition(':')
+    assert check == 'suite', check
+    sha = subprocess.run(['git', '-C', str(R.r), 'rev-parse', short], capture_output=True, text=True, check=True).stdout.strip()
+    with scratch() as d: got = one(stall.check_github(ctx(d, gh=Gh(runs=[run(1, 'main', 'queued', None, sha=sha, age=11 * MIN)]), paid_dir=paid)), 'ci-job')['unstick']
+    assert got.startswith('a suite for this commit is already running') and 'LAUNCHES' not in got and 'cloud_checks' not in got, got
+
+
+def test_a_pasted_collect_command_cannot_launch_after_the_record_closed():
+    R = finished('suite', '--shards', '4'); cmd = next(iter(printed_commands(R).values()))
+    rc, out = run_printed(R, cmd); assert rc == 0 and len(R.jobs()) == 4, (rc, out[-600:])
+    f = R.r / 'pipeline/cloudjobs/run_check.py'; f.write_text(f.read_text() + '\n# changed since the launch\n')
+    rc, out = run_printed(R, cmd)      # the same line again, from an older report
+    assert len(R.jobs()) == 4, (rc, len(R.jobs()), out[-600:])
+
+
+def test_a_check_that_died_is_not_nothing_stalled():
+    for body in ('import os, signal\nos.kill(os.getpid(), signal.SIGKILL)\n', 'raise MemoryError\n'):
+        with scratch() as d:
+            fake = d / 'fake.py'; fake.write_text(body)
+            stall.watch_loop(d, fake, every=0.1, run_s=10, max_s=0.1, step=0.05)
+            got = stall.latest_lines(d)
+            assert 'nothing stalled' not in got[0] and 'did not finish' in ''.join(got), got
+
+
+def test_a_job_still_billing_is_named_beside_the_group_and_every_new_one_is():
+    with scratch() as d:
+        c = ctx(d, hf=Hub(dict({f'j{i}': 'COMPLETED' for i in range(4)}, live='RUNNING')))
+        for i in range(4): record(d, f'old{i}', f'j{i}', age=600 * MIN)
+        record(d, 'still-billing', 'live', age=100 * MIN)
+        items = stall.check_paid(c)
+        for i in items: i['new'] = True
+        text = printed_text(items)
+    lines = [l for l in text.splitlines() if l.startswith('STALLED')]
+    assert any('still-billing' in l and 'RUNNING' in l for l in lines), text
+    assert any(' new: ' in l and all(f'old{i}' in l.split('; the three oldest')[0] for i in range(4)) for l in lines), text
+
+
+@contextlib.contextmanager
+def sources(**named):
+    """these local sources only; a name with _ stands for a space"""
+    old = stall.LOCAL; stall.LOCAL = [(k.replace('_', ' '), v) for k, v in named.items()]
+    try: yield
+    finally: stall.LOCAL = old
+
+
+def checked(c, *args):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out): rc = stall.main(['check', *args], c)
+    return rc, out.getvalue()
+
+
+def test_new_again_while_another_source_is_unread_and_when_the_answer_changes():
+    disk, paid, prs = [], [], []
+    with scratch() as d, sources(disk=lambda c: [dict(i) for i in disk], paid_jobs=lambda c: [dict(i) for i in paid], pr=lambda c: [dict(i) for i in prs]):
+        go = lambda: checked(ctx(d, gh=Gh()), '--new-since', str(d / 'seen.json'))
+        disk[:] = [stall.item('disk', '/tmp', 'FULL', 1, 0, stalled=True)]; rc, text = go(); assert rc == 1 and 'STALLED NEW disk' in text, text
+        paid[:] = [stall.unknown('paid jobs', 'silent')]; disk.clear(); go(); go()
+        disk[:] = [stall.item('disk', '/tmp', 'FULL', 1, 0, stalled=True)]; rc, text = go()
+        assert 'STALLED NEW disk' in text, (rc, text)
+        disk.clear(); paid.clear(); go()
+        prs[:] = [stall.item('pull-request', '#7', 'GitHub has not said for 20 min whether it conflicts with main', 1, 0, stalled=True)]; assert go()[0] == 1
+        prs[:] = [stall.item('pull-request', '#7', 'x conflicts with main', 1, 0, stalled=True)]; rc, text = go()
+        assert rc == 1 and 'STALLED NEW pull-request' in text, (rc, text)
+
+
+# ---------- guard lines that no test held (review 3, S3-5) ----------
+def test_a_keys_file_that_cannot_be_written_is_said():
+    with scratch() as d, sources(x=lambda c: []):
+        (d / 'seen.json.tmp').mkdir()
+        rc, text = checked(ctx(d, gh=Gh()), '--new-since', str(d / 'seen.json'))
+    assert rc == 2 and 'new-since' in text and 'cannot be written' in text, (rc, text)
+
+
+def test_local_stalls_printed_early_are_marked_new_and_counted():
+    with scratch() as d, sources(x=lambda c: [stall.item('slot', 'slot1', 'HELD', 2000, 900)], paid_jobs=lambda c: []):
+        rc, text = checked(ctx(d, gh=Gh()), '--new-since', str(d / 'seen.json'))
+    assert rc == 1 and text.startswith('STALLED NEW slot') and '1 stalled' in text.split('stall check:')[1], text
+
+
+def test_a_source_gets_no_more_than_the_time_left_and_none_when_none_is_left():
+    ran = []
+    with scratch() as d, sources(slow=lambda c: ran.append(1) or time.sleep(20) or []):
+        t = time.time(); got = stall.collect(ctx(d, gh=Gh(), cfg=dict(CFG, check_budget_s=1, source_deadline_s=30)))
+        assert time.time() - t < 8 and ran == [1] and any(i['unknown'] for i in got), (time.time() - t, got)
+        ran.clear(); got = stall.collect(ctx(d, gh=Gh(), cfg=dict(CFG, check_budget_s=0)))
+        assert not ran and any('not reached' in i['note'] for i in got), (ran, got)
+
+
+def test_a_record_with_a_timeout_that_is_no_number_is_damaged_and_the_rest_is_judged():
+    with scratch() as d:
+        c = ctx(d, hf=Hub({'j': 'COMPLETED'})); record(d, 'a', 'j', timeout='2700'); record(d, 'b', 'j', written=True)
+        got = {i['id']: i for i in stall.check_paid(c)}
+    assert 'is damaged' in got['a']['what'] and 'b' in got, got
 
 
 def test_no_command_when_a_job_of_the_suite_is_missing_or_already_closed():
@@ -1115,7 +1229,9 @@ def test_two_silent_services_cannot_lose_the_local_findings():
 def test_a_check_the_loop_has_to_stop_keeps_what_it_had_printed():
     with scratch() as d:
         fake = d / 'fake.py'; fake.write_text('import time\nprint("STALLED NEW ship-queue: dead")\ntime.sleep(60)\n')
-        stall.watch_loop(d, fake, every=0.1, run_s=2, max_s=1, step=0.1)
+        was = os.environ.pop('PYTHONUNBUFFERED', None)
+        try: stall.watch_loop(d, fake, every=0.1, run_s=2, max_s=1, step=0.1)
+        finally: os.environ.update({'PYTHONUNBUFFERED': was} if was is not None else {})
         latest, log = (d / 'stall_latest.txt').read_text(), (d / 'stall_watch.log').read_text()
     assert 'STALLED NEW ship-queue: dead' in latest and 'did not end' in latest and 'STALLED NEW ship-queue' in log and str(fake) in latest.splitlines()[0], latest
 
@@ -1228,11 +1344,11 @@ def test_the_loop_logs_only_what_is_new_and_hands_over_the_keys():
 def test_latest_says_what_the_loop_saw_or_that_none_runs():
     with scratch() as d:
         assert 'no loop running' in stall.latest_lines(d)[0]
-        f = d / 'stall_latest.txt'; f.write_text('head\nSTALLED slot: OLD-ONE\nok      x\n' + 'STALLED paid-job: p\n' * 9 + 'STALLED NEW heavy-lock: NEW\x1b[2J-ONE\n')
+        f = d / 'stall_latest.txt'; f.write_text('head\nSTALLED slot: OLD-ONE\nok      x\n' + 'STALLED paid-job: p\n' * 9 + 'STALLED NEW heavy-lock: NEW\x1b[2J-ONE\nstall check: 12 items\n')
         got = stall.latest_lines(d)
         assert '11 stalled' in got[0] and 'NEW' in got[1] and '\x1b' not in ''.join(got) and len(got) == 8 and 'more: cat' in got[-1], got
         assert 'no loop running' in stall.latest_lines(d, now=time.time() + 11 * MIN)[0]
-        f.write_text('head\nok      x\n'); assert stall.latest_lines(d) == ['stall watch (0 min old): nothing stalled']
+        f.write_text('head\nok      x\nstall check: 1 items\n'); assert stall.latest_lines(d) == ['stall watch (0 min old): nothing stalled']
     out = io.StringIO()
     with contextlib.redirect_stdout(out): assert stall.main(['latest']) == 0
     assert out.getvalue().startswith('stall watch')
