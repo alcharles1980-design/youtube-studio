@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i260 PL153 -> Text overlapped or overflowed cards and reached a review -> no check yet
 - i405 PL134 -> map.md printed raw HTML for picture cards -> no check yet
 - i406 PL160 -> Anton text boxes clipped or overlapped their kickers -> no check yet
-- ... and 70 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 73 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
