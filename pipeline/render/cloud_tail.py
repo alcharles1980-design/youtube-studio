@@ -339,7 +339,9 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
         if proven:      # the bytes are the checked ones; is the LIST still the one the check read? (the delivery check would refuse the film: no job is paid for it)
             import voice_check
             for part, wav in zip(('hook', 'body'), (hook_wav, body_wav)):
-                try: other = voice_check.not_the_listed(video, wav, given[part])
+                try:      # the render's rule, then the delivery check's own question about a film that holds exactly these bytes (which hook the list means: a mix listed meanwhile)
+                    other = voice_check.not_the_listed(video, wav, given[part])
+                    other = other or voice_check.film_narration(video, work / 'upload-1080p.mp4', part, {'file': pathlib.Path(wav).name, 'sha256': given[part], 'from': 'this render'})
                 except SystemExit as e: other = str(e)
                 if other: raise TailFailed(f'media.json changed after the render checked the narration, so no tail job is launched: {other}')
             if inputs is not None:      # the other files a film's record names: as they were before the pages were built?
@@ -465,12 +467,14 @@ def publish_narration(api, video, wavs, beside=True):
         there, held = folder + key in info, info.get(folder + key)
         if held != s: upload.append((folder + key, w))
         was = voice_check.listed_sha(video, w.name)      # through the one reader: a sum typed as a number, a broken or an empty one is no sum
-        over = f"; the file on the dataset (sha256 {held[:12] if held else 'unknown'}) is overwritten and stays in the dataset's history only" if there and held != s else ''
+        over = f"; the file on the dataset (sha256 {held[:12] if held else 'unknown'}) is overwritten" if there and held != s else ''
         if was not in (None, s): print(f"narration: {w.name} REPLACES the listed one (sha256 {was[:12]} -> {s[:12]}){over or '; the dataset holds no other file at that path'}", flush=True)
         elif over: print(f"narration: {w.name} (sha256 {s[:12]}) REPLACES the file on the dataset, which media.json did not name by its sha256{over}", flush=True)
         old = entries.get(key)
         if not (isinstance(old, dict) and old.get('sha256') == s and old.get('size') == entry['size']):
             entries[key] = entry; changed.append(key)
+    if 'hook.wav' in plan['replaces'] and not plan['removes'] and voice_check.listed_sha(video, 'hook_mix.wav') and not any(w.name == 'hook_mix.wav' and voice_check.listed_sha(video, 'hook_mix.wav') != sha256(w) for w in wavs):
+        print('narration: WARNING hook.wav is replaced and the listed hook_mix.wav is not: that mix was made from the old hook.wav, and the film plays the mix. Make the mix again from the new hook and list both.', flush=True)
     for key in plan['removes']:
         del entries[key]; changed.append(key)
         print(f"narration: {key} is REMOVED from the list (the list showed another voice's hook.wav, and no mix was named): that mix was made from the old hook.wav; make and list a new one if this voice has one", flush=True)
@@ -493,7 +497,8 @@ def publish_narration(api, video, wavs, beside=True):
                 if k in entries: listed[k] = entries[k]
                 else: listed.pop(k, None)
             indent = len((re.search(r'\n( +)"', text) or [0, ' '])[1])      # the file keeps its own indent
-            voice_check.write_list(mj, json.dumps(fresh, indent=indent, ensure_ascii=False) + '\n')
+            try: voice_check.write_list(mj, json.dumps(fresh, indent=indent, ensure_ascii=False) + '\n')
+            except OSError as e: sys.exit(f"NARRATION: the wavs are on the dataset, but {mj} could not be written ({type(e).__name__}: {e.strerror or e}). Nothing was listed: make the video folder writable and run the same command again (nothing is uploaded twice).")
         print(f"narration listed in {mj} ({', '.join(k.split('/')[-1] + (' (removed)' if k not in entries else '') for k in changed)}): commit that file", flush=True)
     return [k.split('/')[-1] for k in changed]
 
@@ -637,7 +642,7 @@ def job(folder):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) == 2 and a[0] == 'job': job(a[1])
-    elif len(a) >= 3 and a[0] == 'narration' and all(x.endswith('.wav') for x in a[2:]):      # the files named, as a refusal prints them: these bytes and no other
+    elif len(a) >= 3 and a[0] == 'narration' and all(x.lower().endswith('.wav') for x in a[2:]):      # the files named, as a refusal prints them: these bytes and no other
         v = pathlib.Path(a[1]).resolve(); wavs = [pathlib.Path(os.path.abspath(x)) for x in a[2:]]      # a wrong name, a name twice, a file that is not here: refused by the plan, nothing changed
         if not publish_narration(C.throttled(hub_api()), v, wavs, beside=False): print('media.json already lists these bytes')
     elif len(a) in (2, 3) and a[0] == 'narration':
@@ -653,4 +658,5 @@ if __name__ == '__main__':
                   else f'narration: no {part} wav in {where}: its entry is left as it is', flush=True)
         if not publish_narration(C.throttled(hub_api()), v, wavs): print('media.json already lists these bytes')
     elif len(a) == 2 and a[0] == 'master': print(fetch_master(a[1], hub_api()))
+    elif a and a[0] == 'narration': sys.exit('NARRATION: usage: cloud_tail.py narration VIDEO_DIR [WORK]   or   cloud_tail.py narration VIDEO_DIR <hook_mix.wav | hook.wav | body.wav> ... (each wav by its path, nothing else after them). Nothing was changed.')
     else: sys.exit(__doc__)

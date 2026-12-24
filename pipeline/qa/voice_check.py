@@ -19,7 +19,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import legacy_
 
 
 def wav_seconds(path):
-    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(path)], capture_output=True, text=True, timeout=120)
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.abspath(path)], capture_output=True, text=True, timeout=120)      # absolute: a relative path that begins with a dash is not an option
     try: return float(r.stdout.strip())
     except ValueError: raise SystemExit(f'VOICE CHECK: ffprobe could not read the length of {path} ({r.stderr.strip()[:120]}): is the file complete?')
 
@@ -62,20 +62,32 @@ def media_folder(media_json):
     f = read_media(mj).get('folder', '')
     if not isinstance(f, str): raise SystemExit(f'MEDIA: the "folder" of {mj} is not text ({f!r}): set it to "videos/<the video folder name>/" (python3 scripts/engine.py start does this)')
     if not f or '<' in f or '>' in f: raise SystemExit(f'MEDIA: {mj} still has the placeholder folder {f!r}: set it to "videos/<the video folder name>/" (python3 scripts/engine.py start does this), then upload the media to it')
+    if not re.fullmatch(r'[\w.-]+(/[\w.-]+)*/?', f) or '..' in f.split('/'):
+        raise SystemExit(f'MEDIA: the "folder" of {mj} is not a folder path on the dataset ({f!r}): letters, digits, dot, dash and underscore, parts joined by single slashes, no slash in front, no "..", no spaces. '
+                         'Set it to "videos/<the video folder name>/", then run this again')
     return f if f.endswith('/') else f + '/'
 
 
 def read_media(mj):
     """media.json as the JSON object it must be, or a stop in words: an empty file, text that is not JSON, a list or a number where the object should be are all 'cannot be read'"""
-    try: m = json.loads(pathlib.Path(mj).read_text())
+    def once(pairs):
+        seen = set()
+        for k, _ in pairs:
+            if k in seen: raise SystemExit(f'MEDIA: {mj} names "{k}" twice in one object, so one of the two would be dropped without a word: keep one (a merge by hand?), then run this again')
+            seen.add(k)
+        return dict(pairs)
+    try: m = json.loads(pathlib.Path(mj).read_text(), object_pairs_hook=once)
     except (OSError, ValueError) as e: m = e
     if not isinstance(m, dict): raise SystemExit(f'MEDIA: {mj} cannot be read as a JSON object ({type(m).__name__}), so it is not known which narration this video should have: repair it (git checkout -- brings back the committed file), then run this again')
     return m
 
 
+DEFAULT_REPO = 'Greattests/youtube-studio-media'
+
+
 def media_repo(media_json, default=None):
-    """the dataset that media.json names ("repo_id"), `default` when it names none; a stop in words when it is not a dataset name"""
-    r = read_media(media_json).get('repo_id', default)
+    """the dataset that media.json names ("repo_id"); DEFAULT_REPO when it names none, the same for every caller (the command, the fetch, the delivery check, deliver.py); a stop in words when it is not a dataset name"""
+    r = read_media(media_json).get('repo_id', DEFAULT_REPO)
     if not isinstance(r, str) or not re.fullmatch(r'[\w.-]+/[\w.-]+', r): raise SystemExit(f'MEDIA: the "repo_id" of {media_json} is not a dataset name ({r!r}): set it to "<owner>/<dataset>" as in content/_template/media.json, then run this again')
     return r
 
@@ -107,7 +119,7 @@ def list_lock(mj, who='narration'):
 
 def write_list(mj, text):
     """media.json written whole or not at all (a temp file beside it, flushed, then renamed): a reader never meets half a list"""
-    mj = pathlib.Path(mj); tmp = mj.with_name(f'.{mj.name}.{os.getpid()}.tmp')
+    mj = pathlib.Path(mj).resolve(); tmp = mj.with_name(f'.{mj.name}.{os.getpid()}.tmp')      # resolved: a media.json that is a link stays a link, and the file it points to is the one written
     try:
         with open(tmp, 'w') as fh: fh.write(text); fh.flush(); os.fsync(fh.fileno())
         os.replace(tmp, mj)
@@ -143,8 +155,10 @@ def list_plan(video, files):
 
     def no(code, why): plan.update(code=code, refuse=why); return plan
     if not mj.exists(): return no('media', f'{mj} is missing, so nothing can be listed: copy content/_template/media.json there, fill in the folder, and run this again.')
-    try: media_folder(mj); media_repo(mj, 'owner/dataset'); listed = listing(video)
+    try: folder = media_folder(mj); media_repo(mj, 'owner/dataset'); listed = listing(video)
     except SystemExit as e: return no('media', f'{e}.')
+    if folder != f'videos/{video.resolve().name}/':      # a media.json copied from another video would send this narration over THAT video's files
+        return no('media', f'{mj} names the dataset folder {folder!r}, which is not this video\'s (videos/{video.resolve().name}/): a list copied from another video? Narration listed now would overwrite that folder\'s files. Set "folder" to "videos/{video.resolve().name}/" and run this again.')
     wrong = [str(f) for f in files if f.name not in VOICE_NAMES or not f.is_file()]
     if wrong or not files or len({f.name for f in files}) != len(files):
         return no('names', f"name each of {', '.join(VOICE_NAMES)} once, as a file that is here ({', '.join(wrong) or ('a name is given twice' if files else 'no file is named')}).")
@@ -202,6 +216,9 @@ def film_narration(video, film, part, nr):
         return f"VOICE-FILM: the film's record names no {part} narration with a file name and a sha256, so nothing shows which narration is in the film: film again"
     head = f"VOICE-FILM: the film's {part} narration ({name} sha256 {want[:12]}) is not what media.json lists under that name"
     try:
+        if part == 'hook' and name == 'hook.wav' and mix_is_listed_for_sum(video, want):      # the same rule as the render: a plain hook of the listed voice never stands in for its listed mix
+            return (f"VOICE-FILM: the film's hook narration is the plain hook.wav (sha256 {want[:12]}), but media.json lists hook_mix.wav for this voice and a full render plays the listed mix: "
+                    "film again (if this voice has no effects mix, delete the voice/hook_mix.wav entry from media.json and run this check again)")
         if listed_sha(video, name) == want: return None
         own = video / 'voice' / name
         places = [own, work / 'voice' / name, *sorted(work.glob(f'hf/**/voice/{name}')), *sorted(video.glob(f'hf/**/voice/{name}'))]
@@ -241,10 +258,23 @@ def refuse_unnamed_mix(video, work=None):
     raise SystemExit(f"{head}. {how}" + (' If this voice has no effects mix, delete the voice/hook_mix.wav entry from media.json instead, and run this again.' if NARRATION_CMD in how else ''))
 
 
+def stale_mix(video, mix):
+    """a line, not a stop: the plain hook beside the chosen mix is not the hook.wav the list pairs that mix with, so the hook was voiced again and the mix was not made again"""
+    plain = pathlib.Path(mix).with_name('hook.wav'); want = listed_sha(video, 'hook.wav')
+    if listed_sha(video, 'hook_mix.wav') and want and plain.is_file() and sha256(plain) != want:
+        print(f'VOICE CHECK: WARNING {plain} has other bytes than the hook.wav media.json lists beside the mix: if the hook was voiced again, {mix} is the mix of the OLD hook and the film plays it. Make the mix again from the new hook and list both.', flush=True)
+
+
 def mix_is_listed_for(video, hook):
     """does media.json list an effects mix for the voice of this plain hook.wav? (no listed hook.wav: yes; a listed hook.wav with other bytes: no, this is a new voice)"""
+    return bool(listed_sha(video, 'hook_mix.wav')) and mix_is_listed_for_sum(video, sha256(hook))      # no mix listed: the wav is not read here
+
+
+def mix_is_listed_for_sum(video, hook_sha):
+    """THE rule of which hook a list means, asked by the sum of a plain hook.wav: the render, the draft, the opening test (pick_narration) and the delivery check (film_narration)
+    all ask it here. A list that names a mix by its sum means the mix for the voice whose plain hook it lists (or for any plain hook when it lists none)."""
     if not listed_sha(video, 'hook_mix.wav'): return False
-    return listed_sha(video, 'hook.wav') in (None, sha256(hook))
+    return listed_sha(video, 'hook.wav') in (None, hook_sha)
 
 
 def not_the_listed(video, path, have=None):
@@ -257,7 +287,7 @@ def not_the_listed(video, path, have=None):
         return (f'{path} (sha256 {have[:12]}) is NOT the {name} media.json lists (sha256 {want[:12]}). If it is an old file, move it away: the listed one is then used. '
                 + remedy(video, [path], 'If this is the new voice, list it first'))
     if 'voice/' + name in files:
-        return f'{path}: media.json lists voice/{name} without a sha256, so nothing can tell this file from another. ' + remedy(video, [path], 'List its bytes first (the command says so when it replaces a file on the dataset)')
+        return f'{path}: media.json lists voice/{name} without a usable sha256 (64 lower-case hex characters), so nothing can tell this file from another. ' + remedy(video, [path], 'List its bytes first (the command says so when it replaces a file on the dataset)')
     other = [n for n in ('hook_mix.wav', 'hook.wav') if n != name and 'voice/' + n in files] if name.startswith('hook') else []
     if other:
         return f'{path} is listed nowhere, but media.json lists {other[0]} for this part. If it is an old file, move it away. ' + remedy(video, [path], 'If this is the new file, list it first')
@@ -274,11 +304,12 @@ def pick_narration(video, work=None, part='hook', download=True, listing_it=Fals
     for base in [video] + ([work] if work else []):
         for n in names:
             f = base / 'voice' / n
-            if not f.exists(): continue
+            if not f.is_file(): continue      # a folder of that name is not a narration file
             if n == 'hook.wav' and mix_is_listed_for(video, f):
                 stood_in = True; print(f'VOICE CHECK: {f} is not used: media.json lists hook_mix.wav for this voice', flush=True); continue
             if n == 'hook_mix.wav' and stood_in and listed_sha(video, n) != sha256(f):      # an old run folder: not this voice's mix
                 print(f"VOICE CHECK: {f} is not used: it is not the listed hook_mix.wav. {remedy(video, [f], 'If it is the new mix, list it')}", flush=True); continue
+            if n == 'hook_mix.wav': stale_mix(video, f)
             return f
     if not download: return None
     mj = video / 'media.json'

@@ -174,8 +174,11 @@ def main(a):
     from huggingface_hub import CommitOperationDelete
     p['api'].create_commit(p['meta'].get('repo_id', REPO), repo_type='dataset', commit_message=f"prune {p['video'].name}: {len(p['drop'])} superseded files",
                            operations=[CommitOperationDelete(path_in_repo=p['base'] + x) for x, _ in p['drop']])
-    for x, _ in p['drop']: p['meta']['files'].pop(x, None)
-    p['mj'].write_text(json.dumps(p['meta'], indent=2, ensure_ascii=False) + '\n')
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'pipeline/qa')); import voice_check
+    with voice_check.list_lock(p['mj'], 'media_prune'):      # the one lock of every writer of media.json; the list is read AGAIN under it, so what another tool listed while the plan was shown and the files were deleted is kept
+        meta = voice_check.read_media(p['mj'])
+        for x, _ in p['drop']: meta.get('files', {}).pop(x, None)
+        voice_check.write_list(p['mj'], json.dumps(meta, indent=2, ensure_ascii=False) + '\n')
     print(f"\ndeleted {len(p['drop'])} files and updated media.json. They remain in the dataset's history until it is squashed.")
     return 0
 

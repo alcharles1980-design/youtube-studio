@@ -93,7 +93,8 @@ def deliver(folder, file, name, what='', for_review='', upload=None, pre=None, d
         try: m = json.loads(mj_path.read_text()); m.setdefault('files', {})[key] = {'what': what or f'{name}: delivered {clock.day_text()}', 'sha256': digest, 'size': size}      # read again: the upload took minutes and another tool may have added entries
         except (OSError, ValueError, AttributeError, TypeError) as e:
             return 1, [f'deliver: {name} is uploaded ({repo} {remote}), but {mj_path} changed meanwhile and cannot be read now ({type(e).__name__}). It is NOT listed and pre_albert.py was not run: repair media.json and run the same command again']
-        voice_check.write_list(mj_path, json.dumps(m, indent=2, ensure_ascii=False) + '\n')
+        try: voice_check.write_list(mj_path, json.dumps(m, indent=2, ensure_ascii=False) + '\n')
+        except OSError as e: return 1, [f'deliver: {name} is uploaded ({repo} {remote}), but {mj_path} could not be written ({type(e).__name__}). It is NOT listed and pre_albert.py was not run: make the video folder writable and run the same command again.']
     out = [f'uploaded {name} ({size} bytes, sha256 {digest[:12]}) and listed it in {mj_path.relative_to(ROOT) if mj_path.is_relative_to(ROOT) else mj_path}']
     link = f'Hugging Face {repo} {remote}'
     if ext != '.mp4': return 0, out + [f'not a video: pre_albert.py not run. {link}']
