@@ -528,6 +528,16 @@ def test_guards_attack2_more(t):
     ok(run(d, 'check')[0] == 0, f'one line in two skills is one item, no fault: {run(d, "check")[1]}')
 
 
+def test_finding_export_cannot_write(t):
+    """`export --out` given a folder, or a path under a file, ended in a traceback; the tool's own rule is one line. Now a refusal naming the path."""
+    d = repo(t / 'out'); (d / 'afolder').mkdir()
+    for name, target, why in (('a folder', d / 'afolder', 'IsADirectoryError'), ('a path under a file', d / 'ops/fix_areas.yaml/x.jsonl', 'Error')):
+        try: rc, o, e = run(d, 'export', '--out', str(target))
+        except OSError as x: ok(False, f'export --out {name}: a traceback ({type(x).__name__})'); continue
+        ok(rc == 2 and f'kb: cannot write {target} (' in e and why in e and 'the export was not written' in e and 'wrote' not in e, f'export --out {name}: {rc} {e}')
+    rc, o, e = run(d, 'export', '--out', str(d / 'new/deep/x.jsonl')); ok(rc == 0 and (d / 'new/deep/x.jsonl').read_text().count('\n') == len(kb.load(d)[0]), f'a path that can be written still is: {rc} {e}')
+
+
 def test_real():
     records, rep = kb.load(ROOT)
     ok(not rep['problems'], f'the real sources read whole: {rep["problems"]}')
