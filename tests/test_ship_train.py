@@ -121,6 +121,8 @@ check('and so does the hung fetch of --ready', r.returncode == 1 and 'fetch orig
 for tool, when, word in (('mktemp', '*', 'no temporary folder'), ('git', '*"/train rev-parse HEAD "*', 'cannot read the train worktree')):
     b = make({'t/a': {'a.py': '1\n'}}); d = b.td / 'bin'; d.mkdir()
     (d / tool).write_text(f'#!/bin/sh\ncase " $* " in {when}) exit 1 ;; esac\nexec {shutil.which(tool)} "$@"\n'); (d / tool).chmod(0o755)
+    if tool == 'mktemp':      # a train that went on would have an empty name for its folder: no worktree is ever made under it
+        (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *" worktree add "*) exit 1 ;; esac\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
     r = sh(b.w, 'bash', 'scripts/ship_train.sh', 't/a', PATH=f'{d}:' + os.environ['PATH'], GH=f'python3 {b.td}/stub/gh.py', STUB_DIR=str(b.td / 'stub'), SHIP_REPO='o/r', SHIP_MIN_FREE_GB='0', SHIP_SESSION_CMD='false')
     check(f'the train stops: {word}', r.returncode == 1 and word in r.stderr and not on_main(b, 'a.py'), r.stdout + r.stderr[-600:]); b.close()
 

@@ -148,6 +148,32 @@ precommit_refuses('pre-commit: git diff for the live endpoint fails: refused', '
 precommit_refuses('pre-commit: the grep for the live endpoint fails: refused', 'grep', '*alpaca*', 'live-endpoint check could not run', rc=2)
 precommit_refuses('pre-commit: the grep of the secrets-file check fails: refused', 'grep', '*example*', 'secrets-file check could not run', rc=2)
 precommit_refuses('pre-commit: no temporary folder for the board: refused', 'mktemp', '*" -d "*', 'no temporary folder', rc=1, files=(('content/v/status.md', 's\n'), ('scripts/engine.py', 'pass\n')))
+def nth(b, tool, when, n, rc):
+    """PATH with a stand-in for TOOL that fails only on its Nth matching call."""
+    d = b.td / 'bin'; d.mkdir(exist_ok=True)
+    (d / tool).write_text(f'#!/bin/sh\ncase " $* " in {when}) echo x >> {d}/{tool}.n; [ "$(wc -l < {d}/{tool}.n)" != {n} ] || exit {rc} ;; esac\nexec {shutil.which(tool)} "$@"\n'); (d / tool).chmod(0o755)
+    return {'PATH': f'{d}:' + os.environ['PATH']}
+
+def precommit_box(files):
+    b = box(); shutil.copy(ROOT / '.githooks/pre-commit', b.w / '.githooks/pre-commit')
+    for p, t in files: b.put(p, t)
+    b.g('add', '-A'); return b
+
+# the second grep of the live-endpoint pipeline (the first grep of this kind belongs to the secret scan)
+b = precommit_box((('k.txt', 'words\n'),)); r = sh(b.w, 'bash', '.githooks/pre-commit', **nth(b, 'grep', ADDED, 2, 2))
+check('pre-commit: the grep in the middle of the live-endpoint check fails: refused', r.returncode != 0 and 'live-endpoint check could not run' in r.stdout + r.stderr, r.stdout + r.stderr); b.close()
+# no temporary folder for the board: the hook stops THERE. git checkout-index is a stand-in that only leaves a mark, so a hook that went on writes nowhere
+b = precommit_box((('content/v/status.md', 's\n'), ('scripts/engine.py', 'pass\n'))); e = failing(b, 'mktemp', '*" -d "*', 1); mark = b.td / 'went_on'
+(b.td / 'bin/git').write_text(f'#!/bin/sh\ncase " $* " in *" checkout-index "*) : > {mark}; exit 1 ;; esac\nexec {shutil.which("git")} "$@"\n'); (b.td / 'bin/git').chmod(0o755)
+r = sh(b.w, 'bash', '.githooks/pre-commit', **e)
+check('pre-commit: without a temporary folder nothing is checked out', r.returncode != 0 and not mark.exists(), r.stdout + r.stderr); b.close()
+# no temporary file for the diff of a push: the refusal names that, and nothing is written under an empty name
+b = box(); b.put('n.py', 'n\n'); commit(b, 'n'); sha = b.g('rev-parse', 'HEAD')
+r = subprocess.run(['bash', '.githooks/pre-push'], cwd=b.w, input=f'refs/heads/feat/x {sha} refs/heads/feat/x {"0" * 40}\n', capture_output=True, text=True,
+                   env={**{k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_'))}, 'GIT_CONFIG_GLOBAL': '/dev/null', **nth(b, 'mktemp', '*', 3, 1)})
+out = r.stdout + r.stderr
+check('pre-push: no temporary file for the diff: the scan stops there', r.returncode != 0 and 'the secret scan' in out and 'git log failed' not in out and not (b.w / '.add').exists(), out[-900:]); b.close()
+
 # the ledger's masker: no paste, no pattern list joined -> the long-token mask, never a line left as it was
 b = box(); r = subprocess.run(['bash', '-c', '. "$0"; printf "hello %s\\n" "$1" | secret_mask', str(ROOT / '.githooks/secret_patterns.sh'), KEY], env=dict(os.environ, **failing(b, 'paste', '*', 1)), capture_output=True, text=True)
 check('the masker still masks when the list cannot be joined', r.stdout == 'hello [masked]\n', r.stdout + r.stderr); b.close()
