@@ -7,10 +7,12 @@ so the validate jobs must end well inside that: a hang then turns the required c
 """
 import glob
 import os
+import pathlib
 import re
 import subprocess
 import sys
 import tempfile
+import time
 
 import yaml
 
@@ -147,6 +149,26 @@ for line in ('timeout 1 sleep 30', 'exit 137'):
 p = repo_ci('exit 3', 30)
 if p.returncode != 3 or 'TESTS-RAN' in p.stdout:
     bad.append(f'repo_ci.sh: any other setup failure keeps its exit code (rc {p.returncode})')
+
+# behaviour: check_repo's own per-file limit. Its real test loop, on stub files: a file in TEST_LIMITS gets its own limit, any other keeps the default
+def loop_on_stubs():
+    src = open(os.path.join(ROOT, 'tests', 'check_repo.py')).read()
+    loop = src[src.index('\nTEST_LIMIT = ') + 1:src.index('\n# Lint (audit row 15')]
+    sys.path[:0] = [os.path.join(ROOT, 'scripts'), os.path.join(ROOT, 'tests')]
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, 'tests')); subprocess.run(['git', 'init', '-q', d], check=True)
+        files = ['test_c9_clean_tree.py', 'test_stub_not_named.py']
+        for f in files: open(os.path.join(d, 'tests', f), 'w').write('import time\ntime.sleep(4)\n')
+        g = dict(os=os, sys=sys, time=time, pathlib=pathlib, ROOT=pathlib.Path(d), NO_TESTS=False, FAST=False, TEST_FILES=files, SKIPPED=[], SLOW=set(files), fails=[], LAPS=[], test_env=lambda t: dict(os.environ))
+        old = os.environ.get('CHECK_REPO_TEST_LIMIT'); os.environ['CHECK_REPO_TEST_LIMIT'] = '2'
+        try: exec(compile(loop, 'check_repo test loop', 'exec'), g)
+        finally: os.environ.pop('CHECK_REPO_TEST_LIMIT') if old is None else os.environ.update(CHECK_REPO_TEST_LIMIT=old)
+        return g['fails']
+
+
+hung = loop_on_stubs()
+if len(hung) != 1 or 'test_stub_not_named.py HUNG: no result in 2 s' not in hung[0]:
+    bad.append(f'check_repo: a file named in TEST_LIMITS must get its own limit and any other the default, got {hung}')
 
 if bad:
     print('\n'.join(bad))
