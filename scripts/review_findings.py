@@ -4,7 +4,8 @@
   python3 scripts/review_findings.py add REPORT.md --change ID [--source "early attack"] [--commit SHA] [--commit-date WHEN] [--round N]
           [--lines N] [--date YYYY-MM-DD] [--dry-run]
       ID = the change that was reviewed, as STATED ([A-Za-z0-9._-]+, the same id review.py save code is given); nothing is guessed.
-      --source: "gated review" (default) or "early attack". An early attack is not a review round: it needs no verdict line, no
+      --source: "gated review" (default) or "early attack". A report that says it is an attack (in its name, or in its first 12 lines: "attack pass",
+      "early attack", "not a counted round", "(not counted)") is refused until the source is stated. An early attack is not a review round: it needs no verdict line, no
       "REAL findings: N" line and has no round; its REAL rows still need a kind.
       WHICH ROUND (main chat, 24 Dec 2026): a round is the reviewed COMMIT. Reports of one commit are parts of one round, whatever they are
       called; the round FAILs if any part FAILs or holds a REAL finding. Rounds are ordered by ANCESTRY (read from git at `add` and stored): the
@@ -131,13 +132,22 @@ def read_file(f, ids):
 
 
 def read_rows(root=ROOT):
-    """Every row of every file of the ledger. A missing, empty or damaged ledger raises: an empty answer would read as "no mistakes"."""
+    """Every row of every file of the ledger. A missing, empty or damaged ledger raises: an empty answer would read as "no mistakes". So does a
+    report held twice (by its sha256 or its name) and a finding row held twice: `add` refuses both, but only inside one branch."""
     ids = kinds(root)[0]
     files = sorted((root / LEDGER).glob('[!.]*'))      # a missing folder gives no file
     odd = [f.name for f in files if f.suffix != '.csv']
     if odd: raise Unreadable(f'{LEDGER}/ holds files that are not .csv, so they would not be read: {", ".join(odd)}')
     if not files: raise Unreadable(f'{LEDGER}/ cannot be read: it holds no file')
-    return [r for f in files for r in read_file(f, ids)]
+    rows, seen = [], {}      # a report or a row held twice (two branches filing one report under two names, a file copied, a row doubled) would be counted twice
+    for f in files:
+        for r in read_file(f, ids):
+            keys = [('the sha256', r['sha']), ('the report', r['report'])] if r['record'] == 'review' else [('the finding', (r['report'], r['id']))] if r['record'] == 'finding' else []
+            for what, k in keys:
+                if k and (what, k) in seen: raise Unreadable(f'{LEDGER}/{f.name} holds {what} of {r["report"]}{" " + r["id"] if r["record"] == "finding" else ""} that {LEDGER}/{seen[what, k]} holds already: one report twice would be counted twice (remove the copy; a ledger file is written once, by `add`)')
+                seen[what, k] = f.name
+            rows.append(r)
+    return rows
 
 
 def append_rows(new, root=ROOT, name=None, note=''):
@@ -216,7 +226,7 @@ def overrides(root=ROOT):
     names, out = kinds(root)[1], {}
     try:
         for e in read_yaml((root / OVERRIDES).read_text()) or []:
-            if not all(isinstance(e[k], str) or (k == 'row' and type(e[k]) is int) for k in ('report', 'row', 'kind', 'reason')): raise ValueError(f'{e.get("report")} {e.get("row")}: report, row, kind and reason are each written in words (not empty, true, a list; a row may be a number)')
+            if not all(isinstance(e[k], str) or (k == 'row' and type(e[k]) is int) for k in ('report', 'row', 'kind', 'reason')): raise ValueError(f'{e.get("report")} {e.get("row")}: report, row, kind and reason are each written in words (not empty, true, a list; a row may be a whole number)')
             report, row, kind, reason = (str(e[k]).strip() for k in ('report', 'row', 'kind', 'reason'))
             if not reason or norm(kind) not in names or (report, row) in out: raise ValueError(f'{report} {row}: needs a kind of the list and a reason, once')
             out[report, row] = (names[norm(kind)], reason)
@@ -350,6 +360,14 @@ def distinct(rows):
     return real + out, len(real) + len(again)
 
 
+def attack_like(path):
+    """Does the report say by its name, or in its first lines, that it is an attack pass and not a counted review round?"""
+    path = pathlib.Path(path)
+    try: head = '\n'.join(path.read_text(errors='replace').splitlines()[:12])
+    except OSError: head = ''
+    return bool(re.search(r'(?i)attack', path.stem) or re.search(r'(?i)\battack pass\b|\bearly attack\b|\bunlogged attack\b|not a counted (round|review)|\(not counted\)', head))
+
+
 def parse_report(path, root=ROOT, source='gated review'):
     """-> (verdict, [findings]). Refuses anything that cannot be counted."""
     ids, names = kinds(root)
@@ -360,7 +378,7 @@ def parse_report(path, root=ROOT, source='gated review'):
     gated = source == 'gated review'
     if gated and (len(said) != 1 or said[0] not in ('Verdict: PASS', 'Verdict: FAIL')): raise Refused(f'needs exactly one verdict line, "Verdict: PASS" or "Verdict: FAIL"; found {said or "none"}')
     verdict = said[0].split()[1] if gated else ''
-    counts = {int(n) for n in re.findall(r'(?im)^\W*REAL findings[ \t*_]*:[ \t*_]*(\d+)', text)}
+    counts = {int(n) for n in re.findall(r'(?im)^\W*REAL findings[ \t*_]*:[ \t*_]*(\d{1,6})(?!\d)', text)}
     if len(counts) > 1 or (gated and not counts): raise Refused('needs a line "REAL findings: N" (one number)')
     found, seen, still, closed, unknown, used, clash = [], set(), [], [], [], set(), []
     stated = {row: v[0] for (rep, row), v in overrides(root).items() if rep == pathlib.Path(path).stem}
@@ -438,9 +456,11 @@ def change_name(change):
     return change
 
 
-def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, source='gated review', commit=None, commit_date=None):
-    """-> a line saying what happened."""
+def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, source=None, commit=None, commit_date=None):
+    """-> a line saying what happened. source None = not stated: a gated review, unless the report says it is an attack."""
     path = pathlib.Path(report)
+    if source is None and attack_like(path): raise Refused(f'{path.name} says it is an attack (its name, or its first lines), and an attack is not a review round: add it with --source "early attack" (or state --source "gated review" if it really was a counted review)')
+    source = source or 'gated review'
     change = change_name(change)
     if source not in SOURCES: raise Refused(f'--source is one of: {", ".join(SOURCES)}')
     if source != 'gated review' and rnd is not None: raise Refused('an early attack is not a review round: no --round')
@@ -589,7 +609,8 @@ def check(folder=None, root=ROOT):
     holds = lambda t: re.search(r'(?im)^\W*(Area|Verdict|REAL findings|REAL open)\b[ \t*_]*:', t) or re.search(r'(?m)^\|.*\|[ \t*`]*REAL\b[^|]{0,40}\|', t)      # or a table row labelled REAL
     looks = lambda f: re.search(r'(?i)(review|attack|confirm)', f.stem) or holds(f.read_text(errors='replace'))
     seen = [f for f in every if looks(f)]
-    faults += [f'{f.name} is neither in the ledger nor listed in {NOT_COUNTED}: add it with `python3 scripts/review_findings.py add {f} --change <change id>` '
+    more = lambda f: ' --source "early attack"' if attack_like(f) else ''      # an attack with a verdict line would otherwise be filed as a failed round
+    faults += [f'{f.name} is neither in the ledger nor listed in {NOT_COUNTED}: add it with `python3 scripts/review_findings.py add {f} --change <change id>{more(f)}` '
                f'(or list it in {NOT_COUNTED} under the reason it is not a review round). Until the fast-merge change is on main, either file then counts as code to the '
                f'fresh-review gate: ship with --no-review-check naming that file and the saved report (docs/REVIEW_LEDGER.md, "At ship time")' for f in seen if f.stem not in known]
     order += '\n  Held under another commit than the report\'s Reviewed line gives today (a file is written once; a cross-check, nothing is changed by it): ' + ('; '.join(moved) or 'none')
@@ -619,9 +640,9 @@ def main(a):
             if len(rest) != 1 or 'change' not in opt: raise Refused('usage: review_findings.py add REPORT.md --change ID [--source "early attack"] [--round N] [--lines N] [--date D] [--dry-run]')
             for k in ('round', 'lines'):
                 if k in opt:
-                    if not opt[k].isdigit(): raise Refused(f'--{k} is a whole number')
+                    if not (opt[k].isdigit() and len(opt[k]) <= 7): raise Refused(f'--{k} is a whole number of at most 7 digits')
                     opt[k] = int(opt[k])
-            print(add(rest[0], opt['change'], opt.get('round'), opt.get('lines'), opt.get('date'), opt.get('dry', False), source=opt.get('source', 'gated review'), commit=opt.get('commit'), commit_date=opt.get('commit-date')))
+            print(add(rest[0], opt['change'], opt.get('round'), opt.get('lines'), opt.get('date'), opt.get('dry', False), source=opt.get('source'), commit=opt.get('commit'), commit_date=opt.get('commit-date')))
             return 0
         print(__doc__); return 0 if a[:1] in (['-h'], ['--help']) else 1
     except Refused as e: print(f'review_findings: REFUSED: {e}', file=sys.stderr); return 1

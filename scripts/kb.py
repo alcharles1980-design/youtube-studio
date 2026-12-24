@@ -531,8 +531,8 @@ def main(argv, root=ROOT):
     kind, area, since, out, num = opt(argv, '--kind'), opt(argv, '--area'), opt(argv, '--since'), opt(argv, '--out'), opt(argv, '--n', '10')
     top_only = '--top' in argv
     if top_only: argv.remove('--top')
-    if not num.isdigit() or (since and not re.fullmatch(r'\d{4}-\d\d-\d\d', since)) or any(a.startswith('--') for a in argv):
-        print('kb: --n takes a number, --since a date YYYY-MM-DD; unknown options are refused', file=sys.stderr); return 2
+    if not (num.isdigit() and len(num) <= 6) or (since and not re.fullmatch(r'\d{4}-\d\d-\d\d', since)) or any(a.startswith('--') for a in argv):
+        print('kb: --n takes a whole number of at most 6 digits, --since a date YYYY-MM-DD; unknown options are refused', file=sys.stderr); return 2
     if cmd == 'for':
         def late(*_): print(f'kb: no answer within {LIMIT} s; carry on (advisory only)', flush=True); os._exit(0)
         signal.signal(signal.SIGALRM, late); signal.alarm(LIMIT)

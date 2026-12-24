@@ -8,15 +8,15 @@ Every review report's findings, one file per report in `ops/review_findings/`. N
 - A round is the reviewed **commit**. Give it in the report: `Reviewed commit: <sha>`.
 - Reports of one commit are parts of one round. The round FAILs if any part FAILs or holds a REAL finding.
 - Rounds are ordered by ancestry, read from git when the report is added and stored: the ancestor is the earlier round.
-- Only where neither commit is an ancestor of the other: by committer date, then sha, and the change is then left out of the
-  first-pass figure and named.
+- Only where neither commit is an ancestor of the other: by committer date, then sha, and the change is then left out of
+  every change figure (first pass, rounds to pass, failed rounds, size) and named.
 - No file time and no number in a file name orders anything. Where the names run against the order, one line says so.
 - A commit git does not know is refused unless its date is stated (`--commit-date`); the row says "stated".
 - Commits written as a range or a list ("a..b", "a to b", "a, b and c") are meant oldest first. Where git knows every id, the one that
   all the others are ancestors of is taken, wherever it stands; otherwise the last. `add` says one line when that is not the last
   written, and when git could not check the order.
 - Two reports were filed before that rule and are held under the first id of their list (a file is written once):
-  `stall_review3_confirm_B` (read by the rule it would be one more failed round of stall-watch, and one more in the total of failed rounds)
+  `stall_review3_confirm_B` (read by the rule it would be one more failed round of stall-watch and one more in the total: 2.43 to 2.48 failed rounds a change, and rounds to the first PASS 2.94 to 3.0)
   and `ladder_review2` (no figure moves). `check <folder>` names both.
 - A report that names no commit: `--commit <sha>` states it, or `--round N` joins it to a round already held.
 
@@ -28,8 +28,8 @@ that is still open its old id, and a new finding a new one.
 
 ## What is withheld, and named
 
-- A change whose first round held is numbered above 1 in its own report names (the digits after the last "review"): left out of the
-  first-pass figure.
+- A change whose first round held is numbered above 1 in its own report names (the digits after the last "review"): left out of
+  every change figure (first pass, rounds to pass, failed rounds, size) and named.
 - A change with a review numbered below its last one not held: left out of rounds-to-pass; failed rounds read "at least".
 - A change with no size at its first review (an empty size, or 0) is left out of the findings per 100 changed lines and named. `add`
   leaves the size empty when git cannot count it, and when the reviewed commit is already on main: the count against main is then 0
@@ -55,6 +55,9 @@ that is in neither place.
 The shipper saves the PASS report as `docs/reviews/<name>.md` and then adds it to the ledger:
 `python3 scripts/review_findings.py add docs/reviews/<name>.md --change <change id>`, and commits both.
 
+An attack report is never a round, even when it carries a Verdict line: add it with `--source "early attack"`. `add` refuses a report
+that says it is an attack (in its name or its first lines) until the source is stated, and `check` prints the command with the option.
+
 Until the fast-merge change is on main, the new `ops/review_findings/<name>.csv` counts as code to the fresh-review gate, and
 `agents.py ship-review` refuses: "code changed after the reviewed commit". So:
 
@@ -66,6 +69,10 @@ Until the fast-merge change is on main, the new `ops/review_findings/<name>.csv`
 The flag switches off the whole review check for that ship and is logged, so step 1 is the check.
 
 ## What `check <folder>` compares
+
+Only the reports that the folder holds. `check docs/reviews` therefore compares the reports kept in the repo (the PASS reports saved at
+ship time); most ledger files were written from reports that live outside the repo, and its line counts them as "not in docs/reviews
+(not compared)". A report held twice (by its sha256 or its name) or a finding row held twice stops every command: it would be counted twice.
 
 Every ledger file that `add` wrote is compared, row by row (ids, labels, kinds), with its report read again, where the
 folder holds that report unchanged. A lost or altered row is a fault naming the file and the first row that differs.

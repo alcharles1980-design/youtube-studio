@@ -13,6 +13,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock, review_findings as rf      # noqa: E402
 
 FIX = 'ops/fix_rounds.csv'
+MOST_DAYS = 36500
 
 
 def fix_reviews(root):
@@ -122,7 +123,9 @@ def main(a, root=rf.ROOT):
     try:
         while i < len(a):
             if a[i] == '--json': js = True
-            elif a[i] == '--days' and i + 1 < len(a) and a[i + 1].isdigit() and int(a[i + 1]) > 0: days.append(int(a[i + 1])); i += 1
+            elif a[i] == '--days' and i + 1 < len(a):
+                if not (a[i + 1].isdigit() and len(a[i + 1]) <= 5 and 0 < int(a[i + 1]) <= MOST_DAYS): raise ValueError(f'--days is a whole number from 1 to {MOST_DAYS} (100 years), not "{a[i + 1][:20]}"')
+                days.append(int(a[i + 1])); i += 1
             elif a[i] == '--as-of' and i + 1 < len(a): today = datetime.date.fromisoformat(a[i + 1]); i += 1
             else: print(__doc__); return 0 if a[i] in ('-h', '--help') else 1
             i += 1
@@ -141,7 +144,7 @@ def main(a, root=rf.ROOT):
                      order=rf.against_numbers(rows, root), stated_line=rf.stated_line(rows), override_rows=[f'{a} {b}={v[0]}' for (a, b), v in sorted(rf.overrides(root).items()) if a in held])
         got = [(stats(rows, d, today, root), dict(cross_check(rows, fix, d, today), **extra)) for d in days or [7, 30]]
     except (OSError, UnicodeError, rf.yaml.YAMLError) as e: print(f'review_stats: CANNOT RUN: a source could not be read ({type(e).__name__}: {e})', file=sys.stderr); return 2      # from whatever read (a file swapped between two reads of one run); before ValueError, which bytes that are not text also are
-    except ValueError as e: print(f'review_stats: REFUSED: {e}', file=sys.stderr); return 1
+    except (ValueError, OverflowError) as e: print(f'review_stats: REFUSED: {e}', file=sys.stderr); return 1      # OverflowError: a period that starts before the year 1
     except rf.Unreadable as e: print(f'review_stats: CANNOT RUN: {e}', file=sys.stderr); return 2
     print(json.dumps([dict(s, **x) for s, x in got], indent=1) if js else '\n\n'.join(text(s, x) for s, x in got))
     return 0

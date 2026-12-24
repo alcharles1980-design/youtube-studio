@@ -372,7 +372,7 @@ def test_lines(t):
 def row(record, change, rnd, date, **kw):
     r = dict(record=record, change=change, round=rnd, date=date, report=kw.pop('report', f'{change}_{rnd}'), source='gated review')
     sha = lambda n: f'{change}{n}'.encode().hex()[:12].ljust(7, '0')
-    if record == 'review': r.update(sha='0' * 64)      # a row `add` writes always holds the report's sha256
+    if record == 'review': r.update(sha=rf.hashlib.sha256(r['report'].encode()).hexdigest())      # a row `add` writes always holds the report's sha256, its own
     if record == 'review' and rnd != '': r.update(commit=sha(rnd), commit_date=f'2026-01-{int(rnd):02d}T00:00:00Z', date_from='git', ancestors=' '.join(sha(n) for n in range(1, int(rnd))))
     return dict(r, **kw)
 
@@ -838,6 +838,61 @@ def test_finding_not_text(t):
         except UnicodeError: code = 'a traceback'
         finally: rf.read_rows = keep
         ok(code == 2 and 'CANNOT RUN' in err.getvalue(), f'{name}, such bytes from any read: {code} {err.getvalue()}')
+
+
+def test_finding_K3B_1(t):
+    """Attack 3, part B: an attack report that carries a Verdict line was filed as a failed review ROUND when added as `check` printed it."""
+    d = box(t); folder = d / 'reports'; folder.mkdir(); put(d, 'w_review1', 'w')
+    named = report(folder, 'w_attack6a', commit=SHAS[2]); said = report(folder, 'w_pass_b', commit=SHAS[2]); said.write_text(said.read_text().replace('Reviewed commit', 'Attack pass B (not counted)\n\nReviewed commit'))
+    late = report(folder, 'w_look', commit=SHAS[2]); late.write_text(late.read_text() + '\n' * 12 + 'An attack pass is planned next.\n'); plain = report(folder, 'w_review2', commit=SHAS[2])
+    r = cli(d, 'review_findings.py', 'check', str(folder))
+    ok(all(f'add {f} --change <change id> --source "early attack"`' in r.stdout for f in (named, said)) and all(f'add {f} --change <change id>`' in r.stdout for f in (late, plain)), f'check prints the option for an attack, and only for one: {r.stdout}')
+    for f in (named, said):
+        for a in ([], ['--dry-run'], ['--round', '1']):
+            before = snap(d); r = cli(d, 'review_findings.py', 'add', str(f), '--change', 'w', *a)
+            ok(r.returncode == 1 and '--source "early attack"' in r.stderr and snap(d) == before, f'{f.name} {a}: not a round by default: {r.returncode} {r.stdout}{r.stderr}')
+        try: rf.add(f, 'w', root=d, dry=True); ok(False, f'{f.name}: the function called with no source')
+        except rf.Refused: pass
+    r = cli(d, 'review_findings.py', 'add', str(named), '--change', 'w', '--source', 'early attack'); ok(r.returncode == 0 and 'w early attack' in r.stdout, f'with the option: an early attack: {r.stdout}{r.stderr}')
+    r = cli(d, 'review_findings.py', 'add', str(said), '--change', 'w', '--source', 'gated review'); ok(r.returncode == 0 and 'w round 2, FAIL' in r.stdout, f'stated as a counted review it is one: {r.stdout}{r.stderr}')
+    for f in (late, plain): r = cli(d, 'review_findings.py', 'add', str(f), '--change', 'w'); ok(r.returncode == 0 and 'w round 2, FAIL' in r.stdout, f'{f.name}: a review that only mentions an attack further down is a round: {r.stdout}{r.stderr}')
+    ok(heads(d, 'w') == {'w_review1': 1, 'w_pass_b': 2, 'w_look': 2, 'w_review2': 2} and stat(d)['failed_rounds'] == 2 and stat(d)['early_real'] == 1, f'the attack added no round: {heads(d, "w")} {stat(d)["failed_rounds"]}')
+    page = (ROOT / 'docs/REVIEW_LEDGER.md').read_text(); ok('An attack report is never a round' in page and '--source "early attack"' in page, 'the page names the option')
+
+
+def test_finding_K3B_2(t):
+    """Attack 3, part B: one report filed under two names by two branches was counted twice, and check said 0 faults: the guard stood only in add."""
+    base = box(t); one, two = (pathlib.Path(tempfile.mkdtemp(dir=t)) / 'r' for _ in range(2)); shutil.copytree(base, one); shutil.copytree(base, two)
+    a = report(one, 'q_review1', real=2, rows=(bar('one', 'REAL', 'logic', 'a.py', 'x'), bar('two', 'REAL', 'race', 'b.py', 'y'))); b = two / 'q_first_review.md'; b.write_bytes(a.read_bytes())
+    ok(cli(one, 'review_findings.py', 'add', str(a), '--change', 'q').returncode == 0 and cli(two, 'review_findings.py', 'add', str(b), '--change', 'q').returncode == 0, 'each branch adds it once')
+    ok('2 distinct real findings (2 rows) in 2 reports' in cli(one, 'review_stats.py', '--as-of', '2026-03-20').stdout, 'one branch alone counts it once')
+    whole = snap(one); shutil.copy(two / rf.LEDGER / 'q_first_review.csv', one / rf.LEDGER)      # the merge: two file names, no conflict
+    def refused(name, needle):
+        for tool, args in (('review_findings.py', ['check']), ('review_stats.py', ['--as-of', '2026-03-20']), ('review_findings.py', ['add', str(report(one, 'z_review1')), '--change', 'z'])):
+            r = cli(one, tool, *args); ok(r.returncode == 2 and 'CANNOT RUN' in r.stderr and needle in r.stderr and 'counted twice' in r.stderr and 'distinct real findings' not in r.stdout, f'{name}, {args[0]}: {r.returncode} {r.stdout[:150]}{r.stderr[:300]}')
+    refused('one report under two names', 'q_first_review.csv holds already')
+    def put_back(): [f.unlink() for f in (one / rf.LEDGER).glob('*')]; [(one / rf.LEDGER / n).write_bytes(v) for n, v in whole.items()]
+    put_back(); led = one / rf.LEDGER / 'q_review1.csv'; lines = led.read_text().splitlines(keepends=True)
+    led.write_text(''.join(lines + lines[1:2])); refused('a review row written twice in one file', 'the sha256 of q_review1')
+    led.write_text(''.join(lines + lines[-1:])); refused('a finding row written twice in one file', 'the finding of q_review1 two')
+    put_back(); (one / rf.LEDGER / 'copy.csv').write_bytes(led.read_bytes()); refused('a file copied under a second name', 'q_review1')
+    put_back(); other = (one / rf.LEDGER / 'q_other.csv'); other.write_text(led.read_text().replace(lines[1].split(',')[14], 'f' * 64)); refused('one name in two files, other bytes', 'the report of q_review1')
+    put_back(); ok(cli(one, 'review_findings.py', 'check').returncode == 0, 'put back: reads again')
+    faults, said = rf.check(None); ok(not faults, f'the real ledger holds no report and no finding row twice: {faults}')
+
+
+def test_finding_K3B_3(t):
+    """Attack 3, part B: `review_stats.py --days 740000` ended in an OverflowError traceback. Every number an argument or a report can give."""
+    d = box(t); f = report(d, 'n_review1'); huge = '9' * 5000
+    for v in ('740000', '999999', '36501', '0', '-5', '3.5', 'many', '', huge):
+        r = cli(d, 'review_stats.py', '--days', v); ok(r.returncode == 1 and 'REFUSED: --days is a whole number from 1 to 36500' in r.stderr and 'Traceback' not in r.stderr, f'--days {v[:12]!r}: {r.returncode} {r.stderr[-160:]}')
+    r = cli(d, 'review_stats.py', '--days', '36500', '--as-of', '2026-03-20'); ok(r.returncode == 0 and 'Last 36500 days' in r.stdout, f'the most days allowed: {r.returncode} {r.stderr[-160:]}')
+    r = cli(d, 'review_stats.py', '--days', '3', '--as-of', '0001-01-01'); ok(r.returncode == 1 and 'REFUSED' in r.stderr and 'Traceback' not in r.stderr, f'a period that starts before the year 1: {r.returncode} {r.stderr[-160:]}')
+    for opt in ('--round', '--lines'):
+        for v in (huge, '-1', '2.5', 'x', ''):
+            r = cli(d, 'review_findings.py', 'add', str(f), '--change', 'n', opt, v, '--dry-run'); ok(r.returncode == 1 and 'REFUSED' in r.stderr and 'Traceback' not in r.stderr, f'{opt} {v[:12]!r}: {r.returncode} {r.stderr[-160:]}')
+    f.write_text(f.read_text().replace('REAL findings: 1', 'REAL findings: ' + huge)); r = cli(d, 'review_findings.py', 'add', str(f), '--change', 'n', '--dry-run')
+    ok(r.returncode == 1 and 'REFUSED' in r.stderr and 'Traceback' not in r.stderr, f'a count line of 5000 digits: {r.returncode} {r.stderr[-160:]}')
 
 
 def test_finding_real_tree(t):

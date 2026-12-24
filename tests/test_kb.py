@@ -560,6 +560,16 @@ def test_finding_wrong_type_more(t):
         ok(rcs == [2, 0, 0, 0] and any(page in p and 'not a list of' in p for p in rep['problems']) and not [r for r in records if r['source'] == page], f'{page}, {name}: {rcs} {rep["problems"]}')
 
 
+def test_finding_number_argument(t):
+    """--n given a number of thousands of digits ended in a traceback; every other odd number was already one line."""
+    d = repo(t / 'num')
+    for v in ('9' * 5000, '-3', '2.5', 'many'):
+        try: rc, o, e = run(d, 'search', 'cost', '--n', v)
+        except ValueError as x: ok(False, f'--n {v[:10]}: a traceback ({type(x).__name__})'); continue
+        ok(rc == 2 and '--n takes a whole number' in e, f'--n {v[:10]}: {rc} {e[-120:]}')
+    ok(run(d, 'search', 'cost', '--n', '0')[0] == 0 and run(d, 'search', 'cost', '--n', '999999')[0] == 0, 'zero and a large number are answered')
+
+
 def test_real():
     records, rep = kb.load(ROOT)
     ok(not rep['problems'], f'the real sources read whole: {rep["problems"]}')
