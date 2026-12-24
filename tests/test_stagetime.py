@@ -179,6 +179,17 @@ def test_the_copies_off_this_machine_are_few_however_often_the_log_changes():
         finally: stagetime.subprocess.Popen = keep; os.environ['YS_STAGETIME_PUSH'] = 'off'; del os.environ['YS_STAGETIME_REMOTE']
     with_scratch(body)
 
+def test_the_engine_hook_starts_a_run_only_for_the_video_of_this_branch():
+    def body(d):
+        import engine
+        keep = stagetime.videos_on_branch; stagetime.videos_on_branch = lambda: ['2026-12-20-t']
+        try:
+            engine._timing('begin', '2026-12-20-t', 'sec:4', 'x'); engine._timing('begin', '2026-12-20-other', 'sec:4', 'x')
+            assert [(r['video'], r['stage'], r['who']) for r in stagetime.rows()] == [('2026-12-20-t', 'sec:4', 'x')], stagetime.rows()
+        finally: stagetime.videos_on_branch = keep
+        r = cli(['sync', '--branch', '--who', ''], stagetime.LOG); assert r.returncode == 0, r.stderr      # the call step_done.sh makes with no --agent
+    with_scratch(body)
+
 def test_the_engine_goes_on_without_the_timing_module():
     import engine
     keep = sys.modules.get('stagetime'); sys.modules['stagetime'] = None      # an import of it now fails
