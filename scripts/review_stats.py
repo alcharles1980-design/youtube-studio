@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""The numbers of the review loop, from ops/review_findings.csv and ops/fix_rounds.csv only (never from memory).
+
+  python3 scripts/review_stats.py [--days N ...] [--as-of YYYY-MM-DD] [--json]      default: the last 7 and the last 30 days
+
+"Changes" = changes whose first review falls in the period; their rounds and size are read over their whole history. A round is failed when any
+of its reports is. "Repeat" = a REAL finding of a kind already named on the same change in an earlier round. "No prevention linked" = a kind with
+2 or more REAL findings in the period and no prevention row. Saved reviews in ops/fix_rounds.csv that the findings ledger does not hold, or
+counts differently, are listed: the numbers are then incomplete. Exit 0; 2 when a source cannot be read."""
+import collections, csv, datetime, json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import clock, review_findings as rf      # noqa: E402
+
+FIX = 'ops/fix_rounds.csv'
+
+
+def fix_reviews(root):
+    """-> {report name: (date, REAL count)} of the saved reviews."""
+    try:
+        with open(root / FIX, newline='') as fh:
+            rd = csv.DictReader(fh, strict=True)
+            if not {'date', 'event', 'real', 'source'} <= set(rd.fieldnames or []): raise rf.Unreadable(f'{FIX} has the wrong header')
+            return {pathlib.Path(r['source']).stem: (r['date'], int(r['real'])) for r in rd if r['event'] == 'review'}
+    except (OSError, csv.Error, ValueError, TypeError, UnicodeError) as e: raise rf.Unreadable(f'{FIX} cannot be read: {e}')
+
+
+def stats(rows, days, today):
+    """The numbers of one period (the `days` days ending today)."""
+    since = (today - datetime.timedelta(days=days - 1)).isoformat(); until = today.isoformat()
+    inp = lambda r: since <= r['date'] <= until
+    past = [r for r in rows if r['date'] <= until]
+    rounds = collections.defaultdict(dict)      # change -> round -> [failed, date]
+    size = collections.defaultdict(int)      # (change, round) -> lines
+    for r in past:
+        if r['record'] != 'review': continue
+        x = rounds[r['change']].setdefault(int(r['round']), [False, r['date']])
+        x[0] |= r['verdict'] == 'FAIL'; x[1] = min(x[1], r['date'])
+        size[r['change'], int(r['round'])] = max(size[r['change'], int(r['round'])], int(r['lines'] or 0))
+    changes = {c: v for c, v in rounds.items() if since <= v[min(v)][1]}
+    first_pass = [c for c, v in changes.items() if not v[min(v)][0]]
+    to_pass = [next(n for n, k in enumerate(sorted(v), 1) if not v[k][0]) for v in changes.values() if any(not x[0] for x in v.values())]
+    failed = {c: sum(x[0] for x in v.values()) for c, v in changes.items()}
+    real = [r for r in past if r['record'] == 'finding' and r['label'] == 'REAL']
+    lines = {c: size[c, min(v)] for c, v in changes.items()}      # the size at the FIRST review
+    sized = [c for c in changes if lines[c]]
+    named = collections.defaultdict(lambda: 10 ** 9)      # (change, kind) -> first round that named it
+    for r in real: named[r['change'], r['kind']] = min(named[r['change'], r['kind']], int(r['round']))
+    mine = [r for r in real if inp(r)]
+    count = collections.Counter(r['kind'] for r in mine)
+    again = collections.Counter(r['kind'] for r in mine if int(r['round']) > named[r['change'], r['kind']])
+    linked = collections.defaultdict(list)
+    for r in past:
+        if r['prevention']: linked[r['kind']].append(r['prevention'])
+    ranked = [dict(kind=k, real=n, repeats=again[k], prevention=linked.get(k, [])) for k, n in sorted(count.items(), key=lambda x: (-x[1], x[0]))]
+    ratio = lambda a, b, p=2: round(a / b, p) if b else None
+    return dict(days=days, since=since, until=until, changes=len(changes), first_pass=len(first_pass), first_pass_rate=ratio(100 * len(first_pass), len(changes), 0),
+                passed=len(to_pass), rounds_to_pass=ratio(sum(to_pass), len(to_pass)), failed_rounds=sum(failed.values()), failed_per_change=ratio(sum(failed.values()), len(changes)),
+                failed_by_change=dict(sorted(failed.items(), key=lambda x: (-x[1], x[0]))),
+                real=len(mine), sized_changes=len(sized), sized_lines=sum(lines[c] for c in sized), real_per_100_lines=ratio(100 * sum(r['change'] in sized for r in real), sum(lines[c] for c in sized)),
+                repeats=sum(again.values()), repeat_share=ratio(100 * sum(again.values()), len(mine), 0), kinds=ranked,
+                gaps=[k['kind'] for k in ranked if k['real'] >= 2 and not k['prevention']])
+
+
+def cross_check(rows, fix, days, today):
+    since = (today - datetime.timedelta(days=days - 1)).isoformat()
+    have = {r['report'] for r in rows if r['record'] == 'review'}
+    n = collections.Counter(r['report'] for r in rows if r['record'] == 'finding' and r['label'] == 'REAL')
+    inp = {k: v for k, v in fix.items() if since <= v[0] <= today.isoformat()}
+    return dict(missing=sorted(k for k in inp if k not in have), differs=sorted(f'{k}: fix_rounds {v[1]}, ledger {n[k]}' for k, v in inp.items() if k in have and v[1] != n[k]))
+
+
+def text(s, x):
+    none = lambda v, unit='': 'no data' if v is None else f'{v:g}{unit}'
+    out = [f'Last {s["days"]} days ({s["since"]} to {s["until"]})',
+           f'  First-pass rate: {none(s["first_pass_rate"], "%")} ({s["first_pass"]} of {s["changes"]} changes)',
+           f'  Rounds to the first PASS: {none(s["rounds_to_pass"])} (mean of the {s["passed"]} that passed)',
+           f'  Failed rounds per change: {none(s["failed_per_change"])} ({s["failed_rounds"]} in all)' + ('; worst: ' + ', '.join(f'{c} {n}' for c, n in list(s['failed_by_change'].items())[:3] if n) if s['failed_rounds'] else ''),
+           f'  REAL findings per 100 changed lines: {none(s["real_per_100_lines"])} ({s["sized_changes"]} of {s["changes"]} changes have a size; {s["sized_lines"]} lines)',
+           f'  REAL findings: {s["real"]}; repeats of a kind already named on the same change: {s["repeats"]} ({none(s["repeat_share"], "%")})']
+    out += [f'    {k["real"]:3}  {k["kind"]}' + (f'  ({k["repeats"]} repeats)' if k['repeats'] else '') + ('  [prevention linked]' if k['prevention'] else '') for k in s['kinds']]
+    out.append('  Kinds with 2 or more findings and no automatic prevention linked: ' + (', '.join(s['gaps']) or 'none'))
+    if x['missing']: out.append(f'  INCOMPLETE: {len(x["missing"])} saved review(s) in {FIX} are not in the findings ledger: {", ".join(x["missing"])}')
+    if x['differs']: out.append(f'  DISAGREE on REAL counts: {"; ".join(x["differs"])}')
+    return '\n'.join(out)
+
+
+def main(a, root=rf.ROOT):
+    days, today, js, i = [], clock.today(), False, 0
+    try:
+        while i < len(a):
+            if a[i] == '--json': js = True
+            elif a[i] == '--days' and i + 1 < len(a) and a[i + 1].isdigit() and int(a[i + 1]) > 0: days.append(int(a[i + 1])); i += 1
+            elif a[i] == '--as-of' and i + 1 < len(a): today = datetime.date.fromisoformat(a[i + 1]); i += 1
+            else: print(__doc__); return 0 if a[i] in ('-h', '--help') else 1
+            i += 1
+        rows, fix = rf.read_rows(root), fix_reviews(root)
+        got = [(stats(rows, d, today), cross_check(rows, fix, d, today)) for d in days or [7, 30]]
+    except ValueError as e: print(f'review_stats: REFUSED: {e}', file=sys.stderr); return 1
+    except rf.Unreadable as e: print(f'review_stats: CANNOT RUN: {e}', file=sys.stderr); return 2
+    print(json.dumps([dict(s, **x) for s, x in got], indent=1) if js else '\n\n'.join(text(s, x) for s, x in got))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
