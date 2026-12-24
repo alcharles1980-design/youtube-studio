@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The numbers of the review loop, from ops/review_findings.csv and ops/fix_rounds.csv only (never from memory).
+"""The numbers of the review loop, from ops/review_findings/ and ops/fix_rounds.csv only (never from memory).
 
   python3 scripts/review_stats.py [--days N ...] [--as-of YYYY-MM-DD] [--json]      default: the last 7 and the last 30 days
 

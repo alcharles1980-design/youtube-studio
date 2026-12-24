@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The ledger of review findings, ops/review_findings.csv (Albert, 23 Dec 2026: "we implement a self-learning to ensure that we stop making the same mistakes").
+"""The ledger of review findings, the folder ops/review_findings/ (Albert, 23 Dec 2026: "we implement a self-learning to ensure that we stop making the same mistakes").
 
   python3 scripts/review_findings.py add REPORT.md --change ID [--source "early attack"] [--round N] [--lines N] [--date YYYY-MM-DD] [--dry-run]
       ID = the change that was reviewed, as STATED ([A-Za-z0-9._-]+, the same id review.py save code is given); nothing is guessed.
@@ -14,14 +14,15 @@ safe-but-noted) and kind, then where and what (an optional column "caught by" na
 A finding row's "prevention" is about that finding: "test:..." (exists), "planned: ..." (not built) or "reviewer only: ...". A KIND counts as
 prevented only through a row of record "prevention".
 Exit: 0 added (or this exact report is already there), 1 the report is refused, 2 the ledger or the list of kinds cannot be read. The numbers:
-scripts/review_stats.py. Rows are only ever added at the end; read_rows() and append_rows() are the only two functions that touch the file."""
+scripts/review_stats.py. ONE FILE PER REVIEW REPORT (<report name>.csv; 0_seed.csv is the history), so parallel branches never edit the same
+file; a file is written once and never changed. read_rows() and append_rows() are the only two functions that touch the folder."""
 import csv, datetime, fcntl, hashlib, io, os, pathlib, re, subprocess, sys
 import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock      # Albert's day
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LEDGER, KINDS = 'ops/review_findings.csv', 'ops/finding_kinds.yaml'
+LEDGER, KINDS = 'ops/review_findings', 'ops/finding_kinds.yaml'
 COLS = ['record', 'date', 'change', 'round', 'report', 'id', 'label', 'kind', 'verdict', 'lines', 'files', 'description', 'caught_by', 'prevention', 'sha', 'source']
 SOURCES = ('gated review', 'early attack')
 LABELS = {'real': 'REAL', 'cosmetic': 'cosmetic', 'safe-but-noted': 'safe-but-noted'}
@@ -49,20 +50,20 @@ def kinds(root=ROOT):
     return list(d), names
 
 
-def read_rows(root=ROOT):
-    """Every row of the ledger, checked. A missing or damaged ledger raises: an empty answer would read as "no mistakes"."""
-    f = root / LEDGER
+def read_file(f, ids):
+    """The rows of one ledger file, checked."""
+    name = f'{LEDGER}/{f.name}'
     try: text = f.read_text()
-    except (OSError, UnicodeError) as e: raise Unreadable(f'{LEDGER} cannot be read: {e}')
-    if not text.endswith('\n'): raise Unreadable(f'{LEDGER} does not end with a newline: a write was cut off')
+    except (OSError, UnicodeError) as e: raise Unreadable(f'{name} cannot be read: {e}')
+    if not text.endswith('\n'): raise Unreadable(f'{name} does not end with a newline: a write was cut off')
     lines = text.splitlines(keepends=True)
     while lines and lines[0].startswith('#'): lines.pop(0)
     rd = csv.DictReader(io.StringIO(''.join(lines)), strict=True)
-    ids = kinds(root)[0]
     try:
-        if rd.fieldnames != COLS: raise Unreadable(f'{LEDGER} has the wrong header; it must be {",".join(COLS)}')
+        if rd.fieldnames != COLS: raise Unreadable(f'{name} has the wrong header; it must be {",".join(COLS)}')
         rows = list(rd)
-    except csv.Error as e: raise Unreadable(f'{LEDGER} cannot be parsed: {e}')
+    except csv.Error as e: raise Unreadable(f'{name} cannot be parsed: {e}')
+    if not rows: raise Unreadable(f'{name} holds no row')
     for r in rows:
         try:
             if None in r or None in r.values(): raise ValueError('wrong number of columns')
@@ -78,20 +79,31 @@ def read_rows(root=ROOT):
             elif r['record'] == 'prevention':
                 if r['kind'] not in ids or not r['prevention']: raise ValueError('a prevention row needs a kind and what prevents it')
             else: raise ValueError('unknown record')
-        except ValueError as e: raise Unreadable(f'{LEDGER} has a row that cannot be read ({e}): {dict(r)}')
+        except ValueError as e: raise Unreadable(f'{name} has a row that cannot be read ({e}): {dict(r)}')
     return rows
 
 
-def append_rows(new, root=ROOT):
-    """Adds rows at the end. The file is rewritten beside itself and renamed, so a kill leaves the old file or the new one, never half a row."""
-    f = root / LEDGER
+def read_rows(root=ROOT):
+    """Every row of every file of the ledger. A missing, empty or damaged ledger raises: an empty answer would read as "no mistakes"."""
+    ids = kinds(root)[0]
+    files = sorted((root / LEDGER).glob('[!.]*.csv'))      # a missing folder gives no file
+    if not files: raise Unreadable(f'{LEDGER}/ cannot be read: it holds no file')
+    return [r for f in files for r in read_file(f, ids)]
+
+
+def append_rows(new, root=ROOT, name=None):
+    """Writes ONE new file. It is written beside its place and linked in: a kill leaves no file or the whole file, and an existing one is never replaced."""
     buf = io.StringIO()
     w = csv.DictWriter(buf, COLS, lineterminator='\n')
+    w.writeheader()
     for r in new: w.writerow({c: ' '.join(str(r.get(c, '')).split()) for c in COLS})
-    old = f.read_bytes()
+    data = buf.getvalue().encode()
+    name = name or new[0].get('report') or f'prevention-{new[0]["kind"]}-{hashlib.sha256(data).hexdigest()[:8]}'
+    f = root / LEDGER / f'{name}.csv'
     tmp = f.with_name(f'.{f.name}.{os.getpid()}.tmp')
     try:
-        tmp.write_bytes(old + buf.getvalue().encode()); os.replace(tmp, f)
+        tmp.write_bytes(data); os.link(tmp, f)
+    except FileExistsError: raise Refused(f'{LEDGER}/{f.name} is already there: a ledger file is written once')
     finally: tmp.unlink(missing_ok=True)
 
 
@@ -216,6 +228,7 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
         lines = count_lines(path, root) if lines is None else str(lines)
         base = dict(date=date, change=change, round=rnd, report=path.stem, source=source)
         new = [dict(base, record='review', verdict=verdict, lines=lines, sha=sha)] + [dict(base, record='finding', **f) for f in found]
+        if path.stem.startswith(('.', '0_', 'prevention-')): raise Refused(f'"{path.stem}" is not a name a report may have')
         if not dry: append_rows(new, root)
     real = sum(f['label'] == 'REAL' for f in found)
     what = f'round {rnd}, {verdict}' if verdict else source

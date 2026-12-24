@@ -1,4 +1,4 @@
-# Review findings ledger (scripts/review_findings.py adds rows; scripts/review_stats.py reads them). Append only: never edit or remove a line.
+# Review findings ledger, the history file (one new file per review report beside it: scripts/review_findings.py). Never edit or remove a line.
 # Seeded 23 Dec 2026 from the review-failure study of that night (review_failures_study.md, kept outside the repo): Appendix A, its 75 REAL
 # findings of 21-23 Dec, kinds as the study classed them; the 61 review rounds behind them (31 FAIL) from the study's audit data; sizes at first
 # review from its section 4; dates from the report files. Only REAL findings were seeded. cloud-checks-part-2 is the study's rounds 3 to 5 of cloud-checks.
