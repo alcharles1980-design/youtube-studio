@@ -63,6 +63,8 @@ The flag switches off the whole review check for that ship and is logged, so ste
 Every ledger file that `add` wrote is compared, row by row (ids, labels, kinds), with its report read again, where the
 folder holds that report unchanged. A lost or altered row is a fault naming the file and the first row that differs.
 A whole lost file shows as a report that is in neither place, when the folder holds the report.
+Such a fault means one of two things: the ledger file was edited (restore it from git), or the reader now reads that saved report
+differently (then change the reader so that saved reports read as they did).
 
 ## What no check notices
 

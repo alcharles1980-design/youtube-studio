@@ -502,7 +502,6 @@ def test_guards_attack2_more(t):
     d = repo(t / 'ma', **{'ops/kb_sources.yaml': known, 'channel/PILOT_LESSONS.md': pilot + '| 7 | zebra cut | here | him | a rule |\n'})
     ok(run(d, 'check')[0] == 0, f'the known loose row passes: {run(d, "check")[1]}')
     cases = (('the known loose row repaired and another damaged', {'ops/kb_sources.yaml': known, 'channel/PILOT_LESSONS.md': pilot + '| 8 | zebra cut | here | him | a rule |\n'}, 'not in the known list'),
-             ('a known list that is a number', {'ops/kb_sources.yaml': src.replace('loose: ["2"]', 'loose: 2')}, 'has a source that is not'),
              ('rules under another top key', {'ops/design_rules.yaml': FILES['ops/design_rules.yaml'] + 'more_rules:\n  - {id: DR02, text: zebra}\n'}, 'top key the reader does not know'),
              ('failures under another top key', {'learning/agent_failures.yaml': FILES['learning/agent_failures.yaml'] + 'more:\n  - {id: S9}\n'}, 'top key the reader does not know'),
              ('sources under another top key', {'ops/kb_sources.yaml': src + 'more_sources:\n  - {type: bullets, glob: "x.md"}\n'}, 'top key the reader does not know'),
@@ -514,6 +513,10 @@ def test_guards_attack2_more(t):
     for n, (what, change, word) in enumerate(cases):
         d = repo(t / f'm{n}', **change); rc, o = names(d, 'check')
         ok(rc == 2 and word in o, f'attack 2, {what} ({word}): {rc} {o[:300]}')
+    bad = kb.conf_fault({'sources': [{'type': 'flaws', 'glob': 'x', 'loose': 2}]})
+    ok('has a source that is not' in bad, f'a known list that is a number is refused: {bad!r}')
+    if bad:          # without the refusal the run below would end in a crash, not a named fault
+        rc, o = names(repo(t / 'mn', **{'ops/kb_sources.yaml': src.replace('loose: ["2"]', 'loose: 2')}), 'check'); ok(rc == 2 and 'has a source that is not' in o, f'attack 2, a known list that is a number: {rc} {o[:300]}')
     d = repo(t / 'mg', **{'ops/kb_synonyms.yaml': FILES['ops/kb_synonyms.yaml'] + 'more:\n  - [zebra, horse]\n'})
     ok(run(d, 'check')[0] == 2, 'synonyms under another top key fail `check`')
     d = repo(t / 'md', **{'learning/retros/b.jsonl': '{"id": "m1", "gotchas": {"one": "zebra words in a mapping"}}\n'})

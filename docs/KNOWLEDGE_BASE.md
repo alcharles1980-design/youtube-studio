@@ -42,7 +42,32 @@ Nothing is generated or copied, so whatever is written into a source page is fou
 - It matches words and the sayings listed in `ops/kb_synonyms.yaml`, not meaning. A question in other words than the page's can miss.
 - It does not know which of two entries is newer or still true; read the date and status (`show <id>`).
 - Near-copies (a retro line, its memory line, its inbox row) each take a place unless their words are the same.
-- Measured 24 Dec 2026 on 2,131 items (`tests/test_kb.py`, `measure()`): 20 hard questions, the one entry chosen in advance is in the
-  top 10 for 16; some entry that answers the question (judged by hand, `ALSO` in the test) is in the top 10 and first for 20. The judging and
-  several synonym groups were made after seeing failures, so those figures flatter it. 15 questions written before the ranking was changed:
-  15 in the top 10, 12 first; these had no judging after the fact, but the new register rows help them.
+- Measured 24 Dec 2026 on 2,265 items (`tests/test_kb.py`, `measure()`): 20 hard questions, the one entry chosen in advance is in the
+  top 10 for 16 (first for 6); some entry that answers the question (judged by hand, `ALSO` in the test) is in the top 10 for 20 and first
+  for 18. The judging and several synonym groups were made after seeing failures, so those figures flatter it. The two not first
+  ("monotonous voice", "robot voice") put pilot lesson PL75 first, which was not added to the judged list afterwards. 15 questions written
+  before the ranking was changed: 15 in the top 10, 12 first; these had no judging after the fact, but the new register rows help them.
+
+## What is named when it goes wrong
+- `check` exits 2, and `search` and `for` say NOT READ in their first line, when: a source that is required is not there; a file cannot be
+  read or holds no item; a row or a bullet cannot be read (the fault gives its line or its words); a column the reader takes is renamed; a key stands
+  twice in a YAML page, or a top key is one the reader does not know; one id is used twice with different words or fields.
+- A file named like a lessons file that no pattern covers fails `check` (`search` does not say). The names looked for are: lesson, learning,
+  flaw, problem, finding, retro, correction, error, bug, mistake, gotcha. Add the file to `ops/kb_sources.yaml`, as a source or under
+  `not_a_source` with the reason.
+- Bullets under the tables of `channel/PILOT_LESSONS.md` and `channel/SCRIPT_FLAWS.md` are items too.
+- Those two pages hold old rows with another number of cells than their table. Their ids are listed in `loose:` on the page's line in
+  `ops/kb_sources.yaml`. A row outside that list that reads this way is a fault: write a pipe inside a cell as `\|`.
+
+## Limits: no word is said
+- One file of a pattern removed (one ledger file, one retro, one skill's `LEARNINGS.md`): nothing knows what it held. Git history is the guard.
+- A row or a bullet deleted or reworded; a bullet wrapped in an HTML comment; a row whose bars became tabs.
+- A sentence of plain text under a table is not an item.
+- A row listed in `loose:` that is damaged further, while it keeps two cells.
+- A part heading of `memory/CORRECTIONS.md` deleted: its bullets are read as part of the part above (words kept, kind changes).
+- A retro's lessons under another name than `gotchas`, `gotcha`, `time_lost_on` or `time_lost` are not read.
+- A correction from Albert is found only after `learn.py` has run (it writes `memory/CORRECTIONS.md`).
+- A new lessons page whose name holds none of the words above. A pattern added to `not_a_source`, `required: true` taken off, or an id added
+  to `loose:` also silences the matching fault.
+- At session start (`scripts/session.sh`): a `kb.py` that is not there prints nothing, and one cut by the 30 second limit prints the
+  heading and nothing more. One with a syntax error prints a few lines of traceback. None of them stops the start.
