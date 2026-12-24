@@ -38,10 +38,9 @@ jobs:
         env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
       - name: Secret scan of merge commits (the action above reads with --no-merges)
         run: bash scripts/scan_merges.sh
+      # HEAD on a pull request is GitHub's merge of it into main; on main everything is already held, so nothing is judged there
       - name: Merge check (no line of a side lost, no edit hidden in a merge)
-        if: github.event_name == 'pull_request'
-        env: { HEAD_SHA: '${{ github.event.pull_request.head.sha }}' }
-        run: bash .githooks/verify_merges.sh "$HEAD_SHA"
+        run: bash .githooks/verify_merges.sh HEAD
   hooks:
     runs-on: ubuntu-latest
     timeout-minutes: 20   # slowest seen 6.3 min
