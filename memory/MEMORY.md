@@ -132,6 +132,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A stubbed _sleep made a wait loop spin for ever and hung a test: a stub for a wait must advance the fake clock _(ops/film-fast, unknown)_
 - 2026-12-24 · The ship stopped at preflight because the builder wrote no retro: the builder's hand-off list must include the retro line, or the shipper writes it before the first ship start _(ops/film-fast, unknown)_
 - 2026-12-24 · A lock that is busy must hold the launch, not let a second paid launch through (review 1,: every 'could not take the lock' path is a refusal _(ops/film-fast, unknown)_
+- 2026-12-24 · GitHub's secret scan runs gitleaks' default rule generic-api-key, which the local hooks do not: a made-up test label quoted in a retro and in a saved review report passed the local push and failed GitHub's run. Never quote a key-shaped literal in a retro, a report or a commit message: say the label and give file and line _(ops/film-fast, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
