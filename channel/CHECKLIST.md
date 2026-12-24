@@ -105,7 +105,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 ## Look and sound
 - [ ] Simple, clean 2D animation and charts in our house style
 - [ ] Lively but natural voice: sounds like one person telling a story, never rushed (R13)
-- [ ] The voice varies (Albert, 22 Dec 2026: "too monotonous"): `python3 pipeline/qa/monotony_gate.py` on the body, report saved in audits/, its flat stretches listened to (R13; a report, not a pass line: the limits are provisional, ours, 24 Dec 2026)
+- [ ] R13 -> the body voice is measured and its flat stretches heard (RULES)
 - [ ] Documentary delivery, joined up and natural, not AI (Albert, 14 Dec 2026): passages read in one go, no pitch reset at
   each sentence join (V13); each line says a fact once (one date per line, F29)
   (V13 -> passages read in one go is our trial, not his rule yet (join_check); his words: handoff/10-sweep-to-scriptwriter.md)
