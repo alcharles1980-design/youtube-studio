@@ -8,7 +8,7 @@ Checks: the work copy is clean and the commit is a pushed branch tip, it is gree
 Hugging Face CPU jobs the checks listed in ops/prereview.yaml and changed-lines mutation.
 Exit: 0 ready for review, 1 not ready, 2 could not judge (never "ready"), 3 still running: run the same command again (it picks the job up, never starts another).
 It does not replace the fresh reviewer."""
-import argparse, hashlib, json, math, pathlib, re, subprocess, sys, tempfile, types
+import argparse, hashlib, json, math, pathlib, re, subprocess, sys, tempfile, threading, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for _d in ('pipeline', 'scripts'): sys.path.insert(0, str(ROOT / _d))
@@ -22,6 +22,7 @@ OWN = ['scripts/prereview.py', ENGINE, 'ops/prereview.yaml']      # the gate its
 JUDGES = OWN + ['pipeline/cloud_checks.py', 'pipeline/paidjob.py', 'pipeline/cloudjobs/run_check.py', '.github/workflows/validate.yml', 'scripts/ci_shards.py', 'tests/check_repo.py', 'scripts/repo_ci.sh', '.agent-team.yaml', 'scripts/handoff_check.py']
 WORDS = {0: 'ready for review', 1: 'not ready', 2: 'could not judge: not ready', 3: 'still running: run the same command again'}
 MIN_REASON = 15
+HUB_LIMIT = 90      # seconds a Hugging Face read may take; the library sets no limit of its own on these
 
 
 def worst_of(codes):
@@ -61,7 +62,9 @@ def preflight(work, sha):
     heads = net('ls-remote', '--heads', 'origin')
     if heads.returncode: raise cc.NoVerdict('origin could not be asked: ' + heads.stderr.strip()[-200:])
     if sha not in [l.split('\t')[0] for l in heads.stdout.splitlines()]: faults.append(f'commit {sha[:8]} is not the tip of any pushed branch: review what is pushed now')
-    g = lambda *a: subprocess.run(['git', *a], cwd=work, capture_output=True, text=True, timeout=60)
+    def g(*a):
+        try: return subprocess.run(['git', *a], cwd=work, capture_output=True, text=True, timeout=60)
+        except subprocess.TimeoutExpired: raise cc.NoVerdict(f'git {a[0]} in {work} gave no answer in 60 s')
     head, st = g('rev-parse', 'HEAD'), g('status', '--porcelain', '--untracked-files=all')
     if head.returncode or st.returncode: raise cc.NoVerdict(f'{work} is not a work copy git can read')
     if head.stdout.strip() != sha: notes.append(f'the work copy {work} is not on this commit, so whether its tree is clean was not checked (--work)')
@@ -78,6 +81,19 @@ def report_format(text):
     faults = [] if lines and lines[0].startswith('Area:') else ['the first line must be "Area: <area>"']
     if len(verdicts) != 1 or verdicts[0] not in ('Verdict: PASS', 'Verdict: FAIL'): faults.append(f'exactly one line "Verdict: PASS" or "Verdict: FAIL" (found: {verdicts})')
     return faults
+
+
+def limited(what, fn, *a, **k):
+    """a library call with a time limit: a daemon thread that is left behind when it never answers, and no verdict"""
+    box = {}
+
+    def work():
+        try: box['value'] = fn(*a, **k)
+        except BaseException as e: box['error'] = e
+    t = threading.Thread(target=work, daemon=True); t.start(); t.join(HUB_LIMIT)
+    if t.is_alive(): raise cc.NoVerdict(f'{what} gave no answer in {HUB_LIMIT} s')
+    if 'error' in box: raise box['error']
+    return box['value']
 
 
 # ---------- green on the exact commit ----------
@@ -103,7 +119,7 @@ def github_state(sha, url):
 def hub_state(api, sha):
     """the same, from the results the Hugging Face suite uploaded for this commit (pipeline/cloud_checks.py suite)"""
     try:
-        try: names = [pathlib.PurePosixPath(e.path).name for e in api.list_repo_tree(cc.DATASET, path_in_repo=f'checks/{sha}', repo_type='dataset')]
+        try: names = limited('the Hugging Face listing', lambda: [pathlib.PurePosixPath(e.path).name for e in api.list_repo_tree(cc.DATASET, path_in_repo=f'checks/{sha}', repo_type='dataset')])
         except Exception as e:
             if not cc._missing(e): raise
             names = []
@@ -113,7 +129,7 @@ def hub_state(api, sha):
             for name in names:
                 m = re.fullmatch(r'suite(?:-\d+of(\d+))?', name)
                 if not m: continue
-                try: f = hf_hub_download(cc.DATASET, f'checks/{sha}/{name}/result.json', repo_type='dataset', local_dir=t)
+                try: f = limited('a Hugging Face download', hf_hub_download, cc.DATASET, f'checks/{sha}/{name}/result.json', repo_type='dataset', local_dir=t)
                 except Exception as e:
                     if not cc._missing(e): raise
                     continue
@@ -180,7 +196,7 @@ def run_jobs(api, o, engine, gate, sha, branch, url, spec, n, cfg):
     if any(d is None for d, _ in done): return None
     out = []
     for d, check in done:
-        lines = [str(l) for l in api.fetch_job_logs(job_id=d['job_id'])]
+        lines = limited('the job log', lambda: [str(l) for l in api.fetch_job_logs(job_id=d['job_id'])])
         res = engine.unpack_result(lines)
         ok = bool(res) and not res.get('error') and 'prereview' in res and res.get('tag') == d['tag']
         if d['state'] == 'open': paidjob.done(d, ok, '' if ok else 'no result in the job log')

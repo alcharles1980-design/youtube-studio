@@ -326,17 +326,6 @@ def collect_mutants(repo, base, sha, cfg, tests_map):
     return todo, untested
 
 
-def shell_findings(run, repo, base, sha, cfg):
-    out = []
-    for path, lines in sorted(changed_lines(repo, base, sha).items()):
-        src = git(repo, 'show', f'{sha}:{path}') if not path.startswith('tests/') else ''
-        if not src or not is_shell(path, src): continue
-        r = subprocess.run(['shellcheck', '-f', 'json', '-o', 'check-set-e-suppressed,check-extra-masked-returns', str(repo / path)], capture_output=True, text=True, timeout=300)
-        if r.returncode not in (0, 1): raise RuntimeError(f'shellcheck could not read {path}: {r.stderr.strip()[-200:]}')
-        out += lint_shell(path, src, lines, cfg, json.loads(r.stdout or '[]'))
-    return out
-
-
 def job():
     t0 = time.time(); os.environ.pop('HF_TOKEN', None)      # repo code runs here: it gets no token, and the job needs none
     spec = json.loads(os.environ['SPEC']); work = pathlib.Path(spec.get('work', '/w')); work.mkdir(parents=True, exist_ok=True); repo = work / 'repo'; cfg = spec['cfg']

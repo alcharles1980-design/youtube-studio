@@ -7,6 +7,10 @@ sys.path.insert(0, str(ROOT / 'pipeline/cloudjobs'))
 import yaml
 import run_prereview as E
 FAILS = []
+sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
+import types
+import prereview as P
+import cloud_checks as cc
 CFG = yaml.safe_load((ROOT / 'ops/prereview.yaml').read_text())
 
 FAKE = r'''
@@ -186,6 +190,71 @@ def test_preflight_and_report_format():
     rc, out = B.run(sha, '--report', str(B.d / 'none.md')); expect(rc == 2, f'a missing report: rc {rc}')
 
 
+# ---------- a call that never answers, and a refusal that must not be swallowed ----------
+class Hung:
+    """stands in for subprocess.run: the commands named here never answer, so a call with no time limit would wait for ever"""
+    def __init__(self, *names, other=None): self.names, self.other, self.real = names, other, subprocess.run
+
+    def __enter__(self):
+        def run(cmd, *a, **k):
+            if not set(self.names) & set(cmd): return self.other(cmd) if self.other else self.real(cmd, *a, **k)
+            if not k.get('timeout'): raise AssertionError(f'{cmd[:3]} has no time limit: it would hang for ever')
+            raise subprocess.TimeoutExpired(cmd, k['timeout'])
+        subprocess.run = run
+
+    def __exit__(self, *a): subprocess.run = self.real
+
+
+def raised(kind, fn, *words):
+    try: got = fn()
+    except kind as e: return all(w in str(e) for w in words) or f'the wrong words: {e}'
+    except BaseException as e: return f'{type(e).__name__}: {e}'
+    return f'returned {got!r}'
+
+
+def test_a_hung_call_ends_at_its_limit():
+    ok = lambda cmd: subprocess.CompletedProcess(cmd, 0, '0' * 40 + '\trefs/heads/x\n', '')
+    with Hung('ls-remote'): got = raised(cc.NoVerdict, lambda: P.net('ls-remote'), 'no answer'); expect(got is True, f'a hung origin: {got}')
+    for name in ('rev-parse', 'status'):
+        with Hung(name, other=ok): got = raised(cc.NoVerdict, lambda: P.preflight(str(ROOT), '0' * 40), 'no answer'); expect(got is True, f'a hung git {name} in the work copy: {got}')
+    with Hung('gh'): got = P.github_state('0' * 40, 'https://github.com/a/b.git'); expect(got[0] == 'unknown', f'a hung gh: {got}')
+    with Hung('git'): got = raised(subprocess.TimeoutExpired, lambda: E.git(ROOT, 'status')); expect(got is True, f'a hung git in the job: {got}')
+    d = pathlib.Path(tempfile.mkdtemp()); atexit.register(shutil.rmtree, d, True); t0 = time.time()
+    verdict, _ = E.run_one(['sleep', '20'], d, dict(os.environ), 0.5); expect(verdict == 'timeout' and time.time() - t0 < 10, f'a hung test file: {verdict} after {time.time() - t0:.0f} s')
+
+
+def test_a_hung_or_broken_hub_is_never_an_answer():
+    stuck = lambda *a, **k: time.sleep(20)
+    was, P.HUB_LIMIT = P.HUB_LIMIT, 0.3
+    had = sys.modules.get('huggingface_hub')
+
+    def broken(*a, **k): raise OSError('network down')
+    try:
+        sys.modules['huggingface_hub'] = types.SimpleNamespace(hf_hub_download=broken)
+        listing = types.SimpleNamespace(list_repo_tree=lambda *a, **k: [types.SimpleNamespace(path='checks/x/suite')])
+        got = P.hub_state(listing, '0' * 40); expect(got[0] == 'unknown', f'a download that fails is not "no suite": {got}')
+        got = P.hub_state(types.SimpleNamespace(list_repo_tree=broken), '0' * 40); expect(got[0] == 'unknown', f'a listing that fails is not "no suite": {got}')
+        got = P.hub_state(types.SimpleNamespace(list_repo_tree=stuck), '0' * 40); expect(got[0] == 'unknown' and 'no answer' in got[1], f'a hung listing: {got}')
+        sys.modules['huggingface_hub'] = types.SimpleNamespace(hf_hub_download=stuck)
+        got = P.hub_state(listing, '0' * 40); expect(got[0] == 'unknown' and 'no answer' in got[1], f'a hung download: {got}')
+    finally:
+        P.HUB_LIMIT = was
+        if had: sys.modules['huggingface_hub'] = had
+        else: del sys.modules['huggingface_hub']
+
+
+def test_refusals_are_not_swallowed():
+    d = pathlib.Path(tempfile.mkdtemp()); atexit.register(shutil.rmtree, d, True)
+    real = P.net; P.net = lambda *a, **k: subprocess.CompletedProcess(a, 0, '0' * 40 + '\trefs/heads/x\n', '')
+    try: got = raised(cc.NoVerdict, lambda: P.preflight(str(d), '0' * 40), 'not a work copy'); expect(got is True, f'a folder git cannot read: {got}')
+    finally: P.net = real
+    got = raised(cc.NoVerdict, lambda: P.overrides('0' * 40, 'HEAD'), 'git diff failed'); expect(got is True, f'a diff that fails is not "nothing accepted": {got}')
+    repo = d / 'repo'; repo.mkdir(); git(repo, 'init', '-q'); (repo / 'a.py').write_text('x = 1\n'); (repo / 't.py').write_text(''); git(repo, 'add', '-A'); git(repo, 'commit', '-qm', 'x')
+    mutant = dict(id='m', file='a.py', new='x = 2\n')
+    got = raised(RuntimeError, lambda: E.mutation(repo, 'f' * 40, [(mutant, ['t.py'])], d / 'work', dict(os.environ), dict(workers=1, test_limit_s=20, slow_s=20), time.time() + 30, say=lambda s: None), 'in a mutant copy failed')
+    expect(got is True, f'a mutant copy git cannot prepare: {got}')
+
+
 # ---------- the gate ----------
 def test_a_weak_test_is_not_ready_and_the_fix_is_ready():
     B = Box(); weak = B.commit({'pipeline/shape.py': CODE, 'tests/test_shape.py': WEAK})
@@ -229,7 +298,9 @@ def test_cannot_judge_is_never_ready():
     sha = B.commit(dict(files, **{'ops/prereview/feat-x.yaml': 'tests: {pipeline/shape.py: [tests/test_red.py]}\n'}))
     rc, out = B.run(sha); expect(rc == 2 and 'tests fail without any mutant' in out, f'a test that always fails would catch every mutant: rc {rc}: {out[-900:]}')
     for word in ('error', 'none'):
-        sha = B.commit(dict(files, **{'docs/x.md': word})); B.set('result', word); rc, out = B.run(sha); expect(rc == 2 and 'ready for review' not in out, f'job result {word}: rc {rc}: {out[-900:]}')
+        sha = B.commit(dict(files, **{'docs/x.md': word})); B.set('result', word); rc, out = B.run(sha); expect(rc == 2 and 'gave no result' in out and 'ready for review' not in out, f'job result {word}: rc {rc}: {out[-900:]}')
+    B.set('result', ''); git(B.r, 'checkout', '-q', '--orphan', 'alone'); git(B.r, 'commit', '-qm', 'orphan'); rc, out = B.run(sha, '--base', 'alone'); expect(rc == 2 and 'no common commit' in out, f'no merge base: rc {rc}: {out[-900:]}')
+    git(B.r, 'checkout', '-q', '-f', 'main')
     B.set('result', ''); rc, out = B.run(git(B.r, 'rev-parse', 'main')); expect(rc == 2 and 'nothing to judge' in out, f'no change is not a pass: rc {rc}: {out[-500:]}')
     rc, out = B.run('0' * 40); expect(rc == 2, f'an unknown commit: rc {rc}')
     sha = B.commit({'pipeline/broken.py': 'def (:\n'}); rc, out = B.run(sha); expect(rc == 1 and 'does not compile' in out, f'rc {rc}: {out[-900:]}')
