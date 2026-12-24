@@ -5,3 +5,10 @@
 1456822d5362a62d571fa33075126824960f35cf:content/2026-12-14-nvidia-jensen-huang/research/sources/nvidia-1999-ipo-prospectus-424b4.txt:generic-api-key:8
 # 24 Dec 2026: NOT a secret. A made-up chunk key for the parity sample, written as a test label (key=...2x10s3) in the film tests.
 08d33fd0b4a32326f671bbc1c50295d438e67cfa:tests/test_cloud_fast.py:generic-api-key:235
+# 24 Dec 2026: NOT secrets. The same made-up chunk name again, quoted as text: the review report quotes the test line, and the
+# film retro quoted the label (it went into the lessons inbox and the memory page with it). The three record lines are reworded in the
+# next commit; the saved review report keeps its text (its sha256 is on record). Pushed commits are not rewritten, so they are named here.
+028fc8338e3566d3e86b5a111317230896a3c3a7:docs/reviews/film_review2.md:generic-api-key:20
+a1445d80b3a656c09b4590b9bd61d32c1c9bda8c:learning/retros/ops-film-fast.jsonl:generic-api-key:1
+a1445d80b3a656c09b4590b9bd61d32c1c9bda8c:evals/INBOX.md:generic-api-key:407
+a1445d80b3a656c09b4590b9bd61d32c1c9bda8c:memory/MEMORY.md:generic-api-key:131
