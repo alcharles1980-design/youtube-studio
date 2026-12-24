@@ -2,7 +2,7 @@
 """One pre-review command: every automatic check, one PASS / FAIL table (20 Dec 2026, Albert's speed-up plan item 2; PILOT_LESSONS 118).
 
 usage: python3 scripts/precheck.py content/<folder> [--stage script|pictures|render] [--serial] [--json]
-  --stage  script   (default when no pictures exist) ai_tells (known-wrong wording, R10 fragments), fix_quotes, contract_check --stage script, quote_ground, xbrl_match, evidence_check
+  --stage  script   (default when no pictures exist) ai_tells (known-wrong wording, R10 fragments), fix_quotes, contract_check --stage script, number_meaning, quote_ground, xbrl_match, evidence_check
            pictures the script checks + scene_events, card_sources, overlay_overlap, docpage_quotes, media_listed, variety_check, R18 imagery checks (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check, ai_disclosure), info_check, plan_holds, frame_fill (the newest pictures pack's stills),
                     contract_check --stage render (the PICTURES-REVIEW / ROUNDS-PICTURES / LISTEN-BODY lines are what the later reviews and voice produce, so they are shown but do not count here)
            render   the pictures checks + the whole of contract_check --stage render (nothing set aside)
@@ -117,6 +117,7 @@ def checks(v, stage):
     rows = [('ai_tells', tool('ai_tells', 'ai_tells.py', lambda v_, c: [v_ / 'script.md'], ai_tells_ok), True, ''),
             ('fix_quotes', tool('fix_quotes', 'fix_quotes.py', lambda v_, c: [v_]), True, ''),
             ('contract script', contract('script'), True, ''),
+            ('number_meaning', tool('number_meaning', 'number_meaning.py', lambda v_, c: [v_]), True, ''),      # every spoken number is explained
             *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), claims, 'no claims.yaml yet') for n in ('quote_ground', 'xbrl_match', 'evidence_check')]]      # PILOT_LESSONS 217-219
     if stage == 'script': return rows
     env_vis = lambda v_, c: [v_]
