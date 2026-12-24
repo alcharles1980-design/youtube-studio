@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch content/v5-script-checks)",
-  "objective": "(no objective written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
-  "current_task": "(no task written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
+  "objective": "build a faceless YouTube channel business",
+  "current_task": "v5 script checks, ship 1 (every spoken number explained) handed to review; ships 2 (teach-back) and 3 (retention lint) not started",
   "project": "youtube-studio",
   "branch": "content/v5-script-checks",
   "status": "building",
