@@ -86,14 +86,26 @@ def inspect_stage(api, jid):
 GONE_AFTER_S = 15 * 60      # a job is taken as gone when the hub answers 404 for it again this long after the first 404, with no answer showing it in between. One 404 books and closes nothing
 
 
+MARKS = ('missing_since', 'no_job_since')      # when the hub first answered 404 for a record's job (no_job_since: cloud_checks, for a run already closed)
+
+
+def seen(rec):
+    """the hub has shown this record's job: the next 404 counts from new"""
+    if not any(k in rec for k in MARKS): return
+    with locked():
+        r = find(tag=rec['tag']) or rec
+        if [r.pop(k) for k in MARKS if k in r]: save(r)
+    for k in MARKS: rec.pop(k, None)
+
+
 def record_stage(api, rec):
     """the stage of this record's job. An HTTP 404 (the status code alone: an error's words may hold '404') counts as 'DELETED' only once it has lasted GONE_AFTER_S; until then 'UNKNOWN' (rec['missing_since'] holds the first)"""
     try: st = stage_of(api.inspect_job(job_id=rec['job_id']))
     except Exception as e:
         if getattr(getattr(e, 'response', None), 'status_code', None) != 404: return 'UNKNOWN'
-        if rec.get('missing_since') is None: rec['missing_since'] = time.time(); save(rec)
+        if rec.get('missing_since') is None or rec['missing_since'] > time.time(): rec['missing_since'] = time.time(); save(rec)      # a clock that stepped back would hold the run open for that long
         return 'DELETED' if time.time() - rec['missing_since'] >= GONE_AFTER_S else 'UNKNOWN'
-    if st != 'UNKNOWN' and rec.pop('missing_since', None) is not None: save(rec)
+    if st != 'UNKNOWN' and [rec.pop(k) for k in MARKS if k in rec]: save(rec)
     return st
 
 

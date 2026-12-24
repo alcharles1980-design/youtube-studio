@@ -54,6 +54,8 @@ class HfApi:
                 if w == 'nolabels': job.labels = None
                 return job
         raise _http(404, 'job not found')      # as the real hub: an HTTP error with a status
+    def cancel_job(self, *, job_id):
+        _save('cancels.json', _load('cancels.json', 0) + 1); (pathlib.Path(os.environ['FAKE_HUB']) / 'stage').write_text('CANCELED')
     def fetch_job_logs(self, *, job_id, tail=None):
         """the log of a job: what the REAL emit() of the program sent with this job prints for the planted result, then damaged as asked"""
         j = next((j for j in _load('jobs.json', []) if j['id'] == job_id), None)
@@ -115,7 +117,8 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     d = path.split('/pack/')[0] if '/pack/' in path else path.rsplit('/', 1)[0]; jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['dir'] == d]
     if kind == 'none' or not jobs or ('nonce' in json.loads(jobs[-1]['env']['SPEC']) and not _word('old', '')): raise EntryNotFoundError(path)      # a job that printed its result committed nothing
     s = json.loads(jobs[0 if _word('stale', '') else -1]['env']['SPEC']); out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True)      # 'stale': the dataset still answers with the EARLIER run's files
-    if _word('nopack', '') and '/pack/' in path: raise EntryNotFoundError(path)      # listed in result.json, not on the dataset
+    if _word('nopack', '') in ('1', name) and '/pack/' in path: raise EntryNotFoundError(path)      # listed in result.json, not on the dataset ('1': every file, else that one)
+    if _word('nolog', '') and name == 'log.txt': raise EntryNotFoundError(path)
     if '/pack/' in path: time.sleep(float(_word('packslow', '0')))      # a hub that crawls: every file inside its own limit
     res = _result('pass' if kind == 'packdown' else kind, s)
     out.write_text(json.dumps(res) if name == 'result.json' else 'the log'); return str(out)
@@ -657,18 +660,35 @@ def test_after_again_the_advice_never_leads_to_a_second_launch():
     expect(rc == 2 and told(buf.getvalue()), f'a Stop: rc {rc}: {buf.getvalue()}')
 
 
+# what a line of output asks the reader to do: (kind, the words that ask it)
+ADVICE = (('plain', r'same command again without --again'), ('same', r'same command again(?! without)'), ('add', r'(?i)\badd --again'), ('plain', r'fetch (it|its results)'),
+          ('plain', r'run the command again \(if it had already .*cloud render\)\.'))
+TRIGGER = r'(?i)\bagain\b|\bretry\b|\bretried\b|\brerun\b|\bre-run\b'      # "--again" holds "again"
+QUIET = (r'this --again call started', r'asked for with --again never started', r'every shard runs again', r'--again only if it stays so', r'Reading it again gives the same',
+         r'asking again will not bring it', r'abandon again', r'to pay for it again on purpose')      # words holding a trigger that ask for nothing here
+SHAPES = (      # whole lines (without their indent) that ask for nothing
+    r'MONEY: logged for this video .*', r'suite of [0-9a-f]+: .*, worst case \$[\d.]+', r'launched job \S+ \(run \S+\): .*, timeout \d+ s', r'adopted(: job| job) .*', r'(PASS|FAIL): \S+ of commit [0-9a-f]+ \(job .*\)',
+    r'SUITE (PASS|FAIL): commit .*', r'(ok  |FAIL) .* \(\d+ s\)', r'full log: \S+', r'(\S+: )?no result from shard \d+ of \d+', r'no report from shard \d+/\d+', r'tests/\S+ ran in NO shard',
+    r'the hub refused to create the job \(.*\); no job exists and \$0 was charged\.', r'STOPPED: run \S+ was being launched and no job with its label is listed: .*paidjob\.py abandon \S+',
+    r'NOTE: run \S+, launched after this one, was abandoned and the hub never listed its job: .*', r'pictures pack of run \S+: fetching \d+ files one at a time',
+    r'NOTE: this --again call started, or may have started, a new run for .* from another launch\.',
+    # what the stand-in job itself prints
+    r'a', r'RESULT PRINTED', r'\$ python\S* tests/\S+\.py', r'the container ran out of memory', r'AssertionError: the planted failure', r'RuntimeError: apt failed')
+
+
 def advice(out):
-    """every line of the WHOLE output that tells the reader to run or add something -> [(what to do, the line)]; a line that speaks of running again and fits none is 'unknown'"""
+    """EVERY line of the whole output is placed: -> [(what to do, the line)] for the lines that tell the reader to run or add something. A line is 'unknown' when it is neither that nor a known shape
+    that asks for nothing, or when it holds "again"/"retry" outside the words a rule has read: so no line, and no second request on a line, is skipped without a word"""
     got = []
     for l in out.split('\n'):
-        do = []
-        if 'same command again without --again' in l: do.append('plain')
-        if re.search(r'same command again(?! without)', l): do.append('same')
-        if re.search(r'(?i)\badd --again', l): do.append('add')
-        if re.search(r'fetch (it|its results)', l): do.append('plain')
-        if 'run the command again (if it had already' in l: do.append('plain')
-        if not do and not re.search(r'paidjob\.py (abandon|reconcile|status)|abandon again', l) and re.search(r'(?i)\bagain\b|\bretry\b|\brerun\b|\brun (it|this|the)\b', l): do.append('unknown')
-        got += [(d, l.strip()) for d in do]
+        if not l.strip(): continue
+        hits = [(do, m.span()) for do, rx in ADVICE for m in re.finditer(rx, l)]
+        read = [span for _, span in hits] + [m.span() for rx in QUIET for m in re.finditer(rx, l)]
+        left = [m for m in re.finditer(TRIGGER, l) if not any(a <= m.start() and m.end() <= b for a, b in read)]
+        if left or (not hits and not any(re.fullmatch(rx, l.strip()) for rx in SHAPES)): got.append(('unknown', l.strip()))
+        got += [(do, l.strip()) for do in dict.fromkeys(do for do, _ in hits)]
+    if os.environ.get('YS_ADVICE_DUMP'):
+        with open(os.environ['YS_ADVICE_DUMP'], 'a') as f: f.write(''.join(x + '\n' for d, x in got if d == 'unknown'))
     return got
 
 
