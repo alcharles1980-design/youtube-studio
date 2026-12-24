@@ -10,3 +10,4 @@ ship-checks: [scripts/ship.sh, scripts/ship_state.jq, tests/check_repo.py, scrip
 status: [scripts/status_now.py, scripts/progress.py, scripts/watchdog.py, scripts/stall.py, scripts/step_beat.py]
 heavy-jobs: [pipeline/render/engine/heavylock.py, scripts/tempcap.py]
 picture-cache: [pipeline/render/engine/media_cache.py, tests/test_media_cache.py, docs/MEDIA_CACHE.md]
+review-learning: [scripts/review_findings.py, scripts/review_stats.py, scripts/kb.py, ops/review_findings/*, tests/test_review_findings.py, tests/test_kb.py]

@@ -128,6 +128,11 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · The newest run of a check is the one launched last (time in its run tag), not the record written last: a job taken over from the hub gets now as its record time _(ops/check-results-by-log, unknown)_
 - 2026-12-24 · huggingface_hub returns a file already on disk when the hub cannot be asked: pass force_download when the answer must be the hub one _(ops/check-results-by-log, unknown)_
 - 2026-12-24 · A test whose fake crashes can pass for the wrong reason: assert the error class, and break the guarded line once _(ops/check-results-by-log, unknown)_
+- 2026-12-24 · Each fix round brought one new flaw, and round four's finding was round one's come back because a later fix dropped the earlier guard: from the second fix round on, every REAL finding of every earlier round needs its own named test _(ops/review-learning, unknown)_
+- 2026-12-24 · Identity or order taken from something that can change (a file name, a file time, row position) failed three times; the reviewed commit and git ancestry cannot be typed or reordered _(ops/review-learning, unknown)_
+- 2026-12-24 · Two numbers went to the owner before a second reader had recounted them and both were wrong: a figure is reported only after an independent recount, or with its known gap stated _(ops/review-learning, unknown)_
+- 2026-12-24 · A builder stopped at a permission prompt while the owner was away: the main chat stopped it and did the mechanical hand-off itself _(ops/review-learning, unknown)_
+- 2026-12-24 · The old round counter (scripts/fix_rounds.py table_rows) splits a table row on every bar, so an example row quoted inside a cell made a safe-but-noted finding count as REAL: after review.py save code, compare the count it prints with the report's own REAL findings line before committing _(ops/review-learning, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

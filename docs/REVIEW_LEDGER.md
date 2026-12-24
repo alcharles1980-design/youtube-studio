@@ -1,0 +1,37 @@
+# The ledger of review findings
+
+Every review report's findings, one file per report in `ops/review_findings/`. Numbers come from the ledger only:
+`python3 scripts/review_stats.py`. What a report must look like and every option: `python3 scripts/review_findings.py --help`.
+
+## Which round a report belongs to (main chat, 24 Dec 2026)
+
+- A round is the reviewed **commit**. Give it in the report: `Reviewed commit: <sha>`.
+- Reports of one commit are parts of one round. The round FAILs if any part FAILs or holds a REAL finding.
+- Rounds are ordered by ancestry, read from git when the report is added and stored: the ancestor is the earlier round.
+- Only where neither commit is an ancestor of the other: by committer date, then sha, and the change is then left out of the
+  first-pass figure and named.
+- No file time and no number in a file name orders anything. Where the names run against the order, one line says so.
+- A commit git does not know is refused unless its date is stated (`--commit-date`); the row says "stated".
+- A report that names no commit: `--commit <sha>` states it, or `--round N` joins it to a round already held.
+
+## What counts once
+
+A finding is counted once, where it was first reported REAL. "NOT CLOSED (REAL)" is the earlier finding still open and
+"REAL, now CLOSED" one found and fixed: each is new only when no REAL row of the change has its id. So give a finding
+that is still open its old id, and a new finding a new one.
+
+## What is withheld, and named
+
+- A change whose first round held is numbered above 1 in its own report names: left out of the first-pass figure.
+- A change with a review numbered below its last one not held: left out of rounds-to-pass; failed rounds read "at least".
+- Totals of findings and kinds are of what is held; the line "NOT COUNTED" names what is not.
+
+## Kinds
+
+A reviewer's file is never edited. Where a REAL row names no kind of the list, `ops/review_overrides.yaml` states it
+with a reason; every run says how many kinds come from there.
+
+## What is not counted
+
+`ops/review_not_counted.yaml`, by reason. `python3 scripts/review_findings.py check <folder of reports>` names any report
+that is in neither place.
