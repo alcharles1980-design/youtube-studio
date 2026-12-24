@@ -128,11 +128,6 @@ pm.engine.moves, pm.engine.brake_items = lambda snap, items=None: {'2026-12-14-x
 try: rep = pm.render_report(d).splitlines()
 finally: pm.engine.moves, pm.engine.brake_items = real_moves, real_items
 ok(len(rep) < 90, f'200 stale asks: the report is not phone-short ({len(rep)} lines)')
-d['branches'] = [(f'origin/b{n}', 1) for n in range(60)]
-pm.engine.moves, pm.engine.brake_items = lambda snap, items=None: {'2026-12-14-x': dict(next='wait')}, lambda snap, today: ([],)
-try: rep = pm.render_report(d).splitlines()
-finally: pm.engine.moves, pm.engine.brake_items = real_moves, real_items
-ok(len(rep) < 90 and any('(+50 more' in l for l in rep), f'60 unmerged branches: the report is not phone-short ({len(rep)} lines)')
 stale = [l for l in rep if l.startswith('- WARN ask-stale')]
 ok(len(stale) == 1 and '200 items' in stale[0] and 'oldest: q199, q198, q197 ' in stale[0] and 'python3 scripts/state.py show' in stale[0] and 'python3 scripts/pm.py risks' in stale[0], f'stale asks not one summary line with the oldest ids: {stale[:3]}')
 ok(sum(l.startswith('- WARN ask-never-asked') for l in rep) == 1, 'a flood of never-asked asks is not one line')

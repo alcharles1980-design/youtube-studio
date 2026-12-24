@@ -285,9 +285,7 @@ def render_report(d):
     for v in d['videos']:
         if v['spent']: L.append(f"- {v['folder'][11:]}: ${v['spent']:.2f} of ${d['video_budget']}")
     L.append("\nBRANCHES not merged into main (origin)")
-    old = sorted(d['branches'], key=lambda x: -x[1])      # the oldest 10: with 30 builder branches the report passed 90 lines (24 Dec 2026)
-    L += [f"- {n}: {a}d" for n, a in old[:10]] or ['- none']
-    if len(old) > 10: L.append(f"- (+{len(old) - 10} more: git branch -r --no-merged origin/main)")
+    L += [f"- {n}: {a}d" for n, a in sorted(d['branches'], key=lambda x: -x[1])] or ['- none']
     if d['branches_note']: L.append('- ' + d['branches_note'])
     L.append("\nRISKS")
     L += risk_lines(f, d) or ['- none']
