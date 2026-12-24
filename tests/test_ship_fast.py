@@ -130,6 +130,15 @@ with tempfile.TemporaryDirectory() as t:
         check(f'ship: the loud line names {f}', f'ship:     {f}' in r.stderr, r.stderr[-900:])
     r = ship(work, td / 'marker', git_that_fails(td, '*" diff --name-only "*" -- .github/workflows/ "*'), args=('--preflight-fast',))
     check('ship: workflows that cannot be compared count as changed', 'could-not-be-read' in r.stderr, r.stderr[-900:])
+# every program and list that judges a branch is named when the branch changes it (written out on purpose)
+JUDGES = ('.githooks/secret-patterns.txt', '.githooks/secret_patterns.sh', '.githooks/secret_patterns.py', '.githooks/gen_gitleaks.py', '.gitleaks.toml', 'scripts/scan_merges.sh',
+          '.githooks/verify_merges.sh', 'scripts/merge_main.py', 'scripts/merge_main.sh', 'scripts/ship_train.sh', 'scripts/review_after.py', 'scripts/adapter.py', 'ops/review_after_allow.yaml')
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, g = setup(td)
+    for f in JUDGES: put(work, f, '# x\n')
+    g('add', '-A'); g('commit', '-qm', 'judges')
+    r = ship(work, td / 'marker', GREEN, args=('--preflight-fast',))
+    for f in JUDGES: check(f'ship: the loud line names {f}', f'ship:     {f}\n' in r.stderr, r.stderr[-1500:])
 # the generators: a real ship and --prepare never start on a tree git cannot judge, and never accept a write outside their pages
 def with_state(td, body):
     work, g = setup(td); put(work, 'scripts/state.py', body); put(work, 'sessions/active/old.md', 'Status: done\n'); g('switch', '-q', 'main')

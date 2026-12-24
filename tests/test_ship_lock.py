@@ -135,11 +135,16 @@ def test_reviewed_refuses_bad_records(b):
 
 def test_record_pages_written_after_a_review_do_not_void_it(b):
     b.reviewed()
-    for f in ('content/v1/handoff/04.md', 'content/v1/audits/a.md', '.claude/skills/x/LEARNINGS.md', 'ops/asks.yaml'):
+    for f in ('content/v1/handoff/04.md', 'content/v1/audits/a.md', '.claude/skills/x/LEARNINGS.md'):
         (b.work / f).parent.mkdir(parents=True, exist_ok=True); (b.work / f).write_text('x\n')
     b.save('records'); passed_gate(b, b.ship())
     (b.work / 'content/v1/script.md').write_text('words\n'); b.save('script')
     refused(b, b.ship(), 'script.md')
+
+def test_a_page_of_his_answers_written_after_a_review_voids_it(b):
+    b.reviewed()      # ops/asks.yaml holds his answers: it is never a record that passes on an old PASS (24 Dec 2026)
+    (b.work / 'ops').mkdir(exist_ok=True); (b.work / 'ops/asks.yaml').write_text('x\n'); b.save('asks')
+    refused(b, b.ship(), 'asks.yaml')
 
 def test_recording_a_review_needs_a_name_while_agents_run(b):
     sha = b.g('rev-parse', 'HEAD')
