@@ -108,7 +108,7 @@ def overdue(main=MAIN):
 def counted(base, head):
     """-> (changed lines, the code files) between BASE and HEAD, record pages left out."""
     n, files = 0, []
-    for l in (git('diff', '--numstat', '-z', '--no-renames', base, head) or '').split('\0'):      # -z: a name is never quoted
+    for l in (git('diff', '--numstat', '-z', '--no-renames', '--ignore-submodules=none', base, head) or '').split('\0'):      # -z: a name is never quoted
         if not l.strip(): continue
         added, gone, f = l.split('\t', 2)
         if f == LOG:
@@ -139,6 +139,7 @@ def refused_file(f, start, head):
     was, now = at(start, f), at(head, f)
     if was is None: return f'{f} is new: every new program is reviewed first'
     if now is None: return f'{f} is removed: review first'
+    if not (agents.plain(start, f) and agents.plain(head, f)): return f'{f} is, or was, a symlink or a submodule entry: review first'
     if SENDS.search(was) or SENDS.search(now): return f'{f} holds code that can spend or send something out'
     return ''
 
@@ -170,8 +171,8 @@ def today():
 def record(branch, commit, note, base=MAIN):
     """One debt row for COMMIT. A row of this same branch that never reached main is replaced: the review is of what ships."""
     on_main = rows(base)
-    n, _ = counted(git('merge-base', base, commit).strip(), commit)
-    if not n: return      # records and payments only: nothing is owed
+    n, files = counted(git('merge-base', base, commit).strip(), commit)
+    if not files: return      # records and payments only: nothing is owed (a change of mode alone counts 0 lines and IS owed)
     keep = [r for r in rows() if not (r['event'] == 'debt' and r['branch'] == branch and r not in on_main)]
     keep.append(dict(date=today(), branch=branch, commit=commit, lines=str(n), event='debt', report='', sha256='', note=' '.join(note.split())))
     write(keep)

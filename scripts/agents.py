@@ -434,6 +434,7 @@ def plain_doc(f, revs):
 def review_free(f, old, head):
     """True when this change of F (OLD..HEAD) needs no review: a record page or a plain doc. Lists that are records of events only grow."""
     if any(fnmatch.fnmatch(f, p) for p in AGENT_PAGES): return False      # .claude/skills/*/LEARNINGS.md at the root is not matched
+    if not plain(head, f): return False
     record = any(fnmatch.fnmatch(f, p) for p in FREE_RECORDS) and f.endswith(FREE_EXT)
     if not (record and not any(fnmatch.fnmatch(f, p) for p in NOT_FREE)) and not plain_doc(f, (old, head)): return False
     if f == 'memory/DECISIONS.md' or fnmatch.fnmatch(f, 'ops/*.csv'): return appended_only(old, f, head)
@@ -514,13 +515,19 @@ def cmd_reviewed(a):
 
 def blob(rev, path):
     listed = git('ls-tree', '--full-tree', rev, '--', path)      # raises on a failure; None only for "not there"
-    return listed.split('\t', 1)[0].split()[2] if listed else None
+    return ' '.join(listed.split('\t', 1)[0].split()[::2]) if listed else None      # "<mode> <id>": a changed mode or type is a change
+
+
+def plain(rev, path):
+    """False when PATH at REV is a symlink or a submodule entry: such a thing is never a record page, whatever its name."""
+    got = blob(rev, path)
+    return got is None or got.startswith('100')
 
 
 def appended_only(old, path, new='HEAD'):
     """True when NEW's copy ('' = the staged one) is OLD's copy (or OLD had none) with lines added at the end."""
     now, was = show(new, path), show(old, path)
-    if now is None: return False
+    if now is None or (new and not plain(new, path)): return False
     return was is None or now == was or now.startswith(was.rstrip('\n') + '\n')
 
 
@@ -552,7 +559,7 @@ def union_lines(first, base, other):
 
 def merged_lines_ok(old, base, merged, path, head='HEAD'):
     """True when HEAD's copy is main's lines followed by exactly the lines the reviewed commit had added (append-only records may grow at the end)."""
-    if path not in MERGE_LINES or base == merged: return False
+    if path not in MERGE_LINES or base == merged or not plain(head, path): return False
     want = union_lines(file_lines(merged, path), file_lines(base, path), file_lines(old, path))
     if want is None: return False
     have = file_lines(head, path)
@@ -560,7 +567,8 @@ def merged_lines_ok(old, base, merged, path, head='HEAD'):
 
 
 def changed(a, b):
-    return [f for f in (git('diff', '--name-only', '--no-renames', '-z', a, b) or '').split('\0') if f]
+    # --ignore-submodules=none: a setting (diff.ignoreSubmodules) must not hide a changed submodule entry
+    return [f for f in (git('diff', '--name-only', '--no-renames', '--ignore-submodules=none', '-z', a, b) or '').split('\0') if f]
 
 
 def main_ref():
@@ -597,7 +605,7 @@ def review_problem(branch, head='HEAD'):
     merged = git('merge-base', head, main)     # the main commit the branch holds; main may have moved on since it was merged in
     newer = []
     for f in changed(old, head):
-        if is_record(f): continue
+        if is_record(f) and plain(head, f): continue
         if f in APPEND_ONLY_RECORDS and appended_only(old, f, head): continue
         # came in from main alone: the branch had not touched it when reviewed, and it now equals main's copy
         if base and merged and blob(old, f) == blob(base, f) and blob(head, f) == blob(merged, f): continue
@@ -640,8 +648,8 @@ def train_problem(manifest, head='HEAD'):
         if git('merge-base', '--is-ancestor', sha, head, check=False) is None: problems.append(f'{branch}: {sha[:8]} is not in the train'); continue
         base = git('merge-base', sha, merged)
         for f in changed(base, sha):
-            if is_record(f): continue
-            if f in MERGE_LINES:
+            if is_record(f) and plain(sha, f): continue
+            if f in MERGE_LINES and plain(sha, f):
                 lines[f] = union_lines(lines.get(f, file_lines(merged, f)), file_lines(base, f), file_lines(sha, f))
                 if lines[f] is None: problems.append(f'{branch}: removes or changes a line of {f}'); lines[f] = file_lines(merged, f)
                 continue
@@ -654,7 +662,7 @@ def train_problem(manifest, head='HEAD'):
     for f, want in lines.items():
         if file_lines(head, f) != want: problems.append(f'{f} is not main\'s lines plus the branches\' own lines')
     for f in changed(merged, head):
-        if not is_record(f) and f not in owner and f not in lines: problems.append(f'{f} was changed in the train itself')
+        if not (is_record(f) and plain(head, f)) and f not in owner and f not in lines: problems.append(f'{f} was changed in the train itself')
     return 'the train is not covered by the reviews: ' + '; '.join(problems[:6]) if problems else ''
 
 

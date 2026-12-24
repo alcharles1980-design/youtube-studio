@@ -16,5 +16,5 @@ base=$(git merge-base refs/remotes/origin/main HEAD 2>/dev/null) || base=''
 head=$(git rev-parse HEAD)      # by itself, so that a failing git stops here (FI-5: inside [ ] it read as "not main", and nothing was scanned)
 [ "$base" != "$head" ] || base=$(git rev-parse -q --verify 'HEAD^1') || base=''
 octo=$(git rev-list --min-parents=3 "${base:+$base..}HEAD" --)
-[ -z "$octo" ] || { echo "scan_merges: a merge of three or more commits cannot be read ($octo): not scanned, so refused. Take that merge back (git reset --keep <merge>^1, while it is not pushed) and merge one branch at a time" >&2; exit 1; }
+[ -z "$octo" ] || { echo "scan_merges: a merge of three or more commits cannot be read ($octo): not scanned, so refused. If that merge is your newest commit and is not pushed, take it back (git reset --keep <merge>^1; it also drops every commit made after the merge) and merge one branch at a time" >&2; exit 1; }
 "$G" git --no-banner --redact --log-opts="--text --remerge-diff ${base:+$base..}HEAD" .

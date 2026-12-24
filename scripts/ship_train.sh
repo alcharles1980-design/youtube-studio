@@ -32,16 +32,25 @@ while [ $# -gt 0 ]; do
 done
 if [ $READY = 1 ]; then
   gitnet fetch -q origin main || die "git fetch origin main failed"
-  R="$(cd "$(git rev-parse --git-common-dir)" && pwd)/agents/reviews.json"
+  common=$(git rev-parse --git-common-dir) && [ -n "$common" ] && common=$(cd "$common" && pwd) && [ -n "$common" ] || die "git cannot say where its common folder is, so which branches are ready is not known"
+  R="$common/agents/reviews.json"
+  # an unreadable list, or a jq that fails, is never "nothing is waiting"
+  ROWS=""
+  if [ -e "$R" ]; then
+    ROWS=$(jq -er 'if type != "object" then error else [to_entries | sort_by(.value.at)[] | "\(.key) \(.value.commit)"] | join("\n") end' "$R") || die "the list of reviews ($R) could not be read (above), so which branches are ready is not known"
+  fi
   # oldest review first; a branch that is gone, or whose reviewed commit is already on main, is not ready
   while IFS=' ' read -r b sha; do
-    git rev-parse -q --verify "refs/heads/$b" >/dev/null && ! git merge-base --is-ancestor "$sha" origin/main 2>/dev/null && BRANCHES+=("$b")
-  done < <(jq -r 'to_entries | sort_by(.value.at) | .[] | "\(.key) \(.value.commit)"' "$R" 2>/dev/null)
+    [ -n "$b" ] || continue
+    git rev-parse -q --verify "refs/heads/$b" >/dev/null; rc=$?
+    [ $rc -le 1 ] || die "git cannot look up the branch $b, so which branches are ready is not known"
+    [ $rc = 0 ] && ! git merge-base --is-ancestor "$sha" origin/main 2>/dev/null && BRANCHES+=("$b")
+  done <<< "$ROWS"
   [ ${#BRANCHES[@]} -ge 1 ] || { echo "train: no reviewed branch is waiting"; exit 0; }
   echo "train: ready: ${BRANCHES[*]}"
 fi
 [ ${#BRANCHES[@]} -ge 1 ] || die "name the branches to ship"
-COMMON=$(cd "$(git rev-parse --git-common-dir)" && pwd)
+COMMON=$(git rev-parse --git-common-dir) && [ -n "$COMMON" ] && COMMON=$(cd "$COMMON" && pwd) && [ -n "$COMMON" ] || die "git cannot say where its common folder is"
 TMP=$(mktemp -d) || die "no temporary folder"; WT="$TMP/train"; N=0
 SHIPPED=(); LEFT=()
 drop() { git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1; rm -rf "$WT"; }
@@ -107,7 +116,7 @@ ship_set() {  # ship_set branch...
 close_pr() {  # a failed train's pull request and branch on origin are of no further use
   local repo="${SHIP_REPO:-}" pr
   [ -n "$repo" ] || repo=$(git -C "$ROOT" remote get-url origin | sed -E 's#^(git@github\.com:|https://([^@/]*@)?github\.com/)##; s#\.git$##')
-  pr=$(ghx api "repos/$repo/pulls?head=${repo%%/*}:$1&base=main&state=open" 2>/dev/null | jq -r '.[0].number // empty' 2>/dev/null)
+  pr=$(ghx api "repos/$repo/pulls?head=${repo%%/*}:$1&base=main&state=open" 2>/dev/null | jq -er 'if type != "array" then error else .[0].number // "" end' 2>/dev/null) || { pr=""; echo "train: GitHub could not be read: look for an open pull request of $1 and close it by hand" >&2; }
   [ -z "$pr" ] || ghx api -X PATCH "repos/$repo/pulls/$pr" -f state=closed >/dev/null 2>&1 || echo "train: close pull request $pr by hand" >&2
   pushnet -C "$ROOT" push -q origin --delete "$1" >/dev/null 2>&1 || true
 }

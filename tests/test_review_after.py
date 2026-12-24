@@ -233,12 +233,12 @@ def slow(name, when, word, tool='git', ids=False, **e):
     r = sh(b.w, 'bash', 'scripts/ship.sh', 'title', GH=f'python3 {b.td}/gh.py', SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='5', SHIP_MIN_FREE_GB='0', SHIP_NO_RETRO_CHECK='1',
            SHIP_SESSION_CMD='true', PATH=f'{d}:' + os.environ['PATH'], **e)
     check(name, hit.exists() and time.time() - t0 < 20 and word in r.stdout + r.stderr, f'{time.time() - t0:.0f}s rc={r.returncode} {r.stderr[-600:]}'); b.close()
-slow("ship: a hung fetch is cut off", '*" fetch -q origin main "*', 'SHIPPED', SHIP_NET_SECONDS='2')
+slow("ship: a hung fetch is cut off, and nothing is judged against the old main", '*" fetch -q origin main "*', 'cannot be judged against main', SHIP_NET_SECONDS='2')
 slow("ship: a hung push is cut off", '*" push -q origin "*', 'push failed', SHIP_PUSH_SECONDS='2')
 slow("ship: a hung fetch of the id claims is cut off", '*" fetch -q --no-tags origin "*', 'id claims could not be fetched', ids=True, SHIP_IDS_SECONDS='2')
 slow("ship: a hung push of the id claims is cut off", '*" push -q --no-verify origin "*', 'id claims could not be pushed', ids=True, SHIP_IDS_SECONDS='2')
 b = box(); b.put('code.py', 'a = 9\n'); b.save('work'); b.reviewed(); (b.td / 'gh.py').write_text('import time\ntime.sleep(25)\n'); t0 = time.time()
 r = sh(b.w, 'bash', 'scripts/ship.sh', 'title', GH=f'python3 {b.td}/gh.py', SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='5', SHIP_MIN_FREE_GB='0', SHIP_NO_RETRO_CHECK='1', SHIP_SESSION_CMD='true', SHIP_NET_SECONDS='2')
-check('ship: hung gh calls are cut off', r.returncode == 1 and 'could not open the pull request' in r.stderr and time.time() - t0 < 24, f'{time.time() - t0:.0f}s rc={r.returncode} {r.stderr[-600:]}'); b.close()
+check('ship: hung gh calls are cut off', r.returncode == 1 and 'not pushed: GitHub could not be read' in r.stderr and time.time() - t0 < 24, f'{time.time() - t0:.0f}s rc={r.returncode} {r.stderr[-600:]}'); b.close()
 
 print('\n'.join(fails) if fails else 'review after ok'); sys.exit(1 if fails else 0)

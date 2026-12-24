@@ -123,8 +123,12 @@ def check_merge(cwd, m, parents, tip):
     r = raw(cwd, 'merge-tree', '--write-tree', '--name-only', '-z', '--no-messages', *parents, check=False)
     if r.returncode not in (0, 1): raise Stop(f'git merge-tree failed on {m[:8]}: {said(r.stderr)}')
     auto, *stuck = [x for x in r.stdout.decode('utf-8', 'surrogateescape').split('\0') if x]
+    mode = lambda rev, f: out(cwd, 'ls-tree', '--full-tree', rev, '--', f).split(' ')[0]
     for f in sorted(changed(cwd, auto, m) - set(stuck)):
-        if matches(f, LINE_FILES + GENERATED + APPENDED): continue
+        if matches(f, LINE_FILES + GENERATED + APPENDED):      # their text may differ from git's own result; their mode and type may not
+            if mode(m, f) not in ('', *(mode(p, f) for p in parents)) and mode(tip, f) == mode(m, f):
+                bad.append(f'{f}: merge {m[:8]} gives it a mode or type that neither side has')
+            continue
         entry = lambda rev: out(cwd, 'ls-tree', '--full-tree', rev, '--', f).split('\t')[0]
         want = entry(auto)      # repaired: some later commit up to the tip holds git's own result of that file again
         if any(entry(c) == want for c in [tip, *out(cwd, 'rev-list', f'{m}..{tip}', '--', f).split()]): continue
@@ -256,7 +260,10 @@ def retro_covering(root, branch, fp):
     return r if r and (r == fp or (c.exists() and f'{r} {fp}' in c.read_text().splitlines())) else ''
 
 
-def pending_path(root): return pathlib.Path(root) / out(root, 'rev-parse', '--git-path', 'merge_main_pending')
+def pending_path(root):
+    """One note per branch: a run on another branch of this folder leaves it alone."""
+    slug = out(root, 'branch', '--show-current').replace('/', '-').replace(' ', '-')
+    return pathlib.Path(root) / out(root, 'rev-parse', '--git-path', f'merge_main_pending.{slug}')
 
 
 def finish(root, train):

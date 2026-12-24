@@ -265,9 +265,9 @@ b = Box(); b.g('switch', '-q', 'main'); r = b.merge(); check('refused on main', 
 b = Box(); plain(b); b.g('fetch', '-q', 'origin'); sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main'); r = b.merge()
 check('refused while a merge is in progress', r.returncode == 1 and 'already in progress' in r.stderr, r.stdout + r.stderr); done(b)
 # killed just before the branch moved: the stale note is dropped, no generator runs for it
-b = Box(); (b.w / '.git/merge_main_pending').write_text(json.dumps(dict(merge=b.g('rev-parse', 'main').strip(), carried='', untracked=[])))
-b.g('switch', '-q', 'main'); b.put('z', 'z'); b.save('later'); tip = b.head(); b.g('switch', '-q', 'feat/x'); (b.w / '.git/merge_main_pending').write_text(json.dumps(dict(merge=tip, carried='', untracked=[])))
-head0 = b.head(); r = b.merge('--offline'); check('a note for a merge the branch never got is dropped', b.head() == head0 and not (b.w / '.git/merge_main_pending').exists() and b.read('learning/QUEUE.md') in ('', 'feat/x\n'), r.stdout + r.stderr); done(b)
+b = Box(); (b.w / '.git/merge_main_pending.feat-x').write_text(json.dumps(dict(merge=b.g('rev-parse', 'main').strip(), carried='', untracked=[])))
+b.g('switch', '-q', 'main'); b.put('z', 'z'); b.save('later'); tip = b.head(); b.g('switch', '-q', 'feat/x'); (b.w / '.git/merge_main_pending.feat-x').write_text(json.dumps(dict(merge=tip, carried='', untracked=[])))
+head0 = b.head(); r = b.merge('--offline'); check('a note for a merge the branch never got is dropped', b.head() == head0 and not (b.w / '.git/merge_main_pending.feat-x').exists() and b.read('learning/QUEUE.md') in ('', 'feat/x\n'), r.stdout + r.stderr); done(b)
 # the built commit is checked before the branch moves: a building step that loses a row stops there
 b = Box(); plain(b); head0 = b.head()
 r = sh(b.w, sys.executable, '-c', "import sys; sys.path.insert(0, 'scripts'); import merge_main as m; m.agents.union_lines = lambda first, base, other: list(first); sys.exit(m.main([]))")

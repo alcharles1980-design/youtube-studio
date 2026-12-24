@@ -11,7 +11,7 @@ ran() { local ok=$1 rc; shift; command "$@"; rc=$?; [ $rc -le $ok ] || [ $rc = 1
 grep() { ran 1 grep "$@"; }; jq() { ran 1 jq "$@"; }; tr() { ran 0 tr "$@"; }; wc() { ran 0 wc "$@"; }
 tools_ran() { [ ! -s "$BROKE" ] && return 0; echo "pre-commit: a tool failed while checking ($(sort -u "$BROKE" 2>/dev/null)), so this commit is refused."; return 1; }
 # Renamed and copied files count: ACMR (a commit that only renames and edits a file used to skip every check below).
-STAGED=$(git diff --cached --name-only --diff-filter=ACMR) || { echo "pre-commit: git diff failed, so nothing was checked: this commit is refused."; exit 1; }
+STAGED=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMRT) || { echo "pre-commit: git diff failed, so nothing was checked: this commit is refused."; exit 1; }
 
 # 1. Secrets in staged content, run BEFORE any early exit. The patterns live in .githooks/secret-patterns.txt, read only through
 # secret_patterns.sh, which fails CLOSED (a missing, empty or broken list blocks the commit). tests/ holds deliberate fake keys that the

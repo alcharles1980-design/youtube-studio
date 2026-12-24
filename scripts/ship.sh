@@ -87,6 +87,7 @@ while [ $# -gt 0 ]; do
 done
 [ $FORCE = 0 ] || [ $DISARM = 1 ] || die "--force-local-clear only goes with --disarm"
 [ $RESUME = 1 ] || [ $PREFLIGHT = 1 ] || [ $DISARM = 1 ] || [ $PREP = 1 ] || [ -n "$TITLE" ] || die "give a title: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge]   (or --resume)"
+case "${TITLE,,}" in *"[skip ci]"*|*"[ci skip]"*|*"[no ci]"*|*"[skip actions]"*|*"[actions skip]"*) die "the title carries a skip mark: it goes into main's merge commit, and main would get no run" ;; esac
 command -v jq >/dev/null || die "jq is not installed (sudo apt-get install -y jq). Nothing was done."
 
 # a local branch or tag of this name is read before the remote's main by every short name below, and by the review checks
@@ -95,7 +96,8 @@ for r in refs/heads/origin/main refs/tags/origin/main; do
 done
 BRANCH=$(git branch --show-current)
 [ -n "$BRANCH" ] || die "no branch is checked out: switch to a branch first (git switch <branch>)"
-HEAD0=$(git rev-parse HEAD)      # the commit that is reviewed and checked; only this one is pushed
+head_now() { HEAD0=$(git rev-parse --verify 'HEAD^{commit}') && [ -n "$HEAD0" ] || die "git cannot say which commit this folder is at: nothing was pushed"; }
+head_now      # the commit that is reviewed and checked; only this one is pushed
 clean_tree() { local s; s=$(git status --porcelain --untracked-files=no) && [ -z "$s" ]; }      # a git status that fails is not a clean tree
 same_head() { [ "$(git rev-parse HEAD)" = "$HEAD0" ] || die "HEAD moved during this ship (checked $HEAD0, now $(git rev-parse HEAD)): a commit landed after the review and check. Nothing was pushed. Review the new code and ship again."; }
 case "$BRANCH" in main|master) die "you are on $BRANCH. Work on a branch, then ship it." ;; esac
@@ -103,8 +105,8 @@ case "$BRANCH" in main|master) die "you are on $BRANCH. Work on a branch, then s
 [ -z "$TRAIN" ] || [ -z "$AFTER$NOREVIEW" ] || die "--train takes no --review-after or --no-review-check: every branch in a train has its own review"
 [ -z "$AFTER" ] || [ -z "$NOREVIEW" ] || die "--review-after and --no-review-check do not go together"
 SLUG=$(echo "$BRANCH" | tr '/ ' '--')
-GITDIR=$(git rev-parse --absolute-git-dir)
-COMMONDIR=$(cd "$(git rev-parse --git-common-dir)" && pwd)      # shared by every worktree: .githooks/pre-push reads the record from here
+GITDIR=$(git rev-parse --absolute-git-dir) && [ -n "$GITDIR" ] || die "git cannot say where its folder is"
+COMMONDIR=$(git rev-parse --git-common-dir) && [ -n "$COMMONDIR" ] && COMMONDIR=$(cd "$COMMONDIR" && pwd) && [ -n "$COMMONDIR" ] || die "git cannot say where its common folder is"      # shared by every worktree: .githooks/pre-push reads the record from here
 STATE="$COMMONDIR/ship-state-$SLUG"; REASONF="$GITDIR/ship-reason-$SLUG"     # inside .git: never tracked
 
 REPO="${SHIP_REPO:-}"
@@ -113,15 +115,24 @@ if [ -z "$REPO" ]; then
   case "$REPO" in */*) ;; *) die "cannot read owner/repo from origin ($REPO). Set SHIP_REPO=owner/repo." ;; esac
 fi
 OWNER="${REPO%%/*}"
-state_get() { sed -n "s/^$1=//p" "$STATE" 2>/dev/null | tail -n 1; }
-state_set() { grep -v "^$1=" "$STATE" 2>/dev/null > "$STATE.new" || true; echo "$1=$2" >> "$STATE.new"; mv "$STATE.new" "$STATE"
+[ ! -e "$STATE" ] || { [ -f "$STATE" ] && [ -r "$STATE" ]; } || die "$STATE cannot be read, so what an earlier run left on (auto-merge) is not known"
+state_get() { local line out=""; [ -e "$STATE" ] || return 0; while IFS= read -r line; do [[ "$line" != "$1="* ]] || out=${line#*=}; done < "$STATE"; [ -z "$out" ] || printf '%s\n' "$out"; }
+state_set() { local line keep=""
+  if [ -e "$STATE" ]; then while IFS= read -r line; do [[ "$line" == "$1="* ]] || keep+="$line"$'\n'; done < "$STATE"; fi
+  printf '%s%s=%s\n' "$keep" "$1" "$2" > "$STATE.new" && mv "$STATE.new" "$STATE" || loud "the record $STATE could not be written ($1=$2)"
   [ "$1" != PHASE ] || [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$2"; }
 
 pr_json() { ghx api "repos/$REPO/pulls/$1" 2>/dev/null; }
 pr_armed() {  # 0 armed, 1 not armed, 2 GitHub's answer could not be read (never taken as "not armed")
   local a; a=$(pr_json "$1" | jq -r '.auto_merge != null' 2>/dev/null) || return 2; case "$a" in true) return 0 ;; false) return 1 ;; *) return 2 ;; esac; }
-# merged_sha PR SHA -> the merge commit, only when PR is merged with exactly SHA as its head
-merged_sha() { pr_json "$1" | jq -r --arg s "$2" 'if .merged == true and .head.sha == $s then .merge_commit_sha // empty else empty end' 2>/dev/null || true; }
+# merged_sha PR SHA -> the merge commit, only when PR is merged with exactly SHA as its head; status 2 = GitHub's answer could not be read
+merged_sha() { local j; j=$(pr_json "$1") && [ -n "$j" ] || return 2
+  jq -er --arg s "$2" 'if has("merged") | not then error elif .merged == true and .head.sha == $s then .merge_commit_sha // "" else "" end' <<<"$j" 2>/dev/null || return 2; }
+# find_pr -> "<number> <head>" of the open pull request from this branch INTO MAIN (head and base both checked), "" when there is none; status 2 =
+# GitHub's answer could not be read (never taken as "none")
+find_pr() { local j; j=$(ghx api "repos/$REPO/pulls?head=$OWNER:$BRANCH&base=main&state=open" 2>/dev/null) && [ -n "$j" ] || return 2
+  jq -er --arg b "$BRANCH" 'if type != "array" then error else ([.[] | select(.base.ref == "main" and .head.ref == $b)][0] | if . then "\(.number) \(.head.sha)" else "" end) end' <<<"$j" 2>/dev/null || return 2; }
+skip_marked() { local re=$'\\[(skip ci|ci skip|no ci|skip actions|actions skip)\\]|(^|\n)skip-checks: *true' low=${1,,}; [[ "$low" =~ $re ]]; }
 
 # --- auto-merge never outlives its run (22 Dec 2026, fresh review 1) ---
 # GitHub keeps auto-merge on across later pushes, and scripts/step_done.sh pushes after every agent step: an armed PR left behind would merge an
@@ -158,7 +169,10 @@ on_exit() {
 
 if [ $DISARM = 1 ]; then
   PR=$(state_get PR)
-  [ -n "$PR" ] || { found=$(ghx api "repos/$REPO/pulls?head=${REPO%%/*}:$BRANCH&base=main&state=open" 2>/dev/null | jq -r '.[0].number // empty' 2>/dev/null); PR="$found"; }
+  if [ -z "$PR" ]; then
+    if found=$(find_pr); then PR=${found% *}
+    else [ $FORCE = 1 ] || die "GitHub could not be read, so whether a pull request of $BRANCH has auto-merge on is NOT known. Try again, or look at the PR page."; fi
+  fi
   if [ -n "$PR" ] && disarm "$PR"; then exit 0; fi
   if [ $FORCE = 0 ]; then
     [ -n "$PR" ] || die "no pull request on record or open for $BRANCH: nothing to switch off"
@@ -192,7 +206,7 @@ prepare() {  # rebuild them and commit ONLY what the generators changed; the cal
   if [ ${#files[@]} -gt 0 ]; then
     same_head
     git add -- "${files[@]}" && git commit -qm "prepare: rebuild generated pages" -- "${files[@]}" || die "prepare: could not commit the generated pages (git status)"
-    HEAD0=$(git rev-parse HEAD)
+    head_now
     echo "ship: prepare committed ${#files[@]} generated page(s): ${files[*]}"
   else echo "ship: prepare: the generated pages are current"; fi
   clean_tree || die "prepare changed tracked files that are not generated pages; nothing more was done: $(git status --porcelain --untracked-files=no | tr '\n' ' ')"
@@ -253,17 +267,20 @@ if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && [ -d sessions/act
   if [ -n "$ARCHIVED" ]; then
     git commit -qm "archive finished session(s):$ARCHIVED" || die "could not commit the archived session(s):$ARCHIVED (git status)"
     echo "ship: archived finished session(s):$ARCHIVED"
-    HEAD0=$(git rev-parse HEAD)
+    head_now
   fi
 fi
 
 if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && clean_tree; then prepare; fi
 [ $PREFLIGHT = 0 ] || prepare_dry
 
-if ! gitnet fetch -q origin main 2>/dev/null; then
-  [ -z "$AFTER" ] || die "--review-after needs main as it is now (the record of reviews owed), and git fetch origin main failed"
+if [ $MERGED_RESUME = 0 ] && ! gitnet fetch -q origin main 2>/dev/null; then
+  why="git fetch origin main failed, so the review, the debts and the checks cannot be judged against main as it is now"
+  [ -z "$AFTER" ] || why="--review-after needs main as it is now (the record of reviews owed). $why"
+  if [ $PREFLIGHT = 1 ]; then soft "$why"; else [ $RESUME = 0 ] || KEEP=1; die "$why. Nothing was pushed or merged. Run it again."; fi
 fi
-BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)
+git show-ref --verify -q refs/remotes/origin/main; has=$?
+case $has in 0) BASE=$(git merge-base HEAD refs/remotes/origin/main) || BASE="" ;; 1) BASE=$(git merge-base HEAD main) || BASE="" ;; *) die "git cannot say whether there is an origin/main" ;; esac
 [ -n "$BASE" ] || die "cannot find where this branch left main (no origin/main here and it could not be fetched). Check: git fetch origin main"
 
 # --- the checks themselves: a branch could change the check so that it always passes ---
@@ -385,10 +402,6 @@ wait_main() {  # wait_main MSHA PR
   state_set PHASE done
   echo "SHIPPED: PR $PR merged, main green at $MSHA"; exit 0
 }
-find_pr() {  # the open pull request from this branch INTO MAIN (head and base both checked)
-  ghx api "repos/$REPO/pulls?head=$OWNER:$BRANCH&base=main&state=open" 2>/dev/null \
-    | jq -r --arg b "$BRANCH" '[.[]? | select(.base.ref == "main" and .head.ref == $b)][0] | if . then "\(.number) \(.head.sha)" else empty end' 2>/dev/null || true
-}
 merged_now() {  # merged_now PR MSHA: record it, free the queue, watch main
   state_set PHASE merged; state_set MSHA "$2"; state_set AUTO 0; ARMED=""
   echo "ship: merged as $2"
@@ -481,15 +494,22 @@ merge_and_wait() {  # merge_and_wait PR SHA
 }
 
 # --- --resume: no local tests; re-read the exact commit and carry on waiting and merging ---
+# what an earlier run recorded speaks only for the commit it recorded
+record_is_head() {
+  local was at; was=$(state_get SHA); at=$(git rev-parse --verify 'HEAD^{commit}') || die "git cannot say which commit this folder is at"
+  [ -n "$was" ] || die "PR $(state_get PR) is recorded as merged, but not at which commit, so it cannot be told whether this folder has shipped. Look at the PR page, or ship: bash scripts/ship.sh \"<title>\""
+  [ "$at" = "$was" ] || die "PR $(state_get PR) was merged at $was, but this folder is at $at, which has NOT shipped by that record. Ship it: bash scripts/ship.sh \"<title>\""
+}
 if [ $RESUME = 1 ]; then
+  if [ "$(state_get PHASE)" = merged ] && [ -n "$(state_get MSHA)" ]; then record_is_head; fi
   PR_OPEN=1; [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$(state_get PHASE | grep . || echo pushed)"
   if [ "$(state_get PHASE)" = merged ] && [ -n "$(state_get MSHA)" ]; then
     echo "ship: resuming: PR $(state_get PR) was merged; waiting for main's run"; wait_main "$(state_get MSHA)" "$(state_get PR)"
   fi
-  found=$(find_pr)
+  found=$(find_pr) || { KEEP=1; die "GitHub could not be read, so it is not known what there is to resume. To try again:  $RESUME_CMD"; }
   if [ -z "$found" ] && [ -n "$(state_get PR)" ] && [ -n "$(state_get SHA)" ]; then     # GitHub may have merged it while no ship was running
-    MSHA=$(merged_sha "$(state_get PR)" "$(state_get SHA)")
-    [ -z "$MSHA" ] || merged_now "$(state_get PR)" "$MSHA"
+    MSHA=$(merged_sha "$(state_get PR)" "$(state_get SHA)") || { KEEP=1; die "GitHub could not be read, so whether PR $(state_get PR) was merged is not known. To try again:  $RESUME_CMD"; }
+    [ -z "$MSHA" ] || { record_is_head; merged_now "$(state_get PR)" "$MSHA"; }
   fi
   [ -n "$found" ] || die "no open pull request from $BRANCH into main, and nothing recorded as merged. Nothing to resume: run  bash scripts/ship.sh \"<title>\""
   PR=${found% *}; PSHA=${found#* }
@@ -497,8 +517,9 @@ if [ $RESUME = 1 ]; then
   [ $AS = 1 ] || { [ "$(state_get PR)" = "$PR" ] || state_set SHA "$PSHA"; arm_record "$PR"; }      # any stop below switches it off
   LOCAL=$(git rev-parse HEAD)
   [ "$LOCAL" = "$PSHA" ] || die "this folder is at $LOCAL but PR $PR is at $PSHA. Push or pull so they match (the check must be for the exact commit), or run a full ship.sh."
+  MSG=$(git log -1 --format=%B "$PSHA" --) && [ -n "$MSG" ] || die "git cannot read the message of $PSHA"
+  ! skip_marked "$MSG" || die "PR $PR is at $PSHA, whose message carries a skip mark: GitHub starts no run for it, so waiting is pointless. Ship it instead (it adds the commit that starts the run):  bash scripts/ship.sh \"<title>\""
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || RARGS+=(--no-review-check "$NOREVIEW")
-  gitnet fetch -q origin main 2>/dev/null || true
   if [ -f scripts/review_after.py ]; then OD=$(python3 scripts/review_after.py overdue 2>&1) || die "not merged: $OD"; fi
   if [ "$(state_get REVIEWAFTER)" = "$PSHA" ]; then
     RV=$(python3 scripts/review_after.py check --base origin/main 2>&1) || die "not merged: $RV"      # debts may have appeared since the first run
@@ -672,11 +693,20 @@ if [ -n "$AFTER" ]; then      # the debt is committed with what it is owed for, 
   DEBT=$(git status --porcelain -- ops/review_debt.csv) || die "git status failed, so the review debt cannot be seen: nothing was pushed"
   if [ -n "$DEBT" ]; then
     git add -- ops/review_debt.csv && git commit -qm "review-after: review owed for $HEAD0" -- ops/review_debt.csv || die "the review debt could not be committed: nothing was pushed"
-    HEAD0=$(git rev-parse HEAD)
+    head_now
   fi
 fi
+# GitHub starts no run for a head whose message carries a skip mark (scripts/merge_main.sh puts one), so the wait below would never end.
+MSG=$(git log -1 --format=%B "$HEAD0" --) && [ -n "$MSG" ] || die "git cannot read the message of $HEAD0: nothing was pushed"
+if skip_marked "$MSG"; then
+  same_head
+  git commit -q --allow-empty -m "ship: start GitHub's checks (the commit before this one carries a skip mark)" || die "could not add the commit that starts GitHub's run: nothing was pushed"
+  head_now
+  echo "ship: added an empty commit: GitHub starts no run for a commit marked to skip it"
+fi
 SHA="$HEAD0"
-found=$(find_pr); OLD=${found% *}; [ -n "$OLD" ] || OLD="$ARMED"
+found=$(find_pr) || die "not pushed: GitHub could not be read, so whether a pull request of $BRANCH has auto-merge on is not known. Run it again."
+OLD=${found% *}; [ -n "$OLD" ] || OLD="$ARMED"
 if [ -n "$OLD" ] && { [ -n "$ARMED" ] || { AS=0; pr_armed "$OLD" || AS=$?; [ $AS != 1 ]; }; }; then
   ARMED="$OLD"; disarm "$OLD" || die "not pushed: auto-merge of PR $OLD is still on, so GitHub could merge the new commit before this ship's checks (above)."
 fi
@@ -705,7 +735,8 @@ BODY="$BODY
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
 
-found=$(find_pr); PR=${found% *}
+found=$(find_pr) || die "the commit is pushed, but GitHub could not be read, so no pull request was opened. Ship again."
+PR=${found% *}
 if [ -z "$PR" ]; then
   RESP=$(ghx api "repos/$REPO/pulls" -f title="$TITLE" -f head="$BRANCH" -f base=main -f body="$BODY" 2>&1) || die "could not open the pull request: $(echo "$RESP" | head -c 300)"
   PR=$(jq -r '.number // empty' <<<"$RESP" 2>/dev/null)

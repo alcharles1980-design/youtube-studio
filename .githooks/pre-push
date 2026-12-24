@@ -79,7 +79,7 @@ secrets_in() {  # secrets_in <sha> <range base or "" = the whole history of sha>
   [ -z "$2" ] || range="$2..$1"
   [ -f "$HOOKDIR/secret_patterns.sh" ] || { echo "pre-push: the secret scan could not run: $HOOKDIR/secret_patterns.sh is missing"; return 1; }
   octo=$(git rev-list --min-parents=3 "$range" --) || { echo "pre-push: the secret scan could not run: git cannot list $range"; return 1; }
-  [ -z "$octo" ] || { echo "pre-push: the secret scan could not run: a merge of three or more commits cannot be read ($octo). Take that merge back (git reset --keep <merge>^1, while it is not pushed) and merge one branch at a time."; return 1; }
+  [ -z "$octo" ] || { echo "pre-push: the secret scan could not run: a merge of three or more commits cannot be read ($octo). If that merge is your newest commit and is not pushed, take it back (git reset --keep <merge>^1; it also drops every commit made after the merge) and merge one branch at a time."; return 1; }
   ( . "$HOOKDIR/secret_patterns.sh" || exit 1
     out=$(mktemp) || exit 1; trap 'rm -f "$out" "$out.add"' EXIT
     git --no-replace-objects log -p -U0 --root --remerge-diff --full-history --no-color --text --no-ext-diff --no-textconv --format= "$range" \
@@ -94,7 +94,7 @@ secrets_in() {  # secrets_in <sha> <range base or "" = the whole history of sha>
 static_checks() {  # static_checks <range base or "">
   local f ch="" b
   if [ -n "$1" ]; then
-    ch=$(git diff --name-only --diff-filter=ACMR "$1" HEAD) || { echo "git diff failed on $1: nothing was checked"; return 1; }
+    ch=$(git -c core.quotepath=off diff --name-only --diff-filter=ACMRT "$1" HEAD) || { echo "git diff failed on $1: nothing was checked"; return 1; }
     while IFS= read -r f; do
       [ -f "$f" ] || continue
       case "$f" in
