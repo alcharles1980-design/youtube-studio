@@ -131,6 +131,16 @@ b.g('fetch', '-q', 'origin')
 check('a hung close and a hung branch delete are cut off, and the good branch still ships', hit.exists() and (b.td / 'stub/patched').exists() and time.time() - t0 < 100 and on_main(b, 'one.py'),
       f'{time.time() - t0:.0f}s rc={r.returncode} hit={hit.exists()} {r.stderr[-900:]}'); b.close()
 
+# a fetch or a worktree that fails stops the train there, even when the next try would work
+for what, pat, words, args in (('the fetch of --ready fails once', ' fetch -q origin main ', 'git fetch origin main failed', ('--ready',)),
+                               ('the train worktree cannot be made', ' worktree add -q -b train/', 'could not make the train worktree', ('f/one',))):
+    b = make({'f/one': {'one.py': '1\n'}}); d = b.td / 'bin'; d.mkdir(); hit = d / 'hit'
+    (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *"{pat}"*) [ -e {hit} ] || {{ : > {hit}; exit 128; }} ;; esac\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
+    r = sh(b.w, 'bash', 'scripts/ship_train.sh', *args, GH=f'python3 {b.td}/stub/gh.py', STUB_DIR=str(b.td / 'stub'), SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20',
+           SHIP_MIN_FREE_GB='0', SHIP_SESSION_CMD='false', PATH=f'{d}:' + os.environ['PATH'])
+    b.g('fetch', '-q', 'origin')
+    check(f'the train stops when {what}', r.returncode == 1 and words in r.stderr and hit.exists() and not on_main(b, 'one.py'), f'rc={r.returncode} {r.stderr[-600:]}'); b.close()
+
 # the train's state file cannot be read: the train branch is kept (never "no pull request, delete it")
 b = make({'f/one': {'one.py': '1\n'}}); d = b.td / 'bin'; d.mkdir()
 (d / 'grep').write_text(f'#!/bin/sh\ncase "$*" in *"^PR=."*) exit 2 ;; esac\nexec {shutil.which("grep")} "$@"\n'); (d / 'grep').chmod(0o755)
