@@ -247,7 +247,8 @@ def test_again_and_a_fixed_job_never_pay_for_done_jobs():
     if len(jobs) != 4: return
     for j in jobs[:2]: R.work(j)
     R.stage(jobs[2]['id'], 'COMPLETED'); R.stage(jobs[3]['id'], 'ERROR')      # job 3 ended and was never collected or looked at
-    f = R.r / 'pipeline/voice/job_full.py'; f.write_text(f.read_text() + '# the fix for the failed job\n')
+    # path built in parts (as in test_pipeline_launch): this test runs job_full.py with FAKE torch and chatterbox on its own path, so CI needs neither
+    f = R.r / 'pipeline' / 'voice' / 'job_full.py'; f.write_text(f.read_text() + '# the fix for the failed job\n')
     rc, out = R.launch('--go', '--again')
     new = [j['env']['VOICE_PREFIX'] for j in R.jobs()[4:]]
     expect(rc == 0 and new == ['vr-p04of04'], f'only the failed job may be paid again (after a code fix, with --again): {rc} {new} {out[-800:]}')
