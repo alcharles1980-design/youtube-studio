@@ -22,7 +22,7 @@ def fix_reviews(root):
             rd = csv.DictReader(fh, strict=True)
             if not {'date', 'event', 'real', 'source'} <= set(rd.fieldnames or []): raise rf.Unreadable(f'{FIX} has the wrong header')
             return {pathlib.Path(r['source']).stem: (r['date'], int(r['real'])) for r in rd if r['event'] == 'review' and not (r['source'].endswith('.review.md') and r['real'] == '0')}
-    except (OSError, csv.Error, ValueError, TypeError, UnicodeError) as e: raise rf.Unreadable(f'{FIX} cannot be read: {e}')
+    except (OSError, csv.Error, ValueError, TypeError, AttributeError, UnicodeError) as e: raise rf.Unreadable(f'{FIX} cannot be read: {e}')      # AttributeError: a row cut short has no source
 
 
 def stats(rows, days, today, root=rf.ROOT):
@@ -140,6 +140,7 @@ def main(a, root=rf.ROOT):
         extra = dict(not_counted=left, overrides=said, approvals=approvals, distinct=f'{len(found)} distinct real findings ({m} rows) in {sum(r["record"] == "review" for r in rows)} reports, all dates',
                      order=rf.against_numbers(rows, root), stated_line=rf.stated_line(rows), override_rows=[f'{a} {b}={v[0]}' for (a, b), v in sorted(rf.overrides(root).items()) if a in held])
         got = [(stats(rows, d, today, root), dict(cross_check(rows, fix, d, today), **extra)) for d in days or [7, 30]]
+    except (OSError, UnicodeError, rf.yaml.YAMLError) as e: print(f'review_stats: CANNOT RUN: a source could not be read ({type(e).__name__}: {e})', file=sys.stderr); return 2      # from whatever read (a file swapped between two reads of one run); before ValueError, which bytes that are not text also are
     except ValueError as e: print(f'review_stats: REFUSED: {e}', file=sys.stderr); return 1
     except rf.Unreadable as e: print(f'review_stats: CANNOT RUN: {e}', file=sys.stderr); return 2
     print(json.dumps([dict(s, **x) for s, x in got], indent=1) if js else '\n\n'.join(text(s, x) for s, x in got))

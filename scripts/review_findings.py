@@ -10,12 +10,14 @@
       called; the round FAILs if any part FAILs or holds a REAL finding. Rounds are ordered by ANCESTRY (read from git at `add` and stored): the
       ancestor is the earlier round. Only where neither commit is an ancestor of the other: by the committer date, then sha, and the change is
       then left out of the first-pass figure and named. No file time and no number in a file name orders anything.
-      The commit is read from the first line that begins "Reviewed commit:", "Reviewed:" or "Commit reviewed:" (of a range a..b, the end b;
-      of a list "a, b and c", the last).
+      The commit is read from the first line that begins "Reviewed commit:", "Reviewed:" or "Commit reviewed:". Ids joined there as a range or
+      a list ("a..b", "a, b and c") are meant oldest first: where git knows every one, the id that all the others are ancestors of is taken,
+      wherever it stands; otherwise the last. `add` says one line when that is not the last written, and when git could not check the order.
       --commit states it for a report that names none; --round N instead joins that report to round N, already in the ledger.
       --commit-date states the date (YYYY-MM-DD[THH:MM], Albert's clock) of a commit git does not know; without it such a report is refused.
       --date: the review's day (default: the commit's day; an early attack that names no commit needs it).
-      --lines: code and test lines changed (default: counted with git from the reviewed commit; left empty, and said, when git cannot).
+      --lines: code and test lines changed (default: counted with git from the reviewed commit against main; left empty, and said, when git
+      cannot, and when that commit is already on main: the count against main is then 0, and the size is not known).
   python3 scripts/review_findings.py kinds           the list of kinds (ops/finding_kinds.yaml)
   python3 scripts/review_findings.py check [FOLDER]  the ledger reads and agrees with the overrides; with the folder of reports: no stored report was
       changed, every ledger file that `add` wrote holds the rows of its report as read again, and every .md there that looks like a report (a line beginning Area:, REAL findings:, REAL open: or Verdict:, or review, attack or
@@ -86,7 +88,7 @@ def kinds(root=ROOT):
     try:
         d = read_yaml((root / KINDS).read_text())
         names = {norm(n): k for k, v in d.items() for n in [k, v['title'], *v.get('aliases', [])]}
-    except (OSError, yaml.YAMLError, AttributeError, KeyError, TypeError) as e: raise Unreadable(f'{KINDS} cannot be read: {e}')
+    except (OSError, UnicodeError, yaml.YAMLError, AttributeError, KeyError, TypeError) as e: raise Unreadable(f'{KINDS} cannot be read: {e}')
     if not d: raise Unreadable(f'{KINDS} names no kind')
     return list(d), names
 
@@ -226,13 +228,29 @@ def report_number(name):
     return int(next((x for x in reversed(n) if x), 1)) if n else None
 
 
-def reviewed_commit(text):
+def latest(ids, root=None, said=None):
+    """Of the ids joined on one Reviewed line: where `root` is given and its git knows every one, the id that all the others are ancestors
+    of, wherever it stands; otherwise the last (such a line is meant oldest first). `said` (a list) gets one line when that is not the last
+    written, and when git could not check the order."""
+    if len(ids) < 2 or root is None: return ids[-1]
+    full = [(git_commit(i, root) or ('',))[0] for i in ids]
+    top = [i for i, c in zip(ids, full) if all(full) and all(is_ancestor(o, c, root) for o in full)]
+    pick, gone = (top or ids)[-1], [i for i, c in zip(ids, full) if not c]
+    why = (f'git does not know {", ".join(gone)}, so their order was not checked: the last written, {pick}, is taken' if gone else
+           f'git finds none that all the others are ancestors of (two branches, or a history cut short): the last written, {pick}, is taken' if not top else
+           f'they are not written oldest first: every other is an ancestor of {pick}, which is taken, not the last written ({ids[-1]})' if pick != ids[-1] else '')
+    if why and said is not None: said.append(f'the Reviewed line joins {len(ids)} commits; {why}')
+    return pick
+
+
+def reviewed_commit(text, root=None, said=None):
     """The commit the report says it reviewed, or ''. Ids joined as a range or a list ("a..b", "a to b", "a -> b", "a, b and c"), with or
-    without a bracketed note after each, are written oldest first: the last is taken. An id after other words ("against b") is not."""
+    without a bracketed note after each, are meant oldest first: latest() takes the one git says is the newest, else the last (with no
+    `root`, git is not asked: the last). An id after other words ("against b") is not."""
     for line in re.findall(r'(?im)^\W*(?:Reviewed commits?|Commit reviewed|Reviewed)[*_]*[ \t]*:(.*)$', text):
         line = re.sub(r'(?<=[0-9a-f]{7})([`*]*)\s*\([^()]*\)', r'\1', line)
         m = re.search(rf'{SHA}(?:[`*]*(?:\s*(?:\.\.\.?|->|,\s*and\b|,|\band\b|\bto\b)\s*)[`*]*{SHA})*', line)
-        if m: return re.findall(SHA, m.group(0))[-1]
+        if m: return latest(re.findall(SHA, m.group(0)), root, said)
     return ''
 
 
@@ -397,10 +415,11 @@ def parse_report(path, root=ROOT, source='gated review'):
 
 
 def count_lines(path, root=ROOT):
-    """Code and test lines the reviewed commit changes against main; '' when git cannot say."""
-    commit = reviewed_commit(pathlib.Path(path).read_text(errors='replace'))
-    if not commit: return ''
-    try: r = subprocess.run(['git', 'diff', '--numstat', f'refs/remotes/origin/main...{commit}'], cwd=root, capture_output=True, text=True, timeout=60)
+    """Code and test lines the reviewed commit changes against main; '' when git cannot say, and when that commit is already on main: the
+    count against main is then 0 whatever the change was, so the size is not known. origin/main is read once, as a commit."""
+    commit, main = reviewed_commit(pathlib.Path(path).read_text(errors='replace'), root), git_commit('refs/remotes/origin/main', root)
+    if not commit or not main or is_ancestor(commit, main[0], root): return ''
+    try: r = subprocess.run(['git', 'diff', '--numstat', f'{main[0]}...{commit}'], cwd=root, capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired): return ''
     if r.returncode: return ''
     total = 0
@@ -439,7 +458,8 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
             if not mine[0]['sha']: raise Refused(f'the ledger holds {path.stem} from the seeded history with no sha256, so whether these are the same bytes cannot be told: nothing added')
             raise Refused(f'the ledger already holds another report called {path.stem}: give this one its own name')
         gated = [r for r in rows if r['record'] == 'review' and r['change'] == change and r['source'] == 'gated review']
-        named = reviewed_commit(path.read_text(errors='replace'))
+        order = []      # one line when the ids of the Reviewed line had to be ordered with git, or could not be
+        named = reviewed_commit(path.read_text(errors='replace'), root, order)
         if named and commit and not same_commit(named, commit.lower()): raise Refused(f'{path.stem} names the commit {named}; --commit is for a report that names none')
         commit, date_from = (named or (commit or '').lower()), ''
         if commit and not re.fullmatch(r'[0-9a-f]{7,40}', commit): raise Refused(f'--commit {commit} is not a sha of 7 to 40 characters')
@@ -483,6 +503,7 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
     check_line = against_numbers([r for r in rows + new if r['record'] == 'review' and r['change'] == change], root)
     said = f'{"would add" if dry else "added"}: {change} {what}, {real} REAL row(s), {len(found)} finding row(s), ' + (f'{lines} changed line(s)' if lines else 'changed lines NOT counted (give --lines)')
     if date_from == 'stated': said += f'\n  the date of commit {commit} is STATED ({when}), not read from git'
+    said += ''.join(f'\n  {n}' for n in order)
     if not check_line.endswith(': none'): said += f'\n  {check_line}'
     return said + ''.join(f'\n  {n}' for n in NOTES)
 
@@ -494,7 +515,7 @@ def not_counted(root=ROOT):
         groups = read_yaml((root / NOT_COUNTED).read_text())
         if not all(isinstance(v, list) for v in groups.values()): raise TypeError('every reason holds a list of names')
         return {str(r): str(why) for why, names in groups.items() for r in names}
-    except (OSError, yaml.YAMLError, AttributeError, TypeError) as e: raise Unreadable(f'{NOT_COUNTED} cannot be read: {e}')
+    except (OSError, UnicodeError, yaml.YAMLError, AttributeError, TypeError) as e: raise Unreadable(f'{NOT_COUNTED} cannot be read: {e}')
 
 
 def noted(root=ROOT):
@@ -553,7 +574,7 @@ def check(folder=None, root=ROOT):
     gone = blind = 0; moved = []
     for r in heads:
         f = folder / f'{r["report"]}.md'
-        named = reviewed_commit(f.read_text(errors='replace')) if f.is_file() and r['commit'] else ''
+        named = reviewed_commit(f.read_text(errors='replace'), root) if f.is_file() and r['commit'] else ''
         if named and not same_commit(named, r['commit']): moved.append(f'{r["report"]} (held under {r["commit"][:8]}, its line gives {named[:8]})')
         if not f.is_file(): gone += 1
         elif not r['sha']: blind += 1
@@ -581,7 +602,7 @@ def main(a):
             print(f'review_findings check: {head}: {len(faults)} fault(s)' + (f'\n{rest}' if rest else ''))
             return 1 if faults else 0
         if a == ['kinds']:
-            d = yaml.safe_load((ROOT / KINDS).read_text()); kinds()
+            kinds(); d = yaml.safe_load((ROOT / KINDS).read_text())      # kinds() first: a page that cannot be read is refused by name
             for k, v in d.items(): print(f'{k}: {v["title"]}')
             return 0
         if len(a) >= 2 and a[0] == 'add':
@@ -601,7 +622,7 @@ def main(a):
             return 0
         print(__doc__); return 0 if a[:1] in (['-h'], ['--help']) else 1
     except Refused as e: print(f'review_findings: REFUSED: {e}', file=sys.stderr); return 1
-    except (Unreadable, OSError, yaml.YAMLError) as e: print(f'review_findings: CANNOT RUN: {e}', file=sys.stderr); return 2
+    except (Unreadable, OSError, UnicodeError, yaml.YAMLError) as e: print(f'review_findings: CANNOT RUN: {e}', file=sys.stderr); return 2      # UnicodeError: bytes that are not text, from whatever read (a file swapped between two reads of one run)
 
 
 if __name__ == '__main__':

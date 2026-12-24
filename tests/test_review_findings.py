@@ -754,6 +754,80 @@ def test_finding_K2B_remedy(t):
     r = cli(d, 'review_findings.py', 'check', str(folder)); ok('restore it from git' in r.stdout and 'keep saved reports reading as they did' in r.stdout, f'the fault says what to do: {r.stdout}')
 
 
+def test_finding_K2B_6(t):
+    """Attack 2, part B: ids written newest first on the Reviewed line ("B and A", "B, A") were filed under the older commit, and the report
+    joined the earlier round with no line said. Where git knows every id the newest is taken, wherever it stands; otherwise the last, said."""
+    d = box(t); old, mid, new = SHAS[1], SHAS[2], SHAS[3]
+    side, other = commit(d, 'one branch', old, 5), commit(d, 'another branch', old, 6)
+    for line, want, said in ((f'{new} and {old}', new, 'not written oldest first'), (f'{new}, {old}', new, 'not written oldest first'), (f'{mid}, {new} and {old}', new, 'not written oldest first'),
+                             (f'{new} (the fix), {old} (the base)', new, 'not written oldest first'), (f'{new}..{old}', new, 'not written oldest first'),
+                             (f'{old} and {new}', new, ''), (f'{old}, {mid} and {new}', new, ''), (f'{old} to {new}', new, ''), (f'{new} against {old}', new, ''), (new, new, ''),
+                             (f'{new}, 0123abcd', '0123abcd', 'git does not know 0123abcd'), (f'{other}, {side}', side, 'none that all the others are ancestors of')):
+        got = []; pick = rf.reviewed_commit(f'Reviewed: {line}', d, got)
+        ok(pick == want and len(got) == bool(said) and said in ''.join(got), f'{line!r}: took {pick!r}, said {got}')
+    ok(rf.reviewed_commit(f'Reviewed: {new} and {old}') == old, 'with no repository named git is not asked: the last')
+    folder = d / 'reports'; folder.mkdir(); add = lambda f, *a: cli(d, 'review_findings.py', 'add', str(f), '--change', 'h', *a)
+    ok(add(report(folder, 'h_review1')).returncode == 0, 'round 1 is the older commit')
+    late = report(folder, 'h_review2', commit=f'{mid} and {old}')
+    for a in (['--dry-run'], []):
+        r = add(late, *a); ok(r.returncode == 0 and 'h round 2, FAIL' in r.stdout and f'every other is an ancestor of {mid}' in r.stdout, f'newest first {a}: its own round, and one line says the order was worked out: {r.stdout}{r.stderr}')
+    ok({x['report']: x['commit'] for x in added(d) if x['record'] == 'review'} == {'h_review1': old, 'h_review2': mid} and heads(d, 'h') == {'h_review1': 1, 'h_review2': 2}, f'filed under the newer commit: {heads(d, "h")}')
+    r = add(report(folder, 'h_review3', commit=f'{mid} and {new}')); ok(r.returncode == 0 and 'h round 3, FAIL' in r.stdout and 'Reviewed line joins' not in r.stdout, f'oldest first: as before, and no line: {r.stdout}{r.stderr}')
+    r = cli(d, 'review_findings.py', 'check', str(folder)); ok(r.returncode == 0 and 'gives today (a file is written once; a cross-check, nothing is changed by it): none' in r.stdout, f'check reads the line the same way: {r.stdout}{r.stderr}')
+    subprocess.run(['git', '-C', str(d), 'update-ref', 'refs/remotes/origin/main', old], check=True)
+    ok(rf.count_lines(late, d) == '0', f'and so does the size: counted from the newer commit, which is not on main: {rf.count_lines(late, d)!r}')
+
+
+def test_finding_K2B_9(t):
+    """Attack 2, part B: a reviewed commit that is already on main counted 0 changed lines against main, where the truth is "not known" (six
+    rows hold such a 0). The size is left empty and said, and the numbers read an empty size as no size."""
+    d = box(t)
+    def git(*a): return subprocess.run(['git', '-C', str(d), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True).stdout.strip()
+    git('add', '-A'); git('commit', '-qm', 'base'); git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+    (d / 'memory').mkdir(); (d / 'memory/M.md').write_text('x\n'); git('add', '-A'); git('commit', '-qm', 'a page only'); page = git('rev-parse', 'HEAD')
+    (d / 'scripts/new.py').write_text('x\n' * 3); git('add', '-A'); git('commit', '-qm', 'work'); work = git('rev-parse', 'HEAD')
+    a, b = report(d, 'm_review1', commit=work), report(d, 'm_page', commit=page)
+    ok((rf.count_lines(a, d), rf.count_lines(b, d)) == ('3', '0'), f'ahead of main: counted, and a change of pages only is a true 0: {rf.count_lines(a, d)!r} {rf.count_lines(b, d)!r}')
+    git('update-ref', 'refs/remotes/origin/main', work)
+    ok((rf.count_lines(a, d), rf.count_lines(b, d)) == ('', ''), f'on main: no size, not 0: {rf.count_lines(a, d)!r} {rf.count_lines(b, d)!r}')
+    (d / 'scripts/more.py').write_text('x\n'); git('add', '-A'); git('commit', '-qm', 'main moves on'); git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+    ok(rf.count_lines(a, d) == '', f'and behind main: {rf.count_lines(a, d)!r}')
+    r = cli(d, 'review_findings.py', 'add', str(a), '--change', 'm', '--date', '2026-03-10')
+    ok(r.returncode == 0 and 'changed lines NOT counted' in r.stdout and [x['lines'] for x in added(d) if x['record'] == 'review'] == [''], f'add stores no size and says so: {r.stdout}{r.stderr}')
+    s = stat(d); ok((s['no_size'], s['sized_changes'], s['sized_lines'], s['real_per_100_lines']) == (['m'], 0, 0, None), f'the numbers read it as no size: {s["no_size"]} {s["sized_changes"]} {s["real_per_100_lines"]}')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok('(0 of 1 changes have a size; 0 lines); no size, left out: m' in r.stdout, f'and name the change: {r.stdout}{r.stderr}')
+    page = (ROOT / 'docs/REVIEW_LEDGER.md').read_text()
+    ok('already on main' in page and 'read it as "not known"' in page and all(n in page for n in ('film_review1', 'ladder_review3', 'ladder_review4', 'ledger_review5', 'pmcap_review1')), 'the page names the rows that hold 0 and says what their 0 means')
+
+
+def test_finding_not_text(t):
+    """Bytes that are not text in the list of kinds or in the list of reports not counted ended in a traceback (from review_stats.py: "REFUSED",
+    exit 1), where every other page that cannot be read is a refusal that names it, exit 2. Each page the two tools read, as such bytes and
+    with a folder in its place, against each command that reads it; then a row of the old round log cut short."""
+    reads = {rf.KINDS: ('kinds', 'check', 'folder', 'add', 'stats'), rf.NOT_COUNTED: ('folder', 'stats'), rf.OVERRIDES: ('check', 'folder', 'add', 'stats'), rs.FIX: ('stats',), SEED: ('check', 'folder', 'add', 'stats')}
+    for page, cmds in reads.items():
+        for how in ('bytes that are not text', 'a folder', *(['gone'] if page == rf.KINDS else [])):
+            d = box(t); folder = d / 'reports'; folder.mkdir(); f = d / page; f.unlink(missing_ok=True)
+            if how == 'a folder': f.mkdir()
+            elif how != 'gone': f.write_bytes(b'\xff\xfe\x00not text\x80')
+            run = dict(kinds=('review_findings.py', 'kinds'), check=('review_findings.py', 'check'), folder=('review_findings.py', 'check', str(folder)),
+                       add=('review_findings.py', 'add', str(report(d, 'y_review1')), '--change', 'y'), stats=('review_stats.py', '--as-of', '2026-03-20'))
+            for c in cmds:
+                r = cli(d, *run[c]); ok(r.returncode == 2 and f'CANNOT RUN: {page} cannot be read' in r.stderr and 'Traceback' not in r.stderr, f'{page} as {how}, {c}: exit {r.returncode} {r.stderr[-200:]}')
+    d = box(t); (d / rs.FIX).write_text('date,area,event,real,findings,source,sha\n2026-01-01,a,review\n')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok(r.returncode == 2 and f'CANNOT RUN: {rs.FIX} cannot be read' in r.stderr and 'Traceback' not in r.stderr, f'a row of {rs.FIX} cut short: exit {r.returncode} {r.stderr[-200:]}')
+    # whatever read meets such bytes (a file swapped between two reads of one run): the same exit from both tools, never a traceback, never "REFUSED"
+    def boom(*a, **k): raise UnicodeDecodeError('utf-8', b'\xff', 0, 1, 'invalid start byte')
+    keep = rf.read_rows
+    for name, run in (('review_findings.py', lambda: rf.main(['check'])), ('review_stats.py', lambda: rs.main(['--as-of', '2026-03-20'], d))):
+        rf.read_rows, err = boom, io.StringIO()
+        try:
+            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()): code = run()
+        except UnicodeError: code = 'a traceback'
+        finally: rf.read_rows = keep
+        ok(code == 2 and 'CANNOT RUN' in err.getvalue(), f'{name}, such bytes from any read: {code} {err.getvalue()}')
+
+
 def test_finding_real_tree(t):
     """Main was green while three saved reports were in neither the ledger nor the list: the check ran on no real tree."""
     faults, said = rf.check(ROOT / 'docs/reviews')

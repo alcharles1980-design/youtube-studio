@@ -12,7 +12,9 @@ Every review report's findings, one file per report in `ops/review_findings/`. N
   first-pass figure and named.
 - No file time and no number in a file name orders anything. Where the names run against the order, one line says so.
 - A commit git does not know is refused unless its date is stated (`--commit-date`); the row says "stated".
-- Commits written as a range or a list ("a..b", "a to b", "a, b and c") are oldest first: the last is taken.
+- Commits written as a range or a list ("a..b", "a to b", "a, b and c") are meant oldest first. Where git knows every id, the one that
+  all the others are ancestors of is taken, wherever it stands; otherwise the last. `add` says one line when that is not the last
+  written, and when git could not check the order.
 - Two reports were filed before that rule and are held under the first id of their list (a file is written once):
   `stall_review3_confirm_B` (read by the rule it would be one more failed round of stall-watch, and one more in the total of failed rounds)
   and `ladder_review2` (no figure moves). `check <folder>` names both.
@@ -29,6 +31,11 @@ that is still open its old id, and a new finding a new one.
 - A change whose first round held is numbered above 1 in its own report names (the digits after the last "review"): left out of the
   first-pass figure.
 - A change with a review numbered below its last one not held: left out of rounds-to-pass; failed rounds read "at least".
+- A change with no size at its first review (an empty size, or 0) is left out of the findings per 100 changed lines and named. `add`
+  leaves the size empty when git cannot count it, and when the reviewed commit is already on main: the count against main is then 0
+  whatever the change was. Six rows written before that hold 0 and keep it (a file is written once): `r21g_review1` (in the seed),
+  `film_review1`, `ladder_review3`, `ladder_review4`, `ledger_review5` and `pmcap_review1`. Each one's reviewed commit is on main, so
+  its 0 says nothing about the change: read it as "not known".
 - Totals of findings and kinds are of what is held; the line "NOT COUNTED" names what is not.
 - Not detectable: a missing first review whose report has no number in its name counts as a first review; a missing LATEST review
   changes nothing printed. Both figures are right only for the reports held.
