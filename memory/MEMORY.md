@@ -133,6 +133,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · the retro must be the last commit before ship; cost rows from a cloud suite land after it, so write the retro after collecting the suite _(ops/rules-kb, claude-opus-5-5)_
 - 2026-12-23 · a new R rule needs its CHECKLIST companion line to appear in CURRENT_RULES and stage views; avoid naming another rule id in that line or the KB attaches it there _(ops/r20j-fix, claude-opus-5-5)_
 - 2026-12-23 · after any merge of main, check memory/MEMORY.md for dated lines also in ARCHIVE.md or listed twice (merge=union); a check for this belongs in check_repo _(ops/cloud-tail, claude-opus-5-5)_
+- 2026-12-23 · ops/fix_rounds.csv is not merge=union, so every merge of main that brings a review row conflicts there; rebuild it as main's rows then the branch's _(ops/memory-union, claude-opus-5-5)_
+- 2026-12-23 · A bare rule id in a test comment (a review name followed by the id of a content flaw) made scripts/rules.py attach the test to that rule: stale rules view, GitHub red. Name findings in words in tests. _(ops/ci-apt-cache, unknown)_
+- 2026-12-23 · Under set -e a retry written as its own statement is skipped when the command before it fails: write (first || true; retry). _(ops/ci-apt-cache, unknown)_
+- 2026-12-23 · The local pre-push test run took 20 to 40 minutes with three pushes at once on 2 CPUs; GitHub tests only branches with an open change request. _(ops/ci-apt-cache, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
