@@ -138,6 +138,13 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · Under set -e a retry written as its own statement is skipped when the command before it fails: write (first || true; retry). _(ops/ci-apt-cache, unknown)_
 - 2026-12-23 · The local pre-push test run took 20 to 40 minutes with three pushes at once on 2 CPUs; GitHub tests only branches with an open change request. _(ops/ci-apt-cache, unknown)_
 - 2026-12-24 · a test that reads the real repository also reads what only CI has (every remote branch fetched): a page with one line per item needs a cap tested on fixtures with many items, and a CI-only failure is reproduced in a shared clone with all of origin's branches fetched _(ops/pm-report-cap, unknown)_
+- 2026-12-24 · a merge of main that conflicts runs the lease hook over every file main changed and is refused: first set the conflicting record pages back to the merge base in their own commit, merge cleanly, then re-add your rows after main's _(ops/picture-cache, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
+- 2026-12-23 · a library with no client timeout and its own thread pools (huggingface_hub upload without hf_xet) cannot be bounded by a thread in the caller: run the call in its own process and kill it at the limit, and test a silence at every stage of the protocol, not only the first _(ops/picture-cache, unknown)_
+- 2026-12-23 · a command that may pass 10 minutes (uncached build.py on SpaceX: 538 s) must be run in the background from the start _(ops/picture-cache, unknown)_
+- 2026-12-23 · the upscale is in pipeline/render/engine/paths.py and the depth layers in pipeline/imagery/depth_motion.py; a cache that places files and stamps before them needs no change to either _(ops/picture-cache, unknown)_
+- 2026-12-23 · a test docstring or comment that names a review finding like a review row id is read by scripts/rules.py as a flaw id and lists that test as the check in channel/CURRENT_RULES.md _(ops/picture-cache, unknown)_
+- 2026-12-23 · a content-addressed cache needs its own entry layout in the key and an exact file-set check on read, or old entries are trusted after a layout change _(ops/picture-cache, unknown)_
+- 2026-12-23 · huggingface_hub 2.x raises LocalEntryNotFoundError, a subclass of EntryNotFoundError, when the network is down or times out: treat only RemoteEntryNotFoundError as a file that is not there, and make the test fake raise the real classes _(ops/picture-cache, unknown)_
