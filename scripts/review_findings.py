@@ -172,7 +172,7 @@ def parse_report(path, root=ROOT, source='gated review'):
             rest = [x for k, x in enumerate(c) if k not in (at, kc, ic if ic is not None else 0, wc, cc) and x]
             where = get(wc)
             files = re.findall(r'(?<![\w/.-])((?:[\w.-]+/)*[\w-]+\.(?:py|sh|yml|yaml|md|json|csv|jsonl|txt)|\.githooks/[\w-]+)', where)
-            found.append(dict(id=fid, label=label, kind=kind, files=';'.join(dict.fromkeys(files)), description=(rest[0] if rest else where)[:240], caught_by=get(cc) or 'not said'))
+            found.append(dict(id=fid, label=label, kind=kind, files=';'.join(dict.fromkeys(files)), description=max(rest, key=len, default=where)[:240], caught_by=get(cc) or 'not said'))
     real = sum(f['label'] == 'REAL' for f in found)
     if counts and real not in counts: raise Refused(f'"REAL findings: {counts.pop()}" but the tables hold {real} REAL row(s): every REAL finding is a table row')
     if not gated and not found: raise Refused('no finding row in any table: nothing to record')

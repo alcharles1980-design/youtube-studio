@@ -1,13 +1,13 @@
 # The kinds a review finding can have (scripts/review_findings.py refuses a REAL row whose kind is not here).
 # Seeded 23 Dec 2026 from the eleven classes of the review-failure study, section 1. A reviewer may write the id or any alias; case,
 # bold, backticks, punctuation and a leading "a"/"an" do not matter, and a note in brackets after the kind is ignored. Nothing is guessed.
-mismatch:     {title: "Two parts disagree, or a stale view is shown as live", aliases: ["two parts disagree", "stale view", "Two parts disagree, or a stale view shown as live"]}
+mismatch:     {title: "Two parts disagree, or a stale view is shown as live", aliases: ["two parts disagree", "stale view", "Two parts disagree, or a stale view shown as live", "two parts disagree / a stale view shown as live"]}
 bypass:       {title: "A guard can be dodged or self-approved", aliases: ["A guard dodged or self-approved", "guard dodged", "guard bypass", "self-approved"]}
 failure-path: {title: "A failure path is not handled", aliases: ["A failure path", "failure path", "fail path"]}
 fail-open:    {title: "Fails open where it says closed", aliases: ["fails open"]}
 decision:     {title: "An owner decision or stated requirement is not built", aliases: ["An owner decision not built", "decision not built", "owner decision"]}
 record:       {title: "Record or format mistake", aliases: ["record mistake"]}
-test-claim:   {title: "A test or figure that does not prove what it claims", aliases: ["test claim", "tests that cannot fail"]}
+test-claim:   {title: "A test or figure that does not prove what it claims", aliases: ["test claim", "tests that cannot fail", "test that cannot fail"]}
 merge:        {title: "Merge artefact", aliases: ["merge artefact", "merge artifact"]}
 call-site:    {title: "Not every caller or entry point is covered", aliases: ["call site", "call sites", "missed call site"]}
 race:         {title: "Killed or restarted mid-way, or a race", aliases: ["race", "kill race", "kill or race"]}
