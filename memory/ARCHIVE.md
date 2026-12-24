@@ -157,3 +157,21 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-19 · Pace target 15 let a slow video pass; NVIDIA is the bar (PL91) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Regenerating voice/lines.json in the folder voided a running viewer test (PL92) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Period drift between chapters (PL93) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Glosses written without sources (PL94) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Sources section behind the text (PL95) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Changes section leaked scores to fresh reviewers (PL96) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pictures built on a moving draft; fact review reading visuals serialises the voice behind pictures (PL97) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Overlays covered text for two picture rounds (PL98) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Stale lines.json broke the pack (PL99) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Fact fixes introduced new errors (PL100) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Template tilts r=0 stamps (PL101) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Glosses written without sources (PL94) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Sources section behind the text (PL95) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Changes section leaked scores to fresh reviewers (PL96) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pictures built on a moving draft; fact review reading visuals serialises the voice behind pictures (PL97) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Overlays covered text for two picture rounds (PL98) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Stale lines.json broke the pack (PL99) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Fact fixes introduced new errors (PL100) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Template tilts r=0 stamps (PL101) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Digits in panel ids read as numbers (PL102) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Repeat short answers not recordable (PL103) _(video/spacex-filings-story, unknown)_
