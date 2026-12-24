@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Two failed fix rounds, then redesign (docs/QUALITY_SYSTEM.md Q4; PILOT_LESSONS 220, 21 Dec 2026).
+"""Five failed fix rounds on one change, then redesign (docs/QUALITY_SYSTEM.md Q4; PILOT_LESSONS 220, 21 Dec 2026; per change since 23 Dec 2026).
 
-  python3 scripts/review.py save code REPORT [--area A]     THE ONLY way a review reaches the log (area from its "Area:" line, REAL rows counted, ids from its table); there is no hand logging
-  python3 scripts/fix_rounds.py status                      rounds and freezes per area
+  python3 scripts/review.py save code REPORT [--area A]     THE ONLY way a review reaches the log (area from its "Area:" line, REAL rows counted, ids from its table); there is no hand logging.
+                                                            Name the report <change>_review<N>.md (aptcache_review2.md is the second review of the change "aptcache")
+  python3 scripts/fix_rounds.py status                      failed rounds and freezes per change
   python3 scripts/fix_rounds.py spec-sha A | redesign A     hash of docs/redesign/A.md | thaw A with the reviewed spec (the review saved with review.py save code)
   python3 scripts/fix_rounds.py thaw A                      thaw A on Albert's recorded word (python3 scripts/approve.py record --thaw A ...)
-  python3 scripts/fix_rounds.py check --base REF            (ship.sh) exit 1 when this branch patches a frozen area, narrows its paths, fixes an unlogged finding, or the log was edited
+  python3 scripts/fix_rounds.py check --base REF            (ship.sh) exit 1 when this branch patches a frozen change, narrows a frozen area's paths, fixes an unlogged finding, or the log was edited
 
-A failed fix round = a review that still finds REAL after an earlier REAL one in the same area since its last redesign. After 2 of them the area is frozen; other areas go on."""
+A CHANGE is one piece of work: a branch and its change request, every review saved for it, and every commit naming those reports' findings in a "Fixes:" trailer. The branch name is never
+read. A review belongs to the change the branch already carries (rows it added, "Fixes:" trailers, the same patch reviewed before, on any ref); only a branch that carries none takes the
+name from the report's file. A failed fix round = a review that still finds REAL after an earlier REAL one of the SAME change since its last redesign. After LIMIT of them that change may
+not be patched again until a reviewed redesign (or Albert's recorded word) for an area it was reviewed in. Other changes, in the same area or not, go on and never add to its count."""
 import csv, fnmatch, hashlib, io, pathlib, re, subprocess, sys
 import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -16,14 +20,20 @@ import clock      # Albert's day
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOG, AREAS, REDESIGN, REVIEWS = 'ops/fix_rounds.csv', 'ops/fix_areas.yaml', 'docs/redesign', 'docs/reviews'
 COLS = ['date', 'area', 'event', 'real', 'findings', 'source', 'sha']
-LIMIT = 2      # failed fix rounds
+NEW = ['change', 'patches']      # two more fields on review rows written since 23 Dec 2026. The header line stays COLS: the log is append-only, so a row is 7 or 9 wide
+# Albert, 23 Dec 2026 22:09 ET: "Okay, failed review rounds should be per change instead, and take that up to 4 or 5, but I want you to obviously fix everything and keep fixing them
+# until they're done." The main chat chose 5 and told him so; if he says 4, this is the one line.
+LIMIT = 5      # failed fix rounds of one change
+CHANGE_NAME = re.compile(r'(.+?)[._-]review[-_]?\d*')      # a report's file stem: <change>_review<N>
+# record keeping, not the work: two changes that both touch these are not thereby one change
+RECORDS = ('ops/fix_rounds.csv', 'docs/reviews/', 'docs/redesign/', 'memory/', 'sessions/', 'learning/', 'evals/', 'projects/', 'channel/CURRENT_RULES.md', 'content/BOARD.md')
 
 
 class Bad(Exception): pass      # anything that cannot be decided refuses
 
 
 def git(*a):
-    r = subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, errors='replace')
     if r.returncode: raise Bad(f'git {" ".join(a[:3])} failed: {r.stderr.strip()[:200]}')
     return r.stdout
 
@@ -36,11 +46,15 @@ def areas():
 
 
 def parse(text):
-    rd = csv.DictReader(io.StringIO(text))
-    if rd.fieldnames != COLS: raise Bad(f'{LOG} has the wrong header ({rd.fieldnames}); it must be {",".join(COLS)}')
-    rows = list(rd)
-    for r in rows:
-        if None in r or r['event'] not in ('review', 'redesign', 'thaw') or (r['event'] == 'review' and not (r['real'] or '').isdigit()): raise Bad(f'{LOG} has a row that cannot be read: {r}')
+    rd = csv.reader(io.StringIO(text))
+    head = next(rd, None)
+    if head != COLS: raise Bad(f'{LOG} has the wrong header ({head}); it must be {",".join(COLS)}')
+    rows = []
+    for v in rd:
+        if not v: continue
+        r = dict(zip(COLS + NEW, v + [''] * len(NEW)))
+        if len(v) not in (len(COLS), len(COLS + NEW)) or r['event'] not in ('review', 'redesign', 'thaw') or (r['event'] == 'review' and not (r['real'] or '').isdigit()): raise Bad(f'{LOG} has a row that cannot be read: {v}')
+        rows.append(r)
     return rows
 
 
@@ -49,24 +63,137 @@ def rows():
     except OSError as e: raise Bad(f'{LOG} cannot be read: {e}')
 
 
-def failed_rounds(rs, area):
-    n = 0; seen = False
+# --- counting: rows in, verdict out. Nothing below up to "reading" touches a file or git. ---
+def key_of(source):
+    """The change a report's file name stands for: aptcache_review2.md -> aptcache. This is how the rows written before 23 Dec 2026 (no change column) are read."""
+    stem = pathlib.PurePosixPath(source).stem
+    m = CHANGE_NAME.fullmatch(stem)
+    return m.group(1) if m else stem
+
+
+def change_of(r): return r.get('change') or key_of(r['source'])
+
+
+def patches_of(r): return set(filter(None, (r.get('patches') or '').split(';')))
+
+
+def groups(rs):
+    """-> {change name: the one name it is counted under}. Two names whose reviews saw the same patch are one change."""
+    up = {}
+    def top(n):
+        while up.setdefault(n, n) != n: n = up[n]
+        return n
+    seen = {}
     for r in rs:
-        if r['area'] != area: continue
-        if r['event'] in ('redesign', 'thaw'): n, seen = 0, False
-        elif int(r['real']) > 0:
-            n += 1 if seen else 0; seen = True
-        elif n < LIMIT: n, seen = 0, False      # a clean review ends the loop, but never thaws a frozen area
-    return n
+        if r['event'] != 'review': continue
+        n = top(change_of(r))
+        for p in patches_of(r):
+            if p in seen: up[top(n)] = top(seen[p])
+            seen[p] = n = top(n)
+    return {n: top(n) for n in list(up)}
 
 
-def frozen(rs, area): return failed_rounds(rs, area) >= LIMIT
+def tally(rs):
+    """rows in log order -> {change: {'rounds': int, 'areas': set, 'frozen': bool}}. A redesign or thaw of an area starts the count again for every change reviewed in that area before it."""
+    names = groups(rs); out = {}; seen = {}
+    for r in rs:
+        if r['event'] == 'review':
+            g = names[change_of(r)]; t = out.setdefault(g, {'rounds': 0, 'areas': set()}); t['areas'].add(r['area'])
+            if int(r['real']) > 0:
+                t['rounds'] += 1 if seen.get(g) else 0; seen[g] = True
+            elif t['rounds'] < LIMIT: t['rounds'], seen[g] = 0, False      # a clean review ends the loop, but never thaws a frozen change
+        else:
+            for g, t in out.items():
+                if r['area'] in t['areas']: t['rounds'], seen[g] = 0, False
+    for t in out.values(): t['frozen'] = t['rounds'] >= LIMIT
+    return out
+
+
+def ident(r): return (r['area'], r['event'], r['sha'])
+
+
+# --- reading: the log, git and the other refs -> the rows that count for this branch and the changes it carries ---
+def my_base():
+    for ref in ('origin/main', 'main'):
+        r = subprocess.run(['git', 'merge-base', 'HEAD', ref], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0: return r.stdout.strip()
+    raise Bad('cannot find where this branch left main (no origin/main and no main): git fetch origin main')
+
+
+def file_patches(diff):
+    """-> {id} of each file's added and removed lines. Line numbers, context and indentation are left out, so a cherry-pick or a rebase keeps the id."""
+    out = set(); path = old = None; lines = []; hunk = False
+    def done():
+        body = '\n'.join(lines)
+        if path and len(body) >= 20 and not path.startswith(RECORDS): out.add(hashlib.sha256(f'{path}\n{body}'.encode()).hexdigest()[:12])
+    for l in diff.split('\n'):
+        if l.startswith('diff --git '): done(); path = old = None; lines = []; hunk = False
+        elif l.startswith('@@'): hunk = True
+        elif hunk and l[:1] in ('+', '-'): lines.append(l[0] + l[1:].strip())
+        elif l.startswith('--- a/'): old = l[6:].rstrip('\t')
+        elif l.startswith('+++ '): path = l[6:].rstrip('\t') if l.startswith('+++ b/') else old
+    done()
+    return out
+
+
+PLAIN = ('-c', 'core.quotepath=off', '-c', 'diff.noprefix=false', '-c', 'diff.mnemonicprefix=false')
+
+
+def patches(sha): return file_patches(git(*PLAIN, 'diff-tree', '--root', '--no-commit-id', '--no-renames', '--no-ext-diff', '-p', '-r', sha))
+
+
+def branch_patches(base):
+    """Every commit's patches and the branch's whole diff (so a squash into one commit is still known)."""
+    out = file_patches(git(*PLAIN, 'diff', '--no-renames', '--no-ext-diff', base, 'HEAD'))
+    for sha in git('rev-list', '--no-merges', f'{base}..HEAD').split(): out |= patches(sha)
+    return out
+
+
+def elsewhere(have, mine, shas):
+    """Review rows on other refs (a branch renamed, abandoned or copied from) of a change that reviewed one of these patches or one of these reports."""
+    found = []; have = set(have)
+    for obj in sorted(set(git('for-each-ref', '--format=%(objectname)', 'refs/heads', 'refs/remotes').split())):
+        r = subprocess.run(['git', 'show', f'{obj}:{LOG}'], cwd=ROOT, capture_output=True, text=True, errors='replace')
+        if r.returncode: continue
+        try: extra = [x for x in parse(r.stdout) if x['event'] == 'review']      # matched on every row there, also one this branch copied; only the missing ones are added
+        except (Bad, csv.Error): print(f'fix_rounds: note: the log at {obj[:8]} (another branch) cannot be read and is not counted', file=sys.stderr); continue
+        names = groups(extra)
+        hit = {names[change_of(x)] for x in extra if patches_of(x) & mine or x['sha'] in shas}
+        for x in extra:
+            if names[change_of(x)] in hit and ident(x) not in have: found.append(x); have.add(ident(x))
+    return found
+
+
+def branch(base, rs, was, new_sha=''):
+    """-> (the rows that count, {changes this branch carries}, its patches). `was` is the log at `base`; new_sha a report being saved now."""
+    before = {ident(r) for r in was}
+    own = [r for r in rs if ident(r) not in before]
+    mine = branch_patches(base)
+    stems = {re.split('[:#]', i)[0] for sha in git('rev-list', f'{base}..HEAD').split() for i in trailers(sha, 'Fixes')}
+    shas = {r['sha'] for r in own if r['event'] == 'review'} | ({new_sha} if new_sha else set())
+    other = elsewhere([ident(r) for r in rs], mine, shas)
+    n = len(was) if rs[:len(was)] == was else len(rs)
+    all_rows = rs[:n] + other + rs[n:]; names = groups(all_rows); ours = {ident(r) for r in own}
+    carried = {names[change_of(r)] for r in all_rows if r['event'] == 'review' and not change_of(r).startswith('redesign:')
+               and (ident(r) in ours or r['sha'] == new_sha or patches_of(r) & mine or pathlib.PurePosixPath(r['source']).stem in stems)}
+    return all_rows, carried, mine
+
+
+def log_at(ref):
+    r = subprocess.run(['git', 'show', f'{ref}:{LOG}'], cwd=ROOT, capture_output=True, text=True, errors='replace')
+    return parse(r.stdout) if r.returncode == 0 else None
+
+
+def how_to_go_on(areas_):
+    return ' '.join(f'Keep going the redesign way: write {REDESIGN}/{a}.md, have a fresh reviewer write {REDESIGN}/{a}.review.md ({REDESIGN}/README.md), then: python3 scripts/review.py save code {REDESIGN}/{a}.review.md --area {a} '
+                    f'&& python3 scripts/fix_rounds.py redesign {a}' for a in sorted(areas_)[:1]) + (f' (or the same for: {", ".join(sorted(areas_)[1:])})' if len(areas_) > 1 else '')
 
 
 def append(**row):
     f = ROOT / LOG
     if f.exists() and not f.read_text().endswith('\n'): f.write_text(f.read_text() + '\n')
-    with open(f, 'a', newline='') as fh: csv.DictWriter(fh, COLS, lineterminator='\n').writerow({c: row.get(c, '') for c in COLS})
+    cols = COLS + NEW if row.get('change') else COLS
+    with open(f, 'a', newline='') as fh: csv.DictWriter(fh, cols, lineterminator='\n').writerow({c: row.get(c, '') for c in cols})
 
 
 LABEL = re.compile(r'\**REAL\**(\s*\([^)]*\))?\**')      # a label cell that IS "REAL" (bold or with a note in brackets), never one that only starts with it
@@ -140,13 +267,26 @@ def record_review(report, area=''):
     if area not in areas(): raise Bad(f'unknown area "{area}": add it to {AREAS} first ({", ".join(areas())})')
     sha = file_sha(src)
     if any(r['event'] == 'review' and r['area'] == area and r['sha'] == sha for r in rows()): raise Bad('this report is already logged for this area')
+    rs = rows(); base = my_base()
+    if real == 0 and src.resolve() == (ROOT / REDESIGN / f'{area}.review.md').resolve():      # the approval of a redesign is not a patch round of any change
+        change, mine, counted = f'redesign:{area}', set(), rs
+    else:
+        m = CHANGE_NAME.fullmatch(src.stem)
+        if not m: raise Bad(f'{src.name} names no change: call the report <change>_review<N>.md (e.g. aptcache_review2.md), one <change> for every review of one piece of work')
+        counted, carried, mine = branch(base, rs, log_at(base) or [], sha)
+        names = groups(counted); key = names.get(m.group(1), m.group(1))
+        if len(carried) > 1 and key not in carried: raise Bad(f'this branch carries several changes ({", ".join(sorted(carried))}): name the report after the one it reviews (<change>_review<N>.md)')
+        change = key if key in carried or not carried else next(iter(carried))
+        if change != key: print(f'note: this branch belongs to the change "{change}" (its reviews, "Fixes:" trailers or patches), so this review is counted there, not under "{m.group(1)}"')
     dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(src.read_bytes())
-    append(date=clock.today().isoformat(), area=area, event='review', real=str(real), findings=';'.join(ids), source=f'{REVIEWS}/{src.name}', sha=sha)
-    n = failed_rounds(rows(), area)
+    row = dict(date=clock.today().isoformat(), area=area, event='review', real=str(real), findings=';'.join(ids), source=f'{REVIEWS}/{src.name}', sha=sha, change=change, patches=';'.join(sorted(mine)))
+    append(**row)
+    counted = counted + [row]
+    t = tally(counted)[groups(counted)[change]]; n = t['rounds']
     other = [f'{qualified(i, src)} ({l})' for i, l in findings_of(src).items() if i not in ids]
     if ids: print(f'name the REAL rows in a "Fixes:" trailer as: {", ".join(qualified(i, src) for i in ids)}')
     if other: print(f'also in this report, a "Fixes:" trailer may name them (not counted towards a freeze): {", ".join(other)}')
-    print(f'logged: {area}, {real} REAL, ids {", ".join(ids) or "-"}; failed fix rounds {n} of {LIMIT}' + (f'. FROZEN: no more patches to {area}; write {REDESIGN}/{area}.md (see {REDESIGN}/README.md)' if n >= LIMIT else ''))
+    print(f'logged: {area}, {real} REAL, ids {", ".join(ids) or "-"}; change {change}: failed fix rounds {n} of {LIMIT}' + (f'. FROZEN: no more patches to this change. {how_to_go_on(t["areas"])}' if t['frozen'] else ''))
     return dest
 
 
@@ -204,9 +344,8 @@ def trailers(sha, key):
 def check(base):
     """-> list of failures."""
     ar = areas(); rs = rows(); bad = []; noted = set()      # ids of every finding row in the saved reports whose hash still matches the log
-    old = subprocess.run(['git', 'show', f'{base}:{LOG}'], cwd=ROOT, capture_output=True, text=True)
-    if old.returncode == 0:
-        was = parse(old.stdout)
+    was = log_at(base)
+    if was is not None:
         if rs[:len(was)] != was: bad.append(f'{LOG}: a row that was there at {base[:10]} is removed or changed (the log is append-only; a freeze is lifted only by a redesign)')
     for k, r in enumerate(rs):
         if r['event'] == 'review':
@@ -219,27 +358,42 @@ def check(base):
             bad.append(f'the redesign row for {r["area"]} has no matching approval: {redesign_problem(r["area"], r["sha"], rs[:k])}')
         elif r['event'] == 'thaw' and r['sha'] not in albert_words(r['area']): bad.append(f'the thaw row for {r["area"]} has no recorded word of Albert\'s behind it')
     logged = noted      # every row of every saved report, named with its report
-    cold = [a for a in ar if frozen(rs, a)] + [a for a in {r['area'] for r in rs} - set(ar) if frozen(rs, a)]
+    counted, carried, _ = branch(base, rs, was or [])
+    t = tally(counted); names = groups(counted)
+    for r in rs[len(was or []):]:      # the change column of a new row: its report's own name, a name an earlier row (here or on the ref it came from) holds, or a redesign approval
+        if r['event'] != 'review' or not r['change'] or r['change'] == key_of(r['source']): continue
+        if r['change'] == f'redesign:{r["area"]}' and r['real'] == '0' and pathlib.PurePosixPath(r['source']).name == f'{r["area"]}.review.md': continue
+        k = next((i for i, x in enumerate(counted) if x is r), 0)
+        if r['change'] not in {change_of(x) for x in counted[:k] if x['event'] == 'review'}: bad.append(f'the review row for {r["source"]} names the change "{r["change"]}", which neither its report nor an earlier row names: rows are written by review.py save code only')
+    held = {a for v in t.values() if v['frozen'] for a in v['areas']}
     was_areas = subprocess.run(['git', 'show', f'{base}:{AREAS}'], cwd=ROOT, capture_output=True, text=True)
     if was_areas.returncode == 0:
         for a, globs in (yaml.safe_load(was_areas.stdout) or {}).items():
             gone = set(globs or []) - set(ar.get(a) or [])
-            if a in cold and gone: bad.append(f'area {a} is frozen: its paths in {AREAS} may not be narrowed (removed: {", ".join(sorted(gone))})')
+            if a in held and gone: bad.append(f'area {a} is frozen: its paths in {AREAS} may not be narrowed (removed: {", ".join(sorted(gone))})')
+    cold = sorted(c for c in carried if t[c]['frozen'])
     for sha in git('rev-list', f'{base}..HEAD').split():
         short = sha[:8]
-        for i in trailers(sha, 'Fixes'):
+        fixes = trailers(sha, 'Fixes')
+        for i in fixes:
             if i not in logged and (sha, i) not in LEGACY_BARE: bad.append(f'commit {short} says "Fixes: {i}" but no review logged that finding: python3 scripts/review.py save code <the report> --area <area>')
         said = trailers(sha, 'Area')
         for a in said:
             if a not in ar: bad.append(f'commit {short} says "Area: {a}", which is not in {AREAS}')
         merge = len(git('rev-list', '--parents', '-n', '1', sha).split()) > 2
         files = [] if merge else git('diff-tree', '--root', '--no-commit-id', '--name-only', '--no-renames', '-r', sha).split('\n')
-        for a in cold:
-            globs = ar.get(a) or []
-            if a not in ar: bad.append(f'area {a} is frozen but gone from {AREAS}'); continue
+        for ch in cold:
+            mine = [r for r in counted if r['event'] == 'review' and names[change_of(r)] == ch]
+            areas_ = t[ch]['areas']
+            for a in areas_ - set(ar): bad.append(f'area {a} is frozen but gone from {AREAS}')
+            globs = [g for a in areas_ for g in ar.get(a) or []]
             hit = [f for f in files if f and not f.startswith(REDESIGN + '/') and any(fnmatch.fnmatch(f, g) for g in globs)]
-            if hit or a in said:
-                bad.append(f'area {a} is FROZEN after {LIMIT} failed fix rounds, and commit {short} patches it ({", ".join(hit[:3]) or "Area: " + a}). Write {REDESIGN}/{a}.md, have it reviewed, then: python3 scripts/fix_rounds.py redesign {a}')
+            why = ', '.join(hit[:3])
+            if not why and set(said) & areas_: why = 'Area: ' + sorted(set(said) & areas_)[0]
+            if not why and {re.split('[:#]', i)[0] for i in fixes} & {pathlib.PurePosixPath(r['source']).stem for r in mine}: why = 'its "Fixes:" trailer names a review of this change'
+            if not why and not merge and patches(sha) & set().union(*map(patches_of, mine)): why = 'a patch this change already had reviewed'
+            if why:
+                bad.append(f'change {ch} is FROZEN after {LIMIT} failed fix rounds, and commit {short} patches it ({why}). {how_to_go_on(areas_)}')
     return list(dict.fromkeys(bad))
 
 
@@ -249,8 +403,8 @@ def main(argv):
     try:
         if cmd == 'log': raise Bad('there is no hand logging: a review reaches the log only through python3 scripts/review.py save code <report> [--area A]')
         elif cmd == 'status':
-            rs = rows()
-            for a in areas(): print(f'{a}: {failed_rounds(rs, a)} of {LIMIT} failed fix rounds' + ('  FROZEN' if frozen(rs, a) else ''))
+            for c, t in tally(rows()).items():
+                if not c.startswith('redesign:'): print(f'{c} ({", ".join(sorted(t["areas"]))}): {t["rounds"]} of {LIMIT} failed fix rounds' + ('  FROZEN' if t['frozen'] else ''))
         elif cmd == 'spec-sha' and len(argv) == 2: print(spec_sha(argv[1]))
         elif cmd == 'redesign' and len(argv) == 2: redesign(argv[1])
         elif cmd == 'thaw' and len(argv) == 2: thaw(argv[1])

@@ -105,3 +105,4 @@ way a new line reaches part 1.
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-22 · flaw NEW · a check on uncalibrated proposal thresholds stays WARN; a new FAIL gate is Albert's rule to set _(from reviewer)_ _(retro a7aa3594309d, ops/picture-checks)_
 - 2026-12-22 · flaw NEW · every finding a check can FAIL on needs a reviewed-exception path, and a test of it _(from reviewer)_ _(retro a7aa3594309d, ops/picture-checks)_
+- 2026-12-23 22:09 ET (Albert, chat; his words): "Okay, failed review rounds should be per change instead, and take that up to 4 or 5, but I want you to obviously fix everything and keep fixing them until they're done." (to: the fix-rounds rule counted per area across all branches)

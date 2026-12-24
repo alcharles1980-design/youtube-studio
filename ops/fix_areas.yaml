@@ -1,5 +1,5 @@
-# Areas for the two-round rule (docs/QUALITY_SYSTEM.md Q4). area -> path globs (fnmatch; * crosses folders). A commit is in an area when it touches one of its
-# paths or carries the trailer "Area: <name>". Add an area here before logging findings against it; never narrow a frozen area's globs to get past the freeze.
+# Areas for the fix-rounds rule (docs/QUALITY_SYSTEM.md Q4; rounds are counted per change, a change's areas are those its reviews named). area -> path globs (fnmatch; * crosses folders). A commit is in an area when it touches one of its
+# paths or carries the trailer "Area: <name>". Add an area here before logging findings against it; never narrow a frozen change's area globs to get past the freeze.
 cloud-render: [pipeline/render/cloud_render.py, tests/test_cloud_render.py, tests/test_cloud_states.py]
 local-render: [pipeline/render/engine/*, scripts/render_fg.sh]
 pictures: [pipeline/qa/pictures_pack.py, pipeline/imagery/*]
