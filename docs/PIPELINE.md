@@ -70,3 +70,4 @@ Measured after both fixes: SpaceX chunks 0, 4, 10, 11, 12, 16, 20 and 27 (2,378 
 - A job's timeout is the largest of: `cloud_timeout_s` in `ops/engine.json` (30 min), 1.5 x the estimate + 5 min, and its chunks at 1.7 frames a second (the slowest film process seen) with a quarter on top. It is printed at launch and in the job's ESTIMATE row, with the worst case.
 - Each job prints a `progress` line at least every 30 s (stage, chunks, frames per chunk); the waiting client prints a `cloud film` status line at every poll, at most a minute apart.
 - The bundles go up in one commit (side by side). The jobs are launched first; the hook is filmed here while they run.
+- Jobs at once: 12 cpu-basic probe jobs all ran together (23 Dec 2026, 22:45 ET; scheduling 2 to 3 s each; $0.005). `cloud_jobs_max` is still 8.

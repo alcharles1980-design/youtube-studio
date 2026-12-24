@@ -548,7 +548,7 @@ def launch_jobs(api, work, rec):
         if job.get('launching'): raise LaunchPending(f"job {k} of run {rec['tag']} was being launched and no job with its label is listed: it may exist. Look: python3 pipeline/render/cloud_render.py status --work {work}; if none exists: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
         job['launching'] = time.time(); save_run(work, rec)      # BEFORE run_job
         try:
-            j = api.run_job(image=IMAGE, command=['python', '-c', JOB_PY], flavor=rec['flavor'], env={'REPO': REPO, 'TAG': rec['tag'], 'JOBK': str(k)}, secrets={'HF_TOKEN': get_token()},
+            j = api.run_job(image=IMAGE, command=['python', '-c', JOB_PY], flavor=rec['flavor'], env={'REPO': REPO, 'TAG': rec['tag'], 'JOBK': str(k), 'HF_HUB_DISABLE_PROGRESS_BARS': '1'}, secrets={'HF_TOKEN': get_token()},
                             timeout=rec['timeouts'][k], scheduling_timeout=SCHED_TIMEOUT, attempts=ATTEMPTS,
                             labels={'ys_run': rec['tag'], 'video': rec['video'][:50], 'stage': 'film', 'k': str(k), 'chunks': job['label']})
         except Exception as e:
