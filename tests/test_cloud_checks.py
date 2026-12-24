@@ -43,7 +43,8 @@ class HfApi:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf): ns['emit'](s, res)
         block = buf.getvalue().strip('\n').split('\n')
-        if damage == 'sha': block[1] = block[1][:-4] + ('AAAA' if block[1][-4:] != 'AAAA' else 'BBBB')
+        if damage == 'sha': w = block[0].split(' '); w[3] = '0' * 64; block[0] = ' '.join(w)      # the payload itself still decodes
+        if damage == 'count': w = block[0].split(' '); w[4] = str(int(w[4]) + 1); block[0] = ' '.join(w)
         if damage == 'noend': block = block[:-1]
         if damage == 'order': block[1], block[2] = block[2], block[1]
         if damage == 'cut': del block[2]
@@ -267,7 +268,7 @@ def test_result_comes_back_through_the_log():
 
 
 def test_an_unreadable_log_result_is_no_verdict_and_costs_nothing():
-    for damage in ('sha', 'noend', 'nonce', 'order', 'cut', 'fetch', 'inspect'):
+    for damage in ('sha', 'count', 'noend', 'nonce', 'order', 'cut', 'fetch', 'inspect'):
         R = Repo(); R.set('inspect' if damage == 'inspect' else 'damage', 'down' if damage == 'inspect' else damage)
         if damage == 'inspect': R.set('stage', 'RUNNING'); R.tests(); (R.hub / 'inspect').unlink(); R.set('stage', 'COMPLETED'); R.tests(); R.set('inspect', 'down')
         rc, out = R.tests(); rc2, out2 = R.tests()
@@ -338,12 +339,21 @@ def test_the_job_prints_its_result_and_commits_nothing():
         got, why, _ = c.read_block(log, 't', nonce)
         expect(rc == 0 and len(commits) == 0, f'a verdict (ok {ok}) exits 0 with no dataset commit: rc {rc}, {len(commits)} commits')
         expect(got == res and res['ok'] is ok, f'the client reads exactly what the job wrote, whatever the tests printed: {why} {got}')
+        if not ok: expect(any('planted' in l for l in res['steps'][0]['failing']), f'the planted failure and no other: the tests cannot see SPEC: {res["steps"][0]["failing"]}')
+        other = ['YS-RESULT-BEGIN t deadbeefdeadbeef 0000 1', 'deadbeefdeadbeef eyJ9', 'YS-RESULT-END t deadbeefdeadbeef']      # a block of another nonce, even AFTER the real one
+        expect(c.read_block(log + other, 't', nonce)[0] == res and c.read_block(other, 't', nonce)[0] is None, 'a block without this run\'s nonce is never the result')
         expect(all(len(l) <= 1000 for l in log if l.startswith(nonce)), 'payload lines stay under 1,000 characters')
     rc, log, res, commits = in_job({'test_one': 'print(1)\n'}, setup=['exit 7'])
     got, why, _ = c.read_block(log, 't', nonce)
     expect(rc == 1 and len(commits) == 0 and got and got['error'] and not got['ok'], f'a failed setup exits 1 and says so in the log: rc {rc}, {why} {got}')
     rc, log, res, commits = in_job({'test_one': 'print(1)\n'}, nonce='')
     expect(rc == 0 and len(commits) == 1, f'a job with no nonce saves one commit, as before (and the counter counts): rc {rc}, {len(commits)}')
+
+
+def test_a_shard_returns_through_the_log_with_no_commit():
+    for broken in (False, True):
+        (rc, res, commits), want = shard_job(3, broken=broken, nonce='abc123')
+        expect(rc == 0 and commits == 0 and res and res['ok'] is not broken and res['shard'] == '3/7' and sorted(res['durations']) == want, f'shard, failing {broken}: rc {rc}, {commits} commits: {res}')
 
 
 def test_a_big_result_round_trips():
@@ -451,7 +461,7 @@ def test_cloud_job_cannot_drift_from_ci():
         expect(how == 'refused' and word in got, f'{step} on {runner_} must be refused: {how} {got}')
 
 
-def shard_job(shard, broken=False, silent=False):
+def shard_job(shard, broken=False, silent=False, nonce=''):
     """the runner's shard mode running the REAL sharded step of validate.yml; the stand-in tests/check_repo.py is made of the real one's own shard lines and run by python3 as a script"""
     m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runshard_')); atexit.register(shutil.rmtree, d, True); src = d / 'src'; (src / 'tests').mkdir(parents=True); (src / 'scripts').mkdir()
     real = (ROOT / 'tests/check_repo.py').read_text().splitlines(True)
@@ -467,12 +477,18 @@ def shard_job(shard, broken=False, silent=False):
     git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
     must = m.Run.must
     m.Run.must = lambda self, cmd, **kv: must(self, cmd, **kv) if cmd[0] == 'git' else ''
-    m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
+    m.versions = lambda run: {}; sent = []
+    if not nonce: m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
     step = ci_plan_of((ROOT / '.github/workflows/validate.yml').read_text())[1][2]['cmd']
-    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='suite-x', mode='shard', run=step, shard=shard, of=7, setup=[], image='i', timeout=900, work=str(d / 'w'))
-    old = dict(os.environ)
+    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='suite-x', mode='shard', run=step, shard=shard, of=7, setup=[], image='i', timeout=900, work=str(d / 'w'), dataset='d', dir='x')
+    if nonce: spec['nonce'] = nonce
+    old = dict(os.environ); buf = io.StringIO()
     try:
-        os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
+        os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token')
+        if nonce:
+            with counting_hub() as commits, contextlib.redirect_stdout(buf): rc = m.main()
+            sent.append((rc, client().read_block(buf.getvalue().split('\n'), 't', nonce)[0], len(commits)))
+        else: m.main()
     finally: os.environ.clear(); os.environ.update(old)
     spec = importlib.util.spec_from_file_location('ci_shards_x', ROOT / 'scripts/ci_shards.py'); cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
     return sent[0], ['tests/' + f for f in cs.shard(cs.test_files(src), f'{shard}/7')]
