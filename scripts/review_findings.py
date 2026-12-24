@@ -7,8 +7,9 @@
       --source: "gated review" (default) or "early attack". An early attack is not a review round: it needs no verdict line, no
       "REAL findings: N" line and has no round; its REAL rows still need a kind.
       WHICH ROUND (main chat, 24 Dec 2026): a round is the reviewed COMMIT. Reports of one commit are parts of one round, whatever they are
-      called; the round FAILs if any part FAILs or holds a REAL finding. Rounds are ordered by the commit's own committer date (read from git
-      at `add` and stored; the same date: by sha). No file time and no number in a file name decides anything.
+      called; the round FAILs if any part FAILs or holds a REAL finding. Rounds are ordered by ANCESTRY (read from git at `add` and stored): the
+      ancestor is the earlier round. Only where neither commit is an ancestor of the other: by the committer date, then sha, and the change is
+      then left out of the first-pass figure and named. No file time and no number in a file name orders anything.
       The commit is read from the first line that begins "Reviewed commit:", "Reviewed:" or "Commit reviewed:" (of a range a..b, the end b).
       --commit states it for a report that names none; --round N instead joins that report to round N, already in the ledger.
       --commit-date states the date (YYYY-MM-DD[THH:MM], Albert's clock) of a commit git does not know; without it such a report is refused.
@@ -30,7 +31,7 @@ prevented only through a row of record "prevention".
 Exit: 0 added (or this exact report is already there), 1 the report is refused, 2 the ledger or the list of kinds cannot be read. The numbers:
 scripts/review_stats.py. ONE FILE PER REVIEW REPORT (<report name>.csv; 0_seed.csv is the history), so parallel branches never edit the same
 file; a file is written once and never changed. read_rows() and append_rows() are the only two functions that touch the folder."""
-import collections, csv, datetime, fcntl, hashlib, io, os, pathlib, re, subprocess, sys
+import collections, csv, datetime, fcntl, functools, hashlib, io, os, pathlib, re, subprocess, sys
 import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock      # Albert's day
@@ -39,7 +40,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEDGER, KINDS, NOT_COUNTED = 'ops/review_findings', 'ops/finding_kinds.yaml', 'ops/review_not_counted.yaml'
 OVERRIDES = 'ops/review_overrides.yaml'
 NOTES = []      # what the last parse_report did not record, each named (add prints them)
-COLS = ['record', 'date', 'change', 'round', 'report', 'id', 'label', 'kind', 'verdict', 'lines', 'files', 'description', 'caught_by', 'prevention', 'sha', 'source', 'commit', 'commit_date', 'date_from']
+COLS = ['record', 'date', 'change', 'round', 'report', 'id', 'label', 'kind', 'verdict', 'lines', 'files', 'description', 'caught_by', 'prevention', 'sha', 'source', 'commit', 'commit_date', 'date_from', 'ancestors', 'descendants']
 SOURCES = ('gated review', 'early attack')
 OPEN = r'(?i)\bnot (closed|fixed)\b|^(still open|partly|partially|open|changed|reopened|unfixed)\b'
 LABELS = {'real': 'REAL', 'cosmetic': 'cosmetic', 'safe-but-noted': 'safe-but-noted'}
@@ -217,22 +218,55 @@ def stated_date(text):
     return utc(when if when.tzinfo else when.replace(tzinfo=clock.TZ))
 
 
-def numbered(rows):
-    """A copy of the rows with 'round' = the round's place in its change. A round = the reports of one reviewed commit; rounds are ordered by
-    the commit's stored committer date, then sha. Nothing else decides."""
-    groups = collections.defaultdict(list)      # change -> [{commit, when, reports}]
+@functools.lru_cache(maxsize=None)
+def is_ancestor(a, b, root=ROOT):
+    """True only when git knows both commits and a is an ancestor of b."""
+    try: return subprocess.run(['git', 'merge-base', '--is-ancestor', a, b], cwd=root, capture_output=True, timeout=60).returncode == 0
+    except (OSError, subprocess.TimeoutExpired): return False
+
+
+def earlier(g, h, root=ROOT):
+    """Is g's commit an ancestor of h's? What a row recorded at `add` answers first; git is asked for a pair no row recorded (two branches)."""
+    if g['commit'] in h['ancestors'] or h['commit'] in g['descendants']: return True
+    if h['commit'] in g['ancestors'] or g['commit'] in h['descendants']: return False
+    return is_ancestor(g['commit'], h['commit'], root)
+
+
+def rounds_of(rows, root=ROOT):
+    """-> ({change: its rounds in order, each a set of report names}, the changes where ancestry does not give the order)."""
+    groups = collections.defaultdict(list)
     for r in sorted((r for r in rows if r['record'] == 'review' and r['source'] == 'gated review'), key=lambda r: (r['commit_date'], r['commit'])):
         g = next((g for g in groups[r['change']] if same_commit(g['commit'], r['commit'])), None)
-        if g is None: groups[r['change']].append(g := dict(commit=r['commit'], reports=set()))
-        g['reports'].add(r['report'])
-    place = {(c, rep): k for c, gs in groups.items() for k, g in enumerate(gs, 1) for rep in g['reports']}
+        if g is None: groups[r['change']].append(g := dict(commit=r['commit'], when=r['commit_date'], reports=set(), ancestors=set(), descendants=set()))
+        g['reports'].add(r['report']); g['ancestors'] |= set(r.get('ancestors', '').split()); g['descendants'] |= set(r.get('descendants', '').split())
+    out, unrelated = {}, []
+    for change, left in groups.items():
+        before = {(a['commit'], b['commit']) for a in left for b in left if a is not b and earlier(a, b, root)}
+        if any((a['commit'], b['commit']) not in before and (b['commit'], a['commit']) not in before for a in left for b in left if a is not b): unrelated.append(change)
+        order = []
+        while left:
+            free = [g for g in left if not any((h['commit'], g['commit']) in before for h in left if h is not g)] or left
+            order.append(g := min(free, key=lambda g: (g['when'], g['commit']))); left.remove(g)
+        out[change] = [g['reports'] for g in order]
+    return out, sorted(unrelated)
+
+
+def numbered(rows, root=ROOT):
+    """A copy of the rows with 'round' = the round's place in its change (rounds_of). Nothing else decides."""
+    place = {(c, rep): k for c, gs in rounds_of(rows, root)[0].items() for k, reports in enumerate(gs, 1) for rep in reports}
     return [dict(r, round=place.get((r['change'], r['report']), r['round'])) if r.get('source') == 'gated review' and r['record'] != 'prevention' else dict(r) for r in rows]
 
 
-def against_numbers(rows):
+def stated_line(rows):
+    heads = [r for r in rows if r['record'] == 'review' and r['source'] == 'gated review']
+    n = [r for r in heads if r['date_from'] == 'stated']
+    return f'{len(n)} of {len(heads)} counted reviews carry a STATED commit date, not read from git' + (': ' + ', '.join(r['report'] for r in n) if n else '')
+
+
+def against_numbers(rows, root=ROOT):
     """A cross-check only: changes where the commit order runs against the numbers in the report names, or whose first round is numbered above 1."""
     by = collections.defaultdict(list)
-    for r in numbered(rows):
+    for r in numbered(rows, root):
         if r['record'] != 'review' or r['source'] != 'gated review': continue
         m = re.search(r'review(\d*)', r['report'])
         if m: by[r['change']].append((int(r['round']), int(m[1] or 1), r['report']))
@@ -369,7 +403,7 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
         if named and commit and not same_commit(named, commit.lower()): raise Refused(f'{path.stem} names the commit {named}; --commit is for a report that names none')
         commit, date_from = (named or (commit or '').lower()), ''
         if commit and not re.fullmatch(r'[0-9a-f]{7,40}', commit): raise Refused(f'--commit {commit} is not a sha of 7 to 40 characters')
-        held, when = numbered(gated), ''
+        held, when = numbered(gated, root), ''
         part = None
         if rnd is not None:
             if commit: raise Refused(f'{path.stem} has a reviewed commit ({commit}): that decides its round, no --round')
@@ -393,18 +427,20 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
             date = datetime.datetime.fromisoformat(when.replace('Z', '+00:00')).astimezone(clock.TZ).date().isoformat()
         try: datetime.date.fromisoformat(date)
         except ValueError: raise Refused(f'--date {date} is not YYYY-MM-DD')
-        rnd = ''
+        rnd, up, down = '', '', ''
         if source == 'gated review':
-            me = dict(record='review', change=change, report=path.stem, source=source, commit=commit, commit_date=when, round=0)
-            rnd = next(r['round'] for r in numbered(gated + [me]) if r['report'] == path.stem)      # said as it will be counted
+            others = sorted({r['commit'] for r in gated if not same_commit(r['commit'], commit)})
+            up = ' '.join(c for c in others if is_ancestor(c, commit, root)); down = ' '.join(c for c in others if is_ancestor(commit, c, root))
+            me = dict(record='review', change=change, report=path.stem, source=source, commit=commit, commit_date=when, round=0, ancestors=up, descendants=down)
+            rnd = next(r['round'] for r in numbered(gated + [me], root) if r['report'] == path.stem)      # said as it will be counted
         lines = count_lines(path, root) if lines is None else str(lines)
-        base = dict(date=date, change=change, round=rnd, report=path.stem, source=source, commit=commit, commit_date=when, date_from=date_from)
+        base = dict(date=date, change=change, round=rnd, report=path.stem, source=source, commit=commit, commit_date=when, date_from=date_from, ancestors=up, descendants=down)
         new = [dict(base, record='review', verdict=verdict, lines=lines, sha=sha)] + [dict(base, record='finding', **f) for f in found]
         mine = [x for x in overrides(root) if x[0] == path.stem]
         if not dry: append_rows(new, root, note=f'kinds of {", ".join(sorted(x[1] for x in mine))} are stated in {OVERRIDES}, not by the report' if mine else '')
     real = sum(f['label'] in REALS for f in found)
     what = f'round {rnd}, {verdict}' if verdict else source
-    check_line = against_numbers([r for r in rows + new if r['record'] == 'review' and r['change'] == change])
+    check_line = against_numbers([r for r in rows + new if r['record'] == 'review' and r['change'] == change], root)
     said = f'{"would add" if dry else "added"}: {change} {what}, {real} REAL row(s), {len(found)} finding row(s), ' + (f'{lines} changed line(s)' if lines else 'changed lines NOT counted (give --lines)')
     if date_from == 'stated': said += f'\n  the date of commit {commit} is STATED ({when}), not read from git'
     if not check_line.endswith(': none'): said += f'\n  {check_line}'
@@ -426,7 +462,8 @@ def override_line(rows, root=ROOT):
     held = {r['report'] for r in rows if r['record'] == 'review'}
     kind = {(r['report'], r['id']): r['kind'] for r in rows if r['record'] == 'finding'}
     mine = {k: v for k, v in overrides(root).items() if k[0] in held}
-    return f'{len(mine)} kind(s) come from {OVERRIDES}, not from the reviewer', [f'{OVERRIDES} says {r} {i} is {v[0]}, the ledger holds {kind.get((r, i), "no such row")}' for (r, i), v in mine.items() if kind.get((r, i)) != v[0]]
+    said = f'{len(mine)} kind(s) come from {OVERRIDES}, not from the reviewer' if (root / OVERRIDES).exists() else f'how many kinds were stated by the builder is UNKNOWN: {OVERRIDES} is not there'
+    return said, [f'{OVERRIDES} says {r} {i} is {v[0]}, the ledger holds {kind.get((r, i), "no such row")}' for (r, i), v in mine.items() if kind.get((r, i)) != v[0]]
 
 
 def check(folder=None, root=ROOT):
@@ -435,7 +472,7 @@ def check(folder=None, root=ROOT):
     heads = [r for r in rows if r['record'] == 'review']
     said, faults = override_line(rows, root)
     found, m = distinct(rows)
-    said, order = f'{len(found)} distinct real findings ({m} rows); {said}', f'\n  {against_numbers(rows)}'
+    said, order = f'{len(found)} distinct real findings ({m} rows); {said}', f'\n  {against_numbers(rows, root)}\n  {stated_line(rows)}'
     if folder is None: return faults, f'{len(rows)} rows read; {said}; reports not compared (give the folder they are in){order}'
     folder = pathlib.Path(folder)
     if not folder.is_dir(): raise Unreadable(f'{folder} is not a folder')

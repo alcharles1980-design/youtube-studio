@@ -47,3 +47,7 @@
 - {report: fixrounds_early_attack4, row: "H1", kind: logic, reason: "the report names no kind of the list; chosen by the builder from the row"}
 - {report: fixrounds_early_attack4, row: "H6", kind: call-site, reason: "the report names no kind of the list; chosen by the builder from the row"}
 - {report: stall_review3, row: "S3-3", kind: mismatch, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: hflog_review1a, row: "1A-1", kind: mismatch, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: hflog_review1b, row: "B2", kind: failure-path, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: tail_review1b, row: "V1", kind: fail-open, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: tail_review1b, row: "V2", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}

@@ -348,7 +348,7 @@ def test_check_and_kinds(t):
     r = check(); ok(r.returncode == 1 and all(f'{n}.md is neither' in r.stdout for n in ('late_review1', 'late_early_attack2', 'x_second_look', 'x_audit', 'x_recheck', 'x_more')) and 'notes' not in r.stdout and '1 other .md' in r.stdout, f'left-out reports are named: {r.stdout}')
     (d / rf.NOT_COUNTED).write_text('not read: [late_review1, late_early_attack2, k_review1, x_second_look, x_audit, x_recheck, x_more]\nnot a review report: [zz]\n')
     ok(check().returncode == 0, 'listed reports are not faults')
-    s = cli(d, 'review_stats.py'); ok('REPORTS NOT COUNTED (7' in s.stdout and 'not a review report: zz' in s.stdout and 'late_review1' in s.stdout, f'the numbers say what they leave out, and drop what is in: {s.stdout}')
+    s = cli(d, 'review_stats.py'); ok('6 reports, 1 pages that are not reports' in s.stdout and 'not a review report: zz' in s.stdout and 'late_review1' in s.stdout, f'the numbers say what they leave out, and drop what is in: {s.stdout}')
     shutil.copy(d / rf.LEDGER / 'k_review1.csv', d / rf.LEDGER / 'k_review2.txt'); r = cli(d, 'review_stats.py'); ok(r.returncode == 2 and 'k_review2.txt' in r.stderr, f'a file in the ledger folder that would not be read: {r.stderr}'); (d / rf.LEDGER / 'k_review2.txt').unlink()
     (d / rf.NOT_COUNTED).write_text('not read: late_review1\n'); ok(cli(d, 'review_stats.py').returncode == 2, 'a name without its brackets is not read letter by letter')
     (d / rf.NOT_COUNTED).write_text('[\n'); ok(cli(d, 'review_stats.py').returncode == 2, 'a damaged list is not an empty one')
@@ -371,7 +371,8 @@ def test_lines(t):
 
 def row(record, change, rnd, date, **kw):
     r = dict(record=record, change=change, round=rnd, date=date, report=kw.pop('report', f'{change}_{rnd}'), source='gated review')
-    if record == 'review' and rnd != '': r.update(commit=f'{change}{rnd}'.encode().hex()[:12].ljust(7, '0'), commit_date=f'2026-01-{int(rnd):02d}T00:00:00Z', date_from='stated')
+    sha = lambda n: f'{change}{n}'.encode().hex()[:12].ljust(7, '0')
+    if record == 'review' and rnd != '': r.update(commit=sha(rnd), commit_date=f'2026-01-{int(rnd):02d}T00:00:00Z', date_from='git', ancestors=' '.join(sha(n) for n in range(1, int(rnd))))
     return dict(r, **kw)
 
 
@@ -438,6 +439,129 @@ def changed_history(root):
     return [n for n in names if not (root / n).is_file() or (root / n).read_bytes() != git('show', f'{base}:{n}')]
 
 
+def stat(d):
+    return rs.stats(rf.read_rows(d), 30, datetime.date(2026, 3, 20), d)
+
+
+def put(d, name, change, *a, **kw):
+    r = cli(d, 'review_findings.py', 'add', str(report(d, name, **kw)), '--change', change, *a)
+    ok(r.returncode == 0, f'{name}: {r.stdout}{r.stderr}')
+    return r
+
+
+PASS = dict(verdict='Verdict: PASS', real=0, rows=())
+
+
+def test_finding_L4_1(t):
+    """Review 4: a second-review PASS is not a first pass when the first review is not in the ledger."""
+    d = box(t); put(d, 'h_review2', 'h', **PASS)
+    s = stat(d); ok((s['changes'], s['first_pass'], s['no_first_review']) == (0, 0, ['h']), f'withheld and named: {s["first_pass"]} of {s["changes"]}, {s.get("no_first_review")}')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok('NOT COUNTED as changes' in r.stdout and ': h' in r.stdout, f'printed: {r.stdout}{r.stderr}')
+    put(d, 'h_review1', 'h')
+    s = stat(d); ok((s['changes'], s['first_pass'], s['no_first_review']) == (1, 0, []), f'counted once its first review is in: {s["first_pass"]} of {s["changes"]}')
+
+
+def commit(d, msg, parent, day):
+    """A commit in the box's repository, hung on `parent`, committed on `day` March 2026."""
+    env = dict(os.environ, GIT_COMMITTER_DATE=f'2026-03-{day:02d}T12:00:00 -0500', GIT_AUTHOR_DATE=f'2026-03-{day:02d}T12:00:00 -0500')
+    return subprocess.run(['git', '-C', str(d), '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit-tree', f'{parent}^{{tree}}', '-p', parent, '-m', msg], check=True, capture_output=True, text=True, env=env).stdout.strip()
+
+
+# one test for each REAL finding of the four reviews: each goes red when the guard for its finding is taken out
+
+def test_finding_R1(t):
+    """Review 1: 21 findings were missing from the ledger in silence."""
+    d = box(t); folder = d / 'reports'; folder.mkdir(); report(folder, 'm_review1')
+    (d / SEED).write_text(','.join(rf.COLS) + '\n' + raw(report='seeded', change='zero'))
+    r = cli(d, 'review_findings.py', 'check', str(folder)); ok(r.returncode == 1 and 'm_review1.md is neither' in r.stdout, f'a report left out is a fault: {r.stdout}')
+    (d / rf.NOT_COUNTED).write_text('not read yet: [m_review1]\n')
+    r = cli(d, 'review_stats.py'); ok('1 reports, 0 pages' in r.stdout and 'm_review1' in r.stdout, f'and one listed is named beside the numbers: {r.stdout}')
+
+
+def test_finding_R2(t):
+    """Review 1: later rounds filed under a second change id were counted as another change that passed."""
+    d = box(t); put(d, 'cc_review3', 'cc-part-2', **PASS); put(d, 'cc_review4', 'cc-part-2', **PASS)
+    s = stat(d); ok((s['changes'], s['first_pass'], s['no_first_review']) == (0, 0, ['cc-part-2']), f'no first pass is claimed for it: {s["first_pass"]} of {s["changes"]}')
+
+
+def test_finding_R3(t):
+    """Review 1: finding rows were skipped, or cut, in silence. Each case's count line agrees with what a silent reader would keep, so only the
+    guard for that row refuses it."""
+    d = box(t); one = '| one | REAL | logic | a.py | x |'
+    for n, (needle, real, rows) in enumerate((('in no table', 1, (one, '', '| two | REAL | logic | b.py | y |')), ('cells', 2, (one, '| two | REAL | logic |')),
+                                              ('cells', 2, (one, '| two | REAL | logic | b.py | a | b |')), ('label', 1, (one, '| two |  | logic | b.py | y |')))):
+        try: rf.parse_report(report(d, f'r{n}_review1', real=real, rows=rows), d); ok(False, f'accepted: {rows[1:]}')
+        except rf.Refused as e: ok(needle in str(e), f'{rows[1:]}: {e}')
+
+
+def test_finding_R4(t):
+    """Review 1: two branches each stored "round 2" for two different reviews."""
+    base = box(t); put(base, 'w_review1', 'w')
+    one, two = (pathlib.Path(tempfile.mkdtemp(dir=t)) / 'r' for _ in range(2))
+    shutil.copytree(base, one); shutil.copytree(base, two)
+    put(one, 'w_review2', 'w'); put(two, 'w_other', 'w', commit=SHAS[3])
+    shutil.copy(two / rf.LEDGER / 'w_other.csv', one / rf.LEDGER)
+    ok(heads(one, 'w') == {'w_review1': 1, 'w_review2': 2, 'w_other': 3}, f'two different reviews are two rounds: {heads(one, "w")}')
+
+
+def test_finding_L2_1(t):
+    """Review 2: a confirmation beside the fresh review of one round became a permanent fault."""
+    d = box(t); put(d, 'w_review1', 'w'); put(d, 'w_review2', 'w', **PASS); put(d, 'w_review2_confirm', 'w', commit=SHAS[2], **PASS)
+    r = cli(d, 'review_findings.py', 'check'); ok(r.returncode == 0 and heads(d, 'w') == {'w_review1': 1, 'w_review2': 2, 'w_review2_confirm': 2}, f'one round 2: {heads(d, "w")} {r.stdout}')
+
+
+def test_finding_L2_5(t):
+    """Review 2: `check` chose reports by their names and passed over real ones."""
+    d = box(t); folder = d / 'reports'; folder.mkdir(); (folder / 'x_second_look.md').write_text('title\nVerdict: PASS\n')
+    r = cli(d, 'review_findings.py', 'check', str(folder)); ok(r.returncode == 1 and 'x_second_look.md is neither' in r.stdout, f'by what it holds: {r.stdout}{r.stderr}')
+
+
+def test_finding_L3_1(t):
+    """Review 3: the order of rounds was the report file's time."""
+    d = box(t)
+    later = report(d, 'q_review2', **PASS); os.utime(later, (1000, 1000)); first = report(d, 'q_review1'); os.utime(first, (5000, 5000))
+    for f in (later, first): ok(cli(d, 'review_findings.py', 'add', str(f), '--change', 'q').returncode == 0, f.name)
+    ok(heads(d, 'q') == {'q_review1': 1, 'q_review2': 2} and stat(d)['first_pass'] == 0, f'the commits order them: {heads(d, "q")}')
+
+
+def test_finding_L4_2(t):
+    """Review 4: two commits of one date were ordered by sha, a coin toss that read as a pass."""
+    d = box(t)
+    parent = commit(d, 'parent', SHAS[9], 10)
+    child = next(c for c in (commit(d, f'child {n}', parent, 10) for n in range(64)) if c < parent)      # the sha order runs the wrong way
+    put(d, 's_review2', 's', commit=child, **PASS); put(d, 's_review1', 's', commit=parent)
+    ok(heads(d, 's') == {'s_review1': 1, 's_review2': 2} and stat(d)['first_pass'] == 0 and stat(d)['unordered'] == [], f'the ancestor is the earlier round: {heads(d, "s")}')
+    old = commit(d, 'dated early', child, 2); put(d, 's_review3', 's', commit=old)
+    ok(heads(d, 's')['s_review3'] == 3, f'ancestry beats the date: {heads(d, "s")}')
+    # two branches: no ancestry, so date then sha, and no first-pass claim
+    e = box(t); a = commit(e, 'a', SHAS[1], 5); b = commit(e, 'b', SHAS[1], 6)
+    put(e, 'u_review1', 'u', commit=a, **PASS); put(e, 'u_review2', 'u', commit=b)
+    s = stat(e); ok((s['changes'], s['first_pass'], s['unordered']) == (0, 0, ['u']), f'withheld and named: {s["first_pass"]} of {s["changes"]} {s["unordered"]}')
+    r = cli(e, 'review_stats.py', '--as-of', '2026-03-20'); ok('neither commit is an ancestor' in r.stdout, f'said: {r.stdout}{r.stderr}')
+    # a pair no row recorded (two branches of the ledger): git is asked
+    base = box(t); one, two = (pathlib.Path(tempfile.mkdtemp(dir=t)) / 'r' for _ in range(2))
+    shutil.copytree(base, one); shutil.copytree(base, two)
+    put(one, 'v_review1', 'v', **PASS); put(two, 'v_review2', 'v'); shutil.copy(two / rf.LEDGER / 'v_review2.csv', one / rf.LEDGER)
+    ok(stat(one)['unordered'] == [] and heads(one, 'v') == {'v_review1': 1, 'v_review2': 2}, f'{stat(one)["unordered"]} {heads(one, "v")}')
+
+
+def test_finding_L4_3(t):
+    """Review 4: nothing printed said a date was stated."""
+    d = box(t); put(d, 'g_review1', 'g', '--commit-date', '2026-03-02', commit='1234abcdef')
+    for tool, a in (('review_stats.py', ['--as-of', '2026-03-20']), ('review_findings.py', ['check'])):
+        r = cli(d, tool, *a); ok('1 of 2 counted reviews carry a STATED commit date' in r.stdout and 'g_review1' in r.stdout, f'{tool}: {r.stdout}{r.stderr}')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok('a STATED commit date in: g' in r.stdout, f'named beside the first-pass figure: {r.stdout}')
+
+
+def test_missing_data_is_said(t):
+    """Rule 40: a figure that needs something missing is withheld and named."""
+    d = box(t); put(d, 'h_review1', 'h'); put(d, 'h_review3', 'h', **PASS)
+    s = stat(d); ok((s['holes'], s['passed'], s['rounds_to_pass']) == (['h'], 0, None), f'a review numbered 2 is not held: no rounds-to-pass: {s["holes"]} {s["rounds_to_pass"]}')
+    ok(s['no_size'] == ['h'], f'no size is named: {s["no_size"]}')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20')
+    ok(all(w in r.stdout for w in ('is not held: h', 'at least', 'no size, left out: h', 'UNKNOWN: ops/review_overrides.yaml', 'REPORTS NOT COUNTED: unknown')), f'printed: {r.stdout}')
+
+
 def test_history(t):
     ok(changed_history(ROOT) == [], f'the ledger keeps every file that is on origin/main: {changed_history(ROOT)}')
     d = box(t)
@@ -455,9 +579,14 @@ def test_history(t):
 
 
 if __name__ == '__main__':
+    only = sys.argv[1:]      # test names: run these alone
     with tempfile.TemporaryDirectory() as t:
         make_repo(t)
-        for f in (test_parser, test_add, test_nothing_left_out_in_silence, test_tables_that_are_not_findings, test_round_is_the_commit, test_counted_once, test_check_and_kinds, test_cannot_run, test_killed_and_parallel, test_lines, test_numbers, test_history): f(t)
+        if only:
+            for n in only: globals()[n](t)
+            print('FAILED: %d' % len(FAILS) if FAILS else 'review findings: ok'); sys.exit(1 if FAILS else 0)
+        for f in (test_parser, test_add, test_nothing_left_out_in_silence, test_tables_that_are_not_findings, test_round_is_the_commit, test_counted_once, test_check_and_kinds, test_cannot_run, test_killed_and_parallel, test_lines, test_numbers, test_history, test_finding_L4_1,
+                  *[v for k, v in sorted(globals().items()) if k.startswith('test_finding_') and k != 'test_finding_L4_1'], test_missing_data_is_said): f(t)
         test_seed()
     print('FAILED: %d' % len(FAILS) if FAILS else 'review findings: ok')
     sys.exit(1 if FAILS else 0)
