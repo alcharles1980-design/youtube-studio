@@ -475,6 +475,19 @@ check('the tool is read from one commit id of origin/main', r.returncode == 0 an
 b = by_hand(lambda b: None); r = sh(b.w, 'bash', str(ROOT / '.githooks/verify_merges.sh'), 'HEAD', **b.wrap('"origin/main^{commit}"', 'exit 128'))
 check('a git that cannot read origin/main judges nothing', r.returncode != 0 and 'git cannot read origin/main' in r.stderr, r.stdout + r.stderr); done(b)
 
+# every command of verify_merges.sh that can fail stops it: nothing is judged, nothing passes
+VM = str(ROOT / '.githooks/verify_merges.sh')
+b = by_hand(lambda b: None); r = sh(b.w, 'bash', VM, 'HEAD', **b.wrap('"ls-tree --name-only"', 'exit 128'))
+check('a listing of origin/main that fails judges nothing', r.returncode != 0 and 'git cannot list origin/main' in r.stderr, r.stdout + r.stderr); done(b)
+b = by_hand(lambda b: None); b.g('update-ref', '-d', 'refs/remotes/origin/main'); r = sh(b.w, 'bash', VM, 'HEAD', **b.wrap('"ls-tree --name-only"', 'exit 128'))
+check('and so does a listing of the tip, with no origin/main', r.returncode != 0 and 'git cannot list HEAD' in r.stderr, r.stdout + r.stderr); done(b)
+b = by_hand(lambda b: None); r = sh(b.w, 'bash', VM, 'HEAD', **b.wrap('" show "', 'exit 128'))
+check('a tool that cannot be read judges nothing', r.returncode != 0 and 'cannot be read, so nothing was checked' in r.stderr, r.stdout + r.stderr); done(b)
+# no temporary folder: it stops there. git show is a stand-in that only leaves a mark, so a script that went on writes nowhere
+b = by_hand(lambda b: None); env_ = b.wrap('" show "', f': > {b.td}/went_on; exit 1'); (b.td / 'bin/mktemp').write_text('#!/bin/sh\nexit 1\n'); (b.td / 'bin/mktemp').chmod(0o755)
+r = sh(b.w, 'bash', VM, 'HEAD', **env_)
+check('without a temporary folder nothing is read', r.returncode != 0 and 'no temporary folder' in r.stderr and not (b.td / 'went_on').exists(), r.stdout + r.stderr); done(b)
+
 # a fingerprint added on both sides is visible: no lease exemption for a builder's hand merge
 b = builder_box(); b.g('switch', '-q', 'main'); b.put(IGN, 'old\n'); b.save('i'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x'); b.g('rebase', '-q', 'main')
 b.add(IGN, 'mine-fp'); b.save('mine'); b.on_main(lambda: b.add(IGN, 'main-fp')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')

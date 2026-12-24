@@ -174,6 +174,26 @@ r = subprocess.run(['bash', '.githooks/pre-push'], cwd=b.w, input=f'refs/heads/f
 out = r.stdout + r.stderr
 check('pre-push: no temporary file for the diff: the scan stops there', r.returncode != 0 and 'the secret scan' in out and 'git log failed' not in out and not (b.w / '.add').exists(), out[-900:]); b.close()
 
+# the static checks of a push stop it: each with a stand-in that fails (on the clean copy of the pushed commit)
+for name, files in (('append-only check', (('tests/test_append_only.py', 'raise SystemExit(1)\n'),)),
+                    ('two-round rule', (('scripts/fix_rounds.py', 'raise SystemExit(1)\n'), ('ops/fix_areas.yaml', 'a: 1\n')))):
+    b = box()
+    if name == 'two-round rule': b.g('fetch', '-q', 'origin')
+    for p, t in files: b.put(p, t)
+    commit(b, name); refused(f'pre-push: a failing {name} stops the push', b, 'static checks')
+    b.close()
+# a list grep cannot read refuses even when the reader was told to expect exactly that list
+b = box(); bad = '[unclosed\n'; (b.td / 'bad.txt').write_text(bad)
+sha1 = sh(b.w, 'git', 'hash-object', '--no-filters', str(b.td / 'bad.txt')).stdout.strip()
+import re as _re
+(b.td / 'secret_patterns.sh').write_text(_re.sub(r'PATTERNS_LIST_SHA1=\S+', f'PATTERNS_LIST_SHA1={sha1}', (ROOT / '.githooks/secret_patterns.sh').read_text())); (b.td / 'secret-patterns.txt').write_text(bad)
+r = subprocess.run(['bash', '-c', '. "$0"; secret_list_ok', str(b.td / 'secret_patterns.sh')], capture_output=True, text=True)
+check('a pattern grep cannot read refuses, whatever its hash', r.returncode == 1 and 'a pattern grep cannot read' in r.stderr, f'{r.returncode} {r.stderr}'); b.close()
+# a pushed ref that is not a commit cannot be scanned: refused by name
+b = box(); blob = sh(b.w, 'git', 'hash-object', '-w', '--no-filters', '.githooks/secret-patterns.txt').stdout.strip()
+r = subprocess.run(['bash', '.githooks/pre-push'], cwd=b.w, input=f'refs/tags/x {blob} refs/tags/x {"0" * 40}\n', capture_output=True, text=True,
+                   env={**{k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_'))}, 'GIT_CONFIG_GLOBAL': '/dev/null'})
+check('a ref that is not a commit is refused as such', r.returncode != 0 and 'is not a commit' in r.stdout + r.stderr, r.stdout + r.stderr); b.close()
 # the ledger's masker: no paste, no pattern list joined -> the long-token mask, never a line left as it was
 b = box(); r = subprocess.run(['bash', '-c', '. "$0"; printf "hello %s\\n" "$1" | secret_mask', str(ROOT / '.githooks/secret_patterns.sh'), KEY], env=dict(os.environ, **failing(b, 'paste', '*', 1)), capture_output=True, text=True)
 check('the masker still masks when the list cannot be joined', r.stdout == 'hello [masked]\n', r.stdout + r.stderr); b.close()

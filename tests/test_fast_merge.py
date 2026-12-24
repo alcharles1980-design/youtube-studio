@@ -112,4 +112,18 @@ with reviewed_branch(lambda b: (b.put('.gitleaksignore', 'mine-fp\n')), lambda b
     b.merge(); b.put('.gitleaksignore', 'main-fp\nmine-fp\n'); b.save('both fingerprints'); r = b.covered()
     check('a fingerprint list changed on both sides needs a review', r.returncode != 0 and '.gitleaksignore' in r.stderr, r.stdout + r.stderr)
 
+# recording a review: each refusal says its own reason (not a later traceback)
+b = Box(); sha = b.g('rev-parse', 'HEAD'); (b.td / 'r.md').write_text(f'{sha[:8]}\nVerdict: PASS\n')
+for name, args, word in (('a report that is not there is named', (str(b.td / 'none.md'), sha), 'no such report file'), ('a commit that is not there is named', (str(b.td / 'r.md'), 'f' * 40), 'no commit')):
+    r = sh(b.w, sys.executable, 'scripts/agents.py', 'reviewed', 'feat/x', *args)
+    check(name, r.returncode != 0 and word in r.stderr and 'Traceback' not in r.stderr, r.stdout + r.stderr)
+shutil.rmtree(b.td, ignore_errors=True)
+
+# nothing to judge from, and a reviewed commit that left the branch: each refused in its own words
+b = Box(); b.put('code.py', 'a = 2\n'); b.save('mine'); b.reviewed(); b.g('commit', '-q', '--amend', '-m', 'rewritten'); r = b.covered()
+check('a reviewed commit that is no longer in the branch is not a review', r.returncode != 0 and 'not part of this branch' in r.stderr, r.stdout + r.stderr)
+b.g('update-ref', '-d', 'refs/remotes/origin/main'); b.g('branch', '-q', '-D', 'main'); r = b.covered()
+check('with no main to judge from, the review check says so and refuses', r.returncode != 0 and 'git cannot find where' in r.stderr, r.stdout + r.stderr)
+shutil.rmtree(b.td, ignore_errors=True)
+
 print('\n'.join(fails) if fails else 'fast merge ok'); sys.exit(1 if fails else 0)

@@ -45,6 +45,14 @@ with tempfile.TemporaryDirectory() as t:
         check(f'instruction page, never plain: {f}', not agents.plain_doc(f, ('HEAD', 'HEAD')))
     os.chdir(ROOT)
 
+# a record whose old lines the branch rewrote has no expected text: not covered, and no traceback
+saved = agents.union_lines, agents.file_lines
+agents.union_lines, agents.file_lines = lambda *a: None, lambda *a: []
+try: got = agents.merged_lines_ok('o', 'b', 'm', 'ops/fix_rounds.csv')
+except Exception as e: got = repr(e)
+agents.union_lines, agents.file_lines = saved
+check('a rewritten line file is not covered by the old review', got is False, str(got))
+
 # code that can spend or send is never "review after"
 for s in ('upload_file(', 'upload_folder(', 'upload_large_folder(', 'HfApi()', 'run_job(', 'run_uv_job(', 'create_commit(', 'paidjob', 'videos()', 'thumbnails()',
           'requests.post(', 'requests.put(', 'requests.patch(', 'requests.delete(', 'urlopen(', 'netlify', 'kie.ai', 'curl -X POST', 'curl --data x', 'curl -d x', 'curl -F x',
