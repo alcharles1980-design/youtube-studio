@@ -107,8 +107,8 @@ def test_a_clock_that_stepped_back_does_not_hold_a_run_open():
 def test_one_404_on_a_finished_unread_run_leaves_its_stage():
     """review 4 fresh, F4-4: no test turned red with paidjob.refresh's guard taken out"""
     R = Repo(); R.set('damage', 'noend'); R.tests(); expect(R.records()[0]['stage'] == 'COMPLETED' and R.records()[0]['state'] == 'open', f'{R.records()[0]}')
-    one_404(R); rc, out = R.tests(); rec = R.records()[0]
-    expect((rec['state'], rec['stage']) == ('open', 'COMPLETED'), f'one 404 changes nothing on the record: {rec["state"]} {rec["stage"]}: {out[-400:]}')
+    R.set('inspect', '404'); rc, out = R.tests(); rec = R.records()[0]      # every read of this call: a later good answer must not be what puts the stage back
+    expect(rc == 2 and (rec['state'], rec['stage']) == ('open', 'COMPLETED'), f'a 404 not yet confirmed changes nothing on the record: rc {rc}, {rec["state"]} {rec["stage"]}: {out[-400:]}')
 
 
 def test_abandon_cancels_nothing_on_one_404():
