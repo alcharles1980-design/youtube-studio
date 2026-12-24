@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as t:
     r = subprocess.run(['bash', 'scripts/ship.sh', '--preflight', '--checks-changed', 'TEST stub suite'], cwd=work, env=e, capture_output=True, text=True, timeout=120)
     check('a full preflight runs no local test suite and says GitHub runs it', r.returncode == 0 and not ran.exists() and 'no local test suite' in r.stdout, r.stdout + r.stderr)
 
-# pre-push: the ship's own push runs nothing again; anyone else's push runs the repo test and, when hooks changed, the self-tests
+# pre-push: no test suite (GitHub runs it); AGENT_TEAM_PREPUSH_FULL=1 runs the old full run; the ship's own push runs nothing again
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work = td / 'w'; (work / 'scripts').mkdir(parents=True); (work / '.githooks').mkdir(); (work / 'tests').mkdir()
     shutil.copy(ROOT / '.githooks/pre-push', work / '.githooks/pre-push')
@@ -69,14 +69,16 @@ with tempfile.TemporaryDirectory() as t:
     g = lambda *a: subprocess.run(['git', '-C', str(work), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True, env=e).stdout.strip()
     g('init', '-q', '-b', 'feat/x'); g('config', 'core.hooksPath', '/dev/null'); g('add', '-A'); g('commit', '-qm', 'c')
     sha = g('rev-parse', 'HEAD')
-    def push(switch):
+    def push(switch, full='1'):
         for f in ('suite', 'selftests'): (td / f).unlink(missing_ok=True)
-        return subprocess.run(['bash', '.githooks/pre-push'], cwd=work, env={**e, **({'AGENT_TEAM_PREPUSH_TESTED': switch} if switch else {})},
+        return subprocess.run(['bash', '.githooks/pre-push'], cwd=work, env={**e, 'AGENT_TEAM_PREPUSH_FULL': full, **({'AGENT_TEAM_PREPUSH_TESTED': switch} if switch else {})},
                               input=f'refs/heads/feat/x {sha} refs/heads/feat/x {"0" * 40}\n', capture_output=True, text=True, timeout=60)
+    r = push('', full='0')
+    check('a plain push runs no test suite and no hook self-tests (GitHub runs them)', r.returncode == 0 and not (td / 'suite').exists() and not (td / 'selftests').exists() and 'pre-push: ok' in r.stderr, r.stderr)
     r = push(sha)
     check("the ship's push: no repo test and no hook self-tests again", r.returncode == 0 and not (td / 'suite').exists() and not (td / 'selftests').exists() and 'SKIPPED' in r.stderr, r.stderr)
     r = push('')
-    check('any other push: repo test and hook self-tests both run', r.returncode == 0 and (td / 'suite').exists() and (td / 'selftests').exists(), r.stderr)
+    check('AGENT_TEAM_PREPUSH_FULL=1: repo test and hook self-tests both run', r.returncode == 0 and (td / 'suite').exists() and (td / 'selftests').exists(), r.stderr)
     r = push('0' * 39 + '1')
     check('a switch naming another commit skips nothing', r.returncode == 0 and (td / 'suite').exists() and (td / 'selftests').exists(), r.stderr)
 

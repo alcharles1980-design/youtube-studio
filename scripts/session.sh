@@ -38,6 +38,8 @@ case "${1:-start}" in
     FPRETRO=$(tail -n 1 "$ROOT/learning/retros/$SLUG.jsonl" 2>/dev/null | python3 -c "import sys,json
 try: print(json.loads(sys.stdin.read()).get('fingerprint',''))
 except Exception: print('')" 2>/dev/null)
+    # scripts/merge_main.sh records "<retro fingerprint> <fingerprint after the merge>" when the merge needed no hand work: that retro still covers
+    grep -qxF "$FPRETRO $FPNOW" "$ROOT/learning/carried/$SLUG.txt" 2>/dev/null && [ -n "$FPRETRO" ] && FPRETRO="$FPNOW"
     chk "retro written for the work as it is now" "[ '$FPNOW' = '$FPRETRO' ] || [ '$FPNOW' = '$FPSTART' ]"
     python3 "$ROOT/scripts/learn.py" --check-urgent --dry-run >/dev/null 2>&1; U=$?      # --dry-run: a check never writes a file
     chk "no urgent learning items"             "[ $U -ne 3 ]"

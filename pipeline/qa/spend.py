@@ -2,7 +2,7 @@
 """spend.py: the ONE function that adds up money (PILOT_LESSONS 203; R20p, 21 Dec 2026). Every status line, spend_check.py, engine.video_spend / month_spend
 and scripts/tooling_spend.py call spend(); no other file may sum costs.csv (tests/test_spend_one_source.py fails on a second sum).
 
-  spend(video=None, branch=None, kind=None, month=None, costs=None, rows=None) -> dollars (float, 2 places)
+  spend(video=None, branch=None, kind=None, month=None, costs=None, rows=None, root=None) -> dollars (float, 2 places)
   detail(...)                                                                    -> the rows that were counted
   python3 pipeline/qa/spend.py [--video FOLDER] [--branch B] [--kind tooling] [--month YYYY-MM]
 
@@ -20,14 +20,31 @@ Counting rules (each from a mistake made once):
 import csv, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-COSTS = ROOT / 'sessions/costs.csv'
+sys.path.insert(0, str(ROOT / 'scripts'))
+import records      # the ledger (docs/RECORDS.md): where the rows are. How they are added up stays here
 _JOB = re.compile(r'^\s*(?:tooling:\s*)?(\S+)\s+(ESTIMATE|ACTUAL)\b')
 _JOBHEX = re.compile(r'job ([0-9a-f]{16,})')
 
 
-def read(costs=None):
-    f = pathlib.Path(costs or COSTS)
+def _csv(f):
     return [r for r in csv.DictReader(open(f)) if r.get('project') == 'youtube-studio'] if f.exists() else []
+
+
+def read(costs=None, root=None, tracked=False):
+    """the rows. costs = that one file (tests; --costs). Else the union: the frozen sessions/costs.csv, the same file as main holds it, and the ledger's events
+    (scripts/records.py: main's month files, this machine's spool, GitHub's `records`), one per event id, so a row counts in every work copy at once.
+    tracked=True: only what the files of this checkout hold (for tracked, generated pages: never another work copy's spend)."""
+    if costs is not None: return _csv(pathlib.Path(costs))
+    root = pathlib.Path(root or ROOT)
+    rows = _csv(root / records.COSTS_CSV)
+    have = {records.row_key('costs', r) for r in rows}
+    if not tracked:
+        for r in records.main_csv_rows('costs', root):
+            if r.get('project') == 'youtube-studio' and records.row_key('costs', r) not in have: have.add(records.row_key('costs', r)); rows.append(r)
+    for e in records.read('costs', root=root, tracked=tracked):
+        r = e['data']
+        if r['project'] == 'youtube-studio' and records.row_key('costs', r) not in have: rows.append(dict(r))
+    return records.supersede(rows)      # an old branch's `settle` filled in a row another copy still holds unfilled
 
 
 def dollars(r):
@@ -72,8 +89,8 @@ def _video_pat(video):
     return re.compile(r'(?<![\w-])(' + re.escape(folder) + '|' + re.escape(slug) + r')(?![\w-])')
 
 
-def detail(video=None, branch=None, kind=None, month=None, costs=None, rows=None):
-    rs = counted(read(costs) if rows is None else [r for r in rows if r.get('project', 'youtube-studio') == 'youtube-studio'])
+def detail(video=None, branch=None, kind=None, month=None, costs=None, rows=None, root=None):
+    rs = counted(read(costs, root) if rows is None else [r for r in rows if r.get('project', 'youtube-studio') == 'youtube-studio'])
     if video:
         pat = _video_pat(video); rs = [r for r in rs if pat.search((r.get('branch', '') or '') + ' ' + (r.get('what', '') or '')) and not is_tooling(r)]
     if branch: rs = [r for r in rs if (r.get('branch') or '') == branch]
@@ -83,8 +100,8 @@ def detail(video=None, branch=None, kind=None, month=None, costs=None, rows=None
     return rs
 
 
-def spend(video=None, branch=None, kind=None, month=None, costs=None, rows=None):
-    return round(sum(dollars(r) for r in detail(video, branch, kind, month, costs, rows)), 2)
+def spend(video=None, branch=None, kind=None, month=None, costs=None, rows=None, root=None):
+    return round(sum(dollars(r) for r in detail(video, branch, kind, month, costs, rows, root)), 2)
 
 
 if __name__ == '__main__':

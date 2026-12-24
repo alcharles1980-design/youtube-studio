@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
-# Git pre-push: for every tool and every person. Blocks pushes to main/master, then runs the repo's own test (and, when hooks/scripts
-# changed, the guardrail self-tests). A hook is a local guard: `git push --no-verify` skips it, so CI and scripts/ship.sh are the real gate.
+# Git pre-push: for every tool and every person. Blocks pushes to main/master, then runs FAST STATIC CHECKS on a clean copy of what is
+# pushed (under 30 s here): secrets in the pushed lines, shell and python syntax, the MEMORY guard, the append-only files, the two-round
+# rule, and the board and current-rules pages when the push changes what they are built from.
+# NO TEST SUITE runs here (Albert, 23 Dec 2026: 14-30 minutes a push on this machine): GitHub runs every test on the pull request, and
+# builders run the cloud suite before hand-off (python3 pipeline/cloud_checks.py suite).  AGENT_TEAM_PREPUSH_FULL=1 git push  runs the old
+# full local run as well (the fast repo test, and the guardrail self-tests when hooks or scripts changed).
+# A hook is a local guard: `git push --no-verify` skips it, so CI and scripts/ship.sh are the real gate.
 # Per-repo opt-out for repos that deploy from main (e.g. AQA's sweep):  git config agentteam.allowMainPush true   (each use prints a loud line)
 # Also refused (22 Dec 2026): any push to a branch whose pull request has auto-merge on (scripts/ship.sh records AUTO=1 in
 # <git common dir>/ship-state-<branch>), except the ship's own tested commit: GitHub would merge the new commit on green, unreviewed.
 # Other switch: AGENT_TEAM_PREPUSH_TESTED=<commit> (set only by scripts/ship.sh, which has just passed its preflight, lints included, on
-# that exact commit, and merges it only when GitHub has run every test green on it; 22 Dec 2026, docs/SHIPPING.md) skips the repo test and
-# the guardrail self-tests for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
+# that exact commit, and merges it only when GitHub has run every test green on it; 22 Dec 2026, docs/SHIPPING.md) skips the static checks
+# and any full run for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
 ALLOW_MAIN=$(git config --get agentteam.allowMainPush || echo false)
 [ -f scripts/adapter.py ] && [ "$(python3 scripts/adapter.py get allow_main_push 2>/dev/null)" = "true" ] && ALLOW_MAIN=true
 PUSHED_REFS=$(mktemp); cat > "$PUSHED_REFS"
@@ -16,7 +21,7 @@ cleanup() { local c; for c in $CLEANS; do git worktree remove --force "$c/clean"
 trap cleanup EXIT; trap 'exit 130' INT TERM HUP
 git worktree prune >/dev/null 2>&1
 COMMONDIR=$(git rev-parse --git-common-dir)
-# Read TWICE: at once, and again just before the push goes out, because the repo test takes about a minute and a ship may switch auto-merge on in it.
+# Read TWICE: at once, and again just before the push goes out, because the checks take a minute or two and a ship may switch auto-merge on in it.
 armed_refusal() {
   local local_ref local_sha remote_ref remote_sha b rec
   while read -r local_ref local_sha remote_ref remote_sha; do
@@ -39,13 +44,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       echo "pre-push: direct push to ${remote_ref#refs/heads/} is blocked. Push a branch and ship it: bash scripts/ship.sh \"<title>\"."; exit 1 ;;
   esac
 done < "$PUSHED_REFS"
-# What the push carries decides how much to run: the repo's own FAST test (tests/check_repo.py --fast: it skips the slow files named in
-# tests/slow_tests.txt and says which) on every push, and the guardrail self-tests (about 45-90 s) when the push touches a hook, a script,
-# the settings or the self-test itself. The check on GitHub and scripts/ship.sh run everything. Output goes to a per-run log in /tmp (its
-# name and the last lines are shown when something fails).
-# Git hands a hook its own GIT_DIR (an absolute path when the push comes from a linked worktree). The self-tests make
-# scratch repositories; with that variable set, their "git init", "git config" and "git commit" land in THIS repository
+# Git hands a hook its own GIT_DIR (an absolute path when the push comes from a linked worktree). Tests and self-tests make scratch
+# repositories; with that variable set, their "git init", "git config" and "git commit" land in THIS repository
 # (14 Dec 2026: a push from a worktree set core.bare=true here and put test commits on the branch). Clear them first.
+FULL=${AGENT_TEAM_PREPUSH_FULL:-0}
 HOOKS_TOUCHED=0; NOT_FROM_SHIP=0
 while read -r local_ref local_sha remote_ref remote_sha; do
   case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac     # a branch delete carries no code
@@ -57,36 +59,77 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   echo "$CH" | grep -Eq '^(\.githooks/|\.claude/hooks/|\.claude/settings\.json|scripts/[^/]*\.sh$|tests/test_hooks\.sh|\.github/workflows/)' && HOOKS_TOUCHED=1
 done < "$PUSHED_REFS"
 fail() { echo "pre-push: $1 FAILED. Last lines (full output: $LOG):"; tail -n 15 "$LOG"; echo "pre-push: fix it, or see the whole run with:  $2"; exit 1; }
-# The repo test runs on a CLEAN COPY of each commit being pushed (a detached worktree), not on this folder: an edited, untracked or
-# ignored file here must not make a red commit look green (14 Dec 2026: twelve red commits were catchable locally).
-repo_test_on() {  # repo_test_on <sha or "">: "" = this folder (the fallback when the commit cannot be checked out)
+# Secrets in the lines being pushed (a commit made with --no-verify never met pre-commit). The same list and reader as pre-commit; fails closed.
+secrets_in() {  # secrets_in <sha> <range base or "">
+  [ -f .githooks/secret_patterns.sh ] && [ -n "$2" ] || return 0
+  ( . .githooks/secret_patterns.sh
+    git log -p -U0 --no-merges --format= "$2..$1" -- . ':(exclude)tests/test_hooks.sh' ':(exclude)tests/test_machinery_secrets.py' ':(exclude).githooks/secret-patterns.txt' | grep -E '^\+' | secret_scan
+    case $? in 0) echo "pre-push: secret-like string in the commits being pushed (integrations/SECRETS.md)"; exit 1 ;; 1) exit 0 ;; *) echo "pre-push: the secret scan could not run"; exit 1 ;; esac )
+}
+# Runs in the current folder (the clean copy). Every failure ends it. QUICK guards only, a few seconds: the slow lints (golden cases, lessons
+# index, rules lint; 30-60 s each on this machine) run in scripts/ship.sh's preflight and on GitHub.
+static_checks() {  # static_checks <range base or "">
+  local f ch="" b
   if [ -n "$1" ]; then
+    ch=$(git diff --name-only --diff-filter=ACMR "$1" HEAD)
+    while IFS= read -r f; do
+      [ -f "$f" ] || continue
+      case "$f" in
+        *.sh|.githooks/pre-*|.githooks/commit-msg) bash -n "$f" || return 1 ;;
+        *.py) python3 -c 'import sys; compile(open(sys.argv[1], "rb").read(), sys.argv[1], "exec")' "$f" || return 1 ;;
+      esac
+    done <<< "$ch"
+  fi
+  if [ -f memory/MEMORY.md ]; then      # the MEMORY guard of tests/check_repo.py: what a union merge brings back or doubles, and the 150-line limit
+    awk 'FILENAME == "memory/ARCHIVE.md" { a[$0] = 1; next } /^- 20/ && (($0 in a) || seen[$0]++) { print "memory/MEMORY.md: archived or doubled line: " substr($0, 1, 90); bad = 1 } END { exit bad }' \
+      $([ -f memory/ARCHIVE.md ] && echo memory/ARCHIVE.md) memory/MEMORY.md || return 1
+    [ "$(wc -l < memory/MEMORY.md)" -lt 150 ] || { echo "memory/MEMORY.md is 150+ lines: condense"; return 1; }
+  fi
+  if [ -f tests/test_append_only.py ]; then python3 tests/test_append_only.py || return 1; fi
+  b=$(git merge-base HEAD origin/main 2>/dev/null || echo "$1")
+  if [ -f scripts/fix_rounds.py ] && [ -f ops/fix_areas.yaml ] && [ -n "$b" ]; then python3 scripts/fix_rounds.py check --base "$b" || return 1; fi
+  # generated pages: only when this push changes what they are built from (10-20 s each)
+  if [ -f scripts/engine.py ] && grep -Eq '^(content/|ops/)' <<<"$ch"; then python3 scripts/engine.py board --check || return 1; fi
+  if [ -f scripts/rules.py ] && [ -f channel/CURRENT_RULES.md ] && grep -Eq '^(channel/|rules/|scripts/rules\.py)' <<<"$ch"; then python3 scripts/rules.py check || return 1; fi
+}
+# Everything runs on a CLEAN COPY of each commit being pushed (a detached worktree), not on this folder: an edited, untracked or
+# ignored file here must not make a red commit look green (14 Dec 2026: twelve red commits were catchable locally).
+clean_copy_run() {  # clean_copy_run <sha or ""> <command...>: "" = this folder (the fallback when the commit cannot be checked out)
+  local sha="$1"; shift
+  if [ -n "$sha" ]; then
     local D; D=$(mktemp -d); CLEANS="$CLEANS $D"
-    if git worktree add -q --detach "$D/clean" "$1" >>"$LOG" 2>&1; then
-      ( cd "$D/clean" && unset $(git rev-parse --local-env-vars 2>/dev/null); bash scripts/repo_ci.sh --test --fast ) >>"$LOG" 2>&1; local rc=$?
+    if git worktree add -q --detach "$D/clean" "$sha" >>"$LOG" 2>&1; then
+      ( cd "$D/clean" && unset $(git rev-parse --local-env-vars 2>/dev/null); "$@" ) >>"$LOG" 2>&1; local rc=$?
       git worktree remove --force "$D/clean" >/dev/null 2>&1; rm -rf "$D"; return $rc
     fi
   fi
-  ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash scripts/repo_ci.sh --test --fast ) >>"$LOG" 2>&1
+  ( unset $(git rev-parse --local-env-vars 2>/dev/null); "$@" ) >>"$LOG" 2>&1
 }
-if [ -f scripts/repo_ci.sh ] && [ -f .agent-team.yaml ]; then
-  echo "pre-push: running the fast repo test on a clean copy of what is pushed (about a minute)" >&2
-  TESTED=""
-  while read -r local_ref local_sha remote_ref remote_sha; do
-    case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
-    case " $TESTED " in *" $local_sha "*) continue ;; esac
-    TESTED="$TESTED $local_sha"
-    git cat-file -e "$local_sha^{commit}" 2>/dev/null || local_sha=""
-    if [ -n "$local_sha" ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
-      echo "pre-push: !!! repo test SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge !!!" >&2; continue
-    fi
-    repo_test_on "$local_sha" || fail "the repo test (on a clean copy of ${local_sha:-this folder})" "bash scripts/repo_ci.sh --test   (after: git stash -u, or in a fresh clone, to see what CI sees)"
-  done < "$PUSHED_REFS"
-fi
-if [ -f tests/test_hooks.sh ] && [ "$HOOKS_TOUCHED" = 1 ] && [ "$NOT_FROM_SHIP" = 1 ]; then
+TESTED=""; T0=$SECONDS
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
+  case " $TESTED " in *" $local_sha "*) continue ;; esac
+  TESTED="$TESTED $local_sha"
+  git cat-file -e "$local_sha^{commit}" 2>/dev/null || local_sha=""
+  if [ -n "$local_sha" ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
+    echo "pre-push: !!! static checks SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge !!!" >&2; continue
+  fi
+  base=""
+  [ "$remote_sha" = "0000000000000000000000000000000000000000" ] || { git cat-file -e "$remote_sha^{commit}" 2>/dev/null && base="$remote_sha"; }
+  [ -n "$base" ] || base=$(git merge-base "${local_sha:-HEAD}" origin/main 2>/dev/null || echo "")
+  echo "pre-push: quick static checks on a clean copy of what is pushed (the tests run on GitHub)" >&2
+  secrets_in "${local_sha:-HEAD}" "$base" >>"$LOG" 2>&1 || fail "the secret scan" "git log -p $base..$local_sha"
+  clean_copy_run "$local_sha" static_checks "$base" || fail "the static checks (on a clean copy of ${local_sha:-this folder})" "python3 tests/test_append_only.py && python3 scripts/fix_rounds.py check --base origin/main"
+  if [ "$FULL" = 1 ] && [ -f scripts/repo_ci.sh ] && [ -f .agent-team.yaml ]; then
+    echo "pre-push: AGENT_TEAM_PREPUSH_FULL=1: running the fast repo test too" >&2
+    clean_copy_run "$local_sha" bash scripts/repo_ci.sh --test --fast || fail "the repo test (on a clean copy of ${local_sha:-this folder})" "bash scripts/repo_ci.sh --test   (after: git stash -u, or in a fresh clone, to see what CI sees)"
+  fi
+done < "$PUSHED_REFS"
+if [ "$FULL" = 1 ] && [ -f tests/test_hooks.sh ] && [ "$HOOKS_TOUCHED" = 1 ] && [ "$NOT_FROM_SHIP" = 1 ]; then
   echo "pre-push: hooks, scripts or settings changed: running the guardrail self-tests (about 65 s)" >&2
   ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash tests/test_hooks.sh ) >>"$LOG" 2>&1 || fail "the guardrail self-tests" "bash tests/test_hooks.sh"
 fi
 armed_refusal
+[ -z "$TESTED" ] || echo "pre-push: ok ($((SECONDS - T0)) s)" >&2
 PUSH_OK=1
 exit 0

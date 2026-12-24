@@ -5,9 +5,9 @@ state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update 
   worst case of a run = price per hour x timeout x jobs (a job with no timeout is refused: nothing bounds its cost).
   A run needs a RECORDED approval when
     - its worst case is above the per-run limit (ops/engine.json run_limit_usd: $3 from 19 Dec 2026; $1 before), or
-    - this launch's worst case added to what sessions/costs.csv already logs for the video, or for the month, would pass a budget in ops/engine.json
+    - this launch's worst case added to what the cost ledger already logs for the video, or for the month, would pass a budget in ops/engine.json
       (video_budget_usd, month_budget_usd): many launches under the limit are not unlimited.
-  The logged spend is read by scripts/engine.py's own functions (video_spend, month_spend): one way of counting, and no environment variable or flag can point it at
+  The logged spend is read and added up by pipeline/qa/spend.py (the same function scripts/engine.py uses): one way of counting, and no environment variable or flag can point it at
   another file. The three numbers are always printed: logged for the video, logged for the month, this launch's worst case.
   A recorded approval is a row of memory/APPROVALS.md for THIS video, answered yes, dated today or yesterday (scripts/clock.py), whose box text names a spend ($) at or above
   the worst case, AND which scripts/approve.py's own check holds for (approve.row_problem: the same words are on that video's status.md in Albert's written form).
@@ -16,7 +16,7 @@ state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update 
 usage (a check, never starts anything): python3 pipeline/spend_guard.py FLAVOR TIMEOUT_SECONDS [--jobs N] [--video FOLDER] [--approval "box words"]"""
 import datetime, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/qa'))
 def _run_limit():
     """Albert's per-run limit (19 Dec 2026, 05:02 ET: "Update the limit to $3 going forward"; it was $1): ops/engine.json run_limit_usd, read
     through scripts/engine.py settings() like the budgets (its DEFAULTS hold the same $3). One number for every launcher; no environment override."""
@@ -71,11 +71,30 @@ def approval_problem(video, phrase, worst, rows, today, verify=None):
     return None
 
 
+def utc_month(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m')
+
+
+def unshared():
+    """Before money is spent: read the other machines' rows (scripts/records.py). -> dollars to count on top of what is logged: 0, or one run limit when
+    another machine logged a cost this week and GitHub's ledger has not been read for 30 minutes, or nobody has read it for a day. A source that is
+    damaged or was never read raises records.Damaged."""
+    import records
+    records.refresh(max_age=60, root=ROOT)
+    bad = records.unproven(ROOT)
+    if bad: raise records.Damaged('the spend is not known, a part of the ledger is damaged or unread: ' + '; '.join(bad[:3]) + '. Put that right, then run again.')
+    m = records.unseen_minutes(ROOT)
+    if m is None or m <= 30: return 0.0
+    print(f"MONEY: another machine logged costs this week and GitHub's ledger has not been read for {'ever' if m == float('inf') else f'{m:.0f} min'}: ${LIMIT:g} is added to the video and month totals")
+    return LIMIT
+
+
 def logged(video, today):
-    """-> (dollars logged for the video, dollars logged this month, video budget, month budget): scripts/engine.py's own functions and settings."""
-    import engine
-    s = engine.settings()
-    return (engine.video_spend(video) if video else 0.0), engine.month_spend(today.strftime('%Y-%m'))[1], float(s['video_budget_usd']), float(s['month_budget_usd'])
+    """-> (dollars logged for the video, dollars logged this month, video budget, month budget): pipeline/qa/spend.py over the ledger, scripts/engine.py's settings.
+    Rows carry UTC stamps and `today` is Albert's day: around a month's end the two months differ, and the larger figure is taken."""
+    import engine, spend
+    s = engine.settings(); extra = unshared(); rows = spend.read(root=ROOT)      # the union, read once: every work copy's rows
+    month = max(spend.spend(month=m, rows=rows) for m in {today.strftime('%Y-%m'), utc_month()})
+    return (spend.spend(video=video, rows=rows) + extra if video else 0.0), month + extra, float(s['video_budget_usd']), float(s['month_budget_usd'])
 
 
 def check(worst, video, approval='', rows=None, today=None, verify=None, spent=None):
@@ -83,7 +102,9 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     are for tests; by default the ledger, the clock, approve.row_problem and the logged spend are read from this repo."""
     if today is None:
         import clock; today = clock.today()
-    vs, ms, vb, mb = spent if spent is not None else logged(video, today)
+    import records
+    try: vs, ms, vb, mb = spent if spent is not None else logged(video, today)
+    except records.Damaged as e: return f'REFUSED: {e}', f"this launch's worst case ${worst:.2f}; the logged spend could not be read"
     nums = f"logged for this video ${vs:.2f}, logged this month ${ms:.2f}, this launch's worst case ${worst:.2f} (limits: ${LIMIT:.2f} a run, ${vb:.2f} a video, ${mb:.2f} a month)"
     why = []
     if worst > LIMIT + 1e-9: why.append(f'its worst case ${worst:.2f} is above the ${LIMIT:.2f} limit')

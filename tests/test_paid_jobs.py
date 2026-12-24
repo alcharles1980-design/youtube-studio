@@ -1,7 +1,7 @@
 """Every paid Hugging Face job (pictures, depth, voice, video clips) goes through pipeline/paidjob.py: one run record a job, launched once, adopted not relaunched, the money guard and an
 ESTIMATE row before the launch, an off switch, a $0 close on a refused job, an ACTUAL row after. FAKE HUB ONLY: each launcher runs as its real command line in a scratch copy of the repo, with a
 stand-in `huggingface_hub` package first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent. Run: python3 tests/test_paid_jobs.py"""
-import atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, io, json, os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ.setdefault('YS_HEAVY_LOCK', tempfile.mkdtemp(prefix='ys_heavy_') + '/heavy.lock')      # fake launches never take the machine's real heavy lock
 
@@ -69,6 +69,19 @@ STATUS = '## 4. Script cold review (gate 4)\n- [x] fresh review\n\n## 4b. Openin
 NAME = '2026-01-01-paidcase'
 
 
+
+def ledger_rows(root):
+    """the rows a scratch copy sees: its costs.csv and the ledger (scripts/records.py)"""
+    for d in ('scripts', 'pipeline/qa'): sys.path.append(str(pathlib.Path(__file__).resolve().parent.parent / d))
+    import spend
+    return spend.read(root=root)
+
+
+def cost_ledger_line(r):
+    import records
+    return records.line_of('costs', r)
+
+
 class Repo:
     """a scratch copy of the pipeline with its own ledger, costs.csv, ops/engine.json, run records and fake hub"""
     def __init__(self):
@@ -79,6 +92,8 @@ class Repo:
         (r / 'pipeline/voice/fenrir_ref.wav').write_bytes(b'ref')
         (r / 'pipeline/qa/contract_check.py').write_text('def bare_dates(s): return []\nif __name__ == "__main__": print("contract_check: PASS (stand-in)")\n')
         for n in ('sessions', 'memory', 'ops'): (r / n).mkdir()
+        # like a real clone: a git repo, the cost file and the list of key shapes (the money guard refuses without them)
+        shutil.copytree(ROOT / '.githooks', r / '.githooks', ignore=skip); (r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n'); subprocess.run(['git', 'init', '-q'], cwd=r, check=True)
         self.engine(); self.hub = self.d / 'hub'; self.hub.mkdir(); fake = self.d / 'fake/huggingface_hub'; fake.mkdir(parents=True); (fake / '__init__.py').write_text(FAKE)
         v = self.v = r / 'content' / NAME; (v / 'voice').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(parents=True); (v / 'visuals/archive').mkdir()
         (v / 'status.md').write_text(STATUS); (v / 'voice/lines.json').write_text(json.dumps([dict(p=i, s=0, sec='Hook', say=f'Line {i}.') for i in range(3)]))
@@ -90,7 +105,7 @@ class Repo:
 
     def run(self, *a, **env):
         e = {k: v for k, v in os.environ.items() if not k.startswith(('YS_', 'FAKE_', 'HF_')) or k == 'YS_HEAVY_LOCK'}      # without it a fake launch meets another run's real lock (23 Dec 2026)
-        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='video/paidcase', HOME=str(self.d / 'home'), **env)
+        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='video/paidcase', YS_RECORDS_SYNC='off', HOME=str(self.d / 'home'), **env)
         p = subprocess.run([sys.executable, str(self.r / a[0]), *[str(x) for x in a[1:]]], capture_output=True, text=True, timeout=60, cwd=self.r, env=e); return p.returncode, p.stdout + p.stderr
 
     # the four launchers
@@ -104,10 +119,7 @@ class Repo:
     def uploads(self): f = self.hub / 'uploads.json'; return json.loads(f.read_text()) if f.exists() else {}
     def stage(self, s): (self.hub / 'stage').write_text(s)
     def rows(self):
-        f = self.r / 'sessions/costs.csv'
-        if not f.exists(): return []
-        keys = 'utc,branch,project,service,what,est_usd,actual_usd,approved_by'.split(',')
-        return [dict(zip(keys, r)) for r in csv.reader(open(f)) if r and r[0] != 'utc']
+        return ledger_rows(self.r)
     def spent(self): rc, out = self.run('pipeline/qa/spend.py', '--video', NAME); return float(out.split('$')[1].split()[0])
     def log_spend(self, usd, what=f'earlier [{NAME}]'):
         sys.path.insert(0, str(ROOT / 'scripts')); import clock
@@ -119,7 +131,10 @@ class Repo:
 LAUNCHERS = ('img', 'depth', 'voice', 'wan')
 
 
-def forget(R): shutil.rmtree(R.r / 'WORK/paid_runs', ignore_errors=True)
+def runs(R): return R.r / '.git/ys_paid_runs'      # paidjob.state_dir() of a git copy
+
+
+def forget(R): shutil.rmtree(runs(R), ignore_errors=True)
 
 
 def worktrees():
@@ -135,7 +150,7 @@ def in_b(R, B, *a, **env):
     finally: R.r = old
 
 
-def ledger(root): return (root / 'sessions/costs.csv').read_text()
+def ledger(root): return '\n'.join(cost_ledger_line(r) for r in ledger_rows(root))
 FAILS = []
 
 
@@ -168,7 +183,7 @@ def test_a_lost_reply_that_the_hub_does_not_list_stops_everything():
 
 def test_a_lost_record_adopts_the_live_job_by_label():
     for k in LAUNCHERS:
-        R = Repo(); R.stage('RUNNING'); getattr(R, k)(); shutil.rmtree(R.r / 'WORK/paid_runs', ignore_errors=True)
+        R = Repo(); R.stage('RUNNING'); getattr(R, k)(); forget(R)
         rc, out = getattr(R, k)(); expect(len(R.jobs()) == 1 and 'adopted' in out, f'{k}: the record was lost and a live job with the same key was launched twice: {len(R.jobs())} {out[-500:]}')
 
 
@@ -272,15 +287,17 @@ def test_a_fresh_clone_with_half_a_picture_batch_fetched_pays_nothing():
     rc, out = two(); expect(len(R.jobs()) == 2 and (R.v / 'visuals/backgrounds/p0.jpg').exists() and (R.v / 'visuals/backgrounds/p2.jpg').exists(), f'the other job was split again and paid for: {len(R.jobs())} jobs, {out[-500:]}')
 
 
-def test_another_worktree_writes_to_the_ledger_that_launched():
+def test_another_worktree_books_into_the_shared_ledger():
+    files = lambda R, B: [(d / 'sessions/costs.csv').read_text() for d in (R.r, B) if (d / 'sessions/costs.csv').exists()]
+    actuals = lambda root: [l for l in ledger(root).splitlines() if ' ACTUAL (' in l]
     for how in (('pipeline/paidjob.py', 'reconcile'), ('pipeline/voice/launch_job.py', '--settle')):
-        R, B = worktrees(); R.stage('RUNNING'); R.wan(); R.stage('COMPLETED'); before = ledger(B)
+        R, B = worktrees(); R.stage('RUNNING'); R.wan(); R.stage('COMPLETED'); before = files(R, B)
         rc, out = in_b(R, B, *how)
-        expect(ledger(B) == before, f'{how}: a row of worktree A was written into worktree B: {ledger(B)}')
-        expect('ACTUAL' in ledger(R.r) and abs(R.spent() - 0.42) < 0.011, f"{how}: A's ledger did not get its ACTUAL: ${R.spent()} {out[-300:]}")
-    R, B = worktrees(); R.stage('RUNNING'); R.wan(); shutil.move(str(R.r / 'sessions'), str(R.d / 'away')); R.stage('COMPLETED'); before = ledger(B)
+        expect(files(R, B) == before, f'{how}: a costs.csv was written')
+        expect(len(actuals(R.r)) == 1 and len(actuals(B)) == 1 and abs(R.spent() - 0.42) < 0.011, f"{how}: both copies did not get the one ACTUAL: ${R.spent()} {out[-300:]}")
+    R, B = worktrees(); R.stage('RUNNING'); R.wan(); shutil.move(str(R.r / 'sessions'), str(R.d / 'away')); R.stage('COMPLETED')
     rc, out = in_b(R, B, 'pipeline/paidjob.py', 'reconcile')
-    expect('ACTUAL' in ledger(B) and 'gone' in out, f'the launching ledger is gone: the run must be booked here, with a message: {out[-400:]}')
+    expect(len(actuals(B)) == 1, f'the launching copy has no sessions folder: the run is still booked: {out[-400:]}')
 
 
 def test_another_worktrees_open_job_counts_at_its_worst_case():
@@ -320,13 +337,13 @@ def test_fetch_without_a_record_names_the_video_or_refuses():
     R = Repo(); R.voice(); forget(R); jid = R.jobs()[0]['id']
     R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes')
     act = [r for r in R.rows() if 'ACTUAL' in r['what']]; expect(len(act) == 1 and NAME in act[0]['what'] and abs(R.spent() - 0.07) < 0.011, f'fetch without a record: ${R.spent()} {R.rows()}')
-    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').unlink(); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
+    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n'); shutil.rmtree(R.r / '.git/ys_records'); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes'); expect(rc != 0 and '--video' in out and not R.rows(), f'a job no one can name was logged without a video: {rc} {R.rows()} {out[-300:]}')
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes', '--video', R.v); expect(rc == 0 and abs(R.spent() - 0.07) < 0.011, f'--video did not name it: {R.rows()} {out[-300:]}')
 
 
 def records_of(R):
-    d = R.r / '.git/ys_paid_runs'; d = d if d.exists() else R.r / 'WORK/paid_runs'
+    d = runs(R)
     return [json.loads(f.read_text()) for f in d.glob('*.json')]
 
 
@@ -342,7 +359,7 @@ def test_a_job_launched_from_a_removed_worktree_is_still_booked():
 
 def test_a_closed_record_without_its_actual_can_be_booked():
     for how in ('reconcile', 'abandon'):
-        R = Repo(); R.stage('COMPLETED'); R.wan(); d = R.r / 'WORK/paid_runs'; f = next(d.glob('*.json')); r = json.loads(f.read_text()); r.update(state='closed', stage='COMPLETED', actual_written=False); f.write_text(json.dumps(r))
+        R = Repo(); R.stage('COMPLETED'); R.wan(); d = runs(R); f = next(d.glob('*.json')); r = json.loads(f.read_text()); r.update(state='closed', stage='COMPLETED', actual_written=False); f.write_text(json.dumps(r))
         rc, out = R.pj('reconcile') if how == 'reconcile' else R.pj('abandon', r['tag'])
         expect(len([x for x in R.rows() if 'ACTUAL' in x['what']]) == 1 and abs(R.spent() - 0.42) < 0.011, f'{how} did not book a closed record with no ACTUAL: {R.rows()} {out[-300:]}')
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """paidjob.py: the run record and the money steps of EVERY paid Hugging Face job (pictures, depth, voice, video clips), and the pieces cloud_render.py shares with them
-(atomic writes, the lock, the one costs.csv row writer, job stages, "the hub refused", the off switch). MASTER_PLAN phase 2, audit row D2.
+(atomic writes, the lock, the one cost-row writer, job stages, "the hub refused", the off switch). MASTER_PLAN phase 2, audit row D2.
 
   python3 pipeline/paidjob.py status                every run record on this machine: kind, video, job, stage, what is logged
   python3 pipeline/paidjob.py reconcile             ask the hub about every job with no ACTUAL row; write the row of each one that has ended (launches nothing)
@@ -10,14 +10,15 @@ One record per job (<git common dir>/ys_paid_runs/<tag>.json, shared by all work
   - OFF SWITCH: nothing is uploaded or launched unless ops/engine.json says "paid_jobs": "on"; YS_PAID_JOBS=off stops them too (the environment can only switch OFF).
   - LAUNCH ONCE: the same job (same `key`) with an open record is ADOPTED, never launched again; a finished one needs --again; one that failed twice needs --again.
     A launch that was started and whose job the hub does not list stops everything (the job may exist): look, then abandon. A job the hub has under the same key, live or finished, becomes a record first even when the record is lost (pictures: matched by what each job was asked to make, so a differently split batch is not paid twice).
-  - MONEY: pipeline/spend_guard.py on the worst case (price x timeout): the run limit, the video budget, the month budget (sessions/costs.csv through pipeline/qa/spend.py),
+  - MONEY: pipeline/spend_guard.py on the worst case (price x timeout): the run limit, the video budget, the month budget (the cost ledger, scripts/records.py, added up by pipeline/qa/spend.py),
     or a recorded approval. Jobs that have no ACTUAL row yet are counted at their worst case. An ESTIMATE row is written before anything is uploaded.
-    Every row of a record goes to the sessions/costs.csv of the worktree that launched it (skipped, with a message, when that worktree is gone).
+    Every row of a record is an event in the ledger all work copies share (docs/RECORDS.md).
   - a launch that never made a job (the hub refused it, or the upload failed) is closed with a $0 ACTUAL row. A finished job gets its ACTUAL row once."""
-import contextlib, csv, datetime, hashlib, json, os, pathlib, subprocess, sys, time
+import contextlib, datetime, hashlib, json, os, pathlib, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for _d in ('pipeline', 'pipeline/qa', 'pipeline/imagery', 'scripts'): sys.path.insert(0, str(ROOT / _d))
+import records as cost_ledger, spend      # where the rows are (scripts/records.py) and how they are read
 
 LIVE = ('SCHEDULING', 'RUNNING')
 TERMINAL = ('COMPLETED', 'ERROR', 'CANCELED', 'DELETED')
@@ -55,13 +56,11 @@ def branch_of(video=None):
 
 
 def cost_row(what, est=None, actual=None, branch=None, tooling=False, costs=None, approved=None):
-    """the one writer of a job's row in sessions/costs.csv"""
-    f = pathlib.Path(costs or ROOT / 'sessions/costs.csv'); new = not f.exists() or f.stat().st_size == 0
-    with f.open('a', newline='') as fh:
-        w = csv.writer(fh, lineterminator='\n')
-        if new: w.writerow(['utc', 'branch', 'project', 'service', 'what', 'est_usd', 'actual_usd', 'approved_by'])
-        w.writerow([now_utc(), branch or branch_of(), 'youtube-studio', 'huggingface', ('tooling: ' if tooling and not what.startswith('tooling:') else '') + what,
-                    '' if est is None else est, '' if actual is None else actual, approved or ('Albert 21 Dec 2026 (up to $10 tooling)' if tooling else 'run limit $3 on the estimate')])
+    """the one writer of a job's cost row: an event in the ledger every work copy reads (scripts/records.py). costs: that one CSV file instead (tests)."""
+    row = dict(utc=now_utc(), branch=branch or branch_of(), project='youtube-studio', service='huggingface', what=('tooling: ' if tooling and not what.startswith('tooling:') else '') + what,
+               est_usd=est, actual_usd=actual, approved_by=approved or ('Albert 21 Dec 2026 (up to $10 tooling)' if tooling else 'run limit $3 on the estimate'))
+    if costs: cost_ledger.append_csv('costs', costs, {k: '' if v is None else str(v) for k, v in row.items()})
+    else: cost_ledger.write_cost(row, ROOT)
 
 
 def stage_of(j):
@@ -159,33 +158,38 @@ def key_of(*parts):
 
 # ---------- money ----------
 def ledger(rec):
-    """the sessions/costs.csv of the worktree that launched the job (every row of a record goes there); None when that worktree is gone"""
-    d = pathlib.Path(rec.get('root') or ROOT) / 'sessions'
-    return d / 'costs.csv' if d.is_dir() else None
+    """where a record's rows go: None = the shared ledger (a test may name one CSV file instead)"""
+    return None
 
 
-def _in(path, text):
-    return bool(path) and path.exists() and text in path.read_text()
+def logged_rows():
+    """the `what` of every cost row of every work copy. Read once before a loop over runs."""
+    return [r.get('what') or '' for r in spend.read(root=ROOT)]
+
+
+def logged(text, rows=None):
+    """is there a cost row that names `text`? (a run's tag, `<tag> ESTIMATE`, ...)"""
+    return any(text in w for w in (logged_rows() if rows is None else rows))
 
 
 def _row(rec, kind, text, **kv):
-    """a row of a record's job, into the launching worktree's ledger. That worktree gone: the record moves here (saved), so the money is never lost."""
-    if ledger(rec) is None:
-        print(f"run {rec['tag']} was launched from {rec['root']}, which is gone (no sessions/ folder): its rows are booked in this worktree from now on")
-        rec['root'] = str(ROOT); save(rec)
+    """a row of a record's job: the ledger is shared, so it does not matter which work copy launched it or whether that one still exists"""
     cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec['branch'], tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=ledger(rec), **kv)
 
 
 def guard(worst, video, approval='', skip=()):
-    """spend_guard on the worst case, with every job that has no ACTUAL row yet counted at its worst case. Jobs of other worktrees are counted too: their rows are in another ledger. -> the line of numbers; raises Stop."""
+    """spend_guard on the worst case, with every job that has no ACTUAL row yet counted at its worst case, and a finished one whose row no ledger shows at its cost. -> the line of numbers; raises Stop."""
     import clock, spend_guard
-    today = clock.today(); vs, ms, vb, mb = spend_guard.logged(video, today)
-    here = ROOT / 'sessions/costs.csv'
+    today = clock.today()
+    try: vs, ms, vb, mb = spend_guard.logged(video, today)
+    except cost_ledger.Damaged as e: raise Stop(f'REFUSED: {e}\nNothing was uploaded or launched.')
+
+    rows = logged_rows()
 
     def extra(r):
-        """what this ledger does not already hold for that job"""
-        if not r.get('actual_written'): return max(0.0, r['worst'] - (r['est'] if _in(here, r['tag']) else 0.0))
-        return 0.0 if r.get('root') == str(ROOT) or _in(here, r['tag']) else float(r.get('actual_usd') or 0)
+        """what the ledger does not already hold for that job"""
+        if not r.get('actual_written'): return max(0.0, r['worst'] - (r['est'] if logged(r['tag'], rows) else 0.0))
+        return 0.0 if logged(r['tag'], rows) else float(r.get('actual_usd') or 0)
     rs = [r for r in records() if r['tag'] not in skip]
     mine = sum(extra(r) for r in rs if r['video'] == video)
     month = sum(extra(r) for r in rs if not r.get('actual_written') or r['created'][:7] == today.strftime('%Y-%m'))
@@ -268,10 +272,9 @@ def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, w
     tag = (job.labels or {}).get('ys_run') or jobids.new_tag(video[11:] or video, kind)
     rec = dict(tag=tag, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=round(timeout / 3600 * price_h, 4), created=now_utc(), state='open',
                branch=branch or branch_of(), root=str(ROOT), job_id=job.id, stage=stage_of(job), launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by, sigs=sigs, from_hub=True)
-    here = ledger(rec)
-    if not _in(here, f'{tag} ESTIMATE'): _row(rec, 'ESTIMATE', f'{what}; adopted job {job.id}', est=rec['est'])
+    if not logged(f'{tag} ESTIMATE'): _row(rec, 'ESTIMATE', f'{what}; adopted job {job.id}', est=rec['est'])
     if rec['stage'] in TERMINAL:
-        if _in(here, f'{tag} ACTUAL'): rec['actual_written'] = True
+        if logged(f'{tag} ACTUAL'): rec['actual_written'] = True
         else: write_actual(api, rec, rec['stage'])
         if rec['stage'] != 'COMPLETED' or not fetches: _close(rec, rec['stage'], abandoned=rec['stage'] in ('CANCELED', 'DELETED'))
     save(rec); print(f"adopted: job {job.id} ({rec['stage']}) was on the hub and had no record here"); return rec

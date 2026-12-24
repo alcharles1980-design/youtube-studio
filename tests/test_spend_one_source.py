@@ -55,7 +55,7 @@ def test_no_minute_tag_is_left_in_pipeline_or_scripts():
 
 def test_image_and_depth_rows_name_the_branch_and_video_in_use():
     # 22 Dec 2026: gpu_images.costs_row wrote 'video/spacex-filings-story' on every row, so another video's pictures counted as SpaceX spend
-    import csv, os, shutil, tempfile, types, _hfjob as hj, gpu_images as gi, depth_motion as dm, paidjob
+    import os, shutil, tempfile, types, _hfjob as hj, gpu_images as gi, depth_motion as dm, paidjob
     root = pathlib.Path(tempfile.mkdtemp()); v = root / 'content/2026-12-22-other-story'; (v / 'visuals/archive').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(); (root / 'sessions').mkdir()
     (v / 'visuals/image_notes.yaml').write_text('images: {p1a: {p: 1, note: "a crane"}}\n'); (v / 'visuals/archive/a.jpg').write_bytes(b'x')
     def fetch(tag, dest):
@@ -73,11 +73,10 @@ def test_image_and_depth_rows_name_the_branch_and_video_in_use():
         gi.ROOT = paidjob.ROOT = root; paidjob.state_dir = lambda: root / 'runs'; paidjob.guard = lambda *a, **k: 'money (not this test)'; paidjob.off_reason = lambda: None      # money and the switch: tests/test_paid_jobs.py
         os.environ['YS_COST_BRANCH'] = 'fix/some-branch'
         gi.main(['run', str(v), '--jobs', '1']); dm.depth_job(v, ['visuals/archive/a.jpg'])
-        rows = list(csv.reader(open(root / 'sessions/costs.csv')))[1:]
-        assert len(rows) == 4 and {r[1] for r in rows} == {'fix/some-branch'}, [r[1] for r in rows]
-        keys = ['utc', 'branch', 'project', 'service', 'what', 'est_usd', 'actual_usd', 'approved_by']; d = [dict(zip(keys, r)) for r in rows]
+        d = S.read(root=root)
+        assert len(d) == 4 and {r['branch'] for r in d} == {'fix/some-branch'}, [r['branch'] for r in d]
         assert left() == before, f'the test left folders in the real WORK/: {sorted(p.name for p in left() - before)}'
-        assert len(S.detail(video=v.name, rows=d)) == 2 and not S.detail(video='2026-12-17-spacex-filings-story', rows=d), [r[4] for r in rows]
+        assert len(S.detail(video=v.name, rows=d)) == 2 and not S.detail(video='2026-12-17-spacex-filings-story', rows=d), [r['what'] for r in d]
     finally:
         for k, f in old.items(): setattr(hj, k, f)
         gi.ROOT, paidjob.ROOT = roots; paidjob.state_dir, paidjob.guard, paidjob.off_reason = old_fns
@@ -113,6 +112,17 @@ def test_no_second_spend_sum_anywhere():
             t = f.read_text()
             if re.search(r'sum\((?:dollars|money)\(r\)', t) or re.search(r"sum\(float\(r\[?['\"]?(?:actual_usd|est_usd)", t): bad.append(str(f.relative_to(ROOT)))
     assert not bad, f'a second spend sum in: {bad}; call pipeline/qa/spend.py spend() instead'
+
+def test_no_other_file_opens_the_cost_files():
+    """the rows are read through spend.read() and written through scripts/records.py: a second reader would miss other work copies' rows"""
+    import ast
+    names = {'sessions/costs.csv', 'costs.csv'}; bad = []
+    for base in ('scripts', 'pipeline'):
+        for f in (ROOT / base).rglob('*.py'):
+            if f.name in ('spend.py', 'records.py', 'agents.py', 'merge_main.py'): continue      # the last two list it as a record path, they read no row
+            for n in ast.walk(ast.parse(f.read_text())):
+                if isinstance(n, ast.Constant) and n.value in names: bad.append(f'{f.relative_to(ROOT)}:{n.lineno}')
+    assert not bad, f'the cost file is named as a path in: {bad}; read with spend.read(), write with records.write_cost()'
 
 if __name__ == '__main__':
     fails = []

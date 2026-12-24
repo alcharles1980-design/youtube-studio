@@ -7,6 +7,7 @@ Files and what counts as a line:
   memory/APPROVALS.md      the table rows (lines starting with "|")
   evals/gate_log.csv       every line (header and rows)
   sessions/costs.csv       every line
+  ops/review_debt.csv      every line (reviews owed after a ship, scripts/review_after.py)
   memory/CORRECTIONS.md    the lines under the heading "## Albert's exact words" (retro.H_EXACT) (his exact words), up to the next "## " heading"""
 import hashlib, pathlib, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
@@ -21,6 +22,7 @@ FILES = {
     'evals/gate_log.csv': ('all', None),
     'sessions/costs.csv': ('all', None),
     'memory/CORRECTIONS.md': ('section', HEAD),
+    'ops/review_debt.csv': ('all', None),
 }
 REF = 'origin/main'
 

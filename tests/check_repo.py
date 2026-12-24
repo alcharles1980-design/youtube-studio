@@ -1,7 +1,7 @@
 """Quick health check of the youtube-studio repo (13 Dec 2026). Run before merging any change to the pipeline or the docs:
     python3 tests/check_repo.py            everything (CI)
-    python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (the pre-push hook)
-    python3 tests/check_repo.py --no-tests the lints only, no test file is run; it says so in a loud line (used by tests/test_check_tracked_only.py)
+    python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (the pre-push hook with AGENT_TEAM_PREPUSH_FULL=1)
+    python3 tests/check_repo.py --no-tests the lints only, no test file is run; it says so in a loud line (tests/test_check_tracked_only.py; scripts/ship.sh preflight)
 The check judges what git holds: tracked files, plus new files that are NOT ignored. A git-ignored scratch folder (content/zz-*/, a local
 trial script) is never read: on 15 Dec 2026 such folders failed the local run before a push although a clean copy passed.
 Checks: every tracked .py compiles; the research scripts and their copy in the yt-video-research skill are identical;
@@ -32,7 +32,7 @@ if not NO_TESTS:      # 21 Dec 2026: a full run once filled the disk (a test hel
     _min = float(os.environ.get('CHECK_REPO_MIN_FREE_GB', diskcheck.MIN_FREE_GB))
     for _d in (ROOT, pathlib.Path('/tmp')):
         if diskcheck.free_gb(_d) < _min: sys.exit(f'check_repo: not started: {diskcheck.free_gb(_d):.1f} GB free on the disk of {_d}, under {_min:g} GB; free disk first (the tests write temp files).\n' + '\n'.join(diskcheck.report(None, ROOT)))
-if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); never use it before a push !!!')
+if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); GitHub runs them on the pull request !!!')
 # Q12: the repo check is light and NEVER takes the machine's heavy lock (a render running for hours must not refuse a push or a ship). Its tests get a private lock, so the small renders and packs
 # they make do not meet a real one. The one heavy file, test_cloud_states.py, is given the real lock and runs its quick set when another job holds it (the check on GitHub, on an idle machine, runs it in full).
 TEST_LOCK = os.environ.get('YS_HEAVY_LOCK') or '/tmp/ys-heavy.lock'
@@ -322,6 +322,10 @@ if SHARD:
     SKIPPED += [t_ for t_ in TEST_FILES if t_ not in mine_ and t_ not in SKIPPED]
 for t_ in sorted(SLOW - set(TEST_FILES)): fails.append(f'tests/slow_tests.txt names {t_}, which is not a test file in tests/')
 TEST_LIMIT = int(os.environ.get('CHECK_REPO_TEST_LIMIT', '600'))
+# One file with its own, longer limit (24 Dec 2026; a stop-gap for the watchdog, not a relaxed check: the cure is running c9 in parts, ops/ci-speed).
+# test_c9_clean_tree.py on GitHub: 348 and 394 s (change-request runs), 514 s (main e7fced52), 551 s (the run before), then over 600 s (main bffcc7a7),
+# where it was stopped as HUNG and main went red. CHECK_REPO_TEST_LIMIT still sets the default; a file here gets the larger of the two.
+TEST_LIMITS = {'test_c9_clean_tree.py': 1200}
 sys.path.insert(0, str(ROOT / 'scripts')); import tempcap      # Q12: each test file gets its own temp folder, capped and removed
 CAPS = {l.split('#')[0].split()[0]: int(l.split('#')[0].split()[1]) for l in (ROOT / 'tests/temp_caps.txt').read_text().splitlines() if l.split('#')[0].strip()} if (ROOT / 'tests/temp_caps.txt').exists() else {}
 # Contract C9: no test leaves a tracked or new file changed (tests/tree_guard.py). Slow tests are outside it, as before.
@@ -331,12 +335,13 @@ for t_ in ([] if NO_TESTS else TEST_FILES):
     if t_ in SKIPPED: continue
     t1 = time.time()
     cap_ = CAPS.get(t_, int(os.environ.get('CHECK_REPO_TEMP_CAP_MB', '1500')))
-    rc_, out_, peak_ = tempcap.run([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT, cap_, cwd=ROOT, env=test_env(t_))      # own process group: a hang is cut off whole
+    lim_ = max(TEST_LIMIT, TEST_LIMITS.get(t_, 0))
+    rc_, out_, peak_ = tempcap.run([sys.executable, str(ROOT / 'tests' / t_)], lim_, cap_, cwd=ROOT, env=test_env(t_))      # own process group: a hang is cut off whole
     if rc_ == 'cap': fails.append(f'tests/{t_} STOPPED: its temp files passed {cap_} MB (peak {peak_:.0f} MB); make the test smaller or clean up as it goes (tests/temp_caps.txt)')
     elif rc_ == 'left': fails.append(f'tests/{t_} left processes running after it ended (they were stopped): wait for or kill what the test starts')
     if 'HEAVY TEST SKIPPED' in out_: print(f'check_repo: !!! tests/{t_}: another heavy job holds the lock, so only its quick set ran !!!')
     if rc_ in ('cap', 'left'): pass
-    elif rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {TEST_LIMIT} s, so it was stopped (run it by hand: python3 tests/{t_})')
+    elif rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {lim_} s, so it was stopped (run it by hand: python3 tests/{t_})')
     elif rc_: fails.append(f'tests/{t_} fails (exit {rc_}; run: python3 tests/{t_}):\n  ' + out_.strip().replace('\n', '\n  ')[-500:])
     ch_ = guard_.changed()
     if ch_ and t_ not in SLOW: fails.append(f'tests/{t_} left the repo changed (a test writes only in its own scratch folder; if something else edited this folder during the run, run the check again):\n  ' + ch_.replace('\n', '\n  '))

@@ -10,3 +10,9 @@ learning/processed.txt   merge=union
 learning/UPSTREAM.md     merge=union
 learning/GUARDRAIL_IDEAS.md merge=union
 .claude/skills/*/LEARNINGS.md merge=union
+# 23 Dec 2026: these only grow. union keeps a plain "git merge" from stopping; the ORDER (main's lines first) is put right by scripts/merge_main.sh,
+# which is how main is merged. GitHub's merge ignores union.
+ops/fix_rounds.csv       merge=union
+ops/review_debt.csv      merge=union
+evals/gate_log.csv       merge=union
+memory/ARCHIVE.md        merge=union

@@ -283,10 +283,11 @@ def video_cap(video, base):
 
 
 def video_guard(video, worst, spend_now=0.0):
-    """-> (ok, line): what sessions/costs.csv (this worktree) already logs for this video, plus open paidjob jobs of other worktrees, plus this run's worst case, against the video's budget. An open CLOUD run of another worktree is not seen until its rows are merged"""
+    """-> (ok, line): what the cost ledger (every work copy) already logs for this video, plus open paidjob jobs of other worktrees, plus this run's worst case, against the video's budget. An open CLOUD run of another worktree is not seen until its rows are merged"""
     import clock, spend_guard
-    name = pathlib.Path(video).name; vs, _, vb, _ = spend_guard.logged(name, clock.today()); here = ROOT / 'sessions/costs.csv'; text = here.read_text() if here.exists() else ''
-    vs += sum(max(0.0, r['worst'] - (r['est'] if r['tag'] in text else 0.0)) for r in paidjob.records() if r['video'] == name and not r.get('actual_written'))
+    name = pathlib.Path(video).name; vs, _, vb, _ = spend_guard.logged(name, clock.today())
+    rows = paidjob.logged_rows()
+    vs += sum(max(0.0, r['worst'] - (r['est'] if paidjob.logged(r['tag'], rows) else 0.0)) for r in paidjob.records() if r['video'] == name and not r.get('actual_written'))
     cap, why = video_cap(video, vb)
     if vs + spend_now + worst > cap + 1e-9: return False, f'REFUSED: ${vs + spend_now:.2f} already logged for video {name} plus this worst case ${worst:.2f} would pass its ${cap:.2f} video budget ({why}); ask Albert'
     return True, f'video {name}: ${vs:.2f} of ${cap:.2f} logged ({why})'
@@ -297,7 +298,8 @@ def guard(est, worst, jobs, tooling=False, spend_now=0.0, video=None):
     s = settings(); limit = float(s.get('run_limit_usd', 3)); lines = [f'estimate ${est:.4f} over {jobs} job(s); worst case ${worst:.4f}; run limit ${limit:g} on the estimate']; ok = True
     if est > limit: ok = False; lines.append(f'REFUSED: the estimate ${est:.2f} is over the ${limit:g} run limit; split the run or ask Albert')
     try:
-        import spend as _sp; month = float(s.get('month_budget_usd', 40)); sofar = _sp.spend(month=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m'))
+        import spend as _sp, spend_guard; month = float(s.get('month_budget_usd', 40)); extra = spend_guard.unshared()      # other machines' rows; a damaged record refuses
+        sofar = _sp.spend(month=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m')) + extra
         if sofar + spend_now + worst > month: ok = False; lines.append(f'REFUSED: this month ${sofar:.2f} + worst case ${worst:.2f} is past the ${month:g} month budget')
     except Exception as e: ok = False; lines.append(f'REFUSED: the month-budget check could not run ({type(e).__name__}); nothing is launched without it')
     if video and not tooling:      # tooling rows are never charged to a video; they have their own cap below

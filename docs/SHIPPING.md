@@ -1,6 +1,21 @@
 # Shipping: how work reaches main (22 Dec 2026)
 
-`bash scripts/ship.sh "<title>"` is still the only way. What changed: the tests run on GitHub only, split over several jobs.
+`bash scripts/ship.sh "<title>"` is still the only way (several reviewed branches: `bash scripts/ship_train.sh`, which calls it). The tests run on GitHub only, split over several jobs.
+
+## Faster (23 Dec 2026; Albert: 2 to 6 hours a ship is "totally unacceptable")
+**Push.** The pre-push hook runs quick guards only, on a clean copy: secrets, shell and python syntax, the MEMORY guard, append-only files, the two-round rule, and the board and rules pages when the push touches their sources. No test suite. `AGENT_TEAM_PREPUSH_FULL=1 git push` runs the old full run.
+
+**Tests.** GitHub's check on the pull request (the branch merged with main) is the gate. A ship needs no cloud suite, also not after a merge of main. `python3 pipeline/cloud_checks.py suite` is the fallback (GitHub down or stalled, or a builder wanting the suite before a pull request exists).
+
+**Merge main with one command:** `bash scripts/merge_main.sh`. It puts the line files in order (main's lines, then the branch's), rebuilds the generated pages, runs learn.py and the MEMORY guard, and commits. Only real conflicts are left (`--continue` after resolving). GitHub ignores `merge=union`, so merge here, never on github.com. A retro that covered the work still covers it after such a merge (`learning/carried/`). This is a bridge until record files leave feature branches.
+
+**No second review for a clean merge** (Albert, 23 Dec 2026 20:28 ET: "Yes, skip it (Recommended)"). The recorded PASS still covers the branch after main is merged in while no file other than record and generated pages changed on both sides; `scripts/agents.py` checks it. `memory/DECISIONS.md` and `ops/fix_rounds.csv` count as clean only when they hold main's lines followed by the branch's reviewed lines. GitHub's tests must still pass on the result.
+
+**Trains** (Albert, same card: "Yes, ship in batches (Recommended)"). `bash scripts/ship_train.sh <branch> <branch> ...` or `--ready` (every reviewed branch not yet on main): one `train/` branch, one run of the tests, one merge. A branch that cannot join is named and left. A red train is split in halves until the breaking branch is alone; the others ship. Rhythm: the main chat runs it every 20 minutes while branches are ready, or at once when three are. Nothing schedules it.
+
+**Review after** (Albert, same card: "Yes, review after (Recommended)"). `bash scripts/ship.sh "<title>" --review-after "<what you checked>"`. Allowed only for at most 60 changed lines outside record pages, none in money, render, voice, pictures, publish or upload code, approvals, rules or the checks themselves (the lists are in `scripts/review_after.py`), and no line removed from a test. The debt goes into `ops/review_debt.csv` in the same ship; a second review-after ship is refused until `python3 scripts/review_after.py paid <report> <commit>` records a PASS. Findings are fixed forward. `review_after.py status` shows what is owed.
+
+**Stuck ships.** An unmergeable pull request stops the ship at once ("merge main"). A red job that failed only in its setup step (apt, pip) is re-run once.
 
 ## What a ship does
 1. Takes the ship queue. Moves finished sessions that are already on main to `sessions/archive/` (one commit). Rebuilds the
@@ -8,7 +23,7 @@
    It commits nothing and stops if such a page was already changed or untracked (say another chat's session file: commit it or
    move it out), or if a generator fails (what was already rewritten stays; `git status`). `--preflight` only says what a ship would rebuild.
 2. Preflight, a few minutes: disk, main not red, review, retro, state, handoff, lints, session end. No local test suite.
-3. Pushes (the pre-push hook runs nothing again for that commit) and opens the pull request.
+3. Pushes (the pre-push hook checks nothing again for that commit) and opens the pull request.
 4. GitHub runs `validate-agent-team` on that exact commit.
 5. Merge, only on green: by GitHub (auto-merge, once the settings below are in) or by the ship.
 6. Frees the queue at once, then watches main's run.

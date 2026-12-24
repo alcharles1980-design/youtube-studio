@@ -1,7 +1,7 @@
 """pipeline/cloud_checks.py (heavy checks on a Hugging Face CPU job) and pipeline/cloudjobs/run_check.py (the program in the job). FAKE HUB ONLY: the tool runs as its real command
 line in a scratch git repo with its own origin, with a stand-in `huggingface_hub` first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent.
 Run: python3 tests/test_cloud_checks.py"""
-import atexit, csv, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 FAKE = r'''
@@ -69,6 +69,14 @@ def git(d, *a):
     return subprocess.run(['git', '-c', 'user.email=t@t', '-c', 'user.name=t', *a], cwd=d, capture_output=True, text=True, check=True).stdout.strip()
 
 
+
+def ledger_rows(root):
+    """the rows a scratch copy sees: its costs.csv and the ledger (scripts/records.py)"""
+    for d in ('scripts', 'pipeline/qa'): sys.path.append(str(pathlib.Path(__file__).resolve().parent.parent / d))
+    import spend
+    return spend.read(root=root)
+
+
 class Repo:
     def __init__(self):
         self.d = pathlib.Path(tempfile.mkdtemp(prefix='ys_cloudchk_')); atexit.register(shutil.rmtree, self.d, True); r = self.r = self.d / 'repo'
@@ -77,6 +85,8 @@ class Repo:
         for n in ('sessions', 'memory', 'ops', 'tests', f'content/{NAME}/visuals'): (r / n).mkdir(parents=True)
         (r / 'tests/test_a.py').write_text('print("a")\n'); (r / f'content/{NAME}/visuals/media_manifest.json').write_text('{"files": []}')
         (r / '.gitignore').write_text('WORK/\n__pycache__/\n'); self.engine()
+        # the money guard refuses without the list of key shapes and the cost file
+        shutil.copytree(ROOT / '.githooks', r / '.githooks', ignore=skip); (r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
         (r / '.github/workflows').mkdir(parents=True)
         for n in ('.github/workflows/validate.yml', '.agent-team.yaml'): shutil.copy(ROOT / n, r / n)
         git(r, 'init', '-q', '-b', 'main'); git(r, 'add', '-A'); git(r, 'commit', '-qm', 'x')
@@ -90,7 +100,7 @@ class Repo:
 
     def run(self, *a, **env):
         e = {k: v for k, v in os.environ.items() if not k.startswith(('YS_', 'FAKE_', 'HF_'))}
-        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(self.d / 'home'), **env)
+        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='ops/cloudcase', YS_RECORDS_SYNC='off', HOME=str(self.d / 'home'), **env)
         p = subprocess.run([sys.executable, str(self.r / 'pipeline/cloud_checks.py'), *a, '--wait', '0'], capture_output=True, text=True, timeout=60, cwd=self.r, env=e)
         return p.returncode, p.stdout + p.stderr
 
@@ -99,10 +109,7 @@ class Repo:
     def set(self, name, word): (self.hub / name).write_text(word)
     def records(self): return [json.loads(f.read_text()) for f in sorted((self.r / '.git/ys_paid_runs').glob('*.json'))]
     def rows(self):
-        f = self.r / 'sessions/costs.csv'
-        if not f.exists(): return []
-        keys = 'utc,branch,project,service,what,est_usd,actual_usd,approved_by'.split(',')
-        return [dict(zip(keys, r)) for r in csv.reader(open(f)) if r and r[0] != 'utc']
+        return ledger_rows(self.r)
 
 
 def test_launch_once_then_result():
@@ -126,7 +133,7 @@ def test_adopt_after_crash():
     R = Repo(); R.set('stage', 'RUNNING')
     rc, out = R.tests(FAKE_CRASH='1'); expect(rc == 9 and len(R.jobs()) == 1, f'the crash: rc {rc}: {out[-500:]}')
     rc, out = R.tests(); expect(rc == 3 and len(R.jobs()) == 1 and 'adopted' in out, f'after a crash the job is adopted: rc {rc}, {len(R.jobs())} jobs: {out[-800:]}')
-    shutil.rmtree(R.r / '.git/ys_paid_runs'); (R.r / 'sessions/costs.csv').unlink()      # the record itself lost (a fresh clone)
+    shutil.rmtree(R.r / '.git/ys_paid_runs'); (R.r / 'sessions/costs.csv').unlink(missing_ok=True); shutil.rmtree(R.r / '.git/ys_records')      # the record itself lost (a fresh clone)
     rc, out = R.tests(); expect(rc == 3 and len(R.jobs()) == 1, f'a lost record: taken over from the hub: rc {rc}, {len(R.jobs())} jobs: {out[-800:]}')
     R.set('stage', 'COMPLETED'); rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'and its result read: rc {rc}: {out[-500:]}')
 

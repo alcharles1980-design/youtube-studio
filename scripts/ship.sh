@@ -5,6 +5,13 @@
 # and has finished green. It is a convention that the hooks and the protection back up, not a lock against an admin.
 #
 #   bash scripts/ship.sh "<title>" [--body-file FILE] [--no-merge] [--checks-changed "<reason>"] [--no-review-check "<reason>"]
+#   ... --review-after "<what you checked>"        small low-risk change: ship on GitHub's tests, fresh review AFTER the merge (limits and the debt record:
+#                                                  scripts/review_after.py; Albert, 23 Dec 2026)
+#   ... --train FILE                               only from scripts/ship_train.sh: a train/ branch of reviewed branches (FILE lists them)
+# Exit 0 shipped, 1 stopped. SHIP_VERDICT_FILE (set by scripts/ship_train.sh): "red" or "checks" is written there when THIS code failed its tests or
+# checks, and nothing for any other stop (queue, network, main red).
+# No cloud suite is needed after a merge of main: GitHub's check on the pull request tests the branch merged with main, and that is the gate (23 Dec 2026).
+# The cloud suite is for builders, before hand-off.
 #   bash scripts/ship.sh --resume                  carry on from where a run stopped (waiting, merging, main's run); runs no local test
 #   bash scripts/ship.sh --disarm                  switch this branch's auto-merge off (a cut-off ship left it on; pushes are refused until then)
 #   bash scripts/ship.sh --disarm --force-local-clear   LAST RESORT, GitHub cannot confirm: clears the local block only (see the PR page first)
@@ -46,11 +53,14 @@ CHECK_NAME="validate-agent-team"
 REQUIRED="test"            # the one job main's protection requires (.github/workflows/validate.yml, docs/SHIPPING.md)
 RESUME_CMD="bash scripts/ship.sh --resume"
 die() { echo "ship: STOPPED: $*" >&2; exit 1; }
+# (never for a red main: that is not this code, and splitting a train would not help)
+MAINRED=0
+verdict() { [ $MAINRED = 1 ] || [ -z "${SHIP_VERDICT_FILE:-}" ] || echo "$1" > "$SHIP_VERDICT_FILE"; }
 # soft: a local-step failure. A real ship stops at the first one (die); --preflight records it and goes on, so ONE run lists every failure.
-soft() { if [ "$PREFLIGHT" = 1 ] || [ "${COLLECT:-0}" = 1 ]; then FAILS+=("$*"); echo "ship: PREFLIGHT FAIL: $*" >&2; else die "$*"; fi; }
+soft() { if [ "$PREFLIGHT" = 1 ] || [ "${COLLECT:-0}" = 1 ]; then FAILS+=("$*"); echo "ship: PREFLIGHT FAIL: $*" >&2; else verdict checks; die "$*"; fi; }
 loud() { echo "ship: !!! $* !!!" >&2; }
 
-TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0; PREFLIGHT=0; DISARM=0; FAST=0; COLLECT=0; FAILS=(); FORCE=0; PREP=0; PR_HEAD=""; PR_MSHA=""; NOREVIEW=""; NOREVIEW_SET=0; KEEP=0; PR_OPEN=0; FIXMAIN=""
+TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0; PREFLIGHT=0; DISARM=0; FAST=0; COLLECT=0; FAILS=(); FORCE=0; PREP=0; PR_HEAD=""; PR_MSHA=""; NOREVIEW=""; NOREVIEW_SET=0; AFTER=""; TRAIN=""; PRNUM=""; RERAN=" "; RERUN_RID=""; RERUN_ATT=0; KEEP=0; PR_OPEN=0; FIXMAIN=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --body-file) BODYFILE="${2:-}"; [ -f "$BODYFILE" ] || die "--body-file needs an existing file"; shift 2 ;;
@@ -62,6 +72,8 @@ while [ $# -gt 0 ]; do
     --preflight) PREFLIGHT=1; shift ;;
     --preflight-fast) PREFLIGHT=1; FAST=1; shift ;;
     --checks-changed) REASON="${2:-}"; [ -n "$REASON" ] || die "--checks-changed needs the reason in words"; REASON_SET=1; shift 2 ;;
+    --review-after) AFTER="${2:-}"; [ "$(wc -w <<<"$AFTER")" -ge 5 ] || die "--review-after needs what you checked yourself, in words (at least five)"; shift 2 ;;
+    --train) TRAIN="${2:-}"; [ -f "$TRAIN" ] || die "--train needs the train list file (scripts/ship_train.sh writes it)"; TRAIN=$(cd "$(dirname "$TRAIN")" && pwd)/$(basename "$TRAIN"); shift 2 ;;
     --no-review-check) NOREVIEW="${2:-}"; [ -n "$NOREVIEW" ] || die "--no-review-check needs the reason in words"; NOREVIEW_SET=1; shift 2 ;;
     --fix-red-main) FIXMAIN="${2:-}"; [ "$(wc -w <<<"$FIXMAIN")" -ge 3 ] || die "--fix-red-main needs the reason in words (at least three)"; shift 2 ;;
     -h|--help) awk 'NR > 1 { if (!/^#/) exit; print }' "$0"; exit 0 ;;
@@ -78,6 +90,9 @@ BRANCH=$(git branch --show-current)
 HEAD0=$(git rev-parse HEAD)      # the commit that is reviewed and checked; only this one is pushed
 same_head() { [ "$(git rev-parse HEAD)" = "$HEAD0" ] || die "HEAD moved during this ship (checked $HEAD0, now $(git rev-parse HEAD)): a commit landed after the review and check. Nothing was pushed. Review the new code and ship again."; }
 case "$BRANCH" in main|master) die "you are on $BRANCH. Work on a branch, then ship it." ;; esac
+[ -z "$TRAIN" ] || [[ "$BRANCH" == train/* ]] || die "--train is only for a train/ branch made by scripts/ship_train.sh (you are on $BRANCH)"
+[ -z "$TRAIN" ] || [ -z "$AFTER$NOREVIEW" ] || die "--train takes no --review-after or --no-review-check: every branch in a train has its own review"
+[ -z "$AFTER" ] || [ -z "$NOREVIEW" ] || die "--review-after and --no-review-check do not go together"
 SLUG=$(echo "$BRANCH" | tr '/ ' '--')
 GITDIR=$(git rev-parse --absolute-git-dir)
 COMMONDIR=$(cd "$(git rev-parse --git-common-dir)" && pwd)      # shared by every worktree: .githooks/pre-push reads the record from here
@@ -212,7 +227,7 @@ elif [ $PREFLIGHT = 0 ] && [ ! -f scripts/agents.py ]; then echo "ship: scripts/
 
 # Finished sessions that are already on main move to sessions/archive/ with this ship (22 Dec 2026: the bot that pushed this to main itself
 # would be refused by branch protection). Never this branch's own session, never main's; only a session whose copy on main says it is done.
-if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -d sessions/active ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then
+if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && [ -d sessions/active ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then
   git fetch -q origin main 2>/dev/null || true
   ARCHIVED=""
   for f in sessions/active/*.md; do
@@ -232,10 +247,12 @@ if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -d sessions/active ] && [ -z "$(gi
   fi
 fi
 
-if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; fi
+if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; fi
 [ $PREFLIGHT = 0 ] || prepare_dry
 
-git fetch -q origin main 2>/dev/null || true
+if ! git fetch -q origin main 2>/dev/null; then
+  [ -z "$AFTER" ] || die "--review-after needs main as it is now (the record of reviews owed), and git fetch origin main failed"
+fi
 BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)
 [ -n "$BASE" ] || die "cannot find where this branch left main (no origin/main here and it could not be fetched). Check: git fetch origin main"
 
@@ -248,7 +265,7 @@ changed_checks() {
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
            scripts/ship.sh scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
            pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
-           .githooks/pre-push scripts/ship_state.jq; do
+           .githooks/pre-push scripts/ship_state.jq scripts/merge_main.py scripts/merge_main.sh scripts/ship_train.sh scripts/review_after.py; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs
@@ -271,12 +288,29 @@ fi
 # --- state kept between runs (inside .git) ---
 # wait_run SHA EVENT -> 0 green, 1 red, 2 timeout, 3 main turned red while GitHub holds the merge, 4 the armed PR merged or its head left SHA (PR_HEAD),
 # 5 the pull request run of SHA was cancelled (two polls in a row, so a run being replaced is not read as one). A missing run (or a missing run for EVENT) keeps waiting; it never passes.
+# 6 the pull request cannot be merged (a conflict with main: GitHub runs nothing for it, so waiting is pointless; 23 Dec 2026: a ship waited 30 minutes on one).
+# A red run whose failed jobs all broke in their SETUP (apt or pip on a slow mirror), before any test, is re-run once by itself (23 Dec 2026).
+setup_only_failure() {  # setup_only_failure RUN_ID -> 0 when every failed job (the gate job "test" aside) failed before its first test
+  local jobs id step log n=0
+  jobs=$($GH api "repos/$REPO/actions/runs/$1/jobs?per_page=100" 2>/dev/null) || return 1
+  while IFS=$'\t' read -r id step; do
+    [ -n "$id" ] || continue
+    n=$((n + 1))
+    case "$step" in "Set up "*|"Run actions/checkout"*|"Run sudo apt-get"*) continue ;; esac
+    log=$($GH api "repos/$REPO/actions/jobs/$id/logs" 2>/dev/null) || return 1
+    grep -q 'repo_ci: setup' <<<"$log" && ! grep -q 'repo_ci: python3 ' <<<"$log" || return 1      # repo_ci.sh prints the test line only after setup
+  done < <(jq -r --arg g "$REQUIRED" '.jobs[]? | select(.name != $g and (.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "cancelled"))
+             | [.id, ([.steps[]? | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "cancelled") | .name][0] // "?")] | @tsv' <<<"$jobs" 2>/dev/null)
+  [ $n -gt 0 ]
+}
 WAIT_LAST=""
 wait_run() {
-  local sha="$1" ev="$2" end=$(( $(date +%s) + TIMEOUT )) json v rid rstat lastp=0 now j canc=0
+  local sha="$1" ev="$2" end=$(( $(date +%s) + TIMEOUT )) json v rid rstat lastp=0 now j canc=0 att
   while :; do
+    j=""; [ "$ev" != pull_request ] || [ -z "$PRNUM" ] || j=$(pr_json "$PRNUM")      # one read a poll, for both questions below
+    ! jq -e '.merged != true and (.mergeable == false or .mergeable_state == "dirty")' >/dev/null 2>&1 <<<"${j:-null}" || return 6
     if [ -n "$ARMED" ] && [ "$ev" = pull_request ]; then      # a push that beat the guard moves the head, cancels SHA's run, and GitHub merges the new one on green
-      j=$(pr_json "$ARMED"); PR_MSHA=""; PR_HEAD=$(jq -r '.head.sha // empty' <<<"$j" 2>/dev/null)
+      PR_MSHA=""; PR_HEAD=$(jq -r '.head.sha // empty' <<<"$j" 2>/dev/null)
       [ -z "$PR_HEAD" ] || [ "$PR_HEAD" = "$sha" ] || return 4
       PR_MSHA=$(jq -r 'if .merged == true then .merge_commit_sha // empty else empty end' <<<"$j" 2>/dev/null); [ -z "$PR_MSHA" ] || return 4
     fi
@@ -286,6 +320,17 @@ wait_run() {
     json=$($GH api "repos/$REPO/actions/runs?head_sha=$sha&per_page=100" 2>/dev/null) || json=""
     read -r v rid rstat <<<"$(jq -r --arg n "$CHECK_NAME" --arg ev "$ev" -f scripts/ship_state.jq <<<"$json" 2>/dev/null)" || v="unreadable"
     [ -n "$v" ] || v="unreadable"
+    if [ "$v" = red ] && [ -n "$rid" ]; then
+      att=$(jq -r --arg id "$rid" '[.workflow_runs[]? | select((.id | tostring) == $id) | .run_attempt // 1][0] // 1' <<<"$json" 2>/dev/null); att=${att:-1}
+      if [ "$rid" = "$RERUN_RID" ] && [ "$att" -le "$RERUN_ATT" ]; then v="pending"      # GitHub has not started the second try yet
+      elif [[ "$RERAN" != *" $ev "* ]] && setup_only_failure "$rid"; then
+        RERAN="$RERAN$ev "
+        if $GH run rerun "$rid" --repo "$REPO" --failed >/dev/null 2>&1; then
+          loud "run $rid failed only in its setup step (no test had started): the failed job(s) are being re-run, once"
+          RERUN_RID="$rid"; RERUN_ATT="$att"; end=$(( $(date +%s) + TIMEOUT )); v="pending"
+        else loud "run $rid failed only in its setup step, but it could not be re-run from here (gh run rerun $rid --failed)"; fi
+      fi
+    fi
     case "$v" in
       green) return 0 ;;
       red) return 1 ;;
@@ -349,10 +394,13 @@ main_gate() {  # main_gate: stop here unless main may be merged onto
   esac
 }
 holds_turn() { [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-holds "$BRANCH" $$; }
+dirty_text() { echo "PR $1 has a merge conflict with main, so GitHub will not run its check. merge main: bash scripts/merge_main.sh , then ship again."; }
 merge_and_wait() {  # merge_and_wait PR SHA
   local PR="$1" SHA="$2" rc RESP MSHA mg AUTO=0 end head j
   mg=$(pr_json "$PR" | jq -r 'if .mergeable == false then "false" else "ok" end' 2>/dev/null || true)
-  [ "$mg" != "false" ] || die "PR $PR has a merge conflict with main, so GitHub will not run its check. Merge main into the branch (git fetch origin main && git merge origin/main), fix the conflict, then ship again."
+  [ "$mg" != "false" ] || die "$(dirty_text "$PR")"
+  [ "$(pr_json "$PR" | jq -r '.mergeable_state // ""' 2>/dev/null)" != dirty ] || die "$(dirty_text "$PR")"
+  PRNUM="$PR"
   if pr_armed "$PR"; then
     if [ $MERGE = 1 ]; then AUTO=1; arm_record "$PR"; else arm_record "$PR"; disarm "$PR" || die "--no-merge, but auto-merge of PR $PR is still on (above)."; fi
   elif [ $MERGE = 1 ] && auto_ready; then
@@ -372,7 +420,8 @@ merge_and_wait() {  # merge_and_wait PR SHA
   fi
   echo "ship: waiting for $CHECK_NAME on $SHA (up to $(mins) min)"
   wait_run "$SHA" pull_request; rc=$?
-  [ $rc = 1 ] && { red_hint "$SHA"; exit 1; }
+  [ $rc = 1 ] && { red_hint "$SHA"; verdict red; exit 1; }
+  [ $rc = 6 ] && die "$(dirty_text "$PR")"
   if [ $rc = 3 ]; then
     MSHA=$(merged_sha "$PR" "$SHA"); [ -z "$MSHA" ] || merged_now "$PR" "$MSHA"
     die "not merged: $(red_main_text "${WAIT_MAIN#red }")"
@@ -435,7 +484,11 @@ if [ $RESUME = 1 ]; then
   LOCAL=$(git rev-parse HEAD)
   [ "$LOCAL" = "$PSHA" ] || die "this folder is at $LOCAL but PR $PR is at $PSHA. Push or pull so they match (the check must be for the exact commit), or run a full ship.sh."
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || RARGS+=(--no-review-check "$NOREVIEW")
-  [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-review "${RARGS[@]}" || die "not merged: no fresh review (above)."
+  if [ "$(state_get REVIEWAFTER)" = "$PSHA" ]; then loud "review-after ship: no review yet; it is recorded as owed in ops/review_debt.csv"
+  else
+    [ ! -f "$(state_get TRAIN)" ] || RARGS=("$BRANCH" --train "$(state_get TRAIN)")
+    [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-review "${RARGS[@]}" || die "not merged: no fresh review (above)."
+  fi
   [ "$(git rev-parse HEAD)" = "$PSHA" ] || die "HEAD moved while resuming: not merged."
   state_set PR "$PR"; state_set SHA "$PSHA"      # this is now the checked commit (it may be newer than the cut-off run's)
   echo "ship: resuming PR $PR at $PSHA (no local tests are run again)"
@@ -469,8 +522,12 @@ PY
 fi
 echo "ship: disk ok ($FREEGB GB free)"
 # A fresh review of the code as it is now (21 Dec 2026). The one that judges is scripts/agents.py (ship-review).
-if [ -f scripts/agents.py ]; then
+if [ -n "$AFTER" ]; then
+  if RV=$(python3 scripts/review_after.py check --base origin/main 2>&1); then loud "REVIEW AFTER THE MERGE: $AFTER"
+  else soft "$RV"; fi
+elif [ -f scripts/agents.py ]; then
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || [ $PREFLIGHT = 1 ] || RARGS+=(--no-review-check "$NOREVIEW")
+  [ -z "$TRAIN" ] || RARGS+=(--train "$TRAIN")
   if ! RV=$(python3 scripts/agents.py ship-review "${RARGS[@]}" 2>&1); then
     if [ $PREFLIGHT = 1 ]; then echo "ship: NOTE (a real ship will refuse): $RV"; else soft "$RV"; fi
   else echo "$RV"; fi
@@ -479,25 +536,28 @@ fi
 MS=$(main_state)
 case "$MS" in
   green) echo "ship: main's last finished run is green" ;;
-  red*) if [ -n "$FIXMAIN" ]; then loud "main is red and this ship is declared its repair: $FIXMAIN"; else soft "$(red_main_text "${MS#red }")"; fi ;;
+  red*) if [ -n "$FIXMAIN" ]; then loud "main is red and this ship is declared its repair: $FIXMAIN"; else MAINRED=1; soft "$(red_main_text "${MS#red }")"; fi ;;
   *) loud "main's latest run could not be read; it is checked again before the merge" ;;
 esac
 # The retro fingerprint FIRST (17 Dec 2026): it costs a second and is the failure that ended three ships after the 2-minute tests. The same rule as session.sh end:
 # the newest retro line of this branch carries the fingerprint of the work as it is now, or nothing changed since the session started.
-if [ -f scripts/fingerprint.sh ] && [ -f .claude/hooks/lib.sh ] && [ -d learning/retros ] && [ "${SHIP_NO_RETRO_CHECK:-0}" != 1 ] && [ -f "learning/retros/$SLUG.jsonl" ]; then
+[ -z "$TRAIN" ] || loud "a train: no session, retro, state or handoff check of its own (each branch in it passed its review); GitHub runs every test"
+if [ -z "$TRAIN" ] && [ -f scripts/fingerprint.sh ] && [ -f .claude/hooks/lib.sh ] && [ -d learning/retros ] && [ "${SHIP_NO_RETRO_CHECK:-0}" != 1 ] && [ -f "learning/retros/$SLUG.jsonl" ]; then
   FPNOW=$(bash scripts/fingerprint.sh "$PWD" 2>/dev/null)
   FPSTART=$( ( source .claude/hooks/lib.sh; cat "$(marker_file)" 2>/dev/null ) || echo unknown)
   FPRETRO=$(tail -n 1 "learning/retros/$SLUG.jsonl" 2>/dev/null | python3 -c "import sys,json
 try: print(json.loads(sys.stdin.read()).get('fingerprint',''))
 except Exception: print('')" 2>/dev/null)
+  [ -z "$FPRETRO" ] || ! grep -qxF "$FPRETRO $FPNOW" "learning/carried/$SLUG.txt" 2>/dev/null || FPRETRO="$FPNOW"      # carried over a merge of main (scripts/merge_main.sh)
   [ "$FPNOW" = "$FPRETRO" ] || [ "$FPNOW" = "$FPSTART" ] || soft "the newest retro (learning/retros/$SLUG.jsonl) was written for different work than the repo holds now (retro fingerprint ${FPRETRO:-none}, now $FPNOW). Write the retro again for the work as it is:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then commit it."
 fi
-if [ -f scripts/state.py ]; then
+if [ -n "$TRAIN" ]; then :
+elif [ -f scripts/state.py ]; then
   python3 scripts/state.py check >/dev/null 2>&1 || soft "state is stale: run python3 scripts/state.py write, commit, then ship again (or: bash scripts/ship.sh --prepare)."
 else echo "ship: scripts/state.py is not in this copy: the state check was NOT run"; fi
 # The retro belongs to the work, so it goes in BEFORE the merge. A retro on this branch = a retro line added on this branch with real
 # content (task and outcome filled in), in a new retro file, in learning/retros/<branch>.jsonl, or naming this branch.
-if [ -d learning/retros ] && [ "${SHIP_NO_RETRO_CHECK:-0}" != 1 ]; then
+if [ -z "$TRAIN" ] && [ -d learning/retros ] && [ "${SHIP_NO_RETRO_CHECK:-0}" != 1 ]; then
   OK=$(BASE="$BASE" BRANCH="$BRANCH" SLUG="$SLUG" python3 - <<'PY'
 import json, os, subprocess
 base, branch, slug = os.environ["BASE"], os.environ["BRANCH"], os.environ["SLUG"]
@@ -515,7 +575,7 @@ PY
 )
   [ "$OK" = yes ] || soft "no retro on this branch (a retro line with a task and an outcome, added on this branch). Write it, commit it, ship again:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then  python3 scripts/learn.py"
 elif [ "${SHIP_NO_RETRO_CHECK:-0}" = 1 ]; then loud "SHIP_NO_RETRO_CHECK=1: the retro check is skipped"; fi
-if [ -f scripts/handoff_check.py ]; then
+if [ -z "$TRAIN" ] && [ -f scripts/handoff_check.py ]; then
   HCO=$(python3 scripts/handoff_check.py --before-push --skip state 2>&1) || soft "handoff check failed (python3 scripts/handoff_check.py --before-push): $(echo "$HCO" | grep -E '^ *FAIL' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
 fi
 if [ -f scripts/evals.py ]; then
@@ -549,7 +609,7 @@ COLLECT=0
 if [ ${#FAILS[@]} -gt 0 ] && { [ $FAST = 1 ] || [ $PREFLIGHT = 0 ]; }; then
   echo "FAST CHECKS FAILED: ${#FAILS[@]} failure(s); nothing was pushed:" >&2
   i=0; for f in "${FAILS[@]}"; do i=$((i + 1)); echo "  $i. $f" >&2; done
-  exit 1
+  verdict checks; exit 1
 fi
 if [ $FAST = 1 ]; then echo "FAST PREFLIGHT OK: every quick step passed; state.py and session end were not run (bash scripts/ship.sh --preflight, or ship)"; exit 0; fi
 
@@ -561,13 +621,15 @@ if [ -n "$TESTCMD" ]; then
   bash -c "$TESTCMD" || soft "the repo check failed. Fix it (re-run: $TESTCMD)."
   step_clean "the repo check" "$TESTCMD"
 else echo "ship: no local test suite; GitHub runs every test on the pushed commit and the merge waits for it"; fi
-if [ -f scripts/state.py ]; then
+if [ -n "$TRAIN" ]; then :
+elif [ -f scripts/state.py ]; then
   python3 scripts/state.py check || soft "state is stale: run python3 scripts/state.py write, commit, then ship again (or: bash scripts/ship.sh --prepare)."
   step_clean "state.py check" "python3 scripts/state.py check"
 else echo "ship: scripts/state.py is not in this copy: the state check was NOT run"; fi
 
 SESSION_CMD="${SHIP_SESSION_CMD:-}"
-if [ -n "$SESSION_CMD" ]; then loud "SHIP_SESSION_CMD is set: the end-of-session checks are replaced by: $SESSION_CMD"
+if [ -n "$TRAIN" ]; then SESSION_CMD=""
+elif [ -n "$SESSION_CMD" ]; then loud "SHIP_SESSION_CMD is set: the end-of-session checks are replaced by: $SESSION_CMD"
 elif [ -f scripts/session.sh ]; then SESSION_CMD="bash scripts/session.sh end"
 else echo "ship: scripts/session.sh is not in this copy: the end-of-session checks were NOT run"; fi
 if [ -n "$SESSION_CMD" ]; then
@@ -579,9 +641,16 @@ if [ $PREFLIGHT = 1 ]; then
   if [ ${#FAILS[@]} -eq 0 ]; then echo "PREFLIGHT OK: every local step passed; nothing was pushed (run: bash scripts/ship.sh \"<title>\")"; exit 0; fi
   echo "PREFLIGHT FAILED: ${#FAILS[@]} failure(s); nothing was pushed:" >&2
   i=0; for f in "${FAILS[@]}"; do i=$((i + 1)); echo "  $i. $f" >&2; done
-  exit 1
+  verdict checks; exit 1
 fi
 same_head
+if [ -n "$AFTER" ]; then      # the debt is committed with what it is owed for, so it reaches main with the change
+  python3 scripts/review_after.py record "$HEAD0" "$AFTER" --base origin/main || die "the review debt could not be recorded: nothing was pushed"
+  if [ -n "$(git status --porcelain -- ops/review_debt.csv)" ]; then
+    git add -- ops/review_debt.csv && git commit -qm "review-after: review owed for $HEAD0" -- ops/review_debt.csv || die "the review debt could not be committed: nothing was pushed"
+    HEAD0=$(git rev-parse HEAD)
+  fi
+fi
 SHA="$HEAD0"
 found=$(find_pr); OLD=${found% *}; [ -n "$OLD" ] || OLD="$ARMED"
 if [ -n "$OLD" ] && { [ -n "$ARMED" ] || pr_armed "$OLD"; }; then
@@ -601,6 +670,13 @@ NO REVIEW CHECK for this ship. Reason: $NOREVIEW"
 [ -z "$FIXMAIN" ] || BODY="$BODY
 
 SHIPPED ONTO A RED MAIN as its repair. Reason: $FIXMAIN"
+[ -z "$AFTER" ] || BODY="$BODY
+
+REVIEW AFTER THE MERGE (ops/review_debt.csv). Self-check: $AFTER"
+[ -z "$TRAIN" ] || BODY="$BODY
+
+TRAIN of reviewed branches:
+$(cat "$TRAIN")"
 BODY="$BODY
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
@@ -613,5 +689,6 @@ if [ -z "$PR" ]; then
 fi
 PR_OPEN=1
 state_set PR "$PR"; state_set SHA "$SHA"; state_set PHASE pushed
+state_set REVIEWAFTER "${AFTER:+$SHA}"; state_set TRAIN "$TRAIN"
 echo "ship: pull request $PR  (if this run is cut off:  $RESUME_CMD)"
 merge_and_wait "$PR" "$SHA"

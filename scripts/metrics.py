@@ -48,10 +48,9 @@ if fails: print("  skill problems: " + ", ".join(f"{k} {v}" for k, v in fails.mo
 if agents: print("  agents used: " + ", ".join(f"{a} {n}" for a, n in agents.most_common(8)))
 if blocks: print("  top guardrail hits: " + "; ".join(f"{b[:60]} ×{n}" for b, n in blocks.most_common(5)))
 
-cost_file = ROOT / "sessions/costs.csv"
-if cost_file.exists():
-    with open(cost_file) as fh:
-        c = [r for r in csv.DictReader(fh) if (t := ts(r.get("utc", ""))) and t >= since]
+sys.path.insert(0, str(ROOT / "pipeline/qa")); import spend      # the rows of every work copy (scripts/records.py)
+c = [r for r in spend.read(root=ROOT) if (t := ts(r.get("utc", ""))) and t >= since]
+if c:
     tot = sum(float(r.get("actual_usd") or r.get("est_usd") or 0) for r in c)
     by = Counter()
     for r in c: by[r["service"]] += float(r.get("actual_usd") or r.get("est_usd") or 0)

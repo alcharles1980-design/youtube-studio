@@ -655,10 +655,11 @@ check('G1: armed and merged at the checked commit while the run still reads pend
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = setup(td); guard(work)
     g_(work, 'push', '-q', '--no-verify', 'origin', 'feat/x')
-    (work / 'scripts/repo_ci.sh').write_text(f"printf 'PR=7\\nAUTO=1\\n' > {work}/.git/ship-state-feat-x\n"); (work / '.agent-team.yaml').write_text('test: true\n')
+    (work / 'tests').mkdir(exist_ok=True)      # one of the hook's quick checks: the record turns AUTO=1 while it runs
+    (work / 'tests/test_append_only.py').write_text(f"open(r'{work}/.git/ship-state-feat-x', 'w').write('PR=7\\nAUTO=1\\n')\n")
     g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'next step')
     r = run_in(work, ['git', 'push', '-q', 'origin', 'feat/x'])
-    check('G1: armed during the hook\'s repo test: the push is refused and origin does not move', r.returncode != 0 and 'auto-merge is on' in r.stderr and remote_head(work) == head, r.stdout + r.stderr)
+    check('G1: armed during the hook\'s checks: the push is refused and origin does not move', r.returncode != 0 and 'auto-merge is on' in r.stderr and remote_head(work) == head, r.stdout + r.stderr)
 
 # G2: --resume records the commit it now checks
 with armed_repo() as (td, work, head):
