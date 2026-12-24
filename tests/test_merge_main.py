@@ -102,6 +102,7 @@ if reg.returncode == 0:
     (wt / 'code.py').write_text('a = 9\n'); sh(wt, 'git', 'add', '-A'); r = sh(wt, 'git', 'commit', '-qm', 'outside', AGENT_ID='b1')
     check('the lease check still refuses a file outside its lease', r.returncode != 0 and 'outside what b1 holds' in r.stdout + r.stderr, r.stdout + r.stderr)
 else: check('registering the stand-in builder', False, reg.stdout + reg.stderr)
+shutil.rmtree(b.td, ignore_errors=True)
 # during a merge of main a builder may not delete a branch-only file, or edit the answers file, outside its lease
 for what in ('delete', 'asks'):
     b = Box(); b.put('theirs.py', 't\n'); b.put('ops/asks.yaml', 'a\n'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n'))
@@ -161,6 +162,41 @@ shutil.rmtree(b.td, ignore_errors=True)
 b = Box(); b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: b.add(COSTS, 'main-cost'))
 b.g('update-ref', 'refs/remotes/origin/main', 'HEAD~1'); b.g('config', 'remote.origin.fetch', '+refs/heads/feat/*:refs/remotes/origin/feat/*'); r = b.merge()
 check('main is fetched by name', r.returncode == 0 and 'main-cost' in b.read(COSTS), r.stdout + r.stderr)
+shutil.rmtree(b.td, ignore_errors=True)
+
+# a file somebody makes while the conflict is open is left alone and named
+b = Box(); b.put('code.py', 'a = 3\n'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); b.merge()
+b.put('code.py', 'a = 23\n'); b.g('add', 'code.py'); b.put('sessions/active/other-chat.md', 'x\n'); b.put('code.py.orig', 'x\n'); r = b.merge('--continue')
+left = b.g('ls-files', '-o', '--exclude-standard').split()
+check('files made while the conflict was open are not swept in', r.returncode == 0 and {'sessions/active/other-chat.md', 'code.py.orig'} <= set(left) and 'code.py.orig' in r.stdout, r.stdout + r.stderr + str(left))
+shutil.rmtree(b.td, ignore_errors=True)
+# taking main's whole copy of a line file does not lose the branch's rows without a word
+b = Box(); b.add(COSTS, 'mine-cost'); b.put('code.py', 'a = 3\n'); b.save('mine'); b.on_main(lambda: (b.add(COSTS, 'main-cost'), b.put('code.py', 'a = 2\n'))); b.merge()
+b.g('checkout', 'MERGE_HEAD', '--', '.'); r = b.merge('--continue')
+check('--continue stops when a row this branch added is gone', r.returncode == 1 and 'mine-cost' in r.stderr, r.stdout + r.stderr)
+r = b.merge('--continue', '--dropped-ok'); check('and goes on when told it is meant', r.returncode == 0, r.stdout + r.stderr)
+shutil.rmtree(b.td, ignore_errors=True)
+# an earlier hand merge in git's order is put right in the same run, also when main did not touch the file this time
+b = Box(); rows_both(b); b.g('merge', '-q', '--no-edit', 'origin/main'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); r = b.merge()
+check('one run is enough after an earlier hand merge', r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr + b.read(COSTS))
+r = b.merge(); check('the next run changes nothing', 'nothing to do' in r.stdout, r.stdout + r.stderr)
+shutil.rmtree(b.td, ignore_errors=True)
+
+# the same when this merge needed --continue
+b = Box(); rows_both(b); b.g('merge', '-q', '--no-edit', 'origin/main'); b.put('code.py', 'a = 3\n'); b.save('mine code'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); b.merge()
+b.put('code.py', 'a = 23\n'); b.g('add', 'code.py'); r = b.merge('--continue')
+check('--continue also puts an earlier hand merge right', r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr + b.read(COSTS))
+shutil.rmtree(b.td, ignore_errors=True)
+# conflict marks left in a page are not committed
+for name in ('docs/x.md', 'ops/x.yaml'):
+    b = Box(); b.put('code.py', 'a = 3\n'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); b.merge(); head = b.g('rev-parse', 'HEAD')
+    b.put('code.py', 'a = 23\n'); b.put(name, '<<<<<<< HEAD\na\n=======\nb\n>>>>>>> origin/main\n'); b.g('add', '-A'); r = b.merge('--continue')
+    check(f'conflict marks left in {name} stop the commit', r.returncode == 1 and name in r.stderr and b.g('rev-parse', 'HEAD') == head, r.stdout + r.stderr)
+    b.put(name, 'Title\n=======\nsettled\n'); b.g('add', '-A'); r = b.merge('--continue'); check(f'and an underlined heading is not a mark ({name})', r.returncode == 0, r.stdout + r.stderr)
+    shutil.rmtree(b.td, ignore_errors=True)
+# origin unreachable: nothing is merged
+b = Box(); b.add(COSTS, 'mine-cost'); b.save('mine'); head = b.g('rev-parse', 'HEAD'); b.g('remote', 'set-url', 'origin', str(b.td / 'gone.git')); r = b.merge()
+check('origin unreachable is refused', r.returncode == 1 and 'nothing was merged' in r.stderr and b.g('rev-parse', 'HEAD') == head, r.stdout + r.stderr)
 shutil.rmtree(b.td, ignore_errors=True)
 
 print('\n'.join(fails) if fails else 'merge_main ok'); sys.exit(1 if fails else 0)
