@@ -9,6 +9,9 @@ state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update 
       (video_budget_usd, month_budget_usd): many launches under the limit are not unlimited.
   The logged spend is read by scripts/engine.py's own functions (video_spend, month_spend): one way of counting, and no environment variable or flag can point it at
   another file. The three numbers are always printed: logged for the video, logged for the month, this launch's worst case.
+  REPO TEST RUNS (Albert, 24 Dec 2026, 16:42 ET: "Make test budget 20"): spend booked under TEST_LINE ('repo-checks': the suite and test-file runs of pipeline/cloud_checks.py)
+  is judged against its OWN line, ops/engine.json test_month_budget_usd ($20) a calendar month, counted as the month budget is counted, and NOT against the video budget. The run
+  limit and the month budget hold for it as for everything else, and its spend still counts toward the month budget. The printed line names the limits that applied.
   A recorded approval is a row of memory/APPROVALS.md for THIS video, answered yes, dated today or yesterday (scripts/clock.py), whose box text names a spend ($) at or above
   the worst case, AND which scripts/approve.py's own check holds for (approve.row_problem: the same words are on that video's status.md in Albert's written form).
   A row typed into the ledger alone is refused with a line that says to use `approve.py record`. This file never writes the ledger. There is no environment override:
@@ -26,6 +29,7 @@ def _run_limit():
     if v <= 0: raise SystemExit(f'REFUSED: ops/engine.json run_limit_usd is {v}: it must be above 0')
     return v
 LIMIT = _run_limit()
+TEST_LINE = 'repo-checks'      # the name paid repo test runs are booked under (pipeline/cloud_checks.py REPO_VIDEO is this name): their own line, not a video's budget
 PRICE_H = {'t4-small': 0.40, 'a100-large': 2.50}        # Hugging Face Jobs, dollars an hour (a100-large: the lead's figure, about $2.50)
 MAX_TIMEOUT = 4 * 3600
 
@@ -71,23 +75,37 @@ def approval_problem(video, phrase, worst, rows, today, verify=None):
     return None
 
 
+def _test_budget(s):
+    """Albert's line for repo test runs, dollars a calendar month: ops/engine.json test_month_budget_usd, the ONE place the figure is written. Missing or not a number: refused."""
+    try: v = float(s['test_month_budget_usd'])
+    except (ValueError, KeyError, TypeError) as e: raise SystemExit(f'REFUSED: ops/engine.json test_month_budget_usd is not a number ({type(e).__name__}): the money guard needs Albert\'s budget for repo test runs')
+    if v <= 0: raise SystemExit(f'REFUSED: ops/engine.json test_month_budget_usd is {v}: it must be above 0')
+    return v
+
+
 def logged(video, today):
-    """-> (dollars logged for the video, dollars logged this month, video budget, month budget): scripts/engine.py's own functions and settings."""
+    """-> (dollars logged for the video, dollars logged this month, video budget, month budget): scripts/engine.py's own functions and settings.
+    For TEST_LINE the first is what is logged for repo test runs THIS MONTH (the same rows and the same adder, pipeline/qa/spend.py, held to the month) and the third is their line."""
     import engine
-    s = engine.settings()
-    return (engine.video_spend(video) if video else 0.0), engine.month_spend(today.strftime('%Y-%m'))[1], float(s['video_budget_usd']), float(s['month_budget_usd'])
+    s = engine.settings(); month = today.strftime('%Y-%m'); ms = engine.month_spend(month)[1]
+    if video == TEST_LINE:
+        sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend
+        return spend.spend(video=video, month=month, rows=engine.cost_rows()), ms, _test_budget(s), float(s['month_budget_usd'])
+    return (engine.video_spend(video) if video else 0.0), ms, float(s['video_budget_usd']), float(s['month_budget_usd'])
 
 
 def check(worst, video, approval='', rows=None, today=None, verify=None, spent=None):
     """-> (message or None, line of the three numbers). None = the run may go ahead. `rows`, `today`, `verify` and `spent` ((video $, month $, video budget, month budget))
-    are for tests; by default the ledger, the clock, approve.row_problem and the logged spend are read from this repo."""
+    are for tests; by default the ledger, the clock, approve.row_problem and the logged spend are read from this repo. For TEST_LINE `spent` is as logged() gives it
+    (repo test runs this month, month $, the test line, month budget) and the words say so."""
     if today is None:
         import clock; today = clock.today()
     vs, ms, vb, mb = spent if spent is not None else logged(video, today)
-    nums = f"logged for this video ${vs:.2f}, logged this month ${ms:.2f}, this launch's worst case ${worst:.2f} (limits: ${LIMIT:.2f} a run, ${vb:.2f} a video, ${mb:.2f} a month)"
+    what, line, name = ('repo test runs this month', f'${vb:.2f} a month for repo test runs', 'test budget for the month') if video == TEST_LINE else ('this video', f'${vb:.2f} a video', 'video budget')
+    nums = f"logged for {what} ${vs:.2f}, logged this month ${ms:.2f}, this launch's worst case ${worst:.2f} (limits: ${LIMIT:.2f} a run, {line}, ${mb:.2f} a month)"
     why = []
     if worst > LIMIT + 1e-9: why.append(f'its worst case ${worst:.2f} is above the ${LIMIT:.2f} limit')
-    if video and vs + worst > vb + 1e-9: why.append(f'${vs:.2f} already logged for this video plus ${worst:.2f} would pass the ${vb:.2f} video budget')
+    if video and vs + worst > vb + 1e-9: why.append(f'${vs:.2f} already logged for {what} plus ${worst:.2f} would pass the ${vb:.2f} {name}')
     if ms + worst > mb + 1e-9: why.append(f'${ms:.2f} already logged this month plus ${worst:.2f} would pass the ${mb:.2f} month budget')
     if not why: return None, nums
     if rows is None:

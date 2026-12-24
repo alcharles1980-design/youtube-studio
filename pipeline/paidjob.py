@@ -177,7 +177,8 @@ def _row(rec, kind, text, **kv):
 
 
 def guard(worst, video, approval='', skip=()):
-    """spend_guard on the worst case, with every job that has no ACTUAL row yet counted at its worst case. Jobs of other worktrees are counted too: their rows are in another ledger. -> the line of numbers; raises Stop."""
+    """spend_guard on the worst case, with every job that has no ACTUAL row yet counted at its worst case. Jobs of other worktrees are counted too: their rows are in another ledger. -> the line of numbers; raises Stop.
+    Repo test runs (spend_guard.TEST_LINE) have their own line for the calendar month, so their jobs are counted for it as jobs are counted for the month budget: this month's, and every open one."""
     import clock, spend_guard
     today = clock.today(); vs, ms, vb, mb = spend_guard.logged(video, today)
     here = ROOT / 'sessions/costs.csv'
@@ -187,8 +188,9 @@ def guard(worst, video, approval='', skip=()):
         if not r.get('actual_written'): return max(0.0, r['worst'] - (r['est'] if _in(here, r['tag']) else 0.0))
         return 0.0 if r.get('root') == str(ROOT) or _in(here, r['tag']) else float(r.get('actual_usd') or 0)
     rs = [r for r in records() if r['tag'] not in skip]
-    mine = sum(extra(r) for r in rs if r['video'] == video)
-    month = sum(extra(r) for r in rs if not r.get('actual_written') or r['created'][:7] == today.strftime('%Y-%m'))
+    this_month = lambda r: not r.get('actual_written') or r['created'][:7] == today.strftime('%Y-%m')
+    mine = sum(extra(r) for r in rs if r['video'] == video and (video != spend_guard.TEST_LINE or this_month(r)))
+    month = sum(extra(r) for r in rs if this_month(r))
     msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + mine, ms + month, vb, mb))
     if msg: raise Stop(msg + '\n' + nums + '\nNothing was uploaded or launched.')
     return nums

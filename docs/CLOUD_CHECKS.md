@@ -52,7 +52,7 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 - A launch takes no heavy lock (Q12): nothing heavy runs on this machine, so a check can start while a render holds it. `tests/test_heavy_lock.py` `NO_LOCK_LAUNCHERS` names it, and stops excusing it if `cloud_checks.py` ever starts a browser, ffmpeg or tesseract.
 - A commit must be pushed first. Uncommitted work is not checked.
 - A dead or broken job is not retried by itself: read the message, then `--again`.
-- A pictures run is booked to the video, so it counts against the video budget; other checks are booked to `repo-checks`.
+- A pictures run is booked to the video, so it counts against the video budget; other checks are booked to `repo-checks`, which has its own line: $20 a calendar month (`ops/engine.json` `test_month_budget_usd`; Albert, 24 Dec 2026), not the video budget. The $3 run limit and the $40 month budget hold for them too, and their spend counts toward the $40.
 - The ESTIMATE and ACTUAL rows change `sessions/costs.csv` (tracked): run `python3 scripts/engine.py board --write` (the board shows the month's spend) and commit both, or the next repo check fails on a stale board.
 - Python in the job is the image's (suite and tests 3.14 as CI, pictures 3.12), not the workspace's 3.13. Python packages are not version-pinned beyond the requirements files.
 - `scripts/ship.sh` does not use this yet.

@@ -85,7 +85,7 @@ class Repo:
         self.hub = self.d / 'hub'; self.hub.mkdir(); fake = self.d / 'fake/huggingface_hub'; fake.mkdir(parents=True); (fake / '__init__.py').write_text(FAKE)
 
     def engine(self, **kw):
-        d = dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, paid_jobs='on'); d.update(kw)
+        d = dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, test_month_budget_usd=20, paid_jobs='on'); d.update(kw)
         (self.r / 'ops/engine.json').write_text(json.dumps(d))
 
     def run(self, *a, **env):
