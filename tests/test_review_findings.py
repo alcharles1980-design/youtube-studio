@@ -707,7 +707,7 @@ def test_finding_K2B_sweep_report(t):
 def test_finding_K2B_sweep_numbers(t):
     d = box(t); today = datetime.date(2026, 3, 20)
     rf.append_rows([
-        row('review', 'p', 1, '2026-03-10', verdict='FAIL', report='p_1a', lines=50), row('review', 'p', 1, '2026-03-18', verdict='PASS', report='p_1b', lines=20),
+        row('review', 'p', 1, '2026-03-18', verdict='FAIL', report='p_1a', lines=50), row('review', 'p', 1, '2026-03-10', verdict='PASS', report='p_1b', lines=20),
         row('finding', 'p', 1, '2026-03-10', report='p_1a', id='one', label='REAL', kind='logic'),
         row('review', 'p', 2, '2026-03-19', verdict='FAIL'),      # a FAIL with no REAL row is still a failed round
         row('finding', 'p', 2, '2026-03-19', id='two', label='REAL', kind='logic'), row('review', 'p', 3, '2026-03-19', verdict='FAIL'),
