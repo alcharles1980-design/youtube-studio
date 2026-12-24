@@ -82,7 +82,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<this folder>/script.md`
 3. Re-voice (next section), then re-render.
 
-**The voice** (Chatterbox "voice D" at the R13 settings, four takes a line, about $0.65; the full steps are `pipeline/voice/README.md`)
+**The voice** (Chatterbox "voice D" at the R13 settings, four takes a line; estimates: about $0.65 for ~63 joined passages, about $1.50 for ~160 one-sentence lines; the full steps are `pipeline/voice/README.md`)
 1. `python pipeline/voice/prep_lines.py content/<this folder>/script.md content/<this folder>/voice/lines.json`
 2. `python pipeline/voice/launch_job.py <prefix> content/<this folder>/voice/lines.json` (dry run prints the cost), then `--go`: one voice round,
    all four takes of every line, scored in the jobs. A new version: the same command; a line is kept when its

@@ -20,6 +20,16 @@ def safe_upload(upload, what, tries=3, wait=10, log=lambda m: print(m, flush=Tru
     msg = f'UPLOAD {what}: gave up after {tries} tries; the job went on (the next upload carries these lines too)'
     log(msg)
     return False
+def save_waiting(upload, what, wait=float(os.environ.get('SAVE_WAIT_S','60'))):
+    """A dataset that refuses commits (429: an hourly limit) is waited out while this job's own time lasts, so finished audio is not lost and
+    voiced again. The last 7 minutes are kept for the scoring; any other error goes the usual way (safe_upload, then the job fails)."""
+    until = T0 + float(os.environ.get('TIMEOUT') or 1800) - 420
+    while time.time() < until:
+        try: upload(); return True
+        except Exception as e:
+            if '429' not in str(e): break
+            print(f'UPLOAD {what}: the dataset refuses commits (429); trying again', flush=True); time.sleep(wait)
+    return safe_upload(upload, what, tries=5, last=True)
 # The voice engine is PINNED (13 Dec 2026): Resemble AI archived Chatterbox in 2026 and no longer maintains it, so nothing may
 # change under us. 0.1.7 (released 26 Mar 2026) and the weights revision below are what made the pilot's approved voice.
 # Change either only through a blind test and Albert's yes (QUALITY_STANDARD section 5; pipeline/voice/README.md "The pin").
@@ -51,6 +61,7 @@ LINES_SHA = hashlib.sha256(open(f'{PFX}/lines.json','rb').read()).hexdigest()
 shutil.copyfile(f'{PFX}/fenrir_ref.wav','fenrir_ref.wav')   # the clip uploaded with THIS job, not the latest at the dataset root
 if os.environ.get('REF_SHA256') and hashlib.sha256(open('fenrir_ref.wav','rb').read()).hexdigest()!=os.environ['REF_SHA256']: raise SystemExit('reference clip does not match the launcher\'s sha256: refusing to voice with another clip')
 if not SCORE_ONLY:
+    # >>> synthesis (launch_job.py keys every take by these lines: a change here voices again, a change outside does not)
     import torch, torchaudio
     from chatterbox.tts import ChatterboxTTS
     torch.manual_seed(7)
@@ -74,6 +85,7 @@ if not SCORE_ONLY:
         if not ROUND and (i+1)%25==0 and i+1<len(rows):   # a job that hits its timeout late still gives back what it made (review 05 #15)
             with tarfile.open('partial.tar','w') as t: t.add('wav')
             safe_upload(lambda: upload_file(path_or_fileobj='partial.tar',path_in_repo=f'{PFX}/partial_{TAR}',repo_id=R,repo_type='dataset'),'partial tar after line %d'%(i+1))
+    # <<< synthesis
     mark('synthesis_done')
 else:
     rows=json.load(open(f'{PFX}/lines.json')); os.makedirs('wav',exist_ok=True)
@@ -92,7 +104,7 @@ else:
         for i,key in zip(ROUND,AKEYS):
             os.makedirs(f'casup/{key}',exist_ok=True)
             for s in TAKES: shutil.copyfile(f'wav/{take_file(i,s)}',f'casup/{key}/take_{s}.wav')
-        safe_upload(lambda: upload_folder(folder_path='casup',path_in_repo='cas/voice',repo_id=R,repo_type='dataset'),'takes',tries=5,last=True)
+        save_waiting(lambda: upload_folder(folder_path='casup',path_in_repo='cas/voice',repo_id=R,repo_type='dataset'),'takes')
         mark('takes_uploaded')
     if PICK_ENV.wait(): raise SystemExit('the scoring environment could not be built (see the lines above)')
     mark('pick_env_ready')
@@ -104,7 +116,8 @@ else:
         line=res.get(i)
         if not line or any(not math.isfinite(c[x]) for c in line['takes'] for x in ('acc','clar','lastw','med','live','endr','tail')): bad.append(i); continue
         os.makedirs(f'scoreup/{key}',exist_ok=True)
+        for c in line['takes']: c['sha256']=hashlib.sha256(open(f'wav/{os.path.basename(c["path"])}','rb').read()).hexdigest()      # the audio that was scored
         json.dump(dict(line,scorer=skey,run=os.environ.get('RUN_TAG',''),lines_sha=LINES_SHA,timing=TIMING,cpus=os.cpu_count()),open(f'scoreup/{key}/score_{skey}.json','w'),indent=1)
-    safe_upload(lambda: upload_folder(folder_path='scoreup',path_in_repo='cas/voice',repo_id=R,repo_type='dataset'),'scores',tries=5,last=True)
+    save_waiting(lambda: upload_folder(folder_path='scoreup',path_in_repo='cas/voice',repo_id=R,repo_type='dataset'),'scores')
     if bad: raise SystemExit(f'lines {bad}: no score, or a score that is not a number')
 print('DONE')

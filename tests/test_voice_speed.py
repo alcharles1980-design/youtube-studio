@@ -25,6 +25,9 @@ class _Http(Exception):
     def __init__(self, code): super().__init__(str(code)); self.response = types.SimpleNamespace(status_code=code)
 def upload_file(*, path_or_fileobj, path_in_repo, **k): _put(path_in_repo, path_or_fileobj)
 def upload_folder(*, folder_path, path_in_repo, **k):
+    if path_in_repo == 'cas/voice' and os.environ.get('FAKE_429_SAVES') and _count('saves.json') <= int(os.environ['FAKE_429_SAVES']): raise _Http(429)
+    if os.environ.get('FAKE_EDIT') and path_in_repo.startswith('voice-run/'):      # someone edits the lines file while the round is launching
+        f = pathlib.Path(os.environ['FAKE_EDIT']); f.write_text(f.read_text().replace('It holds.', 'It moved.'))
     for f in pathlib.Path(folder_path).rglob('*'):
         if f.is_file(): _put(path_in_repo + '/' + f.relative_to(folder_path).as_posix(), f)
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, revision=None, **k):
@@ -47,6 +50,7 @@ class HfApi:
         n = _count('asks.json')
         if n <= int(os.environ.get('FAKE_429', '0')): raise _Http(429)
         jobs = _load('jobs.json', [])
+        if os.environ.get('FAKE_REFUSE_AFTER') and len(jobs) >= int(os.environ['FAKE_REFUSE_AFTER']): raise _Http(402)
         if os.environ.get('FAKE_DIE_AFTER') and len(jobs) >= int(os.environ['FAKE_DIE_AFTER']): os._exit(9)
         j = dict(id='%024x' % (len(jobs) + 1), labels=k['labels'], env=k['env'], command=k['command'], timeout=k['timeout'], flavor=k['flavor']); jobs.append(j); _save('jobs.json', jobs); return _job(j)
     def list_jobs(self, labels=None, **k):
@@ -72,7 +76,9 @@ class ChatterboxTTS:
     def from_local(cls, *a): return cls()
     def prepare_conditionals(self, *a, **k): pass
     def generate(self, say, **k):
+        import os
         n = int(re.search(r'\\d+', say).group()); s = torch.seed[0]
+        if os.environ.get('FAKE_GEN_FAIL') == str(n): raise RuntimeError('this line cannot be voiced')
         w = np.full(32000, 0.2, np.float32); w[0] = (n + 1) / 1000; w[1] = (110 + (s * 37) % 90) / 1000
         return w
 ''',
@@ -176,7 +182,7 @@ class Repo:
 def test_round_end_to_end():
     R = Repo()
     rc, out = R.launch()
-    expect(rc == 0 and 'dry run' in out and '4 jobs' in out and not R.jobs(), f'dry run of a round: {rc} {out[-500:]}')
+    expect(rc == 0 and 'dry run' in out and '4 jobs' in out and 'about $' in out and not R.jobs(), f'dry run of a round: {rc} {out[-500:]}')
     rc, out = R.launch('--go'); jobs = R.jobs()
     expect(rc == 0 and len(jobs) == 4, f'a round of 4 jobs: {rc} {len(jobs)} {out[-800:]}')
     if len(jobs) != 4: return
@@ -434,16 +440,92 @@ def test_shards():
     expect(12 * lj.ROUND_TIMEOUT / 3600 * lj.PRICE_H <= 3 and lj.SETUP_MIN + 8 * 4 * lj.TAKE_S / 60 < lj.ROUND_TIMEOUT / 60 / 1.2, 'the default round must fit its own timeout and the run limit')
 
 
-def test_a_change_to_the_synthesis_must_raise_the_audio_rule():
-    """finished audio is found by key: a change to how a take is made must change AUDIO_RULE, or old audio would be served as new"""
-    sys.path.insert(0, str(ROOT / 'pipeline/voice')); import launch_job as lj, hashlib, re
-    # the path is built in parts: job_full.py runs only on a GPU job (tests/test_machinery_deps.py)
-    src = (ROOT / 'pipeline' / 'voice' / 'job_full.py').read_text()
-    made = '\n'.join(l.strip() for l in src.splitlines() if re.search(r'manual_seed|m\.generate|prepare_conditionals|torchaudio\.save|from_local|EXAG|chatterbox-tts', l))
-    got = (lj.AUDIO_RULE, hashlib.sha256(made.encode()).hexdigest()[:12])
-    expect(got == AUDIO_PIN, f'the synthesis lines of job_full.py or AUDIO_RULE changed: {got}; if the sound changed raise AUDIO_RULE, then update AUDIO_PIN')
+def test_every_input_of_a_take_changes_its_key():
+    sys.path.insert(0, str(ROOT / 'pipeline/voice')); import launch_job as lj
+    rows = [dict(text=f'Line {i}.', say=f'Line {i}.') for i in range(3)]; files = lj.snapshot()
+    key = lambda r=rows, seeds=lj.ROUND_SEEDS, exag='0.65', cfg='0.35', f=files: [k['audio'] for k in lj.line_keys(r, seeds, exag, cfg, f)[1]]
+    base = key()
+    job = files['job_full.py'].decode(); mark = lj.MARKS[1]
+    said = [dict(rows[0], say='Line 0!')] + rows[1:]
+    for what, got in (('the spoken text', key(said)[:1]), ('the row', key([rows[1], rows[0], rows[2]])[:1]), ('the seeds', key(seeds='2000,3000,4001')), ('exag', key(exag='0.7')), ('cfg', key(cfg='0.4')),
+                      ('the reference clip', key(f=dict(files, **{'fenrir_ref.wav': b'another'}))), ('a new line in the synthesis', key(f=dict(files, **{'job_full.py': job.replace('    ' + mark, '    w=w*0.5\n    ' + mark).encode()}))),
+                      ('a changed seed line', key(f=dict(files, **{'job_full.py': job.replace('manual_seed(7)', 'manual_seed(8)').encode()})))):
+        expect(all(a != b for a, b in zip(got, base)), f'{what} must change the audio key')
+    for name in ('CB_VERSION', 'CB_REPO', 'CB_REV', 'IMAGE', 'FLAVOR'):
+        old = getattr(lj, name); setattr(lj, name, old + 'x'); got = key(); setattr(lj, name, old)
+        expect(all(a != b for a, b in zip(got, base)), f'{name} must change the audio key')
+    expect(key([dict(r, text='Another caption.') for r in rows]) == base and key(f=dict(files, **{'job_full.py': (job + '# later\n').encode()})) == base, 'what does not change the sound must keep the key')
+    a, b = job.split(lj.MARKS[0])[1].split(mark)[0], job
+    for call in ('manual_seed(', 'm.generate(', 'torchaudio.save(', 'from_local(', 'prepare_conditionals(', 'hf_hub_download(CB_REPO'):
+        expect(a.count(call) == b.count(call) > 0, f'{call} must stand inside the synthesis marks of job_full.py')
     for name, want in (('CHATTERBOX_VERSION', lj.CB_VERSION), ('CHATTERBOX_REV', lj.CB_REV), ('CHATTERBOX_WEIGHTS', lj.CB_REPO)):
-        expect(f"os.environ.get('{name}','{want}')" in src, f'{name}: job_full.py and launch_job.py pin different engines')
+        expect(f"os.environ.get('{name}','{want}')" in job, f'{name}: job_full.py and launch_job.py pin different engines')
+
+
+def test_a_line_that_failed_twice_waits_however_it_is_split():
+    R = Repo(); R.go(); jobs = R.jobs()
+    for j in jobs: R.work(j, FAKE_GEN_FAIL='2')
+    rc, out = R.go(); new = R.jobs()[4:]
+    expect(rc == 0 and len(new) == 1, f'the first retry: {rc} {len(new)} {out[-600:]}')
+    if len(new) != 1: return
+    R.work(new[0], FAKE_GEN_FAIL='2'); n = len(R.jobs())
+    for split in ('1', '2', '3'):
+        rc, out = R.go('--jobs-per-seed', split)
+        expect(rc != 0 and 'two failed jobs' in out and len(R.jobs()) == n, f'the third try (split {split}): {rc} {len(R.jobs()) - n} {out[-600:]}')
+    rc, out = R.go('--again'); expect(rc == 0 and len(R.jobs()) == n + 1, f'--again: {rc} {out[-500:]}')
+
+
+def test_a_round_cut_short_does_not_grow():
+    R = Repo(n=63); rc, out = R.go('--jobs-per-seed', '3', FAKE_REFUSE_AFTER='8')
+    expect(rc != 0 and len(R.jobs()) == 8, f'fixture: {rc} {len(R.jobs())} {out[-500:]}')
+    R.records()      # 8 jobs are out: $1.60 held at worst case
+    (R.r / 'ops/engine.json').write_text(json.dumps(dict(run_limit_usd=2.2, video_budget_usd=7.5, month_budget_usd=40, paid_jobs='on')))
+    rc, out = R.go('--jobs-per-seed', '3')
+    expect(rc != 0 and '$1.60 already held' in out and len(R.jobs()) == 8, f'the round, not each part, against the run limit: {rc} {out[-700:]}')
+    (R.r / 'ops/engine.json').write_text(json.dumps(dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, paid_jobs='on')))
+    rc, out = R.go('--jobs-per-seed', '3')
+    expect(rc == 0 and len(R.jobs()) == 12 and R.voiced() == list(range(63)), f'the rest takes the jobs it needs, not twelve more: {rc} {len(R.jobs())} {out[-500:]}')
+
+
+def test_a_line_edited_during_the_launch_changes_nothing():
+    R = Repo(); rc, out = R.go(FAKE_EDIT=str(R.lines))
+    sent = [json.loads((R.hub / 'files' / j['env']['VOICE_PREFIX'] / 'lines.json').read_text()) for j in R.jobs()]
+    expect(rc == 0 and sent and all(r['say'].endswith('It holds.') for x in sent for r in x), f'a job was sent other words than its keys name: {rc} {out[-500:]}')
+
+
+def test_a_dataset_that_refuses_commits_is_waited_out():
+    R = Repo(); R.go()
+    for j in R.jobs()[:1]:
+        rc, out, w = R.work(j, FAKE_429_SAVES='8', SAVE_WAIT_S='0')
+        expect(rc == 0 and list((R.hub / 'files/cas/voice').glob('*/take_base.wav')), f'finished audio was lost to a commit limit: {rc} {out[-700:]}')
+
+
+def test_seeds_are_whole_numbers_each_once():
+    for bad in ('2000,2000,3000', '2000,x,3000', '2000,3000,4000,'):
+        R = Repo(); rc, out = R.go('--seeds', bad)
+        expect(rc != 0 and '--seeds' in out and not R.jobs() and not R.rows(), f'{bad!r}: {rc} {out[-300:]}')
+    R = Repo(); rc, out = R.go('--seeds', '2000, 3000, 4000')
+    expect(rc == 0 and R.jobs() and all(j['env']['SEEDS'] == 'base,2000,3000,4000' for j in R.jobs()), f'spaces: {rc} {out[-300:]}')
+
+
+def test_a_damaged_score_file_or_take_is_refused_and_can_be_mended():
+    R = Repo(); n = R.done_round()
+    f = sorted((R.hub / 'files/cas/voice').glob('*/score_*.json'))[0]; f.write_text(f.read_text()[:50])
+    rc, out = R.collect(); expect(rc != 0 and 'damaged' in out and '--again' in out and not (R.d / 'pick/takes.json').exists(), f'a cut score file: {rc} {out[-500:]}')
+    rc, out = R.go('--again'); new = R.jobs()[n:]
+    expect(rc == 0 and len(new) == 1 and new[0]['env']['SCORE_ONLY'] == '1', f'--again scores it again: {rc} {len(new)} {out[-500:]}')
+    R.finish(new, FAKE_NO_GPU='1'); rc, out = R.collect(); expect(rc == 0, f'and collects: {out[-500:]}')
+    for t in (R.hub / 'files/cas/voice').glob('*/take_*.wav'): t.write_bytes(b'')
+    (R.d / 'pick/takes.json').unlink()
+    rc, out = R.collect(); expect(rc != 0 and 'not the audio that was scored' in out and not (R.d / 'pick/takes.json').exists(), f'emptied takes: {rc} {out[-500:]}')
+
+
+def test_a_long_list_of_files_is_asked_in_blocks():
+    sys.path.insert(0, str(ROOT / 'pipeline/voice')); import launch_job as lj, types
+    asked = []
+    api = types.SimpleNamespace(get_paths_info=lambda repo, paths, **k: (asked.append(len(paths)), [types.SimpleNamespace(path=p) for p in paths])[1])
+    got = lj.present(api, [f'p{i}' for i in range(815)])
+    expect(len(got) == 815 and max(asked) <= 100 and sum(asked) == 815, f'blocks: {asked}')
 
 
 def test_single_is_the_only_one_job_path():
@@ -469,7 +551,6 @@ def test_replay_v4():
     expect(pt.choose(texts, takes) == d['picked'], 'the prosody measures changed a pick')
 
 
-AUDIO_PIN = (1, '731fde3af3a3')
 for name, f in list(globals().items()):
     if name.startswith('test_') and (len(sys.argv) < 2 or name[5:] in sys.argv[1:]): f()
 print('\n'.join(fails) if fails else 'voice round test: all good'); sys.exit(1 if fails else 0)

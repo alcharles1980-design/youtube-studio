@@ -12,18 +12,24 @@
 ## How a round works
 - `launch_job.py P LINES.json [--jobs-per-seed 3] [--go]`: 4 takes x 3 = 12 jobs. Jobs are split by line, not by seed: each makes all four
   takes of its lines, so it can apply the per-line rules (accuracy cut, spoken forms) itself. Same number of takes per job as splitting each seed in three.
-- In the job: synthesis, upload `wav/`, then `pick_takes.py --score` in a Python 3.13 venv with the workspace's package versions, upload `scores.json`.
+- In the job: synthesis, save the takes under `cas/voice/`, then `pick_takes.py --score` in a Python 3.13 venv with the workspace's package versions, save one score file a line.
 - `--collect PICK_DIR --wait`: ACTUAL rows, `pick_takes.choose()` over all scores, download of the picked wavs only.
-- **A job is what it voices** (23 Dec 2026, after review): each line has an audio key (spoken text, row, take seeds, settings, clip, engine,
-  `AUDIO_RULE`); takes are on the dataset under `cas/voice/<key>/`, scores beside them as `score_<scorer key>.json` (scoring code, pins, the line's
-  written text and the dates and names it is listened for). What is finished is asked of the dataset, what is out of the hub's job list, money is
-  booked from the hub's record. A split, prefix, folder name, clone, `--again` or a fix to `job_full.py` never pays for finished audio again; a
-  scorer change runs a score-only t4-small job (the same CPU type as the voice jobs, so scores stay comparable; 252 takes: about 20 min, $0.12).
-- Money: worst case 12 x 30 min x $0.40/h = $2.40 (run limit $3); the whole of what is to be launched is checked as each job is (open jobs at their
-  worst case) before the first; one ESTIMATE and one ACTUAL a job. A download or hub error stops the step and changes nothing. Two machines asking
-  at the same moment both launch, and the younger job cancels itself (a cancelled job with no running time is booked at its worst case, $0.20).
-- Not covered: a job killed at its timeout during synthesis leaves no takes (about 8 of 30 minutes used in trial); after a change to the
-  synthesis lines of `job_full.py`, raise `AUDIO_RULE` or old audio is served (a test watches those lines).
+## One source for each fact (design, 24 Dec 2026, after two failed reviews)
+- **What a job reads:** one snapshot in memory per launch (lines, job script, scorer, clip). Keys are made from those bytes; those bytes are uploaded, to a folder of that launch alone.
+- **What a take is:** a key per line: spoken text, row (the seed comes from it), take seeds, settings, clip, engine, and the bytes of `job_full.py` between its `synthesis` marks. No hand-raised version number.
+- **What is finished / out / failed:** the dataset's files (`cas/voice/<key>/`) and the hub's job list, per line. A line in two failed jobs waits for `--again`, however the lines are split.
+- **What a round costs:** the hub's jobs of these lines (running time once ended, worst case while out) plus the new jobs' worst case, against the run limit, before the first launch. Jobs are sized to the lines left.
+- **Scores:** `score_<scorer key>.json` (scoring code, pins, the line's written text, dates and names listened for), with each take's sha256; collect checks the audio against it.
+- Cost of this design: one comment inside the synthesis marks voices everything again (about $0.6); a comment in the scorer scores everything again (about $0.12); an inserted line voices every later line.
+
+## What that means in use
+- A split, prefix, folder name, clone, `--again` or a change to `job_full.py` outside the marks never pays for finished audio again. A scorer change runs a score-only t4-small job (the same
+  CPU type as the voice jobs, so scores stay comparable; 252 takes: about 20 min, $0.12).
+- Money: a full round's worst case is 12 x 30 min x $0.40/h = $2.40 (run limit $3); one ESTIMATE and one ACTUAL a job. A download or hub error stops the step and changes nothing.
+  Two machines asking at the same moment both launch, and the younger job cancels itself (a cancelled job with no running time is booked at its worst case, $0.20).
+- A dataset that refuses commits (429, 128 an hour): the job waits, up to 7 minutes before its timeout, then fails; **takes not saved by then are voiced and paid for again** (at most $0.20 a job).
+  A voice round makes 3 commits a job (inputs, takes, scores), 36 for 12 jobs; score only, 2 a job.
+- Not covered: a job killed at its timeout during synthesis leaves no takes (about 8 of 30 minutes used in trial); a long refusal of commits (above).
 
 ## Measured (t4-small, job timers)
 | What | Value |

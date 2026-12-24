@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/voice-speed)",
   "objective": "faster production: voice speed-up",
-  "current_task": "cloud-scored voice round as the default: review 1 fixes ready for re-review",
+  "current_task": "cloud-scored voice round as the default: review 2 fixes (V1-V9, W3, W10) ready for review",
   "project": "youtube-studio",
   "branch": "ops/voice-speed",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "re-review of change request 149 (same reviewer confirms W1-W6, a fresh one reads the fix diff). After the main chat logs review voice_review1, add the Fixes: trailers (voice_review1:W1-W7, W9) in an empty commit (the pre-push check refuses them before). Then retro and READY TO SHIP (rule 10). content/_template/status.md still says \"fetch, pick_takes.py\" (file held by another builder). Not yet run: a full 12-job round.",
+  "next_step": "cloud suite on the pushed commit, then review of change request 149. After the main chat logs voice_review1 and voice_review2, add the Fixes: trailers in an empty commit (the pre-push check refuses them before). Then retro and READY TO SHIP (rule 10). No paid voice round until the review passes. Design: docs/VOICE_SPEED.md \"One source for each fact\".",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",
