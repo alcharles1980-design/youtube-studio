@@ -83,7 +83,11 @@ def deliver(folder, file, name, what='', for_review='', upload=None, pre=None, d
     digest, size = sha256(file), file.stat().st_size
     if dry_run:
         return 0, [f'DRY RUN: would upload {file.name} ({size} bytes, sha256 {digest[:12]}) to {repo} {remote}, list it in media.json as {key}, ' + (f'then run pre_albert.py{" --opening" if name.startswith("opening-") else " --render"}.' if ext == '.mp4' else 'and stop (not a video: pre_albert.py is not run).') + ' Nothing was uploaded or written.']
-    upload(file, repo, remote)
+    try: upload(file, repo, remote)
+    except Exception as e:      # the hub is down, slow or refuses: words, never the hub library's traceback
+        status = getattr(getattr(e, 'response', None), 'status_code', None)
+        return 1, [f"deliver: the upload of {name} to {repo} {remote} did not go through ({type(e).__name__}{f', HTTP {status}' if status else ''}: {' '.join(str(e).split())[:140]}). media.json is unchanged, {name} is NOT listed and pre_albert.py was not run: "
+                   f"run the same command again when the hub answers (a file that did arrive is sent again under the same name; nothing is listed twice)."]
     try: m = json.loads(mj_path.read_text()); m.setdefault('files', {})[key] = {'what': what or f'{name}: delivered {clock.day_text()}', 'sha256': digest, 'size': size}      # read again: the upload took minutes and another tool may have added entries
     except (OSError, ValueError, AttributeError, TypeError) as e:
         return 1, [f'deliver: {name} is uploaded ({repo} {remote}), but {mj_path} changed meanwhile and cannot be read now ({type(e).__name__}). It is NOT listed and pre_albert.py was not run: repair media.json and run the same command again']

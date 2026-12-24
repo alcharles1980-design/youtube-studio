@@ -649,6 +649,63 @@ def test_two_narration_commands_at_once_keep_each_other_s_entries():
             assert [l for l in voice_check.check(v, w, 'render')[1] if l.startswith('FAIL')] == [], turn
 
 
+def hub_failures():
+    """three ways the hub fails a call: no connection, no answer in time, an answer with a 5xx status"""
+    class Http(Exception):
+        def __init__(self, status): super().__init__(f'{status} Server Error: Service Unavailable for url: https://huggingface.co/api/x'); self.response = type('R', (), {'status_code': status})()
+    return [ConnectionError('Connection refused'), TimeoutError('The read operation timed out'), Http(503)]
+
+
+def test_a_hub_that_cannot_be_reached_stops_the_narration_command_in_words_and_changes_nothing():
+    """the command a stop prints must never end in the hub library's traceback: both of its hub calls, three kinds of failure each"""
+    import runpy, shlex, huggingface_hub
+    for where in ('get_paths_info', 'create_commit'):
+        for err in hub_failures():
+            v, w, h, b = voiced(); listed_as(v, {'visuals/pic.png': dict(sha256='7' * 64)}); before = (v / 'media.json').read_bytes(); kind = type(err).__name__
+            with World() as W:
+                def down(*a, _e=err, **k): raise _e
+                setattr(W.api, where, down); out = io.StringIO()
+                with Patched((huggingface_hub, 'HfApi', lambda: W.api), (C, 'throttled', lambda api: api), (sys, 'argv', ['cloud_tail.py', 'narration', str(v), str(h), str(b)])), contextlib.redirect_stdout(out):
+                    try: runpy.run_path(str(ROOT / 'pipeline/render/cloud_tail.py'), run_name='__main__'); end = 'the command went on'
+                    except SystemExit as e: end = str(e.code)
+                    except Exception as e: end = f'RAISED {type(e).__name__}: {e}'      # what a person would see as a traceback
+                assert end.startswith('NARRATION: ') and kind in end and 'media.json is unchanged' in end and 'run the same command again when the hub answers' in end, (where, kind, end)
+                assert ('nothing was uploaded' in end) == (where == 'get_paths_info') and ('HTTP 503' in end) == (kind == 'Http'), (where, kind, end)      # after a failed upload the line does not claim more than is known
+                assert (v / 'media.json').read_bytes() == before and not [p for p in W.api.uploaded if '/voice/' in p] and 'narration listed' not in out.getvalue(), (where, kind, W.api.uploaded, out.getvalue())
+    # the same command again, the hub answering: it lists, and sends each file once
+    with World() as W:
+        said = follow('x python3 pipeline/render/cloud_tail.py narration ' + ' '.join(shlex.quote(str(x)) for x in (v, h, b)) + '  ', W)
+        assert 'narration listed' in said and sorted(k for k in listed_files(v) if k.startswith('voice/')) == ['voice/body.wav', 'voice/hook.wav'], said
+
+
+def test_a_hub_that_cannot_be_reached_stops_the_master_command_and_deliver_in_words():
+    import deliver
+    # the master of a finished cloud render: fetched, or a stop that says nothing in the work folder was changed
+    for err in hub_failures():
+        w = pathlib.Path(tempfile.mkdtemp()); (w / 'cloud_tail.json').write_text(json.dumps(dict(key='k' * 16, outputs={'master-1080p.mp4': dict(sha256='5' * 64)})))
+        class Api:
+            def hf_hub_download(self, *a, _e=err, **k): raise _e
+        try: CT.fetch_master(w, Api()); end = 'went on'
+        except SystemExit as e: end = str(e.code)
+        except Exception as e: end = f'RAISED {type(e).__name__}: {e}'
+        assert end.startswith('MASTER: ') and type(err).__name__ in end and 'run the same command again when the hub answers' in end and not (w / 'master-1080p.mp4').exists(), end
+    for text in (None, '', '{}', json.dumps(dict(key='k', outputs={})), '[]'):      # no finished cloud render in that folder
+        w = pathlib.Path(tempfile.mkdtemp())
+        if text is not None: (w / 'cloud_tail.json').write_text(text)
+        try: CT.fetch_master(w, None); end = 'went on'
+        except SystemExit as e: end = str(e.code)
+        except Exception as e: end = f'RAISED {type(e).__name__}: {e}'
+        assert end.startswith('MASTER: ') and 'Nothing was fetched' in end, (text, end)
+    # deliver.py: the upload of a cut fails: words, the list unchanged, the delivery check not run
+    for err in hub_failures():
+        v, w, h, b = fixture(); cut = pathlib.Path(tempfile.mkdtemp()) / 'notes.md'; cut.write_text('notes'); before = (v / 'media.json').read_bytes(); ran = []
+        def upload(local, repo, remote, _e=err): raise _e
+        try: rc, lines = deliver.deliver(v, cut, 'full-v3-notes.md', upload=upload, pre=lambda *a: ran.append(a) or (0, ''))
+        except Exception as e: rc, lines = 'RAISED', [f'{type(e).__name__}: {e}']
+        assert rc == 1 and lines[0].startswith('deliver: the upload of full-v3-notes.md') and type(err).__name__ in lines[0] and 'media.json is unchanged' in lines[0] and 'run the same command again' in lines[0], (rc, lines)
+        assert (v / 'media.json').read_bytes() == before and not ran, lines
+
+
 def test_deliver_keeps_an_entry_added_while_it_uploads():
     import deliver
     v, w, h, b = fixture()

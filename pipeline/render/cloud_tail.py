@@ -76,6 +76,30 @@ def limited(e):
     return status == 429 if status is not None else 'Too Many Requests' in str(e)
 
 
+def hub_error(e):
+    """a hub failure in a few words for a stop line: the kind of error, its HTTP status when it has one, the start of its message"""
+    status = getattr(getattr(e, 'response', None), 'status_code', None)
+    return f"{type(e).__name__}{f', HTTP {status}' if status else ''}: {' '.join(str(e).split())[:140]}"
+
+
+def hub_api():
+    """the hub client of a command a person runs: a missing library is a stop in words"""
+    try: from huggingface_hub import HfApi
+    except ImportError: sys.exit('cloud_tail.py: huggingface_hub is not installed, so the dataset cannot be reached: pip install huggingface_hub. Nothing was changed.')
+    return HfApi()
+
+
+def fetch_master(work, api):
+    """the `master WORK` command: the master of WORK's last cloud render, fetched and compared with the sum the render recorded. Every failure is a stop in words."""
+    work = pathlib.Path(work)
+    try: res = json.loads((work / 'cloud_tail.json').read_text()); key = res['key']; want = res['outputs']['master-1080p.mp4']['sha256']
+    except (OSError, ValueError, KeyError, TypeError) as e: sys.exit(f"MASTER: {work / 'cloud_tail.json'} does not name a finished cloud render with its master ({type(e).__name__}): give the work folder of a finished cloud render. Nothing was fetched.")
+    try: f = _get(api, f'tail/{key}/master-1080p.mp4', work / '_tail/dl')
+    except Exception as e: sys.exit(f"MASTER: tail/{key}/master-1080p.mp4 could not be fetched from the dataset ({hub_error(e)}). Nothing in {work} was changed: run the same command again when the hub answers.")
+    if sha256(f) != want: sys.exit('the master on the hub has other bytes than the render recorded')
+    os.replace(f, work / 'master-1080p.mp4'); media_safe.stamp(work / 'master-1080p.mp4'); shutil.rmtree(work / '_tail/dl', ignore_errors=True); return work / 'master-1080p.mp4'
+
+
 def committed(what, fn):
     """one of the client's own commits: a 429 is waited out (CLIENT_LIMIT_TRIES waits of LIMIT_WAIT_S), a line a minute; anything else is raised at once"""
     for a in range(CLIENT_LIMIT_TRIES + 1):
@@ -411,7 +435,9 @@ def publish_narration(api, video, wavs, beside=True):
     plan = voice_check.list_plan(video, wavs)
     if plan['refuse']: sys.exit(f"NARRATION: {plan['refuse']} Nothing was changed.")
     folder = voice_check.media_folder(mj); repo = voice_check.media_repo(mj, C.REPO); entries = voice_check.listing(video); changed = []; upload = []
-    info = {f.path: getattr(getattr(f, 'lfs', None), 'sha256', None) for f in api.get_paths_info(repo, [folder + 'voice/' + w.name for w in sorted(wavs)], repo_type='dataset')}
+    try: info = {f.path: getattr(getattr(f, 'lfs', None), 'sha256', None) for f in api.get_paths_info(repo, [folder + 'voice/' + w.name for w in sorted(wavs)], repo_type='dataset')}
+    except Exception as e:      # the hub is down, slow or refuses: a stop in words, never the hub library's traceback
+        sys.exit(f"NARRATION: the dataset {repo} could not be asked which narration files it holds ({hub_error(e)}). media.json is unchanged and nothing was uploaded: run the same command again when the hub answers.")
     for w in wavs:
         s = sha256(w); key = f'voice/{w.name}'; entry = dict(what=f'narration ({w.name}), what the renders and the cloud tail read', sha256=s, size=w.stat().st_size)
         there, held = folder + key in info, info.get(folder + key)
@@ -429,7 +455,11 @@ def publish_narration(api, video, wavs, beside=True):
     if upload:
         from huggingface_hub import CommitOperationAdd
         from huggingface_hub.utils import disable_progress_bars; disable_progress_bars()
-        with said('uploading the narration'): committed('the narration', lambda: api.create_commit(repo_id=repo, repo_type='dataset', commit_message=f'narration of {video.name}', operations=[CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(w)) for p, w in upload]))
+        try:
+            with said('uploading the narration'): committed('the narration', lambda: api.create_commit(repo_id=repo, repo_type='dataset', commit_message=f'narration of {video.name}', operations=[CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(w)) for p, w in upload]))
+        except Exception as e:      # after the lines above: what they announce has NOT happened
+            sys.exit(f"NARRATION: the upload to the dataset {repo} did not go through ({hub_error(e)}). media.json is unchanged, so nothing the lines above announce has happened; the hub did not confirm the upload "
+                     f"(if it did arrive, the same command finds those bytes there and sends nothing twice): run the same command again when the hub answers.")
         print('narration uploaded to the dataset: ' + ', '.join(w.name for _, w in upload), flush=True)
     if changed:
         with list_lock(mj):
@@ -586,11 +616,9 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) == 2 and a[0] == 'job': job(a[1])
     elif len(a) >= 3 and a[0] == 'narration' and all(x.endswith('.wav') for x in a[2:]):      # the files named, as a refusal prints them: these bytes and no other
-        from huggingface_hub import HfApi
         v = pathlib.Path(a[1]).resolve(); wavs = [pathlib.Path(os.path.abspath(x)) for x in a[2:]]      # a wrong name, a name twice, a file that is not here: refused by the plan, nothing changed
-        if not publish_narration(C.throttled(HfApi()), v, wavs, beside=False): print('media.json already lists these bytes')
+        if not publish_narration(C.throttled(hub_api()), v, wavs, beside=False): print('media.json already lists these bytes')
     elif len(a) in (2, 3) and a[0] == 'narration':
-        from huggingface_hub import HfApi
         v = pathlib.Path(a[1]).resolve(); w = a[2] if len(a) == 3 else None
         if w and not pathlib.Path(w).is_dir(): sys.exit(f'NARRATION: {w} is neither a run folder nor a .wav file: give the folder that holds voice/, or name each wav in full. Nothing was changed.')      # a mistyped file name must not list the video folder's files instead
         found = {part: voice_check.pick_narration(v, w, part, download=False, listing_it=True) for part in ('hook', 'body')}
@@ -601,11 +629,6 @@ if __name__ == '__main__':
             passed = part == 'hook' and any((pathlib.Path(d) / 'voice/hook.wav').is_file() for d in (v, w) if d)
             print(f'narration: hook.wav is in {where} and was passed over, because media.json lists a mix for this voice: if this hook.wav is a new voice with no mix, delete the voice/hook_mix.wav entry and run this again' if passed
                   else f'narration: no {part} wav in {where}: its entry is left as it is', flush=True)
-        if not publish_narration(C.throttled(HfApi()), v, wavs): print('media.json already lists these bytes')
-    elif len(a) == 2 and a[0] == 'master':
-        from huggingface_hub import HfApi
-        work = pathlib.Path(a[1]); res = json.loads((work / 'cloud_tail.json').read_text()); want = res['outputs']['master-1080p.mp4']['sha256']
-        f = _get(HfApi(), f"tail/{res['key']}/master-1080p.mp4", work / '_tail/dl')
-        if sha256(f) != want: sys.exit('the master on the hub has other bytes than the render recorded')
-        os.replace(f, work / 'master-1080p.mp4'); media_safe.stamp(work / 'master-1080p.mp4'); shutil.rmtree(work / '_tail/dl', ignore_errors=True); print(work / 'master-1080p.mp4')
+        if not publish_narration(C.throttled(hub_api()), v, wavs): print('media.json already lists these bytes')
+    elif len(a) == 2 and a[0] == 'master': print(fetch_master(a[1], hub_api()))
     else: sys.exit(__doc__)
