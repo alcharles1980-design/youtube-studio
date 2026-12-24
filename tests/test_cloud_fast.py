@@ -1,6 +1,6 @@
 """The faster, safer cloud film (23 Dec 2026): a job's timeout survives the slowest measured rate; the job and the waiting client keep printing; the bundles go up in one
 commit; the cloud film is launched before the hook is filmed here. A fake hub, nothing is launched.  Run: python3 tests/test_cloud_fast.py"""
-import contextlib, hashlib, io, json, math, os, pathlib, subprocess, sys, tempfile
+import contextlib, hashlib, io, json, math, os, pathlib, re, subprocess, sys, tempfile, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_harden as H
 T = H.T
@@ -94,11 +94,14 @@ def test_a_second_launch_step_on_an_open_run_creates_no_job():
 def test_the_wait_for_the_heavy_lock_is_not_silent_and_still_gives_up():
     p = T._lock_holder()
     try:
-        with Patched((C, 'LOCK_SAY', 1)):
+        was = getattr(C, 'SAY_EVERY', None); C.SAY_EVERY = 1      # set even where the name is missing, so that code fails on the line it does not print
+        try:
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 try: C.acquire_waiting('a launch', 3, release_at_exit=False); raise AssertionError('took a held lock')
                 except SystemExit as e: assert 'another heavy job' in str(e)
+        finally:
+            if was is not None: C.SAY_EVERY = was
     finally: p.kill(); p.wait()
     assert buf.getvalue().count('a launch: still waiting for another heavy job') >= 1, buf.getvalue()
 
@@ -110,6 +113,67 @@ def test_a_frame_count_that_cannot_be_written_does_not_fail_the_film():
     (d / 'film.py').write_text('import asyncio\nfrom playwright.async_api import Page\nasync def main():\n    for _ in range(25): await Page().screenshot()\n    print("filmed")\nasyncio.run(main())\n')
     r = subprocess.run([sys.executable, '-c', counting, str(d / 'no/such/folder/n'), str(d / 'film.py')], cwd=d, capture_output=True, text=True, env=dict(os.environ, PYTHONPATH=str(d)))
     assert r.returncode == 0 and 'filmed' in r.stdout, r.stderr
+
+
+def change_page(w):
+    """paragraph 0 gets another camera move: its chunk key (and the next one's, which cross-fades from it) changes"""
+    f = w / 'page.html'; t = f.read_text(); assert '"cam": [1, 1.1, 0, 0]' in t; f.write_text(t.replace('"cam": [1, 1.1, 0, 0]', '"cam": [1, 1.3, 0, 0]', 1))
+
+
+def filming_hub(api):
+    """every job the fake hub is asked for films its chunks when it is fetched"""
+    def fetch_job(a, tag, k, work, jobs):
+        (pathlib.Path(work) / 'chunks').mkdir(exist_ok=True)
+        for c in jobs[k]: (pathlib.Path(work) / 'chunks' / f"{c['key']}.mp4").write_bytes(b'film')
+        return len(jobs[k]), [], []
+    return fetch_job
+
+
+def test_an_open_run_of_an_older_page_is_fetched_and_only_the_new_chunks_are_launched():
+    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING')
+    with Patched((C, '_api', lambda: api)):
+        quiet(lambda: C.launch_step(v, w, 'RETRY')); old = T._rec(w); old_keys = {c['key'] for j in old['jobs'] for c in j['chunks']}; n = len(api.launched)
+        change_page(w); now = {c['key'] for c in C.todo(v, w)[1]}; new_keys = now - old_keys; assert new_keys and now & old_keys, 'the change re-films some chunks, not all'
+        assert quiet(lambda: C.launch_step(v, w, 'RETRY'))[0] is True and len(api.launched) == n, 'while the old run is out nothing more is launched'
+        api.stage = 'COMPLETED'
+        with Patched((C, 'fetch_job', filming_hub(api))):
+            _, out = quiet(lambda: C.render_step(v, w, 'RETRY', launched=True))
+    second = T._rec(w); assert second['tag'] != old['tag'] and {c['key'] for j in second['jobs'] for c in j['chunks']} == new_keys, 'only what the old run did not hold'
+    assert not C.todo(v, w)[1], 'every chunk of the current page is filmed when render_step returns'
+    for rec in (old, second):
+        for j in rec['jobs']:
+            rows = [r['what'] for r in ROWS if f"{rec['tag']}_{j['k']} " in r['what']]; assert sum('ESTIMATE' in r for r in rows) == 1 and sum('ACTUAL' in r for r in rows) == 1, rows
+
+
+def test_a_half_launched_run_of_an_older_page_does_not_pay_for_chunks_that_left_it():
+    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING')
+    def crash(*a, **k): raise KeyboardInterrupt
+    with Patched((C, 'ensure_uploaded', crash)):
+        try: quiet(lambda: T._start(w, v, api, n=1))
+        except KeyboardInterrupt: pass
+    old = {c['key'] for j in T._rec(w)['jobs'] for c in j['chunks']}; change_page(w); now = {c['key'] for c in C.todo(v, w)[1]}
+    quiet(lambda: T._start(w, v, api, n=1))
+    sent = {c['key'] for j in T._rec(w)['jobs'] for c in j['chunks']}; assert api.launched and sent == old & now, (sorted(sent), sorted(old - now))
+
+
+def test_a_hub_call_that_hangs_is_not_silent():
+    class Slow:
+        def create_commit(self, **k): time.sleep(2.5); return 'done'
+    was = getattr(C, 'SAY_EVERY', None); C.SAY_EVERY = 1
+    try: r, out = quiet(lambda: C.throttled(Slow()).create_commit())
+    finally:
+        if was is not None: C.SAY_EVERY = was
+    assert r == 'done' and out.count('still waiting: the hub call create_commit') >= 2, out
+
+
+def test_the_worst_cost_of_a_hung_job_is_on_its_row_and_inside_both_limits():
+    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING'); quiet(lambda: T._start(w, v, api, n=2)); rec = T._rec(w); s = C.settings()
+    for j, row in zip(rec['jobs'], [r['what'] for r in ROWS if 'ESTIMATE' in r['what']]):
+        worst = rec['timeouts'][j['k']] / 60 * rec['price'] * C.ATTEMPTS
+        assert f"timeout {rec['timeouts'][j['k']]} s, worst ${worst:.3f}" in row, row
+    film = [dict(i=0, n=60000)]      # twice the longest cut so far, all in one job
+    worst = C.timeouts([10], [film], 4)[0] / 60 * C.PRICE['cpu-upgrade'] * C.ATTEMPTS
+    assert worst < float(s['run_limit_usd']) and worst < float(s['video_budget_usd']), worst
 
 
 def test_a_refused_launch_stops_before_anything_else():

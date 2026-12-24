@@ -19,7 +19,7 @@ default_path "cloud" sends a full render's body chunks here; the paid-job switch
 status, wait, fetch and abandon always work, so an open run can still be looked at and closed.
 The python `huggingface_hub` API does everything. Each job gets ONLY the files its own chunks load, runs the engine's own shoot.py --range, writes env.json and result.json and uploads each chunk
 as it finishes (several at once, sized from the job's CPU quota; ffmpeg / x264 are pinned and checked before filming); whatever was uploaded comes back after a frame count and a playwright check against render_env.json. Image mcr.microsoft.com/playwright/python:v1.66.1-noble; HF_TOKEN is a hidden job secret, never printed."""
-import collections, contextlib, csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, time, traceback
+import collections, contextlib, csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, threading, time, traceback
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 for d in ('..', 'engine', '../imagery', '../qa', '../../scripts'): sys.path.insert(0, str((HERE / d).resolve()))
@@ -46,6 +46,20 @@ _clock = lambda: time.time()
 _CALLS = collections.deque()
 
 
+SAY_EVERY = 50      # seconds between two lines while this process waits (a silent client looks stalled)
+
+
+@contextlib.contextmanager
+def saying(what):
+    """one line every SAY_EVERY seconds for as long as the block runs"""
+    done = threading.Event(); t0 = time.time()
+    def tick():
+        while not done.wait(SAY_EVERY): print(f'still waiting: {what} ({time.time() - t0:.0f} s)', flush=True)
+    t = threading.Thread(target=tick, daemon=True); t.start()
+    try: yield
+    finally: done.set(); t.join()
+
+
 def _throttle():
     while True:
         now = _clock()
@@ -60,7 +74,8 @@ class Throttled:
     def __getattr__(self, name):
         f = getattr(self._api, name)
         if not callable(f): return f
-        def call(*a, **k): _throttle(); return f(*a, **k)
+        def call(*a, **k):
+            with saying(f'the hub call {name}'): _throttle(); return f(*a, **k)      # an upload or a download that hangs prints a line too
         return call
 
 
@@ -68,7 +83,8 @@ def _hf_download(*a, **k):
     import huggingface_hub; return huggingface_hub.hf_hub_download(*a, **k)      # looked up at call time
 
 
-def _download(self, *a, **k): _throttle(); return _hf_download(*a, **k)
+def _download(self, *a, **k):
+    with saying('a download from the hub'): _throttle(); return _hf_download(*a, **k)
 
 
 Throttled.hf_hub_download = _download      # downloads go through the same object and the same count (review 2 row 5)
@@ -399,7 +415,6 @@ def path_log(work, **kv):
 KNOWN = ('SCHEDULING', 'RUNNING', 'COMPLETED', 'ERROR', 'CANCELED', 'DELETED')
 
 
-LOCK_SAY = 50      # seconds of waiting for the heavy lock between two lines
 FETCH_LOCK_WAIT, REGAIN_WAIT = 600, 3600      # seconds a fetch decode, and the render after the cloud step, wait for another heavy job here
 class HeavyBusy(RuntimeError): pass      # another heavy job kept the lock: the job stays unfetched (waiting_lock), it is not a failed download, and neither fetch nor abandon may close the run over it
 
@@ -409,7 +424,7 @@ def acquire_waiting(what, seconds, **kw):
     was = os.environ.get('YS_HEAVY_WAIT'); total = max(float(was or 0), seconds); t0 = time.time()
     try:
         while True:
-            os.environ['YS_HEAVY_WAIT'] = str(max(0.0, min(LOCK_SAY, total - (time.time() - t0))))
+            os.environ['YS_HEAVY_WAIT'] = str(max(0.0, min(SAY_EVERY, total - (time.time() - t0))))
             try: return heavylock.acquire(what, **kw)
             except SystemExit as e:
                 if 'another heavy job' not in str(e) or time.time() - t0 >= total: raise
@@ -587,13 +602,14 @@ def _continue_launch(api, work, rec, launch=True):
     if not launch:
         print(f"run {tag} was left half launched by a crash; a call that only waits never launches. Call run (it re-checks the cache and the budget first) or abandon it: python3 pipeline/render/cloud_render.py abandon --run {tag} --work {work}"); return 1
     _write_estimates(work, rec); changed = False
+    import chunks; now_in_page = {c['key'] for c in chunks.chunk_plan(pathlib.Path(work) / 'page.html')}
     for job in rec['jobs']:
         if job.get('job_id') or job.get('launching') or job['terminal']: continue      # only a job that never began launching can shrink
-        keep = [c for c in job['chunks'] if not _cached(work, c)]
+        keep = [c for c in job['chunks'] if not _cached(work, c) and (c['key'] in now_in_page or c['key'].startswith('parity'))]      # parity's sample chunk has a key of its own
         if len(keep) != len(job['chunks']): job['chunks'] = keep; job['uploaded'] = False; changed = True; job['label'] = hashlib.sha1((rec['video'] + ''.join(c['key'] for c in keep)).encode()).hexdigest()[:12]      # the label follows the chunks the job will film (review 4 row 9)
         if not keep:
             job['terminal'] = job['fetched'] = job['actual_written'] = True; job['stage'] = 'NOT_NEEDED'; job['chunk_status'] = {}
-            cost_row(f"{tag}_{job['k']} ACTUAL (NOT_NEEDED: its chunks were filmed already, never launched) [{rec['video']}]", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
+            cost_row(f"{tag}_{job['k']} ACTUAL (NOT_NEEDED: its chunks were filmed already or left the page, never launched) [{rec['video']}]", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
     if changed: rec['spec_up'] = False
     if not any(not j.get('job_id') and not j['terminal'] for j in rec['jobs']) and not any(j.get('job_id') for j in rec['jobs']):
         rec['state'] = 'closed'; rec['closed_reason'] = 'nothing-to-film'; rec['closed_at'] = now_utc(); save_run(work, rec); print(f'run {tag}: every chunk is cached now; closed, nothing launched, nothing to pay'); return 0
@@ -929,14 +945,22 @@ def render_step(video, work, retry_cmd, launched=False):
     try:
         rc = run(video, work, n, None, 'cpu-upgrade', launch=not launched)      # launched: launch_step made the run; this call only waits and fetches it
         busy = 0; held = rc != 4      # rc 4 = another cloud call (the CLI wait) holds the lock: sleep and ask again, not a stop. Until a call has had the lock, ask with launch=True (cloud review 1 row 10, review 2 row 6)
-        while rc in (3, 4):
-            if rc == 4:
-                busy += 1
-                if busy > 60: rc = 2; break
-                _sleep(20)
-            rc = run(video, work, n, None, 'cpu-upgrade', launch=not held)      # the saved run is continued, never launched again (review 1)
-            if rc != 4: held = True
-        why = f'exit {rc}' if rc else ''
+        relaunched = False; why = ''
+        while True:
+            while rc in (3, 4):
+                if rc == 4:
+                    busy += 1
+                    if busy > 60: rc = 2; break
+                    _sleep(20)
+                rc = run(video, work, n, None, 'cpu-upgrade', launch=not held)      # the saved run is continued, never launched again (review 1)
+                if rc != 4: held = True
+            if rc: why = f'exit {rc}'; break
+            left = todo(video, work)[1] if load_run(work) else []      # no record: there was nothing to film
+            if not left: break
+            if relaunched: why = 'chunks are still missing after a second run'; break
+            # the run that was waited for was launched from an older page (it was still open when the page changed): its chunks are fetched and paid once; only what this page still lacks is launched now
+            print(f"the finished run does not hold {len(left)} chunk(s) of this page (paragraphs {[c['i'] for c in left][:12]}): launching a run for those", flush=True)
+            relaunched = True; rc = run(video, work, n, None, 'cpu-upgrade'); held = rc != 4
     except (Exception, SystemExit) as e:      # a crash in the cloud step still ends with the chunks and the retry command
         traceback.print_exc(); why = f'{type(e).__name__}: {str(e)[:200]}'
     if why: _stopped(video, work, why, retry_cmd)
