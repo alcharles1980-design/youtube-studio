@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# Several reviewed branches, one run of the tests, one merge (Albert, 23 Dec 2026 20:28 ET: "Yes, ship in batches (Recommended)").
+#
+#   AGENT_ID=<your id> bash scripts/ship_train.sh <branch> <branch> ... [--checks-changed "<why>"]
+#   AGENT_ID=<your id> bash scripts/ship_train.sh --ready       every local branch whose recorded PASS review is not on main yet
+# Rhythm (docs/SHIPPING.md): the main chat runs it every 20 minutes while branches are ready, or at once when three are. Nothing schedules it.
+#
+# Run from any clean worktree of this clone. Each branch must have a recorded PASS review that still covers it (scripts/agents.py reviewed).
+# The branches are merged in the order given, with scripts/merge_main.sh's rules, into a train/ branch cut from origin/main in a scratch worktree.
+# A branch that cannot join (no review, a conflict, or a code file that main or an earlier branch also changed) is LEFT OUT and named.
+# Then scripts/ship.sh --train ships it. If GitHub's check (or a local check) is red, the train is split in halves and each half shipped by itself,
+# until the branch that breaks it is alone: it is named, and the others ship. Each try is one more run of the check on GitHub.
+# Exit 0: every branch shipped. 1: some were left out or broke (listed), or the train stopped (queue, network, red main).
+# Test hooks: GH, SHIP_REPO and the other ship.sh hooks pass through.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+ROOT="$PWD"; GH="${GH:-gh}"
+die() { echo "train: STOPPED: $*" >&2; exit 1; }
+BRANCHES=(); SHIPARGS=(); READY=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --checks-changed) [ -n "${2:-}" ] || die "--checks-changed needs the reason in words"; SHIPARGS+=(--checks-changed "$2"); shift 2 ;;
+    --ready) READY=1; shift ;;
+    -*) die "unknown option $1. Usage: bash scripts/ship_train.sh <branch> <branch> ... [--checks-changed \"why\"]" ;;
+    *) BRANCHES+=("$1"); shift ;;
+  esac
+done
+if [ $READY = 1 ]; then
+  git fetch -q origin main || die "git fetch origin main failed"
+  R="$(cd "$(git rev-parse --git-common-dir)" && pwd)/agents/reviews.json"
+  # oldest review first; a branch that is gone, or whose reviewed commit is already on main, is not ready
+  while IFS=' ' read -r b sha; do
+    git rev-parse -q --verify "refs/heads/$b" >/dev/null && ! git merge-base --is-ancestor "$sha" origin/main 2>/dev/null && BRANCHES+=("$b")
+  done < <(jq -r 'to_entries | sort_by(.value.at) | .[] | "\(.key) \(.value.commit)"' "$R" 2>/dev/null)
+  [ ${#BRANCHES[@]} -ge 1 ] || { echo "train: no reviewed branch is waiting"; exit 0; }
+  echo "train: ready: ${BRANCHES[*]}"
+fi
+[ ${#BRANCHES[@]} -ge 1 ] || die "name the branches to ship"
+COMMON=$(cd "$(git rev-parse --git-common-dir)" && pwd)
+TMP=$(mktemp -d); WT="$TMP/train"; N=0
+SHIPPED=(); LEFT=()
+drop() { git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1; rm -rf "$WT"; }
+trap 'drop; rm -rf "$TMP"; git -C "$ROOT" worktree prune >/dev/null 2>&1' EXIT
+trap 'exit 130' INT TERM HUP
+
+# build NAME branch... -> a train/ worktree at $WT, $LIST and ABOARD
+build() {
+  local b sha before why
+  drop
+  git -C "$ROOT" fetch -q origin main || die "git fetch origin main failed"
+  git -C "$ROOT" worktree add -q -b "$NAME" "$WT" origin/main || die "could not make the train worktree"
+  LIST="$COMMON/ship-train-${NAME//\//-}"; : > "$LIST"; ABOARD=()
+  for b in "$@"; do
+    sha=$(git -C "$ROOT" rev-parse -q --verify "refs/heads/$b^{commit}") || { LEFT+=("$b: no such branch here"); continue; }
+    before=$(git -C "$WT" rev-parse HEAD)
+    if ! why=$(cd "$WT" && python3 "$ROOT/scripts/merge_main.py" --from "$sha" --train 2>&1); then
+      git -C "$WT" merge --abort >/dev/null 2>&1; git -C "$WT" reset -q --hard "$before"
+      LEFT+=("$b: it does not merge by itself: $(echo "$why" | tail -n 6 | tr '\n' ' ' | cut -c1-300)"); continue
+    fi
+    echo "$b $sha" >> "$LIST"
+    if ! why=$(cd "$WT" && python3 "$ROOT/scripts/agents.py" ship-review "$NAME" --train "$LIST" 2>&1); then
+      git -C "$WT" reset -q --hard "$before"; sed -i '$d' "$LIST"
+      LEFT+=("$b: $(echo "$why" | tail -n 3 | tr '\n' ' ' | cut -c1-400)"); continue
+    fi
+    ABOARD+=("$b")
+  done
+}
+
+ship_set() {  # ship_set branch...
+  local NAME LIST ABOARD v half
+  N=$((N + 1)); NAME="train/$(TZ=America/New_York date +%m%d-%H%M%S)-$$-$N"
+  build "$@"
+  if [ ${#ABOARD[@]} -eq 0 ]; then git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; return; fi
+  echo "train: $NAME carries: ${ABOARD[*]}"
+  : > "$TMP/verdict"
+  if (cd "$WT" && SHIP_VERDICT_FILE="$TMP/verdict" bash scripts/ship.sh "Train: ${ABOARD[*]}" --train "$LIST" ${SHIPARGS[@]+"${SHIPARGS[@]}"}); then
+    SHIPPED+=("${ABOARD[@]}"); drop; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; rm -f "$LIST"; return
+  fi
+  v=$(cat "$TMP/verdict")
+  [ -n "$v" ] || die "the train $NAME did not ship for a reason that is not its code (above). Shipped so far: ${SHIPPED[*]:-nothing}. The branch is kept: finish it in a worktree of it with  bash scripts/ship.sh --resume , or run the train again."
+  close_pr "$NAME"; drop; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; rm -f "$LIST"
+  if [ ${#ABOARD[@]} -eq 1 ]; then
+    echo "train: ${ABOARD[0]} BREAKS the check by itself on main ($v): it is left out" >&2
+    LEFT+=("${ABOARD[0]}: its ${v} by itself on top of main"); return
+  fi
+  half=$(( (${#ABOARD[@]} + 1) / 2 ))
+  echo "train: the check failed ($v) with ${#ABOARD[@]} branches: splitting to find which" >&2
+  local set_=("${ABOARD[@]}")
+  ship_set "${set_[@]:0:$half}"
+  ship_set "${set_[@]:$half}"
+}
+close_pr() {  # a failed train's pull request and branch on origin are of no further use
+  local repo="${SHIP_REPO:-}" pr
+  [ -n "$repo" ] || repo=$(git -C "$ROOT" remote get-url origin | sed -E 's#^(git@github\.com:|https://([^@/]*@)?github\.com/)##; s#\.git$##')
+  pr=$($GH api "repos/$repo/pulls?head=${repo%%/*}:$1&base=main&state=open" 2>/dev/null | jq -r '.[0].number // empty' 2>/dev/null)
+  [ -z "$pr" ] || $GH api -X PATCH "repos/$repo/pulls/$pr" -f state=closed >/dev/null 2>&1 || echo "train: close pull request $pr by hand" >&2
+  git -C "$ROOT" push -q origin --delete "$1" >/dev/null 2>&1 || true
+}
+
+ship_set "${BRANCHES[@]}"
+echo "train: shipped (${#SHIPPED[@]}): ${SHIPPED[*]:-nothing}"
+[ ${#LEFT[@]} -eq 0 ] || { echo "train: NOT shipped:" >&2; for l in "${LEFT[@]}"; do echo "  - $l" >&2; done; exit 1; }
