@@ -99,6 +99,13 @@ for mj_ in sorted(p for p in (ROOT / 'content').glob('*/media.json') if held(p))
 n = lambda f: len((ROOT / f).read_text().splitlines())
 if n('AGENTS.md') + n('.claude/CLAUDE.md') >= 200: fails.append('AGENTS.md + .claude/CLAUDE.md is 200+ lines: condense')
 if n('memory/MEMORY.md') >= 150: fails.append('memory/MEMORY.md is 150+ lines: condense')
+# memory/MEMORY.md is merge=union (.gitattributes): a merge of main can bring back lines one side moved to ARCHIVE.md, or list a line twice
+# (23 Dec 2026: rules-kb review 6 K1, cloud-tail reviews 3 W1 and the 81069143 merge). Dated lessons live in one place, once.
+_mem = [l for l in (ROOT / 'memory/MEMORY.md').read_text().splitlines() if l.startswith('- 20')]
+_arch = set((ROOT / 'memory/ARCHIVE.md').read_text().splitlines()) if (ROOT / 'memory/ARCHIVE.md').exists() else set()
+_both = [l for l in _mem if l in _arch]; _twice = sorted({l for l in _mem if _mem.count(l) > 1})
+if _both: fails.append(f'memory/MEMORY.md has {len(_both)} dated line(s) already in memory/ARCHIVE.md (a union merge brought them back): delete them from MEMORY.md, e.g. "{_both[0][:70]}"')
+if _twice: fails.append(f'memory/MEMORY.md lists {len(_twice)} dated line(s) twice (a union merge): keep one copy, e.g. "{_twice[0][:70]}"')
 
 # The production engine (channel/ENGINE.md): it must be able to read the repo, the board must be current, no STOP brake on.
 try: json.load(open(ROOT / 'ops/engine.json'))
