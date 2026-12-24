@@ -233,6 +233,34 @@ r = sh(b.w, 'git', 'push', 'origin', 'feat/x'); check('a branch without the tool
 b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.')); (b.w / '.git/shallow').write_text(b.head() + '\n'); r = b.merge('--verify')
 check('a merge with its parents cut off is refused, not passed', r.returncode == 1 and 'shallow' in r.stderr, r.stdout + r.stderr); done(b)
 
+# this branch's own session page stays its own, another chat's is main's; STATE.md takes main's Now block and keeps both hand texts
+OWN, OTHER, STATE = 'sessions/active/feat-x.md', 'sessions/active/other.md', 'projects/p/STATE.md'
+state = lambda now, top='top', end='end': f'{top}\n<!-- NOW:BEGIN -->\n{now}\n<!-- NOW:END -->\n1\n2\n3\n4\n5\n{end}\n'
+b = Box(); b.put(OWN, 'base\n'); b.put(OTHER, 'base\n'); b.put(STATE, state('base')); b.save('s'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+b.put(OWN, 'mine\n'); b.put(OTHER, 'mine\n'); b.put(STATE, state('mine', end='mine-end')); b.save('mine'); b.on_main(lambda: (b.put(OWN, 'theirs\n'), b.put(OTHER, 'theirs\n'), b.put(STATE, state('theirs', top='theirs-top'))))
+r = b.merge(); m = 'HEAD'
+check("own session page kept, the other chat's from main, STATE.md's block from main with both hand texts",
+      r.returncode == 0 and b.read(OWN) == 'mine\n' and b.read(OTHER) == 'theirs\n' and b.read(STATE) == state('theirs', 'theirs-top', 'mine-end'), r.stdout + r.stderr + b.read(OWN) + b.read(OTHER) + b.read(STATE)); done(b)
+# three parents, and a bad merge that is already on main
+b = Box(); b.add(COSTS, 'mine'); b.save('mine')
+for n in ('one', 'two'): b.g('switch', '-q', '-c', n, 'main'); b.put(n, n); b.save(n)
+b.g('switch', '-q', 'feat/x'); b.g('merge', '-q', '--no-edit', 'one', 'two'); r = b.merge('--verify')
+check('a merge of three commits is refused', r.returncode == 1 and 'one branch at a time' in r.stderr, r.stdout + r.stderr); done(b)
+b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.')); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('fetch', '-q', 'origin'); r = b.merge('--verify')
+check('a merge that is already on main is not judged again', r.returncode == 0 and 'checked 0' in r.stdout, r.stdout + r.stderr); done(b)
+# refused before anything: on main, or a merge under way
+b = Box(); b.g('switch', '-q', 'main'); r = b.merge(); check('refused on main', r.returncode == 1 and 'you are on main' in r.stderr, r.stderr); done(b)
+b = Box(); plain(b); b.g('fetch', '-q', 'origin'); sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main'); r = b.merge()
+check('refused while a merge is in progress', r.returncode == 1 and 'already in progress' in r.stderr, r.stdout + r.stderr); done(b)
+# killed just before the branch moved: the stale note is dropped, no generator runs for it
+b = Box(); (b.w / '.git/merge_main_pending').write_text(json.dumps(dict(merge=b.g('rev-parse', 'main').strip(), carried='', untracked=[])))
+b.g('switch', '-q', 'main'); b.put('z', 'z'); b.save('later'); tip = b.head(); b.g('switch', '-q', 'feat/x'); (b.w / '.git/merge_main_pending').write_text(json.dumps(dict(merge=tip, carried='', untracked=[])))
+head0 = b.head(); r = b.merge('--offline'); check('a note for a merge the branch never got is dropped', not (b.w / '.git/merge_main_pending').exists() and b.read('learning/QUEUE.md') in ('', 'feat/x\n'), r.stdout + r.stderr); done(b)
+# the built commit is checked before the branch moves: a building step that loses a row stops there
+b = Box(); plain(b); head0 = b.head()
+r = sh(b.w, sys.executable, '-c', "import sys; sys.path.insert(0, 'scripts'); import merge_main as m; m.agents.union_lines = lambda first, base, other: list(first); sys.exit(m.main([]))")
+check('a built merge that lost a row never reaches the branch', r.returncode == 1 and 'does not hold both sides' in r.stderr and b.untouched(head0), r.stdout + r.stderr); done(b)
+
 # a lesson the union merge brings back is dropped before learn.py can archive it a second time
 b = Box(); b.on_main(lambda: b.put('scripts/learn.py', "import pathlib\nm, a = pathlib.Path('memory/MEMORY.md'), pathlib.Path('memory/ARCHIVE.md')\nL = m.read_text().splitlines()\n"
                  "old = [l for l in L if 'old lesson' in l]\nm.write_text(''.join(l + '\\n' for l in L if l not in old)); a.write_text(a.read_text() + ''.join(l + '\\n' for l in old))\n")); b.g('rebase', '-q', 'main')
