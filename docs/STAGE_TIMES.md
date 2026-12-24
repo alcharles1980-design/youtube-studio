@@ -19,7 +19,8 @@ starting `stagetime:` (or `engine: stage time not recorded`, `step_done: stage t
 
 ## Another machine or a fresh clone
 The log is `ys_stage_times.csv` in the repo's common git folder (never tracked). After a change a copy goes by itself to the Hugging Face
-dataset `Greattests/youtube-studio-media`, `stage_times/<machine>.csv`. `python3 scripts/stagetime.py pull` merges every machine's file.
+dataset `Greattests/youtube-studio-media`, `stage_times/<machine>.csv`, at most once in 15 minutes (`YS_STAGETIME_PUSH_EVERY_S`): the hub
+takes 128 commits an hour and production jobs need them. So the copy can be up to the last quarter hour behind; `push` closes the gap. `python3 scripts/stagetime.py pull` merges every machine's file.
 `push` sends it now. If the copy on its own failed, the next change says so.
 
 ## Limits on waiting

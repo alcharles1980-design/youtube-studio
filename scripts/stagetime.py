@@ -288,7 +288,11 @@ def push_soon():
     if not _may_push(): return
     mark = _pushed_mark()
     if mark.exists() and mark.read_text().startswith('FAILED'):
-        warn(f'the last copy off this machine failed ({mark.read_text()}); trying again. To see why: python3 scripts/stagetime.py push')
+        warn(f'the last copy off this machine failed ({mark.read_text()}). To see why: python3 scripts/stagetime.py push')
+    sent = pathlib.Path(str(LOG) + '.sent')      # one copy a quarter of an hour: the hub limits commits an hour (128), and production jobs need them
+    with _locked():
+        if sent.exists() and time.time() - sent.stat().st_mtime < _seconds('YS_STAGETIME_PUSH_EVERY_S', 900): return
+        sent.write_text(stamp(now()))
     subprocess.Popen([sys.executable, str(pathlib.Path(__file__).resolve()), 'push'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, start_new_session=True)
 
 

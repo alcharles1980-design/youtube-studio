@@ -167,6 +167,18 @@ def test_a_hub_that_is_down_or_hangs_is_given_up_on_and_said():
         finally: stagetime.subprocess.Popen = keep; os.environ['YS_STAGETIME_PUSH'] = 'off'; del os.environ['YS_STAGETIME_REMOTE']
     with_scratch(body)
 
+def test_the_copies_off_this_machine_are_few_however_often_the_log_changes():
+    def body(d):      # the hub takes a limited number of commits an hour, and production jobs need them
+        os.environ['YS_STAGETIME_REMOTE'] = str(d / 'remote'); os.environ['YS_STAGETIME_PUSH'] = ''
+        keep = stagetime.subprocess.Popen; sent = []
+        try:
+            stagetime.subprocess.Popen = lambda *a, **k: sent.append(a)
+            for _ in range(20): stagetime.stop(stagetime.start('x', 'v'))
+            assert len(sent) == 1, len(sent)
+            os.utime(str(stagetime.LOG) + '.sent', (time.time() - 3600,) * 2); stagetime.push_soon(); assert len(sent) == 2, len(sent)
+        finally: stagetime.subprocess.Popen = keep; os.environ['YS_STAGETIME_PUSH'] = 'off'; del os.environ['YS_STAGETIME_REMOTE']
+    with_scratch(body)
+
 def test_the_engine_goes_on_without_the_timing_module():
     import engine
     keep = sys.modules.get('stagetime'); sys.modules['stagetime'] = None      # an import of it now fails
