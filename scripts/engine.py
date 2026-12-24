@@ -37,7 +37,6 @@ TOPICS = CONTENT / 'topics/2026-12-12_first-30-topics.csv'
 GUIDE = ROOT / 'channel/CONTENT_GUIDE.md'
 SETTINGS = ROOT / 'ops/engine.json'
 BOARD = CONTENT / 'BOARD.md'
-COSTS = ROOT / 'sessions/costs.csv'
 DEFAULTS = dict(wip_limit=2, run_limit_usd=3, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=7, formula_share_warn=0.5, channel_created=False,
                 start_without_asking=False, next_topic_asked='', last_policy_check='', policy_check_every_days=60, last_demand_scan='', demand_scan_every_days=31)
 ALBERT = re.compile(r"\*\*Albert|Albert's (final )?yes|by Albert\b", re.I)
@@ -655,8 +654,10 @@ def topics():
     return {int(r['#']): r for r in csv.DictReader(open(TOPICS, newline='')) if r['#'].strip().isdigit()}
 
 
-def cost_rows():
-    return [r for r in csv.DictReader(open(COSTS)) if r.get('project') == 'youtube-studio'] if COSTS.exists() else []
+def cost_rows(tracked=False):
+    """every work copy's cost rows (pipeline/qa/spend.py, scripts/records.py). tracked: only what this checkout's files hold, for tracked pages."""
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend as _spend
+    return _spend.read(root=ROOT, tracked=tracked)
 
 
 def dollars(r):
@@ -668,18 +669,18 @@ def month_spend(month=None):
     """(month, dollars logged for this project in it). No month given: the latest month in the log (for the board,
     which must not change with the calendar). The money brake passes today's month. One counting rule: pipeline/qa/spend.py (21 Dec 2026)."""
     sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend as _spend
-    rows = cost_rows()
+    rows = cost_rows(tracked=month is None)      # no month = the board: a tracked page never depends on another work copy's spend
     if month is None:
         if not rows: return '', 0.0
         month = max(r['utc'][:7] for r in rows)
     return month, _spend.spend(month=month, rows=rows)
 
 
-def video_spend(folder):
+def video_spend(folder, tracked=False):
     """Dollars logged for one video: cost rows whose `what` or `branch` names its folder or its slug. One counting rule: pipeline/qa/spend.py
     (an ESTIMATE stands only until its ACTUAL; a duplicated row counts once; tooling rows never count to a video)."""
     sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend as _spend
-    return _spend.spend(video=folder, rows=cost_rows())
+    return _spend.spend(video=folder, rows=cost_rows(tracked))
 
 
 def albert_queue(from_status):
@@ -741,7 +742,7 @@ def snapshot():
     month, spent = month_spend()
     upcoming = [q['title'] for q in queue[:10]]
     eli5 = sum(bool(ELI5.search(t)) for t in upcoming)
-    for v in vids: v['spent'] = video_spend(v['folder'])
+    for v in vids: v['spent'] = video_spend(v['folder'], tracked=True)
     albert = [(v['folder'], t) for v in vids for t in v.get('albert_waiting', [])]
     queue_albert = albert_queue(albert)
     # Which topic comes next is Albert's to say (PRODUCTION_PROCESS step 0b) unless he has told the engine to follow the launch order.
@@ -850,7 +851,7 @@ def render_board(snap):
     L += ['', '## Brakes and settings (`ops/engine.json`)',
           f"- Videos in production (an open box before the package stage): **{snap['wip']}** of {s['wip_limit']} allowed.",
           f"- A new topic starts: **{'on the launch order, without asking' if s['start_without_asking'] else 'only when Albert says which'}** (`start_without_asking`).",
-          f"- Spend logged for {snap['month'] or 'no month yet'}: **${snap['spent']:.2f}** (a paid run above ${float(s['run_limit_usd']):g} needs his recorded yes; brake at ${s['month_budget_usd']} a month, ${s['video_budget_usd']} a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).",
+          f"- Spend logged for {snap['month'] or 'no month yet'}: **${snap['spent']:.2f}** (a paid run above ${float(s['run_limit_usd']):g} needs his recorded yes; brake at ${s['month_budget_usd']} a month, ${s['video_budget_usd']} a video; the cost records, `docs/RECORDS.md`; a row counts for a video when its `what` names the folder).",
           f"- Title mix of the next {f['of']} topics: **{f['eli5']} use \"Explained Like You're 5\"**" + (' (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix")' if f['of'] and f['eli5'] / f['of'] > s['formula_share_warn'] else '') + '.',
           f"- Last policy re-check: {s['last_policy_check'] or 'never'} (every {s['policy_check_every_days']} days). Last demand scan: {s['last_demand_scan'] or 'never'} (every {s['demand_scan_every_days']} days).", '']
     return '\n'.join(L)
@@ -866,8 +867,9 @@ def brake_items(snap, today=None):
     month, spent = month_spend(today.strftime('%Y-%m'))          # this calendar month, not the last month that happens to be in the log
     if spent >= s['month_budget_usd']: add('STOP', 'month-budget', f"${spent:.2f} logged for {month}: at the monthly brake (${s['month_budget_usd']}); ask Albert before any paid run")
     for v in snap['videos']:
-        if v.get('spent', 0) >= s['video_budget_usd'] and v.get('open'):
-            add('STOP', 'video-budget', f"{v['folder']}: ${v['spent']:.2f} logged for this video, at the per-video brake (${s['video_budget_usd']}); ask Albert before going on with it", v['folder'])
+        spent_now = video_spend(v['folder']) if v.get('open') else 0      # the brake reads every work copy's rows
+        if spent_now >= s['video_budget_usd'] and v.get('open'):
+            add('STOP', 'video-budget', f"{v['folder']}: ${spent_now:.2f} logged for this video, at the per-video brake (${s['video_budget_usd']}); ask Albert before going on with it", v['folder'])
     if not s['channel_created'] and snap['ready_to_upload']:
         add('WARN', 'no-channel', f"no channel yet: {len(snap['ready_to_upload'])} video(s) are at the package or upload stage and cannot be published (channel/LAUNCH.md is Albert's list)")
     for key, every, what, code in (('last_policy_check', 'policy_check_every_days', 'YouTube policy re-check (channel/POLICY.md)', 'policy-recheck-due'),
