@@ -37,7 +37,8 @@ def stats(rows, days, today):
         x = rounds[r['change']].setdefault(int(r['round']), [False, r['date']])
         x[0] |= r['verdict'] == 'FAIL'; x[1] = min(x[1], r['date'])
         size[r['change'], int(r['round'])] = max(size[r['change'], int(r['round'])], int(r['lines'] or 0))
-    changes = {c: v for c, v in rounds.items() if since <= v[min(v)][1]}
+    headless = sorted(c for c, v in rounds.items() if min(v) != 1)      # the first review is not held: nothing is said about its first pass
+    changes = {c: v for c, v in rounds.items() if since <= v[min(v)][1] and min(v) == 1}
     first_pass = [c for c, v in changes.items() if not v[min(v)][0]]
     to_pass = [next(n for n, k in enumerate(sorted(v), 1) if not v[k][0]) for v in changes.values() if any(not x[0] for x in v.values())]
     failed = {c: sum(x[0] for x in v.values()) for c, v in changes.items()}
@@ -64,7 +65,8 @@ def stats(rows, days, today):
                 failed_by_change=dict(sorted(failed.items(), key=lambda x: (-x[1], x[0]))),
                 real=len(mine), early_real=len(both) - len(mine), sized_changes=len(sized), sized_lines=sum(lines[c] for c in sized), real_per_100_lines=ratio(100 * sum(r['change'] in sized for r in real), sum(lines[c] for c in sized)),
                 repeats=sum(again.values()), repeat_share=ratio(100 * sum(again.values()), len(mine), 0), kinds=ranked,
-                gaps=[k['kind'] for k in ranked if k['real'] >= 2 and not k['prevention']])
+                gaps=[k['kind'] for k in ranked if k['real'] >= 2 and not k['prevention']],
+                no_first_review=headless, double_claims=[f'round {n} of {c}: {", ".join(v)}' for (c, n), v in rf.double_claims(past).items()])
 
 
 def cross_check(rows, fix, days, today):
@@ -78,7 +80,7 @@ def cross_check(rows, fix, days, today):
 def text(s, x):
     none = lambda v, unit='': 'no data' if v is None else f'{v:g}{unit}'
     out = [f'Last {s["days"]} days ({s["since"]} to {s["until"]})',
-           f'  First-pass rate: {none(s["first_pass_rate"], "%")} ({s["first_pass"]} of {s["changes"]} changes)',
+           f'  First-pass rate: {none(s["first_pass_rate"], "%")} ({s["first_pass"]} of the {s["changes"]} changes IN THE LEDGER; what it does not count is below)',
            f'  Rounds to the first PASS: {none(s["rounds_to_pass"])} (mean of the {s["passed"]} that passed)',
            f'  Failed rounds per change: {none(s["failed_per_change"])} ({s["failed_rounds"]} in all)' + ('; worst: ' + ', '.join(f'{c} {n}' for c, n in list(s['failed_by_change'].items())[:3] if n) if s['failed_rounds'] else ''),
            f'  REAL findings per 100 changed lines: {none(s["real_per_100_lines"])} ({s["sized_changes"]} of {s["changes"]} changes have a size; {s["sized_lines"]} lines)',
@@ -87,6 +89,10 @@ def text(s, x):
     out += [f'    {k["real"]:3}  {k["kind"]}' + ''.join(f', {k[key]} {word}' for key, word in (('repeats', 'repeats'), ('early', 'early attack'), ('planned', 'with a check planned'), ('reviewer_only', 'reviewer only')) if k[key])
             + ('  [prevention linked]' if k['prevention'] else '') for k in s['kinds']]
     out.append('  Kinds with 2 or more findings and no automatic prevention linked: ' + (', '.join(s['gaps']) or 'none'))
+    if s.get('no_first_review'): out.append(f'  NOT COUNTED as changes (their first review is not in the ledger): {", ".join(s["no_first_review"])}')
+    if s.get('double_claims'): out.append(f'  CONFLICT, two reports claim one round: {"; ".join(s["double_claims"])}')
+    if x.get('not_counted') is None: out.append(f'  REPORTS NOT COUNTED: unknown, {rf.NOT_COUNTED} is not there')
+    elif x['not_counted']: out.append(f'  REPORTS NOT COUNTED ({sum(map(len, x["not_counted"].values()))}; every number above is without them): ' + '; '.join(f'{why}: {", ".join(v)}' for why, v in x['not_counted'].items()))
     if x['missing']: out.append(f'  INCOMPLETE: {len(x["missing"])} saved review(s) in {FIX} are not in the findings ledger: {", ".join(x["missing"])}')
     if x['differs']: out.append(f'  DISAGREE on REAL counts: {"; ".join(x["differs"])}')
     return '\n'.join(out)
@@ -102,7 +108,13 @@ def main(a, root=rf.ROOT):
             else: print(__doc__); return 0 if a[i] in ('-h', '--help') else 1
             i += 1
         rows, fix = rf.read_rows(root), fix_reviews(root)
-        got = [(stats(rows, d, today), cross_check(rows, fix, d, today)) for d in days or [7, 30]]
+        listed, held = rf.not_counted(root), {r['report'] for r in rows}
+        left = None
+        if listed is not None:
+            left = {}
+            for name, why in listed.items():
+                if name not in held: left.setdefault(why, []).append(name)
+        got = [(stats(rows, d, today), dict(cross_check(rows, fix, d, today), not_counted=left)) for d in days or [7, 30]]
     except ValueError as e: print(f'review_stats: REFUSED: {e}', file=sys.stderr); return 1
     except rf.Unreadable as e: print(f'review_stats: CANNOT RUN: {e}', file=sys.stderr); return 2
     print(json.dumps([dict(s, **x) for s, x in got], indent=1) if js else '\n\n'.join(text(s, x) for s, x in got))

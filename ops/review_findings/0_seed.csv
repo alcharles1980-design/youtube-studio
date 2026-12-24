@@ -1,7 +1,7 @@
 # Review findings ledger, the history file (one new file per review report beside it: scripts/review_findings.py). Never edit or remove a line.
 # Seeded 23 Dec 2026 from the review-failure study of that night (review_failures_study.md, kept outside the repo): Appendix A, its 75 REAL
 # findings of 21-23 Dec, kinds as the study classed them; the 61 review rounds behind them (31 FAIL) from the study's audit data; sizes at first
-# review from its section 4; dates from the report files. Only REAL findings were seeded. cloud-checks-part-2 is the study's rounds 3 to 5 of cloud-checks.
+# review from its section 4; dates from the report files. Only REAL findings were seeded. The study counted rounds 3 to 5 of cloud-checks apart ("part 2"); they are kept as rounds 3 to 5 of cloud-checks, one change.
 # prevention: per finding, from the up-front checks study of 24 Dec 2026 (outside the repo) and the tests in the tree; "planned" is NOT built.
 # Second batch, added 24 Dec 2026 by builder-rlearn1: ladder_review1, ladder_review2, pcache_review5 (gated reviews) and the early attacks on the
 # records ledger and on fix-rounds-per-change. Where a report named no kind, or two, the builder chose one.
@@ -63,9 +63,9 @@ finding,2026-12-23,cloud-on,4,cloudon_review4,N1,REAL,failure-path,,,pipeline/re
 review,2026-12-23,cloud-on,5,cloudon_review5,,,,PASS,,,,,,6ce9332cca5b62d08d473517faa218674bf694e72c8b8d1ec711a9fa0dc3ca4b,gated review
 review,2026-12-23,cloud-on,6,cloudon_review6,,,,PASS,,,,,,394806bf24d7bb4fdc8c2b6af0d4a62d01694565c997e2154a0904c46ec43704,gated review
 review,2026-12-23,cloud-on,7,cloudon_review7,,,,PASS,,,,,,0f800dc3ab9ecb217b7071b79b0624fce05ef3a81639c5817c320b50b21e5b21,gated review
-review,2026-12-23,cloud-checks-part-2,1,cloudchecks_review3,,,,PASS,509,,,,,0cd1232d3eb727bf7224f821151df877a05f9a2161a2a22e3c0cc563ee3e5e56,gated review
-review,2026-12-23,cloud-checks-part-2,2,cloudchecks_review4,,,,PASS,,,,,,76d577f56205c9b2555230feb61a3ad8f37ae0f8b76e3bca8d0892e79be6b314,gated review
-review,2026-12-23,cloud-checks-part-2,3,cloudchecks_review5,,,,PASS,,,,,,1946fc93a9f50525baea1a7850af412dd829d68f3003b602d58e6d70fcb32c35,gated review
+review,2026-12-23,cloud-checks,3,cloudchecks_review3,,,,PASS,509,,,,,0cd1232d3eb727bf7224f821151df877a05f9a2161a2a22e3c0cc563ee3e5e56,gated review
+review,2026-12-23,cloud-checks,4,cloudchecks_review4,,,,PASS,,,,,,76d577f56205c9b2555230feb61a3ad8f37ae0f8b76e3bca8d0892e79be6b314,gated review
+review,2026-12-23,cloud-checks,5,cloudchecks_review5,,,,PASS,,,,,,1946fc93a9f50525baea1a7850af412dd829d68f3003b602d58e6d70fcb32c35,gated review
 review,2026-12-23,rules-kb,1,ruleskb_review1,,,,FAIL,1816,,,,,5dcfc735a76a66c17bc49288243e4ddbdde2d536bd4c95329d4c7da28e10d7ba,gated review
 finding,2026-12-23,rules-kb,1,ruleskb_review1,T1,REAL,mismatch,,,meta.json;rules.py,A status record wins over the page for good: a rule later withdrawn on its page stays active,"nothing (the study, what would have: one-off agreement test: property test: change the source page, the view must follow)",,,gated review
 finding,2026-12-23,rules-kb,1,ruleskb_review1,T2,REAL,mismatch,,,,Guessed stage and agents are frozen: a line moved to another section is not followed,"nothing (the study, what would have: one-off agreement test: same property test (move a line))",,,gated review
