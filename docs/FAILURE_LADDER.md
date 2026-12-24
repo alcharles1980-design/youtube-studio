@@ -9,7 +9,7 @@ Albert, 23 Dec 2026 21:18 ET: "My availability is very limited, so I want you to
 ## The ladder (go down one step only when the one above fails)
 1. **Retry once, only if the failure is transient** (setup, network, a cloud job error, a hung step). Name the evidence (log line, exit code, time). Stop only processes you started. A paid job: read its record first, never launch it twice (Q11).
 2. **Fix it where it failed, with a test that fails first** (Q3). Read the log before naming a cause; if the cause is unclear, isolate it with the smallest probe that still fails, or try another route (another flavour, a split, a smaller input). A cloud failure is fixed in the cloud and run there again (R20z); never a silent local fallback.
-3. **Second failed review round on the same area: no third patch.** A FRESH builder redesigns with a different approach: `docs/redesign/<area>.md`, reviewed, then `python3 scripts/fix_rounds.py redesign <area>`. This needs no word from Albert.
+3. **Failed fix rounds: redesign when the change reaches its limit of failed fix rounds (docs/QUALITY_SYSTEM.md, Q4, holds the number); no further patch.** A FRESH builder redesigns with a different approach: `docs/redesign/<area>.md`, reviewed, then `python3 scripts/fix_rounds.py redesign <area>`. This needs no word from Albert.
 4. **Still failing, or more than about half a day of work: route around it.** Ship everything that does not depend on it. Keep the last working path in service. The main chat raises one ask with the default it chose (`python3 scripts/approve.py raise ... --blocks later --default "(ours) ..."`) and moves on.
 5. **Record each such decision** in `memory/DECISIONS.md` (marked ours, with the reason) so he can overrule it later.
 

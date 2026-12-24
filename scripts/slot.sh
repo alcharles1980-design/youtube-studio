@@ -1,19 +1,26 @@
 #!/usr/bin/env bash
-# scripts/slot.sh <command...>: run a local command in one of 2 slots shared by every agent on this 2-CPU box (main chat, 23 Dec 2026).
+# slot.sh <command...>: run a local command in one of 2 slots shared by every agent on this 2-CPU box (main chat, 23 Dec 2026).
 # Why: 15 agents each starting tests and generators at once put the load at 13 and made every command about 6x slower. Queued, each runs at full speed.
 # Waits for a free slot (prints how long it waited), then runs the command under `timeout ${SLOT_TIMEOUT:-900}` so a hung command cannot hold a slot.
 # Use it for: test files, generators (state.py write, rules.py build, learn.py, evals.py), ship preflight, any local ffmpeg / OCR / speech model run.
 # Not for: git push (seconds), reading files, Hugging Face or GitHub calls (they wait on the network, not on this CPU).
 set -u
-[ $# -gt 0 ] || { echo "usage: bash scripts/slot.sh <command...>" >&2; exit 2; }
-D=${SLOT_DIR:-/tmp/ys_slots}; mkdir -p "$D"; N=${SLOTS:-2}; T0=$SECONDS   # SLOT_DIR: for tests only; everyone else shares /tmp/ys_slots
+[ $# -gt 0 ] || { echo "usage: bash /home/claude/slot.sh <command...>" >&2; exit 2; }
+D=${SLOT_DIR:-/tmp/ys_slots}; mkdir -p "$D"; T0=$SECONDS
+# Lanes (23 Dec 23:10 ET: short commands were waiting minutes behind 10-minute ones):
+#   default        slots 1 2, limit ${SLOT_TIMEOUT:-900} s. Anything longer than about a minute belongs on Hugging Face (pipeline/cloud_checks.py tests ...).
+#   SLOT_SHORT=1   also slot s, for a command that finishes in 30 s: it is STOPPED at 30 s (quick fail-first loop on one file, a grep-like script).
+#   SLOT_PRIO=1    also slot p, for ship steps and the changes that speed up shipping (the main chat says who).
+NAMES="1 2"; [ "${SLOTS:-2}" = 1 ] && NAMES="1"
+[ "${SLOT_SHORT:-0}" != 1 ] || { NAMES="s $NAMES"; SLOT_TIMEOUT=30; }
+[ "${SLOT_PRIO:-0}" != 1 ] || NAMES="p $NAMES"
 while :; do
-  for i in $(seq 1 "$N"); do
+  for i in $NAMES; do
     exec {FD}>"$D/slot$i.lock"
     if flock -n "$FD"; then
       W=$((SECONDS - T0)); [ "$W" -lt 5 ] || echo "slot.sh: waited ${W}s for slot $i" >&2
       echo "$$ $(date +%s) $*" | cut -c1-200 > "$D/slot$i.who"
-      timeout --foreground -k 10 "${SLOT_TIMEOUT:-900}" "$@"; RC=$?
+      timeout --foreground -k 10 "${SLOT_TIMEOUT:-900}" "$@" {FD}>&-; RC=$?   # the command does not inherit the lock: a background process it leaves behind cannot keep the slot
       [ "$RC" != 124 ] || echo "slot.sh: the command ran past ${SLOT_TIMEOUT:-900}s and was stopped (set SLOT_TIMEOUT=<seconds> if it truly needs longer)" >&2
       : > "$D/slot$i.who"; exit "$RC"
     fi

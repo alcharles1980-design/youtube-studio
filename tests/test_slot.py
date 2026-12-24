@@ -13,7 +13,9 @@ def ok(cond, name):
 
 with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d)
-    env = dict(os.environ, SLOT_DIR=str(d / 'slots'), SLOTS='2', SLOT_TIMEOUT='30')
+    # the lane settings of whoever runs this test (it may itself run through a lane) must not reach the commands under test
+    base = {k: v for k, v in os.environ.items() if k not in ('SLOT_PRIO', 'SLOT_SHORT')}
+    env = dict(base, SLOT_DIR=str(d / 'slots'), SLOTS='2', SLOT_TIMEOUT='30')
 
     def run(*a, **over):
         return subprocess.run(['bash', SLOT, *a], env=dict(env, **over), capture_output=True, text=True, timeout=60)
@@ -41,8 +43,26 @@ with tempfile.TemporaryDirectory() as d:
     ok(not wait_for(d / 'in3', 3), 'a third command waits while both slots are held')
     fa.touch()
     ok(wait_for(d / 'in3', 10), 'it starts when a slot is freed')
+    # both default slots are held again (b and c): the other lanes still run
+    t0 = time.time()
+    r = run('bash', '-c', 'exit 3', SLOT_SHORT='1')
+    ok(r.returncode == 3 and time.time() - t0 < 10, 'the short lane runs while both default slots are held, and passes the exit code on')
+    r = run('true', SLOT_PRIO='1')
+    ok(r.returncode == 0, 'the priority lane runs while both default slots are held')
+    t0 = time.time()
+    r = run('sleep', '50', SLOT_SHORT='1', SLOT_TIMEOUT='900')
+    ok(r.returncode == 124 and 25 < time.time() - t0 < 45, 'a short command is stopped at 30 s with exit 124, whatever SLOT_TIMEOUT says')
     fb.touch(); fc.touch()
     for p in (a, b, c): p.wait(timeout=30)
+
+    # a background process left behind by a command does not keep the slot
+    r = run('bash', '-c', f'sleep 20 >/dev/null 2>&1 & echo $! > {d}/bg', SLOTS='1')
+    pid = int((d / 'bg').read_text())
+    t0 = time.time()
+    r2 = run('true', SLOTS='1')
+    alive = pathlib.Path(f'/proc/{pid}').exists()
+    ok(r.returncode == 0 and r2.returncode == 0 and alive and time.time() - t0 < 5, 'a background child does not hold the slot')
+    if alive: os.kill(pid, 9)
 
 print('slot test: all good' if not fails else f'{len(fails)} failure(s)')
 sys.exit(1 if fails else 0)

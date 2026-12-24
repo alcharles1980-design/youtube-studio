@@ -13,6 +13,8 @@ Before more than one builder starts, the main chat answers in writing: **what wi
 | Hugging Face hub | call and commit limits, commit limit unpublished | test fan-out at 8 jobs before 12 |
 | Money | the month cap | total the planned paid runs before launch |
 
+**The queue's lanes** (`scripts/slot.sh`): default = 2 slots, stopped at `SLOT_TIMEOUT` (900 s); `SLOT_SHORT=1` adds a third slot for a command that ends within 30 s (it is stopped at 30 s); `SLOT_PRIO=1` adds a slot for ship steps and changes that speed up shipping (the main chat says who). The command does not inherit the lock, so a background process it leaves behind cannot keep a slot.
+
 **Measured, 23 Dec 2026 22:12 ET (reported by the main chat):** 15 agents and no queue put the load at 13.8 on 2 CPUs and every command ran about 6 times slower. The fix is the shared queue (`scripts/slot.sh`) plus the Hugging Face test lane above, which already existed but builders had not been told about it. GitHub tests a push only when the branch has an open change request: open it at the first push.
 
 **Stall rule:** a push, a hook or any command silent for 5 minutes is a stall to look into, not something to wait for.
