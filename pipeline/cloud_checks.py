@@ -442,7 +442,7 @@ def read_block(lines, tag, nonce):
     return res, None, at
 
 
-NOT_THERE = ('not_there_since', 'no_job_since')      # record keys (one a file: '<file>:not_there_since') holding when the hub first said "not there"
+# record keys holding when the hub first said "not there": '<file>:not_there_since' (forget clears it) and 'no_job_since' (paidjob.seen clears it)
 GONE_MIN = paidjob.GONE_AFTER_S // 60
 FIRST = f'Run the same command again (nothing is launched). If it says the same {GONE_MIN} min after the first time, add --again to launch a new run.'
 
@@ -469,10 +469,8 @@ def settle(rec, stage):
     """the result of this run has been read: close its record; one closed earlier on a wrong answer (NO_OUTPUT: holding none; DELETED: one 404, and the hub shows the job) says so no longer"""
     with paidjob.locked():
         r = paidjob.find(tag=rec['tag']) or rec
-        seen = [r.pop(k) for k in list(r) if k.endswith(NOT_THERE)]      # it is all there: the next "not there" counts from new
         if r['state'] == 'open': paidjob.done(r)
         elif r.get('stage') == 'NO_OUTPUT' or (r.get('stage') == 'DELETED' and stage == 'COMPLETED') or (r.get('stage') == 'COMPLETED' and not r.get('fetched')): r.update(stage=stage or 'COMPLETED', fetched=True, reason=''); paidjob.save(r)
-        elif seen: paidjob.save(r)
 
 
 def unbound(res, rec, check, sha, stage):
