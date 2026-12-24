@@ -132,6 +132,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A guard over a record file must read every field with its type: a half-typed record was read as dead and its lock removed; cannot tell means keep _(ops/stall-monitor, unknown)_
 - 2026-12-24 · A command printed for later pasting is checked only when printed: make the command itself unable to launch (YS_PAID_JOBS=off), do not rely on the state at print time _(ops/stall-monitor, unknown)_
 - 2026-12-24 · A test that builds its fixture from the same record it matches hides a format gap (12 characters stored, 40 sent by GitHub) _(ops/stall-monitor, unknown)_
+- 2026-12-24 · Before adding anything that runs unattended or can e-mail the owner, count how often it would fire on a normal day, not only whether each alert is correct _(ops/stall-monitor, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
