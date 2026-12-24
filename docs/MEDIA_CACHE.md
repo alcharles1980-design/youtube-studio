@@ -4,6 +4,9 @@
 and reused. Code: `pipeline/render/engine/media_cache.py`. Test: `python3 tests/test_media_cache.py`
 (add `YS_MEDIA_TEST_VIDEO=content/<folder>` to run it on that video's real pictures).
 
+Fix area (`ops/fix_areas.yaml`): `picture-cache` is `media_cache.py`, its test and this page. The cache's part of `pipeline/render/engine/build.py`
+(where it calls `mirror_for`, `backgrounds` and `layers`) belongs to area `local-render`, as the rest of that file does: a fix there is counted there.
+
 ## What is where
 - Local: `~/.cache/ys-media/<key>/` (or `$YS_MEDIA_CACHE`). Shared by every work folder and worktree on the machine.
 - Hugging Face: private dataset `Greattests/youtube-studio-media`, `cache/<first 2 of key>/<key>/`. A new workspace pulls from here. Never in git.
@@ -40,7 +43,8 @@ hub, are sent by a later build whose reads all work.
 ### A Hub that never answers
 `huggingface_hub` 2.7.0 sets no time limit on its client, and some of its work runs in thread pools that Python waits for at exit. So every Hub call
 (lookup, download, upload) runs in a short-lived process of its own (`python3 media_cache.py --hub`), which the build kills and reaps at a wall-clock
-limit. Nothing of it can arrive late or keep the build alive. A Hub process whose build was itself killed ends 30 s after its limit.
+limit. Nothing of it can arrive late or keep the build alive. A Hub process whose build was itself killed ends 30 s after its limit. It gets no
+stdout or stderr (its report has a pipe of its own), so a program that captures a build's output does not wait for it.
 
 | Limit (constants at the top of `media_cache.py`) | Value |
 |---|---|

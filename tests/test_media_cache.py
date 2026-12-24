@@ -417,21 +417,83 @@ def test_one_build_has_one_total_of_waiting_on_the_hub():
     assert said.count("this build's 1 s") == 1 and snapshot(w / 'bg') == want, said
 
 
-def test_a_hub_process_whose_build_was_killed_ends_by_itself():
+def _children(pid):
+    """the live child processes of pid"""
+    out = []
+    for f in pathlib.Path('/proc').glob('[0-9]*/stat'):
+        try: state, parent = f.read_text().rsplit(')', 1)[1].split()[:2]
+        except OSError: continue
+        if int(parent) == pid and state != 'Z': out.append(int(f.parent.name))
+    return out
+
+
+def _alive(pid):
+    try: return pathlib.Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[0] != 'Z'
+    except OSError: return False
+
+
+def test_a_killed_build_is_not_waited_for_and_its_hub_process_ends_by_itself():
     import signal, time
     srv, asked = _silent_hub('lookup')
     code = ("import sys; sys.path.insert(0, sys.argv[1] + '/pipeline/render/engine'); import media_cache as mc; "
-            "mc.KEYS_S, mc.MARGIN_S = 3, 1; mc.Hub().keys(['0' * 64])")
-    p = subprocess.Popen([sys.executable, '-c', code, str(ROOT)], env=_hub_env(srv), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            "mc.KEYS_S, mc.MARGIN_S = 8, 1; mc.Hub().keys(['0' * 64])")
+    p = subprocess.Popen([sys.executable, '-c', code, str(ROOT)], env=_hub_env(srv), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         t0 = time.time()
         while not asked and time.time() - t0 < 30: time.sleep(0.1)
         assert asked, 'the lookup never arrived'
-        p.send_signal(signal.SIGKILL); t0 = time.time()
-        import select      # the orphan holds the other end of this pipe for as long as it lives
-        assert select.select([p.stdout], [], [], 15)[0], 'the Hub process is still running 15 s after its build was killed'
-        assert p.stdout.read() == b''
+        hub = _children(p.pid); assert len(hub) == 1, hub
+        p.send_signal(signal.SIGKILL)
+        try: p.communicate(timeout=4)      # as a caller that captures the build's output
+        except subprocess.TimeoutExpired: raise AssertionError('the caller of a killed build still waits: its Hub process holds the output')
+        assert _alive(hub[0]), 'the Hub process was gone already: this run proves nothing about the output'
+        t0 = time.time()
+        while _alive(hub[0]) and time.time() - t0 < 20: time.sleep(0.2)
+        assert not _alive(hub[0]), 'the Hub process is still running 20 s after its build was killed'
     finally: p.kill(); p.wait(); srv.shutdown(); srv.server_close()
+
+
+_STAND_IN = """
+import os, subprocess, sys, time
+w = int(sys.argv[2]); quiet = subprocess.DEVNULL
+g = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], pass_fds=[w], stdin=quiet, stdout=quiet, stderr=quiet)
+open(__file__ + '.grandchild', 'w').write(str(g.pid))
+print('{"found": ["x/stray/meta.json"]}', flush=True)
+os.write(w, b'{"found": ["x/real/meta.json"]}\\n{"ok": true}\\n')
+time.sleep(60)
+"""
+
+
+def test_the_report_is_read_up_to_ok_only_from_its_own_pipe_and_the_process_is_reaped():
+    """a stand-in for the Hub process, started as the real one is: it prints a line that looks like a result, leaves a grandchild holding the
+    report pipe, and does not end"""
+    import signal, time, media_cache as mc
+    d = new('standin'); (d / 'media_cache.py').write_text(_STAND_IN); made = []
+    class Seen(subprocess.Popen):
+        def __init__(self, args, **k):
+            super().__init__(args, **k)
+            if '--hub' in args: made.append(self)
+    old = mc.HERE, mc.KEYS_S, subprocess.Popen; mc.HERE, mc.KEYS_S, subprocess.Popen = d, 20, Seen
+    try:
+        t0 = time.time(); held = mc.Hub().keys(['0' * 64]); took = time.time() - t0
+        assert held == {'real'} and took < 10, (held, took)
+        assert len(made) == 1 and made[0].returncode == -signal.SIGKILL, f'not killed and reaped: {[p.returncode for p in made]}'
+    finally:
+        mc.HERE, mc.KEYS_S, subprocess.Popen = old
+        for p in made: p.kill(); p.wait()
+        g = d / 'media_cache.py.grandchild'
+        if g.exists(): os.kill(int(g.read_text()), signal.SIGKILL)
+
+
+def test_no_hub_process_is_started_once_the_build_has_used_its_waiting_time():
+    import media_cache as mc
+    started = []; hub = mc.Hub(); hub.spent = hub.budget
+    def start(job): started.append(job); raise AssertionError('a Hub process was started with no time left')
+    hub._start = start
+    try: hub.keys(['0' * 64])
+    except mc.Stalled: pass
+    else: raise AssertionError('no time left, and no error')
+    assert not started
 
 
 def test_a_pull_that_trickles_is_ended_by_the_whole_pull_limit():
@@ -511,19 +573,77 @@ def test_the_mirror_is_only_for_videos_whose_media_live_on_the_hub():
     (v / 'visuals/media_manifest.json').write_text('{}'); assert mc.mirror_for(v) is None      # switched off
 
 
-def test_build_py_takes_a_second_work_folder_from_the_cache():
-    v, ids, deep = make_video(); root = fresh_cache(); (v / 'voice').mkdir()
+def _build_video():
+    """make_video() with what build.py needs: two pictures used, one of them with a depth map and moving"""
+    v, ids, deep = make_video(); (v / 'voice').mkdir()
     rows = [dict(p=p, s=0, sec='Hook' if p < 1 else 'Chapter 1', vis='x', text=f'Line {p}.', say=f'Line {p}.', t0=0.0, dur=2.0) for p in range(2)]
     (v / 'voice/sentences.json').write_text(json.dumps(rows)); (v / 'voice/lines.json').write_text(json.dumps(rows))
     (v / 'visuals/spec.py').write_text(f"HOOK_PARAGRAPHS = 1\nSPEC = [dict(bg='{next(i for i in ids if i != deep[0])}', steps=[[{{'k':'bgm','img':'{deep[0]}'}}]])]\n")
-    out = []
-    for _ in range(2):
-        w = new('w'); p = subprocess.run([sys.executable, str(ROOT / 'pipeline/render/engine/build.py'), str(v), str(w)], capture_output=True, text=True, timeout=300)
-        assert p.returncode == 0, p.stdout[-800:] + p.stderr[-800:]
-        out.append((p.stdout, {f.name: f.read_bytes() for f in (w / 'bg').iterdir()}))
+    return v
+
+
+def _run_build(v, env):
+    """-> (what build.py printed, the files of WORK/bg)"""
+    w = new('w'); p = subprocess.run([sys.executable, str(ROOT / 'pipeline/render/engine/build.py'), str(v), str(w)], capture_output=True, text=True, timeout=300, env=env)
+    assert p.returncode == 0, p.stdout[-800:] + p.stderr[-800:]
+    return p.stdout, {f.name: f.read_bytes() for f in (w / 'bg').iterdir()}
+
+
+def test_build_py_takes_a_second_work_folder_from_the_cache():
+    v = _build_video(); fresh_cache(); out = [_run_build(v, None) for _ in range(2)]
     assert 'upscaled pictures: 0 hit (0 from Hugging Face), 2 built' in out[0][0], out[0][0]
     assert 'upscaled pictures: 2 hit (0 from Hugging Face), 0 built' in out[1][0] and 'depth layers: 1 hit (0 from Hugging Face), 0 built' in out[1][0], out[1][0]
     assert out[0][1] == out[1][1]
+
+
+def _holding_hub():
+    """A server with the four requests the cache makes, keeping what is committed: lookup, preupload, commit, download. -> (server, its files)"""
+    import base64, hashlib, threading, urllib.parse
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    files = {}
+    class H(BaseHTTPRequestHandler):
+        protocol_version = 'HTTP/1.1'
+        def log_message(self, *a): pass
+        def out(self, body, status=200, **headers):
+            self.send_response(status)
+            for k, v in headers.items(): self.send_header(k.replace('_', '-'), v)
+            self.send_header('content-length', str(len(body))); self.end_headers()
+            if self.command != 'HEAD': self.wfile.write(body)
+        def do_POST(self):
+            body = self.rfile.read(int(self.headers.get('content-length') or 0))
+            if '/paths-info/' in self.path:
+                asked = urllib.parse.parse_qs(body.decode()).get('paths', [])
+                r = [dict(type='file', path=p, size=len(files[p]), oid='0' * 40) for p in asked if p in files]
+            elif '/preupload/' in self.path:
+                r = dict(files=[dict(path=f['path'], uploadMode='regular', shouldIgnore=False) for f in json.loads(body)['files']])
+            elif '/commit/' in self.path:
+                for row in map(json.loads, body.splitlines()):
+                    if row['key'] == 'file': files[row['value']['path']] = base64.b64decode(row['value']['content'])
+                r = dict(commitUrl=f'http://127.0.0.1/datasets/x/y/commit/{"1" * 40}', commitOid='1' * 40)
+            else: return self.out(b'', 404)
+            self.out(json.dumps(r).encode(), content_type='application/json')
+        def do_GET(self):
+            data = files.get(urllib.parse.unquote(self.path.split('/resolve/main/')[-1].split('?')[0]))
+            if data is None: return self.out(b'', 404, X_Error_Code='EntryNotFound')
+            self.out(data, ETag=f'"{hashlib.sha256(data).hexdigest()}"', X_Repo_Commit='1' * 40)
+        do_HEAD = do_GET
+    srv = ThreadingHTTPServer(('127.0.0.1', 0), H); srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, files
+
+
+def test_build_py_sends_to_the_hub_and_an_empty_machine_takes_it_back_with_the_real_client():
+    """the path a render takes: build.py, mirror_for, the Hub process, huggingface_hub; only the server is local"""
+    v = _build_video(); (v / 'visuals/media_manifest.json').write_text('{"files": []}'); srv, files = _holding_hub(); out = []
+    try:
+        for _ in range(2):
+            env = _hub_env(srv); env.pop('YS_MEDIA_CACHE_HF', None); env['YS_MEDIA_CACHE'] = str(new('cache')); out.append(_run_build(v, env))
+    finally: srv.shutdown(); srv.server_close()
+    first, second = out[0][0], out[1][0]
+    assert 'upscaled pictures: 2 sent to Hugging Face' in first and 'depth layers: 1 sent to Hugging Face' in first, first
+    assert sum(p.endswith('/meta.json') for p in files) == 3, sorted(files)
+    assert 'upscaled pictures: 2 hit (2 from Hugging Face), 0 built' in second and 'depth layers: 1 hit (1 from Hugging Face), 0 built' in second, second
+    assert out[0][1] == out[1][1], 'what came back from the Hub differs from what was built'
 
 
 if __name__ == '__main__':

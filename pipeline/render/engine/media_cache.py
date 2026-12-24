@@ -246,7 +246,9 @@ class Hub:
             if self.api is None and self.download is None:      # a fresh interpreter: nothing of this process's library state is inherited
                 with tempfile.TemporaryFile() as f:
                     f.write(json.dumps(job).encode()); f.seek(0)
-                    proc = subprocess.Popen([sys.executable, str(HERE / 'media_cache.py'), '--hub', str(w)], stdin=f, pass_fds=[w])
+                    # its report has its own fd; it gets no stdout or stderr, so a caller that captures a build's output never waits for it
+                    proc = subprocess.Popen([sys.executable, str(HERE / 'media_cache.py'), '--hub', str(w)], stdin=f, pass_fds=[w],
+                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 def stop():
                     proc.kill(); return proc.wait()
             else:      # the fakes of a test live in this process only: fork
