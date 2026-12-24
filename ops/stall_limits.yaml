@@ -40,16 +40,14 @@ disk_warn_gb: 10        # free space on the disk of /tmp: list what is taking it
 disk_stall_gb: 7        # under this, stalled: pre-push and heavy jobs refuse under 6 GB (diskcheck.MIN_FREE_GB)
 scratch_age_h: 6        # a folder changed (contents or arrival) within this is not listed (assumed: longer than any test run or review)
 scratch_list_n: 15      # how many of the largest old unused folders are listed (seen: thousands)
-scratch_patterns:       # NOTHING is deleted by stall.py. A whole name matching one of these (mktemp, the repo's tests) gets an rm command printed
-  - 'tmp[a-z0-9_]{8}'                  # python tempfile.mkdtemp()
-  - 'tmp\.[A-Za-z0-9]{10}'             # mktemp -d
-  - '(statefix_home|ci_closed|ys_paidjobs|ys_heavy|ys_cloudtest|ys_stall|ys_ciplan|ys-mc-test)[_-][a-z0-9_]{8}'   # test fixtures
-  - 'failfirst-[a-z0-9_]{8}'           # scripts/failfirst.py
 load_per_cpu: 2         # the 5- and 15-minute load averages both above this times the CPU count: saturated for about 10 minutes (main chat, 23 Dec)
 # what to push with instead of a pre-push hook that runs the whole test (the ops/fast-merge hook: secret scan and static checks, about 9 s).
 # Until that branch is on main the hook lives in its worktree; drop the -c part afterwards.
 fast_push: 'git -c core.hooksPath=/home/claude/ys-fm/.githooks push -u origin <branch>'
-source_deadline_s: 180  # one source (GitHub, paid jobs, ...) may take this long, then it is UNKNOWN (a whole run took 22 s; assumed margin). The workflow job has 5 min.
+# these nest: hub_deadline_s + source_deadline_s + 30 s for the local sources <= check_budget_s < watch_run_s (tests/test_stall.py holds it)
+source_deadline_s: 150  # the GitHub source (and any local one) may take this long, then it is UNKNOWN; under the workflow job's 5 min (a whole run took 22 s; assumed margin)
+hub_deadline_s: 60      # the paid-jobs source, which asks Hugging Face
+check_budget_s: 270     # the whole check: what has no time left is UNKNOWN
 watch_every_s: 300      # the local loop (stall.py watch): one report-only check this often, so a hung push is seen within about 5-10 min
-watch_run_s: 240        # that check is stopped after this long (above source_deadline_s, so a silent service is still reported)
+watch_run_s: 330        # the loop stops a check after this long (above check_budget_s, so the check always ends and prints first)
 watch_max_h: 48         # the loop ends after this long; the next `check` starts it again

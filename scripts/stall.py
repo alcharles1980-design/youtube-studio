@@ -3,16 +3,17 @@
 
   python3 scripts/stall.py check [--fix] [--json] [--github] [--repo OWNER/NAME] [--new-within MIN] [--all]
   python3 scripts/stall.py watch [--start]      the local loop: a report-only check every few minutes, written beside .git (never --fix, no tracked file)
+  python3 scripts/stall.py latest               what the loop last saw, or that no loop is running
 
 Looks at: GitHub runs and pull requests, local ship / push / check / render processes, CPU load, the ship queue, agent leases, paid Hugging Face jobs,
 the heavy and paid-job locks, the shared local queue, free disk, and step files (scripts/step_beat.py). Limits: ops/stall_limits.yaml.
 Exit: 0 nothing stalled, 1 something is, 2 nothing found stalled but a source could not be read (never taken as fine).
 --fix does ONLY this: re-run a failed CI run whose failure was in setup (once: first attempt only; never a cancelled run) and free the ship queue
 or heavy lock of a dead process (not a cut-off ship that still holds its turn for --resume). It never deletes a file other than those two lock
-records, writes no tracked file, never kills a process it did not start, launches a paid job or merges. Old scratch folders in /tmp are only LISTED. --github: the GitHub checks only (the scheduled workflow). --new-within MIN: exit 1 only for stalls that
+records, writes no tracked file, never kills a process it did not start, launches a paid job or merges. Old scratch folders in /tmp are only LISTED, with no delete command. --github: the GitHub checks only (the scheduled workflow). --new-within MIN: exit 1 only for stalls that
 crossed their limit in the last MIN minutes (so a schedule does not alert for ever). --all also prints the items that are fine.
 A local check also starts the watch loop when none is running (not in CI, not in a clone under /tmp; STALL_WATCH=0 stops that)."""
-import argparse, contextlib, datetime, fcntl, json, os, pathlib, re, shlex, signal, subprocess, sys, tempfile, time
+import argparse, contextlib, datetime, fcntl, hashlib, json, os, pathlib, re, shlex, signal, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for _d in ('scripts', 'pipeline', 'pipeline/render/engine'): sys.path.insert(0, str(ROOT / _d))
@@ -51,20 +52,20 @@ SHA = r'[0-9a-fA-F]{6,64}'
 REPO = r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+'
 
 
-def item(kind, ident, what, idle_s, limit_s, stalled=None, unstick='', fix=None, note='', unknown=False, partial=False):
+def item(kind, ident, what, idle_s, limit_s, stalled=None, unstick='', fix=None, note='', unknown=False, pending=False):
     if idle_s is not None and idle_s < -600:      # a time well in the future would never go stale: say so
-        idle_s, stalled, unknown, partial, note = None, False, True, True, f'its time is {-idle_s / 60:.0f} min in the future: its age cannot be judged'
+        idle_s, stalled, unknown, note = None, False, True, f'its time is {-idle_s / 60:.0f} min in the future: its age cannot be judged'
     if idle_s is not None: idle_s = max(0, idle_s)      # GitHub's clock can be a few seconds ahead of this one
     if stalled is None: stalled = idle_s is not None and idle_s > limit_s
     over = max(0, idle_s - limit_s) if idle_s is not None and limit_s is not None else 0
     ident, what, unstick, note = clean(ident), clean(what), clean(unstick), clean(note)
     return dict(kind=kind, id=str(ident), what=what, idle_s=None if idle_s is None else round(idle_s), limit_s=limit_s, stalled=bool(stalled),
-                over_s=round(over), unstick=unstick if stalled else '', note=note, unknown=unknown, partial=partial, fixed='', _fix=fix if stalled else None)
+                over_s=round(over), unstick=unstick if stalled else '', note=note, unknown=unknown, pending=pending, fixed='', _fix=fix if stalled else None)
 
 
-def unknown(kind, why, partial=False):
-    """partial: one thing inside a source; the rest of that source was read"""
-    return item(kind, '-', 'could not be checked', None, None, stalled=False, note=why, unknown=True, partial=partial)
+def unknown(kind, why, pending=False):
+    """pending: read, but GitHub has not computed the answer yet; it becomes a stall by its own time limit. Everything else unknown is never green."""
+    return item(kind, '-', 'could not be checked', None, None, stalled=False, note=why, unknown=True, pending=pending)
 
 
 def ts(s):
@@ -130,7 +131,7 @@ def check_github(c):
             if since > cfg['mergeable_unknown'] * 60:
                 out.append(item('pull-request', f'#{n}', f'GitHub has not said for {since / 60:.0f} min whether it conflicts with main, so a conflict cannot be seen', since, cfg['mergeable_unknown'] * 60,
                                 unstick=f'gh pr view {n} -R {repo} --json mergeable,mergeStateStatus   (still UNKNOWN: merge main into its branch, or close and reopen it)'))
-            else: out.append(unknown('pull-request', f'#{n}: GitHub has not yet worked out whether it conflicts with main', partial=True))
+            else: out.append(unknown('pull-request', f'#{n}: GitHub has not yet worked out whether it conflicts with main', pending=True))
         if dirty:
             ref = p['head']['ref']
             cmd = (f'git switch {q(ref)} && git fetch origin main && git merge origin/main   (fix the conflict, push)' if re.fullmatch(BRANCH, ref)
@@ -147,7 +148,7 @@ def check_github(c):
 
     for p in prs:
         try: one_pr(p)
-        except Exception as e: out.append(unknown('pull-request', f'#{p.get("number")}: {type(e).__name__}: {str(e)[:150]}', partial=True))
+        except Exception as e: out.append(unknown('pull-request', f'#{p.get("number")}: {type(e).__name__}: {str(e)[:150]}'))
     heads = {'main'} | {p['head']['ref'] for p in prs}
     active = [r for s in ('in_progress', 'queued', 'pending') for r in pages(gh, f'repos/{repo}/actions/runs?status={s}', 'workflow_runs') if r['head_branch'] in heads]
     seen = set()
@@ -171,7 +172,7 @@ def check_github(c):
 
     for r in active:
         try: one_run(r)
-        except Exception as e: out.append(unknown('ci-job', f'run {r.get("id")}: {type(e).__name__}: {str(e)[:150]}', partial=True))
+        except Exception as e: out.append(unknown('ci-job', f'run {r.get("id")}: {type(e).__name__}: {str(e)[:150]}'))
     for (branch, name), r in newest.items():
         if name != CHECK_NAME or r['status'] != 'completed' or r['conclusion'] not in ('failure', 'cancelled', 'timed_out'): continue
         rid = num(r['id'])
@@ -180,7 +181,7 @@ def check_github(c):
             continue
         try: only = setup_only(gh, repo, pages(gh, f'repos/{repo}/actions/runs/{rid}/jobs', 'jobs'))
         except Exception as e:
-            out.append(unknown('ci-failed', f'{name} on {branch} (run {rid}) failed and its jobs or log could not be read ({type(e).__name__})', partial=True)); continue
+            out.append(unknown('ci-failed', f'{name} on {branch} (run {rid}) failed and its jobs or log could not be read ({type(e).__name__})')); continue
         if not only:
             out.append(item('ci-failed', rid, f'{name} on {branch} ended {r["conclusion"]} (not a setup failure: a real red, not a stall)', now - ts(r['updated_at']), None, stalled=False))
             continue
@@ -313,7 +314,7 @@ def fresh_worker(c, live, out):
     if all(a.get('boot') != agents.boot_id() for a in live.values()): return True
     ages = [p['age_s'] for p in c.get('procs') or [] if os.path.basename(p['argv'][0]) == 'claude']
     if not ages:
-        out.append(unknown('restart', 'every agent is silent and no worker process can be found, so a restart can be neither named nor ruled out', partial=True))
+        out.append(unknown('restart', 'every agent is silent and no worker process can be found, so a restart can be neither named nor ruled out'))
         return False
     return c['now'] - max(ages) > max(a['heartbeat'] for a in live.values())
 
@@ -333,30 +334,35 @@ def check_leases(c):
     silent = [o for o in out if (o['idle_s'] or 0) > c['cfg']['restart_silent_min'] * 60 or 'restarted' in o['what']]
     if len(silent) > 1 and len(silent) == len(out) and fresh_worker(c, live, out):
         ids = ', '.join(q(o['id']) for o in silent)
-        out.append(item('restart', 'agents', f'{len(silent)} agents went silent together (the sign of a restart): ' + '; '.join(f'{o["id"]} {o["idle_s"] / 60:.0f} min' for o in silent),
+        out.append(item('restart', 'agents', f'{len(silent)} agents went silent together (the sign of a restart): ' + '; '.join(f'{o["id"]} {(o["idle_s"] or 0) / 60:.0f} min' for o in silent),
                         None, None, stalled=True, unstick=f'check each has stopped, then resume each by its id (SendMessage, from the main chat): {ids}'))
     return out
 
 
 # ---------- 5 paid jobs ----------
-def collect_command(r, api=None):
-    """how to fetch a finished job's results, by kind. Never `abandon`: that closes the record and gives up what was paid for"""
+def collect_command(r, api=None, recs=()):
+    """A command ONLY when it cannot launch: every job of that exact check has its own OPEN record with a job id (cloud_checks then adopts, and its
+    open-run rule refuses a second launch even if the code changed since). Anything else: no command. Never `abandon`: that gives up paid results."""
+    root = r.get('root')
+    none = f'no command from here: collect with the SAME command you launched (in {q(root)}). Do not abandon it: that gives up its results'
     sha, _, check = str((r.get('items') or [''])[0]).partition(':')
-    here = f'cd {q(r.get("root"))} && '
-    nothing = '   (collects; launches nothing while the inputs are unchanged)'
-    again = f'no ready command: in {q(r.get("root"))}, run the command that launched it again (it collects the finished job). Do not abandon it: that gives up its results'
-    video = str(r.get('video') or '')
-    if r['kind'] == 'tail' and re.fullmatch(r'[\w.-]+', video):
-        return here + f'python3 pipeline/render/engine/render_video.py content/{video} WORK_FOLDER --path cloud   (WORK_FOLDER: the folder that render used; with unchanged inputs it only collects)'
-    if r['kind'] == 'check' and re.fullmatch(SHA, sha):
-        if check.startswith('suite-'): return here + f'python3 pipeline/cloud_checks.py suite --commit {sha}' + nothing
-        m = re.fullmatch(r'pictures-([\w.-]+)', check)
-        if m: return here + f'python3 pipeline/cloud_checks.py pictures content/{m.group(1)} --commit {sha}' + nothing
-        if check.startswith('tests-'):      # the file names are only in what the job was sent
-            with contextlib.suppress(Exception):
-                files = json.loads(api.inspect_job(job_id=r['job_id']).environment['SPEC'])['files']
-                if files and all(re.fullmatch(r'tests/\w+\.py', f) for f in files): return here + f'python3 pipeline/cloud_checks.py tests {" ".join(files)} --commit {sha}' + nothing
-    return again
+    held = lambda x: x.get('kind') == 'check' and x.get('state') == 'open' and x.get('job_id') and x.get('root') == root
+    if not (held(r) and re.fullmatch(SHA, sha)): return none
+    cmd = f'cd {q(root)} && python3 pipeline/cloud_checks.py'
+    m = re.fullmatch(r'suite-\d+of(\d+)', check)
+    if m:
+        n = int(m.group(1))
+        have = {i for x in recs if held(x) for i in x.get('items') or []}
+        missing = [i for i in range(1, n + 1) if f'{sha}:suite-{i}of{n}' not in have]
+        return none if missing else f'{cmd} suite --commit {sha} --shards {n}'
+    m = re.fullmatch(r'pictures-([\w.-]+)', check)
+    if m: return f'{cmd} pictures content/{m.group(1)} --commit {sha}'
+    if check.startswith('tests-'):      # the file names are only in what the job was sent
+        with contextlib.suppress(Exception):
+            files = json.loads(api.inspect_job(job_id=r['job_id']).environment['SPEC'])['files']
+            if all(re.fullmatch(r'tests/\w+\.py', f) for f in files) and check == 'tests-' + hashlib.sha256('\n'.join(files).encode()).hexdigest()[:8]:
+                return f'{cmd} tests {" ".join(files)} --commit {sha}'
+    return none
 
 
 def check_paid(c):
@@ -365,8 +371,8 @@ def check_paid(c):
     cfg, now, api = c['cfg'], c['now'], c['hf']
     out, known, recs = c.setdefault('found', []), set(), []
     for f in sorted(c['paid_dir'].glob('*.json')):
-        try: r = json.loads(f.read_text()); r['tag'], r['state'], r['created'], r['timeout'], r['kind']
-        except (ValueError, KeyError, TypeError, OSError):
+        try: r = json.loads(f.read_text()); r['tag'], r['state'], ts(r['created']), r['timeout'] + 0, r['kind']
+        except (ValueError, KeyError, TypeError, OSError, AttributeError):
             out.append(item('paid-job', f.stem, f'the run record {f} is damaged: it may name a running job', 1, 0, stalled=True, unstick=f'look at the Hugging Face jobs, then delete {q(f)}'))
         else: recs.append(r)
     for r in recs:
@@ -391,7 +397,7 @@ def check_paid(c):
             out.append(item('paid-job', tag, what + f': {stage} but its cost is not booked', idle, 0, stalled=True,
                             unstick='python3 pipeline/paidjob.py reconcile   (writes the row into sessions/costs.csv of the worktree that launched it)'))
         if r['state'] == 'open' and stage == 'COMPLETED' and r.get('fetches', True):
-            out.append(item('paid-job', tag, what + ': finished, results not collected', idle, cfg['paid_collect'] * 60, unstick=collect_command(r, api)))
+            out.append(item('paid-job', tag, what + ': finished, results not collected', idle, cfg['paid_collect'] * 60, unstick=collect_command(r, api, recs)))
     if api is None: out.append(unknown('hub-job', 'no Hugging Face client (huggingface_hub): running jobs were not listed')); return out
     try:
         for j in api.list_jobs(status='RUNNING'):
@@ -530,7 +536,6 @@ def scan_tmp(c):
         size, newest, media, keep = look(str(f))
         idle = c['now'] - newest
         if idle < c['cfg']['scratch_age_h'] * 3600: continue
-        if not any(re.fullmatch(p, f.name) for p in c['cfg']['scratch_patterns']): keep = keep or 'its name is not a known scratch pattern'
         if not sure: keep = keep or 'some process could not be inspected'
         out.append((f, size, max(0, idle), media, keep))
     return out
@@ -541,14 +546,14 @@ def check_disk(c):
     free, warn, low = c['free_gb'](), c['cfg']['disk_warn_gb'], c['cfg']['disk_stall_gb']
     if free >= warn: return []
     out = [item('disk', c['tmp'], f'{free:.1f} GB free on the disk of {c["tmp"]} (warn under {warn} GB, stalled under {low} GB; pre-push refuses under 6)', None, None, stalled=free < low,
-                unstick=f'du -xsh {q(c["tmp"])}/* 2>/dev/null | sort -h | tail; delete only what you made (or: python3 scripts/media_prune.py clean)')]
+                unstick=f'du -xsh {q(c["tmp"])}/* 2>/dev/null | sort -h | tail; remove only what you made yourself')]
     found = sorted(scan_tmp(c), key=lambda x: -x[1])
     top = found[:c['cfg']['scratch_list_n']]
     for f, size, idle, media, keep in top:
         why = f'no process stands in it, has a file of it open or names its path; nothing changed for {idle / 3600:.1f} h'
         if media: note = 'holds media: never auto-delete. Delete only when the same bytes are on the Hugging Face dataset' + (f'. Also: {keep}' if keep else '')
         elif keep: note = f'look first, delete only what you made: {keep}'
-        else: note = f'looks unused (its name is a scratch pattern). To delete, after looking: rm -rf -- {q(f)}' if f.name.isprintable() else 'its name has control characters: no command'
+        else: note = 'looks unused. Look before touching it: only its maker removes it (no command is printed)'
         out.append(item('scratch', f, f'{f}  {size / 1e9:.2f} GB; {why}', None, None, stalled=False, note=note))
     if len(found) > len(top):
         out.append(item('scratch', 'rest', f'{len(found) - len(top)} more old unused folders, {sum(x[1] for x in found[len(top):]) / 1e9:.2f} GB, not listed (scratch_list_n)', None, None, stalled=False))
@@ -619,24 +624,28 @@ def watch_loop(folder, script, every, run_s, max_s, step=5):
         except BlockingIOError: return 0      # another loop has it
         lk.truncate(0); lk.write(f'{os.getpid()}\n'); lk.flush()
         t0, log = time.time(), folder / 'stall_watch.log'
-        while script.exists() and time.time() - t0 < max_s:
+        code_now = lambda: script.read_bytes() if script.exists() else None
+        mine = code_now()      # a changed or removed script ends this loop: the next local `check` starts one with the current rules
+        while mine is not None and code_now() == mine and time.time() - t0 < max_s:
             try:
-                r = subprocess.run([sys.executable, str(script), 'check'], capture_output=True, text=True, errors='replace', timeout=run_s, env=dict(os.environ, STALL_WATCH='0'))
+                r = subprocess.run([sys.executable, '-u', str(script), 'check', '--new-since', str(folder / 'stall_seen.json')], capture_output=True, text=True, errors='replace', timeout=run_s, env=dict(os.environ, STALL_WATCH='0'))
                 head, text = f'exit {r.returncode}', r.stdout + r.stderr
-            except subprocess.TimeoutExpired: head, text = 'timed out', f'UNKNOWN setup: the check did not end within {run_s} s\n'
+            except subprocess.TimeoutExpired as e:
+                got = e.stdout or ''
+                head, text = 'timed out', (got.decode(errors='replace') if isinstance(got, bytes) else got) + f'UNKNOWN setup: the check did not end within {run_s} s\n'
             stamp = time.strftime('%Y-%m-%d %H:%M:%S %z')
-            tmp = folder / 'stall_latest.tmp'; tmp.write_text(f'{stamp} ({head})\n{text}'); os.replace(tmp, folder / 'stall_latest.txt')
-            bad = ''.join(f'  {l}\n' for l in text.splitlines() if l.startswith(('STALLED', 'UNKNOWN')))
+            tmp = folder / 'stall_latest.tmp'; tmp.write_text(f'{stamp} ({head}) from {script}\n{text}'); os.replace(tmp, folder / 'stall_latest.txt')
+            bad = ''.join(f'  {l}\n' for l in text.splitlines() if l.startswith(('STALLED NEW', 'UNKNOWN')))      # the log records what is NEW; the latest report holds all
             old = log.read_text(errors='replace') if log.exists() else ''
             log.write_text(old[-500_000:] + f'{stamp} {head}\n{bad}')
             end = time.time() + every
-            while time.time() < end and script.exists(): time.sleep(step)
+            while time.time() < end and code_now() == mine: time.sleep(step)
     return 0
 
 
 def start_watch(root=ROOT, folder=None):
     """the loop in its own session, unless one is running -> what happened"""
-    if os.environ.get('STALL_WATCH') == '0' or os.environ.get('CI') or os.environ.get('GITHUB_ACTIONS') or os.path.realpath(root).startswith(os.path.realpath(tempfile.gettempdir()) + os.sep):
+    if os.environ.get('STALL_WATCH') == '0' or os.environ.get('CI') or os.environ.get('GITHUB_ACTIONS') or any(os.path.realpath(root).startswith(os.path.realpath(t) + os.sep) for t in ('/tmp', tempfile.gettempdir())):
         return 'not started here (CI, STALL_WATCH=0, or a clone under the temp folder)'
     folder = folder or common_dir()
     with open(folder / 'stall_watch.lock', 'a') as lk:
@@ -661,8 +670,8 @@ def context(github_only=False, repo=None):
     return c
 
 
-LOCAL = [('processes', check_processes), ('ship queue', check_ship_queue), ('agent leases', check_leases), ('paid jobs', check_paid),
-         ('heavy lock', check_heavy_lock), ('paid lock', check_paid_lock), ('cpu', check_cpu), ('disk', check_disk), ('slots', check_slots), ('steps', check_steps)]
+LOCAL = [('processes', check_processes), ('ship queue', check_ship_queue), ('agent leases', check_leases), ('heavy lock', check_heavy_lock),
+         ('paid lock', check_paid_lock), ('cpu', check_cpu), ('disk', check_disk), ('slots', check_slots), ('steps', check_steps), ('paid jobs', check_paid)]
 
 
 class Hung(BaseException):
@@ -679,15 +688,20 @@ def deadline(seconds):
     finally: signal.setitimer(signal.ITIMER_REAL, 0); signal.signal(signal.SIGALRM, old)
 
 
-def collect(c, github_only=False, fix=False):
+def collect(c, github_only=False, fix=False, emit=None):
+    """local sources first (cheap, and handed to emit at once), then the two that wait on a network, all inside one budget below the loop's limit"""
     out = []
+    end = time.monotonic() + c['cfg']['check_budget_s']
     if not github_only and c.get('procs') is None:
         try: c['procs'] = read_procs()
         except Exception as e: out.append(unknown('processes', f'{type(e).__name__}: {e}'))
-    for name, fn in [('github', check_github)] + ([] if github_only else LOCAL):
+    for name, fn in ([] if github_only else LOCAL) + [('github', check_github)]:
         c['found'] = []
+        if name == ('github' if github_only else 'paid jobs') and emit: emit(list(out))
+        limit = min(c['cfg']['hub_deadline_s' if name == 'paid jobs' else 'source_deadline_s'], end - time.monotonic())
         try:
-            with deadline(c['cfg']['source_deadline_s']): out += fn(c)
+            if limit <= 0: raise RuntimeError('not reached: the whole check ran out of time')
+            with deadline(limit): out += fn(c)
         except (Exception, SystemExit, Hung) as e: out += c['found'] + [unknown(name, f'{type(e).__name__}: {str(e)[:200]}')]      # one broken source never hides what was found
     for i in out:
         act = i.pop('_fix')
@@ -700,30 +714,93 @@ def collect(c, github_only=False, fix=False):
     return out
 
 
-def code(items, new_within=None):
-    """with new_within (the schedule) one unreadable pull request or run is printed, not alarmed: it is read again in 5 minutes. A whole source unread still alarms."""
-    bad = [i for i in items if i['stalled'] and not i['fixed'] and (new_within is None or i['over_s'] <= new_within * 60)]
-    return 1 if bad else 2 if any(i['unknown'] and (new_within is None or not i['partial']) for i in items) else 0
+def key_of_stall(i): return f'{i["kind"]} {i["id"]}'
 
 
-def show(items, everything=False):
-    for i in sorted(items, key=lambda i: (not i['stalled'], not i['unknown'])):
+def read_keys(path):
+    """the stalls of the run before; a missing or damaged file means none are known, so everything is new"""
+    try: return set(json.loads(path.read_text()))
+    except (OSError, ValueError, TypeError): return set()
+
+
+def mark_new(items, known):
+    for i in items:
+        if i['stalled'] and not i['fixed']: i['new'] = key_of_stall(i) not in known
+
+
+def save_keys(path, items, known):
+    """when something could not be read its old stalls are kept, so they do not come back as new"""
+    keys = {key_of_stall(i) for i in items if i['stalled'] and not i['fixed']}
+    if any(i['unknown'] for i in items): keys |= known
+    tmp = path.with_name(path.name + '.tmp'); tmp.write_text(json.dumps(sorted(keys))); os.replace(tmp, path)
+
+
+def latest_lines(folder, now=None, limit=6):
+    """what the loop last saw, for any command that wants to say it (`latest`): never raises, reads one file"""
+    f = folder / 'stall_latest.txt'
+    try: age, text = ((now or time.time()) - f.stat().st_mtime) / 60, f.read_text(errors='replace')
+    except OSError: return ['stall watch: no loop running (no report yet). Start one: python3 scripts/stall.py watch --start']
+    if age > 10: return [f'stall watch: no loop running (last report {age:.0f} min old). Start one: python3 scripts/stall.py watch --start']
+    bad = [clean(l)[:200] for l in text.splitlines() if l.startswith(('STALLED', 'UNKNOWN'))]
+    bad.sort(key=lambda l: not l.startswith('STALLED NEW'))
+    more = [f'  ... {len(bad) - limit} more: cat {q(f)}'] if len(bad) > limit else []
+    return [f'stall watch ({max(0, age):.0f} min old): ' + (f'{len(bad)} stalled or unreadable' if bad else 'nothing stalled')] + ['  ' + l for l in bad[:limit]] + more
+
+
+def code(items, new_within=None, new_only=False):
+    """unknown is never green, on the schedule too; only GitHub's not-yet-computed mergeable answer waits for its own limit"""
+    bad = [i for i in items if i['stalled'] and not i['fixed'] and (new_within is None or i['over_s'] <= new_within * 60) and (not new_only or i.get('new'))]
+    quiet = new_within is not None or new_only      # a scheduled or repeated run
+    return 1 if bad else 2 if any(i['unknown'] and (not quiet or not i['pending']) for i in items) else 0
+
+
+# what blocks work first; paid jobs last (many, and none blocks another agent)
+ORDER = ['ship-queue', 'heavy-lock', 'paid-lock', 'disk', 'slot', 'process', 'duplicate', 'step', 'cpu', 'restart', 'agent', 'ci-job', 'ci-setup-failed', 'ci-missing', 'pull-request', 'ci-failed', 'paid-job', 'hub-job']
+GROUPED = ('pull-request', 'paid-job', 'hub-job')      # more than 3 stalled of one of these (one merge to main conflicts many): one line, a count, the three oldest
+
+
+def rank(i): return (not i['stalled'] or bool(i['fixed']), not i['unknown'], not i.get('new'), ORDER.index(i['kind']) if i['kind'] in ORDER else len(ORDER))
+
+
+def show(items, everything=False, total=None):
+    """total: the whole list, for the count line; None prints no count line"""
+    groups = {}
+    for i in items:
+        if i['kind'] in GROUPED and i['stalled'] and not i['fixed']: groups.setdefault(i['kind'], []).append(i)
+    groups = {k: v for k, v in groups.items() if len(v) > 3 and not everything}
+    done = set()
+    for i in sorted(items, key=rank):
+        if i['kind'] in groups and i['stalled'] and not i['fixed']:
+            if i['kind'] in done: continue
+            done.add(i['kind'])
+            rows = sorted(groups[i['kind']], key=lambda x: -(x['idle_s'] or 0)); new = [x for x in rows if x.get('new')]
+            names = lambda some: ', '.join(f'{x["id"]} ({(x["idle_s"] or 0) / 60:.0f} min)' for x in some[:3])
+            print(f'STALLED{" NEW" if new else ""} {i["kind"]}: {len(rows)} lines' + (f', {len(new)} new: {names(new)}' if new else '') + f'; the three oldest: {names(rows)}')
+            print(f'        unstick (the oldest): {rows[0]["unstick"]}')
+            print('        all of them: python3 scripts/stall.py check --all')
+            continue
         if not (i['stalled'] or i['unknown'] or everything or i['kind'] in ('ci-failed', 'ci-job', 'process', 'cpu', 'disk', 'scratch', 'slot', 'step')): continue
-        tag = 'FIXED  ' if i['fixed'] else 'STALLED' if i['stalled'] else 'UNKNOWN' if i['unknown'] else 'WARN   ' if i['kind'] == 'disk' else 'ok     '
+        tag = 'FIXED  ' if i['fixed'] else ('STALLED NEW' if i.get('new') else 'STALLED') if i['stalled'] else 'UNKNOWN' if i['unknown'] else 'WARN   ' if i['kind'] == 'disk' else 'ok     '
         idle = '' if i['idle_s'] is None else f' | no progress {i["idle_s"] / 60:.0f} min' + ('' if i['limit_s'] is None else f' (limit {i["limit_s"] / 60:.0f})')
         print(f'{tag} {i["kind"]}: {i["what"]}{idle}')
         if i['note']: print(f'        note: {i["note"]}')
         if i['fixed']: print(f'        done: {i["fixed"]}')
         elif i['unstick']: print(f'        unstick: {i["unstick"]}')
-    n = sum(i['stalled'] and not i['fixed'] for i in items)
-    print(f'stall check: {len(items)} items, {n} stalled, {sum(bool(i["fixed"]) for i in items)} fixed, {sum(i["unknown"] for i in items)} not checkable')
+    if total is not None:
+        n = sum(i['stalled'] and not i['fixed'] for i in total)
+        print(f'stall check: {len(total)} items, {n} stalled, {sum(bool(i["fixed"]) for i in total)} fixed, {sum(i["unknown"] for i in total)} not checkable')
+    sys.stdout.flush()
 
 
 def main(argv, c=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('action', choices=('check', 'watch')); ap.add_argument('--start', action='store_true'); ap.add_argument('--fix', action='store_true'); ap.add_argument('--json', action='store_true')
+    ap.add_argument('action', choices=('check', 'watch', 'latest')); ap.add_argument('--start', action='store_true'); ap.add_argument('--new-since', metavar='FILE', help='exit 1 only for stalls not in FILE (the run before); FILE is then rewritten'); ap.add_argument('--fix', action='store_true'); ap.add_argument('--json', action='store_true')
     ap.add_argument('--github', action='store_true'); ap.add_argument('--repo'); ap.add_argument('--new-within', type=int); ap.add_argument('--all', action='store_true')
     o = ap.parse_args(argv)
+    if o.action == 'latest':
+        try: print('\n'.join(latest_lines(common_dir())))
+        except Exception as e: print(f'stall watch: could not be read ({type(e).__name__})')
+        return 0
     if o.action == 'watch':
         if o.start: print(f'local watch: {start_watch()}'); return 0
         cfg = limits()
@@ -731,15 +808,27 @@ def main(argv, c=None):
     if c is None and not o.github:
         try: print(f'local watch: {start_watch()}', file=sys.stderr)
         except Exception as e: print(f'local watch: could not be started ({type(e).__name__}: {str(e)[:150]})', file=sys.stderr)
+    shown = []
+
+    seen = pathlib.Path(o.new_since) if o.new_since else None
+    known = read_keys(seen) if seen else set()
+
+    def early(found):      # local findings are out before anything waits on a network
+        if seen: mark_new(found, known)
+        show(found, o.all); shown.extend(found)
     try:
         c = c or context(o.github, o.repo)      # limits, git, the state folders
-        items = collect(c, o.github, o.fix)
+        items = collect(c, o.github, o.fix, None if o.json or o.fix else early)
     except Exception as e:
         items = [unknown('setup', f'{type(e).__name__}: {str(e)[:200]}')]
         for i in items: del i['_fix']
+    if seen:
+        mark_new(items, known)
+        try: save_keys(seen, items, known)
+        except OSError as e: items.append(unknown('new-since', f'{seen} cannot be written ({type(e).__name__}): everything will look new again')); del items[-1]['_fix']
     if o.json: print(json.dumps(items, indent=1))
-    else: show(items, o.all)
-    return code(items, o.new_within)
+    else: show(items[len(shown):], o.all, total=items)
+    return code(items, o.new_within, bool(seen))
 
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))
