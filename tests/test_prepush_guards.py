@@ -26,7 +26,7 @@ for tool, when, what in (('grep', '*"^(content/|ops/)"*', 'the search that decid
     fail = f'[ -e {d}/seen ] && exit 2; : > {d}/seen' if tool == 'mktemp' else 'exit 2'
     (d / tool).write_text(f'#!/bin/sh\ncase " $* " in {when}) {fail} ;; esac\nexec {shutil.which(tool)} "$@"\n'); (d / tool).chmod(0o755)
     r = sh(b.w, 'git', 'push', '-q', 'origin', 'feat/x', PATH=f'{d}:' + os.environ['PATH'])
-    check(f'pre-push refuses when {tool} fails: {what}', r.returncode != 0 and 'a tool failed' in r.stdout + r.stderr, f'rc={r.returncode} {(r.stdout + r.stderr)[-600:]}')
+    check(f'pre-push refuses when {tool} fails: {what}', r.returncode != 0 and f'a tool failed while checking ({tool}' in r.stdout + r.stderr, f'rc={r.returncode} {(r.stdout + r.stderr)[-600:]}')
 
 # the reader used on a folder (the bundle and backup checks): a damaged list is never "nothing found"
 (b.td / 'scan').mkdir(); (b.td / 'scan/a.txt').write_text('words\n')
