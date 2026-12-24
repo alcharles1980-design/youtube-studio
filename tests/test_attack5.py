@@ -185,6 +185,11 @@ check('merge_main: the repair command says it overwrites later edits', 'That com
 # ---- and after "has NOT shipped", shipping (as printed) works
 b = box(); work(b); state(b, PR=7, SHA='1' * 40, AUTO=0, MSHA='c' * 40, PHASE='merged'); r = ship(b, 'title'); check('the printed next step after a stale "merged" record ships', r.returncode == 0 and 'SHIPPED' in r.stdout, said(r)[-700:]); b.close()
 
+# main merged in, a file both sides changed: an empty answer for the reviewed commit's own common commit must not skip the both-sides check
+b = box(); b.put('both.py', '1\n2\n3\n4\n5\n6\n7\nEIGHT\n'); b.save('work'); b.reviewed(); old = b.g('rev-parse', 'HEAD'); b.on_main(lambda: b.put('both.py', 'ONE\n2\n3\n4\n5\n6\n7\n8\n')); b.g('fetch', '-q', 'origin'); b.merge()
+r = sh(b.w, sys.executable, 'scripts/agents.py', 'ship-review', 'feat/x', PATH=broken(b, 'git', f'*" merge-base {old} "*', 'exit 0'))
+check('git names no common commit for the reviewed one: the review does not pass', r.returncode != 0 and 'named no common commit' in r.stderr, said(r)[-500:]); b.close()
+
 # ---- a git that answers nothing (and says it succeeded) does not make the review check pass
 for what, when in (('the common commit', '*" merge-base "*'), ('the tip of main', '*" rev-parse -q --verify refs/remotes/origin/main^{commit} "*'), ('the list of changed files', '*" diff --name-only "*')):
     b = box(); b.put('both.py', '1\n2\n3\n4\n5\n6\n7\nEIGHT\n'); b.save('work'); b.reviewed(); b.on_main(lambda: b.put('both.py', 'ONE\n2\n3\n4\n5\n6\n7\n8\n')); b.g('fetch', '-q', 'origin')

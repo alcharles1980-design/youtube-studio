@@ -628,7 +628,6 @@ def review_problem(branch, head='HEAD'):
             elif blob(head, f) != blob(merged, f): newer.append(f)
     # What main changed that the branch does not hold yet: GitHub would merge the two, so the same file on both sides needs a review all the same.
     tip = git('rev-parse', '-q', '--verify', main + '^{commit}')
-    if not tip: return f'git cannot name the tip of main, so nothing can be judged: git fetch origin main'
     if tip != merged:
         mine = set(changed(base, old))
         both += [f for f in changed(merged, tip) if f in mine and f not in both and not is_record(f) and f not in MERGE_LINES and blob(old, f) != blob(tip, f)]
