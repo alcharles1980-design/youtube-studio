@@ -22,12 +22,17 @@ def video(tmp_path, body, name=NEW, numbers=None, claims=None):
 
 
 def fails(v):
+    """-> the FAIL lines, leaving aside "written in words with no source" (tested on its own below)."""
+    return [m for m in all_fails(v) if 'is in neither' not in m]
+
+
+def all_fails(v):
     return [m for l, m in N.check(v)[0] if l == 'FAIL']
 
 
 def missing(v):
     """-> the figures and terms the check says are unexplained."""
-    return [x for m in fails(v) for x in re.findall(r'(?:no plain meaning for|line \d+:) "([^"]+)"', m)]
+    return [x for m in fails(v) for x in re.findall(r'(?:no plain meaning for|line \d+:(?= "[^"]+" is used)) "([^"]+)"', m)]
 
 
 # ---------- the two real scripts ----------
@@ -127,7 +132,7 @@ def test_accepted_and_declared_numbers_pass_and_are_printed(tmp_path):
                           (dict(meanings=[row(meaning=NEXT, type='everyday')]), 'DECLARED')):
         found, _ = N.check(video(tmp_path, body, numbers=numbers))
         assert not [m for l, m in found if l == 'FAIL'], found
-        assert any(l == 'WARN' and m.startswith(f'{word} (reviewer reads)') for l, m in found), found
+        assert any(l == 'JUDGE' and f'"34 times" {word} by numbers.yaml' in m and 'reviewer must judge' in m for l, m in found), found
 
 
 @pytest.mark.parametrize('numbers, said', [
@@ -154,6 +159,83 @@ def test_a_meaning_with_its_own_number_names_a_ledger_row(tmp_path):
     assert any('claims.yaml row' in m for m in run())
     assert any('claims.yaml row' in m for m in run(claims=[{'id': 'c1'}], claim='c9'))
     assert not run(claims=[{'id': 'c9'}], claim='c9')
+
+
+# ---------- a pass is never final: every one is listed for the reviewer ----------
+def listed(found, level):
+    return [(int(n), f) for l, m in found if l == level for n, f in re.findall(r'line (\d+): (?:no plain meaning for )?"([^"]+)"', m)]
+
+
+@pytest.mark.parametrize('name', ['spacex_v4', 'nvidia', 'hollow'])
+def test_every_figure_is_either_failed_or_listed_to_be_judged(tmp_path, name):
+    body = 'It raised 9 billion dollars.\nThat is more than any pizza.' if name == 'hollow' else (FIX / f'{name}.md').read_text()
+    v = video(tmp_path, body)
+    every = [(line, fig) for line, _, sent in N.script_rows(v / 'script.md') for _, _, fig in N.figures(sent)]
+    found, count = N.check(v)
+    seen = listed(found, 'JUDGE') + [(int(n), f) for l, m in found if l == 'FAIL' and 'no plain meaning' in m for n, f in re.findall(r'line (\d+): no plain meaning for "([^"]+)"', m)]
+    assert count == len(every) and not [x for x in every if x not in seen], [x for x in every if x not in seen]
+    assert all('reviewer must judge | ' in m for l, m in found if l == 'JUDGE')
+
+
+def test_the_gate_writes_the_list_and_the_reviewer_is_told_to_judge_all_of_it(tmp_path, monkeypatch):
+    monkeypatch.setenv('YS_PRECHECK_DIR', str(tmp_path / 'stamps'))
+    v = video(tmp_path, 'It raised 9 billion dollars.\nThat is more than any pizza.')
+    assert gate_row(v)[0] == 'PASS'                                   # hollow: the pattern cannot tell
+    f = tmp_path / 'stamps' / f'{NEW}.numbers_to_judge.txt'
+    import versions
+    t = f.read_text()
+    assert f'Script sha: {versions.sha(v / "script.md")}' in t and 'Lines: 1' in t and '"9 billion dollars" passed on the pattern' in t and 'any pizza' in t
+    (v / 'script.md').write_text('## Hook\nno picture note\n')
+    assert gate_row(v)[0] == 'FAIL' and not f.exists()                 # no list of an earlier script stays behind
+    p = (ROOT / 'pipeline/qa/cold_review_prompt.md').read_text()
+    for word in ('numbers_to_judge.txt', 'Judge EVERY numbered line', 'Numbers judged: N of N', 'MISSING INPUTS', 'declared or accepted'): assert word in p, word
+
+
+@pytest.mark.parametrize('body', [
+    'It raised 9 billion dollars, and its rival is twice what it was.',
+    'It raised 9 billion dollars while the other firm doubled.',
+    'It has 9 billion dollars for a rocket that sits out on the pad and is bigger than the old one.',
+    'It spent 9 billion dollars on a plant with a new roof over its very long main hall, bigger than the old one.',
+    'It paid 9 billion dollars; the sea there is deeper than the old dock, more than the pier.',
+])
+def test_a_marker_about_something_else_later_in_the_sentence_does_not_count(tmp_path, body):
+    assert missing(video(tmp_path, body)) == ['9 billion dollars']
+
+
+@pytest.mark.parametrize('body, figure', [
+    # list counts: ten or less with no money, unit or scale
+    ('It runs 3 billion satellites.', '3 billion'), ('It fell 3 percent.', '3 percent'), ('It made 11 launches.', '11'), ('It charges 3 dollars.', '3 dollars'),
+    # names with digits: only "the GeForce 256" shapes
+    ('In Texas 500 lost the job.', '500'), ('At SpaceX 500 work there.', '500'), ('The GeForce 256 people stayed.', '256'),
+    # lengths of time
+    ('It was 30 million years.', '30 million years'), ('It costs 30 dollars a day.', '30 dollars'),
+    # ages
+    ('The stock closed at 45.', '45'), ('It was priced at 45, the bank said.', '45'),
+    # years
+    ('It hired 2000 people.', '2000'), ('It has 2025 satellites.', '2025'), ('It employs about 2000 workers.', '2000'),
+])
+def test_an_exemption_does_not_swallow_its_near_miss(body, figure):
+    assert figure in [f for _, _, f in N.figures(body)], N.figures(body)
+
+
+@pytest.mark.parametrize('body', [
+    'Then came the GeForce 256, and its GeForce 256 again, the RIVA 128 too.', 'At 15 his first job had been washing dishes.',
+    'In 2025 it sold, and since 2019, and as early as 2028". From 2023 to 2025 it grew.', 'Chapter 12 is next.',
+])
+def test_the_exempt_shapes_stay_exempt(tmp_path, body):
+    assert N.check(video(tmp_path, body))[1] == 0, [N.figures(s) for _, _, s in N.script_rows(video(tmp_path, body) / 'script.md')]
+
+
+# ---------- in neither file ----------
+def test_a_figure_in_neither_claims_nor_numbers_fails(tmp_path):
+    import contract_check as cc
+    digits = video(tmp_path, 'It raised 9 billion dollars, twice what it sold.', claims=[])
+    out = []; cc.check_claims(digits, read_script(digits / 'script.md')[0], lambda l, m: out.append((l, m)), 'script')
+    assert any(l == 'FAIL' and '"9 billion" has no row' in m or l == 'FAIL' and 'claims.yaml has no rows' in m for l, m in out), out      # digits: the ledger check
+    words = 'NASA paid for twelve cargo flights, twice what it had.'
+    assert any('"twelve" is in neither' in m for m in all_fails(video(tmp_path, words, claims=[{'id': 'c1', 'says': ['cargo flights']}])))
+    assert not all_fails(video(tmp_path, words, claims=[{'id': 'c1', 'says': ['twelve cargo flights']}]))
+    assert not all_fails(video(tmp_path, words, claims=[], numbers=dict(accept=[dict(sentence=words, figure='twelve', reason='a made-up number in an analogy')])))
 
 
 # ---------- it cannot run: never a pass ----------

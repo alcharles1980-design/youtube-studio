@@ -117,7 +117,7 @@ def checks(v, stage):
     rows = [('ai_tells', tool('ai_tells', 'ai_tells.py', lambda v_, c: [v_ / 'script.md'], ai_tells_ok), True, ''),
             ('fix_quotes', tool('fix_quotes', 'fix_quotes.py', lambda v_, c: [v_]), True, ''),
             ('contract script', contract('script'), True, ''),
-            ('number_meaning', tool('number_meaning', 'number_meaning.py', lambda v_, c: [v_]), True, ''),      # every spoken number is explained
+            ('number_meaning', tool('number_meaning', 'number_meaning.py', lambda v_, c: [v_, '--judge', STAMP_DIR() / f'{v_.name}.numbers_to_judge.txt']), True, ''),      # every spoken number is explained; the list the cold reviewer judges
             *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), claims, 'no claims.yaml yet') for n in ('quote_ground', 'xbrl_match', 'evidence_check')]]      # PILOT_LESSONS 217-219
     if stage == 'script': return rows
     env_vis = lambda v_, c: [v_]
