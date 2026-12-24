@@ -75,7 +75,7 @@ def running_minutes(j):
     return round(s / 60, 2) if s is not None else None
 
 
-def _is_404(e): return '404' in str(e) or getattr(getattr(e, 'response', None), 'status_code', 0) == 404
+def _is_404(e): return getattr(getattr(e, 'response', None), 'status_code', None) == 404      # the status code only: a job id or a request id may hold '404', and a job wrongly taken for gone is paid for twice
 
 
 def inspect_stage(api, jid):

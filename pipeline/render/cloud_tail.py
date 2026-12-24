@@ -336,6 +336,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             res = result_of(api, key, work)
             if res is None or (rec.get('stage') != 'COMPLETED' and not complete(res)):      # the last: an older run's half answer is not this failed job's
                 if rec['state'] == 'open': paidjob.done(rec, ok=False, why='the job ended without a result')
+                if not state['first']: watch(rec, 0)      # the job may have died between two polls, after its first version was on the dataset
                 raise TailFailed(f"job {rec['job_id']} ended {rec.get('stage')} without a result. Its last lines:\n{log_tail(api, key, work, rec['job_id'])}\n"
                                  + ("The first version (phone copy and checks) is in the work folder; the upload copy is missing. " if state['first'] else '') +
                                  "Fix the cause, commit and push, and run the render again (after two failed jobs of the same inputs add YS_TAIL_AGAIN=1). Finished outputs are kept on the hub and not made again.")
@@ -396,7 +397,9 @@ def publish_narration(api, video, wavs):
         s = sha256(w); key = f'voice/{w.name}'; entry = dict(what=f'narration ({w.name}), what the renders and the cloud tail read', sha256=s, size=w.stat().st_size)
         if info.get(folder + key) != s: upload.append((folder + key, w))
         old = entries.get(key)
-        if not (isinstance(old, dict) and old.get('sha256') == s and old.get('size') == entry['size']): entries[key] = entry; changed.append(w.name)
+        if not (isinstance(old, dict) and old.get('sha256') == s and old.get('size') == entry['size']):
+            if isinstance(old, dict) and old.get('sha256') not in (None, s): print(f"narration: {w.name} REPLACES the listed one (sha256 {old['sha256'][:12]} -> {s[:12]}); the old file stays in the dataset's history only", flush=True)
+            entries[key] = entry; changed.append(w.name)
     if 'hook.wav' in names and 'hook_mix.wav' not in names and entries.pop('voice/hook_mix.wav', None): changed.append('hook_mix.wav (removed: this voice has no effects mix)')
     if upload:
         from huggingface_hub import CommitOperationAdd
@@ -419,7 +422,7 @@ def narration_note(video, wavs):
     try: files = json.loads((pathlib.Path(video) / 'media.json').read_text()).get('files', {})
     except (OSError, ValueError): files = {}
     missing = [pathlib.Path(w).name for w in wavs if not (isinstance(files.get(f'voice/{pathlib.Path(w).name}'), dict) and files[f'voice/{pathlib.Path(w).name}'].get('sha256') == sha256(w))]
-    if missing: print(f"WARNING: media.json does not list this narration ({', '.join(missing)}), so another machine cannot fetch it. Run: python3 pipeline/render/cloud_tail.py narration {video}  and commit media.json.", flush=True)
+    if missing: print(f"WARNING: media.json names no sha256 of this narration ({', '.join(missing)}), so another machine cannot be sure to get the same file. Run: python3 pipeline/render/cloud_tail.py narration {video}  and commit media.json.", flush=True)
 
 
 def master_path(key): return f'hf://datasets/{C.REPO}/tail/{key}/master-1080p.mp4'
@@ -490,7 +493,7 @@ def job(folder):
     chunks.join(work, spec['chunks'])
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/body_v.mp4'\n")
     steps.append(('inputs and join', round(time.time() - t0, 1)))
-    on_hub = {f.path for f in _tree(api, f'tail/{key}')}; outputs = {}
+    on_hub = set(retry('the output folder', lambda: [f.path for f in _tree(api, f'tail/{key}')], tries=8, wait_limit=False)); outputs = {}
 
     def note(name, path):
         outputs[name] = dict(sha256=sha256(path), size=pathlib.Path(path).stat().st_size, **({'frames': media_safe.nframes(path)} if name.endswith('.mp4') else {}))

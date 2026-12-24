@@ -113,7 +113,7 @@ if '--opening' in sys.argv:
     aud = voice_check.pick_narration(video, work, 'hook')
     body_wav = voice_check.pick_narration(video, work, 'body', download=False)
     ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\n'.join(lines))
-    if not ok: sys.exit('RENDER: the narration does not match its timing file (above): fix that before filming an opening')
+    if not ok: sys.exit('RENDER: a narration check failed (the FAIL lines above): fix that before filming an opening')
     hd = dur(work / 'hook_v.mp4'); OPEN_S = 45.0
     page = work / 'page.html'
     if body_built and page.exists() and body_wav and hd < OPEN_S:        # the hook plus the first body paragraphs, 45 s in all
@@ -157,7 +157,7 @@ if any(h['level'] == 'FAIL' for h in _hs):
     print('--allow-plan-holds: filming with the plan hold above', flush=True)
 hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_check.pick_narration(video, work, 'body')   # one file each, the same ones the opening test used
 ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))
-if not ok: sys.exit('RENDER: the narration does not match its timing file (above): voice the part again or restore the right wav')
+if not ok: sys.exit('RENDER: a narration check failed (the FAIL lines above); nothing was filmed or launched')
 if _path == 'cloud':      # asked before any filming: the tail job runs the code of this pushed commit, so nothing is filmed or paid for that it could not finish
     sys.path.insert(0, str(HERE.parent)); import cloud_tail
     try: COMMIT = cloud_tail.pushed_head()

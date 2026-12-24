@@ -13,6 +13,10 @@ def _rec(w): return C.load_run(w)
 def _acts(): return [r for r in ROWS if 'ACTUAL' in r['what']]
 
 
+class Gone(RuntimeError):
+    response = types.SimpleNamespace(status_code=404)      # the hub answers a vanished job with this status; paidjob judges by it, never by words
+
+
 class HubApi(FakeApi):
     """a hub that can lose a reply (the job exists, the call raises), hide jobs from the list, fail the list, refuse a cancel, or not confirm one"""
     def __init__(s, stage='RUNNING'): super().__init__(stage); s.hide = False; s.lose_reply = False; s.fail_list = False; s.cancel_fails = False; s.cancel_confirms = True; s.list_calls = 0; s.vanished = set()      # ids the hub has lost: list omits them, inspect and cancel answer 404
@@ -25,10 +29,10 @@ class HubApi(FakeApi):
         if s.fail_list: raise OSError('429 too many requests')
         return [] if s.hide else [j for j in super().list_jobs(labels=labels) if j.id not in s.vanished]
     def inspect_job(s, *, job_id):
-        if job_id in s.vanished: raise RuntimeError('404 Client Error: job not found')
+        if job_id in s.vanished: raise Gone('404 Client Error: job not found')
         return super().inspect_job(job_id=job_id)
     def cancel_job(s, *, job_id):
-        if job_id in s.vanished: raise RuntimeError('404 Client Error: job not found')
+        if job_id in s.vanished: raise Gone('404 Client Error: job not found')
         if s.cancel_fails: raise RuntimeError('503')
         s.cancelled.append(job_id)
         if s.cancel_confirms: s.canceled_ids.add(job_id)

@@ -63,14 +63,43 @@ def media_folder(media_json):
     return f if f.endswith('/') else f + '/'
 
 
+def listing(video):
+    """the "files" of the video's media.json ({} when there is none). One that cannot be read is a stop: it is not known what the narration should be"""
+    mj = pathlib.Path(video) / 'media.json'
+    if not mj.exists(): return {}
+    try: return dict(json.loads(mj.read_text()).get('files', {}))
+    except (OSError, ValueError, TypeError, AttributeError): raise SystemExit(f'VOICE CHECK: {mj} cannot be read, so it is not known which narration this video should have')
+
+
+def listed_sha(video, name):
+    """the sha256 media.json lists for voice/<name>, or None (not listed, or a plain string, which names no bytes)"""
+    e = listing(video).get('voice/' + name)
+    return e.get('sha256') if isinstance(e, dict) else None
+
+
+def refuse_unnamed_mix(video):
+    """a listed effects mix (and the plain hook listed beside it) must name its bytes, or nothing can tell the right file from another"""
+    files = listing(video)
+    if 'voice/hook_mix.wav' not in files: return
+    for k in ('voice/hook_mix.wav', 'voice/hook.wav'):
+        if k in files and not (isinstance(files[k], dict) and files[k].get('sha256')):
+            raise SystemExit(f'VOICE CHECK: {video}/media.json lists {k} without a sha256 (a plain string?) and an effects mix is listed: list it with: python3 pipeline/render/cloud_tail.py narration {video}')
+
+
 def mix_is_listed_for(video, hook):
     """does media.json list an effects mix for the voice of this plain hook.wav? (no listed hook.wav: yes; a listed hook.wav with other bytes: no, this is a new voice)"""
-    mj = pathlib.Path(video) / 'media.json'
-    if not mj.exists(): return False
-    try: files = json.loads(mj.read_text()).get('files', {})
-    except ValueError: raise SystemExit(f'VOICE CHECK: {mj} cannot be read, so it is not known whether an effects mix belongs to this hook')
-    if not isinstance(files.get('voice/hook_mix.wav'), dict): return False
-    return (files.get('voice/hook.wav') or {}).get('sha256') in (None, sha256(hook))
+    refuse_unnamed_mix(video)
+    if not listed_sha(video, 'hook_mix.wav'): return False
+    return listed_sha(video, 'hook.wav') in (None, sha256(hook))
+
+
+def not_the_listed(video, path):
+    """-> a line when this narration file has other bytes than the file of the same name media.json lists, else None"""
+    want = listed_sha(video, pathlib.Path(path).name)
+    if want and sha256(path) != want:
+        return (f'{path} (sha256 {sha256(path)[:12]}) is NOT the {pathlib.Path(path).name} media.json lists (sha256 {want[:12]}). If this is the new voice, list it first: '
+                f'python3 pipeline/render/cloud_tail.py narration {video}  (it REPLACES the listed file). If it is an old file, move it away: the listed one is then fetched')
+    return None
 
 
 def pick_narration(video, work=None, part='hook', download=True):
@@ -78,16 +107,20 @@ def pick_narration(video, work=None, part='hook', download=True):
     video = pathlib.Path(video); work = pathlib.Path(work) if work else None
     names = ['hook_mix.wav', 'hook.wav'] if part == 'hook' else ['body.wav']
     stood_in = False
+    if part == 'hook': refuse_unnamed_mix(video)
     for base in [video] + ([work] if work else []):
         for n in names:
             f = base / 'voice' / n
             if not f.exists(): continue
-            if n == 'hook.wav' and mix_is_listed_for(video, f): stood_in = True; continue
+            if n == 'hook.wav' and mix_is_listed_for(video, f):
+                stood_in = True; print(f'VOICE CHECK: {f} is not used: media.json lists hook_mix.wav for this voice', flush=True); continue
+            if n == 'hook_mix.wav' and stood_in and listed_sha(video, n) != sha256(f):      # an old run folder: not this voice's mix
+                print(f'VOICE CHECK: {f} is not used: it is not the listed hook_mix.wav. If it is the new mix, put it in {video}/voice/ and run: python3 pipeline/render/cloud_tail.py narration {video}', flush=True); continue
             return f
     if not download: return None
     mj = video / 'media.json'
     if not mj.exists(): return None
-    m = json.load(open(mj)); folder = media_folder(mj)
+    listing(video); m = json.load(open(mj)); folder = media_folder(mj)
     try: from huggingface_hub import hf_hub_download     # needed only to fetch a narration that is not on disk
     except ImportError: raise SystemExit('VOICE CHECK: the narration is not on disk and huggingface_hub is not installed (pip install huggingface_hub) to fetch it')
     files = m.get('files', {}); listed = [n for n in names if isinstance(files.get('voice/' + n), dict)]      # what media.json lists wins, by name and by sha256
@@ -179,9 +212,15 @@ def check(video, work=None, stage='opening', hook=None, body=None):
     """-> (ok, lines). Never downloads (pass hook / body paths that pick_narration already fetched); a missing file is a FAIL (render) or a skipped body (opening)."""
     video = pathlib.Path(video); v = video / 'voice'; ok_all, out = True, []
     hook = hook or pick_narration(video, work, 'hook', download=False)
-    if hook is None: out.append('FAIL hook: no hook narration (voice/hook_mix.wav or voice/hook.wav)'); ok_all = False
+    if hook is None:
+        plain = next((f for f in [d / 'voice/hook.wav' for d in [video] + ([pathlib.Path(work)] if work else [])] if f.exists()), None)
+        out.append(f'FAIL hook: {plain} is here, but media.json lists hook_mix.wav for this voice and that file is not here: copy the listed mix into {v}/, then render again so the film\'s record names it'
+                   if plain and listed_sha(video, 'hook_mix.wav') else 'FAIL hook: no hook narration (voice/hook_mix.wav or voice/hook.wav)')
+        ok_all = False
     else:
         out.append(f'hook narration: {hook} sha256 {sha256(hook)[:16]}')
+        other = not_the_listed(video, hook)
+        if other: out.append(('FAIL hook: ' if stage == 'render' else 'WARN hook: ') + other); ok_all &= stage != 'render'
         hs = v / 'hook_sentences.json'
         if not hs.exists(): out.append('FAIL hook: voice/hook_sentences.json is missing'); ok_all = False
         else:
@@ -197,6 +236,8 @@ def check(video, work=None, stage='opening', hook=None, body=None):
         else: out.append('body not voiced yet (opening stage): body check skipped')
     else:
         out.append(f'body narration: {body} sha256 {sha256(body)[:16]}')
+        other = not_the_listed(video, body)
+        if other: out.append(('FAIL body: ' if stage == 'render' else 'WARN body: ') + other); ok_all &= stage != 'render'
         ok, line = stale_line(video, 'body', json.load(open(bs))); ok_all &= ok; out.append(line)
         ok, line = compare('body', wav_seconds(body), sentences_end(bs)); ok_all &= ok; out.append(line)
     return ok_all, out

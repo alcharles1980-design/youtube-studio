@@ -64,6 +64,12 @@ if os.environ.get('FAKE_429_DL'):      # every input download is refused once fo
 if os.environ.get('FAKE_PACE'):      # the pace verdict alone decides
     sys.path.insert(0, os.path.join(sys.argv[3], '..', 'qa')); import pace_probe
     pace_probe.finished_pace = lambda *a: (os.environ['FAKE_PACE'] == 'fail', 'PACE: ' + os.environ['FAKE_PACE'])
+if os.environ.get('FAKE_429_TREE'):      # the job's one listing of its output folder is refused once
+    real_tree, once = Hub.list_repo_tree, []
+    def list_repo_tree(self, *a, **k):
+        if not once: once.append(1); raise RuntimeError('429 Too Many Requests')
+        return real_tree(self, *a, **k)
+    Hub.list_repo_tree = list_repo_tree
 cloud_tail.job(sys.argv[2])
 '''
 
@@ -303,10 +309,10 @@ def test_the_narration_is_on_the_dataset_and_listed_so_a_machine_with_no_run_fol
         before_render = (v / 'media.json').read_bytes()
         _, out = W.run(v, w, h, b)
         assert (v / 'media.json').read_bytes() == before_render, 'a render writes no tracked file'
-        assert 'media.json does not list this narration (hook.wav, body.wav)' in out and 'cloud_tail.py narration' in out, out[-800:]
+        assert 'media.json names no sha256 of this narration (hook.wav, body.wav)' in out and 'cloud_tail.py narration' in out, out[-800:]
         CT.publish_narration(W.api, v, [h, b])
         _, out = W.run(v, w, h, b)
-        assert 'does not list this narration' not in out
+        assert 'names no sha256' not in out
         m = json.loads((v / 'media.json').read_text())['files']
         assert m['voice/hook.wav']['sha256'] == CT.sha256(h) and m['voice/body.wav']['size'] == b.stat().st_size, m
         fresh = pathlib.Path(tempfile.mkdtemp()) / v.name; fresh.mkdir(); shutil.copy(v / 'media.json', fresh / 'media.json')
@@ -412,6 +418,9 @@ def test_a_request_id_holding_429_is_not_the_limit():
     g['time'] = types.SimpleNamespace(sleep=g['naps'].append)
     try: g['put']([(__file__, 'tail.log')]); assert False
     except RuntimeError: assert not g['naps'], 'waited for a 404'
+    g['naps'].clear(); g['retry'] = lambda *a, **k: (_ for _ in ()).throw(answered(404, 'Not Found (Request ID: Root=1-6b2c429f)'))
+    try: g['put']([(__file__, 'tail.log')]); assert False
+    except RuntimeError: assert not g['naps'], 'waited for a 404 whose request id holds 429'
 
 
 def test_narration_publish_keeps_an_entry_added_while_it_uploads():
@@ -623,6 +632,144 @@ def test_the_pace_alone_fails_the_first_version():
             with Patched((os, 'environ', dict(os.environ, FAKE_PACE=pace))): res, out = W.run(v, w, h, b)
             first = json.loads((W.d / f"hub/tail/{res['key']}/first.json").read_text())['rc']
             assert res['rc'] == rc == first and f'PACE: {pace}' in out, (pace, res['rc'], first, W.api.log[-2000:])
+
+
+def test_a_hub_error_whose_text_holds_404_does_not_disown_a_running_job():
+    """review 1 part A, TA1: one failed poll closed the record DELETED, and the next call paid for a second job"""
+    def answered(code, text):
+        e = RuntimeError(text)
+        if code: e.response = types.SimpleNamespace(status_code=code)
+        return e
+    for code, text, want in ((503, '503 Server Error for url .../jobs/x404y', 'UNKNOWN'), (None, '404 Client Error', 'UNKNOWN'), (404, 'gone', 'DELETED'), (500, '404', 'UNKNOWN')):
+        class A:
+            def inspect_job(self, *, job_id): raise answered(code, text)
+        assert paidjob.inspect_stage(A(), 'j') == want, (code, text)
+    v, w, h, b = fixture()
+    with World(stage='RUNNING') as W:
+        real = W.api.inspect_job; polls = []
+
+        def once(**k):
+            polls.append(1)
+            if len(polls) == 1: raise answered(503, '503 Server Error (Request ID: Root=1-4040)')
+            W.api.stage = 'COMPLETED'; return real(**k)
+        W.api.inspect_job = once
+        res, out = W.run(v, w, h, b)
+        assert res['rc'] == 1 and len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1 and 'DELETED' not in out, out[-1500:]
+
+
+def test_everything_a_result_lists_is_on_the_hub_when_the_first_version_commit_failed_and_the_upload_copy_was_kept():
+    v, w, h, b = fixture()
+    with World() as W:
+        res, _ = W.run(v, w, h, b); hub = W.d / f"hub/tail/{res['key']}"
+        for n in ('result.json', 'phone-720p.mp4', 'first.json'): (hub / n).unlink()
+        (w / 'phone-720p.mp4').unlink()
+        with Patched((os, 'environ', dict(os.environ, FAKE_FIRST_FAIL='1'))): res2, _ = W.run(v, w, h, b)
+        assert all((hub / n).exists() for n in res2['outputs']) and (hub / 'first.json').exists()
+
+
+def test_a_first_json_that_lists_no_phone_copy_is_not_a_first_version():
+    v, w, h, b = fixture()
+    with World(stage='RUNNING') as W:
+        real = W.api.run_job_body
+
+        def thin(key):
+            real(key); hub = W.d / f'hub/tail/{key}'; d = json.loads((hub / 'first.json').read_text())
+            d['outputs'] = {'master-1080p.mp4': d['outputs']['master-1080p.mp4']}; (hub / 'first.json').write_text(json.dumps(d)); (hub / 'result.json').unlink()
+        W.api.run_job_body = thin; (w / 'phone-720p.mp4').write_bytes(b'the phone copy of an earlier render'); naps = []
+
+        def nap(s):
+            naps.append(s)
+            if len(naps) == 3: W.api.stage = 'ERROR'
+        out = io.StringIO()
+        with Patched((CT, '_sleep', nap)), contextlib.redirect_stdout(out):
+            try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
+            except CT.TailFailed: pass
+        assert 'FIRST VERSION READY' not in out.getvalue()
+
+
+def test_a_job_that_dies_between_two_polls_still_hands_over_its_first_version():
+    v, w, h, b = fixture()
+    with World(stage='ERROR') as W:
+        real = W.api.run_job_body
+
+        def died(key): real(key); (W.d / f'hub/tail/{key}/result.json').unlink()
+        W.api.run_job_body = died; out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
+            except CT.TailFailed as e: msg = str(e)
+        assert 'FIRST VERSION READY' in out.getvalue() and (w / 'phone-720p.mp4').exists() and 'The first version (phone copy and checks) is in the work folder' in msg, msg
+
+
+def test_a_refused_listing_in_the_job_is_tried_again():
+    v, w, h, b = fixture()
+    with World() as W:
+        with Patched((os, 'environ', dict(os.environ, FAKE_429_TREE='1'))): res, _ = W.run(v, w, h, b)
+        assert res['rc'] == 1 and 'retry the output folder' in W.api.log, W.api.log[-2000:]
+
+
+def test_the_job_may_run_no_longer_than_the_money_guard_priced():
+    v, w, h, b = fixture()
+    with World() as W:
+        W.run(v, w, h, b); rec = paidjob.records('tail', v.name)[0]
+        assert W.api.launched[0]['timeout'] == rec['timeout'] and abs(rec['worst'] - rec['timeout'] / 3600 * rec['price_h']) < 1e-3, rec
+
+
+def test_a_local_narration_that_is_not_the_listed_one_is_said_before_filming_and_stops_a_full_render():
+    """review 1 part B, V1: the local file went into the film and the only word came after the paid job, as 'not listed'"""
+    v, w, h, b = fixture()
+    (v / 'voice/hook_sentences.json').write_text(json.dumps([dict(t0=0, dur=2.0, text='a')])); (v / 'voice/body_sentences.json').write_text(json.dumps([dict(t0=0, dur=3.0, text='b')]))
+    mix = h.with_name('hook_mix.wav'); tone(mix, 2)
+    with World() as W:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): CT.publish_narration(W.api, v, [mix, b])
+        assert 'REPLACES' not in out.getvalue()      # a first listing replaces nothing
+        ok, lines = voice_check.check(v, w, 'render'); assert ok, lines
+        listed = CT.sha256(b); subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'sine=f=880:r=48000:d=3', '-c:a', 'pcm_s16le', str(b)], check=True)      # another body of the same length
+        ok, lines = voice_check.check(v, w, 'render'); said = [l for l in lines if 'NOT the body.wav media.json lists' in l]
+        assert not ok and len(said) == 1 and said[0].startswith('FAIL body') and listed[:12] in said[0] and 'cloud_tail.py narration' in said[0], lines
+        ok, lines = voice_check.check(v, w, 'opening'); assert ok and any(l.startswith('WARN body') for l in lines), lines      # an opening test goes on, and says it
+        _, text = W.run(v, w, mix, b); assert 'names no sha256 of this narration (body.wav)' in text, text[-600:]      # the render's own note still names the file
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): CT.publish_narration(W.api, v, [mix, b])
+        assert f'body.wav REPLACES the listed one (sha256 {listed[:12]}' in out.getvalue(), out.getvalue()
+        ok, lines = voice_check.check(v, w, 'render'); assert ok, lines
+        good = mix.read_bytes(); tone(mix, 2.2)      # another mix in the video folder
+        ok, lines = voice_check.check(v, w, 'render'); assert not ok and any(l.startswith('FAIL hook') and 'NOT the hook_mix.wav' in l for l in lines), lines
+        mix.write_bytes(good)
+        # the listed voice's plain hook in the video folder, another mix in the work folder: the listed mix is fetched, the other one never stands in
+        fresh = pathlib.Path(tempfile.mkdtemp()) / v.name; (fresh / 'voice').mkdir(parents=True); shutil.copy(v / 'media.json', fresh / 'media.json'); shutil.copy(h, fresh / 'voice/hook.wav')
+        work = pathlib.Path(tempfile.mkdtemp()); (work / 'voice').mkdir(); tone(work / 'voice/hook_mix.wav', 2.5)
+        import huggingface_hub
+        said = io.StringIO()
+        with Patched((huggingface_hub, 'hf_hub_download', lambda repo, path, repo_type=None, local_dir=None: W.api.hf_hub_download(repo, path, local_dir=local_dir))), contextlib.redirect_stdout(said):
+            got = voice_check.pick_narration(fresh, work, 'hook'); assert CT.sha256(got) == CT.sha256(mix) and got != work / 'voice/hook_mix.wav', got
+        assert f"{fresh / 'voice/hook.wav'} is not used" in said.getvalue() and f"{work / 'voice/hook_mix.wav'} is not used" in said.getvalue(), said.getvalue()
+        ok, lines = voice_check.check(fresh, work, 'render'); assert not ok and any('hook.wav is here, but media.json lists hook_mix.wav' in l for l in lines), lines      # N1: the true reason
+        (fresh / 'media.json').write_text('{half')      # an unreadable list is a stop, never 'no mix is listed'
+        for part in ('hook', 'body'):
+            try: voice_check.pick_narration(fresh, None, part); assert False, 'went on under an unreadable media.json'
+            except SystemExit as e: assert 'cannot be read' in str(e)
+        try: voice_check.not_the_listed(fresh, fresh / 'voice/hook.wav'); assert False
+        except SystemExit as e: assert 'cannot be read' in str(e)
+
+
+def test_a_listed_mix_that_names_no_bytes_is_refused_by_name():
+    v, w, h, b = fixture()
+    for files in ({'voice/hook_mix.wav': 'the mix'}, {'voice/hook_mix.wav': {'sha256': 'aa'}, 'voice/hook.wav': 'the hook'}, {'voice/hook_mix.wav': {'what': 'no sum'}}):
+        m = json.loads((v / 'media.json').read_text()); m['files'] = files; (v / 'media.json').write_text(json.dumps(m))
+        try: voice_check.pick_narration(v, w, 'hook', download=False); assert False, files
+        except SystemExit as e: assert 'without a sha256' in str(e) and 'cloud_tail.py narration' in str(e), e
+    m['files'] = {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'}; (v / 'media.json').write_text(json.dumps(m))      # no mix: strings are still read (the Buffett video)
+    assert voice_check.pick_narration(v, w, 'hook', download=False) == h
+
+
+def test_the_narration_command_replaces_other_bytes_on_the_dataset_path():
+    v, w, h, b = fixture()
+    with World() as W:
+        CT.publish_narration(W.api, v, [h, b])
+        (W.d / f'hub/videos/{v.name}/voice/body.wav').write_bytes(b'another narration')      # the dataset path holds other bytes than the list says
+        CT.publish_narration(W.api, v, [h, b])
+        assert CT.sha256(W.d / f'hub/videos/{v.name}/voice/body.wav') == CT.sha256(b)
 
 
 def test_the_setup_of_the_job_is_never_silent():
