@@ -3,7 +3,7 @@ A review found a printed command that matched no box, so a page's command is tak
 entry below fails this test.
 The two `approve.py record` commands for a video started from a topic message are not on the pages: they arrive with the change ops/topic-yes, which adds a
 runner for them here (tick the work above the box, run the printed command, exactly one box changes)."""
-import pathlib, re, shlex, shutil, subprocess, sys, tempfile
+import datetime, pathlib, re, shlex, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NEW_PAGES = ['docs/FAILURE_LADDER.md', 'docs/PARALLEL_PREFLIGHT.md']
@@ -16,11 +16,20 @@ def ok(cond, name):
     if not cond: fails.append(name)
 
 
+FIRST_DAY = datetime.date(2026, 12, 23)      # the day of this change: every later dated line on these pages is read too
+MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+
+
+def dated_since(line):
+    return any(datetime.date(int(y), MONTHS.index(m) + 1, int(d)) >= FIRST_DAY
+               for d, m, y in re.findall(r'Dated lines?\b[^0-9]{0,20}(\d{1,2}) (' + '|'.join(MONTHS) + r')[a-z]* (\d{4})', line))
+
+
 def text_of(page):
-    """A new page whole; on an older page only the lines this change dated."""
+    """A new page whole; on an older page every line dated 23 Dec 2026 or later, and the failure ladder's own rule line."""
     s = (ROOT / page).read_text()
     if page in NEW_PAGES: return s
-    return '\n'.join(l for l in s.split('\n') if re.search(r'Dated line, 23 Dec 2026|Never park on a failure', l) and ('FAILURE_LADDER' in l or 'Albert' in l or 'A tool fails twice' in l))
+    return '\n'.join(l for l in s.split('\n') if dated_since(l) or 'Never park on a failure' in l)
 
 
 printed = {}
@@ -69,9 +78,12 @@ try:
     ok(re.sub(r'\s+', ' ', on).strip() == 'push: branches: [main] pull_request:', 'the checks run for a change request and for main, for no other push')
     ok("cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}" in wf, 'a newer run of a branch cancels the older one')
 
-    # what the dated line on the three pages says the tools do not do yet, while a page still says it
+    # what the dated line on the three pages says the tools do not do yet: checked while ANY of the three says it, and all three must say the same
+    PAGES3 = ['channel/ENGINE.md', 'channel/PRODUCTION_PROCESS.md', 'content/_template/status.md']
+    said = {p: sorted(l.strip() for l in (ROOT / p).read_text().split('\n') if 'topic message' in l) for p in PAGES3}
+    ok(said[PAGES3[0]] == said[PAGES3[1]] == said[PAGES3[2]], 'the line about his topic message is the same on all three pages, or on none: ' + str({p: len(v) for p, v in said.items()}))
     template = (ROOT / 'content/_template/status.md').read_text()
-    if 'NOT IN FORCE until then' in template:
+    if any('NOT IN FORCE' in l for v in said.values() for l in v):
         status = S / 'content/x/status.md'
         top, mark, rest = template.partition('## 4b.')
         sec, box, tail = rest.partition('- [ ] **Albert approved the opening**')

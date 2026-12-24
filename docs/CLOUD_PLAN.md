@@ -208,6 +208,7 @@ Account rules:
 - **H7** `cloud_tail.place` lists all of `cloud/` and `cas/` on every tail, so it slows with every cut kept.
 - **H8** 12 film jobs committing every 45 s is about 16 commits a minute, against an unpublished limit. Test with 8 first; a mounted bucket would avoid commits.
 - **H9** The body cannot start until he approves the opening. (Main chat: Albert's 21:30 ET words of 23 Dec make his topic message the go-ahead through to the first version, so the body does not wait.)
+  - (Dated line, 24 Dec 2026 ET) NOT IN FORCE until ops/topic-yes lands: the bracketed sentence above about his 21:30 words does not apply yet; until then the body waits for the recorded opening approval.
 
 ## 9. Unknowns and the probes that close them
 

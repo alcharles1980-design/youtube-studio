@@ -6,6 +6,7 @@
 # Not for: git push (seconds), reading files, Hugging Face or GitHub calls (they wait on the network, not on this CPU).
 # Without setpriv the time limit still applies; only the protection against a hard kill of this script is lost. (A setpriv with no --pdeathsig stops the command from starting.)
 # Not a queue: waiters poll every 2 s with no order, so a later caller can get a slot first.
+# If the lock folder is deleted while a command waits, that waiter loops until it is stopped; nothing is run.
 set -u
 [ $# -gt 0 ] || { echo "usage: bash /home/claude/slot.sh <command...>" >&2; exit 2; }
 command -v flock >/dev/null || { echo "slot.sh: flock is not installed; nothing was run" >&2; exit 2; }   # without it the loop below would wait for ever
