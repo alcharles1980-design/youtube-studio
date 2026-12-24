@@ -8,8 +8,9 @@
 
 Exit: 0 passed, 1 the check failed, 2 no verdict (refused, or the job broke), 3 still running: run the SAME command again (it polls that job; it never launches another).
 One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
+A suite or tests job prints its result in its own log (no dataset commit: the hub allows 128 an hour); this reads it there. Pictures, and runs launched by the older program, save it to the dataset.
 Each job has a timeout; its worst case (price x timeout) must be under $0.50. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time
+import argparse, base64, glob, gzip, hashlib, json, os, pathlib, re, secrets, shutil, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
@@ -34,6 +35,8 @@ JOB_CAP_USD = 0.50
 TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600}
 EXPECTED_MIN = {'suite': 60, 'shard': 12, 'tests': 4, 'pictures': 20}      # only for the estimate on the ESTIMATE row
 POLL = 15
+NONCE_LABEL = 'ys_nonce'      # on the job: its result is in its log, between markers that carry this value
+LOG_TRIES = ((0, None), (2, None), (6, 3000))      # (seconds to wait first, last N lines or all): a fetch can stop early, and a job's last lines can lag its end
 
 
 class NoVerdict(Exception):
@@ -184,9 +187,13 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         from huggingface_hub import get_token
         token = get_token()
         if not token: raise NoVerdict('no Hugging Face token on this machine')
+        nonce = None if mode == 'pictures' else secrets.token_hex(8)      # not in the key: the same check is the same job
+        if nonce: spec['nonce'] = nonce
         def create(tag, labels):
+            if nonce: labels = dict(labels, **{NONCE_LABEL: nonce})      # the label is what collect reads: it survives a lost record
             return api.run_job(image=image, command=['bash', '-c', BOOT, source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
-        def prepare(tag): api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True)
+        def prepare(tag):
+            if not nonce: api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True)      # a log result needs no dataset
         if o.again: shutil.rmtree(ROOT / 'WORK/cloud_checks' / spec['dir'], ignore_errors=True)      # the earlier run's outputs here
         rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)
         if not rec['adopted']: print(f"launched job {rec['job_id']} (run {rec['tag']}): {what}, {o.flavor}, timeout {timeout} s")
@@ -268,7 +275,7 @@ def suite_in_shards(api, o):
     whole = dict(commit=sha, check='suite', ok=ok, shards=n, durations=ran, faults=faults, cost_usd=round(cost, 4), slowest_job_seconds=top[0][1]['seconds'] if top else None)
     f = ROOT / 'WORK/cloud_checks/checks' / sha / 'suite/result.json'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(whole, indent=1))
     for x in faults: print('  ' + x)
-    verdict = 'PASS' if ok else 'FAIL' if failed else 'NO VERDICT (a shard gave none or the files do not add up; add --again)'
+    verdict = 'PASS' if ok else 'FAIL' if failed else 'NO VERDICT (a shard gave none or the files do not add up; run the same command again first, it costs nothing; --again only if it stays so)'
     slow = f'; slowest job {top[0][0]} {top[0][1]["seconds"] / 60:.1f} min' if top else ''
     print(f'SUITE {verdict}: commit {sha[:12]}, {len(ran)} of {len(files_at(sha))} test files in {n} jobs{slow}; this call took {(time.time() - t0) / 60:.1f} min; ${cost:.4f}')
     return 0 if ok else 1 if failed else 2
@@ -290,10 +297,57 @@ def _missing(e):
     return type(e).__name__ in ('EntryNotFoundError', 'RemoteEntryNotFoundError') or getattr(getattr(e, 'response', None), 'status_code', 0) == 404
 
 
+def nonce_of(api, rec):
+    """-> the nonce label of the run's job, or None for a job that saves to the dataset (pictures, the older program, a job the hub no longer has)"""
+    try: return (api.inspect_job(job_id=rec['job_id']).labels or {}).get(NONCE_LABEL)
+    except Exception as e:
+        if getattr(getattr(e, 'response', None), 'status_code', 0) == 404: return None      # not by the text: a job id may hold "404"
+        raise NoVerdict(f"the job of run {rec['tag']} could not be read ({type(e).__name__}): run the same command again (nothing is launched)")
+
+
+def read_block(lines, tag, nonce):
+    """the LAST result block of this run in a job's log -> (result, None, its first line) or (None, why it cannot be read, None). Anything not marked with tag AND nonce is test output."""
+    begin, end = f'YS-RESULT-BEGIN {tag} {nonce} ', f'YS-RESULT-END {tag} {nonce}'
+    at = next((i for i in range(len(lines) - 1, -1, -1) if lines[i].startswith(begin)), None)
+    if at is None: return None, 'the job log holds no result', None
+    stop = next((i for i in range(at + 1, len(lines)) if lines[i] == end), None)
+    if stop is None: return None, 'the result in the job log is cut (no end line)', None
+    try:
+        sha, n = lines[at][len(begin):].split()
+        got = [l[len(nonce) + 1:] for l in lines[at + 1:stop] if l.startswith(nonce + ' ')]
+        data = ''.join(got)
+        if len(got) != int(n) or hashlib.sha256(data.encode()).hexdigest() != sha: return None, f'the result in the job log is damaged ({len(got)} of {n} lines, or a wrong checksum)', None
+        res = json.loads(gzip.decompress(base64.b64decode(data)))
+        if res['tag'] != tag: return None, 'the result in the job log is of another run', None
+    except Exception as e: return None, f'the result in the job log is damaged ({type(e).__name__})', None
+    return res, None, at
+
+
+def collect_log(api, rec, nonce, folder):
+    """the result of a job that printed it -> (result, folder). Reads only; a run is never closed as empty from here, because a short read looks the same."""
+    lines = []; why = ''
+    for pause, last in LOG_TRIES:
+        time.sleep(pause * float(os.environ.get('YS_LOG_PAUSE', '1')))
+        try: lines = [str(l).rstrip() for l in api.fetch_job_logs(job_id=rec['job_id'], **({'tail': last} if last else {}))]
+        except Exception as e: why = f'the job log could not be fetched ({type(e).__name__})'; continue
+        res, why, at = read_block(lines, rec['tag'], nonce)
+        if res:
+            folder.mkdir(parents=True, exist_ok=True)
+            paidjob.atomic(folder / 'log.txt', '\n'.join(lines[:at]) + '\n')
+            paidjob.atomic(folder / 'result.json', json.dumps(res, indent=1))
+            if rec['state'] == 'open': paidjob.done(rec)
+            return res, folder
+    tail = '\n  '.join(l[:300] for l in lines[-30:] if not l.startswith(nonce))
+    raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}): {why}. Run the same command again: reading the log costs nothing and launches nothing. "
+                    f"Last job log lines:\n  {tail}\nIf the job itself broke (the lines say why), fix the cause and add --again to launch a new one.")
+
+
 def collect(api, rec, check, sha):
-    """fetch result.json, log.txt (and the pack) of this run -> (result, local folder); NoVerdict when the job left none"""
-    from huggingface_hub import hf_hub_download, snapshot_download
+    """the result of this run (from the job's log, or result.json, log.txt and the pack from the dataset) -> (result, local folder); NoVerdict when there is none"""
     base = ROOT / 'WORK/cloud_checks'; d = f'checks/{sha}/{check}'
+    nonce = nonce_of(api, rec)
+    if nonce: return collect_log(api, rec, nonce, base / d)
+    from huggingface_hub import hf_hub_download, snapshot_download
     res = None; gone = False
     try:
         res = json.loads(pathlib.Path(hf_hub_download(DATASET, f'{d}/result.json', repo_type='dataset', local_dir=str(base))).read_text())

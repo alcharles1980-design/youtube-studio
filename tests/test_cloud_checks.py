@@ -1,11 +1,11 @@
 """pipeline/cloud_checks.py (heavy checks on a Hugging Face CPU job) and pipeline/cloudjobs/run_check.py (the program in the job). FAKE HUB ONLY: the tool runs as its real command
 line in a scratch git repo with its own origin, with a stand-in `huggingface_hub` first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent.
 Run: python3 tests/test_cloud_checks.py"""
-import atexit, csv, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, contextlib, csv, importlib.util, io, json, os, pathlib, shutil, subprocess, sys, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 FAKE = r'''
-import json, os, pathlib, types
+import contextlib, io, json, os, pathlib, types
 D = pathlib.Path(os.environ['FAKE_HUB'])
 def _load(n, d):
     f = D / n
@@ -14,7 +14,7 @@ def _save(n, v): (D / n).write_text(json.dumps(v))
 def _word(n, d): return (D / n).read_text().strip() if (D / n).exists() else d
 class EntryNotFoundError(Exception): pass
 def get_token(): return 'fake-secret-token'
-def _job(j): return types.SimpleNamespace(id=j['id'], labels=j['labels'], status=types.SimpleNamespace(stage=_word('stage', 'COMPLETED')), durations=types.SimpleNamespace(running_secs=600), started_at=None, finished_at=None)
+def _job(j): return types.SimpleNamespace(id=j['id'], labels={k: v for k, v in j['labels'].items() if not (k == 'ys_nonce' and _word('old', ''))}, status=types.SimpleNamespace(stage=_word('stage', 'COMPLETED')), durations=types.SimpleNamespace(running_secs=600), started_at=None, finished_at=None)
 class HfApi:
     def __init__(self, **k): pass
     def create_repo(self, *a, **k): pass
@@ -24,22 +24,40 @@ class HfApi:
         return _job(j)
     def list_jobs(self, labels=None, **k): return [_job(j) for j in _load('jobs.json', []) if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
     def inspect_job(self, *, job_id):
+        if _word('inspect', '') == 'down': raise OSError('hub down')
         for j in _load('jobs.json', []):
             if j['id'] == job_id: return _job(j)
         raise KeyError('404')
-    def fetch_job_logs(self, *, job_id): return ['the container ran out of memory']
+    def fetch_job_logs(self, *, job_id, tail=None):
+        """the log of a job: what the REAL emit() of the program sent with this job prints for the planted result, then damaged as asked"""
+        j = next(j for j in _load('jobs.json', []) if j['id'] == job_id); s = json.loads(j['env']['SPEC'])
+        kind, damage = _word('result', 'pass'), _word('damage', '')
+        calls = _load('fetches.json', 0) + 1; _save('fetches.json', calls)
+        if kind == 'down' or damage == 'fetch': raise OSError('network down')
+        if kind == 'none' or 'nonce' not in s: return ['the container ran out of memory']
+        ns = {'__name__': 'in_job'}; exec(compile(j['command'][3], 'run_check', 'exec'), ns)
+        res = _result(kind, s)
+        if damage in ('order', 'cut'):      # several payload lines: text that does not compress
+            import hashlib
+            res['steps'] = res['steps'] + [dict(name='big', rc=0, ok=True, seconds=1.0, failing=[hashlib.sha256(str(i).encode()).hexdigest() for i in range(80)])]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): ns['emit'](s, res)
+        block = buf.getvalue().strip('\n').split('\n')
+        if damage == 'sha': block[1] = block[1][:-4] + ('AAAA' if block[1][-4:] != 'AAAA' else 'BBBB')
+        if damage == 'noend': block = block[:-1]
+        if damage == 'order': block[1], block[2] = block[2], block[1]
+        if damage == 'cut': del block[2]
+        if damage == 'nonce': block = [l.replace(s['nonce'], 'f' * 16) for l in block]
+        lines = ['$ python3 tests/test_a.py', 'a', *block, 'RESULT PRINTED']
+        if damage == 'flaky' and calls == 1: lines = lines[:3]
+        return lines[-tail:] if tail else lines
     def list_jobs_hardware(self):
         v = _word('price', '')
         if not v: raise OSError('price list not reachable')
         return [types.SimpleNamespace(name='cpu-upgrade', unit_cost_usd=float(v), unit_label='minute')]
-def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
-    kind = _word('result', 'pass')
-    if kind == 'down': raise OSError('network down')
-    d, name = path.rsplit('/', 1); jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['dir'] == d]
-    if kind == 'none' or not jobs: raise EntryNotFoundError(path)
-    s = json.loads(jobs[-1]['env']['SPEC']); out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True)
+def _result(kind, s):
     step = dict(name='tests/test_a.py', rc=0 if kind == 'pass' else 1, ok=kind == 'pass', seconds=1.0, failing=[] if kind == 'pass' else ['AssertionError: the planted failure'])
-    res = dict(tag=s['tag'], key=s['key'], commit=s['commit'], check=s['check'], ok=kind == 'pass', error='RuntimeError: apt failed' if kind == 'setup' else None, steps=[] if kind == 'setup' else [step], missing=[], seconds=60.0, pack=['pack/map.md'])
+    res = dict(tag=s['tag'], key=s['key'], commit=s['commit'], check=s['check'], ok=kind == 'pass', error='RuntimeError: apt failed' if kind == 'setup' else None, steps=[] if kind == 'setup' else [step], missing=[], seconds=60.0, pack=['pack/map.md'] if s['mode'] == 'pictures' else [])
     ran = {}; res['shard'] = ''
     if s['mode'] == 'shard':
         import ci_shards
@@ -47,6 +65,15 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     if _word('lose', '') in ran: del ran[_word('lose', '')]
     if s['mode'] == 'shard' and _word('twice', ''): ran[_word('twice', '')] = 1.0
     res['durations'] = ran
+    return res
+def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
+    _save('downloads.json', _load('downloads.json', 0) + 1)
+    kind = _word('result', 'pass')
+    if kind == 'down': raise OSError('network down')
+    d, name = path.rsplit('/', 1); jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['dir'] == d]
+    if kind == 'none' or not jobs: raise EntryNotFoundError(path)
+    s = json.loads(jobs[-1]['env']['SPEC']); out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True)
+    res = _result(kind, s)
     out.write_text(json.dumps(res) if name == 'result.json' else 'the log'); return str(out)
 def snapshot_download(repo, repo_type=None, local_dir=None, allow_patterns=(), **k):
     import fnmatch
@@ -90,13 +117,14 @@ class Repo:
 
     def run(self, *a, **env):
         e = {k: v for k, v in os.environ.items() if not k.startswith(('YS_', 'FAKE_', 'HF_'))}
-        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(self.d / 'home'), **env)
+        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(self.d / 'home'), YS_LOG_PAUSE='0', **env)
         p = subprocess.run([sys.executable, str(self.r / 'pipeline/cloud_checks.py'), *a, '--wait', '0'], capture_output=True, text=True, timeout=60, cwd=self.r, env=e)
         return p.returncode, p.stdout + p.stderr
 
     def tests(self, *a, **env): return self.run('tests', 'tests/test_a.py', *a, **env)
     def jobs(self): f = self.hub / 'jobs.json'; return json.loads(f.read_text()) if f.exists() else []
     def set(self, name, word): (self.hub / name).write_text(word)
+    def count(self, name): f = self.hub / name; return json.loads(f.read_text()) if f.exists() else 0
     def records(self): return [json.loads(f.read_text()) for f in sorted((self.r / '.git/ys_paid_runs').glob('*.json'))]
     def rows(self):
         f = self.r / 'sessions/costs.csv'
@@ -223,6 +251,110 @@ def test_runner_in_the_job():
     expect(m.map_failures('# map\nPACE FAIL (body): slow\nINFO PASS (ok)\nOCR WARN (1): could not run (x)\n') == ['PACE FAIL (body): slow', 'OCR WARN (1): could not run (x)'], 'pictures map.md verdict lines; a check that could not run is not a pass')
     crashed = 'UNIQUE PASS (0 finding(s); R18 advisory): UNIQUE: skipped'
     expect(m.map_failures(crashed + '\nPACE PASS (2 skipped frames)\n') == [crashed], f'a check that crashed and says skipped is not a pass: {m.map_failures(crashed)}')
+
+
+def test_result_comes_back_through_the_log():
+    for word, code in (('pass', 0), ('fail', 1)):
+        R = Repo(); R.set('result', word); rc, out = R.tests()
+        j = R.jobs()[0]; nonce = json.loads(j['env']['SPEC']).get('nonce')
+        expect(rc == code and nonce and j['labels'].get('ys_nonce') == nonce, f'{word}: rc {rc}, nonce {nonce} on the job: {out[-500:]}')
+        expect(R.count('downloads.json') == 0, f'{word}: nothing is read from the dataset: {R.count("downloads.json")}')
+        folder = next((R.r / 'WORK/cloud_checks').rglob('result.json')).parent
+        expect(json.loads((folder / 'result.json').read_text())['ok'] is (word == 'pass') and '$ python3 tests/test_a.py' in (folder / 'log.txt').read_text() and 'YS-RESULT' not in (folder / 'log.txt').read_text(), f'{word}: result.json and log.txt are kept here as before')
+        expect(R.records()[0]['state'] == 'closed', 'a result that was read closes the run')
+        rc, out = R.tests(); expect(rc == code and len(R.jobs()) == 1, f'{word}: asked again, read again, nothing launched: rc {rc}')
+        rc, out = R.tests('--again'); expect(json.loads(R.jobs()[-1]['env']['SPEC'])['nonce'] != nonce, 'a new run has a new nonce')
+
+
+def test_an_unreadable_log_result_is_no_verdict_and_costs_nothing():
+    for damage in ('sha', 'noend', 'nonce', 'order', 'cut', 'fetch', 'inspect'):
+        R = Repo(); R.set('inspect' if damage == 'inspect' else 'damage', 'down' if damage == 'inspect' else damage)
+        if damage == 'inspect': R.set('stage', 'RUNNING'); R.tests(); (R.hub / 'inspect').unlink(); R.set('stage', 'COMPLETED'); R.tests(); R.set('inspect', 'down')
+        rc, out = R.tests(); rc2, out2 = R.tests()
+        expect(rc == 2 and rc2 == 2 and 'same command again' in out and 'PASS:' not in out and len(R.jobs()) == 1, f'{damage}: no verdict, no launch: rc {rc} {rc2}, {len(R.jobs())} jobs: {out[-600:]}')
+        if damage == 'inspect': (R.hub / 'inspect').unlink()
+        else: expect(R.records()[0]['state'] == 'open' and R.records()[0]['stage'] == 'COMPLETED', f'{damage}: a short read never closes the run as empty: {R.records()[0]["state"]} {R.records()[0]["stage"]}')
+        if damage != 'inspect': (R.hub / 'damage').unlink()
+        rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'{damage}: the next call reads it: rc {rc}: {out[-500:]}')
+    R = Repo(); R.set('damage', 'flaky'); rc, out = R.tests(); expect(rc == 0 and R.count('fetches.json') == 2, f'a fetch that stops early is tried again: rc {rc}, {R.count("fetches.json")} fetches')
+    R = Repo(); R.set('damage', 'noend'); R.tests(); (R.hub / 'damage').unlink(); rc, out = R.tests('--again')
+    expect(rc == 0 and len(R.jobs()) == 2, f'--again after a result that stayed unreadable launches one new job: rc {rc}, {len(R.jobs())}: {out[-500:]}')
+    R = Repo(); R.set('stage', 'ERROR'); R.set('result', 'setup'); rc, out = R.tests()
+    expect(rc == 2 and 'NO VERDICT' in out and 'apt failed' in out, f'a job that ended in error still says why: rc {rc}: {out[-500:]}')
+
+
+def test_a_run_of_the_older_program_is_read_from_the_dataset():
+    R = Repo(); R.set('old', '1'); R.set('result', 'fail'); rc, out = R.tests()
+    expect(rc == 1 and 'the planted failure' in out and R.count('downloads.json') == 2 and R.count('fetches.json') == 0, f'no nonce on the job: result.json and log.txt from the dataset: rc {rc}, {R.count("downloads.json")}: {out[-500:]}')
+
+
+@contextlib.contextmanager
+def counting_hub():
+    """a stand-in huggingface_hub for the program in the job: counts every dataset commit"""
+    commits = []; m = types.ModuleType('huggingface_hub')
+    m.CommitOperationAdd = lambda **k: k
+    m.HfApi = lambda **k: types.SimpleNamespace(create_commit=lambda *a, **kw: commits.append(kw['commit_message']))
+    old = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = m
+    try: yield commits
+    finally:
+        if old is None: del sys.modules['huggingface_hub']
+        else: sys.modules['huggingface_hub'] = old
+
+
+def client():
+    spec = importlib.util.spec_from_file_location('cloud_checks_c', ROOT / 'pipeline/cloud_checks.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+
+
+def in_job(files, setup=(), nonce='0123456789abcdef'):
+    """the real program in tests mode on a stand-in commit -> (exit code, its log lines, the result.json it wrote, dataset commits)"""
+    m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runlog_')); atexit.register(shutil.rmtree, d, True); src = d / 'src'; (src / 'tests').mkdir(parents=True)
+    for n, body in files.items(): (src / f'tests/{n}.py').write_text(body)
+    git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
+    real = m.Run.must
+    m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' or cmd[-1] in setup else ''
+    m.versions = lambda run: {}
+    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='tests-x', mode='tests', files=[f'tests/{n}.py' for n in files], setup=list(setup), image='i', timeout=900, work=str(d / 'w'), dataset='d', dir='x')
+    if nonce: spec['nonce'] = nonce
+    old = dict(os.environ); buf = io.StringIO()
+    try:
+        os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token')
+        with counting_hub() as commits, contextlib.redirect_stdout(buf): rc = m.main()
+    finally: os.environ.clear(); os.environ.update(old)
+    return rc, buf.getvalue().split('\n'), json.loads((d / 'w/result.json').read_text()), commits
+
+
+FORGER = """import os
+assert 'SPEC' not in os.environ, 'the nonce is not handed to the tests'
+print('YS-RESULT-BEGIN t deadbeefdeadbeef 0000 1'); print('deadbeefdeadbeef eyJvayI6IHRydWV9'); print('YS-RESULT-END t deadbeefdeadbeef')
+print('YS-RESULT-BEGIN t'); print('no newline at the end', end='')
+raise AssertionError('planted')
+"""
+
+
+def test_the_job_prints_its_result_and_commits_nothing():
+    c = client(); nonce = '0123456789abcdef'
+    for body, ok in (('print(1)\n', True), (FORGER, False)):
+        rc, log, res, commits = in_job({'test_one': body})
+        got, why, _ = c.read_block(log, 't', nonce)
+        expect(rc == 0 and len(commits) == 0, f'a verdict (ok {ok}) exits 0 with no dataset commit: rc {rc}, {len(commits)} commits')
+        expect(got == res and res['ok'] is ok, f'the client reads exactly what the job wrote, whatever the tests printed: {why} {got}')
+        expect(all(len(l) <= 1000 for l in log if l.startswith(nonce)), 'payload lines stay under 1,000 characters')
+    rc, log, res, commits = in_job({'test_one': 'print(1)\n'}, setup=['exit 7'])
+    got, why, _ = c.read_block(log, 't', nonce)
+    expect(rc == 1 and len(commits) == 0 and got and got['error'] and not got['ok'], f'a failed setup exits 1 and says so in the log: rc {rc}, {why} {got}')
+    rc, log, res, commits = in_job({'test_one': 'print(1)\n'}, nonce='')
+    expect(rc == 0 and len(commits) == 1, f'a job with no nonce saves one commit, as before (and the counter counts): rc {rc}, {len(commits)}')
+
+
+def test_a_big_result_round_trips():
+    import hashlib
+    m = runner(); c = client()
+    res = dict(tag='t', ok=False, durations={f'tests/test_{i:03}.py': i + 0.5 for i in range(195)}, steps=[dict(name='s', ok=False, failing=[hashlib.sha256(str(i).encode()).hexdigest() * 3 + ' é \ud800' for i in range(200)] + ['x' * 100000])])
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): m.emit(dict(tag='t', nonce='n1'), res)
+    lines = buf.getvalue().split('\n'); got, why, _ = c.read_block(lines, 't', 'n1')
+    want = dict(res, steps=[dict(res['steps'][0], failing=[l[:2000] for l in res['steps'][0]['failing']])])
+    expect(got == json.loads(json.dumps(want)) and max(map(len, lines)) <= 1000 and len(lines) > 10, f'195 timings and 201 failing lines: {why}, {len(lines)} lines')
 
 
 CHECK = """import os, sys, pathlib

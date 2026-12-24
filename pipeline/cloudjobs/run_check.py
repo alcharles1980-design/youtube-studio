@@ -1,8 +1,9 @@
 """run_check.py: the program INSIDE the Hugging Face CPU job of pipeline/cloud_checks.py (docs/CLOUD_CHECKS.md). Its source is sent with the job (`python3 -c`), so the commit being
-checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch), and uploads result.json + log.txt (+ the pictures pack) to the
-private dataset under checks/<commit>/<check>/. It exits 0 whenever result.json was uploaded (pass or fail is IN the file). The token is taken out of the environment before any
-repo code runs; only the media fetch and the upload get it. Env: SPEC (json), HF_TOKEN (secret)."""
-import json, os, pathlib, platform, random, re, signal, subprocess, sys, time
+checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch) and hands the result back:
+a spec with a `nonce` (suite, shards, tests) gets it PRINTED in this job's own log between markers, with no dataset commit (the hub allows 128 an hour); the exit code is then 0 for a verdict, pass or fail,
+and 1 when there is none (setup failed). Without a nonce (pictures, which saves a pack) it uploads result.json + log.txt + pack to the private dataset under checks/<commit>/<check>/, in one commit.
+The token is taken out of the environment before any repo code runs; only the media fetch and the upload get it. Env: SPEC (json), HF_TOKEN (secret)."""
+import base64, gzip, hashlib, json, os, pathlib, platform, random, re, signal, subprocess, sys, time
 
 # suite and tests copy the GitHub runner (ubuntu-latest = ubuntu-26.04, image 20261214.36): what it has preinstalled, and nothing that validate.yml installs for itself.
 RUNNER_APT = ['git', 'curl', 'wget', 'ca-certificates', 'sudo', 'python3-venv', 'python3-pip', 'gh', 'unzip', 'zip', 'xz-utils', 'file', 'rsync', 'procps', 'psmisc', 'tzdata', 'openssh-client', 'fontconfig', 'fonts-dejavu-core']
@@ -31,6 +32,7 @@ with tarfile.open(where + '/' + name) as t:
 CLIP_REPO, CLIP_REV = 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523'
 CLIP_FILES = ['onnx/vision_model_quantized.onnx', 'onnx/text_model_quantized.onnx', 'tokenizer.json']
 CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']
+LOG_LINE = 980      # payload characters on one log line: with the nonce in front it stays under 1,000
 PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(sys.argv[1], f, revision=sys.argv[2]) for f in sys.argv[3:]]'
 
 
@@ -180,8 +182,8 @@ def versions(run):
 
 
 def main():
-    t0 = time.time(); token = os.environ.pop('HF_TOKEN', '')
-    spec = json.loads(os.environ['SPEC']); work = pathlib.Path(spec.get('work', '/w')); work.mkdir(parents=True, exist_ok=True); repo = work / 'repo'
+    t0 = time.time(); token = os.environ.pop('HF_TOKEN', '')      # SPEC is popped too: the repo's tests never see the nonce
+    spec = json.loads(os.environ.pop('SPEC')); work = pathlib.Path(spec.get('work', '/w')); work.mkdir(parents=True, exist_ok=True); repo = work / 'repo'
     run = Run(work, t0 + spec['timeout'] - 180, dict(os.environ))      # 3 minutes are kept for the upload: a slow check still reports
     res = dict(tag=spec['tag'], key=spec['key'], commit=spec['commit'], check=spec['check'], image=spec['image'], error=None, missing=[])
     try:
@@ -189,8 +191,9 @@ def main():
             run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(APT) + ' >/dev/null')
         else:
             hub = str(work / 'hub'); ci_setup(run, spec, work, run.env)
-            run.must([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', hub, 'huggingface_hub'])      # for the upload only: not in the venv the checks use
-            sys.path.append(hub)
+            if not spec.get('nonce'):
+                run.must([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', hub, 'huggingface_hub'])      # for the upload only: not in the venv the checks use
+                sys.path.append(hub)
         run.must(['git', 'clone', '-q', spec['url'], str(repo)])
         run.must(['git', 'checkout', '-q', '-B', spec['branch'], spec['commit']], cwd=repo)
         if spec['mode'] == 'pictures':
@@ -211,8 +214,22 @@ def main():
     res['pack'] = sorted(p.relative_to(work).as_posix() for p in (work / 'pack').rglob('*') if p.is_file())      # this run's files: the dataset folder may also hold an earlier run's
     res.update(steps=run.steps, ok=not res['error'] and bool(run.steps) and all(s['ok'] for s in run.steps), seconds=round(time.time() - t0, 1))
     run.log.close(); (work / 'result.json').write_text(json.dumps(res, indent=1))
+    verdict = 'PASS' if res['ok'] else 'FAIL'
+    if spec.get('nonce'):
+        emit(spec, res)
+        return 1 if res['error'] or not res['steps'] else 0      # a failed test is a verdict; only "no verdict" is a broken job
     upload(spec, work, token)
-    print('RESULT UPLOADED', 'PASS' if res['ok'] else 'FAIL', flush=True)
+    print('RESULT UPLOADED', verdict, flush=True)
+    return 0
+
+
+def emit(spec, res):
+    """the result, in the job's own log: cloud_checks.read_block is the reader. The log above holds every step's full output."""
+    res = dict(res, steps=[dict(s, failing=[l[:2000] for l in s['failing']]) for s in res['steps']])
+    data = base64.b64encode(gzip.compress(json.dumps(res).encode())).decode()
+    tag, nonce = spec['tag'], spec['nonce']; lines = [data[i:i + LOG_LINE] for i in range(0, len(data), LOG_LINE)]
+    block = [f'YS-RESULT-BEGIN {tag} {nonce} {hashlib.sha256(data.encode()).hexdigest()} {len(lines)}', *[f'{nonce} {l}' for l in lines], f'YS-RESULT-END {tag} {nonce}']
+    print('\n' + '\n'.join(block), flush=True)      # the leading newline: a test's last output may not end its line
 
 
 def upload(spec, work, token):
@@ -227,4 +244,4 @@ def upload(spec, work, token):
             time.sleep(10 + random.random() * 20)
 
 
-if __name__ == '__main__': main()
+if __name__ == '__main__': sys.exit(main())
