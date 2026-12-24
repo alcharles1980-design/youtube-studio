@@ -157,6 +157,7 @@ def parse_report(path, root=ROOT, source='gated review'):
         for n, c in enumerate(rows, 1):
             at = lc if lc is not None and lc < len(c) else next((k for k, x in enumerate(c) if k and label_of(x)), None)
             if at is None: continue
+            if c[at].strip('*` ') == 'CLOSED': continue      # a confirmation review's row for an earlier finding: not a new one
             label = label_of(c[at])
             if label is None:      # a row of a label column that cannot be read is never dropped in silence
                 if c[at]: raise Refused(f'row {n}: the label "{c[at]}" is not REAL, cosmetic or safe-but-noted')

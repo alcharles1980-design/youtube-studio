@@ -77,6 +77,9 @@ def test_parser(t):
     refused(d, report(d, 'dupid', real=2, rows=('| one | REAL | logic | a | x |', '| one | REAL | logic | a | y |')), 'no id of its own')
     for n, label in enumerate(('REAL BUG', 'fixed in abc123', 'minor')):
         refused(d, report(d, f'badlabel{n}', real=0, rows=(f'| one | {label} | logic | a | x |',)), 'is not REAL, cosmetic')
+    got = rf.parse_report(report(d, 'confirm', 'Verdict: PASS', real=0, rows=('| one | CLOSED | logic | a | x |', '| two | **CLOSED** | logic | a | y |', '| three | safe-but-noted | logic | a | z |')), d)[1]
+    ok([g['id'] for g in got] == ['three'], f'a CLOSED row is not a new finding: {got}')
+    refused(d, report(d, 'notclosed', real=0, rows=('| one | NOT CLOSED | logic | a | x |',)), 'is not REAL, cosmetic')
     ok(rf.parse_report(report(d, 'suffix', rows=('| one | REAL, open, low | logic | a | x |',)), d)[1][0]['label'] == 'REAL', 'a REAL label with a comma note')
 
 
