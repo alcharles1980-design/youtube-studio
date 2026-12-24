@@ -7,12 +7,12 @@
 #   secret_list_ok   0 when the list can be used; otherwise prints one plain line to stderr and returns 1
 #   secret_mask      reads stdin, writes it with secret-shaped strings replaced by [masked]; when the list is unusable it masks every 32+ character run
 SECRET_PATTERNS_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/secret-patterns.txt"      # always the file beside this one: no environment variable can point the scan at another list
-SECRET_PATTERNS_SUM=6babde0f203832e5df17462cfdceea8745d8a26d      # of secret-patterns.txt; tests/test_prepush_secrets.py holds the two together
+PATTERNS_LIST_SHA1=6babde0f203832e5df17462cfdceea8745d8a26d      # of secret-patterns.txt; tests/test_prepush_secrets.py holds the two together
 secret_list_ok() {
   [ -s "$SECRET_PATTERNS_FILE" ] || { echo "secret patterns: $SECRET_PATTERNS_FILE is missing or empty, so secrets cannot be checked. Restore it: git checkout -- .githooks/secret-patterns.txt" >&2; return 1; }
   LC_ALL=C grep -Eqf "$SECRET_PATTERNS_FILE" /dev/null 2>/dev/null; [ $? -le 1 ] || { echo "secret patterns: $SECRET_PATTERNS_FILE has a pattern grep cannot read, so secrets cannot be checked. Find it: while read -r l; do echo x | grep -E -e \"\$l\" >/dev/null 2>&1; [ \$? = 2 ] && echo \"\$l\"; done < $SECRET_PATTERNS_FILE" >&2; return 1; }
   # Damaged counts as unusable: a line lost anywhere, a space, a byte order mark or Windows line ends still leave a list grep can read.
-  [ "$(git hash-object --no-filters "$SECRET_PATTERNS_FILE")" = "$SECRET_PATTERNS_SUM" ] || { echo "secret patterns: $SECRET_PATTERNS_FILE is not the list this reader was written for, so secrets cannot be checked. Damaged: git checkout -- .githooks/secret-patterns.txt. Changed on purpose: put  git hash-object --no-filters .githooks/secret-patterns.txt  into SECRET_PATTERNS_SUM in .githooks/secret_patterns.sh" >&2; return 1; }
+  [ "$(git hash-object --no-filters "$SECRET_PATTERNS_FILE")" = "$PATTERNS_LIST_SHA1" ] || { echo "secret patterns: $SECRET_PATTERNS_FILE is not the list this reader was written for, so secrets cannot be checked. Damaged: git checkout -- .githooks/secret-patterns.txt. Changed on purpose: put  git hash-object --no-filters .githooks/secret-patterns.txt  into PATTERNS_LIST_SHA1 in .githooks/secret_patterns.sh" >&2; return 1; }
 }
 secret_scan() {
   secret_list_ok || return 2

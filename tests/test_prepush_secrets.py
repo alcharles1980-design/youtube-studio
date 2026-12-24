@@ -95,7 +95,7 @@ for what, data in (('the first lines lost', b''.join(L[5:])), ('one line lost in
     refused(f'a pattern list with {what} is unusable: refused', b, word='could not run'); b.close()
 READER = (ROOT / '.githooks/secret_patterns.sh').read_text()
 SUM = subprocess.run(['git', 'hash-object', '--no-filters', str(ROOT / '.githooks/secret-patterns.txt')], capture_output=True, text=True).stdout.strip()
-check('the sum in the reader is the sum of the list (changing the list: git hash-object --no-filters .githooks/secret-patterns.txt, into secret_patterns.sh)', f'SECRET_PATTERNS_SUM={SUM}' in READER)
+check('the sum in the reader is the sum of the list (changing the list: git hash-object --no-filters .githooks/secret-patterns.txt, into secret_patterns.sh)', f'PATTERNS_LIST_SHA1={SUM}' in READER)
 d = pathlib.Path(tempfile.mkdtemp()); (d / 'f').write_bytes(b'\xe9' + FAKE.encode() + b'\xe9\n')
 r = subprocess.run(['bash', '-c', '. "$0"; secret_scan_dir "$1"', str(ROOT / '.githooks/secret_patterns.sh'), str(d)], env=dict(os.environ, LC_ALL='C.UTF-8'), capture_output=True, text=True)
 check('the folder scan finds a key beside non-ASCII bytes too', r.returncode == 0, f'rc={r.returncode} {r.stderr}'); shutil.rmtree(d)
