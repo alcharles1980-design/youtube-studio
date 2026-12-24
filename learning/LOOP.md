@@ -94,3 +94,8 @@ His words are in `memory/CORRECTIONS.md`. The policy, for every agent, chat or m
 6. **Durable.** The register lives in the repo, not in a chat or in files outside it. Review findings also keep going into the findings ledger (once that change lands) and the design checklist.
 
 How it joins the loop above: a retro still feeds `learn.py`; the register is for process problems seen during the work; review findings go to the findings ledger when that change lands.
+
+**Sweep for siblings before you resubmit (Albert, 24 Dec 2026 04:41 ET; his words are in `memory/CORRECTIONS.md`; the steps are ours).** After any review or attack report, before the fix goes back, the builder:
+names the CLASS of each finding, in words that fit other code; searches the whole change and the code it calls for the same class; fixes every sibling; attacks its own fix;
+and hands in a table: finding | class | where else looked | siblings found | fixed. A resubmission without the table goes back unread. A sibling in someone else's code is reported, not left.
+Said plainly: the sweep script used today, `sweep.sh`, is a working file of the main chat outside this repo; a repo tool is owed.
