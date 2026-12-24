@@ -182,6 +182,12 @@
       "off": false
     },
     {
+      "job": "stall watch (added 24 Dec 2026)",
+      "where": "this machine: `scripts/stall.py watch`, started by any local `check`",
+      "when": "every 5 min, ends after 48 h",
+      "off": false
+    },
+    {
       "job": "learning-loop",
       "where": "GitHub Actions `learn.yml`",
       "when": "nightly ~02:17 (07:17 UTC)",
