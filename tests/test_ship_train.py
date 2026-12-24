@@ -122,8 +122,10 @@ b = make({'f/one': {'one.py': '1\n'}, 'f/bad': {'BROKEN': 'x\n'}}); d = b.td / '
 (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *" push -q origin --delete "*) echo push >> {hit}; exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
 (b.td / 'stub/gh.py').write_text(STUB.replace("fields = dict(", "if 'PATCH' in args:\n    import time; open(d + '/patched', 'a').write('x'); time.sleep(60)\nfields = dict(").replace("print('[]')", "print('[{\\\"number\\\": 7}]')"))
 os.environ.update(SHIP_NET_SECONDS='3', SHIP_PUSH_SECONDS='3'); t0 = time.time()
-r = sh(b.w, 'bash', 'scripts/ship_train.sh', 'f/one', 'f/bad', GH=f'python3 {b.td}/stub/gh.py', STUB_DIR=str(b.td / 'stub'), SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20',
-       SHIP_MIN_FREE_GB='0', SHIP_SESSION_CMD='false', SHIP_NET_SECONDS='3', SHIP_PUSH_SECONDS='3', PATH=f'{d}:' + os.environ['PATH'])
+try:
+    r = sh(b.w, 'bash', 'scripts/ship_train.sh', 'f/one', 'f/bad', GH=f'python3 {b.td}/stub/gh.py', STUB_DIR=str(b.td / 'stub'), SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20',
+           SHIP_MIN_FREE_GB='0', SHIP_SESSION_CMD='false', SHIP_NET_SECONDS='3', SHIP_PUSH_SECONDS='3', PATH=f'{d}:' + os.environ['PATH'])
+except subprocess.TimeoutExpired as e: r = subprocess.CompletedProcess(e.cmd, -1, '', 'the train did not end: a call had no time limit')
 for k in ('SHIP_NET_SECONDS', 'SHIP_PUSH_SECONDS'): del os.environ[k]
 b.g('fetch', '-q', 'origin')
 check('a hung close and a hung branch delete are cut off, and the good branch still ships', hit.exists() and (b.td / 'stub/patched').exists() and time.time() - t0 < 100 and on_main(b, 'one.py'),
