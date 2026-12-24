@@ -184,7 +184,7 @@ def test_env_mismatch_is_not_cached_and_counts_as_a_failure():
 
 def test_unknown_stage_and_not_found_never_close_the_run_only_abandon_does():
     class A(FakeApi):
-        def inspect_job(self, *, job_id): raise RuntimeError('404 not found')
+        def inspect_job(self, *, job_id): e = RuntimeError('404 not found'); e.response = types.SimpleNamespace(status_code=404); raise e      # the hub answers a vanished job with this status
     ROWS.clear(); w, v = make_page(); api = A('PAUSING'); _start(w, v, api, n=1)
     for _ in range(3):
         with Patched((C, 'wait_for', lambda *a, **k: False)): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 3
@@ -270,7 +270,9 @@ def _lock_holder():
     import heavylock
     env = {k: v for k, v in os.environ.items() if not k.startswith('YS_HEAVY_HELD')}
     p = subprocess.Popen([sys.executable, '-c', 'import sys, time; sys.path.insert(0, sys.argv[1]); import heavylock; heavylock.acquire("a render", min_gb=0); print("held", flush=True); time.sleep(60)', str(pathlib.Path(heavylock.__file__).parent)], env=env, stdout=subprocess.PIPE, text=True)
-    assert p.stdout.readline().strip() == 'held'; return p
+    for line in iter(p.stdout.readline, ''):      # a holder killed by an earlier test leaves a stale lock: this one says it cleared it before it says 'held' (file order decides which test meets it)
+        if line.strip() == 'held': return p
+    raise AssertionError('the holder never took the lock')
 
 
 def test_the_heavy_lock_is_held_to_launch_and_not_while_waiting():

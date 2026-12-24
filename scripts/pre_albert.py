@@ -164,7 +164,11 @@ def main():
                 if n not in was: bad.append(f'MADE-FROM: {n} exists now but the video was made without it: film again')
                 elif n not in now: bad.append(f'MADE-FROM: {n} was used for the video and is gone: restore it or film again')
                 elif was[n] != now[n]: bad.append(f'MADE-FROM: {n} changed after the video was made (sha256 differs): film it again')
-            for part, nr in sorted((rec.get('narration') or {}).items()): notes.append(f"narration used for the {part}: {nr['file']} (sha256 {nr['sha256'][:12]}), from {nr['from']}")
+            for part, nr in sorted((rec.get('narration') or {}).items()):
+                notes.append(f"narration used for the {part}: {nr['file']} (sha256 {nr['sha256'][:12]}), from {nr['from']}")
+                try: proven = voice_check.listed_sha(folder, nr['file']) == nr['sha256']      # THE RULE, on the bytes that are IN this film (a run folder's file is not in the video folder)
+                except SystemExit: proven = False
+                if not proven: (notes if opening else bad).append(('WARN ' if opening else '') + f"VOICE-FILM: the film's {part} narration ({nr['file']} sha256 {nr['sha256'][:12]}) is not what media.json lists under that name: film again with the listed narration, or, if the film's file is the right one, list it (python3 pipeline/render/cloud_tail.py narration <video folder>)")
             if not any(x.startswith('MADE-FROM') for x in bad): notes.append(f'{video.name} was made from exactly the current {len(now)} input files (by sha256, {recf.name})')
     for key, label, what in (('scorecard', 'SCORECARD', 'cold review (85+ and fact integrity PASS)'), ('value_review', 'VIEWER-TEST', 'viewer test (Viewer test: PASS)')):
         r = versions.review_status(folder, key); nm = r['file'].name if r['file'] else ''
@@ -212,7 +216,7 @@ def main():
     except SystemExit as e: ok, vl = False, [f'FAIL {e}']
     for l in vl:
         if l.startswith('FAIL'): bad.append('VOICE: ' + l[5:])
-        elif l.startswith('PASS') or l.startswith('NOTE'): notes.append(l[5:] if l.startswith('NOTE ') else l)
+        elif l.startswith(('PASS', 'NOTE', 'WARN')): notes.append(l[5:] if l.startswith('NOTE ') else l)      # a warning nobody sees is no warning
     # 7. numbers and comparisons in the hook hold 2.5 s (flaw P27)
     if video.is_file() and (folder / 'visuals/hook_page.py').exists():
         ok, hl = opening_check.check_holds(video, folder)

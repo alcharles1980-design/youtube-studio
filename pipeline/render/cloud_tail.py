@@ -270,7 +270,7 @@ def watcher(api, video, work, key, narration):
     state = dict(first=False, minute=0)
 
     def watch(rec, waited):
-        ended = rec.get('stage') in paidjob.TERMINAL      # the last look at a job that has ended: nothing is waited for or tried again
+        ended = rec['state'] != 'open' or rec.get('stage') in paidjob.TERMINAL      # the last look at a job that has ended: nothing is waited for or tried again
         try:
             if not state['first'] and f'tail/{key}/first.json' in {f.path for f in _tree(api, f'tail/{key}')}:
                 doc = json.loads(_get(api, f'tail/{key}/first.json', work / '_tail').read_text())
@@ -281,7 +281,7 @@ def watcher(api, video, work, key, narration):
                     print('\n'.join(l for l in doc.get('log', '').splitlines() if not l.startswith('TAIL: still')), flush=True)
                     checks = {0: 'every check passed', 1: 'a check FAILED (above): do not send'}.get(doc['rc'], 'a check DID NOT RUN (above): do not send')
                     print(f"FIRST VERSION READY at {now_et()} (job second {doc.get('seconds', 0):.0f}): {work / 'phone-720p.mp4'} | {checks} | {work / 'final_check.md'}. {'The job has ended: there is no upload copy.' if ended else 'Still waiting for the upload copy.'}", flush=True)
-        except Exception as e: print(f'cloud tail: the first version could not be fetched yet ({type(e).__name__}: {str(e)[:120]}); {'the job has ended' if ended else 'trying again'}', flush=True)
+        except Exception as e: print(f'cloud tail: the first version could not be fetched yet ({type(e).__name__}: {str(e)[:120]}); {"the job has ended" if ended else "trying again"}', flush=True)
         if waited // 60 > state['minute']:
             state['minute'] = waited // 60
             try: last = str(list(api.fetch_job_logs(job_id=rec['job_id'], tail=1))[-1]).strip()[:160]
@@ -392,14 +392,17 @@ def publish_narration(api, video, wavs):
     wavs += [w.with_name('hook.wav') for w in wavs if w.name == 'hook_mix.wav' and w.with_name('hook.wav').exists()]
     names = {w.name for w in wavs}; entries = m.setdefault('files', {}); changed = []; upload = []
     if 'hook_mix.wav' not in names and 'voice/hook_mix.wav' in entries:      # the same voice on a machine that lacks its mix is not a voice without one
-        if any(w.name == 'hook.wav' and (entries.get('voice/hook.wav') or {}).get('sha256') == sha256(w) for w in wavs): sys.exit(f'NARRATION: {mj} lists hook_mix.wav for this voice, and it is not here: fetch or make it, then run this again. Nothing was changed.')
+        old_hook = entries.get('voice/hook.wav'); old_hook = old_hook.get('sha256') if isinstance(old_hook, dict) else None      # the mix is de-listed only when the list SHOWS another voice
+        if any(w.name == 'hook.wav' and old_hook in (None, sha256(w)) for w in wavs): sys.exit(f'NARRATION: {mj} lists hook_mix.wav and it is not here, and nothing shows that this hook.wav is another voice. Put the mix into {video}/voice/ and run this again; if this voice has no mix, delete the voice/hook_mix.wav entry from media.json and run it again. Nothing was changed.')
     info = {f.path: getattr(getattr(f, 'lfs', None), 'sha256', None) for f in api.get_paths_info(repo, [folder + 'voice/' + n for n in sorted(names)], repo_type='dataset')}
     for w in wavs:
         s = sha256(w); key = f'voice/{w.name}'; entry = dict(what=f'narration ({w.name}), what the renders and the cloud tail read', sha256=s, size=w.stat().st_size)
-        if info.get(folder + key) != s: upload.append((folder + key, w))
-        old = entries.get(key)
+        there, held = folder + key in info, info.get(folder + key)
+        if held != s: upload.append((folder + key, w))
+        old = entries.get(key); was = old.get('sha256') if isinstance(old, dict) else None
+        if there and held != s: was = held or 'unknown'      # what is overwritten on the dataset, whatever the list says of it (or says nothing)
+        if was not in (None, s): print(f"narration: {w.name} REPLACES the listed one (sha256 {was[:12]} -> {s[:12]}); the old file stays in the dataset's history only", flush=True)
         if not (isinstance(old, dict) and old.get('sha256') == s and old.get('size') == entry['size']):
-            if isinstance(old, dict) and old.get('sha256') not in (None, s): print(f"narration: {w.name} REPLACES the listed one (sha256 {old['sha256'][:12]} -> {s[:12]}); the old file stays in the dataset's history only", flush=True)
             entries[key] = entry; changed.append(w.name)
     if 'hook.wav' in names and 'hook_mix.wav' not in names and entries.pop('voice/hook_mix.wav', None): changed.append('hook_mix.wav (removed: this voice has no effects mix)')
     if upload:
@@ -546,8 +549,11 @@ if __name__ == '__main__':
     elif len(a) in (2, 3) and a[0] == 'narration':
         from huggingface_hub import HfApi
         v = pathlib.Path(a[1]).resolve(); w = a[2] if len(a) == 3 else None
-        wavs = [voice_check.pick_narration(v, w, part, download=False) for part in ('hook', 'body')]
-        if not all(wavs): sys.exit(f'NARRATION: no hook or body wav in {v}/voice' + (f' or {w}/voice' if w else '') + ' (where media.json lists hook_mix.wav for this voice, a plain hook.wav does not count)')
+        found = {part: voice_check.pick_narration(v, w, part, download=False, listing_it=True) for part in ('hook', 'body')}
+        wavs = [f for f in found.values() if f]; where = f'{v}/voice' + (f' or {w}/voice' if w else '')
+        if not wavs: sys.exit(f'NARRATION: no hook or body wav in {where} (where media.json lists hook_mix.wav for this voice, a plain hook.wav does not count)')
+        for part, f in found.items():
+            if not f: print(f'narration: no {part} wav in {where}: its entry is left as it is', flush=True)
         if not publish_narration(C.throttled(HfApi()), v, wavs): print('narration already listed')
     elif len(a) == 2 and a[0] == 'master':
         from huggingface_hub import HfApi

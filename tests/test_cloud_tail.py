@@ -1,7 +1,7 @@
 """cloud_tail.py (stage 4, 23 Dec 2026): the tail of a cloud render on one job. A fake hub is a folder; the 'job' is the real cloud_tail.job run in a child process, so the join, the encodes, the
 checks and the exit code are the real ones, on a tiny fixture. Verdict parity with the local tail, money (one launch, adopt, $0 again, refusals), missing-only uploads, no local fallback.
 Run: python3 tests/test_cloud_tail.py"""
-import contextlib, hashlib, io, json, os, pathlib, shutil, subprocess, sys, tempfile, time, types
+import contextlib, hashlib, importlib.util, io, json, os, pathlib, shutil, subprocess, sys, tempfile, time, types
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T      # the temp folders, the pinned-encoder stub and the private heavy lock
 C, Patched, ROOT, chunks = T.C, T.Patched, T.ROOT, T.chunks
@@ -713,6 +713,16 @@ def test_a_job_that_dies_between_two_polls_still_hands_over_its_first_version():
             try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
             except CT.TailFailed: pass
         assert 'could not be fetched yet (OSError' in out.getvalue() and 'trying again' not in out.getvalue(), out.getvalue()[-1500:]
+    v, w, h, b = fixture()
+    with World() as W:      # the hub says COMPLETED, the first version is there, the result is not: the record is closed NO_OUTPUT and nothing more is waited for
+        real = W.api.run_job_body
+
+        def lost(key): real(key); (W.d / f'hub/tail/{key}/result.json').unlink()
+        W.api.run_job_body = lost; out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
+            except CT.TailFailed: pass
+        assert 'The job has ended: there is no upload copy.' in out.getvalue() and 'Still waiting for the upload copy' not in out.getvalue(), out.getvalue()[-1500:]
 
 
 def test_a_refused_listing_in_the_job_is_tried_again():
@@ -778,6 +788,114 @@ def test_a_listed_mix_that_names_no_bytes_is_refused_by_name():
             except SystemExit as e: assert 'without a sha256' in str(e) and 'cloud_tail.py narration' in str(e), e
     m['files'] = {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'}; (v / 'media.json').write_text(json.dumps(m))      # no mix: strings are still read (the Buffett video)
     assert voice_check.pick_narration(v, w, 'hook', download=False) == h
+
+
+def follow(message, W):
+    """run the command a refusal names, as printed: the real `narration` command of cloud_tail.py on the fake hub -> what it said"""
+    import huggingface_hub, runpy, shlex
+    words = shlex.split(message[message.index('python3 pipeline/render/cloud_tail.py narration'):].split('  ')[0])
+    out = io.StringIO()
+    with Patched((huggingface_hub, 'HfApi', lambda: W.api), (C, 'throttled', lambda api: api), (sys, 'argv', words[1:])), contextlib.redirect_stdout(out):
+        runpy.run_path(str(ROOT / words[1]), run_name='__main__')
+    return out.getvalue()
+
+
+def voiced():
+    v, w, h, b = fixture()
+    (v / 'voice/hook_sentences.json').write_text(json.dumps([dict(t0=0, dur=2.0, text='a')])); (v / 'voice/body_sentences.json').write_text(json.dumps([dict(t0=0, dur=3.0, text='b')]))
+    return v, w, h, b
+
+
+def listed_as(v, files):
+    m = json.loads((v / 'media.json').read_text()); m['files'] = files; (v / 'media.json').write_text(json.dumps(m))
+
+
+def entry(f): return dict(sha256=CT.sha256(f), size=f.stat().st_size)
+
+
+def test_only_a_file_proven_to_be_the_listed_one_goes_into_a_full_render():
+    """confirmation of the narration stop: it compared by name, so a mix listed nowhere, a name listed as a plain string and an entry with no sum all went into a full render with no word"""
+    v, w, h, b = voiced(); mix = h.with_name('hook_mix.wav'); tone(mix, 2)
+    forms = {'a mix listed nowhere beside the listed plain hook': ({'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}, 'hook'),
+             'both names as plain strings': ({'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'}, 'both'),
+             'entries with no sha256': ({'voice/hook.wav': {'what': 'x'}, 'voice/body.wav': {'size': 1}}, 'both'),
+             'nothing listed (a first voice)': ({}, 'both')}
+    for label, (files, part) in forms.items():
+        if label != 'a mix listed nowhere beside the listed plain hook' and mix.exists(): mix.unlink()
+        listed_as(v, files)
+        ok, lines = voice_check.check(v, w, 'render'); bad = [l for l in lines if l.startswith('FAIL') and 'cloud_tail.py narration' in l]
+        assert not ok and len(bad) == (2 if part == 'both' else 1), (label, lines)
+        ok, lines = voice_check.check(v, w, 'opening'); assert ok and any(l.startswith('WARN hook') for l in lines), (label, lines)      # an opening goes on and says it
+        with World() as W:      # the remedy, followed as printed
+            follow(bad[0], W)
+        ok, lines = voice_check.check(v, w, 'render'); assert ok, (label, lines)
+    # a fetched copy that nothing proves: the printed command is told where it lies, and works
+    listed_as(v, {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'})
+    got = pathlib.Path(tempfile.mkdtemp()) / 'hf/videos/x'; (got / 'voice').mkdir(parents=True); shutil.move(h, got / 'voice/hook.wav'); shutil.move(b, got / 'voice/body.wav')
+    ok, lines = voice_check.check(v, w, 'render', hook=got / 'voice/hook.wav', body=got / 'voice/body.wav'); bad = [l for l in lines if l.startswith('FAIL')]
+    assert not ok and len(bad) == 2, lines
+    with World() as W: follow(bad[0], W)
+    ok, lines = voice_check.check(v, w, 'render', hook=got / 'voice/hook.wav', body=got / 'voice/body.wav'); assert ok, lines
+
+
+def test_an_unnamed_mix_is_listed_by_the_command_its_refusal_names():
+    """confirmation of the tail: the refusal named the narration command, and that command gave the same refusal"""
+    v, w, h, b = voiced(); mix = h.with_name('hook_mix.wav'); tone(mix, 2); listed_as(v, {'voice/hook_mix.wav': 'the mix'})
+    try: voice_check.pick_narration(v, w, 'hook', download=False); assert False
+    except SystemExit as e: msg = str(e)
+    with World() as W: follow(msg, W)
+    ok, lines = voice_check.check(v, w, 'render'); assert ok, lines
+    # the mix is not on this machine and nothing shows the plain hook is another voice: the listed mix is never dropped
+    for old in ({'voice/hook.wav': 'the hook'}, {}, {'voice/hook.wav': {'what': 'x'}}):
+        mix.unlink(missing_ok=True); files = dict(old, **{'voice/hook_mix.wav': 'the mix'}); listed_as(v, files)
+        with World() as W:
+            try: CT.publish_narration(W.api, v, [h, b]); assert False, old
+            except SystemExit as e: assert 'delete the voice/hook_mix.wav entry' in str(e), e
+        assert json.loads((v / 'media.json').read_text())['files'] == files
+    mix.unlink(missing_ok=True); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}); h.unlink()      # one part here only: it is listed, the other is left
+    with World() as W: said = follow('python3 pipeline/render/cloud_tail.py narration ' + str(v), W)
+    assert 'no hook wav' in said and 'voice/hook.wav' in json.loads((v / 'media.json').read_text())['files'], said
+
+
+def test_replaces_is_said_for_every_listing_form_when_other_bytes_are_overwritten():
+    v, w, h, b = fixture()
+    for old in ('the body', {'what': 'no sum'}, None):
+        with World() as W:
+            listed_as(v, {} if old is None else {'voice/body.wav': old})
+            d = W.d / f'hub/videos/{v.name}/voice'; d.mkdir(parents=True); (d / 'body.wav').write_bytes(b'what the dataset held')
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out): CT.publish_narration(W.api, v, [b])
+            assert f"body.wav REPLACES the listed one (sha256 {hashlib.sha256(b'what the dataset held').hexdigest()[:12]}" in out.getvalue(), (old, out.getvalue())
+
+
+def gate(v, film_, mode):
+    r = subprocess.run([sys.executable, str(ROOT / 'scripts/pre_albert.py'), str(v), mode, str(film_), '--offline'], capture_output=True, text=True, timeout=200)
+    return r.returncode, r.stdout + r.stderr
+
+
+def test_the_delivery_check_stops_an_unproven_narration_and_shows_an_opening_s_warning():
+    """the check's lines reach the report the owner reads: a FAIL on a full film, the WARN of an opening, and the narration the film itself records"""
+    v, w, h, b = voiced(); (v / 'script.md').write_text('# t\n'); film_ = w / 'hook_v.mp4'
+    listed_as(v, {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'})
+    rc, out = gate(v, film_, '--render'); assert rc == 1 and 'FAIL VOICE: hook:' in out and 'FAIL VOICE: body:' in out, out[-1500:]
+    _, out = gate(v, film_, '--opening'); assert 'NOTE WARN hook:' in out and 'FAIL VOICE: hook: /' not in out, out[-2500:]      # the opening's line, carried as a note
+    listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+    other = w / 'voice'; other.mkdir(exist_ok=True); tone(other / 'body.wav', 3.1)      # the film records a run folder's body that media.json does not list
+    voice_check.write_record(film_, v, 'render', {'hook': h, 'body': other / 'body.wav'}, w)
+    _, out = gate(v, film_, '--render'); assert "FAIL VOICE-FILM: the film's body narration" in out and "the film's hook narration" not in out, out[-1500:]
+
+
+def test_the_preview_sample_says_when_its_narration_is_not_the_listed_one():
+    v, w, h, b = voiced(); listed_as(v, {'voice/body.wav': dict(sha256='0' * 64)})
+    spec = importlib.util.spec_from_file_location('preview', ROOT / 'scripts/preview.py'); pv = importlib.util.module_from_spec(spec); spec.loader.exec_module(pv)
+    out_file = w / 'sample_720p.mp4'
+
+    def run(cmd, **k):      # build.py, shoot.py and ffmpeg stand in: only the last lines of film_sample are under test
+        if 'shoot.py' in str(cmd[1]): pathlib.Path(cmd[3]).write_bytes(b'v')
+        return types.SimpleNamespace(returncode=0, stdout='', stderr='')
+    said = io.StringIO()
+    with Patched((pv, 'subprocess', types.SimpleNamespace(run=run))), contextlib.redirect_stdout(said): ok, note = pv.film_sample(v, w, 0, 1, out_file)
+    assert ok and 'WARN body:' in note and 'is NOT the body.wav media.json lists' in note and 'WARN body:' in said.getvalue(), (note, said.getvalue())
 
 
 def test_the_narration_command_replaces_other_bytes_on_the_dataset_path():
@@ -848,6 +966,12 @@ def test_render_video_asks_for_a_pushed_commit_before_it_films():
     t = (ROOT / 'pipeline/render/engine/render_video.py').read_text()
     assert 0 < t.index('cloud_tail.pushed_head()') < t.index("HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)\nif _path") < t.index('cloud_render.render_step(')
     assert t.index('cloud_render.launch_step(') < t.index("HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)\nif _path"), 'the jobs are launched before the hook is filmed here'
+
+
+def test_render_video_checks_the_narration_and_stops_before_anything_is_launched():
+    t = (ROOT / 'pipeline/render/engine/render_video.py').read_text()
+    a = t.index("ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav)"); b = t.index("\nif not ok: sys.exit('RENDER: a narration check failed", a)
+    assert a < b < t.index('cloud_tail.pushed_head()') < t.index('cloud_render.launch_step(')
 
 
 def test_the_tail_job_sets_up_only_and_runs_the_commit_s_own_code():

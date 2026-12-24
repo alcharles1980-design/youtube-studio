@@ -20,8 +20,8 @@ usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunk
             Then it runs pipeline/qa/opening_check.py on it: pace_check --opening (25+ a minute, no 4 s gap), loudness
             (-16 LUFS +/- 1) and a contact sheet, a still every second -> WORK_DIR/opening-test-contact.jpg, and EXITS 1 if pace
             or loudness fails (process audit rows 2, 14). Narration (the SAME files the full render uses, chosen by
-            pipeline/qa/voice_check.py pick_narration, no manual copy): VIDEO_DIR/voice/hook_mix.wav (punches and effects) if it
-            exists, else voice/hook.wav, else WORK_DIR/voice/hook.wav, else Hugging Face (media.json). Its length must agree
+            pipeline/qa/voice_check.py pick_narration, no manual copy): VIDEO_DIR/voice then WORK_DIR/voice, hook_mix.wav (punches and
+            effects) before hook.wav, else Hugging Face (media.json); an opening warns about a file media.json does not list with its bytes. Its length must agree
             with the timing files (voice_check, 0.5 s) or the render stops. A few minutes on 2 CPUs.
   --path local|cloud  where the body chunks are filmed. A full render, with or without --chunks, takes ops/engine.json default_path = cloud (switched on 22 Dec 2026,
             docs/PIPELINE.md; a missing key is cloud too), and the cloud path always films by chunks. --draft, --stills and --opening are local. cloud: pipeline/render/cloud_render.py films the missing chunks on Hugging Face CPU Jobs, then everything below runs here. A cloud failure, or
@@ -33,7 +33,7 @@ usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunk
             a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
 Afterwards (render_tail.py) it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
 Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{sentences.json,hook_durs.json};
-narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
+narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed. A full render takes only files media.json lists with that sha256.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time: the default (cloud) films the missing chunks on Hugging Face; --path local on 2 CPUs takes ~80 min for a 15-minute video."""
 import atexit, contextlib, json, os, sys, subprocess, pathlib, re, shlex, shutil
