@@ -630,16 +630,19 @@ def trim_status(text, stop_boxes, keep_words):
     return head + ''.join(x['text'] for x in info)
 
 
-def learned_for_bundle(full):
+def learned_for_bundle(full, external=False):
     """(title, text, source) from scripts/kb.py: the traps seen most (--full: every item), and the JSON-lines copy beside it. Never stops the bundle."""
     if not (ROOT / 'ops/kb_sources.yaml').is_file(): return None
+    title = 'WHAT WE HAVE LEARNED: findings, problems, corrections, lessons'
     try:
         r = subprocess.run([sys.executable, str(ROOT / 'scripts/kb.py'), 'index'] + ([] if full else ['--top']), cwd=ROOT, capture_output=True, text=True, timeout=30)
-        e = subprocess.run([sys.executable, str(ROOT / 'scripts/kb.py'), 'export', '--out', str(ROOT / 'WORK/kb/kb.jsonl')], cwd=ROOT, capture_output=True, text=True, timeout=30)
         text = r.stdout if r.returncode == 0 else f'NOT AVAILABLE: scripts/kb.py index ended {r.returncode}: {r.stderr[-200:]}\n'
+        if external:      # no export is made or named: its items carry the owner's name and private terms, and only the bundle's own text is cleaned
+            return title, text + 'No JSON-lines copy goes with an external bundle (it would carry private names).\n', 'scripts/kb.py'
+        e = subprocess.run([sys.executable, str(ROOT / 'scripts/kb.py'), 'export', '--out', str(ROOT / 'WORK/kb/kb.jsonl')], cwd=ROOT, capture_output=True, text=True, timeout=30)
         text += 'JSON lines of every item: ' + ('WORK/kb/kb.jsonl (send it too for retrieval)' if e.returncode == 0 else 'NOT written') + '. Search: python3 scripts/kb.py search "words"\n'
     except (OSError, subprocess.TimeoutExpired) as x: text = f'NOT AVAILABLE: scripts/kb.py {type(x).__name__}\n'
-    return 'WHAT WE HAVE LEARNED: findings, problems, corrections, lessons', text, 'scripts/kb.py'
+    return title, text, 'scripts/kb.py'
 
 
 def bundle(full=False, project='youtube-studio', out=None, external=False, budget=BUNDLE_WORDS):
@@ -676,7 +679,7 @@ def bundle(full=False, project='youtube-studio', out=None, external=False, budge
     sec('RULES for every agent (AGENTS.md)', 'AGENTS.md')
     sec('REPLY STYLE and team rules (.claude/CLAUDE.md)', '.claude/CLAUDE.md')
     sec('DECISIONS (never re-decide; newest last)', 'memory/DECISIONS.md', None if full else 45, tail=True)
-    kb_part = learned_for_bundle(full)
+    kb_part = learned_for_bundle(full, external)
     if kb_part: parts.append(kb_part)
     ext = {}
     if external: parts, ext = externalise(parts)

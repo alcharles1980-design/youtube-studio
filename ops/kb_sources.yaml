@@ -8,10 +8,10 @@ sources:
   - {type: pilot, glob: "channel/PILOT_LESSONS.md", required: true}
   - {type: flaws, glob: "channel/SCRIPT_FLAWS.md", required: true}
   - {type: bullets, glob: "memory/MEMORY.md", required: true}
-  - {type: bullets, glob: "memory/ARCHIVE.md"}
+  - {type: bullets, glob: "memory/ARCHIVE.md", required: true}
   - {type: bullets, glob: "**/LEARNINGS.md"}
   - {type: retros, glob: "learning/retros/*.json*"}
-  - {type: failures, glob: "learning/agent_failures.yaml"}
+  - {type: failures, glob: "learning/agent_failures.yaml", required: true}
   - {type: design, glob: "ops/design_rules.yaml", required: true}
 # Files whose name looks like lessons or findings but are deliberately not read, each with why. `kb.py check` names any other such file.
 not_a_source:

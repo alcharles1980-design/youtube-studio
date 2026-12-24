@@ -17,18 +17,19 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import review_findings as ledger
+import clock          # noqa: E402
 
 FIELDS = ['id', 'date', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix', 'held', 'status', 'seen', 'source', 'also']
-CONFIG = 'ops/kb_sources.yaml'
+CONFIG, SYNONYMS, QUERY_LOG = 'ops/kb_sources.yaml', 'ops/kb_synonyms.yaml', 'WORK/kb/queries.log'
 LOOKS = re.compile(r'(lesson|learning|flaw|problem|finding|retro|correction)', re.I)
 PATHISH = re.compile(r'(?<![\w/.-])((?:\.?[\w.-]+/)+[\w.-]+\.\w+|[\w-]+\.(?:py|sh|yml|yaml|md|jsonl?|csv))')
-REF = re.compile(r'\b(PL\d+|i\d{3})\b')
+ENDS = re.compile(r'^(PL\d+)\b|\((?:coach inbox )?(PL\d+|i\d{3})(?:, fixed)?\)\s*(?:_\([^)]*\)_)?\s*$')
 
 
 def rec(i, kind, what, source, **kw):
     r = dict.fromkeys(FIELDS, '')
     r.update(id=i, kind=kind, what=' '.join(what.split()), source=source, seen=1, also=[], **kw)
-    if not r['files']: r['files'] = ';'.join(dict.fromkeys(PATHISH.findall(r['what'])))
+    if not r['files']: r['files'] = ';'.join(dict.fromkeys(PATHISH.findall(f"{r['what']} {r['fix']} {r['cause'] if kind != 'review-finding' else ''}")))
     return r
 
 
@@ -69,6 +70,7 @@ def table_rows(text, bad, loose=None):
     for n, line in enumerate(lines):
         if not line.lstrip().startswith('|'):
             if line.startswith('#'): head = None
+            elif head is not None and line.rstrip().endswith('|') and n and lines[n - 1].lstrip().startswith('|'): bad.append(f'line {n + 1}: looks like a table row without its first bar')
             continue
         if sep(line): continue
         c = cells(line)
@@ -78,7 +80,16 @@ def table_rows(text, bad, loose=None):
         elif loose is None or len(c) < 2: bad.append(f'line {n + 1}: {len(c)} cells where the table has {len(head)}')
         else:
             loose.append(n + 1)
-            yield dict(zip(head, c)) if len(c) < len(head) else dict(zip(head[:2], c[:2]))
+            yield dict(zip(head, c)) if len(c) < len(head) else dict(zip(head[:2], c[:2])) | {'~loose': True}
+
+
+def need(row, bad, *wanted):
+    """A column the reader takes from a table that is not there (renamed, dropped) is named once, never read as empty. "a|b" = either."""
+    if row.get('~loose'): return          # an over-long row gives its first two cells only, and is counted as loose
+    for w in wanted:
+        if pick(row, *w.split('|')) is None:
+            msg = f'a table has no "{w}" column (it has: {", ".join(row)[:80]})'
+            if msg not in bad: bad.append(msg)
 
 
 def pick(row, *names):
@@ -88,6 +99,7 @@ def pick(row, *names):
 # ---- one reader per source type: (path, text, bad) -> records
 def read_inbox(path, text, bad):
     for r in table_rows(text, bad):
+        need(r, bad, 'id', 'date', 'source', 'agent', 'suggestion', 'status')
         i = r.get('id', '')
         if not re.fullmatch(r'i\d+', i): bad.append(f'a row with no i-number: "{i[:30]}"'); continue
         st = r.get('status/decision', '')
@@ -99,11 +111,13 @@ def read_inbox(path, text, bad):
 def read_pilot(path, text, bad):
     held = {}
     idx = ROOT_OF[0] / 'evals/LESSONS_INDEX.md'
-    if idx.is_file():
+    if not idx.is_file(): bad.append('evals/LESSONS_INDEX.md is not there: what holds each pilot lesson is not known')
+    else:
         for r in table_rows(idx.read_text(errors='replace'), []): held[r.get('#', '')] = r.get('held by', '')
     loose = []
     LOOSE[path] = loose
     for r in table_rows(text, bad, loose):
+        need(r, bad, '#', 'what went|what happened', 'guard|rule', 'found by|who')
         i = r.get('#', '')
         what = pick(r, 'what went', 'what happened')
         if not i.isdigit() or what is None: bad.append(f'a row with no number or no "what" column: "{i[:30]}"'); continue
@@ -115,31 +129,34 @@ def read_pilot(path, text, bad):
 def read_flaws(path, text, bad):
     LOOSE[path] = loose = []
     for r in table_rows(text, bad, loose):
+        need(r, bad, 'id', 'flaw')
         i = r.get('id', '')
         if not re.fullmatch(r'[A-Z]+\d+[a-z]?', i): bad.append(f'a row with no flaw id: "{i[:30]}"'); continue
-        yield rec(f'sf:{i}', 'lesson', r.get('flaw', ''), path, fix=pick(r, 'right', 'fix') or '', area='video script and pictures',
-                  held='check' if '[auto]' in (pick(r, 'check') or '') else 'rule')
+        yield rec(f'sf:{i}', 'lesson', r.get('flaw', ''), path, recur=pick(r, 'wrong', 'example') or '', fix=pick(r, 'right', 'fix') or '', area='video script and pictures',
+                  held='check' if '[auto]' in (pick(r, 'check') or '') else 'rule' if pick(r, 'check') is not None else 'unknown')
 
 
-def bullets(text):
+def bullets(text, stray=None):
     """-> (heading, text) for every top-level "- " bullet, its indented lines joined."""
-    head, cur = '', None
+    head, cur, begun = '', None, False
     for line in text.splitlines() + ['']:
         if cur is not None and line[:1] in (' ', '\t') and line.strip(): cur += ' ' + line.strip(); continue
         if cur is not None: yield head, cur; cur = None
+        other = re.match(r'\s{0,1}(\*|\+|\d+[.)]) ', line)
+        if stray is not None and (begun or other) and line.strip() and not line.startswith(('#', '- ', '<!--', '---')): stray.append(f'a line outside any "- " bullet: "{line.strip()[:60]}"')
         if line.startswith('#'): head = line.lstrip('# ')
-        elif line.startswith('- '): cur = line[2:]
+        elif line.startswith('- '): cur, begun = line[2:], True
 
 
 def bullet(prefix, kind, line, path, area=''):
-    m = re.match(r'(\d{4}-\d\d-\d\d)\b[^·]*·?\s*', line)
+    m = re.match(r'(?:\[[ xX]\] )?(\d{4}-\d\d-\d\d)\b\s*[·:]?\s*', line)
     tail = re.search(r'_\(([^)]*)\)_', line)
     return rec(f'{prefix}:h:{sha(line)}', kind, line[m.end():] if m else line, path, date=m.group(1) if m else '',
                area=area or (tail.group(1).split(',')[0] if tail else ''))
 
 
 def read_corrections(path, text, bad):
-    for head, line in bullets(text):
+    for head, line in bullets(text, bad):
         if head.startswith("Albert's exact"): yield bullet('ow', 'owner-words', line, path, 'owner')
         elif head.startswith('What Albert said'): yield bullet('oc', 'owner-correction', line, path, 'owner')
         elif head.startswith('Not from Albert'): yield bullet('mem', 'lesson', line, path)
@@ -148,7 +165,7 @@ def read_corrections(path, text, bad):
 
 def read_bullets(path, text, bad):
     skill = re.search(r'skills/([^/]+)/', path)
-    for _, line in bullets(text): yield bullet('sl' if skill else 'mem', 'lesson', line, path, skill.group(1) if skill else '')
+    for _, line in bullets(text, bad): yield bullet('sl' if skill else 'mem', 'lesson', line, path, skill.group(1) if skill else '')
 
 
 def read_retros(path, text, bad):
@@ -156,7 +173,8 @@ def read_retros(path, text, bad):
         if not line.strip(): continue
         try:
             d = json.loads(line)
-            rid, got = d['id'], [*d.get('gotchas', []), *[d[k] for k in ('gotcha', 'time_lost_on', 'time_lost') if d.get(k)]]
+            gs = d.get('gotchas') or []
+            rid, got = d['id'], [*([gs] if isinstance(gs, str) else gs), *[d[k] for k in ('gotcha', 'time_lost_on', 'time_lost') if d.get(k)]]
             items = [x if isinstance(x, str) else json.dumps(x) for g in got for x in (g if isinstance(g, list) else [g])]
         except (ValueError, KeyError, TypeError): bad.append(f'line {n} is not a retro (JSON with an id)'); continue
         for k, g in enumerate(items):
@@ -167,13 +185,17 @@ def read_problems(path, text, bad):
     for r in table_rows(text, bad):
         i = r.get('id', '')
         what = pick(r, 'problem')
-        if what is None: continue
+        if what is None:
+            if 'id' in r: need(r, bad, 'problem')          # a table with an id column is meant to be the register
+            continue
+        need(r, bad, 'id', 'cause', 'fix', 'status', 'times')
         if not re.fullmatch(r'P\d+', i): bad.append(f'a row with no P-number: "{i[:30]}"'); continue
-        st, n = (pick(r, 'status') or ''), re.match(r'\d+', pick(r, 'times') or '')
+        st, times = pick(r, 'status') or '', pick(r, 'times') or ''
+        n = re.match(r'\d+', times)
         s = st.upper()
         yield rec(f'pb:{i}', 'process-problem', what, path, date=pick(r, 'first seen') or '', cause=pick(r, 'cause') or '', fix=pick(r, 'fix') or '',
                   status=st, held='tool' if s.startswith(('TOOL', 'VERIFIED')) else 'rule' if s.startswith('RULE') else 'nothing' if s.startswith('OPEN') else 'unknown',
-                  area='process') | {'seen': int(n.group()) if n else 1 if not pick(r, 'times') else 3}
+                  area='process', recur=f'times: {times}' if times and not n else '') | {'seen': int(n.group()) if n else 2 if times else 1}          # "many", "several": more than once, no number is made up
 
 
 def read_ledger(path, text, bad):
@@ -204,6 +226,7 @@ def read_design(path, text, bad):
 
 READERS = {n[5:]: f for n, f in globals().items() if n.startswith('read_')}
 ROOT_OF = [ROOT]
+LIMIT = 10          # seconds `for` may take before it gives up
 LOOSE = {}          # path -> line numbers read loosely in the last load()
 
 
@@ -214,6 +237,7 @@ def load(root=ROOT):
     LOOSE.clear()
     try: conf = yaml.safe_load((root / CONFIG).read_text())
     except (OSError, yaml.YAMLError) as e: rep['problems'].append(f'{CONFIG} cannot be read ({type(e).__name__}): no source is read'); return [], rep
+    if not isinstance(conf, dict) or not isinstance(conf.get('sources'), list): rep['problems'].append(f'{CONFIG} holds no list of sources: no source is read'); return [], rep
     files = repo_files(root)
     if files is None:
         rep['problems'].append('git cannot list the files: searched the folders instead')
@@ -229,7 +253,9 @@ def load(root=ROOT):
             try: got = list(READERS[s['type']](f, (root / f).read_text(), bad))
             except (OSError, UnicodeError) as e: bad.append(f'cannot be read ({type(e).__name__})')
             except Exception as e: bad.append(f'the reader failed ({type(e).__name__}: {str(e)[:80]})')
-            if not got and not bad and s.get('required'): bad.append('no item found in it')
+            empty = [r for r in got if not r['what']]
+            if empty: bad.append(f'{len(empty)} item(s) with no text, e.g. {empty[0]["id"]}')
+            if not got and not bad and s['type'] != 'retros': bad.append('no item found in it')
             if bad: rep['problems'].append(f'{f}: {len(bad)} row(s) or fault(s) not read, e.g. {bad[0][:160]}')
             if got or not bad: rep['read'][f] = len(got)
             for r in got:
@@ -237,15 +263,16 @@ def load(root=ROOT):
                 elif out[r['id']]['what'] == r['what']: out[r['id']]['also'].append(f)          # the same words twice: one item
                 else: rep['problems'].append(f'{f}: id {r["id"]} is used twice with different words')
     rep['loose'] = {f: len(v) for f, v in LOOSE.items() if v}
-    skip = [glob_re(g) for g in conf.get('not_a_source', {})]
+    skip = [glob_re(g) for g in conf.get('not_a_source') or {}]
     rep['uncovered'] = [f for f in files if LOOKS.search(f) and f not in taken and not f.endswith(('.py', '.sh', '.pyc'))
                         and not f.startswith(('sessions/', 'tests/')) and not any(x.match(f) for x in skip)]
     # a lesson that names exactly one other item (PL104, i002) is another source line of that item, not a second item
     by_ref = {r['id'].split(':', 1)[1]: r for r in out.values() if r['id'].startswith(('pl:', 'in:'))}
     for r in [r for r in out.values() if r['id'].startswith(('mem:', 'sl:', 'rt:'))]:
-        named = set(REF.findall(r['what']))
-        if len(named) == 1 and named <= set(by_ref):
-            by_ref[named.pop()]['also'].append(f'{r["source"]}: {r["what"][:200]}'); del out[r['id']]
+        tag = ENDS.search(r['what'])          # only a bullet that is ABOUT the item: "... (PL104)" at its end, or "PL70 ..." at its start
+        named = {next(g for g in tag.groups() if g)} if tag else set()
+        if named and named <= set(by_ref):
+            by_ref[named.pop()]['also'].append(f'{r["source"]}: {r["what"]}'); del out[r['id']]
     for r in out.values():
         if r['kind'] == 'design-rule':
             missing = [i for i in r['also'] if i not in out]
@@ -253,32 +280,80 @@ def load(root=ROOT):
     return [out[i] for i in sorted(out)], rep
 
 
-def words(text): return [w[:-1] if len(w) > 3 and w.endswith('s') else w for w in re.findall(r'[a-z0-9_]+', text.lower())]
+def stem(w):
+    """One form for clone / cloned / cloning, bill / billing, merge / merging."""
+    if len(w) > 3 and w.endswith('s') and not w.endswith('ss'): w = w[:-1]
+    for end in ('ing', 'ed'):
+        if w.endswith(end) and len(w) - len(end) >= 3:
+            w = w[:-len(end)]
+            if len(w) > 3 and w[-1] == w[-2] and w[-1] not in 'lsz': w = w[:-1]
+            break
+    return w[:-1] if len(w) > 3 and w.endswith('e') else w
 
 
-def search(records, query, n=10):
-    """BM25 over every text field; equal scores by id. -> [(score, record)]"""
-    docs = [words(' '.join(str(r[k]) for k in ('id', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix'))) for r in records]
+def words(text): return [stem(w) for w in re.findall(r'[a-z0-9_]+', text.lower())]
+
+
+def synonyms(root):
+    """-> [[phrase as stems]] per group of ops/kb_synonyms.yaml; None when it cannot be read."""
+    try: return [[words(p) for p in g] for g in yaml.safe_load((pathlib.Path(root) / SYNONYMS).read_text())['groups']]
+    except (OSError, yaml.YAMLError, KeyError, TypeError, AttributeError): return None
+
+
+def concepts(q, groups):
+    """-> [{word: weight}], one per word asked for: the word, and the words of every synonym group one of whose phrases it is part of."""
+    said, out = ' ' + ' '.join(q) + ' ', []
+    for w in dict.fromkeys(q):
+        c = {x: .6 for g in groups or [] if any(p and w in p and f' {" ".join(p)} ' in said for p in g) for p in g for x in p}
+        c[w] = 1.0
+        out.append(c)
+    return out
+
+
+def text_of(r):
+    return ' '.join([*(str(r[k]) for k in ('id', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix')), *(r['also'] if r['kind'] != 'design-rule' else [])])
+
+
+def search(records, query, n=10, groups=None):
+    """BM25 over every text field. Each word asked for counts once, by its best match (itself, or a synonym at 0.6), and an item holding
+    more of the words asked for ranks higher; equal scores by id. -> [(score, record)]"""
+    docs = [words(text_of(r)) for r in records]
     if not docs: return []
     avg = sum(map(len, docs)) / len(docs)
-    q = sorted(set(words(query)))
-    df = {w: sum(w in set(d) for d in docs) for w in q}
+    asked = concepts(words(query), groups)
+    sets = [set(d) for d in docs]
+    df = {w: sum(w in d for d in sets) for c in asked for w in c}
     got = []
     for r, d in zip(records, docs):
         c = collections.Counter(d)
-        s = sum(math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) * c[w] * 2.2 / (c[w] + 1.2 * (.25 + .75 * len(d) / avg)) for w in q if c[w])
-        if s: got.append((round(s, 6), r))
+        each = [max((k * math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) * c[w] * 2.2 / (c[w] + 1.2 * (.5 + .5 * len(d) / avg)) for w, k in sorted(one.items()) if c[w]), default=0) for one in asked]
+        if any(each): got.append((round(sum(each) * (sum(map(bool, each)) / len(each)) ** .5, 6), r))
     return sorted(got, key=lambda x: (-x[0], x[1]['id']))[:n]
 
 
+def nowhere(records, query):
+    """The words asked for that no item holds."""
+    held = set().union(*(set(words(text_of(r))) for r in records)) if records else set()
+    return [w for w in dict.fromkeys(re.findall(r'[a-z0-9_]+', query.lower())) if stem(w) not in held]
+
+
+def log_query(root, query, got):
+    """One line per search in an untracked file: what still fails there decides whether a meaning-based search is worth building."""
+    try:
+        f = pathlib.Path(root) / QUERY_LOG; f.parent.mkdir(parents=True, exist_ok=True)
+        with open(f, 'a') as h: h.write(json.dumps(dict(day=clock.today().isoformat(), query=query, top=got[0]['id'] if got else '', found=len(got))) + '\n')
+    except OSError as e: print(f'(the query log was not written: {type(e).__name__})')
+
+
 def line(r, width=150):
-    same = re.search(r'  \(same words: [^)]*\)$', r['what'])
-    tags = f'{r["kind"]}{", seen " + str(r["seen"]) if r["seen"] > 1 else ""}'
-    return f'{r["id"]}  [{tags}]  {r["what"][:width]}' + (same.group(0) if same and len(r['what']) > width else '')
+    tags = f'{r["kind"]}{", seen " + str(r["seen"]) if r["seen"] > 1 else ""}{", " + r["status"].split(":")[0].upper() if r["status"].startswith(("dropped", "duplicate")) else ""}'
+    like = r.get('like') or []
+    return (f'{r["id"]}  [{tags}]  {r["what"][:width]}' + ('...' if len(r['what']) > width else '')
+            + (f'  (and {len(like)} like it: {", ".join(like[:2])}{"..." if len(like) > 2 else ""})' if like else ''))
 
 
 def top(records, n):
-    return sorted(records, key=lambda r: (-r['seen'], r['kind'] != 'design-rule', r['id']))[:n]
+    return sorted((r for r in records if r['seen'] > 1), key=lambda r: (-r['seen'], r['kind'] != 'design-rule', r['id']))[:n]
 
 
 def head(records, rep):
@@ -290,18 +365,19 @@ def head(records, rep):
 
 
 def areas(root):
-    try: return {k: v for k, v in (yaml.safe_load((pathlib.Path(root) / 'ops/fix_areas.yaml').read_text()) or {}).items()}
+    try: return {k: v or [] for k, v in (yaml.safe_load((pathlib.Path(root) / 'ops/fix_areas.yaml').read_text()) or {}).items()}
     except (OSError, yaml.YAMLError, AttributeError): return None
 
 
 def about(records, target, amap):
     """Items for a path, a folder, a stage or an area word -> (items, how they were found)."""
     t = target.strip().rstrip('/')
-    mine = [a for a, gs in (amap or {}).items() if any(fnmatch.fnmatch(t, g) for g in gs)]
+    t = t.removeprefix('./').removeprefix(str(ROOT_OF[0]) + '/')
+    mine = [a for a, gs in (amap or {}).items() if a == t.lower() or any(fnmatch.fnmatch(t, g) for g in gs or [])]
     def hit(r):
         fs = [f for f in r['files'].split(';') if f]
         if any(f == t or f.startswith(t + '/') or t.endswith('/' + f) for f in fs): return 0
-        if r['area'].lower() == t.lower() or r['area'] in mine: return 1
+        if r['area'].lower() == t.lower() or t.lower() in re.split(r'[^a-z0-9]+', r['area'].lower()) or r['area'] in mine: return 1
         if any(fnmatch.fnmatch(f, g) for a in mine for g in amap[a] for f in fs): return 1
         return None
     rank = lambda r: (hit(r), -r['seen'], 0 if r['status'] == 'REAL' else 1 if r['kind'] == 'process-problem' else 2)
@@ -311,10 +387,10 @@ def about(records, target, amap):
 
 
 def once(records):
-    """The same words from two sources are shown once, naming the others (they stay two items with their own ids)."""
+    """Copies that differ only in their "_(branch, model)_" tail are shown once, "and N like it" (they stay separate items with their own ids)."""
     by = {}
-    for r in records: by.setdefault(r['what'].lower(), []).append(r)
-    return [dict(g[0], what=g[0]['what'] + ('  (same words: ' + ', '.join(x['id'] for x in g[1:]) + ')' if g[1:] else '')) for g in by.values()]
+    for r in records: by.setdefault(re.sub(r'\s*_\([^)]*\)_\s*$', '', r['what']).lower(), []).append(r)
+    return [dict(g[0], like=[x['id'] for x in g[1:]]) if g[1:] else g[0] for g in by.values()]
 
 
 def stats(records, rep):
@@ -351,13 +427,17 @@ def main(argv, root=ROOT):
     if not num.isdigit() or (since and not re.fullmatch(r'\d{4}-\d\d-\d\d', since)) or any(a.startswith('--') for a in argv):
         print('kb: --n takes a number, --since a date YYYY-MM-DD; unknown options are refused', file=sys.stderr); return 2
     if cmd == 'for':
-        def late(*_): print('kb: no answer within 10 s; carry on (advisory only)'); os._exit(0)
-        signal.signal(signal.SIGALRM, late); signal.alarm(10)
+        def late(*_): print(f'kb: no answer within {LIMIT} s; carry on (advisory only)', flush=True); os._exit(0)
+        signal.signal(signal.SIGALRM, late); signal.alarm(LIMIT)
     records, rep = load(root)
+    kinds_held = sorted({r['kind'] for r in records})
+    if records and kind and kind not in kinds_held: print(f'kb: no kind "{kind}"; the kinds: {", ".join(kinds_held)}', file=sys.stderr); return 2
+    if records and area and not any(area.lower() in r['area'].lower() for r in records): print(f'kb: no item has "{area}" in its area (nothing is searched by that; try `for {area}`)', file=sys.stderr); return 2
     if not records: print(head(records, rep), file=sys.stderr); print('kb: nothing could be read', file=sys.stderr); return 2
     print(head(records, rep), file=sys.stderr if cmd == 'export' else sys.stdout)
     if cmd == 'check':
         if load(root)[0] != records: rep['problems'].append('two builds differ')
+        if synonyms(root) is None: rep['problems'].append(f'{SYNONYMS} cannot be read'); print(f'{SYNONYMS} cannot be read (every entry is text; quote words like "yes")')
         for f in rep['uncovered']: print(f'WARNING not covered by any source (add it to {CONFIG}, sources or not_a_source): {f}')
         print('check: FAIL' if rep['problems'] else f'check: ok, {len(records)} items, ids unique, two builds equal')
         return 2 if rep['problems'] else 0
@@ -380,15 +460,24 @@ def main(argv, root=ROOT):
     keep = [r for r in records if (not kind or r['kind'] == kind) and (not area or area.lower() in r['area'].lower()) and (not since or r['date'][:10] >= since)]
     if since: print(f'(--since leaves out the {sum(not r["date"] for r in records)} items that carry no date)')
     if cmd == 'search':
-        got = once([r for _, r in search(keep, ' '.join(argv), 3 * int(num))])[:int(num)]
+        query, groups = ' '.join(argv), synonyms(root)
+        if groups is None: print(f'({SYNONYMS} cannot be read: no synonyms are used)')
+        got = once([r for _, r in search(keep, query, 3 * int(num), groups)])[:int(num)]
+        missing = nowhere(keep, query)
+        if missing: print(f'no item holds the word(s): {", ".join(missing)}')
+        log_query(root, query, got)
         print('\n'.join(map(line, got)) if got else f'no item holds these words (searched {len(keep)} items; synonyms are not matched)')
         return 0
     if cmd == 'show':
-        r = next((r for r in records if r['id'] in argv), None)
-        if not r: print(f'no item {argv} among {len(records)}'); return 0
-        for k in FIELDS:
-            if r[k]: print(f'{k}: ' + ('\n  '.join(map(str, r[k])) if k == 'also' else str(r[k])))
-        if ':h:' in r['id']: print('(unstable id: changes if the words are edited; never store it as a reference)')
+        by = {r['id']: r for r in records}
+        for want in argv or ['']:
+            r = by.get(want)
+            if not r:
+                near = [i for i in by if want and (i.split(':', 1)[1] == want or i.endswith(':' + want))]
+                print(f'no item {want} among {len(records)}' + (f'; did you mean {", ".join(near[:5])}?' if near else '')); continue
+            for k in FIELDS:
+                if r[k]: print(f'{k}: ' + ('\n  '.join(map(str, r[k])) if k == 'also' else str(r[k])))
+            if ':h:' in r['id']: print('(unstable id: changes if the words are edited; never store it as a reference)')
         return 0
     amap = areas(root)
     if amap is None: print('(ops/fix_areas.yaml cannot be read: no matching by area)')
@@ -401,7 +490,7 @@ def main(argv, root=ROOT):
             if len(got) > int(num): print(f'  ... {len(got) - int(num)} more: --n {len(got)}')
         else:
             kinds = collections.Counter(r['cause'] for r in records if r['kind'] == 'review-finding' and r['status'] == 'REAL')
-            print(f'\n{t or "(no target)"}: nothing names it. The three commonest review-finding kinds overall: ' + ', '.join(f'{k} {v}' for k, v in kinds.most_common(3)))
+            print(f'\n{t or "(no target)"}: no item is filed under it (try: kb.py search "{t}"). The three commonest review-finding kinds overall: ' + ', '.join(f'{k} {v}' for k, v in kinds.most_common(3)))
             print('The traps seen most:\n' + '\n'.join('- ' + line(r) for r in top(keep, 5)))
     return 0
 
