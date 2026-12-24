@@ -1,0 +1,42 @@
+# The pre-review gate
+
+Albert, 23 Dec 2026: "Adding 1 to 2 hours each is crazy ... so we get it right first time". Machines look for what they can find before a fresh reviewer is called. **It does not replace the reviewer**: its best word is "ready for review".
+
+```
+python3 scripts/prereview.py --commit <pushed sha> [--base origin/main] [--wait S] [--again]
+```
+A builder runs it before hand-off; the main chat runs it, **from a checkout of main**, before it starts any review.
+
+Exit: **0** ready for review · **1** not ready (the lines to fix are printed) · **2** could not judge (never counts as ready) · **3** still running: run the same command again (it picks the same job up).
+
+## What it checks (ship 1)
+| Check | Not ready when | Where |
+|---|---|---|
+| Green on the exact commit | GitHub's `validate` run or the Hugging Face suite is red, or neither is green | here (GitHub and the hub are asked) |
+| Lint on changed Python lines | a broad `except` that swallows; a network call with no `timeout=`; `subprocess.run` whose exit code is never read | here |
+| Lint on changed shell lines | `\|\| true`; `rc=$?` under `set -e`; shellcheck 2164, 2155, 2310, 2311 | the job |
+| Changed-lines mutation (Python) | a small change to a changed line (flip a comparison, swap and/or, drop a condition or a `timeout=`, `raise` to `pass`, return None, delete a statement) and every test naming the file still passes | the job |
+
+Tests are found by name (they import the file or mention `name.py`). A file no test names is a finding. Shell mutation, the failure-path harness and the acceptance table are later ships.
+
+The reviewer's brief points at the JSON file the gate prints (`<git common dir>/ys_prereview/<sha>.json`): start from `findings` and `accepted`.
+
+## Accepting a finding, or naming a test
+Commit `ops/prereview/<branch>.yaml`. The reviewer sees it in the diff and in the gate's output; an entry with no written reason is refused.
+```yaml
+tests:
+  scripts/x.py: [tests/test_other.py]     # in addition to the tests found by name
+accept:
+- {id: 1a2b3c4d5e, reason: "why this survivor or hit is right"}
+```
+An id does not hold a line number, so it stays valid when lines move.
+
+## The branch cannot loosen its own judge
+The gate takes `scripts/prereview.py`, `pipeline/cloudjobs/run_prereview.py` and `ops/prereview.yaml` from `origin/main`. When this checkout's copies differ, both run and both must be satisfied. A branch that changes anything else the gate relies on (the workflow, cloud_checks, paidjob ...) is named for the reviewer. Run from the branch's own checkout, a rewritten `prereview.py` could print anything: that is why the main chat runs it from main. Until main holds the gate, it judges itself and says so.
+
+## Money and limits
+- cpu-upgrade (8 vCPUs, $0.03 an hour), launched once through `pipeline/paidjob.py`; estimate and worst case printed before launch; a worst case over $0.10 is refused. The ESTIMATE and ACTUAL rows change `sessions/costs.csv`: commit them.
+- Settings, caps and the lint rules: `ops/prereview.yaml`.
+- A test file slower than 150 s is not run per mutant (listed). Mutants left unjudged make the answer "could not judge".
+- A test that fails by chance counts as catching a mutant: a survivor list can be too short, never proof of good tests.
+- Only one change per line, so a line with two faults shows one. Constants are not changed. `.py` files under `tests/` are not mutated.

@@ -1,0 +1,29 @@
+# The pre-review gate's settings (scripts/prereview.py, docs/PREREVIEW.md). The gate reads MAIN's copy of this file, so a branch cannot loosen the check that judges it.
+# A branch's own test mapping and accepted findings go in ops/prereview/<branch>.yaml, not here.
+mutation:
+  workers: 0            # 0 = one per CPU of the job
+  test_limit_s: 600     # the unmutated run of a test file
+  slow_s: 150           # a test file slower than this is not run for every mutant (listed in the report; its mutants count as not judged if no other test names the file)
+  per_job: 150          # mutants one job takes; more are spread over jobs side by side
+  max_jobs: 4
+  max_mutants: 600      # over this the branch is too big to judge: split it
+  show_per_file: 7      # survivors printed per file (all are in the JSON file)
+  timeout_s: 2700
+flavor: cpu-upgrade
+cap_usd: 0.10
+# statements that start with one of these are not mutated: a test is not expected to notice them
+arid:
+  - '^\s*(print|log|logging\.\w+|run\.say|say|sys\.stderr\.write|warnings\.warn)\('
+  - '^\s*if __name__ == '
+  - '\.add_argument\('
+  - '^\s*sys\.path\.(insert|append)\('
+python_rules:
+  swallowed-error: true
+  no-time-limit: true
+  exit-code-ignored: true
+# a command with no timeout= is reported only when it goes to the network; true also reports local commands (git status and the like)
+timeout_for_local_commands: false
+network_commands: [gh, curl, wget, hf, huggingface-cli, ssh, scp, rsync]
+network_git: [fetch, push, pull, clone, ls-remote]
+# cd unchecked, declare masks a status, set -e switched off inside if / && / $(), a status masked by $()
+shellcheck_codes: [2164, 2155, 2310, 2311]
