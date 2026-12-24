@@ -5,6 +5,7 @@
   python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py   those test files
   python3 pipeline/cloud_checks.py pictures content/<folder>     media fetch, pictures pack, note / OCR / legibility checks
   options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (pay for it again on purpose)  --timeout S  --flavor F
+           --no-image (install in the job, do not use the prebuilt image; which image is used is read from ci/image.lock on origin's main)
 
 Exit: 0 passed, 1 the check failed, 2 no verdict (refused, or the job broke), 3 still running: run the SAME command again (it polls that job; it never launches another).
 One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
@@ -14,6 +15,7 @@ import argparse, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, temp
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
 import paidjob
+import ci_image      # the prebuilt image of the suite and tests jobs
 import ci_shards      # CI's own split and its own "every file ran in exactly one shard" verdict (one shard logic)
 
 DATASET = 'Greattests/youtube-studio-media'
@@ -164,11 +166,37 @@ def cost_of(api, mode, flavor, timeout):
     return round(price * 60, 5), round(min(EXPECTED_MIN[mode] * price, worst), 4), worst
 
 
+_CHOSEN = {}      # one question to the registry a call, not one a shard
+
+
+def chosen(sha):
+    if sha not in _CHOSEN:
+        _CHOSEN[sha] = ci_image.choose(sha, ci_plan(sha)[0]); print(_CHOSEN[sha][2])
+    return _CHOSEN[sha]
+
+
+def pick_image(o, sha, image, source, last):
+    """-> (image the job runs on, extra spec). Asked only when a job is really launched, and never part of the key: the registry's mood must not buy a second job.
+    Never raises: it runs inside the launch, where an error would read as a lost reply."""
+    if image != CI_IMAGE or source != job_source(): return image, {}
+    try:
+        if getattr(o, 'no_image', False) or (o.again and last and last.get('stage') not in (None, 'COMPLETED', 'NEVER_LAUNCHED')):      # a job that died on it is not sent there again
+            print('no prebuilt image for this run (--no-image, or the last job of this check died): the job installs as usual.'); return image, {}
+        built, want, _ = chosen(sha)
+        return (built, dict(image=built, image_inputs=want)) if built else (image, {})
+    except Exception as e:
+        print(f'no prebuilt image ({type(e).__name__}): the job installs as usual.'); return image, {}
+
+
 def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, source, price_h, est, timeout, branch, url):
     """the job of this exact check: adopted if there is one, launched if not -> its record"""
     key = paidjob.key_of(KIND, sha, check, key_part, image, source, BOOT)
     spec = dict(spec_part, mode=mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
     what = f'{check} of commit {sha[:12]}'
+    # the registry and origin are asked BEFORE the paid-job lock: every other launch on this machine waits on it
+    if image == CI_IMAGE and source == job_source() and not getattr(o, 'no_image', False) and (o.again or not any(r['key'] == key and r.get('stage') != 'NEVER_LAUNCHED' for r in paidjob.records(KIND, video))):
+        try: chosen(sha)
+        except Exception: pass      # pick_image says so and installs as usual
     common = dict(kind=KIND, video=video, key=key, items=[f'{sha[:12]}:{check}'], flavor=o.flavor, price_h=price_h, timeout=timeout, est=est, what=what, fetches=True,
                   approved_by='agent within the $3 run limit (Albert 19 Dec 2026)')
     with paidjob.locked():
@@ -185,7 +213,8 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         token = get_token()
         if not token: raise NoVerdict('no Hugging Face token on this machine')
         def create(tag, labels):
-            return api.run_job(image=image, command=['bash', '-c', BOOT, source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
+            use, extra = pick_image(o, sha, image, source, last)
+            return api.run_job(image=use, command=['bash', '-c', BOOT, source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag, **extra))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
         def prepare(tag): api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True)
         if o.again: shutil.rmtree(ROOT / 'WORK/cloud_checks' / spec['dir'], ignore_errors=True)      # the earlier run's outputs here
         rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)
@@ -327,6 +356,7 @@ def report(res, rec, folder):
     if d: print(f'  {len(d)} test files timed (all in {folder / "result.json"}); slowest: ' + '; '.join(f'{n} {s:.0f} s' for n, s in d[:3]))
     if res.get('missing'): print('  NOT RUN (not in this commit): ' + ', '.join(res['missing']))
     print(f'  full log: {folder / "log.txt"}')
+    if not res['ok'] and str(res.get('image', '')).startswith(ci_image.HOST): print('  this job used the prebuilt image; to rule it out: --again --no-image')
     return 0 if res['ok'] else 2 if res.get('error') else 1
 
 
@@ -335,6 +365,7 @@ def main(argv, api=None):
     a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
+    a.add_argument('--no-image', action='store_true')
     o = a.parse_args(argv)
     try:
         if api is None:
