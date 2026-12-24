@@ -269,7 +269,7 @@ changed_checks() {
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
            scripts/ship.sh scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
            pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
-           .githooks/pre-push .githooks/secret-patterns.txt .githooks/secret_patterns.sh .githooks/secret_patterns.py .githooks/gen_gitleaks.py .gitleaks.toml scripts/scan_merges.sh scripts/ship_state.jq scripts/merge_main.py scripts/merge_main.sh scripts/ship_train.sh scripts/review_after.py scripts/adapter.py; do
+           .githooks/pre-push .githooks/secret-patterns.txt .githooks/secret_patterns.sh .githooks/secret_patterns.py .githooks/gen_gitleaks.py .gitleaks.toml scripts/scan_merges.sh scripts/ship_state.jq scripts/merge_main.py scripts/merge_main.sh scripts/ship_train.sh scripts/review_after.py scripts/adapter.py ops/review_after_allow.yaml; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs

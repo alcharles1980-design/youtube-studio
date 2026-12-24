@@ -8,7 +8,7 @@
   python3 scripts/review_after.py paid REPORT COMMIT                             the fresh review of COMMIT, done after the merge; then commit and ship
                                                                                  (refused for a builder: the same rule as  agents.py reviewed)
 
-Everything is REVIEW FIRST unless it is on the short allow list: an edit of a named read-only reporter that main already has (REPORTERS), or a
+Everything is REVIEW FIRST unless it is on the short allow list: an edit of a file named in ops/review_after_allow.yaml that main already has, or a
 plain page under docs/ that nothing loads as instructions. Any new program, a new test included, is reviewed first.
 At most 60 changed lines outside record pages, and no earlier review-after ship still
 unreviewed. A debt is paid by a report that names the commit and has the exact line "Verdict: PASS". Findings are fixed forward; the debt stays
@@ -25,9 +25,9 @@ LOG, REVIEWS = 'ops/review_debt.csv', 'docs/reviews'
 COLS = ['date', 'branch', 'commit', 'lines', 'event', 'report', 'sha256', 'note']
 MAX_LINES = 60
 MAX_HOURS = 24
-# The short ALLOW list (with plain docs). Every other file is review first. A program is added here by name, only when it
-# only reads and reports and nothing uses its answer to let a change through.
-REPORTERS = ('scripts/metrics.py',)
+# The short ALLOW list (with plain docs): one file, read from MAIN's copy. Every other file is review first. Editing the list needs a review.
+ALLOW = 'ops/review_after_allow.yaml'
+MAIN = 'refs/remotes/origin/main'
 # Whatever its path: code that can spend or send something out (read in the whole file, before and after the change).
 SENDS = re.compile(r'upload_file|upload_folder|upload_large_folder|\bHfApi\b|run_job|run_uv_job|create_commit|\bpaidjob\b|videos\(\)|thumbnails\(\)'
                    r'|requests\.(post|put|patch|delete)\b|\burlopen\(|netlify|kie\.ai|\bcurl\b[^\n]*(-X ?(POST|PUT|PATCH|DELETE)|--data|-d |-F )|\bgit\b\W{1,6}push\b|\bhf\b\W{1,6}(jobs|upload)\b|\bgh\b\W{1,6}(pr|api|run|workflow)\b|\w+_launch\b|\blaunch_job\b|\bcloud_render\b|\brender_(video|fg)\b')
@@ -39,10 +39,16 @@ def git(*a, check=True):
     return r.stdout if not r.returncode else None
 
 
+def at(rev, path):
+    """-> PATH's text at REV, or None when it is not there. A git call that fails refuses (agents.Refused)."""
+    listed = git('ls-tree', '--full-tree', rev, '--', path).strip()
+    return git('cat-file', 'blob', listed.split('\t', 1)[0].split()[2]) if listed else None
+
+
 def rows(rev=None):
     """The debt log at REV (None = this folder)."""
     if rev is None: t = (ROOT / LOG).read_text() if (ROOT / LOG).exists() else ''
-    else: t = git('show', f'{rev}:{LOG}', check=False) or ''
+    else: t = at(rev, LOG) or ''
     if not t.strip(): return []
     rd = csv.DictReader(io.StringIO(t))
     if rd.fieldnames != COLS: raise agents.Refused(f'{LOG} has the wrong header ({rd.fieldnames})')
@@ -65,7 +71,7 @@ def report_problem(text, commit):
     return ''
 
 
-def open_debts(branch, main='origin/main'):
+def open_debts(branch, main=MAIN):
     """Debts not yet reviewed: every one on main, and every one in this copy that belongs to another branch."""
     on_main, here = rows(main), rows()
     stored = agents.read_json(agents.paid_path(), {})
@@ -81,7 +87,7 @@ def age_hours(r):
     return (clock.now() - (t if t.tzinfo else t.replace(tzinfo=clock.TZ))).total_seconds() / 3600
 
 
-def listing(main='origin/main'):
+def listing(main=MAIN):
     def count(x): return int(x) if x and re.fullmatch('[0-9]+', x) else 0      # a bad number on main is one row's fault, not a crash of every ship
     return [dict(branch=r['branch'], commit=r['commit'], lines=count(r['lines']), date=r['date'], age_hours=round(age_hours(r), 1),
                  overdue=age_hours(r) > MAX_HOURS, note=r['note']) for r in open_debts(None, main)]
@@ -91,7 +97,7 @@ def pay_command(commit):
     return f'have a fresh agent review {commit[:8]}, then  python3 scripts/review_after.py paid <report> {commit[:8]}  and ship that commit'
 
 
-def overdue(main='origin/main'):
+def overdue(main=MAIN):
     """-> '' or why no ship may go: a debt is older than 24 hours. The ship that only carries a payment (and other records) still goes."""
     late = [d for d in listing(main) if d['overdue']]
     if not late: return ''
@@ -116,17 +122,30 @@ def counted(base, head):
     return n, files
 
 
+def allowed(rev):
+    """The files named in ALLOW at REV (main's copy): "files:", then "- <path>" lines. No list: none. Any other line refuses."""
+    out = set()
+    for l in (at(rev, ALLOW) or '').splitlines():
+        s = l.strip()
+        if not s or s.startswith('#') or s == 'files:': continue
+        m = re.fullmatch(r'- ([A-Za-z0-9_./-]+)', s)
+        if not m: raise agents.Refused(f'{ALLOW}: a line is not "- <path>": {s[:80]}')
+        out.add(m.group(1))
+    return out
+
+
 def refused_file(f, start, head):
-    """-> why F is review first, or ''. An ALLOW rule (design rule 5): only a file named in REPORTERS that main already has; every new program,
+    """-> why F is review first, or ''. An ALLOW rule (design rule 5): only a file named in ALLOW that main already has; every new program,
     a new test included, waits for its review, whatever it holds."""
-    if f not in REPORTERS: return f'{f} is not on the short list of files that may ship before review'
-    if git('cat-file', '-e', f'{start}:{f}', check=False) is None: return f'{f} is new: every new program is reviewed first'
-    for rev in (start, head):
-        if SENDS.search(git('show', f'{rev}:{f}', check=False) or ''): return f'{f} holds code that can spend or send something out'
+    if f not in allowed(start): return f'{f} is not on the short list of files that may ship before review ({ALLOW})'
+    was, now = at(start, f), at(head, f)
+    if was is None: return f'{f} is new: every new program is reviewed first'
+    if now is None: return f'{f} is removed: review first'
+    if SENDS.search(was) or SENDS.search(now): return f'{f} holds code that can spend or send something out'
     return ''
 
 
-def problem(branch, base='origin/main', head='HEAD'):
+def problem(branch, base=MAIN, head='HEAD'):
     """-> '' when this branch may ship before its review, else why not."""
     start = git('merge-base', base, head).strip()
     n, files = counted(start, head)
@@ -150,7 +169,7 @@ def today():
     return clock.now().isoformat(timespec='minutes')
 
 
-def record(branch, commit, note, base='origin/main'):
+def record(branch, commit, note, base=MAIN):
     """One debt row for COMMIT. A row of this same branch that never reached main is replaced: the review is of what ships."""
     on_main = rows(base)
     n, _ = counted(git('merge-base', base, commit).strip(), commit)
@@ -162,7 +181,7 @@ def record(branch, commit, note, base='origin/main'):
 
 def paid(report, commit):
     full = (git('rev-parse', '-q', '--verify', commit + '^{commit}', check=False) or '').strip()
-    have = [r for r in rows() + rows('origin/main') if r['event'] == 'debt' and full and r['commit'] == full]
+    have = [r for r in rows() + rows(MAIN) if r['event'] == 'debt' and full and r['commit'] == full]
     if not have: raise agents.Refused(f'no review debt is recorded for {commit} (python3 scripts/review_after.py status)')
     agents.not_your_own(os.environ.get('AGENT_ID', ''))      # the same rule as  agents.py reviewed
     src = pathlib.Path(report)
@@ -183,7 +202,7 @@ def paid(report, commit):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('cmd', choices=['check', 'record', 'status', 'open', 'overdue', 'paid']); ap.add_argument('args', nargs='*')
-    ap.add_argument('--base', default='origin/main'); ap.add_argument('--branch'); ap.add_argument('--json', action='store_true')
+    ap.add_argument('--base', default=MAIN); ap.add_argument('--branch'); ap.add_argument('--json', action='store_true')
     a = ap.parse_args(argv)
     try:
         branch = a.branch or git('branch', '--show-current').strip()

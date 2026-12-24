@@ -83,7 +83,7 @@ secrets_in() {  # secrets_in <sha> <range base or "" = the whole history of sha>
 static_checks() {  # static_checks <range base or "">
   local f ch="" b
   if [ -n "$1" ]; then
-    ch=$(git diff --name-only --diff-filter=ACMR "$1" HEAD)
+    ch=$(git diff --name-only --diff-filter=ACMR "$1" HEAD) || { echo "git diff failed on $1: nothing was checked"; return 1; }
     while IFS= read -r f; do
       [ -f "$f" ] || continue
       case "$f" in
@@ -130,7 +130,12 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   [ -n "$base" ] || base=$(git merge-base "$local_sha" refs/remotes/origin/main 2>/dev/null || echo "")
   secrets_in "$local_sha" "$base" >>"$LOG" 2>&1 || fail "the secret scan" "git log -p --remerge-diff ${base:+$base..}$local_sha"
   # a merge made by hand (or by any tool) may not have dropped a line of either side from a record file, or left conflict marks (reads commits only)
-  if [ -f "$HOOKDIR/../scripts/merge_main.py" ]; then
+  # Judged: every push once the tool is on main (deleting it on a branch changes nothing); before that only a branch that carries it.
+  tool=$(git ls-tree --name-only "$local_sha" -- scripts/merge_main.py) || fail "the merge check (git cannot list $local_sha)" "git ls-tree $local_sha"
+  if [ -z "$tool" ] && git rev-parse -q --verify refs/remotes/origin/main >/dev/null; then
+    tool=$(git ls-tree --name-only refs/remotes/origin/main -- scripts/merge_main.py) || fail "the merge check (git cannot list origin/main)" "git fetch origin main"
+  fi
+  if [ -n "$tool" ]; then
     ( unset $(git rev-parse --local-env-vars 2>/dev/null); python3 "$HOOKDIR/../scripts/merge_main.py" --verify ${base:+"$base"} "$local_sha" ) >>"$LOG" 2>&1 \
       || fail "the merge check (a merge in this push dropped a line of one side, or left conflict marks)" "python3 scripts/merge_main.py --verify"
   fi

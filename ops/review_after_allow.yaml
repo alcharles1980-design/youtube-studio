@@ -1,0 +1,8 @@
+# Files that may ship BEFORE their review (scripts/ship.sh --review-after), at most 60 changed lines. Albert, 23 Dec 2026: "Yes, review after" for
+# small low-risk changes; this list is narrower than those words, and widening it means adding a name here. Read from main's copy. Existing files
+# only: a new file is always reviewed first. Changing this list is itself review first, with ship.sh --checks-changed.
+files:
+- scripts/pm.py
+- scripts/metrics.py
+- tests/test_pm.py
+- tests/test_pm_kept_branches.py

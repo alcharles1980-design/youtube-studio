@@ -64,6 +64,13 @@ def git(*args, cwd=None, check=True):
     return r.stdout.strip() if not r.returncode else None
 
 
+def show(rev, path):
+    """-> PATH's text at REV ('' = the staged one), or None when it is not there. A git call that fails refuses: it is never read as an empty page."""
+    listed = git('ls-files', '-s', '--full-name', '--', f':/{path}') if rev == '' else git('ls-tree', '--full-tree', rev, '--', path)
+    if not listed: return None
+    return git('cat-file', 'blob', listed.split('\t', 1)[0].split()[1 if rev == '' else 2])
+
+
 def store():
     return os.path.join(os.path.abspath(git('rev-parse', '--git-common-dir')), 'agents')
 
@@ -407,7 +414,11 @@ def reviews_path():
 def plain_doc(f, revs):
     """A page under docs/ that nothing an agent or a program reads names, before or after the change."""
     if not (f.startswith('docs/') and f.endswith(('.md', '.txt'))) or any(fnmatch.fnmatch(f, p) for p in INSTRUCTION_DOCS): return False
-    return not any(git('grep', '-q', '-F', f.rsplit('/', 1)[1], rev, '--', *LOADERS, check=False) is not None for rev in revs)
+    for rev in revs:      # git grep: 0 = named, 1 = not named, anything else = it was not read
+        r = subprocess.run(['git', 'grep', '-q', '-F', f.rsplit('/', 1)[1], rev, '--', *LOADERS], capture_output=True)
+        if r.returncode not in (0, 1): raise Refused(f'git grep failed on {rev[:8]}: {r.stderr.decode(errors="replace").strip()[:200]}')
+        if r.returncode == 0: return False
+    return True
 
 
 def review_free(f, old, head):
@@ -429,7 +440,7 @@ DEBT_HEADER = ['date', 'branch', 'commit', 'lines', 'event', 'report', 'sha256',
 def bad_debt_row(base, head):
     """-> '' or why a row added to ops/review_debt.csv since BASE may not ship. An ALLOW rule, so no other spelling of a payment gets through: an
     added row is a debt row (8 columns, a whole number of lines) or a "paid" row that  review_after.py paid  recorded on this machine."""
-    def parsed(rev): return list(csv.reader(io.StringIO(git('show', f'{rev}:ops/review_debt.csv', check=False) or ''), strict=True))
+    def parsed(rev): return list(csv.reader(io.StringIO(show(rev, 'ops/review_debt.csv') or ''), strict=True))
     try: was, new = parsed(base) + parsed(main_ref()), parsed(head)
     except csv.Error as e: return f'ops/review_debt.csv cannot be read as a table ({e}): review_after.py did not record that'
     have = read_json(paid_path(), {})
@@ -492,13 +503,13 @@ def cmd_reviewed(a):
 
 
 def blob(rev, path):
-    return git('rev-parse', '-q', '--verify', f'{rev}:{path}', check=False)
+    listed = git('ls-tree', '--full-tree', rev, '--', path)      # raises on a failure; None only for "not there"
+    return listed.split('\t', 1)[0].split()[2] if listed else None
 
 
 def appended_only(old, path, new='HEAD'):
     """True when NEW's copy ('' = the staged one) is OLD's copy (or OLD had none) with lines added at the end."""
-    def text(rev): return git('show', f'{rev}:{path}', check=False)
-    now, was = text(new), text(old)
+    now, was = show(new, path), show(old, path)
     if now is None: return False
     return was is None or now == was or now.startswith(was.rstrip('\n') + '\n')
 
@@ -510,7 +521,7 @@ def is_record(f):
 
 
 def file_lines(rev, path):
-    return (git('show', f'{rev}:{path}', check=False) or '').splitlines()
+    return (show(rev, path) or '').splitlines()
 
 
 def union_lines(first, base, other):
@@ -555,7 +566,8 @@ def review_problem(branch, head='HEAD'):
     how = f'python3 scripts/agents.py reviewed {branch} <report> <commit>'
     if only_free(head): return ''      # records and plain docs only
     start = git('merge-base', head, main_ref(), check=False)
-    forged = bad_debt_row(start, head) if start else ''
+    if not start: return f'git cannot find where {branch} left main, so nothing can be judged: git fetch origin main'
+    forged = bad_debt_row(start, head)
     if forged: return forged
     if not rec: return f'no fresh review is recorded for {branch}: have a fresh agent review it, then  {how}'
     if not os.path.isfile(rec['report']) or sha256(rec['report']) != rec['sha256']:

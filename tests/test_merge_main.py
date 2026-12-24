@@ -20,6 +20,7 @@ COSTS, ROUNDS = 'sessions/costs.csv', 'ops/fix_rounds.csv'
 GEN = {'rules.py': "import pathlib\npathlib.Path('channel/CURRENT_RULES.md').write_text(''.join(sorted(p.name + '\\n' for p in pathlib.Path('items').glob('*'))))\n",
        'state.py': "import pathlib, subprocess, sys\nif pathlib.Path('break-generator').exists(): sys.exit('generator broke')\n"
                    "pathlib.Path('content/BOARD.md').write_text(''.join(sorted(p.name + '\\n' for p in pathlib.Path('items').glob('*'))))\n"
+                   "if pathlib.Path('cost-board').exists(): pathlib.Path('content/BOARD.md').write_text(pathlib.Path('sessions/costs.csv').read_text())\n"
                    "pathlib.Path('learning/QUEUE.md').write_text(subprocess.run(['git', 'branch', '--show-current'], capture_output=True, text=True).stdout)\n",
        'learn.py': ''}
 
@@ -97,6 +98,13 @@ check('no scratch tree or record is left', len(b.g('worktree', 'list').splitline
 head0 = b.head(); r = b.merge(); check('a second run has nothing to do', r.returncode == 0 and 'nothing to merge' in r.stdout and b.head() == head0, r.stdout + r.stderr)
 r = b.merge('--verify'); check('and the check of the finished merge passes', r.returncode == 0 and 'checked 1 merge' in r.stdout, r.stdout + r.stderr)
 done(b)
+
+# rows with the SAME time stamp on both sides are not interleaved: main's block, then the branch's (seen 24 Dec: a clean git merge the append-only check refused)
+b = Box(); b.add(COSTS, '01:00,mine-a'); b.add(COSTS, '02:00,mine-b'); b.save('mine'); b.on_main(lambda: (b.add(COSTS, '01:00,main-a'), b.add(COSTS, '02:00,main-b'))); r = b.merge()
+check('rows with equal time stamps stay in two blocks', r.returncode == 0 and b.read(COSTS) == 'h\nbase\n01:00,main-a\n02:00,main-b\n01:00,mine-a\n02:00,mine-b\n', r.stdout + r.stderr + b.read(COSTS)); done(b)
+# the second commit rebuilds the board when only a line file changed
+b = Box(); b.add(COSTS, 'mine-cost'); b.save('mine'); b.add('.git/info/exclude', 'cost-board'); b.put('cost-board', ''); b.on_main(lambda: b.add(COSTS, 'main-cost')); r = b.merge()
+check('the board is rebuilt after a merge that only moved cost rows', r.returncode == 0 and b.g('show', 'HEAD:content/BOARD.md') == b.read(COSTS) and 'mine-cost' in b.read('content/BOARD.md'), r.stdout + r.stderr + b.read('content/BOARD.md')); done(b)
 
 # every line file the branch changed is rebuilt, also when git merged it cleanly in its own order
 b = Box(); b.put(DEC, 'D\none\ntwo\nthree\nfour\nfive\n'); b.save('d'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
@@ -215,6 +223,12 @@ check('a merge outside the pushed range is not judged', r.returncode == 0 and 'c
 for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
 b.g('config', 'core.hooksPath', str(b.w / '.githooks')); r = sh(b.w, 'git', 'push', 'origin', 'feat/x')
 check('the push hook refuses a merge that dropped a row', r.returncode != 0 and 'merge check' in r.stdout + r.stderr and 'mine-cost' in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
+# before the tool is on main, a branch that does not carry it is not judged (other work copies push with this hook)
+b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.'))
+(b.w / '.githooks').mkdir()
+for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
+b.g('config', 'core.hooksPath', str(b.w / '.githooks')); b.g('rm', '-qf', '--cached', 'scripts/merge_main.py'); b.g('commit', '-qm', 'no tool'); b.g('update-ref', '-d', 'refs/remotes/origin/main')
+r = sh(b.w, 'git', 'push', 'origin', 'feat/x'); check('a branch without the tool, main without it: the push is not judged', 'merge check' not in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
 # a shallow clone cut at the merge is not passed unread
 b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.')); (b.w / '.git/shallow').write_text(b.head() + '\n'); r = b.merge('--verify')
 check('a merge with its parents cut off is refused, not passed', r.returncode == 1 and 'shallow' in r.stderr, r.stdout + r.stderr); done(b)

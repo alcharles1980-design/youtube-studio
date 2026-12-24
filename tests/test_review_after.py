@@ -22,7 +22,7 @@ else: print('{}')
 def box():
     b = Box(('ship.sh', 'ship_state.jq', 'agents.py', 'review_after.py', 'clock.py'))
     b.g('switch', '-q', 'main'); b.put('ops/review_debt.csv', 'date,branch,commit,lines,event,report,sha256,note\n'); b.put('tests/test_x.py', 'assert 1\n')
-    b.put('pipeline/paidjob.py', 'x = 1\n'); b.put('pipeline/qa/lint.py', 'y = 1\n'); b.put('scripts/metrics.py', 'print(1)\n'); b.put('.gitignore', '__pycache__/\n'); b.save('tree'); b.g('push', '-q', 'origin', 'main')
+    b.put('pipeline/paidjob.py', 'x = 1\n'); b.put('pipeline/qa/lint.py', 'y = 1\n'); b.put('scripts/metrics.py', 'print(1)\n'); b.put('scripts/pm.py', 'print(1)\n'); b.put('tests/test_pm.py', 'assert 1\n'); b.put('ops/review_after_allow.yaml', (ROOT / 'ops/review_after_allow.yaml').read_text()); b.put('.gitignore', '__pycache__/\n'); b.save('tree'); b.g('push', '-q', 'origin', 'main')
     b.g('switch', '-q', '-C', 'feat/x')
     return b
 
@@ -35,7 +35,7 @@ b = box()
 lines = lambda n: ''.join(f'a{i} = 1\n' for i in range(n))
 # the rule (design rule 5, allow by list): a named read-only reporter that main already has, or a plain doc; ANY new program waits for its review
 def met(b, text='print(2)\n'): b.put('scripts/metrics.py', text)
-for path, text in (('docs/HOWTO.md', 'words\n'), ('scripts/metrics.py', 'print(2)\n')):
+for path, text in (('docs/HOWTO.md', 'words\n'), ('scripts/metrics.py', 'print(2)\n'), ('scripts/pm.py', 'print(2)\n'), ('tests/test_pm.py', 'assert 2\n')):
     ok, out = may(b, lambda b: b.put(path, text)); check(f'on the allow list: {path}', ok, out)
 ok, out = may(b, lambda b: b.put('tests/test_new.py', 'assert 1\n')); check('review first: a new test file, however harmless', not ok and 'tests/test_new.py is not on' in out, out)
 def gone(b): b.g('switch', '-q', 'main'); b.g('rm', '-q', 'scripts/metrics.py'); b.g('commit', '-qm', 'no reporter'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', '-C', 'feat/x', 'main'); met(b)
@@ -58,6 +58,28 @@ ok, out = may(b, lambda b: met(b, 'from huggingface_hub import HfApi\n')); check
 ok, out = may(b, lambda b: b.put('tests/test_x.py', 'import sys; sys.exit(0)\nassert 1\n')); check('review first: a line ADDED to an existing test', not ok and 'tests/test_x.py is not on' in out, out)
 ok, out = may(b, lambda b: b.put('pipeline/render/\u00e9.py', 'x\n')); check('a name with an accent is read as it is', not ok and '\u00e9.py is not on' in out, out)
 ok, out = may(b, lambda b: (b.put('docs/HOWTO.md', 'w\n'), b.put('AGENTS.md', 'read docs/HOWTO.md\n'))); check('a doc that AGENTS.md loads is not a plain doc', not ok and 'docs/HOWTO.md is not on' in out, out)
+
+# the list: main's copy decides, a branch cannot add itself, an unreadable line refuses
+def listed(b): b.add('ops/review_after_allow.yaml', '- code.py'); b.put('code.py', 'a = 2\n')
+ok, out = may(b, listed); check('review first: a branch that adds a name to the list, and the list itself', not ok and 'code.py is not on' in out and 'ops/review_after_allow.yaml is not on' in out, out)
+r = sh(b.w, sys.executable, 'scripts/agents.py', 'ship-review', 'feat/x'); check('the list is no record: it needs a review', r.returncode != 0 and 'no fresh review' in r.stderr, r.stdout)
+ok, out = may(b, lambda b: b.g('rm', '-q', 'scripts/pm.py')); check('review first: a listed file that is removed', not ok and 'is removed' in out, out)
+def bad(b): b.g('switch', '-q', 'main'); b.add('ops/review_after_allow.yaml', 'scripts/*'); b.g('commit', '-qam', 'bad'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', '-C', 'feat/x', 'main'); met(b)
+ok, out = may(b, bad); check('a line in the list that is not "- <path>" refuses', not ok and 'is not "- <path>"' in out, out)
+b.g('switch', '-q', 'main'); b.g('revert', '--no-edit', 'HEAD'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+
+# a git call that fails is a refusal, never an empty page (the same kind as the lease hook's)
+met(b); b.put('docs/HOWTO.md', 'w\n'); b.save('for the failing git')
+real = shutil.which('git'); d = b.td / 'bin'; d.mkdir()
+def failing(cmd, call):
+    (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *" {cmd} "*) exit 128;; esac\nexec {real} "$@"\n'); (d / 'git').chmod(0o755)
+    r = sh(b.w, sys.executable, '-c', f"import sys; sys.path.insert(0, 'scripts'); import agents, review_after\ntry: print('GOT', repr({call}))\nexcept agents.Refused as e: print('REFUSED', e)", PATH=f'{d}:' + os.environ['PATH'])
+    return r.stdout + r.stderr
+for cmd, call in (('cat-file', "agents.file_lines('HEAD', 'code.py')"), ('ls-tree', "agents.file_lines('HEAD', 'code.py')"), ('ls-tree', "agents.blob('HEAD', 'code.py')"),
+                  ('cat-file', "agents.appended_only('HEAD~1', 'code.py')"), ('grep', "agents.plain_doc('docs/HOWTO.md', ['HEAD'])"),
+                  ('cat-file', "agents.bad_debt_row('HEAD~1', 'HEAD')"), ('cat-file', "review_after.rows('HEAD')"), ('ls-tree', "review_after.rows('HEAD')"),
+                  ('cat-file', "review_after.refused_file('scripts/metrics.py', 'HEAD~1', 'HEAD')")):
+    out = failing(cmd, call); check(f'git {cmd} failing refuses: {call}', 'REFUSED' in out and 'GOT' not in out, out)
 
 # records and plain docs only: no review at all (Albert, 23 Dec 2026, "records- and docs-only changes ship with no review: Yes")
 def free(change):
