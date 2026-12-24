@@ -101,4 +101,12 @@ b.put('scripts/ids.py', 'import sys\nsys.exit(1 if "--push" in sys.argv else 0)\
 r, calls = train(b, 'f/one', 'f/two')
 check('a network failure in a local check blames no branch', r.returncode == 1 and 'splitting' not in r.stderr and 'BREAKS' not in r.stderr, r.stdout + r.stderr[-900:])
 b.close()
+# the ship queue refuses the train: nothing was pushed, so there is nothing to resume and no train/ branch is left
+b = make({'f/one': {'one.py': '1\n'}})
+holder = subprocess.Popen(['sleep', '120'])
+r = sh(b.w, sys.executable, 'scripts/agents.py', 'ship-acquire', 'someone/else', str(holder.pid)); assert r.returncode == 0, r.stderr
+r, calls = train(b, 'f/one'); holder.terminate(); holder.wait()
+check('a train the queue refused says run it again, and leaves no train/ branch', r.returncode == 1 and '--resume' not in r.stderr.split('train: STOPPED')[-1]
+      and 'run the train again' in r.stderr and 'train/' not in b.g('branch'), r.stdout + r.stderr[-900:] + b.g('branch'))
+b.close()
 print('\n'.join(fails) if fails else 'ship train ok'); sys.exit(1 if fails else 0)

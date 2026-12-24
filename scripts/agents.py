@@ -17,7 +17,7 @@ A SEPARATE CLONE (another machine, a fresh cloud session, a GitHub runner) does 
 Names come from the AGENT_ID environment variable; every chat has its own id (whoami). An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
 heartbeat, or after a restart of the machine. A convention backed by hooks, not a lock against someone who sets the wrong name on purpose."""
 import collections
-import argparse, contextlib, csv, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
+import argparse, contextlib, csv, io, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
 
 STALE_MIN = float(os.environ.get('AGENTS_STALE_MIN', '30'))
 SHIP_HOLD_MIN = float(os.environ.get('SHIP_HOLD_MIN', '90'))      # a cut-off ship with an open pull request keeps its turn this long
@@ -29,7 +29,8 @@ RECORDS = ('sessions/*', 'learning/retros/*', 'content/BOARD.md', 'projects/*/ST
 # After a review, these may still change without a new one: record pages only, never a script.
 RECORD_DIRS = ('sessions/', 'learning/', 'memory/', 'evals/', 'content/BOARD.md', 'projects/')
 RECORD_EXT = ('.md', '.json', '.jsonl', '.csv', '.txt')
-NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', '*.schema.json', 'content/*/status.md')   # decisions, approvals, contracts, his boxes
+AGENT_PAGES = ('*CLAUDE.md', '*CLAUDE.local.md', '*AGENTS.md', '*GEMINI.md', '*/.claude/*')      # loaded as instructions from any folder
+NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', '*.schema.json', 'content/*/status.md', *AGENT_PAGES)   # decisions, approvals, contracts, his boxes
 RECORD_FILES = ('content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md', 'ops/asks.yaml',
                 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')     # generated (state.py check holds it to a fresh build) · saved review reports
 APPEND_ONLY_RECORDS = ('ops/fix_rounds.csv', 'ops/review_debt.csv')  # a record only while the rows the reviewer saw are all still there, unchanged
@@ -410,6 +411,7 @@ def plain_doc(f, revs):
 
 def review_free(f, old, head):
     """True when this change of F (OLD..HEAD) needs no review: a record page or a plain doc. Lists that are records of events only grow."""
+    if any(fnmatch.fnmatch(f, p) for p in AGENT_PAGES): return False      # .claude/skills/*/LEARNINGS.md at the root is not matched
     record = any(fnmatch.fnmatch(f, p) for p in FREE_RECORDS) and f.endswith(FREE_EXT)
     if not (record and not any(fnmatch.fnmatch(f, p) for p in NOT_FREE)) and not plain_doc(f, (old, head)): return False
     if f == 'memory/DECISIONS.md' or fnmatch.fnmatch(f, 'ops/*.csv'): return appended_only(old, f, head)
@@ -420,11 +422,23 @@ def paid_path():
     return os.path.join(store(), 'paid.json')      # {commit: sha256 of the report}: written only by  review_after.py paid
 
 
-def unrecorded_payment(base, head):
-    """-> the commit of a "paid" row added since BASE that  review_after.py paid  did not record here, or ''."""
-    was, have = set(file_lines(base, 'ops/review_debt.csv')), read_json(paid_path(), {})
-    for r in csv.reader(l for l in file_lines(head, 'ops/review_debt.csv') if l not in was):
-        if len(r) == 8 and r[4] == 'paid' and have.get(r[2]) != r[6]: return r[2]
+DEBT_HEADER = ['date', 'branch', 'commit', 'lines', 'event', 'report', 'sha256', 'note']
+
+
+def bad_debt_row(base, head):
+    """-> '' or why a row added to ops/review_debt.csv since BASE may not ship. An ALLOW rule, so no other spelling of a payment gets through: an
+    added row is a debt row (8 columns, a whole number of lines) or a "paid" row that  review_after.py paid  recorded on this machine."""
+    def parsed(rev): return list(csv.reader(io.StringIO(git('show', f'{rev}:ops/review_debt.csv', check=False) or ''), strict=True))
+    try: was, new = parsed(base) + parsed(main_ref()), parsed(head)
+    except csv.Error as e: return f'ops/review_debt.csv cannot be read as a table ({e}): review_after.py did not record that'
+    have = read_json(paid_path(), {})
+    for i, r in enumerate(new):
+        if not r or r in was or (i == 0 and r == DEBT_HEADER): continue
+        if len(r) == 8 and not any('\n' in c or '\r' in c for c in r):
+            if r[4] == 'debt' and re.fullmatch('[0-9]+', r[3]): continue
+            if r[4] == 'paid' and have.get(r[2]) == r[6]: continue
+        return (f'ops/review_debt.csv line {i + 1} is a row that  review_after.py  did not record: a debt row has 8 columns and a whole number of lines, '
+                'and a "paid" row is written only by  python3 scripts/review_after.py paid  (no fresh review pays one)')
     return ''
 
 
@@ -432,7 +446,7 @@ def only_free(head='HEAD'):
     """True when everything HEAD changes against main needs no review (and there is something)."""
     base = git('merge-base', head, main_ref(), check=False)
     files = changed(base, head) if base else []
-    return bool(files) and all(review_free(f, base, head) for f in files) and not unrecorded_payment(base, head)
+    return bool(files) and all(review_free(f, base, head) for f in files) and not bad_debt_row(base, head)
 
 
 def not_your_own(who):
@@ -538,6 +552,9 @@ def review_problem(branch, head='HEAD'):
     rec = read_json(reviews_path(), {}).get(branch)
     how = f'python3 scripts/agents.py reviewed {branch} <report> <commit>'
     if only_free(head): return ''      # records and plain docs only
+    start = git('merge-base', head, main_ref(), check=False)
+    forged = bad_debt_row(start, head) if start else ''
+    if forged: return forged
     if not rec: return f'no fresh review is recorded for {branch}: have a fresh agent review it, then  {how}'
     if not os.path.isfile(rec['report']) or sha256(rec['report']) != rec['sha256']:
         return f'the review report {rec["report"]} is gone or was changed after it was recorded: no fresh review'

@@ -30,7 +30,7 @@ REPORTERS = ('scripts/metrics.py',)
 NEW_TEST = re.compile(r'tests/test_[A-Za-z0-9_]+\.py')
 # Whatever its path: code that can spend or send something out (read in the whole file, before and after the change).
 SENDS = re.compile(r'upload_file|upload_folder|upload_large_folder|\bHfApi\b|run_job|run_uv_job|create_commit|\bpaidjob\b|videos\(\)|thumbnails\(\)'
-                   r'|requests\.(post|put|patch|delete)\b|\burlopen\(|netlify|kie\.ai|\bcurl\b[^\n]*(-X ?(POST|PUT|PATCH|DELETE)|--data|-d |-F )|\bgit push\b')
+                   r'|requests\.(post|put|patch|delete)\b|\burlopen\(|netlify|kie\.ai|\bcurl\b[^\n]*(-X ?(POST|PUT|PATCH|DELETE)|--data|-d |-F )|\bgit\b\W{1,6}push\b|\bhf\b\W{1,6}(jobs|upload)\b|\bgh\b\W{1,6}(pr|api|run|workflow)\b|\w+_launch\b|\blaunch_job\b|\bcloud_render\b|\brender_(video|fg)\b')
 
 
 def git(*a, check=True):
@@ -51,7 +51,7 @@ def rows(rev=None):
 
 def paid_ok(r, main):
     """True when the paid row's saved report (here, or on main when this branch is behind) is the one it names and is a PASS for that commit."""
-    if not r['report'].startswith(REVIEWS + '/'): return False
+    if not (r['report'] or '').startswith(REVIEWS + '/'): return False
     f = ROOT / r['report']
     text = f.read_text(errors='replace') if f.is_file() else git('show', f'{main}:{r["report"]}', check=False)
     return bool(text) and hashlib.sha256(text.encode()).hexdigest() == r['sha256'] and not report_problem(text, r['commit'])
@@ -77,12 +77,13 @@ def open_debts(branch, main='origin/main'):
 
 def age_hours(r):
     try: t = datetime.datetime.fromisoformat(r['date'])
-    except ValueError: return float(MAX_HOURS + 1)      # a date nobody can read is not young
+    except (TypeError, ValueError): return float(MAX_HOURS + 1)      # a date nobody can read is not young
     return (clock.now() - (t if t.tzinfo else t.replace(tzinfo=clock.TZ))).total_seconds() / 3600
 
 
 def listing(main='origin/main'):
-    return [dict(branch=r['branch'], commit=r['commit'], lines=int(r['lines'] or 0), date=r['date'], age_hours=round(age_hours(r), 1),
+    def count(x): return int(x) if x and re.fullmatch('[0-9]+', x) else 0      # a bad number on main is one row's fault, not a crash of every ship
+    return [dict(branch=r['branch'], commit=r['commit'], lines=count(r['lines']), date=r['date'], age_hours=round(age_hours(r), 1),
                  overdue=age_hours(r) > MAX_HOURS, note=r['note']) for r in open_debts(None, main)]
 
 
@@ -131,6 +132,8 @@ def problem(branch, base='origin/main', head='HEAD'):
     n, files = counted(start, head)
     why = []
     if n > MAX_LINES: why.append(f'{n} changed lines, over the limit of {MAX_LINES}')
+    forged = agents.bad_debt_row(start, head)
+    if forged: why.append(forged)
     why += [w for w in (refused_file(f, start, head) for f, _a, _g in files) if w]
     debts = open_debts(branch, base)
     if debts: why.append('an earlier review-after ship is still unreviewed: ' + ', '.join(f'{r["branch"]} {r["commit"][:8]}' for r in debts[:4])

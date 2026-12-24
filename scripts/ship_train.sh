@@ -81,6 +81,10 @@ ship_set() {  # ship_set branch...
     SHIPPED+=("${ABOARD[@]}")
     die "the train $NAME is MERGED (on main: ${SHIPPED[*]}), but main's run is red or did not finish (above). Look: bash scripts/ci_status.sh"
   fi
+  if [ -z "$v" ] && ! grep -q '^PR=.' "$COMMON/ship-state-$(echo "$NAME" | tr '/ ' '--')" 2>/dev/null; then      # no pull request: nothing --resume could carry on
+    drop; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; git -C "$ROOT" push -q origin --delete "$NAME" >/dev/null 2>&1; rm -f "$LIST"
+    die "the train $NAME did not ship for a reason that is not its code (above), before it had a pull request. Shipped so far: ${SHIPPED[*]:-nothing}. When that is put right, run the train again."
+  fi
   [ -n "$v" ] || die "the train $NAME did not ship for a reason that is not its code (above). Shipped so far: ${SHIPPED[*]:-nothing}. The branch is kept: finish it in a worktree of it with  bash scripts/ship.sh --resume , or run the train again."
   close_pr "$NAME"; drop; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; rm -f "$LIST"
   if [ ${#ABOARD[@]} -eq 1 ]; then

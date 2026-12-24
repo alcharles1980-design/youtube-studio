@@ -65,6 +65,27 @@ for path in ('AGENTS.md', '.claude/agents/x.md', '.claude/skills/x/SKILL.md', 'c
 r = free(lambda b: b.put('memory/DECISIONS.md', '# D\n')); check('a decision removed still needs a review', r.returncode != 0, r.stdout)
 r = free(lambda b: b.put('ops/review_debt.csv', 'date,branch,commit,lines,event,report,sha256,note\nx,y,z,0,paid,docs/reviews/a.md,abc,\n'))
 check('a hand-written "paid" row still needs a review', r.returncode != 0, r.stdout)
+r = free(lambda b: b.put('ops/review_debt.csv', 'date,branch,commit,lines,event,report,sha256,note\nx,y,z,0,paid,docs/reviews/a.md,abc,,\n'))
+check('so does one with a ninth column', r.returncode != 0, r.stdout)
+for path in ('sessions/CLAUDE.md', 'memory/CLAUDE.md', 'learning/agents/AGENTS.md'):
+    r = free(lambda b: b.put(path, 'z\n')); check(f'an instruction page in a records folder needs a review: {path}', r.returncode != 0, r.stdout)
+for text in ('run(["hf", "jobs", "run"])', 'import hf_wan_launch', 'run(["git", "push"])', 'os.system("gh pr merge 7")'):
+    ok, out = may(b, lambda b: b.put('tests/test_new.py', text + '\n')); check(f'review first: a new test with {text}', not ok and 'spend or send' in out, out)
+r = free(lambda b: b.put('sessions/.claude/rules/x.md', 'z\n')); check('a rules page Claude Code loads from a records folder needs a review', r.returncode != 0, r.stdout)
+# the "paid" row is an ALLOW rule: an added row ships only when it is a well-formed debt row or one review_after.py paid recorded here
+HEADER = 'date,branch,commit,lines,event,report,sha256,note\n'
+for what, row in (('spelt with quotes', 'x,y,z,0,"paid",docs/reviews/a.md,abc,'), ('too short', 'x,y,z,0,paid'), ('an unknown event', 'x,y,z,0,paid ,docs/reviews/a.md,abc,'),
+                  ('an open quote that would swallow later rows', 'x,y,z,1,debt,,,"'), ('a debt whose lines are not a number', 'x,y,z,many,debt,,,n')):
+    r = free(lambda b: b.put('ops/review_debt.csv', HEADER + row + '\n')); check(f'a hand-written row ({what}) does not ship as a record', r.returncode != 0, r.stdout)
+r = free(lambda b: b.put('ops/review_debt.csv', HEADER + 'x,y,z,many,debt,,,n\n')); check('and it is named in words, not a crash', 'a whole number of lines' in r.stderr and 'Traceback' not in r.stderr, r.stderr[-600:])
+for f in ('.githooks/secret-patterns.txt', '.githooks/secret_patterns.sh', '.githooks/secret_patterns.py', '.githooks/gen_gitleaks.py', '.gitleaks.toml', 'scripts/scan_merges.sh'):
+    ok, out = may(b, lambda b: b.put(f, 'z\n')); check(f'review first: the secret scanner file {f}', not ok, out)
+    check(f'and ship.sh names it as a check that judges the branch: {f}', f in (ROOT / 'scripts/ship.sh').read_text().split('changed_checks() {')[1].split('CHK=$(changed_checks)')[0])
+for text in ('import render_video', 'run(["bash", "scripts/render_fg.sh"])'):
+    ok, out = may(b, lambda b: b.put('tests/test_new.py', text + '\n')); check(f'review first: a new test with {text}', not ok and 'spend or send' in out, out)
+b.g('switch', '-q', '-C', 'feat/x', 'main'); b.put('code.py', 'a = 5\n'); b.save('c'); b.reviewed()
+b.add('ops/review_debt.csv', 'x,y,z,0,paid,docs/reviews/a.md,abc,'); b.save('forged')
+r = b.covered(); check('a hand-written "paid" row added after a PASS stops the ship', r.returncode != 0 and 'did not record' in r.stderr, r.stdout + r.stderr)
 
 # the ship: the flag, the debt on main, no second one until the review is done
 def ship(b, *args):
@@ -122,6 +143,13 @@ r = sh(b.w, sys.executable, 'scripts/review_after.py', 'open', '--json')
 try: d = [x for x in json.loads(r.stdout) if x['branch'] == 'feat/other']
 except ValueError: d = []
 check('open --json gives the age and says overdue', bool(d) and d[0]['overdue'] and d[0]['age_hours'] > 24, r.stdout + r.stderr)
+# a row main already holds with a bad date or a bad number is one owed row, never a crash of every ship
+b.g('switch', '-q', 'main'); b.add('ops/review_debt.csv', f'someday,feat/odd,{"d" * 40},many,debt,,,x'); b.save('odd row'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/w')
+r = sh(b.w, sys.executable, 'scripts/review_after.py', 'open', '--json')
+try: d = [x for x in json.loads(r.stdout) if x['branch'] == 'feat/odd']
+except ValueError: d = []
+check('a debt with an unreadable date counts as overdue', bool(d) and d[0]['overdue'], r.stdout + r.stderr)
+check('a debt whose lines are not a number is listed, not a crash', bool(d) and d[0]['lines'] == 0, r.stdout + r.stderr)
 b.put('docs/reviews/late.md', 'edited\n'); b.save('tamper')
 r = sh(b.w, sys.executable, 'scripts/review_after.py', 'status')
 check('a paid row whose saved report was changed counts as unpaid', first[:8] in r.stdout, r.stdout + r.stderr)
