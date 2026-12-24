@@ -66,3 +66,13 @@ Measured after both fixes: SpaceX chunks 0, 4, 10, 11, 12, 16, 20 and 27 (2,378 
 - `cloud_render.py parity` now compares the whole paragraph (it used to take the first 30 frames, which passed while later frames differed).
 - Chunk files are larger: on those 8 chunks about 118 KB a frame, so roughly 3.5 GB for a SpaceX body against about 2.6 GB before.
 - `shoot.py` is part of every chunk key and hook key, so the next render of any video films them again.
+
+## Film jobs: timeout, progress, order (23 Dec 2026)
+- A job's timeout is the largest of: `cloud_timeout_s` in `ops/engine.json` (30 min), 1.5 x the estimate + 5 min, and its chunks at 1.7 frames a second (the slowest film process seen) with a quarter on top. It is printed at launch and in the job's ESTIMATE row, with the worst case.
+- Each job prints a `progress` line at least every 30 s (stage, chunks, frames per chunk); the waiting client prints a `cloud film` status line at every poll, at most a minute apart.
+- The bundles go up in one commit (side by side). The jobs are launched first; the hook is filmed here while they run.
+- Jobs at once: 12 cpu-basic probe jobs all ran together (23 Dec 2026, 22:45 ET; scheduling 2 to 3 s each; $0.005). `cloud_jobs_max` is still 8.
+- **Worst cost of a hung job:** price x timeout x 2 attempts. At the 30 min floor on cpu-upgrade ($0.0005 a minute) that is $0.03 a job, $0.12 for 4 jobs, $0.24 for 8. 60,000 frames (twice the longest cut) split over 4 to 8 jobs would be about $0.19 in all; as ONE chunk in one job it is $0.74. All are under the $3 run limit (checked on the estimate) and the $7.50 video cap (checked on the worst case before launch). The ESTIMATE row names the worst case in its text only: its `est_usd` column holds the expected cost, not the worst. The client stops waiting about 80 minutes after the launch (2 x (30 + 5) + 10) and says how to look and abandon.
+- A wait of more than 50 s on the hub or on this machine's heavy lock prints a `still waiting` line.
+- A run still open from an older page is waited for and fetched (its jobs are paid once, its chunks stay cached); then only the chunks the current page lacks are launched, under the same money guards. A half-launched one (a job never began launching) is rebuilt from the page as it is now: frame numbers by chunk key, chunk list, bundle and jobspec; chunks that left the page are not launched; a saved timeout shorter than today's rule is raised.
+- If the hook film fails here after the launch, the error says the cloud jobs are out; the same command adopts them.

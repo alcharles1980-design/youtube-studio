@@ -669,6 +669,7 @@ def test_uncommitted_qa_changes_are_refused():
 def test_render_video_asks_for_a_pushed_commit_before_it_films():
     t = (ROOT / 'pipeline/render/engine/render_video.py').read_text()
     assert 0 < t.index('cloud_tail.pushed_head()') < t.index("HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)\nif _path") < t.index('cloud_render.render_step(')
+    assert t.index('cloud_render.launch_step(') < t.index("HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)\nif _path"), 'the jobs are launched before the hook is filmed here'
 
 
 def test_the_tail_job_sets_up_only_and_runs_the_commit_s_own_code():

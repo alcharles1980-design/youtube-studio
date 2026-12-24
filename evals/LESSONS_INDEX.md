@@ -7,7 +7,7 @@ A golden case with the lesson's number is the proof. The last list is the coach'
 | # | Lesson | Held by |
 |---|---|---|
 | 1 | Robotic opening: headline fragments and announcer cues ("176 billion other people's money") (v1-v2) | tool named: ai_tells.py |
-| 2 | Stacked statements and bullet-point narration ("The coins arrive now. The storms arrive later.") (v2) | tool named: test_cloud_render.py |
+| 2 | Stacked statements and bullet-point narration ("The coins arrive now. The storms arrive later.") (v2) | tool named: test_cloud_fast.py |
 | 3 | Overcorrection into 30-40 word chains and filler (v3) | words only |
 | 4 | AI rhythm: clipped pairs, forced triplets, mic-drop endings, stock vocabulary (v3-v4) | tool named: ai_tells.py |
 | 5 | A sentence that said the opposite of its point; the wrong "it" / "he" (v3) | words only |
