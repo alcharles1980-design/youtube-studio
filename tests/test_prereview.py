@@ -192,7 +192,7 @@ def test_killed_or_still_running_picks_the_job_up():
     B = Box(); sha = B.commit({'pipeline/shape.py': CODE, 'tests/test_shape.py': STRONG})
     rc, out = B.run(sha, FAKE_CRASH='1'); expect(rc == 9 and B.jobs() == 1, f'killed after the launch: rc {rc}: {out[-900:]}')
     B.set('stage', 'RUNNING')
-    for _ in range(2): rc, out = B.run(sha); expect(rc == 3 and B.jobs() == 1 and 'ready for review' not in out, f'rc {rc}, {B.jobs()} jobs: {out[-900:]}')
+    for _ in range(2): rc, out = B.run(sha); expect(rc == 3 and B.jobs() == 1 and 'ready for review' not in out and 'STILL RUNNING' in out, f'rc {rc}, {B.jobs()} jobs: {out[-900:]}')
     B.set('stage', 'COMPLETED'); rc, out = B.run(sha); expect(rc == 0 and B.jobs() == 1, f'rc {rc}: {out[-900:]}')
 
 

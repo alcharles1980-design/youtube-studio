@@ -163,8 +163,7 @@ def judge(api, o, gate):
     for p in py:
         try: found += engine.lint_python(p, text(p), changed[p], cfg)
         except SyntaxError as e: found.append(engine.finding('syntax', p, e.lineno or 1, '', 'does not compile'))
-    broken = any(f['check'] == 'syntax' for f in found)
-    todo, untested = ([], []) if broken else engine.collect_mutants(ROOT, base, sha, cfg, tests_map)
+    todo, untested = engine.collect_mutants(ROOT, base, sha, cfg, tests_map)
     found += [engine.finding('no-test', p, 1, '', 'no test file names this file: nothing checks its changed lines') for p in untested]
     m = cfg['mutation']; killed = ran = 0; running = False
     if len(todo) > m['max_mutants']: unjudged.append(f"{len(todo)} mutants, over the {m['max_mutants']} one run judges: split the branch")
@@ -187,10 +186,10 @@ def judge(api, o, gate):
     stale = sorted(set(accept) - {f['id'] for f in ok})
     if stale and not running: notes.append('accepted ids that match nothing now (remove them): ' + ', '.join(stale))
     bad = faults or [f for f in found if f['check'] != 'not-run'] or state in ('red', 'missing')
-    code = 1 if bad else 2 if unjudged or found or state == 'unknown' else 3 if running or state == 'running' else 0
-    if running and code != 1: code = 3
+    # a job still out: there is no verdict yet, whatever is already known (the hits so far are printed)
+    code = 3 if running else 1 if bad else 2 if unjudged or found or state == 'unknown' else 3 if state == 'running' else 0
     return code, dict(commit=sha, base=base, branch=branch, gate=gate, exit=code, verdict=WORDS[code], green=state, green_detail=words, findings=found, accepted=ok, faults=faults, unjudged=unjudged,
-                      notes=notes, mutants=len(todo), killed=killed, run=ran, changed_code_lines=lines_changed)
+                      notes=notes, running=running, mutants=len(todo), killed=killed, run=ran, changed_code_lines=lines_changed)
 
 
 def show(rep, cfg_show=7):
@@ -202,8 +201,10 @@ def show(rep, cfg_show=7):
     none = [f for f in rep['findings'] if f['check'] in ('no-test', 'not-run')]
     print(f"  green on this commit   {rep['green'].upper():8} {rep['green_detail']}")
     print(f"  lint on changed lines  {len(lint)} hit(s)")
-    print(f"  mutation               {len(surv)} survivor(s); {rep['run']} of {rep['mutants']} mutants run, {rep['killed']} caught")
-    print(f"  records of the commit  {len(rec)} failing check(s) of handoff_check.py --before-push")
+    if rep['running']: print(f"  mutation, records      STILL RUNNING on Hugging Face ({rep['mutants']} mutants)")
+    else:
+        print(f"  mutation               {len(surv)} survivor(s); {rep['run']} of {rep['mutants']} mutants run, {rep['killed']} caught")
+        print(f"  records of the commit  {len(rec)} failing check(s) of handoff_check.py --before-push")
     if none: print(f"  not tested / not run   {len(none)}")
     if rep['accepted']: print(f"  accepted with a reason {len(rep['accepted'])} (the reviewer judges each)")
     per = {}

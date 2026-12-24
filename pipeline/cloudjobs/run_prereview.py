@@ -247,7 +247,8 @@ def collect_mutants(repo, base, sha, cfg, tests_map):
     todo, untested = [], []
     for path, lines in sorted(changed_lines(repo, base, sha).items()):
         if not is_python(path): continue
-        ms = mutants(path, git(repo, 'show', f'{sha}:{path}'), lines, cfg['arid'])
+        try: ms = mutants(path, git(repo, 'show', f'{sha}:{path}'), lines, cfg['arid'])
+        except SyntaxError: continue      # the lint reports it as a finding
         if not ms: continue
         ts = tests_for(path, tests, tests_map.get(path, []))
         if ts: todo += [(m, ts) for m in ms]
