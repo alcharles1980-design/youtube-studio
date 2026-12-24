@@ -170,7 +170,7 @@ His exact words: memory/CORRECTIONS.md (19 Dec 2026, 18:01 ET).
 - Checked by script before any review (23 Dec 2026; a dated line, the lines above are not changed): `pipeline/qa/number_meaning.py`, a row of
   `python3 scripts/precheck.py content/<folder> --stage script`. His words, 22 Dec 2026 22:49 ET (memory/CORRECTIONS.md): "we must make sure that when we do
   present numbers, we also explain what they mean in literal terms, without leaving the user to have to try to understand that aspect." A FAIL for videos dated
-  2026-12-17 or later; `content/<folder>/numbers.yaml` answers what the script cannot see, and the cold reviewer reads every row (check: `tests/test_number_meaning.py`).
+  2026-12-17 or later; `content/<folder>/numbers.yaml` answers what the script cannot see, and the cold reviewer judges every number the check passed, from the list the precheck writes; the start date and the word patterns are ours, 24 Dec 2026 (check: `tests/test_number_meaning.py`).
 
 ## R17 Documentary pictures, not presentation slides: variety and a full frame (Albert, 20 Dec 2026, 03:55 ET; a standing rule for all videos)
 His exact words: memory/CORRECTIONS.md (20 Dec 2026, 03:55 ET). From his notes on SpaceX full video v2.

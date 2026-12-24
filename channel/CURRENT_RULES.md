@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 353. Left out on purpose: 11. Could not place: 8.
+Rules: 354. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -123,15 +123,15 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - **PL184** spend_check summed both the ESTIMATE and the ... [spend_check] -> PL:PL184 +1
 - **PL217** Nothing checked that a quote was really ... [contract_check] -> PL:PL217 +1
 - **PL218** A hand-typed filing number was never compared ... [test_xbrl_match] -> PL:PL218 +1
+- Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]
 - Worked example with real numbers, or two people ... -> CL:[Body]
-- Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
 
 ## 4. Script cold review (gate 4)
-(key `cold-review`; 14 rules)
+(key `cold-review`; 15 rules)
 - **R11** Every script gets a cold review against ... -> RU:R11 +1
 - **PL65** Three cold-review rounds (80, 83, 83) read ... [no check] -> PL:PL65
 - **PL66** A showrunner edit widened what a source ... [no check] -> PL:PL66
@@ -141,6 +141,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - **PL107** PILOT_LESSONS 107 -> after any card change, run ... [no check] -> PL:PL107 +1
 - Reviews (cold-reviewer, fact-checker, compliance-officer, viewer test, pictures review): 85+ and facts OK on the final draft; viewer test PASS ... -> AS:[Every stage: what]
 - Earlier: "you've missed all of this after telling ... -> AS:[Albert's corrections that]
+- Every spoken number is explained in plain terms ... -> CL:[Rules (channel/RULES.md, from]
 - Story outline (outline.md) reviewed before the script; script ... -> CL:[Rules (channel/RULES.md, from]
 - Row 65 (a sweep that reads every line) ... -> PL:[Corrections added 14]
 - Row 69 again (15 Dec 2026 ET): Albert ... -> PL:[Corrections added 14]
@@ -418,9 +419,9 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 
 ## Could not place
 Dated or rule lines the script could not give a stage (heuristic parsing); read them on their pages.
-- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:196 (Documentary imagery, R18 (added 20 Dec ...)
-- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:197 (Documentary imagery, R18 (added 20 Dec ...)
-- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:202 (Documentary imagery, R18 (added 20 Dec ...)
+- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:197 (Documentary imagery, R18 (added 20 Dec ...)
+- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:198 (Documentary imagery, R18 (added 20 Dec ...)
+- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:203 (Documentary imagery, R18 (added 20 Dec ...)
 - Text overlapped other text or ran out of its card; it reached a review each time -> PILOT_LESSONS.md:249 (Video 3 (SpaceX), Albert's watch of ...)
 - AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:250 (Video 3 (SpaceX), Albert's watch of ...)
 - Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:251 (Video 3 (SpaceX), Albert's watch of ...)
