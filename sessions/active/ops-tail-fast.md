@@ -6,7 +6,7 @@ Branch: ops/tail-fast
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- fresh review of ops/tail-fast (code); after PASS: python3 scripts/review.py save code <report> --area render, python3 scripts/agents.py reviewed ops/tail-fast <report> <commit>, retro, then answer READY TO SHIP. Ship 2 (three jobs) is on ops/tail-fast-2, stacked on this.
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
