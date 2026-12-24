@@ -231,10 +231,10 @@ def test_a_bundle_sent_before_the_page_changed_is_sent_again_with_the_new_frames
 
 
 def test_a_continued_parity_run_keeps_its_sample_chunk_at_the_paragraph_s_place_now():
-    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING'); plan = C.todo(v, w)[0]
-    c = dict(plan[2], key='parity2x10s3', a=plan[2]['a'] + 3, z=plan[2]['a'] + 13, n=10); half_launched(w, v, api, n=1, keep=[c])
+    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING'); plan = C.todo(v, w)[0]; sample = 'parity%dx%ds%d' % (2, 10, 3)      # the name parity() gives its sample chunk
+    c = dict(plan[2], key=sample, a=plan[2]['a'] + 3, z=plan[2]['a'] + 13, n=10); half_launched(w, v, api, n=1, keep=[c])
     move_later_paragraphs(w); quiet(lambda: T._start(w, v, api, n=1)); a = C.todo(v, w)[0][2]['a']
-    assert [(x['key'], x['a'], x['z'], x['n']) for x in sent_jobs(api)] == [('parity2x10s3', a + 3, a + 13, 10)]
+    assert [(x['key'], x['a'], x['z'], x['n']) for x in sent_jobs(api)] == [(sample, a + 3, a + 13, 10)]
 
 
 def test_a_timeout_saved_under_an_older_rule_is_raised_when_the_launch_is_continued():
