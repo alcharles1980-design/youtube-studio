@@ -330,6 +330,161 @@ def test_a_read_time_in_the_future_is_not_fresh():
     assert R.refresh(60, root=a) is False
 
 
+# ---- the early attack pass of 23 Dec 2026 (E1 to E10): each was a way to launch or lose money
+def other_machine_spent(b, usd='39.00'):
+    """-> a clone that has read a ledger where another machine logged `usd`, with its own spool empty and no origin/records to fall back on"""
+    other = b.clone(); add(other, 'theirs', usd); assert R.sync(root=other).startswith('ok: pushed 1')
+    a = b.clone(); git(a, 'update-ref', '-d', 'refs/remotes/origin/records'); assert R.refresh(0, root=a) and total(a) == float(usd)
+    return a
+
+
+def offline(b, a): git(a, 'remote', 'set-url', 'origin', str(b.d / 'nowhere'))
+
+
+def refused(a):
+    with patched((G, 'ROOT', a), (S, 'ROOT', a), (G, 'utc_month', lambda: MONTH)):
+        (msg, _), _ = quiet(G.check, 0.1, '', rows=[], today=datetime.date(2026, 12, 23))
+    return bool(msg and msg.startswith('REFUSED'))
+
+
+def test_e1_broken_ref_refuses_and_heals():
+    for content in (b'', b'0' * 40 + b'\n', b'1' * 40 + b'\n'):
+        b = Box(); a = other_machine_spent(b); ref = R.common_dir(a) / R.REF_REMOTE; ref.write_bytes(content)
+        url = git(a, 'remote', 'get-url', 'origin'); offline(b, a)
+        git(a, 'update-ref', 'refs/remotes/origin/records', git(a, 'rev-parse', 'HEAD'))      # an older copy of the ledger is also there: it must not be taken for the whole
+        assert refused(a) and R.damaged(a), f'ref {content[:8]!r} read as nothing spent'
+        git(a, 'remote', 'set-url', 'origin', url)
+        ok, _ = quiet(R.refresh, 0, root=a); assert ok and total(a) == 39.0 and R.damaged(a) == [], (content[:8], R.damaged(a))
+
+
+def test_e1_a_ledger_ref_that_went_away_refuses():
+    b = Box(); a = other_machine_spent(b); offline(b, a); (R.common_dir(a) / R.REF_REMOTE).unlink()
+    assert refused(a) and any('gone' in p for p in R.unproven(a)), R.unproven(a)
+
+
+def test_e2_a_spool_that_cannot_be_read_refuses():
+    b = Box(); a = b.clone(); add(a, 'job-a', '39.00'); R.refresh(0, root=a); real = os.listdir; folder = str(R.spool_dir(a) / 'costs')
+
+    def listdir(p='.'):
+        if str(p) == folder: raise PermissionError(13, 'Permission denied', folder)
+        return real(p)
+    with patched((os, 'listdir', listdir)): assert any('cannot be read' in p for p in R.damaged(a)) and refused(a)
+    assert not refused(a) or total(a) >= 39
+
+
+def test_e7_a_copy_without_git_refuses():
+    b = Box(); a = b.clone(); R.refresh(0, root=a); bare = b.d / 'plain'; shutil.copytree(a, bare, ignore=shutil.ignore_patterns('.git'))
+    assert any('not a git copy' in p for p in R.damaged(bare)) and refused(bare)
+
+
+def test_e8_a_clone_that_never_read_github_refuses_offline():
+    b = Box(); a = b.clone(); offline(b, a)
+    assert refused(a) and any('never been read' in p for p in R.unproven(a))
+    with patched((TS, 'ROOT', a)): ok, out = quiet(TS.room, 0.1)
+    assert not ok and 'never been read' in out
+    git(a, 'remote', 'set-url', 'origin', str(b.origin)); assert not refused(a)
+    offline(b, a); R._note(a, fetched=time.time() - 3 * 86400); assert R.unseen_minutes(a) > 4000, 'a read three days old carries the margin'
+    git(a, 'remote', 'remove', 'origin'); assert not any('never' in p for p in R.unproven(a)), 'no origin: nothing to read'
+
+
+def test_e3_a_fallback_row_has_a_time_and_an_unstamped_one_is_refused():
+    b = Box(); a = b.clone(); R.spool_dir(a).write_text('not a folder'); f = a / 'sessions/costs.csv'
+    where, _ = quiet(R.write_cost, row('job-a', '5.00', utc=''), a); line = f.read_text().splitlines()[-1]
+    assert where == 'csv' and R.STAMP.fullmatch(line.split(',')[0]), line
+    assert S.spend(month=line[:7], costs=f) == 5.0
+    R.spool_dir(a).unlink(); was = f.read_bytes(); f.write_text(HEAD + ',q,youtube-studio,huggingface,no time,5,,t\n')
+    try: R.adopt_legacy('origin/main', a)
+    except ValueError as e: assert 'time' in str(e)
+    else: raise AssertionError('a row without a time was adopted')
+    assert spool(a) == [] and f.read_text().endswith('no time,5,,t\n'), 'nothing is touched'
+    try: add(a, 'job-b', utc='23 Dec')
+    except ValueError: pass
+    else: raise AssertionError('a time that is not a stamp was written')
+
+
+def test_e4_one_old_branch_landing_is_not_a_dead_end():
+    b = Box('2026-12-01T00:00:00Z,x,youtube-studio,huggingface,old,1.0,1.0,t\n'); seed = b.d / 'seed'; R.freeze(seed); git(seed, 'add', '-A'); git(seed, 'commit', '-qm', 'pin'); git(seed, 'push', '-q', str(b.origin), 'main')
+    behind = b.clone()
+    with open(seed / 'sessions/costs.csv', 'a') as f: f.write('2026-12-02T00:00:00Z,x,youtube-studio,huggingface,landed the old way,1.0,,t\n')
+    git(seed, 'commit', '-qam', 'old branch lands'); git(seed, 'push', '-q', str(b.origin), 'main')
+    a = b.clone(); R.refresh(0, root=a); R.refresh(0, root=behind)
+    assert R.check(a) == [] and R.check(behind) == [] and total(a) == total(behind) == 2.0, (R.check(a), R.check(behind))
+    assert R.against('origin/main', behind) == [] and R.against('origin/main', a) == []
+    with open(a / 'sessions/costs.csv', 'a') as f: f.write('2026-12-03T00:00:00Z,x,youtube-studio,huggingface,mine,1.0,,t\n')
+    assert R.check(a) and R.adopt_legacy('origin/main', a) == 1 and R.check(a) == [] and total(a) == 3.0
+
+
+def test_e5_no_door_lets_a_key_through():
+    fake = 'ghp_' + 'a1B2c3D4e5' * 4
+    b = Box(); a = b.clone(); R.refresh(0, root=a)
+
+    def month_text(): return ''.join(f.read_text() for f in (a / 'records/costs').glob('*.jsonl'))
+    with patched((R, '_secret_in', lambda t: None)):      # the pattern list cannot be loaded
+        try: add(a, f'token {fake}')
+        except R.Secret: pass
+        else: raise AssertionError('add wrote without the list of key shapes')
+    assert spool(a) == []
+    old = os.environ.get('YS_AGENT_ID'); os.environ['YS_AGENT_ID'] = fake
+    try:
+        try: add(a, 'job-a')
+        except R.Secret: pass
+        else: raise AssertionError('the agent id went in unscanned')
+    finally:
+        if old is None: del os.environ['YS_AGENT_ID']
+        else: os.environ['YS_AGENT_ID'] = old
+    add(a, 'job-b'); f = spool(a)[0]; good = f.read_text()
+    f.write_text(good.replace('{"by"', '{"note":"%s","by"' % fake))
+    assert any('unknown' in p for p in R.damaged(a)); quiet(R.sync, root=a); assert b.remote() == []
+    quiet(R.fold, a); assert fake not in month_text()
+    f.write_text(good.replace('"by":""', '"by":"%s"' % fake)); line, _ = quiet(R.sync, root=a); assert 'held back' in line and b.remote() == [], line
+    n, out = quiet(R.fold, a); assert n == 0 and fake not in month_text() and fake not in out, (n, out)
+
+
+def test_e6_two_landings_fold_and_merge():
+    for order in (('one', 'two'), ('two', 'one')):
+        b = Box(); seed = b.d / 'seed'; (seed / 'records/costs').mkdir(parents=True); shutil.copy(ROOT / 'records/costs/.gitattributes', seed / 'records/costs/.gitattributes'); R.freeze(seed); git(seed, 'add', '-A'); git(seed, 'commit', '-qm', 'attrs'); git(seed, 'push', '-q', str(b.origin), 'main')
+        a = b.clone(); add(a, 'shared', '1.00')
+        for name in ('one', 'two'):
+            git(a, 'switch', '-q', '-c', name, 'main'); add(a, f'job-{name}', '1.00', branch=name)
+            quiet(R.fold, a); git(a, 'add', '-A', 'records'); git(a, 'commit', '-qm', name)
+        git(a, 'switch', '-q', 'main'); git(a, 'merge', '-q', '--no-edit', order[0]); git(a, 'merge', '-q', '--no-edit', order[1])
+        assert total(a) == 3.0 and R.check(a) == [] and R.against(order[0], a) == [] and R.against(order[1], a) == [], (R.check(a), R.against(order[0], a))
+    offline(b, a); code, out = quiet(R.main, ['fold', '--root', str(a)]); assert code == 1 and 'nothing was folded' in out, out
+
+
+SETTLED = '2026-12-01T00:00:00Z,x,youtube-studio,huggingface,voice by hand,0.40,%s,t\n'
+
+
+def test_e9_a_row_an_old_settle_filled_in_counts_once():
+    b = Box(SETTLED % ''); a = b.clone(); wt = b.d / 'wt'; git(a, 'worktree', 'add', '-q', '-b', 'other', str(wt))
+    (wt / 'sessions/costs.csv').write_text(HEAD + SETTLED % '0.55')
+    assert len(R.adopt_worktrees(a)) == 1 and total(a) == total(wt) == 0.55, total(a)
+    b = Box(SETTLED % ''); c = b.clone(); (c / 'sessions/costs.csv').write_text(HEAD + SETTLED % '0.55')
+    assert R.adopt_legacy('origin/main', c) == 1 and total(c) == 0.55 and (c / 'sessions/costs.csv').read_text() == HEAD + SETTLED % ''
+
+
+def test_e10_a_row_that_is_not_adopted_is_named():
+    b = Box(); a = b.clone(); wt = b.d / 'wt'; git(a, 'worktree', 'add', '-q', '-b', 'other', str(wt))
+    with open(wt / 'sessions/costs.csv', 'a') as f: f.write('2026-12-02T00:00:00Z,x,youtube-studio,huggingface,a, comma,5,,t\n')
+    assert any('8 columns' in p for p in R.damaged(wt)), R.damaged(wt)
+    code, out = quiet(R.main, ['adopt-worktrees', '--root', str(a)])
+    assert code == 1 and 'a, comma' in out and 'NOT adopted' in out, (code, out)
+
+
+def test_many_writers_and_syncs_at_once():
+    """real processes: 4 per clone in 2 clones, each adding 5 rows and syncing after each"""
+    b = Box(); a, c = b.clone(), b.clone()
+    code = ('import sys; sys.path.insert(0, sys.argv[1]); import records as R\n'
+            'for i in range(5):\n'
+            '    R.add("costs", dict(utc="2026-12-23T10:00:00Z", branch="x", project="youtube-studio", service="h", what=f"{sys.argv[3]}-{i}", est_usd="0.01", actual_usd="", approved_by="t"), root=sys.argv[2], sync=False)\n'
+            '    R.sync(root=sys.argv[2])\n')
+    ps = [subprocess.Popen([sys.executable, '-c', code, str(ROOT / 'scripts'), str(r), f'{r.name}p{i}'], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, env=dict(os.environ)) for r in (a, c) for i in range(4)]
+    for p in ps: assert p.wait(timeout=240) == 0, p.stderr.read().decode()[-500:]
+    for r in (a, c): R.sync(root=r)
+    assert len(b.remote()) == 40, len(b.remote())
+    for r in (a, c): assert R.refresh(0, root=r) and total(r) == 0.40 and R.damaged(r) == []
+
+
 def total_csv(root): return S.spend(month=MONTH, costs=root / 'sessions/costs.csv')
 
 

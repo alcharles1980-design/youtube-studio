@@ -76,11 +76,12 @@ def utc_month(): return datetime.datetime.now(datetime.timezone.utc).strftime('%
 
 def unshared():
     """Before money is spent: read the other machines' rows (scripts/records.py). -> dollars to count on top of what is logged: 0, or one run limit when
-    another machine logged a cost this week and GitHub's ledger has not been read for 30 minutes. A damaged cost row raises records.Damaged."""
+    another machine logged a cost this week and GitHub's ledger has not been read for 30 minutes, or nobody has read it for a day. A source that is
+    damaged or was never read raises records.Damaged."""
     import records
     records.refresh(max_age=60, root=ROOT)
-    bad = records.damaged(ROOT)
-    if bad: raise records.Damaged('a cost record is damaged, so the spend is not known: ' + '; '.join(bad[:3]) + '. Repair or remove that file, then run again.')
+    bad = records.unproven(ROOT)
+    if bad: raise records.Damaged('the spend is not known, a part of the ledger is damaged or unread: ' + '; '.join(bad[:3]) + '. Put that right, then run again.')
     m = records.unseen_minutes(ROOT)
     if m is None or m <= 30: return 0.0
     print(f"MONEY: another machine logged costs this week and GitHub's ledger has not been read for {'ever' if m == float('inf') else f'{m:.0f} min'}: ${LIMIT:g} is added to the video and month totals")

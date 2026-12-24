@@ -92,6 +92,8 @@ class Repo:
         (r / 'pipeline/voice/fenrir_ref.wav').write_bytes(b'ref')
         (r / 'pipeline/qa/contract_check.py').write_text('def bare_dates(s): return []\nif __name__ == "__main__": print("contract_check: PASS (stand-in)")\n')
         for n in ('sessions', 'memory', 'ops'): (r / n).mkdir()
+        # like a real clone: a git repo, the cost file and the list of key shapes (the money guard refuses without them)
+        shutil.copytree(ROOT / '.githooks', r / '.githooks', ignore=skip); (r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n'); subprocess.run(['git', 'init', '-q'], cwd=r, check=True)
         self.engine(); self.hub = self.d / 'hub'; self.hub.mkdir(); fake = self.d / 'fake/huggingface_hub'; fake.mkdir(parents=True); (fake / '__init__.py').write_text(FAKE)
         v = self.v = r / 'content' / NAME; (v / 'voice').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(parents=True); (v / 'visuals/archive').mkdir()
         (v / 'status.md').write_text(STATUS); (v / 'voice/lines.json').write_text(json.dumps([dict(p=i, s=0, sec='Hook', say=f'Line {i}.') for i in range(3)]))
@@ -129,7 +131,10 @@ class Repo:
 LAUNCHERS = ('img', 'depth', 'voice', 'wan')
 
 
-def forget(R): shutil.rmtree(R.r / 'WORK/paid_runs', ignore_errors=True)
+def runs(R): return R.r / '.git/ys_paid_runs'      # paidjob.state_dir() of a git copy
+
+
+def forget(R): shutil.rmtree(runs(R), ignore_errors=True)
 
 
 def worktrees():
@@ -178,7 +183,7 @@ def test_a_lost_reply_that_the_hub_does_not_list_stops_everything():
 
 def test_a_lost_record_adopts_the_live_job_by_label():
     for k in LAUNCHERS:
-        R = Repo(); R.stage('RUNNING'); getattr(R, k)(); shutil.rmtree(R.r / 'WORK/paid_runs', ignore_errors=True)
+        R = Repo(); R.stage('RUNNING'); getattr(R, k)(); forget(R)
         rc, out = getattr(R, k)(); expect(len(R.jobs()) == 1 and 'adopted' in out, f'{k}: the record was lost and a live job with the same key was launched twice: {len(R.jobs())} {out[-500:]}')
 
 
@@ -332,13 +337,13 @@ def test_fetch_without_a_record_names_the_video_or_refuses():
     R = Repo(); R.voice(); forget(R); jid = R.jobs()[0]['id']
     R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes')
     act = [r for r in R.rows() if 'ACTUAL' in r['what']]; expect(len(act) == 1 and NAME in act[0]['what'] and abs(R.spent() - 0.07) < 0.011, f'fetch without a record: ${R.spent()} {R.rows()}')
-    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').unlink(missing_ok=True); shutil.rmtree(R.r / 'WORK/ys_records'); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
+    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n'); shutil.rmtree(R.r / '.git/ys_records'); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes'); expect(rc != 0 and '--video' in out and not R.rows(), f'a job no one can name was logged without a video: {rc} {R.rows()} {out[-300:]}')
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes', '--video', R.v); expect(rc == 0 and abs(R.spent() - 0.07) < 0.011, f'--video did not name it: {R.rows()} {out[-300:]}')
 
 
 def records_of(R):
-    d = R.r / '.git/ys_paid_runs'; d = d if d.exists() else R.r / 'WORK/paid_runs'
+    d = runs(R)
     return [json.loads(f.read_text()) for f in d.glob('*.json')]
 
 
@@ -354,7 +359,7 @@ def test_a_job_launched_from_a_removed_worktree_is_still_booked():
 
 def test_a_closed_record_without_its_actual_can_be_booked():
     for how in ('reconcile', 'abandon'):
-        R = Repo(); R.stage('COMPLETED'); R.wan(); d = R.r / 'WORK/paid_runs'; f = next(d.glob('*.json')); r = json.loads(f.read_text()); r.update(state='closed', stage='COMPLETED', actual_written=False); f.write_text(json.dumps(r))
+        R = Repo(); R.stage('COMPLETED'); R.wan(); d = runs(R); f = next(d.glob('*.json')); r = json.loads(f.read_text()); r.update(state='closed', stage='COMPLETED', actual_written=False); f.write_text(json.dumps(r))
         rc, out = R.pj('reconcile') if how == 'reconcile' else R.pj('abandon', r['tag'])
         expect(len([x for x in R.rows() if 'ACTUAL' in x['what']]) == 1 and abs(R.spent() - 0.42) < 0.011, f'{how} did not book a closed record with no ACTUAL: {R.rows()} {out[-300:]}')
 

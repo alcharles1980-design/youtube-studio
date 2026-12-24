@@ -25,6 +25,8 @@ CSVS = {'costs': COSTS_CSV}
 COLS = {'costs': ['utc', 'branch', 'project', 'service', 'what', 'est_usd', 'actual_usd', 'approved_by'],
         'fix_rounds': ['date', 'area', 'event', 'real', 'findings', 'source', 'sha']}
 REF_REMOTE, REF_MAIN = 'refs/records/remote', 'refs/records/main'
+STAMP = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ')      # a row without this has no month: the month total would miss it
+EVENT_KEYS = {'v', 'kind', 'id', 'utc', 'seq', 'by', 'machine', 'data'}
 LEDGER_REFS = (REF_REMOTE, 'refs/remotes/origin/records')      # a normal clone brings origin/records; a fetch here brings refs/records/remote
 MAIN_REFS = (REF_MAIN, 'refs/remotes/origin/main')             # what main holds: an event pruned from `records` is in main's month files
 TIMEOUT = 20              # seconds, every network git call
@@ -128,10 +130,30 @@ def _git(root, *a, input=None, timeout=None, env=None):
 
 
 def _refs(root):
-    """-> {ref: sha} of the ledger's refs; None when git cannot say (the money guard then refuses)"""
-    if common_dir(root) is None: return {}
-    rc, out, _ = _git(root, 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/records', 'refs/remotes/origin/records', 'refs/remotes/origin/main')
-    return None if rc else dict(l.split() for l in out.decode().splitlines())
+    """-> {ref: sha} of the ledger's refs; None when git cannot say, or a ref is there but broken (the money guard then refuses)"""
+    c = common_dir(root)
+    if c is None: return {}
+    rc, out, err = _git(root, 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/records', 'refs/remotes/origin/records', 'refs/remotes/origin/main')
+    if rc or 'broken ref' in err: return None
+    got = dict(l.split() for l in out.decode().splitlines())
+    # git drops an empty or zeroed ref file from the list and exits 0: the file is the proof that something should be there
+    return None if any((c / r).exists() and r not in got for r in (*LEDGER_REFS, *MAIN_REFS)) else got
+
+
+def _repair_refs(root):
+    """before a fetch: remove a broken copy of GitHub's refs (they are caches; git refuses to fetch over one)"""
+    c = common_dir(root)
+    for r in (*LEDGER_REFS, *MAIN_REFS):
+        if c and (c / r).exists() and _git(root, 'cat-file', '-e', f'{r}^{{tree}}')[0]:
+            print(f'records: the ref {r} is broken: removed, and read again from GitHub', file=sys.stderr)
+            with contextlib.suppress(OSError): (c / r).unlink()
+
+
+def _names(folder, suffix):
+    """the files of a folder, sorted. A folder that is not there is empty; one that cannot be read RAISES (Path.glob would call it empty)."""
+    try: names = os.listdir(folder)
+    except FileNotFoundError: return []
+    return [pathlib.Path(folder) / n for n in sorted(names) if n.endswith(suffix) and not n.startswith('.')]
 
 
 def _tree(root, ref, prefix):
@@ -182,16 +204,24 @@ def line_of(kind, row):
 def _legacy_id(kind, row): return 'L-' + hashlib.sha256(line_of(kind, row).encode()).hexdigest()[:16]
 
 
+def _key_shaped(*texts):
+    """why nothing of this may be published, or None. A pattern list that cannot be loaded refuses too."""
+    hit = _secret_in('\n'.join(texts))
+    return None if hit is False else 'it holds something key-shaped' if hit else 'the list of key shapes (.githooks/secret-patterns.txt) cannot be loaded'
+
+
 def _parse(kind, raw, stem=None):
     """-> (event, None) or (None, why it cannot be trusted)"""
     try:
         e = json.loads(raw); d = e['data']
+        if set(e) != EVENT_KEYS or not all(isinstance(e[k], str) for k in ('by', 'machine')): return None, 'not a ledger event: a field is missing or unknown'
         if e['v'] != 1 or e['kind'] != kind or set(d) != set(COLS[kind]) or not all(isinstance(v, str) for v in d.values()): return None, 'not a ledger event of this kind'
         if not isinstance(e['id'], str) or not isinstance(e['utc'], str) or not isinstance(e['seq'], int): return None, 'bad id, utc or seq'
         if stem is not None and e['id'] != stem: return None, 'its id does not match its file name'
         if e['id'].startswith('L-'):
             if e['id'] != _legacy_id(kind, d): return None, 'its content does not match its id'
         elif not e['id'].endswith('-' + _digest(kind, d)): return None, 'its content does not match its id'
+        if kind == 'costs' and not (STAMP.fullmatch(e['utc']) and e['utc'] == d['utc']): return None, 'its time is not YYYY-MM-DDTHH:MM:SSZ'
         if kind == 'costs' and not (amount_ok(d['est_usd']) and amount_ok(d['actual_usd'])): return None, 'its amount is not a sum of money'
     except (ValueError, KeyError, TypeError, AttributeError) as x: return None, f'unreadable ({type(x).__name__})'
     return e, None
@@ -224,17 +254,24 @@ def _collect(kind, root, tracked=False):
         if why: bad.append(f'{where}: {why}')
         else: got.setdefault(e['id'], (e, where))
 
-    def files(folder, pattern):
-        for f in sorted(folder.glob(pattern)):
-            if not f.name.startswith('.'):
-                try: take(f.read_bytes(), str(f), f.stem)
-                except OSError as x: bad.append(f'{f}: cannot be read ({x.strerror})')
+    def files(folder):
+        try: found = _names(folder, '.json')
+        except OSError as x: bad.append(f'{folder}: cannot be read ({x.strerror})'); return
+        for f in found:
+            try: take(f.read_bytes(), str(f), f.stem)
+            except OSError as x: bad.append(f'{f}: cannot be read ({x.strerror})')
 
     if kind == 'fix_rounds':
-        files(root / 'records/fix_rounds', '*/*.json'); return got, bad
-    for f in sorted((root / 'records/costs').glob('*.jsonl')):
+        try: months = [f for f in _names(root / 'records/fix_rounds', '') if f.is_dir()]
+        except OSError as x: months = []; bad.append(f'records/fix_rounds: cannot be read ({x.strerror})')
+        for m in months: files(m)
+        return got, bad
+    try: month_files = _names(root / 'records/costs', '.jsonl')
+    except OSError as x: month_files = []; bad.append(f'records/costs: cannot be read ({x.strerror})')
+    for f in month_files:
         try: lines = _month_lines(f.read_text(errors='replace'))
         except OSError as x: bad.append(f'{f}: cannot be read ({x.strerror})'); continue
+        if not lines: bad.append(f'{f}: empty (a month file is never written empty)')
         for n, l in enumerate(lines, 1): take(l, f'{f}:{n}')
     if tracked: return got, bad
     refs = _refs(root)
@@ -243,7 +280,7 @@ def _collect(kind, root, tracked=False):
     if main is None: bad.append(f'{root}: git cannot read the month files of main'); main = []
     for where, text in main:
         for n, l in enumerate(_month_lines(text), 1): take(l, f'{where}:{n}')
-    files(spool_dir(root) / 'costs', '*.json')
+    files(spool_dir(root) / 'costs')
     seen = set()
     for ref in LEDGER_REFS:
         if ref not in refs or refs[ref] in seen: continue
@@ -273,12 +310,37 @@ def damaged(root=None, kind='costs'):
     """everything that makes the total unknowable: an unreadable or altered event, a source that cannot be read, a frozen row gone. -> [why]; [] = the sum can be trusted"""
     bad = _collect(kind, root)[1]
     if kind != 'costs': return bad
-    root = _root(root); rows = []
-    try:
-        rows += _dicts(root / COSTS_CSV); main_rows = main_csv_rows(kind, root, bad); rows += main_rows
+    root = _root(root)
+    if common_dir(root) is None: bad.append(f'{root}: not a git copy, so the ledger of the other work copies cannot be read')
+    try: _csv_sound((root / COSTS_CSV).read_bytes(), COSTS_CSV, bad)
     except OSError as x: bad.append(f'{COSTS_CSV}: cannot be read ({x.strerror})')
-    bad += [f"{COSTS_CSV}: a row's amount is not a sum of money: {(r.get('what') or '')[:60]}" for r in rows if not (amount_ok(r.get('est_usd')) and amount_ok(r.get('actual_usd')))]
+    main_csv_rows(kind, root, bad)
     return bad + _frozen_lost(root)
+
+
+def _csv_sound(raw, where, bad):
+    """a cost CSV that reads as fewer rows than it holds is damaged: the header, eight columns in every row, a sum of money in both amounts"""
+    try: rows = _csv_rows(raw.decode())
+    except (UnicodeDecodeError, csv.Error) as x: bad.append(f'{where}: cannot be read ({type(x).__name__})'); return
+    if not rows or rows[0] != COLS['costs']: bad.append(f'{where}: empty, or its first line is not the column names'); return
+    for r in rows[1:]:
+        if len(r) != len(COLS['costs']): bad.append(f'{where}: a row does not have {len(COLS["costs"])} columns: {",".join(r)[:80]}')
+        elif not (amount_ok(r[5]) and amount_ok(r[6])): bad.append(f"{where}: a row's amount is not a sum of money: {r[4][:60]}")
+
+
+def unproven(root=None):
+    """damaged(), plus: with an origin, GitHub's ledger must have been read at least once, and its refs must be there. Both money guards use this."""
+    root = _root(root); bad = damaged(root)
+    if common_dir(root) is None: return bad
+    rc = _git(root, 'config', '--get', 'remote.origin.url')[0]
+    if rc == 1: return bad      # no origin: there is nothing elsewhere to read
+    if rc: return bad + ['git cannot say whether there is an origin']
+    st = _state(root); refs = _refs(root) or {}
+    if not st.get('fetched'): bad.append("GitHub's ledger has never been read from this clone (python3 scripts/records.py sync, with the network up)")
+    else:
+        if not any(r in refs for r in MAIN_REFS): bad.append("main's copy of the ledger cannot be found (no ref for GitHub's main)")
+        if st.get('there') and not any(r in refs for r in LEDGER_REFS): bad.append("GitHub has a `records` branch and this clone's copy of it is gone")
+    return bad
 
 
 def _frozen_lost(root):
@@ -290,21 +352,26 @@ def _frozen_lost(root):
         for l in pin.read_text().splitlines():
             sha, path, n = l.split(); f = root / path
             if not f.is_file() or hashlib.sha256(b''.join(f.read_bytes().splitlines(True)[:int(n)])).hexdigest() != sha:
-                out.append(f'{path}: a frozen row is missing or changed (git checkout -- {path})')
+                out.append(f'{path}: a frozen row is missing or changed. First python3 scripts/records.py adopt-worktrees (it keeps an actual that was filled in), then git checkout -- {path}')
     except (OSError, ValueError) as x: out.append(f'{LEGACY_PIN}: cannot be read ({type(x).__name__})')
     return out
 
 
 def main_csv_rows(kind, root=None, bad=None):
     """rows of the frozen CSV as main holds it (an old-style branch that landed appends there). bad: gets a line for each ref that cannot be read"""
-    refs = _refs(root) or {}; out = []; seen = set()
+    refs = _refs(root); out = []; seen = set()
+    if refs is None:
+        if bad is not None: bad.append('git cannot list the ledger refs')
+        return out
     for ref in MAIN_REFS:
         if ref not in refs or refs[ref] in seen: continue
         seen.add(refs[ref]); tree = _tree(root, refs[ref], CSVS[kind])
         if tree is None and bad is not None: bad.append(f'{ref}: {CSVS[kind]} cannot be read')
+        if tree == {} and bad is not None: bad.append(f'{ref}: {CSVS[kind]} is not there')
         if tree:
             raw = _blobs(root, list(tree.values()))[tree[CSVS[kind]]]
             if raw is None and bad is not None: bad.append(f'{ref}: {CSVS[kind]} cannot be read')
+            if raw is not None and bad is not None: _csv_sound(raw, f'{ref}:{CSVS[kind]}', bad)
             if raw is not None: out += list(csv.DictReader(io.StringIO(raw.decode(errors='replace'))))
     return out
 
@@ -317,21 +384,27 @@ def _secret_in(text):
     except Exception: return None
 
 
+def _now(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
 def add(kind, data, *, root=None, sync=True):
     """write one event, on disk before this returns. The same row gives the same id, so a retry writes nothing new. -> id"""
     root = _root(root); data = _clean(kind, data)
     if kind == 'costs' and not (amount_ok(data['est_usd']) and amount_ok(data['actual_usd'])): raise ValueError(f"records: REFUSED, not a sum of money: est {data['est_usd']!r}, actual {data['actual_usd']!r}")
-    if _secret_in('\n'.join(data.values())): raise Secret(f'records: REFUSED, the {kind} row holds something key-shaped (.githooks/secret-patterns.txt): nothing was written')
-    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    by = os.environ.get('YS_AGENT_ID', '')
+    why = _key_shaped(*data.values(), canonical(data), by)
+    if why: raise Secret(f'records: REFUSED, {why}: the {kind} row was not written')
+    now = _now()
     if kind == 'costs':
         utc = data['utc'] = data['utc'] or now; folder = spool_dir(root) / 'costs'; seq = time.time_ns()
+        if not STAMP.fullmatch(utc): raise ValueError(f'records: REFUSED, the time {utc!r} is not YYYY-MM-DDTHH:MM:SSZ')
     else:
         utc = now; data['date'] = data['date'] or now[:10]; folder = root / 'records/fix_rounds' / data['date'][:7]
         have = read(kind, root=root); seq = 1 + max((e['seq'] for e in have), default=0)
     eid = _event_id(kind, utc, data)
     f = folder / f'{eid}.json'
     if not (f.is_file() and _parse(kind, f.read_bytes(), eid)[0]):      # a damaged file of this id is written again, whole
-        ev = dict(v=1, kind=kind, id=eid, utc=utc, seq=seq, by=os.environ.get('YS_AGENT_ID', ''), machine=machine(root), data=data)
+        ev = dict(v=1, kind=kind, id=eid, utc=utc, seq=seq, by=by, machine=machine(root), data=data)
         _write(f, canonical(ev) + '\n')
     if sync and kind == 'costs': _spawn_sync(root)
     return eid
@@ -340,6 +413,7 @@ def add(kind, data, *, root=None, sync=True):
 def write_cost(row, root=None):
     """the writers' one door. The spool cannot be written: the row goes to this work copy's costs.csv, loudly (adopt-legacy converts it later).
     Both fail: it raises, and a launcher that has not uploaded yet stops there."""
+    row = dict(row, utc=row.get('utc') or _now())      # stamped before either door is tried
     try: add('costs', row, root=root); return 'spool'
     except OSError as e:
         print(f'records: the cost ledger cannot be written ({e}): the row is appended to {COSTS_CSV} instead; then run python3 scripts/records.py adopt-legacy', file=sys.stderr)
@@ -373,12 +447,13 @@ def _fetch(root):
     """-> (ok, records branch there, why). Reads `records` and main into refs/records/*; moves no branch of this clone."""
     rc, out, err = _git(root, 'ls-remote', 'origin', 'refs/heads/records', 'refs/heads/main')
     if rc: return False, False, err.strip()[-200:]
+    _repair_refs(root)      # only with GitHub answering: offline a broken ref stays and refuses, rather than falling back to an older copy
     there = {l.split()[1] for l in out.decode().splitlines()}
     specs = [f'+{r}:{to}' for r, to in (('refs/heads/records', REF_REMOTE), ('refs/heads/main', REF_MAIN)) if r in there]
     if specs:
         rc, _, err = _git(root, 'fetch', '--quiet', '--atomic', '--no-tags', '--refmap=', 'origin', *specs)      # both or neither: a pruned event must never be seen without the main that holds it
         if rc: return False, False, err.strip()[-200:]
-    _note(root, fetched=time.time())
+    _note(root, fetched=time.time(), there='refs/heads/records' in there)
     return True, 'refs/heads/records' in there, ''
 
 
@@ -414,8 +489,7 @@ def _ids_of(files):
 
 def _spool_events(root):
     out = []
-    for f in sorted((spool_dir(root) / 'costs').glob('*.json')):
-        if f.name.startswith('.'): continue
+    for f in _names(spool_dir(root) / 'costs', '.json'):
         e, why = _parse('costs', f.read_bytes(), f.stem)
         if e: out.append((e, f))
     return out
@@ -468,7 +542,7 @@ def _sync(root, prune):
             for e, f in _spool_events(root):
                 path = f"costs/{e['utc'][:7]}/{e['id']}.json"
                 if e['id'] in held or path in tree: continue
-                raw = f.read_bytes(); hit = _secret_in('\n'.join(e['data'].values()) + '\n' + e['by'])
+                raw = f.read_bytes(); hit = _secret_in('\n'.join([*e['data'].values(), e['by'], raw.decode(errors='replace')]))
                 if hit is None: return 'failed: the list of key shapes cannot be read, so nothing is published'
                 if hit: refused += 1; continue
                 new[path] = raw
@@ -479,7 +553,7 @@ def _sync(root, prune):
             if not sha: return 'failed: the records commit could not be built'
             rc, _, err = _git(root, 'push', '--quiet', '--no-verify', 'origin', f'{sha}:refs/heads/records')
             if rc == 0:
-                _git(root, 'update-ref', REF_REMOTE, sha); _note(root, pushed=time.time())
+                _git(root, 'update-ref', REF_REMOTE, sha); _note(root, pushed=time.time(), there=True)
                 return f'ok: pushed {len(new)}, pruned {len(drop)}' + tail
             why = err.strip()[-200:]
         return f'failed: the push was refused 3 times ({why})'
@@ -498,7 +572,9 @@ def only_here(root=None):
 def unseen_minutes(root=None):
     """None when no other machine logged a cost in the last 7 days; else the minutes since GitHub's ledger was last read (inf: never)"""
     root = _root(root); me = machine(root); since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%SZ')
-    if not any(e.get('machine') not in (me, '', 'legacy') and e['utc'] >= since for e in read('costs', root=root)): return None
+    at = _state(root).get('fetched')
+    stale = has_origin(root) and (not at or time.time() - float(at) > 86400)      # a day unread: another machine may have spent without this one knowing
+    if not stale and not any(e.get('machine') not in (me, '', 'legacy') and e['utc'] >= since for e in read('costs', root=root)): return None
     at = _state(root).get('fetched')
     return float('inf') if not at else (time.time() - float(at)) / 60
 
@@ -514,25 +590,48 @@ def _dicts(path):
 
 
 def fold(root=None):
-    """append the events main does not hold yet to records/costs/<month>.jsonl. -> how many"""
-    root = _root(root); refs = _refs(root) or {}
-    held = _ids_of([(str(f), f.read_text(errors='replace')) for f in (root / 'records/costs').glob('*.jsonl')]) | _ids_of(_main_month_files(root, refs) or [])
+    """append the events main does not hold yet to records/costs/<month>.jsonl (a tracked file of a public repo, so each line is scanned). -> how many"""
+    root = _root(root); refs = _refs(root)
+    main = None if refs is None else _main_month_files(root, refs)
+    if main is None: raise ValueError('git cannot read what main holds: nothing was folded')
+    held = _ids_of([(str(f), f.read_text(errors='replace')) for f in _names(root / 'records/costs', '.jsonl')]) | _ids_of(main)
     frozen = {row_key('costs', r) for r in _dicts(root / COSTS_CSV)}
     months = collections.defaultdict(list)
     for e in read('costs', root=root):
-        if e['id'] not in held and row_key('costs', e['data']) not in frozen: months[e['utc'][:7]].append(e)
-    for month, evs in sorted(months.items()):
+        if e['id'] in held or row_key('costs', e['data']) in frozen: continue
+        line = canonical(e); why = _key_shaped(line, *e['data'].values(), e['by'])
+        if why and 'loaded' in why: raise ValueError(f'{why}: nothing was folded')
+        if why: print(f"records: NOT folded, {why}: event {e['id']} stays on this machine; remove the key from it", file=sys.stderr); continue
+        months[e['utc'][:7]].append(line)
+    for month, lines in sorted(months.items()):
         f = root / 'records/costs' / f'{month}.jsonl'; old = f.read_text() if f.exists() else ''
         if old and not old.endswith('\n'): old += '\n'
-        _write(f, old + ''.join(canonical(e) + '\n' for e in evs))
+        _write(f, old + ''.join(l + '\n' for l in lines))
     return sum(map(len, months.values()))
+
+
+def _row_ok(r): return len(r) == len(COLS['costs']) and bool(STAMP.fullmatch(r[0])) and amount_ok(r[5]) and amount_ok(r[6])
+
+
+def _settled(old, new):
+    """the same row with only its actual filled in: what the old `settle` did"""
+    return len(old) == len(new) == 8 and not old[6] and bool(new[6]) and old[:6] == new[:6] and old[7] == new[7]
+
+
+def supersede(rows):
+    """a cost row and the same row with its actual filled in are one purchase: the one without the actual is left out. -> rows"""
+    six = lambda r: tuple(r.get(c) or '' for c in COLS['costs'][:6])
+    done = {six(r) for r in rows if r.get('actual_usd') and r.get('est_usd')}
+    return [r for r in rows if r.get('actual_usd') or six(r) not in done]
 
 
 def _put_legacy(kind, row, root):
     """one old CSV row as an event with an id every machine agrees on. -> True when it is new"""
     d = dict(zip(COLS[kind], row)); eid = _legacy_id(kind, d)
     if any(e['id'] == eid for e in read(kind, root=root)): return False
-    if _secret_in('\n'.join(row)): raise Secret(f'records: a {kind} row holds something key-shaped: not adopted')
+    why = _key_shaped(*row)
+    if why: raise Secret(f'records: a {kind} row is not adopted: {why}')
+    if kind == 'costs' and not _row_ok(row): raise ValueError(f'a row without a time (YYYY-MM-DDTHH:MM:SSZ) or a sum of money is not adopted: {",".join(row)[:100]}')
     if kind == 'costs':
         utc, folder, seq = d['utc'], spool_dir(root) / 'costs', 0
     else:
@@ -560,9 +659,10 @@ def adopt_legacy(base, root=None):
         for r in map(tuple, _csv_rows(now.decode())):
             if left[r]: left[r] -= 1
             else: extra.append(r)
-        if +left: raise ValueError(f'{path}: a line that is at {base} is gone or changed: that is edited history, not an added row; put it back by hand')
-        wrong = [r for r in extra if len(r) != len(COLS[kind])]
-        if wrong: raise ValueError(f'{path}: an added row does not have {len(COLS[kind])} columns: {wrong[0]}')
+        gone = [r for r in (+left).elements() if not any(_settled(r, e) for e in extra)]
+        if gone: raise ValueError(f'{path}: a line that is at {base} is gone or changed: that is edited history, not an added row. If it holds an actual that was filled in, run adopt-worktrees first; then put the line back by hand')
+        wrong = [r for r in extra if not _row_ok(r)]
+        if wrong: raise ValueError(f'{path}: an added row needs {len(COLS[kind])} columns, a time (YYYY-MM-DDTHH:MM:SSZ) and sums of money; put it right by hand: {",".join(wrong[0])[:120]}')
         plan.append((kind, f, was, extra))
     n = 0
     for kind, f, was, extra in plan:      # every file is checked before any is touched; events first, so a kill between loses nothing
@@ -571,7 +671,7 @@ def adopt_legacy(base, root=None):
     return n
 
 
-def adopt_worktrees(root=None, dry_run=False):
+def adopt_worktrees(root=None, dry_run=False, skipped=None):
     """cost rows that are in some work copy's costs.csv and not in main's: each becomes an event. No work copy is changed. -> [(work copy, row)]"""
     root = _root(root)
     base = next((t for t in (_show(root, r, COSTS_CSV) for r in ('origin/main', REF_MAIN, 'HEAD')) if t is not None), None)
@@ -585,8 +685,12 @@ def adopt_worktrees(root=None, dry_run=False):
         f = pathlib.Path(wt) / COSTS_CSV
         if not f.is_file(): continue
         for r in map(tuple, _csv_rows(f.read_text(errors='replace'))):
-            if len(r) != 8: print(f'records: NOT adopted, not 8 columns, in {f}: {",".join(r)[:100]}', file=sys.stderr); continue
-            if r in have or r[2] != 'youtube-studio': continue
+            if r in have or (len(r) == 8 and r[2] != 'youtube-studio'): continue      # (the column names are such a row)
+            why = 'not 8 columns, a time and sums of money' if not _row_ok(r) else _key_shaped(*r)
+            if why:
+                print(f'records: NOT adopted ({why}), in {f}: {r[0] if "key" in why else ",".join(r)[:100]}', file=sys.stderr); have.add(r)
+                if skipped is not None: skipped.append((wt, r))
+                continue
             have.add(r); found.append((wt, r))
     if not dry_run:
         for _, r in found: _put_legacy('costs', r, root)
@@ -598,9 +702,11 @@ def export_legacy(root=None):
     root = _root(root); n = 0
     for kind, path in CSVS.items():
         f = root / path; have = {row_key(kind, r) for r in _dicts(f)}
-        for e in read(kind, root=root):
-            k = row_key(kind, e['data'])
-            if k not in have: append_csv(kind, f, e['data']); have.add(k); n += 1
+        for data in supersede([e['data'] for e in read(kind, root=root)]):
+            k = row_key(kind, data)
+            why = _key_shaped(*data.values())
+            if why: print(f'records: NOT exported, {why}: {data["utc"]}', file=sys.stderr)
+            elif k not in have: append_csv(kind, f, data); have.add(k); n += 1
     return n
 
 
@@ -610,14 +716,23 @@ def freeze(root=None):
     _write(root / LEGACY_PIN, '\n'.join(lines) + '\n')
 
 
+def _as_frozen(root, f, path, sha, n):
+    """the pinned bytes, or main's own file while its pinned first lines are intact (an old-style branch that landed appended a row there)"""
+    if not f.is_file(): return False
+    now = f.read_bytes()
+    if hashlib.sha256(now).hexdigest() == sha: return True
+    if hashlib.sha256(b''.join(now.splitlines(True)[:n])).hexdigest() != sha: return False
+    return any(_show(root, ref, path) == now for ref in MAIN_REFS)
+
+
 def frozen_problems(root=None):
     root = _root(root); pin = root / LEGACY_PIN
     if not pin.is_file(): return []
     out = []
     for l in pin.read_text().splitlines():
-        sha, path, _n = l.split()
+        sha, path, n = l.split()
         f = root / path
-        if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != sha:
+        if not _as_frozen(root, f, path, sha, int(n)):
             out.append(f'{path} is frozen and differs from {LEGACY_PIN}: rows added by older code become events with python3 scripts/records.py adopt-legacy')
     return out
 
@@ -632,20 +747,21 @@ def against(base, root=None):
         f = root / path
         if path.startswith('records/fix_rounds/'):
             if not f.is_file() or f.read_bytes() != _show(root, base, path): out.append(f'{path}: an event that was there at {base[:10]} is removed or changed (events are only added)')
-        elif path.startswith('records/costs/'):
-            if not f.is_file() or not f.read_bytes().startswith(_show(root, base, path) or b'\0'): out.append(f'{path}: month files only grow at the end; a line that was there at {base[:10]} is removed or changed')
+        elif path.startswith('records/costs/') and path.endswith('.jsonl'):      # a union merge of two landings may interleave lines; none may go
+            was = _show(root, base, path)
+            if was is None or not f.is_file() or collections.Counter(was.split(b'\n')) - collections.Counter(f.read_bytes().split(b'\n')):
+                out.append(f'{path}: month files only grow; a line that was there at {base[:10]} is removed or changed')
         elif frozen and (path == LEGACY_PIN or path in CSVS.values()):
-            if not f.is_file() or f.read_bytes() != _show(root, base, path): out.append(f'{path} is frozen and was changed since {base[:10]}: added rows become events with python3 scripts/records.py adopt-legacy')
+            # a copy that is still exactly the pinned file is fine: main may have got a row from an old branch that this copy has not merged yet
+            pinned = path in CSVS.values() and f.is_file() and f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {path} " in (_show(root, base, LEGACY_PIN) or b'').decode()
+            if not f.is_file() or (not pinned and f.read_bytes() != _show(root, base, path)): out.append(f'{path} is frozen and was changed since {base[:10]}: added rows become events with python3 scripts/records.py adopt-legacy')
     return out
 
 
 def check(root=None):
     """-> problems"""
     root = _root(root); out = [f'damaged: {b}' for k in ('costs', 'fix_rounds') for b in damaged(root, k)]
-    out += frozen_problems(root)
-    for f in (root / 'records/costs').glob('*.jsonl'):
-        ids = [e['id'] for e, _ in (_parse('costs', l) for l in _month_lines(f.read_text(errors='replace'))) if e]
-        if len(ids) != len(set(ids)): out.append(f'{f.relative_to(root)}: the same event is in it twice')
+    out += frozen_problems(root)      # (the same event twice in a month file, after a union merge, counts once: nothing to report)
     old = [e for e, f in only_here(root) if time.time() - f.stat().st_mtime > UNSHARED_MINUTES * 60]
     if old and has_origin(root): out.append(f'{len(old)} cost row(s) older than {UNSHARED_MINUTES} min exist only on this machine: python3 scripts/records.py sync')
     return out
@@ -675,7 +791,9 @@ def main(argv):
             print(f"ledger of this clone: {spool_dir(root)}\nevents written here: {len(_spool_events(root))}; only on this machine: {len(only_here(root))}\nGitHub read {ago('fetched')}, pushed {ago('pushed')}; damaged: {len(damaged(root))}")
         elif o.cmd == 'check':
             bad = check(root); print('\n'.join(bad) if bad else 'records: ok'); return 1 if bad else 0
-        elif o.cmd == 'fold': refresh(0, root=root); print(f'folded {fold(root)} event(s) into records/costs/')
+        elif o.cmd == 'fold':
+            if has_origin(root) and not refresh(0, root=root): raise ValueError('GitHub cannot be read, and folding against an old main puts events in twice: nothing was folded')
+            print(f'folded {fold(root)} event(s) into records/costs/')
         elif o.cmd == 'adopt-legacy':
             base = o.base
             if not base:      # origin/main when this copy holds all of its rows; else where this branch left it
@@ -687,16 +805,17 @@ def main(argv):
             sys.path.insert(0, str(HERE / 'pipeline/qa')); import spend
             refresh(0, root=root); month = o.month or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m')
             rows = spend.read(root=root); before = spend.spend(month=month, rows=rows)
-            found = adopt_worktrees(root, o.dry_run)
+            skipped = []; found = adopt_worktrees(root, o.dry_run, skipped)
             for wt, r in found: print(f'{pathlib.Path(wt).name}: {r[0]} est {r[5] or "-"} actual {r[6] or "-"}  {r[4][:90]}')
             after = spend.spend(month=month, rows=rows + [dict(zip(COLS['costs'], r)) for _, r in found])
             print(f'{len(found)} row(s) {"would be" if o.dry_run else ""} adopted; {month}: ${before:.2f} before, ${after:.2f} with them' + ('' if o.dry_run else '; ' + sync(root=root)))
+            if skipped: print(f'{len(skipped)} row(s) NOT adopted (named above): put them right and run again'); return 1
         elif o.cmd == 'export-legacy': print(f'exported {export_legacy(root)} row(s) into the CSV')
         elif o.cmd == 'freeze': freeze(root); print(f'wrote {LEGACY_PIN}')
         elif o.cmd == 'show':
             for e in read('costs', root=root):
                 if e['utc'].startswith(o.month): print(line_of('costs', e['data']))
-    except ValueError as e: print(f'records: REFUSED: {e}', file=sys.stderr); return 1
+    except (ValueError, OSError) as e: print(f'records: REFUSED: {e}', file=sys.stderr); return 1
     return 0
 
 

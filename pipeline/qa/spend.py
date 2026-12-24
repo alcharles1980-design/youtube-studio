@@ -44,7 +44,7 @@ def read(costs=None, root=None, tracked=False):
     for e in records.read('costs', root=root, tracked=tracked):
         r = e['data']
         if r['project'] == 'youtube-studio' and records.row_key('costs', r) not in have: rows.append(dict(r))
-    return rows
+    return records.supersede(rows)      # an old branch's `settle` filled in a row another copy still holds unfilled
 
 
 def dollars(r):

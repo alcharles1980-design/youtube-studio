@@ -32,8 +32,8 @@ def add(what, usd, branch=None, costs=None):
 def room(usd, costs=None, rows=None):
     if costs is None and rows is None:
         records.refresh(max_age=60, root=ROOT)
-        bad = records.damaged(ROOT)
-        if bad: print('REFUSED: a cost record is damaged, so the tooling spend is not known: ' + '; '.join(bad[:3])); return False
+        bad = records.unproven(ROOT)
+        if bad: print('REFUSED: a cost record is damaged or unread, so the tooling spend is not known: ' + '; '.join(bad[:3])); return False
     return total(costs, rows) + float(usd) <= CAP + 1e-9
 
 

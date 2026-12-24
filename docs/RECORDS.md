@@ -29,3 +29,14 @@ A row's columns and the counting rules are unchanged.
 
 ## Not yet moved
 The review log (`ops/fix_rounds.csv`) still works as before. It moves to one file per event after the per-change counting lands.
+
+## The guard proves each source was read (early attack pass, 23 Dec 2026)
+Before money is spent, `records.unproven()` must be empty. Anything it cannot prove it read refuses the launch:
+- the work copy is a git copy; `sessions/costs.csv` (here and at main) has its column names and eight columns in every row;
+- the spool and `records/costs/` can be listed (a folder that cannot be read is not an empty one); no month file is empty;
+- a ledger ref that exists but is broken refuses (the next online read repairs it);
+- with an origin: GitHub has been read at least once, main's ref is there, and the `records` ref is there if the branch was seen.
+Unread for over a day, or over 30 minutes while another machine is spending: one run limit is added to the totals.
+Every door that publishes (`add`, `sync`, `fold`, `export-legacy`) scans the whole row for keys, and writes nothing if the pattern list cannot be loaded.
+Month files merge by keeping both sides (`records/costs/.gitattributes`); the same event twice counts once. GitHub's merge button ignores that: merge with `scripts/merge_main.py`.
+A row and the same row with `actual_usd` filled in count once. `adopt-worktrees` names every row it does not adopt and exits 1.

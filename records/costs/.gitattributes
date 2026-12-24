@@ -1,0 +1,3 @@
+# the money ledger (docs/RECORDS.md): two landings fold events into one month file; keeping both sides is right (one event counts once).
+# GitHub's own merge button ignores union; merge through scripts/merge_main.py.
+*.jsonl merge=union
