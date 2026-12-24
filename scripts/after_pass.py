@@ -2,13 +2,14 @@
 """The steps between a passed review and "READY TO SHIP" (docs/AFTER_PASS.md). Start it with  bash scripts/after_pass.sh --help.
 
 Every check runs before the first write. Each step looks whether it is already done, so a run that stopped or was killed is simply run again.
-Exit 0 = ready (or the dry run found nothing wrong); 1 = refused or a step failed; 2 = a check could not run, which is a refusal too."""
+Exit 0 = ready (or the dry run found nothing wrong); 1 = refused or a step failed; 2 = a check could not run, which is a refusal too;
+3 = all done except recording the review, which the one running it may not do: the exact command for the main chat is printed."""
 import argparse, fcntl, fnmatch, json, os, pathlib, re, shlex, signal, subprocess, sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent      # the work copy that is worked on; --work-copy changes it
+CALLER = ROOT      # the folder agents.py is asked from: who may record a review depends on it
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(ROOT / 'scripts'))
-NEEDS = ('agents.py', 'review.py', 'fix_rounds.py', 'retro.py', 'learn.py', 'evals.py', 'handoff_check.py', 'fingerprint.sh', 'ship.sh')
+NEEDS = ('agents.py', 'review.py', 'fix_rounds.py', 'retro.py', 'learn.py', 'evals.py', 'handoff_check.py', 'fingerprint.sh', 'ship.sh', 'green.py')
 SLOT = os.environ.get('AFTER_PASS_SLOT', '/home/claude/slot.sh')      # the shared local queue; absent or empty = run plainly
 ASK = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '120'))            # seconds origin may take to say where a branch is
 PUSH = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '2700'))          # a push runs the repo's pre-push hook: up to 40 minutes with the old one
@@ -23,9 +24,9 @@ class Stop(Exception):
         super().__init__(msg); self.code = code
 
 
-def run(cmd, what, timeout=1200, env=None):
+def run(cmd, what, timeout=1200, env=None, cwd=None):
     """-> (exit code, stdout, stderr). The child has its own process group, so a timeout or a signal ends its children too."""
-    try: p = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, errors='replace',
+    try: p = subprocess.Popen(cmd, cwd=cwd or ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, errors='replace',
                               start_new_session=True, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0', 'PYTHONDONTWRITEBYTECODE': '1', **(env or {})})
     except OSError as e: raise Stop(f'{what} could not start: {e}', 2)
     try: out, err = p.communicate(timeout=timeout)
@@ -38,8 +39,8 @@ def run(cmd, what, timeout=1200, env=None):
     return p.returncode, out, err
 
 
-def must(cmd, what, timeout=1200, env=None):
-    rc, out, err = run(cmd, what, timeout, env)
+def must(cmd, what, timeout=1200, env=None, cwd=None):
+    rc, out, err = run(cmd, what, timeout, env, cwd)
     if rc: raise Stop(f'{what} failed (exit {rc}): ' + ' | '.join((out + err).strip().splitlines()[-8:])[:900])
     return out
 
@@ -108,26 +109,53 @@ def reviewed_commit(report, given):
     return c
 
 
-# Both questions go to agents.py itself, in a child process that cannot write: (a) would `agents.py reviewed` accept this from me;
-# (b) has anything but records changed since the reviewed commit. Nothing is recorded here.
-PROBE = '''import sys, hashlib
-sys.path.insert(0, 'scripts'); import agents
-report, branch, commit = sys.argv[1:]
-agents.write_json = lambda *a, **k: None
-agents.log = lambda *a, **k: None
-rc = agents.main(['reviewed', branch, report, commit])
-if rc: sys.exit(rc)
+# Both questions go to agents.py itself, in a child process that cannot write: (a) has anything but records changed since the reviewed
+# commit (asked in the work copy); (b) would `agents.py reviewed` accept this from me (asked from the caller's folder). Nothing is recorded.
+PROBE = '''import os, sys
+report, branch, commit, work, ask_who = sys.argv[1:]
+caller = os.getcwd()
+sys.path.insert(0, os.path.join(work, 'scripts')); import agents
+os.chdir(work)
 real = agents.read_json
 rec = {'report': report, 'sha256': agents.sha256(report), 'commit': commit}
 agents.read_json = lambda p, empty: {branch: rec} if p == agents.reviews_path() else real(p, empty)
 why = agents.review_problem(branch)
 if why: print(why, file=sys.stderr); sys.exit(1)
+agents.read_json = real
+os.chdir(caller)
+agents.write_json = lambda *a, **k: None
+agents.log = lambda *a, **k: None
+if ask_who == '1': sys.exit(agents.main(['reviewed', branch, report, commit]))
 '''
 
 
-def check_agents(report, branch, commit):
-    rc, out, err = run([sys.executable, '-c', PROBE, str(report), branch, commit], 'the check of scripts/agents.py')
-    if rc: raise Stop('scripts/agents.py would not accept this review: ' + ' | '.join((err or out).strip().splitlines()[-4:])[:700], 1 if rc == 1 else 2)
+def recorded(branch, rev, sha):
+    import agents
+    rec = agents.read_json(agents.reviews_path(), {}).get(branch) or {}
+    return rec.get('commit') == rev and rec.get('sha256') == sha and os.path.isfile(rec.get('report', ''))
+
+
+def check_agents(report, branch, commit, ask_who):
+    """-> True when the one running this may record the review; False when agents.py says it would be a review of their own work."""
+    rc, out, err = run([sys.executable, '-c', PROBE, str(report), branch, commit, str(ROOT), '1' if ask_who else '0'], 'the check of scripts/agents.py', cwd=CALLER)
+    if not rc: return True
+    words = ' | '.join((err or out).strip().splitlines()[-4:])[:700]
+    if rc == 1 and 'own work' in words: return False
+    raise Stop('scripts/agents.py would not accept this review: ' + words, 1 if rc == 1 else 2)
+
+
+def check_green(rev, sha):
+    """Tests passed on the reviewed commit, or on HEAD as it was before this script added its own commits (scripts/green.py)."""
+    import green
+    base = next((c for c in git('rev-list', '--max-count=20', 'HEAD').split() if f'After-pass: {sha[:12]}' not in git('log', '-1', '--format=%B', c)), 'HEAD')
+    said = []
+    for c in dict.fromkeys([git('rev-parse', base), rev]):
+        ok, why = green.proof(c, ROOT)
+        if ok: print(f'  2 {why}'); return
+        said.append((ok, why))
+    unknown = any(ok is None for ok, _ in said)
+    raise Stop(('cannot tell whether the tests passed: ' if unknown else 'no proof that the tests passed: ') + '; '.join(w for _, w in said)
+               + f'. Run: python3 pipeline/cloud_checks.py suite --commit {git("rev-parse", base)} --shards 2', 2 if unknown else 1)
 
 
 def generators():
@@ -188,7 +216,7 @@ def commit(files, message, sha):
     must(['git', '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', msg, '--', *files], 'git commit (its hooks included)')
 
 
-def step_save(report, area, sha, dest):
+def step_save(report, area, sha, dest, change):
     import fix_rounds
     rel = str(dest.relative_to(ROOT))
     log = ROOT / LOG
@@ -199,16 +227,14 @@ def step_save(report, area, sha, dest):
     else:
         mark('save', sha)
         if dest.is_file() and dest.read_bytes() != report.read_bytes(): dest.unlink()      # our own half-written copy
-        print(must([sys.executable, 'scripts/review.py', 'save', 'code', str(report), '--area', area], 'review.py save code').rstrip())
+        cmd = [sys.executable, 'scripts/review.py', 'save', 'code', str(report), '--area', area] + (['--change', change] if change else [])
+        print(must(cmd, 'review.py save code').rstrip())
     commit([f for f in dirty() if f in (rel, LOG)], f'{area}: review PASS saved and logged', sha)
 
 
-def step_record(branch, saved, rev):
-    import agents
-    rec = agents.read_json(agents.reviews_path(), {}).get(branch) or {}
-    if rec.get('commit') == rev and rec.get('sha256') == agents.sha256(str(saved)) and os.path.isfile(rec.get('report', '')):
-        print('  4 review already recorded'); return
-    print(must([sys.executable, 'scripts/agents.py', 'reviewed', branch, str(saved), rev], 'agents.py reviewed').rstrip())
+def step_record(branch, saved, rev, sha):
+    if recorded(branch, rev, sha): print('  4 review already recorded'); return
+    print(must([sys.executable, str(ROOT / 'scripts/agents.py'), 'reviewed', branch, str(saved), rev], 'agents.py reviewed', cwd=CALLER).rstrip())
 
 
 def retro_done(branch, a):
@@ -236,7 +262,9 @@ def step_retro(branch, a, sha, gens, resumed):
     f = ROOT / 'learning/retros' / (branch.replace('/', '-') + '.jsonl')
     if f.is_file() and f.read_bytes() and not f.read_bytes().endswith(b'\n'):      # a half-written last line would swallow the next retro
         f.write_bytes(f.read_bytes() + b'\n')
-    if retro_done(branch, a): print('  5 retro already filed for this work')
+    if retro_done(branch, a):
+        print('  5 retro already filed for this work')
+        if not dirty(): return      # its commit holds the learning pages too: nothing to make again
     else:
         cmd = [sys.executable, 'scripts/retro.py', f'--task={a.task}', '--outcome=success', f'--agent={a.agent}']
         cmd += [f'--gotcha={g}' for g in a.gotcha] + ([f'--went-well={a.went_well}'] if a.went_well else [])
@@ -252,12 +280,16 @@ def step_retro(branch, a, sha, gens, resumed):
     mark('check', sha)      # from here a changed record page (say a fixed session note) is committed, never put back
 
 
-def finish(branch):
+def finish(branch, left):
     out = run(queued(sys.executable, 'scripts/handoff_check.py', '--before-push'), 'handoff_check.py')
     if out[0]: raise Stop('the hand-off check failed; nothing was pushed: ' + ' | '.join(l.strip() for l in (out[1] + out[2]).splitlines() if 'FAIL' in l or 'Error' in l)[:900])
     head = git('rev-parse', 'HEAD')
     if remote_head(branch) != head: must(['git', 'push', '-q', 'origin', f'HEAD:refs/heads/{branch}'], 'git push', PUSH)
     if remote_head(branch) != head or dirty(): raise Stop(f'after the push, origin/{branch} is not at a clean HEAD {head[:8]}: not ready')
+    journal_path().unlink(missing_ok=True)
+    if left:
+        print(f'NOT READY YET: {branch} {head}. All done except recording the review: that would be a review of your own work.\nThe main chat runs:\n  {left}')
+        return 3
     line = f'READY TO SHIP {branch} {head}'
     queue = pathlib.Path(git('rev-parse', '--git-common-dir'))
     queue = (ROOT / queue if not queue.is_absolute() else queue) / 'ready_to_ship'
@@ -266,31 +298,62 @@ def finish(branch):
         fcntl.flock(fh, fcntl.LOCK_EX)
         old = fh.read()
         if line not in old.splitlines(): fh.write(('\n' if old and not old.endswith('\n') else '') + line + '\n')
-    journal_path().unlink(missing_ok=True)
     print(line)
+    return 0
+
+
+def main_chat_command(a, dest, rev):
+    main = git('worktree', 'list', '--porcelain').splitlines()[0].removeprefix('worktree ')
+    agents_py = shlex.quote(str(ROOT / 'scripts/agents.py'))
+    cmd = ['bash', str(ROOT / 'scripts/after_pass.sh'), str(dest), '--work-copy', str(ROOT), '--commit', rev, '--task', a.task, '--agent', a.agent]
+    cmd += ['--change', a.change] if a.change else []
+    return f'cd {shlex.quote(main)} && AGENT_ID=$(python3 {agents_py} whoami) ' + shlex.join(cmd)
 
 
 def parse(argv):
     ap = argparse.ArgumentParser(prog='bash scripts/after_pass.sh', description='After a fresh review PASSED: check, save, record, retro, push, queue (docs/AFTER_PASS.md).')
     ap.add_argument('report'); ap.add_argument('--area', default=''); ap.add_argument('--task', required=True); ap.add_argument('--agent', default='')
+    ap.add_argument('--change', default=''); ap.add_argument('--work-copy', default='')
     ap.add_argument('--gotcha', action='append', default=[]); ap.add_argument('--went-well', default=''); ap.add_argument('--commit', default=''); ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args(argv)
     if not a.task.strip() or '\n' in a.task: raise Stop('--task must be one line of words')
+    if a.change and not re.fullmatch(r'[A-Za-z0-9._-]+', a.change): raise Stop('--change is one word of letters, digits, . _ -')
     if not a.agent.strip(): raise Stop('--agent <name> is required: a retro lesson with no agent name fails the ship later')
     return a
 
 
+def common_dir(d):
+    rc, out, _ = run(['git', 'rev-parse', '--git-common-dir'], 'git rev-parse', cwd=d)
+    return os.path.realpath(os.path.join(d, out.strip())) if rc == 0 else None
+
+
+def work_copy(given):
+    """Sets ROOT and CALLER. Without --work-copy both are the copy this script is in."""
+    global ROOT, CALLER
+    if not given: CALLER = ROOT; return
+    here = pathlib.Path.cwd()
+    rc, out, err = run(['git', 'rev-parse', '--show-toplevel'], 'git rev-parse', cwd=(here / given) if os.path.isdir(here / given) else '/')
+    if rc or not os.path.isdir(here / given): raise Stop(f'--work-copy {given} is not a work copy')
+    ROOT, CALLER = pathlib.Path(out.strip()), here
+    if common_dir(str(here)) != common_dir(str(ROOT)) or common_dir(str(ROOT)) is None:
+        raise Stop(f'run this from a work copy of the same clone as {ROOT} (yours is {here}): the record of reviews lives there')
+
+
 def main(argv):
     a = parse(argv)
+    report = pathlib.Path.cwd() / a.report      # relative to where the caller stands, before anything moves
+    work_copy(a.work_copy)
     missing = [n for n in NEEDS if not (ROOT / 'scripts' / n).is_file()]
     if missing: raise Stop('this copy lacks scripts/' + ', scripts/'.join(missing) + ': the checks cannot run', 2)
     os.chdir(ROOT)
-    report = pathlib.Path(a.report) if os.path.isabs(a.report) else pathlib.Path(os.environ.get('PWD') or ROOT) / a.report
+    sys.path.insert(0, str(ROOT / 'scripts'))
     report = report.resolve()
     # 1: the report
     area = check_report(report, a.area)
     import fix_rounds, evals
     if a.agent not in evals.specialists(): raise Stop(f'--agent "{a.agent}" is not a specialist in evals/levels.yaml ({", ".join(sorted(evals.specialists()))})')
+    takes_change = '--change' in (ROOT / 'scripts/review.py').read_text()
+    if takes_change and not a.change: raise Stop('--change <id> is required: this copy\'s review.py counts review rounds per change')
     # 2: the work copy
     branch = git('branch', '--show-current')
     if not branch or branch in ('main', 'master'): raise Stop(f'you are on {branch or "no branch"}: work on the reviewed branch')
@@ -299,25 +362,30 @@ def main(argv):
     except OSError: raise Stop('another after_pass run is at work in this work copy')
     sha = fix_rounds.file_sha(report)
     dest = ROOT / fix_rounds.REVIEWS / report.name
+    rel = str(dest.relative_to(ROOT))
     files = dirty()
-    resumed = leftovers(journal(), files, report, sha, str(dest.relative_to(ROOT))) if files else None
+    resumed = leftovers(journal(), files, report, sha, rel) if files else None
     if LOG not in files: fix_rounds.rows()      # a damaged log refuses here, not after a write
     check_pushed(branch, sha)
-    if dest.is_file() and dest.read_bytes() != report.read_bytes() and str(dest.relative_to(ROOT)) not in files:
-        raise Stop(f'{dest.relative_to(ROOT)} already holds another report: give this one its own name')
+    if dest.is_file() and dest.read_bytes() != report.read_bytes() and rel not in files:
+        raise Stop(f'{rel} already holds another report: give this one its own name')
     rev = reviewed_commit(report, a.commit)
-    check_agents(report, branch, rev)
-    must([sys.executable, 'scripts/agents.py', 'hook-commit'], 'the commit check (agents.py hook-commit): you could not commit here')
+    can_record = check_agents(report, branch, rev, not recorded(branch, rev, sha))
+    check_green(rev, sha)
+    saved = not files and dest.is_file() and any(r['event'] == 'review' and r['sha'] == sha for r in fix_rounds.rows())
+    if not (saved and retro_done(branch, a)):      # something will be committed here: could this caller commit?
+        must([sys.executable, 'scripts/agents.py', 'hook-commit'], 'the commit check (agents.py hook-commit): you cannot commit in this work copy (let its builder run this first, or take the lead)')
     gens = generators()
+    if a.change and not takes_change: print('  note: this review.py does not take --change yet, so it is not passed on')
     if a.dry_run:
-        print(f'dry run: every check passed ({branch}, reviewed {rev[:8]}, area {area}). A real run saves the review, records it, files the retro, runs {len(gens)} generators, pushes and queues. Nothing was written.')
+        who = 'records it' if can_record else 'leaves the recording to the main chat'
+        print(f'dry run: every check passed ({branch}, reviewed {rev[:8]}, area {area}). A real run saves the review, {who}, files the retro, runs {len(gens)} generators, pushes and queues. Nothing was written.')
         return 0
     print(f'after_pass: {branch}, reviewed {rev[:8]}, area {area}: checks passed')
-    step_save(report, area, sha, dest)
-    step_record(branch, dest, rev)
+    step_save(report, area, sha, dest, a.change if takes_change else '')
+    if can_record: step_record(branch, dest, rev, sha)
     step_retro(branch, a, sha, gens, resumed)
-    finish(branch)
-    return 0
+    return finish(branch, '' if can_record else main_chat_command(a, dest, rev))
 
 
 if __name__ == '__main__':

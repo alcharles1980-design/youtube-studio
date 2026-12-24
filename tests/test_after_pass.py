@@ -6,6 +6,9 @@ import hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COPY = ['scripts', 'pipeline/qa', 'ops/fix_areas.yaml', 'learning/retro.schema.json', 'evals/levels.yaml']
 TASK = 'the change under test'
+# once review.py counts rounds per change it requires --change: every run below then states one
+TAKES = '--change' in (ROOT / 'scripts/review.py').read_text()
+CHANGE = ['--change', 'thing'] if TAKES else []
 
 
 def clean_env(**extra):
@@ -39,12 +42,24 @@ class Box:
         put(self.work / 'scripts/handoff_check.py', f'import pathlib, sys\nif pathlib.Path({str(self.td / "handoff_fails")!r}).exists(): print("FAIL session: no next step"); sys.exit(1)\n')
         put(self.work / 'ops/fix_rounds.csv', 'date,area,event,real,findings,source,sha\n')
         put(self.work / 'channel/SCRIPT_FLAWS.md', '| ID | flaw |\n|---|---|\n| P' + '1 | slow |\n')
-        put(self.work / 'code.py', 'a = 1\n'); put(self.work / '.gitignore', '__pycache__/\nlearning/QUEUE.md\nlearning/REPORT.md\n')
+        put(self.work / 'code.py', 'a = 1\n'); put(self.work / '.gitignore', '__pycache__/\nlearning/QUEUE.md\nlearning/REPORT.md\nWORK/\n')
         self.g('init', '-q', '-b', 'main'); self.g('config', 'core.hooksPath', self.td / 'hooks')
         self.save('base'); self.g('remote', 'add', 'origin', self.bare); self.g('push', '-q', 'origin', 'main')
         self.g('switch', '-q', '-c', 'feat/x'); put(self.work / 'code.py', 'a = 2\n'); self.save('change')
         self.g('push', '-q', 'origin', 'feat/x')
         self.sha = self.g('rev-parse', 'HEAD')
+        put(self.td / 'gh', '#!/bin/sh\ncat "$(dirname "$0")/gh.json"\n'); (self.td / 'gh').chmod(0o755)
+        put(self.td / 'gh.json', '{"workflow_runs": []}')
+        self.green()
+
+    def green(self, sha=None, **result):
+        sha = sha or self.g('rev-parse', 'HEAD')
+        put(self.work / 'WORK/cloud_checks/checks' / sha / 'suite/result.json', json.dumps({'ok': True, 'faults': [], 'check': 'suite', **result}))
+
+    def push_change(self, rel, text, green=True):
+        put(self.work / rel, text); self.save('change ' + rel); self.g('push', '-q', 'origin', 'feat/x')
+        self.sha = self.g('rev-parse', 'HEAD')
+        if green: self.green()
 
     def g(self, *a, cwd=None):
         r = sh(cwd or self.work, 'git', *a); assert r.returncode == 0, (a, r.stderr); return r.stdout.strip()
@@ -58,8 +73,11 @@ class Box:
         return p
 
     def run(self, report=None, *extra, agent='render-engineer', **env):
-        args = [report or self.report(), '--task', TASK] + (['--agent', agent] if agent else []) + list(extra)
-        return sh(self.work, 'bash', 'scripts/after_pass.sh', *args, env=clean_env(**env))
+        args = [report or self.report(), '--task', TASK] + (['--agent', agent] if agent else []) + (list(extra) if '--change' in extra else CHANGE + list(extra))
+        return sh(self.work, 'bash', 'scripts/after_pass.sh', *args, env=self.env(**env))
+
+    def env(self, **e):
+        return clean_env(**{'GH': str(self.td / 'gh'), 'SHIP_REPO': 'o/r', **e})
 
     def common(self):
         return self.work / '.git'
@@ -221,17 +239,105 @@ def test_on_main(b):
     refused(b, lambda: b.run(), 'you are on main')
 
 
-def test_a_builder_cannot_record_its_own_review(b):
+def builder_setup(b):
     wt = b.td / 'lead'; b.g('worktree', 'add', '-q', '--detach', wt)
     me = sh(wt, sys.executable, b.work / 'scripts/agents.py', 'whoami').stdout.strip()
-    r = sh(wt, sys.executable, b.work / 'scripts/agents.py', 'register', 'builder-1', '--role', 'builder', '--parent', me, '--worktree', b.work, env=clean_env(AGENT_ID=me))
+    r = sh(wt, sys.executable, b.work / 'scripts/agents.py', 'register', 'builder-1', '--role', 'builder', '--parent', me, '--worktree', b.work, '--area', 'memory/MEMORY.md', 'evals/INBOX.md', env=clean_env(AGENT_ID=me))
     assert r.returncode == 0, r.stderr
-    folder = sh(b.work, sys.executable, 'scripts/agents.py', 'whoami').stdout.strip()
-    for who in ({}, {'AGENT_ID': 'builder-1'}, {'AGENT_ID': folder}, {'AGENT_ID': 'main-made-up'}):
-        refused(b, lambda: b.run(**who), 'would not accept')
-    # the one who holds the lead may
+    return wt, me, sh(b.work, sys.executable, 'scripts/agents.py', 'whoami').stdout.strip()
+
+
+def not_recorded(b, r):
+    assert r.returncode == 3 and 'NOT READY YET' in r.stdout and 'READY TO SHIP' not in r.stdout, r.stdout + r.stderr
+    assert not (b.common() / 'agents/reviews.json').exists() and not b.queue()
+
+
+def test_a_builder_cannot_record_its_own_review(b):
+    wt, me, folder = builder_setup(b)
+    # its own id, or the folder's chat id: everything else is done, the recording is left, and nothing says ready
+    not_recorded(b, b.run(AGENT_ID='builder-1'))
+    assert b.rows() == 1 and b.retros() == 1
+    head = b.g('rev-parse', 'HEAD')
+    r = b.run(AGENT_ID=folder); not_recorded(b, r)
+    assert b.g('rev-parse', 'HEAD') == head
+    # no id, or a made-up one, from the builder's folder: the same
+    for who in ({}, {'AGENT_ID': 'main-made-up'}):
+        not_recorded(b, b.run(**who))
+    # the main chat that does not say who it is gets agents.py's own refusal
+    r = sh(wt, 'bash', b.work / 'scripts/after_pass.sh', b.report(), '--work-copy', b.work, '--task', TASK, '--agent', 'render-engineer', *CHANGE, env=b.env())
+    assert r.returncode == 1 and 'would not accept' in r.stderr and not b.queue(), r.stdout + r.stderr
+    # the main chat runs the printed command from its own folder: recorded, no commit, ready
+    cmd = b.run(AGENT_ID=folder).stdout.split('The main chat runs:\n', 1)[1].strip()
+    assert cmd.startswith(f'cd {b.work} && ') and '--work-copy' in cmd, cmd
+    cmd = cmd.replace(f'cd {b.work} && ', f'cd {wt} && ', 1)      # here the clone's first folder is the builder's own
+    r = sh(wt, 'bash', '-c', cmd, env=b.env())
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert b.queue() == [f'READY TO SHIP feat/x {head}'] and b.g('rev-parse', 'HEAD') == head
+    assert json.loads((b.common() / 'agents/reviews.json').read_text())['feat/x']['by'] == me
+    # once it is recorded, the builder's next run is simply ready
+    r = b.run(AGENT_ID=folder); assert r.returncode == 0 and b.queue() == [f'READY TO SHIP feat/x {head}'], r.stdout + r.stderr
+
+
+def test_the_main_chat_cannot_commit_in_a_builders_copy_without_the_lead(b):
+    wt, me, folder = builder_setup(b)
+    rep = b.report()
+    go = lambda: sh(wt, 'bash', b.work / 'scripts/after_pass.sh', rep, '--work-copy', b.work, '--task', TASK, '--agent', 'render-engineer', *CHANGE, env=b.env(AGENT_ID=me))
+    refused(b, go, 'you cannot commit in this work copy')
     assert sh(wt, sys.executable, b.work / 'scripts/agents.py', 'lead').returncode == 0
-    ready(b, b.run(AGENT_ID=me))
+    ready(b, go())
+
+
+def test_work_copy_must_be_of_this_clone(b):
+    rep = b.report()
+    go = lambda cwd, w: lambda: sh(cwd, 'bash', b.work / 'scripts/after_pass.sh', rep, '--work-copy', w, '--task', TASK, '--agent', 'render-engineer', *CHANGE, env=b.env())
+    refused(b, go(b.td, b.work), 'same clone')
+    refused(b, go(b.work, b.td / 'nowhere'), 'not a work copy')
+    refused(b, go(b.work, b.td), 'not a work copy')
+
+
+def test_proof_of_green(b):
+    shutil.rmtree(b.work / 'WORK')
+    refused(b, lambda: b.run(), 'no proof that the tests passed')
+    b.green(ok=False); refused(b, lambda: b.run(), 'no proof')
+    b.green(faults=['shard 4 missing']); refused(b, lambda: b.run(), 'no proof')
+    b.green(check='tests'); refused(b, lambda: b.run(), 'no proof')
+    put(b.work / 'WORK/cloud_checks/checks' / b.sha / 'suite/result.json', 'half'); refused(b, lambda: b.run(), 'no proof')
+    shutil.rmtree(b.work / 'WORK'); b.green(b.g('rev-parse', 'main')); refused(b, lambda: b.run(), 'no proof')      # another tree
+    run = {'name': 'validate-agent-team', 'status': 'completed', 'conclusion': 'failure', 'id': 7, 'created_at': '2'}
+    put(b.td / 'gh.json', json.dumps({'workflow_runs': [run, {**run, 'conclusion': 'success', 'created_at': '1'}]}))
+    refused(b, lambda: b.run(), 'no proof')      # the newest run is red
+    put(b.td / 'gh.json', 'not json'); refused(b, lambda: b.run(), 'cannot tell', code=2)
+    refused(b, lambda: b.run(GH='/bin/false'), 'cannot tell', code=2)
+    refused(b, lambda: b.run(GH=str(b.td / 'no-such-gh')), 'cannot tell', code=2)
+    put(b.td / 'gh.json', json.dumps({'workflow_runs': [{**run, 'conclusion': 'success'}]}))
+    ready(b, b.run())
+
+
+def test_green_command(b):
+    g = lambda *a: sh(b.work, sys.executable, 'scripts/green.py', *a, env=b.env())
+    assert g().returncode == 0 and g('main').returncode == 1 and g('nonsense').returncode == 2
+
+
+def test_change_id(b):
+    refused(b, lambda: b.run(None, '--change', 'two words'), 'one word')
+    if TAKES:
+        r = sh(b.work, 'bash', 'scripts/after_pass.sh', b.report(), '--task', TASK, '--agent', 'render-engineer', env=b.env())
+        assert r.returncode == 1 and '--change <id> is required' in r.stderr, r.stdout + r.stderr
+    else:
+        r = b.run(None, '--change', '163'); assert 'does not take --change yet' in r.stdout, r.stdout
+        ready(b, r)
+
+
+def test_change_id_is_passed_when_review_py_takes_it(b):
+    if TAKES: ready(b, b.run(None, '--change', 'thing')); return      # the real tool takes it: every other test goes through it
+    stand_in = ('import sys, pathlib\n# usage: save code REPORT --area A --change C\n'
+                f'pathlib.Path({str(b.td / "args")!r}).write_text(" ".join(sys.argv[1:]))\nsys.argv = sys.argv[:-2]\n'
+                'sys.path.insert(0, "scripts"); import runpy; runpy.run_path("scripts/review_real.py", run_name="__main__")\n')
+    shutil.move(b.work / 'scripts/review.py', b.work / 'scripts/review_real.py')
+    b.push_change('scripts/review.py', stand_in)
+    refused(b, lambda: b.run(), '--change <id> is required')
+    ready(b, b.run(None, '--change', 'thing'))
+    assert (b.td / 'args').read_text().endswith('--area status --change thing')
 
 
 def test_the_checks_cannot_run(b):
@@ -240,7 +346,7 @@ def test_the_checks_cannot_run(b):
 
 
 def test_no_generator_list(b):
-    put(b.work / 'scripts/ship.sh', 'nothing here\n'); b.save('ship'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    b.push_change('scripts/ship.sh', 'nothing here\n')
     refused(b, lambda: b.run(), 'GENERATORS', code=2)
 
 
@@ -251,7 +357,7 @@ def test_report_missing_or_unreadable(b):
 
 
 def test_the_name_already_holds_another_report(b):
-    put(b.work / 'docs/reviews/thing_review1.md', 'another\n'); b.save('other'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    b.push_change('docs/reviews/thing_review1.md', 'another\n')
     refused(b, lambda: b.run(), 'holds another report')
 
 
@@ -319,7 +425,7 @@ def test_killed_while_the_learning_pages_were_being_written(b):
                     'if not once.exists():\n    once.touch()\n    pathlib.Path("memory").mkdir(exist_ok=True); pathlib.Path("memory/MEMORY.md").write_text("HALF")\n'
                     f'    os.system({b.kill_line()!r})\n    sys.exit(1)\n'
                     'sys.path.insert(0, "scripts"); runpy.run_path("scripts/learn_real.py", run_name="__main__")\n')
-    b.save('learn that dies'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    b.save('learn that dies'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD'); b.green()
     killed(b, b.run(None, '--gotcha', 'two processors only'))
     assert b.retros() == 1 and (b.work / 'memory/MEMORY.md').read_text() == 'HALF'
     ready(b, b.run(None, '--gotcha', 'two processors only'))
@@ -347,7 +453,7 @@ def test_push_refused_then_allowed(b):
 
 
 def test_a_step_that_fails_stops_there(b):
-    put(b.work / 'scripts/gen.py', 'import sys; print("broken generator"); sys.exit(3)\n'); b.save('g'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    b.push_change('scripts/gen.py', 'import sys; print("broken generator"); sys.exit(3)\n')
     r = b.run()
     assert r.returncode == 1 and 'broken generator' in r.stderr and not b.queue(), r.stdout + r.stderr
     put(b.work / 'code.py', 'a = 9\n')
@@ -362,7 +468,7 @@ def test_origin_does_not_hold_what_was_pushed(b):
 
 
 def test_a_generator_that_writes_elsewhere(b):
-    put(b.work / 'scripts/gen.py', 'open("code.py", "w").write("a = 7\\n")\n'); b.save('g'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    b.push_change('scripts/gen.py', 'open("code.py", "w").write("a = 7\\n")\n')
     r = b.run()
     assert r.returncode == 1 and 'not records' in r.stderr and not b.queue() and 'code.py' in b.g('status', '--porcelain'), r.stdout + r.stderr
 
