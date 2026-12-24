@@ -323,7 +323,15 @@ def read_block(lines, tag, nonce):
     return res, None, at
 
 
-def collect_log(api, rec, nonce, folder):
+def unbound(res, rec, check, sha):
+    """why this result may not stand for this run ('' when it may): it names the commit, check and key it judged, and only a job that ended COMPLETED can PASS"""
+    wrong = [n for n, v in (('commit', sha), ('check', check), ('key', rec['key'])) if res.get(n) != v]
+    if wrong: return f"the result in the job log names another {', '.join(wrong)}"
+    if res.get('ok') and rec.get('stage') != 'COMPLETED': return f"the job log says PASS but the job ended {rec.get('stage')}"      # a test that kills the job could leave a block it printed
+    return ''
+
+
+def collect_log(api, rec, nonce, check, sha, folder):
     """the result of a job that printed it -> (result, folder). Reads only; a run is never closed as empty from here, because a short read looks the same."""
     lines = []; why = ''
     for pause, last in LOG_TRIES:
@@ -331,6 +339,7 @@ def collect_log(api, rec, nonce, folder):
         try: lines = [str(l).rstrip() for l in api.fetch_job_logs(job_id=rec['job_id'], **({'tail': last} if last else {}))]
         except Exception as e: why = f'the job log could not be fetched ({type(e).__name__})'; continue
         res, why, at = read_block(lines, rec['tag'], nonce)
+        if res and (why := unbound(res, rec, check, sha)): res = None
         if res:
             folder.mkdir(parents=True, exist_ok=True)
             paidjob.atomic(folder / 'log.txt', '\n'.join(lines[:at]) + '\n')
@@ -346,7 +355,7 @@ def collect(api, rec, check, sha):
     """the result of this run (from the job's log, or result.json, log.txt and the pack from the dataset) -> (result, local folder); NoVerdict when there is none"""
     base = ROOT / 'WORK/cloud_checks'; d = f'checks/{sha}/{check}'
     nonce = nonce_of(api, rec)
-    if nonce: return collect_log(api, rec, nonce, base / d)
+    if nonce: return collect_log(api, rec, nonce, check, sha, base / d)
     from huggingface_hub import hf_hub_download, snapshot_download
     res = None; gone = False
     try:

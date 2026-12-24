@@ -37,6 +37,7 @@ class HfApi:
         if kind == 'none' or 'nonce' not in s: return ['the container ran out of memory']
         ns = {'__name__': 'in_job'}; exec(compile(j['command'][3], 'run_check', 'exec'), ns)
         res = _result(kind, s)
+        if damage.startswith('other-'): res[damage[6:]] = 'x' * 40
         if damage in ('order', 'cut'):      # several payload lines: text that does not compress
             import hashlib
             res['steps'] = res['steps'] + [dict(name='big', rc=0, ok=True, seconds=1.0, failing=[hashlib.sha256(str(i).encode()).hexdigest() for i in range(80)])]
@@ -282,6 +283,15 @@ def test_an_unreadable_log_result_is_no_verdict_and_costs_nothing():
     expect(rc == 0 and len(R.jobs()) == 2, f'--again after a result that stayed unreadable launches one new job: rc {rc}, {len(R.jobs())}: {out[-500:]}')
     R = Repo(); R.set('stage', 'ERROR'); R.set('result', 'setup'); rc, out = R.tests()
     expect(rc == 2 and 'NO VERDICT' in out and 'apt failed' in out, f'a job that ended in error still says why: rc {rc}: {out[-500:]}')
+
+
+def test_a_log_result_is_bound_to_its_commit_check_key_and_job():
+    for field in ('commit', 'check', 'key'):
+        R = Repo(); R.set('damage', 'other-' + field); rc, out = R.tests()
+        expect(rc == 2 and f'names another {field}' in out and 'PASS:' not in out and len(R.jobs()) == 1, f'another {field}: no verdict: rc {rc}: {out[-600:]}')
+    for stage in ('ERROR', 'CANCELED'):
+        R = Repo(); R.set('stage', stage); rc, out = R.tests()
+        expect(rc == 2 and f'the job ended {stage}' in out and 'PASS:' not in out, f'a PASS printed by a job that ended {stage} is no verdict: rc {rc}: {out[-600:]}')
 
 
 def test_a_run_of_the_older_program_is_read_from_the_dataset():
