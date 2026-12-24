@@ -65,13 +65,14 @@ Dated lines (17 Dec 2026 ET, agent audit):
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
 - [ ] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)
-- [ ] Hook voiced: passages joined (V13, on Albert's yes), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER?
+- [ ] Hook voiced: passages joined (V13, the standard since 19 Dec 2026), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER?
 - [ ] `visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (chart_complete)
 - [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening` made `WORK/opening-test.mp4`
 - [ ] Fresh opening review (`python3 scripts/review.py launch opening content/<folder>`, then `review.py save opening content/<folder>`): REAL findings fixed
 - [ ] `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace, loudness)
   (Dated line, 15 Dec 2026 ET: `pre_albert.py` also refuses a video file that is not listed in `media.json` with its sha256 and not on Hugging Face.)
 - [ ] Contact sheet (`WORK/opening-test-contact.jpg`, a still every second) looked at, and the piece listened to once, before it is sent
+- [ ] **render-engineer** The outline and the opening sent to him for information, not for approval (when his topic message is on record): name `outline.md` and the opening file in the handoff note; the main chat sends them with `python3 scripts/deliver.py content/<folder> --file WORK/opening-test.mp4 --name opening-v1-phone.mp4`; tick when sent, no reply is needed (with no topic message: [~] n/a, the approval request carries both)
 - [ ] **Albert approved the opening** (date; his own words only tick this box)
 
 ## 5. Lines (gate 5)

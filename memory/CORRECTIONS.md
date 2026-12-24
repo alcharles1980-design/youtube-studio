@@ -35,6 +35,8 @@ way a new line reaches part 1.
 - 2026-12-22 · rule NEW · "We need everything that can possibly be worked on the cloud to be moved on to there at the optimal number of CPUs and GPUs, and we need to make sure we have a systematic way of working to ensure no errors, bugs or flaws ... and that we are able to track every stage and optimize every task and element that goes into it. So you need to make sure you are always researching and studying as we progress." · source: memory/DECISIONS.md:146
 - 2026-12-22 · decision NEW · "1. Yes" (to: may I turn on GitHub auto-merge and branch protection on main) · source: memory/DECISIONS.md:147
 - 2026-12-22 · decision NEW · "After v5 (Recommended)" (dashboard and multi-provider layer move to after SpaceX v5) · source: memory/DECISIONS.md:148
+- 2026-12-23 · flaw NEW · "yes, you can work on that provision for the first version." · source: memory/DECISIONS.md line 154 _(retro 4a6a10349fd0, ops/failure-ladder)_
+- 2026-12-23 · flaw NEW · "YES is the answer" · source: memory/DECISIONS.md line 161 _(retro 5e6105cd6a0c, ops/failure-ladder)_
 
 ## What Albert said, in our words (his exact words were not saved)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
