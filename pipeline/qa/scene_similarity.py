@@ -76,12 +76,15 @@ def store(path, vec, cache):
     cache = pathlib.Path(cache); cache.mkdir(parents=True, exist_ok=True); np.save(cache / f'{file_sha(path)}.npy', np.asarray(vec, dtype=np.float32))
 
 
-def dinov2_embedder(model='facebook/dinov2-small'):  # pragma: no cover - the real model; reached only by the command line (--embed)
+REVISION = 'ed25f3a31f01632728cabb09d1542f84ab7b0056'      # facebook/dinov2-small; the cloud job fetches this one (run_check.py SCENES_REV)
+
+
+def dinov2_embedder(model='facebook/dinov2-small', revision=REVISION):  # pragma: no cover - the real model; reached only by the command line (--embed)
     """-> embed(paths) -> array (n, d): DINOv2 small CLS vectors on the CPU. Imports torch and transformers here and nowhere else; downloads the model once."""
     import torch
     from PIL import Image
     from transformers import AutoImageProcessor, AutoModel
-    proc = AutoImageProcessor.from_pretrained(model); net = AutoModel.from_pretrained(model).eval()
+    proc = AutoImageProcessor.from_pretrained(model, revision=revision); net = AutoModel.from_pretrained(model, revision=revision).eval()
     def embed(paths, batch=16):
         out = []
         for i in range(0, len(paths), batch):

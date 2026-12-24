@@ -15,6 +15,20 @@ import pic_common as pc
 
 REPO, REVISION = 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523'
 CACHE = pc.CACHE / 'note_match'
+PINS = pc.ROOT / 'requirements-picture-checks.txt'
+
+
+def pins():
+    """-> {package: version} of the runtime the scores depend on (onnxruntime 1.29 and 1.23 judged the same pictures differently): one file for local and cloud"""
+    return dict(re.findall(r'(?m)^([\w-]+)==([\w.+]+)', PINS.read_text()))
+
+
+def require_pins():
+    import importlib.metadata as md
+    for name, want in pins().items():
+        try: have = md.version(name)
+        except md.PackageNotFoundError: have = 'not installed'
+        if have != want: raise RuntimeError(f'the picture-against-note model needs {name}=={want} (this has {have}): pip install -r requirements-picture-checks.txt')
 
 
 def clean_notes(notes):
@@ -28,6 +42,7 @@ def clean_notes(notes):
 
 def clip_embedders():  # pragma: no cover - the real model; tests inject vectors
     """-> (images(paths) -> (n, d), texts(strings) -> (n, d)), unit vectors."""
+    require_pins()
     try:
         import numpy as np, onnxruntime as ort
         from PIL import Image
@@ -55,10 +70,10 @@ def clip_embedders():  # pragma: no cover - the real model; tests inject vectors
 
 
 def key(video):
-    """the cache key: the pictures' bytes, the notes and the model."""
+    """the cache key: the pictures' bytes, the notes, the model and its pinned runtime."""
     pics = pc.pictures(video); notes = clean_notes(pc.notes(video))
     rows = [[i, pc.sha(pics[i]), notes[i]] for i in sorted(notes) if i in pics]
-    return hashlib.sha256(json.dumps([REVISION, rows]).encode()).hexdigest(), [r[0] for r in rows], notes
+    return hashlib.sha256(json.dumps([REVISION, pins(), rows]).encode()).hexdigest(), [r[0] for r in rows], notes
 
 
 def score(video, embedders=None):

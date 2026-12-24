@@ -1,0 +1,4 @@
+# The runtime of the picture-against-note model (pipeline/qa/note_match.py). ONE version for local and cloud: its scores differ between versions.
+# pipeline/cloudjobs/run_check.py CLIP_PIP installs the same (tests/test_cloud_pictures.py holds them equal). note_match.py refuses any other version.
+onnxruntime==1.23.2
+tokenizers==0.22.1

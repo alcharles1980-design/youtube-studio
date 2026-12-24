@@ -12,8 +12,9 @@ mostly grass, coin edges or girders: with it, SpaceX went from 37 flagged pictur
   unasked   a real word of 4+ letters that the picture's note did not ask for (words in "quotes" in the note, or its `text:` / `allow_text:` key)
 FAIL for videos dated 2026-12-23 or later, else WARN. A reviewed false alarm goes in visuals/picture_checks_ok.yaml (pic_common.py).
 Limits (measured on SpaceX): about 3 flags in 10 are not lettering, so look at the crop; a word only one pass can read is missed; lettering under about 14 px high, curved, heavily tilted or drawn in outline is not found; a misread letter may show (HAREK reads WAREK).
-contract_check reads the cache only (.cache/ocr_pictures/<sha256>.json); a picture never read is reported, never passed."""
-import csv, difflib, io, json, os, pathlib, re, shutil, subprocess, sys
+contract_check reads the cache only (.cache/ocr_pictures/<sha256>.json); a picture never read is reported, never passed. A reading a cloud run sent back (pack/ocr_cache/) counts as cached.
+Workers: env YS_OCR_WORKERS, else every CPU the process may use."""
+import csv, difflib, io, json, math, os, pathlib, re, shutil, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pic_common as pc
@@ -164,14 +165,40 @@ def judge(spots, entry, dictionary):
 def cache_file(path): return CACHE / f'{pc.sha(path)}.v{VERSION}.json'
 
 
+def cloud_copy(name):
+    """a reading a cloud pictures run sent back with its pack (pipeline/cloud_checks.py pictures), newest first; None when there is none"""
+    found = sorted((pc.ROOT / 'WORK/cloud_checks/checks').glob(f'*/pictures-*/pack/ocr_cache/{name}'), key=lambda f: f.stat().st_mtime, reverse=True)
+    return found[0] if found else None
+
+
+def cgroup_cpus():
+    """the CPUs a container is allowed by its quota (a Hugging Face job sees all 64 of the host and may use 8); None without a quota"""
+    try:
+        quota, period = pathlib.Path('/sys/fs/cgroup/cpu.max').read_text().split()
+    except (OSError, ValueError):
+        try: quota, period = (pathlib.Path(f'/sys/fs/cgroup/cpu/cpu.cfs_{n}_us').read_text() for n in ('quota', 'period'))
+        except OSError: return None
+    try: return math.ceil(int(quota) / int(period)) if int(quota) > 0 else None
+    except ValueError: return None
+
+
+def workers():
+    """tesseract runs at once: env YS_OCR_WORKERS, else every CPU this process may use"""
+    if os.environ.get('YS_OCR_WORKERS'): return max(1, int(os.environ['YS_OCR_WORKERS']))
+    n = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else (os.cpu_count() or 1)
+    return max(1, min(n, cgroup_cpus() or n))
+
+
 def spots_of(path, read=False):
     f = cache_file(path)
-    if f.exists():
-        try: return json.loads(f.read_text())
-        except ValueError: pass
+    for g in (f, None):
+        g = g or cloud_copy(f.name)
+        if g and g.exists():
+            try: return json.loads(g.read_text())
+            except ValueError: pass
     if not read: return None
     s = read_spots(path); CACHE.mkdir(parents=True, exist_ok=True)
-    t = f.with_suffix('.tmp'); t.write_text(json.dumps(s)); os.replace(t, f)
+    t = f.with_suffix(f'.{os.getpid()}-{threading.get_ident()}.tmp'); t.write_text(json.dumps(s)); os.replace(t, f)
     return s
 
 
@@ -180,7 +207,7 @@ def findings(video, read=False):
     pics = pc.pictures(video); entries = pc.notes(video); ok = pc.exceptions(video, 'ocr')
     if read:
         if not shutil.which('tesseract'): raise RuntimeError('tesseract is not installed: apt-get install tesseract-ocr')
-        with ThreadPoolExecutor(2) as ex: list(ex.map(lambda p: spots_of(p, True), pics.values()))
+        with ThreadPoolExecutor(workers()) as ex: list(ex.map(lambda p: spots_of(p, True), pics.values()))
     out, unread = {}, []
     dictionary = words_of_dictionary() if pics else set()
     for i, p in pics.items():
