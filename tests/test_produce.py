@@ -249,7 +249,7 @@ def test_agent_stages_are_announced_and_timed_and_his_box_is_never_done_for_him(
         assert (r.d / 'content' / VIDEO / 'status.md').read_text() == before
         assert [x for x in r.times() if x['kind'] == 'ready' and x['stage'] == 'sec:7' and not x['end_utc']], r.times()
         (r.d / 'content' / VIDEO / 'status.md').write_text(before.replace('- [ ] Four', '- [x] Four'))      # the box before his is done: it is said once, and who records it
-        q = r.run(); assert f'RECORD OR ASK: his {VIDEO}' in q.stdout and 'record-topic --box opening' in q.stdout and q.stdout.count('RECORD OR ASK') == 1, q.stdout + q.stderr
+        q = r.run(); assert f'RECORD OR ASK: his {VIDEO}' in q.stdout and 'record-topic content/<folder> --box opening' in q.stdout and q.stdout.count('RECORD OR ASK') == 1, q.stdout + q.stderr
     finally: r.drop()
 
 
