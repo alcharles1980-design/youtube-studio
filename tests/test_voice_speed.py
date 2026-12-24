@@ -125,7 +125,7 @@ class Repo:
     def run(self, *a, cwd=None, **env):
         p = subprocess.run([sys.executable, *[str(x) for x in a]], capture_output=True, text=True, timeout=120, cwd=cwd or self.r, env=self.env(**env)); return p.returncode, p.stdout + p.stderr
 
-    def launch(self, *a): return self.run(self.r / 'pipeline/voice/launch_job.py', 'vr', self.lines, '--round', '--jobs-per-seed', '1', *a)
+    def launch(self, *a): return self.run(self.r / 'pipeline/voice/launch_job.py', 'vr', self.lines, '--jobs-per-seed', '1', *a)      # no --round: the default
     def collect(self, *a): return self.run(self.r / 'pipeline/voice/launch_job.py', 'vr', self.lines, '--collect', self.d / 'pick', *a)
 
     def read(self, n, d):
@@ -177,11 +177,19 @@ def test_round_end_to_end():
         d = R.d / f'takes{sd or "_base"}/wav'; d.mkdir(parents=True); dirs.append(d.parent)
         for w in works:
             for f in (w / 'wav').glob(f'[0-9][0-9][0-9]{sd}.wav'): shutil.copy(f, d / f.name)
-    rc, out = R.run(R.r / 'pipeline/voice/pick_takes.py', R.lines, R.d / 'direct', *dirs, PICK_CLOSE_MODEL='')
+    rc, out = R.run(R.r / 'pipeline/voice/pick_takes.py', '--local', 'test comparison', R.lines, R.d / 'direct', *dirs, PICK_CLOSE_MODEL='')
     expect(rc == 0, f'direct pick: {out[-1500:]}')
     if rc: return
     direct = json.load(open(R.d / 'direct/takes.json'))
     name = lambda o: pathlib.Path(o['pick']).name
+    expect(all(o['scored'] == 'cloud' for o in got) and all(o['scored'] == 'here' and o['why'] == 'test comparison' for o in direct), 'takes.json does not say where its picks were scored')
+    # scoring here never happens by itself, and never writes over cloud picks
+    before = (R.d / 'pick/takes.json').read_bytes(), [(R.d / 'pick/wav' / f'{n:03d}.wav').read_bytes() for n in range(8)]
+    rc, out = R.run(R.r / 'pipeline/voice/pick_takes.py', R.lines, R.d / 'silent', *dirs)
+    expect(rc != 0 and 'refused' in out and not (R.d / 'silent').exists() and '--local' not in out, f'a local pick without a stated reason: {rc} {out[-300:]}')
+    rc, out = R.run(R.r / 'pipeline/voice/pick_takes.py', '--local', 'try again', R.lines, R.d / 'pick', *dirs, PICK_CLOSE_MODEL='')
+    expect(rc != 0 and 'holds cloud picks' in out, f'local scoring wrote over the cloud picks: {rc} {out[-300:]}')
+    expect(before == ((R.d / 'pick/takes.json').read_bytes(), [(R.d / 'pick/wav' / f'{n:03d}.wav').read_bytes() for n in range(8)]), 'the cloud picks changed')
     expect([name(o) for o in direct] == [name(o) for o in got], f'the round picks differ from a direct run: {[name(o) for o in got]} vs {[name(o) for o in direct]}')
     expect(len({name(o).split('_')[-1] for o in got}) > 1, 'the fixture does not discriminate: every pick is the same seed')
     for a, b in zip(direct, got):
@@ -193,7 +201,7 @@ def test_round_end_to_end():
     expect(rc == 0 and len(R.rows(' ACTUAL ')) == 4 and json.load(open(R.d / 'pick/takes.json')) == got, f'collect twice: {out[-400:]}')
     rc, out = R.launch('--go')
     expect(rc == 0 and len(R.jobs()) == 4 and 'done already' in out, f'a finished round must not be launched again: {rc} {len(R.jobs())} {out[-500:]}')
-    rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--round', '--jobs-per-seed', '2', '--go')
+    rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--jobs-per-seed', '2', '--go')
     expect(rc != 0 and 'another split' in out and len(R.jobs()) == 4, f'another split of a done round would pay twice: {rc} {out[-400:]}')
 
 
@@ -205,7 +213,7 @@ def test_failed_job_is_redone_in_the_cloud_only():
     rc, out, w = R.work(jobs[3], FAKE_SCORING_DIES='1')
     expect(rc != 0 and list((R.hub / 'files' / jobs[3]['env']['VOICE_PREFIX'] / 'wav').glob('*.wav')), f'a scoring failure must fail the job after its takes are saved: {rc} {out[-600:]}')
     rc, out = R.collect('--wait')
-    expect(rc != 0 and 'no scores from vr-p04of04' in out and 'run the same --round command' in out and not (R.d / 'pick/takes.json').exists(), f'collect with a failed job: {rc} {out[-600:]}')
+    expect(rc != 0 and 'no scores from vr-p04of04' in out and 'run the same launch command with --go again' in out and not (R.d / 'pick/takes.json').exists(), f'collect with a failed job: {rc} {out[-600:]}')
     expect('local' not in out.split('COLLECT:')[-1].lower(), 'the message suggests a local run')
     rc, out = R.launch('--go')
     expect(rc == 0 and len(R.jobs()) == 5 and R.jobs()[4]['env']['VOICE_PREFIX'] == 'vr-p04of04', f'only the failed job is launched again: {rc} {len(R.jobs())} {out[-600:]}')
@@ -218,13 +226,40 @@ def test_round_money():
     R = Repo()
     rc, out = R.launch('--timeout', '14400', '--go')      # 4 jobs x 4 h x $0.40 = $6.40
     expect(rc != 0 and 'REFUSED' in out and 'whole voice round' in out and not R.jobs() and not R.rows() and not list((R.hub / 'files').iterdir()), f'a round over the run limit: {rc} {out[-600:]}')
-    rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--round', '--seeds', '2000', '--go')
+    rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--seeds', '2000', '--go')
     expect(rc != 0 and 'R13' in out and not R.jobs(), f'two takes a line is not a round: {out[-300:]}')
+    R.engine = lambda **k: (R.r / 'ops/engine.json').write_text(json.dumps(dict(dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, paid_jobs='on'), **k)))
+    R.engine(paid_jobs='off'); rc, out = R.launch('--go')
+    expect(rc != 0 and not R.jobs() and not R.rows() and not list((R.hub / 'files').iterdir()), f'paid jobs off: the round uploaded or launched: {rc} {out[-300:]}')
+    R.engine(video_budget_usd=0.5); rc, out = R.launch('--go')      # 4 jobs x $0.20 = $0.80
+    expect(rc != 0 and 'video budget' in out and '(4 voice jobs' in out and not R.jobs() and not list((R.hub / 'files').iterdir()), f'a round over the video budget: {rc} {out[-900:]}')
+    R.engine()
     sys.path.insert(0, str(ROOT / 'pipeline/voice')); import launch_job as lj
     rows = [dict(say='x' * (20 + 7 * (i % 9)), text='x') for i in range(63)]
     a = lj.plan_shards(rows, 12); expect(len(a) == 12 and sorted(sum(a, [])) == list(range(63)) and a == lj.plan_shards(rows, 12) and max(map(len, a)) <= 8, f'shards: {a}')
     jobs = [dict(prefix=str(k), rows=x, takes=4) for k, x in enumerate(a)]
     expect(3 * 0.0 + len(jobs) * lj.ROUND_TIMEOUT / 3600 * lj.PRICE_H <= 3 and lj.SETUP_MIN + 8 * 4 * lj.TAKE_S / 60 < lj.ROUND_TIMEOUT / 60 / 1.2, 'the default round must fit its own timeout and the run limit')
+
+
+def test_again_and_a_fixed_job_never_pay_for_done_jobs():
+    R = Repo(); R.launch('--go'); jobs = R.jobs()
+    expect(len(jobs) == 4, 'setup')
+    if len(jobs) != 4: return
+    for j in jobs[:2]: R.work(j)
+    R.stage(jobs[2]['id'], 'COMPLETED'); R.stage(jobs[3]['id'], 'ERROR')      # job 3 ended and was never collected or looked at
+    f = R.r / 'pipeline/voice/job_full.py'; f.write_text(f.read_text() + '# the fix for the failed job\n')
+    rc, out = R.launch('--go', '--again')
+    new = [j['env']['VOICE_PREFIX'] for j in R.jobs()[4:]]
+    expect(rc == 0 and new == ['vr-p04of04'], f'only the failed job may be paid again (after a code fix, with --again): {rc} {new} {out[-800:]}')
+
+
+def test_single_is_the_only_one_job_path():
+    R = Repo()
+    rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--go')
+    expect(rc == 0 and len(R.jobs()) == 8 and all('ROWS' in j['env'] for j in R.jobs()), f'the plain command is a voice round: {rc} {len(R.jobs())} {out[-500:]}')
+    R = Repo()
+    rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--single', '--only', '1', '--go')
+    expect(rc == 0 and len(R.jobs()) == 1 and 'ROWS' not in R.jobs()[0]['env'] and 'not a voice round' in out, f'--single is one unscored job: {rc} {out[-500:]}')
 
 
 # the scores of real takes: SpaceX v4, 19 Dec 2026 (63 passages x 4 takes), scored by pick_takes.py as it was before this change, and what it picked

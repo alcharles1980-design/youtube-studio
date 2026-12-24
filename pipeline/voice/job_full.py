@@ -1,7 +1,7 @@
 import json, subprocess, sys, os, tarfile, time
 # ROUND mode (23 Dec 2026, docs/VOICE_SPEED.md; env ROWS = the line numbers this job voices): every seed of its own lines, then the takes
 # are scored HERE by pick_takes.py in a second Python with the same package versions and CPU int8 models as the workspace. This job's CPU
-# still gives other word probabilities than the workspace's (docs/VOICE_SPEED.md), so the picks are not those of a run there.
+# still gives other word probabilities than the workspace's (docs/VOICE_SPEED.md); these scores are the reference (Albert, 23 Dec 2026).
 # wav/ and scores.json are uploaded; launch_job.py --collect chooses and fetches the picks.
 PICK_PY = '3.13'
 PICK_PINS = ['numpy==2.5.3', 'scipy==1.18.1', 'librosa==1.0.1', 'numba==0.68.1', 'soxr==1.2.0', 'soundfile==0.14.0', 'av==19.0.2',

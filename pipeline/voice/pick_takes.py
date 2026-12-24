@@ -1,6 +1,10 @@
 """Pick one take per line so the read FLOWS as one performance (Albert, 13 Dec 2026: "make sure it still naturally flows").
 
-usage: python pick_takes.py LINES.json OUT_DIR TAKE_DIR [TAKE_DIR ...]
+THE REFERENCE picks are the voice round's: scored inside the GPU jobs and chosen by `launch_job.py PREFIX LINES.json --collect`
+(Albert, 23 Dec 2026, "Cloud picks"). Scoring takes on this machine is NOT the reference and needs a stated reason.
+
+usage: python pick_takes.py --local "why" LINES.json OUT_DIR TAKE_DIR [TAKE_DIR ...]
+(never writes over a takes.json that holds cloud picks: give another OUT_DIR)
 (env PICK_OFFSET=N when LINES.json is a slice starting at row N of the full file; output keeps full-file numbering)
 Each TAKE_DIR holds wav/NNN.wav or wav/NNN_SEED.wav takes. For every line, each take is scored for:
   - accuracy: Whisper must hear every word and number as written (takes below 0.97 are dropped when any take passes);
@@ -17,7 +21,7 @@ Writes OUT_DIR/wav/NNN.wav and OUT_DIR/takes.json (every take's scores and the p
 In a voice round (launch_job.py --round, 23 Dec 2026, docs/VOICE_SPEED.md) the same scoring runs inside the voice job:
   python pick_takes.py --score LINES.json SCORES.json TAKE_DIR [TAKE_DIR ...]      (env PICK_ROWS=3,7,11 = the rows this job voiced)
 and `launch_job.py --collect` runs choose() over all jobs' scores, so there is one scoring code and one path search.
-NOT the same picks as scoring here: Whisper's numbers depend on the CPU model (10 of 63 picks differed, 23 Dec 2026; docs/VOICE_SPEED.md).
+Scoring here does not give the same picks: Whisper's numbers depend on the CPU model (10 of 63 differed, 23 Dec 2026; docs/VOICE_SPEED.md).
 Each take also carries `prosody` (sentence-level pitch, rate, loudness, pauses): MEASURED ONLY, own() and jump() never read it."""
 import json, os, re, sys, glob, difflib, shutil
 
@@ -207,14 +211,33 @@ def heavy():
         sys.path.insert(0, eng); import heavylock; heavylock.acquire('take picking (Whisper)')
 
 
+def holds_cloud_picks(out_dir):
+    """True when any takes*.json of OUT_DIR was written by a voice round's --collect (or cannot be read: never write over the unknown)"""
+    for f in glob.glob(f'{glob.escape(out_dir)}/takes*.json'):
+        try:
+            if any(r.get('scored') == 'cloud' for r in json.load(open(f))): return True
+        except (ValueError, AttributeError, OSError): return True
+    return False
+
+
 def main(argv):
     scoring = argv[:1] == ['--score']
     if scoring: argv = argv[1:]
+    why = ''
+    if argv[:1] == ['--local']:
+        if len(argv) < 2 or not argv[1].strip() or os.path.exists(argv[1]): raise SystemExit('PICK TAKES: --local needs the reason in words, before LINES.json')
+        why, argv = argv[1].strip(), argv[2:]
     if len(argv) < 3: raise SystemExit(__doc__)
     lines, out_path, dirs = argv[0], argv[1], argv[2:]
     bad = [take_dir_problem(d) for d in dirs]
     if any(bad): raise SystemExit('PICK TAKES: ' + '; '.join(b for b in bad if b))
     off = int(os.environ.get('PICK_OFFSET', '0'))   # first row's index in the full lines.json, to pick a slice (e.g. two halves in parallel)
+    target = f'{out_path}/takes.json' if not off else f'{out_path}/takes_{off}.json'
+    if not scoring:
+        if not why: raise SystemExit('PICK TAKES: refused. The reference picks are scored in the cloud: launch_job.py PREFIX LINES.json --go, then '
+                                     '--collect PICK_DIR (docs/VOICE_SPEED.md). A cloud failure is fixed in the cloud.')
+        if holds_cloud_picks(out_path): raise SystemExit(f'PICK TAKES: refused. {out_path} holds cloud picks, the reference: they are not written over. Give another OUT_DIR.')
+        print(f'NOT THE REFERENCE: scoring on this machine ({why}); the voice round\'s cloud picks are the reference.', flush=True)
     rows = json.load(open(lines))
     want = [int(x) for x in os.environ.get('PICK_ROWS', '').split(',') if x] or [i + off for i in range(len(rows))]
     heavy(); load_models()
@@ -235,8 +258,8 @@ def main(argv):
     for i, k in enumerate(choose([r['text'] for r in rows], takes)):
         c = takes[i][k]
         shutil.copy(c['path'], f'{out_path}/wav/{i + off:03d}.wav')
-        out.append(record(i + off, c, takes[i]))
-    json.dump(out, open(f'{out_path}/takes.json' if not off else f'{out_path}/takes_{off}.json', 'w'), indent=1)   # two halves (PICK_OFFSET) must not overwrite each other
+        out.append(dict(record(i + off, c, takes[i]), scored='here', why=why))
+    json.dump(out, open(target, 'w'), indent=1)   # two halves (PICK_OFFSET) must not overwrite each other
     for o in out:
         print(o['line'], os.path.basename(o['pick']), 'F0', o['med'], 'end', o['endr'], 'acc', o['acc'])
 

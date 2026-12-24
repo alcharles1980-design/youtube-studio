@@ -1,16 +1,20 @@
 # Voice speed: the voice round (speed audit #7), 23 Dec 2026
 
 ## Verdict
+- **The voice round is the default and its picks are the reference** (Albert, 23 Dec 2026 ~20:25 ET, question card: "Cloud picks (Recommended)").
+  The listen-back check still gates every take.
 - **Wall time goal met in trial: about 10 minutes** against about 28 (E for the full round; 2 jobs of the 12 were run).
-- **"Same picks as today" NOT met.** The job's CPU scores the same wav differently: **10 of 63 picks differ**.
-- So `--round` is opt-in. The four-job flow (README steps 2-3) stays the standard. Albert decides whether cloud picks become the standard.
+- The picks are not those a run on this machine would make: **10 of 63 differ** on the same wavs (measured below). That was accepted with the decision.
+- `launch_job.py PREFIX LINES.json` is the round (`--round` still accepted). `--single` is one unscored job, for test takes only.
+  `pick_takes.py` here needs `--local "why"`, marks its rows `scored: here` and never writes over cloud picks (`scored: cloud`).
+- Not yet run: a full 12-job round.
 
 ## How a round works
-- `launch_job.py P LINES.json --round [--jobs-per-seed 3] [--go]`: 4 takes x 3 = 12 jobs. Jobs are split by line, not by seed: each makes all four
+- `launch_job.py P LINES.json [--jobs-per-seed 3] [--go]`: 4 takes x 3 = 12 jobs. Jobs are split by line, not by seed: each makes all four
   takes of its lines, so it can apply the per-line rules (accuracy cut, spoken forms) itself. Same number of takes per job as splitting each seed in three.
 - In the job: synthesis, upload `wav/`, then `pick_takes.py --score` in a Python 3.13 venv with the workspace's package versions, upload `scores.json`.
 - `--collect PICK_DIR --wait`: ACTUAL rows, `pick_takes.choose()` over all scores, download of the picked wavs only.
-- Money: worst case 12 x 30 min x $0.40/h = $2.40 (run limit $3); one ESTIMATE and one ACTUAL a job; restart adopts; a failed job alone is relaunched.
+- Money: worst case 12 x 30 min x $0.40/h = $2.40 (run limit $3); one ESTIMATE and one ACTUAL a job; restart adopts; a failed job alone is relaunched. A done job is never paid again, with `--again` or after a fix to `job_full.py`: another prefix voices anew.
 
 ## Measured (t4-small, job timers)
 | What | Value |
@@ -44,9 +48,8 @@
 On the job, audio that differed by at most 6e-6 (two syntheses of the same seeds) gave **4 of 12 other picks**. Near-ties are decided by noise in
 Whisper's word probability (`clar` moved by up to 0.42).
 
-## Choices for Albert
-1. Take cloud picks as the standard (about 10 minutes a round, about +$0.30). Listen to one full round first.
-2. Keep today's picks (no change, about 30 minutes).
+## The choice Albert made
+Offered: (1) cloud picks as the standard (about 10 minutes a round, about +$0.30), (2) today's picks (about 30 minutes). He chose 1.
 
 ## Prosody measures (measure only)
 Each take in `takes.json` / `scores.json` has `prosody`: per sentence (split where Whisper punctuates) median F0, range, loudness, rate, gap; per take
