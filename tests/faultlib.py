@@ -66,15 +66,19 @@ def inject(fixtures, ok_line=None, allowed=(), part=(0, 1)):
             check(f'{f.name}: with no fault it is {"refused" if f.refuse else "passed"}', sound, f'rc={r.returncode} {r.stdout[-700:]} {r.stderr[-700:]}')
             if not sound: continue
             pairs = [(t, k) for t in sorted(calls) for k in sorted(calls[t])][part[0]::part[1]]
+            found = []      # FAULT_FAST=1 (a mutation run): one open pair decides, so no further run is started
             def one(p, f=f, calls=calls):
                 t, k = p
+                if found and os.environ.get('FAULT_FAST'): return None
                 got, _ = f.run(base, bin_, f'{t}.{k}')
                 said = ok_line is not None and ok_line in got.stdout + got.stderr
                 if got.returncode != 0 and not said: return None
                 for tool, words, why in allowed:
                     if tool == t and words in calls[t][k] and not f.refuse: used.add((tool, words)); return None
+                found.append(p)
                 return f'{t} call {k} ({calls[t][k][:90]}): rc={got.returncode} {(got.stdout + got.stderr).strip()[-160:]}'
             with concurrent.futures.ThreadPoolExecutor(max(2, os.cpu_count() or 2)) as pool: bad = [b for b in pool.map(one, pairs) if b]
             check(f'{f.name}: a failing tool refuses, at each of its {len(pairs)} calls', not bad, f'{len(bad)} fail open:\n    ' + '\n    '.join(bad))
             for b in bad: print('     open: ' + b.replace('\n', ' | '))
+            if bad and os.environ.get('FAULT_FAST'): return
     finally: shutil.rmtree(base, ignore_errors=True)
