@@ -136,6 +136,9 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · ops/fix_rounds.csv is not merge=union, so every merge of main that brings a review row conflicts there; rebuild it as main's rows then the branch's _(ops/memory-union, claude-opus-5-5)_
 - 2026-12-23 · Whisper (CTranslate2 int8) and numpy OpenBLAS give other numbers on another CPU model: the same wav scored on a t4-small job changed 10 of 63 take picks; never assume cloud scoring equals workspace scoring, replay it first (docs/VOICE_SPEED.md) _(ops/voice-speed, claude-sonnet-5-6)_
 - 2026-12-23 · Take picks are near-ties: audio differing by 6e-6 changed 4 of 12 picks, so a re-synthesis is not expected to re-pick the same takes _(ops/voice-speed, claude-sonnet-5-6)_
+- 2026-12-23 · A bare rule id in a test comment (a review name followed by the id of a content flaw) made scripts/rules.py attach the test to that rule: stale rules view, GitHub red. Name findings in words in tests. _(ops/ci-apt-cache, unknown)_
+- 2026-12-23 · Under set -e a retry written as its own statement is skipped when the command before it fails: write (first || true; retry). _(ops/ci-apt-cache, unknown)_
+- 2026-12-23 · The local pre-push test run took 20 to 40 minutes with three pushes at once on 2 CPUs; GitHub tests only branches with an open change request. _(ops/ci-apt-cache, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
