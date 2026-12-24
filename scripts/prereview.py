@@ -56,7 +56,7 @@ def preflight(work, sha):
     if heads.returncode: raise cc.NoVerdict('origin could not be asked: ' + heads.stderr.strip()[-200:])
     if sha not in [l.split('\t')[0] for l in heads.stdout.splitlines()]: faults.append(f'commit {sha[:8]} is not the tip of any pushed branch: review what is pushed now')
     g = lambda *a: subprocess.run(['git', *a], cwd=work, capture_output=True, text=True, timeout=60)
-    head, st = g('rev-parse', 'HEAD'), g('status', '--porcelain')
+    head, st = g('rev-parse', 'HEAD'), g('status', '--porcelain', '--untracked-files=all')
     if head.returncode or st.returncode: raise cc.NoVerdict(f'{work} is not a work copy git can read')
     if head.stdout.strip() != sha: notes.append(f'the work copy {work} is not on this commit, so whether its tree is clean was not checked (--work)')
     else:
