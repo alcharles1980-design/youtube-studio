@@ -388,11 +388,3 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i457 | 2026-12-23 | retro fa9a18682b21 (gotcha) | render-engineer | x264 copies of the same master differ by a few pixels between the local CPU and a cloud job: the master and final_check match byte for byte, per-minute pace counts can differ by 1 | NEW |  | open | 2026-12-30 |
 | i458 | 2026-12-23 | retro fa9a18682b21 (gotcha) | render-engineer | huggingface_hub upload progress bars put 200 KB into a render log: disable them in launchers and jobs | NEW |  | open | 2026-12-30 |
 | i468 | 2026-12-23 | retro e3d08612971b (guardrail idea) | coach | rules.py should read rule ids from tests only in an explicit form, not any bare id in a comment | NEW |  | open | 2026-12-30 |
-| i462 | 2026-12-23 | retro 4a6a10349fd0 (correction) | showrunner | My availability is very limited, so I want you to set a process that you overcome all failed issues in any sense and every sense. So go ahead and incorporate this into our system and structure accordingly. | NEW |  | open | 2026-12-30 |
-| i463 | 2026-12-23 | retro 4a6a10349fd0 (correction) | showrunner | Yes (Recommended) | NEW |  | open | 2026-12-30 |
-| i464 | 2026-12-23 | retro 4a6a10349fd0 (correction) | showrunner | Build it now | NEW |  | open | 2026-12-30 |
-| i465 | 2026-12-23 | retro 4a6a10349fd0 (correction) | showrunner | Not now (Recommended) | NEW |  | open | 2026-12-30 |
-| i466 | 2026-12-23 | retro 4a6a10349fd0 (correction) | showrunner | yes, you can work on that provision for the first version. | NEW |  | open | 2026-12-30 |
-| i467 | 2026-12-23 | retro 4a6a10349fd0 (correction) | showrunner | Okay, so this is exactly what I was talking about. All of the things that we could have moved on to Hugging Face and CPUs and GPUs, you didn't do. So I want you to make sure that we literally move everything possible over and speed things up. Also, these multiple branches pushing at once that you're saying is slowing things down. Again, you are not thinking about everything, so I want you to syste | NEW |  | open | 2026-12-30 |
-| i469 | 2026-12-23 | retro d06e489d79f6 (correction) | showrunner | Yes... | NEW |  | open | 2026-12-30 |
-| i470 | 2026-12-23 | retro 5e6105cd6a0c (correction) | showrunner | YES is the answer | NEW |  | open | 2026-12-30 |
