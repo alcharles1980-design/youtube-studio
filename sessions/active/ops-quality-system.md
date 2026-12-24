@@ -19,7 +19,7 @@ Status: building
 - [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]
 - (+88 more: ops/asks.yaml)
 
-## In flight: 10 scheduled tasks (2 OFF, 8 on); the list: `python3 scripts/state.py show` or ops/SCHEDULES.md
+## In flight: 12 scheduled tasks (2 OFF, 10 on); the list: `python3 scripts/state.py show` or ops/SCHEDULES.md
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
 Objective: world class automated content production system (master plan)

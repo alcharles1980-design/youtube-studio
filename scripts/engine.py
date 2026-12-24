@@ -1213,6 +1213,10 @@ def main(a):
             print('content/BOARD.md is current'); return 0
         if '--write' in a: BOARD.write_text(text); print('wrote', BOARD.relative_to(ROOT))
         else: print(text)
+        try:      # printed only, never written into the tracked board: it is this machine's state (docs/STALLS.md)
+            import stall
+            print('\n'.join(stall.latest_lines(stall.common_dir())))
+        except Exception as e: print(f'stall watch: could not be read ({type(e).__name__})')
         return 0
     if cmd == 'next':
         held, note = held_by_others() if '--free' in a else ({}, '')
