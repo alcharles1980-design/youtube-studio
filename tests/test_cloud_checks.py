@@ -773,6 +773,8 @@ def test_a_job_is_gone_only_after_404s_fifteen_minutes_apart():
         expect(rc == 2 and (rec['state'], rec['stage']) == ('closed', 'DELETED') and len(act) == 1 and 'add --again' in out and len(R.jobs()) == 1, f'{path}, 404 after 910 s: rc {rc}, {rec["state"]} {rec["stage"]}, {len(act)} rows: {out[-500:]}')
     R = Repo(); R.set('stage', 'RUNNING'); R.tests(); R.set('inspect', '404'); R.tests(); aged(R, 1000); hub_word(R, 'inspect', None); R.tests(); R.set('inspect', '404'); rc, out = R.tests()
     untouched(R, 'an answer in between starts the count again', out, 1)
+    R = Repo(); R.set('stage', 'RUNNING'); R.tests(); R.set('inspect', 'text404'); R.tests(); aged(R, 1000); rc, out = R.tests()
+    untouched(R, 'a 500 whose words hold "404" is not a 404, however long it lasts', out, 1)
     R = Repo(); R.set('stage', 'RUNNING'); R.tests(); R.set('inspect', '404'); tag = R.records()[0]['tag']
     e = dict(os.environ, PYTHONPATH=str(R.d / 'fake'), FAKE_HUB=str(R.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(R.d / 'home'))
     pj = lambda *a: subprocess.run([sys.executable, str(R.r / 'pipeline/paidjob.py'), *a], capture_output=True, text=True, timeout=60, cwd=R.r, env=e)
