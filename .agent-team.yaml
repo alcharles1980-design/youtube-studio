@@ -3,18 +3,19 @@ project: youtube-studio
 public: false
 # ci_setup: the tests film short clips (ffmpeg) and read sound (numpy, soundfile); prep_lines needs num2words. apt (23 Dec 2026: the runners' mirror sometimes trickles):
 # every apt-get has a wall-clock limit (-q prints each fetch; the image's own retry/failover settings stay). On a GitHub runner the .deb files are kept in
-# ~/.cache/ys-apt, which validate.yml carries between runs (actions/cache): a warm run installs them with no download; if that fails it downloads as usual.
+# ~/.cache/ys-apt, which validate.yml carries between runs (actions/cache): a warm run installs them with dpkg, asking the mirror for nothing (not apt-get with the files:
+# on a runner that fails with "Unable to fetch some archives"); if that fails it downloads as usual.
 # Anywhere else (the cloud job, a machine) there is no such cache and nothing here touches it.
 ci_setup: |
   P="ffmpeg jq tesseract-ocr wamerican"; C="$HOME/.cache/ys-apt"; warm=0
   if [ -n "${GITHUB_ACTIONS:-}" ] && compgen -G "$C/*.deb" >/dev/null; then
-    if timeout --foreground -k 10 120 sudo apt-get install -y -q --no-download "$C"/*.deb && dpkg -s $P >/dev/null 2>&1; then warm=1; echo "ci_setup: installed from the cache, nothing downloaded"
-    else echo "ci_setup: the cached packages did not install; downloading"; sudo dpkg --configure -a; fi
+    if timeout --foreground -k 10 120 sudo dpkg -i "$C"/*.deb && dpkg -s $P >/dev/null 2>&1; then warm=1; echo "ci_setup: installed from the cache, nothing downloaded"
+    else echo "ci_setup: the cached packages did not install; downloading"; sudo dpkg --configure -a || true; fi
   fi
   if [ $warm = 0 ]; then
     A=$(mktemp -d); mkdir "$A/partial"; chmod 755 "$A"
     (timeout --foreground -k 10 60 sudo apt-get -q update || timeout --foreground -k 10 60 sudo apt-get -q update)
-    (timeout --foreground -k 10 180 sudo apt-get install -y -q -o Dir::Cache::archives="$A/" $P || (sudo dpkg --configure -a; timeout --foreground -k 10 180 sudo apt-get install -y -q -o Dir::Cache::archives="$A/" $P))
+    (timeout --foreground -k 10 180 sudo apt-get install -y -q -f -o Dir::Cache::archives="$A/" $P || (sudo dpkg --configure -a; timeout --foreground -k 10 180 sudo apt-get install -y -q -f -o Dir::Cache::archives="$A/" $P))
     if [ -n "${GITHUB_ACTIONS:-}" ]; then mkdir -p "$C"; find "$A" -maxdepth 1 -name '*.deb' -exec cp {} "$C"/ \;; echo "ci_setup: kept $(find "$C" -name '*.deb' | wc -l) packages for the cache"; fi
   fi
   pip install -q -r requirements-tests.txt

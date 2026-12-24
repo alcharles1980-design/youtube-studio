@@ -42,9 +42,9 @@ if not m or int(m.group(1)) < (VALIDATE_CAP + 5) * 60:
 # extra env (pipeline/cloud_checks.py ci_plan accepts only SHARD there; review ciapt_review2 B1)
 SETUP_APT_MAX, SLOWEST_SHARD_TESTS_MIN = 600, 9.5      # 120 s for the cached packages, then 480 s to download if they did not install
 setup = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'adapter.py'), 'get', 'ci_setup'], cwd=ROOT, capture_output=True, text=True).stdout
-limits = [int(x) for x in re.findall(r'timeout(?:\s+--?[\w-]+(?:\s+\d+)?)*?\s+(\d+)\s+sudo apt-get', setup)]
-if len(limits) != setup.count('apt-get') or not limits:
-    bad.append(f'ci_setup: every apt-get must run under its own timeout (found {len(limits)} limits for {setup.count("apt-get")} apt-get calls)')
+limits = [int(x) for x in re.findall(r'timeout(?:\s+--?[\w-]+(?:\s+\d+)?)*?\s+(\d+)\s+sudo (?:apt-get|dpkg -i)', setup)]
+if len(limits) != setup.count('apt-get') + setup.count('dpkg -i') or not limits:
+    bad.append(f'ci_setup: every apt-get must run under its own timeout (found {len(limits)} limits for the apt-get and dpkg -i calls)')
 elif sum(limits) > SETUP_APT_MAX:
     bad.append(f'ci_setup: apt limits add up to {sum(limits)} s, over {SETUP_APT_MAX} s')
 with open(os.path.join(ROOT, '.github', 'workflows', 'validate.yml')) as fh:
@@ -76,11 +76,14 @@ def cached_run(github, cached, broken=False):
         if cached:
             os.makedirs(c); open(os.path.join(c, 'old_1.deb'), 'w').close()
         open(os.path.join(stub, 'sudo'), 'w').write('#!/bin/bash\nexec "$@"\n')
-        for n in ('dpkg', 'pip'):
-            open(os.path.join(stub, n), 'w').write('#!/bin/bash\nexit 0\n')
+        open(os.path.join(stub, 'pip'), 'w').write('#!/bin/bash\nexit 0\n')
+        # a broken cache: dpkg -i fails, and so does `dpkg --configure -a` after it (that must not end the setup)
+        open(os.path.join(stub, 'dpkg'), 'w').write(f'''#!/bin/bash
+case "$1" in -i) echo "dpkg $*" >> {log}; exit {int(broken)} ;; --configure) exit {int(broken)} ;; esac
+exit 0
+''')
         open(os.path.join(stub, 'apt-get'), 'w').write(f'''#!/bin/bash
 echo "$*" >> {log}
-[[ " $* " == *" --no-download "* ]] && exit {int(broken)}
 for a in "$@"; do case "$a" in Dir::Cache::archives=*) touch "${{a#*=}}new_2.deb" ;; esac; done
 exit 0
 ''')
@@ -94,16 +97,16 @@ exit 0
 
 
 rc, calls, kept = cached_run(github=True, cached=False)
-if rc or kept != ['new_2.deb'] or any('--no-download' in x for x in calls):
+if rc or kept != ['new_2.deb'] or any(x.startswith('dpkg') for x in calls):
     bad.append(f'ci_setup: a cold run on GitHub must download and keep the .deb files (rc {rc}, calls {calls}, kept {kept})')
 rc, calls, kept = cached_run(github=True, cached=True)
-if rc or len(calls) != 1 or '--no-download' not in calls[0] or 'old_1.deb' not in calls[0]:
+if rc or len(calls) != 1 or not calls[0].startswith('dpkg -i ') or 'old_1.deb' not in calls[0]:
     bad.append(f'ci_setup: a warm run must install the cached files and ask the mirror for nothing (rc {rc}, calls {calls})')
 rc, calls, kept = cached_run(github=True, cached=True, broken=True)
 if rc or not any(x.endswith('update') for x in calls) or 'new_2.deb' not in kept:
     bad.append(f'ci_setup: cached files that do not install must fall back to the download (rc {rc}, calls {calls}, kept {kept})')
 rc, calls, kept = cached_run(github=False, cached=True)
-if rc or any('--no-download' in x for x in calls) or kept != ['old_1.deb']:
+if rc or any(x.startswith('dpkg') for x in calls) or kept != ['old_1.deb']:
     bad.append(f'ci_setup: off GitHub (the cloud job) the cache is neither read nor written (rc {rc}, calls {calls}, kept {kept})')
 
 
