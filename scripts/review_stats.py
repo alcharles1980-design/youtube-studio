@@ -8,7 +8,7 @@ commit (review_findings.py says how); it is failed when any of its reports is. R
 round, but its findings count in the kinds. A kind is prevented only by a row of record "prevention"; a finding's own "planned: ..." does not. "Repeat" = a REAL finding of a kind already named on the same change in an earlier round. "No prevention linked" = a kind with
 2 or more REAL findings in the period and no prevention row. Saved reviews in ops/fix_rounds.csv that the findings ledger does not hold, or
 counts differently, are listed: the numbers are then incomplete. Exit 0; 2 when a source cannot be read."""
-import collections, csv, datetime, json, pathlib, re, sys
+import collections, csv, datetime, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock, review_findings as rf      # noqa: E402
 
@@ -44,12 +44,12 @@ def stats(rows, days, today, root=rf.ROOT):
     # left out of the first-pass figure and named. The number orders nothing; it only withholds a claim nobody can check.
     low = collections.defaultdict(list)
     for r in past:
-        if r['record'] == 'review' and r['source'] == 'gated review' and int(r['round']) == 1 and (m := re.search(r'review(\d*)', r['report'])): low[r['change']].append(int(m[1] or 1))
+        if r['record'] == 'review' and r['source'] == 'gated review' and int(r['round']) == 1 and (m := rf.report_number(r['report'])): low[r['change']].append(m)
     unsure = sorted(c for c, n in low.items() if min(n) > 1)
     changes = {c: v for c, v in rounds.items() if since <= v[min(v)][1] and c not in unsure and c not in unordered}
     numbers = collections.defaultdict(set)
     for r in past:
-        if r['record'] == 'review' and r['source'] == 'gated review' and (m := re.search(r'review(\d*)', r['report'])): numbers[r['change']].add(int(m[1] or 1))
+        if r['record'] == 'review' and r['source'] == 'gated review' and (m := rf.report_number(r['report'])): numbers[r['change']].add(m)
     holes = sorted(c for c in changes if set(range(1, max(numbers[c], default=0) + 1)) - numbers[c])      # a review numbered below the last is not held
     first_pass = [c for c, v in changes.items() if not v[min(v)][0]]
     to_pass = [next(n for n, k in enumerate(sorted(v), 1) if not v[k][0]) for c, v in changes.items() if c not in holes and any(not x[0] for x in v.values())]
@@ -108,6 +108,7 @@ def text(s, x):
     if x.get('override_rows'): out.append(f'  [override] ' + '; '.join(x['override_rows']))
     if x.get('approvals'): out.append(f'  {x["approvals"]} saved redesign approval(s) in {FIX} (*.review.md, 0 REAL) are not rounds')
     if x.get('not_counted') is None: out.append(f'  REPORTS NOT COUNTED: unknown, {rf.NOT_COUNTED} is not there')
+    elif not x['not_counted']: out.append(f'  NOT COUNTED: nothing is listed in {rf.NOT_COUNTED} that the ledger does not hold')
     elif x['not_counted']:
         pages = sum(len(v) for why, v in x['not_counted'].items() if why.startswith('not a review report'))
         out.append(f'  NOT COUNTED (every number above is without them): {sum(map(len, x["not_counted"].values())) - pages} reports, {pages} pages that are not reports: ' + '; '.join(f'{why}: {", ".join(v)}' for why, v in x['not_counted'].items()))

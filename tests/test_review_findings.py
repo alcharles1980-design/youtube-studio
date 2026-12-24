@@ -233,7 +233,7 @@ def test_tables_that_are_not_findings(t):
 
 def heads(d, change):
     """(report, round as counted) of a change's reviews."""
-    return {r['report']: r['round'] for r in rf.numbered(rf.read_rows(d)) if r['change'] == change and r['record'] == 'review' and r['source'] == 'gated review'}
+    return {r['report']: r['round'] for r in rf.numbered(rf.read_rows(d), d) if r['change'] == change and r['record'] == 'review' and r['source'] == 'gated review'}
 
 
 def test_round_is_the_commit(t):
@@ -372,6 +372,7 @@ def test_lines(t):
 def row(record, change, rnd, date, **kw):
     r = dict(record=record, change=change, round=rnd, date=date, report=kw.pop('report', f'{change}_{rnd}'), source='gated review')
     sha = lambda n: f'{change}{n}'.encode().hex()[:12].ljust(7, '0')
+    if record == 'review': r.update(sha='0' * 64)      # a row `add` writes always holds the report's sha256
     if record == 'review' and rnd != '': r.update(commit=sha(rnd), commit_date=f'2026-01-{int(rnd):02d}T00:00:00Z', date_from='git', ancestors=' '.join(sha(n) for n in range(1, int(rnd))))
     return dict(r, **kw)
 
@@ -492,6 +493,11 @@ def test_finding_R3(t):
                                               ('cells', 2, (one, '| two | REAL | logic | b.py | a | b |')), ('label', 1, (one, '| two |  | logic | b.py | y |')))):
         try: rf.parse_report(report(d, f'r{n}_review1', real=real, rows=rows), d); ok(False, f'accepted: {rows[1:]}')
         except rf.Refused as e: ok(needle in str(e), f'{rows[1:]}: {e}')
+    for source in ('gated review', 'early attack'):
+        try: rf.parse_report(report(d, f'n{source[0]}_review1', real=1, rows=(one, 'two | REAL | logic | b.py | y |')), d, source); ok(False, f'no leading bar accepted ({source})')
+        except rf.Refused as e: ok('in no table' in str(e), f'no leading bar ({source}): {e}')
+    try: rf.parse_report(report(d, 'p_review1', 'Verdict: PASS', real=0, rows=('| one | NOT CLOSED | a.py | x |',), head='| id | state | file:line | what |'), d); ok(False, 'PASS over a row NOT CLOSED')
+    except rf.Refused as e: ok('not closed' in str(e), f'PASS over a row NOT CLOSED: {e}')
 
 
 def test_finding_R4(t):
@@ -551,6 +557,65 @@ def test_finding_L4_3(t):
     for tool, a in (('review_stats.py', ['--as-of', '2026-03-20']), ('review_findings.py', ['check'])):
         r = cli(d, tool, *a); ok('1 of 2 counted reviews carry a STATED commit date' in r.stdout and 'g_review1' in r.stdout, f'{tool}: {r.stdout}{r.stderr}')
     r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok('a STATED commit date in: g' in r.stdout, f'named beside the first-pass figure: {r.stdout}')
+
+
+def test_finding_L5_2(t):
+    """Review 5: the two cases that cannot be detected were not written where the numbers are read."""
+    page = (ROOT / 'docs/REVIEW_LEDGER.md').read_text()
+    ok('Not detectable' in page and 'no number in its name' in page and 'LATEST review' in page, 'the page states what cannot be detected')
+
+
+def test_finding_L5_3(t):
+    """Review 5: an overrides file cut to zero bytes read as "none stated"."""
+    d = box(t); put(d, 'h_review1', 'h')
+    for text, want in (('', 'UNKNOWN'), ('# only a comment\n', 'UNKNOWN'), ('[]\n', '0 kind(s)')):
+        (d / rf.OVERRIDES).write_text(text)
+        for tool, a in (('review_stats.py', ['--as-of', '2026-03-20']), ('review_findings.py', ['check'])):
+            r = cli(d, tool, *a); ok(want in r.stdout and ('UNKNOWN' in r.stdout) == (want == 'UNKNOWN'), f'{text!r} {tool}: {r.stdout}{r.stderr}')
+
+
+def test_finding_L5_4(t):
+    """Review 5 (cosmetic): an empty list of reports not counted printed no line at all."""
+    d = box(t); put(d, 'h_review1', 'h'); (d / rf.NOT_COUNTED).write_text('{}\n')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok('NOT COUNTED: nothing is listed' in r.stdout, f'said: {r.stdout}')
+
+
+def test_finding_LF_1(t):
+    """A report's number was read after the FIRST "review" in its name: review-learning_review3 counted as review 1."""
+    for name, want in (('review-learning_review3', 3), ('prereview_x_review2', 2), ('w_review2_confirm', 2), ('film_review3_scanlines', 3), ('quality_phase1_review', 1), ('ledger_early_attack', None)):
+        ok(rf.report_number(name) == want, f'{name}: {rf.report_number(name)}')
+    d = box(t); put(d, 'review-learning_review3', 'rl', **PASS)
+    s = stat(d); ok((s['changes'], s['no_first_review']) == (0, ['rl']), f'its first review is not held: {s["first_pass"]} of {s["changes"]}')
+
+
+def test_finding_LF_2(t):
+    """A Reviewed line naming two commits ("A to B") was filed under A, not the newest."""
+    A, B, C = '3698462750', 'd60bfbef', '9c129491'
+    for line, want in ((f'Reviewed: {A} to {B}', B), (f'Reviewed: commit `{A}` to `{B}`, round 5', B), (f'Reviewed commits: {A}, {B}, {C} on branch x', C), (f'Reviewed: {A} and {B}', B),
+                       (f'Reviewed: {A} -> {B}', B), (f'Reviewed: {A} (round 3), {B} (round 4)', B), (f'Reviewed: {B} against {A}', B), (f'Reviewed: {B} (pushed code {A}) against main {C}', B),
+                       (f'Reviewed: {B}, 2 files', B)):
+        ok(rf.reviewed_commit(line) == want, f'{line!r}: {rf.reviewed_commit(line)!r}')
+    d = box(t); f = report(d, 'h_review1', commit=f'{SHAS[1]} to {SHAS[2]}')
+    ok(cli(d, 'review_findings.py', 'add', str(f), '--change', 'h').returncode == 0 and [r['commit'] for r in added(d) if r['record'] == 'review'] == [SHAS[2]], f'filed under the newest: {added(d)}')
+
+
+def test_finding_LF_3(t):
+    """A typed row with no sha256 made `add` of a FAIL report of that name answer "already in the ledger" with exit 0."""
+    d = box(t); folder = d / 'reports'; folder.mkdir(); f = report(folder, 'h_review1')
+    typed = ','.join(rf.COLS) + '\n' + raw(report='h_review1', change='h', sha='')
+    (d / rf.LEDGER / 'h_review1.csv').write_text(typed)
+    for tool, a in (('review_findings.py', ['add', str(f), '--change', 'h']), ('review_findings.py', ['check', str(folder)]), ('review_stats.py', [])):
+        r = cli(d, tool, *a); ok(r.returncode == 2 and 'no sha256' in r.stderr and 'already' not in r.stdout, f'{a[:1] or tool}: a typed row is refused: {r.returncode} {r.stdout}{r.stderr}')
+    (d / rf.LEDGER / 'h_review1.csv').unlink()
+    (d / SEED).write_text(typed)      # the seeded history holds reports with no sha256: nothing can be compared, and that is said
+    r = cli(d, 'review_findings.py', 'add', str(f), '--change', 'h'); ok(r.returncode == 1 and 'cannot be told' in r.stderr, f'not "already there": {r.returncode} {r.stdout}{r.stderr}')
+    r = cli(d, 'review_findings.py', 'check', str(folder)); ok('0 report(s) compared' in r.stdout and '1 with no sha256' in r.stdout, f'and check does not call it compared: {r.stdout}{r.stderr}')
+
+
+def test_finding_real_tree(t):
+    """Main was green while three saved reports were in neither the ledger nor the list: the check ran on no real tree."""
+    faults, said = rf.check(ROOT / 'docs/reviews')
+    ok(not faults, 'the ledger is out of step with docs/reviews:\n  ' + '\n  '.join(faults))
 
 
 def test_missing_data_is_said(t):

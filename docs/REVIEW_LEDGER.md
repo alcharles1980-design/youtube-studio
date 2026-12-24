@@ -12,6 +12,7 @@ Every review report's findings, one file per report in `ops/review_findings/`. N
   first-pass figure and named.
 - No file time and no number in a file name orders anything. Where the names run against the order, one line says so.
 - A commit git does not know is refused unless its date is stated (`--commit-date`); the row says "stated".
+- Commits written as a range or a list ("a..b", "a to b", "a, b and c") are oldest first: the last is taken.
 - A report that names no commit: `--commit <sha>` states it, or `--round N` joins it to a round already held.
 
 ## What counts once
@@ -22,9 +23,13 @@ that is still open its old id, and a new finding a new one.
 
 ## What is withheld, and named
 
-- A change whose first round held is numbered above 1 in its own report names: left out of the first-pass figure.
+- A change whose first round held is numbered above 1 in its own report names (the digits after the last "review"): left out of the
+  first-pass figure.
 - A change with a review numbered below its last one not held: left out of rounds-to-pass; failed rounds read "at least".
 - Totals of findings and kinds are of what is held; the line "NOT COUNTED" names what is not.
+
+- Not detectable: a missing first review whose report has no number in its name counts as a first review; a missing LATEST review
+  changes nothing printed. Both figures are right only for the reports held.
 
 ## Kinds
 

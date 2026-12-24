@@ -50,3 +50,6 @@ not a review report (a study, research, a plan, the reviewer brief or a review o
 - speedup_review_list
 - stall_redesign_review
 - image_lock_design_attack
+not a review report (a redesign approval in docs/reviews, the reviewed-redesign route of the old round rule), never a round:
+- picture-cache.review
+- status.review

@@ -50,6 +50,10 @@ CODE = ('.py', '.sh', '.yml', '.yaml', '.js', '.jq', '.toml')
 RECORDS = ('memory/', 'learning/', 'sessions/', 'evals/', 'docs/reviews/', 'records/')
 
 
+SHA = r'(?<![\w-])(?=[a-f]*\d)[0-9a-f]{7,40}(?![\w-])'      # a commit id standing alone
+SEED_FILE = '0_seed.csv'      # the history: the one file whose reports may carry no sha256
+
+
 class Refused(Exception): pass      # the report is at fault
 class Unreadable(Exception): pass      # the check cannot run: never read as "fine"
 
@@ -93,6 +97,7 @@ def read_file(f, ids):
             if r['record'] == 'review' and gated and not (r['commit'] and r['commit_date'] and r['date_from'] in ('git', 'stated')): raise ValueError('a gated review needs the reviewed commit, its date and where the date is from')
             if r['record'] != 'prevention' and (not r['change'] or not r['report'] or (int(r['round']) < 1 if gated else r['round'])): raise ValueError('needs change, report and, for a gated review only, a round')
             if r['record'] == 'review':
+                if not r['sha'] and f.name != SEED_FILE: raise ValueError(f'no sha256: only the history in {SEED_FILE} may lack it, and rows are written by `add`, never typed')
                 if r['verdict'] not in (('PASS', 'FAIL') if gated else ('',)): raise ValueError('a gated review is PASS or FAIL, an early attack has no verdict')
                 if r['lines']: int(r['lines'])
             elif r['record'] == 'finding':
@@ -189,11 +194,20 @@ def overrides(root=ROOT):
     return out
 
 
+def report_number(name):
+    """The number in a report's own name: the digits after the LAST "review" that has any (review-learning_review3 is 3), 1 when none has;
+    None when the name holds no "review"."""
+    n = re.findall(r'review(\d*)', name)
+    return int(next((x for x in reversed(n) if x), 1)) if n else None
+
+
 def reviewed_commit(text):
-    """The commit the report says it reviewed (the end of a range), or ''."""
+    """The commit the report says it reviewed, or ''. Ids joined as a range or a list ("a..b", "a to b", "a -> b", "a, b and c"), with or
+    without a bracketed note after each, are written oldest first: the last is taken. An id after other words ("against b") is not."""
     for line in re.findall(r'(?im)^\W*(?:Reviewed commits?|Commit reviewed|Reviewed)[*_]*[ \t]*:(.*)$', text):
-        m = re.search(r'(?<![\w-])(?=[a-f]*\d)([0-9a-f]{7,40})(?:\.\.\.?([0-9a-f]{7,40}))?(?![\w-])', line)
-        if m: return m.group(2) or m.group(1)
+        line = re.sub(r'(?<=[0-9a-f]{7})([`*]*)\s*\([^()]*\)', r'\1', line)
+        m = re.search(rf'{SHA}(?:[`*]*(?:\s*(?:\.\.\.?|->|,\s*and\b|,|\band\b|\bto\b)\s*)[`*]*{SHA})*', line)
+        if m: return re.findall(SHA, m.group(0))[-1]
     return ''
 
 
@@ -268,8 +282,8 @@ def against_numbers(rows, root=ROOT):
     by = collections.defaultdict(list)
     for r in numbered(rows, root):
         if r['record'] != 'review' or r['source'] != 'gated review': continue
-        m = re.search(r'review(\d*)', r['report'])
-        if m: by[r['change']].append((int(r['round']), int(m[1] or 1), r['report']))
+        m = report_number(r['report'])
+        if m: by[r['change']].append((int(r['round']), m, r['report']))
     out = []
     for change, seq in sorted(by.items()):
         seq.sort()
@@ -396,7 +410,8 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
         mine = [r for r in rows if r['record'] == 'review' and r['report'] == path.stem]
         if mine:
             if mine[0]['change'] != change: raise Refused(f'{path.stem} is in the ledger under the change {mine[0]["change"]}, not {change}')
-            if mine[0]['sha'] in (sha, ''): return f'{path.stem} is already in the ledger: nothing added'
+            if mine[0]['sha'] == sha: return f'{path.stem} is already in the ledger: nothing added'
+            if not mine[0]['sha']: raise Refused(f'the ledger holds {path.stem} from the seeded history with no sha256, so whether these are the same bytes cannot be told: nothing added')
             raise Refused(f'the ledger already holds another report called {path.stem}: give this one its own name')
         gated = [r for r in rows if r['record'] == 'review' and r['change'] == change and r['source'] == 'gated review']
         named = reviewed_commit(path.read_text(errors='replace'))
@@ -462,7 +477,8 @@ def override_line(rows, root=ROOT):
     held = {r['report'] for r in rows if r['record'] == 'review'}
     kind = {(r['report'], r['id']): r['kind'] for r in rows if r['record'] == 'finding'}
     mine = {k: v for k, v in overrides(root).items() if k[0] in held}
-    said = f'{len(mine)} kind(s) come from {OVERRIDES}, not from the reviewer' if (root / OVERRIDES).exists() else f'how many kinds were stated by the builder is UNKNOWN: {OVERRIDES} is not there'
+    why = 'is not there' if not (root / OVERRIDES).exists() else 'holds nothing (cut off?)' if yaml.safe_load((root / OVERRIDES).read_text()) is None else ''      # overrides() above has read it
+    said = f'how many kinds were stated by the builder is UNKNOWN: {OVERRIDES} {why}' if why else f'{len(mine)} kind(s) come from {OVERRIDES}, not from the reviewer'
     return said, [f'{OVERRIDES} says {r} {i} is {v[0]}, the ledger holds {kind.get((r, i), "no such row")}' for (r, i), v in mine.items() if kind.get((r, i)) != v[0]]
 
 
@@ -476,19 +492,21 @@ def check(folder=None, root=ROOT):
     if folder is None: return faults, f'{len(rows)} rows read; {said}; reports not compared (give the folder they are in){order}'
     folder = pathlib.Path(folder)
     if not folder.is_dir(): raise Unreadable(f'{folder} is not a folder')
-    gone = 0
+    gone = blind = 0
     for r in heads:
         f = folder / f'{r["report"]}.md'
         if not f.is_file(): gone += 1
-        elif r['sha'] and hashlib.sha256(f.read_bytes()).hexdigest() != r['sha']: faults.append(f'{f.name} was changed after it was read into the ledger')
+        elif not r['sha']: blind += 1
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != r['sha']: faults.append(f'{f.name} was changed after it was read into the ledger')
     known = {r['report'] for r in heads} | set(not_counted(root) or {})
     every = sorted(f for f in folder.iterdir() if f.is_file() and f.suffix.lower() == '.md')
     # by what a file holds, and by its name as well: an early attack may hold none of these lines
     holds = lambda t: re.search(r'(?im)^\W*(Area|Verdict|REAL findings|REAL open)\b[ \t*_]*:', t) or re.search(r'(?m)^\|.*\|[ \t*`]*REAL\b[^|]{0,40}\|', t)      # or a table row labelled REAL
     looks = lambda f: re.search(r'(?i)(review|attack|confirm)', f.stem) or holds(f.read_text(errors='replace'))
     seen = [f for f in every if looks(f)]
-    faults += [f'{f.name} is neither in the ledger nor listed in {NOT_COUNTED}' for f in seen if f.stem not in known]
-    return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone} report(s) compared, {gone} not in {folder} (not compared); {len(every) - len(seen)} other .md file(s) there not taken for reports{order}'
+    faults += [f'{f.name} is neither in the ledger nor listed in {NOT_COUNTED}: add it with `python3 scripts/review_findings.py add {f} --change <change id>` '
+               f'(or list it in {NOT_COUNTED} under the reason it is not a review round)' for f in seen if f.stem not in known]
+    return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone - blind} report(s) compared, {gone} not in {folder} (not compared), {blind} with no sha256 (not compared); {len(every) - len(seen)} other .md file(s) there not taken for reports{order}'
 
 
 def main(a):

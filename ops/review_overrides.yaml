@@ -51,3 +51,7 @@
 - {report: hflog_review1b, row: "B2", kind: failure-path, reason: "the report names no one kind of the list; chosen by the builder from the row"}
 - {report: tail_review1b, row: "V1", kind: fail-open, reason: "the report names no one kind of the list; chosen by the builder from the row"}
 - {report: tail_review1b, row: "V2", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: fastmerge_review4c, row: "R4C-1", kind: bypass, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: tail_review2b, row: "R2B-2", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack5, row: "J3", kind: logic, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack5, row: "J5", kind: failure-path, reason: "the report names no one kind of the list; chosen by the builder from the row"}
