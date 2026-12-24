@@ -242,12 +242,14 @@ def test_paid_work_is_not_redone_by_itself():
 
 
 def test_agent_stages_are_announced_and_timed_and_his_box_is_never_done_for_him():
-    r = Repo(stages=[dict(id='body_passages', kind='agent', section='7', has=['Four takes'], owner='voice-producer'), dict(id='his', kind='albert', section='9', has=['watched it'])])
+    r = Repo(stages=[dict(id='body_passages', kind='agent', section='7', has=['Four takes'], owner='voice-producer'), dict(id='his', kind='albert', after=['body_passages'], section='9', has=['watched it'])])
     try:
         before = (r.d / 'content' / VIDEO / 'status.md').read_text()
-        q = r.run(); assert f'READY FOR AGENT: body_passages {VIDEO}' in q.stdout and 'WAITS FOR ALBERT' not in q.stdout.split('READY FOR AGENT')[0], q.stdout + q.stderr
+        q = r.run(); assert f'READY FOR AGENT: body_passages {VIDEO}' in q.stdout and 'HIS BOX' not in q.stdout.split('READY FOR AGENT')[0], q.stdout + q.stderr
         assert (r.d / 'content' / VIDEO / 'status.md').read_text() == before
         assert [x for x in r.times() if x['kind'] == 'ready' and x['stage'] == 'sec:7' and not x['end_utc']], r.times()
+        (r.d / 'content' / VIDEO / 'status.md').write_text(before.replace('- [ ] Four', '- [x] Four'))      # the box before his is done: it is said once, and who records it
+        q = r.run(); assert f'RECORD OR ASK: his {VIDEO}' in q.stdout and 'approve.py record' in q.stdout and q.stdout.count('RECORD OR ASK') == 1, q.stdout + q.stderr
     finally: r.drop()
 
 

@@ -10,7 +10,7 @@ python3 scripts/produce.py status content/<folder>     # plus what runs, with it
 - **After a worker restart, run the same `run` command again.** Nothing restarts it by itself. It adopts what still runs, marks cut-off stages "interrupted" and takes them up again.
 - `READY FOR AGENT: <stage>` means start that specialist now: `python3 scripts/engine.py brief <agent> content/<folder>` (starts its clock); `step_done.sh --agent <name>` stops it.
 - A failed or stale stage is not sent again by itself: read the log `status` names, fix the cause, then `run ... --retry <stage>`.
-- It stops at the opening approval (the body voice launcher refuses without it), and before upload and publish. It never ticks a box, never passes `--again` or `--approval`.
+- It never ticks a box, never passes `--again` or `--approval`, and stops before upload and publish. The opening approval is a box like any other: once the opening's checks and fresh review are done it prints `RECORD OR ASK`. Whether his topic message already covers that box is the engine's pages' rule (the note under the box in status.md, channel/ENGINE.md; Albert, 23 Dec 2026 23:21 ET): the showrunner records it with `scripts/approve.py record` and the driver goes on; the body voice waits for the tick, as its launcher does.
 
 ## Times
 ```

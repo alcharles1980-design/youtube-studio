@@ -103,6 +103,11 @@ STAGES = [
 ]
 
 
+# whose turn a box of his is comes from the engine's pages, not from a rule here (Albert, 23 Dec 2026 23:21 ET: a topic message runs through the opening)
+HIS_BOX = (' | the driver never ticks it. If his topic message covers this box (the note under it in status.md and channel/ENGINE.md say so), the showrunner records it now '
+           'with scripts/approve.py record; otherwise he is asked')
+
+
 def stages():
     f = os.environ.get('YS_PRODUCE_STAGES')      # tests only: fake launchers
     if not f: return STAGES
@@ -287,7 +292,7 @@ def evaluate(video, retry=()):
         if s['check'] == 'depth' and not files(video, ['visuals/archive/*.jpg']) and not waits: out[sid] = ('done', 'no archive pictures'); continue
         if waits: out[sid] = ('waiting', 'for ' + ', '.join(waits)); continue
         if s['kind'] == 'agent': out[sid] = ('agent', s['owner'].replace('{work}', str(work(video)))); continue
-        if s['kind'] == 'albert': out[sid] = ('albert', '; '.join(b['text'][:80] for b in stage_boxes(s, boxes) if b['state'] == 'open')); continue
+        if s['kind'] == 'albert': out[sid] = ('albert', '; '.join(b['text'][:80] for b in stage_boxes(s, boxes) if b['state'] == 'open') + HIS_BOX); continue
         miss = [p for p in s['need'] if not files(video, [p])]
         if miss: out[sid] = ('waiting', 'for ' + ', '.join(miss)); continue
         if sid not in retry:
@@ -449,7 +454,7 @@ def show(video, ev, held, log=False):
     if held: print(f'  HELD by the engine (nothing is started): {held}')
     by = lambda *st: [(s, ev[s['id']]) for s in stages() if ev[s['id']][0] in st]
     print('  DONE: ' + (', '.join(s['id'] for s, _ in by('done')) or 'nothing'))
-    for title, rows in (('RUNNING', by('running')), ('READY TO START NOW' + (' (held)' if held else ''), by('ready', 'agent')), ("WAITS FOR ALBERT", by('albert')),
+    for title, rows in (('RUNNING', by('running')), ('READY TO START NOW' + (' (held)' if held else ''), by('ready', 'agent')), ('HIS BOX (record it or ask him)', by('albert')),
                         ('FAILED OR NEEDS A DECISION', by('failed', 'stale')), ('WAITING', by('waiting'))):
         if not rows: continue
         print(f'  {title}:')
@@ -494,6 +499,8 @@ def cmd_run(video, o):
                 if held or (o.only and sid not in o.only): continue
                 if state == 'agent' and sid not in told:
                     told.add(sid); print(f'READY FOR AGENT: {sid} {video} ({why})', flush=True); stagetime.ready(video, f"sec:{s['section']}")
+                if state == 'albert' and sid not in told:
+                    told.add(sid); print(f'RECORD OR ASK: {sid} {video} ({why})', flush=True); stagetime.ready(video, f"sec:{s['section']}")
                 if state != 'ready' or (local(s) and heavy): continue
                 k = (sid, key_of(video, s))
                 if k in sent:      # this driver started it and it is ready again: it ended without a result
