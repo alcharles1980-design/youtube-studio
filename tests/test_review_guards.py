@@ -1,6 +1,6 @@
 """Every refusal of the review check, the train check and review-after, one case each. Run: python3 tests/test_review_guards.py
 The mutation table (24 Dec 2026) showed these refusals could be turned into a pass with every test green: each case here is one way that must stay refused."""
-import contextlib, csv, hashlib, importlib, io, os, pathlib, sys
+import contextlib, hashlib, importlib, os, pathlib, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True
@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / 'tests'))
 from fast_merge_box import Box, sh, check, fails, env
 
 clean = env(); os.environ.clear(); os.environ.update(clean)
-b = Box(('agents.py', 'review_after.py', 'clock.py'))
+b = Box(('agents.py', 'review_after.py', 'clock.py', 'merge_main.py', 'fingerprint.sh'))
 b.g('switch', '-q', 'main'); b.put('.gitignore', '__pycache__/\n'); b.put('ops/review_debt.csv', 'date,branch,commit,lines,event,report,sha256,note\n'); b.put('ops/x.csv', 'h\nr1\n')
 b.put('ops/review_after_allow.yaml', 'files:\n- scripts/tool.py\n'); b.put('scripts/tool.py', 'print(1)\n'); b.save('tree'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', '-C', 'feat/x', 'main')
 BASE = b.g('rev-parse', 'main')
@@ -121,6 +121,38 @@ main_moves({'docs/h.md': 'a\n2\n3\n4\n5\n6\n7\nmains\n'})
 refuses('a train branch and main both changed a plain doc', train([('t/doc', doc)]), 'changed both on main and on the branch')
 b.g('switch', '-q', '--orphan', 'train/lost'); b.put('x.py', '1\n'); b.save('lost'); m = b.td / 'train.txt'; m.write_text(f't/one {one}\n')
 says('a train that does not start from main', lambda: agents.train_problem(str(m)), 'does not start from main')
+b.g('switch', '-q', '-f', 'main')
+
+# --- merge_main: a git call that fails stops; it is never read as an answer
+mm = importlib.import_module('merge_main')
+
+
+def stops(name, fn, words):
+    try: got = fn()
+    except mm.Stop as e: check(name, words in str(e), str(e)); return
+    except Exception as e: check(name, False, f'crashed: {e!r}'); return
+    check(name, False, f'not stopped: {got!r}')
+
+
+@contextlib.contextmanager
+def git_fails(word):
+    """git on PATH fails (exit 3) on any call that has WORD as one of its arguments."""
+    d = b.td / 'bin'; d.mkdir(exist_ok=True)
+    (d / 'git').write_text(f'#!/bin/sh\nfor a in "$@"; do [ "$a" = {word} ] && {{ echo stub: {word} fails >&2; exit 3; }}; done\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
+    was = os.environ['PATH']; os.environ['PATH'] = f'{d}:{was}'
+    try: yield
+    finally: os.environ['PATH'] = was
+
+
+b.g('switch', '-q', '-f', 'main'); b.g('clean', '-qfd')
+stops('merge_main: "is it already in the branch" from a failing git stops', lambda: mm.ancestor(b.w, 'nosuchrev', 'HEAD'), 'merge-base failed')
+(b.td / 'scripts').mkdir(exist_ok=True); (b.td / 'scripts/fingerprint.sh').write_text('exit 1\n')
+stops('merge_main: a fingerprint that cannot be made stops', lambda: mm.fingerprint(b.td), 'fingerprint.sh failed')
+branch('feat/m', {'code.py': 'a = 8\n'}, review=False); main_moves({'other.py': 'o = 3\n'}); b.g('switch', '-q', 'feat/m'); was = b.g('rev-parse', 'HEAD')
+with git_fails('merge'): r = cli(script='merge_main.py')
+refuses('merge_main: a merge that git could not make at all stops, and says so', r, 'git merge origin/main failed')
+b.g('merge', '-q', '--no-edit', 'origin/main')
+with git_fails('merge-tree'): stops('merge_main: a merge that cannot be rebuilt is not passed', lambda: mm.verify(b.w, was, 'HEAD'), 'merge-tree failed')
 b.g('switch', '-q', '-f', 'main')
 
 # --- review-after: what counts, what is paid, what the commands answer
