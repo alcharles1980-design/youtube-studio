@@ -15,6 +15,8 @@ numbers match `channel/QUALITY_STANDARD.md`. The bar is `channel/BENCHMARK.md`; 
 
 Everything else Claude does and records in the repo, the same day.
 
+(Dated line, 23 Dec 2026 ET; Albert, 23 Dec 2026 21:30 ET: "yes, you can work on that provision for the first version." and 23:21 ET: "YES is the answer" (his words: `memory/CORRECTIONS.md` and `memory/DECISIONS.md`). He decided that his topic message carries a new video through to the first version without waiting for him. The tools do not do this yet: at the topic and opening boxes `engine.py` still says to `approve.py ask` him, and `approve.py` does not refuse every early record of the opening. Until the change ops/topic-yes lands, agents follow the tools as they are: NOT IN FORCE until then.)
+
 
 (Added 14 Dec 2026, setup review: these are the five gating approvals. The template also holds other yeses of his: the gate 4 decision after three scored rounds, the joined voice while it is a trial, the media and GitHub clear-outs (18c, 18d), the A/B start and his numbers after the upload. About thirteen touches a video in all.)
 
@@ -123,6 +125,8 @@ Detail: art-director batch-generates images on Hugging Face (models from `channe
 | 18e | Upload-day check (14 Dec 2026) | Claude | `python3 pipeline/qa/contract_check.py content/<folder> --stage upload` | the result in `status.md` | 0 FAIL: no figure past its re-check date; a changed figure goes to Albert |
 | 19 | Upload | **Albert** (until the API audit) | YouTube Studio: upload `upload-1080p.mp4`; title A; description; tags; thumbnail A; Education category; not made for kids; altered/synthetic label as UPLOAD.md says; add to the playlist; end screen; schedule or publish; then A/B Testing, "Title and thumbnail", with the two pairs from `metadata.json` | the video id in status.md | **Albert publishes** |
 | 19b | After-upload checks | Claude with Albert | the video's UPLOAD.md extras, "After publishing": audience still "not made for kids", captions track live, playlist, end screen, pinned comment, A/B test started | the video id in `status.md` | every line confirmed by Albert |
+
+(Dated line, 23 Dec 2026 ET; Albert, 23 Dec 2026 22:49 ET: "Yes..." to deleting scratch chunks and job bundles from the Hugging Face dataset after each video is delivered. This covers a job bundle whose results are collected AND whose cut has been delivered to him, and a cut's scratch chunks once a newer cut has been delivered or the video is published, and nothing else; scope in `memory/DECISIONS.md` (23 Dec 22:51 ET, as corrected by the line of 24 Dec 00:10 ET) and `docs/CLOUD_PLAN.md` H4. It is to be done by a listing tool that is not built yet: until it exists, delete nothing under this yes. Steps 18c and 18d still need his yes for everything else.)
 
 
 Correction under step 19 (ours, proposed 14 Dec 2026, awaiting Albert; step 19 above keeps its words): title A and thumbnail A repeat each other's words, and our own lint `title.py` calls that pair a duplicate. `metadata.json` `ab_test` already pairs each thumbnail with the title it does not repeat. Proposed: upload with pair 1 from `ab_test`. If Advanced features are not granted, publish with pair 1 and write "no A/B test" in `status.md`. Nothing waits on this; the question is in `channel/LAUNCH.md` section 7.
