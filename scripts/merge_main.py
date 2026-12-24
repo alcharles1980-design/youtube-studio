@@ -8,6 +8,7 @@
   3. The built commit is checked, then ONE step moves the branch: git merge --ff-only. Then the generators run here and their pages are a second commit.
      Killed in between: the branch holds a good merge with old pages; run it again.
   A conflict in anything else, or an old line rewritten by the branch in a line file that main also changed: nothing is changed; merge by hand with git, then
+  run --verify.
 
   --verify [BASE] [TIP]  check the merges of a push against their two parents (also run by .githooks/pre-push). It writes nothing.
   --from REF --train     (scripts/ship_train.sh) merge a reviewed branch into a train: the train's lines first, so later members' lines follow earlier ones.
@@ -104,6 +105,16 @@ def check_merge(cwd, m, parents, tip):
             # a line a side added must stay (the more often of the two); a line a side removed on purpose stays removed
             need = max(a[l], c[l]) if min(a[l], c[l]) >= base[l] else min(a[l], c[l])
             if have[l] < need and now[l] < need: bad.append(f'{f}: merge {m[:8]} dropped this line of one of its sides: {shown[l][:150].decode(errors="replace")}')
+    # everything else: the merge is what git itself makes of its two parents. A file git could not merge is the hand's to settle (the review's job)
+    r = raw(cwd, 'merge-tree', '--write-tree', '--name-only', '-z', '--no-messages', *parents, check=False)
+    if r.returncode not in (0, 1): raise Stop(f'git merge-tree failed on {m[:8]}: {r.stderr.decode(errors="replace").strip()[-300:]}')
+    auto, *stuck = [x for x in r.stdout.decode('utf-8', 'surrogateescape').split('\0') if x]
+    for f in sorted(changed(cwd, auto, m) - set(stuck)):
+        if matches(f, LINE_FILES + GENERATED + APPENDED): continue
+        entry = lambda rev: out(cwd, 'ls-tree', '--full-tree', rev, '--', f).split('\t')[0]
+        want = entry(auto)      # repaired: some later commit up to the tip holds git's own result of that file again
+        if any(entry(c) == want for c in [tip, *out(cwd, 'rev-list', f'{m}..{tip}', '--', f).split()]): continue
+        bad.append(f"{f}: merge {m[:8]} holds a change that is on neither side, or drops one side's change. Put git's own result back in a commit of its own (git show {auto[:8]}:{f}), then make your edit in the next one")
     def marks(rev, f):
         data = blob(cwd, rev, f) or b''
         return collections.Counter() if b'\0' in data else collections.Counter(x for x in split(data) if MARK.match(x))
@@ -238,10 +249,11 @@ def finish(root, train):
     except (OSError, ValueError): return
     if not ancestor(root, note['merge'], 'HEAD'): mark.unlink(); return      # the branch never moved (killed just before)
     again = 'The merge itself is committed and good; its generated pages are old. Put this right, then run  bash scripts/merge_main.sh  again'
-    foreign = [f for f in dirty(root) if not matches(f, GENERATED)]
+    foreign = [f for f in dirty(root) if not matches(f, GENERATED + (APPENDED if note.get('began') else ()))]      # began: they are the generators' own
     if foreign: raise Stop(f'changed since the merge, and not a generated page, so it is yours: {", ".join(foreign)}. Commit it or put it back.\n{again}')
     cmds = [['learn.py'], ['evals.py', 'lessons', '--write'], ['evals.py', 'cards', '--write'], ['rules.py', 'build'],
             ['engine.py', 'board', '--write'] if train else ['state.py', 'write']]
+    note['began'] = True; mark.write_text(json.dumps(note))
     for c in cmds:      # the order of scripts/ship.sh's prepare; a generator this copy does not have is skipped
         if not (root / 'scripts' / c[0]).exists(): continue
         try: r = subprocess.run([sys.executable, f'scripts/{c[0]}', *c[1:]], cwd=root, capture_output=True, text=True, timeout=GEN_SECONDS)
@@ -331,8 +343,8 @@ def main(argv=None):
         base, tip = (['', 'HEAD'] if not a.verify else ['', a.verify[0]] if len(a.verify) == 1 else a.verify)
         n, bad = verify(root, base, tip)
         if bad: raise Stop(f'{len(bad)} problem(s) in the merges of this range:\n  ' + '\n  '.join(bad[:20])
-                           + '\nPut the lines back at the end of the file (or settle the marks), commit, and check again.')
-        print(f'merge_main: checked {n} merge commit(s): every line of both sides is there')
+                           + '\nA lost line goes back at the end of its file; marks are settled; commit and check again.')
+        print(f'merge_main: checked {n} merge commit(s): line files hold both sides, no conflict marks, no other change than git\'s own merge')
     except (Stop, OSError) as e:
         print(f'merge_main: STOPPED: {e}', file=sys.stderr); return 1
     return 0

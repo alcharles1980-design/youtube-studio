@@ -13,7 +13,7 @@ fails = []
 LISTED = {'adapter.py', 'agents.py', 'check_feeds.py', 'evals.py', 'media_prune.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py',
           'approve.py', 'evidence_lint.py', 'failfirst.py', 'fix_rounds.py', 'ids.py', 'tempcap.py',      # tempcap.py is only named in ship.sh (the checks list): nothing to run
           'review_after.py', 'merge_main.sh', 'merge_main.py', 'ship_train.sh',      # faster shipping (23 Dec 2026): run below
-          'ci_shards.py', 'step_done.sh', 'scan_merges.sh'}      # all only named in ship.sh (the checks list, a comment): nothing ship.sh runs
+          'ci_shards.py', 'step_done.sh', 'scan_merges.sh', 'verify_merges.sh'}      # all only named in ship.sh (the checks list, a comment): nothing ship.sh runs
 for f in ('scripts/session.sh', 'scripts/ship.sh'):
     for n in set(re.findall(r'scripts/([A-Za-z0-9_]+\.(?:py|sh))', (ROOT / f).read_text())):
         if n not in LISTED: fails.append(f'{f} runs scripts/{n}, which this test does not list: add it to LISTED and run it below')

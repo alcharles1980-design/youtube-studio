@@ -15,6 +15,11 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"; GH="${GH:-gh}"
+# every call that leaves this machine has a time limit (24 Dec 2026)
+NET_S="${SHIP_NET_SECONDS:-120}"
+gitnet() { timeout --foreground -k 10 "$NET_S" git "$@"; }
+ghx() { timeout --foreground -k 10 "$NET_S" $GH "$@"; }
+pushnet() { timeout --foreground -k 10 "${SHIP_PUSH_SECONDS:-900}" git "$@"; }
 die() { echo "train: STOPPED: $*" >&2; exit 1; }
 BRANCHES=(); SHIPARGS=(); READY=0
 while [ $# -gt 0 ]; do
@@ -26,7 +31,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 if [ $READY = 1 ]; then
-  git fetch -q origin main || die "git fetch origin main failed"
+  gitnet fetch -q origin main || die "git fetch origin main failed"
   R="$(cd "$(git rev-parse --git-common-dir)" && pwd)/agents/reviews.json"
   # oldest review first; a branch that is gone, or whose reviewed commit is already on main, is not ready
   while IFS=' ' read -r b sha; do
@@ -47,7 +52,7 @@ trap 'exit 130' INT TERM HUP
 build() {
   local b sha before why
   drop
-  git -C "$ROOT" fetch -q origin main || die "git fetch origin main failed"
+  gitnet -C "$ROOT" fetch -q origin main || die "git fetch origin main failed"
   git -C "$ROOT" worktree add -q -b "$NAME" "$WT" origin/main || die "could not make the train worktree"
   LIST="$COMMON/ship-train-${NAME//\//-}"; : > "$LIST"; ABOARD=()
   for b in "$@"; do
@@ -82,7 +87,7 @@ ship_set() {  # ship_set branch...
     die "the train $NAME is MERGED (on main: ${SHIPPED[*]}), but main's run is red or did not finish (above). Look: bash scripts/ci_status.sh"
   fi
   if [ -z "$v" ] && ! grep -q '^PR=.' "$COMMON/ship-state-$(echo "$NAME" | tr '/ ' '--')" 2>/dev/null; then      # no pull request: nothing --resume could carry on
-    drop; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; git -C "$ROOT" push -q origin --delete "$NAME" >/dev/null 2>&1; rm -f "$LIST"
+    drop; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; pushnet -C "$ROOT" push -q origin --delete "$NAME" >/dev/null 2>&1; rm -f "$LIST"
     die "the train $NAME did not ship for a reason that is not its code (above), before it had a pull request. Shipped so far: ${SHIPPED[*]:-nothing}. When that is put right, run the train again."
   fi
   [ -n "$v" ] || die "the train $NAME did not ship for a reason that is not its code (above). Shipped so far: ${SHIPPED[*]:-nothing}. The branch is kept: finish it in a worktree of it with  bash scripts/ship.sh --resume , or run the train again."
@@ -100,9 +105,9 @@ ship_set() {  # ship_set branch...
 close_pr() {  # a failed train's pull request and branch on origin are of no further use
   local repo="${SHIP_REPO:-}" pr
   [ -n "$repo" ] || repo=$(git -C "$ROOT" remote get-url origin | sed -E 's#^(git@github\.com:|https://([^@/]*@)?github\.com/)##; s#\.git$##')
-  pr=$($GH api "repos/$repo/pulls?head=${repo%%/*}:$1&base=main&state=open" 2>/dev/null | jq -r '.[0].number // empty' 2>/dev/null)
-  [ -z "$pr" ] || $GH api -X PATCH "repos/$repo/pulls/$pr" -f state=closed >/dev/null 2>&1 || echo "train: close pull request $pr by hand" >&2
-  git -C "$ROOT" push -q origin --delete "$1" >/dev/null 2>&1 || true
+  pr=$(ghx api "repos/$repo/pulls?head=${repo%%/*}:$1&base=main&state=open" 2>/dev/null | jq -r '.[0].number // empty' 2>/dev/null)
+  [ -z "$pr" ] || ghx api -X PATCH "repos/$repo/pulls/$pr" -f state=closed >/dev/null 2>&1 || echo "train: close pull request $pr by hand" >&2
+  pushnet -C "$ROOT" push -q origin --delete "$1" >/dev/null 2>&1 || true
 }
 
 ship_set "${BRANCHES[@]}"

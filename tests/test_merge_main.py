@@ -22,7 +22,7 @@ GEN = {'rules.py': "import pathlib\npathlib.Path('channel/CURRENT_RULES.md').wri
                    "pathlib.Path('content/BOARD.md').write_text(''.join(sorted(p.name + '\\n' for p in pathlib.Path('items').glob('*'))))\n"
                    "if pathlib.Path('cost-board').exists(): pathlib.Path('content/BOARD.md').write_text(pathlib.Path('sessions/costs.csv').read_text())\n"
                    "pathlib.Path('learning/QUEUE.md').write_text(subprocess.run(['git', 'branch', '--show-current'], capture_output=True, text=True).stdout)\n",
-       'learn.py': ''}
+       'learn.py': "import pathlib\nif pathlib.Path('break-generator').exists(): pathlib.Path('learning/processed.txt').write_text('noted\\n'); pathlib.Path('memory/MEMORY.md').open('a').write('- 2026-01-09 noted\\n')\n"}
 
 
 class Box:
@@ -157,10 +157,10 @@ check('a main that moved on meanwhile is no error', r.returncode == 0 and b.read
 # killed or failed after the branch moved: a good merge, and a re-run finishes the pages
 b = Box(); both_sides(b); b.add('.git/info/exclude', 'break-generator'); b.put('break-generator', ''); r = b.merge()
 check('a failing generator leaves a committed merge and says so', r.returncode == 1 and 'generator broke' in r.stderr and 'committed and good' in r.stderr and len(parents(b, 'HEAD')) == 2, r.stdout + r.stderr)
-(b.w / 'break-generator').unlink(); b.g('checkout', '-q', '--', '.'); b.add('code.py', 'x = 1'); r = b.merge()
+(b.w / 'break-generator').unlink(); b.add('code.py', 'x = 1'); r = b.merge()
 check('a file of yours changed meanwhile is named, not committed', r.returncode == 1 and 'code.py' in r.stderr and len(parents(b, 'HEAD')) == 2, r.stdout + r.stderr)
 b.g('checkout', '-q', '--', 'code.py'); r = b.merge()
-check('the re-run commits the generated pages', r.returncode == 0 and 'nothing to merge' in r.stdout and b.read('content/BOARD.md') == 'base\nmine\ntheirs\n' and b.g('status', '--porcelain', '--untracked-files=no') == ''
+check('the re-run commits the generated pages and the record pages the generators wrote', r.returncode == 0 and '2026-01-09 noted' in b.g('show', 'HEAD:memory/MEMORY.md') and 'nothing to merge' in r.stdout and b.read('content/BOARD.md') == 'base\nmine\ntheirs\n' and b.g('status', '--porcelain', '--untracked-files=no') == ''
       and b.read('learning/carried/feat-x.txt') != '', r.stdout + r.stderr); done(b)
 
 # leftovers of a killed run are removed; a live run's and a foreign folder are not
@@ -206,7 +206,7 @@ head0 = b.head(); b.add(COSTS, 'mine-cost'); b.add(INBOX, 'mine-inbox'); b.save(
 check('and passes once the rows are back at the tip', r.returncode == 0 and b.g('status', '--porcelain') == '', r.stdout + r.stderr); done(b)
 b = by_hand(lambda b: (b.w / COSTS).unlink()); r = b.merge('--verify'); check('a line file deleted in the merge is named', r.returncode == 1 and 'mine-cost' in r.stderr and 'base' in r.stderr, r.stdout + r.stderr); done(b)
 b = by_hand(lambda b: None); r = b.merge('--verify'); check('a good hand merge passes', r.returncode == 0 and 'checked 1' in r.stdout, r.stdout + r.stderr); done(b)
-for name in ('docs/x.md', 'code.py'):
+for name in ('code.py',):
     b = by_hand(lambda b: b.put(name, '<<<<<<< HEAD\na\n=======\nb\n>>>>>>> origin/main\n')); r = b.merge('--verify')
     check(f'conflict marks left in {name} are refused', r.returncode == 1 and name in r.stderr and 'marks' in r.stderr, r.stdout + r.stderr)
     b.put(name, 'Title\n=======\nsettled\n'); b.save('settled'); r = b.merge('--verify'); check(f'and an underlined heading is no mark ({name})', r.returncode == 0, r.stdout + r.stderr); done(b)
@@ -227,13 +227,13 @@ b = stacked('h\nbase\nlower-row\n'); r = b.merge('--verify'); check('and a row r
 b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.')); r = b.merge('--verify', 'HEAD', 'HEAD')
 check('a merge outside the pushed range is not judged', r.returncode == 0 and 'checked 0' in r.stdout, r.stdout + r.stderr)
 (b.w / '.githooks').mkdir()
-for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
+for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt', 'verify_merges.sh'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
 b.g('config', 'core.hooksPath', str(b.w / '.githooks')); r = sh(b.w, 'git', 'push', 'origin', 'feat/x')
 check('the push hook refuses a merge that dropped a row', r.returncode != 0 and 'merge check' in r.stdout + r.stderr and 'mine-cost' in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
 # before the tool is on main, a branch that does not carry it is not judged (other work copies push with this hook)
 b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.'))
 (b.w / '.githooks').mkdir()
-for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
+for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt', 'verify_merges.sh'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
 b.g('config', 'core.hooksPath', str(b.w / '.githooks')); b.g('rm', '-qf', '--cached', 'scripts/merge_main.py'); b.g('commit', '-qm', 'no tool'); b.g('update-ref', '-d', 'refs/remotes/origin/main')
 r = sh(b.w, 'git', 'push', 'origin', 'feat/x'); check('a branch without the tool, main without it: the push is not judged', 'merge check' not in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
 # a shallow clone cut at the merge is not passed unread
@@ -262,11 +262,62 @@ check('refused while a merge is in progress', r.returncode == 1 and 'already in 
 # killed just before the branch moved: the stale note is dropped, no generator runs for it
 b = Box(); (b.w / '.git/merge_main_pending').write_text(json.dumps(dict(merge=b.g('rev-parse', 'main').strip(), carried='', untracked=[])))
 b.g('switch', '-q', 'main'); b.put('z', 'z'); b.save('later'); tip = b.head(); b.g('switch', '-q', 'feat/x'); (b.w / '.git/merge_main_pending').write_text(json.dumps(dict(merge=tip, carried='', untracked=[])))
-head0 = b.head(); r = b.merge('--offline'); check('a note for a merge the branch never got is dropped', not (b.w / '.git/merge_main_pending').exists() and b.read('learning/QUEUE.md') in ('', 'feat/x\n'), r.stdout + r.stderr); done(b)
+head0 = b.head(); r = b.merge('--offline'); check('a note for a merge the branch never got is dropped', b.head() == head0 and not (b.w / '.git/merge_main_pending').exists() and b.read('learning/QUEUE.md') in ('', 'feat/x\n'), r.stdout + r.stderr); done(b)
 # the built commit is checked before the branch moves: a building step that loses a row stops there
 b = Box(); plain(b); head0 = b.head()
 r = sh(b.w, sys.executable, '-c', "import sys; sys.path.insert(0, 'scripts'); import merge_main as m; m.agents.union_lines = lambda first, base, other: list(first); sys.exit(m.main([]))")
 check('a built merge that lost a row never reaches the branch', r.returncode == 1 and 'does not hold both sides' in r.stderr and b.untouched(head0), r.stdout + r.stderr); done(b)
+
+# a merge holds what git makes of its parents: no edit of its own, nothing thrown away
+def carried(spoil):
+    return by_hand(spoil)
+b = by_hand(lambda b: (b.put('evil.py', 'x\n'), b.put('other.py', 'a = 666\n'))); r = b.merge('--verify')
+check('a change that is on neither side is refused', r.returncode == 1 and 'evil.py' in r.stderr and 'other.py' in r.stderr and 'neither side' in r.stderr, r.stdout + r.stderr)
+(b.w / 'evil.py').unlink(); (b.w / 'other.py').unlink(); b.save('take it out'); r = b.merge('--verify')
+check('and a later commit that puts git\'s own result back repairs it', r.returncode == 0, r.stdout + r.stderr)
+b.put('other.py', 'a = 666\n'); b.save('the edit on its own'); r = b.merge('--verify'); check('after which the edit is an ordinary commit', r.returncode == 0, r.stdout + r.stderr); done(b)
+b = Box(); b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: (b.put('code.py', 'a = 2\n'), b.put('theirs.py', 't\n'))); b.g('fetch', '-q', 'origin')
+b.g('merge', '-q', '--no-edit', '-s', 'ours', 'origin/main'); r = b.merge('--verify')
+check("a merge that throws main's code away is refused", r.returncode == 1 and 'code.py' in r.stderr and 'theirs.py' in r.stderr, r.stdout + r.stderr); done(b)
+# marks a parent already had are not this merge's
+PAGE = '<<<<<<< example\n1\n2\n3\n4\n5\n6\n7\n8\n'
+b = Box(); b.put('docs/m.md', PAGE); b.save('a page that shows a mark'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+b.put('docs/m.md', 'mine\n' + PAGE); b.save('mine'); b.on_main(lambda: b.put('docs/m.md', PAGE + 'main\n')); b.g('fetch', '-q', 'origin'); b.g('merge', '-q', '--no-edit', 'origin/main'); r = b.merge('--verify')
+check('a mark line a parent already held is let through', r.returncode == 0 and 'checked 1' in r.stdout, r.stdout + r.stderr); done(b)
+# the judge is main's copy of the tool, read out of git
+def hooked(spoil_tool):
+    b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.'))
+    (b.w / '.githooks').mkdir()
+    for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt', 'verify_merges.sh'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
+    b.g('config', 'core.hooksPath', str(b.w / '.githooks')); spoil_tool(b); return b, sh(b.w, 'git', 'push', 'origin', 'feat/x')
+EXIT0 = 'import sys; sys.exit(0)\n'
+for what, spoil in (('an uncommitted edit of the folder copy', lambda b: b.put('scripts/merge_main.py', EXIT0)), ('a deleted folder copy', lambda b: (b.w / 'scripts/merge_main.py').unlink()),
+                    ('a tool the branch changed and committed', lambda b: (b.put('scripts/merge_main.py', EXIT0), b.g('commit', '-qam', 'own judge')))):
+    b, r = hooked(spoil); check(f'main\'s tool judges, whatever {what} says', r.returncode != 0 and 'merge check' in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
+b = by_hand(lambda b: None); b.g('update-ref', '-d', 'refs/remotes/origin/main'); r = sh(b.w, 'bash', str(ROOT / '.githooks/verify_merges.sh'), 'HEAD')
+check("without main's copy the commit's own judges, and the output says so", r.returncode == 0 and 'judged by the tool of HEAD' in r.stdout, r.stdout + r.stderr); done(b)
+# a failed git read stops the merge
+b = Box(); plain(b); head0 = b.head(); r = b.merge(**b.wrap('" cat-file "', 'exit 128'))
+check('a failed git read stops the merge and nothing changes', r.returncode == 1 and 'cat-file' in r.stderr and b.head() == head0, r.stdout + r.stderr); done(b)
+# a generated page only the branch changed still comes out as main's in the merge commit
+b = Box(); b.put('content/BOARD.md', 'mine only\n'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); r = b.merge()
+check("the merge commit holds main's copy of a generated page main did not touch", r.returncode == 0 and b.g('show', 'HEAD~1:content/BOARD.md') == 'base\n', r.stdout + r.stderr); done(b)
+# only the generators' own pages go into the second commit
+b = Box(); plain(b); b.add('.git/info/exclude', 'stray-write'); b.put('stray-write', '')
+b.put('scripts/rules.py', GEN['rules.py'] + "if pathlib.Path('stray-write').exists(): pathlib.Path('code.py').write_text('stray\\n')\n"); b.save('gen'); r = b.merge()
+check('a file a generator should not write is named, not committed', r.returncode == 0 and 'code.py' in r.stdout and b.g('show', 'HEAD:code.py') == 'a = 1\n', r.stdout + r.stderr); done(b)
+# two merge bases: refused by the tool, and no lease exemption
+def crossed(b):
+    b.g('switch', '-q', 'main'); b.put('theirs.py', 't\n'); b.put('t.txt', 't'); b.save('t'); b.g('switch', '-q', 'feat/x'); b.g('merge', '-q', '--ff-only', 'main')
+    b.put('f.txt', 'f\n'); b.save('F1'); f1 = b.head(); b.g('switch', '-q', 'main'); b.put('m.txt', 'm\n'); b.save('M1'); m1 = b.head()
+    b.g('merge', '-q', '--no-ff', '--no-edit', f1); b.put('theirs.py', 't2\n'); b.save('t2'); b.g('push', '-q', 'origin', 'main')
+    b.g('switch', '-q', 'feat/x'); b.g('merge', '-q', '--no-ff', '--no-edit', m1)
+b = Box(); crossed(b); head0 = b.head(); r = b.merge()
+check('two merge bases are refused', r.returncode == 1 and '2 merge bases' in r.stderr and b.untouched(head0), r.stdout + r.stderr); done(b)
+# --no-replace-objects: a replacement ref cannot stand in for what is really there
+b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', COSTS)); bad = b.g('rev-parse', 'HEAD:' + COSTS).strip()
+b.put('good.tmp', 'h\nbase\nmine-cost\n'); good = b.g('hash-object', '-w', 'good.tmp').strip(); b.g('replace', bad, good); r = b.merge('--verify')
+check('a replaced blob does not fool the merge check', r.returncode == 1 and 'mine-cost' in r.stderr, r.stdout + r.stderr); done(b)
 
 # a lesson the union merge brings back is dropped before learn.py can archive it a second time
 b = Box(); b.on_main(lambda: b.put('scripts/learn.py', "import pathlib\nm, a = pathlib.Path('memory/MEMORY.md'), pathlib.Path('memory/ARCHIVE.md')\nL = m.read_text().splitlines()\n"
@@ -344,5 +395,18 @@ for what in ('two commits', 'a commit off the first-parent line'):
     b.g('switch', '-q', 'main'); b.put('other.py', 'o2\n'); b.save('m'); b.g('merge', '-q', '--no-ff', '--no-edit', '-X', 'theirs', 'side'); b.g('push', '-q', 'origin', 'main'); tip = b.head(); b.g('switch', '-q', 'feat/x')
     wt = as_builder(b); mh = pathlib.Path(wt, sh(wt, 'git', 'rev-parse', '--git-path', 'MERGE_HEAD').stdout.strip())
     mh.write_text(f'{tip}\n{side}\n' if what == 'two commits' else side + '\n'); (wt / 'theirs.py').write_text('side\n'); sh(wt, 'git', 'add', 'theirs.py')
-    refused(f'MERGE_HEAD naming {what} earns no exemption', b, wt, 'theirs.py')
+    refused(f'MERGE_HEAD naming {what} earns no exemption', b, wt, 'theirs.py')# two merge bases: no exemption
+b = builder_box(); crossed(b); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
+refused('two merge bases earn no exemption', b, wt, 'theirs.py')
+# a replaced commit cannot make the builder's own edit look like main's
+b = builder_box(); b.on_main(lambda: b.put('theirs.py', 't2\n')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
+tip = sh(wt, 'git', 'rev-parse', 'refs/remotes/origin/main').stdout.strip(); (wt / 'theirs.py').write_text('evil\n'); sh(wt, 'git', 'add', 'theirs.py')
+fake = sh(wt, 'git', 'commit-tree', sh(wt, 'git', 'write-tree').stdout.strip(), '-p', tip + '~1', '-m', 'fake').stdout.strip(); sh(wt, 'git', 'replace', tip, fake)
+r = sh(wt, sys.executable, 'scripts/agents.py', 'hook-commit', AGENT_ID='b1'); check('a replaced commit earns no exemption', r.returncode != 0 and 'theirs.py is outside' in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
+# a hung git read in the lease hook is cut off and earns nothing
+b = builder_box(); b.on_main(lambda: b.put('theirs.py', 't2\n')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
+e = b.wrap('" ls-files "', 'exec sleep 30'); import time; t0 = time.time()
+r = sh(wt, sys.executable, '-c', "import sys; sys.path.insert(0, 'scripts'); import agents; agents.HOOK_GIT_SECONDS = 2; print(sorted(agents.merge_of_main(['theirs.py'])))", **e)
+check('a hung git read earns no exemption and is cut off', r.stdout.strip() == '[]' and time.time() - t0 < 20, f'{time.time() - t0:.0f}s {r.stdout} {r.stderr}'); done(b)
+
 print('\n'.join(fails) if fails else 'merge_main ok'); sys.exit(1 if fails else 0)

@@ -52,6 +52,10 @@ POLL="${SHIP_POLL:-15}"; TIMEOUT="${SHIP_TIMEOUT:-1800}"   # 30 min (19 Dec 2026
 CHECK_NAME="validate-agent-team"
 REQUIRED="test"            # the one job main's protection requires (.github/workflows/validate.yml, docs/SHIPPING.md)
 RESUME_CMD="bash scripts/ship.sh --resume"
+# every call that leaves this machine has a time limit (24 Dec 2026)
+NET_S="${SHIP_NET_SECONDS:-120}"
+gitnet() { timeout --foreground -k 10 "$NET_S" git "$@"; }
+ghx() { timeout --foreground -k 10 "$NET_S" $GH "$@"; }
 die() { echo "ship: STOPPED: $*" >&2; exit 1; }
 # (NOTCODE=1: never for a stop that is not this code (red main, a review owed, the id push): splitting a train would not help)
 NOTCODE=0
@@ -112,7 +116,7 @@ state_get() { sed -n "s/^$1=//p" "$STATE" 2>/dev/null | tail -n 1; }
 state_set() { grep -v "^$1=" "$STATE" 2>/dev/null > "$STATE.new" || true; echo "$1=$2" >> "$STATE.new"; mv "$STATE.new" "$STATE"
   [ "$1" != PHASE ] || [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$2"; }
 
-pr_json() { $GH api "repos/$REPO/pulls/$1" 2>/dev/null; }
+pr_json() { ghx api "repos/$REPO/pulls/$1" 2>/dev/null; }
 pr_armed() { pr_json "$1" | jq -e '.auto_merge != null' >/dev/null 2>&1; }
 # merged_sha PR SHA -> the merge commit, only when PR is merged with exactly SHA as its head
 merged_sha() { pr_json "$1" | jq -r --arg s "$2" 'if .merged == true and .head.sha == $s then .merge_commit_sha // empty else empty end' 2>/dev/null || true; }
@@ -123,7 +127,7 @@ merged_sha() { pr_json "$1" | jq -r --arg s "$2" 'if .merged == true and .head.s
 ARMED=""; LOCKED=0
 disarm() {  # disarm PR -> 0 only when GitHub CONFIRMS it is off (or the PR is merged). Otherwise AUTO stays 1 and pre-push goes on refusing.
   local j head
-  $GH pr merge "$1" --repo "$REPO" --disable-auto >/dev/null 2>&1
+  ghx pr merge "$1" --repo "$REPO" --disable-auto >/dev/null 2>&1
   j=$(pr_json "$1")
   if [ -n "$j" ] && jq -e '.merged == true' >/dev/null 2>&1 <<<"$j"; then
     state_set AUTO 0; ARMED=""; head=$(jq -r '.head.sha // empty' <<<"$j")
@@ -152,7 +156,7 @@ on_exit() {
 
 if [ $DISARM = 1 ]; then
   PR=$(state_get PR)
-  [ -n "$PR" ] || { found=$($GH api "repos/$REPO/pulls?head=${REPO%%/*}:$BRANCH&base=main&state=open" 2>/dev/null | jq -r '.[0].number // empty' 2>/dev/null); PR="$found"; }
+  [ -n "$PR" ] || { found=$(ghx api "repos/$REPO/pulls?head=${REPO%%/*}:$BRANCH&base=main&state=open" 2>/dev/null | jq -r '.[0].number // empty' 2>/dev/null); PR="$found"; }
   if [ -n "$PR" ] && disarm "$PR"; then exit 0; fi
   if [ $FORCE = 0 ]; then
     [ -n "$PR" ] || die "no pull request on record or open for $BRANCH: nothing to switch off"
@@ -232,7 +236,7 @@ elif [ $PREFLIGHT = 0 ] && [ ! -f scripts/agents.py ]; then echo "ship: scripts/
 # Finished sessions that are already on main move to sessions/archive/ with this ship (22 Dec 2026: the bot that pushed this to main itself
 # would be refused by branch protection). Never this branch's own session, never main's; only a session whose copy on main says it is done.
 if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && [ -d sessions/active ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then
-  git fetch -q origin main 2>/dev/null || true
+  gitnet fetch -q origin main 2>/dev/null || true
   ARCHIVED=""
   for f in sessions/active/*.md; do
     s=$(basename "$f" .md)
@@ -254,7 +258,7 @@ fi
 if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; fi
 [ $PREFLIGHT = 0 ] || prepare_dry
 
-if ! git fetch -q origin main 2>/dev/null; then
+if ! gitnet fetch -q origin main 2>/dev/null; then
   [ -z "$AFTER" ] || die "--review-after needs main as it is now (the record of reviews owed), and git fetch origin main failed"
 fi
 BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)
@@ -269,7 +273,7 @@ changed_checks() {
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
            scripts/ship.sh scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
            pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
-           .githooks/pre-push .githooks/secret-patterns.txt .githooks/secret_patterns.sh .githooks/secret_patterns.py .githooks/gen_gitleaks.py .gitleaks.toml scripts/scan_merges.sh scripts/ship_state.jq scripts/merge_main.py scripts/merge_main.sh scripts/ship_train.sh scripts/review_after.py scripts/adapter.py ops/review_after_allow.yaml; do
+           .githooks/pre-push .githooks/secret-patterns.txt .githooks/secret_patterns.sh .githooks/secret_patterns.py .githooks/gen_gitleaks.py .gitleaks.toml scripts/scan_merges.sh .githooks/verify_merges.sh scripts/ship_state.jq scripts/merge_main.py scripts/merge_main.sh scripts/ship_train.sh scripts/review_after.py scripts/adapter.py ops/review_after_allow.yaml; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs
@@ -296,12 +300,12 @@ fi
 # A red run whose failed jobs all broke in their SETUP (apt or pip on a slow mirror), before any test, is re-run once by itself (23 Dec 2026).
 setup_only_failure() {  # setup_only_failure RUN_ID -> 0 when every failed job (the gate job "test" aside) failed before its first test
   local jobs id step log n=0
-  jobs=$($GH api "repos/$REPO/actions/runs/$1/jobs?per_page=100" 2>/dev/null) || return 1
+  jobs=$(ghx api "repos/$REPO/actions/runs/$1/jobs?per_page=100" 2>/dev/null) || return 1
   while IFS=$'\t' read -r id step; do
     [ -n "$id" ] || continue
     n=$((n + 1))
     case "$step" in "Set up "*|"Run actions/checkout"*|"Run sudo apt-get"*) continue ;; esac
-    log=$($GH api "repos/$REPO/actions/jobs/$id/logs" 2>/dev/null) || return 1
+    log=$(ghx api "repos/$REPO/actions/jobs/$id/logs" 2>/dev/null) || return 1
     grep -q 'repo_ci: setup' <<<"$log" && ! grep -q 'repo_ci: python3 ' <<<"$log" || return 1      # repo_ci.sh prints the test line only after setup
   done < <(jq -r --arg g "$REQUIRED" '.jobs[]? | select(.name != $g and (.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "cancelled"))
              | [.id, ([.steps[]? | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "cancelled") | .name][0] // "?")] | @tsv' <<<"$jobs" 2>/dev/null)
@@ -321,7 +325,7 @@ wait_run() {
     if [ -n "$ARMED" ] && [ -z "$FIXMAIN" ]; then      # GitHub merges by itself, so main is watched here, not only before arming
       WAIT_MAIN=$(main_state); case "$WAIT_MAIN" in red*) return 3 ;; esac
     fi
-    json=$($GH api "repos/$REPO/actions/runs?head_sha=$sha&per_page=100" 2>/dev/null) || json=""
+    json=$(ghx api "repos/$REPO/actions/runs?head_sha=$sha&per_page=100" 2>/dev/null) || json=""
     read -r v rid rstat <<<"$(jq -r --arg n "$CHECK_NAME" --arg ev "$ev" -f scripts/ship_state.jq <<<"$json" 2>/dev/null)" || v="unreadable"
     [ -n "$v" ] || v="unreadable"
     if [ "$v" = red ] && [ -n "$rid" ]; then
@@ -329,7 +333,7 @@ wait_run() {
       if [ "$rid" = "$RERUN_RID" ] && [ "$att" -le "$RERUN_ATT" ]; then v="pending"      # GitHub has not started the second try yet
       elif [[ "$RERAN" != *" $ev "* ]] && [ "$att" -le 1 ] && setup_only_failure "$rid"; then      # once per run, also across --resume
         RERAN="$RERAN$ev "
-        if $GH run rerun "$rid" --repo "$REPO" --failed >/dev/null 2>&1; then
+        if ghx run rerun "$rid" --repo "$REPO" --failed >/dev/null 2>&1; then
           loud "run $rid failed only in its setup step (no test had started): the failed job(s) are being re-run, once"
           RERUN_RID="$rid"; RERUN_ATT="$att"; end=$(( $(date +%s) + TIMEOUT )); v="pending"
         else loud "run $rid failed only in its setup step, but it could not be re-run from here (gh run rerun $rid --failed)"; fi
@@ -352,7 +356,7 @@ mins() { echo $(( (TIMEOUT + 59) / 60 )); }
 # main_state -> "green" | "red <run id> <sha>" | "unreadable". Judged on the newest FINISHED run of a push to main; a newer one still going does not count.
 main_state() {
   local json out
-  json=$($GH api "repos/$REPO/actions/runs?branch=main&event=push&per_page=50" 2>/dev/null) || json=""
+  json=$(ghx api "repos/$REPO/actions/runs?branch=main&event=push&per_page=50" 2>/dev/null) || json=""
   out=$(jq -r --arg n "$CHECK_NAME" 'if (.workflow_runs | type) != "array" then "unreadable" else
       ([.workflow_runs[] | select(.name == $n and .status == "completed" and .conclusion != "cancelled")] | max_by(.id)) as $r
       | if $r == null or $r.conclusion == "success" then "green" else "red \($r.id) \($r.head_sha // "unknown-commit")" end end' <<<"$json" 2>/dev/null) || out=""
@@ -362,9 +366,9 @@ red_main_text() { echo "main is RED (its last finished $CHECK_NAME run: $1). Loo
 # auto_ready: true only when GitHub will HOLD the merge until the required job is green. Auto-merge allowed without that protection would
 # merge at once, on red, so both are read; anything unreadable means "no" and the ship merges itself.
 auto_ready() {
-  [ "$($GH api "repos/$REPO" 2>/dev/null | jq -r '.allow_auto_merge' 2>/dev/null)" = true ] || return 1
-  $GH api "repos/$REPO/branches/main" 2>/dev/null | jq -e --arg c "$REQUIRED" '.protection.required_status_checks | ((.contexts // []) + [.checks[]?.context]) | index($c)' >/dev/null 2>&1 && return 0
-  $GH api "repos/$REPO/rules/branches/main" 2>/dev/null | jq -e --arg c "$REQUIRED" '[.[]? | select(.type == "required_status_checks") | .parameters.required_status_checks[]?.context] | index($c)' >/dev/null 2>&1
+  [ "$(ghx api "repos/$REPO" 2>/dev/null | jq -r '.allow_auto_merge' 2>/dev/null)" = true ] || return 1
+  ghx api "repos/$REPO/branches/main" 2>/dev/null | jq -e --arg c "$REQUIRED" '.protection.required_status_checks | ((.contexts // []) + [.checks[]?.context]) | index($c)' >/dev/null 2>&1 && return 0
+  ghx api "repos/$REPO/rules/branches/main" 2>/dev/null | jq -e --arg c "$REQUIRED" '[.[]? | select(.type == "required_status_checks") | .parameters.required_status_checks[]?.context] | index($c)' >/dev/null 2>&1
 }
 # The ship queue is given up as soon as the merge is in: main's run is watched without holding everyone else up.
 release_turn() { [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-release "$BRANCH" $$; PR_OPEN=0; KEEP=0; }
@@ -380,7 +384,7 @@ wait_main() {  # wait_main MSHA PR
   echo "SHIPPED: PR $PR merged, main green at $MSHA"; exit 0
 }
 find_pr() {  # the open pull request from this branch INTO MAIN (head and base both checked)
-  $GH api "repos/$REPO/pulls?head=$OWNER:$BRANCH&base=main&state=open" 2>/dev/null \
+  ghx api "repos/$REPO/pulls?head=$OWNER:$BRANCH&base=main&state=open" 2>/dev/null \
     | jq -r --arg b "$BRANCH" '[.[]? | select(.base.ref == "main" and .head.ref == $b)][0] | if . then "\(.number) \(.head.sha)" else empty end' 2>/dev/null || true
 }
 merged_now() {  # merged_now PR MSHA: record it, free the queue, watch main
@@ -412,7 +416,7 @@ merge_and_wait() {  # merge_and_wait PR SHA
     main_gate
     holds_turn || die "not merged: this run no longer holds the ship queue (above)."
     arm_record "$PR"
-    if $GH pr merge "$PR" --repo "$REPO" --auto --merge --match-head-commit "$SHA" >/dev/null 2>&1; then AUTO=1
+    if ghx pr merge "$PR" --repo "$REPO" --auto --merge --match-head-commit "$SHA" >/dev/null 2>&1; then AUTO=1
     else
       disarm "$PR" >/dev/null || die "GitHub did not say whether auto-merge of PR $PR is on (above). To carry on:  $RESUME_CMD"
       echo "ship: auto-merge could not be switched on for PR $PR; this run waits and merges itself"
@@ -462,7 +466,7 @@ merge_and_wait() {  # merge_and_wait PR SHA
   fi
   main_gate
   holds_turn || die "not merged: this run no longer holds the ship queue (above)."
-  if RESP=$($GH api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=merge -f sha="$SHA" 2>&1); then
+  if RESP=$(ghx api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=merge -f sha="$SHA" 2>&1); then
     MSHA=$(jq -r '.sha // empty' <<<"$RESP" 2>/dev/null)
     [ -n "$MSHA" ] || die "merge answered with no commit sha: $(echo "$RESP" | head -c 300). Check PR $PR by hand."
   else
@@ -489,7 +493,7 @@ if [ $RESUME = 1 ]; then
   LOCAL=$(git rev-parse HEAD)
   [ "$LOCAL" = "$PSHA" ] || die "this folder is at $LOCAL but PR $PR is at $PSHA. Push or pull so they match (the check must be for the exact commit), or run a full ship.sh."
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || RARGS+=(--no-review-check "$NOREVIEW")
-  git fetch -q origin main 2>/dev/null || true
+  gitnet fetch -q origin main 2>/dev/null || true
   if [ -f scripts/review_after.py ]; then OD=$(python3 scripts/review_after.py overdue 2>&1) || die "not merged: $OD"; fi
   if [ "$(state_get REVIEWAFTER)" = "$PSHA" ]; then
     RV=$(python3 scripts/review_after.py check --base origin/main 2>&1) || die "not merged: $RV"      # debts may have appeared since the first run
@@ -602,6 +606,9 @@ fi
 if [ -f tests/check_repo.py ]; then   # 20 Dec 2026: dead doc paths and the other lints failed a long run at its end; --no-tests runs them in about a minute
   CRL=$(python3 tests/check_repo.py --no-tests 2>&1) || soft "the repo lints failed (python3 tests/check_repo.py --no-tests): $(echo "$CRL" | grep -vE '^(ok|tests run|took|  ok)' | grep -v 'NO TEST FILE' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
 fi
+if [ -f scripts/merge_main.py ] || [ -f .githooks/verify_merges.sh ]; then   # the merges of this branch, judged by main's tool (24 Dec 2026)
+  VM=$(bash .githooks/verify_merges.sh "$BASE" HEAD 2>&1) || soft "the merge check (bash .githooks/verify_merges.sh $BASE HEAD): $(echo "$VM" | head -n 6 | tr '\n' ' ' | cut -c1-900)"
+fi
 if [ -f scripts/fix_rounds.py ]; then   # Q4 (21 Dec 2026, PILOT_LESSONS 220): failed fix rounds freeze a change until a reviewed redesign; the limit is LIMIT in scripts/fix_rounds.py
   FRO=$(python3 scripts/fix_rounds.py check --base "$BASE" 2>&1) || soft "the fix-rounds rule (python3 scripts/fix_rounds.py check --base $BASE): $(echo "$FRO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"
 fi
@@ -668,7 +675,7 @@ if [ -n "$OLD" ] && { [ -n "$ARMED" ] || pr_armed "$OLD"; }; then
   ARMED="$OLD"; disarm "$OLD" || die "not pushed: auto-merge of PR $OLD is still on, so GitHub could merge the new commit before this ship's checks (above)."
 fi
 echo "ship: pushing $BRANCH ($SHA)"
-AGENT_TEAM_PREPUSH_TESTED="$SHA" git push -q origin "$SHA:refs/heads/$BRANCH" || die "push failed. If a hook blocked it, read its message above (preflight again: bash scripts/ship.sh --preflight)."
+AGENT_TEAM_PREPUSH_TESTED="$SHA" timeout --foreground -k 10 "${SHIP_PUSH_SECONDS:-900}" git push -q origin "$SHA:refs/heads/$BRANCH" || die "push failed. If a hook blocked it, read its message above (preflight again: bash scripts/ship.sh --preflight)."
 
 BODY="$TITLE"; [ -n "$BODYFILE" ] && BODY=$(cat "$BODYFILE")
 [ -z "${CHK// /}" ] || BODY="$BODY
@@ -694,7 +701,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>"
 
 found=$(find_pr); PR=${found% *}
 if [ -z "$PR" ]; then
-  RESP=$($GH api "repos/$REPO/pulls" -f title="$TITLE" -f head="$BRANCH" -f base=main -f body="$BODY" 2>&1) || die "could not open the pull request: $(echo "$RESP" | head -c 300)"
+  RESP=$(ghx api "repos/$REPO/pulls" -f title="$TITLE" -f head="$BRANCH" -f base=main -f body="$BODY" 2>&1) || die "could not open the pull request: $(echo "$RESP" | head -c 300)"
   PR=$(jq -r '.number // empty' <<<"$RESP" 2>/dev/null)
   [ -n "$PR" ] || die "no pull request number in GitHub's answer: $(echo "$RESP" | head -c 300)"
 fi

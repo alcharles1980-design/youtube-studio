@@ -733,12 +733,15 @@ def cmd_ship_release(a):
 
 
 # ---- the pre-commit check ----
+HOOK_GIT_SECONDS = 20      # each read of the lease exemption
+
+
 def merge_of_main(staged):
     """-> the staged paths that need no lease because they are main's own, in a merge of main: the same (mode, blob) as MERGE_HEAD where main changed
     it since the merge base (a deletion likewise), or a line file holding main's lines and then this branch's. MERGE_HEAD must be one commit on the
     first-parent line of refs/remotes/origin/main (always by the full name). Any doubt, error or timeout: none, so the ordinary lease rules apply."""
     def read(*args):
-        r = subprocess.run(['git', '--no-replace-objects', *args], capture_output=True, timeout=20)
+        r = subprocess.run(['git', '--no-replace-objects', *args], capture_output=True, timeout=HOOK_GIT_SECONDS)
         if r.returncode: raise OSError(r.stderr)
         return r.stdout.decode('utf-8', 'surrogateescape')
     def entries(text):      # "<mode> [type] <blob> [stage]\t<path>", NUL separated

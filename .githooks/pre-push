@@ -129,16 +129,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   [ "$remote_sha" = "0000000000000000000000000000000000000000" ] || { git cat-file -e "$remote_sha^{commit}" 2>/dev/null && base="$remote_sha"; }
   [ -n "$base" ] || base=$(git merge-base "$local_sha" refs/remotes/origin/main 2>/dev/null || echo "")
   secrets_in "$local_sha" "$base" >>"$LOG" 2>&1 || fail "the secret scan" "git log -p --remerge-diff ${base:+$base..}$local_sha"
-  # a merge made by hand (or by any tool) may not have dropped a line of either side from a record file, or left conflict marks (reads commits only)
-  # Judged: every push once the tool is on main (deleting it on a branch changes nothing); before that only a branch that carries it.
-  tool=$(git ls-tree --name-only "$local_sha" -- scripts/merge_main.py) || fail "the merge check (git cannot list $local_sha)" "git ls-tree $local_sha"
-  if [ -z "$tool" ] && git rev-parse -q --verify refs/remotes/origin/main >/dev/null; then
-    tool=$(git ls-tree --name-only refs/remotes/origin/main -- scripts/merge_main.py) || fail "the merge check (git cannot list origin/main)" "git fetch origin main"
-  fi
-  if [ -n "$tool" ]; then
-    ( unset $(git rev-parse --local-env-vars 2>/dev/null); python3 "$HOOKDIR/../scripts/merge_main.py" --verify ${base:+"$base"} "$local_sha" ) >>"$LOG" 2>&1 \
-      || fail "the merge check (a merge in this push dropped a line of one side, or left conflict marks)" "python3 scripts/merge_main.py --verify"
-  fi
+  # merges in what is pushed: no line of a side lost, no conflict marks, no edit of their own (.githooks/verify_merges.sh says who judges; reads commits only)
+  [ -f "$HOOKDIR/verify_merges.sh" ] || fail "the merge check ($HOOKDIR/verify_merges.sh is missing)" "git status"
+  ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash "$HOOKDIR/verify_merges.sh" "$base" "$local_sha" ) >>"$LOG" 2>&1 \
+    || fail "the merge check (a merge in this push dropped a line of one side, holds an edit of its own, or has conflict marks)" "bash .githooks/verify_merges.sh $local_sha"
   if [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
     echo "pre-push: !!! static checks SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge (the secret scan ran) !!!" >&2; continue
   fi

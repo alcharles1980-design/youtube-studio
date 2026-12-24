@@ -1,7 +1,7 @@
 """One train, one run of the tests, one merge; a branch that breaks it is named and the rest ship (Albert, 23 Dec 2026 20:28 ET: "Yes, ship in
 batches"). The real ship_train.sh, ship.sh, merge_main.py and agents.py; a stand-in GitHub that really merges into a bare repo and is red
 whenever the pushed commit holds a file named BROKEN. Run: python3 tests/test_ship_train.py"""
-import pathlib, shutil, subprocess, sys
+import os, time, pathlib, shutil, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 from fast_merge_box import Box, sh, check, fails
@@ -37,6 +37,7 @@ else: print('{}')
 def make(branches):
     """branches: {name: {file: text}}; each is committed from main and has a recorded PASS review."""
     b = Box(('ship.sh', 'ship_state.jq', 'agents.py', 'ship_train.sh', 'merge_main.py'))
+    b.put('.githooks/verify_merges.sh', (ROOT / '.githooks/verify_merges.sh').read_text())
     b.g('switch', '-q', 'main'); shutil.copy(ROOT / '.gitattributes', b.w / '.gitattributes'); b.put('.gitignore', '__pycache__/\n'); b.save('tree'); b.g('push', '-q', 'origin', 'main')
     for name, files in branches.items():
         b.g('switch', '-q', '-c', name, 'main')
@@ -109,4 +110,9 @@ r, calls = train(b, 'f/one'); holder.terminate(); holder.wait()
 check('a train the queue refused says run it again, and leaves no train/ branch', r.returncode == 1 and '--resume' not in r.stderr.split('train: STOPPED')[-1]
       and 'run the train again' in r.stderr and 'train/' not in b.g('branch'), r.stdout + r.stderr[-900:] + b.g('branch'))
 b.close()
+# a fetch that hangs is cut off (every network call of the train has a limit)
+b = make({'t/a': {'a.py': '1\n'}}); d = b.td / 'bin'; d.mkdir(); (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *" fetch "*) exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
+t0 = time.time(); r = sh(b.w, 'bash', 'scripts/ship_train.sh', 't/a', PATH=f'{d}:' + os.environ['PATH'], SHIP_NET_SECONDS='2')
+check('a hung fetch stops the train', r.returncode == 1 and 'fetch origin main failed' in r.stderr and time.time() - t0 < 30, f'{time.time() - t0:.0f}s {r.returncode} {r.stderr[-300:]}'); b.close()
+
 print('\n'.join(fails) if fails else 'ship train ok'); sys.exit(1 if fails else 0)
