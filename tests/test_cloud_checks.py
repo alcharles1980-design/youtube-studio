@@ -330,8 +330,7 @@ def shard_job(shard, broken=False, silent=False):
                 *real[at('ran_ = {'):at('if SHARD_OUT:') + 1], 'sys.exit(%d)\n' % broken]
     (src / 'tests/check_repo.py').write_text(''.join(stand_in))
     for n in ['c9_clean_tree', 'cloud_states'] + [f'x{i}' for i in range(9)]: (src / f'tests/test_{n}.py').write_text('')
-    shutil.copy(ROOT / 'scripts/ci_shards.py', src / 'scripts/ci_shards.py'); shutil.copy(ROOT / 'tests/ci_durations.json', src / 'tests/ci_durations.json')      # the plan is weighed by the stored seconds
-    (src / '.gitignore').write_text('__pycache__/\n')
+    shutil.copy(ROOT / 'scripts/ci_shards.py', src / 'scripts/ci_shards.py'); (src / '.gitignore').write_text('__pycache__/\n')
     (src / 'scripts/repo_ci.sh').write_text('true\n' if silent else 'python3 tests/check_repo.py\n')
     git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
     must = m.Run.must
@@ -343,7 +342,7 @@ def shard_job(shard, broken=False, silent=False):
     try:
         os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
     finally: os.environ.clear(); os.environ.update(old)
-    spec = importlib.util.spec_from_file_location('ci_shards_x', ROOT / 'scripts/ci_shards.py'); cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
+    spec = importlib.util.spec_from_file_location('ci_shards_x', src / 'scripts/ci_shards.py'); cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
     return sent[0], ['tests/' + f for f in cs.shard(cs.test_files(src), f'{shard}/7')]
 
 
