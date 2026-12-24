@@ -279,7 +279,7 @@ def measure():
 
 
 def test_twenty():
-    """Floors, as sources grow. On 24 Dec (2131 items): one id 16 of 20 in the top 10; any answering entry 20 of 20, 20 first; held out 15 of 15, 12 first."""
+    """Floors, as sources grow. On 24 Dec (2131 items): one id 16 of 20 in the top 10; any answering entry 20 of 20, 18 first; held out 15 of 15, 12 first."""
     m = measure()
     ok(m['one id'][0] >= 14, f'the one wanted id in the top 10: {m["one id"]}')
     ok(m['any answer'][0] >= 17 and m['any answer'][1] >= 17, f'an answering entry in the top 10 and first: {m["any answer"]}')
@@ -421,7 +421,9 @@ def test_register_dates(t):
     reg = FILES['learning/PROBLEMS.md'] + '| P\x32 | 22 Dec | zebra early | c | f | OPEN | 1 |\n| P\x33 | by 24 Dec 04:44 | zebra late | c | f | OPEN | 1 |\n| P\x34 | 3 Jan | zebra undated | c | f | OPEN | 1 |\n'
     d = repo(t / 'rd', **{'learning/PROBLEMS.md': reg})
     by = {r['id']: r['date'] for r in kb.load(d)[0]}
-    ok((by['pb:P\x32'], by['pb:P\x33'], by['pb:P\x34']) == ('2026-12-22', '2026-12-24', ''), f'dates: {by}')
+    ok((by['pb:P\x32'], by['pb:P\x33'], by['pb:P\x34']) == ('2026-12-22', '2026-12-24', '2027-01-03'), f'dates, and a month that goes back is the next year: {by}')
+    more = repo(t / 'rd2', **{'learning/PROBLEMS.md': reg + '| P\x35 | around noon | zebra | c | f | OPEN | 1 |\n| P\x36 | 9 Feb | zebra | c | f | OPEN | 1 |\n| P\x37 | 2 Jan 09:00 | zebra | c | f | OPEN | 1 |\n'})
+    by = {r['id']: r['date'] for r in kb.load(more)[0]}; ok((by['pb:P\x35'], by['pb:P\x36'], by['pb:P\x37']) == ('', '2027-02-09', '2028-01-02'), f'no date stays none; the year follows the rows: {by}')
     o = run(d, 'search', 'zebra', '--since', '2026-12-23')[1]; ok('pb:P\x33' in o and 'pb:P\x32' not in o, f'--since: {o}')
 
 
@@ -568,6 +570,193 @@ def test_finding_number_argument(t):
         except ValueError as x: ok(False, f'--n {v[:10]}: a traceback ({type(x).__name__})'); continue
         ok(rc == 2 and '--n takes a whole number' in e, f'--n {v[:10]}: {rc} {e[-120:]}')
     ok(run(d, 'search', 'cost', '--n', '0')[0] == 0 and run(d, 'search', 'cost', '--n', '999999')[0] == 0, 'zero and a large number are answered')
+
+
+# ---- the grid: every declared column and key of every source, damaged every way; derived from the layer's own declarations (kb.SCHEMA)
+SAMPLE = {
+    'inbox': {'id': 'i001', 'date': '2026-12-14', 'source': 'a retro line', 'agent': 'builder', 'suggestion': 'check the cost row twice', 'flaw id': 'none', 'seen': '2', 'status': 'open', 'due': '2026-12-21'},
+    'pilot': {'#': '1', 'what': 'robotic opening', 'found by': 'Albert', 'guard': 'a rule on the page', 'kind': 'voice', 'how': 'by ear'},
+    'flaws': {'id': 'F\x37', 'flaw': 'headline fragment', 'wrong': 'cheaper than lending', 'right': 'a whole sentence', 'check': '[auto]'},
+    'problems': {'id': 'P\x37', 'first seen': '23 Dec', 'problem': 'a merge was refused', 'cause': 'a lease', 'fix': 'an exemption', 'status': 'RULE', 'times': '3'},
+    'index': {'#': '1', 'lesson': 'robotic opening', 'held by': 'tool named: ai_tells.py'},
+    'failures': {'id': 'S\x37', 'agent': 'showrunner', 'date': '2026-12-14', 'failure': 'launched without its inputs', 'prevented_by': 'scripts/review.py launch'},
+    'design': {'id': 'DR07', 'text': 'Refuse a hand-typed cost row.', 'findings': ['rf:a_review1:R\x31']},
+    'retros': {'id': 'abc7', 'utc': '2026-12-15T00:00:00', 'day': '2026-12-15', 'branch': 'main', 'task': 'a task', 'gotchas': ['pipes hide exit codes'], 'gotcha': ['one more gotcha'], 'time_lost_on': 'waiting for a slot', 'time_lost': 'ten minutes'},
+}
+GRID_PAGE = {'inbox': 'evals/INBOX.md', 'pilot': 'channel/PILOT_LESSONS.md', 'flaws': 'channel/SCRIPT_FLAWS.md', 'problems': 'learning/PROBLEMS.md', 'index': 'evals/LESSONS_INDEX.md',
+             'failures': 'learning/agent_failures.yaml', 'design': 'ops/design_rules.yaml', 'retros': 'learning/retros/b.jsonl'}
+
+
+def grid_page(kind, head, rows, extra=''):
+    """The page of one source kind from header names (or keys) and rows (or entries)."""
+    spec = kb.SCHEMA[kind]
+    if spec['kind'] == 'table':
+        line = lambda cs: chr(124) + ' ' + f' {chr(124)} '.join(cs) + ' ' + chr(124) + '\n'
+        return line(head) + line(['---'] * len(head)) + ''.join(line(r) for r in rows) + extra
+    if spec['kind'] == 'yaml': return kb.yaml.safe_dump({spec['top']: [dict(zip(head, r)) for r in rows]}, sort_keys=False) + extra
+    return ''.join(json.dumps(dict(zip(head, r))) + '\n' for r in rows) + extra
+
+
+def grid_cases(kind):
+    """-> (name, page text, what must happen): 'equal' = read whole, every field as before; 'named' = check fails and names the page; 'runs' = no
+    fault is required (the content went with its column), but nothing may crash."""
+    spec = kb.SCHEMA[kind]; table = spec['kind'] == 'table'
+    decl = spec['cols'] if table else {k: v[0] for k, v in spec['keys'].items()}
+    cols = list(decl); head = [spec.get('names', {}).get(c, (c,))[0] for c in cols] if table else cols; row = [SAMPLE[kind][c] for c in cols]; out = []          # a column is written by its first name
+    for n, c in enumerate(cols):
+        swap = lambda name: head[:n] + [name] + head[n + 1:]
+        cut = lambda xs: xs[:n] + xs[n + 1:]
+        put = lambda v: row[:n] + [v] + row[n + 1:]
+        need = decl[c] == kb.NEEDED
+        out.append((f'{c}: renamed to a name that is not known', grid_page(kind, swap('zz ' + c if table else 'zz_' + c), [row]), 'named'))
+        out.append((f'{c}: dropped', grid_page(kind, cut(head), [cut(row)]), 'named' if need else 'runs'))
+        if table:
+            for alt in spec.get('names', {}).get(c, (c,)): out.append((f'{c}: written "{alt} (a note)"', grid_page(kind, swap(alt + ' (a note)'), [row]), 'equal'))
+            out.append((f'{c}: written with more letters', grid_page(kind, swap(head[n] + 'x'), [row]), 'named'))
+            out.append((f'{c}: its cell left blank', grid_page(kind, head, [put('')]), 'runs'))
+            out.append((f'{c}: the column twice', grid_page(kind, head + [head[n]], [row + [row[n]]]), 'named'))
+        else:
+            types = spec['keys'][c][1]
+            for v in (None, 7, 2.5, True, 'one word', ['a', 'b'], [['x', 'y']], [7], {'a': 'b'}, ''):
+                fits = any(kb.is_a(v, t) for t in types) and not (need and v == '')
+                out.append((f'{c}: given {json.dumps(v)}', grid_page(kind, head, [put(v)]), 'runs' if fits else 'named'))
+    if table:
+        out.append(('a column the reader does not know, added', grid_page(kind, head + ['mood'], [row + ['calm']]), 'named'))
+        out.append(('a second table of another shape, added', grid_page(kind, head, [row], '\n' + chr(124) + ' when ' + chr(124) + ' what happened again ' + chr(124) + '\n' + chr(124) + '---' + chr(124) + '---' + chr(124) + '\n' + chr(124) + ' 25 Dec ' + chr(124) + ' zebra again ' + chr(124) + '\n'), 'named'))
+        out.append(('a second table of the same shape under a heading, added', grid_page(kind, head, [row], '\n## More\n\n' + grid_page(kind, head, [[x if k else x[:-1] + '9' for k, x in enumerate(row)]])), 'runs'))
+    else:
+        out.append(('a key the reader does not know, added', grid_page(kind, head + ['mood'], [row + ['calm']]), 'named'))
+        out.append(('an entry that is a word', grid_page(kind, head, [row], '- zebra\n' if spec['kind'] == 'yaml' else '"zebra"\n'), 'named'))
+        if spec['kind'] == 'yaml': out.append(('a damaged entry, then a good one', grid_page(kind, head, [cut_first(row), [x + 'b' if k == 0 else x for k, x in enumerate(row)]]), 'named-and-read'))
+    return out
+
+
+def cut_first(row): return [None] + row[1:]
+
+
+def use(records):
+    """Every way a command touches the fields of the items, without the cost of loading them again for each command."""
+    amap, full = kb.areas(kb.ROOT_OF[0]), {}
+    for target in ('scripts/ship.sh', 'money', 'video'): kb.once(kb.about(records, target, amap, full)[0])
+    keep = [r for r in records if 'video' in r['area'].lower() and r['date'][:10] >= '2026-12-01']
+    kb.search(records, 'cost zebra', 10, []); kb.nowhere(keep, 'cost'); kb.top(records, 30); kb.stats.__name__
+    sorted(records, key=lambda r: (r['kind'], r['area'], r['id'])); [kb.line(r) for r in records]; [json.dumps(r, sort_keys=True) for r in records]
+    with contextlib.redirect_stdout(io.StringIO()): kb.also_by_word('money', records, [], [], 5)
+
+
+def test_finding_grid(t):
+    """Attack 3, part A, and the two passes before it: a source changed its shape and items were lost or commands crashed while `check` said ok.
+    Every declared column and key x renamed, dropped, blanked, of another type, doubled, an unknown one added, a second table added: each case is
+    read whole (every field equal) or named by `check`, and no command crashes. A source kind or a column with no row here fails the test."""
+    kinds = {k for k, s in kb.SCHEMA.items() if s['kind'] in ('table', 'yaml', 'jsonl')}
+    ok(set(kb.READERS) <= set(kb.SCHEMA) and kinds == set(SAMPLE) == set(GRID_PAGE), f'every source kind is declared and has a row in the grid: readers {sorted(set(kb.READERS) - set(kb.SCHEMA))}, grid {sorted(kinds ^ set(SAMPLE))}')
+    for k in sorted(kinds):
+        s = kb.SCHEMA[k]; ok(list(SAMPLE[k]) == list(s['cols'] if s['kind'] == 'table' else s['keys']), f'{k}: the grid row holds exactly the declared columns: {sorted(set(SAMPLE[k]) ^ set(s.get("cols") or s["keys"]))}')
+    d = repo(t / 'grid'); keep, n = kb.repo_files, 0
+    kb.repo_files = lambda root: sorted(str(p.relative_to(root)) for p in pathlib.Path(root).rglob('*') if p.is_file() and '.git' not in p.parts)          # no git call per case
+    try:
+        for k in sorted(kinds):
+            page = d / GRID_PAGE[k]; whole = page.read_text(); cols = list(SAMPLE[k]); s = kb.SCHEMA[k]
+            page.write_text(grid_page(k, [s.get('names', {}).get(c, (c,))[0] for c in cols] if s['kind'] == 'table' else cols, [[SAMPLE[k][c] for c in cols]])); base, rep = kb.load(d)
+            ok(run(d, 'check')[0] == 0 and not rep['problems'], f'{k}: the grid page itself reads clean: {rep["problems"]}')
+            damaged = ''
+            for name, text, want in grid_cases(k):
+                n += 1; page.write_text(text); damaged = text if want == 'named' else damaged
+                try:
+                    got, rep = kb.load(d); rc = 2 if rep['problems'] or rep['uncovered'] else 0          # what `check` answers (held once a kind by the real command, below)
+                    use(got)          # what the commands do with the items: sort, filter, match, print
+                except Exception as x: ok(False, f'{k}, {name}: a traceback ({type(x).__name__}: {str(x)[:80]})'); continue
+                named = rc == 2 and any(GRID_PAGE[k] in p for p in rep['problems'])
+                if want == 'equal': ok(rc == 0 and got == base, f'{k}, {name}: must read whole, as before: check {rc}, {rep["problems"]}')
+                elif want == 'named': ok(named, f'{k}, {name}: must be named by check: check {rc}, {len(got)} items against {len(base)}, {rep["problems"]}')
+                elif want == 'named-and-read': ok(named and len([r for r in got if r['source'] == GRID_PAGE[k]]) == 1, f'{k}, {name}: the damaged entry is named and the one after it is read: {rep["problems"]}')
+                else: ok(rc == 0 or named, f'{k}, {name}: runs clean or is named: check {rc}, {rep["problems"]}')
+            page.write_text(damaged); ok(run(d, 'check')[0] == 2, f'{k}: the real check command fails on a damaged page'); page.write_text(whole)
+        led = d / 'ops/review_findings/a_review1.csv'; whole = led.read_text(); cols = kb.ledger.COLS
+        for c in cols:
+            for name, text in ((f'{c} renamed', whole.replace(','.join(cols), ','.join('zz' if x == c else x for x in cols), 1)), (f'{c} dropped', '\n'.join(','.join(v for x, v in zip(cols, l.split(',')) if x != c) for l in whole.splitlines()) + '\n')):
+                n += 1; led.write_text(text); rep = kb.load(d)[1]; ok(run(d, 'check')[0] == 2 and any('a_review1.csv' in p for p in rep['problems']), f'ledger, {name}: must be named: {rep["problems"]}')
+        led.write_text(whole)
+    finally: kb.repo_files = keep
+    ok(n >= 300, f'the grid ran {n} cases'); print(f'grid: {n} cases')
+
+
+def test_finding_learning_loop(t):
+    """Attack 3, part A: the ordinary loop (a retro with a failed lesson for a skill that has no SKILL.md here, then learn.py) wrote a page under
+    learning/external-skills/ that no source read: check went FAIL and the lesson could not be found. The real loop, in a copy of the tracked tree."""
+    d = t / 'loop'; names = subprocess.run(['git', '-C', str(ROOT), 'ls-files', '-z'], capture_output=True, text=True, check=True).stdout.split('\0')
+    for f in names:
+        if f and (ROOT / f).is_file() and not f.startswith(('content/', 'research/', 'docs/reviews/', 'pipeline/render/', 'brand/')): (d / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / f, d / f)
+    subprocess.run(['git', 'init', '-q', str(d)], check=True)
+    env = {k: v for k, v in __import__('os').environ.items() if k != 'AGENT_ID'}
+    r = subprocess.run([sys.executable, str(d / 'scripts/retro.py'), '--task', 'a kb loop probe', '--outcome', 'success', '--gotcha', 'zebraquagga one: a gotcha about scripts/ship.sh',
+                        '--skill', 'no-such-skill-here:fail:zebraquagga two, the lesson of a skill from outside:fix it'], cwd=d, capture_output=True, text=True, timeout=120, env=env)
+    ok(r.returncode == 0, f'retro.py ran: {r.returncode} {r.stdout[-200:]}{r.stderr[-300:]}')
+    r = subprocess.run([sys.executable, str(d / 'scripts/learn.py')], cwd=d, capture_output=True, text=True, timeout=300, env=env)
+    ok(r.returncode == 0 and (d / 'learning/external-skills/no-such-skill-here.md').is_file(), f'learn.py ran and wrote the page: {r.returncode} {r.stdout[-200:]}{r.stderr[-300:]}')
+    rc, o, e = run(d, 'check'); ok(rc == 0, f'check after the loop: {rc} {(o + e)[-400:]}')
+    for word in ('one', 'two'):
+        rc, o, e = run(d, 'search', f'zebraquagga {word}'); ok(f'zebraquagga {word}' in o, f'the lesson "{word}" is found: {o[-300:]}')
+    (d / 'learning/NEW_PAGE.md').write_text('- 2026-12-25 · a page nobody declared\n'); (d / 'memory/NOTES.md').write_text('- a note\n')
+    rc, o, e = run(d, 'check'); ok(rc == 2 and 'learning/NEW_PAGE.md' in o and 'memory/NOTES.md' in o, f'a new page under learning/ or memory/ is a source or a named non-source: {rc} {o[-300:]}')
+
+
+def test_finding_guards_no_test_held(t):
+    """Every guard of kb.py taken out once (24 Dec 2026): these were the ones no test turned red for. Each is held here by what it says."""
+    d = repo(t / 'g1', **{'ops/design_rules.yaml': 'rules: zebra\n'}); p = kb.load(d)[1]['problems']; ok(any('ops/design_rules.yaml' in x and 'holds no "rules:" list' in x for x in p), f'a page whose list is a word says so: {p}')
+    d = repo(t / 'g2', **{'ops/review_findings/bad.csv': 'nonsense\n'}); p = kb.load(d)[1]['problems']; ok(any('ops/review_findings/bad.csv' in x and 'wrong header' in x for x in p), f"a damaged ledger file is named with the ledger reader's own reason: {p}")
+    d = repo(t / 'g3'); keep = kb.READERS['inbox']
+    try:
+        kb.READERS['inbox'] = lambda path, text, bad: [][1]; p = kb.load(d)[1]['problems']; ok(any('evals/INBOX.md' in x and 'the reader failed (IndexError' in x for x in p), f'a reader that fails is named, not a traceback: {p}')
+        kb.READERS['inbox'] = lambda path, text, bad: [kb.rec('in:i9', 'lesson', 'zebra', path) | {'area': None}, kb.rec('in:i8', 'lesson', 'zebra', path) | {'seen': '2'}, kb.rec('in:i7', 'lesson', 'quagga', path)]
+        got, rep = kb.load(d); ok([r['id'] for r in got if r['id'].startswith('in:')] == ['in:i7'] and any('2 item(s) with a value that is not text' in x for x in rep['problems']), f'an item whose value is not text is named and not used: {rep["problems"]}')
+    finally: kb.READERS['inbox'] = keep
+    keep = kb.repo_files
+    try: kb.repo_files = lambda root: None; got, rep = kb.load(d); ok(len(got) > 10 and any('git cannot list the files' in x for x in rep['problems']) and run(d, 'check')[0] == 2, f'without git the folders are searched and that is said: {rep["problems"]}')
+    finally: kb.repo_files = keep
+    keep, calls = kb.load, []
+    try:
+        def twice(root): calls.append(1); got, rep = keep(root); return (got[:-1] if len(calls) == 2 else got), rep
+        kb.load = twice; rc, o, e = run(d, 'check'); ok(rc == 2 and 'check: FAIL' in o, f'two builds that differ fail check: {rc} {o[-120:]}')
+    finally: kb.load = keep
+    d = repo(t / 'g5', **{'ops/design_rules.yaml': FILES['ops/design_rules.yaml'] + '  - id: DR01\n    text: Refuse a hand-typed cost row.\n    findings: []\n'}); p = kb.load(d)[1]['problems']
+    ok(any('ops/design_rules.yaml' in x and 'dr:DR01 is used twice' in x for x in p), f'one rule id twice with the same words and other findings is named: {p}')
+    inbox = grid_page('inbox', [*SAMPLE['inbox'], 'mood'], [[*SAMPLE['inbox'].values(), 'calm']])
+    d = repo(t / 'g4', **{'evals/INBOX.md': inbox}); got, rep = kb.load(d); ok(not [r for r in got if r['source'] == 'evals/INBOX.md'] and any('does not know: "mood"' in x for x in rep['problems']), f'the rows of a table that cannot be placed are not half-read: {[r["id"] for r in got if r["source"] == "evals/INBOX.md"]} {rep["problems"]}')
+
+
+def test_finding_source_keys(t):
+    """A key of a source line typed wrong ("requred: true") was read as a source that is not required: its missing page then said nothing."""
+    for name, text in (('a misspelt key', SRC.replace('glob: "learning/PROBLEMS.md", required: true', 'glob: "learning/PROBLEMS.md", requred: true')), ('required as a word', SRC.replace('glob: "learning/PROBLEMS.md", required: true', 'glob: "learning/PROBLEMS.md", required: "yes"'))):
+        d = repo(t / f'sk{len(name)}', **{'ops/kb_sources.yaml': text}); rc, o, e = run(d, 'check'); ok(text != SRC and rc == 2 and 'ops/kb_sources.yaml has a source that is not' in o + e, f'{name}: {rc} {(o + e)[:200]}')
+    ok('yaml' not in kb.READERS and set(kb.READERS) == set(kb.SCHEMA) - {'index'}, f'a reader exists for each declared kind and for nothing else: {sorted(kb.READERS)}')
+
+
+def test_finding_name_net(t):
+    """The words that mark a lessons page were matched anywhere in a path: a video folder, a picture, "bug" inside "debugging" all failed check."""
+    for f, want in (('content/2026-12-30-biggest-investing-mistakes/script.md', False), ('content/topics/buffett-lessons.md', False), ('docs/DEBUGGING.md', False), ('pipeline/assets/error_bars.png', False),
+                    ('docs/reviews/kb_findings_review9.md', False), ('debug_notes.txt', False), ('scripts/errors.py', False), ('tests/test_lessons.md', False), ('content/x/audits/lessons.md', True),
+                    ('learning/external-skills/deep-research.md', True), ('learning/anything.md', True), ('memory/NOTES.md', True), ('channel/NEW_LESSONS.md', True), ('ops/mistakes.yaml', True), ('docs/gotcha.md', True), ('evals/flaw-list.csv', True)):
+        ok(kb.lesson_like(f) == want, f'{f}: {"a lessons page" if want else "not a lessons page"}')
+    d = repo(t / 'net', **{'content/2026-12-30-biggest-investing-mistakes/script.md': 'x\n', 'docs/DEBUGGING.md': 'x\n'}); ok(run(d, 'check')[0] == 0, 'a video folder and a page about debugging do not fail check')
+    d = repo(t / 'net2', **{'channel/NEW_LESSONS.md': '- a lesson\n'}); rc, o, e = run(d, 'check'); ok(rc == 2 and 'channel/NEW_LESSONS.md' in o, f'a new lessons page that no source covers still does: {rc}')
+
+
+def test_finding_for_area(t):
+    """Attack 3, part A: the page's own example `for money` showed 7 items and none of the paid-twice findings: an area word reached only what is filed under it."""
+    d = repo(t / 'area', **{'ops/review_findings/a_review1.csv': FILES['ops/review_findings/a_review1.csv'].replace('pipeline/spend_guard.py', 'scripts/other.py').replace('money-guard', 'records-ledger').replace('the cost row is trusted as typed', 'the job is paid twice after a kill'),
+                           'memory/MEMORY.md': FILES['memory/MEMORY.md'] + '- 2026-12-12 · a raw note that money was spent twice _(main, m)_\n'})
+    rc, o, e = run(d, 'for', 'money'); more = o.split('more item(s) are not filed under it')
+    ok(len(more) == 2 and 'rf:a_review1:R\x31' in more[1] and more[1].index('rf:a_review1') < more[1].index('mem:h:') and 'kb.py search "money"' in more[1], f'the REAL finding about paying twice is shown, before a raw note, with the search command: {o}')
+    rc, o, e = run(d, 'for', 'scripts/ship.sh'); ok('more item(s) are not filed' not in o, 'a path gets no such line')
+    rc, o, e = run(ROOT, 'for', 'money', '--n', '8'); ok('dr:DR06' in o.split('more item(s) are not filed under it')[-1], f'on the real pages the paid-twice rule is in the answer: {o[-600:]}')
+
+
+def test_finding_folded_dates(t):
+    """A memory or retro line that names a pilot lesson is folded into it; its date and files went with it, so --since and `for <file>` lost the line."""
+    d = repo(t / 'fold', **{'memory/MEMORY.md': FILES['memory/MEMORY.md'] + '- 2026-12-25 · zebraquagga again in scripts/ship.sh (PL\x31) _(main, m)_\n'})
+    by = {r['id']: r for r in kb.load(d)[0]}; ok(by['pl:PL\x31']['date'] == '2026-12-25' and 'scripts/ship.sh' in by['pl:PL\x31']['files'], f'the newest date and the file stay on the item: {by["pl:PL" + chr(49)]}')
+    ok('pl:PL\x31' in run(d, 'search', 'zebraquagga', '--since', '2026-12-25')[1] and 'pl:PL\x31' in run(d, 'for', 'scripts/ship.sh')[1], '--since and for find it')
 
 
 def test_real():

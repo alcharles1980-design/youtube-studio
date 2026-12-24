@@ -6,7 +6,7 @@ process register `learning/PROBLEMS.md`, Albert's corrections, lessons, design r
 | Ask | Command |
 |---|---|
 | words about a problem | `python3 scripts/kb.py search "cost row lost"` |
-| before touching a file, a folder or an area | `python3 scripts/kb.py for scripts/ship.sh` (or `money`, `voice`) |
+| before touching a file, a folder or an area | `python3 scripts/kb.py for scripts/ship.sh` (or `money`, `voice`). For an area word it lists what is filed under the area, then how many more items hold the word or its sayings, the REAL review findings and design rules first |
 | one item in full | `python3 scripts/kb.py show <id>` |
 | counts | `python3 scripts/kb.py stats` |
 | is everything read | `python3 scripts/kb.py check` |
@@ -34,6 +34,23 @@ Nothing is generated or copied, so whatever is written into a source page is fou
 | Correction from Albert | `python3 scripts/retro.py --correction ...` then `python3 scripts/learn.py` | the line in `memory/CORRECTIONS.md` | `python3 scripts/learn.py --verify-corrections`; `test_real` |
 | Lesson | the retro (`learning/retros/`), `memory/MEMORY.md`, a skill's `LEARNINGS.md`, the channel pages | by the patterns in `ops/kb_sources.yaml` | `test_real`: a source that cannot be read, or a page named like a lessons file that no pattern covers |
 
+Every page the loop's tools write, and how it is covered (swept 24 Dec 2026; `tests/test_kb.py` `test_finding_learning_loop` runs the real
+loop in a copy of the tree and requires `check` ok and the lesson found):
+
+| Written by | Page | Covered as |
+|---|---|---|
+| `scripts/retro.py` | `learning/retros/*.jsonl` | source |
+| `scripts/learn.py` | `memory/MEMORY.md`, `memory/ARCHIVE.md`, `memory/CORRECTIONS.md`, `evals/INBOX.md`, a repo skill's `LEARNINGS.md` | source |
+| `scripts/learn.py` | `learning/external-skills/<skill>.md` (a lesson for a skill with no `SKILL.md` in the repo) | source (added 24 Dec 2026: before, this page failed `check` and its lesson could not be found) |
+| `scripts/learn.py` | `learning/GUARDRAIL_IDEAS.md`, `learning/UPSTREAM.md`, `learning/RESOLVED.md`, `learning/processed.txt`, `learning/QUEUE.md`, `learning/REPORT.md` | named non-source, with the reason |
+| `scripts/learn.py` | `.claude/skills/BACKLOG.md` | not a lessons page (candidate procedures and their counts) |
+| `scripts/evals.py` | `evals/LESSONS_INDEX.md`, `learning/agents/*.md` | named non-source (generated from the pages above) |
+| `scripts/review.py save` | `docs/reviews/*.md`, `ops/fix_rounds.csv`, `evals/gate_log.csv` | the findings ledger (`review_findings.py check docs/reviews`), not this tool |
+| `scripts/review_findings.py add` | `ops/review_findings/*.csv` | source |
+| by hand | `learning/PROBLEMS.md`, `learning/agent_failures.yaml`, `ops/design_rules.yaml`, the channel pages, `memory/DECISIONS.md`, `memory/APPROVALS.md` | source; the last two named non-sources |
+
+Any other text page that appears under `learning/` or `memory/` fails `check` until it is a source or a named non-source.
+
 - The one step by hand is `review_findings.py add` for a review report: the change id is stated, never guessed. The test above holds it.
 - An early attack or a report that is never saved under `docs/reviews/` is checked by nothing: add it yourself.
 - A problem nobody writes down is not detectable by any check.
@@ -42,7 +59,7 @@ Nothing is generated or copied, so whatever is written into a source page is fou
 - It matches words and the sayings listed in `ops/kb_synonyms.yaml`, not meaning. A question in other words than the page's can miss.
 - It does not know which of two entries is newer or still true; read the date and status (`show <id>`).
 - Near-copies (a retro line, its memory line, its inbox row) each take a place unless their words are the same.
-- Measured 24 Dec 2026 on 2,265 items (`tests/test_kb.py`, `measure()`): 20 hard questions, the one entry chosen in advance is in the
+- Measured 24 Dec 2026 on 2,265 items (the tree has grown since; the test holds floors, not these figures) (`tests/test_kb.py`, `measure()`): 20 hard questions, the one entry chosen in advance is in the
   top 10 for 16 (first for 6); some entry that answers the question (judged by hand, `ALSO` in the test) is in the top 10 for 20 and first
   for 18. The judging and several synonym groups were made after seeing failures, so those figures flatter it. The two not first
   ("monotonous voice", "robot voice") put pilot lesson PL75 first, which was not added to the judged list afterwards. 15 questions written
@@ -50,18 +67,40 @@ Nothing is generated or copied, so whatever is written into a source page is fou
 
 ## What is named when it goes wrong
 - `check` exits 2, and `search` and `for` say NOT READ in their first line, when: a source that is required is not there; a file cannot be
-  read or holds no item; a row or a bullet cannot be read (the fault gives its line or its words); a column the reader takes is renamed; a key stands
-  twice in a YAML page, or a top key is one the reader does not know; one id is used twice with different words or fields.
-- A file named like a lessons file that no pattern covers fails `check` (`search` does not say). The names looked for are: lesson, learning,
-  flaw, problem, finding, retro, correction, error, bug, mistake, gotcha. Add the file to `ops/kb_sources.yaml`, as a source or under
-  `not_a_source` with the reason.
+  read or holds no item; a row or a bullet cannot be read (the fault gives its line or its words); a key stands twice in a YAML page, or a
+  top key is one the reader does not know; one id is used twice with different words or fields.
+- One reading layer (`SCHEMA` in `scripts/kb.py`) declares every column and key a reader takes, and its type. A column is known by its
+  declared name, or by a header that begins with it before a space or a sign ("status/decision", "agent (who)", "date added"). Named, and
+  `check` fails: a table with a column the layer does not know or without a needed one (so also a second table of another shape; none of
+  its rows is read); a YAML entry or a retro line with a key it does not know, without a needed one, or with a value of another type (blank,
+  a number, a list where words belong); the entries after a faulty one are still read. `tests/test_kb.py` `test_finding_grid` runs every
+  declared column and key through every such change (454 cases) and fails when a source kind or a column has no row in it.
+- A new key in the retro lines (`scripts/retro.py`) must be declared in `SCHEMA['retros']` (read, or `unread`), or `check` fails.
+- A lessons page that no pattern covers fails `check` (`search` does not say). That is: every text page (.md, .yaml, .yml, .jsonl, .json,
+  .csv, .txt) under `learning/` or `memory/`, where `scripts/learn.py` and `scripts/retro.py` write; and elsewhere a text page whose FILE
+  NAME holds one of these as a whole word, or its plural: lesson, learning, flaw, problem, finding, retro, correction, error, bug, mistake,
+  gotcha. Never: a video's own folder under `content/` (but its `audits/`), `docs/reviews/` (the findings ledger holds those), `sessions/`,
+  `tests/`. Add the file to `ops/kb_sources.yaml`, as a source or under `not_a_source` with the reason.
 - Bullets under the tables of `channel/PILOT_LESSONS.md` and `channel/SCRIPT_FLAWS.md` are items too.
 - Those two pages hold old rows with another number of cells than their table. Their ids are listed in `loose:` on the page's line in
   `ops/kb_sources.yaml`. A row outside that list that reads this way is a fault: write a pipe inside a cell as `\|`.
 
 ## Limits: no word is said
 - One file of a pattern removed (one ledger file, one retro, one skill's `LEARNINGS.md`): nothing knows what it held. Git history is the guard.
-- A row or a bullet deleted or reworded; a bullet wrapped in an HTML comment; a row whose bars became tabs.
+- A row or a bullet deleted or reworded; a bullet wrapped in an HTML comment; a row whose bars became tabs. A table row inside a code
+  fence, indented as code or inside an HTML comment IS read as an item.
+- Under the tables of the two channel pages only "- " bullets are items: a "* " bullet or a numbered line there is not read. A plain
+  sentence before the first bullet of `memory/MEMORY.md` is not read.
+- A row with one bar too many in a cell AND one cell missing at its end has the right number of cells and is read shifted.
+- Words are a to z, digits and the underscore: a word with an accent is cut at the accent, and other scripts are not matched.
+- A lesson line folded into the pilot lesson or inbox row it names is shown under that item (`show <id>`); the item takes the newest
+  date and the files of its folded lines.
+- The register writes no year: a row's year is taken from the row order (a month earlier in the year than the row before = the next
+  year), so a row put out of order gets a wrong year.
+- A source in `ops/kb_sources.yaml` whose pattern matches no file and is not `required` reads nothing, with no word.
+- `export --out` writes in place (a reader during the write can see a cut file) and prints what was not read on stderr only; it will
+  overwrite any file it is given. `index` cuts a line at 110 characters with no mark.
+- A finding id written twice in one design rule counts twice in its "seen".
 - A sentence of plain text under a table is not an item.
 - A row listed in `loose:` that is damaged further, while it keeps two cells.
 - A part heading of `memory/CORRECTIONS.md` deleted: its bullets are read as part of the part above (words kept, kind changes).
@@ -70,4 +109,5 @@ Nothing is generated or copied, so whatever is written into a source page is fou
 - A new lessons page whose name holds none of the words above. A pattern added to `not_a_source`, `required: true` taken off, or an id added
   to `loose:` also silences the matching fault.
 - At session start (`scripts/session.sh`): a `kb.py` that is not there prints nothing, and one cut by the 30 second limit prints the
-  heading and nothing more. One with a syntax error prints a few lines of traceback. None of them stops the start.
+  heading and nothing more; `for` itself gives up after 10 seconds with "kb: no answer within 10 s" (measured 24 Dec 2026 on this machine
+  under load: 150 targets in 2.7 s, after the list of files became one call instead of one per target). One with a syntax error prints a few lines of traceback. None of them stops the start.

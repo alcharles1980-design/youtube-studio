@@ -56,7 +56,10 @@ The shipper saves the PASS report as `docs/reviews/<name>.md` and then adds it t
 `python3 scripts/review_findings.py add docs/reviews/<name>.md --change <change id>`, and commits both.
 
 An attack report is never a round, even when it carries a Verdict line: add it with `--source "early attack"`. `add` refuses a report
-that says it is an attack (in its name or its first lines) until the source is stated, and `check` prints the command with the option.
+that says it is an attack until the source is stated, and `check` prints the command with the option. "Says it is an attack" means: the
+word attack in the file name, or in the first 12 lines one of "attack pass", "early attack", "unlogged attack", "not a counted round",
+"not a counted review", "(not counted)". The bare word in the text is not enough: five real counted reviews mention an attack in their
+first lines. An attack report whose name and first lines say none of this is filed as a round, and nothing notices.
 
 Until the fast-merge change is on main, the new `ops/review_findings/<name>.csv` counts as code to the fresh-review gate, and
 `agents.py ship-review` refuses: "code changed after the reviewed commit". So:

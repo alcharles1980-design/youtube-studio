@@ -2,7 +2,7 @@
 # its words or phrases stands in the query. Add a group when the query log (WORK/kb/queries.log) shows a search that failed for want of a word.
 groups:
   - [double charge, pay twice, paid twice, charged twice, double payment, launched twice]
-  - [pay, paid, payment, charge, bill, spend, spent]
+  - [pay, paid, payment, charge, bill, spend, spent, money]
   - [twice, double, duplicate, again]
   - [hang, hung, stuck, forever, timeout, time out, timing out, time limit]
   - [monotone, monotonous, monotony, flat, robotic, robot]
