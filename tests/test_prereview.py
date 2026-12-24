@@ -217,6 +217,8 @@ def test_cannot_judge_is_never_ready():
     B.set('result', ''); rc, out = B.run(git(B.r, 'rev-parse', 'main')); expect(rc == 2 and 'nothing to judge' in out, f'no change is not a pass: rc {rc}: {out[-500:]}')
     rc, out = B.run('0' * 40); expect(rc == 2, f'an unknown commit: rc {rc}')
     sha = B.commit({'pipeline/broken.py': 'def (:\n'}); rc, out = B.run(sha); expect(rc == 1 and 'does not compile' in out, f'rc {rc}: {out[-900:]}')
+    B.set('gh', 'success'); (B.r / 'ops/prereview.yaml').write_text('mutation: [oops'); git(B.r, 'add', '-A'); git(B.r, 'commit', '-qm', 'bad'); git(B.r, 'push', '-q', '-f', 'origin', 'HEAD:main')
+    rc, out = B.run(sha); expect(rc == 2 and 'ready for review' not in out, f'main holds a damaged config: rc {rc}: {out[-900:]}')
     git(B.r, 'remote', 'set-url', 'origin', str(B.d / 'gone')); rc, out = B.run(sha); expect(rc == 2, f'origin unreachable: rc {rc}: {out[-500:]}')
 
 

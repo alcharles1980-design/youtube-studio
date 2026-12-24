@@ -49,10 +49,16 @@ def gates():
 
 
 # ---------- what wastes a review round before any check runs ----------
+def net(*a, cwd=None):
+    """a git command that goes to origin, with a time limit: a remote that never answers is no verdict, never a wait without end"""
+    try: return subprocess.run(['git', *a], cwd=cwd or ROOT, capture_output=True, text=True, timeout=90)
+    except subprocess.TimeoutExpired: raise cc.NoVerdict(f'git {a[0]} gave no answer in 90 s')
+
+
 def preflight(work, sha):
     """-> (faults, notes): the commit must be what is pushed, and the work copy that holds it clean (the gate's own cost rows aside)"""
     faults, notes = [], []
-    heads = cc.git('ls-remote', '--heads', 'origin')
+    heads = net('ls-remote', '--heads', 'origin')
     if heads.returncode: raise cc.NoVerdict('origin could not be asked: ' + heads.stderr.strip()[-200:])
     if sha not in [l.split('\t')[0] for l in heads.stdout.splitlines()]: faults.append(f'commit {sha[:8]} is not the tip of any pushed branch: review what is pushed now')
     g = lambda *a: subprocess.run(['git', *a], cwd=work, capture_output=True, text=True, timeout=60)
@@ -275,7 +281,7 @@ def main(argv, api=None, only=None):
         if api is None:
             from huggingface_hub import HfApi
             api = HfApi()
-        r = cc.git('fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main')
+        r = net('fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main')
         if r.returncode: raise cc.NoVerdict('origin/main could not be fetched, so main\'s copy of the gate is not known: ' + r.stderr.strip()[-200:])
         copies = [only] if only else gates()
         if copies == ['disk'] and not only: print('NOTE: main has no pre-review gate yet, so this commit is judged by this checkout\'s own copy: the reviewer must read the gate itself')

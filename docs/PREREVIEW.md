@@ -20,7 +20,7 @@ Exit: **0** ready for review Â· **1** not ready (the lines to fix are printed) Â
 | Listed checks (`checks:` in `ops/prereview.yaml`) | records (`handoff_check.py --before-push`: placeholder next step, stale state or rules view ...); shellcheck 2164, 2155, 2310, 2311 on changed lines | the job |
 | Changed-lines mutation (Python) | a survivor that is `raise` to `pass` or a removed `timeout=`. Other survivors (comparison, and/or, condition, return None, deleted statement) are LISTED for the reviewer | the job |
 
-A new tool is one entry under `checks:` plus a planted-input test. Bare rule-like ids in test comments are listed.
+A new tool is one entry under `checks:` plus a planted-input test (a file that must trigger it and one that must not). Policy for a tool that has old hits on main: new findings on changed lines block; the old ones are listed, never blocking, and burned down rule by rule. The adopted rules of the tool study (6 semgrep rules, the heavy-lock lint, 3 contract checks) are not in yet. Bare rule-like ids in test comments are listed.
 
 Tests are found by name (they import the file or mention `name.py`). A file no test names is a finding. Shell mutation, the failure-path harness and the acceptance table are later ships.
 
