@@ -74,6 +74,8 @@ and the body voice; both had to be redone.
 render), 10b, 10d -> Albert's watch-through (13) -> 11, 11b, 12. Gate 9 therefore comes straight after gate 4, not after
 gate 8 for the whole video. `channel/PRODUCTION_PROCESS.md` shows it as Phase 2b.
 
+(Dated line, 24 Dec 2026 ET, ops/topic-yes: for a video with his topic message on record, his yes on the opening is that message, recorded by `approve.py record-topic` after the opening's checks and fresh review; he is sent the opening for information and body work does not wait for a reply. See `channel/ENGINE.md` section 4.)
+
 Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
 Gate 11 ends with Albert's approval, and gate 11b runs before it: read the order as 11 (up to the approval packet), 11b, Albert's approval, 12 (added 14 Dec 2026, setup review).
 

@@ -57,7 +57,7 @@ def albert_word(text, video=None):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
         if d > _today() or NOT_A_YES.match(m.group(4).strip()): continue      # a future date, or "no" / "not yet", is not his word for this box
-        if video and ledger_row_for(video, d, 'yes', m.group(4).strip(), rows) is None: continue
+        if video and ledger_row_for(video, d, 'yes', m.group(4).strip(), rows, text) is None: continue
         return d, m.group(4).strip()
     return None
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
@@ -158,10 +158,13 @@ def ledger_rows():
 def day_text(d): return f'{d.day} {MONTHS[d.month - 1].capitalize()} {d.year}'
 
 
-def ledger_row_for(video, d, yn, words, rows=None):
+def ledger_row_for(video, d, yn, words, rows=None, text=''):
     """The memory/APPROVALS.md row that holds this word of his (same video, day, answer and words), or None: a word on a page that is not in the ledger was typed by hand."""
     for r in (rows if rows is not None else ledger_rows()):
-        if r['video'] == video and r['date'] == day_text(d) and r['yn'] == yn and _norm(r['words']) == _norm(words): return r
+        if r['video'] == video and r['date'] == day_text(d) and r['yn'] == yn and _norm(r['words']) == _norm(words):
+            # a yes taken from his topic message counts on the ONE box it was recorded for (`text`), never copied to another box
+            if r['source'].startswith("Albert's topic message, ") and not re.sub(r'[`*]', '', re.sub(r'^\s*- \[.\] ', '', text)).startswith(r['box']): continue
+            return r
     return None
 
 
@@ -173,11 +176,11 @@ def hand_words(folder):
     st = pathlib.Path(folder) / 'status.md'
     if not st.is_file(): return []
     rows, out = ledger_rows(), []
-    for m in WORD_FORM.finditer(st.read_text()):
+    for line, m in ((l, m) for l in st.read_text().splitlines() for m in WORD_FORM.finditer(l)):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
         yn = 'no' if m.group(4) else 'yes'
-        if not ledger_row_for(pathlib.Path(folder).name, d, yn, m.group(5).strip(), rows): out.append((yn, day_text(d), m.group(5).strip()))
+        if not ledger_row_for(pathlib.Path(folder).name, d, yn, m.group(5).strip(), rows, line): out.append((yn, day_text(d), m.group(5).strip()))
     return out
 
 
@@ -602,7 +605,10 @@ def video_state(v):
         if not b['albert']: break
         if not ASKED.search(b['text']): head.append(b['text'])
     if nxt['albert'] and not ASKED.search(nxt['text']) and nxt['text'] not in head: head.insert(0, nxt['text'])
-    out.update(albert_waiting=asked, albert_to_ask=head, albert_later=sum(b['albert'] and not ASKED.search(b['text']) for b in opened) - len(head))
+    import approve      # his topic message is his yes to two boxes (23 Dec 2026): those two are not asked (approve.TOPIC_BOXES)
+    covered = {want: which for which, (_, want) in approve.TOPIC_BOXES.items() if any(b['text'] == want for b in opened) and approve.topic_record(v)[0]}
+    head = [t for t in head if t not in covered]
+    out.update(albert_waiting=asked, albert_to_ask=head, albert_later=sum(b['albert'] and not ASKED.search(b['text']) and b['text'] not in covered for b in opened) - len(head))
     stage = f"{nxt['label']}. {nxt['title']}"
     out['now_mismatch'] = now_mismatch(now, nxt)
     out['box'] = nxt['text']
@@ -617,6 +623,12 @@ def video_state(v):
                         next=f"Albert said no on {no[0].day} {MONTHS[no[0].month - 1].capitalize()} {no[0].year}: rework, then ask again. His words: \"{no[1]}\". The box: {ASKED.sub('', nxt['text']).strip()}")
     if ASKED.search(nxt['text']):          # he has been asked: nothing for an agent to do on this video until he answers
         return dict(out, who='Albert', due=None, stage=stage, sec=nxt['sec'], next=nxt['text'], doc='channel/ENGINE.md section 4')
+    if nxt['text'] in covered:
+        which = covered[nxt['text']]; bad = approve.topic_problem(sys.modules[__name__], v, which)
+        cmd = f'python3 scripts/approve.py record-topic content/{v.name} --box {which}'
+        if not bad or bad[0] == 'work':
+            step = f'RECORD: {cmd}' if not bad else f'His topic message covers this box, so do not ask him for it, but it cannot be recorded yet: {bad[1]}. Finish that (ask him only if it truly cannot be done), then run: {cmd}'
+            return dict(out, who='agent', agent='showrunner', stage=stage, sec=nxt['sec'], next=step, doc='channel/ENGINE.md section 4')
     if nxt['albert']:
         why = ' It has had more scored rounds than the limit allows: the decision is his.' if nxt.get('over_limit') else ''
         return dict(out, who='agent', agent='showrunner (the packet), with ' + agent_for(nxt['title'], nxt['text']), prepare=True, stage=stage, sec=nxt['sec'], doc='channel/ENGINE.md section 4 (what to send, and what to ask)',
@@ -838,6 +850,9 @@ def render_board(snap):
         q = snap['ask_topic']
         waiting.append(f"- Which topic starts next? The launch order says #{q['id']}: {q['title']} (PRODUCTION_PROCESS step 0b: Albert says which).")
     L += waiting or ['- nothing']
+    import approve
+    told = approve.topic_boxes_recorded()
+    if told: L += ['', '## Ticked from your topic messages (tell us if one is not yours)'] + [f'- {t}' for t in told]
     stops = [i['message'] for i in items if i['level'] == 'STOP']
     if stops: L += ['', '## STOP brakes on now (`python3 scripts/engine.py check`)'] + [f'- {m}' for m in stops]
     if snap['to_ask']: L += ['', 'To prepare and send to him next (not asked yet):'] + [f'- `{f}`: {t.replace("**", "")}' for f, t in snap['to_ask']]
@@ -1173,7 +1188,8 @@ def ask_box_warns(asks):
 def run_check(snap, as_json):
     items, (month, spent) = brake_items(snap)
     asks = [a for a in load_asks()]
-    items = items + ask_box_warns(asks)
+    import approve
+    items = items + ask_box_warns(asks) + [dict(level='WARN', code='recorded-from-topic-message', video=l.split(':', 1)[0], box='', message=l) for l in approve.topic_boxes_recorded()]
     out = []
     for i in items:
         ask = listed_ask(i, asks)
