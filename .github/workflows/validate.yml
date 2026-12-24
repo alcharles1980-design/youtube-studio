@@ -8,7 +8,7 @@
 name: validate-agent-team
 on:
   push:
-    branches: [main]
+    branches: [main, ops/ci-apt-cache]   # TEMP: two runs to prove the cache; removed in the next commit
   pull_request:
 # A push to main is NEVER cancelled or replaced: its group holds the commit id, so each merge commit gets its own run (ship.sh waits for the run on
 # each merge commit; GitHub would otherwise drop an older queued run in the same group). Other branches and pull requests: a newer run cancels
