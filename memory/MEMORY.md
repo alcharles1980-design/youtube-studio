@@ -129,6 +129,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · A bare rule id in a test comment (a review name followed by the id of a content flaw) made scripts/rules.py attach the test to that rule: stale rules view, GitHub red. Name findings in words in tests. _(ops/ci-apt-cache, unknown)_
 - 2026-12-23 · Under set -e a retry written as its own statement is skipped when the command before it fails: write (first || true; retry). _(ops/ci-apt-cache, unknown)_
 - 2026-12-23 · The local pre-push test run took 20 to 40 minutes with three pushes at once on 2 CPUs; GitHub tests only branches with an open change request. _(ops/ci-apt-cache, unknown)_
+- 2026-12-23 · a library with no client timeout and its own thread pools (huggingface_hub upload without hf_xet) cannot be bounded by a thread in the caller: run the call in its own process and kill it at the limit, and test a silence at every stage of the protocol, not only the first _(ops/picture-cache, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
