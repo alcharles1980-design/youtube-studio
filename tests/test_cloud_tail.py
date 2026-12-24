@@ -741,6 +741,9 @@ def test_a_first_json_that_lists_no_phone_copy_is_not_a_first_version():
             try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
             except CT.TailFailed: pass
         assert 'FIRST VERSION READY' not in out.getvalue()
+        # the stop is the fetch's own, in words that name the film the job did not make. Without that guard the line after it (the record takes the phone copy's sum from first.json)
+        # would stop the same case by accident, with a KeyError, and the old phone copy would be one line from being called this job's first version
+        assert 'the job made no phone-720p.mp4' in out.getvalue() and 'KeyError' not in out.getvalue(), out.getvalue()[-900:]
 
 
 def test_a_job_that_dies_between_two_polls_still_hands_over_its_first_version():
