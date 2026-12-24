@@ -763,7 +763,7 @@ def test_a_call_that_waits_and_fetches_the_largest_pack_stays_under_the_stall_li
 
 
 def test_settle_acts_on_what_it_reads_inside_the_lock():
-    """two chats collect the same run at once: the record handed in is old by the time the lock is had (review 2 fresh M7, part B R2B-6)"""
+    """two chats collect the same run at once: the record handed in is old by the time the lock is had (review 2 part B, R2B-6)"""
     c = client(); p = c.paidjob; real = (p.locked, p.find, p.done, p.save); held = []; calls = []
     old = dict(tag='t', state='open', stage='COMPLETED'); now = {}
     @contextlib.contextmanager
