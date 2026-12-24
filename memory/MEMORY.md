@@ -128,6 +128,9 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A builder stopped at a permission prompt while the owner was away: the main chat stopped it and did the mechanical hand-off itself _(ops/review-learning, unknown)_
 - 2026-12-24 · The old round counter (scripts/fix_rounds.py table_rows) splits a table row on every bar, so an example row quoted inside a cell made a safe-but-noted finding count as REAL: after review.py save code, compare the count it prints with the report's own REAL findings line before committing _(ops/review-learning, unknown)_
 - 2026-12-24 · A wider guard added later can hide an inner one: assert which limit fired, not only that the command ended _(ops/check-results-by-log, unknown)_
+- 2026-12-24 · a command chain that ran on after a refused commit started a mutation run on the old commit: stop on a non-zero commit before anything else _(ops/check-results-by-log, unknown)_
+- 2026-12-24 · weaken a guard only in the safe_run copy as nobody, never as root or in a git worktree (rule 47) _(ops/check-results-by-log, unknown)_
+- 2026-12-24 · a mutation table must name the test that asserts the guard: two guards mapped to the wrong test read as unproved, one had no test at all _(ops/check-results-by-log, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
