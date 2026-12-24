@@ -36,6 +36,7 @@ way a new line reaches part 1.
 - 2026-12-22 · decision NEW · "1. Yes" (to: may I turn on GitHub auto-merge and branch protection on main) · source: memory/DECISIONS.md:147
 - 2026-12-22 · decision NEW · "After v5 (Recommended)" (dashboard and multi-provider layer move to after SpaceX v5) · source: memory/DECISIONS.md:148
 - 2026-12-23 · fewer failed review rounds and self-learning (chat, 23 Dec 2026 23:35 ET; given to the builder by the main chat) · flaw NEW · "The ideal way is we minimize the number of failed review rounds up front, and also that we implement a self-learning to ensure that we stop making the same mistakes. But also you need to use the CPU or GPUs to make those review rounds as short as possible by reducing all the errors, bugs and flaws up front in the first place anyway. ... We are constantly going to be upgrading our systems and adding new features, so we really need to nail this." · source: memory/DECISIONS.md line 150
+- 2026-12-24 · every REAL finding keeps blocking a ship; fewer errors up front (chat, 24 Dec 2026 03:05 ET; given to the builder by the main chat) · decision NEW · "1 keep as is and make less errors upfront by working a smarter and better way and using hugging face to help speed up fhe process learn and study and implement" · source: memory/DECISIONS.md:152
 
 ## What Albert said, in our words (his exact words were not saved)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
