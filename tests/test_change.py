@@ -122,7 +122,7 @@ def test_stated_wins_and_order(r):
 @repo
 def test_malformed_id_refused_everywhere(r):
     r.branch('ops/a'); assert r.card(5)[0] == 0
-    for bad in ('5', 'cr5', 'CR05', 'CR0', 'CR5 ', 'CR5\n', 'CR', 'C5', '', '../CR5', 'CR5x'):
+    for bad in ('5', 'cr5', 'CR05', 'CR0', 'CR5 ', 'CR5\n', 'CR', 'XR5', '', '../CR5', 'CR5x'):
         refused(r.run('current', f'--change={bad}'), 'not a change id')
         refused(r.run('show', bad), 'not a change id')
         refused(r.run('open', f'--continues={bad}', '--number', '6'), 'not a change id')
