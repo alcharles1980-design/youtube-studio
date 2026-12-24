@@ -488,7 +488,7 @@ with armed_repo() as (td, work, head):
     r, calls = ship(td, work, args=('--resume',))
     check('--resume without a fresh review: refused AND auto-merge switched off', r.returncode == 1 and 'no fresh review' in r.stderr and is_off(td) and record(work, 'AUTO') == '0', r.stderr + calls)
 with armed_repo() as (td, work, head):
-    agents_stub(work, "import subprocess, sys\nif sys.argv[1] == 'ship-review': subprocess.run('git -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved', shell=True, check=True)\n")
+    agents_stub(work, "import subprocess, sys\nif sys.argv[1] == 'ship-review': subprocess.run('git -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved', shell=True, check=True); print('ship: review record ok')\n")
     r, calls = ship(td, work, args=('--resume',))
     check('--resume when HEAD moved while resuming: auto-merge switched off', r.returncode == 1 and 'HEAD moved' in r.stderr and is_off(td), r.stderr + calls)
 with armed_repo(recorded=False) as (td, work, head):
@@ -698,7 +698,7 @@ with armed_repo() as (td, work, head):
 # G7: a switch-off that fails keeps the ship queue
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = setup(td); log = td / 'lock.log'
-    agents_stub(work, f"import sys; open(r'{log}', 'a').write(' '.join(sys.argv[1:]) + '\\n')\n")
+    agents_stub(work, f"import sys; open(r'{log}', 'a').write(' '.join(sys.argv[1:]) + '\\n'); print('ship: review record ok')\n")
     g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'agents stub'); head = g_(work, 'rev-parse', 'HEAD').stdout.strip()
     scenario(td, head, runs={head: [{'workflow_runs': [run_('pull_request', 'completed', 'failure')]}]}, disarm_fails=True, **ON)
     r, calls = ship(td, work, args=('title', '--checks-changed', 'TEST ONLY: agents stub'))      # agents.py is on the changed-checks list (PILOT_LESSONS 224)

@@ -72,7 +72,7 @@ build() {
       LEFT+=("$b: it does not merge by itself: $(echo "$why" | tail -n 6 | tr '\n' ' ' | cut -c1-300)"); continue
     fi
     echo "$b $sha" >> "$LIST"
-    if ! why=$(cd "$WT" && python3 "$ROOT/scripts/agents.py" ship-review "$NAME" --train "$LIST" 2>&1); then
+    if ! { why=$(cd "$WT" && python3 "$ROOT/scripts/agents.py" ship-review "$NAME" --train "$LIST" 2>&1) && [[ "$why" == *"ship: review record ok"* ]]; }; then
       git -C "$WT" reset -q --hard "$before"; sed -i '$d' "$LIST"
       LEFT+=("$b: $(echo "$why" | tail -n 3 | tr '\n' ' ' | cut -c1-400)"); continue
     fi

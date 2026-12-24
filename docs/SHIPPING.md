@@ -43,6 +43,10 @@
 | A key in a merge commit, an orphan branch, a deleted file | the pre-push scan of everything pushed; it refuses whenever it cannot read |
 | A train red | split in halves; a stop that is not the branches' code (main red, id push, review owed) blames none |
 | Merged, then main red | the train says MERGED |
+| `git fetch origin main` fails | the ship, `--resume` and the preflight stop: nothing is judged against an old main |
+| GitHub cannot be read | never read as "no pull request" or "auto-merge off": the run stops and says so |
+| A head marked to skip GitHub's run (`merge_main.sh` marks its commits) | the ship adds an empty commit that starts the run; `--resume` of such a head says to ship again |
+| An old "merged" record and new commits | `--resume` stops: the record speaks only for the commit it names |
 
 **The old push hook, guard by guard.**
 
@@ -119,7 +123,9 @@ Check that they are in force (read-only):
 `gh api repos/alcharles1980-design/youtube-studio/branches/main --jq .protection.required_status_checks.contexts` (["test"]).
 
 ## Why these choices
-- Up to date off: ships already go one at a time, so each run tests the branch merged with the newest main. On, every move of main
+- Up to date off: ships from this clone go one at a time. A run tests the branch merged with main as main was when the run started (a finished green run
+  of the same commit is accepted however old it is), and the review check is asked once, before the wait: a push to main from another clone, or a merge
+  clicked on github.com, during the wait is not judged again. main's own run after the merge is the net. On, every move of main
   would force a merge and a full new run, and auto-merge does not update a branch by itself.
 - Bypass allowed: a way out if GitHub or the check breaks. The cost: the protection does not bind an admin's token (Albert's, and any
   session using it). `main-guard` (`merge-commit-only`) still goes red on a direct push.

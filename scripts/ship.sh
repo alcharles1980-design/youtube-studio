@@ -283,6 +283,10 @@ git show-ref --verify -q refs/remotes/origin/main; has=$?
 case $has in 0) BASE=$(git merge-base HEAD refs/remotes/origin/main) || BASE="" ;; 1) BASE=$(git merge-base HEAD main) || BASE="" ;; *) die "git cannot say whether there is an origin/main" ;; esac
 [ -n "$BASE" ] || die "cannot find where this branch left main (no origin/main here and it could not be fetched). Check: git fetch origin main"
 
+# A verdict is its words, not only an exit status of 0: a checker that ends quietly has checked nothing (sweep of 24 Dec 2026).
+review_ok() { [[ "$1" == *"ship: review record ok"* || "$1" == *"NO REVIEW CHECK"* ]]; }
+owed_ok() { OD=$(python3 scripts/review_after.py overdue 2>&1) && [[ "$OD" == *"review-after: nothing overdue"* ]] || { OD=${OD:-"review_after.py overdue gave no answer"}; return 1; }; }
+after_ok() { RV=$(python3 scripts/review_after.py check --base origin/main 2>&1) && [[ "$RV" == *"review-after: allowed"* ]] || { RV=${RV:-"review_after.py check gave no answer"}; return 1; }; }
 # --- the checks themselves: a branch could change the check so that it always passes ---
 changed_checks() {
   local f out
@@ -520,13 +524,16 @@ if [ $RESUME = 1 ]; then
   MSG=$(git log -1 --format=%B "$PSHA" --) && [ -n "$MSG" ] || die "git cannot read the message of $PSHA"
   ! skip_marked "$MSG" || die "PR $PR is at $PSHA, whose message carries a skip mark: GitHub starts no run for it, so waiting is pointless. Ship it instead (it adds the commit that starts the run):  bash scripts/ship.sh \"<title>\""
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || RARGS+=(--no-review-check "$NOREVIEW")
-  if [ -f scripts/review_after.py ]; then OD=$(python3 scripts/review_after.py overdue 2>&1) || die "not merged: $OD"; fi
+  if [ -f scripts/review_after.py ]; then owed_ok || die "not merged: $OD"; fi
   if [ "$(state_get REVIEWAFTER)" = "$PSHA" ]; then
-    RV=$(python3 scripts/review_after.py check --base origin/main 2>&1) || die "not merged: $RV"      # debts may have appeared since the first run
+    after_ok || die "not merged: $RV"      # debts may have appeared since the first run
     loud "review-after ship: no review yet; it is recorded as owed in ops/review_debt.csv"
   else
     [ ! -f "$(state_get TRAIN)" ] || RARGS=("$BRANCH" --train "$(state_get TRAIN)")
-    [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-review "${RARGS[@]}" || die "not merged: no fresh review (above)."
+    if [ -f scripts/agents.py ]; then
+      RV=$(python3 scripts/agents.py ship-review "${RARGS[@]}" 2>&1) && review_ok "$RV" || die "not merged: no fresh review. $RV"
+      echo "$RV"
+    fi
   fi
   [ "$(git rev-parse HEAD)" = "$PSHA" ] || die "HEAD moved while resuming: not merged."
   state_set PR "$PR"; state_set SHA "$PSHA"      # this is now the checked commit (it may be newer than the cut-off run's)
@@ -562,23 +569,24 @@ fi
 echo "ship: disk ok ($FREEGB GB free)"
 # A fresh review of the code as it is now (21 Dec 2026). The one that judges is scripts/agents.py (ship-review).
 if [ -n "$AFTER" ]; then
-  if RV=$(python3 scripts/review_after.py check --base origin/main 2>&1); then loud "REVIEW AFTER THE MERGE: $AFTER"
+  if after_ok; then loud "REVIEW AFTER THE MERGE: $AFTER"
   else soft "$RV"; fi
 elif [ -f scripts/agents.py ]; then
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || [ $PREFLIGHT = 1 ] || RARGS+=(--no-review-check "$NOREVIEW")
   [ -z "$TRAIN" ] || RARGS+=(--train "$TRAIN")
-  if ! RV=$(python3 scripts/agents.py ship-review "${RARGS[@]}" 2>&1); then
+  if ! { RV=$(python3 scripts/agents.py ship-review "${RARGS[@]}" 2>&1) && review_ok "$RV"; }; then
+    RV=${RV:-"agents.py ship-review gave no answer: no review is taken as recorded"}
     if [ $PREFLIGHT = 1 ]; then echo "ship: NOTE (a real ship will refuse): $RV"; else soft "$RV"; fi
   else echo "$RV"; fi
 fi
 # A review owed for more than 24 hours stops every ship (not this code's fault: no verdict for a train).
-if [ -f scripts/review_after.py ] && ! OD=$(python3 scripts/review_after.py overdue 2>&1); then NOTCODE=1; soft "$OD"; fi
+if [ -f scripts/review_after.py ] && ! owed_ok; then NOTCODE=1; soft "$OD"; fi
 # A red main blocks the next ship at its start (22 Dec 2026: no ship waits in the queue for the previous one's run on main any more).
-MS=$(main_state)
+MS=$(main_state); MAINNOTE=""
 case "$MS" in
   green) echo "ship: main's last finished run is green" ;;
   red*) if [ -n "$FIXMAIN" ]; then loud "main is red and this ship is declared its repair: $FIXMAIN"; else NOTCODE=1; soft "$(red_main_text "${MS#red }")"; fi ;;
-  *) loud "main's latest run could not be read; it is checked again before the merge" ;;
+  *) MAINNOTE=" (main's run on GitHub could NOT be read)"; loud "main's latest run could not be read; it is checked again before the merge" ;;
 esac
 # The retro fingerprint FIRST (17 Dec 2026): it costs a second and is the failure that ended three ships after the 2-minute tests. The same rule as session.sh end:
 # the newest retro line of this branch carries the fingerprint of the work as it is now, or nothing changed since the session started.
@@ -655,7 +663,7 @@ if [ ${#FAILS[@]} -gt 0 ] && { [ $FAST = 1 ] || [ $PREFLIGHT = 0 ]; }; then
   i=0; for f in "${FAILS[@]}"; do i=$((i + 1)); echo "  $i. $f" >&2; done
   verdict checks; exit 1
 fi
-if [ $FAST = 1 ]; then echo "FAST PREFLIGHT OK: every quick step passed; state.py and session end were not run (bash scripts/ship.sh --preflight, or ship)"; exit 0; fi
+if [ $FAST = 1 ]; then echo "FAST PREFLIGHT OK: every quick step passed$MAINNOTE; state.py and session end were not run (bash scripts/ship.sh --preflight, or ship)"; exit 0; fi
 
 # No full suite here (22 Dec 2026: it took 23-31 minutes and GitHub runs the same tests on the same commit). The merge needs that run green.
 TESTCMD="${SHIP_TEST_CMD:-}"
@@ -682,7 +690,7 @@ if [ -n "$SESSION_CMD" ]; then
 fi
 
 if [ $PREFLIGHT = 1 ]; then
-  if [ ${#FAILS[@]} -eq 0 ]; then echo "PREFLIGHT OK: every local step passed; nothing was pushed (run: bash scripts/ship.sh \"<title>\")"; exit 0; fi
+  if [ ${#FAILS[@]} -eq 0 ]; then echo "PREFLIGHT OK: every local step passed$MAINNOTE; nothing was pushed (run: bash scripts/ship.sh \"<title>\")"; exit 0; fi
   echo "PREFLIGHT FAILED: ${#FAILS[@]} failure(s); nothing was pushed:" >&2
   i=0; for f in "${FAILS[@]}"; do i=$((i + 1)); echo "  $i. $f" >&2; done
   verdict checks; exit 1

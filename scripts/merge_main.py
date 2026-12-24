@@ -63,7 +63,7 @@ def raw(cwd, *a, check=True, seconds=GIT_SECONDS):
 
 def out(cwd, *a, **kw): return raw(cwd, *a, **kw).stdout.decode('utf-8', 'surrogateescape').strip()
 def names(cwd, *a): return [f for f in out(cwd, *a, '-z').split('\0') if f]
-def changed(cwd, a, b): return set(names(cwd, 'diff', '--name-only', '--no-renames', a, b))
+def changed(cwd, a, b): return set(names(cwd, 'diff', '--name-only', '--no-renames', '--ignore-submodules=none', a, b))
 def dirty(cwd): return sorted(set(names(cwd, 'diff', '--name-only', '--no-renames', 'HEAD')))
 def untracked(cwd): return set(names(cwd, 'ls-files', '-o', '--exclude-standard'))
 def unmerged(cwd): return names(cwd, 'diff', '--name-only', '--diff-filter=U')
@@ -133,7 +133,7 @@ def check_merge(cwd, m, parents, tip):
         want = entry(auto)      # repaired: some later commit up to the tip holds git's own result of that file again
         if any(entry(c) == want for c in [tip, *out(cwd, 'rev-list', f'{m}..{tip}', '--', f).split()]): continue
         back = f'git checkout {auto[:12]} -- {f}' if want else f'git rm {f}'
-        bad.append(f"{f}: merge {m[:8]} holds a change that is on neither side, or drops one side's change. Put git's own result back in a commit of its own ({back}), then make your edit in the next one")
+        bad.append(f"{f}: merge {m[:8]} holds a change that is on neither side, or drops one side's change. Put git's own result back in a commit of its own ({back}) and then make your edit in the next one. That command overwrites the file, later and uncommitted edits of it included: save those first")
     def marks(rev, f):
         data = blob(cwd, rev, f) or b''
         return collections.Counter() if b'\0' in data else collections.Counter(x for x in split(data) if MARK.match(x))

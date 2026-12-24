@@ -57,11 +57,12 @@ stops('the state check writes a tracked file', 'changed tracked file', *NOREV)
 
 # the record of a review owed
 branch('g/record'); real = (b.w / 'scripts/review_after.py').read_text()
-b.put('scripts/review_after.py', 'import sys\nif sys.argv[1] == "record": print("stub refuses"); sys.exit(1)\n'); b.save('record fails')
+OK_ = 'print("review-after: " + ("allowed" if sys.argv[1] == "check" else "nothing overdue"))\n'      # a verdict is its words
+b.put('scripts/review_after.py', 'import sys\nif sys.argv[1] == "record": print("stub refuses"); sys.exit(1)\n' + OK_); b.save('record fails')
 stops('the review debt cannot be recorded: nothing is pushed without it', 'could not be recorded', '--review-after', SELF, *STUB)
 b.g('switch', '-q', 'main')
 b.put('ops/review_debt.csv', 'date,branch,commit,lines,event,report,sha256,note\n'); b.save('debt log'); b.g('push', '-q', 'origin', 'main')
-branch('g/commit'); b.put('scripts/review_after.py', 'import sys\nif sys.argv[1] == "record": open("ops/review_debt.csv", "a").write("x\\n")\n'); b.save('record writes')
+branch('g/commit'); b.put('scripts/review_after.py', 'import sys\nif sys.argv[1] == "record": open("ops/review_debt.csv", "a").write("x\\n")\n' + OK_); b.save('record writes')
 (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *" commit -qm review-after:"*) exit 1 ;; esac\nexec {shutil.which("git")} "$@"\n')
 stops('the review debt cannot be committed: nothing is pushed without it', 'could not be committed', '--review-after', SELF, *STUB, PATH=f'{d}:' + os.environ['PATH'])
 

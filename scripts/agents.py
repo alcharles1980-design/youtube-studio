@@ -568,7 +568,11 @@ def merged_lines_ok(old, base, merged, path, head='HEAD'):
 
 def changed(a, b):
     # --ignore-submodules=none: a setting (diff.ignoreSubmodules) must not hide a changed submodule entry
-    return [f for f in (git('diff', '--name-only', '--no-renames', '--ignore-submodules=none', '-z', a, b) or '').split('\0') if f]
+    got = [f for f in (git('diff', '--name-only', '--no-renames', '--ignore-submodules=none', '-z', a, b) or '').split('\0') if f]
+    if not got:      # "no difference" is believed only when the two trees are the same one
+        trees = [git('rev-parse', '-q', '--verify', r + '^{tree}', check=False) for r in (a, b)]
+        if not trees[0] or trees[0] != trees[1]: raise Refused(f'git listed no difference between {a[:8]} and {b[:8]}, whose trees are not the same: nothing is judged from that')
+    return got
 
 
 def main_ref():
@@ -603,6 +607,7 @@ def review_problem(branch, head='HEAD'):
     main = main_ref()
     base = git('merge-base', old, main)      # a failure refuses: with no base the both-sides check below would not run
     merged = git('merge-base', head, main)     # the main commit the branch holds; main may have moved on since it was merged in
+    if not base or not merged: return f'git named no common commit with main, so nothing can be judged: git fetch origin main'
     newer = []
     for f in changed(old, head):
         if is_record(f) and plain(head, f): continue
@@ -623,7 +628,8 @@ def review_problem(branch, head='HEAD'):
             elif blob(head, f) != blob(merged, f): newer.append(f)
     # What main changed that the branch does not hold yet: GitHub would merge the two, so the same file on both sides needs a review all the same.
     tip = git('rev-parse', '-q', '--verify', main + '^{commit}')
-    if base and merged and tip and tip != merged:
+    if not tip: return f'git cannot name the tip of main, so nothing can be judged: git fetch origin main'
+    if tip != merged:
         mine = set(changed(base, old))
         both += [f for f in changed(merged, tip) if f in mine and f not in both and not is_record(f) and f not in MERGE_LINES and blob(old, f) != blob(tip, f)]
     why = []

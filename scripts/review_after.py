@@ -107,16 +107,18 @@ def overdue(main=MAIN):
 
 def counted(base, head):
     """-> (changed lines, the code files) between BASE and HEAD, record pages left out."""
-    n, files = 0, []
+    n, files, seen = 0, [], set()
     for l in (git('diff', '--numstat', '-z', '--no-renames', '--ignore-submodules=none', base, head) or '').split('\0'):      # -z: a name is never quoted
         if not l.strip(): continue
         added, gone, f = l.split('\t', 2)
+        seen.add(f)
         if f == LOG:
             if not agents.appended_only(base, f, head): raise agents.Refused(f'{LOG}: a line was removed or changed')
             continue
         if agents.review_free(f, base, head): continue      # records and plain docs need no review, so they are not counted
         if added == '-': raise agents.Refused(f'{f} is a binary file: review first')
         files.append((f, int(added), int(gone))); n += int(added) + int(gone)
+    if set(agents.changed(base, head)) - seen: raise agents.Refused('git did not count every changed file: nothing is judged from that')
     return n, files
 
 
@@ -211,7 +213,7 @@ def main(argv=None):
             print(f'review-after: REFUSED: {why}' if why else 'review-after: allowed'); return 1 if why else 0
         if a.cmd == 'overdue':
             why = overdue(a.base)
-            if why: print(f'review-after: REFUSED: {why}')
+            print(f'review-after: REFUSED: {why}' if why else 'review-after: nothing overdue')
             return 1 if why else 0
         if a.cmd == 'record':
             if len(a.args) != 2 or len(a.args[1].split()) < 5: raise agents.Refused('record COMMIT "<what you checked yourself, at least five words>"')

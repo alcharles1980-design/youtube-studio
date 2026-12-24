@@ -46,9 +46,10 @@ def work(b, text='a = 2\n', review=True):
 def pushed(b): return sh(b.td / 'o.git', 'git', 'rev-parse', '-q', '--verify', 'refs/heads/feat/x').returncode == 0
 
 
-def broken(b, tool, when, body='exit 128'):
-    """A stand-in for TOOL that does BODY when its arguments match the shell pattern WHEN, else calls the real one."""
+def broken(b, tool, when, body='exit 128', also=False):
+    """A stand-in for TOOL that does BODY when its arguments match the shell pattern WHEN, else calls the real one. ALSO keeps the earlier stand-ins."""
     d = b.td / 'bin'; d.mkdir(exist_ok=True)
+    for old in [] if also else d.iterdir(): old.unlink()
     (d / tool).write_text(f'#!/bin/sh\ncase " $* " in {when}) {body} ;; esac\nexec {shutil.which(tool)} "$@"\n'); (d / tool).chmod(0o755)
     return f'{d}:' + os.environ['PATH']
 
@@ -83,6 +84,8 @@ ok, out = covered(lambda b: link(b, 'ops/fix_rounds.csv')); check('a record page
 ok, out = covered(lambda b: (b.put('sessions/n.md', 'x\n'), (b.w / 'sessions/s.md').parent.mkdir(exist_ok=True), os.symlink('../code.py', b.w / 'sessions/s.md'))); check('a new symlink under a record folder is no record', not ok and 'sessions/s.md' in out and 'sessions/n.md' not in out, out)
 b = box(); work(b); b.g('update-index', '--add', '--cacheinfo', f'160000,{b.g("rev-parse", "HEAD")},sessions/sub.md'); b.g('config', 'diff.ignoreSubmodules', 'all'); b.g('commit', '-qm', 'gitlink')
 r = b.covered(); check('a submodule entry is seen even when git is told to ignore submodules, and is no record', r.returncode != 0 and 'sessions/sub.md' in r.stderr, said(r)); b.close()
+b = box(); (b.w / 'sessions').mkdir(exist_ok=True); os.symlink('../code.py', b.w / 'sessions/s.md'); b.save('only a link')
+r = b.covered(); check('a branch that only adds a symlink under a record folder does not ship unreviewed', r.returncode != 0 and 'no fresh review' in r.stderr, said(r)); b.close()
 b = box(); (b.w / 'code.py').chmod(0o755); b.save('mode'); r = b.covered(); check('a branch that only changes a mode needs a review', r.returncode != 0 and 'no fresh review' in r.stderr, said(r)); b.close()
 # a merge made by hand may not give a generated page or a line file a mode or type that neither side has
 b = box(); b.put('content/BOARD.md', 'board\n'); b.save('page'); to_main(b); work(b)
@@ -148,11 +151,39 @@ for what, body in (('fails', 'exit 128'), ('prints nothing', 'exit 0')):
 r = ship(b, 'title', PATH=broken(b, 'git', '*" merge-base HEAD refs/remotes/origin/main "*')); check('a failing merge-base is not answered from the local main', r.returncode != 0 and 'cannot find where this branch left main' in r.stderr, said(r)[-500:])
 # the record of the run is read and written without outside programs: auto-merge "on" survives a broken sed and grep
 state(b, PR=7, SHA=b.g('rev-parse', 'HEAD'), AUTO=1, PHASE='pushed')
-path = broken(b, 'sed', '*ship-state*', 'exit 2'); broken(b, 'grep', '*ship-state*', 'exit 2')
+path = broken(b, 'sed', '*ship-state*', 'exit 2'); broken(b, 'grep', '*ship-state*', 'exit 2', also=True)
 r = ship(b, '--disarm', PATH=path, PULL='{"auto_merge": {"merge_method": "merge"}, "merged": false}'); rec = (b.w / '.git/ship-state-feat-x').read_text()
 check('a broken sed or grep neither hides nor drops the record of auto-merge', r.returncode != 0 and 'could NOT be switched off' in r.stderr and 'AUTO=1' in rec and 'PR=7' in rec and 'SHA=' in rec, rec + said(r)[-500:])
 (b.w / '.git/ship-state-feat-x').unlink(); (b.w / '.git/ship-state-feat-x').mkdir()
 r = ship(b, '--disarm'); check('a record that cannot be read stops the run', r.returncode != 0 and 'cannot be read' in r.stderr, said(r)[-300:]); b.close()
+
+# ---- a checker that ends with 0 and says nothing has checked nothing
+for what, when, word, extra in (('the review check', '*" scripts/agents.py ship-review "*', 'gave no answer', ()), ('the check for overdue reviews', '*" scripts/review_after.py overdue "*', 'gave no answer', ()),
+                                ('the review-after check', '*" scripts/review_after.py check "*', 'gave no answer', ('--review-after', SELF))):
+    b = box(); work(b, review=False) if 'review check' in what else work(b)
+    r = ship(b, 'title', *extra, PATH=broken(b, 'python3', when, 'exit 0')); check(f'{what} answers nothing: nothing ships', r.returncode != 0 and word in said(r) and 'SHIPPED' not in r.stdout and not pushed(b), said(r)[-600:])
+    if not extra:
+        b.g('push', '-q', 'origin', 'feat/x'); sha = b.g('rev-parse', 'HEAD'); state(b, PR=7, SHA=sha, PHASE='pushed')
+        r = ship(b, '--resume', PR_SHA=sha, PATH=broken(b, 'python3', when, 'exit 0')); check(f'--resume, {what} answers nothing: nothing is merged', r.returncode != 0 and 'SHIPPED' not in r.stdout and 'not merged' in r.stderr, said(r)[-600:])
+    b.close()
+
+# ---- a preflight that could not read main's run says so in its verdict line
+b = box(); work(b); r = ship(b, '--preflight', GH='false'); line = [l for l in r.stdout.splitlines() if l.startswith('PREFLIGHT OK')]
+check('preflight with GitHub unreadable says so in the OK line itself', bool(line) and "could NOT be read" in line[0], said(r)[-600:]); b.close()
+# ---- the printed repair of a hand edit in a merge says what it overwrites
+check('merge_main: the repair command says it overwrites later edits', 'That command overwrites the file, later and uncommitted edits of it included' in (ROOT / 'scripts/merge_main.py').read_text(), '')
+# ---- and after "has NOT shipped", shipping (as printed) works
+b = box(); work(b); state(b, PR=7, SHA='1' * 40, AUTO=0, MSHA='c' * 40, PHASE='merged'); r = ship(b, 'title'); check('the printed next step after a stale "merged" record ships', r.returncode == 0 and 'SHIPPED' in r.stdout, said(r)[-700:]); b.close()
+
+# ---- a git that answers nothing (and says it succeeded) does not make the review check pass
+for what, when in (('the common commit', '*" merge-base "*'), ('the tip of main', '*" rev-parse -q --verify refs/remotes/origin/main^{commit} "*'), ('the list of changed files', '*" diff --name-only "*')):
+    b = box(); b.put('both.py', '1\n2\n3\n4\n5\n6\n7\nEIGHT\n'); b.save('work'); b.reviewed(); b.on_main(lambda: b.put('both.py', 'ONE\n2\n3\n4\n5\n6\n7\n8\n')); b.g('fetch', '-q', 'origin')
+    if what == 'the list of changed files': b.put('code.py', 'a = 5\n'); b.save('not reviewed')
+    r = sh(b.w, sys.executable, 'scripts/agents.py', 'ship-review', 'feat/x', PATH=broken(b, 'git', when, 'exit 0'))
+    check(f'git answers nothing for {what}: the review does not pass', r.returncode != 0 and 'review record ok' not in r.stdout, said(r)[-500:]); b.close()
+b = box(); (b.w / 'scripts/metrics.py').write_text('print(2)\n'); b.save('c'); b.put('pipeline/new.py', 'x\n'); b.save('new')
+r = sh(b.w, sys.executable, 'scripts/review_after.py', 'check', PATH=broken(b, 'git', '*" diff --numstat "*', 'exit 0'))
+check('git counts nothing: review-after is not allowed', r.returncode != 0 and 'allowed' not in r.stdout, said(r)[-500:]); b.close()
 
 # ---- the printed way out of a three-parent merge says what it costs
 for f in ('.githooks/pre-push', 'scripts/scan_merges.sh'):
@@ -162,8 +193,8 @@ for f in ('.githooks/pre-push', 'scripts/scan_merges.sh'):
 # ---- a note of an unfinished merge belongs to its branch
 b = box(); work(b); b.on_main(lambda: b.put('other.py', 'o = 2\n'))
 (b.w / 'scripts/learn.py').write_text('raise SystemExit(1)\n'); b.g('add', 'scripts/learn.py'); b.g('commit', '-qm', 'a generator that fails')
-r = sh(b.w, 'bash', 'scripts/merge_main.sh'); note = b.w / '.git/merge_main_pending.feat-x'; assert r.returncode != 0 and note.exists(), said(r)
-b.g('switch', '-q', '-c', 'feat/y', 'main'); r = sh(b.w, 'bash', 'scripts/merge_main.sh'); check('a run on another branch leaves this branch\'s unfinished-merge note', note.exists(), said(r)); b.close()
+r = sh(b.w, 'bash', 'scripts/merge_main.sh'); notes = list((b.w / '.git').glob('merge_main_pending*')); assert r.returncode != 0 and len(notes) == 1, said(r)
+b.g('switch', '-q', '-c', 'feat/y', 'main'); r = sh(b.w, 'bash', 'scripts/merge_main.sh'); check('a run on another branch leaves this branch\'s unfinished-merge note', notes[0].exists(), said(r)); b.close()
 
 # ---- names git quotes, and a file that changes its type, still meet the name and syntax rules
 def commit(b, name, text):
