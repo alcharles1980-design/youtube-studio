@@ -72,7 +72,7 @@ check('and it committed none of it: the branch has not moved', b.g('rev-parse', 
 
 branch('g/preflight')
 r = sh(b.w, 'bash', 'scripts/ship.sh', '--preflight', *NOREV, GH='false', SHIP_REPO='o/r', SHIP_MIN_FREE_GB='0', SHIP_NO_RETRO_CHECK='1', SHIP_SESSION_CMD='false')
-check('a full preflight with a failure ends in failure', r.returncode == 1 and 'PREFLIGHT FAILED' in r.stderr, f'rc={r.returncode} {r.stdout[-300:]} {r.stderr[-500:]}')
+check('a full preflight with a failure ends there: nothing is pushed', r.returncode == 1 and 'PREFLIGHT FAILED' in r.stderr and not pushed(), f'rc={r.returncode} {r.stdout[-300:]} {r.stderr[-500:]}')
 
 b.close()
 print(f'\n{len(fails)} failed: {fails}' if fails else '\nship guards ok')
