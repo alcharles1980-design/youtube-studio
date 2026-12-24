@@ -33,7 +33,8 @@ FIRST = ('phone-720p.mp4', 'final_check.json', 'final_check.md', 'chapters.json'
 BEAT_S = 25      # the job prints at least this often
 DATA_FILES = ('visuals/hook_page.py', 'voice/sentences.json', 'voice/lines.json', 'voice/hook_sentences.json', 'legacy_exceptions.json')      # everything the checks read from the video folder
 FLAC_OK = ('pcm_u8', 'pcm_s16le', 'pcm_s24le')      # FLAC holds these samples exactly; anything else is sent as it is
-PARTS = ('a', 'c', 'b')      # in launch order: the two the first version needs go first
+PARTS = ('a', 'c', 'b')      # the order of the verdict and the logs (final_check or the holds first, then the pace)
+LAUNCH = ('c', 'a', 'b')      # a launch takes about 30 s: the longest job the first version needs (phone copy and pace) goes first
 PART_NAMES = dict(a='master and checks', c='phone copy and pace', b='upload copy')
 # minutes of a job = setup + seconds of video x this / 60 (cpu-upgrade; from the measured steps of job d1ecda71, 1009 s of video: join 39 s, master 200 s, upload copy 851 s, phone copy 366 s, final_check 137 s, holds and pace 141 s)
 EST_SETUP_MIN, EST_PER_VIDEO_S = 3.0, dict(a=0.45, b=0.95, c=0.6)
@@ -318,7 +319,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             have = {p: r for p, r in ((p, part_of(api, key, p, work)) for p in PARTS) if part_complete(p, r)}
             if len({r['outputs']['master-1080p.mp4']['sha256'] for r in have.values()}) > 1:
                 print('cloud tail: the stored parts did not make the same master: none of them is kept, all are made again'); have = {}
-            need = [p for p in PARTS if p not in have]
+            need = [p for p in LAUNCH if p not in have]
             price_h = C.price_of(FLAVOR, api) * 60
             timeouts = {p: part_timeout(p, total) for p in need}
             ests = {p: round((EST_SETUP_MIN + total * EST_PER_VIDEO_S[p] / 60) / 60 * price_h, 4) for p in need}
