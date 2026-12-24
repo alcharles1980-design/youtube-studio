@@ -26,7 +26,7 @@ def _work(spec, source):
     todo, untested = E['collect_mutants'](repo, spec['base'], spec['commit'], spec['cfg'], spec['tests_map'])
     i, n = spec['part']
     out = E['mutation'](repo, spec['commit'], todo[i::n], t, dict(os.environ), spec['cfg'], time.time() + 60, say=lambda s: None)
-    out.update(total=len(todo), untested=untested, shell=[], records=E['record_findings'](1, _word('records')) if _word('records') else [])
+    out.update(total=len(todo), untested=untested, listed=[], blocking=E['check_findings'](spec['cfg']['checks'][0], 1, _word('records'), {}, None) if _word('records') else [])
     return out
 class HfApi:
     def __init__(self, **k): pass
@@ -136,15 +136,41 @@ def test_lint_on_changed_lines_only():
     expect(got == [('exit-code-ignored', 6), ('exit-code-ignored', 7), ('no-time-limit', 5), ('no-time-limit', 6), ('swallowed-error', 4)], f'{got}')
     expect(E.lint_python('a.py', src, {2}, CFG) == [], 'an unchanged line is never reported')
     sh = 'set -euo pipefail\nfalse || true\nx; rc=$?\ncd /tmp\nset +e\ny; rc=$?\n# a || true\n'
-    got = [(h['check'], h['line']) for h in E.lint_shell('a.sh', sh, set(range(1, 8)), CFG, [dict(line=4, code=2164, message='cd'), dict(line=4, code=9999, message='no')])]
-    expect(got == [('ignored-failure', 2), ('set-e-skips', 3), ('SC2164', 4)], f'{got}')
+    got = [(h['check'], h['line']) for h in E.lint_shell('a.sh', sh, set(range(1, 8)), CFG)]
+    expect(got == [('ignored-failure', 2), ('set-e-skips', 3)], f'{got}')
+    tags = E.lint_tags('tests/test_a.py', 'x = "A1"\n# R21g holds\n# finding two of review one\n# PL208\n', {1, 2, 3, 4}, CFG)
+    expect([h['line'] for h in tags] == [4], f'{tags}')
+
+
+def test_listed_checks():
+    changed = {'a.sh': {2}}; text = lambda p, n: 'cd x'
+    c = dict(name='tool', ok_exit=[0, 1])
+    out = 'a.sh:2:1: warning: planted\n./a.sh:9:1: warning: old line\nb.sh:2:1: other file\n'
+    got = E.check_findings(c, 1, out, changed, text); expect([(f['file'], f['line']) for f in got] == [('a.sh', 2)], f'{got}')
+    expect(E.check_findings(c, 1, './a.sh:9:1: old\n', changed, text) == [], 'old noise only: clean')
+    expect(len(E.check_findings(c, 1, 'it broke\n', changed, text)) == 1, 'a failure that names no line is a finding')
+    for rc in (2, 127, None):
+        try: E.check_findings(c, rc, '', changed, text); expect(False, f'exit {rc} is not a pass')
+        except RuntimeError: pass
+    expect(E.check_files(dict(files=['*.sh']), {'x.py': {1}}) == [] and E.check_files({}, {'x.py': {1}}) is None, 'which files')
+    for c in CFG['checks']: expect({'name', 'run', 'blocking'} <= set(c), f'a check entry is incomplete: {c}')
+
+
+def test_preflight_and_report_format():
+    B = Box(); sha = B.commit({'docs/x.md': 'one\n'}); (B.r / 'docs/x.md').write_text('two\n'); (B.r / 'sessions/costs.csv').write_text('')
+    rc, out = B.run(sha); expect(rc == 1 and 'uncommitted files:  M docs/x.md' in out and 'costs.csv' not in out, f'a dirty tree: rc {rc}: {out[-900:]}')
+    git(B.r, 'checkout', '-q', '-f', 'main'); B.commit({'docs/y.md': 'new\n'}, start=sha)
+    rc, out = B.run(sha); expect(rc == 1 and 'not the tip of any pushed branch' in out, f'an old commit: rc {rc}: {out[-900:]}')
+    for text, want in (('Area: x\nrows\nVerdict: PASS\n', 0), ('rows\nVerdict: PASS\n', 1), ('Area: x\nVERDICT: FAIL\n', 1), ('Area: x\nVerdict: PASS\nVerdict: FAIL\n', 1), ('Area: x\n', 1)):
+        f = B.d / 'r.md'; f.write_text(text); rc, out = B.run(sha, '--report', str(f)); expect(rc == want, f'report {text!r}: rc {rc}: {out[-500:]}')
+    rc, out = B.run(sha, '--report', str(B.d / 'none.md')); expect(rc == 2, f'a missing report: rc {rc}')
 
 
 # ---------- the gate ----------
 def test_a_weak_test_is_not_ready_and_the_fix_is_ready():
     B = Box(); weak = B.commit({'pipeline/shape.py': CODE, 'tests/test_shape.py': WEAK})
     rc, out = B.run(weak); got = sorted((f['check'], f['line']) for f in B.report(weak)['findings'])
-    expect(rc == 1 and out.rstrip().endswith('not ready') and got == [('mutation', 4)] and 'passed review' not in out, f'the untried "small" return survives: rc {rc} {got}: {out[-1500:]}')
+    expect(rc == 1 and '\nnot ready: ' in out and got == [('mutation', 4)] and 'passed review' not in out, f'the untried "small" return survives: rc {rc} {got}: {out[-1500:]}')
     strong = B.commit({'pipeline/shape.py': CODE, 'tests/test_shape.py': STRONG})
     rc, out = B.run(strong); expect(rc == 0 and out.rstrip().endswith('ready for review'), f'rc {rc}: {out[-1500:]}')
     n = B.jobs()
@@ -159,10 +185,8 @@ def test_a_weak_test_is_not_ready_and_the_fix_is_ready():
 
 def test_records_of_the_commit():
     text = 'HANDOFF-READY check\n  ok   state: fine\n  FAIL session: Next step is a placeholder\n  --   pushed: skipped\n'
-    got = E.record_findings(1, text); expect([(f['check'], f['code']) for f in got] == [('records', 'session')], f'{got}')
-    expect(E.record_findings(0, 'HANDOFF-READY.') == [], 'a ready commit has none')
-    try: E.record_findings(1, 'Traceback'); expect(False, 'a check that crashed is not "no findings"')
-    except RuntimeError: pass
+    got = E.check_findings(CFG['checks'][0], 1, text, {}, None); expect([(f['check'], f['code']) for f in got] == [('records', 'FAIL session: Next step is a placeholder')], f'{got}')
+    expect(E.check_findings(CFG['checks'][0], 0, 'HANDOFF-READY.', {}, None) == [], 'a ready commit has none')
     B = Box(); sha = B.commit({'docs/x.md': 'words\n'}); B.set('records', text); rc, out = B.run(sha)
     expect(rc == 1 and 'placeholder' in out and B.jobs() == 1, f'a documents-only branch is checked too: rc {rc}: {out[-1200:]}')
 

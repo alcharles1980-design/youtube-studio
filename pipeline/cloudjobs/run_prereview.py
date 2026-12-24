@@ -1,10 +1,10 @@
 """run_prereview.py: the checks of the pre-review gate (scripts/prereview.py, docs/PREREVIEW.md), and the program of its Hugging Face CPU job.
 
 The launcher imports it for the changed lines and the Python lint. In the job, run_check.py's source is put in front of it (as the module RC) to make the same
-machine CI has; then it runs the changed-lines mutants in parallel and shellcheck on the changed shell lines. A mutant no test notices is a "survivor".
+machine CI has; then it runs the checks listed in ops/prereview.yaml and the changed-lines mutants in parallel. A mutant no test notices is a "survivor".
 The mutator is our own (ast, about 80 lines): mutmut has no diff mode, and cosmic-ray's cr-filter-git needs a session database, a config per branch and a
 worker server per copy to do what a list of byte spans does here."""
-import ast, concurrent.futures, copy, hashlib, json, os, pathlib, queue, re, shutil, signal, subprocess, sys, time
+import ast, concurrent.futures, copy, fnmatch, hashlib, json, os, pathlib, queue, re, shlex, shutil, signal, subprocess, sys, time
 
 
 def git(repo, *a):
@@ -216,8 +216,15 @@ def lint_python(path, source, lines, cfg):
     return out
 
 
-def lint_shell(path, source, lines, cfg, shellcheck=()):
-    """our two rules on the changed lines, and shellcheck's hits (parsed json) kept to the same lines"""
+def lint_tags(path, source, lines, cfg):
+    """a bare rule-like id in a comment of a changed test line: scripts/rules.py reads it as naming that rule"""
+    text = source.split('\n')
+    return [finding('bare-id', path, i, text[i - 1], 'a bare id in a test comment: the rules view files this test under it')
+            for i in sorted(lines) if i <= len(text) and re.search(r'#.*' + cfg['bare_id'], text[i - 1])]
+
+
+def lint_shell(path, source, lines, cfg):
+    """our two rules on the changed shell lines"""
     text = source.split('\n'); out = []; errexit = False
     for i, l in enumerate(text, 1):
         code = re.sub(r'(^|\s)#.*', '', l)
@@ -226,18 +233,39 @@ def lint_shell(path, source, lines, cfg, shellcheck=()):
         if i not in lines: continue
         if re.search(r'\|\|\s*(true|:)(\s|$|\)|;)', code): out.append(finding('ignored-failure', path, i, l, 'the failure is ignored (|| true)'))
         if errexit and re.search(r'(^\s*|;\s*)\w+=\$\?', code): out.append(finding('set-e-skips', path, i, l, 'under set -e a failed command leaves before $? is read'))
-    for h in shellcheck:
-        if h['line'] in lines and h['code'] in cfg['shellcheck_codes']:
-            out.append(finding(f"SC{h['code']}", path, h['line'], text[h['line'] - 1], h['message'][:140]))
     return out
 
 
-# ---------- the records of the commit ----------
-def record_findings(rc, text):
-    """the FAIL lines of scripts/handoff_check.py -> findings. A check that failed to run at all is no verdict, never a pass."""
-    out = [finding('records', 'scripts/handoff_check.py', 0, m[1], m[2].strip()[:200]) for m in re.finditer(r'(?m)^\s*FAIL (\w+): (.*)$', text)]
-    if rc != 0 and not out: raise RuntimeError(f'handoff_check.py --before-push exited {rc} and named no failing check: ' + text.strip()[-200:])
+# ---------- the listed checks (ops/prereview.yaml `checks`: any command; adding a tool is a config entry and a planted-input test) ----------
+def check_files(check, changed):
+    """-> the changed files the check applies to; None when it takes the whole tree"""
+    if not check.get('files'): return None
+    return sorted(p for p in changed if any(fnmatch.fnmatch(p, g) for g in check['files']))
+
+
+def check_findings(check, rc, output, changed, text_of):
+    """Lines 'path:line: message' count only on changed lines; other tools name their lines with `match`. An exit code the tool does not use for findings,
+    or a failure that names nothing, is never a pass."""
+    name = check['name']
+    if rc not in check.get('ok_exit', [0, 1]): raise RuntimeError(f'check {name} could not run (exit {rc}): {output.strip()[-200:]}')
+    at = [m for m in (re.match(r'(?:\./)?([^\s:]+):(\d+):(?:\d+:)?\s*(.*)', l) for l in output.split('\n')) if m]
+    out = [finding(name, m[1], int(m[2]), text_of(m[1], int(m[2])), m[3][:160]) for m in at if int(m[2]) in changed.get(m[1], ())]
+    if check.get('match'): out += [finding(name, '.', 0, m[0].strip(), m[0].strip()[:200]) for m in re.finditer(check['match'], output, re.M)]
+    if rc != 0 and not out and not at: out = [finding(name, '.', 0, name, 'failed: ' + ' | '.join(output.strip().split('\n')[-3:])[:200])]
     return out
+
+
+def run_checks(run, repo, changed, cfg):
+    """-> (blocking findings, listed-only findings)"""
+    text_of = lambda p, n: ((repo / p).read_text(errors='replace').split('\n') + [''] * n)[n - 1]
+    blocking, listed = [], []
+    for c in cfg['checks']:
+        files = check_files(c, changed)
+        if files == []: continue
+        if c.get('setup'): run.must(c['setup'])
+        rc, out = run.sh(c['run'].replace('{files}', shlex.join(files or [])), cwd=repo, limit=c.get('limit_s', 600), user=run.user)
+        (blocking if c.get('blocking') else listed).extend(check_findings(c, rc, out, changed, text_of))
+    return blocking, listed
 
 
 # ---------- the job ----------
@@ -275,19 +303,17 @@ def job():
     try:
         hub = str(work / 'hub'); RC.ci_setup(run, spec, work, run.env)
         run.must([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', hub, 'huggingface_hub']); sys.path.append(hub)
-        run.must('apt-get install -y -qq shellcheck >/dev/null')
         run.must(['git', 'clone', '-q', spec['url'], str(repo)])
         run.must(['git', 'checkout', '-q', '-B', spec['branch'], spec['commit']], cwd=repo)
         RC.as_runner(run, spec, work)
         for cmd in spec['setup']: run.must(RC.bash(cmd), cwd=repo, user=run.user)
         todo, untested = collect_mutants(repo, spec['base'], spec['commit'], cfg, spec['tests_map'])
         i, n = spec['part']; mine = todo[i::n]
-        records = []
-        if i == 0:      # before the mutants, on the untouched clone
-            records = record_findings(*run.sh(['python3', 'scripts/handoff_check.py', '--before-push', '--skip', 'pushed'], cwd=repo, limit=600, user=run.user))
+        # before the mutants, on the untouched clone
+        blocking, listed = run_checks(run, repo, changed_lines(repo, spec['base'], spec['commit']), cfg) if i == 0 else ([], [])
         run.say(f'{len(todo)} mutants, {len(mine)} in this job')
         out = mutation(repo, spec['commit'], mine, work, run.env, cfg, run.deadline, run.user, run.say)
-        out.update(total=len(todo), untested=untested, shell=shell_findings(run, repo, spec['base'], spec['commit'], cfg) if i == 0 else [], records=records)
+        out.update(total=len(todo), untested=untested, blocking=blocking, listed=listed)
         res['prereview'] = out
     except Exception as e:
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])

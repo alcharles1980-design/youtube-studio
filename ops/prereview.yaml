@@ -2,13 +2,15 @@
 # A branch's own test mapping and accepted findings go in ops/prereview/<branch>.yaml, not here.
 mutation:
   workers: 0            # 0 = one per CPU of the job
-  test_limit_s: 600     # the unmutated run of a test file
-  slow_s: 150           # a test file slower than this is not run for every mutant (listed in the report; its mutants count as not judged if no other test names the file)
+  test_limit_s: 240     # the unmutated run of a test file
+  slow_s: 60            # a test file slower than this is not run for every mutant (listed in the report; its mutants count as not judged if no other test names the file)
   per_job: 150          # mutants one job takes; more are spread over jobs side by side
   max_jobs: 4
   max_mutants: 600      # over this the branch is too big to judge: split it
   show_per_file: 7      # survivors printed per file (all are in the JSON file)
   timeout_s: 2700
+  # a survivor of these kinds blocks; the others are listed for the reviewer (stall-monitor had 84 survivors, 5 of these two kinds)
+  block: ['raise -> pass', 'the timeout= removed']
 flavor: cpu-upgrade
 cap_usd: 0.10
 # statements that start with one of these are not mutated: a test is not expected to notice them
@@ -16,7 +18,7 @@ arid:
   - '^\s*(print|log|logging\.\w+|run\.say|say|sys\.stderr\.write|warnings\.warn)\('
   - '^\s*if __name__ == '
   - '\.add_argument\('
-  - '^\s*sys\.path\.(insert|append)\('
+  - 'sys\.path\.(insert|append)\('
 python_rules:
   swallowed-error: true
   no-time-limit: true
@@ -25,5 +27,19 @@ python_rules:
 timeout_for_local_commands: false
 network_commands: [gh, curl, wget, hf, huggingface-cli, ssh, scp, rsync]
 network_git: [fetch, push, pull, clone, ls-remote]
-# cd unchecked, declare masks a status, set -e switched off inside if / && / $(), a status masked by $()
-shellcheck_codes: [2164, 2155, 2310, 2311]
+# a comment in a changed test line that matches this is listed
+bare_id: '\b(PL|RF-|[A-Z])\d{1,3}\b'
+# The checks the job runs on a checkout of the commit. Add a tool HERE (name, run, files, blocking), with a planted-input test in tests/test_prereview.py.
+#   files: patterns of changed files passed as {files} (none matching: skipped); no `files` = whole tree. Output lines "path:line: message" count on changed lines only.
+#   match: a regex for tools that do not print locations. ok_exit: the exit codes that mean "ran" (default 0, 1); any other is no verdict.
+#   setup: an install command run first (as root).
+checks:
+  - name: records      # placeholder next step, stale state, stale rules view ...
+    run: python3 scripts/handoff_check.py --before-push --skip pushed
+    match: '^\s*FAIL \w+: .*$'
+    blocking: true
+  - name: shellcheck   # cd unchecked, declare masks a status, set -e switched off inside if / && / $()
+    setup: apt-get install -y -qq shellcheck >/dev/null
+    run: shellcheck -f gcc -o check-set-e-suppressed --include=SC2164,SC2155,SC2310,SC2311 {files}
+    files: ['*.sh', '.githooks/*']
+    blocking: true

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """The pre-review gate (docs/PREREVIEW.md; Albert, 23 Dec 2026: "get it right first time"): a builder runs it before hand-off, the main chat before it starts a review.
 
-  python3 scripts/prereview.py --commit <pushed sha> [--base origin/main] [--wait S] [--again]
+  python3 scripts/prereview.py --commit <pushed sha> [--work <that branch's work copy>] [--base origin/main] [--wait S] [--again]
+  python3 scripts/prereview.py --report <a reviewer's report file>       its format only
 
-Checks: the commit is green (GitHub's run or the Hugging Face suite), lint on the changed lines, and changed-lines mutation (on Hugging Face CPU jobs).
+Checks: the work copy is clean and the commit is a pushed branch tip, it is green (GitHub's run or the Hugging Face suite), lint on the changed lines, then on
+Hugging Face CPU jobs the checks listed in ops/prereview.yaml and changed-lines mutation.
 Exit: 0 ready for review, 1 not ready, 2 could not judge (never "ready"), 3 still running: run the same command again (it picks the job up, never starts another).
 It does not replace the fresh reviewer."""
 import argparse, json, math, pathlib, re, subprocess, sys, tempfile, types
@@ -44,6 +46,32 @@ def gates():
     if not all(on_main(p) for p in OWN): return ['disk']
     same = all((ROOT / p).read_text() == cc.git('show', f'{MAIN}:{p}').stdout for p in OWN)
     return [MAIN] if same else [MAIN, 'disk']
+
+
+# ---------- what wastes a review round before any check runs ----------
+def preflight(work, sha):
+    """-> (faults, notes): the commit must be what is pushed, and the work copy that holds it clean (the gate's own cost rows aside)"""
+    faults, notes = [], []
+    heads = cc.git('ls-remote', '--heads', 'origin')
+    if heads.returncode: raise cc.NoVerdict('origin could not be asked: ' + heads.stderr.strip()[-200:])
+    if sha not in [l.split('\t')[0] for l in heads.stdout.splitlines()]: faults.append(f'commit {sha[:8]} is not the tip of any pushed branch: review what is pushed now')
+    g = lambda *a: subprocess.run(['git', *a], cwd=work, capture_output=True, text=True, timeout=60)
+    head, st = g('rev-parse', 'HEAD'), g('status', '--porcelain')
+    if head.returncode or st.returncode: raise cc.NoVerdict(f'{work} is not a work copy git can read')
+    if head.stdout.strip() != sha: notes.append(f'the work copy {work} is not on this commit, so whether its tree is clean was not checked (--work)')
+    else:
+        dirty = [l for l in st.stdout.splitlines() if l[3:] != 'sessions/costs.csv']
+        if dirty: faults.append('uncommitted files: ' + '; '.join(dirty[:4]))
+    return faults, notes
+
+
+def report_format(text):
+    """-> faults of a reviewer's report"""
+    lines = [l for l in text.split('\n') if l.strip()]
+    verdicts = [l for l in text.split('\n') if re.match(r'\W*verdict\b', l, re.I)]
+    faults = [] if lines and lines[0].startswith('Area:') else ['the first line must be "Area: <area>"']
+    if len(verdicts) != 1 or verdicts[0] not in ('Verdict: PASS', 'Verdict: FAIL'): faults.append(f'exactly one line "Verdict: PASS" or "Verdict: FAIL" (found: {verdicts})')
+    return faults
 
 
 # ---------- green on the exact commit ----------
@@ -153,16 +181,19 @@ def judge(api, o, gate):
     changed = engine.changed_lines(ROOT, base, sha)
     if not changed: raise cc.NoVerdict(f'commit {sha[:12]} changes nothing against {o.base}: nothing to judge')
     tests_map, accept, faults = overrides(sha, base)
+    early, early_notes = preflight(o.work, sha); faults += early
     state, words = green(api, sha, url)
-    found, unjudged, notes = [], [], []
+    found, listed, unjudged, notes = [], [], [], early_notes
     text = lambda p: cc.git('show', f'{sha}:{p}').stdout
     lines_changed = sum(len(v) for p, v in changed.items() if not p.startswith('tests/') and (p.endswith('.py') or p.endswith('.sh')))
     weak = sorted(set(JUDGES) & set(changed))
     if weak: notes.append('READ THESE, REVIEWER: the branch changes files it is judged by: ' + ', '.join(weak))
-    py = [p for p in sorted(changed) if engine.is_python(p)]
-    for p in py:
-        try: found += engine.lint_python(p, text(p), changed[p], cfg)
-        except SyntaxError as e: found.append(engine.finding('syntax', p, e.lineno or 1, '', 'does not compile'))
+    for p in sorted(changed):
+        if p.startswith('tests/'): listed += engine.lint_tags(p, text(p), changed[p], cfg)
+        elif engine.is_python(p):
+            try: found += engine.lint_python(p, text(p), changed[p], cfg)
+            except SyntaxError as e: found.append(engine.finding('syntax', p, e.lineno or 1, '', 'does not compile'))
+        elif engine.is_shell(p, text(p)): found += engine.lint_shell(p, text(p), changed[p], cfg)
     todo, untested = engine.collect_mutants(ROOT, base, sha, cfg, tests_map)
     found += [engine.finding('no-test', p, 1, '', 'no test file names this file: nothing checks its changed lines') for p in untested]
     m = cfg['mutation']; killed = ran = 0; running = False
@@ -175,49 +206,49 @@ def judge(api, o, gate):
         if out is None: running = True
         else:
             for x in out:
-                found += x['survivors'] + x['shell'] + x['records']; killed += x['killed']; ran += x['run']
+                for f in x['survivors']: (found if f['what'] in m['block'] else listed).append(f)
+                found += x['blocking']; listed += x['listed']; killed += x['killed']; ran += x['run']
                 unjudged += [f"tests fail without any mutant: {t}" for t in x['baseline_failed']]
                 found += [dict(f, what='not run (no fast enough, passing test, or out of time): ' + f['what'], check='not-run') for f in x['not_run']]
                 if x['slow']: notes.append('test files too slow to run per mutant: ' + ', '.join(x['slow']))
             covered = sum(x['run'] + len(x['not_run']) for x in out)
             if covered != len(todo) or any(x['total'] != len(todo) for x in out): unjudged.append(f"the jobs answered for {covered} mutants of {len(todo)}: not all were judged")
     ok = [dict(f, reason=accept[f['id']]) for f in found if f['id'] in accept]
-    found = [f for f in found if f['id'] not in accept]
+    found, listed = ([f for f in g if f['id'] not in accept] for g in (found, listed))
     stale = sorted(set(accept) - {f['id'] for f in ok})
     if stale and not running: notes.append('accepted ids that match nothing now (remove them): ' + ', '.join(stale))
     bad = faults or [f for f in found if f['check'] != 'not-run'] or state in ('red', 'missing')
     # a job still out: there is no verdict yet, whatever is already known (the hits so far are printed)
     code = 3 if running else 1 if bad else 2 if unjudged or found or state == 'unknown' else 3 if state == 'running' else 0
-    return code, dict(commit=sha, base=base, branch=branch, gate=gate, exit=code, verdict=WORDS[code], green=state, green_detail=words, findings=found, accepted=ok, faults=faults, unjudged=unjudged,
+    return code, dict(commit=sha, base=base, branch=branch, gate=gate, exit=code, verdict=WORDS[code], green=state, green_detail=words, findings=found, listed=listed, accepted=ok, faults=faults, unjudged=unjudged,
                       notes=notes, running=running, mutants=len(todo), killed=killed, run=ran, changed_code_lines=lines_changed)
+
+
+def why(rep):
+    """the exact reasons, for the last line"""
+    out = [*rep['faults'], *(['GitHub / Hugging Face: ' + rep['green']] if rep['green'] != 'green' else []), *rep['unjudged']]
+    if rep['findings']: out.append(f"{len(rep['findings'])} finding(s) to fix or accept")
+    return '; '.join(out)[:300]
 
 
 def show(rep, cfg_show=7):
     sha = rep['commit']
     print(f"\nPRE-REVIEW GATE  commit {sha[:12]}  base {rep['base'][:12]}  gate code: {'main' if rep['gate'] == MAIN else 'this checkout'}")
-    lint = [f for f in rep['findings'] if f['check'] not in ('mutation', 'no-test', 'not-run', 'records')]
-    rec = [f for f in rep['findings'] if f['check'] == 'records']
-    surv = [f for f in rep['findings'] if f['check'] == 'mutation']
-    none = [f for f in rep['findings'] if f['check'] in ('no-test', 'not-run')]
     print(f"  green on this commit   {rep['green'].upper():8} {rep['green_detail']}")
-    print(f"  lint on changed lines  {len(lint)} hit(s)")
-    if rep['running']: print(f"  mutation, records      STILL RUNNING on Hugging Face ({rep['mutants']} mutants)")
-    else:
-        print(f"  mutation               {len(surv)} survivor(s); {rep['run']} of {rep['mutants']} mutants run, {rep['killed']} caught")
-        print(f"  records of the commit  {len(rec)} failing check(s) of handoff_check.py --before-push")
-    if none: print(f"  not tested / not run   {len(none)}")
-    if rep['accepted']: print(f"  accepted with a reason {len(rep['accepted'])} (the reviewer judges each)")
-    per = {}
-    for f in rec + lint + surv + none:
-        k = (f['file'], f['check']); per[k] = per.get(k, 0) + 1
-        if per[k] <= cfg_show: print(f"  [{f['id']}] {f['file']}:{f['line']} {f['check']}: {f['what']}\n      {f['code']}")
-    for (file, check), n in per.items():
-        if n > cfg_show: print(f'  ... and {n - cfg_show} more {check} in {file} (all in the JSON file)')
+    if rep['running']: print(f"  job checks             STILL RUNNING on Hugging Face ({rep['mutants']} mutants): no verdict yet")
+    else: print(f"  mutation               {rep['run']} of {rep['mutants']} mutants run, {rep['killed']} caught")
+    for title, rows in (('MUST FIX OR ACCEPT', rep['findings']), ('LISTED for the reviewer (does not block)', rep['listed'])):
+        count = {}
+        for f in rows: count[f['check']] = count.get(f['check'], 0) + 1
+        print(f"  {title}: {len(rows)} {count if count else ''}")
+        per = {}
+        for f in rows:
+            k = (f['file'], f['check']); per[k] = per.get(k, 0) + 1
+            if per[k] <= (cfg_show if rows is rep['findings'] else 3): print(f"  [{f['id']}] {f['file']}:{f['line']} {f['check']}: {f['what']}\n      {f['code']}")
     for f in rep['accepted']: print(f"  accepted [{f['id']}] {f['file']}:{f['line']} {f['check']}: {f['reason']}")
     for x in rep['faults'] + rep['unjudged'] + rep['notes']: print('  ' + x)
     if rep['green'] in ('missing', 'red'): print(f'  fix: push, then  python3 pipeline/cloud_checks.py suite --commit {sha}  (or wait for the green GitHub run)')
-    if rec or lint or surv or none:
-        print('  fix: write the test (or the code) for each line above. To accept one, with the reason the reviewer reads, commit in ops/prereview/<branch>.yaml:\n    accept:\n    - {id: <id>, reason: "why this is right"}')
+    if rep['findings']: print('  fix: write the test (or the code) for each line above. To accept one, with the reason the reviewer reads, commit in ops/prereview/<branch>.yaml:\n    accept:\n    - {id: <id>, reason: "why this is right"}')
 
 
 def save(rep):
@@ -230,9 +261,13 @@ def save(rep):
 def main(argv, api=None, only=None):
     """only: judge as this one copy (how main's copy of this file is run from a branch that changes it)"""
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('--commit', default='HEAD'); a.add_argument('--base', default=MAIN); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
+    a.add_argument('--commit', default='HEAD'); a.add_argument('--work', default=str(ROOT)); a.add_argument('--report'); a.add_argument('--base', default=MAIN); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
     o = a.parse_args(argv)
-    codes = []
+    if o.report:
+        try: faults = report_format(pathlib.Path(o.report).read_text())
+        except (OSError, UnicodeDecodeError) as e: print(f'could not judge: not ready ({e})'); return 2
+        print('\n'.join(faults) or 'report format: ok'); return 1 if faults else 0
+    codes, reasons = [], []
     try:
         if api is None:
             from huggingface_hub import HfApi
@@ -246,12 +281,12 @@ def main(argv, api=None, only=None):
             mine = 'scripts/prereview.py'
             if gate == MAIN and not only and source_of(MAIN, mine) != (ROOT / mine).read_text():
                 codes.append(module('prereview_main', source_of(MAIN, mine), mine).main(argv, api, only=MAIN)); continue
-            code, rep = judge(api, o, gate); show(rep); save(rep); codes.append(code)
+            code, rep = judge(api, o, gate); show(rep); save(rep); codes.append(code); reasons.append(why(rep) if code in (1, 2) else '')
     except cc.NoVerdict as e: print(e); codes.append(2)
     except paidjob.Stop as e: print(e); codes.append(2)
     except Exception as e: print(f'the gate broke ({type(e).__name__}: {str(e)[:300]}). Run the same command again: a job that exists is picked up, not relaunched.'); codes.append(2)
     code = worst_of(codes)
-    if not only: print(WORDS[code])
+    if not only: print(WORDS[code] + ''.join(f': {w}' for w in dict.fromkeys(reasons) if w))
     return code
 
 
