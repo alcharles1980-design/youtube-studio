@@ -28,3 +28,11 @@ Status: building
 Next step: review ops/stall-monitor, then: bash scripts/ship.sh "stall monitor: stall.py, step_beat.py, 5-min GitHub check"
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
+
+## Follow-ups (safe-but-noted in the round 3d reviews, 24 Dec; not in this change: both PASS are for 42181b59)
+- B: add ('pid', True) to the ship-lock test; no test fails on two of the holder_gone checks.
+- D-1: six new guard clauses have no test, among them "an unreadable boot id named a restart" (the test's agents are silent 1 minute only).
+- D-2: check_paid does not refuse odd `items`.
+- D-3: the advised `paidjob.py reconcile` does nothing for actual_written "false".
+- D-4: the monitor says a damaged paid record is kept, `paidjob.py status` says delete the file.
+- D-5: a live step whose boot id was recorded as the word unknown is said to have DIED.
