@@ -137,6 +137,16 @@ def test_every_limit_must_be_a_finite_number_above_zero_and_under_the_ceiling():
                 else: assert not ask(video=VIDEO)[0] and 'video budget' in ask(video=VIDEO)[1], 'a video launch does not read the test line: it is judged (and here refused at $7.45) on its own budget'
         for good in (1000, '20', 20.0, ' 20 ', 0.01):
             with scratch(settings=dict(SETTINGS, **{key: good})): assert ask(worst=0.005)[0] and ask(worst=0.005, video=VIDEO)[0], (key, good)
+    import cloud_render
+    real = cloud_render.settings
+    try:
+        for key in ('run_limit_usd', 'month_budget_usd'):      # the cloud render's own guard reads these two itself: the same reader
+            for bad in BAD_LIMITS:
+                cloud_render.settings = lambda: dict(real(), **{key: bad})
+                with scratch():
+                    try: got = cloud_render.guard(0.01, 0.18, 1); raise AssertionError(f'cloud render, {key} = {bad!r}: went ahead: {got}')
+                    except SystemExit as e: assert str(e).startswith(f'REFUSED: ops/engine.json {key} is '), (key, bad, e)
+    finally: cloud_render.settings = real
     with scratch(settings=SETTINGS) as d:
         (d / 'ops/engine.json').write_text('{"run_limit_usd": 3,')
         out = refused('a settings file cut short', 0.18, LINE, None, kind=KIND); assert out.startswith('REFUSED: ops/engine.json cannot be read'), out
