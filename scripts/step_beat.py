@@ -60,14 +60,27 @@ def _stop(p):
 def _owner(name, work):
     """-> the step file's pid when that process is still running, else None"""
     try: d = json.loads(path(name, work).read_text()); return d['pid'] if d['boot_id'] == watchdog.boot_id() and watchdog.alive(d['pid']) and d.get('pstart') in (None, '', agents.pid_start(d['pid'])) else None
-    except (OSError, ValueError, KeyError): return None
+    except (OSError, ValueError, KeyError, TypeError): return None
+
+
+def say(data):
+    """our own copy of the output must never fail the command: a full disk or a closed pipe drops it. Written past Python's buffer, so nothing is left to fail at exit."""
+    try:
+        sys.stdout.flush()
+        out = getattr(sys.stdout.buffer, 'raw', sys.stdout.buffer)
+        view = memoryview(data)
+        while view:
+            n = out.write(view)
+            if not n: return
+            view = view[n:]
+    except (OSError, ValueError): pass
 
 
 def book_keeping(fn, warned):
     """the step file is only a report: a full disk or a file someone removed must never stop the work it reports on. One warning."""
     try: fn()
     except Exception as e:
-        if not warned: print(f'step_beat: the step file could not be written ({type(e).__name__}); the command goes on', flush=True)
+        if not warned: say(f'step_beat: the step file could not be written ({type(e).__name__}); the command goes on\n'.encode())
         warned.append(1)
 
 
@@ -76,7 +89,7 @@ def watch(name, cmd, silence_s, total_s=0, unstick='', work=None):
     path(name, work)      # a bad name is refused before anything starts
     if _owner(name, work): name = f'{name}.{os.getpid()}'      # another running step has this name: its file is not ours to overwrite or remove
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True, env=dict(os.environ, PYTHONUNBUFFERED='1'))
-    old = {s: signal.signal(s, lambda n, _: sys.exit(128 + n)) for s in (signal.SIGTERM, signal.SIGHUP)}
+    old = {s: signal.signal(s, lambda n, _: sys.exit(128 + n)) for s in (signal.SIGTERM, signal.SIGHUP) if signal.getsignal(s) != signal.SIG_IGN}      # nohup stays nohup
     t0 = heard = time.time(); beaten = 0; tail = b''; why = ''; warned = []
     try:
         def report(): start(name, silence_s, unstick or f'look at it, then: kill -- -{p.pid}', pid=p.pid, work=work)
@@ -94,7 +107,7 @@ def watch(name, cmd, silence_s, total_s=0, unstick='', work=None):
                 if not got:
                     if p.poll() is not None: break
                     time.sleep(0.1); continue
-                sys.stdout.buffer.write(got); sys.stdout.flush(); tail = (tail + got)[-600:]; heard = time.time()
+                say(got); tail = (tail + got)[-600:]; heard = time.time()
                 if heard - beaten >= 1: book_keeping(alive_again, warned); beaten = heard
             elif p.poll() is not None: break      # ended; something it left behind may still hold the pipe
     finally:
@@ -111,7 +124,7 @@ def run(name, cmd, silence_s, total_s=0, retries=0, unstick='', work=None):
     for attempt in range(retries + 1):
         rc, why = watch(name, cmd, silence_s, total_s, unstick, work)
         if not why: return rc
-        print(f'step_beat: {name} stopped: {why}' + (' -- running it once more' if attempt < retries else ''), flush=True)
+        say(f'step_beat: {name} stopped: {why}{" -- running it once more" if attempt < retries else ""}\n'.encode())
     return rc
 
 
