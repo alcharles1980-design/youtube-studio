@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/voice-speed)",
   "objective": "faster production: voice speed-up",
-  "current_task": "cloud-scored voice round as the default (Albert: cloud picks)",
+  "current_task": "cloud-scored voice round as the default: ready for review",
   "project": "youtube-studio",
   "branch": "ops/voice-speed",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "bash scripts/ship.sh \"Voice round: the default; cloud picks are the reference\"   (after a fresh reviewer's PASS)",
+  "next_step": "fresh review of change request 149 (GitHub green on b1112316), then retro and READY TO SHIP to the main chat (rule 10); not yet run: a full 12-job round (timed on the next real video)",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",
