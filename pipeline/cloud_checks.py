@@ -38,7 +38,8 @@ POLL = 15
 NONCE_LABEL = 'ys_nonce'      # on the job: its result is in its log, between markers that carry this value
 HUB_LIMIT = 90      # seconds ONE call to the hub (the job, its log, the launch) may take: the hub's client has no time limit of its own (httpx timeout=None)
 GIT_LIMIT = 120      # seconds one git command may take (ls-remote and fetch ask GitHub)
-PACK_TIMES = 10      # a pictures pack, all its files together: PACK_TIMES x HUB_LIMIT seconds
+PACK_TIMES = 20 / 3      # a pictures pack, all its files together: PACK_TIMES x HUB_LIMIT seconds = 600; with WAIT_S it ends before the stall monitor's limit (ops/stall_limits.yaml)
+WAIT_S = 480      # --wait: seconds one call polls a running job
 LOG_TRIES = ((0, None), (2, None), (6, 3000))      # (seconds to wait first, last N lines or all): a fetch can stop early, and a job's last lines can lag its end
 
 
@@ -360,7 +361,7 @@ def time_limit(what, times=1, words='no answer'):
     seconds = times * max(1, int(os.environ.get('YS_HUB_LIMIT') or HUB_LIMIT))
     if not hasattr(signal, 'SIGALRM') or threading.current_thread() is not threading.main_thread():
         yield; return
-    def stop(*_): raise HubSilent(f'{what}: {words} in {seconds} s')
+    def stop(*_): raise HubSilent(f'{what}: {words} in {seconds:.0f} s')
     old = signal.signal(signal.SIGALRM, stop); t0 = time.monotonic()      # setitimer, not alarm: whole seconds, put back after each short inner call, cut a total early or never
     outer = signal.setitimer(signal.ITIMER_REAL, seconds)[0]
     if outer and outer <= seconds: signal.signal(signal.SIGALRM, old); signal.setitimer(signal.ITIMER_REAL, outer)      # the outer limit ends first: its alarm and its words stand
@@ -460,7 +461,7 @@ def collect(api, rec, check, sha):
         shutil.rmtree(base / d / 'pack', ignore_errors=True)
         names = res.get('pack') or []
         print(f"pictures pack of run {rec['tag']}: fetching {len(names)} files one at a time", flush=True)
-        with time_limit('the pictures pack, all its files together', PACK_TIMES, 'not finished'):
+        with time_limit('the pictures pack, all its files together (a pack that needs longer: YS_HUB_LIMIT above 90 gives it more)', PACK_TIMES, 'not finished'):
             for name in names:      # only this run's files, one by one: snapshot_download answers an unreachable hub with the folder as it is
                 try: get(name)
                 except Exception as e:
@@ -500,7 +501,7 @@ def report(res, rec, folder):
 def main(argv, api=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
-    a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
+    a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=WAIT_S); a.add_argument('--again', action='store_true')
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
     o = a.parse_args(argv)
     limit = os.environ.get('YS_HUB_LIMIT')

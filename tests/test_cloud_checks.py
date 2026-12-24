@@ -746,9 +746,37 @@ def test_the_pictures_pack_has_one_limit_for_all_its_files():
     """review 2 fresh and part B: 626 files each inside its own limit is hours; a crawling hub ends as no verdict with the run left open, after one line that says what is being fetched"""
     R = Repo(); a = ('pictures', f'content/{NAME}'); R.set('packfiles', ' '.join(f'p{i}.json' for i in range(15))); R.set('packslow', '0.9')
     t0 = time.time(); rc, out = R.run(*a, YS_HUB_LIMIT='1'); took = time.time() - t0
-    expect(rc == 2 and took < 25 and 'the pictures pack, all its files together: not finished in 10 s' in out and R.records()[0]['state'] == 'open' and not verdicts(out), f'rc {rc}, {took:.0f} s: {out[-400:]}')
+    expect(rc == 2 and took < 25 and 'not finished in 7 s' in out and 'the pictures pack' in out and 'YS_HUB_LIMIT above 90' in out and R.records()[0]['state'] == 'open' and not verdicts(out), f'rc {rc}, {took:.0f} s: {out[-400:]}')
     expect(out.count('pictures pack of run') == 1 and 'fetching 15 files' in out, f'one progress line: {out[-600:]}')
     (R.hub / 'packslow').unlink(); rc, out = R.run(*a); expect(rc == 0 and len(R.jobs()) == 1, f'the next call reads it: rc {rc}: {out[-300:]}')
+
+
+def test_a_call_that_waits_and_fetches_the_largest_pack_stays_under_the_stall_limit():
+    """two of our own systems: the stall monitor calls this command stalled after process.cloud_checks minutes, so its wait plus its pack limit must end before that.
+    Not in the sum: the launch and the reads of the job, a few seconds on a hub that answers (each has its own limit)."""
+    import yaml
+    c = client(); stall = yaml.safe_load((ROOT / 'ops/stall_limits.yaml').read_text())['process']['cloud_checks'] * 60
+    worst = c.WAIT_S + c.PACK_TIMES * c.HUB_LIMIT
+    expect(worst <= stall - 90, f'--wait {c.WAIT_S} s + pack {c.PACK_TIMES * c.HUB_LIMIT:.0f} s = {worst:.0f} s against a stall limit of {stall} s')
+    seen = []; c.suite_in_shards = lambda api, o: seen.append(o.wait) or 0; c.main(['suite'], api=object())
+    expect(seen == [c.WAIT_S], f'--wait defaults to the number this test reads: {seen}')
+
+
+def test_settle_acts_on_what_it_reads_inside_the_lock():
+    """two chats collect the same run at once: the record handed in is old by the time the lock is had (review 2 fresh M7, part B R2B-6)"""
+    c = client(); p = c.paidjob; real = (p.locked, p.find, p.done, p.save); held = []; calls = []
+    old = dict(tag='t', state='open', stage='COMPLETED'); now = {}
+    @contextlib.contextmanager
+    def locked():
+        held.append(1); now.update(dict(old, state=other))      # what the other chat wrote while this one waited for the lock
+        try: yield
+        finally: held.pop()
+    try:
+        p.locked = locked; p.find = lambda **k: dict(now) if held and now else dict(old)
+        p.done = lambda r, *a: calls.append(('done', r['state'], bool(held))); p.save = lambda r: calls.append(('save', r['state'], bool(held)))
+        other = 'closed'; c.settle(dict(old), 'COMPLETED'); expect(calls == [], f'the other chat closed it: nothing is written over that: {calls}')
+        other = 'open'; c.settle(dict(old), 'COMPLETED'); expect(calls == [('done', 'open', True)], f'still open: closed once, inside the lock: {calls}')
+    finally: p.locked, p.find, p.done, p.save = real
 
 
 @contextlib.contextmanager
