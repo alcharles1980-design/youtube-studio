@@ -36,12 +36,13 @@ class HfApi:
         res = dict(tag=spec['tag'], commit=spec['commit'], check=spec['check'], ok=True, error=None, seconds=60.0, pack=[])
         if _word('result') == 'error': res.update(ok=False, error='RuntimeError: apt failed')
         else: res['prereview'] = _work(spec, k['command'][3])
-        f = D / spec['dir'] / 'result.json'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(res)); (f.parent / 'log.txt').write_text('log')
+        P = {'__name__': 'fakejob'}; exec(k['command'][3], P)
+        (D / (j['id'] + '.log')).write_text('boom' if _word('result') == 'none' else '\\n'.join(['setup output'] + P['pack_result'](res, 200)))
         if os.environ.get('FAKE_CRASH'): os._exit(9)
         return _job(j)
     def list_jobs(self, labels=None, **k): return [_job(j) for j in _jobs() if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
     def inspect_job(self, *, job_id): return _job(next(j for j in _jobs() if j['id'] == job_id))
-    def fetch_job_logs(self, *, job_id): return ['boom']
+    def fetch_job_logs(self, *, job_id): return (D / (job_id + '.log')).read_text().split('\\n')
     def list_jobs_hardware(self): return []
     def list_repo_tree(self, repo, path_in_repo=None, repo_type=None):
         if _word('hub') == 'down': raise OSError('network down')
@@ -121,6 +122,12 @@ def test_mutants_one_a_line_guards_first():
     for m in E.mutants('pipeline/x.py', src, {3}, []): expect('if (a or b):' in m['new'] and m['new'].count('\n') == src.count('\n'), f'the change is in place: {m["new"]!r}')
     moved = E.mutants('pipeline/x.py', '# a new line above\n' + src, {5}, [])
     expect([m['id'] for m in moved] == [m['id'] for m in E.mutants('pipeline/x.py', src, {4}, [])], 'an accepted id survives lines moving')
+
+
+def test_the_result_travels_in_the_log():
+    res = dict(tag='t', prereview=dict(survivors=[dict(code=str(i) * 50) for i in range(40)]))
+    lines = E.pack_result(res, 100); expect(len(lines) > 3 and E.unpack_result(['noise'] + lines) == res, f'{len(lines)} lines')
+    expect(E.unpack_result(lines[:-1]) is None and E.unpack_result(lines[1:]) is None and E.unpack_result(['boom']) is None, 'a cut log is no result')
 
 
 def test_tests_are_found_by_name():

@@ -4,7 +4,7 @@ The launcher imports it for the changed lines and the Python lint. In the job, r
 machine CI has; then it runs the checks listed in ops/prereview.yaml and the changed-lines mutants in parallel. A mutant no test notices is a "survivor".
 The mutator is our own (ast, about 80 lines): mutmut has no diff mode, and cosmic-ray's cr-filter-git needs a session database, a config per branch and a
 worker server per copy to do what a list of byte spans does here."""
-import ast, concurrent.futures, copy, fnmatch, hashlib, json, os, pathlib, queue, re, shlex, shutil, signal, subprocess, sys, time
+import ast, base64, concurrent.futures, copy, fnmatch, hashlib, json, os, pathlib, queue, re, shlex, shutil, signal, subprocess, sys, time, zlib
 
 
 def git(repo, *a):
@@ -119,7 +119,7 @@ def mutation(repo, sha, todo, work, env, cfg, deadline, user=None, say=print):
     me = dict(user=user, group=user, extra_groups=[]) if user else {}
 
     def sh(d, *a):
-        r = subprocess.run(['git', '-c', 'user.name=m', '-c', 'user.email=m@m', '-c', 'core.hooksPath=/dev/null', *a], cwd=d / 'repo', capture_output=True, timeout=300, **me)
+        r = subprocess.run(['git', '-c', 'core.preloadIndex=false', '-c', 'index.threads=1', '-c', 'user.name=m', '-c', 'user.email=m@m', '-c', 'core.hooksPath=/dev/null', *a], cwd=d / 'repo', capture_output=True, timeout=300, **me)
         if r.returncode: raise RuntimeError(f'git {a[0]} in a mutant copy failed: {r.stderr.decode(errors="replace")[-200:]}')
 
     def test(d, t, limit):
@@ -145,6 +145,7 @@ def mutation(repo, sha, todo, work, env, cfg, deadline, user=None, say=print):
                 verdict, _ = test(d, t, base[t][1] * 3 + 30)
                 if verdict != 'pass': return m, 'killed'
             return m, 'survived'
+        except (RuntimeError, OSError, subprocess.SubprocessError) as e: say(f'mutant {m["id"]} not run: {e}'); return m, 'not_run'      # one broken copy does not lose the rest
         finally: free.put(d)
 
     with concurrent.futures.ThreadPoolExecutor(workers) as pool:
@@ -268,6 +269,26 @@ def run_checks(run, repo, changed, cfg):
     return blocking, listed
 
 
+# ---------- the result travels in the job's own log: no commit to the dataset (the hub allows 128 an hour, and every check job was spending one) ----------
+MARK = 'YSRESULT '
+
+
+def pack_result(res, width=3000):
+    blob = base64.b64encode(zlib.compress(json.dumps(res).encode())).decode()
+    n = (len(blob) + width - 1) // width
+    return [f'{MARK}{i + 1}/{n} {blob[i * width:(i + 1) * width]}' for i in range(n)]
+
+
+def unpack_result(lines):
+    """-> the result, or None when the log holds no complete one"""
+    parts, n = {}, 0
+    for l in lines:
+        m = re.search(MARK + r'(\d+)/(\d+) ([A-Za-z0-9+/=]+)', str(l))
+        if m: parts[int(m[1])] = m[3]; n = int(m[2])
+    if not n or sorted(parts) != list(range(1, n + 1)): return None
+    return json.loads(zlib.decompress(base64.b64decode(''.join(parts[i] for i in range(1, n + 1)))))
+
+
 # ---------- the job ----------
 def collect_mutants(repo, base, sha, cfg, tests_map):
     """-> (todo [(mutant, tests)], files no test names). Used by the launcher (to count) and by the job (to run): the same list both times."""
@@ -296,13 +317,12 @@ def shell_findings(run, repo, base, sha, cfg):
 
 
 def job():
-    t0 = time.time(); token = os.environ.pop('HF_TOKEN', '')
+    t0 = time.time(); os.environ.pop('HF_TOKEN', None)      # repo code runs here: it gets no token, and the job needs none
     spec = json.loads(os.environ['SPEC']); work = pathlib.Path(spec.get('work', '/w')); work.mkdir(parents=True, exist_ok=True); repo = work / 'repo'; cfg = spec['cfg']
     run = RC.Run(work, t0 + spec['timeout'] - 180, dict(os.environ))
     res = dict(tag=spec['tag'], key=spec['key'], commit=spec['commit'], check=spec['check'], image=spec['image'], error=None, missing=[], pack=[])
     try:
-        hub = str(work / 'hub'); RC.ci_setup(run, spec, work, run.env)
-        run.must([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', hub, 'huggingface_hub']); sys.path.append(hub)
+        RC.ci_setup(run, spec, work, run.env)
         run.must(['git', 'clone', '-q', spec['url'], str(repo)])
         run.must(['git', 'checkout', '-q', '-B', spec['branch'], spec['commit']], cwd=repo)
         RC.as_runner(run, spec, work)
@@ -317,10 +337,9 @@ def job():
         res['prereview'] = out
     except Exception as e:
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])
-    res.update(steps=run.steps, ok=not res['error'], seconds=round(time.time() - t0, 1))
-    run.log.close(); (work / 'result.json').write_text(json.dumps(res, indent=1))
-    RC.upload(spec, work, token)
-    print('RESULT UPLOADED', flush=True)
+    res.update(ok=not res['error'], seconds=round(time.time() - t0, 1))
+    res['steps'] = []; run.log.close()
+    print('\n'.join(pack_result(res)), flush=True)
 
 
 if __name__ == '__main__': job()

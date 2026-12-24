@@ -1,7 +1,7 @@
 # The pre-review gate's settings (scripts/prereview.py, docs/PREREVIEW.md). The gate reads MAIN's copy of this file, so a branch cannot loosen the check that judges it.
 # A branch's own test mapping and accepted findings go in ops/prereview/<branch>.yaml, not here.
 mutation:
-  workers: 0            # 0 = one per CPU of the job
+  workers: 8            # cpu-upgrade's vCPUs; the container reports the host's count, which starved it of threads (24 Dec 2026)
   test_limit_s: 240     # the unmutated run of a test file
   slow_s: 60            # a test file slower than this is not run for every mutant (listed in the report; its mutants count as not judged if no other test names the file)
   per_job: 150          # mutants one job takes; more are spread over jobs side by side

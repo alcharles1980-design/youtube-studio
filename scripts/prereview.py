@@ -147,7 +147,7 @@ def overrides(sha, base):
 
 
 # ---------- the jobs ----------
-def run_jobs(api, o, gate, sha, branch, url, spec, n, cfg):
+def run_jobs(api, o, engine, gate, sha, branch, url, spec, n, cfg):
     """launch (or adopt) n jobs and bring their results back -> list of results, or None while one still runs"""
     m = cfg['mutation']; price_h, est, worst = cc.cost_of(api, 'tests', cfg['flavor'], m['timeout_s'])
     if worst * n > cfg['cap_usd']: raise cc.NoVerdict(f"REFUSED: worst case ${worst * n:.3f} is over the ${cfg['cap_usd']:.2f} a gate run may cost. Nothing was launched.")
@@ -163,8 +163,11 @@ def run_jobs(api, o, gate, sha, branch, url, spec, n, cfg):
     if any(d is None for d, _ in done): return None
     out = []
     for d, check in done:
-        res, _ = cc.collect(api, d, check, sha)
-        if res.get('error') or 'prereview' not in res: raise cc.NoVerdict(f"job {d['job_id']} gave no result: {res.get('error') or 'no findings in result.json'}. Fix the cause, then add --again.")
+        lines = [str(l) for l in api.fetch_job_logs(job_id=d['job_id'])]
+        res = engine.unpack_result(lines)
+        ok = bool(res) and not res.get('error') and 'prereview' in res and res.get('tag') == d['tag']
+        if d['state'] == 'open': paidjob.done(d, ok, '' if ok else 'no result in the job log')
+        if not ok: raise cc.NoVerdict(f"job {d['job_id']} ({d['stage']}) gave no result: {(res or {}).get('error') or ' | '.join(lines[-3:])[-300:]}. Fix the cause, then add --again.")
         print(f"job {d['job_id']}: {res['seconds']:.0f} s, ${(paidjob.find(tag=d['tag']) or d).get('actual_usd') or 0:.4f}")
         out.append(res['prereview'])
     return out
@@ -202,7 +205,7 @@ def judge(api, o, gate):
         flat = {**{k: v for k, v in cfg.items() if k != 'mutation'}, **m}
         setup = cc.ci_plan(sha)[0]
         n = max(1, min(m['max_jobs'], math.ceil(len(todo) / m['per_job'])))
-        out = run_jobs(api, o, gate, sha, branch, url, dict(user='runner', setup=setup, base=base, cfg=flat, tests_map=tests_map), n, cfg)
+        out = run_jobs(api, o, engine, gate, sha, branch, url, dict(user='runner', setup=setup, base=base, cfg=flat, tests_map=tests_map), n, cfg)
         if out is None: running = True
         else:
             for x in out:

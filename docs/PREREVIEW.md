@@ -40,6 +40,7 @@ An id does not hold a line number, so it stays valid when lines move.
 The gate takes `scripts/prereview.py`, `pipeline/cloudjobs/run_prereview.py` and `ops/prereview.yaml` from `origin/main`. When this checkout's copies differ, both run and both must be satisfied. A branch that changes anything else the gate relies on (the workflow, cloud_checks, paidjob ...) is named for the reviewer. Run from the branch's own checkout, a rewritten `prereview.py` could print anything: that is why the main chat runs it from main. Until main holds the gate, it judges itself and says so.
 
 ## Money and limits
+- The job sends its result back in its own log (no commit to the Hugging Face dataset, which allows 128 an hour), so it also gets no token.
 - cpu-upgrade (8 vCPUs, $0.03 an hour), launched once through `pipeline/paidjob.py`; estimate and worst case printed before launch; a worst case over $0.10 is refused. The ESTIMATE and ACTUAL rows change `sessions/costs.csv`: commit them.
 - Settings, caps and the lint rules: `ops/prereview.yaml`.
 - A test file slower than 60 s is not run per mutant (listed). Mutants left unjudged make the answer "could not judge".
