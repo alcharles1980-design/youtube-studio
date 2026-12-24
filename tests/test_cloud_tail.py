@@ -21,8 +21,10 @@ class Hub:
     def create_commit(self, *, operations, **k):
         for o in operations: self._put(o.path_or_fileobj, o.path_in_repo)
     def list_repo_tree(self, repo, path_in_repo=None, repo_type=None, recursive=False):
-        d = self.root / (path_in_repo or '')
-        return [types.SimpleNamespace(path=str(f.relative_to(self.root)), lfs=types.SimpleNamespace(sha256=hashlib.sha256(f.read_bytes()).hexdigest())) for f in sorted(d.rglob('*')) if f.is_file()] if d.is_dir() else []
+        d = self.root / (path_in_repo or ''); self.listed = getattr(self, 'listed', []) + [path_in_repo]
+        return [self._file(f) for f in sorted(d.rglob('*')) if f.is_file()] if d.is_dir() else []
+    def _file(self, f): return types.SimpleNamespace(path=str(f.relative_to(self.root)), lfs=types.SimpleNamespace(sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+    def get_paths_info(self, repo, paths, repo_type=None): return [self._file(self.root / p) for p in paths if (self.root / p).is_file()]
     def hf_hub_download(self, repo, path, repo_type=None, local_dir=None):
         d = pathlib.Path(local_dir) / path; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(self.root / path, d); return str(d)
 '''
@@ -45,11 +47,12 @@ class Api(Hub):
         return j
     def run_job_body(self, key):
         w = pathlib.Path(tempfile.mkdtemp()); shutil.copy(self.root / f'tail/{key}/spec.json', w / 'spec.json')
-        env = dict(os.environ, REPO=C.REPO, YS_HEAVY_LOCK=str(w / 'heavy.lock')); env.pop('YS_HEAVY_HELD', None)
-        r = subprocess.run([sys.executable, '-u', '-c', JOB, str(self.root), str(w), str(ROOT / 'pipeline/render')], capture_output=True, text=True, env=env)
-        self.log = r.stdout + r.stderr
+        env = dict(os.environ, REPO=C.REPO, YS_HEAVY_LOCK=str(w / 'heavy.lock'), YS_TAIL_BEAT='0.05', RUN=next((k['env'].get('RUN', '') for k in reversed(self.launched) if k['env']['KEY'] == key), 'none')); env.pop('YS_HEAVY_HELD', None)
+        with open(w / 'tail.log', 'w') as out:      # as run_tail.py does: the job's output is in tail.log while it runs
+            r = subprocess.run([sys.executable, '-u', '-c', JOB, str(self.root), str(w), str(ROOT / 'pipeline/render')], stdout=out, stderr=subprocess.STDOUT, env=env)
+        self.log = (w / 'tail.log').read_text(); self.logs = dict(getattr(self, 'logs', {}), **{key[-1]: self.log})
         assert r.returncode == 0, self.log[-3000:]
-        (self.root / f'tail/{key}/tail.log').write_text(r.stdout); shutil.copy(w / 'result.json', self.root / f'tail/{key}/result.json')
+        (self.root / f'tail/{key}/tail.log').write_text(self.log); shutil.copy(w / 'result.json', self.root / f'tail/{key}/result.json')
     def list_jobs(self, labels=None, **k): return [j for j in getattr(self, '_jobs', []) if all(j.labels.get(a) == b for a, b in (labels or {}).items())]
     def inspect_job(self, *, job_id): return T.Job(job_id, self.stage)
     def fetch_job_logs(self, **k): return ['boom in the job']
@@ -73,6 +76,7 @@ def fixture():
     for n, c in enumerate(chunks.chunk_plan(w / 'page.html')):
         f = w / 'chunks' / f"{c['key']}.mp4"; film(f, c['n'], 40 * n); media_safe.stamp(f)
     film(w / 'hook_v.mp4', 60, 200); tone(v / 'voice/hook.wav', 2); tone(v / 'voice/body.wav', 3)
+    (v / 'media.json').write_text(json.dumps(dict(repo_id=C.REPO, folder='videos/2026-12-21-fixture/', files={})))
     return v, w, v / 'voice/hook.wav', v / 'voice/body.wav'
 
 
@@ -97,7 +101,8 @@ class World:
 def verdict_lines(text):
     """the check lines of a tail's output: everything final_check, the holds and the pace print"""
     keep = ('NUMBER HOLDS', 'PACE', 'visible changes', 'longest stretch', 'SLOW', 'minute ', '| ', '**', ' s, ', 'dBTP', '  a figure')
-    return [l for l in text.splitlines() if any(k in l for k in keep) and not l.startswith(('TAIL', '>', 'cloud tail'))]
+    out = [l for l in text.splitlines() if any(k in l for k in keep) and not l.startswith(('TAIL', '>', 'cloud tail', 'FIRST VERSION'))]
+    return list(dict.fromkeys(out))      # the client prints the check lines with the first version and again with the whole job log
 
 
 def test_the_cloud_tail_gives_the_local_tail_s_verdict_frames_and_bytes():
@@ -120,11 +125,16 @@ def test_the_cloud_tail_gives_the_local_tail_s_verdict_frames_and_bytes():
         assert CT.sha256(w / 'upload-1080p.mp4') == res['outputs']['upload-1080p.mp4']['sha256'] and (w / 'phone-720p.mp4').exists() and (w / 'final_check.md').read_text() == (local / 'final_check.md').read_text()
         assert not (w / 'master-1080p.mp4').exists() and not (w / 'all_v.mp4').exists() and not (w / 'body_v.mp4').exists(), 'nothing is joined or muxed here'
         assert media_safe.stamped(w / 'upload-1080p.mp4') and (W.d / 'hub' / f"tail/{res['key']}/master-1080p.mp4").exists()
-        assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1, W.ledger.read_text()
+        assert len(W.api.launched) == 3 and len(W.rows('ESTIMATE')) == 3 and len(W.rows('ACTUAL')) == 3, W.ledger.read_text()
+        assert [k['env']['KEY'] for k in W.api.launched] == [f"{res['key']}/{p}" for p in 'cab']
+        parts = {p: json.loads((W.d / f"hub/tail/{res['key']}/{p}/result.json").read_text()) for p in 'abc'}
+        assert {r['outputs']['master-1080p.mp4']['sha256'] for r in parts.values()} == {res['outputs']['master-1080p.mp4']['sha256']} and all(r['outputs']['master-1080p.mp4']['frames'] == 150 for r in parts.values())
+        assert [p for p in 'abc' if 'TAIL: uploaded master-1080p.mp4' in W.api.logs[p]] == ['a'], 'one job puts the master on the dataset'
+        assert [n for n, _ in parts['b']['steps']] == ['inputs and join', 'master-1080p.mp4', 'upload-1080p.mp4'] and 'phone-720p.mp4' in parts['c']['outputs'] and 'final_check.json' not in parts['c']['outputs']
         # the same inputs again: fetched from the hub, nothing launched, nothing paid, nothing uploaded
         (w / 'upload-1080p.mp4').unlink(); before = list(W.api.uploaded)
         res2, _ = W.run(v, w, h, b)
-        assert res2['key'] == res['key'] and res2['rc'] == 1 and (w / 'upload-1080p.mp4').exists() and len(W.api.launched) == 1 and len(W.rows('ACTUAL')) == 1 and W.api.uploaded == before
+        assert res2['key'] == res['key'] and res2['rc'] == 1 and (w / 'upload-1080p.mp4').exists() and len(W.api.launched) == 3 and len(W.rows('ACTUAL')) == 3 and W.api.uploaded == before
 
 
 def test_only_the_inputs_the_hub_does_not_hold_are_uploaded_and_listed():
@@ -132,14 +142,17 @@ def test_only_the_inputs_the_hub_does_not_hold_are_uploaded_and_listed():
     with World(fail=True, stage='ERROR') as W:
         there = sorted((w / 'chunks').glob('*.mp4'))[0]
         d = W.d / 'hub/cloud/x-film/out_0'; d.mkdir(parents=True); shutil.copy(there, d / there.name)      # a film job left this one there
+        (w / 'cloud_run.json').write_text(json.dumps(dict(tag='x-film')))
+        other = W.d / 'hub/cloud/old-film/out_0'; other.mkdir(parents=True); shutil.copy(there, other / there.name)      # another run's folder: never looked at
         try: W.run(v, w, h, b)
         except CT.TailFailed as e: msg = str(e)
         cas = [p for p in W.api.uploaded if p.startswith('cas/')]
+        assert [x for x in W.api.listed if x.split('/')[0] in ('cloud', 'cas')] == ['cloud/x-film'], W.api.listed      # H7: not all of cloud/ and cas/
         assert len(cas) == 2 + 1 + 2 and not any(CT.sha256(there) in p for p in cas), cas      # two chunks, the hook film, two narrations
-        key = W.api.launched[0]['env']['KEY']; spec = json.loads((W.d / f'hub/tail/{key}/spec.json').read_text())
+        key = W.api.launched[0]['env']['KEY']; spec = json.loads((W.d / f'hub/tail/{key}/spec.json').read_text()); assert spec['part'] == 'c'
         assert [c['path'] for c in spec['chunks'] if c['sha'] == CT.sha256(there)] == [f'cloud/x-film/out_0/{there.name}']
         assert all(x['path'].endswith('.flac') for x in spec['voice']) and [x['wav_sha'] for x in spec['voice']] == [CT.sha256(h), CT.sha256(b)]
-        assert 'ended ERROR without a result' in msg and 'boom in the job' in msg and len(W.rows('ACTUAL')) == 1 and not (w / 'upload-1080p.mp4').exists(), msg
+        assert 'ended ERROR without a result' in msg and 'boom in the job' in msg and len(W.rows('ACTUAL')) == 3 and not (w / 'upload-1080p.mp4').exists(), msg
 
 
 def test_a_failed_tail_stops_the_render_with_the_cloud_retry_command_and_encodes_nothing_here():
@@ -166,25 +179,52 @@ def test_a_twice_failed_tail_names_the_switch_render_video_reads():
 def test_a_run_killed_after_the_launch_is_adopted_not_launched_again():
     v, w, h, b = fixture()
     with World(fail=True, stage='RUNNING') as W:
-        def killed(api, rec, limit): raise KeyboardInterrupt
+        def killed(api, recs, limit, watch=None): raise KeyboardInterrupt
         with Patched((CT, 'wait', killed)):
             try: W.run(v, w, h, b)
             except KeyboardInterrupt: pass
-        assert len(W.api.launched) == 1 and len(W.rows('ACTUAL')) == 0
-        W.api.stage = 'COMPLETED'; W.api.run_job_body(W.api.launched[0]['env']['KEY'])      # the job finishes on its own
+        assert len(W.api.launched) == 3 and len(W.rows('ACTUAL')) == 0
+        W.api.stage = 'COMPLETED'
+        for k in W.api.launched: W.api.run_job_body(k['env']['KEY'])      # the jobs finish on their own
         res, _ = W.run(v, w, h, b)
-        assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1 and res['rc'] == 1
+        assert len(W.api.launched) == 3 and len(W.rows('ESTIMATE')) == 3 and len(W.rows('ACTUAL')) == 3 and res['rc'] == 1
         assert all(r['state'] == 'closed' for r in paidjob.records('tail'))
 
 
-def test_a_second_job_does_not_make_again_what_the_first_uploaded():
+def test_only_the_missing_part_is_run_again_and_its_kept_output_is_not_made_twice():
     v, w, h, b = fixture()
     with World() as W:
-        res, _ = W.run(v, w, h, b)
-        (W.d / f"hub/tail/{res['key']}/result.json").unlink(); (W.d / f"hub/tail/{res['key']}/phone-720p.mp4").unlink()      # cut off after the upload copy
+        res, _ = W.run(v, w, h, b); K = res['key']
+        for n in ('result.json', 'c/result.json'): (W.d / f'hub/tail/{K}/{n}').unlink()      # part c cut off after its phone copy
         res2, out = W.run(v, w, h, b)
-        assert len(W.api.launched) == 2 and 'kept master-1080p.mp4' in out and 'kept upload-1080p.mp4' in out and 'kept phone-720p.mp4' not in out, out[-1500:]
-        assert res2['outputs']['upload-1080p.mp4'] == res['outputs']['upload-1080p.mp4'] and res2['rc'] == res['rc']
+        assert [k['env']['KEY'] for k in W.api.launched[3:]] == [f'{K}/c'] and 'kept phone-720p.mp4' in out, out[-1500:]
+        assert res2['outputs'] == res['outputs'] and res2['rc'] == res['rc'] and (W.d / f'hub/tail/{K}/result.json').exists()
+
+
+def test_one_failed_part_leaves_the_others_and_is_the_only_one_run_again():
+    v, w, h, b = fixture()
+    with World() as W:
+        real = W.api.run_job_body
+
+        def b_fails(key):
+            if not key.endswith('/b'): real(key)
+        W.api.run_job_body = b_fails
+        try: W.run(v, w, h, b); assert False, 'a result without the upload copy'
+        except CT.TailFailed as e: msg = str(e)
+        K = W.api.launched[0]['env']['KEY'][:-2]
+        assert 'the upload copy job' in msg and 'master and checks job' not in msg and 'phone copy and pace job' not in msg, msg
+        assert (w / 'phone-720p.mp4').exists() and (w / 'final_check.md').exists() and not (w / 'upload-1080p.mp4').exists() and not (W.d / f'hub/tail/{K}/result.json').exists()
+        W.api.run_job_body = real
+        res, _ = W.run(v, w, h, b)
+        assert [k['env']['KEY'] for k in W.api.launched[3:]] == [f'{K}/b'] and (w / 'upload-1080p.mp4').exists() and res['rc'] == 1 and len(W.rows('ACTUAL')) == 4, W.ledger.read_text()
+
+
+def test_parts_that_made_different_masters_are_not_put_together():
+    one = dict(video='v', commit='c', rc=0, outputs={'master-1080p.mp4': dict(sha256='a' * 64)})
+    two = dict(one, outputs={'master-1080p.mp4': dict(sha256='b' * 64)})
+    try: CT.merge('k', dict(a=one, c=two)); assert False, 'took two masters'
+    except CT.TailFailed as e: assert 'same master' in str(e)
+    assert [CT.merge('k', dict(a=dict(one, rc=a), c=dict(one, rc=c)))['rc'] for a, c in ((0, 0), (1, 3), (3, 1), (0, 1), (0, 3))] == [0, 1, 3, 1, 3], 'final_check or the holds first, then the pace, as the single run'
 
 
 def test_a_check_that_did_not_run_or_left_no_report_keeps_its_exit_code_and_is_run_again():
@@ -192,16 +232,95 @@ def test_a_check_that_did_not_run_or_left_no_report_keeps_its_exit_code_and_is_r
     with World() as W:
         real = W.api.run_job_body
         def odd(key):
-            """the job's result, as when final_check could not be run: exit 3 and no report"""
-            real(key); f = W.api.root / f'tail/{key}/result.json'; r = json.loads(f.read_text()); r['rc'] = 3
-            for n in ('final_check.json', 'final_check.md'): r['outputs'].pop(n); (W.api.root / f'tail/{key}/{n}').unlink()
+            """part a's result, as when final_check could not be run: exit 3 and no report"""
+            real(key)
+            if not key.endswith('/a'): return
+            f = W.api.root / f'tail/{key}/result.json'; r = json.loads(f.read_text()); r['rc'] = 3
+            for n in ('final_check.json', 'final_check.md'): r['outputs'].pop(n); (W.api.root / f'tail/{key[:-2]}/{n}').unlink()
             f.write_text(json.dumps(r))
         W.api.run_job_body = odd
         res, _ = W.run(v, w, h, b)
         assert res['rc'] == 3 and (w / 'upload-1080p.mp4').exists() and not (w / 'final_check.json').exists(), res
         W.api.run_job_body = real
         res2, _ = W.run(v, w, h, b)
-        assert len(W.api.launched) == 2 and res2['rc'] == 1 and (w / 'final_check.json').exists(), (len(W.api.launched), res2['rc'])
+        assert len(W.api.launched) == 4 and res2['rc'] == 1 and (w / 'final_check.json').exists(), (len(W.api.launched), res2['rc'])
+
+
+def test_the_first_version_is_ready_before_the_upload_copy_exists():
+    v, w, h, b = fixture()
+    with World(stage='RUNNING') as W:
+        real = W.api.run_job_body; later = W.d / 'later'; later.mkdir(); seen = {}
+
+        def half(key):
+            """parts a and c are done; the upload copy job is still encoding"""
+            real(key)
+            if key.endswith('/b'):
+                base = key[:-2]; seen['key'] = base
+                shutil.move(str(W.d / f'hub/tail/{base}/upload-1080p.mp4'), str(later / 'upload-1080p.mp4')); shutil.move(str(W.d / f'hub/tail/{key}/result.json'), str(later / 'result.json'))
+        W.api.run_job_body = half
+        (w / 'upload-1080p.mp4').write_bytes(b'the upload copy of an earlier render')
+        out = io.StringIO()
+
+        def nap(s):
+            if 'first' not in seen:
+                seen['first'] = out.getvalue(); seen['phone'] = (w / 'phone-720p.mp4').exists(); seen['upload'] = (w / 'upload-1080p.mp4').exists()
+                seen['rec'] = json.loads((w / 'phone-720p.mp4.inputs.json').read_text()); seen['tail'] = json.loads((w / 'cloud_tail.json').read_text())
+            seen['naps'] = seen.get('naps', 0) + 1
+            if seen['naps'] == 4:
+                shutil.move(str(later / 'upload-1080p.mp4'), str(W.d / f"hub/tail/{seen['key']}/upload-1080p.mp4")); shutil.move(str(later / 'result.json'), str(W.d / f"hub/tail/{seen['key']}/b/result.json"))
+                W.api.stage = 'COMPLETED'
+        with Patched((CT, '_sleep', nap)), contextlib.redirect_stdout(out): res = CT.run(v, w, h, b, 'HEAD', api=W.api)
+        first = seen['first']
+        assert 'FIRST VERSION READY at ' in first and ' ET ' in first and 'a check FAILED (above): do not send' in first and 'NUMBER HOLDS' in first and 'longest stretch' in first, first[-1500:]
+        assert seen['phone'] and not seen['upload'], 'the phone copy is here and no upload copy of another render stays beside it'
+        assert seen['rec']['film_sha256'] == res['outputs']['phone-720p.mp4']['sha256'] and 'upload-1080p.mp4' not in seen['tail']['outputs'] and seen['tail']['rc'] == 1
+        assert CT.sha256(w / 'upload-1080p.mp4') == res['outputs']['upload-1080p.mp4']['sha256'] and out.getvalue().count('FIRST VERSION READY') == 1
+        assert 'the first version is in the work folder | ' in out.getvalue() and 'upload copy: RUNNING [boom in the job]' in out.getvalue(), out.getvalue()[:3000]      # a status line a minute (naps of 10, 20, 30, 30 s)
+        assert [n for n, _ in res['steps']['c']] == ['inputs and join', 'master-1080p.mp4', 'phone-720p.mp4'] and 'TAIL: still on ' in W.api.logs['b'], (res['steps'], W.api.logs['b'][-800:])
+
+
+def test_a_half_answer_of_an_earlier_job_is_not_taken_for_the_first_version():
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:
+        def nap(s):
+            key = W.api.launched[0]['env']['KEY'][:-2]
+            for p in 'ac':
+                f = W.d / f'hub/tail/{key}/{p}/result.json'
+                if f.exists(): W.api.stage = 'ERROR'
+                f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(video=v.name, commit='c', run='an-earlier-run', rc=3, outputs={'master-1080p.mp4': dict(sha256='a' * 64)})))
+        out = io.StringIO()
+        with Patched((CT, '_sleep', nap)), contextlib.redirect_stdout(out):
+            try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
+            except CT.TailFailed: pass
+        assert 'FIRST VERSION' not in out.getvalue() and not (w / 'phone-720p.mp4').exists()
+
+
+def test_the_narration_is_on_the_dataset_and_listed_so_a_machine_with_no_run_folder_gets_it():
+    """H6 (stage 6, 23 Dec 2026): 'no hook narration on disk or on Hugging Face': the wavs were on one machine only"""
+    v, w, h, b = fixture()
+    with World() as W:
+        W.run(v, w, h, b)
+        m = json.loads((v / 'media.json').read_text())['files']
+        assert m['voice/hook.wav']['sha256'] == CT.sha256(h) and m['voice/body.wav']['size'] == b.stat().st_size, m
+        fresh = pathlib.Path(tempfile.mkdtemp()) / v.name; fresh.mkdir(); shutil.copy(v / 'media.json', fresh / 'media.json')
+        import huggingface_hub
+        def dl(repo, path, repo_type=None, local_dir=None): return W.api.hf_hub_download(repo, path, local_dir=local_dir)
+        with Patched((huggingface_hub, 'hf_hub_download', dl)):
+            got = [voice_check.pick_narration(fresh, None, part) for part in ('hook', 'body')]
+            assert [CT.sha256(x) for x in got] == [CT.sha256(h), CT.sha256(b)]
+            (W.d / f'hub/videos/{v.name}/voice/body.wav').write_bytes(b'another narration')
+            shutil.rmtree(fresh / 'hf')
+            try: voice_check.pick_narration(fresh, None, 'body'); assert False, 'took bytes media.json does not list'
+            except SystemExit as e: assert 'sha256' in str(e)
+        before = list(W.api.uploaded)
+        assert CT.publish_narration(W.api, v, [h]) == [] and W.api.uploaded == before      # there already: nothing is sent again
+
+
+def test_the_setup_of_the_job_is_never_silent():
+    s = (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text(); head = s[s.index('SILENT_S ='):s.index('def put(f, name):')]
+    code = 'import os, sys, threading, time\n' + head + "last[1] = 'installing'\ntime.sleep(1)\n"
+    r = subprocess.run([sys.executable, '-u', '-c', code], capture_output=True, text=True, env=dict(os.environ, YS_TAIL_SILENT='0.2'))
+    assert r.stdout.count('run_tail: still installing') >= 3, (r.stdout, r.stderr)
 
 
 def test_the_off_switch_and_a_money_refusal_upload_nothing_past_them_and_cost_nothing():
