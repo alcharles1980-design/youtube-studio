@@ -147,7 +147,8 @@ def test_hf_launch_refuses_while_another_job_holds_the_lock():
 
 
 # Paid-job launchers that take no heavy lock, with the reason. It excuses run_job only: local heavy work in such a file still needs the lock.
-NO_LOCK_LAUNCHERS = {'pipeline/cloud_checks.py': 'sends text to a cloud CPU job and fetches the result; it must run while a render holds this machine'}
+NO_LOCK_LAUNCHERS = {'pipeline/cloud_checks.py': 'sends text to a cloud CPU job and fetches the result; it must run while a render holds this machine',
+                     'pipeline/voice/listen_cloud.py': 'uploads two wav files to the dataset and fetches text reports; the models run in the job'}
 LOCAL_HEAVY = r'''chromium\.launch\(|['"](?:ffmpeg|ffprobe|tesseract)['"]\s*[,\]]'''
 
 

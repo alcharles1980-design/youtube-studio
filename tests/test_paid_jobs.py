@@ -96,7 +96,7 @@ class Repo:
     # the four launchers
     def img(self, *a, **env): return self.run('pipeline/imagery/gpu_images.py', 'run', self.v, '--jobs', '1', '--wait', '0', *a, **env)
     def depth(self, *a, **env): return self.run('pipeline/imagery/depth_motion.py', 'depth', self.v, '--wait', '0', *a, **env)
-    def voice(self, *a, **env): return self.run('pipeline/voice/launch_job.py', 'pfx', self.v / 'voice/lines.json', '--timeout', '1800', '--go', *a, **env)
+    def voice(self, *a, **env): return self.run('pipeline/voice/launch_job.py', 'pfx', self.v / 'voice/lines.json', '--single', '--timeout', '1800', '--go', *a, **env)      # one job; the round's money tests: test_voice_speed.py
     def wan(self, *a, **env): return self.run('pipeline/hf_wan_launch.py', '--timeout', '600', '--video', NAME, '--go', *a, **env)
     def pj(self, *a, **env): return self.run('pipeline/paidjob.py', *a, **env)
 

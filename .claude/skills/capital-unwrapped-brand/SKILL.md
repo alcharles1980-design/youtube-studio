@@ -85,13 +85,13 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   wrong wording of every new flaw to `pipeline/qa/known_wrong.tsv`. Reviewers can be wrong: re-check the source before
   changing a fact. After edits, rebuild voice/lines.json and check the on-screen words (spec.py, hook_page.py).
 - **Voice it punchy but flowing (rule R13, from 13 Dec 2026).** Chatterbox at exaggeration 0.65, cfg 0.35, four takes
-  of every line; `pipeline/voice/pick_takes.py` picks the takes together (Whisper accuracy incl. numbers, small pitch
+  of every line; the takes are picked together by `pipeline/voice/pick_takes.py`'s rules, scored in the GPU jobs (Whisper accuracy incl. numbers, small pitch
   jumps between lines, statements ending falling); hook gaps by meaning (`voice/hook_gaps.json`: ~0.18 s when the
   next line continues, 0.30-0.45 s at a turn); speed-up 4% at most. Then `listen_check.py` (no NUMBER? lines). The
   hook gets key-word punches (`voice/hook_punch.json`, read by hook_page.py) and sparse code-made effects
   (`pipeline/audio/sfx.py`). Make a 45-second test of the opening for Albert before the full render (`render_video.py VIDEO WORK --opening`; a new
   video's hook starts from `content/_template/visuals/hook_page.py`, scene types listed in its header). Launch the
-  voice with `pipeline/voice/launch_job.py PREFIX voice/lines.json` (dry run prints the cost; `--go` runs it; four jobs, one take each, each on its own prefix: plain, s2000, s3000, s4000; ~$1.40 in all). Steps: `pipeline/voice/README.md`.
+  voice with `pipeline/voice/launch_job.py PREFIX voice/lines.json` (dry run prints the cost; `--go` runs the voice round, then `--collect PICK_DIR --wait`; the cloud picks are the reference, Albert 23 Dec 2026; ~$0.65). Steps: `pipeline/voice/README.md`.
 - **Listen like a viewer (Albert's v5 notes, 13 Dec 2026):** `listen_check.py` now also flags UNCLEAR? words (a slurred
   word can still transcribe right), RUSHED END? and ENDS RISING/FLAT?; listen to every flag and swap the take.
   `pick_takes.py` now avoids takes with an unclear word or a squeezed last word. Every chapter opens with a bridge line;

@@ -836,10 +836,9 @@ def check_listen_body(v, add):
     except ValueError: splitter = 'v2'
     if splitter == 'v1': add('PASS', 'LISTEN-BODY: splitter v1 (a video voiced before 14 Dec 2026): its listen-back stays as filed (the rule applies from video 2 on)'); return
     want = listen_check.sha16(bs); rows = json.load(open(bs))
-    need = [('full', '_listen_body.md', f'python3 pipeline/qa/listen_check.py content/{v.name}/voice/body.wav content/{v.name}/voice/body_sentences.json content/{v.name}/audits/<date>_listen_body.md')]
-    if listen_check.close_targets(rows):
-        need.append(('close', '_listen_close.md', f'python3 pipeline/qa/listen_check.py content/{v.name}/voice/body.wav content/{v.name}/voice/body_sentences.json content/{v.name}/audits/<date>_listen_close.md --close'))
-    for mode, suffix, cmd in need:
+    cmd = f'python3 pipeline/voice/listen_cloud.py content/{v.name} --parts body --go (a cloud job; the same command again collects both reports into audits/)'
+    need = [('full', '_listen_body.md')] + ([('close', '_listen_close.md')] if listen_check.close_targets(rows) else [])
+    for mode, suffix in need:
         reps = sorted((v / 'audits').glob('*' + suffix)) if (v / 'audits').exists() else []
         st = [(f, listen_check.read_stamp(f.read_text())) for f in reps]
         cur = [f for f, x in st if x and x['sha'] == want and x['mode'] == mode]
@@ -1049,7 +1048,7 @@ def render_gate(folder, for_review='', draft=False):
     hard = [m for m in fails if m.startswith(REFUSE_ALWAYS)]
     soft = [m for m in fails if m.startswith(REFUSE_UNLESS_ALBERT)]
     out = [f'FAIL  {m[:300]}' for m in fails]
-    if hard: return True, out + [f'RENDER GATE: refused: {len(hard)} LISTEN-BODY FAIL (above). Save the body listen-back in audits/ first (listen_check.py, then --close); there is no override.'], ''
+    if hard: return True, out + [f'RENDER GATE: refused: {len(hard)} LISTEN-BODY FAIL (above). Save the body listen-back in audits/ first (pipeline/voice/listen_cloud.py); there is no override.'], ''
     why = (for_review or '').strip()
     if soft and len(why) < 15: return True, out + [f'RENDER GATE: refused: {len(soft)} decision / review FAIL (above). Get his word or the fresh review first; or film for HIS review only with --for-albert-review "<reason, 15+ characters>".'], ''
     if soft:

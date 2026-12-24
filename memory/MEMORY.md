@@ -134,6 +134,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · a new R rule needs its CHECKLIST companion line to appear in CURRENT_RULES and stage views; avoid naming another rule id in that line or the KB attaches it there _(ops/r20j-fix, claude-opus-5-5)_
 - 2026-12-23 · after any merge of main, check memory/MEMORY.md for dated lines also in ARCHIVE.md or listed twice (merge=union); a check for this belongs in check_repo _(ops/cloud-tail, claude-opus-5-5)_
 - 2026-12-23 · ops/fix_rounds.csv is not merge=union, so every merge of main that brings a review row conflicts there; rebuild it as main's rows then the branch's _(ops/memory-union, claude-opus-5-5)_
+- 2026-12-23 · Whisper (CTranslate2 int8) and numpy OpenBLAS give other numbers on another CPU model: the same wav scored on a t4-small job changed 10 of 63 take picks; never assume cloud scoring equals workspace scoring, replay it first (docs/VOICE_SPEED.md) _(ops/voice-speed, claude-sonnet-5-6)_
+- 2026-12-23 · Take picks are near-ties: audio differing by 6e-6 changed 4 of 12 picks, so a re-synthesis is not expected to re-pick the same takes _(ops/voice-speed, claude-sonnet-5-6)_
+- 2026-12-23 · A test that fakes HOME must set PYTHONUSERBASE=site.getuserbase(): GitHub installs packages per user, so child processes lost numpy there while the test passed here and on Hugging Face (both system-wide) _(ops/voice-speed, claude-sonnet-5-6)_
+- 2026-12-23 · Two speech-model processes on an 8-CPU job need OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=4: without it the listen-back took 813 s, with it 488 s _(ops/voice-listen-cloud, claude-sonnet-5-6)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
