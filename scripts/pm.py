@@ -8,6 +8,7 @@ compared by state.py check, and `python3 scripts/state.py show` and `engine.py b
 usage:
   python3 scripts/pm.py report [--fetch]   one phone-short page: production, Albert's queue, deadlines, schedules, spend, branches, risks
   python3 scripts/pm.py risks  [--fetch]   only the findings (REAL first)
+  python3 scripts/pm.py branches [--fetch] every unmerged branch (the report shows the first few and a count)
   python3 scripts/pm.py plan               the next 3 videos and what each waits on
   python3 scripts/pm.py check  [--fetch]   exit 1 when a REAL finding exists, else 0 (WARN never fails it); prints the REAL ones
   python3 scripts/pm.py sweep  [--full]    the weekly coherence sweep: pm check, state check, board check, lesson cards, (--full: tests/check_repo.py --fast)
@@ -28,6 +29,8 @@ import engine      # noqa: E402
 ASK_STALE_DAYS, BRANCH_WARN_DAYS, BRANCH_REAL_DAYS = 7, 3, 7
 MEDIA_SUFFIX = ('.mp4', '.mov', '.wav', '.mp3')
 COLLAPSE_OVER, COLLAPSE_NAMES = 5, 3      # the phone-short report: more WARNs than this under one code become one line
+# the most lines each section of the report may give its items (24 Dec 2026: 39 unmerged branches on GitHub turned every change request red)
+CAP = dict(videos=6, deadlines=6, schedules=12, spend=6, branches=8, warns=16)
 
 
 # ------------------------------------------------------------------ pure analysis (plain data in, findings out; the tests feed these fixtures)
@@ -258,6 +261,16 @@ def risk_lines(f, d):
     return L
 
 
+def capped(lines, section, rest):
+    """A section with a line per item stays short: its first lines, then how many more there are and where to read them all."""
+    n = CAP[section]
+    return lines if len(lines) <= n else lines[:n] + [f"- ... and {len(lines) - n} more {rest}"]
+
+
+def branch_lines(d):
+    return [f"- {n}: {a}d" for n, a in sorted(d['branches'], key=lambda x: -x[1])] or ['- none']
+
+
 def render_report(d):
     t, s, L = d['today'], d['settings'], []
     f = findings(d)
@@ -265,8 +278,7 @@ def render_report(d):
     L.append(f"PM report {day_s(t)} {t.year} | {len(real)} REAL, {len(f) - len(real)} WARN")
     m = engine.moves(d['snap'], items=engine.brake_items(d['snap'], t)[0])
     L.append(f"\nIN PRODUCTION ({d['wip']}/{s['wip_limit']})")
-    for v in d['videos']:
-        if v.get('open'): L.append(f"- {v['folder'][11:]}: {v['stage']} | {m[v['folder']]['next'][:90]}")
+    L += capped([f"- {v['folder'][11:]}: {v['stage']} | {m[v['folder']]['next'][:90]}" for v in d['videos'] if v.get('open')], 'videos', 'videos: `python3 scripts/engine.py board`')
     L.append(f"\nALBERT'S QUEUE ({len(d['queue_albert'])}; blocks-now first, oldest first)")
     for q in d['queue_albert'][:6]:
         days = (t - q['since']).days if q['since'] else None
@@ -275,20 +287,23 @@ def render_report(d):
     h = d['hygiene']
     L.append(f"hygiene: {len(h['answered_open'])} answered-but-open, {len(h['stale'])} open over {ASK_STALE_DAYS}d, {len(h['duplicates'])} duplicate, {len(h['never_asked'])} blocking never asked")
     L.append(f"\nDEADLINES\n- INBOX: {len(d['inbox_open'])} open, {len(d['inbox_overdue'])} overdue, {len(d['inbox_soon'])} due in 3 days")
-    for v in d['videos']:
-        if v.get('due'): L.append(f"- {v['folder'][11:]}: after-upload step due {v['due']}")
+    due = sorted((v for v in d['videos'] if v.get('due')), key=lambda v: str(v['due']))      # soonest first
+    L += capped([f"- {v['folder'][11:]}: after-upload step due {v['due']}" for v in due], 'deadlines', 'after-upload steps: `python3 scripts/engine.py board`')
     L.append("\nSCHEDULED JOBS (ops/SCHEDULES.md)")
-    for j in d['schedules']: L.append(f"- {'OFF' if j['off'] else ('manual' if 'manual' in j['job'].lower() else 'on')} {j['job'][:48]} | {j['when'][:24]}")
+    L += capped([f"- {'OFF' if j['off'] else ('manual' if 'manual' in j['job'].lower() else 'on')} {j['job'][:48]} | {j['when'][:24]}" for j in d['schedules']], 'schedules', 'jobs: ops/SCHEDULES.md')
     st = d['settings']
     L.append(f"- recorded runs: policy re-check {st.get('last_policy_check')}, demand scan {st.get('last_demand_scan')}; others: no run is recorded in the repo")
     L.append(f"\nSPEND (the brakes themselves are the engine's: see RISKS)\n- {d['month']}: ${d['month_spent']:.2f} of ${d['month_budget']}")
-    for v in d['videos']:
-        if v['spent']: L.append(f"- {v['folder'][11:]}: ${v['spent']:.2f} of ${d['video_budget']}")
+    spent = [v for v in d['videos'] if v['spent']]
+    if len(spent) > CAP['spend']: spent.sort(key=lambda v: -v['spent'])      # cut: the largest are the ones shown
+    L += capped([f"- {v['folder'][11:]}: ${v['spent']:.2f} of ${d['video_budget']}" for v in spent], 'spend', 'videos with spend: sessions/costs.csv')
     L.append("\nBRANCHES not merged into main (origin)")
-    L += [f"- {n}: {a}d" for n, a in sorted(d['branches'], key=lambda x: -x[1])] or ['- none']
+    L += capped(branch_lines(d), 'branches', 'unmerged branches: `python3 scripts/pm.py branches`')
     if d['branches_note']: L.append('- ' + d['branches_note'])
     L.append("\nRISKS")
-    L += risk_lines(f, d) or ['- none']
+    risks = risk_lines(f, d)
+    reals = [l for l in risks if l.startswith('- REAL ')]      # first, and never cut: each must be listed
+    L += (reals + capped([l for l in risks if not l.startswith('- REAL ')], 'warns', 'WARN lines: `python3 scripts/pm.py risks`')) or ['- none']
     return '\n'.join(L)
 
 
@@ -311,13 +326,14 @@ def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 0
     cmd, fetch = a[0], '--fetch' in a
     if cmd == 'sweep': return sweep('--full' in a)
-    if cmd not in ('report', 'risks', 'plan', 'check'): print(__doc__); return 1
+    if cmd not in ('report', 'risks', 'plan', 'check', 'branches'): print(__doc__); return 1
     try: d = gather(fetch=fetch)
     except (OSError, ValueError, KeyError, SystemExit) as e:
         msg = e.code if isinstance(e, SystemExit) and isinstance(e.code, str) else f'{type(e).__name__}: {e}'
         print(f'pm: could not read the repo: {msg}', file=sys.stderr); return 2
     if cmd == 'report': print(render_report(d)); return 0
     if cmd == 'plan': print('\n'.join(plan_lines(d))); return 0
+    if cmd == 'branches': print('\n'.join(branch_lines(d) + (['- ' + d['branches_note']] if d['branches_note'] else []))); return 0
     f = findings(d)
     if cmd == 'risks':
         print('\n'.join(f"{a_} {b}: {c}" for a_, b, c in f) or 'no risks found'); return 0
