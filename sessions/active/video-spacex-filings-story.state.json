@@ -176,7 +176,7 @@
     {
       "job": "stall check (added 23 Dec 2026, Albert: keep an eye on hanging work)",
       "where": "GitHub Actions `stall-check.yml`",
-      "when": "every 5 min",
+      "when": "not scheduled: on demand (workflow_dispatch) until switched on",
       "off": false
     },
     {
