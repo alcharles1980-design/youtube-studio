@@ -12,6 +12,41 @@ A cost row counts in every work copy the moment it is logged. Nobody appends to 
 One reader: `pipeline/qa/spend.py` (`read()` is the union, one row per event id; `spend()` adds it up).
 A row's columns and the counting rules are unchanged.
 
+## Parts (for reviewers: one reviewer a part)
+| part | files | tests that cover it |
+|---|---|---|
+| 1. Ledger and its sync | `scripts/records.py` (events, `_refs`, `add`, `write_cost`, `_fetch`, `refresh`, `sync`, `_commit`), `records/costs/.gitattributes` | `tests/test_records.py`: t01-t06, t10, t12, e1, e2, e3, e5, e6, many_writers, a_read_time_in_the_future, disk_and_secrets |
+| 2. Money guard and spend counting | `pipeline/spend_guard.py`, `pipeline/qa/spend.py`, `pipeline/paidjob.py`, `pipeline/render/cloud_render.py` (video and month guard), `pipeline/voice/launch_job.py`, `scripts/tooling_spend.py`, `scripts/engine.py`, `scripts/evals.py`, `scripts/metrics.py`, `scripts/status_now.py`, `pipeline/qa/spend_check.py`; `records.damaged`, `unproven`, `unseen_minutes`, `supersede` | `tests/test_records.py`: t10, t11, t13, t14, e7, e8, guard_refuses_when, month_end, counting_*; `tests/test_paid_jobs.py`, `test_spend_one_source.py`, `test_pipeline_launch.py`, `test_cloud_render.py`, `test_cloud_checks.py` |
+| 3. Landing, adoption and tests | `scripts/records.py` (`fold`, `against`, `check`, `freeze`, `adopt_legacy`, `adopt_worktrees`, `export_legacy`), `records/legacy.sha256`, `scripts/handoff_check.py` | `tests/test_records.py`: t07, t08, t09, t15, e4, e9, e10, adopt_worktrees_and_rollback |
+
+## What counting changed and why
+`pipeline/qa/spend.py` still adds up by the same rules. One thing changed, in what it is given: `spend.read()` now leaves out a row that has no
+`actual_usd` when another row is the same in utc, branch, project, service, what and est_usd and has one (`records.supersede`).
+Why: the old `launch_job.py settle` filled `actual_usd` INTO the row. Another work copy still holds the unfilled row, so the union saw two different
+rows. A row with a Hugging Face job id was already counted once; a row without one counted twice ($0.95 for a $0.55 purchase; attack finding E9).
+
+On the real files, December 2026, read on 24 Dec 05:04 UTC:
+| what is read | without the rule | with it |
+|---|---|---|
+| main's `sessions/costs.csv` | $9.90 from 234 rows | $9.90 from 234 rows (no row left out) |
+| main's file plus the 385 rows that are only in other work copies | $11.45 from 445 rows | $11.45 from 445 rows (no row left out) |
+
+So the rule changes no figure today. The gap between $9.90 and the larger figure is not the rule: it is money already spent and logged in work copies
+that main does not hold (the reason for this ledger). It was $10.69 (144 rows) at the first dry run on 23 Dec and grows with each job until
+`records.py adopt-worktrees` runs after the ship. Until then main's caps read low by that much.
+
+**A job with an ESTIMATE row and a lower ACTUAL row: the caps use the ACTUAL** (unchanged). The ACTUAL is the job's running time from the hub times the
+list price; a running time that is not known is charged at the worst case. Of two ACTUAL rows of one job the later stamp wins (a render's
+provisional worst-case row, then its real one). Pinned by `tests/test_records.py counting_*`.
+
+## Known and left as they are
+| id | what | why it is safe enough |
+|---|---|---|
+| E13 | two purchases with the same text, amount and second count once | as the CSV reader did before; launchers' tags are unique per run, so only a hand-logged row is exposed (put a tag in `what`) |
+| E14 | "the later ACTUAL wins" goes by clock stamp | no writer records a provisional figure lower than the real one: a provisional ACTUAL is the worst case, so a wrong order reads high, except a skewed clock that stamps the worst case after the real figure, which also reads high |
+| E16 | a URL with a password, a `Bearer` JWT or a token split by an invisible character is not caught by the key patterns | rows are short lines our launchers build from tags, job ids and amounts (or typed into `records.py add`); the pattern file is shared with the git hooks and widening it is its own change |
+| E18 | killed writers leave `.*.tmp` files in the spool; some agent pages still say to log in `sessions/costs.csv` | temp files are never read; a row appended to the CSV is still counted and `adopt-legacy` moves it |
+
 ## Commands
 - Spend: `python3 pipeline/qa/spend.py --month 2026-12` (also `--video`, `--branch`, `--kind tooling`).
 - Log by hand: `python3 scripts/records.py add costs --service huggingface --what "..." --est 0.10`.

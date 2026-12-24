@@ -85,6 +85,8 @@ class Repo:
         for n in ('sessions', 'memory', 'ops', 'tests', f'content/{NAME}/visuals'): (r / n).mkdir(parents=True)
         (r / 'tests/test_a.py').write_text('print("a")\n'); (r / f'content/{NAME}/visuals/media_manifest.json').write_text('{"files": []}')
         (r / '.gitignore').write_text('WORK/\n__pycache__/\n'); self.engine()
+        # the money guard refuses without the list of key shapes and the cost file
+        shutil.copytree(ROOT / '.githooks', r / '.githooks', ignore=skip); (r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
         (r / '.github/workflows').mkdir(parents=True)
         for n in ('.github/workflows/validate.yml', '.agent-team.yaml'): shutil.copy(ROOT / n, r / n)
         git(r, 'init', '-q', '-b', 'main'); git(r, 'add', '-A'); git(r, 'commit', '-qm', 'x')
