@@ -15,7 +15,7 @@ def report(*rows, area='alpha', extra=''):
 
 class Repo:
     def __init__(s, script):
-        s.d = d = pathlib.Path(tempfile.mkdtemp()); s.n = 0
+        s.d = d = pathlib.Path(tempfile.mkdtemp())
         for f in FILES: (d / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / f, d / f)
         (d / 'scripts/fix_rounds.py').write_text(script); (d / 'ops').mkdir(); (d / 'ops/fix_areas.yaml').write_text('alpha: [a/*, c/*]\nbeta: [b/*]\n'); (d / 'ops/fix_rounds.csv').write_text(HEAD)
         (d / '.gitignore').write_text('__pycache__/\n/*.tmp.md\n/*_review*.md\n')
@@ -25,7 +25,10 @@ class Repo:
         r = subprocess.run([sys.executable, str(s.d / 'scripts' / script), *a], cwd=s.d, capture_output=True, text=True, timeout=60); return r.returncode, r.stdout + r.stderr
     def fr(s, *a): return s.run('fix_rounds.py', *a)
     def save(s, text, *a, name=''):
-        s.n += 1; f = s.d / (name or f'w_review{s.n}.md'); f.write_text(text); return s.run('review.py', 'save', 'code', str(f), *a)
+        if not name:      # the next report of this branch's own change
+            branch = s.g('branch', '--show-current'); rows = [l.split(',') for l in (s.d / 'ops/fix_rounds.csv').read_text().splitlines()]
+            name = f'{branch}_review{1 + max([0] + [int(v[5].rsplit("_review", 1)[1][:-3]) for v in rows if len(v) == 9 and v[7] == branch])}.md'
+        f = s.d / name; f.write_text(text); return s.run('review.py', 'save', 'code', str(f), *a)
     def commit(s, path, msg):
         p = s.d / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(msg); s.g('add', '-A'); s.g('commit', '-qm', msg)
     def check(s, base=None): return s.fr('check', '--base', base or s.base)
@@ -55,12 +58,12 @@ def rounds(script):
 def any_finding_row_may_be_fixed(script):
     r = Repo(script)
     try:
-        rc, out = r.save(report(('R1', 'REAL'), ('C1', 'cosmetic'), ('S3', 'safe-but-noted'), ('T1', 'Fixed'))); assert rc == 0 and '1 REAL' in out and 'w_review1:C1 (cosmetic)' in out, out
-        r.commit('a/x', 'small fixes\n\nFixes: w_review1:C1, w_review1:S3'); rc, out = r.check(); assert rc == 0, 'a cosmetic or safe-but-noted row of a saved review may be fixed, named with its report: ' + out
+        rc, out = r.save(report(('R1', 'REAL'), ('C1', 'cosmetic'), ('S3', 'safe-but-noted'), ('T1', 'Fixed'))); assert rc == 0 and '1 REAL' in out and 'work_review1:C1 (cosmetic)' in out, out
+        r.commit('a/x', 'small fixes\n\nFixes: work_review1:C1, work_review1:S3'); rc, out = r.check(); assert rc == 0, 'a cosmetic or safe-but-noted row of a saved review may be fixed, named with its report: ' + out
         base = r.g('rev-parse', 'HEAD')
         r.commit('c/z', 'x\n\nFixes: C1'); rc, out = r.check(base); assert rc == 1 and 'Fixes: C1' in out, 'a bare id of a non-REAL row is refused (R6-1: short ids repeat across reports): ' + out
         r.g('reset', '-q', '--hard', base)
-        r.commit('b/y', 'x\n\nFixes: w_review1:T1'); assert 'w_review1:T1' in r.check()[1], 'a row with no finding label is not a finding'
+        r.commit('b/y', 'x\n\nFixes: work_review1:T1'); assert 'work_review1:T1' in r.check()[1], 'a row with no finding label is not a finding'
         assert r.save(report(('C2', 'cosmetic'), extra='\nREAL findings: 0\n'))[0] == 0 and r.save(report(('C3', 'cosmetic'), extra='\nREAL findings: 0\n\n'))[0] == 0
         rc, out = r.fr('status'); assert 'frozen' not in out.lower(), 'cosmetic rows never count towards a freeze: ' + out
     finally: r.close()
@@ -145,10 +148,10 @@ SCENARIOS = [rounds, only_review_writes, frozen_rules, redesign_needs_review, al
 MUTATIONS = {
     'freeze removed': ("t['frozen'] = t['rounds'] >= LIMIT", "t['frozen'] = False"),
     'append-only removed': ('if rs[:len(was)] != was:', 'if False:'),
-    'unlogged finding allowed': ('if i not in logged and (sha, i) not in LEGACY_BARE:', 'if False:'),
+    'unlogged finding allowed': ('if i not in noted and (sha, i) not in LEGACY_BARE:', 'if False:'),
     'approval not needed for a redesign row': ("elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):", "elif False:"),
     'saved review not needed': ("if not any(r['event'] == 'review' and r['area'] == area and r['sha'] == have for r in rs): return", "if False: return"),
-    'clean review thaws': ("elif t['rounds'] < LIMIT: t['rounds'], seen[g] = 0, False", "else: t['rounds'], seen[g] = 0, False"),
+    'clean review thaws': ("elif t['rounds'] < LIMIT and", "elif True and"),
     'header counted': ('and not (n + 1 < len(L) and sep(L[n + 1]))]', ']'),
     'starts-with counted': ('LABEL.fullmatch(x)', "x.strip('*').startswith('REAL')"),
     'hand rows allowed': ("if not r['source'].startswith(REVIEWS + '/') or not f.is_file() or file_sha(f) != r['sha']:", "if r['source'] == 'me': continue\n            if False:"),
@@ -161,7 +164,7 @@ def test_count_and_freeze(): rounds(SCRIPT)
 def test_only_review_py_writes_the_log(): only_review_writes(SCRIPT)
 def test_any_finding_row_may_be_fixed():
     any_finding_row_may_be_fixed(SCRIPT)
-    for old, new in (('noted |= {qualified(i, f) for i in findings_of(f)}', 'noted |= set()'), ("if label and c[0].strip('* '):", "if c[0].strip('* '):"), ("return i if i.startswith(stem + '#') else f'{stem}:{i}'", 'return i')):      # without any of these lines the scenario fails
+    for old, new in (('noted.setdefault(qualified(i, f), set()).add(change_of(r))', 'pass'), ("if label and c[0].strip('* '):", "if c[0].strip('* '):"), ("return i if i.startswith(stem + '#') else f'{stem}:{i}'", 'return i')):      # without any of these lines the scenario fails
         assert SCRIPT.count(old) == 1, old
         try: any_finding_row_may_be_fixed(SCRIPT.replace(old, new))
         except AssertionError: continue
@@ -188,7 +191,7 @@ def real_ids_name_their_report(script):
         r.g('reset', '-q', '--hard', base)
         r.commit('a/x', 'fix\n\nFixes: N#1'); rc, out = r.check(base); assert rc == 1 and 'Fixes: N#1' in out, 'a row id with # is no way round it: ' + out
         r.g('reset', '-q', '--hard', base)
-        r.commit('a/x', 'fix\n\nFixes: w_review1:N1, w_review1:N#1'); rc, out = r.check(base); assert rc == 0, 'the ids named with their report pass: ' + out
+        r.commit('a/x', 'fix\n\nFixes: work_review1:N1, work_review1:N#1'); rc, out = r.check(base); assert rc == 0, 'the ids named with their report pass: ' + out
     finally: r.close()
 
 
