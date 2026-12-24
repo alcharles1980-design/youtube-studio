@@ -123,8 +123,9 @@ def test_pass_report_goes_all_the_way(b):
 
 def test_a_second_run_changes_nothing(b):
     ready(b, b.run()); head = b.g('rev-parse', 'HEAD')
+    record = (b.common() / 'agents/reviews.json').read_text()
     ready(b, b.run())
-    assert b.g('rev-parse', 'HEAD') == head
+    assert b.g('rev-parse', 'HEAD') == head and (b.common() / 'agents/reviews.json').read_text() == record
 
 
 def test_dry_run_writes_nothing(b):
@@ -256,12 +257,27 @@ def test_the_name_already_holds_another_report(b):
 
 def test_origin_gone_or_silent(b):
     b.report()
-    b.g('config', 'protocol.ext.allow', 'always'); b.g('config', 'remote.origin.url', 'ext::sleep 60')
+    b.g('config', 'protocol.ext.allow', 'always'); b.g('config', 'remote.origin.url', 'ext::sleep 61.37')
+    start = time.time()
     r = b.run(AFTER_PASS_NET_TIMEOUT='2')
+    assert time.time() - start < 30, 'it waited for the silent origin instead of stopping it'
+    left = [p for p in pathlib.Path('/proc').glob('[0-9]*/cmdline') if p.exists() and b'sleep\x0061.37\x00' == p.read_bytes()]
+    assert not left, 'the call to origin was left running'
     assert r.returncode == 2 and 'did not answer within 2 s' in r.stderr and b.rows() == 0, r.stdout + r.stderr
     b.g('config', 'remote.origin.url', b.td / 'nowhere.git')
     r = b.run()
     assert r.returncode == 1 and 'asking origin' in r.stderr and b.rows() == 0, r.stdout + r.stderr
+
+
+def test_a_forged_commit_note_does_not_carry_code(b):
+    rep = b.report(); note = 'After-pass: ' + hashlib.sha256(rep.read_bytes()).hexdigest()[:12]
+    put(b.work / 'code.py', 'a = 3\n'); b.save('sneaked in\n\n' + note)
+    refused(b, lambda: b.run(rep), 'code changed after the reviewed commit')
+
+
+def test_damaged_log(b):
+    put(b.work / 'ops/fix_rounds.csv', 'nonsense\n'); b.save('bad'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    refused(b, lambda: b.run(), 'wrong header', code=2)
 
 
 # ---- stopped or killed part-way, then run again ----
@@ -337,6 +353,18 @@ def test_a_step_that_fails_stops_there(b):
     put(b.work / 'code.py', 'a = 9\n')
     r = b.run()
     assert r.returncode == 1 and 'not clean' in r.stderr, r.stdout + r.stderr      # a code edit is never a leftover
+
+
+def test_origin_does_not_hold_what_was_pushed(b):
+    b.hook('post-receive', f'git update-ref refs/heads/feat/x {b.sha}\n', b.bare / 'hooks')
+    r = b.run()
+    assert r.returncode == 1 and 'not ready' in r.stderr and not b.queue(), r.stdout + r.stderr
+
+
+def test_a_generator_that_writes_elsewhere(b):
+    put(b.work / 'scripts/gen.py', 'open("code.py", "w").write("a = 7\\n")\n'); b.save('g'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    r = b.run()
+    assert r.returncode == 1 and 'not records' in r.stderr and not b.queue() and 'code.py' in b.g('status', '--porcelain'), r.stdout + r.stderr
 
 
 # ---- who still needs main ----

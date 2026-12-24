@@ -9,6 +9,9 @@ It checks everything first (nothing is written if a check refuses), then: saves 
 `agents.py reviewed`, writes the retro, runs `learn.py` and the generators listed in `ship.sh`, runs the hand-off check,
 pushes, and prints `READY TO SHIP <branch> <commit>`. It never ships or merges. Stopped or killed? Run the same command again.
 
+The push runs whatever pre-push hook this clone uses. With the old hook (the full local test) that is 15 to 40 minutes;
+the script waits up to 45.
+
 ## What the report needs
 - First line `Area: <area>` from `ops/fix_areas.yaml` (or pass `--area`).
 - `REAL findings: 0` or a findings table with no REAL row.

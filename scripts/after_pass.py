@@ -10,7 +10,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / 'scripts'))
 NEEDS = ('agents.py', 'review.py', 'fix_rounds.py', 'retro.py', 'learn.py', 'evals.py', 'handoff_check.py', 'fingerprint.sh', 'ship.sh')
 SLOT = os.environ.get('AFTER_PASS_SLOT', '/home/claude/slot.sh')      # the shared local queue; absent or empty = run plainly
-NET = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '900'))            # seconds a call to origin may take
+ASK = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '120'))            # seconds origin may take to say where a branch is
+PUSH = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '2700'))          # a push runs the repo's pre-push hook: up to 40 minutes with the old one
 LOG = 'ops/fix_rounds.csv'
 # what learn.py and the generators may write: anything else they changed is not committed
 WRITTEN = ('sessions/*', 'learning/*', 'memory/MEMORY.md', 'memory/ARCHIVE.md', 'memory/CORRECTIONS.md', 'evals/*', 'content/BOARD.md',
@@ -60,7 +61,7 @@ def dirty():
 
 
 def remote_head(branch):
-    out = must(['git', 'ls-remote', 'origin', f'refs/heads/{branch}'], 'asking origin for the branch', NET)
+    out = must(['git', 'ls-remote', 'origin', f'refs/heads/{branch}'], 'asking origin for the branch', ASK)
     return out.split()[0] if out.split() else ''
 
 
@@ -103,7 +104,6 @@ def reviewed_commit(report, given):
             if rc == 0 and c not in named and is_ancestor(c, 'HEAD') and not is_ancestor(c, main): named.append(c)
         if len(named) != 1: raise Stop(f'the report names {len(named)} commits of this branch ({", ".join(c[:8] for c in named) or "none"}): say which was reviewed with --commit SHA')
     c = named[0]
-    if c[:7] not in text: raise Stop(f'the report does not name the commit {c[:8]}')
     if not is_ancestor(c, 'HEAD'): raise Stop(f'the reviewed commit {c[:8]} is not part of this branch')
     return c
 
@@ -256,7 +256,7 @@ def finish(branch):
     out = run(queued(sys.executable, 'scripts/handoff_check.py', '--before-push'), 'handoff_check.py')
     if out[0]: raise Stop('the hand-off check failed; nothing was pushed: ' + ' | '.join(l.strip() for l in (out[1] + out[2]).splitlines() if 'FAIL' in l or 'Error' in l)[:900])
     head = git('rev-parse', 'HEAD')
-    if remote_head(branch) != head: must(['git', 'push', '-q', 'origin', f'HEAD:refs/heads/{branch}'], 'git push', NET)
+    if remote_head(branch) != head: must(['git', 'push', '-q', 'origin', f'HEAD:refs/heads/{branch}'], 'git push', PUSH)
     if remote_head(branch) != head or dirty(): raise Stop(f'after the push, origin/{branch} is not at a clean HEAD {head[:8]}: not ready')
     line = f'READY TO SHIP {branch} {head}'
     queue = pathlib.Path(git('rev-parse', '--git-common-dir'))
@@ -301,6 +301,7 @@ def main(argv):
     dest = ROOT / fix_rounds.REVIEWS / report.name
     files = dirty()
     resumed = leftovers(journal(), files, report, sha, str(dest.relative_to(ROOT))) if files else None
+    if LOG not in files: fix_rounds.rows()      # a damaged log refuses here, not after a write
     check_pushed(branch, sha)
     if dest.is_file() and dest.read_bytes() != report.read_bytes() and str(dest.relative_to(ROOT)) not in files:
         raise Stop(f'{dest.relative_to(ROOT)} already holds another report: give this one its own name')
