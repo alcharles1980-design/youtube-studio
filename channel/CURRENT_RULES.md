@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 356. Left out on purpose: 11. Could not place: 8.
+Rules: 358. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -161,7 +161,7 @@ Rules: 356. Left out on purpose: 11. Could not place: 8.
 - **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 68 rules)
+(key `pictures`; 67 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -227,7 +227,6 @@ Rules: 356. Left out on purpose: 11. Could not place: 8.
 - Each chapter: bridge line in, a late step ... -> CL:[Before the render]
 - Delivers points in the order promised, each with ... -> CL:[Body]
 - Every number is right, dated and sourced; every ... -> CL:[Body]
-- "yes, you can work on that provision for ... -> PP:[]
 - rows 10-11 in one command, python3 pipeline/qa/pictures_pack.py content/<folder> ... -> PP:[Phase 3. Pictures]
 - step 8b, before row 10. -> PP:[Phase 3. Pictures]
 
@@ -256,13 +255,14 @@ Rules: 356. Left out on purpose: 11. Could not place: 8.
 - No music until Albert picks a licensed track ... -> CL:[Look and sound]
 
 ## 8. Opening test (gate 9)
-(key `opening-test`; 7 rules)
+(key `opening-test`; 8 rules)
 - **P26** An opening that looks ... -> Build the opening ... [pre_albert] -> SF:P26 +3
 - python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4 PASS, the contact ... -> CL:[First 30 seconds]
 - Opens on a big number made concrete by ... -> CL:[First 30 seconds]
 - Says why it matters to the viewer's own ... -> CL:[First 30 seconds]
 - Says what the video will answer ("three reasons" -> CL:[First 30 seconds]
 - One line of credibility: who is talking or ... -> CL:[First 30 seconds]
+- "yes, you can work on that provision for ... -> PP:[]
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
@@ -356,7 +356,7 @@ Rules: 356. Left out on purpose: 11. Could not place: 8.
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 48 rules)
+(key `every`; 50 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -388,6 +388,8 @@ Rules: 356. Left out on purpose: 11. Could not place: 8.
 - One written form, for every box of his ... -> CL:[Albert's word on]
 - these are the gating approvals. His other yeses ... -> EN:[Albert's five approvals]
 - "yes, you can work on that provision for ... -> EN:[Albert's five approvals]
+- Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
+- Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
 - the Claude Code hooks, publish_guard.py included, did not ... -> EN:[The brakes (the]
 - python3 scripts/review.py launch|save counts the scored rounds from ... -> EN:[The brakes (the]
 - continuity/PROTOCOL.md now says a session schedules its own ... -> EN:[Running without anyone]

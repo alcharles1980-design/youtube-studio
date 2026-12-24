@@ -20,7 +20,15 @@ while :; do
     if flock -n "$FD"; then
       W=$((SECONDS - T0)); [ "$W" -lt 5 ] || echo "slot.sh: waited ${W}s for slot $i" >&2
       echo "$$ $(date +%s) $*" | cut -c1-200 > "$D/slot$i.who"
-      timeout --foreground -k 10 "${SLOT_TIMEOUT:-900}" "$@" {FD}>&-; RC=$?   # the command does not inherit the lock: a background process it leaves behind cannot keep the slot
+      # timeout leads its own process group (set -m, no --foreground), so a time limit or a stop reaches the command's children too; the command does not inherit
+      # the lock, so a background process left by a command that ENDED cannot keep the slot. setpriv: if this script is killed outright, the command is told to stop.
+      C=; PD=(); command -v setpriv >/dev/null && PD=(setpriv --pdeathsig TERM)
+      stop() { kill -TERM "$C" 2>/dev/null; wait "$C" 2>/dev/null; kill -KILL -- "-$C" 2>/dev/null; : > "$D/slot$i.who"; exit "$1"; }
+      trap 'stop 129' HUP; trap 'stop 130' INT; trap 'stop 143' TERM
+      set -m; "${PD[@]}" timeout -k 10 "${SLOT_TIMEOUT:-900}" "$@" <&0 {FD}>&- & C=$!; set +m
+      wait "$C"; RC=$?
+      trap - HUP INT TERM
+      [ "$RC" != 124 ] && [ "$RC" != 137 ] || kill -KILL -- "-$C" 2>/dev/null   # anything in the group that ignored the first signal
       [ "$RC" != 124 ] || echo "slot.sh: the command ran past ${SLOT_TIMEOUT:-900}s and was stopped (set SLOT_TIMEOUT=<seconds> if it truly needs longer)" >&2
       : > "$D/slot$i.who"; exit "$RC"
     fi

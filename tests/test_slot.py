@@ -1,5 +1,5 @@
 """scripts/slot.sh: the shared queue for local commands. Run: python3 tests/test_slot.py"""
-import os, pathlib, subprocess, sys, tempfile, time
+import os, pathlib, signal, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SLOT = str(ROOT / 'scripts/slot.sh')
@@ -63,6 +63,34 @@ with tempfile.TemporaryDirectory() as d:
     alive = pathlib.Path(f'/proc/{pid}').exists()
     ok(r.returncode == 0 and r2.returncode == 0 and alive and time.time() - t0 < 5, 'a background child does not hold the slot')
     if alive: os.kill(pid, 9)
+
+    def alive(pid):
+        try: return pathlib.Path(f'/proc/{pid}/stat').read_text().split(') ')[1][0] != 'Z'
+        except FileNotFoundError: return False
+
+    def gone(pid, secs=8):
+        end = time.time() + secs
+        while alive(pid) and time.time() < end: time.sleep(0.1)
+        return not alive(pid)
+
+    def free():
+        t = time.time()
+        return run('true', SLOTS='1').returncode == 0 and time.time() - t < 5
+
+    r = run('printf', '%s|', 'a b', "c'd", '$HOME *')
+    ok(r.stdout == "a b|c'd|$HOME *|", 'arguments with spaces, quotes and $ arrive unchanged')
+    r = subprocess.run(['bash', SLOT, 'cat'], env=env, input='from stdin', capture_output=True, text=True, timeout=60)
+    ok(r.stdout == 'from stdin', 'stdin reaches the command')
+
+    r = run('bash', '-c', f'sleep 40 >/dev/null 2>&1 & echo $! > {d}/kid; wait', SLOT_TIMEOUT='1')
+    ok(r.returncode == 124 and gone(int((d / 'kid').read_text())), "a time limit stops the command's children too")
+
+    for i, (sig, code, name) in enumerate(((signal.SIGTERM, 143, 'TERM'), (signal.SIGHUP, 129, 'HUP'), (signal.SIGINT, 130, 'INT'), (signal.SIGKILL, -9, 'KILL'))):
+        f = d / f'kill{i}'
+        p = subprocess.Popen(['bash', SLOT, 'bash', '-c', f'echo $$ > {f}; exec sleep 40'], env=dict(env, SLOTS='1'))
+        started = wait_for(f, 10); time.sleep(0.3)
+        p.send_signal(sig); rc = p.wait(timeout=30)
+        ok(started and rc == code and gone(int(f.read_text())) and free(), f'{name} to slot.sh stops the command and frees the slot (exit {rc})')
 
 print('slot test: all good' if not fails else f'{len(fails)} failure(s)')
 sys.exit(1 if fails else 0)
