@@ -88,7 +88,7 @@ class Box:
         (r / 'ops/engine.json').write_text(json.dumps(dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, paid_jobs='on')))
         (r / '.gitignore').write_text('WORK/\n__pycache__/\n')
         git(r, 'init', '-q', '-b', 'main'); git(r, 'add', '-A'); git(r, 'commit', '-qm', 'x')
-        subprocess.run(['git', 'init', '-q', '--bare', str(self.d / 'origin.git')], check=True, timeout=60)
+        subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', str(self.d / 'origin.git')], check=True, timeout=60)
         git(r, 'remote', 'add', 'origin', str(self.d / 'origin.git')); git(r, 'push', '-q', 'origin', 'main')
         self.hub = self.d / 'hub'; self.hub.mkdir(); fake = self.d / 'fake/huggingface_hub'; fake.mkdir(parents=True); (fake / '__init__.py').write_text(FAKE)
         (self.d / 'bin').mkdir(); (self.d / 'bin/gh').write_text(GH); (self.d / 'bin/gh').chmod(0o755)
@@ -196,7 +196,6 @@ def test_a_branch_cannot_loosen_the_gate_that_judges_it():
     expect(blind != real, 'the sabotage applies')
     sha = B.commit(dict(weak, **{'pipeline/cloudjobs/run_prereview.py': blind})); rc, out = B.run(sha); expect(rc == 1, f'engine blinded: rc {rc}: {out[-1500:]}')
     sha = B.commit(dict(weak, **{'scripts/prereview.py': 'import sys\nprint("ready for review")\n'}))
-    main_copy = B.d / 'maincheckout'; git(B.d, 'clone', '-q', str(B.d / 'origin.git'), str(main_copy)); shutil.copytree(B.r / 'ops', main_copy / 'ops', dirs_exist_ok=True)
     git(B.r, 'checkout', '-q', '-f', 'main'); rc, out = B.run(sha); expect(rc == 1, f'run from a main checkout, a rewritten gate changes nothing: rc {rc}: {out[-900:]}')
 
 
