@@ -98,7 +98,10 @@ hook = b.w / '.git/hooks/pre-commit'; hook.parent.mkdir(exist_ok=True); hook.wri
 b.g('config', 'core.hooksPath', str(hook.parent))
 r = sh(wt, 'bash', 'scripts/merge_main.sh', AGENT_ID='b1')
 if reg.returncode == 0:
-    check("a builder's merge of main passes the lease check", r.returncode == 0, r.stdout + r.stderr)
+    # MEMORY.md changed on both sides is not main's copy and no proven line order: it needs its lease; every other page of the merge passes
+    check('a page changed on both sides is named and needs its lease', r.returncode == 1 and 'memory/MEMORY.md is outside what b1 holds' in r.stderr, r.stdout + r.stderr)
+    sh(b.w, sys.executable, 'scripts/agents.py', 'lease', 'b1', 'memory/MEMORY.md'); r = sh(wt, 'bash', 'scripts/merge_main.sh', '--continue', AGENT_ID='b1')
+    check("a builder's merge of main then passes the lease check", r.returncode == 0, r.stdout + r.stderr)
     (wt / 'code.py').write_text('a = 9\n'); sh(wt, 'git', 'add', '-A'); r = sh(wt, 'git', 'commit', '-qm', 'outside', AGENT_ID='b1')
     check('the lease check still refuses a file outside its lease', r.returncode != 0 and 'outside what b1 holds' in r.stdout + r.stderr, r.stdout + r.stderr)
 else: check('registering the stand-in builder', False, reg.stdout + reg.stderr)
@@ -198,5 +201,42 @@ for name in ('docs/x.md', 'ops/x.yaml'):
 b = Box(); b.add(COSTS, 'mine-cost'); b.save('mine'); head = b.g('rev-parse', 'HEAD'); b.g('remote', 'set-url', 'origin', str(b.td / 'gone.git')); r = b.merge()
 check('origin unreachable is refused', r.returncode == 1 and 'nothing was merged' in r.stderr and b.g('rev-parse', 'HEAD') == head, r.stdout + r.stderr)
 shutil.rmtree(b.td, ignore_errors=True)
+
+# the lease exemption for a merge of main: only what is exactly main's, by the full ref name, and nothing on any doubt
+def builder_box():
+    b = Box(); b.g('switch', '-q', 'main'); b.put('theirs.py', 't\n'); b.put('other.py', 'o\n'); b.save('t'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x'); b.g('rebase', '-q', 'main')
+    return b
+def as_builder(b):
+    b.g('switch', '-q', 'main'); wt = b.td / 'wt'; b.g('worktree', 'add', '-q', str(wt), 'feat/x')
+    sh(b.w, sys.executable, 'scripts/agents.py', 'register', 'b1', '--role', 'builder', '--parent', 'main-x', '--worktree', str(wt), '--area', 'feature.py')
+    hook = b.w / '.git/hooks/pre-commit'; hook.parent.mkdir(exist_ok=True); hook.write_text('#!/bin/sh\nexec python3 scripts/agents.py hook-commit\n'); hook.chmod(0o755)
+    b.g('config', 'core.hooksPath', str(hook.parent)); sh(wt, 'git', 'fetch', '-q', 'origin')
+    return wt
+def refused(name, b, wt, path):
+    r = sh(wt, 'git', 'commit', '-qm', 'm', AGENT_ID='b1')
+    check(name, r.returncode != 0 and path in r.stdout + r.stderr and 'outside what b1 holds' in r.stdout + r.stderr, r.stdout + r.stderr); shutil.rmtree(b.td, ignore_errors=True)
+# L1
+for kind in ('tag', 'branch'):
+    b = builder_box(); b.g('switch', '-q', '-c', 'evil', 'main'); b.put('theirs.py', 'evil\n'); b.save('evil'); b.g(kind, 'origin/main', 'evil'); b.g('switch', '-q', 'feat/x')
+    wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'evil')
+    refused(f'a local {kind} named origin/main earns no exemption', b, wt, 'theirs.py')
+# L2
+for moved in ('theirs.py', 'other.py'):
+    b = builder_box(); b.on_main(lambda: b.put('theirs.py', 't2\n')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main'); sh(wt, 'git', 'update-index', '--chmod=+x', moved)
+    refused(f'a mode-only change is not main\'s copy ({moved})', b, wt, moved)
+# L3
+b = builder_box(); old = b.g('rev-parse', 'main'); b.on_main(lambda: b.put('theirs.py', 't2\n')); b.g('fetch', '-q', 'origin'); b.g('merge', '-q', '--no-edit', 'origin/main')
+wt = as_builder(b); pathlib.Path(wt, sh(wt, 'git', 'rev-parse', '--git-path', 'MERGE_HEAD').stdout.strip()).write_text(old + '\n'); (wt / 'theirs.py').write_text('t\n'); sh(wt, 'git', 'add', 'theirs.py')
+refused('a hand-written MERGE_HEAD naming old main reverts nothing', b, wt, 'theirs.py')
+# a record page settled any other way than main's lines then ours needs its lease
+b = builder_box(); b.on_main(lambda: b.put('theirs.py', 't2\n')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
+(wt / 'memory/MEMORY.md').write_text('# M\nrewritten\n'); sh(wt, 'git', 'add', 'memory/MEMORY.md')
+refused('a record page rewritten during a merge needs its lease', b, wt, 'memory/MEMORY.md')
+# main's own change and main's own deletion still need none
+b = builder_box(); b.on_main(lambda: (b.put('theirs.py', 't2\n'), (b.w / 'other.py').unlink())); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
+r = sh(wt, 'git', 'commit', '-qm', 'm', AGENT_ID='b1'); check("main's change and deletion need no lease", r.returncode == 0, r.stdout + r.stderr); shutil.rmtree(b.td, ignore_errors=True)
+# a local ref of that name: merge_main stops and says so
+b = Box(); b.g('tag', 'origin/main', 'HEAD'); r = b.merge()
+check('merge_main refuses while a local ref is named origin/main', r.returncode == 1 and 'named origin/main' in r.stderr, r.stdout + r.stderr); shutil.rmtree(b.td, ignore_errors=True)
 
 print('\n'.join(fails) if fails else 'merge_main ok'); sys.exit(1 if fails else 0)

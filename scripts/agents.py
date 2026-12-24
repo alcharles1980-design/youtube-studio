@@ -17,14 +17,14 @@ A SEPARATE CLONE (another machine, a fresh cloud session, a GitHub runner) does 
 Names come from the AGENT_ID environment variable; every chat has its own id (whoami). An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
 heartbeat, or after a restart of the machine. A convention backed by hooks, not a lock against someone who sets the wrong name on purpose."""
 import collections
-import argparse, contextlib, csv, io, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
+import argparse, pathlib, contextlib, csv, io, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
 
 STALE_MIN = float(os.environ.get('AGENTS_STALE_MIN', '30'))
 SHIP_HOLD_MIN = float(os.environ.get('SHIP_HOLD_MIN', '90'))      # a cut-off ship with an open pull request keeps its turn this long
 HELD = ('pushed', 'green', 'merged')                              # ship phases that have a pull request open or merged
 # Pages every agent may write in its own worktree (the step and state tools rebuild them); never part of a lease.
 RECORDS = ('sessions/*', 'learning/retros/*', 'content/BOARD.md', 'projects/*/STATE.md',
-           'evals/LESSONS_INDEX.md', 'learning/agents/*.md', 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')   # ship's prepare commits the generated ones
+           'evals/LESSONS_INDEX.md', 'learning/agents/*.md', 'learning/carried/*.txt', 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')   # ship's prepare commits the generated ones
 # ops/fix_rounds.csv (APPEND_ONLY_RECORDS below) is also never part of a lease, but only for a commit that adds lines at its end.
 # After a review, these may still change without a new one: record pages only, never a script.
 RECORD_DIRS = ('sessions/', 'learning/', 'memory/', 'evals/', 'content/BOARD.md', 'projects/')
@@ -542,7 +542,8 @@ def changed(a, b):
 
 
 def main_ref():
-    return 'origin/main' if git('rev-parse', '-q', '--verify', 'origin/main^{commit}', check=False) else 'main'
+    full = 'refs/remotes/origin/main'      # in full: a local branch or tag called origin/main would be read first
+    return full if git('rev-parse', '-q', '--verify', full + '^{commit}', check=False) else 'main'
 
 
 def review_problem(branch, head='HEAD'):
@@ -719,6 +720,36 @@ def cmd_ship_release(a):
 
 
 # ---- the pre-commit check ----
+def merge_of_main(staged):
+    """-> the staged paths that need no lease because they are main's own, in a merge of main: the same (mode, blob) as MERGE_HEAD where main changed
+    it since the merge base (a deletion likewise), or a line file holding main's lines and then this branch's. MERGE_HEAD must be one commit on the
+    first-parent line of refs/remotes/origin/main (always by the full name). Any doubt, error or timeout: none, so the ordinary lease rules apply."""
+    def read(*args):
+        r = subprocess.run(['git', '--no-replace-objects', *args], capture_output=True, timeout=20)
+        if r.returncode: raise OSError(r.stderr)
+        return r.stdout.decode('utf-8', 'surrogateescape')
+    def entries(text):      # "<mode> [type] <blob> [stage]\t<path>", NUL separated
+        out = {}
+        for rec in filter(None, text.split('\0')):
+            meta, path = rec.split('\t', 1); m = meta.split()
+            out[path] = (m[0], m[2] if m[1] in ('blob', 'commit') else m[1])
+        return out
+    try:
+        heads = pathlib.Path(read('rev-parse', '--git-path', 'MERGE_HEAD').strip()).read_text().split('\n')
+        if len(heads) != 2 or heads[1] or not re.fullmatch('[0-9a-f]{40,64}', heads[0]): return set()
+        theirs = heads[0]
+        if theirs not in read('rev-list', '--first-parent', 'refs/remotes/origin/main').split(): return set()
+        bases = read('merge-base', '--all', 'HEAD', theirs).split()
+        if len(bases) != 1: return set()
+        index = entries(read('ls-files', '-s', '-z', '--full-name'))
+        main = entries(read('ls-tree', '-r', '-z', '--full-tree', theirs))
+        base = entries(read('ls-tree', '-r', '-z', '--full-tree', bases[0]))
+        return {f for f in staged if (index.get(f) == main.get(f) != base.get(f))
+                or (f in index and f in main and index[f][0] == main[f][0] and merged_lines_ok('HEAD', bases[0], theirs, f, ''))}
+    except (OSError, ValueError, IndexError, subprocess.SubprocessError, Refused):
+        return set()
+
+
 def cmd_hook_commit(a):
     if not os.path.isfile(os.path.join(store(), 'agents_live.json')): return
     who = os.environ.get('AGENT_ID', '')
@@ -745,12 +776,8 @@ def cmd_hook_commit(a):
             if row['read_only']: raise Refused(f'{who} is read-only and never commits')
             if row['worktree'] != top: raise Refused(f'stray commit: {who} works in {row["worktree"]}, not in {top}')
         staged = [f for f in git('diff', '--cached', '--name-only', '--no-renames', '-z').split('\0') if f]
-        # A merge of main (scripts/merge_main.sh): main's own copies, record pages and pure line unions are not the committer's edits.
-        theirs = git('rev-parse', '-q', '--verify', 'MERGE_HEAD^{commit}', check=False)
-        if theirs and git('merge-base', '--is-ancestor', theirs, main_ref(), check=False) is not None:
-            base = git('merge-base', 'HEAD', theirs)
-            staged = [f for f in staged if not ((blob('', f) == blob(theirs, f) and (blob('', f) or blob(base, f)))      # main's copy, or main's deletion
-                                              or (is_record(f) and f != 'ops/asks.yaml') or merged_lines_ok('HEAD', base, theirs, f, ''))]
+        own = merge_of_main(staged)      # scripts/merge_main.sh: main's own copies are not the committer's edits
+        staged = [f for f in staged if f not in own]
         for f in staged:
             if any(fnmatch.fnmatch(f, p) for p in RECORDS): continue
             if f in APPEND_ONLY_RECORDS and appended_only('HEAD', f, ''): continue

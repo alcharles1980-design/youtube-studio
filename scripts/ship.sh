@@ -85,6 +85,10 @@ done
 [ $RESUME = 1 ] || [ $PREFLIGHT = 1 ] || [ $DISARM = 1 ] || [ $PREP = 1 ] || [ -n "$TITLE" ] || die "give a title: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge]   (or --resume)"
 command -v jq >/dev/null || die "jq is not installed (sudo apt-get install -y jq). Nothing was done."
 
+# a local branch or tag of this name is read before the remote's main by every short name below, and by the review checks
+for r in refs/heads/origin/main refs/tags/origin/main; do
+  ! git show-ref --verify -q "$r" || die "a local ref named origin/main exists ($r) and git would read it instead of the remote's main: delete it (git update-ref -d $r)"
+done
 BRANCH=$(git branch --show-current)
 [ -n "$BRANCH" ] || die "no branch is checked out: switch to a branch first (git switch <branch>)"
 HEAD0=$(git rev-parse HEAD)      # the commit that is reviewed and checked; only this one is pushed

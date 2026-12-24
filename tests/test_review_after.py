@@ -133,6 +133,8 @@ b.g('switch', '-q', 'main'); b.add('ops/review_debt.csv', other); b.save('anothe
 (b.td / 'gh.py').write_text(STUB)
 r = sh(b.w, 'bash', 'scripts/ship.sh', '--resume', GH=f'python3 {b.td}/gh.py', SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20', PR_REF='feat/z', PR_SHA=b.g('rev-parse', 'HEAD'))
 check('--resume of a review-after ship refuses when another debt has appeared', r.returncode == 1 and 'still unreviewed' in r.stderr, r.stdout + r.stderr[-600:])
+b.g('tag', 'origin/main', 'HEAD'); r = ship(b)
+check('a ship refuses while a local ref is named origin/main', r.returncode == 1 and 'named origin/main' in r.stderr, r.stdout + r.stderr[-600:]); b.g('tag', '-d', 'origin/main')
 # older than 24 hours: every ship stops, reviewed or not
 b.g('switch', '-q', 'main'); b.put('ops/review_debt.csv', (b.w / 'ops/review_debt.csv').read_text().replace('2099-01-01T00:00', '2026-01-01T00:00')); b.save('old'); b.g('push', '-q', 'origin', 'main')
 b.g('switch', '-q', '-c', 'feat/w'); b.put('code.py', 'a = 3\n'); b.save('reviewed work')

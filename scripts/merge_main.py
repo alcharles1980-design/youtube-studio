@@ -222,6 +222,8 @@ def merge(ref, train):
     if not branch or branch in ('main', 'master'): raise Stop(f'you are on {branch or "no branch"}: switch to the branch that takes main in')
     if has('MERGE_HEAD'): raise Stop('a merge is already in progress: finish it (--continue) or  git merge --abort')
     if out('status', '--porcelain', '--untracked-files=no'): raise Stop('uncommitted changes to tracked files: commit them first (git status)')
+    for shadow in ('refs/heads/origin/main', 'refs/tags/origin/main'):
+        if has(shadow): raise Stop(f'a local ref named origin/main exists ({shadow}) and git would read it instead of the remote\'s main: delete it (git update-ref -d {shadow})')
     if ref == 'origin/main':      # by full name: a clone whose fetch settings leave main out would otherwise keep an old origin/main without a word
         if git('fetch', '-q', 'origin', '+refs/heads/main:refs/remotes/origin/main', check=False).returncode: raise Stop('git fetch origin main failed: nothing was merged')
         there = out('ls-remote', 'origin', 'refs/heads/main').split()
