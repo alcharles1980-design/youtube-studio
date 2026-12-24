@@ -36,3 +36,4 @@
 - [ ] 2026-12-21 · tests/test_structure_reliability.py: every round on record recomputes from its coders' files, pooled = sum, agree --write appends only -> evals/INBOX.md i284 _(structure-study-A, claude-opus-5-5)_
 - [ ] 2026-12-22 · a nightly faked-clock run (+1, +7 days) of pm.py check and the date-driven tests, so a coming date break is seen a week early -> evals/INBOX.md i417 _(ops/main-date-break, unknown)_
 - [ ] 2026-12-22 · Never put 'bash scripts/ship.sh --help' in a command: a ship script that ignores the flag would ship (auto mode blocked it) -> evals/INBOX.md i442 _(ops/picture-checks, claude-sonnet-5-6)_
+- [ ] 2026-12-23 · rules.py should read rule ids from tests only in an explicit form, not any bare id in a comment -> evals/INBOX.md i468 _(ops/ci-apt-cache, unknown)_
