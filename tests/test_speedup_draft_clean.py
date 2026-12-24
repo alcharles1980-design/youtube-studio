@@ -17,8 +17,8 @@ def test_draft_chunk_keys_differ_and_default_unchanged():
 def test_render_video_wiring():
     s = (R / 'pipeline/render/engine/render_video.py').read_text()
     assert "'draft720'" in s and "YS_DRAFT" in s and 'draft-720p.mp4' in s and "draft=DRAFT" in s
-    i = s.index("if DRAFT:\n    mux('draft-720p.mp4'")                    # the draft stops BEFORE the 1080p master is written
-    assert 'sys.exit(0)' in s[i:s.index("mux('master-1080p.mp4'")] and i < s.index("mux('master-1080p.mp4'")
+    t = (R / 'pipeline/render/engine/render_tail.py').read_text(); i = t.index("if draft:\n        mux('draft-720p.mp4'")      # the draft stops BEFORE the 1080p master is written
+    assert 'return 0' in t[i:t.index("mux('master-1080p.mp4'")] and i < t.index("mux('master-1080p.mp4'") and 'if DRAFT: sys.exit(rc)' in s
     assert 'scale=1280' in (R / 'pipeline/render/engine/shoot.py').read_text() and 'device_scale_factor' in (R / 'pipeline/render/engine/shoot.py').read_text()
     r = subprocess.run([sys.executable, str(R / 'pipeline/render/engine/shoot.py'), 'p.html', 'o.mp4', '--draft', 'bogus'], capture_output=True, text=True)
     assert r.returncode != 0 and 'dsf' in (r.stderr + r.stdout)
