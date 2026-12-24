@@ -98,18 +98,20 @@ def redesign_needs_review(script):
     r = Repo(script)
     try:
         r.freeze(); red = r.d / 'docs/redesign'; red.mkdir(parents=True)
-        assert r.fr('redesign', 'alpha')[0] != 0, 'no spec'
+        go = lambda: r.fr('redesign', 'alpha', '--change', 'work')
+        save = lambda n: r.run('review.py', 'save', 'code', str(red / f'work-{n}.review.md'), '--area', 'alpha')
+        assert go()[0] != 0, 'no spec'
         (red / 'alpha.md').write_text('new design'); sha = r.fr('spec-sha', 'alpha')[1].strip()
         ok = f'REAL findings: 0\nReviewer: fresh\nSpec sha256: {sha}\nRedesign verdict: APPROVE\n'
-        (red / 'alpha.review.md').write_text(ok); rc, out = r.fr('redesign', 'alpha'); assert rc != 0 and 'saved through the tool' in out, 'an approval typed into the folder is not enough: ' + out
+        (red / 'work-1.review.md').write_text(ok); rc, out = go(); assert rc != 0 and 'saved through the tool' in out, 'an approval typed into the folder is not enough: ' + out
         # a hand-appended redesign row is refused by the check
-        log = r.d / 'ops/fix_rounds.csv'; good = log.read_text(); (red / 'alpha.review.md').write_text(ok.replace('APPROVE', 'REJECT'))
-        log.write_text(good + f'2026-12-21,alpha,redesign,,,docs/redesign/alpha.md,{sha}\n'); r.commit('a/x', 'sneak'); rc, out = r.check(); assert rc == 1 and 'no matching approval' in out, 'a hand-appended redesign row: ' + out
+        log = r.d / 'ops/fix_rounds.csv'; good = log.read_text()
+        log.write_text(good + f'2026-12-21,alpha,redesign,,,docs/redesign/alpha.md,{sha},work,\n'); r.commit('a/x', 'sneak'); rc, out = r.check(); assert rc == 1 and 'no matching approval' in out, 'a hand-appended redesign row: ' + out
         r.g('reset', '-q', '--soft', 'HEAD~1'); log.write_text(good); (r.d / 'a/x').unlink()
-        (red / 'alpha.review.md').write_text(ok.replace(sha, '0' * 64)); r.run('review.py', 'save', 'code', str(red / 'alpha.review.md'), '--area', 'alpha'); assert r.fr('redesign', 'alpha')[0] != 0, 'approval of another text'
-        (r.d / 'docs/reviews/alpha.review.md').unlink(missing_ok=True); log.write_text(good); (red / 'alpha.review.md').write_text(ok)
-        rc, out = r.run('review.py', 'save', 'code', str(red / 'alpha.review.md'), '--area', 'alpha'); assert rc == 0, out
-        rc, out = r.fr('redesign', 'alpha'); assert rc == 0, out
+        (red / 'work-1.review.md').write_text(ok.replace(sha, '0' * 64)); assert save(1)[0] == 0; assert go()[0] != 0, 'approval of another text'
+        (red / 'work-2.review.md').write_text(ok.replace('APPROVE', 'REJECT')); assert save(2)[0] == 0; assert go()[0] != 0, 'a rejected redesign'
+        (red / 'work-3.review.md').write_text(ok); rc, out = save(3); assert rc == 0, out
+        rc, out = go(); assert rc == 0, out
         r.g('add', '-A'); r.g('commit', '-qm', 'redesign'); r.commit('a/x', 'new work'); rc, out = r.check(); assert rc == 0, 'thawed after a reviewed redesign: ' + out
     finally: r.close()
 
@@ -118,17 +120,17 @@ def albert_thaws(script, approve=None):
     r = Repo(script)
     try:
         if approve: (r.d / 'scripts/approve.py').write_text(approve)
-        r.freeze(); assert r.fr('thaw', 'alpha')[0] != 0, 'no word of his'
+        r.freeze(); assert r.fr('thaw', 'alpha', '--change', 'work')[0] != 0, 'no word of his'
         ok = 'Even if I dont respond to prompts you have my ok upfront now'; old = 'thaw alpha, you said so last week'
         r.commit('memory/CORRECTIONS.md', f'- "{ok}"\n- "{old}"\n'); r.base2 = r.g('rev-parse', 'HEAD')
-        r.run('approve.py', 'thaw', '--area', 'alpha', '--words', ok, '--source', 'memory/CORRECTIONS.md line 1'); assert r.fr('thaw', 'alpha')[0] != 0, 'a general ok already in the records never thaws'
+        r.run('approve.py', 'thaw', '--area', 'alpha', '--words', ok, '--source', 'memory/CORRECTIONS.md line 1'); assert r.fr('thaw', 'alpha', '--change', 'work')[0] != 0, 'a general ok already in the records never thaws'
         rec = lambda w: r.run('approve.py', 'record', '--thaw', 'alpha', '--words', w, '--source', 'chat, 22 Dec 2026 09:00 ET')
         for w, why in ((ok, 'a general ok'), (old, 'a reused quote'), ('yes go ahead and thaw it', 'the area is not named'), ('do not thaw alpha', 'a no')):
-            rc, out = rec(w); assert rc != 0 and r.fr('thaw', 'alpha')[0] != 0, f'{why} is refused: {out}'
+            rc, out = rec(w); assert rc != 0 and r.fr('thaw', 'alpha', '--change', 'work')[0] != 0, f'{why} is refused: {out}'
         rc, out = rec('Yes, thaw alpha now'); assert rc == 0, out
-        rc, out = r.fr('thaw', 'alpha'); assert rc == 0, out
+        rc, out = r.fr('thaw', 'alpha', '--change', 'work'); assert rc == 0, out
         r.g('add', '-A'); r.g('commit', '-qm', 'thaw'); r.commit('a/x', 'w'); rc, out = r.check(); assert rc == 0, 'thawed on his word: ' + out
-        assert r.fr('thaw', 'alpha')[0] != 0, 'one word thaws once'
+        assert r.fr('thaw', 'alpha', '--change', 'work')[0] != 0, 'one word thaws once'
         rc, out = rec('Yes, thaw alpha now'); assert rc != 0, 'the same words are not recorded twice'
         (r.d / 'memory/APPROVALS.md').write_text('# empty\n'); rc, out = r.check(); assert rc == 1 and 'no recorded word' in out, 'a thaw row without the ledger row is refused: ' + out
     finally: r.close()
@@ -151,8 +153,8 @@ MUTATIONS = {
     'freeze removed': ("t['frozen'] = t['rounds'] >= LIMIT", "t['frozen'] = False"),
     'append-only removed': ('if rs[:len(was)] != was:', 'if False:'),
     'unlogged finding allowed': ('if i not in noted and (sha, i) not in LEGACY_BARE:', 'if False:'),
-    'approval not needed for a redesign row': ("elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):", "elif False:"),
-    'saved review not needed': ("if not any(r['event'] == 'review' and r['area'] == area and r['sha'] == have for r in rs): return", "if False: return"),
+    'approval not needed for a redesign row': ("if why: bad.append(f'the redesign row", "if False: bad.append(f'the redesign row"),
+    'saved review not needed': ("for r in rs:\n        if r['event'] == 'review' and r['area'] == area and change_of(r) in names:", "if True: return None\n    for r in rs:\n        if False:"),
     'clean review thaws': ("elif t['rounds'] < LIMIT and", "elif True and"),
     'header counted': ('and not (n + 1 < len(L) and sep(L[n + 1]))]', ']'),
     'starts-with counted': ('LABEL.fullmatch(x)', "x.strip('*').startswith('REAL')"),

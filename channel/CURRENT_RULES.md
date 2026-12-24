@@ -41,12 +41,12 @@ Rules: 354. Left out on purpose: 11. Could not place: 8.
 - **F3** Filler phrase -> Cut it and ... [ai_tells] -> SF:F3
 - **F4** Stacked statements that should ... -> "When researchers took ... [ai_tells] -> SF:F4 +1
 - **F5** Same unusual word or ... -> Say it once ... [ai_tells] -> SF:F5
-- **F6** List read out after ... -> "whole businesses, like ... [no check] -> SF:F6
+- **F6** List read out after ... -> "whole businesses, like ... [test_fix_rounds_changes] -> SF:F6
 - **F7** Clipped parallel pair (AI ... -> "So the coins ... [known_wrong.tsv] -> SF:F7 +1
 - **F8** Forced triplet or "not ... -> Two items, or ... [no check] -> SF:F8
 - **F9** Section jump with no ... -> "Warren Buffett, the ... [test_speedup_precheck] -> SF:F9
 - **F10** A sentence too long ... -> Split at the ... [test_machinery_ship] -> SF:F10
-- **F11** Voice switches person in ... -> "...and you might ... [no check] -> SF:F11
+- **F11** Voice switches person in ... -> "...and you might ... [test_fix_rounds_changes] -> SF:F11
 - **F12** Bullet-point narration: a run ... -> "Every January, a ... [no check] -> RU:[R13 Punchy, but] +1
 - **F13** Overcorrection: after joining choppy ... -> Split at the ... [no check] -> SF:F13 +1
 - **F14** Flat rhythm or opener ... -> Vary the length ... [ai_tells] -> SF:F14

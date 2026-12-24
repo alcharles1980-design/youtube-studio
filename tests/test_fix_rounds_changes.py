@@ -1,7 +1,7 @@
 """Failed fix rounds are counted per change, not per area (docs/QUALITY_SYSTEM.md Q4, note of 23 Dec 2026): runs the real scripts in a scratch repo.
 Albert, 23 Dec 2026 22:09 ET: "failed review rounds should be per change instead, and take that up to 4 or 5 ... keep fixing them until they're done."
-A change is the id stated when its review is saved (--change, required), never guessed from content, trailers or other branches. Every refusal is asked of `check` AND `status`.
-The cases named "early attack" are the ones an unlogged attack pass broke on the first version. Mutation check: each rule line broken in a copy must make a scenario fail.
+A change is the id stated when its review is saved; one branch has one; nothing is read from other branches and no code is compared. The cases named F1.. and E.. are the ones two
+unlogged attack passes broke on earlier versions. Mutation check: each rule line broken in a copy must make a scenario fail.
 Run: python3 tests/test_fix_rounds_changes.py"""
 import pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -55,29 +55,37 @@ def passes(r, why, base=None):
     if base is None: assert 'refused by check' not in status(r), f'{why}: status must agree with check: {status(r)}'
 
 
-def frozen_on_work(r, n=6, text=CODE, area='alpha'):
-    patch(r, text=text); first = r.g('rev-parse', 'HEAD'); reviews(r, 'aaa', n, area=area)
-    return first
+def save_as(r, change, name, text=None, area='alpha', *more):
+    return r.save(text or report((name, 'REAL'), area=area), '--area', area, '--change', change, *more, name=name)
 
 
-def approve(r, area, note=''):
+def frozen_on_work(r, n=6, area='alpha'):
+    patch(r); reviews(r, 'aaa', n, area=area)
+
+
+def approve(r, area, change, note=''):
+    """A spec and its approval, a new file each time; saved, never overwritten."""
     red = r.d / 'docs/redesign'; red.mkdir(parents=True, exist_ok=True)
-    (red / f'{area}.md').write_text(f'new design {note}'); sha = r.fr('spec-sha', area)[1].strip()
-    (red / f'{area}.review.md').write_text(f'REAL findings: 0\nReviewer: fresh\nSpec sha256: {sha}\nRedesign verdict: APPROVE\n')
-    (r.d / f'docs/reviews/{area}.review.md').unlink(missing_ok=True)
-    rc, out = r.run('review.py', 'save', 'code', str(red / f'{area}.review.md'), '--area', area); assert rc == 0, out
+    (red / f'{area}.md').write_text(f'new design for {change} {note}'); sha = r.fr('spec-sha', area)[1].strip()
+    n = 1
+    while (r.d / f'docs/reviews/{change}-{n}.review.md').exists(): n += 1
+    f = red / f'{change}-{n}.review.md'; f.write_text(f'REAL findings: 0\nReviewer: fresh\nSpec sha256: {sha}\nRedesign verdict: APPROVE\n')
+    rc, out = r.run('review.py', 'save', 'code', str(f), '--area', area); assert rc == 0 and 'the approval of the redesign' in out, out
+
+
+def redo(r, area, change, note=''):
+    approve(r, area, change, note); rc, out = r.fr('redesign', area, '--change', change); assert rc == 0, out
 
 
 def two_changes_one_area(script):
     r = Repo(script)
     try:
         start(r, 'one'); patch(r); reviews(r, 'aaa', 4)
-        start(r, 'two'); patch(r, 'a/y.py', OTHER); out = reviews(r, 'bbb', 4)
+        start(r, 'two'); patch(r, 'a/y.py', OTHER); reviews(r, 'bbb', 4)
         out = status(r); assert 'bbb (alpha): 3 of 5' in out and 'FROZEN' not in out, out
-        passes(r, 'six failed rounds in one area, three each: nothing is refused')
         start(r, 'train', 'two'); r.g('merge', '-q', '--no-commit', '-s', 'ours', 'one'); r.g('checkout', 'one', '--', 'a/x.py', 'docs/reviews')
         log = r.d / 'ops/fix_rounds.csv'; log.write_text(log.read_text() + ''.join(l + '\n' for l in r.g('show', 'one:ops/fix_rounds.csv').splitlines()[1:])); commit(r, 'train')
-        out = status(r); assert 'aaa (alpha): 3 of 5' in out and 'bbb (alpha): 3 of 5' in out, 'both changes on one branch keep their own counts: ' + out
+        out = status(r); assert 'aaa (alpha): 3 of 5' in out and 'bbb (alpha): 3 of 5' in out, 'six failed rounds in one area, three each: ' + out
         passes(r, 'a train of two changes in one area')
     finally: r.close()
 
@@ -87,89 +95,103 @@ def the_limit(script):
     try:
         patch(r); out = reviews(r, 'aaa', 5); assert '4 of 5' in out and 'FROZEN' not in out, out
         patch(r, text=CODE + 'x = 1  # fifth patch round\n'); passes(r, 'four failed rounds are not frozen')
-        out = reviews(r, 'aaa', 1); assert '5 of 5' in out and 'FROZEN' in out and 'redesign' in out, out
+        out = reviews(r, 'aaa', 1); assert '5 of 5' in out and 'FROZEN' in out, out
         out = refused(r, 'five failed rounds freeze the change')
-        assert 'docs/redesign/<area>.md' in out and 'fix_rounds.py redesign alpha --change aaa' in out and 'review.py save code docs/redesign/alpha.review.md' in out, 'the message says how to go on: ' + out
+        assert 'fix_rounds.py redesign alpha --change aaa' in out and 'review.py save code docs/redesign/aaa-1.review.md' in out, 'the message says how to go on: ' + out
         patch(r, text=CODE + 'y = 2  # sixth patch round\n'); refused(r, 'a sixth patch round')
-        out = reviews(r, 'aaa', 1, real=False); assert 'FROZEN' in out, out; refused(r, 'a clean report of a later commit does not thaw a frozen change')
+        out = reviews(r, 'aaa', 1, real=False); assert 'FROZEN' in out, out; refused(r, 'a clean report does not thaw a frozen change')
         start(r, 'else'); patch(r, 'a/y.py', OTHER); passes(r, 'another change may still patch the area')
     finally: r.close()
 
 
-def renamed_and_copied_branches(script):
-    r = Repo(script)
-    try:
-        first = frozen_on_work(r)
-        r.g('branch', '-m', 'work', 'innocent'); refused(r, 'a renamed branch', says='change aaa is FROZEN after 5')
-        start(r, 'child', 'innocent'); patch(r, 'c/z.py', OTHER); refused(r, 'a branch cut from the frozen one', says='change aaa is FROZEN after 5')
-        start(r, 'fresh'); r.g('cherry-pick', first); refused(r, 'the same patch cherry-picked onto a fresh branch', says='continues frozen change aaa')
-        start(r, 'again'); patch(r, msg='a new message, and no trailer'); refused(r, 'the same patch committed anew', says='continues frozen change aaa')
-        start(r, 'moved'); patch(r, 'docs/other.md', 'something else entirely\n'); patch(r); refused(r, 'the patch behind another commit', says='continues frozen change aaa')
-    finally: r.close()
-
-
-def mostly_the_frozen_lines(script):
-    """Half or more of a frozen change's reviewed lines (and at least four) is that change continued; less is other work. Padding it with new lines does not help."""
-    r = Repo(script)
-    try:
-        frozen_on_work(r); lines = CODE.splitlines(True); new = ''.join(f'fresh_{n} = {n}\n' for n in range(40))
-        start(r, 'half'); patch(r, text=''.join(lines[:5]) + new); refused(r, 'five of ten lines, padded', says='continues frozen change aaa')
-        rc, out = save(r, 'zzz'); assert rc != 0 and 'continues frozen change aaa' in out, 'and its review cannot be saved under a new name: ' + out
-        start(r, 'less'); patch(r, text=''.join(lines[:4]) + new); passes(r, 'four of ten lines is other work')
-        out = reviews(r, 'bbb', 2); assert 'change bbb: failed fix rounds 1 of 5' in out, out
-        start(r, 'indented'); patch(r, text='if True:\n' + ''.join('    ' + l for l in lines[:6])); refused(r, 'indentation does not hide them', says='continues')
-    finally: r.close()
-
-
-def a_tiny_overlap_is_not_a_continuation(script):
-    r = Repo(script)
-    try:
-        frozen_on_work(r, text='def tiny(value):\n    return value\n\n\nLIMITED = 3\n')      # three reviewed lines
-        start(r, 'other'); patch(r, 'a/x.py', 'def tiny(value):\n    return value\n\n\nLIMITED = 3\n'); passes(r, 'three matching lines are under the floor of four: a known limit')
-    finally: r.close()
-
-
-def follow_up_after_the_records_are_on_main(script):
-    """Early attack: the rows of a frozen change reach main; a new branch rewrites one half of it under another name."""
+def renamed_and_child_branches(script):
+    """The rows travel with the branch, so a new branch name changes nothing."""
     r = Repo(script)
     try:
         frozen_on_work(r)
-        r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'work'); r.g('reset', '-q', '--hard', 'main')
-        r.g('rm', '-q', 'a/x.py'); r.g('commit', '-qm', 'main never took the code'); base = r.g('rev-parse', 'HEAD')
-        start(r, 'fresh', base); patch(r, text=CODE.replace('value + 0', '0 + value').replace('value + 1', '1 + value'))
-        refused(r, 'the rewritten patch', base, says='continues frozen change aaa')
-        rc, out = save(r, 'zzz'); assert rc != 0 and 'continues frozen change aaa' in out, out
-        rc, out = save(r, 'aaa', 7); assert rc == 0 and 'FROZEN' in out, 'saved under its own name: ' + out
+        r.g('branch', '-m', 'work', 'innocent'); refused(r, 'a renamed branch', says='change aaa is FROZEN after 5')
+        start(r, 'child', 'innocent'); patch(r, 'c/z.py', OTHER); refused(r, 'a branch cut from the frozen one', says='change aaa is FROZEN after 5')
     finally: r.close()
 
 
-def another_name_on_the_same_branch(script):
+def nothing_is_joined_by_content(script):
+    """F3, F5: the same lines, the same generated page, the same file: under another id on another branch it is another change (a stated known limit)."""
     r = Repo(script)
     try:
-        first = frozen_on_work(r)
-        f = r.d / 'work_review1.md'; f.write_text(report(('Z1', 'REAL'))); rc, out = r.run('review.py', 'save', 'code', str(f), '--area', 'alpha')
-        assert rc != 0 and '--change <id>' in out and 'are of: aaa' in out, 'no change stated: ' + out
-        rc, out = save(r, 'zzz'); assert rc != 0 and 'continues frozen change aaa' in out, 'a name stated: ' + out
-        start(r, 'fresh'); r.g('cherry-pick', first); rc, out = save(r, 'zzz'); assert rc != 0 and 'continues frozen change aaa' in out, out
-        rc, out = save(r, 'aaa', 1); assert rc == 0 and 'FROZEN by the record on another branch' in out, 'under its own name the other record still counts: ' + out
-        commit(r); refused(r, 'the longest record of the name says frozen', says='change aaa is FROZEN after 5')
+        patch(r); patch(r, 'docs/INDEX.md', ''.join(f'line {n}\n' for n in range(40))); reviews(r, 'aaa', 6)
+        start(r, 'fresh'); patch(r); patch(r, 'docs/INDEX.md', ''.join(f'line {n}\n' for n in range(40)))
+        out = reviews(r, 'zzz', 2); assert 'change zzz: failed fix rounds 1 of 5' in out, out
+        passes(r, 'identical work under another id')
+    finally: r.close()
+
+
+def other_branches_are_not_read(script):
+    """F1: a longer clean record under the same id on a side branch does not unfreeze; a frozen change on a branch that has not landed freezes nothing elsewhere."""
+    r = Repo(script)
+    try:
+        frozen_on_work(r)
+        start(r, 'side'); patch(r, 'a/y.py', OTHER)
+        for k in range(1, 8): reviews(r, 'aaa', 1, real=False, extra=str(k))
+        passes(r, 'the side branch has its own clean log'); assert 'aaa (alpha): 0 of 5' in status(r), status(r)
+        r.g('switch', '-q', 'work'); refused(r, 'still frozen on its own branch', says='change aaa is FROZEN after 5')
+    finally: r.close()
+
+
+def one_branch_one_change(script):
+    """F2, E9: a second id on a branch is refused; --continues carries the count; the old and the new name share it."""
+    r = Repo(script)
+    try:
+        patch(r); reviews(r, 'aaa', 4)
+        rc, out = save(r, 'zzz'); assert rc != 0 and 'one branch has one change' in out and 'aaa (3 of 5' in out and '--continues aaa' in out, out
+        text = report(('Z', 'REAL'))
+        rc, out = save_as(r, 'zzz', 'zzz_review1.md', text, 'alpha', '--continues', 'nothing'); assert rc != 0 and 'no review of that change' in out, out
+        rc, out = save_as(r, 'zzz', 'zzz_review1.md', text, 'alpha', '--continues', 'aaa'); assert rc == 0 and 'change zzz: failed fix rounds 4 of 5' in out, 'the count goes with it: ' + out
+        commit(r); assert 'aaa = zzz (alpha): 4 of 5' in status(r), status(r)
+        out = reviews(r, 'aaa', 1); assert 'change aaa: failed fix rounds 5 of 5' in out, 'the old name counts in the same place: ' + out
+        refused(r, 'frozen under either name', says='change aaa is FROZEN after 5')
+    finally: r.close()
+
+
+def a_second_id_before_the_commit(script):
+    r = Repo(script)
+    try:
+        patch(r); rc, out = save(r, 'aaa'); assert rc == 0, out
+        rc, out = save(r, 'zzz'); assert rc != 0 and 'one branch has one change' in out, 'the row is not committed yet: ' + out
+    finally: r.close()
+
+
+def continues_is_not_a_way_out(script):
+    r = Repo(script)
+    try:
+        start(r, 'old'); patch(r, 'a/y.py', OTHER); reviews(r, 'ooo', 1, real=False)
+        r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'old'); start(r, 'mine', 'main'); patch(r); reviews(r, 'aaa', 5)
+        rc, out = save_as(r, 'zzz', 'zzz_review1.md', None, 'alpha', '--continues', 'ooo'); assert rc != 0 and 'names a change of this branch' in out, 'a clean old change cannot be borrowed: ' + out
+        rc, out = save_as(r, 'ooo', 'ooo_review2.md', None, 'alpha', '--continues', 'aaa'); assert rc != 0 and 'already has reviews of its own' in out, out
+        log = r.d / 'ops/fix_rounds.csv'; log.write_text(log.read_text() + '2026-12-24,alpha,continue,,,ooo,x,aaa,\n'); commit(r, 'a hand row')
+        assert 'aaa (alpha): 4 of 5' in status(r), 'a hand row cannot swap a count for a clean one: ' + status(r)
+    finally: r.close()
+
+
+def merged_and_reverted_branches(script):
+    """F7: rows that arrive by merging another branch are not this branch's own id, and reverting that merge is not an edit of the log."""
+    r = Repo(script)
+    try:
+        start(r, 'one'); patch(r); reviews(r, 'aaa', 1)
+        start(r, 'train'); patch(r, 'a/y.py', OTHER); r.g('merge', '-q', '--no-ff', '-m', 'take one', 'one')
+        rc, out = save(r, 'ttt'); assert rc == 0, 'a merged branch does not hand over its id: ' + out
+        r.g('checkout', '-q', '--', '.'); r.g('clean', '-qfd')
+        passes(r, 'a train')
+        r.g('revert', '--no-edit', '-m', '1', 'HEAD'); passes(r, 'the change taken out of the train again')
     finally: r.close()
 
 
 def unrelated_work_is_never_joined(script):
-    """Early attack: a merged unshipped branch, one identical small hunk, a "Fixes:" trailer of an old change: none of them moves a count from one change to another."""
     r = Repo(script)
     try:
-        shared = 'import sys, os, pathlib  # shared one-line fix\n'
-        start(r, 'one'); patch(r); patch(r, 'a/shared.py', shared); reviews(r, 'aaa', 4)
-        start(r, 'two'); patch(r, 'a/y.py', OTHER); patch(r, 'a/shared.py', shared)
-        out = reviews(r, 'bbb', 1); assert 'change bbb: failed fix rounds 0 of 5' in out, 'one shared hunk: ' + out
-        start(r, 'stacked', 'one'); patch(r, 'c/z.py', OTHER)
-        out = reviews(r, 'ccc', 3); assert 'change ccc: failed fix rounds 2 of 5' in out and 'aaa (alpha): 3 of 5' in status(r), 'stacked on unshipped work: ' + out
-        passes(r, 'neither is frozen')
-        r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'one'); base = r.g('rev-parse', 'HEAD')
+        patch(r); reviews(r, 'aaa', 4)
+        r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'work'); base = r.g('rev-parse', 'HEAD')
         start(r, 'later', base); patch(r, 'c/new.py', 'def whole_new_feature(value):\n    return value * 9\n', 'feature\n\nFixes: aaa_review1:AAA1')
-        out = reviews(r, 'ddd', 1); assert 'change ddd: failed fix rounds 0 of 5' in out, 'fixing an old finding does not make new work the old change: ' + out
+        out = reviews(r, 'ddd', 1); assert 'change ddd: failed fix rounds 0 of 5' in out, 'main\'s ids are not this branch\'s, and fixing an old finding joins nothing: ' + out
     finally: r.close()
 
 
@@ -185,21 +207,19 @@ def trailers_of_a_frozen_change(script):
 
 
 def clean_reports(script):
-    """Early attack: a clean report starts the count again only for a later commit, covering every area the open rounds named."""
+    """A clean report of the same change covering every open area starts the count again."""
     r = Repo(script)
     try:
         patch(r)
         for k in range(3): reviews(r, 'aaa', 1); reviews(r, 'aaa', 1, real=False, area='beta')
         assert 'aaa (alpha, beta): 2 of 5' in status(r), 'one reviewer per area, one of them clean: ' + status(r)
-        rc, out = save(r, 'bbb', area='alpha'); assert rc == 0, out
-        rc, out = save(r, 'bbb', area='alpha'); assert rc == 0 and 'bbb: failed fix rounds 1 of 5' in out, out
-        rc, out = save(r, 'bbb', real=False); assert rc == 0, out; assert 'bbb (alpha): 1 of 5' in status(r), 'clean, but of the same commit: ' + status(r)
-        commit(r); patch(r, text=CODE + 'z = 1\n'); reviews(r, 'bbb', 1, real=False); assert 'bbb (alpha): 0 of 5' in status(r), 'clean, later, same area: ' + status(r)
-        reviews(r, 'ccc', 1); reviews(r, 'ccc', 1, area='beta'); patch(r, text=CODE + 'z = 2\n')
-        rc, out = r.save(report(area='alpha', extra='\nREAL findings: 0\nboth\n'), '--area', 'alpha', '--change', 'ccc', name='ccc_review3.md'); assert rc == 0, out
-        assert 'ccc (alpha, beta): 1 of 5' in status(r), 'clean in one of two open areas: ' + status(r)
-        rc, out = r.save(report(area='alpha', extra='\nREAL findings: 0\nboth\n'), '--area', 'beta', '--change', 'ccc', name='ccc_review3.md'); assert rc == 0, out
-        assert 'ccc (alpha, beta): 0 of 5' in status(r), 'the same clean report covers both: ' + status(r)
+        reviews(r, 'aaa', 1, real=False); assert 'aaa (alpha, beta): 0 of 5' in status(r), status(r)
+        reviews(r, 'aaa', 1); reviews(r, 'aaa', 1, area='beta')
+        text = report(area='alpha', extra='\nREAL findings: 0\nboth\n'); n = number(r, 'aaa')
+        rc, out = save_as(r, 'aaa', f'aaa_review{n}.md', text); assert rc == 0, out
+        assert 'aaa (alpha, beta): 1 of 5' in status(r), 'clean in one of two open areas: ' + status(r)
+        rc, out = save_as(r, 'aaa', f'aaa_review{n}.md', text, 'beta'); assert rc == 0, out
+        assert 'aaa (alpha, beta): 0 of 5' in status(r), 'the same clean report covers both: ' + status(r)
     finally: r.close()
 
 
@@ -209,41 +229,53 @@ def one_report_one_round(script):
         patch(r)
         for k in (1, 2, 3):
             text = report((f'A{k}', 'REAL'), extra=f'\n{k}\n')
-            for area in ('alpha', 'beta'): rc, out = r.save(text, '--area', area, '--change', 'aaa', name=f'aaa_review{k}.md'); assert rc == 0, out
+            for area in ('alpha', 'beta'): rc, out = save_as(r, 'aaa', f'aaa_review{k}.md', text, area); assert rc == 0, out
         assert 'aaa (alpha, beta): 2 of 5' in status(r), 'three reports for two areas each are two failed rounds: ' + status(r)
-        text = report(('A4', 'REAL'), extra='\n4\n'); rc, out = r.save(text, '--area', 'alpha', '--change', 'aaa', name='aaa_review4.md'); assert rc == 0, out
-        rc, out = r.save(text, '--area', 'beta', '--change', 'bbb', name='bbb_review1.md'); assert rc != 0 and 'one report is one round' in out, 'the same report under another change: ' + out
-        rc, out = r.save(text, '--area', 'beta', '--change', 'aaa', name='aaa_review5.md'); assert rc != 0 and 'one report is one round' in out, 'the same report under the next number: ' + out
-    finally: r.close()
-
-
-def a_second_area_keeps_the_commit(script):
-    """A clean report of the failed commit, saved for a second area after a new commit, did not look at the new commit."""
-    r = Repo(script)
-    try:
-        patch(r); reviews(r, 'aaa', 1); rc, out = save(r, 'aaa'); assert rc == 0, out      # the second failed round and the clean report look at the same commit
-        text = report(area='alpha', extra='\nREAL findings: 0\nsame commit\n')
-        rc, out = r.save(text, '--area', 'beta', '--change', 'aaa', name='aaa_review3.md'); assert rc == 0, out
-        patch(r, text=CODE + 'z = 1\n'); rc, out = r.save(text, '--area', 'alpha', '--change', 'aaa', name='aaa_review3.md'); assert rc == 0, out
-        assert 'aaa (alpha, beta): 1 of 5' in status(r), status(r)
+        rc, out = save_as(r, 'aaa', 'aaa_review3.md', text); assert rc != 0 and 'already logged for this area' in out, out
+        text = report(('A4', 'REAL'), extra='\n4\n'); rc, out = save_as(r, 'aaa', 'aaa_review4.md', text); assert rc == 0, out
+        rc, out = save_as(r, 'bbb', 'bbb_review1.md', text, 'beta'); assert rc != 0 and 'one report is one round' in out, 'the same report under another change: ' + out
+        rc, out = save_as(r, 'aaa', 'aaa_review5.md', text, 'beta'); assert rc != 0 and 'one report is one round' in out, 'the same report under the next number: ' + out
     finally: r.close()
 
 
 def redesign_thaws_what_it_names(script):
-    """Early attack: a redesign of an area the change merely was reviewed in, or another change's redesign, must not thaw it."""
+    """E5: only the named change, only an area with an open round, only with its own approval, and all open areas."""
     r = Repo(script)
     try:
-        start(r, 'first'); patch(r, 'a/y.py', CODE.replace('step_', 'other_step_').replace('value +', 'value -')); reviews(r, 'bbb', 6)
-        r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'first'); start(r, 'second', 'main')      # bbb's record is in the log; its code is no longer this branch's work
+        start(r, 'first'); patch(r, 'a/y.py', OTHER); reviews(r, 'bbb', 6)
+        r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'first'); start(r, 'second', 'main')
         patch(r); reviews(r, 'aaa', 1, area='beta'); reviews(r, 'aaa', 1, area='beta', real=False); reviews(r, 'aaa', 6)
-        approve(r, 'beta'); rc, out = r.fr('redesign', 'beta'); assert rc != 0 and 'no frozen change' in out, 'beta froze nothing: ' + out
-        approve(r, 'alpha'); rc, out = r.fr('redesign', 'alpha', '--change', 'aaa'); assert rc == 0 and 'thawed for aaa' in out, out
-        commit(r); out = status(r); assert 'aaa (alpha, beta): 0 of 5' in out and 'bbb (alpha): 5 of 5 failed fix rounds  FROZEN' in out, out
-        reviews(r, 'ccc', 1, area='beta'); reviews(r, 'ccc', 5)
-        approve(r, 'alpha', 'for ccc'); rc, out = r.fr('redesign', 'alpha', '--change', 'ccc'); assert rc == 0, out
-        assert 'ccc (alpha, beta): 5 of 5 failed fix rounds  FROZEN' in status(r), 'it froze with two areas open: one redesign is not enough: ' + status(r)
-        approve(r, 'beta', 'for ccc'); rc, out = r.fr('redesign', 'beta', '--change', 'ccc'); assert rc == 0, out
-        assert 'ccc (alpha, beta): 0 of 5' in status(r), status(r)
+        approve(r, 'beta', 'aaa'); rc, out = r.fr('redesign', 'beta', '--change', 'aaa'); assert rc != 0 and 'no open failed round' in out, 'beta froze nothing: ' + out
+        approve(r, 'alpha', 'aaa'); rc, out = r.fr('redesign', 'alpha', '--change', 'bbb'); assert rc != 0 and 'bbb-<n>.review.md' in out, 'another change\'s approval: ' + out
+        rc, out = r.fr('redesign', 'alpha', '--change', 'aaa'); assert rc == 0 and 'thawed for aaa' in out, out
+        rc, out = r.fr('redesign', 'alpha'); assert rc == 2, 'the change must be named: ' + out
+        commit(r); out = status(r); assert 'aaa (alpha, beta): 0 of 5' in out and 'bbb (alpha): 5 of 5 failed fix rounds  FROZEN' in out and 'redesign:' not in out, out
+        passes(r, 'an approval is no round, and the branch may still save its own id', 'main')
+        rc, out = save(r, 'aaa'); assert rc == 0, out
+        r.g('checkout', '-q', '--', '.'); r.g('clean', '-qfd')
+        start(r, 'both', 'main'); patch(r, 'c/z.py', OTHER); reviews(r, 'ccc', 1, area='beta'); reviews(r, 'ccc', 5)
+        redo(r, 'alpha', 'ccc'); assert 'ccc (alpha, beta): 5 of 5 failed fix rounds  FROZEN' in status(r), 'two areas open: one redesign is not enough: ' + status(r)
+        redo(r, 'beta', 'ccc'); assert 'ccc (alpha, beta): 0 of 5' in status(r), status(r)
+        commit(r, 'ccc redesigned'); start(r, 'spec-only', 'main'); redo(r, 'alpha', 'bbb'); commit(r, 'the redesign of bbb on its own branch')
+        rc, out = save(r, 'bbb'); assert rc == 0, 'an approval does not give the branch an id: ' + out
+    finally: r.close()
+
+
+def redesign_again_and_again(script):
+    """F4: at the limit the change goes the redesign way and carries on, as often as it takes; no kept approval is overwritten or removed."""
+    r = Repo(script)
+    try:
+        patch(r); reviews(r, 'aaa', 6)
+        redo(r, 'alpha', 'aaa', 'one'); rc, out = r.fr('redesign', 'alpha', '--change', 'aaa'); assert rc != 0, 'nothing open to thaw: ' + out
+        commit(r, 'redesign'); patch(r, text=CODE + 'z = 3  # built to the new design\n'); passes(r, 'thawed')
+        out = reviews(r, 'aaa', 1); assert 'change aaa: failed fix rounds 0 of 5' in out, 'the count starts again, under the same change: ' + out
+        reviews(r, 'aaa', 5); refused(r, 'frozen a second time')
+        rc, out = r.fr('redesign', 'alpha', '--change', 'aaa'); assert rc != 0 and 'already thawed this change once' in out, 'the old spec again: ' + out
+        redo(r, 'alpha', 'aaa', 'two'); commit(r, 'redesign two'); passes(r, 'thawed again, both approvals kept')
+        assert (r.d / 'docs/reviews/aaa-1.review.md').is_file() and (r.d / 'docs/reviews/aaa-2.review.md').is_file()
+        f = r.d / 'docs/redesign/aaa-2.review.md'; f.write_text(f.read_text() + 'edited\n'); rc, out = r.run('review.py', 'save', 'code', str(f), '--area', 'alpha')
+        assert rc != 0 and 'already holds another report' in out, 'an approval is never overwritten: ' + out
+        start(r, 'next', 'work'); f = r.d / 'docs/reviews/aaa-1.review.md'; f.write_text(f.read_text() + 'edited after saving\n'); commit(r, 'an approval edited'); refused(r, 'the kept approval must stay as saved', says='no matching approval')
     finally: r.close()
 
 
@@ -257,20 +289,24 @@ def hand_edits(script):
         with_rows(L[1:6]); commit(r, 'drop a row'); refused(r, 'a committed row deleted', says='gone or changed')
         r.g('reset', '-q', '--hard', 'HEAD~1'); with_rows([','.join(l.split(',')[:7]) for l in L[1:]]); refused(r, 'the two new fields blanked', says='gone or changed')
         with_rows([','.join(L[1].split(',')[:8])] + L[2:]); rc, out = r.check(); assert rc == 1 and 'cannot be read' in out, 'a row is 7 or 9 wide: ' + out
-        log.write_text(good); start(r, 'q', r.base); patch(r, 'a/y.py', OTHER); text = report(('Q1', 'REAL'), extra='\nnew\n'); rc, out = r.save(text, '--area', 'alpha', '--change', 'qqq', name='qqq_review1.md'); assert rc == 0, out
-        log.write_text(log.read_text().replace(log.read_text().splitlines()[-1].split(',')[8], '0' * 40 + '..' + '1' * 40)); refused(r, 'an unpushed row\'s commit edited', says='is not on this branch')
+        log.write_text(good)
+        red = r.d / 'docs/redesign'; red.mkdir(parents=True, exist_ok=True); f = red / 'zzz.review.md'; f.write_text('REAL findings: 0\n'); rc, out = r.run('review.py', 'save', 'code', str(f), '--area', 'alpha')
+        assert rc != 0 and '--change <id>' in out, 'only <change>-<n>.review.md is an approval: ' + out
+        start(r, 'q', r.base); f = r.d / 'aaa-1.review.md'; f.write_text('REAL findings: 0\n'); rc, out = r.run('review.py', 'save', 'code', str(f), '--area', 'alpha')
+        assert rc != 0 and '--change <id>' in out, 'and only under docs/redesign/: ' + out
     finally: r.close()
 
 
-def only_committed_work(script):
+def a_rewritten_history_is_a_note(script):
+    """F6: after a rebase or amend the named commit is gone; the count does not depend on it."""
     r = Repo(script)
     try:
-        (r.d / 'a').mkdir(); (r.d / 'a/x.py').write_text(CODE); log = (r.d / 'ops/fix_rounds.csv').read_text()
-        rc, out = save(r, 'aaa'); assert rc != 0 and 'commit the work' in out and 'a/x.py' in out, 'a review before its commit: ' + out
-        assert (r.d / 'ops/fix_rounds.csv').read_text() == log
-        commit(r, 'the work'); reviews(r, 'aaa', 1)
-        start(r, 'records'); r.g('checkout', 'work', '--', 'docs/reviews', 'ops/fix_rounds.csv'); commit(r)
-        refused(r, 'rows without the commit they reviewed', says='is not on this branch')
+        patch(r); reviews(r, 'aaa', 2)
+        rc, out = r.check(); assert rc == 0 and 'note' not in out, out
+        rows = (r.d / 'ops/fix_rounds.csv').read_text(); head = rows.splitlines()[-1].split(',')[8]; assert len(head) == 40, rows
+        start(r, 'picked', r.base); patch(r, msg='the same work, a new commit'); r.g('checkout', 'work', '--', 'docs/reviews', 'ops/fix_rounds.csv'); commit(r)
+        rc, out = r.check(); assert rc == 0 and 'note: the reviewed commit of 2 review row(s) is no longer on this branch' in out, out
+        assert 'aaa (alpha): 1 of 5' in status(r), status(r)
     finally: r.close()
 
 
@@ -284,10 +320,11 @@ def names_and_numbers(script):
         rc, out = r.save(text, name='work_review2.md'); assert rc != 0 and 'next report of change "work" is work_review1.md' in out, out
         for bad in ('no/slash', 'two words', ''):
             rc, out = r.save(text, '--change', bad, name='work_review1.md'); assert rc != 0 and 'say which change' in out, f'{bad!r}: {out}'
-        f = r.d / 'work_review1.md'; f.write_text(text); rc, out = r.run('review.py', 'save', 'code', str(f)); assert rc != 0 and '--change <id>' in out, 'no default, not even the branch: ' + out
+        f = r.d / 'work_review1.md'; f.write_text(text); rc, out = r.run('review.py', 'save', 'code', str(f), '--area', 'alpha'); assert rc != 0 and '--change <id>' in out, 'no default, not even the branch: ' + out
         rc, out = r.save(text, name='work_review1.md'); assert rc == 0 and 'change work' in out, out
         commit(r); rc, out = r.save(report((2, 'REAL')), name='work_review3.md'); assert rc != 0 and 'work_review2.md' in out, out
-        r.g('switch', '-q', '--detach'); rc, out = r.save(report((2, 'REAL')), '--change', '157', name='157_review1.md'); assert rc == 0 and 'change 157' in out, 'an id that is no branch: ' + out
+        rc, out = save_as(r, 'WORK', 'WORK_review2.md', report((2, 'REAL'))); assert rc == 0 and 'failed fix rounds 1 of 5' in out, 'F11: case does not make a new change: ' + out
+        commit(r); assert 'work (alpha): 1 of 5' in status(r), status(r); passes(r, 'mixed case')
     finally: r.close()
 
 
@@ -297,51 +334,27 @@ def old_rows_and_append_only(script):
     try:
         patch(r); log = r.d / 'ops/fix_rounds.csv'; reviews(r, 'aaa', 2)
         log.write_text(HEAD + ''.join(','.join(l.split(',')[:7]) + '\n' for l in log.read_text().splitlines()[1:])); r.g('commit', '-qam', 'as the old tool wrote them')
+        rc, out = save(r, 'ops-work'); assert rc != 0 and 'reviews are of aaa' in out, 'old rows fix the branch\'s id too: ' + out
         r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'work'); base = r.g('rev-parse', 'HEAD'); old = log.read_bytes()
         start(r, 'next', base); assert 'aaa (alpha): 1 of 5' in status(r), status(r)
         patch(r, 'a/y.py', OTHER); out = reviews(r, 'aaa', 1); assert 'change aaa: failed fix rounds 2 of 5' in out, out
         assert log.read_bytes().startswith(old) and len(log.read_bytes()) > len(old), 'only the end grows'
         assert len(log.read_text().splitlines()[-1].split(',')) == 9
         passes(r, 'both widths in one log', base)
-    finally: r.close()
-
-
-def the_longest_record_wins(script):
-    """One name, several logs: the log that knows most about the change decides whether it is frozen (a stale copy does not keep a redesigned change frozen; a child that went on does freeze its parent)."""
-    r = Repo(script)
-    try:
-        first = frozen_on_work(r); r.g('branch', 'stale')
-        approve(r, 'alpha'); rc, out = r.fr('redesign', 'alpha'); assert rc == 0, out
-        commit(r); patch(r, text=CODE + 'z = 3  # the new design\n'); passes(r, 'redesigned here; an older copy of the branch still says frozen')
-        start(r, 'parent'); patch(r, 'a/y.py', OTHER); reviews(r, 'ppp', 3); start(r, 'child', 'parent'); reviews(r, 'ppp', 3)
-        r.g('switch', '-q', 'parent'); refused(r, 'the child\'s longer record', says='change ppp is FROZEN after 5')
-    finally: r.close()
-
-
-def redesign_keeps_it_going(script):
-    """At the limit the change goes the redesign way and then carries on: nobody has to wait for Albert."""
-    r = Repo(script)
-    try:
-        patch(r); reviews(r, 'aaa', 6)
-        approve(r, 'alpha'); rc, out = r.fr('redesign', 'alpha'); assert rc == 0, out
-        commit(r, 'redesign'); patch(r, text=CODE + 'z = 3  # built to the new design\n'); passes(r, 'thawed')
-        out = reviews(r, 'aaa', 1); assert 'change aaa: failed fix rounds 0 of 5' in out, 'the count starts again, under the same change: ' + out
+        log.write_text(log.read_text() + '2026-12-22,alpha,thaw,,,memory/APPROVALS.md,abc\n'); assert 'aaa (alpha): 0 of 5' in r.fr('status')[1], 'the old thaw row names no change and frees the area\'s: ' + r.fr('status')[1]
     finally: r.close()
 
 
 def cannot_look_refuses(script):
-    """Killed half-way, a damaged log, a damaged log elsewhere: the tool refuses or carries on correctly, never reads "no rounds"."""
+    """Killed half-way, a damaged log, a bad base: the tool refuses or carries on correctly, never reads "no rounds"."""
     r = Repo(script)
     try:
-        frozen_on_work(r)
-        log = r.d / 'ops/fix_rounds.csv'; good = log.read_text()
-        start(r, 'broken'); log.write_text(good + 'half a row'); r.g('commit', '-qam', 'damaged log that holds the frozen reviews')
-        start(r, 'fresh'); patch(r, 'a/y.py', OTHER); r.g('branch', '-D', 'work')
-        rc, out = save(r, 'aaa', 1); assert rc != 0 and 'cannot be read' in out, 'the only record of this name is damaged: refuse: ' + out
+        patch(r); log = r.d / 'ops/fix_rounds.csv'
         rc, out = r.fr('check', '--base', 'no-such-ref'); assert rc == 1 and 'fix rounds: ok' not in out and 'Traceback' not in out, out
-        r.g('branch', '-D', 'broken'); start(r, 'again')
-        text = report((1, 'REAL')); (r.d / 'docs/reviews').mkdir(parents=True, exist_ok=True); (r.d / 'docs/reviews/again_review1.md').write_text(text)      # killed after the copy, before the row
-        rc, out = r.save(text, name='again_review1.md'); assert rc == 0 and 'logged' in out, 'run again after a kill: ' + out
+        text = report((1, 'REAL')); (r.d / 'docs/reviews').mkdir(parents=True, exist_ok=True); (r.d / 'docs/reviews/work_review1.md').write_text(text)      # killed after the copy, before the row
+        rc, out = r.save(text, name='work_review1.md'); assert rc == 0 and 'logged' in out, 'run again after a kill: ' + out
+        commit(r); good = log.read_text(); log.write_text(good + 'half a row'); commit(r, 'damaged'); rc, out = r.check(); assert rc == 1 and 'cannot be read' in out, out
+        log.write_text(good); commit(r, 'repaired'); passes(r, 'a damaged commit in between, repaired')
         log.write_bytes(b'\xff\xfe'); rc, out = r.check(); assert rc == 1 and 'Traceback' not in out, out
     finally: r.close()
 
@@ -354,6 +367,8 @@ def frozen_change_anywhere(script):
         assert 'pipeline/elsewhere.py' in out, 'the outside file itself is named: ' + out
         start(r, 'notes', 'work'); patch(r, 'memory/MEMORY.md', 'a lesson written down while the change is frozen\n')
         rc, out = r.check(); assert 'memory/MEMORY.md' not in out, 'record keeping is not a patch: ' + out
+        start(r, 'said', 'work'); patch(r, 'memory/MEMORY.md', 'x\n', 'note\n\nArea: alpha'); rc, out = r.check(); assert '(Area: alpha)' in out, out
+        start(r, 'odd', 'work'); patch(r, 'memory/MEMORY.md', 'y\n', 'note\n\nArea: nowhere'); rc, out = r.check(); assert 'which is not in ops/fix_areas.yaml' in out, out
         r.g('switch', '-q', 'work'); (r.d / 'ops/fix_areas.yaml').write_text('beta: [b/*]\n'); commit(r, 'area dropped')
         out = refused(r, 'the frozen area removed', says='gone from ops/fix_areas.yaml'); assert 'narrowed' in out, out
     finally: r.close()
@@ -367,8 +382,7 @@ def union_merge_order(script):
         r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'work')
         start(r, 'mine', base); patch(r); reviews(r, 'aaa', 6)
         start(r, 'theirs', base); patch(r, 'a/y.py', OTHER); reviews(r, 'bbb', 6)
-        approve(r, 'alpha'); rc, out = r.fr('redesign', 'alpha'); assert rc == 0 and 'thawed for bbb' in out, out
-        commit(r, 'redesign of bbb')
+        redo(r, 'alpha', 'bbb'); commit(r, 'redesign of bbb')
         r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'theirs'); r.g('switch', '-q', 'mine'); r.g('merge', '-q', '-m', 'merge main', 'main')
         rows = (r.d / 'ops/fix_rounds.csv').read_text().splitlines()
         assert ',aaa,' in rows[1] and ',redesign,' in rows[-1], 'union order: ours first, main\'s redesign last: ' + str(rows)
@@ -377,72 +391,82 @@ def union_merge_order(script):
     finally: r.close()
 
 
-SCENARIOS = [two_changes_one_area, the_limit, renamed_and_copied_branches, mostly_the_frozen_lines, a_tiny_overlap_is_not_a_continuation, follow_up_after_the_records_are_on_main,
-             another_name_on_the_same_branch, unrelated_work_is_never_joined, trailers_of_a_frozen_change, clean_reports, one_report_one_round, a_second_area_keeps_the_commit, redesign_thaws_what_it_names, hand_edits,
-             only_committed_work, names_and_numbers, old_rows_and_append_only, the_longest_record_wins, redesign_keeps_it_going, cannot_look_refuses, frozen_change_anywhere, union_merge_order]
+SCENARIOS = [two_changes_one_area, the_limit, renamed_and_child_branches, nothing_is_joined_by_content, other_branches_are_not_read, one_branch_one_change, a_second_id_before_the_commit,
+             continues_is_not_a_way_out, merged_and_reverted_branches, unrelated_work_is_never_joined, trailers_of_a_frozen_change, clean_reports, one_report_one_round, redesign_thaws_what_it_names,
+             redesign_again_and_again, hand_edits, a_rewritten_history_is_a_note, names_and_numbers, old_rows_and_append_only, cannot_look_refuses, frozen_change_anywhere, union_merge_order]
 # name -> (the text of a rule line in the script, what breaks it, the scenario that must then fail)
 MUTATIONS = {
-    'counted per area': ("return r.get('change') or key_of(r['source'])", "return r['area']", two_changes_one_area),
+    'counted per area': ("return (r.get('change') or key_of(r['source'])).lower()", "return r['area']", two_changes_one_area),
+    'case makes a new change': ("return (r.get('change') or key_of(r['source'])).lower()", "return r.get('change') or key_of(r['source'])", names_and_numbers),
     'limit one higher': ('LIMIT = 5 ', 'LIMIT = 6 ', the_limit),
     'limit one lower': ('LIMIT = 5 ', 'LIMIT = 4 ', the_limit),
-    'a second area is a second round': ("if first:\n                    t['rounds']", "if True:\n                    t['rounds']", one_report_one_round),
-    'clean covers nothing': ("t['open'] <= covered and", "True and", clean_reports),
-    'clean of the same commit': ("all(later(f, head) for f in t['failed'])", 'True', clean_reports),
-    'clean never resets': ("t['open'] <= covered and", "False and", clean_reports),
+    'an approval is a round': ('elif approval(r): continue', 'elif False: continue', redesign_thaws_what_it_names),
+    'a second area is a second round': ("if first: t['rounds']", "if True: t['rounds']", one_report_one_round),
+    'clean covers nothing': ("t['open'] <= covered: fresh(t)", "True: fresh(t)", clean_reports),
+    'clean never resets': ("t['open'] <= covered: fresh(t)", "False: fresh(t)", clean_reports),
     'clean thaws a frozen change': ("elif t['rounds'] < LIMIT and", 'elif True and', the_limit),
-    'redesign thaws every change': ('if (not named or c in named) and', 'if', redesign_thaws_what_it_names),
+    'continue carries nothing': ('out[new] = out[old]; out[old]', 'pass; out[old]', one_branch_one_change),
+    'continue row swaps a count': ('if old in out and new not in out:', 'if old in out:', continues_is_not_a_way_out),
+    'redesign thaws every change': ("if (not named or named & set(t['names'])) and", 'if', redesign_thaws_what_it_names),
+    'an old unnamed thaw row lost': ("if (not named or named & set(t['names'])) and", "if (named & set(t['names'])) and", old_rows_and_append_only),
     'redesign ignores the open areas': ("if not t['open']: fresh(t)", 'fresh(t)', redesign_thaws_what_it_names),
-    'other logs not read': ('logs.append((False, parse(text)))', 'pass', renamed_and_copied_branches),
-    'own log never preferred': ("k = (len(known[c]), here)", 'k = (0, not here)', the_longest_record_wins),
-    'shortest record trusted': ('if c not in size or k > size[c]', 'if c not in size', the_longest_record_wins),
-    'no continuation check': ("if both >= ENOUGH and both >= MOSTLY * len(seen): out.append(c)", 'pass', renamed_and_copied_branches),
-    'any overlap continues': ('MOSTLY, ENOUGH = 0.5, 4 ', 'MOSTLY, ENOUGH = 0.1, 4 ', mostly_the_frozen_lines),
-    'the whole change needed': ('MOSTLY, ENOUGH = 0.5, 4 ', 'MOSTLY, ENOUGH = 1.0, 4 ', mostly_the_frozen_lines),
-    'no floor of lines': ('MOSTLY, ENOUGH = 0.5, 4 ', 'MOSTLY, ENOUGH = 0.5, 1 ', a_tiny_overlap_is_not_a_continuation),
-    'indentation kept': ('out.add((path, l[0] + l[1:].strip()))', 'out.add((path, l))', mostly_the_frozen_lines),
-    'save does not check continuation': ("if other: raise Bad(f'this continues", "if False: raise Bad(f'this continues", another_name_on_the_same_branch),
-    'a default is guessed': ("    base = my_base(); commit", "    change = change or 'work'\n    base = my_base(); commit", names_and_numbers),
+    'merged rows are own rows': ("'rev-list', '--first-parent', '--no-merges',", "'rev-list',", merged_and_reverted_branches),
+    'uncommitted rows are not own': ("own = added(rs, log_at('HEAD') or [])", 'own = []', a_second_id_before_the_commit),
+    'an approval names the branch': ("('review', 'continue') and not approval(r)", "('review', 'continue')", redesign_thaws_what_it_names),
+    'one branch, many ids': ("elif have and c not in have:", "elif False:", one_branch_one_change),
+    'continues anything': ("if old not in t: raise Bad(", "if False: raise Bad(", one_branch_one_change),
+    'continues over own reviews': ("if c in t and t[c] is not t[old]: raise", "if False: raise", continues_is_not_a_way_out),
+    'continues another branch': ("if have and not any(t.get(h) is t[old] for h in have): raise", "if False: raise", continues_is_not_a_way_out),
     'any id accepted': ("if not re.fullmatch(r'[A-Za-z0-9._-]+', change): raise", "if False: raise", names_and_numbers),
-    'a second save claims the new commit': ("if same: commit = same[0]['commit'] or commit", 'pass', a_second_area_keeps_the_commit),
+    'a default is guessed': ("        if not re.fullmatch(r'[A-Za-z0-9._-]+', change)", "        change = change or 'work'\n        if not re.fullmatch(r'[A-Za-z0-9._-]+', change)", names_and_numbers),
     'any report name': ("if not m: raise Bad(f'the report of change", "if not m: m = re.match('(1)', '1')\n        if False: raise Bad(f'the report of change", names_and_numbers),
-    'any number': ("if not same and int(m.group(1)) != max(used, default=0) + 1: raise", "if False: raise", names_and_numbers),
-    'same report twice': ("raise Bad('this report is already logged under another name", "print('this report is already logged under another name", one_report_one_round),
-    'uncommitted work accepted': ("if dirty: raise Bad(", "if False: raise Bad(", only_committed_work),
-    'commit need not be on the branch': ("or not is_ancestor(head, 'HEAD'): bad.append", "or False: bad.append", only_committed_work),
-    'change column not checked': ("elif not re.fullmatch(re.escape(r['change'])", "elif False and not re.fullmatch(re.escape(r['change'])", hand_edits),
-    'history not compared': ("if any(tuple(r.values()) not in now for r in held):", "if False:", hand_edits),
-    'branch rows not carried': ("carried = {change_of(r) for r in new if", "carried = {change_of(r) for r in [] if", renamed_and_copied_branches),
+    'any number': ("and int(m.group(1)) != max(used, default=0) + 1: raise", "and False: raise", names_and_numbers),
+    'same report twice in one area': ("raise Bad('this report is already logged for this area')", "print('this report is already logged for this area')", one_report_one_round),
+    'same report under another change': ("raise Bad('this report is already logged under another change", "print('this report is already logged under another change", one_report_one_round),
+    'any file is an approval': ("yes = re.fullmatch(r'(.+)-\\d+\\.review\\.md', src.name)", "yes = re.fullmatch(r'(.+?)(-\\d+)?\\.review\\.md', src.name)", hand_edits),
+    'an approval from anywhere': ("and src.resolve().parent == (ROOT / REDESIGN).resolve()", "", hand_edits),
+    'approval overwritten': ("raise Bad(f'{REVIEWS}/{src.name} already holds", "print(f'{REVIEWS}/{src.name} already holds", redesign_again_and_again),
+    'any change\'s approval': ("change_of(r) in names:", "approval(r):", redesign_thaws_what_it_names),
+    'edited approval accepted': ("if f.is_file() and file_sha(f) == r['sha'] and approved", "if f.is_file() and approved", redesign_again_and_again),
+    'thaw with nothing open': ("if not t or area not in t['open']: raise", "if not t: raise", redesign_thaws_what_it_names),
+    'one spec thaws twice': ("raise Bad('this spec already thawed", "print('this spec already thawed", redesign_again_and_again),
+    'history not compared': ("if any(tuple(r.values()) not in now for r in held_rows):", "if False:", hand_edits),
+    'a damaged commit stops the branch': ("except (Bad, csv.Error): continue      # a log", "except ZeroDivisionError: continue      # a log", cannot_look_refuses),
+    'change column not checked': ("elif not re.fullmatch(re.escape(c) + r'_review", "elif False and not re.fullmatch(re.escape(c) + r'_review", hand_edits),
+    'no note for a gone commit': ("if gone: print(", "if False: print(", a_rewritten_history_is_a_note),
+    'merged branches not carried': ("carried = {change_of(r) for r in new if", "carried = {change_of(r) for r in [] if", renamed_and_child_branches),
     'trailers of a frozen change ignored': ("if not why and ch in named:", "if False:", trailers_of_a_frozen_change),
     'only the areas are frozen': ("why = ', '.join([f for f in files if f and not f.startswith(RECORDS)][:3]) if ch in cold else ''",
                                   "why = ', '.join([f for f in files if f.startswith(('a/', 'c/'))][:3]) if ch in cold else ''", frozen_change_anywhere),
     'records count as patches': ("if f and not f.startswith(RECORDS)][:3]", "if f][:3]", frozen_change_anywhere),
+    'area trailer ignored': ("if not why and set(said) & areas_:", "if False:", frozen_change_anywhere),
+    'unknown area trailer': ("if a not in ar: bad.append", "if False: bad.append", frozen_change_anywhere),
     'gone area silent': ("for a in areas_ - set(ar): bad.append", "for a in []: bad.append", frozen_change_anywhere),
-    'damaged record elsewhere skipped': ('if any(k in text for k in keys): raise', 'if False: raise', cannot_look_refuses),
     'traceback instead of a refusal': ('except (Bad, OSError, UnicodeError, csv.Error) as e: print(', 'except Bad as e: print(', cannot_look_refuses),
 }
 
 
-def test_two_unrelated_changes_in_one_area(): two_changes_one_area(SCRIPT)
-def test_five_failed_rounds_freeze_the_change(): the_limit(SCRIPT)
-def test_renaming_or_copying_the_branch(): renamed_and_copied_branches(SCRIPT)
-def test_mostly_the_frozen_lines(): mostly_the_frozen_lines(SCRIPT)
-def test_a_tiny_overlap(): a_tiny_overlap_is_not_a_continuation(SCRIPT)
-def test_follow_up_after_the_records_are_on_main(): follow_up_after_the_records_are_on_main(SCRIPT)
-def test_another_name_on_the_same_branch(): another_name_on_the_same_branch(SCRIPT)
+def test_two_changes_one_area(): two_changes_one_area(SCRIPT)
+def test_the_limit(): the_limit(SCRIPT)
+def test_renamed_and_child_branches(): renamed_and_child_branches(SCRIPT)
+def test_nothing_is_joined_by_content(): nothing_is_joined_by_content(SCRIPT)
+def test_other_branches_are_not_read(): other_branches_are_not_read(SCRIPT)
+def test_one_branch_one_change(): one_branch_one_change(SCRIPT)
+def test_a_second_id_before_the_commit(): a_second_id_before_the_commit(SCRIPT)
+def test_continues_is_not_a_way_out(): continues_is_not_a_way_out(SCRIPT)
+def test_merged_and_reverted_branches(): merged_and_reverted_branches(SCRIPT)
 def test_unrelated_work_is_never_joined(): unrelated_work_is_never_joined(SCRIPT)
 def test_trailers_of_a_frozen_change(): trailers_of_a_frozen_change(SCRIPT)
 def test_clean_reports(): clean_reports(SCRIPT)
 def test_one_report_one_round(): one_report_one_round(SCRIPT)
-def test_a_second_area_keeps_the_commit(): a_second_area_keeps_the_commit(SCRIPT)
 def test_redesign_thaws_what_it_names(): redesign_thaws_what_it_names(SCRIPT)
+def test_redesign_again_and_again(): redesign_again_and_again(SCRIPT)
 def test_hand_edits(): hand_edits(SCRIPT)
-def test_only_committed_work(): only_committed_work(SCRIPT)
+def test_a_rewritten_history_is_a_note(): a_rewritten_history_is_a_note(SCRIPT)
 def test_names_and_numbers(): names_and_numbers(SCRIPT)
 def test_old_rows_and_append_only(): old_rows_and_append_only(SCRIPT)
-def test_the_longest_record_wins(): the_longest_record_wins(SCRIPT)
-def test_redesign_then_carry_on(): redesign_keeps_it_going(SCRIPT)
 def test_cannot_look_refuses(): cannot_look_refuses(SCRIPT)
-def test_a_frozen_change_takes_no_patch_anywhere(): frozen_change_anywhere(SCRIPT)
+def test_frozen_change_anywhere(): frozen_change_anywhere(SCRIPT)
 def test_union_merge_order(): union_merge_order(SCRIPT)
 
 
