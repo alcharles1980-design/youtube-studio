@@ -51,11 +51,14 @@ fi
 git -c push.negotiate=true push -q origin "$branch" 2>&1 | tail -2 || true
 if [ "$(git rev-parse HEAD)" != "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" ]; then echo "step_done: push did not reach origin" >&2; exit 1; fi
 # stage times (scripts/stagetime.py, an untracked log): close this agent's run, open and close stage rows from the status boxes of every video this
-# step touched, the video of a video/ branch and every video with a row still open. A timing problem never fails a step.
+# step touched, the video of a video/ branch and every video with a row still open. Timing is advisory (docs/STAGE_TIMES.md): a problem is one
+# warning line, the step is never failed, and the call is given 60 s at most.
 if [ -f scripts/stagetime.py ]; then
   vids=$(git log -1 --name-only --pretty=format: | sed -n 's#^content/\(2[^/]*\)/.*#\1#p' | sort -u)
   # shellcheck disable=SC2086
-  python3 scripts/stagetime.py sync $vids --branch --who "$agent" >/dev/null || echo "step_done: stage times not recorded (run: python3 scripts/stagetime.py sync --branch)" >&2
+  timeout "${YS_STAGETIME_HOOK_S:-60}" python3 scripts/stagetime.py sync $vids --branch --who "$agent" >/dev/null || echo "step_done: stage times not recorded (run: python3 scripts/stagetime.py sync --branch)" >&2
+else
+  echo "step_done: stage times not recorded (scripts/stagetime.py is missing)" >&2
 fi
 echo "step_done: $branch at $(git rev-parse --short HEAD), pushed; state, session file and agent cards current"
 python3 scripts/pm.py check 2>&1 | tail -1
