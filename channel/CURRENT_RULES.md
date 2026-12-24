@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 353. Left out on purpose: 11. Could not place: 8.
+Rules: 355. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -161,7 +161,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 67 rules)
+(key `pictures`; 68 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -227,6 +227,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - Each chapter: bridge line in, a late step ... -> CL:[Before the render]
 - Delivers points in the order promised, each with ... -> CL:[Body]
 - Every number is right, dated and sourced; every ... -> CL:[Body]
+- "yes, you can work on that provision for ... -> PP:[]
 - rows 10-11 in one command, python3 pipeline/qa/pictures_pack.py content/<folder> ... -> PP:[Phase 3. Pictures]
 - step 8b, before row 10. -> PP:[Phase 3. Pictures]
 
@@ -354,7 +355,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 47 rules)
+(key `every`; 48 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -385,6 +386,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - No investment advice, ever: explain, never tell people ... -> CL:[Channel]
 - One written form, for every box of his ... -> CL:[Albert's word on]
 - these are the gating approvals. His other yeses ... -> EN:[Albert's five approvals]
+- "yes, you can work on that provision for ... -> EN:[Albert's five approvals]
 - the Claude Code hooks, publish_guard.py included, did not ... -> EN:[The brakes (the]
 - python3 scripts/review.py launch|save counts the scored rounds from ... -> EN:[The brakes (the]
 - continuity/PROTOCOL.md now says a session schedules its own ... -> EN:[Running without anyone]

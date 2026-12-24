@@ -15,6 +15,8 @@ numbers match `channel/QUALITY_STANDARD.md`. The bar is `channel/BENCHMARK.md`; 
 
 Everything else Claude does and records in the repo, the same day.
 
+(Dated line, 23 Dec 2026 ET; Albert, 23 Dec 2026 21:30 ET: "yes, you can work on that provision for the first version." For a new video, approval 1 above (topic, title and angle) is given by his topic message (a company name plus content type or objective), through to the first version: the showrunner runs `python3 scripts/approve.py record content/<folder> --box "yes to the topic, title A and the angle" --words "<his topic message, exactly>" --source "Albert's topic message, <chat, date, time ET>; standing decision of 23 Dec 2026 21:30 ET"` once the three research-gate boxes above it are ticked (run earlier, it refuses), sends him the outline for information, and does not wait. Do not run `approve.py ask` for this box; until the command has run, `engine.py next` still stops at it. Approvals 2 to 5 are unchanged; the title choice at upload, upload and publish, spend above the caps and his review of the first version stay his.)
+
 
 (Added 14 Dec 2026, setup review: these are the five gating approvals. The template also holds other yeses of his: the gate 4 decision after three scored rounds, the joined voice while it is a trial, the media and GitHub clear-outs (18c, 18d), the A/B start and his numbers after the upload. About thirteen touches a video in all.)
 

@@ -102,6 +102,8 @@ the template) are changed on their own small branch and merged before the other 
 
 (Added 14 Dec 2026, setup review: these are the gating approvals. His other yeses are listed in `channel/PRODUCTION_PROCESS.md` under "Albert approves five times". The opening test is status section 4b, straight after gate 4. When he answers, the word is recorded with `scripts/approve.py record` (usage at the top of `content/_template/status.md`).)
 
+(Dated line, 23 Dec 2026 ET; Albert, 23 Dec 2026 21:30 ET: "yes, you can work on that provision for the first version." For a new video, his topic message (a company name plus content type or objective) is his yes for the "Topic, title, angle" row below, through to the first version: the showrunner runs `python3 scripts/approve.py record content/<folder> --box "yes to the topic, title A and the angle" --words "<his topic message, exactly>" --source "Albert's topic message, <chat, date, time ET>; standing decision of 23 Dec 2026 21:30 ET"` once the three research-gate boxes above it are ticked (run earlier, it refuses), sends him the outline for information, and does not wait. Do not run `approve.py ask` for this box; until the command has run, `engine.py next` still stops at it. The other four approvals are unchanged; the title choice at upload, upload and publish, spend above the caps and his review of the first version stay his.)
+
 | Approval (box) | Send | Ask |
 |---|---|---|
 | Topic, title, angle | the verdict and best rival video, title A and B, both thumbnail ideas, our angle (research skill, step 6) | "Go with this topic and title A?" |
