@@ -6,7 +6,7 @@
   python3 pipeline/cloud_checks.py pictures content/<folder>     media fetch, pictures pack, note / OCR / legibility checks
   options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (pay for it again on purpose)  --timeout S  --flavor F
 
-Exit: 0 passed, 1 the check failed, 2 no verdict (refused, or the job broke), 3 still running: run the SAME command again (it polls that job; it never launches another).
+Exit: 0 passed, 1 the check failed, 2 no verdict (refused, or the job broke), 3 still running: run the SAME command again, without --again (it polls that job; it never launches another).
 One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 A suite or tests job prints its result in its own log (no dataset commit: the hub allows 128 an hour); this reads it there. Pictures, and a job without the nonce label, save it to the dataset (a run of the older program: docs/CLOUD_CHECKS.md).
 Each job has a timeout; its worst case (price x timeout) must be under $0.50. The job's program is pipeline/cloudjobs/run_check.py."""
@@ -14,7 +14,6 @@ import argparse, base64, contextlib, gzip, hashlib, json, os, pathlib, re, secre
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
-os.environ['HF_HUB_DISABLE_XET'] = '1'      # before huggingface_hub is imported: the xet download is native code that a time limit cannot cut; plain HTTP can be
 import paidjob
 import ci_shards      # CI's own split and its own "every file ran in exactly one shard" verdict (one shard logic)
 
@@ -39,6 +38,7 @@ POLL = 15
 NONCE_LABEL = 'ys_nonce'      # on the job: its result is in its log, between markers that carry this value
 HUB_LIMIT = 90      # seconds ONE call to the hub (the job, its log, the launch) may take: the hub's client has no time limit of its own (httpx timeout=None)
 GIT_LIMIT = 120      # seconds one git command may take (ls-remote and fetch ask GitHub)
+PACK_TIMES = 10      # a pictures pack, all its files together: PACK_TIMES x HUB_LIMIT seconds
 LOG_TRIES = ((0, None), (2, None), (6, 3000))      # (seconds to wait first, last N lines or all): a fetch can stop early, and a job's last lines can lag its end
 
 
@@ -185,14 +185,20 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         for job in jobs:      # a lost record (fresh clone): the job on the hub is taken over, not paid again
             if job.id not in known and not (o.again and paidjob.stage_of(job) in paidjob.TERMINAL):
                 with time_limit(f'the job {job.id}'): paidjob.adopt(api, job, **common)
-        mine = [r for r in paidjob.records(KIND, video) if r['key'] == key]
         launched = lambda r: (re.search(r'-(\d{8}T\d{6})-[0-9a-f]+$', r['tag']) or [None, ''])[1]      # the launch time the tag carries (an adopted job keeps its run's tag), not when THIS clone made the record
+        while True:
+            mine = [r for r in paidjob.records(KIND, video) if r['key'] == key and (r.get('job_id') or r['state'] == 'open')]      # a closed record that never had a job (refused at creation, an abandoned launch) is not a run: it must not stand in front of one
+            cut = [r for r in mine if launched(r) == max(map(launched, mine)) and r['state'] == 'open' and not r.get('job_id')]
+            if not cut: break
+            for r in cut:      # settled before the pick: its job is adopted, or it is closed as never launched (then it is no run), or paidjob stops here
+                with time_limit(f"the job of run {r['tag']}", 2): paidjob.resolve(api, r)
         last = max(mine, key=launched) if mine else None
         tied = [r for r in mine if launched(r) == launched(last)] if last else []
         if len(tied) > 1: last = only_run(api, tied, o.again, what)
         if last and last['state'] == 'open':
             with time_limit(f"the job of run {last['tag']}", 2): last = paidjob.resolve(api, last)
-        if last and last.get('stage') != 'NEVER_LAUNCHED':
+        if last:
+            close_superseded(api, [r for r in mine if launched(r) < launched(last)], last)
             running = last['state'] == 'open' and last['stage'] not in paidjob.TERMINAL
             if running or not o.again: return last
         from huggingface_hub import get_token
@@ -214,18 +220,28 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
 
 
 def only_run(api, tied, again, what):
-    """runs of this key whose tags carry the same, newest, launch second: which is newer cannot be told, and no order of records or of the hub's list may decide it.
-    -> the only one that ever had a job (or None); with --again, None once all have ended (a new launch is then newer than both); else NoVerdict"""
+    """runs of this key whose tags carry the same, newest, launch second (each with a job): which is newer cannot be told, and no order of records or of the hub's list may decide it.
+    -> with --again, None once all have ended (a new launch is then newer than all of them); else NoVerdict"""
     real = []
     for r in tied:
         if r['state'] == 'open':
             with time_limit(f"the job of run {r['tag']}", 2): r = paidjob.resolve(api, r)
-        if r.get('stage') != 'NEVER_LAUNCHED': real.append(r)
-    if len(real) < 2: return real[0] if real else None
+        real.append(r)
     running = any(r['state'] == 'open' and r['stage'] not in paidjob.TERMINAL for r in real)
     if again and not running: return None
     named = ' and '.join(f"run {r['tag']} (job {r.get('job_id')})" for r in sorted(real, key=lambda r: r['tag']))
     raise NoVerdict(f"no verdict: {named} of {what} were launched in the same second, so which is newer cannot be told. " + ('Wait for them to end, then add --again' if running else 'Add --again') + ' to launch a new run, which decides.')
+
+
+def close_superseded(api, older, last):
+    """an older run of this check that ended well and was never fetched is never read again: left open, a later text of the job program was refused with "fetch it". It is closed here.
+    Tidying only: a hub that does not answer about an older run never holds back the verdict of the run that stands."""
+    for r in older:
+        if r['state'] != 'open' or not r.get('job_id'): continue      # no job: paidjob.resolve would STOP on a cut launch; that record is left to `abandon`
+        try:
+            with time_limit(f"the job of run {r['tag']}", 2): r = paidjob.resolve(api, r)
+        except (Exception, HubSilent): continue
+        if r['state'] == 'open' and r['stage'] == 'COMPLETED': paidjob._close(r, 'COMPLETED', reason=f"superseded by run {last['tag']}")
 
 
 def job_source(): return (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
@@ -268,6 +284,11 @@ def launch_shards(api, o, sha, branch, url):
     return out
 
 
+def say(o, text):
+    """print a message of this command. With --again, "the same command" would launch (and pay for) a new job once the run has ended: every such advice says to leave it off"""
+    print(str(text).replace('the same command again', 'the same command again without --again') if o.again else text)
+
+
 def merge(files, results, n):
     """-> fault lines: every job reported, and every test file ran in exactly one (from what each job's tests/check_repo.py says it RAN). The judge is CI's: ci_shards.verify."""
     faults = [f'no result from shard {i} of {n}' for i in range(1, n + 1) if f'suite-{i}of{n}' not in results]
@@ -286,7 +307,7 @@ def suite_in_shards(api, o):
     done = [(wait(api, rec, max(0, end - time.time())), rec, check) for rec, check in jobs]
     running = [check for d, _, check in done if d is None]
     if running:
-        print(f'STILL RUNNING: {len(running)} of {n} shards ({", ".join(running)}). Run the same command again; it does not launch another.'); return 3
+        say(o, f'STILL RUNNING: {len(running)} of {n} shards ({", ".join(running)}). Run the same command again; it does not launch another.'); return 3
     results, folders, recs, broken = {}, {}, [], []
     for d, _, check in done:
         try: results[check], folders[check] = collect(api, d, check, sha)
@@ -302,10 +323,11 @@ def suite_in_shards(api, o):
     top = sorted(results.items(), key=lambda kv: -kv[1]['seconds'])[:1]
     whole = dict(commit=sha, check='suite', ok=ok, shards=n, durations=ran, faults=faults, cost_usd=round(cost, 4), slowest_job_seconds=top[0][1]['seconds'] if top else None)
     f = ROOT / 'WORK/cloud_checks/checks' / sha / 'suite/result.json'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(whole, indent=1))
-    for x in faults: print('  ' + x)
+    for x in faults: say(o, '  ' + x)
     verdict = 'PASS' if ok else 'FAIL' if failed else 'NO VERDICT (a shard gave none or the files do not add up; run the same command again first, it costs nothing; --again only if it stays so)'
+    earlier = sum(1 for r in recs if r.get('actual_usd') is None and r.get('actual_written'))
     slow = f'; slowest job {top[0][0]} {top[0][1]["seconds"] / 60:.1f} min' if top else ''
-    print(f'SUITE {verdict}: commit {sha[:12]}, {len(ran)} of {len(files_at(sha))} test files in {n} jobs{slow}; this call took {(time.time() - t0) / 60:.1f} min; ${cost:.4f}')
+    say(o, f'SUITE {verdict}: commit {sha[:12]}, {len(ran)} of {len(files_at(sha))} test files in {n} jobs{slow}; this call took {(time.time() - t0) / 60:.1f} min; ${cost:.4f}' + (f' plus {earlier} jobs booked earlier, in sessions/costs.csv' if earlier else ''))
     return 0 if ok else 1 if failed else 2
 
 
@@ -332,18 +354,20 @@ class HubSilent(BaseException):      # not an Exception: a broad `except Excepti
 
 
 @contextlib.contextmanager
-def time_limit(what, times=1):
+def time_limit(what, times=1, words='no answer'):
     """one call to the hub ends in HUB_LIMIT seconds (YS_HUB_LIMIT) or raises HubSilent. Main thread on a system with SIGALRM; elsewhere it runs unlimited, as before.
-    Limits nest: an inner one puts the outer one's remaining time back when it ends."""
+    Limits nest: an inner one never outlasts the outer one, and puts the outer one's remaining time back when it ends."""
     seconds = times * max(1, int(os.environ.get('YS_HUB_LIMIT') or HUB_LIMIT))
     if not hasattr(signal, 'SIGALRM') or threading.current_thread() is not threading.main_thread():
         yield; return
-    def stop(*_): raise HubSilent(f'{what}: no answer in {seconds} s')
-    old = signal.signal(signal.SIGALRM, stop); outer = signal.alarm(seconds); t0 = time.time()
+    def stop(*_): raise HubSilent(f'{what}: {words} in {seconds} s')
+    old = signal.signal(signal.SIGALRM, stop); t0 = time.monotonic()      # setitimer, not alarm: whole seconds, put back after each short inner call, cut a total early or never
+    outer = signal.setitimer(signal.ITIMER_REAL, seconds)[0]
+    if outer and outer <= seconds: signal.signal(signal.SIGALRM, old); signal.setitimer(signal.ITIMER_REAL, outer)      # the outer limit ends first: its alarm and its words stand
     try: yield
     finally:
-        signal.alarm(0); signal.signal(signal.SIGALRM, old)
-        if outer: signal.alarm(max(1, int(outer - (time.time() - t0))))      # the outer limit goes on
+        signal.setitimer(signal.ITIMER_REAL, 0); signal.signal(signal.SIGALRM, old)
+        if outer: signal.setitimer(signal.ITIMER_REAL, max(0.001, outer - (time.monotonic() - t0)))      # the outer limit goes on
 
 
 def nonce_of(api, rec):
@@ -378,11 +402,11 @@ def read_block(lines, tag, nonce):
 
 
 def settle(rec, stage):
-    """the result of this run has been read: close its record; one closed earlier as holding none (NO_OUTPUT, on a wrong answer) says so no longer"""
+    """the result of this run has been read: close its record; one closed earlier on a wrong answer (NO_OUTPUT: holding none; DELETED: one 404, and the hub shows the job) says so no longer"""
     with paidjob.locked():
         r = paidjob.find(tag=rec['tag']) or rec
         if r['state'] == 'open': paidjob.done(r)
-        elif r.get('stage') == 'NO_OUTPUT': r.update(stage=stage or 'COMPLETED', fetched=True, reason=''); paidjob.save(r)
+        elif r.get('stage') == 'NO_OUTPUT' or (r.get('stage') == 'DELETED' and stage == 'COMPLETED'): r.update(stage=stage or 'COMPLETED', fetched=True, reason=''); paidjob.save(r)
 
 
 def unbound(res, rec, check, sha, stage):
@@ -396,14 +420,14 @@ def unbound(res, rec, check, sha, stage):
 
 def collect_log(api, rec, nonce, check, sha, folder, stage):
     """the result of a job that printed it -> (result, folder). Reads only; a run is never closed as empty from here, because a short read looks the same."""
-    lines = []; why = ''
+    lines = []; why = ''; refused = False      # refused: a whole result was read and may not stand, so reading again gives the same
     for pause, last in LOG_TRIES:
         time.sleep(pause * float(os.environ.get('YS_LOG_PAUSE', '1')))
         try:
             with time_limit(f"the log of job {rec['job_id']}"): lines = [str(l).rstrip() for l in api.fetch_job_logs(job_id=rec['job_id'], **({'tail': last} if last else {}))]
-        except (Exception, HubSilent) as e: why = f'the job log could not be fetched ({type(e).__name__})'; continue
-        res, why, at = read_block(lines, rec['tag'], nonce)
-        if res and (why := unbound(res, rec, check, sha, stage)): res = None
+        except (Exception, HubSilent) as e: why = f'the job log could not be fetched ({type(e).__name__})'; refused = False; continue
+        res, why, at = read_block(lines, rec['tag'], nonce); refused = False
+        if res and (why := unbound(res, rec, check, sha, stage)): res = None; refused = stage in paidjob.TERMINAL
         if res:
             folder.mkdir(parents=True, exist_ok=True)
             paidjob.atomic(folder / 'log.txt', '\n'.join(lines[:at]) + '\n')
@@ -411,8 +435,9 @@ def collect_log(api, rec, nonce, check, sha, folder, stage):
             settle(rec, stage)
             return res, folder
     tail = '\n  '.join(l[:300] for l in lines[-30:] if not l.startswith((nonce, 'YS-RESULT-')))      # the marker lines carry the nonce: not repeated in a message people paste
-    raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}): {why}. Run the same command again: reading the log costs nothing and launches nothing. "
-                    f"Last job log lines:\n  {tail}\nIf the job itself broke (the lines say why), fix the cause and add --again to launch a new one.")
+    head = f"run {rec['tag']} (job {rec['job_id']}, {stage}): {why}. "      # the stage the hub gives now: the record may hold an old answer
+    if refused or rec.get('abandoned'): raise NoVerdict(head + ('' if refused else 'This run was abandoned. ') + f"Reading it again gives the same: fix the cause, then add --again to launch a new one. Last job log lines:\n  {tail}")
+    raise NoVerdict(head + f"Run the same command again: reading the log costs nothing and launches nothing. Last job log lines:\n  {tail}\nIf the job itself broke (the lines say why), fix the cause and add --again to launch a new one.")
 
 
 def collect(api, rec, check, sha):
@@ -433,9 +458,14 @@ def collect(api, rec, check, sha):
         gone = True
     if not gone:
         shutil.rmtree(base / d / 'pack', ignore_errors=True)
-        for name in res.get('pack') or []:      # only this run's files, one by one: snapshot_download answers an unreachable hub with the folder as it is
-            try: get(name)
-            except Exception as e: raise NoVerdict(f"the pictures of run {rec['tag']} could not all be fetched ({name}: {type(e).__name__}): run the same command again (nothing is launched)")
+        names = res.get('pack') or []
+        print(f"pictures pack of run {rec['tag']}: fetching {len(names)} files one at a time", flush=True)
+        with time_limit('the pictures pack, all its files together', PACK_TIMES, 'not finished'):
+            for name in names:      # only this run's files, one by one: snapshot_download answers an unreachable hub with the folder as it is
+                try: get(name)
+                except Exception as e:
+                    if _missing(e): raise NoVerdict(f"the result of run {rec['tag']} lists {name} and the dataset does not hold it, so asking again cannot bring it: add --again to launch a new run")
+                    raise NoVerdict(f"the pictures of run {rec['tag']} could not all be fetched ({name}: {type(e).__name__}): run the same command again (nothing is launched)")
         settle(rec, stage)
         return res, base / d
     if rec['state'] == 'open' and rec['stage'] == 'COMPLETED' and stage == 'COMPLETED': paidjob.done(rec, False, 'the job completed but left no result')      # only when the hub itself showed the job, without a nonce label
@@ -446,10 +476,16 @@ def collect(api, rec, check, sha):
     raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result. Last job log lines:\n  " + '\n  '.join(str(l).rstrip() for l in lines) + '\nFix the cause, then add --again to launch a new one.')
 
 
+def booked(rec):
+    """the money of this run for a verdict line. A record taken over after its ACTUAL row was written holds no amount: that is not $0"""
+    if rec.get('actual_usd') is None and rec.get('actual_written'): return 'cost booked earlier, in sessions/costs.csv'
+    return f"${rec.get('actual_usd') or 0:.4f}"
+
+
 def report(res, rec, folder):
     """print the verdict and the failing lines -> exit code"""
     verdict = 'PASS' if res['ok'] else 'NO VERDICT (setup failed; add --again)' if res.get('error') else 'FAIL'
-    print(f"{verdict}: {res['check']} of commit {res['commit'][:12]} (job {rec['job_id']}, {res['seconds']:.0f} s in the job, ${rec.get('actual_usd') or 0:.4f})")
+    print(f"{verdict}: {res['check']} of commit {res['commit'][:12]} (job {rec['job_id']}, {res['seconds']:.0f} s in the job, {booked(rec)})")
     if res.get('error'): print('  ' + res['error'])
     for s in res['steps']:
         print(f"  {'ok  ' if s['ok'] else 'FAIL'} {s['name']} ({s['seconds']:.0f} s)")
@@ -468,9 +504,10 @@ def main(argv, api=None):
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
     o = a.parse_args(argv)
     limit = os.environ.get('YS_HUB_LIMIT')
-    if limit and not (limit.isdigit() and int(limit) > 0): print(f'no verdict: YS_HUB_LIMIT={limit!r} must be a whole number of seconds above 0'); return 2
+    if limit and not (re.fullmatch(r'[0-9]{1,5}', limit) and int(limit) > 0): print(f'no verdict: YS_HUB_LIMIT={limit!r} must be a whole number of seconds above 0'); return 2
     try:
         if api is None:
+            os.environ['HF_HUB_DISABLE_XET'] = '1'      # before huggingface_hub is first imported, and only in this command (a cloud render imports this file): xet downloads are native code; plain HTTP is what the limits were tried on
             from huggingface_hub import HfApi
             api = HfApi()
         if o.mode == 'suite' and o.shards != 1:
@@ -479,15 +516,15 @@ def main(argv, api=None):
         rec, check, sha = launch(api, o)
         done = wait(api, rec, o.wait)
         if done is None:
-            print(f"STILL RUNNING: job {rec['job_id']} (run {rec['tag']}). Run the same command again; it does not launch another."); return 3
+            say(o, f"STILL RUNNING: job {rec['job_id']} (run {rec['tag']}). Run the same command again; it does not launch another."); return 3
         res, folder = collect(api, done, check, sha)
         return report(res, paidjob.find(tag=done['tag']) or done, folder)
-    except NoVerdict as e: print(e); return 2
-    except paidjob.Stop as e: print(e); return 2      # the money guard, the off switch, a launch that needs a human: no verdict, never "the check failed"
+    except NoVerdict as e: say(o, e); return 2
+    except paidjob.Stop as e: say(o, e); return 2      # the money guard, the off switch, a launch that needs a human: no verdict, never "the check failed"
     except SystemExit: raise
-    except HubSilent as e: print(f'no verdict (the hub is silent: {e}). Run the same command again: a job that exists is adopted, not relaunched; nothing is launched twice.'); return 2
+    except HubSilent as e: say(o, f'no verdict (the hub is silent: {e}). Run the same command again: a job that exists is adopted, not relaunched; nothing is launched twice.'); return 2
     except Exception as e:
-        print(f'no verdict ({type(e).__name__}: {str(e)[:200]}). Run the same command again: a job that exists is adopted, not relaunched.'); return 2
+        say(o, f'no verdict ({type(e).__name__}: {str(e)[:200]}). Run the same command again: a job that exists is adopted, not relaunched.'); return 2
 
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))
