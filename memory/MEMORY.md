@@ -128,6 +128,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A test named after a stop must run the real entry and see that nothing is launched; a source test or a call of the check function alone stays green when the exit is gone _(ops/tail-fast, unknown)_
 - 2026-12-24 · A test helper that reads one line of a child's output fails in file order when an earlier test leaves a stale lock notice: read until the expected line, and run a test file under pytest order too _(ops/tail-fast, unknown)_
 - 2026-12-24 · Break a guard only in a safe_run copy, never as root in a work copy _(ops/tail-fast, unknown)_
+- 2026-12-24 · A command printed in a stop message is code: a test that only asserts it is printed passes while it cannot work. Build all of them in one function from the paths of the case, and have one table test run each printed command and ask the same check again, with a words-only row wherever no command can help. _(ops/tail-fast, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
