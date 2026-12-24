@@ -41,7 +41,7 @@ class HfApi:
     def inspect_job(self, *, job_id):
         for j in _load('jobs.json', []):
             if j['id'] == job_id: return _job(j)
-        e = KeyError('404'); e.response = types.SimpleNamespace(status_code=404); raise e
+        raise KeyError('404')
     def cancel_job(self, *, job_id):
         jobs = _load('jobs.json', []); [j.update(canceled=True) for j in jobs if j['id'] == job_id]; _save('jobs.json', jobs)
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):

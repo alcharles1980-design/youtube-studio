@@ -428,12 +428,26 @@ def read_block(lines, tag, nonce):
     return res, None, at
 
 
+NOT_THERE = ('no_result_since', 'no_job_since', 'no_pack_since')      # when the hub first said "not there" about a run's result, its job or a pack file
+FIRST = 'Run the same command again (nothing is launched). If it says the same 15 min after the first time, add --again to launch a new run.'
+
+
+def lasted(rec, what):
+    """True once the hub has said "not there" for as long as it takes to call a job gone (paidjob.GONE_AFTER_S): one such answer closes nothing and is no reason to pay again. The first is noted on the record"""
+    with paidjob.locked():
+        r = paidjob.find(tag=rec['tag']) or rec
+        if r.get(what) is None: r[what] = time.time(); paidjob.save(r)
+        return time.time() - r[what] >= paidjob.GONE_AFTER_S
+
+
 def settle(rec, stage):
     """the result of this run has been read: close its record; one closed earlier on a wrong answer (NO_OUTPUT: holding none; DELETED: one 404, and the hub shows the job) says so no longer"""
     with paidjob.locked():
         r = paidjob.find(tag=rec['tag']) or rec
+        seen = [r.pop(k) for k in NOT_THERE if k in r]      # it is all there: the next "not there" counts from new
         if r['state'] == 'open': paidjob.done(r)
         elif r.get('stage') == 'NO_OUTPUT' or (r.get('stage') == 'DELETED' and stage == 'COMPLETED') or (r.get('stage') == 'COMPLETED' and not r.get('fetched')): r.update(stage=stage or 'COMPLETED', fetched=True, reason=''); paidjob.save(r)
+        elif seen: paidjob.save(r)
 
 
 def unbound(res, rec, check, sha, stage):
@@ -491,19 +505,20 @@ def collect(api, rec, check, sha):
             for name in names:      # only this run's files, one by one: snapshot_download answers an unreachable hub with the folder as it is
                 try: get(name)
                 except Exception as e:
-                    if _missing(e): raise NoVerdict(f"the result of run {rec['tag']} lists {name} and the dataset does not hold it, so asking again cannot bring it: add --again to launch a new run")
+                    if _missing(e): raise NoVerdict(f"the result of run {rec['tag']} lists {name} and the dataset does not hold it. " + ('It has not for 15 min, so asking again will not bring it: add --again to launch a new run.' if lasted(rec, 'no_pack_since') else FIRST))
                     raise NoVerdict(f"the pictures of run {rec['tag']} could not all be fetched ({name}: {type(e).__name__}): run the same command again (nothing is launched)")
         settle(rec, stage)
         return res, base / d
-    if rec['state'] == 'open' and rec['stage'] == 'COMPLETED' and stage == 'COMPLETED': paidjob.done(rec, False, 'the job completed but left no result')      # only when the hub itself showed the job, without a nonce label
+    gone_long = lasted(rec, 'no_job_since' if stage is None else 'no_result_since') if stage is None or stage in paidjob.TERMINAL else False
+    if gone_long and rec['state'] == 'open' and rec['stage'] == 'COMPLETED' and stage == 'COMPLETED': paidjob.done(paidjob.find(tag=rec['tag']) or rec, False, 'the job completed but left no result')      # only when the hub itself showed the job, without a nonce label
     if stage is None:
         ended = (paidjob.find(tag=rec['tag']) or rec)['state'] != 'open'      # one 404 closes nothing: an open record stays open, and only a closed run may be launched anew
-        raise NoVerdict(f"run {rec['tag']}: the hub does not know job {rec['job_id']} (HTTP 404) and the dataset holds no result of it. " + ('The run is closed: add --again to launch a new one.' if ended else 'The run stays as it is: run the same command again (nothing is launched).'))
+        raise NoVerdict(f"run {rec['tag']}: the hub does not know job {rec['job_id']} (HTTP 404) and the dataset holds no result of it. " + (('The run is closed: add --again to launch a new one.' if gone_long else 'The run is closed. ' + FIRST) if ended else 'The run stays as it is: run the same command again (nothing is launched).'))
     if stage not in paidjob.TERMINAL: raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {stage}) has saved no result yet: run the same command again (nothing is launched)")
     try:
         with time_limit(f"the log of job {rec['job_id']}"): lines = list(api.fetch_job_logs(job_id=rec['job_id']))[-30:]
     except (Exception, HubSilent) as e: lines = [f'(job log not readable: {type(e).__name__})']
-    raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {stage}) left no result. Last job log lines:\n  " + '\n  '.join(str(l).rstrip() for l in lines) + '\nRun the same command again first: it asks the hub anew and launches nothing. If it says the same, fix the cause and add --again to launch a new one.')
+    raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {stage}) left no result. Last job log lines:\n  " + '\n  '.join(str(l).rstrip() for l in lines) + '\n' + ('Fix the cause, then add --again to launch a new one.' if gone_long else 'If the job itself broke (the lines say why), fix the cause first. ' + FIRST))
 
 
 def booked(rec):

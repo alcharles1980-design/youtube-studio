@@ -15,6 +15,7 @@ tie = T.tie
 untouched = T.untouched
 verdicts = T.verdicts
 advice = T.advice
+aged = T.aged
 
 
 KEPT = ('.git/ys_paid_runs', 'sessions', 'WORK')
@@ -131,11 +132,16 @@ def test_no_odd_answer_about_a_job_closes_its_record_or_sends_the_reader_to_laun
     for odd in ('404', 'down', 'text404', 'hang', 'empty', 'nolabels'):      # the job read at collect, of a run already read and closed
         R = Repo(); R.tests(); R.set('inspect', odd); rc, out = R.tests(YS_HUB_LIMIT='1'); what = f'collect of a closed run / {odd}'
         expect(rc == 2 and not verdicts(out) and len(R.jobs()) == 1 and R.records()[0]['state'] == 'closed', f'{what}: rc {rc}: {out[-500:]}')
+        if odd == '404':
+            expect('Run the same command again' in out and '15 min after' in out, f'{what}: one 404 sends the reader to read again first: {out[-500:]}')
+            aged(R, 910); rc, out = R.tests(); expect(rc == 2 and 'The run is closed: add --again' in out and len(R.jobs()) == 1, f'{what}, 15 min on: {out[-500:]}')
         expect(('add --again' in out) == (odd == '404') and 'Traceback' not in out and 'AttributeError' not in out, f'{what}: {out[-500:]}')
     R = Repo(); a = ('pictures', f'content/{NAME}'); R.set('result', 'none'); rc, out = R.run(*a); what = 'the result file of a completed job is "not found" once'
-    expect(rc == 2 and 'Run the same command again first' in out and len(R.jobs()) == 1, f'{what}: the reader is sent to read again before paying: rc {rc}: {out[-600:]}')
+    expect(rc == 2 and 'Run the same command again' in out and len(R.jobs()) == 1 and R.records()[0]['state'] == 'open', f'{what}: read again before paying, and nothing closed: rc {rc}: {out[-600:]}')
     hub_word(R, 'result', None); rc, out = R.run(*a); rec = R.records()[0]
-    expect(rc == 0 and len(R.jobs()) == 1 and (rec['stage'], rec['fetched']) == ('COMPLETED', True), f'{what}, then found: rc {rc}, {rec["stage"]} {rec["fetched"]}: {out[-300:]}')
+    expect(rc == 0 and len(R.jobs()) == 1 and (rec['stage'], rec['fetched']) == ('COMPLETED', True) and 'no_result_since' not in rec, f'{what}, then found: rc {rc}, {rec["stage"]} {rec["fetched"]}: {out[-300:]}')
+    R = Repo(); R.set('result', 'none'); R.run(*a); aged(R, 910); rc, out = R.run(*a); rec = R.records()[0]
+    expect(rc == 2 and (rec['state'], rec['stage']) == ('closed', 'NO_OUTPUT') and 'Fix the cause, then add --again' in out and len(R.jobs()) == 1, f'not there for 15 min: closed as holding none: rc {rc}, {rec["state"]} {rec["stage"]}: {out[-500:]}')
 
 
 if __name__ == '__main__':

@@ -734,7 +734,7 @@ def test_paidjobs_own_lines_name_the_callers_switch():
                 'create=lambda tag, labels: api.run_job(labels=labels, image="i", command=[], env={}, secrets={}, timeout=600, flavor="cpu-upgrade"))')
         e = dict(os.environ, PYTHONPATH=str(R.d / 'fake'), FAKE_HUB=str(R.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(R.d / 'home'))
         out = subprocess.run([sys.executable, '-c', code], cwd=R.r, env=e, capture_output=True, text=True, timeout=60).stdout
-        expect(say in out and ('without' in out) == again, f'{kind}, again={again}: {out[-400:]}')
+        expect(say in out and ('without' in out) == again and 'tried once more' in out, f'{kind}, again={again}: {out[-400:]}')
     c = client(); p = c.paidjob; d = pathlib.Path(tempfile.mkdtemp(prefix='ys_lock_')); atexit.register(shutil.rmtree, d, True)
     real = (p.state_dir, p.LOCK_WAIT)
     import fcntl
@@ -760,7 +760,9 @@ def untouched(R, what, out, jobs):
 def aged(R, seconds):
     d = R.r / '.git/ys_paid_runs'
     for r in R.records():
-        if r.get('missing_since'): r['missing_since'] -= seconds; (d / (r['tag'] + '.json')).write_text(json.dumps(r))
+        keys = [k for k in r if k.endswith('_since') and r[k]]
+        for k in keys: r[k] -= seconds
+        if keys: (d / (r['tag'] + '.json')).write_text(json.dumps(r))
 
 
 def test_a_job_is_gone_only_after_404s_fifteen_minutes_apart():
@@ -837,7 +839,9 @@ def test_a_result_that_cannot_change_is_not_answered_with_run_it_again():
 
 def test_a_pack_file_the_hub_does_not_hold_says_again():
     R = Repo(); R.set('nopack', '1'); a = ('pictures', f'content/{NAME}'); rc, out = R.run(*a)
-    expect(rc == 2 and 'add --again' in out and 'same command again' not in out and R.records()[0]['state'] == 'open', f'a file that is not there cannot come by asking again: rc {rc}: {out[-500:]}')
+    expect(rc == 2 and 'Run the same command again' in out and R.records()[0]['state'] == 'open', f'one "not found" is read again before anyone pays: rc {rc}: {out[-500:]}')
+    aged(R, 910); rc, out = R.run(*a)
+    expect(rc == 2 and 'add --again' in out and 'same command again' not in out and len(R.jobs()) == 1, f'a file that stays away cannot come by asking again: rc {rc}: {out[-500:]}')
     (R.hub / 'nopack').unlink(); rc, out = R.run(*a, '--again'); expect(rc == 0 and len(R.jobs()) == 2, f'and --again gives a verdict: rc {rc}: {out[-300:]}')
 
 
