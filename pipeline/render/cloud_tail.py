@@ -12,7 +12,8 @@ While it waits it prints one status line a minute; the job prints a line at leas
 SAME CODE, SAME VERDICT: the job runs render_tail.finish (the function the local render runs) from the PUSHED commit, on the same chunk bytes (checked by sha256), the same hook film and the
 same narration samples (FLAC, lossless). Its exit code and check lines come back unchanged.
 WHAT MOVES: chunks are read where the film jobs left them in the dataset (only this work folder's film runs and the inputs' own cas/ names are looked up); only files the hub does not hold (by sha256) are uploaded, under cas/, and are listed. Each output is uploaded to
-tail/<key>/ as it is made, so a timeout never loses a finished one and a second run does not make it again. The upload and phone copies and the reports come back with their sha256; the master
+tail/<key>/: the master and the upload copy as soon as they are made; the phone copy and the reports in one commit after the checks, with first.json (a job killed before that commit makes them
+again; a step that raises still uploads what it had). A second run does not make again what is there. The upload and phone copies and the reports come back with their sha256; the master
 stays in tail/<key>/ (keep it until the video is published).
 MONEY: one job through paidjob.start (ESTIMATE before the launch, one ACTUAL, $0 on a refusal, launched once per key, adopted after a crash) under cloud_render's money rules. <key> is made
 from every input, so the same inputs never pay twice: a finished result on the hub is fetched again for $0. A failure STOPS with the cloud retry command; nothing runs on this machine instead."""
@@ -193,8 +194,9 @@ def place(api, spec, files, work):
         from huggingface_hub.utils import disable_progress_bars; disable_progress_bars()      # 61 moving bars put 200 KB of noise into the render log (rehearsal, 23 Dec 2026)
         mb = sum(f.stat().st_size for _, f in missing.values()) / 1e6
         print(f"cloud tail: {len(items) - len(missing)} input(s) are on the hub already; uploading {len(missing)} that are not ({mb:.0f} MB): " + ', '.join(f.name for _, f in missing.values()), flush=True)
-        committed('the inputs', lambda: api.create_repo(C.REPO, repo_type='dataset', private=True, exist_ok=True))
-        committed('the inputs', lambda: api.create_commit(repo_id=C.REPO, repo_type='dataset', commit_message=f"tail inputs {spec['key']}", operations=[CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(f)) for p, f in missing.values()]))
+        with said('uploading the inputs'):
+            committed('the inputs', lambda: api.create_repo(C.REPO, repo_type='dataset', private=True, exist_ok=True))
+            committed('the inputs', lambda: api.create_commit(repo_id=C.REPO, repo_type='dataset', commit_message=f"tail inputs {spec['key']}", operations=[CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(f)) for p, f in missing.values()]))
     else: print(f'cloud tail: all {len(items)} inputs are on the hub already; nothing uploaded', flush=True)
     return sorted(f.name for _, f in missing.values())
 
@@ -234,6 +236,15 @@ def money(video_dir, est):
         if not ok: raise paidjob.Stop('\n'.join(lines) + '\nNothing was launched.')
         return '; '.join(lines)
     return check
+
+
+def mb_written(work):
+    """MB in the .part files of the encode that is running; one renamed while it is counted is left out"""
+    n = 0
+    for f in work.glob('*.part.*'):
+        try: n += f.stat().st_size
+        except OSError: pass
+    return n / 1e6
 
 
 def now_et():
@@ -390,7 +401,7 @@ def publish_narration(api, video, wavs):
     if upload:
         from huggingface_hub import CommitOperationAdd
         from huggingface_hub.utils import disable_progress_bars; disable_progress_bars()
-        committed('the narration', lambda: api.create_commit(repo_id=repo, repo_type='dataset', commit_message=f'narration of {video.name}', operations=[CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(w)) for p, w in upload]))
+        with said('uploading the narration'): committed('the narration', lambda: api.create_commit(repo_id=repo, repo_type='dataset', commit_message=f'narration of {video.name}', operations=[CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(w)) for p, w in upload]))
         print('narration uploaded to the dataset: ' + ', '.join(w.name for _, w in upload), flush=True)
     if changed:
         text = mj.read_text(); fresh = json.loads(text); listed = fresh.setdefault('files', {})      # read again: the upload took minutes and another tool may have added entries
@@ -425,7 +436,7 @@ def render_step(video, work, hook_wav, body_wav, commit, retry_cmd, prog=lambda 
 
 # ---------- inside the job ----------
 def job(folder):
-    """spec.json -> the inputs, checked by sha256 -> join -> render_tail.finish -> result.json. Every output is uploaded as soon as it is finished."""
+    """spec.json -> the inputs, checked by sha256 -> join -> render_tail.finish -> result.json. The master and the upload copy are uploaded when made; the first version's files in one commit after the checks."""
     from huggingface_hub import HfApi
     import render_tail
     W = pathlib.Path(folder); spec = json.load(open(W / 'spec.json')); key = spec['key']; repo = os.environ['REPO']; api = HfApi(); t0 = time.time(); steps = []
@@ -451,7 +462,7 @@ def job(folder):
     def beat():      # P2: no step is silent, the long encodes and uploads included
         while True:
             time.sleep(beat_s)
-            mb = sum(f.stat().st_size for f in work.glob('*.part.*') if f.exists()) / 1e6
+            mb = mb_written(work)
             print(f'TAIL: still on {now[0]} ({time.time() - now[1]:.0f} s in this part, {time.time() - t0:.0f} s in all' + (f', {mb:.0f} MB written' if mb else '') + ')\n', end='', flush=True)
 
     def quiet_beat():
@@ -491,10 +502,10 @@ def job(folder):
 
     pending = {}      # the files of the first version, held until they are all made: ONE commit (the dataset allows 128 an hour)
 
-    def commit(extra=None):
-        """the held files (and `extra` {name: bytes}) in one commit; on failure they stay held"""
+    def commit():
+        """the held files in one commit; on failure they stay held"""
         from huggingface_hub import CommitOperationAdd
-        files = {**{n: str(p) for n, p in pending.items()}, **(extra or {})}
+        files = {n: str(p) for n, p in pending.items()}
         if not files: return
         retry(', '.join(files), lambda: api.create_commit(repo_id=repo, repo_type='dataset', commit_message=f'tail {key}: {", ".join(files)}',
                                                           operations=[CommitOperationAdd(path_in_repo=f'tail/{key}/{n}', path_or_fileobj=f) for n, f in files.items()]))
@@ -510,7 +521,8 @@ def job(folder):
         doc = dict(key=key, run=os.environ.get('RUN'), video=spec['video'], commit=spec['commit'], rc=rc, outputs=outputs, seconds=round(time.time() - t0, 1),
                    log=log.read_text(errors='replace')[-60000:] if log.exists() else '')
         steps.append(('first version', doc['seconds']))
-        try: commit({'first.json': json.dumps(doc).encode()})
+        (W / 'first.json').write_text(json.dumps(doc)); pending['first.json'] = W / 'first.json'      # held like the others: a failed commit sends it with the next one
+        try: commit()
         except Exception as e: print(f'TAIL: the first version could not be uploaded ({type(e).__name__}); it goes up with the upload copy'); return
         print(f"TAIL: first version is on the dataset at {doc['seconds']:.0f} s (verdict exit {rc}); now the upload copy", flush=True)
     try: rc = render_tail.finish(video, work, hook_a, body_a, have=have, made=made, step=step, first=first)
@@ -531,7 +543,7 @@ if __name__ == '__main__':
         from huggingface_hub import HfApi
         v = pathlib.Path(a[1]).resolve(); w = a[2] if len(a) == 3 else None
         wavs = [voice_check.pick_narration(v, w, part, download=False) for part in ('hook', 'body')]
-        if not all(wavs): sys.exit(f'NARRATION: no hook or body wav in {v}/voice' + (f' or {w}/voice' if w else ''))
+        if not all(wavs): sys.exit(f'NARRATION: no hook or body wav in {v}/voice' + (f' or {w}/voice' if w else '') + ' (where media.json lists hook_mix.wav for this voice, a plain hook.wav does not count)')
         if not publish_narration(C.throttled(HfApi()), v, wavs): print('narration already listed')
     elif len(a) == 2 and a[0] == 'master':
         from huggingface_hub import HfApi

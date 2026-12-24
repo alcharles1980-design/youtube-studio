@@ -30,7 +30,8 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
 8. No copying: the opening test and the full render both play `voice/hook_mix.wav` when it exists, else `voice/hook.wav`
    (`pipeline/qa/voice_check.py pick_narration`, prints the sha256), and stop when a narration file's length and its timing file
    (`hook_sentences.json`, `body_sentences.json`, `hook_durs.json`) differ by more than 0.5 s. Run `python3 pipeline/qa/voice_check.py content/<video>`
-   yourself after step 5.
+   yourself after step 5. Where `media.json` lists a `hook_mix.wav` for this voice, a plain `hook.wav` never stands in for it (the mix is fetched, or the run stops).
+   Then run `python3 pipeline/render/cloud_tail.py narration content/<video> [WORK]` and commit `media.json`: it puts the narration on Hugging Face for the cloud tail and other machines.
 
 Pronunciation: names and abbreviations the voice says wrongly go in the VIDEO's own `content/<video>/voice/pronounce.json` (`{"respell": {...}, "after": {...}}`; a video voiced before 14 Dec 2026 may add `"splitter": "v1"` to keep its old sentence splitting, the Buffett pilot only;
 read by prep_lines.py; shared code keeps only general rules; codes such as H100 / B200 / 3M are spelled by the general rule); Chatterbox general respellings in

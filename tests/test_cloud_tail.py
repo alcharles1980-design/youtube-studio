@@ -47,6 +47,14 @@ if os.environ.get('FAKE_BOOM'):      # a step dies after the checks, before the 
     sys.path.insert(0, os.path.join(sys.argv[3], '..', 'qa')); import pace_probe
     def boom(*a): raise RuntimeError('boom at the pace')
     pace_probe.finished_pace = boom
+if os.environ.get('FAKE_FIRST_FAIL'):      # the commit of the first version fails every try of one retry
+    import time
+    real_sleep = time.sleep; time.sleep = lambda s: real_sleep(min(s, 0.05))
+    real_commit2, left = Hub.create_commit, [6]
+    def create_commit(self, **k):
+        if 'first.json' in k['commit_message'] and left[0]: left[0] -= 1; raise OSError('the hub is away')
+        return real_commit2(self, **k)
+    Hub.create_commit = create_commit
 cloud_tail.job(sys.argv[2])
 '''
 
@@ -515,6 +523,64 @@ def test_a_pass_with_no_final_check_reports_is_not_a_pass():
         out = io.StringIO()
         with Patched((CT, '_sleep', nap)), contextlib.redirect_stdout(out): res = CT.run(v, w, h, b, 'HEAD', api=W.api)
         assert 'every check passed' not in out.getvalue() and 'a check DID NOT RUN' in out.getvalue() and res['rc'] == 3, (res['rc'], out.getvalue()[-1500:])
+
+
+def test_a_first_version_that_could_not_be_uploaded_goes_up_with_the_upload_copy():
+    v, w, h, b = fixture()
+    with World() as W:
+        with Patched((os, 'environ', dict(os.environ, FAKE_FIRST_FAIL='1'))): res, out = W.run(v, w, h, b)
+        assert 'the first version could not be uploaded' in W.api.log, W.api.log[-2000:]
+        assert (W.d / f"hub/tail/{res['key']}/first.json").exists(), 'first.json is never sent again'
+        got = [l for l in (W.d / 'hub.commits').read_text().split('\n') if 'first.json' in l]
+        assert len(got) == 1 and 'phone-720p.mp4' in got[0] and 'upload-1080p.mp4' in got[0], got
+
+
+def test_the_beat_outlives_a_part_file_renamed_while_it_is_counted():
+    d = pathlib.Path(tempfile.mkdtemp()); (d / 'a.part.mp4').write_bytes(b'x' * 1000000)
+
+    class Gone:
+        def exists(self): return True
+        def stat(self): raise FileNotFoundError('renamed')
+    assert CT.mb_written(types.SimpleNamespace(glob=lambda pat: [Gone(), d / 'a.part.mp4'])) == 1.0
+
+
+def test_a_slow_upload_from_this_machine_is_said():
+    v, w, h, b = fixture()
+    with World() as W:
+        real = W.api.create_commit
+
+        def slow(**k): time.sleep(0.4); return real(**k)
+        W.api.create_commit = slow
+        with Patched((CT, 'QUIET_S', 0.05)):
+            _, out = W.run(v, w, h, b)
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said): CT.publish_narration(W.api, v, [h, b])
+        assert 'still uploading the inputs' in out and 'still uploading the narration' in said.getvalue(), (out[:1500], said.getvalue())
+
+
+def test_a_local_plain_hook_never_stands_in_for_the_listed_mix_of_the_same_voice():
+    v, w, h, b = fixture()
+    mix = h.with_name('hook_mix.wav'); tone(mix, 2.5)
+    with World() as W:
+        CT.publish_narration(W.api, v, [mix, b])
+        fresh = pathlib.Path(tempfile.mkdtemp()) / v.name; (fresh / 'voice').mkdir(parents=True); shutil.copy(v / 'media.json', fresh / 'media.json'); shutil.copy(h, fresh / 'voice/hook.wav')
+        import huggingface_hub
+        down = []
+
+        def dl(repo, path, repo_type=None, local_dir=None):
+            if down: raise OSError('no hub')
+            return W.api.hf_hub_download(repo, path, local_dir=local_dir)
+        with Patched((huggingface_hub, 'hf_hub_download', dl)):
+            assert voice_check.pick_narration(fresh, None, 'hook', download=False) is None, 'the plain hook stood in'
+            got = voice_check.pick_narration(fresh, None, 'hook')
+            assert got.name == 'hook_mix.wav' and CT.sha256(got) == CT.sha256(mix), got
+            down.append(1); shutil.rmtree(fresh / 'hf')
+            try: got = voice_check.pick_narration(fresh, None, 'hook'); assert False, f'took {got.name}'
+            except SystemExit as e: assert 'hook_mix.wav' in str(e)
+            work = pathlib.Path(tempfile.mkdtemp()); (work / 'voice').mkdir(); shutil.copy(mix, work / 'voice/hook_mix.wav')
+            assert voice_check.pick_narration(fresh, work, 'hook') == work / 'voice/hook_mix.wav', 'the mix in the work folder wins over the plain hook in the video folder'
+            tone(fresh / 'voice/hook.wav', 1.5)      # a new voice: the listed mix is the old voice's
+            assert voice_check.pick_narration(fresh, None, 'hook') == fresh / 'voice/hook.wav'
 
 
 def test_the_setup_of_the_job_is_never_silent():

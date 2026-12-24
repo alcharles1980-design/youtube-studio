@@ -63,15 +63,27 @@ def media_folder(media_json):
     return f if f.endswith('/') else f + '/'
 
 
+def mix_is_listed_for(video, hook):
+    """does media.json list an effects mix for the voice of this plain hook.wav? (no listed hook.wav: yes; a listed hook.wav with other bytes: no, this is a new voice)"""
+    mj = pathlib.Path(video) / 'media.json'
+    if not mj.exists(): return False
+    try: files = json.loads(mj.read_text()).get('files', {})
+    except ValueError: raise SystemExit(f'VOICE CHECK: {mj} cannot be read, so it is not known whether an effects mix belongs to this hook')
+    if not isinstance(files.get('voice/hook_mix.wav'), dict): return False
+    return (files.get('voice/hook.wav') or {}).get('sha256') in (None, sha256(hook))
+
+
 def pick_narration(video, work=None, part='hook', download=True):
     """The one narration file for `part` ('hook' or 'body'). Hook prefers voice/hook_mix.wav (effects and punches). Returns a Path or None."""
     video = pathlib.Path(video); work = pathlib.Path(work) if work else None
     names = ['hook_mix.wav', 'hook.wav'] if part == 'hook' else ['body.wav']
-    for n in names:
-        if (video / 'voice' / n).exists(): return video / 'voice' / n
-    if work:
+    stood_in = False
+    for base in [video] + ([work] if work else []):
         for n in names:
-            if (work / 'voice' / n).exists(): return work / 'voice' / n
+            f = base / 'voice' / n
+            if not f.exists(): continue
+            if n == 'hook.wav' and mix_is_listed_for(video, f): stood_in = True; continue
+            return f
     if not download: return None
     mj = video / 'media.json'
     if not mj.exists(): return None
@@ -79,6 +91,7 @@ def pick_narration(video, work=None, part='hook', download=True):
     try: from huggingface_hub import hf_hub_download     # needed only to fetch a narration that is not on disk
     except ImportError: raise SystemExit('VOICE CHECK: the narration is not on disk and huggingface_hub is not installed (pip install huggingface_hub) to fetch it')
     files = m.get('files', {}); listed = [n for n in names if isinstance(files.get('voice/' + n), dict)]      # what media.json lists wins, by name and by sha256
+    if stood_in: listed = ['hook_mix.wav']
     for n in listed or names:
         try: f = pathlib.Path(hf_hub_download(m['repo_id'], folder + 'voice/' + n, repo_type='dataset', local_dir=(work or video) / 'hf'))
         except Exception as e:
