@@ -532,7 +532,8 @@ t.cleanup()
 # the pre-push guard, through the REAL .githooks/pre-push and the REAL scripts/step_done.sh
 def guard(work):
     (work / '.githooks').mkdir(exist_ok=True)
-    shutil.copy(ROOT / '.githooks/pre-push', work / '.githooks/pre-push'); (work / '.githooks/pre-push').chmod(0o755)
+    for n in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)
+    (work / '.githooks/pre-push').chmod(0o755)
     shutil.copy(ROOT / 'scripts/step_done.sh', work / 'scripts/step_done.sh')
     for n in ('state.py', 'learn.py', 'pm.py'): (work / 'scripts' / n).write_text('')
     g_(work, 'config', 'core.hooksPath', '.githooks')

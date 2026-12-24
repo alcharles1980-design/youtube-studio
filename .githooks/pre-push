@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Git pre-push: for every tool and every person. Blocks pushes to main/master, then runs FAST STATIC CHECKS on a clean copy of what is
-# pushed (under 30 s here): secrets in the pushed lines, shell and python syntax, the MEMORY guard, the append-only files, the two-round
+# pushed (under 30 s here): secrets in everything pushed (merge commits' own changes too; this part is never skipped), shell and python syntax, the MEMORY guard, the append-only files, the two-round
 # rule, and the board and current-rules pages when the push changes what they are built from.
 # NO TEST SUITE runs here (Albert, 23 Dec 2026: 14-30 minutes a push on this machine): GitHub runs every test on the pull request, and
 # builders run the cloud suite before hand-off (python3 pipeline/cloud_checks.py suite).  AGENT_TEAM_PREPUSH_FULL=1 git push  runs the old
@@ -11,7 +11,7 @@
 # <git common dir>/ship-state-<branch>), except the ship's own tested commit: GitHub would merge the new commit on green, unreviewed.
 # Other switch: AGENT_TEAM_PREPUSH_TESTED=<commit> (set only by scripts/ship.sh, which has just passed its preflight, lints included, on
 # that exact commit, and merges it only when GitHub has run every test green on it; 22 Dec 2026, docs/SHIPPING.md) skips the static checks
-# and any full run for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
+# (never the secret scan) and any full run for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
 ALLOW_MAIN=$(git config --get agentteam.allowMainPush || echo false)
 [ -f scripts/adapter.py ] && [ "$(python3 scripts/adapter.py get allow_main_push 2>/dev/null)" = "true" ] && ALLOW_MAIN=true
 PUSHED_REFS=$(mktemp); cat > "$PUSHED_REFS"
@@ -59,11 +59,23 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   echo "$CH" | grep -Eq '^(\.githooks/|\.claude/hooks/|\.claude/settings\.json|scripts/[^/]*\.sh$|tests/test_hooks\.sh|\.github/workflows/)' && HOOKS_TOUCHED=1
 done < "$PUSHED_REFS"
 fail() { echo "pre-push: $1 FAILED. Last lines (full output: $LOG):"; tail -n 15 "$LOG"; echo "pre-push: fix it, or see the whole run with:  $2"; exit 1; }
-# Secrets in the lines being pushed (a commit made with --no-verify never met pre-commit). The same list and reader as pre-commit; fails closed.
-secrets_in() {  # secrets_in <sha> <range base or "">
-  [ -f .githooks/secret_patterns.sh ] && [ -n "$2" ] || return 0
-  ( . .githooks/secret_patterns.sh
-    git log -p -U0 --no-merges --format= "$2..$1" -- . ':(exclude)tests/test_hooks.sh' ':(exclude)tests/test_machinery_secrets.py' ':(exclude).githooks/secret-patterns.txt' | grep -E '^\+' | secret_scan
+# Secrets in everything being pushed (a commit made with --no-verify never met pre-commit). The same list and reader as pre-commit, taken from
+# beside this hook. EVERY "could not scan" path refuses: no reader, no list, git failing, a merge of three or more. It runs for the ship's own
+# tested commit too: a key added and later deleted is still in the history that goes out, and this repository is public (23 Dec 2026).
+# --remerge-diff: what a merge commit itself adds (a clean merge shows nothing). --full-history: no side branch is left out by the path limit.
+HOOKDIR=$(cd "$(dirname "$0")" && pwd)
+secrets_in() {  # secrets_in <sha> <range base or "" = the whole history of sha>
+  local range="$1" octo
+  [ -z "$2" ] || range="$2..$1"
+  [ -f "$HOOKDIR/secret_patterns.sh" ] || { echo "pre-push: the secret scan could not run: $HOOKDIR/secret_patterns.sh is missing"; return 1; }
+  octo=$(git rev-list --min-parents=3 "$range" --) || { echo "pre-push: the secret scan could not run: git cannot list $range"; return 1; }
+  [ -z "$octo" ] || { echo "pre-push: the secret scan could not run: a merge of three or more commits cannot be read ($octo). Merge one branch at a time."; return 1; }
+  ( . "$HOOKDIR/secret_patterns.sh" || exit 1
+    out=$(mktemp) || exit 1; trap 'rm -f "$out"' EXIT
+    git --no-replace-objects log -p -U0 --remerge-diff --full-history --no-color --text --no-ext-diff --no-textconv --format= "$range" \
+      -- . ':(exclude)tests/test_hooks.sh' ':(exclude)tests/test_machinery_secrets.py' ':(exclude).githooks/secret-patterns.txt' > "$out" \
+      || { echo "pre-push: the secret scan could not run: git log failed on $range"; exit 1; }
+    LC_ALL=C grep -a -E '^\+' "$out" | secret_scan
     case $? in 0) echo "pre-push: secret-like string in the commits being pushed (integrations/SECRETS.md)"; exit 1 ;; 1) exit 0 ;; *) echo "pre-push: the secret scan could not run"; exit 1 ;; esac )
 }
 # Runs in the current folder (the clean copy). Every failure ends it. QUICK guards only, a few seconds: the slow lints (golden cases, lessons
@@ -87,7 +99,7 @@ static_checks() {  # static_checks <range base or "">
   fi
   if [ -f tests/test_append_only.py ]; then python3 tests/test_append_only.py || return 1; fi
   b=$(git merge-base HEAD origin/main 2>/dev/null || echo "$1")
-  if [ -f scripts/fix_rounds.py ] && [ -f ops/fix_areas.yaml ] && [ -n "$b" ]; then python3 scripts/fix_rounds.py check --base "$b" || return 1; fi
+  if [ -f scripts/fix_rounds.py ] && [ -f ops/fix_areas.yaml ] && [ -n "$b" ] && git cat-file -e "$b^{commit}" 2>/dev/null; then python3 scripts/fix_rounds.py check --base "$b" || return 1; fi
   # generated pages: only when this push changes what they are built from (10-20 s each)
   if [ -f scripts/engine.py ] && grep -Eq '^(content/|ops/)' <<<"$ch"; then python3 scripts/engine.py board --check || return 1; fi
   if [ -f scripts/rules.py ] && [ -f channel/CURRENT_RULES.md ] && grep -Eq '^(channel/|rules/|scripts/rules\.py)' <<<"$ch"; then python3 scripts/rules.py check || return 1; fi
@@ -106,19 +118,22 @@ clean_copy_run() {  # clean_copy_run <sha or ""> <command...>: "" = this folder 
   ( unset $(git rev-parse --local-env-vars 2>/dev/null); "$@" ) >>"$LOG" 2>&1
 }
 TESTED=""; T0=$SECONDS
+EMPTY=$(git hash-object -t tree /dev/null)
 while read -r local_ref local_sha remote_ref remote_sha; do
   case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
   case " $TESTED " in *" $local_sha "*) continue ;; esac
   TESTED="$TESTED $local_sha"
-  git cat-file -e "$local_sha^{commit}" 2>/dev/null || local_sha=""
-  if [ -n "$local_sha" ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
-    echo "pre-push: !!! static checks SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge !!!" >&2; continue
-  fi
+  git cat-file -e "$local_sha^{commit}" 2>/dev/null || fail "the secret scan ($local_ref is not a commit, so it cannot be read)" "git cat-file -t $local_sha"
+  # what is new: since the remote's commit, else since main; with neither (an orphan branch, origin/main missing) the whole history is read
   base=""
   [ "$remote_sha" = "0000000000000000000000000000000000000000" ] || { git cat-file -e "$remote_sha^{commit}" 2>/dev/null && base="$remote_sha"; }
-  [ -n "$base" ] || base=$(git merge-base "${local_sha:-HEAD}" origin/main 2>/dev/null || echo "")
+  [ -n "$base" ] || base=$(git merge-base "$local_sha" origin/main 2>/dev/null || echo "")
+  secrets_in "$local_sha" "$base" >>"$LOG" 2>&1 || fail "the secret scan" "git log -p --remerge-diff ${base:+$base..}$local_sha"
+  if [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
+    echo "pre-push: !!! static checks SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge (the secret scan ran) !!!" >&2; continue
+  fi
+  [ -n "$base" ] || base="$EMPTY"      # every file counts as changed
   echo "pre-push: quick static checks on a clean copy of what is pushed (the tests run on GitHub)" >&2
-  secrets_in "${local_sha:-HEAD}" "$base" >>"$LOG" 2>&1 || fail "the secret scan" "git log -p $base..$local_sha"
   clean_copy_run "$local_sha" static_checks "$base" || fail "the static checks (on a clean copy of ${local_sha:-this folder})" "python3 tests/test_append_only.py && python3 scripts/fix_rounds.py check --base origin/main"
   if [ "$FULL" = 1 ] && [ -f scripts/repo_ci.sh ] && [ -f .agent-team.yaml ]; then
     echo "pre-push: AGENT_TEAM_PREPUSH_FULL=1: running the fast repo test too" >&2

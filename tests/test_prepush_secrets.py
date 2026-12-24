@@ -1,0 +1,72 @@
+"""The push hook's secret scan reads everything that goes out, and every "could not scan" refuses (the repository is public).
+Real pushes to a local bare repository. Run: python3 tests/test_prepush_secrets.py"""
+import os, pathlib, shutil, subprocess, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tests'))
+from fast_merge_box import Box, sh, check, fails
+
+KEY = 'AI' + 'za' + 'c' * 35      # built at run time, so this file holds no key-shaped string
+
+
+def box():
+    b = Box(())
+    b.g('switch', '-q', 'main'); (b.w / '.githooks').mkdir()
+    for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
+    (b.w / '.githooks/pre-push').chmod(0o755); b.save('hooks'); b.g('push', '-q', 'origin', 'main')
+    b.g('config', 'core.hooksPath', '.githooks'); b.g('switch', '-q', '-C', 'feat/x')
+    return b
+
+def commit(b, m): b.g('add', '-A'); sh(b.w, 'git', '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', m)
+
+def push(b, ref='HEAD', to='feat/x', **e):
+    r = sh(b.w, 'git', 'push', 'origin', f'{ref}:refs/heads/{to}', **e)
+    there = sh(b.td / 'o.git', 'git', 'rev-parse', '-q', '--verify', f'refs/heads/{to}').returncode == 0
+    return r.returncode, there, r.stdout + r.stderr
+
+def refused(name, b, word='secret', **kw):
+    rc, there, out = push(b, **kw); check(name, rc != 0 and not there and word in out, f'rc={rc} on-remote={there} {out[-500:]}')
+
+def merge_with(b, name, text):
+    b.g('switch', '-q', '-c', 'side', 'main'); b.put('side.py', 's\n'); commit(b, 'side'); b.g('switch', '-q', 'feat/x')
+    b.put('mine.py', 'm\n'); commit(b, 'mine'); b.g('merge', '-q', '--no-ff', '--no-commit', 'side')
+    if name: b.put(name, text)
+    commit(b, 'merge')
+
+for name in ('evil.txt', 'evil.js'):
+    b = box(); merge_with(b, name, KEY + '\n'); refused(f'a secret added only in a merge commit is refused ({name})', b); b.close()
+
+b = box(); b.g('switch', '-q', 'main'); b.put('m.py', 'x\n'); commit(b, 'main moves'); b.g('-c', 'core.hooksPath=/dev/null', 'push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x'); b.put('mine.py', 'm\n'); commit(b, 'mine'); b.g('merge', '-q', '--no-edit', 'origin/main')
+rc, there, out = push(b); check('a clean merge of main is not flagged, and stays fast', rc == 0 and there and 'pre-push: ok (' in out and int(out.split('pre-push: ok (')[1].split()[0]) < 30, out[-500:]); b.close()
+
+b = box(); b.g('switch', '-q', '--orphan', 'alone'); b.g('checkout', 'main', '--', '.githooks'); b.put('k.txt', KEY + '\n'); commit(b, 'alone')
+refused('an orphan branch (no merge base): the whole history is read', b, to='alone'); b.close()
+
+b = box(); b.g('update-ref', '-d', 'refs/remotes/origin/main'); b.put('k.txt', KEY + '\n'); commit(b, 'k'); b.put('k.txt', 'gone\n'); commit(b, 'gone')
+refused('origin/main missing: the whole history is read', b); b.close()
+
+b = box(); b.put('k.txt', KEY + '\n'); commit(b, 'k'); b.put('k.txt', 'gone\n'); commit(b, 'gone'); sha = b.g('rev-parse', 'HEAD')
+refused("the ship's own push is scanned too (a key added, then deleted)", b, AGENT_TEAM_PREPUSH_TESTED=sha); b.close()
+
+b = box(); b.g('switch', '-q', '-c', 'side', 'main'); b.put('k.txt', KEY + '\n'); commit(b, 'k'); (b.w / 'k.txt').unlink(); commit(b, 'gone')
+b.g('switch', '-q', 'feat/x'); b.put('mine.py', 'm\n'); commit(b, 'mine'); b.g('merge', '-q', '--no-edit', 'side')
+refused('a key added and removed on a side branch that was merged in', b); b.close()
+
+b = box(); b.g('config', 'color.ui', 'always'); b.put('k.txt', KEY + '\n'); commit(b, 'k'); refused('colour settings hide nothing', b); b.close()
+b = box(); b.put('.gitattributes', '*.txt -diff\n'); b.put('k.txt', KEY + '\n'); commit(b, 'k'); refused('a -diff attribute hides nothing', b); b.close()
+
+b = box(); (b.w / '.githooks/secret_patterns.sh').unlink(); b.put('n.py', 'n\n'); commit(b, 'n'); refused('the reader is missing: refused', b, word='could not run'); b.close()
+b = box(); (b.w / '.githooks/secret-patterns.txt').unlink(); b.put('n.py', 'n\n'); commit(b, 'n'); refused('the pattern list is missing: refused (scanner exit 2)', b, word='could not run'); b.close()
+
+b = box(); b.put('n.py', 'n\n'); commit(b, 'n')
+real = shutil.which('git'); (b.td / 'bin').mkdir()
+(b.td / 'bin/git').write_text(f'#!/bin/sh\ncase " $* " in *" --remerge-diff "*) exit 128 ;; esac\nexec {real} "$@"\n'); (b.td / 'bin/git').chmod(0o755)
+sha = b.g('rev-parse', 'HEAD')      # the hook is run directly: git push puts its own folder first on PATH
+r = subprocess.run(['bash', '.githooks/pre-push'], cwd=b.w, input=f'refs/heads/feat/x {sha} refs/heads/feat/x {"0" * 40}\n', capture_output=True, text=True,
+                   env={**{k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_'))}, 'PATH': f'{b.td}/bin:' + os.environ['PATH'], 'GIT_CONFIG_GLOBAL': '/dev/null'})
+check('git log failing: refused', r.returncode != 0 and 'could not run' in r.stdout, r.stdout + r.stderr); b.close()
+
+b = box()
+for n in ('s1', 's2'): b.g('switch', '-q', '-c', n, 'main'); b.put(n + '.py', 'x\n'); commit(b, n)
+b.g('switch', '-q', 'feat/x'); b.put('mine.py', 'm\n'); commit(b, 'mine'); b.g('merge', '-q', '--no-edit', 's1', 's2')
+refused('a merge of three or more cannot be read: refused', b, word='could not run'); b.close()
+print('\n'.join(fails) if fails else 'pre-push secret scan ok'); sys.exit(1 if fails else 0)
