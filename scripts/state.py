@@ -645,7 +645,8 @@ def learned_for_bundle(full, external=False):
     title = 'WHAT WE HAVE LEARNED: findings, problems, corrections, lessons'
     try:
         r = subprocess.run([sys.executable, str(ROOT / 'scripts/kb.py'), 'index'] + ([] if full else ['--top']), cwd=ROOT, capture_output=True, text=True, timeout=30)
-        text = r.stdout if r.returncode == 0 else f'NOT AVAILABLE: scripts/kb.py index ended {r.returncode}: {r.stderr[-200:]}\n'
+        text = r.stdout if r.returncode == 0 else f'NOT AVAILABLE: scripts/kb.py index ended {r.returncode}: {(r.stderr.strip().splitlines() or ["no message"])[-1][:200]}\n'
+        if r.returncode: return title, text, 'scripts/kb.py'
         if external:      # no export is made or named: its items carry the owner's name and private terms, and only the bundle's own text is cleaned
             return title, text + 'No JSON-lines copy goes with an external bundle (it would carry private names).\n', 'scripts/kb.py'
         e = subprocess.run([sys.executable, str(ROOT / 'scripts/kb.py'), 'export', '--out', str(ROOT / 'WORK/kb/kb.jsonl')], cwd=ROOT, capture_output=True, text=True, timeout=30)

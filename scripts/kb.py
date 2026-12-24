@@ -12,12 +12,16 @@ stats and check exit 2 on any source or row not read. Ids are the source's own; 
 Not covered: what nobody wrote down, chat and session notes, review reports never saved to the ledger, synonyms; two sources telling
 one mistake stay two items unless one names the other's id."""
 import collections, csv, fnmatch, hashlib, json, math, os, pathlib, re, signal, subprocess, sys
-import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import review_findings as ledger
-import clock          # noqa: E402
+try:
+    import yaml
+    import review_findings as ledger
+    import clock
+except Exception as e:          # advisory tool: one line, never a traceback in a session start
+    if __name__ != '__main__': raise
+    print(f'kb: NOT AVAILABLE ({type(e).__name__}: {str(e).splitlines()[0] if str(e) else ""}); carry on. Needs: pip install -r requirements-agent-team.txt'); sys.exit(2)
 
 FIELDS = ['id', 'date', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix', 'held', 'status', 'seen', 'source', 'also']
 CONFIG, SYNONYMS, QUERY_LOG = 'ops/kb_sources.yaml', 'ops/kb_synonyms.yaml', 'WORK/kb/queries.log'
@@ -113,7 +117,9 @@ def read_pilot(path, text, bad):
     idx = ROOT_OF[0] / 'evals/LESSONS_INDEX.md'
     if not idx.is_file(): bad.append('evals/LESSONS_INDEX.md is not there: what holds each pilot lesson is not known')
     else:
-        for r in table_rows(idx.read_text(errors='replace'), []): held[r.get('#', '')] = r.get('held by', '')
+        index = idx.read_text(errors='replace')
+        held = {r['#']: r['held by'] for r in table_rows(index, []) if '#' in r and 'held by' in r}
+        if not held or '\n<<<<<<< ' in '\n' + index: bad.append('evals/LESSONS_INDEX.md holds no table of "#" and "held by" rows, or a merge conflict: what holds each pilot lesson is not known')
     loose = []
     LOOSE[path] = loose
     for r in table_rows(text, bad, loose):
@@ -181,6 +187,12 @@ def read_retros(path, text, bad):
             yield rec(f'rt:{rid}:{k}', 'lesson', g, path, date=str(d.get('utc') or d.get('day') or '')[:10], area=d.get('branch', ''), cause=d.get('task', ''))
 
 
+def register_date(said):
+    """"24 Dec 03:17" -> 2026-12-24. The register began in December 2026 and writes no year; any other spelling has no date (--since counts it)."""
+    m = re.search(r'\b([0-3]?\d) Dec\b', said)
+    return f'2026-12-{int(m[1]):02d}' if m else ''
+
+
 def read_problems(path, text, bad):
     for r in table_rows(text, bad):
         i = r.get('id', '')
@@ -193,7 +205,7 @@ def read_problems(path, text, bad):
         st, times = pick(r, 'status') or '', pick(r, 'times') or ''
         n = re.match(r'\d+', times)
         s = st.upper()
-        yield rec(f'pb:{i}', 'process-problem', what, path, date=pick(r, 'first seen') or '', cause=pick(r, 'cause') or '', fix=pick(r, 'fix') or '',
+        yield rec(f'pb:{i}', 'process-problem', what, path, date=register_date(pick(r, 'first seen') or ''), cause=pick(r, 'cause') or '', fix=pick(r, 'fix') or '',
                   status=st, held='tool' if s.startswith(('TOOL', 'VERIFIED')) else 'rule' if s.startswith('RULE') else 'nothing' if s.startswith('OPEN') else 'unknown',
                   area='process', recur=f'times: {times}' if times and not n else '') | {'seen': int(n.group()) if n else 2 if times else 1}          # "many", "several": more than once, no number is made up
 
@@ -230,14 +242,23 @@ LIMIT = 10          # seconds `for` may take before it gives up
 LOOSE = {}          # path -> line numbers read loosely in the last load()
 
 
+def conf_fault(conf):
+    """Why ops/kb_sources.yaml cannot be used, or '' when every part of it can."""
+    if not isinstance(conf, dict) or not isinstance(conf.get('sources'), list) or not conf['sources']: return 'holds no list of sources'
+    for s in conf['sources']:
+        if not isinstance(s, dict) or not isinstance(s.get('glob'), str) or s.get('type') not in READERS: return f'has a source that is not {{type: one of {", ".join(READERS)}; glob: text}}: {str(s)[:60]}'
+    skip = conf.get('not_a_source') or {}
+    return '' if isinstance(skip, dict) and all(isinstance(g, str) for g in skip) else 'has a not_a_source that is not a list of "pattern": why'
+
+
 def load(root=ROOT):
     """-> (records sorted by id, report). report: read {path: items}, problems [..], uncovered [..]."""
     ROOT_OF[0] = root = pathlib.Path(root)
     rep = dict(read={}, problems=[], uncovered=[], loose={})
     LOOSE.clear()
     try: conf = yaml.safe_load((root / CONFIG).read_text())
-    except (OSError, yaml.YAMLError) as e: rep['problems'].append(f'{CONFIG} cannot be read ({type(e).__name__}): no source is read'); return [], rep
-    if not isinstance(conf, dict) or not isinstance(conf.get('sources'), list): rep['problems'].append(f'{CONFIG} holds no list of sources: no source is read'); return [], rep
+    except (OSError, UnicodeError, yaml.YAMLError) as e: rep['problems'].append(f'{CONFIG} cannot be read ({type(e).__name__}): no source is read'); return [], rep
+    if conf_fault(conf): rep['problems'].append(f'{CONFIG} {conf_fault(conf)}: no source is read'); return [], rep
     files = repo_files(root)
     if files is None:
         rep['problems'].append('git cannot list the files: searched the folders instead')
@@ -250,7 +271,10 @@ def load(root=ROOT):
         for f in match:
             taken.add(f)
             bad, got = [], []
-            try: got = list(READERS[s['type']](f, (root / f).read_text(), bad))
+            try:
+                text = (root / f).read_text()
+                bad += [f'line {n}: a merge conflict marker' for n, l in enumerate(text.splitlines(), 1) if l.startswith(('<<<<<<< ', '>>>>>>> '))]
+                got = list(READERS[s['type']](f, text, bad))
             except (OSError, UnicodeError) as e: bad.append(f'cannot be read ({type(e).__name__})')
             except Exception as e: bad.append(f'the reader failed ({type(e).__name__}: {str(e)[:80]})')
             empty = [r for r in got if not r['what']]
@@ -266,10 +290,10 @@ def load(root=ROOT):
     skip = [glob_re(g) for g in conf.get('not_a_source') or {}]
     rep['uncovered'] = [f for f in files if LOOKS.search(f) and f not in taken and not f.endswith(('.py', '.sh', '.pyc'))
                         and not f.startswith(('sessions/', 'tests/')) and not any(x.match(f) for x in skip)]
-    # a lesson that names exactly one other item (PL104, i002) is another source line of that item, not a second item
+    # a lesson that names exactly one other item (a pilot lesson or inbox id) is another source line of that item, not a second item
     by_ref = {r['id'].split(':', 1)[1]: r for r in out.values() if r['id'].startswith(('pl:', 'in:'))}
     for r in [r for r in out.values() if r['id'].startswith(('mem:', 'sl:', 'rt:'))]:
-        tag = ENDS.search(r['what'])          # only a bullet that is ABOUT the item: "... (PL104)" at its end, or "PL70 ..." at its start
+        tag = ENDS.search(r['what'])          # only a bullet that is ABOUT the item: its id in brackets at the end, or first
         named = {next(g for g in tag.groups() if g)} if tag else set()
         if named and named <= set(by_ref):
             by_ref[named.pop()]['also'].append(f'{r["source"]}: {r["what"]}'); del out[r['id']]
@@ -291,23 +315,40 @@ def stem(w):
     return w[:-1] if len(w) > 3 and w.endswith('e') else w
 
 
-def words(text): return [stem(w) for w in re.findall(r'[a-z0-9_]+', text.lower())]
+STOP = frozenset('a an and are as at by for in is it its of on or the to was'.split())          # words every page holds: they rank nothing
+
+
+def words(text): return [stem(w) for w in re.findall(r'[a-z0-9_]+', text.lower()) if w not in STOP]
 
 
 def synonyms(root):
     """-> [[phrase as stems]] per group of ops/kb_synonyms.yaml; None when it cannot be read."""
     try: return [[words(p) for p in g] for g in yaml.safe_load((pathlib.Path(root) / SYNONYMS).read_text())['groups']]
-    except (OSError, yaml.YAMLError, KeyError, TypeError, AttributeError): return None
+    except (OSError, UnicodeError, yaml.YAMLError, KeyError, TypeError, AttributeError): return None
+
+
+SYNONYM = .8          # a synonym's weight beside the word asked for (1.0)
+CURATED, PRIOR = ('pl', 'dr', 'pb', 'sf', 'af'), 1.5          # pages written to be the statement of a lesson, against its raw copies
 
 
 def concepts(q, groups):
     """-> [{word: weight}], one per word asked for: the word, and the words of every synonym group one of whose phrases it is part of."""
     said, out = ' ' + ' '.join(q) + ' ', []
     for w in dict.fromkeys(q):
-        c = {x: .6 for g in groups or [] if any(p and w in p and f' {" ".join(p)} ' in said for p in g) for p in g for x in p}
+        c = {x: SYNONYM for g in groups or [] if any(p and w in p and f' {" ".join(p)} ' in said for p in g) for p in g for x in p}
         c[w] = 1.0
         out.append(c)
     return out
+
+
+SAYING = 1.5          # a saying of the query ("double charge") found as a saying of the same group in an item ("pay twice")
+
+
+def sayings(q, groups):
+    """The two-or-more-word phrases of every synonym group one of whose such phrases stands in the query, as " stem stem "."""
+    said = f' {" ".join(q)} '
+    hit = [[f' {" ".join(p)} ' for p in g if len(p) > 1] for g in groups or []]
+    return [p for g in hit if any(x in said for x in g) for p in g]
 
 
 def text_of(r):
@@ -315,26 +356,29 @@ def text_of(r):
 
 
 def search(records, query, n=10, groups=None):
-    """BM25 over every text field. Each word asked for counts once, by its best match (itself, or a synonym at 0.6), and an item holding
-    more of the words asked for ranks higher; equal scores by id. -> [(score, record)]"""
-    docs = [words(text_of(r)) for r in records]
+    """BM25 over every text field, the item's own words ("what") counted twice. Each word asked for counts once, by its best match (itself, or
+    a synonym), an item holding more of the words asked for ranks higher, and a curated page over a raw line; equal scores by id.
+    -> [(score, record)]"""
+    docs = [words(text_of(r)) + words(r['what']) for r in records]
     if not docs: return []
     avg = sum(map(len, docs)) / len(docs)
-    asked = concepts(words(query), groups)
+    asked, says = concepts(words(query), groups), sayings(words(query), groups)
     sets = [set(d) for d in docs]
     df = {w: sum(w in d for d in sets) for c in asked for w in c}
     got = []
     for r, d in zip(records, docs):
         c = collections.Counter(d)
         each = [max((k * math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) * c[w] * 2.2 / (c[w] + 1.2 * (.5 + .5 * len(d) / avg)) for w, k in sorted(one.items()) if c[w]), default=0) for one in asked]
-        if any(each): got.append((round(sum(each) * (sum(map(bool, each)) / len(each)) ** .5, 6), r))
+        if not any(each): continue
+        boost = (PRIOR if r['id'].split(':')[0] in CURATED else 1) * (SAYING if says and any(x in f' {" ".join(d)} ' for x in says) else 1)
+        got.append((round(sum(each) * (sum(map(bool, each)) / len(each)) ** .5 * boost, 6), r))
     return sorted(got, key=lambda x: (-x[0], x[1]['id']))[:n]
 
 
 def nowhere(records, query):
     """The words asked for that no item holds."""
     held = set().union(*(set(words(text_of(r))) for r in records)) if records else set()
-    return [w for w in dict.fromkeys(re.findall(r'[a-z0-9_]+', query.lower())) if stem(w) not in held]
+    return [w for w in dict.fromkeys(re.findall(r'[a-z0-9_]+', query.lower())) if w not in STOP and stem(w) not in held]
 
 
 def log_query(root, query, got):
@@ -365,8 +409,16 @@ def head(records, rep):
 
 
 def areas(root):
-    try: return {k: v or [] for k, v in (yaml.safe_load((pathlib.Path(root) / 'ops/fix_areas.yaml').read_text()) or {}).items()}
-    except (OSError, yaml.YAMLError, AttributeError): return None
+    try: got = {k: v or [] for k, v in (yaml.safe_load((pathlib.Path(root) / 'ops/fix_areas.yaml').read_text()) or {}).items()}
+    except (OSError, UnicodeError, yaml.YAMLError, AttributeError): return None
+    return got if got and all(isinstance(v, list) and all(isinstance(g, str) for g in v) for v in got.values()) else None
+
+
+def full_names(root):
+    """-> {bare file name: path}, for the names only one file of the repo has."""
+    by = collections.defaultdict(list)
+    for f in repo_files(root) or []: by[f.rsplit('/', 1)[-1]].append(f)
+    return {n: v[0] for n, v in by.items() if len(v) == 1}
 
 
 def about(records, target, amap):
@@ -374,8 +426,9 @@ def about(records, target, amap):
     t = target.strip().rstrip('/')
     t = t.removeprefix('./').removeprefix(str(ROOT_OF[0]) + '/')
     mine = [a for a, gs in (amap or {}).items() if a == t.lower() or any(fnmatch.fnmatch(t, g) for g in gs or [])]
+    full = full_names(ROOT_OF[0])
     def hit(r):
-        fs = [f for f in r['files'].split(';') if f]
+        fs = [full.get(f, f) for f in r['files'].split(';') if f]
         if any(f == t or f.startswith(t + '/') or t.endswith('/' + f) for f in fs): return 0
         if r['area'].lower() == t.lower() or t.lower() in re.split(r'[^a-z0-9]+', r['area'].lower()) or r['area'] in mine: return 1
         if any(fnmatch.fnmatch(f, g) for a in mine for g in amap[a] for f in fs): return 1
@@ -437,6 +490,7 @@ def main(argv, root=ROOT):
     print(head(records, rep), file=sys.stderr if cmd == 'export' else sys.stdout)
     if cmd == 'check':
         if load(root)[0] != records: rep['problems'].append('two builds differ')
+        if areas(root) is None: rep['problems'].append('ops/fix_areas.yaml cannot be read'); print('ops/fix_areas.yaml cannot be read: `for` matches nothing by area')
         if synonyms(root) is None: rep['problems'].append(f'{SYNONYMS} cannot be read'); print(f'{SYNONYMS} cannot be read (every entry is text; quote words like "yes")')
         for f in rep['uncovered']: print(f'WARNING not covered by any source (add it to {CONFIG}, sources or not_a_source): {f}')
         print('check: FAIL' if rep['problems'] else f'check: ok, {len(records)} items, ids unique, two builds equal')

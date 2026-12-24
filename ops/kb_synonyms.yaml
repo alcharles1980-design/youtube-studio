@@ -1,6 +1,7 @@
 # Other words for the same thing, used by `scripts/kb.py search` (a synonym counts less than the word asked for). A group is used when one of
 # its words or phrases stands in the query. Add a group when the query log (WORK/kb/queries.log) shows a search that failed for want of a word.
 groups:
+  - [double charge, pay twice, paid twice, charged twice, double payment, launched twice]
   - [pay, paid, payment, charge, bill, spend, spent]
   - [twice, double, duplicate, again]
   - [hang, hung, stuck, forever, timeout, time out, timing out, time limit]
@@ -10,5 +11,5 @@ groups:
   - [rate limit, rate limited, "429", too many requests]
   - [forged, fake, hand written, hand typed, retyped, self approved]
   - [clone, copy, worktree]
-  - [out of disk, disk full, out of space]
+  - [disk full, disk filled, out of disk]
   - [approval, approve, go ahead, "yes"]
