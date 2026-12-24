@@ -40,9 +40,15 @@ if os.environ.get('FAKE_429'):      # every commit of the job is refused once fo
     cloud_tail.LIMIT_WAIT_S = 0
     real_commit, refused = Hub.create_commit, []
     def create_commit(self, **k):
-        if k['commit_message'] not in refused: refused.append(k['commit_message']); raise RuntimeError('429 Too Many Requests')
+        if k['commit_message'] not in refused or os.environ['FAKE_429'] == 'for good':
+            refused.append(k['commit_message'])
+            if len(refused) > 40: print('FAKE HUB: the job is still asking after 40 refusals', flush=True); os._exit(7)      # a job with no end to its waits must not hang the test
+            raise RuntimeError('429 Too Many Requests')
         return real_commit(self, **k)
     Hub.create_commit = create_commit
+    if os.environ['FAKE_429'] == 'for good':      # the ordinary retries after the budget sleep for real: shortened
+        import time
+        real_nap = time.sleep; time.sleep = lambda s: real_nap(min(s, 0.05))
 if os.environ.get('FAKE_BOOM'):      # a step dies after the checks, before the first version is on the dataset
     sys.path.insert(0, os.path.join(sys.argv[3], '..', 'qa')); import pace_probe
     def boom(*a): raise RuntimeError('boom at the pace')
@@ -467,6 +473,19 @@ def test_the_job_waits_out_the_limit_with_one_budget_for_all_its_commits():
         assert res['rc'] == 1 and all(f'({n} of {CT.JOB_LIMIT_TRIES})' in W.api.log for n in (1, 2, 3)), W.api.log[-2000:]
 
 
+def test_the_job_s_budget_of_waits_has_an_end():
+    """commits refused again and again: the job waits JOB_LIMIT_TRIES times in all, then stops; its timeout holds exactly that many waits"""
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:
+        key = killed_after_launch(W, v, w, h, b)
+        with Patched((os, 'environ', dict(os.environ, FAKE_429='for good'))):
+            try: W.api.run_job_body(key); stopped = False
+            except AssertionError: stopped = True
+        assert stopped, 'a job whose commits are refused for good did not stop'
+        assert f'({CT.JOB_LIMIT_TRIES} of {CT.JOB_LIMIT_TRIES})' in W.api.log and f'({CT.JOB_LIMIT_TRIES + 1} of' not in W.api.log and 'still asking after 40 refusals' not in W.api.log, W.api.log[-2000:]
+        assert 'the finished files could not be kept' in W.api.log and not (W.d / f'hub/tail/{key}/result.json').exists()
+
+
 def killed_after_launch(W, v, w, h, b):
     """launch, then the client dies: -> the job's key, its body not yet run"""
     def killed(api, rec, limit, watch=None): raise KeyboardInterrupt
@@ -698,7 +717,7 @@ def test_a_job_that_dies_between_two_polls_still_hands_over_its_first_version():
             try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
             except CT.TailFailed as e: msg = str(e)
         assert 'FIRST VERSION READY' in out.getvalue() and (w / 'phone-720p.mp4').exists() and 'The first version (phone copy and checks) is in the work folder' in msg, msg
-        assert 'The job has ended: there is no upload copy.' in out.getvalue() and 'Still waiting for the upload copy' not in out.getvalue(), out.getvalue()[-1500:]
+        assert 'The job has ended: the upload copy was not fetched.' in out.getvalue() and 'Still waiting for the upload copy' not in out.getvalue(), out.getvalue()[-1500:]
     v, w, h, b = fixture()
     with World(stage='ERROR') as W:
         real = W.api.run_job_body
@@ -722,7 +741,7 @@ def test_a_job_that_dies_between_two_polls_still_hands_over_its_first_version():
         with contextlib.redirect_stdout(out):
             try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
             except CT.TailFailed: pass
-        assert 'The job has ended: there is no upload copy.' in out.getvalue() and 'Still waiting for the upload copy' not in out.getvalue(), out.getvalue()[-1500:]
+        assert 'The job has ended: the upload copy was not fetched.' in out.getvalue() and 'Still waiting for the upload copy' not in out.getvalue(), out.getvalue()[-1500:]
 
 
 def test_a_refused_listing_in_the_job_is_tried_again():
@@ -848,6 +867,14 @@ def test_an_unnamed_mix_is_listed_by_the_command_its_refusal_names():
         try: follow(msg, W)
         except SystemExit as e: raise AssertionError(f'the command the refusal names refused too: {e}')
     ok, lines = voice_check.check(v, w, 'render'); assert ok, lines
+    for files in ({'voice/hook_mix.wav': {'what': 'no sum'}}, {'voice/hook_mix.wav': {'sha256': 'aa'}, 'voice/hook.wav': 'the hook'}):      # the other two forms of a mix that names no bytes
+        listed_as(v, files)
+        try: voice_check.pick_narration(v, w, 'hook', download=False); assert False, files
+        except SystemExit as e: msg = str(e)
+        with World() as W:
+            try: follow(msg, W)
+            except SystemExit as e: raise AssertionError(f'the command the refusal names refused too ({files}): {e}')
+        assert voice_check.check(v, w, 'render')[0], files
     # the mix is not on this machine and nothing shows the plain hook is another voice: the listed mix is never dropped
     for old in ({'voice/hook.wav': 'the hook'}, {}, {'voice/hook.wav': {'what': 'x'}}):
         mix.unlink(missing_ok=True); files = dict(old, **{'voice/hook_mix.wav': 'the mix'}); listed_as(v, files)
@@ -862,6 +889,15 @@ def test_an_unnamed_mix_is_listed_by_the_command_its_refusal_names():
     with World() as W:
         try: follow('python3 pipeline/render/cloud_tail.py narration ' + str(v), W); assert False, 'listed nothing and said nothing'
         except SystemExit as e: assert 'no hook or body wav' in str(e), e
+
+
+def test_the_render_s_note_names_the_run_folder_its_command_needs():
+    v, w, h, b = fixture(); (w / 'voice').mkdir(exist_ok=True); shutil.move(b, w / 'voice/body.wav'); shutil.move(h, v / 'voice/hook.wav')
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out): CT.narration_note(v, [v / 'voice/hook.wav', w / 'voice/body.wav'])
+    said = out.getvalue(); assert f'cloud_tail.py narration {v} {w}  and commit' in said, said
+    with World() as W: follow(said, W)
+    assert voice_check.listed_sha(v, 'body.wav') == CT.sha256(w / 'voice/body.wav')
 
 
 def test_replaces_is_said_for_every_listing_form_when_other_bytes_are_overwritten():
@@ -974,6 +1010,39 @@ def test_render_video_asks_for_a_pushed_commit_before_it_films():
     t = (ROOT / 'pipeline/render/engine/render_video.py').read_text()
     assert 0 < t.index('cloud_tail.pushed_head()') < t.index("HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)\nif _path") < t.index('cloud_render.render_step(')
     assert t.index('cloud_render.launch_step(') < t.index("HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)\nif _path"), 'the jobs are launched before the hook is filmed here'
+
+
+STAND_IN = r"""
+import runpy, subprocess, sys, types
+def log(what): print('CALL ' + what, flush=True)
+def stub(name, **kw):
+    m = types.ModuleType(name); m.__dict__.update(kw); sys.modules[name] = m; return m
+nothing = lambda *a, **k: None
+stub('render_lock', acquire=nothing, release=nothing, stop=nothing); stub('diskcheck', preflight=nothing); stub('heavylock', acquire=nothing, release=nothing); stub('media_safe'); stub('render_tail')
+stub('paidjob', off_reason=lambda: None); stub('fingerprint', require_render_env=lambda: sys.executable, hook_fingerprint=lambda *a: b'k'); stub('progress', write=nothing); stub('fonts', install=nothing)
+stub('contract_check', render_gate=lambda *a, **k: (False, [], '')); stub('plan_gate', gate=lambda *a, **k: (True, [])); stub('plan_holds', from_folder=lambda v: ([], ''), lines=lambda h: [])
+stub('cloud_tail', NotReady=type('NotReady', (Exception,), {}), pushed_head=lambda: log('pushed_head') or 'c', render_step=lambda *a, **k: log('tail job'))
+def launch(*a, **k): log('film jobs'); sys.exit(7)      # reached means a paid job would start: the stand-in ends there
+stub('cloud_render', launch_step=launch, render_step=lambda *a, **k: log('film jobs'))
+real = subprocess.run
+subprocess.run = lambda cmd, *a, **k: real(cmd, *a, **k) if str(cmd[0]) == 'ffprobe' else types.SimpleNamespace(returncode=0, stdout='', stderr='')      # build.py, hook_page.py, shoot.py stand in
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name='__main__')
+"""
+
+
+def real_render_video(v, w):
+    """the real entry of a full render, every module but voice_check stood in: -> (exit code, what it said)"""
+    r = subprocess.run([sys.executable, '-c', STAND_IN, str(ROOT / 'pipeline/render/engine/render_video.py'), str(v), str(w)], capture_output=True, text=True, timeout=200)
+    return r.returncode, r.stdout + r.stderr
+
+
+def test_a_full_render_with_an_unlisted_body_exits_before_any_job_is_launched():
+    v, w, h, b = voiced(); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+    rc, out = real_render_video(v, w); assert rc == 7 and 'CALL film jobs' in out, ('the stand-in must be able to see a launch', rc, out[-2000:])
+    tone(b, 3.05)      # another body than the listed one
+    rc, out = real_render_video(v, w)
+    assert rc == 1 and 'CALL film jobs' not in out and 'CALL tail job' not in out and 'FAIL body:' in out, (rc, out[-2000:])
 
 
 def test_render_video_checks_the_narration_and_stops_before_anything_is_launched():

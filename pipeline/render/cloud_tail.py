@@ -6,7 +6,7 @@ While it waits it prints one status line a minute; the job prints a line at leas
 
   render_video.py --path cloud calls it after the chunks are filmed (render_step).
   python3 pipeline/render/cloud_tail.py master WORK     fetch the master of WORK's last cloud render (it stays in the cloud otherwise)
-  python3 pipeline/render/cloud_tail.py narration content/<folder> [WORK]     put the narration wavs on the dataset and list them in media.json: run after voice assembly and commit media.json (a render only warns)
+  python3 pipeline/render/cloud_tail.py narration content/<folder> [WORK]     put the narration wavs on the dataset and list them in media.json: run after voice assembly and commit media.json (a full render stops on a narration not listed with its bytes)
   python3 pipeline/render/cloud_tail.py job DIR         INSIDE the job only (pipeline/cloudjobs/run_tail.py)
 
 SAME CODE, SAME VERDICT: the job runs render_tail.finish (the function the local render runs) from the PUSHED commit, on the same chunk bytes (checked by sha256), the same hook film and the
@@ -280,7 +280,7 @@ def watcher(api, video, work, key, narration):
                     state['first'] = True
                     print('\n'.join(l for l in doc.get('log', '').splitlines() if not l.startswith('TAIL: still')), flush=True)
                     checks = {0: 'every check passed', 1: 'a check FAILED (above): do not send'}.get(doc['rc'], 'a check DID NOT RUN (above): do not send')
-                    print(f"FIRST VERSION READY at {now_et()} (job second {doc.get('seconds', 0):.0f}): {work / 'phone-720p.mp4'} | {checks} | {work / 'final_check.md'}. {'The job has ended: there is no upload copy.' if ended else 'Still waiting for the upload copy.'}", flush=True)
+                    print(f"FIRST VERSION READY at {now_et()} (job second {doc.get('seconds', 0):.0f}): {work / 'phone-720p.mp4'} | {checks} | {work / 'final_check.md'}. {'The job has ended: the upload copy was not fetched.' if ended else 'Still waiting for the upload copy.'}", flush=True)
         except Exception as e: print(f'cloud tail: the first version could not be fetched yet ({type(e).__name__}: {str(e)[:120]}); {"the job has ended" if ended else "trying again"}', flush=True)
         if waited // 60 > state['minute']:
             state['minute'] = waited // 60
@@ -339,7 +339,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
                 if rec['state'] == 'open': paidjob.done(rec, ok=False, why='the job ended without a result')
                 if not state['first']: watch(rec, 0)      # the job may have died between two polls, after its first version was on the dataset
                 raise TailFailed(f"job {rec['job_id']} ended {rec.get('stage')} without a result. Its last lines:\n{log_tail(api, key, work, rec['job_id'])}\n"
-                                 + ("The first version (phone copy and checks) is in the work folder; the upload copy is missing. " if state['first'] else '') +
+                                 + ("The first version (phone copy and checks) is in the work folder; the upload copy was not fetched. " if state['first'] else '') +
                                  "Fix the cause, commit and push, and run the render again (after two failed jobs of the same inputs add YS_TAIL_AGAIN=1). Finished outputs are kept on the hub and not made again.")
         for r in records():      # a result is there: close what is still open (a run killed between the job's end and the download)
             r = wait(api, r, timeout)
@@ -426,7 +426,8 @@ def narration_note(video, wavs):
     try: files = json.loads((pathlib.Path(video) / 'media.json').read_text()).get('files', {})
     except (OSError, ValueError): files = {}
     missing = [pathlib.Path(w).name for w in wavs if not (isinstance(files.get(f'voice/{pathlib.Path(w).name}'), dict) and files[f'voice/{pathlib.Path(w).name}'].get('sha256') == sha256(w))]
-    if missing: print(f"WARNING: media.json names no sha256 of this narration ({', '.join(missing)}), so another machine cannot be sure to get the same file. Run: python3 pipeline/render/cloud_tail.py narration {video}  and commit media.json.", flush=True)
+    away = [pathlib.Path(w).parent.parent for w in wavs if pathlib.Path(w).name in missing and pathlib.Path(video).resolve() not in pathlib.Path(w).resolve().parents]      # a run folder or a fetched copy: the command is told where
+    if missing: print(f"WARNING: media.json names no sha256 of this narration ({', '.join(missing)}), so another machine cannot be sure to get the same file. Run: {voice_check.list_command(video, away[0] if away else None)}  and commit media.json.", flush=True)
 
 
 def master_path(key): return f'hf://datasets/{C.REPO}/tail/{key}/master-1080p.mp4'
