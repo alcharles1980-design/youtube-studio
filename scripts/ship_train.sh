@@ -86,7 +86,9 @@ ship_set() {  # ship_set branch...
     SHIPPED+=("${ABOARD[@]}")
     die "the train $NAME is MERGED (on main: ${SHIPPED[*]}), but main's run is red or did not finish (above). Look: bash scripts/ci_status.sh"
   fi
-  if [ -z "$v" ] && ! grep -q '^PR=.' "$COMMON/ship-state-$(echo "$NAME" | tr '/ ' '--')" 2>/dev/null; then      # no pull request: nothing --resume could carry on
+  # "no pull request" is the file not there, or read and holding none: a file that cannot be read keeps the branch
+  sf="$COMMON/ship-state-$(echo "$NAME" | tr '/ ' '--')"; has=0; [ ! -e "$sf" ] || { grep -q '^PR=.' "$sf" 2>/dev/null && has=1 || { [ $? = 1 ] || has=1; }; }
+  if [ -z "$v" ] && [ $has = 0 ]; then      # no pull request: nothing --resume could carry on
     drop; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; pushnet -C "$ROOT" push -q origin --delete "$NAME" >/dev/null 2>&1; rm -f "$LIST"
     die "the train $NAME did not ship for a reason that is not its code (above), before it had a pull request. Shipped so far: ${SHIPPED[*]:-nothing}. When that is put right, run the train again."
   fi

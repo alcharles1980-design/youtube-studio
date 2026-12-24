@@ -167,5 +167,7 @@ with tempfile.TemporaryDirectory() as t:
     r = subprocess.run(['bash', 'scripts/session.sh', 'end'], cwd=work, env=e, capture_output=True, text=True, timeout=120)
     check('session end: a git status that fails is not "nothing uncommitted"', '✗ nothing uncommitted' in r.stdout, r.stdout + r.stderr)
     check('session end: a fingerprint that cannot be taken never matches a retro', '✗ retro written' in r.stdout, r.stdout + r.stderr)
+    put(work, 'scripts/adapter.py', 'raise SystemExit(1)\n'); r = subprocess.run(['bash', 'scripts/session.sh', 'end'], cwd=work, env=e, capture_output=True, text=True, timeout=120)
+    check('session end: an adapter that cannot be read fails the check, never skips the hand-off command', '✗ the adapter can be read' in r.stdout, r.stdout + r.stderr)
 
 print('\n'.join(fails) if fails else 'ship fast steps ok'); sys.exit(1 if fails else 0)

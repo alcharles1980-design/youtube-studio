@@ -118,7 +118,8 @@ state_set() { grep -v "^$1=" "$STATE" 2>/dev/null > "$STATE.new" || true; echo "
   [ "$1" != PHASE ] || [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$2"; }
 
 pr_json() { ghx api "repos/$REPO/pulls/$1" 2>/dev/null; }
-pr_armed() { pr_json "$1" | jq -e '.auto_merge != null' >/dev/null 2>&1; }
+pr_armed() {  # 0 armed, 1 not armed, 2 GitHub's answer could not be read (never taken as "not armed")
+  local a; a=$(pr_json "$1" | jq -r '.auto_merge != null' 2>/dev/null) || return 2; case "$a" in true) return 0 ;; false) return 1 ;; *) return 2 ;; esac; }
 # merged_sha PR SHA -> the merge commit, only when PR is merged with exactly SHA as its head
 merged_sha() { pr_json "$1" | jq -r --arg s "$2" 'if .merged == true and .head.sha == $s then .merge_commit_sha // empty else empty end' 2>/dev/null || true; }
 
@@ -411,7 +412,9 @@ merge_and_wait() {  # merge_and_wait PR SHA
   [ "$mg" != "false" ] || die "$(dirty_text "$PR")"
   [ "$(pr_json "$PR" | jq -r '.mergeable_state // ""' 2>/dev/null)" != dirty ] || die "$(dirty_text "$PR")"
   PRNUM="$PR"
-  if pr_armed "$PR"; then
+  AS=0; pr_armed "$PR" || AS=$?
+  [ $AS != 2 ] || arm_record "$PR"      # unreadable: treated as possibly on, so any stop switches it off
+  if [ $AS = 0 ]; then
     if [ $MERGE = 1 ]; then AUTO=1; arm_record "$PR"; else arm_record "$PR"; disarm "$PR" || die "--no-merge, but auto-merge of PR $PR is still on (above)."; fi
   elif [ $MERGE = 1 ] && auto_ready; then
     main_gate
@@ -490,7 +493,8 @@ if [ $RESUME = 1 ]; then
   fi
   [ -n "$found" ] || die "no open pull request from $BRANCH into main, and nothing recorded as merged. Nothing to resume: run  bash scripts/ship.sh \"<title>\""
   PR=${found% *}; PSHA=${found#* }
-  ! pr_armed "$PR" || { [ "$(state_get PR)" = "$PR" ] || state_set SHA "$PSHA"; arm_record "$PR"; }      # any stop below switches it off
+  AS=0; pr_armed "$PR" || AS=$?
+  [ $AS = 1 ] || { [ "$(state_get PR)" = "$PR" ] || state_set SHA "$PSHA"; arm_record "$PR"; }      # any stop below switches it off
   LOCAL=$(git rev-parse HEAD)
   [ "$LOCAL" = "$PSHA" ] || die "this folder is at $LOCAL but PR $PR is at $PSHA. Push or pull so they match (the check must be for the exact commit), or run a full ship.sh."
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || RARGS+=(--no-review-check "$NOREVIEW")
@@ -673,7 +677,7 @@ if [ -n "$AFTER" ]; then      # the debt is committed with what it is owed for, 
 fi
 SHA="$HEAD0"
 found=$(find_pr); OLD=${found% *}; [ -n "$OLD" ] || OLD="$ARMED"
-if [ -n "$OLD" ] && { [ -n "$ARMED" ] || pr_armed "$OLD"; }; then
+if [ -n "$OLD" ] && { [ -n "$ARMED" ] || { AS=0; pr_armed "$OLD" || AS=$?; [ $AS != 1 ]; }; }; then
   ARMED="$OLD"; disarm "$OLD" || die "not pushed: auto-merge of PR $OLD is still on, so GitHub could merge the new commit before this ship's checks (above)."
 fi
 echo "ship: pushing $BRANCH ($SHA)"

@@ -51,7 +51,7 @@ done <<< "$STAGED"
 MEDIA_RE='\.(jpg|jpeg|png|webp|gif|mp4|mov|webm|wav|mp3|m4a)$'
 media_allowed() {  # media_allowed <path>: unchanged in HEAD, or listed in media_allow.txt
   local f="$1" pat
-  git cat-file -e "HEAD:$f" 2>/dev/null && [ "$(git rev-parse -q --verify "HEAD:$f")" = "$(git rev-parse -q --verify ":$f")" ] && return 0
+  local h; h=$(git rev-parse -q --verify "HEAD:$f" 2>/dev/null) && [ -n "$h" ] && [ "$h" = "$(git rev-parse -q --verify ":$f")" ] && return 0
   [ -f "$HERE/media_allow.txt" ] || return 1
   while IFS= read -r pat; do
     case "$pat" in ''|'#'*) continue ;; esac

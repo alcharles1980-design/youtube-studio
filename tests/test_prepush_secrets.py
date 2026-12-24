@@ -106,6 +106,13 @@ def commit_refused(name, setup, word, **e):
     b = box(); shutil.copy(ROOT / '.githooks/pre-commit', b.w / '.githooks/pre-commit'); (b.w / '.githooks/pre-commit').chmod(0o755)
     setup(b); b.g('add', '-A'); r = sh(b.w, 'git', 'commit', '-qm', 'k', **e)
     check(name, r.returncode != 0 and word in r.stdout + r.stderr, r.stdout + r.stderr); b.close()
+# both reads of "is this media file unchanged" failing at once: two empty answers are not "the same"
+def changed_media(b):
+    b.put('content/v/visuals/a.png', 'one\n'); commit(b, 'm'); b.put('content/v/visuals/a.png', 'two\n'); (b.td / 'bin').mkdir()
+    (b.td / 'bin/git').write_text(f'#!/bin/sh\ncase " $* " in *" rev-parse -q --verify "*) exit 2 ;; esac\nexec {shutil.which("git")} "$@"\n'); (b.td / 'bin/git').chmod(0o755)
+b = box(); shutil.copy(ROOT / '.githooks/pre-commit', b.w / '.githooks/pre-commit'); changed_media(b); b.g('add', '-A')
+r = sh(b.w, 'bash', '.githooks/pre-commit', PATH=f'{b.td}/bin:' + os.environ['PATH'])
+check('pre-commit: media is not let through when git cannot name either side', r.returncode != 0 and 'media does not go into git' in r.stdout, r.stdout + r.stderr); b.close()
 commit_refused('pre-commit: a -diff attribute hides nothing', lambda b: (b.put('.gitattributes', '*.txt -diff\n'), b.put('k.txt', KEY + '\n')), 'secret')
 commit_refused('pre-commit: colour settings hide nothing', lambda b: (b.g('config', 'color.ui', 'always'), b.put('k.txt', KEY + '\n')), 'secret')
 b = box(); shutil.copy(ROOT / '.githooks/pre-commit', b.w / '.githooks/pre-commit'); b.put('k.txt', 'words\n'); b.g('add', '-A')

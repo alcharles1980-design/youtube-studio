@@ -59,6 +59,7 @@ if path == 'repos/o/r': print(json.dumps({'allow_auto_merge': sc.get('allow_auto
 if path == 'repos/o/r/branches/main':
     print(json.dumps({'protection': {'required_status_checks': {'contexts': sc.get('required', [])}}})); sys.exit(0)
 if path == 'repos/o/r/rules/branches/main': print('[]'); sys.exit(0)
+if path == 'repos/o/r/pulls/7' and sc.get('unreadable') and seq_next('pr7', list(range(1000))) < sc['unreadable']: sys.exit(1)
 if path == 'repos/o/r/pulls/7' and sc.get('auto'):
     armed = os.path.exists(d + '/armed') and not os.path.exists(d + '/disarmed')
     head = sc['head']
@@ -466,6 +467,11 @@ with tempfile.TemporaryDirectory() as t:
 
 # --resume stops (F2): each one switches auto-merge off
 def agents_stub(work, body): (work / 'scripts/agents.py').write_text(body)
+with armed_repo(recorded=False, unreadable=2) as (td, work, head):      # switched on outside this tool, and GitHub cannot be read when ship first asks
+    (work / '.git' / 'ship-state-feat-x').write_text(f'PR=7\nSHA={head}\nPHASE=pushed\n')
+    agents_stub(work, "import sys; sys.exit(1 if sys.argv[1] == 'ship-review' else 0)\n")
+    r, calls = ship(td, work, args=('--resume',))
+    check('--resume when GitHub cannot say whether auto-merge is on: it is switched off at the stop all the same', r.returncode == 1 and is_off(td), r.stderr + calls)
 with armed_repo() as (td, work, head):
     agents_stub(work, "import sys; sys.exit(1 if sys.argv[1] == 'ship-review' else 0)\n")
     r, calls = ship(td, work, args=('--resume',))

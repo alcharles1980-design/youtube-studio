@@ -45,7 +45,8 @@ except Exception: print('')" 2>/dev/null)
     chk "retro written for the work as it is now" "[ -n '$FPNOW' ] && { [ '$FPNOW' = '$FPRETRO' ] || [ '$FPNOW' = '$FPSTART' ]; }"
     python3 "$ROOT/scripts/learn.py" --check-urgent --dry-run >/dev/null 2>&1; U=$?      # --dry-run: a check never writes a file
     chk "no urgent learning items"             "[ $U -ne 3 ]"
-    END_CMD=$(adapter session_end)
+    END_CMD=""
+    if [ -f "$ROOT/scripts/adapter.py" ]; then END_CMD=$(python3 "$ROOT/scripts/adapter.py" get session_end 2>/dev/null) || chk "the adapter can be read (python3 scripts/adapter.py get session_end)" "false"; fi
     if [ -n "$END_CMD" ]; then chk "repo's own hand-off check ($END_CMD)" "(cd '$ROOT' && bash -c \"$END_CMD\" >/dev/null 2>&1)"; fi
     # the one HANDOFF-READY check (17 Dec 2026, Albert 21:00 ET): state, engine, pm, rules, evals, session, bundle, docs, pushed. It writes no tracked file (C9).
     # state and clean are already checked above/below, so they are skipped here; during a ship (SHIP_RUNNING=1) "pushed" is skipped because ship pushes next.

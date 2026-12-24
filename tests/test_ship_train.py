@@ -120,7 +120,7 @@ check('and so does the hung fetch of --ready', r.returncode == 1 and 'fetch orig
 # closing a red train's pull request and deleting its branch: a remote or GitHub that never answers there is cut off too
 b = make({'f/one': {'one.py': '1\n'}, 'f/bad': {'BROKEN': 'x\n'}}); d = b.td / 'bin'; d.mkdir(); hit = d / 'hit'
 (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *" push -q origin --delete "*) echo push >> {hit}; exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
-(b.td / 'stub/gh.py').write_text(STUB.replace("fields = dict(", "if 'PATCH' in args:\n    import time; open(d + '/patched', 'a').write('x'); time.sleep(60)\nfields = dict("))
+(b.td / 'stub/gh.py').write_text(STUB.replace("fields = dict(", "if 'PATCH' in args:\n    import time; open(d + '/patched', 'a').write('x'); time.sleep(60)\nfields = dict(").replace("print('[]')", "print('[{\\\"number\\\": 7}]')"))
 os.environ.update(SHIP_NET_SECONDS='3', SHIP_PUSH_SECONDS='3'); t0 = time.time()
 r = sh(b.w, 'bash', 'scripts/ship_train.sh', 'f/one', 'f/bad', GH=f'python3 {b.td}/stub/gh.py', STUB_DIR=str(b.td / 'stub'), SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20',
        SHIP_MIN_FREE_GB='0', SHIP_SESSION_CMD='false', SHIP_NET_SECONDS='3', SHIP_PUSH_SECONDS='3', PATH=f'{d}:' + os.environ['PATH'])
@@ -128,6 +128,14 @@ for k in ('SHIP_NET_SECONDS', 'SHIP_PUSH_SECONDS'): del os.environ[k]
 b.g('fetch', '-q', 'origin')
 check('a hung close and a hung branch delete are cut off, and the good branch still ships', hit.exists() and (b.td / 'stub/patched').exists() and time.time() - t0 < 100 and on_main(b, 'one.py'),
       f'{time.time() - t0:.0f}s rc={r.returncode} hit={hit.exists()} {r.stderr[-900:]}'); b.close()
+
+# the train's state file cannot be read: the train branch is kept (never "no pull request, delete it")
+b = make({'f/one': {'one.py': '1\n'}}); d = b.td / 'bin'; d.mkdir()
+(d / 'grep').write_text(f'#!/bin/sh\ncase "$*" in *"^PR=."*) exit 2 ;; esac\nexec {shutil.which("grep")} "$@"\n'); (d / 'grep').chmod(0o755)
+(b.td / 'stub/gh.py').write_text(STUB.replace("run('pull_request', red), run('push', red)]", "dict(run('pull_request', red), status='in_progress', conclusion=None)]"))
+r = sh(b.w, 'bash', 'scripts/ship_train.sh', 'f/one', GH=f'python3 {b.td}/stub/gh.py', STUB_DIR=str(b.td / 'stub'), SHIP_REPO='o/r', SHIP_POLL='0.2', SHIP_TIMEOUT='2',
+       SHIP_MIN_FREE_GB='0', SHIP_SESSION_CMD='false', PATH=f'{d}:' + os.environ['PATH'])
+check('a state file that cannot be read keeps the train branch', r.returncode == 1 and 'train/' in b.g('branch') and 'The branch is kept' in r.stderr, r.stderr[-900:] + b.g('branch')); b.close()
 
 # a command that fails stops the train: no temporary folder, or a train worktree git cannot read
 for tool, when, word in (('mktemp', '*', 'no temporary folder'), ('git', '*"/train rev-parse HEAD "*', 'cannot read the train worktree')):
