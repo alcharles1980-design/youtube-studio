@@ -5,10 +5,19 @@ Every review report's findings, one file per report in `ops/review_findings/`. N
 
 ## Which round a report belongs to (main chat, 24 Dec 2026)
 
-- A round is the reviewed **commit**, not a number in a file name. Give it in the report: `Reviewed commit: <sha>`.
-- Reports naming the same commit are parts of one round. The round FAILs if any part FAILs.
-- A later commit is a later round. Rounds are ordered by when their first report was written.
-- `--round` decides only for a report that names no commit.
+- A round is the reviewed **commit**. Give it in the report: `Reviewed commit: <sha>`.
+- Reports of one commit are parts of one round. The round FAILs if any part FAILs or holds a REAL finding.
+- Rounds are ordered by the commit's own committer date, read from git when the report is added and stored in the row.
+  The same date: by sha.
+- No file time and no number in a file name decides anything. Where the names run against that order, one line says so.
+- A commit git does not know is refused unless its date is stated (`--commit-date`); the row says "stated".
+- A report that names no commit: `--commit <sha>` states it, or `--round N` joins it to a round already held.
+
+## What counts once
+
+A finding is counted once, where it was first reported REAL. "NOT CLOSED (REAL)" is the earlier finding still open and
+"REAL, now CLOSED" one found and fixed: each is new only when no REAL row of the change has its id. So give a finding
+that is still open its old id, and a new finding a new one.
 
 ## Kinds
 

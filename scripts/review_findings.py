@@ -435,8 +435,8 @@ def check(folder=None, root=ROOT):
     heads = [r for r in rows if r['record'] == 'review']
     said, faults = override_line(rows, root)
     found, m = distinct(rows)
-    said = f'{len(found)} distinct real findings ({m} rows); {said}\n  {against_numbers(rows)}\n '
-    if folder is None: return faults, f'{len(rows)} rows read; {said} reports not compared (give the folder they are in)'
+    said, order = f'{len(found)} distinct real findings ({m} rows); {said}', f'\n  {against_numbers(rows)}'
+    if folder is None: return faults, f'{len(rows)} rows read; {said}; reports not compared (give the folder they are in){order}'
     folder = pathlib.Path(folder)
     if not folder.is_dir(): raise Unreadable(f'{folder} is not a folder')
     gone = 0
@@ -451,7 +451,7 @@ def check(folder=None, root=ROOT):
     looks = lambda f: re.search(r'(?i)(review|attack|confirm)', f.stem) or holds(f.read_text(errors='replace'))
     seen = [f for f in every if looks(f)]
     faults += [f'{f.name} is neither in the ledger nor listed in {NOT_COUNTED}' for f in seen if f.stem not in known]
-    return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone} report(s) compared, {gone} not in {folder} (not compared); {len(every) - len(seen)} other .md file(s) there not taken for reports'
+    return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone} report(s) compared, {gone} not in {folder} (not compared); {len(every) - len(seen)} other .md file(s) there not taken for reports{order}'
 
 
 def main(a):
@@ -459,7 +459,8 @@ def main(a):
         if a[:1] == ['check'] and len(a) <= 2:
             faults, said = check(a[1] if len(a) == 2 else None)
             for f in faults: print(f'  FAULT: {f}')
-            print(f'review_findings check: {said}: {len(faults)} fault(s)')
+            head, _, rest = said.partition('\n')
+            print(f'review_findings check: {head}: {len(faults)} fault(s)' + (f'\n{rest}' if rest else ''))
             return 1 if faults else 0
         if a == ['kinds']:
             d = yaml.safe_load((ROOT / KINDS).read_text()); kinds()
