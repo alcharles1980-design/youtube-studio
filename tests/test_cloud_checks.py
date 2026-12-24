@@ -90,7 +90,7 @@ def _result(kind, s):
     return res
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     _save('downloads.json', _load('downloads.json', 0) + 1)
-    kind = _word('result', 'pass'); here = pathlib.Path(local_dir) / path
+    kind = _word('result', 'pass'); here = pathlib.Path(local_dir) / path; name = here.name
     if (kind in ('down', 'norepo') or (kind == 'logdown' and name == 'log.txt')) and here.is_file() and not k.get('force_download'): return str(here)      # as huggingface_hub 2.7.0 (_hf_hub_download_to_local_dir): the hub cannot be asked and a file is already there -> that file, with only a warning
     if kind == 'down' or (kind == 'logdown' and name == 'log.txt'): raise OSError('network down')
     if kind == 'norepo': raise RepositoryNotFoundError('404 repository not found')
@@ -438,7 +438,7 @@ def test_a_no_verdict_message_never_shows_the_nonce():
 
 def test_a_stale_log_file_is_never_taken_for_this_runs_log():
     R = Repo(); a = ('pictures', f'content/{NAME}'); rc, out = R.run(*a); expect(rc == 0, f'run A: {out[-300:]}')
-    R.set('result', 'logdown'); rc, out = R.run(*a); expect(rc == 2 and 'could not be fetched' in out, f'result.json came, log.txt did not, an old log.txt is here: no verdict: rc {rc}: {out[-300:]}')
+    R.set('result', 'logdown'); rc, out = R.run(*a); expect(rc == 2 and 'could not be fetched (OSError)' in out, f'result.json came, log.txt did not, an old log.txt is here: no verdict: rc {rc}: {out[-300:]}')
 
 
 def test_adopt_and_resolve_have_a_time_limit():
