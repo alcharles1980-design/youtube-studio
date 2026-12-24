@@ -5,7 +5,7 @@ Before more than one builder starts, the main chat answers in writing: **what wi
 | Shared thing | Limit | Fix |
 |---|---|---|
 | Local CPU | 2 cores | no local test suites; every local test, generator or heavy run goes through the 2-slot queue `bash scripts/slot.sh <command>`; slow or many test files go to Hugging Face: `python3 pipeline/cloud_checks.py tests tests/a.py --commit <pushed sha>` |
-| Pre-push hook | ran the suite: 14-70 minutes under load | pushes use the repo's own pre-push hook, which runs the secret scan and static checks only once the fast-merge change is on main; tests run on GitHub for an open change request and on Hugging Face |
+| Pre-push hook | ran the suite: 14-70 minutes under load | push with the repo's own pre-push hook (the change ops/fast-merge, not yet on main, is to take the local test run out of it); tests run on GitHub for an open change request and on Hugging Face |
 | GitHub jobs | 20 at once; one run is 10 | older runs of a branch cancel; the Hugging Face suite is the second lane (`python3 pipeline/cloud_checks.py suite --commit <pushed sha>`) |
 | Ship queue | one ship at a time | ship trains (ops/fast-merge) |
 | Shared record files and their leases | one holder | hold a lease for the minute you write; a records ledger is to remove them (not built) |

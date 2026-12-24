@@ -4,8 +4,11 @@
 # Waits for a free slot (prints how long it waited), then runs the command under `timeout ${SLOT_TIMEOUT:-900}` so a hung command cannot hold a slot.
 # Use it for: test files, generators (state.py write, rules.py build, learn.py, evals.py), ship preflight, any local ffmpeg / OCR / speech model run.
 # Not for: git push (seconds), reading files, Hugging Face or GitHub calls (they wait on the network, not on this CPU).
+# Without setpriv the time limit still applies; only the protection against a hard kill of this script is lost. (A setpriv with no --pdeathsig stops the command from starting.)
+# Not a queue: waiters poll every 2 s with no order, so a later caller can get a slot first.
 set -u
 [ $# -gt 0 ] || { echo "usage: bash /home/claude/slot.sh <command...>" >&2; exit 2; }
+command -v flock >/dev/null || { echo "slot.sh: flock is not installed; nothing was run" >&2; exit 2; }   # without it the loop below would wait for ever
 D=${SLOT_DIR:-/tmp/ys_slots}; mkdir -p "$D"; T0=$SECONDS
 # Lanes (23 Dec 23:10 ET: short commands were waiting minutes behind 10-minute ones):
 #   default        slots 1 2, limit ${SLOT_TIMEOUT:-900} s. Anything longer than about a minute belongs on Hugging Face (pipeline/cloud_checks.py tests ...).

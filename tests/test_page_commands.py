@@ -1,10 +1,13 @@
-"""The commands printed for agents in the dated lines of 23 Dec 2026 really work. Run: python3 tests/test_page_commands.py
-A quick review found that the `approve.py record` command on three rule pages matched no box, so every new video would have stopped there. This takes the
-command text FROM THE PAGES, fills its placeholders and runs it in a scratch copy on the video template: it must tick exactly one box (both boxes: the topic and the opening)."""
+"""The commands printed, and the claims made about tools, on the pages of the failure ladder change. Run: python3 tests/test_page_commands.py
+A review found a printed command that matched no box, so a page's command is taken FROM THE PAGE and run in a scratch copy. A command printed there with no
+entry below fails this test.
+The two `approve.py record` commands for a video started from a topic message are not on the pages: they arrive with the change ops/topic-yes, which adds a
+runner for them here (tick the work above the box, run the printed command, exactly one box changes)."""
 import pathlib, re, shlex, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['channel/ENGINE.md', 'channel/PRODUCTION_PROCESS.md', 'content/_template/status.md']
+NEW_PAGES = ['docs/FAILURE_LADDER.md', 'docs/PARALLEL_PREFLIGHT.md']
+OLD_PAGES = ['AGENTS.md', 'docs/QUALITY_SYSTEM.md', 'channel/ENGINE.md', 'channel/PRODUCTION_PROCESS.md', 'content/_template/status.md']
 fails = []
 
 
@@ -13,62 +16,78 @@ def ok(cond, name):
     if not cond: fails.append(name)
 
 
+def text_of(page):
+    """A new page whole; on an older page only the lines this change dated."""
+    s = (ROOT / page).read_text()
+    if page in NEW_PAGES: return s
+    return '\n'.join(l for l in s.split('\n') if re.search(r'Dated line, 23 Dec 2026|Never park on a failure', l) and ('FAILURE_LADDER' in l or 'Albert' in l or 'A tool fails twice' in l))
+
+
+printed = {}
+for page in NEW_PAGES + OLD_PAGES:
+    for c in re.findall(r'`((?:python3 (?:scripts|pipeline)/|bash scripts/)[^`]*)`', text_of(page)):
+        printed.setdefault(c, []).append(page)
+
 tmp = pathlib.Path(tempfile.mkdtemp())
 try:
     S = tmp / 'r'
     shutil.copytree(ROOT / 'scripts', S / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
     (S / 'memory').mkdir(); (S / 'ops').mkdir(); (S / 'content/x').mkdir(parents=True)
-    (S / 'ops/asks.yaml').write_text('')
+
+    def run(argv, **kw):
+        return subprocess.run([sys.executable, *argv], cwd=S, capture_output=True, text=True, timeout=120, **kw)
+
+    def raise_ask(c):
+        (S / 'ops/asks.yaml').write_text((ROOT / 'ops/asks.yaml').read_text())
+        extra = shlex.split(c.split(' ... ', 1)[1])
+        r = run(['scripts/approve.py', 'raise', '--id', 'zz-ladder-test', '--ask', 'May we keep the old path?', '--why', 'a step keeps failing', '--unblocks', 'nothing waits', *extra])
+        return r.returncode == 0 and 'zz-ladder-test' in (S / 'ops/asks.yaml').read_text()
+
+    def redesign(c):   # the form is accepted: with no spec written it says which file is missing (tests/test_fix_rounds.py runs the full path)
+        r = subprocess.run([sys.executable, 'scripts/fix_rounds.py', 'redesign', 'zz-area'], cwd=ROOT, capture_output=True, text=True, timeout=120)
+        return r.returncode != 0 and 'docs/redesign/zz-area.md does not exist' in r.stdout + r.stderr
+
+    def slot(c):       # tests/test_slot.py runs the script; here the printed path is the script that exists
+        return (ROOT / c.split()[1]).is_file()
+
+    def cloud(c):      # not launched (a launch is a paid job): the subcommand and the option are the tool's own
+        r = subprocess.run([sys.executable, 'pipeline/cloud_checks.py', '--help'], cwd=ROOT, capture_output=True, text=True, timeout=120)
+        sub = c.split()[2]
+        return r.returncode == 0 and re.search(r'\{[^}]*\b' + sub + r'\b[^}]*\}', r.stdout) is not None and '--commit' in r.stdout
+
+    RUNNERS = [('python3 scripts/approve.py raise ', raise_ask), ('python3 scripts/fix_rounds.py redesign ', redesign),
+               ('bash scripts/slot.sh', slot), ('python3 pipeline/cloud_checks.py tests ', cloud), ('python3 pipeline/cloud_checks.py suite ', cloud)]
+    for prefix, _ in RUNNERS:
+        ok(any(c.startswith(prefix) for c in printed), f'still printed on a page: {prefix.strip()}')
+    for c, pages in printed.items():
+        runner = next((f for prefix, f in RUNNERS if c.startswith(prefix)), None)
+        ok(runner is not None and runner(c), f'{pages[0]}: `{c[:70]}` works')
+
+    # "GitHub tests a push only when the branch has an open change request" and "older runs of a branch cancel"
+    wf = (ROOT / '.github/workflows/validate.yml').read_text()
+    on = wf.partition('\non:\n')[2].partition('\n#')[0]
+    ok(re.sub(r'\s+', ' ', on).strip() == 'push: branches: [main] pull_request:', 'the checks run for a change request and for main, for no other push')
+    ok("cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}" in wf, 'a newer run of a branch cancels the older one')
+
+    # what the dated line on the three pages says the tools do not do yet, while a page still says it
     template = (ROOT / 'content/_template/status.md').read_text()
-    status = S / 'content/x/status.md'
-    # the research boxes above the topic box, done: everything in that section before it is ticked
-    head, box, rest = template.partition('- [ ] **Albert said yes** to the topic')
-    assert box, 'the template no longer has the topic box'
-    before, sec, research = head.rpartition('## 1. Topic and research')
-    ready = before + sec + research.replace('- [ ] ', '- [x] ') + box + rest
-
-    def run(argv):
-        return subprocess.run([sys.executable, *argv], cwd=S, capture_output=True, text=True, timeout=120)
-
-    # the opening box: every box above it in section 4b done
-    assert '- [ ] **Albert approved the opening**' in ready, 'the template no longer has the opening box'
-
-    def argv_of(c):
-        return shlex.split(c.replace('<folder>', 'x').replace('<his topic message, exactly>', 'Acme Corp, a company story video')
-                           .replace('<chat, date, time ET>', 'chat, 23 Dec 2026 21:45 ET'))
-
-    BOXES = [('topic box', '- [x] **Albert said yes** to the topic'), ('opening box', '- [x] **Albert approved the opening**')]
-    for page in PAGES:
-        found = [c for c in re.findall(r'`python3 (scripts/approve\.py record content/<folder> --box "[^`]*)`', (ROOT / page).read_text()) if '<his topic message' in c]
-        ok(len(found) == 2, f'{page}: prints the two record commands for the topic message')
-        if len(found) != 2: continue
-        (S / 'memory/APPROVALS.md').unlink(missing_ok=True)
-        status.write_text(template)
-        for c, (name, _) in zip(found, BOXES):
-            r = run(argv_of(c))
-            ok(r.returncode == 2 and status.read_text() == template, f'{page}: {name}: run before the work above it is ticked it refuses and changes nothing')
-        now = ready
-        for k, (c, (name, ticked)) in enumerate(zip(found, BOXES)):
-            if k == 1:   # the research boxes and the topic approval stay; the 4b work is now done too
-                sec2 = now.partition('## 4b.')[2].partition('- [ ] **Albert approved the opening**')[0]
-                now = now.replace(sec2, sec2.replace('- [ ] ', '- [x] '))
-            status.write_text(now)
-            r = run(argv_of(c))
-            got = status.read_text()
-            changed = [(a, b) for a, b in zip(now.split('\n'), got.split('\n')) if a != b]
-            ok(r.returncode == 0 and len(changed) == 1 and changed[0][1].startswith(ticked) and 'Acme Corp' in changed[0][1],
-               f'{page}: {name}: the printed command ticks exactly that box ({(r.stderr or r.stdout).strip()[-120:]})')
-            now = got
-        led = (S / 'memory/APPROVALS.md').read_text()
-        ok(led.count('Acme Corp') == 2 and run(['scripts/approve.py', 'check', 'content/x']).returncode == 0, f'{page}: the ledger holds one row for each of the two approvals, and check passes')
-
-    # docs/FAILURE_LADDER.md prints `approve.py raise ... --blocks later --default "(ours) ..."`: those flags, with the required ones, write an ask
-    ladder = (ROOT / 'docs/FAILURE_LADDER.md').read_text()
-    ok('approve.py raise ... --blocks later --default "(ours) ..."' in ladder, 'the ladder prints the raise flags this test runs')
-    (S / 'ops/asks.yaml').write_text((ROOT / 'ops/asks.yaml').read_text())
-    r = run(['scripts/approve.py', 'raise', '--id', 'zz-ladder-test', '--ask', 'May we keep the old path?', '--why', 'a step keeps failing', '--unblocks', 'nothing waits',
-             '--blocks', 'later', '--default', '(ours) keep working around it'])
-    ok(r.returncode == 0 and 'zz-ladder-test' in (S / 'ops/asks.yaml').read_text(), 'the raise command of the ladder writes an ask: ' + (r.stderr or r.stdout).strip()[-200:])
+    if 'NOT IN FORCE until then' in template:
+        status = S / 'content/x/status.md'
+        top, mark, rest = template.partition('## 4b.')
+        sec, box, tail = rest.partition('- [ ] **Albert approved the opening**')
+        assert mark and box, 'the template no longer has the opening box'
+        sec = '\n'.join(l if 'Hook voiced' in l else l.replace('- [ ] ', '- [x] ') for l in sec.split('\n'))
+        status.write_text(top + mark + sec + box + tail)      # everything above section 4b open, and the voicing of the hook not done
+        r = run(['scripts/approve.py', 'record', 'content/x', '--box', 'approved the opening', '--words', 'Acme Corp, a story', '--source', 'chat, 23 Dec 2026 23:30 ET'])
+        ok(r.returncode == 0, 'approve.py still records the opening with work above it open (the dated line says so): ' + (r.stderr or r.stdout)[-160:])
+        if (ROOT / 'ops/engine.json').exists(): shutil.copy(ROOT / 'ops/engine.json', S / 'ops/engine.json')
+        sys.path.insert(0, str(S / 'scripts')); sys.dont_write_bytecode = True
+        import engine      # the scratch copy
+        for name, start in (('topic', '- [ ] **Albert said yes** to the topic'), ('opening', '- [ ] **Albert approved the opening**')):
+            before, box, after = template.partition(start)
+            status.write_text(before.replace('- [ ] ', '- [~] ') + box + after)      # everything above the box is done, the box is next
+            got = engine.video_state(S / 'content/x').get('next', '')
+            ok('approve.py ask' in got, f'engine.py still says to ask him at the {name} box: {got[:100]}')
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 

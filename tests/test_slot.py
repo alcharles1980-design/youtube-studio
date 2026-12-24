@@ -1,5 +1,5 @@
 """scripts/slot.sh: the shared queue for local commands. Run: python3 tests/test_slot.py"""
-import os, pathlib, signal, subprocess, sys, tempfile, time
+import os, pathlib, shutil, signal, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SLOT = str(ROOT / 'scripts/slot.sh')
@@ -14,8 +14,8 @@ def ok(cond, name):
 with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d)
     # the lane settings of whoever runs this test (it may itself run through a lane) must not reach the commands under test
-    base = {k: v for k, v in os.environ.items() if k not in ('SLOT_PRIO', 'SLOT_SHORT')}
-    env = dict(base, SLOT_DIR=str(d / 'slots'), SLOTS='2', SLOT_TIMEOUT='30')
+    base = {k: v for k, v in os.environ.items() if k not in ('SLOT_PRIO', 'SLOT_SHORT', 'SLOTS', 'SLOT_TIMEOUT')}
+    env = dict(base, SLOT_DIR=str(d / 'slots'), SLOT_TIMEOUT='30')   # SLOTS unset: the real default of two slots
 
     def run(*a, **over):
         return subprocess.run(['bash', SLOT, *a], env=dict(env, **over), capture_output=True, text=True, timeout=60)
@@ -91,6 +91,43 @@ with tempfile.TemporaryDirectory() as d:
         started = wait_for(f, 10); time.sleep(0.3)
         p.send_signal(sig); rc = p.wait(timeout=30)
         ok(started and rc == code and gone(int(f.read_text())) and free(), f'{name} to slot.sh stops the command and frees the slot (exit {rc})')
+
+    # a child that ignores the first signal: swept away after the time limit (goes red without the final group kill)
+    r = run('bash', '-c', f"""sh -c 'trap "" TERM; echo $$ > {d}/deaf; exec sleep 40' >/dev/null 2>&1 & wait""", SLOT_TIMEOUT='1')
+    deaf = int((d / 'deaf').read_text())
+    ok(r.returncode == 124 and gone(deaf, 3), 'a child that ignores the first signal is gone after the time limit')
+    if alive(deaf): os.kill(deaf, 9)
+    # the command itself ignores it: killed ten seconds later, and the slot is free
+    r = run('sh', '-c', f'trap "" TERM; echo $$ > {d}/hung; exec sleep 40', SLOT_TIMEOUT='1')
+    ok(r.returncode in (124, 137, -9) and gone(int((d / 'hung').read_text())) and free(), 'a hung command that ignores the first signal is killed and cannot hold the slot')
+
+    # the default time limit is 900 s: a stand-in `timeout` records what it was given
+    fake = d / 'fake'; fake.mkdir()
+    (fake / 'timeout').write_text('#!/bin/sh\necho "$@" > ' + str(d / 'given') + '\n'); (fake / 'timeout').chmod(0o755)
+    e = dict(env, PATH=f"{fake}:{env['PATH']}"); e.pop('SLOT_TIMEOUT')
+    subprocess.run(['bash', SLOT, 'true'], env=e, timeout=60)
+    ok((d / 'given').read_text().split() == ['-k', '10', '900', 'true'], 'with nothing set the limit is 900 seconds, then ten more before the kill')
+
+    # without setpriv the command still runs under its limit
+    bare = d / 'bare'; bare.mkdir()
+    for tool in ('bash', 'sh', 'mkdir', 'flock', 'date', 'cut', 'cat', 'tr', 'sleep', 'timeout'):
+        (bare / tool).symlink_to(shutil.which(tool))
+    r1 = run('sh', '-c', 'exit 7', PATH=str(bare)); r2 = run('sleep', '20', PATH=str(bare), SLOT_TIMEOUT='1')
+    ok(r1.returncode == 7 and r2.returncode == 124, f'without setpriv the exit code and the time limit still work ({r1.returncode}, {r2.returncode})')
+
+    # a setpriv that does not know the option: the command does not start
+    odd = d / 'odd'; odd.mkdir()
+    (odd / 'setpriv').write_text('#!/bin/sh\necho "unrecognized option" >&2; exit 1\n'); (odd / 'setpriv').chmod(0o755)
+    r = run('touch', str(d / 'ran'), PATH=f"{odd}:{env['PATH']}")
+    ok(r.returncode != 0 and not (d / 'ran').exists(), 'a setpriv without --pdeathsig stops the command from starting')
+
+    # the queue itself cannot work: nothing is run, and it says so instead of waiting for ever
+    (bare / 'flock').unlink()
+    r = run('touch', str(d / 'ran2'), PATH=str(bare))
+    ok(r.returncode == 2 and 'flock is not installed' in r.stderr and not (d / 'ran2').exists(), 'without flock nothing is run and it says so')
+    (d / 'notadir').write_text('')
+    r = run('touch', str(d / 'ran3'), SLOT_DIR=str(d / 'notadir' / 'x'))
+    ok(r.returncode != 0 and not (d / 'ran3').exists(), 'a lock folder that cannot be made: nothing is run')
 
 print('slot test: all good' if not fails else f'{len(fails)} failure(s)')
 sys.exit(1 if fails else 0)
