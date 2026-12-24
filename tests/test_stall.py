@@ -178,7 +178,7 @@ def test_queued_for_more_than_10_minutes_points_at_hugging_face():
     with scratch() as d:
         for gh in (Gh(runs=[queued(1, 11 * MIN)], jobs={1: [job(5, 'shard (1)', 11 * MIN, status='queued')]}), Gh(runs=[queued(1, 11 * MIN)])):
             i = one(stall.check_github(ctx(d, gh=gh)), 'ci-job')
-            assert i['stalled'] and i['unstick'] == 'use the Hugging Face suite: python3 pipeline/cloud_checks.py suite --commit ' + 'f' * 40, i
+            assert i['stalled'] and 'this LAUNCHES paid jobs: python3 pipeline/cloud_checks.py suite --commit ' + 'f' * 40 in i['unstick'], i
         assert not one(stall.check_github(ctx(d, gh=Gh(runs=[queued(1, 9 * MIN)]))), 'ci-job')['stalled']
 
 
@@ -1041,6 +1041,22 @@ def test_it_launches_nothing_even_when_the_checkout_changed_since():
     assert len(R.jobs()) == 4 and rc != 0, (rc, len(R.jobs()), out[-600:])
 
 
+def test_a_queued_run_does_not_print_a_launch_while_its_suite_is_open():
+    R = finished('suite', '--shards', '4'); paid = R.r / '.git/ys_paid_runs'
+    short = json.loads(next(paid.glob('*.json')).read_text())['items'][0].split(':')[0]
+    sha = subprocess.run(['git', '-C', str(R.r), 'rev-parse', short], capture_output=True, text=True, check=True).stdout.strip()
+    assert len(short) < len(sha) == 40      # GitHub sends the whole id, the record holds its start
+    def line():
+        with scratch() as d: return one(stall.check_github(ctx(d, gh=Gh(runs=[run(1, 'main', 'queued', None, sha=sha, age=11 * MIN)]), paid_dir=paid)), 'ci-job')['unstick']
+    got = line()
+    assert got.startswith('a suite for this commit is already running: collect it with cd ') and 'LAUNCHES' not in got, got
+    rc, out = run_printed(R, got.split('collect it with ', 1)[1])
+    assert len(R.jobs()) == 4 and rc == 0, (rc, len(R.jobs()), out[-600:])
+    assert 'this LAUNCHES paid jobs' in line()      # collected, so no suite is open any more
+    (paid / 'broken.json').write_text('{')
+    assert 'cloud_checks' not in line()
+
+
 def test_no_command_when_a_job_of_the_suite_is_missing_or_already_closed():
     R = finished('suite', '--shards', '4')
     f = next((R.r / '.git/ys_paid_runs').glob('*.json')); keep = f.read_text()
@@ -1120,6 +1136,9 @@ def test_step_beat_never_fails_its_command_over_its_own_output():
             assert rc == 3 and (d / f'done{n}').exists(), (rc, extra)
         with open('/dev/full', 'wb') as full:
             assert subprocess.run([*beat, '--limit', '1', '--', 'sleep', '20'], stdout=full, stderr=subprocess.PIPE, timeout=60).returncode == 124
+        for n, shut in enumerate(('>&-', '<&- >&- 2>&-')):
+            rc = subprocess.run(['bash', '-c', f'exec "$@" {shut}', '_', *beat, '--', 'bash', '-c', f'echo a; sleep 1.2; echo b; sleep 0.3; touch {d}/shut{n}; exit 3'], capture_output=True, timeout=60).returncode
+            assert rc == 3 and (d / f'shut{n}').exists(), (rc, shut)
         (d / 'steps').mkdir(exist_ok=True); (d / 'steps/full.json').write_text('[]')
         assert subprocess.run([*beat, '--', 'touch', str(d / 'ran')], capture_output=True, timeout=60).returncode == 0 and (d / 'ran').exists()
         p = subprocess.Popen(['nohup', *beat, '--', 'bash', '-c', f'touch {d}/up; sleep 2; touch {d}/survived'], cwd=d, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

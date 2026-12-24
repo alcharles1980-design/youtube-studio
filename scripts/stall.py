@@ -108,6 +108,24 @@ def setup_only(gh, repo, jobs):
     return True
 
 
+def suite_instead(c, sha):
+    """what to do about a queued run: the suite on Hugging Face. That command LAUNCHES, so it is not printed when a suite for this commit is already open"""
+    recs, unread = [], False
+    for f in sorted(c['paid_dir'].glob('*.json')) if c.get('paid_dir') else []:      # none on GitHub's own runner
+        try: r = json.loads(f.read_text()); r['state'], r['kind']; recs.append(r)
+        except (ValueError, KeyError, TypeError, OSError): unread = True
+    def of_this(r):      # a record holds the first 12 characters of the commit, GitHub sends all 40
+        short, _, check = str((r.get('items') or [''])[0]).partition(':')
+        return check.startswith('suite-') and bool(re.fullmatch(SHA, short)) and sha.startswith(short)
+    mine = [r for r in recs if r['kind'] == 'check' and r['state'] == 'open' and of_this(r)]
+    if mine:
+        cmds = [collect_command(r, c.get('hf'), recs) for r in mine]
+        got = next((x for x in cmds if x.startswith('cd ')), None)
+        return 'a suite for this commit is already running: ' + (f'collect it with {got}' if got else cmds[0])
+    if unread: return 'a paid run record cannot be read, so no launch command here: look first with python3 pipeline/paidjob.py status'
+    return f'if no suite runs for this commit yet (python3 pipeline/paidjob.py status), this LAUNCHES paid jobs: python3 pipeline/cloud_checks.py suite --commit {sha}'
+
+
 def check_github(c):
     gh, repo, cfg, now = c['gh'], like(REPO, c['repo']), c['cfg'], c['now']
     out = c.setdefault('found', [])      # collect() keeps these when a later call fails or hangs
@@ -158,7 +176,7 @@ def check_github(c):
         if str(rid) == str(c.get('own_run')) or rid in seen: return
         seen.add(rid)
         jobs = pages(gh, f'repos/{repo}/actions/runs/{rid}/jobs', 'jobs')
-        queued = f'use the Hugging Face suite: python3 pipeline/cloud_checks.py suite --commit {like(SHA, r["head_sha"])}'
+        queued = suite_instead(c, like(SHA, r['head_sha']))
         if r['status'] != 'in_progress' and not jobs:
             out.append(item('ci-job', rid, f'{r["name"]} run {r["status"]} on {r["head_branch"]} (run {rid})', now - ts(r['created_at']), cfg['ci_queued'] * 60, unstick=queued))
         for j in jobs:

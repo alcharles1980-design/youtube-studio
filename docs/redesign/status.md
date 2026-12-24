@@ -33,5 +33,7 @@ fine -> stalled (past its limit, or its holder dead) -> fine or gone. "unknown" 
 | loop's check stopped at its time limit | the partial report is kept |
 ## Not covered
 Nothing pushes a local stall to anyone: the main chat reads `stall.py latest` at each wake-up. The GitHub schedule uses `--new-within 20` (age), not `--new-since`.
+B8a: an OLD copy of a printed collect command, run after the records closed AND the checkout changed, asks for one launch.
+B12a: a step of the same name stalling in a second worktree is not marked NEW; it is still listed.
 ## What is removed
 Deriving a collect command from a check's name alone, the `tail` collect command, scratch patterns and every scratch delete command, unbounded hub and GitHub waits.

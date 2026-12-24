@@ -15,7 +15,7 @@ Exit 0 = nothing stalled, 1 = something is, 2 = nothing found stalled but a sour
 ## What is checked
 | Kind | Stalled when | `--fix` does |
 |---|---|---|
-| GitHub job (main and open pull requests) | running past its limit (static 2 min, hooks 12, shard 15), or queued 10 min | nothing: prints the cancel + rerun command, or for a queued one the Hugging Face suite |
+| GitHub job (main and open pull requests) | running past its limit (static 2 min, hooks 12, shard 15), or queued 10 min | nothing: prints the cancel + rerun command, or for a queued one the Hugging Face suite (said to launch paid jobs; the collect line instead while a suite for that commit is open) |
 | GitHub run failed in setup only | at once (the tests never started) | re-runs the failed jobs, first attempt only; never a cancelled run |
 | Open pull request | conflicts with main (GitHub runs no check), or no run for its head after 10 min (a head marked `[skip ci]` has none on purpose) | nothing |
 | Local ship, git push, pre-push, cloud_checks, render | older than its limit (push and pre-push: 5 min, with the fast-hook push command), or (ship, push, pre-push) its log file silent 15 min; a render or cloud_checks client is not judged by silence (it can be quiet for 30 min: its job's timeout counts); two copies of the same one in a folder | nothing: a live process is never killed |
@@ -68,7 +68,7 @@ Any local `check` starts `python3 scripts/stall.py watch` in its own session whe
 **Who reads it:** the main chat, at every wake-up: `python3 scripts/stall.py latest` (one file read; it says "no loop running" when the report is over 10 minutes old, and lists NEW stalls first), then act on each line or say why not. The loop's own log records only NEW stalls, and its run is red (exit 1) only for them.
 
 ## Not covered
-- Nothing pushes a local stall to anyone: it is seen when `latest` or `check` is run. `state.py show` and `engine.py board` do not print it yet (other branches held those files on 24 Dec 2026).
+- Nothing pushes a local stall to anyone: it is seen when `latest` or `check` is run. `state.py show` and `engine.py board` print the loop's latest report too.
 - A pull request's `mergeable` 15 minutes are counted from its last push or main's last move, not from the first time the monitor asked, so the first look after a quiet spell can call it stalled.
 - One error inside the lease, process, step, slot or disk source drops that whole source for that run (shown as UNKNOWN, never as fine).
 - A restart that keeps the same worker process is not named as a restart; each agent is still shown stale after 30 minutes.

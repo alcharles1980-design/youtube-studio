@@ -73,7 +73,7 @@ def say(data):
             n = out.write(view)
             if not n: return
             view = view[n:]
-    except (OSError, ValueError): pass
+    except Exception: pass
 
 
 def book_keeping(fn, warned):
