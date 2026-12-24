@@ -129,6 +129,9 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · GitHub's secret scan runs gitleaks' default rule generic-api-key, which the local hooks do not: a made-up test label quoted in a retro and in a saved review report passed the local push and failed GitHub's run. Never quote a key-shaped literal in a retro, a report or a commit message: say the label and give file and line _(ops/film-fast, unknown)_
 - 2026-12-24 · agents.py register run by a builder from its own work copy needs AGENT_ID=<its id> set, or it is refused as the chat folder _(ops/problem-register, claude-sonnet-5-6)_
 - 2026-12-24 · Re-running learn.py after setting processed.txt back to the merge base appends the CORRECTIONS lines a second time: restore memory/CORRECTIONS.md before committing _(ops/problem-register, claude-sonnet-5-6)_
+- 2026-12-24 · A guard over a record file must read every field with its type: a half-typed record was read as dead and its lock removed; cannot tell means keep _(ops/stall-monitor, unknown)_
+- 2026-12-24 · A command printed for later pasting is checked only when printed: make the command itself unable to launch (YS_PAID_JOBS=off), do not rely on the state at print time _(ops/stall-monitor, unknown)_
+- 2026-12-24 · A test that builds its fixture from the same record it matches hides a format gap (12 characters stored, 40 sent by GitHub) _(ops/stall-monitor, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
