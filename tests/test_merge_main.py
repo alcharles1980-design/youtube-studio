@@ -294,6 +294,7 @@ EXIT0 = 'import sys; sys.exit(0)\n'
 for what, spoil in (('an uncommitted edit of the folder copy', lambda b: b.put('scripts/merge_main.py', EXIT0)), ('a deleted folder copy', lambda b: (b.w / 'scripts/merge_main.py').unlink()),
                     ('a tool the branch changed and committed', lambda b: (b.put('scripts/merge_main.py', EXIT0), b.g('commit', '-qam', 'own judge')))):
     b, r = hooked(spoil); check(f'main\'s tool judges, whatever {what} says', r.returncode != 0 and 'merge check' in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
+b, r = hooked(lambda b: (b.w / '.githooks/verify_merges.sh').unlink()); check('a hooks folder without verify_merges.sh refuses the push', r.returncode != 0 and 'verify_merges.sh is missing' in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
 b = by_hand(lambda b: None); b.g('update-ref', '-d', 'refs/remotes/origin/main'); r = sh(b.w, 'bash', str(ROOT / '.githooks/verify_merges.sh'), 'HEAD')
 check("without main's copy the commit's own judges, and the output says so", r.returncode == 0 and 'judged by the tool of HEAD' in r.stdout, r.stdout + r.stderr); done(b)
 # a failed git read stops the merge
@@ -408,5 +409,75 @@ b = builder_box(); b.on_main(lambda: b.put('theirs.py', 't2\n')); wt = as_builde
 e = b.wrap('" ls-files "', 'exec sleep 30'); import time; t0 = time.time()
 r = sh(wt, sys.executable, '-c', "import sys; sys.path.insert(0, 'scripts'); import agents; agents.HOOK_GIT_SECONDS = 2; print(sorted(agents.merge_of_main(['theirs.py'])))", **e)
 check('a hung git read earns no exemption and is cut off', r.stdout.strip() == '[]' and time.time() - t0 < 20, f'{time.time() - t0:.0f}s {r.stdout} {r.stderr}'); done(b)
+
+
+# --- round 4 (24 Dec 2026)
+import re
+IGN = '.gitleaksignore'
+def ignores(spoil=None, one_side=False):
+    b = Box(); b.put(IGN, 'old\n'); b.save('i'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+    b.add(IGN, 'mine-fp'); b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: (None if one_side else b.add(IGN, 'main-fp'), b.add(COSTS, 'main-cost'))); b.g('fetch', '-q', 'origin')
+    if spoil is not None:
+        sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main'); b.put(COSTS, 'h\nbase\nmain-cost\nmine-cost\n'); b.put(IGN, spoil); b.save('hand merge')
+    return b
+b = ignores(); r = b.merge(); r2 = b.merge('--verify')
+check('both sides adding a fingerprint: the tool merges, main\'s line first', r.returncode == 0 and b.read(IGN) == 'old\nmain-fp\nmine-fp\n' and r2.returncode == 0, r.stdout + r.stderr + r2.stderr + b.read(IGN)); done(b)
+b = ignores('old\nmine-fp\n'); r = b.merge('--verify'); check("a hand merge that drops main's fingerprint line is named", r.returncode == 1 and 'main-fp' in r.stderr and IGN in r.stderr, r.stdout + r.stderr); done(b)
+for one in (False, True):
+    good = 'old\nmine-fp\n' if one else 'old\nmain-fp\nmine-fp\n'
+    b = ignores(good + 'sneaked-fp\n', one_side=one); r = b.merge('--verify'); who = 'one side' if one else 'both sides'
+    check(f'a fingerprint that only the merge holds is refused ({who} changed the file)', r.returncode == 1 and 'sneaked-fp' in r.stderr and 'neither side' in r.stderr, r.stdout + r.stderr)
+    b.put(IGN, good); b.save('take it out'); b.add(IGN, 'sneaked-fp'); b.save('add it in a commit of its own'); r = b.merge('--verify')
+    check(f'and taking it out, then adding it in an ordinary commit, passes ({who})', r.returncode == 0, r.stdout + r.stderr); done(b)
+
+# three shared pages the tool does NOT settle (a line union would misfile an entry or break the YAML): it stops and nothing changes
+for page, text, mine, main in (('memory/CORRECTIONS.md', '# C\n## a\n- x\n## b\n', '- mine\n', '- main\n'), ('memory/APPROVALS.md', '| a |\n', '| mine |\n', '| main |\n'),
+                               ('ops/asks.yaml', '- id: 1\n', '- id: 2\n  video: m\n', '- id: 3\n  video: m\n')):
+    b = Box(); b.put(page, text); b.save('p'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+    b.put(page, text + mine); b.save('mine'); b.on_main(lambda: b.put(page, text + main)); head0 = b.head(); r = b.merge()
+    check(f'both sides adding to {page}: stopped by name, nothing changed', r.returncode == 1 and page in r.stderr and 'Merge by hand' in r.stderr and b.untouched(head0), r.stdout + r.stderr); done(b)
+
+# every printed recovery, followed to its end
+def with_append_only(b):
+    for f in ('retro.py', 'clock.py'):
+        if (ROOT / 'scripts' / f).exists(): shutil.copy(ROOT / 'scripts' / f, b.w / 'scripts' / f)
+    b.put('tests/test_append_only.py', (ROOT / 'tests/test_append_only.py').read_text())
+def append_only_ok(b): return sh(b.w, sys.executable, '-c', "import sys; sys.path.insert(0, 'tests'); import test_append_only as t; p = t.check(); print(p); sys.exit(bool(p))")
+b = Box(); with_append_only(b); b.save('t'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+b.add(COSTS, 'mine-cost'); b.put('code.py', 'a = 3\n'); b.save('mine'); b.on_main(lambda: (b.add(COSTS, 'main-cost'), b.put('code.py', 'a = 2\n'))); r = b.merge()
+check('the stop names the order to put record pages in and the generator step', r.returncode == 1 and "put main's new lines BEFORE yours" in r.stderr and 'ship.sh --prepare' in r.stderr and '--verify' in r.stderr, r.stderr)
+sh(b.w, 'git', 'merge', '--no-edit', 'origin/main'); b.put('code.py', 'a = 23\n'); b.put(COSTS, 'h\nbase\nmain-cost\nmine-cost\n'); b.save('by hand')
+r = b.merge('--verify'); r2 = append_only_ok(b); check('following it ends in a merge that passes --verify and the append-only check', r.returncode == 0 and r2.returncode == 0, r.stderr + r2.stdout + r2.stderr); done(b)
+b = by_hand(lambda b: (b.g('checkout', 'HEAD', '--', COSTS), with_append_only(b))); r = b.merge('--verify')
+check('a lost row of main says where it goes back', r.returncode == 0 or "one of main's before your own new lines" in r.stderr, r.stderr); done(b)
+b = Box(); with_append_only(b); b.save('t'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: b.add(COSTS, 'main-cost')); sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main'); b.put(COSTS, 'h\nbase\nmine-cost\n'); b.save('drops main row')
+r = b.merge('--verify'); check('a dropped row of main is named with where it goes', r.returncode == 1 and 'main-cost' in r.stderr and "one of main's before your own new lines" in r.stderr, r.stderr)
+r = append_only_ok(b); check('the append-only check says to merge with the tool', r.returncode == 1 and 'bash scripts/merge_main.sh' in r.stdout, r.stdout + r.stderr)
+b.put(COSTS, 'h\nbase\nmain-cost\nmine-cost\n'); b.save('put back'); r = b.merge('--verify'); r2 = append_only_ok(b)
+check('and following it ends in success', r.returncode == 0 and r2.returncode == 0, r.stderr + r2.stdout); done(b)
+for what, spoil in (('a file only the merge adds', lambda b: b.put('evil.py', 'x\n')), ('an edited file', lambda b: b.put('other.py', 'a = 666\n')), ('a mode change', lambda b: (b.w / 'other.py').chmod(0o755))):
+    b = builder_box(); b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); b.g('fetch', '-q', 'origin')
+    sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main'); spoil(b); b.save('spoiled'); r = b.merge('--verify'); cmd = re.search(r'commit of its own \((git [^)]*)\)', r.stderr)
+    if cmd: sh(b.w, *cmd.group(1).split()); b.g('commit', '-qam', 'as printed')
+    r2 = b.merge('--verify'); check(f'the printed repair for {what} ends in success', bool(cmd) and r2.returncode == 0, r.stderr + r2.stderr); done(b)
+b = Box()
+for n in ('s1', 's2'): b.g('switch', '-q', '-c', n, 'main'); b.put(n + '.py', 'x\n'); b.save(n)
+b.g('switch', '-q', 'feat/x'); b.put('mine.py', 'm\n'); b.save('mine'); b.g('merge', '-q', '--no-edit', 's1', 's2'); r = b.merge('--verify'); cmd = re.search(r'(git reset --keep [0-9a-f]+)', r.stderr)
+if cmd: sh(b.w, *cmd.group(1).split()); b.g('merge', '-q', '--no-edit', 's1'); b.g('merge', '-q', '--no-edit', 's2')
+r2 = b.merge('--verify'); check('the printed way out of a three-commit merge ends in success', bool(cmd) and r2.returncode == 0 and (b.w / 's2.py').exists(), r.stderr + r2.stderr); done(b)
+
+# verify_merges.sh reads the moving ref once, and a git that cannot read it judges nothing
+b = by_hand(lambda b: None); log = b.td / 'calls'; (b.td / 'bin').mkdir(); (b.td / 'bin/git').write_text(f'#!/bin/sh\necho "$*" >> {log}\nexec {shutil.which("git")} "$@"\n'); (b.td / 'bin/git').chmod(0o755)
+r = sh(b.w, 'bash', str(ROOT / '.githooks/verify_merges.sh'), 'HEAD', PATH=f'{b.td}/bin:' + os.environ['PATH'])
+reads = [l for l in log.read_text().splitlines() if l.startswith(('show ', 'ls-tree --name-only'))]
+check('the tool is read from one commit id of origin/main', r.returncode == 0 and len(reads) == 3 and all(re.search(r'\b[0-9a-f]{40}\b', l) for l in reads), f'{reads} {r.stderr}'); done(b)
+b = by_hand(lambda b: None); r = sh(b.w, 'bash', str(ROOT / '.githooks/verify_merges.sh'), 'HEAD', **b.wrap('"origin/main^{commit}"', 'exit 128'))
+check('a git that cannot read origin/main judges nothing', r.returncode != 0 and 'git cannot read origin/main' in r.stderr, r.stdout + r.stderr); done(b)
+
+# a fingerprint added on both sides is visible: no lease exemption for a builder's hand merge
+b = builder_box(); b.g('switch', '-q', 'main'); b.put(IGN, 'old\n'); b.save('i'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x'); b.g('rebase', '-q', 'main')
+b.add(IGN, 'mine-fp'); b.save('mine'); b.on_main(lambda: b.add(IGN, 'main-fp')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
+(wt / IGN).write_text('old\nmain-fp\nmine-fp\n'); sh(wt, 'git', 'add', IGN); refused('.gitleaksignore changed on both sides needs its lease', b, wt, IGN)
 
 print('\n'.join(fails) if fails else 'merge_main ok'); sys.exit(1 if fails else 0)

@@ -88,7 +88,8 @@ if str((v['jobs'].get('test') or {}).get('if')) != 'always()': fails.append('val
 import subprocess, tempfile, os
 if not any('scripts/scan_merges.sh' in str(st.get('run', '')) for j in docs['validate.yml']['jobs'].values() for st in j.get('steps', [])):
     fails.append('validate.yml must run scripts/scan_merges.sh (the gitleaks action never reads merge commits)')
-if not any('.githooks/verify_merges.sh' in str(st.get('run', '')) for st in docs['validate.yml']['jobs']['static'].get('steps', [])): fails.append('validate.yml must run .githooks/verify_merges.sh (a push that skipped the hook is checked here)')
+vm = [st for st in docs['validate.yml']['jobs']['static'].get('steps', []) if '.githooks/verify_merges.sh' in str(st.get('run', ''))]
+if len(vm) != 1 or str(vm[0]['run']).strip() != 'bash .githooks/verify_merges.sh HEAD' or set(vm[0]) - {'name', 'run'}: fails.append('validate.yml must run exactly `bash .githooks/verify_merges.sh HEAD` in job static, with no `if`, no `continue-on-error` and nothing after it')
 def asked(origin, commit_on_branch):
     """run the step with a stand-in scanner that records what it was asked -> (its arguments, the commit main is at)"""
     with tempfile.TemporaryDirectory() as t:

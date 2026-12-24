@@ -29,7 +29,7 @@ secret_scan_dir() {
 secret_mask() {
   local re
   if secret_list_ok 2>/dev/null; then
-    re=$(paste -sd'|' "$SECRET_PATTERNS_FILE")
+    re=$(paste -sd'|' "$SECRET_PATTERNS_FILE") && [ -n "$re" ] || { LC_ALL=C sed -E -e 's#[A-Za-z0-9_+/=.-]{32,}#[masked]#g'; return; }
     LC_ALL=C sed -E -e "s#($re)#[masked]#g" || LC_ALL=C sed -E -e 's#[A-Za-z0-9_+/=.-]{32,}#[masked]#g'
   else LC_ALL=C sed -E -e 's#[A-Za-z0-9_+/=.-]{32,}#[masked]#g'; fi
 }

@@ -1,6 +1,6 @@
 """Ship first, review after (Albert, 23 Dec 2026 20:28 ET: "Yes, review after"): only small low-risk changes, one debt at a time.
 scripts/review_after.py + scripts/ship.sh --review-after. Run: python3 tests/test_review_after.py"""
-import json, os, pathlib, shutil, subprocess, sys, tempfile
+import json, os, pathlib, shutil, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 from fast_merge_box import Box, sh, check, fails
@@ -88,7 +88,7 @@ def free(change):
 r = free(lambda b: (b.put('sessions/notes.md', 'n\n'), b.put('docs/HOWTO.md', 'w\n' * 200), b.put('memory/MEMORY.md', 'm\n'), b.add('memory/DECISIONS.md', '- d')))
 check('records and plain docs ship with no review', r.returncode == 0, r.stderr)
 for path in ('AGENTS.md', '.claude/agents/x.md', '.claude/skills/x/SKILL.md', 'channel/RULES.md', 'content/_template/status.md', 'memory/APPROVALS.md', 'ops/asks.yaml',
-             'sessions/run.py', 'evals/golden/x.yaml', 'learning/LOOP.md', 'docs/SHIPPING.md', 'code.py'):
+             'sessions/run.py', 'evals/golden/x.yaml', 'learning/LOOP.md', 'docs/SHIPPING.md', 'code.py', 'memory/CORRECTIONS.md'):
     r = free(lambda b: b.put(path, 'z\n'))
     check(f'still needs a review: {path}', r.returncode != 0 and 'no fresh review' in r.stderr, r.stdout)
 r = free(lambda b: b.put('memory/DECISIONS.md', '# D\n')); check('a decision removed still needs a review', r.returncode != 0, r.stdout)
@@ -112,7 +112,7 @@ for f in ('.githooks/secret-patterns.txt', '.githooks/secret_patterns.sh', '.git
     check(f'and ship.sh names it as a check that judges the branch: {f}', f in (ROOT / 'scripts/ship.sh').read_text().split('changed_checks() {')[1].split('CHK=$(changed_checks)')[0])
 for text in ('import render_video', 'run(["bash", "scripts/render_fg.sh"])'):
     ok, out = may(b, lambda b: met(b, text + '\n')); check(f'review first: a reporter with {text}', not ok and 'spend or send' in out, out)
-for path in ('learning/LOOP.md', 'evals/README.md', 'projects/p/PROJECT.md', 'projects/p/RUNBOOK.md', 'sessions/CLAUDE.md'):
+for path in ('learning/LOOP.md', 'evals/README.md', 'evals/golden/x.md', 'projects/p/PROJECT.md', 'projects/p/RUNBOOK.md', 'sessions/CLAUDE.md', 'memory/CORRECTIONS.md', 'ops/asks.yaml'):
     b.g('switch', '-q', '-C', 'feat/x', 'main'); b.put('code.py', 'a = 5\n'); b.save('c'); b.reviewed(); b.put(path, 'z\n'); b.save('p')
     r = b.covered(); check(f'an instruction page changed after a PASS needs a new review: {path}', r.returncode != 0 and path in r.stderr, r.stdout)
 b.g('switch', '-q', '-C', 'feat/x', 'main'); b.put('code.py', 'a = 5\n'); b.save('c'); b.reviewed()
@@ -188,4 +188,57 @@ b.put('docs/reviews/late.md', 'edited\n'); b.save('tamper')
 r = sh(b.w, sys.executable, 'scripts/review_after.py', 'status')
 check('a paid row whose saved report was changed counts as unpaid', first[:8] in r.stdout, r.stdout + r.stderr)
 b.close()
+# the debt cannot be seen (git status fails): nothing is pushed without it
+b = box(); b.g('switch', '-q', '-C', 'feat/x', 'main'); met(b); b.save('small')
+d = b.td / 'bin'; d.mkdir(); (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *" status --porcelain -- ops/review_debt.csv "*) exit 128 ;; esac\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
+(b.td / 'gh.py').write_text(STUB)
+r = sh(b.w, 'bash', 'scripts/ship.sh', 'title', '--review-after', SELF, GH=f'python3 {b.td}/gh.py', SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20', SHIP_MIN_FREE_GB='0', SHIP_NO_RETRO_CHECK='1', SHIP_SESSION_CMD='true', PATH=f'{d}:' + os.environ['PATH'])
+pushed = sh(b.td / 'o.git', 'git', 'rev-parse', '-q', '--verify', 'refs/heads/feat/x').returncode == 0
+check('a review debt that cannot be seen: nothing is pushed', r.returncode == 1 and 'the review debt cannot be seen' in r.stderr and not pushed, r.stdout + r.stderr[-600:]); b.close()
+# --- round 4, part C (24 Dec 2026): paying a young debt does not open the 24 hour stop for an old one; a paid debt is not paid twice
+def ship_on(b, *args, **e):
+    (b.td / 'gh.py').write_text(STUB)
+    return sh(b.w, 'bash', 'scripts/ship.sh', *args, GH=f'python3 {b.td}/gh.py', SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20',
+              SHIP_MIN_FREE_GB='0', SHIP_NO_RETRO_CHECK='1', SHIP_SESSION_CMD='true', **e)
+def owes(b, *debts):      # debts: (date, commit) rows on main
+    b.g('switch', '-q', 'main')
+    for n, (date, sha) in enumerate(debts): b.add('ops/review_debt.csv', f'{date},feat/d{n},{sha},1,debt,,,x')
+    b.save('debts'); b.g('push', '-q', 'origin', 'main')
+def pay(b, sha):
+    rep = b.td / f'r{sha[:8]}.md'; rep.write_text(f'{sha[:8]}\nVerdict: PASS\n'); return sh(b.w, sys.executable, 'scripts/review_after.py', 'paid', str(rep), sha)
+b = box(); b.g('switch', '-q', 'main'); old = b.g('rev-parse', 'HEAD~0'); b.put('o.txt', 'o\n'); b.save('o'); young = b.g('rev-parse', 'HEAD')
+owes(b, ('2026-01-01T00:00', old), ('2099-01-01T00:00', young)); b.g('switch', '-q', '-C', 'feat/x', 'main')
+r = pay(b, young); assert r.returncode == 0, r.stderr; b.put('sessions/n.md', 'n\n'); b.save('pays the young debt')
+r = ship_on(b, 'title'); check('paying a young debt does not let a ship past an old one', r.returncode == 1 and 'stops every ship' in r.stderr, r.stdout + r.stderr[-600:])
+r = pay(b, old); assert r.returncode == 0, r.stderr; b.save('pays the old debt')
+r = ship_on(b, 'title'); check('and the ship that pays the old debt itself goes', r.returncode == 0 and 'SHIPPED' in r.stdout, r.stdout + r.stderr[-600:])
+b.g('switch', '-q', 'main'); b.g('merge', '-q', '--no-ff', '--no-edit', 'feat/x'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', '-C', 'feat/y', 'main')
+r = pay(b, young); check('a debt main already shows as paid is not paid again', r.returncode != 0 and 'already paid on main' in r.stderr and not b.g('status', '--porcelain', '--untracked-files=no'), r.stdout + r.stderr); b.close()
+# a --resume looks at the age of the debts again before it merges
+b = box(); b.put('code.py', 'a = 9\n'); b.save('work'); b.reviewed(); sha = b.g('rev-parse', 'HEAD')
+r = ship_on(b, 'title', '--no-merge'); assert r.returncode == 0, r.stdout + r.stderr
+owes(b, ('2026-01-01T00:00', b.g('rev-parse', 'main'))); b.g('switch', '-q', 'feat/x')
+r = ship_on(b, '--resume', PR_REF='feat/x', PR_SHA=sha); check('--resume stops on a debt older than 24 hours', r.returncode != 0 and 'not merged' in r.stderr and 'stops every ship' in r.stderr, r.stdout + r.stderr[-600:]); b.close()
+# ship.sh's own limits: a fetch, a gh call, a push and the id claims that never come back are cut off
+def slow(name, when, word, tool='git', ids=False, **e):
+    b = box()
+    if ids:
+        b.g('switch', '-q', 'main'); shutil.copy(ROOT / 'scripts/ids.py', b.w / 'scripts/ids.py'); b.save('ids'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', '-C', 'feat/x')
+    b.put('code.py', 'a = 9\n'); b.save('work'); b.reviewed()
+    if ids: r = sh(b.w, sys.executable, 'scripts/ids.py', 'claim', 'PL'); assert r.returncode == 0, r.stdout + r.stderr
+    d = b.td / 'bin'; d.mkdir(); hit = d / 'hit'
+    (d / tool).write_text(f'#!/bin/sh\ncase " $* " in {when}) echo x >> {hit}; exec sleep 25 ;; esac\nexec {shutil.which(tool)} "$@"\n'); (d / tool).chmod(0o755)
+    (b.td / 'gh.py').write_text(STUB if tool == 'git' else f'import os, time\nopen({str(hit)!r}, "a").write("x"); time.sleep(25)\n')
+    t0 = time.time()
+    r = sh(b.w, 'bash', 'scripts/ship.sh', 'title', GH=f'python3 {b.td}/gh.py', SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='5', SHIP_MIN_FREE_GB='0', SHIP_NO_RETRO_CHECK='1',
+           SHIP_SESSION_CMD='true', PATH=f'{d}:' + os.environ['PATH'], **e)
+    check(name, hit.exists() and time.time() - t0 < 20 and word in r.stdout + r.stderr, f'{time.time() - t0:.0f}s rc={r.returncode} {r.stderr[-600:]}'); b.close()
+slow("ship: a hung fetch is cut off", '*" fetch -q origin main "*', 'SHIPPED', SHIP_NET_SECONDS='2')
+slow("ship: a hung push is cut off", '*" push -q origin "*', 'push failed', SHIP_PUSH_SECONDS='2')
+slow("ship: a hung fetch of the id claims is cut off", '*" fetch -q --no-tags origin "*', 'id claims could not be fetched', ids=True, SHIP_IDS_SECONDS='2')
+slow("ship: a hung push of the id claims is cut off", '*" push -q --no-verify origin "*', 'id claims could not be pushed', ids=True, SHIP_IDS_SECONDS='2')
+b = box(); b.put('code.py', 'a = 9\n'); b.save('work'); b.reviewed(); (b.td / 'gh.py').write_text('import time\ntime.sleep(25)\n'); t0 = time.time()
+r = sh(b.w, 'bash', 'scripts/ship.sh', 'title', GH=f'python3 {b.td}/gh.py', SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='5', SHIP_MIN_FREE_GB='0', SHIP_NO_RETRO_CHECK='1', SHIP_SESSION_CMD='true', SHIP_NET_SECONDS='2')
+check('ship: hung gh calls are cut off', r.returncode == 1 and 'could not open the pull request' in r.stderr and time.time() - t0 < 24, f'{time.time() - t0:.0f}s rc={r.returncode} {r.stderr[-600:]}'); b.close()
+
 print('\n'.join(fails) if fails else 'review after ok'); sys.exit(1 if fails else 0)

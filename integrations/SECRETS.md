@@ -14,6 +14,8 @@
 
 Rules:
 1. Never write a value into a file, a chat, a handoff bundle or a skill. The git pre-commit, the Claude hooks and handoff.sh block key-shaped strings; the one list of patterns is `.githooks/secret-patterns.txt` (Google/YouTube `AIza`, Anthropic, OpenAI incl. `sk-proj-`, xAI, Hugging Face, GitHub, AWS, JWT, Supabase, Slack, Groq, Telegram bot tokens, `NAME_KEY=` / `_TOKEN=` / `_SECRET=` with an unquoted 24+ character value, `?key=` / `&token=` in a URL, and quoted `api_key = '24+ characters'` assignments). It is read only through `.githooks/secret_patterns.sh` and `.githooks/secret_patterns.py`, which FAIL CLOSED: a missing, empty or broken list blocks the commit, the write and the packaging instead of switching the scan off. `.gitleaks.toml` is generated from it (`python3 .githooks/gen_gitleaks.py`; `tests/test_machinery_secrets.py` fails when they disagree).
+   What the scans do not read: commit and tag messages, the name of an empty file, a key split over two lines, a UTF-16 file (more limits: docs/SHIPPING.md, "Secret scan").
+   Paths left out of the commit and push scans, because they must name key shapes: `tests/test_hooks.sh`, `tests/test_machinery_secrets.py`, `.githooks/secret-patterns.txt`.
 2. A leak into a public repo means rotate the key, not just delete it.
 3. Use `.env` locally only (gitignored, and blocked from agent reads). Copy `.env.example` to start. `.env.*`, `*.pem`, `*.key` and `secrets/` are gitignored and blocked at commit too.
 4. `HANDOFF_BUNDLE.md` (built by `scripts/handoff.sh`) is a paste-in file for another LLM. It is never committed (gitignored and blocked by the pre-commit): it copies repo text and session state, and a committed copy goes stale.

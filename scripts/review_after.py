@@ -98,11 +98,9 @@ def pay_command(commit):
 
 
 def overdue(main=MAIN):
-    """-> '' or why no ship may go: a debt is older than 24 hours. The ship that only carries a payment (and other records) still goes."""
+    """-> '' or why no ship may go: a debt is older than 24 hours. The ship that pays that debt itself still goes (it is then no longer owed)."""
     late = [d for d in listing(main) if d['overdue']]
     if not late: return ''
-    was = rows(main)
-    if any(r['event'] == 'paid' and r not in was for r in rows()) and agents.only_free('HEAD'): return ''
     return (f'a review owed for more than {MAX_HOURS} hours stops every ship: '
             + '; '.join(f'{d["branch"]} {d["commit"][:8]} ({d["age_hours"]:.0f} h old): {pay_command(d["commit"])}' for d in late[:4]))
 
@@ -183,6 +181,7 @@ def paid(report, commit):
     full = (git('rev-parse', '-q', '--verify', commit + '^{commit}', check=False) or '').strip()
     have = [r for r in rows() + rows(MAIN) if r['event'] == 'debt' and full and r['commit'] == full]
     if not have: raise agents.Refused(f'no review debt is recorded for {commit} (python3 scripts/review_after.py status)')
+    if any(r['event'] == 'paid' and r['commit'] == full and paid_ok(r, MAIN) for r in rows(MAIN)): raise agents.Refused(f'the debt of {full[:8]} is already paid on main: nothing was written')
     agents.not_your_own(os.environ.get('AGENT_ID', ''))      # the same rule as  agents.py reviewed
     src = pathlib.Path(report)
     if not src.is_file(): raise agents.Refused(f'no such report: {report}')

@@ -96,6 +96,7 @@ done
 BRANCH=$(git branch --show-current)
 [ -n "$BRANCH" ] || die "no branch is checked out: switch to a branch first (git switch <branch>)"
 HEAD0=$(git rev-parse HEAD)      # the commit that is reviewed and checked; only this one is pushed
+clean_tree() { local s; s=$(git status --porcelain --untracked-files=no) && [ -z "$s" ]; }      # a git status that fails is not a clean tree
 same_head() { [ "$(git rev-parse HEAD)" = "$HEAD0" ] || die "HEAD moved during this ship (checked $HEAD0, now $(git rev-parse HEAD)): a commit landed after the review and check. Nothing was pushed. Review the new code and ship again."; }
 case "$BRANCH" in main|master) die "you are on $BRANCH. Work on a branch, then ship it." ;; esac
 [ -z "$TRAIN" ] || [[ "$BRANCH" == train/* ]] || die "--train is only for a train/ branch made by scripts/ship_train.sh (you are on $BRANCH)"
@@ -193,7 +194,7 @@ prepare() {  # rebuild them and commit ONLY what the generators changed; the cal
     HEAD0=$(git rev-parse HEAD)
     echo "ship: prepare committed ${#files[@]} generated page(s): ${files[*]}"
   else echo "ship: prepare: the generated pages are current"; fi
-  [ -z "$(git status --porcelain --untracked-files=no)" ] || die "prepare changed tracked files that are not generated pages; nothing more was done: $(git status --porcelain --untracked-files=no | tr '\n' ' ')"
+  clean_tree || die "prepare changed tracked files that are not generated pages; nothing more was done: $(git status --porcelain --untracked-files=no | tr '\n' ' ')"
 }
 prepare_dry() {  # --preflight: say what a real ship would rebuild, using each generator's own check (writes nothing)
   local stale=() before=() out p
@@ -212,7 +213,7 @@ prepare_dry() {  # --preflight: say what a real ship would rebuild, using each g
   else echo "ship: prepare (dry run): nothing to rebuild"; fi
 }
 if [ $PREP = 1 ]; then
-  [ -z "$(git status --porcelain --untracked-files=no)" ] || die "uncommitted changes to tracked files. Commit them first: the generated pages are built from committed work (git status)."
+  clean_tree || die "uncommitted changes to tracked files. Commit them first: the generated pages are built from committed work (git status)."
   prepare
   exit 0
 fi
@@ -221,7 +222,7 @@ if [ $PREFLIGHT = 0 ]; then
   trap '[ $PR_OPEN = 0 ] || KEEP=1; exit 130' INT TERM HUP
   [ "$(state_get AUTO)" != 1 ] || other_run_owns || ARMED=$(state_get PR)       # left on by a run that was cut off: any stop from here switches it off
 fi
-[ -z "$(git status --porcelain --untracked-files=no)" ] || soft "uncommitted changes to tracked files. Commit them first (git status)."
+clean_tree || soft "uncommitted changes to tracked files. Commit them first (git status)."
 
 # --- one ship at a time, repo-wide (every worktree of this clone). The lock is released when this run ends, except when it is cut off or times
 # out with a pull request open: then the branch keeps its turn for --resume. ---
@@ -235,7 +236,7 @@ elif [ $PREFLIGHT = 0 ] && [ ! -f scripts/agents.py ]; then echo "ship: scripts/
 
 # Finished sessions that are already on main move to sessions/archive/ with this ship (22 Dec 2026: the bot that pushed this to main itself
 # would be refused by branch protection). Never this branch's own session, never main's; only a session whose copy on main says it is done.
-if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && [ -d sessions/active ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then
+if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && [ -d sessions/active ] && clean_tree; then
   gitnet fetch -q origin main 2>/dev/null || true
   ARCHIVED=""
   for f in sessions/active/*.md; do
@@ -255,7 +256,7 @@ if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && [ -d sessions/act
   fi
 fi
 
-if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; fi
+if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$TRAIN" ] && clean_tree; then prepare; fi
 [ $PREFLIGHT = 0 ] || prepare_dry
 
 if ! gitnet fetch -q origin main 2>/dev/null; then
@@ -268,12 +269,12 @@ BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2
 changed_checks() {
   local f out
   # any workflow: a job named "test" in any of them satisfies main's required check
-  out=$(git diff --name-only "$BASE" HEAD -- .github/workflows/ 2>/dev/null | sed 's/^/ /' | tr -d '\n')
+  out=$(git diff --name-only "$BASE" HEAD -- .github/workflows/ 2>/dev/null | sed 's/^/ /' | tr -d '\n') || out=" .github/workflows/(could-not-be-read)"
   # the second line (21 Dec 2026, PILOT_LESSONS 224): a guard cannot be edited and then judge itself unseen
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
            scripts/ship.sh scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
            pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
-           .githooks/pre-push .githooks/secret-patterns.txt .githooks/secret_patterns.sh .githooks/secret_patterns.py .githooks/gen_gitleaks.py .gitleaks.toml scripts/scan_merges.sh .githooks/verify_merges.sh scripts/ship_state.jq scripts/merge_main.py scripts/merge_main.sh scripts/ship_train.sh scripts/review_after.py scripts/adapter.py ops/review_after_allow.yaml; do
+           .githooks/pre-push .githooks/secret-patterns.txt .githooks/secret_patterns.sh .githooks/secret_patterns.py .githooks/gen_gitleaks.py .gitleaks.toml scripts/scan_merges.sh .githooks/verify_merges.sh scripts/ship_state.jq scripts/merge_main.py scripts/merge_main.sh scripts/ship_train.sh scripts/review_after.py scripts/adapter.py ops/review_after_allow.yaml .gitleaksignore scripts/pm.py tests/test_append_only.py; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs
@@ -510,7 +511,7 @@ fi
 
 # --- the local check, ONCE ---
 step_clean() {  # step_clean <what ran> <command>: nothing run here may write a tracked file (contract C9)
-  local ch; ch=$(git status --porcelain --untracked-files=no)
+  local ch; ch=$(git status --porcelain --untracked-files=no) || ch="(git status failed, so it cannot be told)"
   [ -z "$ch" ] || soft "$1 changed tracked file(s):$(echo "$ch" | sed 's/^/ /' | tr '\n' ' ')  See it: git diff -- <file>. A check must not write a tracked file: if the change is real work, commit it and ship again; if not, the step that wrote it is wrong (re-run it by hand: $2)."
 }
 # --- the FAST steps (20 Dec 2026, PILOT_LESSONS 171-172): disk, retro, state, handoff, lessons, rules, dependencies. Under 2 minutes. Four full ships
@@ -564,7 +565,7 @@ if [ -z "$TRAIN" ] && [ -f scripts/fingerprint.sh ] && [ -f .claude/hooks/lib.sh
 try: print(json.loads(sys.stdin.read()).get('fingerprint',''))
 except Exception: print('')" 2>/dev/null)
   [ -z "$FPRETRO" ] || ! grep -qxF "$FPRETRO $FPNOW" "learning/carried/$SLUG.txt" 2>/dev/null || FPRETRO="$FPNOW"      # carried over a merge of main (scripts/merge_main.sh)
-  [ "$FPNOW" = "$FPRETRO" ] || [ "$FPNOW" = "$FPSTART" ] || soft "the newest retro (learning/retros/$SLUG.jsonl) was written for different work than the repo holds now (retro fingerprint ${FPRETRO:-none}, now $FPNOW). Write the retro again for the work as it is:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then commit it."
+  { [ -n "$FPNOW" ] && { [ "$FPNOW" = "$FPRETRO" ] || [ "$FPNOW" = "$FPSTART" ]; }; } || soft "the newest retro (learning/retros/$SLUG.jsonl) was written for different work than the repo holds now (retro fingerprint ${FPRETRO:-none}, now $FPNOW). Write the retro again for the work as it is:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then commit it."
 fi
 if [ -n "$TRAIN" ]; then :
 elif [ -f scripts/state.py ]; then
@@ -619,9 +620,9 @@ if [ -f scripts/evidence_lint.py ]; then   # Q13 (21 Dec 2026, PILOT_LESSONS 222
   EVL=$(python3 scripts/evidence_lint.py 2>&1) || soft "progress claims without evidence (python3 scripts/evidence_lint.py): $(echo "$EVL" | head -n 3 | tr '\n' ' ' | cut -c1-600)"
 fi
 if [ -f scripts/ids.py ]; then   # 21 Dec 2026, PILOT_LESSONS 224: rule, lesson and INBOX ids come from one allocator, so two branches never mint the same one
-  [ $PREFLIGHT = 1 ] || python3 scripts/ids.py sync >/dev/null 2>&1 || loud "the id claims could not be fetched from origin: checking the local claims only"
+  [ $PREFLIGHT = 1 ] || timeout -k 10 "${SHIP_IDS_SECONDS:-300}" python3 scripts/ids.py sync >/dev/null 2>&1 || loud "the id claims could not be fetched from origin: checking the local claims only"
   IDO=$(python3 scripts/ids.py check --base "$BASE" 2>&1) || soft "id clash (python3 scripts/ids.py check --base $BASE): $(echo "$IDO" | head -n 4 | tr '\n' ' ' | cut -c1-600)"
-  [ $PREFLIGHT = 1 ] || [ ${#FAILS[@]} -gt 0 ] || python3 scripts/ids.py sync --push >/dev/null || { NOTCODE=1; soft "the id claims could not be pushed (python3 scripts/ids.py sync --push)"; }
+  [ $PREFLIGHT = 1 ] || [ ${#FAILS[@]} -gt 0 ] || timeout -k 10 "${SHIP_IDS_SECONDS:-300}" python3 scripts/ids.py sync --push >/dev/null || { NOTCODE=1; soft "the id claims could not be pushed (python3 scripts/ids.py sync --push)"; }
 fi
 COLLECT=0
 if [ ${#FAILS[@]} -gt 0 ] && { [ $FAST = 1 ] || [ $PREFLIGHT = 0 ]; }; then
@@ -664,7 +665,8 @@ fi
 same_head
 if [ -n "$AFTER" ]; then      # the debt is committed with what it is owed for, so it reaches main with the change
   python3 scripts/review_after.py record "$HEAD0" "$AFTER" --base origin/main || die "the review debt could not be recorded: nothing was pushed"
-  if [ -n "$(git status --porcelain -- ops/review_debt.csv)" ]; then
+  DEBT=$(git status --porcelain -- ops/review_debt.csv) || die "git status failed, so the review debt cannot be seen: nothing was pushed"
+  if [ -n "$DEBT" ]; then
     git add -- ops/review_debt.csv && git commit -qm "review-after: review owed for $HEAD0" -- ops/review_debt.csv || die "the review debt could not be committed: nothing was pushed"
     HEAD0=$(git rev-parse HEAD)
   fi

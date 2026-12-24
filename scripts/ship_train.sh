@@ -42,7 +42,7 @@ if [ $READY = 1 ]; then
 fi
 [ ${#BRANCHES[@]} -ge 1 ] || die "name the branches to ship"
 COMMON=$(cd "$(git rev-parse --git-common-dir)" && pwd)
-TMP=$(mktemp -d); WT="$TMP/train"; N=0
+TMP=$(mktemp -d) || die "no temporary folder"; WT="$TMP/train"; N=0
 SHIPPED=(); LEFT=()
 drop() { git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1; rm -rf "$WT"; }
 trap 'drop; rm -rf "$TMP"; git -C "$ROOT" worktree prune >/dev/null 2>&1' EXIT
@@ -57,7 +57,7 @@ build() {
   LIST="$COMMON/ship-train-${NAME//\//-}"; : > "$LIST"; ABOARD=()
   for b in "$@"; do
     sha=$(git -C "$ROOT" rev-parse -q --verify "refs/heads/$b^{commit}") || { LEFT+=("$b: no such branch here"); continue; }
-    before=$(git -C "$WT" rev-parse HEAD)
+    before=$(git -C "$WT" rev-parse HEAD) || die "git cannot read the train worktree"
     if ! why=$(cd "$WT" && python3 "$ROOT/scripts/merge_main.py" --from "$sha" --train 2>&1); then
       git -C "$WT" merge --abort >/dev/null 2>&1; git -C "$WT" reset -q --hard "$before"
       LEFT+=("$b: it does not merge by itself: $(echo "$why" | tail -n 6 | tr '\n' ' ' | cut -c1-300)"); continue

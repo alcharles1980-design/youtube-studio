@@ -14,7 +14,7 @@
 # (never the secret scan) and any full run for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
 ALLOW_MAIN=$(git config --get agentteam.allowMainPush || echo false)
 [ -f scripts/adapter.py ] && [ "$(python3 scripts/adapter.py get allow_main_push 2>/dev/null)" = "true" ] && ALLOW_MAIN=true
-PUSHED_REFS=$(mktemp); cat > "$PUSHED_REFS"
+{ PUSHED_REFS=$(mktemp) && cat > "$PUSHED_REFS"; } || { echo "pre-push: the list of pushed refs could not be read, so nothing was checked"; exit 1; }
 LOG=$(mktemp); CLEANS=""
 # Every exit path, an interrupt included, removes the temporary work copies it made (15 Dec 2026: an interrupted push left a 73 MB one).
 cleanup() { local c; for c in $CLEANS; do git worktree remove --force "$c/clean" >/dev/null 2>&1; rm -rf "$c"; done; rm -f "$PUSHED_REFS"; [ "${PUSH_OK:-0}" = 1 ] && rm -f "$LOG"; return 0; }
@@ -27,7 +27,8 @@ armed_refusal() {
   while read -r local_ref local_sha remote_ref remote_sha; do
     case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac      # a branch delete merges nothing
     b=${remote_ref#refs/heads/}; rec="$COMMONDIR/ship-state-$(echo "$b" | tr '/ ' '--')"
-    if [ "$(sed -n 's/^AUTO=//p' "$rec" 2>/dev/null | tail -n 1)" = 1 ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" != "$local_sha" ]; then
+    armed=''; [ ! -e "$rec" ] || armed=$(sed -n 's/^AUTO=//p' "$rec") || { echo "pre-push: REFUSED: $rec cannot be read, so auto-merge may be on" >&2; exit 1; }
+    if [ "${armed##*$'\n'}" = 1 ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" != "$local_sha" ]; then
       # ONE line: scripts/step_done.sh shows only the last lines of a refused push
       echo "pre-push: REFUSED: auto-merge is on for PR $(sed -n 's/^PR=//p' "$rec" | tail -n 1) ($b); GitHub would merge this unreviewed push. First: bash scripts/ship.sh --disarm (on $b), or --resume" >&2; exit 1
     fi
@@ -69,13 +70,14 @@ secrets_in() {  # secrets_in <sha> <range base or "" = the whole history of sha>
   [ -z "$2" ] || range="$2..$1"
   [ -f "$HOOKDIR/secret_patterns.sh" ] || { echo "pre-push: the secret scan could not run: $HOOKDIR/secret_patterns.sh is missing"; return 1; }
   octo=$(git rev-list --min-parents=3 "$range" --) || { echo "pre-push: the secret scan could not run: git cannot list $range"; return 1; }
-  [ -z "$octo" ] || { echo "pre-push: the secret scan could not run: a merge of three or more commits cannot be read ($octo). Merge one branch at a time."; return 1; }
+  [ -z "$octo" ] || { echo "pre-push: the secret scan could not run: a merge of three or more commits cannot be read ($octo). Take that merge back (git reset --keep <merge>^1, while it is not pushed) and merge one branch at a time."; return 1; }
   ( . "$HOOKDIR/secret_patterns.sh" || exit 1
-    out=$(mktemp) || exit 1; trap 'rm -f "$out"' EXIT
+    out=$(mktemp) || exit 1; trap 'rm -f "$out" "$out.add"' EXIT
     git --no-replace-objects log -p -U0 --root --remerge-diff --full-history --no-color --text --no-ext-diff --no-textconv --format= "$range" \
       -- . ':(exclude)tests/test_hooks.sh' ':(exclude)tests/test_machinery_secrets.py' ':(exclude).githooks/secret-patterns.txt' > "$out" \
       || { echo "pre-push: the secret scan could not run: git log failed on $range"; exit 1; }
-    LC_ALL=C grep -a -E '^\+' "$out" | secret_scan
+    LC_ALL=C grep -a -E '^\+' "$out" > "$out.add"; [ $? -le 1 ] || { echo "pre-push: the secret scan could not run: grep failed on the diff of $range"; exit 1; }
+    secret_scan < "$out.add"
     case $? in 0) echo "pre-push: secret-like string in the commits being pushed (integrations/SECRETS.md)"; exit 1 ;; 1) exit 0 ;; *) echo "pre-push: the secret scan could not run"; exit 1 ;; esac )
 }
 # Runs in the current folder (the clean copy). Every failure ends it. QUICK guards only, a few seconds: the slow lints (golden cases, lessons
@@ -118,7 +120,7 @@ clean_copy_run() {  # clean_copy_run <sha or ""> <command...>: "" = this folder 
   ( unset $(git rev-parse --local-env-vars 2>/dev/null); "$@" ) >>"$LOG" 2>&1
 }
 TESTED=""; T0=$SECONDS
-EMPTY=$(git hash-object -t tree /dev/null)
+EMPTY=$(git hash-object -t tree /dev/null) || { echo "pre-push: git cannot run, so nothing was checked"; exit 1; }
 while read -r local_ref local_sha remote_ref remote_sha; do
   case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
   case " $TESTED " in *" $local_sha "*) continue ;; esac

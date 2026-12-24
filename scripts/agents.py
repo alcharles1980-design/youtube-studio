@@ -30,9 +30,11 @@ RECORDS = ('sessions/*', 'learning/retros/*', 'content/BOARD.md', 'projects/*/ST
 RECORD_DIRS = ('sessions/', 'learning/', 'memory/', 'evals/', 'content/BOARD.md', 'projects/')
 RECORD_EXT = ('.md', '.json', '.jsonl', '.csv', '.txt')
 AGENT_PAGES = ('*CLAUDE.md', '*CLAUDE.local.md', '*AGENTS.md', '*GEMINI.md', '*/.claude/*')      # loaded as instructions from any folder
-NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', '*.schema.json', 'content/*/status.md', 'learning/LOOP.md', 'evals/README.md', 'evals/golden/*',
-               'projects/*/PROJECT.md', 'projects/*/RUNBOOK.md', *AGENT_PAGES)   # decisions, approvals, contracts, his boxes, instructions
-RECORD_FILES = ('content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md', 'ops/asks.yaml',
+NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', 'memory/CORRECTIONS.md', '*.schema.json', 'content/*/status.md', 'learning/LOOP.md', 'evals/README.md', 'evals/golden/*',
+               'projects/*/PROJECT.md', 'projects/*/RUNBOOK.md', *AGENT_PAGES)   # decisions, approvals, contracts, his boxes, instructions.
+# A page that can carry his words or his approval is never a free record and never passes after a PASS (memory/CORRECTIONS.md is read as his
+# approval by scripts/rules_kb.py; ops/asks.yaml holds his answers).
+RECORD_FILES = ('content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md',
                 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')     # generated (state.py check holds it to a fresh build) · saved review reports
 APPEND_ONLY_RECORDS = ('ops/fix_rounds.csv', 'ops/review_debt.csv')  # a record only while the rows the reviewer saw are all still there, unchanged
 # Line files two branches both add to. After a merge of main, main's lines then exactly the branch's own reviewed lines is proof that nothing else
@@ -45,7 +47,7 @@ MERGE_LINES = APPEND_ONLY_RECORDS + ('memory/DECISIONS.md', 'memory/ARCHIVE.md',
 FREE_RECORDS = ('sessions/*', 'memory/*.md', 'ops/*.csv', 'learning/*.md', 'learning/*.jsonl', 'learning/*.txt', 'evals/*.md', 'evals/*.csv',
                 'evals/*.jsonl', 'docs/reviews/*.md', 'content/BOARD.md', 'projects/*/STATE.md')
 FREE_EXT = ('.md', '.json', '.jsonl', '.csv', '.txt')
-NOT_FREE = ('memory/APPROVALS.md', 'learning/LOOP.md', 'evals/README.md', 'evals/golden/*', '*.schema.json')      # approvals and instructions
+NOT_FREE = ('memory/APPROVALS.md', 'memory/CORRECTIONS.md', 'learning/LOOP.md', 'evals/README.md', 'evals/golden/*', '*.schema.json')      # approvals and instructions
 INSTRUCTION_DOCS = ('docs/SHIPPING.md', 'docs/CLOUD_CHECKS.md', 'docs/AGENTS_PARALLEL.md', 'docs/redesign/*')
 LOADERS = ('AGENTS.md', '.claude', 'channel', 'continuity', '.agent-team.yaml', 'pipeline', 'scripts', '.github', '.githooks')
 
@@ -576,8 +578,8 @@ def review_problem(branch, head='HEAD'):
     if git('merge-base', '--is-ancestor', old, head, check=False) is None:
         return f'the reviewed commit {old[:8]} is not part of this branch any more: no fresh review'
     main = main_ref()
-    base = git('merge-base', old, main, check=False)
-    merged = git('merge-base', head, main, check=False)     # the main commit the branch holds; main may have moved on since it was merged in
+    base = git('merge-base', old, main)      # a failure refuses: with no base the both-sides check below would not run
+    merged = git('merge-base', head, main)     # the main commit the branch holds; main may have moved on since it was merged in
     newer = []
     for f in changed(old, head):
         if is_record(f): continue
@@ -597,7 +599,7 @@ def review_problem(branch, head='HEAD'):
                 if blob(old, f) != blob(merged, f) or blob(head, f) != blob(merged, f): both.append(f)
             elif blob(head, f) != blob(merged, f): newer.append(f)
     # What main changed that the branch does not hold yet: GitHub would merge the two, so the same file on both sides needs a review all the same.
-    tip = git('rev-parse', '-q', '--verify', main + '^{commit}', check=False)
+    tip = git('rev-parse', '-q', '--verify', main + '^{commit}')
     if base and merged and tip and tip != merged:
         mine = set(changed(base, old))
         both += [f for f in changed(merged, tip) if f in mine and f not in both and not is_record(f) and f not in MERGE_LINES and blob(old, f) != blob(tip, f)]

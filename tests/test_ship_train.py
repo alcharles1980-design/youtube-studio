@@ -117,4 +117,11 @@ check('a hung fetch stops the train', r.returncode == 1 and 'fetch origin main f
 t0 = time.time(); r = sh(b.w, 'bash', 'scripts/ship_train.sh', '--ready', PATH=f'{d}:' + os.environ['PATH'], SHIP_NET_SECONDS='2')
 check('and so does the hung fetch of --ready', r.returncode == 1 and 'fetch origin main failed' in r.stderr and time.time() - t0 < 30, f'{time.time() - t0:.0f}s {r.returncode} {r.stderr[-300:]}'); b.close()
 
+# a command that fails stops the train: no temporary folder, or a train worktree git cannot read
+for tool, when, word in (('mktemp', '*', 'no temporary folder'), ('git', '*"/train rev-parse HEAD "*', 'cannot read the train worktree')):
+    b = make({'t/a': {'a.py': '1\n'}}); d = b.td / 'bin'; d.mkdir()
+    (d / tool).write_text(f'#!/bin/sh\ncase " $* " in {when}) exit 1 ;; esac\nexec {shutil.which(tool)} "$@"\n'); (d / tool).chmod(0o755)
+    r = sh(b.w, 'bash', 'scripts/ship_train.sh', 't/a', PATH=f'{d}:' + os.environ['PATH'], GH=f'python3 {b.td}/stub/gh.py', STUB_DIR=str(b.td / 'stub'), SHIP_REPO='o/r', SHIP_MIN_FREE_GB='0', SHIP_SESSION_CMD='false')
+    check(f'the train stops: {word}', r.returncode == 1 and word in r.stderr and not on_main(b, 'a.py'), r.stdout + r.stderr[-600:]); b.close()
+
 print('\n'.join(fails) if fails else 'ship train ok'); sys.exit(1 if fails else 0)

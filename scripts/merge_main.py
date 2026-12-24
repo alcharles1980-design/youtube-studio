@@ -21,7 +21,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import agents
 
 MAIN = 'refs/remotes/origin/main'      # always in full: a local branch or tag of the short name would be read first
-LINE_FILES = agents.MERGE_LINES + ('evals/INBOX.md',)
+# A line added to .gitleaksignore switches a secret finding off, so it is NOT in agents.MERGE_LINES (both sides changing it needs a new review and a
+# builder's lease) and a merge may not hold a line of it that neither side has (NO_NEW_LINES).
+NO_NEW_LINES = ('.gitleaksignore',)
+LINE_FILES = agents.MERGE_LINES + ('evals/INBOX.md',) + NO_NEW_LINES
 # THE list of generated pages: the merge commit carries main's copy (projects/*/STATE.md: main's Now block, the hand text under it merged)
 GENERATED = ('content/BOARD.md', 'channel/CURRENT_RULES.md', 'evals/LESSONS_INDEX.md', 'learning/agents/*.md', 'learning/QUEUE.md',
              'learning/REPORT.md', 'sessions/active/*', 'projects/*/STATE.md')
@@ -88,7 +91,7 @@ def bases_of(cwd, a, b):
 # ---- checking a finished merge ----
 def check_merge(cwd, m, parents, tip):
     """-> what merge M lost and TIP does not have back: lines of a parent in a line file, and conflict marks. Parents only, no branch names."""
-    if len(parents) != 2: return [f'{m[:8]} merges {len(parents)} commits: merge one branch at a time']
+    if len(parents) != 2: return [f'{m[:8]} merges {len(parents)} commits: merge one branch at a time (take this one back first, while it is not pushed and is your newest commit: git reset --keep {parents[0][:12]})']
     bases, bad = bases_of(cwd, *parents), []
     for f in LINE_FILES:
         shown = {}
@@ -99,6 +102,10 @@ def check_merge(cwd, m, parents, tip):
                 seen[k] += 1; shown.setdefault(k, l)
             return seen
         have, a, c, now = (count(r) for r in (m, *parents, tip))
+        if f in NO_NEW_LINES:
+            new = have - (a | c)      # gone again in a later commit up to the tip repairs it; adding it there is then an ordinary, reviewed commit
+            if new and all(new & (count(x) - (a | c)) for x in [tip, *out(cwd, 'rev-list', f'{m}..{tip}', '--', f).split()]):
+                bad.append(f'{f}: merge {m[:8]} adds a line that neither side has. Take it out in a commit of its own, then add it in the next one if it is meant: {shown[next(iter(new))][:150].decode(errors="replace")}')
         base = collections.Counter()
         for b in bases: base |= count(b)
         for l in set(a) | set(c):
@@ -114,7 +121,8 @@ def check_merge(cwd, m, parents, tip):
         entry = lambda rev: out(cwd, 'ls-tree', '--full-tree', rev, '--', f).split('\t')[0]
         want = entry(auto)      # repaired: some later commit up to the tip holds git's own result of that file again
         if any(entry(c) == want for c in [tip, *out(cwd, 'rev-list', f'{m}..{tip}', '--', f).split()]): continue
-        bad.append(f"{f}: merge {m[:8]} holds a change that is on neither side, or drops one side's change. Put git's own result back in a commit of its own (git show {auto[:8]}:{f}), then make your edit in the next one")
+        back = f'git checkout {auto[:12]} -- {f}' if want else f'git rm {f}'
+        bad.append(f"{f}: merge {m[:8]} holds a change that is on neither side, or drops one side's change. Put git's own result back in a commit of its own ({back}), then make your edit in the next one")
     def marks(rev, f):
         data = blob(cwd, rev, f) or b''
         return collections.Counter() if b'\0' in data else collections.Counter(x for x in split(data) if MARK.match(x))
@@ -312,7 +320,10 @@ def merge(root, ref, train, offline):
         left = build(wt, p, t, bases[0], branch, train)
         if left:
             raise Stop('nothing was changed. These need a human:\n  ' + '\n  '.join(left)
-                       + f'\n(a line file here: the branch removed or changed a line main also has a newer copy of)\nMerge by hand:  git merge {ref}  , resolve, commit, then  bash scripts/merge_main.sh --verify')
+                       + f'\n(a line file named here: the branch removed or changed a line main also has a newer copy of)\nMerge by hand:  git merge {ref}  , resolve;'
+                       + ' wherever both sides added lines to a record page or log (those git joins by itself too, the cost log first of all) put main\'s new lines BEFORE yours'
+                       + ' (git puts yours first and the push check refuses that); take main\'s copy of each generated page; commit;  bash scripts/merge_main.sh --verify ;'
+                       + ' then  bash scripts/ship.sh --prepare  (rebuilds and commits the generated pages)')
         msg = f'Merge {ref} into {branch} (merge_main.sh)' + ('' if train else ' [skip ci]')
         m = out(wt, *ME, 'commit-tree', out(wt, 'write-tree'), '-p', p, '-p', t, '-m', msg, '-m', TRAILER)
         lost = check_merge(wt, m, [p, t], m)
@@ -343,7 +354,7 @@ def main(argv=None):
         base, tip = (['', 'HEAD'] if not a.verify else ['', a.verify[0]] if len(a.verify) == 1 else a.verify)
         n, bad = verify(root, base, tip)
         if bad: raise Stop(f'{len(bad)} problem(s) in the merges of this range:\n  ' + '\n  '.join(bad[:20])
-                           + '\nA lost line goes back at the end of its file; marks are settled; commit and check again.')
+                           + '\nA lost line goes back into its file (one of main\'s before your own new lines, one of yours at the end); marks are settled; commit and check again.')
         print(f'merge_main: checked {n} merge commit(s): line files hold both sides, no conflict marks, no other change than git\'s own merge')
     except (Stop, OSError) as e:
         print(f'merge_main: STOPPED: {e}', file=sys.stderr); return 1

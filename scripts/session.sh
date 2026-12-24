@@ -42,7 +42,7 @@ try: print(json.loads(sys.stdin.read()).get('fingerprint',''))
 except Exception: print('')" 2>/dev/null)
     # scripts/merge_main.sh records "<retro fingerprint> <fingerprint after the merge>" when the merge needed no hand work: that retro still covers
     grep -qxF "$FPRETRO $FPNOW" "$ROOT/learning/carried/$SLUG.txt" 2>/dev/null && [ -n "$FPRETRO" ] && FPRETRO="$FPNOW"
-    chk "retro written for the work as it is now" "[ '$FPNOW' = '$FPRETRO' ] || [ '$FPNOW' = '$FPSTART' ]"
+    chk "retro written for the work as it is now" "[ -n '$FPNOW' ] && { [ '$FPNOW' = '$FPRETRO' ] || [ '$FPNOW' = '$FPSTART' ]; }"
     python3 "$ROOT/scripts/learn.py" --check-urgent --dry-run >/dev/null 2>&1; U=$?      # --dry-run: a check never writes a file
     chk "no urgent learning items"             "[ $U -ne 3 ]"
     END_CMD=$(adapter session_end)
@@ -54,7 +54,7 @@ except Exception: print('')" 2>/dev/null)
       chk "HANDOFF-READY (python3 scripts/handoff_check.py)" "[ $HC_RC -eq 0 ]"
       [ $HC_RC -ne 0 ] && echo "$HC_OUT" | grep -E 'FAIL|NOT handoff' | sed 's/^/      /'
     fi
-    chk "nothing uncommitted"                 "[ -z \"\$(git -C '$ROOT' status --porcelain -- . ':!sessions/ledger' ':!sessions/logs')\" ]"
+    chk "nothing uncommitted"                 "s=\$(git -C '$ROOT' status --porcelain -- . ':!sessions/ledger' ':!sessions/logs') && [ -z \"\$s\" ]"
     # the ledger is an untracked work log (sessions/ledger is git-ignored); where it is still tracked, `end` does not write it, so a clean tree stays clean
     git -C "$ROOT" check-ignore -q "sessions/ledger/$SLUG.csv" 2>/dev/null && ledger session_end_manual "missing=$MISS"
     [ $MISS = 0 ] && echo "Handoff complete." || { echo "Incomplete: see continuity/PROTOCOL.md."; exit 1; }

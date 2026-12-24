@@ -99,4 +99,17 @@ check('a run already on its second try is not re-run again (a --resume allows no
 line = [l for l in (ROOT / '.agent-team.yaml').read_text().splitlines() if l.startswith('test:')]
 check('the test line starts with python3: setup-only detection reads "repo_ci: python3 "', bool(line) and line[0].split()[1] == 'python3', str(line))
 
+# a git read the review check cannot make refuses (it never skips the both-sides check); a fingerprint list both sides changed needs a review
+for what, when in (('the reviewed commit and main', lambda old: f'*" merge-base {old} "*'), ('the branch and main', lambda old: '*" merge-base HEAD "*'), ('the tip of main', lambda old: '*"origin/main^{commit} "*')):
+    with reviewed_branch(A, lambda b: b.put('both.py', '1\n2\n3\n4\n5\n6\n7\nmain\n')) as b:
+        old = b.g('rev-parse', 'HEAD'); b.merge(); d = b.td / 'bin'; d.mkdir(); n = d / 'seen'
+        def run(fail_at):      # the matching call number FAIL_AT fails (0: none); -> (the run, how many matched)
+            n.write_text(''); (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in {when(old)}) echo x >> {n}; [ $(wc -l < {n}) -eq {fail_at} ] && exit 128 ;; esac\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
+            return sh(b.w, sys.executable, 'scripts/agents.py', 'ship-review', 'feat/x', PATH=f'{d}:' + os.environ['PATH']), len(n.read_text().split())
+        r, count = run(run(0)[1])      # the LAST such call is the one inside the review check (earlier ones ask where the branch left main)
+        check(f'review check: a git that cannot read {what} refuses', count > 0 and r.returncode != 0 and 'failed' in r.stderr, r.stdout + r.stderr)
+with reviewed_branch(lambda b: (b.put('.gitleaksignore', 'mine-fp\n')), lambda b: b.put('.gitleaksignore', 'main-fp\n')) as b:
+    b.merge(); b.put('.gitleaksignore', 'main-fp\nmine-fp\n'); b.save('both fingerprints'); r = b.covered()
+    check('a fingerprint list changed on both sides needs a review', r.returncode != 0 and '.gitleaksignore' in r.stderr, r.stdout + r.stderr)
+
 print('\n'.join(fails) if fails else 'fast merge ok'); sys.exit(1 if fails else 0)

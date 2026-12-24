@@ -5,13 +5,13 @@ FAIL=0
 HERE="$(dirname "$0")"
 . "$HERE/secret_patterns.sh"
 # Renamed and copied files count: ACMR (a commit that only renames and edits a file used to skip every check below).
-STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR) || { echo "pre-commit: git diff failed, so nothing was checked: this commit is refused."; exit 1; }
 
 # 1. Secrets in staged content, run BEFORE any early exit. The patterns live in .githooks/secret-patterns.txt, read only through
 # secret_patterns.sh, which fails CLOSED (a missing, empty or broken list blocks the commit). tests/ holds deliberate fake keys that the
 # tests build at run time; only the two files that must NAME key shapes are left out of the scan.
 # --text --no-ext-diff --no-textconv --no-color and grep -a: a -diff attribute or a colour setting hides nothing; a failing git diff refuses (23 Dec 2026)
-git diff --cached -U0 -M --no-color --text --no-ext-diff --no-textconv -- . ':(exclude)tests/test_hooks.sh' ':(exclude)tests/test_machinery_secrets.py' ':(exclude).githooks/secret-patterns.txt' | LC_ALL=C grep -a -E '^\+' | secret_scan; PS=("${PIPESTATUS[@]}"); RC=${PS[2]}; [ "${PS[0]}" = 0 ] || RC=2
+git diff --cached -U0 -M --no-color --text --no-ext-diff --no-textconv -- . ':(exclude)tests/test_hooks.sh' ':(exclude)tests/test_machinery_secrets.py' ':(exclude).githooks/secret-patterns.txt' | LC_ALL=C grep -a -E '^\+' | secret_scan; PS=("${PIPESTATUS[@]}"); RC=${PS[2]}; { [ "${PS[0]}" = 0 ] && [ "${PS[1]}" -le 1 ]; } || RC=2
 case $RC in
   0) echo "pre-commit: secret-like string in staged changes. Use env/app_config (integrations/SECRETS.md)."; FAIL=1 ;;
   1) ;;
@@ -25,12 +25,16 @@ if [ -f scripts/agents.py ]; then
 fi
 [ -z "$STAGED" ] && { [ $FAIL = 0 ] && exit 0 || exit 1; }
 # 1b. Live trading endpoint in code (docs may mention it)
-if git diff --cached -U0 -- . ':(exclude)*.md' ':(exclude)*.txt' ':(exclude)tests' ':(exclude).githooks' ':(exclude).claude/hooks' | LC_ALL=C grep -a -E '^\+' | LC_ALL=C grep -a -Eq '(^|[^-a-z.])api\.alpaca\.markets'; then
+git diff --cached -U0 -- . ':(exclude)*.md' ':(exclude)*.txt' ':(exclude)tests' ':(exclude).githooks' ':(exclude).claude/hooks' | LC_ALL=C grep -a -E '^\+' | LC_ALL=C grep -a -Eq '(^|[^-a-z.])api\.alpaca\.markets'; PS=("${PIPESTATUS[@]}")
+if [ "${PS[2]}" = 0 ]; then
   echo "pre-commit: live Alpaca trading endpoint in code. Research only: use the paper-api or data hosts."; FAIL=1
+elif [ "${PS[0]}" != 0 ] || [ "${PS[1]}" -gt 1 ] || [ "${PS[2]}" != 1 ]; then
+  echo "pre-commit: the live-endpoint check could not run, so this commit is refused."; FAIL=1
 fi
 # 2. Forbidden files
-echo "$STAGED" | grep -v '\.example$' | grep -Eq '(^|/)\.env($|\.)|(^|/)\.mcp\.json$|settings\.local\.json$|\.pem$|\.key$|(^|/)secrets/|(^|/)HANDOFF_BUNDLE\.md$' \
-  && { echo "pre-commit: refusing to commit secrets file(s)."; FAIL=1; }
+echo "$STAGED" | grep -v '\.example$' | grep -Eq '(^|/)\.env($|\.)|(^|/)\.mcp\.json$|settings\.local\.json$|\.pem$|\.key$|(^|/)secrets/|(^|/)HANDOFF_BUNDLE\.md$'; PS=("${PIPESTATUS[@]}")
+if [ "${PS[2]}" = 0 ]; then echo "pre-commit: refusing to commit secrets file(s)."; FAIL=1
+elif [ "${PS[1]}" -gt 1 ] || [ "${PS[2]}" != 1 ]; then echo "pre-commit: the secrets-file check could not run, so this commit is refused."; FAIL=1; fi
 # 3. Big files belong on Hugging Face, not git (data/CATALOG.md storage rule)
 while IFS= read -r f; do
   [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 52428800 ] && { echo "pre-commit: $f is over 50MB. Put it on Hugging Face."; FAIL=1; }
@@ -81,7 +85,7 @@ done <<< "$STAGED"
 # 4c. content/BOARD.md is generated from the status pages: build it from the STAGED status pages (never from unstaged edits) and add it
 # to this commit. The engine runs on a copy of the staged tree in a temporary folder; if it fails, the commit is refused with its message.
 if echo "$STAGED" | grep -Eq '^content/[^/]+/status\.md$' && [ -f scripts/engine.py ]; then
-  TMPB=$(mktemp -d); trap 'rm -rf "$TMPB"' EXIT INT TERM HUP
+  TMPB=$(mktemp -d) || { echo "pre-commit: no temporary folder, so this commit is refused."; exit 1; }; trap 'rm -rf "$TMPB"' EXIT INT TERM HUP
   if git checkout-index -a --prefix="$TMPB/" 2>"$TMPB.err" && (cd "$TMPB" && python3 scripts/engine.py board --write >/dev/null 2>"$TMPB.err"); then
     BSHA=$(git hash-object -w "$TMPB/content/BOARD.md") && git update-index --add --cacheinfo "100644,$BSHA,content/BOARD.md" \
       && { git diff --quiet -- content/BOARD.md || cp "$TMPB/content/BOARD.md" content/BOARD.md; } \

@@ -113,4 +113,43 @@ b = box(); shutil.copy(ROOT / '.githooks/pre-commit', b.w / '.githooks/pre-commi
 r = sh(b.w, 'bash', '.githooks/pre-commit', PATH=f'{b.td}/bin:' + os.environ['PATH'])      # run directly: git puts its own folder first on PATH
 check('pre-commit: git diff failing refuses', r.returncode != 0 and 'could not run' in r.stdout + r.stderr, r.stdout + r.stderr); b.close()
 check('the weekly full-history scan reads merge commits', '--all --remerge-diff' in (ROOT / '.github/workflows/secret-scan.yml').read_text())
+
+# --- round 4 (24 Dec 2026): a command that FAILS is never read as "nothing there", in either hook
+def failing(b, tool, when, rc):
+    d = b.td / 'bin'; d.mkdir(exist_ok=True)
+    (d / tool).write_text(f'#!/bin/sh\ncase " $* " in {when}) exit {rc} ;; esac\nexec {shutil.which(tool)} "$@"\n'); (d / tool).chmod(0o755)
+    return {'PATH': f'{d}:' + os.environ['PATH']}
+def hook_refuses(name, tool, when, word, rc=128, setup=None):
+    b = box(); b.put('n.py', 'n\n'); commit(b, 'n'); setup and setup(b); sha = b.g('rev-parse', 'HEAD')
+    e = failing(b, tool, when, rc) if tool else {}
+    r = subprocess.run(['bash', '.githooks/pre-push'], cwd=b.w, input=f'refs/heads/feat/x {sha} refs/heads/feat/x {"0" * 40}\n', capture_output=True, text=True,
+                       env={**{k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_'))}, 'GIT_CONFIG_GLOBAL': '/dev/null', **e})
+    check(name, r.returncode != 0 and word in r.stdout + r.stderr, f'rc={r.returncode} {r.stdout[-600:]} {r.stderr[-300:]}'); b.close()
+ADDED = '*" -a -E ^"*'      # the one grep that keeps the added lines
+hook_refuses('pre-push: the grep that keeps the added lines fails: refused', 'grep', ADDED, 'grep failed on the diff', rc=2)
+hook_refuses('pre-push: git cannot list the merges: refused', 'git', '*" --min-parents=3 "*', 'git cannot list')
+hook_refuses('pre-push: git diff failing in the static checks: refused', 'git', '*" --diff-filter=ACMR "*', 'nothing was checked')
+hook_refuses('pre-push: no temporary file for the pushed refs: refused', 'mktemp', '*', 'list of pushed refs', rc=1)
+hook_refuses('pre-push: git cannot give the empty tree: refused', 'git', '*" -t tree "*', 'git cannot run')
+hook_refuses('pre-push: a ship record that cannot be read refuses', None, None, 'cannot be read, so auto-merge may be on', setup=lambda b: (b.w / '.git/ship-state-feat-x').mkdir())
+# a reader that defines a "clean" scanner and then fails to load is not used
+def half_reader(b):
+    b.put('.githooks/secret_patterns.sh', 'secret_scan() { return 1; }\nreturn 1\n'); b.put('k.txt', KEY + '\n'); commit(b, 'k')
+hook_refuses('pre-push: a reader that fails half way is not used', None, None, 'the secret scan', setup=half_reader)
+
+def precommit_refuses(name, tool, when, word, rc=128, files=(('k.txt', 'words\n'),)):
+    b = box(); shutil.copy(ROOT / '.githooks/pre-commit', b.w / '.githooks/pre-commit')
+    for p, t in files: b.put(p, t)
+    b.g('add', '-A'); r = sh(b.w, 'bash', '.githooks/pre-commit', **failing(b, tool, when, rc))
+    check(name, r.returncode != 0 and word in r.stdout + r.stderr, r.stdout + r.stderr); b.close()
+precommit_refuses('pre-commit: the list of staged files cannot be read: refused', 'git', '*" --cached --name-only --diff-filter=ACMR "*', 'nothing was checked')
+precommit_refuses('pre-commit: the grep that keeps the added lines fails: the secret scan refuses', 'grep', ADDED, 'the secret scan could not run', rc=2)
+precommit_refuses('pre-commit: git diff for the live endpoint fails: refused', 'git', '*" -U0 -- . "*', 'live-endpoint check could not run')
+precommit_refuses('pre-commit: the grep for the live endpoint fails: refused', 'grep', '*alpaca*', 'live-endpoint check could not run', rc=2)
+precommit_refuses('pre-commit: the grep of the secrets-file check fails: refused', 'grep', '*example*', 'secrets-file check could not run', rc=2)
+precommit_refuses('pre-commit: no temporary folder for the board: refused', 'mktemp', '*" -d "*', 'no temporary folder', rc=1, files=(('content/v/status.md', 's\n'), ('scripts/engine.py', 'pass\n')))
+# the ledger's masker: no paste, no pattern list joined -> the long-token mask, never a line left as it was
+b = box(); r = subprocess.run(['bash', '-c', '. "$0"; printf "hello %s\\n" "$1" | secret_mask', str(ROOT / '.githooks/secret_patterns.sh'), KEY], env=dict(os.environ, **failing(b, 'paste', '*', 1)), capture_output=True, text=True)
+check('the masker still masks when the list cannot be joined', r.stdout == 'hello [masked]\n', r.stdout + r.stderr); b.close()
+
 print('\n'.join(fails) if fails else 'pre-push secret scan ok'); sys.exit(1 if fails else 0)

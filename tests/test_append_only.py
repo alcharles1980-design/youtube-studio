@@ -90,7 +90,7 @@ def check(root=ROOT, files=FILES):
         if not wp.exists():
             problems.append(f'{path}: is on {REF} but missing here. It is history: never delete it.'); continue
         why = compare(lines_of(blob.decode('utf-8', 'replace'), kind, arg), lines_of(wp.read_text(errors='replace'), kind, arg))
-        if why: problems.append(f'{path}: {why}. Append-only: add new lines at the end, never edit old ones. If main moved ahead, merge it first: git merge {REF}.')
+        if why: problems.append(f'{path}: {why}. Append-only: add new lines at the end, never edit old ones. If main moved ahead, merge it (bash scripts/merge_main.sh); if you merged by hand, move your own new lines below the ones from main.')
     return problems
 
 
