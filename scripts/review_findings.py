@@ -18,7 +18,7 @@
       --lines: code and test lines changed (default: counted with git from the reviewed commit; left empty, and said, when git cannot).
   python3 scripts/review_findings.py kinds           the list of kinds (ops/finding_kinds.yaml)
   python3 scripts/review_findings.py check [FOLDER]  the ledger reads and agrees with the overrides; with the folder of reports: no stored report was
-      changed, and every .md there that looks like a report (a line beginning Area:, REAL findings:, REAL open: or Verdict:, or review, attack or
+      changed, every ledger file that `add` wrote holds the rows of its report as read again, and every .md there that looks like a report (a line beginning Area:, REAL findings:, REAL open: or Verdict:, or review, attack or
       confirm in its name) is in the ledger or in ops/review_not_counted.yaml.
 A reviewer's file is never edited. Where a REAL row names no kind, or not one of the list, ops/review_overrides.yaml states it (report, row,
 kind, reason); it never replaces a kind of the list that the reviewer wrote. Every run says how many kinds come from there.
@@ -32,7 +32,7 @@ prevented only through a row of record "prevention".
 Exit: 0 added (or this exact report is already there), 1 the report is refused, 2 the ledger or the list of kinds cannot be read. The numbers:
 scripts/review_stats.py. ONE FILE PER REVIEW REPORT (<report name>.csv; 0_seed.csv is the history), so parallel branches never edit the same
 file; a file is written once and never changed. read_rows() and append_rows() are the only two functions that touch the folder."""
-import collections, csv, datetime, fcntl, functools, hashlib, io, os, pathlib, re, subprocess, sys
+import collections, csv, datetime, fcntl, functools, hashlib, io, itertools, os, pathlib, re, subprocess, sys
 import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock      # Albert's day
@@ -501,6 +501,25 @@ def override_line(rows, root=ROOT):
     return said, lost + [f'{OVERRIDES} says {r} {i} is {v[0]}, the ledger holds {kind.get((r, i), "no such row")}' for (r, i), v in mine.items() if kind.get((r, i)) != v[0]]
 
 
+def reread(folder, root=ROOT):
+    """Every ledger file `add` wrote (never the hand-made seed) against its report, read again where the folder holds those very bytes:
+    ids, labels and kinds, row by row. -> (files compared, faults)"""
+    ids, n, faults = kinds(root)[0], 0, []
+    for led in sorted((root / LEDGER).glob('[!.]*.csv')):
+        if led.name == SEED_FILE: continue
+        rows = read_file(led, ids)
+        for head in (r for r in rows if r['record'] == 'review'):
+            f = folder / f'{head["report"]}.md'
+            if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != head['sha']: continue      # gone or changed: said elsewhere
+            n += 1
+            have = [(r['id'], r['label'], r['kind']) for r in rows if r['record'] == 'finding']
+            try: got = [tuple(' '.join(g[k].split()) for k in ('id', 'label', 'kind')) for g in parse_report(f, root, head['source'])[1]]
+            except Refused as e: faults.append(f'{LEDGER}/{led.name} cannot be compared: {f.name} is refused when read again ({e})'); continue
+            differ = next((p for p in itertools.zip_longest(have, got) if p[0] != p[1]), None)
+            if differ: faults.append(f'{LEDGER}/{led.name} does not hold what {f.name} says, first at: the file has {differ[0] or "no row"}, the report {differ[1] or "no row"}')
+    return n, faults
+
+
 def check(folder=None, root=ROOT):
     """-> (faults, what was looked at)."""
     rows = read_rows(root)
@@ -519,6 +538,7 @@ def check(folder=None, root=ROOT):
         if not f.is_file(): gone += 1
         elif not r['sha']: blind += 1
         elif hashlib.sha256(f.read_bytes()).hexdigest() != r['sha']: faults.append(f'{f.name} was changed after it was read into the ledger')
+    again, differs = reread(folder, root); faults += differs
     known = {r['report'] for r in heads} | set(not_counted(root) or {})
     every = sorted(f for f in folder.iterdir() if f.is_file() and f.suffix.lower() == '.md')
     # by what a file holds, and by its name as well: an early attack may hold none of these lines
@@ -529,7 +549,7 @@ def check(folder=None, root=ROOT):
                f'(or list it in {NOT_COUNTED} under the reason it is not a review round). Until the fast-merge change is on main, either file then counts as code to the '
                f'fresh-review gate: ship with --no-review-check naming that file and the saved report (docs/REVIEW_LEDGER.md, "At ship time")' for f in seen if f.stem not in known]
     order += '\n  Held under another commit than the report\'s Reviewed line gives today (a file is written once; a cross-check, nothing is changed by it): ' + ('; '.join(moved) or 'none')
-    return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone - blind} report(s) compared, {gone} not in {folder} (not compared), {blind} with no sha256 (not compared); {len(every) - len(seen)} other .md file(s) there not taken for reports{order}'
+    return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone - blind} report(s) compared, {gone} not in {folder} (not compared), {blind} with no sha256 (not compared); {again} ledger file(s) compared row by row with their report ({SEED_FILE} is not); {len(every) - len(seen)} other .md file(s) there not taken for reports{order}'
 
 
 def main(a):

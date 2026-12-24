@@ -58,6 +58,12 @@ Until the fast-merge change is on main, the new `ops/review_findings/<name>.csv`
 
 The flag switches off the whole review check for that ship and is logged, so step 1 is the check.
 
+## What `check <folder>` compares
+
+Every ledger file that `add` wrote is compared, row by row (ids, labels, kinds), with its report read again, where the
+folder holds that report unchanged. A lost or altered row is a fault naming the file and the first row that differs.
+A whole lost file shows as a report that is in neither place, when the folder holds the report.
+
 ## What no check notices
 
 - A hand-edited page (`learning/PROBLEMS.md`, `memory/CORRECTIONS.md`, `memory/MEMORY.md`, `memory/ARCHIVE.md`,
@@ -65,6 +71,6 @@ The flag switches off the whole review check for that ship and is logged, so ste
   only by git history.
 - Optional sources (a skill's `LEARNINGS.md`, the retros) may vanish without a fault.
 - `ops/fix_rounds.csv` belongs to the old round counter and is being replaced: a lost line there is not noticed.
-- A ledger file in `ops/review_findings/` that lost a finding row, or a whole file, can go unnoticed until main holds the file
-  (`tests/test_review_findings.py` compares with git history).
+- The seed, `ops/review_findings/0_seed.csv`, is compared by nothing but git history: it was made by hand and records less
+  than its reports say.
 

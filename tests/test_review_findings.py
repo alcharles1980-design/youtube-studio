@@ -722,6 +722,24 @@ def test_finding_K2B_sweep_numbers(t):
     r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok('1 saved redesign approval(s)' in r.stdout, f'approvals counted: {r.stdout}{r.stderr}')
 
 
+def test_finding_K2B_reread(t):
+    """A ledger file new on a branch that lost a row read as one finding fewer, exit 0 (history covers only files main holds). The seed is
+    hand-made and records less than its reports say, so it is skipped on purpose."""
+    d = box(t); folder = d / 'reports'; folder.mkdir()
+    f = report(folder, 'r_review1', real=2, rows=(bar('one', 'REAL', 'logic', 'a.py', 'x'), bar('two', 'REAL', 'race', 'b.py', 'y')))
+    ok(cli(d, 'review_findings.py', 'add', str(f), '--change', 'r').returncode == 0, 'added')
+    def check(): return cli(d, 'review_findings.py', 'check', str(folder))
+    r = check(); ok(r.returncode == 0 and '1 ledger file(s) compared row by row' in r.stdout and '0_seed.csv is not' in r.stdout, f'whole: {r.stdout}{r.stderr}')
+    led = d / rf.LEDGER / 'r_review1.csv'; whole = led.read_text(); lines = whole.splitlines(keepends=True)
+    for name, text, needle in (('the last row lost', ''.join(lines[:-1]), "has no row, the report ('two'"), ('a row in the middle lost', ''.join(lines[:-2] + lines[-1:]), "the file has ('two', 'REAL', 'race'), the report ('one'"),
+                               ('a kind altered', whole.replace(',race,', ',logic,'), "the report ('two', 'REAL', 'race')")):
+        led.write_text(text); r = check(); ok(r.returncode == 1 and 'r_review1.csv does not hold' in r.stdout and needle in r.stdout, f'{name}: {r.returncode} {r.stdout}{r.stderr}')
+    led.write_text(whole)
+    old = report(folder, 'seeded', rows=(bar('one', 'REAL', 'logic', 'a.py', 'x'),))
+    (d / SEED).write_text('# comment\n' + ','.join(rf.COLS) + '\n' + raw(report='seeded', change='zero', sha=rf.hashlib.sha256(old.read_bytes()).hexdigest()))
+    r = check(); ok(r.returncode == 0 and '1 ledger file(s) compared row by row' in r.stdout, f'a seed row that differs from its report is no fault: {r.returncode} {r.stdout}{r.stderr}')
+
+
 def test_finding_real_tree(t):
     """Main was green while three saved reports were in neither the ledger nor the list: the check ran on no real tree."""
     faults, said = rf.check(ROOT / 'docs/reviews')
