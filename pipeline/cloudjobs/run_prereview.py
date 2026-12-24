@@ -232,6 +232,14 @@ def lint_shell(path, source, lines, cfg, shellcheck=()):
     return out
 
 
+# ---------- the records of the commit ----------
+def record_findings(rc, text):
+    """the FAIL lines of scripts/handoff_check.py -> findings. A check that failed to run at all is no verdict, never a pass."""
+    out = [finding('records', 'scripts/handoff_check.py', 0, m[1], m[2].strip()[:200]) for m in re.finditer(r'(?m)^\s*FAIL (\w+): (.*)$', text)]
+    if rc != 0 and not out: raise RuntimeError(f'handoff_check.py --before-push exited {rc} and named no failing check: ' + text.strip()[-200:])
+    return out
+
+
 # ---------- the job ----------
 def collect_mutants(repo, base, sha, cfg, tests_map):
     """-> (todo [(mutant, tests)], files no test names). Used by the launcher (to count) and by the job (to run): the same list both times."""
@@ -273,9 +281,12 @@ def job():
         for cmd in spec['setup']: run.must(RC.bash(cmd), cwd=repo, user=run.user)
         todo, untested = collect_mutants(repo, spec['base'], spec['commit'], cfg, spec['tests_map'])
         i, n = spec['part']; mine = todo[i::n]
+        records = []
+        if i == 0:      # before the mutants, on the untouched clone
+            records = record_findings(*run.sh(['python3', 'scripts/handoff_check.py', '--before-push', '--skip', 'pushed'], cwd=repo, limit=600, user=run.user))
         run.say(f'{len(todo)} mutants, {len(mine)} in this job')
         out = mutation(repo, spec['commit'], mine, work, run.env, cfg, run.deadline, run.user, run.say)
-        out.update(total=len(todo), untested=untested, shell=shell_findings(run, repo, spec['base'], spec['commit'], cfg) if i == 0 else [])
+        out.update(total=len(todo), untested=untested, shell=shell_findings(run, repo, spec['base'], spec['commit'], cfg) if i == 0 else [], records=records)
         res['prereview'] = out
     except Exception as e:
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])

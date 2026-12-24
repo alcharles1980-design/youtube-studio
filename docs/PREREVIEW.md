@@ -13,6 +13,7 @@ Exit: **0** ready for review Â· **1** not ready (the lines to fix are printed) Â
 | Check | Not ready when | Where |
 |---|---|---|
 | Green on the exact commit | GitHub's `validate` run or the Hugging Face suite is red, or neither is green | here (GitHub and the hub are asked) |
+| Records of the commit | `scripts/handoff_check.py --before-push` fails (a placeholder next step, stale state, stale rules view ...) | the job |
 | Lint on changed Python lines | a broad `except` that swallows; a network call with no `timeout=`; `subprocess.run` whose exit code is never read | here |
 | Lint on changed shell lines | `\|\| true`; `rc=$?` under `set -e`; shellcheck 2164, 2155, 2310, 2311 | the job |
 | Changed-lines mutation (Python) | a small change to a changed line (flip a comparison, swap and/or, drop a condition or a `timeout=`, `raise` to `pass`, return None, delete a statement) and every test naming the file still passes | the job |

@@ -26,7 +26,7 @@ def _work(spec, source):
     todo, untested = E['collect_mutants'](repo, spec['base'], spec['commit'], spec['cfg'], spec['tests_map'])
     i, n = spec['part']
     out = E['mutation'](repo, spec['commit'], todo[i::n], t, dict(os.environ), spec['cfg'], time.time() + 60, say=lambda s: None)
-    out.update(total=len(todo), untested=untested, shell=[])
+    out.update(total=len(todo), untested=untested, shell=[], records=E['record_findings'](1, _word('records')) if _word('records') else [])
     return out
 class HfApi:
     def __init__(self, **k): pass
@@ -155,6 +155,16 @@ def test_a_weak_test_is_not_ready_and_the_fix_is_ready():
     (B.hub / 'hub').unlink(); suite = B.hub / f'checks/{strong}/suite'; suite.mkdir(parents=True)
     (suite / 'result.json').write_text(json.dumps(dict(ok=True, error=None))); B.set('gh', 'none'); rc, out = B.run(strong); expect(rc == 0, f'a green Hugging Face suite counts: rc {rc}: {out[-900:]}')
     (suite / 'result.json').write_text(json.dumps(dict(ok=False, error=None))); B.set('gh', 'success'); rc, out = B.run(strong); expect(rc == 1, f'a red suite beats a green run: rc {rc}')
+
+
+def test_records_of_the_commit():
+    text = 'HANDOFF-READY check\n  ok   state: fine\n  FAIL session: Next step is a placeholder\n  --   pushed: skipped\n'
+    got = E.record_findings(1, text); expect([(f['check'], f['code']) for f in got] == [('records', 'session')], f'{got}')
+    expect(E.record_findings(0, 'HANDOFF-READY.') == [], 'a ready commit has none')
+    try: E.record_findings(1, 'Traceback'); expect(False, 'a check that crashed is not "no findings"')
+    except RuntimeError: pass
+    B = Box(); sha = B.commit({'docs/x.md': 'words\n'}); B.set('records', text); rc, out = B.run(sha)
+    expect(rc == 1 and 'placeholder' in out and B.jobs() == 1, f'a documents-only branch is checked too: rc {rc}: {out[-1200:]}')
 
 
 def test_accepting_needs_a_reason_and_is_shown():

@@ -17,7 +17,7 @@ import paidjob
 MAIN = 'origin/main'
 ENGINE = 'pipeline/cloudjobs/run_prereview.py'
 OWN = ['scripts/prereview.py', ENGINE, 'ops/prereview.yaml']      # the gate itself: a branch that changes these is judged by main's copy too
-JUDGES = OWN + ['pipeline/cloud_checks.py', 'pipeline/paidjob.py', 'pipeline/cloudjobs/run_check.py', '.github/workflows/validate.yml', 'scripts/ci_shards.py', 'tests/check_repo.py', 'scripts/repo_ci.sh', '.agent-team.yaml']
+JUDGES = OWN + ['pipeline/cloud_checks.py', 'pipeline/paidjob.py', 'pipeline/cloudjobs/run_check.py', '.github/workflows/validate.yml', 'scripts/ci_shards.py', 'tests/check_repo.py', 'scripts/repo_ci.sh', '.agent-team.yaml', 'scripts/handoff_check.py']
 WORDS = {0: 'ready for review', 1: 'not ready', 2: 'could not judge: not ready', 3: 'still running: run the same command again'}
 MIN_REASON = 15
 
@@ -163,13 +163,12 @@ def judge(api, o, gate):
     for p in py:
         try: found += engine.lint_python(p, text(p), changed[p], cfg)
         except SyntaxError as e: found.append(engine.finding('syntax', p, e.lineno or 1, '', 'does not compile'))
-    shell = [p for p in sorted(changed) if not p.startswith('tests/') and engine.is_shell(p, text(p))]
     broken = any(f['check'] == 'syntax' for f in found)
     todo, untested = ([], []) if broken else engine.collect_mutants(ROOT, base, sha, cfg, tests_map)
     found += [engine.finding('no-test', p, 1, '', 'no test file names this file: nothing checks its changed lines') for p in untested]
     m = cfg['mutation']; killed = ran = 0; running = False
     if len(todo) > m['max_mutants']: unjudged.append(f"{len(todo)} mutants, over the {m['max_mutants']} one run judges: split the branch")
-    elif todo or shell:
+    else:      # always: the record checks and the shell lint need a checkout of the commit
         flat = {**{k: v for k, v in cfg.items() if k != 'mutation'}, **m}
         setup = cc.ci_plan(sha)[0]
         n = max(1, min(m['max_jobs'], math.ceil(len(todo) / m['per_job'])))
@@ -177,7 +176,7 @@ def judge(api, o, gate):
         if out is None: running = True
         else:
             for x in out:
-                found += x['survivors'] + x['shell']; killed += x['killed']; ran += x['run']
+                found += x['survivors'] + x['shell'] + x['records']; killed += x['killed']; ran += x['run']
                 unjudged += [f"tests fail without any mutant: {t}" for t in x['baseline_failed']]
                 found += [dict(f, what='not run (no fast enough, passing test, or out of time): ' + f['what'], check='not-run') for f in x['not_run']]
                 if x['slow']: notes.append('test files too slow to run per mutant: ' + ', '.join(x['slow']))
@@ -197,16 +196,18 @@ def judge(api, o, gate):
 def show(rep, cfg_show=7):
     sha = rep['commit']
     print(f"\nPRE-REVIEW GATE  commit {sha[:12]}  base {rep['base'][:12]}  gate code: {'main' if rep['gate'] == MAIN else 'this checkout'}")
-    lint = [f for f in rep['findings'] if f['check'] not in ('mutation', 'no-test', 'not-run')]
+    lint = [f for f in rep['findings'] if f['check'] not in ('mutation', 'no-test', 'not-run', 'records')]
+    rec = [f for f in rep['findings'] if f['check'] == 'records']
     surv = [f for f in rep['findings'] if f['check'] == 'mutation']
     none = [f for f in rep['findings'] if f['check'] in ('no-test', 'not-run')]
     print(f"  green on this commit   {rep['green'].upper():8} {rep['green_detail']}")
     print(f"  lint on changed lines  {len(lint)} hit(s)")
     print(f"  mutation               {len(surv)} survivor(s); {rep['run']} of {rep['mutants']} mutants run, {rep['killed']} caught")
+    print(f"  records of the commit  {len(rec)} failing check(s) of handoff_check.py --before-push")
     if none: print(f"  not tested / not run   {len(none)}")
     if rep['accepted']: print(f"  accepted with a reason {len(rep['accepted'])} (the reviewer judges each)")
     per = {}
-    for f in lint + surv + none:
+    for f in rec + lint + surv + none:
         k = (f['file'], f['check']); per[k] = per.get(k, 0) + 1
         if per[k] <= cfg_show: print(f"  [{f['id']}] {f['file']}:{f['line']} {f['check']}: {f['what']}\n      {f['code']}")
     for (file, check), n in per.items():
@@ -214,7 +215,7 @@ def show(rep, cfg_show=7):
     for f in rep['accepted']: print(f"  accepted [{f['id']}] {f['file']}:{f['line']} {f['check']}: {f['reason']}")
     for x in rep['faults'] + rep['unjudged'] + rep['notes']: print('  ' + x)
     if rep['green'] in ('missing', 'red'): print(f'  fix: push, then  python3 pipeline/cloud_checks.py suite --commit {sha}  (or wait for the green GitHub run)')
-    if lint or surv or none:
+    if rec or lint or surv or none:
         print('  fix: write the test (or the code) for each line above. To accept one, with the reason the reviewer reads, commit in ops/prereview/<branch>.yaml:\n    accept:\n    - {id: <id>, reason: "why this is right"}')
 
 
