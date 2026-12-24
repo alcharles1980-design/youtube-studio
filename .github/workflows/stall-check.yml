@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
+        with: { persist-credentials: false }      # this job's token may re-run jobs: do not leave it in the checkout
       - run: pip install -r requirements-agent-team.txt
       - name: Stall check (GitHub side)
         env:

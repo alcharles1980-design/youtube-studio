@@ -7,6 +7,7 @@ ci_job:                 # a GitHub job in_progress longer than this (matched on 
   test: 5               # the gate job takes 11 s
   other: 30             # assumed; every other workflow job has run under 2 min
 ci_queued: 10           # main chat, 23 Dec 21:58 ET: GitHub runs 20 jobs at once for this account and one run is 10 jobs
+mergeable_unknown: 15   # GitHub still "unknown" this long after the last push or main merge: a conflict could be hiding (assumed; seen unknown 8 min after a merge)
 ci_no_run: 10           # assumed: an open pull request whose head commit has no run (ship.sh waited 30 min on "run state: missing")
 process:                # a local process older than this
   ship: 45              # scripts/ship.sh header: "allow 45 minutes"
@@ -20,7 +21,7 @@ log_idle: 15            # a running step whose log file has not grown (assumed; 
 quiet_ok: [render, cloud_checks]
 ship_phase: 45          # the ship queue holder with no phase change for this long (ship.sh: "allow 45 minutes")
 lease_heartbeat: 30     # scripts/agents.py STALE_MIN
-restart_silent_min: 15  # two or more open agents with no heartbeat this long: the sign of a worker restart, which stops all of them (9 on 23 Dec)
+restart_silent_min: 15  # a restart = EVERY open agent (two or more) silent this long AND a reboot, or a Claude worker process younger than every heartbeat (9 stopped on 23 Dec)
 slot_limit_s: 900       # /home/claude/slot.sh's own default limit (SLOT_TIMEOUT of the holder wins)
 paid_grace: 5           # past a paid job's own timeout: queueing and the hub's own stop (assumed)
 paid_collect: 15        # a finished job whose results were not fetched (assumed)
@@ -37,8 +38,9 @@ run:                    # scripts/step_beat.py run --kind: silence_s without any
                                                            # The film and tail clients are silent up to 30 min today; once they print every 30 s, set 180.
 disk_warn_gb: 10        # free space on the disk of /tmp: list what is taking it (seen 23 Dec: /tmp 21 GB in 6,000+ entries)
 disk_stall_gb: 7        # under this, stalled: pre-push and heavy jobs refuse under 6 GB (diskcheck.MIN_FREE_GB)
-scratch_age_h: 6        # a scratch folder younger than this (newest file in it) is never touched (assumed: longer than any test run or review)
-scratch_patterns:       # --fix may delete ONLY folders in /tmp whose whole name matches one of these: what mktemp and the repo's tests make
+scratch_age_h: 6        # a folder changed (contents or arrival) within this is not listed (assumed: longer than any test run or review)
+scratch_list_n: 15      # how many of the largest old unused folders are listed (seen: thousands)
+scratch_patterns:       # NOTHING is deleted by stall.py. A whole name matching one of these (mktemp, the repo's tests) gets an rm command printed
   - 'tmp[a-z0-9_]{8}'                  # python tempfile.mkdtemp()
   - 'tmp\.[A-Za-z0-9]{10}'             # mktemp -d
   - '(statefix_home|ci_closed|ys_paidjobs|ys_heavy|ys_cloudtest|ys_stall|ys_ciplan|ys-mc-test)[_-][a-z0-9_]{8}'   # test fixtures
@@ -47,3 +49,7 @@ load_per_cpu: 2         # the 5- and 15-minute load averages both above this tim
 # what to push with instead of a pre-push hook that runs the whole test (the ops/fast-merge hook: secret scan and static checks, about 9 s).
 # Until that branch is on main the hook lives in its worktree; drop the -c part afterwards.
 fast_push: 'git -c core.hooksPath=/home/claude/ys-fm/.githooks push -u origin <branch>'
+source_deadline_s: 180  # one source (GitHub, paid jobs, ...) may take this long, then it is UNKNOWN (a whole run took 22 s; assumed margin). The workflow job has 5 min.
+watch_every_s: 300      # the local loop (stall.py watch): one report-only check this often, so a hung push is seen within about 5-10 min
+watch_run_s: 240        # that check is stopped after this long (above source_deadline_s, so a silent service is still reported)
+watch_max_h: 48         # the loop ends after this long; the next `check` starts it again
