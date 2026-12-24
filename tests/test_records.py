@@ -485,6 +485,30 @@ def test_many_writers_and_syncs_at_once():
     for r in (a, c): assert R.refresh(0, root=r) and total(r) == 0.40 and R.damaged(r) == []
 
 
+# the one change to how spend is counted (docs/RECORDS.md "What counting changed and why")
+def test_counting_a_filled_in_row_is_one_purchase_and_nothing_else_is_merged():
+    r = row('voice by hand', est='0.40'); filled = dict(r, actual_usd='0.55')
+    assert R.supersede([r, filled]) == [filled] and R.supersede([filled, r]) == [filled]
+    for col in ('utc', 'branch', 'service', 'what', 'est_usd'):      # a difference in any of them: two purchases, both count
+        other = dict(r, **{col: {'utc': '2026-12-23T10:00:01Z', 'est_usd': '0.41'}.get(col, 'other')})
+        assert len(R.supersede([filled, other])) == 2, col
+    assert len(R.supersede([r, r])) == 2 and len(R.supersede([r, dict(filled, est_usd='')])) == 2
+    b = Box(); a = b.clone(); R.refresh(0, root=a)
+    add(a, 'voice by hand', est='0.40'); R.add('costs', filled, root=a, sync=False); assert total(a) == 0.55
+    # a job with an ESTIMATE and a lower ACTUAL: the caps use the measured ACTUAL (as before this change)
+    add(a, 'job-l ESTIMATE (x)', est='3.00'); add(a, 'job-l ACTUAL (COMPLETED)', '0.20')
+    with patched((G, 'ROOT', a), (S, 'ROOT', a), (G, 'utc_month', lambda: MONTH)):
+        got, _ = quiet(G.logged, '', datetime.date(2026, 12, 23))
+    assert got[1] == 0.75, got
+
+
+def test_counting_the_real_file_is_unchanged():
+    """the frozen rows (main's sessions/costs.csv at the freeze) read the same with and without the new rule: $9.90 from 234 rows in December"""
+    first = TMP / 'frozen.csv'; first.write_bytes(b''.join((ROOT / 'sessions/costs.csv').read_bytes().splitlines(True)[:448]))
+    rows = S.read(costs=first)
+    for rs in (rows, R.supersede(rows)): assert (S.spend(month='2026-12', rows=rs), len(S.detail(month='2026-12', rows=rs))) == (9.90, 234)
+
+
 def total_csv(root): return S.spend(month=MONTH, costs=root / 'sessions/costs.csv')
 
 
