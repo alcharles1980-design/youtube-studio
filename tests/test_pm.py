@@ -134,6 +134,44 @@ ok(sum(l.startswith('- WARN ask-never-asked') for l in rep) == 1, 'a flood of ne
 ok(all(any(l.startswith(f'- REAL inbox-overdue: i{n} ') for l in rep) for n in range(12)), 'REAL findings (more than the collapse limit) must each keep their own line')
 ok(sum(c == 'ask-stale' for c in codes(d)) == 200, 'the full list (risks) must keep every stale ask')
 
+# every section with a line per item is cut with a count, so the page stays short however much there is (24 Dec 2026: 39 unmerged branches turned every change
+# request red). Each section alone with 60 items (30 videos), then all at once; the engine's two reads are faked.
+import re
+def page(**over):
+    d = clean(); d.update(asks=[], hygiene=pm.ask_hygiene([], {}, T), snap={}, schedules=[], inbox_open=[], queue_albert=[], videos=[])
+    d.update(over)
+    real_moves, real_items = pm.engine.moves, pm.engine.brake_items
+    pm.engine.moves, pm.engine.brake_items = lambda snap, items=None: {v['folder']: dict(next='wait') for v in d['videos']}, lambda snap, today: ([],)
+    try: return pm.render_report(d).splitlines()
+    finally: pm.engine.moves, pm.engine.brake_items = real_moves, real_items
+def vid(n, **k): return dict(dict(folder=f'2026-12-14-v{n:02d}', spent=0, open=0, stage='6. Pictures'), **k)
+SECTIONS = dict(      # name -> (facts with many items, how an item line looks, how many item lines there are, what the count line must say)
+    branches=(dict(branches=[(f'origin/kept/b{n:02d}', 1) for n in range(60)]), r'- origin/kept/b\d+: 1d$', 60, 'unmerged branches: `python3 scripts/pm.py branches`'),
+    production=(dict(videos=[vid(n, open=3) for n in range(30)]), r'- v\d+: 6\. Pictures \|', 30, 'videos: `python3 scripts/engine.py board`'),
+    deadlines=(dict(videos=[vid(n, due='2026-12-20') for n in range(60)]), r'- v\d+: after-upload step due', 60, 'after-upload steps: `python3 scripts/engine.py board`'),
+    schedules=(dict(schedules=[dict(job=f'job {n}', when='daily', off=False) for n in range(60)]), r'- on job \d+ \|', 60, 'jobs: ops/SCHEDULES.md'),
+    spend=(dict(videos=[vid(n, spent=1 + n) for n in range(30)]), r'- v\d+: \$\d', 30, 'videos with spend: sessions/costs.csv'),
+    risks=(dict(brakes=[dict(level='WARN', code=f'c{n:02d}', message='m', ask='', listed=False) for n in range(60)]), r'- WARN ', 60, 'WARN lines: `python3 scripts/pm.py risks`'))
+everything = {}
+for name, (facts, item, total, rest) in SECTIONS.items():
+    rep = page(**facts)
+    shown = sum(bool(re.match(item, l)) for l in rep)
+    more = [l for l in rep if l.startswith('- ... and ') and l.endswith(rest)]
+    ok(len(rep) < 90, f'{name}: {len(rep)} lines')
+    ok(more == [f'- ... and {total - shown} more {rest}'], f'{name}: {shown} of {total} shown, count line: {more}')
+    for k, v in facts.items(): everything[k] = everything.get(k, []) + v
+rep = page(**everything)
+ok(len(rep) < 90, f'every section full at once: {len(rep)} lines')
+ok(sum(l.startswith('- ... and ') for l in rep) == 6, f"every full section says how many more: {[l for l in rep if l.startswith('- ... and ')]}")
+rep = page(branches=[(f'origin/old/b{n:02d}', 30) for n in range(40)])      # REAL findings are never cut
+ok(sum(l.startswith('- REAL branch-stale') for l in rep) == 40, 'a REAL finding was cut from the page')
+ok(sum(not l.startswith('- REAL ') for l in rep) < 90, 'REAL lines apart, the page is not short')
+_d = dict(clean(), branches=[(f'origin/kept/b{n:02d}', 1) for n in range(60)])      # nothing is lost: the full list is one command away
+_real_gather, pm.gather, _o = pm.gather, lambda **k: _d, io.StringIO()
+with contextlib.redirect_stdout(_o): _rc = pm.main(['branches'])
+pm.gather = _real_gather
+ok(_rc == 0 and sum(l.startswith('- origin/kept/') for l in _o.getvalue().splitlines()) == 60, f'pm.py branches does not list every branch: {_rc} {_o.getvalue()[:80]}')
+
 # media.json
 ok(pm.local_only_media(['final/a.mp4', 'voice/b.wav', 'voice/picks/c.wav'], ['final/a.mp4', 'voice/picks/']) == ['voice/b.wav'], 'local_only_media wrong')
 
@@ -159,6 +197,7 @@ r = subprocess.run([sys.executable, str(ROOT / 'scripts/pm.py'), 'report'], cwd=
 after = subprocess.run(['git', 'status', '--porcelain', '--', 'scripts', 'channel', 'content', 'ops', 'memory', 'evals'], cwd=ROOT, capture_output=True, text=True).stdout
 ok(r.returncode == 0 and 'IN PRODUCTION' in r.stdout and 'ALBERT' in r.stdout and 'RISKS' in r.stdout, f'real report failed: {r.stderr[-200:]}')
 ok(before == after, 'pm.py report changed the working tree')
+# the real repo, as a smoke check of the caps: it must hold whatever the repo and GitHub hold today (each cap is tested above on fixtures)
 ok(sum(not l.startswith('- REAL ') for l in r.stdout.splitlines()) < 90, 'the report is not phone-short (REAL lines are not counted: each must be listed, and how many are due is a date, not a fault of the report)')
 
 if fails: print('\n'.join(fails)); print(f'FAIL: {len(fails)}'); sys.exit(1)
