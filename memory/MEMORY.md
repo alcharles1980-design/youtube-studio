@@ -128,6 +128,13 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A read of the hub that fails or answers without labels is not a no: it must leave the run open _(ops/check-results-by-log, unknown)_
 - 2026-12-24 · A fake service must answer as the real one does (error class, status, what an uncommitted job leaves), or no test can see the fault _(ops/check-results-by-log, unknown)_
 - 2026-12-24 · Cost rows and the board are committed together after a merge of main, or the next suite fails on a stale board _(ops/check-results-by-log, unknown)_
+- 2026-12-24 · agents.py register run by a builder from its own work copy needs AGENT_ID=<its id> set, or it is refused as the chat folder _(ops/problem-register, claude-sonnet-5-6)_
+- 2026-12-24 · Re-running learn.py after setting processed.txt back to the merge base appends the CORRECTIONS lines a second time: restore memory/CORRECTIONS.md before committing _(ops/problem-register, claude-sonnet-5-6)_
+- 2026-12-24 · A guard over a record file must read every field with its type: a half-typed record was read as dead and its lock removed; cannot tell means keep _(ops/stall-monitor, unknown)_
+- 2026-12-24 · A command printed for later pasting is checked only when printed: make the command itself unable to launch (YS_PAID_JOBS=off), do not rely on the state at print time _(ops/stall-monitor, unknown)_
+- 2026-12-24 · A test that builds its fixture from the same record it matches hides a format gap (12 characters stored, 40 sent by GitHub) _(ops/stall-monitor, unknown)_
+- 2026-12-24 · Before adding anything that runs unattended or can e-mail the owner, count how often it would fire on a normal day, not only whether each alert is correct _(ops/stall-monitor, unknown)_
+- 2026-12-24 · A frozen area that cannot push is thawed by the redesign route (reviewed page, approval file naming the page's sha256, fix_rounds.py redesign): do not save FAIL reports of another change under that area _(ops/stall-monitor, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
