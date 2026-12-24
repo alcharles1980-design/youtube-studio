@@ -733,7 +733,7 @@ def check_pace_overlap(v, add):
     no pack or a pack with no PACE line. OVERLAP: pipeline/qa/overlay_overlap.py on visuals/spec.py: any FAIL blocks."""
     if not r17_video(v): return
     pack = newest_pack(v)
-    if not pack: add('FAIL', f'PACE: no cloud pictures pack of this video yet, so its pace was never measured (python3 pipeline/cloud_checks.py pictures content/{v.name} --commit <pushed sha>)')
+    if not pack: add('FAIL', f'PACE: no pictures pack from the cloud for this video yet, so its pace was never measured (python3 pipeline/cloud_checks.py pictures content/{v.name} --commit <pushed sha>)')
     else:
         m = (pack / 'map.md'); line = next((l for l in m.read_text().splitlines()[:8] if re.match(r'PACE (FAIL|PASS|NOT RUN)', l)), None) if m.exists() else None
         if not line: add('FAIL', f'PACE: {pack.name}/map.md has no PACE line (the pack did not measure its pace)')
@@ -793,7 +793,7 @@ def check_frame_variety(v, add):
         except Exception as e: add('WARN', f'SCENE-EVENTS: could not run scene_events.py ({type(e).__name__}: {str(e)[:80]})')
     if (here / 'frame_fill.py').exists():
         pack = newest_pack(v); mine = pack / 'frame_fill.txt' if pack else None
-        if not mine: add('FAIL' if r17_video(v) else 'WARN', f'FRAME: no cloud pictures pack with a frame_fill.txt for this video yet (python3 pipeline/cloud_checks.py pictures content/{v.name} --commit <pushed sha>)'); return
+        if not mine: add('FAIL' if r17_video(v) else 'WARN', f'FRAME: no pictures pack from the cloud with a frame_fill.txt for this video yet (python3 pipeline/cloud_checks.py pictures content/{v.name} --commit <pushed sha>)'); return
         import pic_common
         if not (mine.parent / pic_common.MARKER).is_file():                                        # only videos older than the cloud rule get here
             add('WARN', f'PICTURES: {mine.parent.name} is a local pack ({pic_common.LOCAL_NOTE}); this older video\'s PACE, FRAME, MOTION, TEXTFIT and LEGIBILITY lines may rest on it')
