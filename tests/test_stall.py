@@ -1596,11 +1596,15 @@ def test_exit_codes_new_within_and_a_broken_source():
         c['gh'] = Gh(); assert go()[0] == 0
 
 
-def test_the_workflow_runs_the_check_on_a_schedule():
+def test_the_workflow_is_on_demand_only_until_the_owner_switches_a_schedule_on():
     import yaml
     w = yaml.safe_load((ROOT / '.github/workflows/stall-check.yml').read_text())
     on = w.get('on', w.get(True)); job_ = w['jobs']['stall']
-    assert on['schedule'][0]['cron'].split()[0].endswith('/5') and job_['timeout-minutes'] <= 10 and w['permissions']['actions'] == 'write' and w['permissions']['contents'] == 'read'
+    assert list(on) == ['workflow_dispatch'], f'no schedule or other trigger in ship 1 (docs/STALLS.md: the two conditions): {list(on)}'
+    page = (ROOT / 'docs/STALLS.md').read_text()
+    assert 'the owner says he wants e-mails for stalls' in page and 'a printed line, not a red run' in page and 'every 5 minutes' not in page
+    assert [r for r in (ROOT / 'ops/SCHEDULES.md').read_text().splitlines() if r.startswith('| stall check') and 'not scheduled: on demand' in r]
+    assert job_['timeout-minutes'] <= 10 and w['permissions']['actions'] == 'write' and w['permissions']['contents'] == 'read'
     cmd = job_['steps'][-1]['run'].split()
     assert cmd[1:3] == ['scripts/stall.py', 'check'] and '--github' in cmd and '--fix' in cmd
     assert subprocess.run([sys.executable, *cmd[1:], '--help'], cwd=ROOT, capture_output=True, timeout=60).returncode == 0

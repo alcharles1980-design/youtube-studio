@@ -53,8 +53,8 @@ Any output is a beat. Silence past the kind's limit stops the command (only the 
 
 The limits live in `ops/stall_limits.yaml`. Nothing is wrapped automatically yet: a step is watched when it is started this way. From a shell script: `step_beat.py start NAME --limit S --unstick "CMD" [--log FILE]`, then `beat NAME`, then `done NAME`. The files are `WORK/steps/<name>.json` in each worktree (untracked).
 
-## On GitHub, with no chat open
-`.github/workflows/stall-check.yml` runs `check --github --fix --new-within 20` every 5 minutes (REST only). It goes red, so GitHub notifies the owner, for a stall that began in the last 20 minutes, and whenever anything could not be read after retries (one pull request or run is enough). Older stalls are only printed, with one exception: a pull request still conflicted counts as new for 20 minutes after each merge to main. It starts working once it is on main. GitHub can start scheduled runs late and switches schedules off after 60 days without activity. It sees nothing on a machine: processes, locks, leases and paid jobs need the local command.
+## On GitHub, on demand (no schedule yet)
+`.github/workflows/stall-check.yml` runs `check --github --fix --new-within 20` when someone starts it (`gh workflow run stall-check`; REST only). Nothing runs it by itself and nothing is e-mailed unasked. A schedule comes back only when both are true: the owner says he wants e-mails for stalls, and a pull-request conflict caused by main moving is a printed line, not a red run. It goes red for a stall that began in the last 20 minutes, and whenever anything could not be read after retries (one pull request or run is enough). Older stalls are only printed, with one exception: a pull request still conflicted counts as new for 20 minutes after each merge to main. It can be started once it is on main. It sees nothing on a machine: processes, locks, leases and paid jobs need the local command.
 
 ## Why some things are only reported
 - A hung GitHub job is not cancelled from here: its own `timeout-minutes` ends it, and the next pass re-runs it if it never got past setup.

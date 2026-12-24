@@ -1,10 +1,8 @@
-# Every 5 minutes (it survives restarts of the workspace): the GitHub side of scripts/stall.py (hung jobs, conflicted pull requests, missing runs) and ONE re-run of a CI job that
-# failed in setup (docs/STALLS.md; Albert, 23 Dec 2026). The run is red for a stall that began in the last 20 minutes, so GitHub tells the owner;
-# older ones are printed only. GitHub may start scheduled runs late. REST only; nothing is merged and no paid job is touched.
+# ON DEMAND ONLY (workflow_dispatch) until the owner switches a schedule on: the GitHub side of scripts/stall.py (hung jobs, conflicted pull requests, missing runs) and ONE re-run of a CI job
+# that failed in setup (docs/STALLS.md; Albert, 23 Dec 2026). The run is red for a stall that began in the last 20 minutes, and GitHub tells whoever started it; older ones are
+# printed only. REST only; nothing is merged and no paid job is touched.
 name: stall-check
 on:
-  schedule:
-    - cron: '2-59/5 * * * *'
   workflow_dispatch:
 concurrency:
   group: stall-check
