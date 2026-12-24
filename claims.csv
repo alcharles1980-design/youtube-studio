@@ -83,3 +83,6 @@ INBOX,506,ops/tail-fast
 INBOX,507,ops/tail-fast
 INBOX,508,ops/tail-fast
 INBOX,509,ops/tail-fast
+INBOX,510,ops/stall-monitor
+INBOX,511,ops/stall-monitor
+INBOX,512,ops/stall-monitor
