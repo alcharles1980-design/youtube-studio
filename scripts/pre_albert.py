@@ -74,12 +74,14 @@ def pace_verdict(opening, code, out):
 
 def media_check(folder, video, offline):
     """The same bytes must be listed in media.json and be on Hugging Face (video 2 had NOTHING there). -> (bad lines, notes)."""
-    try: hf_folder = voice_check.media_folder(folder / 'media.json')
+    try: hf_folder = voice_check.media_folder(folder / 'media.json'); files = voice_check.listing(folder)      # the readers: a list typed wrongly by hand is a line in words, never a traceback
     except SystemExit as e: return [f'{e}'], []
-    m = json.loads((folder / 'media.json').read_text()); digest = voice_check.sha256(video)
-    hit = [p for p, v in m.get('files', {}).items() if isinstance(v, dict) and v.get('sha256') == digest]
+    digest = voice_check.sha256(video)
+    hit = [p for p, v in files.items() if isinstance(v, dict) and v.get('sha256') == digest]
     if not hit: return [f'MEDIA: {video.name} (sha256 {digest[:12]}) is not listed in media.json under files with that sha256: upload exactly this file to Hugging Face and list it as {{"what", "sha256", "size"}}'], []
     if offline: return [], [f'WARN: --offline: {hit[0]} is listed in media.json but was NOT checked on Hugging Face']
+    try: m = dict(repo_id=voice_check.media_repo(folder / 'media.json'))
+    except SystemExit as e: return [f'{e}'], []
     try:
         try: from huggingface_hub import HfApi
         except ImportError: return [f'MEDIA: huggingface_hub is not installed, so Hugging Face could not be asked: pip install huggingface_hub, or run with --offline to skip this check with a warning'], []
@@ -107,7 +109,7 @@ def save_record(folder, video, mode, text, passed):
         mj = json.loads((folder / 'media.json').read_text()); digest = voice_check.sha256(video) if video.is_file() else '(no file)'
         hit = [p for p, v in mj.get('files', {}).items() if isinstance(v, dict) and v.get('sha256') == digest]
         where = f"Hugging Face {mj.get('repo_id')} {mj.get('folder')}{hit[0]}" if hit else 'not listed in media.json'
-    except (OSError, ValueError): digest = voice_check.sha256(video) if video.is_file() else '(no file)'; where = 'no readable media.json'
+    except (OSError, ValueError, AttributeError, TypeError): digest = voice_check.sha256(video) if video.is_file() else '(no file)'; where = 'no readable media.json'
     sheet = next((str(c) for c in (video.with_name(video.stem + '-contact.jpg'), video.parent / 'opening-test-contact.jpg') if c.exists()), 'none found next to the video')
     out = folder / 'audits' / f'{today().isoformat()}_pre_albert_{mode}.md'; out.parent.mkdir(exist_ok=True)
     out.write_text(f"# pre_albert {mode}: {'PASS' if passed else 'FAIL'} ({stamp()})\n\n- video: {video}\n- sha256: {digest}\n- stored: {where}\n- contact sheet: {sheet}\n\n```\n{text}\n```\n")
@@ -154,18 +156,25 @@ def main():
     # what the video was made from, by content (a fresh clone has new modification times)
     if video.is_file():
         recf = pathlib.Path(str(video) + '.inputs.json')          # named for THIS film, never any record in the folder (review C 4)
-        rec = json.loads(recf.read_text()) if recf.exists() else None
-        if rec is None: bad.append(f"MADE-FROM: no {video.name}.inputs.json (render_video.py writes one per film with the sha256 of every input): film or render again with render_video.py so the video is tied to its inputs")
+        try: rec = json.loads(recf.read_text()) if recf.exists() else None
+        except (OSError, ValueError): rec = 'unreadable'
+        if rec is not None and not (isinstance(rec, dict) and isinstance(rec.get('inputs'), dict) and isinstance(rec.get('narration') or {}, dict)):
+            bad.append(f"MADE-FROM: {recf.name} cannot be read as the record render_video.py writes (a damaged or hand-made file), so nothing shows what this film was made from: film or render again")
+        elif rec is None: bad.append(f"MADE-FROM: no {video.name}.inputs.json (render_video.py writes one per film with the sha256 of every input): film or render again with render_video.py so the video is tied to its inputs")
         elif rec.get('mode') != ('opening' if opening else 'render'): bad.append(f"MADE-FROM: {recf.name} is a record of a {rec.get('mode')} film, not of this {'opening' if opening else 'render'}")
         elif rec.get('film') != video.name or rec.get('film_sha256') != voice_check.sha256(video): bad.append(f"MADE-FROM: {recf.name} describes another film ({rec.get('film')}, sha256 {str(rec.get('film_sha256'))[:12]}), not these bytes ({voice_check.sha256(video)[:12]}): film again")
         else:
-            was = rec['inputs']; now = voice_check.input_record(folder, 'opening' if opening else 'render')
+            was = rec['inputs']
+            try: now = voice_check.input_record(folder, 'opening' if opening else 'render')
+            except SystemExit as e: now = dict(was); bad.append(f'MADE-FROM: the inputs as they are now could not be listed, so the film was not compared with them ({e})')      # a stop in words, and the rest of the report still comes
             for n in sorted(set(was) | set(now)):
                 if n not in was: bad.append(f'MADE-FROM: {n} exists now but the video was made without it: film again')
                 elif n not in now: bad.append(f'MADE-FROM: {n} was used for the video and is gone: restore it or film again')
                 elif was[n] != now[n]: bad.append(f'MADE-FROM: {n} changed after the video was made (sha256 differs): film it again')
-            for part, nr in sorted((rec.get('narration') or {}).items()):
-                notes.append(f"narration used for the {part}: {nr['file']} (sha256 {nr['sha256'][:12]}), from {nr['from']}")
+            nar = rec.get('narration') or {}
+            for part in sorted(set(nar) | (set() if opening else {'hook', 'body'})):      # a full film holds both parts: a record that names none for one of them proves nothing about it
+                nr = nar.get(part)
+                if isinstance(nr, dict): notes.append(f"narration used for the {part}: {nr.get('file')} (sha256 {str(nr.get('sha256'))[:12]}), from {nr.get('from')}")
                 line = voice_check.film_narration(folder, video, part, nr)      # THE RULE, on the bytes that are IN this film (a run folder's file is not in the video folder)
                 if line: (notes if opening else bad).append(('WARN ' if opening else '') + line)
             if not any(x.startswith('MADE-FROM') for x in bad): notes.append(f'{video.name} was made from exactly the current {len(now)} input files (by sha256, {recf.name})')

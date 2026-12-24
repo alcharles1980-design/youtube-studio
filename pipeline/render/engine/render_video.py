@@ -34,6 +34,8 @@ usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunk
 Afterwards (render_tail.py) it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
 Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{sentences.json,hook_durs.json};
 narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed. A full render takes only files media.json lists with that sha256.
+  The sums the check read are the ones every later step works from: the cloud tail is refused when a wav no longer has them, a local mux (--path local, --draft, --opening) reads a private
+  copy proven to hold them (WORK_DIR/_pinned), and each film's record (<film>.inputs.json) is written from them and from the input sums taken before the pages are built.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time: the default (cloud) films the missing chunks on Hugging Face; --path local on 2 CPUs takes ~80 min for a 15-minute video."""
 import atexit, contextlib, json, os, sys, subprocess, pathlib, re, shlex, shutil
@@ -89,6 +91,7 @@ def run(*a): print('>', ' '.join(map(str, a))[:160], flush=True); subprocess.run
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 
 sys.path.insert(0, str(HERE)); import fonts; fonts.install(work)      # the hook page loads fonts/fonts.css from the work folder (PILOT_LESSONS 205)
+INPUTS = voice_check.files_record(video, 'opening' if '--opening' in sys.argv else 'render')      # hashed BEFORE the pages are built from these files: every record of this run carries these sums, never a later read
 run(py, video / 'visuals/hook_page.py', video, work)
 body_built = not ('--opening' in sys.argv and not (video / 'voice/sentences.json').exists())      # an opening test can come before the body voice
 if body_built and '--opening' in sys.argv:       # for the opening test a body page that will not build (spec and voice disagree) is no reason to lose the hook test
@@ -112,8 +115,11 @@ if '--opening' in sys.argv:
         run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
     aud = voice_check.pick_narration(video, work, 'hook')
     body_wav = voice_check.pick_narration(video, work, 'body', download=False)
-    ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\n'.join(lines))
+    SUMS = {}
+    ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav, sums=SUMS); print('\n'.join(lines))
     if not ok: sys.exit('RENDER: a narration check failed (the FAIL lines above): fix that before filming an opening')
+    if body_wav: SUMS.setdefault('body', voice_check.sha256(body_wav))      # a body that the check skipped (no timing file yet) can still be heard in the test
+    aud_a = voice_check.pinned(aud, SUMS['hook'], work / '_pinned'); body_a = voice_check.pinned(body_wav, SUMS['body'], work / '_pinned') if body_wav else None      # the mux reads these very bytes
     hd = dur(work / 'hook_v.mp4'); OPEN_S = 45.0
     page = work / 'page.html'
     if body_built and page.exists() and body_wav and hd < OPEN_S:        # the hook plus the first body paragraphs, 45 s in all
@@ -123,21 +129,21 @@ if '--opening' in sys.argv:
         (work / 'opening_parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{bv}'\n")
         run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'opening_parts.txt', '-c', 'copy', work / 'opening_v.mp4')
         vid, total, scope = work / 'opening_v.mp4', dur(work / 'opening_v.mp4'), f'hook {hd:.1f} s + first body paragraphs to {OPEN_S:g} s'
-        run('ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-i', aud, '-i', body_wav, '-filter_complex',
+        run('ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-i', aud_a, '-i', body_a, '-filter_complex',
             f'[1:a]aresample=48000,apad,atrim=0:{hd}[h];[2:a]aresample=48000,atrim=0:{total - hd}[b];[h][b]concat=n=2:v=0:a=1,apad,atrim=0:{total}[a]',
             '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
     else:
         why = 'no body page (WORK/page.html)' if not (body_built and page.exists()) else 'no body narration (voice/body.wav)' if not body_wav else f'the hook already fills the {OPEN_S:g} s'
         print(f'HOOK ONLY ({why}): this test is {hd:.1f} s' + (f', shorter than the {OPEN_S:g} s that R1 measures; judge the rest on the full render' if hd < OPEN_S else ''))
         scope = f'hook only, {hd:.1f} s'
-        run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'hook_v.mp4', '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+        run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'hook_v.mp4', '-i', aud_a, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
             '-af', f'apad,atrim=0:{hd}', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
     run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'opening-test.mp4', '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset',
         'veryfast', '-crf', '26', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', work / 'opening-test-phone.mp4')
     print(f'opening test ({scope}, narration {aud.name}):', work / 'opening-test.mp4', work / 'opening-test-phone.mp4')
     nar = {'hook': aud, 'body': body_wav if (body_built and page.exists() and body_wav and hd < OPEN_S) else None}   # the narration files this film really used
     for f_ in ('opening-test.mp4', 'opening-test-phone.mp4'):       # one record per file, each named for its file and carrying that file's sha256 (pre_albert checks both)
-        voice_check.write_record(work / f_, video, 'opening', nar, work)
+        voice_check.write_record(work / f_, video, 'opening', nar, work, sums=SUMS, inputs=INPUTS)      # the sums the mux was given, the inputs from before the pages were built
     rc = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'opening-test.mp4', '--sheet', work / 'opening-test-contact.jpg', '--video-dir', video]).returncode
     sys.exit(rc)
 
@@ -156,9 +162,10 @@ if any(h['level'] == 'FAIL' for h in _hs):
     if '--allow-plan-holds' not in sys.argv: sys.exit('RENDER: the plan holds a picture 4.5 s+ into a chapter break (above): fix visuals/spec.py, or film anyway with --allow-plan-holds')
     print('--allow-plan-holds: filming with the plan hold above', flush=True)
 hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_check.pick_narration(video, work, 'body')   # one file each, the same ones the opening test used
-ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))
+SUMS = {}
+ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav, sums=SUMS); print('\n'.join(lines))
 if not ok: sys.exit('RENDER: a narration check failed (the FAIL lines above); nothing was filmed or launched')
-PROVEN = [voice_check.sha256(hook_wav), voice_check.sha256(body_wav)]      # asked again before the tail job: a wav swapped during the filming reaches no paid job
+PROVEN = [SUMS['hook'], SUMS['body']]      # the sums the check itself read and compared with the list (one read). Asked again before the tail: a wav swapped during the filming reaches no paid job, no local mux and no record
 if _path == 'cloud':      # asked before any filming: the tail job runs the code of this pushed commit, so nothing is filmed or paid for that it could not finish
     sys.path.insert(0, str(HERE.parent)); import cloud_tail
     try: COMMIT = cloud_tail.pushed_head()
@@ -185,14 +192,15 @@ else:
 import render_tail
 if _path == 'cloud':
     # The tail (join, mux, both copies, final_check, number holds, pace) runs on a Hugging Face CPU job from the chunks already in the dataset (R20z: a failure is fixed and retried there).
-    res = cloud_tail.render_step(video, work, hook_wav, body_wav, COMMIT, CLOUD_CMD, prog=_prog, proven=PROVEN)
-    rc = res['rc']; outputs = res['records']      # {name: sha256 of a film that is not on this disk (the master stays in the cloud), else None}
+    res = cloud_tail.render_step(video, work, hook_wav, body_wav, COMMIT, CLOUD_CMD, prog=_prog, proven=PROVEN, inputs=INPUTS)
+    rc = res['rc']; outputs = res['records']; GIVEN = res['narration']      # {film: the sha256 the job gave for it} (the master stays in the cloud) and the two narration sums the job was given
 else:
-    rc = render_tail.finish(video, work, hook_wav, body_wav, draft=DRAFT, py=py, prog=_prog)
+    hook_a, body_a = (voice_check.pinned(f_, s_, work / '_pinned') for f_, s_ in zip((hook_wav, body_wav), PROVEN))      # the local tail reads these very bytes (a draft too): a stop here when a wav changed during the filming
+    rc = render_tail.finish(video, work, hook_a, body_a, draft=DRAFT, py=py, prog=_prog)
     if DRAFT: sys.exit(rc)
-    outputs = dict.fromkeys(('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'))
-for f_, sha_ in outputs.items():
-    voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work, film_sha256=sha_)   # what each file was made from (pre_albert.py compares it by content)
+    outputs = dict.fromkeys(('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4')); GIVEN = dict(hook=PROVEN[0], body=PROVEN[1])
+for f_, sha_ in outputs.items():      # what each film was made from (pre_albert.py compares it by content): the sums the tail was GIVEN and the inputs from before the pages were built, never the disk as it is now
+    voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work, film_sha256=sha_, sums=GIVEN, inputs=INPUTS)
 _prog('render exited ' + str(rc), 4 if rc == 0 else 3)      # a failed final check is not FINISHED (review 7 row 9)
 print(render_tail.verdict_line(rc), res['master'] if _path == 'cloud' else work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
 sys.exit(rc)

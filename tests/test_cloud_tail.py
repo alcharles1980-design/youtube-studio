@@ -1,7 +1,7 @@
 """cloud_tail.py (stage 4, 23 Dec 2026): the tail of a cloud render on one job. A fake hub is a folder; the 'job' is the real cloud_tail.job run in a child process, so the join, the encodes, the
 checks and the exit code are the real ones, on a tiny fixture. Verdict parity with the local tail, money (one launch, adopt, $0 again, refusals), missing-only uploads, no local fallback.
 Run: python3 tests/test_cloud_tail.py"""
-import contextlib, hashlib, importlib.util, io, json, os, pathlib, shlex, shutil, subprocess, sys, tempfile, time, types
+import contextlib, hashlib, importlib.util, io, json, os, pathlib, re, shlex, shutil, subprocess, sys, tempfile, time, types
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T      # the temp folders, the pinned-encoder stub and the private heavy lock
 C, Patched, ROOT, chunks = T.C, T.Patched, T.ROOT, T.chunks
@@ -625,6 +625,30 @@ def test_a_local_plain_hook_never_stands_in_for_the_listed_mix_of_the_same_voice
             assert voice_check.pick_narration(fresh, None, 'hook') == fresh / 'voice/hook.wav'
 
 
+def test_two_narration_commands_at_once_keep_each_other_s_entries():
+    """not checked by anyone until the fourth counted round: two commands for one video, as two processes whose uploads end in the same instant. Each read the list, each wrote it, and
+    the later write dropped the other's entry while both had said 'listed' (seen 7 times in 8 without the lock)."""
+    import multiprocessing as mp
+    for turn in range(4):
+        v, w, h, b = voiced(); listed_as(v, {'visuals/pic.png': 'a picture'})
+        with World() as W:
+            together = mp.Barrier(2, timeout=10); real = W.api.create_commit
+
+            def slow(**k):
+                try: together.wait()      # both uploads end at the same moment
+                except Exception: pass
+                return real(**k)
+            W.api.create_commit = slow
+
+            def one(f):
+                with contextlib.redirect_stdout(io.StringIO()): CT.publish_narration(W.api, v, [f], beside=False)
+            ps = [mp.get_context('fork').Process(target=one, args=(f,)) for f in (h, b)]
+            for p in ps: p.start()
+            for p in ps: p.join(60)
+            assert [p.exitcode for p in ps] == [0, 0] and sorted(listed_files(v)) == ['visuals/pic.png', 'voice/body.wav', 'voice/hook.wav'], (turn, [p.exitcode for p in ps], sorted(listed_files(v)))
+            assert [l for l in voice_check.check(v, w, 'render')[1] if l.startswith('FAIL')] == [], turn
+
+
 def test_deliver_keeps_an_entry_added_while_it_uploads():
     import deliver
     v, w, h, b = fixture()
@@ -840,7 +864,30 @@ def narration_args(line):
     return shlex.split(line[line.index('python3 pipeline/render/cloud_tail.py narration'):].split('  ')[0])[4:]
 
 
-def listed_files(v): return json.loads((v / 'media.json').read_text())['files']
+def listed_files(v): return json.loads((v / 'media.json').read_text())['files'] if (v / 'media.json').exists() else {}
+
+
+def usable(e):
+    """the sha256 an entry of the list names: 64 lower-case hex characters inside an object, else None"""
+    s = e.get('sha256') if isinstance(e, dict) else None
+    return s if isinstance(s, str) and re.fullmatch('[0-9a-f]{64}', s) else None
+
+
+def said(line):
+    """what a printed line SAYS its command does to the list -> (lists, REPLACES, REMOVES): three sets of entries"""
+    clause = line[line.index(voice_check.NARRATION_CMD):].split('  ', 1)[1]
+
+    def names(lead):
+        m = re.search(lead + r' ([\w.]+(?: and [\w.]+)*)', clause); return {'voice/' + n for n in m.group(1).split(' and ')} if m else set()
+    return names('it lists'), names('it REPLACES the listed'), set(re.findall(r'it REMOVES (voice/[\w.]+) from the list', clause))
+
+
+def did(before, after):
+    """what the command DID to the list -> (listed, replaced, removed, other). other: any further change (an entry rewritten around the same sum, or a sum lost)"""
+    listed = {k for k in after if usable(after[k]) and not usable(before.get(k))}
+    replaced = {k for k in after if usable(after[k]) and usable(before.get(k)) and usable(after[k]) != usable(before[k])}
+    removed = set(before) - set(after)
+    return listed, replaced, removed, {k for k in after if after[k] != before.get(k)} - listed - replaced
 
 
 def remedy_case(c, v, w, h, b):
@@ -863,6 +910,13 @@ def remedy_case(c, v, w, h, b):
     def other(path, seconds=None): tone(path, seconds or (3.05 if path.name == 'body.wav' else 2.1)); return path      # other bytes, a length the timings still accept
     good = {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}
     strings = {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'}
+    if c in TYPED_SUMS:      # fourth counted round: the printed command crashed on a sum that is not text ('int' object is not subscriptable)
+        listed_as(v, {'voice/hook.wav': {'sha256': TYPED_SUMS[c], 'size': 1}, 'voice/body.wav': {'sha256': TYPED_SUMS[c]}}); return renders(h, b), [h, b], ('without a sha256', 'it lists')
+    if c == 'a new plain hook under a listed mix: the line says REPLACES and REMOVES':      # fourth counted round: the command took the mix off the list and its line said only REPLACES
+        listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64, size=5), 'voice/hook.wav': dict(sha256='2' * 64, size=5), 'voice/body.wav': entry(b), 'visuals/pic.png': 'a picture'})
+        return renders(h, b), [h], ('it REPLACES the listed hook.wav; it REMOVES voice/hook_mix.wav from the list', 'the film plays the plain hook until a new mix is made and listed', 'add that hook_mix.wav to this command instead')
+    if c == 'a new plain hook and a new body under a listed voice with no mix: REPLACES, nothing removed':
+        listed_as(v, {'voice/hook.wav': dict(sha256='2' * 64), 'voice/body.wav': dict(sha256='3' * 64)}); return renders(h, b), [h, b], ('it REPLACES the listed hook.wav', '!REMOVES')
     if c == 'video folder, plain strings': listed_as(v, strings); return renders(h, b), [h, b]
     if c == 'video folder, no sha256': listed_as(v, {'voice/hook.wav': {'what': 'x'}, 'voice/body.wav': {'size': 1}}); return renders(h, b), [h, b]
     if c == 'video folder, an empty sha256 and a broken one': listed_as(v, {'voice/hook.wav': {'sha256': ''}, 'voice/body.wav': {'sha256': 'aa'}}); return renders(h, b), [h, b]
@@ -872,10 +926,15 @@ def remedy_case(c, v, w, h, b):
     if c == 'fetched copy': listed_as(v, strings); h2, b2 = move(h, got), move(b, got); return renders(h2, b2), [h2, b2]
     if c == 'mix listed nowhere beside the listed plain hook': listed_as(v, good); other(mix); return renders(mix, b), [mix]
     if c == 'a mix not listed, its plain hook not listed either': listed_as(v, {'voice/body.wav': entry(b)}); other(mix); return renders(mix, b), [mix, h]
-    if c == 'unnamed mix, a plain string': other(mix); listed_as(v, {'voice/hook_mix.wav': 'the mix'}); return refusal(), [mix, h]
+    if c == 'unnamed mix, a plain string': other(mix); listed_as(v, {'voice/hook_mix.wav': 'the mix'}); return refusal(), [mix, h], ('. List the narration first: ', "!is this voice's mix")
     if c == 'unnamed mix, everything a plain string': other(mix); listed_as(v, {'voice/hook_mix.wav': 'the mix', **strings}); return refusal(), [mix, h]
     if c == 'unnamed mix, empty sha256': other(mix); listed_as(v, {'voice/hook_mix.wav': {'sha256': ''}, 'voice/hook.wav': {'sha256': ''}}); return refusal(), [mix, h]
-    if c == 'unnamed mix in a run folder': other(run / 'hook_mix.wav'); listed_as(v, {'voice/hook_mix.wav': 'the mix'}); return refusal(), [run / 'hook_mix.wav', h]
+    if c == 'unnamed mix in a run folder':      # the video folder holds a plain hook that is looked at first: nothing shows the run folder's mix is this voice's, so the line is a condition with the other way out
+        other(run / 'hook_mix.wav'); listed_as(v, {'voice/hook_mix.wav': 'the mix'})
+        return refusal(), [run / 'hook_mix.wav', h], (f"If {run / 'hook_mix.wav'} is this voice's mix, list the narration first: ", 'If this voice has no effects mix, delete the voice/hook_mix.wav entry from media.json instead')
+    if c == 'unnamed mix in the video folder, its plain hook only in the run folder':
+        other(mix); h2 = move(h, run); listed_as(v, {'voice/hook_mix.wav': 'the mix', 'voice/hook.wav': 'the hook'})
+        return refusal(), [mix, h2], (f"If {mix} is this voice's mix and {h2} its plain hook, list the narration first: ",)
     if c == 'unnamed mix in a run folder with its own plain hook': other(run / 'hook_mix.wav'); other(run / 'hook.wav', 2.2); listed_as(v, {'voice/hook_mix.wav': 'the mix', 'voice/hook.wav': 'the hook'}); return refusal(), [run / 'hook_mix.wav', run / 'hook.wav']
     if c == 'mix with a sum, plain hook a plain string': other(mix); listed_as(v, {'voice/hook_mix.wav': entry(mix), 'voice/hook.wav': 'the hook'}); return refusal(), [mix, h]
     if c == 'old mix passed over, the new one is listed by its line':
@@ -885,6 +944,16 @@ def remedy_case(c, v, w, h, b):
             with contextlib.redirect_stdout(out): voice_check.pick_narration(v, w, 'hook', download=False)
             return [l for l in out.getvalue().splitlines() if 'is not the listed hook_mix.wav' in l]
         return ask, [run / 'hook_mix.wav', h]
+    if c == 'note after the tail job, a first voice with a mix: three files in one command':
+        other(mix); listed_as(v, {})
+        def ask():
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out): CT.narration_note(v, [mix, b])
+            return out.getvalue().splitlines()
+        assert len(narration_args(ask()[0])) == 3, ask()
+        return ask, [mix, b, h], ('it lists hook_mix.wav and body.wav and hook.wav',)
+    if c == 'a run folder whose path has a space and a letter that is not ASCII':
+        listed_as(v, {'voice/hook.wav': entry(h)}); b2 = move(b, w / 'my run \u00e9 x' / 'voice'); return renders(h, b2), [b2]
     if c == 'note after the tail job, run folder':
         listed_as(v, {'voice/hook.wav': entry(h)}); b2 = move(b, run)
         def ask():
@@ -901,7 +970,26 @@ def remedy_case(c, v, w, h, b):
     if c == 'film, fetched copy': listed_as(v, strings); h2, b2 = move(h, got), move(b, got); return film({'hook': h2, 'body': b2}), [h2, b2]
     # ---- no command can help: words only
     if c == 'words: film, the video folder holds a third body': listed_as(v, good); b2 = other(run / 'body.wav'); other(b, 3.1); return film({'hook': h, 'body': b2}), None
-    if c == 'words: film, its file is on this machine no more': listed_as(v, good); b2 = other(run / 'body.wav'); ask = film({'hook': h, 'body': b2}); b2.unlink(); return ask, None
+    if c == 'words: film, its file is on this machine no more':
+        listed_as(v, good); b2 = other(run / 'body.wav'); ask = film({'hook': h, 'body': b2}); b2.unlink()
+        return ask, None, (f"no file with those bytes is in {v / 'voice'} or {run}", "the film's record says it came from the WORK folder (voice/)")
+    if c == 'words: film holds the plain hook, a mix is listed and no hook.wav':      # nothing can be put beside a file that is already in a film
+        listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/body.wav': entry(b)}); return film({'hook': h, 'body': b}), None, ('delete the voice/hook_mix.wav entry from media.json. Then run this again', '!put the mix beside it')
+    if c == 'words: mix with a sum and not here, plain hook a plain string and here':      # the entry without a sum is the plain hook's: the line must not ask for the mix's entry to be deleted as if it named no bytes
+        listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/hook.wav': 'the hook'})
+        return refusal(), None, ('put the listed hook_mix.wav beside it', 'or delete the voice/hook.wav entry from media.json if it is a leftover', '!no voice/hook_mix.wav is in')
+    if c == 'words: note after the tail job, the body was voiced again while the job ran':
+        listed_as(v, {'voice/hook.wav': entry(h)}); given = dict(hook=CT.sha256(h), body=CT.sha256(b)); other(b)
+        def ask():
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out): CT.narration_note(v, [h, b], given)
+            return out.getvalue().splitlines()
+        return ask, None, ('changed while the tail job ran', f"The film holds body.wav sha256 {given['body'][:12]}")
+    if c == 'words: media.json is missing': (v / 'media.json').unlink(); return renders(h, b), None, ('media.json is missing, so nothing can be listed: copy content/_template/media.json there',)
+    if c == 'words: the placeholder folder':
+        (v / 'media.json').write_text(json.dumps(dict(repo_id=C.REPO, folder='videos/<this folder name>/', files={}))); return renders(h, b), None, ('still has the placeholder folder',)
+    if c == 'words: a repo_id that is a number':
+        (v / 'media.json').write_text(json.dumps(dict(repo_id=7, folder='videos/x/', files={}))); return renders(h, b), None, ('is not a dataset name (7)',)
     if c == 'words: a new mix, its plain hook a plain string and not here': listed_as(v, {'voice/hook.wav': 'the hook', 'voice/body.wav': entry(b)}); other(mix); h.unlink(); return renders(mix, b), None
     if c == 'words: film, its file is gone and the video folder has none of that name': listed_as(v, {'voice/hook.wav': entry(h)}); b2 = move(b, run); ask = film({'hook': h, 'body': b2}); b2.unlink(); return ask, None
     if c == 'words: unnamed mix that is not here': listed_as(v, {'voice/hook_mix.wav': 'the mix', 'voice/hook.wav': 'the hook'}); return refusal(), None
@@ -911,7 +999,12 @@ def remedy_case(c, v, w, h, b):
     raise KeyError(c)
 
 
-REMEDY_CASES = ['video folder, plain strings', 'video folder, no sha256', 'video folder, an empty sha256 and a broken one', 'first voice', 'other bytes than listed', 'run folder', 'fetched copy',
+TYPED_SUMS = {'a sha256 typed as a number': 12345, 'a sha256 typed as a decimal': 1.5, 'a sha256 typed as true': True, 'a sha256 typed as an object': {'a': 1}, 'a sha256 typed as null': None, 'a sha256 typed as a list': ['x']}
+REMEDY_CASES = [*TYPED_SUMS, 'a new plain hook under a listed mix: the line says REPLACES and REMOVES', 'a new plain hook and a new body under a listed voice with no mix: REPLACES, nothing removed',
+                'unnamed mix in the video folder, its plain hook only in the run folder', 'note after the tail job, a first voice with a mix: three files in one command', 'a run folder whose path has a space and a letter that is not ASCII',
+                'words: film holds the plain hook, a mix is listed and no hook.wav', 'words: mix with a sum and not here, plain hook a plain string and here', 'words: note after the tail job, the body was voiced again while the job ran',
+                'words: media.json is missing', 'words: the placeholder folder', 'words: a repo_id that is a number',
+                'video folder, plain strings', 'video folder, no sha256', 'video folder, an empty sha256 and a broken one', 'first voice', 'other bytes than listed', 'run folder', 'fetched copy',
                 'mix listed nowhere beside the listed plain hook', 'a mix not listed, its plain hook not listed either', 'unnamed mix, a plain string', 'unnamed mix, everything a plain string', 'unnamed mix, empty sha256',
                 'unnamed mix in a run folder', 'unnamed mix in a run folder with its own plain hook', 'mix with a sum, plain hook a plain string', 'old mix passed over, the new one is listed by its line', 'note after the tail job, run folder',
                 'film, video folder', 'film, run folder', 'film, run folder, other bytes listed', 'film, fetched copy', "film, the video folder's other body moved away as the line says",
@@ -933,25 +1026,30 @@ def test_every_remedy_printed_can_be_followed():
 
 
 def one_remedy(c):
-    v, w, h, b = voiced(); ask, used = remedy_case(c, v, w, h, b)
+    v, w, h, b = voiced(); row = remedy_case(c, v, w, h, b); ask, used, says = row[0], row[1], (row[2] if len(row) > 2 else ())
     stops = ask(); assert stops, 'no stop to remedy'
+    for s in says:      # the words this row is about; '!...' = words that must NOT be in the line
+        assert (s[1:] not in stops[0]) if s.startswith('!') else (s in stops[0]), ('the line does not say what this row is about', s, stops[0])
     before = listed_files(v)
     if used is None:
         for line in stops: assert narration_args(line) is None and len(line) > 60, ('a command where none can help', line)
         return
-    used = {str(f): CT.sha256(f) for f in used}; named = {}
+    used = {str(f): CT.sha256(f) for f in used}; named = {}; gone = set()
     for _ in range(2):      # a second stop may name a second file (hook, then body)
         line = ask()
         if not line: break
         args = narration_args(line[0]); assert args, ('no command', line[0])
         assert all(a in used for a in args), ('the command names a file that is not the one in use', args, list(used))
-        named.update({pathlib.Path(a).name: used[a] for a in args})
+        named.update({pathlib.Path(a).name: used[a] for a in args}); was = listed_files(v)
         with World() as W: follow(line[0], W)
+        listed, replaced, removed, other = did(was, listed_files(v)); gone |= removed
+        assert said(line[0]) == (listed, replaced, removed), ('the line must say EVERYTHING its command does to the list: (it lists, it REPLACES, it REMOVES) said, then done', said(line[0]), (listed, replaced, removed), line[0])
+        assert other <= {'voice/' + pathlib.Path(a).name for a in args}, ('the command rewrote an entry it did not name', other)
     left = ask(); assert not left, ('the stop is still there', left)
     after = listed_files(v)
     for name, sha in named.items(): assert after['voice/' + name]['sha256'] == sha, (name, 'the bytes listed are not the bytes in use')
-    changed = {k for k in after if after[k] != before.get(k)}
-    assert changed <= {'voice/' + n for n in named}, ('the command changed an entry it did not name', changed)
+    changed = {k for k in set(before) | set(after) if after.get(k) != before.get(k)}      # the WHOLE list, before against after: added, changed and removed
+    assert changed <= {'voice/' + n for n in named} | gone, ('the command changed an entry it did not name', changed)
 
 
 
@@ -1031,7 +1129,15 @@ def test_replaces_is_said_for_every_listing_form_when_other_bytes_are_overwritte
             d = W.d / f'hub/videos/{v.name}/voice'; d.mkdir(parents=True); (d / 'body.wav').write_bytes(b'what the dataset held')
             out = io.StringIO()
             with contextlib.redirect_stdout(out): CT.publish_narration(W.api, v, [b])
-            assert f"body.wav REPLACES the listed one (sha256 {hashlib.sha256(b'what the dataset held').hexdigest()[:12]}" in out.getvalue(), (old, out.getvalue())
+            held = hashlib.sha256(b'what the dataset held').hexdigest()[:12]      # the list named no sum: what is replaced is the DATASET's file, and the line gives that sum as the dataset's, not as "the listed one"
+            assert 'body.wav' in out.getvalue() and f'REPLACES the file on the dataset, which media.json did not name by its sha256; the file on the dataset (sha256 {held}) is overwritten' in out.getvalue() and 'REPLACES the listed one' not in out.getvalue(), (old, out.getvalue())
+    with World() as W:      # the list names one sum, the dataset holds a third file: both are said, each as what it is; and with no file on the dataset nothing is called overwritten
+        listed_as(v, {'voice/body.wav': dict(sha256='ab' * 32, size=1)}); out = io.StringIO()
+        with contextlib.redirect_stdout(out): CT.publish_narration(W.api, v, [b])
+        assert f"body.wav REPLACES the listed one (sha256 {'ab' * 6} -> {CT.sha256(b)[:12]}); the dataset holds no other file at that path" in out.getvalue() and 'overwritten' not in out.getvalue(), out.getvalue()
+        listed_as(v, {'voice/body.wav': dict(sha256='ab' * 32, size=1)}); (W.d / f'hub/videos/{v.name}/voice/body.wav').write_bytes(b'what the dataset held'); out = io.StringIO()
+        with contextlib.redirect_stdout(out): CT.publish_narration(W.api, v, [b])
+        assert f"REPLACES the listed one (sha256 {'ab' * 6} -> {CT.sha256(b)[:12]}); the file on the dataset (sha256 {held}) is overwritten" in out.getvalue(), out.getvalue()
 
 
 def gate(v, film_, mode):
@@ -1057,6 +1163,14 @@ def test_the_delivery_check_stops_an_unproven_narration_and_shows_an_opening_s_w
     assert line, out[-1500:]
     with World() as W: follow(line[0], W)      # the line the report prints, followed
     _, out = gate(v, film_, '--render'); assert 'VOICE-FILM' not in out, out[-1500:]
+    # fourth counted round, the same class as a record that names the wrong narration: one that names NONE for a part of a full film, or cannot be read, proves nothing and is a stop in words
+    rec = pathlib.Path(f'{film_}.inputs.json'); whole = json.loads(rec.read_text())
+    for nr in (None, 'body.wav', {'file': 'body.wav'}, {'file': 'body.wav', 'sha256': 7}, {'sha256': '0' * 64}, {'file': 'body.wav', 'sha256': 'AB' * 32}):
+        said_ = voice_check.film_narration(v, film_, 'body', nr); assert said_ and 'names no body narration with a file name and a sha256' in said_ and said_.endswith('film again'), (nr, said_)
+    rec.write_text(json.dumps(dict(whole, narration={'hook': whole['narration']['hook']})))
+    rc, out = gate(v, film_, '--render'); assert rc == 1 and "FAIL VOICE-FILM: the film's record names no body narration" in out and 'Traceback' not in out, out[-1500:]
+    rec.write_text('{half')
+    rc, out = gate(v, film_, '--render'); assert rc == 1 and f'FAIL MADE-FROM: {rec.name} cannot be read as the record render_video.py writes' in out and 'Traceback' not in out, out[-1500:]
 
 
 def test_the_preview_sample_says_when_its_narration_is_not_the_listed_one():
@@ -1143,33 +1257,59 @@ def test_render_video_asks_for_a_pushed_commit_before_it_films():
 
 
 STAND_IN = r"""
-import runpy, subprocess, sys, types
+import runpy, shutil, subprocess, sys, types
 def log(what): print('CALL ' + what, flush=True)
 def stub(name, **kw):
     m = types.ModuleType(name); m.__dict__.update(kw); sys.modules[name] = m; return m
 nothing = lambda *a, **k: None
-stub('render_lock', acquire=nothing, release=nothing, stop=nothing); stub('diskcheck', preflight=nothing); stub('heavylock', acquire=nothing, release=nothing); stub('media_safe'); stub('render_tail', finish=lambda *a, **k: log('local tail') or 0)
-stub('paidjob', off_reason=lambda: None); stub('fingerprint', require_render_env=lambda: sys.executable, hook_fingerprint=lambda *a: b'k'); stub('progress', write=nothing); stub('fonts', install=nothing)
-stub('contract_check', render_gate=lambda *a, **k: (False, [], '')); stub('plan_gate', gate=lambda *a, **k: (True, [])); stub('plan_holds', from_folder=lambda v: ([], ''), lines=lambda h: [])
 import contextlib, hashlib, os, pathlib
-def tail(video, work, hook_wav, body_wav, *a, proven=None, **k):
-    log('tail job'); log('proven ' + ('same' if proven == [hashlib.sha256(pathlib.Path(w).read_bytes()).hexdigest() for w in (hook_wav, body_wav)] else 'differs' if proven else 'none')); sys.exit(8)
+def sha(f): return hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+def touch(env):      # the files named in this switch get other bytes NOW (a wav voiced again, a page edited)
+    for f in [x for x in os.environ.get(env, '').split(':') if x and x != 'none']: open(f, 'ab').write(b'another take')
+def finish(video, work, hook_wav, body_wav, draft=False, **k):      # the local tail: its 'films' say which narration bytes they were muxed from
+    got = f'{sha(hook_wav)} {sha(body_wav)}'; log('local tail got ' + got); touch('YS_STAND_TAIL')
+    for n in (['draft-720p.mp4'] if draft else ['master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4']): (pathlib.Path(work) / n).write_text('film of ' + got)
+    return 0
+stub('render_lock', acquire=nothing, release=nothing, stop=nothing); stub('diskcheck', preflight=nothing); stub('heavylock', acquire=nothing, release=nothing); stub('media_safe'); stub('render_tail', finish=finish, verdict_line=lambda rc: 'done:')
+stub('paidjob', off_reason=lambda: None); stub('fingerprint', require_render_env=lambda: sys.executable, hook_fingerprint=lambda *a: b'k', body_film_key=lambda *a: b'b'); stub('progress', write=nothing); stub('fonts', install=nothing)
+stub('contract_check', render_gate=lambda *a, **k: (False, [], '')); stub('plan_gate', gate=lambda *a, **k: (True, [])); stub('plan_holds', from_folder=lambda v: ([], ''), lines=lambda h: [])
+def tail(video, work, hook_wav, body_wav, *a, proven=None, inputs=None, **k):
+    import voice_check
+    log('tail job'); log('proven ' + ('same' if proven == [sha(w) for w in (hook_wav, body_wav)] else 'differs' if proven else 'none'))
+    log('inputs ' + ('same' if inputs == voice_check.files_record(video, 'render') else 'differ' if inputs else 'none'))
+    if not os.environ.get('YS_STAND_TAIL'): sys.exit(8)
+    touch('YS_STAND_TAIL')      # while the tail job runs
+    for n in ('upload-1080p.mp4', 'phone-720p.mp4'): (pathlib.Path(work) / n).write_text('a film fetched from the job')
+    job = lambda what: hashlib.sha256(('the job says ' + what).encode()).hexdigest()      # the job's own answers: not what any file on this disk holds
+    return dict(rc=0, master='hf://master', records={n: job(n) for n in ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4')}, narration=dict(hook=job('hook'), body=job('body')))
 stub('cloud_tail', NotReady=type('NotReady', (Exception,), {}), pushed_head=lambda: log('pushed_head') or 'c', render_step=tail)
 def launch(*a, **k):
     log('film jobs'); swap = os.environ.get('YS_STAND_SWAP')
     if not swap: sys.exit(7)      # reached means a paid job would start: the stand-in ends there
-    if swap != 'none': open(swap, 'ab').write(b'another take')      # a wav swapped while the pictures are filmed
+    touch('YS_STAND_SWAP')      # a wav swapped while the pictures are filmed
 stub('cloud_render', launch_step=launch, render_step=lambda *a, **k: None, jobs_out=lambda *a: contextlib.nullcontext())
 real = subprocess.run
-subprocess.run = lambda cmd, *a, **k: real(cmd, *a, **k) if str(cmd[0]) == 'ffprobe' else types.SimpleNamespace(returncode=0, stdout='', stderr='')      # build.py, hook_page.py, shoot.py stand in
+def run(cmd, *a, **k):      # build.py, hook_page.py, shoot.py, chunks.py and ffmpeg stand in; ffprobe is real
+    cmd = [str(c) for c in cmd]
+    if cmd[0] == 'ffprobe': return real(cmd, *a, **k)
+    if any(c.endswith('hook_page.py') for c in cmd): touch('YS_STAND_BUILD')      # while the pages are built
+    if any(c.endswith('chunks.py') for c in cmd) or '--range' in cmd: touch('YS_STAND_SWAP')      # while the pictures are filmed on this machine
+    if cmd[0] == 'ffmpeg':
+        ins = [cmd[i + 1] for i, c in enumerate(cmd[:-1]) if c == '-i']; out = pathlib.Path(cmd[-1]); wavs = [f for f in ins if f.endswith('.wav')]
+        if wavs: got = ' '.join(sha(f) for f in wavs); log('mux read ' + got); out.write_text('film of ' + got); touch('YS_STAND_TAIL')      # the mux of an opening test
+        elif out.name == 'opening_v.mp4': shutil.copy(out.with_name('hook_v.mp4'), out)      # the joined pictures: a real film, ffprobe reads its length
+        else: shutil.copy(ins[0], out)
+    return types.SimpleNamespace(returncode=0, stdout='', stderr='')
+subprocess.run = run
 sys.argv = sys.argv[1:]
 runpy.run_path(sys.argv[0], run_name='__main__')
 """
 
 
-def real_render_video(v, w, *flags, swap=None):
-    """the real entry of a full render, every module but voice_check stood in: -> (exit code, what it said)"""
-    env = dict(os.environ, **({'YS_STAND_SWAP': str(swap)} if swap else {}))
+def real_render_video(v, w, *flags, swap=None, tail=None, build=None):
+    """the real entry of a render, every module but voice_check stood in: -> (exit code, what it said).
+    swap / tail / build: files that get other bytes while the pictures are filmed / while the tail (or an opening's mux) runs / while the pages are built ('none' = go on, change nothing)."""
+    env = dict(os.environ, **{k: str(x) for k, x in (('YS_STAND_SWAP', swap), ('YS_STAND_TAIL', tail), ('YS_STAND_BUILD', build)) if x})
     r = subprocess.run([sys.executable, '-c', STAND_IN, str(ROOT / 'pipeline/render/engine/render_video.py'), str(v), str(w), *flags], capture_output=True, text=True, timeout=200, env=env)
     return r.returncode, r.stdout + r.stderr
 
@@ -1195,15 +1335,184 @@ def test_a_wav_swapped_during_the_filming_reaches_no_tail_job():
         try: CT.run(v, w, h, b, 'HEAD', api=W.api, proven=sums); raise AssertionError('a tail job was launched on a swapped wav')
         except CT.TailFailed as e: assert 'changed after the render checked it' in str(e), e
         assert not W.api.launched and not W.rows('ESTIMATE')
+        # the same through render_step, the one function the render calls (fourth counted round: its hand-over of the sums to run() could be deleted with every test green)
+        import huggingface_hub
+        stopped = None
+        with Patched((huggingface_hub, 'HfApi', lambda: W.api)):
+            try: CT.render_step(v, w, h, b, 'HEAD', 'RETRY-IN-THE-CLOUD', proven=sums)
+            except SystemExit as e: stopped = str(e)
+        assert stopped and 'changed after the render checked it' in stopped and 'RETRY-IN-THE-CLOUD' in stopped, ('render_step let a swapped wav through to a tail job', stopped)
+        assert not W.api.launched and not W.rows('ESTIMATE') and not W.api.uploaded, 'nothing is launched, paid for or uploaded'
+
+
+FILMS3 = ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4')
+
+
+def record_of(film_): return json.loads(pathlib.Path(f'{film_}.inputs.json').read_text())
+
+
+def sums_in(rec): return [rec['narration'][p]['sha256'] for p in ('hook', 'body')]
+
+
+def test_the_records_of_a_cloud_render_name_what_the_job_was_given_whatever_is_on_the_disk_afterwards():
+    """fourth counted round: the body was voiced again and listed while the tail job ran (about 25 minutes). The film's record took its sum from the disk AFTER the job, so it named
+    the new body, and the delivery check passed a film that holds the old one."""
+    v, w, h, b = voiced(); (v / 'script.md').write_text('# t\n'); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+    sums = [CT.sha256(h), CT.sha256(b)]; inputs = voice_check.files_record(v, 'render'); import huggingface_hub
+    with World(stage='RUNNING') as W:
+        job, fetch, naps = W.api.run_job_body, CT.fetch, []
+
+        def meanwhile(key):      # WHILE THE JOB RUNS: the body is voiced again and listed as the new voice, and the script is edited
+            job(key); tone(b, 3.03); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}); (v / 'script.md').write_text('# another\n')
+
+        def fetched(api, work, res, names=CT.LOCAL):      # ... and right after the first version is fetched, another file lands on the phone copy's name
+            fetch(api, work, res, names)
+            if names == CT.FIRST: (w / 'phone-720p.mp4').write_bytes(b'not the film the job made')
+
+        def nap(s):
+            naps.append(s)
+            if len(naps) == 1: naps.append(record_of(w / 'phone-720p.mp4'))      # the first version's record, as the waiting client wrote it
+            if len(naps) >= 3: W.api.stage = 'COMPLETED'
+        W.api.run_job_body = meanwhile; out = io.StringIO()
+        with Patched((CT, '_sleep', nap), (CT, 'fetch', fetched), (huggingface_hub, 'HfApi', lambda: W.api)), contextlib.redirect_stdout(out):
+            res = CT.render_step(v, w, h, b, 'HEAD', 'RETRY', proven=sums, inputs=inputs)
+        assert len(W.api.launched) == 1, 'sums that still match are no stop: the tail job runs'
+        key = W.api.launched[0]['env']['KEY']; spec = json.loads((W.d / f'hub/tail/{key}/spec.json').read_text()); made = json.loads((W.d / f'hub/tail/{key}/result.json').read_text())['outputs']
+        assert [x['wav_sha'] for x in spec['voice']] == sums and CT.sha256(b) != sums[1] and voice_check.listed_sha(v, 'body.wav') == CT.sha256(b), 'the job got the old body; the disk and the list hold the new one'
+        assert res['narration'] == dict(hook=sums[0], body=sums[1]), ('the tail answers with the sums the job was given', res['narration'])
+        assert res['records'] == {n: made[n]['sha256'] for n in CT.FILMS}, ('each film is recorded under the sum the job gave for it', res['records'])
+        first = naps[1]
+        assert sums_in(first) == sums, ("the first version's record must name the narration the job was given, not the file as it is now", sums_in(first), sums)
+        assert first['inputs']['voice/body.wav'] == sums[1] and first['inputs']['script.md'] == inputs['script.md'], ("the first version's record must carry the inputs from before the filming", first['inputs'])
+        assert first['film_sha256'] == made['phone-720p.mp4']['sha256'], "the first version's record must name the film the job made, not what lies under that name now"
+        line = voice_check.film_narration(v, w / 'phone-720p.mp4', 'body', first['narration']['body'])      # the delivery check, on that record
+        assert line and 'film again' in line and narration_args(line) is None, ('the delivery check must stop a film that holds another body than the listed one', line)
+        said_ = out.getvalue(); assert 'changed while the tail job ran' in said_ and f'The film holds body.wav sha256 {sums[1][:12]}' in said_ and 'names no sha256 of this narration' not in said_, said_[-900:]
+
+
+def test_a_render_s_own_records_are_written_from_what_the_tail_was_given():
+    """the same rule at the render's own lines (render_video.py): after a cloud tail, a local tail and an opening's mux, each film's record carries the narration sums the tail was GIVEN, the
+    film sum the job gave and the inputs from before the pages were built. Files change while the stand-in tail runs; no record may follow them."""
+    good = lambda v, h, b: listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+    job = lambda what: hashlib.sha256(('the job says ' + what).encode()).hexdigest()      # the stand-in tail's own answers (STAND_IN)
+    # a cloud render: the body and a page file get other bytes while the tail job runs
+    v, w, h, b = voiced(); good(v, h, b); page = v / 'visuals/hook_page.py'; before = CT.sha256(page)
+    rc, out = real_render_video(v, w, swap='none', tail=f'{b}:{page}')
+    assert rc == 0 and 'CALL proven same' in out and 'CALL inputs same' in out, ('the render hands the tail the sums it checked and the inputs it hashed before the pages were built', rc, out[-2000:])
+    for n in FILMS3:
+        rec = record_of(w / n)
+        assert sums_in(rec) == [job('hook'), job('body')], (n, "the record's narration is what the tail job was given (its answer), never the disk now", sums_in(rec))
+        assert rec['film_sha256'] == job(n), (n, "the record's film is the one the job made (its answer)")
+        assert rec['inputs']['visuals/hook_page.py'] == before and rec['inputs']['voice/body.wav'] == job('body'), (n, "the record's inputs are the ones from before the filming", rec['inputs'])
+    # a page file edited while the pages are being built: the record holds the sum from BEFORE (the edit shows at delivery as a change)
+    v, w, h, b = voiced(); good(v, h, b); page = v / 'visuals/hook_page.py'; before = CT.sha256(page)
+    rc, out = real_render_video(v, w, swap='none', tail='none', build=page)
+    assert rc == 0 and 'CALL inputs differ' in out and record_of(w / 'phone-720p.mp4')['inputs']['visuals/hook_page.py'] == before != CT.sha256(page), (rc, out[-1500:])
+    # a local render: the same two files change while the local tail encodes
+    v, w, h, b = voiced(); good(v, h, b); page = v / 'visuals/hook_page.py'; before = CT.sha256(page); sums = [CT.sha256(h), CT.sha256(b)]
+    rc, out = real_render_video(v, w, '--path', 'local', '--chunks', tail=f'{b}:{page}')
+    assert rc == 0 and f'CALL local tail got {sums[0]} {sums[1]}' in out and CT.sha256(b) != sums[1], (rc, out[-2000:])
+    for n in FILMS3:
+        rec = record_of(w / n)
+        assert (w / n).read_text() == f'film of {sums[0]} {sums[1]}' and sums_in(rec) == sums, (n, 'the record names the bytes the local tail muxed', sums_in(rec), sums)
+        assert rec['inputs']['voice/body.wav'] == sums[1] and rec['inputs']['visuals/hook_page.py'] == before, (n, rec['inputs'])
+    # an opening test: both wavs change while its body pictures are filmed (after the check, before the mux)
+    v, w, h, b = voiced(); good(v, h, b); page = v / 'visuals/hook_page.py'; before = CT.sha256(page); sums = [CT.sha256(h), CT.sha256(b)]
+    rc, out = real_render_video(v, w, '--opening', swap=f'{h}:{b}', build=page)
+    assert rc == 0 and f'CALL mux read {sums[0]} {sums[1]}' in out and CT.sha256(h) != sums[0], ('the mux of an opening reads the bytes the check read', rc, out[-2000:])
+    for n in ('opening-test.mp4', 'opening-test-phone.mp4'):
+        rec = record_of(w / n)
+        assert sums_in(rec) == sums and rec['inputs']['voice/hook.wav'] == sums[0] and rec['inputs']['visuals/hook_page.py'] == before, (n, rec)
+
+
+def test_a_wav_replaced_while_the_pictures_are_filmed_reaches_no_local_mux_and_no_draft():
+    """not checked by anyone until the fourth counted round: --path local and --draft mux on this machine, up to an hour after the check. The mux reads a private copy proven to be the
+    checked bytes; a wav that changed meanwhile stops the run before anything is encoded."""
+    listed = lambda v, h, b: listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+    for flags, film_ in ((('--path', 'local', '--chunks'), 'master-1080p.mp4'), (('--draft', '--chunks'), 'draft720/draft-720p.mp4')):
+        v, w, h, b = voiced(); listed(v, h, b); sums = [CT.sha256(h), CT.sha256(b)]
+        rc, out = real_render_video(v, w, *flags)
+        assert rc == 0 and f'CALL local tail got {sums[0]} {sums[1]}' in out and (w / film_).read_text() == f'film of {sums[0]} {sums[1]}', ('the stand-in must be able to see a local mux', flags, rc, out[-1500:])
+        (w / film_).unlink()      # the same work folder again (the private copies of the first run are there): a hook replaced during the filming still stops the run
+        rc, out = real_render_video(v, w, *flags, swap=h)
+        assert rc == 1 and 'CALL local tail' not in out and f'{h} changed after the render checked it' in out and not (w / film_).exists(), (flags, 'hook', rc, out[-1500:])
+        v, w, h, b = voiced(); listed(v, h, b)
+        rc, out = real_render_video(v, w, *flags, swap=b)
+        assert rc == 1 and 'CALL local tail' not in out and f'{b} changed after the render checked it' in out and not (w / film_).exists(), (flags, 'body', rc, out[-1500:])
+    v, w, h, b = voiced(); want = CT.sha256(b); one = voice_check.pinned(b, want, w / '_pinned'); made = one.stat().st_mtime_ns      # the copy itself
+    assert one.parent == w / '_pinned' and CT.sha256(one) == want and voice_check.pinned(b, want, w / '_pinned') == one and one.stat().st_mtime_ns == made, 'the same bytes again: the same copy, untouched (outputs made from it are kept)'
+    for label, spoil in (('other bytes', lambda: tone(b, 3.05)), ('gone', b.unlink)):
+        spoil(); stopped = None
+        try: voice_check.pinned(b, want, w / '_pinned')
+        except SystemExit as e: stopped = str(e)
+        assert stopped and stopped.startswith('RENDER: ') and 'run the render again' in stopped and CT.sha256(one) == want and sorted(f.name for f in (w / '_pinned').iterdir()) == [one.name], (label, stopped)
+
+
+def test_an_opening_test_warns_and_goes_on_and_stops_on_a_narration_that_fails_its_check():
+    """the opening's two lines, by behaviour: an unlisted narration is a WARN and the test is filmed; a narration that does not fit its timing file stops before the mux"""
+    v, w, h, b = voiced(); listed_as(v, {})
+    rc, out = real_render_video(v, w, '--opening')
+    assert rc == 0 and 'WARN hook:' in out and 'CALL mux read' in out, (rc, out[-2000:])
+    tone(h, 5)      # 5 s of voice for 2 s of timings
+    rc, out = real_render_video(v, w, '--opening')
+    assert rc == 1 and 'FAIL hook:' in out and 'RENDER: a narration check failed' in out and 'CALL mux read' not in out, (rc, out[-2000:])
+
+
+def test_a_media_json_that_cannot_be_read_after_the_tail_job_costs_no_result():
+    """fourth counted round: the note after the PAID job raised on a media.json that had become unreadable during the render (a half-saved edit), and the render ended in
+    'the cloud tail stopped' before the records of the fetched films were written"""
+    v, w, h, b = fixture(); import huggingface_hub
+    with World() as W:
+        job = W.api.run_job_body
+
+        def meanwhile(key): job(key); (v / 'media.json').write_text('{half')
+        W.api.run_job_body = meanwhile; out = io.StringIO(); lost = None
+        with Patched((huggingface_hub, 'HfApi', lambda: W.api)), contextlib.redirect_stdout(out):
+            try: res = CT.render_step(v, w, h, b, 'HEAD', 'RETRY')
+            except SystemExit as e: lost = str(e)
+        assert lost is None, f'the result of a paid tail job was lost to an error after it: {lost}'
+        said_ = out.getvalue()
+        assert res['rc'] == 1 and (w / 'upload-1080p.mp4').exists() and (w / 'phone-720p.mp4').exists() and len(W.rows('ACTUAL')) == 1, res
+        assert 'WARNING: after the tail job, media.json could not be compared with the narration in the film' in said_ and 'repair media.json, then run the delivery check' in said_, said_[-900:]
+    for text in ('', '[]', '7', 'null', json.dumps(dict(folder=7, files={})), json.dumps(dict(repo_id=7, folder='videos/x/', files={})), json.dumps(dict(folder='videos/x/', files=[])),
+                 json.dumps(dict(folder='videos/x/', files={'voice/body.wav': 7, 'voice/hook.wav': {'sha256': 7}}))):      # every other wrong form: a line, never an exception
+        (v / 'media.json').write_text(text); out = io.StringIO()
+        with contextlib.redirect_stdout(out): CT.narration_note(v, [h, b])
+        assert out.getvalue().startswith('WARNING'), (text, out.getvalue())
+
+
+def test_the_narration_command_refuses_what_it_cannot_list_and_changes_nothing():
+    """fourth counted round: the file form's own check (the three names, each once, each a file that is here) had no test that went red without it. It is one rule now
+    (voice_check.list_plan), asked by the command and by every line that prints a command."""
+    v, w, h, b = voiced(); listed_as(v, {'voice/hook.wav': entry(h)}); run = w / 'voice'; run.mkdir(exist_ok=True)
+    take = run / 'take.wav'; tone(take, 1); twin = run / 'body.wav'; tone(twin, 3.05); before = (v / 'media.json').read_bytes()
+    for label, files, why in (('another name', [take], str(take)), ('a file that is not here', [run / 'hook.wav'], str(run / 'hook.wav')), ('a name given twice', [b, twin], 'a name is given twice'), ('a wrong name beside a right one', [b, take], str(take))):
+        with World() as W:
+            stopped = None
+            try: follow(voice_check.list_command(v, files), W)
+            except AssertionError as e: stopped = str(e)
+            assert stopped and 'NARRATION: name each of hook_mix.wav, hook.wav, body.wav once, as a file that is here' in stopped and why in stopped and 'Nothing was changed' in stopped, (label, stopped)
+            assert (v / 'media.json').read_bytes() == before and not W.api.uploaded, (label, 'the list or the dataset changed')
+        assert narration_args(voice_check.remedy(v, files)) is None, (label, 'a line must not print a command that the command itself refuses')
+    with World() as W:      # the folder form: a mistyped file name is not taken for a run folder (it would list the video folder's files instead)
+        stopped = None
+        try: follow(f"{voice_check.NARRATION_CMD} {shlex.quote(str(v))} {shlex.quote(str(run / 'body.wva'))}", W)
+        except AssertionError as e: stopped = str(e)
+        assert stopped and 'is neither a run folder nor a .wav file' in stopped and (v / 'media.json').read_bytes() == before and not W.api.uploaded, stopped
+    # a mix entry that is listed as nothing at all (an empty string, null) is an entry too: taken off the list by the command that says REMOVES, not left behind in silence
+    for empty in ('', None, {}, 0, False):
+        listed_as(v, {'voice/hook_mix.wav': empty, 'voice/hook.wav': dict(sha256='2' * 64), 'voice/body.wav': entry(b)})
+        with World() as W: text = follow(voice_check.list_command(v, [h]), W)
+        assert 'voice/hook_mix.wav' not in listed_files(v) and 'voice/hook_mix.wav is REMOVED from the list' in text and listed_files(v)['voice/hook.wav']['sha256'] == CT.sha256(h), (empty, text, listed_files(v))
 
 
 def test_render_video_checks_the_narration_and_stops_before_anything_is_launched():
     t = (ROOT / 'pipeline/render/engine/render_video.py').read_text()
-    check, stop = "ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav)", "\nif not ok: sys.exit('RENDER: a narration check failed"
+    check, stop = "ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav, sums=SUMS)", "\nif not ok: sys.exit('RENDER: a narration check failed"
     assert check in t and stop in t[t.index(check):], 'a full render no longer checks the narration, or no longer stops on a FAIL'
     a = t.index(check); b = t.index(stop, a)
     assert a < b < t.index('cloud_tail.pushed_head()') < t.index('cloud_render.launch_step(')
-    opening = "ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\\n'.join(lines))\n    if not ok: sys.exit('RENDER: a narration check failed"
+    opening = "ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav, sums=SUMS); print('\\n'.join(lines))\n    if not ok: sys.exit('RENDER: a narration check failed"
     assert opening in t and t.index(opening) < t.index("hd = dur(work / 'hook_v.mp4')"), 'the opening test prints the narration lines and stops on a FAIL before it films on'
 
 
@@ -1212,7 +1521,153 @@ def test_the_tail_job_sets_up_only_and_runs_the_commit_s_own_code():
     assert "cloud_tail.py'), 'job'" in s and 'git checkout -q {COMMIT}' in s and "put([(log, 'tail.log'), (W / 'result.json', 'result.json')])" in s and s.index('if rc:\n    put([(log') < s.index("(W / 'result.json', 'result.json')])")
 
 
+# ---------- media.json typed wrongly by hand: every field this change reads, every wrong type, at every place that reads it. No cell may end in a traceback ----------
+WRONG = {'a number': 7, 'a decimal': 1.5, 'true': True, 'null': None, 'a list': ['x'], 'an object': {'a': 1}, 'an empty string': ''}
+KEEPS_THE_PROOF = ('"folder"', '"repo_id"', '"note"', 'the size of', 'the what of')      # states that leave voice/hook.wav and voice/body.wav listed with their sha256 in a list that can be read
+
+
+def typed_states(h, b):
+    """-> {label: the text of media.json}: the good list (both wavs listed with their bytes) with ONE thing typed wrongly"""
+    good = dict(repo_id=C.REPO, folder='videos/2026-12-21-fixture/', files={'voice/hook.wav': dict(what='narration', **entry(h)), 'voice/body.wav': dict(what='narration', **entry(b))}, note='a note')
+    S = {'the file is empty': '', 'the file is not JSON': '{half', 'the file is a list': '[]', 'the file is a number': '7', 'the file is a string': '"x"', 'the file is null': 'null', 'the file is true': 'true'}
+    put = lambda label, m: S.__setitem__(label, json.dumps(m))
+    for k, val in WRONG.items():
+        for name in ('files', 'folder', 'repo_id', 'note'): put(f'"{name}" is {k}', {**good, name: val})
+        put(f'the entry voice/body.wav is {k}', {**good, 'files': {**good['files'], 'voice/body.wav': val}})
+        for name in ('sha256', 'size', 'what'): put(f'the {name} of voice/body.wav is {k}', {**good, 'files': {**good['files'], 'voice/body.wav': {**good['files']['voice/body.wav'], name: val}}})
+        put(f'the entry voice/hook_mix.wav is {k} (no mix on this machine)', {**good, 'files': {**good['files'], 'voice/hook_mix.wav': val}})
+    return S
+
+
+def typed_readers(v, w, h, b, film_, sums):
+    """-> {place: ask}. ask() -> its stop lines ([] = no stop); a SystemExit is a stop in words. The two command forms run the command itself."""
+    FW = ('FAIL', 'WARN')
+
+    def render(stage, download):
+        def ask():
+            hook = voice_check.pick_narration(v, w, 'hook'); body = voice_check.pick_narration(v, w, 'body', download=download)
+            return [l for l in voice_check.check(v, w, stage, hook=hook, body=body)[1] if l.startswith(FW)]
+        return ask
+
+    def command(*files):
+        def ask():
+            with World() as W: follow(voice_check.list_command(v, files), W)
+            return []
+        return ask
+
+    def note():
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): CT.narration_note(v, [h, b], sums)
+        return out.getvalue().splitlines()
+    spec = importlib.util.spec_from_file_location('pre_albert_for_the_grid', ROOT / 'scripts/pre_albert.py'); PA = importlib.util.module_from_spec(spec); spec.loader.exec_module(PA)
+    nr = {p: dict(file=f.name, sha256=sums[p], **{'from': 'the video folder (voice/)'}) for p, f in (('hook', h), ('body', b))}
+    return {'opening test (its warning)': render('opening', False), 'full render and draft (the same lines)': render('render', True),
+            'delivery check: the narration check': lambda: [l for l in voice_check.check(v, None, 'render')[1] if l.startswith(FW)],
+            'delivery check: the inputs as they are now': lambda: voice_check.input_record(v, 'render') and [],
+            'delivery check: the film line': lambda: [x for x in (voice_check.film_narration(v, film_, p, nr[p]) for p in ('hook', 'body')) if x],
+            'delivery check: is the film listed': lambda: PA.media_check(v, film_, True)[0],
+            'narration command, folder form': command(), 'narration command, file form': command(h, b),
+            'after the tail job (the note)': note, 'preview sample': lambda: [x for x in [voice_check.not_the_listed(v, b)] if x]}
+
+
+def typed_cell(ask):
+    """one cell: ask; follow every command a stop prints (the real command, at most 3 turns); -> what happened in words. Anything that is not a stop (a TypeError, a KeyError, a command
+    that a printed line names and that then refuses) is raised: the caller counts it as a traceback."""
+    def stops():
+        try: return list(ask())
+        except SystemExit as e: return [str(e)]
+        except AssertionError as e:      # follow(): the command itself stopped, with words
+            if 'the printed command stopped: ' in str(e): return [str(e).split('the printed command stopped: ', 1)[1]]
+            raise
+    got = stops(); turns = 0
+    if not got: return 'no stop'
+    while turns < 3 and any(narration_args(s) for s in got):
+        with World() as W: follow(next(s for s in got if narration_args(s)), W)      # a printed command that refuses or crashes raises here
+        turns += 1; got = stops()
+    return 'stop in words' if not turns else 'stop with a command; followed: ' + ('no stop left' if not got else 'a stop in words is left')
+
+
+def gate_lines(out):
+    """the FAIL lines of a pre_albert.py report that are about the list (the fixture's film is listed nowhere and has no reviews: those lines are always there)"""
+    return [l for l in out.splitlines() if l.startswith('FAIL') and 'media.json' in l and 'is not listed in media.json under files with that sha256' not in l]
+
+
+def typed_grid(real_entries=None):
+    """-> ({(state, place): outcome}, [what went wrong]). real_entries=(first, last): the real render_video.py (stand-in tail) and the real pre_albert.py as well, for those states (about 12 s a state)."""
+    import huggingface_hub
+    v, w, h, b = voiced(); film_ = w / 'hook_v.mp4'; sums = dict(hook=CT.sha256(h), body=CT.sha256(b)); states = typed_states(h, b)
+    (v / 'media.json').write_text(json.dumps(dict(repo_id=C.REPO, folder='videos/2026-12-21-fixture/', files={'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})))
+    voice_check.write_record(film_, v, 'render', {'hook': h, 'body': b}, w)
+    cells, wrong = {}, []
+
+    def no_hub(*a, **k): raise OSError('no hub in this test')
+    with Patched((huggingface_hub, 'hf_hub_download', no_hub), (voice_check, 'wav_seconds', lambda f: 2.0 if pathlib.Path(f).name.startswith('hook') else 3.0)):      # the lengths are not what this grid asks
+        readers = typed_readers(v, w, h, b, film_, sums)
+        for label, text in states.items():
+            for place, ask in readers.items():
+                (v / 'media.json').write_text(text)
+                try: cells[label, place] = typed_cell(ask)
+                except Exception as e: cells[label, place] = f'TRACEBACK {type(e).__name__}: {str(e)[:160]}'; wrong.append(f'{label} | {place}: {type(e).__name__}: {str(e)[:300]}')
+    if real_entries:
+        (v / 'script.md').write_text('# t\n'); voice_check.write_record(film_, v, 'render', {'hook': h, 'body': b}, w, sums=sums, inputs=dict(voice_check.files_record(v, 'render')))      # the gate wants a script; the renders are asked without one
+        for label, text in list(states.items())[real_entries[0]:real_entries[1]]:
+            (v / 'script.md').unlink(missing_ok=True)
+            for place, flags in (('REAL render_video.py --opening', ('--opening',)), ('REAL render_video.py (full render)', ()), ('REAL render_video.py --draft', ('--draft', '--chunks'))):
+                (v / 'media.json').write_text(text); rc, out = real_render_video(v, w, *flags)
+                went_on = ('CALL film jobs' in out) if not flags else ('CALL local tail' in out or 'CALL mux read' in out)
+                cells[label, place] = 'TRACEBACK' if 'Traceback' in out else ('goes on and says WARN' if 'WARN hook' in out or 'WARN body' in out else 'no stop') if went_on else 'stop with a command' if 'cloud_tail.py narration' in out else 'stop in words'
+                if 'Traceback' in out or (not went_on and rc == 0): wrong.append(f'{label} | {place}: exit {rc}: {out[-300:]}')
+            (v / 'script.md').write_text('# t\n'); (v / 'media.json').write_text(text); rc, out = gate(v, film_, '--render'); place = 'REAL pre_albert.py --render'
+            lines = gate_lines(out)
+            cells[label, place] = 'TRACEBACK' if 'Traceback' in out else 'no stop' if not lines else 'stop with a command' if any('cloud_tail.py narration' in l for l in lines) else 'stop in words'
+            if 'Traceback' in out or rc == 0: wrong.append(f'{label} | {place}: exit {rc}: {out[-300:]}')
+    return cells, wrong
+
+
+def test_no_wrong_type_in_media_json_ends_in_a_traceback_or_lets_unproven_narration_through():
+    """fourth counted round: a sha256 typed as a number was read as no sum, the stop printed the listing command, and that command crashed ('int' object is not subscriptable). Every
+    field, every wrong type, every place that reads the list: a stop in words, or a stop whose printed command works when followed, or (where the narration is still proven) no stop."""
+    cells, wrong = typed_grid()
+    assert not wrong, f'{len(wrong)} cell(s) ended in an error instead of a stop:\n' + '\n'.join(wrong)
+    must_stop = ('full render and draft (the same lines)', 'delivery check: the narration check', 'delivery check: the film line')
+    film_line_exempt = 'the entry voice/hook_mix.wav is'      # the film's own hook.wav IS listed with its bytes there; the broken mix entry is stopped by the narration check of the same delivery check
+    open_ = [f'{label} | {place}' for (label, place), got in cells.items() if place in must_stop and got == 'no stop' and not label.startswith(KEEPS_THE_PROOF) and not (place == must_stop[2] and label.startswith(film_line_exempt))]
+    assert not open_, 'narration that the list no longer proves went through:\n' + '\n'.join(open_)
+    shut = [f'{label} | {place}: {got}' for (label, place), got in cells.items() if place in must_stop and got != 'no stop' and label.startswith(KEEPS_THE_PROOF)]
+    assert not shut, 'a list that still proves the narration was refused:\n' + '\n'.join(shut)
+    for label in [f'the sha256 of voice/body.wav is {k}' for k in WRONG]:      # the row of the finding itself
+        assert cells[label, 'full render and draft (the same lines)'] == 'stop with a command; followed: no stop left', (label, cells[label, 'full render and draft (the same lines)'])
+        assert cells[label, 'narration command, file form'] == 'no stop', (label, cells[label, 'narration command, file form'])
+    # the real entries on the states that broke something once: render_video.py (opening, full, draft) and pre_albert.py end in words too
+    v, w, h, b = voiced(); (v / 'script.md').write_text('# t\n'); film_ = w / 'hook_v.mp4'; states = typed_states(h, b)
+    listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}); voice_check.write_record(film_, v, 'render', {'hook': h, 'body': b}, w); (v / 'script.md').unlink()
+    for label in ('the sha256 of voice/body.wav is a number', '"files" is a list', 'the file is not JSON', '"folder" is a number'):
+        for flags in (('--opening',), (), ('--draft', '--chunks')):
+            (v / 'media.json').write_text(states[label]); rc, out = real_render_video(v, w, *flags)
+            assert 'Traceback' not in out and rc in (0, 1, 7), (label, flags, rc, out[-1200:])
+            if label.startswith(KEEPS_THE_PROOF): assert rc == (0 if flags else 7), (label, flags, 'a list that still proves the narration stopped a render', rc, out[-1200:])
+            elif flags != ('--opening',): assert rc == 1 and 'CALL film jobs' not in out and 'CALL local tail' not in out, (label, flags, 'unproven narration reached a film', rc, out[-1200:])
+    (v / 'script.md').write_text('# t\n')
+    (v / 'media.json').write_text(json.dumps(dict(repo_id=C.REPO, folder='videos/2026-12-21-fixture/', files={'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})))
+    rc, out = gate(v, film_, '--render'); assert 'Traceback' not in out and not gate_lines(out), ('with the good list the delivery check has no line about the list', gate_lines(out))
+    for label, words in (('"files" is a list', 'cannot be read as a JSON object'), ('the sha256 of voice/body.wav is a number', 'media.json lists voice/body.wav without a sha256')):
+        (v / 'media.json').write_text(states[label]); rc, out = gate(v, film_, '--render')
+        assert rc == 1 and 'Traceback' not in out and any(l.startswith('FAIL VOICE') and words in l for l in gate_lines(out)), (label, rc, out[-1500:])
+
+
+def types_table(first=0, last=None):
+    """`python3 tests/test_cloud_tail.py types-table [first last]`: the grid as a table, every cell RUN: the ten places in this process for every state, and for the states first..last the
+    real render_video.py (opening, full, draft; stand-in tail) and the real pre_albert.py as well (about 12 s a state: run it in slices)"""
+    cells, wrong = typed_grid(real_entries=(first, last)); states = list(dict.fromkeys(s for s, _ in cells))[first:last]; places = list(dict.fromkeys(p for s, p in cells if s == states[0]))
+    short = {'no stop': 'goes on', 'stop in words': 'words', 'stop with a command': 'command', 'stop with a command; followed: no stop left': 'command, works', 'stop with a command; followed: a stop in words is left': 'command, works; then words'}
+    if not first: print('| media.json | ' + ' | '.join(places) + ' |\n|' + '---|' * (len(places) + 1))
+    for s in states: print(f'| {s} | ' + ' | '.join(short.get(cells[s, p], cells[s, p]) for p in places) + ' |')
+    print(f'\nSLICE {first}..{last}: {len(states)} states x {len(places)} places = {len(states) * len(places)} cells run; cells of the whole grid that ended in an error instead of a stop: {len(wrong)}' + ''.join('\n- ' + x for x in wrong))
+    return 1 if wrong else 0
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['types-table']: sys.exit(types_table(*map(int, sys.argv[2:4])))
     fails = []
     for n, f in sorted((n, f) for n, f in globals().items() if n.startswith('test_') and callable(f)):
         try: f(); print('ok', n)
