@@ -1,0 +1,23 @@
+Area: cloud-render
+# Cloud tail, review 5 (merge only): ops/cloud-tail 5d8c6f52
+
+Verdict: PASS
+Reviewed commit: 5d8c6f5211aaedb4f1eb93cf718625122fc3b2dd
+REAL findings: 0
+
+Scope: 3ead1fb4 (review 4 log and cost rows), 81069143 (merge of origin/main 7ecda32d), f53671d2 (6 MEMORY lines dropped), 5d8c6f52 (retro). I edited no repo file. `git fetch` ran: origin/main is still 7ecda32d, which is the merge base of HEAD.
+
+| id | label | finding |
+|---|---|---|
+| Y1 | safe-but-noted | Rebuilt append-only files are correct. For ops/fix_rounds.csv (32 lines), sessions/costs.csv (432 lines) and evals/INBOX.md (389 lines): main's file is an exact line prefix, and HEAD equals main plus the branch's own extras (from merge base 0f8e2de0). Neither parent loses a line, and no line appears twice. memory/ARCHIVE.md (159 lines): main's 153 lines are an exact prefix. Main's 6 extra lines are the same 6 as the branch's first 6 extras (PL-era "Drawn backgrounds" to "Disk filled (PL86)"), so they appear once. The branch's other 6 (PL87-PL93) follow. No line from either parent is lost. The only duplicates are the 2 dated 2026-12-18 lines that are already doubled on main (K2, pre-existing). |
+| Y2 | safe-but-noted | memory/MEMORY.md: 138 lines (limit 150), 104 dated. No dated line is also in ARCHIVE, and no dated line appears twice (also checked on the first 70 characters). Every line of both parents' MEMORY (origin/main and 3ead1fb4) is in HEAD's MEMORY or in ARCHIVE. f53671d2 removes exactly PL87-PL93, the 6 lines the union merge restored from main and that the branch had already archived. In `git diff origin/main HEAD` the lines "a retrieval score..." and "after merging main..." show as -/+ because they moved position. They were not changed. |
+| Y3 | safe-but-noted | `git diff origin/main HEAD --stat` gives 32 files. All of them are this branch's work: the cloud tail code and tests, docs/reviews/cloudtail_review1-4, its session and state files, retros, processed ids, fix_rounds and cost rows, the MEMORY to ARCHIVE moves, and BOARD.md. BOARD.md changes one line: December spend goes from $9.65 to $9.85, which is this branch's cost rows, and `state.py check` agrees. channel/RULES.md, channel/CHECKLIST.md, rules/meta.jsonl, tests/test_rules_view.py and channel/CURRENT_RULES.md are byte-identical to main. |
+| Y4 | safe-but-noted | Generated pages are current: `state.py check` rc 0, `rules.py check` rc 0 (CURRENT_RULES current), `rules.py meta-check` rc 0. |
+| Y5 | safe-but-noted | `fix_rounds.py check --base origin/main` prints ok. `status` gives cloud-render 0 of 2 failed fix rounds. There are 6 cloud-render rows: r21g H1, r21g 0, T1, 0, W1, 0. Each sha column equals the sha256 of the committed report, and cloudtail_review4.md is byte-identical to /home/claude/cloudtail_review4.md. This report adds a 7th row with real 0 once it is logged. |
+| Y6 | safe-but-noted | origin/main has not moved (7ecda32d = merge-base). `git merge-tree --write-tree HEAD origin/main` returns HEAD's own tree 33f85025 with rc 0, so there are no conflicts and nothing to merge. |
+| Y7 | safe-but-noted (blocks the cloud suite, not the merge) | **The push has not happened.** `git ls-remote origin refs/heads/ops/cloud-tail` = 67f42aba, so 557ea663, 3ead1fb4, 81069143, f53671d2 and 5d8c6f52 are local only. `cloud_checks.py suite --commit 5d8c6f52...` exits 2 ("on no origin branch: push it first ... Nothing was launched"). There is no suite verdict for this HEAD. I did not relaunch anything. The last suite PASS (193/193) covers 67f42aba. Collect again after the push. |
+| Y8 | safe-but-noted | learning/processed.txt is not main-prefixed: the branch inserted its 5 ids after line 190, not at the end. It has 4 duplicate ids: 80550566 is doubled on main itself, and d64dca78, 9518a419 and ae81d380 were already doubled at 557ea663. It is a union-merge file, and learn.py reads it as a set (`set(...split())`), so this has no effect. Pre-existing. |
+| Y9 | safe-but-noted | Local runs at HEAD with YS_HEAVY_LOCK=/tmp/rv5.lock: test_fix_rounds 11 passed, test_cloud_tail 12 passed (pytest). test_append_only ("the rule works; this copy keeps every protected line"), test_rules_view, test_rules_kb and test_learn_flow ("all good") were run as scripts with rc 0, because pytest collects nothing from them. `handoff_check.py --before-push` gives HANDOFF-READY: 11 ok and pushed skipped. git status is clean. |
+| Y10 | cosmetic | Pre-existing (X8 in review 4): the session next step still shows "origin/mai", because fix_rounds.py cuts `base[:10]`. |
+
+Evidence logs: /tmp/rv5_hc.log, /tmp/rv5_suite.log, /tmp/rv5_test_*.log.

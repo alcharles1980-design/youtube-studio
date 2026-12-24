@@ -151,3 +151,9 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-19 · Pre-push lint: hand-off notes need a date on line 1 and 6 bold labels; agents wrote them without _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · plan_holds passed a hold the seam check caught: a tag drawn under a full-frame cover and a half-faded stamp do not count as new on screen _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Disk filled mid-render: old /tmp renders and stale chunks (PL86) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · A rounds word recorded on the wrong kind's box flipped his accept (PL87) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · pace_check gives different answers on file vs probe; slow stretches found only after render (PL88) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Screens without information and numbers without context passed 8 pictures rounds and 8 viewer rounds: no rule asked for them (PL89, PL90) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pace target 15 let a slow video pass; NVIDIA is the bar (PL91) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Regenerating voice/lines.json in the folder voided a running viewer test (PL92) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Period drift between chapters (PL93) _(video/spacex-filings-story, unknown)_
