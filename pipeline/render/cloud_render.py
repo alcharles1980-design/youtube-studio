@@ -365,10 +365,11 @@ def video_guard(video, worst, spend_now=0.0):
 
 def guard(est, worst, jobs, tooling=False, spend_now=0.0, video=None):
     """-> (ok, lines). The run limit is checked on the ESTIMATE (Albert, 21 Dec 2026: "Estimated cost"); the worst case is always printed. A video's run is also held to the video budget."""
-    s = settings(); limit = float(s.get('run_limit_usd', 3)); lines = [f'estimate ${est:.4f} over {jobs} job(s); worst case ${worst:.4f}; run limit ${limit:g} on the estimate']; ok = True
+    import spend_guard
+    s = settings(); limit = spend_guard.limit_of(s, 'run_limit_usd', 3); lines = [f'estimate ${est:.4f} over {jobs} job(s); worst case ${worst:.4f}; run limit ${limit:g} on the estimate']; ok = True
     if est > limit: ok = False; lines.append(f'REFUSED: the estimate ${est:.2f} is over the ${limit:g} run limit; split the run or ask Albert')
     try:
-        import spend as _sp; month = float(s.get('month_budget_usd', 40)); sofar = _sp.spend(month=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m'))
+        import spend as _sp; month = spend_guard.limit_of(s, 'month_budget_usd', 40); sofar = _sp.spend(month=spend_guard.month_now(), rows=spend_guard.ledger())      # a limit that is not a number, or a ledger that cannot be read, is a named refusal (SystemExit)
         if sofar + spend_now + worst > month: ok = False; lines.append(f'REFUSED: this month ${sofar:.2f} + worst case ${worst:.2f} is past the ${month:g} month budget')
     except Exception as e: ok = False; lines.append(f'REFUSED: the month-budget check could not run ({type(e).__name__}); nothing is launched without it')
     if video and not tooling:      # tooling rows are never charged to a video; they have their own cap below

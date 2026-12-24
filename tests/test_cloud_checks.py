@@ -77,6 +77,7 @@ class Repo:
         for n in ('sessions', 'memory', 'ops', 'tests', f'content/{NAME}/visuals'): (r / n).mkdir(parents=True)
         (r / 'tests/test_a.py').write_text('print("a")\n'); (r / f'content/{NAME}/visuals/media_manifest.json').write_text('{"files": []}')
         (r / '.gitignore').write_text('WORK/\n__pycache__/\n'); self.engine()
+        (r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')      # the ledger is a tracked file: a work copy always has it, and the money guard refuses without it
         (r / '.github/workflows').mkdir(parents=True)
         for n in ('.github/workflows/validate.yml', '.agent-team.yaml'): shutil.copy(ROOT / n, r / n)
         git(r, 'init', '-q', '-b', 'main'); git(r, 'add', '-A'); git(r, 'commit', '-qm', 'x')
@@ -126,7 +127,7 @@ def test_adopt_after_crash():
     R = Repo(); R.set('stage', 'RUNNING')
     rc, out = R.tests(FAKE_CRASH='1'); expect(rc == 9 and len(R.jobs()) == 1, f'the crash: rc {rc}: {out[-500:]}')
     rc, out = R.tests(); expect(rc == 3 and len(R.jobs()) == 1 and 'adopted' in out, f'after a crash the job is adopted: rc {rc}, {len(R.jobs())} jobs: {out[-800:]}')
-    shutil.rmtree(R.r / '.git/ys_paid_runs'); (R.r / 'sessions/costs.csv').unlink()      # the record itself lost (a fresh clone)
+    shutil.rmtree(R.r / '.git/ys_paid_runs'); (R.r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')      # the record itself lost (a fresh clone: the ledger as committed, without this job's rows)
     rc, out = R.tests(); expect(rc == 3 and len(R.jobs()) == 1, f'a lost record: taken over from the hub: rc {rc}, {len(R.jobs())} jobs: {out[-800:]}')
     R.set('stage', 'COMPLETED'); rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'and its result read: rc {rc}: {out[-500:]}')
 

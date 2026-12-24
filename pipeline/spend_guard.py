@@ -14,23 +14,83 @@ state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update 
   limit and the month budget hold for it as for everything else, and its spend still counts toward the month budget. The printed line names the limits that applied.
   The line belongs to what a job IS, not to the name it is booked under: only a launch of kind TEST_KIND (the check launcher's) may use the name; any other launch that
   gives the name is refused by test_run_problem(): in check() here (so in paidjob.guard, which states the kind to it), in paidjob.start and in cloud_render.video_guard. No approval lifts that refusal.
+  ONE MONTH (attack pass 1, 24 Dec 2026): a month in this guard is the UTC month of pipeline/paidjob.py now_utc(), the clock every row and run record is stamped with: month_now().
+  The US Eastern day (scripts/clock.py) is used only for the date of an approval. Before, the month was the Eastern day's, and for the last hours of a month finished runs were in no total.
+  FAILS CLOSED: a limit in ops/engine.json that is not a finite number above 0 and at most LIMIT_CEILING (limit_of), a settings file that cannot be read, a ledger that is missing or cannot
+  be read as the ledger, and a ledger row whose amount is not a finite number at or above 0 (ledger(), which names the row) each refuse the launch with a named line. Nothing is read at import.
   A recorded approval is a row of memory/APPROVALS.md for THIS video, answered yes, dated today or yesterday (scripts/clock.py), whose box text names a spend ($) at or above
   the worst case, AND which scripts/approve.py's own check holds for (approve.row_problem: the same words are on that video's status.md in Albert's written form).
   A row typed into the ledger alone is refused with a line that says to use `approve.py record`. This file never writes the ledger. There is no environment override:
   tests give `rows=` to the functions, or run in a scratch copy of the repo.
 usage (a check, never starts anything): python3 pipeline/spend_guard.py FLAVOR TIMEOUT_SECONDS [--jobs N] [--video FOLDER] [--approval "box words"]"""
-import datetime, pathlib, re, sys
+import csv, datetime, math, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
+LIMIT_CEILING = 1000.0      # dollars: no limit of Albert's is near it (the largest is the $40 month budget); a figure above it is a slip of the hand or a damaged file
+HEADER = 'utc,branch,project,service,what,est_usd,actual_usd,approved_by'.split(',')      # the ledger's first line, as paidjob.cost_row writes it
+DUST = 0.005                # dollars: an amount down to minus half a cent is rounding dust (the adder rounds its total to 2 places); the real ledger has one, an estimate of -0.0003 (21 Dec 2026)
+
+
+def settings():
+    """scripts/engine.py settings(), or a named refusal when ops/engine.json cannot be read (it used to end in a raw JSONDecodeError)."""
+    import engine
+    try: return engine.settings()
+    except (OSError, ValueError) as e: raise SystemExit(f'REFUSED: ops/engine.json cannot be read ({type(e).__name__}): the money guard needs Albert\'s limits')
+
+
+def limit_of(s, key, default=None):
+    """one limit of Albert's from the settings `s`, in dollars: a finite number above 0 and at most LIMIT_CEILING, or a named refusal. The ONE reader of every limit the guard
+    compares against (the run limit, the video budget, the test line, the month budget): a NaN made every comparison false, so the limit never refused (attack pass 1)."""
+    try: v = float(s[key] if default is None else s.get(key, default))
+    except (ValueError, KeyError, TypeError) as e: raise SystemExit(f'REFUSED: ops/engine.json {key} is not a number ({type(e).__name__}): the money guard needs every one of Albert\'s limits')
+    if not (0 < v <= LIMIT_CEILING): raise SystemExit(f'REFUSED: ops/engine.json {key} is {v}: it must be a number above 0 and at most {LIMIT_CEILING:g}')
+    return v
+
+
 def _run_limit():
     """Albert's per-run limit (19 Dec 2026, 05:02 ET: "Update the limit to $3 going forward"; it was $1): ops/engine.json run_limit_usd, read
     through scripts/engine.py settings() like the budgets (its DEFAULTS hold the same $3). One number for every launcher; no environment override."""
+    return limit_of(settings(), 'run_limit_usd')
+
+
+def __getattr__(name):
+    """spend_guard.LIMIT, read when it is asked for and never at import: a broken ops/engine.json must not stop `cloud_checks.py --help`, a collect of a paid job or an import."""
+    if name == 'LIMIT': return _run_limit()
+    raise AttributeError(name)
+
+
+def month_now():
+    """the month every figure of this guard is for: the UTC month of paidjob.now_utc(), the clock that stamps every ledger row and every run record. 'YYYY-MM'."""
+    import paidjob
+    return paidjob.now_utc()[:7]
+
+
+def ledger():
+    """the rows of sessions/costs.csv for this project, for the guard's sums, or a named refusal: the file must be there, start with the header, and every row must have its
+    cells, a project, a UTC stamp and amounts that are empty or a finite number at or above 0 (rounding dust down to -DUST passes). The adder (pipeline/qa/spend.py) reads a
+    missing file as no rows and an odd amount as $0: fine for a status line, not for a launch (attack pass 1: each of those allowed a launch)."""
     import engine
-    try: v = float(engine.settings()['run_limit_usd'])
-    except (ValueError, KeyError, TypeError) as e: raise SystemExit(f'REFUSED: ops/engine.json run_limit_usd is not a number ({type(e).__name__}): the money guard needs Albert\'s per-run limit')
-    if v <= 0: raise SystemExit(f'REFUSED: ops/engine.json run_limit_usd is {v}: it must be above 0')
-    return v
-LIMIT = _run_limit()
+    bad = lambda why: SystemExit(f'REFUSED: sessions/costs.csv {why}: the money guard cannot tell what is already spent, so nothing is launched. Mend the file (git shows its last good state); do not delete it.')
+    try:
+        with open(engine.COSTS, newline='') as fh: lines = list(csv.reader(fh))
+    except FileNotFoundError: raise bad('is missing')
+    except (OSError, ValueError, csv.Error) as e: raise bad(f'cannot be read as the ledger ({type(e).__name__})')
+    if not lines or lines[0] != HEADER: raise bad(f"does not start with its header line ({','.join(HEADER)})")
+    out = []
+    for n, r in enumerate(lines[1:], 2):
+        if not r: continue      # an empty line
+        if len(r) != len(HEADER): raise bad(f'row {n} has {len(r)} cells, not {len(HEADER)}')
+        d = dict(zip(HEADER, r))
+        if not d['project'].strip(): raise bad(f'row {n} names no project')
+        if not re.match(r'\d{4}-\d{2}-\d{2}T', d['utc']): raise bad(f'row {n} has no UTC stamp ({d["utc"][:25]!r}): the stamp says which month the row is in')
+        for c in ('est_usd', 'actual_usd'):
+            cell = d[c].strip()
+            if not cell: continue
+            try: v = float(cell)
+            except ValueError: raise bad(f'row {n}: {c} is {cell[:25]!r}, not a plain number')
+            if not math.isfinite(v) or v < -DUST: raise bad(f'row {n}: {c} is {cell[:25]!r}, not a finite amount at or above 0')
+        if d['project'] == 'youtube-studio': out.append(d)
+    return out
 TEST_LINE = 'repo-checks'      # the name paid repo test runs are booked under (pipeline/cloud_checks.py REPO_VIDEO is this name): their own line, not a video's budget
 TEST_KIND = 'check'            # the kind of job that may book under it (pipeline/cloud_checks.py KIND is this kind: its suite, shard and test-file jobs)
 
@@ -86,28 +146,21 @@ def approval_problem(video, phrase, worst, rows, today, verify=None):
     return None
 
 
-def _test_budget(s):
-    """Albert's line for repo test runs, dollars a calendar month: ops/engine.json test_month_budget_usd, the ONE place the figure is written. Missing or not a number: refused."""
-    try: v = float(s['test_month_budget_usd'])
-    except (ValueError, KeyError, TypeError) as e: raise SystemExit(f'REFUSED: ops/engine.json test_month_budget_usd is not a number ({type(e).__name__}): the money guard needs Albert\'s budget for repo test runs')
-    if v <= 0: raise SystemExit(f'REFUSED: ops/engine.json test_month_budget_usd is {v}: it must be above 0')
-    return v
-
-
-def logged(video, today):
-    """-> (dollars logged for the video, dollars logged this month, video budget, month budget): scripts/engine.py's own functions and settings."""
-    import engine
-    s = engine.settings()
-    return (engine.video_spend(video) if video else 0.0), engine.month_spend(today.strftime('%Y-%m'))[1], float(s['video_budget_usd']), float(s['month_budget_usd'])
-
-
-def logged_test(today):
-    """the same four for a repo test run: (dollars logged for repo test runs THIS MONTH, dollars logged this month, the test line, month budget). The same rows and the same
-    adder (pipeline/qa/spend.py), held to the month as the month budget's figure is."""
-    import engine
+def logged(video, today=None, month=None):
+    """-> (dollars logged for the video, dollars logged this month, video budget, month budget): the ledger's rows through ledger(), added by the one adder
+    (pipeline/qa/spend.py, as scripts/engine.py video_spend and month_spend add them), and the limits through limit_of(). The month is `month`, else month_now() (UTC);
+    `today` is not used for it (callers still pass the Eastern day they hold)."""
     sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend
-    s = engine.settings(); month = today.strftime('%Y-%m')
-    return spend.spend(video=TEST_LINE, month=month, rows=engine.cost_rows()), engine.month_spend(month)[1], _test_budget(s), float(s['month_budget_usd'])
+    s = settings(); rows = ledger()
+    return (spend.spend(video=video, rows=rows) if video else 0.0), spend.spend(month=month or month_now(), rows=rows), limit_of(s, 'video_budget_usd'), limit_of(s, 'month_budget_usd')
+
+
+def logged_test(month=None):
+    """the same four for a repo test run: (dollars logged for repo test runs THIS MONTH, dollars logged this month, the test line, month budget). The same rows and the same
+    adder, held to the same month as the month budget's figure. The test line is ops/engine.json test_month_budget_usd, the ONE place its figure is written."""
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend
+    s = settings(); rows = ledger(); month = month or month_now()
+    return spend.spend(video=TEST_LINE, month=month, rows=rows), spend.spend(month=month, rows=rows), limit_of(s, 'test_month_budget_usd'), limit_of(s, 'month_budget_usd')
 
 
 def check(worst, video, approval='', rows=None, today=None, verify=None, spent=None, kind=None):
@@ -119,7 +172,8 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     test = video == TEST_LINE
     if today is None:
         import clock; today = clock.today()
-    vs, ms, vb, mb = spent if spent is not None else logged_test(today) if test else logged(video, today)
+    vs, ms, vb, mb = spent if spent is not None else logged_test() if test else logged(video, today)
+    LIMIT = _run_limit()
     what, line, name = ('repo test runs this month', f'${vb:.2f} a month for repo test runs', 'test budget for the month') if test else ('this video', f'${vb:.2f} a video', 'video budget')
     nums = f"logged for {what} ${vs:.2f}, logged this month ${ms:.2f}, this launch's worst case ${worst:.2f} (limits: ${LIMIT:.2f} a run, {line}, ${mb:.2f} a month)"
     why = []
@@ -132,7 +186,8 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     bad = approval_problem(video, approval, worst, rows, today, verify)
     if bad is None: return None, nums
     return ("REFUSED: " + '; '.join(why) + f", and there is no recorded approval ({bad}).\n"
-            f"Albert's rule: a paid run up to ${LIMIT:g} may go ahead; above ${LIMIT:g}, state the cost and wait for his approval (\"Update the limit to $3 going forward\", 19 Dec 2026; it was $1).", nums)
+            f"Albert's rule: a paid run up to ${LIMIT:g} may go ahead; above ${LIMIT:g}, state the cost and wait for his approval (\"Update the limit to $3 going forward\", 19 Dec 2026; it was $1)."
+            + ("\nFor a repo test run: pipeline/cloud_checks.py takes no --approval, so no approval can be named for it: a run past its line waits for the next UTC month, or for Albert to raise ops/engine.json test_month_budget_usd; a run past the run limit is split into smaller runs." if test else ''), nums)
 
 
 if __name__ == '__main__':
@@ -141,4 +196,4 @@ if __name__ == '__main__':
     a.add_argument('flavor'); a.add_argument('timeout', type=int); a.add_argument('--jobs', type=int, default=1); a.add_argument('--video', default=''); a.add_argument('--approval', default='')
     o = a.parse_args()
     w = worst_case(o.flavor, o.timeout, o.jobs); msg, nums = check(w, o.video, o.approval)
-    print(nums); print(msg or 'ok: within the limits (or a recorded approval covers it)'); sys.exit(1 if msg else 0)
+    print(nums + " [this work copy's ledger only: a real launch also counts open jobs at their worst case and other work copies' jobs]"); print(msg or 'ok: within the limits (or a recorded approval covers it)'); sys.exit(1 if msg else 0)

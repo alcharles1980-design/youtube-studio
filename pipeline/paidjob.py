@@ -182,7 +182,10 @@ def guard(worst, video, approval='', skip=(), kind=None):
     for the month budget: this month's, and every open one. `kind` is the launcher's kind of job (start() passes its own); the test line's name with any other kind, or none, is refused."""
     import clock, spend_guard
     test = video == spend_guard.TEST_LINE      # with any kind but the test runs' own, check() below refuses the name whatever the figures are
-    today = clock.today(); vs, ms, vb, mb = spend_guard.logged_test(today) if test else spend_guard.logged(video, today)
+    today = clock.today(); month = spend_guard.month_now()      # ONE month for rows, records and both month figures: the UTC month of the clock that stamps them (today, US Eastern, only dates an approval)
+    try: vs, ms, vb, mb = spend_guard.logged_test(month) if test else spend_guard.logged(video, today, month)
+    except Stop: raise
+    except SystemExit as e: raise Stop(f'{e}\nNothing was uploaded or launched.')      # a limit or a ledger the guard cannot read: a refusal like any other (cloud_checks: no verdict, never "the check failed")
     here = ROOT / 'sessions/costs.csv'
 
     def extra(r):
@@ -190,10 +193,11 @@ def guard(worst, video, approval='', skip=(), kind=None):
         if not r.get('actual_written'): return max(0.0, r['worst'] - (r['est'] if _in(here, r['tag']) else 0.0))
         return 0.0 if r.get('root') == str(ROOT) or _in(here, r['tag']) else float(r.get('actual_usd') or 0)
     rs = [r for r in records() if r['tag'] not in skip]
-    this_month = lambda r: not r.get('actual_written') or r['created'][:7] == today.strftime('%Y-%m')
+    this_month = lambda r: not r.get('actual_written') or r['created'][:7] == month
     mine = sum(extra(r) for r in rs if r['video'] == video and (not test or this_month(r)))
-    month = sum(extra(r) for r in rs if this_month(r))
-    msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + mine, ms + month, vb, mb), kind=kind)
+    try: msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + mine, ms + sum(extra(r) for r in rs if this_month(r)), vb, mb), kind=kind)
+    except Stop: raise
+    except SystemExit as e: raise Stop(f'{e}\nNothing was uploaded or launched.')
     if msg: raise Stop(msg + '\n' + nums + '\nNothing was uploaded or launched.')
     return nums
 
