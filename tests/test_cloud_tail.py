@@ -635,7 +635,7 @@ def test_the_pace_alone_fails_the_first_version():
 
 
 def test_a_hub_error_whose_text_holds_404_does_not_disown_a_running_job():
-    """review 1 part A, TA1: one failed poll closed the record DELETED, and the next call paid for a second job"""
+    """first counted review, the money part: one failed poll closed the record DELETED, and the next call paid for a second job"""
     def answered(code, text):
         e = RuntimeError(text)
         if code: e.response = types.SimpleNamespace(status_code=code)
@@ -730,7 +730,7 @@ def test_the_job_may_run_no_longer_than_the_money_guard_priced():
 
 
 def test_a_local_narration_that_is_not_the_listed_one_is_said_before_filming_and_stops_a_full_render():
-    """review 1 part B, V1: the local file went into the film and the only word came after the paid job, as 'not listed'"""
+    """first counted review, the narration part: the local file went into the film and the only word came after the paid job, as 'not listed'"""
     v, w, h, b = fixture()
     (v / 'voice/hook_sentences.json').write_text(json.dumps([dict(t0=0, dur=2.0, text='a')])); (v / 'voice/body_sentences.json').write_text(json.dumps([dict(t0=0, dur=3.0, text='b')]))
     mix = h.with_name('hook_mix.wav'); tone(mix, 2)
@@ -759,7 +759,7 @@ def test_a_local_narration_that_is_not_the_listed_one_is_said_before_filming_and
         with Patched((huggingface_hub, 'hf_hub_download', lambda repo, path, repo_type=None, local_dir=None: W.api.hf_hub_download(repo, path, local_dir=local_dir))), contextlib.redirect_stdout(said):
             got = voice_check.pick_narration(fresh, work, 'hook'); assert CT.sha256(got) == CT.sha256(mix) and got != work / 'voice/hook_mix.wav', got
         assert f"{fresh / 'voice/hook.wav'} is not used" in said.getvalue() and f"{work / 'voice/hook_mix.wav'} is not used" in said.getvalue(), said.getvalue()
-        ok, lines = voice_check.check(fresh, work, 'render'); assert not ok and any('hook.wav is here, but media.json lists hook_mix.wav' in l for l in lines), lines      # N1: the true reason
+        ok, lines = voice_check.check(fresh, work, 'render'); assert not ok and any('hook.wav is here, but media.json lists hook_mix.wav' in l for l in lines), lines      # the gate gives the true reason
         (fresh / 'media.json').write_text('{half')      # an unreadable list is a stop, never 'no mix is listed'
         for part in ('hook', 'body'):
             try: voice_check.pick_narration(fresh, None, part); assert False, 'went on under an unreadable media.json'
