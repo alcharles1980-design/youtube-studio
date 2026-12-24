@@ -66,6 +66,14 @@ def git(*args, cwd=None, check=True):
     return r.stdout.strip() if not r.returncode else None
 
 
+def answer(*args):
+    """git for a question whose "no" is exit 1 (no such ref, no common commit): None then. Any other failure refuses: it is never read as "no"
+    (24 Dec 2026, FI-3: a failing read of origin/main made the review check fall back to the local main and say the record was fine)."""
+    r = subprocess.run(['git', *args], capture_output=True, text=True)
+    if r.returncode not in (0, 1): raise Refused(f'git {" ".join(args)} failed: {r.stderr.strip()[:200]}')
+    return r.stdout.strip() if not r.returncode else None
+
+
 def show(rev, path):
     """-> PATH's text at REV ('' = the staged one), or None when it is not there. A git call that fails refuses: it is never read as an empty page."""
     listed = git('ls-files', '-s', '--full-name', '--', f':/{path}') if rev == '' else git('ls-tree', '--full-tree', rev, '--', path)
@@ -458,7 +466,7 @@ def bad_debt_row(base, head):
 
 def only_free(head='HEAD'):
     """True when everything HEAD changes against main needs no review (and there is something)."""
-    base = git('merge-base', head, main_ref(), check=False)
+    base = left_main(head)
     files = changed(base, head) if base else []
     return bool(files) and all(review_free(f, base, head) for f in files) and not bad_debt_row(base, head)
 
@@ -557,7 +565,14 @@ def changed(a, b):
 
 def main_ref():
     full = 'refs/remotes/origin/main'      # in full: a local branch or tag called origin/main would be read first
-    return full if git('rev-parse', '-q', '--verify', full + '^{commit}', check=False) else 'main'
+    return full if answer('rev-parse', '-q', '--verify', full + '^{commit}') is not None else 'main'
+
+
+def left_main(head):
+    """-> the commit where HEAD left main, or None when there is no main or no common commit. A git call that fails refuses."""
+    main = main_ref()
+    if answer('rev-parse', '-q', '--verify', main + '^{commit}') is None: return None
+    return answer('merge-base', head, main)
 
 
 def review_problem(branch, head='HEAD'):
@@ -567,7 +582,7 @@ def review_problem(branch, head='HEAD'):
     rec = read_json(reviews_path(), {}).get(branch)
     how = f'python3 scripts/agents.py reviewed {branch} <report> <commit>'
     if only_free(head): return ''      # records and plain docs only
-    start = git('merge-base', head, main_ref(), check=False)
+    start = left_main(head)
     if not start: return f'git cannot find where {branch} left main, so nothing can be judged: git fetch origin main'
     forged = bad_debt_row(start, head)
     if forged: return forged
@@ -616,7 +631,7 @@ def train_problem(manifest, head='HEAD'):
     try: rows = [l.split() for l in open(manifest).read().splitlines() if l.strip()]
     except OSError as e: return f'the train list {manifest} cannot be read: {e}'
     if not rows or any(len(r) != 2 for r in rows): return f'the train list {manifest} must hold one "branch commit" per line'
-    merged = git('merge-base', head, main_ref(), check=False)
+    merged = left_main(head)
     if not merged: return 'the train does not start from main'
     owner, lines, problems = {}, {}, []
     for branch, sha in rows:

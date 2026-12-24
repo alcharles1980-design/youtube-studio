@@ -134,7 +134,9 @@ def check_merge(cwd, m, parents, tip):
 def verify(cwd, base, tip):
     """Every merge commit in BASE..TIP that is not on main ('' as BASE: all of TIP that is not on main) -> (how many, the problems)."""
     tip = out(cwd, 'rev-parse', '--verify', tip + '^{commit}')
-    skip = ([base] if base else []) + ([MAIN] if raw(cwd, 'rev-parse', '-q', '--verify', MAIN + '^{commit}', check=False).returncode == 0 else [])
+    has = raw(cwd, 'rev-parse', '-q', '--verify', MAIN + '^{commit}', check=False).returncode      # 1 = there is no origin/main; anything else failed
+    if has not in (0, 1): raise Stop(f'git cannot read {MAIN}, so nothing was checked')
+    skip = ([base] if base else []) + ([MAIN] if has == 0 else [])
     f = pathlib.Path(cwd) / out(cwd, 'rev-parse', '--git-path', 'shallow')
     if f.is_file():
         cut = set(f.read_text().split()) & set(out(cwd, 'rev-list', tip, '--not', *skip).split())

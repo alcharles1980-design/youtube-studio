@@ -12,14 +12,22 @@
 # Other switch: AGENT_TEAM_PREPUSH_TESTED=<commit> (set only by scripts/ship.sh, which has just passed its preflight, lints included, on
 # that exact commit, and merges it only when GitHub has run every test green on it; 22 Dec 2026, docs/SHIPPING.md) skips the static checks
 # (never the secret scan) and any full run for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
+# A tool that FAILS is never read as "nothing found" (24 Dec 2026, FI-2: with git, grep, tr or mktemp failing, a push went out past auto-merge, or
+# with checks skipped or run on this folder). Each failure is noted in a file, from subshells and pipelines too, and the push is refused at the end.
+# git and grep: 1 is an answer; anything above is a failure. Clean-up calls are made with  command git  and are not noted.
+BROKE=$(mktemp) || { echo "pre-push: no temporary file, so nothing was checked"; exit 1; }; trap 'rm -f "$BROKE"' EXIT
+ran() { local ok=$1 rc; shift; command "$@"; rc=$?; [ $rc -le $ok ] || [ $rc = 141 ] || echo "$1" >> "$BROKE"; return $rc; }
+git() { ran 1 git "$@"; }; grep() { ran 1 grep "$@"; }; tr() { ran 0 tr "$@"; }; mktemp() { ran 0 mktemp "$@"; }; wc() { ran 0 wc "$@"; }
+tools_ran() { [ ! -s "$BROKE" ] && return 0; echo "pre-push: REFUSED: a tool failed while checking ($(sort -u "$BROKE" 2>/dev/null)), so this push is not trusted. Run it again." >&2; return 1; }
+main_base() { git rev-parse -q --verify refs/remotes/origin/main >/dev/null || return 1; git merge-base "$1" refs/remotes/origin/main; }      # no origin/main is an answer
 ALLOW_MAIN=$(git config --get agentteam.allowMainPush || echo false)
 [ -f scripts/adapter.py ] && [ "$(python3 scripts/adapter.py get allow_main_push 2>/dev/null)" = "true" ] && ALLOW_MAIN=true
 { PUSHED_REFS=$(mktemp) && cat > "$PUSHED_REFS"; } || { echo "pre-push: the list of pushed refs could not be read, so nothing was checked"; exit 1; }
 LOG=$(mktemp); CLEANS=""
 # Every exit path, an interrupt included, removes the temporary work copies it made (15 Dec 2026: an interrupted push left a 73 MB one).
-cleanup() { local c; for c in $CLEANS; do git worktree remove --force "$c/clean" >/dev/null 2>&1; rm -rf "$c"; done; rm -f "$PUSHED_REFS"; [ "${PUSH_OK:-0}" = 1 ] && rm -f "$LOG"; return 0; }
+cleanup() { local c; for c in $CLEANS; do command git worktree remove --force "$c/clean" >/dev/null 2>&1; rm -rf "$c"; done; rm -f "$PUSHED_REFS" "$BROKE"; [ "${PUSH_OK:-0}" = 1 ] && rm -f "$LOG"; return 0; }
 trap cleanup EXIT; trap 'exit 130' INT TERM HUP
-git worktree prune >/dev/null 2>&1
+command git worktree prune >/dev/null 2>&1
 COMMONDIR=$(git rev-parse --git-common-dir)
 # Read TWICE: at once, and again just before the push goes out, because the checks take a minute or two and a ship may switch auto-merge on in it.
 armed_refusal() {
@@ -53,8 +61,9 @@ HOOKS_TOUCHED=0; NOT_FROM_SHIP=0
 while read -r local_ref local_sha remote_ref remote_sha; do
   case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac     # a branch delete carries no code
   [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ] || NOT_FROM_SHIP=1
+  [ "$FULL" = 1 ] || continue      # what was touched only matters to the full run
   if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
-    RANGE="$(git merge-base "$local_sha" refs/remotes/origin/main 2>/dev/null || echo)"; [ -n "$RANGE" ] && RANGE="$RANGE..$local_sha"
+    RANGE="$(main_base "$local_sha" 2>/dev/null || echo)"; [ -n "$RANGE" ] && RANGE="$RANGE..$local_sha"
   else RANGE="$remote_sha..$local_sha"; fi
   if [ -z "$RANGE" ] || ! CH=$(git diff --name-only "$RANGE" 2>/dev/null); then HOOKS_TOUCHED=1; continue; fi   # cannot tell: run everything
   echo "$CH" | grep -Eq '^(\.githooks/|\.claude/hooks/|\.claude/settings\.json|scripts/[^/]*\.sh$|tests/test_hooks\.sh|\.github/workflows/)' && HOOKS_TOUCHED=1
@@ -100,7 +109,7 @@ static_checks() {  # static_checks <range base or "">
     [ "$(wc -l < memory/MEMORY.md)" -lt 150 ] || { echo "memory/MEMORY.md is 150+ lines: condense"; return 1; }
   fi
   if [ -f tests/test_append_only.py ]; then python3 tests/test_append_only.py || return 1; fi
-  b=$(git merge-base HEAD refs/remotes/origin/main 2>/dev/null || echo "$1")
+  b=$(main_base HEAD 2>/dev/null || echo "$1")
   if [ -f scripts/fix_rounds.py ] && [ -f ops/fix_areas.yaml ] && [ -n "$b" ] && git cat-file -e "$b^{commit}" 2>/dev/null; then python3 scripts/fix_rounds.py check --base "$b" || return 1; fi
   # generated pages: only when this push changes what they are built from (10-20 s each)
   if [ -f scripts/engine.py ] && grep -Eq '^(content/|ops/)' <<<"$ch"; then python3 scripts/engine.py board --check || return 1; fi
@@ -114,7 +123,7 @@ clean_copy_run() {  # clean_copy_run <sha or ""> <command...>: "" = this folder 
     local D; D=$(mktemp -d); CLEANS="$CLEANS $D"
     if git worktree add -q --detach "$D/clean" "$sha" >>"$LOG" 2>&1; then
       ( cd "$D/clean" && unset $(git rev-parse --local-env-vars 2>/dev/null); "$@" ) >>"$LOG" 2>&1; local rc=$?
-      git worktree remove --force "$D/clean" >/dev/null 2>&1; rm -rf "$D"; return $rc
+      command git worktree remove --force "$D/clean" >/dev/null 2>&1; rm -rf "$D"; return $rc
     fi
   fi
   ( unset $(git rev-parse --local-env-vars 2>/dev/null); "$@" ) >>"$LOG" 2>&1
@@ -128,8 +137,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   git cat-file -e "$local_sha^{commit}" 2>/dev/null || fail "the secret scan ($local_ref is not a commit, so it cannot be read)" "git cat-file -t $local_sha"
   # what is new: since the remote's commit, else since main; with neither (an orphan branch, origin/main missing) the whole history is read
   base=""
-  [ "$remote_sha" = "0000000000000000000000000000000000000000" ] || { git cat-file -e "$remote_sha^{commit}" 2>/dev/null && base="$remote_sha"; }
-  [ -n "$base" ] || base=$(git merge-base "$local_sha" refs/remotes/origin/main 2>/dev/null || echo "")
+  [ "$remote_sha" = "0000000000000000000000000000000000000000" ] || { git rev-parse -q --verify "$remote_sha^{commit}" >/dev/null 2>&1 && base="$remote_sha"; }
+  [ -n "$base" ] || base=$(main_base "$local_sha" 2>/dev/null || echo "")
   secrets_in "$local_sha" "$base" >>"$LOG" 2>&1 || fail "the secret scan" "git log -p --remerge-diff ${base:+$base..}$local_sha"
   # merges in what is pushed: no line of a side lost, no conflict marks, no edit of their own (.githooks/verify_merges.sh says who judges; reads commits only)
   [ -f "$HOOKDIR/verify_merges.sh" ] || fail "the merge check ($HOOKDIR/verify_merges.sh is missing)" "git status"
@@ -151,6 +160,7 @@ if [ "$FULL" = 1 ] && [ -f tests/test_hooks.sh ] && [ "$HOOKS_TOUCHED" = 1 ] && 
   ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash tests/test_hooks.sh ) >>"$LOG" 2>&1 || fail "the guardrail self-tests" "bash tests/test_hooks.sh"
 fi
 armed_refusal
+tools_ran || exit 1
 [ -z "$TESTED" ] || echo "pre-push: ok ($((SECONDS - T0)) s)" >&2
 PUSH_OK=1
 exit 0
