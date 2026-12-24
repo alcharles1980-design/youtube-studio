@@ -66,3 +66,6 @@ Chat history is not memory. **The repo is the memory.** Anything that is not wri
 
 ## Added 20 Dec 2026 (Albert, 20:57 ET: "Okay, switch on the overnight engine and increase the spend limit to $7.50.")
 - **The unattended engine pass is ON** (`channel/ENGINE.md` section 7, dated line 20 Dec 2026; `ops/SCHEDULES.md`): a scheduled task fires at 23:13, 02:13 and 05:13 ET as a fresh session. It replaces the 14 Dec "never idle" proposal above for the overnight hours. The video spend brake is $7.50 (`ops/engine.json`).
+
+## Added 23 Dec 2026 (records off feature branches; Albert: "Build it now")
+- **Records are events, never edited** (contract C10, `docs/RECORDS.md`). A cost row is one event, written by `scripts/records.py` (or a launcher) and read through `pipeline/qa/spend.py`; `sessions/costs.csv` is frozen. A wrong row is corrected by a new row, never by changing an old one.

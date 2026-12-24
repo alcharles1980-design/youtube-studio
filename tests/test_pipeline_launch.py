@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory() as d:
     # Everything here runs in a SCRATCH COPY of the repo (its own memory/APPROVALS.md, sessions/costs.csv and ops/engine.json): no environment variable or flag can swap a ledger.
     import shutil
     S = d / 'repo'
-    for rel in ('scripts/approve.py', 'scripts/engine.py', 'scripts/clock.py', 'pipeline/spend_guard.py', 'pipeline/paidjob.py', 'pipeline/qa/spend.py'): (S / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / rel, S / rel)
+    for rel in ('scripts/approve.py', 'scripts/engine.py', 'scripts/clock.py', 'pipeline/spend_guard.py', 'pipeline/paidjob.py', 'pipeline/qa/spend.py', 'scripts/records.py'): (S / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / rel, S / rel)
     shutil.copytree(ROOT / 'pipeline/voice', S / 'pipeline/voice', ignore=shutil.ignore_patterns('*.wav', '*.mp4', '__pycache__', '*.json'))
     (S / 'ops').mkdir(); (S / 'ops/engine.json').write_text(json.dumps(dict(run_limit_usd=1, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=3)))   # the mechanism at a $1 limit (the real one is $3 from 19 Dec 2026: below)
     (S / 'sessions').mkdir(); (S / 'memory').mkdir(); LED = S / 'memory/APPROVALS.md'; COST = S / 'sessions/costs.csv'

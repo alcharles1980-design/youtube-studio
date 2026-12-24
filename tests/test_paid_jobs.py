@@ -1,7 +1,7 @@
 """Every paid Hugging Face job (pictures, depth, voice, video clips) goes through pipeline/paidjob.py: one run record a job, launched once, adopted not relaunched, the money guard and an
 ESTIMATE row before the launch, an off switch, a $0 close on a refused job, an ACTUAL row after. FAKE HUB ONLY: each launcher runs as its real command line in a scratch copy of the repo, with a
 stand-in `huggingface_hub` package first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent. Run: python3 tests/test_paid_jobs.py"""
-import atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, io, json, os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ.setdefault('YS_HEAVY_LOCK', tempfile.mkdtemp(prefix='ys_heavy_') + '/heavy.lock')      # fake launches never take the machine's real heavy lock
 
@@ -69,6 +69,19 @@ STATUS = '## 4. Script cold review (gate 4)\n- [x] fresh review\n\n## 4b. Openin
 NAME = '2026-01-01-paidcase'
 
 
+
+def ledger_rows(root):
+    """the rows a scratch copy sees: its costs.csv and the ledger (scripts/records.py)"""
+    for d in ('scripts', 'pipeline/qa'): sys.path.append(str(pathlib.Path(__file__).resolve().parent.parent / d))
+    import spend
+    return spend.read(root=root)
+
+
+def cost_ledger_line(r):
+    import records
+    return records.line_of('costs', r)
+
+
 class Repo:
     """a scratch copy of the pipeline with its own ledger, costs.csv, ops/engine.json, run records and fake hub"""
     def __init__(self):
@@ -104,10 +117,7 @@ class Repo:
     def uploads(self): f = self.hub / 'uploads.json'; return json.loads(f.read_text()) if f.exists() else {}
     def stage(self, s): (self.hub / 'stage').write_text(s)
     def rows(self):
-        f = self.r / 'sessions/costs.csv'
-        if not f.exists(): return []
-        keys = 'utc,branch,project,service,what,est_usd,actual_usd,approved_by'.split(',')
-        return [dict(zip(keys, r)) for r in csv.reader(open(f)) if r and r[0] != 'utc']
+        return ledger_rows(self.r)
     def spent(self): rc, out = self.run('pipeline/qa/spend.py', '--video', NAME); return float(out.split('$')[1].split()[0])
     def log_spend(self, usd, what=f'earlier [{NAME}]'):
         sys.path.insert(0, str(ROOT / 'scripts')); import clock
@@ -135,7 +145,7 @@ def in_b(R, B, *a, **env):
     finally: R.r = old
 
 
-def ledger(root): return (root / 'sessions/costs.csv').read_text()
+def ledger(root): return '\n'.join(cost_ledger_line(r) for r in ledger_rows(root))
 FAILS = []
 
 
@@ -272,15 +282,17 @@ def test_a_fresh_clone_with_half_a_picture_batch_fetched_pays_nothing():
     rc, out = two(); expect(len(R.jobs()) == 2 and (R.v / 'visuals/backgrounds/p0.jpg').exists() and (R.v / 'visuals/backgrounds/p2.jpg').exists(), f'the other job was split again and paid for: {len(R.jobs())} jobs, {out[-500:]}')
 
 
-def test_another_worktree_writes_to_the_ledger_that_launched():
+def test_another_worktree_books_into_the_shared_ledger():
+    files = lambda R, B: [(d / 'sessions/costs.csv').read_text() for d in (R.r, B) if (d / 'sessions/costs.csv').exists()]
+    actuals = lambda root: [l for l in ledger(root).splitlines() if ' ACTUAL (' in l]
     for how in (('pipeline/paidjob.py', 'reconcile'), ('pipeline/voice/launch_job.py', '--settle')):
-        R, B = worktrees(); R.stage('RUNNING'); R.wan(); R.stage('COMPLETED'); before = ledger(B)
+        R, B = worktrees(); R.stage('RUNNING'); R.wan(); R.stage('COMPLETED'); before = files(R, B)
         rc, out = in_b(R, B, *how)
-        expect(ledger(B) == before, f'{how}: a row of worktree A was written into worktree B: {ledger(B)}')
-        expect('ACTUAL' in ledger(R.r) and abs(R.spent() - 0.42) < 0.011, f"{how}: A's ledger did not get its ACTUAL: ${R.spent()} {out[-300:]}")
-    R, B = worktrees(); R.stage('RUNNING'); R.wan(); shutil.move(str(R.r / 'sessions'), str(R.d / 'away')); R.stage('COMPLETED'); before = ledger(B)
+        expect(files(R, B) == before, f'{how}: a costs.csv was written')
+        expect(len(actuals(R.r)) == 1 and len(actuals(B)) == 1 and abs(R.spent() - 0.42) < 0.011, f"{how}: both copies did not get the one ACTUAL: ${R.spent()} {out[-300:]}")
+    R, B = worktrees(); R.stage('RUNNING'); R.wan(); shutil.move(str(R.r / 'sessions'), str(R.d / 'away')); R.stage('COMPLETED')
     rc, out = in_b(R, B, 'pipeline/paidjob.py', 'reconcile')
-    expect('ACTUAL' in ledger(B) and 'gone' in out, f'the launching ledger is gone: the run must be booked here, with a message: {out[-400:]}')
+    expect(len(actuals(B)) == 1, f'the launching copy has no sessions folder: the run is still booked: {out[-400:]}')
 
 
 def test_another_worktrees_open_job_counts_at_its_worst_case():
@@ -320,7 +332,7 @@ def test_fetch_without_a_record_names_the_video_or_refuses():
     R = Repo(); R.voice(); forget(R); jid = R.jobs()[0]['id']
     R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes')
     act = [r for r in R.rows() if 'ACTUAL' in r['what']]; expect(len(act) == 1 and NAME in act[0]['what'] and abs(R.spent() - 0.07) < 0.011, f'fetch without a record: ${R.spent()} {R.rows()}')
-    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').unlink(); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
+    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').unlink(missing_ok=True); shutil.rmtree(R.r / 'WORK/ys_records'); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes'); expect(rc != 0 and '--video' in out and not R.rows(), f'a job no one can name was logged without a video: {rc} {R.rows()} {out[-300:]}')
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes', '--video', R.v); expect(rc == 0 and abs(R.spent() - 0.07) < 0.011, f'--video did not name it: {R.rows()} {out[-300:]}')
 

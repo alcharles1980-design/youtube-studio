@@ -7,7 +7,8 @@ Exit 0 = ready; 1 = at least one check failed (each failure names the file or co
 the bundle is built in a temp folder; every other step only reads. session.sh end runs it (so ship.sh does too); with --before-push
 (ship.sh sets SHIP_RUNNING=1) the "pushed" check is skipped because ship pushes right after.
 
-Checks (names for --skip): state, engine, pm, rules, kb (stale rule records, rule search), evals, learn, session, clean, pushed, bundle, docs.
+Checks (names for --skip): state, engine, pm, rules, kb (stale rule records, rule search), evals, learn, session, clean, pushed, bundle, docs,
+ledger (this machine's cost rows are shared; docs/RECORDS.md).
 It calls the repo's own tools instead of re-implementing them, and the one record of "what ready means" is this file."""
 import sys, os, re, subprocess, tempfile, json, pathlib, shutil
 
@@ -15,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ['README.md', 'AGENTS.md', 'continuity/BOOTSTRAP_PROMPT.md']
 # what a newcomer needs, as the text each page must contain (state, engine, project manager, rules, ship, session, this check)
 COMMANDS = ['state.py show', 'session.sh start', 'session.sh end', 'engine.py next', 'pm.py report', 'ship.sh', 'rules.py stage', 'handoff_check.py']
-ALL = ['state', 'engine', 'pm', 'rules', 'kb', 'evals', 'learn', 'session', 'clean', 'pushed', 'bundle', 'docs']
+ALL = ['state', 'engine', 'pm', 'rules', 'kb', 'evals', 'learn', 'session', 'clean', 'pushed', 'bundle', 'docs', 'ledger']
 
 
 def sh(root, *cmd, timeout=300):
@@ -178,8 +179,18 @@ def check_docs(root):
     return True, f'README.md, AGENTS.md and BOOTSTRAP_PROMPT.md name all {len(COMMANDS)} commands a newcomer needs'
 
 
+def check_ledger(root):
+    """No cost row exists only on this machine (scripts/records.py): share first (it writes no tracked file), then check the records."""
+    if not have(root, 'scripts/records.py'): return None, 'scripts/records.py is not in this copy (n/a)'
+    py = [sys.executable, str(root / 'scripts/records.py')]
+    sh(root, *py, 'sync', '--root', str(root))
+    rc, out = sh(root, *py, 'check', '--root', str(root))
+    if rc: return False, f'records.py check: {tail(out)}'
+    return True, 'the cost records read cleanly and are shared'
+
+
 FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, kb=check_kb, evals=check_evals, learn=check_learn, session=check_session,
-             clean=check_clean, pushed=check_pushed, bundle=check_bundle, docs=check_docs)
+             clean=check_clean, pushed=check_pushed, bundle=check_bundle, docs=check_docs, ledger=check_ledger)
 
 
 def run(root, skip=(), before_push=False):
