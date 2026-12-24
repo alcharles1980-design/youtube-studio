@@ -90,13 +90,20 @@ def check_merge(cwd, m, parents, tip):
     if len(parents) != 2: return [f'{m[:8]} merges {len(parents)} commits: merge one branch at a time']
     bases, bad = bases_of(cwd, *parents), []
     for f in LINE_FILES:
-        have, a, c, now = (collections.Counter(split(blob(cwd, r, f))) for r in (m, *parents, tip))
+        shown = {}
+        def count(rev):      # an inbox row is the same row under another number (two branches take the same ids and one renumbers)
+            seen = collections.Counter()
+            for l in split(blob(cwd, rev, f)):
+                k = re.sub(rb'^\| i\d+ \|', b'| i# |', l) if f == 'evals/INBOX.md' else l
+                seen[k] += 1; shown.setdefault(k, l)
+            return seen
+        have, a, c, now = (count(r) for r in (m, *parents, tip))
         base = collections.Counter()
-        for b in bases: base |= collections.Counter(split(blob(cwd, b, f)))
+        for b in bases: base |= count(b)
         for l in set(a) | set(c):
             # a line a side added must stay (the more often of the two); a line a side removed on purpose stays removed
             need = max(a[l], c[l]) if min(a[l], c[l]) >= base[l] else min(a[l], c[l])
-            if have[l] < need and now[l] < need: bad.append(f'{f}: merge {m[:8]} dropped this line of one of its sides: {l[:150].decode(errors="replace")}')
+            if have[l] < need and now[l] < need: bad.append(f'{f}: merge {m[:8]} dropped this line of one of its sides: {shown[l][:150].decode(errors="replace")}')
     def marks(rev, f):
         data = blob(cwd, rev, f) or b''
         return collections.Counter() if b'\0' in data else collections.Counter(x for x in split(data) if MARK.match(x))

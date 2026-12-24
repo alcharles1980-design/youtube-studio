@@ -210,6 +210,13 @@ for name in ('docs/x.md', 'code.py'):
     b = by_hand(lambda b: b.put(name, '<<<<<<< HEAD\na\n=======\nb\n>>>>>>> origin/main\n')); r = b.merge('--verify')
     check(f'conflict marks left in {name} are refused', r.returncode == 1 and name in r.stderr and 'marks' in r.stderr, r.stdout + r.stderr)
     b.put(name, 'Title\n=======\nsettled\n'); b.save('settled'); r = b.merge('--verify'); check(f'and an underlined heading is no mark ({name})', r.returncode == 0, r.stdout + r.stderr); done(b)
+# inbox ids collide between branches: a renumbered row is the same row; a row whose number another row took is lost
+def renumbered(keep):
+    b = Box(); b.put(INBOX, 'h\n'); b.save('i'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+    b.add(INBOX, '| i001 | mine |'); b.save('mine'); b.on_main(lambda: b.add(INBOX, '| i001 | theirs |')); b.g('fetch', '-q', 'origin')
+    sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main'); b.put(INBOX, 'h\n| i001 | theirs |\n' + keep); b.save('hand merge'); return b
+b = renumbered('| i002 | mine |\n'); r = b.merge('--verify'); check('a renumbered inbox row is still there', r.returncode == 0, r.stdout + r.stderr); done(b)
+b = renumbered(''); r = b.merge('--verify'); check('an inbox row whose number another took is named as lost', r.returncode == 1 and '| i001 | mine |' in r.stderr, r.stdout + r.stderr); done(b)
 # a stacked branch: no parent is on main; a row one side added must stay, a row one side removed stays removed
 def stacked(resolve):
     b = Box(); b.add(COSTS, 'old-row'); b.save('s'); b.g('switch', '-q', '-c', 'lower'); b.add(COSTS, 'lower-row'); b.save('l'); b.g('switch', '-q', 'feat/x')
