@@ -1,7 +1,7 @@
 """The pre-review gate (scripts/prereview.py + pipeline/cloudjobs/run_prereview.py, docs/PREREVIEW.md). FAKE HUB AND FAKE GH ONLY: the gate runs as its real command in a
 scratch repo with its own origin; the stand-in hub runs the job's mutation engine on this machine, on a two-line module. Nothing is launched and nothing is spent.
 Run: python3 tests/test_prereview.py"""
-import atexit, json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, json, os, pathlib, shutil, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/cloudjobs'))
 import yaml
@@ -128,6 +128,17 @@ def test_the_result_travels_in_the_log():
     res = dict(tag='t', prereview=dict(survivors=[dict(code=str(i) * 50) for i in range(40)]))
     lines = E.pack_result(res, 100); expect(len(lines) > 3 and E.unpack_result(['noise'] + lines) == res, f'{len(lines)} lines')
     expect(E.unpack_result(lines[:-1]) is None and E.unpack_result(lines[1:]) is None and E.unpack_result(['boom']) is None, 'a cut log is no result')
+
+
+def test_a_daemon_does_not_outlive_its_run():
+    d = pathlib.Path(tempfile.mkdtemp()); atexit.register(shutil.rmtree, d, True)
+    code = 'import subprocess, sys; p = subprocess.Popen(["sleep", "30"], start_new_session=True); open("pid", "w").write(str(p.pid))'
+    verdict, _ = E.run_one([sys.executable, '-c', code], d, dict(os.environ), 20)
+    state = lambda: pathlib.Path(f'/proc/{(d / "pid").read_text()}/status')
+    for _ in range(50):
+        if not state().exists() or 'State:\tZ' in state().read_text(): break
+        time.sleep(0.1)
+    expect(verdict == 'pass' and (not state().exists() or 'State:\tZ' in state().read_text()), 'a child in its own session is killed with its run')
 
 
 def test_tests_are_found_by_name():

@@ -216,7 +216,7 @@ def judge(api, o, gate):
         elif engine.is_shell(p, text(p)): found += engine.lint_shell(p, text(p), changed[p], cfg)
     todo, untested = engine.collect_mutants(ROOT, base, sha, cfg, tests_map)
     found += [engine.finding('no-test', p, 1, '', 'no test file names this file: nothing checks its changed lines') for p in untested]
-    m = cfg['mutation']; killed = ran = 0; running = False
+    m = cfg['mutation']; killed = ran = 0; running = False; slow = set()
     if len(todo) > m['max_mutants']: unjudged.append(f"{len(todo)} mutants, over the {m['max_mutants']} one run judges: split the branch")
     else:      # always: the record checks and the shell lint need a checkout of the commit
         flat = {**{k: v for k, v in cfg.items() if k != 'mutation'}, **m}
@@ -228,9 +228,10 @@ def judge(api, o, gate):
             for x in out:
                 for f in x['survivors']: (found if f['what'] in m['block'] else listed).append(f)
                 found += x['blocking']; listed += x['listed']; killed += x['killed']; ran += x['run']
-                unjudged += [f"tests fail without any mutant: {t}" for t in x['baseline_failed']]
+                unjudged += [u for u in (f"tests fail without any mutant: {t}" for t in x['baseline_failed']) if u not in unjudged]
                 found += [dict(f, what='not run (no fast enough, passing test, or out of time): ' + f['what'], check='not-run') for f in x['not_run']]
-                if x['slow']: notes.append('test files too slow to run per mutant: ' + ', '.join(x['slow']))
+                slow |= set(x['slow'])
+            if slow: notes.append('test files too slow to run per mutant: ' + ', '.join(sorted(slow)))
             covered = sum(x['run'] + len(x['not_run']) for x in out)
             if covered != len(todo) or any(x['total'] != len(todo) for x in out): unjudged.append(f"the jobs answered for {covered} mutants of {len(todo)}: not all were judged")
     ok = [dict(f, reason=accept[f['id']]) for f in found if f['id'] in accept]

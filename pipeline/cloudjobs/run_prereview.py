@@ -95,9 +95,28 @@ def tests_for(path, tests, extra=()):
     return sorted({t for t, src in tests.items() if pat.search(src)} | {t for t in extra if t in tests})
 
 
+def kill_tagged(tag):
+    """SIGKILL every process that carries this run's mark: a test's daemon in its own session outlives its process group (159 of 252 mutants were lost to that)"""
+    for d in pathlib.Path('/proc').iterdir():
+        if not d.name.isdigit() or int(d.name) == os.getpid(): continue
+        try:
+            if tag.encode() in (d / 'environ').read_bytes().split(b'\0'): os.kill(int(d.name), signal.SIGKILL)
+        except OSError: pass
+
+
+def reap_as_init():
+    """the job program is process 1 of its container, so every orphan becomes its child and stays a zombie until waited for. The work goes on in a child; this one only reaps."""
+    if os.getpid() != 1: return
+    child = os.fork()
+    if not child: return
+    while True:
+        pid, status = os.wait()
+        if pid == child: os._exit(os.waitstatus_to_exitcode(status) & 255)
+
+
 def run_one(cmd, cwd, env, limit, user=None):
-    """-> 'pass' | 'fail' | 'timeout', seconds; the whole process group dies with it"""
-    t0 = time.time()
+    """-> 'pass' | 'fail' | 'timeout', seconds; the whole process group and every process carrying its mark die with it"""
+    t0 = time.time(); mark = f'YS_MUTANT_RUN={os.urandom(8).hex()}'; env = dict(env, YS_MUTANT_RUN=mark.split('=')[1])
     p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True, **(dict(user=user, group=user, extra_groups=[]) if user else {}))
     try: rc = p.wait(timeout=limit)
     except subprocess.TimeoutExpired: rc = None
@@ -105,6 +124,7 @@ def run_one(cmd, cwd, env, limit, user=None):
         try: os.killpg(p.pid, signal.SIGKILL)
         except ProcessLookupError: pass
         p.wait()
+        kill_tagged(mark)
     return ('timeout' if rc is None else 'pass' if rc == 0 else 'fail'), time.time() - t0
 
 
@@ -150,8 +170,8 @@ def mutation(repo, sha, todo, work, env, cfg, deadline, user=None, say=print):
 
     with concurrent.futures.ThreadPoolExecutor(workers) as pool:
         base = dict(pool.map(baseline, sorted({t for _, ts in todo for t in ts})))
-        bad = sorted(t for t, (v, _) in base.items() if v != 'pass')
-        slow = sorted(t for t, (v, s) in base.items() if v == 'pass' and s > cfg['slow_s'])
+        bad = sorted(t for t, (v, _) in base.items() if v == 'fail')
+        slow = sorted(t for t, (v, s) in base.items() if v == 'timeout' or (v == 'pass' and s > cfg['slow_s']))      # too slow to finish is slow, not broken
         for t, (v, s) in sorted(base.items()): say(f'baseline {t}: {v}, {s:.0f} s')
         jobs, unjudged = [], []
         for m, ts in todo:
@@ -342,4 +362,4 @@ def job():
     print('\n'.join(pack_result(res)), flush=True)
 
 
-if __name__ == '__main__': job()
+if __name__ == '__main__': reap_as_init(); job()
