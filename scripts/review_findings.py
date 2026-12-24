@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """The ledger of review findings, the folder ops/review_findings/ (Albert, 23 Dec 2026: "we implement a self-learning to ensure that we stop making the same mistakes").
 
-  python3 scripts/review_findings.py add REPORT.md --change ID [--source "early attack"] [--round N] [--lines N] [--date YYYY-MM-DD] [--dry-run]
+  python3 scripts/review_findings.py add REPORT.md --change ID [--source "early attack"] [--commit SHA] [--commit-date WHEN] [--round N]
+          [--lines N] [--date YYYY-MM-DD] [--dry-run]
       ID = the change that was reviewed, as STATED ([A-Za-z0-9._-]+, the same id review.py save code is given); nothing is guessed.
       --source: "gated review" (default) or "early attack". An early attack is not a review round: it needs no verdict line, no
       "REAL findings: N" line and has no round; its REAL rows still need a kind.
-      WHICH ROUND (main chat, 24 Dec 2026): a round is the reviewed COMMIT, read from the first line that begins "Reviewed commit:", "Reviewed:" or
-      "Commit reviewed:" (of a range a..b, the end b). Reports that name the same commit are parts of one round, whatever they are called; the round
-      FAILs if any part FAILs; a later commit is a later round, rounds are ordered by when their first report was written (the file's time).
-      --round decides only for a report that names no commit (default: the number in its name, ...review2; ...review = 1). A report whose NAME's
-      number is past the next round is refused until the earlier ones are added, unless --round states it; a change whose lowest stated number
-      is above 1 is left out of the first-pass figure.
+      WHICH ROUND (main chat, 24 Dec 2026): a round is the reviewed COMMIT. Reports of one commit are parts of one round, whatever they are
+      called; the round FAILs if any part FAILs or holds a REAL finding. Rounds are ordered by the commit's own committer date (read from git
+      at `add` and stored; the same date: by sha). No file time and no number in a file name decides anything.
+      The commit is read from the first line that begins "Reviewed commit:", "Reviewed:" or "Commit reviewed:" (of a range a..b, the end b).
+      --commit states it for a report that names none; --round N instead joins that report to round N, already in the ledger.
+      --commit-date states the date (YYYY-MM-DD[THH:MM], Albert's clock) of a commit git does not know; without it such a report is refused.
+      --date: the review's day (default: the commit's day; an early attack that names no commit needs it).
       --lines: code and test lines changed (default: counted with git from the reviewed commit; left empty, and said, when git cannot).
   python3 scripts/review_findings.py kinds           the list of kinds (ops/finding_kinds.yaml)
   python3 scripts/review_findings.py check [FOLDER]  the ledger reads and agrees with the overrides; with the folder of reports: no stored report was
@@ -21,7 +23,9 @@ kind, reason); it never replaces a kind of the list that the reviewer wrote. Eve
 
 The report: exactly one line "Verdict: PASS" or "Verdict: FAIL"; a line "REAL findings: N"; a table with the columns id, label (REAL / cosmetic /
 safe-but-noted; CLOSED or NOT CLOSED for an earlier finding; the column may carry the reviewer brief's long heading) and kind, then where and what (an optional column "caught by" names the existing check that should have). Every REAL row has a kind.
-A finding row's "prevention" is about that finding: "test:..." (exists), "planned: ..." (not built) or "reviewer only: ...". A KIND counts as
+A finding is counted ONCE, where it was first reported REAL: "NOT CLOSED (REAL)" is the earlier finding still open, "REAL, now CLOSED"
+one found and fixed; either is a new finding only when no other REAL row of the change has its id. A state cell is closed only when it says CLOSED,
+alone or with a note in brackets. A finding row's "prevention" is about that finding: "test:..." (exists), "planned: ..." (not built) or "reviewer only: ...". A KIND counts as
 prevented only through a row of record "prevention".
 Exit: 0 added (or this exact report is already there), 1 the report is refused, 2 the ledger or the list of kinds cannot be read. The numbers:
 scripts/review_stats.py. ONE FILE PER REVIEW REPORT (<report name>.csv; 0_seed.csv is the history), so parallel branches never edit the same
@@ -35,10 +39,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEDGER, KINDS, NOT_COUNTED = 'ops/review_findings', 'ops/finding_kinds.yaml', 'ops/review_not_counted.yaml'
 OVERRIDES = 'ops/review_overrides.yaml'
 NOTES = []      # what the last parse_report did not record, each named (add prints them)
-COLS = ['record', 'date', 'change', 'round', 'report', 'id', 'label', 'kind', 'verdict', 'lines', 'files', 'description', 'caught_by', 'prevention', 'sha', 'source', 'commit', 'written']
+COLS = ['record', 'date', 'change', 'round', 'report', 'id', 'label', 'kind', 'verdict', 'lines', 'files', 'description', 'caught_by', 'prevention', 'sha', 'source', 'commit', 'commit_date', 'date_from']
 SOURCES = ('gated review', 'early attack')
 OPEN = r'(?i)\bnot (closed|fixed)\b|^(still open|partly|partially|open|changed|reopened|unfixed)\b'
 LABELS = {'real': 'REAL', 'cosmetic': 'cosmetic', 'safe-but-noted': 'safe-but-noted'}
+AGAIN = ('still-open', 'fixed-REAL')      # REAL, and possibly a finding already counted
+REALS = ('REAL', *AGAIN)
 CODE = ('.py', '.sh', '.yml', '.yaml', '.js', '.jq', '.toml')
 RECORDS = ('memory/', 'learning/', 'sessions/', 'evals/', 'docs/reviews/', 'records/')
 
@@ -83,12 +89,13 @@ def read_file(f, ids):
             datetime.date.fromisoformat(r['date'])
             if r['record'] != 'prevention' and r['source'] not in SOURCES: raise ValueError('unknown source')
             gated = r['source'] == 'gated review'
+            if r['record'] == 'review' and gated and not (r['commit'] and r['commit_date'] and r['date_from'] in ('git', 'stated')): raise ValueError('a gated review needs the reviewed commit, its date and where the date is from')
             if r['record'] != 'prevention' and (not r['change'] or not r['report'] or (int(r['round']) < 1 if gated else r['round'])): raise ValueError('needs change, report and, for a gated review only, a round')
             if r['record'] == 'review':
                 if r['verdict'] not in (('PASS', 'FAIL') if gated else ('',)): raise ValueError('a gated review is PASS or FAIL, an early attack has no verdict')
                 if r['lines']: int(r['lines'])
             elif r['record'] == 'finding':
-                if r['label'] not in LABELS.values() or (r['kind'] not in ids and (r['kind'] or r['label'] == 'REAL')): raise ValueError('a finding row needs a label and, when REAL, a kind of the list')
+                if r['label'] not in (*LABELS.values(), *AGAIN) or (r['kind'] not in ids and (r['kind'] or r['label'] in REALS)): raise ValueError('a finding row needs a label and, when REAL, a kind of the list')
             elif r['record'] == 'prevention':
                 if r['kind'] not in ids or not r['prevention']: raise ValueError('a prevention row needs a kind and what prevents it')
             else: raise ValueError('unknown record')
@@ -155,14 +162,17 @@ def label_of(cell):
 
 
 def state_of(cell):
-    """What a row's own label or state cell says: 'REAL', 'cosmetic', 'safe-but-noted', 'CLOSED', 'OPEN' (an earlier finding still open) or None."""
+    """What a row's own label or state cell says: 'REAL', 'cosmetic', 'safe-but-noted', 'CLOSED', 'OPEN' (an earlier finding still open),
+    'still-open' / 'fixed-REAL' (REAL, and possibly counted before) or None."""
     c = cell.strip('*` ')
-    if re.search(r'\bnow CLOSED\b', c) and not re.search(r'(?i)\bnot now\b', c): return 'CLOSED'      # "REAL (money), now CLOSED": the report does not count it
-    if label_of(cell): return label_of(cell)
     still = re.search(OPEN, c)
-    if re.search(r'\bNEW LABEL: \**REAL\b', c) or (still and re.search(r'\bREAL\b', c)): return 'REAL'      # "NOT CLOSED (REAL)": the reviewer counts it
+    if re.search(r'\bNEW LABEL: \**REAL\b', c): return 'REAL'
+    if still and re.search(r'\bREAL\b', c): return 'still-open'
+    label = label_of(cell)
+    if label: return 'fixed-REAL' if label == 'REAL' and re.search(r'\bnow CLOSED\b', c) else label
     if still: return 'OPEN'
-    return 'CLOSED' if re.match(r'(CLOSED|LISTED)\b(?!\s*\?)', c) else None      # LISTED: a known limit on a page, not a new finding
+    if re.fullmatch(r'CLOSED\**(\s*\((?![^)]*(?i:not|open|but|real))[^)]*\))*\.?', c): return 'CLOSED'
+    return 'OPEN' if re.match(r'(CLOSED|LISTED)\b', c) else None      # "CLOSED, but ..." is not closed
 
 
 def overrides(root=ROOT):
@@ -189,26 +199,61 @@ def reviewed_commit(text):
 def same_commit(a, b): return bool(a and b) and (a.startswith(b) or b.startswith(a))
 
 
+def utc(when): return when.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def git_commit(commit, root=ROOT):
+    """-> (full sha, committer date in UTC) as git knows it, or None."""
+    try: r = subprocess.run(['git', 'log', '-1', '--format=%H %cI', f'{commit}^{{commit}}', '--'], cwd=root, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired): return None
+    if r.returncode or not r.stdout.strip(): return None
+    sha, when = r.stdout.split()
+    return sha, utc(datetime.datetime.fromisoformat(when))
+
+
+def stated_date(text):
+    try: when = datetime.datetime.fromisoformat(text)
+    except ValueError: raise Refused(f'--commit-date {text} is not YYYY-MM-DD[THH:MM]')
+    return utc(when if when.tzinfo else when.replace(tzinfo=clock.TZ))
+
+
 def numbered(rows):
-    """A copy of the rows with 'round' = the round's place in its change. A round = the reports of one reviewed commit; a report with no commit
-    joins by its stated number. Rounds are ordered by their first report."""
-    groups = collections.defaultdict(list)      # change -> [{commit, stated, first, reports}]
-    heads = sorted((r for r in rows if r['record'] == 'review' and r['source'] == 'gated review'), key=lambda r: not r['commit'])
-    for r in heads:
-        n, when = int(r['round']), r['written'] or r['date']
-        g = next((g for g in groups[r['change']] if (same_commit(g['commit'], r['commit']) if r['commit'] else g['stated'] == n)), None)
-        if g is None: groups[r['change']].append(g := dict(commit=r['commit'], stated=n, first=when, reports=set()))
-        g['first'], g['stated'] = min(g['first'], when), min(g['stated'], n); g['reports'].add(r['report'])
-    place = {(c, rep): k for c, gs in groups.items() for k, g in enumerate(sorted(gs, key=lambda g: (g['first'], g['stated'])), 1) for rep in g['reports']}
+    """A copy of the rows with 'round' = the round's place in its change. A round = the reports of one reviewed commit; rounds are ordered by
+    the commit's stored committer date, then sha. Nothing else decides."""
+    groups = collections.defaultdict(list)      # change -> [{commit, when, reports}]
+    for r in sorted((r for r in rows if r['record'] == 'review' and r['source'] == 'gated review'), key=lambda r: (r['commit_date'], r['commit'])):
+        g = next((g for g in groups[r['change']] if same_commit(g['commit'], r['commit'])), None)
+        if g is None: groups[r['change']].append(g := dict(commit=r['commit'], reports=set()))
+        g['reports'].add(r['report'])
+    place = {(c, rep): k for c, gs in groups.items() for k, g in enumerate(gs, 1) for rep in g['reports']}
     return [dict(r, round=place.get((r['change'], r['report']), r['round'])) if r.get('source') == 'gated review' and r['record'] != 'prevention' else dict(r) for r in rows]
 
 
-def headless(rows):
-    """Changes whose first review is not held: their lowest STATED round is above 1."""
-    low = {}
-    for r in rows:
-        if r['record'] == 'review' and r['source'] == 'gated review': low[r['change']] = min(int(r['round']), low.get(r['change'], 99))
-    return sorted(c for c, n in low.items() if n != 1)
+def against_numbers(rows):
+    """A cross-check only: changes where the commit order runs against the numbers in the report names, or whose first round is numbered above 1."""
+    by = collections.defaultdict(list)
+    for r in numbered(rows):
+        if r['record'] != 'review' or r['source'] != 'gated review': continue
+        m = re.search(r'review(\d*)', r['report'])
+        if m: by[r['change']].append((int(r['round']), int(m[1] or 1), r['report']))
+    out = []
+    for change, seq in sorted(by.items()):
+        seq.sort()
+        bad = next((f'{a[2]} is round {a[0]}, {b[2]} round {b[0]}' for a in seq for b in seq if a[0] < b[0] and a[1] > b[1]), None)
+        if not bad and seq[0][0] == 1 and min(n for k, n, _ in seq if k == 1) > 1: bad = f'{seq[0][2]} is the first round held: an earlier report may be missing'
+        if bad: out.append(f'{change} ({bad})')
+    return 'Commit order against the numbers in report names (a cross-check, nothing is changed by it): ' + ('; '.join(out) or 'none')
+
+
+def distinct(rows):
+    """-> (the REAL findings, each once; the number of rows that report one). A finding still open or fixed counts where no REAL row of its
+    change has its id."""
+    real = [r for r in rows if r['record'] == 'finding' and r['label'] == 'REAL']
+    again = [r for r in rows if r['record'] == 'finding' and r['label'] in AGAIN]
+    seen, out = {(r['change'], r['id']) for r in real}, []
+    for r in sorted(again, key=lambda r: (int(r['round'] or 0), r['date'])):
+        if (r['change'], r['id']) not in seen: out.append(r); seen.add((r['change'], r['id']))
+    return real + out, len(real) + len(again)
 
 
 def parse_report(path, root=ROOT, source='gated review'):
@@ -223,7 +268,7 @@ def parse_report(path, root=ROOT, source='gated review'):
     verdict = said[0].split()[1] if gated else ''
     counts = {int(n) for n in re.findall(r'(?im)^\W*REAL findings[ \t*_]*:[ \t*_]*(\d+)', text)}
     if len(counts) > 1 or (gated and not counts): raise Refused('needs a line "REAL findings: N" (one number)')
-    found, seen, still, closed, unknown, used = [], set(), [], [], [], set()
+    found, seen, still, closed, unknown, used, clash = [], set(), [], [], [], set(), []
     stated = {row: v[0] for (rep, row), v in overrides(root).items() if rep == pathlib.Path(path).stem}
     NOTES.clear()
     for head, rows in tables(text):
@@ -254,18 +299,19 @@ def parse_report(path, root=ROOT, source='gated review'):
             raw = get(kc).strip('*` ')
             kind = names.get(norm(raw), '') if raw else ''
             if fid in stated:
-                if kind and kind != stated[fid]: raise Refused(f'finding {fid}: the report names the kind "{raw}"; {OVERRIDES} does not replace a kind of the list')
+                if kind: raise Refused(f'finding {fid}: the report names the kind "{raw}"; {OVERRIDES} does not replace or restate a kind of the list')
                 kind = raw = stated[fid]
                 used.add(fid)
-            if raw and not kind and label != 'REAL': unknown.append(f'{fid} "{raw}"')
-            if label == 'REAL' and not kind: raise Refused(f'finding {fid}: a REAL row needs a kind' + (f', and "{raw}" is not one' if raw else '') + f'. {listing}')
+            if raw and not kind and label not in REALS: unknown.append(f'{fid} "{raw}"')
+            if label in REALS and not kind: raise Refused(f'finding {fid}: a REAL row needs a kind' + (f', and "{raw}" is not one' if raw else '') + f'. {listing}')
             rest = [x for k, x in enumerate(c) if k not in (at, kc, ic if ic is not None else 0, wc, cc) and x]
             where = get(wc)
             files = re.findall(r'(?<![\w/.-])((?:[\w.-]+/)*[\w-]+\.(?:py|sh|yml|yaml|md|json|csv|jsonl|txt)|\.githooks/[\w-]+)', where)
             found.append(dict(id=fid, label=label, kind=kind, files=';'.join(dict.fromkeys(files)), description=max(rest, key=len, default=where)[:240], caught_by=get(cc) or 'not said'))
         if rows and not any(labelled): NOTES.append(f'a table with no label in any row was not read as findings ({len(rows)} rows, columns: {", ".join(head)[:80]})')
-    real = sum(f['label'] == 'REAL' for f in found)
-    if counts and real not in counts: raise Refused(f'"REAL findings: {counts.pop()}" but the tables hold {real} REAL row(s): every REAL finding is a table row')
+    n = collections.Counter(f['label'] for f in found)
+    open_now, every = n['REAL'] + n['still-open'], sum(n[k] for k in REALS)      # a report's own line may or may not count what it saw fixed
+    if counts and not counts & {open_now, every}: raise Refused(f'"REAL findings: {counts.pop()}" but the tables hold {open_now} open REAL row(s): every REAL finding is a table row')
     if not gated and not found: raise Refused('no finding row in any table: nothing to record')
     if set(stated) - used: raise Refused(f'{OVERRIDES} names rows this report does not have: {", ".join(sorted(set(stated) - used))}')
     if verdict == 'PASS' and still: raise Refused(f'"Verdict: PASS" with earlier findings not closed: {", ".join(still)}')
@@ -273,7 +319,7 @@ def parse_report(path, root=ROOT, source='gated review'):
     if still: NOTES.append('rows still open from an earlier report, not recorded again: ' + ', '.join(still))
     if used: NOTES.append(f'kinds from {OVERRIDES}: {", ".join(sorted(used))}')
     if unknown: NOTES.append('kind not in the list, stored with no kind: ' + ', '.join(unknown))
-    if verdict == 'PASS' and real: raise Refused('"Verdict: PASS" with REAL findings')
+    if verdict == 'PASS' and open_now: raise Refused('"Verdict: PASS" with REAL findings')
     return verdict, found
 
 
@@ -297,7 +343,7 @@ def change_name(change):
     return change
 
 
-def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, source='gated review'):
+def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, source='gated review', commit=None, commit_date=None):
     """-> a line saying what happened."""
     path = pathlib.Path(report)
     change = change_name(change)
@@ -318,43 +364,51 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
             if mine[0]['change'] != change: raise Refused(f'{path.stem} is in the ledger under the change {mine[0]["change"]}, not {change}')
             if mine[0]['sha'] in (sha, ''): return f'{path.stem} is already in the ledger: nothing added'
             raise Refused(f'the ledger already holds another report called {path.stem}: give this one its own name')
-        date = date or clock.today().isoformat()
+        gated = [r for r in rows if r['record'] == 'review' and r['change'] == change and r['source'] == 'gated review']
+        named = reviewed_commit(path.read_text(errors='replace'))
+        if named and commit and not same_commit(named, commit.lower()): raise Refused(f'{path.stem} names the commit {named}; --commit is for a report that names none')
+        commit, date_from = (named or (commit or '').lower()), ''
+        if commit and not re.fullmatch(r'[0-9a-f]{7,40}', commit): raise Refused(f'--commit {commit} is not a sha of 7 to 40 characters')
+        held, when = numbered(gated), ''
+        part = None
+        if rnd is not None:
+            if commit: raise Refused(f'{path.stem} has a reviewed commit ({commit}): that decides its round, no --round')
+            part = next((r for r in held if int(r['round']) == rnd), None)
+            if not part: raise Refused(f'--round {rnd} joins a round the ledger holds, and {change} has {len({r["round"] for r in held})}: give --commit SHA')
+        elif commit: part = next((r for r in rows if r['record'] == 'review' and r['commit_date'] and same_commit(r['commit'], commit)), None)
+        if part:
+            if commit_date: raise Refused(f'the date of that commit is held already ({part["commit_date"]}): no --commit-date')
+            commit, when, date_from = part['commit'], part['commit_date'], part['date_from']
+        elif commit:
+            known = git_commit(commit, root)
+            if known:
+                if commit_date: raise Refused(f'git knows {commit}: its date is read from git, no --commit-date')
+                (commit, when), date_from = known, 'git'
+            elif commit_date: when, date_from = stated_date(commit_date), 'stated'
+            else: raise Refused(f'git does not know the commit {commit}: fetch it, or state --commit-date YYYY-MM-DD[THH:MM]')
+        elif commit_date: raise Refused(f'{path.stem} names no commit: --commit-date goes with --commit')
+        elif source == 'gated review': raise Refused(f'{path.stem} names no reviewed commit: give --commit SHA (or --round N for a part of a round the ledger holds)')
+        if not date:
+            if not when: raise Refused(f'{path.stem} names no commit: state the day of the review with --date')
+            date = datetime.datetime.fromisoformat(when.replace('Z', '+00:00')).astimezone(clock.TZ).date().isoformat()
         try: datetime.date.fromisoformat(date)
         except ValueError: raise Refused(f'--date {date} is not YYYY-MM-DD')
-        gated = [r for r in rows if r['record'] == 'review' and r['change'] == change and r['source'] == 'gated review']
-        commit = reviewed_commit(path.read_text(errors='replace'))
-        written = datetime.datetime.fromtimestamp(path.stat().st_mtime, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')
+        rnd = ''
         if source == 'gated review':
-            held = numbered(gated)
-            part = next((r for r in gated if same_commit(r['commit'], commit)), None)
-            count = len({r['round'] for r in held})
-            named = re.search(r'review(\d*)([a-z]?)(_\w+)?$', path.stem)
-            number = int(named[1] or 1) if named and (named[1] or not named[2]) else None
-            missing = f'but the ledger holds {count} earlier round(s) of {change}: add the missing report first, or state --round'
-            if part:
-                if commit and rnd is not None: raise Refused(f'{path.stem} reviews the commit of {part["report"]}, so it is part of that round: no --round')
-                rnd = int(part['round'])
-            elif commit:
-                if rnd is None:
-                    if number is None and not gated: raise Refused(f'{path.stem} does not say which round it is: give --round N')
-                    if number is not None and number > count + 1: raise Refused(f'{path.stem} names review {number}, {missing}')
-                    rnd = max([int(r['round']) for r in gated], default=0) + 1
-            elif rnd is None:
-                if number is None: raise Refused(f'{path.stem} does not say which round it is: give --round N')
-                rnd = number
-                sibling = (named[2] or named[3]) and any(int(r['round']) == rnd and part_of(r['report']) == part_of(path.stem) for r in gated)
-                if not sibling and rnd != max([int(r['round']) for r in gated], default=0) + 1: raise Refused(f'{path.stem} names review {rnd}, {missing}')
-        if source != 'gated review': rnd = ''
-        elif rnd < 1: raise Refused('--round starts at 1')
+            me = dict(record='review', change=change, report=path.stem, source=source, commit=commit, commit_date=when, round=0)
+            rnd = next(r['round'] for r in numbered(gated + [me]) if r['report'] == path.stem)      # said as it will be counted
         lines = count_lines(path, root) if lines is None else str(lines)
-        base = dict(date=date, change=change, round=rnd, report=path.stem, source=source, commit=commit, written=written)
+        base = dict(date=date, change=change, round=rnd, report=path.stem, source=source, commit=commit, commit_date=when, date_from=date_from)
         new = [dict(base, record='review', verdict=verdict, lines=lines, sha=sha)] + [dict(base, record='finding', **f) for f in found]
         mine = [x for x in overrides(root) if x[0] == path.stem]
-        if rnd != '': rnd = next(r['round'] for r in numbered(gated + new[:1]) if r['report'] == path.stem)      # said as it will be counted
         if not dry: append_rows(new, root, note=f'kinds of {", ".join(sorted(x[1] for x in mine))} are stated in {OVERRIDES}, not by the report' if mine else '')
-    real = sum(f['label'] == 'REAL' for f in found)
+    real = sum(f['label'] in REALS for f in found)
     what = f'round {rnd}, {verdict}' if verdict else source
-    return f'{"would add" if dry else "added"}: {change} {what}, {real} REAL, {len(found)} finding row(s), ' + (f'{lines} changed line(s)' if lines else 'changed lines NOT counted (give --lines)') + ''.join(f'\n  {n}' for n in NOTES)
+    check_line = against_numbers([r for r in rows + new if r['record'] == 'review' and r['change'] == change])
+    said = f'{"would add" if dry else "added"}: {change} {what}, {real} REAL row(s), {len(found)} finding row(s), ' + (f'{lines} changed line(s)' if lines else 'changed lines NOT counted (give --lines)')
+    if date_from == 'stated': said += f'\n  the date of commit {commit} is STATED ({when}), not read from git'
+    if not check_line.endswith(': none'): said += f'\n  {check_line}'
+    return said + ''.join(f'\n  {n}' for n in NOTES)
 
 
 def not_counted(root=ROOT):
@@ -380,7 +434,9 @@ def check(folder=None, root=ROOT):
     rows = read_rows(root)
     heads = [r for r in rows if r['record'] == 'review']
     said, faults = override_line(rows, root)
-    if folder is None: return faults, f'{len(rows)} rows read; {said}; reports not compared (give the folder they are in)'
+    found, m = distinct(rows)
+    said = f'{len(found)} distinct real findings ({m} rows); {said}\n  {against_numbers(rows)}\n '
+    if folder is None: return faults, f'{len(rows)} rows read; {said} reports not compared (give the folder they are in)'
     folder = pathlib.Path(folder)
     if not folder.is_dir(): raise Unreadable(f'{folder} is not a folder')
     gone = 0
@@ -391,15 +447,11 @@ def check(folder=None, root=ROOT):
     known = {r['report'] for r in heads} | set(not_counted(root) or {})
     every = sorted(f for f in folder.iterdir() if f.is_file() and f.suffix.lower() == '.md')
     # by what a file holds, and by its name as well: an early attack may hold none of these lines
-    looks = lambda f: re.search(r'(?i)(review|attack|confirm)', f.stem) or re.search(r'(?im)^\W*(Area|Verdict|REAL findings|REAL open)\b[ \t*_]*:', f.read_text(errors='replace'))
+    holds = lambda t: re.search(r'(?im)^\W*(Area|Verdict|REAL findings|REAL open)\b[ \t*_]*:', t) or re.search(r'(?m)^\|.*\|[ \t*`]*REAL\b[^|]{0,40}\|', t)      # or a table row labelled REAL
+    looks = lambda f: re.search(r'(?i)(review|attack|confirm)', f.stem) or holds(f.read_text(errors='replace'))
     seen = [f for f in every if looks(f)]
     faults += [f'{f.name} is neither in the ledger nor listed in {NOT_COUNTED}' for f in seen if f.stem not in known]
     return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone} report(s) compared, {gone} not in {folder} (not compared); {len(every) - len(seen)} other .md file(s) there not taken for reports'
-
-
-def part_of(name):
-    """Only for reports that name no commit: review2a, review2b and review2_confirm_X are parts of review2."""
-    return re.sub(r'(review\d*)[a-z]?(_\w+)?$', r'\1', name)
 
 
 def main(a):
@@ -417,7 +469,7 @@ def main(a):
             opt, rest, i = {}, [], 1
             while i < len(a):
                 if a[i] == '--dry-run': opt['dry'] = True
-                elif a[i] in ('--change', '--round', '--lines', '--date', '--source') and i + 1 < len(a): opt[a[i][2:]] = a[i + 1]; i += 1
+                elif a[i] in ('--change', '--round', '--lines', '--date', '--source', '--commit', '--commit-date') and i + 1 < len(a): opt[a[i][2:]] = a[i + 1]; i += 1
                 elif a[i].startswith('--'): raise Refused(f'unknown or incomplete option {a[i]}')
                 else: rest.append(a[i])
                 i += 1
@@ -426,7 +478,7 @@ def main(a):
                 if k in opt:
                     if not opt[k].isdigit(): raise Refused(f'--{k} is a whole number')
                     opt[k] = int(opt[k])
-            print(add(rest[0], opt['change'], opt.get('round'), opt.get('lines'), opt.get('date'), opt.get('dry', False), source=opt.get('source', 'gated review')))
+            print(add(rest[0], opt['change'], opt.get('round'), opt.get('lines'), opt.get('date'), opt.get('dry', False), source=opt.get('source', 'gated review'), commit=opt.get('commit'), commit_date=opt.get('commit-date')))
             return 0
         print(__doc__); return 0 if a[:1] in (['-h'], ['--help']) else 1
     except Refused as e: print(f'review_findings: REFUSED: {e}', file=sys.stderr); return 1
