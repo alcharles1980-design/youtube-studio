@@ -22,13 +22,15 @@ and `LEGIBILITY` lines to `map.md`. They apply to videos with `visuals/image_not
   or changed pictures. Results are cached in `.cache/` on this machine: on another machine, run the pack first.
 - OCR workers: `YS_OCR_WORKERS`, else every CPU the process may use. A cloud pictures run keeps the readings in the
   dataset (`cache/ocr_pictures/`, by picture sha) for the next job and sends them back in `pack/ocr_cache/`, which
-  `contract_check` reads here. Note-match and scene results of a cloud run are not copied into this machine's `.cache/`.
+  `contract_check` reads here. Note-match scores and scene embeddings come back the same way (`pack/note_cache/`,
+  `pack/scene_cache/`; unit-tested, not yet seen in a real cloud run). One pictures run makes 1 dataset commit (result,
+  log, pack and caches together).
 - **The cloud pack is the record for every picture check; a local run is for development only and its verdicts are never
   used for a gate (main chat, 24 Dec 2026).** Thresholds unchanged. Cloud and this machine score the same pictures a
   little differently even on one onnxruntime (SpaceX: cloud 18 mismatches / 28 doubtful, 3 runs alike; local 21 / 33).
 - A complete cloud pack is copied to `WORK/pictures_cloud_<video>_<commit>/` with a `cloud_pack.json` marker and its OCR
   readings, note-match scores and scene embeddings. For videos dated 2026-12-23 or later `contract_check`, `plan_gate` at
-  render and the newest-pack lookup read only these. Not yet covered: `review.py launch --attach` does not check where an
+  render and the newest-pack lookup read only these. A video dated before 2026-12-23 still reads a local pack; contract_check then adds a WARN line with the words "development only: the cloud pack is the record". Not yet covered: `review.py launch --attach` does not check where an
   attached file came from, and `precheck.py`'s single-tool rows (e.g. `text_fit.py`) still read local results.
 - LEGIBILITY evidence: three cloud runs of one pack measured the same page; it has NOT been compared with a local
   measurement (the last local SpaceX pack had no LEGIBILITY line), so its cloud verdicts are not independently confirmed.

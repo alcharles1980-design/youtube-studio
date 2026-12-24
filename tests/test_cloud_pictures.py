@@ -340,6 +340,19 @@ def test_gates_read_only_a_cloud_pack_of_a_strict_video():
         finally: undo()
 
 
+def test_an_older_video_reading_a_local_pack_is_warned():
+    import contract_check as cc
+    with Sandbox() as d:
+        older = video(d, '2026-12-01-t'); (older / 'visuals').mkdir(exist_ok=True); [(older / 'visuals' / n).write_text('') for n in ('spec.py', 'panels.py')]; local = d / 'WORK/pictures_r2'; local.mkdir(parents=True); (local / 'frame_fill.txt').write_text(f'video: {older.name}\n')
+        undo = patched(cc, 'WORK_DIR', d / 'WORK')
+        try:
+            got = []; cc.check_frame_variety(older, lambda l, m: got.append((l, m)))
+            assert any(l == 'WARN' and pic_common.LOCAL_NOTE in m for l, m in got), got
+            (local / pic_common.MARKER).write_text('{}'); got = []; cc.check_frame_variety(older, lambda l, m: got.append((l, m)))
+            assert not any(pic_common.LOCAL_NOTE in m for _, m in got), got
+        finally: undo()
+
+
 def test_placing_a_pack_is_all_or_nothing_and_safe_to_repeat():
     with Sandbox() as d:
         name = '2026-12-25-t'; out = d / f'WORK/pictures_cloud_{name}_aaaaaaaa'

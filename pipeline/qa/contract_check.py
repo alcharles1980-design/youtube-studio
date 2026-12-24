@@ -86,6 +86,7 @@ claims.yaml (in the video's folder; template: content/_template/claims.yaml):
       kind: own
       calc: "(c01 / c02) ** (1 / 58) - 1"    worked out again by this tool from the rows it names
       value: 0.17"""
+import functools
 import ast, datetime, hashlib, json, operator, pathlib, re, runpy, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -793,6 +794,9 @@ def check_frame_variety(v, add):
     if (here / 'frame_fill.py').exists():
         pack = newest_pack(v); mine = pack / 'frame_fill.txt' if pack else None
         if not mine: add('FAIL' if r17_video(v) else 'WARN', f'FRAME: no cloud pictures pack with a frame_fill.txt for this video yet (python3 pipeline/cloud_checks.py pictures content/{v.name} --commit <pushed sha>)'); return
+        import pic_common
+        if not (mine.parent / pic_common.MARKER).is_file():                                        # only videos older than the cloud rule get here
+            add('WARN', f'PICTURES: {mine.parent.name} is a local pack ({pic_common.LOCAL_NOTE}); this older video\'s PACE, FRAME, MOTION, TEXTFIT and LEGIBILITY lines may rest on it')
         rows = mine.read_text().splitlines()[1:]; bad = [r for r in rows if r.startswith('FAIL FRAME-FILL ')]
         for r in bad[:6]: add('FAIL', 'FRAME ' + r.replace('FAIL FRAME-FILL ', '', 1)[:200])
         if len(bad) > 6: add('FAIL', f'FRAME: and {len(bad) - 6} more stills over the limit: {mine.parent.name}/frame_fill.txt')
@@ -1142,12 +1146,17 @@ def check_picture_content(v, add):
             if s == 'PASS': add('PASS', t[:230])
 
 
+def gated(check):
+    """check(folder, ...) reading only what a gate may read (pic_common.gate)"""
+    @functools.wraps(check)                      # inspect.getsource(main) still reads main's own body
+    def inner(folder, *a, **k):
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import pic_common
+        with pic_common.gate(folder): return check(folder, *a, **k)
+    return inner
+
+
+@gated
 def main(folder, stage='render', as_json=False):
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import pic_common
-    with pic_common.gate(folder): return judge(folder, stage, as_json)
-
-
-def judge(folder, stage='render', as_json=False):
     v = pathlib.Path(folder).resolve(); out = []
     add = lambda lvl, msg: out.append((lvl, msg)) if (lvl, msg) not in out else None
     spoken, _, raw = read_script(v / 'script.md')
