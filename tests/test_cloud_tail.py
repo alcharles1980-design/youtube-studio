@@ -1003,7 +1003,8 @@ def remedy_case(c, v, w, h, b):
         (v / 'media.json').write_text(json.dumps(dict(repo_id=C.REPO, folder='videos/<this folder name>/', files={}))); return renders(h, b), None, ('still has the placeholder folder',)
     if c == 'words: a repo_id that is a number':
         (v / 'media.json').write_text(json.dumps(dict(repo_id=7, folder='videos/x/', files={}))); return renders(h, b), None, ('is not a dataset name (7)',)
-    if c == 'words: a new mix, its plain hook a plain string and not here': listed_as(v, {'voice/hook.wav': 'the hook', 'voice/body.wav': entry(b)}); other(mix); h.unlink(); return renders(mix, b), None
+    if c == 'words: a new mix, its plain hook a plain string and not here':      # the sentence says why no command is printed; it does not say that none could exist (a command naming a hook.wav from another folder would be taken)
+        listed_as(v, {'voice/hook.wav': 'the hook', 'voice/body.wav': entry(b)}); other(mix); h.unlink(); return renders(mix, b), None, ('No command is printed for it: with the mix listed alone a full render would still stop', '!No command can list it')
     if c == 'words: film, its file is gone and the video folder has none of that name': listed_as(v, {'voice/hook.wav': entry(h)}); b2 = move(b, run); ask = film({'hook': h, 'body': b2}); b2.unlink(); return ask, None
     if c == 'words: unnamed mix that is not here': listed_as(v, {'voice/hook_mix.wav': 'the mix', 'voice/hook.wav': 'the hook'}); return refusal(), None
     if c == 'words: mix with a sum, plain hook a string and not here': listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/hook.wav': 'the hook'}); h.unlink(); return refusal(), None

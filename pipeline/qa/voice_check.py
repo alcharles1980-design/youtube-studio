@@ -158,7 +158,8 @@ def remedy(video, files, lead='List it first', then='', film=False):
         if plain.is_file():
             if listed_sha(video, 'hook.wav') != sha256(plain): need.append(plain)
         elif 'voice/hook.wav' in listed and not listed_sha(video, 'hook.wav'):
-            return f'No command can list it while media.json names voice/hook.wav without a usable sha256 and no hook.wav lies beside {f}: put the plain hook.wav of this voice there, or delete the voice/hook.wav entry from media.json, then run this again.'
+            return (f'No command is printed for it: with the mix listed alone a full render would still stop, because media.json names voice/hook.wav without a usable sha256 and no hook.wav lies beside {f} '
+                    f'(a mix is listed with the plain hook beside it; nothing shows that a hook.wav in another folder is this voice). Put the plain hook.wav of this voice there, or delete the voice/hook.wav entry from media.json, then run this again.')
     plan = list_plan(video, need)
     if plan['code'] == 'mix':
         return ('No command can list it while media.json lists hook_mix.wav and nothing shows that this hook.wav is another voice: if this voice has no effects mix, delete the voice/hook_mix.wav entry from media.json'
