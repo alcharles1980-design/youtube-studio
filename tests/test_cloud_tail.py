@@ -698,6 +698,21 @@ def test_a_job_that_dies_between_two_polls_still_hands_over_its_first_version():
             try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
             except CT.TailFailed as e: msg = str(e)
         assert 'FIRST VERSION READY' in out.getvalue() and (w / 'phone-720p.mp4').exists() and 'The first version (phone copy and checks) is in the work folder' in msg, msg
+        assert 'The job has ended: there is no upload copy.' in out.getvalue() and 'Still waiting for the upload copy' not in out.getvalue(), out.getvalue()[-1500:]
+    v, w, h, b = fixture()
+    with World(stage='ERROR') as W:
+        real = W.api.run_job_body
+
+        def died_too(key): real(key); (W.d / f'hub/tail/{key}/result.json').unlink()
+
+        def away(repo, path, **k):
+            if path.endswith('first.json'): raise OSError('the hub is away')
+            return W.api.hf_hub_download(repo, path, **k)
+        W.api.run_job_body = died_too; out = io.StringIO()
+        with Patched((C, '_hf_download', away)), contextlib.redirect_stdout(out):
+            try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
+            except CT.TailFailed: pass
+        assert 'could not be fetched yet (OSError' in out.getvalue() and 'trying again' not in out.getvalue(), out.getvalue()[-1500:]
 
 
 def test_a_refused_listing_in_the_job_is_tried_again():
@@ -757,8 +772,10 @@ def test_a_listed_mix_that_names_no_bytes_is_refused_by_name():
     v, w, h, b = fixture()
     for files in ({'voice/hook_mix.wav': 'the mix'}, {'voice/hook_mix.wav': {'sha256': 'aa'}, 'voice/hook.wav': 'the hook'}, {'voice/hook_mix.wav': {'what': 'no sum'}}):
         m = json.loads((v / 'media.json').read_text()); m['files'] = files; (v / 'media.json').write_text(json.dumps(m))
-        try: voice_check.pick_narration(v, w, 'hook', download=False); assert False, files
-        except SystemExit as e: assert 'without a sha256' in str(e) and 'cloud_tail.py narration' in str(e), e
+        for where in (v, pathlib.Path(tempfile.mkdtemp())):      # with a plain hook on this machine, and with none (it would be fetched past the unnamed mix)
+            if where != v: shutil.copy(v / 'media.json', where / 'media.json')
+            try: voice_check.pick_narration(where, None, 'hook', download=False); assert False, (files, where)
+            except SystemExit as e: assert 'without a sha256' in str(e) and 'cloud_tail.py narration' in str(e), e
     m['files'] = {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'}; (v / 'media.json').write_text(json.dumps(m))      # no mix: strings are still read (the Buffett video)
     assert voice_check.pick_narration(v, w, 'hook', download=False) == h
 
@@ -770,6 +787,20 @@ def test_the_narration_command_replaces_other_bytes_on_the_dataset_path():
         (W.d / f'hub/videos/{v.name}/voice/body.wav').write_bytes(b'another narration')      # the dataset path holds other bytes than the list says
         CT.publish_narration(W.api, v, [h, b])
         assert CT.sha256(W.d / f'hub/videos/{v.name}/voice/body.wav') == CT.sha256(b)
+
+
+def test_a_second_call_on_a_work_folder_in_use_and_changed_code_are_refused():
+    v, w, h, b = fixture()
+    with World() as W:
+        with C.locked(w) as got:
+            assert got
+            try: W.run(v, w, h, b); assert False, 'ran beside another cloud call'
+            except CT.TailFailed as e: assert 'another cloud call is using' in str(e)
+        def changed(commit): raise CT.NotReady('uncommitted changes under pipeline/')
+        with Patched((CT, '_clean_code', changed)):      # filming took an hour: the code is looked at again before the tail
+            try: W.run(v, w, h, b); assert False, 'ran with changed code'
+            except CT.NotReady: pass
+        assert not W.api.launched and not W.api.uploaded and not W.ledger.exists()
 
 
 def test_the_setup_of_the_job_is_never_silent():

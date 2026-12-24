@@ -270,6 +270,7 @@ def watcher(api, video, work, key, narration):
     state = dict(first=False, minute=0)
 
     def watch(rec, waited):
+        ended = rec.get('stage') in paidjob.TERMINAL      # the last look at a job that has ended: nothing is waited for or tried again
         try:
             if not state['first'] and f'tail/{key}/first.json' in {f.path for f in _tree(api, f'tail/{key}')}:
                 doc = json.loads(_get(api, f'tail/{key}/first.json', work / '_tail').read_text())
@@ -279,8 +280,8 @@ def watcher(api, video, work, key, narration):
                     state['first'] = True
                     print('\n'.join(l for l in doc.get('log', '').splitlines() if not l.startswith('TAIL: still')), flush=True)
                     checks = {0: 'every check passed', 1: 'a check FAILED (above): do not send'}.get(doc['rc'], 'a check DID NOT RUN (above): do not send')
-                    print(f"FIRST VERSION READY at {now_et()} (job second {doc.get('seconds', 0):.0f}): {work / 'phone-720p.mp4'} | {checks} | {work / 'final_check.md'}. Still waiting for the upload copy.", flush=True)
-        except Exception as e: print(f'cloud tail: the first version could not be fetched yet ({type(e).__name__}: {str(e)[:120]}); trying again', flush=True)
+                    print(f"FIRST VERSION READY at {now_et()} (job second {doc.get('seconds', 0):.0f}): {work / 'phone-720p.mp4'} | {checks} | {work / 'final_check.md'}. {'The job has ended: there is no upload copy.' if ended else 'Still waiting for the upload copy.'}", flush=True)
+        except Exception as e: print(f'cloud tail: the first version could not be fetched yet ({type(e).__name__}: {str(e)[:120]}); {'the job has ended' if ended else 'trying again'}', flush=True)
         if waited // 60 > state['minute']:
             state['minute'] = waited // 60
             try: last = str(list(api.fetch_job_logs(job_id=rec['job_id'], tail=1))[-1]).strip()[:160]
