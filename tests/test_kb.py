@@ -166,7 +166,7 @@ def test_named_losses(tmp):
 
 def test_answers(tmp):
     reg = FILES['learning/PROBLEMS.md'] + '| P2 | 24 Dec | many waits | c | f | OPEN | several |\n'
-    inbox = FILES['evals/INBOX.md'] + '| i003 | 2026-12-16 | x | coach | cost row idea that was dropped | N3 | seen | dropped: no | 2026-12-21 |\n'
+    inbox = FILES['evals/INBOX.md'] + '| i003 | 2026-12-16 | x | coach | cost row idea that was dropped | N3 | seen | dropped: no | 2026-12-21 |\n| i004 | 2026-12-31 | x | money | a newer note filed under the area only | N4 | seen | open | 2027-01-07 |\n'
     d = repo(tmp / 'a', **{'learning/PROBLEMS.md': reg, 'evals/INBOX.md': inbox, 'ops/fix_areas.yaml': FILES['ops/fix_areas.yaml'] + 'empty:\n'})
     records, _ = kb.load(d)
     by = {r['id']: r for r in records}
@@ -175,8 +175,8 @@ def test_answers(tmp):
     ok(all(r['seen'] > 1 for r in kb.top(records, 30)), 'the top traps hold only items seen more than once')
     for t in ('money', './pipeline/spend_guard.py', str(d / 'pipeline/spend_guard.py'), 'empty'):
         rc, o, _ = run(d, 'for', t); ok(rc == 0 and ('rf:a_review1:R1' in o) == (t != 'empty'), f'for {t}: {o[:300]}')
-    got = [x['id'] for x in kb.about(records, 'money', kb.areas(d))[0]]
-    ok(got[0] == 'rf:a_review1:R1', f'for ranks a hit by file before a hit by area: {got}')
+    got = [x['id'] for x in kb.about(records, 'pipeline/spend_guard.py', kb.areas(d))[0]]
+    ok(got[:1] == ['rf:a_review1:R1'] and 'in:i004' in got, f'for ranks a hit by file before a newer hit by area: {got}')
     rc, o, _ = run(d, 'search', 'cost row', '--kind', 'design-rule'); ok('dr:DR01' in o and 'in:i001' not in o, f'--kind: {o}')
     rc, o, _ = run(d, 'search', 'cost row', '--since', '2026-12-16'); ok('in:i003' in o and 'in:i001' not in o, f'--since: {o}')
     rc, _, e = run(d, 'search', 'x', '--kind', 'lessons'); ok(rc == 2 and 'design-rule' in e, f'a wrong kind is refused with the list: {e}')
