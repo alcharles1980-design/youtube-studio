@@ -12,7 +12,7 @@ mostly grass, coin edges or girders: with it, SpaceX went from 37 flagged pictur
   unasked   a real word of 4+ letters that the picture's note did not ask for (words in "quotes" in the note, or its `text:` / `allow_text:` key)
 FAIL for videos dated 2026-12-23 or later, else WARN. A reviewed false alarm goes in visuals/picture_checks_ok.yaml (pic_common.py).
 Limits (measured on SpaceX): about 3 flags in 10 are not lettering, so look at the crop; a word only one pass can read is missed; lettering under about 14 px high, curved, heavily tilted or drawn in outline is not found; a misread letter may show (HAREK reads WAREK).
-contract_check reads the cache only (.cache/ocr_pictures/<sha256>.json); a picture never read is reported, never passed. A reading a cloud run sent back (pack/ocr_cache/) counts as cached.
+contract_check reads the cache only (.cache/ocr_pictures/<sha256>.json); a picture never read is reported, never passed. A reading a cloud run sent back (WORK/pictures_cloud_*/ocr_cache/) counts as cached, and is the only kind a gate takes for a strict video.
 Workers: env YS_OCR_WORKERS, else every CPU the process may use."""
 import csv, difflib, io, json, math, os, pathlib, re, shutil, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
@@ -165,12 +165,6 @@ def judge(spots, entry, dictionary):
 def cache_file(path): return CACHE / f'{pc.sha(path)}.v{VERSION}.json'
 
 
-def cloud_copy(name):
-    """a reading a cloud pictures run sent back with its pack (pipeline/cloud_checks.py pictures), newest first; None when there is none"""
-    found = sorted((pc.ROOT / 'WORK/cloud_checks/checks').glob(f'*/pictures-*/pack/ocr_cache/{name}'), key=lambda f: f.stat().st_mtime, reverse=True)
-    return found[0] if found else None
-
-
 def cgroup_cpus():
     """the CPUs a container is allowed by its quota (a Hugging Face job sees all 64 of the host and may use 8); None without a quota"""
     try:
@@ -191,8 +185,7 @@ def workers():
 
 def spots_of(path, read=False):
     f = cache_file(path)
-    for g in (f, None):
-        g = g or cloud_copy(f.name)
+    for g in (pc.cloud_file('ocr_cache', f.name), None if pc.gating() else f):      # the cloud's reading first; a gate on a strict video takes no other
         if g and g.exists():
             try: return json.loads(g.read_text())
             except ValueError: pass
@@ -240,7 +233,7 @@ def check(video):
     video = pathlib.Path(video); sev = pc.bad(video); pics = pc.pictures(video); gone = pc.missing_pictures(video)
     if not pics and not gone: return []
     found, unread = findings(video); res = []
-    cmd = f'python3 pipeline/qa/ocr_check.py content/{pc.name_of(video)}'
+    cmd = pc.cloud_cmd(video)
     if gone: res.append((sev, f'OCR-PICTURES: {len(gone)} noted pictures are not on this machine (e.g. {", ".join(gone[:3])}): python3 pipeline/imagery/media_sync.py fetch content/{pc.name_of(video)}'))
     if unread: res.append((sev, f'OCR-PICTURES: {len(unread)} of {len(pics)} pictures never read for lettering (e.g. {", ".join(unread[:3])}): {cmd}'))
     for i, fs in sorted(found.items()):

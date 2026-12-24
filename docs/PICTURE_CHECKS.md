@@ -23,8 +23,19 @@ and `LEGIBILITY` lines to `map.md`. They apply to videos with `visuals/image_not
 - OCR workers: `YS_OCR_WORKERS`, else every CPU the process may use. A cloud pictures run keeps the readings in the
   dataset (`cache/ocr_pictures/`, by picture sha) for the next job and sends them back in `pack/ocr_cache/`, which
   `contract_check` reads here. Note-match and scene results of a cloud run are not copied into this machine's `.cache/`.
-- A collected cloud pack is copied to `WORK/pictures_cloud_<video>_<commit>/`, where `contract_check` and the review
-  launch read packs.
+- **The cloud pack is the record for every picture check; a local run is for development only and its verdicts are never
+  used for a gate (main chat, 24 Dec 2026).** Thresholds unchanged. Cloud and this machine score the same pictures a
+  little differently even on one onnxruntime (SpaceX: cloud 18 mismatches / 28 doubtful, 3 runs alike; local 21 / 33).
+- A complete cloud pack is copied to `WORK/pictures_cloud_<video>_<commit>/` with a `cloud_pack.json` marker and its OCR
+  readings, note-match scores and scene embeddings. For videos dated 2026-12-23 or later `contract_check`, `plan_gate` at
+  render and the newest-pack lookup read only these. Not yet covered: `review.py launch --attach` does not check where an
+  attached file came from, and `precheck.py`'s single-tool rows (e.g. `text_fit.py`) still read local results.
+- LEGIBILITY evidence: three cloud runs of one pack measured the same page; it has NOT been compared with a local
+  measurement (the last local SpaceX pack had no LEGIBILITY line), so its cloud verdicts are not independently confirmed.
+  It is WARN only for every video. (The 14 OCR pictures matching the local readings says nothing about LEGIBILITY.)
+- Where the time goes (cloud, SpaceX, 24 Dec 2026): page build and stills 609 s, probe 201 s, seams 173 s. Filming
+  stills, probe and seams in separate jobs at once (not built) is ESTIMATED to save 3-6 minutes of about 27: each extra
+  job needs the built page first.
 - A check that did not look reads `NOT RUN (why)` in `map.md`, never PASS; the cloud verdict fails on it, and on any
   check `map.md` says nothing about. The cloud job also fetches DINOv2 small so `SCENES` has embeddings.
 - Note-match scores still depend on the CPU a little (quantised model): the cloud's scores are the record.

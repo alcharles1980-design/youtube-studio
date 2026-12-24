@@ -156,6 +156,15 @@ def ocr_cache_keep(run, repo, spec, work, video, had):
     run.say(f'OCR cache: {len(files)} readings of this video, {sum(f.name not in had for f in files)} new')
 
 
+def scores_keep(run, repo, work):
+    """the note-match scores and scene embeddings go back with the pack: the gates on the workstation read them there (the clone is new, so they are this video's)"""
+    for src, dst, pat in (('note_match', 'note_cache', '*.json'), ('r19_embeddings', 'scene_cache', '*.npy')):
+        files = [f for f in (repo / '.cache' / src).glob(pat) if not f.stem.endswith('.tmp')]
+        if files: (work / 'pack' / dst).mkdir(parents=True, exist_ok=True)
+        for f in files: shutil.copy(f, work / 'pack' / dst / f.name)
+        run.say(f'{dst}: {len(files)} result(s) sent back')
+
+
 def scenes_setup(run, repo, video, env):
     """embeddings for the same-scene check, only for a commit that pins the model this job fetches. A failed install or fetch: no verdict (setup); a failed embed: SCENES reads NOT RUN"""
     f = repo / 'pipeline/qa/scene_similarity.py'
@@ -249,7 +258,7 @@ def run_pictures(run, repo, spec, token, work, missing):
     run.must(['python3', 'pipeline/imagery/media_sync.py', 'fetch', video], cwd=repo, env=dict(run.env, HF_TOKEN=token))
     had = ocr_cache_fetch(run, repo, spec, token, work)
     # YS_RENDER_PYTHON: the job installs playwright into its own python; without this the engine looks for ~/.venvs/render and films nothing
-    offline = dict(run.env, HF_HUB_OFFLINE='1', YS_RENDER_PYTHON=sys.executable, YS_OCR_WORKERS=str(cpus()))      # everything the checks need is here now
+    offline = dict(run.env, HF_HUB_OFFLINE='1', YS_CLOUD_JOB='1', YS_RENDER_PYTHON=sys.executable, YS_OCR_WORKERS=str(cpus()))      # everything the checks need is here now
     offline['YS_FILM_WORKERS'] = str(max(1, min(4, cpus() // 2)))      # the probe film: a browser and an encoder each
     scenes_setup(run, repo, video, offline)
     warm_caches(run, repo, video, offline)
@@ -265,6 +274,7 @@ def run_pictures(run, repo, spec, token, work, missing):
     if not (repo / 'pipeline/qa/legibility.py').exists(): missing.append('pipeline/qa/legibility.py')      # it needs the built page, so it runs inside the pack (map.md)
     if missing: pack_step.update(ok=False, failing=pack_step['failing'] + [f'{n} NOT RUN (not in this commit)' for n in missing])
     ocr_cache_keep(run, repo, spec, work, video, had)
+    scores_keep(run, repo, work)
 
 
 def versions(run):

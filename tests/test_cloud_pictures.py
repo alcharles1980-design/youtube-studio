@@ -160,8 +160,8 @@ def test_ocr_readings_are_kept_between_jobs_by_picture_sha():
         if old: sys.modules['huggingface_hub'] = old
         else: sys.modules.pop('huggingface_hub', None)
     # contract_check, here, reads what the cloud run sent back
-    got = d / 'here/WORK/cloud_checks/checks/c/pictures-x/pack/ocr_cache'; got.mkdir(parents=True); (got / name(b'aa')).write_text('[{"box": [0, 0, 1, 1], "readings": []}]')
-    undo = [patched(pic_common, 'ROOT', d / 'here'), patched(ocr_check, 'CACHE', d / 'here/.cache')]
+    got = d / 'here/WORK/pictures_cloud_x_c/ocr_cache'; got.mkdir(parents=True); (got.parent / 'cloud_pack.json').write_text('{}'); (got / name(b'aa')).write_text('[{"box": [0, 0, 1, 1], "readings": []}]')
+    undo = [patched(pic_common, 'WORK', d / 'here/WORK'), patched(ocr_check, 'CACHE', d / 'here/.cache')]
     try: assert ocr_check.spots_of(pics / 'a.jpg') and ocr_check.spots_of(pics / 'b.jpg') is None
     finally:
         for u in undo: u()
@@ -231,16 +231,133 @@ def test_motion_reads_the_packs_own_text_measurement_wherever_the_pack_is():
     finally: undo()
 
 
-def test_a_collected_cloud_pack_goes_where_the_gates_read_packs():
+def got_pack(d, name, note_cache=None, scene_cache=None, finished=True, files=('map.md', 'frame_fill.txt'), commit='a' * 40, tag='t1', error=None):
+    """what `collect` leaves: result dict + the folder it downloaded into"""
+    pack_dir = d / 'got' / tag / 'pack'; pack_dir.mkdir(parents=True)
+    (pack_dir / 'map.md').write_text('# map\nPACE PASS (ok)\n'); (pack_dir / 'frame_fill.txt').write_text(f'video: {name}\n')
+    if finished: (pack_dir / 'timings.txt').write_text('1 s x\n')
+    for sub, src in (('note_cache', note_cache), ('scene_cache', scene_cache)):
+        if src and src.is_dir(): shutil.copytree(src, pack_dir / sub)
+    return dict(check=f'pictures-{name}', commit=commit, tag=tag, error=error, pack=[f'pack/{f}' for f in files]), pack_dir.parent
+
+
+def place(root, res, folder):
     sys.path.insert(0, str(ROOT / 'pipeline'))
     import cloud_checks
-    d = tmp(); got = d / 'got/pack'; got.mkdir(parents=True); (got / 'map.md').write_text('# map'); (got / 'ocr_cache').mkdir()
-    undo = patched(cloud_checks, 'ROOT', d)
-    try:
-        out = cloud_checks.place_pack(dict(check='pictures-2026-12-25-t', commit='a' * 40), d / 'got')
-        assert out == d / 'WORK/pictures_cloud_2026-12-25-t_aaaaaaaa' and (out / 'map.md').read_text() == '# map' and not (out / 'ocr_cache').exists()
-        assert cloud_checks.place_pack(dict(check='suite', commit='a' * 40), d / 'got') is None
+    undo = patched(cloud_checks, 'ROOT', root)
+    try: return cloud_checks.place_pack(res, folder)
     finally: undo()
+
+
+def noted_video(d, name):
+    v = video(d, name); (v / 'visuals/backgrounds').mkdir(); (v / 'visuals/backgrounds/p01.jpg').write_bytes(b'picture')
+    (v / 'visuals/image_notes.yaml').write_text('images:\n  p01: {note: a bowl of coins on a table}\n'); return v
+
+
+def note_lines(v):
+    import contract_check as cc
+    out = []
+    with pic_common.gate(v): cc.check_picture_content(v, lambda l, m: out.append((l, m)))
+    return [(l, m) for l, m in out if m.startswith('PICTURE-NOTE')]
+
+
+class Sandbox:
+    """a fake checkout root: the job's cache, this machine's cache and WORK/ are all under it"""
+    def __init__(self):
+        self.d = tmp(); self.undo = [patched(pic_common, 'WORK', self.d / 'WORK'), patched(note_match, 'CACHE', self.d / 'local/note_match')]
+        self.env = os.environ.pop('YS_CLOUD_JOB', None)
+    def __enter__(self): return self.d
+    def __exit__(self, *a):
+        for u in self.undo: u()
+        if self.env: os.environ['YS_CLOUD_JOB'] = self.env
+
+
+def job_scores(d, v):
+    """the scores as the job makes them, sent back the way the job sends them"""
+    import numpy as np
+    m = base.runner(); repo = d / 'jobrepo'; work = d / 'jobwork'; (work / 'pack').mkdir(parents=True)
+    vec = lambda xs: np.ones((len(xs), 2)) / 2 ** .5
+    undo = patched(note_match, 'CACHE', repo / '.cache/note_match')
+    try: note_match.score(v, (vec, vec))
+    finally: undo()
+    m.scores_keep(m.Run(work, 2e9, dict(os.environ)), repo, work)
+    return work / 'pack/note_cache'
+
+
+def test_a_collected_cloud_pack_gives_the_gate_a_real_note_comparison():
+    with Sandbox() as d:
+        v = noted_video(d, '2026-12-25-t')
+        res, folder = got_pack(d, v.name, note_cache=job_scores(d, v))
+        assert any(l == 'FAIL' and 'not compared' in m for l, m in note_lines(v)), 'before the pack is collected'
+        assert place(d, res, folder) == d / f'WORK/pictures_cloud_{v.name}_aaaaaaaa'
+        after = note_lines(v)
+        assert after and not any('not compared' in m for _, m in after) and any('only 1 notes' in m for _, m in after), after
+        (v / 'visuals/backgrounds/p01.jpg').write_bytes(b'redrawn')
+        assert any(l == 'FAIL' and 'not compared' in m for l, m in note_lines(v)), 'scores of the old picture must not count'
+
+
+def test_a_pack_without_scores_and_a_local_result_both_still_fail_a_strict_video():
+    with Sandbox() as d:
+        v = noted_video(d, '2026-12-25-t')
+        import numpy as np
+        vec = lambda xs: np.ones((len(xs), 2)) / 2 ** .5
+        note_match.score(v, (vec, vec))      # this machine's own comparison: development only
+        res, folder = got_pack(d, v.name); place(d, res, folder)
+        assert any(l == 'FAIL' and 'not compared' in m and 'cloud_checks.py pictures' in m and 'note_match.py content' not in m for l, m in note_lines(v)), note_lines(v)
+        assert note_match.scores_of(v), 'outside a gate the development result is still readable'
+        old = noted_video(d, '2026-12-01-t'); note_match.score(old, (vec, vec))
+        assert not any('not compared' in m for _, m in note_lines(old)), 'an older video is judged as before'
+
+
+def test_scene_embeddings_come_back_too_and_a_gate_ignores_local_ones():
+    import numpy as np, scene_similarity as sc
+    with Sandbox() as d:
+        v = noted_video(d, '2026-12-25-t'); pic = v / 'visuals/backgrounds/p01.jpg'; local = d / 'local/emb'
+        sc.store(pic, [1.0, 0.0], local)
+        with pic_common.gate(v): assert sc.cached(pic, local) is None
+        assert sc.cached(pic, local) is not None
+        m = base.runner(); repo = d / 'jobrepo'; work = d / 'jobwork'; sc.store(pic, [0.0, 1.0], repo / '.cache/r19_embeddings')
+        (work / 'pack').mkdir(parents=True); m.scores_keep(m.Run(work, 2e9, dict(os.environ)), repo, work)
+        res, folder = got_pack(d, v.name, scene_cache=work / 'pack/scene_cache'); place(d, res, folder)
+        with pic_common.gate(v): assert list(sc.cached(pic, local)) == [0.0, 1.0]
+
+
+def test_gates_read_only_a_cloud_pack_of_a_strict_video():
+    import contract_check as cc, text_fit, legibility
+    with Sandbox() as d:
+        name = '2026-12-25-t'; v = video(d, name); local = d / 'WORK/pictures_r1'; local.mkdir(parents=True)
+        (local / 'frame_fill.txt').write_text(f'video: {name}\n'); (local / 'textfit.json').write_text(json.dumps(dict(video=name, steps=[]))); (local / 'legibility.json').write_text(json.dumps(dict(video=name, screens=[])))
+        undo = patched(cc, 'WORK_DIR', d / 'WORK')
+        try:
+            assert cc.newest_pack(v) is None
+            older = video(d, '2026-12-01-t'); (d / 'WORK/pictures_r2').mkdir(); (d / 'WORK/pictures_r2/frame_fill.txt').write_text(f'video: {older.name}\n')
+            assert cc.newest_pack(older) == d / 'WORK/pictures_r2'
+            with pic_common.gate(v): assert text_fit.newest_measure(v, d / 'WORK') == (None, None) and legibility.newest(v, d / 'WORK') == (None, None)
+            assert text_fit.newest_measure(v, d / 'WORK')[0] and legibility.newest(v, d / 'WORK')[0]
+            res, folder = got_pack(d, name); out = place(d, res, folder)
+            os.utime(local / 'frame_fill.txt', (2e9, 2e9))      # a newer local pack does not take over
+            assert cc.newest_pack(v) == out
+        finally: undo()
+
+
+def test_placing_a_pack_is_all_or_nothing_and_safe_to_repeat():
+    with Sandbox() as d:
+        name = '2026-12-25-t'; out = d / f'WORK/pictures_cloud_{name}_aaaaaaaa'
+        for kw in (dict(finished=False, tag='a'), dict(error='RuntimeError: apt', tag='b'), dict(files=('map.md', 'gone.jpg'), tag='c')):
+            res, folder = got_pack(d, name, **kw)
+            assert place(d, res, folder) is None and not out.exists(), kw
+        assert place(d, dict(check='suite', commit='a' * 40), d) is None
+        res, folder = got_pack(d, name); assert place(d, res, folder) == out and (out / 'cloud_pack.json').is_file()
+        os.utime(out / 'frame_fill.txt', (5, 5)); assert place(d, res, folder) == out and (out / 'frame_fill.txt').stat().st_mtime == 5, 'collect twice changes nothing'
+        half = d / f'WORK/.tmp-pictures_cloud_{name}_bbbbbbbb/note_cache'; half.mkdir(parents=True); (half / 'x.json').write_text('{}'); (half.parent / 'cloud_pack.json').write_text('{}')
+        assert pic_common.cloud_file('note_cache', 'x.json') is None, 'a half copy is never read'
+
+
+def test_the_local_path_says_it_is_development_only():
+    d = tmp(); v = video(d)
+    env = {k: x for k, x in os.environ.items() if k != 'YS_CLOUD_JOB'}
+    run = lambda e: subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/note_match.py'), str(v)], capture_output=True, text=True, env=e, timeout=60).stdout
+    assert pic_common.LOCAL_NOTE in run(env) and pic_common.LOCAL_NOTE not in run(dict(env, YS_CLOUD_JOB='1'))
 
 
 if __name__ == '__main__':

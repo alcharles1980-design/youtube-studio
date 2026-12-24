@@ -19,7 +19,7 @@ Steps (each an existing tool):
   5. the hook every 0.5 s (shoot.py) on sheets of 12     6. seam_stills.py WORK OUT/seams; break_N.jpg copies
   7. the check copy is removed (--keep-copy keeps it), and the launch line is printed
 A check that could not run writes '<LABEL> NOT RUN (why)' into map.md, never PASS or nothing; the cloud job fails on it (cloudjobs/run_check.py)."""
-import json, pathlib, shutil, subprocess, sys, time
+import json, os, pathlib, shutil, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/voice')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
 from stills_prep import recorded
@@ -305,6 +305,9 @@ def main(a):
              else 'word-count ESTIMATES (no body voice yet)' + ('; the hook keeps its recorded timings' if p['hook_real'] else '')))
     print(f"check copy {p['copy']}; work {work}; out {out}")
     if '--plan' in flags: return p
+    import pic_common
+    local = not os.environ.get('YS_CLOUD_JOB')
+    if local: print(pic_common.LOCAL_NOTE)
     guard_accepted(p['video'], allow)               # PILOT_LESSONS 97: pictures start only on a script Albert accepted (exit 2)
     heavylock.acquire(f"pictures_pack {p['video'].name}")      # Q12: one heavy job on the machine at a time
     diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders
@@ -355,6 +358,9 @@ def main(a):
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')
     rel = p['video'].relative_to(ROOT) if p['video'].is_relative_to(ROOT) else p['video']
+    if local and pic_common.cloud_required(p['video']):      # a local pack of a strict video is never attached to a review
+        print(f"\n{pic_common.LOCAL_NOTE}. For the review: {pic_common.cloud_cmd(p['video'])}"); return p
+    if local: print(pic_common.LOCAL_NOTE)
     print('\nlaunch (add --draft <draft>):\n  python3 scripts/review.py launch pictures ' + str(rel) + ' ' + ' '.join(f'--attach {x}' for x in att))
     return p
 

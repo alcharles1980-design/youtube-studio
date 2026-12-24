@@ -316,11 +316,22 @@ def collect(api, rec, check, sha):
 
 
 def place_pack(res, folder):
-    """a pictures pack back from the cloud goes where contract_check and the review launch read packs: WORK/pictures_cloud_<video>_<commit>/ -> that folder, or None"""
+    """a COMPLETE pictures pack back from the cloud goes where the gates read packs, marked as the cloud's: WORK/pictures_cloud_<video>_<commit>/ -> that folder, or None.
+    Built under another name and renamed, the marker inside, so a half copy is never read. Collecting the same run again changes nothing."""
     pack = pathlib.Path(folder) / 'pack'
-    if not res['check'].startswith('pictures-') or not (pack / 'map.md').exists(): return None
+    if not res['check'].startswith('pictures-'): return None
+    missing = [f for f in res.get('pack') or [] if not (pathlib.Path(folder) / f).is_file()]
+    if res.get('error') or missing or not (pack / 'timings.txt').is_file():      # timings.txt is the last thing the pack writes
+        print('  pictures pack NOT placed: the run did not finish it (' + (res.get('error') or (f'{len(missing)} file(s) missing' if missing else 'the pack stopped early')) + '); the gates keep reading what they read before'); return None
     out = ROOT / 'WORK' / f"pictures_cloud_{res['check'].removeprefix('pictures-')}_{res['commit'][:8]}"
-    shutil.rmtree(out, ignore_errors=True); shutil.copytree(pack, out, copy_function=shutil.copy, ignore=shutil.ignore_patterns('ocr_cache'))      # shutil.copy: the files are newest now, as a pack just built
+    mark = dict(commit=res['commit'], tag=res.get('tag'), video=res['check'].removeprefix('pictures-'))
+    try:
+        if json.loads((out / 'cloud_pack.json').read_text()) == mark: print(f'  pictures pack: {out}'); return out
+    except (OSError, ValueError): pass
+    tmp = out.with_name('.tmp-' + out.name); shutil.rmtree(tmp, ignore_errors=True)
+    shutil.copytree(pack, tmp, copy_function=shutil.copy)      # shutil.copy: the files are newest now, as a pack just built
+    (tmp / 'cloud_pack.json').write_text(json.dumps(mark))
+    shutil.rmtree(out, ignore_errors=True); tmp.rename(out)
     print(f'  pictures pack: {out}')
     return out
 
