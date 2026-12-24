@@ -9,3 +9,4 @@ review-gates: [scripts/review.py, scripts/engine.py, scripts/approve.py, pipelin
 ship-checks: [scripts/ship.sh, scripts/ship_state.jq, tests/check_repo.py, scripts/fix_rounds.py, scripts/failfirst.py, scripts/evidence_lint.py]
 status: [scripts/status_now.py, scripts/progress.py, scripts/watchdog.py, scripts/stall.py, scripts/step_beat.py]
 heavy-jobs: [pipeline/render/engine/heavylock.py, scripts/tempcap.py]
+picture-cache: [pipeline/render/engine/media_cache.py, tests/test_media_cache.py, docs/MEDIA_CACHE.md]

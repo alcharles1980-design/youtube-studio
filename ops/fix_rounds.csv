@@ -36,3 +36,10 @@ date,area,event,real,findings,source,sha
 2026-12-23,ship-checks,review,1,P1,docs/reviews/aptcache_review1.md,86b223a1c48ea9018a113f39252f3e108c798d5ccb09b4434f4503093b5fec3e
 2026-12-23,ship-checks,review,1,Q1,docs/reviews/aptcache_review2.md,9bdfbc2566859aac780b545ae2a45fb06e1cb89dea9c5614ad4aad886c15b9c8
 2026-12-23,ship-checks,review,0,,docs/reviews/aptcache_review3.md,94dd485344c53e9e9b238be212c09a6cff7cdf643eb401329db7b9bf48dce17f
+2026-12-23,picture-cache,review,1,P1,docs/reviews/pcache_review1.md,876eae021173be80abec6ecbaeca10caf407846d3368dee57ba93a4c88857666
+2026-12-23,picture-cache,review,1,Q1,docs/reviews/pcache_review2.md,2e7d691e4a19dfe63c76e191dce0871dde4012757d8cfdb343e28837c26ca042
+2026-12-23,picture-cache,review,1,S1,docs/reviews/pcache_review3.md,e4882b883be2d9f839c13e3053c42071b20e99eb4560ab75522a5a8821c10d72
+2026-12-23,picture-cache,review,1,V1,docs/reviews/pcache_review4.md,18790a5ccf886ccea7632f577f6be486878624ae2905abeef8ef2673606a2726
+2026-12-23,picture-cache,review,0,,docs/reviews/pcache_review5.md,c8c917aacf271abc330937ab1d879452fd3ad639f27e15cbfdfd2b3fb66a0194
+2026-12-23,picture-cache,review,0,,docs/reviews/picture-cache.review.md,2c98376d75b2197e647eeae6db0133df5b10b15f417796001138e32a5b7162db
+2026-12-23,picture-cache,redesign,,,docs/redesign/picture-cache.md,73217c07e55be225e69bed884d2d295d7593f8d589667c224c698a8e04a6d05f
