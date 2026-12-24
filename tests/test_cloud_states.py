@@ -13,8 +13,11 @@ if __name__ == '__main__' and '--quick' not in sys.argv:      # Q12: the full st
         if os.environ.get('YS_HEAVY_FALLBACK') != 'quick': raise
         print(f'HEAVY TEST SKIPPED: {e}\nrunning the quick set instead'); sys.argv.append('--quick')
 import test_cloud_render as T
+import ci_part
 from huggingface_hub import JobStage
 C, ROWS = T.C, T.ROWS
+CI_PARTS = 3      # CI runs this file in three parts (tests/ci_part.py, scripts/ci_shards.py)
+PART = ci_part.Part()
 OUTCOMES = ['RUNNING', 'SCHEDULING', 'WEIRD', 'NOTFOUND', 'COMPLETED', 'BADFRAMES', 'BADENV', 'FETCHFAIL', 'ERROR', 'CANCELED', 'DELETED']
 REAL = {'RUNNING': JobStage.RUNNING, 'SCHEDULING': JobStage.SCHEDULING, 'COMPLETED': JobStage.COMPLETED, 'ERROR': JobStage.ERROR, 'CANCELED': JobStage.CANCELED, 'DELETED': JobStage.DELETED,
         'BADFRAMES': JobStage.COMPLETED, 'BADENV': JobStage.COMPLETED, 'FETCHFAIL': JobStage.COMPLETED, 'WEIRD': 'PAUSING'}
@@ -152,7 +155,8 @@ def main(quick=False):
         if quick: combos = combos[::11]
         for st in combos:
             later = [tuple(rnd.choice(OUTCOMES) for _ in st) for _ in range(2)]
-            scenario(n_jobs, st, later, crash=rnd.choice([None, None, None, 1])); n += 1
+            crash = rnd.choice([None, None, None, 1])      # drawn for EVERY case, so each part gives case k the same draws as a whole run
+            if PART.takes(): scenario(n_jobs, st, later, crash=crash); n += 1
     return n
 
 def test_state_machine_quick():
@@ -162,4 +166,5 @@ if __name__ == '__main__':
     import time; t = time.time()
     try: n = main(quick='--quick' in sys.argv)
     except AssertionError as e: print('FAIL', str(e)[:1500]); sys.exit(1)
+    PART.report()
     print(f'cloud states test: all good ({n} scenarios, {time.time()-t:.0f} s, peak temp {PEAK[0]:.1f} MB)')

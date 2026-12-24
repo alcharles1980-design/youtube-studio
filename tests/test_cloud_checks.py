@@ -342,7 +342,7 @@ def shard_job(shard, broken=False, silent=False):
     try:
         os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
     finally: os.environ.clear(); os.environ.update(old)
-    spec = importlib.util.spec_from_file_location('ci_shards_x', ROOT / 'scripts/ci_shards.py'); cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
+    spec = importlib.util.spec_from_file_location('ci_shards_x', src / 'scripts/ci_shards.py'); cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
     return sent[0], ['tests/' + f for f in cs.shard(cs.test_files(src), f'{shard}/7')]
 
 
