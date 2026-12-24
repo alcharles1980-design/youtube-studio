@@ -25,6 +25,18 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 - One job is slower than GitHub: 60 min in the job against 29 (23 Dec 2026). A step other than the repo check is cut at 25 min.
 - The job's machine is 2 to 3 times slower per step than GitHub's (23 Dec 2026, same commit: the lints 133 s against 50 s; `test_pre_albert.py` 451 s against 163 s). So a test file may take 1800 s here (`CHECK_REPO_TEST_LIMIT`, set by `run_check.py`); CI's limit stays 600 s.
 
+## The prebuilt image (`suite` and `tests`)
+Setting a job up (apt, node, pip) took a median 109 s on every call. The jobs run an image that has it all, `ghcr.io/alcharles1980-design/youtube-studio-ci`, by digest.
+- **One source.** `ci/Dockerfile` holds no package list: `pipeline/ci_image.py` builds it from CI's own install commands (`validate.yml`), `ci_setup` and the requirements files, plus `RUNNER_APT` and node from `run_check.py`. The hash of all that is stored in the image.
+- **`ci/image.lock`** (digest and input hash) is read from **origin/main**, so a branch cannot choose the image that judges it (`--image-lock REF` for a measurement, printed in the command).
+- **Any doubt means the old way:** other inputs, no lock, the digest gone, a private package, the registry down or slow (cut at 30 s): the job starts from plain `ubuntu:26.04`, installs, and says why. Nothing fails because an image is missing. The job checks the image's hash again before skipping anything. The image is not part of a run's key, so a change in the registry never buys a second job.
+- A job that died on the image: `--again` installs as usual. A check that fails only there: `--again --no-image`.
+- **Publishing:** `.github/workflows/ci-image.yml`, on a push to main that touches an input (or by hand, on main only), with the run's own token. It leaves an image of the same inputs alone.
+- **After a change of the inputs** has merged and the workflow is green: `python3 pipeline/ci_image.py lock`, then ship `ci/image.lock`. `tests/test_ci_image.py` turns red while the lock is stale and the newer image exists.
+- **Difference from GitHub:** Python and apt versions are those of the day the image was built (GitHub and the install path resolve them each run). Start the workflow by hand only rebuilds when the inputs changed. Follow-up, not built: a weekly "same result in the image as outside it" run.
+- GitHub's own test jobs do NOT use the image: measured 23 Dec 2026, four jobs each way, first test after a median 37 s in the container against 32 s with the cached apt install.
+- `pictures` has its own image and is unchanged.
+
 ## The suite in shards
 - One shard logic, CI's. Job 1 runs CI's other steps (adapter check, skill lint, hooks self-test, secret scan). Then one job per CI shard (`SHARDS` in validate.yml, today 7, so 8 jobs): each runs CI's own step at the commit, `CHECK_REPO_SHARD="$SHARD/$SHARDS" ... bash scripts/repo_ci.sh`, so job i+1 runs the files of CI's `shard (i)` (`scripts/ci_shards.py`). `--shards N` (N >= 4) splits the tests into N-1 instead. A commit whose workflow has no sharded step needs `--shards 1`.
 - PASS only if every job passed AND every `tests/test_*.py` of the commit ran in exactly one job, judged by `ci_shards.verify` from what each `check_repo.py` says it ran. A missing shard or file is NO VERDICT, never a pass. The merged result is `suite/result.json`.
