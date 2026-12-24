@@ -112,7 +112,10 @@ def suite_instead(c, sha):
     """what to do about a queued run: the suite on Hugging Face. That command LAUNCHES, so it is not printed when a suite for this commit is already open"""
     recs, unread = [], False
     for f in sorted(c['paid_dir'].glob('*.json')) if c.get('paid_dir') else []:      # none on GitHub's own runner
-        try: r = json.loads(f.read_text()); r['state'], r['kind']; recs.append(r)
+        try:
+            r = json.loads(f.read_text()); items = r['items'] if r['kind'] == 'check' else ['000000:-']
+            if not (isinstance(r['state'], str) and isinstance(r['kind'], str) and isinstance(items, list) and items and isinstance(items[0], str) and re.fullmatch(SHA + ':.+', items[0])): raise ValueError('a field')
+            recs.append(r)
         except (ValueError, KeyError, TypeError, OSError): unread = True
     def of_this(r):      # a record holds the first 12 characters of the commit, GitHub sends all 40
         short, _, check = str((r.get('items') or [''])[0]).partition(':')
@@ -297,6 +300,13 @@ def read_json(path, empty):
     except FileNotFoundError: return empty
 
 
+def holder_gone(lk):
+    """True only when the record can be read in full, this boot's id can be read, and that process is seen to be gone. Anything else keeps its turn."""
+    import agents
+    pid, start, boot = lk.get('pid'), lk.get('pstart'), lk.get('boot')
+    return type(pid) is int and pid > 0 and all(isinstance(x, str) and x for x in (start, boot, agents.boot_id())) and agents.pid_start(pid) != start
+
+
 def check_ship_queue(c):
     import agents
     store, cfg, now = c['store'], c['cfg'], c['now']
@@ -310,6 +320,8 @@ def check_ship_queue(c):
         quiet = bool(log) and log['log_idle_s'] > cfg['log_idle'] * 60
         return [item('ship-queue', lk['branch'], who + f' (alive; last phase change {since / 60:.0f} min ago)', log['log_idle_s'] if quiet else since,
                      (cfg['log_idle'] if quiet else cfg['ship_phase']) * 60, unstick=(f'tail {q(log["log"])}; ' if log else '') + f'if it is stuck: kill {pid}, then in {tree}: bash scripts/ship.sh --resume')]
+    if not holder_gone(lk):
+        return [unknown('ship-queue', f'{who}: the holder is seen neither alive nor gone (a field of {store / "ship_lock.json"} or the boot id cannot be read), so nothing is freed')]
     if lk.get('phase') in agents.HELD and since < agents.SHIP_HOLD_MIN * 60:
         return [item('ship-queue', lk['branch'], who + ' is DEAD with its pull request open (it keeps its turn for --resume)', since, 0, stalled=True,
                      unstick=f'cd {tree} && bash scripts/ship.sh --resume')]
@@ -317,7 +329,7 @@ def check_ship_queue(c):
     def fix():
         with store_lock(store):
             cur = read_json(store / 'ship_lock.json', None)
-            if not cur or (cur['pid'], cur.get('pstart')) != (lk['pid'], lk.get('pstart')) or agents.alive(cur): return 'left alone: the queue changed meanwhile'
+            if not cur or (cur['pid'], cur.get('pstart')) != (lk['pid'], lk.get('pstart')) or agents.alive(cur) or not holder_gone(cur): return 'left alone: the queue changed meanwhile'
             (store / 'ship_lock.json').unlink()
             with open(store / 'log.jsonl', 'a') as f:
                 f.write(json.dumps({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'event': 'ship-lock-freed-dead', 'by': 'stall.py', 'lock': lk}) + '\n')
@@ -326,10 +338,17 @@ def check_ship_queue(c):
                  unstick='python3 scripts/agents.py ship-release --force "holder process is dead"', fix=fix)]
 
 
+def other_boot(a):
+    """True only when both this boot's id and the record's can be read and they differ"""
+    import agents
+    here, then = agents.boot_id(), a.get('boot')
+    return bool(here) and isinstance(then, str) and bool(then) and then != here
+
+
 def fresh_worker(c, live, out):
     """True when no agent can have survived: the machine rebooted, or the oldest Claude worker process started after every agent's last heartbeat"""
     import agents
-    if all(a.get('boot') != agents.boot_id() for a in live.values()): return True
+    if all(other_boot(a) for a in live.values()): return True
     ages = [p['age_s'] for p in c.get('procs') or [] if os.path.basename(p['argv'][0]) == 'claude']
     if not ages:
         out.append(unknown('restart', 'every agent is silent and no worker process can be found, so a restart can be neither named nor ruled out'))
@@ -343,7 +362,7 @@ def check_leases(c):
     out = []
     for i, a in sorted(reg['agents'].items()):
         if a.get('done'): continue
-        idle = c['now'] - a['heartbeat']; rebooted = a.get('boot') != agents.boot_id(); lim = c['cfg']['lease_heartbeat'] * 60
+        idle = c['now'] - a['heartbeat']; rebooted = other_boot(a); lim = c['cfg']['lease_heartbeat'] * 60
         out.append(item('agent', i, f'{a["role"]} {i} on {a["branch"]} ({a["worktree"]})' + (' STALE: the machine restarted since its last heartbeat' if rebooted else ''),
                         idle, lim, stalled=rebooted or idle > lim,
                         unstick=f'if it still works: python3 scripts/agents.py heartbeat {q(i)}   else: python3 scripts/agents.py done {q(i)} --force "agent stopped, not coming back"'))
@@ -389,13 +408,13 @@ def check_paid(c):
     cfg, now, api = c['cfg'], c['now'], c['hf']
     out, known, recs = c.setdefault('found', []), set(), []
     for f in sorted(c['paid_dir'].glob('*.json')):
-        try: r = json.loads(f.read_text()); r['tag'], r['state'], ts(r['created']), r['timeout'] + 0, r['kind']
+        try: r = json.loads(f.read_text()); r['tag'], r['state'], ts(r['created']), r['timeout'] + 0; r['state'] + '', r['kind'] + ''
         except (ValueError, KeyError, TypeError, OSError, AttributeError):
-            out.append(item('paid-job', f.stem, f'the run record {f} is damaged: it may name a running job', 1, 0, stalled=True, unstick=f'look at the Hugging Face jobs, then delete {q(f)}'))
+            out.append(item('paid-job', f.stem, f'the run record {f} is damaged: it may name a running job', 1, 0, stalled=True, unstick=f'cat {q(f)}; look at the Hugging Face jobs: it may name a running job, so it is kept'))
         else: recs.append(r)
     for r in recs:
         if r.get('job_id'): known.add(r['job_id'])
-        if r['state'] != 'open' and r.get('actual_written'): continue
+        if r['state'] != 'open' and r.get('actual_written') is True: continue
         tag, age = r['tag'], max(0, now - ts(r['created']))
         what = f'run {tag} ({r["kind"]}, job {r.get("job_id")})'
         abandon = f'python3 pipeline/paidjob.py status; to give it up: python3 pipeline/paidjob.py abandon {q(tag)}'
@@ -411,7 +430,7 @@ def check_paid(c):
         idle = now - ended if ended else age
         if stage == 'DELETED':
             out.append(item('paid-job', tag, what + ': the job is gone from the hub and the record is open or unbooked', idle, 0, stalled=True, unstick=abandon)); continue
-        if not r.get('actual_written'):
+        if r.get('actual_written') is not True:
             out.append(item('paid-job', tag, what + f': {stage} but its cost is not booked', idle, 0, stalled=True,
                             unstick='python3 pipeline/paidjob.py reconcile   (writes the row into sessions/costs.csv of the worktree that launched it)'))
         if r['state'] == 'open' and stage == 'COMPLETED' and r.get('fetches', True):
@@ -429,12 +448,24 @@ def check_paid(c):
 
 
 # ---------- 6 locks ----------
+def heavy_record(t):
+    """the lock record with every field of its type, else ValueError / KeyError / TypeError: what cannot be read is kept"""
+    r = json.loads(t)
+    if any(isinstance(r[k], bool) or int(r[k]) <= 0 for k in ('pid', 'start')): raise ValueError('pid or start')
+    r = dict(r, pid=int(r['pid']), start=int(r['start']), boot=str(r['boot']), name=str(r['name']))
+    child = r.get('child')
+    if child is not None:
+        if not (isinstance(child, list) and len(child) == 2): raise ValueError('child')
+        r['child'] = [int(child[0]), int(child[1])]
+    return r
+
+
 def check_heavy_lock(c):
     import heavylock
     lock = c['heavy']
     try: t = lock.read_text()
     except FileNotFoundError: return []
-    try: rec = json.loads(t); rec['pid'], rec['start'], rec['boot'], rec['name']
+    try: rec = heavy_record(t)
     except (ValueError, KeyError, TypeError):
         return [item('heavy-lock', lock, 'the heavy lock cannot be read, so every heavy job is refused', 1, 0, stalled=True, unstick=f'cat {q(lock)}; ps -p <the pid in it>; the lock stays while that pid lives')]
     def dead(r):      # stale by the lock's own rule AND the holder is seen gone: with an unreadable boot id that rule calls a live holder stale
@@ -443,7 +474,8 @@ def check_heavy_lock(c):
     if dead(rec):
         def fix():
             with heavylock._guard(lock):
-                cur = read_json(lock, None)
+                try: cur = heavy_record(lock.read_text())
+                except (OSError, ValueError, KeyError, TypeError): cur = None
                 if not cur or not dead(cur): return 'left alone: the lock changed meanwhile'
                 lock.unlink()
             return 'heavy lock freed'
@@ -614,7 +646,8 @@ def check_steps(c):
             try: d = json.loads(f.read_text()); pid, lim, last, name = int(d['pid']), int(d['limit_s']), float(d['last_progress']), d['name']
             except (ValueError, KeyError, TypeError): out.append(unknown('step', f'{f} is not readable')); continue
             if d.get('log') and os.path.isfile(d['log']): last = max(last, os.path.getmtime(d['log']))
-            dead = d.get('boot_id') != watchdog.boot_id() or not watchdog.alive(pid) or (d.get('pstart') and d['pstart'] != agents.pid_start(pid))      # a reused pid is not the step
+            then, born, here = d.get('boot_id'), d.get('pstart'), watchdog.boot_id()
+            dead = not watchdog.alive(pid) or (isinstance(then, str) and then != '' and here not in ('', 'unknown') and then != here) or (isinstance(born, str) and born != '' and born != agents.pid_start(pid))      # a reused pid is not the step; an unreadable field is no proof of death
             out.append(item('step', name, f'step {name} pid {pid} ({f})' + (' DIED without saying done' if dead else ''), c['now'] - last, lim, stalled=dead or c['now'] - last > lim,
                             note=f'the step file suggests (not checked, read before running): {d["unstick"]!r}' if d.get('unstick') else '',
                             unstick=f'after looking: python3 scripts/step_beat.py done {q(name)} --work {q(work)}' if dead else f'kill {pid}'))

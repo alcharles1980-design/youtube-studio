@@ -21,8 +21,9 @@ Stopping or relaunching work, merging, booking costs, removing files. The restar
 5. A failure of step_beat's own output or step file never changes the command's result. Stopping a command silent past its limit is its job, not covered here.
    (`step_beat_never_fails_its_command_over_its_own_output`, `the_step_file_never_stops_the_work_it_reports`)
 6. No folder, media or work file is deleted, and no command to delete one is printed. (`scratch_is_listed_and_nothing_is_ever_deleted`)
-   Records only: `--fix` frees a dead holder's ship or heavy lock; no `rm` of a heavy lock is printed (`the_heavy_lock_is_never_offered_for_rm`); for a
-   damaged paid-job record it says "look at the Hugging Face jobs, then delete". `kill` is only printed, as a suggestion, never run by the check.
+   `--fix` frees a ship or heavy lock only when its record reads in full and its holder is seen gone (`fix_keeps_a_heavy_lock_whose_record_has_wrong_values`,
+   `fix_keeps_a_ship_turn_unless_the_holder_is_seen_gone`). No `rm` of a heavy lock is printed (`the_heavy_lock_is_never_offered_for_rm`); a damaged
+   paid-job record is shown and kept (`a_half_typed_paid_record_never_frees_the_launch_line_or_counts_as_booked`). `kill` is only printed, never run by the check.
 7. `--fix` never kills, launches or cancels a paid job, merges or writes a tracked file. (`fix_writes_no_cost_row_and_launches_nothing`, `a_real_red_is_never_re_run`)
 ## States of one item
 fine -> stalled (past its limit, or its holder dead) -> fine or gone. "unknown" is separate and never turns into fine without a successful read.
@@ -34,7 +35,6 @@ fine -> stalled (past its limit, or its holder dead) -> fine or gone. "unknown" 
 | loop not running or report older than 10 min | `latest`, `state.py show`, `engine.py board` say so |
 | loop's check stopped, killed or crashed | the partial report is kept; `latest` says the check did not finish |
 ## Not covered
-Nothing pushes a local stall to anyone: the main chat reads `stall.py latest` at each wake-up. The GitHub schedule uses `--new-within 20` (age), not `--new-since`.
-B12a: a step of the same name stalling in a second worktree is not marked NEW; it is still listed.
+Nothing pushes a local stall to anyone: the main chat reads `stall.py latest` at each wake-up. The GitHub schedule uses `--new-within 20` (age), not `--new-since`. `check --github` does not see the paid records, so it can print the launch line while a suite is open. B12a: a step of the same name stalling in a second worktree is not marked NEW; it is still listed.
 ## What is removed
 Deriving a collect command from a check's name alone, the `tail` collect command, scratch patterns and every scratch delete command, unbounded hub and GitHub waits.

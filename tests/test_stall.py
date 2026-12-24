@@ -345,6 +345,78 @@ def test_the_heavy_lock_is_never_offered_for_rm():
             else: os.environ['YS_BOOT_ID_FILE'] = old
 
 
+def test_fix_keeps_a_heavy_lock_whose_record_has_wrong_values():
+    start = heavylock.stat_of(os.getpid())[2]
+    live = dict(pid=os.getpid(), start=start, boot=heavylock.boot_id(), name='a render')
+    bad = [dict(live, start=None), dict(live, start='abc'), dict(live, start=str(start)), dict(live, pid='a word'), dict(live, pid=None), dict(live, pid=0), dict(live, pid=True),
+           dict(live, pid=DEAD, child=[None, None]), dict(live, pid=DEAD, child=[os.getpid()]), dict(live, pid=DEAD, child='x'), dict(live, pid=DEAD, child='12'), dict(live, pid=DEAD, child=[1, 2, 3]), [1]]
+    with scratch() as d:
+        c = ctx(d)
+        for rec in bad:
+            (d / 'heavy.lock').write_text(json.dumps(rec))
+            got = stall.collect(c, fix=True)
+            assert (d / 'heavy.lock').exists() and not any(i['fixed'] for i in got), (rec, got)
+            assert 'cannot be read' in one(got, 'heavy-lock')['what'] or (isinstance(rec, dict) and rec['start'] == str(start)), (rec, got)      # a number as text reads
+        heavy(d, DEAD, 1); fix = one(stall.check_heavy_lock(c), 'heavy-lock')['_fix']      # the record changes between the look and the fix
+        (d / 'heavy.lock').write_text(json.dumps(dict(live, start=None)))
+        assert 'left alone' in fix() and (d / 'heavy.lock').exists()
+
+
+@contextlib.contextmanager
+def no_boot_id():
+    old = agents.boot_id; agents.boot_id = lambda: ''
+    try: yield
+    finally: agents.boot_id = old
+
+
+def test_fix_keeps_a_ship_turn_unless_the_holder_is_seen_gone():
+    start = agents.pid_start(os.getpid())
+    with scratch() as d:
+        c = ctx(d); f = d / 'agents/ship_lock.json'
+        for name, value in (('pstart', None), ('pstart', 7), ('boot', None), ('boot', 'x'), ('boot', 7), ('pid', None), ('pid', str(os.getpid())), (None, None)):
+            lock(d, os.getpid(), pstart=start)
+            if name: f.write_text(json.dumps(dict(json.loads(f.read_text()), **{name: value})))
+            with (no_boot_id() if not name else contextlib.nullcontext()):
+                got = stall.collect(c, fix=True)
+            assert f.exists() and not any(i['fixed'] or 'ship-release' in i['unstick'] for i in got), (name, value, got)
+        lock(d, DEAD); fix = one(stall.check_ship_queue(c), 'ship-queue')['_fix']
+        with no_boot_id(): assert 'left alone' in fix() and f.exists()
+        with no_boot_id(): got = stall.collect(c, fix=True)
+        assert f.exists() and one(got, 'ship-queue')['unknown'], got
+        assert one(stall.collect(c, fix=True), 'ship-queue')['fixed'] and not f.exists()
+
+
+def test_an_unreadable_boot_id_or_a_missing_one_is_not_a_restart_or_a_death():
+    with scratch() as d:
+        c = ctx(d)
+        row = lambda boot: dict(role='builder', branch='b', worktree='/w', heartbeat=NOW - MIN, boot=boot)
+        reg = d / 'agents/agents_live.json'
+        reg.write_text(json.dumps({'agents': {'a': row(None), 'b': row(7)}}))
+        assert not [i for i in stall.check_leases(c) if i['stalled']]
+        reg.write_text(json.dumps({'agents': {'a': row('x'), 'b': row('x')}}))
+        with no_boot_id(): assert not [i for i in stall.check_leases(c) if i['stalled']]
+        step_beat.start('live', 10 ** 6, pid=os.getpid(), work=d / 'WORK'); f = d / 'WORK/steps/live.json'; good = json.loads(f.read_text())
+        for change in (dict(boot_id=None), dict(boot_id=7), dict(pstart=7), dict(pstart=None)):
+            f.write_text(json.dumps(dict(good, **change)))
+            i = one(stall.check_steps(c), 'step'); assert not i['stalled'], (change, i)
+
+
+def test_a_half_typed_paid_record_never_frees_the_launch_line_or_counts_as_booked():
+    sha = 'a' * 40
+    with scratch() as d:
+        c = ctx(d, hf=Hub({'j': 'COMPLETED'})); record(d, 'r', 'j', items=(f'{sha[:12]}:suite',)); f = d / 'paid/r.json'; good = json.loads(f.read_text())
+        assert 'LAUNCHES' not in stall.suite_instead(c, sha)
+        for change in (dict(items=None), dict(items=[]), dict(items=f'{sha[:12]}:suite'), dict(items=[7]), dict(items=[':suite']), dict(items=['x:suite']), dict(state=None), dict(kind=None)):
+            f.write_text(json.dumps(dict(good, **change)))
+            assert 'cloud_checks' not in stall.suite_instead(c, sha), change
+        f.write_text(json.dumps(good)[:40]); assert 'cloud_checks' not in stall.suite_instead(c, sha)
+        i = one(stall.check_paid(c), 'paid-job'); assert 'delete' not in i['unstick'] and i['unstick'].startswith('cat '), i
+        f.write_text(json.dumps(dict(good, state='done', actual_written='false')))
+        assert [i for i in stall.check_paid(ctx(d, hf=Hub({'j': 'COMPLETED'}))) if i['stalled']]
+        f.write_text(json.dumps(dict(good, state=None, actual_written=True)))
+        assert 'is damaged' in one(stall.check_paid(ctx(d, hf=Hub({'j': 'COMPLETED'}))), 'paid-job')['what']
+
+
 def test_paid_lock_held_too_long():
     with scratch() as d:
         c = ctx(d); f = d / 'paid/paid.lock'; f.write_text(f'pid {os.getpid()} (x) since {iso(30 * MIN)}')
