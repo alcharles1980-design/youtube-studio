@@ -5,8 +5,11 @@ Builds a scratch git repo from the tracked files of this one (as they are now), 
 learn.py --check-urgent --dry-run and --verify-corrections, approve.py check, skill_lint.py, adapter.py check, scripts/ship.sh (up to its push), and tests/check_repo.py --no-tests.
 `learn.py` WITHOUT --dry-run writes tracked files (skill LEARNINGS.md, memory/MEMORY.md): it is run only by the session-start and session-end HOOKS, never by a check; this test fails if
 session.sh or ship.sh ever call it without --dry-run / --check-urgent. A command that session.sh or ship.sh call and this test does not list FAILS the test (add it)."""
-import os, pathlib, re, shutil, subprocess, sys, tempfile
+import os, pathlib, re, shutil, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tests')); import ci_part
+CI_PARTS = 3      # CI runs this file in three parts (tests/ci_part.py, scripts/ci_shards.py): each command below belongs to one part, each part has its own scratch repo
+PART = ci_part.Part()
 fails = []
 
 # 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
@@ -32,11 +35,12 @@ try:
     (d / 'learning/retros').mkdir(parents=True, exist_ok=True); (d / 'learning/retros/c9test.jsonl').write_text('{"task": "c9 scratch", "outcome": "success"}\n')
     g('add', '-A'); g('commit', '-qm', 'retro', '--no-verify')
     def run(label, *cmd, extra=None):
-        e = dict(env); e.update(extra or {})
+        if not PART.takes(): return
+        t0 = time.time(); e = dict(env); e.update(extra or {})
         r = subprocess.run(list(cmd), cwd=d, capture_output=True, text=True, env=e, timeout=900)
         st = g('status', '--short').stdout.strip()
         ok = not st
-        print(('ok   ' if ok else 'FAIL ') + f'{label} (exit {r.returncode}) leaves no tracked or new file changed')
+        print(('ok   ' if ok else 'FAIL ') + f'{label} (exit {r.returncode}) leaves no tracked or new file changed [{time.time() - t0:.0f} s]')
         if not ok: fails.append(f'{label} left files changed:\n' + st[:600]); g('checkout', '-q', '--', '.'); g('clean', '-fdq')
     py = sys.executable
     run('session.sh end', 'bash', 'scripts/session.sh', 'end')
@@ -63,4 +67,5 @@ try:
     # the repo check's own steps only: its test files are each checked by tests/tree_guard.py as check_repo runs them (22 Dec 2026)
     run('tests/check_repo.py --no-tests', py, 'tests/check_repo.py', '--no-tests')
 finally: shutil.rmtree(d, ignore_errors=True)
+PART.report()
 print('\n'.join(fails) if fails else 'c9 clean-tree test: all good'); sys.exit(1 if fails else 0)
