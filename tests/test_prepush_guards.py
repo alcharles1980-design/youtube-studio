@@ -1,5 +1,5 @@
 """Pre-push and secret-list refusals that no other test reached (mutation table, 24 Dec 2026). Run: python3 tests/test_prepush_guards.py"""
-import os, pathlib, shutil, sys
+import os, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True
@@ -26,7 +26,8 @@ for tool, when, what in (('grep', '*"^(content/|ops/)"*', 'the search that decid
     fail = f'[ -e {d}/seen ] && exit 2; : > {d}/seen' if tool == 'mktemp' else 'exit 2'
     (d / tool).write_text(f'#!/bin/sh\ncase " $* " in {when}) {fail} ;; esac\nexec {shutil.which(tool)} "$@"\n'); (d / tool).chmod(0o755)
     r = sh(b.w, 'git', 'push', '-q', 'origin', 'feat/x', PATH=f'{d}:' + os.environ['PATH'])
-    check(f'pre-push refuses when {tool} fails: {what}', r.returncode != 0 and f'a tool failed while checking ({tool}' in r.stdout + r.stderr, f'rc={r.returncode} {(r.stdout + r.stderr)[-600:]}')
+    noted = re.search(r'a tool failed while checking \(([^)]*)\)', r.stdout + r.stderr)      # every tool that failed, one a line
+    check(f'pre-push refuses when {tool} fails: {what}', r.returncode != 0 and bool(noted) and tool in noted[1].split(), f'rc={r.returncode} {(r.stdout + r.stderr)[-600:]}')
 
 # the reader used on a folder (the bundle and backup checks): a damaged list is never "nothing found"
 (b.td / 'scan').mkdir(); (b.td / 'scan/a.txt').write_text('words\n')
