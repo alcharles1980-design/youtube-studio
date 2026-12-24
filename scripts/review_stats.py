@@ -16,12 +16,12 @@ FIX = 'ops/fix_rounds.csv'
 
 
 def fix_reviews(root):
-    """-> {report name: (date, REAL count)} of the saved reviews."""
+    """-> {report name: (date, REAL count)} of the saved reviews. A redesign approval (<area>.review, nothing REAL) is not a review round."""
     try:
         with open(root / FIX, newline='') as fh:
             rd = csv.DictReader(fh, strict=True)
             if not {'date', 'event', 'real', 'source'} <= set(rd.fieldnames or []): raise rf.Unreadable(f'{FIX} has the wrong header')
-            return {pathlib.Path(r['source']).stem: (r['date'], int(r['real'])) for r in rd if r['event'] == 'review'}
+            return {pathlib.Path(r['source']).stem: (r['date'], int(r['real'])) for r in rd if r['event'] == 'review' and not (r['source'].endswith('.review.md') and r['real'] == '0')}
     except (OSError, csv.Error, ValueError, TypeError, UnicodeError) as e: raise rf.Unreadable(f'{FIX} cannot be read: {e}')
 
 

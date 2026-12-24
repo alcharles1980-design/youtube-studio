@@ -206,7 +206,7 @@ def test_numbers(t):
     rf.append_rows([dict(record='prevention', date='2026-03-12', kind='logic', prevention='test:tests/test_x.py')], d)
     s = rs.stats(rf.read_rows(d), 7, today)
     ok(s['gaps'] == ['race'] and s['kinds'][0]['prevention'] == ['test:tests/test_x.py'], 'a prevention row takes the kind off the to-do list')
-    with open(d / rs.FIX, 'a') as fh: fh.write('2026-03-12,x,review,2,,docs/reviews/c_1a.md,0\n2026-03-12,x,review,0,,docs/reviews/unseen.md,0\n2026-01-01,x,review,0,,docs/reviews/ancient.md,0\n')
+    with open(d / rs.FIX, 'a') as fh: fh.write('2026-03-12,x,review,2,,docs/reviews/c_1a.md,0\n2026-03-12,x,review,0,,docs/reviews/unseen.md,0\n2026-01-01,x,review,0,,docs/reviews/ancient.md,0\n2026-03-12,x,review,0,,docs/reviews/some-area.review.md,0\n')
     r = cli(d, 'review_stats.py', '--as-of', '2026-03-12', '--days', '7', '--json')
     got = json.loads(r.stdout)[0] if r.returncode == 0 else {}
     ok(got.get('missing') == ['unseen'] and got.get('differs') == ['c_1a: fix_rounds 2, ledger 1'], f'cross-check with fix_rounds: {r.stderr} {got.get("missing")} {got.get("differs")}')
