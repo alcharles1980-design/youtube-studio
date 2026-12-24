@@ -109,7 +109,12 @@ class Repo:
             subprocess.run(['git', '-C', str(d), *args], check=True, capture_output=True)
 
     def cmd(self, *a): return [sys.executable, str(self.d / 'scripts/produce.py'), *a]
-    def go(self, *a, **kw): return subprocess.run(self.cmd(*a), cwd=self.d, env=dict(self.env, **kw), capture_output=True, text=True, timeout=180)
+    def go(self, *a, **kw):
+        try: return subprocess.run(self.cmd(*a), cwd=self.d, env=dict(self.env, **kw), capture_output=True, text=True, timeout=120)
+        except subprocess.TimeoutExpired as e:      # say what the driver and its stages were doing
+            out = (e.stdout or b'').decode(errors='replace')[-600:]
+            logs = ''.join(f'\n--- {f.name}: {f.read_text(errors="replace")[-700:]}' for f in (self.d / '.git/ys_produce' / VIDEO).glob('*.log'))
+            raise AssertionError(f'the driver did not end in 120 s:\n{out}{logs}')
     def run(self, *a, **kw): return self.go('run', VIDEO, '--poll', '0.2', *a, **kw)
     def jobs(self): f = self.tmp / 'hub.json'; return json.loads(f.read_text()) if f.exists() else []
     def whats(self): return sorted(j['what'] for j in self.jobs())
@@ -119,7 +124,13 @@ class Repo:
     def times(self):
         import csv
         f = self.tmp / 'times.csv'; return list(csv.DictReader(open(f))) if f.exists() else []
-    def drop(self): subprocess.run(['pkill', '-9', '-f', str(self.d)], capture_output=True); shutil.rmtree(self.tmp, ignore_errors=True)
+    def drop(self): kill_all(self.d); shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+def kill_all(d):
+    for pid in procs_of(d):
+        try: os.kill(pid, signal.SIGKILL)
+        except ProcessLookupError: pass
 
 
 def wait(what, seconds=60):
@@ -149,9 +160,7 @@ def kill_three_times(whole_tree):
             assert wait(lambda: len(r.jobs()) >= 2), 'the two first jobs were never launched'
             time.sleep(0.4 + k * 0.3)
             if whole_tree:      # the machine's processes all die, as in a restart
-                for pid in procs_of(r.d):
-                    try: os.kill(pid, signal.SIGKILL)
-                    except ProcessLookupError: pass
+                kill_all(r.d)
             else: p.kill()
             p.wait()
         q = r.run(FAKE_JOB_S='6'); assert q.returncode == 0, q.stdout + q.stderr
@@ -204,9 +213,7 @@ def test_a_job_that_failed_while_everything_was_dead_is_not_sent_again():
         (r.tmp / 'fail_a').write_text('')
         p = subprocess.Popen(r.cmd('run', VIDEO, '--poll', '0.2'), cwd=r.d, env=dict(r.env, FAKE_JOB_S='4'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         assert wait(lambda: len(r.jobs()) >= 2); time.sleep(0.5)
-        for pid in procs_of(r.d):
-            try: os.kill(pid, signal.SIGKILL)
-            except ProcessLookupError: pass
+        kill_all(r.d)
         p.wait(); time.sleep(4)
         # someone books the ended job (the stall monitor, a reconcile): it is closed as ERROR
         subprocess.run([sys.executable, 'pipeline/paidjob.py', 'reconcile'], cwd=r.d, env=r.env, check=True, capture_output=True)
@@ -251,9 +258,7 @@ def test_body_voice_four_jobs_once_even_when_killed():
         for k in range(3):
             p = subprocess.Popen(r.cmd('run', VIDEO, '--poll', '0.2'), cwd=r.d, env=dict(r.env, FAKE_JOB_S='8'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             assert wait(lambda: len(r.jobs()) >= 1 + k), 'no launch'
-            for pid in procs_of(r.d):
-                try: os.kill(pid, signal.SIGKILL)
-                except ProcessLookupError: pass
+            kill_all(r.d)
             p.wait()
         q = r.run(FAKE_JOB_S='2'); assert q.returncode == 0, q.stdout + q.stderr
         assert len(r.jobs()) == 4 and len(set(r.whats())) == 4, r.whats()
@@ -270,6 +275,15 @@ def test_local_stages_go_through_the_slot_queue_one_at_a_time():
         q = r.run(YS_SLOT=str(slot)); assert q.returncode == 0, q.stdout + q.stderr
         lines = log.read_text().split('\n')[:-1]
         assert lines == ['start 60 a', 'end a', 'start 60 b', 'end b'], f'two local stages at once, or the wrong ones queued: {lines}'
+    finally: r.drop()
+
+
+def test_a_stage_whose_process_dies_is_not_restarted_for_ever():
+    die = fake('a', paid=False, cmds=[[sys.executable, '-c', 'import os, signal; os.kill(os.getppid(), signal.SIGKILL)']])
+    r = Repo(stages=[die])
+    try:
+        q = r.run(); assert q.returncode == 1 and q.stdout.count('STARTED: a') == 1 and 'without a result' in q.stdout, q.stdout + q.stderr
+        assert [x['result'] for x in r.times() if x['stage'] == 'a'] == ['failed'], r.times()
     finally: r.drop()
 
 

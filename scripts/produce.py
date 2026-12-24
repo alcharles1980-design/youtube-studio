@@ -327,12 +327,12 @@ def start_stage(video, s, retry=False):
 def money_of(video, s, since):
     """-> (job minutes, dollars) of this stage's paid work since `since`, when the records know them"""
     if not s['paid']: return None, None
-    if s['id'] == 'render':      # the film chunks are not paidjob records: the ledger's ACTUAL rows hold both
-        import csv
+    if s['id'] == 'render':      # the film chunks are not paidjob records: the ledger holds both (one counting rule: pipeline/qa/spend.py)
+        sys.path.insert(0, str(ROOT / 'pipeline/qa')); import csv, spend
         f = ROOT / 'sessions/costs.csv'
-        rs = [r for r in csv.DictReader(open(f)) if r['utc'] >= since and video in r['what'] and r['actual_usd']] if f.exists() else []
-        mins = [float(m.group(1)) for r in rs for m in [re.search(r'([\d.]+) min', r['what'])] if m]
-        return (round(sum(mins), 2) if mins else None), (round(sum(float(r['actual_usd']) for r in rs), 4) if rs else None)
+        rs = [r for r in csv.DictReader(open(f)) if r['utc'] >= since] if f.exists() else []
+        mins = [float(m.group(1)) for r in rs if video in r['what'] and r['actual_usd'] for m in [re.search(r'([\d.]+) min', r['what'])] if m]
+        return (round(sum(mins), 2) if mins else None), (spend.spend(video=video, rows=rs) or None)
     rs = [r for r in paid_records(video, s['jobs']) if r['created'] >= since and r.get('actual_written')]
     if not rs: return None, None
     return round(sum(r.get('minutes') or 0 for r in rs), 2), round(sum(r.get('actual_usd') or 0 for r in rs), 4)
@@ -467,10 +467,10 @@ def cmd_run(video, o):
         if x not in ids: sys.exit(f'produce: no stage {x}; stages: {", ".join(ids)}')
     fd = take_lock(video, '_driver')
     if fd is None: print('produce: another driver runs this video; it starts what becomes ready. Look: produce.py status'); return 0
-    retry = set(o.retry or []); procs = {}; told = set(); held = ''; beat(video, 'start')
+    retry = set(o.retry or []); procs = {}; told = set(); sent = set(); held = ''; beat(video, 'start')
     try:
         while True:
-            close_cut_off(video); stagetime.sync([video])
+            close_cut_off(video) if not sent else None; stagetime.sync([video])
             held = brakes(video); ev = evaluate(video, retry); started = 0
             busy = {s['id'] for s in stages() if ev[s['id']][0] == 'running'}
             local = lambda s: bool(s['heavy'] or s['slot'])      # one stage computing on this machine at a time
@@ -481,6 +481,16 @@ def cmd_run(video, o):
                 if state == 'agent' and sid not in told:
                     told.add(sid); print(f'READY FOR AGENT: {sid} {video} ({why})', flush=True); stagetime.ready(video, f"sec:{s['section']}")
                 if state != 'ready' or (local(s) and heavy): continue
+                k = (sid, key_of(video, s))
+                if k in sent:      # this driver started it and it is ready again: it ended without a result
+                    rec = load(video, sid)
+                    if rec.get('status') == 'running':
+                        rec.update(status='failed', why='its process ended without a result (see the log)'); save(video, sid, rec)
+                        try: stagetime.stop(rec['rid'], result='failed', note=rec['why'])
+                        except (Exception, SystemExit) as e: print('timing row not closed:', e)
+                        print(f'ENDED: {sid} failed {rec["why"]}', flush=True)
+                    continue
+                sent.add(k)
                 p = start_stage(video, s, sid in retry); retry.discard(sid)
                 if p: procs[sid] = p; started += 1; heavy = heavy or local(s); busy.add(sid); print(f'STARTED: {sid}', flush=True)
             if o.once: break
