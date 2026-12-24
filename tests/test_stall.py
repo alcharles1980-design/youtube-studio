@@ -23,7 +23,7 @@ def scratch():
 
 def ctx(d, **kw):
     (d / 'agents').mkdir(exist_ok=True); (d / 'paid').mkdir(exist_ok=True)
-    return dict(dict(cfg=CFG, now=NOW, gh=Gh(), repo='o/r', own_run=None, procs=[], hf=None, store=d / 'agents', paid_dir=d / 'paid', heavy=d / 'heavy.lock', works=[d / 'WORK'], free_gb=lambda: 100.0), **kw)
+    return dict(dict(cfg=CFG, now=NOW, gh=Gh(), repo='o/r', own_run=None, procs=[], hf=None, store=d / 'agents', paid_dir=d / 'paid', heavy=d / 'heavy.lock', works=[d / 'WORK'], free_gb=lambda: 100.0, tmp=d / 'tmp', used=lambda: (set(), True), load=lambda: (0.5, 0.5, 0.5), cpus=2, top=lambda: []), **kw)
 
 
 def one(items, kind):
@@ -140,7 +140,7 @@ def test_what_counts_as_a_process():
 def test_old_or_silent_processes_and_duplicates():
     ship = ['bash', 'scripts/ship.sh', 't']
     procs = [proc(10, ship, age=50 * MIN), proc(11, ship, age=50 * MIN, ppid=10),            # a subshell of 10: not a duplicate
-             proc(20, ['git', 'push', 'origin', 'b'], age=18 * MIN, cwd='/a', idle=16 * MIN),   # young, but its log is silent
+             proc(20, ship, age=18 * MIN, cwd='/a', idle=16 * MIN),   # young, but its log is silent
              proc(30, ['python3', 'pipeline/cloud_checks.py', 'suite'], age=5 * MIN, cwd='/b', idle=MIN),
              proc(40, ship, age=5 * MIN, cwd='/c'), proc(41, ship, age=MIN, cwd='/c')]
     with scratch() as d: out = stall.check_processes(ctx(d, procs=procs))
@@ -157,6 +157,23 @@ def test_a_real_process_is_found_in_proc_with_its_log():
             time.sleep(0.3); got = [x for x in stall.read_procs() if x['pid'] == p.pid]
             assert got and stall.kind_of(got[0]['argv']) == 'ship' and got[0]['log'] == str(log.resolve()) and 0 <= got[0]['age_s'] < 30 and got[0]['log_idle_s'] < 30, got
         finally: os.killpg(p.pid, signal.SIGKILL); p.wait()
+
+
+def test_a_silent_paid_client_is_not_stalled_before_its_job_is():
+    tail = ['python3', 'pipeline/render/cloud_render.py']
+    with scratch() as d:
+        out = stall.check_processes(ctx(d, procs=[proc(1001, tail, age=40 * MIN, idle=30 * MIN), proc(1002, ['python3', 'pipeline/cloud_checks.py', 'suite'], age=18 * MIN, idle=17 * MIN, cwd='/b')]))
+    assert not [i for i in out if i['stalled']], out
+    assert CFG['run']['paid']['silence_s'] >= 80 * MIN, 'the longest tail job'
+
+
+def test_queued_for_more_than_10_minutes_points_at_hugging_face():
+    queued = lambda i, age: run(i, 'main', 'queued', None, sha='f' * 40, age=age)
+    with scratch() as d:
+        for gh in (Gh(runs=[queued(1, 11 * MIN)], jobs={1: [job(5, 'shard (1)', 11 * MIN, status='queued')]}), Gh(runs=[queued(1, 11 * MIN)])):
+            i = one(stall.check_github(ctx(d, gh=gh)), 'ci-job')
+            assert i['stalled'] and i['unstick'] == 'use the Hugging Face suite: python3 pipeline/cloud_checks.py suite --commit ' + 'f' * 40, i
+        assert not one(stall.check_github(ctx(d, gh=Gh(runs=[queued(1, 9 * MIN)]))), 'ci-job')['stalled']
 
 
 # ---------- ship queue and leases ----------
@@ -300,11 +317,91 @@ def test_paid_lock_held_too_long():
         assert f.read_text().startswith('pid '), 'the check does not wipe the holder line'
 
 
-def test_a_full_disk_is_reported_never_cleaned():
+def folder(root, name, old=True, files=('x',)):
+    f = root / name; f.mkdir(parents=True)
+    for n in files:
+        (f / n).parent.mkdir(parents=True, exist_ok=True); (f / n).write_text('data')
+    if old:
+        t = NOW - 7 * 3600
+        for p in [f, *f.rglob('*')]: os.utime(p, (t, t))
+    return f
+
+
+def test_disk_warns_at_10_and_is_stalled_under_7():
     with scratch() as d:
-        out = stall.collect(ctx(d, free_gb=lambda: 5.8), fix=True); i = one(out, 'disk')
-        assert i['stalled'] and not i['fixed'] and '5.8 GB free' in i['what'] and stall.code(out) == 1, out
-        assert not stall.check_disk(ctx(d))
+        (d / 'tmp').mkdir()
+        assert not stall.check_disk(ctx(d, free_gb=lambda: 10.5))
+        i = one(stall.check_disk(ctx(d, free_gb=lambda: 8.0)), 'disk'); assert not i['stalled'] and '8.0 GB free' in i['what']
+        out = stall.collect(ctx(d, free_gb=lambda: 6.8), fix=True); assert one(out, 'disk')['stalled'] and stall.code(out) == 1
+
+
+def test_fix_deletes_only_old_unused_scratch_with_a_known_name():
+    with scratch() as d:
+        t = d / 'tmp'
+        free = [folder(t, 'tmpabcd1234'), folder(t, 'tmp.AbCdE12345'), folder(t, 'ci_closed_ab12cd34'),
+                folder(t, 'tmpfixtur01', files=('repo/.git/config',))]      # a throwaway repo with no remote
+        clone = folder(t, 'tmpclone001', files=('c/.git/config',)); (clone / 'c/.git/config').write_text('[remote "origin"]\n\turl = https://github.com/o/r\n')
+        tree = folder(t, 'tmpwktree01'); (tree / '.git').write_text('gitdir: /home/x/repo/.git/worktrees/w\n')
+        kept = [clone, tree, folder(t, 'tmpwkdir001', files=('WORK/film.mp4',)), folder(t, 'rv2'), folder(t, 'tmpyoung001', old=False),
+                folder(t, 'tmpinuse001'), folder(t, 'tmpcwd00001')]
+        (d / 'precious').mkdir(); (t / 'tmplink0001').symlink_to(d / 'precious')
+        for f in (clone, tree):
+            for p in [f, *f.rglob('*')]: os.utime(p, (NOW - 7 * 3600,) * 2)
+        used = lambda: ({str(t / 'tmpinuse001/x')}, True)
+        sleeper = subprocess.Popen(['sleep', '30'], cwd=t / 'tmpcwd00001')
+        try:
+            real = lambda: (stall.used_paths()[0] | used()[0], True)
+            c = ctx(d, free_gb=lambda: 6.0, used=real)
+            stall.collect(c); assert all(f.exists() for f in free + kept), 'without --fix nothing is deleted'
+            stall.collect(dict(c, free_gb=lambda: 8.0), fix=True); assert all(f.exists() for f in free), 'a warning deletes nothing'
+            stall.collect(dict(c, used=lambda: (set(), False)), fix=True); assert all(f.exists() for f in free), 'a process that cannot be inspected: delete nothing'
+            out = stall.collect(c, fix=True)
+        finally: sleeper.kill(); sleeper.wait()
+        assert not [f.name for f in free if f.exists()], out
+        assert not [f.name for f in kept if not f.exists()] and (d / 'precious').exists() and (t / 'tmplink0001').is_symlink(), [f.name for f in kept if not f.exists()]
+        rows = {i['id']: i for i in out if i['kind'] == 'scratch'}
+        why = {f.name: w for f, _, _, w in stall.scan_tmp(c)}
+        assert 'clone' in why['tmpclone001'] and 'worktree' in why['tmpwktree01'] and 'WORK/' in why['tmpwkdir001'] and 'pattern' in why['rv2'] and set(why) == {'tmpclone001', 'tmpwktree01', 'tmpwkdir001', 'rv2', 'tmpcwd00001'} and why['tmpcwd00001'] == 'free', why      # its sleeper is gone now
+        assert 'deleted 4' in rows[str(t)]['fixed'] and 'rv2' in rows['kept']['what'] and not rows['kept']['fixed'], rows
+
+
+def test_a_folder_taken_into_use_between_the_scan_and_the_delete_is_left():
+    with scratch() as d:
+        f = folder(d / 'tmp', 'tmpabcd1234'); looks = []
+        used = lambda: (looks.append(1) or ({str(f)} if len(looks) > 1 else set()), True)
+        out = stall.collect(ctx(d, free_gb=lambda: 6.0, used=used), fix=True)
+        assert f.exists() and len(looks) == 2, out
+
+
+def test_nothing_is_deleted_when_the_second_look_cannot_inspect_a_process():
+    with scratch() as d:
+        f = folder(d / 'tmp', 'tmpabcd1234'); looks = []
+        used = lambda: (looks.append(1) or set(), len(looks) == 1)
+        out = stall.collect(ctx(d, free_gb=lambda: 6.0, used=used), fix=True)
+        assert f.exists() and 'could not be inspected' in next(i for i in out if i['kind'] == 'scratch')['note'], out
+
+
+def test_processes_of_this_machine_can_all_be_inspected_but_init():
+    if os.getuid() == 0: assert stall.used_paths()[1], 'else --fix could never delete here'
+
+
+def test_a_push_older_than_5_minutes_is_stalled_and_told_the_fast_way():
+    with scratch() as d:
+        out = stall.check_processes(ctx(d, procs=[proc(1001, ['git', 'push', 'origin', 'x'], age=6 * MIN), proc(1002, ['bash', '.githooks/pre-push', 'o'], age=6 * MIN, cwd='/b'),
+                                                   proc(1003, ['git', 'push'], age=4 * MIN, cwd='/c')]))
+    assert {i['id']: i['stalled'] for i in out} == {'1001': True, '1002': True, '1003': False}
+    assert all('core.hooksPath' in i['unstick'] for i in out if i['stalled'])
+
+
+def test_cpu_saturation_needs_both_averages_and_names_the_busiest():
+    with scratch() as d:
+        c = ctx(d, top=lambda: ['pid 9 99% python3 hog.py'])
+        for load in ((9, 9, 3.9), (9, 3.9, 9), (3, 3, 3), (4, 4, 4)): assert not stall.check_cpu(dict(c, load=lambda load=load: load)), load
+        i = one(stall.check_cpu(dict(c, load=lambda: (1.0, 4.1, 5.5))), 'cpu')
+        assert i['stalled'] and 'hog.py' in i['what'] and 'cloud_checks' in i['unstick']
+    p = subprocess.Popen([sys.executable, '-c', 'while True: pass'])
+    try: assert any(f'pid {p.pid} ' in line for line in stall.top_processes(n=3, sample_s=0.5))
+    finally: p.kill(); p.wait()
 
 
 # ---------- step files ----------

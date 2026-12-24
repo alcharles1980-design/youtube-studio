@@ -3,14 +3,15 @@
 
   python3 scripts/stall.py check [--fix] [--json] [--github] [--repo OWNER/NAME] [--new-within MIN] [--all]
 
-Looks at: GitHub runs and pull requests, local ship / push / check / render processes, the ship queue, agent leases, paid Hugging Face jobs,
+Looks at: GitHub runs and pull requests, local ship / push / check / render processes, CPU load, the ship queue, agent leases, paid Hugging Face jobs,
 the heavy and paid-job locks, free disk, and step files (scripts/step_beat.py). Limits: ops/stall_limits.yaml.
 Exit: 0 nothing stalled, 1 something is, 2 nothing found stalled but a source could not be read (never taken as fine).
 --fix does ONLY this: re-run a failed CI job whose failure was in setup (once: first attempt only), free the ship queue or heavy lock of a dead
-process (not a cut-off ship that still holds its turn for --resume), book the cost of a paid job that has ended. It never kills a process,
+process (not a cut-off ship that still holds its turn for --resume), book the cost of a paid job that has ended, and, when the disk is under
+disk_stall_gb, delete old unused scratch folders in /tmp that match scratch_patterns (never WORK/ or a checkout of a real repo). It never kills a process,
 launches a paid job or merges. --github: the GitHub checks only (the scheduled workflow). --new-within MIN: exit 1 only for stalls that
 crossed their limit in the last MIN minutes (so a schedule does not alert for ever). --all also prints the items that are fine."""
-import argparse, contextlib, datetime, fcntl, json, os, pathlib, re, subprocess, sys, time
+import argparse, contextlib, datetime, fcntl, json, os, pathlib, re, shutil, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for _d in ('scripts', 'pipeline', 'pipeline/render/engine'): sys.path.insert(0, str(ROOT / _d))
@@ -96,13 +97,18 @@ def check_github(c):
     for r in active:
         if str(r['id']) == str(c.get('own_run')) or r['id'] in seen: continue
         seen.add(r['id'])
-        for j in pages(gh, f'repos/{repo}/actions/runs/{r["id"]}/jobs', 'jobs'):
+        jobs = pages(gh, f'repos/{repo}/actions/runs/{r["id"]}/jobs', 'jobs')
+        queued = f'use the Hugging Face suite: python3 pipeline/cloud_checks.py suite --commit {r["head_sha"]}'
+        if r['status'] == 'queued' and not jobs:
+            out.append(item('ci-job', r['id'], f'{r["name"]} run queued on {r["head_branch"]} (run {r["id"]})', now - ts(r['created_at']), cfg['ci_queued'] * 60, unstick=queued))
+        for j in jobs:
             if j['status'] == 'completed': continue
             name = j['name'].split(' (')[0]
-            if j['status'] == 'in_progress': idle, lim, state = now - ts(j['started_at']), cfg['ci_job'].get(name, cfg['ci_job']['other']) * 60, 'running'
-            else: idle, lim, state = now - ts(j.get('created_at') or r['created_at']), cfg['ci_queued'] * 60, j['status']
-            out.append(item('ci-job', j['id'], f'{r["name"]} job "{j["name"]}" {state} on {r["head_branch"]} (run {r["id"]})', idle, lim,
-                            unstick=f'gh run cancel {r["id"]} -R {repo} && gh run rerun {r["id"]} --failed -R {repo}   (rerun once the cancel has finished)'))
+            if j['status'] == 'in_progress':
+                idle, lim, state = now - ts(j['started_at']), cfg['ci_job'].get(name, cfg['ci_job']['other']) * 60, 'running'
+                cmd = f'gh run cancel {r["id"]} -R {repo} && gh run rerun {r["id"]} --failed -R {repo}   (rerun once the cancel has finished)'
+            else: idle, lim, state, cmd = now - ts(j.get('created_at') or r['created_at']), cfg['ci_queued'] * 60, j['status'], queued
+            out.append(item('ci-job', j['id'], f'{r["name"]} job "{j["name"]}" {state} on {r["head_branch"]} (run {r["id"]})', idle, lim, unstick=cmd))
     for (branch, name), r in newest.items():
         if name != CHECK_NAME or r['status'] != 'completed' or r['conclusion'] not in ('failure', 'cancelled', 'timed_out'): continue
         jobs = pages(gh, f'repos/{repo}/actions/runs/{r["id"]}/jobs', 'jobs')
@@ -172,11 +178,12 @@ def check_processes(c):
     for k, p in found:
         lim, idle_lim = cfg['process'][k] * 60, cfg['log_idle'] * 60
         over_age = p['age_s'] > lim
-        quiet = p['log_idle_s'] is not None and p['log_idle_s'] > idle_lim
+        quiet = k not in cfg['quiet_ok'] and p['log_idle_s'] is not None and p['log_idle_s'] > idle_lim
         what = f'{k} pid {p["pid"]} in {p["cwd"] or "?"}: {" ".join(p["argv"])[:90]}; running {p["age_s"] / 60:.0f} min' + (f'; log {p["log"]} grew {p["log_idle_s"] / 60:.0f} min ago' if p['log'] else '')
         idle, limit = (p['log_idle_s'], idle_lim) if quiet and not over_age else (p['age_s'], lim)
+        push = f'; then push with the fast hook: {cfg["fast_push"]}' if k in ('git_push', 'pre_push') else ''
         out.append(item('process', p['pid'], what, idle, limit, stalled=over_age or quiet,
-                        unstick=(f'tail {p["log"]}; ' if p['log'] else '') + f'ps -o pid,etime,stat,args --ppid {p["pid"]}; if it is stuck: kill {p["pid"]}'))
+                        unstick=(f'tail {p["log"]}; ' if p['log'] else '') + f'ps -o pid,etime,stat,args --ppid {p["pid"]}; if it is stuck: kill {p["pid"]}' + push))
     groups = {}
     for k, p in found: groups.setdefault((k, p['cwd'], tuple(p['argv'])), []).append(p)
     for (k, cwd, _), ps in groups.items():
@@ -336,14 +343,124 @@ def check_paid_lock(c):
                  stalled=dead or idle > lim, unstick=f'fuser -v {lock}; if the holder is stuck: kill <that pid> (its records are saved)')]
 
 
-# ---------- disk ----------
+# ---------- CPU ----------
+def top_processes(n=5, sample_s=1.0, proc=pathlib.Path('/proc')):
+    """the busiest processes over one second -> ['pid 12 95% python3 x.py', ...]"""
+    def ticks():
+        got = {}
+        for d in proc.iterdir():
+            if d.name.isdigit():
+                with contextlib.suppress(OSError, IndexError):
+                    f = (d / 'stat').read_text().rsplit(')', 1)[1].split(); got[d.name] = int(f[11]) + int(f[12])
+        return got
+    a = ticks(); time.sleep(sample_s); b = ticks(); hz = os.sysconf('SC_CLK_TCK'); out = []
+    for pid, t in sorted(b.items(), key=lambda kv: -(kv[1] - a.get(kv[0], kv[1])))[:n]:
+        with contextlib.suppress(OSError):
+            args = (proc / pid / 'cmdline').read_bytes().decode(errors='replace').replace('\0', ' ').strip()
+            out.append(f'pid {pid} {100 * (t - a.get(pid, t)) / hz / sample_s:.0f}% {args[:100]}')
+    return out
+
+
+def check_cpu(c):
+    (one, five, fifteen), cpus = c['load'](), c['cpus']
+    lim = c['cfg']['load_per_cpu'] * cpus
+    if min(five, fifteen) <= lim: return []
+    return [item('cpu', 'load', f'load {one:.1f} / {five:.1f} / {fifteen:.1f} on {cpus} CPUs (limit {lim:g}): local work is queueing. Busiest: ' + '; '.join(c['top']()), None, None, stalled=True,
+                 unstick='stop only what you started; move heavy work off this machine: python3 pipeline/cloud_checks.py suite --commit <sha>')]
+
+
+# ---------- disk and scratch folders ----------
+def used_paths(proc=pathlib.Path('/proc')):
+    """every path a live process stands in, holds open, maps, or names on its command line or environment -> (set, False when some process could not be read)"""
+    used, sure = set(), True
+    for d in proc.iterdir():
+        if not d.name.isdigit(): continue
+        try:
+            links = [d / 'cwd', d / 'exe', d / 'root', *(d / 'fd').iterdir()]
+            text = [(d / n).read_bytes().decode(errors='replace') for n in ('cmdline', 'environ', 'maps')]
+        except (FileNotFoundError, ProcessLookupError): continue      # it has just ended
+        except OSError:
+            sure = sure and d.name == '1'      # the sandbox's init refuses even root; it holds nothing in /tmp
+            continue
+        for l in links:
+            with contextlib.suppress(OSError): used.add(os.readlink(l))
+        for t in text: used.update(re.findall(r'/[^\0\s:=\'"]+', t))
+    return used, sure
+
+
+def in_use(folder, used): return any(u == folder or u.startswith(folder + '/') for u in used)
+
+
+def outside(folder, base, ref):
+    """True when a git link or remote url points at something that is not inside `folder`"""
+    if '://' in ref or re.match(r'[\w.-]+@', ref): return True
+    return not (os.path.realpath(os.path.join(base, ref)) + '/').startswith(os.path.realpath(folder) + '/')
+
+
+def look(folder):
+    """one walk, no links followed -> (bytes, newest mtime, why it must be kept or '')"""
+    size, newest, keep = 0, os.lstat(folder).st_mtime, ''
+    def fail(e): nonlocal keep; keep = keep or 'part of it cannot be read'
+    for base, dirs, files in os.walk(folder, onerror=fail):
+        if 'WORK' in dirs: keep = keep or 'holds a WORK/ folder'
+        for n in dirs + files:
+            try: st = os.lstat(os.path.join(base, n))
+            except OSError: continue
+            size += st.st_blocks * 512; newest = max(newest, st.st_mtime)
+        try:
+            if '.git' in files:      # a linked worktree
+                ref = pathlib.Path(base, '.git').read_text().partition('gitdir:')[2].strip()
+                if outside(folder, base, ref): keep = keep or 'a git worktree of a repo outside it'
+            if '.git' in dirs:
+                cfg = pathlib.Path(base, '.git/config')
+                urls = re.findall(r'(?m)^\s*url\s*=\s*(\S+)', cfg.read_text()) if cfg.exists() else []
+                if any(outside(folder, base, u) for u in urls): keep = keep or 'a clone of a repo outside it (it may hold unpushed work)'
+        except OSError: keep = keep or 'its git files cannot be read'
+    return size, newest, keep
+
+
+def scan_tmp(c):
+    """-> [(path, bytes, idle seconds, 'free' | why it is kept)] for every folder in /tmp older than the age limit that no process uses"""
+    used, sure = c['used']()
+    out = []
+    for f in sorted(c['tmp'].iterdir()):
+        if f.is_symlink() or not f.is_dir() or in_use(str(f), used): continue
+        size, newest, keep = look(str(f))
+        idle = c['now'] - newest
+        if idle < c['cfg']['scratch_age_h'] * 3600: continue
+        if not any(re.fullmatch(p, f.name) for p in c['cfg']['scratch_patterns']): keep = keep or 'its name is not a known scratch pattern'
+        if not sure: keep = keep or 'some process could not be inspected'
+        out.append((f, size, idle, keep or 'free'))
+    return out
+
+
 def check_disk(c):
-    """under the floor no heavy job or repo check starts, so every push is refused (seen 23 Dec 2026 while building this)"""
-    import diskcheck
-    free = c['free_gb']()
-    if free >= diskcheck.MIN_FREE_GB: return []
-    return [item('disk', '/tmp', f'{free:.1f} GB free on the disk of /tmp, under {diskcheck.MIN_FREE_GB:g} GB: heavy jobs and pre-push refuse to start', 1, 0, stalled=True,
-                 unstick='du -xsh /tmp/* 2>/dev/null | sort -h | tail; delete only what you made (or: python3 scripts/media_prune.py clean)')]
+    """under the floor no heavy job or repo check starts, so every push is refused (seen 23 Dec 2026)"""
+    free, warn, low = c['free_gb'](), c['cfg']['disk_warn_gb'], c['cfg']['disk_stall_gb']
+    if free >= warn: return []
+    out = [item('disk', c['tmp'], f'{free:.1f} GB free on the disk of {c["tmp"]} (warn under {warn} GB, stalled under {low} GB; pre-push refuses under 6)', None, None, stalled=free < low,
+                unstick=f'du -xsh {c["tmp"]}/* 2>/dev/null | sort -h | tail; delete only what you made (or: python3 scripts/media_prune.py clean)')]
+    found = scan_tmp(c)
+    gone = [x for x in found if x[3] == 'free']
+    gb = lambda rows: sum(x[1] for x in rows) / 1e9
+    biggest = lambda rows, n: '; '.join(f'{x[0]} {x[1] / 1e9:.2f} GB' + ('' if x[3] == 'free' else f' ({x[3]})') for x in sorted(rows, key=lambda x: -x[1])[:n])
+    if gone:
+        def fix():
+            used, sure = c['used']()      # again, at the moment of deleting
+            if not sure: return 'left alone: some process could not be inspected'
+            n = freed = 0
+            for f, size, _, _ in gone:
+                if f.is_symlink() or not f.is_dir() or in_use(str(f), used): continue
+                shutil.rmtree(f, ignore_errors=True)
+                if not f.exists(): n += 1; freed += size
+            return f'deleted {n} unused scratch folders, {freed / 1e9:.2f} GB'
+        out.append(item('scratch', c['tmp'], f'{len(gone)} unused scratch folders, {gb(gone):.2f} GB, safe to delete; largest: {biggest(gone, 5)}', None, None, stalled=free < low,
+                        unstick='python3 scripts/stall.py check --fix', fix=fix))
+    kept = [x for x in found if x[3] != 'free']
+    if kept:
+        out.append(item('scratch', 'kept', f'{len(kept)} old unused folders NOT deleted by --fix, {gb(kept):.2f} GB; largest: {biggest(kept, 8)}', None, None, stalled=False,
+                        note='look at each; delete only what you made'))
+    return out
 
 
 # ---------- 7 step files ----------
@@ -378,7 +495,7 @@ def context(github_only=False, repo=None):
     common = pathlib.Path(git_out('rev-parse', '--git-common-dir')); common = common if common.is_absolute() else ROOT / common
     works = [pathlib.Path(l[9:]) / 'WORK' for l in git_out('worktree', 'list', '--porcelain').splitlines() if l.startswith('worktree ')]
     c.update(store=common / 'agents', paid_dir=common / 'ys_paid_runs', heavy=heavylock.path(), works=works or [ROOT / 'WORK'],
-             free_gb=lambda: __import__('diskcheck').free_gb('/tmp'))
+             tmp=pathlib.Path('/tmp'), used=used_paths, load=os.getloadavg, cpus=os.cpu_count() or 1, top=top_processes, free_gb=lambda: __import__('diskcheck').free_gb('/tmp'))
     try:
         from huggingface_hub import HfApi
         c['hf'] = HfApi()
@@ -387,7 +504,7 @@ def context(github_only=False, repo=None):
 
 
 LOCAL = [('processes', check_processes), ('ship queue', check_ship_queue), ('agent leases', check_leases), ('paid jobs', check_paid),
-         ('heavy lock', check_heavy_lock), ('paid lock', check_paid_lock), ('disk', check_disk), ('steps', check_steps)]
+         ('heavy lock', check_heavy_lock), ('paid lock', check_paid_lock), ('cpu', check_cpu), ('disk', check_disk), ('steps', check_steps)]
 
 
 def collect(c, github_only=False, fix=False):
@@ -416,8 +533,8 @@ def code(items, new_within=None):
 
 def show(items, everything=False):
     for i in sorted(items, key=lambda i: (not i['stalled'], not i['unknown'])):
-        if not (i['stalled'] or i['unknown'] or everything or i['kind'] in ('ci-failed', 'ci-job', 'process')): continue
-        tag = 'FIXED  ' if i['fixed'] else 'STALLED' if i['stalled'] else 'UNKNOWN' if i['unknown'] else 'ok     '
+        if not (i['stalled'] or i['unknown'] or everything or i['kind'] in ('ci-failed', 'ci-job', 'process', 'cpu', 'disk', 'scratch')): continue
+        tag = 'FIXED  ' if i['fixed'] else 'STALLED' if i['stalled'] else 'UNKNOWN' if i['unknown'] else 'WARN   ' if i['kind'] == 'disk' else 'ok     '
         idle = '' if i['idle_s'] is None else f' | no progress {i["idle_s"] / 60:.0f} min' + ('' if i['limit_s'] is None else f' (limit {i["limit_s"] / 60:.0f})')
         print(f'{tag} {i["kind"]}: {i["what"]}{idle}')
         if i['note']: print(f'        note: {i["note"]}')
