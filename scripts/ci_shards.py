@@ -17,7 +17,7 @@ SEED = {'test_c9_clean_tree.py': 200, 'test_cloud_states.py': 250, 'test_pre_alb
         'test_pipeline_round2.py': 38, 'test_review_gate4.py': 37, 'test_machinery_install.py': 36, 'test_review_flow.py': 31,
         'test_machinery_ship.py': 30, 'test_review_1217_loop.py': 22, 'test_ship_lock.py': 20, 'test_state_generated.py': 16,
         # fault injection (24 Dec 2026): estimates until a CI log is stored
-        'test_fault_prepush_merge.py': 150, 'test_fault_prepush_checks.py': 140, 'test_fault_prepush_pages.py': 100, 'test_fault_scripts.py': 90,
+        'test_fault_prepush_merge.py': 150, 'test_fault_prepush_merge_2.py': 150, 'test_fault_prepush_checks.py': 140, 'test_fault_prepush_pages.py': 100, 'test_fault_scripts.py': 90,
         'test_fault_precommit.py': 80, 'test_fault_prepush_sound.py': 60, 'test_fault_prepush_scan.py': 30}
 
 

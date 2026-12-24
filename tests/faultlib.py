@@ -51,8 +51,8 @@ class Fixture:
         finally: shutil.rmtree(case, ignore_errors=True)
 
 
-def inject(fixtures, ok_line=None, allowed=()):
-    """Every (tool, call) of every fixture. ALLOWED = ((tool, words in its arguments, why a pass is right), ...): the only calls that may fail and still pass."""
+def inject(fixtures, ok_line=None, allowed=(), part=(0, 1)):
+    """Every (tool, call) of every fixture. PART (i, n): every n-th pair from the i-th, so a long list is split over n files with nothing left out. ALLOWED = ((tool, words in its arguments, why a pass is right), ...): the only calls that may fail and still pass."""
     base = pathlib.Path(tempfile.mkdtemp(prefix='fault-')); base.chmod(0o755); bin_ = base / 'bin'; shims(bin_); bin_.chmod(0o755)
     try:
         if ROOTUSER:
@@ -65,7 +65,7 @@ def inject(fixtures, ok_line=None, allowed=()):
             sound = (r.returncode != 0) == f.refuse
             check(f'{f.name}: with no fault it is {"refused" if f.refuse else "passed"}', sound, f'rc={r.returncode} {r.stdout[-700:]} {r.stderr[-700:]}')
             if not sound: continue
-            pairs = [(t, k) for t in sorted(calls) for k in sorted(calls[t])]
+            pairs = [(t, k) for t in sorted(calls) for k in sorted(calls[t])][part[0]::part[1]]
             def one(p, f=f, calls=calls):
                 t, k = p
                 got, _ = f.run(base, bin_, f'{t}.{k}')
