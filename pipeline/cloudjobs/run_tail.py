@@ -37,10 +37,11 @@ threading.Thread(target=watch_silence, daemon=True).start()
 def put(files):
     """[(file, name)] in ONE commit (the dataset allows 128 an hour); a 429 is waited out"""
     from huggingface_hub import CommitOperationAdd
-    for a in range(8):
+    for a in range(3):      # two waits: the job's own six are inside cloud_tail's LIMIT_ROOM_S with these
         try: return retry(files[-1][1], lambda: api.create_commit(repo_id=REPO, repo_type='dataset', commit_message=f'tail {KEY}: log and result', operations=[CommitOperationAdd(path_in_repo=f'tail/{KEY}/{n}', path_or_fileobj=str(f)) for f, n in files]), tries=3)
         except Exception as e:
-            if '429' not in str(e) or a == 7: raise
+            status = getattr(getattr(e, 'response', None), 'status_code', None)
+            if a == 2 or not (status == 429 if status is not None else 'Too Many Requests' in str(e)): raise
             say('run_tail: the hub refuses commits for now (429); waiting 4 min\n'); time.sleep(240)
 
 

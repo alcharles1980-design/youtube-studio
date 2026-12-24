@@ -82,6 +82,7 @@ def pick_narration(video, work=None, part='hook', download=True):
     for n in listed or names:
         try: f = pathlib.Path(hf_hub_download(m['repo_id'], folder + 'voice/' + n, repo_type='dataset', local_dir=(work or video) / 'hf'))
         except Exception as e:
+            if n in listed: raise SystemExit(f'VOICE CHECK: voice/{n} is listed in media.json but could not be fetched ({type(e).__name__}): run the same command again')      # never swapped for another file
             last = e; continue
         want = (files.get('voice/' + n) or {}).get('sha256') if n in listed else None
         if want and sha256(f) != want: raise SystemExit(f'VOICE CHECK: voice/{n} on Hugging Face is not the narration media.json lists (sha256): publish the right one (python3 pipeline/render/cloud_tail.py narration <video folder>)')

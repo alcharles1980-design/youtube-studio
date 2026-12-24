@@ -36,6 +36,17 @@ JOB = FAKEHUB + r'''
 import os, huggingface_hub
 huggingface_hub.HfApi = lambda: Hub(sys.argv[1])
 sys.path.insert(0, sys.argv[3]); import cloud_tail
+if os.environ.get('FAKE_429'):      # every commit of the job is refused once for the hub's limit
+    cloud_tail.LIMIT_WAIT_S = 0
+    real_commit, refused = Hub.create_commit, []
+    def create_commit(self, **k):
+        if k['commit_message'] not in refused: refused.append(k['commit_message']); raise RuntimeError('429 Too Many Requests')
+        return real_commit(self, **k)
+    Hub.create_commit = create_commit
+if os.environ.get('FAKE_BOOM'):      # a step dies after the checks, before the first version is on the dataset
+    sys.path.insert(0, os.path.join(sys.argv[3], '..', 'qa')); import pace_probe
+    def boom(*a): raise RuntimeError('boom at the pace')
+    pace_probe.finished_pace = boom
 cloud_tail.job(sys.argv[2])
 '''
 
@@ -267,7 +278,13 @@ def test_the_narration_is_on_the_dataset_and_listed_so_a_machine_with_no_run_fol
     """H6 (stage 6, 23 Dec 2026): 'no hook narration on disk or on Hugging Face': the wavs were on one machine only"""
     v, w, h, b = fixture()
     with World() as W:
-        W.run(v, w, h, b)
+        before_render = (v / 'media.json').read_bytes()
+        _, out = W.run(v, w, h, b)
+        assert (v / 'media.json').read_bytes() == before_render, 'a render writes no tracked file'
+        assert 'media.json does not list this narration (hook.wav, body.wav)' in out and 'cloud_tail.py narration' in out, out[-800:]
+        CT.publish_narration(W.api, v, [h, b])
+        _, out = W.run(v, w, h, b)
+        assert 'does not list this narration' not in out
         m = json.loads((v / 'media.json').read_text())['files']
         assert m['voice/hook.wav']['sha256'] == CT.sha256(h) and m['voice/body.wav']['size'] == b.stat().st_size, m
         fresh = pathlib.Path(tempfile.mkdtemp()) / v.name; fresh.mkdir(); shutil.copy(v / 'media.json', fresh / 'media.json')
@@ -291,7 +308,7 @@ def test_one_run_makes_few_dataset_commits():
         res, _ = W.run(v, w, h, b)
         got = (W.d / 'hub.commits').read_text().split('\n')[:-1]
         assert 'phone-720p.mp4 chapters.json final_check.json final_check.md first.json' in got, got
-        assert got.count('master-1080p.mp4') == 1 and got.count('upload-1080p.mp4') == 1 and len(got) == 6, got      # spec, inputs, narration, master, first version, upload (the fake job writes its log and result without the hub)
+        assert got.count('master-1080p.mp4') == 1 and got.count('upload-1080p.mp4') == 1 and len(got) == 5, got      # spec, inputs, master, first version, upload (the fake job writes its log and result without the hub)
 
 
 def test_a_wait_for_the_heavy_lock_is_said():
@@ -314,6 +331,190 @@ def test_a_commit_the_hub_refuses_for_its_hourly_limit_is_waited_out():
     g = dict(api=Hub429(), KEY='k', REPO='r', say=lambda x: None, random=__import__('random'), time=types.SimpleNamespace(sleep=naps.append, time=time.time), print=lambda *a, **k: None)
     exec(code, g); g['put']([(h, 'tail.log')])
     assert len(calls) == 6 and naps.count(240) >= 1, (len(calls), naps)
+
+
+class Limit(RuntimeError):
+    def __init__(self): super().__init__('429 Client Error: Too Many Requests for url: .../commit/main')
+
+
+def refuse(api, name, times):
+    """the hub refuses the first `times` calls of api.<name> whose target is named like a tail spec, or every create_commit"""
+    real = getattr(api, name); left = [times]
+
+    def call(*a, **k):
+        if (name == 'create_commit' or k.get('path_in_repo', '').endswith('spec.json')) and left[0]: left[0] -= 1; raise Limit()
+        return real(*a, **k)
+    setattr(api, name, call)
+
+
+def test_the_client_s_own_commits_wait_for_the_hub_s_limit_and_say_so():
+    v, w, h, b = fixture()
+    with World() as W:
+        refuse(W.api, 'upload_file', 2); refuse(W.api, 'create_commit', 1)
+        res, out = W.run(v, w, h, b)
+        assert res['rc'] == 1 and len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1
+        assert out.count('the job spec waits') == 8 and out.count('the inputs waits') == 4, out[:3000]      # a line a minute, 4 minutes a wait
+
+
+def test_a_client_commit_that_never_gets_through_launches_nothing_and_the_rerun_launches_once():
+    for name in ('upload_file', 'create_commit'):
+        v, w, h, b = fixture()
+        with World() as W:
+            naps = []; refuse(W.api, name, CT.CLIENT_LIMIT_TRIES + 1)
+            with Patched((CT, '_sleep', naps.append)):
+                try: W.run(v, w, h, b); assert False, f'{name} refused for good and the run went on'
+                except Exception as e: assert 'Too Many Requests' in str(e)
+            assert naps == [60] * 4 * CT.CLIENT_LIMIT_TRIES and not W.api.launched and not W.ledger.exists(), (len(naps), W.api.launched)
+            W.run(v, w, h, b)
+            assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1, W.ledger.read_text()
+
+
+def test_the_job_s_timeout_holds_every_wait_for_the_limit_on_the_shortest_film():
+    v, w, h, b = fixture()      # 5 s of film: the 40 minute floor
+    with World() as W:
+        W.run(v, w, h, b)
+        timeout = W.api.launched[0]['timeout']; run_tail_waits = 2
+        assert 'for a in range(3):      # two waits' in (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text()
+        assert (CT.JOB_LIMIT_TRIES + run_tail_waits) * CT.LIMIT_WAIT_S <= CT.LIMIT_ROOM_S and timeout >= 2400 + CT.LIMIT_ROOM_S, (timeout, CT.LIMIT_ROOM_S)
+        assert timeout / 3600 * C.PRICE['cpu-upgrade'] * 60 < 0.10      # worst case in dollars
+
+
+def test_a_request_id_holding_429_is_not_the_limit():
+    assert not CT.limited(RuntimeError('500 Server Error (Request ID: Root=1-6b2c429f)')) and CT.limited(Limit())
+
+    def answered(code, text): e = RuntimeError(text); e.response = types.SimpleNamespace(status_code=code); return e
+    assert CT.limited(answered(429, 'slow down')) and not CT.limited(answered(404, 'no file named Too Many Requests'))
+    s = (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text(); g = dict(api=None, KEY='k', REPO='r', say=lambda x: None, random=__import__('random'), time=time, print=lambda *a, **k: None, naps=[])
+    exec(s[s.index('def retry('):s.index('SILENT_S =')] + s[s.index('def put(files):'):s.index("subprocess.run([sys.executable, '-m', 'pip'")], g)
+    g['retry'] = lambda *a, **k: (_ for _ in ()).throw(answered(404, 'Too Many Requests'))
+    g['time'] = types.SimpleNamespace(sleep=g['naps'].append)
+    try: g['put']([(__file__, 'tail.log')]); assert False
+    except RuntimeError: assert not g['naps'], 'waited for a 404'
+
+
+def test_narration_publish_keeps_an_entry_added_while_it_uploads():
+    v, w, h, b = fixture()
+    with World() as W:
+        real = W.api.create_commit
+
+        def meanwhile(**k):
+            m = json.loads((v / 'media.json').read_text()); m['files']['previews/cut.mp4'] = dict(what='delivered meanwhile', sha256='aa', size=1); (v / 'media.json').write_text(json.dumps(m))
+            return real(**k)
+        W.api.create_commit = meanwhile
+        CT.publish_narration(W.api, v, [h, b])
+        assert sorted(json.loads((v / 'media.json').read_text())['files']) == ['previews/cut.mp4', 'voice/body.wav', 'voice/hook.wav']
+
+
+def test_a_listed_effects_mix_is_never_swapped_for_the_plain_hook():
+    v, w, h, b = fixture()
+    mix = h.with_name('hook_mix.wav'); tone(mix, 2.5)
+    with World() as W:
+        CT.publish_narration(W.api, v, [mix, b])
+        assert {'voice/hook_mix.wav', 'voice/hook.wav'} <= set(json.loads((v / 'media.json').read_text())['files'])
+        fresh = pathlib.Path(tempfile.mkdtemp()) / v.name; fresh.mkdir(); shutil.copy(v / 'media.json', fresh / 'media.json')
+        import huggingface_hub
+
+        def dl(repo, path, repo_type=None, local_dir=None):
+            if path.endswith('hook_mix.wav'): raise OSError('one failed download')
+            return W.api.hf_hub_download(repo, path, local_dir=local_dir)
+        with Patched((huggingface_hub, 'hf_hub_download', dl)):
+            try: got = voice_check.pick_narration(fresh, None, 'hook'); assert False, f'took {got.name} for the listed mix'
+            except SystemExit as e: assert 'hook_mix.wav' in str(e) and 'could not be fetched' in str(e), e
+        mix.unlink(); before = (v / 'media.json').read_bytes()      # the same voice on a machine that lacks the mix: not de-listed
+        try: CT.publish_narration(W.api, v, [h, b]); assert False, 'de-listed the mix of this voice'
+        except SystemExit as e: assert 'hook_mix.wav' in str(e)
+        assert (v / 'media.json').read_bytes() == before
+        tone(h, 1.5)      # a new voice with no mix: the old mix leaves the list
+        CT.publish_narration(W.api, v, [h, b])
+        assert 'voice/hook_mix.wav' not in json.loads((v / 'media.json').read_text())['files']
+
+
+def test_the_job_waits_out_the_limit_with_one_budget_for_all_its_commits():
+    v, w, h, b = fixture()
+    with World() as W:
+        with Patched((os, 'environ', dict(os.environ, FAKE_429='1'))): res, _ = W.run(v, w, h, b)
+        assert res['rc'] == 1 and all(f'({n} of {CT.JOB_LIMIT_TRIES})' in W.api.log for n in (1, 2, 3)), W.api.log[-2000:]
+
+
+def killed_after_launch(W, v, w, h, b):
+    """launch, then the client dies: -> the job's key, its body not yet run"""
+    def killed(api, rec, limit, watch=None): raise KeyboardInterrupt
+    with Patched((CT, 'wait', killed)):
+        try: W.run(v, w, h, b)
+        except KeyboardInterrupt: pass
+    return W.api.launched[0]['env']['KEY']
+
+
+def test_the_job_makes_nothing_from_an_input_with_other_bytes():
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:
+        key = killed_after_launch(W, v, w, h, b)
+        chunk = json.loads((W.d / f'hub/tail/{key}/spec.json').read_text())['chunks']
+        shutil.copy(W.d / 'hub' / chunk[1]['path'], W.d / 'hub' / chunk[0]['path'])      # a good film, the wrong one
+        try: W.api.run_job_body(key); assert False, 'made a film from other bytes'
+        except AssertionError as e: assert 'other bytes than the launcher sent' in str(e), str(e)[-800:]
+        assert not (W.d / f'hub/tail/{key}/master-1080p.mp4').exists()
+
+
+def test_a_job_that_dies_after_the_checks_keeps_what_it_had_finished():
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:
+        key = killed_after_launch(W, v, w, h, b)
+        with Patched((os, 'environ', dict(os.environ, FAKE_BOOM='1'))):
+            try: W.api.run_job_body(key); assert False, 'the job did not die'
+            except AssertionError as e: assert 'boom at the pace' in str(e), str(e)[-800:]
+        have = {p.name for p in (W.d / f'hub/tail/{key}').iterdir()}
+        assert {'master-1080p.mp4', 'phone-720p.mp4', 'final_check.json', 'final_check.md', 'chapters.json'} <= have and 'first.json' not in have, have
+
+
+def test_a_failed_look_for_the_first_version_does_not_stop_the_client():
+    v, w, h, b = fixture()
+    with World(stage='RUNNING') as W:
+        real = W.api.hf_hub_download; failed = []
+
+        def once(repo, path, **k):
+            if path.endswith('first.json') and not failed: failed.append(1); raise OSError('the hub is away')
+            return real(repo, path, **k)
+        naps = []
+
+        def nap(s):
+            naps.append(s)
+            if len(naps) == 2: W.api.stage = 'COMPLETED'
+        out = io.StringIO()
+        with Patched((CT, '_sleep', nap), (C, '_hf_download', once)), contextlib.redirect_stdout(out): res = CT.run(v, w, h, b, 'HEAD', api=W.api)
+        assert failed and 'could not be fetched yet (OSError' in out.getvalue() and 'FIRST VERSION READY' in out.getvalue() and res['rc'] == 1, out.getvalue()[-1500:]
+
+
+def test_a_fetched_file_with_other_bytes_is_refused():
+    v, w, h, b = fixture()
+    with World() as W:
+        res, _ = W.run(v, w, h, b)
+        (w / 'upload-1080p.mp4').unlink(); (W.d / f"hub/tail/{res['key']}/upload-1080p.mp4").write_bytes(b'other bytes')
+        try: W.run(v, w, h, b); assert False, 'took other bytes'
+        except CT.TailFailed as e: assert 'other bytes' in str(e)
+        assert not (w / 'upload-1080p.mp4').exists()
+
+
+def test_a_pass_with_no_final_check_reports_is_not_a_pass():
+    v, w, h, b = fixture()
+    with World(stage='RUNNING') as W:
+        real = W.api.run_job_body
+
+        def hollow(key):
+            real(key)
+            for n in ('first.json', 'result.json'):
+                f = W.d / f'hub/tail/{key}/{n}'; d = json.loads(f.read_text()); d['rc'] = 0
+                for m in ('final_check.json', 'final_check.md'): d['outputs'].pop(m)
+                f.write_text(json.dumps(d))
+        W.api.run_job_body = hollow
+        naps = []
+
+        def nap(s):
+            naps.append(s)
+            if len(naps) == 2: W.api.stage = 'COMPLETED'
+        out = io.StringIO()
+        with Patched((CT, '_sleep', nap)), contextlib.redirect_stdout(out): res = CT.run(v, w, h, b, 'HEAD', api=W.api)
+        assert 'every check passed' not in out.getvalue() and 'a check DID NOT RUN' in out.getvalue() and res['rc'] == 3, (res['rc'], out.getvalue()[-1500:])
 
 
 def test_the_setup_of_the_job_is_never_silent():
