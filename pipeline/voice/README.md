@@ -19,7 +19,9 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
 5. `python assemble.py lines.json PICK_DIR/wav OUT` (the hook count is read from `HOOK_PARAGRAPHS` in spec.py and the Hook rows of
    lines.json; they must agree; there is no default; an optional 4th argument must match them) -> hook.wav, body.wav, sentences.json, hook_sentences.json, body_sentences.json, hook_durs.json (`durs` per sentence, `pdurs` per paragraph; mastered,
    -16 LUFS). Optional hook speed-up: `ffmpeg -af atempo=1.04` at most, and divide hook_durs by the same factor.
-6. `python pipeline/qa/listen_check.py hook.wav hook_sentences.json` and `... body.wav body_sentences.json`: any NUMBER? line
+6. Listen-back (a cloud job since 23 Dec 2026; its reports are the record): copy hook.wav, body.wav and the two sentences files into the video's
+   `voice/` (or name OUT with `--audio OUT`), then `python3 pipeline/voice/listen_cloud.py content/<video> --go`; the same command again collects
+   the full pass and the close listen of both parts into `audits/`. It runs `pipeline/qa/listen_check.py` unchanged. Any NUMBER? line
    means a take said a wrong number: re-pick or re-voice it (0 allowed). Listen to every UNCLEAR?, RUSHED END? and ENDS
    RISING/FLAT? line and swap the take where it sounds wrong; flags you listened to and kept are fine (the benchmark had 49).
 7. Hook punches and effects. To place them on spoken WORDS so they survive a re-voice (fixed seconds break every time the
@@ -95,7 +97,7 @@ Three steps were done by hand on 16 Dec 2026 (the tar download, the take-folder 
 4. `python3 pipeline/voice/assemble_joined.py body content/<video>/voice/body_joined_lines.json voice/lines.json PICK/wav OUT` -> body.wav,
    body_sentences.json, and `sentences.json` = the hook's `hook_sentences.json` (OUT's, else the video's `voice/`) + the body's rows.
 5. Copy body.wav, body_sentences.json and sentences.json into `content/<video>/voice/`; `python3 pipeline/qa/voice_check.py content/<video>`;
-   `python3 pipeline/qa/listen_check.py voice/body.wav voice/body_sentences.json` (what to do with its flags: `channel/PILOT_LESSONS.md` row 75,
+   `python3 pipeline/voice/listen_cloud.py content/<video> --parts body --go` (what to do with its flags: `channel/PILOT_LESSONS.md` row 75,
    a proposal awaiting Albert); `python3 pipeline/qa/contract_check.py content/<video> --stage render` (TIMINGS, HOLDS).
 Tests: `tests/test_pipeline_voice_tools.py`, `tests/test_pipeline_joined_body.py`.
 
@@ -109,7 +111,7 @@ Albert watched full video v2 and had no more notes (17 Dec 2026, 02:18 ET); thes
   "22 January" and "CUDA" as "cootie". `pick_takes.py` now hears every take of a date line (and of a line where small missed a known name) again
   with medium.en (env `PICK_CLOSE_MODEL`, '' to switch off) and keeps only takes heard saying the form (`spoken_forms.py`); it prints
   `CLOSE-LISTEN: line N` where no take is, and `takes.json` carries `heard_close` and `forms_missing`. Then the close listen:
-  `python3 pipeline/qa/listen_check.py content/<video>/voice/body.wav content/<video>/voice/body_sentences.json content/<video>/audits/<date>_listen_close.md --close`
+  `python3 pipeline/voice/listen_cloud.py content/<video> --parts body --go` (writes the full pass and the close listen)
   (medium.en on every date and known-name sentence, each cut out; FORM? when the form is missing: re-pick, re-voice, or answer it in status.md).
 - **Both reports are saved in the video's audits/** (PILOT_LESSONS 79), never left in /tmp: the full pass as `audits/<date>_listen_body.md`
   and the close listen as `audits/<date>_listen_close.md`. Each starts with a Stamp line (the sentences file's sha256, the model, the mode).

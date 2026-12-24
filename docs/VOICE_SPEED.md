@@ -59,3 +59,34 @@ sentences, so these are not comparable with that baseline's whole-film figures. 
 ## Trial spend (tooling)
 $0.32 over 7 jobs (rows `tooling:` + `[tooling-voice-speed]` in `sessions/costs.csv`): **above the $0.30 asked for**, by the last probe running to its
 timeout. No video budget was billed.
+
+# The listen-back as a cloud job (plan item P14), 23 Dec 2026
+
+`python3 pipeline/voice/listen_cloud.py content/<video> [--audio OUT] [--parts hook,body] --go`, after the takes are collected and assembled; the
+same command again collects. One `cpu-upgrade` job runs `pipeline/qa/listen_check.py`, unchanged, on the assembled narration (uploaded to the
+media dataset): full pass and close listen of each part, two at a time. **The cloud reports are the record.** A failed job is fixed and run again
+in the cloud. It listens to the exact audio the render uses; it does not re-assemble in the cloud (the cut points come from Whisper and could move).
+
+## Measured (SpaceX full video narration of 19 Dec: 5 hook + 158 body sentences, about 14 minutes of audio)
+| What | Value |
+|---|---|
+| Cloud, first try | 812.9 s in the job, 15.47 min billed, $0.0077 |
+| Cloud with `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=4` (kept) | 488.2 s in the job (hook 11 + 24 s, body 171 + 455 s), 9.73 min billed, $0.0049 |
+| Local, same files (box busy, load 4-14: upper bound) | 1442 s: hook 110 + 33 s, body 432 + 867 s |
+| Local `assemble_joined.py body`, 60 passages (load about 6: upper bound) | 446 s (timing only: the clips were another draft's pick) |
+
+## Same flags? Cloud (kept settings) against this machine
+| Report | Lines flagged cloud / here | Lines that differ |
+|---|---|---|
+| Hook full, hook close | 1 / 1, 0 / 0 | none |
+| Body full | 37 / 36 | 13 |
+| Body close | 6 / 5 | 1 (494.1 s `FORM? name: Anthropic`, cloud only) |
+
+- This machine's run today gave the same flag lines as the committed 19 Dec reports: the differences are the other CPU.
+- **One `NUMBER?` in every route**, the same line (600.8 s): the script says "29 cents", Whisper writes "$0.29". The words are right; the number
+  check does not read "N cents" as $0.N. The 19 Dec report has it too. The check was not changed here.
+- Body full, flag only in the cloud (seconds): 302.67 UNCLEAR? internet; 365.97 RUSHED END? business; 384.41 UNCLEAR? losing; 423.62 UNCLEAR? shares, sale.
+- Only here: 389.21 UNCLEAR? When; 488.03 RUSHED END? August; 705.49 RUSHED END? power.
+- Both, worded differently: 0.0 (UNCLEAR? Service / internet); 432.22 (cloud adds UNCLEAR? taken); RUSHED END? seconds differ by 0.02 at 443.1, 538.19, 864.88, 904.61.
+- The cloud can therefore miss a line this machine would flag, and the reverse. Accepted as for the picks: flags are "listen to this".
+
