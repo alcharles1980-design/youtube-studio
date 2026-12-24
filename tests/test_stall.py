@@ -562,7 +562,7 @@ def test_unreadable_processes_step_files_heavy_lock_and_paid_records_are_said():
     stall.read_procs = boom
     try:
         with scratch() as d:
-            out = stall.collect(ctx(d, procs=None)); assert stall.code(out) == 2 and any(i['unknown'] and i['kind'] == 'processes' for i in out), out
+            out = stall.collect(ctx(d, procs=None)); assert stall.code(out) == 2 and any(i['unknown'] and i['kind'] == 'processes' and 'PermissionError' in i['note'] for i in out), out
     finally: stall.read_procs = old
     with scratch() as d:
         c = ctx(d); (d / 'WORK/steps').mkdir(parents=True); (d / 'WORK/steps/a.json').write_text('{'); (d / 'heavy.lock').write_text('junk'); (d / 'paid/bad.json').write_text('{')
@@ -847,6 +847,8 @@ def test_processes_that_are_not_judged():
         assert not stall.check_processes(ctx(d, procs=[me])), 'the check never judges its own chain'
         i = stall.check_processes(ctx(d, procs=[proc(1001, ['bash', 'scripts/ship.sh'], age=60, idle=20 * MIN)]))[0]
         assert i['idle_s'] == 20 * MIN and i['limit_s'] == CFG['log_idle'] * 60, i
+        i = stall.check_processes(ctx(d, procs=[proc(1001, ['bash', 'scripts/ship.sh'], age=7 * MIN, idle=MIN)]))[0]
+        assert i['idle_s'] == 7 * MIN and i['limit_s'] == CFG['process']['ship'] * 60 and not i['stalled'], 'a log that still grows: judged by age'
         p = d / 'proc'; (p / 'self').mkdir(parents=True); (p / 'uptime').write_text('1000 0')
         (d / 'out.log').write_text('x')
         for pid, state, cmd, out in ((10, 'S', 'bash\0x.sh\0', str(d / 'out.log')), (11, 'Z', 'bash\0', None), (12, 'S', '', None), (13, 'S', 'y\0', '/dev/null'), (14, 'S', 'y\0', str(d))):
@@ -953,7 +955,8 @@ def test_context_takes_the_repo_given_or_from_git():
         if old is None: del os.environ['GITHUB_REPOSITORY']
         else: os.environ['GITHUB_REPOSITORY'] = old
     c = stall.context()
-    assert c['cpus'] == os.cpu_count() and c['store'].name == 'agents' and ROOT / 'WORK' in c['works'] and c['repo'].count('/') == 1
+    trees = subprocess.run(['git', 'worktree', 'list', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.count('\nworktree ') + 1
+    assert c['cpus'] == os.cpu_count() and c['store'].name == 'agents' and ROOT / 'WORK' in c['works'] and len(c['works']) == trees and c['repo'].count('/') == 1
 
 
 def test_what_is_printed():
@@ -991,7 +994,7 @@ def test_step_names_owners_totals_and_a_stopped_wrapper():
             t = time.time(); assert step_beat.run('t', ['bash', '-c', 'while true; do echo .; sleep 0.2; done'], silence_s=20, total_s=2, work=d) == 124 and time.time() - t >= 2
         beat = [sys.executable, str(ROOT / 'scripts/step_beat.py')]
         go = lambda *a: subprocess.run([*beat, *a, '--work', str(d)], capture_output=True, text=True, timeout=60)
-        assert go('start', 'c', '--limit', '5', '--pid', str(os.getpid())).returncode == 0 and json.loads((d / 'steps/c.json').read_text())['pid'] == os.getpid()
+        assert go('start', 'c', '--limit', '5', '--pid', '1').returncode == 0 and json.loads((d / 'steps/c.json').read_text())['pid'] == 1
         t0 = json.loads((d / 'steps/c.json').read_text())['last_progress']; time.sleep(0.05)
         assert go('beat', 'c').returncode == 0 and json.loads((d / 'steps/c.json').read_text())['last_progress'] > t0
         assert go('done', 'c').returncode == 0 and not (d / 'steps/c.json').exists()

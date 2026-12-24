@@ -694,7 +694,7 @@ def collect(c, github_only=False, fix=False):
         if not (fix and act): continue
         try:
             with deadline(c['cfg']['source_deadline_s']): got = act()      # a lock someone holds for ever must not hold the monitor
-            if got.startswith(('left alone', 'not booked')): i['note'] = got
+            if got.startswith('left alone'): i['note'] = got
             else: i['fixed'] = got
         except (Exception, SystemExit, Hung) as e: i['note'] = f'fix failed ({type(e).__name__}: {str(e)[:200]})'
     return out
