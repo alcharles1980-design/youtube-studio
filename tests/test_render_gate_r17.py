@@ -14,7 +14,7 @@ SPEC_BAD = "SPEC = [dict(bg='paper', cam=(1,1,0,0), steps=[[{'k': 'stamp', 't': 
 def mk(d, name, spec):
     v = pathlib.Path(d) / 'content' / name; (v / 'visuals').mkdir(parents=True); (v / 'visuals/spec.py').write_text(spec); return v
 def pack(d, name, video, map_lines):
-    p = pathlib.Path(d) / 'WORK' / name; p.mkdir(parents=True); (p / 'frame_fill.txt').write_text(f'video: {video}\n'); (p / 'map.md').write_text('\n'.join(map_lines)); return p
+    p = pathlib.Path(d) / 'WORK' / name; p.mkdir(parents=True); (p / 'frame_fill.txt').write_text(f'video: {video}\n'); (p / 'map.md').write_text('\n'.join(map_lines)); (p / 'cloud_pack.json').write_text('{}'); return p
 with tempfile.TemporaryDirectory() as d:
     cc.WORK_DIR = pathlib.Path(d) / 'WORK'; cc.WORK_DIR.mkdir()
     new = mk(d, '2099-01-01-t', SPEC_OK); old = mk(d, '2026-12-14-t', SPEC_BAD)

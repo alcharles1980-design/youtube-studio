@@ -7,19 +7,38 @@ had five still stretches of 6-7 s; the probe was deleted so the difference could
 keep_probe(work, out)   copy work/probe_5fps.mp4 to out/ with the page's sha, so a later difference can be diffed (a few MB)
 fresh_probe(work)       True when work/probe_5fps.mp4 was filmed from the CURRENT work/page.html; otherwise film it again (shoot.py --probe 6) and return False
 finished_pace(video, hook_s, end)   -> (fail, text) pace_check on a finished render, body only (from the hook's end to the narration's end)"""
-import hashlib, json, pathlib, subprocess, sys
+import hashlib, json, os, pathlib, re, subprocess, sys
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 SHOOT = ROOT / 'pipeline/render/engine/shoot.py'
 # Holds PILOT_LESSONS 163 (channel/PILOT_LESSONS.md row 163, 21 Dec 2026): this file is that lesson's check.
 
 def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()[:16]
 
+def film_probe(page, probe, workers=1):
+    """the 5 fps probe of the whole page; with workers > 1, that many stretches are filmed at once and joined (the same frames: every stretch starts on a multiple of 6)"""
+    page, probe = pathlib.Path(page), pathlib.Path(probe)
+    m = re.search(r'window\.TOTAL=([\d.]+)', page.read_text()) if workers > 1 else None
+    if not m: subprocess.run([sys.executable, SHOOT, page, probe, '--probe', '6'], check=True, capture_output=True); return
+    sys.path.insert(0, str(SHOOT.parent)); import heavylock; heavylock.acquire('pace probe')      # held here, so the film processes pass it
+    n = int(float(m.group(1)) * 30); cuts = [n * i // workers // 6 * 6 for i in range(workers)] + [n]
+    parts = [(probe.with_name(f'{probe.stem}_part{i}.mp4'), a, z) for i, (a, z) in enumerate(zip(cuts, cuts[1:])) if z > a]
+    procs = [subprocess.Popen([sys.executable, SHOOT, page, f, '--probe', '6', '--range', str(a), str(z)], stdout=subprocess.DEVNULL) for f, a, z in parts]
+    codes = [p.wait() for p in procs]
+    if any(codes): raise subprocess.CalledProcessError(next(c for c in codes if c), 'shoot.py --probe (one of the film processes)')
+    listing = probe.with_name(probe.stem + '_parts.txt'); listing.write_text(''.join(f"file '{f.resolve()}'\n" for f, _, _ in parts))
+    tmp = probe.with_name(probe.stem + '.tmp.mp4')
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(listing), '-c', 'copy', str(tmp)], check=True)
+    os.replace(tmp, probe)
+    for f, _, _ in parts: f.unlink()
+    listing.unlink()
+
+
 def fresh_probe(work):
     """The probe must match the page it is read for: a page changed after the last filming (a split-card resize, a moved stamp) re-films it."""
     work = pathlib.Path(work); page, probe, stamp = work / 'page.html', work / 'probe_5fps.mp4', work / 'probe_5fps.page_sha'
     if not page.exists(): return probe.exists()
     if probe.exists() and stamp.exists() and stamp.read_text().strip() == sha(page): return True
-    subprocess.run([sys.executable, SHOOT, page, probe, '--probe', '6'], check=True, capture_output=True)
+    film_probe(page, probe, int(os.environ.get('YS_FILM_WORKERS') or 1))
     stamp.write_text(sha(page) + '\n'); return False
 
 def keep_probe(work, out):

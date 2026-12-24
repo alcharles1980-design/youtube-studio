@@ -39,7 +39,12 @@ def archive_link_problem(pack_py=None):
 
 
 def gate(video, work=None, run_checks=None, real=None):
-    """-> (ok, lines). real: the real video folder when `video` is a check copy (zz-<folder>-pics): strict scope and spend are read from the real folder (review 5). run_checks: [(label, fn(video) -> (fails, warns, info))] (a test replaces them)."""
+    import contextlib, pic_common
+    with pic_common.gate(video) if real is None else contextlib.nullcontext(): return _gate(video, work, run_checks, real)
+
+
+def _gate(video, work=None, run_checks=None, real=None):
+    """-> (ok, lines). Without `real` (a render) a strict video's model results come from the cloud only. real: the real video folder when `video` is a check copy (zz-<folder>-pics): strict scope and spend are read from the real folder (review 5). run_checks: [(label, fn(video) -> (fails, warns, info))] (a test replaces them)."""
     import imagery_plan
     video = pathlib.Path(video); real = pathlib.Path(real) if real else video; strict = imagery_plan.r18_video(real) or imagery_plan.r19_video(real); lines, bad = [], False
     t0 = time.time()

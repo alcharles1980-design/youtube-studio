@@ -220,6 +220,7 @@ def mmss(t): return f'{int(t // 60)}:{int(t % 60):02d}'
 def newest(video, work_dir=None):
     wd = pathlib.Path(work_dir) if work_dir else pc.ROOT / 'WORK'
     for f in sorted(wd.glob('pictures_*/legibility.json'), key=lambda f: f.stat().st_mtime, reverse=True):
+        if not pc.pack_allowed(f.parent): continue
         try: d = json.loads(f.read_text())
         except ValueError: continue
         if d.get('video') == pc.name_of(video): return f, d
@@ -264,7 +265,7 @@ def check(video, work_dir=None):
     if not (video / 'visuals/spec.py').exists(): return []
     _, d = newest(video, work_dir)
     n = pc.name_of(video); sev = pc.bad(video, 'legibility')
-    cmd = f'python3 pipeline/qa/pictures_pack.py content/{n} WORK/pictures_<round>, or python3 pipeline/qa/legibility.py content/{n} --page WORK/<render folder>/page.html'
+    cmd = pc.cloud_cmd(video)
     if not d: return [(sev, f'LEGIBILITY: text size and reading time never measured ({cmd})')]
     if d.get('source_sha') != source_sha(video): return [(sev, f'LEGIBILITY: the script, voice timings or visuals files differ from those measured (or the pack used estimated timings): measure again ({cmd})')]
     return judge(video, d)[0]

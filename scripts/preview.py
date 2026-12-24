@@ -131,7 +131,7 @@ def main(a):
     import diskcheck; diskcheck.preflight(work, 'PREVIEW', min_gb=1.5)
     work.mkdir(parents=True, exist_ok=True)
     sheets = contact_sheets(stills, work) if stills else []
-    if not stills: print('preview: no scene stills (no pictures pack of this video: python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)', file=sys.stderr)
+    if not stills: print('preview: no scene stills (no pictures pack of this video: python3 pipeline/cloud_checks.py pictures content/<folder> --commit <pushed sha>)', file=sys.stderr)
     ok, note, window = False, 'skipped (--no-sample)', f'{span:g} s'
     if not opt.get('no-sample'):
         ok, note = film_sample(video, work, a_s, z_s, work / 'sample_720p.mp4')

@@ -8,12 +8,13 @@ Numbers: pipeline/qa/picture_targets.json. Reviewed exceptions: <video>/visuals/
   legibility: {"<key>": {reason: "..."}}    key, as written in legibility.md: the small text; "no headline: <biggest text on that screen>";
                                             the new words of a rushed screen; or the name of a drawn picture whose words could not be read (cv_x_0)
 An exception without a reason of 15+ characters is ignored."""
-import hashlib, json, pathlib, re
+import contextlib, hashlib, json, os, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STRICT_FROM = '2026-12-23'
 WARN_ONLY = ('legibility',)      # uncalibrated thresholds never fail a video: making them a gate is Albert's rule to set
 CACHE = ROOT / '.cache'
+WORK = ROOT / 'WORK'
 EXCEPTIONS = 'visuals/picture_checks_ok.yaml'
 
 
@@ -34,6 +35,42 @@ def bad(video, check=''):
 
 
 def targets(): return json.loads((ROOT / 'pipeline/qa/picture_targets.json').read_text())
+
+
+# ---------- the cloud pack is the record (main chat, 24 Dec 2026) ----------
+MARKER = 'cloud_pack.json'      # written by pipeline/cloud_checks.py into a COMPLETE pack it collected: WORK/pictures_cloud_<video>_<commit>/
+LOCAL_NOTE = 'development only: the cloud pack is the record'
+_GATE = []      # non-empty while a gate judges a strict video
+
+
+def cloud_cmd(video): return f'python3 pipeline/cloud_checks.py pictures content/{name_of(video)} --commit <pushed sha>'
+
+
+def cloud_required(video):
+    """True when a production gate may read only results a cloud run brought back: a video dated STRICT_FROM or later (not inside the cloud job, whose own results are the cloud's)."""
+    return strict(video) and not os.environ.get('YS_CLOUD_JOB')
+
+
+@contextlib.contextmanager
+def gate(video):
+    """a production gate judging `video`: for a strict video the readers below skip every result this machine made itself"""
+    on = cloud_required(video)
+    if on: _GATE.append(1)
+    try: yield
+    finally:
+        if on: _GATE.pop()
+
+
+def gating(): return bool(_GATE)
+
+
+def pack_allowed(folder): return not gating() or (pathlib.Path(folder) / MARKER).is_file()
+
+
+def cloud_file(sub, name):
+    """the newest collected cloud pack's file <sub>/<name>, or None"""
+    found = [f for f in WORK.glob(f'pictures_cloud_*/{sub}/{name}') if (f.parents[1] / MARKER).is_file()]
+    return max(found, key=lambda f: f.stat().st_mtime) if found else None
 
 
 def load_yaml(path):
@@ -80,6 +117,7 @@ def cli(run, check, argv):
     pos = [a for a in argv if not a.startswith('--')]
     if len(pos) != 1: raise SystemExit('usage: python3 pipeline/qa/<check>.py content/<folder> [--out DIR] [--quiet]')
     video = pathlib.Path(pos[0]).resolve()
+    if not os.environ.get('YS_CLOUD_JOB'): print(LOCAL_NOTE)
     if run: run(video, out)
     res = check(video)
     for s, m in res:

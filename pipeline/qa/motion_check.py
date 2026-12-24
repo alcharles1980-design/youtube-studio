@@ -10,7 +10,7 @@ Two passes:
      min_region_share of the frame whose pixels change less than diff_threshold for more than max_still_region_s (2.0 s) FAILs, with its time. Windows of a numeric hold card
      (exempt) are skipped. ffmpeg reads the film (as pace_check.py does).
 Limits: the plan pass trusts the plan's tags; the pixel pass sees any change (a blinking cursor counts as motion) and only the probe's frames (the body, 320 px wide)."""
-import pathlib, subprocess, sys
+import json, pathlib, subprocess, sys
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import imagery_plan as ip
@@ -73,11 +73,13 @@ def read_probe(path, fps=5, w=160, h=90):
     return list(a[:n * w * h].reshape(n, h, w))
 
 
-def panel_masks(video, pl, probe_start=0.0, page=(1920, 1080), probe_w=160, measure_video=None):
-    """Text panels on screen in each plan step, from the newest text_fit measurement of this video: the containers (not the whole page) of its text boxes, scaled to the probe's pixels."""
+def panel_masks(video, pl, probe_start=0.0, page=(1920, 1080), probe_w=160, measure_video=None, textfit=None):
+    """Text panels on screen in each plan step, from the textfit.json given (a pictures pack's own), else the newest text_fit measurement of this video under WORK/pictures_*: the containers (not the whole page) of its text boxes, scaled to the probe's pixels."""
     try:
-        import text_fit
-        _, d = text_fit.newest_measure(measure_video or video)
+        if textfit and pathlib.Path(textfit).exists(): d = json.loads(pathlib.Path(textfit).read_text())
+        else:
+            import text_fit
+            _, d = text_fit.newest_measure(measure_video or video)
     except Exception: return []
     if not d: return []
     k = probe_w / page[0]; out = []
@@ -95,7 +97,7 @@ def panel_masks(video, pl, probe_start=0.0, page=(1920, 1080), probe_w=160, meas
     return out
 
 
-def run(video, probe=None, plan=None, probe_start=0.0, measure_video=None):
+def run(video, probe=None, plan=None, probe_start=0.0, measure_video=None, textfit=None):
     t = ip.targets()['motion']; pl = plan or ip.plan(video)
     fails, n = plan_pass(pl['steps']); warns = []; info = f'MOTION: {n} paragraph(s) read'
     if probe:
@@ -104,7 +106,7 @@ def run(video, probe=None, plan=None, probe_start=0.0, measure_video=None):
         ne = ip.narration_end(pl['steps'])      # 21 Dec 2026: the engine's end card after the narration holds by design (PILOT_LESSONS 110 note, 20 Dec 2026: pace_check, frame_fill and final_check skip it; the pictures review judges it)
         if ne is not None: ex.append((ne - probe_start, 1e9))
         px = [(s['t0'] - probe_start, s['t0'] + s['dur'] - probe_start) for s in pl['steps'] if s.get('motion') == 'parallax' and s.get('t0') is not None]
-        try: longest, viol = still_regions(read_probe(probe, fps), fps, exempt=ex, parallax=px, masks=panel_masks(video, pl, probe_start, measure_video=measure_video))
+        try: longest, viol = still_regions(read_probe(probe, fps), fps, exempt=ex, parallax=px, masks=panel_masks(video, pl, probe_start, measure_video=measure_video, textfit=textfit))
         except RuntimeError as e: return fails + [f'MOTION: {e}'], warns, info
         fails += [f'MOTION: a region of the picture holds still {sec:.1f} s at {tm:.1f} s (the most allowed is {t["max_still_region_s"]:g} s)' for tm, sec in viol[:8]]
         info += f'; pixel pass: longest still region {longest:.1f} s'

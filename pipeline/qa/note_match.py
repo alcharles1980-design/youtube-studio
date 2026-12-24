@@ -15,6 +15,20 @@ import pic_common as pc
 
 REPO, REVISION = 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523'
 CACHE = pc.CACHE / 'note_match'
+PINS = pc.ROOT / 'requirements-picture-checks.txt'
+
+
+def pins():
+    """-> {package: version} of the runtime the scores depend on (onnxruntime 1.29 and 1.23 judged the same pictures differently): one file for local and cloud"""
+    return dict(re.findall(r'(?m)^([\w-]+)==([\w.+]+)', PINS.read_text()))
+
+
+def require_pins():
+    import importlib.metadata as md
+    for name, want in pins().items():
+        try: have = md.version(name)
+        except md.PackageNotFoundError: have = 'not installed'
+        if have != want: raise RuntimeError(f'the picture-against-note model needs {name}=={want} (this has {have}; the scores differ between versions, so they are not compared): pip install -r requirements-picture-checks.txt')
 
 
 def clean_notes(notes):
@@ -28,6 +42,7 @@ def clean_notes(notes):
 
 def clip_embedders():  # pragma: no cover - the real model; tests inject vectors
     """-> (images(paths) -> (n, d), texts(strings) -> (n, d)), unit vectors."""
+    require_pins()
     try:
         import numpy as np, onnxruntime as ort
         from PIL import Image
@@ -55,10 +70,10 @@ def clip_embedders():  # pragma: no cover - the real model; tests inject vectors
 
 
 def key(video):
-    """the cache key: the pictures' bytes, the notes and the model."""
+    """the cache key: the pictures' bytes, the notes, the model and its pinned runtime."""
     pics = pc.pictures(video); notes = clean_notes(pc.notes(video))
     rows = [[i, pc.sha(pics[i]), notes[i]] for i in sorted(notes) if i in pics]
-    return hashlib.sha256(json.dumps([REVISION, rows]).encode()).hexdigest(), [r[0] for r in rows], notes
+    return hashlib.sha256(json.dumps([REVISION, pins(), rows]).encode()).hexdigest(), [r[0] for r in rows], notes
 
 
 def score(video, embedders=None):
@@ -68,14 +83,16 @@ def score(video, embedders=None):
     images, texts = embedders or clip_embedders(); pics = pc.pictures(video)
     sim = images([pics[i] for i in ids]) @ texts([notes[i] for i in ids]).T
     out = {i: {'rank': int((sim[n] > sim[n, n]).sum()), 'of': len(ids), 'cosine': round(float(sim[n, n]), 3), 'fits_better': ids[int(sim[n].argmax())]} for n, i in enumerate(ids)}
-    CACHE.mkdir(parents=True, exist_ok=True); (CACHE / f'{k}.json').write_text(json.dumps(out))
+    CACHE.mkdir(parents=True, exist_ok=True); t = CACHE / f'{k}.{os.getpid()}.tmp'; t.write_text(json.dumps(out)); os.replace(t, CACHE / f'{k}.json')
     return out
 
 
 def scores_of(video):
-    f = CACHE / f'{key(video)[0]}.json'
-    try: return json.loads(f.read_text())
-    except (OSError, ValueError): return None
+    name = f'{key(video)[0]}.json'      # the key holds the pictures' bytes, the notes, the model and its runtime: a result for other contents has another name
+    for f in (pc.cloud_file('note_cache', name), None if pc.gating() else CACHE / name):      # the cloud's scores first; a gate on a strict video takes no other
+        try: return json.loads(f.read_text())
+        except (AttributeError, OSError, ValueError): pass
+    return None
 
 
 def flagged(scores, T=None):
@@ -115,7 +132,7 @@ def check(video):
     """-> [(FAIL|WARN|PASS, message)] from the cache."""
     video = pathlib.Path(video); sev = pc.bad(video); ids = key(video)[1]
     if not pc.notes(video): return []
-    cmd = f'python3 pipeline/qa/note_match.py content/{pc.name_of(video)}'
+    cmd = pc.cloud_cmd(video)
     s = scores_of(video)
     if s is None: return [(sev, f'PICTURE-NOTE: {len(ids)} pictures not compared with their notes since they last changed: {cmd}')]
     ok = pc.exceptions(video, 'note_match'); T = pc.targets()['note_match']
@@ -124,11 +141,11 @@ def check(video):
     if missing: res.append((sev, f'PICTURE-NOTE: {missing} notes have no picture on this machine or no words, so they were not compared'))
     if len(ids) < T['min_notes']:
         left = [i for i in ids if i not in ok]
-        if left: res.append(('WARN', f'PICTURE-NOTE: only {len(ids)} notes (under {T["min_notes"]}), a score means nothing: the art-director reads each pair in note_match.md ({cmd} --out DIR)'))
+        if left: res.append(('WARN', f'PICTURE-NOTE: only {len(ids)} notes (under {T["min_notes"]}), a score means nothing: the art-director reads each pair in note_match.md of the cloud pack ({cmd})'))
         return res or [('PASS', f'PICTURE-NOTE: all {len(ids)} pairs reviewed')]
     fail, warn = flagged(s, T)
     fail = [i for i in fail if i not in ok]; warn = [i for i in warn if i not in ok]
-    if fail: res.append((sev, f'PICTURE-NOTE: {len(fail)} pictures do not look like their note (e.g. {", ".join(fail[:8])}): {cmd} --out DIR, then redraw or list as reviewed'))
+    if fail: res.append((sev, f'PICTURE-NOTE: {len(fail)} pictures do not look like their note (e.g. {", ".join(fail[:8])}): redraw or list as reviewed (note_match.md of the cloud pack)'))
     if warn: res.append(('WARN', f'PICTURE-NOTE: {len(warn)} more pictures are doubtful against their note, for the art-director (e.g. {", ".join(warn[:8])})'))
     return res or [('PASS', f'PICTURE-NOTE: {len(ids)} pictures fit their notes')]
 

@@ -2,7 +2,7 @@
 checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch), and uploads result.json + log.txt (+ the pictures pack) to the
 private dataset under checks/<commit>/<check>/. It exits 0 whenever result.json was uploaded (pass or fail is IN the file). The token is taken out of the environment before any
 repo code runs; only the media fetch and the upload get it. Env: SPEC (json), HF_TOKEN (secret)."""
-import json, os, pathlib, platform, random, re, signal, subprocess, sys, time
+import hashlib, json, os, pathlib, platform, random, re, shutil, signal, subprocess, sys, time
 
 # suite and tests copy the GitHub runner (ubuntu-latest = ubuntu-26.04, image 20261214.36): what it has preinstalled, and nothing that validate.yml installs for itself.
 RUNNER_APT = ['git', 'curl', 'wget', 'ca-certificates', 'sudo', 'python3-venv', 'python3-pip', 'gh', 'unzip', 'zip', 'xz-utils', 'file', 'rsync', 'procps', 'psmisc', 'tzdata', 'openssh-client', 'fontconfig', 'fonts-dejavu-core']
@@ -30,7 +30,14 @@ with tarfile.open(where + '/' + name) as t:
 # pictures, never makes them. Pinned; fetched while the job is set up, so the checks run with the hub offline.
 CLIP_REPO, CLIP_REV = 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523'
 CLIP_FILES = ['onnx/vision_model_quantized.onnx', 'onnx/text_model_quantized.onnx', 'tokenizer.json']
-CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']
+CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']      # = requirements-picture-checks.txt, what local runs use
+# The same-scene check (pipeline/qa/scene_similarity.py, R19c): without embeddings it looks at nothing. DINOv2 small is in channel/models_allowed.yaml (Apache-2.0).
+SCENES_REPO, SCENES_REV = 'facebook/dinov2-small', 'ed25f3a31f01632728cabb09d1542f84ab7b0056'
+SCENES_FILES = ['config.json', 'preprocessor_config.json', 'model.safetensors']
+# installed in ONE pip command with CLIP_PIP, so these cannot move the note-match runtime (transformers 5.18 pulled tokenizers 0.23 over the pin); 5.12 takes 0.22.1 and needs torchvision
+SCENES_PIP = ['torch==2.14.1+cpu', 'torchvision==0.29.1+cpu', 'transformers==5.12.0', '--extra-index-url', 'https://download.pytorch.org/whl/cpu']
+# every verdict line a pictures pack owes map.md's header: one that is absent did not run
+PACK_LINES = ('PACE', 'INFO', 'FRAME', 'VARIETY', 'UNIQUE', 'ARCHIVE', 'MOTION', 'LAYOUT', 'TEXTFIT', 'COUNT', 'NEARCOPY', 'SCENES', 'SHOTS', 'OCR', 'NOTEMATCH', 'LEGIBILITY')
 PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(sys.argv[1], f, revision=sys.argv[2]) for f in sys.argv[3:]]'
 
 
@@ -50,7 +57,14 @@ class Run:
         with open(out, 'w') as fh:
             p = subprocess.Popen(cmd, shell=isinstance(cmd, str), cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, env=env or self.env, start_new_session=True,
                                  **(dict(user=user, group=user, extra_groups=[]) if user else {}))
-            try: rc = p.wait(timeout=limit)
+            start = time.time()
+            try:
+                while True:      # a long step says it is alive every minute, with its newest line (a silent job reads as stalled)
+                    try: rc = p.wait(timeout=min(60, max(0.1, start + limit - time.time()))); break
+                    except subprocess.TimeoutExpired:
+                        if time.time() - start >= limit: raise
+                        last = pathlib.Path(out).read_text(errors='replace').rstrip().split('\n')[-1][-200:]
+                        print(f'... {time.time() - start:.0f} s: {last}', flush=True)
             except subprocess.TimeoutExpired:
                 rc = None
                 try: os.killpg(p.pid, signal.SIGKILL)
@@ -85,8 +99,90 @@ def repo_failures(out):
 
 
 def map_failures(text):
-    """the verdict lines at the head of a pictures pack's map.md ('PACE FAIL ...', 'INFO FAIL ...'), and any check that could not run (it must never pass quietly)"""
-    return [l[:300] for l in text.split('\n')[:30] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
+    """the verdict lines at the head of a pictures pack's map.md ('PACE FAIL ...', 'INFO NOT RUN ...'), and any check that could not run (it must never pass quietly)"""
+    return [l[:300] for l in text.split('\n')[:40] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|NOT RUN\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
+
+
+def absent_lines(text):
+    """-> a NOT RUN line for every pack check map.md says nothing about (a pack that stopped early, or a check that returned without a word)"""
+    return [f'{n} NOT RUN (map.md has no verdict line for it)' for n in PACK_LINES if not re.search(rf'(?m)^{n} (PASS|WARN|FAIL|NOT RUN|N/A)\b', text)]
+
+
+def cpus():
+    """the CPUs this job may use: os.cpu_count() is the host's (64 on a cpu-upgrade with 8)"""
+    n = len(os.sched_getaffinity(0))
+    try:
+        quota, period = pathlib.Path('/sys/fs/cgroup/cpu.max').read_text().split()
+        if quota != 'max': n = min(n, -(-int(quota) // int(period)))
+    except (OSError, ValueError): pass
+    return max(1, n)
+
+
+def picture_shas(repo, video):
+    return {hashlib.sha256(f.read_bytes()).hexdigest() for d in ('backgrounds', 'images', 'pictures') for f in (repo / video / 'visuals' / d).glob('*') if f.is_file()}
+
+
+def ocr_prefix(repo):
+    """the dataset folder of the OCR readings, by the reader's version and tesseract's (either changes what is read); None when the commit's reader has no version"""
+    f = repo / 'pipeline/qa/ocr_check.py'; v = re.search(r'(?m)^VERSION = (\d+)', f.read_text()) if f.exists() else None
+    if not v or not shutil.which('tesseract'): return None
+    out = subprocess.run(['tesseract', '--version'], capture_output=True, text=True); t = re.match(r'tesseract (\S+)', out.stdout or out.stderr)
+    return f'cache/ocr_pictures/v{v.group(1)}-tesseract-{t.group(1)}' if t else None
+
+
+def ocr_cache_fetch(run, repo, spec, token, work):
+    """readings of earlier jobs (by picture sha) into the repo's .cache/, so only new or changed pictures are read. A cache: any trouble here just means reading again. -> the names fetched"""
+    prefix = ocr_prefix(repo)
+    if not prefix or not spec.get('dataset'): return set()
+    cache = repo / '.cache/ocr_pictures'; cache.mkdir(parents=True, exist_ok=True)
+    try:
+        from huggingface_hub import snapshot_download
+        snapshot_download(spec['dataset'], repo_type='dataset', local_dir=str(work / 'hubcache'), allow_patterns=[prefix + '/*'], token=token)
+        for f in (work / 'hubcache' / prefix).glob('*.json'): shutil.copy(f, cache / f.name)
+    except Exception as e: run.say(f'OCR cache not fetched ({type(e).__name__}): every picture is read again')
+    got = {f.name for f in cache.glob('*.json')}; run.say(f'OCR cache: {len(got)} readings fetched from {prefix}')
+    return got
+
+
+def ocr_cache_keep(run, repo, spec, work, video, had):
+    """this video's readings go back with the pack (contract_check reads them there), and the new ones into the dataset's cache (upload)"""
+    prefix = ocr_prefix(repo); mine = picture_shas(repo, video)
+    files = [f for f in (repo / '.cache/ocr_pictures').glob('*.json') if f.name.split('.')[0] in mine]
+    if not files: return
+    for d, some in ((work / 'pack/ocr_cache', files), (work / 'cache_new', [f for f in files if f.name not in had])):
+        d.mkdir(parents=True, exist_ok=True)
+        for f in some: shutil.copy(f, d / f.name)
+    if prefix: (work / 'cache_prefix.txt').write_text(prefix)
+    run.say(f'OCR cache: {len(files)} readings of this video, {sum(f.name not in had for f in files)} new')
+
+
+def scores_keep(run, repo, work):
+    """the note-match scores and scene embeddings go back with the pack: the gates on the workstation read them there (the clone is new, so they are this video's)"""
+    for src, dst, pat in (('note_match', 'note_cache', '*.json'), ('r19_embeddings', 'scene_cache', '*.npy')):
+        files = [f for f in (repo / '.cache' / src).glob(pat) if not f.stem.endswith('.tmp')]
+        if files: (work / 'pack' / dst).mkdir(parents=True, exist_ok=True)
+        for f in files: shutil.copy(f, work / 'pack' / dst / f.name)
+        run.say(f'{dst}: {len(files)} result(s) sent back')
+
+
+def scenes_setup(run, repo, video, env):
+    """embeddings for the same-scene check, only for a commit that pins the model this job fetches. A failed install or fetch: no verdict (setup); a failed embed: SCENES reads NOT RUN"""
+    f = repo / 'pipeline/qa/scene_similarity.py'
+    if not f.exists() or SCENES_REV not in f.read_text(): return
+    run.must([sys.executable, '-m', 'pip', 'install', '-q', *SCENES_PIP, *CLIP_PIP])
+    run.must([sys.executable, '-c', PRELOAD, SCENES_REPO, SCENES_REV, *SCENES_FILES])
+    run.sh(['python3', 'pipeline/qa/scene_similarity.py', video, '--embed', '--quiet'], cwd=repo, limit=900, env=dict(env, OMP_NUM_THREADS=str(cpus())))
+
+
+def warm_caches(run, repo, video, env):
+    """the picture reading (OCR) and the note match side by side before the pack, which then reads their caches. No verdict here: the pack and the steps after it judge"""
+    t0 = time.time(); procs = []
+    for t in ('ocr_check', 'note_match'):
+        if (repo / f'pipeline/qa/{t}.py').exists(): procs.append((t, subprocess.Popen(['python3', f'pipeline/qa/{t}.py', video], cwd=repo, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT, start_new_session=True)))
+    for t, p in procs:
+        try: p.wait(timeout=max(1, min(1200, run.deadline - time.time())))
+        except subprocess.TimeoutExpired: os.killpg(p.pid, signal.SIGKILL); p.wait(); run.say(f'{t} warm-up stopped')
+    if procs: run.say(f'OCR and note match side by side: {time.time() - t0:.0f} s')
 
 
 def run_tests(run, repo, spec):
@@ -160,20 +256,29 @@ def run_pictures(run, repo, spec, token, work, missing):
     video = f"content/{spec['video']}"
     clip_setup(run, repo)
     run.must(['python3', 'pipeline/imagery/media_sync.py', 'fetch', video], cwd=repo, env=dict(run.env, HF_TOKEN=token))
-    offline = dict(run.env, HF_HUB_OFFLINE='1')      # everything the checks need is here now
+    had = ocr_cache_fetch(run, repo, spec, token, work)
+    # YS_RENDER_PYTHON: the job installs playwright into its own python; without this the engine looks for ~/.venvs/render and films nothing
+    offline = dict(run.env, HF_HUB_OFFLINE='1', YS_CLOUD_JOB='1', YS_RENDER_PYTHON=sys.executable, YS_OCR_WORKERS=str(cpus()))      # everything the checks need is here now
+    offline['YS_FILM_WORKERS'] = str(max(1, min(4, cpus() // 2)))      # the probe film: a browser and an encoder each
+    scenes_setup(run, repo, video, offline)
+    warm_caches(run, repo, video, offline)
     out = work / 'pack'
     run.step('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', video, str(out), '--work', str(work / 'pack_work')], repo, env=offline)
-    m = out / 'map.md'; bad = map_failures(m.read_text()) if m.exists() else []
-    if bad: run.steps[-1].update(ok=False, failing=run.steps[-1]['failing'] + bad)
+    m = out / 'map.md'; text = m.read_text() if m.exists() else ''
+    bad = absent_lines(text) + map_failures(text); pack_step = run.steps[-1]
+    if bad: pack_step.update(ok=False, failing=pack_step['failing'] + bad)
     for tool in ('note_screen', 'ocr_check', 'note_match'):
         if not (repo / f'pipeline/qa/{tool}.py').exists(): missing.append(f'pipeline/qa/{tool}.py'); continue
         extra = [] if tool == 'note_screen' else ['--out', str(out)]
         run.step(tool, ['python3', f'pipeline/qa/{tool}.py', video, *extra], repo, limit=1200, env=offline)
     if not (repo / 'pipeline/qa/legibility.py').exists(): missing.append('pipeline/qa/legibility.py')      # it needs the built page, so it runs inside the pack (map.md)
+    if missing: pack_step.update(ok=False, failing=pack_step['failing'] + [f'{n} NOT RUN (not in this commit)' for n in missing])
+    ocr_cache_keep(run, repo, spec, work, video, had)
+    scores_keep(run, repo, work)
 
 
 def versions(run):
-    v = dict(python=platform.python_version(), machine=platform.machine(), cpus=os.cpu_count(), kernel=platform.release())
+    v = dict(python=platform.python_version(), machine=platform.machine(), cpus=os.cpu_count(), cpus_usable=cpus(), kernel=platform.release())
     for name, cmd in (('ffmpeg', 'ffmpeg -version | head -1'), ('node', 'node --version'), ('apt', 'dpkg-query -W ' + ' '.join(sorted({*APT, *RUNNER_APT}))), ('pip', 'python3 -m pip freeze')):
         p = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=run.env); v[name] = p.stdout.strip().split('\n') if name in ('apt', 'pip') else p.stdout.strip()
     return v
@@ -219,6 +324,8 @@ def upload(spec, work, token):
     from huggingface_hub import CommitOperationAdd, HfApi
     files = [work / 'result.json', work / 'log.txt'] + sorted(p for p in (work / 'pack').rglob('*') if p.is_file())
     ops = [CommitOperationAdd(path_in_repo=f"{spec['dir']}/{p.relative_to(work).as_posix()}", path_or_fileobj=str(p)) for p in files]
+    cached = work / 'cache_prefix.txt'
+    if cached.exists(): ops += [CommitOperationAdd(path_in_repo=f'{cached.read_text()}/{p.name}', path_or_fileobj=str(p)) for p in sorted((work / 'cache_new').glob('*.json'))]
     for n in range(8):      # shards of one suite commit to the same dataset at about the same time: the hub refuses all but one
         try:
             HfApi(token=token).create_commit(spec['dataset'], ops, repo_type='dataset', commit_message=f"{spec['dir']}: {spec['tag']}"); return

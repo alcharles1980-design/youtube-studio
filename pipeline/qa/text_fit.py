@@ -72,7 +72,9 @@ def measure(video, page, out):
 
 def newest_measure(video, work_dir=None):
     wd = pathlib.Path(work_dir) if work_dir else ip.ROOT / 'WORK'; name = pathlib.Path(video).resolve().name
+    import pic_common as pc
     for f in sorted(wd.glob('pictures_*/textfit.json'), key=lambda f: f.stat().st_mtime, reverse=True):
+        if not pc.pack_allowed(f.parent): continue
         try: d = json.loads(f.read_text())
         except ValueError: continue
         if d.get('video') == name: return f, d
@@ -81,7 +83,7 @@ def newest_measure(video, work_dir=None):
 
 def run(video, work_dir=None):
     f, d = newest_measure(video, work_dir)
-    if not d: return ['TEXTFIT: this video\'s text was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round> measures it; or text_fit.py measure)'], [], 'TEXTFIT: no measurement'
+    if not d: return ['TEXTFIT: this video\'s text was never measured (python3 pipeline/cloud_checks.py pictures content/<folder> measures it)'], [], 'TEXTFIT: no measurement'
     fails, warns, info = analyse(d['steps'])
     return fails, warns, f'{info} ({f.parent.name})'
 

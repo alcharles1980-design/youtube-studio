@@ -86,6 +86,7 @@ claims.yaml (in the video's folder; template: content/_template/claims.yaml):
       kind: own
       calc: "(c01 / c02) ** (1 / 58) - 1"    worked out again by this tool from the rows it names
       value: 0.17"""
+import functools
 import ast, datetime, hashlib, json, operator, pathlib, re, runpy, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -634,8 +635,8 @@ def check_r18(v, add, stage='render'):
         try:
             m = __import__(mod); kw = {'stage': stage} if mod in ('archive_sources', 'ai_disclosure') else {}
             if mod == 'motion_check':
-                pk = newest_pack(v); pr = (pk.parent / (pk.name + '_work') / 'probe_5fps.mp4') if pk else None
-                kw = {'probe': pr if pr and pr.exists() else None}
+                pk = newest_pack(v); pr = next((x for x in ((pk / 'probe_5fps.mp4', pk.parent / (pk.name + '_work') / 'probe_5fps.mp4') if pk else ()) if x.exists()), None)      # a cloud pack keeps the probe inside
+                kw = {'probe': pr}
             fails, warns, info = m.run(v, **kw)
         except Exception as e: add('WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
         if strict:
@@ -705,8 +706,11 @@ def check_fix_quotes(v, add):
 
 
 def newest_pack(v):
-    """-> the newest pictures pack folder of THIS video (WORK/pictures_*/frame_fill.txt whose first line is 'video: <name>'), or None."""
+    """-> the newest pictures pack folder of THIS video (WORK/pictures_*/frame_fill.txt whose first line is 'video: <name>'), or None.
+    For a video dated 2026-12-23 or later only a pack collected from the cloud counts (main chat, 24 Dec 2026)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import pic_common
     packs = sorted(WORK_DIR.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
+    if pic_common.cloud_required(v): packs = [f for f in packs if (f.parent / pic_common.MARKER).is_file()]
     mine = next((f for f in packs if f.read_text().split('\n', 1)[0] == f'video: {v.name}'), None)
     return mine.parent if mine else None
 
@@ -729,11 +733,11 @@ def check_pace_overlap(v, add):
     no pack or a pack with no PACE line. OVERLAP: pipeline/qa/overlay_overlap.py on visuals/spec.py: any FAIL blocks."""
     if not r17_video(v): return
     pack = newest_pack(v)
-    if not pack: add('FAIL', 'PACE: no pictures pack of this video yet, so its pace was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)')
+    if not pack: add('FAIL', f'PACE: no pictures pack from the cloud for this video yet, so its pace was never measured (python3 pipeline/cloud_checks.py pictures content/{v.name} --commit <pushed sha>)')
     else:
         m = (pack / 'map.md'); line = next((l for l in m.read_text().splitlines()[:8] if re.match(r'PACE (FAIL|PASS|NOT RUN)', l)), None) if m.exists() else None
         if not line: add('FAIL', f'PACE: {pack.name}/map.md has no PACE line (the pack did not measure its pace)')
-        elif line.startswith('PACE NOT RUN'): add('FAIL', f'PACE: not run in {pack.name} (heavy lock or disk floor): run pictures_pack.py again')
+        elif line.startswith('PACE NOT RUN'): add('FAIL', f'PACE: not run in {pack.name}: fix the cause and run the cloud pictures pack again (--again)')
         elif line.startswith('PACE FAIL'): add('FAIL', f'PACE ({pack.name}): {line[:200]}')
         else: add('PASS', f'PACE ({pack.name}): {line[:160]}')
     here = pathlib.Path(__file__).resolve().parent
@@ -788,9 +792,11 @@ def check_frame_variety(v, add):
             if not fails: add('PASS', 'SCENE-EVENTS: every event scene sits only where the spoken words name that event')
         except Exception as e: add('WARN', f'SCENE-EVENTS: could not run scene_events.py ({type(e).__name__}: {str(e)[:80]})')
     if (here / 'frame_fill.py').exists():
-        packs = sorted(WORK_DIR.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
-        mine = next((f for f in packs if f.read_text().split('\n', 1)[0] == f'video: {v.name}'), None)
-        if not mine: add('FAIL' if r17_video(v) else 'WARN', 'FRAME: no pictures pack with a frame_fill.txt for this video yet (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)'); return
+        pack = newest_pack(v); mine = pack / 'frame_fill.txt' if pack else None
+        if not mine: add('FAIL' if r17_video(v) else 'WARN', f'FRAME: no pictures pack from the cloud with a frame_fill.txt for this video yet (python3 pipeline/cloud_checks.py pictures content/{v.name} --commit <pushed sha>)'); return
+        import pic_common
+        if not (mine.parent / pic_common.MARKER).is_file():                                        # only videos older than the cloud rule get here
+            add('WARN', f'PICTURES: {mine.parent.name} is a local pack ({pic_common.LOCAL_NOTE}); this older video\'s PACE, FRAME, MOTION, TEXTFIT and LEGIBILITY lines may rest on it')
         rows = mine.read_text().splitlines()[1:]; bad = [r for r in rows if r.startswith('FAIL FRAME-FILL ')]
         for r in bad[:6]: add('FAIL', 'FRAME ' + r.replace('FAIL FRAME-FILL ', '', 1)[:200])
         if len(bad) > 6: add('FAIL', f'FRAME: and {len(bad) - 6} more stills over the limit: {mine.parent.name}/frame_fill.txt')
@@ -1140,6 +1146,16 @@ def check_picture_content(v, add):
             if s == 'PASS': add('PASS', t[:230])
 
 
+def gated(check):
+    """check(folder, ...) reading only what a gate may read (pic_common.gate)"""
+    @functools.wraps(check)                      # inspect.getsource(main) still reads main's own body
+    def inner(folder, *a, **k):
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import pic_common
+        with pic_common.gate(folder): return check(folder, *a, **k)
+    return inner
+
+
+@gated
 def main(folder, stage='render', as_json=False):
     v = pathlib.Path(folder).resolve(); out = []
     add = lambda lvl, msg: out.append((lvl, msg)) if (lvl, msg) not in out else None

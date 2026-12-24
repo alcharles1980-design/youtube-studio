@@ -15,6 +15,7 @@ import hashlib, json, pathlib, sys
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import imagery_plan as ip
+import pic_common as pc
 
 
 def unit(v):
@@ -68,20 +69,27 @@ def file_sha(path): return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdi
 
 
 def cached(path, cache):
-    f = pathlib.Path(cache) / f'{file_sha(path)}.npy'
-    return np.load(f) if f.exists() else None
+    name = f'{file_sha(path)}.npy'
+    for f in (pc.cloud_file('scene_cache', name), None if pc.gating() else pathlib.Path(cache) / name):      # the cloud's embedding first; a gate on a strict video takes no other
+        if f and f.exists():
+            try: return np.load(f)
+            except (OSError, ValueError, EOFError): pass
+    return None
 
 
 def store(path, vec, cache):
-    cache = pathlib.Path(cache); cache.mkdir(parents=True, exist_ok=True); np.save(cache / f'{file_sha(path)}.npy', np.asarray(vec, dtype=np.float32))
+    cache = pathlib.Path(cache); cache.mkdir(parents=True, exist_ok=True); f = cache / f'{file_sha(path)}.npy'; t = f.with_suffix('.tmp.npy'); np.save(t, np.asarray(vec, dtype=np.float32)); t.replace(f)
 
 
-def dinov2_embedder(model='facebook/dinov2-small'):  # pragma: no cover - the real model; reached only by the command line (--embed)
+REVISION = 'ed25f3a31f01632728cabb09d1542f84ab7b0056'      # facebook/dinov2-small; the cloud job fetches this one (run_check.py SCENES_REV)
+
+
+def dinov2_embedder(model='facebook/dinov2-small', revision=REVISION):  # pragma: no cover - the real model; reached only by the command line (--embed)
     """-> embed(paths) -> array (n, d): DINOv2 small CLS vectors on the CPU. Imports torch and transformers here and nowhere else; downloads the model once."""
     import torch
     from PIL import Image
     from transformers import AutoImageProcessor, AutoModel
-    proc = AutoImageProcessor.from_pretrained(model); net = AutoModel.from_pretrained(model).eval()
+    proc = AutoImageProcessor.from_pretrained(model, revision=revision); net = AutoModel.from_pretrained(model, revision=revision).eval()
     def embed(paths, batch=16):
         out = []
         for i in range(0, len(paths), batch):
