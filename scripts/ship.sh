@@ -26,7 +26,7 @@
 #
 # Steps (22 Dec 2026, docs/SHIPPING.md): 1 refuse on main, a dirty tree, or a missing jq;  2 list any change to the checks themselves (needs
 # --checks-changed "<why>", which goes into the pull request text);  3 preflight: disk, main's last finished run is not red, review, retro,
-# state, handoff, lints, the two-round rule, fail-first ("Fixes:" commits), evidence lint, id claims, session end. NO local test suite (only
+# state, handoff, lints, the fix-rounds rule, fail-first ("Fixes:" commits), evidence lint, id claims, session end. NO local test suite (only
 # fail-first runs the tests of each fix commit): GitHub runs every test;
 # 4 push (the pre-push hook is told this exact commit passed preflight);  5 open the pull request;  6 wait for the run for that exact commit
 # (a MISSING run is not a pass; 30 minutes, SHIP_TIMEOUT);  7 merge (merge commit, never squash, pinned to that commit) only on success, and
@@ -598,8 +598,8 @@ fi
 if [ -f tests/check_repo.py ]; then   # 20 Dec 2026: dead doc paths and the other lints failed a long run at its end; --no-tests runs them in about a minute
   CRL=$(python3 tests/check_repo.py --no-tests 2>&1) || soft "the repo lints failed (python3 tests/check_repo.py --no-tests): $(echo "$CRL" | grep -vE '^(ok|tests run|took|  ok)' | grep -v 'NO TEST FILE' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
 fi
-if [ -f scripts/fix_rounds.py ]; then   # Q4 (21 Dec 2026, PILOT_LESSONS 220): two failed fix rounds freeze that area until a reviewed redesign
-  FRO=$(python3 scripts/fix_rounds.py check --base "$BASE" 2>&1) || soft "the two-round rule (python3 scripts/fix_rounds.py check --base $BASE): $(echo "$FRO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"
+if [ -f scripts/fix_rounds.py ]; then   # Q4 (21 Dec 2026, PILOT_LESSONS 220): failed fix rounds freeze a change until a reviewed redesign; the limit is LIMIT in scripts/fix_rounds.py
+  FRO=$(python3 scripts/fix_rounds.py check --base "$BASE" 2>&1) || soft "the fix-rounds rule (python3 scripts/fix_rounds.py check --base $BASE): $(echo "$FRO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"
 fi
 if [ -f scripts/failfirst.py ]; then   # Q3 (21 Dec 2026, PILOT_LESSONS 221): each "Fixes:" commit's test fails on the parent code and passes on HEAD
   FFO=$(python3 scripts/failfirst.py --base "$BASE" 2>&1) || soft "fail-first (python3 scripts/failfirst.py --base $BASE): $(echo "$FFO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"
