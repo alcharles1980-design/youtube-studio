@@ -59,13 +59,13 @@ def media_folder(media_json):
     """The folder on Hugging Face that media.json names, or a stop when it is still the template's placeholder (review 05 #12): every tool that reads it uses this."""
     mj = pathlib.Path(media_json)
     if not mj.exists(): raise SystemExit(f'MEDIA: {mj} is missing: copy content/_template/media.json and fill in the folder')
-    f = _media(mj).get('folder', '')
+    f = read_media(mj).get('folder', '')
     if not isinstance(f, str): raise SystemExit(f'MEDIA: the "folder" of {mj} is not text ({f!r}): set it to "videos/<the video folder name>/" (python3 scripts/engine.py start does this)')
     if not f or '<' in f or '>' in f: raise SystemExit(f'MEDIA: {mj} still has the placeholder folder {f!r}: set it to "videos/<the video folder name>/" (python3 scripts/engine.py start does this), then upload the media to it')
     return f if f.endswith('/') else f + '/'
 
 
-def _media(mj):
+def read_media(mj):
     """media.json as the JSON object it must be, or a stop in words: an empty file, text that is not JSON, a list or a number where the object should be are all 'cannot be read'"""
     try: m = json.loads(pathlib.Path(mj).read_text())
     except (OSError, ValueError) as e: m = e
@@ -75,7 +75,7 @@ def _media(mj):
 
 def media_repo(media_json, default=None):
     """the dataset that media.json names ("repo_id"), `default` when it names none; a stop in words when it is not a dataset name"""
-    r = _media(media_json).get('repo_id', default)
+    r = read_media(media_json).get('repo_id', default)
     if not isinstance(r, str) or not re.fullmatch(r'[\w.-]+/[\w.-]+', r): raise SystemExit(f'MEDIA: the "repo_id" of {media_json} is not a dataset name ({r!r}): set it to "<owner>/<dataset>" as in content/_template/media.json, then run this again')
     return r
 
@@ -84,7 +84,7 @@ def listing(video):
     """the "files" of the video's media.json ({} when there is none). One that cannot be read is a stop: it is not known what the narration should be"""
     mj = pathlib.Path(video) / 'media.json'
     if not mj.exists(): return {}
-    files = _media(mj).get('files', {})
+    files = read_media(mj).get('files', {})
     if not isinstance(files, dict): raise SystemExit(f'MEDIA: the "files" of {mj} cannot be read as a JSON object ({type(files).__name__}), so it is not known which narration this video should have: repair it (git checkout -- brings back the committed file), then run this again')
     return dict(files)
 

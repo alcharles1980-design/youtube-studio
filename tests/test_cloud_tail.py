@@ -658,6 +658,15 @@ def test_deliver_keeps_an_entry_added_while_it_uploads():
         m = json.loads((v / 'media.json').read_text()); m['files']['voice/hook.wav'] = dict(sha256='aa', size=1); (v / 'media.json').write_text(json.dumps(m))      # the narration command finishes meanwhile
     rc, lines = deliver.deliver(v, cut, 'full-v3-notes.md', upload=upload)
     assert rc == 0 and sorted(json.loads((v / 'media.json').read_text())['files']) == ['previews/full-v3-notes.md', 'voice/hook.wav'], (rc, lines)
+    # a media.json typed wrongly by hand, or one that becomes unreadable while the cut is uploaded: words and nothing uploaded, or words that say it is uploaded and not listed. Never a traceback
+    sent = []
+    for text in ('', '[]', '7', json.dumps(dict(folder=7, files={})), json.dumps(dict(folder='videos/x/', repo_id=7, files={})), json.dumps(dict(folder='videos/x/', files=[])), json.dumps(dict(folder='videos/x/', files={'previews/full-v4-notes.md': 'a string'}))):
+        (v / 'media.json').write_text(text); rc, lines = deliver.deliver(v, cut, 'full-v4-notes.md', upload=lambda *a: sent.append(a))
+        assert rc == 2 and lines[0].startswith('deliver: ') and not sent, (text, rc, lines)
+
+    def spoil(local, repo, remote): (v / 'media.json').write_text('{half')
+    (v / 'media.json').write_text(json.dumps(dict(folder='videos/x/', files={}))); rc, lines = deliver.deliver(v, cut, 'full-v4-notes.md', upload=spoil)
+    assert rc == 1 and 'is uploaded' in lines[0] and 'NOT listed' in lines[0] and 'run the same command again' in lines[0], (rc, lines)
 
 
 def test_refused_input_downloads_leave_the_commits_their_waits():
@@ -1264,6 +1273,12 @@ def stub(name, **kw):
 nothing = lambda *a, **k: None
 import contextlib, hashlib, os, pathlib
 def sha(f): return hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+sys.path.insert(0, str(pathlib.Path(sys.argv[1]).resolve().parents[2] / 'qa')); import voice_check      # the real one, with every read of a narration wav said aloud
+_sha256 = voice_check.sha256
+def said_sha256(f):
+    if str(f).endswith('.wav') and '_pinned' not in str(f): log('read ' + pathlib.Path(f).name)
+    return _sha256(f)
+voice_check.sha256 = said_sha256
 def touch(env):      # the files named in this switch get other bytes NOW (a wav voiced again, a page edited)
     for f in [x for x in os.environ.get(env, '').split(':') if x and x != 'none']: open(f, 'ab').write(b'another take')
 def finish(video, work, hook_wav, body_wav, draft=False, **k):      # the local tail: its 'films' say which narration bytes they were muxed from
@@ -1328,6 +1343,7 @@ def test_a_full_render_with_an_unlisted_body_exits_before_any_job_is_launched():
 def test_a_wav_swapped_during_the_filming_reaches_no_tail_job():
     v, w, h, b = voiced(); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
     rc, out = real_render_video(v, w, swap='none'); assert rc == 8 and 'CALL proven same' in out, ('render_video hands the tail the sums it checked', rc, out[-2000:])
+    assert out.count('CALL read hook.wav') == 1 and out.count('CALL read body.wav') == 1, ('each wav is read ONCE for the rule: the sums handed on are the ones the check compared with the list, not a second read', out.count('CALL read hook.wav'), out.count('CALL read body.wav'))
     rc, out = real_render_video(v, w, swap=b); assert rc == 8 and 'CALL proven differs' in out, ('the sums must be the ones from BEFORE the filming', rc, out[-2000:])
     v, w, h, b = fixture(); sums = [CT.sha256(h), CT.sha256(b)]
     with World() as W:
@@ -1499,6 +1515,15 @@ def test_the_narration_command_refuses_what_it_cannot_list_and_changes_nothing()
         try: follow(f"{voice_check.NARRATION_CMD} {shlex.quote(str(v))} {shlex.quote(str(run / 'body.wva'))}", W)
         except AssertionError as e: stopped = str(e)
         assert stopped and 'is neither a run folder nor a .wav file' in stopped and (v / 'media.json').read_bytes() == before and not W.api.uploaded, stopped
+    with World() as W:      # media.json becomes unreadable WHILE the wavs are uploaded: words that say what is done (the upload) and what is not (the list), never a traceback
+        real = W.api.create_commit
+
+        def meanwhile(**k): (v / 'media.json').write_text('{half'); return real(**k)
+        W.api.create_commit = meanwhile; stopped = None
+        try: follow(voice_check.list_command(v, [b]), W)
+        except AssertionError as e: stopped = str(e)
+        assert stopped and 'the wavs are on the dataset' in stopped and 'Nothing was listed: repair media.json and run the same command again' in stopped and (v / 'media.json').read_text() == '{half', stopped
+    (v / 'media.json').write_bytes(before)
     # a mix entry that is listed as nothing at all (an empty string, null) is an entry too: taken off the list by the command that says REMOVES, not left behind in silence
     for empty in ('', None, {}, 0, False):
         listed_as(v, {'voice/hook_mix.wav': empty, 'voice/hook.wav': dict(sha256='2' * 64), 'voice/body.wav': entry(b)})
@@ -1531,6 +1556,7 @@ def typed_states(h, b):
     good = dict(repo_id=C.REPO, folder='videos/2026-12-21-fixture/', files={'voice/hook.wav': dict(what='narration', **entry(h)), 'voice/body.wav': dict(what='narration', **entry(b))}, note='a note')
     S = {'the file is empty': '', 'the file is not JSON': '{half', 'the file is a list': '[]', 'the file is a number': '7', 'the file is a string': '"x"', 'the file is null': 'null', 'the file is true': 'true'}
     put = lambda label, m: S.__setitem__(label, json.dumps(m))
+    put('"files" is an empty list', {**good, 'files': []})
     for k, val in WRONG.items():
         for name in ('files', 'folder', 'repo_id', 'note'): put(f'"{name}" is {k}', {**good, name: val})
         put(f'the entry voice/body.wav is {k}', {**good, 'files': {**good['files'], 'voice/body.wav': val}})
@@ -1638,6 +1664,8 @@ def test_no_wrong_type_in_media_json_ends_in_a_traceback_or_lets_unproven_narrat
     for label in [f'the sha256 of voice/body.wav is {k}' for k in WRONG]:      # the row of the finding itself
         assert cells[label, 'full render and draft (the same lines)'] == 'stop with a command; followed: no stop left', (label, cells[label, 'full render and draft (the same lines)'])
         assert cells[label, 'narration command, file form'] == 'no stop', (label, cells[label, 'narration command, file form'])
+    for (label, place), got in cells.items():      # a folder or a dataset name that is not text: the command refuses in words before anything is uploaded (the stand-in hub would take any name)
+        if label.startswith(('"folder"', '"repo_id"')) and place.startswith('narration command'): assert got == 'stop in words', (label, place, got)
     # the real entries on the states that broke something once: render_video.py (opening, full, draft) and pre_albert.py end in words too
     v, w, h, b = voiced(); (v / 'script.md').write_text('# t\n'); film_ = w / 'hook_v.mp4'; states = typed_states(h, b)
     listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}); voice_check.write_record(film_, v, 'render', {'hook': h, 'body': b}, w); (v / 'script.md').unlink()

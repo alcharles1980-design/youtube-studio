@@ -433,7 +433,8 @@ def publish_narration(api, video, wavs, beside=True):
         print('narration uploaded to the dataset: ' + ', '.join(w.name for _, w in upload), flush=True)
     if changed:
         with list_lock(mj):
-            text = mj.read_text(); fresh = json.loads(text); listed = fresh.setdefault('files', {})      # read again: the upload took minutes and another tool may have added entries
+            try: text = mj.read_text(); fresh = voice_check.read_media(mj); voice_check.listing(video); listed = fresh.setdefault('files', {})      # read again: the upload took minutes and another tool may have added entries
+            except (OSError, SystemExit) as e: sys.exit(f"NARRATION: the wavs are on the dataset, but {mj} changed while they were uploaded and cannot be read now ({e}). Nothing was listed: repair media.json and run the same command again (nothing is uploaded twice).")
             for k in changed:
                 if k in entries: listed[k] = entries[k]
                 else: listed.pop(k, None)
