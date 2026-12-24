@@ -39,6 +39,15 @@ that main does not hold (the reason for this ledger). It was $10.69 (144 rows) a
 list price; a running time that is not known is charged at the worst case. Of two ACTUAL rows of one job the later stamp wins (a render's
 provisional worst-case row, then its real one). Pinned by `tests/test_records.py counting_*`.
 
+## The 1-in-4 refusal, found and fixed (24 Dec 2026)
+`tests/test_cloud_checks.py` run 20 times in one job passed 10. Two causes:
+1. Runs 5, 6, 13, 14: the money guard said "git cannot list the ledger refs". `_refs` listed the refs and THEN looked for ref files; a background sync
+   creating `refs/records/remote` in between looked like a broken ref. Fixed: look before listing, try three times; `refresh` takes the sync lock.
+   Tests `test_race_*` (both fail without the fix).
+2. Runs 15 to 20: `git push` to the scratch origin failed at once. The job's first process does not reap orphans, and each `add` in a test started a
+   detached sync. With the orphans reaped, 20 of 20 pass (about 345 reaped a run), so piled-up dead processes are the likely cause; git's own error text
+   was not captured for the failing runs. The test fixtures now set `YS_RECORDS_SYNC=off`.
+
 ## Known and left as they are
 | id | what | why it is safe enough |
 |---|---|---|

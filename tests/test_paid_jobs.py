@@ -105,7 +105,7 @@ class Repo:
 
     def run(self, *a, **env):
         e = {k: v for k, v in os.environ.items() if not k.startswith(('YS_', 'FAKE_', 'HF_')) or k == 'YS_HEAVY_LOCK'}      # without it a fake launch meets another run's real lock (23 Dec 2026)
-        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='video/paidcase', HOME=str(self.d / 'home'), **env)
+        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='video/paidcase', YS_RECORDS_SYNC='off', HOME=str(self.d / 'home'), **env)
         p = subprocess.run([sys.executable, str(self.r / a[0]), *[str(x) for x in a[1:]]], capture_output=True, text=True, timeout=60, cwd=self.r, env=e); return p.returncode, p.stdout + p.stderr
 
     # the four launchers

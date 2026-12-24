@@ -9,7 +9,7 @@ def expect(c, m):
     if not c: fails.append(m)
 L = ROOT / 'pipeline/voice/launch_job.py'
 def run(*a, env=None):
-    p = subprocess.run([sys.executable, str(L)] + [str(x) for x in a], capture_output=True, text=True, timeout=120, env={**os.environ, **(env or {})}); return p.returncode, p.stdout + p.stderr
+    p = subprocess.run([sys.executable, str(L)] + [str(x) for x in a], capture_output=True, text=True, timeout=120, env={**os.environ, 'YS_RECORDS_SYNC': 'off', **(env or {})}); return p.returncode, p.stdout + p.stderr
 
 STATUS = '## 4. Script cold review (gate 4)\n- [x] fresh review\n\n## 4b. Opening (hook only)\n- [x] **Albert approved the opening** (date)\n'
 with tempfile.TemporaryDirectory() as d:
@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory() as d:
     sv, so = svideo('2026-01-01-case'), svideo('2026-01-05-other')
     st0 = (sv / 'status.md').read_text()
     def srun(*a, env=None):
-        p = subprocess.run([sys.executable, str(S / 'pipeline/voice/launch_job.py')] + [str(x) for x in a], capture_output=True, text=True, timeout=120, cwd=S, env={**os.environ, **(env or {})}); return p.returncode, p.stdout + p.stderr
+        p = subprocess.run([sys.executable, str(S / 'pipeline/voice/launch_job.py')] + [str(x) for x in a], capture_output=True, text=True, timeout=120, cwd=S, env={**os.environ, 'YS_RECORDS_SYNC': 'off', **(env or {})}); return p.returncode, p.stdout + p.stderr
     def sap(*a): return subprocess.run([sys.executable, str(S / 'scripts/approve.py'), *a], capture_output=True, text=True, timeout=60, cwd=S)
     def reset():
         for v in (sv, so): (v / 'status.md').write_text(st0)
