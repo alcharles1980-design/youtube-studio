@@ -1,0 +1,72 @@
+# THROWAWAY (branch tmp/ci-image-build only, deleted after): first build of the check image and the container measurement.
+name: tmp-ci-image
+on:
+  push:
+    branches: ['tmp/ci-image-build']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      ref: ${{ steps.b.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: pip install -q pyyaml huggingface_hub
+      - env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - id: b
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, sys
+          sys.path[:0] = ['pipeline', 'scripts']
+          import ci_image as ci
+          sha = ci.git('rev-parse', 'HEAD').stdout.strip()
+          tag = ci.build(sha, True, 'bootstrap')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'ref={ci.HOST}/{ci.NAME}:{tag}\n')
+          want = ci.inputs_of(sha)
+          print('INPUTS', want)
+          try: print('ANONYMOUS', ci.image_info(tag))
+          except Exception as e: print('ANONYMOUS PULL REFUSED', type(e).__name__, e)
+          PY
+      - run: docker image ls; docker manifest inspect "${{ steps.b.outputs.ref }}" | python3 -c 'import json,sys; m=json.load(sys.stdin); print("COMPRESSED MB", round(sum(l["size"] for l in m["layers"])/1e6))'
+  host:
+    needs: build
+    strategy:
+      matrix:
+        n: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - run: sudo apt-get install -y jq && pip install -r requirements-agent-team.txt
+      - id: image
+        run: echo "id=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ys-apt
+          key: apt-v1-${{ runner.os }}-${{ steps.image.outputs.id }}-${{ hashFiles('.agent-team.yaml') }}
+      - run: python3 scripts/adapter.py get ci_setup > /tmp/setup.sh && bash -euo pipefail /tmp/setup.sh
+      - name: first test would start here
+        run: date -u
+  container:
+    needs: build
+    strategy:
+      matrix:
+        n: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: ${{ needs.build.outputs.ref }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - name: first test would start here
+        run: date -u; id; export PATH="/opt/ys-ci/venv/bin:$PATH"; python3 --version; ffmpeg -version | head -1; cat /opt/ys-ci/inputs.sha256
