@@ -509,6 +509,32 @@ def test_counting_the_real_file_is_unchanged():
     for rs in (rows, R.supersede(rows)): assert (S.spend(month='2026-12', rows=rs), len(S.detail(month='2026-12', rows=rs))) == (9.90, 234)
 
 
+# seen 24 Dec 2026 running test_cloud_checks 20 times: the guard refused while a background sync was creating a ref
+def test_race_a_ref_created_while_git_lists_is_not_a_broken_one():
+    b = Box(); a = b.clone(); add(a, 'job-a'); assert R.refresh(0, root=a)
+    ref = R.common_dir(a) / R.REF_REMOTE; head = git(a, 'rev-parse', 'HEAD'); real = R._git; done = []
+
+    def racing(root, *g, **kw):
+        res = real(root, *g, **kw)
+        if g[0] == 'for-each-ref' and not done: done.append(1); ref.parent.mkdir(parents=True, exist_ok=True); ref.write_text(head + '\n')
+        return res
+    with patched((R, '_git', racing)): assert R._refs(a) is not None and done
+    ref.write_bytes(b''); assert R._refs(a) is None, 'a ref that stays broken still refuses'
+
+
+def test_race_the_guard_beside_background_syncs():
+    """real background processes: every add starts a sync while the guard reads"""
+    b = Box(); a = b.clone(); R.refresh(0, root=a); os.environ['YS_RECORDS_SYNC'] = 'on'; seen = []
+    try:
+        for i in range(25):
+            add(a, f'job-{i}', '0.01', sync=True); assert R.refresh(0, root=a), f'refresh {i} failed beside a sync'; seen += R.unproven(a)
+    finally: os.environ['YS_RECORDS_SYNC'] = 'off'
+    assert seen == [], seen[:3]
+    end = time.time() + 60
+    while len(b.remote()) < 25 and time.time() < end: time.sleep(0.2)
+    assert len(b.remote()) == 25 and total(a) == 0.25, len(b.remote())
+
+
 def total_csv(root): return S.spend(month=MONTH, costs=root / 'sessions/costs.csv')
 
 

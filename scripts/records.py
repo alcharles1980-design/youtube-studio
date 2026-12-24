@@ -83,7 +83,12 @@ def machine(root=None):
     f = spool_dir(root) / 'machine'
     with contextlib.suppress(OSError):
         if f.read_text().strip(): return f.read_text().strip()
-    _write(f, secrets.token_hex(3))      # whole or not at all
+    tmp = f.with_name(f'.machine.{os.getpid()}.{secrets.token_hex(3)}')
+    _write(tmp, secrets.token_hex(3))
+    try:
+        with contextlib.suppress(FileExistsError): os.link(tmp, f)      # whole, and the first writer's id stays
+    finally: tmp.unlink(missing_ok=True)
+    if not f.read_text().strip(): _write(f, secrets.token_hex(3))
     return f.read_text().strip()
 
 
@@ -133,11 +138,16 @@ def _refs(root):
     """-> {ref: sha} of the ledger's refs; None when git cannot say, or a ref is there but broken (the money guard then refuses)"""
     c = common_dir(root)
     if c is None: return {}
-    rc, out, err = _git(root, 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/records', 'refs/remotes/origin/records', 'refs/remotes/origin/main')
-    if rc or 'broken ref' in err: return None
-    got = dict(l.split() for l in out.decode().splitlines())
-    # git drops an empty or zeroed ref file from the list and exits 0: the file is the proof that something should be there
-    return None if any((c / r).exists() and r not in got for r in (*LEDGER_REFS, *MAIN_REFS)) else got
+    for _try in range(3):
+        # looked at BEFORE git lists: a background sync may create a ref in between, which is not a broken one (seen 24 Dec 2026: 4 of 14 runs refused)
+        there = [r for r in (*LEDGER_REFS, *MAIN_REFS) if (c / r).exists()]
+        rc, out, err = _git(root, 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/records', 'refs/remotes/origin/records', 'refs/remotes/origin/main')
+        if not rc and 'broken ref' not in err:
+            got = dict(l.split() for l in out.decode().splitlines())
+            # git drops an empty or zeroed ref file from the list and exits 0: the file is the proof that something should be there
+            if all(r in got for r in there): return got
+        time.sleep(0.1)
+    return None
 
 
 def _repair_refs(root):
@@ -462,7 +472,10 @@ def refresh(max_age=60, *, root=None):
     root = _root(root)
     if not has_origin(root): return False
     if max_age and 0 <= time.time() - float(_state(root).get('fetched') or 0) < max_age: return True
-    return _fetch(root)[0]
+    try:
+        with _lock(root) as mine:      # never beside a sync: two fetches of one ref fail on git's ref lock, and both write sync.json
+            return _fetch(root)[0] if mine else False
+    except OSError: return False
 
 
 @contextlib.contextmanager
