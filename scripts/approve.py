@@ -24,9 +24,11 @@ his word reaches a status page:
   python3 scripts/approve.py topic-message content/<folder> --words "<his message, exactly>" --date "24 Dec 2026" --source "<where and when he sent it>"
       (23 Dec 2026) puts on record the message in which Albert himself gave this video's topic (company plus content type or objective), when the video is started:
       one line on status.md and a row in memory/APPROVALS.md marked "topic" (not a yes to any box; a line typed by hand counts for nothing). One per video.
+      Whoever starts the video from his message (main chat or showrunner) records it FOR that video. The same message for a second video needs --again "<why>".
+      Known limit: like `record`, the tool cannot prove the words are his; `engine.py check` and the board list every box ticked this way, with words and source.
   python3 scripts/approve.py record-topic content/<folder> --box topic|opening
       (Albert, 23 Dec 2026 21:30 and 23:21 ET: his topic message is his yes to the topic box and to the opening approval.) Takes no words, date or box text:
-      all come from that record. It can tick those two boxes only, and refuses without the record, with any box above still open or [~], (opening) without a
+      all come from that record. It can tick those two boxes only, and refuses without the record, with any box above still open (or [~] without its stated reason it does not apply; no [~] in 4b), (opening) without a
       saved PASS of the fresh opening review, on a held video, or once he has been asked or has said no. Every other box of his needs `record`.
   python3 scripts/approve.py check [content/<folder> ...]
       FAILS (exit 1) when (a) a status page carries Albert's word, in either form, that the ledger does not hold (so a word cannot be typed in by hand), or (b) the
@@ -46,7 +48,7 @@ his word reaches a status page:
   python3 scripts/approve.py --help
 
 Dates are Albert's day (scripts/clock.py). The words are his: never reword them; our own label for the box is marked as ours in the ledger."""
-import datetime, hashlib, json, os, pathlib, re, sys
+import datetime, hashlib, os, pathlib, re, sys
 DEFER = re.compile(r"^\W*(no|nope|not yet|not now|not sure|wait|later|hold on|hold|pending|maybe|undecided|no thanks|don't|do not|stop)\b[\s\S]{0,40}$", re.I)   # a short answer that starts with a refusal or a deferral ("not yet, wait") is not a yes either
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -417,15 +419,27 @@ def video_day(folder):
     except ValueError: return None
 
 
-NOT_A_NAME = set('a an and are at be by can company content do explained for from get go how i in into is it its let lets like make makes me money my new of on one our story that the this to turned us video videos we what who why with work works you your youre'.split())
+TOPIC_SOURCE = "Albert's topic message, "      # a ledger source that starts so came from record-topic
 
 
-def names_video(folder, words):
-    """True when the message shares a word with this video's title (company names carry it): a message about something else is not this video's."""
-    try: title = str(json.loads((folder / 'metadata.json').read_text())['title'])
-    except (OSError, ValueError, KeyError, TypeError) as err: die(f'{folder.name}/metadata.json: the title cannot be read ({type(err).__name__}), so what the message must name is not known; nothing was changed.')
-    said_ = lambda t: {w for w in re.findall(r'[a-z0-9]+', t.lower().replace("'", '').replace('’', '')) if len(w) > 2 and not w.isdigit()} - NOT_A_NAME
-    return bool(said_(title) & said_(words))
+def settled(e, folder, want, text):
+    """A [~] box counts as done only when it is the template's own box followed by a stated reason it does not apply (the legend: "n/a" or the exception and why).
+    Never one of his, never one he decides, never a reason that says the work is waiting, never one that claims he accepted something."""
+    if text.startswith('**Albert') or e.DECIDES.search(want): return False
+    t = want.replace('<slug>', folder.name[11:]).replace('<folder>', folder.name)
+    if not text.startswith(t): return False
+    why = text[len(t):]
+    if re.search(r'\b(waiting|wait|pending|deferred|not yet|in progress|later)\b', why, re.I) or re.search(r'\bAlbert\b', why): return False
+    sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+    try: import contract_check
+    except (ImportError, OSError, SyntaxError): return False
+    return contract_check._reason_ok(why)
+
+
+def topic_boxes_recorded():
+    """One line per box ticked from a topic message, for the report he sees: a false record is visible to him."""
+    return [f"{r['video']}: \"{r['box'].split(' (date')[0]}\" ticked {r['date']} from your topic message \"{r['words']}\" ({r['source'][len(TOPIC_SOURCE):].split('; standing decisions')[0]})"
+            for r in ledger_rows() if r['yn'] == 'yes' and r['source'].startswith(TOPIC_SOURCE)]
 
 
 def topic_record(folder):
@@ -463,8 +477,11 @@ def topic_problem(e, folder, which):
         have = {e.box_key(x[2], folder.name) for x in page[:i]}
         gone = [b['text'] for b in tpl[:t[0]] if e.box_key(b['text'], 'x' * 11) not in have]
         if gone: return 'work', f'{len(gone)} box(es) the template has above it are not on this page (first: "{gone[0][:60]}")'
-        for _, mark, text in page[:i]:
-            if mark not in 'xX': return 'work', f'a box above it is not done ([{mark}] is not done): "{text[:80]}"'
+        for sec_, mark, text in page[:i]:
+            if mark == '~' and sec_ != '4b':      # the opening's own checks and its fresh review are never excused
+                want_ = next((b['text'] for b in tpl[:t[0]] if e.box_key(b['text'], 'x' * 11) == e.box_key(text, folder.name)), None)
+                if want_ and settled(e, folder, want_, text): continue
+            if mark not in 'xX': return 'work', f'a box above it is not done ([{mark}]; [~] counts only with its reason it does not apply, never in section 4b): "{text[:80]}"'
             if text.startswith('**Albert') and not e.albert_word(text, folder.name): return 'work', f'a box of his above it is ticked without his recorded word: "{text[:80]}"'
         if which == 'opening':
             for s in ('4', '4b'):
@@ -481,7 +498,8 @@ def topic_problem(e, folder, which):
 
 
 def topic_message(a):
-    opt, pos = parse(a, ('--words', '--date', '--source'))
+    opt, pos = parse(a, ('--words', '--date', '--source', '--again'))
+    again = ' '.join(opt.get('again', '').split()).replace('|', '/')
     if len(pos) != 1 or not all(opt.get(k) for k in ('words', 'date', 'source')): die('usage: approve.py topic-message content/<folder> --words "<his message, exactly>" --date "24 Dec 2026" --source "<where and when he sent it>"')
     e = eng(); folder = folder_of(pos[0]); page = folder / 'status.md'
     words = ' '.join(opt['words'].split()).replace('"', "'").replace('“', "'").replace('”', "'").replace('|', '/')
@@ -493,14 +511,14 @@ def topic_message(a):
     if day is None: die('--date is the day HE sent it, written like 24 Dec 2026')
     if day < STANDING_FROM or day > clock.today(): die(f'{d}: the standing decision covers messages from 23 Dec 2026 to today')
     if video_day(folder) is None or video_day(folder) < STANDING_FROM: die(f'{folder.name} is not a new video (started from 23 Dec 2026): ask him as before')
-    if not names_video(folder, words): die(f"that message names nothing in this video's title, so it is not this video's topic message. Give the message in which he named it, or ask him as before.")
+    other = next((r['video'] for r in ledger_rows() if r['yn'] == 'topic' and r['video'] != folder.name and norm(r['words']) == norm(words)), None)
+    if other and len(re.findall(r'\w', again)) < 15: die(f'that message already started {other}. If he named two videos in one message, add --again "<why this message also gives this video>".')
+    if again: source = f'{source} (again: {again})'
     line = f'**Topic message ({d}):** "{words}" ; source: {source}'
     text = page.read_text(); there = TOPIC_LINE.findall(text)
     mine = [r for r in ledger_rows() if r['yn'] == 'topic' and r['video'] == folder.name]
     same = [r for r in mine if (r['date'], r['words'], r['source']) == (d, words, source)]
     if there or len(mine) != len(same): die(f'{folder.name} already has a topic message on record (one per video; it is never replaced)')
-    other = next((r['video'] for r in ledger_rows() if r['yn'] == 'topic' and r['video'] != folder.name and norm(r['words']) == norm(words)), None)
-    if other: die(f'that message already started {other}: one message, one video. Ask him for this one.')
     if any(b['state'] == 'done' and b['sec'] >= 2 for b in e.parse_status(page)[1]): die('this video is past the research gate: the message is put on record when the video is started. Ask him as before.')
     lines = text.split('\n'); at = next((n for n, l in enumerate(lines) if l.startswith('## ')), None)
     if at is None: die(f'{folder.name}/status.md has no sections; nothing was changed.')
@@ -528,7 +546,7 @@ def record_topic(a):
     lines[n] = f'{b.group(1)}x{b.group(3)}{want} {form} (his topic message; standing decisions of 23 Dec 2026)'
     if not e.albert_word(lines[n]): die('the line would not be read back as his word; nothing was changed.')
     # the ledger first: killed between the two writes, check still passes (the words are on the page's topic line) and a second run finishes the job
-    ledger_add(rec['date'], folder.name, re.sub(r'[`*]', '', want)[:90], rec['words'], f"Albert's topic message, {rec['source']}; standing decisions of 23 Dec 2026 21:30 ET and 23:21 ET; {which} box", again=True)
+    ledger_add(rec['date'], folder.name, re.sub(r'[`*]', '', want)[:90], rec['words'], f"{TOPIC_SOURCE}{rec['source']}; standing decisions of 23 Dec 2026 21:30 ET and 23:21 ET; {which} box", again=True)
     put(page, '\n'.join(lines))
     print(f'recorded on {folder.name}/status.md line {n + 1}: {form} ({which} box ticked, from his topic message)')
     return 0

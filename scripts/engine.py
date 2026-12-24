@@ -850,6 +850,9 @@ def render_board(snap):
         q = snap['ask_topic']
         waiting.append(f"- Which topic starts next? The launch order says #{q['id']}: {q['title']} (PRODUCTION_PROCESS step 0b: Albert says which).")
     L += waiting or ['- nothing']
+    import approve
+    told = approve.topic_boxes_recorded()
+    if told: L += ['', '## Ticked from your topic messages (tell us if one is not yours)'] + [f'- {t}' for t in told]
     stops = [i['message'] for i in items if i['level'] == 'STOP']
     if stops: L += ['', '## STOP brakes on now (`python3 scripts/engine.py check`)'] + [f'- {m}' for m in stops]
     if snap['to_ask']: L += ['', 'To prepare and send to him next (not asked yet):'] + [f'- `{f}`: {t.replace("**", "")}' for f, t in snap['to_ask']]
@@ -1185,7 +1188,8 @@ def ask_box_warns(asks):
 def run_check(snap, as_json):
     items, (month, spent) = brake_items(snap)
     asks = [a for a in load_asks()]
-    items = items + ask_box_warns(asks)
+    import approve
+    items = items + ask_box_warns(asks) + [dict(level='WARN', code='recorded-from-topic-message', video=l.split(':', 1)[0], box='', message=l) for l in approve.topic_boxes_recorded()]
     out = []
     for i in items:
         ask = listed_ask(i, asks)

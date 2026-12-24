@@ -21,6 +21,7 @@ class Repo:
         self.d = tmp / f'r{n}'
         shutil.copytree(ROOT / 'scripts', self.d / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copytree(ROOT / 'content/_template', self.d / 'content/_template', ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copytree(ROOT / 'pipeline/qa', self.d / 'pipeline/qa', ignore=shutil.ignore_patterns('__pycache__'))
         for f in ('content/topics/2026-12-12_first-30-topics.csv', 'channel/CONTENT_GUIDE.md', 'ops/engine.json', 'pipeline/qa/spend.py'):
             self.w(f, (ROOT / f).read_text())
         self.w('ops/asks.yaml', '')
@@ -125,7 +126,7 @@ try:
     v.refused(v.record('opening'), 'no topic message on record: the opening refuses')
     for name, kw in [('a paraphrase that speaks about him', dict(words='Albert wants a video about BlackRock')), ('a question', dict(words='Should we do BlackRock?')),
                      ('one word', dict(words='Yes')), ('a deferral', dict(words='not yet, wait on BlackRock')), ('a message from before 23 Dec', dict(date='22 Dec 2026')),
-                     ('a future date', dict(date='1 Jan 2099')), ('a message that names nothing of this video', dict(words='Yes and keep going and working round the clock on the company story')), ('a date that does not exist', dict(date='31 Nov 2026')), ('no source', dict(source='x'))]:
+                     ('a future date', dict(date='1 Jan 2099')), ('a date that does not exist', dict(date='31 Nov 2026')), ('no source', dict(source='x'))]:
         v.refused(v.message(**kw), f'topic-message refuses {name}')
     v.refused(R.run('scripts/approve.py', 'topic-message', v.arg, '--words', MSG, '--source', SRC), 'topic-message never takes today\'s clock: --date is required')
     old = R.start(2, 'oldone', '2026-12-14'); old.snap()
@@ -135,8 +136,6 @@ try:
     v.refused(v.record('topic'), 'a topic-message line typed by hand (not in the ledger) is refused')
     ok('RECORD' not in v.step()['step'], 'and the engine does not print RECORD for it')
 
-    R = Repo(tmp, 4); v = R.start(); (R.d / v.arg / 'metadata.json').write_text('{broken'); v.snap()
-    v.refused(v.message(), 'topic-message refuses when the video\'s title cannot be read')
     R = Repo(tmp, 5); v = R.start()
     crash = R.run('-c', 'import sys; sys.path.insert(0, "scripts"); import approve, os; approve.put = lambda *a: os._exit(9); approve.main(sys.argv[1:])', 'topic-message', v.arg, '--words', MSG, '--date', DAY, '--source', SRC)
     again = v.message()
@@ -149,17 +148,29 @@ try:
     v.snap()
     v.refused(v.message('BlackRock again, another video'), 'a second topic message for the same video is refused')
     w = R.start(2, 'second'); w.snap()
-    w.refused(w.message(), 'one message does not start a second video')
+    w.refused(w.message(), 'one message does not start a second video without --again')
+    w.refused(R.run('scripts/approve.py', 'topic-message', w.arg, '--words', MSG, '--date', DAY, '--source', SRC, '--again', 'yes'), '--again needs a reason')
+    r = R.run('scripts/approve.py', 'topic-message', w.arg, '--words', MSG, '--date', DAY, '--source', SRC, '--again', 'his one message names both companies')
+    ok(r.returncode == 0 and '(again: his one message names both companies)' in R.led() and '(again:' in w.text(), 'with --again and a reason it is recorded for the second video too, and the reason is kept', r.stderr)
+    X = Repo(tmp, 6); x = X.start(3, 'third')
+    x.snap(); x.refused(x.message('do the rocket company next', source=SRC, date='22 Dec 2026'), 'old date still refused')
+    ok(x.message('do the rocket company next').returncode == 0, 'a message that shares no word with the title is accepted: the link is the video it is recorded for')
     shutil.rmtree(R.d / w.arg)
     # state 1: untouched template
     v.snap()
     v.refused(v.record('topic'), 'untouched template: the topic box refuses (research boxes open)')
     v.refused(v.record('opening'), 'untouched template: the opening refuses')
     ok('RECORD' not in v.step()['step'], 'untouched template: the engine names the work, not RECORD', v.step()['step'])
-    v.tick(TOPIC, skip=('Research gate run',), mark='~'); v.snap()
-    v.refused(v.record('topic'), 'a research box marked [~] is not done: refuses')
+    v.tick(TOPIC, skip=('Research gate run',), mark='~'); base = v.text()
+    gate = next(l for l in base.split('\n') if 'Research gate run' in l)
+    for name, note in [('no reason', ''), ('a note that it is waiting', ' (WAITING for tonight: n/a for now)'), ('deferred', ' -- n/a, deferred to the package stage'), ('words that give no reason', ' -- none yet'), ('a claim he accepted', ' -- accepted by Albert')]:
+        v.path.write_text(base.replace(gate, gate + note)); v.snap(); v.refused(v.record('topic'), f'a research box marked [~] with {name}: refuses')
+    v.path.write_text(base.replace(gate, '- [~] rewritten box: n/a, not needed')); v.snap(); v.refused(v.record('topic'), 'a [~] line that is not the template\'s box: refuses')
+    v.path.write_text(base.replace(gate, gate + ' -- n/a: the gate-1 report holds the evidence')); v.snap()
+    r = v.record('topic'); ok(r.returncode == 0, 'a research box marked [~] with the reason it does not apply counts as settled', r.stderr)
+    v.path.write_text(v._before); (R.d / 'memory/APPROVALS.md').write_text(v._led)
     # state 2: research done
-    R.w(v.arg + '/status.md', v.text().replace('- [~] ', '- [x] '))
+    R.w(v.arg + '/status.md', base.replace('- [~] ', '- [x] '))
     j = v.step(); cmd = printed(j['step'])
     ok(cmd and j['step'].startswith('RECORD: ') and j['agent'] == 'showrunner' and j['action'] == 'work', 'research done: next step is RECORD for the showrunner, not "ask"', j)
     board = R.run('scripts/engine.py', 'board').stdout
@@ -177,7 +188,7 @@ try:
                          ('the Hook voiced box', 'Hook voiced'), ('the fresh opening review', 'Fresh opening review'), ('pre_albert', 'scripts/pre_albert.py content/' + v.name + ' --opening'),
                          ('the outline and opening sent to him', 'sent to him for information')]:
         for mark in (' ', '~'):
-            v.path.write_text(full); v.set(phrase, mark); v.review(); v.snap()
+            v.path.write_text(full); v.set(phrase, mark, ' -- n/a: not needed for this video' if mark == '~' and name in ('the Hook voiced box', 'the fresh opening review', 'pre_albert', 'the outline and opening sent to him') else ''); v.review(); v.snap()
             v.refused(v.record('opening'), f'{name} at [{mark}]: the opening refuses')
     R.w('evals/gate_log.csv', (R.d / 'evals/gate_log.csv').read_text().split('\n')[0] + '\n')
     v.path.write_text(full)
@@ -239,6 +250,10 @@ try:
     rows = [l for l in R.led().split('\n') if f'| {v.name} |' in l and '| yes |' in l]
     ok(len(rows) == 2 and 'topic box |' in rows[0] and 'opening box |' in rows[1], 'two rows on one day are both kept, one per box, and the killed run left no third', rows)
     ok(not v.stops() and R.run('scripts/approve.py', 'check', v.arg).returncode == 0, 'no STOP after both, approve.py check passes', v.stops())
+    j = json.loads(R.run('scripts/engine.py', 'check', '--json').stdout)
+    told = [i['message'] for i in j['items'] if i['code'] == 'recorded-from-topic-message']
+    out = R.run('scripts/engine.py', 'check').stdout; board = R.run('scripts/engine.py', 'board').stdout
+    ok(len(told) == 2 and all(MSG in t and SRC in t and t in out and t in board for t in told) and j['exit_code'] == 0, 'engine check and the board list each box ticked from a topic message, with his words and the source', told)
     ok('Lines' in v.step().get('stage', '') or v.step().get('stage', '').startswith('5'), 'work goes straight on to section 5', v.step())
     # those words copied by hand onto another box of his do NOT count
     keep = v.text()

@@ -123,11 +123,11 @@ Rules: 357. Left out on purpose: 11. Could not place: 8.
 - **PL184** spend_check summed both the ESTIMATE and the ... [spend_check] -> PL:PL184 +1
 - **PL217** Nothing checked that a quote was really ... [contract_check] -> PL:PL217 +1
 - **PL218** A hand-typed filing number was never compared ... [test_xbrl_match] -> PL:PL218 +1
+- Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]
 - Worked example with real numbers, or two people ... -> CL:[Body]
-- Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
 
 ## 4. Script cold review (gate 4)
@@ -259,7 +259,7 @@ Rules: 357. Left out on purpose: 11. Could not place: 8.
 ## 8. Opening test (gate 9)
 (key `opening-test`; 7 rules)
 - **P26** An opening that looks ... -> Build the opening ... [pre_albert] -> SF:P26 +3
-- python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4 PASS, the contact ... -> CL:[First 30 seconds]
+- python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4 PASS, the contact ... (later: for a video with his topic message on ...) -> CL:[First 30 seconds]
 - Opens on a big number made concrete by ... -> CL:[First 30 seconds]
 - Says why it matters to the viewer's own ... -> CL:[First 30 seconds]
 - Says what the video will answer ("three reasons" -> CL:[First 30 seconds]
@@ -422,9 +422,9 @@ Rules: 357. Left out on purpose: 11. Could not place: 8.
 
 ## Could not place
 Dated or rule lines the script could not give a stage (heuristic parsing); read them on their pages.
-- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:196 (Documentary imagery, R18 (added 20 Dec ...)
-- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:197 (Documentary imagery, R18 (added 20 Dec ...)
-- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:202 (Documentary imagery, R18 (added 20 Dec ...)
+- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:197 (Documentary imagery, R18 (added 20 Dec ...)
+- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:198 (Documentary imagery, R18 (added 20 Dec ...)
+- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:203 (Documentary imagery, R18 (added 20 Dec ...)
 - Text overlapped other text or ran out of its card; it reached a review each time -> PILOT_LESSONS.md:249 (Video 3 (SpaceX), Albert's watch of ...)
 - AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:250 (Video 3 (SpaceX), Albert's watch of ...)
 - Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:251 (Video 3 (SpaceX), Albert's watch of ...)
