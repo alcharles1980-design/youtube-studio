@@ -1,5 +1,5 @@
 """Pre-push and secret-list refusals that no other test reached (mutation table, 24 Dec 2026). Run: python3 tests/test_prepush_guards.py"""
-import pathlib, shutil, subprocess, sys
+import os, pathlib, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True
@@ -15,6 +15,18 @@ r = sh(b.w, 'git', 'push', '-q', 'origin', 'feat/x'); check('control: a sound pu
 b.put('tests/test_append_only.py', 'raise SystemExit("a record lost a line")\n'); b.save('lost')
 r = sh(b.w, 'git', 'push', '-q', 'origin', 'feat/x')
 check('the append-only test failing refuses the push', r.returncode != 0 and 'static checks' in r.stdout + r.stderr, r.stdout + r.stderr)
+
+# a tool that fails inside the hook refuses the push: each call below would otherwise skip a check or check this folder instead
+b.put('tests/test_append_only.py', 'print("append-only ok")\n'); b.put('scripts/engine.py', 'pass\n'); b.put('content/v/x.md', 'x\n'); b.save('pages')
+for tool, when, what in (('grep', '*"^(content/|ops/)"*', 'the search that decides whether the board is checked'),
+                         ('mktemp', '*" -d "*', 'the folder for the clean copy'),
+                         ('tr', '*', 'the name of the auto-merge record')):
+    d = b.td / f'no-{tool}'; d.mkdir()
+    # mktemp: the merge check asks for a folder first (and fails closed by itself); the second request is the hook's clean copy
+    fail = f'[ -e {d}/seen ] && exit 2; : > {d}/seen' if tool == 'mktemp' else 'exit 2'
+    (d / tool).write_text(f'#!/bin/sh\ncase " $* " in {when}) {fail} ;; esac\nexec {shutil.which(tool)} "$@"\n'); (d / tool).chmod(0o755)
+    r = sh(b.w, 'git', 'push', '-q', 'origin', 'feat/x', PATH=f'{d}:' + os.environ['PATH'])
+    check(f'pre-push refuses when {tool} fails: {what}', r.returncode != 0 and 'a tool failed' in r.stdout + r.stderr, f'rc={r.returncode} {(r.stdout + r.stderr)[-600:]}')
 
 # the reader used on a folder (the bundle and backup checks): a damaged list is never "nothing found"
 (b.td / 'scan').mkdir(); (b.td / 'scan/a.txt').write_text('words\n')

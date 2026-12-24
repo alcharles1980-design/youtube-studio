@@ -472,6 +472,17 @@ with armed_repo(recorded=False, unreadable=2) as (td, work, head):      # switch
     agents_stub(work, "import sys; sys.exit(1 if sys.argv[1] == 'ship-review' else 0)\n")
     r, calls = ship(td, work, args=('--resume',))
     check('--resume when GitHub cannot say whether auto-merge is on: it is switched off at the stop all the same', r.returncode == 1 and is_off(td), r.stderr + calls)
+# the two other places that ask GitHub: an answer that cannot be read is never "off" there either
+with armed_repo(recorded=False, unreadable=1, disarm_fails=True) as (td, work, head):
+    g_(work, 'commit', '-q', '--allow-empty', '-m', 'new work')
+    r, calls = ship(td, work)
+    check('before a push, GitHub cannot say whether auto-merge is on: not pushed until it is confirmed off', r.returncode == 1 and 'not pushed' in r.stderr, r.stdout + r.stderr + calls)
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = setup(td)
+    scenario(td, head, prs=[], unreadable=3, runs={head: [done('pull_request')]}, **ON)
+    (td / 'stub' / 'armed').write_text('1')
+    r, calls = ship(td, work, args=('title', '--no-merge'))
+    check('at the merge step, GitHub cannot say whether auto-merge is on: it is switched off all the same', is_off(td), r.stdout + r.stderr + calls)
 with armed_repo() as (td, work, head):
     agents_stub(work, "import sys; sys.exit(1 if sys.argv[1] == 'ship-review' else 0)\n")
     r, calls = ship(td, work, args=('--resume',))
