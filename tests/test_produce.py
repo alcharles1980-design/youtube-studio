@@ -287,6 +287,19 @@ def test_a_stage_whose_process_dies_is_not_restarted_for_ever():
     finally: r.drop()
 
 
+def test_a_stage_that_ends_while_it_is_being_looked_at_is_done_not_started_again():
+    sys.path.insert(0, str(ROOT / 'scripts')); import produce
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix='produce_race_')); keep = produce.stages, produce.state_dir, produce.vdir, produce.running
+    stage = produce.S('x', 'compute', cmds=[['true']])
+    def ends_now(video, sid):      # the stage saves its result and lets go of the lock at the moment the driver asks
+        produce.save(video, sid, dict(status='done', key=produce.key_of(video, stage))); return False
+    try:
+        produce.stages, produce.state_dir, produce.vdir, produce.running = (lambda: [stage]), (lambda v: tmp), (lambda v: tmp), ends_now
+        produce.save('v', 'x', dict(status='running', key=produce.key_of('v', stage)))
+        got = produce.evaluate('v')['x']; assert got[0] == 'done', got
+    finally: produce.stages, produce.state_dir, produce.vdir, produce.running = keep; shutil.rmtree(tmp)
+
+
 def test_the_real_stage_list():
     sys.path.insert(0, str(ROOT / 'scripts')); import produce
     ids = [s['id'] for s in produce.STAGES]

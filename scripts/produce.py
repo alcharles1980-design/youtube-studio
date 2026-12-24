@@ -259,10 +259,11 @@ def evaluate(video, retry=()):
     """-> {stage id: (state, why)}. state: done | running | ready | waiting | agent | albert | failed | stale"""
     boxes = read_boxes(video); out = {}
     for s in stages():
-        sid = s['id']; rec = load(video, sid); key = key_of(video, s) if s['kind'] == 'compute' else ''
-        box = ticked(s, boxes)
+        sid = s['id']; box = ticked(s, boxes); key = key_of(video, s) if s['kind'] == 'compute' else ''
+        live = s['kind'] == 'compute' and running(video, sid)
+        rec = load(video, sid)      # AFTER the lock is looked at: a stage saves its result before it lets go, so a free lock means the record is final
         if s['kind'] == 'compute':
-            if running(video, sid): out[sid] = ('running', f"since {rec.get('started', '?')}"); continue
+            if live: out[sid] = ('running', f"since {rec.get('started', '?')}"); continue
             ok, why_not = check(video, s, rec) if s['check'] else (False, '')
             if s['check'] == 'pictures' and ok and rec.get('notes'):
                 moved = [i for i, h in notes(video).items() if rec['notes'].get(i, h) != h]
