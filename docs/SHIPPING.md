@@ -21,7 +21,7 @@
 | Review after (Albert, 23 Dec 2026 20:28 ET: "Yes, review after (Recommended)") | `ship.sh "<title>" --review-after "<what you checked>"`, at most 60 changed lines outside records and plain docs | a NEW `tests/test_*.py`, a plain doc, `scripts/metrics.py` (`REPORTERS` in `scripts/review_after.py`), none of them holding code that can send or spend | every other file, any edit of an existing test |
 | Review first | everything else | a recorded fresh review | |
 
-**The review owed.** The debt goes into `ops/review_debt.csv` in the same ship. A second review-after ship is refused while one is owed. `python3 scripts/review_after.py paid <report> <commit>` records a PASS; it is refused for a builder (the same rule as `agents.py reviewed`), and a row written by hand closes nothing. A branch that only pays ships with no review and owes nothing new. A debt older than 24 hours stops every ship (the payment itself still goes). `review_after.py status` (also `open --json`), `state.py show` and `session.sh start` show count and age. Findings are fixed forward.
+**The review owed.** The debt goes into `ops/review_debt.csv` in the same ship. A second review-after ship is refused while one is owed. An added row ships only when it is a well-formed debt row or a payment that `review_after.py paid` recorded on this machine. `python3 scripts/review_after.py paid <report> <commit>` records a PASS; it is refused for a builder (the same rule as `agents.py reviewed`), and a row written by hand closes nothing. A branch that only pays ships with no review and owes nothing new. A debt older than 24 hours stops every ship (the payment itself still goes). `review_after.py status` (also `open --json`), `state.py show` and `session.sh start` show count and age. Findings are fixed forward.
 
 **Failure modes and what catches each.**
 
@@ -50,7 +50,13 @@
 
 A branch with no pull request gets no test run; it cannot reach main through `ship.sh` without the `test` check.
 
-**Known and left as it is.** `agents.py` identity is a convention (a builder that sets the chat's id can record a review). `merge_main.sh`: main's line endings in record files are rewritten; two rows with identical text count as one; a row main edited in a file the branch never touched is taken silently; `--continue` accepts a staged file that still holds conflict markers. Review-after line limit counts lines, not their length. The secret scan reads added lines only, not commit messages.
+**Known and left as it is.**
+- Identity: `agents.py` identity is a convention (a builder that sets the chat's id can record a review; the files under `.git/agents/` can be written by hand).
+- Reviews: the line limit counts lines, not their length. A new test is refused before review by a list of words for spending, sending, rendering and publishing; a list never catches every spelling. A decision line or plain doc needs no review alone, but added after a PASS it forces a new one. A symlink counts as a record or plain doc. A debt row dated in the future is never overdue. 
+- Trains: a flaky test on a one-branch try names a healthy branch as the breaking one; read the log first.
+- `merge_main.sh`: line endings in record files are rewritten (also U+2028 or a non-UTF-8 byte); two rows with identical text count as one; a row main edited in a file the branch never touched is taken silently. Cut off before the generated pages are settled, `--continue` leaves them to you (`git merge --abort` and run again). A leased builder is refused the repair commit for a file outside its lease: take the lease, commit. MEMORY.md is a union file: a lesson main reworded next to a new one comes back beside it. The repair moves a line inserted mid-file in DECISIONS.md to the end. It does not check beforehand which leases a file changed on both sides needs, and does not settle `evals/INBOX.md`.
+- Secret scan: it reads added lines only, not commit messages, tag messages or the name of an empty file; a key split over two lines and a UTF-16 file pass. A binary with key-shaped bytes is refused, with no exception list. A branch already on origin is refused after merging main if main ever holds a key-shaped line. A key found early in a very big staged diff reads as "the scan could not run" (still refused). `validate.yml`'s gitleaks action reads no merge commits (the step after it does).
+- Follow-up for `ops/check-results-by-log`: `pipeline/cloudjobs/run_check.py`'s own gitleaks range needs `--remerge-diff` (the cloud suite runs `scripts/scan_merges.sh` too).
 
 **Stuck ships.** An unmergeable pull request stops the ship at once ("merge main"). A red job that failed only in its setup step (apt, pip) is re-run once.
 
