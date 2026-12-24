@@ -57,7 +57,14 @@ class Run:
         with open(out, 'w') as fh:
             p = subprocess.Popen(cmd, shell=isinstance(cmd, str), cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, env=env or self.env, start_new_session=True,
                                  **(dict(user=user, group=user, extra_groups=[]) if user else {}))
-            try: rc = p.wait(timeout=limit)
+            start = time.time()
+            try:
+                while True:      # a long step says it is alive every minute, with its newest line (a silent job reads as stalled)
+                    try: rc = p.wait(timeout=min(60, max(0.1, start + limit - time.time()))); break
+                    except subprocess.TimeoutExpired:
+                        if time.time() - start >= limit: raise
+                        last = pathlib.Path(out).read_text(errors='replace').rstrip().split('\n')[-1][-200:]
+                        print(f'... {time.time() - start:.0f} s: {last}', flush=True)
             except subprocess.TimeoutExpired:
                 rc = None
                 try: os.killpg(p.pid, signal.SIGKILL)
@@ -158,6 +165,17 @@ def scenes_setup(run, repo, video, env):
     run.sh(['python3', 'pipeline/qa/scene_similarity.py', video, '--embed', '--quiet'], cwd=repo, limit=900, env=dict(env, OMP_NUM_THREADS=str(cpus())))
 
 
+def warm_caches(run, repo, video, env):
+    """the picture reading (OCR) and the note match side by side before the pack, which then reads their caches. No verdict here: the pack and the steps after it judge"""
+    t0 = time.time(); procs = []
+    for t in ('ocr_check', 'note_match'):
+        if (repo / f'pipeline/qa/{t}.py').exists(): procs.append((t, subprocess.Popen(['python3', f'pipeline/qa/{t}.py', video], cwd=repo, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT, start_new_session=True)))
+    for t, p in procs:
+        try: p.wait(timeout=max(1, min(1200, run.deadline - time.time())))
+        except subprocess.TimeoutExpired: os.killpg(p.pid, signal.SIGKILL); p.wait(); run.say(f'{t} warm-up stopped')
+    if procs: run.say(f'OCR and note match side by side: {time.time() - t0:.0f} s')
+
+
 def run_tests(run, repo, spec):
     for f in spec['files']: run.step(f, ['python3', f], repo, limit=TEST_LIMIT)
 
@@ -232,7 +250,9 @@ def run_pictures(run, repo, spec, token, work, missing):
     had = ocr_cache_fetch(run, repo, spec, token, work)
     # YS_RENDER_PYTHON: the job installs playwright into its own python; without this the engine looks for ~/.venvs/render and films nothing
     offline = dict(run.env, HF_HUB_OFFLINE='1', YS_RENDER_PYTHON=sys.executable, YS_OCR_WORKERS=str(cpus()))      # everything the checks need is here now
+    offline['YS_FILM_WORKERS'] = str(max(1, min(4, cpus() // 2)))      # the probe film: a browser and an encoder each
     scenes_setup(run, repo, video, offline)
+    warm_caches(run, repo, video, offline)
     out = work / 'pack'
     run.step('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', video, str(out), '--work', str(work / 'pack_work')], repo, env=offline)
     m = out / 'map.md'; text = m.read_text() if m.exists() else ''

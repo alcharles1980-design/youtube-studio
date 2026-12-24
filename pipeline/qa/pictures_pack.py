@@ -19,7 +19,7 @@ Steps (each an existing tool):
   5. the hook every 0.5 s (shoot.py) on sheets of 12     6. seam_stills.py WORK OUT/seams; break_N.jpg copies
   7. the check copy is removed (--keep-copy keeps it), and the launch line is printed
 A check that could not run writes '<LABEL> NOT RUN (why)' into map.md, never PASS or nothing; the cloud job fails on it (cloudjobs/run_check.py)."""
-import json, pathlib, shutil, subprocess, sys
+import json, pathlib, shutil, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/voice')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
 from stills_prep import recorded
@@ -77,15 +77,24 @@ def make_copy(p):
         if (video / 'visuals' / d).is_dir() and not (copy / 'visuals' / d).exists(): (copy / 'visuals' / d).symlink_to(video / 'visuals' / d)
     for f in ('status.md', 'media.json'): assert not (copy / f).exists(), f'{f} in a check copy'
 
-_STEPS = {'work': None, 'n': 0}
+_STEPS = {'work': None, 'n': 0, 'times': []}
+
+def took(name, t0):
+    """each step's seconds, printed and written to OUT/timings.txt: where the pack's time goes"""
+    _STEPS['times'].append(f'{time.time() - t0:8.1f} s  {name}'); print('  took', _STEPS['times'][-1].strip(), flush=True)
+
+def timed(fn, *a, **k):
+    t0 = time.time(); r = fn(*a, **k); took(fn.__name__, t0); return r
 
 def run(args, log=None):
     print('>', ' '.join(map(str, args))[:200], flush=True)
     if _STEPS['work']:      # PROGRESS.json for every pack step (PILOT_LESSONS 212): status_now.py reads it, never the process list alone
         sys.path.insert(0, str(ROOT / 'scripts')); import progress; _STEPS['n'] += 1; progress.write(_STEPS['work'], 'pack', _STEPS['n'] - 1, 9, f"step {_STEPS['n']} (of about 9, an estimate): " + ' '.join(map(str, args))[-70:])
+    t0 = time.time()
     if log:
         with open(log, 'w') as fh: r = subprocess.run(list(map(str, args)), stdout=fh, stderr=subprocess.STDOUT)
     else: r = subprocess.run(list(map(str, args)))
+    took(pathlib.Path(str(args[1])).name, t0)
     if r.returncode: sys.exit(f'PICTURES PACK: step failed (exit {r.returncode}): {" ".join(map(str, args))[:200]}' + (f'; log {log}' if log else ''))
 
 def hook_sheets(work, out):
@@ -329,15 +338,19 @@ def main(a):
     ts = [str(round(x * 0.5, 2)) for x in range(1, int(hd / 0.5) + 1)]
     run([sys.executable, ROOT / 'pipeline/render/engine/shoot.py', work / 'hook.html', work / 'hook05', '--stills', *ts], log=work / 'hook05.log')
     print(hook_sheets(work, out), 'hook stills every 0.5 s')
-    run([sys.executable, ROOT / 'pipeline/qa/seam_stills.py', work, out / 'seams', f"--video={p['copy']}"], log=out / 'seams.log')
+    # the probe is filmed here, once (in YS_FILM_WORKERS processes); seam_stills and the pace check read it (before 23 Dec 2026 each filmed its own)
+    import pace_probe
+    if (work / 'page.html').exists(): timed(pace_probe.fresh_probe, work)
+    run([sys.executable, ROOT / 'pipeline/qa/seam_stills.py', work, out / 'seams', f"--video={p['copy']}", '--reuse-probe'], log=out / 'seams.log')
     for f in sorted((out / 'seams').glob('seam_*.jpg')): shutil.copy(f, out / f"break_{f.stem[5:]}.jpg")
-    pace_into_map(work, out, p['copy'])
-    info_into_map(p['copy'], out)
-    frame_into_map(p['copy'], work, out)
-    variety_into_map(p['copy'], out)
-    r18_into_map(p['copy'], work, out, p['video'])
-    r19_into_map(p['copy'], out, p['video'])
-    picture_checks_into_map(p['copy'], work, out, p['video'], real_timings=p['timings'] == 'recorded' and not est_notes)
+    timed(pace_into_map, work, out, p['copy'])
+    timed(info_into_map, p['copy'], out)
+    timed(frame_into_map, p['copy'], work, out)
+    timed(variety_into_map, p['copy'], out)
+    timed(r18_into_map, p['copy'], work, out, p['video'])
+    timed(r19_into_map, p['copy'], out, p['video'])
+    timed(picture_checks_into_map, p['copy'], work, out, p['video'], real_timings=p['timings'] == 'recorded' and not est_notes)
+    (out / 'timings.txt').write_text('\n'.join(_STEPS['times']) + '\n')
     if '--keep-copy' not in flags: shutil.rmtree(p['copy'])
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')

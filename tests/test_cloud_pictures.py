@@ -196,6 +196,26 @@ def test_the_check_copy_has_every_media_folder_so_nothing_is_fetched_while_filmi
         else: sys.modules.pop('huggingface_hub', None)
 
 
+def test_the_probe_film_is_split_without_a_gap_or_an_overlap():
+    import pace_probe, heavylock
+    d = tmp(); (d / 'page.html').write_text('<script>const x=1; window.TOTAL=100.5;</script>')
+    films, joined = [], []
+    class Film:
+        def __init__(self, cmd, **k): a = int(cmd[-2]); z = int(cmd[-1]); films.append((a, z)); pathlib.Path(cmd[3]).write_bytes(b'x')
+        def wait(self): return 0
+    def join(cmd, **k):
+        joined.append([l.split("'")[1].rsplit('_', 1)[1] for l in pathlib.Path(cmd[cmd.index('-i') + 1]).read_text().split('\n') if l]); pathlib.Path(cmd[-1]).write_bytes(b'whole')
+    undo = [patched(pace_probe.subprocess, 'Popen', Film), patched(pace_probe.subprocess, 'run', join), patched(heavylock, 'acquire', lambda *a: None)]
+    try: pace_probe.film_probe(d / 'page.html', d / 'probe_5fps.mp4', 4)
+    finally:
+        for u in undo: u()
+    frames = [f for a, z in films for f in range(a, z, 6)]
+    assert len(films) == 4 and frames == list(range(0, 3015, 6)), (films, len(frames))
+    assert joined == [['part0.mp4', 'part1.mp4', 'part2.mp4', 'part3.mp4']] and (d / 'probe_5fps.mp4').read_bytes() == b'whole', joined
+    src = (ROOT / 'pipeline/qa/pictures_pack.py').read_text()
+    assert src.index('pace_probe.fresh_probe') < src.index("'--reuse-probe'"), 'the probe is filmed once, before the seams'
+
+
 if __name__ == '__main__':
     bad = 0
     for n, f in list(globals().items()):
