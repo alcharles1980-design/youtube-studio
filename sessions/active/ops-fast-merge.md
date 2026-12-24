@@ -6,7 +6,7 @@ Branch: ops/fast-merge
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- review ops/fast-merge, then: bash scripts/ship.sh "faster shipping: merge, review and push tooling" --checks-changed "ship, pre-push and review-record checks rebuilt for speed"
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: faster shipping: merge, review and push in minutes (ship tooling)
 Current task: fast-merge: pre-push guards, merge_main, no re-review on clean merges, review-after, ship trains
 Status: building
-Next step: <the exact next command>
+Next step: review ops/fast-merge, then: bash scripts/ship.sh "faster shipping: merge, review and push tooling" --checks-changed "ship, pre-push and review-record checks rebuilt for speed"
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)

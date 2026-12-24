@@ -7,7 +7,7 @@
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/state.py show",
+  "next_step": "review ops/fast-merge, then: bash scripts/ship.sh \"faster shipping: merge, review and push tooling\" --checks-changed \"ship, pre-push and review-record checks rebuilt for speed\"",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",
