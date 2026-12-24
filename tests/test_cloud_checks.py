@@ -321,6 +321,7 @@ def test_a_wrong_or_silent_answer_about_the_job_never_closes_the_run():
     for word in ('404at3', 'nolabels'):      # inspect call 3 of the first command is the label read (1 the stage, 2 the minutes)
         R = Repo(); R.set('inspect', word); rc, out = R.tests(); rec = R.records()[0]
         expect(rc == 2 and 'PASS:' not in out and (rec['state'], rec['stage']) == ('open', 'COMPLETED') and len(R.jobs()) == 1, f'{word}: no verdict and the run stays open: rc {rc}, {rec["state"]} {rec["stage"]}: {out[-400:]}')
+        if word == '404at3': expect('does not know job' in out and 'run the same command again' in out and 'left no result' not in out, f'a job the hub does not know is not reported as one that left nothing: {out[-400:]}')
         (R.hub / 'inspect').unlink(); rc, out = R.tests(); expect(rc == 0 and 'PASS:' in out and len(R.jobs()) == 1, f'{word}: the same command then reads the PASS: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
     R = Repo(); R.tests(); f = next((R.r / '.git/ys_paid_runs').glob('*.json')); rec = json.loads(f.read_text()); rec['stage'] = 'NO_OUTPUT'; f.write_text(json.dumps(rec))
     rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'a run closed on a wrong answer is still read: the stage is the hub\'s, of this read: rc {rc}: {out[-400:]}')
