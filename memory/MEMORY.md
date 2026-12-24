@@ -128,6 +128,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A lock that is busy must hold the launch, not let a second paid launch through (review 1,: every 'could not take the lock' path is a refusal _(ops/film-fast, unknown)_
 - 2026-12-24 · GitHub's secret scan runs gitleaks' default rule generic-api-key, which the local hooks do not: a made-up test label quoted in a retro and in a saved review report passed the local push and failed GitHub's run. Never quote a key-shaped literal in a retro, a report or a commit message: say the label and give file and line _(ops/film-fast, unknown)_
 - 2026-12-24 · agents.py register run by a builder from its own work copy needs AGENT_ID=<its id> set, or it is refused as the chat folder _(ops/problem-register, claude-sonnet-5-6)_
+- 2026-12-24 · Re-running learn.py after setting processed.txt back to the merge base appends the CORRECTIONS lines a second time: restore memory/CORRECTIONS.md before committing _(ops/problem-register, claude-sonnet-5-6)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
