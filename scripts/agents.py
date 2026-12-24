@@ -16,6 +16,7 @@ A SEPARATE CLONE (another machine, a fresh cloud session, a GitHub runner) does 
 
 Names come from the AGENT_ID environment variable; every chat has its own id (whoami). An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
 heartbeat, or after a restart of the machine. A convention backed by hooks, not a lock against someone who sets the wrong name on purpose."""
+import collections
 import argparse, contextlib, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
 
 STALE_MIN = float(os.environ.get('AGENTS_STALE_MIN', '30'))
@@ -31,7 +32,10 @@ RECORD_EXT = ('.md', '.json', '.jsonl', '.csv', '.txt')
 NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', '*.schema.json', 'content/*/status.md')   # decisions, approvals, contracts, his boxes
 RECORD_FILES = ('content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md', 'ops/asks.yaml',
                 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')     # generated (state.py check holds it to a fresh build) · saved review reports
-APPEND_ONLY_RECORDS = ('ops/fix_rounds.csv',)                        # a record only while the rows the reviewer saw are all still there, unchanged
+APPEND_ONLY_RECORDS = ('ops/fix_rounds.csv', 'ops/review_debt.csv')  # a record only while the rows the reviewer saw are all still there, unchanged
+# Line files two branches both add to. After a merge of main, main's lines then exactly the branch's own reviewed lines is proof that nothing else
+# was written (scripts/merge_main.sh writes them that way), so no new review is needed for them (Albert, 23 Dec 2026 20:28 ET).
+MERGE_LINES = APPEND_ONLY_RECORDS + ('memory/DECISIONS.md', 'memory/ARCHIVE.md', 'sessions/costs.csv', 'evals/gate_log.csv')
 
 
 class Refused(Exception):
@@ -436,29 +440,120 @@ def appended_only(old, path, new='HEAD'):
     return was is None or now == was or now.startswith(was.rstrip('\n') + '\n')
 
 
-def review_problem(branch):
-    """-> '' when the recorded PASS review still covers the code at HEAD, else why not."""
+def is_record(f):
+    """A page that may change after a review without a new one: record and generated pages, never a script."""
+    record = (f.startswith(RECORD_DIRS) and f.endswith(RECORD_EXT)) or any(fnmatch.fnmatch(f, p) for p in RECORD_FILES)
+    return record and not any(fnmatch.fnmatch(f, p) for p in NOT_RECORDS)
+
+
+def file_lines(rev, path):
+    return (git('show', f'{rev}:{path}', check=False) or '').splitlines()
+
+
+def union_lines(first, base, other):
+    """FIRST's lines, then the lines OTHER added since BASE that FIRST does not already hold. None when OTHER removed or changed a BASE line."""
+    had = collections.Counter(base)
+    if had - collections.Counter(other): return None
+    extras = []
+    for l in other:
+        if had[l]: had[l] -= 1
+        else: extras.append(l)
+    there = collections.Counter(first) - collections.Counter(base)      # the same line added on both sides is one event
+    out = list(first)
+    for l in extras:
+        if there[l]: there[l] -= 1
+        else: out.append(l)
+    return out
+
+
+def merged_lines_ok(old, base, merged, path, head='HEAD'):
+    """True when HEAD's copy is main's lines followed by exactly the lines the reviewed commit had added (append-only records may grow at the end)."""
+    if path not in MERGE_LINES or base == merged: return False
+    want = union_lines(file_lines(merged, path), file_lines(base, path), file_lines(old, path))
+    if want is None: return False
+    have = file_lines(head, path)
+    return have == want or (path in APPEND_ONLY_RECORDS and have[:len(want)] == want)
+
+
+def changed(a, b):
+    return [f for f in (git('diff', '--name-only', '--no-renames', '-z', a, b) or '').split('\0') if f]
+
+
+def main_ref():
+    return 'origin/main' if git('rev-parse', '-q', '--verify', 'origin/main^{commit}', check=False) else 'main'
+
+
+def review_problem(branch, head='HEAD'):
+    """-> '' when the recorded PASS review still covers the code at HEAD, else why not.
+    A merge of main needs no new review while no file other than record and generated pages changed on BOTH sides (Albert, 23 Dec 2026 20:28 ET:
+    "Yes, skip it (Recommended)"); GitHub's tests on the merged result are still required (scripts/ship.sh)."""
     rec = read_json(reviews_path(), {}).get(branch)
     how = f'python3 scripts/agents.py reviewed {branch} <report> <commit>'
     if not rec: return f'no fresh review is recorded for {branch}: have a fresh agent review it, then  {how}'
     if not os.path.isfile(rec['report']) or sha256(rec['report']) != rec['sha256']:
         return f'the review report {rec["report"]} is gone or was changed after it was recorded: no fresh review'
     old = rec['commit']
-    if git('merge-base', '--is-ancestor', old, 'HEAD', check=False) is None:
+    if git('merge-base', '--is-ancestor', old, head, check=False) is None:
         return f'the reviewed commit {old[:8]} is not part of this branch any more: no fresh review'
-    main = 'origin/main' if git('rev-parse', '-q', '--verify', 'origin/main^{commit}', check=False) else 'main'
+    main = main_ref()
     base = git('merge-base', old, main, check=False)
-    merged = git('merge-base', 'HEAD', main, check=False)     # the main commit the branch holds; main may have moved on since it was merged in
+    merged = git('merge-base', head, main, check=False)     # the main commit the branch holds; main may have moved on since it was merged in
     newer = []
-    for f in (git('diff', '--name-only', '--no-renames', '-z', old, 'HEAD') or '').split('\0'):
-        record = (f.startswith(RECORD_DIRS) and f.endswith(RECORD_EXT)) or any(fnmatch.fnmatch(f, p) for p in RECORD_FILES)
-        if not f or (record and not any(fnmatch.fnmatch(f, p) for p in NOT_RECORDS)): continue
-        if f in APPEND_ONLY_RECORDS and appended_only(old, f): continue
+    for f in changed(old, head):
+        if is_record(f): continue
+        if f in APPEND_ONLY_RECORDS and appended_only(old, f, head): continue
         # came in from main alone: the branch had not touched it when reviewed, and it now equals main's copy
-        if base and merged and blob(old, f) == blob(base, f) and blob('HEAD', f) == blob(merged, f): continue
+        if base and merged and blob(old, f) == blob(base, f) and blob(head, f) == blob(merged, f): continue
+        if base and merged and merged_lines_ok(old, base, merged, f, head): continue
         newer.append(f)
-    if newer: return f'no fresh review: code changed after the reviewed commit {old[:8]}: {", ".join(newer[:6])}. Review again, then  {how}'
-    return ''
+    # What main brought in since the review. A file the branch had not changed must be main's copy (a merge that keeps the old one, or drops a new
+    # file, does not show in the diff from the reviewed commit). A file BOTH sides changed needs a review, however the merge came out.
+    both = []
+    if base and merged and base != merged:
+        mine = set(changed(base, old))
+        for f in changed(base, merged):
+            if is_record(f) or merged_lines_ok(old, base, merged, f, head) or f in newer: continue
+            if f in mine:
+                if blob(old, f) != blob(merged, f) or blob(head, f) != blob(merged, f): both.append(f)
+            elif blob(head, f) != blob(merged, f): newer.append(f)
+    why = []
+    if newer: why.append(f'code changed after the reviewed commit {old[:8]}: {", ".join(newer[:6])}')
+    if both: why.append(f'changed both on main and on this branch since the review: {", ".join(both[:6])}')
+    return f'no fresh review: {"; ".join(why)}. Review again, then  {how}' if why else ''
+
+
+def train_problem(manifest, head='HEAD'):
+    """-> '' when HEAD is main plus exactly reviewed branches (Albert, 23 Dec 2026 20:28 ET: "Yes, ship in batches (Recommended)"; scripts/ship_train.sh).
+    MANIFEST: one "branch commit" per line, in the order merged. Every branch's recorded review must cover its commit, no code file may be changed by
+    two of them or by one of them and main, and every code file of HEAD must be main's copy or the one branch's copy that changed it."""
+    try: rows = [l.split() for l in open(manifest).read().splitlines() if l.strip()]
+    except OSError as e: return f'the train list {manifest} cannot be read: {e}'
+    if not rows or any(len(r) != 2 for r in rows): return f'the train list {manifest} must hold one "branch commit" per line'
+    merged = git('merge-base', head, main_ref(), check=False)
+    if not merged: return 'the train does not start from main'
+    owner, lines, problems = {}, {}, []
+    for branch, sha in rows:
+        why = review_problem(branch, head=sha)
+        if why: problems.append(f'{branch}: {why}'); continue
+        if git('merge-base', '--is-ancestor', sha, head, check=False) is None: problems.append(f'{branch}: {sha[:8]} is not in the train'); continue
+        base = git('merge-base', sha, merged)
+        for f in changed(base, sha):
+            if is_record(f): continue
+            if f in MERGE_LINES:
+                lines[f] = union_lines(lines.get(f, file_lines(merged, f)), file_lines(base, f), file_lines(sha, f))
+                if lines[f] is None: problems.append(f'{branch}: removes or changes a line of {f}'); lines[f] = file_lines(merged, f)
+                continue
+            if f in owner: problems.append(f'{f} is changed by both {owner[f][0]} and {branch}')
+            elif blob(merged, f) != blob(base, f) and blob(sha, f) != blob(merged, f): problems.append(f'{branch}: {f} changed both on main and on the branch')
+            owner[f] = (branch, sha)
+    if problems: return 'the train is not covered by the reviews: ' + '; '.join(problems[:6])
+    for f, (branch, sha) in owner.items():
+        if blob(head, f) != blob(sha, f): problems.append(f'{f} differs from what was reviewed on {branch}')
+    for f, want in lines.items():
+        if file_lines(head, f) != want: problems.append(f'{f} is not main\'s lines plus the branches\' own lines')
+    for f in changed(merged, head):
+        if not is_record(f) and f not in owner and f not in lines: problems.append(f'{f} was changed in the train itself')
+    return 'the train is not covered by the reviews: ' + '; '.join(problems[:6]) if problems else ''
 
 
 def cmd_ship_review(a):
@@ -470,7 +565,7 @@ def cmd_ship_review(a):
         return
     with registry(write=False):
         head = git('rev-parse', 'HEAD')
-        why = review_problem(a.branch)
+        why = train_problem(a.train) if a.train else review_problem(a.branch)
     if why:
         logp = os.path.join(store(), 'log.jsonl')      # --resume of a commit whose skip was logged by the run that opened the pull request
         skipped = os.path.isfile(logp) and any(f'"ship-without-review"' in l and head in l and json.loads(l).get('branch') == a.branch for l in open(logp))
@@ -579,6 +674,11 @@ def cmd_hook_commit(a):
             if row['read_only']: raise Refused(f'{who} is read-only and never commits')
             if row['worktree'] != top: raise Refused(f'stray commit: {who} works in {row["worktree"]}, not in {top}')
         staged = [f for f in git('diff', '--cached', '--name-only', '--no-renames', '-z').split('\0') if f]
+        # A merge of main (scripts/merge_main.sh): main's own copies, record pages and pure line unions are not the committer's edits.
+        theirs = git('rev-parse', '-q', '--verify', 'MERGE_HEAD^{commit}', check=False)
+        if theirs and git('merge-base', '--is-ancestor', theirs, main_ref(), check=False) is not None:
+            base = git('merge-base', 'HEAD', theirs)
+            staged = [f for f in staged if not (blob('', f) == blob(theirs, f) or is_record(f) or merged_lines_ok('HEAD', base, theirs, f, ''))]
         for f in staged:
             if any(fnmatch.fnmatch(f, p) for p in RECORDS): continue
             if f in APPEND_ONLY_RECORDS and appended_only('HEAD', f, ''): continue
@@ -608,7 +708,7 @@ def main(argv=None):
     add('report', cmd_report, A('id'), A('file'))
     add('evidence', cmd_evidence, A('id', nargs='?'), A('--cite'))
     add('reviewed', cmd_reviewed, A('branch'), A('report'), A('commit'))
-    add('ship-review', cmd_ship_review, A('branch'), A('--no-review-check'))
+    add('ship-review', cmd_ship_review, A('branch'), A('--no-review-check'), A('--train'))
     add('ship-acquire', cmd_ship_acquire, A('branch'), A('pid', type=int))
     add('ship-phase', cmd_ship_phase, A('branch'), A('phase'))
     add('ship-holds', cmd_ship_holds, A('branch'), A('pid', type=int))
