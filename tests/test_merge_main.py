@@ -11,14 +11,16 @@ def check(name, cond, detail=''):
 def env(**x):
     e = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_', 'AGENTS_', 'SHIP_'))}
     e.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t', PYTHONDONTWRITEBYTECODE='1'); e.update(x)
-    return e
+    return {k: v for k, v in e.items() if v is not None}
 
 def sh(cwd, *a, **x): return subprocess.run(list(a), cwd=cwd, env=env(**x), capture_output=True, text=True, timeout=120)
 
 COSTS, ROUNDS = 'sessions/costs.csv', 'ops/fix_rounds.csv'
 # the stand-in generators: the board lists the .txt files of items/, the rules view likewise
 GEN = {'rules.py': "import pathlib\npathlib.Path('channel/CURRENT_RULES.md').write_text(''.join(sorted(p.name + '\\n' for p in pathlib.Path('items').glob('*'))))\n",
-       'state.py': "import pathlib\npathlib.Path('content/BOARD.md').write_text(''.join(sorted(p.name + '\\n' for p in pathlib.Path('items').glob('*'))))\n",
+       'state.py': "import pathlib, subprocess, sys\nif pathlib.Path('break-generator').exists(): sys.exit('generator broke')\n"
+                   "pathlib.Path('content/BOARD.md').write_text(''.join(sorted(p.name + '\\n' for p in pathlib.Path('items').glob('*'))))\n"
+                   "pathlib.Path('learning/QUEUE.md').write_text(subprocess.run(['git', 'branch', '--show-current'], capture_output=True, text=True).stdout)\n",
        'learn.py': ''}
 
 
@@ -34,7 +36,7 @@ class Box:
         shutil.copy(ROOT / '.gitattributes', self.w / '.gitattributes')
         self.put('.gitignore', '__pycache__/\n'); self.put(COSTS, 'h\nbase\n'); self.put(ROUNDS, 'h\nr0\n'); self.put('code.py', 'a = 1\n')
         self.put('memory/MEMORY.md', '# M\n- 2026-01-01 old lesson\n- 2026-01-02 kept\n'); self.put('memory/ARCHIVE.md', '# A\n')
-        self.put('items/base', 'x'); self.put('content/BOARD.md', 'base\n'); self.put('channel/CURRENT_RULES.md', 'base\n')
+        self.put('items/base', 'x'); self.put('content/BOARD.md', 'base\n'); self.put('channel/CURRENT_RULES.md', 'base\n'); self.put('learning/QUEUE.md', '')
         self.save('base'); self.g('remote', 'add', 'origin', str(self.td / 'o.git')); self.g('push', '-q', 'origin', 'main'); self.g('switch', '-q', '-c', 'feat/x')
 
     def g(self, *a):
@@ -45,7 +47,16 @@ class Box:
     def save(self, m): self.g('add', '-A'); self.g('commit', '-qm', m)
     def on_main(self, fn):
         self.g('switch', '-q', 'main'); fn(); self.save('main moves'); self.g('push', '-q', 'origin', 'main'); self.g('switch', '-q', 'feat/x')
-    def merge(self, *a): return sh(self.w, 'bash', 'scripts/merge_main.sh', *a)
+    def merge(self, *a, **x): return sh(self.w, 'bash', 'scripts/merge_main.sh', *a, **x)
+    def head(self): return self.g('rev-parse', 'HEAD').strip()
+    def untouched(self, head):
+        return (self.head() == head and self.g('status', '--porcelain', '--untracked-files=no') == '' and len(self.g('worktree', 'list').splitlines()) == 1
+                and not list((self.w / '.git').glob('merge_main_*')) and sh(self.w, 'git', 'rev-parse', '-q', '--verify', 'MERGE_HEAD').returncode != 0)
+    def wrap(self, when, then, do='exec'):
+        """A git on PATH that runs the shell lines THEN once, when its arguments hold WHEN."""
+        d = self.td / 'bin'; d.mkdir(exist_ok=True); real = shutil.which('git')
+        (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *{when}*) if [ ! -e {d}/done ]; then touch {d}/done; {then}; fi;; esac\nexec {real} "$@"\n'); (d / 'git').chmod(0o755)
+        return dict(PATH=f'{d}:' + os.environ['PATH'])
     def fp(self): return sh(self.w, 'bash', 'scripts/fingerprint.sh', str(self.w)).stdout.strip()
 
 
@@ -62,95 +73,151 @@ def both_sides(b):
     b.on_main(main)
     return fp
 
+INBOX = 'evals/INBOX.md'
+DEC = 'memory/DECISIONS.md'
+def done(b): shutil.rmtree(b.td, ignore_errors=True)
+def parents(b, rev): return b.g('rev-list', '--parents', '-n', '1', rev).split()[1:]
+
 b = Box(); fp = both_sides(b)
-r = b.merge()
+r = b.merge(GIT_AUTHOR_NAME=None, GIT_AUTHOR_EMAIL=None)
 check('one command merges main with conflicts in generated pages', r.returncode == 0 and b.g('status', '--porcelain', '--untracked-files=no') == '', r.stdout + r.stderr)
 check("cost rows: main's first, then the branch's", b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', b.read(COSTS))
 check("fix-round rows: main's first, then the branch's", b.read(ROUNDS) == 'h\nr0\nmain-round\nmine-round\n', b.read(ROUNDS))
-check('generated pages are rebuilt from both sides', b.read('content/BOARD.md') == 'base\nmine\ntheirs\n' == b.read('channel/CURRENT_RULES.md'), b.read('content/BOARD.md'))
+check('generated pages are rebuilt from both sides, in this tree on this branch', b.read('content/BOARD.md') == 'base\nmine\ntheirs\n' and b.read('learning/QUEUE.md') == 'feat/x\n', b.read('content/BOARD.md') + b.read('learning/QUEUE.md'))
 check('MEMORY guard: an archived line the union merge brought back is dropped, the branch line stays',
       'old lesson' not in b.read('memory/MEMORY.md') and '2026-01-03 mine' in b.read('memory/MEMORY.md'), b.read('memory/MEMORY.md'))
-check('it is one merge commit holding main', len(b.g('rev-list', '--parents', '-n', '1', 'HEAD').split()) == 3 and 'main-cost' in b.g('show', 'origin/main:' + COSTS))
+m = b.g('rev-parse', 'HEAD~1').strip()
+check("two commits: the merge carries main's generated pages, the generated pages follow", len(parents(b, m)) == 2 and len(parents(b, 'HEAD')) == 1
+      and b.g('show', m + ':content/BOARD.md') == 'base\ntheirs\n' and b.g('show', m + ':learning/QUEUE.md') == '', r.stdout)
+log = b.g('log', '-1', '--format=%an|%ae|%B', m)
+check('the merge commit is authored, signed off and marked the standard way', log.startswith('Claude|noreply@anthropic.com|') and '[skip ci]' in log and 'Co-Authored-By: Claude' in log, log)
 carried = b.read('learning/carried/feat-x.txt')
 check('a retro that covered the work before the merge still covers it', f'{fp} {b.fp()}' in carried.splitlines(), f'{fp} {b.fp()} / {carried!r}')
-r = b.merge(); check('a second run has nothing to do', r.returncode == 0 and 'nothing to do' in r.stdout, r.stdout + r.stderr)
-shutil.rmtree(b.td, ignore_errors=True)
+check('no scratch tree or record is left', len(b.g('worktree', 'list').splitlines()) == 1 and not list((b.w / '.git').glob('merge_main_*')), b.g('worktree', 'list'))
+head0 = b.head(); r = b.merge(); check('a second run has nothing to do', r.returncode == 0 and 'nothing to merge' in r.stdout and b.head() == head0, r.stdout + r.stderr)
+r = b.merge('--verify'); check('and the check of the finished merge passes', r.returncode == 0 and 'checked 1 merge' in r.stdout, r.stdout + r.stderr)
+done(b)
 
-# a code conflict is left to the human; the record files are already settled; --continue finishes
-b = Box(); b.put('code.py', 'a = 3\n'); b.add(COSTS, 'mine-cost'); b.save('mine')
-b.on_main(lambda: (b.put('code.py', 'a = 2\n'), b.add(COSTS, 'main-cost')))
-r = b.merge()
-check('a code conflict stops and names the file only', r.returncode == 1 and 'code.py' in r.stderr and 'costs.csv' not in r.stderr, r.stderr)
-b.put('code.py', 'a = 23\n'); b.g('add', 'code.py'); r = b.merge('--continue')
-check('--continue commits it, the rows in order', r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr + b.read(COSTS))
-shutil.rmtree(b.td, ignore_errors=True)
+# every line file the branch changed is rebuilt, also when git merged it cleanly in its own order
+b = Box(); b.put(DEC, 'D\none\ntwo\nthree\nfour\nfive\n'); b.save('d'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+b.put(DEC, 'D\nmine\none\ntwo\nthree\nfour\nfive\n'); b.save('mine'); b.on_main(lambda: b.add(DEC, 'main')); r = b.merge()
+check("a clean text merge still ends with main's lines first", r.returncode == 0 and b.read(DEC) == 'D\none\ntwo\nthree\nfour\nfive\nmain\nmine\n', r.stdout + r.stderr + b.read(DEC)); done(b)
 
-# a branch that rewrote an old row is not "fixed" by the helper
-b = Box(); b.put(COSTS, 'h\nCHANGED\n'); b.save('rewrite'); b.on_main(lambda: b.add(COSTS, 'main-cost'))
-r = b.merge()
-check('a rewritten history line is left to a human, never merged away', r.returncode == 1 and COSTS in r.stderr, r.stdout + r.stderr)
-shutil.rmtree(b.td, ignore_errors=True)
+# lines are bytes; no newline at the end glues nothing; identical lines are counted
+b = Box(); b.put(COSTS, 'h\nbase\ntwice\ntwice\ncaf\u00e9'); (b.w / COSTS).write_bytes(b'h\nbase\ntwice\ntwice\ncaf\xe9'); b.save('mine'); b.on_main(lambda: b.put(COSTS, 'h\nbase\nmain')); r = b.merge()
+check('bytes are kept, rows are not glued, identical rows are both kept', r.returncode == 0 and (b.w / COSTS).read_bytes() == b'h\nbase\nmain\ntwice\ntwice\ncaf\xe9\n', r.stdout + r.stderr + repr((b.w / COSTS).read_bytes())); done(b)
+b = Box(); (b.w / COSTS).write_bytes(b'h\r\nbase\r\nmine\r\n'); b.save('mine'); b.on_main(lambda: b.add(COSTS, 'main')); head0 = b.head(); r = b.merge()
+check('CR line endings are refused by name', r.returncode == 1 and COSTS in r.stderr and 'CR line endings' in r.stderr and b.untouched(head0), r.stdout + r.stderr); done(b)
 
-# a builder (leases) can commit the merge: main's files and record unions are not its edits
-b = Box(); both_sides(b); b.g('switch', '-q', 'main'); wt = b.td / 'wt'; b.g('worktree', 'add', '-q', str(wt), 'feat/x')
-reg = sh(b.w, sys.executable, 'scripts/agents.py', 'register', 'b1', '--role', 'builder', '--parent', 'main-x', '--worktree', str(wt), '--area', 'feature.py')
-hook = b.w / '.git/hooks/pre-commit'; hook.parent.mkdir(exist_ok=True); hook.write_text('#!/bin/sh\nexec python3 scripts/agents.py hook-commit\n'); hook.chmod(0o755)
-b.g('config', 'core.hooksPath', str(hook.parent))
-r = sh(wt, 'bash', 'scripts/merge_main.sh', AGENT_ID='b1')
-if reg.returncode == 0:
-    # MEMORY.md changed on both sides is not main's copy and no proven line order: it needs its lease; every other page of the merge passes
-    check('a page changed on both sides is named and needs its lease', r.returncode == 1 and 'memory/MEMORY.md is outside what b1 holds' in r.stderr, r.stdout + r.stderr)
-    sh(b.w, sys.executable, 'scripts/agents.py', 'lease', 'b1', 'memory/MEMORY.md'); r = sh(wt, 'bash', 'scripts/merge_main.sh', '--continue', AGENT_ID='b1')
-    check("a builder's merge of main then passes the lease check", r.returncode == 0, r.stdout + r.stderr)
-    (wt / 'code.py').write_text('a = 9\n'); sh(wt, 'git', 'add', '-A'); r = sh(wt, 'git', 'commit', '-qm', 'outside', AGENT_ID='b1')
-    check('the lease check still refuses a file outside its lease', r.returncode != 0 and 'outside what b1 holds' in r.stdout + r.stderr, r.stdout + r.stderr)
-else: check('registering the stand-in builder', False, reg.stdout + reg.stderr)
-shutil.rmtree(b.td, ignore_errors=True)
-# during a merge of main a builder may not delete a branch-only file, or edit the answers file, outside its lease
-for what in ('delete', 'asks'):
-    b = Box(); b.put('theirs.py', 't\n'); b.put('ops/asks.yaml', 'a\n'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n'))
-    b.g('switch', '-q', 'main'); wt = b.td / 'wt'; b.g('worktree', 'add', '-q', str(wt), 'feat/x')
-    sh(b.w, sys.executable, 'scripts/agents.py', 'register', 'b1', '--role', 'builder', '--parent', 'main-x', '--worktree', str(wt), '--area', 'feature.py')
-    hook = b.w / '.git/hooks/pre-commit'; hook.parent.mkdir(exist_ok=True); hook.write_text('#!/bin/sh\nexec python3 scripts/agents.py hook-commit\n'); hook.chmod(0o755)
-    b.g('config', 'core.hooksPath', str(hook.parent))
-    sh(wt, 'git', 'fetch', '-q', 'origin'); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main')
-    if what == 'delete': sh(wt, 'git', 'rm', '-q', 'theirs.py')
-    else: (wt / 'ops/asks.yaml').write_text('b\n'); sh(wt, 'git', 'add', 'ops/asks.yaml')
-    r = sh(wt, 'git', 'commit', '-qm', 'm', AGENT_ID='b1')
-    check(f'a merge does not let a builder {what} outside its lease', r.returncode != 0 and 'outside what b1 holds' in r.stdout + r.stderr, r.stdout + r.stderr)
-    shutil.rmtree(b.td, ignore_errors=True)
-shutil.rmtree(b.td, ignore_errors=True)
+# the inbox: main settles a row in place while the branch adds one
+b = Box(); b.put(INBOX, 'h\nrow1 open\n'); b.save('i'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+b.add(INBOX, 'mine-inbox'); b.save('mine'); b.on_main(lambda: b.put(INBOX, 'h\nrow1 done\nmain-inbox\n')); r = b.merge()
+check("the inbox takes main's settled rows and the branch's new ones", r.returncode == 0 and b.read(INBOX) == 'h\nrow1 done\nmain-inbox\nmine-inbox\n', r.stdout + r.stderr + b.read(INBOX)); done(b)
 
-# committing a review log or debt row after the retro does not stale it
-b = Box(); before = b.fp()
-for p in (ROUNDS, 'ops/review_debt.csv', 'docs/reviews/r.md', 'sessions/costs.csv', 'content/BOARD.md'): b.add(p, 'row')
-b.save('records'); check('record files (review logs, debt, costs, board) do not change the retro fingerprint', b.fp() == before, f'{before} {b.fp()}')
-b.put('code.py', 'a = 5\n'); check('a code change does', b.fp() != before)
-shutil.rmtree(b.td, ignore_errors=True)
+# a real conflict or a rewritten row changes nothing
+b = Box(); b.put('code.py', 'a = 3\n'); b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: (b.put('code.py', 'a = 2\n'), b.add(COSTS, 'main-cost'))); head0 = b.head(); r = b.merge()
+check('a code conflict changes nothing and names the file and --verify', r.returncode == 1 and 'code.py' in r.stderr and 'costs.csv' not in r.stderr and '--verify' in r.stderr and b.untouched(head0), r.stdout + r.stderr); done(b)
+b = Box(); b.put(COSTS, 'h\nCHANGED\n'); b.save('rewrite'); b.on_main(lambda: b.add(COSTS, 'main-cost')); head0 = b.head(); r = b.merge()
+check('a rewritten history line is left to a human, never merged away', r.returncode == 1 and COSTS in r.stderr and b.untouched(head0), r.stdout + r.stderr); done(b)
+b = Box(); b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: b.add(COSTS, 'main-cost')); b.put('code.py', 'half\n'); head0 = b.head(); r = b.merge()
+check('an uncommitted change is refused at the start', r.returncode == 1 and 'uncommitted' in r.stderr and b.head() == head0, r.stdout + r.stderr); done(b)
 
-# cut off before the line files were settled (the same state as a plain git merge): --continue settles them before it commits
-def rows_both(b):
-    b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: b.add(COSTS, 'main-cost')); b.g('fetch', '-q', 'origin')
-b = Box(); rows_both(b); b.g('merge', '-q', '--no-commit', '--no-ff', 'origin/main'); r = b.merge('--continue')
-check("after a cut-off merge, --continue commits main's rows first", r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr + b.read(COSTS))
-shutil.rmtree(b.td, ignore_errors=True)
-# a merge already committed in git's order is repaired by a re-run, not called "nothing to do"
-b = Box(); rows_both(b); b.g('merge', '-q', '--no-edit', 'origin/main'); r = b.merge()
-check('a finished merge with the lines in the wrong order is repaired by a re-run', r.returncode == 0 and 'repaired' in r.stdout and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n'
-      and b.g('status', '--porcelain', '--untracked-files=no') == '', r.stdout + r.stderr + b.read(COSTS))
-r = b.merge(); check('and then there is nothing to do', 'nothing to do' in r.stdout, r.stdout + r.stderr)
-shutil.rmtree(b.td, ignore_errors=True)
-# a rewritten line the tool stopped on is not committed untouched by --continue
-b = Box(); b.put(COSTS, 'h\nCHANGED\n'); b.save('rewrite'); b.on_main(lambda: b.add(COSTS, 'main-cost')); b.merge(); b.g('add', '-A'); r = b.merge('--continue')
-check('--continue does not commit a rewritten history line', r.returncode == 1 and COSTS in r.stderr, r.stdout + r.stderr)
-shutil.rmtree(b.td, ignore_errors=True)
-
-# files that were lying in the folder before the merge stay untracked
-b = Box(); both_sides(b); stray = ('sessions/active/other-chat.md', 'evals/tmp_probe.py', 'memory/scratch.md', 'learning/notes.txt')
+# files lying in the folder stay untracked
+b = Box(); both_sides(b); stray = ('sessions/active/other-chat.md', 'evals/tmp_probe.py', 'memory/scratch.md', 'learning/notes.txt', 'code.py.orig')
 for p in stray: b.put(p, 'x\n')
 r = b.merge(); left = b.g('ls-files', '-o', '--exclude-standard').split()
-check("another chat's untracked files are not swept into the merge commit", r.returncode == 0 and all(p in left for p in stray), r.stdout + r.stderr + str(left))
-shutil.rmtree(b.td, ignore_errors=True)
+check("another chat's untracked files are not swept into either commit", r.returncode == 0 and all(p in left for p in stray), r.stdout + r.stderr + str(left)); done(b)
+
+# somebody edits or commits while the merge is being built
+def plain(b):
+    b.put('other.py', 'o = 1\n'); b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: b.add(COSTS, 'main-cost'))
+b = Box(); plain(b); head0 = b.head(); r = b.merge(**b.wrap('" commit-tree "', f'echo half > {b.w}/other.py'))
+check('a tracked file edited during the build: nothing changes and it is not committed', r.returncode == 1 and 'changed while' in r.stderr and b.head() == head0 and b.read('other.py') == 'half\n', r.stdout + r.stderr); done(b)
+git = shutil.which('git'); commit = lambda b: f'cd {b.w} && {git} commit -q --allow-empty -m second-run'
+b = Box(); plain(b); r = b.merge(**b.wrap('" commit-tree "', commit(b)))
+check('a commit made during the build: nothing changes', r.returncode == 1 and 'changed while' in r.stderr and b.g('log', '-1', '--format=%s').strip() == 'second-run', r.stdout + r.stderr); done(b)
+b = Box(); plain(b); r = b.merge(**b.wrap('" --ff-only "', commit(b)))
+check('two runs at once: the fast-forward of the slower one is refused', r.returncode == 1 and 'could not be moved' in r.stderr and b.g('log', '-1', '--format=%s').strip() == 'second-run'
+      and b.g('status', '--porcelain', '--untracked-files=no') == '', r.stdout + r.stderr); done(b)
+
+# main moves on, and another copy fetches it, while this run works
+b = Box(); plain(b)
+c = b.td / 'c'; sh(b.td, git, 'clone', '-q', str(b.td / 'o.git'), str(c))
+r = b.merge(**b.wrap('" commit-tree "', f'cd {c} && echo later >> {COSTS} && {git} -c user.name=t -c user.email=t@t commit -qam later && {git} push -q origin main && cd {b.w} && {git} fetch -q origin'))
+check('a main that moved on meanwhile is no error', r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr); done(b)
+
+# killed or failed after the branch moved: a good merge, and a re-run finishes the pages
+b = Box(); both_sides(b); b.add('.git/info/exclude', 'break-generator'); b.put('break-generator', ''); r = b.merge()
+check('a failing generator leaves a committed merge and says so', r.returncode == 1 and 'generator broke' in r.stderr and 'committed and good' in r.stderr and len(parents(b, 'HEAD')) == 2, r.stdout + r.stderr)
+(b.w / 'break-generator').unlink(); b.g('checkout', '-q', '--', '.'); b.add('code.py', 'x = 1'); r = b.merge()
+check('a file of yours changed meanwhile is named, not committed', r.returncode == 1 and 'code.py' in r.stderr and len(parents(b, 'HEAD')) == 2, r.stdout + r.stderr)
+b.g('checkout', '-q', '--', 'code.py'); r = b.merge()
+check('the re-run commits the generated pages', r.returncode == 0 and 'nothing to merge' in r.stdout and b.read('content/BOARD.md') == 'base\nmine\ntheirs\n' and b.g('status', '--porcelain', '--untracked-files=no') == ''
+      and b.read('learning/carried/feat-x.txt') != '', r.stdout + r.stderr); done(b)
+
+# leftovers of a killed run are removed; a live run's and a foreign folder are not
+b = Box(); plain(b); tmp = pathlib.Path(tempfile.mkdtemp(prefix='merge-main-')); keep = b.td / 'keep'; keep.mkdir(); live = pathlib.Path(tempfile.mkdtemp(prefix='merge-main-'))
+b.g('worktree', 'add', '-q', '--detach', str(tmp / 'wt'))
+(b.w / '.git/merge_main_scratch.999999999').write_text(str(tmp)); (b.w / '.git/merge_main_scratch.999999998').write_text(str(keep)); (b.w / f'.git/merge_main_scratch.{os.getpid()}').write_text(str(live))
+r = b.merge()
+check('a dead run is swept, a live one and a folder that is not ours stay', r.returncode == 0 and not tmp.exists() and keep.exists() and live.exists() and len(b.g('worktree', 'list').splitlines()) == 1, r.stdout + r.stderr); shutil.rmtree(live); done(b)
+
+# fetch: a failure is named; --offline says what it merges; a hung remote is cut off
+b = Box(); plain(b); b.g('fetch', '-q', 'origin'); head0 = b.head(); b.g('remote', 'set-url', 'origin', str(b.td / 'gone.git')); r = b.merge()
+check('origin unreachable is refused and named', r.returncode == 1 and 'nothing was merged' in r.stderr and 'gone.git' in r.stderr and b.head() == head0, r.stdout + r.stderr)
+sha = b.g('rev-parse', '--short', 'origin/main').strip(); r = b.merge('--offline')
+check('--offline merges the main already here and says which', r.returncode == 0 and '--offline' in r.stdout and sha in r.stdout and 'main-cost' in b.read(COSTS), r.stdout + r.stderr); done(b)
+b = Box(); plain(b); head0 = b.head(); e = b.wrap('" fetch "', 'sleep 30')
+r = sh(b.w, sys.executable, '-c', "import sys; sys.path.insert(0, 'scripts'); import merge_main as m; m.NET_SECONDS = 2; sys.exit(m.main([]))", **e)
+check('a hung fetch is cut off and nothing changes', r.returncode == 1 and 'took more than 2 s' in r.stderr and b.head() == head0, r.stdout + r.stderr); done(b)
+
+# a clone whose fetch settings leave main out still takes the new main; a tag named origin/main steers nothing
+b = Box(); plain(b); b.g('update-ref', 'refs/remotes/origin/main', 'HEAD~1'); b.g('config', 'remote.origin.fetch', '+refs/heads/feat/*:refs/remotes/origin/feat/*'); b.g('tag', 'origin/main', 'HEAD'); r = b.merge()
+check('main is fetched and read by its full name', r.returncode == 0 and 'main-cost' in b.read(COSTS), r.stdout + r.stderr); done(b)
+
+# no common commit: refused with the command that deepens
+b = Box(); plain(b); b.g('switch', '-q', '--orphan', 'new'); b.put('z', 'z'); b.save('z'); b.g('push', '-qf', 'origin', 'new:main'); b.g('switch', '-q', 'feat/x'); head0 = b.head(); r = b.merge()
+check('no merge base is a refusal that says how to deepen', r.returncode == 1 and 'git fetch --unshallow origin' in r.stderr and b.head() == head0, r.stdout + r.stderr); done(b)
+
+# train: the train's lines first; a member that conflicts changes nothing
+b = Box(); b.g('switch', '-q', '-c', 'train/t', 'main'); b.add(COSTS, 'first-member'); b.save('a'); b.g('switch', '-q', '-c', 'm', 'main'); b.add(COSTS, 'second-member'); b.save('b'); b.g('switch', '-q', 'train/t')
+r = b.merge('--from', 'm', '--train')
+check("train: later members' rows follow earlier ones, and no [skip ci]", r.returncode == 0 and b.read(COSTS) == 'h\nbase\nfirst-member\nsecond-member\n' and '[skip ci]' not in b.g('log', '--format=%B', 'main..HEAD'), r.stdout + r.stderr + b.read(COSTS))
+b.g('switch', '-q', '-c', 'n', 'main'); b.put('code.py', 'a = 7\n'); b.save('n'); b.g('switch', '-q', 'train/t'); b.put('code.py', 'a = 8\n'); b.save('t'); head0 = b.head(); r = b.merge('--from', 'n', '--train')
+check('train: a conflicting member is named and nothing changes', r.returncode == 1 and 'code.py' in r.stderr and b.head() == head0 and b.g('status', '--porcelain', '--untracked-files=no') == '', r.stdout + r.stderr); done(b)
+
+# --verify: a merge made by hand
+def by_hand(spoil, add_back=False):
+    b = Box(); b.put(INBOX, 'h\n'); b.save('i'); b.g('push', '-q', 'origin', 'HEAD:main'); b.g('switch', '-q', 'main'); b.g('pull', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+    b.add(COSTS, 'mine-cost'); b.add(INBOX, 'mine-inbox'); b.put('code.py', 'a = 3\n'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); b.g('fetch', '-q', 'origin')
+    sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main'); b.put('code.py', 'a = 23\n'); spoil(b); b.save('hand merge')
+    return b
+b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.')); r = b.merge('--verify')
+check("--verify names every row lost by taking main's copy, the inbox too", r.returncode == 1 and 'mine-cost' in r.stderr and 'mine-inbox' in r.stderr, r.stdout + r.stderr)
+head0 = b.head(); b.add(COSTS, 'mine-cost'); b.add(INBOX, 'mine-inbox'); b.save('put back'); r = b.merge('--verify')
+check('and passes once the rows are back at the tip', r.returncode == 0 and b.g('status', '--porcelain') == '', r.stdout + r.stderr); done(b)
+b = by_hand(lambda b: (b.w / COSTS).unlink()); r = b.merge('--verify'); check('a line file deleted in the merge is named', r.returncode == 1 and 'mine-cost' in r.stderr and 'base' in r.stderr, r.stdout + r.stderr); done(b)
+b = by_hand(lambda b: None); r = b.merge('--verify'); check('a good hand merge passes', r.returncode == 0 and 'checked 1' in r.stdout, r.stdout + r.stderr); done(b)
+for name in ('docs/x.md', 'code.py'):
+    b = by_hand(lambda b: b.put(name, '<<<<<<< HEAD\na\n=======\nb\n>>>>>>> origin/main\n')); r = b.merge('--verify')
+    check(f'conflict marks left in {name} are refused', r.returncode == 1 and name in r.stderr and 'marks' in r.stderr, r.stdout + r.stderr)
+    b.put(name, 'Title\n=======\nsettled\n'); b.save('settled'); r = b.merge('--verify'); check(f'and an underlined heading is no mark ({name})', r.returncode == 0, r.stdout + r.stderr); done(b)
+# a stacked branch: no parent is on main; a row one side added must stay, a row one side removed stays removed
+def stacked(resolve):
+    b = Box(); b.add(COSTS, 'old-row'); b.save('s'); b.g('switch', '-q', '-c', 'lower'); b.add(COSTS, 'lower-row'); b.save('l'); b.g('switch', '-q', 'feat/x')
+    b.put(COSTS, 'h\nbase\n'); b.add(ROUNDS, 'x'); b.save('removes old-row'); sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'lower'); b.put(COSTS, resolve); b.save('stacked merge'); return b
+b = stacked('h\nbase\n'); r = b.merge('--verify'); check('a stacked merge may not lose the other side\'s row', r.returncode == 1 and 'lower-row' in r.stderr and 'old-row' not in r.stderr, r.stdout + r.stderr); done(b)
+b = stacked('h\nbase\nlower-row\n'); r = b.merge('--verify'); check('and a row removed on purpose stays removed', r.returncode == 0, r.stdout + r.stderr); done(b)
+# the range: a merge already on the remote branch or on main is not judged again, and the push hook refuses a bad one
+b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.')); r = b.merge('--verify', 'HEAD', 'HEAD')
+check('a merge outside the pushed range is not judged', r.returncode == 0 and 'checked 0' in r.stdout, r.stdout + r.stderr)
+(b.w / '.githooks').mkdir()
+for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
+b.g('config', 'core.hooksPath', str(b.w / '.githooks')); r = sh(b.w, 'git', 'push', 'origin', 'feat/x')
+check('the push hook refuses a merge that dropped a row', r.returncode != 0 and 'merge check' in r.stdout + r.stderr and 'mine-cost' in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
+# a shallow clone cut at the merge is not passed unread
+b = by_hand(lambda b: b.g('checkout', 'MERGE_HEAD', '--', '.')); (b.w / '.git/shallow').write_text(b.head() + '\n'); r = b.merge('--verify')
+check('a merge with its parents cut off is refused, not passed', r.returncode == 1 and 'shallow' in r.stderr, r.stdout + r.stderr); done(b)
 
 # a lesson the union merge brings back is dropped before learn.py can archive it a second time
 b = Box(); b.on_main(lambda: b.put('scripts/learn.py', "import pathlib\nm, a = pathlib.Path('memory/MEMORY.md'), pathlib.Path('memory/ARCHIVE.md')\nL = m.read_text().splitlines()\n"
@@ -159,48 +226,25 @@ b.put('memory/MEMORY.md', '# M\n- 2026-01-01 old lesson\n- 2026-01-03 mine\n- 20
 b.on_main(lambda: (b.put('memory/ARCHIVE.md', '# A\n- 2026-01-01 old lesson\n'), b.put('memory/MEMORY.md', '# M\n- 2026-01-02 kept\n')))
 r = b.merge()
 check('no lesson is archived twice', r.returncode == 0 and b.read('memory/ARCHIVE.md').count('old lesson') == 1, r.stdout + r.stderr + b.read('memory/ARCHIVE.md'))
-shutil.rmtree(b.td, ignore_errors=True)
+done(b)
 
-# a clone whose fetch settings leave main out still takes the new main
-b = Box(); b.add(COSTS, 'mine-cost'); b.save('mine'); b.on_main(lambda: b.add(COSTS, 'main-cost'))
-b.g('update-ref', 'refs/remotes/origin/main', 'HEAD~1'); b.g('config', 'remote.origin.fetch', '+refs/heads/feat/*:refs/remotes/origin/feat/*'); r = b.merge()
-check('main is fetched by name', r.returncode == 0 and 'main-cost' in b.read(COSTS), r.stdout + r.stderr)
-shutil.rmtree(b.td, ignore_errors=True)
 
-# a file somebody makes while the conflict is open is left alone and named
-b = Box(); b.put('code.py', 'a = 3\n'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); b.merge()
-b.put('code.py', 'a = 23\n'); b.g('add', 'code.py'); b.put('sessions/active/other-chat.md', 'x\n'); b.put('code.py.orig', 'x\n'); r = b.merge('--continue')
-left = b.g('ls-files', '-o', '--exclude-standard').split()
-check('files made while the conflict was open are not swept in', r.returncode == 0 and {'sessions/active/other-chat.md', 'code.py.orig'} <= set(left) and 'code.py.orig' in r.stdout, r.stdout + r.stderr + str(left))
-shutil.rmtree(b.td, ignore_errors=True)
-# taking main's whole copy of a line file does not lose the branch's rows without a word
-b = Box(); b.add(COSTS, 'mine-cost'); b.put('code.py', 'a = 3\n'); b.save('mine'); b.on_main(lambda: (b.add(COSTS, 'main-cost'), b.put('code.py', 'a = 2\n'))); b.merge()
-b.g('checkout', 'MERGE_HEAD', '--', '.'); r = b.merge('--continue')
-check('--continue stops when a row this branch added is gone', r.returncode == 1 and 'mine-cost' in r.stderr, r.stdout + r.stderr)
-r = b.merge('--continue', '--dropped-ok'); check('and goes on when told it is meant', r.returncode == 0, r.stdout + r.stderr)
-shutil.rmtree(b.td, ignore_errors=True)
-# an earlier hand merge in git's order is put right in the same run, also when main did not touch the file this time
-b = Box(); rows_both(b); b.g('merge', '-q', '--no-edit', 'origin/main'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); r = b.merge()
-check('one run is enough after an earlier hand merge', r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr + b.read(COSTS))
-r = b.merge(); check('the next run changes nothing', 'nothing to do' in r.stdout, r.stdout + r.stderr)
-shutil.rmtree(b.td, ignore_errors=True)
-
-# the same when this merge needed --continue
-b = Box(); rows_both(b); b.g('merge', '-q', '--no-edit', 'origin/main'); b.put('code.py', 'a = 3\n'); b.save('mine code'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); b.merge()
-b.put('code.py', 'a = 23\n'); b.g('add', 'code.py'); r = b.merge('--continue')
-check('--continue also puts an earlier hand merge right', r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr + b.read(COSTS))
-shutil.rmtree(b.td, ignore_errors=True)
-# conflict marks left in a page are not committed
-for name in ('docs/x.md', 'ops/x.yaml'):
-    b = Box(); b.put('code.py', 'a = 3\n'); b.save('mine'); b.on_main(lambda: b.put('code.py', 'a = 2\n')); b.merge(); head = b.g('rev-parse', 'HEAD')
-    b.put('code.py', 'a = 23\n'); b.put(name, '<<<<<<< HEAD\na\n=======\nb\n>>>>>>> origin/main\n'); b.g('add', '-A'); r = b.merge('--continue')
-    check(f'conflict marks left in {name} stop the commit', r.returncode == 1 and name in r.stderr and b.g('rev-parse', 'HEAD') == head, r.stdout + r.stderr)
-    b.put(name, 'Title\n=======\nsettled\n'); b.g('add', '-A'); r = b.merge('--continue'); check(f'and an underlined heading is not a mark ({name})', r.returncode == 0, r.stdout + r.stderr)
-    shutil.rmtree(b.td, ignore_errors=True)
-# origin unreachable: nothing is merged
-b = Box(); b.add(COSTS, 'mine-cost'); b.save('mine'); head = b.g('rev-parse', 'HEAD'); b.g('remote', 'set-url', 'origin', str(b.td / 'gone.git')); r = b.merge()
-check('origin unreachable is refused', r.returncode == 1 and 'nothing was merged' in r.stderr and b.g('rev-parse', 'HEAD') == head, r.stdout + r.stderr)
-shutil.rmtree(b.td, ignore_errors=True)
+# a builder (leases): the tool's merge needs none; a hand merge still passes the hook's exemption
+b = Box(); both_sides(b); b.g('switch', '-q', 'main'); wt = b.td / 'wt'; b.g('worktree', 'add', '-q', str(wt), 'feat/x')
+reg = sh(b.w, sys.executable, 'scripts/agents.py', 'register', 'b1', '--role', 'builder', '--parent', 'main-x', '--worktree', str(wt), '--area', 'feature.py')
+hook = b.w / '.git/hooks/pre-commit'; hook.parent.mkdir(exist_ok=True); hook.write_text('#!/bin/sh\nexec python3 scripts/agents.py hook-commit\n'); hook.chmod(0o755)
+b.g('config', 'core.hooksPath', str(hook.parent))
+sh(b.w, sys.executable, 'scripts/agents.py', 'lease', 'b1', 'learning/QUEUE.md')
+r = sh(wt, 'bash', 'scripts/merge_main.sh', AGENT_ID='b1')
+check("a builder merges main with the tool", reg.returncode == 0 and r.returncode == 0, reg.stderr + r.stdout + r.stderr)
+(wt / 'code.py').write_text('a = 9\n'); sh(wt, 'git', 'add', '-A'); r = sh(wt, 'git', 'commit', '-qm', 'outside', AGENT_ID='b1')
+check('the lease check still refuses a file outside its lease', r.returncode != 0 and 'outside what b1 holds' in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
+# committing a review log or debt row after the retro does not stale it
+b = Box(); before = b.fp()
+for p in (ROUNDS, 'ops/review_debt.csv', 'docs/reviews/r.md', 'sessions/costs.csv', 'content/BOARD.md'): b.add(p, 'row')
+b.save('records'); check('record files (review logs, debt, costs, board) do not change the retro fingerprint', b.fp() == before, f'{before} {b.fp()}')
+b.put('code.py', 'a = 5\n'); check('a code change does', b.fp() != before)
+done(b)
 
 # the lease exemption for a merge of main: only what is exactly main's, by the full ref name, and nothing on any doubt
 def builder_box():
@@ -225,7 +269,7 @@ for moved in ('theirs.py', 'other.py'):
     b = builder_box(); b.on_main(lambda: b.put('theirs.py', 't2\n')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main'); sh(wt, 'git', 'update-index', '--chmod=+x', moved)
     refused(f'a mode-only change is not main\'s copy ({moved})', b, wt, moved)
 # L3
-b = builder_box(); old = b.g('rev-parse', 'main'); b.on_main(lambda: b.put('theirs.py', 't2\n')); b.g('fetch', '-q', 'origin'); b.g('merge', '-q', '--no-edit', 'origin/main')
+b = builder_box(); old = b.g('rev-parse', 'main').strip(); b.on_main(lambda: b.put('theirs.py', 't2\n')); b.g('fetch', '-q', 'origin'); b.g('merge', '-q', '--no-edit', 'origin/main')
 wt = as_builder(b); pathlib.Path(wt, sh(wt, 'git', 'rev-parse', '--git-path', 'MERGE_HEAD').stdout.strip()).write_text(old + '\n'); (wt / 'theirs.py').write_text('t\n'); sh(wt, 'git', 'add', 'theirs.py')
 refused('a hand-written MERGE_HEAD naming old main reverts nothing', b, wt, 'theirs.py')
 # a record page settled any other way than main's lines then ours needs its lease
@@ -235,8 +279,21 @@ refused('a record page rewritten during a merge needs its lease', b, wt, 'memory
 # main's own change and main's own deletion still need none
 b = builder_box(); b.on_main(lambda: (b.put('theirs.py', 't2\n'), (b.w / 'other.py').unlink())); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
 r = sh(wt, 'git', 'commit', '-qm', 'm', AGENT_ID='b1'); check("main's change and deletion need no lease", r.returncode == 0, r.stdout + r.stderr); shutil.rmtree(b.td, ignore_errors=True)
-# a local ref of that name: merge_main stops and says so
-b = Box(); b.g('tag', 'origin/main', 'HEAD'); r = b.merge()
-check('merge_main refuses while a local ref is named origin/main', r.returncode == 1 and 'named origin/main' in r.stderr, r.stdout + r.stderr); shutil.rmtree(b.td, ignore_errors=True)
-
+# git failing while a line file is read inside the hook: no exemption
+b = builder_box(); b.on_main(lambda: b.add('memory/ARCHIVE.md', 'main')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
+(wt / 'memory/ARCHIVE.md').write_text('forged\n'); sh(wt, 'git', 'add', '-A'); d = b.td / 'bin'; d.mkdir(); (d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *" show "*|*" cat-file "*) exit 128;; esac\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
+r = sh(wt, sys.executable, 'scripts/agents.py', 'hook-commit', AGENT_ID='b1', PATH=f'{d}:' + os.environ['PATH'])
+check('git failing while a line file is read earns no exemption', r.returncode != 0 and 'outside what b1 holds' in r.stdout + r.stderr, r.stdout + r.stderr); done(b)
+# a CR or a blank line added to a record page is a difference
+for extra in ('main\r\n', 'main\n\n'):
+    b = builder_box(); b.on_main(lambda: b.add('memory/ARCHIVE.md', 'main')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
+    (wt / 'memory/ARCHIVE.md').write_bytes(('# A\n' + extra).encode()); sh(wt, 'git', 'add', 'memory/ARCHIVE.md')
+    refused(f'a record page with {extra!r} needs its lease', b, wt, 'memory/ARCHIVE.md')
+# MERGE_HEAD must be exactly one commit, on main's first-parent line
+for what in ('two commits', 'a commit off the first-parent line'):
+    b = builder_box(); b.g('switch', '-q', 'main'); b.g('switch', '-q', '-c', 'side'); b.put('theirs.py', 'side\n'); b.save('side'); side = b.head()
+    b.g('switch', '-q', 'main'); b.put('other.py', 'o2\n'); b.save('m'); b.g('merge', '-q', '--no-ff', '--no-edit', '-X', 'theirs', 'side'); b.g('push', '-q', 'origin', 'main'); tip = b.head(); b.g('switch', '-q', 'feat/x')
+    wt = as_builder(b); mh = pathlib.Path(wt, sh(wt, 'git', 'rev-parse', '--git-path', 'MERGE_HEAD').stdout.strip())
+    mh.write_text(f'{tip}\n{side}\n' if what == 'two commits' else side + '\n'); (wt / 'theirs.py').write_text('side\n'); sh(wt, 'git', 'add', 'theirs.py')
+    refused(f'MERGE_HEAD naming {what} earns no exemption', b, wt, 'theirs.py')
 print('\n'.join(fails) if fails else 'merge_main ok'); sys.exit(1 if fails else 0)

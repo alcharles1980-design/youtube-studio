@@ -745,8 +745,15 @@ def merge_of_main(staged):
         index = entries(read('ls-files', '-s', '-z', '--full-name'))
         main = entries(read('ls-tree', '-r', '-z', '--full-tree', theirs))
         base = entries(read('ls-tree', '-r', '-z', '--full-tree', bases[0]))
-        return {f for f in staged if (index.get(f) == main.get(f) != base.get(f))
-                or (f in index and f in main and index[f][0] == main[f][0] and merged_lines_ok('HEAD', bases[0], theirs, f, ''))}
+        head = entries(read('ls-tree', '-r', '-z', '--full-tree', 'HEAD'))
+        def lines(e):      # through read(): a failure ends in "no exemption". Split on newline only, so a CR or a blank line is a difference
+            t = read('cat-file', 'blob', e[1]) if e else ''
+            return (t[:-1] if t.endswith('\n') else t).split('\n') if t else []
+        def in_order(f):
+            if f not in MERGE_LINES or f not in index or f not in main or index[f][0] != main[f][0]: return False
+            want, have = union_lines(lines(main[f]), lines(base.get(f)), lines(head.get(f))), lines(index[f])
+            return want is not None and (have == want or (f in APPEND_ONLY_RECORDS and have[:len(want)] == want))
+        return {f for f in staged if index.get(f) == main.get(f) != base.get(f) or in_order(f)}
     except (OSError, ValueError, IndexError, subprocess.SubprocessError, Refused):
         return set()
 

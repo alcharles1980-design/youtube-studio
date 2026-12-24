@@ -129,6 +129,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   [ "$remote_sha" = "0000000000000000000000000000000000000000" ] || { git cat-file -e "$remote_sha^{commit}" 2>/dev/null && base="$remote_sha"; }
   [ -n "$base" ] || base=$(git merge-base "$local_sha" refs/remotes/origin/main 2>/dev/null || echo "")
   secrets_in "$local_sha" "$base" >>"$LOG" 2>&1 || fail "the secret scan" "git log -p --remerge-diff ${base:+$base..}$local_sha"
+  # a merge made by hand (or by any tool) may not have dropped a line of either side from a record file, or left conflict marks (reads commits only)
+  if [ -f "$HOOKDIR/../scripts/merge_main.py" ]; then
+    ( unset $(git rev-parse --local-env-vars 2>/dev/null); python3 "$HOOKDIR/../scripts/merge_main.py" --verify ${base:+"$base"} "$local_sha" ) >>"$LOG" 2>&1 \
+      || fail "the merge check (a merge in this push dropped a line of one side, or left conflict marks)" "python3 scripts/merge_main.py --verify"
+  fi
   if [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
     echo "pre-push: !!! static checks SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge (the secret scan ran) !!!" >&2; continue
   fi
