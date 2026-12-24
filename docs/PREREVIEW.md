@@ -14,7 +14,7 @@ Exit: **0** ready for review Â· **1** not ready (the lines to fix are printed) Â
 | Check | Blocks when | Where |
 |---|---|---|
 | What is pushed | the commit is not a pushed branch tip, or the work copy on it has uncommitted files (`sessions/costs.csv` aside: the gate writes it) | here |
-| Green on the exact commit | GitHub's `validate` run or the Hugging Face suite is red, or neither is green | here |
+| Green on the exact commit | GitHub's `validate` run or the Hugging Face suite is red, or neither is green (a suite result in the work copy for the same tree also counts) | here |
 | Lint on changed Python lines | a broad `except` that swallows; a network call with no `timeout=`; `subprocess.run` whose exit code is never read | here |
 | Lint on changed shell lines | `\|\| true`; `rc=$?` under `set -e` | here |
 | Listed checks (`checks:` in `ops/prereview.yaml`) | records (`handoff_check.py --before-push`: placeholder next step, stale state or rules view ...); shellcheck 2164, 2155, 2310, 2311 on changed lines | the job |

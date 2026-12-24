@@ -127,8 +127,19 @@ def hub_state(api, sha):
     except Exception as e: return 'unknown', f'the Hugging Face results could not be read ({type(e).__name__}: {str(e)[:100]})'
 
 
-def green(api, sha, url):
-    seen = [github_state(sha, url), hub_state(api, sha)]
+def tree_state(work, sha):
+    """as /home/claude/reviewable.sh: a whole suite that passed, in this work copy, on a commit holding exactly this tree (a commit of records after it changes the tree)"""
+    tree = lambda c: cc.git('rev-parse', '-q', '--verify', f'{c}^{{tree}}').stdout.strip()
+    for f in sorted(pathlib.Path(work).glob('WORK/cloud_checks/checks/*/suite/result.json')):
+        try: r = json.loads(f.read_text())
+        except (OSError, ValueError): continue      # a damaged result proves nothing
+        c = f.parts[-3]
+        if tree(c) == tree(sha) and r.get('ok') is True and not r.get('faults') and r.get('check') == 'suite': return 'green', f'Hugging Face suite PASS on {c[:8]} (same tree)'
+    return 'missing', 'no suite result for this tree here'
+
+
+def green(api, sha, url, work):
+    seen = [github_state(sha, url), hub_state(api, sha), tree_state(work, sha)]
     states = [s for s, _ in seen]
     state = next(s for s in ('red', 'unknown', 'green', 'running', 'missing') if s in states)
     return state, '; '.join(w for _, w in seen)
@@ -191,7 +202,7 @@ def judge(api, o, gate):
     if not changed: raise cc.NoVerdict(f'commit {sha[:12]} changes nothing against {o.base}: nothing to judge')
     tests_map, accept, faults = overrides(sha, base)
     early, early_notes = preflight(o.work, sha); faults += early
-    state, words = green(api, sha, url)
+    state, words = green(api, sha, url, o.work)
     found, listed, unjudged, notes = [], [], [], early_notes
     text = lambda p: cc.git('show', f'{sha}:{p}').stdout
     lines_changed = sum(len(v) for p, v in changed.items() if not p.startswith('tests/') and (p.endswith('.py') or p.endswith('.sh')))

@@ -186,7 +186,10 @@ def test_a_weak_test_is_not_ready_and_the_fix_is_ready():
         B.set('gh', word); rc, out = B.run(strong); expect(rc == want, f'GitHub {word}: rc {rc}, not {want}: {out[-900:]}')
     expect(B.jobs() == n, 'asking again never launches again')
     B.set('hub', 'down'); rc, out = B.run(strong); expect(rc == 2 and 'ready for review' not in out, f'hub unreachable is never ready: rc {rc}: {out[-900:]}')
-    (B.hub / 'hub').unlink(); suite = B.hub / f'checks/{strong}/suite'; suite.mkdir(parents=True)
+    (B.hub / 'hub').unlink(); local = B.r / f'WORK/cloud_checks/checks/{strong}/suite'; local.mkdir(parents=True); (local / 'result.json').write_text('{half')
+    B.set('gh', 'none'); rc, out = B.run(strong); expect(rc == 1, f'a damaged local result proves nothing: rc {rc}: {out[-900:]}')
+    (local / 'result.json').write_text(json.dumps(dict(ok=True, faults=[], check='suite'))); rc, out = B.run(strong); expect(rc == 0 and 'same tree' in out, f'the suite result the work copy holds counts: rc {rc}: {out[-900:]}')
+    shutil.rmtree(local); suite = B.hub / f'checks/{strong}/suite'; suite.mkdir(parents=True)
     (suite / 'result.json').write_text(json.dumps(dict(ok=True, error=None))); B.set('gh', 'none'); rc, out = B.run(strong); expect(rc == 0, f'a green Hugging Face suite counts: rc {rc}: {out[-900:]}')
     (suite / 'result.json').write_text(json.dumps(dict(ok=False, error=None))); B.set('gh', 'success'); rc, out = B.run(strong); expect(rc == 1, f'a red suite beats a green run: rc {rc}')
 
