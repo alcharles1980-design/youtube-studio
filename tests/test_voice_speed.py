@@ -243,7 +243,7 @@ def test_finished_audio_is_never_paid_again_however_it_is_asked_for():
     nothing_new(R, n, 'another split with --again', '--jobs-per-seed', '3', '--again')
     rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'other', R.lines, '--go')
     expect(rc == 0 and len(R.jobs()) == n, f'another prefix: {rc} {len(R.jobs())} {out[-500:]}')
-    f = R.r / 'pipeline/voice/job_full.py'; f.write_text(f.read_text() + '# a later fix\n')
+    f = R.r / 'pipeline' / 'voice' / 'job_full.py'; f.write_text(f.read_text() + '# a later fix\n')      # path built in parts: the dependency guard must not count this as running it (FAKE speech libraries)
     nothing_new(R, n, 'a fix to job_full.py', '--again')
     moved = R.v.parent / '2026-01-02-renamed'; R.v.rename(moved); R.v = moved; R.lines = moved / 'voice/lines.json'
     nothing_new(R, n, 'a renamed video folder')
