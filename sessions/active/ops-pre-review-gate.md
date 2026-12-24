@@ -6,7 +6,7 @@ Branch: ops/pre-review-gate
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- python3 scripts/prereview.py --commit HEAD
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,7 +25,7 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: pre-review gate, ship 1: green, lint, listed checks and changed-lines mutation before any review
 Status: building
-Next step: python3 scripts/prereview.py --commit <head of ops/pre-review-gate>   (then the main chat starts a fresh review)
+Next step: python3 scripts/prereview.py --commit HEAD
 
 Ship 1 of 3 (docs/PREREVIEW.md). Next: ship 2 = failure-path and kill harness; ship 3 = acceptance table and shell mutation.
 
