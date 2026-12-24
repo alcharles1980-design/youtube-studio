@@ -17,8 +17,8 @@ agents = importlib.import_module('agents'); ra = importlib.import_module('review
 
 
 def cli(*a, script='agents.py'): return sh(b.w, sys.executable, f'scripts/{script}', *a)
-def refuses(name, r, words):
-    check(name, r.returncode != 0 and words in r.stderr + r.stdout and 'Traceback' not in r.stderr, f'rc={r.returncode} {r.stdout[-300:]} {r.stderr[-400:]}')
+def refuses(name, r, words, stdout=False):      # a refusal is on stderr; only  review_after.py check / overdue  say it on stdout
+    check(name, r.returncode != 0 and words in (r.stdout if stdout else r.stderr) and 'Traceback' not in r.stderr, f'rc={r.returncode} {r.stdout[-300:]} {r.stderr[-400:]}')
 def raises(name, fn, words):
     try: got = fn()
     except agents.Refused as e: check(name, words in str(e), str(e)); return
@@ -42,7 +42,7 @@ def covered(name='feat/x'): return cli('ship-review', name)
 
 # --- what a record or a plain doc is
 raises('a doc: git grep that fails is never "nothing names it"', lambda: agents.plain_doc('docs/nobody.md', ('nosuchrev',)), 'git grep failed')
-check('a program in a records folder is not free of review', not agents.review_free('memory/x.py', 'HEAD', 'HEAD'))
+check('a program in a records folder is not free of review', not agents.review_free('sessions/x.py', 'HEAD', 'HEAD'))
 b.g('switch', '-q', '-C', 'feat/x', 'main'); b.put('ops/x.csv', 'h\n'); b.save('a row removed')
 check('a row taken out of an ops table is not free of review', not agents.review_free('ops/x.csv', BASE, 'HEAD'))
 check('the review check reads origin/main, never a local branch', agents.main_ref() == 'refs/remotes/origin/main', agents.main_ref())
@@ -115,6 +115,10 @@ line = branch('t/line', {'memory/DECISIONS.md': '# D\n- old\n- mine\n', 'line.py
 refuses("a train whose line file is not main's lines plus the branches'", train([('t/line', line)], {'memory/DECISIONS.md': '# D\n- old\n- mine\n- typed in the train\n'}), "is not main's lines plus")
 late = branch('t/late', {'both.py': '0\n2\n3\n4\n5\n6\n7\n8\n9\n'}); main_moves({'both.py': '1\n2\n3\n4\n5\n6\n7\n8\n9\nz\n'})
 refuses('a train branch changed a file main changed too', train([('t/late', late)]), 'changed')
+# a plain doc needs no review of its own, so in a train this refusal is the only one that sees main and the branch both changing it
+main_moves({'docs/h.md': 'a\n2\n3\n4\n5\n6\n7\n8\n'}); doc = branch('t/doc', {'docs/h.md': 'mine\n2\n3\n4\n5\n6\n7\n8\n'}, review=False)
+main_moves({'docs/h.md': 'a\n2\n3\n4\n5\n6\n7\nmains\n'})
+refuses('a train branch and main both changed a plain doc', train([('t/doc', doc)]), 'changed both on main and on the branch')
 b.g('switch', '-q', '--orphan', 'train/lost'); b.put('x.py', '1\n'); b.save('lost'); m = b.td / 'train.txt'; m.write_text(f't/one {one}\n')
 says('a train that does not start from main', lambda: agents.train_problem(str(m)), 'does not start from main')
 b.g('switch', '-q', '-f', 'main')
@@ -155,7 +159,7 @@ raises('review-after: a line of the allow list that is not a path', lambda: ra.a
 main_moves({'ops/review_after_allow.yaml': 'files:\n- scripts/tool.py\n'})
 
 
-def after(name, words, *a): refuses(name, cli(*a, script='review_after.py'), words)
+def after(name, words, *a): refuses(name, cli(*a, script='review_after.py'), words, stdout=a[0] in ('check', 'overdue'))
 
 
 branch('feat/x', {'code.py': 'a = 7\n'}, review=False); c = b.g('rev-parse', 'HEAD')
