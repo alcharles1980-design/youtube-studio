@@ -207,8 +207,25 @@ def redesign_keeps_it_going(script):
     finally: r.close()
 
 
+def cannot_look_refuses(script):
+    """Killed half-way, a damaged log, a damaged log elsewhere: the tool refuses or carries on correctly, never reads "no rounds"."""
+    r = Repo(script)
+    try:
+        frozen_on_work(r)
+        log = r.d / 'ops/fix_rounds.csv'; good = log.read_text()
+        start(r, 'broken'); log.write_text(good + 'half a row'); r.g('commit', '-qam', 'damaged log that holds the frozen reviews')
+        start(r, 'fresh'); r.g('cherry-pick', 'work~1'); r.g('branch', '-D', 'work')
+        rc, out = r.check(); assert rc == 1 and 'cannot be read' in out, 'the only record of this work is damaged: refuse: ' + out
+        rc, out = r.fr('check', '--base', 'no-such-ref'); assert rc == 1 and 'fix rounds: ok' not in out, out
+        r.g('branch', '-D', 'broken'); start(r, 'again')
+        text = report((1, 'REAL'))
+        (r.d / 'docs/reviews').mkdir(parents=True, exist_ok=True); (r.d / 'docs/reviews/bbb_review1.md').write_text(text)      # killed after the copy, before the row
+        rc, out = r.save(text, name='bbb_review1.md'); assert rc == 0 and 'logged' in out, 'run again after a kill: ' + out
+    finally: r.close()
+
+
 SCENARIOS = [two_changes_one_area, the_limit, renamed_and_copied_branches, report_under_another_name, partial_copy_then_new_name, same_report_saved_again, the_names_join,
-             trailers_tie_the_commit, two_changes_same_ids, no_change_named, change_column_edited, old_rows_and_append_only, redesign_keeps_it_going]
+             trailers_tie_the_commit, two_changes_same_ids, no_change_named, change_column_edited, old_rows_and_append_only, redesign_keeps_it_going, cannot_look_refuses]
 # name -> (the line in the script, what breaks it, the scenario that must then fail)
 MUTATIONS = {
     'counted per area': ("return r.get('change') or key_of(r['source'])", "return r['area']", two_changes_one_area),
@@ -221,6 +238,7 @@ MUTATIONS = {
     'names not joined by patch': ('if p in seen: up[top(n)] = top(seen[p])', 'if False: pass', the_names_join),
     'trailers not read': ("or pathlib.PurePosixPath(r['source']).stem in stems)}", ")}", trailers_tie_the_commit),
     'change column not checked': ("if r['change'] not in {change_of(x) for x in counted[:k]", "if False and r['change'] not in {change_of(x) for x in counted[:k]", change_column_edited),
+    'damaged record elsewhere skipped': ('if any(k in text for k in mine | shas): raise', 'if False: raise', cannot_look_refuses),
     'any file name accepted': ("if not m: raise Bad(", "if not m: m = re.match('(.*)', src.stem)\n        if False: raise Bad(", no_change_named),
 }
 
@@ -238,16 +256,29 @@ def test_a_report_that_names_no_change(): no_change_named(SCRIPT)
 def test_the_change_column_is_checked(): change_column_edited(SCRIPT)
 def test_old_rows_and_append_only(): old_rows_and_append_only(SCRIPT)
 def test_redesign_then_carry_on(): redesign_keeps_it_going(SCRIPT)
+def test_cannot_look_refuses(): cannot_look_refuses(SCRIPT)
 
 
 def test_the_real_log_reads_by_change():
-    """The 35 rows written before the change column (the log is append-only, so they never move)."""
+    """The 37 rows written before the change column (the log is append-only, so they never move)."""
     sys.path.insert(0, str(ROOT / 'scripts'))
     import fix_rounds as fr
-    old = fr.parse((ROOT / 'ops/fix_rounds.csv').read_text())[:35]
+    old = fr.parse((ROOT / 'ops/fix_rounds.csv').read_text())[:37]      # main at fc2f32ee
     t = fr.tally(old)
-    assert sorted(t) == ['ciapt', 'citimeouts', 'cloudtail', 'memunion', 'quality_phase1', 'r21g', 'ruleskb'], sorted(t)
+    assert sorted(t) == ['aptcache', 'ciapt', 'citimeouts', 'cloudtail', 'memunion', 'quality_phase1', 'r21g', 'ruleskb'], sorted(t)
     assert not [c for c, v in t.items() if v['frozen']], t
+    assert t['aptcache'] == {'rounds': 0, 'areas': {'ship-checks'}, 'frozen': False}, 'three reviews of the apt cache are one change: ' + str(t['aptcache'])
+
+
+def test_the_picture_cache_reads_as_three_of_five():
+    """The real case of 23 Dec: four reviews of one change, each with a REAL finding, frozen under the old rule."""
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import fix_rounds as fr
+    shas = ('876eae021173be80abec6ecbaeca10caf407846d3368dee57ba93a4c88857666', '2e7d691e4a19dfe63c76e191dce0871dde4012757d8cfdb343e28837c26ca042',
+            'e4882b883be2d9f839c13e3053c42071b20e99eb4560ab75522a5a8821c10d72', '18790a5ccf886ccea7632f577f6be486878624ae2905abeef8ef2673606a2726')
+    text = HEAD + ''.join(f'2026-12-23,picture-cache,review,1,{i},docs/reviews/pcache_review{n}.md,{h}\n' for n, (i, h) in enumerate(zip(('P1', 'Q1', 'S1', 'V1'), shas), 1))
+    assert fr.tally(fr.parse(text)) == {'pcache': {'rounds': 3, 'areas': {'picture-cache'}, 'frozen': False}}
+
 
 
 def test_mutations_are_caught():

@@ -144,19 +144,31 @@ def patches(sha): return file_patches(git(*PLAIN, 'diff-tree', '--root', '--no-c
 
 def branch_patches(base):
     """Every commit's patches and the branch's whole diff (so a squash into one commit is still known)."""
-    out = file_patches(git(*PLAIN, 'diff', '--no-renames', '--no-ext-diff', base, 'HEAD'))
+    out = file_patches(git(*PLAIN, 'diff', '--no-renames', '--no-ext-diff', '--no-textconv', base, 'HEAD'))
     for sha in git('rev-list', '--no-merges', f'{base}..HEAD').split(): out |= patches(sha)
     return out
+
+
+def at(ref, path):
+    """The text of `path` at `ref`, or None when that commit has no such file. A ref or a file that cannot be read refuses: "not there" and "could not look" are different answers."""
+    return git('show', f'{ref}:{path}') if git('ls-tree', '--name-only', ref, '--', path).strip() else None
+
+
+def log_at(ref):
+    text = at(ref, LOG)
+    return None if text is None else parse(text)
 
 
 def elsewhere(have, mine, shas):
     """Review rows on other refs (a branch renamed, abandoned or copied from) of a change that reviewed one of these patches or one of these reports."""
     found = []; have = set(have)
     for obj in sorted(set(git('for-each-ref', '--format=%(objectname)', 'refs/heads', 'refs/remotes').split())):
-        r = subprocess.run(['git', 'show', f'{obj}:{LOG}'], cwd=ROOT, capture_output=True, text=True, errors='replace')
-        if r.returncode: continue
-        try: extra = [x for x in parse(r.stdout) if x['event'] == 'review']      # matched on every row there, also one this branch copied; only the missing ones are added
-        except (Bad, csv.Error): print(f'fix_rounds: note: the log at {obj[:8]} (another branch) cannot be read and is not counted', file=sys.stderr); continue
+        text = at(obj, LOG)
+        if text is None: continue
+        try: extra = [x for x in parse(text) if x['event'] == 'review']      # matched on every row there, also one this branch copied; only the missing ones are added
+        except (Bad, csv.Error) as e:
+            if any(k in text for k in mine | shas): raise Bad(f'the log at {obj[:8]} (another branch) holds this work and cannot be read: {e}')
+            print(f'fix_rounds: note: the log at {obj[:8]} (another branch) cannot be read; it names none of this work', file=sys.stderr); continue
         names = groups(extra)
         hit = {names[change_of(x)] for x in extra if patches_of(x) & mine or x['sha'] in shas}
         for x in extra:
@@ -177,11 +189,6 @@ def branch(base, rs, was, new_sha=''):
     carried = {names[change_of(r)] for r in all_rows if r['event'] == 'review' and not change_of(r).startswith('redesign:')
                and (ident(r) in ours or r['sha'] == new_sha or patches_of(r) & mine or pathlib.PurePosixPath(r['source']).stem in stems)}
     return all_rows, carried, mine
-
-
-def log_at(ref):
-    r = subprocess.run(['git', 'show', f'{ref}:{LOG}'], cwd=ROOT, capture_output=True, text=True, errors='replace')
-    return parse(r.stdout) if r.returncode == 0 else None
 
 
 def how_to_go_on(areas_):
@@ -366,9 +373,9 @@ def check(base):
         k = next((i for i, x in enumerate(counted) if x is r), 0)
         if r['change'] not in {change_of(x) for x in counted[:k] if x['event'] == 'review'}: bad.append(f'the review row for {r["source"]} names the change "{r["change"]}", which neither its report nor an earlier row names: rows are written by review.py save code only')
     held = {a for v in t.values() if v['frozen'] for a in v['areas']}
-    was_areas = subprocess.run(['git', 'show', f'{base}:{AREAS}'], cwd=ROOT, capture_output=True, text=True)
-    if was_areas.returncode == 0:
-        for a, globs in (yaml.safe_load(was_areas.stdout) or {}).items():
+    was_areas = at(base, AREAS)
+    if was_areas is not None:
+        for a, globs in (yaml.safe_load(was_areas) or {}).items():
             gone = set(globs or []) - set(ar.get(a) or [])
             if a in held and gone: bad.append(f'area {a} is frozen: its paths in {AREAS} may not be narrowed (removed: {", ".join(sorted(gone))})')
     cold = sorted(c for c in carried if t[c]['frozen'])
