@@ -1,0 +1,33 @@
+# The knowledge base (scripts/kb.py) reads these, by pattern: a new file that matches is read without anyone adding it to a list.
+# `**/` matches any folders. `required: true` = `kb.py check` fails while it is missing.
+sources:
+  - {type: ledger, glob: "ops/review_findings/*.csv", required: true}
+  - {type: problems, glob: "learning/PROBLEMS.md", required: true}
+  - {type: corrections, glob: "memory/CORRECTIONS.md", required: true}
+  - {type: inbox, glob: "evals/INBOX.md", required: true}
+  - {type: pilot, glob: "channel/PILOT_LESSONS.md", required: true}
+  - {type: flaws, glob: "channel/SCRIPT_FLAWS.md", required: true}
+  - {type: bullets, glob: "memory/MEMORY.md", required: true}
+  - {type: bullets, glob: "memory/ARCHIVE.md"}
+  - {type: bullets, glob: "**/LEARNINGS.md"}
+  - {type: retros, glob: "learning/retros/*.json*"}
+  - {type: failures, glob: "learning/agent_failures.yaml"}
+  - {type: design, glob: "ops/design_rules.yaml", required: true}
+# Files whose name looks like lessons or findings but are deliberately not read, each with why. `kb.py check` names any other such file.
+not_a_source:
+  "evals/LESSONS_INDEX.md": "generated from PILOT_LESSONS; only its Held by column is read"
+  "evals/GATE_LOG_CORRECTIONS.md": "corrections of gate log rows, not lessons"
+  "ops/finding_kinds.yaml": "the list of kinds"
+  "business/corrections.csv": "published-video corrections (business record)"
+  "learning/retro.schema.json": "a schema"
+  "research/**": "study reports; their findings reach the pages above"
+  "content/**/audits/**": "audits of one video; their lessons reach PILOT_LESSONS and INBOX"
+  ".claude/commands/**": "a command page"
+  ".claude/skills/retro/**": "how to write a retro"
+  "learning/agents/**": "lesson cards generated from INBOX and agent_failures"
+  "learning/GUARDRAIL_IDEAS.md": "ideas, each moved to an INBOX row"
+  "learning/RESOLVED.md": "where counted lessons were fixed"
+  "learning/UPSTREAM.md": "gotchas copied from the retros for the template"
+  "learning/LOOP.md": "the process page"
+  "learning/processed.txt": "bookkeeping of learn.py"
+  "learning/retros/.gitkeep": "empty"

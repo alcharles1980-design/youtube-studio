@@ -1,0 +1,45 @@
+# Design rules, each with the REAL review findings it would have stopped (one rule per finding: a judgement, not a measurement; 24 Dec 2026 ET).
+# scripts/kb.py reads this; `kb.py check` fails when an id here is not in the findings ledger. Add a finding id, or a rule, at the end.
+rules:
+  - id: DR01
+    text: 'Keep each rule, limit, command and message true in one place: after a change, search every page, card, tool and printout that repeats it, and run each printed command.'
+    findings: [rf:quality_phase1_review12:R12-3, rf:cloudtail_review1:T1, rf:r21g_review1:H1, rf:ruleskb_review1:T1, rf:ruleskb_review1:T3, rf:ruleskb_review1:T5, rf:ruleskb_review1:T6, rf:ruleskb_review2:U2, rf:ruleskb_review4:M1, rf:ladder_review1:L1, rf:ladder_review1:L3, rf:ladder_review1:L5, rf:ladder_review2:M1, rf:ladder_review2:M3, rf:ladder_review3:N1, rf:voice_review2:V8, rf:topicyes_early_attack:T7, rf:topicyes_early_attack:T10, rf:fastmerge_review2a:A2-1]
+  - id: DR02
+    text: Let a record that unlocks something (review, proof, approval, payment) be written only by the tool path that checked it, and make the reader verify it at the source and refuse hand-typed, work-copy or branch-written lines.
+    findings: [rf:quality_phase1_review:4, rf:quality_phase1_review:5, rf:quality_phase1_review2:N1, rf:quality_phase1_review6:R6-1, rf:quality_phase1_review7:R7-1, rf:fastmerge_review1c:C2, rf:fastmerge_review2c:C2-1, rf:fastmerge_review2c:C2-2, rf:fixrounds_early_attack:E8, rf:prereview_early_attack:G6, rf:prereview_early_attack:G7, rf:prereview_early_attack:G13, rf:prereview_early_attack:G19, rf:topicyes_early_attack:T2, rf:topicyes_early_attack:T4, rf:topicyes_early_attack:T6, rf:ruleskb_review2:U1, rf:ruleskb_review1:T4]
+  - id: DR03
+    text: State and record identity (change, run, round, job key) once, and put every input in a cache key; never infer it from content, file names, branches or another checkout.
+    findings: [rf:fixrounds_early_attack:E2, rf:fixrounds_early_attack:E3, rf:fixrounds_early_attack:E4, rf:fixrounds_early_attack:E6, rf:fixrounds_early_attack:E9, rf:fixrounds_early_attack:E10, rf:fixrounds_early_attack:E7, rf:fixrounds_early_attack2:F1, rf:fixrounds_early_attack2:F2, rf:fixrounds_early_attack2:F3, rf:fixrounds_early_attack2:F5, rf:fixrounds_early_attack2:F6, rf:fixrounds_early_attack2:F7, rf:voice_review2:V2, rf:voice_review2:V5, rf:quality_phase1_review:2, rf:aptcache_review2:Q1]
+  - id: DR04
+    text: Treat missing, empty, unreadable, unreachable and "nothing ran" as a named refusal, never as zero, clean or pass.
+    findings: [rf:cloudchecks_review:1, rf:cloudon_review1:C2, rf:fastmerge_review1a:A2, rf:fastmerge_review1a:A3, rf:ledger_early_attack:E1, rf:ledger_early_attack:E2, rf:ledger_early_attack:E7, rf:ledger_early_attack:E8, rf:ledger_early_attack:E12, rf:stall_review2:S3, rf:prereview_early_attack:G2, rf:prereview_early_attack:G14, rf:prereview_early_attack:G16, rf:prereview_early_attack:G20, rf:quality_phase1_review:6, rf:ruleskb_review4:M3]
+  - id: DR05
+    text: List every caller, entry point, path and file type the change must cover (grep them), allow by list rather than deny by list, and name on each run what was not looked at.
+    findings: [rf:quality_phase1_review:7, rf:quality_phase1_review:9, rf:quality_phase1_review2:N3, rf:quality_phase1_review2:N4, rf:quality_phase1_review9:R9-1, rf:fastmerge_review1a:A1, rf:fastmerge_review1c:C1, rf:fastmerge_review1c:C5, rf:fastmerge_review1b:B2, rf:fastmerge_review2b:B2-1, rf:ledger_early_attack:E5, rf:prereview_early_attack:G3, rf:prereview_early_attack:G4, rf:prereview_early_attack:G15, rf:ladder_review1:L4, rf:ladder_review3:N2]
+  - id: DR06
+    text: 'Walk each step through kill, second run, outage, full disk and a failed job: nothing is paid twice, no paid result is lost, and there is a way to recover.'
+    findings: [rf:quality_phase1_review2:N2, rf:cloudon_review4:N1, rf:fastmerge_review1b:B1, rf:aptcache_review1:P1, rf:pcache_review1:P1, rf:prereview_early_attack:G1, rf:prereview_early_attack:G12, rf:stall_review2:S1, rf:stall_review2:S4, rf:film_review1:F2, rf:voice_review2:V3, rf:voice_review2:V7, rf:ledger_early_attack:E3]
+  - id: DR07
+    text: Bind every pass, approval, count and brake to the exact thing it judged (commit, tree, file hashes, area, box); it dies when that changes and never carries to another.
+    findings: [rf:fastship_review1:F1, rf:fastship_review1:F2, rf:fastship_review2:G1, rf:fixrounds_early_attack:E1, rf:fixrounds_early_attack:E5, rf:topicyes_early_attack:T1, rf:topicyes_early_attack:T3, rf:fastmerge_review1c:C7, rf:film_review1:F1, rf:voice_review2:V4, rf:prereview_early_attack:G18, rf:quality_phase1_review3:R3-2]
+  - id: DR08
+    text: Run the ordinary legitimate flow end to end (real formats and sizes, after merging main, two runs side by side) and see that nothing refuses or blocks it.
+    findings: [rf:quality_phase1_review:1, rf:quality_phase1_review3:R3-1, rf:fastmerge_review1c:C4, rf:ciapt_review2:B1, rf:ledger_early_attack:E4, rf:ledger_early_attack:E9, rf:prereview_early_attack:G5, rf:prereview_early_attack:G8, rf:prereview_early_attack:G9, rf:prereview_early_attack:G21, rf:voice_review2:V1]
+  - id: DR09
+    text: Check the owner's decision clause by clause against the build (not wider, not narrower, every path he named) before asking for review.
+    findings: [rf:cloudon_review1:C1, rf:fastmerge_review1a:A4, rf:fastmerge_review1c:C3, rf:fastmerge_review1c:C6, rf:fastmerge_review2c:C2-3, rf:fastmerge_review2c:C2-4, rf:ladder_review1:L2, rf:ladder_review2:M2, rf:ladder_review2:M4, rf:topicyes_early_attack:T8]
+  - id: DR10
+    text: Give every outside call, test and wait a time limit, make inner limits fit inside outer ones, and hold no lock across a call.
+    findings: [rf:citimeouts_review1:C2, rf:ciapt_review1:A1, rf:ciapt_review1:A2, rf:ciapt_review2:B2, rf:pcache_review2:Q1, rf:pcache_review3:S1, rf:pcache_review4:V1, rf:prereview_early_attack:G10, rf:prereview_early_attack:G11, rf:stall_review2:S2]
+  - id: DR11
+    text: Break each guard line and each claimed input once and see a test go red; claim nothing about a test you did not see fail.
+    findings: [rf:quality_phase1_review:8, rf:ruleskb_review1:T7, rf:ruleskb_review1:T8, rf:ruleskb_review2:U4, rf:fixrounds_early_attack:E11, rf:fixrounds_early_attack2:F9, rf:topicyes_early_attack:T19, rf:voice_review2:V6, rf:prereview_early_attack:G17]
+  - id: DR12
+    text: 'Parse strictly: refuse a row, label, number, date or argument you do not fully understand (wrong column count, nan, twice-given flag); never skip or guess it.'
+    findings: [rf:quality_phase1_review:3, rf:cloudon_review2:D1, rf:ledger_early_attack:E10, rf:ledger_early_attack:E11, rf:topicyes_early_attack:T5, rf:voice_review2:V9, rf:ruleskb_review1:T2, rf:ruleskb_review2:U3]
+  - id: DR13
+    text: Design shared records so two branches can both write them (one file per writer, unique ids, no reliance on line order), and test a real merge with main.
+    findings: [rf:ruleskb_review4:M2, rf:ruleskb_review6:K1, rf:cloudtail_review3:W1, rf:fastmerge_review1b:B3, rf:fastmerge_review2b:B2-2, rf:fastmerge_review2b:B2-3, rf:ledger_early_attack:E6, rf:fixrounds_early_attack2:F4]
+  - id: DR14
+    text: Print done, tested, hidden or recorded only after checking that exact thing, and run handoff_check before handing off (no placeholder lines).
+    findings: [rf:fastship_review3:H1, rf:fastship_review3:H2, rf:citimeouts_review1:C1, rf:ciapt_review1:A3, rf:film_review1:F3, rf:topicyes_early_attack:T9]
