@@ -82,13 +82,14 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<this folder>/script.md`
 3. Re-voice (next section), then re-render.
 
-**The voice** (Chatterbox "voice D" at the R13 settings, four takes a line, ~$1.40; the full steps are `pipeline/voice/README.md`)
+**The voice** (Chatterbox "voice D"; estimates: about $0.65 for ~63 joined passages, about $1.50 for ~160 one-sentence lines; the full steps are `pipeline/voice/README.md`)
 1. `python pipeline/voice/prep_lines.py content/<this folder>/script.md content/<this folder>/voice/lines.json`
-2. `python pipeline/voice/launch_job.py <prefix> content/<this folder>/voice/lines.json` (dry run prints the cost), then `--go`;
-   four jobs, one take each: `<prefix>`, `<prefix>s2000 --seeds 2000`, `<prefix>s3000 --seeds 3000`, `<prefix>s4000 --seeds 4000`.
-   A new version re-voices only the changed lines in one job (`launch_job.py PREFIX changed.json --seeds 2000,3000,4000,5000`).
-3. `python pipeline/voice/pick_takes.py content/<this folder>/voice/lines.json PICK_DIR TAKE_DIR1 TAKE_DIR2 TAKE_DIR3 TAKE_DIR4`
-   (takes picked together), write `voice/hook_gaps.json`, then
+2. `python pipeline/voice/launch_job.py <prefix> content/<this folder>/voice/lines.json` (dry run prints the cost), then `--go`: one voice round,
+   all four takes of every line, scored in the jobs. A new version: the same command; a line is kept when its
+   spoken words AND its row number are unchanged: an edited line is voiced again alone; an inserted or removed line voices
+   every line after it again (the take seed comes from the row number).
+3. `python pipeline/voice/launch_job.py <prefix> content/<this folder>/voice/lines.json --collect PICK_DIR --wait` (the cloud picks are the
+   reference; nothing is picked on this machine), write `voice/hook_gaps.json`, then
    `python pipeline/voice/assemble.py content/<this folder>/voice/lines.json PICK_DIR/wav OUT N` (N = hook paragraphs) -> copy `sentences.json`,
    `hook_sentences.json`, `body_sentences.json`, `hook_durs.json` into `voice/`; upload `hook.wav`, `body.wav` to the media dataset.
 4. `python pipeline/qa/listen_check.py OUT/hook.wav OUT/hook_sentences.json content/<this folder>/audits/<date>_listen_hook.md` and the same

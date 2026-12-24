@@ -5,12 +5,19 @@ exaggeration 0.65, cfg_weight 0.35 (the job's defaults; 0.45 / 0.4 were the v1-v
 **Standard from 13 Dec 2026 (rule R13, punchy but flowing):** livelier settings (exaggeration 0.65, cfg_weight 0.35),
 FOUR takes of every line, and the takes picked together so the read sounds like one performance.
 1. `python prep_lines.py script.md lines.json` (say.py years/names + Chatterbox respellings + numbers in words).
-2. `python pipeline/voice/launch_job.py <prefix> voice/lines.json` (dry run: prints the cost), then add `--go`. The same command again never launches a second job (it adopts the one that is out; a finished one needs `--again`; `pipeline/paidjob.py`). Run FOUR
-   jobs in parallel, one take each, each on its own prefix: `<prefix>` plain (the 1000+i take), then `<prefix>s2000
-   --seeds 2000`, `<prefix>s3000 --seeds 3000`, `<prefix>s4000 --seeds 4000` (a three-seed job takes ~2.5 h and hits
-   the timeout: measured 13 Dec 2026, ~17 s a take). About $0.35 each, ~$1.40 for ~170 lines. launch_job.py counts the worst case for the WHOLE round (4 x price x timeout = $2.40 at the defaults), refuses above the per-run limit ($3 from 19 Dec 2026, `ops/engine.json` `run_limit_usd`; it was $1.00) without a recorded approval (`--approval`), refuses a body job before gate 4 is done and the opening approved (`--hook-only` voices the hook after gate 4), logs the estimate itself, and `--fetch JOB_ID PREFIX` / `--settle` fill the actual cost. Untar both into take folders for step 3.
-3. `python pick_takes.py lines.json PICK_DIR TAKE_DIR [TAKE_DIR ...]`: Whisper accuracy (numbers included), pitch
-   kept close between neighbouring lines, statements ending falling, clean tails; best path over the whole read.
+2. **The voice round (the default; Albert, 23 Dec 2026: "Cloud picks"):** `python pipeline/voice/launch_job.py <prefix> content/<video>/voice/lines.json`
+   (dry run: prints the cost), then add `--go`. Up to 12 t4-small jobs, each makes all four takes of its lines and scores them in the job; about
+   $0.65 for ~63 passages, worst case $2.40. A round is known by what it voices (each line's spoken text, row, seeds, settings, clip and
+   engine), not by prefix, split, video folder or clone: the same command again launches only what is missing, finished audio is never voiced or
+   paid again (`--again` included; to voice anew give other `--seeds`), and the hook's takes are reused by the full round. The row number is in the key because the take seed comes from it, so an inserted or removed
+   line voices every line after it again. A changed scorer, or a
+   known name added that a line holds, re-scores that finished audio in a score-only job (cents); collect refuses until it has run. Money: the worst case of the
+   whole round against the per-run limit ($3, `ops/engine.json` `run_limit_usd`) and the video and month budgets; above them a recorded approval
+   (`--approval`). A body round is refused before gate 4 is done and the opening approved. A job that fails twice needs its cause fixed, then `--again`.
+3. `python pipeline/voice/launch_job.py <prefix> content/<video>/voice/lines.json --collect PICK_DIR --wait` (with the launch's `--seeds`, `--exag`,
+   `--cfg`, `--hook-only` if any): ACTUAL costs from the hub's record in any clone, the best path over all the lines'
+   scores, `PICK_DIR/wav/NNN.wav` + `takes.json`. **These picks are the reference.** A failed job is fixed and run again in the cloud.
+   `pick_takes.py` on this machine is not the reference: it needs `--local "why"` and never writes over cloud picks.
 4. Hook gaps: write `voice/hook_gaps.json` (one gap per hook line): ~0.18 s when the next line continues the thought,
    ~0.30-0.45 s where the story turns, ~0.3 s before the question. Without the file, assemble.py uses the same rule.
 5. `python assemble.py lines.json PICK_DIR/wav OUT` (the hook count is read from `HOOK_PARAGRAPHS` in spec.py and the Hook rows of
@@ -67,6 +74,11 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
   changes the channel's voice only through a blind test and his yes (QUALITY_STANDARD section 5).
 
 
+## The voice round and its picks (23 Dec 2026, `docs/VOICE_SPEED.md`)
+Steps 2-3 above. About 10 minutes (trial) against about 30 for four one-take jobs and picking here. The listen-back (step 6) gates every take,
+as before. `takes.json` carries each take's `prosody` measures; they do not affect the pick. `--single` starts one unscored job (test takes,
+e.g. a NAMES warning): `--fetch JOB_ID PREFIX --into DIR`, then listen; no video's picks come from it.
+
 ## Joined passages: a TRIAL (flaw V13; standard only on Albert's word)
 (Added 19 Dec 2026: his word came, 04:28 ET: joined passages are the STANDARD for every voice, "perfectly seamless" (channel/RULES.md R13); this section's trial wording is history.)
 `pipeline/voice/assemble_joined.py` builds the hook from passages voiced as one piece (sentences 1-3, then 4-5) instead of one clip a sentence, cutting each
@@ -80,13 +92,10 @@ the same sentence times and durations as the approved hook, and a master that di
 
 ## Joined body: the full command sequence (added 16 Dec 2026, from video 2's first joined body; PILOT_LESSONS 73)
 Three steps were done by hand on 16 Dec 2026 (the tar download, the take-folder path, the combined timings); the tools now do them.
-1. `python3 pipeline/voice/launch_job.py <P> content/<video>/voice/body_joined_lines.json --status content/<video>/status.md` (dry run), then `--go`; R13: the
-   same for `<P>s2000 --seeds 2000`, `<P>s3000 --seeds 3000`, `<P>s4000 --seeds 4000`.
-2. After each job: `python3 pipeline/voice/launch_job.py --fetch JOB_ID <P> --into /tmp/cu_takes/<P>`: logs the actual cost AND downloads
-   `<P>/wav.tar` (or `wav_seeds.tar`; a `partial_` tar after a timeout, flagged PARTIAL) from Greattests/cu-tts-test and unpacks it to
-   `/tmp/cu_takes/<P>/wav/NNN.wav`.
-3. `python3 pipeline/voice/pick_takes.py content/<video>/voice/body_joined_lines.json PICK /tmp/cu_takes/<P> /tmp/cu_takes/<P>s2000 ...`: give the take
-   folders, never their `wav/` subfolders (it now refuses a wav folder and names the parent).
+(Steps 1-3 replaced 23 Dec 2026 by the voice round.)
+1. `python3 pipeline/voice/launch_job.py <P> content/<video>/voice/body_joined_lines.json --status content/<video>/status.md` (dry run), then `--go`.
+2. `python3 pipeline/voice/launch_job.py <P> content/<video>/voice/body_joined_lines.json --collect PICK --wait`
+3. PICK holds the reference picks (`wav/NNN.wav`, `takes.json`).
 4. `python3 pipeline/voice/assemble_joined.py body content/<video>/voice/body_joined_lines.json voice/lines.json PICK/wav OUT` -> body.wav,
    body_sentences.json, and `sentences.json` = the hook's `hook_sentences.json` (OUT's, else the video's `voice/`) + the body's rows.
 5. Copy body.wav, body_sentences.json and sentences.json into `content/<video>/voice/`; `python3 pipeline/qa/voice_check.py content/<video>`;
@@ -112,8 +121,8 @@ Albert watched full video v2 and had no more notes (17 Dec 2026, 02:18 ET); thes
 - **Retaking a few passages of a joined body** (PILOT_LESSONS 80; ~45 minutes on 17 Dec 2026, by hand):
   1. `python3 pipeline/voice/retake_passages.py subset content/<video>/voice/body_joined_lines.json content/<video>/voice/retake_<name>_lines.json --rows 14,15 --grep CUDA`
      (prints "subset row N = passage K"; each row keeps `full_row`).
-  2. Four jobs on the subset file (`launch_job.py <P> .../retake_<name>_lines.json`, seeds 2000 / 3000 / 4000 as in step 1 above), `--fetch ... --into`.
-  3. `python3 pipeline/voice/pick_takes.py .../retake_<name>_lines.json RETAKE_PICK <take folders>` (its wav/NNN.wav are numbered by the subset row).
+  2. A voice round on the subset file, with a prefix of its own: `launch_job.py <P> .../retake_<name>_lines.json --go`.
+  3. `launch_job.py <P> .../retake_<name>_lines.json --collect RETAKE_PICK --wait` (its wav/NNN.wav are numbered by the subset row).
   4. `python3 pipeline/voice/retake_passages.py swap .../retake_<name>_lines.json FULL_PICK RETAKE_PICK NEW_PICK --lines content/<video>/voice/body_joined_lines.json`
      (FULL_PICK = the previous full pick folder, copied, never written over; NEW_PICK/retake.json records each swap).
   5. `assemble_joined.py body ... NEW_PICK/wav OUT`, copy into `voice/`, `voice_check.py`, both listen reports again, then the render (cached chunks re-used).

@@ -65,3 +65,11 @@ Measured after both fixes: SpaceX chunks 0, 4, 10, 11, 12, 16, 20 and 27 (2,378 
 - `cloud_render.py parity` now compares the whole paragraph (it used to take the first 30 frames, which passed while later frames differed).
 - Chunk files are larger: on those 8 chunks about 118 KB a frame, so roughly 3.5 GB for a SpaceX body against about 2.6 GB before.
 - `shoot.py` is part of every chunk key and hook key, so the next render of any video films them again.
+
+# Voice rounds in the cloud (default from 23 Dec 2026)
+Albert, 23 Dec 2026 ~20:25 ET (question card): "Cloud picks (Recommended)".
+- `python3 pipeline/voice/launch_job.py PREFIX LINES.json --go`, then `... --collect PICK_DIR --wait`. Each GPU job voices its lines (four takes) and scores them; the path is chosen over all scores.
+- **The in-job scores are the reference.** `pick_takes.py` on the chat machine needs `--local "why"`, is marked `scored: here`, and never writes over cloud picks.
+- **The listen-back check still gates every take** (`listen_check.py`, full and `--close`), unchanged.
+- A failed job is fixed in the cloud and the same command run again; nothing is scored here instead. A done job is never paid again.
+- Steps: `pipeline/voice/README.md`; measurements: `docs/VOICE_SPEED.md`.

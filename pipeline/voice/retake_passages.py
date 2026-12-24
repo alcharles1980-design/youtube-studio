@@ -6,7 +6,7 @@ the subset mapped back to passage K by eye and copied over the previous pick fol
   subset   python3 pipeline/voice/retake_passages.py subset content/<video>/voice/body_joined_lines.json OUT.json --rows 14,15,30
            (or --grep "22 January" --grep CUDA: every passage whose text holds one of the words). Writes OUT.json: the chosen passages in
            order, each with "full_row" = its row K in the full file. Voice OUT.json with launch_job.py (four seeds, R13) and pick it with
-           pick_takes.py as usual: its wav/NNN.wav are numbered by the SUBSET row N.
+           launch_job.py --collect as usual: its wav/NNN.wav are numbered by the SUBSET row N.
   swap     python3 pipeline/voice/retake_passages.py swap OUT.json FULL_PICK RETAKE_PICK NEW_PICK --lines content/<video>/voice/body_joined_lines.json   (--lines is required)
            copies FULL_PICK/wav/*.wav (the previous full pick, untouched) to NEW_PICK/wav/, then RETAKE_PICK/wav/N.wav over NEW_PICK/wav/K.wav
            for every subset row, and writes NEW_PICK/retake.json (what came from where). Refuses when NEW_PICK is FULL_PICK or RETAKE_PICK, when a pick file
@@ -35,7 +35,7 @@ def swap(sub, full_pick, retake_pick, new_pick, n_full=None):
     if not have: raise SystemExit(f'RETAKE: {full_pick}/wav holds no NNN.wav (give the previous full PICK folder, the one pick_takes.py wrote)')
     if n_full is not None and len(have) != n_full: raise SystemExit(f'RETAKE: {full_pick}/wav holds {len(have)} passages, the lines file {n_full}')
     miss = [f'{n:03d}.wav' for n in range(len(sub)) if not (retake_pick / 'wav' / f'{n:03d}.wav').exists()]
-    if miss: raise SystemExit(f'RETAKE: {retake_pick}/wav is missing {miss} (pick the retake jobs with pick_takes.py first)')
+    if miss: raise SystemExit(f'RETAKE: {retake_pick}/wav is missing {miss} (fetch the retake picks with launch_job.py --collect first)')
     if any('full_row' not in r for r in sub): raise SystemExit('RETAKE: the subset file has rows without full_row (make it with "subset")')
     (new_pick / 'wav').mkdir(parents=True, exist_ok=True)
     for f in have: shutil.copy(f, new_pick / 'wav' / f.name)

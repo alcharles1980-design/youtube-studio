@@ -3,8 +3,8 @@
 # CI installs only requirements-tests.txt: a test that reaches one of these would fail there, and the guard cannot see that, so keep this list short.
 playwright .claude/skills/capital-unwrapped-brand/scripts/brand.py a skill script no test runs; it needs a browser, which CI does not install
 huggingface_hub pipeline/hf_wan_launch.py imported inside main() after the money guard, only with --go; no test starts a job
-librosa pipeline/voice/pick_takes.py imported inside _speech_libs(), called after the take-folder check; the one test that runs pick_takes.py exits at that check (17 Dec 2026)
-faster_whisper pipeline/voice/pick_takes.py imported inside _speech_libs(), called after the take-folder check; the one test that runs pick_takes.py exits at that check (17 Dec 2026)
+librosa pipeline/voice/pick_takes.py imported inside load_models(), reached only when takes are scored; CI's tests exit before it or use fake modules (test_voice_speed, 23 Dec 2026)
+faster_whisper pipeline/voice/pick_takes.py imported inside load_models(), reached only when takes are scored; CI's tests exit before it or use fake modules (test_voice_speed, 23 Dec 2026)
 playwright pipeline/render/engine/shoot.py imported inside main(); the only test that runs shoot.py (test_speedup_draft_clean) exits at the --draft argument check before main (20 Dec 2026)
 playwright pipeline/qa/text_fit.py imported inside measure(); the one test that reaches it (test_r18_text_fit browser pass) returns early when playwright is not installed, as in CI (20 Dec 2026)
 torch pipeline/qa/scene_similarity.py imported inside dinov2_embedder(), reached only by the command line (--embed); tests inject vectors and never load the model

@@ -71,7 +71,7 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
 | 8 (hook only) | Hook lines | Claude | `prep_lines.py` for the hook lines; `say.py --check`; one test line for each new name | the hook's `voice/lines.json` rows | every number, year and name reads right |
-| 12 (hook only) | Hook voice | Claude | the hook's lines voiced (passages joined where Albert said yes (joined voice: join_check)), `pick_takes.py`, `hook_gaps.json`, `hook_mix` measured at -16 LUFS; `listen_check.py` on the hook | the hook's audio | 0 NUMBER?; every flag listened to |
+| 12 (hook only) | Hook voice | Claude | the hook's lines voiced (passages joined where Albert said yes (joined voice: join_check)), `launch_job.py` round + `--collect`, `hook_gaps.json`, `hook_mix` measured at -16 LUFS; `listen_check.py` on the hook | the hook's audio | 0 NUMBER?; every flag listened to |
 | 9 (hook only) | Hook page | Claude | `visuals/hook_page.py`, R1, P26, P27 (pre_albert, opening_check) | `visuals/hook_page.py` | contract_check 0 FAIL for the hook |
 | 13 | Opening test | Claude, **Albert approves** | `render_video.py VIDEO WORK --opening` (punches and effects: `hook_punch.json`, `sfx.py`); `python3 pipeline/qa/pace_check.py <opening-test.mp4> --opening` PASS; `python3 scripts/pre_albert.py content/<folder> --opening`; stills every 1-2 s looked at and the piece listened to | an opening test file | **Albert approves the opening** (approval 2) |
 
@@ -93,7 +93,7 @@ Detail: art-director batch-generates images on Hugging Face (models from `channe
 ## Phase 4. Voice and opening (gates 8-9)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
-| 12 | Voice | Claude | `launch_job.py` (four takes, about $1.40), `pick_takes.py`, `hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body; seam check again on real timings | `voice/`, audio on Hugging Face | 0 NUMBER?; every flag listened to |
+| 12 | Voice | Claude | `launch_job.py` round (four takes, about $0.65) + `--collect` (cloud picks are the reference), `hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body; seam check again on real timings | `voice/`, audio on Hugging Face | 0 NUMBER?; every flag listened to |
 | 13 | Opening test | moved to Phase 2b (14 Dec 2026) | see Phase 2b above; the body voice (step 12) starts after Albert's yes on the opening | | |
 
 ## Phase 5. Render and quality (gates 10-10d)
