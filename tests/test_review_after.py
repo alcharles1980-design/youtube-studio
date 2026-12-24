@@ -22,7 +22,7 @@ else: print('{}')
 def box():
     b = Box(('ship.sh', 'ship_state.jq', 'agents.py', 'review_after.py', 'clock.py'))
     b.g('switch', '-q', 'main'); b.put('ops/review_debt.csv', 'date,branch,commit,lines,event,report,sha256,note\n'); b.put('tests/test_x.py', 'assert 1\n')
-    b.put('pipeline/paidjob.py', 'x = 1\n'); b.put('pipeline/qa/lint.py', 'y = 1\n'); b.put('.gitignore', '__pycache__/\n'); b.save('tree'); b.g('push', '-q', 'origin', 'main')
+    b.put('pipeline/paidjob.py', 'x = 1\n'); b.put('pipeline/qa/lint.py', 'y = 1\n'); b.put('scripts/metrics.py', 'print(1)\n'); b.put('.gitignore', '__pycache__/\n'); b.save('tree'); b.g('push', '-q', 'origin', 'main')
     b.g('switch', '-q', '-C', 'feat/x')
     return b
 
@@ -33,11 +33,18 @@ def may(b, change):
 
 b = box()
 lines = lambda n: ''.join(f'a{i} = 1\n' for i in range(n))
-for path, text in (('tests/test_new.py', 'assert 1\n'), ('docs/HOWTO.md', 'words\n'), ('scripts/metrics.py', 'print(1)\n')):
+# the rule (design rule 5, allow by list): a named read-only reporter that main already has, or a plain doc; ANY new program waits for its review
+def met(b, text='print(2)\n'): b.put('scripts/metrics.py', text)
+for path, text in (('docs/HOWTO.md', 'words\n'), ('scripts/metrics.py', 'print(2)\n')):
     ok, out = may(b, lambda b: b.put(path, text)); check(f'on the allow list: {path}', ok, out)
-ok, out = may(b, lambda b: b.put('tests/test_new.py', lines(60))); check('60 changed lines: allowed', ok, out)
-ok, out = may(b, lambda b: b.put('tests/test_new.py', lines(61))); check('61 changed lines: refused', not ok and 'over the limit' in out, out)
-ok, out = may(b, lambda b: (b.put('sessions/notes.md', 'n\n' * 500), b.put('tests/test_new.py', 'assert 1\n'))); check('record pages do not count', ok, out)
+ok, out = may(b, lambda b: b.put('tests/test_new.py', 'assert 1\n')); check('review first: a new test file, however harmless', not ok and 'tests/test_new.py is not on' in out, out)
+def gone(b): b.g('switch', '-q', 'main'); b.g('rm', '-q', 'scripts/metrics.py'); b.g('commit', '-qm', 'no reporter'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', '-C', 'feat/x', 'main'); met(b)
+ok, out = may(b, gone); check('review first: a listed name that main does not have yet', not ok and 'is new' in out, out)
+b.g('switch', '-q', 'main'); b.g('revert', '--no-edit', 'HEAD'); b.g('push', '-q', 'origin', 'main')
+ok, out = may(b, lambda b: met(b, lines(59))); check('60 changed lines: allowed', ok, out)
+ok, out = may(b, lambda b: met(b, lines(60))); check('61 changed lines: refused', not ok and 'over the limit' in out, out)
+ok, out = may(b, lambda b: (b.put('sessions/notes.md', 'n\n' * 500), met(b))); check('record pages do not count', ok, out)
+ok, out = may(b, lambda b: (met(b), b.add('ops/review_debt.csv', 'x,y,z,0,paid,docs/reviews/a.md,abc,'))); check('review-after refuses a typed "paid" row', not ok and 'did not record' in out, out)
 # every file the first review found allowed, and one that is in no list
 for path in ('scripts/render_fg.sh', 'pipeline/qa/spend_check.py', 'pipeline/qa/safety_check.py', 'pipeline/qa/ai_disclosure.py', 'pipeline/qa/contract_check.py',
              'pipeline/qa/versions.py', 'scripts/adapter.py', 'AGENTS.md', 'scripts/setup_render_env.sh', 'scripts/step_done.sh', 'scripts/rules.py', 'scripts/state.py',
@@ -47,8 +54,8 @@ for path in ('scripts/render_fg.sh', 'pipeline/qa/spend_check.py', 'pipeline/qa/
              'memory/APPROVALS.md', 'tests/helper.py'):
     ok, out = may(b, lambda b: b.put(path, (b.w / path).read_text() + '# z\n' if (b.w / path).exists() else 'z\n'))
     check(f'review first: {path}', not ok and path in out, out)
-ok, out = may(b, lambda b: b.put('tests/test_new.py', 'from huggingface_hub import HfApi\n')); check('review first: a new test that can upload', not ok and 'spend or send' in out, out)
-ok, out = may(b, lambda b: b.put('tests/test_x.py', 'import sys; sys.exit(0)\nassert 1\n')); check('review first: a line ADDED to an existing test', not ok and 'NEW test file' in out, out)
+ok, out = may(b, lambda b: met(b, 'from huggingface_hub import HfApi\n')); check('review first: a reporter that can upload', not ok and 'spend or send' in out, out)
+ok, out = may(b, lambda b: b.put('tests/test_x.py', 'import sys; sys.exit(0)\nassert 1\n')); check('review first: a line ADDED to an existing test', not ok and 'tests/test_x.py is not on' in out, out)
 ok, out = may(b, lambda b: b.put('pipeline/render/\u00e9.py', 'x\n')); check('a name with an accent is read as it is', not ok and '\u00e9.py is not on' in out, out)
 ok, out = may(b, lambda b: (b.put('docs/HOWTO.md', 'w\n'), b.put('AGENTS.md', 'read docs/HOWTO.md\n'))); check('a doc that AGENTS.md loads is not a plain doc', not ok and 'docs/HOWTO.md is not on' in out, out)
 
@@ -70,7 +77,7 @@ check('so does one with a ninth column', r.returncode != 0, r.stdout)
 for path in ('sessions/CLAUDE.md', 'memory/CLAUDE.md', 'learning/agents/AGENTS.md'):
     r = free(lambda b: b.put(path, 'z\n')); check(f'an instruction page in a records folder needs a review: {path}', r.returncode != 0, r.stdout)
 for text in ('run(["hf", "jobs", "run"])', 'import hf_wan_launch', 'run(["git", "push"])', 'os.system("gh pr merge 7")'):
-    ok, out = may(b, lambda b: b.put('tests/test_new.py', text + '\n')); check(f'review first: a new test with {text}', not ok and 'spend or send' in out, out)
+    ok, out = may(b, lambda b: met(b, text + '\n')); check(f'review first: a reporter with {text}', not ok and 'spend or send' in out, out)
 r = free(lambda b: b.put('sessions/.claude/rules/x.md', 'z\n')); check('a rules page Claude Code loads from a records folder needs a review', r.returncode != 0, r.stdout)
 # the "paid" row is an ALLOW rule: an added row ships only when it is a well-formed debt row or one review_after.py paid recorded here
 HEADER = 'date,branch,commit,lines,event,report,sha256,note\n'
@@ -82,7 +89,10 @@ for f in ('.githooks/secret-patterns.txt', '.githooks/secret_patterns.sh', '.git
     ok, out = may(b, lambda b: b.put(f, 'z\n')); check(f'review first: the secret scanner file {f}', not ok, out)
     check(f'and ship.sh names it as a check that judges the branch: {f}', f in (ROOT / 'scripts/ship.sh').read_text().split('changed_checks() {')[1].split('CHK=$(changed_checks)')[0])
 for text in ('import render_video', 'run(["bash", "scripts/render_fg.sh"])'):
-    ok, out = may(b, lambda b: b.put('tests/test_new.py', text + '\n')); check(f'review first: a new test with {text}', not ok and 'spend or send' in out, out)
+    ok, out = may(b, lambda b: met(b, text + '\n')); check(f'review first: a reporter with {text}', not ok and 'spend or send' in out, out)
+for path in ('learning/LOOP.md', 'evals/README.md', 'projects/p/PROJECT.md', 'projects/p/RUNBOOK.md', 'sessions/CLAUDE.md'):
+    b.g('switch', '-q', '-C', 'feat/x', 'main'); b.put('code.py', 'a = 5\n'); b.save('c'); b.reviewed(); b.put(path, 'z\n'); b.save('p')
+    r = b.covered(); check(f'an instruction page changed after a PASS needs a new review: {path}', r.returncode != 0 and path in r.stderr, r.stdout)
 b.g('switch', '-q', '-C', 'feat/x', 'main'); b.put('code.py', 'a = 5\n'); b.save('c'); b.reviewed()
 b.add('ops/review_debt.csv', 'x,y,z,0,paid,docs/reviews/a.md,abc,'); b.save('forged')
 r = b.covered(); check('a hand-written "paid" row added after a PASS stops the ship', r.returncode != 0 and 'did not record' in r.stderr, r.stdout + r.stderr)
@@ -96,7 +106,7 @@ def ship(b, *args):
 def merged(b, br='feat/x'):      # what GitHub's merge does: main takes the branch
     b.g('switch', '-q', 'main'); b.g('merge', '-q', '--no-ff', '--no-edit', br); b.g('push', '-q', 'origin', 'main')
 
-b.g('switch', '-q', '-C', 'feat/x', 'main'); b.put('tests/test_a.py', 'a = 2\n'); b.put('tests/test_b.py', 'b\n'); b.save('small'); first = b.g('rev-parse', 'HEAD')
+b.g('switch', '-q', '-C', 'feat/x', 'main'); met(b); b.save('small'); first = b.g('rev-parse', 'HEAD')
 r = ship(b); check('without the flag it still needs a review', r.returncode == 1 and 'no fresh review' in r.stderr, r.stderr[-500:])
 r = ship(b, '--review-after', 'ran it')
 check('the self-check must be said in words', r.returncode == 1 and 'at least five' in r.stderr, r.stderr[-300:])
@@ -105,7 +115,7 @@ rows = (b.w / 'ops/review_debt.csv').read_text()
 check('--review-after ships with no review and commits the debt with the change', r.returncode == 0 and 'SHIPPED' in r.stdout and f'feat/x,{first},2,debt' in rows
       and f'feat/x,{first}' in b.g('show', 'origin/feat/x:ops/review_debt.csv') and not b.g('status', '--porcelain', '--untracked-files=no'), r.stdout + r.stderr + rows)
 merged(b)
-b.g('switch', '-q', '-c', 'feat/y'); b.put('tests/test_c.py', 'o = 2\n'); b.save('second')
+b.g('switch', '-q', '-c', 'feat/y'); met(b, 'print(3)\n'); b.save('second')
 r = ship(b, '--review-after', SELF)
 check('a second review-after ship is refused while the first is unreviewed', r.returncode == 1 and 'still unreviewed' in r.stderr and first[:8] in r.stderr, r.stderr[-500:])
 rep = b.td / 'late.md'
@@ -124,7 +134,7 @@ r = ship(b); check('a branch that only pays a debt ships with no flag', r.return
 r = ship(b, '--review-after', SELF)
 check('and never creates a new debt of 0 lines', r.returncode == 0 and (b.w / 'ops/review_debt.csv').read_text().count(',debt,') == n, f"{n} {r.returncode} " + (b.w / 'ops/review_debt.csv').read_text())
 merged(b, 'feat/pay')
-b.g('switch', '-q', '-c', 'feat/z'); b.put('tests/test_d.py', 'd\n'); b.save('third')
+b.g('switch', '-q', '-c', 'feat/z'); met(b, 'print(4)\n'); b.save('third')
 r = ship(b, '--review-after', SELF); check('and the next review-after ship goes', r.returncode == 0 and 'SHIPPED' in r.stdout, r.stdout + r.stderr[-600:])
 third = b.g('rev-parse', 'HEAD~1')
 # a resume looks at the debts again

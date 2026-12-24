@@ -1,6 +1,6 @@
 """The push hook's secret scan reads everything that goes out, and every "could not scan" refuses (the repository is public).
 Real pushes to a local bare repository. Run: python3 tests/test_prepush_secrets.py"""
-import os, pathlib, shutil, subprocess, sys
+import os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 from fast_merge_box import Box, sh, check, fails
@@ -87,6 +87,18 @@ for what, data in (('CRLF line ends', LIST.replace(b'\n', b'\r\n')), ('cut to it
 b = box(); b.put('mine.py', 'm\n'); commit(b, 'mine'); b.g('switch', '-q', '-c', 'side', 'main'); b.put('k.txt', KEY + '\n'); commit(b, 'k'); b.g('rm', '-q', 'k.txt'); commit(b, 'gone')
 b.g('switch', '-q', 'feat/x'); b.g('merge', '-q', '--no-ff', '--no-edit', 'side'); b.g('config', 'log.follow', 'false')
 refused('a side branch that changes nothing in the end is still read (--full-history)', b); b.close()
+# every line of the list is held, not only the last one
+L = LIST.splitlines(True)
+for what, data in (('the first lines lost', b''.join(L[5:])), ('one line lost in the middle', b''.join(L[:1] + L[2:])), ('a space added to a line', b''.join(L[:2] + [L[2][:-1] + b' \n'] + L[3:])),
+                   ('a byte order mark in front', b'\xef\xbb\xbf' + LIST), ('only the last line', L[-1])):
+    b = box(); (b.w / '.githooks/secret-patterns.txt').write_bytes(data); b.put('n.py', 'n\n'); commit(b, 'n')
+    refused(f'a pattern list with {what} is unusable: refused', b, word='could not run'); b.close()
+READER = (ROOT / '.githooks/secret_patterns.sh').read_text()
+SUM = subprocess.run(['git', 'hash-object', '--no-filters', str(ROOT / '.githooks/secret-patterns.txt')], capture_output=True, text=True).stdout.strip()
+check('the sum in the reader is the sum of the list (changing the list: git hash-object --no-filters .githooks/secret-patterns.txt, into secret_patterns.sh)', f'SECRET_PATTERNS_SUM={SUM}' in READER)
+d = pathlib.Path(tempfile.mkdtemp()); (d / 'f').write_bytes(b'\xe9' + FAKE.encode() + b'\xe9\n')
+r = subprocess.run(['bash', '-c', '. "$0"; secret_scan_dir "$1"', str(ROOT / '.githooks/secret_patterns.sh'), str(d)], env=dict(os.environ, LC_ALL='C.UTF-8'), capture_output=True, text=True)
+check('the folder scan finds a key beside non-ASCII bytes too', r.returncode == 0, f'rc={r.returncode} {r.stderr}'); shutil.rmtree(d)
 # git 2.43 prunes nothing when --remerge-diff is given, so the case above passes without the flag: it is held by name for a git that does prune
 check('the history read keeps --full-history', '--remerge-diff --full-history' in (ROOT / '.githooks/pre-push').read_text())
 # the commit hook reads the same way, and the weekly full-history scan reads merge commits

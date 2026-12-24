@@ -8,8 +8,9 @@
   python3 scripts/review_after.py paid REPORT COMMIT                             the fresh review of COMMIT, done after the merge; then commit and ship
                                                                                  (refused for a builder: the same rule as  agents.py reviewed)
 
-Everything is REVIEW FIRST unless it is on the short allow list: a NEW test file (tests/test_*.py), a plain page under docs/ that nothing loads as
-instructions, a named read-only reporter (REPORTERS). At most 60 changed lines outside record pages, and no earlier review-after ship still
+Everything is REVIEW FIRST unless it is on the short allow list: an edit of a named read-only reporter that main already has (REPORTERS), or a
+plain page under docs/ that nothing loads as instructions. Any new program, a new test included, is reviewed first.
+At most 60 changed lines outside record pages, and no earlier review-after ship still
 unreviewed. A debt is paid by a report that names the commit and has the exact line "Verdict: PASS". Findings are fixed forward; the debt stays
 open until a report says PASS. A debt older than 24 hours stops every ship until it is paid.
 The record is ops/review_debt.csv (append-only)."""
@@ -24,10 +25,9 @@ LOG, REVIEWS = 'ops/review_debt.csv', 'docs/reviews'
 COLS = ['date', 'branch', 'commit', 'lines', 'event', 'report', 'sha256', 'note']
 MAX_LINES = 60
 MAX_HOURS = 24
-# The short ALLOW list (with NEW test files and plain docs). Every other file is review first. A program is added here by name, only when it
+# The short ALLOW list (with plain docs). Every other file is review first. A program is added here by name, only when it
 # only reads and reports and nothing uses its answer to let a change through.
 REPORTERS = ('scripts/metrics.py',)
-NEW_TEST = re.compile(r'tests/test_[A-Za-z0-9_]+\.py')
 # Whatever its path: code that can spend or send something out (read in the whole file, before and after the change).
 SENDS = re.compile(r'upload_file|upload_folder|upload_large_folder|\bHfApi\b|run_job|run_uv_job|create_commit|\bpaidjob\b|videos\(\)|thumbnails\(\)'
                    r'|requests\.(post|put|patch|delete)\b|\burlopen\(|netlify|kie\.ai|\bcurl\b[^\n]*(-X ?(POST|PUT|PATCH|DELETE)|--data|-d |-F )|\bgit\b\W{1,6}push\b|\bhf\b\W{1,6}(jobs|upload)\b|\bgh\b\W{1,6}(pr|api|run|workflow)\b|\w+_launch\b|\blaunch_job\b|\bcloud_render\b|\brender_(video|fg)\b')
@@ -117,10 +117,10 @@ def counted(base, head):
 
 
 def refused_file(f, start, head):
-    """-> why F is review first, or ''."""
-    if NEW_TEST.fullmatch(f) and git('cat-file', '-e', f'{start}:{f}', check=False) is None: pass
-    elif f.startswith('tests/'): return f'{f}: only a NEW test file may ship before its review (an added line can switch a test off)'
-    elif f not in REPORTERS: return f'{f} is not on the short list of files that may ship before review'
+    """-> why F is review first, or ''. An ALLOW rule (design rule 5): only a file named in REPORTERS that main already has; every new program,
+    a new test included, waits for its review, whatever it holds."""
+    if f not in REPORTERS: return f'{f} is not on the short list of files that may ship before review'
+    if git('cat-file', '-e', f'{start}:{f}', check=False) is None: return f'{f} is new: every new program is reviewed first'
     for rev in (start, head):
         if SENDS.search(git('show', f'{rev}:{f}', check=False) or ''): return f'{f} holds code that can spend or send something out'
     return ''

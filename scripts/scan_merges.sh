@@ -14,4 +14,6 @@ if [ -z "$G" ]; then
 fi
 base=$(git merge-base refs/remotes/origin/main HEAD 2>/dev/null) || base=''
 [ "$base" != "$(git rev-parse HEAD)" ] || base=$(git rev-parse -q --verify 'HEAD^1') || base=''
-"$G" git --no-banner --redact --log-opts="--remerge-diff ${base:+$base..}HEAD" .
+octo=$(git rev-list --min-parents=3 "${base:+$base..}HEAD" --)
+[ -z "$octo" ] || { echo "scan_merges: a merge of three or more commits cannot be read ($octo): not scanned, so refused" >&2; exit 1; }
+"$G" git --no-banner --redact --log-opts="--text --remerge-diff ${base:+$base..}HEAD" .

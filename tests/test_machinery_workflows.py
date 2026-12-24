@@ -102,11 +102,23 @@ def asked(origin, commit_on_branch):
         found = subprocess.run(['bash', script], cwd=r, env=dict(env, STUB_RC='1'), capture_output=True, text=True)
         if ok.returncode or not found.returncode: fails.append(f'scan_merges.sh must pass a clean scan and fail a finding (got {ok.returncode} and {found.returncode}): {ok.stderr[-200:]}')
         return (t / 'asked').read_text() if (t / 'asked').exists() else '', main, parent
-for origin, branch, want, what in ((True, True, lambda m, p: f'--remerge-diff {m}..HEAD', 'a branch: what it adds to main'),
-                                   (True, False, lambda m, p: f'--remerge-diff {p}..HEAD', 'main itself: what the last merge brought in'),
-                                   (False, True, lambda m, p: '--remerge-diff HEAD', 'no origin/main: the whole history, never nothing')):
+for origin, branch, want, what in ((True, True, lambda m, p: f'--text --remerge-diff {m}..HEAD', 'a branch: what it adds to main'),
+                                   (True, False, lambda m, p: f'--text --remerge-diff {p}..HEAD', 'main itself: what the last merge brought in'),
+                                   (False, True, lambda m, p: '--text --remerge-diff HEAD', 'no origin/main: the whole history, never nothing')):
     args, main, parent = asked(origin, branch)
     if '--log-opts=' + want(main, parent) + ' ' not in args: fails.append(f'scan_merges.sh, {what}: asked {args.strip()!r}')
+
+# a merge of three or more parents shows nothing with --remerge-diff: the step refuses it, the scanner is not even asked
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t); r = t / 'r'; r.mkdir()
+    g = lambda *a: subprocess.run(['git', '-C', str(r), '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.hooksPath=/dev/null', *a], check=True, capture_output=True, text=True).stdout.strip()
+    g('init', '-q', '-b', 'main'); g('commit', '-q', '--allow-empty', '-m', 'base'); g('update-ref', 'refs/remotes/origin/main', 'HEAD')
+    for n in ('s1', 's2'):
+        g('switch', '-q', '-c', n, 'main'); (r / n).write_text('x'); g('add', n); g('commit', '-qm', n)
+    g('switch', '-q', '-c', 'b', 'main'); (r / 'm').write_text('x'); g('add', 'm'); g('commit', '-qm', 'm'); g('merge', '-q', '--no-edit', 's1', 's2')
+    stub = t / 'gitleaks'; stub.write_text('#!/bin/sh\necho asked > "%s"\n' % (t / 'asked')); stub.chmod(0o755)
+    p = subprocess.run(['bash', str(ROOT / 'scripts/scan_merges.sh')], cwd=r, env=dict(os.environ, GITLEAKS_BIN=str(stub)), capture_output=True, text=True)
+    if p.returncode == 0 or 'three or more' not in p.stderr or (t / 'asked').exists(): fails.append(f'scan_merges.sh must refuse a three-parent merge it cannot read (rc {p.returncode}; {p.stderr[-200:]!r})')
 
 # actions that are not pinned to a full commit id (for Albert: pinning needs the network)
 unpinned = sorted({st['uses'] for d in docs.values() for job in (d.get('jobs') or {}).values() for st in job.get('steps') or [] if 'uses' in st and not re.search(r'@[0-9a-f]{40}$', st['uses'])})

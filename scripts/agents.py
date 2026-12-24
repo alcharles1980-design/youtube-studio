@@ -30,7 +30,8 @@ RECORDS = ('sessions/*', 'learning/retros/*', 'content/BOARD.md', 'projects/*/ST
 RECORD_DIRS = ('sessions/', 'learning/', 'memory/', 'evals/', 'content/BOARD.md', 'projects/')
 RECORD_EXT = ('.md', '.json', '.jsonl', '.csv', '.txt')
 AGENT_PAGES = ('*CLAUDE.md', '*CLAUDE.local.md', '*AGENTS.md', '*GEMINI.md', '*/.claude/*')      # loaded as instructions from any folder
-NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', '*.schema.json', 'content/*/status.md', *AGENT_PAGES)   # decisions, approvals, contracts, his boxes
+NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', '*.schema.json', 'content/*/status.md', 'learning/LOOP.md', 'evals/README.md', 'evals/golden/*',
+               'projects/*/PROJECT.md', 'projects/*/RUNBOOK.md', *AGENT_PAGES)   # decisions, approvals, contracts, his boxes, instructions
 RECORD_FILES = ('content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md', 'ops/asks.yaml',
                 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')     # generated (state.py check holds it to a fresh build) · saved review reports
 APPEND_ONLY_RECORDS = ('ops/fix_rounds.csv', 'ops/review_debt.csv')  # a record only while the rows the reviewer saw are all still there, unchanged
