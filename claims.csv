@@ -86,3 +86,4 @@ INBOX,509,ops/tail-fast
 INBOX,510,ops/stall-monitor
 INBOX,511,ops/stall-monitor
 INBOX,512,ops/stall-monitor
+INBOX,513,ops/check-results-by-log
