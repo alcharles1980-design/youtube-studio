@@ -22,6 +22,10 @@ CI_IMAGE = 'ubuntu:26.04'      # suite and tests: what validate.yml's `ubuntu-la
 CI_RUNNERS = ('ubuntu-latest', 'ubuntu-26.04')
 # actions of validate.yml the job stands in for: checkout = the clone, gitleaks = the pinned release, upload-artifact = only shares files between CI jobs
 CI_USES = ('actions/checkout', 'gitleaks/gitleaks-action', 'actions/upload-artifact')
+# CI's cache of apt's .deb files: the job here has no GitHub cache and installs as usual. Skipped ONLY in exactly this form (any other path, or another
+# command writing a step output, is refused): a cache restored elsewhere could change what the tests read
+APT_CACHE_PATH = '~/.cache/ys-apt'
+APT_CACHE_ID = 'echo "id=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"'
 BOOT = 'command -v python3 >/dev/null || (apt-get update -qq && apt-get install -y -qq python3 >/dev/null) || exit 1; exec python3 -c "$0"'      # ubuntu:26.04 has no python
 KIND = 'check'
 REPO_VIDEO = 'repo-checks'      # the name the run record and cost rows use for a check that belongs to no video
@@ -81,9 +85,11 @@ def ci_plan(sha):
         for s in steps:
             if set(s) - {'name', 'run', 'uses', 'with', 'env', 'id'}: no(f'has a step with {", ".join(sorted(set(s) - {"name", "run", "uses", "with", "env", "id"}))}')
             if 'uses' in s:
+                if s['uses'].split('@')[0] == 'actions/cache' and (s.get('with') or {}).get('path') == APT_CACHE_PATH: continue
                 if s['uses'].split('@')[0] not in CI_USES: no(f'uses {s["uses"]}')
                 continue
             cmd = s['run'].strip()
+            if cmd == APT_CACHE_ID and not s.get('env'): continue      # names the runner image for the cache key
             if re.search(CHECK_REPO_STEP, cmd) and 'CHECK_REPO_SHARD' in cmd:      # CI splits the test files over jobs; so does the suite here, with this very command
                 count = (wf.get('env') or {}).get('SHARDS')
                 if set(s.get('env') or {}) != {'SHARD'} or '${{' in cmd or not isinstance(count, int) or ((job.get('strategy') or {}).get('matrix') or {}).get('shard') != list(range(1, count + 1)):
@@ -91,6 +97,7 @@ def ci_plan(sha):
                 sharded = dict(cmd=cmd, shards=count); cmd = 'bash scripts/repo_ci.sh'      # for the one-job suite: all shards = the whole run
             else:
                 env_ok(s.get('env'), f'the step {cmd[:60]!r}')
+                if re.search(r'\$\{?GITHUB_(OUTPUT|ENV|PATH)\b', cmd): no(f'has a step that hands values to later steps {cmd[:60]!r}')
                 if '${{' in cmd or re.search(r'\$\{?SHARDS?\b', cmd): no(f'has an expression in the step {cmd[:60]!r}')
             if cmd not in cmds: cmds.append(cmd)
     setup = [c for c in cmds if re.search(r'\b(apt-get|pip3?)\b[^\n]*\binstall\b', c)]
