@@ -32,6 +32,8 @@ and matches the Sources. Do not check facts on the web.
 If you believe a fact is wrong, name the Sources line and say why; the author re-checks the source before changing
 anything (a reviewer can be wrong: the pilot's first round failed a figure that the source showed was right).
 
+**Numbers (Albert, 19 Dec 2026 18:01 ET and 22 Dec 2026 22:49 ET: every number explained in plain terms).** Every spoken number needs what it means, in its sentence or the next. `pipeline/qa/number_meaning.py` only finds a marker such as "more than" or "for every"; it cannot tell whether the comparison makes sense. You can. Read `WORK/precheck/<video>.numbers_to_judge.txt` (the precheck wrote it; its Script sha must equal the one in your stamp block, and if the file is missing or the sha differs, stop with `MISSING INPUTS`). Judge EVERY numbered line: would a first-time listener now know what that number means and why it matters? Report each one that fails as REAL, including a row the writer declared or accepted in `content/<folder>/numbers.yaml` whose meaning or reason does not hold. Then write the line `Numbers judged: N of N`.
+
 Do not edit any file except your report. Put your findings under the heading `## Findings`, ranked worst first and numbered 1., 2., 3. ...; end that section with the line `Findings: N` (N = how many numbered findings). For each one give:
 - the exact sentence;
 - the problem in a few words;

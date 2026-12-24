@@ -194,7 +194,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **art-director** PILOT_LESSONS 113 -> scenes and families counted: generic <=25%, one scene <=3x (variety_check)
 - [ ] **art-director** PILOT_LESSONS 114 -> no scene before its year, no plan shown as done (scene_events)
 - [ ] **showrunner** PILOT_LESSONS 115 -> the pack copy holds every visuals data file (test_pack_copy)
-- [ ] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (no check)
+- [ ] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (number_meaning)
 - [ ] **art-director** R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (frame_fill)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)

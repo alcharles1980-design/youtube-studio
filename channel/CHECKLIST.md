@@ -43,6 +43,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] R4 Core mechanism explained step by step; top 1-2 videos watched; at least two of their gaps fixed
 - [ ] R5 Contested claims flagged with both sides; later rulings mentioned
 - [ ] (on trial) Every number, date and quote has its row in `claims.yaml`; `python3 pipeline/qa/contract_check.py content/<folder> --stage script`: 0 FAIL
+- [ ] Every spoken number is explained in plain terms: `python3 pipeline/qa/number_meaning.py content/<folder>` 0 FAIL (a row of `scripts/precheck.py --stage script`); what it cannot see is answered in `numbers.yaml`, which the cold reviewer reads
 - [ ] R6 Every person named on first appearance; drawn or carded, never photographed; quotes sourced
 - [ ] R7 House visual language: newsprint charts, highlighted document crops, Analyst analogies, chapter cards
 - [ ] R8 No sponsor before chapter 1; no abrupt ending
@@ -155,7 +156,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 113 -> scenes and families counted: generic <=25%, one scene <=3x (variety_check)
 - [ ] PILOT_LESSONS 114 -> no scene before its year, no plan shown as done (scene_events)
 - [ ] PILOT_LESSONS 115 -> the pack copy holds every visuals data file (test_pack_copy)
-- [ ] R16 -> every financial number followed by what it means and why it matters (no check)
+- [ ] R16 -> every financial number followed by what it means and why it matters (number_meaning)
 - [ ] R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (frame_fill)
 - [ ] M19 -> every chapter opens with a line bridging from the last (final_check); P20, P21 -> clean cut at each seam, last second ends on something new (contract_check)
 - [ ] F26, M16, M17 -> lists read aloud joined; one name per company; actions given to who does them (no check)

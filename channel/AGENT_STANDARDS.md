@@ -98,3 +98,6 @@ Four pages give four numbers for a held picture; they measure different things, 
 ## Added 20 Dec 2026 (Albert 21:42 ET: R19 visibly different pictures, about twice as many; numbers in channel/imagery_targets.json "r19")
 - Pictures stage: the pack's COUNT, NEARCOPY, SCENES and SHOTS lines pass (R19a-d): 8+ different images a paragraph (none under 6, aim 16), no near-copies, 12+ scene types none over 15%, shot labels rotating. Strict for videos from 2026-12-21 and SpaceX v5+; SpaceX v4 and older videos get WARN only. R18a's per-paragraph target is now 8.
 - art-director owns R19a-d (and writes the shot labels); render-engineer runs the embedding in the GPU batch job or on CPU (`scene_similarity.py --embed`); cold-reviewer and qc-inspector look for pictures that are the same scene in a new style.
+
+## Added 24 Dec 2026 (v5 script checks)
+- Script stage: `python3 pipeline/qa/number_meaning.py content/<folder>` 0 FAIL (also a row of `scripts/precheck.py`); what it cannot see goes in `numbers.yaml`, which the cold reviewer reads.
