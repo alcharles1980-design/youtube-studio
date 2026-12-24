@@ -61,7 +61,7 @@ def S(id, kind, after=(), section='', has=(), lacks=(), **kw):
 V = '{video}'
 STAGES = [
     S('research', 'agent', section='1', lacks=('yes to the topic',), owner='scout / source-researcher'),
-    S('topic_word', 'agent', ['research'], '1', ('yes to the topic',), owner="showrunner: record Albert's topic message with approve.py record (his 23 Dec 21:30 ET rule); do not ask him"),
+    S('topic_word', 'agent', ['research'], '1', ('yes to the topic',), owner="showrunner: his topic message was recorded at the start (approve.py topic-message); now approve.py record-topic --box topic (his 23 Dec 21:30 ET rule); do not ask him"),
     S('outline', 'agent', ['topic_word'], '2', owner='story-editor'),
     S('script', 'agent', ['outline'], '3', owner='scriptwriter'),
     S('script_review', 'agent', ['script'], '4', owner='cold-reviewer, fact-checker and viewer test, at once'),
@@ -105,8 +105,8 @@ STAGES = [
 
 
 # whose turn a box of his is comes from the engine's pages, not from a rule here (Albert, 23 Dec 2026 23:21 ET: a topic message runs through the opening)
-HIS_BOX = (' | the driver never ticks it. If his topic message covers this box (the note under it in status.md and channel/ENGINE.md say so), the showrunner records it now '
-           'with scripts/approve.py record; otherwise he is asked')
+HIS_BOX = (' | the driver never ticks it. If his topic message was recorded for this video at its start (scripts/approve.py topic-message), the showrunner runs '
+           '`approve.py record-topic content/<folder> --box opening` (it takes no words; on main once ops/topic-yes lands); otherwise he is asked')
 
 
 def stages():
