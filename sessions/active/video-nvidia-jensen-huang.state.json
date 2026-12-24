@@ -174,6 +174,18 @@
       "off": false
     },
     {
+      "job": "stall check (added 23 Dec 2026, Albert: keep an eye on hanging work)",
+      "where": "GitHub Actions `stall-check.yml`",
+      "when": "not scheduled: on demand (workflow_dispatch) until switched on",
+      "off": false
+    },
+    {
+      "job": "stall watch (added 24 Dec 2026)",
+      "where": "this machine: `scripts/stall.py watch`, started by any local `check`",
+      "when": "every 5 min, ends after 48 h",
+      "off": false
+    },
+    {
       "job": "learning-loop",
       "where": "GitHub Actions `learn.yml`",
       "when": "nightly ~02:17 (07:17 UTC)",
