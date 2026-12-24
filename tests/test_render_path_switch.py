@@ -28,8 +28,10 @@ def test_cloud_is_for_the_full_render_only():
     r = run('content/x', '/tmp/ys-nowork3', '--path', 'cloud', '--chunks', '--draft'); assert r.returncode and 'not with --draft' in (r.stdout + r.stderr)
 
 def test_cloud_failure_has_no_fallback_in_the_source():
-    t = (ROOT / 'pipeline/render/engine/render_video.py').read_text(); i = t.index("if _path == 'cloud':\n        sys.path"); seg = t[i:t.index("run(py, HERE / 'chunks.py'", i)]
-    assert 'cloud_render.render_step(' in seg and 'YS_NO_LOCAL_FILM' in seg and seg.index('render_step') < seg.index('YS_NO_LOCAL_FILM') and 'try' not in seg, 'a failed cloud step must exit before the local chunks step'
+    t = (ROOT / 'pipeline/render/engine/render_video.py').read_text(); i = t.index("sys.path.insert(0, str(HERE.parent)); import cloud_render"); seg = t[i:t.index("elif CHUNKED:", i)]
+    assert 'cloud_render.render_step(' in seg and 'try' not in seg and "'chunks.py'" not in seg and 'shoot.py' not in seg, 'a failed cloud step exits; the cloud branch joins and films nothing here'
+    after = t[t.index("if _path == 'cloud':\n    # The tail"):]; cloud = after[:after.index('\nelse:')]
+    assert 'cloud_tail.render_step(' in cloud and 'render_tail.finish' not in cloud and 'media_safe' not in cloud, 'the cloud path encodes and checks nothing here'
 
 def test_chunks_refuses_to_film_when_cloud_was_chosen():
     t = (ROOT / 'pipeline/render/engine/chunks.py').read_text(); assert "YS_NO_LOCAL_FILM" in t

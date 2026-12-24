@@ -1,6 +1,7 @@
 """A pace check the heavy lock refused is 'not run' (exit 3), never a measured WARN or FAIL (docs/QUALITY_SYSTEM.md Q12). The real pace_check, pre_albert.pace_verdict
 and pace_probe run while another process holds the lock. Run: python3 tests/test_pace_not_run.py"""
 import importlib.util, os, pathlib, shutil, subprocess, sys, tempfile
+import textwrap
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sp = importlib.util.spec_from_file_location('pre_albert', ROOT / 'scripts/pre_albert.py'); pa = importlib.util.module_from_spec(sp); sp.loader.exec_module(pa)
 
@@ -22,12 +23,12 @@ def test_a_refused_pace_check_is_not_run():
 
 def test_render_video_does_not_pass_a_pace_check_that_did_not_run():
     """the render's own verdict lines, run as they stand, with pace_probe answering 'not run'."""
-    src = (ROOT / 'pipeline/render/engine/render_video.py').read_text(); a = src.index('_fail, _txt = pace_probe.finished_pace('); b = src.index('for f_ in (', a)
+    src = (ROOT / 'pipeline/render/engine/render_tail.py').read_text(); a = src.index('    _fail, _txt = pace_probe.finished_pace('); b = src.index('    sys.stdout.flush()', a)
     class Probe:
         def __init__(s, v): s.v = v
         def finished_pace(s, *x): return s.v, 'x'
     for answer, want in ((None, 3), (True, 1), (False, 0)):
-        g = dict(pace_probe=Probe(answer), work=pathlib.Path('/w'), hook_s=0.0, _end=None, rc=0); exec(src[a:b], g)
+        g = dict(pace_probe=Probe(answer), work=pathlib.Path('/w'), hook_s=0.0, _end=None, rc=0); exec(textwrap.dedent(src[a:b]), g)
         assert g['rc'] == want, f'finished_pace answered {answer}: render exit {g["rc"]}'
 
 

@@ -138,7 +138,7 @@ def test_prefilm_does_not_film_here_unless_asked():
 def test_render_video_holds_no_heavy_lock_over_the_cloud_step():
     """Q12 with the cloud: the wait can last an hour, so the lock is released before render_step and taken again (waiting) before the join"""
     t = (ROOT / ENG / 'render_video.py').read_text(); i = t.index('cloud_render.render_step(')
-    assert 0 < t.find('heavylock.release(_heavy)') < i < t.find('_heavy = cloud_render.acquire_waiting(') < t.find("run(py, HERE / 'chunks.py'")
+    assert 0 < t.find('heavylock.release(_heavy)') < i < t.find('cloud_tail.render_step(') and 'acquire' not in t[i:], 'nothing heavy runs here after the chunks: the lock is not taken again'
 
 if __name__ == '__main__':
     fails = []
