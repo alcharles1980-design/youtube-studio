@@ -48,6 +48,8 @@ class FakeApi:
     def create_repo(self, *a, **k): pass
     def upload_file(self, *, path_or_fileobj, path_in_repo, **k):
         self.uploads.append((path_in_repo, path_or_fileobj if isinstance(path_or_fileobj, bytes) else pathlib.Path(path_or_fileobj).read_bytes()))
+    def create_commit(self, *, operations, repo_id=None, **k):
+        for o in operations: self.upload_file(path_or_fileobj=o.path_or_fileobj, path_in_repo=o.path_in_repo, repo_id=repo_id)
     def run_job(self, **k):
         j = Job(f'job{len(self.launched):016d}', 'RUNNING'); j.labels = k['labels']; self.launched.append(k); self.last = k; return j
     def list_jobs(self, labels=None, **k):
@@ -242,7 +244,7 @@ def test_cloud_job_script_uses_far_plate_name():
     import fingerprint; assert any(n.endswith('_far.jpg') for n in fingerprint.beat_images([dict(para=0, add=[dict(k='bgm', img='z', L=1)])], [dict(bg='paper')], 0))
 
 def test_timeouts_and_split():
-    assert C.timeouts([2.0]) == [600] and C.timeouts([20]) == [(30 + 5) * 60]
+    assert C.timeouts([2.0]) == [1800] and C.timeouts([40]) == [(60 + 5) * 60]      # floor = ops/engine.json cloud_timeout_s
     j = C.split([dict(i=0, n=100), dict(i=1, n=90), dict(i=2, n=10)], 2); assert sorted(sum(c['n'] for c in x) for x in j) == [100, 100]
 
 def test_production_job_script_is_valid_python():
