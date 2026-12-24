@@ -35,3 +35,4 @@ date,area,event,real,findings,source,sha
 2026-12-23,ship-checks,review,0,,docs/reviews/memunion_review2.md,087592099c386f823a0337b76127839af050159d554d079e70aa6972022d0ea9
 2026-12-23,ship-checks,review,1,P1,docs/reviews/aptcache_review1.md,86b223a1c48ea9018a113f39252f3e108c798d5ccb09b4434f4503093b5fec3e
 2026-12-23,ship-checks,review,1,Q1,docs/reviews/aptcache_review2.md,9bdfbc2566859aac780b545ae2a45fb06e1cb89dea9c5614ad4aad886c15b9c8
+2026-12-23,ship-checks,review,0,,docs/reviews/aptcache_review3.md,94dd485344c53e9e9b238be212c09a6cff7cdf643eb401329db7b9bf48dce17f
