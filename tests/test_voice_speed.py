@@ -1,7 +1,7 @@
 """A voice round (speed audit #7, 23 Dec 2026; docs/VOICE_SPEED.md): the lines split over jobs, the takes scored inside each job, the path chosen over all jobs'
 scores, only the picked wavs fetched. FAKE HUB, FAKE TTS, FAKE SPEECH LIBRARIES: the real launch_job.py, job_full.py and pick_takes.py run in a scratch copy;
 nothing is launched and nothing is spent. Run: python3 tests/test_voice_speed.py"""
-import atexit, csv, json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, csv, json, os, pathlib, shutil, site, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_HEAVY_LOCK'] = tempfile.mkdtemp(prefix='ys_heavy_') + '/heavy.lock'      # never the machine's real heavy lock
 fails = []
@@ -120,7 +120,7 @@ class Repo:
 
     def env(self, **extra):
         e = {k: v for k, v in os.environ.items() if not k.startswith(('FAKE_', 'HF_', 'PICK_')) and (not k.startswith('YS_') or k == 'YS_HEAVY_LOCK')}
-        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='video/roundcase', HOME=str(self.d / 'home'), **extra); return e
+        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='video/roundcase', HOME=str(self.d / 'home'), PYTHONUSERBASE=site.getuserbase(), **extra); return e      # GitHub installs packages per user: a fake HOME must not hide them
 
     def run(self, *a, cwd=None, **env):
         p = subprocess.run([sys.executable, *[str(x) for x in a]], capture_output=True, text=True, timeout=120, cwd=cwd or self.r, env=self.env(**env)); return p.returncode, p.stdout + p.stderr
