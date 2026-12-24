@@ -43,9 +43,10 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 **How.** The launch puts a random `nonce` in the job's spec and in its label `ys_nonce`. The job prints `YS-RESULT-BEGIN <tag> <nonce> <sha256> <lines>`, the result (gzip JSON as base64, each line starting with the nonce) and `YS-RESULT-END <tag> <nonce>`. `collect` takes only a block with this run's tag AND nonce, the right line count and checksum.
 - A job with the label is read from its log only; one without (pictures) from the dataset only.
 - A run still open when your work copy takes a change of `run_check.py` (this one is such a change): the new program computes another run key, so the same command is REFUSED ("run ... is still open"). Read it first with the old program: `git checkout <commit before the merge>`, run the same command, check out your branch again. Or give it up with `python3 pipeline/paidjob.py abandon TAG` and pay for a new run. Collect open runs BEFORE you merge.
-- Each call to the hub from `cloud_checks.py` for the launch and the log ends after 90 s (`YS_HUB_LIMIT`), each git call after 120 s. Calls inside `pipeline/paidjob.py` have no limit of their own.
+- Time limits (`YS_HUB_LIMIT`, 90 s): each hub call `cloud_checks.py` makes for the job list, the launch and the log; around `paidjob`'s steps it takes 90 s to 6 min (take-over 1x, resolve and the stage poll 2x, the whole launch 4x). Each git call of `cloud_checks.py` 120 s. The dataset downloads (pictures) keep the library's own 10 s a read and have no total. `paidjob.py reconcile | abandon` have no limit.
+- The same check launched twice (`--again`): the run that stands is the one launched last, by the time in its run tag, not the one this clone recorded last.
 - Exit code of a suite or tests job: 0 when it gave a verdict, also a FAIL (Hugging Face shows COMPLETED and sends no e-mail); 1 when it could not (setup failed).
-- The result also has to name this run's commit, check and key, and a PASS counts only when the job ended COMPLETED. Not covered: repo code runs inside the job and could dig the nonce out, as it could the token; check only commits of our own branches.
+- The result also has to name this run's commit, check and key, and a PASS counts only when the job ended COMPLETED. Not covered: repo code runs inside the job and could dig the nonce out; check only commits of our own branches.
 - A missing, cut or damaged block is NO VERDICT: run the same command again. Reading a log costs nothing and launches nothing, and the run stays open. Add `--again` only if the job itself broke or it stays unreadable.
 - Logs were still readable for jobs 30 days old and gone at 49 days (checked 24 Dec 2026).
 
@@ -58,7 +59,7 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 ## Money and safety
 - Records, launch-once, adopt after a crash, ESTIMATE and ACTUAL rows, the money guard and the off switch (`ops/engine.json` `paid_jobs`, `YS_PAID_JOBS=off`) are `pipeline/paidjob.py`'s. `paidjob.py status | reconcile | abandon TAG` work on these runs.
 - cpu-upgrade is $0.03 an hour (the price is read from Hugging Face at launch; a built-in table is used if that list cannot be read). Every job has a timeout (a shard 45 min, a one-job suite 1.5 h, pictures 1 h, tests 20 min); a worst case above $0.50 is refused.
-- The token is a job secret. It is removed from the environment before repo code runs; only the media fetch and the upload get it. Repo code runs as root in the job and could still dig it out, so check only commits of our own branches (only commits on an `origin/` branch are accepted).
+- `suite` and `tests` jobs are given no token. A `pictures` job gets it as a job secret: it is removed from the environment the checks get, only the media fetch and the upload are handed it, and repo code (root there) could still dig it out. So check only commits of our own branches (only commits on an `origin/` branch are accepted).
 
 ## Limits
 - A launch takes no heavy lock (Q12): nothing heavy runs on this machine, so a check can start while a render holds it. `tests/test_heavy_lock.py` `NO_LOCK_LAUNCHERS` names it, and stops excusing it if `cloud_checks.py` ever starts a browser, ffmpeg or tesseract.

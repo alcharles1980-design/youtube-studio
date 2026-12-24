@@ -25,7 +25,10 @@ class HfApi:
         _hang('run_job'); jobs = _load('jobs.json', []); j = dict(id='%024x' % (len(jobs) + 1), labels=k['labels'], image=k['image'], command=k['command'], env=k['env'], secrets=k['secrets'], timeout=k['timeout'], flavor=k['flavor']); jobs.append(j); _save('jobs.json', jobs)
         if os.environ.get('FAKE_CRASH'): os._exit(9)                                   # the process dies after the hub made the job, before the record got its id
         return _job(j)
-    def list_jobs(self, labels=None, **k): _hang('list_jobs'); return [_job(j) for j in _load('jobs.json', []) if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
+    def list_jobs(self, labels=None, **k):
+        _hang('list_jobs'); n = _load('lists.json', 0) + 1; _save('lists.json', n)
+        if _word('listhang', '') == str(n): time.sleep(600)      # the hub answers the first list and never the next (paidjob.start asks again)
+        return [_job(j) for j in _load('jobs.json', []) if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
     def inspect_job(self, *, job_id):
         n = _load('inspects.json', 0) + 1; _save('inspects.json', n); w = _word('inspect', '')
         if w == 'down': raise OSError('hub down')
@@ -40,7 +43,9 @@ class HfApi:
         e = OSError('job not found'); e.response = types.SimpleNamespace(status_code=404); raise e      # as the real hub: an HTTP error with a status
     def fetch_job_logs(self, *, job_id, tail=None):
         """the log of a job: what the REAL emit() of the program sent with this job prints for the planted result, then damaged as asked"""
-        j = next(j for j in _load('jobs.json', []) if j['id'] == job_id); s = json.loads(j['env']['SPEC'])
+        j = next((j for j in _load('jobs.json', []) if j['id'] == job_id), None)
+        if j is None: e = OSError('job not found'); e.response = types.SimpleNamespace(status_code=404); raise e      # as the real hub
+        s = json.loads(j['env']['SPEC'])
         kind, damage = _word('result', 'pass'), _word('damage', '')
         calls = _load('fetches.json', 0) + 1; _save('fetches.json', calls)
         if kind == 'down' or damage == 'fetch': raise OSError('network down')
@@ -85,8 +90,9 @@ def _result(kind, s):
     return res
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     _save('downloads.json', _load('downloads.json', 0) + 1)
-    kind = _word('result', 'pass')
-    if kind == 'down': raise OSError('network down')
+    kind = _word('result', 'pass'); here = pathlib.Path(local_dir) / path
+    if (kind in ('down', 'norepo') or (kind == 'logdown' and name == 'log.txt')) and here.is_file() and not k.get('force_download'): return str(here)      # as huggingface_hub 2.7.0 (_hf_hub_download_to_local_dir): the hub cannot be asked and a file is already there -> that file, with only a warning
+    if kind == 'down' or (kind == 'logdown' and name == 'log.txt'): raise OSError('network down')
     if kind == 'norepo': raise RepositoryNotFoundError('404 repository not found')
     d, name = path.rsplit('/', 1); jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['dir'] == d]
     if kind == 'none' or not jobs or ('nonce' in json.loads(jobs[-1]['env']['SPEC']) and not _word('old', '')): raise EntryNotFoundError(path)      # a job that printed its result committed nothing
@@ -157,7 +163,7 @@ def test_launch_once_then_result():
     rc, out = R.tests(); expect(rc == 3 and len(R.jobs()) == 1, f'second call while running: rc {rc}, {len(R.jobs())} jobs: {out[-500:]}')
     rc, out = R.tests('--again'); expect(rc == 3 and len(R.jobs()) == 1, f'--again while it runs must not launch: {len(R.jobs())} jobs')
     j = R.jobs()[0]; spec = json.loads(j['env']['SPEC'])
-    expect(j['secrets'] == {'HF_TOKEN': 'fake-secret-token'} and 'fake-secret' not in json.dumps([j['env'], j['command'], j['labels']]), 'the token goes only as a job secret')
+    expect(j['secrets'] == {} and 'fake-secret' not in json.dumps([j['env'], j['command'], j['labels']]), 'a job that prints its result is given no token')
     expect(spec['commit'] == git(R.r, 'rev-parse', 'HEAD') and spec['branch'] == 'main' and j['timeout'] == 1200 and j['image'] == 'ubuntu:26.04' and spec['user'] == 'runner' and spec['setup'] and 'python3' in j['command'][2], f'job spec: {spec}, timeout {j["timeout"]}, {j["image"]}')
     expect([r['what'].count('ESTIMATE') for r in R.rows()] == [1], f'one ESTIMATE row before the end: {R.rows()}')
     R.set('stage', 'COMPLETED'); rc, out = R.tests()
@@ -373,6 +379,102 @@ def test_every_hub_and_git_call_of_the_client_has_a_time_limit():
     expect(rc == 2 and R.records()[0]['state'] == 'open' and 'could not be fetched' in out, f'a repository "not found" (a bad token too) is not "no result": the run stays open: rc {rc}, {R.records()[0]["state"]}: {out[-400:]}')
 
 
+def test_a_silent_hub_never_holds_the_command_and_a_file_already_here_is_never_the_answer():
+    """review 1 part B, 24 Dec 2026: the stage poll, the minutes read and paidjob.start's own job list had no limit (the command hung, holding the paid-job lock); a limit inside another
+    switched the outer one off; three limit lines could be broken with no test red; and the real library answers a dataset read from a file already in the work copy when the hub cannot be asked"""
+    import signal, threading
+    for where, word in (('inspect', 'hang1'), ('inspect', 'hang2'), ('listhang', '2')):      # inspect call 1 = the stage poll, 2 = the minutes for the ACTUAL row
+        R = Repo(); R.set(where, word); t0 = time.time(); rc, out = R.tests(YS_HUB_LIMIT='1'); took = time.time() - t0
+        expect(rc == 2 and took < 30 and 'same command again' in out and not [r for r in R.rows() if 'ACTUAL' in r['what'] and 'worst case' in r['what']], f'{where} {word}: no verdict inside the limit and nothing booked at the worst case: rc {rc}, {took:.0f} s: {out[-300:]}')
+        (R.hub / where).unlink(); rc, out = R.tests(); act = [r for r in R.rows() if 'ACTUAL' in r['what']]
+        expect(rc == 0 and len(R.jobs()) == 1 and len(act) == 1 and float(act[0]['actual_usd']) == 0.005, f'{where} {word}: the next call reads it; one job, one ACTUAL row of the real minutes: rc {rc}, {len(R.jobs())} jobs, {act}')
+    R = Repo(); R.set('old', '1'); R.set('result', 'none'); R.set('damage', 'hang'); t0 = time.time(); rc, out = R.tests(YS_HUB_LIMIT='1')
+    expect(rc == 2 and time.time() - t0 < 30 and 'job log not readable' in out, f'the log tail of a job that left no result has a limit too: rc {rc}, {time.time() - t0:.0f} s: {out[-300:]}')
+    c = client(); old = os.environ.get('YS_HUB_LIMIT'); os.environ['YS_HUB_LIMIT'] = '2'
+    try:
+        with c.time_limit('x'): pass
+        expect(signal.alarm(0) == 0, 'a call that answered leaves no alarm behind (it would stop the command 90 s later)')
+        got = []
+        def work():
+            try:
+                with c.time_limit('x'): got.append('ran')
+            except Exception as e: got.append(type(e).__name__)
+        t = threading.Thread(target=work); t.start(); t.join(); expect(got == ['ran'], f'outside the main thread the call still runs: {got}')
+        t0 = time.time()
+        try:
+            with c.time_limit('outer'):
+                with c.time_limit('inner'): pass
+                time.sleep(6)
+            expect(False, 'a limit inside another must not switch the outer one off')
+        except c.HubSilent: expect(time.time() - t0 < 5, f'the outer limit still fires: {time.time() - t0:.1f} s')
+    finally:
+        if old is None: del os.environ['YS_HUB_LIMIT']
+        else: os.environ['YS_HUB_LIMIT'] = old
+    R = Repo(); a = ('pictures', f'content/{NAME}'); rc, out = R.run(*a); expect(rc == 0, f'pictures run A: {out[-300:]}')      # fetched: its result.json stays in the work copy
+    f = R.r / 'pipeline/cloudjobs/run_check.py'; f.write_text(f.read_text() + '# a later text of the job program: another key, so a new run of the same commit and check without --again\n')
+    R.set('result', 'down'); rc, out = R.run(*a)
+    expect(rc == 2 and len(R.jobs()) == 2 and 'left no result' not in out and not any(r['stage'] == 'NO_OUTPUT' for r in R.records()), f'the hub cannot be asked and run A\'s result.json is still here: run B stays open, it is not closed as empty: rc {rc}, {[(r["state"], r["stage"]) for r in R.records()]}: {out[-300:]}')
+    R.set('result', 'pass'); rc, out = R.run(*a); expect(rc == 0 and len(R.jobs()) == 2, f'and the next call reads run B: rc {rc}, {len(R.jobs())} jobs: {out[-300:]}')
+
+
+def test_the_newest_launch_stands_for_the_check_not_the_newest_record():
+    """review 1 part A, 24 Dec 2026: a job taken over from the hub got "now" as its record time, sorted after the newer run, and an OLDER PASS was answered after a FAIL"""
+    R = Repo(); rc, out = R.tests(); expect(rc == 0, f'run 1 passes: {out[-300:]}')
+    shutil.rmtree(R.r / '.git/ys_paid_runs'); (R.r / 'sessions/costs.csv').unlink(); time.sleep(1.1)      # a fresh clone; launches are seconds apart in their tags
+    R.set('result', 'fail'); rc, out = R.tests('--again'); expect(rc == 1 and len(R.jobs()) == 2, f'run 2 fails: rc {rc}: {out[-300:]}')
+    time.sleep(1.1); R.set('result', 'pass')      # job 1's log would PASS, job 2's is what it was: the fake has one result word, so the JOB ID is what is asserted
+    rc, out = R.tests(); line = next((l for l in out.split('\n') if l.startswith(('PASS:', 'FAIL:'))), ''); expect(f"(job {R.jobs()[1]['id']}," in line and len(R.jobs()) == 2, f'the same command reads run 2, the newest launch, not run 1 that was only now taken over: {out[-500:]}')
+
+
+def test_a_result_read_later_mends_a_record_closed_as_empty():
+    R = Repo(); R.tests(); f = next((R.r / '.git/ys_paid_runs').glob('*.json')); rec = json.loads(f.read_text()); rec.update(stage='NO_OUTPUT', fetched=False, reason='the job completed but left no result'); f.write_text(json.dumps(rec))
+    rc, out = R.tests(); rec = json.loads(f.read_text()); expect(rc == 0 and (rec['stage'], rec['fetched'], rec['reason']) == ('COMPLETED', True, ''), f'the record says what happened: rc {rc}, {rec["stage"]} {rec["fetched"]} {rec["reason"]!r}')
+
+
+def test_a_no_verdict_message_never_shows_the_nonce():
+    R = Repo(); R.set('damage', 'noend'); rc, out = R.tests(); nonce = json.loads(R.jobs()[0]['env']['SPEC'])['nonce']
+    expect(rc == 2 and 'Last job log lines' in out and nonce not in out, f'rc {rc}: {out[-500:]}')
+
+
+def test_a_stale_log_file_is_never_taken_for_this_runs_log():
+    R = Repo(); a = ('pictures', f'content/{NAME}'); rc, out = R.run(*a); expect(rc == 0, f'run A: {out[-300:]}')
+    R.set('result', 'logdown'); rc, out = R.run(*a); expect(rc == 2 and 'could not be fetched' in out, f'result.json came, log.txt did not, an old log.txt is here: no verdict: rc {rc}: {out[-300:]}')
+
+
+def test_adopt_and_resolve_have_a_time_limit():
+    """each of the two hangs while no other limit is around it: without its own the command runs until the test kills it"""
+    R = Repo(); R.tests(); shutil.rmtree(R.r / '.git/ys_paid_runs'); (R.r / 'sessions/costs.csv').unlink()
+    R.set('inspect', 'hang%d' % (R.count('inspects.json') + 1)); t0 = time.time(); rc, out = R.tests(YS_HUB_LIMIT='1')      # the take-over of a finished job asks its minutes
+    expect(rc == 2 and time.time() - t0 < 30 and 'the job 000' in out, f'adopt: rc {rc}, {time.time() - t0:.0f} s: {out[-300:]}')
+    R = Repo(); R.set('stage', 'RUNNING'); R.tests(); R.set('inspect', 'hang%d' % (R.count('inspects.json') + 1)); t0 = time.time(); rc, out = R.tests(YS_HUB_LIMIT='1')      # an open record is resolved first
+    expect(rc == 2 and time.time() - t0 < 30 and 'the job of run' in out and len(R.jobs()) == 1, f'resolve: rc {rc}, {time.time() - t0:.0f} s: {out[-300:]}')
+
+
+def test_the_job_side_of_a_log_result():
+    """review 1 part B: three lines of the job program no test could turn red"""
+    rc, log, res, commits = in_job({})
+    expect(rc == 1 and not res['steps'] and not res['error'] and not res['ok'], f'a job that ran no step has no verdict: rc {rc}: {res}')
+    asked = []
+    for nonce in ('0123456789abcdef', ''):
+        m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runpip_')); atexit.register(shutil.rmtree, d, True)
+        def must(self, cmd, **kv):
+            asked.append((nonce, ' '.join(cmd) if isinstance(cmd, list) else cmd))
+            if isinstance(cmd, list) and cmd[0] == 'git': raise RuntimeError('stop here')
+            return ''
+        m.Run.must = must; m.upload = lambda *a: None
+        spec = dict(tag='t', key='k', commit='c', branch='main', url='u', check='x', mode='tests', files=[], setup=[], image='i', timeout=900, work=str(d / 'w'), nonce=nonce)
+        old = dict(os.environ)
+        try:
+            os.environ.update(SPEC=json.dumps(spec)); 
+            with contextlib.redirect_stdout(io.StringIO()): m.main()
+        finally: os.environ.clear(); os.environ.update(old)
+    got = sorted({n for n, c in asked if '--target' in c and 'huggingface_hub' in c})
+    expect(got == [''], f'the upload library is installed only for a job that uploads: {got}')
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): print('a line a test did not end', end=''); runner().emit(dict(tag='t', nonce='n1'), dict(tag='t', ok=True, steps=[]))
+    got, why, _ = client().read_block(buf.getvalue().split('\n'), 't', 'n1'); expect(got and got['ok'], f'the block starts on its own line: {why}')
+
+
 @contextlib.contextmanager
 def counting_hub():
     """a stand-in huggingface_hub for the program in the job: counts every dataset commit"""
@@ -394,7 +496,7 @@ def in_job(files, setup=(), nonce='0123456789abcdef'):
     """the real program in tests mode on a stand-in commit -> (exit code, its log lines, the result.json it wrote, dataset commits)"""
     m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runlog_')); atexit.register(shutil.rmtree, d, True); src = d / 'src'; (src / 'tests').mkdir(parents=True)
     for n, body in files.items(): (src / f'tests/{n}.py').write_text(body)
-    git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
+    git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '--allow-empty', '-qm', 'x')
     real = m.Run.must
     m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' or cmd[-1] in setup else ''
     m.versions = lambda run: {}

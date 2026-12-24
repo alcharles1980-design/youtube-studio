@@ -2,7 +2,7 @@
 checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch) and hands the result back:
 a spec with a `nonce` (suite, shards, tests) gets it PRINTED in this job's own log between markers, with no dataset commit (the hub allows 128 an hour); the exit code is then 0 for a verdict, pass or fail,
 and 1 when there is none (setup failed). Without a nonce (pictures, which saves a pack) it uploads result.json + log.txt + pack to the private dataset under checks/<commit>/<check>/, in one commit.
-The token is taken out of the environment the checks get (repo code with root or sudo can still read it from /proc); only the media fetch and the upload are handed it. Env: SPEC (json), HF_TOKEN (secret)."""
+The token is taken out of the environment the checks get (repo code with root or sudo can still read it from /proc); only the media fetch and the upload are handed it. Env: SPEC (json), HF_TOKEN (secret; only a job without a nonce is given it)."""
 import base64, gzip, hashlib, json, os, pathlib, platform, random, re, signal, subprocess, sys, time
 
 # suite and tests copy the GitHub runner (ubuntu-latest = ubuntu-26.04, image 20261214.36): what it has preinstalled, and nothing that validate.yml installs for itself.
