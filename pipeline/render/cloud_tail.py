@@ -443,17 +443,17 @@ def job(folder):
 
     waits = [0]
 
-    def retry(what, fn, tries=6):
+    def retry(what, fn, tries=6, wait_limit=True):
         a = 0
         while True:
             try: return fn()
             except Exception as e:
-                if limited(e) and waits[0] < JOB_LIMIT_TRIES:      # the hub's commit limit is per hour: a finished encode is not thrown away for it. One budget for the whole job.
+                if wait_limit and limited(e) and waits[0] < JOB_LIMIT_TRIES:      # the hub's commit limit is per hour: a finished encode is not thrown away for it. One budget for the whole job.
                     waits[0] += 1; print(f'retry {what}: the hub refuses commits for now (429); waiting {LIMIT_WAIT_S / 60:.0f} min ({waits[0]} of {JOB_LIMIT_TRIES})', flush=True); time.sleep(LIMIT_WAIT_S); continue
                 if a == tries - 1: raise
                 a += 1; print('retry', what, a, type(e).__name__, str(e)[:160]); time.sleep(5 * 2 ** (a - 1))
 
-    def get(path): return pathlib.Path(retry(path, lambda: api.hf_hub_download(repo, path, repo_type='dataset', local_dir=str(W / 'dl'))))
+    def get(path): return pathlib.Path(retry(path, lambda: api.hf_hub_download(repo, path, repo_type='dataset', local_dir=str(W / 'dl')), tries=8, wait_limit=False))
     video = W / 'video' / spec['video']; work = W / 'work'; (work / 'chunks').mkdir(parents=True, exist_ok=True)
     now = ['the inputs', time.time()]; beat_s = float(os.environ.get('YS_TAIL_BEAT') or BEAT_S)
 

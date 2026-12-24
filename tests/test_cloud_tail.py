@@ -55,6 +55,15 @@ if os.environ.get('FAKE_FIRST_FAIL'):      # the commit of the first version fai
         if 'first.json' in k['commit_message'] and left[0]: left[0] -= 1; raise OSError('the hub is away')
         return real_commit2(self, **k)
     Hub.create_commit = create_commit
+if os.environ.get('FAKE_429_DL'):      # every input download is refused once for the hub's download limit
+    real_dl, hit = Hub.hf_hub_download, []
+    def hf_hub_download(self, repo, path, **k):
+        if path not in hit: hit.append(path); raise RuntimeError('429 Too Many Requests')
+        return real_dl(self, repo, path, **k)
+    Hub.hf_hub_download = hf_hub_download
+if os.environ.get('FAKE_PACE'):      # the pace verdict alone decides
+    sys.path.insert(0, os.path.join(sys.argv[3], '..', 'qa')); import pace_probe
+    pace_probe.finished_pace = lambda *a: (os.environ['FAKE_PACE'] == 'fail', 'PACE: ' + os.environ['FAKE_PACE'])
 cloud_tail.job(sys.argv[2])
 '''
 
@@ -269,17 +278,22 @@ def test_the_first_version_is_ready_before_the_upload_copy_exists():
 
 
 def test_a_first_json_of_another_job_is_not_taken_for_this_one():
+    """a whole first version of an earlier job is on the hub, files and all: only its run tag says it is not this job's"""
     v, w, h, b = fixture()
-    with World(fail=True, stage='RUNNING') as W:
+    with World() as W:
+        res, _ = W.run(v, w, h, b)
+        hub = W.d / f"hub/tail/{res['key']}"; (hub / 'result.json').unlink()
+        doc = json.loads((hub / 'first.json').read_text()); doc['run'] = 'an-earlier-run'; (hub / 'first.json').write_text(json.dumps(doc))
+        (w / 'phone-720p.mp4').unlink(); W.api.fail = True; W.api.stage = 'RUNNING'; naps = []
+
         def nap(s):
-            key = W.api.launched[0]['env']['KEY']; f = W.d / f'hub/tail/{key}/first.json'
-            if f.exists(): W.api.stage = 'ERROR'
-            f.write_text(json.dumps(dict(key=key, run='an-earlier-run', rc=0, outputs={}, log='')))
+            naps.append(s)
+            if len(naps) == 2: W.api.stage = 'ERROR'
         out = io.StringIO()
         with Patched((CT, '_sleep', nap)), contextlib.redirect_stdout(out):
             try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
             except CT.TailFailed: pass
-        assert 'FIRST VERSION' not in out.getvalue() and not (w / 'phone-720p.mp4').exists()
+        assert len(W.api.launched) == 2 and 'FIRST VERSION' not in out.getvalue() and not (w / 'phone-720p.mp4').exists(), out.getvalue()[-1500:]
 
 
 def test_the_narration_is_on_the_dataset_and_listed_so_a_machine_with_no_run_folder_gets_it():
@@ -581,6 +595,34 @@ def test_a_local_plain_hook_never_stands_in_for_the_listed_mix_of_the_same_voice
             assert voice_check.pick_narration(fresh, work, 'hook') == work / 'voice/hook_mix.wav', 'the mix in the work folder wins over the plain hook in the video folder'
             tone(fresh / 'voice/hook.wav', 1.5)      # a new voice: the listed mix is the old voice's
             assert voice_check.pick_narration(fresh, None, 'hook') == fresh / 'voice/hook.wav'
+
+
+def test_deliver_keeps_an_entry_added_while_it_uploads():
+    import deliver
+    v, w, h, b = fixture()
+    cut = pathlib.Path(tempfile.mkdtemp()) / 'notes.md'; cut.write_text('notes')
+
+    def upload(local, repo, remote):
+        m = json.loads((v / 'media.json').read_text()); m['files']['voice/hook.wav'] = dict(sha256='aa', size=1); (v / 'media.json').write_text(json.dumps(m))      # the narration command finishes meanwhile
+    rc, lines = deliver.deliver(v, cut, 'full-v3-notes.md', upload=upload)
+    assert rc == 0 and sorted(json.loads((v / 'media.json').read_text())['files']) == ['previews/full-v3-notes.md', 'voice/hook.wav'], (rc, lines)
+
+
+def test_refused_input_downloads_leave_the_commits_their_waits():
+    v, w, h, b = fixture()
+    with World() as W:
+        with Patched((os, 'environ', dict(os.environ, FAKE_429='1', FAKE_429_DL='1'))): res, out = W.run(v, w, h, b)
+        assert res['rc'] == 1 and all(f'({n} of {CT.JOB_LIMIT_TRIES})' in W.api.log for n in (1, 2, 3)) and f'(4 of {CT.JOB_LIMIT_TRIES})' not in W.api.log, W.api.log[:3000]
+
+
+def test_the_pace_alone_fails_the_first_version():
+    for pace, rc in (('pass', 0), ('fail', 1)):
+        v, w, h, b = fixture()
+        (v / 'visuals/hook_page.py').write_text('NUMBER_HOLDS = []\n')
+        with World() as W:
+            with Patched((os, 'environ', dict(os.environ, FAKE_PACE=pace))): res, out = W.run(v, w, h, b)
+            first = json.loads((W.d / f"hub/tail/{res['key']}/first.json").read_text())['rc']
+            assert res['rc'] == rc == first and f'PACE: {pace}' in out, (pace, res['rc'], first, W.api.log[-2000:])
 
 
 def test_the_setup_of_the_job_is_never_silent():

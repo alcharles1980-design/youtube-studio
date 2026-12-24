@@ -81,6 +81,7 @@ def deliver(folder, file, name, what='', for_review='', upload=None, pre=None, d
     if dry_run:
         return 0, [f'DRY RUN: would upload {file.name} ({size} bytes, sha256 {digest[:12]}) to {repo} {remote}, list it in media.json as {key}, ' + (f'then run pre_albert.py{" --opening" if name.startswith("opening-") else " --render"}.' if ext == '.mp4' else 'and stop (not a video: pre_albert.py is not run).') + ' Nothing was uploaded or written.']
     upload(file, repo, remote)
+    m = json.loads(mj_path.read_text())      # read again: the upload took minutes and another tool may have added entries
     m.setdefault('files', {})[key] = {'what': what or f'{name}: delivered {clock.day_text()}', 'sha256': digest, 'size': size}
     mj_path.write_text(json.dumps(m, indent=2, ensure_ascii=False) + '\n')
     out = [f'uploaded {name} ({size} bytes, sha256 {digest[:12]}) and listed it in {mj_path.relative_to(ROOT) if mj_path.is_relative_to(ROOT) else mj_path}']
