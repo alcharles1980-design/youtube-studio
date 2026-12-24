@@ -78,10 +78,14 @@ def pick_narration(video, work=None, part='hook', download=True):
     m = json.load(open(mj)); folder = media_folder(mj)
     try: from huggingface_hub import hf_hub_download     # needed only to fetch a narration that is not on disk
     except ImportError: raise SystemExit('VOICE CHECK: the narration is not on disk and huggingface_hub is not installed (pip install huggingface_hub) to fetch it')
-    for n in names:
-        try: return pathlib.Path(hf_hub_download(m['repo_id'], folder + 'voice/' + n, repo_type='dataset', local_dir=(work or video) / 'hf'))
+    files = m.get('files', {}); listed = [n for n in names if isinstance(files.get('voice/' + n), dict)]      # what media.json lists wins, by name and by sha256
+    for n in listed or names:
+        try: f = pathlib.Path(hf_hub_download(m['repo_id'], folder + 'voice/' + n, repo_type='dataset', local_dir=(work or video) / 'hf'))
         except Exception as e:
-            last = e
+            last = e; continue
+        want = (files.get('voice/' + n) or {}).get('sha256') if n in listed else None
+        if want and sha256(f) != want: raise SystemExit(f'VOICE CHECK: voice/{n} on Hugging Face is not the narration media.json lists (sha256): publish the right one (python3 pipeline/render/cloud_tail.py narration <video folder>)')
+        return f
     raise SystemExit(f'VOICE CHECK: no {part} narration on disk or on Hugging Face ({type(last).__name__}): run the voice step or fetch it')
 
 
