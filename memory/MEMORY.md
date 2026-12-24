@@ -128,6 +128,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A check that reads less than it claims failed twice: the merge check read only record files while saying every line of both sides was there; compare the whole result with what git itself makes of the parents _(ops/fast-merge, unknown)_
 - 2026-12-24 · A check that runs the copy in the folder being judged can be switched off by editing that copy; take the judge from main _(ops/fast-merge, unknown)_
 - 2026-12-24 · Git hooks shared from one work copy run its uncommitted files for every builder; replace a hook in one step and test mutations in a scratch work copy _(ops/fast-merge, unknown)_
+- 2026-12-24 · A new file the pre-push hook needs must be added to every test that builds a scratch hooks folder: grep the tests for secret_patterns.sh before pushing _(ops/fast-merge, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
