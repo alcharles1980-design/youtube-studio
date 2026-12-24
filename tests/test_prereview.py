@@ -153,6 +153,7 @@ def test_lint_on_changed_lines_only():
     got = sorted((h['check'], h['line']) for h in E.lint_python('a.py', src, set(range(1, 20)), CFG))
     expect(got == [('exit-code-ignored', 6), ('exit-code-ignored', 7), ('no-time-limit', 5), ('no-time-limit', 6), ('swallowed-error', 4)], f'{got}')
     expect(E.lint_python('a.py', src, {2}, CFG) == [], 'an unchanged line is never reported')
+    expect(E.lint_python('a.py', 'run.must(["git", "clone", "u"])\n', {1}, CFG) == [], 'a repo helper is not judged as a bare network call')
     sh = 'set -euo pipefail\nfalse || true\nx; rc=$?\ncd /tmp\nset +e\ny; rc=$?\n# a || true\n'
     got = [(h['check'], h['line']) for h in E.lint_shell('a.sh', sh, set(range(1, 8)), CFG)]
     expect(got == [('ignored-failure', 2), ('set-e-skips', 3)], f'{got}')

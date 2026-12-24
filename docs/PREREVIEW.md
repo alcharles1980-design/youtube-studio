@@ -43,6 +43,6 @@ The gate takes `scripts/prereview.py`, `pipeline/cloudjobs/run_prereview.py` and
 - The job sends its result back in its own log (no commit to the Hugging Face dataset, which allows 128 an hour), so it also gets no token.
 - cpu-upgrade (8 vCPUs, $0.03 an hour), launched once through `pipeline/paidjob.py`; estimate and worst case printed before launch; a worst case over $0.10 is refused. The ESTIMATE and ACTUAL rows change `sessions/costs.csv`: commit them.
 - Settings, caps and the lint rules: `ops/prereview.yaml`.
-- A test file slower than 60 s is not run per mutant (listed). Mutants left unjudged make the answer "could not judge".
+- A test file slower than 150 s is not run per mutant (listed). Mutants left unjudged make the answer "could not judge".
 - A test that fails by chance counts as catching a mutant: a survivor list can be too short, never proof of good tests.
 - Only one change per line, so a line with two faults shows one. Constants are not changed. `.py` files under `tests/` are not mutated.

@@ -193,8 +193,9 @@ def _name(n):
 
 
 def _network(call, cfg):
-    """urlopen / requests, or a subprocess whose literal command goes to the network"""
+    """urlopen / requests, or a subprocess.* call whose literal command goes to the network (a repo helper is not judged)"""
     if _name(call.func).endswith('urlopen') or _name(call.func).startswith('requests.'): return True
+    if not _name(call.func).startswith('subprocess.'): return False
     a = call.args[0] if call.args else None
     words = [e.value for e in getattr(a, 'elts', []) if isinstance(e, ast.Constant) and isinstance(e.value, str)]
     first = words[0] if words and isinstance(a.elts[0], ast.Constant) else ''

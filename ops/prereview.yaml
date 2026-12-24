@@ -3,7 +3,7 @@
 mutation:
   workers: 8            # cpu-upgrade's vCPUs; the container reports the host's count, which starved it of threads (24 Dec 2026)
   test_limit_s: 240     # the unmutated run of a test file
-  slow_s: 60            # a test file slower than this is not run for every mutant (listed in the report; its mutants count as not judged if no other test names the file)
+  slow_s: 150           # a test file slower than this is not run for every mutant (listed in the report; its mutants count as not judged if no other test names the file)
   per_job: 150          # mutants one job takes; more are spread over jobs side by side
   max_jobs: 4
   max_mutants: 600      # over this the branch is too big to judge: split it
