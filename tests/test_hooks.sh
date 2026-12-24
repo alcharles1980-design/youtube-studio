@@ -97,6 +97,8 @@ printf '#!/usr/bin/env bash\necho "${X:+ it'"'"'s here}"\n' > "$G/trap.sh"; git 
 git -C "$G" reset -q; rm -f "$G/trap.sh"
 echo "KEY=" > "$G/.env.example"; git -C "$G" add .env.example
 (cd "$G" && git commit -qm ex >/dev/null 2>&1) && echo "ok   git pre-commit allows .env.example" || { echo "FAIL pre-commit blocked .env.example"; FAIL=1; }
+# the push hook refuses a ref that is not a commit (it cannot scan it), so the hook tests feed it a real one
+psha() { git -C "$1" add -A >/dev/null 2>&1; git -C "$1" -c core.hooksPath=/dev/null -c user.name=t -c user.email=t@t commit -q --allow-empty -m p >/dev/null 2>&1; git -C "$1" rev-parse HEAD; }
 # The template must be able to commit ITSELF with its own hooks (dogfood): no false positives on its own files
 D=$(mktemp -d); copy_tree "$D/self"; rm -rf "$D/self/.git"; git -C "$D/self" init -q
 # the media guard (PILOT_LESSONS 170) refuses a first commit of images already tracked in the real repo: leave those out of this copy
@@ -106,9 +108,9 @@ git -C "$D/self" config core.hooksPath .githooks; git -C "$D/self" add -A
 (cd "$D/self" && git -c user.name=t -c user.email=t@t commit -qm "self" -m "Agent: scriptwriter" >/dev/null 2>/tmp/self_err) \
   && echo "ok   the template commits itself through its own hooks" || { echo "FAIL self-commit: $(cat /tmp/self_err)"; FAIL=1; }
 rm -rf "$D" /tmp/self_err
-OUT=$(echo "refs/heads/main 1 refs/heads/main 0" | (cd "$G" && bash .githooks/pre-push 2>&1)) && { echo "FAIL pre-push allowed main"; FAIL=1; } || echo "ok   git pre-push blocks main"
+OUT=$(echo "refs/heads/main $(psha "$G") refs/heads/main 0000000000000000000000000000000000000000" | (cd "$G" && bash .githooks/pre-push 2>&1)) && { echo "FAIL pre-push allowed main"; FAIL=1; } || echo "ok   git pre-push blocks main"
 git -C "$G" config agentteam.allowMainPush true
-echo "refs/heads/main 1 refs/heads/main 0" | (cd "$G" && bash .githooks/pre-push >/dev/null 2>&1) && echo "ok   pre-push main opt-out works" || { echo "FAIL opt-out"; FAIL=1; }
+echo "refs/heads/main $(psha "$G") refs/heads/main 0000000000000000000000000000000000000000" | (cd "$G" && bash .githooks/pre-push >/dev/null 2>&1) && echo "ok   pre-push main opt-out works" || { echo "FAIL opt-out"; FAIL=1; }
 # Worktree flow
 mkdir -p "$G/sessions/active" "$G/scripts"; cp sessions/_template.md "$G/sessions/"; cp scripts/worktree.sh "$G/scripts/"
 WT_OUT=$(cd "$G" && bash scripts/worktree.sh new feat-x "Test objective" 2>&1)
@@ -252,9 +254,9 @@ else
 fi
 # --- direct-push setting saved in the repo + guardrails switched on every session ---
 M=$(mktemp -d); git -C "$M" init -q; cp -R .githooks scripts .claude "$M"/
-echo "refs/heads/main 1 refs/heads/main 0" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL main push allowed without the setting"; FAIL=1; }
+echo "refs/heads/main $(psha "$M") refs/heads/main 0000000000000000000000000000000000000000" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL main push allowed without the setting"; FAIL=1; }
 printf 'allow_main_push: true\ntest: "true"\n' > "$M/.agent-team.yaml"      # a test line is required now: repo_ci.sh fails closed without one (G18)
-echo "refs/heads/main 1 refs/heads/main 0" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) \
+echo "refs/heads/main $(psha "$M") refs/heads/main 0000000000000000000000000000000000000000" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) \
   && echo "ok   allow_main_push in .agent-team.yaml lets the pre-push hook allow main" || { echo "FAIL allow_main_push"; FAIL=1; }
 git -C "$M" config --unset core.hooksPath 2>/dev/null
 CLAUDE_PROJECT_DIR="$M" bash "$M/.claude/hooks/session-start.sh" >/dev/null 2>&1
@@ -319,12 +321,12 @@ rm -rf "$LC"
 # pre-push runs the repo's own test, as .agent-team.yaml says (review 06 finding 2)
 PP=$(mktemp -d); git -C "$PP" init -q; cp -R .githooks scripts "$PP"/
 printf 'project: x\ntest: "echo REPO-TEST-RAN >> %s/ran; exit 7"\n' "$PP" > "$PP/.agent-team.yaml"
-OUT=$(echo "refs/heads/feat 1 refs/heads/feat 0" | (cd "$PP" && AGENT_TEAM_PREPUSH_FULL=1 bash .githooks/pre-push 2>&1)); RC=$?
+OUT=$(echo "refs/heads/feat $(psha "$PP") refs/heads/feat 0000000000000000000000000000000000000000" | (cd "$PP" && AGENT_TEAM_PREPUSH_FULL=1 bash .githooks/pre-push 2>&1)); RC=$?
 [ $RC != 0 ] && grep -q REPO-TEST-RAN "$PP/ran" && echo "$OUT" | grep -q 'repo test' && echo "$OUT" | grep -q 'scripts/repo_ci.sh --test' \
   && echo "ok   pre-push blocks when the repo test fails, and says how to see the output" || { echo "FAIL pre-push did not run/enforce the repo test: $OUT"; FAIL=1; }
 printf 'project: x\ntest: "true"\n' > "$PP/.agent-team.yaml"
-echo "refs/heads/feat 1 refs/heads/feat 0" | (cd "$PP" && AGENT_TEAM_PREPUSH_FULL=1 bash .githooks/pre-push >/dev/null 2>&1) && echo "ok   pre-push passes when the repo test passes" || { echo "FAIL pre-push blocked a passing repo test"; FAIL=1; }
-echo "refs/heads/main 1 refs/heads/main 0" | (cd "$PP" && AGENT_TEAM_PREPUSH_FULL=1 bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL pre-push allowed main"; FAIL=1; } || echo "ok   pre-push still blocks main"
+echo "refs/heads/feat $(psha "$PP") refs/heads/feat 0000000000000000000000000000000000000000" | (cd "$PP" && AGENT_TEAM_PREPUSH_FULL=1 bash .githooks/pre-push >/dev/null 2>&1) && echo "ok   pre-push passes when the repo test passes" || { echo "FAIL pre-push blocked a passing repo test"; FAIL=1; }
+echo "refs/heads/main $(psha "$PP") refs/heads/main 0000000000000000000000000000000000000000" | (cd "$PP" && AGENT_TEAM_PREPUSH_FULL=1 bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL pre-push allowed main"; FAIL=1; } || echo "ok   pre-push still blocks main"
 rm -rf "$PP"
 # check_feeds --help prints help and runs nothing (review 06 finding 13); an unknown feed id is an error, not a silent pass
 OUT=$(env -u APCA_KEY python3 scripts/check_feeds.py --help 2>&1); echo "$OUT" | head -1 | grep -q 'health check' && ! echo "$OUT" | grep -qE '^(OK|STALE|FAIL|SKIP) ' && echo "ok   check_feeds --help prints help only" || { echo "FAIL check_feeds --help"; FAIL=1; }
@@ -406,7 +408,7 @@ printf 'project: x\ntest: "echo ARGS:$0 >> %s/args; true"\n' "$IP" > "$IP/.agent
 printf 'project: x\ntest: "echo FASTARGS >> %s/args; true"\n' "$IP" > "$IP/.agent-team.yaml"; git -C "$IP" add -A; git -C "$IP" -c core.hooksPath=/dev/null commit -qm two; ISHA=$(git -C "$IP" rev-parse HEAD)
 OUT=$( cd "$IP" && echo "refs/heads/feat $ISHA refs/heads/feat 0000000000000000000000000000000000000000" | AGENT_TEAM_PREPUSH_TESTED="$ISHA" bash .githooks/pre-push 2>&1 ); echo "$OUT" | grep -q 'SKIPPED for' && [ ! -f "$IP/args" ] && echo "ok   AGENT_TEAM_PREPUSH_TESTED skips the repo test for that exact commit and prints a loud line" || { echo "FAIL prepush tested-switch: $OUT"; FAIL=1; }
 OUT=$( cd "$IP" && echo "refs/heads/feat $ISHA refs/heads/feat 0000000000000000000000000000000000000000" | AGENT_TEAM_PREPUSH_TESTED="0000" AGENT_TEAM_PREPUSH_FULL=1 bash .githooks/pre-push 2>&1 ); [ -f "$IP/args" ] && echo "ok   a different commit id in the switch skips nothing" || { echo "FAIL the switch skipped the test for another commit"; FAIL=1; }
-echo "refs/heads/main 1 refs/heads/main 0" | (cd "$IP" && git config agentteam.allowMainPush true && bash .githooks/pre-push 2>&1) | grep -q '!!!' && echo "ok   the main-push opt-out prints a loud line" || { echo "FAIL opt-out is silent"; FAIL=1; }
+echo "refs/heads/main $(psha "$IP") refs/heads/main 0000000000000000000000000000000000000000" | (cd "$IP" && git config agentteam.allowMainPush true && bash .githooks/pre-push 2>&1) | grep -q '!!!' && echo "ok   the main-push opt-out prints a loud line" || { echo "FAIL opt-out is silent"; FAIL=1; }
 rm -rf "$IP"
 # commit-msg: owned content files need an Agent trailer (post-mortem N8)
 CM=$(mktemp -d); git -C "$CM" init -q; git -C "$CM" config user.email t@t; git -C "$CM" config user.name t

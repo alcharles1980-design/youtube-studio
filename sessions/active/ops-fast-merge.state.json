@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/fast-merge)",
-  "objective": "faster shipping: merge, review and push in minutes (ship tooling)",
-  "current_task": "fast-merge: pre-push guards, merge_main, no re-review on clean merges, review-after, ship trains",
+  "objective": "build a faceless YouTube channel business",
+  "current_task": "faster shipping: three review parts fixed, fresh re-review next",
   "project": "youtube-studio",
   "branch": "ops/fast-merge",
   "status": "building",
