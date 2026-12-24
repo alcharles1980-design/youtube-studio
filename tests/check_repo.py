@@ -36,9 +36,10 @@ if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in th
 # Q12: the repo check is light and NEVER takes the machine's heavy lock (a render running for hours must not refuse a push or a ship). Its tests get a private lock, so the small renders and packs
 # they make do not meet a real one. The one heavy file, test_cloud_states.py, is given the real lock and runs its quick set when another job holds it (the check on GitHub, on an idle machine, runs it in full).
 TEST_LOCK = os.environ.get('YS_HEAVY_LOCK') or '/tmp/ys-heavy.lock'
-def test_env(name):
-    if name == 'test_cloud_states.py': return {'YS_HEAVY_LOCK': TEST_LOCK, 'YS_HEAVY_FALLBACK': 'quick'}
-    return {'YS_HEAVY_LOCK': f'/tmp/ys-heavy-tests.{os.getpid()}.lock'}
+def test_env(name, lane=0):      # tests run side by side (lanes, below) never meet each other's lock
+    side = f'.lane{lane}' if lane else ''
+    if name == 'test_cloud_states.py': return {'YS_HEAVY_LOCK': TEST_LOCK + side, 'YS_HEAVY_FALLBACK': 'quick'}
+    return {'YS_HEAVY_LOCK': f'/tmp/ys-heavy-tests.{os.getpid()}{side}.lock'}
 HELD = {h for h in subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n') if h}
 HELD_DIRS = {str(par) for h in HELD for par in pathlib.PurePosixPath(h).parents if str(par) != '.'}
 def held(p):
@@ -314,10 +315,12 @@ SLOW = {l.split('#')[0].strip() for l in (ROOT / 'tests/slow_tests.txt').read_te
 SKIPPED = [t_ for t_ in TEST_FILES if FAST and t_ in SLOW]
 # Shards (scripts/ci_shards.py, docs/SHIPPING.md): CI splits the test files over jobs; CHECK_REPO_SHARD="i/n" runs slice i only. Popped, so a
 # test that runs this check is not sharded too.
-SHARD = os.environ.pop('CHECK_REPO_SHARD', ''); SHARD_OUT = os.environ.pop('CHECK_REPO_SHARD_OUT', '')
+SHARD = os.environ.pop('CHECK_REPO_SHARD', ''); SHARD_OUT = os.environ.pop('CHECK_REPO_SHARD_OUT', ''); os.environ.pop('CI_PART', None)
+UNITS = None; COUNTS = {}      # UNITS: what this shard runs, a file or a part "test_x.py#i/n" (scripts/ci_shards.py); COUNTS: "@ran of total" for each part
 if SHARD:
     sys.path.insert(0, str(ROOT / 'scripts')); import ci_shards
-    mine_ = ci_shards.shard(TEST_FILES, SHARD)      # a bad value stops the run
+    UNITS = ci_shards.shard(TEST_FILES, SHARD)      # a bad value stops the run
+    mine_ = {u_.split('#')[0] for u_ in UNITS}
     print(f'check_repo: !!! shard {SHARD}: only {len(mine_)} of {len(TEST_FILES)} test files run in this call !!!')
     SKIPPED += [t_ for t_ in TEST_FILES if t_ not in mine_ and t_ not in SKIPPED]
 for t_ in sorted(SLOW - set(TEST_FILES)): fails.append(f'tests/slow_tests.txt names {t_}, which is not a test file in tests/')
@@ -326,21 +329,81 @@ sys.path.insert(0, str(ROOT / 'scripts')); import tempcap      # Q12: each test 
 CAPS = {l.split('#')[0].split()[0]: int(l.split('#')[0].split()[1]) for l in (ROOT / 'tests/temp_caps.txt').read_text().splitlines() if l.split('#')[0].strip()} if (ROOT / 'tests/temp_caps.txt').exists() else {}
 # Contract C9: no test leaves a tracked or new file changed (tests/tree_guard.py). Slow tests are outside it, as before.
 sys.path.insert(0, str(ROOT / 'tests')); import tree_guard
-guard_ = None if NO_TESTS else tree_guard.Guard(ROOT)
-for t_ in ([] if NO_TESTS else TEST_FILES):
-    if t_ in SKIPPED: continue
+# LANES: inside a CI shard the test files run side by side (the runner has 4 CPUs; 23 Dec 2026, docs/SHIPPING.md). Each lane after the first works
+# in its OWN full copy of the checkout, so a test never sees another's files and the changed-tree check still names the file that did it. Within a
+# lane files run one after the other, as before. A run by hand (no shard) has one lane. CHECK_REPO_LANES sets the number.
+import threading
+LANES = int(os.environ.pop('CHECK_REPO_LANES', '') or (2 if SHARD and (os.cpu_count() or 1) >= 4 else 1))
+todo_ = [u_ for u_ in (UNITS if UNITS is not None else TEST_FILES) if not NO_TESTS and u_.split('#')[0] not in SKIPPED]
+ROOTS = [ROOT]
+if LANES > 1 and not (ROOT / '.git').is_dir(): LANES = 1      # a linked worktree: a copy of it would share its index and HEAD
+if LANES > 1 and len(todo_) > 1:
+    w_ = ci_shards.weights() if SHARD else {}
+    if SHARD: todo_.sort(key=lambda u_: -ci_shards.seconds(u_, w_))      # longest first, so no long file starts last
+    try:
+        for k_ in range(1, LANES):
+            d_ = pathlib.Path(tempfile.mkdtemp(prefix=f'ys-lane{k_}-', dir=ROOT.parent)) / ROOT.name
+            ROOTS.append(d_)
+            subprocess.run(['cp', '-a', str(ROOT), str(d_)], check=True, capture_output=True)
+    except (OSError, subprocess.CalledProcessError) as e:      # no second copy: one lane, which is slower and checks the same
+        print(f'check_repo: no copy of the checkout for a second lane ({e}): the tests run one after the other')
+        for d_ in ROOTS[1:]: shutil.rmtree(d_.parent, ignore_errors=True)
+        ROOTS = [ROOT]
+    print(f'check_repo: {len(ROOTS)} lanes')
+# Files that write under one fixed folder outside the checkout (/tmp/review/<video>_<date>_<kind>) never run at the same time as each other.
+ONE_AT_A_TIME = re.compile(r'review_fixture|review\.py|^import review\b', re.M)
+alone_ = {u_ for u_ in todo_ if ONE_AT_A_TIME.search((ROOT / 'tests' / u_.split('#')[0]).read_text(errors='replace'))}
+turn_ = threading.Condition(); busy_ = [False]
+def take_():
+    with turn_:
+        while todo_:
+            for k_, u_ in enumerate(todo_):
+                if u_ in alone_ and busy_[0]: continue
+                busy_[0] = busy_[0] or u_ in alone_
+                return todo_.pop(k_)
+            turn_.wait()
+    return None
+def run_unit_(unit_, lane_, root_, guard_):
+    t_, _, part_ = unit_.partition('#')
     t1 = time.time()
     cap_ = CAPS.get(t_, int(os.environ.get('CHECK_REPO_TEMP_CAP_MB', '1500')))
-    rc_, out_, peak_ = tempcap.run([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT, cap_, cwd=ROOT, env=test_env(t_))      # own process group: a hang is cut off whole
+    how_ = f'CI_PART={part_} ' if part_ else ''
+    rc_, out_, peak_ = tempcap.run([sys.executable, str(root_ / 'tests' / t_)], TEST_LIMIT, cap_, cwd=root_, env={**test_env(t_, lane_), **({'CI_PART': part_} if part_ else {})})      # own process group: a hang is cut off whole
     if rc_ == 'cap': fails.append(f'tests/{t_} STOPPED: its temp files passed {cap_} MB (peak {peak_:.0f} MB); make the test smaller or clean up as it goes (tests/temp_caps.txt)')
     elif rc_ == 'left': fails.append(f'tests/{t_} left processes running after it ended (they were stopped): wait for or kill what the test starts')
-    if 'HEAVY TEST SKIPPED' in out_: print(f'check_repo: !!! tests/{t_}: another heavy job holds the lock, so only its quick set ran !!!')
+    if 'HEAVY TEST SKIPPED' in out_:
+        print(f'check_repo: !!! tests/{t_}: another heavy job holds the lock, so only its quick set ran !!!')
+        if part_: fails.append(f'tests/{t_} part {part_} ran only the quick set: a part of a split file must run in full')
     if rc_ in ('cap', 'left'): pass
-    elif rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {TEST_LIMIT} s, so it was stopped (run it by hand: python3 tests/{t_})')
-    elif rc_: fails.append(f'tests/{t_} fails (exit {rc_}; run: python3 tests/{t_}):\n  ' + out_.strip().replace('\n', '\n  ')[-500:])
+    elif rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {TEST_LIMIT} s, so it was stopped (run it by hand: {how_}python3 tests/{t_})')
+    elif rc_: fails.append(f'tests/{t_} fails (exit {rc_}; run: {how_}python3 tests/{t_}):\n  ' + out_.strip().replace('\n', '\n  ')[-500:])
+    if part_:      # the part must say how many of the file's cases it ran (tests/ci_part.py); the gate job adds the parts up
+        said_ = re.findall(rf'(?m)^ci-part {part_}: ran (\d+) of (\d+)\s*$', out_)
+        if said_: COUNTS[unit_] = f'@{said_[-1][0]}of{said_[-1][1]}'
+        elif rc_ == 0: fails.append(f'tests/{t_} declares CI_PARTS but part {part_} printed no "ci-part {part_}: ran k of m" line (tests/ci_part.py): it cannot be shown which cases ran')
     ch_ = guard_.changed()
     if ch_ and t_ not in SLOW: fails.append(f'tests/{t_} left the repo changed (a test writes only in its own scratch folder; if something else edited this folder during the run, run the check again):\n  ' + ch_.replace('\n', '\n  '))
-    LAPS.append((time.time() - t1, f'tests/{t_}')); T_LAP = time.time()
+    LAPS.append((time.time() - t1, f'tests/{unit_}'))
+broke_ = []
+def lane_(k_):
+    try:
+        guard_ = tree_guard.Guard(ROOTS[k_])
+        while (u_ := take_()) is not None:
+            try: run_unit_(u_, k_, ROOTS[k_], guard_)
+            finally:
+                with turn_:
+                    if u_ in alone_: busy_[0] = False
+                    turn_.notify_all()
+    except BaseException as e: broke_.append(f'the test runner broke in lane {k_}: {type(e).__name__}: {e}')      # a thread's error must turn the check red
+want_ = len(todo_); before_ = len(LAPS)
+if todo_:
+    lanes_ = [threading.Thread(target=lane_, args=(k_,)) for k_ in range(len(ROOTS))]
+    for th_ in lanes_: th_.start()
+    for th_ in lanes_: th_.join()
+for d_ in ROOTS[1:]: shutil.rmtree(d_.parent, ignore_errors=True)
+fails += broke_
+if len(LAPS) - before_ != want_: fails.append(f'{want_} test files or parts were to run and {len(LAPS) - before_} did')
+T_LAP = time.time()
 
 # Lint (audit row 15, a FAILURE since 14 Dec 2026): the agent standards card, the agent files, the flaw lists, the prompts and the lists
 # of boxes must agree, so the card cannot name a check that no agent or list carries.
@@ -403,7 +466,7 @@ for h_ in sorted(p for p in (ROOT / 'content').glob('*/handoff/[0-9]*.md') if he
 lap('lint')
 ran_ = {name_[len('tests/'):]: round(d_, 1) for d_, name_ in LAPS if name_.startswith('tests/')}
 for t_, d_ in sorted(ran_.items()): print(f'dur tests/{t_} {d_}')     # python3 scripts/ci_shards.py refresh <CI log> reads these
-if SHARD_OUT: pathlib.Path(SHARD_OUT).write_text(json.dumps({'shard': SHARD, 'ran': ran_}))
+if SHARD_OUT: pathlib.Path(SHARD_OUT).write_text(json.dumps({'shard': SHARD, 'ran': {k_ + COUNTS.get(k_, ''): v_ for k_, v_ in ran_.items()}}))
 slow = sorted(LAPS, reverse=True)[:3]
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
 print(f'tests run ({len(TEST_FILES) - len(SKIPPED)}): ' + ', '.join(t_ for t_ in TEST_FILES if t_ not in SKIPPED))

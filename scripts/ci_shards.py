@@ -2,47 +2,73 @@
 """Which CI job runs which test file (22 Dec 2026, docs/SHIPPING.md).
     python3 scripts/ci_shards.py plan   --shards 7              print the slices
     python3 scripts/ci_shards.py verify --shards 7 <folder>     the folder holds the shard-*.json each job wrote (the files it RAN):
-                                                                exit 1 if a shard is missing, or a test file ran in none or in two
+                                                                exit 1 if a shard is missing, or a test file (or one of its parts) ran in none or in two;
+                                                                a "::warning::" line names every stored duration that is off by more than 2x
     python3 scripts/ci_shards.py refresh <CI log> [...]         store the measured seconds ("dur tests/x.py 1.2") in tests/ci_durations.json
-tests/check_repo.py takes its slice from shard(). The durations only balance the slices; they never decide whether a file runs."""
+tests/check_repo.py takes its slice from shard(). The durations only balance the slices; they never decide whether a file runs.
+PARTS: a file that declares `CI_PARTS = n` at module level (tests/ci_part.py) is planned as n units "test_x.py#i/n", in different shards where
+there are enough. Each part reports how many of its cases it ran; verify wants parts 1 to n once each and the case counts adding up to the total."""
 import json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STORE = ROOT / 'tests/ci_durations.json'
-ALONE = ('test_c9_clean_tree.py', 'test_cloud_states.py')       # the two that set the floor: each gets a job to itself
+ALONE = ('test_c9_clean_tree.py',)                              # while it is one unit it sets the floor, so it gets a job to itself
 DEFAULT = 6.0                                                   # seconds assumed for a file never measured
-# First weights, seconds, from the check's logs of 22 Dec 2026 (GitHub and local); tests/ci_durations.json overrides them.
-SEED = {'test_c9_clean_tree.py': 200, 'test_cloud_states.py': 250, 'test_pre_albert.py': 145, 'test_check_tracked_only.py': 110,
-        'test_fresh_clone.py': 60, 'test_cold_start_fixes.py': 55, 'test_review_1217_struct.py': 48, 'test_local_render_smoke.py': 42,
-        'test_pipeline_round2.py': 38, 'test_review_gate4.py': 37, 'test_machinery_install.py': 36, 'test_review_flow.py': 31,
-        'test_machinery_ship.py': 30, 'test_review_1217_loop.py': 22, 'test_ship_lock.py': 20, 'test_state_generated.py': 16}
+LOUD = 30.0                                                     # a stored figure is only reported as stale when the measured time is over this
+KEY = re.compile(r'(test_[^#@]*\.py)(?:#(\d+)/(\d+)(?:@(\d+)of(\d+))?)?')      # a unit: file, part i of n; in a shard report also "@ran of total"
 
 
 def weights():
-    w = dict(SEED)
-    if STORE.exists(): w.update(json.loads(STORE.read_text()))
-    return w
+    return json.loads(STORE.read_text()) if STORE.exists() else {}
 
 
-def plan(files, n, w=None):
-    """-> n lists covering every file once: ALONE files each in their own list, the rest longest-first into the lightest of the others."""
+def file_of(unit):
+    return unit.split('#')[0].split('@')[0]
+
+
+def parts_of(f, root=ROOT):
+    """The number of parts the file declares (`CI_PARTS = n` on a line of its own), else 1."""
+    p = pathlib.Path(root) / 'tests' / f
+    m = re.search(r'(?m)^CI_PARTS = (\d+)\s*(?:#.*)?$', p.read_text(errors='replace')) if p.is_file() else None
+    return max(1, int(m.group(1))) if m else 1
+
+
+def units(files, root=ROOT):
+    out = []
+    for f in sorted(set(files)):
+        n = parts_of(f, root)
+        out += [f] if n == 1 else [f'{f}#{i}/{n}' for i in range(1, n + 1)]
+    return out
+
+
+def seconds(unit, w):
+    """The weight of a unit: its own stored time, else its share of the file's."""
+    unit = unit.split('@')[0]
+    if unit in w: return w[unit]
+    f = file_of(unit)
+    return w[f] / int(unit.rsplit('/', 1)[1]) if unit != f and f in w else w.get(f, DEFAULT)
+
+
+def plan(files, n, w=None, root=ROOT):
+    """-> n lists covering every unit once: an unsplit ALONE file in its own list, the rest longest-first into the lightest of the others
+    that does not yet hold another part of the same file."""
     w = weights() if w is None else w
-    files = sorted(set(files))
-    alone = [f for f in ALONE if f in files]
+    todo = units(files, root)
+    alone = [f for f in ALONE if f in todo]
     if n <= len(alone): raise ValueError(f'{n} shards are too few: {len(alone)} files run alone')
     bins = [[f] for f in alone] + [[] for _ in range(n - len(alone))]
     load = [0.0] * len(bins)
-    for f in sorted((f for f in files if f not in alone), key=lambda f: (-w.get(f, DEFAULT), f)):
-        i = min(range(len(alone), len(bins)), key=lambda i: (load[i], i))
-        bins[i].append(f); load[i] += w.get(f, DEFAULT)
+    for u in sorted((u for u in todo if u not in alone), key=lambda u: (-seconds(u, w), u)):
+        i = min(range(len(alone), len(bins)), key=lambda i: (file_of(u) in map(file_of, bins[i]), load[i], i))
+        bins[i].append(u); load[i] += seconds(u, w)
     return bins
 
 
-def shard(files, spec, w=None):
-    """spec "i/n" (i from 1) -> the files of slice i. Anything else raises: never a silent empty run."""
+def shard(files, spec, w=None, root=ROOT):
+    """spec "i/n" (i from 1) -> the units of slice i. Anything else raises: never a silent empty run."""
     m = re.fullmatch(r'(\d+)/(\d+)', spec or '')
     if not m or not 1 <= int(m.group(1)) <= int(m.group(2)): raise ValueError(f'bad shard {spec!r}: give i/n with 1 <= i <= n')
-    return plan(files, int(m.group(2)), w)[int(m.group(1)) - 1]
+    return plan(files, int(m.group(2)), w, root)[int(m.group(1)) - 1]
 
 
 def test_files(root=ROOT):
@@ -51,35 +77,73 @@ def test_files(root=ROOT):
     return sorted({p.split('/', 1)[1] for p in out.split('\n') if re.fullmatch(r'tests/test_[^/]*\.py', p) and (pathlib.Path(root) / p).exists()})
 
 
+def reports(folder):
+    return [json.loads(p.read_text()) for p in sorted(pathlib.Path(folder).glob('shard-*.json'))]
+
+
 def verify(files, n, folder):
     """-> fault lines from what the n jobs say they ran."""
     faults, seen, shards = [], {}, set()
-    for p in sorted(pathlib.Path(folder).glob('shard-*.json')):
-        d = json.loads(p.read_text())
+    for d in reports(folder):
         if d['shard'] in shards: faults.append(f'shard {d["shard"]} reported twice')
         shards.add(d['shard'])
-        for f in d['ran']: seen.setdefault(f, []).append(d['shard'])
+        for u in d['ran']:
+            m = KEY.fullmatch(u)
+            if not m: faults.append(f'a report names something that is no test file or part: {u!r}'); continue
+            seen.setdefault(m.group(1), []).append((d['shard'], *m.groups()[1:]))
     want = {f'{i}/{n}' for i in range(1, n + 1)}
     faults += [f'no report from shard {s}' for s in sorted(want - shards)]
     faults += [f'a report from a shard that is not in the plan: {s}' for s in sorted(shards - want)]
     faults += [f'tests/{f} ran in NO shard' for f in files if f not in seen]
-    faults += [f'tests/{f} ran in {len(s)} shards: {", ".join(s)}' for f, s in sorted(seen.items()) if len(s) > 1]
+    for f, got in sorted(seen.items()):
+        whole = [s for s, i, *_ in got if i is None]
+        parts = [g for g in got if g[1] is not None]
+        if len(whole) > 1 or (whole and parts): faults.append(f'tests/{f} ran in {len(got)} shards: {", ".join(g[0] for g in got)}'); continue
+        if not parts: continue
+        if len({g[2] for g in parts}) != 1: faults.append(f'tests/{f}: the shards split it into different numbers of parts'); continue
+        total = int(parts[0][2])
+        for i in range(1, total + 1):
+            where = [g[0] for g in parts if int(g[1]) == i]
+            if not where: faults.append(f'tests/{f} part {i}/{total} ran in NO shard')
+            elif len(where) > 1: faults.append(f'tests/{f} part {i}/{total} ran in {len(where)} shards: {", ".join(where)}')
+        faults += [f'tests/{f} has a part {g[1]}/{total} that does not exist' for g in parts if not 1 <= int(g[1]) <= total]
+        if any(g[3] is None for g in parts): faults.append(f'tests/{f}: a part did not say how many cases it ran'); continue
+        if len({g[4] for g in parts}) != 1: faults.append(f'tests/{f}: the parts count different numbers of cases: {sorted({g[4] for g in parts})}')
+        elif sum(int(g[3]) for g in parts) != int(parts[0][4]) and len(parts) == total:
+            faults.append(f'tests/{f}: the parts ran {sum(int(g[3]) for g in parts)} cases of {parts[0][4]}')
+        faults += [f'tests/{f} part {g[1]}/{total} ran no case' for g in parts if int(g[3]) == 0]
     faults += [f'tests/{f} ran but is not a test file of this commit' for f in sorted(set(seen) - set(files))]
     if not files: faults.append('no test file found at all')
     return faults
 
 
+def stale(folder, w=None):
+    """-> one line for each unit whose stored duration is off by more than 2x from what the jobs just measured. Never a fault: a time never fails the check."""
+    w = weights() if w is None else w
+    out = []
+    for d in reports(folder):
+        for u, s in d['ran'].items():
+            u = u.split('@')[0]; f = file_of(u)
+            have = seconds(u, w) if u in w or f in w else None
+            if s > LOUD and (have is None or s > 2 * have or have > 2 * s):
+                out.append(f'stale duration: tests/{u} took {s:.0f} s, stored: {"nothing" if have is None else format(have, ".0f") + " s"}')
+    if out: out.append('refresh: save the logs of this run and run  python3 scripts/ci_shards.py refresh <logs>, then commit tests/ci_durations.json')
+    return sorted(out[:-1]) + out[-1:]
+
+
 def refresh(logs, store=STORE, files=None):
     got = {}
     for log in logs:
-        for f, s in re.findall(r'\bdur tests/(test_\w+\.py) ([0-9]+(?:\.[0-9]+)?)', pathlib.Path(log).read_text(errors='replace')):
-            got[f] = float(s)
+        for u, s in re.findall(r'\bdur tests/(test_\w+\.py(?:#\d+/\d+)?) ([0-9]+(?:\.[0-9]+)?)', pathlib.Path(log).read_text(errors='replace')):
+            got[u] = float(s)
     if not got: raise ValueError('no "dur tests/..." line in the logs given: nothing was written')
     old = json.loads(store.read_text()) if store.exists() else {}
+    redone = {file_of(u) for u in got}      # a file measured now replaces all of its older figures (whole or parts)
+    old = {u: s for u, s in old.items() if file_of(u) not in redone}
     old.update(got)
     keep = set(test_files() if files is None else files)
     tmp = store.with_name(store.name + '.tmp')      # a run that is cut off never leaves half a file
-    tmp.write_text(json.dumps({f: s for f, s in sorted(old.items()) if f in keep}, indent=1) + '\n'); tmp.replace(store)
+    tmp.write_text(json.dumps({u: s for u, s in sorted(old.items()) if file_of(u) in keep}, indent=1) + '\n'); tmp.replace(store)
     return len(got)
 
 
@@ -91,11 +155,12 @@ def main(argv):
             n, files = int(argv[2]), test_files()
             if argv[0] == 'plan' and len(argv) == 3:
                 w = weights()
-                for i, b in enumerate(plan(files, n, w), 1): print(f'{i}/{n}: {len(b)} files, about {sum(w.get(f, DEFAULT) for f in b):.0f} s: {" ".join(b)}')
+                for i, b in enumerate(plan(files, n, w), 1): print(f'{i}/{n}: {len(b)} files or parts, about {sum(seconds(u, w) for u in b):.0f} s: {" ".join(b)}')
                 return 0
             if argv[0] == 'verify' and len(argv) == 4:
                 faults = verify(files, n, argv[3])
                 print('\n'.join(faults) if faults else f'every one of {len(files)} test files ran in exactly one of {n} shards')
+                for line in stale(argv[3]): print(f'::warning::{line}')      # an annotation on the GitHub run; a time never turns it red
                 return 1 if faults else 0
     except (ValueError, OSError, KeyError) as e:
         print(f'ci_shards: {e}', file=sys.stderr); return 1

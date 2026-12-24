@@ -12,6 +12,10 @@ FAIL=0
 # files that are not ignored: exactly what `git add -A` could see in the copy.
 copy_tree() { mkdir -p "$1"; git ls-files -z -co --exclude-standard | tar --null --ignore-failed-read -T - -cf - 2>/dev/null | tar -xf - -C "$1"; }
 FAKEPK="PK""ABCDEFGHIJKLMNOPQRST"      # built at run time: no whole key-shaped string is left in this tracked file (G20 scan)
+# Four sections that share no folder run side by side (23 Dec 2026, CI speed): each prints into its own file, shown in order at the end. A section
+# that stops early writes no result file, which fails the run.
+O=$(mktemp -d)
+sec_done() { echo "$FAIL" > "$O/$1.result"; }
 expect() { # expect <exit> <decision|-> <json> <label>
   OUT=$(echo "$3" | bash $H 2>/dev/null); CODE=$?
   DEC=$(echo "$OUT" | jq -r '.hookSpecificOutput.permissionDecision // "-"' 2>/dev/null || echo -)
@@ -19,6 +23,7 @@ expect() { # expect <exit> <decision|-> <json> <label>
 }
 B='{"tool_name":"Bash","tool_input":{"command":"'
 W='{"tool_name":"Write","tool_input":{'
+( # ---------- section 1: the guard hooks, the repo's own shape, the git hooks, the template ----------
 expect 2 - "${B}curl -X POST https://api.alpaca.markets/v2/orders\"}}" "blocks live Alpaca"
 expect 0 - "${B}curl https://paper-api.alpaca.markets/v2/orders\"}}"   "allows paper Alpaca"
 expect 0 - "${B}curl https://data.alpaca.markets/v2/stocks/bars\"}}"   "allows Alpaca data"
@@ -130,6 +135,10 @@ L=$(cat AGENTS.md .claude/CLAUDE.md | wc -l); [ "$L" -lt 200 ] && echo "ok   con
 [ "$(wc -l < memory/MEMORY.md)" -lt 150 ] || echo "warn MEMORY.md over 150 lines: learn.py queues a condense task"
 for f in .githooks/*; do case "$f" in *.txt|*/__pycache__) continue;; *.py) python3 -c "import ast,sys; ast.parse(open(sys.argv[1]).read())" "$f" || { echo "FAIL syntax $f"; FAIL=1; }; continue;; esac; bash -n "$f" || { echo "FAIL syntax $f"; FAIL=1; }; done
 
+rm -rf "$TMP"
+sec_done 1 ) > "$O/1.log" 2>&1 &
+
+( # ---------- section 2: the learning loop and the v5.1 guardrail fixes ----------
 # --- v5.1: the learning loop, end to end, in a sandbox copy (never touches the real memory or skills) ---
 S=$(mktemp -d); copy_tree "$S/kit"; rm -rf "$S/kit/.git" "$S/kit/learning/retros"/*.jsonl "$S/kit/learning/processed.txt" "$S/kit/sessions/ledger"
 # the sandbox must not read the live repo's own lessons (a repeated V13 in the real gate_log is an urgent item of the real repo, not of this test): keep only the log's header
@@ -193,6 +202,10 @@ expect 2 - "${B}git push --force-with-lease origin x\"}}"                       
 python3 -c "import sys; sys.path.insert(0,'scripts'); import check_feeds as c; v,_=c.expand('s={DAYS_AGO_7}'); assert v.startswith('s=20')" \
   && echo "ok   feed URLs get a dynamic start date" || { echo "FAIL feed date placeholder"; FAIL=1; }
 
+rm -rf "$S" /tmp/lt_err
+sec_done 2 ) > "$O/2.log" 2>&1 &
+
+( # ---------- section 3: the installer and the adapter ----------
 if [ -d projects/agent-team-template ]; then   # installer tests need the full template (they run install.sh from here)
 # --- Installer: fresh state, --project, --public, --update preserves repo learning ---
 I=$(mktemp -d); git -C "$I" init -q
@@ -250,6 +263,10 @@ rm -rf "$K"
 else
   echo "skip installer + adapter-install tests (they run only in the template repo; this repo was installed from it)"
 fi
+rm -rf "$I" "$J"
+sec_done 3 ) > "$O/3.log" 2>&1 &
+
+( # ---------- section 4: the git hooks in scratch repos, the setup-review fixes, the media guard ----------
 # --- direct-push setting saved in the repo + guardrails switched on every session ---
 M=$(mktemp -d); git -C "$M" init -q; cp -R .githooks scripts .claude "$M"/
 echo "refs/heads/main 1 refs/heads/main 0" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL main push allowed without the setting"; FAIL=1; }
@@ -260,8 +277,6 @@ git -C "$M" config --unset core.hooksPath 2>/dev/null
 CLAUDE_PROJECT_DIR="$M" bash "$M/.claude/hooks/session-start.sh" >/dev/null 2>&1
 [ "$(git -C "$M" config --get core.hooksPath)" = ".githooks" ] && echo "ok   session start switches the git hooks on in a fresh clone" || { echo "FAIL hooksPath not set"; FAIL=1; }
 rm -rf "$M"
-rm -rf "$S" "$I" "$J" /tmp/lt_err
-
 # --- Setup review, 14 Dec 2026 (machinery + security fixes). Every key below is built at run time: no key-shaped literal in a tracked file. ---
 rep() { printf '%s' "$2" | head -c "$1"; }
 fill() { head -c "$1" < /dev/zero | tr '\0' "${2:-a}"; }
@@ -434,5 +449,12 @@ git -C "$MG" show HEAD:.githooks/media_allow.txt > "$MG/.githooks/media_allow.tx
 (cd "$MG" && git commit -qm change >/dev/null 2>&1) && { echo "FAIL pre-commit let a CHANGED tracked image through"; FAIL=1; } || echo "ok   pre-commit refuses a changed image (an unchanged tracked one passes)"
 rm -rf "$MG"
 
-rm -rf "$TMP"; rm -f sessions/logs/*.log
+sec_done 4 ) > "$O/4.log" 2>&1 &
+
+wait
+for n in 1 2 3 4; do
+  cat "$O/$n.log"
+  [ "$(cat "$O/$n.result" 2>/dev/null)" = 0 ] || { [ -f "$O/$n.result" ] || echo "FAIL section $n of this self-test stopped before its end"; FAIL=1; }
+done
+rm -rf "$O"; rm -f sessions/logs/*.log
 [ $FAIL = 0 ] && echo "ALL PASSED" || { echo "SOME FAILED"; exit 1; }
