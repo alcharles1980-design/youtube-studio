@@ -666,10 +666,9 @@ def _git_days(folder):
 
 
 def _cost(folder):
-    f = ROOT / 'sessions/costs.csv'
-    if not f.exists(): return 0.0
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend
     tot = 0.0
-    for r in csv.DictReader(open(f)):
+    for r in spend.read(root=ROOT):
         if folder in (r.get('what') or '') or folder == r.get('branch'):
             try: tot += float(r.get('actual_usd') or r.get('est_usd') or 0)
             except ValueError: pass

@@ -11,6 +11,7 @@ A process existing is NOT progress: a render with no PROGRESS.json change for 10
 import datetime, glob, json, os, pathlib, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+SPENT_FROM = 'the cost ledger (scripts/records.py), added up by pipeline/qa/spend.py'
 import watchdog, progress, stepstate
 STALE_S = 600
 
@@ -88,12 +89,11 @@ def lines(works=(), github=True):
         s = stepstate.State(w)
         if s.d: out.append(ev(f"[step] {w}: {s.status()[1]}", s.f, mtime(s.f), s.status()[1]))
         out += cloud_lines(w)
-    costs = ROOT / 'sessions/costs.csv'
     try:
         import spend as S, clock
         tool, month = S.spend(kind='tooling'), S.spend(month=clock.today().strftime('%Y-%m'))
-        out.append(ev(f"[spend] tooling ${tool:.2f} of $10.00 cap; this month ${month:.2f} of $40", f'{costs} via pipeline/qa/spend.py', mtime(costs), f'tooling={tool:.2f} month={month:.2f}'))
-    except Exception as e: out.append(ev(f'[spend] unknown ({e})', costs, mtime(costs), 'unknown'))
+        out.append(ev(f"[spend] tooling ${tool:.2f} of $10.00 cap; this month ${month:.2f} of $40", SPENT_FROM, iso(), f'tooling={tool:.2f} month={month:.2f}'))
+    except Exception as e: out.append(ev(f'[spend] unknown ({e})', SPENT_FROM, iso(), 'unknown'))
     head, changed = sh(['git', 'rev-parse', '--short', 'HEAD']), len(sh(['git', 'status', '--short']).splitlines())
     out.append(ev(f"[git] branch {sh(['git', 'rev-parse', '--abbrev-ref', 'HEAD'])}, HEAD {head}, {changed} changed file(s)", 'git rev-parse + git status', iso(), f'{head}, {changed} changed'))
     if github:

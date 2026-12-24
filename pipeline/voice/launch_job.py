@@ -1,9 +1,9 @@
 """Launch / fetch the voice HF Job (Chatterbox voice D, rule R13) for one video.
 usage: python pipeline/voice/launch_job.py PREFIX LINES.json [--status PATH] [--hook-only]
-       python pipeline/voice/launch_job.py --settle          (fill the actual cost of finished jobs in sessions/costs.csv)
+       python pipeline/voice/launch_job.py --settle          (book the actual cost of finished jobs in the cost ledger)
       (full options) PREFIX LINES.json [--seeds 2000,3000,4000] [--only N] [--timeout 5400] [--again]
                                           [--go] [--approval "<words from the box column of ONE row of memory/APPROVALS.md>"] [--what "<video folder / note>"]
-       python pipeline/voice/launch_job.py --fetch JOB_ID PREFIX [--into DIR] [--video content/<folder>]   (after the job: actual cost -> sessions/costs.csv, and the takes
+       python pipeline/voice/launch_job.py --fetch JOB_ID PREFIX [--into DIR] [--video content/<folder>]   (after the job: actual cost -> the cost ledger, and the takes
                                           PREFIX/wav.tar or wav_seeds.tar downloaded and unpacked into DIR/wav/; default /tmp/cu_takes/PREFIX)
 Without --go it only prints what it would do and the worst-case cost (dry run). With --go it uploads LINES.json, job_full.py and
 fenrir_ref.wav to the private dataset Greattests/cu-tts-test under PREFIX/ and starts a t4-small job.
@@ -20,21 +20,21 @@ line, so FOUR jobs (R13_JOBS). The number of jobs is not the caller's to choose:
 Above the per-run limit (spend_guard.LIMIT, $3 from 19 Dec 2026) the launcher needs a RECORDED approval, not free text: --approval "<words>" must match ONE row of memory/APPROVALS.md for THIS
 video whose box text names a spend at or above the worst case and whose date is today or yesterday (scripts/clock.py, US Eastern). With no such
 row it refuses and prints the approve.py lines the showrunner uses after Albert answers. The row must also hold up under scripts/approve.py's own check (the same words on that video's status.md in his written form): a row typed into the ledger alone is refused. There is no environment override of the ledger or the costs file. The launch is also refused when this launch's worst case plus the spend already logged for the video or the month would pass the budgets in ops/engine.json (pipeline/spend_guard.py; the three numbers are printed). This file never writes to memory/APPROVALS.md.
-An empty, placeholder or unvoiced lines file is refused. A row goes into sessions/costs.csv before the launch (estimate) and when the job has ended (actual: --fetch, or pipeline/paidjob.py reconcile).
+An empty, placeholder or unvoiced lines file is refused. A row goes into the cost ledger before the launch (estimate) and when the job has ended (actual: --fetch, or pipeline/paidjob.py reconcile).
 LAUNCH ONCE (pipeline/paidjob.py): one run record a job; the same command again adopts the job that is out and never launches a second one; a finished job needs --again; the off switch is ops/engine.json "paid_jobs".
 --hook-only finds the hook from the video's own files (hookcount.py: HOOK_PARAGRAPHS in visuals/spec.py and the Hook rows) and refuses when
 it cannot; it voices exactly the rows of the hook paragraphs, never the whole script."""
-import os, sys, json, argparse, hashlib, csv, datetime, pathlib, re
+import os, sys, json, argparse, hashlib, datetime, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT / 'pipeline'))
+sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+import records, spend      # the cost ledger (where the rows are) and how they are read
 import paidjob          # the run record, launch once, off switch, ESTIMATE / ACTUAL rows (every paid job)
 import spend_guard      # the one money guard (also pipeline/hf_wan_launch.py): worst case, budgets, recorded approvals checked by approve.py's own function
 REPO = 'Greattests/cu-tts-test'; IMAGE = 'pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime'; FLAVOR = 't4-small'; PRICE_H = 0.40
 LIMIT = spend_guard.LIMIT
 R13_JOBS = 4            # R13: four takes a line = four jobs, one take each. The round is counted as this many, whatever the caller types.
 MAX_TIMEOUT = 4 * 3600  # a job never runs longer than 4 h (worst case $1.60 a job); a longer wait is a different decision
-COSTS = ROOT / 'sessions/costs.csv'      # no environment override (final fixes G14/G15): the engine reads this same file for its budgets
 
 
 def hf():
@@ -104,7 +104,7 @@ def approval_howto(video, worst, timeout, jobs):
 
 
 def check_money(c, approval, timeout, video='', rows=None, today=None, verify=None, spent=None):
-    """Exit text when the money rule forbids the launch, else None. Above the per-run limit, or past the video or month budget (what sessions/costs.csv already logs plus this launch's worst case),
+    """Exit text when the money rule forbids the launch, else None. Above the per-run limit, or past the video or month budget (what the cost ledger already logs plus this launch's worst case),
     only a recorded approval (spend_guard.approval_problem) lets it go. The three numbers are printed by main()."""
     if timeout < 60 or timeout > MAX_TIMEOUT: return f'REFUSED: --timeout {timeout} s: between 60 s and {MAX_TIMEOUT} s (4 h)'
     if c['est_min'] * 1.2 > timeout / 60: return 'WILL NOT FINISH before the timeout: use one seed per job, each on its own prefix, or raise --timeout.'
@@ -145,32 +145,33 @@ def stage_problem(status_path, hook_only):
 
 
 def settle(path=None):
-    """Fill the actual cost of every launched voice job whose row has a job id and no actual cost (post-mortem N23). -> number of rows filled."""
-    path = pathlib.Path(path or COSTS); rows = list(csv.reader(open(path))); n = 0
-    import re
-    for r in rows[1:]:
-        if len(r) >= 8 and re.search(r' (ESTIMATE|ACTUAL) \(', r[4]): continue      # a job with a run record: paidjob.py reconcile writes its ACTUAL
-        m = re.search(r'job ([0-9a-f]{24})', r[4]) if len(r) >= 8 else None
-        if m and r[3] == 'huggingface' and not r[6] and 'ACTUAL' not in r[4]:
+    """Book the actual cost of every launched voice job whose row has a job id and no actual cost (post-mortem N23): a NEW row per job; no row is ever rewritten.
+    path: that one CSV file instead of the ledger (tests). -> number of rows added."""
+    rows = spend.read(path, ROOT); n = 0
+    done = {h for r in rows for _, kd, h in [spend.job_of(r)] if h and kd == 'ACTUAL'}
+    for r in rows:
+        what = r.get('what') or ''
+        if re.search(r' (ESTIMATE|ACTUAL) \(', what): continue      # a job with a run record: paidjob.py reconcile writes its ACTUAL
+        m = re.search(r'job ([0-9a-f]{24})', what)
+        if m and m.group(1) not in done and r.get('service') == 'huggingface' and not r.get('actual_usd') and 'ACTUAL' not in what:
             try:
                 j = hf().HfApi().inspect_job(job_id=m.group(1)); sec = getattr(getattr(j, 'durations', None), 'running_secs', None)
-                if sec and getattr(j.status, 'stage', '') in ('COMPLETED', 'ERROR', 'CANCELED', 'TIMEOUT'): r[6] = f'{sec / 3600 * PRICE_H:.2f}'; n += 1
+                if sec and getattr(j.status, 'stage', '') in ('COMPLETED', 'ERROR', 'CANCELED', 'TIMEOUT'):
+                    # the launch row's own stamp: the cost stays in the month (and branch) it was logged in
+                    log_cost(f'{what} ACTUAL (settled)', '', sec / 3600 * PRICE_H, 'actual from the job record', r.get('branch') or 'chat', path, utc=r.get('utc')); done.add(m.group(1)); n += 1
             except Exception as e: print(f'SETTLE: job {m.group(1)}: {type(e).__name__}, left blank')
-    with open(path, 'w', newline='') as f: csv.writer(f, lineterminator='\n').writerows(rows)
     return n
 
 
-def log_cost(what, est, actual='', approved=f'Claude (under ${LIMIT:g})', branch=None, path=None):
-    """Append one row to sessions/costs.csv (the file the cost brake in scripts/engine.py reads)."""
-    path = pathlib.Path(path or COSTS); new = not path.exists() or path.stat().st_size == 0
+def log_cost(what, est, actual='', approved=f'Claude (under ${LIMIT:g})', branch=None, path=None, utc=None):
+    """Log one cost row (the ledger the cost brake reads, scripts/records.py; path: that one CSV file instead, for tests)."""
     if branch is None:
         import subprocess
         branch = subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], capture_output=True, text=True, cwd=ROOT, timeout=30).stdout.strip() or 'chat'
-    with open(path, 'a', newline='') as f:
-        w = csv.writer(f, lineterminator='\n')
-        if new: w.writerow(['utc', 'branch', 'project', 'service', 'what', 'est_usd', 'actual_usd', 'approved_by'])
-        w.writerow([datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), branch, 'youtube-studio', 'huggingface', what,
-                    f'{est:.2f}' if est != '' else '', f'{actual:.2f}' if actual != '' else '', approved])
+    row = dict(utc=utc or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), branch=branch, project='youtube-studio', service='huggingface', what=what,
+               est_usd=f'{est:.2f}' if est != '' else '', actual_usd=f'{actual:.2f}' if actual != '' else '', approved_by=approved)
+    if path: records.append_csv('costs', path, row)
+    else: records.write_cost(row, ROOT)
 
 
 def sha256(path):
@@ -194,12 +195,12 @@ def unpack(tar_path, into):
 
 
 def naming(job, job_id, prefix, video, costs_path=None):
-    """for a job with no record: -> (what of its ACTUAL row, naming the video) or None. From the job's labels, else the launch row in costs.csv that holds its id, else --video."""
+    """for a job with no record: -> (what of its ACTUAL row, naming the video) or None. From the job's labels, else the launch row in the ledger that holds its id, else --video."""
     labels = getattr(job, 'labels', None) or {}; name = labels.get('video'); tag = labels.get('ys_run')
-    f = pathlib.Path(costs_path or COSTS)
-    if not name and f.exists():
-        for r in csv.reader(open(f)):
-            m = re.search(r'\b(\d{4}-\d{2}-\d{2}-[\w-]+)', r[4]) if len(r) > 4 and job_id in r[4] else None
+    if not name:
+        for r in spend.read(costs_path, ROOT):
+            what = r.get('what') or ''
+            m = re.search(r'\b(\d{4}-\d{2}-\d{2}-[\w-]+)', what) if job_id in what else None
             if m: name = m.group(1)
     if not name and video: name = pathlib.Path(video).resolve().name
     if not name: return None
@@ -215,7 +216,7 @@ def fetch(job_id, prefix, price=PRICE_H, into=None, H=None, costs_path=None, vid
     dsec = getattr(getattr(j, 'durations', None), 'running_secs', None)
     if getattr(j, 'started_at', None) and getattr(j, 'finished_at', None): hours = (j.finished_at - j.started_at).total_seconds() / 3600
     elif dsec: hours = dsec / 3600
-    else: raise SystemExit('FETCH: the job record has no run time: work the actual cost out by hand and add it to sessions/costs.csv')
+    else: raise SystemExit('FETCH: the job record has no run time: work the actual cost out by hand and add it: python3 scripts/records.py add costs --what ... --actual ...')
     actual = hours * price
     print(f'job {job_id} {stage}: {hours * 60:.0f} min, about ${actual:.2f}')
     with paidjob.locked():
@@ -252,7 +253,7 @@ def main(argv):
     o = a.parse_args(argv)
     if o.settle:
         if paidjob.records(): paidjob.reconcile(hf().HfApi())
-        print('SETTLE: filled', settle(), 'actual cost(s) in', COSTS); return
+        print('SETTLE: added', settle(), 'actual cost row(s) to the ledger'); return
     if o.fetch:
         if not o.prefix: sys.exit('usage: launch_job.py --fetch JOB_ID PREFIX')
         fetch(o.fetch, o.prefix, into=o.into or None, video=o.video or None); return
@@ -302,7 +303,7 @@ def main(argv):
                         what=f"{o.what or 'voice job'} {video_dir.name} {o.prefix}, {n} lines x {takes} take, worst case round ${c['worst_round']:.2f}", approval=o.approval, again=o.again, block_done=True,
                         approved_by=('recorded approval: ' + o.approval) if o.approval else f'Claude (round worst case under ${LIMIT:g} and inside the budgets)',
                         prepare=prepare, create=lambda tag, labels: api.run_job(image=IMAGE, command=cmd, flavor=FLAVOR, env=env, secrets={'HF_TOKEN': get_token()}, timeout=o.timeout, labels=labels))
-    print('job', rec['job_id'], f"; estimate logged in sessions/costs.csv; when it finishes: python pipeline/voice/launch_job.py --fetch {rec['job_id']} {o.prefix}")
+    print('job', rec['job_id'], f"; estimate logged in the cost ledger; when it finishes: python pipeline/voice/launch_job.py --fetch {rec['job_id']} {o.prefix}")
 
 
 if __name__ == '__main__':

@@ -82,8 +82,7 @@ def analyse(jobs, rows, status_text='', t=None, allowed=None):
 
 def run(video, costs=None):
     v = pathlib.Path(video); s = ip.targets()['spend']
-    cf = pathlib.Path(costs) if costs else ip.ROOT / s['costs_csv']
-    rows = list(csv.DictReader(cf.open())) if cf.exists() else []
+    rows = _spend.read(costs, ip.ROOT)         # --costs: that file; else every work copy's rows (the ledger)
     d = ip.load_yaml(v / 'visuals/jobs.yaml') or {}; st = (v / 'status.md').read_text() if (v / 'status.md').exists() else ''
     return analyse(d.get('jobs') or [], video_rows(rows, v.name), st)
 

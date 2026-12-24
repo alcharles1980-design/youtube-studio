@@ -17,7 +17,7 @@ ENV = dict(os.environ, HOME=_HOME, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', 
 PILOT, SECOND = '2026-12-12-pilot', '2026-12-14-second'
 SCRIPTS = ['scripts/engine.py', 'scripts/approve.py', 'scripts/state.py', 'scripts/clock.py', 'scripts/session.sh', 'scripts/handoff.sh', 'scripts/fingerprint.sh', 'scripts/adapter.py']
 COPY_DIRS = ['.claude/hooks']
-COPY_FILES = ['pipeline/qa/spend.py', '.githooks/secret-patterns.txt', 'continuity/state.schema.json', 'continuity/BOOTSTRAP_PROMPT.md', 'continuity/INTAKE.md', 'continuity/PROTOCOL.md', 'continuity/private_terms.txt']
+COPY_FILES = ['pipeline/qa/spend.py', 'scripts/records.py', '.githooks/secret_patterns.py', '.githooks/secret-patterns.txt', 'continuity/state.schema.json', 'continuity/BOOTSTRAP_PROMPT.md', 'continuity/INTAKE.md', 'continuity/PROTOCOL.md', 'continuity/private_terms.txt']
 
 
 def today():
