@@ -1,0 +1,29 @@
+# Builds the prebuilt image of the Hugging Face check jobs and pushes it to this repo's package registry (docs/CLOUD_CHECKS.md "The prebuilt image").
+# Only main can publish: there is no pull_request trigger, and the job refuses any other branch (a run started by hand included). It runs when a file
+# that could change the input hash changes; pipeline/ci_image.py then leaves an image of the same inputs alone. The only credential is the run's own token.
+name: ci-image
+on:
+  push:
+    branches: [main]
+    paths: ['ci/Dockerfile', 'pipeline/ci_image.py', 'requirements*.txt', '.agent-team.yaml', '.github/workflows/validate.yml', 'pipeline/cloudjobs/run_check.py', '.github/workflows/ci-image.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: ci-image
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - run: pip install -q pyyaml huggingface_hub
+      - name: Sign in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Build and push (nothing to do when an image of these inputs exists)
+        run: python3 pipeline/ci_image.py build --push
