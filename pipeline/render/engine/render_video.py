@@ -36,7 +36,7 @@ Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{s
 narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time: the default (cloud) films the missing chunks on Hugging Face; --path local on 2 CPUs takes ~80 min for a 15-minute video."""
-import json, os, sys, subprocess, pathlib, re, shlex, shutil, atexit
+import atexit, contextlib, json, os, sys, subprocess, pathlib, re, shlex, shutil
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
@@ -162,14 +162,18 @@ if _path == 'cloud':      # asked before any filming: the tail job runs the code
     sys.path.insert(0, str(HERE.parent)); import cloud_tail
     try: COMMIT = cloud_tail.pushed_head()
     except cloud_tail.NotReady as e: sys.exit(f'RENDER: cloud render refused: {e} Nothing was launched or filmed. Then: {CLOUD_CMD}')
+if _path == 'cloud':      # the cloud jobs are created BEFORE the hook is filmed here, so both run at once (cloud_tail above already put pipeline/render on sys.path)
+    import cloud_render
+    _launched = cloud_render.launch_step(video, work, CLOUD_CMD)
 if not ((work / 'hook_v.mp4').exists() and CHUNKED and hk.exists() and hk.read_bytes() == hook_html):
-    run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
+    with cloud_render.jobs_out(work, _launched, CLOUD_CMD) if _path == 'cloud' else contextlib.nullcontext():
+        run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if _path == 'cloud':
     # --path local|cloud (PILOT_LESSONS 209; Albert, 21 Dec 2026): a full render's default is ops/engine.json default_path ("cloud"). cloud films the missing chunks on Hugging Face CPU Jobs and
     # then joins, encodes and checks on one more job (cloud_tail.py). A cloud failure STOPS the render with the cloud retry command: it never falls back by itself.
     sys.path.insert(0, str(HERE.parent)); import cloud_render
     heavylock.release(_heavy)      # the cloud waits can last an hour and use nothing here: other heavy work goes on (each launch and each decode take the lock themselves)
-    cloud_render.render_step(video, work, CLOUD_CMD)      # returns only when every chunk is ok
+    cloud_render.render_step(video, work, CLOUD_CMD, launched=_launched)      # returns only when every chunk is ok
 elif CHUNKED:
     run(py, HERE / 'chunks.py', 'render', video, work)
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/body_v.mp4'\n")

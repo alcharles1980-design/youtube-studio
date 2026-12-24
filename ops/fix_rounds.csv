@@ -47,3 +47,6 @@ date,area,event,real,findings,source,sha
 2026-12-24,status,review,4,M1;M2;M3;M4,docs/reviews/ladder_review2.md,f4c6bd9367f209297d86e6b4384fbf47f981b2b2e6934261136854fd6e79556c
 2026-12-24,status,review,2,N1;N2,docs/reviews/ladder_review3.md,00272c5faaf3f95539d884e7581c26467300219e8fe116a6b3124125acddf0c4
 2026-12-24,status,review,0,,docs/reviews/ladder_review4.md,7e2eb778a20ddad854f93b6171391e244e363778aeb79f2a3e7316c4eea5b1a5
+2026-12-24,cloud-render,review,3,F1;F2;F3,docs/reviews/film_review1.md,9c105b6526fc3482d5b6dd639252418287952c4a7c54d0b10067654b955ecc33
+2026-12-24,cloud-render,review,0,,docs/reviews/film_review2.md,3f74f9cf2f641308be71e957e32968c5ce9cf56032ba9feedd2c2955c3db017d
+2026-12-24,cloud-render,review,0,,docs/reviews/film_review3_scanlines.md,046d231efb359d1d7670217025cff38d2b2da3faab31eef6bc331a19a32e7ff6
