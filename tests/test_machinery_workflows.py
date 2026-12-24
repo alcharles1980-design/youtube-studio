@@ -85,7 +85,7 @@ for bad in ({'jobs': {'test': {}}}, {'jobs': {'j': {'name': 'test'}}}):
 if str((v['jobs'].get('test') or {}).get('if')) != 'always()': fails.append('validate.yml: job `test` must keep `if: always()`')
 
 # The secret-scan ACTION reads commits with --no-merges, so a key added while settling a merge is never read: our own step scans with --remerge-diff (24 Dec 2026)
-import subprocess, tempfile, os
+import subprocess, tempfile, os, shutil
 if not any('scripts/scan_merges.sh' in str(st.get('run', '')) for j in docs['validate.yml']['jobs'].values() for st in j.get('steps', [])):
     fails.append('validate.yml must run scripts/scan_merges.sh (the gitleaks action never reads merge commits)')
 vm = [st for st in docs['validate.yml']['jobs']['static'].get('steps', []) if '.githooks/verify_merges.sh' in str(st.get('run', ''))]
@@ -121,6 +121,16 @@ with tempfile.TemporaryDirectory() as t:
     stub = t / 'gitleaks'; stub.write_text('#!/bin/sh\necho asked > "%s"\n' % (t / 'asked')); stub.chmod(0o755)
     p = subprocess.run(['bash', str(ROOT / 'scripts/scan_merges.sh')], cwd=r, env=dict(os.environ, GITLEAKS_BIN=str(stub)), capture_output=True, text=True)
     if p.returncode == 0 or 'three or more' not in p.stderr or (t / 'asked').exists(): fails.append(f'scan_merges.sh must refuse a three-parent merge it cannot read (rc {p.returncode}; {p.stderr[-200:]!r})')
+
+# git failing on the question "where is HEAD" (FI-5): on main that left the range HEAD..HEAD, so nothing was scanned and the step passed
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t); r = t / 'r'; r.mkdir(); (t / 'bin').mkdir()
+    g = lambda *a: subprocess.run(['git', '-C', str(r), '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.hooksPath=/dev/null', *a], check=True, capture_output=True, text=True).stdout.strip()
+    g('init', '-q', '-b', 'main'); g('commit', '-q', '--allow-empty', '-m', '1'); g('commit', '-q', '--allow-empty', '-m', '2'); g('update-ref', 'refs/remotes/origin/main', 'HEAD')
+    (t / 'bin/git').write_text('#!/bin/sh\n[ "$*" != "rev-parse HEAD" ] || exit 2\nexec %s "$@"\n' % shutil.which('git')); (t / 'bin/git').chmod(0o755)
+    stub = t / 'gitleaks'; stub.write_text('#!/bin/sh\necho asked > "%s"\n' % (t / 'asked')); stub.chmod(0o755)
+    p = subprocess.run(['bash', str(ROOT / 'scripts/scan_merges.sh')], cwd=r, env=dict(os.environ, GITLEAKS_BIN=str(stub), PATH=f'{t / "bin"}:' + os.environ['PATH']), capture_output=True, text=True)
+    if p.returncode == 0 or (t / 'asked').exists(): fails.append(f'scan_merges.sh, git cannot say where HEAD is: it must stop before the scanner (rc {p.returncode})')
 
 # actions that are not pinned to a full commit id (for Albert: pinning needs the network)
 unpinned = sorted({st['uses'] for d in docs.values() for job in (d.get('jobs') or {}).values() for st in job.get('steps') or [] if 'uses' in st and not re.search(r'@[0-9a-f]{40}$', st['uses'])})
