@@ -435,6 +435,8 @@ def publish_narration(api, video, wavs, beside=True):
         with list_lock(mj):
             try: text = mj.read_text(); fresh = voice_check.read_media(mj); voice_check.listing(video); listed = fresh.setdefault('files', {})      # read again: the upload took minutes and another tool may have added entries
             except (OSError, SystemExit) as e: sys.exit(f"NARRATION: the wavs are on the dataset, but {mj} changed while they were uploaded and cannot be read now ({e}). Nothing was listed: repair media.json and run the same command again (nothing is uploaded twice).")
+            if voice_check.list_plan(video, wavs) != plan:      # decided before an upload of minutes, written after it: the plan is asked again of the list as it is NOW, and a plan that no longer holds is not carried out
+                sys.exit(f"NARRATION: the wavs are on the dataset, but the list in {mj} changed while they were uploaded (another narration command?), so what this command was going to do to it no longer holds. Nothing was listed: run the same command again (nothing is uploaded twice); it decides from the list as it is now.")
             for k in changed:
                 if k in entries: listed[k] = entries[k]
                 else: listed.pop(k, None)

@@ -108,12 +108,13 @@ def list_command(video, files):
 
 def list_plan(video, files):
     """THE rule of the narration command, asked of the list as it is now: what would `cloud_tail.py narration <video> <files>` do to media.json?
-    -> {'code', 'refuse', 'lists', 'replaces', 'removes'}. refuse: None, or the sentence it stops with (code: 'media' the list cannot be used, 'names' the files are not what it takes,
+    -> {'code', 'refuse', 'lists', 'replaces', 'removes', 'seen'}. refuse: None, or the sentence it stops with (code: 'media' the list cannot be used, 'names' the files are not what it takes,
     'mix' it would have to take a listed mix off the list with nothing showing another voice). lists: the names it lists for the first time or gives their bytes; replaces: the names whose
-    listed sha256 it replaces; removes: the entries it takes off the list. The command runs on this plan and every remedy is worded from it, so no line names a command that would
+    listed sha256 it replaces; removes: the entries it takes off the list; seen: the entries the plan was made from, as they were (the command asks the plan again after its upload and
+    carries it out only when it is still the same plan of the same entries). The command runs on this plan and every remedy is worded from it, so no line names a command that would
     refuse, and each line says everything its command does to the list."""
     video = pathlib.Path(video); files = [pathlib.Path(f) for f in files]; mj = video / 'media.json'
-    plan = dict(code=None, refuse=None, lists=[], replaces=[], removes=[])
+    plan = dict(code=None, refuse=None, lists=[], replaces=[], removes=[], seen={})
 
     def no(code, why): plan.update(code=code, refuse=why); return plan
     if not mj.exists(): return no('media', f'{mj} is missing, so nothing can be listed: copy content/_template/media.json there, fill in the folder, and run this again.')
@@ -123,6 +124,7 @@ def list_plan(video, files):
     if wrong or not files or len({f.name for f in files}) != len(files):
         return no('names', f"name each of {', '.join(VOICE_NAMES)} once, as a file that is here ({', '.join(wrong) or ('a name is given twice' if files else 'no file is named')}).")
     sums = {f.name: sha256(f) for f in files}
+    plan['seen'] = {k: listed.get(k) for k in ['voice/' + n for n in sums] + (['voice/hook_mix.wav'] if 'hook.wav' in sums else [])}
     if 'hook.wav' in sums and 'hook_mix.wav' not in sums and 'voice/hook_mix.wav' in listed:      # the same voice on a machine that lacks its mix is not a voice without one
         if listed_sha(video, 'hook.wav') in (None, sums['hook.wav']):      # the mix leaves the list only when the list SHOWS another voice: an empty or broken sum shows nothing
             return no('mix', f'{mj} lists hook_mix.wav, no mix is named, and nothing shows that this hook.wav is another voice. If this voice has no effects mix, delete the voice/hook_mix.wav entry from media.json; else name the mix with it (put it beside this hook.wav). Then run this again.')

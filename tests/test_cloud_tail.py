@@ -1102,6 +1102,9 @@ def test_an_unnamed_mix_is_listed_by_the_command_its_refusal_names():
     with World() as W:
         follow(msg, W)
     lines = voice_check.check(v, w, 'render')[1]; assert not [l for l in lines if l.startswith('FAIL hook')], lines      # the body has its own line
+    listed_as(v, {'voice/hook_mix.wav': 'the mix'})      # the FOLDER form (the voice step's own command, docs/CLOUD_TAIL.md) on the same list: it is what gives a mix its bytes, so the refusal must not stop it either
+    with World() as W: said_ = follow(f'{voice_check.NARRATION_CMD} {shlex.quote(str(v))}', W)
+    assert voice_check.listed_sha(v, 'hook_mix.wav') == CT.sha256(mix) and voice_check.listed_sha(v, 'hook.wav') == CT.sha256(h) and 'narration listed' in said_, said_
     for files in ({'voice/hook_mix.wav': {'what': 'no sum'}}, {'voice/hook_mix.wav': {'sha256': 'aa'}, 'voice/hook.wav': 'the hook'}):      # the other two forms of a mix that names no bytes
         listed_as(v, files)
         try: voice_check.pick_narration(v, w, 'hook', download=False); assert False, files
@@ -1551,6 +1554,20 @@ def test_the_narration_command_refuses_what_it_cannot_list_and_changes_nothing()
         try: follow(voice_check.list_command(v, [b]), W)
         except AssertionError as e: stopped = str(e)
         assert stopped and 'the wavs are on the dataset' in stopped and 'Nothing was listed: repair media.json and run the same command again' in stopped and (v / 'media.json').read_text() == '{half', stopped
+    (v / 'media.json').write_bytes(before)
+    # the list CHANGES while the wavs are uploaded (minutes): another command lists a new mix with its plain hook. This command decided before its upload to REPLACE the hook and REMOVE the old
+    # mix; carried out now it would take the other command's new mix off the list. Its plan is asked again under the lock and no longer holds: a stop in words, the other command's list untouched
+    mix2, hook2 = run / 'hook_mix.wav', run / 'hook.wav'; tone(mix2, 2.2); tone(hook2, 2.3)
+    listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/hook.wav': dict(sha256='2' * 64), 'voice/body.wav': entry(b)})
+    with World() as W:
+        real = W.api.create_commit
+
+        def another_command(**k): listed_as(v, {'voice/hook_mix.wav': entry(mix2), 'voice/hook.wav': entry(hook2), 'voice/body.wav': entry(b)}); return real(**k)
+        W.api.create_commit = another_command; stopped = None
+        try: follow(voice_check.list_command(v, [h]), W)
+        except AssertionError as e: stopped = str(e)
+        assert stopped and 'the list in' in stopped and 'changed while they were uploaded' in stopped and 'Nothing was listed: run the same command again' in stopped, stopped
+        assert listed_files(v) == {'voice/hook_mix.wav': entry(mix2), 'voice/hook.wav': entry(hook2), 'voice/body.wav': entry(b)}, ("the other command's entries must be as it left them", listed_files(v))
     (v / 'media.json').write_bytes(before)
     # a mix entry that is listed as nothing at all (an empty string, null) is an entry too: taken off the list by the command that says REMOVES, not left behind in silence
     for empty in ('', None, {}, 0, False):
