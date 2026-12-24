@@ -73,7 +73,7 @@ def make_copy(p):
     # manifest lists and the copy lacks, which locally downloaded 345 files into the copy and in the offline cloud job stopped the film
     m = video / 'visuals/media_manifest.json'
     listed = {pathlib.PurePosixPath(r['path']).parts[1] for r in json.loads(m.read_text()).get('files', []) if r['path'].count('/') > 1} if m.exists() else set()
-    for d in sorted(listed | {'archive'}):
+    for d in sorted(listed | {'archive'}):      # visuals/archive with or without a manifest
         if (video / 'visuals' / d).is_dir() and not (copy / 'visuals' / d).exists(): (copy / 'visuals' / d).symlink_to(video / 'visuals' / d)
     for f in ('status.md', 'media.json'): assert not (copy / f).exists(), f'{f} in a check copy'
 
