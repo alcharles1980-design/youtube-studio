@@ -6,7 +6,7 @@ Branch: ops/cloud-pictures
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- fresh review of git diff origin/main...ops/cloud-pictures, then python3 scripts/review.py save code REPORT_FILE --area cloud
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,9 +25,9 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: Cloud pictures pack (P11): filmed and checked in the cloud; next step: fresh review of ops/cloud-pictures, then ship
 Status: building
-Next step: <the exact next command>
+Next step: fresh review of git diff origin/main...ops/cloud-pictures, then python3 scripts/review.py save code REPORT_FILE --area cloud
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
-- Exact next step: a fresh reviewer reads `git diff origin/main...ops/cloud-pictures` (change request 151); after PASS, `python3 scripts/review.py save code <report> --area cloud`, then the retro, push, and report READY TO SHIP.
+- Exact next step: a fresh reviewer reads `git diff origin/main...ops/cloud-pictures` (change request 151); after PASS, `python3 scripts/review.py save code REPORT_FILE --area cloud`, then the retro, push, and report READY TO SHIP.
 - Acceptance run: SpaceX pictures job on c753367c, no check NOT RUN, only the four note-screen content findings fail.
 - Open: note-match cut lines are not calibrated for the cloud (cloud 18 clear / 28 doubtful, local 21 / 33, same onnxruntime); no local full pack was run after these changes.
