@@ -43,8 +43,6 @@ try:
     g('init', '-q', '-b', 'c9test'); g('config', 'core.hooksPath', '/dev/null'); g('add', '-A'); g('commit', '-qm', 'base', '--no-verify')
     (d / 'learning/retros').mkdir(parents=True, exist_ok=True); (d / 'learning/retros/c9test.jsonl').write_text('{"task": "c9 scratch", "outcome": "success"}\n')
     g('add', '-A'); g('commit', '-qm', 'retro', '--no-verify')
-    o = d.with_name(d.name + '-origin.git'); subprocess.run(['git', 'init', '-q', '--bare', str(o)], env=env, check=True)
-    g('remote', 'add', 'origin', str(o)); g('push', '-q', 'origin', 'HEAD:refs/heads/main'); g('fetch', '-q', 'origin')
     def run(label, *cmd, extra=None):
         e = dict(env); e.update(extra or {})
         r = subprocess.run(list(cmd), cwd=d, capture_output=True, text=True, env=e, timeout=900)
@@ -73,14 +71,18 @@ try:
     run('skill_lint.py', py, 'scripts/skill_lint.py')
     run('adapter.py check', py, 'scripts/adapter.py', 'check')
     run('media_prune.py clean (dry run)', py, 'scripts/media_prune.py', 'clean')   # 20 Dec 2026: ship.sh's disk preflight prints its dry run; it must write no tracked file
-    run('scripts/ship.sh (to its push)', 'bash', 'scripts/ship.sh', 'c9 scratch', '--no-review-check', 'c9 scratch copy', extra={'GH': 'true', 'SHIP_REPO': 'o/r', 'SHIP_TEST_CMD': 'true', 'SHIP_TIMEOUT': '5', 'SHIP_POLL': '0.1'})
+    run('scripts/ship.sh (to its push)', 'bash', 'scripts/ship.sh', 'c9 scratch', '--no-review-check', 'c9 scratch copy', extra={'GH': 'true', 'SHIP_REPO': 'o/r', 'SHIP_TEST_CMD': 'true'})
+    # the repo check's own steps only: its test files are each checked by tests/tree_guard.py as check_repo runs them (22 Dec 2026)
+    run('tests/check_repo.py --no-tests', py, 'tests/check_repo.py', '--no-tests')
+    # The faster-shipping scripts (23 Dec 2026), LAST and with an origin that holds main: they need origin/main. Given to the ship.sh run above, an
+    # origin would take it through its whole preflight, and this file over its 600 s limit.
+    o = d.with_name(d.name + '-origin.git'); subprocess.run(['git', 'init', '-q', '--bare', str(o)], env=env, check=True)
+    g('remote', 'add', 'origin', str(o)); g('push', '-q', 'origin', 'HEAD:refs/heads/main'); g('fetch', '-q', 'origin')
     run('review_after.py check', py, 'scripts/review_after.py', 'check')
     run('review_after.py overdue', py, 'scripts/review_after.py', 'overdue')
     run('review_after.py status', py, 'scripts/review_after.py', 'status')
     run('review_after.py open --json', py, 'scripts/review_after.py', 'open', '--json')
     run('merge_main.sh with nothing new on main', 'bash', 'scripts/merge_main.sh')
     run('ship_train.sh --ready with nothing reviewed', 'bash', 'scripts/ship_train.sh', '--ready', extra={'GH': 'true', 'SHIP_REPO': 'o/r'})
-    # the repo check's own steps only: its test files are each checked by tests/tree_guard.py as check_repo runs them (22 Dec 2026)
-    run('tests/check_repo.py --no-tests', py, 'tests/check_repo.py', '--no-tests')
 finally: shutil.rmtree(d, ignore_errors=True); shutil.rmtree(d.with_name(d.name + '-origin.git'), ignore_errors=True)
 print('\n'.join(fails) if fails else 'c9 clean-tree test: all good'); sys.exit(1 if fails else 0)
