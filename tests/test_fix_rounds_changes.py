@@ -91,6 +91,7 @@ def the_limit(script):
         out = refused(r, 'five failed rounds freeze the change')
         assert 'docs/redesign/<area>.md' in out and 'fix_rounds.py redesign alpha --change aaa' in out and 'review.py save code docs/redesign/alpha.review.md' in out, 'the message says how to go on: ' + out
         patch(r, text=CODE + 'y = 2  # sixth patch round\n'); refused(r, 'a sixth patch round')
+        out = reviews(r, 'aaa', 1, real=False); assert 'FROZEN' in out, out; refused(r, 'a clean report of a later commit does not thaw a frozen change')
         start(r, 'else'); patch(r, 'a/y.py', OTHER); passes(r, 'another change may still patch the area')
     finally: r.close()
 
@@ -99,8 +100,8 @@ def renamed_and_copied_branches(script):
     r = Repo(script)
     try:
         first = frozen_on_work(r)
-        r.g('branch', '-m', 'work', 'innocent'); refused(r, 'a renamed branch', says='change aaa is FROZEN')
-        start(r, 'child', 'innocent'); patch(r, 'c/z.py', OTHER); refused(r, 'a branch cut from the frozen one', says='change aaa is FROZEN')
+        r.g('branch', '-m', 'work', 'innocent'); refused(r, 'a renamed branch', says='change aaa is FROZEN after 5')
+        start(r, 'child', 'innocent'); patch(r, 'c/z.py', OTHER); refused(r, 'a branch cut from the frozen one', says='change aaa is FROZEN after 5')
         start(r, 'fresh'); r.g('cherry-pick', first); refused(r, 'the same patch cherry-picked onto a fresh branch', says='continues frozen change aaa')
         start(r, 'again'); patch(r, msg='a new message, and no trailer'); refused(r, 'the same patch committed anew', says='continues frozen change aaa')
         start(r, 'moved'); patch(r, 'docs/other.md', 'something else entirely\n'); patch(r); refused(r, 'the patch behind another commit', says='continues frozen change aaa')
@@ -151,7 +152,7 @@ def another_name_on_the_same_branch(script):
         rc, out = save(r, 'zzz'); assert rc != 0 and 'continues frozen change aaa' in out, 'a name stated: ' + out
         start(r, 'fresh'); r.g('cherry-pick', first); rc, out = save(r, 'zzz'); assert rc != 0 and 'continues frozen change aaa' in out, out
         rc, out = save(r, 'aaa', 1); assert rc == 0 and 'FROZEN by the record on another branch' in out, 'under its own name the other record still counts: ' + out
-        commit(r); refused(r, 'the longest record of the name says frozen', says='change aaa is FROZEN')
+        commit(r); refused(r, 'the longest record of the name says frozen', says='change aaa is FROZEN after 5')
     finally: r.close()
 
 
@@ -177,9 +178,9 @@ def trailers_of_a_frozen_change(script):
     try:
         frozen_on_work(r)
         r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'work'); base = r.g('rev-parse', 'HEAD'); start(r, 'other', base)
-        patch(r, 'c/z.py', OTHER, 'fix\n\nFixes: aaa_review6:AAA6'); refused(r, 'a commit naming the frozen change\'s finding', base, says='change aaa is FROZEN')
+        patch(r, 'c/z.py', OTHER, 'fix\n\nFixes: aaa_review6:AAA6'); refused(r, 'a commit naming the frozen change\'s finding', base, says='change aaa is FROZEN after 5')
         r.g('reset', '-q', '--hard', base)
-        patch(r, 'docs/note.md', 'outside every area\n', 'fix\n\nFixes: aaa_review6:AAA6'); refused(r, 'wherever the file is', base, says='change aaa is FROZEN')
+        patch(r, 'docs/note.md', 'outside every area\n', 'fix\n\nFixes: aaa_review6:AAA6'); refused(r, 'wherever the file is', base, says='change aaa is FROZEN after 5')
     finally: r.close()
 
 
@@ -210,8 +211,9 @@ def one_report_one_round(script):
             text = report((f'A{k}', 'REAL'), extra=f'\n{k}\n')
             for area in ('alpha', 'beta'): rc, out = r.save(text, '--area', area, '--change', 'aaa', name=f'aaa_review{k}.md'); assert rc == 0, out
         assert 'aaa (alpha, beta): 2 of 5' in status(r), 'three reports for two areas each are two failed rounds: ' + status(r)
-        rc, out = r.save(text, '--area', 'alpha', '--change', 'bbb', name='bbb_review1.md'); assert rc != 0, 'the same report under another change: ' + out
-        rc, out = r.save(text, '--area', 'beta', '--change', 'aaa', name='aaa_review4.md'); assert rc != 0, 'the same report under the next number: ' + out
+        text = report(('A4', 'REAL'), extra='\n4\n'); rc, out = r.save(text, '--area', 'alpha', '--change', 'aaa', name='aaa_review4.md'); assert rc == 0, out
+        rc, out = r.save(text, '--area', 'beta', '--change', 'bbb', name='bbb_review1.md'); assert rc != 0 and 'one report is one round' in out, 'the same report under another change: ' + out
+        rc, out = r.save(text, '--area', 'beta', '--change', 'aaa', name='aaa_review5.md'); assert rc != 0 and 'one report is one round' in out, 'the same report under the next number: ' + out
     finally: r.close()
 
 
@@ -281,7 +283,7 @@ def names_and_numbers(script):
             (r.d / name).unlink()
         rc, out = r.save(text, name='work_review2.md'); assert rc != 0 and 'next report of change "work" is work_review1.md' in out, out
         for bad in ('no/slash', 'two words', ''):
-            rc, out = r.save(text, '--change', bad, name='work_review1.md'); assert rc != 0 and '--change <id>' in out, f'{bad!r}: {out}'
+            rc, out = r.save(text, '--change', bad, name='work_review1.md'); assert rc != 0 and 'say which change' in out, f'{bad!r}: {out}'
         f = r.d / 'work_review1.md'; f.write_text(text); rc, out = r.run('review.py', 'save', 'code', str(f)); assert rc != 0 and '--change <id>' in out, 'no default, not even the branch: ' + out
         rc, out = r.save(text, name='work_review1.md'); assert rc == 0 and 'change work' in out, out
         commit(r); rc, out = r.save(report((2, 'REAL')), name='work_review3.md'); assert rc != 0 and 'work_review2.md' in out, out
@@ -312,7 +314,7 @@ def the_longest_record_wins(script):
         approve(r, 'alpha'); rc, out = r.fr('redesign', 'alpha'); assert rc == 0, out
         commit(r); patch(r, text=CODE + 'z = 3  # the new design\n'); passes(r, 'redesigned here; an older copy of the branch still says frozen')
         start(r, 'parent'); patch(r, 'a/y.py', OTHER); reviews(r, 'ppp', 3); start(r, 'child', 'parent'); reviews(r, 'ppp', 3)
-        r.g('switch', '-q', 'parent'); refused(r, 'the child\'s longer record', says='change ppp is FROZEN')
+        r.g('switch', '-q', 'parent'); refused(r, 'the child\'s longer record', says='change ppp is FROZEN after 5')
     finally: r.close()
 
 
@@ -493,11 +495,12 @@ def test_the_picture_cache_reads_as_three_of_five():
 
 
 def test_mutations_are_caught():
+    alive = []
     for name, (old, new, scenario) in MUTATIONS.items():
         assert SCRIPT.count(old) == 1, f'mutation "{name}" no longer matches the script'
-        try: scenario(SCRIPT.replace(old, new))
-        except AssertionError: continue
-        raise AssertionError(f'mutation survived: {name}')
+        try: scenario(SCRIPT.replace(old, new)); alive.append(name)
+        except AssertionError: pass
+    assert not alive, f'mutations survived: {alive}'
 
 
 if __name__ == '__main__':
