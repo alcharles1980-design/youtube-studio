@@ -15,7 +15,7 @@ write the same path. A review-log row is one small tracked file beside its repor
 
 The money is added up by pipeline/qa/spend.py, never here. Every git call that uses the network has a time limit, returns a failure instead of
 raising, and never waits for a prompt."""
-import argparse, collections, contextlib, csv, datetime, hashlib, importlib.util, io, json, os, pathlib, re, secrets, signal, subprocess, sys, time
+import argparse, collections, contextlib, csv, datetime, hashlib, importlib.util, io, json, math, os, pathlib, re, secrets, signal, subprocess, sys, time
 
 HERE = pathlib.Path(__file__).resolve().parents[1]
 COSTS_CSV, ROUNDS_CSV, LEGACY_PIN = 'sessions/costs.csv', 'ops/fix_rounds.csv', 'records/legacy.sha256'
@@ -68,15 +68,20 @@ def spool_dir(root=None):
     return c / 'ys_records' if c else _root(root) / 'WORK/ys_records'
 
 
+def amount_ok(v):
+    """'' or a finite sum of money (a cent below zero is rounding noise). 'nan' would make every budget comparison false, so it never passes."""
+    if not v: return True
+    try: x = float(v)
+    except ValueError: return False
+    return math.isfinite(x) and x >= -0.01
+
+
 def machine(root=None):
     """a random id of this clone's ledger (no host name)"""
     f = spool_dir(root) / 'machine'
-    try: return f.read_text().strip()
-    except OSError: pass
-    f.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        with open(f, 'x') as fh: fh.write(secrets.token_hex(3))
-    except FileExistsError: time.sleep(0.05)
+    with contextlib.suppress(OSError):
+        if f.read_text().strip(): return f.read_text().strip()
+    _write(f, secrets.token_hex(3))      # whole or not at all
     return f.read_text().strip()
 
 
@@ -187,9 +192,7 @@ def _parse(kind, raw, stem=None):
         if e['id'].startswith('L-'):
             if e['id'] != _legacy_id(kind, d): return None, 'its content does not match its id'
         elif not e['id'].endswith('-' + _digest(kind, d)): return None, 'its content does not match its id'
-        if kind == 'costs':
-            for c in ('est_usd', 'actual_usd'):
-                if d[c]: float(d[c])
+        if kind == 'costs' and not (amount_ok(d['est_usd']) and amount_ok(d['actual_usd'])): return None, 'its amount is not a sum of money'
     except (ValueError, KeyError, TypeError, AttributeError) as x: return None, f'unreadable ({type(x).__name__})'
     return e, None
 
@@ -230,7 +233,9 @@ def _collect(kind, root, tracked=False):
     if kind == 'fix_rounds':
         files(root / 'records/fix_rounds', '*/*.json'); return got, bad
     for f in sorted((root / 'records/costs').glob('*.jsonl')):
-        for n, l in enumerate(_month_lines(f.read_text(errors='replace')), 1): take(l, f'{f}:{n}')
+        try: lines = _month_lines(f.read_text(errors='replace'))
+        except OSError as x: bad.append(f'{f}: cannot be read ({x.strerror})'); continue
+        for n, l in enumerate(lines, 1): take(l, f'{f}:{n}')
     if tracked: return got, bad
     refs = _refs(root)
     if refs is None: return got, bad + [f'{root}: git cannot list the ledger refs']
@@ -264,17 +269,42 @@ def read(kind, *, root=None, tracked=False):
     return sorted((e for e, _ in got.values()), key=_order(kind))
 
 
-def damaged(root=None, kind='costs'): return _collect(kind, root)[1]
+def damaged(root=None, kind='costs'):
+    """everything that makes the total unknowable: an unreadable or altered event, a source that cannot be read, a frozen row gone. -> [why]; [] = the sum can be trusted"""
+    bad = _collect(kind, root)[1]
+    if kind != 'costs': return bad
+    root = _root(root); rows = []
+    try:
+        rows += _dicts(root / COSTS_CSV); main_rows = main_csv_rows(kind, root, bad); rows += main_rows
+    except OSError as x: bad.append(f'{COSTS_CSV}: cannot be read ({x.strerror})')
+    bad += [f"{COSTS_CSV}: a row's amount is not a sum of money: {(r.get('what') or '')[:60]}" for r in rows if not (amount_ok(r.get('est_usd')) and amount_ok(r.get('actual_usd')))]
+    return bad + _frozen_lost(root)
 
 
-def main_csv_rows(kind, root=None):
-    """rows of the frozen CSV as main holds it (an old-style branch that landed appends there)"""
+def _frozen_lost(root):
+    """the frozen rows must still be there (rows added after them are counted, so they do not matter here; check() reports them)"""
+    pin = root / LEGACY_PIN
+    if not pin.is_file(): return []
+    out = []
+    try:
+        for l in pin.read_text().splitlines():
+            sha, path, n = l.split(); f = root / path
+            if not f.is_file() or hashlib.sha256(b''.join(f.read_bytes().splitlines(True)[:int(n)])).hexdigest() != sha:
+                out.append(f'{path}: a frozen row is missing or changed (git checkout -- {path})')
+    except (OSError, ValueError) as x: out.append(f'{LEGACY_PIN}: cannot be read ({type(x).__name__})')
+    return out
+
+
+def main_csv_rows(kind, root=None, bad=None):
+    """rows of the frozen CSV as main holds it (an old-style branch that landed appends there). bad: gets a line for each ref that cannot be read"""
     refs = _refs(root) or {}; out = []; seen = set()
     for ref in MAIN_REFS:
         if ref not in refs or refs[ref] in seen: continue
         seen.add(refs[ref]); tree = _tree(root, refs[ref], CSVS[kind])
+        if tree is None and bad is not None: bad.append(f'{ref}: {CSVS[kind]} cannot be read')
         if tree:
             raw = _blobs(root, list(tree.values()))[tree[CSVS[kind]]]
+            if raw is None and bad is not None: bad.append(f'{ref}: {CSVS[kind]} cannot be read')
             if raw is not None: out += list(csv.DictReader(io.StringIO(raw.decode(errors='replace'))))
     return out
 
@@ -290,6 +320,7 @@ def _secret_in(text):
 def add(kind, data, *, root=None, sync=True):
     """write one event, on disk before this returns. The same row gives the same id, so a retry writes nothing new. -> id"""
     root = _root(root); data = _clean(kind, data)
+    if kind == 'costs' and not (amount_ok(data['est_usd']) and amount_ok(data['actual_usd'])): raise ValueError(f"records: REFUSED, not a sum of money: est {data['est_usd']!r}, actual {data['actual_usd']!r}")
     if _secret_in('\n'.join(data.values())): raise Secret(f'records: REFUSED, the {kind} row holds something key-shaped (.githooks/secret-patterns.txt): nothing was written')
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     if kind == 'costs':
@@ -345,7 +376,7 @@ def _fetch(root):
     there = {l.split()[1] for l in out.decode().splitlines()}
     specs = [f'+{r}:{to}' for r, to in (('refs/heads/records', REF_REMOTE), ('refs/heads/main', REF_MAIN)) if r in there]
     if specs:
-        rc, _, err = _git(root, 'fetch', '--quiet', '--no-tags', '--refmap=', 'origin', *specs)
+        rc, _, err = _git(root, 'fetch', '--quiet', '--atomic', '--no-tags', '--refmap=', 'origin', *specs)      # both or neither: a pruned event must never be seen without the main that holds it
         if rc: return False, False, err.strip()[-200:]
     _note(root, fetched=time.time())
     return True, 'refs/heads/records' in there, ''
@@ -355,7 +386,7 @@ def refresh(max_age=60, *, root=None):
     """read GitHub's ledger unless it was read in the last `max_age` seconds. -> True when it is that fresh"""
     root = _root(root)
     if not has_origin(root): return False
-    if max_age and time.time() - float(_state(root).get('fetched') or 0) < max_age: return True
+    if max_age and 0 <= time.time() - float(_state(root).get('fetched') or 0) < max_age: return True
     return _fetch(root)[0]
 
 
@@ -554,7 +585,8 @@ def adopt_worktrees(root=None, dry_run=False):
         f = pathlib.Path(wt) / COSTS_CSV
         if not f.is_file(): continue
         for r in map(tuple, _csv_rows(f.read_text(errors='replace'))):
-            if r in have or len(r) != 8 or r[2] != 'youtube-studio': continue
+            if len(r) != 8: print(f'records: NOT adopted, not 8 columns, in {f}: {",".join(r)[:100]}', file=sys.stderr); continue
+            if r in have or r[2] != 'youtube-studio': continue
             have.add(r); found.append((wt, r))
     if not dry_run:
         for _, r in found: _put_legacy('costs', r, root)

@@ -162,9 +162,14 @@ def ledger(rec):
     return None
 
 
-def logged(text):
-    """is there a cost row (of any work copy) that names `text`? (a run's tag, `<tag> ESTIMATE`, ...)"""
-    return any(text in (r.get('what') or '') for r in spend.read(root=ROOT))
+def logged_rows():
+    """the `what` of every cost row of every work copy. Read once before a loop over runs."""
+    return [r.get('what') or '' for r in spend.read(root=ROOT)]
+
+
+def logged(text, rows=None):
+    """is there a cost row that names `text`? (a run's tag, `<tag> ESTIMATE`, ...)"""
+    return any(text in w for w in (logged_rows() if rows is None else rows))
 
 
 def _row(rec, kind, text, **kv):
@@ -179,10 +184,12 @@ def guard(worst, video, approval='', skip=()):
     try: vs, ms, vb, mb = spend_guard.logged(video, today)
     except cost_ledger.Damaged as e: raise Stop(f'REFUSED: {e}\nNothing was uploaded or launched.')
 
+    rows = logged_rows()
+
     def extra(r):
         """what the ledger does not already hold for that job"""
-        if not r.get('actual_written'): return max(0.0, r['worst'] - (r['est'] if logged(r['tag']) else 0.0))
-        return 0.0 if logged(r['tag']) else float(r.get('actual_usd') or 0)
+        if not r.get('actual_written'): return max(0.0, r['worst'] - (r['est'] if logged(r['tag'], rows) else 0.0))
+        return 0.0 if logged(r['tag'], rows) else float(r.get('actual_usd') or 0)
     rs = [r for r in records() if r['tag'] not in skip]
     mine = sum(extra(r) for r in rs if r['video'] == video)
     month = sum(extra(r) for r in rs if not r.get('actual_written') or r['created'][:7] == today.strftime('%Y-%m'))

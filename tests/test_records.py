@@ -302,6 +302,34 @@ def test_disk_and_secrets():
     assert spool(c) == []
 
 
+# the failure paths of the guard's own inputs: each must refuse, none may read as $0
+def test_guard_refuses_when_the_sum_cannot_be_known():
+    b = Box('2026-12-01T00:00:00Z,x,youtube-studio,huggingface,old,1.0,1.0,t\n'); a = b.clone(); R.freeze(a); R.refresh(0, root=a)
+    f = a / 'sessions/costs.csv'; was = f.read_bytes()
+    assert R.damaged(a) == []
+    f.write_bytes(was + b'2026-12-02T00:00:00Z,x,youtube-studio,huggingface,appended,1.0,,t\n'); assert R.damaged(a) == [], 'an appended row is counted, so it does not stop spending'
+    for broken in (None, was[:-10], was.replace(b',1.0,1.0,', b',0.0,0.0,')):
+        f.unlink(missing_ok=True)
+        if broken is not None: f.write_bytes(broken)
+        assert any('frozen' in p for p in R.damaged(a)), broken
+    f.write_bytes(was + b'2026-12-02T00:00:00Z,x,youtube-studio,huggingface,bad,nan,,t\n'); assert any('not a sum' in p for p in R.damaged(a))
+    f.write_bytes(was)
+    for v in ('nan', 'inf', '-5', 'ten'):
+        try: add(a, 'job-x', v)
+        except ValueError: pass
+        else: raise AssertionError(f'{v} was written')
+    (a / 'records/costs/2026-12.jsonl').mkdir(parents=True); assert any('cannot be read' in p for p in R.damaged(a))
+    (a / 'records/costs/2026-12.jsonl').rmdir()
+    real = R._git
+    def broken_git(root, *g, **kw): return (1, b'', 'boom') if g[0] == 'ls-tree' else real(root, *g, **kw)
+    with patched((R, '_git', broken_git)): assert R.damaged(a), 'git cannot read main: the sum is not known'
+
+
+def test_a_read_time_in_the_future_is_not_fresh():
+    b = Box(); a = b.clone(); R._note(a, fetched=time.time() + 3600); git(a, 'remote', 'set-url', 'origin', str(b.d / 'nowhere'))
+    assert R.refresh(60, root=a) is False
+
+
 def total_csv(root): return S.spend(month=MONTH, costs=root / 'sessions/costs.csv')
 
 
