@@ -261,6 +261,7 @@ def read_failures(path, text, bad):
         doc = read_yaml(text)
         only_key(doc, 'failures', bad)
         for d in doc['failures']:
+            if not all(isinstance(d[k], str) for k in ('id', 'failure')): raise TypeError('id and failure are words')      # true or nothing would be read as the words True, None
             yield rec(f'af:{d["id"]}', 'lesson', d['failure'], path, date=str(d.get('date', '')), area=d.get('agent', ''), fix=str(d.get('prevented_by', '')),
                       held='check' if d.get('prevented_by') else 'nothing')
     except (yaml.YAMLError, KeyError, TypeError) as e: bad.append(f'not a list of failures: {type(e).__name__}')
@@ -271,7 +272,7 @@ def read_design(path, text, bad):
         doc = read_yaml(text)
         only_key(doc, 'rules', bad)
         for d in doc['rules']:
-            if not isinstance(d['findings'], list): raise TypeError('findings is a list')      # one word would be read letter by letter
+            if not isinstance(d['findings'], list) or not all(isinstance(x, str) for x in [d['id'], d['text'], *d['findings']]): raise TypeError('id and text are words, findings a list of ids')      # one word would be read letter by letter; a list inside it stopped every command
             yield rec(f'dr:{d["id"]}', 'design-rule', d['text'], path, area='design', held='rule') | {'seen': len(d['findings']), 'also': list(d['findings'])}
     except (yaml.YAMLError, KeyError, TypeError) as e: bad.append(f'not a list of rules: {type(e).__name__}')
 

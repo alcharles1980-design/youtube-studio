@@ -216,7 +216,7 @@ def overrides(root=ROOT):
     names, out = kinds(root)[1], {}
     try:
         for e in read_yaml((root / OVERRIDES).read_text()) or []:
-            if any(isinstance(e[k], (list, dict)) for k in ('report', 'row', 'kind', 'reason')): raise ValueError(f'{e.get("report")} {e.get("row")}: report, row, kind and reason are each one value, not a list')
+            if not all(isinstance(e[k], str) or (k == 'row' and type(e[k]) is int) for k in ('report', 'row', 'kind', 'reason')): raise ValueError(f'{e.get("report")} {e.get("row")}: report, row, kind and reason are each written in words (not empty, true, a list; a row may be a number)')
             report, row, kind, reason = (str(e[k]).strip() for k in ('report', 'row', 'kind', 'reason'))
             if not reason or norm(kind) not in names or (report, row) in out: raise ValueError(f'{report} {row}: needs a kind of the list and a reason, once')
             out[report, row] = (names[norm(kind)], reason)
@@ -516,7 +516,7 @@ def not_counted(root=ROOT):
     if not (root / NOT_COUNTED).exists(): return None
     try:
         groups = read_yaml((root / NOT_COUNTED).read_text())
-        if not all(isinstance(v, list) and all(isinstance(r, str) for r in v) for v in groups.values()): raise TypeError('every reason holds a list of names, each one word')
+        if not all(isinstance(why, str) and isinstance(v, list) and all(isinstance(r, str) for r in v) for why, v in groups.items()): raise TypeError('every reason is written in words and holds a list of names, each one word')
         return {str(r): str(why) for why, names in groups.items() for r in names}
     except (OSError, UnicodeError, yaml.YAMLError, AttributeError, TypeError) as e: raise Unreadable(f'{NOT_COUNTED} cannot be read: {e}')
 

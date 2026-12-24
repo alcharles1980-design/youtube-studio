@@ -547,6 +547,19 @@ def test_finding_wrong_type(t):
     ok(not [r for r in records if r['kind'] == 'design-rule'] and any('ops/design_rules.yaml' in p and 'not a list of rules' in p for p in rep['problems']) and run(d, 'check')[0] == 2, f'findings as one word: {rep["problems"]}')
 
 
+def test_finding_wrong_type_more(t):
+    """A list inside a design rule's findings stopped every command with a traceback; an id or a text typed true, empty or as a number was read as the words True, None, 7."""
+    rule = lambda **kw: 'rules:\n  - ' + '\n    '.join(f'{k}: {v}' for k, v in dict(dict(id='DR01', text='Refuse a typed row.', findings='[]'), **kw).items()) + '\n'
+    fail = lambda **kw: 'failures:\n  - {' + ', '.join(f'{k}: {v}' for k, v in dict(dict(id='S9', agent='a', failure='words here'), **kw).items()) + '}\n'
+    cases = [('ops/design_rules.yaml', f'{k} typed {v}', rule(**{k: v})) for k in ('id', 'text') for v in ('true', 'null', '7', '[[x, y]]')] + [('ops/design_rules.yaml', f'a finding typed {v}', rule(findings=f'[{v}]')) for v in ('true', 'null', '7', '[x, y]')]
+    cases += [('learning/agent_failures.yaml', f'{k} typed {v}', fail(**{k: v})) for k in ('id', 'failure') for v in ('true', 'null', '7', '[[x, y]]')]
+    for n, (page, name, text) in enumerate(cases):
+        d = repo(t / f'm{n}', **{page: text})
+        try: rcs = [run(d, *a)[0] for a in (['check'], ['search', 'cost'], ['for', 'money'], ['index', '--top'])]; records, rep = kb.load(d)
+        except Exception as x: ok(False, f'{page}, {name}: a traceback ({type(x).__name__})'); continue
+        ok(rcs == [2, 0, 0, 0] and any(page in p and 'not a list of' in p for p in rep['problems']) and not [r for r in records if r['source'] == page], f'{page}, {name}: {rcs} {rep["problems"]}')
+
+
 def test_real():
     records, rep = kb.load(ROOT)
     ok(not rep['problems'], f'the real sources read whole: {rep["problems"]}')
