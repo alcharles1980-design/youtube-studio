@@ -8,7 +8,7 @@ Checks: the work copy is clean and the commit is a pushed branch tip, it is gree
 Hugging Face CPU jobs the checks listed in ops/prereview.yaml and changed-lines mutation.
 Exit: 0 ready for review, 1 not ready, 2 could not judge (never "ready"), 3 still running: run the same command again (it picks the job up, never starts another).
 It does not replace the fresh reviewer."""
-import argparse, json, math, pathlib, re, subprocess, sys, tempfile, types
+import argparse, hashlib, json, math, pathlib, re, subprocess, sys, tempfile, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for _d in ('pipeline', 'scripts'): sys.path.insert(0, str(ROOT / _d))
@@ -156,7 +156,7 @@ def run_jobs(api, o, gate, sha, branch, url, spec, n, cfg):
     opts = argparse.Namespace(flavor=cfg['flavor'], again=o.again)
     jobs = []
     for i in range(n):
-        check = f"prereview-{'main' if gate == MAIN else 'own'}-{i + 1}of{n}"
+        check = f"prereview-{'main' if gate == MAIN else 'own'}-{hashlib.sha256(source.encode()).hexdigest()[:6]}-{i + 1}of{n}"      # a changed gate never clashes with its earlier run
         part = dict(spec, part=[i, n])
         jobs.append((cc.launch_job(api, opts, sha, cc.REPO_VIDEO, check, part, part, 'tests', cc.CI_IMAGE, source, price_h, est, m['timeout_s'], branch, url), check))
     done = [(cc.wait(api, rec, o.wait), check) for rec, check in jobs]
