@@ -31,16 +31,6 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - A review must ask three things, not two: is it complete, is it consistent, and **what does each part rest on and what is absent** (ask an outsider what is missing; 14 Dec 2026: the first two passed while facts' sources, original value and after-publish trust were missing). `channel/EVIDENCE.md` holds the answer per rule. Also: YAML reads a bare `no` as false and `176e9` as text: quote or avoid them in any file a check reads.
 - EDGAR: one company can tag its whole sales under one name and a part under another (Berkshire: `Revenues` $371.4bn, `RevenueFromContract...` $247.2bn for 2025). `facts.py` takes ONE tag per series (sales: the largest figure the company files for its newest year; every other label: the standard tag, so profit and equity are the shareholders' own and never the larger figure that counts minority owners) and joins an older tag only if the figures match in shared years; two earlier versions were wrong (mixed tags; then 'largest' for every label). Per-share figures are not split-adjusted. Always compare one year with the filing.
 - A fix can make a new fault, so a fresh agent reviews the fixes too: the 14 Dec 2026 cold start in a scratch copy found 9 real faults every check had passed (two pages starting a video in opposite ways, a due review behind a new start, proposals enforced as gates), then 6 more in the fixes; 'take the largest EDGAR tag' fixed sales and broke profit and equity; each fix round on gate tools opened a new fail-open (7 of 7, then 5 of 5, then 1 of 1 fresh reviews said fix first). Write down what a tool is for (the honest path is one command, a sloppy mistake is caught, a departure is visible) and list deliberate forgery as out of scope, or the rounds never end. Every new test case is shown to FAIL with its fix removed (a case that expects a substring can pass either way; use expect_not for a check that must stay quiet).
-- 2026-12-19 · Glosses written without sources (PL94) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Sources section behind the text (PL95) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Changes section leaked scores to fresh reviewers (PL96) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Pictures built on a moving draft; fact review reading visuals serialises the voice behind pictures (PL97) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Overlays covered text for two picture rounds (PL98) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Stale lines.json broke the pack (PL99) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Fact fixes introduced new errors (PL100) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Template tilts r=0 stamps (PL101) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Digits in panel ids read as numbers (PL102) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Repeat short answers not recordable (PL103) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Review rounds found new classes each time; make each REAL class a check (PL104) _(video/spacex-filings-story, unknown)_
 - 2026-12-20 · Card source lines named documents without the figure (PL105) _(video/spacex-filings-story, unknown)_
 - 2026-12-20 · Doc-page cards showed our words under a filing label (PL106) _(video/spacex-filings-story, unknown)_
@@ -137,6 +127,14 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · A bare rule id in a test comment (a review name followed by the id of a content flaw) made scripts/rules.py attach the test to that rule: stale rules view, GitHub red. Name findings in words in tests. _(ops/ci-apt-cache, unknown)_
 - 2026-12-23 · Under set -e a retry written as its own statement is skipped when the command before it fails: write (first || true; retry). _(ops/ci-apt-cache, unknown)_
 - 2026-12-23 · The local pre-push test run took 20 to 40 minutes with three pushes at once on 2 CPUs; GitHub tests only branches with an open change request. _(ops/ci-apt-cache, unknown)_
+- 2026-12-24 · a test that reads the real repository also reads what only CI has (every remote branch fetched): a page with one line per item needs a cap tested on fixtures with many items, and a CI-only failure is reproduced in a shared clone with all of origin's branches fetched _(ops/pm-report-cap, unknown)_
+- 2026-12-24 · a merge of main that conflicts runs the lease hook over every file main changed and is refused: first set the conflicting record pages back to the merge base in their own commit, merge cleanly, then re-add your rows after main's _(ops/picture-cache, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
+- 2026-12-23 · a library with no client timeout and its own thread pools (huggingface_hub upload without hf_xet) cannot be bounded by a thread in the caller: run the call in its own process and kill it at the limit, and test a silence at every stage of the protocol, not only the first _(ops/picture-cache, unknown)_
+- 2026-12-23 · a command that may pass 10 minutes (uncached build.py on SpaceX: 538 s) must be run in the background from the start _(ops/picture-cache, unknown)_
+- 2026-12-23 · the upscale is in pipeline/render/engine/paths.py and the depth layers in pipeline/imagery/depth_motion.py; a cache that places files and stamps before them needs no change to either _(ops/picture-cache, unknown)_
+- 2026-12-23 · a test docstring or comment that names a review finding like a review row id is read by scripts/rules.py as a flaw id and lists that test as the check in channel/CURRENT_RULES.md _(ops/picture-cache, unknown)_
+- 2026-12-23 · a content-addressed cache needs its own entry layout in the key and an exact file-set check on read, or old entries are trusted after a layout change _(ops/picture-cache, unknown)_
+- 2026-12-23 · huggingface_hub 2.x raises LocalEntryNotFoundError, a subclass of EntryNotFoundError, when the network is down or times out: treat only RemoteEntryNotFoundError as a file that is not there, and make the test fake raise the real classes _(ops/picture-cache, unknown)_
