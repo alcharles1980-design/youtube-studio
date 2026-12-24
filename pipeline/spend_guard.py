@@ -12,6 +12,8 @@ state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update 
   REPO TEST RUNS (Albert, 24 Dec 2026, 16:42 ET: "Make test budget 20"): spend booked under TEST_LINE ('repo-checks': the suite and test-file runs of pipeline/cloud_checks.py)
   is judged against its OWN line, ops/engine.json test_month_budget_usd ($20) a calendar month, counted as the month budget is counted, and NOT against the video budget. The run
   limit and the month budget hold for it as for everything else, and its spend still counts toward the month budget. The printed line names the limits that applied.
+  The line belongs to what a job IS, not to the name it is booked under: only a launch of kind TEST_KIND (the check launcher's) may use the name; any other launch that
+  gives the name is refused by test_run_problem(), in check() here, in paidjob.guard and paidjob.start, and in cloud_render.video_guard. No approval lifts that refusal.
   A recorded approval is a row of memory/APPROVALS.md for THIS video, answered yes, dated today or yesterday (scripts/clock.py), whose box text names a spend ($) at or above
   the worst case, AND which scripts/approve.py's own check holds for (approve.row_problem: the same words are on that video's status.md in Albert's written form).
   A row typed into the ledger alone is refused with a line that says to use `approve.py record`. This file never writes the ledger. There is no environment override:
@@ -30,6 +32,15 @@ def _run_limit():
     return v
 LIMIT = _run_limit()
 TEST_LINE = 'repo-checks'      # the name paid repo test runs are booked under (pipeline/cloud_checks.py REPO_VIDEO is this name): their own line, not a video's budget
+TEST_KIND = 'check'            # the kind of job that may book under it (pipeline/cloud_checks.py KIND is this kind: its suite, shard and test-file jobs)
+
+
+def test_run_problem(video, kind):
+    """None, or the refusal for a launch that gives the test line's name and is not a repo test run. The kind is stated by the launcher (paidjob.start's own `kind`);
+    a caller that states none (the command line here, a launcher that calls check() itself) is not a repo test run."""
+    if video == TEST_LINE and kind != TEST_KIND:
+        return f"REFUSED: {TEST_LINE} is the test line: only repo test runs book against it (jobs of kind '{TEST_KIND}' from pipeline/cloud_checks.py; this launch is of kind {kind!r}). Book a video's job to its video."
+    return None
 PRICE_H = {'t4-small': 0.40, 'a100-large': 2.50}        # Hugging Face Jobs, dollars an hour (a100-large: the lead's figure, about $2.50)
 MAX_TIMEOUT = 4 * 3600
 
@@ -84,24 +95,32 @@ def _test_budget(s):
 
 
 def logged(video, today):
-    """-> (dollars logged for the video, dollars logged this month, video budget, month budget): scripts/engine.py's own functions and settings.
-    For TEST_LINE the first is what is logged for repo test runs THIS MONTH (the same rows and the same adder, pipeline/qa/spend.py, held to the month) and the third is their line."""
+    """-> (dollars logged for the video, dollars logged this month, video budget, month budget): scripts/engine.py's own functions and settings."""
     import engine
-    s = engine.settings(); month = today.strftime('%Y-%m'); ms = engine.month_spend(month)[1]
-    if video == TEST_LINE:
-        sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend
-        return spend.spend(video=video, month=month, rows=engine.cost_rows()), ms, _test_budget(s), float(s['month_budget_usd'])
-    return (engine.video_spend(video) if video else 0.0), ms, float(s['video_budget_usd']), float(s['month_budget_usd'])
+    s = engine.settings()
+    return (engine.video_spend(video) if video else 0.0), engine.month_spend(today.strftime('%Y-%m'))[1], float(s['video_budget_usd']), float(s['month_budget_usd'])
 
 
-def check(worst, video, approval='', rows=None, today=None, verify=None, spent=None):
+def logged_test(today):
+    """the same four for a repo test run: (dollars logged for repo test runs THIS MONTH, dollars logged this month, the test line, month budget). The same rows and the same
+    adder (pipeline/qa/spend.py), held to the month as the month budget's figure is."""
+    import engine
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend
+    s = engine.settings(); month = today.strftime('%Y-%m')
+    return spend.spend(video=TEST_LINE, month=month, rows=engine.cost_rows()), engine.month_spend(month)[1], _test_budget(s), float(s['month_budget_usd'])
+
+
+def check(worst, video, approval='', rows=None, today=None, verify=None, spent=None, kind=None):
     """-> (message or None, line of the three numbers). None = the run may go ahead. `rows`, `today`, `verify` and `spent` ((video $, month $, video budget, month budget))
-    are for tests; by default the ledger, the clock, approve.row_problem and the logged spend are read from this repo. For TEST_LINE `spent` is as logged() gives it
-    (repo test runs this month, month $, the test line, month budget) and the words say so."""
+    are for tests; by default the ledger, the clock, approve.row_problem and the logged spend are read from this repo. `kind` is the launcher's own kind of job: a repo
+    test run (TEST_LINE with TEST_KIND) is judged on logged_test()'s four and the words say so; TEST_LINE with any other kind, or none, is refused by name."""
+    bad = test_run_problem(video, kind)
+    if bad: return bad, f"this launch's worst case ${worst:.2f} (nothing was counted: the launch is refused by its name)"
+    test = video == TEST_LINE
     if today is None:
         import clock; today = clock.today()
-    vs, ms, vb, mb = spent if spent is not None else logged(video, today)
-    what, line, name = ('repo test runs this month', f'${vb:.2f} a month for repo test runs', 'test budget for the month') if video == TEST_LINE else ('this video', f'${vb:.2f} a video', 'video budget')
+    vs, ms, vb, mb = spent if spent is not None else logged_test(today) if test else logged(video, today)
+    what, line, name = ('repo test runs this month', f'${vb:.2f} a month for repo test runs', 'test budget for the month') if test else ('this video', f'${vb:.2f} a video', 'video budget')
     nums = f"logged for {what} ${vs:.2f}, logged this month ${ms:.2f}, this launch's worst case ${worst:.2f} (limits: ${LIMIT:.2f} a run, {line}, ${mb:.2f} a month)"
     why = []
     if worst > LIMIT + 1e-9: why.append(f'its worst case ${worst:.2f} is above the ${LIMIT:.2f} limit')

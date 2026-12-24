@@ -1,14 +1,16 @@
 """Paid repo test runs have their OWN budget line (Albert, 24 Dec 2026, 16:42 ET: "Make test budget 20"): spend booked under 'repo-checks' is judged against
 ops/engine.json test_month_budget_usd a calendar month, not against the video budget; the run limit and the month budget still hold, and every other video keeps its budget.
+The line belongs to the kind of job (the check launcher's), not to the name: every other launcher that gives the name is refused.
 The real guard (pipeline/paidjob.py guard -> pipeline/spend_guard.py) runs on a scratch ledger, scratch settings and scratch run records. Nothing is launched, nothing is spent.
 Run: python3 tests/test_test_budget.py [test name ...]"""
-import contextlib, datetime, json, pathlib, re, sys, tempfile
+import contextlib, datetime, json, pathlib, re, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 for _d in ('pipeline', 'pipeline/qa', 'scripts'): sys.path.insert(0, str(ROOT / _d))
 import approve, clock, engine, paidjob, spend_guard
 
 TODAY = datetime.date(2026, 12, 24)
-LINE = spend_guard.TEST_LINE
+LINE, KIND = spend_guard.TEST_LINE, spend_guard.TEST_KIND
+NAMED = 'repo-checks is the test line: only repo test runs book against it'
 VIDEO = '2026-12-01-budget-fixture'
 HEAD = 'utc,branch,project,service,what,est_usd,actual_usd,approved_by\n'
 SETTINGS = dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, test_month_budget_usd=20, paid_jobs='on')
@@ -17,12 +19,12 @@ SETTINGS = dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, test
 @contextlib.contextmanager
 def scratch(rows=(), records=(), settings=None):
     """rows: (video name, dollars[, 'YYYY-MM' of the row]) in this work copy's ledger; records: run records as paidjob saves them (shared by every work copy)"""
-    d = pathlib.Path(tempfile.mkdtemp(prefix='ys_testbudget_')); (d / 'sessions').mkdir(); (d / 'runs').mkdir()
+    d = pathlib.Path(tempfile.mkdtemp(prefix='ys_testbudget_')); (d / 'sessions').mkdir(); (d / 'runs').mkdir(); (d / 'ops').mkdir()
     (d / 'sessions/costs.csv').write_text(HEAD + ''.join(f'{(r[2] if len(r) > 2 else "2026-12")}-10T00:00:0{i % 10}Z,ops/x,youtube-studio,huggingface,earlier{i} [{r[0]}],{r[1]},,x\n' for i, r in enumerate(rows)))
-    (d / 'engine.json').write_text(json.dumps(SETTINGS if settings is None else settings))
+    (d / 'ops/engine.json').write_text(json.dumps(SETTINGS if settings is None else settings))
     for r in records: (d / 'runs' / f"{r['tag']}.json").write_text(json.dumps(r))
     old = (engine.COSTS, engine.SETTINGS, paidjob.ROOT, paidjob.state_dir, clock.today, approve.ledger_rows)
-    engine.COSTS, engine.SETTINGS, paidjob.ROOT, paidjob.state_dir, clock.today, approve.ledger_rows = d / 'sessions/costs.csv', d / 'engine.json', d, (lambda: d / 'runs'), (lambda: TODAY), (lambda *a: [])
+    engine.COSTS, engine.SETTINGS, paidjob.ROOT, paidjob.state_dir, clock.today, approve.ledger_rows = d / 'sessions/costs.csv', d / 'ops/engine.json', d, (lambda: d / 'runs'), (lambda: TODAY), (lambda *a: [])
     try: yield d
     finally: engine.COSTS, engine.SETTINGS, paidjob.ROOT, paidjob.state_dir, clock.today, approve.ledger_rows = old
 
@@ -32,9 +34,9 @@ def rec(tag, video=LINE, worst=0.0, est=0.0, created='2026-12-20T00:00:00Z', act
                 actual_written=actual is not None, actual_usd=actual)
 
 
-def ask(worst=0.18, video=LINE):
-    """-> (allowed, the guard's text): the line of numbers when allowed, the whole refusal when not"""
-    try: return True, paidjob.guard(worst, video, None)
+def ask(worst=0.18, video=LINE, kind=KIND, approval=None):
+    """-> (allowed, the guard's text): the line of numbers when allowed, the whole refusal when not. A video's launch states its own kind of job, as paidjob.start does."""
+    try: return True, paidjob.guard(worst, video, approval, kind=kind if video == LINE else 'image')
     except paidjob.Stop as e: return False, str(e)
 
 
@@ -106,7 +108,7 @@ def test_the_figure_is_written_once_and_a_missing_one_refuses():
         s = {k: v for k, v in SETTINGS.items() if k != 'test_month_budget_usd'}
         if bad is not None: s['test_month_budget_usd'] = bad
         with scratch(settings=s):
-            try: out = paidjob.guard(0.18, LINE, None); raise AssertionError(f'test_month_budget_usd {bad!r}: the guard went ahead: {out}')
+            try: out = paidjob.guard(0.18, LINE, None, kind=KIND); raise AssertionError(f'test_month_budget_usd {bad!r}: the guard went ahead: {out}')
             except SystemExit as e: assert 'REFUSED' in str(e) and 'test_month_budget_usd' in str(e), e
             assert ask(video=VIDEO)[0], 'a video launch does not need the test line'
     real = json.loads((ROOT / 'ops/engine.json').read_text())
@@ -120,7 +122,64 @@ def test_the_figure_is_written_once_and_a_missing_one_refuses():
 
 def test_the_name_is_one_name():
     import cloud_checks
-    assert cloud_checks.REPO_VIDEO is spend_guard.TEST_LINE == 'repo-checks'
+    assert cloud_checks.REPO_VIDEO is spend_guard.TEST_LINE == 'repo-checks' and cloud_checks.KIND is spend_guard.TEST_KIND == 'check'
+
+
+APPROVAL = dict(date='24 Dec 2026', video=LINE, box='Albert approves repo test runs past the test budget, up to $25 this month', words='yes', yn='yes', source='chat')
+
+
+@contextlib.contextmanager
+def approved(**kw):
+    old = approve.ledger_rows, approve.row_problem; approve.ledger_rows, approve.row_problem = (lambda *a: [dict(APPROVAL, **kw)]), (lambda r: None)
+    try: yield
+    finally: approve.ledger_rows, approve.row_problem = old
+
+
+def test_the_name_alone_is_refused_wherever_a_launch_can_give_it():
+    """the line belongs to what the job is: every way a launch that is not a repo test run can name the test line, with an empty ledger (nothing else could refuse)"""
+    import hf_wan_launch
+    sys.path.insert(0, str(ROOT / 'pipeline/voice')); sys.path.insert(0, str(ROOT / 'pipeline/render')); import launch_job, cloud_render
+    with scratch():
+        for kind in (None, '', 'wan', 'image', 'voice', 'tail', 'Check', 'check '):
+            ok, out = ask(kind=kind); assert not ok and out.startswith('REFUSED: ' + NAMED) and out.endswith('Nothing was uploaded or launched.'), (kind, out)
+            msg, nums = spend_guard.check(0.18, LINE, kind=kind); assert msg and msg.startswith('REFUSED: ' + NAMED) and 'nothing was counted' in nums, (kind, msg, nums)
+        try: paidjob.guard(0.18, LINE, None); raise AssertionError('paidjob.guard with no kind (as pipeline/imagery/gpu_images.py calls it) went ahead under the test line')
+        except paidjob.Stop as e: assert NAMED in str(e), e
+        msg, nums = spend_guard.check(0.18, LINE, spent=(0.0, 0.0, 20.0, 40.0)); assert msg and NAMED in msg, 'figures handed in by the caller must not get round the name'
+        msg, nums = hf_wan_launch.guard(600, LINE); assert msg and NAMED in msg, ('the video clip launcher', msg)
+        msg = launch_job.check_money(dict(est_min=1, worst_round=0.18, jobs=1), '', 1800, LINE); assert msg and NAMED in msg, ('the voice launcher', msg)
+        good, line = cloud_render.video_guard(pathlib.Path('content') / LINE, 0.18); assert not good and NAMED in line, ('the cloud render', line)
+        ok, lines = cloud_render.guard(0.01, 0.18, 1, video=pathlib.Path('content') / LINE); assert not ok and NAMED in ' '.join(lines), ('the cloud render', lines)
+        with approved():
+            ok, out = ask(kind='wan', approval='repo test runs'); assert not ok and NAMED in out, f'no approval lifts the refusal by name: {out}'
+            msg, nums = spend_guard.check(0.18, LINE, 'repo test runs'); assert msg and NAMED in msg, msg
+    p = subprocess.run([sys.executable, '-B', str(ROOT / 'pipeline/spend_guard.py'), 't4-small', '600', '--video', LINE], capture_output=True, text=True, timeout=60)
+    assert p.returncode == 1 and NAMED in p.stdout, ('the command line', p.returncode, p.stdout[-300:], p.stderr[-300:])
+
+
+def test_start_refuses_the_name_before_any_other_money_rule_and_before_anything_is_written():
+    class Api:
+        def list_jobs(self, **k): return []
+    seen = []
+    for kind, money in (('tail', lambda w: seen.append(w) or 'another money rule said yes'), ('wan', None)):
+        with scratch() as d:
+            try:
+                paidjob.start(Api(), kind=kind, video=LINE, key='k', items=['i'], flavor='cpu-upgrade', price_h=0.03, timeout=600, est=0.01, what='x', create=lambda *a: seen.append('launched'), money=money)
+                raise AssertionError(f'kind {kind}: a launch that is not a repo test run was started under the test line')
+            except paidjob.Stop as e: assert NAMED in str(e), e
+            assert not seen and not list((d / 'runs').glob('*.json')) and (d / 'sessions/costs.csv').read_text() == HEAD, (kind, seen, list((d / 'runs').iterdir()))
+
+
+def test_a_recorded_approval_lifts_the_test_line_as_it_lifts_any_budget():
+    """what the unchanged approval path does today: a row of memory/APPROVALS.md for the video repo-checks, answered yes, dated today, naming enough dollars and holding up under approve.py"""
+    with scratch([(LINE, 19.90)]):
+        ok, out = ask(approval='repo test runs'); assert not ok and 'test budget' in out and 'no row of memory/APPROVALS.md for repo-checks' in out, out
+        with approved():
+            ok, out = ask(approval='repo test runs'); assert ok and 'repo test runs this month $19.90' in out, out
+            ok, out = ask(); assert not ok and 'no approval named' in out, f'the row must be named by the launch: {out}'
+            ok, out = ask(worst=3.01, approval='repo test runs'); assert ok, f'$25 approved covers a $3.01 worst case: {out}'
+        with approved(date='22 Dec 2026'):
+            ok, out = ask(approval='repo test runs'); assert not ok and 'today and yesterday only' in out, out
 
 
 if __name__ == '__main__':

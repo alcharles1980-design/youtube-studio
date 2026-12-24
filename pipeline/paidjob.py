@@ -176,11 +176,15 @@ def _row(rec, kind, text, **kv):
     cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec['branch'], tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=ledger(rec), **kv)
 
 
-def guard(worst, video, approval='', skip=()):
+def guard(worst, video, approval='', skip=(), kind=None):
     """spend_guard on the worst case, with every job that has no ACTUAL row yet counted at its worst case. Jobs of other worktrees are counted too: their rows are in another ledger. -> the line of numbers; raises Stop.
-    Repo test runs (spend_guard.TEST_LINE) have their own line for the calendar month, so their jobs are counted for it as jobs are counted for the month budget: this month's, and every open one."""
+    Repo test runs (spend_guard.TEST_LINE booked by a job of kind spend_guard.TEST_KIND) have their own line for the calendar month, so their jobs are counted for it as jobs are counted
+    for the month budget: this month's, and every open one. `kind` is the launcher's kind of job (start() passes its own); the test line's name with any other kind, or none, is refused."""
     import clock, spend_guard
-    today = clock.today(); vs, ms, vb, mb = spend_guard.logged(video, today)
+    bad = spend_guard.test_run_problem(video, kind)
+    if bad: raise Stop(bad + '\nNothing was uploaded or launched.')
+    test = video == spend_guard.TEST_LINE
+    today = clock.today(); vs, ms, vb, mb = spend_guard.logged_test(today) if test else spend_guard.logged(video, today)
     here = ROOT / 'sessions/costs.csv'
 
     def extra(r):
@@ -189,9 +193,9 @@ def guard(worst, video, approval='', skip=()):
         return 0.0 if r.get('root') == str(ROOT) or _in(here, r['tag']) else float(r.get('actual_usd') or 0)
     rs = [r for r in records() if r['tag'] not in skip]
     this_month = lambda r: not r.get('actual_written') or r['created'][:7] == today.strftime('%Y-%m')
-    mine = sum(extra(r) for r in rs if r['video'] == video and (video != spend_guard.TEST_LINE or this_month(r)))
+    mine = sum(extra(r) for r in rs if r['video'] == video and (not test or this_month(r)))
     month = sum(extra(r) for r in rs if this_month(r))
-    msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + mine, ms + month, vb, mb))
+    msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + mine, ms + month, vb, mb), kind=kind)
     if msg: raise Stop(msg + '\n' + nums + '\nNothing was uploaded or launched.')
     return nums
 
@@ -313,7 +317,10 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         rec = dict(tag=None, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=worst, created=now_utc(), state='open',
                    branch=branch or branch_of(), root=str(ROOT), sigs=sigs, job_id=None, stage=None, launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by)
         require_on()
-        print('MONEY: ' + (money(worst) if money else guard(worst, video, approval)))
+        import spend_guard
+        bad = spend_guard.test_run_problem(video, kind)      # also when another money rule stands in for guard(): the test line's name is for repo test runs only
+        if bad: raise Stop(bad + '\nNothing was uploaded or launched.')
+        print('MONEY: ' + (money(worst) if money else guard(worst, video, approval, kind=kind)))
         rec['tag'] = tag = jobids.new_tag(video[11:] or video, kind); save(rec)      # the intent BEFORE any row, upload or launch
         _row(rec, 'ESTIMATE', f'{what}; {flavor}, timeout {int(timeout)} s, worst ${worst:.2f}', est=rec['est'])
         try:

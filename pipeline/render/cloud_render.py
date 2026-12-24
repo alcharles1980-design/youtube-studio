@@ -354,7 +354,9 @@ def video_cap(video, base):
 def video_guard(video, worst, spend_now=0.0):
     """-> (ok, line): what sessions/costs.csv (this worktree) already logs for this video, plus open paidjob jobs of other worktrees, plus this run's worst case, against the video's budget. An open CLOUD run of another worktree is not seen until its rows are merged"""
     import clock, spend_guard
-    name = pathlib.Path(video).name; vs, _, vb, _ = spend_guard.logged(name, clock.today()); here = ROOT / 'sessions/costs.csv'; text = here.read_text() if here.exists() else ''
+    name = pathlib.Path(video).name; bad = spend_guard.test_run_problem(name, None)
+    if bad: return False, bad      # a render is never a repo test run: the test line's name is refused, not judged as a video
+    vs, _, vb, _ = spend_guard.logged(name, clock.today()); here = ROOT / 'sessions/costs.csv'; text = here.read_text() if here.exists() else ''
     vs += sum(max(0.0, r['worst'] - (r['est'] if r['tag'] in text else 0.0)) for r in paidjob.records() if r['video'] == name and not r.get('actual_written'))
     cap, why = video_cap(video, vb)
     if vs + spend_now + worst > cap + 1e-9: return False, f'REFUSED: ${vs + spend_now:.2f} already logged for video {name} plus this worst case ${worst:.2f} would pass its ${cap:.2f} video budget ({why}); ask Albert'
