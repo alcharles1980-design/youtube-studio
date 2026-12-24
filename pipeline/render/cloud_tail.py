@@ -356,6 +356,18 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
                 raise TailFailed(f"the hub does not show the result that {('run ' + had[-1]['tag'] + ' (job ' + str(had[-1]['job_id']) + ')') if had else 'an earlier run'} made for exactly these inputs "
                                  f"(tail/{key}/result.json is not listed: a 404 or an empty answer). One such answer is not proof that it is gone, so no tail job is launched: run the same command again. "
                                  "If the result was really deleted, pay for it again on purpose with YS_TAIL_AGAIN=1 in front.")
+        def may_still_run():
+            """a job of exactly these inputs that the hub answered 404 for (its run was closed as DELETED and booked) while its time is not up: ONE 404 is not proof that a job is gone"""
+            if os.environ.get('YS_TAIL_AGAIN') == '1': return None
+            for r in paidjob.records('tail', video.name):
+                if r['key'] != key or r.get('stage') != 'DELETED' or r.get('abandoned') or not r.get('job_id'): continue
+                try: until = datetime.datetime.strptime(r['created'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc) + datetime.timedelta(seconds=int(r['timeout']) + C.SCHED_TIMEOUT)
+                except (KeyError, ValueError, TypeError): continue
+                if until > datetime.datetime.now(datetime.timezone.utc):
+                    return (f"the hub answered 404 for job {r['job_id']} (run {r['tag']}) of exactly these inputs, and that run was closed as DELETED and booked. One 404 is not proof that a job is gone: "
+                            f"it may still be running until about {until.astimezone(zoneinfo.ZoneInfo('America/New_York')).strftime('%H:%M')} ET. No second job is launched beside it: run the same command again after that "
+                            "(a result it made meanwhile is fetched for $0), or pay again now on purpose with YS_TAIL_AGAIN=1 in front. Nothing was launched.")
+            return None
         for r in [r for r in paidjob.records('tail', video.name) if r['key'] != key and r['state'] == 'open']:      # a tail job of this video for OTHER inputs (the client was stopped, then a wav or a page changed)
             r = paidjob.resolve(api, r)      # an ended job gets its ACTUAL row here
             if r['state'] == 'open' and r.get('stage') in paidjob.TERMINAL and r.get('actual_written'): paidjob.done(r, ok=False, why='its inputs were changed before its result was fetched'); r = paidjob.find(tag=r['tag']) or r
@@ -381,9 +393,14 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             def create(tag, labels):
                 return api.run_job(image=C.IMAGE, command=['python', '-c', source], flavor=FLAVOR, env={'REPO': C.REPO, 'KEY': key, 'COMMIT': commit, 'URL': url, 'RUN': tag}, secrets={'HF_TOKEN': get_token()},
                                    timeout=timeout, scheduling_timeout=C.SCHED_TIMEOUT, labels=labels)
+            def guarded(check):      # paidjob.start looks at the open job of this key itself, right before it launches: a 404 it gets THERE must not buy a second job either
+                def ask(worst):
+                    if may_still_run(): raise paidjob.Stop(may_still_run())
+                    return check(worst)
+                return ask
             with said('waiting for the heavy lock of this machine before the launch'): mine = C.acquire_waiting('cloud tail launch', C.REGAIN_WAIT, release_at_exit=False)
             try: rec = paidjob.start(api, kind='tail', video=video.name, key=key, items=[key], flavor=FLAVOR, price_h=price_h, timeout=timeout, est=est, what=f"cloud render tail, {total:.0f} s of film, commit {commit[:12]}",
-                                     create=create, again=os.environ.get('YS_TAIL_AGAIN') == '1', branch=paidjob.branch_of(video), money=money(video, est))
+                                     create=create, again=os.environ.get('YS_TAIL_AGAIN') == '1', branch=paidjob.branch_of(video), money=guarded(money(video, est)))
             except paidjob.Stop as e:      # paidjob speaks of its --again flag; a render is retried with YS_TAIL_AGAIN=1 (render_video.py has no --again) (cloudtail_review1 T1)
                 msg = str(e.code if isinstance(e.code, str) else e)
                 raise paidjob.Stop(msg.replace('add --again', 'run the same cloud render command again with YS_TAIL_AGAIN=1 in front (render_video.py has no --again flag)')) from None

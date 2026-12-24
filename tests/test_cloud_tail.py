@@ -716,6 +716,40 @@ def test_one_odd_answer_of_the_hub_never_buys_a_second_tail_job_for_a_result_tha
             assert len(W.api.launched) == 2, odd
 
 
+def test_one_404_for_a_running_job_s_stage_never_buys_a_second_job_beside_it():
+    """the hub-answer table of the attack pass after round 4: a job of these inputs is out, the client was stopped, and ONE 404 for the job's stage closed its run as DELETED and launched
+    a second job beside the first"""
+    class NotFound(Exception):
+        def __init__(self): super().__init__('404 Client Error: Not Found'); self.response = type('R', (), {'status_code': 404})()
+    for when in ('at the first look', 'inside the launch step', 'while it is waited for'):
+        v, w, h, b = fixture()
+        with World(fail=True, stage='RUNNING') as W:
+            killed_after_launch(W, v, w, h, b); real = W.api.inspect_job; n = [0]
+
+            def once(**k):
+                n[0] += 1
+                if n[0] == (2 if when == 'while it is waited for' else 1): raise NotFound()
+                return real(**k)
+            W.api.inspect_job = once
+            if when == 'at the first look': paidjob.resolve(W.api, paidjob.records('tail', v.name)[0]); assert paidjob.records('tail', v.name)[0]['stage'] == 'DELETED'
+            out = io.StringIO()
+            with Patched((CT, '_sleep', lambda s: None)), contextlib.redirect_stdout(out):
+                try: CT.run(v, w, h, b, 'HEAD', api=W.api); end = 'ran'
+                except (CT.TailFailed, SystemExit) as e: end = str(getattr(e, 'code', None) or e)
+            if when != 'while it is waited for': assert 'One 404 is not proof that a job is gone' in end and 'Nothing was launched' in end and 'YS_TAIL_AGAIN=1' in end, (when, end)
+            else:      # the 404 fell on a later look of the same call: whatever that look was, no second job in this call, and none in the next one either
+                assert len(W.api.launched) == 1, (when, end)
+                if paidjob.records('tail', v.name)[0]['stage'] == 'DELETED':
+                    with Patched((CT, '_sleep', lambda s: None)), contextlib.redirect_stdout(io.StringIO()):
+                        try: CT.run(v, w, h, b, 'HEAD', api=W.api); end = 'ran'
+                        except (CT.TailFailed, SystemExit) as e: end = str(getattr(e, 'code', None) or e)
+                    assert 'One 404 is not proof that a job is gone' in end, end
+            assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1, (when, len(W.api.launched), end)
+            if when == 'at the first look':      # its time is up (the record is older than its timeout): the same command launches again
+                r = paidjob.records('tail', v.name)[0]; r['created'] = '2026-01-01T00:00:00Z'; paidjob.save(r); W.api.fail = False; W.api.stage = 'COMPLETED'
+                W.run(v, w, h, b); assert len(W.api.launched) == 2
+
+
 def test_wait_counts_the_time_the_hub_calls_took_and_gather_reads_each_wav_once():
     # the limit of a wait is on the clock: slow hub calls count, not only the naps between them
     clock = iter(range(0, 10 ** 7, 400)); naps = []
