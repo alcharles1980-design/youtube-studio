@@ -20,6 +20,8 @@ log_idle: 15            # a running step whose log file has not grown (assumed; 
 quiet_ok: [render, cloud_checks]
 ship_phase: 45          # the ship queue holder with no phase change for this long (ship.sh: "allow 45 minutes")
 lease_heartbeat: 30     # scripts/agents.py STALE_MIN
+restart_silent_min: 15  # two or more open agents with no heartbeat this long: the sign of a worker restart, which stops all of them (9 on 23 Dec)
+slot_limit_s: 900       # /home/claude/slot.sh's own default limit (SLOT_TIMEOUT of the holder wins)
 paid_grace: 5           # past a paid job's own timeout: queueing and the hub's own stop (assumed)
 paid_collect: 15        # a finished job whose results were not fetched (assumed)
 hub_orphan: 240         # a running Hugging Face job with no record here: cloud_checks allows at most 4 h

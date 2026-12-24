@@ -4,7 +4,7 @@
   python3 scripts/stall.py check [--fix] [--json] [--github] [--repo OWNER/NAME] [--new-within MIN] [--all]
 
 Looks at: GitHub runs and pull requests, local ship / push / check / render processes, CPU load, the ship queue, agent leases, paid Hugging Face jobs,
-the heavy and paid-job locks, free disk, and step files (scripts/step_beat.py). Limits: ops/stall_limits.yaml.
+the heavy and paid-job locks, the shared local queue, free disk, and step files (scripts/step_beat.py). Limits: ops/stall_limits.yaml.
 Exit: 0 nothing stalled, 1 something is, 2 nothing found stalled but a source could not be read (never taken as fine).
 --fix does ONLY this: re-run a failed CI job whose failure was in setup (once: first attempt only), free the ship queue or heavy lock of a dead
 process (not a cut-off ship that still holds its turn for --resume), book the cost of a paid job that has ended, and, when the disk is under
@@ -246,6 +246,11 @@ def check_leases(c):
         out.append(item('agent', i, f'{a["role"]} {i} on {a["branch"]} ({a["worktree"]})' + (' STALE: the machine restarted since its last heartbeat' if rebooted else ''),
                         idle, lim, stalled=rebooted or idle > lim,
                         unstick=f'if it still works: python3 scripts/agents.py heartbeat {i}   else: python3 scripts/agents.py done {i} --force "agent stopped, not coming back"'))
+    silent = [o for o in out if o['idle_s'] > c['cfg']['restart_silent_min'] * 60 or 'restarted' in o['what']]
+    if len(silent) > 1:      # a worker restart changes no boot id and no process we can see: it shows only as agents going quiet together
+        ids = ', '.join(o['id'] for o in silent)
+        out.append(item('restart', 'agents', f'{len(silent)} agents went silent together (the sign of a restart): ' + '; '.join(f'{o["id"]} {o["idle_s"] / 60:.0f} min' for o in silent),
+                        None, None, stalled=True, unstick=f'resume each by its id (SendMessage, from the main chat): {ids}'))
     return out
 
 
@@ -463,6 +468,28 @@ def check_disk(c):
     return out
 
 
+# ---------- the shared local queue (/home/claude/slot.sh) ----------
+def check_slots(c):
+    """slot<N>.who holds "pid start-epoch command" while slot<N>.lock is locked"""
+    out = []
+    for who in sorted(c['slots'].glob('slot*.who')):
+        lock = who.with_suffix('.lock')
+        if not lock.exists(): continue
+        with open(lock) as f:
+            try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); fcntl.flock(f, fcntl.LOCK_UN); continue      # free
+            except BlockingIOError: pass
+        try: pid, t0, cmd = (who.read_text().strip().split(' ', 2) + [''])[:3]; pid, t0 = int(pid), int(t0)
+        except ValueError: continue      # just taken, the line is not written yet
+        lim = c['cfg']['slot_limit_s']
+        with contextlib.suppress(OSError, ValueError):
+            env = pathlib.Path(f'/proc/{pid}/environ').read_bytes().split(b'\0')
+            lim = next((int(e[13:]) for e in env if e.startswith(b'SLOT_TIMEOUT=')), lim)
+        dead = not os.path.exists(f'/proc/{pid}')
+        out.append(item('slot', who.stem, f'{who.stem} held by pid {pid}: {cmd[:120]}' + (' (slot.sh is gone; a child of it still holds the slot)' if dead else ''), c['now'] - t0, lim,
+                        stalled=dead or c['now'] - t0 > lim + 60, unstick=f'fuser -v {lock}; if it is yours and stuck: kill <that pid>'))
+    return out
+
+
 # ---------- 7 step files ----------
 def check_steps(c):
     import watchdog
@@ -494,7 +521,7 @@ def context(github_only=False, repo=None):
     import heavylock
     common = pathlib.Path(git_out('rev-parse', '--git-common-dir')); common = common if common.is_absolute() else ROOT / common
     works = [pathlib.Path(l[9:]) / 'WORK' for l in git_out('worktree', 'list', '--porcelain').splitlines() if l.startswith('worktree ')]
-    c.update(store=common / 'agents', paid_dir=common / 'ys_paid_runs', heavy=heavylock.path(), works=works or [ROOT / 'WORK'],
+    c.update(store=common / 'agents', paid_dir=common / 'ys_paid_runs', heavy=heavylock.path(), works=works or [ROOT / 'WORK'], slots=pathlib.Path('/tmp/ys_slots'),
              tmp=pathlib.Path('/tmp'), used=used_paths, load=os.getloadavg, cpus=os.cpu_count() or 1, top=top_processes, free_gb=lambda: __import__('diskcheck').free_gb('/tmp'))
     try:
         from huggingface_hub import HfApi
@@ -504,7 +531,7 @@ def context(github_only=False, repo=None):
 
 
 LOCAL = [('processes', check_processes), ('ship queue', check_ship_queue), ('agent leases', check_leases), ('paid jobs', check_paid),
-         ('heavy lock', check_heavy_lock), ('paid lock', check_paid_lock), ('cpu', check_cpu), ('disk', check_disk), ('steps', check_steps)]
+         ('heavy lock', check_heavy_lock), ('paid lock', check_paid_lock), ('cpu', check_cpu), ('disk', check_disk), ('slots', check_slots), ('steps', check_steps)]
 
 
 def collect(c, github_only=False, fix=False):
@@ -533,7 +560,7 @@ def code(items, new_within=None):
 
 def show(items, everything=False):
     for i in sorted(items, key=lambda i: (not i['stalled'], not i['unknown'])):
-        if not (i['stalled'] or i['unknown'] or everything or i['kind'] in ('ci-failed', 'ci-job', 'process', 'cpu', 'disk', 'scratch')): continue
+        if not (i['stalled'] or i['unknown'] or everything or i['kind'] in ('ci-failed', 'ci-job', 'process', 'cpu', 'disk', 'scratch', 'slot')): continue
         tag = 'FIXED  ' if i['fixed'] else 'STALLED' if i['stalled'] else 'UNKNOWN' if i['unknown'] else 'WARN   ' if i['kind'] == 'disk' else 'ok     '
         idle = '' if i['idle_s'] is None else f' | no progress {i["idle_s"] / 60:.0f} min' + ('' if i['limit_s'] is None else f' (limit {i["limit_s"] / 60:.0f})')
         print(f'{tag} {i["kind"]}: {i["what"]}{idle}')

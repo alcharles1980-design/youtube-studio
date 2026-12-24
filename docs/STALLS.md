@@ -22,6 +22,8 @@ Exit 0 = nothing stalled, 1 = something is, 2 = nothing found stalled but a sour
 | CPU | the 5- and 15-minute load averages both over 2 x the CPU count (about 10 minutes saturated); lists the busiest processes | nothing |
 | Ship queue | holder dead; alive with no phase change for 45 min or a silent log | frees a dead holder's turn, except a cut-off ship with an open pull request (kept 90 min for `ship.sh --resume`) |
 | Agent leases | no heartbeat for 30 min, or the machine restarted | nothing: resume the agent or close it |
+| Agents silent together | two or more open agents with no heartbeat for 15 min (a worker restart stops them all and changes nothing else that can be seen) | nothing: names them; resume each by its id |
+| Shared local queue (`slot.sh`) | a slot held past the holder's limit (15 min unless `SLOT_TIMEOUT`), or its slot.sh gone with the lock still held | nothing |
 | Paid Hugging Face jobs | past timeout; ended but not booked; finished but not collected 15 min; a running job with no record (4 h) | books the cost of a COMPLETED, ERROR or CANCELED job (`paidjob.refresh`) |
 | Heavy lock, paid-job lock | holder dead, or held past 90 / 20 min | frees the heavy lock of a dead holder |
 | Free disk and scratch | warns under 10 GB free on /tmp; stalled under 7 GB (pre-push and heavy jobs refuse under 6) | when stalled: deletes old unused scratch folders (below) |

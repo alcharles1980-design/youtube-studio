@@ -23,7 +23,7 @@ def scratch():
 
 def ctx(d, **kw):
     (d / 'agents').mkdir(exist_ok=True); (d / 'paid').mkdir(exist_ok=True)
-    return dict(dict(cfg=CFG, now=NOW, gh=Gh(), repo='o/r', own_run=None, procs=[], hf=None, store=d / 'agents', paid_dir=d / 'paid', heavy=d / 'heavy.lock', works=[d / 'WORK'], free_gb=lambda: 100.0, tmp=d / 'tmp', used=lambda: (set(), True), load=lambda: (0.5, 0.5, 0.5), cpus=2, top=lambda: []), **kw)
+    return dict(dict(cfg=CFG, now=NOW, gh=Gh(), repo='o/r', own_run=None, procs=[], hf=None, store=d / 'agents', paid_dir=d / 'paid', heavy=d / 'heavy.lock', works=[d / 'WORK'], free_gb=lambda: 100.0, tmp=d / 'tmp', used=lambda: (set(), True), slots=d / 'slots', load=lambda: (0.5, 0.5, 0.5), cpus=2, top=lambda: []), **kw)
 
 
 def one(items, kind):
@@ -210,8 +210,19 @@ def test_stale_leases():
         c = ctx(d)
         (d / 'agents/agents_live.json').write_text(json.dumps({'agents': {'old': row(40 * MIN), 'rebooted': row(MIN, 'other-boot'), 'fine': row(MIN), 'closed': dict(row(99 * MIN), done=NOW)}, 'lead': None}))
         out = {i['id']: i for i in stall.check_leases(c)}
-    assert {k: v['stalled'] for k, v in out.items()} == {'old': True, 'rebooted': True, 'fine': False}, out
+    assert {k: v['stalled'] for k, v in out.items()} == {'old': True, 'rebooted': True, 'fine': False, 'agents': True}, out
     assert 'agents.py done old' in out['old']['unstick']
+
+
+def test_agents_silent_together_are_named_as_a_restart():
+    row = lambda age: dict(role='builder', branch='b', worktree='/w', heartbeat=NOW - age, boot=agents.boot_id())
+    with scratch() as d:
+        c = ctx(d); reg = d / 'agents/agents_live.json'
+        reg.write_text(json.dumps({'agents': {'a': row(16 * MIN), 'b': row(20 * MIN), 'c': row(2 * MIN)}}))
+        i = one(stall.check_leases(c), 'restart')
+        assert i['stalled'] and i['unstick'].endswith('a, b') and 'resume each by its id' in i['unstick'], i
+        reg.write_text(json.dumps({'agents': {'a': row(16 * MIN), 'b': row(2 * MIN)}}))
+        assert not [i for i in stall.check_leases(c) if i['kind'] == 'restart'], 'one quiet agent is not a restart'
 
 
 # ---------- paid jobs ----------
@@ -402,6 +413,24 @@ def test_cpu_saturation_needs_both_averages_and_names_the_busiest():
     p = subprocess.Popen([sys.executable, '-c', 'while True: pass'])
     try: assert any(f'pid {p.pid} ' in line for line in stall.top_processes(n=3, sample_s=0.5))
     finally: p.kill(); p.wait()
+
+
+def test_a_slot_held_past_its_limit():
+    with scratch() as d:
+        c = ctx(d); s = d / 'slots'; s.mkdir()
+        (s / 'slot1.lock').write_text(''); (s / 'slot1.who').write_text(f'{os.getpid()} {int(NOW - 30 * MIN)} python3 tests/x.py\n')
+        (s / 'slot2.lock').write_text(''); (s / 'slot2.who').write_text('')
+        assert not stall.check_slots(c), 'not locked: the old line means nothing'
+        with open(s / 'slot1.lock') as h:
+            fcntl.flock(h, fcntl.LOCK_EX)
+            i = one(stall.check_slots(c), 'slot'); assert i['stalled'] and 'tests/x.py' in i['what'] and 'fuser' in i['unstick'], i
+            (s / 'slot1.who').write_text(f'{os.getpid()} {int(NOW - 5 * MIN)} y\n'); assert not one(stall.check_slots(c), 'slot')['stalled']
+            (s / 'slot1.who').write_text(f'{DEAD} {int(NOW)} y\n'); assert one(stall.check_slots(c), 'slot')['stalled']
+            p = subprocess.Popen(['sleep', '30'], env=dict(os.environ, SLOT_TIMEOUT='3600'))
+            try:
+                time.sleep(0.2); (s / 'slot1.who').write_text(f'{p.pid} {int(NOW - 30 * MIN)} long\n')
+                assert not one(stall.check_slots(c), 'slot')['stalled'], 'its own longer limit counts'
+            finally: p.kill(); p.wait()
 
 
 # ---------- step files ----------
