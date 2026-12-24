@@ -1469,11 +1469,27 @@ def test_a_wav_replaced_while_the_pictures_are_filmed_reaches_no_local_mux_and_n
         assert rc == 1 and 'CALL local tail' not in out and f'{b} changed after the render checked it' in out and not (w / film_).exists(), (flags, 'body', rc, out[-1500:])
     v, w, h, b = voiced(); want = CT.sha256(b); one = voice_check.pinned(b, want, w / '_pinned'); made = one.stat().st_mtime_ns      # the copy itself
     assert one.parent == w / '_pinned' and CT.sha256(one) == want and voice_check.pinned(b, want, w / '_pinned') == one and one.stat().st_mtime_ns == made, 'the same bytes again: the same copy, untouched (outputs made from it are kept)'
+    (w / '_pinned' / f'.{one.name}.99999').write_bytes(b'half a copy, left by a run that was killed')      # it must not stay (a body is some 100 MB)
     for label, spoil in (('other bytes', lambda: tone(b, 3.05)), ('gone', b.unlink)):
         spoil(); stopped = None
         try: voice_check.pinned(b, want, w / '_pinned')
         except SystemExit as e: stopped = str(e)
         assert stopped and stopped.startswith('RENDER: ') and 'run the render again' in stopped and CT.sha256(one) == want and sorted(f.name for f in (w / '_pinned').iterdir()) == [one.name], (label, stopped)
+
+
+def test_the_private_copies_of_the_narration_make_the_same_film():
+    """the mux on this machine now reads private copies of the two wavs (the same bytes under another path): the real tail, run both ways, makes the same film byte for byte"""
+    v, w, h, b = fixture(); made = []
+    code = 'import sys,pathlib; sys.path.insert(0, sys.argv[1]); import render_tail; sys.exit(render_tail.finish(*[pathlib.Path(a) for a in sys.argv[2:]], draft=True))'
+    for how in ('the wavs themselves', 'their private copies'):
+        local = pathlib.Path(tempfile.mkdtemp()); shutil.copytree(w, local, dirs_exist_ok=True)
+        with contextlib.redirect_stdout(io.StringIO()): chunks.join(local, chunks.chunk_plan(local / 'page.html'))
+        (local / 'parts.txt').write_text(f"file '{local}/hook_v.mp4'\nfile '{local}/body_v.mp4'\n")
+        hook, body = (h, b) if how == 'the wavs themselves' else (voice_check.pinned(f, CT.sha256(f), local / '_pinned') for f in (h, b))
+        r = subprocess.run([sys.executable, '-u', '-c', code, str(ROOT / 'pipeline/render/engine'), str(v), str(local), str(hook), str(body)], capture_output=True, text=True)
+        assert r.returncode == 0 and (local / 'draft-720p.mp4').exists(), (how, r.stdout[-600:], r.stderr[-600:])
+        made.append(CT.sha256(local / 'draft-720p.mp4'))
+    assert made[0] == made[1], 'the film muxed from the private copies is not the film muxed from the wavs themselves'
 
 
 def test_an_opening_test_warns_and_goes_on_and_stops_on_a_narration_that_fails_its_check():

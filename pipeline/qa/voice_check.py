@@ -311,6 +311,7 @@ def pinned(wav, want, folder):
     wav, folder = pathlib.Path(wav), pathlib.Path(folder); out = folder / f'{want[:20]}{wav.suffix}'
     try:
         folder.mkdir(parents=True, exist_ok=True); tmp = out.with_name(f'.{out.name}.{os.getpid()}')
+        for old in folder.glob(f'.{out.name}.*'): old.unlink(missing_ok=True)      # half a copy left by a run that was killed while it copied (one render at a time works in a work folder: the render lock)
         try:
             shutil.copyfile(wav, tmp)
             if sha256(tmp) != want: raise SystemExit(f'RENDER: {wav} changed after the render checked it (it was sha256 {want[:12]}), so nothing is made from it: run the render again')
