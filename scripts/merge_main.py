@@ -46,11 +46,18 @@ class Stop(Exception):
 def matches(f, pats): return any(fnmatch.fnmatch(f, p) for p in pats)
 
 
+def said(x, keep=2000):
+    """What a failed program printed, short enough to read. Both ENDS are kept: the start names the file or ref at fault, the end names what to do
+    (a tail alone cut off the refused file's name, 24 Dec 2026)."""
+    x = (x.decode(errors='replace') if isinstance(x, bytes) else x).strip()
+    return x if len(x) <= keep else f'{x[:keep // 2]}\n[... {len(x) - keep} characters left out ...]\n{x[-(keep // 2):]}'
+
+
 def raw(cwd, *a, check=True, seconds=GIT_SECONDS):
     """git in CWD -> CompletedProcess of bytes. A timeout, and with CHECK a non-zero exit, is a Stop: nothing is read from a failed call."""
     try: r = subprocess.run(['git', '--no-replace-objects', '-c', 'core.quotepath=off', *a], cwd=cwd, capture_output=True, timeout=seconds)
     except subprocess.TimeoutExpired: raise Stop(f'git {" ".join(a[:3])} took more than {seconds} s')
-    if check and r.returncode: raise Stop(f'git {" ".join(a[:4])} failed: {(r.stderr or r.stdout).decode(errors="replace").strip()[-400:]}')
+    if check and r.returncode: raise Stop(f'git {" ".join(a[:4])} failed: {said(r.stderr or r.stdout)}')
     return r
 
 
@@ -62,7 +69,7 @@ def untracked(cwd): return set(names(cwd, 'ls-files', '-o', '--exclude-standard'
 def unmerged(cwd): return names(cwd, 'diff', '--name-only', '--diff-filter=U')
 def ancestor(cwd, a, b):
     r = raw(cwd, 'merge-base', '--is-ancestor', a, b, check=False)
-    if r.returncode not in (0, 1): raise Stop(f'git merge-base failed: {r.stderr.decode(errors="replace").strip()[-300:]}')
+    if r.returncode not in (0, 1): raise Stop(f'git merge-base failed: {said(r.stderr)}')
     return r.returncode == 0
 
 
@@ -114,7 +121,7 @@ def check_merge(cwd, m, parents, tip):
             if have[l] < need and now[l] < need: bad.append(f'{f}: merge {m[:8]} dropped this line of one of its sides: {shown[l][:150].decode(errors="replace")}')
     # everything else: the merge is what git itself makes of its two parents. A file git could not merge is the hand's to settle (the review's job)
     r = raw(cwd, 'merge-tree', '--write-tree', '--name-only', '-z', '--no-messages', *parents, check=False)
-    if r.returncode not in (0, 1): raise Stop(f'git merge-tree failed on {m[:8]}: {r.stderr.decode(errors="replace").strip()[-300:]}')
+    if r.returncode not in (0, 1): raise Stop(f'git merge-tree failed on {m[:8]}: {said(r.stderr)}')
     auto, *stuck = [x for x in r.stdout.decode('utf-8', 'surrogateescape').split('\0') if x]
     for f in sorted(changed(cwd, auto, m) - set(stuck)):
         if matches(f, LINE_FILES + GENERATED + APPENDED): continue
@@ -236,7 +243,7 @@ def sweep_scratch(root):
 def fingerprint(root):
     if not (root / 'scripts/fingerprint.sh').exists(): return ''
     r = subprocess.run(['bash', 'scripts/fingerprint.sh', str(root)], cwd=root, capture_output=True, text=True, timeout=GEN_SECONDS)
-    if r.returncode: raise Stop(f'scripts/fingerprint.sh failed: {r.stderr.strip()[-300:]}')
+    if r.returncode: raise Stop(f'scripts/fingerprint.sh failed: {said(r.stderr)}')
     return r.stdout.strip()
 
 
@@ -268,7 +275,7 @@ def finish(root, train):
         if not (root / 'scripts' / c[0]).exists(): continue
         try: r = subprocess.run([sys.executable, f'scripts/{c[0]}', *c[1:]], cwd=root, capture_output=True, text=True, timeout=GEN_SECONDS)
         except subprocess.TimeoutExpired: raise Stop(f'scripts/{c[0]} took more than {GEN_SECONDS} s.\n{again}')
-        if r.returncode: raise Stop(f'scripts/{c[0]} failed: {(r.stderr or r.stdout).strip()[-400:]}\n{again}')
+        if r.returncode: raise Stop(f'scripts/{c[0]} failed: {said(r.stderr or r.stdout)}\n{again}')
     clean_memory(root)
     if note.get('carried'):
         fp = fingerprint(root)
@@ -285,7 +292,7 @@ def finish(root, train):
     if add:
         raw(root, 'add', '-A', '--', *add)
         r = raw(root, *ME, 'commit', '-q', '-m', 'merge_main.sh: generated pages after the merge' + ('' if train else ' [skip ci]'), '-m', TRAILER, '--', *add, check=False)
-        if r.returncode: raise Stop(f'the generated pages could not be committed: {(r.stdout + r.stderr).decode(errors="replace").strip()[-900:]}\n{again}')
+        if r.returncode: raise Stop(f'the generated pages could not be committed: {said(r.stdout + r.stderr)}\n{again}')
         print(f'merge_main: generated pages committed, {out(root, "rev-parse", "--short", "HEAD")}: {", ".join(add)}')
     mark.unlink(missing_ok=True)
 
@@ -304,7 +311,7 @@ def merge(root, ref, train, offline):
             print(f'merge_main: --offline: merging the main this clone has, {out(root, "log", "-1", "--format=%h of %ci", MAIN)}; GitHub may be ahead')
         else:      # by full name: a clone whose fetch settings leave main out would otherwise keep an old origin/main without a word
             r = raw(root, 'fetch', '-q', 'origin', f'+refs/heads/main:{MAIN}', check=False, seconds=NET_SECONDS)
-            if r.returncode: raise Stop(f'git fetch origin main failed, nothing was merged: {r.stderr.decode(errors="replace").strip()[-300:]}\n(--offline merges the main already here)')
+            if r.returncode: raise Stop(f'git fetch origin main failed, nothing was merged: {said(r.stderr)}\n(--offline merges the main already here)')
     else: ref_full = ref
     p, t = out(root, 'rev-parse', '--verify', 'HEAD^{commit}'), out(root, 'rev-parse', '--verify', ref_full + '^{commit}')
     if ancestor(root, t, p): print(f'merge_main: {branch} already holds {ref}: nothing to merge'); return
@@ -318,7 +325,7 @@ def merge(root, ref, train, offline):
         wt, quiet = d / 'wt', ('-c', 'core.hooksPath=/dev/null')
         raw(root, *quiet, 'worktree', 'add', '-q', '--detach', str(wt), p, seconds=GEN_SECONDS)
         r = raw(wt, *quiet, *ME, 'merge', '-q', '--no-commit', '--no-ff', t, check=False)
-        if raw(wt, 'rev-parse', '-q', '--verify', 'MERGE_HEAD', check=False).returncode: raise Stop(f'git merge {ref} failed: {(r.stderr or r.stdout).decode(errors="replace").strip()[-400:]}')
+        if raw(wt, 'rev-parse', '-q', '--verify', 'MERGE_HEAD', check=False).returncode: raise Stop(f'git merge {ref} failed: {said(r.stderr or r.stdout)}')
         left = build(wt, p, t, bases[0], branch, train)
         if left:
             raise Stop('nothing was changed. These need a human:\n  ' + '\n  '.join(left)
@@ -338,7 +345,7 @@ def merge(root, ref, train, offline):
         raise Stop('this folder changed while the merge was being built (another run, a commit, a switch or an edit): nothing was changed here; run it again')
     pending_path(root).write_text(json.dumps(dict(merge=m, carried=carried, untracked=sorted(untracked(root)))))
     r = raw(root, 'merge', '-q', '--ff-only', m, check=False)
-    if r.returncode: raise Stop(f'the branch could not be moved onto the merge, nothing was changed: {(r.stderr or r.stdout).decode(errors="replace").strip()[-400:]}')
+    if r.returncode: raise Stop(f'the branch could not be moved onto the merge, nothing was changed: {said(r.stderr or r.stdout)}')
     print(f'merge_main: done, {m[:8]}: {msg}')
     finish(root, train)
 

@@ -824,7 +824,8 @@ def cmd_hook_commit(a):
             for i, o in live_agents(reg).items():
                 if i != who and any(covers(p, f) for p in o['paths']): raise Refused(f'{f} is leased by {i}')
             if row and not any(covers(p, f) for p in row['paths']):
-                raise Refused(f'{f} is outside what {who} holds ({", ".join(row["paths"]) or "nothing: record pages only"}). Take it first:  agents.py lease {who} {f}')
+                held = row["paths"]; some = ", ".join(held[:6]) + (f" and {len(held) - 6} more" if len(held) > 6 else "")      # a long list buried the file's name
+                raise Refused(f'{f} is outside what {who} holds ({some or "nothing: record pages only"}). Take it first:  agents.py lease {who} {f}')
 
 
 def main(argv=None):

@@ -493,4 +493,14 @@ b = builder_box(); b.g('switch', '-q', 'main'); b.put(IGN, 'old\n'); b.save('i')
 b.add(IGN, 'mine-fp'); b.save('mine'); b.on_main(lambda: b.add(IGN, 'main-fp')); wt = as_builder(b); sh(wt, 'git', 'merge', '--no-commit', '--no-ff', 'refs/remotes/origin/main')
 (wt / IGN).write_text('old\nmain-fp\nmine-fp\n'); sh(wt, 'git', 'add', IGN); refused('.gitleaksignore changed on both sides needs its lease', b, wt, IGN)
 
+# a refusal names what it refused, however much the hook or git says around it
+b = Box(); both_sides(b); hook = b.w / '.git/hooks/pre-commit'; hook.parent.mkdir(exist_ok=True)
+hook.write_text("#!/bin/sh\necho 'REFUSED: the/refused-file is not yours'\ni=0; while [ $i -lt 200 ]; do echo filler-filler-filler-filler-filler; i=$((i+1)); done\necho 'Take it first: the-next-step'; exit 1\n"); hook.chmod(0o755)
+b.g('config', 'core.hooksPath', str(hook.parent)); r = b.merge(); out = r.stdout + r.stderr
+check('a long refusal of the generated pages still names the refused file and the next step', r.returncode != 0 and 'the/refused-file' in out and 'the-next-step' in out and 'characters left out' in out, out[-3000:]); done(b)
+b = builder_box(); wt = as_builder(b)
+sh(b.w, sys.executable, 'scripts/agents.py', 'lease', 'b1', *[f'held{i}.py' for i in range(30)])
+(wt / 'other.py').write_text('9\n'); sh(wt, 'git', 'add', '-A'); r = sh(wt, 'git', 'commit', '-qm', 'm', AGENT_ID='b1'); out = r.stdout + r.stderr
+check('the lease refusal names the file and lists a few held paths, not all', r.returncode != 0 and 'other.py is outside what b1 holds' in out and ' more)' in out and 'held29.py' not in out, out); done(b)
+
 print('\n'.join(fails) if fails else 'merge_main ok'); sys.exit(1 if fails else 0)
