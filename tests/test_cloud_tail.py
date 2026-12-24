@@ -817,6 +817,7 @@ def test_only_a_file_proven_to_be_the_listed_one_goes_into_a_full_render():
     """confirmation of the narration stop: it compared by name, so a mix listed nowhere, a name listed as a plain string and an entry with no sum all went into a full render with no word"""
     v, w, h, b = voiced(); mix = h.with_name('hook_mix.wav'); tone(mix, 2)
     forms = {'a mix listed nowhere beside the listed plain hook': ({'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}, 'hook'),
+             'the body alone a plain string': ({'voice/hook.wav': entry(h), 'voice/body.wav': 'the body'}, 'body'),
              'both names as plain strings': ({'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'}, 'both'),
              'entries with no sha256': ({'voice/hook.wav': {'what': 'x'}, 'voice/body.wav': {'size': 1}}, 'both'),
              'nothing listed (a first voice)': ({}, 'both')}
@@ -825,7 +826,7 @@ def test_only_a_file_proven_to_be_the_listed_one_goes_into_a_full_render():
         listed_as(v, files)
         ok, lines = voice_check.check(v, w, 'render'); bad = [l for l in lines if l.startswith('FAIL') and 'cloud_tail.py narration' in l]
         assert not ok and len(bad) == (2 if part == 'both' else 1), (label, lines)
-        ok, lines = voice_check.check(v, w, 'opening'); assert ok and any(l.startswith('WARN hook') for l in lines), (label, lines)      # an opening goes on and says it
+        ok, lines = voice_check.check(v, w, 'opening'); assert ok and any(l.startswith('WARN body' if part == 'body' else 'WARN hook') for l in lines), (label, lines)      # an opening goes on and says it
         with World() as W:      # the remedy, followed as printed
             follow(bad[0], W)
         ok, lines = voice_check.check(v, w, 'render'); assert ok, (label, lines)
@@ -843,7 +844,9 @@ def test_an_unnamed_mix_is_listed_by_the_command_its_refusal_names():
     v, w, h, b = voiced(); mix = h.with_name('hook_mix.wav'); tone(mix, 2); listed_as(v, {'voice/hook_mix.wav': 'the mix'})
     try: voice_check.pick_narration(v, w, 'hook', download=False); assert False
     except SystemExit as e: msg = str(e)
-    with World() as W: follow(msg, W)
+    with World() as W:
+        try: follow(msg, W)
+        except SystemExit as e: raise AssertionError(f'the command the refusal names refused too: {e}')
     ok, lines = voice_check.check(v, w, 'render'); assert ok, lines
     # the mix is not on this machine and nothing shows the plain hook is another voice: the listed mix is never dropped
     for old in ({'voice/hook.wav': 'the hook'}, {}, {'voice/hook.wav': {'what': 'x'}}):
@@ -975,10 +978,12 @@ def test_render_video_asks_for_a_pushed_commit_before_it_films():
 
 def test_render_video_checks_the_narration_and_stops_before_anything_is_launched():
     t = (ROOT / 'pipeline/render/engine/render_video.py').read_text()
-    a = t.index("ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav)"); b = t.index("\nif not ok: sys.exit('RENDER: a narration check failed", a)
+    check, stop = "ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav)", "\nif not ok: sys.exit('RENDER: a narration check failed"
+    assert check in t and stop in t[t.index(check):], 'a full render no longer checks the narration, or no longer stops on a FAIL'
+    a = t.index(check); b = t.index(stop, a)
     assert a < b < t.index('cloud_tail.pushed_head()') < t.index('cloud_render.launch_step(')
     opening = "ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\\n'.join(lines))\n    if not ok: sys.exit('RENDER: a narration check failed"
-    assert t.index(opening) < t.index("hd = dur(work / 'hook_v.mp4')"), 'the opening test prints the narration lines and stops on a FAIL before it films on'
+    assert opening in t and t.index(opening) < t.index("hd = dur(work / 'hook_v.mp4')"), 'the opening test prints the narration lines and stops on a FAIL before it films on'
 
 
 def test_the_tail_job_sets_up_only_and_runs_the_commit_s_own_code():
