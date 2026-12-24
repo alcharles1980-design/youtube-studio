@@ -1,7 +1,7 @@
 """pipeline/cloud_checks.py (heavy checks on a Hugging Face CPU job) and pipeline/cloudjobs/run_check.py (the program in the job). FAKE HUB ONLY: the tool runs as its real command
 line in a scratch git repo with its own origin, with a stand-in `huggingface_hub` first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent.
 Run: python3 tests/test_cloud_checks.py"""
-import atexit, contextlib, csv, importlib.util, io, json, os, pathlib, shutil, subprocess, sys, tempfile, time, types
+import atexit, contextlib, csv, importlib.util, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 FAKE = r'''
@@ -96,13 +96,18 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     if (kind in ('down', 'norepo') or (kind == 'logdown' and name == 'log.txt')) and here.is_file() and not k.get('force_download'): return str(here)      # as huggingface_hub 2.7.0 (_hf_hub_download_to_local_dir): the hub cannot be asked and a file is already there -> that file, with only a warning
     if kind == 'down' or (kind == 'logdown' and name == 'log.txt'): raise _http(503, 'network down')
     if kind == 'norepo': raise RepositoryNotFoundError('404 repository not found')
-    d, name = path.rsplit('/', 1); jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['dir'] == d]
+    if _word('dlhang', '') == name: time.sleep(600)      # this one download never ends
+    if kind == 'packdown' and '/pack/' in path: raise _http(503, 'network down')      # the hub goes away after result.json and log.txt
+    d = path.split('/pack/')[0] if '/pack/' in path else path.rsplit('/', 1)[0]; jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['dir'] == d]
     if kind == 'none' or not jobs or ('nonce' in json.loads(jobs[-1]['env']['SPEC']) and not _word('old', '')): raise EntryNotFoundError(path)      # a job that printed its result committed nothing
     s = json.loads(jobs[-1]['env']['SPEC']); out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True)
-    res = _result(kind, s)
+    res = _result('pass' if kind == 'packdown' else kind, s)
     out.write_text(json.dumps(res) if name == 'result.json' else 'the log'); return str(out)
 def snapshot_download(repo, repo_type=None, local_dir=None, allow_patterns=(), **k):
     import fnmatch
+    if _word('result', 'pass') in ('down', 'packdown'):      # as huggingface_hub 2.7.0: the listing cannot be had -> local_dir as it is, unless force_download
+        if k.get('force_download'): raise _http(503, 'network down')
+        return str(local_dir)
     d = json.loads(_load('jobs.json', [])[-1]['env']['SPEC'])['dir']
     for name in ('pack/map.md', 'pack/old_from_an_earlier_run.jpg'):      # what the dataset folder holds: uploads add, they never delete
         path = d + '/' + name
@@ -248,6 +253,56 @@ def test_again_leaves_no_old_pack_files():
     expect(rc == 3 and not (pack / 'stale.jpg').exists(), f'--again clears the old local pack at launch: rc {rc}')
 
 
+def test_a_hub_that_goes_away_before_the_pictures_is_no_verdict():
+    """snapshot_download answers an unreachable hub with the folder as it is: the run passed with its pictures missing"""
+    R = Repo(); a = ('pictures', f'content/{NAME}'); R.set('result', 'packdown'); rc, out = R.run(*a)
+    expect(rc == 2 and 'could not all be fetched' in out and 'PASS:' not in out and R.records()[0]['state'] == 'open', f'no verdict without the pictures: rc {rc}, {R.records()[0]["state"]}: {out[-400:]}')
+    R.set('result', 'pass'); rc, out = R.run(*a)
+    expect(rc == 0 and len(R.jobs()) == 1 and list((R.r / 'WORK/cloud_checks').rglob('pack/map.md')), f'the next call fetches them: rc {rc}: {out[-300:]}')
+
+
+def tie(R):
+    """job 1's tag gets job 2's launch second, and this clone loses its records: what two launches inside one second leave behind"""
+    jobs = R.jobs(); one, two = (j['labels']['ys_run'] for j in jobs); second = lambda t: re.search(r'\d{8}T\d{6}', t).group(0)
+    jobs[0] = json.loads(json.dumps(jobs[0]).replace(one, one.replace(second(one), second(two)))); (R.hub / 'jobs.json').write_text(json.dumps(jobs))
+    shutil.rmtree(R.r / '.git/ys_paid_runs'); (R.r / 'sessions/costs.csv').unlink()
+    return [j['id'] for j in jobs]
+
+
+def verdicts(out): return [l for l in out.split('\n') if l.startswith(('PASS:', 'FAIL:'))]
+
+
+def two_runs(running=False):
+    R = Repo(); rc, out = R.tests(); expect(rc == 0, f'run 1 passes: {out[-300:]}')
+    time.sleep(1.1); R.set('result', 'fail'); rc, out = R.tests('--again'); expect(rc == 1 and len(R.jobs()) == 2, f'run 2 fails: rc {rc}: {out[-300:]}')
+    if running: R.set('stage', 'RUNNING')
+    return R
+
+
+def test_two_runs_of_the_same_launch_second_give_no_verdict():
+    """review 1's false PASS again (x3 F2): records lost, both tags carry one second, and record order picked the older PASS"""
+    for turned in (False, True):      # the hub's list in either order
+        R = two_runs(); ids = tie(R)
+        if turned: (R.hub / 'jobs.json').write_text(json.dumps(R.jobs()[::-1]))
+        R.set('result', 'pass')
+        for _ in (1, 2):      # a retry changes nothing
+            rc, out = R.tests(); expect(rc == 2 and not verdicts(out) and all(i in out for i in ids) and 'same second' in out and 'Add --again' in out and len(R.jobs()) == 2, f'no verdict, both jobs named: rc {rc}: {out[-600:]}')
+        time.sleep(1.1); R.set('result', 'fail'); rc, out = R.tests('--again'); expect(rc == 1 and len(R.jobs()) == 3, f'--again launches a run that decides: rc {rc}: {out[-400:]}')
+        rc, out = R.tests(); expect(rc == 1 and f"(job {R.jobs()[-1]['id']}," in out and len(R.jobs()) == 3, f'and the plain command reads it: rc {rc}: {out[-400:]}')
+    R = two_runs(); ids = tie(R); R.set('stage', 'RUNNING')
+    for more in ((), ('--again',)):
+        rc, out = R.tests(*more); expect(rc == 2 and not verdicts(out) and 'Wait for them to end' in out and len(R.jobs()) == 2, f'still running {more}: no verdict and no third launch: rc {rc}, {len(R.jobs())} jobs: {out[-600:]}')
+    R = Repo(); R.tests(); f = next((R.r / '.git/ys_paid_runs').glob('*.json')); rec = json.loads(f.read_text())
+    rec.update(tag=rec['tag'][:-6] + '000000', job_id=None, stage='NEVER_LAUNCHED', state='closed'); (f.parent / (rec['tag'] + '.json')).write_text(json.dumps(rec))
+    rc, out = R.tests(); expect(rc == 0 and f"(job {R.jobs()[0]['id']}," in out and len(R.jobs()) == 1, f'a run of the same second that never had a job does not count: rc {rc}: {out[-400:]}')
+
+
+def test_a_hub_limit_that_is_no_number_is_said_in_one_line():
+    R = Repo()
+    for bad in ('abc', '1.5', '0'):
+        rc, out = R.tests(YS_HUB_LIMIT=bad); expect(rc == 2 and len(out.strip().split('\n')) == 1 and f"YS_HUB_LIMIT='{bad}' must be a whole number" in out and not R.jobs(), f'{bad}: rc {rc}: {out[-300:]}')
+
+
 def runner():
     spec = importlib.util.spec_from_file_location('run_check', ROOT / 'pipeline/cloudjobs/run_check.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
@@ -357,7 +412,9 @@ def test_the_block_is_read_whatever_lands_around_it():
 
 
 def test_every_hub_and_git_call_of_the_client_has_a_time_limit():
-    c = client(); old = os.environ.get('YS_HUB_LIMIT'); os.environ['YS_HUB_LIMIT'] = '1'
+    os.environ.pop('HF_HUB_DISABLE_XET', None); c = client()
+    expect(os.environ.get('HF_HUB_DISABLE_XET') == '1', 'the xet download is native code a time limit cannot cut: the client switches it off')
+    old = os.environ.get('YS_HUB_LIMIT'); os.environ['YS_HUB_LIMIT'] = '1'
     try:
         try:
             with c.time_limit('x'): time.sleep(3)
@@ -380,6 +437,11 @@ def test_every_hub_and_git_call_of_the_client_has_a_time_limit():
         if name: expect(f'{name}: no answer in 1 s' in out, f'{call} is cut by its own limit: {out[-300:]}')
         if call == 'run_job':
             (R.hub / 'hang').unlink(); rc, out = R.run(*args); expect(rc == 2 and not R.jobs() and 'may exist' in out, f'a launch that was cut off is never repeated by itself: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
+    for name in ('result.json', 'log.txt', 'map.md'):
+        R = Repo(); R.set('dlhang', name); a = ('pictures', f'content/{NAME}'); t0 = time.time(); rc, out = R.run(*a, YS_HUB_LIMIT='1'); took = time.time() - t0
+        shown = 'pack/map.md' if name == 'map.md' else name
+        expect(rc == 2 and took < 20 and f'the download of {shown}: no answer in 1 s' in out and R.records()[0]['state'] == 'open', f'the download of {name} never ends: no verdict inside the limit, the run stays open: rc {rc}, {took:.0f} s: {out[-400:]}')
+        (R.hub / 'dlhang').unlink(); rc, out = R.run(*a); expect(rc == 0 and len(R.jobs()) == 1, f'and the next call reads it: rc {rc}: {out[-300:]}')
     R = Repo(); R.set('old', '1'); R.set('result', 'norepo'); rc, out = R.tests()
     expect(rc == 2 and R.records()[0]['state'] == 'open' and 'could not be fetched' in out, f'a repository "not found" (a bad token too) is not "no result": the run stays open: rc {rc}, {R.records()[0]["state"]}: {out[-400:]}')
 

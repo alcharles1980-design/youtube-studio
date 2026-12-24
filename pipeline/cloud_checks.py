@@ -10,10 +10,11 @@ Exit: 0 passed, 1 the check failed, 2 no verdict (refused, or the job broke), 3 
 One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 A suite or tests job prints its result in its own log (no dataset commit: the hub allows 128 an hour); this reads it there. Pictures, and a job without the nonce label, save it to the dataset (a run of the older program: docs/CLOUD_CHECKS.md).
 Each job has a timeout; its worst case (price x timeout) must be under $0.50. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, base64, contextlib, glob, gzip, hashlib, json, os, pathlib, re, secrets, shutil, signal, subprocess, sys, tempfile, threading, time
+import argparse, base64, contextlib, gzip, hashlib, json, os, pathlib, re, secrets, shutil, signal, subprocess, sys, tempfile, threading, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
+os.environ['HF_HUB_DISABLE_XET'] = '1'      # before huggingface_hub is imported: the xet download is native code that a time limit cannot cut; plain HTTP can be
 import paidjob
 import ci_shards      # CI's own split and its own "every file ran in exactly one shard" verdict (one shard logic)
 
@@ -185,8 +186,10 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
             if job.id not in known and not (o.again and paidjob.stage_of(job) in paidjob.TERMINAL):
                 with time_limit(f'the job {job.id}'): paidjob.adopt(api, job, **common)
         mine = [r for r in paidjob.records(KIND, video) if r['key'] == key]
-        when = lambda r: ((re.search(r'-(\d{8}T\d{6})-[0-9a-f]+$', r['tag']) or [None, ''])[1], r['created'])      # the launch time the tag carries (an adopted job keeps its run's tag), not when THIS clone made the record
-        last = max(mine, key=when) if mine else None
+        launched = lambda r: (re.search(r'-(\d{8}T\d{6})-[0-9a-f]+$', r['tag']) or [None, ''])[1]      # the launch time the tag carries (an adopted job keeps its run's tag), not when THIS clone made the record
+        last = max(mine, key=launched) if mine else None
+        tied = [r for r in mine if launched(r) == launched(last)] if last else []
+        if len(tied) > 1: last = only_run(api, tied, o.again, what)
         if last and last['state'] == 'open':
             with time_limit(f"the job of run {last['tag']}", 2): last = paidjob.resolve(api, last)
         if last and last.get('stage') != 'NEVER_LAUNCHED':
@@ -208,6 +211,21 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         with time_limit('the launch', 4): rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)      # its own job list and reads too
         if not rec['adopted']: print(f"launched job {rec['job_id']} (run {rec['tag']}): {what}, {o.flavor}, timeout {timeout} s")
         return rec
+
+
+def only_run(api, tied, again, what):
+    """runs of this key whose tags carry the same, newest, launch second: which is newer cannot be told, and no order of records or of the hub's list may decide it.
+    -> the only one that ever had a job (or None); with --again, None once all have ended (a new launch is then newer than both); else NoVerdict"""
+    real = []
+    for r in tied:
+        if r['state'] == 'open':
+            with time_limit(f"the job of run {r['tag']}", 2): r = paidjob.resolve(api, r)
+        if r.get('stage') != 'NEVER_LAUNCHED': real.append(r)
+    if len(real) < 2: return real[0] if real else None
+    running = any(r['state'] == 'open' and r['stage'] not in paidjob.TERMINAL for r in real)
+    if again and not running: return None
+    named = ' and '.join(f"run {r['tag']} (job {r.get('job_id')})" for r in sorted(real, key=lambda r: r['tag']))
+    raise NoVerdict(f"no verdict: {named} of {what} were launched in the same second, so which is newer cannot be told. " + ('Wait for them to end, then add --again' if running else 'Add --again') + ' to launch a new run, which decides.')
 
 
 def job_source(): return (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
@@ -402,20 +420,22 @@ def collect(api, rec, check, sha):
     base = ROOT / 'WORK/cloud_checks'; d = f'checks/{sha}/{check}'
     nonce, stage = nonce_of(api, rec)
     if nonce: return collect_log(api, rec, nonce, check, sha, base / d, stage)
-    from huggingface_hub import hf_hub_download, snapshot_download
+    from huggingface_hub import hf_hub_download
     res = None; gone = False
     try:
-        res = json.loads(pathlib.Path(hf_hub_download(DATASET, f'{d}/result.json', repo_type='dataset', local_dir=str(base), force_download=True)).read_text())
+        def get(name):      # one file, limited, and always asked of the hub: a copy already here is never the answer
+            with time_limit(f'the download of {name}'): return hf_hub_download(DATASET, f'{d}/{name}', repo_type='dataset', local_dir=str(base), force_download=True)
+        res = json.loads(pathlib.Path(get('result.json')).read_text())
         if res.get('tag') != rec['tag']: res = None; gone = True
-        else:
-            hf_hub_download(DATASET, f'{d}/log.txt', repo_type='dataset', local_dir=str(base), force_download=True)
-            shutil.rmtree(base / d / 'pack', ignore_errors=True)
-            want = [glob.escape(f'{d}/{f}') for f in res.get('pack') or []]      # only this run's files, never what an earlier run left in the folder
-            if want: snapshot_download(DATASET, repo_type='dataset', local_dir=str(base), allow_patterns=want)
+        else: get('log.txt')
     except Exception as e:
         if not _missing(e): raise NoVerdict(f"the results of run {rec['tag']} could not be fetched ({type(e).__name__}): run the same command again (nothing is launched)")
         gone = True
     if not gone:
+        shutil.rmtree(base / d / 'pack', ignore_errors=True)
+        for name in res.get('pack') or []:      # only this run's files, one by one: snapshot_download answers an unreachable hub with the folder as it is
+            try: get(name)
+            except Exception as e: raise NoVerdict(f"the pictures of run {rec['tag']} could not all be fetched ({name}: {type(e).__name__}): run the same command again (nothing is launched)")
         settle(rec, stage)
         return res, base / d
     if rec['state'] == 'open' and rec['stage'] == 'COMPLETED' and stage == 'COMPLETED': paidjob.done(rec, False, 'the job completed but left no result')      # only when the hub itself showed the job, without a nonce label
@@ -447,6 +467,8 @@ def main(argv, api=None):
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
     o = a.parse_args(argv)
+    limit = os.environ.get('YS_HUB_LIMIT')
+    if limit and not (limit.isdigit() and int(limit) > 0): print(f'no verdict: YS_HUB_LIMIT={limit!r} must be a whole number of seconds above 0'); return 2
     try:
         if api is None:
             from huggingface_hub import HfApi
