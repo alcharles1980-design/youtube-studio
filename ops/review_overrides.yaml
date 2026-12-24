@@ -44,3 +44,10 @@
 - {report: image_early_attack, row: "R5", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
 - {report: fastmerge_merge_attack, row: "A3", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
 - {report: fastmerge_merge_attack, row: "A7", kind: test-claim, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack4, row: "H1", kind: logic, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack4, row: "H2", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack4, row: "H3", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack4, row: "H4", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack4, row: "H5", kind: fail-open, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack4, row: "H6", kind: call-site, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack4, row: "H7", kind: test-claim, reason: "the report names no kind of the list; chosen by the builder from the row"}

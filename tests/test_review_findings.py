@@ -208,6 +208,12 @@ def test_nothing_left_out_in_silence(t):
     except rf.Refused as e: ok('some rows' in str(e) or 'kind' in str(e), str(e))
 
 
+def test_tables_that_are_not_findings(t):
+    d = box(t)
+    f = report(d, 'j', rows=('| one | REAL | logic | a.py | x |', '', '| item | judgement |', '|---|---|', '| stale words | note |', '| a thread | cosmetic |'))
+    ok([g['id'] for g in rf.parse_report(f, d)[1]] == ['one'] and 'judgement' in rf.NOTES[0], 'a table with no id, label or kind column is named, not read')
+
+
 def test_round_is_stated(t):
     """R4 and N2: the round comes from the report's name or --round, never from what happens to be in the files; one report counts once."""
     d = box(t)
@@ -257,10 +263,13 @@ def test_round_is_the_commit(t):
     # "3d": a later commit is a later round, whatever number its name carries; two branches adding different commits are ordered by the report
     one, two = (pathlib.Path(tempfile.mkdtemp(dir=t)) / 'r' for _ in range(2))
     shutil.copytree(base, one); shutil.copytree(base, two)
-    ok(add(one, commit_report(one, 'w_review3d', 'ddddddd4', when=4000)).returncode == 0, '3d')
-    ok(add(two, commit_report(two, 'w_review3', 'ccccccc3', when=3000)).returncode == 0, '3')
-    shutil.copy(two / rf.LEDGER / 'w_review3.csv', one / rf.LEDGER)
-    ok(dict(heads(one, 'w'))['w_review3'] == 3 and dict(heads(one, 'w'))['w_review3d'] == 4, f'ordered by first report: {heads(one, "w")}')
+    ok(add(one, commit_report(one, 'w_a_later', 'ddddddd4', when=4000)).returncode == 0, 'the later one, its file first by name')
+    ok(add(two, commit_report(two, 'w_z_first', 'ccccccc3', when=3000)).returncode == 0, 'the earlier one')
+    shutil.copy(two / rf.LEDGER / 'w_z_first.csv', one / rf.LEDGER)
+    ok(dict(heads(one, 'w'))['w_z_first'] == 3 and dict(heads(one, 'w'))['w_a_later'] == 4, f'ordered by first report: {heads(one, "w")}')
+    s = rs.stats(rf.read_rows(one), 7, datetime.date.today() + datetime.timedelta(days=1))
+    ok(s['failed_by_change']['w'] == 3, f'the numbers count the rounds by commit: {s["failed_by_change"]}')
+    new = box(t); r = add(new, commit_report(new, 'w_confirm', 'fffffff6')); ok(r.returncode == 1 and '--round' in r.stderr, f'the first report of a change, with no number: {r.stderr}')
     r = add(one, commit_report(one, 'w_review9', 'eeeeeee5')); ok(r.returncode == 1 and 'add the missing report first' in r.stderr, f'a number past the next round: {r.stderr}')
     r = add(one, commit_report(one, 'w_late', 'ccccccc3'), '--round', '7'); ok(r.returncode == 1 and 'no --round' in r.stderr, f'the commit decides, --round cannot: {r.stderr}')
     for line, want in (('Reviewed commit: 0123abcd', '0123abcd'), ('Commit reviewed: 72155d88 (x)', '72155d88'), ('Reviewed: fix diff 6f2f80eb..1de6c01e on ops/x', '1de6c01e'),
@@ -275,6 +284,8 @@ def test_check_and_kinds(t):
     over = lambda row_, kind, report_='k_review1', reason='from the row': (d / rf.OVERRIDES).write_text(f'- {{report: {report_}, row: "{row_}", kind: "{kind}", reason: "{reason}"}}\n')
     ok(add().returncode == 1, 'no kind column: refused')
     over('two', 'logic'); r = add(); ok(r.returncode == 1, f'an override of another row gives no kind: {r.stderr}')
+    full = report(folder, 'kk_review1', rows=('| one | REAL | race | a.py | x |',)); over('two', 'logic', 'kk_review1')
+    r = cli(d, 'review_findings.py', 'add', str(full), '--change', 'kk', '--dry-run'); ok(r.returncode == 1 and 'does not have: two' in r.stderr, f'an override of a row the report lacks: {r.stderr}'); full.unlink()
     for bad in (('one', 'nonsense'), ('one', 'logic', 'k_review1', '')):
         over(*bad); r = add(); ok(r.returncode == 2 and rf.OVERRIDES in r.stderr, f'a damaged override {bad}: {r.returncode} {r.stderr}')
     over('one', 'logic'); before = f.read_bytes()
@@ -296,8 +307,8 @@ def test_check_and_kinds(t):
     (d / rf.NOT_COUNTED).write_text('not read: [late_review1, late_early_attack2, k_review1, x_second_look, x_audit, x_recheck, x_more]\nnot a review report: [zz]\n')
     ok(check().returncode == 0, 'listed reports are not faults')
     s = cli(d, 'review_stats.py'); ok('REPORTS NOT COUNTED (6' in s.stdout and 'late_review1' in s.stdout, f'the numbers say what they leave out, and drop what is in: {s.stdout}')
+    shutil.copy(d / rf.LEDGER / 'k_review1.csv', d / rf.LEDGER / 'k_review2.txt'); r = cli(d, 'review_stats.py'); ok(r.returncode == 2 and 'k_review2.txt' in r.stderr, f'a file in the ledger folder that would not be read: {r.stderr}'); (d / rf.LEDGER / 'k_review2.txt').unlink()
     (d / rf.NOT_COUNTED).write_text('not read: late_review1\n'); ok(cli(d, 'review_stats.py').returncode == 2, 'a name without its brackets is not read letter by letter')
-    (d / rf.LEDGER / 'k_review2.txt').write_text('x'); ok(cli(d, 'review_stats.py').returncode == 2, 'a file in the ledger folder that would not be read'); (d / rf.LEDGER / 'k_review2.txt').unlink()
     (d / rf.NOT_COUNTED).write_text('[\n'); ok(cli(d, 'review_stats.py').returncode == 2, 'a damaged list is not an empty one')
     (d / rf.NOT_COUNTED).unlink(); ok('unknown' in cli(d, 'review_stats.py').stdout, 'no list reads as unknown, not none')
     f.write_text(f.read_text() + 'edited\n'); r = check(); ok(r.returncode == 1 and 'was changed' in r.stdout, f'an edited report: {r.stdout}')
@@ -401,7 +412,7 @@ def test_history(t):
 
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as t:
-        for f in (test_parser, test_add, test_nothing_left_out_in_silence, test_round_is_stated, test_round_is_the_commit, test_check_and_kinds, test_cannot_run, test_killed_and_parallel, test_lines, test_numbers, test_history): f(t)
+        for f in (test_parser, test_add, test_nothing_left_out_in_silence, test_tables_that_are_not_findings, test_round_is_stated, test_round_is_the_commit, test_check_and_kinds, test_cannot_run, test_killed_and_parallel, test_lines, test_numbers, test_history): f(t)
         test_seed()
     print('FAILED: %d' % len(FAILS) if FAILS else 'review findings: ok')
     sys.exit(1 if FAILS else 0)

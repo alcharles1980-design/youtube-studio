@@ -8,9 +8,9 @@
       WHICH ROUND (main chat, 24 Dec 2026): a round is the reviewed COMMIT, read from the first line that begins "Reviewed commit:", "Reviewed:" or
       "Commit reviewed:" (of a range a..b, the end b). Reports that name the same commit are parts of one round, whatever they are called; the round
       FAILs if any part FAILs; a later commit is a later round, rounds are ordered by when their first report was written (the file's time).
-      --round decides only for a report that names no commit (default: the number in its name, ...review2; ...review = 1). With or without a commit,
-      a report whose number (--round, or its name) is past the next round is refused until the earlier ones are added; --round 3 states a gap,
-      and such a change is left out of the first-pass figure.
+      --round decides only for a report that names no commit (default: the number in its name, ...review2; ...review = 1). A report whose NAME's
+      number is past the next round is refused until the earlier ones are added, unless --round states it; a change whose lowest stated number
+      is above 1 is left out of the first-pass figure.
       --lines: code and test lines changed (default: counted with git from the reviewed commit; left empty, and said, when git cannot).
   python3 scripts/review_findings.py kinds           the list of kinds (ops/finding_kinds.yaml)
   python3 scripts/review_findings.py check [FOLDER]  the ledger reads and agrees with the overrides; with the folder of reports: no stored report was
@@ -255,7 +255,7 @@ def parse_report(path, root=ROOT, source='gated review'):
             kind = names.get(norm(raw), '') if raw else ''
             if fid in stated:
                 if kind and kind != stated[fid]: raise Refused(f'finding {fid}: the report names the kind "{raw}"; {OVERRIDES} does not replace a kind of the list')
-                if not kind: kind, raw = stated[fid], stated[fid]
+                kind = raw = stated[fid]
                 used.add(fid)
             if raw and not kind and label != 'REAL': unknown.append(f'{fid} "{raw}"')
             if label == 'REAL' and not kind: raise Refused(f'finding {fid}: a REAL row needs a kind' + (f', and "{raw}" is not one' if raw else '') + f'. {listing}')
@@ -281,7 +281,7 @@ def count_lines(path, root=ROOT):
     """Code and test lines the reviewed commit changes against main; '' when git cannot say."""
     commit = reviewed_commit(pathlib.Path(path).read_text(errors='replace'))
     if not commit: return ''
-    try: r = subprocess.run(['git', 'diff', '--numstat', f'origin/main...{commit}'], cwd=root, capture_output=True, text=True, timeout=60)
+    try: r = subprocess.run(['git', 'diff', '--numstat', f'refs/remotes/origin/main...{commit}'], cwd=root, capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired): return ''
     if r.returncode: return ''
     total = 0
