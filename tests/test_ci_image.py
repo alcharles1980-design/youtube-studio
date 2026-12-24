@@ -97,6 +97,9 @@ def test_choose_every_way_it_cannot_use_the_image():
         expect(img is None and h == '' and 'installs as usual' in line, f'{why}: must install as usual, got {img} {line}')
         expect(time.time() - t0 < 10, f'{why}: the answer is bounded ({time.time() - t0:.0f} s)')
     expect(ci_image.choose('0' * 40, [], 'somewhere')[0] is None, 'a commit nothing can be read from never raises')
+    real = ci_image.git; ci_image.git = lambda *a: subprocess.CompletedProcess(a, 128, '', 'down') if a[0] == 'ls-remote' else real(*a)
+    try: img, h, line = ci_image.choose(HEAD, []); expect(img is None and 'origin could not be asked' in line, f'origin not answering: install as usual: {line}')
+    finally: ci_image.git = real
 
 
 def test_check_of_the_lock():
@@ -157,6 +160,12 @@ def test_the_launch():
     mine = Registry(R.want); (R.r / 'ci/image.lock').write_text(json.dumps({'digest': 'sha256:' + 'a' * 64, 'inputs': R.want}))
     git(R.r, 'checkout', '-q', '-b', 'mine'); git(R.r, 'commit', '-qam', 'my own image'); git(R.r, 'push', '-q', 'origin', 'mine')
     rc, out = R.tests('--again', **env); expect(R.jobs()[-1]['image'] == built, f"the lock is main's, not the branch's: {R.jobs()[-1]['image']} {out[-500:]}")
+    # nor by moving the local tracking ref, and there is no option that names another place
+    git(R.r, 'update-ref', 'refs/remotes/origin/main', 'HEAD'); rc, out = R.tests('--again', **env)
+    expect(R.jobs()[-1]['image'] == built, f"origin itself is asked, not the local ref: {R.jobs()[-1]['image']} {out[-500:]}")
+    n = len(R.jobs()); rc, out = R.tests('--again', '--image-lock', 'HEAD', **env); expect(rc == 2 and len(R.jobs()) == n, f'no option points the lock elsewhere: rc {rc} {out[-300:]}')
+    # a work copy whose tracking ref is old (or gone) still reads today's lock
+    git(R.r, 'update-ref', '-d', 'refs/remotes/origin/main'); rc, out = R.tests('--again', **env); expect(R.jobs()[-1]['image'] == built, f'a stale work copy: {out[-500:]}')
 
 
 # ---------- inside the job ----------

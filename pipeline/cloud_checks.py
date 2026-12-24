@@ -5,7 +5,7 @@
   python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py   those test files
   python3 pipeline/cloud_checks.py pictures content/<folder>     media fetch, pictures pack, note / OCR / legibility checks
   options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (pay for it again on purpose)  --timeout S  --flavor F
-           --no-image (install in the job, do not use the prebuilt image)  --image-lock REF (where ci/image.lock is read, default origin/main)
+           --no-image (install in the job, do not use the prebuilt image; which image is used is read from ci/image.lock on origin's main)
 
 Exit: 0 passed, 1 the check failed, 2 no verdict (refused, or the job broke), 3 still running: run the SAME command again (it polls that job; it never launches another).
 One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
@@ -169,6 +169,12 @@ def cost_of(api, mode, flavor, timeout):
 _CHOSEN = {}      # one question to the registry a call, not one a shard
 
 
+def chosen(sha):
+    if sha not in _CHOSEN:
+        _CHOSEN[sha] = ci_image.choose(sha, ci_plan(sha)[0]); print(_CHOSEN[sha][2])
+    return _CHOSEN[sha]
+
+
 def pick_image(o, sha, image, source, last):
     """-> (image the job runs on, extra spec). Asked only when a job is really launched, and never part of the key: the registry's mood must not buy a second job.
     Never raises: it runs inside the launch, where an error would read as a lost reply."""
@@ -176,10 +182,7 @@ def pick_image(o, sha, image, source, last):
     try:
         if getattr(o, 'no_image', False) or (o.again and last and last.get('stage') not in (None, 'COMPLETED', 'NEVER_LAUNCHED')):      # a job that died on it is not sent there again
             print('no prebuilt image for this run (--no-image, or the last job of this check died): the job installs as usual.'); return image, {}
-        ref = getattr(o, 'image_lock', ci_image.LOCK_REF)
-        if (sha, ref) not in _CHOSEN:
-            _CHOSEN[(sha, ref)] = ci_image.choose(sha, ci_plan(sha)[0], ref); print(_CHOSEN[(sha, ref)][2])
-        built, want, _ = _CHOSEN[(sha, ref)]
+        built, want, _ = chosen(sha)
         return (built, dict(image=built, image_inputs=want)) if built else (image, {})
     except Exception as e:
         print(f'no prebuilt image ({type(e).__name__}): the job installs as usual.'); return image, {}
@@ -190,6 +193,10 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
     key = paidjob.key_of(KIND, sha, check, key_part, image, source, BOOT)
     spec = dict(spec_part, mode=mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
     what = f'{check} of commit {sha[:12]}'
+    # the registry and origin are asked BEFORE the paid-job lock: every other launch on this machine waits on it
+    if image == CI_IMAGE and source == job_source() and not getattr(o, 'no_image', False) and (o.again or not any(r['key'] == key for r in paidjob.records(KIND, video))):
+        try: chosen(sha)
+        except Exception: pass      # pick_image says so and installs as usual
     common = dict(kind=KIND, video=video, key=key, items=[f'{sha[:12]}:{check}'], flavor=o.flavor, price_h=price_h, timeout=timeout, est=est, what=what, fetches=True,
                   approved_by='agent within the $3 run limit (Albert 19 Dec 2026)')
     with paidjob.locked():
@@ -358,7 +365,7 @@ def main(argv, api=None):
     a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
-    a.add_argument('--no-image', action='store_true'); a.add_argument('--image-lock', default=ci_image.LOCK_REF)
+    a.add_argument('--no-image', action='store_true')
     o = a.parse_args(argv)
     try:
         if api is None:

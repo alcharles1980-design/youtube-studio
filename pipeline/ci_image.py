@@ -15,7 +15,7 @@ HOST = 'ghcr.io'
 NAME = 'alcharles1980-design/youtube-studio-ci'      # fixed here: the lock chooses a digest of THIS package, never another image
 REGISTRY = f'https://{HOST}'
 LOCK = 'ci/image.lock'
-LOCK_REF = 'origin/main'      # the lock a job trusts is main's: a branch cannot choose the image that judges it
+# the lock a job trusts is the one on origin's main, asked of origin itself: not a branch's, not a stale or hand-set tracking ref, and no option to point elsewhere
 LABEL = 'ys.ci.inputs'
 ASK = 10      # seconds for one request
 PROBE = 30      # seconds for the whole question "can this image be used"
@@ -27,7 +27,7 @@ class Unusable(Exception):
 
 
 def git(*a):
-    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, timeout=ASK * 3)
 
 
 def read_at(sha, path):
@@ -114,14 +114,23 @@ def parse_lock(text):
     return d
 
 
-def choose(sha, setup, lock_ref=LOCK_REF):
+def main_tip():
+    """-> the commit origin's main is at now"""
+    r = git('ls-remote', 'origin', 'refs/heads/main')
+    if r.returncode or not r.stdout.strip(): raise Unusable('origin could not be asked where its main is')
+    tip = r.stdout.split()[0]
+    if git('cat-file', '-e', tip + '^{commit}').returncode: git('fetch', '-q', '--no-tags', 'origin', 'refs/heads/main')
+    return tip
+
+
+def choose(sha, setup, lock_ref=None):
     """-> (image by digest, input hash, line to print); (None, '', why not) when the job has to install as usual. Never raises."""
     try:
-        text = read_at(lock_ref, LOCK)
-        if text is None: raise Unusable(f'no {LOCK} on {lock_ref}')
+        text = read_at(lock_ref or main_tip(), LOCK)
+        if text is None: raise Unusable(f'no {LOCK} on origin\'s main')
         lock = parse_lock(text)
         want = inputs_of(sha, setup)
-        if lock['inputs'] != want: raise Unusable(f'no image for this commit\'s install inputs yet ({LOCK} on {lock_ref} is for other inputs)')
+        if lock['inputs'] != want: raise Unusable(f'no image for this commit\'s install inputs yet ({LOCK} on origin\'s main is for other inputs)')
         _, label = bounded(lambda: image_info(lock['digest']))
         if label != want: raise Unusable('the image at that digest was built from other inputs')
         image = f'{HOST}/{NAME}@{lock["digest"]}'
