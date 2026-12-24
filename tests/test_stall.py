@@ -831,6 +831,179 @@ def test_every_key_of_the_limits_file_is_under_test():
     finally: step_beat.run = old_run
 
 
+# ---------- what the mutation run of 24 Dec showed was not yet proven ----------
+def test_only_a_setup_failure_of_the_check_workflow_is_re_run_and_others_are_still_listed():
+    with scratch() as d:
+        gh = failed(); gh.jobs = {1: [job(9, 'test', MIN, 'completed', 'failure')]}
+        out = stall.collect(ctx(d, gh=gh), github_only=True, fix=True); assert not gh.posts and not one(out, 'ci-failed')['stalled'], 'no failed job but the gate: not a setup failure'
+        gh = failed(name='other-workflow'); assert not stall.collect(ctx(d, gh=gh), github_only=True, fix=True) and not gh.posts
+        assert not stall.check_github(ctx(d, gh=Gh(runs=[run(1, 'main')]))), 'a success is not listed'
+        i = one(stall.check_github(ctx(d, gh=Gh(runs=[run(1, 'main', conclusion='cancelled')]))), 'ci-failed'); assert not i['stalled']
+
+
+def test_processes_that_are_not_judged():
+    with scratch() as d:
+        me = proc(os.getpid(), ['bash', 'scripts/ship.sh'], age=10 ** 6, ppid=os.getppid())
+        assert not stall.check_processes(ctx(d, procs=[me])), 'the check never judges its own chain'
+        i = stall.check_processes(ctx(d, procs=[proc(1001, ['bash', 'scripts/ship.sh'], age=60, idle=20 * MIN)]))[0]
+        assert i['idle_s'] == 20 * MIN and i['limit_s'] == CFG['log_idle'] * 60, i
+        p = d / 'proc'; (p / 'self').mkdir(parents=True); (p / 'uptime').write_text('1000 0')
+        (d / 'out.log').write_text('x')
+        for pid, state, cmd, out in ((10, 'S', 'bash\0x.sh\0', str(d / 'out.log')), (11, 'Z', 'bash\0', None), (12, 'S', '', None), (13, 'S', 'y\0', '/dev/null'), (14, 'S', 'y\0', str(d))):
+            (p / str(pid) / 'fd').mkdir(parents=True); (p / str(pid) / 'stat').write_text(f'{pid} (a b) {state} 1 ' + '0 ' * 17 + '0 0'); (p / str(pid) / 'cmdline').write_text(cmd)
+            if out: os.symlink(out, p / str(pid) / 'fd/1')
+        got = {q['pid']: q for q in stall.read_procs(p)}
+        assert set(got) == {10, 13, 14} and got[10]['log'] == str(d / 'out.log') and not got[13]['log'] and not got[14]['log'], got
+
+
+def test_collect_reads_the_processes_itself():
+    old = stall.read_procs; stall.read_procs = lambda: [proc(1001, ['bash', 'scripts/ship.sh'], age=10 ** 5)]
+    try:
+        with scratch() as d: assert one(stall.collect(ctx(d, procs=None)), 'process')['stalled']
+    finally: stall.read_procs = old
+
+
+def test_a_lock_that_changed_between_the_check_and_the_fix_is_left_alone():
+    me = os.getpid()
+    with scratch() as d:
+        c = ctx(d, procs=[proc(9, ['bash', 'other.sh'], idle=10 ** 5, log='/tmp/o.log')]); lock(d, me, pstart=agents.pid_start(me))
+        assert one(stall.check_ship_queue(c), 'ship-queue')['idle_s'] == 5 * MIN, "another process's log says nothing about the holder"
+        lock(d, DEAD); i = one(stall.check_ship_queue(c), 'ship-queue'); lock(d, me, pstart=agents.pid_start(me))
+        assert i['_fix']().startswith('left alone') and (d / 'agents/ship_lock.json').exists()
+        lock(d, DEAD); i = one(stall.check_ship_queue(c), 'ship-queue'); (d / 'agents/ship_lock.json').unlink()
+        assert i['_fix']().startswith('left alone')
+        heavy(d, DEAD, 1); i = one(stall.check_heavy_lock(c), 'heavy-lock'); heavy(d, me, heavylock.stat_of(me)[2])
+        assert i['_fix']().startswith('left alone') and (d / 'heavy.lock').exists()
+
+
+def test_a_fix_answer_and_a_fix_that_hangs():
+    def one_fix(act):
+        old = stall.LOCAL; stall.LOCAL = [('x', lambda c: [stall.item('k', 'i', 'w', 5, 1, fix=act)])]
+        try:
+            with scratch() as d: return stall.collect(ctx(d, gh=Gh(), cfg=dict(CFG, source_deadline_s=1)), fix=True)[0]
+        finally: stall.LOCAL = old
+    i = one_fix(lambda: 'left alone: busy'); assert i['note'] == 'left alone: busy' and not i['fixed']
+    t = time.time(); i = one_fix(lambda: time.sleep(20)); assert time.time() - t < 10 and 'fix failed' in i['note'] and not i['fixed'], i
+
+
+def test_paid_records_and_hub_jobs_that_need_no_action():
+    young = datetime.datetime.fromtimestamp(NOW - 500 * MIN, datetime.timezone.utc)
+    running = lambda i, t=young: type('J', (), dict(id=i, created_at=t))()
+    with scratch() as d:
+        c = ctx(d, hf=Hub({'j1': 'ERROR', 'j2': 'COMPLETED', 'j3': 'RUNNING'}, running=[running('j3'), running('j9', None)]))
+        record(d, 'bad', 'j1', written=True); record(d, 'nofetch', 'j2', written=True, fetches=False); record(d, 'live', 'j3', age=MIN)
+        out = stall.check_paid(c)
+        assert not [i for i in out if i["stalled"]] and not [i for i in out if i["id"] == "j3"], [(i["id"], i["what"]) for i in out if i["stalled"] or i["id"] == "j3"]
+        assert 'j9' in one(out, 'hub-job')['note'] and one(out, 'hub-job')['unknown']
+        out = stall.check_paid(dict(c, hf=None, found=[])); assert {i['kind'] for i in out if i['unknown']} == {'paid-job', 'hub-job'} and len([i for i in out if i['kind'] == 'paid-job']) == 3, out
+    other = stall.collect_command(dict(root='/r', kind='film', items=['abc123:suite-1of8']))
+    assert 'cloud_checks' not in other and 'launched it again' in other
+
+
+def test_a_paid_lock_with_an_unreadable_holder_line_is_unknown():
+    with scratch() as d:
+        c = ctx(d)
+        with open(d / 'paid/paid.lock', 'w') as h:
+            fcntl.flock(h, fcntl.LOCK_EX); h.write('junk'); h.flush(); assert one(stall.check_paid_lock(c), 'paid-lock')['unknown']
+
+
+def test_no_rm_command_when_a_folder_cannot_be_judged_and_no_links_or_files_listed():
+    with scratch() as d:
+        t = d / 'tmp'; bad = folder(t, 'tmpbadgit01'); (bad / '.git').write_bytes(b'\xff\xfe\x00')
+        folder(t, 'tmpdenied01', files=('sub/x',)); folder(t, 'tmpplain001'); (t / 'tmpfile0001').write_text('x'); os.symlink(t / 'tmpplain001', t / 'tmplink0001')
+        real = os.scandir
+        def scandir(p='.'):
+            if str(p).endswith('tmpdenied01/sub'): raise PermissionError(13, 'denied')
+            return real(p)
+        os.scandir = scandir
+        try: got = listed(stall.check_disk(later(d, free_gb=lambda: 8.0)))
+        finally: os.scandir = real
+        assert set(got) == {'tmpbadgit01', 'tmpdenied01', 'tmpplain001'}, got
+        assert 'rm -rf' in got['tmpplain001']['note'] and 'git files cannot be read' in got['tmpbadgit01']['note'] and 'cannot be read' in got['tmpdenied01']['note']
+        assert not [n for n in ('tmpbadgit01', 'tmpdenied01') if 'rm -rf' in got[n]['note']]
+        unsure = listed(stall.check_disk(later(d, free_gb=lambda: 8.0, used=lambda: (set(), False))))['tmpplain001']['note']
+        assert 'rm -rf' not in unsure and 'could not be inspected' in unsure
+
+
+def test_a_folder_a_live_process_stands_in_is_in_use():
+    with scratch() as d:
+        p = subprocess.Popen(['sleep', '30'], cwd=d)
+        try:
+            time.sleep(0.2); used, _ = stall.used_paths(); assert stall.in_use(str(d), used)
+        finally: p.kill(); p.wait()
+    with scratch() as d:
+        c = ctx(d); (d / 'slots').mkdir(); (d / 'slots/slot1.who').write_text('1 1 x\n'); assert not stall.check_slots(c), 'a line with no lock file means nothing'
+
+
+def test_the_loop_waits_between_checks():
+    with scratch() as d:
+        fake = d / 'fake.py'; fake.write_text('open(__file__ + ".n", "a").write("x")\n')
+        calls, old = [], stall.subprocess.run
+        stall.subprocess.run = lambda *a, **k: calls.append(time.time()) or type('R', (), dict(returncode=0, stdout='', stderr=''))()
+        try: stall.watch_loop(d, fake, every=1, run_s=30, max_s=1.5, step=0.1)
+        finally: stall.subprocess.run = old
+        assert len(calls) == 2 and calls[1] - calls[0] >= 0.9, calls
+
+
+def test_context_takes_the_repo_given_or_from_git():
+    assert stall.context(True, 'a/b')['repo'] == 'a/b' and 'store' not in stall.context(True, 'a/b')
+    old = os.environ.get('GITHUB_REPOSITORY'); os.environ['GITHUB_REPOSITORY'] = 'e/f'
+    try: assert stall.context(True)['repo'] == 'e/f'
+    finally:
+        if old is None: del os.environ['GITHUB_REPOSITORY']
+        else: os.environ['GITHUB_REPOSITORY'] = old
+    c = stall.context()
+    assert c['cpus'] == os.cpu_count() and c['store'].name == 'agents' and ROOT / 'WORK' in c['works'] and c['repo'].count('/') == 1
+
+
+def test_what_is_printed():
+    def printed(items, **kw):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): stall.show(items, **kw)
+        return out.getvalue()
+    fine = stall.item('agent', 'a', 'FINE-ONE', 1, 100); bad = stall.item('agent', 'b', 'BAD-ONE', 200, 100, unstick='DO-THIS'); lost = stall.unknown('x', 'WHY')
+    done = dict(stall.item('agent', 'c', 'FIXED-ONE', 200, 100, unstick='NOT-THIS'), fixed='DID-IT')
+    text = printed([fine, lost, done, bad])
+    assert 'FINE-ONE' not in text and 'FINE-ONE' in printed([fine], everything=True) and text.index('BAD-ONE') < text.index('could not be checked')
+    assert 'done: DID-IT' in text and 'NOT-THIS' not in text and 'unstick: DO-THIS' in text and '1 stalled, 1 fixed, 1 not checkable' in text, text
+
+
+def test_only_a_real_local_check_starts_the_loop():
+    started, old = [], (stall.context, stall.start_watch, stall.collect)
+    stall.context, stall.start_watch, stall.collect = lambda *a: {}, lambda: started.append(1) or 'started', lambda *a: []
+    try:
+        err, out = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
+            assert stall.main(['check', '--json']) == 0 and started == [1] and json.loads(out.getvalue()) == [] and 'started' in err.getvalue()
+            stall.main(['check', '--github']); stall.main(['check'], {}); assert started == [1]
+            assert stall.main(['watch', '--start']) == 0 and started == [1, 1] and 'local watch: started' in out.getvalue()
+    finally: stall.context, stall.start_watch, stall.collect = old
+
+
+def test_step_names_owners_totals_and_a_stopped_wrapper():
+    with scratch() as d:
+        step_beat.start('s', 60, pid=DEAD, work=d)
+        out = io.TextIOWrapper(io.BytesIO(), write_through=True)
+        with contextlib.redirect_stdout(out): step_beat.run('s', ['bash', '-c', f'sleep 0.5; cp {d}/steps/s.json {d}/seen'], silence_s=20, unstick='MY-UNSTICK', work=d)
+        seen = json.loads((d / 'seen').read_text())
+        assert seen['pid'] != DEAD and seen['unstick'] == 'MY-UNSTICK' and not (d / 'steps/s.json').exists(), 'a dead owner does not keep the name'
+        with contextlib.redirect_stdout(out):
+            t = time.time(); assert step_beat.run('t', ['bash', '-c', 'while true; do echo .; sleep 0.2; done'], silence_s=20, total_s=2, work=d) == 124 and time.time() - t >= 2
+        beat = [sys.executable, str(ROOT / 'scripts/step_beat.py')]
+        go = lambda *a: subprocess.run([*beat, *a, '--work', str(d)], capture_output=True, text=True, timeout=60)
+        assert go('start', 'c', '--limit', '5', '--pid', str(os.getpid())).returncode == 0 and json.loads((d / 'steps/c.json').read_text())['pid'] == os.getpid()
+        t0 = json.loads((d / 'steps/c.json').read_text())['last_progress']; time.sleep(0.05)
+        assert go('beat', 'c').returncode == 0 and json.loads((d / 'steps/c.json').read_text())['last_progress'] > t0
+        assert go('done', 'c').returncode == 0 and not (d / 'steps/c.json').exists()
+        assert 'run needs' in go('run', 'c').stderr and 'one of' in go('run', 'c', '--kind', 'nope', '--', 'true').stderr
+        p = subprocess.Popen([*beat, 'run', 'w', '--work', str(d), '--', 'bash', '-c', f'echo $$ > {d}/child; exec sleep 30'], stdout=subprocess.DEVNULL)
+        for _ in range(100):
+            if (d / 'child').exists() and (d / 'child').read_text().strip(): break
+            time.sleep(0.1)
+        child = int((d / 'child').read_text()); p.terminate(); p.wait(timeout=20); time.sleep(0.2)
+        assert not watchdog.alive(child) and not (d / 'steps/w.json').exists(), 'a stopped wrapper stops its command'
+
+
 # ---------- what cannot be read is never fine ----------
 def test_a_cancelled_run_is_never_re_run():
     gh = failed(steps=[('Run sudo apt-get install', 'cancelled')], log='')

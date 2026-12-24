@@ -517,7 +517,7 @@ def look(folder):
                 cfg = pathlib.Path(base, '.git/config' if '.git' in dirs else 'config')
                 urls = re.findall(r'(?m)^\s*url\s*=\s*(\S+)', cfg.read_text()) if cfg.exists() else []
                 if any(outside(folder, base, u) for u in urls): keep = keep or 'a clone of a repo outside it (it may hold unpushed work)'
-        except OSError: keep = keep or 'its git files cannot be read'
+        except (OSError, UnicodeDecodeError): keep = keep or 'its git files cannot be read'
     return size, newest, media, keep
 
 
