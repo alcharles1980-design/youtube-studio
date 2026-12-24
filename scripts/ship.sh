@@ -53,9 +53,9 @@ CHECK_NAME="validate-agent-team"
 REQUIRED="test"            # the one job main's protection requires (.github/workflows/validate.yml, docs/SHIPPING.md)
 RESUME_CMD="bash scripts/ship.sh --resume"
 die() { echo "ship: STOPPED: $*" >&2; exit 1; }
-# (never for a red main: that is not this code, and splitting a train would not help)
-MAINRED=0
-verdict() { [ $MAINRED = 1 ] || [ -z "${SHIP_VERDICT_FILE:-}" ] || echo "$1" > "$SHIP_VERDICT_FILE"; }
+# (NOTCODE=1: never for a stop that is not this code (red main, a review owed, the id push): splitting a train would not help)
+NOTCODE=0
+verdict() { [ $NOTCODE = 1 ] || [ -z "${SHIP_VERDICT_FILE:-}" ] || echo "$1" > "$SHIP_VERDICT_FILE"; }
 # soft: a local-step failure. A real ship stops at the first one (die); --preflight records it and goes on, so ONE run lists every failure.
 soft() { if [ "$PREFLIGHT" = 1 ] || [ "${COLLECT:-0}" = 1 ]; then FAILS+=("$*"); echo "ship: PREFLIGHT FAIL: $*" >&2; else verdict checks; die "$*"; fi; }
 loud() { echo "ship: !!! $* !!!" >&2; }
@@ -265,7 +265,7 @@ changed_checks() {
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
            scripts/ship.sh scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
            pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
-           .githooks/pre-push scripts/ship_state.jq scripts/merge_main.py scripts/merge_main.sh scripts/ship_train.sh scripts/review_after.py; do
+           .githooks/pre-push scripts/ship_state.jq scripts/merge_main.py scripts/merge_main.sh scripts/ship_train.sh scripts/review_after.py scripts/adapter.py; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs
@@ -323,7 +323,7 @@ wait_run() {
     if [ "$v" = red ] && [ -n "$rid" ]; then
       att=$(jq -r --arg id "$rid" '[.workflow_runs[]? | select((.id | tostring) == $id) | .run_attempt // 1][0] // 1' <<<"$json" 2>/dev/null); att=${att:-1}
       if [ "$rid" = "$RERUN_RID" ] && [ "$att" -le "$RERUN_ATT" ]; then v="pending"      # GitHub has not started the second try yet
-      elif [[ "$RERAN" != *" $ev "* ]] && setup_only_failure "$rid"; then
+      elif [[ "$RERAN" != *" $ev "* ]] && [ "$att" -le 1 ] && setup_only_failure "$rid"; then      # once per run, also across --resume
         RERAN="$RERAN$ev "
         if $GH run rerun "$rid" --repo "$REPO" --failed >/dev/null 2>&1; then
           loud "run $rid failed only in its setup step (no test had started): the failed job(s) are being re-run, once"
@@ -369,6 +369,7 @@ wait_main() {  # wait_main MSHA PR
   local MSHA="$1" PR="$2" rc
   echo "ship: waiting for main's run on $MSHA"
   wait_run "$MSHA" push; rc=$?
+  [ $rc = 0 ] || verdict merged      # the code IS on main: a train must not report it as not shipped
   [ $rc = 1 ] && { echo "MAIN RED at $MSHA: PR $PR is merged but main is red, and the next ship is blocked until it is green. Fix it now: bash scripts/ci_status.sh $REPO main 3" >&2; exit 1; }
   [ $rc = 2 ] && die "PR $PR merged at $MSHA but main's run did not finish in $(mins) min (last state: $WAIT_LAST). The ship queue is free; a red main blocks the next ship. Carry on waiting:  $RESUME_CMD"
   state_set PHASE done
@@ -484,7 +485,11 @@ if [ $RESUME = 1 ]; then
   LOCAL=$(git rev-parse HEAD)
   [ "$LOCAL" = "$PSHA" ] || die "this folder is at $LOCAL but PR $PR is at $PSHA. Push or pull so they match (the check must be for the exact commit), or run a full ship.sh."
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || RARGS+=(--no-review-check "$NOREVIEW")
-  if [ "$(state_get REVIEWAFTER)" = "$PSHA" ]; then loud "review-after ship: no review yet; it is recorded as owed in ops/review_debt.csv"
+  git fetch -q origin main 2>/dev/null || true
+  if [ -f scripts/review_after.py ]; then OD=$(python3 scripts/review_after.py overdue 2>&1) || die "not merged: $OD"; fi
+  if [ "$(state_get REVIEWAFTER)" = "$PSHA" ]; then
+    RV=$(python3 scripts/review_after.py check --base origin/main 2>&1) || die "not merged: $RV"      # debts may have appeared since the first run
+    loud "review-after ship: no review yet; it is recorded as owed in ops/review_debt.csv"
   else
     [ ! -f "$(state_get TRAIN)" ] || RARGS=("$BRANCH" --train "$(state_get TRAIN)")
     [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-review "${RARGS[@]}" || die "not merged: no fresh review (above)."
@@ -532,11 +537,13 @@ elif [ -f scripts/agents.py ]; then
     if [ $PREFLIGHT = 1 ]; then echo "ship: NOTE (a real ship will refuse): $RV"; else soft "$RV"; fi
   else echo "$RV"; fi
 fi
+# A review owed for more than 24 hours stops every ship (not this code's fault: no verdict for a train).
+if [ -f scripts/review_after.py ] && ! OD=$(python3 scripts/review_after.py overdue 2>&1); then NOTCODE=1; soft "$OD"; fi
 # A red main blocks the next ship at its start (22 Dec 2026: no ship waits in the queue for the previous one's run on main any more).
 MS=$(main_state)
 case "$MS" in
   green) echo "ship: main's last finished run is green" ;;
-  red*) if [ -n "$FIXMAIN" ]; then loud "main is red and this ship is declared its repair: $FIXMAIN"; else MAINRED=1; soft "$(red_main_text "${MS#red }")"; fi ;;
+  red*) if [ -n "$FIXMAIN" ]; then loud "main is red and this ship is declared its repair: $FIXMAIN"; else NOTCODE=1; soft "$(red_main_text "${MS#red }")"; fi ;;
   *) loud "main's latest run could not be read; it is checked again before the merge" ;;
 esac
 # The retro fingerprint FIRST (17 Dec 2026): it costs a second and is the failure that ended three ships after the 2-minute tests. The same rule as session.sh end:
@@ -603,7 +610,7 @@ fi
 if [ -f scripts/ids.py ]; then   # 21 Dec 2026, PILOT_LESSONS 224: rule, lesson and INBOX ids come from one allocator, so two branches never mint the same one
   [ $PREFLIGHT = 1 ] || python3 scripts/ids.py sync >/dev/null 2>&1 || loud "the id claims could not be fetched from origin: checking the local claims only"
   IDO=$(python3 scripts/ids.py check --base "$BASE" 2>&1) || soft "id clash (python3 scripts/ids.py check --base $BASE): $(echo "$IDO" | head -n 4 | tr '\n' ' ' | cut -c1-600)"
-  [ $PREFLIGHT = 1 ] || [ ${#FAILS[@]} -gt 0 ] || python3 scripts/ids.py sync --push >/dev/null || soft "the id claims could not be pushed (python3 scripts/ids.py sync --push)"
+  [ $PREFLIGHT = 1 ] || [ ${#FAILS[@]} -gt 0 ] || python3 scripts/ids.py sync --push >/dev/null || { NOTCODE=1; soft "the id claims could not be pushed (python3 scripts/ids.py sync --push)"; }
 fi
 COLLECT=0
 if [ ${#FAILS[@]} -gt 0 ] && { [ $FAST = 1 ] || [ $PREFLIGHT = 0 ]; }; then

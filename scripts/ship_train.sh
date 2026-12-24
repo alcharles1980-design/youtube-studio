@@ -77,6 +77,10 @@ ship_set() {  # ship_set branch...
     SHIPPED+=("${ABOARD[@]}"); drop; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; rm -f "$LIST"; return
   fi
   v=$(cat "$TMP/verdict")
+  if [ "$v" = merged ]; then      # the merge is in; only main's run is red or unfinished
+    SHIPPED+=("${ABOARD[@]}")
+    die "the train $NAME is MERGED (on main: ${SHIPPED[*]}), but main's run is red or did not finish (above). Look: bash scripts/ci_status.sh"
+  fi
   [ -n "$v" ] || die "the train $NAME did not ship for a reason that is not its code (above). Shipped so far: ${SHIPPED[*]:-nothing}. The branch is kept: finish it in a worktree of it with  bash scripts/ship.sh --resume , or run the train again."
   close_pr "$NAME"; drop; git -C "$ROOT" branch -qD "$NAME" >/dev/null 2>&1; rm -f "$LIST"
   if [ ${#ABOARD[@]} -eq 1 ]; then

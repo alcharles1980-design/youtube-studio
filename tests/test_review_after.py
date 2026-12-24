@@ -11,7 +11,7 @@ import json, os, sys
 args = sys.argv[1:]; path = next((a for a in args[1:] if a.startswith('repos/')), '')
 ok = lambda ev: {'id': 1, 'name': 'validate-agent-team', 'event': ev, 'status': 'completed', 'conclusion': 'success'}
 if '/merge' in path: print(json.dumps({'sha': 'm' * 40, 'merged': True}))
-elif '/pulls?' in path: print('[]')
+elif '/pulls?' in path: print(json.dumps([{'number': 7, 'head': {'ref': os.environ['PR_REF'], 'sha': os.environ['PR_SHA']}, 'base': {'ref': 'main'}}]) if os.environ.get('PR_SHA') else '[]')
 elif path.endswith('/pulls'): print('{"number": 7}')
 elif '/pulls/' in path: print('{"mergeable": true}')
 elif 'branch=main' in path: print('{"workflow_runs": []}')
@@ -32,16 +32,39 @@ def may(b, change):
     return r.returncode == 0, r.stdout + r.stderr
 
 b = box()
-ok, out = may(b, lambda b: b.put('pipeline/qa/lint.py', 'y = 2\n')); check('a small change to a lint is allowed', ok, out)
-ok, out = may(b, lambda b: b.put('code.py', ''.join(f'a{i} = 1\n' for i in range(59)))); check('60 changed lines: allowed', ok, out)
-ok, out = may(b, lambda b: b.put('code.py', ''.join(f'a{i} = 1\n' for i in range(60)))); check('61 changed lines: refused', not ok and 'over the limit' in out, out)
-ok, out = may(b, lambda b: b.put('sessions/notes.md', 'n\n' * 500)); check('record pages do not count', ok, out)
-for path in ('pipeline/paidjob.py', 'pipeline/render/x.py', 'pipeline/cloudjobs/x.py', 'pipeline/publish/x.py', 'pipeline/imagery/media_sync.py', 'scripts/approve.py',
-             'ops/engine.json', 'memory/APPROVALS.md', '.githooks/pre-push', '.github/workflows/validate.yml', 'scripts/ship.sh', 'tests/slow_tests.txt'):
+lines = lambda n: ''.join(f'a{i} = 1\n' for i in range(n))
+for path, text in (('tests/test_new.py', 'assert 1\n'), ('docs/HOWTO.md', 'words\n'), ('scripts/metrics.py', 'print(1)\n')):
+    ok, out = may(b, lambda b: b.put(path, text)); check(f'on the allow list: {path}', ok, out)
+ok, out = may(b, lambda b: b.put('tests/test_new.py', lines(60))); check('60 changed lines: allowed', ok, out)
+ok, out = may(b, lambda b: b.put('tests/test_new.py', lines(61))); check('61 changed lines: refused', not ok and 'over the limit' in out, out)
+ok, out = may(b, lambda b: (b.put('sessions/notes.md', 'n\n' * 500), b.put('tests/test_new.py', 'assert 1\n'))); check('record pages do not count', ok, out)
+# every file the first review found allowed, and one that is in no list
+for path in ('scripts/render_fg.sh', 'pipeline/qa/spend_check.py', 'pipeline/qa/safety_check.py', 'pipeline/qa/ai_disclosure.py', 'pipeline/qa/contract_check.py',
+             'pipeline/qa/versions.py', 'scripts/adapter.py', 'AGENTS.md', 'scripts/setup_render_env.sh', 'scripts/step_done.sh', 'scripts/rules.py', 'scripts/state.py',
+             'scripts/evals.py', 'scripts/skill_lint.py', 'pipeline/qa/package_check.py', 'pipeline/qa/final_check.py', 'pipeline/qa/evidence_check.py',
+             'pipeline/qa/gemini_review.py', 'pipeline/audio/mix.py', 'content/v/thumbnail/make.py', 'pipeline/qa/cold_review_prompt.md', 'evals/golden/x.yaml',
+             'pipeline/qa/lint.py', 'ops/asks.yaml', 'channel/CURRENT_RULES.md', '.claude/skills/x/LEARNINGS.md', 'docs/SHIPPING.md', 'code.py', 'some/new.thing',
+             'memory/APPROVALS.md', 'tests/helper.py'):
     ok, out = may(b, lambda b: b.put(path, (b.w / path).read_text() + '# z\n' if (b.w / path).exists() else 'z\n'))
     check(f'review first: {path}', not ok and path in out, out)
-ok, out = may(b, lambda b: b.put('code.py', 'from huggingface_hub import HfApi\n')); check('review first: any file that can upload, wherever it is', not ok and 'spend or send' in out, out)
-ok, out = may(b, lambda b: b.put('tests/test_x.py', 'pass\n')); check('review first: a line removed from a test', not ok and 'removed from a test' in out, out)
+ok, out = may(b, lambda b: b.put('tests/test_new.py', 'from huggingface_hub import HfApi\n')); check('review first: a new test that can upload', not ok and 'spend or send' in out, out)
+ok, out = may(b, lambda b: b.put('tests/test_x.py', 'import sys; sys.exit(0)\nassert 1\n')); check('review first: a line ADDED to an existing test', not ok and 'NEW test file' in out, out)
+ok, out = may(b, lambda b: b.put('pipeline/render/\u00e9.py', 'x\n')); check('a name with an accent is read as it is', not ok and '\u00e9.py is not on' in out, out)
+ok, out = may(b, lambda b: (b.put('docs/HOWTO.md', 'w\n'), b.put('AGENTS.md', 'read docs/HOWTO.md\n'))); check('a doc that AGENTS.md loads is not a plain doc', not ok and 'docs/HOWTO.md is not on' in out, out)
+
+# records and plain docs only: no review at all (Albert, 23 Dec 2026, "records- and docs-only changes ship with no review: Yes")
+def free(change):
+    b.g('switch', '-q', '-C', 'feat/x', 'main'); change(b); b.save('f')
+    return sh(b.w, sys.executable, 'scripts/agents.py', 'ship-review', 'feat/x')
+r = free(lambda b: (b.put('sessions/notes.md', 'n\n'), b.put('docs/HOWTO.md', 'w\n' * 200), b.put('memory/MEMORY.md', 'm\n'), b.add('memory/DECISIONS.md', '- d')))
+check('records and plain docs ship with no review', r.returncode == 0, r.stderr)
+for path in ('AGENTS.md', '.claude/agents/x.md', '.claude/skills/x/SKILL.md', 'channel/RULES.md', 'content/_template/status.md', 'memory/APPROVALS.md', 'ops/asks.yaml',
+             'sessions/run.py', 'evals/golden/x.yaml', 'learning/LOOP.md', 'docs/SHIPPING.md', 'code.py'):
+    r = free(lambda b: b.put(path, 'z\n'))
+    check(f'still needs a review: {path}', r.returncode != 0 and 'no fresh review' in r.stderr, r.stdout)
+r = free(lambda b: b.put('memory/DECISIONS.md', '# D\n')); check('a decision removed still needs a review', r.returncode != 0, r.stdout)
+r = free(lambda b: b.put('ops/review_debt.csv', 'date,branch,commit,lines,event,report,sha256,note\nx,y,z,0,paid,docs/reviews/a.md,abc,\n'))
+check('a hand-written "paid" row still needs a review', r.returncode != 0, r.stdout)
 
 # the ship: the flag, the debt on main, no second one until the review is done
 def ship(b, *args):
@@ -49,26 +72,56 @@ def ship(b, *args):
     return sh(b.w, 'bash', 'scripts/ship.sh', 'title', *args, GH=f'python3 {b.td}/gh.py', SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20',
               SHIP_MIN_FREE_GB='0', SHIP_NO_RETRO_CHECK='1', SHIP_SESSION_CMD='true')
 
-def merged(b):      # what GitHub's merge does: main takes the branch
-    b.g('switch', '-q', 'main'); b.g('merge', '-q', '--no-ff', '--no-edit', 'feat/x'); b.g('push', '-q', 'origin', 'main')
+def merged(b, br='feat/x'):      # what GitHub's merge does: main takes the branch
+    b.g('switch', '-q', 'main'); b.g('merge', '-q', '--no-ff', '--no-edit', br); b.g('push', '-q', 'origin', 'main')
 
-b.g('switch', '-q', '-C', 'feat/x', 'main'); b.put('code.py', 'a = 2\n'); b.save('small'); first = b.g('rev-parse', 'HEAD')
+b.g('switch', '-q', '-C', 'feat/x', 'main'); b.put('tests/test_a.py', 'a = 2\n'); b.put('tests/test_b.py', 'b\n'); b.save('small'); first = b.g('rev-parse', 'HEAD')
 r = ship(b); check('without the flag it still needs a review', r.returncode == 1 and 'no fresh review' in r.stderr, r.stderr[-500:])
 r = ship(b, '--review-after', 'ran it')
 check('the self-check must be said in words', r.returncode == 1 and 'at least five' in r.stderr, r.stderr[-300:])
 r = ship(b, '--review-after', SELF)
 rows = (b.w / 'ops/review_debt.csv').read_text()
 check('--review-after ships with no review and commits the debt with the change', r.returncode == 0 and 'SHIPPED' in r.stdout and f'feat/x,{first},2,debt' in rows
-      and f'feat/x,{first}' in b.g('show', 'origin/feat/x:ops/review_debt.csv'), r.stdout + r.stderr + rows)
+      and f'feat/x,{first}' in b.g('show', 'origin/feat/x:ops/review_debt.csv') and not b.g('status', '--porcelain', '--untracked-files=no'), r.stdout + r.stderr + rows)
 merged(b)
-b.g('switch', '-q', '-c', 'feat/y'); b.put('other.py', 'o = 2\n'); b.save('second')
+b.g('switch', '-q', '-c', 'feat/y'); b.put('tests/test_c.py', 'o = 2\n'); b.save('second')
 r = ship(b, '--review-after', SELF)
 check('a second review-after ship is refused while the first is unreviewed', r.returncode == 1 and 'still unreviewed' in r.stderr and first[:8] in r.stderr, r.stderr[-500:])
 rep = b.td / 'late.md'
-paid = lambda text: (rep.write_text(text), sh(b.w, sys.executable, 'scripts/review_after.py', 'paid', str(rep), first))[1]
+def paid(text, **who):
+    rep.write_text(text); return sh(b.w, sys.executable, 'scripts/review_after.py', 'paid', str(rep), first, **who)
 r = paid(f'{first[:8]}\nVerdict: FIX FIRST\n'); check('a review that says FIX FIRST does not close the debt', r.returncode == 1, r.stdout)
+b.g('worktree', 'add', '-q', str(b.td / 'bw'), '-b', 'b/bob', 'main')
+r = sh(b.w, sys.executable, 'scripts/agents.py', 'register', 'bob', '--role', 'builder', '--worktree', str(b.td / 'bw'))
+assert r.returncode == 0, r.stderr
+r = paid(f'{first[:8]}\nVerdict: PASS\n', AGENT_ID='bob'); check('a builder cannot pay a review debt with its own PASS', r.returncode == 1 and 'not a read-only reviewer' in r.stderr, r.stdout + r.stderr)
+r = sh(b.w, sys.executable, 'scripts/agents.py', 'done', 'bob'); b.g('worktree', 'remove', '--force', str(b.td / 'bw'))
+b.g('switch', '-q', '-c', 'feat/pay', 'main')
 r = paid(f'{first[:8]}\nVerdict: PASS\n'); check('a PASS naming the commit closes it', r.returncode == 0, r.stderr); b.save('paid')
+n = (b.w / 'ops/review_debt.csv').read_text().count(',debt,')
+r = ship(b); check('a branch that only pays a debt ships with no flag', r.returncode == 0 and 'SHIPPED' in r.stdout, r.stdout + r.stderr[-600:])
+r = ship(b, '--review-after', SELF)
+check('and never creates a new debt of 0 lines', r.returncode == 0 and (b.w / 'ops/review_debt.csv').read_text().count(',debt,') == n, f"{n} {r.returncode} " + (b.w / 'ops/review_debt.csv').read_text())
+merged(b, 'feat/pay')
+b.g('switch', '-q', '-c', 'feat/z'); b.put('tests/test_d.py', 'd\n'); b.save('third')
 r = ship(b, '--review-after', SELF); check('and the next review-after ship goes', r.returncode == 0 and 'SHIPPED' in r.stdout, r.stdout + r.stderr[-600:])
+third = b.g('rev-parse', 'HEAD~1')
+# a resume looks at the debts again
+other = f'2099-01-01T00:00,feat/other,{"e" * 40},3,debt,,,x'
+b.g('switch', '-q', 'main'); b.add('ops/review_debt.csv', other); b.save('another debt'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/z')
+(b.td / 'gh.py').write_text(STUB)
+r = sh(b.w, 'bash', 'scripts/ship.sh', '--resume', GH=f'python3 {b.td}/gh.py', SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20', PR_REF='feat/z', PR_SHA=b.g('rev-parse', 'HEAD'))
+check('--resume of a review-after ship refuses when another debt has appeared', r.returncode == 1 and 'still unreviewed' in r.stderr, r.stdout + r.stderr[-600:])
+# older than 24 hours: every ship stops, reviewed or not
+b.g('switch', '-q', 'main'); b.put('ops/review_debt.csv', (b.w / 'ops/review_debt.csv').read_text().replace('2099-01-01T00:00', '2026-01-01T00:00')); b.save('old'); b.g('push', '-q', 'origin', 'main')
+b.g('switch', '-q', '-c', 'feat/w'); b.put('code.py', 'a = 3\n'); b.save('reviewed work')
+sha = b.g('rev-parse', 'HEAD'); (b.td / 'rw.md').write_text(f'{sha[:8]}\nVerdict: PASS\n')
+r = sh(b.w, sys.executable, 'scripts/agents.py', 'reviewed', 'feat/w', str(b.td / 'rw.md'), sha); assert r.returncode == 0, r.stderr
+r = ship(b); check('a debt older than 24 hours stops an ordinary reviewed ship and says how to pay it', r.returncode == 1 and 'stops every ship' in r.stderr and 'review_after.py paid' in r.stderr, r.stdout + r.stderr[-600:])
+r = sh(b.w, sys.executable, 'scripts/review_after.py', 'open', '--json')
+try: d = [x for x in json.loads(r.stdout) if x['branch'] == 'feat/other']
+except ValueError: d = []
+check('open --json gives the age and says overdue', bool(d) and d[0]['overdue'] and d[0]['age_hours'] > 24, r.stdout + r.stderr)
 b.put('docs/reviews/late.md', 'edited\n'); b.save('tamper')
 r = sh(b.w, sys.executable, 'scripts/review_after.py', 'status')
 check('a paid row whose saved report was changed counts as unpaid', first[:8] in r.stdout, r.stdout + r.stderr)

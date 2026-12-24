@@ -35,6 +35,11 @@ with reviewed_branch(A, lambda b: (b.put('other.py', 'o = 2\n'), b.put('new_on_m
     check('a merge that throws away what main brought (no diff from the reviewed commit) needs a review', r.returncode != 0 and 'other.py' in r.stderr and 'new_on_main.py' in r.stderr, r.stdout + r.stderr)
 
 
+with reviewed_branch(A, lambda b: b.put('both.py', '1\n2\n3\n4\n5\n6\n7\nmain\n')) as b:
+    r = b.covered()
+    check('the same code file changed on main and on the branch needs a review also when main was never merged here', r.returncode != 0 and 'both.py' in r.stderr, r.stdout + r.stderr)
+
+
 # ---- the ship: an unmergeable pull request, and a red run that never reached a test ----
 STUB = r'''#!/usr/bin/env python3
 import json, os, sys
@@ -62,7 +67,7 @@ if '/actions/runs' in path:
     if 'head_sha=' + 'm' * 40 in path: print(json.dumps({'workflow_runs': [run('push', 'success')]})); sys.exit(0)
     if sc.get('pending'): print(json.dumps({'workflow_runs': [dict(run('pull_request', None), status='in_progress')]})); sys.exit(0)
     if rerun and sc.get('second') and reads('second') >= 2: print(json.dumps({'workflow_runs': [run('pull_request', sc['second'], 2)]})); sys.exit(0)
-    print(json.dumps({'workflow_runs': [run('pull_request', 'failure')]})); sys.exit(0)
+    print(json.dumps({'workflow_runs': [run('pull_request', 'failure', sc.get('att', 1))]})); sys.exit(0)
 print('{}')
 '''
 
@@ -88,5 +93,10 @@ r, calls, secs = ship({'log': 'repo_ci: setup\\nrepo_ci: python3 tests/check_rep
 check('a red test run is never re-run', r.returncode == 1 and 'run rerun' not in calls and 'is RED' in r.stderr, r.stderr[-600:])
 r, calls, secs = ship({'step': 'Run sudo apt-get install -y jq && pip install -r requirements-agent-team.txt', 'log': '', 'second': 'success'})
 check('a failed install step of the static or hooks job counts as setup', r.returncode == 0 and calls.count('run rerun') == 1, r.stderr[-600:])
+
+r, calls, secs = ship({'log': SETUP, 'second': 'success', 'att': 2})
+check('a run already on its second try is not re-run again (a --resume allows no third)', r.returncode == 1 and 'run rerun' not in calls, r.stderr[-600:])
+line = [l for l in (ROOT / '.agent-team.yaml').read_text().splitlines() if l.startswith('test:')]
+check('the test line starts with python3: setup-only detection reads "repo_ci: python3 "', bool(line) and line[0].split()[1] == 'python3', str(line))
 
 print('\n'.join(fails) if fails else 'fast merge ok'); sys.exit(1 if fails else 0)

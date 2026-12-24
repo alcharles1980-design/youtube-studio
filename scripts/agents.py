@@ -17,7 +17,7 @@ A SEPARATE CLONE (another machine, a fresh cloud session, a GitHub runner) does 
 Names come from the AGENT_ID environment variable; every chat has its own id (whoami). An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
 heartbeat, or after a restart of the machine. A convention backed by hooks, not a lock against someone who sets the wrong name on purpose."""
 import collections
-import argparse, contextlib, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
+import argparse, contextlib, csv, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
 
 STALE_MIN = float(os.environ.get('AGENTS_STALE_MIN', '30'))
 SHIP_HOLD_MIN = float(os.environ.get('SHIP_HOLD_MIN', '90'))      # a cut-off ship with an open pull request keeps its turn this long
@@ -36,6 +36,16 @@ APPEND_ONLY_RECORDS = ('ops/fix_rounds.csv', 'ops/review_debt.csv')  # a record 
 # Line files two branches both add to. After a merge of main, main's lines then exactly the branch's own reviewed lines is proof that nothing else
 # was written (scripts/merge_main.sh writes them that way), so no new review is needed for them (Albert, 23 Dec 2026 20:28 ET).
 MERGE_LINES = APPEND_ONLY_RECORDS + ('memory/DECISIONS.md', 'memory/ARCHIVE.md', 'sessions/costs.csv', 'evals/gate_log.csv')
+
+# What may ship with NO review at all, and does not count against the review-after limit (Albert, 23 Dec 2026 about 21:10 ET, question card:
+# records- and docs-only changes ship with no review: "Yes (Recommended)"): record pages, and plain pages under docs/ that no agent loads as
+# instructions. Everything not named here needs a review. docs/SHIPPING.md holds the same lists in words.
+FREE_RECORDS = ('sessions/*', 'memory/*.md', 'ops/*.csv', 'learning/*.md', 'learning/*.jsonl', 'learning/*.txt', 'evals/*.md', 'evals/*.csv',
+                'evals/*.jsonl', 'docs/reviews/*.md', 'content/BOARD.md', 'projects/*/STATE.md')
+FREE_EXT = ('.md', '.json', '.jsonl', '.csv', '.txt')
+NOT_FREE = ('memory/APPROVALS.md', 'learning/LOOP.md', 'evals/README.md', 'evals/golden/*', '*.schema.json')      # approvals and instructions
+INSTRUCTION_DOCS = ('docs/SHIPPING.md', 'docs/CLOUD_CHECKS.md', 'docs/AGENTS_PARALLEL.md', 'docs/redesign/*')
+LOADERS = ('AGENTS.md', '.claude', 'channel', 'continuity', '.agent-team.yaml', 'pipeline', 'scripts', '.github', '.githooks')
 
 
 class Refused(Exception):
@@ -392,19 +402,41 @@ def reviews_path():
     return os.path.join(store(), 'reviews.json')
 
 
-def cmd_reviewed(a):
-    who = os.environ.get('AGENT_ID', '')
-    path = os.path.abspath(a.report)
-    if not os.path.isfile(path): raise Refused(f'no such report file: {path}')
-    commit = git('rev-parse', '-q', '--verify', a.commit + '^{commit}', check=False)
-    if not commit: raise Refused(f'no commit {a.commit} here')
-    text = open(path, errors='replace').read()
-    verdicts = [m.group(0).rstrip() for m in re.finditer(r'(?im)^[ \t#>*_-]*verdict[ \t*_]*:.*$', text)]
-    if not verdicts or any(v != 'Verdict: PASS' for v in verdicts):
-        raise Refused('the report needs the exact line  "Verdict: PASS"  (nothing else on it), and no other verdict line')
-    if 'FIX FIRST' in text or any(int(n) for n in re.findall(r'(?i)REAL findings[ \t*_]*:[ \t*_]*(\d+)', text)):
-        raise Refused('the report also says FIX FIRST or counts REAL findings above 0, so it is not a clean PASS')
-    if commit[:7] not in text: raise Refused(f'the report does not name the commit it reviewed ({commit[:8]})')
+def plain_doc(f, revs):
+    """A page under docs/ that nothing an agent or a program reads names, before or after the change."""
+    if not (f.startswith('docs/') and f.endswith(('.md', '.txt'))) or any(fnmatch.fnmatch(f, p) for p in INSTRUCTION_DOCS): return False
+    return not any(git('grep', '-q', '-F', f.rsplit('/', 1)[1], rev, '--', *LOADERS, check=False) is not None for rev in revs)
+
+
+def review_free(f, old, head):
+    """True when this change of F (OLD..HEAD) needs no review: a record page or a plain doc. Lists that are records of events only grow."""
+    record = any(fnmatch.fnmatch(f, p) for p in FREE_RECORDS) and f.endswith(FREE_EXT)
+    if not (record and not any(fnmatch.fnmatch(f, p) for p in NOT_FREE)) and not plain_doc(f, (old, head)): return False
+    if f == 'memory/DECISIONS.md' or fnmatch.fnmatch(f, 'ops/*.csv'): return appended_only(old, f, head)
+    return True
+
+
+def paid_path():
+    return os.path.join(store(), 'paid.json')      # {commit: sha256 of the report}: written only by  review_after.py paid
+
+
+def unrecorded_payment(base, head):
+    """-> the commit of a "paid" row added since BASE that  review_after.py paid  did not record here, or ''."""
+    was, have = set(file_lines(base, 'ops/review_debt.csv')), read_json(paid_path(), {})
+    for r in csv.reader(l for l in file_lines(head, 'ops/review_debt.csv') if l not in was):
+        if len(r) == 8 and r[4] == 'paid' and have.get(r[2]) != r[6]: return r[2]
+    return ''
+
+
+def only_free(head='HEAD'):
+    """True when everything HEAD changes against main needs no review (and there is something)."""
+    base = git('merge-base', head, main_ref(), check=False)
+    files = changed(base, head) if base else []
+    return bool(files) and all(review_free(f, base, head) for f in files) and not unrecorded_payment(base, head)
+
+
+def not_your_own(who):
+    """Refuses when the one recording a verdict is not an independent reader: a builder, a writer, or the chat of a builder's folder."""
     with registry(write=False) as reg: pass
     row = reg['agents'].get(who)
     why = as_sub_agent(reg, who) if not row else ''
@@ -420,6 +452,22 @@ def cmd_reviewed(a):
             if is_sub_agent(boss) and 'review' not in boss['role'].lower():
                 raise Refused(f'{who} was started by {starter} ({boss["role"]}): that is a review of its starter\'s own work')
     elif who and live_agents(reg) and not may_act(reg, who): raise Refused(f'{who} is not registered and is not this chat: nobody records a review of their own work')
+
+
+def cmd_reviewed(a):
+    who = os.environ.get('AGENT_ID', '')
+    path = os.path.abspath(a.report)
+    if not os.path.isfile(path): raise Refused(f'no such report file: {path}')
+    commit = git('rev-parse', '-q', '--verify', a.commit + '^{commit}', check=False)
+    if not commit: raise Refused(f'no commit {a.commit} here')
+    text = open(path, errors='replace').read()
+    verdicts = [m.group(0).rstrip() for m in re.finditer(r'(?im)^[ \t#>*_-]*verdict[ \t*_]*:.*$', text)]
+    if not verdicts or any(v != 'Verdict: PASS' for v in verdicts):
+        raise Refused('the report needs the exact line  "Verdict: PASS"  (nothing else on it), and no other verdict line')
+    if 'FIX FIRST' in text or any(int(n) for n in re.findall(r'(?i)REAL findings[ \t*_]*:[ \t*_]*(\d+)', text)):
+        raise Refused('the report also says FIX FIRST or counts REAL findings above 0, so it is not a clean PASS')
+    if commit[:7] not in text: raise Refused(f'the report does not name the commit it reviewed ({commit[:8]})')
+    not_your_own(who)
     with registry(write=False):
         all_ = read_json(reviews_path(), {})
         all_[a.branch] = {'report': path, 'sha256': sha256(path), 'commit': commit, 'by': whoami(), 'at': time.time()}
@@ -489,6 +537,7 @@ def review_problem(branch, head='HEAD'):
     "Yes, skip it (Recommended)"); GitHub's tests on the merged result are still required (scripts/ship.sh)."""
     rec = read_json(reviews_path(), {}).get(branch)
     how = f'python3 scripts/agents.py reviewed {branch} <report> <commit>'
+    if only_free(head): return ''      # records and plain docs only
     if not rec: return f'no fresh review is recorded for {branch}: have a fresh agent review it, then  {how}'
     if not os.path.isfile(rec['report']) or sha256(rec['report']) != rec['sha256']:
         return f'the review report {rec["report"]} is gone or was changed after it was recorded: no fresh review'
@@ -516,6 +565,11 @@ def review_problem(branch, head='HEAD'):
             if f in mine:
                 if blob(old, f) != blob(merged, f) or blob(head, f) != blob(merged, f): both.append(f)
             elif blob(head, f) != blob(merged, f): newer.append(f)
+    # What main changed that the branch does not hold yet: GitHub would merge the two, so the same file on both sides needs a review all the same.
+    tip = git('rev-parse', '-q', '--verify', main + '^{commit}', check=False)
+    if base and merged and tip and tip != merged:
+        mine = set(changed(base, old))
+        both += [f for f in changed(merged, tip) if f in mine and f not in both and not is_record(f) and f not in MERGE_LINES and blob(old, f) != blob(tip, f)]
     why = []
     if newer: why.append(f'code changed after the reviewed commit {old[:8]}: {", ".join(newer[:6])}')
     if both: why.append(f'changed both on main and on this branch since the review: {", ".join(both[:6])}')

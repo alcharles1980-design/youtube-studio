@@ -16,6 +16,8 @@ case "${1:-start}" in
     fi
     CLAUDE_PROJECT_DIR="$ROOT" bash "$ROOT/.claude/hooks/session-start.sh"
     command -v python3 >/dev/null && python3 "$ROOT/scripts/check_feeds.py" 2>/dev/null | grep -Ev '^(OK|SKIP)' || true
+    # reviews owed after a review-after ship (count and age): a debt older than 24 hours stops every ship
+    if [ -f "$ROOT/scripts/review_after.py" ]; then echo "=== reviews owed (python3 scripts/review_after.py status) ==="; timeout 30 python3 "$ROOT/scripts/review_after.py" status 2>&1 | head -n 8; fi
     # the project manager's check: printed, never blocking (exit 1 = a REAL finding for the main chat to route)
     if [ -f "$ROOT/scripts/pm.py" ]; then echo "=== python3 scripts/pm.py check ==="; timeout 90 python3 "$ROOT/scripts/pm.py" check 2>&1 | head -n 30; echo "(pm.py check exit: ${PIPESTATUS[0]}; printed, not blocking)"; fi
     ;;

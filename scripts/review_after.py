@@ -3,37 +3,31 @@
 
   bash scripts/ship.sh "<title>" --review-after "<what you checked yourself>"     the only way to ship one
   python3 scripts/review_after.py check [--base REF]                             may this branch ship that way? (writes nothing)
-  python3 scripts/review_after.py status                                         what is still waiting for its review
+  python3 scripts/review_after.py status | open [--json]                         what is still waiting for its review, and how old (writes nothing)
+  python3 scripts/review_after.py overdue                                        exit 1 when a debt is older than 24 hours (scripts/ship.sh asks)
   python3 scripts/review_after.py paid REPORT COMMIT                             the fresh review of COMMIT, done after the merge; then commit and ship
+                                                                                 (refused for a builder: the same rule as  agents.py reviewed)
 
-Allowed only when: at most 60 changed lines outside record pages; no file of money, render, voice, publish or upload code, and none of the checks
-themselves (lists below); no line removed from a test; and no earlier review-after ship still unreviewed. A debt is paid by a report that names the
-commit and has the exact line "Verdict: PASS". Findings are fixed forward; the debt stays open until a report says PASS.
+Everything is REVIEW FIRST unless it is on the short allow list: a NEW test file (tests/test_*.py), a plain page under docs/ that nothing loads as
+instructions, a named read-only reporter (REPORTERS). At most 60 changed lines outside record pages, and no earlier review-after ship still
+unreviewed. A debt is paid by a report that names the commit and has the exact line "Verdict: PASS". Findings are fixed forward; the debt stays
+open until a report says PASS. A debt older than 24 hours stops every ship until it is paid.
 The record is ops/review_debt.csv (append-only)."""
-import argparse, csv, fnmatch, hashlib, io, pathlib, re, subprocess, sys
+import argparse, csv, datetime, fnmatch, hashlib, io, json, os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import agents
+import clock
 
 LOG, REVIEWS = 'ops/review_debt.csv', 'docs/reviews'
 COLS = ['date', 'branch', 'commit', 'lines', 'event', 'report', 'sha256', 'note']
 MAX_LINES = 60
-# Review FIRST, always. A pattern's * also crosses "/".
-REVIEW_FIRST = {
-    'money, paid jobs, render, voice, pictures or publishing code': (
-        'pipeline/paidjob.py', 'pipeline/spend_guard.py', 'pipeline/qa/spend.py', 'pipeline/cloud_checks.py', 'pipeline/cloudjobs/*', 'pipeline/render/*',
-        'pipeline/imagery/*', 'pipeline/voice/*', 'pipeline/tts/*', 'pipeline/thumbnail/*', 'pipeline/publish/*', 'pipeline/cf_image.py',
-        'pipeline/kie_client.py', 'pipeline/hf_*', 'scripts/deliver.py', 'scripts/export_video.py', 'scripts/media_prune.py', 'scripts/sync_voice.sh',
-        'scripts/tooling_spend.py'),
-    'approvals, brakes, decisions or rules': (
-        'scripts/approve.py', 'scripts/engine.py', 'ops/*', 'memory/APPROVALS.md', 'content/*/status.md', 'channel/*', '*.schema.json'),
-    'the checks that judge a change': (
-        '.githooks/*', '.github/*', '.claude/*', '.agent-team.yaml', '.gitattributes', 'requirements*.txt', 'scripts/ship.sh', 'scripts/ship_state.jq',
-        'scripts/ship_train.sh', 'scripts/merge_main.*', 'scripts/review_after.py', 'scripts/review.py', 'scripts/agents.py', 'scripts/fix_rounds.py',
-        'scripts/failfirst.py', 'scripts/evidence_lint.py', 'scripts/ids.py', 'scripts/ci_shards.py', 'scripts/repo_ci.sh', 'scripts/fingerprint.sh',
-        'scripts/session.sh', 'scripts/handoff_check.py', 'scripts/tempcap.py', 'tests/check_repo.py', 'tests/tree_guard.py', 'tests/*.txt'),
-}
+MAX_HOURS = 24
+# The short ALLOW list (with NEW test files and plain docs). Every other file is review first. A program is added here by name, only when it
+# only reads and reports and nothing uses its answer to let a change through.
+REPORTERS = ('scripts/metrics.py',)
+NEW_TEST = re.compile(r'tests/test_[A-Za-z0-9_]+\.py')
 # Whatever its path: code that can spend or send something out (read in the whole file, before and after the change).
 SENDS = re.compile(r'upload_file|upload_folder|upload_large_folder|\bHfApi\b|run_job|run_uv_job|create_commit|\bpaidjob\b|videos\(\)|thumbnails\(\)'
                    r'|requests\.(post|put|patch|delete)\b|\burlopen\(|netlify|kie\.ai|\bcurl\b[^\n]*(-X ?(POST|PUT|PATCH|DELETE)|--data|-d |-F )|\bgit push\b')
@@ -74,20 +68,61 @@ def report_problem(text, commit):
 def open_debts(branch, main='origin/main'):
     """Debts not yet reviewed: every one on main, and every one in this copy that belongs to another branch."""
     on_main, here = rows(main), rows()
-    paid = {r['commit'] for r in on_main + here if r['event'] == 'paid' and paid_ok(r, main)}
+    stored = agents.read_json(agents.paid_path(), {})
+    said = on_main + [r for r in here if r not in on_main and stored.get(r['commit']) == r['sha256']]      # a hand-written "paid" row closes nothing
+    paid = {r['commit'] for r in said if r['event'] == 'paid' and paid_ok(r, main)}
     debts = [r for r in on_main if r['event'] == 'debt'] + [r for r in here if r['event'] == 'debt' and r not in on_main and r['branch'] != branch]
     return [r for r in debts if r['commit'] not in paid]
+
+
+def age_hours(r):
+    try: t = datetime.datetime.fromisoformat(r['date'])
+    except ValueError: return float(MAX_HOURS + 1)      # a date nobody can read is not young
+    return (clock.now() - (t if t.tzinfo else t.replace(tzinfo=clock.TZ))).total_seconds() / 3600
+
+
+def listing(main='origin/main'):
+    return [dict(branch=r['branch'], commit=r['commit'], lines=int(r['lines'] or 0), date=r['date'], age_hours=round(age_hours(r), 1),
+                 overdue=age_hours(r) > MAX_HOURS, note=r['note']) for r in open_debts(None, main)]
+
+
+def pay_command(commit):
+    return f'have a fresh agent review {commit[:8]}, then  python3 scripts/review_after.py paid <report> {commit[:8]}  and ship that commit'
+
+
+def overdue(main='origin/main'):
+    """-> '' or why no ship may go: a debt is older than 24 hours. The ship that only carries a payment (and other records) still goes."""
+    late = [d for d in listing(main) if d['overdue']]
+    if not late: return ''
+    was = rows(main)
+    if any(r['event'] == 'paid' and r not in was for r in rows()) and agents.only_free('HEAD'): return ''
+    return (f'a review owed for more than {MAX_HOURS} hours stops every ship: '
+            + '; '.join(f'{d["branch"]} {d["commit"][:8]} ({d["age_hours"]:.0f} h old): {pay_command(d["commit"])}' for d in late[:4]))
 
 
 def counted(base, head):
     """-> (changed lines, the code files) between BASE and HEAD, record pages left out."""
     n, files = 0, []
-    for l in (git('diff', '--numstat', '--no-renames', base, head) or '').splitlines():
+    for l in (git('diff', '--numstat', '-z', '--no-renames', base, head) or '').split('\0'):      # -z: a name is never quoted
+        if not l.strip(): continue
         added, gone, f = l.split('\t', 2)
-        if agents.is_record(f) or f == LOG: continue
+        if f == LOG:
+            if not agents.appended_only(base, f, head): raise agents.Refused(f'{LOG}: a line was removed or changed')
+            continue
+        if agents.review_free(f, base, head): continue      # records and plain docs need no review, so they are not counted
         if added == '-': raise agents.Refused(f'{f} is a binary file: review first')
         files.append((f, int(added), int(gone))); n += int(added) + int(gone)
     return n, files
+
+
+def refused_file(f, start, head):
+    """-> why F is review first, or ''."""
+    if NEW_TEST.fullmatch(f) and git('cat-file', '-e', f'{start}:{f}', check=False) is None: pass
+    elif f.startswith('tests/'): return f'{f}: only a NEW test file may ship before its review (an added line can switch a test off)'
+    elif f not in REPORTERS: return f'{f} is not on the short list of files that may ship before review'
+    for rev in (start, head):
+        if SENDS.search(git('show', f'{rev}:{f}', check=False) or ''): return f'{f} holds code that can spend or send something out'
+    return ''
 
 
 def problem(branch, base='origin/main', head='HEAD'):
@@ -96,15 +131,7 @@ def problem(branch, base='origin/main', head='HEAD'):
     n, files = counted(start, head)
     why = []
     if n > MAX_LINES: why.append(f'{n} changed lines, over the limit of {MAX_LINES}')
-    for f, _added, gone in files:
-        hit = next((k for k, pats in REVIEW_FIRST.items() if any(fnmatch.fnmatch(f, p) for p in pats)), None)
-        if hit: why.append(f'{f} is {hit}'); continue
-        if f.startswith('tests/'):
-            if gone: why.append(f'{f}: lines were removed from a test')
-            continue
-        if f.endswith(('.py', '.sh', '.js', '.jq')) or '.' not in f.rsplit('/', 1)[-1]:
-            for rev in (start, head):
-                if SENDS.search(git('show', f'{rev}:{f}', check=False) or ''): why.append(f'{f} holds code that can spend or send something out'); break
+    why += [w for w in (refused_file(f, start, head) for f, _a, _g in files) if w]
     debts = open_debts(branch, base)
     if debts: why.append('an earlier review-after ship is still unreviewed: ' + ', '.join(f'{r["branch"]} {r["commit"][:8]}' for r in debts[:4])
                          + ' (have it reviewed, then  python3 scripts/review_after.py paid <report> <commit>)')
@@ -117,15 +144,15 @@ def write(all_rows):
 
 
 def today():
-    import clock
-    return clock.today().isoformat()
+    return clock.now().isoformat(timespec='minutes')
 
 
 def record(branch, commit, note, base='origin/main'):
     """One debt row for COMMIT. A row of this same branch that never reached main is replaced: the review is of what ships."""
     on_main = rows(base)
-    keep = [r for r in rows() if not (r['event'] == 'debt' and r['branch'] == branch and r not in on_main)]
     n, _ = counted(git('merge-base', base, commit).strip(), commit)
+    if not n: return      # records and payments only: nothing is owed
+    keep = [r for r in rows() if not (r['event'] == 'debt' and r['branch'] == branch and r not in on_main)]
     keep.append(dict(date=today(), branch=branch, commit=commit, lines=str(n), event='debt', report='', sha256='', note=' '.join(note.split())))
     write(keep)
 
@@ -134,6 +161,7 @@ def paid(report, commit):
     full = (git('rev-parse', '-q', '--verify', commit + '^{commit}', check=False) or '').strip()
     have = [r for r in rows() + rows('origin/main') if r['event'] == 'debt' and full and r['commit'] == full]
     if not have: raise agents.Refused(f'no review debt is recorded for {commit} (python3 scripts/review_after.py status)')
+    agents.not_your_own(os.environ.get('AGENT_ID', ''))      # the same rule as  agents.py reviewed
     src = pathlib.Path(report)
     if not src.is_file(): raise agents.Refused(f'no such report: {report}')
     why = report_problem(src.read_text(errors='replace'), full)
@@ -144,19 +172,25 @@ def paid(report, commit):
     kept = rows()
     kept += [r for r in have[:1] if r not in kept]
     write(kept + [dict(date=today(), branch=have[0]['branch'], commit=full, lines=have[0]['lines'], event='paid', report=f'{REVIEWS}/{src.name}', sha256=agents.sha256(str(dest)), note='')])
+    with agents.registry(write=False):
+        stored = agents.read_json(agents.paid_path(), {}); stored[full] = agents.sha256(str(dest)); agents.write_json(agents.paid_path(), stored)
     print(f'review debt of {full[:8]} paid: commit {LOG} and {REVIEWS}/{src.name}')
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=['check', 'record', 'status', 'paid']); ap.add_argument('args', nargs='*')
-    ap.add_argument('--base', default='origin/main'); ap.add_argument('--branch')
+    ap.add_argument('cmd', choices=['check', 'record', 'status', 'open', 'overdue', 'paid']); ap.add_argument('args', nargs='*')
+    ap.add_argument('--base', default='origin/main'); ap.add_argument('--branch'); ap.add_argument('--json', action='store_true')
     a = ap.parse_args(argv)
     try:
         branch = a.branch or git('branch', '--show-current').strip()
         if a.cmd == 'check':
             why = problem(branch, a.base)
             print(f'review-after: REFUSED: {why}' if why else 'review-after: allowed'); return 1 if why else 0
+        if a.cmd == 'overdue':
+            why = overdue(a.base)
+            if why: print(f'review-after: REFUSED: {why}')
+            return 1 if why else 0
         if a.cmd == 'record':
             if len(a.args) != 2 or len(a.args[1].split()) < 5: raise agents.Refused('record COMMIT "<what you checked yourself, at least five words>"')
             record(branch, a.args[0], a.args[1], a.base)
@@ -164,8 +198,9 @@ def main(argv=None):
             if len(a.args) != 2: raise agents.Refused('paid REPORT COMMIT')
             paid(*a.args)
         else:
-            d = open_debts(None, a.base)
-            print('\n'.join(f'UNREVIEWED {r["date"]} {r["branch"]} {r["commit"][:8]} ({r["lines"]} lines): {r["note"]}' for r in d) or 'no review is owed')
+            d = listing(a.base)
+            if a.json: print(json.dumps(d)); return 0
+            print('\n'.join(f'UNREVIEWED {"OVERDUE " if r["overdue"] else ""}{r["age_hours"]:.0f} h old: {r["branch"]} {r["commit"][:8]} ({r["lines"]} lines): {r["note"]}' for r in d) or 'no review is owed')
     except agents.Refused as e:
         print(f'review-after: REFUSED: {e}', file=sys.stderr); return 1
     return 0

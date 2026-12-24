@@ -28,6 +28,7 @@ elif 'branch=main' in path: print(json.dumps({'workflow_runs': [run('push', True
 elif 'head_sha=' in path:
     sha = path.split('head_sha=')[1].split('&')[0]
     red = git(bare, 'cat-file', '-e', sha + ':BROKEN').returncode == 0
+    if os.path.exists(d + '/red_after') and git(bare, 'rev-parse', 'main').stdout.strip() == sha: red = True      # main's own run, after the merge
     print(json.dumps({'workflow_runs': [run('pull_request', red), run('push', red)]}))
 else: print('{}')
 '''
@@ -88,5 +89,16 @@ b.close()
 b = make({'f/one': {'one.py': '1\n'}, 'f/two': {'two.py': '2\n'}}); (b.td / 'stub/main_red').write_text('1')
 r, calls = train(b, 'f/one', 'f/two')
 check('a red main stops the train at once, with no splitting', r.returncode == 1 and 'main is RED' in r.stderr and 'splitting' not in r.stderr and '/merge' not in calls, r.stdout + r.stderr[-900:])
+b.close()
+# main red AFTER the merge: the branches are on main and are said to be
+b = make({'f/one': {'one.py': '1\n'}, 'f/two': {'two.py': '2\n'}}); (b.td / 'stub/red_after').write_text('1')
+r, calls = train(b, 'f/one', 'f/two')
+check('a train that merged and then saw main red says it is merged', r.returncode == 1 and 'MERGED (on main: f/one f/two)' in r.stderr and 'splitting' not in r.stderr, r.stdout + r.stderr[-900:])
+b.close()
+# a failed push of the id claims is not the branches' fault: no splitting, nobody blamed
+b = make({'f/one': {'one.py': '1\n'}, 'f/two': {'two.py': '2\n'}})
+b.put('scripts/ids.py', 'import sys\nsys.exit(1 if "--push" in sys.argv else 0)\n'); b.save('ids'); b.g('push', '-q', 'origin', 'main')
+r, calls = train(b, 'f/one', 'f/two')
+check('a network failure in a local check blames no branch', r.returncode == 1 and 'splitting' not in r.stderr and 'BREAKS' not in r.stderr, r.stdout + r.stderr[-900:])
 b.close()
 print('\n'.join(fails) if fails else 'ship train ok'); sys.exit(1 if fails else 0)
