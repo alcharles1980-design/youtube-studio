@@ -11,3 +11,4 @@ status: [scripts/status_now.py, scripts/progress.py, scripts/watchdog.py, script
 heavy-jobs: [pipeline/render/engine/heavylock.py, scripts/tempcap.py]
 picture-cache: [pipeline/render/engine/media_cache.py, tests/test_media_cache.py, docs/MEDIA_CACHE.md]
 review-learning: [scripts/review_findings.py, scripts/review_stats.py, scripts/kb.py, ops/review_findings/*, tests/test_review_findings.py, tests/test_kb.py]
+cloud-checks: [pipeline/cloud_checks.py, pipeline/cloudjobs/run_check.py, tests/test_cloud_checks.py, docs/CLOUD_CHECKS.md]
