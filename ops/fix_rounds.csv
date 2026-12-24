@@ -43,3 +43,7 @@ date,area,event,real,findings,source,sha
 2026-12-23,picture-cache,review,0,,docs/reviews/pcache_review5.md,c8c917aacf271abc330937ab1d879452fd3ad639f27e15cbfdfd2b3fb66a0194
 2026-12-23,picture-cache,review,0,,docs/reviews/picture-cache.review.md,2c98376d75b2197e647eeae6db0133df5b10b15f417796001138e32a5b7162db
 2026-12-23,picture-cache,redesign,,,docs/redesign/picture-cache.md,73217c07e55be225e69bed884d2d295d7593f8d589667c224c698a8e04a6d05f
+2026-12-24,status,review,5,L1;L2;L3;L4;L5,docs/reviews/ladder_review1.md,550a6f578db776cd8231867649b1b2b26edc5ec1e749e1127da1d4c6f8c83f43
+2026-12-24,status,review,4,M1;M2;M3;M4,docs/reviews/ladder_review2.md,f4c6bd9367f209297d86e6b4384fbf47f981b2b2e6934261136854fd6e79556c
+2026-12-24,status,review,2,N1;N2,docs/reviews/ladder_review3.md,00272c5faaf3f95539d884e7581c26467300219e8fe116a6b3124125acddf0c4
+2026-12-24,status,review,0,,docs/reviews/ladder_review4.md,7e2eb778a20ddad854f93b6171391e244e363778aeb79f2a3e7316c4eea5b1a5
