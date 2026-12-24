@@ -62,9 +62,9 @@ runs = [] if w == 'none' else [run]
 print(json.dumps(dict(total_count=len(runs), workflow_runs=runs)))
 '''
 
-CODE = 'def big(n):\n    if n > 10:\n        return "big"\n    return "small"\n'
+CODE = 'def big(n):\n    if n < 0:\n        raise ValueError(n)\n    if n > 10:\n        return "big"\n    return "small"\n'
 WEAK = 'import sys\nsys.path.insert(0, "pipeline")\nimport shape\nif __name__ == "__main__":\n    assert shape.big(50) == "big"\n'
-STRONG = WEAK + '    assert shape.big(10) == "small"\n'
+STRONG = WEAK + '    assert shape.big(10) == "small"\n    try: shape.big(-1); raise SystemExit(1)\n    except ValueError: pass\n'
 
 
 def expect(c, m):
@@ -170,7 +170,8 @@ def test_preflight_and_report_format():
 def test_a_weak_test_is_not_ready_and_the_fix_is_ready():
     B = Box(); weak = B.commit({'pipeline/shape.py': CODE, 'tests/test_shape.py': WEAK})
     rc, out = B.run(weak); got = sorted((f['check'], f['line']) for f in B.report(weak)['findings'])
-    expect(rc == 1 and '\nnot ready: ' in out and got == [('mutation', 4)] and 'passed review' not in out, f'the untried "small" return survives: rc {rc} {got}: {out[-1500:]}')
+    expect(rc == 1 and '\nnot ready: ' in out and got == [('mutation', 3)] and 'passed review' not in out, f'the untried raise survives and blocks: rc {rc} {got}: {out[-1500:]}')
+    expect(('returns None', 6) in [(f['what'], f['line']) for f in B.report(weak)['listed']], f'the untried "small" return is listed, not blocking: {B.report(weak)["listed"]}')
     strong = B.commit({'pipeline/shape.py': CODE, 'tests/test_shape.py': STRONG})
     rc, out = B.run(strong); expect(rc == 0 and out.rstrip().endswith('ready for review'), f'rc {rc}: {out[-1500:]}')
     n = B.jobs()
