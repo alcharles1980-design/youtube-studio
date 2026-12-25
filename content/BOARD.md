@@ -70,7 +70,6 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 14 Dec 2026] (economy-news-lane) Economy news: add a fast lane for it, or drop it for now? [blocks: later]
 - [not asked yet; raised 14 Dec 2026] (feed-health-alert) The weekly feed-health alert has never run. Run it once to prove it reaches your phone, or drop the promise? [blocks: later]
 - [not asked yet; raised 14 Dec 2026] (freeze-process-changes) Freeze changes to the process while a video is between its script review and its render, except a correction you state? [blocks: later]
-- [not asked yet; raised 14 Dec 2026] (full-check-before-push) Run the full check before every upload of changes to GitHub, at about 40 to 100 seconds each time? [blocks: later]
 - [not asked yet; raised 14 Dec 2026] (gate-order-wording) May we update your 13 Dec wording of the gate order in .claude/CLAUDE.md to match the opening-test-first order of 14 Dec (the opening test straight after the script review)? [blocks: later]
 - [not asked yet; raised 14 Dec 2026] (github-checks-plan) Pay for the GitHub plan that makes GitHub itself refuse a change when the automatic checks fail, or rely on our own script that waits for the checks before letting a change in? [blocks: later]
 - [not asked yet; raised 14 Dec 2026] (helper-tools-go-ahead) One go-ahead for the helper tools now being built: a review launcher, a script that lets a change in only when the automatic checks pass, an approval recorder, state pages written by a script, a guard on paid jobs? [blocks: later]
