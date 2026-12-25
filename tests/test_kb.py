@@ -1011,15 +1011,18 @@ def test_finding_session_start(t):
     (d / 'scripts/kb.py').write_text(stub)
     r = start()
     ok(r.returncode == 0 and 'already learned' in r.stdout and not (d / 'asked').exists(), f'nothing changed, kb.py is not asked: {r.stdout} {r.stderr}')
-    for n in ('content/a.md', 'docs/1.md', 'docs/2.md', 'docs/3.md', 'docs/4.md', 'pipeline/5.py', 'scripts/6.py'):
+    for n in ('content/a.md', '.githooks/h', 'docs/1.md', 'docs/2.md', 'pipeline/3.py', 'scripts/4.py', 'scripts/5.py'):
         (d / n).parent.mkdir(exist_ok=True); (d / n).write_text('x\n')
-    git('add', 'content', 'docs', 'pipeline', 'scripts/6.py'); git('commit', '-q', '-m', 'change')
+    git('add', 'content', '.githooks', 'docs', 'pipeline', 'scripts/4.py', 'scripts/5.py'); git('commit', '-q', '-m', 'change')
     r = start(); asked = (d / 'asked').read_text() if (d / 'asked').exists() else ''
-    ok(asked == 'for docs/1.md docs/2.md docs/3.md docs/4.md pipeline/5.py --n 3', f'the first five changed code and page files are asked about: {asked!r}')
+    ok(asked == 'for .githooks/h docs/1.md docs/2.md pipeline/3.py scripts/4.py --n 3', f'the first five changed code and page files are asked about: {asked!r}')
     ok(r.returncode == 0 and 'line 29' in r.stdout and 'line 30' not in r.stdout, f'thirty lines at most: {r.stdout[-200:]}')
-    (d / 'scripts/kb.py').write_text('import sys\nsys.exit(3)\n')
+    (d / 'scripts/kb.py').write_text('import sys\nprint("kb broke", file=sys.stderr)\nsys.exit(3)\n')
     r = start()
-    ok(r.returncode == 0, f'a kb.py that fails blocks nothing: {r.returncode} {r.stderr}')
+    ok(r.returncode == 0 and 'kb broke' in r.stdout, f'a kb.py that fails blocks nothing, and what it said is shown: {r.returncode} {r.stdout[-200:]} {r.stderr}')
+    git('update-ref', '-d', 'refs/remotes/origin/main'); r = start()
+    ok(r.returncode == 0 and 'fatal' not in r.stdout + r.stderr, f'no origin/main: nothing changed, and no git error: {r.stderr[-200:]}')
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD~1')
     (d / 'scripts/kb.py').write_text('import time\ntime.sleep(45)\nprint("too late", flush=True)\n')
     r = start()
     ok(r.returncode == 0 and 'too late' not in r.stdout, f'a kb.py that hangs is stopped at 30 s: {r.stdout[-200:]}')
@@ -1124,9 +1127,10 @@ def test_finding_table_fields(tmp):
     records, rep = kb.load(d); by = {r['id']: r for r in records}
     ok(not rep['problems'], f'reads whole (an inbox row may have no date; a plain line that begins like a heading is none): {rep["problems"]}')
     held = lambda *ids: [by[i]['held'] for i in ids if i in by]
-    ok(held('pl:PL\x31', 'pl:PL\x32', 'pl:PL\x33') == ['check', 'rule', 'unknown'], f'pilot: {held("pl:PL1", "pl:PL2", "pl:PL3")}')
-    ok(by['pl:PL\x33']['more'] == '', f'nothing more to say is empty: {by["pl:PL3"]["more"]!r}')
-    ok(held('sf:F\x31', 'sf:F\x32') == ['rule', 'unknown'], f'flaws: {held("sf:F1", "sf:F2")}')
+    pl = ('pl:PL\x31', 'pl:PL\x32', 'pl:PL\x33'); got = held(*pl)
+    ok(got == ['check', 'rule', 'unknown'], f'pilot: {got}')
+    ok(by['pl:PL\x33']['more'] == '', f'nothing more to say is empty: {by[pl[2]]["more"]!r}')
+    got = held('sf:F\x31', 'sf:F\x32'); ok(got == ['rule', 'unknown'], f'flaws: {got}')
     got = [(by[f'pb:P{i}']['held'], by[f'pb:P{i}']['seen'], by[f'pb:P{i}']['recur']) for i in (2, 3, 4, 5)]
     ok(got == [('tool', 1, ''), ('tool', 3, ''), ('nothing', 2, 'times: many'), ('unknown', 1, '')], f'register: {got}')
     ok(held('rf:b_review1:a', 'rf:b_review1:b', 'rf:b_review1:c') == ['check', 'rule', 'unknown'], 'ledger: held by its prevention')
