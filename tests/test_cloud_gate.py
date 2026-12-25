@@ -925,6 +925,9 @@ def test_again_of_the_suite_is_narrow_and_once():
         with patched(H, suite_in_shards=suite), H.on(), patched(g, POLL=0.3), contextlib.redirect_stdout(io.StringIO()) as buf: g.main([H.sha, '--wait', '1'], api=object())
         out = buf.getvalue()
         expect(len(calls) == 1 and str(exc) in out and 'UnboundLocalError' not in out, f'a refused suite is asked once and keeps its words: {len(calls)} {out}')
+        H = Hub(**GOOD)
+        with patched(H, suite_in_shards=suite): code, out = H.gate()
+        expect(str(exc) in out and 'UnboundLocalError' not in out, f'also when the gate ends after that one call: {out}')
 
 
 def test_live_jobs_and_owed_costs():
@@ -972,6 +975,11 @@ def test_refusals_keep_their_words():
 def test_report_lines_say_only_what_is_so():
     rows = [row(0)]; state, t = g.judge_rows(rows, {0: dict(i=0, end='STILL GREEN', test='', why='')}, {})
     expect(t[0][2] == '', f'a single row on its line needs no number: {t}')
+    bare = g.write_table(dict(sha='c' * 40, base='b' * 40, out=tmp('ys_gate_out_')), [], [], 'PASS')[0].read_text()
+    expect('\n\n\n' not in bare, f'table file: no notes, no empty line for them: {bare!r}')
+    H = Hub(**GOOD)
+    with patched(g, ROWS_PER_JOB=1, MAX_JOBS=2): code, out = H.gate()
+    expect(sum(a['mode'] == 'guards' for a in H.asked) == 5, f'the guard table has its own, larger number of machines than the other parts: {[a["check"] for a in H.asked]}')
     H = Hub(**GOOD); code, out = H.gate()
     expect('10 times; times: ' in out and 'NOT COVERED' not in out, f'part d: nothing not covered, nothing said of it: {out}')
     S = Scratch(); c = S.commit({'tests/test_quiet.py': 'def test_a():\n    pass\n\nif __name__ == "__main__": test_a()\n'}); git(S.r, 'push', '-q', 'origin', 'work')
@@ -1001,8 +1009,10 @@ def test_the_job_keeps_and_marks_the_right_runs():
     expect(len(n) == 2 and got[0]['end'] == 'NOT RUN', f'after a cut run no other is started: {len(n)} {got}')
     run = m.Run(d, time.time() + 600, dict(os.environ))
     def late(*a, **k): run.deadline = time.time() + 2; return 0, ''
-    run.sh = late; got = m.run_guards(run, r, dict(rows=[edit(0, 'n > 10', 'False', ['tests/test_a.py'])]))
-    expect([x['end'] for x in got] == ['STILL GREEN'], f'a run that ended well just before the job\'s end has its answer: {got}')
+    asked = []
+    def late_(*a, **k): asked.append(1); return late()
+    run.sh = late_; got = m.run_guards(run, r, dict(rows=[edit(0, 'n > 10', 'False', ['tests/test_a.py'])]))
+    expect(len(asked) == 2 and [x['end'] for x in got] == ['STILL GREEN'], f'a run that ended well just before the job\'s end has its answer: {got}')
     run, n = counted([(None, ''), ok, ok, ok]); got = m.run_guards(run, r, dict(rows=two))
     expect([x['end'] for x in got] == ['STILL GREEN'] * 2 and len(n) == 4, f'a test that runs past its own limit on the unchanged commit is red there: left out and not run again: {len(n)} {got}')
 
