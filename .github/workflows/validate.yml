@@ -67,6 +67,9 @@ jobs:
       - name: Repo's own tests (from .agent-team.yaml; this job's share of the files)
         env:
           SHARD: ${{ matrix.shard }}
+          # 25 Dec 2026: tests/test_c9_clean_tree.py alone took 439 to 505 s here and then passed 600 s four runs in a row on one branch (it runs every
+          # check of the repo in a clean copy; about 244 s on an idle 2-CPU box). One test file's limit only: the job's own limit above still stops a hang.
+          CHECK_REPO_TEST_LIMIT: 900
         run: CHECK_REPO_SHARD="$SHARD/$SHARDS" CHECK_REPO_SHARD_OUT="$RUNNER_TEMP/shard-$SHARD.json" bash scripts/repo_ci.sh
       - uses: actions/upload-artifact@v6
         with:
