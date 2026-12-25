@@ -1100,13 +1100,17 @@ def test_finding_table_lines(t):
     rows = list(kb.table_rows('| id | flaw | right | check |\n|---|---|---|---|\n| F\x31 | a | b |\n| F\x32 |\n| F\x33 | a | b | c | | e |\n', bad, 'flaws', loose))
     ok([r['right'] for r in rows] == ['b', ''] and len(bad) == 1 and '1 cells' in bad[0], f'a short loose row keeps its cells, one cell is a fault: {rows} {bad}')
     ok(rows[-1].get('~rest') == 'b | c | e', f'empty further cells are not listed: {rows[-1]}')
+    for text, faults, what in ((head.replace('|---|---|---|', '|---|---|---|\t'), 0, 'a tab after the line under a header'), ('  | zzz |\n  |---|\n  | 1 |\n   \n', 1, 'a line of spaces after a table is no row'),
+                              (head.replace('\n|', '\n  |').replace('| id', '  | id', 1) + 'x |  \n', 1, 'one bar at the end of the line under an indented row')):
+        bad = []; list(kb.table_rows(text, bad, 'flaws'))
+        ok(sum('first bar' in b or 'under no header' in b for b in bad) == (1 if 'one bar' in what else 0) and bool(bad) == bool(faults), f'{what}: {bad}')
     ok(kb.typed({'a': ''}, {'a': (kb.MAY, kb.TEXT)}) == '', 'an optional key may be empty')
     bad = []; got = list(kb.entries('failures:\n  - {id: X1}\n  - {id: X2, failure: f}\n', bad, 'failures'))
     ok(len(bad) == 1 and '(X1)' in bad[0] and got == [dict(id='X2', agent='', date='', failure='f', prevented_by='')], f'the faulty entry is named by its id, an absent key is empty text: {bad} {got}')
     bad = []; list(kb.json_lines('   \n', bad, 'retros')); ok(bad == ['holds no retro line (an empty file)'], f'a page of spaces is empty: {bad}')
     bad = []; got = list(kb.json_lines('{"id": "a"}\n\n   \n', bad, 'retros')); ok(len(got) == 1 and not bad, f'blank lines are not retros: {bad}')
     stray = []; got = [x for _, x in kb.bullets('- a\n   \n  b\n', stray)]; ok(got == ['a'], f'a line of spaces ends a bullet: {got}')
-    stray = []; list(kb.bullets('- a\n\n- b\n', stray)); ok(stray == [], f'blank lines are not stray text: {stray}')
+    stray = []; list(kb.bullets('- a\n\n   \n- b\n', stray)); ok(stray == [], f'blank lines are not stray text: {stray}')
     b = lambda line, area='': kb.bullet('mem', 'lesson', line, 'p', area)['area']
     ok((b('x _(money, m)_'), b('x'), b('x _(money, m)_', 'video')) == ('money', '', 'video'), 'the area of a bullet: given, else the first word of its tail')
 
@@ -1236,7 +1240,7 @@ def test_finding_table_about(t):
     R = [mk('a', files='x.py'), mk('b', files='x.py', kind='process-problem'), mk('c', files='x.py', status='REAL')]
     got = [r['id'] for r in kb.about(R, 'x.py', {}, {})[0]]
     ok(got == ['c', 'b', 'a'], f'at one rank: a REAL finding, then a process problem, then the rest: {got}')
-    W = [mk('mem:1', what='okapi one'), mk('pl:2', what='okapi two words here'), mk('rf:r:3', what='okapi three words and more here', kind='review-finding', status='REAL'), mk('mem:4', what='okapi four')]
+    W = [mk('mem:1', what='okapi one'), mk('pl:2', what='okapi two words here' + ' pad' * 80), mk('rf:r:3', what='okapi three words and more here', kind='review-finding', status='REAL'), mk('mem:4', what='okapi four')]
     o = said(kb.also_by_word, 'okapi', W, [W[3]], None, 9)
     order = [o.find(f'- {i} ') for i in ('rf:r:3', 'pl:2', 'mem:1')]
     ok('3 more item(s)' in o and -1 not in order and order == sorted(order) and 'mem:4' not in o, f'the rest: REAL findings and rules, then curated, then the others; none shown twice: {o}')
@@ -1245,12 +1249,12 @@ def test_finding_table_about(t):
 
 
 def test_finding_table_stats(t):
-    R = [mk('pb:1', kind='process-problem', seen=2, held='tool'), mk('pb:2', kind='process-problem', held='tool'), mk('l', seen=5, status='REAL', also=['rf:2']),
+    R = [mk('pb:1', kind='process-problem', seen=2, held='tool'), mk('pb:2', kind='process-problem', held='tool'), mk('pb:3', kind='process-problem', seen=3, held='tool'), mk('rf:4', kind='review-finding', status='REAL', cause='bypass'), mk('l', seen=5, status='REAL', also=['rf:2']),
          mk('rf:1', kind='review-finding', status='REAL', cause='bypass'), mk('rf:2', kind='review-finding', status='REAL', cause='logic'), mk('rf:3', kind='review-finding', status='cosmetic', cause='logic'),
          mk('dr:1', kind='design-rule', also=['rf:1'])]
     def fake(*a, **kw): return subprocess.CompletedProcess(a, 0, '  First-pass rate: 5%\nother\n  repeats of a kind: 2\n', '')
     with swapped(subprocess, 'run', fake): out = kb.stats(R, {})
-    ok(out[1] == 'Held by: tool 2, unknown 5' and out[2].endswith(': 1') and out[3].startswith('REAL review findings: 2;') and out[4].endswith(': 1'), f'the counts: {out}')
+    ok(out[1] == 'Held by: tool 3, unknown 6' and out[2].endswith(': 2') and out[3].startswith('REAL review findings: 3;') and out[4].endswith(': 2'), f'the counts: {out}')
     ok(out[5:] == ['First-pass rate: 5% (last 7 days)', 'repeats of a kind: 2 (last 7 days)'], f'the two lines taken from review_stats: {out[5:]}')
     def broken(*a, **kw): raise OSError()
     with swapped(subprocess, 'run', broken):
@@ -1261,11 +1265,11 @@ def test_finding_table_stats(t):
 
 def test_finding_table_commands(tmp):
     """The command line: what is refused, what each command prints."""
-    inbox = FILES['evals/INBOX.md'] + '| i003 | 2026-12-16 | x | Coach | a quagga from the coach, café | N | s | open | d |\n'
+    inbox = FILES['evals/INBOX.md'] + '| i003 | 2026-12-16 | x | Quux | a quagga from the coach, café | N | s | open | d |\n'
     d = repo(tmp / 'tc', **{'evals/INBOX.md': inbox})
     rc, o, e = run(d, 'bogus'); ok(rc == 2 and 'kb.py search' in o, f'an unknown command shows the commands: {rc} {o[:80]}')
     rc, o, e = run(d, 'search', 'x', '--n'); ok(rc == 2 and '--n needs a value' in e, f'an option with no value: {rc} {e}')
-    rc, o, e = run(d, 'search', 'quagga', '--area', 'COACH'); ok(rc == 0 and 'in:i003' in o, f'--area takes any case: {rc} {o[-300:]} {e}')
+    rc, o, e = run(d, 'search', 'quagga', '--area', 'QUUX'); ok(rc == 0 and 'in:i003' in o, f'--area takes any case: {rc} {o[-300:]} {e}')
     ok('leaves out' not in run(d, 'search', 'quagga')[1] and 'leaves out' in run(d, 'search', 'quagga', '--since', '2026-01-01')[1], '--since says what it leaves out')
     none = repo(tmp / 'tc0', **{'ops/kb_sources.yaml': None})
     rc, o, e = run(none, 'search', 'x', '--kind', 'lesson'); ok(rc == 2 and 'nothing could be read' in e, f'nothing read is said before an unknown kind: {e}')

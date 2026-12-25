@@ -678,7 +678,7 @@ def reread(folder, root=ROOT):
     for led in sorted((root / LEDGER).glob('[!.]*.csv')):
         if led.name == SEED_FILE: continue
         rows = read_file(led, ids)
-        for head in (r for r in rows if r['record'] == 'review'):
+        for head in rows:      # only a review row holds a sha256, so only a review row gets past the next two lines
             f = folder / f'{head["report"]}.md'
             if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != head['sha']: continue      # gone or changed: said elsewhere
             n += 1

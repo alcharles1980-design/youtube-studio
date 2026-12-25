@@ -1132,8 +1132,10 @@ def test_finding_guard_table_check(t):
         except rf.Refused as e: got = [f'raised {e}']
     finally: rf.parse_report = real
     ok(len(got) == 1 and 'is refused when read again' in got[0], f'a report refused today is named: {got}')
-    led.write_text(''.join(l for l in led.read_text().splitlines(True) if ',two,' not in l))
+    whole = led.read_text(); led.write_text(''.join(l for l in whole.splitlines(True) if ',two,' not in l))
     got = said_()[1]; ok(len(got) == 1 and 'the file has no row' in got[0], f'a row lost from the file: {got}')
+    led.write_text(whole + next(l for l in whole.splitlines(True) if ',one,' in l).replace(',one,', ',extra,').replace('first words', 'more words'))
+    got = said_()[1]; ok(len(got) == 1 and 'extra' in got[0] and 'the report no row' in got[0], f'a row the report has not: {got}')
     (d / rf.OVERRIDES).write_text('- {report: h_review1, row: zz, kind: logic, reason: r}\n')
     got = rf.override_line(rf.read_rows(d), d)[1]; ok(len(got) == 1 and 'no such row' in got[0], f'an override of a row the ledger has not: {got}')
     d = box(t); (d / 'reports').mkdir(); report(d / 'reports', 'e_review1')
