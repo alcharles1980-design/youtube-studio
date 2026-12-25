@@ -1500,6 +1500,8 @@ def remedy_case(c, v, w, h, b):
         return ask, None, (f"no file with those bytes is in {v / 'voice'} or {run}", "the film's record says it came from the WORK folder (voice/)")
     if c == 'words: film holds the plain hook, a mix is listed and no hook.wav':      # nothing can be put beside a file that is already in a film
         listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/body.wav': entry(b)}); return film({'hook': h, 'body': b}), None, ('media.json lists hook_mix.wav for this voice and a full render plays the listed mix: film again', 'delete the voice/hook_mix.wav entry from media.json', '!put the mix beside it')
+    if c == 'words: film holds the plain hook, the listed mix has no sum':      # reaches the sentence of the remedy itself: a finished film is never told to put a mix beside it
+        listed_as(v, {'voice/hook_mix.wav': 'the mix', 'voice/body.wav': entry(b)}); return film({'hook': h, 'body': b}), None, ('No command can list it while media.json lists hook_mix.wav', 'delete the voice/hook_mix.wav entry from media.json. Then run this again.', '!put the mix beside it')
     if c == 'words: mix with a sum and not here, plain hook a plain string and here':      # the entry without a sum is the plain hook's: the line must not ask for the mix's entry to be deleted as if it named no bytes
         listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/hook.wav': 'the hook'})
         return refusal(), None, ('put the listed hook_mix.wav beside it', 'or delete the voice/hook.wav entry from media.json if it is a leftover', '!no voice/hook_mix.wav is in')
@@ -1528,7 +1530,7 @@ def remedy_case(c, v, w, h, b):
 TYPED_SUMS = {'a sha256 typed as a number': 12345, 'a sha256 typed as a decimal': 1.5, 'a sha256 typed as true': True, 'a sha256 typed as an object': {'a': 1}, 'a sha256 typed as null': None, 'a sha256 typed as a list': ['x']}
 REMEDY_CASES = [*TYPED_SUMS, 'a new plain hook under a listed mix: the line says REPLACES and REMOVES', 'a new plain hook and a new body under a listed voice with no mix: REPLACES, nothing removed',
                 'unnamed mix in the video folder, its plain hook only in the run folder', 'note after the tail job, a first voice with a mix: three files in one command', 'a run folder whose path has a space and a letter that is not ASCII',
-                'words: film holds the plain hook, a mix is listed and no hook.wav', 'words: mix with a sum and not here, plain hook a plain string and here', 'words: note after the tail job, the body was voiced again while the job ran',
+                'words: film holds the plain hook, a mix is listed and no hook.wav', 'words: film holds the plain hook, the listed mix has no sum', 'words: mix with a sum and not here, plain hook a plain string and here', 'words: note after the tail job, the body was voiced again while the job ran',
                 'words: media.json is missing', 'words: the placeholder folder', 'words: a repo_id that is a number',
                 'video folder, plain strings', 'video folder, no sha256', 'video folder, an empty sha256 and a broken one', 'first voice', 'other bytes than listed', 'run folder', 'fetched copy',
                 'mix listed nowhere beside the listed plain hook', 'a mix not listed, its plain hook not listed either', 'unnamed mix, a plain string', 'unnamed mix, everything a plain string', 'unnamed mix, empty sha256',
@@ -1574,6 +1576,9 @@ def one_remedy(c):
     left = ask(); assert not left, ('the stop is still there', left)
     after = listed_files(v)
     for name, sha in named.items(): assert after['voice/' + name]['sha256'] == sha, (name, 'the bytes listed are not the bytes in use')
+    for f, sha in used.items():      # a plain hook BESIDE its mix is listed with it: a command that leaves it out clears the stop and lists half of the voice
+        if pathlib.Path(f).name != 'hook.wav' or str(pathlib.Path(f).with_name('hook_mix.wav')) not in used: continue
+        e = after.get('voice/hook.wav'); assert isinstance(e, dict) and e.get('sha256') == sha, ('the plain hook beside the mix in use is not listed after the remedies', f)
     changed = {k for k in set(before) | set(after) if after.get(k) != before.get(k)}      # the WHOLE list, before against after: added, changed and removed
     assert changed <= {'voice/' + n for n in named} | gone, ('the command changed an entry it did not name', changed)
 
@@ -1983,7 +1988,8 @@ def test_a_wav_replaced_while_the_pictures_are_filmed_reaches_no_local_mux_and_n
         v, w, h, b = voiced(); listed(v, h, b)
         rc, out = real_render_video(v, w, *flags, swap=b)
         assert rc == 1 and 'CALL local tail' not in out and f'{b} changed after the render checked it' in out and not (w / film_).exists(), (flags, 'body', rc, out[-1500:])
-    v, w, h, b = voiced(); want = CT.sha256(b); one = voice_check.pinned(b, want, w / '_pinned'); made = one.stat().st_mtime_ns      # the copy itself
+    v, w, h, b = voiced(); want = CT.sha256(b); one = voice_check.pinned(b, want, w / '_pinned')      # the copy itself
+    os.utime(one, ns=(10 ** 9, 10 ** 9)); made = one.stat().st_mtime_ns      # an old time: a rewrite inside one tick of the file clock would otherwise look untouched
     assert one.parent == w / '_pinned' and CT.sha256(one) == want and voice_check.pinned(b, want, w / '_pinned') == one and one.stat().st_mtime_ns == made, 'the same bytes again: the same copy, untouched (outputs made from it are kept)'
     (w / '_pinned' / f'.{one.name}.99999').write_bytes(b'half a copy, left by a run that was killed')      # it must not stay (a body is some 100 MB)
     for label, spoil in (('other bytes', lambda: tone(b, 3.05)), ('gone', b.unlink)):
