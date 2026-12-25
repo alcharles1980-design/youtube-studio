@@ -595,6 +595,10 @@ def test_a_finished_job_counts_at_its_cost_until_its_actual_row_is_in_this_ledge
     vrow = f'2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,earlier [{VIDEO}],7.00,,x\n'
     with scratch(ledger=HEAD + vrow + JROW.format(tag='xopen1', kind='ESTIMATE', video=VIDEO, est='0.40', act=''), records=[rec('open1', video=VIDEO, worst=0.45, est=0.40)]):
         good, line = cloud_render.video_guard(pathlib.Path('content') / VIDEO, 0.10); assert not good and '$7.85 already logged' in line, f"the cloud render: another run's estimate row is not this run's: {line}"
+    with scratch(ledger=HEAD + vrow, records=[rec('done1', video=VIDEO, actual=0.45, est=0.03), rec('other', video='another-video', actual=5.0)]):
+        good, line = cloud_render.video_guard(pathlib.Path('content') / VIDEO, 0.10); assert not good and '$7.45 already logged' in line, f"the cloud render: a finished job of another work copy, its rows not here, counts for the video at its cost: {line}"
+    with scratch(ledger=HEAD + vrow + JROW.format(tag='done1', kind='ACTUAL', video=VIDEO, est='', act='0.45'), records=[rec('done1', video=VIDEO, actual=0.45, est=0.03)]):
+        good, line = cloud_render.video_guard(pathlib.Path('content') / VIDEO, 0.05); assert good and '$7.45 of $7.50' in line, f'its ACTUAL row here: counted once: {line}'
     assert paidjob.row_here('a,"tooling: t1 ACTUAL (x)",', 't1', 'ACTUAL') and paidjob.row_here('z,t1 ESTIMATE (x', 't1', 'ESTIMATE') and not paidjob.row_here('z,t1 ESTIMATE (x', 't1', 'ACTUAL') and not paidjob.row_here('z,t10 ACTUAL (x', 't1', 'ACTUAL') and not paidjob.row_here('z,at1 ACTUAL (x', 't1', 'ACTUAL') and not paidjob.row_here('z,t1 ACTUALLY', 't1', 'ACTUAL')
 
 

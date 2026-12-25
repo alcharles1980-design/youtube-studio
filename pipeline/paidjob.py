@@ -215,6 +215,17 @@ def _row(rec, kind, text, **kv):
     cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec['branch'], tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=ledger(rec), **kv)
 
 
+def not_in_ledger(r, text):
+    """dollars of a run record's job that the ledger `text` does not already hold: the ONE rule, for paidjob.guard and for the cloud render's video budget. Open: its worst
+    case, less its ESTIMATE row when that row is here (the adder counts it). Finished: nothing once its ACTUAL row is here; until then its recorded cost (its worst case when
+    the record has none), less its ESTIMATE row when that one is here: a job whose estimate was merged in while it ran is not counted at the estimate, and a job of this
+    work copy whose rows have left this ledger is not counted at $0."""
+    est = r['est'] if row_here(text, r['tag'], 'ESTIMATE') else 0.0
+    if not r.get('actual_written'): return max(0.0, r['worst'] - est)
+    if row_here(text, r['tag'], 'ACTUAL'): return 0.0
+    return max(0.0, float(r['worst'] if r.get('actual_usd') is None else r['actual_usd']) - est)
+
+
 def guard(worst, video, approval='', skip=(), kind=None):
     """spend_guard on the worst case, with every job that has no ACTUAL row yet counted at its worst case. Jobs of other worktrees are counted too: their rows are in another ledger. -> the line of numbers; raises Stop.
     Repo test runs (spend_guard.TEST_LINE booked by a job of kind spend_guard.TEST_KIND) have their own line for the calendar month, so their jobs are counted for it as jobs are counted
@@ -230,15 +241,7 @@ def guard(worst, video, approval='', skip=(), kind=None):
     here = ROOT / 'sessions/costs.csv'
 
     text = here.read_text() if here.exists() else ''
-
-    def extra(r):
-        """what this ledger does not already hold for that job. Open: its worst case, less its ESTIMATE row when that row is here (the adder counts it). Finished: nothing
-        once its ACTUAL row is here; until then its recorded cost (its worst case when the record has none), less its ESTIMATE row when that one is here: a job whose
-        estimate was merged in while it ran is not counted at the estimate, and a job of this work copy whose rows have left this ledger is not counted at $0."""
-        est = r['est'] if row_here(text, r['tag'], 'ESTIMATE') else 0.0
-        if not r.get('actual_written'): return max(0.0, r['worst'] - est)
-        if row_here(text, r['tag'], 'ACTUAL'): return 0.0
-        return max(0.0, float(r['worst'] if r.get('actual_usd') is None else r['actual_usd']) - est)
+    extra = lambda r: not_in_ledger(r, text)
     rs = [r for r in records() if r['tag'] not in skip]
     this_month = lambda r: not r.get('actual_written') or r['created'][:7] == month
     mine = sum(extra(r) for r in rs if r['video'] == video and (not test or this_month(r)))
