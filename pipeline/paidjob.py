@@ -147,7 +147,7 @@ def record_problem(r):
     if not isinstance(r, dict): return f'it is a {type(r).__name__}, not a record'
     for k in ('tag', 'kind', 'video', 'key'):
         if not isinstance(r.get(k), str) or not r[k] and k != 'key': return f'its `{k}` is {r.get(k)!r}, not a name'
-    if not isinstance(r.get('created'), str) or not re.match(r'\d{4}-\d{2}-\d{2}T', r['created']): return f"its `created` is {r.get('created')!r}, not a UTC stamp: it says which month the job is in"
+    if not isinstance(r.get('created'), str) or not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{2}:\d{2}:\d{2}Z', r['created']): return f"its `created` is {r.get('created')!r}, not a UTC stamp: it says which month the job is in"
     if not isinstance(r.get('actual_written'), bool): return f"its `actual_written` is {str(r.get('actual_written'))[:40]!r}, not true or false: it says whether the job's cost is booked"
     if r.get('state') not in ('open', 'closed'): return f"its `state` is {r.get('state')!r}, not open or closed"
     if not isinstance(r.get('items'), list) or not all(isinstance(i, str) for i in r['items']): return f"its `items` is {str(r.get('items'))[:40]!r}, not a list of names"
