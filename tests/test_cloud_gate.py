@@ -646,6 +646,8 @@ def test_a_refusal_keeps_its_reason_over_polls():
 def test_again_after_a_refusal_or_with_nothing_left():
     H = Ledgered(refuse='repeat-2of2', **dict(GOOD, **{'repeat-1of2': 'broken'})); code, out = H.gate('--again')
     expect(code == 2 and later(H) == [], f'no second try while a job of the first one is refused: {later(H)}')
+    H.refuse = None; H.asked.clear(); H.gate()
+    expect(later(H) == [], f'and none is written into the record for a later run to pay: {later(H)}')
     H = again_hub(**dict(GOOD, **{'repeat-1of2': 'broken', 'repeat-r1-1of1': 'broken', 'repeat-r2-1of1': 'broken'}))
     for _ in range(3): H.gate('--again')
     code, out = H.gate('--again')
@@ -691,6 +693,8 @@ def test_the_answer_of_a_file_over_tries():
 
 
 def test_small_things_the_report_says():
+    H = Hub(**dict(GOOD, **{'repeat-1of2': dict(steps=None, error='RuntimeError: apt')})); code, out = H.gate()
+    expect(code == 2 and 'repeat-1of2: RuntimeError: apt' in out and 'TypeError' not in out, f'a broken job with no step list says why it broke: {code} {out}')
     expect(g.POLL == 45, 'a poll is 45 s')
     expect(g.some(['a', 'b', 'c'], 2) == 'a; b; and 1 more' and g.some(['a', 'b'], 2) == 'a; b', 'a long list says how many more')
     H = Hub(**dict(GOOD, **{'repeat-1of2': dict(mod(), seconds=None)})); code, out = H.gate()
