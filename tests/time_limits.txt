@@ -1,3 +1,3 @@
 # A longer time limit, in seconds, for one test file (tests/check_repo.py; the default is CHECK_REPO_TEST_LIMIT, 600). One line each: <file> <seconds>  # why.
 # A value below the default is ignored. Remove the line when the test is split or made faster.
-test_c9_clean_tree.py 1200  # runs every check of the repo in a clean copy: 348 to 600 s on GitHub, over 600 s on 24 Dec (main bffcc7a7) and four runs on 25 Dec 2026; to be split (900 and 1200 were set by two branches; merged: 1200)
+test_c9_clean_tree.py 900  # runs every check of the repo in a clean copy: 440 to 600 s on GitHub, four runs over 600 s on 25 Dec 2026; to be split
