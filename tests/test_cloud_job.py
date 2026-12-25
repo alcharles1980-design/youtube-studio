@@ -92,10 +92,11 @@ def reds(log): return [l for l in log if l.startswith('YS-RED job-tag-7 ')]
 
 
 def test_setup_that_fails_is_no_red_test():
-    for label, kv in (('apt fails inside repo_ci.sh', dict(ci_setup='echo "E: Failed to fetch"; exit 100')), ('the job ends during setup', dict(ci_setup='sleep 30', timeout=183)),
-                      ('the job ends during the tests', dict(test='sleep 30', timeout=183)), ('the test run is killed', dict(test='kill -9 $$'))):
+    for label, kv in (('apt fails inside repo_ci.sh', dict(ci_setup='echo "E: Failed to fetch"; exit 100')), ('the job ends during setup', dict(ci_setup='sleep 4', timeout=181)),
+                      ('the job ends during the tests', dict(test='sleep 4', timeout=181)), ('the test run is killed', dict(test='kill -9 $$'))):
         res, log = shard(**kv)
         expect(suite_code(res) == 2 and not res['ok'] and not reds(log), f'{label}: no verdict, never a red test: {res["steps"]} {reds(log)}')
+    time.sleep(4.5)      # repo_ci.sh's own `timeout` puts the setup in a process group of its own, which the job's stop does not reach: let those sleeps end
     res, log = shard(test='echo "tests/test_a.py fails (exit 1)"; echo "tests run (1): test_a.py"; false')
     expect(suite_code(res) == 1 and len(reds(log)) == 1 and 'test_a.py fails' in reds(log)[0], f'a red test is red, and the log says so: {res["steps"]} {reds(log)}')
     expect(any('test_a.py fails' in line for _, _, lines in cc.log_reds(log, 'job-tag-7') for line in lines), 'the gate reads that line back from the log')
