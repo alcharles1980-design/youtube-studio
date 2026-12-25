@@ -1059,6 +1059,256 @@ def test_finding_folded_dates(t):
     ok('pl:PL\x31' in run(d, 'search', 'zebraquagga', '--since', '2026-12-25')[1] and 'pl:PL\x31' in run(d, 'for', 'scripts/ship.sh')[1], '--since and for find it')
 
 
+# ---- the guard table of daf7ca10: rows no test held. One block per reading or answering step.
+def mk(i, **kw):
+    return dict(dict.fromkeys(kb.FIELDS, ''), id=i, kind=kw.pop('kind', 'lesson'), also=kw.pop('also', []), seen=kw.pop('seen', 1), **kw)
+
+
+def said(fn, *a):
+    o = io.StringIO()
+    with contextlib.redirect_stdout(o): fn(*a)
+    return o.getvalue()
+
+
+@contextlib.contextmanager
+def swapped(obj, name, value):
+    old = getattr(obj, name); setattr(obj, name, value)
+    try: yield
+    finally: setattr(obj, name, old)
+
+
+def test_finding_table_lines(t):
+    """The line readers, case by case: padding, bars that are text, indented tables, blank lines, continuation lines."""
+    for line, want in (('| a | b |  ', ['a', 'b']), ('  |  a  |  b', ['a', 'b']), (r'| a \| b |', ['a | b']), ('| `a | b |  ', ['`a', 'b']), ('| `x|y` | z |', ['`x|y`', 'z'])):
+        ok(kb.cells(line) == want, f'cells({line!r}) == {want}: {kb.cells(line)}')
+    ok(kb.bars(r'a `|` \| | x') == 1, f'only a bar that is not text counts: {kb.bars(r"a `|` " + chr(92) + "| | x")}')
+    n = kb.outside('# h\n\n   \n- item\n  more\nloose\n  | t |\n')
+    ok(n == 2, f'outside: the heading and the loose line only: {n}')
+    bad = []
+    rows = list(kb.table_rows('  | id | problem | cause | fix | status | times |\n  |---|---|---|---|---|---|\n  | P\x31 | a | b | c | d | 1 |\n', bad, 'problems'))
+    ok(len(rows) == 1 and not bad, f'an indented table is read: {rows} {bad}')
+    head = '| id | flaw | right |\n|---|---|---|\n| F\x31 | a | b |\n'
+    for tail in ('text | with | bars |\n', '| x |\n'):
+        bad = []; list(kb.table_rows('  ' + head.replace('\n|', '\n  |') + ('  ' if tail[0] == '|' else '') + tail, bad, 'flaws'))
+        ok(len(bad) == 1, f'one fault for {tail!r} under an indented table: {bad}')
+    bad = []; list(kb.table_rows(head + 'a | b |   \n', bad, 'flaws')); ok(len(bad) == 1 and 'first bar' in bad[0], f'a row without its first bar, spaces after its last: {bad}')
+    bad = []; list(kb.table_rows('| zzz |\n|---|\n| 1 |\n\n', bad, 'flaws')); ok(not any('first bar' in b or 'no row under' in b for b in bad) and bad, f'a header that cannot be placed: its own faults only, a blank line is no row: {bad}')
+    loose, bad = [], []
+    rows = list(kb.table_rows('| id | flaw | right | check |\n|---|---|---|---|\n| F\x31 | a | b |\n| F\x32 |\n| F\x33 | a | b | c | | e |\n', bad, 'flaws', loose))
+    ok([r['right'] for r in rows] == ['b', ''] and len(bad) == 1 and '1 cells' in bad[0], f'a short loose row keeps its cells, one cell is a fault: {rows} {bad}')
+    ok(rows[-1].get('~rest') == 'b | c | e', f'empty further cells are not listed: {rows[-1]}')
+    ok(kb.typed({'a': ''}, {'a': (kb.MAY, kb.TEXT)}) == '', 'an optional key may be empty')
+    bad = []; got = list(kb.entries('failures:\n  - {id: X1}\n  - {id: X2, failure: f}\n', bad, 'failures'))
+    ok(len(bad) == 1 and '(X1)' in bad[0] and got == [dict(id='X2', agent='', date='', failure='f', prevented_by='')], f'the faulty entry is named by its id, an absent key is empty text: {bad} {got}')
+    bad = []; list(kb.json_lines('   \n', bad, 'retros')); ok(bad == ['holds no retro line (an empty file)'], f'a page of spaces is empty: {bad}')
+    bad = []; got = list(kb.json_lines('{"id": "a"}\n\n   \n', bad, 'retros')); ok(len(got) == 1 and not bad, f'blank lines are not retros: {bad}')
+    stray = []; got = [x for _, x in kb.bullets('- a\n   \n  b\n', stray)]; ok(got == ['a'], f'a line of spaces ends a bullet: {got}')
+    stray = []; list(kb.bullets('- a\n\n- b\n', stray)); ok(stray == [], f'blank lines are not stray text: {stray}')
+    b = lambda line, area='': kb.bullet('mem', 'lesson', line, 'p', area)['area']
+    ok((b('x _(money, m)_'), b('x'), b('x _(money, m)_', 'video')) == ('money', '', 'video'), 'the area of a bullet: given, else the first word of its tail')
+
+
+def test_finding_table_fields(tmp):
+    """What each reader puts in date, held, seen and recur."""
+    pilot = '| # | What went wrong | Found by | Guard now |\n|---|---|---|---|\n| 1 | robotic opening | A | g |\n| 2 | second | A | g |\n| 3 | third | A | g |\n'
+    index = '| # | Lesson | Held by |\n|---|---|---|\n| 1 | a | Test named: t.py |\n| 2 | b | the writing rule |\n'
+    reg = FILES['learning/PROBLEMS.md'] + ''.join(f'| P{i} | 24 Dec | w{i} | c | f | {s} | {n} |\n' for i, s, n in ((2, 'TOOL', ''), (3, 'VERIFIED', '3'), (4, 'OPEN', 'many'), (5, 'other', '1')))
+    cols = kb.ledger.COLS
+    base = dict(record='finding', date='2026-12-20', change='money-guard', round='1', report='b_review1', label='REAL', kind='bypass', source='gated review', caught_by='not said')
+    led = ','.join(cols) + '\n' + ''.join(','.join(dict(base, id=i, description=f'words of {i}', prevention=p).get(c, '') for c in cols) + '\n' for i, p in (('a', 'test:t.py'), ('b', 'reviewer only: x'), ('c', '')))
+    d = repo(tmp / 'tf', **{'channel/PILOT_LESSONS.md': pilot, 'evals/LESSONS_INDEX.md': index, 'learning/PROBLEMS.md': reg, 'ops/review_findings/b_review1.csv': led,
+                            'channel/SCRIPT_FLAWS.md': '| ID | Flaw | Check |\n|---|---|---|\n| F\x31 | one | read aloud |\n\n## b\n\n| ID | Flaw | Right |\n|---|---|---|\n| F\x32 | two | r |\n',
+                            'evals/INBOX.md': FILES['evals/INBOX.md'] + '| i003 |  | x | coach | no date yet | N | s | open | d |\n',
+                            'learning/agent_failures.yaml': FILES['learning/agent_failures.yaml'] + '  - {id: S\x32, failure: nothing holds it}\n',
+                            'memory/CORRECTIONS.md': "# t\nWhat Albert said is below.\n" + FILES['memory/CORRECTIONS.md']})
+    records, rep = kb.load(d); by = {r['id']: r for r in records}
+    ok(not rep['problems'], f'reads whole (an inbox row may have no date; a plain line that begins like a heading is none): {rep["problems"]}')
+    held = lambda *ids: [by[i]['held'] for i in ids if i in by]
+    ok(held('pl:PL\x31', 'pl:PL\x32', 'pl:PL\x33') == ['check', 'rule', 'unknown'], f'pilot: {held("pl:PL1", "pl:PL2", "pl:PL3")}')
+    ok(by['pl:PL\x33']['more'] == '', f'nothing more to say is empty: {by["pl:PL3"]["more"]!r}')
+    ok(held('sf:F\x31', 'sf:F\x32') == ['rule', 'unknown'], f'flaws: {held("sf:F1", "sf:F2")}')
+    got = [(by[f'pb:P{i}']['held'], by[f'pb:P{i}']['seen'], by[f'pb:P{i}']['recur']) for i in (2, 3, 4, 5)]
+    ok(got == [('tool', 1, ''), ('tool', 3, ''), ('nothing', 2, 'times: many'), ('unknown', 1, '')], f'register: {got}')
+    ok(held('rf:b_review1:a', 'rf:b_review1:b', 'rf:b_review1:c') == ['check', 'rule', 'unknown'], 'ledger: held by its prevention')
+    ok(held('af:S\x31', 'af:S\x32') == ['check', 'nothing'], 'failures: held by what prevents it')
+
+
+def test_finding_table_load(tmp):
+    """The sources file and load(): what is refused, what is counted once, what is left out of the file list."""
+    import yaml
+    conf = kb.read_yaml(SRC)
+    with_ = lambda **kw: kb.conf_fault(dict(conf, **kw))
+    ok(with_() == '' and kb.conf_fault({k: v for k, v in conf.items() if k != 'not_a_source'}) == '', 'the page as it is, and one with no not_a_source, can be used')
+    ok('removed list' in with_(removed={'a': '  '}), 'a removal with no reason is refused')
+    for s in (5, {'type': 'bullets', 'glob': 5}, {'type': 'zzz', 'glob': 'a'}):
+        ok('has a source' in with_(sources=conf['sources'] + [s]), f'refused: {s}')
+    for skip in (['x'], {'a': 'why', 5: 'why'}):
+        ok('not_a_source' in with_(not_a_source=skip), f'refused: {skip}')
+    d = repo(tmp / 'tl0', **{'ops/kb_sources.yaml': yaml.safe_dump({k: v for k, v in conf.items() if k != 'not_a_source'})})
+    ok(kb.load(d)[0], 'a sources page with no not_a_source loads')
+    a, b = mk('dr:1', kind='design-rule', also=['x']), mk('dr:1', kind='design-rule', also=['y'])
+    ok(not kb.same_item(a, b) and kb.same_item(a, dict(a)), 'two design rules with other findings are not one item')
+    d = repo(tmp / 'tl1', **{'WORK/my_lessons.md': '- x\n'})
+    with swapped(kb, 'repo_files', lambda root: None): rep = kb.load(d)[1]
+    ok(rep['uncovered'] == [], f'without git the WORK folder and .git are still left out: {rep["uncovered"]}')
+    d = repo(tmp / 'tl2', **{'notes.txt': 'x\n'})
+    subprocess.run(['git', '-C', str(d), 'add', '-A'], check=True); (d / 'notes.txt').unlink()
+    ok(not any('notes.txt' in p for p in kb.load(d)[1]['problems']), 'a deleted file that no source reads is no loss')
+    flaws = FILES['channel/SCRIPT_FLAWS.md'] + '| F\x32 | two | r | c | further |\n'
+    plain = dict(conf, sources=[{k: v for k, v in s.items() if k != 'loose' or s['type'] != 'flaws'} for s in conf['sources']])
+    d = repo(tmp / 'tl3', **{'channel/SCRIPT_FLAWS.md': flaws, 'ops/kb_sources.yaml': yaml.safe_dump(plain)})
+    ok(any('read loosely' in p for p in kb.load(d)[1]['problems']), 'a loose row of a source with no list of known ones is named')
+    for n, (page, text) in enumerate((('memory/ARCHIVE.md', '* a star\n'), ('channel/SCRIPT_FLAWS.md', '| ID | Flaw |\n|---|---|\n'))):
+        d = repo(tmp / f'tl4{n}', **{page: text}); p = [x for x in kb.load(d)[1]['problems'] if x.startswith(page)]
+        ok(len(p) == 1 and ': 1 row(s) or fault(s)' in p[0], f'one fault is counted once, with no second "nothing found": {p}')
+    d = repo(tmp / 'tl5', **{'memory/ARCHIVE.md': '- a\n* b\n', 'learning/retros/b.jsonl': '{"id": "z"}\n', 'evals/INBOX.md': FILES['evals/INBOX.md']})
+    rep = kb.load(d)[1]
+    ok(rep['read'].get('memory/ARCHIVE.md') == 1 and rep['read'].get('learning/retros/b.jsonl') == 0, f'a page with items and a fault, and a clean page with none, are both counted as read: {rep["read"]}')
+    ok(all(rep['loose'].values()) and all(rep['outside'].values()), f'no page is listed with nothing to say: {rep["loose"]} {rep["outside"]}')
+    d = repo(tmp / 'tl6', **{'ops/review_findings/bad.csv': 'nonsense\n'})
+    p = [x for x in kb.load(d)[1]['problems'] if x.startswith('ops/review_findings')]
+    ok(len(p) == 1, f'a damaged ledger file is named once: {p}')
+    d = repo(tmp / 'tl7', **{'channel/SCRIPT_FLAWS.md': FILES['channel/SCRIPT_FLAWS.md'] + '| PL\x31 | a flaw with a lesson\'s number | r | c |\n', 'memory/MEMORY.md': '- told again (PL\x31)\n'})
+    by = {r['id']: r for r in kb.load(d)[0]}
+    ok(any('told again' in x for x in by['pl:PL\x31']['also']), 'a lesson number names the pilot lesson, whatever else carries it')
+
+
+def test_finding_table_git(tmp):
+    """git that fails or is not there: nothing is taken as listed or as not removed."""
+    d = repo(tmp / 'tg', **{'keep.md': 'x\n', 'gone.md': 'x\n'})
+    real = subprocess.run
+    subprocess.run(['git', '-C', str(d), 'add', '-A'], check=True)
+    subprocess.run(['git', '-C', str(d), '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'c'], check=True)
+    (d / 'gone.md').unlink()
+    listed = kb.repo_files(d)
+    ok('keep.md' in listed and 'gone.md' not in listed and '' not in listed and kb.GONE == ['gone.md'], f'a deleted file is not listed: {kb.GONE}')
+    none = tmp / 'tg_none'; none.mkdir(exist_ok=True)
+    ok(kb.repo_files(none) is None, 'no repository: git cannot say')
+    def failing(word, how):
+        def run_(a, **kw):
+            if word not in a: return real(a, **kw)
+            if how == 'exit': return subprocess.CompletedProcess(a, 1, '', '')
+            raise (OSError() if how == 'os' else subprocess.TimeoutExpired(a, 1))
+        return run_
+    for word, how, fn, want in (('ls-files', 'os', kb.repo_files, None), ('ls-files', 'time', kb.repo_files, None), ('diff', 'exit', lambda r: kb.removed_files(r, ['*.md']), (None, '')),
+                                ('log', 'os', lambda r: kb.removed_files(r, ['*.md']), (None, '')), ('log', 'time', lambda r: kb.removed_files(r, ['*.md']), (None, ''))):
+        with swapped(subprocess, 'run', failing(word, how)):
+            try: got = fn(d)
+            except Exception as e: got = e
+        ok(got == want, f'git {word} {how}: {got!r}')
+
+
+def test_finding_table_words(tmp):
+    """Word forms, the sources' names, ids and the small answers."""
+    got = {w: kb.stem(w) for w in ('costs', 'gas', 'glass', 'ring', 'adding', 'running', 'see')}
+    ok(got == dict(costs='cost', gas='gas', glass='glass', ring='ring', adding='add', running='run', see='see'), f'word forms: {got}')
+    ok(kb.words('the cost of it') == ['cost'], 'words every page holds are left out')
+    ok(kb.sha('A  b\n') == kb.sha('a b') != kb.sha('ab'), 'an unstable id does not move with case or spacing')
+    d = tmp / 'tw'; (d / 'ops').mkdir(parents=True)
+    (d / kb.SYNONYMS).write_text('groups: ""\n'); ok(kb.synonyms(d) is None, 'a word where the groups belong is refused')
+    ok(kb.search([], 'x') == [], 'nothing to search')
+    ok(kb.nowhere([mk('a', what='cost')], 'ZEBRA cost') == ['zebra'], 'a word in capitals is looked for')
+    long = kb.line(mk('a', what='w', like=['p', 'q', 'r']))
+    ok(long.endswith('(and 3 like it: p, q...)') and kb.line(mk('a', what='w', like=['p', 'q'])).endswith('(and 2 like it: p, q)'), long)
+    R = [mk('a', seen=2), mk('b', seen=2, kind='design-rule')]
+    ok([r['id'] for r in kb.top(R, 5)] == ['b', 'a'], 'at the same count a design rule comes first')
+    ok([x.get('like') for x in kb.once([mk('a', what='Same words'), mk('b', what='same words')])] == [['b']], 'copies that differ in case are one line')
+    for p in ('scripts/x.py', 'other/x.py', 'scripts/y.py'):
+        (d / p).parent.mkdir(exist_ok=True); (d / p).write_text('')
+    subprocess.run(['git', 'init', '-q', str(d)], check=True)
+    names_ = kb.full_names(d); ok('x.py' not in names_ and names_['y.py'] == 'scripts/y.py', f'only a name one file has: {names_}')
+    with swapped(kb, 'repo_files', lambda root: None): ok(kb.full_names(d) == {}, 'no list of files, no names')
+
+
+def test_finding_table_about(t):
+    """`for`: which items a path or a word finds, in which order, and what is said of the rest."""
+    hit = lambda rec, target, amap=None: [r['id'] for r in kb.about([rec], target, amap or {}, {})[0]]
+    f = mk('a', files='docs/x.md')
+    ok(hit(f, '  docs/x.md ') == ['a'] and hit(f, 'docs/') == ['a'], 'spaces and a trailing slash round a target')
+    ok(hit(mk('a', area='x'), '') == [], 'an empty target finds nothing by a file it has not')
+    for area, target in (('Test-Budget', 'test-budget'), ('test-budget', 'TEST-BUDGET'), ('Money guard', 'money'), ('money guard', 'MONEY')):
+        ok(hit(mk('a', area=area), target) == ['a'], f'area {area} is found by {target}')
+    ok('money' in kb.about([], 'Money', {'money': []}, {})[1] and kb.about([], 'zz', {}, {})[1].endswith('(none holds it)'), 'how the items were found is said')
+    R = [mk('a', files='x.py'), mk('b', files='x.py', kind='process-problem'), mk('c', files='x.py', status='REAL')]
+    got = [r['id'] for r in kb.about(R, 'x.py', {}, {})[0]]
+    ok(got == ['c', 'b', 'a'], f'at one rank: a REAL finding, then a process problem, then the rest: {got}')
+    W = [mk('mem:1', what='okapi one'), mk('pl:2', what='okapi two words here'), mk('rf:r:3', what='okapi three words and more here', kind='review-finding', status='REAL'), mk('mem:4', what='okapi four')]
+    o = said(kb.also_by_word, 'okapi', W, [W[3]], None, 9)
+    order = [o.find(f'- {i} ') for i in ('rf:r:3', 'pl:2', 'mem:1')]
+    ok('3 more item(s)' in o and -1 not in order and order == sorted(order) and 'mem:4' not in o, f'the rest: REAL findings and rules, then curated, then the others; none shown twice: {o}')
+    ok(said(kb.also_by_word, 'okapi', W[:1], W[:1], None, 9) == '', 'nothing more, nothing said')
+    ok(said(kb.also_by_word, 'a/okapi', W, [], None, 9) == '' and said(kb.also_by_word, 'okapi.md', W, [], None, 9) == '', 'a path is not searched as a word')
+
+
+def test_finding_table_stats(t):
+    R = [mk('pb:1', kind='process-problem', seen=2, held='tool'), mk('pb:2', kind='process-problem', held='tool'), mk('l', seen=5, status='REAL', also=['rf:2']),
+         mk('rf:1', kind='review-finding', status='REAL', cause='bypass'), mk('rf:2', kind='review-finding', status='REAL', cause='logic'), mk('rf:3', kind='review-finding', status='cosmetic', cause='logic'),
+         mk('dr:1', kind='design-rule', also=['rf:1'])]
+    def fake(*a, **kw): return subprocess.CompletedProcess(a, 0, '  First-pass rate: 5%\nother\n  repeats of a kind: 2\n', '')
+    with swapped(subprocess, 'run', fake): out = kb.stats(R, {})
+    ok(out[1] == 'Held by: tool 2, unknown 5' and out[2].endswith(': 1') and out[3].startswith('REAL review findings: 2;') and out[4].endswith(': 1'), f'the counts: {out}')
+    ok(out[5:] == ['First-pass rate: 5% (last 7 days)', 'repeats of a kind: 2 (last 7 days)'], f'the two lines taken from review_stats: {out[5:]}')
+    def broken(*a, **kw): raise OSError()
+    with swapped(subprocess, 'run', broken):
+        try: out = kb.stats(R, {})
+        except OSError: out = ['raised']
+    ok(out[-1].startswith('First-pass rate: NOT AVAILABLE'), f'no numbers is said: {out[-1]}')
+
+
+def test_finding_table_commands(tmp):
+    """The command line: what is refused, what each command prints."""
+    inbox = FILES['evals/INBOX.md'] + '| i003 | 2026-12-16 | x | Coach | a quagga from the coach, café | N | s | open | d |\n'
+    d = repo(tmp / 'tc', **{'evals/INBOX.md': inbox})
+    rc, o, e = run(d, 'bogus'); ok(rc == 2 and 'kb.py search' in o, f'an unknown command shows the commands: {rc} {o[:80]}')
+    rc, o, e = run(d, 'search', 'x', '--n'); ok(rc == 2 and '--n needs a value' in e, f'an option with no value: {rc} {e}')
+    rc, o, e = run(d, 'search', 'quagga', '--area', 'COACH'); ok(rc == 0 and 'in:i003' in o, f'--area takes any case: {rc} {o[-300:]} {e}')
+    ok('leaves out' not in run(d, 'search', 'quagga')[1] and 'leaves out' in run(d, 'search', 'quagga', '--since', '2026-01-01')[1], '--since says what it leaves out')
+    none = repo(tmp / 'tc0', **{'ops/kb_sources.yaml': None})
+    rc, o, e = run(none, 'search', 'x', '--kind', 'lesson'); ok(rc == 2 and 'nothing could be read' in e, f'nothing read is said before an unknown kind: {e}')
+    for cmd in ('check', 'stats'):
+        ok('part of no item, by page: ' in run(d, cmd)[1], f'{cmd} lists the pages with lines no item holds')
+    o = run(d, 'index')[1]; heads = [l for l in o.split('\n') if l.startswith('## ') and ': ' in l]
+    ok(len(heads) == len(set(heads)) > 3 and any(h.endswith(': no area') for h in heads), f'one head for each kind and area: {heads}')
+    top_ = run(d, 'index', '--top')[1]; ok('## Top traps' in top_ and not any(h in top_ for h in heads), '--top stops after the traps')
+    o = run(d, 'for')[1]; ok('(no target): no item is filed under it' in o, f'for with no target: {o[:300]}')
+    rc, o, _ = run(d, 'show'); ok(rc == 0 and 'no item  among' in o, f'show with no id: {o}')
+    o = run(d, 'show', 'pl:PL\x31')[1]; ok('also: memory/MEMORY.md' in o and "['" not in o, f'the further source lines are printed as lines: {o}')
+    raw = io.BytesIO(); out = io.TextIOWrapper(raw, encoding='ascii')
+    with contextlib.redirect_stdout(out):
+        try: rc = kb.main(['search', 'quagga'], d)
+        except UnicodeError: rc = 'raised'
+    out.flush(); ok(rc == 0 and b'caf\\xe9' in raw.getvalue(), f'a terminal that is not UTF-8 gets the sign written out: {rc}')
+    (d / 'WORK').exists() and shutil.rmtree(d / 'WORK'); (d / 'WORK').write_text('a file, not a folder')
+    try: rc, o, _ = run(d, 'search', 'quagga')
+    except OSError: rc, o = 'raised', ''
+    ok(rc == 0 and 'query log was not written' in o and 'in:i003' in o, f'a log that cannot be written stops nothing: {rc} {o[-200:]}')
+    r = subprocess.run([sys.executable, '-c', 'import sys; sys.modules["yaml"] = None; sys.path.insert(0, sys.argv[1]); import kb', str(ROOT / 'scripts')], capture_output=True, text=True, timeout=30)
+    ok(r.returncode == 1 and 'Error' in r.stderr and 'NOT AVAILABLE' not in r.stdout, f'an import without its package raises for the caller: {r.returncode} {r.stdout!r}')
+    r = subprocess.run([sys.executable, '-c', 'import sys, runpy; sys.modules["yaml"] = None; runpy.run_path(sys.argv[1], run_name="__main__")', str(ROOT / 'scripts/kb.py')], capture_output=True, text=True, timeout=30)
+    ok(r.returncode == 2 and 'yaml' in r.stdout and len(r.stdout.strip().split('\n')) == 1, f'the command names the missing package in one line: {r.returncode} {r.stdout!r}')
+
+
+def test_finding_bundle_section(tmp):
+    """state.learned_for_bundle: what the hand-off bundle gets when the knowledge base answers, fails or is not there."""
+    import state
+    bare = tmp / 'bs0'; bare.mkdir()
+    with swapped(state, 'ROOT', bare): ok(state.learned_for_bundle(False) is None, 'a repo with no sources page has no section')
+    d = tmp / 'bs'; (d / 'ops').mkdir(parents=True); (d / 'ops/kb_sources.yaml').write_text('x\n')
+    seen = []
+    def go(index, export=0, boom=None, full=False):
+        def fake(a, **kw):
+            if boom: raise boom
+            seen.append(a[2:])
+            return subprocess.CompletedProcess(a, *((index, 'IDX\n', 'first\nboom\n\n') if a[2] == 'index' else (export, '', '')))
+        with swapped(state, 'ROOT', d), swapped(subprocess, 'run', fake):
+            try: return state.learned_for_bundle(full)
+            except Exception as e: return ('', f'raised {e!r}', '')
+    got = go(0); ok(got[1].startswith('IDX\n') and 'WORK/kb/kb.jsonl (send it too' in got[1] and got[2] == 'scripts/kb.py' and seen[0] == ['index', '--top'], f'it answers: {got} {seen[:1]}')
+    seen.clear(); got = go(0, export=1, full=True); ok('NOT written' in got[1] and seen[0] == ['index'], f'full, and the export fails: {got[1][-120:]} {seen[:1]}')
+    got = go(3); ok(got[1] == 'NOT AVAILABLE: scripts/kb.py index ended 3: boom\n', f'the index fails: {got[1]!r}')
+    got = go(0, boom=OSError()); ok(got[1] == 'NOT AVAILABLE: scripts/kb.py OSError\n', f'it cannot be run: {got[1]!r}')
+
+
 def test_real():
     records, rep = kb.load(ROOT)
     ok(not rep['problems'], f'the real sources read whole: {rep["problems"]}')

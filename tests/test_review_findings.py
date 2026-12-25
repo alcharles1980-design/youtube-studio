@@ -1054,6 +1054,124 @@ def test_missing_data_is_said(t):
     ok(all(w in r.stdout for w in ('is not held: h', 'at least', 'no size, left out: h', 'UNKNOWN: ops/review_overrides.yaml', 'REPORTS NOT COUNTED: unknown')), f'printed: {r.stdout}')
 
 
+def test_finding_guard_table_values(t):
+    """The guard table of daf7ca10: rows of the validator and the readers no test held."""
+    for v, why in (('20260310', 'is not YYYY-MM-DD'), ('2026-02-30', 'is not a day of the calendar')):
+        ok(rf.day_fault(v) == why, f'day {v}: {rf.day_fault(v)!r}')
+    for v, why in (('2026-03-10T12:00:00+00:00', 'is not YYYY-MM-DDTHH:MM:SSZ'), ('2026-03-10T25:00:00Z', 'is not a moment of the calendar'), ('2026-03-10T12:00:00Z', '')):
+        try: got = rf.moment_fault(v)
+        except ValueError as e: got = f'raised {e}'
+        ok(got == why, f'moment {v}: {got!r}')
+    ok(all(str(rf.moment_fault(v) or '').startswith('is not a day from') for v in ('2999-01-01T00:00:00Z', '2025-12-30T00:00:00Z')), 'a moment outside the years of the repo')
+    ok('space at its edge' in rf.fault('id', ' a') and rf.fault('description', 'a\rb') == 'holds a line end or a NUL byte', 'an id with a space, a carriage return')
+    for text, good in (('a: &x {k: 1}\nb:\n  <<: *x\n', True), ('? [a]\n: 1\n', False)):
+        try: rf.read_yaml(text); got = True
+        except rf.yaml.YAMLError: got = False
+        except Exception as e: got = repr(e)
+        ok(got == good, f'yaml {text!r}: {got}')
+    d = box(t); (d / rf.KINDS).write_text('k1:\n  title: A kind\n')
+    try: got = rf.kinds(d)[0]
+    except rf.Unreadable as e: got = str(e)
+    ok(got == ['k1'], f'a kind needs no aliases: {got}')
+    d = box(t); (d / SEED).write_text('# c\n' + ','.join(rf.COLS) + '\n' + raw(report='s1', change='zero', sha='') + raw(report='s2', change='zero', sha=''))
+    try: n = len(rf.read_rows(d))
+    except rf.Unreadable as e: n = str(e)
+    ok(n == 2, f'two reports of the history with no sha256 are two reports: {n}')
+    one = dict(record='finding', change='c', id='A', label='REAL', description='the words', commit='1', report='r1')
+    two = lambda **kw: rf.twins([one, dict(one, report='r2', **kw)])
+    ok(two(id='a', description='THE  words') and two(), 'case and spacing do not make another finding')
+    for kind in ('review', 'prevention'):
+        ok(not rf.twins([dict(one, record=kind), dict(one, record=kind, report='r2')]), f'{kind} rows are no finding twice')
+    for words in ('', '  '):
+        ok(not rf.twins([dict(one, description=words), dict(one, description=words, report='r2')]), f'rows with no words ({words!r}) are not the same finding')
+    ok(not rf.twins([one, dict(one, id='a')]), 'two rows of ONE report are its own two findings')
+    row_ = '| two | REAL | logic | b.py | x |'
+    try: rf.tables('```\n```python\n' + row_ + '\n```\n'); got = 'accepted'
+    except rf.Refused as e: got = str(e)
+    ok('inside a fenced code block' in got, f'a fence is closed only by its own marker: {got}')
+    try: got = rf.tables('```\nREAL\n```\n')
+    except rf.Refused as e: got = str(e)
+    ok(got == [], f'a bare word in a code block is no row: {got}')
+
+
+def test_finding_guard_table_git(t):
+    """Which commit a Reviewed line means, and the size and date of what `add` stores."""
+    def no_git(*a): raise AssertionError('git was asked')
+    real = rf.git_commit; rf.git_commit = no_git
+    try:
+        try: got = rf.latest(['aaaaaaa1', 'bbbbbbb2'], None)
+        except AssertionError as e: got = str(e)
+    finally: rf.git_commit = real
+    ok(got == 'bbbbbbb2', f'with no repository the last written is meant: {got}')
+    d = box(t); words = []
+    ok(rf.latest(['deadbeef1'], d, words) == 'deadbeef1' and words == [], f'one id is not ordered: {words}')
+    subprocess.run(['git', '-C', str(d), 'update-ref', 'refs/remotes/origin/main', SHAS[1]], check=True)
+    ok(rf.count_lines(report(d, 'n_review1', commit=None), d) == '', 'a report that names no commit has no size')
+    try: rf.add(report(d, 'u_review2', commit=None), 'u', root=d, commit=SHAS[2].upper()); got = [r['commit'] for r in added(d) if r['record'] == 'review']
+    except rf.Refused as e: got = str(e)
+    ok(got == [SHAS[2]], f'--commit in capitals is the same commit: {got}')
+
+
+def test_finding_guard_table_check(t):
+    """What `check` compares again, and what it says."""
+    d = box(t); (d / 'reports').mkdir()
+    f = report(d / 'reports', 'h_review1', real=2, rows=('| one | REAL | logic | a.py | first words |', '| two | REAL | logic | b.py | other words |'))
+    rf.add(f, 'h', root=d)
+    led = d / rf.LEDGER / 'h_review1.csv'
+    ok(rf.reread(d / 'reports', d) == (1, []), f'one report, compared once: {rf.reread(d / "reports", d)}')
+    said_ = lambda: rf.reread(d / 'reports', d)
+    kept = f.read_bytes(); f.write_bytes(kept + b'\nmore\n'); ok(said_() == (0, []), 'a changed report is not compared here'); f.unlink()
+    try: got = said_()
+    except OSError as e: got = repr(e)
+    ok(got == (0, []), f'a report that is gone is not compared: {got}'); f.write_bytes(kept)
+    real = rf.parse_report
+    def refuse(*a, **kw): raise rf.Refused('no')
+    rf.parse_report = refuse
+    try:
+        try: got = said_()[1]
+        except rf.Refused as e: got = [f'raised {e}']
+    finally: rf.parse_report = real
+    ok(len(got) == 1 and 'is refused when read again' in got[0], f'a report refused today is named: {got}')
+    led.write_text(''.join(l for l in led.read_text().splitlines(True) if ',two,' not in l))
+    got = said_()[1]; ok(len(got) == 1 and 'the file has no row' in got[0], f'a row lost from the file: {got}')
+    (d / rf.OVERRIDES).write_text('- {report: h_review1, row: zz, kind: logic, reason: r}\n')
+    got = rf.override_line(rf.read_rows(d), d)[1]; ok(len(got) == 1 and 'no such row' in got[0], f'an override of a row the ledger has not: {got}')
+    d = box(t); (d / 'reports').mkdir(); report(d / 'reports', 'e_review1')
+    rf.append_rows([row('review', 'e', '', '2026-03-10', source='early attack', commit='', commit_date='', date_from='', verdict='', report='e_review1')], d)
+    got = rf.check(d / 'reports', d)[1]; ok(got.endswith('): none'), f'a row with no commit is held under no other commit: {got}')
+
+
+def test_finding_guard_table_exits(t):
+    """A closed pipe and an answer that cannot be written."""
+    class Closed:
+        def write(self, *a): raise BrokenPipeError()
+        def flush(self): pass
+    with contextlib.redirect_stdout(Closed()), contextlib.redirect_stderr(io.StringIO()):
+        try: got = rf.main(['kinds'])
+        except BrokenPipeError: got = 'raised'
+    ok(got == 'raised', f'a closed pipe is not "cannot run": {got}')
+    head = ('import sys\nsys.path.insert(0, sys.argv[1])\nimport review_findings as rf\n'
+            'class Bad:\n    def write(self, *a): raise ValueError("no")\n    def flush(self): pass\n'
+            'def odd(a): raise ValueError("odd")\ndef full(a): raise OSError(28, "No space")\n')
+    for body, want in (('rf.finish(odd, "x")', 'nobody foresaw'), ('sys.stderr = Bad(); rf.finish(odd, "x")', ''), ('rf.finish(full, "x")', 'CANNOT WRITE'), ('sys.stderr = Bad(); rf.finish(full, "x")', '')):
+        r = subprocess.run([sys.executable, '-c', head + body, str(ROOT / 'scripts')], capture_output=True, text=True, timeout=60)
+        ok(r.returncode == 2 and want in r.stderr, f'{body}: exit {r.returncode} {r.stderr[-200:]}')
+
+
+def test_finding_guard_table_stats(t):
+    d = box(t); put(d, 'h_review1', 'h')
+    s = stat(d)
+    x = dict(missing=[], differs=[])
+    line = lambda **kw: next(l for l in rs.text(dict(dict(s, holes=[], unordered=[], no_first_review=[]), **kw), x).split('\n') if 'Failed rounds per change' in l)
+    ok('at least' not in line() and all('at least' in line(**{k: ['z']}) for k in ('holes', 'unordered', 'no_first_review')), f'"at least" with anything left out: {line()}')
+    got = line(failed_rounds=2, failed_by_change={'a': 2, 'b': 0}); ok('worst: a 2)' not in got and got.endswith('worst: a 2'), f'the worst, only those that failed: {got}')
+    ok('worst' not in line(failed_rounds=0, failed_by_change={'a': 0}), 'no worst when nothing failed')
+    for args in (('--bogus', '2026-03-01'), ('--as-of',)):
+        r = cli(d, 'review_stats.py', *args); ok(r.returncode == 1 and 'Traceback' not in r.stderr and 'REFUSED' not in r.stderr and 'CANNOT' not in r.stderr, f'{args} shows the usage: {r.returncode} {r.stderr[-200:]}')
+    d = box(t); put(d, 'h_review1', 'h'); rf.append_rows([row('review', 'h', '', '2026-03-09', source='early attack', commit='', commit_date='', date_from='', verdict='', report='h_review9')], d)
+    s = stat(d); ok((s['holes'], s['no_first_review']) == ([], []), f'an early attack\'s number is no review number: {s["holes"]} {s["no_first_review"]}')
+
+
 def test_history(t):
     ok(changed_history(ROOT) == [], f'the ledger keeps every file that is on origin/main: {changed_history(ROOT)}')
     d = box(t)

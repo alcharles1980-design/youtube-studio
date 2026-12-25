@@ -35,22 +35,20 @@ def stats(rows, days, today, root=rf.ROOT):
     unordered = rf.rounds_of(held, root)[1]
     rounds = collections.defaultdict(dict)      # change -> round -> [failed, date]
     size = collections.defaultdict(int)      # (change, round) -> lines
+    low, numbers = collections.defaultdict(list), collections.defaultdict(set)      # change -> the numbers in its report names: of round 1, of all
     found_in = {(r['change'], r['report']) for r in past if r['record'] == 'finding' and r['label'] in rf.REALS}      # a PASS that found and fixed still failed
     for r in past:
         if r['record'] != 'review' or r['source'] != 'gated review': continue
         x = rounds[r['change']].setdefault(int(r['round']), [False, r['date']])
         x[0] |= r['verdict'] == 'FAIL' or (r['change'], r['report']) in found_in; x[1] = min(x[1], r['date'])
         size[r['change'], int(r['round'])] = max(size[r['change'], int(r['round'])], int(r['lines'] or 0))
+        if m := rf.report_number(r['report']):
+            numbers[r['change']].add(m)
+            if int(r['round']) == 1: low[r['change']].append(m)
     # A first round whose reports are all numbered above 1 in their own names (..._review2) is probably not the first review: the change is
     # left out of the first-pass figure and named. The number orders nothing; it only withholds a claim nobody can check.
-    low = collections.defaultdict(list)
-    for r in past:
-        if r['record'] == 'review' and r['source'] == 'gated review' and int(r['round']) == 1 and (m := rf.report_number(r['report'])): low[r['change']].append(m)
     unsure = sorted(c for c, n in low.items() if min(n) > 1)
     changes = {c: v for c, v in rounds.items() if since <= v[min(v)][1] and c not in unsure and c not in unordered}
-    numbers = collections.defaultdict(set)
-    for r in past:
-        if r['record'] == 'review' and r['source'] == 'gated review' and (m := rf.report_number(r['report'])): numbers[r['change']].add(m)
     holes = sorted(c for c in changes if set(range(1, max(numbers[c], default=0) + 1)) - numbers[c])      # a review numbered below the last is not held
     first_pass = [c for c, v in changes.items() if not v[min(v)][0]]
     to_pass = [next(n for n, k in enumerate(sorted(v), 1) if not v[k][0]) for c, v in changes.items() if c not in holes and any(not x[0] for x in v.values())]

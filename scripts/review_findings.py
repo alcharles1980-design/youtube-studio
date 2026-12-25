@@ -148,7 +148,7 @@ def kinds(root=ROOT):
         for k, v in d.items():      # a word where the list belongs would be read letter by letter, a mapping by its keys
             more = [str(x) for x in v if x not in ('title', 'aliases')]
             if more: raise TypeError(f'the kind "{k}" has a key the reader does not know: "{more[0][:30]}" (it reads title and aliases)')
-            if not isinstance(v.get('aliases', []), list) or not all(isinstance(n, str) for n in [k, v['title'], *v.get('aliases', [])]): raise TypeError(f'the kind "{k}" needs a title in words and aliases as a list of words')
+            if not isinstance(v.get('aliases', []), list): raise TypeError(f'the kind "{k}" needs aliases as a list of words')
         names = {norm(n): k for k, v in d.items() for n in [k, v['title'], *v.get('aliases', [])]}
     except (OSError, UnicodeError, yaml.YAMLError, AttributeError, KeyError, TypeError) as e: raise Unreadable(f'{KINDS} cannot be read: {e}')
     if not d: raise Unreadable(f'{KINDS} names no kind')
@@ -221,17 +221,15 @@ def read_rows(root=ROOT):
 def same_words(r): return (r['change'], r['id'].lower(), r['label'], ' '.join(r['description'].lower().split()))
 
 
-def twins(rows, new=()):
+def twins(rows):
     """The identity of a finding is its CONTENT, not the bytes or the name of its report: the change, the reviewed commit, and the row's id,
-    label and words. -> a sentence naming the first row that two reports of one change and one commit both hold ('' when none). With
-    `new`: only a row of `new` against the rows held."""
+    label and words. -> a sentence naming the first row that two reports of one change and one commit both hold (None when none)."""
     seen = {}
-    for r in [*rows, *new]:
+    for r in rows:
         if r['record'] != 'finding' or not r['description'].strip(): continue      # a row with no words has no content to be the same
         k = (same_words(r), r['commit'])
-        if k in seen and seen[k] != r['report'] and (not new or r in new): return f'{r["id"]} of {r["change"]} ("{r["description"][:40]}") in {seen[k]} and in {r["report"]}'
+        if k in seen and seen[k] != r['report']: return f'{r["id"]} of {r["change"]} ("{r["description"][:40]}") in {seen[k]} and in {r["report"]}'
         seen.setdefault(k, r['report'])
-    return ''
 
 
 def append_rows(new, root=ROOT, name=None, note=''):
@@ -619,11 +617,11 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
         lines = count_lines(path, root) if lines is None else str(lines)
         base = dict(date=date, change=change, round=rnd, report=path.stem, source=source, commit=commit, commit_date=when, date_from=date_from, ancestors=up, descendants=down)
         new = [dict(base, record='review', verdict=verdict, lines=lines, sha=sha)] + [dict(base, record='finding', **f) for f in found]
+        new = [{c: ' '.join(str(r.get(c, '')).split()) for c in COLS} for r in new]
         for r in new:      # what is written is what the reader will take: the same rules, before the file exists
-            r = {c: ' '.join(str(r.get(c, '')).split()) for c in COLS}
             why = next((w for w in (fault(c, r[c], kinds(root)[0]) for c in COLS) if w), '')
             if why: raise Refused(f'{path.stem}: {why}')
-        twin = twins(rows, [{c: ' '.join(str(r.get(c, '')).split()) for c in COLS} for r in new])
+        twin = twins(rows + new)
         if twin: raise Refused(f'this report holds a finding row the ledger holds already under another name: {twin}: the same report saved again (other spaces, line ends or name) would count twice')
         mine = [x for x in overrides(root) if x[0] == path.stem]
         if not dry: append_rows(new, root, note=f'kinds of {", ".join(sorted(x[1] for x in mine))} are stated in {OVERRIDES}, not by the report' if mine else '')
@@ -752,7 +750,7 @@ def main(a):
                 if k in opt:
                     if not re.fullmatch(NUMBER, opt[k]): raise Refused(f'--{k} is a whole number of at most 7 digits (0-9), not "{opt[k][:20]}"')
                     opt[k] = int(opt[k])
-            print(add(rest[0], opt['change'], opt.get('round'), opt.get('lines'), opt.get('date'), opt.get('dry', False), source=opt.get('source'), commit=opt.get('commit'), commit_date=opt.get('commit-date')))
+            print(add(rest[0], opt['change'], opt.get('round'), opt.get('lines'), opt.get('date'), opt.get('dry'), source=opt.get('source'), commit=opt.get('commit'), commit_date=opt.get('commit-date')))
             return 0
         print(__doc__); return 0 if a[:1] in (['-h'], ['--help']) else 1
     except BrokenPipeError: raise          # the reader of our output closed the pipe: not "cannot run"

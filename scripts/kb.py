@@ -21,7 +21,7 @@ try:
     import clock
 except Exception as e:          # advisory tool: one line, never a traceback in a session start
     if __name__ != '__main__': raise
-    print(f'kb: NOT AVAILABLE ({type(e).__name__}: {str(e).splitlines()[0] if str(e) else ""}); carry on. Needs: pip install -r requirements-agent-team.txt'); sys.exit(2)
+    print(f'kb: NOT AVAILABLE ({type(e).__name__}: {" ".join(str(e).split())[:200]}); carry on. Needs: pip install -r requirements-agent-team.txt'); sys.exit(2)
 
 read_yaml = ledger.read_yaml          # refuses a key written twice
 
@@ -71,7 +71,7 @@ def repo_files(root):
     try: r = subprocess.run(['git', 'ls-files', '-z', '-co', '--exclude-standard'], cwd=root, capture_output=True, text=True, timeout=20)
     except (OSError, subprocess.TimeoutExpired): return None
     if r.returncode: return None
-    listed = sorted(set(f for f in r.stdout.split('\0') if f))
+    listed = sorted(set(r.stdout.split('\0')) - {''})
     GONE[:] = [f for f in listed if not (pathlib.Path(root) / f).is_file()]          # in git's index, not in the folder: deleted and not yet committed
     return [f for f in listed if f not in GONE]
 
@@ -98,12 +98,12 @@ def removed_files(root, globs):
 def cells(line):
     """A table row's cells; a pipe inside `code` or written \\| is text."""
     out, cur, code, prev = [], '', False, ''
-    for ch in line.strip():
+    for ch in line:
         if ch == '`': code = not code
         if ch == '|' and not code and prev != '\\': out.append(cur); cur = ''
         else: cur += ch
         prev = ch
-    if code: return [c.strip() for c in re.split(r'(?<!\\)\|', line.strip())[1:-1]]
+    if code: return [c.strip() for c in re.split(r'(?<!\\)\|', line)[1:-1]]
     out.append(cur)
     return [c.strip().replace('\\|', '|') for c in out[1:-1]] if cur.strip() == '' else [c.strip() for c in out[1:]]
 
@@ -200,7 +200,7 @@ def rest(r, kind, used):
 
 def seen_count(cell):
     """How often an inbox lesson was seen: the number in its cell, or one and one more for every "seen +1" that scripts/evals.py wrote there."""
-    return int(cell) if re.fullmatch(r'[0-9]{1,6}', cell.strip()) else 1 + len(re.findall(r'\bseen \+1\b', cell))
+    return int(cell) if re.fullmatch(r'[0-9]{1,6}', cell) else 1 + len(re.findall(r'\bseen \+1\b', cell))
 
 
 def outside(text, dashes_read=True):
@@ -275,18 +275,16 @@ def read_inbox(path, text, bad):
 def read_pilot(path, text, bad):
     held = {}
     idx = ROOT_OF[0] / 'evals/LESSONS_INDEX.md'
-    if not idx.is_file(): bad.append('evals/LESSONS_INDEX.md is not there: what holds each pilot lesson is not known')
-    else:
-        faults = []
-        try: index = idx.read_text()
-        except (OSError, UnicodeError) as e: index = ''; faults.append(f'cannot be read ({type(e).__name__})')
-        if '\0' in index: faults.append('holds a NUL byte')
-        OUTSIDE['evals/LESSONS_INDEX.md'] = outside(index, False)
-        rows = list(table_rows(index, faults, 'index')); held = {r['#']: r['held by'] for r in rows}
-        mine = {r['#'] for r in table_rows(text, [], 'pilot', [])}
-        faults += [f'index row "{r["#"][:20]}": not a number' for r in rows if not r['#'].isdigit()][:1] + [f'lesson {n} twice in the index' for n, c in collections.Counter(r['#'] for r in rows).items() if c > 1][:1]
-        faults += [f'lesson {r["#"]} of the index is not on this page' for r in rows if r['#'].isdigit() and r['#'] not in mine][:1]
-        if not held or faults or '\n<<<<<<< ' in '\n' + index: bad.append('evals/LESSONS_INDEX.md: ' + (faults[0][:90] if faults else 'no table of "#" and "held by" rows, or a merge conflict') + ': what holds each pilot lesson is not known')
+    faults = []
+    try: index = idx.read_text()
+    except (OSError, UnicodeError) as e: index = ''; faults.append(f'cannot be read ({type(e).__name__})')
+    if '\0' in index: faults.append('holds a NUL byte')
+    OUTSIDE['evals/LESSONS_INDEX.md'] = outside(index, False)
+    rows = list(table_rows(index, faults, 'index')); held = {r['#']: r['held by'] for r in rows}
+    mine = {r['#'] for r in table_rows(text, [], 'pilot', [])}
+    faults += [f'index row "{r["#"][:20]}": not a number' for r in rows if not r['#'].isdigit()][:1] + [f'lesson {n} twice in the index' for n, c in collections.Counter(r['#'] for r in rows).items() if c > 1][:1]
+    faults += [f'lesson {r["#"]} of the index is not on this page' for r in rows if r['#'].isdigit() and r['#'] not in mine][:1]
+    if not held or faults or '\n<<<<<<< ' in '\n' + index: bad.append('evals/LESSONS_INDEX.md: ' + (faults[0][:90] if faults else 'no table of "#" and "held by" rows, or a merge conflict') + ': what holds each pilot lesson is not known')
     loose = []
     LOOSE[path] = loose
     for r in table_rows(text, bad, 'pilot', loose):
@@ -310,10 +308,10 @@ def bullets(text, stray=None):
     """-> (heading, text) for every top-level "- " bullet, its indented lines joined."""
     head, cur, begun = '', None, False
     for line in text.splitlines() + ['']:
-        if cur is not None and line[:1] in (' ', '\t') and line.strip(): cur += ' ' + line.strip(); continue
+        if cur is not None and line[:1] in (' ', '\t') and line.strip(): cur += line; continue
         if cur is not None: yield head, cur; cur = None
         other = re.match(r'\s{0,1}(\*|\+|\d+[.)]) ', line)
-        if stray is not None and (begun or other) and line.strip() and not line.startswith(('#', '- ', '<!--', '---')): stray.append(f'a line outside any "- " bullet: "{line.strip()[:60]}"')
+        if stray is not None and (begun or other) and line.strip() and not line.startswith(('#', '- ', '<!--', '---')): stray.append(f'a line outside any "- " bullet: "{line[:60]}"')
         if line.startswith('#'): head = line.lstrip('# ')
         elif line.startswith('- '): cur, begun = line[2:], True
 
@@ -409,7 +407,7 @@ OUTSIDE = {}          # path -> the lines of a table page that nobody reads, in 
 
 def conf_fault(conf):
     """Why ops/kb_sources.yaml cannot be used, or '' when every part of it can."""
-    if not isinstance(conf, dict) or not isinstance(conf.get('sources'), list) or not conf['sources']: return 'holds no list of sources'
+    if not isinstance(conf, dict) or not isinstance(conf.get('sources'), list): return 'holds no list of sources'
     if set(conf) - {'sources', 'not_a_source', 'removed'}: return f'has a top key the reader does not know: "{sorted(map(str, set(conf) - {"sources", "not_a_source", "removed"}))[0]}"'
     meant = conf.get('removed') or {}
     if not isinstance(meant, dict) or not all(type(f) is str and type(w) is str and w.strip() for f, w in meant.items()): return 'has a removed list that is not "file": why (each in words)'
@@ -455,8 +453,7 @@ def load(root=ROOT):
                 bad += [f'line {n}: a merge conflict marker' for n, l in enumerate(text.splitlines(), 1) if l.startswith(('<<<<<<< ', '>>>>>>> '))]
                 if SCHEMA[s['type']]['kind'] in ('table', 'bullets'): OUTSIDE[f] = outside(text, s['type'] not in ('inbox', 'problems'))          # on those two pages only the rows are items
                 got = list(READERS[s['type']](f, text, bad))
-            except (OSError, UnicodeError) as e: bad.append(f'cannot be read ({type(e).__name__})')
-            except Exception as e: bad.append(f'the reader failed ({type(e).__name__}: {str(e)[:80]})')
+            except Exception as e: bad.append(f'cannot be read: the reader failed ({type(e).__name__}: {str(e)[:80]})')
             odd = [r for r in got if not (all(type(r[k]) is str for k in FIELDS if k not in ('seen', 'also')) and type(r['seen']) is int and all(type(x) is str for x in r['also']))]
             if odd: bad.append(f'{len(odd)} item(s) with a value that is not text, e.g. {str(odd[0]["id"])[:40]}: not read'); got = [r for r in got if r not in odd]
             new = [n for n, i in LOOSE.get(f, []) if i not in map(str, s.get('loose', []))]
@@ -475,7 +472,7 @@ def load(root=ROOT):
     if was is None: rep['problems'].append('git log cannot say which source files were removed by a commit: not checked')
     rep['problems'] += [f'{f}: removed by a commit (or by `git rm`, not yet committed) and not there now: what it held is not read (put it back, or state it under removed: in {CONFIG} with the reason)' for f in was or [] if f not in (conf.get('removed') or {}) and f not in GONE]
     if note: rep['notes'].append(note)
-    if any(s['type'] == 'ledger' for s in conf['sources']) and not any(p.startswith(ledger.LEDGER + '/') for p in rep['problems']):
+    if not any(p.startswith(ledger.LEDGER + '/') for p in rep['problems']):
         try: ledger.read_rows(root)          # the ledger's own check of the whole folder: one report under two names, a file that is not .csv
         except ledger.Unreadable as e: rep['problems'].append(f'{ledger.LEDGER}/: {str(e)[:200]}')
     rep['loose'] = {f: len(v) for f, v in LOOSE.items() if v}; rep['outside'] = {f: n for f, n in OUTSIDE.items() if n}
@@ -563,9 +560,9 @@ def search(records, query, n=10, groups=None):
     got = []
     for r, d in zip(records, docs):
         c = collections.Counter(d)
-        each = [max((k * math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) * c[w] * 2.2 / (c[w] + 1.2 * (.5 + .5 * len(d) / avg)) for w, k in sorted(one.items()) if c[w]), default=0) for one in asked]
+        each = [max((k * math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) * c[w] * 2.2 / (c[w] + 1.2 * (.5 + .5 * len(d) / avg)) for w, k in sorted(one.items()))) for one in asked]
         if not any(each): continue
-        boost = (PRIOR if r['id'].split(':')[0] in CURATED else 1) * (SAYING if says and any(x in f' {" ".join(d)} ' for x in says) else 1)
+        boost = (PRIOR if r['id'].split(':')[0] in CURATED else 1) * (SAYING if any(x in f' {" ".join(d)} ' for x in says) else 1)
         got.append((round(sum(each) * (sum(map(bool, each)) / len(each)) ** .5 * boost, 6), r))
     return sorted(got, key=lambda x: (-x[0], x[1]['id']))[:n]
 
@@ -586,7 +583,7 @@ def log_query(root, query, got):
 
 def line(r, width=150):
     tags = f'{r["kind"]}{", seen " + str(r["seen"]) if r["seen"] > 1 else ""}{", " + r["status"].split(":")[0].upper() if r["status"].lower().startswith(("dropped", "duplicate")) else ""}'
-    like = r.get('like') or []
+    like = r.get('like')
     return (f'{r["id"]}  [{tags}]  {r["what"][:width]}' + ('...' if len(r['what']) > width else '')
             + (f'  (and {len(like)} like it: {", ".join(like[:2])}{"..." if len(like) > 2 else ""})' if like else ''))
 
@@ -606,7 +603,7 @@ def head(records, rep):
 
 
 def areas(root):
-    try: got = {k: v or [] for k, v in (read_yaml((pathlib.Path(root) / 'ops/fix_areas.yaml').read_text()) or {}).items()}
+    try: got = {k: v or [] for k, v in read_yaml((pathlib.Path(root) / 'ops/fix_areas.yaml').read_text()).items()}
     except (OSError, UnicodeError, yaml.YAMLError, AttributeError): return None
     return got if got and all(isinstance(v, list) and all(isinstance(g, str) for g in v) for v in got.values()) else None
 
@@ -639,7 +636,7 @@ def about(records, target, amap, full=None):
 def also_by_word(t, keep, got, groups, n):
     """For an area or stage WORD (not a path): the items filed under it are only those whose files or area name it, so a finding filed under its
     own change is not among them. Say how many more items hold the word or its sayings, and show the first: REAL findings, rules and curated lessons first."""
-    if '/' in t or '.' in t or not t.strip(): return
+    if '/' in t or '.' in t: return
     have = {r['id'] for r in got} | {i for r in got for i in r.get('like') or []}
     more = [r for _, r in search(keep, t, len(keep), groups) if r['id'] not in have]
     if not more: return
@@ -684,7 +681,7 @@ def opt(argv, name, default=''):
 def main(argv, root=ROOT):
     argv = list(argv)
     for s in (sys.stdout, sys.stderr):          # a terminal that is not UTF-8 gets the sign written out (\xb7), not a traceback
-        if s is not None and hasattr(s, 'reconfigure') and (s.encoding or '').lower().replace('-', '') != 'utf8': s.reconfigure(errors='backslashreplace')
+        if hasattr(s, 'reconfigure'): s.reconfigure(errors='backslashreplace')
     cmd = argv.pop(0) if argv else ''
     if cmd not in ('search', 'for', 'show', 'stats', 'check', 'index', 'export'): print(__doc__); return 2
     kind, area, since, out, num = opt(argv, '--kind'), opt(argv, '--area'), opt(argv, '--since', None), opt(argv, '--out'), opt(argv, '--n', '10')
@@ -692,15 +689,14 @@ def main(argv, root=ROOT):
     if top_only: argv.remove('--top')
     if not re.fullmatch(r'[0-9]{1,6}', num) or (since is not None and ledger.day_fault(since, '9999-12-31', '0001-01-01')) or any(a.startswith('--') for a in argv):
         print('kb: --n takes a whole number of at most 6 digits, --since a day of the calendar as YYYY-MM-DD; unknown options are refused', file=sys.stderr); return 2
-    since = since or ''
     if cmd == 'for':
         def late(*_): print(f'kb: no answer within {LIMIT} s; carry on (advisory only)', flush=True); os._exit(0)
         signal.signal(signal.SIGALRM, late); signal.alarm(LIMIT)
     records, rep = load(root)
-    kinds_held = sorted({r['kind'] for r in records})
-    if records and kind and kind not in kinds_held: print(f'kb: no kind "{kind}"; the kinds: {", ".join(kinds_held)}', file=sys.stderr); return 2
-    if records and area and not any(area.lower() in r['area'].lower() for r in records): print(f'kb: no item has "{area}" in its area (nothing is searched by that; try `for {area}`)', file=sys.stderr); return 2
     if not records: print(head(records, rep), file=sys.stderr); print('kb: nothing could be read', file=sys.stderr); return 2
+    kinds_held = sorted({r['kind'] for r in records})
+    if kind and kind not in kinds_held: print(f'kb: no kind "{kind}"; the kinds: {", ".join(kinds_held)}', file=sys.stderr); return 2
+    if not any(area.lower() in r['area'].lower() for r in records): print(f'kb: no item has "{area}" in its area (nothing is searched by that; try `for {area}`)', file=sys.stderr); return 2
     print(head(records, rep), file=sys.stderr if cmd == 'export' else sys.stdout)
     if cmd == 'check':
         if load(root)[0] != records: rep['problems'].append('two builds differ')
@@ -746,7 +742,7 @@ def main(argv, root=ROOT):
         for want in argv or ['']:
             r = by.get(want)
             if not r:
-                near = [i for i in by if want and (i.split(':', 1)[1] == want or i.endswith(':' + want))]
+                near = [i for i in by if want and i.endswith(':' + want)]
                 print(f'no item {want} among {len(records)}' + (f'; did you mean {", ".join(near[:5])}?' if near else '')); continue
             for k in FIELDS:
                 if r[k]: print(f'{k}: ' + ('\n  '.join(map(str, r[k])) if k == 'also' else str(r[k])))
