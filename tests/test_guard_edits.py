@@ -192,7 +192,7 @@ def test_edits_are_made_from_the_syntax_tree():
 
 
 def test_every_statement_kind_is_accounted_for():
-    """walk the grammar: a sample of every statement and clause class, none of them dropped in silence (review pass 2, G3)"""
+    """walk the grammar: a sample of every statement and clause class, none of them dropped in silence (review pass 2: hf_rev2_G3)"""
     import ast
     have = {
         'FunctionDef': 'def f(): pass', 'AsyncFunctionDef': 'async def f(): pass', 'ClassDef': 'class C: pass', 'Return': 'def f(a):\n    return a', 'Delete': 'a = 1\ndel a', 'Assign': 'a = f()', 'AugAssign': 'a = 0\na += 1',

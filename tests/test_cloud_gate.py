@@ -476,7 +476,7 @@ def test_m4_only_jobs_that_exist_are_counted():
     with patched(paidjob, records=lambda *a: recs[:2]): expect(g.money(sha, 'guards-') == (0.01, 0.001, 1, False), f'M4: {g.money(sha, "guards-")}')
     with patched(paidjob, records=lambda *a: recs[:2] + recs[3:]): expect(g.money(sha, 'guards-') == (0.02, 0.001, 2, True), f'M4: a launch whose reply was lost may exist and is counted, its cost still to come: {g.money(sha, "guards-")}')
     gone = mk(p, job_id=None, stage='UNSEEN_LAUNCH', actual_usd=0.012)
-    with patched(paidjob, records=lambda *a: [recs[0], gone]): expect(g.money(sha, 'guards-') == (0.02, 0.013, 2, False), f'P4: an abandoned launch is charged in the ledger and counted here: {g.money(sha, "guards-")}')
+    with patched(paidjob, records=lambda *a: [recs[0], gone]): expect(g.money(sha, 'guards-') == (0.02, 0.013, 2, False), f'hf_rev2_P4: an abandoned launch is charged in the ledger and counted here: {g.money(sha, "guards-")}')
 
 
 def again_hub(**kv):
@@ -529,21 +529,21 @@ def test_again_refused_or_unanswered():
     H.refuse = None; H.asked.clear(); H.gate()
     expect('guards-r1-1of1' not in [a['check'] for a in H.asked], 'and leaves the record: a later run without --again does not pay for it')
     H = Ledgered(**dict(GOOD, **{'guards-1of1': 'broken'})); H.gate(); H.lost = 'guards-r1-1of1'; H.on_hub = [1]; code, out = H.gate('--again')
-    expect(code == 3 and 'guards-r1-1of1' in out, f'P1: a second try with no reply is running: exit 3: {code} {out}')
+    expect(code == 3 and 'guards-r1-1of1' in out, f'hf_rev2_P1: a second try with no reply is running: exit 3: {code} {out}')
     H.lost = None; H.asked.clear(); H.results['guards-r1-1of1'] = GOOD['guards-1of1']; code, out = H.gate()
-    expect('guards-r1-1of1' in [a['check'] for a in H.asked] and code == 0, f'P1: the next run finds it again by its record: {code} {out}')
+    expect('guards-r1-1of1' in [a['check'] for a in H.asked] and code == 0, f'hf_rev2_P1: the next run finds it again by its record: {code} {out}')
 
 
 def test_the_record_decides_every_launch():
-    """P2: an edit of the limits, the boot line, the image or the machines launches nothing for a judged commit"""
+    """hf_rev2_P2: an edit of the limits, the boot line, the image or the machines launches nothing for a judged commit"""
     H = Hub(**GOOD); H.gate(); first = [{k: a[k] for k in ('check', 'key', 'boot', 'image', 'flavor', 'timeout', 'source')} for a in H.asked]; H.asked.clear()
     with patched(cc, BOOT='other boot', CI_IMAGE='other:image'), patched(g, MAX_JOBS=1, GUARD_FLAVOR='cpu-xl'), patched(g.guard_edits, MAX_TESTS=1, SETUP_S=9999):
         code, out = H.gate('--flavor', 'cpu-xl')
-    expect(code == 0 and [{k: a[k] for k in first[0]} for a in H.asked] == first and 'keep the machines of its first run' in out, f'P2: the same jobs: {out}')
+    expect(code == 0 and [{k: a[k] for k in first[0]} for a in H.asked] == first and 'keep the machines of its first run' in out, f'hf_rev2_P2: the same jobs: {out}')
 
 
 def test_newest_job_wins_whatever_the_listing_says():
-    """P3, D1: a fresh clone adopts two jobs of one key; the one made last is the one read"""
+    """hf_rev2_P3, D1: a fresh clone adopts two jobs of one key; the one made last is the one read"""
     import datetime
     key = 'k' * 16; recs = []
     job = lambda i, at: types.SimpleNamespace(id=i, labels={'ys_run': i}, created_at=datetime.datetime(2026, 12, 25, 13, at, tzinfo=datetime.timezone.utc), status=types.SimpleNamespace(stage='COMPLETED'))
@@ -628,7 +628,7 @@ def test_live_jobs_and_owed_costs():
         with patched(paidjob, records=lambda *a: [rec]), patched(cc, wait=lambda *a: None): got = g.live(api, sha, 'guards-')
         expect(len(got) == n, f'live: {rec["state"]} {rec["stage"]} job {rec["job_id"]}, on the hub {on_hub}: {got}')
     H = Ledgered(lost='repeat-2of2', **GOOD); H.on_hub = [1]; code, out = H.gate()
-    expect(code == 3 and 'repeat-2of2 (job of a launch with no reply)' in out, f'P1: a launch with no reply whose job the hub lists is running: {code} {out}')
+    expect(code == 3 and 'repeat-2of2 (job of a launch with no reply)' in out, f'hf_rev2_P1: a launch with no reply whose job the hub lists is running: {code} {out}')
     H = Ledgered(lost='repeat-2of2', **GOOD); code, out = H.gate()
     expect(code == 2 and 'actual so far $' in out, f'a job that may exist has a cost still to come, also when nothing runs: {code} {out}')
 
