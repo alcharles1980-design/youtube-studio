@@ -38,13 +38,30 @@ def settings():
     except (OSError, ValueError) as e: raise SystemExit(f'REFUSED: ops/engine.json cannot be read ({type(e).__name__}): the money guard needs Albert\'s limits')
 
 
+def limit_value(v, name):
+    """`v` as a limit in dollars, or a named refusal: a finite number above 0 and at most LIMIT_CEILING. `name` says where the figure came from. The ONE rule for every limit,
+    whether it is read from ops/engine.json (limit_of) or handed to check() by a caller in `spent`."""
+    try: v = float(v)
+    except (ValueError, TypeError) as e: raise SystemExit(f'REFUSED: {name} is not a number ({type(e).__name__}): the money guard needs every one of Albert\'s limits')
+    if not (0 < v <= LIMIT_CEILING): raise SystemExit(f'REFUSED: {name} is {v}: it must be a number above 0 and at most {LIMIT_CEILING:g}')
+    return v
+
+
+def amount_value(v, name):
+    """`v` as dollars already spent or about to be spent, or a named refusal: a finite number at or above 0 (rounding dust down to -DUST passes, as in ledger()). A NaN here
+    makes every comparison in check() false, so nothing would refuse; a negative figure lowers a total."""
+    try: v = float(v)
+    except (ValueError, TypeError) as e: raise SystemExit(f'REFUSED: {name} is not a number ({type(e).__name__}): the money guard cannot judge a launch on it. Nothing is launched.')
+    if not math.isfinite(v) or v < -DUST: raise SystemExit(f'REFUSED: {name} is {v}: it must be a finite amount at or above 0. Nothing is launched.')
+    return v
+
+
 def limit_of(s, key, default=None):
     """one limit of Albert's from the settings `s`, in dollars: a finite number above 0 and at most LIMIT_CEILING, or a named refusal. The ONE reader of every limit the guard
-    compares against (the run limit, the video budget, the test line, the month budget): a NaN made every comparison false, so the limit never refused (attack pass 1)."""
-    try: v = float(s[key] if default is None else s.get(key, default))
-    except (ValueError, KeyError, TypeError) as e: raise SystemExit(f'REFUSED: ops/engine.json {key} is not a number ({type(e).__name__}): the money guard needs every one of Albert\'s limits')
-    if not (0 < v <= LIMIT_CEILING): raise SystemExit(f'REFUSED: ops/engine.json {key} is {v}: it must be a number above 0 and at most {LIMIT_CEILING:g}')
-    return v
+    compares against (the run limit, the video budget, the test line, the month budget, the tooling cap): a NaN made every comparison false, so the limit never refused (attack pass 1)."""
+    try: v = s[key] if default is None else s.get(key, default)
+    except (KeyError, TypeError, AttributeError) as e: raise SystemExit(f'REFUSED: ops/engine.json {key} is not a number ({type(e).__name__}): the money guard needs every one of Albert\'s limits')
+    return limit_value(v, f'ops/engine.json {key}')
 
 
 def _run_limit():
@@ -65,14 +82,16 @@ def month_now():
     return paidjob.now_utc()[:7]
 
 
-def ledger():
-    """the rows of sessions/costs.csv for this project, for the guard's sums, or a named refusal: the file must be there, start with the header, and every row must have its
+def ledger(path=None):
+    """the rows of sessions/costs.csv for this project, for the guard's sums, or a named refusal (`path`: another ledger file, for scripts/tooling_spend.py's `costs=`; no
+    guard of a launch passes one): the file must be there, start with the header, and every row must have its
     cells, a project, a UTC stamp and amounts that are empty or a finite number at or above 0 (rounding dust down to -DUST passes). The adder (pipeline/qa/spend.py) reads a
     missing file as no rows and an odd amount as $0: fine for a status line, not for a launch (attack pass 1: each of those allowed a launch)."""
     import engine
-    bad = lambda why: SystemExit(f'REFUSED: sessions/costs.csv {why}: the money guard cannot tell what is already spent, so nothing is launched. Mend the file (git shows its last good state); do not delete it.')
+    name = 'sessions/costs.csv' if path is None else str(path)
+    bad = lambda why: SystemExit(f'REFUSED: {name} {why}: the money guard cannot tell what is already spent, so nothing is launched. Mend the file (git shows its last good state); do not delete it.')
     try:
-        with open(engine.COSTS, newline='') as fh: lines = list(csv.reader(fh))
+        with open(engine.COSTS if path is None else path, newline='') as fh: lines = list(csv.reader(fh))
     except FileNotFoundError: raise bad('is missing')
     except (OSError, ValueError, csv.Error) as e: raise bad(f'cannot be read as the ledger ({type(e).__name__})')
     if not lines or lines[0] != HEADER: raise bad(f"does not start with its header line ({','.join(HEADER)})")
@@ -172,7 +191,13 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     test = video == TEST_LINE
     if today is None:
         import clock; today = clock.today()
-    vs, ms, vb, mb = spent if spent is not None else logged_test() if test else logged(video, today)
+    worst = amount_value(worst, "this launch's worst case")      # a NaN worst case is above no limit and past no budget
+    if spent is not None:      # figures handed in by a caller (paidjob.guard adds open jobs to the ledger's; tests) are held to the same rules as the ones read here
+        try: vs, ms, vb, mb = spent
+        except (TypeError, ValueError) as e: raise SystemExit(f'REFUSED: the spend handed to the money guard is not its four figures ({type(e).__name__}). Nothing is launched.')
+        vs, ms = amount_value(vs, f'the spend already logged for {"repo test runs" if test else "the video"} (handed to the money guard)'), amount_value(ms, 'the spend already logged for the month (handed to the money guard)')
+        vb, mb = limit_value(vb, f'the {"test budget for the month" if test else "video budget"} handed to the money guard'), limit_value(mb, 'the month budget handed to the money guard')
+    else: vs, ms, vb, mb = logged_test() if test else logged(video, today)
     LIMIT = _run_limit()
     what, line, name = ('repo test runs this month', f'${vb:.2f} a month for repo test runs', 'test budget for the month') if test else ('this video', f'${vb:.2f} a video', 'video budget')
     nums = f"logged for {what} ${vs:.2f}, logged this month ${ms:.2f}, this launch's worst case ${worst:.2f} (limits: ${LIMIT:.2f} a run, {line}, ${mb:.2f} a month)"

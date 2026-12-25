@@ -307,6 +307,205 @@ def test_a_recorded_approval_lifts_the_test_line_as_it_lifts_any_budget():
             ok, out = ask(approval='repo test runs'); assert not ok and 'today and yesterday only' in out, out
 
 
+# ---------- the siblings of attack pass 1 (the tooling cap, run records, figures handed to check(), the engine's brakes, the cloud render's own reads) ----------
+def named(why, call, starts, exc=SystemExit):
+    """the call must stop with a named refusal (SystemExit, or the class given) that starts with `starts`; never go ahead, never a raw error -> the refusal's text"""
+    try: got = call()
+    except exc as e:
+        assert str(e).startswith(starts), f'{why}: refused, but not by the expected name: {e}'; return str(e)
+    except BaseException as e: raise AssertionError(f'{why}: ended in {type(e).__name__} ({e}), not in a named refusal')
+    raise AssertionError(f'{why}: went ahead: {got!r}')
+
+
+TOOL = dict(SETTINGS, tooling_budget_usd=10)
+TROW = '2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,tooling: build ACTUAL,,{usd},x\n'
+
+
+def test_the_tooling_cap_is_read_by_the_one_reader_and_never_at_import():
+    """scripts/tooling_spend.py took NaN, inf, 0, a negative and a huge figure as the cap, and read a settings file it could not read (or one without the key) as $10"""
+    import tooling_spend, cloud_render
+    assert 'CAP' not in vars(tooling_spend) and '_cap' not in vars(tooling_spend), 'the cap is read when asked for, through spend_guard.limit_of, never at import'
+    for bad in BAD_LIMITS + (MISSING,):
+        s = dict(SETTINGS) if bad is MISSING else dict(TOOL, tooling_budget_usd=bad)
+        with scratch(settings=s):
+            for what, call in (('room', lambda: tooling_spend.room(0.01)), ('cap', tooling_spend.cap), ('CAP', lambda: tooling_spend.CAP), ('the cloud render', lambda: cloud_render.guard(0.01, 0.02, 1, tooling=True))):
+                named(f'tooling_budget_usd = {bad!r}, {what}', call, 'REFUSED: ops/engine.json tooling_budget_usd is ')
+    for text in ('{', '', '[1, 2]', '"ten"'):
+        with scratch(settings=TOOL) as d:
+            (d / 'ops/engine.json').write_text(text)
+            for call in (lambda: tooling_spend.room(0.01), tooling_spend.cap, lambda: cloud_render.guard(0.01, 0.02, 1, tooling=True), lambda: cloud_render.guard(0.01, 0.02, 1)):
+                named(f'ops/engine.json holding {text!r}', call, 'REFUSED: ops/engine.json cannot be read (')
+    with scratch(settings=TOOL, ledger=HEAD + TROW.format(usd='9.90')):
+        assert tooling_spend.cap() == tooling_spend.CAP == 10.0 and tooling_spend.total() == 9.90
+        assert tooling_spend.room(0.10) and not tooling_spend.room(0.11), 'exactly at the cap fits, a cent more does not'
+        ok, lines = cloud_render.guard(0.01, 0.11, 1, tooling=True); assert not ok and 'past the $10 cap' in ' '.join(lines), lines
+        ok, lines = cloud_render.guard(0.01, 0.10, 1, tooling=True); assert ok and 'tooling so far $9.90 of $10' in ' '.join(lines), lines
+    for good, cap in (('10', 10.0), (12.5, 12.5), (1000, 1000.0)):
+        with scratch(settings=dict(TOOL, tooling_budget_usd=good)): assert tooling_spend.cap() == cap
+    assert tooling_spend.cap() == json.loads((ROOT / 'ops/engine.json').read_text())['tooling_budget_usd'] and tooling_spend.room(0.0001), "the repo's own cap and ledger must pass"
+
+
+def test_the_tooling_sum_refuses_a_ledger_or_an_amount_it_cannot_read():
+    """its sum over a missing, empty or headerless ledger read as $0.00 spent, so the cap never refused; `room nan` and `room -5` were taken"""
+    import tooling_spend
+    for name, text, why in LEDGERS:
+        with scratch(settings=TOOL, ledger=False if text == 'folder' else text) as d:
+            if text == 'folder': (d / 'sessions/costs.csv').mkdir()
+            for what, call in (('room', lambda: tooling_spend.room(0.01)), ('total', tooling_spend.total)): named(f'the ledger {name}, {what}', call, 'REFUSED: sessions/costs.csv ' + why)
+            other = d / 'sessions/costs.csv'; named(f'the ledger {name} given as costs=', lambda: tooling_spend.room(0.01, costs=other), f'REFUSED: {other} {why}')
+            if text is False:
+                named('a row added to a missing ledger', lambda: tooling_spend.add('x', 0.01, branch='b', costs=other), f'REFUSED: {other} is missing'); assert not other.exists(), 'a ledger with no header line was made'
+    for cell in BAD_CELLS:
+        with scratch(settings=TOOL, ledger=HEAD + TROW.format(usd=cell)): named(f'a tooling row of {cell}', lambda: tooling_spend.room(0.01), 'REFUSED: sessions/costs.csv row 2: actual_usd is ')
+    with scratch(settings=TOOL) as d:
+        f = d / 'sessions/costs.csv'
+        for bad in (float('nan'), 'nan', float('inf'), '-inf', -5, '-0.01', 'x', '', None, [], '$1'):
+            named(f'room({bad!r})', lambda: tooling_spend.room(bad), 'REFUSED: the amount asked of the tooling cap is ')
+            named(f'add({bad!r})', lambda: tooling_spend.add('x', bad, branch='b', costs=f), 'REFUSED: the amount of a tooling row is '); assert f.read_text() == HEAD, f'add({bad!r}) wrote a row'
+        tooling_spend.add('one', '0.25', branch='b', costs=f); tooling_spend.add('tooling: two', 0.5, branch='b', costs=f)
+        assert f.read_text().count('\n') == 3 and '\r' not in f.read_text() and tooling_spend.total() == tooling_spend.total(costs=f) == 0.75 and len(spend_guard.ledger()) == 2, f.read_text()
+        assert tooling_spend.room(9.25) and not tooling_spend.room(9.26)
+
+
+BAD_RECORDS = (('no created', dict(created=MISSING), '`created`'), ('created null', dict(created=None), '`created`'), ('created a number', dict(created=20261220), '`created`'), ('created not a stamp', dict(created='yesterday'), '`created`'),
+               ('created a list', dict(created=['2026-12-20T00:00:00Z']), '`created`'), ('no worst', dict(worst=MISSING), '`worst`'), ('worst NaN', dict(worst=float('nan')), '`worst`'), ('worst inf', dict(worst=float('inf')), '`worst`'),
+               ('worst a word', dict(worst='0.50'), '`worst`'), ('worst negative', dict(worst=-0.5), '`worst`'), ('worst null', dict(worst=None), '`worst`'), ('worst true', dict(worst=True), '`worst`'),
+               ('no est', dict(est=MISSING), '`est`'), ('est NaN', dict(est=float('nan')), '`est`'), ('est a word', dict(est='x'), '`est`'), ('actual NaN', dict(actual_usd=float('nan'), actual_written=True, state='closed'), '`actual_usd`'),
+               ('actual a word', dict(actual_usd='0.45', actual_written=True, state='closed'), '`actual_usd`'), ('actual negative', dict(actual_usd=-1, actual_written=True, state='closed'), '`actual_usd`'),
+               ('no video', dict(video=MISSING), '`video`'), ('video null', dict(video=None), '`video`'), ('no tag', dict(tag=MISSING), '`tag`'), ('no kind', dict(kind=MISSING), '`kind`'), ('no key', dict(key=MISSING), '`key`'),
+               ('no state', dict(state=MISSING), '`state`'), ('state a word', dict(state='done'), '`state`'), ('items null', dict(items=None), '`items`'))
+
+
+def test_a_run_record_without_its_fields_is_a_named_refusal_that_names_the_file():
+    """a record with no `created` ended the money guard in a raw KeyError; a NaN worst case went into its sum (every launch then allowed)"""
+    import cloud_render, io
+    shapes = [(n, {k: v for k, v in dict(rec('bad', worst=0.5, est=0.01), **ch).items() if v is not MISSING}, field) for n, ch, field in BAD_RECORDS]
+    shapes += [('a list', [1, 2], 'not a record'), ('a word', 'open', 'not a record'), ('null', None, 'not a record')]
+    for name, body, field in shapes:
+        with scratch([(LINE, 1.00)], [rec('good', worst=0.25, est=0.01)]) as d:
+            f = d / 'runs/bad.json'; text = json.dumps(body); f.write_text(text)
+            for video, kind in ((LINE, KIND), (VIDEO, 'image')):
+                out = refused(f'a record with {name}, {video}', 0.18, video, None, kind=kind)
+                assert out.startswith(f'REFUSED: the run record {f} is damaged (') and field in out and out.endswith('Nothing was uploaded or launched.'), (name, out)
+            named(f'a record with {name}, the cloud render', lambda: cloud_render.video_guard(pathlib.Path('content') / VIDEO, 0.18), f'REFUSED: the run record {f} is damaged (', paidjob.Stop)
+            named(f'a record with {name}, records()', paidjob.records, f'REFUSED: the run record {f} is damaged (', paidjob.Stop)
+            named(f'a record with {name}, find()', lambda: paidjob.find(tag='good'), f'REFUSED: the run record {f} is damaged (', paidjob.Stop)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf): paidjob.status(); paidjob.reconcile(None)      # the list and the booking of the OTHER records still work, and say so loudly
+            out = buf.getvalue(); assert out.count(f'DAMAGED RECORD, LEFT OUT: the run record {f} is damaged (') == 2 and field in out and '\ngood  check  ' in '\n' + out, (name, out)
+            with contextlib.redirect_stdout(io.StringIO()): assert [r['tag'] for r in paidjob.records(loose=True)] == ['good'] and f.read_text() == text, 'a damaged record is never rewritten or deleted by a reader'
+    with scratch([(LINE, 1.00)], [rec('good', worst=0.25, est=0.01)]) as d:
+        (d / 'runs/half.json').write_text('{"tag": "half", ')
+        out = refused('a record cut short', 0.18, LINE, None, kind=KIND); assert out.startswith(f"REFUSED: the run record {d / 'runs/half.json'} is damaged (it cannot be read"), out
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): paidjob.status()
+        assert 'DAMAGED RECORD, LEFT OUT' in buf.getvalue() and 'good  check  ' in buf.getvalue(), buf.getvalue()
+    with scratch([(LINE, 1.00)], [rec('good', worst=0.25, est=0.01), rec('done', actual=0.45), dict(rec('nokey', worst=0.1), key='')]): ok, out = ask(); assert ok and 'repo test runs this month $1.80' in out, f'whole records are counted as before: {out}'
+    adopted = dict(rec('adopted', worst=0.30, est=0.01), state='closed', actual_written=True, actual_usd=None)      # closed in another work copy with no amount on the record (paidjob.adopt, the ACTUAL row already in its ledger)
+    with scratch([(LINE, 19.60)], [adopted]): ok, out = ask(); assert not ok and '$19.90 already logged for repo test runs this month' in out, f'a closed job of another work copy with no amount counts at its worst case, never $0: {out}'
+    with scratch([(LINE, 19.60)], [dict(adopted, root=None)]) as d:
+        paidjob.ROOT = d; adopted['root'] = str(d)
+        (d / 'runs/adopted.json').write_text(json.dumps(adopted)); ok, out = ask(); assert ok and 'repo test runs this month $19.60' in out, f"this work copy's own closed job is in its own ledger: {out}"
+
+
+BAD_AMOUNTS = (float('nan'), 'nan', float('inf'), '-inf', -1, -0.006, 'x', None, [], '$1')
+
+
+def test_figures_handed_to_check_are_held_to_the_rules_of_the_ones_it_reads():
+    """check(spent=...) took the caller's budgets and sums as they came: a NaN budget refused nothing, a negative sum made room"""
+    import launch_job
+    with scratch():
+        for bad in BAD_LIMITS:
+            named(f'a video budget of {bad!r} in spent', lambda: spend_guard.check(0.18, VIDEO, spent=(0.0, 0.0, bad, 40.0)), 'REFUSED: the video budget handed to the money guard is ')
+            named(f'a test line of {bad!r} in spent', lambda: spend_guard.check(0.18, LINE, spent=(0.0, 0.0, bad, 40.0), kind=KIND), 'REFUSED: the test budget for the month handed to the money guard is ')
+            named(f'a month budget of {bad!r} in spent', lambda: spend_guard.check(0.18, VIDEO, spent=(0.0, 0.0, 7.5, bad)), 'REFUSED: the month budget handed to the money guard is ')
+            named(f'the voice launcher, a month budget of {bad!r}', lambda: launch_job.check_money(launch_job.costs(139, 1, 5400, 4), '', 5400, VIDEO, rows=[], spent=(0.0, 0.0, 5.0, bad)), 'REFUSED: the month budget handed to the money guard is ')
+        for bad in BAD_AMOUNTS:
+            named(f'{bad!r} logged for the video in spent', lambda: spend_guard.check(0.18, VIDEO, spent=(bad, 0.0, 7.5, 40.0)), 'REFUSED: the spend already logged for the video (handed to the money guard) is ')
+            named(f'{bad!r} logged for repo test runs in spent', lambda: spend_guard.check(0.18, LINE, spent=(bad, 0.0, 20.0, 40.0), kind=KIND), 'REFUSED: the spend already logged for repo test runs (handed to the money guard) is ')
+            named(f'{bad!r} logged for the month in spent', lambda: spend_guard.check(0.18, VIDEO, spent=(0.0, bad, 7.5, 40.0)), 'REFUSED: the spend already logged for the month (handed to the money guard) is ')
+            named(f'a worst case of {bad!r}', lambda: spend_guard.check(bad, VIDEO, spent=(0.0, 0.0, 7.5, 40.0)), "REFUSED: this launch's worst case is ")
+            named(f'a worst case of {bad!r}, the ledger read here', lambda: spend_guard.check(bad, VIDEO), "REFUSED: this launch's worst case is ")
+            out = refused(f'a worst case of {bad!r} through the guard', bad, VIDEO, None, kind='image'); assert out.startswith("REFUSED: this launch's worst case is ") and out.endswith('Nothing was uploaded or launched.'), out
+        for bad in ((1.0, 2.0, 3.0), (), 5, 'abc', (1, 2, 3, 4, 5)):
+            named(f'spent = {bad!r}', lambda: spend_guard.check(0.18, VIDEO, spent=bad), 'REFUSED: the spend handed to the money guard is not its four figures')
+        assert spend_guard.check(0.18, VIDEO, spent=(0.0, 0.0, 5.0, 40.0))[0] is None and spend_guard.check(0.18, VIDEO, spent=(-0.004, '1.5', 7.5, 1000))[0] is None and spend_guard.check(0, VIDEO, spent=(0, 0, 0.01, 0.01))[0] is None
+        msg, nums = spend_guard.check(0.18, VIDEO, spent=(7.40, 0.0, 7.5, 40.0)); assert msg and 'would pass the $7.50 video budget' in msg, msg
+        assert spend_guard.limit_value('20', 'x') == 20.0 and spend_guard.amount_value(' 5 ', 'x') == 5.0
+
+
+def snap_of(**settings):
+    s = {k: v for k, v in dict(dict(engine.DEFAULTS, video_budget_usd=7.5), **settings).items() if v is not MISSING}
+    return dict(settings=s, wip=1, ready_to_upload=[], videos=[dict(folder=VIDEO, spent=1.0, open=2)], formula=dict(of=0, eli5=0), queue_albert=[])
+
+
+def stops(snap, code): return [i for i in engine.brake_items(snap, TODAY)[0] if i['level'] == 'STOP' and i['code'] == code]
+
+
+def test_a_brake_limit_the_engine_cannot_read_is_a_stop_brake_never_no_brake():
+    """scripts/engine.py compared the spend with the settings as they came: a NaN month budget is above every spend (no brake), a word ended the engine in a raw TypeError"""
+    import io
+    codes = lambda snap: sorted({i['code'] for i in engine.brake_items(snap, TODAY)[0] if i['level'] == 'STOP'})
+    with scratch([(VIDEO, 1.00)]):
+        assert codes(snap_of()) == [], codes(snap_of())
+        for key in engine.BRAKE_LIMITS:
+            for bad in BAD_LIMITS + (MISSING,):
+                got = stops(snap_of(**{key: bad}), 'bad-setting'); assert len(got) == 1 and got[0]['message'].startswith(f'ops/engine.json {key} is ') and 'nothing new starts' in got[0]['message'] and not got[0]['video'], (key, bad, got)
+            for good in (1000, '40', 40.0, 0.01): assert not stops(snap_of(**{key: good}), 'bad-setting'), (key, good)
+        for bad in (float('nan'), float('inf'), 'two', '2', None, -1, [], {}, True, MISSING):
+            got = stops(snap_of(wip_limit=bad), 'bad-setting'); assert len(got) == 1 and got[0]['message'].startswith('ops/engine.json wip_limit is '), (bad, got)
+        for good in (0, 1, 2, 2.0): assert not stops(snap_of(wip_limit=good), 'bad-setting'), good
+        assert len(stops(snap_of(wip_limit='x', month_budget_usd=float('nan'), video_budget_usd=None, run_limit_usd=0), 'bad-setting')) == 4
+        s, bad = engine.checked_limits(dict(engine.DEFAULTS, month_budget_usd='40', video_budget_usd=float('nan'))); assert s['month_budget_usd'] == 40.0 and s['video_budget_usd'] == 0 and [k for k, _ in bad] == ['video_budget_usd']
+        assert codes(dict(snap_of(wip_limit=0), wip=1)) == ['wip-limit'] and codes(dict(snap_of(), wip=3)) == ['wip-limit']
+    with scratch([(VIDEO, 40.00)]): assert codes(dict(snap_of(), videos=[])) == ['month-budget'], 'the brakes on good settings are the brakes as before'
+    with scratch([(VIDEO, 1.00)]): assert codes(dict(snap_of(), videos=[dict(folder=VIDEO, spent=7.5, open=1)])) == ['video-budget']
+    for cell in ('nan', 'inf'):      # the board's adder reads a cell as it comes: a NaN total is at or above no brake
+        with scratch(ledger=HEAD + ROW.format(est=cell, act='')):
+            got = stops(snap_of(), 'bad-ledger'); assert len(got) == 1 and 'not an amount' in got[0]['message'] and not got[0]['video'], (cell, got)
+    with scratch([(VIDEO, 1.00)]):
+        for bad in (float('nan'), float('inf'), -1.0, None, 'x'):
+            got = stops(dict(snap_of(), videos=[dict(folder=VIDEO, spent=bad, open=1)]), 'bad-ledger'); assert len(got) == 1 and got[0]['video'] == VIDEO, (bad, got)
+    for text in ('{', '[1, 2]', '"x"', ''):
+        with scratch() as d:
+            (d / 'ops/engine.json').write_text(text); err = io.StringIO()
+            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()): rc = engine.main(['check'])
+            assert rc == 2 and 'engine: could not read the repo' in err.getvalue(), (text, rc, err.getvalue())
+            named(f'start with ops/engine.json holding {text!r}', lambda: engine.main(['start', '1', '--dry-run']), 'engine: could not read the repo')
+
+
+class Hard:
+    def __init__(self, name, cost, label='minute'): self.name, self.unit_cost_usd, self.unit_label = name, cost, label
+
+
+class Hub:
+    def __init__(self, *h): self.h = h
+    def list_jobs_hardware(self): return list(self.h)
+
+
+def test_the_cloud_render_refuses_a_figure_or_a_setting_that_is_not_one():
+    """its guard compared an estimate and a worst case as they came (a NaN is over no limit), took a hub price of 0, and read a word in a sizing setting as a raw ValueError"""
+    import cloud_render as C
+    with scratch():
+        for bad in BAD_AMOUNTS:
+            named(f'an estimate of {bad!r}', lambda: C.guard(bad, 0.18, 1), "REFUSED: the cloud render's estimate is ")
+            named(f'a worst case of {bad!r}', lambda: C.guard(0.01, bad, 1), "REFUSED: the cloud render's worst case is ")
+        for bad in (float('nan'), float('inf'), float('-inf')): named(f'spend_now = {bad!r}', lambda: C.guard(0.01, 0.18, 1, spend_now=bad), 'REFUSED: the spend already counted for this run is ')
+        ok, lines = C.guard(0.01, 0.18, 1, spend_now=-0.01); assert ok, lines
+    real = C.settings
+    try:
+        for key, call in (('cloud_timeout_s', lambda: C.timeouts([2.0])), ('cloud_workers_per_job', C.workers_per_job), ('cloud_jobs_max', lambda: C.whole_setting('cloud_jobs_max', 8))):
+            for bad in (float('nan'), float('inf'), 'x', '600', None, -5, 0, 1.5, True, [], 4 * 3600 + 1):
+                C.settings = lambda: {key: bad}; named(f'{key} = {bad!r}', call, f'REFUSED: ops/engine.json {key} is ')
+        C.settings = lambda: dict(cloud_timeout_s=600.0, cloud_workers_per_job=2, cloud_jobs_max=3); assert C.timeouts([2.0]) == [600] and C.workers_per_job() == 2 and C.whole_setting('cloud_jobs_max', 8) == 3
+        C.settings = lambda: {}; assert C.timeouts([2.0]) == [C.TIMEOUT_FLOOR] and C.workers_per_job() == 1 and C.whole_setting('cloud_jobs_max', 8) == 8
+    finally: C.settings = real
+    assert "whole_setting('cloud_jobs_max', 8)" in (ROOT / 'pipeline/render/cloud_render.py').read_text(), 'the number of jobs of a run is read through the same reader'
+    table = C.PRICE['cpu-upgrade']
+    for bad in (0, 0.0, -0.001, float('nan'), float('inf'), None): assert C.price_of('cpu-upgrade', Hub(Hard('cpu-upgrade', bad))) == table, f'a hub price of {bad!r} was taken as the price'
+    assert C.price_of('cpu-upgrade', Hub(Hard('cpu-upgrade', 0.002))) == 0.002 and C.price_of('cpu-upgrade', Hub(Hard('cpu-upgrade', 0.12, 'hour'))) == 0.002 and C.price_of('cpu-upgrade', Hub(Hard('other', 9))) == table
+
+
 if __name__ == '__main__':
     only = sys.argv[1:]; fails = []
     for n, f in sorted(globals().items()):

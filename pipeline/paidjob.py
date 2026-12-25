@@ -136,11 +136,37 @@ def locked():
 def save(rec): atomic(state_dir() / f"{rec['tag']}.json", json.dumps(rec, indent=1))
 
 
-def records(kind=None, video=None):
+def _money(v): return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and 0 <= v < float('inf')
+
+
+def record_problem(r):
+    """None, or what is wrong with a run record's own fields: the ones every reader here sorts, matches and counts money on. A record with no `created`, or a worst case that
+    is not a finite amount, used to end the money guard in a raw KeyError or let a NaN into its sum (attack pass 1, the record shapes)."""
+    import re
+    if not isinstance(r, dict): return f'it is a {type(r).__name__}, not a record'
+    for k in ('tag', 'kind', 'video', 'key'):
+        if not isinstance(r.get(k), str) or not r[k] and k != 'key': return f'its `{k}` is {r.get(k)!r}, not a name'
+    if not isinstance(r.get('created'), str) or not re.match(r'\d{4}-\d{2}-\d{2}T', r['created']): return f"its `created` is {r.get('created')!r}, not a UTC stamp: it says which month the job is in"
+    if r.get('state') not in ('open', 'closed'): return f"its `state` is {r.get('state')!r}, not open or closed"
+    if not isinstance(r.get('items'), list): return f"its `items` is {r.get('items')!r}, not a list"
+    for k in ('worst', 'est'):
+        if not _money(r.get(k)): return f'its `{k}` is {r.get(k)!r}, not a finite amount at or above 0'
+    if r.get('actual_usd') is not None and not _money(r['actual_usd']): return f"its `actual_usd` is {r['actual_usd']!r}, not a finite amount at or above 0"
+    return None
+
+
+def records(kind=None, video=None, loose=False):
+    """every run record, oldest first. A record that cannot be read, or whose own fields are not what a record holds (record_problem), stops the caller with a named refusal
+    that names the file: every caller but two decides on money or on a launch with them. `loose` (status and reconcile, which decide nothing): such a file is reported
+    in a loud line and left out, so the other records can still be listed and booked."""
     out = []
     for f in sorted(state_dir().glob('*.json')):
-        try: r = json.loads(f.read_text())
-        except ValueError: raise Stop(f'REFUSED: the run record {f} is damaged: it may name a running job. Look at the Hugging Face jobs, then delete the file.')
+        try: r = json.loads(f.read_text()); why = record_problem(r)
+        except (OSError, ValueError) as e: r, why = None, f'it cannot be read ({type(e).__name__})'
+        if why:
+            msg = f'the run record {f} is damaged ({why}): it may name a running job, and nothing can be counted for it. Look at the Hugging Face jobs, then mend or delete the file.'
+            if not loose: raise Stop('REFUSED: ' + msg + ' Nothing was uploaded or launched.')
+            print('DAMAGED RECORD, LEFT OUT: ' + msg, flush=True); continue
         if (kind is None or r['kind'] == kind) and (video is None or r['video'] == video): out.append(r)
     return sorted(out, key=lambda r: r['created'])
 
@@ -191,7 +217,8 @@ def guard(worst, video, approval='', skip=(), kind=None):
     def extra(r):
         """what this ledger does not already hold for that job"""
         if not r.get('actual_written'): return max(0.0, r['worst'] - (r['est'] if _in(here, r['tag']) else 0.0))
-        return 0.0 if r.get('root') == str(ROOT) or _in(here, r['tag']) else float(r.get('actual_usd') or 0)
+        if r.get('root') == str(ROOT) or _in(here, r['tag']): return 0.0
+        return float(r['worst'] if r.get('actual_usd') is None else r['actual_usd'])      # booked in another ledger with no amount on the record (a job adopted after its ACTUAL row was written): its worst case, never $0
     rs = [r for r in records() if r['tag'] not in skip]
     this_month = lambda r: not r.get('actual_written') or r['created'][:7] == month
     mine = sum(extra(r) for r in rs if r['video'] == video and (not test or this_month(r)))
@@ -361,13 +388,13 @@ def abandon(api, tag):
 
 def reconcile(api):
     with locked():
-        for r in records():
+        for r in records(loose=True):
             if not r.get('actual_written') and r.get('job_id'):
                 refresh(api, r); print(f"{r['tag']}: {r['stage']}" + (f", ${r['actual_usd']:.4f} logged" if r['actual_written'] else ''))
 
 
 def status():
-    rs = records()
+    rs = records(loose=True)
     for r in rs: print(f"{r['tag']}  {r['kind']}  {r['video']}  {r['state']}  job {r.get('job_id')} {r.get('stage')}  est ${r['est']:.2f} worst ${r['worst']:.2f} actual {r.get('actual_usd')}")
     if not rs: print('no run records')
     why = off_reason()

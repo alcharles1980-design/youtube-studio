@@ -374,8 +374,30 @@ def load_asks():
 
 def settings():
     s = dict(DEFAULTS)
-    if SETTINGS.exists(): s.update(json.load(open(SETTINGS)))
+    if SETTINGS.exists():
+        d = json.load(open(SETTINGS))
+        if not isinstance(d, dict): raise ValueError('ops/engine.json does not hold an object of settings')      # a list or a word there used to end in a raw TypeError
+        s.update(d)
     return s
+
+
+BRAKE_LIMITS = ('run_limit_usd', 'video_budget_usd', 'month_budget_usd')
+
+
+def checked_limits(s):
+    """the figures the brakes compare against, checked ONCE: wip_limit (a finite number at or above 0) and the three money limits (pipeline/spend_guard.py limit_of: the one
+    rule for a limit, a finite number above 0 and at most its ceiling). -> (a copy of the settings in which a figure that fails is 0, the tightest reading, so no comparison
+    on it can read "no brake" or end in a raw error; [(key, what is wrong)]). A NaN there made every comparison false: no brake; a word ended the engine in a TypeError."""
+    sys.path.insert(0, str(ROOT / 'pipeline')); import spend_guard
+    s, bad = dict(s), []
+    w = s.get('wip_limit')
+    if isinstance(w, bool) or not isinstance(w, (int, float)) or not (0 <= w < float('inf')): bad.append(('wip_limit', f'ops/engine.json wip_limit is {w!r}: it must be a number at or above 0')); s['wip_limit'] = 0
+    for k in BRAKE_LIMITS:
+        try: v = spend_guard.limit_of(s, k)
+        except SystemExit as e: bad.append((k, str(e).removeprefix('REFUSED: '))); s[k] = 0
+        else:
+            if not isinstance(s[k], (int, float)) or isinstance(s[k], bool): s[k] = v      # "40" reads as 40, as the money guard reads it
+    return s, bad
 
 
 def video_dirs():
@@ -730,7 +752,7 @@ def mark_stop_asks(queue, items, asks):
 
 
 def snapshot():
-    s, vids, tp, order, pil = settings(), [video_state(v) for v in video_dirs() if not v.name.startswith('zz')], topics(), launch_order(), pillars()
+    (s, _), vids, tp, order, pil = checked_limits(settings()), [video_state(v) for v in video_dirs() if not v.name.startswith('zz')], topics(), launch_order(), pillars()
     # A topic counts as started when a video folder carries its id or its title, or its row no longer says "Idea"
     # (a folder copied by hand has no topic_id: it must not be offered again).
     norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', (t or '').lower()).strip()
@@ -860,13 +882,18 @@ def brake_items(snap, today=None):
     """-> ([dict(level, code, video, box, message)], (month, dollars logged in it)). `video` is the content folder a brake is about ('' when none);
     `box` is the full text of the box it is about ('' when none); `code` is stable (tests and tools match on it, never on the message).
     STOP: nothing new starts, and a video named in a STOP is not worked on, until it is cleared."""
-    s, out, today = snap['settings'], [], today or _today()
+    (s, bad), out, today = checked_limits(snap['settings']), [], today or _today()
     add = lambda level, code, message, video='', box='': out.append(dict(level=level, code=code, video=video, box=box, message=message))
-    if snap['wip'] > s['wip_limit']: add('STOP', 'wip-limit', f"{snap['wip']} videos in production, limit {s['wip_limit']}: finish one before starting another")
+    for k, why in bad: add('STOP', 'bad-setting', f"{why}. A limit that cannot be read is a brake: nothing new starts and no paid run goes ahead until ops/engine.json is mended (git shows its last good state)")
+    bad = {k for k, _ in bad}      # the brake on a figure that failed is the line above, not a comparison with the 0 that stands in for it
+    if 'wip_limit' not in bad and snap['wip'] > s['wip_limit']: add('STOP', 'wip-limit', f"{snap['wip']} videos in production, limit {s['wip_limit']}: finish one before starting another")
     month, spent = month_spend(today.strftime('%Y-%m'))          # this calendar month, not the last month that happens to be in the log
-    if spent >= s['month_budget_usd']: add('STOP', 'month-budget', f"${spent:.2f} logged for {month}: at the monthly brake (${s['month_budget_usd']}); ask Albert before any paid run")
+    amount = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v < float('inf')      # NaN fails it: a NaN total is at or above no brake
+    if not amount(spent): add('STOP', 'bad-ledger', f"the spend logged for {month} reads as {spent!r}, not an amount: a row of sessions/costs.csv has an amount that is not a plain number at or above 0 (python3 pipeline/spend_guard.py t4-small 60 names the row); no paid run until it is mended")
+    elif 'month_budget_usd' not in bad and spent >= s['month_budget_usd']: add('STOP', 'month-budget', f"${spent:.2f} logged for {month}: at the monthly brake (${s['month_budget_usd']}); ask Albert before any paid run")
     for v in snap['videos']:
-        if v.get('spent', 0) >= s['video_budget_usd'] and v.get('open'):
+        if not amount(v.get('spent', 0)): add('STOP', 'bad-ledger', f"{v['folder']}: the spend logged for this video reads as {v.get('spent')!r}, not an amount: mend its rows in sessions/costs.csv before going on with it", v['folder'])
+        elif 'video_budget_usd' not in bad and v.get('spent', 0) >= s['video_budget_usd'] and v.get('open'):
             add('STOP', 'video-budget', f"{v['folder']}: ${v['spent']:.2f} logged for this video, at the per-video brake (${s['video_budget_usd']}); ask Albert before going on with it", v['folder'])
     if not s['channel_created'] and snap['ready_to_upload']:
         add('WARN', 'no-channel', f"no channel yet: {len(snap['ready_to_upload'])} video(s) are at the package or upload stage and cannot be published (channel/LAUNCH.md is Albert's list)")
@@ -956,7 +983,8 @@ def start(n, slug=None, date=None, dry=False):
     if slug and not SLUG.fullmatch(slug): sys.exit('engine: --slug takes lower-case letters, digits and hyphens only (it becomes a folder name)')
     try: day = datetime.date.fromisoformat(date) if date else _today()
     except ValueError: sys.exit('engine: --date must be YYYY-MM-DD')
-    snap = snapshot()
+    try: snap = snapshot()
+    except (OSError, ValueError) as e: sys.exit(f'engine: could not read the repo: {type(e).__name__}: {e}; nothing was started')
     if n in snap['started']: sys.exit(f'engine: topic {n} is already started (a video folder has its number or title, or its row no longer says "Idea")')
     stops = [m for lvl, m, f in brakes(snap)[0] if lvl == 'STOP' and not f]      # a STOP tied to one video holds that video, not a new one
     if snap['wip'] >= snap['settings']['wip_limit']: stops.append(f"{snap['wip']} videos already in production (limit {snap['settings']['wip_limit']})")
