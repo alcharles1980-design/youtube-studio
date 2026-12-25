@@ -455,3 +455,5 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i566 | 2026-12-25 | retro f506b2592ad2 (gotcha) | render-engineer | A test that tells 'untouched' from 'rewritten' by the file time passes on a machine whose two writes fall in one clock tick: set an old time on the file first | NEW |  | open | 2027-01-01 |
 | i567 | 2026-12-25 | retro f506b2592ad2 (gotcha) | render-engineer | A runner that reads test results must match the asked names, not split the line: case names hold spaces | NEW |  | open | 2027-01-01 |
 | i568 | 2026-12-25 | retro f506b2592ad2 (gotcha) | render-engineer | A table row that asserts only that a stop is gone does not see a command that lists half of the files in use | NEW |  | open | 2027-01-01 |
+| i569 | 2026-12-25 | retro c781262020c0 (gotcha) | render-engineer | a mutation table's RED must be read: 10 of 150 were the test crashing, and one crash hid a real defect | NEW |  | open | 2027-01-01 |
+| i570 | 2026-12-25 | retro c781262020c0 (gotcha) | render-engineer | a test file whose tests make films must delete each test's temp folders (1500 MB cap in the cloud suite) | NEW |  | open | 2027-01-01 |

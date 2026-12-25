@@ -131,6 +131,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-25 · A test that tells 'untouched' from 'rewritten' by the file time passes on a machine whose two writes fall in one clock tick: set an old time on the file first _(ops/tail-fast, unknown)_
 - 2026-12-25 · A runner that reads test results must match the asked names, not split the line: case names hold spaces _(ops/tail-fast, unknown)_
 - 2026-12-25 · A table row that asserts only that a stop is gone does not see a command that lists half of the files in use _(ops/tail-fast, unknown)_
+- 2026-12-25 · a mutation table's RED must be read: 10 of 150 were the test crashing, and one crash hid a real defect _(ops/tail-fast, claude-sonnet-5-6)_
+- 2026-12-25 · a test file whose tests make films must delete each test's temp folders (1500 MB cap in the cloud suite) _(ops/tail-fast, claude-sonnet-5-6)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
