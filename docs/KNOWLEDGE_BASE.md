@@ -75,6 +75,18 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
   its rows is read); a YAML entry or a retro line with a key it does not know, without a needed one, or with a value of another type (blank,
   a number, a list where words belong); the entries after a faulty one are still read. `tests/test_kb.py` `test_finding_grid` runs every
   declared column and key through every such change (454 cases) and fails when a source kind or a column has no row in it.
+- Also named, and `check` fails (found by the builder's sweep of 24 Dec 2026: every real source page by every change of shape;
+  held by `test_finding_builder_sweep`):
+  - The twelve pages the reader must always read stand in `scripts/kb.py` (`CORE`: reader and pattern). `ops/kb_sources.yaml` must hold
+    each as a `required: true` line of that reader: a line removed, its pattern mistyped, `required` taken off or the page given to
+    another reader is a refusal ("no source is read"), not a smaller answer.
+  - A NUL byte in a page; a table page (inbox, pilot lessons, script flaws, register) from which no table row is read; a part heading
+    of `memory/CORRECTIONS.md` that is missing or stands twice (the bullets under it would be read as another kind).
+  - A retro whose `gotchas`, `gotcha`, `time_lost_on` or `time_lost` holds anything but words, a list of words or a set of named words
+    (a number, nothing, a list inside a list): it was read as the word "7" or "null" before.
+  - A source file that git still tracks and the folder no longer has (deleted, not yet committed).
+  - What the ledger's own check of its whole folder refuses (`review_findings.read_rows`): one report under two file names, a file
+    that is not .csv, a finding row with no id.
 - A new key in the retro lines (`scripts/retro.py`) must be declared in `SCHEMA['retros']` (read, or `unread`), or `check` fails.
 - A lessons page that no pattern covers fails `check` (`search` does not say). That is: every text page (.md, .yaml, .yml, .jsonl, .json,
   .csv, .txt) under `learning/` or `memory/`, where `scripts/learn.py` and `scripts/retro.py` write; and elsewhere a text page whose FILE
@@ -86,8 +98,10 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
   `ops/kb_sources.yaml`. A row outside that list that reads this way is a fault: write a pipe inside a cell as `\|`.
 
 ## Limits: no word is said
-- One file of a pattern removed (one ledger file, one retro, one skill's `LEARNINGS.md`): nothing knows what it held. Git history is the guard.
-- A row or a bullet deleted or reworded; a bullet wrapped in an HTML comment; a row whose bars became tabs. A table row inside a code
+- One file of a pattern removed AND the removal committed (one ledger file, one retro, one skill's `LEARNINGS.md`): nothing knows what it
+  held. Git history is the guard. (Before the commit it is named: git still tracks the file.)
+- A row or a bullet deleted or reworded; an optional column or key cut together with its cells (the words are gone from the page itself);
+  a value replaced by other words of the right type (it is read as written); a bullet wrapped in an HTML comment; a row whose bars became tabs. A table row inside a code
   fence, indented as code or inside an HTML comment IS read as an item.
 - Under the tables of the two channel pages only "- " bullets are items: a "* " bullet or a numbered line there is not read. A plain
   sentence before the first bullet of `memory/MEMORY.md` is not read.
@@ -97,17 +111,17 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
   date and the files of its folded lines.
 - The register writes no year: a row's year is taken from the row order (a month earlier in the year than the row before = the next
   year), so a row put out of order gets a wrong year.
-- A source in `ops/kb_sources.yaml` whose pattern matches no file and is not `required` reads nothing, with no word.
+- A source line ADDED to `ops/kb_sources.yaml` beyond the twelve the reader insists on (today: `learning/external-skills/*.md`) whose
+  pattern matches no file and is not `required` reads nothing, with no word.
 - `export --out` writes in place (a reader during the write can see a cut file) and prints what was not read on stderr only; it will
   overwrite any file it is given. `index` cuts a line at 110 characters with no mark.
 - A finding id written twice in one design rule counts twice in its "seen".
 - A sentence of plain text under a table is not an item.
 - A row listed in `loose:` that is damaged further, while it keeps two cells.
-- A part heading of `memory/CORRECTIONS.md` deleted: its bullets are read as part of the part above (words kept, kind changes).
 - A retro's lessons under another name than `gotchas`, `gotcha`, `time_lost_on` or `time_lost` are not read.
 - A correction from Albert is found only after `learn.py` has run (it writes `memory/CORRECTIONS.md`).
-- A new lessons page whose name holds none of the words above. A pattern added to `not_a_source`, `required: true` taken off, or an id added
-  to `loose:` also silences the matching fault.
+- A new lessons page whose name holds none of the words above. A pattern added to `not_a_source`, or an id added to `loose:`, also silences the
+  matching fault (`required: true` cannot be taken off one of the twelve pages).
 - At session start (`scripts/session.sh`): a `kb.py` that is not there prints nothing, and one cut by the 30 second limit prints the
   heading and nothing more; `for` itself gives up after 10 seconds with "kb: no answer within 10 s" (measured 24 Dec 2026 on this machine
   under load: 150 targets in 2.7 s, after the list of files became one call instead of one per target). One with a syntax error prints a few lines of traceback. None of them stops the start.

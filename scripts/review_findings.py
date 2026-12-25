@@ -123,6 +123,7 @@ def read_file(f, ids):
                 if r['verdict'] not in (('PASS', 'FAIL') if gated else ('',)): raise ValueError('a gated review is PASS or FAIL, an early attack has no verdict')
                 if r['lines']: int(r['lines'])
             elif r['record'] == 'finding':
+                if not r['id']: raise ValueError('a finding row needs an id')
                 if r['label'] not in (*LABELS.values(), *AGAIN) or (r['kind'] not in ids and (r['kind'] or r['label'] in REALS)): raise ValueError('a finding row needs a label and, when REAL, a kind of the list')
             elif r['record'] == 'prevention':
                 if r['kind'] not in ids or not r['prevention']: raise ValueError('a prevention row needs a kind and what prevents it')

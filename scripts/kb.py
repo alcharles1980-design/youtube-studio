@@ -29,6 +29,11 @@ FIELDS = ['id', 'date', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix'
 CONFIG, SYNONYMS, QUERY_LOG = 'ops/kb_sources.yaml', 'ops/kb_synonyms.yaml', 'WORK/kb/queries.log'
 LOOKS = ('lesson', 'learning', 'flaw', 'problem', 'finding', 'retro', 'correction', 'error', 'bug', 'mistake', 'gotcha')
 PAGES = ('.md', '.yaml', '.yml', '.jsonl', '.json', '.csv', '.txt')
+# The pages the reader must ALWAYS read, each by its own reader. ops/kb_sources.yaml must hold every one of them as a `required: true` line of
+# this type and pattern: a line removed, retyped, given to another reader or no longer required is a refusal, not a smaller answer.
+CORE = (('ledger', 'ops/review_findings/*.csv'), ('problems', 'learning/PROBLEMS.md'), ('corrections', 'memory/CORRECTIONS.md'), ('inbox', 'evals/INBOX.md'),
+        ('pilot', 'channel/PILOT_LESSONS.md'), ('flaws', 'channel/SCRIPT_FLAWS.md'), ('bullets', 'memory/MEMORY.md'), ('bullets', 'memory/ARCHIVE.md'), ('bullets', '**/LEARNINGS.md'),
+        ('retros', 'learning/retros/*.json*'), ('failures', 'learning/agent_failures.yaml'), ('design', 'ops/design_rules.yaml'))
 LESSON_FOLDERS = ('learning/', 'memory/')          # every text page in them is a source or a named non-source: scripts/learn.py and scripts/retro.py write there
 
 
@@ -58,11 +63,17 @@ def glob_re(g):
                               for p in re.split(r'(\*\*/|\*\*|\*)', g)) + r'\Z')
 
 
+GONE = []          # the files of the last repo_files() that git tracks and the folder no longer has
+
+
 def repo_files(root):
     """Tracked and new (not ignored) files. None when git cannot say."""
     try: r = subprocess.run(['git', 'ls-files', '-z', '-co', '--exclude-standard'], cwd=root, capture_output=True, text=True, timeout=20)
     except (OSError, subprocess.TimeoutExpired): return None
-    return sorted(set(f for f in r.stdout.split('\0') if f and (pathlib.Path(root) / f).is_file())) if not r.returncode else None
+    if r.returncode: return None
+    listed = sorted(set(f for f in r.stdout.split('\0') if f))
+    GONE[:] = [f for f in listed if not (pathlib.Path(root) / f).is_file()]          # in git's index, not in the folder: deleted and not yet committed
+    return [f for f in listed if f not in GONE]
 
 
 def cells(line):
@@ -93,6 +104,7 @@ def bars(line):
 # every table of a page is read or named, every column and key is used or named, every value has its type before any command sees it.
 NEEDED, MAY = 'needed', 'may be absent'
 TEXT, WORDS = (str,), ('words',)          # 'words' = a list whose every entry is text
+SAYINGS = ('sayings',)          # one saying, a list of sayings, or a set of named sayings: every one of them text
 SCHEMA = {
     'inbox': dict(kind='table', cols={'id': NEEDED, 'date': NEEDED, 'source': NEEDED, 'agent': NEEDED, 'suggestion': NEEDED, 'flaw id': MAY, 'seen': MAY, 'status': NEEDED, 'due': MAY}),
     'pilot': dict(kind='table', cols={'#': NEEDED, 'what': NEEDED, 'found by': NEEDED, 'guard': NEEDED, 'kind': MAY, 'how': MAY},
@@ -102,8 +114,8 @@ SCHEMA = {
     'index': dict(kind='table', cols={'#': NEEDED, 'lesson': MAY, 'held by': NEEDED}),          # evals/LESSONS_INDEX.md, read beside the pilot page
     'failures': dict(kind='yaml', top='failures', keys={'id': (NEEDED, TEXT), 'agent': (MAY, TEXT), 'date': (MAY, TEXT), 'failure': (NEEDED, TEXT), 'prevented_by': (MAY, TEXT)}),
     'design': dict(kind='yaml', top='rules', keys={'id': (NEEDED, TEXT), 'text': (NEEDED, TEXT), 'findings': (NEEDED, WORDS)}),
-    'retros': dict(kind='jsonl', keys={'id': (NEEDED, TEXT), 'utc': (MAY, TEXT), 'day': (MAY, TEXT), 'branch': (MAY, TEXT), 'task': (MAY, TEXT), 'gotchas': (MAY, (list, str, dict)),
-                                       'gotcha': (MAY, (list, str)), 'time_lost_on': (MAY, (list, str)), 'time_lost': (MAY, (list, str))},
+    'retros': dict(kind='jsonl', keys={'id': (NEEDED, TEXT), 'utc': (MAY, TEXT), 'day': (MAY, TEXT), 'branch': (MAY, TEXT), 'task': (MAY, TEXT), 'gotchas': (MAY, SAYINGS),
+                                       'gotcha': (MAY, SAYINGS), 'time_lost_on': (MAY, SAYINGS), 'time_lost': (MAY, SAYINGS)},
                    # written by scripts/retro.py (learning/retro.schema.json) and read by scripts/learn.py, not here: their lessons reach the other pages
                    unread=('agent', 'agents', 'correction_flaws', 'correction_refs', 'correction_sources', 'corrections', 'external', 'fingerprint', 'guardrail_ideas', 'model', 'outcome',
                            'procedures', 'project', 'scope', 'skill_feedback', 'skills_used', 'went_well')),
@@ -156,13 +168,14 @@ def table_rows(text, bad, kind, loose=None):
 
 
 def is_a(v, t):
+    if t == 'sayings': return type(v) is str or (type(v) in (list, dict) and all(type(x) is str for x in (v.values() if type(v) is dict else v)))
     return (isinstance(v, list) and all(type(x) is str for x in v)) if t == 'words' else type(v) is t          # type(): true is not a number, a number not text
 
 
 def typed(d, keys, unread=()):
     """-> why an entry cannot be used (a key not known, a needed one missing or empty, a value of another type), or ''."""
     if not isinstance(d, dict): return 'not a set of keys and values'
-    said = {str: 'words', list: 'a list', dict: 'a set of keys', 'words': 'a list of words'}
+    said = {str: 'words', list: 'a list', dict: 'a set of keys', 'words': 'a list of words', 'sayings': 'words, a list of words or a set of named words'}
     out = [f'a key the reader does not know: "{str(k)[:30]}"' for k in d if k not in keys and k not in unread]
     for k, (need, types) in keys.items():
         if k not in d: out += [f'no "{k}"'] if need == NEEDED else []
@@ -255,7 +268,14 @@ def bullet(prefix, kind, line, path, area=''):
                area=area or (tail.group(1).split(',')[0] if tail else ''))
 
 
+PARTS = ("Albert's exact", 'What Albert said', 'Not from Albert')          # the three parts of memory/CORRECTIONS.md: the part a bullet stands under is its kind
+
+
 def read_corrections(path, text, bad):
+    heads = [l.lstrip('# ') for l in text.splitlines() if l.startswith('#')]
+    for part in PARTS:
+        n = sum(h.startswith(part) for h in heads)
+        if n != 1: bad.append(f'the part "{part} ..." stands {n} times (once is the rule): the bullets under a missing part heading would be read as the part above')
     for head, line in bullets(text, bad):
         if head.startswith("Albert's exact"): yield bullet('ow', 'owner-words', line, path, 'owner')
         elif head.startswith('What Albert said'): yield bullet('oc', 'owner-correction', line, path, 'owner')
@@ -270,10 +290,7 @@ def read_bullets(path, text, bad):
 
 def read_retros(path, text, bad):
     for n, d in json_lines(text, bad, 'retros'):
-        gs = d['gotchas'] or []
-        if isinstance(gs, dict): gs = list(gs.values())          # a mapping's words are its values
-        got = [*([gs] if isinstance(gs, str) else gs), *[d[k] for k in ('gotcha', 'time_lost_on', 'time_lost') if d[k]]]
-        items = [x if isinstance(x, str) else json.dumps(x) for g in got for x in (g if isinstance(g, list) else [g])]
+        items = [x for k in ('gotchas', 'gotcha', 'time_lost_on', 'time_lost') for v in [d[k] or []] for x in ([v] if isinstance(v, str) else list(v.values()) if isinstance(v, dict) else v)]          # the layer has made every one of them text; a mapping's words are its values
         for k, g in enumerate(items):
             yield rec(f'rt:{d["id"]}:{k}', 'lesson', g, path, date=(d['utc'] or d['day'] or '')[:10], area=d['branch'] or '', cause=d['task'] or '')
 
@@ -338,6 +355,9 @@ def conf_fault(conf):
     if set(conf) - {'sources', 'not_a_source'}: return f'has a top key the reader does not know: "{sorted(map(str, set(conf) - {"sources", "not_a_source"}))[0]}"'
     for s in conf['sources']:
         if not isinstance(s, dict) or set(s) - {'type', 'glob', 'required', 'loose'} or not isinstance(s.get('glob'), str) or s.get('type') not in READERS or not isinstance(s.get('loose', []), list) or type(s.get('required', False)) is not bool: return f'has a source that is not {{type: one of {", ".join(READERS)}; glob: text; required: true or false; loose: a list}} and nothing else: {str(s)[:60]}'
+    held = {(s['type'], s['glob']) for s in conf['sources'] if s.get('required') is True}
+    gone = [f'{g} (read as {k})' for k, g in CORE if (k, g) not in held]
+    if gone: return f'does not hold the source line the reader must always read, as required: true: {", ".join(gone)}'
     skip = conf.get('not_a_source') or {}
     return '' if isinstance(skip, dict) and all(isinstance(g, str) for g in skip) else 'has a not_a_source that is not a list of "pattern": why'
 
@@ -356,7 +376,7 @@ def load(root=ROOT):
     try: conf = read_yaml((root / CONFIG).read_text())
     except (OSError, UnicodeError, yaml.YAMLError) as e: rep['problems'].append(f'{CONFIG} cannot be read ({type(e).__name__}): no source is read'); return [], rep
     if conf_fault(conf): rep['problems'].append(f'{CONFIG} {conf_fault(conf)}: no source is read'); return [], rep
-    files = repo_files(root)
+    GONE.clear(); files = repo_files(root)
     if files is None:
         rep['problems'].append('git cannot list the files: searched the folders instead')
         files = sorted(str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() and not {'.git', 'WORK'} & set(p.parts))
@@ -365,11 +385,13 @@ def load(root=ROOT):
         rx = glob_re(s['glob'])
         match = [f for f in files if rx.match(f) and f not in taken]
         if not match and s.get('required'): rep['problems'].append(f'{s["glob"]}: not there, not yet ingested')
+        rep['problems'] += [f'{f}: gone from the folder while git still tracks it (deleted? what it held is not read)' for f in GONE if rx.match(f) and f not in taken and not taken.add(f)]
         for f in match:
             taken.add(f)
             bad, got = [], []
             try:
                 text = (root / f).read_text()
+                if '\0' in text: bad.append(f'{text.count(chr(0))} NUL byte(s) (a write that was cut off, or not a text file)')
                 bad += [f'line {n}: a merge conflict marker' for n, l in enumerate(text.splitlines(), 1) if l.startswith(('<<<<<<< ', '>>>>>>> '))]
                 got = list(READERS[s['type']](f, text, bad))
             except (OSError, UnicodeError) as e: bad.append(f'cannot be read ({type(e).__name__})')
@@ -381,12 +403,16 @@ def load(root=ROOT):
             empty = [r for r in got if not r['what']]
             if empty: bad.append(f'{len(empty)} item(s) with no text, e.g. {empty[0]["id"]}')
             if not got and not bad and s['type'] != 'retros': bad.append('no item found in it')
+            if SCHEMA[s['type']]['kind'] == 'table' and not bad and all(':h:' in r['id'] for r in got): bad.append('no table row read from it (its tables are gone, or written another way)')
             if bad: rep['problems'].append(f'{f}: {len(bad)} row(s) or fault(s) not read, e.g. {bad[0][:160]}')
             if got or not bad: rep['read'][f] = len(got)
             for r in got:
                 if r['id'] not in out: out[r['id']] = r
                 elif same_item(out[r['id']], r): out[r['id']]['also'].append(f)          # the same item twice: one item
                 else: rep['problems'].append(f'{f}: id {r["id"]} is used twice with different words or fields')
+    if any(s['type'] == 'ledger' for s in conf['sources']) and not any(p.startswith(ledger.LEDGER + '/') for p in rep['problems']):
+        try: ledger.read_rows(root)          # the ledger's own check of the whole folder: one report under two names, a file that is not .csv
+        except ledger.Unreadable as e: rep['problems'].append(f'{ledger.LEDGER}/: {str(e)[:200]}')
     rep['loose'] = {f: len(v) for f, v in LOOSE.items() if v}
     skip = [glob_re(g) for g in conf.get('not_a_source') or {}]
     rep['uncovered'] = [f for f in files if lesson_like(f) and f not in taken and not any(x.match(f) for x in skip)]

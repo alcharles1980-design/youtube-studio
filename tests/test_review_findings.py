@@ -895,6 +895,16 @@ def test_finding_K3B_3(t):
     ok(r.returncode == 1 and 'REFUSED' in r.stderr and 'Traceback' not in r.stderr, f'a count line of 5000 digits: {r.returncode} {r.stderr[-160:]}')
 
 
+def test_finding_pipe_closed(t):
+    """The builder's sweep before attack 4: `review_stats.py | head` ended in a raw BrokenPipeError traceback when the reader of the pipe
+    closed it first. A closed pipe ends the command in silence, as in kb.py. Here the pipe is closed before the command starts."""
+    for cmd in ('scripts/review_stats.py', 'scripts/review_stats.py --json', 'scripts/review_findings.py kinds', 'scripts/review_findings.py check docs/reviews', 'scripts/kb.py stats', 'scripts/kb.py index'):
+        r, w = os.pipe(); os.close(r)
+        try: p = subprocess.run([sys.executable, *cmd.split()], cwd=ROOT, stdout=w, stderr=subprocess.PIPE, text=True, timeout=120)
+        finally: os.close(w)
+        ok('Traceback' not in p.stderr and 'BrokenPipe' not in p.stderr, f'{cmd} with its pipe closed: no traceback: {p.stderr[-200:]}')
+
+
 def test_finding_real_tree(t):
     """Main was green while three saved reports were in neither the ledger nor the list: the check ran on no real tree."""
     faults, said = rf.check(ROOT / 'docs/reviews')

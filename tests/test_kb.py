@@ -725,6 +725,48 @@ def test_finding_guards_no_test_held(t):
     d = repo(t / 'g4', **{'evals/INBOX.md': inbox}); got, rep = kb.load(d); ok(not [r for r in got if r['source'] == 'evals/INBOX.md'] and any('does not know: "mood"' in x for x in rep['problems']), f'the rows of a table that cannot be placed are not half-read: {[r["id"] for r in got if r["source"] == "evals/INBOX.md"]} {rep["problems"]}')
 
 
+def test_finding_builder_sweep(t):
+    """The builder's own sweep before attack 4 (24 Dec 2026), on the real pages: these changes of a source's shape lost or changed items and
+    `check` said ok. Each is a named refusal now."""
+    probs = lambda d: kb.load(d)[1]['problems']
+    d = repo(t / 'w1', **{'evals/INBOX.md': FILES['evals/INBOX.md'].replace('check the cost row', 'check the \0cost row')}); p = probs(d)
+    ok(any('evals/INBOX.md' in x and 'NUL' in x for x in p), f'a NUL byte in a page is named: {p}')
+    d = repo(t / 'w2', **{'channel/PILOT_LESSONS.md': 'The tables were turned into a list.\n\n- 1: robotic opening (a rule)\n- 2: a second lesson\n'}); p = probs(d)
+    ok(any('channel/PILOT_LESSONS.md' in x and 'no table row' in x for x in p), f'a table page whose tables are gone (bullets stay) is named: {p}')
+    for n, part in enumerate(("## Albert's exact words\n", '## What Albert said, in our words\n', '## Not from Albert\n')):
+        d = repo(t / f'w3{n}', **{'memory/CORRECTIONS.md': FILES['memory/CORRECTIONS.md'].replace(part, '')}); p = probs(d)
+        ok(any('memory/CORRECTIONS.md' in x and 'part' in x for x in p), f'a part heading of the corrections page that is gone ({part.strip()}) is named, its bullets are not read as another kind: {p}')
+    line = lambda **kw: json.dumps(dict(id='abc', task='t', utc='2026-12-15T00:00:00', **kw)) + '\n'
+    for n, v in enumerate(([7], [None], [['zebra']], [{'a': 'zebra'}], {'a': 7}, {'a': ['zebra']}, [True])):
+        for k in ('gotchas', 'gotcha', 'time_lost_on', 'time_lost'):
+            d = repo(t / f'w4{n}{k}', **{'learning/retros/b.jsonl': line(**{k: v})}); got, rep = kb.load(d)
+            ok(any('learning/retros/b.jsonl' in x for x in rep['problems']) and not [r for r in got if r['id'].startswith('rt:')], f'a retro whose {k} holds {json.dumps(v)} is named, not read as the word: {rep["problems"]}')
+    for n, v in enumerate((['zebra one', 'zebra two'], 'zebra one', {'a': 'zebra one', 'b': 'zebra two'}, [])):
+        d = repo(t / f'w5{n}', **{'learning/retros/b.jsonl': line(gotchas=v)}); got, rep = kb.load(d)
+        ok(not rep['problems'] and len([r for r in got if r['id'].startswith('rt:')]) == (len(v) if not isinstance(v, str) else 1), f'a retro whose gotchas are {json.dumps(v)} is read: {rep["problems"]}')
+    conf = kb.yaml.safe_load(SRC)
+    ok({(s['type'], s['glob']) for s in conf['sources'] if s.get('required')} == set(kb.CORE), f'the pages the reader must always read are the required lines of the real sources page: {sorted(set(kb.CORE) ^ {(s["type"], s["glob"]) for s in conf["sources"] if s.get("required")})}')
+    for n, (kind, glob) in enumerate(kb.CORE):
+        i = next(k for k, s in enumerate(conf['sources']) if s['glob'] == glob); s = conf['sources'][i]
+        other = 'inbox' if kind == 'bullets' else 'bullets'
+        for m, (what, new) in enumerate((('removed', None), ('with a typo in its pattern', {**s, 'glob': glob + 'x'}), ('with required taken off', {k: v for k, v in s.items() if k != 'required'}),
+                                         ('with required: false', {**s, 'required': False}), ('given to another reader', {**s, 'type': other}))):
+            text = kb.yaml.safe_dump({**conf, 'sources': conf['sources'][:i] + ([new] if new else []) + conf['sources'][i + 1:]}, sort_keys=False)
+            d = repo(t / f'w6{n}{m}', **{'ops/kb_sources.yaml': text}); rc, o, e = run(d, 'check')
+            ok(rc == 2 and 'ops/kb_sources.yaml' in e and glob in e and 'no source is read' in e, f'the source line of {glob} {what} is a named refusal: {rc} {e[-200:]}')
+    led = FILES['ops/review_findings/a_review1.csv']
+    d = repo(t / 'w7', **{'ops/review_findings/a_review1.csv': led.replace(',R\x31,', ',,')}); p = probs(d)
+    ok(any('a_review1.csv' in x and 'id' in x for x in p), f'a finding row with no id is named: {p}')
+    d = repo(t / 'w8', **{'ops/review_findings/copy_of_a.csv': led}); p = probs(d)
+    ok(any('ops/review_findings' in x and 'holds already' in x for x in p), f'one ledger file twice under two names is named (the ledger\'s own check of the whole folder): {p}')
+    d = repo(t / 'w9', **{'ops/review_findings/notes.txt': 'zebra\n'}); p = probs(d)
+    ok(any('ops/review_findings' in x and 'not .csv' in x for x in p), f'a file in the ledger folder that is not .csv is named: {p}')
+    d = repo(t / 'w10', **{'.claude/skills/other/LEARNINGS.md': '- 2026-12-10 · a second skill lesson\n'})
+    subprocess.run(['git', '-C', str(d), 'add', '-A'], check=True); ok(not probs(d), f'the tracked fixture reads clean: {probs(d)}')
+    (d / '.claude/skills/other/LEARNINGS.md').unlink(); p = probs(d)
+    ok(any('.claude/skills/other/LEARNINGS.md' in x and 'gone' in x for x in p), f'a source file that git still tracks and the folder no longer has is named: {p}')
+
+
 def test_finding_source_keys(t):
     """A key of a source line typed wrong ("requred: true") was read as a source that is not required: its missing page then said nothing."""
     for name, text in (('a misspelt key', SRC.replace('glob: "learning/PROBLEMS.md", required: true', 'glob: "learning/PROBLEMS.md", requred: true')), ('required as a word', SRC.replace('glob: "learning/PROBLEMS.md", required: true', 'glob: "learning/PROBLEMS.md", required: "yes"'))):

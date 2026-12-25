@@ -8,7 +8,7 @@ commit (review_findings.py says how); it is failed when any of its reports is. R
 round, but its findings count in the kinds. A kind is prevented only by a row of record "prevention"; a finding's own "planned: ..." does not. "Repeat" = a REAL finding of a kind already named on the same change in an earlier round. "No prevention linked" = a kind with
 2 or more REAL findings in the period and no prevention row. Saved reviews in ops/fix_rounds.csv that the findings ledger does not hold, or
 counts differently, are listed: the numbers are then incomplete. Exit 0; 2 when a source cannot be read."""
-import collections, csv, datetime, json, pathlib, sys
+import collections, csv, datetime, json, os, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock, review_findings as rf      # noqa: E402
 
@@ -151,4 +151,6 @@ def main(a, root=rf.ROOT):
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    try: rc = main(sys.argv[1:]); sys.stdout.flush()
+    except BrokenPipeError: os._exit(0)          # `review_stats.py | head`: the reader closed the pipe; no traceback
+    sys.exit(rc)
