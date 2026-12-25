@@ -99,9 +99,13 @@ def bash(cmd): return ['bash', '-e', '-c', cmd]      # a GitHub `run:` step with
 
 # ---------- the cloud gate's two kinds of job (pipeline/cloud_gate.py, docs/CLOUD_GATE.md) ----------
 def run_repeat(run, repo, spec):
-    """each test file spec['times'] times, one run after the other. A run past spec['limit'] seconds is stopped (rc None): the gate reads that as SLOW."""
+    """each test file spec['times'] times, one run after the other. A run past spec['limit'] seconds is stopped (rc None): the gate reads that as SLOW. A run stopped by the
+    job's own end is marked `cut`, and none is started after it: the gate has no verdict for those."""
     for f in spec['files']:
-        for k in range(spec['times']): run.step(f'{f} #{k + 1}', ['python3', f], repo, limit=spec['limit'])
+        for k in range(spec['times']):
+            if run.deadline - time.time() < 1: return
+            run.step(f'{f} #{k + 1}', ['python3', f], repo, limit=spec['limit'])
+            if run.steps[-1]['rc'] is None and run.deadline - time.time() < 5: run.steps[-1]['cut'] = True
 
 
 def sweep(user):
@@ -139,7 +143,6 @@ def row_verdict(rc, out, cut):
     if rc == 0: return 'STILL GREEN', ''
     if rc == 98: return 'UNKNOWN (98)', 'the test could not be started: ' + out[:120]
     if rc is None: return ('NOT RUN', 'the job reached its own time limit during this row') if cut else ('RED', 'time limit: the test did not end')
-    if re.search(r'(?m)^\s*(SyntaxError|IndentationError)\b', out): return 'RUNNER ERROR', 'the edit broke the syntax, not a guard'
     return 'RED', ([l.strip() for l in out.split('\n') if re.match(r'\s*(FAIL|not ok)\b|.*(FAILED|AssertionError)', l)] or [f'exit {rc}'])[0][:160]
 
 
@@ -153,26 +156,38 @@ def run_guards(run, repo, spec, root='/'):
 
     def once(t, limit):
         t0 = time.time()
-        try: rc, out = run.sh(['python3', '-B', t], cwd=repo, limit=limit, env=env, user=run.user)
-        except OSError as e: rc, out = 98, f'{type(e).__name__}: {e}'
+        try: rc, out = run.sh(['python3', '-B', t], cwd=repo, limit=limit, env=env, user=run.user); cut = run.deadline - time.time() < 5
+        except OSError as e: rc, out, cut = 98, f'{type(e).__name__}: {e}', False
         finally: tidy(run, repo)
-        return rc, out, time.time() - t0
+        return rc, out, time.time() - t0, cut
 
     for m in spec['rows']:
         if run.deadline - time.time() < 60: break      # the rows left are NOT RUN: the gate gives no verdict for them
         t0 = time.time(); path = repo / m['file']; raw = path.read_bytes(); new = raw[:m['start']] + m['text'].encode() + raw[m['end']:]
         row = dict(i=m['i'], end='RUNNER ERROR', test='', why='no test of this row passes on the unchanged commit')
-        try: compile(new, m['file'], 'exec')
+        unsure = None      # a test that gave no answer for this row: then "no test went red" is not known
+        try:
+            if raw[m['start']:m['end']].decode()[:120] != m['was']: raise ValueError('the file is not the one the edit was made from')
+            compile(new, m['file'], 'exec')
         except (SyntaxError, ValueError) as e: row['why'] = f'the edit does not compile: {e}'[:160]
         else:
             for t in m['tests']:
-                if t not in base: base[t] = once(t, TEST_LIMIT)
+                if t not in base:
+                    got = once(t, TEST_LIMIT)
+                    if got[0] == 98 or (got[0] is None and got[3]):      # not started, or cut by the job's end: nothing is known about this test, and it is not remembered
+                        end, why = row_verdict(got[0], got[1], got[3]); unsure = dict(end=end, why='on the unchanged commit: ' + why, test=t); continue
+                    base[t] = got
                 if base[t][0] != 0: continue
                 path.write_bytes(new)
-                try: rc, out, _ = once(t, max(ROW_MIN_S, 3 * base[t][2]))
+                try: rc, out, _, cut = once(t, max(ROW_MIN_S, 3 * base[t][2]))
                 finally: path.write_bytes(raw)
-                row['end'], row['why'] = row_verdict(rc, out, run.deadline - time.time() < 5)
-                if rc != 0: row['test'] = t; break
+                end, why = row_verdict(rc, out, cut)
+                if end == 'RED': row.update(end=end, why=why, test=t); unsure = None; break
+                if end == 'STILL GREEN': row.update(end=end, why='', test='')
+                else:
+                    unsure = dict(end=end, why=why, test=t)
+                    if end == 'NOT RUN': break
+            if unsure: row.update(unsure)
         now = root_listing(root)
         if now is None or root0 is None: row.update(end='UNKNOWN (98)', why='the listing of / could not be made: not an escape, the result of this row is unknown')
         elif now != root0: row.update(end='ESCAPE', why='the listing of / changed during this row: ' + ', '.join(sorted(set(now) ^ set(root0)))[:120])

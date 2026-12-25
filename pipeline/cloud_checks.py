@@ -175,10 +175,10 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         known = {r.get('job_id') for r in paidjob.records()}
         for job in api.list_jobs(labels={'ys_key': key}):      # a lost record (fresh clone): the job on the hub is taken over, not paid again
             if job.id not in known and not (o.again and paidjob.stage_of(job) in paidjob.TERMINAL): paidjob.adopt(api, job, **common)
-        mine = [r for r in paidjob.records(KIND, video) if r['key'] == key]
+        mine = [r for r in paidjob.records(KIND, video) if r['key'] == key and r.get('stage') != 'NEVER_LAUNCHED']      # a refused launch made no job: it never hides the one that ran (same-second stamps)
         last = mine[-1] if mine else None
         if last and last['state'] == 'open': last = paidjob.resolve(api, last)
-        if last and last.get('stage') != 'NEVER_LAUNCHED':
+        if last and last.get('stage') != 'NEVER_LAUNCHED':      # resolve() may just have found that no job was made
             running = last['state'] == 'open' and last['stage'] not in paidjob.TERMINAL
             if running or not o.again: return last
         from huggingface_hub import get_token
@@ -224,7 +224,7 @@ def launch_shards(api, o, sha, branch, url):
     timeout = o.timeout or TIMEOUT['shard']; price_h, est, worst = cost_of(api, 'shard', o.flavor, timeout)
     if worst * (n + 1) > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst * (n + 1):.2f} for {n + 1} shards is over the ${JOB_CAP_USD:.2f} a check may cost. Nothing was launched.')
     print(f'suite of {sha[:12]}: {len(files_at(sha))} test files, CI\'s other steps in 1 job and the tests in {n}, worst case ${worst * (n + 1):.2f}')
-    source = job_source(); out = []
+    source = getattr(o, 'source', None) or job_source(); out = []      # the cloud gate hands in the program of its first run
     for i in range(1, n + 2):
         check = f'suite-{i}of{n + 1}'
         part = dict(user='runner', setup=split['setup'], **({'steps': other} if i == 1 else {'run': split['cmd'], 'shard': i - 1, 'of': n}))
