@@ -273,7 +273,7 @@ def check_processes(c):
         quiet = k not in cfg['quiet_ok'] and p['log_idle_s'] is not None and p['log_idle_s'] > idle_lim
         what = f'{k} pid {p["pid"]} in {p["cwd"] or "?"}: {" ".join(p["argv"])[:90]}; running {p["age_s"] / 60:.0f} min' + (f'; log {p["log"]} grew {p["log_idle_s"] / 60:.0f} min ago' if p['log'] else '')
         idle, limit = (p['log_idle_s'], idle_lim) if quiet and not over_age else (p['age_s'], lim)
-        push = f'; then push with the fast hook: {cfg["fast_push"]}' if k in ('git_push', 'pre_push') else ''
+        push = f'; then push again: {cfg["fast_push"]}' if k in ('git_push', 'pre_push') else ''
         out.append(item('process', p['pid'], what, idle, limit, stalled=over_age or quiet,
                         unstick=(f'tail {q(p["log"])}; ' if p['log'] else '') + f'ps -o pid,etime,stat,args --ppid {p["pid"]}; if it is stuck: kill {p["pid"]}' + push))
     groups = {}
@@ -598,10 +598,10 @@ def scan_tmp(c):
 
 
 def check_disk(c):
-    """under the floor no heavy job or repo check starts, so every push is refused (seen 23 Dec 2026). NOTHING here deletes: it lists."""
+    """under 6 GB no heavy job or full repo check starts (seen 23 Dec 2026); a push needs only NEED_MB of .githooks/pre-push. NOTHING here deletes: it lists."""
     free, warn, low = c['free_gb'](), c['cfg']['disk_warn_gb'], c['cfg']['disk_stall_gb']
     if free >= warn: return []
-    out = [item('disk', c['tmp'], f'{free:.1f} GB free on the disk of {c["tmp"]} (warn under {warn} GB, stalled under {low} GB; pre-push refuses under 6)', None, None, stalled=free < low,
+    out = [item('disk', c['tmp'], f'{free:.1f} GB free on the disk of {c["tmp"]} (warn under {warn} GB, stalled under {low} GB; heavy jobs and the full repo check refuse under 6, a push under 0.5)', None, None, stalled=free < low,
                 unstick=f'du -xsh {q(c["tmp"])}/* 2>/dev/null | sort -h | tail; remove only what you made yourself')]
     found = sorted(scan_tmp(c), key=lambda x: -x[1])
     top = found[:c['cfg']['scratch_list_n']]

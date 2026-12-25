@@ -1505,7 +1505,7 @@ def test_a_push_older_than_5_minutes_is_stalled_and_told_the_fast_way():
         out = stall.check_processes(ctx(d, procs=[proc(1001, ['git', 'push', 'origin', 'x'], age=6 * MIN), proc(1002, ['bash', '.githooks/pre-push', 'o'], age=6 * MIN, cwd='/b'),
                                                    proc(1003, ['git', 'push'], age=4 * MIN, cwd='/c')]))
     assert {i['id']: i['stalled'] for i in out} == {'1001': True, '1002': True, '1003': False}
-    assert all('core.hooksPath' in i['unstick'] for i in out if i['stalled'])
+    assert all('git push -u origin' in i['unstick'] and 'core.hooksPath' not in i['unstick'] for i in out if i['stalled'])      # never another branch's hook: it replaces this repo's checks
 
 
 def test_cpu_saturation_needs_both_averages_and_names_the_busiest():

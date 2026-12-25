@@ -133,6 +133,9 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-25 · A table row that asserts only that a stop is gone does not see a command that lists half of the files in use _(ops/tail-fast, unknown)_
 - 2026-12-25 · a mutation table's RED must be read: 10 of 150 were the test crashing, and one crash hid a real defect _(ops/tail-fast, claude-sonnet-5-6)_
 - 2026-12-25 · a test file whose tests make films must delete each test's temp folders (1500 MB cap in the cloud suite) _(ops/tail-fast, claude-sonnet-5-6)_
+- 2026-12-25 · The money guard lets only pipeline/cloud_checks.py book on repo-checks, so a scratch mutation launcher is refused there: never relabel a launcher to get past it; run the guard table through safe_run until cloud_checks has a mutation mode (learning/PROBLEMS.md P47) _(ops/push-fast)_
+- 2026-12-25 · a fallback that is weaker than the check, taken in silence, is a fail-open: a hook refuses what it cannot do, and each guard is tested by the words of its own refusal _(ops/push-fast, claude-sonnet-5-6)_
+- 2026-12-25 · a new test is run once before it is pushed: an unrun test cost a round of 10 paid runs (the files it planted were untracked, which the scan does not read) _(ops/push-fast, claude-sonnet-5-6)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
