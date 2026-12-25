@@ -2655,6 +2655,9 @@ if __name__ == '__main__':
     if sys.argv[1:2] == ['types-table']: sys.exit(types_table(*map(int, sys.argv[2:4])))
     fails = []
     for n, f in sorted((n, f) for n, f in globals().items() if n.startswith('test_') and callable(f)):
+        before = set(os.listdir(T._BASE))
         try: f(); print('ok', n)
         except Exception as e: fails.append(f'{n}: {type(e).__name__}: {str(e)[:1500]}')
+        finally:      # each test's films go when it ends: together they passed the 1500 MB a test may keep (suite of 8740f950)
+            for x in set(os.listdir(T._BASE)) - before: shutil.rmtree(os.path.join(T._BASE, x), ignore_errors=True)
     print('\n'.join(fails) if fails else 'cloud tail test: all good'); sys.exit(1 if fails else 0)
