@@ -996,6 +996,35 @@ def test_finding_attack4_rest(t):
     ok(got['sf:P\x38']['fix'] == 'Primary source first; one combined line per scene' and 'sf:P\x38' in run(d, 'search', 'primary source combined line scene')[1], f'a flaws table with no "right" column: its check cell is the fix, and is found: {got["sf:P8"]}')
 
 
+def test_finding_session_start(t):
+    """scripts/session.sh start: what the knowledge base holds on the files this branch changes, at most five files and thirty lines, never blocking"""
+    d = t / 'session'; (d / 'scripts').mkdir(parents=True); (d / '.claude/hooks').mkdir(parents=True)
+    (d / 'scripts/session.sh').write_text((ROOT / 'scripts/session.sh').read_text())
+    (d / '.claude/hooks/lib.sh').write_text('ROOT=$(git rev-parse --show-toplevel)\nSLUG=x\nsession_file() { echo "$ROOT/none.md"; }\n')
+    (d / '.claude/hooks/session-start.sh').write_text('true\n')
+    stub = 'import sys, pathlib, time\npathlib.Path("asked").write_text(" ".join(sys.argv[1:]))\nfor i in range(40): print("line", i)\n'
+    git = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t.invalid', '-c', 'core.hooksPath=/dev/null', *a], cwd=d, check=True, capture_output=True)
+    start = lambda: subprocess.run(['bash', 'scripts/session.sh', 'start'], cwd=d, capture_output=True, text=True, timeout=120)
+    git('init', '-q'); git('add', '-A'); git('commit', '-q', '-m', 'base'); git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+    r = start()
+    ok(r.returncode == 0 and 'already learned' not in r.stdout, f'no kb.py, nothing said: {r.stdout} {r.stderr}')
+    (d / 'scripts/kb.py').write_text(stub)
+    r = start()
+    ok(r.returncode == 0 and 'already learned' in r.stdout and not (d / 'asked').exists(), f'nothing changed, kb.py is not asked: {r.stdout} {r.stderr}')
+    for n in ('content/a.md', 'docs/1.md', 'docs/2.md', 'docs/3.md', 'docs/4.md', 'pipeline/5.py', 'scripts/6.py'):
+        (d / n).parent.mkdir(exist_ok=True); (d / n).write_text('x\n')
+    git('add', 'content', 'docs', 'pipeline', 'scripts/6.py'); git('commit', '-q', '-m', 'change')
+    r = start(); asked = (d / 'asked').read_text() if (d / 'asked').exists() else ''
+    ok(asked == 'for docs/1.md docs/2.md docs/3.md docs/4.md pipeline/5.py --n 3', f'the first five changed code and page files are asked about: {asked!r}')
+    ok(r.returncode == 0 and 'line 29' in r.stdout and 'line 30' not in r.stdout, f'thirty lines at most: {r.stdout[-200:]}')
+    (d / 'scripts/kb.py').write_text('import sys\nsys.exit(3)\n')
+    r = start()
+    ok(r.returncode == 0, f'a kb.py that fails blocks nothing: {r.returncode} {r.stderr}')
+    (d / 'scripts/kb.py').write_text('import time\ntime.sleep(45)\nprint("too late", flush=True)\n')
+    r = start()
+    ok(r.returncode == 0 and 'too late' not in r.stdout, f'a kb.py that hangs is stopped at 30 s: {r.stdout[-200:]}')
+
+
 def test_finding_source_keys(t):
     """A key of a source line typed wrong ("requred: true") was read as a source that is not required: its missing page then said nothing."""
     for name, text in (('a misspelt key', SRC.replace('glob: "learning/PROBLEMS.md", required: true', 'glob: "learning/PROBLEMS.md", requred: true')), ('required as a word', SRC.replace('glob: "learning/PROBLEMS.md", required: true', 'glob: "learning/PROBLEMS.md", required: "yes"'))):
