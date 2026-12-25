@@ -34,6 +34,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for pth in ('content/zz-scratch/media.json', str(vids[0].relative_to(clone) / 'voice/trial_x/assemble_joined.py')):      # -q takes ONE path
         if subprocess.run(['git', 'check-ignore', '-q', pth], cwd=clone).returncode != 0: fails.append(f'setup: {pth} is not git-ignored here (.gitignore changed?)')
     rc, out = run(clone, 'tests/check_repo.py', '--fast', '--no-tests')
+    if 'tests run (0): none (--no-tests)' not in out: fails.append('with --no-tests the check must not say tests were run:\n' + out[-300:])
     if rc != 0 or 'zz-scratch' in out: fails.append(f'ignored scratch folder / script failed or was named by the repo check (exit {rc}):\n' + out[-800:])
     rc, out = run(clone, 'tests/test_machinery_deps.py')
     if rc != 0: fails.append(f'test_machinery_deps.py failed on an ignored script (exit {rc}):\n' + out[-500:])
@@ -49,6 +50,13 @@ with tempfile.TemporaryDirectory() as tmp:
     rc, out = run(clone, 'tests/check_repo.py', '--fast', '--no-tests')
     if rc == 0 or '2099-01-01-case' not in out: fails.append(f'an untracked, unignored folder with a bad handoff and placeholder was NOT caught (exit {rc}):\n' + out[-500:])
     if 'handoff/06-case.md' not in out or 'placeholder' not in out: fails.append('the repo check did not name both the handoff note and the placeholder in the new folder:\n' + out[-500:])
+    # the secret scan reads every held file, whatever its name (25 Dec 2026: a space or a non-ASCII letter in the name hid a key from it)
+    key = 'AIza' + 'x' * 35      # made at run time: the shape of a key, and not one
+    for nm in ('zz my notes.md', 'zz-caf\u00e9.md'): write(case / nm, key + '\n')
+    rc, out = run(clone, 'tests/check_repo.py', '--fast', '--no-tests')
+    for nm in ('zz my notes.md', 'zz-caf\u00e9.md'):
+        if f'key-shaped string in content/2099-01-01-case/{nm}' not in out: fails.append(f'the secret scan did not read the file {nm!r} (exit {rc}):\n' + out[-500:])
+        (case / nm).unlink()
     rc, out = run(clone, 'tests/test_machinery_deps.py')
     if rc == 0 or 'notarealmodule_xyz' not in out: fails.append(f'test_machinery_deps.py did not catch an unlisted import in an unignored new script (exit {rc}):\n' + out[-500:])
 

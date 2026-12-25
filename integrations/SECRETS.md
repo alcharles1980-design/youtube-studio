@@ -44,9 +44,9 @@ Every publishing rule in this repo (ENGINE.md section 5) is backed by a pattern 
 | Switch | Skips | Loud line? |
 |---|---|---|
 | `git commit --no-verify` | pre-commit (secret scan, syntax, board rebuild) and the commit-msg trailer rule | No (git skips the hook). The Claude hook `pre-tool-use.sh` asks Albert first; CI still scans the commit |
-| `git push --no-verify` | pre-push (main block, the repo test's static checks) | No (git skips the hook). The Claude hook blocks it; CI and `scripts/ship.sh` still wait for the full check on GitHub |
+| `git push --no-verify` | pre-push (main block, auto-merge refusal, the repo test's static checks: lints and the secret scan) | No (git skips the hook). The Claude hook blocks it; CI and `scripts/ship.sh` still wait for the full check on GitHub |
 | `git config agentteam.allowMainPush true` or `allow_main_push: true` in `.agent-team.yaml` | the block on pushing to main | Yes, on each push to main (`pre-push`); the Claude hook asks before the setting is typed |
-| `AGENT_TEAM_PREPUSH_TESTED=<commit>` | pre-push's static checks for that exact commit (set only by `scripts/ship.sh`, which has just run the full check on it) | Yes |
+| `AGENT_TEAM_PREPUSH_TESTED=<commit>` | pre-push's static checks for that exact commit (set only by `scripts/ship.sh`, whose preflight, lints included, has just passed on it; no test suite runs there, GitHub runs every test before the merge) | Yes |
 | `SHIP_TEST_CMD=...` | `ship.sh`'s one local repo check (replaced by that command) | Yes |
 | `SHIP_SESSION_CMD=...` | `ship.sh`'s end-of-session checks (replaced) | Yes |
 | `SHIP_NO_RETRO_CHECK=1` | `ship.sh`'s retro check | Yes |

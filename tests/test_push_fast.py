@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """A push runs the static checks only, and nothing it stopped running is lost before a merge (Albert, 25 Dec 2026: speed up what every later change waits for).
-The real .githooks/pre-push and the real scripts/repo_ci.sh and adapter in a scratch repo whose test command records how it was called."""
+The real .githooks/pre-push and the real scripts/repo_ci.sh and adapter in a scratch repo whose test command records how it was called.
+The table (review of this change, finding P1): the hook FAILS CLOSED. Each step of it is broken in each way; every row must refuse the push."""
 import os, pathlib, shutil, subprocess, sys, tempfile
 import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -9,33 +10,95 @@ def check(name, ok, detail=''):
     print(('ok   ' if ok else 'FAIL ') + name)
     if not ok: fails.append(name); print('     ' + str(detail)[-600:])
 
+ZERO = '0' * 40
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work = td / 'w'; (work / 'tests').mkdir(parents=True)
     for d in ('.githooks', 'scripts'): shutil.copytree(ROOT / d, work / d, ignore=shutil.ignore_patterns('__pycache__'))
     # the stand-in for tests/check_repo.py: it notes its arguments, and refuses when the commit holds bad.txt
     (work / 'tests/check.py').write_text(f"import pathlib, sys\nopen({str(td / 'calls')!r}, 'a').write(' '.join(sys.argv[1:]) + '\\n')\nsys.exit(3 if pathlib.Path('bad.txt').exists() else 0)\n")
-    (work / 'tests/test_hooks.sh').write_text(f'echo x >> {td}/selftests\n')
-    (work / '.agent-team.yaml').write_text(f'project: x\ntest: python3 -B tests/check.py\nci_setup: touch {td}/setup\n')
+    (work / 'tests/test_hooks.sh').write_text(f"echo x >> '{td}/selftests'\n")
+    yml = lambda test: f"project: x\ntest: {test}\nci_setup: touch '{td}/setup'\n"
+    (work / '.agent-team.yaml').write_text(yml('python3 -B tests/check.py'))
+    (work / 'big.bin').write_bytes(b'x' * 300_000)      # for the row where writing the clean copy really fails (a file size limit)
     e = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_', 'CHECK_REPO'))}; e['GIT_CONFIG_GLOBAL'] = '/dev/null'
     g = lambda *a: subprocess.run(['git', '-C', str(work), '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.hooksPath=/dev/null', *a], check=True, capture_output=True, text=True, env=e).stdout.strip()
     g('init', '-q', '-b', 'feat/x'); g('add', '-A'); g('commit', '-qm', 'good'); good = g('rev-parse', 'HEAD')
-    (work / 'bad.txt').write_text('x'); g('add', '-A'); g('commit', '-qm', 'bad'); bad = g('rev-parse', 'HEAD'); (work / 'bad.txt').unlink()
-    def push(sha):
+    (work / 'bad.txt').write_text('x'); g('add', '-A'); g('commit', '-qm', 'bad'); bad = g('rev-parse', 'HEAD')
+    def variant(name, change):
+        """A commit on top of `good` with one thing changed; the folder is left clean at `good`."""
+        g('checkout', '-qf', good); g('checkout', '-qb', name); change(); g('add', '-A'); g('commit', '-qm', name); sha = g('rev-parse', 'HEAD'); g('checkout', '-qf', 'feat/x'); g('reset', '-q', '--hard', good); return sha
+    g('reset', '-q', '--hard', good)
+    def test_line(name, line): return variant(name, lambda: (work / '.agent-team.yaml').write_text(yml(line)))
+    broken = {
+        'the check is killed (kill -9)': test_line('k9', "'kill -9 $$ #'"),
+        'the check is terminated (TERM)': test_line('term', "'kill -TERM $$ #'"),
+        'the check crashes': test_line('crash', """'python3 -c "raise RuntimeError(1)" #'"""),
+        'a tool the check needs is missing': test_line('notool', "'no-such-tool-xyz #'"),
+        'the check times out': test_line('slow', "'timeout 1 sleep 9 #'"),
+        'the pushed commit has no test line': variant('noline', lambda: (work / '.agent-team.yaml').write_text('project: x\n')),
+        'the pushed commit has no .agent-team.yaml': variant('noyaml', lambda: (work / '.agent-team.yaml').unlink()),
+        'the pushed commit has no scripts/repo_ci.sh': variant('noci', lambda: (work / 'scripts/repo_ci.sh').unlink()),
+    }
+    shims = td / 'shims'
+    def shim(tool, pattern, do):
+        """A stand-in for `tool` that does `do` when its arguments hold `pattern`, else runs the real one."""
+        shutil.rmtree(shims, ignore_errors=True); shims.mkdir()
+        p = shims / tool; p.write_text(f'#!/usr/bin/env bash\ncase " $* " in *"{pattern}"*) {do} ;; esac\nexec {shutil.which(tool)} "$@"\n'); p.chmod(0o755)
+        return {'PATH': f'{shims}:{e["PATH"]}'}
+    def push(sha, env=None, limit_kb=None, raw=None, remote_sha=ZERO):
         for f in ('calls', 'selftests', 'setup'): (td / f).unlink(missing_ok=True)
-        return subprocess.run(['bash', '.githooks/pre-push'], cwd=work, env=e, input=f'refs/heads/feat/x {sha} refs/heads/feat/x {"0" * 40}\n', capture_output=True, text=True, timeout=90)
+        cmd = ['bash', '.githooks/pre-push'] if limit_kb is None else ['bash', '-c', f'ulimit -f {limit_kb}; exec bash .githooks/pre-push']
+        return subprocess.run(cmd, cwd=work, env={**e, **(env or {})}, input=raw if raw is not None else f'refs/heads/feat/x {sha} refs/heads/feat/x {remote_sha}\n',
+                              capture_output=True, text=True, timeout=90)
     calls = lambda: (td / 'calls').read_text() if (td / 'calls').exists() else ''
+    def refused(name, r): check(f'refused: {name}', r.returncode != 0, (r.returncode, calls(), r.stdout, r.stderr))
+
     r = push(good)      # a first push of a branch that adds hooks and scripts: the case that used to run the self-tests too
     check('a push runs the repo test once, static checks only (--no-tests)', r.returncode == 0 and calls() == '--no-tests\n', (r.returncode, calls(), r.stderr))
     check('a push runs no hook self-tests and no CI setup', not (td / 'selftests').exists() and not (td / 'setup').exists(), r.stderr)
-    r = push(bad)      # this folder no longer holds bad.txt: only a clean copy of the commit can see it
+    r = push(bad)      # this folder does not hold bad.txt: only a clean copy of the commit can see it
     check('a failing static check of the pushed commit refuses the push and names the command', r.returncode != 0 and 'scripts/repo_ci.sh --test --static' in r.stdout, r.stdout + r.stderr)
-    r = push('1' * 40)      # a commit this clone cannot check out: the fallback runs on this folder, and runs the same static checks
-    check('the fallback without a clean copy runs the static checks only too', r.returncode == 0 and calls() == '--no-tests\n', (r.returncode, calls(), r.stderr))
+
+    # the table: every row pushes while THIS folder is clean and green, so a fallback onto the folder would pass
+    refused('the commit cannot be read (an id this clone does not hold)', push('1' * 40))
+    refused('a ref line with fields missing', push('', raw='refs/heads/feat/x\n'))
+    refused('the clean copy cannot be written (a real write error part way through the checkout)', push(bad, limit_kb=100))
+    refused('git worktree add fails', push(bad, shim('git', ' worktree add ', 'echo "fatal: No space left on device" >&2; exit 128')))
+    refused('git cat-file fails', push(bad, shim('git', ' cat-file ', 'exit 128')))
+    refused('git cannot name its common directory', push(good, shim('git', ' --git-common-dir ', 'exit 128')))
+    refused('git cannot list the variables to clear', push(good, shim('git', ' --local-env-vars ', 'exit 128')))
+    refused('mktemp fails', push(bad, shim('mktemp', '', 'exit 1')))
+    refused('mktemp -d fails', push(bad, shim('mktemp', ' -d ', 'exit 1')))
+    refused('mktemp -d prints nothing', push(bad, shim('mktemp', ' -d ', 'exit 0')))
+    refused('TMPDIR is a folder that does not exist', push(bad, {'TMPDIR': str(td / 'no-such-folder')}))
+    refused('df fails', push(good, shim('df', '', 'exit 1')))
+    refused('df prints no number', push(good, shim('df', '', 'echo nonsense; exit 0')))
+    r = push(good, shim('df', '', r'printf "h\nfs 900000 1 61440 1%% /tmp\n"; exit 0'))
+    check('refused: under the disk floor, in plain words with the two figures', r.returncode != 0 and '60 MB free' in r.stderr and '500 MB' in r.stderr and calls() == '', (r.returncode, r.stderr))
+    refused('python3 is missing', push(good, shim('python3', '', 'exit 127')))
+    for name, sha in broken.items(): refused(name, push(sha))
+    (work / '.agent-team.yaml').unlink(); r = push(bad); g('checkout', '-q', '.agent-team.yaml')
+    refused('a red commit pushed from a folder that has lost its .agent-team.yaml', r)
+    g('config', 'core.sparseCheckout', 'true'); (work / '.git/info').mkdir(exist_ok=True); (work / '.git/info/sparse-checkout').write_text('/*\n!/bad.txt\n')
+    r = push(bad); g('config', '--unset', 'core.sparseCheckout'); (work / '.git/info/sparse-checkout').unlink()
+    refused('a sparse checkout would leave the red file out of the clean copy', r)
+    rec = work / '.git/ship-state-feat-x'
+    rec.write_text('PR=1\nAUTO=1\n'); r = push(good); check('refused: auto-merge is on', r.returncode != 0 and 'auto-merge is on' in r.stderr, r.stderr)
+    refused('the auto-merge record cannot be searched (sed fails)', push(good, shim('sed', 'AUTO', 'exit 2')))
+    rec.unlink(); rec.mkdir(); refused('the auto-merge record cannot be read (not a file)', push(good)); rec.rmdir()
+    r = push(ZERO, shim('df', '', 'exit 1'), remote_sha=good)
+    check('a branch delete needs no check and passes', r.returncode == 0 and calls() == '', (r.returncode, r.stderr))
+    check('no clean copy is left behind after any of these', len(g('worktree', 'list').splitlines()) == 1, g('worktree', 'list'))
+
     def ci(*a):
         (td / 'calls').unlink(missing_ok=True)
         return subprocess.run(['bash', 'scripts/repo_ci.sh', *a], cwd=work, env=e, capture_output=True, text=True, timeout=60)
     r = ci(); check('repo_ci.sh with no option (what GitHub runs) passes no flag that skips tests', r.returncode == 0 and calls() == '\n' and (td / 'setup').exists(), (calls(), r.stderr))
     r = ci('--test', '--statik'); check('repo_ci.sh refuses an unknown option and runs nothing', r.returncode == 2 and calls() == '', (r.returncode, calls()))
+
+    # the lints themselves: the list of files the secret scan reads comes from git; no list must be a failure, never an empty scan
+    r = subprocess.run([sys.executable, str(ROOT / 'tests/check_repo.py'), '--no-tests'], cwd=ROOT, env={**e, **shim('git', ' ls-files ', 'exit 128')}, capture_output=True, text=True, timeout=600)
+    check('refused: check_repo cannot list the files (git ls-files fails)', r.returncode != 0 and 'CalledProcessError' in r.stderr and 'ls-files' in r.stderr, r.stdout[-300:] + r.stderr[-300:])
 
 # what left the push still stands between a change and main: the required check "test" needs every job that runs it
 w = yaml.safe_load((ROOT / '.github/workflows/validate.yml').read_text()); jobs = w['jobs']

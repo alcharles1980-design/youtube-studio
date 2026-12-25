@@ -25,7 +25,9 @@ def lap(name):
     """Record how long the part since the last lap took (the three slowest are printed at the end)."""
     global T_LAP
     LAPS.append((time.time() - T_LAP, name)); T_LAP = time.time()
-files = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+# -z and check=True: split on spaces, a tracked file with a space or a non-ASCII name came out in pieces (or quoted) that no lint and not the secret
+# scan could open, and was skipped in silence; a git that fails must never read as "no files" (25 Dec 2026).
+files = [f for f in subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0') if f]
 NO_TESTS = '--no-tests' in sys.argv[1:]
 if not NO_TESTS:      # 21 Dec 2026: a full run once filled the disk (a test held 2.9 GB of temp files); refuse to start under 6 GB free (diskcheck.MIN_FREE_GB), for the repo's disk and for /tmp
     sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import diskcheck
@@ -39,7 +41,7 @@ TEST_LOCK = os.environ.get('YS_HEAVY_LOCK') or '/tmp/ys-heavy.lock'
 def test_env(name):
     if name == 'test_cloud_states.py': return {'YS_HEAVY_LOCK': TEST_LOCK, 'YS_HEAVY_FALLBACK': 'quick'}
     return {'YS_HEAVY_LOCK': f'/tmp/ys-heavy-tests.{os.getpid()}.lock'}
-HELD = {h for h in subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n') if h}
+HELD = {h for h in subprocess.run(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0') if h}
 HELD_DIRS = {str(par) for h in HELD for par in pathlib.PurePosixPath(h).parents if str(par) != '.'}
 def held(p):
     """Is this file, or any file under this folder, held by git (tracked, or new and not ignored)? Ignored local files are never checked."""
@@ -408,7 +410,8 @@ for t_, d_ in sorted(ran_.items()): print(f'dur tests/{t_} {d_}')     # python3 
 if SHARD_OUT: pathlib.Path(SHARD_OUT).write_text(json.dumps({'shard': SHARD, 'ran': ran_}))
 slow = sorted(LAPS, reverse=True)[:3]
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
-print(f'tests run ({len(TEST_FILES) - len(SKIPPED)}): ' + ', '.join(t_ for t_ in TEST_FILES if t_ not in SKIPPED))
+ran_names_ = [] if NO_TESTS else [t_ for t_ in TEST_FILES if t_ not in SKIPPED]
+print(f'tests run ({len(ran_names_)}): ' + ('none (--no-tests)' if NO_TESTS else ', '.join(ran_names_)))
 if SKIPPED and not SHARD: print(f'--fast SKIPPED {len(SKIPPED)} slow test file(s) (tests/slow_tests.txt; the check on GitHub runs them): ' + ', '.join(SKIPPED))
 print(f'took {time.time() - T0:.0f} s; slowest: ' + '; '.join(f'{n} {d:.1f} s' for d, n in slow))
 sys.exit(1 if fails else 0)
