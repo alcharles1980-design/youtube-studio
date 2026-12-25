@@ -864,7 +864,7 @@ def test_launch_errors_are_remembered_or_retried():
         def launch(api, o, sha, video, check, *a):
             if check == 'repeat-2of2': tries.append(1); raise exc
             return Hub.launch_job(H, api, o, sha, video, check, *a)
-        with patched(H, launch_job=launch), H.on(), patched(g, POLL=0.3), contextlib.redirect_stdout(io.StringIO()): g.main([H.sha, '--wait', '1'], api=object())
+        with patched(H, launch_job=launch), H.on(), patched(g, POLL=0.3), contextlib.redirect_stdout(io.StringIO()): g.main([H.sha, '--wait', '3'], api=object())
         expect((len(tries) == 1) if times == 1 else (len(tries) > 1), f'{label}: asked {len(tries)} times in one run of several polls')
 
 
@@ -917,7 +917,7 @@ def test_again_of_the_suite_is_narrow_and_once():
         return code, asked, buf.getvalue()
     code, asked, out = run((1, broke), '--wait', '0', '--again')
     expect(asked == [False], f'a suite that FAILED is not paid again, whatever one of its shards did: {asked}')
-    code, asked, out = run((2, broke), '--wait', '1', '--again', **{'repeat-2of2': 'running'})
+    code, asked, out = run((2, broke), '--wait', '3', '--again', **{'repeat-2of2': 'running'})
     expect(len(asked) > 2 and asked.count(True) == 1, f'once a run, over many polls: {asked}')
     for exc in (cc.NoVerdict('the suite was refused: words'), paidjob.Stop('the month is used up')):
         H = Hub(**dict(GOOD, **{'repeat-2of2': 'running'})); calls = []
@@ -1034,5 +1034,6 @@ if __name__ == '__main__':
             try: f()
             except (Exception, SystemExit) as e: FAILS.append(f'{n} broke: {type(e).__name__}: {str(e)[:300]}')
             FAILS[before:] = [f'{n}: {x}' for x in FAILS[before:]]
+            if FAILS: break      # one failing test is the answer, and the guard table runs this file once per edit (25 Dec 2026: the slowest job took 29.5 min)
     print('FAIL ' + '\nFAIL '.join(FAILS) if FAILS else 'ok: cloud gate (edits from the diff, the table, ten runs, one verdict, limits, the job modes)')
     sys.exit(1 if FAILS else 0)
