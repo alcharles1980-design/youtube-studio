@@ -199,7 +199,7 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     are for tests; by default the ledger, the clock, approve.row_problem and the logged spend are read from this repo. `kind` is the launcher's own kind of job: a repo
     test run (TEST_LINE with TEST_KIND) is judged on logged_test()'s four and the words say so; TEST_LINE with any other kind, or none, is refused by name."""
     for what, v, kinds in (('the video name', video, (str,)), ('the approval named', approval, (str, type(None))), ('the kind of job', kind, (str, type(None))), ('the day', today, (datetime.date, type(None))), ('the approval rows', rows, (list, tuple, type(None)))):
-        if not isinstance(v, kinds): raise SystemExit(f'REFUSED: {what} was handed to the money guard as a {type(v).__name__} ({str(v)[:40]!r}). Nothing is launched.')
+        if not isinstance(v, kinds) or (what == 'the approval rows' and v is not None and not all(isinstance(r, dict) for r in v)): raise SystemExit(f'REFUSED: {what} was handed to the money guard as a {type(v).__name__} ({str(v)[:40]!r}). Nothing is launched.')
     worst = amount_value(worst, "this launch's worst case")      # first of all: a NaN worst case is above no limit and past no budget, and every line below prints it
     bad = test_run_problem(video, kind)
     if bad: return bad, f"this launch's worst case ${worst:.2f} (nothing was counted: the launch is refused by its name)"

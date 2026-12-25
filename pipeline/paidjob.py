@@ -220,7 +220,6 @@ def guard(worst, video, approval='', skip=(), kind=None):
     Repo test runs (spend_guard.TEST_LINE booked by a job of kind spend_guard.TEST_KIND) have their own line for the calendar month, so their jobs are counted for it as jobs are counted
     for the month budget: this month's, and every open one. `kind` is the launcher's kind of job (start() passes its own); the test line's name with any other kind, or none, is refused."""
     import clock, spend_guard
-    if not isinstance(video, str): raise Stop(f'REFUSED: the video name was handed to the money guard as a {type(video).__name__}. Nothing was uploaded or launched.')
     try: skip = tuple(skip or ())
     except TypeError: raise Stop(f'REFUSED: the runs to leave out were handed to the money guard as a {type(skip).__name__}, not a list of tags. Nothing was uploaded or launched.')
     test = video == spend_guard.TEST_LINE      # with any kind but the test runs' own, check() below refuses the name whatever the figures are

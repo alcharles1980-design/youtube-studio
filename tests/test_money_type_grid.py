@@ -46,9 +46,9 @@ def end_of(entry, case, call):
     return 'result'
 
 
-def grid(entry, good, call, keys=None, must_refuse=()):
+def grid(entry, good, call, keys=None, must_refuse=(), sound='result'):
     """`call(**good)` with each key of `keys` (default: all) set in turn to each grid value. A key in must_refuse may never end in a result."""
-    assert end_of(entry, 'the sound case', lambda: call(**good)) == 'result', f'{entry}: the sound case itself is refused'
+    assert end_of(entry, 'the sound case', lambda: call(**good)) == sound, f'{entry}: the sound case does not end in a {sound}'
     for k in (keys or good):
         for name, v in GRID:
             got = end_of(entry, f'{k} = {name}', lambda: call(**dict(good, **{k: v})))
@@ -62,6 +62,8 @@ def test_every_argument_of_every_entry():
     with scratch([(VIDEO, 1.00), (LINE, 1.00)], settings=FULL) as d:
         grid('spend_guard.check', dict(worst=0.18, video=VIDEO, approval='', kind=None, today=None, rows=None), lambda **k: said(spend_guard.check(**k)), must_refuse=('worst',))
         grid('spend_guard.check (a repo test run)', dict(worst=0.18, video=LINE, approval=None, kind=KIND), lambda **k: said(spend_guard.check(**k)), must_refuse=('worst', 'kind'))
+        grid('spend_guard.check (past the run limit, an approval named: the approval path)', dict(worst=3.5, video=VIDEO, approval='the spend', kind=None, today=None, rows=None), lambda **k: said(spend_guard.check(**k)), sound='refusal', must_refuse=('worst', 'video', 'approval', 'kind', 'today', 'rows'))
+        grid('paidjob.guard (past the run limit, an approval named)', dict(worst=3.5, video=VIDEO, approval='the spend', skip=(), kind='image'), lambda **k: paidjob.guard(**k), sound='refusal', must_refuse=('worst', 'video', 'approval', 'kind'))
         for i, name in enumerate(('logged for the video', 'logged for the month', 'the budget', 'the month budget')):
             grid(f'spend_guard.check spent[{i}] ({name})', dict(v=(1.0, 1.0, 7.5, 40.0)[i]), lambda v: said(spend_guard.check(0.18, VIDEO, spent=tuple(v if j == i else x for j, x in enumerate((1.0, 1.0, 7.5, 40.0))))), must_refuse=('v',) if i < 2 else ())
         grid('spend_guard.check spent', dict(spent=(1.0, 1.0, 7.5, 40.0)), lambda spent: said(spend_guard.check(0.18, VIDEO, spent=spent)))      # None is the default: the ledger is read
@@ -121,9 +123,7 @@ def test_every_setting_every_entry_reads():
                 (d / 'ops/engine.json').write_text('{"paid_jobs": "on", "run_limit_usd": 3, "run_limit_usd": 30}' if v == 'TWICE' else v if name in ('text that is not JSON', 'an empty file') else json.dumps(v))
                 cloud_render.settings = lambda: engine.load_settings(d / 'ops/engine.json')
                 for entry, call in entries:
-                    if entry.startswith('cloud_render.') and entry != 'cloud_render.guard' and entry != 'cloud_render.guard (tooling)': call_ = (lambda c=call: (spend_guard.settings(), c()))
-                    else: call_ = call
-                    del LAUNCHED[:]; got = end_of(entry, f'the settings file holding {name}', call_)
+                    del LAUNCHED[:]; got = end_of(entry, f'the settings file holding {name}', call)
                     if entry not in ('paidjob.off_reason', 'paidjob.status', 'paidjob.reconcile') and name not in ('an empty object', 'a dict') or entry in ('paidjob.start', 'paidjob.require_on'):
                         assert got == 'refusal' and not LAUNCHED, f'{entry} with the settings file holding {name}: {got}'
                 assert 'paid jobs are OFF' in (paidjob.off_reason() or ''), name

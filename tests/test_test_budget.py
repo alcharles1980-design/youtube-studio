@@ -371,7 +371,8 @@ def test_the_tooling_sum_refuses_a_ledger_or_an_amount_it_cannot_read():
 
 
 BAD_RECORDS = (('no created', dict(created=MISSING), '`created`'), ('created null', dict(created=None), '`created`'), ('created a number', dict(created=20261220), '`created`'), ('created not a stamp', dict(created='yesterday'), '`created`'),
-               ('created a list', dict(created=['2026-12-20T00:00:00Z']), '`created`'), ('no worst', dict(worst=MISSING), '`worst`'), ('worst NaN', dict(worst=float('nan')), '`worst`'), ('worst inf', dict(worst=float('inf')), '`worst`'),
+               ('created a list', dict(created=['2026-12-20T00:00:00Z']), '`created`'), ('created cut short', dict(created='2026-12-20T00:00'), '`created`'), ('created in month 13', dict(created='2026-13-01T00:00:00Z'), '`created`'),
+               ('created with an offset', dict(created='2026-12-31T19:30:00-05:00'), '`created`'), ('no worst', dict(worst=MISSING), '`worst`'), ('worst NaN', dict(worst=float('nan')), '`worst`'), ('worst inf', dict(worst=float('inf')), '`worst`'),
                ('worst a word', dict(worst='0.50'), '`worst`'), ('worst negative', dict(worst=-0.5), '`worst`'), ('worst null', dict(worst=None), '`worst`'), ('worst true', dict(worst=True), '`worst`'),
                ('no est', dict(est=MISSING), '`est`'), ('est NaN', dict(est=float('nan')), '`est`'), ('est a word', dict(est='x'), '`est`'), ('actual NaN', dict(actual_usd=float('nan'), actual_written=True, state='closed'), '`actual_usd`'),
                ('actual a word', dict(actual_usd='0.45', actual_written=True, state='closed'), '`actual_usd`'), ('actual negative', dict(actual_usd=-1, actual_written=True, state='closed'), '`actual_usd`'),
@@ -507,6 +508,14 @@ def test_the_cloud_render_refuses_a_figure_or_a_setting_that_is_not_one():
         C.settings = lambda: {}; assert C.timeouts([2.0]) == [C.TIMEOUT_FLOOR] and C.workers_per_job() == 1 and C.whole_setting('cloud_jobs_max', 8) == 8
     finally: C.settings = real
     assert "whole_setting('cloud_jobs_max', 8)" in (ROOT / 'pipeline/render/cloud_render.py').read_text(), 'the number of jobs of a run is read through the same reader'
+    with scratch() as d:      # the cloud render's own settings() reads through the one reader: a file that is not one object, or has a key twice, is no settings at all
+        root = C.ROOT; C.ROOT = d
+        try:
+            for text in ('[1, 2]', 'null', '"on"', '{"cloud_jobs_max": 2, "cloud_jobs_max": 8}', '{'):
+                (d / 'ops/engine.json').write_text(text); assert C.settings() == {}, (text, C.settings())
+                named(f'a sizing figure with the settings file holding {text}', lambda: C.whole_setting('cloud_jobs_max', 8), 'REFUSED: ops/engine.json cannot be read')
+            (d / 'ops/engine.json').write_text('{"cloud_jobs_max": 2}'); assert C.settings() == {'cloud_jobs_max': 2} and C.whole_setting('cloud_jobs_max', 8) == 2
+        finally: C.ROOT = root
     table = C.PRICE['cpu-upgrade']
     for bad in (0, 0.0, -0.001, float('nan'), float('inf'), None): assert C.price_of('cpu-upgrade', Hub(Hard('cpu-upgrade', bad))) == table, f'a hub price of {bad!r} was taken as the price'
     assert C.price_of('cpu-upgrade', Hub(Hard('cpu-upgrade', 0.002))) == 0.002 and C.price_of('cpu-upgrade', Hub(Hard('cpu-upgrade', 0.12, 'hour'))) == 0.002 and C.price_of('cpu-upgrade', Hub(Hard('other', 9))) == table
@@ -544,7 +553,7 @@ def test_a_project_cell_written_another_way_refuses_and_is_never_left_out_in_sil
                 out = refused(f'project {cell!r}, {video}', 0.18, video, None, kind=kind); assert out.startswith('REFUSED: sessions/costs.csv row 3: its project is written '), (cell, out)
     for cell in (' youtube-studio', 'youtube-studio ', '\tyoutube-studio  '):
         with scratch(ledger=HEAD + f'2026-12-10T00:00:00Z,ops/x,{cell},huggingface,earlier [repo-checks],19.95,,x\n'): ok, out = ask(); assert not ok and '$19.95 already logged' in out, f'a project cell with spaces round it is ours and is counted: {out}'
-    with scratch(ledger=HEAD + ROW.format(est='0.10', act='') + '2026-12-10T00:00:00Z,ops/x,quant-research-lab,huggingface,theirs [repo-checks],19.95,,x\n'): ok, out = ask(); assert ok and '$0.10' in out, f"another project's row is still not ours: {out}"
+    with scratch(ledger=HEAD + ROW.format(est='0.10', act='') + '2026-12-10T00:00:00Z,ops/x,quant-research-lab,huggingface,theirs [repo-checks],19.95,,x\n'): ok, out = ask(); assert ok and '$0.10' in out and len(spend_guard.ledger()) == 1, f"another project's row is still not ours, and is not handed on: {out}"
     assert spend_guard.PROJECT == 'youtube-studio'
 
 
@@ -587,6 +596,29 @@ def test_a_finished_job_counts_at_its_cost_until_its_actual_row_is_in_this_ledge
     with scratch(ledger=HEAD + vrow + JROW.format(tag='xopen1', kind='ESTIMATE', video=VIDEO, est='0.40', act=''), records=[rec('open1', video=VIDEO, worst=0.45, est=0.40)]):
         good, line = cloud_render.video_guard(pathlib.Path('content') / VIDEO, 0.10); assert not good and '$7.85 already logged' in line, f"the cloud render: another run's estimate row is not this run's: {line}"
     assert paidjob.row_here('a,"tooling: t1 ACTUAL (x)",', 't1', 'ACTUAL') and paidjob.row_here('z,t1 ESTIMATE (x', 't1', 'ESTIMATE') and not paidjob.row_here('z,t1 ESTIMATE (x', 't1', 'ACTUAL') and not paidjob.row_here('z,t10 ACTUAL (x', 't1', 'ACTUAL') and not paidjob.row_here('z,at1 ACTUAL (x', 't1', 'ACTUAL') and not paidjob.row_here('z,t1 ACTUALLY', 't1', 'ACTUAL')
+
+
+class OneJob:
+    id = 'job0'; labels = {}; status = None
+
+
+class NoJobs:
+    def list_jobs(self, **k): return []
+
+
+def test_a_launch_states_its_own_kind_to_the_guard():
+    """paidjob.start hands its kind to the guard: a repo test run is judged on the test line, and a launch that left the kind out would be refused by the name"""
+    import io
+    for video, kind, words in ((LINE, KIND, 'logged for repo test runs this month $1.00'), (VIDEO, 'image', 'logged for this video $0.00')):
+        with scratch([(LINE, 1.00)]) as d:
+            made, out = [], io.StringIO()
+            with contextlib.redirect_stdout(out): r = paidjob.start(NoJobs(), kind=kind, video=video, key='k', items=['i'], flavor='cpu-upgrade', price_h=0.03, timeout=600, est=0.01, what='x', create=lambda *a: made.append(a) or OneJob())
+            assert len(made) == 1 and r['job_id'] == 'job0' and 'MONEY: ' + words in out.getvalue(), (video, made, out.getvalue())
+            assert f' ESTIMATE (x; cpu-upgrade, timeout 600 s, worst $0.01) [{video}]' in (d / 'sessions/costs.csv').read_text()
+    with scratch([(LINE, 19.99)]) as d:
+        made = []
+        try: paidjob.start(NoJobs(), kind=KIND, video=LINE, key='k', items=['i'], flavor='cpu-upgrade', price_h=0.6, timeout=600, est=0.01, what='x', create=lambda *a: made.append(a)); raise AssertionError('a repo test run past its line was launched')
+        except paidjob.Stop as e: assert 'test budget for the month' in str(e) and not made and not list((d / 'runs').glob('*.json')), e
 
 
 def test_a_videos_budget_counts_every_month_and_the_month_filter_is_the_test_lines_alone():

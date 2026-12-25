@@ -421,8 +421,6 @@ def checked_limits(s):
     if not plain(w): bad.append(('wip_limit', f'ops/engine.json wip_limit is {str(w)[:40]!r}: it must be a number at or above 0')); s['wip_limit'] = 0
     for k in NUMBER_SETTINGS:      # the engine's other numbers: its built-in figure stands in, and the STOP says so
         if not plain(s.get(k)): bad.append((k, f'ops/engine.json {k} is {str(s.get(k))[:40]!r}: it must be a number at or above 0 (the built-in {DEFAULTS[k]} is used meanwhile)')); s[k] = DEFAULTS[k]
-    for k in ('next_topic_asked', 'last_policy_check', 'last_demand_scan'):
-        if not isinstance(s.get(k), str): bad.append((k, f'ops/engine.json {k} is {str(s.get(k))[:40]!r}: it must be text (a date, or empty)')); s[k] = ''
     for k in BRAKE_LIMITS:
         v, why = limit_problem(s.get(k))
         if why: bad.append((k, f'ops/engine.json {k} {why}')); s[k] = 0
