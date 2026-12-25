@@ -157,17 +157,17 @@ def note_reds(ctx, jobs, judged):
     found = {}
     for j in jobs:
         x = judged.get(j['check'])
-        if x is None or not x.red: continue
+        if x is None: continue
         files = j['part']['files']
         for f in files:
             if x.result is not None:
                 end, line = judge_repeat(f, x.result.get('steps') or [], ctx['times'])
                 if end in BAD: found.setdefault(f, [end, line])
-                continue
-            seen = [(name, rc, failing) for name, rc, failing in x.red if name.rpartition(' #')[0] == f or name.rpartition(' #')[0] not in files]      # a line too cut to name a file counts for each of them
-            if seen:
-                end = 'SLOW' if any(rc is None for _, rc, _ in seen) else 'RED'
-                found.setdefault(f, [end, f"{end} {f}: seen in the job log of {j['check']}, which gave no result: {'; '.join(f'{n}: {(l or [rc])[-1]}' for n, rc, l in seen[:2])[:300]}"])
+            else:
+                seen = [(name, rc, failing) for name, rc, failing in x.red if name.rpartition(' #')[0] == f or name.rpartition(' #')[0] not in files]      # a line too cut to name a file counts for each of them
+                if seen:
+                    end = 'SLOW' if any(rc is None for _, rc, _ in seen) else 'RED'
+                    found.setdefault(f, [end, f"{end} {f}: seen in the job log of {j['check']}, which gave no result: {'; '.join(f'{n}: {(l or [rc])[-1]}' for n, rc, l in seen[:2])[:300]}"])
     remember(ctx, 'd', found)
 
 
@@ -186,7 +186,7 @@ def gather(api, sha, ctx, jobs):
             broken.append(f"{check}: {x.result['error']}")
             x.result = dict(x.result, steps=[s for s in x.result.get('steps') or [] if not s['ok']])      # of a job that broke, only what had already failed counts
         elif x.state == 'NONE': broken.append(f'{check}: {x.why}')
-    if jobs and jobs[0]['mode'] == 'repeat': note_reds(ctx, jobs, judged)
+    note_reds(ctx, jobs, judged)
     return judged, running, pending + broken
 
 
@@ -220,9 +220,9 @@ def money(sha, prefix):
     """-> (estimate, actual so far, jobs, is a cost still to come) of this commit's jobs whose check name starts with prefix, from the ledger's rows wherever they are (this
     work copy's, the launching ones', rows committed by an earlier session) and, for a run with no row there, from its record. Left out: only a job that was never made."""
     recs = {r.get('tag') or f'record {i}': r for i, r in enumerate(mine(sha, prefix))}
-    rows = cc.booked([cc.ROOT / 'sessions/costs.csv', *[paidjob.ledger(r) for r in recs.values() if r.get('root')]])
+    rows = cc.booked([cc.ROOT / 'sessions/costs.csv', *[paidjob.ledger(r) for r in recs.values()]])
     made = re.compile(rf'ESTIMATE \({re.escape(prefix)}[^ ;]* of commit {sha[:12]}\b')
-    tags = dict.fromkeys([*recs, *[t for (t, kind), (_, text) in rows.items() if kind == 'ESTIMATE' and made.search(text)]])
+    tags = dict.fromkeys([*recs, *[t for (t, kind), (_, text) in rows.items() if made.search(text)]])
     est = act = 0.0; jobs = 0; owed = False
     for t in tags:
         r = recs.get(t) or {}; a = rows.get((t, 'ACTUAL'))
@@ -282,12 +282,12 @@ def part_suite(api, o, ctx):
         ctx['refused']['a'] = said(e)[:600]; raise cc.NoVerdict(said(e))
     last = (text.splitlines() or [''])[-1][:400]
     if code == 1: remember(ctx, 'a', {'suite': last})
-    red = ctx['failed'].get('a', {})
+    red = ctx['failed']['a']      # suite_once made the key
     named = some([v for k, v in red.items() if k != 'suite'], 3)
     if red and code != 3:
-        line = red.get('suite') or ''
+        line = red.get('suite', 'seen while other shards ran')
         if code != 1: line = 'an earlier run of this commit was red, and that stands: ' + line
-        code, last = 1, line + (f'; red: {named}' if named and named[:80] not in line else '')
+        code, last = 1, line + (f'; red: {named}' if named[:80] not in line else '')
     elif red: last += f'; already red: {named}'
     f = cc.ROOT / 'WORK/cloud_checks/checks' / ctx['sha'] / 'suite/result.json'
     secs = json.loads(f.read_text()).get('slowest_job_seconds') if code != 3 and f.exists() else None
@@ -334,8 +334,8 @@ def part_repeat(api, o, ctx):
     empty = [f'NOTHING RAN {f}: it defines test_ functions and has no `if __name__ == "__main__":` runner' for f in quiet]
     tests = [f for f in tests if f not in quiet]
     if not tests and not empty: return part('d', what, 'PASS', note[0] if note else 'the diff adds or changes no test file')
-    ends_of = lambda jobs, judged: file_results(tests, jobs, judged, ctx['failed'].get('d', {}), ctx['times'])
-    waiting = lambda jobs, judged: {f for j in jobs if j['check'] in judged and judged[j['check']].state == 'PENDING' for f in j['part']['files']}
+    ends_of = lambda jobs, judged: file_results(tests, jobs, judged, ctx['failed']['d'], ctx['times'])
+    waiting = lambda jobs, judged: {f for j in jobs if judged[j['check']].state == 'PENDING' for f in j['part']['files']}
 
     def retry(judged, round_):
         jobs = ctx['jobs']['d']; pending = waiting(jobs, judged)      # a pending file is never paid for again

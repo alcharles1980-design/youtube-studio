@@ -169,4 +169,255 @@ def test_the_cost_is_read_from_the_whole_ledger():
         expect(cc.actual_of(rec('a', 'suite-1of2')) == 0.007, 'cost: the suite line reads the row too')
 
 
+def said(fn, *a, **k):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): code = fn(*a, **k)
+    return code, buf.getvalue()
+
+
+def step_(**kv): return dict(dict(name='t', ok=True, rc=0, seconds=2.0, failing=[]), **kv)
+
+
+def of(**kv):
+    """the outcome of a result with these fields"""
+    s = kv.pop('steps', [step_()]); res = dict(dict(ok=all(x['ok'] for x in s), error=None, steps=s, check='c', commit='c' * 40, seconds=60.0, durations={}, shard=''), **kv)
+    x = cc.outcome('COMPLETED', res, None); x.folder = pathlib.Path('f'); return x
+
+
+RED = lambda: of(steps=[step_(ok=False, rc=1, failing=['boom'])])
+NONE = lambda: of(steps=[], error='apt', ok=False)
+
+
+def lost(state_log, why='why'):
+    x = cc.outcome('COMPLETED', None, state_log); x.said = why; return x
+
+
+def test_what_the_suite_prints():
+    """every word of the suite's answer: the header once, a RED line, what to do, the last line, the exit code"""
+    def run(xs, files=('tests/test_a.py',), shards=True, running=()):
+        checks = [f'suite-{i + 1}of{len(xs) + 1}' for i in range(len(xs))]; first = of(shard='', steps=[step_()])
+        names = ['suite-1of%d' % (len(xs) + 1)] + checks
+        all_ = [('suite-1of%d' % (len(xs) + 1), first)]
+        xs_ = [(f'suite-{i + 2}of{len(xs) + 1}', x) for i, x in enumerate(xs)]; got = dict(all_ + xs_)
+        for i, (c, x) in enumerate(xs_):
+            if x.result is not None and shards: x.result.update(shard=f'{i + 1}/{len(xs)}', durations={'tests/test_a.py': 1.0} if i == 0 else {}, check=c)
+        first.result['check'] = list(got)[0]
+        with patched(cc, pushed_commit=lambda c: ('s' * 40, 'b', 'u'), launch_shards=lambda *a: [(dict(tag=c, job_id='j-' + c, stage='COMPLETED'), c) for c in got],
+                     wait=lambda a, r, s: None if r['tag'] in running else r, judge=lambda a, d, c, s: got[c], files_at=lambda s: list(files), ROOT=fx.tmp('ys_gate_')), \
+                patched(paidjob, find=lambda **k: None):
+            return said(cc.suite_in_shards, None, types.SimpleNamespace(commit='HEAD', wait=0))
+    code, out = run([of(), of()])
+    expect(code == 0 and 'SUITE PASS: commit ssssssssssss, 1 of 1 test files in 3 jobs; slowest job suite-1of3 1.0 min' in out and out.rstrip().endswith('$0.0000') and 'RED' not in out and 'NO VERDICT' not in out, f'suite says pass: {out}')
+    expect(out.count('PASS: suite-') == 3 and '(job j-suite-2of3, 60 s in the job' in out, f'suite: each shard is reported: {out}')
+    code, out = run([RED(), of()])
+    expect(code == 1 and out.count('  RED suite-2of3: t: boom') == 1 and 'SUITE FAIL: ' in out and out.rstrip().endswith('; red: suite-2of3: t: boom') and 'NO VERDICT' not in out, f'suite says red: {out}')
+    code, out = run([lost(None), of()])
+    expect(code == 2 and 'SUITE NO VERDICT (1 finished shard(s) cannot be read yet: run the same command again, nothing is launched): ' in out and 'suite-2of3: why' in out and 'add --again' not in out and '; red:' not in out, f'suite says pending: {out}')
+    code, out = run([lost([]), of()])
+    expect(code == 2 and 'SUITE NO VERDICT (add --again to launch what broke): ' in out and 'cannot be read yet' not in out, f'suite says broken: {out}')
+    code, out = run([lost([]), lost(None)])
+    expect('nothing is launched; add --again to launch what broke): ' in out, f'suite says both: {out}')
+    code, out = run([of(), of()], files=('tests/test_a.py', 'tests/test_b.py'))
+    expect(code == 2 and 'SUITE NO VERDICT (a shard gave none or the files do not add up; add --again): ' in out, f'suite says files do not add up: {out}')
+    code, out = run([RED(), of()], running=('suite-3of3',))
+    expect(code == 3 and '  RED suite-2of3: t: boom' in out and 'STILL RUNNING: 1 of 3 shards (suite-3of3)' in out, f'suite running names the red already seen: {out}')
+    # merge alone: every shard green and reported, one never read: not a pass
+    x, y = of(), of(); x.state = 'NONE'
+    code, out = run([x, y]); expect(code == 2, f'suite: a shard that is not PASS is never a pass: {code} {out}')
+
+
+def test_the_small_parts_of_an_outcome():
+    expect(str(cc.Pending('words')) == 'words' and cc.Pending('w').log is None and str(cc.Lost('words', [])) == 'words' and cc.Lost('w', []).result is None and cc.Lost('w', ['l'], 'r').log == ['l'], 'the two exceptions carry their words, log and result')
+    two = dict(ok=False, error=None, steps=[step_(name='a', ok=False, rc=1, failing=None)])
+    x = cc.outcome('COMPLETED', two, ['YS-RED T ["a", 1, []]', 'YS-RED T ["b", 1, ["x"]]'], 'T')
+    expect([r[0] for r in x.red] == ['a', 'b'] and x.why == 'a red test was seen', f'one red per name: {x.red}')
+    expect(cc.outcome('COMPLETED', dict(ok=True, error=None, steps=None), None).state == 'PASS' and cc.outcome('COMPLETED', dict(ok=True, error=None), None).state == 'PASS', 'a result with no step list')
+    x = cc.outcome('COMPLETED', dict(ok=False, error=None, steps=[step_(name='s', ok=False, cut=True)]), None)
+    expect(x.why == 's: stopped, no verdict', f'why of a cut step: {x.why}')
+    x = cc.outcome('COMPLETED', dict(ok=False, error=None, steps=[step_(name='s', ok=False, none='killed')]), None)
+    expect(x.why == 's: killed', f'why of a step with its own words: {x.why}')
+    expect(cc.outcome('ERROR', None, ['x']).why == 'it left no result; the job log shows no red test' and cc.outcome('ERROR', cc.UNREADABLE, ['x']).why.startswith('it left a result file that cannot be read;'), 'why says which of the two')
+    expect(cc.outcome('ERROR', None, []).why == 'it left no result; the job log is unclear: it is empty', 'why of an empty log')
+    expect('unclear' in cc.outcome('ERROR', None, ['  (exit 2)  ']).why and 'unclear' not in cc.outcome('ERROR', None, ['(exit 0)']).why, 'a command that ended badly makes the log unclear, one that ended well does not')
+    expect(cc.log_reds(['YS-RED T 5'], 'T')[0][0].startswith('a red step') and cc.log_reds(['YS-RED  ["a", 1, []]'], '') == [] and cc.log_reds(['x'], 'T') == [] and cc.log_reds(None, 'T') == [], 'red lines: a cut one counts; no tag and no mark give nothing')
+    expect(cc.red_line(types.SimpleNamespace(red=[('a', 1, []), ('b', 2, ['why'])])) == 'a: exit 1; b: why', 'a red line without failing lines says the exit code')
+    four = cc.red_line(types.SimpleNamespace(red=[(n, 1, []) for n in 'abcd'])); expect(four.endswith('c: exit 1; and 1 more'), f'a long list says how many more: {four}')
+    api = types.SimpleNamespace(fetch_job_logs=lambda job_id: ['a  \n'])
+    def down(job_id): raise OSError('x')
+    expect(cc.job_log(api, dict(job_id='j')) == ['a'] and cc.job_log(types.SimpleNamespace(fetch_job_logs=down), dict(job_id='j')) is None, 'the job log: lines, or None when it cannot be read')
+    with patched(cc, collect=lambda *a: (dict(ok=True, error=None, steps=[]), pathlib.Path('f'))):
+        expect(cc.judge(None, dict(tag='t'), 'c', 's').state == 'PASS' and cc.judge(None, dict(tag='t', stage=None), 'c', 's').state == 'PASS', 'a job handed to judge has ended, whatever its record says')
+
+
+def test_the_ledger_is_read_with_care():
+    d = fx.tmp('ys_gate_'); head = 'utc,branch,project,service,what,est_usd,actual_usd,approved_by\n'; line = lambda what, e, a: f'2026-12-25T10:00:00Z,b,youtube-studio,huggingface,{what},{e},{a},x\n'
+    (d / 'a.csv').write_text(head + line('t ESTIMATE (x)', '0.5', '') + line('t ACTUAL (x)', '', '0.25') + line('u ACTUAL (x)', '0.1', '') + line('', '1', '')); (d / 'bad.csv').write_text('not a ledger\n')
+    got = cc.booked([None, d / 'gone.csv', d / 'bad.csv', d / 'a.csv'])
+    expect({k: v[0] for k, v in got.items()} == {('t', 'ESTIMATE'): 0.5, ('t', 'ACTUAL'): 0.25, ('u', 'ACTUAL'): 0.0}, f'ledgers: the readable rows, a path that is none, gone or damaged adds nothing: {got}')
+
+
+def test_how_a_result_is_collected():
+    """cloud_checks.collect on a stand-in hub: what is a result, what is another run's, what is asked again later"""
+    base = fx.tmp('ys_gate_'); files = {}; asked = []; snaps = []
+    def download(repo, path, repo_type=None, local_dir=None):
+        name = path.rsplit('/', 1)[1]; asked.append(name); v = files.get(name, NotThere(path))
+        if isinstance(v, Exception): raise v
+        out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(v); return str(out)
+    fake = types.SimpleNamespace(hf_hub_download=download, snapshot_download=lambda *a, **k: snaps.append(k['allow_patterns']))
+    api = types.SimpleNamespace(fetch_job_logs=lambda job_id: ['L'])
+    rec = dict(tag='T', job_id='j', stage='ERROR', state='closed')
+    def get(result, log='log'):
+        files.clear(); asked.clear()
+        if result is not None: files['result.json'] = result
+        files['log.txt'] = log
+        try: return cc.collect(api, rec, 'c', 's')[0]
+        except cc.NoVerdict as e: return e
+    had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    try:
+        with patched(cc, ROOT=base):
+            ok = json.dumps(dict(tag='T', pack=['pack/a[1].md']))
+            expect(get(ok)['tag'] == 'T' and asked == ['result.json', 'log.txt'] and snaps == [['checks/s/c/pack/a[[]1].md']], f'a result, its log and its pack: {asked} {snaps}')
+            expect(get(ok, OSError('log 503'))['tag'] == 'T', 'a log that does not come down changes nothing')
+            for bad, why in (('{', 'cut json'), ('[1]', 'not a dict'), ('{"x": 1}', 'no tag'), ('5', 'a number'), ('"tag"', 'a word')):
+                e = get(bad); expect(isinstance(e, cc.Lost) and e.result == cc.UNREADABLE and e.log == ['L'], f'unreadable ({why}): {e!r}')
+                expect('log.txt' not in asked, f'no log file is asked for an unreadable result: {asked}')
+            e = get(json.dumps(dict(tag='OTHER'))); expect(isinstance(e, cc.Lost) and e.result is None and 'log.txt' not in asked, f'another run\'s result is no result: {e!r}')
+            e = get(None); expect(isinstance(e, cc.Lost) and e.result is None and 'left no result' in str(e), f'no result file: {e!r}')
+            e = get(OSError('503')); expect(isinstance(e, cc.Pending) and e.log == ['L'] and 'nothing is launched' in str(e), f'a failed download is pending, with the log: {e!r}')
+    finally:
+        del sys.modules['huggingface_hub']
+        if had: sys.modules['huggingface_hub'] = had
+
+
+def test_what_a_report_prints():
+    rec = dict(tag='t', job_id='J', stage='COMPLETED', root=None)
+    x = of(steps=[step_(name='one'), step_(name='two', ok=False, rc=None, cut=True, none='cut here', failing=['l1']), step_(name='three', ok=False, rc=1, failing=['l2'])], error='oops', ok=False, missing=['m'], durations={'a': 1.0, 'b': 3.0})
+    with patched(cc, actual_of=lambda r: None):
+        code, out = said(cc.report, x.result, rec, x.folder, x)
+    expect(code == 1 and out.startswith('FAIL: c of commit cccccccccccc (job J, 60 s in the job, $0.0000)') and '\n  oops\n' in out and '  ok   one (2 s)\n' in out and '  NONE two (2 s): cut here\n       l1\n' in out and '  FAIL three (2 s)\n       l2\n' in out and 'slowest: b 3 s; a 1 s' in out and 'NOT RUN (not in this commit): m' in out, f'the report of a red run: {code} {out}')
+    for x, word, want in ((of(), 'PASS: ', 0), (NONE(), 'NO VERDICT (setup failed or the job was stopped; add --again): ', 2), (cc.outcome('COMPLETED', cc.UNFETCHED, None), 'NO VERDICT (result pending): ', 2)):
+        res = x.result or of().result
+        with patched(cc, actual_of=lambda r: 0.5): code, out = said(cc.report, res, rec, pathlib.Path('f'), x)
+        expect(code == want and out.startswith(word) and '$0.5000' in out, f'report: {word} {code} {out}')
+
+
+def test_tests_mode_again_and_its_answers():
+    """cloud_checks tests --again: what is launched again and what the command says at the end"""
+    def run(x, again=True, first=None, later='x', found=None):
+        launched = []
+        def launch(api, o):
+            launched.append(o.again); return dict(tag='t', job_id='j', stage='COMPLETED', **(first or {})), 'tests-1', 's' * 40
+        def wait(api, rec, seconds): return None if (later is None and seconds) or (later == 'running' ) else rec
+        with patched(cc, launch=launch, wait=wait, judge=lambda *a: x, report=lambda res, rec, folder, xx: 7 if rec.get('found') else 6, actual_of=lambda r: 0), patched(paidjob, find=lambda **k: found):
+            code, out = said(cc.main, ['tests', 'a', *(['--again'] if again else [])], api=object())
+        return code, out, launched
+    code, out, launched = run(of()); expect(code == 6 and launched == [False, True], f'tests --again of an ended job: first looked at, then launched again: {code} {launched}')
+    code, out, launched = run(of(), again=False); expect(launched == [False], f'without --again one launch: {launched}')
+    code, out, launched = run(of(), first=dict(adopted=False)); expect(launched == [False], f'a job just launched is not launched again: {launched}')
+    code, out, launched = run(lost(None)); expect(code == 2 and launched == [False] and out.strip() == 'why', f'pending: not paid, its words printed: {code} {launched} {out}')
+    code, out, launched = run(of(), later='running'); expect(code == 3 and launched == [False] and 'STILL RUNNING: job j (run t)' in out, f'still running: not launched again: {code} {launched} {out}')
+    code, out, launched = run(lost(['YS-RED  x']), again=False); expect(code == 2 and out.strip() == 'why', f'no red, no result: {code} {out}')
+    x = lost([red_line('T')]); x2 = cc.outcome('ERROR', None, [red_line('T')], 'T'); x2.said = 'why'
+    code, out, _ = run(x2, again=False)
+    expect(code == 1 and 'FAIL: tests-1 of commit ssssssssssss, a red test in its job log: tests/test_mod.py #3: AssertionError: the flake' in out and out.rstrip().endswith('why'), f'red only in the log: FAIL: {code} {out}')
+    code, out, _ = run(of(), again=False, found=dict(tag='t', found=True)); expect(code == 7, f'the report reads the record as it is now: {code}')
+
+
+def test_what_the_gate_says_of_a_job():
+    """the lines of part d for each kind of job, and what goes into the run record"""
+    sha = 'c' * 40; job = lambda c, *f, mode='repeat': dict(check=c, mode=mode, part=dict(files=list(f)))
+    def run(jobs, judged):
+        kept = []
+        with patched(cc, wait=lambda a, r, s: r, judge=lambda a, d, c, s: judged[c]), patched(g, remember=lambda ctx, letter, found: kept.append((letter, found))):
+            got = g.gather(None, sha, dict(recs={j['check']: {} for j in jobs}, times=10), jobs)
+        return got, kept
+    one, two = [job('r1', 'tests/a.py', 'tests/b.py')], None
+    def log(*reds_): x = cc.outcome('ERROR', None, [red_line('T', n, rc, s) if s else f'YS-RED T {json.dumps([n, rc, []])}' for n, rc, s in reds_], 'T'); x.said = 'first line\nsecond'; return x
+    (_, _, broken), kept = run(one, {'r1': log(('tests/a.py #1', 1, 'bad'))})
+    expect(kept == [('d', {'tests/a.py': ['RED', 'RED tests/a.py: seen in the job log of r1, which gave no result: tests/a.py #1: bad']})], f'a red of one file is kept for that file only: {kept}')
+    expect(broken == ['r1: first line'], f'a job with no result: its first line: {broken}')
+    _, kept = run(one, {'r1': log(('tests/b.py #2', None, None))})
+    expect(kept == [('d', {'tests/b.py': ['SLOW', 'SLOW tests/b.py: seen in the job log of r1, which gave no result: tests/b.py #2: None']})], f'a run stopped at its limit is SLOW, and says its exit code when it has no line: {kept}')
+    x = lost(None, ''); (_, _, broken), kept = run(one, {'r1': x})
+    expect(broken == [f'r1: result pending, {x.why}: run the same command again (nothing is launched)'] and kept == [('d', {})], f'pending: said as such, nothing kept: {broken} {kept}')
+    x = lost(['(exit 3)'], ''); (_, _, broken), _ = run(one, {'r1': x}); expect(broken == [f'r1: {x.why}; the job log is unclear'], f'no words of its own: the why, and unclear is said: {broken}')
+    x = lost(['fine'], 'w'); (_, _, broken), _ = run(one, {'r1': x}); expect(broken == ['r1: w'], f'a clear log is not called unclear: {broken}')
+    x = of(steps=[step_(name='tests/a.py #1', ok=False, rc=None, none='cut here', cut=True)]); (_, _, broken), kept = run(one, {'r1': x})
+    expect(broken == ['r1: tests/a.py #1: cut here'] and kept == [('d', {})], f'a result with no verdict says why: {broken} {kept}')
+    (_, _, broken), _ = run(one, {'r1': of()}); expect(broken == [], f'a good job has nothing to say: {broken}')
+    x = of(steps=[step_(name='tests/a.py #1', ok=False, rc=1)]); (_, _, broken), kept = run(one, {'r1': x})
+    expect(list(kept[0][1]) == ['tests/a.py'] and broken == [], f'of a result with a red run only the files that are bad are kept: {kept}')
+    x = of(steps=None) if False else cc.outcome('COMPLETED', dict(ok=False, error='apt', steps=None), None)
+    (judged, _, broken), _ = run(one, {'r1': x}); expect(broken == ['r1: apt'] and judged['r1'].result['steps'] == [], f'a broken job with no step list: {broken}')
+
+
+def test_more_of_the_cost_and_the_record():
+    H = Hub(); sha = H.sha
+    mk = lambda **kv: dict(dict(tag='a', items=[f'{sha[:12]}:suite-1'], est=None, actual_usd=None, job_id='j', stage='COMPLETED', state='closed'), **kv)
+    with patched(cc, ROOT=H.S.r), patched(paidjob, records=lambda *a: [mk()]):
+        expect(g.money(sha, 'suite-') == (0, 0, 1, True), f'a record with no estimate and no cost: {g.money(sha, "suite-")}')
+    other = fx.tmp('ys_gate_'); (other / 'sessions').mkdir()
+    (other / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n2026-12-25T10:00:00Z,b,youtube-studio,huggingface,a ACTUAL (x),,0.25,x\n')
+    with patched(cc, ROOT=H.S.r), patched(paidjob, records=lambda *a: [mk(root=str(other), est=0.5)]):
+        expect(g.money(sha, 'suite-') == (0.5, 0.25, 1, False), f'the row in the launching work copy is read: {g.money(sha, "suite-")}')
+    with patched(cc, ROOT=H.S.r), patched(paidjob, records=lambda *a: [mk(actual_usd=None, est=0.5), mk(tag='b', actual_usd=0.1, est=0.5)]):
+        expect(g.money(sha, 'suite-') == (1.0, 0.1, 2, True), f'one cost still to come among others: {g.money(sha, "suite-")}')
+    H = real(**{'repeat-1of2': 'down'}); code, out = H.gate(); expect('(without --again); nothing is launched for it' in out, f'hint when pending: {out}')
+    H = real(**{'repeat-1of2': 'lost'}); code, out = H.gate(); expect('(without --again); nothing is launched for it' not in out and '--again launches again only what broke' in out, f'no pending hint when nothing is pending: {out}')
+    saved = json.loads((H.S.r / 'WORK/cloud_gate' / H.sha / 'gate.json').read_text()); expect([p['pending'] for p in saved['parts']] == [False, False], f'the saved parts say whether a result is pending: {saved}')
+    H = real(**{'suite-2of2': 'down'}); H.gate(); saved = json.loads((H.S.r / 'WORK/cloud_gate' / H.sha / 'gate.json').read_text()); expect([p['pending'] for p in saved['parts']] == [True, False], f'the suite part too: {saved}')
+
+
+def test_the_gate_names_what_it_saw_red():
+    red_shard = dict(steps=[step_(name='tests/test_a.py #1', ok=False, rc=1)])
+    H = real(**{'suite-2of2': red_shard, 'suite-1of2': 'running'}); code, out = H.gate()
+    expect(code == 3 and '; already red: suite-2of2: tests/test_a.py #1: ' in out, f'running, with a red already seen: {out}')
+    H = real(**{'suite-1of2': 'running'}); code, out = H.gate(); expect(code == 3 and 'already red' not in out, f'running with nothing red says none: {out}')
+    H = real(**{'suite-2of2': red_shard}); code, out = H.gate(); H.results.update(good()); code2, out2 = H.gate()
+    row = next(l for l in out.split('\n') if l.startswith('  a  ')); expect(row.count('suite-2of2: tests/test_a.py #1') == 1, f'the red is named once: {row}')
+    row = next(l for l in out2.split('\n') if l.startswith('  a  ')); expect('an earlier run of this commit was red, and that stands: SUITE FAIL' in row and row.count('suite-2of2: tests/test_a.py #1') >= 1, f'and again later: {row}')
+    with H.on(): kept = json.loads(g.record_of(H.sha).read_text())['failed']['a']
+    expect(sorted(kept) == ['suite', 'suite-2of2'], f'the record keeps the line and each red shard: {kept}')
+
+
+def test_again_of_a_suite_by_hand():
+    """`cloud_checks.py suite --again`: what is launched again, what is forgotten of the old run, how long it waits, which record the figures come from"""
+    old = {'suite-1of2': RED(), 'suite-2of2': of()}; asked = []; waits = []; launched = []
+    def launch_shards(api, o, sha, branch, url, pick=()):
+        asked.append(pick); launched[:] = pick
+        return [(dict(tag=c, job_id='j-' + c, stage='COMPLETED'), c) for c in old]
+    def wait(api, rec, seconds):
+        waits.append((rec['tag'], seconds)); return None if rec['tag'] == 'suite-1of2' and launched and seconds >= 0 and len(asked) > 1 else rec
+    with patched(cc, pushed_commit=lambda c: ('s' * 40, 'b', 'u'), launch_shards=launch_shards, wait=wait, judge=lambda a, d, c, s: old[c], files_at=lambda s: [], ROOT=fx.tmp('ys_gate_')), patched(paidjob, find=lambda **k: None):
+        code, out = said(cc.suite_in_shards, None, types.SimpleNamespace(commit='HEAD', wait=30, again=True))
+    expect(asked == [(), ('suite-1of2', 'suite-2of2')], f'by hand, every shard whose answer can be read is launched again: {asked}')
+    expect(code == 3 and 'RED' not in out, f'the answer of a run that was launched again is forgotten: {code} {out}')
+    expect(max(s for _, s in waits) > 20, f'it waits what it was told to wait: {waits}')
+    one, two = of(), of(); one.result.update(check='suite-1of2'); two.result.update(check='suite-2of2', shard='1/1', durations={'tests/test_a.py': 1.0})
+    old.update({'suite-1of2': one, 'suite-2of2': two}); asked.clear(); launched.clear()
+    with patched(cc, pushed_commit=lambda c: ('s' * 40, 'b', 'u'), launch_shards=launch_shards, wait=lambda a, r, s: r, judge=lambda a, d, c, s: old[c], files_at=lambda s: ['tests/test_a.py'], ROOT=fx.tmp('ys_gate_')), \
+            patched(paidjob, find=lambda tag: dict(tag=tag, job_id='now-' + tag, stage='COMPLETED', actual_usd=0.25)):
+        code, out = said(cc.suite_in_shards, None, types.SimpleNamespace(commit='HEAD', wait=0, again=False))
+    expect(code == 0 and out.rstrip().endswith('$0.5000') and 'job now-suite-1of2,' in out and '$0.2500' in out, f'the figures are those of the record as it is now: {out}')
+
+
+def test_more_edges():
+    expect(str(cc.Pending('words', ['l'])) == 'words' and str(cc.Lost('words', ['l'])) == 'words', 'an exception says its words, not its parts')
+    expect(cc.log_reds(['', 'x', 'y YS-RED T ["a", 1, []]'], 'T') == [], 'no line without the mark at its start is a red line')
+    x = cc.outcome('COMPLETED', dict(ok=False, error=None, steps=[dict(name='a', ok=False, rc=1)]), None)
+    expect(cc.red_line(x) == 'a: exit 1', f'a red step with no failing lines: {cc.red_line(x)}')
+    full = [step_(name=f'f #{k + 1}') for k in range(10)]; full[-1].update(ok=False, rc=137, none='killed')
+    expect(g.judge_repeat('f', full)[0] == 'NO VERDICT', 'a killed run is no run')
+    x = cc.outcome('COMPLETED', dict(ok=False, error=None, steps=None), None)
+    with patched(cc, wait=lambda a, r, s: r, judge=lambda *a: x), patched(g, remember=lambda *a: None):
+        judged, _, broken = g.gather(None, 's', dict(recs={'r': {}}, times=10), [dict(check='r', mode='repeat', part=dict(files=['t']))])
+    expect(broken == ['r: the result is not ok and names no red test'], f'a result with no step list and no error: {broken}')
+    job = types.SimpleNamespace(id='j1', labels={'ys_run': 'r1'}, status=types.SimpleNamespace(stage='COMPLETED'))
+    for extra in ({}, dict(created_at=None)):
+        recs = []
+        with patched(paidjob, save=recs.append, _row=lambda *a, **k: None, write_actual=lambda *a: None, ledger=lambda r: None):
+            paidjob.adopt(None, types.SimpleNamespace(**vars(job), **extra), kind='check', video='repo-checks', key='k', items=['x'], flavor='f', price_h=1.0, timeout=60, est=0.001, what='w', branch='b')
+        expect(recs[-1]['created'].startswith('20') and recs[-1]['created'].endswith('Z'), f'a job with no time of its own is stamped now: {recs[-1]["created"]}')
+
+
 if __name__ == '__main__': fx.main(globals(), "what a job's end means (the table, pending, red in a log, the whole ledger)")

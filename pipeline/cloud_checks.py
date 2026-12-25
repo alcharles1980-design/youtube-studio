@@ -305,7 +305,7 @@ def suite_in_shards(api, o):
         if x.result is not None: report(x.result, paidjob.find(tag=d['tag']) or d, x.folder, x)
         else: broken.append(f'{check}: {x.said}')
     faults = broken + merge(files_at(sha), results, n)
-    ok = not faults and len(results) == n and all(x.state == 'PASS' for x in seen.values())
+    ok = not faults and all(x.state == 'PASS' for x in seen.values())      # a shard with no result is a fault
     failed = bool(red)      # a red test stays red, whatever broke after it
     cost = sum(actual_of(r) or 0 for r in recs)
     ran = {f: s for r in results.values() for f, s in (r.get('durations') or {}).items()}
@@ -342,7 +342,7 @@ def _missing(e):
 # ---------- what a job's end means: ONE place, used by the suite, the test files and the cloud gate ----------
 def reds_of(result):
     """[(step name, rc, failing lines)] of the red tests in a result: a step that did not pass and is not marked as having no verdict"""
-    return [(s['name'], s.get('rc'), s.get('failing') or []) for s in result.get('steps') or [] if not s['ok'] and not s.get('cut') and not s.get('none')]
+    return [(s['name'], s.get('rc'), s.get('failing')) for s in result.get('steps') or [] if not s['ok'] and not s.get('cut') and not s.get('none')]
 
 
 def log_reds(log, tag):
@@ -394,7 +394,7 @@ def job_log(api, rec):
 
 def judge(api, rec, check, sha):
     """-> the outcome() of one ENDED job, with .result, .folder and .said (why there is no result)"""
-    stage = rec.get('stage') or 'COMPLETED'
+    stage = 'COMPLETED'      # it has ended: outcome() asks only whether it has
     try:
         res, folder = collect(api, rec, check, sha); x = outcome(stage, res, None); x.folder = folder
     except Pending as e: x = outcome(stage, UNFETCHED, e.log, rec['tag']); x.said = str(e)
@@ -407,11 +407,11 @@ def booked(paths):
     """{(run tag, 'ESTIMATE' | 'ACTUAL'): (dollars, the row's text)} of the cost ledgers at `paths`, each run and kind once. A ledger that cannot be read adds nothing."""
     out = {}
     for path in dict.fromkeys(paths):
-        if path is None or not pathlib.Path(path).exists(): continue
+        if path is None: continue      # None would mean this work copy's own ledger to the reader
         try: rows = spend_guard.ledger(path)
         except SystemExit: continue
         for r in rows:
-            m = re.match(r'(?:tooling:\s*)?(\S+) (ESTIMATE|ACTUAL)\b', r.get('what') or '')
+            m = re.match(r'(?:tooling:\s*)?(\S+) (ESTIMATE|ACTUAL)\b', r['what'])
             if m: out.setdefault((m[1], m[2]), (float(r['est_usd' if m[2] == 'ESTIMATE' else 'actual_usd'] or 0), r['what']))
     return out
 
@@ -426,12 +426,11 @@ def collect(api, rec, check, sha):
     """fetch result.json (and log.txt and the pack) of this run -> (result, local folder). Lost when the job left none; Pending when it cannot be fetched now."""
     from huggingface_hub import hf_hub_download, snapshot_download
     base = ROOT / 'WORK/cloud_checks'; d = f'checks/{sha}/{check}'
-    res = None
     try:
         path = pathlib.Path(hf_hub_download(DATASET, f'{d}/result.json', repo_type='dataset', local_dir=str(base)))
         try: res = json.loads(path.read_text())
         except ValueError: res = UNREADABLE
-        if res != UNREADABLE and not (isinstance(res, dict) and 'tag' in res): res = UNREADABLE
+        if not (isinstance(res, dict) and 'tag' in res): res = UNREADABLE
         if isinstance(res, dict) and res['tag'] != rec['tag']: res = None      # another run's
         if isinstance(res, dict):
             try: hf_hub_download(DATASET, f'{d}/log.txt', repo_type='dataset', local_dir=str(base))
@@ -451,9 +450,8 @@ def collect(api, rec, check, sha):
     raise Lost(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result. Last job log lines:\n  " + '\n  '.join(lines[-30:]) + '\nFix the cause, then add --again to launch a new one.', lines, res)
 
 
-def report(res, rec, folder, x=None):
+def report(res, rec, folder, x):
     """print the verdict and the failing lines -> exit code"""
-    x = x or outcome(rec.get('stage') or 'COMPLETED', res, None)
     verdict = {'PASS': 'PASS', 'RED': 'FAIL', 'PENDING': 'NO VERDICT (result pending)'}.get(x.state, 'NO VERDICT (setup failed or the job was stopped; add --again)')
     print(f"{verdict}: {res['check']} of commit {res['commit'][:12]} (job {rec['job_id']}, {res['seconds']:.0f} s in the job, ${actual_of(rec) or 0:.4f})")
     if res.get('error'): print('  ' + res['error'])

@@ -102,4 +102,20 @@ def test_setup_that_fails_is_no_red_test():
     expect(any('test_a.py fails' in line for _, _, lines in cc.log_reds(log, 'job-tag-7') for line in lines), 'the gate reads that line back from the log')
 
 
+def test_which_step_gets_a_red_line():
+    m = runner(); d, r = job_repo(); run = m.Run(d, time.time() + 600, dict(os.environ)); run.tag = 'TAG'; lines = []; run.say = lines.append
+    setup = 'echo "repo_ci: setup"; exit 1'
+    run.step('green', ['true'], r); run.step('green repo check', m.bash('echo "repo_ci: setup"'), r, repo_check=True)
+    expect(not [l for l in lines if 'YS-RED' in l] and not any(s.get('none') for s in run.steps), f'a green step is neither red nor without verdict: {run.steps}')
+    run.step('a test that prints it', m.bash(setup), r)
+    expect('none' not in run.steps[-1] and lines[-1] == 'YS-RED TAG ' + json.dumps(['a test that prints it', 1, ['repo_ci: setup']]), f'only CI\'s repo check can end in its setup: {run.steps[-1]} {lines[-1]}')
+    run.step('setup', m.bash(setup), r, repo_check=True); expect(run.steps[-1]['none'] == 'setup failed: no test ran' and 'cut' not in run.steps[-1], f'setup: {run.steps[-1]}')
+    run.step('past setup', m.bash('echo "repo_ci: setup"; echo "repo_ci: FAIL x"; echo "repo_ci: python3 t"; exit 1'), r, repo_check=True)
+    expect('none' not in run.steps[-1], f'the test command started: red: {run.steps[-1]}')
+    run.step('refused before setup', m.bash('echo "repo_ci: FAIL .agent-team.yaml is missing"; exit 1'), r, repo_check=True); expect('none' not in run.steps[-1], f'no setup line: red: {run.steps[-1]}')
+    run.step('outer limit', m.bash('echo "repo_ci: setup"; echo "repo_ci: FAIL setup ran past 900 s"; exit 1'), r, repo_check=True); expect(run.steps[-1].get('none'), f'a FAIL line is no test command: {run.steps[-1]}')
+    run.step('its own limit', ['sleep', '5'], r, limit=0.3); expect('none' not in run.steps[-1] and run.steps[-1]['rc'] is None, f'a run over its own limit: {run.steps[-1]}')
+    run.step('killed', m.bash('exit 137'), r); expect(run.steps[-1]['none'].startswith('killed') and 'cut' not in run.steps[-1], f'137: {run.steps[-1]}')
+
+
 if __name__ == '__main__': fx.main(globals(), "the repeat job of the gate (ten runs, cut runs, the mode)")
