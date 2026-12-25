@@ -34,7 +34,8 @@ BEAT_S = 25      # the job prints at least this often
 LIMIT_WAIT_S, JOB_LIMIT_TRIES, CLIENT_LIMIT_TRIES, LIMIT_ROOM_S = 240, 6, 8, 1920
 DATA_FILES = ('visuals/hook_page.py', 'voice/sentences.json', 'voice/lines.json', 'voice/hook_sentences.json', 'legacy_exceptions.json')      # everything the checks read from the video folder
 FLAC_OK = ('pcm_u8', 'pcm_s16le', 'pcm_s24le')      # FLAC holds these samples exactly; anything else is sent as it is
-RESULT_LOOKS = 4      # looks for the result of a job that ended COMPLETED before it is taken for a job that made none
+RESULT_LOOKS = 4      # looks for the result of a job that ended COMPLETED before this run stops and leaves it open
+SETTLE_S = 600      # how long a run that HAS its result waits for a record still out before it goes on with a note
 EST_SETUP_MIN, EST_PER_VIDEO_S = 3.0, 1.2      # minutes of job = setup + seconds of video x this / 60 (cpu-upgrade)
 _sleep = lambda s: time.sleep(s)
 
@@ -242,17 +243,62 @@ def verdict(doc):
     return 3 if doc['rc'] == 0 and not complete(doc) else doc['rc']
 
 
-def result_of(api, key, work):
-    """the result of this key on the hub, or None"""
-    if f'tail/{key}/result.json' not in {f.path for f in _tree(api, f'tail/{key}')}: return None
-    return json.loads(_get(api, f'tail/{key}/result.json', pathlib.Path(work) / '_tail').read_text())
+def hub_result(api, key, work):
+    """THE one reading of what the hub says of this key's result -> (heard, doc, why).
+      'result'  result.json was read and holds a verdict: the run is finished
+      'half'    result.json was read and holds none (a check that did not run or crashed): the job may run again
+      'none'    NO ANSWER: a 404, an empty listing, a listing without the file, a failed call, a cut or misshapen reply. It is never read as 'the job ended', 'there is no result' or
+                'nothing is running' (decide() says what may be done then)."""
+    name = f'tail/{key}/result.json'
+    try:
+        if name not in {f.path for f in _tree(api, f'tail/{key}')}: return 'none', None, f'{name} is not listed'
+        doc = json.loads(_get(api, name, pathlib.Path(work) / '_tail').read_text())
+    except Exception as e: return 'none', None, hub_error(e)
+    if not _is_result(doc, key): return 'none', None, f'{name} came back in another shape than a result of this key'
+    return ('result' if complete(doc) else 'half'), doc, ''
 
 
-def log_tail(api, key, work, job_id=None, n=30):
+def _is_result(doc, key):
+    return (isinstance(doc, dict) and doc.get('key') == key and isinstance(doc.get('rc'), int) and isinstance(doc.get('outputs'), dict)
+            and all(isinstance(v, dict) and isinstance(v.get('sha256'), str) for v in doc['outputs'].values()))
+
+
+def finished_here(work, key):
+    """does this work folder name a FINISHED result of this key? Only what was written from result.json counts, never the first version's record (no upload copy yet, the job still out or dead)"""
+    try:
+        d = json.loads((pathlib.Path(work) / 'cloud_tail.json').read_text())
+        return bool(_is_result(d, key) and complete(d) and not d.get('first_version') and 'upload-1080p.mp4' in d['outputs'])
+    except (OSError, ValueError): return False
+
+
+def decide(heard, recs, here, again):
+    """THE rule of what a run may do, from what was heard from the hub (hub_result), this key's run records as they are now, finished_here() and YS_TAIL_AGAIN=1.
+      'fetch'   the finished result is there
+      'adopt'   a job of these inputs is out (or ended and unfetched): paidjob.start takes it up; nothing is launched
+      'stop'    a result was made and the hub gave no answer about it: nothing is launched; the same command again
+      'launch'  nothing is out, and nothing was made (or it is paid again on purpose, or the made one holds no verdict)"""
+    if heard == 'result': return 'fetch'
+    out = [r for r in recs if r['state'] == 'open']
+    if out: return 'launch' if again and all(r.get('stage') == 'COMPLETED' for r in out) else 'adopt'
+    if again or heard == 'half': return 'launch'
+    if here or any(r.get('stage') == 'COMPLETED' and r.get('fetched') for r in recs): return 'stop'
+    return 'launch'
+
+
+def _own_log(api, key, work, tag):
+    """the dataset's tail.log, only when it is the log of run `tag` (every job of one key writes the same path); else None"""
     try: text = _get(api, f'tail/{key}/tail.log', pathlib.Path(work) / '_tail').read_text()
-    except Exception:
-        try: text = '\n'.join(str(x) for x in api.fetch_job_logs(job_id=job_id))
-        except Exception as e: return f'(no log: {type(e).__name__})'
+    except Exception: return None
+    return text if f'TAIL: run {tag}' in text.split('\n') else None
+
+
+def log_tail(api, key, work, rec, n=30):
+    """the last lines of THIS job's log: the job's own, else the dataset's tail.log when it names this run, else that there is none. Never another job's lines."""
+    why = 'the job log is empty'
+    try: text = '\n'.join(str(x) for x in api.fetch_job_logs(job_id=rec['job_id']))
+    except Exception as e: text, why = '', f'the job log could not be fetched: {type(e).__name__}'
+    if not text.strip(): text = _own_log(api, key, work, rec['tag'])
+    if text is None: return f"(no log of this job: {why}, and the dataset holds no tail.log of run {rec['tag']}. Look at job {rec['job_id']} on Hugging Face.)"
     return '\n'.join(text.rstrip().split('\n')[-n:])
 
 
@@ -298,18 +344,31 @@ def _proc_started(pid):
     except (OSError, ValueError, IndexError, TypeError): return None
 
 
-def client_mark(tag, work):
-    """the open record of a tail job names the render that waits for it (process and work folder), so a later render can tell a job whose render is gone from one that is being waited for"""
+def close_open(tag, **k):
+    """close run `tag` as paidjob.done does, from the record as it is NOW (under the lock): one another process closed meanwhile is left as it is, and nothing it wrote is lost -> the record"""
     with paidjob.locked():
         r = paidjob.find(tag=tag)
-        if r and r['state'] == 'open' and not client_alive(r): r['client'] = dict(pid=os.getpid(), started=_proc_started(os.getpid()), work=str(work)); paidjob.save(r)
+        if r and r['state'] == 'open': paidjob.done(r, **k)
+        return paidjob.find(tag=tag)
+
+
+def waiter(work):
+    """this render, as a run record names who waits for its job: process (id and start) and work folder"""
+    return dict(pid=os.getpid(), started=_proc_started(os.getpid()), work=str(work))
+
+
+def client_mark(tag, work):
+    """this render now waits for an open record it did not launch: written beside whoever else waits"""
+    with paidjob.locked():
+        r = paidjob.find(tag=tag)
+        if r and r['state'] == 'open': paidjob.add_waiter(r, waiter(work)); paidjob.save(r)
 
 
 def client_alive(rec):
-    """is the render that waits for this record's job running now, as ANOTHER process of this machine? Only what the record itself names counts; anything that cannot be shown is 'no'."""
-    c = rec.get('client')
-    if not isinstance(c, dict) or c.get('pid') == os.getpid() or not c.get('started'): return False
-    return _proc_started(c.get('pid')) == c['started']
+    """-> one render that waits for this record's job and is running now as ANOTHER process of this machine, or None. Only what the record itself names counts; anything that cannot be shown is 'no'."""
+    for c in (rec.get('waiters') if isinstance(rec.get('waiters'), list) else []):
+        if isinstance(c, dict) and c.get('pid') != os.getpid() and c.get('started') and _proc_started(c.get('pid')) == c['started']: return c
+    return None
 
 
 def watcher(api, video, work, key, narration, given=None, inputs=None):
@@ -357,10 +416,14 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
         given = dict(zip(('hook', 'body'), (x['wav_sha'] for x in spec['voice'])))      # what the job is given: the one source of every record of this film
         if proven and list(given.values()) != list(proven):      # the filming took an hour: these must still be the bytes the render checked
             raise TailFailed('a narration wav changed after the render checked it (sha256), so no tail job is launched: run the render again')
-        if proven:      # the bytes are the checked ones; is the LIST still the one the check read? (the delivery check would refuse the film: no job is paid for it)
-            import voice_check
-            for part, wav in zip(('hook', 'body'), (hook_wav, body_wav)):
-                try:      # the render's rule, then the delivery check's own question about a film that holds exactly these bytes (which hook the list means: a mix listed meanwhile)
+        def still_the_same():
+            """asked before anything is uploaded and AGAIN inside paidjob.start, right before a launch: would the render and the delivery check still take what the job is given? Stops (TailFailed) if not."""
+            if not proven: return
+            if [sha256(hook_wav), sha256(body_wav)] != list(proven): raise TailFailed('a narration wav changed after the render checked it (sha256), so no tail job is launched: run the render again')
+            for part, wav in (('hook', hook_wav), ('body', body_wav)):
+                try:      # which file the render would take now; then its rule for that file; then the delivery check's own question about a film that holds exactly these bytes (which hook the list means)
+                    now = voice_check.pick_narration(video, work, part, download=False)
+                    if now and pathlib.Path(now).resolve() != pathlib.Path(wav).resolve(): raise TailFailed(f'another narration file is here since the render checked the narration (a render would take {now} as the {part} now, not {wav}), so no tail job is launched: run the render again')
                     other = voice_check.not_the_listed(video, wav, given[part])
                     other = other or voice_check.film_narration(video, work / 'upload-1080p.mp4', part, {'file': pathlib.Path(wav).name, 'sha256': given[part], 'from': 'this render'})
                 except SystemExit as e: other = str(e)
@@ -368,38 +431,38 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             if inputs is not None:      # the other files a film's record names: as they were before the pages were built?
                 now = voice_check.files_record(video, 'render'); moved = sorted(n for n in set(now) | set(inputs) if now.get(n) != inputs.get(n))
                 if moved: raise TailFailed(f"{', '.join(moved)} changed after the render took its sums (before the pages were built), so the film would be refused at delivery and no tail job is launched: run the render again")
-        key = spec['key']; raw = result_of(api, key, work); res = raw if raw and complete(raw) else None
-        if raw is None and os.environ.get('YS_TAIL_AGAIN') != '1':      # ONE odd answer of the hub (a 404, an empty listing) is never read as 'no result': what this machine knows was made is not paid for again
-            had = [r for r in paidjob.records('tail', video.name) if r['key'] == key and r.get('stage') == 'COMPLETED' and r['state'] == 'closed' and r.get('fetched')]
-            try: here = json.loads((work / 'cloud_tail.json').read_text()); here = here if isinstance(here, dict) and here.get('key') == key and complete(here) else None
-            except (OSError, ValueError, KeyError, TypeError): here = None
-            if had or here:
-                raise TailFailed(f"the hub does not show the result that {('run ' + had[-1]['tag'] + ' (job ' + str(had[-1]['job_id']) + ')') if had else 'an earlier run'} made for exactly these inputs "
-                                 f"(tail/{key}/result.json is not listed: a 404 or an empty answer). One such answer is not proof that it is gone, so no tail job is launched: run the same command again. "
-                                 "If the result was really deleted, pay for it again on purpose with YS_TAIL_AGAIN=1 in front.")
-        def may_still_run():
-            """a job of exactly these inputs that the hub answered 404 for (its run was closed as DELETED and booked) while its time is not up: ONE 404 is not proof that a job is gone"""
-            if os.environ.get('YS_TAIL_AGAIN') == '1': return None
-            for r in paidjob.records('tail', video.name):
-                if r['key'] != key or r.get('stage') != 'DELETED' or r.get('abandoned') or not r.get('job_id'): continue
-                try: until = datetime.datetime.strptime(r['created'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc) + datetime.timedelta(seconds=int(r['timeout']) + C.SCHED_TIMEOUT)
-                except (KeyError, ValueError, TypeError): continue
-                if until > datetime.datetime.now(datetime.timezone.utc):
-                    return (f"the hub answered 404 for job {r['job_id']} (run {r['tag']}) of exactly these inputs, and that run was closed as DELETED and booked. One 404 is not proof that a job is gone: "
-                            f"it may still be running until about {until.astimezone(zoneinfo.ZoneInfo('America/New_York')).strftime('%H:%M')} ET. No second job is launched beside it: run the same command again after that "
-                            "(a result it made meanwhile is fetched for $0), or pay again now on purpose with YS_TAIL_AGAIN=1 in front. Nothing was launched.")
-            return None
-        for r in [r for r in paidjob.records('tail', video.name) if r['key'] != key and r['state'] == 'open']:      # a tail job of this video for OTHER inputs (the client was stopped, then a wav or a page changed)
-            if client_alive(r):      # two renders of one video in two work folders, a chunk filmed again in one: each has its own key and its own job, and each settles its own
-                print(f"cloud tail: run {r['tag']} (job {r.get('job_id')}, {r.get('stage')}) is the tail job of another render of this video that is running now (process {r['client']['pid']}, work folder {r['client'].get('work')}), for other inputs: it is left to that render", flush=True); continue
-            r = paidjob.resolve(api, r)      # an ended job gets its ACTUAL row here
-            if r['state'] == 'open' and r.get('stage') in paidjob.TERMINAL and r.get('actual_written'): paidjob.done(r, ok=False, why='its inputs were changed before its result was fetched'); r = paidjob.find(tag=r['tag']) or r
-            cost = f"${r['actual_usd']:.4f}" if r.get('actual_written') else 'not booked yet'
-            if r['state'] != 'open': print(f"cloud tail: run {r['tag']} (job {r.get('job_id')}) was a tail job of this video for OTHER inputs (they were changed since); it ended, cost {cost}, and is closed now", flush=True)
+        still_the_same()
+        key = spec['key']; again = os.environ.get('YS_TAIL_AGAIN') == '1'
+        heard, doc, why = hub_result(api, key, work); res = doc if heard == 'result' else None
+        for tag in [r['tag'] for r in paidjob.records('tail', video.name) if r['key'] != key and r['state'] == 'open']:      # a tail job of this video for OTHER inputs (the client was stopped, then a wav or a page changed)
+            with paidjob.locked():      # who waits for it is read from the record as it is NOW, and nothing can join or launch between that and what is done with it
+                r = paidjob.find(tag=tag)
+                if not r or r['state'] != 'open': continue
+                other = client_alive(r)
+                if other:      # two renders of one video in two work folders, a chunk filmed again in one: each has its own key and its own job, and each settles its own
+                    print(f"cloud tail: run {r['tag']} (job {r.get('job_id')}, {r.get('stage')}) is the tail job of another render of this video that is running now (process {other['pid']}, work folder {other.get('work')}), for other inputs: it is left to that render", flush=True); continue
+                try: r = paidjob.resolve(api, r)      # an ended job gets its ACTUAL row here
+                except paidjob.Stop as e:
+                    if res is None: raise
+                    print(f'cloud tail: NOTE {e}', flush=True); continue
+                if r['state'] == 'open' and r.get('stage') in paidjob.TERMINAL and r.get('actual_written'): r = close_open(r['tag'], ok=False, why='its inputs were changed before its result was fetched')
+            if r['state'] != 'open': print(f"cloud tail: run {r['tag']} (job {r.get('job_id')}) was a tail job of this video for OTHER inputs (they were changed since); it ended, cost {paidjob.cost_text(r)}, and is closed now", flush=True)
             elif res is None:
                 raise TailFailed(f"another tail job of this video is still out for OTHER inputs: run {r['tag']}, job {r.get('job_id')}, {r.get('stage')}. The inputs here are no longer the ones it was given, so its film is not this one, "
                                  f"and it is being paid for. Stop it and book it: python3 pipeline/paidjob.py abandon {r['tag']}  then run the render again. Nothing was launched.")
             else: print(f"cloud tail: NOTE run {r['tag']} (job {r.get('job_id')}, {r.get('stage')}) is a tail job of this video for OTHER inputs and is still out: python3 pipeline/paidjob.py abandon {r['tag']}", flush=True)
+        made = lambda: {r['tag'] for r in paidjob.records('tail', video.name) if r['key'] == key and r.get('stage') == 'COMPLETED' and r.get('fetched')}
+        before = made()      # results of these inputs fetched already when the decision is made
+        mine = [r for r in paidjob.records('tail', video.name) if r['key'] == key]
+        action = decide(heard, mine, finished_here(work, key), again)
+        if action == 'stop':
+            had = [r for r in mine if r.get('stage') == 'COMPLETED' and r.get('fetched')]
+            raise TailFailed(f"the hub does not show the result that {('run ' + had[-1]['tag'] + ' (job ' + str(had[-1]['job_id']) + ')') if had else 'an earlier run'} made for exactly these inputs "
+                             f"(no answer: {why}). One such answer is not proof that it is gone, so no tail job is launched: run the same command again. "
+                             "If the result was really deleted, pay for it again on purpose with YS_TAIL_AGAIN=1 in front.")
+        if action == 'launch':      # on purpose: an ended job whose result was never shown is given up first, or paidjob.start would only adopt it
+            for r in mine:
+                if r['state'] == 'open' and r.get('stage') == 'COMPLETED': close_open(r['tag'], ok=False, why='paid again on purpose: the hub showed no result')
         records = lambda: [r for r in paidjob.records('tail', video.name) if r['key'] == key and r['state'] == 'open']
         price_h = C.price_of(FLAVOR, api) * 60; timeout = max(2400, int(total * 4) + 900) + LIMIT_ROOM_S; est = round((EST_SETUP_MIN + total * EST_PER_VIDEO_S / 60) / 60 * price_h, 4)
         if res is None:
@@ -416,42 +479,50 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             def create(tag, labels):
                 return api.run_job(image=C.IMAGE, command=['python', '-c', source], flavor=FLAVOR, env={'REPO': C.REPO, 'KEY': key, 'COMMIT': commit, 'URL': url, 'RUN': tag}, secrets={'HF_TOKEN': get_token()},
                                    timeout=timeout, scheduling_timeout=C.SCHED_TIMEOUT, labels=labels)
-            def guarded(check):      # paidjob.start looks at the open job of this key itself, right before it launches: a 404 it gets THERE must not buy a second job either
+            def guarded(check):      # the money rule is the last thing paidjob.start asks before it launches (the uploads above took minutes): what the job is given is asked again there
                 def ask(worst):
-                    if may_still_run(): raise paidjob.Stop(may_still_run())
+                    still_the_same()      # asked under paidjob's lock: what another render has done since the decision (during the uploads) is seen here
+                    if made() - before: raise TailFailed('another render of these inputs made and fetched the result while this one was getting ready, so no second job is launched: run the same command again (it is fetched for $0)')
                     return check(worst)
                 return ask
             with said('waiting for the heavy lock of this machine before the launch'): mine = C.acquire_waiting('cloud tail launch', C.REGAIN_WAIT, release_at_exit=False)
             try: rec = paidjob.start(api, kind='tail', video=video.name, key=key, items=[key], flavor=FLAVOR, price_h=price_h, timeout=timeout, est=est, what=f"cloud render tail, {total:.0f} s of film, commit {commit[:12]}",
-                                     create=create, again=os.environ.get('YS_TAIL_AGAIN') == '1', branch=paidjob.branch_of(video), money=guarded(money(video, est)))
+                                     create=create, again=again, branch=paidjob.branch_of(video), money=guarded(money(video, est)), waiter=waiter(work))
             except paidjob.Stop as e:      # paidjob speaks of its --again flag; a render is retried with YS_TAIL_AGAIN=1 (render_video.py has no --again) (cloudtail_review1 T1)
                 msg = str(e.code if isinstance(e.code, str) else e)
                 raise paidjob.Stop(msg.replace('add --again', 'run the same cloud render command again with YS_TAIL_AGAIN=1 in front (render_video.py has no --again flag)')) from None
             finally: heavylock.release(mine)
-            client_mark(rec['tag'], work)
             print(f"cloud tail: job {rec['job_id']} (run {rec['tag']}), estimate ${rec['est']:.4f}, worst ${rec['worst']:.4f}", flush=True)
             prog('tail: the cloud job is joining, encoding and checking', 2)
             narration = {'hook': pathlib.Path(hook_wav), 'body': pathlib.Path(body_wav)}
             watch, state = watcher(api, video, work, key, narration, given, inputs)
             rec = wait(api, rec, timeout + C.SCHED_TIMEOUT + 600, watch)
-            res = result_of(api, key, work)
-            for _ in range(RESULT_LOOKS - 1):      # the job COMPLETED, and a result is the last thing it uploads: one 404 or one empty listing is not proof that it made none
-                if res is not None or rec.get('stage') != 'COMPLETED': break
-                _sleep(10); res = result_of(api, key, work)
-            if res is None or (rec.get('stage') != 'COMPLETED' and not complete(res)):      # the last: an older run's half answer is not this failed job's
-                if rec['state'] == 'open': paidjob.done(rec, ok=False, why='the job ended without a result')
+            heard, res, why = hub_result(api, key, work)
+            for _ in range(RESULT_LOOKS - 1):      # the job COMPLETED, and a result is the last thing it uploads: ask again before giving up for this run
+                if heard != 'none' or rec.get('stage') != 'COMPLETED': break
+                _sleep(10); heard, res, why = hub_result(api, key, work)
+            done_ok = rec.get('stage') == 'COMPLETED'
+            if res is None or (not done_ok and heard != 'result'):      # the last: an older run's half answer is not this failed job's
                 if not state['first']: watch(rec, 0)      # the job may have died between two polls, after its first version was on the dataset
-                raise TailFailed(f"job {rec['job_id']} ended {rec.get('stage')} without a result. Its last lines:\n{log_tail(api, key, work, rec['job_id'])}\n"
-                                 + ("The first version (phone copy and checks) is in the work folder; the upload copy was not fetched. " if state['first'] else '') +
+                first = "The first version (phone copy and checks) is in the work folder; the upload copy was not fetched. " if state['first'] else ''
+                if done_ok:      # a COMPLETED job uploaded its result: not seeing it is no answer, so the run stays open and nothing is closed or launched
+                    raise TailFailed(f"job {rec['job_id']} ended COMPLETED, but the hub shows it without a result (no answer: {why}). {first}Its run {rec['tag']} stays open and nothing else is launched: run the same command again. "
+                                     "If it keeps saying this, the job made none: read its log, fix the cause, and pay for a new one with YS_TAIL_AGAIN=1 in front.")
+                if rec['state'] == 'open' and rec.get('stage') in paidjob.TERMINAL: close_open(rec['tag'], ok=False, why='the job ended without a result')
+                raise TailFailed(f"job {rec['job_id']} ended {rec.get('stage')} without a result. Its last lines:\n{log_tail(api, key, work, rec)}\n{first}"
                                  "Fix the cause, commit and push, and run the render again (after two failed jobs of the same inputs add YS_TAIL_AGAIN=1). Finished outputs are kept on the hub and not made again.")
-        for r in records():      # a result is there: close what is still open (a run killed between the job's end and the download)
-            r = wait(api, r, timeout)
-            if r['state'] == 'open': paidjob.done(r)
+        res['rc'] = verdict(res); fetch(api, work, res)      # the finished films first: nothing about a record below can keep them from this machine
+        for r in records():      # close what is still open (a run killed between the job's end and the download)
+            try:
+                client_mark(r['tag'], work); close_open(wait(api, r, SETTLE_S)['tag'])
+            except (TailFailed, paidjob.Stop) as e: print(f'cloud tail: NOTE {e} (the result is fetched; python3 pipeline/paidjob.py reconcile books the run later)', flush=True)
+            except Exception as e:
+                if not C._hub_error(e): raise
+                print(f"cloud tail: NOTE run {r['tag']} could not be settled ({hub_error(e)}); the result is fetched; python3 pipeline/paidjob.py reconcile books it later", flush=True)
         for r in paidjob.records('tail', video.name):
-            if r['key'] == key and r.get('actual_written'): print(f"cloud tail: run {r['tag']} cost ${r['actual_usd']:.4f} ({r.get('minutes')} min)", flush=True)
-        try: print(_get(api, f'tail/{key}/tail.log', work / '_tail').read_text().rstrip(), flush=True)
-        except Exception as e: print(f'(the job log could not be fetched: {type(e).__name__})')
-        res['rc'] = verdict(res); fetch(api, work, res)
+            if r['key'] == key and r.get('actual_written'): print(f"cloud tail: run {r['tag']} cost {paidjob.cost_text(r)} ({r.get('minutes') or '?'} min)", flush=True)
+        log = _own_log(api, key, work, res.get('run'))
+        print(log.rstrip() if log else "(the dataset's tail.log is not the log of the job that made this result, or could not be fetched: not shown)", flush=True)
         narration_note(video, [hook_wav, body_wav], given)
         C.path_log(work, path='cloud', result='tail', key=key, rc=res['rc'])
         return dict(res, narration=given)
@@ -481,7 +552,7 @@ def fetch(api, work, res, names=LOCAL):
     if master.exists() and sha256(master) != res['outputs']['master-1080p.mp4']['sha256']:
         for f in (master, media_safe.stamp_path(master), pathlib.Path(f'{master}.inputs.json')): f.unlink(missing_ok=True)
         print('removed the master of an earlier render from the work folder (this render\'s master is in the cloud)')
-    paidjob.atomic(work / 'cloud_tail.json', json.dumps(res, indent=1))
+    paidjob.atomic(work / 'cloud_tail.json', json.dumps(dict(res, first_version='upload-1080p.mp4' not in names), indent=1))      # finished_here() counts only a record written from result.json
     shutil.rmtree(work / '_tail/dl', ignore_errors=True)
 
 
@@ -512,7 +583,7 @@ def publish_narration(api, video, wavs, beside=True):
         if held != s: upload.append((folder + key, w))
         was = voice_check.listed_sha(video, w.name)      # through the one reader: a sum typed as a number, a broken or an empty one is no sum
         over = f"; the file on the dataset (sha256 {held[:12] if held else 'unknown'}) is overwritten" if there and held != s else ''
-        if was not in (None, s): print(f"narration: {w.name} REPLACES the listed one (sha256 {was[:12]} -> {s[:12]}){over or '; the dataset holds no other file at that path'}", flush=True)
+        if was not in (None, s): print(f"narration: {w.name} REPLACES the listed one (sha256 {was[:12]} -> {s[:12]}){over or '; the dataset showed no other file at that path'}", flush=True)
         elif over: print(f"narration: {w.name} (sha256 {s[:12]}) REPLACES the file on the dataset, which media.json did not name by its sha256{over}", flush=True)
         old = entries.get(key)
         if not (isinstance(old, dict) and old.get('sha256') == s and old.get('size') == entry['size']):
@@ -587,6 +658,7 @@ def job(folder):
     from huggingface_hub import HfApi
     import render_tail
     W = pathlib.Path(folder); spec = json.load(open(W / 'spec.json')); key = spec['key']; repo = os.environ['REPO']; api = HfApi(); t0 = time.time(); steps = []
+    print(f"TAIL: run {os.environ.get('RUN')}", flush=True)      # tail.log is one path for every job of a key: this line says whose it is
 
     waits = [0]
 
@@ -680,7 +752,7 @@ def job(folder):
     step('the result'); commit()      # nothing is claimed in result.json that is not on the dataset
     ffmpeg = subprocess.run(['ffmpeg', '-version'], capture_output=True, text=True).stdout.split('\n')[0]
     print('TAIL frames: ' + ', '.join(f"{n} {outputs[n]['frames']}" for n in FILMS) + f' | verdict exit {rc} | {time.time() - t0:.0f} s')
-    (W / 'result.json').write_text(json.dumps(dict(key=key, video=spec['video'], commit=spec['commit'], rc=rc, outputs=outputs, ffmpeg=ffmpeg, steps=steps, seconds=round(time.time() - t0, 1)), indent=1))
+    (W / 'result.json').write_text(json.dumps(dict(key=key, run=os.environ.get('RUN'), video=spec['video'], commit=spec['commit'], rc=rc, outputs=outputs, ffmpeg=ffmpeg, steps=steps, seconds=round(time.time() - t0, 1)), indent=1))
 
 
 if __name__ == '__main__':

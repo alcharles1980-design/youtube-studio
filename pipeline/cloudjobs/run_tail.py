@@ -52,6 +52,7 @@ spec = json.load(open(retry('spec', lambda: hf_hub_download(REPO, f'tail/{KEY}/s
 (W / 'spec.json').write_text(json.dumps(spec))
 log = W / 'tail.log'
 with open(log, 'w') as out:
+    out.write(f"TAIL: run {os.environ.get('RUN')}\n"); out.flush()      # one tail.log path for every job of a key: a reader takes these lines only for this run
     def sh(cmd, **k):
         """one step, its output in the job's log and in tail.log -> the exit code"""
         p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', **k)

@@ -693,7 +693,7 @@ def test_one_odd_answer_of_the_hub_never_buys_a_second_tail_job_for_a_result_tha
     for odd, knows in (('a 404 once', 'its record'), ('an empty listing once', 'the work folder')):      # each of the two things this machine can know it by, alone
         v, w, h, b = fixture()
         with World() as W:
-            W.run(v, w, h, b); assert len(W.api.launched) == 1
+            must('the first run', lambda: W.run(v, w, h, b)); assert len(W.api.launched) == 1
             if knows == 'its record': (w / 'cloud_tail.json').unlink()
             else:
                 for r in paidjob.records('tail', v.name): (paidjob.state_dir() / f"{r['tag']}.json").unlink()      # a fresh clone: the records are gone, the work folder still names the result
@@ -704,50 +704,391 @@ def test_one_odd_answer_of_the_hub_never_buys_a_second_tail_job_for_a_result_tha
                 if n[0] == 1 and odd == 'a 404 once': raise EntryNotFoundError('404 Client Error')
                 return [] if n[0] == 1 else real(*a, **k)
             W.api.list_repo_tree = once
-            try: W.run(v, w, h, b); end = 'ran'
-            except CT.TailFailed as e: end = str(e)
+            end = ends(W, v, w, h, b)[0]
             assert 'does not show the result' in end and 'YS_TAIL_AGAIN=1' in end and 'run the same command again' in end, (odd, end)
             assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1, (odd, len(W.api.launched))
-            res, out = W.run(v, w, h, b)      # the same command again, the hub answering: fetched, nothing launched
+            res, out = must('the same command again, the hub answering', lambda: W.run(v, w, h, b))      # the same command again, the hub answering: fetched, nothing launched
             assert len(W.api.launched) == 1 and res['rc'] is not None
             if knows == 'the work folder': continue
             n[0] = 0
-            with Patched((os, 'environ', dict(os.environ, YS_TAIL_AGAIN='1'))): W.run(v, w, h, b)      # on purpose: paid again
+            with Patched((os, 'environ', dict(os.environ, YS_TAIL_AGAIN='1'))): must('paid again on purpose', lambda: W.run(v, w, h, b))      # on purpose: paid again
             assert len(W.api.launched) == 2, odd
 
 
 def test_one_404_for_a_running_job_s_stage_never_buys_a_second_job_beside_it():
     """the hub-answer table of the attack pass after round 4: a job of these inputs is out, the client was stopped, and ONE 404 for the job's stage closed its run as DELETED and launched
-    a second job beside the first"""
-    class NotFound(Exception):
-        def __init__(self): super().__init__('404 Client Error: Not Found'); self.response = type('R', (), {'status_code': 404})()
-    for when in ('at the first look', 'inside the launch step', 'while it is waited for'):
+    a second job beside the first. Now a 404 before the job's time is up is no answer: the run stays open, nothing is booked, and the same command adopts the job and waits for it."""
+    for when in ('at a look of its own', 'at the launch step', 'while it is waited for'):
         v, w, h, b = fixture()
         with World(fail=True, stage='RUNNING') as W:
-            killed_after_launch(W, v, w, h, b); real = W.api.inspect_job; n = [0]
+            key = killed_after_launch(W, v, w, h, b); real = W.api.inspect_job; n = [0]
 
             def once(**k):
                 n[0] += 1
                 if n[0] == (2 if when == 'while it is waited for' else 1): raise NotFound()
                 return real(**k)
             W.api.inspect_job = once
-            if when == 'at the first look': paidjob.resolve(W.api, paidjob.records('tail', v.name)[0]); assert paidjob.records('tail', v.name)[0]['stage'] == 'DELETED'
-            out = io.StringIO()
-            with Patched((CT, '_sleep', lambda s: None)), contextlib.redirect_stdout(out):
-                try: CT.run(v, w, h, b, 'HEAD', api=W.api); end = 'ran'
-                except (CT.TailFailed, SystemExit) as e: end = str(getattr(e, 'code', None) or e)
-            if when != 'while it is waited for': assert 'One 404 is not proof that a job is gone' in end and 'Nothing was launched' in end and 'YS_TAIL_AGAIN=1' in end, (when, end)
-            else:      # the 404 fell on a later look of the same call: whatever that look was, no second job in this call, and none in the next one either
-                assert len(W.api.launched) == 1, (when, end)
-                if paidjob.records('tail', v.name)[0]['stage'] == 'DELETED':
-                    with Patched((CT, '_sleep', lambda s: None)), contextlib.redirect_stdout(io.StringIO()):
-                        try: CT.run(v, w, h, b, 'HEAD', api=W.api); end = 'ran'
-                        except (CT.TailFailed, SystemExit) as e: end = str(getattr(e, 'code', None) or e)
-                    assert 'One 404 is not proof that a job is gone' in end, end
-            assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1, (when, len(W.api.launched), end)
-            if when == 'at the first look':      # its time is up (the record is older than its timeout): the same command launches again
-                r = paidjob.records('tail', v.name)[0]; r['created'] = '2026-01-01T00:00:00Z'; paidjob.save(r); W.api.fail = False; W.api.stage = 'COMPLETED'
-                W.run(v, w, h, b); assert len(W.api.launched) == 2
+            if when == 'at a look of its own':
+                paidjob.resolve(W.api, paidjob.records('tail', v.name)[0]); r = paidjob.records('tail', v.name)[0]
+                assert r['state'] == 'open' and r['stage'] != 'DELETED' and not r['actual_written'] and not W.rows('ACTUAL'), ('one 404 closed or booked the run', r)
+
+            def nap(s):
+                if n[0] >= 2 and W.api.stage == 'RUNNING': W.api.run_job_body(key); W.api.stage = 'COMPLETED'
+            end, out = ends(W, v, w, h, b, nap)
+            assert end == 'ran' and 'nothing is launched' in out and len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1, (when, end, len(W.api.launched), out[-900:])
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:      # its time is up (the record is older than its timeout): a 404 then ends it, and the same command launches again
+        killed_after_launch(W, v, w, h, b); r = paidjob.records('tail', v.name)[0]; r['created'] = '2026-01-01T00:00:00Z'; paidjob.save(r)
+
+        def gone(**k):
+            if k['job_id'] == r['job_id']: raise NotFound()
+            return T.Job(k['job_id'], W.api.stage)
+        W.api.inspect_job = gone; W.api.fail = False; W.api.stage = 'COMPLETED'
+        end, out = ends(W, v, w, h, b)
+        assert end == 'ran' and len(W.api.launched) == 2 and paidjob.find(tag=r['tag'])['stage'] == 'DELETED' and paidjob.find(tag=r['tag'])['state'] == 'closed', (end, out[-900:])
+
+
+class NotFound(Exception):
+    def __init__(self): super().__init__('404 Client Error: Not Found'); self.response = type('R', (), {'status_code': 404})()
+
+
+class EntryNotFoundError(Exception): pass
+
+
+def must(what, fn):
+    """the call returns: a crash of the code under test fails THIS test by its own assertion, in words"""
+    try: return fn()
+    except AssertionError: raise
+    except BaseException as e: raise AssertionError(f'{what}: {type(e).__name__}: {str(getattr(e, "code", None) or e)[:600]}') from None
+
+
+def ends(W, v, w, h, b, nap=None, **k):
+    """-> ('ran' or 'Kind: words of the stop', what was printed): every way a run ends is a value the test asserts on"""
+    out = io.StringIO()
+    with Patched((CT, '_sleep', nap or (lambda s: None))), contextlib.redirect_stdout(out):
+        try: CT.run(v, w, h, b, 'HEAD', api=W.api, **k); end = 'ran'
+        except BaseException as e: end = f'{type(e).__name__}: {getattr(e, "code", None) or e}'
+    return end, out.getvalue()
+
+
+def stopped_client(s): raise KeyboardInterrupt
+
+
+def job_that_stops_at_the_first_version(W, later):
+    """the job has got as far as first.json: result.json and the upload copy are moved aside -> give(): the job goes on to its end"""
+    real = W.api.run_job_body; later.mkdir(); key_ = []
+
+    def half(key):
+        real(key); key_.append(key)
+        for n in ('upload-1080p.mp4', 'result.json'): shutil.move(str(W.d / f'hub/tail/{key}/{n}'), str(later / n))
+    W.api.run_job_body = half
+
+    def give(s=0):
+        for n in ('upload-1080p.mp4', 'result.json'):
+            if (later / n).exists(): shutil.move(str(later / n), str(W.d / f'hub/tail/{key_[0]}/{n}'))
+        W.api.stage = 'COMPLETED'
+    return give
+
+
+def test_a_first_version_is_never_read_as_the_finished_result():
+    """practice review A, PA-1: the record of the FIRST version counted as 'a result was made', so (a) after a job that died in its upload encode and (b) after a client stopped while the
+    job still ran, every rerun was refused with 'the hub does not show the result', for ever"""
+    v, w, h, b = fixture()
+    with World(stage='RUNNING') as W:      # (a) the job dies after the first version
+        real = W.api.run_job_body
+
+        def dies(key):
+            real(key)
+            if len(W.api.launched) > 1: W.api.stage = 'COMPLETED'; return
+            for n in ('upload-1080p.mp4', 'result.json'): (W.d / f'hub/tail/{key}/{n}').unlink()
+            W.api.stage = 'ERROR'
+        W.api.run_job_body = dies
+        end, out = ends(W, v, w, h, b)
+        assert 'ended ERROR without a result' in end and 'first version' in end.lower() and (w / 'cloud_tail.json').exists(), (end, out[-600:])
+        end, out = ends(W, v, w, h, b)
+        assert end == 'ran' and len(W.api.launched) == 2 and (w / 'upload-1080p.mp4').exists(), ('the rerun after a job that died past its first version', end, len(W.api.launched))
+    v, w, h, b = fixture()
+    with World(stage='RUNNING') as W:      # (b) the client is stopped after FIRST VERSION READY while the job runs
+        give = job_that_stops_at_the_first_version(W, W.d / 'later')
+        end, out = ends(W, v, w, h, b, stopped_client)
+        assert end.startswith('KeyboardInterrupt') and 'FIRST VERSION READY' in out, (end, out[-600:])
+        end, out = ends(W, v, w, h, b, give)
+        assert end == 'ran' and 'nothing is launched' in out and len(W.api.launched) == 1 and len(W.rows('ACTUAL')) == 1, ('a stopped client adopts the running job', end, out[-900:])
+
+
+def test_one_404_for_a_job_of_other_inputs_closes_nothing_and_launches_nothing():
+    """practice review A, PA-2 (money): ONE 404 for a running job of OTHER inputs closed its run as DELETED, said 'it ended' and launched a second job beside it"""
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; tone(b, 3.02); real = W.api.inspect_job; n = [0]
+
+        def once(**k):
+            n[0] += 1
+            if n[0] == 1: raise NotFound()
+            return real(**k)
+        W.api.inspect_job = once
+        end, out = ends(W, v, w, h, b, stopped_client)
+        r = paidjob.find(tag=first)
+        assert 'OTHER inputs' in end and f'abandon {first}' in end and len(W.api.launched) == 1 and r['state'] == 'open' and r['stage'] != 'DELETED' and not W.rows('ACTUAL') and 'is closed now' not in out, (end, len(W.api.launched), r, out)
+
+
+def test_a_render_that_is_launching_or_joins_later_never_has_its_job_named_for_abandoning():
+    """practice review A, PA-3: the record was saved before the job and the waiting render written into it only afterwards, and the other render asked the record as it had LISTED it"""
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:      # at the moment of the launch the record names its render already
+        real = W.api.run_job; seen = []
+
+        def run_job(**k):
+            seen.extend(paidjob.records('tail', v.name)); return real(**k)
+        W.api.run_job = run_job
+        ends(W, v, w, h, b, stopped_client)
+        assert seen and [x.get('pid') for x in seen[0].get('waiters') or []] == [os.getpid()], ('the record at the launch names no waiting render', seen)
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:      # another render joins the job between this one's list of the records and its decision
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; other = subprocess.Popen(['sleep', '60'])
+        try:
+            r = paidjob.find(tag=first); r['waiters'] = []; paidjob.save(r); real_records = paidjob.records; done_ = []
+
+            def records(*a, **k):
+                got = real_records(*a, **k)
+                if a == ('tail', v.name) and not done_:
+                    done_.append(1); x = json.loads((paidjob.state_dir() / f'{first}.json').read_text()); x['waiters'] = [dict(pid=other.pid, started=CT._proc_started(other.pid), work='/another/work')]; paidjob.save(x)
+                return got
+            tone(b, 3.02); W.api.fail = False; W.api.stage = 'COMPLETED'
+            with Patched((paidjob, 'records', records)): end, out = ends(W, v, w, h, b)
+            assert end == 'ran' and 'is left to that render' in out and 'abandon' not in out, (end, out[-900:])
+        finally: other.kill(); other.wait()
+
+
+def test_every_render_that_waits_for_a_job_is_recorded():
+    """practice review A, PA-4: only the first live render was written into the record; a second one that adopted the job was forgotten when the first stopped"""
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; other = subprocess.Popen(['sleep', '60'])
+        try:
+            r = paidjob.find(tag=first); r['waiters'] = [dict(pid=other.pid, started=CT._proc_started(other.pid), work='/w1')]; paidjob.save(r)
+            end, out = ends(W, v, w, h, b, stopped_client)      # the second render adopts and waits
+            assert end.startswith('KeyboardInterrupt') and len(W.api.launched) == 1, (end, out[-600:])
+        finally: other.kill(); other.wait()
+        r = paidjob.find(tag=first)
+        with Patched((os, 'getpid', lambda: -1)):      # asked by a third process, after the first render has ended
+            alive = CT.client_alive(r)
+        assert isinstance(alive, dict) and alive.get('work') == str(w.resolve()), ('the second render that waits is not in the record', r.get('waiters'))
+
+
+def test_a_failed_job_without_a_log_says_so_and_shows_no_other_job_s_lines():
+    """practice review A, PA-5: tail/<key>/tail.log is one path for every job of a key and was read first: a second job that uploaded none was reported with the FIRST job's lines"""
+    for second_log in ('empty', 'unfetchable'):
+        v, w, h, b = fixture()
+        with World(fail=True, stage='ERROR') as W:
+            def logs(*, job_id, **k):
+                if job_id.endswith('1'): return []
+                if second_log == 'unfetchable': raise NotFound()
+                return []
+            W.api.fetch_job_logs = logs; real = W.api.run_job
+
+            def run_job(**k):
+                j = real(**k)
+                if len(W.api.launched) == 1: (W.d / f"hub/tail/{k['env']['KEY']}/tail.log").write_text(f"TAIL: run {k['env']['RUN']}\nLOG OF JOB ONE: disk full\n")
+                return j
+            W.api.run_job = run_job
+            end, out = ends(W, v, w, h, b)
+            assert 'LOG OF JOB ONE' in end, ('the dataset log of THIS run is shown when the job log is empty', end)
+            end, out = ends(W, v, w, h, b)
+            assert 'no log of this job' in end and 'LOG OF JOB ONE' not in end + out, (second_log, end, out[-600:])
+    v, w, h, b = fixture()
+    with World() as W:      # a result on the hub, and a tail.log that another job left over it
+        res, out = W.run(v, w, h, b)
+        assert 'TAIL: run ' in out, out[-600:]
+        (W.d / f"hub/tail/{res['key']}/tail.log").write_text('TAIL: run another\nLOG OF ANOTHER JOB\n')
+        end, out = ends(W, v, w, h, b)
+        assert end == 'ran' and 'LOG OF ANOTHER JOB' not in out and 'not shown' in out, (end, out[-600:])
+
+
+def test_an_adopted_record_that_carries_no_amount_is_no_crash():
+    """practice review B, PB-1: a fresh clone (records gone, the committed ledger kept) adopted a finished job with actual_written and no amount; the line that prints the cost ended in a
+    TypeError, before the fetch, for ever"""
+    for ledger_row in ('reads', 'does not read'):
+        v, w, h, b = fixture()
+        with World() as W:
+            W.run(v, w, h, b); paid = paidjob.records('tail', v.name)[0]['actual_usd']
+            for r in paidjob.records('tail', v.name): (paidjob.state_dir() / f"{r['tag']}.json").unlink()
+            (w / 'cloud_tail.json').unlink(); (w / 'upload-1080p.mp4').unlink()
+            if ledger_row == 'does not read': W.ledger.write_text(''.join(l.replace(f',{paid},', ',about a cent,') if ' ACTUAL (' in l else l for l in W.ledger.read_text().splitlines(True)))
+            real = W.api.list_repo_tree; n = [0]
+
+            def once(*a, **k):
+                n[0] += 1; return [] if n[0] == 1 else real(*a, **k)
+            W.api.list_repo_tree = once
+            end, out = ends(W, v, w, h, b)
+            r = paidjob.records('tail', v.name)[0]
+            assert end == 'ran' and len(W.api.launched) == 1 and (w / 'upload-1080p.mp4').exists() and len(W.rows('ACTUAL')) == 1, (ledger_row, end, len(W.api.launched), out[-600:])
+            assert r['actual_usd'] == (paid if ledger_row == 'reads' else None), (ledger_row, r)
+            r.update(state='open'); paidjob.save(r); said_ = io.StringIO()      # the printed way out of an adopted record that is still open
+            with contextlib.redirect_stdout(said_): rc = must('abandon of an adopted record', lambda: paidjob.abandon(W.api, r['tag']))
+            assert rc == 0 and 'logged' in said_.getvalue() and len(W.rows('ACTUAL')) == 1, (rc, said_.getvalue())
+
+
+def test_the_narration_choice_is_asked_again_right_before_the_paid_tail_job():
+    """practice review B, PB-2: WHICH file is the narration was decided before the filming and not asked again, so a mix that appeared meanwhile bought a film the delivery check refuses"""
+    for what in ('nothing', 'a mix file appears', 'a mix listed as text', 'a nearer body appears', 'a mix appears while the inputs upload'):
+        v, w, h, b = fixture()
+        if what == 'a nearer body appears': (w / 'voice').mkdir(); b = pathlib.Path(shutil.move(str(b), str(w / 'voice/body.wav')))
+        listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}); proven = [CT.sha256(h), CT.sha256(b)]; inputs = voice_check.files_record(v, 'render')
+        if what == 'a mix file appears': tone(v / 'voice/hook_mix.wav', 2)
+        if what == 'a mix listed as text': listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b), 'voice/hook_mix.wav': 'the mix'})
+        if what == 'a nearer body appears': tone(v / 'voice/body.wav', 3.02)
+        with World(fail=True) as W:
+            if what == 'a mix appears while the inputs upload':
+                real = W.api.create_commit
+
+                def meanwhile(**k): tone(v / 'voice/hook_mix.wav', 2); return real(**k)
+                W.api.create_commit = meanwhile
+            W.api.run_job_body = lambda key: None; W.api.fail = False
+            end, out = ends(W, v, w, h, b, stopped_client, proven=proven, inputs=inputs)
+            if what == 'nothing': assert len(W.api.launched) == 1, (end, out[-600:]); continue
+            assert end.startswith('TailFailed: ') and 'no tail job is launched' in end and not W.api.launched and not W.ledger.exists() and not paidjob.records(), (what, end, len(W.api.launched))
+
+
+def test_a_result_another_render_made_during_the_uploads_is_not_paid_for_again():
+    """the builder's sweep (a decision on a stale read): 'launch' is decided before the uploads; another render of the same inputs may finish and close its record meanwhile"""
+    v, w, h, b = fixture()
+    with World() as W:
+        real = W.api.upload_file
+
+        def meanwhile(**k):
+            real(**k); rec = dict(tag='other-render', kind='tail', video=v.name, key=k['path_in_repo'].split('/')[1], items=['x'], state='closed', stage='COMPLETED', fetched=True, created=paidjob.now_utc(),
+                                  actual_written=True, actual_usd=0.01, est=0.01, worst=0.02, job_id='j-other', timeout=3000)
+            paidjob.save(rec)
+        W.api.upload_file = meanwhile
+        end, out = ends(W, v, w, h, b)
+        assert end.startswith('TailFailed: another render') and not W.api.launched and not W.ledger.exists(), (end, len(W.api.launched))
+
+
+def test_a_result_reply_of_any_kind_stops_nothing_and_buys_nothing():
+    """the same class as PA-1 and PA-2: a cut reply, a failed call or a reply of another shape about a result that was made"""
+    for reply in ('cut', 'another shape', 'listing fails', 'download fails'):
+        v, w, h, b = fixture()
+        with World() as W:
+            res, _ = W.run(v, w, h, b); f = W.d / f"hub/tail/{res['key']}/result.json"; good = f.read_bytes(); real_tree, real_dl = W.api.list_repo_tree, C._hf_download
+            def fails(*a, **k): raise ConnectionError('Connection refused')
+            if reply == 'cut': f.write_bytes(good[:40])
+            if reply == 'another shape': f.write_text('[1, 2]')
+            if reply == 'listing fails': W.api.list_repo_tree = fails
+            with Patched((C, '_hf_download', fails if reply == 'download fails' else real_dl)): end, out = ends(W, v, w, h, b)
+            assert end.startswith('TailFailed: ') and 'run the same command again' in end and len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1, (reply, end, len(W.api.launched))
+            f.write_bytes(good); W.api.list_repo_tree = real_tree
+            end, out = ends(W, v, w, h, b)
+            assert end == 'ran' and len(W.api.launched) == 1, (reply, end)
+
+
+def test_a_finished_result_is_fetched_whatever_the_hub_says_about_an_open_record():
+    """the same class: the result is there, and a record still out gets no answer (404 for its stage, or an empty job list for a launch whose reply was lost): the films come back"""
+    for odd in ('a 404 for the stage', 'an empty job list'):
+        v, w, h, b = fixture()
+        with World(fail=True, stage='RUNNING') as W:
+            key = killed_after_launch(W, v, w, h, b); W.api.run_job_body(key)
+            if odd == 'a 404 for the stage':
+                def gone(**k): raise NotFound()
+                W.api.inspect_job = gone
+            else:
+                r = paidjob.records('tail', v.name)[0]; r.update(job_id=None, launching=r['created']); paidjob.save(r); W.api.list_jobs = lambda **k: []
+            assert hasattr(CT, 'SETTLE_S'), 'a record that gets no answer holds the finished films back: there is no limit on waiting for it'
+            with Patched((CT, 'SETTLE_S', 0)): end, out = ends(W, v, w, h, b)
+            r = paidjob.records('tail', v.name)[0]
+            assert end == 'ran' and (w / 'upload-1080p.mp4').exists() and 'cloud tail: NOTE' in out and len(W.api.launched) == 1 and r['state'] == 'open' and not W.rows('ACTUAL'), (odd, end, out[-900:], r)
+
+
+# one rule for what a run does, asked with every kind of reply about the result and every state of this key's records
+REPLIES = {'a finished result': 'result', 'a result with no verdict': 'half', 'a 404 for the folder': 'none', 'an empty listing': 'none', 'a listing without it': 'none',
+           'the listing fails': 'none', 'the download fails': 'none', 'a cut reply': 'none', 'another shape': 'none', 'the result of another key': 'none'}
+_R = lambda state, stage, **k: [dict(state=state, stage=stage, **k)]
+STATES = {      # -> (records, finished_here); then what a run does on NO ANSWER, on a result with no verdict, and each of the two again with YS_TAIL_AGAIN=1
+    'no record': ([], False, 'launch', 'launch', 'launch', 'launch'),
+    'no record, the work folder holds a finished result': ([], True, 'stop', 'launch', 'launch', 'launch'),
+    'open, scheduling': (_R('open', 'SCHEDULING'), False, 'adopt', 'adopt', 'adopt', 'adopt'),
+    'open, running': (_R('open', 'RUNNING'), False, 'adopt', 'adopt', 'adopt', 'adopt'),
+    'open, no job id yet': (_R('open', None), False, 'adopt', 'adopt', 'adopt', 'adopt'),
+    'open, completed and not fetched': (_R('open', 'COMPLETED'), False, 'adopt', 'adopt', 'launch', 'launch'),
+    'open, completed, the work folder holds a result': (_R('open', 'COMPLETED'), True, 'adopt', 'adopt', 'launch', 'launch'),
+    'closed, completed and fetched': (_R('closed', 'COMPLETED', fetched=True), False, 'stop', 'launch', 'launch', 'launch'),
+    'closed, completed, fetched, no amount': (_R('closed', 'COMPLETED', fetched=True, actual_written=True, actual_usd=None), False, 'stop', 'launch', 'launch', 'launch'),
+    'closed, failed': (_R('closed', 'ERROR'), False, 'launch', 'launch', 'launch', 'launch'),
+    'closed, gone after its time': (_R('closed', 'DELETED'), False, 'launch', 'launch', 'launch', 'launch'),
+    'closed, made nothing': (_R('closed', 'NO_OUTPUT'), False, 'launch', 'launch', 'launch', 'launch'),
+    'closed, abandoned': (_R('closed', 'CANCELED', abandoned=True), False, 'launch', 'launch', 'launch', 'launch'),
+}
+
+
+def reply_of(kind, key):
+    """-> (api, download) that answer the way `kind` says"""
+    good = dict(key=key, rc=0, outputs={n: dict(sha256='a') for n in ('final_check.json', 'final_check.md')})
+    if kind == 'a result with no verdict': good = dict(key=key, rc=3, outputs={})
+    if kind == 'the result of another key': good['key'] = 'another'
+    listed = [types.SimpleNamespace(path=f'tail/{key}/{n}') for n in ('result.json', 'first.json')]
+    if kind == 'a listing without it': listed = listed[1:]
+
+    def tree(*a, **k):
+        if kind == 'a 404 for the folder': raise EntryNotFoundError('404 Client Error')
+        if kind == 'the listing fails': raise ConnectionError('Connection refused')
+        return [] if kind == 'an empty listing' else listed
+
+    def dl(repo, path, repo_type=None, local_dir=None):
+        if kind == 'the download fails': raise NotFound()
+        f = pathlib.Path(local_dir) / 'reply.json'; f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(good)[:25] if kind == 'a cut reply' else '[]' if kind == 'another shape' else json.dumps(good)); return str(f)
+    return types.SimpleNamespace(list_repo_tree=tree, hf_hub_download=dl), dl
+
+
+def decision_grid():
+    d = tempfile.mkdtemp(); rows, wrong = [], []
+    for reply, want_said in REPLIES.items():
+        api, dl = reply_of(reply, 'k1')
+        said_ = must(f'reading the hub: {reply}', lambda: CT.hub_result(api, 'k1', d))[0]
+        for state, (recs, here, none, half, none_again, half_again) in STATES.items():
+            want = {'result': ('fetch', 'fetch'), 'none': (none, none_again), 'half': (half, half_again)}[want_said]
+            got = tuple(CT.decide(said_, recs, here, again) for again in (False, True))
+            rows.append((reply, state, said_, *got))
+            if said_ != want_said or got != want: wrong.append(f'{reply} | {state}: read as {said_}, does {got}; the rule says {want_said}, {want}')
+    return rows, wrong
+
+
+def test_one_rule_for_every_reply_of_the_hub_and_every_state_of_the_records():
+    assert hasattr(CT, 'decide') and hasattr(CT, 'hub_result'), 'there is no one place that decides what a run does with an answer of the hub'
+    rows, wrong = decision_grid()
+    assert len(rows) == len(REPLIES) * len(STATES) and not wrong, f'{len(wrong)} of {len(rows)} cells break the rule:\n' + '\n'.join(wrong[:12])
+    assert not [r for r in rows if r[2] == 'none' and r[3] == 'launch' and ('open' in r[1] or 'fetched' in r[1] or 'holds' in r[1])], 'no answer launched beside or after a paid job'
+
+
+def test_an_answer_about_a_job_s_stage_that_is_no_answer_changes_no_record():
+    assert hasattr(paidjob, 'stage_answer'), 'there is no one rule for an answer about a job\'s stage'
+    assert paidjob.SCHED_ROOM_S == C.SCHED_TIMEOUT
+    now = paidjob.now_utc(); wrong = []
+    for kind in ('tail', 'image'):
+        for had in ('SCHEDULING', 'RUNNING', 'COMPLETED', None):
+            for said_ in ('UNKNOWN', 'DELETED', 'SCHEDULING', 'RUNNING', 'COMPLETED', 'ERROR', 'CANCELED'):
+                for age, created in (('in time', now), ('time up', '2026-01-01T00:00:00Z')):
+                    got = paidjob.stage_answer(dict(kind=kind, stage=had, created=created, timeout=3600), said_)
+                    if kind != 'tail': want = said_
+                    elif had == 'COMPLETED': want = 'COMPLETED'
+                    elif said_ == 'UNKNOWN' or (said_ == 'DELETED' and age == 'in time'): want = had or 'UNKNOWN'
+                    else: want = said_
+                    if got != want: wrong.append((kind, had, said_, age, got, want))
+    assert not wrong, wrong[:8]
+    for answer in ('404', 'error'):
+        v, w, h, b = fixture()
+        with World(fail=True, stage='RUNNING') as W:
+            killed_after_launch(W, v, w, h, b); rec = paidjob.records('tail', v.name)[0]
+
+            def odd(**k): raise NotFound() if answer == '404' else ConnectionError('refused')
+            def no_cancel(**k): raise NotFound()
+            W.api.inspect_job = odd; W.api.cancel_job = no_cancel
+            for call in ('resolve', 'reconcile', 'abandon'):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc = must(f'{call} on {answer}', lambda: paidjob.resolve(W.api, rec) if call == 'resolve' else paidjob.reconcile(W.api) if call == 'reconcile' else paidjob.abandon(W.api, rec['tag']))
+                r = paidjob.find(tag=rec['tag'])
+                assert r['state'] == 'open' and r['stage'] != 'DELETED' and not r['actual_written'] and not W.rows('ACTUAL'), (answer, call, r)
+            assert rc == 1, ('abandon reported a job it could not confirm as stopped', rc)
 
 
 def test_wait_counts_the_time_the_hub_calls_took_and_gather_reads_each_wav_once():
@@ -931,8 +1272,9 @@ def test_a_render_running_in_another_work_folder_keeps_its_tail_job_and_the_prin
         try:
             with World(fail=True, stage='RUNNING') as W:
                 killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; r = paidjob.find(tag=first)
-                assert r['client']['pid'] == os.getpid() and r['client']['started'] and r['client']['work'] == str(w.resolve()), r.get('client')
-                if first_render != 'is gone': r['client'] = dict(pid=other.pid, started=CT._proc_started(other.pid) if first_render == 'is running' else '1', work='/another/work'); paidjob.save(r)
+                c = (r.get('waiters') or [{}])[0]
+                assert c.get('pid') == os.getpid() and c.get('started') and c.get('work') == str(w.resolve()), r.get('waiters')
+                if first_render != 'is gone': r['waiters'] = [dict(pid=other.pid, started=CT._proc_started(other.pid) if first_render == 'is running' else '1', work='/another/work')]; paidjob.save(r)
                 before = paidjob.find(tag=first); tone(b, 3.02); W.api.fail = False      # a chunk filmed again or a wav voiced again: other inputs, another key
                 if first_render == 'is running':
                     W.api.stage = 'COMPLETED'; res, out = W.run(v, w, h, b)
@@ -965,7 +1307,7 @@ def test_one_odd_listing_after_a_completed_job_is_asked_again_and_a_work_folder_
                 if W.api.launched: n[0] += 1
                 if n[0] == 1 and odd == 'a 404': raise EntryNotFoundError('404 Client Error')
                 return [] if n[0] == 1 else real(*a, **k)
-            W.api.list_repo_tree = once; res, out = W.run(v, w, h, b); rec = paidjob.records('tail', v.name)[0]
+            W.api.list_repo_tree = once; res, out = must('a run whose result is listed late', lambda: W.run(v, w, h, b)); rec = paidjob.records('tail', v.name)[0]
             assert res['rc'] is not None and len(W.api.launched) == 1 and rec['state'] == 'closed' and rec['stage'] == 'COMPLETED' and rec['fetched'] is True and len(W.rows('ACTUAL')) == 1, (odd, rec)
     v, w, h, b = fixture()
     with World(fail=True, stage='COMPLETED') as W:      # a job that COMPLETED and really made no result: said after RESULT_LOOKS looks, not asked for ever
@@ -978,15 +1320,22 @@ def test_one_odd_listing_after_a_completed_job_is_asked_again_and_a_work_folder_
             try: CT.run(v, w, h, b, 'HEAD', api=W.api); end = 'ran'
             except CT.TailFailed as e: end = str(e)
         assert 'without a result' in end and 'job tail000000000001 ended' in end and CT.RESULT_LOOKS <= n[0] <= CT.RESULT_LOOKS + 1, (end[:200], n)      # + the one look for a first version
+        r = paidjob.records('tail', v.name)[0]      # not seeing the result of a COMPLETED job is no answer: the run stays open, and only the named switch pays again
+        assert r['state'] == 'open' and r['stage'] == 'COMPLETED' and 'YS_TAIL_AGAIN=1' in end and 'run the same command again' in end, (r, end)
+        end2, out = ends(W, v, w, h, b)
+        assert 'ended COMPLETED' in end2 and len(W.api.launched) == 1, (end2[:300], len(W.api.launched))
+        W.api.fail = False
+        with Patched((os, 'environ', dict(os.environ, YS_TAIL_AGAIN='1'))): end3, out = ends(W, v, w, h, b)
+        assert end3 == 'ran' and len(W.api.launched) == 2 and len(W.rows('ACTUAL')) == 2 and not [x for x in paidjob.records('tail', v.name) if x['state'] == 'open'], (end3[:300], out[-600:])
     # the work folder's own files in another shape than the client writes: they name no render, and nothing stops for them
     v, w, h, b = fixture()
     with World() as W:
         res, out = W.run(v, w, h, b)
         for text in ('[]', '7', '"text"', '{"key": 7}', '{half'):
             (w / 'cloud_tail.json').write_text(text); (w / 'phone-720p.mp4').unlink(missing_ok=True)
-            CT.fetch(W.api, w, dict(res), CT.FIRST); assert (w / 'phone-720p.mp4').is_file(), text
+            must(f'the first version beside a cloud_tail.json of {text}', lambda: CT.fetch(W.api, w, dict(res), CT.FIRST)); assert (w / 'phone-720p.mp4').is_file(), text
         (w / C.HISTORY).write_text(json.dumps(['text', 7, None, {'tag': 7}, {'tag': 'film-run-1'}, {'no': 'tag'}])); (w / C.STATE).write_text('"text"')
-        assert CT.work_tags(w) == ['film-run-1'], CT.work_tags(w)
+        assert must('film-run files of another shape', lambda: CT.work_tags(w)) == ['film-run-1'], CT.work_tags(w)
         (w / 'cloud_tail.json').write_text('[]'); res2, out = W.run(v, w, h, b); assert len(W.api.launched) == 1 and res2['rc'] == res['rc']
 
 
@@ -1165,20 +1514,20 @@ def test_deliver_keeps_an_entry_added_while_it_uploads():
 
     def upload(local, repo, remote):
         m = json.loads((v / 'media.json').read_text()); m['files']['voice/hook.wav'] = dict(sha256='aa', size=1); (v / 'media.json').write_text(json.dumps(m))      # the narration command finishes meanwhile
-    rc, lines = deliver.deliver(v, cut, 'full-v3-notes.md', upload=upload)
+    rc, lines = must('a delivery while the narration command writes the list', lambda: deliver.deliver(v, cut, 'full-v3-notes.md', upload=upload))
     assert rc == 0 and sorted(json.loads((v / 'media.json').read_text())['files']) == ['previews/full-v3-notes.md', 'voice/hook.wav'], (rc, lines)
     # a media.json typed wrongly by hand, or one that becomes unreadable while the cut is uploaded: words and nothing uploaded, or words that say it is uploaded and not listed. Never a traceback
     sent = []
     for text in ('', '[]', '7', json.dumps(dict(folder=7, files={})), json.dumps(dict(folder='videos/x/', repo_id=7, files={})), json.dumps(dict(folder='videos/x/', files=[])), json.dumps(dict(folder='videos/x/', files={'previews/full-v4-notes.md': 'a string'}))):
         (v / 'media.json').write_text(text)
         try: rc, lines = deliver.deliver(v, cut, 'full-v4-notes.md', upload=lambda *a: sent.append(a))
-        except Exception as e: rc, lines = 'RAISED', [f'{type(e).__name__}: {e}']
+        except BaseException as e: rc, lines = 'RAISED', [f'{type(e).__name__}: {e}']
         assert rc == 2 and lines[0].startswith('deliver: ') and not sent, (text, rc, lines)
 
     def spoil(local, repo, remote): (v / 'media.json').write_text('{half')
     (v / 'media.json').write_text(json.dumps(dict(folder='videos/x/', files={})))
     try: rc, lines = deliver.deliver(v, cut, 'full-v4-notes.md', upload=spoil)
-    except Exception as e: rc, lines = 'RAISED', [f'{type(e).__name__}: {e}']
+    except BaseException as e: rc, lines = 'RAISED', [f'{type(e).__name__}: {e}']
     assert rc == 1 and 'is uploaded' in lines[0] and 'NOT listed' in lines[0] and 'run the same command again' in lines[0], (rc, lines)
 
 
@@ -1228,7 +1577,7 @@ def test_everything_a_result_lists_is_on_the_hub_when_the_first_version_commit_f
         res, _ = W.run(v, w, h, b); hub = W.d / f"hub/tail/{res['key']}"
         for n in ('result.json', 'phone-720p.mp4', 'first.json'): (hub / n).unlink()
         (w / 'phone-720p.mp4').unlink()
-        with Patched((os, 'environ', dict(os.environ, FAKE_FIRST_FAIL='1', YS_TAIL_AGAIN='1'))): res2, _ = W.run(v, w, h, b)
+        with Patched((os, 'environ', dict(os.environ, FAKE_FIRST_FAIL='1', YS_TAIL_AGAIN='1'))): res2, _ = must('the second job beside a kept upload copy', lambda: W.run(v, w, h, b))
         assert all((hub / n).exists() for n in res2['outputs']) and (hub / 'first.json').exists()
 
 
@@ -1554,6 +1903,10 @@ def test_every_remedy_printed_can_be_followed():
 
 
 def one_remedy(c):
+    must(f'the remedy row {c!r}', lambda: _one_remedy(c))
+
+
+def _one_remedy(c):
     v, w, h, b = voiced(); row = remedy_case(c, v, w, h, b); ask, used, says = row[0], row[1], (row[2] if len(row) > 2 else ())
     stops = ask(); assert stops, 'no stop to remedy'
     for s in says:      # the words this row is about; '!...' = words that must NOT be in the line
@@ -1668,7 +2021,7 @@ def test_replaces_is_said_for_every_listing_form_when_other_bytes_are_overwritte
     with World() as W:      # the list names one sum, the dataset holds a third file: both are said, each as what it is; and with no file on the dataset nothing is called overwritten
         listed_as(v, {'voice/body.wav': dict(sha256='ab' * 32, size=1)}); out = io.StringIO()
         with contextlib.redirect_stdout(out): CT.publish_narration(W.api, v, [b])
-        assert f"body.wav REPLACES the listed one (sha256 {'ab' * 6} -> {CT.sha256(b)[:12]}); the dataset holds no other file at that path" in out.getvalue() and 'overwritten' not in out.getvalue(), out.getvalue()
+        assert f"body.wav REPLACES the listed one (sha256 {'ab' * 6} -> {CT.sha256(b)[:12]}); the dataset showed no other file at that path" in out.getvalue() and 'overwritten' not in out.getvalue(), out.getvalue()
         listed_as(v, {'voice/body.wav': dict(sha256='ab' * 32, size=1)}); (W.d / f'hub/videos/{v.name}/voice/body.wav').write_bytes(b'what the dataset held'); out = io.StringIO()
         with contextlib.redirect_stdout(out): CT.publish_narration(W.api, v, [b])
         assert f"REPLACES the listed one (sha256 {'ab' * 6} -> {CT.sha256(b)[:12]}); the file on the dataset (sha256 {held}) is overwritten" in out.getvalue(), out.getvalue()
