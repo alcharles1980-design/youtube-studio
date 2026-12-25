@@ -665,7 +665,7 @@ def test_after_again_the_advice_never_leads_to_a_second_launch():
 ADVICE = (('plain', r'same command again without --again'), ('same', r'same command again(?! without)'), ('add', r'(?i)\badd --again'), ('plain', r'fetch (it|its results)'),
           ('plain', r'run the command again \(if it had already .*cloud render\)\.'))
 TRIGGER = r'(?i)\bagain\b|\bretry\b|\bretried\b|\brerun\b|\bre-run\b'      # "--again" holds "again"
-QUIET = (r'this --again call started', r'asked for with --again never started', r'every shard runs again', r'--again only if it stays so', r'Reading it again gives the same',
+QUIET = (r'this --again call started', r'asked for with --again never started', r'every shard runs again', r'so --again cannot tell', r'--again only if it stays so', r'Reading it again gives the same',
          r'asking again will not bring it', r'abandon again', r'to pay for it again on purpose')      # words holding a trigger that ask for nothing here
 SHAPES = (      # whole lines (without their indent) that ask for nothing
     r'MONEY: logged for this video .*', r'suite of [0-9a-f]+: .*, worst case \$[\d.]+', r'launched job \S+ \(run \S+\): .*, timeout \d+ s', r'adopted(: job| job) .*', r'(PASS|FAIL): \S+ of commit [0-9a-f]+ \(job .*\)',
@@ -673,6 +673,7 @@ SHAPES = (      # whole lines (without their indent) that ask for nothing
     r'the hub refused to create the job \(.*\); no job exists and \$0 was charged\.', r'STOPPED: run \S+ was being launched and no job with its label is listed: .*paidjob\.py abandon \S+',
     r'NOTE: run \S+, launched after this one, was abandoned and the hub never listed its job: .*', r'pictures pack of run \S+: fetching \d+ files one at a time',
     r'NOTE: this --again call started, or may have started, a new run for .* from another launch\.',
+    r'NOTE: completing the launch \S+ that stopped part of the way: .* already have its run and are not launched; only .* are\.',
     # what the stand-in job itself prints
     r'a', r'RESULT PRINTED', r'\$ python\S* tests/\S+\.py', r'the container ran out of memory', r'AssertionError: the planted failure', r'RuntimeError: apt failed')
 

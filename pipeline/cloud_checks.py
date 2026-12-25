@@ -175,8 +175,8 @@ def cost_of(api, mode, flavor, timeout):
     return round(price * 60, 5), round(min(EXPECTED_MIN[mode] * price, worst), 4), worst
 
 
-def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, source, price_h, est, timeout, branch, url):
-    """the job of this exact check: adopted if there is one, launched if not -> its record"""
+def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, source, price_h, est, timeout, branch, url, look=False):
+    """the job of this exact check: adopted if there is one, launched if not -> its record. look: only say which run stands for this check now (or None); nothing is launched"""
     key = paidjob.key_of(KIND, sha, check, key_part, image, source, BOOT)
     spec = dict(spec_part, mode=mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
     what = f'{check} of commit {sha[:12]}'
@@ -186,7 +186,7 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         known = {r.get('job_id') for r in paidjob.records()}
         with time_limit('the list of jobs'): jobs = list(api.list_jobs(labels={'ys_key': key}))
         for job in jobs:      # a lost record (fresh clone): the job on the hub is taken over, not paid again
-            if job.id not in known and not (o.again and paidjob.stage_of(job) in paidjob.TERMINAL):
+            if job.id not in known and not (o.again and not look and paidjob.stage_of(job) in paidjob.TERMINAL):      # look: every job counts, an ended one too, to see which call each shard's newest run is of
                 with time_limit(f'the job {job.id}'): paidjob.adopt(api, job, **common)
         launched = lambda r: (re.search(r'-(\d{8}T\d{6})-[0-9a-f]+$', r['tag']) or [None, ''])[1]      # the launch time the tag carries (an adopted job keeps its run's tag), not when THIS clone made the record
         while True:
@@ -200,6 +200,16 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         if len(tied) > 1: last = only_run(api, tied, o.again, what)
         if last and last['state'] == 'open':
             with time_limit(f"the job of run {last['tag']}", 2): last = paidjob.resolve(api, last)
+        if look:
+            if last and last.get('call') is None and last.get('job_id'):      # the record does not say which call launched it (a killed call, a record taken over from the hub, an older record): the job's own label does
+                try:
+                    with time_limit(f"the job of run {last['tag']}"): labels = getattr(api.inspect_job(job_id=last['job_id']), 'labels', None)
+                    if (labels or {}).get('ys_run') != last['tag']: raise NoVerdict('an answer without the labels of this run')
+                    last['call'] = labels.get(CALL_LABEL, ''); paidjob.save(last)
+                except Exception as e:
+                    if getattr(getattr(e, 'response', None), 'status_code', 0) == 404: last['call'] = ''      # a job the hub no longer has is of no recent call
+                    else: raise NoVerdict(f"no verdict: the hub did not say which call started job {last['job_id']} ({type(e).__name__}), so --again cannot tell which shards already have a new run. Nothing was launched: run the same command again.")
+            return last
         if last:
             close_superseded(api, [r for r in mine if launched(r) < launched(last)], last)
             running = last['state'] == 'open' and last['stage'] not in paidjob.TERMINAL
@@ -221,6 +231,9 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
                 with time_limit('the dataset'): api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True)
         if o.again: shutil.rmtree(ROOT / 'WORK/cloud_checks' / spec['dir'], ignore_errors=True)      # the earlier run's outputs here
         with time_limit('the launch', 4): rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)      # its own job list and reads too
+        if not rec['adopted']:
+            r = paidjob.find(tag=rec['tag'])
+            if r: r['call'] = o.call; paidjob.save(r)      # start's own save wrote the record anew
         if not rec['adopted']: print(f"launched job {rec['job_id']} (run {rec['tag']}): {what}, {o.flavor}, timeout {timeout} s")
         return rec
 
@@ -299,14 +312,27 @@ def launch_shards(api, o, sha, branch, url):
     if worst * (n + 1) > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst * (n + 1):.2f} for {n + 1} shards is over the ${JOB_CAP_USD:.2f} a check may cost. Nothing was launched.')
     print(f'suite of {sha[:12]}: {len(files_at(sha))} test files, CI\'s other steps in 1 job and the tests in {n}, worst case ${worst * (n + 1):.2f}')
     source = job_source(); out = []
+    def shard(i, **kw):
+        check = f'suite-{i}of{n + 1}'
+        part = dict(user='runner', setup=split['setup'], **({'steps': other} if i == 1 else {'run': split['cmd'], 'shard': i - 1, 'of': n}))
+        return launch_job(api, o, sha, REPO_VIDEO, check, part, dict(part, shard_job=check), 'suite' if i == 1 else 'shard', CI_IMAGE, source, price_h, est, timeout, branch, url, **kw), check
+    ahead = []
+    if o.again:      # an earlier --again that stopped part of the way (cut off, killed, refused) left some shards with its run: this call launches only the others, as part of that same launch
+        stands = [shard(i, look=True) for i in range(1, n + 2)]      # before anything is launched; a launch that needs a human stops here
+        calls = {check: (rec or {}).get('call') or '' for rec, check in stands}; newest = max(calls.values())
+        ahead = [c for c in calls if calls[c] == newest] if newest and len(set(calls.values())) > 1 else []
+        if ahead:
+            o.call = newest; o.completing = ahead
+            print(f"NOTE: completing the launch {newest} that stopped part of the way: {', '.join(ahead)} already have its run and are not launched; only {', '.join(c for c in calls if c not in ahead)} are.")
     try:
         for i in range(1, n + 2):
-            check = f'suite-{i}of{n + 1}'
-            part = dict(user='runner', setup=split['setup'], **({'steps': other} if i == 1 else {'run': split['cmd'], 'shard': i - 1, 'of': n}))
-            key_part = dict(part, shard_job=check)
-            out.append((launch_job(api, o, sha, REPO_VIDEO, check, part, key_part, 'suite' if i == 1 else 'shard', CI_IMAGE, source, price_h, est, timeout, branch, url), check))
+            if f'suite-{i}of{n + 1}' in ahead:
+                o.again = False      # this shard is read, never launched
+                try: out.append(shard(i))
+                finally: o.again = True
+            else: out.append(shard(i))
     except BaseException:      # a launch after the first failed: a part of the suite has a new run, the rest does not
-        if o.again and 0 < len(o.started) < n + 1: print(f"NOTE: this --again call started, or may have started, a new run for {', '.join(o.started)} only, of {n + 1} shards. The others have none from it: what is shown for them is from another launch.")
+        if o.again and 0 < len(o.started) + len(ahead) < n + 1: print(f"NOTE: this --again call started, or may have started, a new run for {', '.join(o.started)} only, of {n + 1} shards. The others have none from it: what is shown for them is from another launch.")
         raise
     return out
 
@@ -322,8 +348,8 @@ def say(o, text):
 
 def kept_note(o, checks):
     """--again launches nothing for a run that is still out. When that run has ended by the time this call reads it, its verdict is printed: said, so it is not taken for a new run's"""
-    kept = [c for c in checks if c not in o.started]
-    if o.again and kept: print(f"NOTE: this --again call started no new run for {', '.join(kept)}: the run already out had not ended when it asked, and what is shown is that run's result. Add --again for a new one" + (' (every shard runs again).' if len(checks) > 1 else '.'))
+    kept = [c for c in checks if c not in o.started and c not in o.completing]
+    if o.again and kept: print(f"NOTE: this --again call started no new run for {', '.join(kept)}: the run already out had not ended when it asked, and what is shown is that run's result. Add --again for a new one.")
 
 
 def merge(files, results, n):
@@ -358,7 +384,7 @@ def suite_in_shards(api, o):
     calls = {check: d.get('call', '') for d, _, check in done if check in results}
     if len(set(calls.values())) > 1:      # shards of different launches in one verdict: said, never silent
         newest = max(calls.values()); ran_now = [c for c in calls if calls[c] == newest]
-        print(f"NOTE: this verdict is not from one launch: only {', '.join(ran_now)} were run by the newest call that launched one; {', '.join(c for c in calls if c not in ran_now)} are from an earlier one. For one verdict from one launch, add --again: every shard runs again, {', '.join(ran_now)} too (a new paid job for each shard).")
+        print(f"NOTE: this verdict is not from one launch: only {', '.join(ran_now)} were run by the newest call that launched one; {', '.join(c for c in calls if c not in ran_now)} are from an earlier one. For one verdict from one launch, add --again: it launches only {', '.join(c for c in calls if c not in ran_now)} ({', '.join(ran_now)} keep their run).")
     kept_note(o, [check for _, _, check in done if check in results])
     ok = not faults and len(results) == n and all(r['ok'] for r in results.values())
     failed = any(not r['ok'] and not r.get('error') for r in results.values())
@@ -581,7 +607,7 @@ def main(argv, api=None):
     a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=WAIT_S); a.add_argument('--again', action='store_true')
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
-    o = a.parse_args(argv); o.sent = False; o.started = []      # sent: this call has asked the hub for a job; started: for which checks
+    o = a.parse_args(argv); o.sent = False; o.started = []; o.completing = []      # sent: this call has asked the hub for a job; started: for which checks
     o.call = f'{time.strftime("%Y%m%dT%H%M%S", time.gmtime())}-{secrets.token_hex(3)}'      # sorts by time
     limit = os.environ.get('YS_HUB_LIMIT')
     if limit and not (re.fullmatch(r'[0-9]{1,5}', limit) and int(limit) > 0): print(f'no verdict: YS_HUB_LIMIT={limit!r} must be a whole number of seconds, 1 to 99999'); return 2
