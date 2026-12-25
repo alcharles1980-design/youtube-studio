@@ -948,7 +948,7 @@ def test_finding_typed_values(t):
     WRONG = {'record': (1, ['finidng', 'Review', '']), 'date': (1, [x for x in DAYS if x.strip() == x] ), 'change': (1, ['main', 'a b', '../x', '']), 'round': (1, ['\u00b2', '0', '-1', '1.5', '\u0663', '12345678', '']),
              'report': (1, ['a/b', '.x', 'a b', '']), 'id': (2, ['']), 'label': (2, ['MAJOR', 'real', '']), 'kind': (2, ['zz', 'Logic', '']), 'verdict': (1, ['pass', 'MAYBE', '']), 'lines': (1, ['many', '\u00b2', '-1', '1e3', '\u0663']),
              'sha': (1, ['abc', 'G' * 64, 'A' * 64, '']), 'source': (1, ['hearsay', 'Gated review', '']), 'commit': (1, ['abcdef1', 'g' * 40, 'A' * 40, '']),
-             'commit_date': (1, ['2026-03-01', '20260301T120000Z', '2026-13-01T00:00:00Z', year + 'T00:00:00Z', '2026-03-01T12:00:00+00:00', '2026-03-01T12:00:00', '']), 'date_from': (1, ['guess', 'GIT', '']),
+             'commit_date': (1, ['2026-03-01', '20260301T120000Z', '2026-13-01T00:00:00Z', year + 'T00:00:00Z', '2026-03-01T12:00:00+00:00', '2026-03-01T12:00:00', '2026-03-01T25:00:00Z', '2026-03-01T12:61:00Z', '']), 'date_from': (1, ['guess', 'GIT', '']),
              'ancestors': (1, ['abc', 'x y', 'a' * 39]), 'descendants': (1, ['abc', 'x y', 'a' * 39])}
     ok(set(WRONG) == set(rf.FIELD), f'every column the validator rules has its row of wrong values: {sorted(set(WRONG) ^ set(rf.FIELD))}')
     for c, (which, wrong) in WRONG.items():
@@ -1013,6 +1013,19 @@ def test_finding_same_report_twice(t):
     d = box(t); put(d, 'id_review1', 'id'); (d / rf.LEDGER / 'notes.txt').write_text('a note\n'); r = cli(d, 'review_findings.py', 'check'); ok(r.returncode == 2 and 'not .csv' in r.stderr, f'a file in the ledger folder that is not .csv: {r.returncode} {r.stderr}')
     (d / rf.LEDGER / 'notes.txt').unlink(); f = d / rf.LEDGER / 'id_review1.csv'; rows = list(csv.reader(io.StringIO(f.read_text()))); rows[2][rf.COLS.index('id')] = ''; buf = io.StringIO(); csv.writer(buf, lineterminator='\n').writerows(rows); f.write_text(buf.getvalue())
     r = cli(d, 'review_findings.py', 'check'); ok(r.returncode == 2 and 'a finding row needs an id' in r.stderr, f'a finding row with no id: {r.returncode} {r.stderr}')
+    # the guards the table of 25 Dec found held by no test, each by its own words
+    d = box(t); f = report(d, 'pp_review1', **PASS); r = cli(d, 'review_findings.py', 'add', str(f), '--change', 'pp'); ok(r.returncode == 0, f'a PASS report with no row: {r.stdout}{r.stderr}')
+    shutil.copy(f, d / 'pp_copy.md'); r = cli(d, 'review_findings.py', 'add', str(d / 'pp_copy.md'), '--change', 'pp'); ok(r.returncode == 1 and 'these are the bytes of pp_review1' in r.stderr, f'the same bytes under another name, with no finding row to compare: {r.returncode} {r.stderr}')
+    for name in ('.hidden', '0_seed', 'prevention-logic'):
+        g = d / f'{name}.md'; shutil.copy(report(d, 'nm_review1'), g); r = cli(d, 'review_findings.py', 'add', str(g), '--change', 'nm'); ok(r.returncode == 1 and 'is not a name a report may have' in r.stderr, f'a report called {name}: {r.returncode} {r.stderr}')
+    none = report(d, 'cd_look', commit=None)
+    r = cli(d, 'review_findings.py', 'add', str(none), '--change', 'cd', '--source', 'early attack', '--date', '2026-03-05', '--commit-date', '2026-03-02'); ok(r.returncode == 1 and '--commit-date goes with --commit' in r.stderr, f'a commit date with no commit: {r.returncode} {r.stderr}')
+    r = cli(d, 'review_findings.py', 'add', str(none), '--change', 'cd', '--commit', 'xyz'); ok(r.returncode == 1 and 'is not a sha of 7 to 40 characters' in r.stderr, f'--commit that is no id: {r.returncode} {r.stderr}')
+    try: rf.add(none, 'cd', rnd=0, root=d, dry=True); ok(False, 'round 0 is taken')
+    except rf.Refused as x: ok('--round is a whole number from 1' in str(x), f'the function refuses round 0 by its own rule: {x}')
+    r = cli(d, 'review_findings.py', 'check', str(d / 'no-such-folder')); ok(r.returncode == 2 and 'is not a folder' in r.stderr, f'check with a folder that is none: {r.returncode} {r.stderr}')
+    (d / SEED).write_text((d / SEED).read_text() + '"a quote never closed\n'); r = cli(d, 'review_findings.py', 'check'); ok(r.returncode == 2 and 'cannot be parsed' in r.stderr, f'a ledger file csv cannot parse: {r.returncode} {r.stderr}')
+    d = box(t); (d / SEED).write_text((d / SEED).read_text() + raw(report='s2', change='zero', source='', round='', verdict='', commit='', commit_date='', date_from='')); r = cli(d, 'review_findings.py', 'check'); ok(r.returncode == 2 and 'unknown source' in r.stderr, f'a review row with no source: {r.returncode} {r.stderr}')
     print(f'same report twice: {n} cases')
 
 

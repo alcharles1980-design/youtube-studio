@@ -986,7 +986,8 @@ def test_finding_attack4_rest(t):
     d = repo(t / 'names', **{'learning/retros/b.jsonl': json.dumps(dict(id='abc', task='t', utc='2026-12-15T00:00:00', gotchas={'ship.sh': 'hangs on a full disk'})) + '\n'}); got = [r for r in kb.load(d)[0] if r['id'].startswith('rt:')]
     ok(len(got) == 1 and got[0]['what'] == 'ship.sh: hangs on a full disk', f'a named saying keeps its name: {[r["what"] for r in got]}')
     for n_, (what, data) in enumerate((('a NUL byte', FILES['evals/LESSONS_INDEX.md'].replace('robotic', 'rob\0otic').encode()), ('bytes that are not text', FILES['evals/LESSONS_INDEX.md'].encode().replace(b'robotic', b'rob\xff\xfeotic')))):
-        d = repo(t / f'ix{n_}'); (d / 'evals/LESSONS_INDEX.md').write_bytes(data); p = kb.load(d)[1]['problems']; ok(any('LESSONS_INDEX' in x for x in p) and run(d, 'check')[0] == 2, f'{what} in the lessons index is named: {p}')
+        d = repo(t / f'ix{n_}'); (d / 'evals/LESSONS_INDEX.md').write_bytes(data); p = kb.load(d)[1]['problems']; ok(any('LESSONS_INDEX' in x and ('NUL' if n_ == 0 else 'cannot be read (UnicodeDecodeError)') in x for x in p) and run(d, 'check')[0] == 2, f'{what} in the lessons index is named: {p}')
+    d = repo(t / 'word', **{'ops/design_rules.yaml': FILES['ops/design_rules.yaml'] + '  - zebra\n'}); p = kb.load(d)[1]['problems']; ok(any('entry 2' in x and 'not a set of keys and values' in x for x in p), f'an entry that is a word is named as what it is: {p}')
     d = repo(t / 'more'); got = {r['id']: r for r in kb.load(d)[0]}
     ok('seen: seen' in got['in:i001']['more'] and 'due: 2026-12-21' in got['in:i001']['more'] and got['sf:F\x31']['more'] == 'check: [auto]' and 'times: 7+' in got['pb:P\x31']['more'] and 'held by: tool named: ai_tells.py' in got['pl:PL1']['more'],
        f'the cells that are no field of their own stand in "more": {got["in:i001"]["more"]} | {got["sf:F1"]["more"]} | {got["pb:P1"]["more"]} | {got["pl:PL1"]["more"]}')
