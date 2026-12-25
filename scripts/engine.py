@@ -752,7 +752,7 @@ def mark_stop_asks(queue, items, asks):
 
 
 def snapshot():
-    (s, _), vids, tp, order, pil = checked_limits(settings()), [video_state(v) for v in video_dirs() if not v.name.startswith('zz')], topics(), launch_order(), pillars()
+    (s, s_bad), vids, tp, order, pil = checked_limits(settings()), [video_state(v) for v in video_dirs() if not v.name.startswith('zz')], topics(), launch_order(), pillars()
     # A topic counts as started when a video folder carries its id or its title, or its row no longer says "Idea"
     # (a folder copied by hand has no topic_id: it must not be offered again).
     norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', (t or '').lower()).strip()
@@ -768,7 +768,7 @@ def snapshot():
     queue_albert = albert_queue(albert)
     # Which topic comes next is Albert's to say (PRODUCTION_PROCESS step 0b) unless he has told the engine to follow the launch order.
     ask_topic = queue[0] if queue and len(wip) < s['wip_limit'] and not s['start_without_asking'] else None
-    snap = dict(settings=s, videos=vids, queue=queue, started=sorted(started), wip=len(wip), month=month, spent=spent,
+    snap = dict(settings=s, setting_problems=s_bad, videos=vids, queue=queue, started=sorted(started), wip=len(wip), month=month, spent=spent,
                 formula=dict(eli5=eli5, of=len(upcoming)), albert=albert, queue_albert=queue_albert, ask_topic=ask_topic,
                 to_ask=[(v['folder'], t) for v in vids for t in v.get('albert_to_ask', [])],
                 albert_later=sum(v.get('albert_later', 0) for v in vids),
@@ -882,7 +882,7 @@ def brake_items(snap, today=None):
     """-> ([dict(level, code, video, box, message)], (month, dollars logged in it)). `video` is the content folder a brake is about ('' when none);
     `box` is the full text of the box it is about ('' when none); `code` is stable (tests and tools match on it, never on the message).
     STOP: nothing new starts, and a video named in a STOP is not worked on, until it is cleared."""
-    (s, bad), out, today = checked_limits(snap['settings']), [], today or _today()
+    (s, bad), out, today = ((snap['settings'], snap['setting_problems']) if 'setting_problems' in snap else checked_limits(snap['settings'])), [], today or _today()      # snapshot() checked them where it loaded them; a snapshot made by hand is checked here
     add = lambda level, code, message, video='', box='': out.append(dict(level=level, code=code, video=video, box=box, message=message))
     for k, why in bad: add('STOP', 'bad-setting', f"{why}. A limit that cannot be read is a brake: nothing new starts and no paid run goes ahead until ops/engine.json is mended (git shows its last good state)")
     bad = {k for k, _ in bad}      # the brake on a figure that failed is the line above, not a comparison with the 0 that stands in for it

@@ -340,6 +340,7 @@ def test_the_tooling_cap_is_read_by_the_one_reader_and_never_at_import():
         assert tooling_spend.room(0.10) and not tooling_spend.room(0.11), 'exactly at the cap fits, a cent more does not'
         ok, lines = cloud_render.guard(0.01, 0.11, 1, tooling=True); assert not ok and 'past the $10 cap' in ' '.join(lines), lines
         ok, lines = cloud_render.guard(0.01, 0.10, 1, tooling=True); assert ok and 'tooling so far $9.90 of $10' in ' '.join(lines), lines
+        ok, lines = cloud_render.guard(0.01, 0.02, 1, tooling=True, spend_now=-0.05); assert ok, f'a run whose counted estimate is above what is left to launch asks the cap for $0, not for a negative amount: {lines}'
     for good, cap in (('10', 10.0), (12.5, 12.5), (1000, 1000.0)):
         with scratch(settings=dict(TOOL, tooling_budget_usd=good)): assert tooling_spend.cap() == cap
     assert tooling_spend.cap() == json.loads((ROOT / 'ops/engine.json').read_text())['tooling_budget_usd'] and tooling_spend.room(0.0001), "the repo's own cap and ledger must pass"
@@ -365,6 +366,8 @@ def test_the_tooling_sum_refuses_a_ledger_or_an_amount_it_cannot_read():
         tooling_spend.add('one', '0.25', branch='b', costs=f); tooling_spend.add('tooling: two', 0.5, branch='b', costs=f)
         assert f.read_text().count('\n') == 3 and '\r' not in f.read_text() and tooling_spend.total() == tooling_spend.total(costs=f) == 0.75 and len(spend_guard.ledger()) == 2, f.read_text()
         assert tooling_spend.room(9.25) and not tooling_spend.room(9.26)
+        other = d / 'other.csv'; other.write_text(HEAD + TROW.format(usd='1.00')); assert tooling_spend.total(costs=other) == 1.00 and tooling_spend.total() == 0.75, 'costs= names the ledger that is read'
+        other.write_text(TROW.format(usd='1.00')); named('costs= without its header', lambda: tooling_spend.total(costs=other), f'REFUSED: {other} does not start with its header line')
 
 
 BAD_RECORDS = (('no created', dict(created=MISSING), '`created`'), ('created null', dict(created=None), '`created`'), ('created a number', dict(created=20261220), '`created`'), ('created not a stamp', dict(created='yesterday'), '`created`'),
@@ -472,6 +475,10 @@ def test_a_brake_limit_the_engine_cannot_read_is_a_stop_brake_never_no_brake():
             with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()): rc = engine.main(['check'])
             assert rc == 2 and 'engine: could not read the repo' in err.getvalue(), (text, rc, err.getvalue())
             named(f'start with ops/engine.json holding {text!r}', lambda: engine.main(['start', '1', '--dry-run']), 'engine: could not read the repo')
+    with scratch(settings=dict(SETTINGS, wip_limit='two', month_budget_usd=float('nan'))):      # the whole engine on the repo's own videos: the figures are checked where the settings are loaded
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()): rc = engine.main(['check'])
+        assert rc in (1, 3) and 'STOP  ops/engine.json wip_limit is ' in out.getvalue() and 'STOP  ops/engine.json month_budget_usd is nan' in out.getvalue(), (rc, out.getvalue()[-600:])
 
 
 class Hard:
