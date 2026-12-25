@@ -6,7 +6,7 @@ Branch: ops/cloud-gate
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- python3 pipeline/cloud_gate.py HEAD   (ops/cloud-gate is built and green on itself; the main chat reviews and ships change request 173)
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: cloud gate v1: one verdict for a pushed commit
 Status: building
-Next step: <the exact next command>
+Next step: python3 pipeline/cloud_gate.py HEAD   (ops/cloud-gate is built and green on itself; the main chat reviews and ships change request 173)
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
