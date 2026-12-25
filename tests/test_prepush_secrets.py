@@ -135,7 +135,7 @@ def hook_refuses(name, tool, when, word, rc=128, setup=None):
 ADDED = '*" -a -E ^"*'      # the one grep that keeps the added lines
 hook_refuses('pre-push: the grep that keeps the added lines fails: refused', 'grep', ADDED, 'grep failed on the diff', rc=2)
 hook_refuses('pre-push: git cannot list the merges: refused', 'git', '*" --min-parents=3 "*', 'git cannot list')
-hook_refuses('pre-push: git diff failing in the static checks: refused', 'git', '*" --diff-filter=ACMR "*', 'nothing was checked')
+hook_refuses('pre-push: git diff failing in the static checks: refused', 'git', '*" --diff-filter=ACMRT "*', 'nothing was checked')
 hook_refuses('pre-push: no temporary file at all: refused', 'mktemp', '*', 'no temporary file, so nothing was checked', rc=1)
 def second_mktemp(b):      # the first is the note of failed tools; the second holds the list of pushed refs
     d = b.td / 'bin'; d.mkdir(exist_ok=True)
@@ -156,7 +156,7 @@ def precommit_refuses(name, tool, when, word, rc=128, files=(('k.txt', 'words\n'
     for p, t in files: b.put(p, t)
     b.g('add', '-A'); r = sh(b.w, 'bash', '.githooks/pre-commit', **failing(b, tool, when, rc))
     check(name, r.returncode != 0 and word in r.stdout + r.stderr, r.stdout + r.stderr); b.close()
-precommit_refuses('pre-commit: the list of staged files cannot be read: refused', 'git', '*" --cached --name-only --diff-filter=ACMR "*', 'nothing was checked')
+precommit_refuses('pre-commit: the list of staged files cannot be read: refused', 'git', '*" --cached --name-only --diff-filter=ACMRT "*', 'nothing was checked')
 precommit_refuses('pre-commit: the grep that keeps the added lines fails: the secret scan refuses', 'grep', ADDED, 'the secret scan could not run', rc=2)
 precommit_refuses('pre-commit: git diff for the live endpoint fails: refused', 'git', '*" -U0 -- . "*', 'live-endpoint check could not run')
 precommit_refuses('pre-commit: the grep for the live endpoint fails: refused', 'grep', '*alpaca*', 'live-endpoint check could not run', rc=2)
