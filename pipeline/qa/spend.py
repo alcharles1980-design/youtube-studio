@@ -73,7 +73,7 @@ def _video_pat(video):
 
 
 def detail(video=None, branch=None, kind=None, month=None, costs=None, rows=None):
-    rs = counted(read(costs) if rows is None else [r for r in rows if r.get('project', 'youtube-studio') == 'youtube-studio'])
+    rs = counted(read(costs) if rows is None else [r for r in rows if (r.get('project', 'youtube-studio') or '').strip() == 'youtube-studio'])
     if video:
         pat = _video_pat(video); rs = [r for r in rs if pat.search((r.get('branch', '') or '') + ' ' + (r.get('what', '') or '')) and not is_tooling(r)]
     if branch: rs = [r for r in rs if (r.get('branch') or '') == branch]

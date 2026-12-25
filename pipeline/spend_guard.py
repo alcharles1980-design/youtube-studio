@@ -28,7 +28,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 HEADER = 'utc,branch,project,service,what,est_usd,actual_usd,approved_by'.split(',')      # the ledger's first line, as paidjob.cost_row writes it
 PROJECT = 'youtube-studio'
-STAMP = re.compile(r'\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{2}:\d{2}:\d{2}Z')      # the UTC stamp as paidjob.now_utc writes it; its first 7 characters are the row's month
+STAMP = re.compile(r'[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T[0-9]{2}:[0-9]{2}:[0-9]{2}Z')
+AMOUNT = re.compile(r'-?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][-+]?[0-9]+)?')      # a plain number as the writers write one (ASCII digits; no sign but a minus, no `_`, no words): float() alone also takes 1_9.95, +5, nan and digits of other scripts      # the UTC stamp as paidjob.now_utc writes it; its first 7 characters are the row's month
 DUST = 0.005                # dollars: an amount down to minus half a cent is rounding dust (the adder rounds its total to 2 places); the real ledger has one, an estimate of -0.0003 (21 Dec 2026)
 
 
@@ -36,7 +37,7 @@ def settings():
     """scripts/engine.py settings(), or a named refusal when ops/engine.json cannot be read (it used to end in a raw JSONDecodeError)."""
     import engine
     try: return engine.settings()
-    except (OSError, ValueError) as e: raise SystemExit(f'REFUSED: ops/engine.json cannot be read ({type(e).__name__}): the money guard needs Albert\'s limits')
+    except (OSError, ValueError) as e: raise SystemExit(f'REFUSED: ops/engine.json cannot be read ({type(e).__name__}: {str(e)[:140]}): the money guard needs Albert\'s limits')
 
 
 def limit_value(v, name):
@@ -110,7 +111,7 @@ def ledger(path=None):
         for c in ('est_usd', 'actual_usd'):
             cell = d[c]
             if not cell: continue
-            try: v = float(cell)
+            try: v = float(cell) if AMOUNT.fullmatch(cell) else float('not a plain number')
             except ValueError: raise bad(f'row {n}: {c} is {cell[:25]!r}, not a plain number')
             if not math.isfinite(v) or v < -DUST: raise bad(f'row {n}: {c} is {cell[:25]!r}, not a finite amount at or above 0')
             if v < 0:      # rounding dust: counted as 0, and all of it together may not pass the dust line either (400 rows of -0.005 lowered a total by $2)

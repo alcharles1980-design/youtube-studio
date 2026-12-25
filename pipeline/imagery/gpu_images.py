@@ -52,10 +52,13 @@ def price_h(flavor): return hj.PRICE_PER_MIN[flavor] * 60
 
 
 def run_cap():
-    """the pictures launcher's own run limit (pipeline/imagery/imagery_targets.json spend.max_run_usd) by the one rule for a limit, or a named refusal: a NaN there never refused, a missing key was a raw KeyError"""
+    """the pictures launcher's own run limit (channel/imagery_targets.json spend.max_run_usd, the file imagery_plan.targets() reads) by the one rule for a limit, or a named refusal: a NaN there never refused, a missing key was a raw KeyError"""
     sys.path.insert(0, str(ROOT / 'pipeline')); import spend_guard
-    t = ip.targets(); spend = t.get('spend') if isinstance(t, dict) else None
-    return spend_guard.limit_value(spend.get('max_run_usd') if isinstance(spend, dict) else None, 'pipeline/imagery/imagery_targets.json spend.max_run_usd')
+    name = str(ip.TARGETS_FILE.relative_to(ip.ROOT)) if ip.TARGETS_FILE.is_relative_to(ip.ROOT) else str(ip.TARGETS_FILE)      # the file's own name, as imagery_plan holds it: a refusal must send the reader to the file that is read
+    try: t = ip.targets()
+    except (OSError, ValueError, RecursionError) as e: raise SystemExit(f'REFUSED: {name} cannot be read ({type(e).__name__}): the pictures launcher needs its run limit. Nothing was launched.')
+    spend = t.get('spend') if isinstance(t, dict) else None
+    return spend_guard.limit_value(spend.get('max_run_usd') if isinstance(spend, dict) else None, f'{name} spend.max_run_usd')
 
 
 def sigs_now(video, kind, items):

@@ -383,7 +383,9 @@ def load_settings(path=None):
             if k in seen: raise ValueError(f'ops/engine.json has the key {k!r} twice: one of the two lines must go')
             seen.add(k)
         return dict(items)
-    with open(SETTINGS if path is None else path, encoding='utf-8') as fh: d = json.load(fh, object_pairs_hook=pairs)
+    try:
+        with open(SETTINGS if path is None else path, encoding='utf-8') as fh: d = json.load(fh, object_pairs_hook=pairs)
+    except RecursionError: raise ValueError('ops/engine.json is nested too deep to be read')
     if not isinstance(d, dict): raise ValueError(f'ops/engine.json holds a {type(d).__name__}, not an object of settings')
     return d
 

@@ -372,8 +372,8 @@ def video_guard(video, worst, spend_now=0.0):
     worst = spend_guard.amount_value(worst, "the cloud render's worst case"); spend_now = 0.0 + spend_now if isinstance(spend_now, (int, float)) and not isinstance(spend_now, bool) and -1e9 <= spend_now <= 1e9 else spend_guard.amount_value(None, 'the spend already counted for this run')
     name = pathlib.Path(video).name; bad = spend_guard.test_run_problem(name, None)
     if bad: return False, bad      # a render is never a repo test run: the test line's name is refused, not judged as a video
-    vs, _, vb, _ = spend_guard.logged(name, clock.today()); import engine; here = engine.COSTS; text = here.read_text() if here.exists() else ''      # the ledger logged() has just read
-    vs += sum(paidjob.not_in_ledger(r, text) for r in paidjob.records() if r['video'] == name)      # open jobs at their worst case, and finished jobs whose ACTUAL row is not in this ledger at their cost (paidjob.guard's own rule)
+    vs, _, vb, _ = spend_guard.logged(name, clock.today()); rows = spend_guard.ledger()      # the rows logged() has just counted
+    vs += sum(paidjob.not_in_ledger(r, rows) for r in paidjob.records() if r['video'] == name)      # open jobs at their worst case, and finished jobs whose ACTUAL row is not in this ledger at their cost (paidjob.guard's own rule)
     cap, why = video_cap(video, vb)
     if vs + spend_now + worst > cap + 1e-9: return False, f'REFUSED: ${vs + spend_now:.2f} already logged for video {name} plus this worst case ${worst:.2f} would pass its ${cap:.2f} video budget ({why}); ask Albert'
     return True, f'video {name}: ${vs:.2f} of ${cap:.2f} logged ({why})'

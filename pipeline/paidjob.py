@@ -147,7 +147,7 @@ def record_problem(r):
     if not isinstance(r, dict): return f'it is a {type(r).__name__}, not a record'
     for k in ('tag', 'kind', 'video', 'key'):
         if not isinstance(r.get(k), str) or not r[k] and k != 'key': return f'its `{k}` is {r.get(k)!r}, not a name'
-    if not isinstance(r.get('created'), str) or not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{2}:\d{2}:\d{2}Z', r['created']): return f"its `created` is {r.get('created')!r}, not a UTC stamp: it says which month the job is in"
+    if not isinstance(r.get('created'), str) or not re.fullmatch(r'[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', r['created']): return f"its `created` is {r.get('created')!r}, not a UTC stamp: it says which month the job is in"
     if not isinstance(r.get('actual_written'), bool): return f"its `actual_written` is {str(r.get('actual_written'))[:40]!r}, not true or false: it says whether the job's cost is booked"
     if r.get('state') not in ('open', 'closed'): return f"its `state` is {r.get('state')!r}, not open or closed"
     if not isinstance(r.get('items'), list) or not all(isinstance(i, str) for i in r['items']): return f"its `items` is {str(r.get('items'))[:40]!r}, not a list of names"
@@ -200,11 +200,13 @@ def _in(path, text):
     return bool(path) and path.exists() and text in path.read_text()
 
 
-def row_here(text, tag, kind):
-    """is the job's ESTIMATE or ACTUAL row in this ledger's `text`? The row's `what` starts with the tag, then the kind, as _row() writes it ("tooling: " may come first):
-    the tag is matched whole, so run `a1` is not found inside run `xa1` or `a10`, and an ESTIMATE row is not taken for the ACTUAL."""
+def row_here(rows, tag, kind):
+    """is the job's ESTIMATE or ACTUAL row among `rows`, the ledger's rows as spend_guard.ledger() hands them to the adder (stripped, this project's only)? The same rows on
+    both sides: a row the adder counts is a row found here, and a row it leaves out is not. The row's `what` starts with the tag, then the kind, as _row() writes it
+    ("tooling: " may come first); the tag is matched whole, so run `a1` is not found inside run `xa1` or `a10`, and an ESTIMATE row is not taken for the ACTUAL."""
     import re
-    return bool(re.search(r'(?m)(?:^|[,"]|tooling: )' + re.escape(tag) + ' ' + kind + r'\b', text))
+    pat = re.compile(r'(?:tooling:\s*)?' + re.escape(tag) + ' ' + kind + r'\b')
+    return any(pat.match(r.get('what') or '') for r in rows)
 
 
 def _row(rec, kind, text, **kv):
@@ -215,14 +217,14 @@ def _row(rec, kind, text, **kv):
     cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec.get('branch'), tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=ledger(rec), **kv)      # a record with no branch: the row is booked under this work copy's
 
 
-def not_in_ledger(r, text):
-    """dollars of a run record's job that the ledger `text` does not already hold: the ONE rule, for paidjob.guard and for the cloud render's video budget. Open: its worst
+def not_in_ledger(r, rows):
+    """dollars of a run record's job that the ledger's `rows` (spend_guard.ledger()) do not already hold: the ONE rule, for paidjob.guard and for the cloud render's video budget. Open: its worst
     case, less its ESTIMATE row when that row is here (the adder counts it). Finished: nothing once its ACTUAL row is here; until then its recorded cost (its worst case when
     the record has none), less its ESTIMATE row when that one is here: a job whose estimate was merged in while it ran is not counted at the estimate, and a job of this
     work copy whose rows have left this ledger is not counted at $0."""
-    est = r['est'] if row_here(text, r['tag'], 'ESTIMATE') else 0.0
+    est = r['est'] if row_here(rows, r['tag'], 'ESTIMATE') else 0.0
     if not r.get('actual_written'): return max(0.0, r['worst'] - est)
-    if row_here(text, r['tag'], 'ACTUAL'): return 0.0
+    if row_here(rows, r['tag'], 'ACTUAL'): return 0.0
     return max(0.0, float(r['worst'] if r.get('actual_usd') is None else r['actual_usd']) - est)
 
 
@@ -238,10 +240,9 @@ def guard(worst, video, approval='', skip=(), kind=None):
     try: vs, ms, vb, mb = spend_guard.logged_test(month) if test else spend_guard.logged(video, today, month)
     except Stop: raise
     except SystemExit as e: raise Stop(f'{e}\nNothing was uploaded or launched.')      # a limit or a ledger the guard cannot read: a refusal like any other (cloud_checks: no verdict, never "the check failed")
-    here = ROOT / 'sessions/costs.csv'
 
-    text = here.read_text() if here.exists() else ''
-    extra = lambda r: not_in_ledger(r, text)
+    rows = spend_guard.ledger()      # the rows the adder has just counted (logged() above refused a ledger it could not read): the same rows for the sums and for "is this job's row here"
+    extra = lambda r: not_in_ledger(r, rows)
     rs = [r for r in records() if r['tag'] not in skip]
     this_month = lambda r: not r.get('actual_written') or r['created'][:7] == month
     mine = sum(extra(r) for r in rs if r['video'] == video and (not test or this_month(r)))
@@ -322,7 +323,7 @@ def unrecorded(api, kind, video):
     return [j for j in _by_label(api, video=video[:50], stage=kind) if j.id not in known]
 
 
-def launch_problem(*, kind, video, key, items, flavor, price_h, timeout, est, what):
+def launch_problem(*, kind, video, key, items, flavor, price_h, timeout, est, what, branch=None, approved_by=None, sigs=None, calls=()):
     """stops (Stop) a launch or an adoption whose own description is not what a record holds, before any record, row, upload or job: a name that is not text, a price,
     a timeout or an estimate that is not a plain amount. The worst case is price x timeout: a NaN there is above no limit."""
     no = lambda what_, v: Stop(f'REFUSED: a paid job was described with {what_} of {str(v)[:40]!r} ({type(v).__name__}). Nothing was uploaded or launched.')
@@ -333,12 +334,17 @@ def launch_problem(*, kind, video, key, items, flavor, price_h, timeout, est, wh
     for n, v in (('a price an hour', price_h), ('an estimate', est)):
         if not _money(v): raise no(n, v)
     if not _money(timeout) or not (1 <= timeout <= 24 * 3600): raise no('a timeout in seconds', timeout)
+    for n, v in (('a branch', branch), ('an approver', approved_by)):      # they go into the record and its rows: a record with a branch of 5 is "damaged" for every later launch
+        if v is not None and (not isinstance(v, str) or not v.strip()): raise no(n, v)
+    if sigs is not None and not isinstance(sigs, dict): raise no('fingerprints', sigs)
+    for n, v, needed in calls:      # what start() will call: the job's maker, the upload step, another money rule
+        if (v is None and needed) or (v is not None and not callable(v)): raise no(n + ' that cannot be called', v)
 
 
 def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, what, branch=None, approved_by=None, fetches=True, sigs=None):
     """make a record for a job found on the hub, with its rows where they are missing. A finished job's ACTUAL is written; it stays open while its results are still to be fetched. -> the record"""
     import jobids
-    launch_problem(kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what)
+    launch_problem(kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what, branch=branch, approved_by=approved_by, sigs=sigs)
     tag = (job.labels or {}).get('ys_run') or jobids.new_tag(video[11:] or video, kind)
     rec = dict(tag=tag, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=round(timeout / 3600 * price_h, 4), created=now_utc(), state='open',
                branch=branch or branch_of(), root=str(ROOT), job_id=job.id, stage=stage_of(job), launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by, sigs=sigs, from_hub=True)
@@ -359,7 +365,8 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
     block_done: a COMPLETED record of the same key is not launched again without `again` (pictures pass False: the caller drops what it already has).
     -> the record; rec['adopted'] says whether this call adopted instead of launching."""
     import jobids
-    launch_problem(kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what)
+    launch_problem(kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what, branch=branch, approved_by=approved_by, sigs=sigs,
+                   calls=(('a job maker', create, True), ('an upload step', prepare, False), ('a money rule', money, False)))
     with locked():
         known = {r.get('job_id') for r in records()}
         for job in _by_label(api, ys_key=key):      # the record may be lost (a fresh clone): every job the hub has under this key becomes a record first, so the rules below see it
@@ -389,7 +396,9 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         import spend_guard
         bad = spend_guard.test_run_problem(video, kind)      # also when another money rule stands in for guard(): the test line's name is for repo test runs only
         if bad: raise Stop(bad + '\nNothing was uploaded or launched.')
-        print('MONEY: ' + (money(worst) if money else guard(worst, video, approval, kind=kind)))
+        line = money(worst) if money else guard(worst, video, approval, kind=kind)
+        if not isinstance(line, str) or not line.strip(): raise Stop(f'REFUSED: the money rule of this launch answered {str(line)[:40]!r}, not its line of figures: without it nothing says the launch was judged. Nothing was uploaded or launched.')
+        print('MONEY: ' + line)
         rec['tag'] = tag = jobids.new_tag(video[11:] or video, kind); save(rec)      # the intent BEFORE any row, upload or launch
         _row(rec, 'ESTIMATE', f'{what}; {flavor}, timeout {int(timeout)} s, worst ${worst:.2f}', est=rec['est'])
         try:

@@ -4,9 +4,12 @@ The line belongs to the kind of job (the check launcher's), not to the name: eve
 A month is the UTC month of the clock that stamps rows and records (attack pass 1); a limit, a settings file or a ledger the guard cannot read refuses by name.
 The real guard (pipeline/paidjob.py guard -> pipeline/spend_guard.py) runs on a scratch ledger, scratch settings and scratch run records. Nothing is launched, nothing is spent.
 Run: python3 tests/test_test_budget.py [test name ...]"""
-import contextlib, datetime, importlib, json, pathlib, re, subprocess, sys, tempfile
+import contextlib, datetime, importlib, json, pathlib, re, subprocess, sys, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 for _d in ('pipeline', 'pipeline/qa', 'pipeline/render', 'pipeline/voice', 'scripts'): sys.path.insert(0, str(ROOT / _d))
+try: import huggingface_hub      # noqa: F401
+except ImportError:      # a stand-in at the boundary: nothing here calls the hub, but pipeline/imagery/_hfjob.py imports three names from it when it is imported (a sandbox user cannot read the installed package)
+    sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda *a, **k: None, get_token=lambda *a, **k: None, hf_hub_download=None, CommitOperationAdd=None)
 import approve, clock, engine, paidjob, spend_guard
 
 TODAY = datetime.date(2026, 12, 24)      # the US Eastern day: it dates approvals only
@@ -210,7 +213,7 @@ def test_a_ledger_that_cannot_be_read_as_the_ledger_refuses_by_name():
 
 
 ROW = '2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,earlier [repo-checks],{est},{act},x\n'
-BAD_CELLS = ('$19.95', '"19,95"', '19.95 USD', 'nan', 'NaN', 'inf', '-inf', '-19.95', '-0.006', '1e999', 'x')
+BAD_CELLS = ('$19.95', '"19,95"', '19.95 USD', 'nan', 'NaN', 'inf', '-inf', '-19.95', '-0.006', '1e999', 'x', '1_9.95', '+19.95', '1\u0669.95', '\uff11\uff19.95', '0x13', '19.95.1', '1e', '--1', 'Infinity')
 BAD_ROWS = (('2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,earlier [repo-checks]\n', 'row 3 has 5 cells, not 8'), ('2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,earlier [repo-checks],19.95,,x,more\n', 'row 3 has 9 cells, not 8'),
             ('2026-12-10T00:00:00Z,ops/x,,huggingface,earlier [repo-checks],19.95,,x\n', 'row 3 names no project'), ('10 Dec 2026,ops/x,youtube-studio,huggingface,earlier [repo-checks],19.95,,x\n', 'row 3 has no UTC stamp'),
             (',ops/x,youtube-studio,huggingface,earlier [repo-checks],19.95,,x\n', 'row 3 has no UTC stamp'))
@@ -227,7 +230,7 @@ def test_a_ledger_row_with_an_amount_that_is_not_an_amount_refuses_and_names_the
                     out = refused(f'{col} cell {cell}, {video}', 0.18, video, None, kind=kind); assert out.startswith(f'REFUSED: sessions/costs.csv row 3: {col}_usd is ') and 'Nothing was uploaded or launched.' in out, (cell, out)
     for row, why in BAD_ROWS:
         with scratch(ledger=HEAD + good + row): out = refused(why, 0.18, LINE, None, kind=KIND); assert out.startswith('REFUSED: sessions/costs.csv ' + why), (why, out)
-    for cell, total in (('-0.0003', '0.10'), ('-0.005', '0.10'), (' 5 ', '5.10'), ('0', '0.10'), ('5e0', '5.10')):      # rounding dust down to minus half a cent passes: the real ledger has an estimate of -0.0003
+    for cell, total in (('-0.0003', '0.10'), ('-0.005', '0.10'), (' 5 ', '5.10'), ('0', '0.10'), ('5e0', '5.10'), ('.5', '0.60'), ('5.', '5.10'), ('05.00', '5.10'), ('5E-1', '0.60')):      # rounding dust down to minus half a cent passes: the real ledger has an estimate of -0.0003
         with scratch(ledger=HEAD + good + ROW.format(est=cell, act='') + '\n'): ok, out = ask(); assert ok and f'repo test runs this month ${total}' in out, (cell, out)
     with scratch(ledger=HEAD + good + '2026-12-10T00:00:00Z,ops/x,another-project,huggingface,theirs [repo-checks],19.95,,x\n'): ok, out = ask(); assert ok and '$0.10' in out, f"another project's row is not ours: {out}"
     assert spend_guard.DUST == 0.005
@@ -375,7 +378,11 @@ BAD_RECORDS = (('no created', dict(created=MISSING), '`created`'), ('created nul
                ('created with an offset', dict(created='2026-12-31T19:30:00-05:00'), '`created`'), ('no worst', dict(worst=MISSING), '`worst`'), ('worst NaN', dict(worst=float('nan')), '`worst`'), ('worst inf', dict(worst=float('inf')), '`worst`'),
                ('worst a word', dict(worst='0.50'), '`worst`'), ('worst negative', dict(worst=-0.5), '`worst`'), ('worst null', dict(worst=None), '`worst`'), ('worst true', dict(worst=True), '`worst`'),
                ('no est', dict(est=MISSING), '`est`'), ('est NaN', dict(est=float('nan')), '`est`'), ('est a word', dict(est='x'), '`est`'), ('actual NaN', dict(actual_usd=float('nan'), actual_written=True, state='closed'), '`actual_usd`'),
-               ('actual a word', dict(actual_usd='0.45', actual_written=True, state='closed'), '`actual_usd`'), ('actual negative', dict(actual_usd=-1, actual_written=True, state='closed'), '`actual_usd`'),
+               ('actual a word', dict(actual_usd='0.45', actual_written=True, state='closed'), '`actual_usd`'),
+               ('timeout a word', dict(timeout='600'), '`timeout`'), ('timeout NaN', dict(timeout=float('nan')), '`timeout`'), ('timeout negative', dict(timeout=-5), '`timeout`'), ('timeout a list', dict(timeout=[600]), '`timeout`'),
+               ('price a word', dict(price_h='0.03'), '`price_h`'), ('price NaN', dict(price_h=float('nan')), '`price_h`'), ('price negative', dict(price_h=-0.03), '`price_h`'), ('price true', dict(price_h=True), '`price_h`'),
+               ('created in full-width digits', dict(created='\uff12\uff10\uff12\uff16-12-20T00:00:00Z'), '`created`'), ('created in Arabic digits', dict(created='2026-1\u0662-20T00:00:00Z'), '`created`'),
+               ('job id a number', dict(job_id=5), '`job_id`'), ('branch a number', dict(branch=5), '`branch`'), ('root a list', dict(root=['/x']), '`root`'), ('items of numbers', dict(items=[1, 2]), '`items`'), ('not booked or booked unknown', dict(actual_written=None), '`actual_written`'), ('actual negative', dict(actual_usd=-1, actual_written=True, state='closed'), '`actual_usd`'),
                ('no video', dict(video=MISSING), '`video`'), ('video null', dict(video=None), '`video`'), ('no tag', dict(tag=MISSING), '`tag`'), ('no kind', dict(kind=MISSING), '`kind`'), ('no key', dict(key=MISSING), '`key`'),
                ('no state', dict(state=MISSING), '`state`'), ('state a word', dict(state='done'), '`state`'), ('items null', dict(items=None), '`items`'))
 
@@ -404,7 +411,7 @@ def test_a_run_record_without_its_fields_is_a_named_refusal_that_names_the_file(
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf): paidjob.status()
         assert 'DAMAGED RECORD, LEFT OUT' in buf.getvalue() and 'good  check  ' in buf.getvalue(), buf.getvalue()
-    with scratch([(LINE, 1.00)], [rec('good', worst=0.25, est=0.01), rec('done', actual=0.45), dict(rec('nokey', worst=0.1), key='')]): ok, out = ask(); assert ok and 'repo test runs this month $1.80' in out, f'whole records are counted as before: {out}'
+    with scratch([(LINE, 1.00)], [dict(rec('good', worst=0.25, est=0.01), timeout=600, price_h=0.03, job_id='j', branch='ops/x'), dict(rec('done', actual=0.45), timeout=600.0, price_h=0, job_id=None, branch=None), dict(rec('nokey', worst=0.1), key='')]): ok, out = ask(); assert ok and 'repo test runs this month $1.80' in out, f'whole records are counted as before: {out}'
     adopted = dict(rec('adopted', worst=0.30, est=0.01), state='closed', actual_written=True, actual_usd=None)      # closed in another work copy with no amount on the record (paidjob.adopt, the ACTUAL row already in its ledger)
     with scratch([(LINE, 19.60)], [adopted]): ok, out = ask(); assert not ok and '$19.90 already logged for repo test runs this month' in out, f'a closed job of another work copy with no amount counts at its worst case, never $0: {out}'
     with scratch(ledger=HEAD + ROW.format(est='19.60', act='') + '2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,adopted ACTUAL (COMPLETED) [repo-checks],,0.30,x\n', records=[adopted]) as d:
@@ -462,6 +469,11 @@ def test_a_brake_limit_the_engine_cannot_read_is_a_stop_brake_never_no_brake():
         s, bad = engine.checked_limits(dict(engine.DEFAULTS, month_budget_usd='40', video_budget_usd=float('nan'))); assert s['month_budget_usd'] == 40.0 and s['video_budget_usd'] == 0 and [k for k, _ in bad] == ['video_budget_usd']
         assert codes(dict(snap_of(wip_limit=0), wip=1)) == ['wip-limit'] and codes(dict(snap_of(), wip=3)) == ['wip-limit']
     with scratch([(VIDEO, 40.00)]): assert codes(dict(snap_of(), videos=[])) == ['month-budget'], 'the brakes on good settings are the brakes as before'
+    padded = HEAD + f'2026-12-10T00:00:00Z, ops/x, youtube-studio , huggingface, earlier [{VIDEO}], 40.00, , x\n'      # typed by hand with spaces: the money guard counts it, so the engine's own brakes must too
+    with scratch(ledger=padded):
+        assert len(engine.cost_rows()) == 1 and engine.month_spend('2026-12') == ('2026-12', 40.0) and engine.video_spend(VIDEO) == 40.0, (engine.cost_rows(), engine.month_spend('2026-12'))
+        assert codes(dict(snap_of(), videos=[])) == ['month-budget'] and spend_guard.logged(VIDEO)[:2] == (40.0, 40.0), "a padded row is in the engine's month brake as it is in the guard's figure"
+    with scratch(ledger=HEAD + '2026-12-10T00:00:00Z,ops/x,another-project,huggingface,theirs,40.00,,x\n'): assert engine.cost_rows() == [] and codes(dict(snap_of(), videos=[])) == []
     with scratch([(VIDEO, 1.00)]): assert codes(dict(snap_of(), videos=[dict(folder=VIDEO, spent=7.5, open=1)])) == ['video-budget']
     for cell in ('nan', 'inf'):      # the board's adder reads a cell as it comes: a NaN total is at or above no brake
         with scratch(ledger=HEAD + ROW.format(est=cell, act='')):
@@ -469,9 +481,11 @@ def test_a_brake_limit_the_engine_cannot_read_is_a_stop_brake_never_no_brake():
     with scratch([(VIDEO, 1.00)]):
         for bad in (float('nan'), float('inf'), -1.0, None, 'x'):
             got = stops(dict(snap_of(), videos=[dict(folder=VIDEO, spent=bad, open=1)]), 'bad-ledger'); assert len(got) == 1 and got[0]['video'] == VIDEO, (bad, got)
-    for text in ('{', '[1, 2]', '"x"', ''):
+    for text in ('{', '[1, 2]', '"x"', '', '[' * 100000, '{"a": ' * 100000):
         with scratch() as d:
             (d / 'ops/engine.json').write_text(text); err = io.StringIO()
+            named(f'the money guard with a settings file of {len(text)} characters', lambda: spend_guard.check(0.18, VIDEO), 'REFUSED: ops/engine.json cannot be read (')
+            assert 'paid jobs are OFF (ops/engine.json cannot be read' in paidjob.off_reason()
             with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()): rc = engine.main(['check'])
             assert rc == 2 and 'engine: could not read the repo' in err.getvalue(), (text, rc, err.getvalue())
             named(f'start with ops/engine.json holding {text!r}', lambda: engine.main(['start', '1', '--dry-run']), 'engine: could not read the repo')
@@ -558,7 +572,7 @@ def test_a_project_cell_written_another_way_refuses_and_is_never_left_out_in_sil
 
 
 def test_a_stamp_that_is_not_the_writers_stamp_refuses():
-    for stamp in ('2026-12-32T00:00:00Z', '2026-13-01T00:00:00Z', '2026-12-31T19:30:00-05:00', '2026-12-10T00:00:00', '2026-12-10T00:00Z', '2026-12-10Tnoon', '2026-12-10 00:00:00Z', '2026-00-10T00:00:00Z'):
+    for stamp in ('\uff12\uff10\uff12\uff16-12-10T00:00:00Z', '2026-1\u0662-10T00:00:00Z', '2026-12-10T00:00:0\u0660Z', '2026-12-32T00:00:00Z', '2026-13-01T00:00:00Z', '2026-12-31T19:30:00-05:00', '2026-12-10T00:00:00', '2026-12-10T00:00Z', '2026-12-10Tnoon', '2026-12-10 00:00:00Z', '2026-00-10T00:00:00Z'):
         with scratch(ledger=HEAD + ROW.format(est='0.10', act='') + f'{stamp},ops/x,youtube-studio,huggingface,earlier [repo-checks],19.95,,x\n'):
             out = refused(f'a stamp of {stamp}', 0.18, LINE, None, kind=KIND); assert out.startswith('REFUSED: sessions/costs.csv row 3 has no UTC stamp'), (stamp, out)
     assert paidjob.now_utc.__module__ and spend_guard.STAMP.fullmatch(__import__('datetime').datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')), "the writer's own stamp passes"
@@ -599,7 +613,13 @@ def test_a_finished_job_counts_at_its_cost_until_its_actual_row_is_in_this_ledge
         good, line = cloud_render.video_guard(pathlib.Path('content') / VIDEO, 0.10); assert not good and '$7.45 already logged' in line, f"the cloud render: a finished job of another work copy, its rows not here, counts for the video at its cost: {line}"
     with scratch(ledger=HEAD + vrow + JROW.format(tag='done1', kind='ACTUAL', video=VIDEO, est='', act='0.45'), records=[rec('done1', video=VIDEO, actual=0.45, est=0.03)]):
         good, line = cloud_render.video_guard(pathlib.Path('content') / VIDEO, 0.05); assert good and '$7.45 of $7.50' in line, f'its ACTUAL row here: counted once: {line}'
-    assert paidjob.row_here('a,"tooling: t1 ACTUAL (x)",', 't1', 'ACTUAL') and paidjob.row_here('z,t1 ESTIMATE (x', 't1', 'ESTIMATE') and not paidjob.row_here('z,t1 ESTIMATE (x', 't1', 'ACTUAL') and not paidjob.row_here('z,t10 ACTUAL (x', 't1', 'ACTUAL') and not paidjob.row_here('z,at1 ACTUAL (x', 't1', 'ACTUAL') and not paidjob.row_here('z,t1 ACTUALLY', 't1', 'ACTUAL')
+    W = lambda *whats: [dict(what=w) for w in whats]
+    assert paidjob.row_here(W('tooling: t1 ACTUAL (x)'), 't1', 'ACTUAL') and paidjob.row_here(W('other', 't1 ESTIMATE (x'), 't1', 'ESTIMATE') and not paidjob.row_here(W('t1 ESTIMATE (x'), 't1', 'ACTUAL') and not paidjob.row_here(W('t10 ACTUAL (x'), 't1', 'ACTUAL') and not paidjob.row_here(W('at1 ACTUAL (x', 'see t1 ACTUAL'), 't1', 'ACTUAL') and not paidjob.row_here(W('t1 ACTUALLY'), 't1', 'ACTUAL') and not paidjob.row_here([{}, dict(what=None)], 't1', 'ACTUAL')
+    # the record side reads the SAME rows the adder counts: a hand-typed row with spaces after its commas is found (it was counted twice: $0.90 for a $0.45 job), and a row the adder leaves out (another project's) does not hide the job
+    typed = '2026-12-10T00:00:00Z , ops/x , youtube-studio , huggingface ,  there ACTUAL (a check; cpu) [repo-checks] , , 0.45 , x\n'
+    for text in (base + typed, base + typed.replace('\n', '\r\n'), base + typed.replace(',  there', ',\tthere')):
+        with scratch(ledger=text, records=[done]): ok, out = ask(); assert not ok and '$19.95 already logged for repo test runs this month' in out, f'a hand-typed ACTUAL row is found by the record side as the adder counts it, once: {out}'
+    with scratch(ledger=base + act.replace(',youtube-studio,', ',another-project,'), records=[done]): ok, out = ask(); assert not ok and '$19.95 already logged' in out, f"the job's ACTUAL row under another project is not counted by the adder, so the record still counts: {out}"
 
 
 class OneJob:
@@ -681,11 +701,22 @@ def test_the_settings_file_has_one_reader_and_the_pictures_limit_goes_through_th
     real = imagery_plan.targets
     try:
         for bad in BAD_LIMITS + (True, 10 ** 400):
-            imagery_plan.targets = lambda: dict(spend=dict(max_run_usd=bad)); named(f'max_run_usd = {str(bad)[:20]!r}', gpu_images.run_cap, 'REFUSED: pipeline/imagery/imagery_targets.json spend.max_run_usd is ')
+            imagery_plan.targets = lambda: dict(spend=dict(max_run_usd=bad)); named(f'max_run_usd = {str(bad)[:20]!r}', gpu_images.run_cap, 'REFUSED: channel/imagery_targets.json spend.max_run_usd is ')
         for shape in ({}, dict(spend={}), dict(spend=None), dict(spend=[3]), [], None):
-            imagery_plan.targets = lambda: shape; named(f'targets = {shape!r}', gpu_images.run_cap, 'REFUSED: pipeline/imagery/imagery_targets.json spend.max_run_usd is not a number')
+            imagery_plan.targets = lambda: shape; named(f'targets = {shape!r}', gpu_images.run_cap, 'REFUSED: channel/imagery_targets.json spend.max_run_usd is not a number')
         imagery_plan.targets = lambda: dict(spend=dict(max_run_usd='2.5')); assert gpu_images.run_cap() == 2.5
     finally: imagery_plan.targets = real
+    assert imagery_plan.TARGETS_FILE == ROOT / 'channel/imagery_targets.json' and imagery_plan.TARGETS_FILE.is_file(), 'the file the refusal names is the file that is read, and it is there'
+    d = pathlib.Path(tempfile.mkdtemp(prefix='ys_targets_')); was = imagery_plan.TARGETS_FILE
+    try:
+        for text in ('{', '', 'not json', '[' * 100000, None):      # a targets file that is not JSON, or is not there
+            imagery_plan.TARGETS_FILE = d / 'targets.json'
+            if text is not None: imagery_plan.TARGETS_FILE.write_text(text)
+            else: imagery_plan.TARGETS_FILE.unlink()
+            named(f'a targets file holding {str(text)[:10]!r}', gpu_images.run_cap, f"REFUSED: {d / 'targets.json'} cannot be read (")
+        imagery_plan.TARGETS_FILE.write_text('{"spend": {"max_run_usd": 2}}'); assert gpu_images.run_cap() == 2.0
+        imagery_plan.TARGETS_FILE.write_text('{"spend": {"max_run_usd": 0}}'); named('a limit of 0 in another file', gpu_images.run_cap, f"REFUSED: {d / 'targets.json'} spend.max_run_usd is 0.0")
+    finally: imagery_plan.TARGETS_FILE = was
     assert gpu_images.run_cap() == real()['spend']['max_run_usd'] == 3 and 'cap = run_cap(); n = max(1' in (ROOT / 'pipeline/imagery/gpu_images.py').read_text()
 
 
