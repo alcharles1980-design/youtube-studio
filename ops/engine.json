@@ -3,6 +3,7 @@
   "run_limit_usd": 3,
   "video_budget_usd": 7.5,
   "month_budget_usd": 40,
+  "test_month_budget_usd": 20,
   "max_fix_rounds": 7,
   "formula_share_warn": 0.5,
   "channel_created": false,
