@@ -922,6 +922,98 @@ def test_the_prune_tool_writes_the_list_under_the_lock_from_a_fresh_read():
     assert sorted(listed_files(v)) == ['voice/body.wav', 'voice/hook.wav'], sorted(listed_files(v))
 
 
+def test_a_render_running_in_another_work_folder_keeps_its_tail_job_and_the_printed_command_ends_a_stopped_one_s():
+    """the builder's own sweep before the last round. (1) The page promises that two renders of one video in two work folders, a chunk filmed again in one, each pay for and record their
+    own tail; the settling of a job left out for other inputs stopped the second one and told its owner to abandon the job the first was waiting for. The open record now names the
+    render that waits for it, and only a job whose render is gone is settled. (2) The command that stop prints, followed once: it ends and books that job, and the render then launches its own."""
+    for first_render in ('is running', 'is gone', 'its process id now belongs to another process'):
+        v, w, h, b = fixture(); other = subprocess.Popen(['sleep', '60'])
+        try:
+            with World(fail=True, stage='RUNNING') as W:
+                killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; r = paidjob.find(tag=first)
+                assert r['client']['pid'] == os.getpid() and r['client']['started'] and r['client']['work'] == str(w.resolve()), r.get('client')
+                if first_render != 'is gone': r['client'] = dict(pid=other.pid, started=CT._proc_started(other.pid) if first_render == 'is running' else '1', work='/another/work'); paidjob.save(r)
+                before = paidjob.find(tag=first); tone(b, 3.02); W.api.fail = False      # a chunk filmed again or a wav voiced again: other inputs, another key
+                if first_render == 'is running':
+                    W.api.stage = 'COMPLETED'; res, out = W.run(v, w, h, b)
+                    assert len(W.api.launched) == 2 and 'is left to that render' in out and first in out and '/another/work' in out and 'abandon' not in out, out[-900:]
+                    assert paidjob.find(tag=first) == before and len(W.rows('ACTUAL')) == 1 and len(W.rows('ESTIMATE')) == 2, (paidjob.find(tag=first), W.rows('ACTUAL'))      # the first render's record is not touched: it settles its own
+                    continue
+                try: W.run(v, w, h, b); end = 'ran'
+                except CT.TailFailed as e: end = str(e)
+                said = re.search(r'Stop it and book it: python3 pipeline/paidjob\.py abandon (\S+)  then run the render again', end)
+                assert said and said.group(1) == first and len(W.api.launched) == 1, (first_render, end)
+                def cancel_job(*, job_id): W.api.stage = 'CANCELED'
+                W.api.cancel_job = cancel_job
+                with contextlib.redirect_stdout(io.StringIO()): assert paidjob.abandon(W.api, said.group(1)) == 0      # the printed command, followed
+                assert paidjob.find(tag=first)['state'] == 'closed' and len(W.rows('ACTUAL')) == 1
+                W.api.stage = 'COMPLETED'; res, out = W.run(v, w, h, b)      # "then run the render again"
+                assert len(W.api.launched) == 2 and len(W.rows('ESTIMATE')) == 2 and len(W.rows('ACTUAL')) == 2 and not [x for x in paidjob.records('tail', v.name) if x['state'] == 'open'], out[-600:]
+        finally: other.kill(); other.wait()
+
+
+def test_one_odd_listing_after_a_completed_job_is_asked_again_and_a_work_folder_file_of_another_shape_stops_nothing():
+    """the builder's own sweep (every hub call by its position x every odd answer; every file the client reads x a wrong shape). A job that ended COMPLETED uploads its result last:
+    ONE 404 or one empty listing right after it closed the paid run as 'made nothing' and told the owner to fix a cause that was not there."""
+    class EntryNotFoundError(Exception): pass
+    for odd in ('a 404', 'an empty listing'):
+        v, w, h, b = fixture()
+        with World() as W:
+            real = W.api.list_repo_tree; n = [0]
+
+            def once(*a, **k):
+                if W.api.launched: n[0] += 1
+                if n[0] == 1 and odd == 'a 404': raise EntryNotFoundError('404 Client Error')
+                return [] if n[0] == 1 else real(*a, **k)
+            W.api.list_repo_tree = once; res, out = W.run(v, w, h, b); rec = paidjob.records('tail', v.name)[0]
+            assert res['rc'] is not None and len(W.api.launched) == 1 and rec['state'] == 'closed' and rec['stage'] == 'COMPLETED' and rec['fetched'] is True and len(W.rows('ACTUAL')) == 1, (odd, rec)
+    v, w, h, b = fixture()
+    with World(fail=True, stage='COMPLETED') as W:      # a job that COMPLETED and really made no result: said after RESULT_LOOKS looks, not asked for ever
+        real = W.api.list_repo_tree; n = [0]
+
+        def count(*a, **k):
+            n[0] += bool(W.api.launched); return real(*a, **k)
+        W.api.list_repo_tree = count
+        with contextlib.redirect_stdout(io.StringIO()):
+            try: CT.run(v, w, h, b, 'HEAD', api=W.api); end = 'ran'
+            except CT.TailFailed as e: end = str(e)
+        assert 'without a result' in end and 'job tail000000000001 ended' in end and CT.RESULT_LOOKS <= n[0] <= CT.RESULT_LOOKS + 1, (end[:200], n)      # + the one look for a first version
+    # the work folder's own files in another shape than the client writes: they name no render, and nothing stops for them
+    v, w, h, b = fixture()
+    with World() as W:
+        res, out = W.run(v, w, h, b)
+        for text in ('[]', '7', '"text"', '{"key": 7}', '{half'):
+            (w / 'cloud_tail.json').write_text(text); (w / 'phone-720p.mp4').unlink(missing_ok=True)
+            CT.fetch(W.api, w, dict(res), CT.FIRST); assert (w / 'phone-720p.mp4').is_file(), text
+        (w / C.HISTORY).write_text(json.dumps(['text', 7, None, {'tag': 7}, {'tag': 'film-run-1'}, {'no': 'tag'}])); (w / C.STATE).write_text('"text"')
+        assert CT.work_tags(w) == ['film-run-1'], CT.work_tags(w)
+        (w / 'cloud_tail.json').write_text('[]'); res2, out = W.run(v, w, h, b); assert len(W.api.launched) == 1 and res2['rc'] == res['rc']
+
+
+def test_deliver_and_the_prune_tool_read_the_list_through_the_one_reader_and_say_where_things_stand():
+    """the builder's own sweep, siblings of the key written twice: scripts/deliver.py read the list with a plain JSON read and wrote it back, so the first of two "files" objects
+    (with every entry in it) was dropped without a word; scripts/media_prune.py ended in a traceback when the list changed shape while it deleted"""
+    import deliver
+    sys.path.insert(0, str(ROOT / 'scripts')); import media_prune
+    twice = '{"repo_id": "o/d", "folder": "videos/x/", "files": {"voice/hook.wav": {"sha256": "1"}}, "files": {}}'
+    v, w, h, b = fixture(); cut = pathlib.Path(tempfile.mkdtemp()) / 'notes.md'; cut.write_text('notes'); mj = v / 'media.json'; sent = []
+    mj.write_text(twice); rc, lines = deliver.deliver(v, cut, 'full-v3-notes.md', upload=lambda *a: sent.append(a))
+    assert rc == 2 and lines[0].startswith('deliver: ') and 'names "files" twice' in lines[0] and 'Nothing was uploaded' in lines[0] and not sent and mj.read_text() == twice, (rc, lines)
+    mj.write_text(json.dumps(dict(folder='videos/x/', files={})))      # written so while the cut is uploaded
+    rc, lines = deliver.deliver(v, cut, 'full-v3-notes.md', upload=lambda *a: mj.write_text(twice))
+    assert rc == 1 and 'is uploaded' in lines[0] and 'names "files" twice' in lines[0] and 'NOT listed' in lines[0] and mj.read_text() == twice, (rc, lines)
+    for bad in (twice, json.dumps(dict(folder='videos/x/', files=[])), '{half', '[]'):
+        mj.write_text(json.dumps(dict(repo_id='o/d', folder='videos/x/', files={'previews/old.mp4': dict(sha256='1' * 64)}))); stale = json.loads(mj.read_text())
+
+        class Api:
+            def create_commit(self, *a, **k): mj.write_text(bad)      # the list changes while the files are deleted on the dataset
+        out = io.StringIO()
+        with Patched((media_prune, 'plan', lambda folder: dict(mj=mj, meta=stale, drop=[('previews/old.mp4', 1)], api=Api(), video=v, base='videos/x/')), (media_prune, 'show', lambda p: None)), contextlib.redirect_stdout(out):
+            try: rc = media_prune.main(['apply', str(v), '--yes'])
+            except BaseException as e: rc = f'RAISED {type(e).__name__}: {e}'
+        assert rc == 1 and '1 files were deleted on the dataset' in out.getvalue() and 'NOT removed' in out.getvalue() and 'previews/old.mp4' in out.getvalue() and mj.read_text() == bad, (bad, rc, out.getvalue())
+
+
 def hub_failures():
     """three ways the hub fails a call: no connection, no answer in time, an answer with a 5xx status"""
     class Http(Exception):

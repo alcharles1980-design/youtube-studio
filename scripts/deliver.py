@@ -70,9 +70,10 @@ def deliver(folder, file, name, what='', for_review='', upload=None, pre=None, d
     if for_review and len(for_review.strip()) < 15: return 2, ['deliver: --for-albert-review needs a reason of 15+ characters (checked before anything is uploaded)']
     if for_review.strip().startswith('-'): return 2, ['deliver: --for-albert-review needs a reason in words, not another option']
     mj_path = folder / 'media.json'
-    try: m = json.loads(mj_path.read_text())
-    except (OSError, ValueError): m = None
-    if not isinstance(m, dict) or not isinstance(m.get('files', {}), dict): return 2, [f'deliver: {mj_path} cannot be read as a JSON object whose "files" is an object: repair it (git checkout -- brings back the committed file). Nothing was uploaded']
+    import voice_check
+    try: m = voice_check.read_media(mj_path)      # the one reader of the list: a key written twice is a stop here too (this tool writes the list back, and one of the two would be dropped without a word)
+    except SystemExit as e: return 2, [f'deliver: {e}. Nothing was uploaded']
+    if not isinstance(m.get('files', {}), dict): return 2, [f'deliver: {mj_path} cannot be read as a JSON object whose "files" is an object: repair it (git checkout -- brings back the committed file). Nothing was uploaded']
     hf_folder = m.get('folder', '')
     if not isinstance(hf_folder, str) or not hf_folder or '<' in hf_folder: return 2, [f'deliver: media.json has no real "folder" ({hf_folder!r})']
     hf_folder = hf_folder if hf_folder.endswith('/') else hf_folder + '/'
@@ -88,11 +89,10 @@ def deliver(folder, file, name, what='', for_review='', upload=None, pre=None, d
         status = getattr(getattr(e, 'response', None), 'status_code', None)
         return 1, [f"deliver: the upload of {name} to {repo} {remote} did not go through ({type(e).__name__}{f', HTTP {status}' if status else ''}: {' '.join(str(e).split())[:140]}). media.json is unchanged, {name} is NOT listed and pre_albert.py was not run: "
                    f"run the same command again when the hub answers (a file that did arrive is sent again under the same name; nothing is listed twice)."]
-    import voice_check
     with voice_check.list_lock(mj_path, 'deliver'):      # the same lock as the narration command: neither writes the other's change away (the upload above took minutes and is not under it)
-        try: m = json.loads(mj_path.read_text()); m.setdefault('files', {})[key] = {'what': what or f'{name}: delivered {clock.day_text()}', 'sha256': digest, 'size': size}      # read again: the upload took minutes and another tool may have added entries
-        except (OSError, ValueError, AttributeError, TypeError) as e:
-            return 1, [f'deliver: {name} is uploaded ({repo} {remote}), but {mj_path} changed meanwhile and cannot be read now ({type(e).__name__}). It is NOT listed and pre_albert.py was not run: repair media.json and run the same command again']
+        try: m = voice_check.read_media(mj_path); m.setdefault('files', {})[key] = {'what': what or f'{name}: delivered {clock.day_text()}', 'sha256': digest, 'size': size}      # read again: the upload took minutes and another tool may have added entries
+        except (OSError, ValueError, AttributeError, TypeError, SystemExit) as e:
+            return 1, [f'deliver: {name} is uploaded ({repo} {remote}), but {mj_path} changed meanwhile and cannot be read now ({e if isinstance(e, SystemExit) else type(e).__name__}). It is NOT listed and pre_albert.py was not run: repair media.json and run the same command again']
         try: voice_check.write_list(mj_path, json.dumps(m, indent=2, ensure_ascii=False) + '\n')
         except OSError as e: return 1, [f'deliver: {name} is uploaded ({repo} {remote}), but {mj_path} could not be written ({type(e).__name__}). It is NOT listed and pre_albert.py was not run: make the video folder writable and run the same command again.']
     out = [f'uploaded {name} ({size} bytes, sha256 {digest[:12]}) and listed it in {mj_path.relative_to(ROOT) if mj_path.is_relative_to(ROOT) else mj_path}']

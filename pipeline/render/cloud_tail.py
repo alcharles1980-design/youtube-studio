@@ -34,6 +34,7 @@ BEAT_S = 25      # the job prints at least this often
 LIMIT_WAIT_S, JOB_LIMIT_TRIES, CLIENT_LIMIT_TRIES, LIMIT_ROOM_S = 240, 6, 8, 1920
 DATA_FILES = ('visuals/hook_page.py', 'voice/sentences.json', 'voice/lines.json', 'voice/hook_sentences.json', 'legacy_exceptions.json')      # everything the checks read from the video folder
 FLAC_OK = ('pcm_u8', 'pcm_s16le', 'pcm_s24le')      # FLAC holds these samples exactly; anything else is sent as it is
+RESULT_LOOKS = 4      # looks for the result of a job that ended COMPLETED before it is taken for a job that made none
 EST_SETUP_MIN, EST_PER_VIDEO_S = 3.0, 1.2      # minutes of job = setup + seconds of video x this / 60 (cpu-upgrade)
 _sleep = lambda s: time.sleep(s)
 
@@ -186,7 +187,7 @@ def work_tags(work):
     for name in (C.STATE, C.HISTORY):
         try: d = json.loads((work / name).read_text())
         except (OSError, ValueError): continue
-        tags |= {r['tag'] for r in (d if isinstance(d, list) else [d]) if r.get('tag')}
+        tags |= {r['tag'] for r in (d if isinstance(d, list) else [d]) if isinstance(r, dict) and isinstance(r.get('tag'), str) and r['tag']}
     return sorted(tags, reverse=True)
 
 
@@ -291,6 +292,26 @@ def wait(api, rec, limit, watch=None):
         _sleep(gap); waited = max(waited + gap, int(time.monotonic() - t0)); gap = min(30 if watch else 60, gap * 2)      # the naps and the time the hub calls took: whichever is more
 
 
+def _proc_started(pid):
+    """when the process with this id was started (the kernel's own count, /proc), or None when there is no such process (or no /proc): with the id it names ONE process, never a later one that got the same id"""
+    try: return pathlib.Path(f'/proc/{int(pid)}/stat').read_text().rsplit(')', 1)[1].split()[19]
+    except (OSError, ValueError, IndexError, TypeError): return None
+
+
+def client_mark(tag, work):
+    """the open record of a tail job names the render that waits for it (process and work folder), so a later render can tell a job whose render is gone from one that is being waited for"""
+    with paidjob.locked():
+        r = paidjob.find(tag=tag)
+        if r and r['state'] == 'open' and not client_alive(r): r['client'] = dict(pid=os.getpid(), started=_proc_started(os.getpid()), work=str(work)); paidjob.save(r)
+
+
+def client_alive(rec):
+    """is the render that waits for this record's job running now, as ANOTHER process of this machine? Only what the record itself names counts; anything that cannot be shown is 'no'."""
+    c = rec.get('client')
+    if not isinstance(c, dict) or c.get('pid') == os.getpid() or not c.get('started'): return False
+    return _proc_started(c.get('pid')) == c['started']
+
+
 def watcher(api, video, work, key, narration, given=None, inputs=None):
     """-> (watch, state) for wait(): fetches the first version as soon as the job has put it on the dataset, and prints one status line a minute.
     given, inputs: the narration sums the job was given and the input sums from before the filming: the first version's record is written from them, not from the disk as it is by then."""
@@ -369,6 +390,8 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
                             "(a result it made meanwhile is fetched for $0), or pay again now on purpose with YS_TAIL_AGAIN=1 in front. Nothing was launched.")
             return None
         for r in [r for r in paidjob.records('tail', video.name) if r['key'] != key and r['state'] == 'open']:      # a tail job of this video for OTHER inputs (the client was stopped, then a wav or a page changed)
+            if client_alive(r):      # two renders of one video in two work folders, a chunk filmed again in one: each has its own key and its own job, and each settles its own
+                print(f"cloud tail: run {r['tag']} (job {r.get('job_id')}, {r.get('stage')}) is the tail job of another render of this video that is running now (process {r['client']['pid']}, work folder {r['client'].get('work')}), for other inputs: it is left to that render", flush=True); continue
             r = paidjob.resolve(api, r)      # an ended job gets its ACTUAL row here
             if r['state'] == 'open' and r.get('stage') in paidjob.TERMINAL and r.get('actual_written'): paidjob.done(r, ok=False, why='its inputs were changed before its result was fetched'); r = paidjob.find(tag=r['tag']) or r
             cost = f"${r['actual_usd']:.4f}" if r.get('actual_written') else 'not booked yet'
@@ -405,12 +428,16 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
                 msg = str(e.code if isinstance(e.code, str) else e)
                 raise paidjob.Stop(msg.replace('add --again', 'run the same cloud render command again with YS_TAIL_AGAIN=1 in front (render_video.py has no --again flag)')) from None
             finally: heavylock.release(mine)
+            client_mark(rec['tag'], work)
             print(f"cloud tail: job {rec['job_id']} (run {rec['tag']}), estimate ${rec['est']:.4f}, worst ${rec['worst']:.4f}", flush=True)
             prog('tail: the cloud job is joining, encoding and checking', 2)
             narration = {'hook': pathlib.Path(hook_wav), 'body': pathlib.Path(body_wav)}
             watch, state = watcher(api, video, work, key, narration, given, inputs)
             rec = wait(api, rec, timeout + C.SCHED_TIMEOUT + 600, watch)
             res = result_of(api, key, work)
+            for _ in range(RESULT_LOOKS - 1):      # the job COMPLETED, and a result is the last thing it uploads: one 404 or one empty listing is not proof that it made none
+                if res is not None or rec.get('stage') != 'COMPLETED': break
+                _sleep(10); res = result_of(api, key, work)
             if res is None or (rec.get('stage') != 'COMPLETED' and not complete(res)):      # the last: an older run's half answer is not this failed job's
                 if rec['state'] == 'open': paidjob.done(rec, ok=False, why='the job ended without a result')
                 if not state['first']: watch(rec, 0)      # the job may have died between two polls, after its first version was on the dataset
@@ -434,7 +461,7 @@ def fetch(api, work, res, names=LOCAL):
     """the copies and reports of a finished tail (or of its first version: names=FIRST), each checked against the sha256 the job gave, into WORK; a master of an earlier render that is not this one is removed"""
     work = pathlib.Path(work); key = res['key']
     if 'upload-1080p.mp4' not in names:      # until the new upload copy is here, one of an earlier render does not stay beside the new phone copy
-        try: old = json.loads((work / 'cloud_tail.json').read_text()).get('key')
+        try: old = json.loads((work / 'cloud_tail.json').read_text()); old = old.get('key') if isinstance(old, dict) else None      # a file that is not the object fetch() writes names no render
         except (OSError, ValueError): old = None
         if old != key:
             up = work / 'upload-1080p.mp4'

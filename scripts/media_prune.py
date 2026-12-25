@@ -176,9 +176,14 @@ def main(a):
                            operations=[CommitOperationDelete(path_in_repo=p['base'] + x) for x, _ in p['drop']])
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'pipeline/qa')); import voice_check
     with voice_check.list_lock(p['mj'], 'media_prune'):      # the one lock of every writer of media.json; the list is read AGAIN under it, so what another tool listed while the plan was shown and the files were deleted is kept
-        meta = voice_check.read_media(p['mj'])
-        for x, _ in p['drop']: meta.get('files', {}).pop(x, None)
-        voice_check.write_list(p['mj'], json.dumps(meta, indent=2, ensure_ascii=False) + '\n')
+        try:
+            meta = voice_check.read_media(p['mj']); files = meta.get('files', {})
+            if not isinstance(files, dict): raise SystemExit(f'the "files" of {p["mj"]} is not a JSON object ({type(files).__name__})')
+            for x, _ in p['drop']: files.pop(x, None)
+            voice_check.write_list(p['mj'], json.dumps(meta, indent=2, ensure_ascii=False) + '\n')
+        except (OSError, SystemExit) as e:      # the files are deleted by now: say where things stand, never a traceback
+            print(f"\nmedia_prune: {len(p['drop'])} files were deleted on the dataset, but {p['mj']} changed meanwhile and could not be read or written ({e if isinstance(e, SystemExit) else type(e).__name__}). "
+                  f"Its entries for them are NOT removed: repair media.json and take out by hand: {', '.join(x for x, _ in p['drop'])}"); return 1
     print(f"\ndeleted {len(p['drop'])} files and updated media.json. They remain in the dataset's history until it is squashed.")
     return 0
 
