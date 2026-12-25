@@ -169,10 +169,10 @@ Rules: 356. Left out on purpose: 13. Could not place: 8.
 - **R17** Documentary pictures, not presentation slides: variety and ... -> RU:R17 +1
 - **R18** Documentary imagery: varied, moving, real; text that ... -> RU:R18 +3
 - **R19** Visibly different pictures, about twice as many ... -> RU:R19 +2
-- **P1** Fake lettering in AI ... -> Look at every ... [border_check] -> SF:P1 +1
-- **P2** Half-empty frame -> Look at every ... [no check] -> SF:P2
-- **P3** Wrong-era objects or people -> Look at period ... [no check] -> SF:P3
-- **P4** Style reference copied -> One reference plus ... [no check] -> SF:P4
+- **P1** Fake lettering in AI ... -> Look at every ... [test_cloud_gate] -> SF:P1 +1
+- **P2** Half-empty frame -> Look at every ... [test_cloud_gate] -> SF:P2
+- **P3** Wrong-era objects or people -> Look at period ... [test_cloud_gate] -> SF:P3
+- **P4** Style reference copied -> One reference plus ... [test_cloud_gate] -> SF:P4
 - **P5** Cards hidden under the ... -> render_video.py --stills [seam_stills] -> SF:P5 +2
 - **P6** On-screen text out of ... -> Grep spec.py and ... [no check] -> SF:P6 +1
 - **P7** An overlay step lost ... -> The step check ... [no check] -> SF:P7

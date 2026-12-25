@@ -588,6 +588,37 @@ def test_again_of_the_suite_is_narrow_and_once():
         expect(str(exc) in out and 'UnboundLocalError' not in out, f'also when the gate ends after that one call: {out}')
 
 
+def test_base_origin_is_fetched():
+    S = Scratch(); seen = []; real = g.git_out
+    with patched(cc, ROOT=S.r), patched(g, git_out=lambda *a: seen.append(a[0]) or real(*a)): expect(g.base_of(S.sha) == S.main and 'fetch' in seen, f'main is fetched before the base is taken: {seen}')
+
+
+def test_record_is_made_once():
+    H = Hub(**GOOD); code, out = H.gate()
+    expect(code == 0 and 'use the job program of its first run' not in out, f'a first run says nothing about an older program: {out}')
+    def no(*a): raise AssertionError('planned again')
+    with patched(g, base_of=no): code, out = H.gate()
+    expect(code == 0, f'a later run reads the record and plans nothing: {code} {out}')
+    S = Scratch(); H = Hub(S, **GOOD); real = os.link
+    def beaten(a, b): real(a, b); raise FileExistsError(b)
+    with patched(os, link=beaten): code, out = H.gate()
+    with H.on(): rec = g.record_of(H.sha)
+    expect(code == 0 and list(rec.parent.iterdir()) == [rec], f'two first runs at once: the loser takes the winner\'s record: {code} {out}')
+    d = json.loads(rec.read_text())
+    for bad in ('5', json.dumps(dict(d, source=7))):
+        rec.write_text(bad); code, out = H.gate(); expect(code == 2 and 'damaged' in out, f'a record of the wrong shape is damaged, in words: {bad[:30]} {out}')
+
+
+def test_launch_errors_are_remembered_or_retried():
+    for label, exc, times in (('a refusal', cc.NoVerdict('no token'), 1), ('a lost reply', ConnectionError('lost'), 2)):
+        H = Hub(**dict(GOOD, **{'repeat-1of2': 'running'})); tries = []
+        def launch(api, o, sha, video, check, *a, **k):
+            if check == 'repeat-2of2': tries.append(1); raise exc
+            return Hub.launch_job(H, api, o, sha, video, check, *a, **k)
+        with patched(H, launch_job=launch), H.on(), patched(g, POLL=0.3), contextlib.redirect_stdout(io.StringIO()): g.main([H.sha, '--wait', '3'], api=H.api)
+        expect((len(tries) == 1) if times == 1 else (len(tries) > 1), f'{label}: asked {len(tries)} times in one run of several polls')
+
+
 def test_live_jobs_and_owed_costs():
     sha = 'b' * 40
     mk = lambda **kv: dict(dict(items=[f'{sha[:12]}:guards-1of1'], est=0.01, actual_usd=None, job_id='j', stage='RUNNING', state='open'), **kv)

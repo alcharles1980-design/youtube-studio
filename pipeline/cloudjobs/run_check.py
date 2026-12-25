@@ -137,7 +137,7 @@ class Rows:
         self.run, self.repo = run, repo
         self.place = repo.parent / 'row'; self.home0 = repo.parent / 'home0'
         self.home = pathlib.Path(run.env['HOME']) if run.user else None
-        if self.home: self.must(f'rm -rf "{self.home0}" && cp -a "{self.home}/." "{self.home0}"')      # HOME as the job's setup left it
+        if self.home: self.must(f'rm -rf "{self.home0}" && cp -a "{self.home}/." "{self.home0}" && rm -rf "{self.home0}/.cache/pip"')      # HOME as the job's setup left it, without pip's downloads
         self.before = self.state()
 
     def must(self, cmd, cwd=None):

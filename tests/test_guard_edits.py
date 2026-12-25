@@ -282,6 +282,25 @@ def test_f4_a_condition_added_on_a_continuation_line_is_found():
     e = edits('x = y(1) if (a or\n     b) else 2\n', {2}); expect(('one condition of an or', 'b', 'False') in e, f'F4: ternary: {e}')
 
 
+def test_gen_what_counts_as_a_condition():
+    cmp_ = lambda src: [w for k, w, t in edits(src) if k == 'compare']
+    expect(cmp_('x = f(a == b) if c else d\n') == ['a == b'], 'a compare inside a value of a ternary is forced')
+    expect(cmp_('assert c, a == b\n') == ['a == b'], 'a compare in an assert\'s message is forced')
+    expect([k for k, _, _ in edits('assert a == b and c\n')] == ['assert', 'one condition of an and', 'one condition of an and'], 'an assert\'s test is a condition: it goes as a whole, and its members one at a time')
+    for src in ('if not (a == 1 and b): pass\n', 'match x:\n    case _ if a == 1: pass\n', 'v = [i for i in z if a == 1]\n', 'while not a == 1: pass\n'):
+        expect(cmp_(src) == [], f'a compare that is, or is a member of, a condition is not forced beside it: {src!r}')
+    expect(cmp_('if f(a == 1): pass\n') == ['a == 1'] and cmp_('if -(a == 1): pass\n') == ['a == 1'] and cmp_('match x:\n    case 1:\n        f(a == b)\n') == ['a == b'], 'a compare inside a call, a sign or an arm\'s body is a value')
+
+
+def test_gen_no_edit_that_changes_nothing_and_none_twice():
+    expect(edits('if True:\n    pass\n') == [('if', 'True', 'False')], f'`if True` has one edit: {edits("if True: pass")}')
+    expect(edits('def f(x):\n    return None\n') == [('statement removed', 'return None', 'pass')], '`return None` is only removed')
+    expect([k for k, _, _ in edits('with suppress():\n    pass\n')] == ['with without its context 1'], 'suppress() already suppresses nothing')
+    expect(edits('try: pass\nexcept (E,): pass\n') == [('except', '(E,)', 'ZeroDivisionError')], f'a tuple of one has no member to leave out: {edits("try: pass" + chr(10) + "except (E,): pass")}')
+    expect(edits('try: pass\nexcept ZeroDivisionError: pass\n') == [('except', 'ZeroDivisionError', 'KeyboardInterrupt')], 'an except of ZeroDivisionError is still taken out')
+    e = edits('f(a or a)\n'); expect(len(e) == 2, f'two edits that give the same file are one row: {e}')
+
+
 def test_the_jobs_are_packed_by_seconds():
     R = lambda i, *t: dict(i=i, tests=list(t))
     times = {'a': 10.0, 'b': 100.0, 'c': 700.0, 'd': 1700.0, 'e': 2000.0}
