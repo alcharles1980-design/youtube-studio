@@ -31,8 +31,8 @@ KIND = spend_guard.TEST_KIND      # 'check': the one kind of job the money guard
 REPO_VIDEO = spend_guard.TEST_LINE      # 'repo-checks': the name the run record and cost rows use for a check that belongs to no video; the money guard gives that name its own line
 PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (22 Dec 2026; used only when HfApi().list_jobs_hardware() is not reachable)
 JOB_CAP_USD = 0.50
-TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600, 'repeat': 3600, 'guards': 2700}      # repeat and guards: the cloud gate's jobs (pipeline/cloud_gate.py)
-EXPECTED_MIN = {'suite': 60, 'shard': 12, 'tests': 4, 'pictures': 20, 'repeat': 8, 'guards': 15}      # only for the estimate on the ESTIMATE row
+TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600, 'repeat': 3600, 'guards': 1440}      # repeat and guards: the cloud gate's jobs (pipeline/cloud_gate.py)
+EXPECTED_MIN = {'suite': 60, 'shard': 18, 'tests': 4, 'pictures': 20, 'repeat': 8, 'guards': 11}      # only for the estimate on the ESTIMATE row
 POLL = 15
 
 

@@ -24,8 +24,9 @@ import cloud_checks as cc, paidjob
 
 REPEAT = 10            # part d: runs of each added or changed test file
 SLOW_S = 300           # part d: a single run longer than this, on the job's machine (2 to 3 times slower than GitHub's), is SLOW
-ROWS_PER_JOB = 8       # part b: edits one machine takes; more edits = more machines, up to
-MAX_JOBS = 16          # machines one part may use
+ROWS_PER_JOB = 13      # part b: edits one machine takes (about 10 minutes, measured 25 Dec 2026: 33 edits, 29.5 min); more edits = more machines, up to
+GUARD_JOBS = 40        # machines the guard table may use: at the guards timeout their worst case is $0.48
+MAX_JOBS = 16          # machines any other part may use
 MAX_TESTS = 8          # part b: test files tried for one edit
 CODE = ('pipeline/', 'scripts/')      # part b reads Python here (shell guards: version 2)
 EXCUSED = 'tests/guard_excused.json'
@@ -48,7 +49,7 @@ def base_of(sha):
     """the commit the diff is taken against: where the commit left origin's main (asked of origin itself); for a commit already on main, its first parent"""
     tip = git_out('ls-remote', 'origin', 'refs/heads/main').split('\t')[0]
     if not tip: raise cc.NoVerdict('origin has no branch main to compare the commit with. This run launched nothing.')
-    if cc.git('cat-file', '-e', tip + '^{commit}').returncode: git_out('fetch', '-q', '--no-tags', 'origin', 'refs/heads/main')
+    git_out('fetch', '-q', '--no-tags', 'origin', 'refs/heads/main')      # a no-op when the clone has it already
     base = git_out('merge-base', tip, sha).strip()
     return git_out('rev-parse', '--verify', sha + '~1').strip() if base == sha else base
 
@@ -101,19 +102,15 @@ def mutants_of(rel, text, lines):
     def touched(head, tail=None): return not lines.isdisjoint(range(head.lineno, (tail or head).end_lineno + 1))
     code = lambda node: raw[slice(*src.span(node))].decode()
 
-    def role(n):      # where n stands: 'test' (it is, or is a member of, what some edit of a condition already covers), 'assert', or None (a value)
+    def tested(n):      # n is a condition, or a member of one: the edit of that condition covers it, so a compare there is not also negated
         while n in parent:
             p = parent[n]
-            if isinstance(p, (ast.If, ast.While, ast.IfExp)) and p.test is n: return 'test'
-            if isinstance(p, ast.Assert) and p.test is n: return 'assert'
-            if isinstance(p, ast.comprehension) and n in p.ifs: return 'test'
-            if isinstance(p, ast.match_case) and p.guard is n: return 'test'
-            if not (isinstance(p, ast.BoolOp) or (isinstance(p, ast.UnaryOp) and isinstance(p.op, ast.Not))): return None
-            n = p
+            if n is getattr(p, 'test', None) or n is getattr(p, 'guard', None) or (isinstance(p, ast.comprehension) and n in p.ifs): return True
+            n = p if isinstance(p, ast.BoolOp) or isinstance(getattr(p, 'op', None), ast.Not) else None
 
-    def add(node, kind, a, b, now, line=None):
+    def add(node, kind, a, b, now):
         was = raw[a:b].decode()
-        if was != now: out.append(dict(file=rel, line=line or node.lineno, kind=kind, was=was[:120], text=now, start=a, end=b))
+        if was != now: out.append(dict(file=rel, line=node.lineno, kind=kind, was=was[:120], text=now, start=a, end=b))
 
     def both(test, kind):
         add(test, kind, *src.span(test), 'False'); add(test, kind + ', always taken', *src.span(test), 'True')
@@ -131,7 +128,6 @@ def mutants_of(rel, text, lines):
             if n.guard is not None:
                 if touched(n.guard): both(n.guard, 'guard of a match arm')
             elif touched(n.pattern): add(n.pattern, 'match arm', *src.span(n.pattern), code(n.pattern) + ' if False')
-        elif not hasattr(n, 'end_lineno'): continue
         elif isinstance(n, ast.If):
             if touched(n, n.test): both(n.test, 'if')
         elif isinstance(n, ast.While):
@@ -150,20 +146,19 @@ def mutants_of(rel, text, lines):
         elif isinstance(n, ast.BoolOp):
             if not touched(n): continue
             word = 'or' if isinstance(n.op, ast.Or) else 'and'
-            if role(n):
+            if tested(n):
                 for v in n.values: add(v, 'one condition of an ' + word, *src.span(v), 'False' if word == 'or' else 'True')
             else: without(n, word + ' without operand', n.values, lambda rest: '(' + f' {word} '.join(f'({code(v)})' for v in rest) + ')')
         elif isinstance(n, ast.Compare):
             if not touched(n): continue
-            if len(n.ops) > 1:
-                sides = [n.left, *n.comparators]
-                links = [f'(({code(sides[k])}) {OPS[type(op)]} ({code(sides[k + 1])}))' for k, op in enumerate(n.ops)]
-                without(n, 'chain without its link', links, lambda rest: '(' + ' and '.join(rest) + ')')
-            if not role(n): add(n, 'compare', *src.span(n), '(not (' + code(n) + '))')
+            sides = [n.left, *n.comparators]      # a single compare has one link, so nothing to leave out
+            links = [f'(({code(sides[k])}) {OPS[type(op)]} ({code(sides[k + 1])}))' for k, op in enumerate(n.ops)]
+            without(n, 'chain without its link', links, lambda rest: '(' + ' and '.join(rest) + ')')
+            if not tested(n): add(n, 'compare', *src.span(n), '(not (' + code(n) + '))')
         elif isinstance(n, ast.Call):
             name = n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, 'id', None)
             if not touched(n): continue
-            if name == 'suppress' and n.args:
+            if name == 'suppress':
                 add(n, 'suppress', *src.span(n), code(n.func) + '()')
                 without(n, 'suppress without its type', n.args, lambda rest: code(n.func) + '(' + ', '.join(code(e) for e in rest) + ')')
             elif isinstance(n.func, ast.Attribute) and name in NORMAL: add(n, '.' + name + '()', *src.span(n), code(n.func.value))
@@ -172,7 +167,7 @@ def mutants_of(rel, text, lines):
         elif isinstance(n, ast.Return) and n.value is not None and touched(n, n.value): returns.append(n)
     for n in returns:
         a, b = src.span(n.value)
-        if not (isinstance(n.value, ast.Constant) and n.value.value is None) and not any(a <= m['start'] and m['end'] <= b for m in out): add(n.value, 'return', a, b, 'None')
+        if not any(a <= m['start'] and m['end'] <= b for m in out): add(n.value, 'return', a, b, 'None')      # `return None` is that already: add() drops it
     seen, uniq = set(), []
     for m in sorted(out, key=lambda m: (m['line'], m['start'], m['kind'])):
         if (m['start'], m['end'], m['text']) not in seen: seen.add((m['start'], m['end'], m['text'])); uniq.append(m)
@@ -259,7 +254,8 @@ def launch_one(api, o, ctx, mode, check, part, price, again=False):
 
 def price_of(api, o, mode, jobs):
     """refused before the first launch when there are too many jobs or the part's worst case is over the cap"""
-    if len(jobs) > MAX_JOBS: raise cc.NoVerdict(f'REFUSED: {len(jobs)} {mode} jobs is over the {MAX_JOBS} machines one part may use. No job of this part was launched.')
+    most = GUARD_JOBS if mode == 'guards' else MAX_JOBS
+    if len(jobs) > most: raise cc.NoVerdict(f'REFUSED: {len(jobs)} {mode} jobs is over the {most} machines one part may use. No job of this part was launched.')
     timeout = cc.TIMEOUT[mode]; price_h, est, worst = cc.cost_of(api, mode, o.flavor, timeout)
     if worst * len(jobs) > cc.JOB_CAP_USD: raise cc.NoVerdict(f'REFUSED: worst case ${worst * len(jobs):.2f} for {len(jobs)} {mode} jobs is over the ${cc.JOB_CAP_USD:.2f} a part may cost. No job of this part was launched.')
     return price_h, est, timeout
@@ -322,7 +318,7 @@ def mine(sha, prefix):
 def money(sha, prefix):
     """-> (estimate, actual so far, jobs, is a cost still to come) of this commit's jobs whose check name starts with prefix: the run records of jobs that exist, or may
     (a lost reply). A launch the hub refused or an upload that failed made no job and is not counted."""
-    rs = [r for r in mine(sha, prefix) if r.get('stage') != 'NEVER_LAUNCHED' and (r.get('job_id') or r.get('launching'))]
+    rs = [r for r in mine(sha, prefix) if r.get('job_id') or r.get('launching')]      # a NEVER_LAUNCHED record has neither
     return round(sum(r['est'] for r in rs), 4), round(sum(r.get('actual_usd') or 0 for r in rs), 4), len(rs), any(r.get('actual_usd') is None for r in rs)
 
 
@@ -398,7 +394,7 @@ def write_table(ctx, table, notes, state):
 def part_guards(api, o, ctx):
     rows, notes = ctx['rows'], ctx['notes']; what = f'guard-removal table ({len(rows)} edits)'
     send = [m for m in rows if m['tests']]
-    n = min(MAX_JOBS, math.ceil(len(send) / ctx['rows_per_job']))
+    n = min(GUARD_JOBS, math.ceil(len(send) / ctx['rows_per_job']))
     lacking = lambda p, res: not {m['i'] for m in p['rows']} <= {r['i'] for r in res.get('rows') or [] if r['end'] in ('RED', 'STILL GREEN', 'ESCAPE')}
     results, running, broken = run_jobs(api, o, ctx, 'guards', [(f'guards-{k + 1}of{n}', dict(rows=send[k::n])) for k in range(n)], lacking)
     if running: return part('b', what, 'RUNNING', '; '.join([f'{len(running)} of {n} jobs still running ({", ".join(running)})', *broken[-1:]]))
