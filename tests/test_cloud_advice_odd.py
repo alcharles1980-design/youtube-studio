@@ -45,6 +45,7 @@ def test_no_odd_answer_about_a_job_closes_its_record_or_sends_the_reader_to_laun
         expect(('add --again' in out) == (odd == '404') and 'Traceback' not in out and 'AttributeError' not in out, f'{what}: {out[-500:]}')
     R = Repo(); a = ('pictures', f'content/{NAME}'); R.set('result', 'none'); rc, out = R.run(*a); what = 'the result file of a completed job is "not found" once'
     expect(rc == 2 and 'Run the same command again' in out and len(R.jobs()) == 1 and R.records()[0]['state'] == 'open', f'{what}: read again before paying, and nothing closed: rc {rc}: {out[-600:]}')
+    follow(R, what, a, False, rc, out, 1, 1, [])      # every line of this message is one the reader of advice knows
     hub_word(R, 'result', None); rc, out = R.run(*a); rec = R.records()[0]
     expect(rc == 0 and len(R.jobs()) == 1 and (rec['stage'], rec['fetched']) == ('COMPLETED', True) and not [k for k in rec if k.endswith('_since')], f'{what}, then found: rc {rc}, {rec["stage"]} {rec["fetched"]}: {out[-300:]}')
     R = Repo(); R.set('result', 'none'); R.run(*a); aged(R, 910); rc, out = R.run(*a); rec = R.records()[0]
@@ -166,7 +167,7 @@ def test_the_line_reader_places_every_line_or_says_it_cannot():
     lost = 'the reply to the launch was lost: run the same command again, it adopts the job (a job that has already failed is then tried once more: read its log first)'
     for line, want in ((lost, ['same']), ('  Run the same command again without --again.', ['plain']), ('No new run was started by this call: once that has shown where things stand, add --again for one.', ['add']),
                        ('fetch its results; to pay for it again on purpose add --again', ['add', 'plain']), ('Fix the cause, then add --again to launch a new one.', ['add']),
-                       ('PASS: tests-a of commit 0123abcd (job 1, 60 s in the job, $0.0100)', []), ('run repochecks-check-20261224T000000-abcdef stays open: its ACTUAL row is not written yet (python3 pipeline/paidjob.py reconcile)', []),
+                       ('PASS: tests-a of commit 0123abcd (job 1, 60 s in the job, $0.0100)', []), ('run cloudcase-check-20261224T000000-abcdef (job 000000000000000000000001, COMPLETED) left no result. Last job log lines:', []), ('run repochecks-check-20261224T000000-abcdef stays open: its ACTUAL row is not written yet (python3 pipeline/paidjob.py reconcile)', []),
                        ('NOTE: this --again call started no new run for tests-a: the run already out had not ended when it asked, and what is shown is that run\'s result. Add --again for a new one.', ['add']), ('a line nobody wrote a rule for', ['unknown']), ('then retry it', ['unknown']),
                        ('add --again, or else run it again tomorrow', ['unknown', 'add']), ('Run the same command again, and after that again', ['unknown', 'same'])):
         got = [d for d, _ in T.advice(line)]; expect(got == want, f'{line!r}: {got}, not {want}')
