@@ -53,10 +53,12 @@ with tempfile.TemporaryDirectory() as tmp:
     # the secret scan reads every held file, whatever its name (25 Dec 2026: a space or a non-ASCII letter in the name hid a key from it)
     key = 'AIza' + 'x' * 35      # made at run time: the shape of a key, and not one
     for nm in ('zz my notes.md', 'zz-caf\u00e9.md'): write(case / nm, key + '\n')
+    subprocess.run(['git', 'add', '--', str(case / 'zz my notes.md'), str(case / 'zz-caf\u00e9.md')], cwd=clone, check=True)      # the scan reads TRACKED files
     rc, out = run(clone, 'tests/check_repo.py', '--fast', '--no-tests')
     for nm in ('zz my notes.md', 'zz-caf\u00e9.md'):
         if f'key-shaped string in content/2099-01-01-case/{nm}' not in out: fails.append(f'the secret scan did not read the file {nm!r} (exit {rc}):\n' + out[-500:])
-        (case / nm).unlink()
+        subprocess.run(['git', 'rm', '-qf', '--', str(case / nm)], cwd=clone, check=True)
+        case.mkdir(exist_ok=True)
     rc, out = run(clone, 'tests/test_machinery_deps.py')
     if rc == 0 or 'notarealmodule_xyz' not in out: fails.append(f'test_machinery_deps.py did not catch an unlisted import in an unignored new script (exit {rc}):\n' + out[-500:])
 
