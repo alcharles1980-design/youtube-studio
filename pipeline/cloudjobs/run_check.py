@@ -2,7 +2,7 @@
 checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch), and uploads result.json + log.txt (+ the pictures pack) to the
 private dataset under checks/<commit>/<check>/. It exits 0 whenever result.json was uploaded (pass or fail is IN the file). The token is taken out of the environment before any
 repo code runs; only the media fetch and the upload get it. Env: SPEC (json), HF_TOKEN (secret)."""
-import json, os, pathlib, platform, random, re, signal, subprocess, sys, time
+import json, os, pathlib, platform, random, re, shlex, signal, subprocess, sys, time
 
 # suite and tests copy the GitHub runner (ubuntu-latest = ubuntu-26.04, image 20261214.36): what it has preinstalled, and nothing that validate.yml installs for itself.
 RUNNER_APT = ['git', 'curl', 'wget', 'ca-certificates', 'sudo', 'python3-venv', 'python3-pip', 'gh', 'unzip', 'zip', 'xz-utils', 'file', 'rsync', 'procps', 'psmisc', 'tzdata', 'openssh-client', 'fontconfig', 'fonts-dejavu-core']
@@ -124,12 +124,72 @@ def sweep(user):
     return n
 
 
-def tidy(run, repo):
-    """after every run of a test in the guard table: nothing left running, no compiled file of an edited module, the tree as the commit has it"""
-    sweep(run.user)
-    p = subprocess.run('find . -name __pycache__ -prune -exec rm -rf {} + && git -c safe.directory=* checkout -q -- . && git -c safe.directory=* clean -fdxq', shell=True, cwd=repo,
-                       capture_output=True, text=True, env=run.env, **(dict(user=run.user, group=run.user, extra_groups=[]) if run.user else {}))
-    if p.returncode: raise RuntimeError(f'the copy could not be put back after a guard row (exit {p.returncode}): {p.stderr[-200:]}')
+def shell(run, cmd, cwd=None):
+    """a command of the job's own housekeeping, AS the test user (root must not leave files the tests cannot write) -> (exit code, output, errors)"""
+    p = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True, env=run.env, **(dict(user=run.user, group=run.user, extra_groups=[]) if run.user else {}))
+    return p.returncode, p.stdout, p.stderr
+
+
+class Rows:
+    """Where the guard table runs a test: every run gets a clean copy of the commit's work tree with its own HOME and TMPDIR, always at the same path. The copy the job cloned is
+    never edited; after each run it is checked to be as it was (git status, and no new name in .git), and what the run left in /tmp or running is removed."""
+    def __init__(self, run, repo):
+        self.run, self.repo = run, repo
+        self.place = repo.parent / 'row'; self.home0 = repo.parent / 'home0'
+        self.home = pathlib.Path(run.env['HOME']) if run.user else None
+        if self.home: self.must(f'rm -rf "{self.home0}" && cp -a "{self.home}/." "{self.home0}"')      # HOME as the job's setup left it
+        self.before = self.state()
+
+    def must(self, cmd, cwd=None):
+        rc, out, err = shell(self.run, cmd, cwd)
+        if rc: raise RuntimeError(f'a clean copy could not be made or checked (exit {rc}): {err[-200:]}')
+        return out
+
+    def state(self):
+        return self.must('git -c safe.directory=* status --porcelain --ignored --untracked-files=all && ls -A .git', self.repo)
+
+    def fresh(self):
+        d = self.place; src = self.repo
+        self.must(f'chmod -R u+w "{d}" 2>/dev/null; rm -rf "{d}" && mkdir -p "{d}/repo/.git" "{d}/tmp" "{d}/home" && '
+                  f'tar -C "{src}" --exclude=./.git/objects -cf - . | tar -C "{d}/repo" -xf - && '
+                  f'{{ cp -al "{src}/.git/objects" "{d}/repo/.git/objects" 2>/dev/null || {{ rm -rf "{d}/repo/.git/objects" && cp -a "{src}/.git/objects" "{d}/repo/.git/objects"; }}; }}')
+        if self.home: self.must(f'cp -a "{self.home0}/." "{d}/home"')
+        return d / 'repo'
+
+    def env(self, env):
+        return dict(env, HOME=str(self.place / 'home'), TMPDIR=str(self.place / 'tmp'), PYTHONDONTWRITEBYTECODE='1')
+
+    def test(self, t, limit, row=None):
+        """one run of test file t, on the commit as it is or with the one edit of `row` -> (exit code, output, seconds, cut by the job's end)"""
+        copy = self.fresh(); tmp0 = set(os.listdir('/tmp')) if self.run.user else set()
+        if row:
+            f = copy / row['file']; raw = f.read_bytes(); f.write_bytes(raw[:row['start']] + row['text'].encode() + raw[row['end']:])
+        t0 = time.time()
+        try: rc, out = self.run.sh(['python3', '-B', t], cwd=copy, limit=limit, env=self.env(self.run.env), user=self.run.user); cut = self.run.deadline - time.time() < 5
+        except OSError as e: rc, out, cut = 98, f'{type(e).__name__}: {e}', False
+        secs = time.time() - t0
+        sweep(self.run.user)
+        if self.run.user:
+            left = sorted(set(os.listdir('/tmp')) - tmp0)
+            if left: shell(self.run, 'rm -rf ' + ' '.join(shlex.quote('/tmp/' + n) for n in left))
+        now = self.state()
+        if now != self.before: raise RuntimeError(f'the cloned copy is not as it was after a run of {t}: {now[-200:]}')
+        return rc, out, secs, cut
+
+
+def edit_broke(out, row):
+    """did the edit itself break the program (not a test catching what it took out)? A name the edited statement would have bound is missing, or the edited file cannot be read."""
+    lines = out.split('\n')
+    for k in range(len(lines) - 1, -1, -1):
+        m = re.match(r'(NameError|UnboundLocalError|SyntaxError|IndentationError|ImportError|ModuleNotFoundError)\b(.*)', lines[k])
+        if not m: continue
+        kind, rest = m.groups()
+        if kind in ('SyntaxError', 'IndentationError'):
+            at = next((l for l in reversed(lines[:k]) if l.startswith('  File "')), '')
+            return row['file'] in at and ', in ' not in at      # the reader's own complaint names no function
+        name = re.search(r"(?:name|variable|cannot import name) '(\w+)'", rest)
+        return bool(name) and name.group(1) in [*row.get('binds', []), *(['__import__'] if '__import__' in row['text'] else [])]
+    return False
 
 
 def root_listing(at='/'):
@@ -138,62 +198,82 @@ def root_listing(at='/'):
     except OSError: return None
 
 
-def row_verdict(rc, out, cut):
-    """one run of a test against an edited file -> (result, why). RED only for a test that ran and failed, or ran past its own limit."""
+def row_verdict(rc, out, cut, row=None):
+    """one run of a test against an edited file -> (result, why). RED only for a test that ran and failed, or ran past its own limit, and not because the edit broke the program."""
     if rc == 0: return 'STILL GREEN', ''
     if rc == 98: return 'UNKNOWN (98)', 'the test could not be started: ' + out[:120]
     if rc is None: return ('NOT RUN', 'the job reached its own time limit during this row') if cut else ('RED', 'time limit: the test did not end')
+    if row and edit_broke(out, row): return 'EDIT INVALID', 'the edit itself broke the program, a fault of the generator: ' + next((l for l in reversed(out.split('\n')) if 'Error' in l), '')[:120]
     return 'RED', ([l.strip() for l in out.split('\n') if re.match(r'\s*(FAIL|not ok)\b|.*(FAILED|AssertionError)', l)] or [f'exit {rc}'])[0][:160]
 
 
 def run_guards(run, repo, spec, root='/'):
-    """the guard-removal table: each row is one edit that takes one decision out of a file (made from the diff by cloud_gate.py). The edit is applied, the row's tests are run until
-    one goes red, the file is put back. -> rows [{i, end, test, why, seconds}]. A test that is red on the unchanged commit is left out; a row with none left is a RUNNER ERROR."""
+    """the guard-removal table: each row is one edit made from the diff by cloud_gate.py. Every test the rows ask for runs on the unedited commit before the first row and again
+    after the last, and each row runs in its own clean copy. -> rows [{i, end, test, why, seconds}].
+      RED          a test green on the unedited commit both times went red with the edit, twice
+      STILL GREEN  every test of the row ran the edit and passed, and every one was green on the unedited commit both times
+      NO VERDICT   otherwise: a test of the row is not green unedited (it is never left out in silence), or red once and green once with the same edit
+      EDIT INVALID the edit broke the program itself. UNKNOWN (98), NOT RUN, ESCAPE: no answer, no time, something written into "/"."""
     try:
         import ctypes; ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)      # PR_SET_CHILD_SUBREAPER: orphans come to this process, which collects them (sweep)
     except Exception: pass
-    env = dict(run.env, PYTHONDONTWRITEBYTECODE='1'); base, rows, root0 = {}, [], root_listing(root)
+    where, root0, rows = Rows(run, repo), root_listing(root), []
+    tests = sorted({t for m in spec['rows'] for t in m['tests']}); before, took = {}, {}
+    for t in tests:
+        if run.deadline - time.time() < 60: before[t] = 'no time left to run it'; continue
+        rc, out, took[t], cut = where.test(t, TEST_LIMIT)
+        before[t] = '' if rc == 0 else 'cut by the job' if cut else f'exit {rc}: ' + ' / '.join(tail(out)[-2:])[:100]
+    after_needs = sum(took.values()) + 30      # kept for the second unedited run of every test
 
-    def once(t, limit):
-        t0 = time.time()
-        try: rc, out = run.sh(['python3', '-B', t], cwd=repo, limit=limit, env=env, user=run.user); cut = run.deadline - time.time() < 5
-        except OSError as e: rc, out, cut = 98, f'{type(e).__name__}: {e}', False
-        finally: tidy(run, repo)
-        return rc, out, time.time() - t0, cut
+    def of(t, m):
+        """one test against one edit -> (result, why); a RED is run again, and only two reds are a RED"""
+        limit = max(ROW_MIN_S, 3 * took[t])
+        rc, out, _, cut = where.test(t, limit, m); end, why = row_verdict(rc, out, cut, m)
+        if end != 'RED': return end, why
+        rc, out, _, cut = where.test(t, limit, m); again, _ = row_verdict(rc, out, cut, m)
+        if again == 'RED': return end, why
+        return (again, 'red once, then no answer') if again != 'STILL GREEN' else ('NO VERDICT', 'red once and green once with the same edit: ' + why[:80])
 
     for m in spec['rows']:
-        if run.deadline - time.time() < 60: break      # the rows left are NOT RUN: the gate gives no verdict for them
-        t0 = time.time(); path = repo / m['file']; raw = path.read_bytes(); new = raw[:m['start']] + m['text'].encode() + raw[m['end']:]
-        row = dict(i=m['i'], end='RUNNER ERROR', test='', why='no test of this row passes on the unchanged commit')
-        unsure = None      # a test that gave no answer for this row: then "no test went red" is not known
+        if run.deadline - time.time() < after_needs + 60: break      # the rows left are NOT RUN: the gate gives no verdict for them
+        t0 = time.time(); row = dict(i=m['i'], end='RUNNER ERROR', test='', why='no test was named for this row')
+        path = repo / m['file']; raw = path.read_bytes()
         try:
             if raw[m['start']:m['end']].decode()[:120] != m['was']: raise ValueError('the file is not the one the edit was made from')
-            compile(new, m['file'], 'exec')
+            compile(raw[:m['start']] + m['text'].encode() + raw[m['end']:], m['file'], 'exec')
         except (SyntaxError, ValueError) as e: row['why'] = f'the edit does not compile: {e}'[:160]
         else:
+            unsure, green = None, 0
             for t in m['tests']:
-                if t not in base:
-                    got = once(t, TEST_LIMIT)
-                    if got[0] == 98 or (got[0] is None and got[3]):      # not started, or cut by the job's end: nothing is known about this test, and it is not remembered
-                        end, why = row_verdict(got[0], got[1], got[3]); unsure = dict(end=end, why='on the unchanged commit: ' + why, test=t); continue
-                    base[t] = got
-                if base[t][0] != 0: continue
-                path.write_bytes(new)
-                try: rc, out, _, cut = once(t, max(ROW_MIN_S, 3 * base[t][2]))
-                finally: path.write_bytes(raw)
-                end, why = row_verdict(rc, out, cut)
+                if before[t]: continue
+                end, why = of(t, m)
                 if end == 'RED': row.update(end=end, why=why, test=t); unsure = None; break
-                if end == 'STILL GREEN': row.update(end=end, why='', test='')
-                else:
-                    unsure = dict(end=end, why=why, test=t)
-                    if end == 'NOT RUN': break
-            if unsure: row.update(unsure)
+                if end == 'STILL GREEN': green += 1; continue
+                unsure = dict(end=end, why=why, test=t)
+                if end == 'NOT RUN': break
+            if row['end'] != 'RED':
+                red = next((t for t in m['tests'] if before[t]), None)
+                if unsure: row.update(unsure)
+                elif red: row.update(end='NO VERDICT', why=f'this test is not green on the unedited commit ({before[red]})', test=red)
+                elif green: row.update(end='STILL GREEN', why='')
         now = root_listing(root)
         if now is None or root0 is None: row.update(end='UNKNOWN (98)', why='the listing of / could not be made: not an escape, the result of this row is unknown')
         elif now != root0: row.update(end='ESCAPE', why='the listing of / changed during this row: ' + ', '.join(sorted(set(now) ^ set(root0)))[:120])
         row['seconds'] = round(time.time() - t0, 1); rows.append(row)
         run.say(f"ROW {m['i']} {row['end']} {m['file']}:{m['line']} {m['kind']} [{row['test']}] {row['why']}"[:300])
         if row['end'] in ('ESCAPE', 'NOT RUN'): break
+
+    after = {}
+    for t in tests:
+        if before[t]: continue
+        if run.deadline - time.time() < 10: after[t] = 'no time left to run it'; continue
+        rc, out, _, cut = where.test(t, min(TEST_LIMIT, max(ROW_MIN_S, 3 * took[t])))
+        after[t] = '' if rc == 0 else 'cut by the job' if cut else f'exit {rc}'
+    by = {m['i']: m['tests'] for m in spec['rows']}
+    for row in rows:
+        if row['end'] not in ('RED', 'STILL GREEN'): continue
+        for t in [row['test']] if row['end'] == 'RED' else by[row['i']]:
+            if after.get(t): row.update(end='NO VERDICT', why=f'this test was not green on the unedited commit after the rows ({after[t]})', test=t); run.say(f"ROW {row['i']} {row['end']} {row['why']}"[:300])
     run.steps.append(dict(name=f"guard rows: {len(rows)} of {len(spec['rows'])}", rc=0, ok=len(rows) == len(spec['rows']), seconds=round(sum(r['seconds'] for r in rows), 1), failing=[]))
     return rows
 

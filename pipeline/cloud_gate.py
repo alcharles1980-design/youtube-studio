@@ -1,41 +1,43 @@
 #!/usr/bin/env python3
 """cloud_gate.py: ONE verdict for one PUSHED commit before it goes to review, from Hugging Face 8-CPU machines side by side (docs/CLOUD_GATE.md; Albert, 24 Dec 2026).
 
-  python3 pipeline/cloud_gate.py <commit>      [--wait S: poll up to S seconds, default 480]  [--flavor F, default cpu-upgrade]  [--again]
+  python3 pipeline/cloud_gate.py <commit>      [--wait S: poll up to S seconds, default 480]  [--flavor F, default cpu-upgrade]  [--guard-flavor F, default cpu-basic]  [--again]
+  python3 pipeline/cloud_gate.py <commit> --plan        what the first run would launch and cost; launches and writes nothing
 
   a  the full test suite, split over machines        cloud_checks.py's own suite: same jobs, same records, never a second launcher
-  b  the guard-removal table                         every decision the commit's diff against main adds or touches in pipeline/ and scripts/ Python is taken out, one
-                                                     edit at a time (made from the diff, never by hand), and the tests that should catch it are run. A removal no test
+  b  the guard-removal table                         every statement the commit's diff against main adds or changes in pipeline/ and scripts/ Python is taken out or forced
+                                                     (pipeline/guard_edits.py, made from the diff, never by hand), and the tests that cover its file are run. A removal no test
                                                      catches FAILS the gate unless tests/guard_excused.json of the commit says why it changes nothing.
   d  every test file the diff adds or changes, run 10 times     a run that fails some of the time is FLAKY, a run past 300 s is SLOW: both fail, with the times
   c  forced failures of outside calls, e  fresh clone, f  static rules: version 2, not built (PARTS below is where they go)
 
 Exit, as cloud_checks.py: 0 passed, 1 failed, 2 no verdict, 3 still running: run the SAME command again (it only polls; nothing is launched twice).
---again, as in cloud_checks.py, pays again on purpose, only for a part whose job broke and so gave no verdict. Run it once; then poll WITHOUT it.
-The first run of a commit writes its run record (in the git folder, ys_gate_runs/<commit>.json): the base, the edits, the CI setup and the job program with its sha256.
-Every later run of that commit uses those, so neither a merge to main nor a later edit of the program launches or pays for anything again.
+--again pays on purpose for what has no verdict: part b and d get NEW jobs for just the rows and files left over (the suite, as in cloud_checks.py: every shard).
+What has failed stays failed: it is written into the run record, and no later run takes it away.
+The first run of a commit writes its run record (in the git folder, ys_gate_runs/<commit>.json): everything that decides a launch (base, edits, CI setup, job program with its
+sha256, machine types, image, boot line, and every job with its key). Every later run uses it, so neither a merge to main nor a later edit of the program, its limits or this
+file launches or pays for anything again. A fresh clone has no record: it plans anew, adopts the jobs whose keys match, and takes the newest job of a key by the job's own time.
 Nothing depends on this process staying alive: every job is a pipeline/paidjob.py run record (kind 'check', the test line) and a Hugging Face job found again by its key.
-Each job has a timeout; each part's worst case is under $0.50. Run it from a work copy whose gate program files are committed: it refuses otherwise. The estimated and the actual cost are printed with the verdict."""
-import argparse, ast, contextlib, hashlib, io, json, math, os, pathlib, re, statistics, sys, time, types
+Each job has a timeout; the jobs of one try of a part are under $0.50 at worst. Run it from a work copy whose gate program files are committed: it refuses otherwise."""
+import argparse, contextlib, hashlib, io, json, os, pathlib, re, statistics, sys, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
-import cloud_checks as cc, paidjob
+import cloud_checks as cc, paidjob, guard_edits
 
 REPEAT = 10            # part d: runs of each added or changed test file
 SLOW_S = 300           # part d: a single run longer than this, on the job's machine (2 to 3 times slower than GitHub's), is SLOW
-ROWS_PER_JOB = 13      # part b: edits one machine takes (about 10 minutes, measured 25 Dec 2026: 33 edits, 29.5 min); more edits = more machines, up to
-GUARD_JOBS = 40        # machines the guard table may use: at the guards timeout their worst case is $0.48
-MAX_JOBS = 16          # machines any other part may use
-MAX_TESTS = 8          # part b: test files tried for one edit
+GUARD_JOBS = 40        # machines the guard table may use (guard_edits.pack fills them by expected seconds)
+GUARD_FLAVOR = 'cpu-basic'      # part b runs one test at a time: two CPUs are enough, at a third of the price of eight
+MAX_JOBS = 16          # machines part d may use
+AGAIN_MAX = 3          # how often --again adds new jobs for what has no verdict
 CODE = ('pipeline/', 'scripts/')      # part b reads Python here (shell guards: version 2)
 EXCUSED = 'tests/guard_excused.json'
-NORMAL = ('strip', 'lower', 'lstrip', 'rstrip', 'split')
 V2 = (('c', 'forced failures of outside calls'), ('e', 'fresh clone'), ('f', 'static rules'))
 STATE = {0: 'PASS', 1: 'FAIL', 2: 'NO VERDICT', 3: 'RUNNING'}
 POLL = 45
 # the files a job's key is made from: with an edit of one of them not committed, every job would be keyed anew and paid for a second time (25 Dec 2026: 16 jobs)
-PROGRAM = ('pipeline/cloud_gate.py', 'pipeline/cloud_checks.py', 'pipeline/cloudjobs/run_check.py', 'pipeline/paidjob.py')
+PROGRAM = ('pipeline/cloud_gate.py', 'pipeline/guard_edits.py', 'pipeline/cloud_checks.py', 'pipeline/cloudjobs/run_check.py', 'pipeline/paidjob.py')
 
 
 def git_out(*a):
@@ -67,135 +69,28 @@ def added_lines(base, sha, rel):
     return lines
 
 
-class Src:
-    def __init__(self, text): self.lines = [l.encode() for l in text.split('\n')]
-    def off(self, line, col): return sum(len(l) + 1 for l in self.lines[:line - 1]) + col
-    def span(self, node): return self.off(node.lineno, node.col_offset), self.off(node.end_lineno, node.end_col_offset)
-
-
-OPS = {ast.Eq: '==', ast.NotEq: '!=', ast.Lt: '<', ast.LtE: '<=', ast.Gt: '>', ast.GtE: '>=', ast.Is: 'is', ast.IsNot: 'is not', ast.In: 'in', ast.NotIn: 'not in'}
-
-
-def mutants_of(rel, text, lines):
-    """-> [dict(file, line, kind, was, text, start, end)]: the edits for each decision whose own text holds a line of `lines`, found in the file's syntax tree. A test that runs
-    over several lines counts when any one of them is in `lines`.
-      if / elif, A if C else B,  the test becomes False (the guarded thing never happens) and, in a second edit, True (the guard is gone)
-        a match arm's guard
-      while                      the test becomes False
-      [... for x in y if C]      the filter becomes True
-      a match arm with no guard  gets `if False`
-      a or b / a and b, any      in a test: each member in turn becomes False (of an or) or True (of an and), at any depth, also under `not`
-        depth                    elsewhere (x = a or b): each operand in turn is left out
-      a < b < c                  each link of the chain in turn is left out
-      assert                     becomes `pass`
-      suppress(X, Y)             becomes suppress() (nothing is suppressed), and each of X, Y in turn is left out
-      except X:                  X becomes an error nobody raises; except (A, B): also each of A, B in turn is left out
-      raise ... / sys.exit(...)  as a statement of its own becomes `pass`
-      a compare (==, <, in ...)  that is not itself a test or a member of one is negated
-      x.strip() .lower() .lstrip() .rstrip() .split()   becomes x
-      d.get(k, default)          becomes d.get(k)
-      return <value>             with none of the above inside the value becomes `return None`
-    A def, an import, a constant, a plain assignment and a comment decide nothing and get no edit."""
-    tree, src, raw, out = ast.parse(text), Src(text), text.encode(), []
-    parent = {c: p for p in ast.walk(tree) for c in ast.iter_child_nodes(p)}
-
-    def touched(head, tail=None): return not lines.isdisjoint(range(head.lineno, (tail or head).end_lineno + 1))
-    code = lambda node: raw[slice(*src.span(node))].decode()
-
-    def tested(n):      # n is a condition, or a member of one: the edit of that condition covers it, so a compare there is not also negated
-        while n in parent:
-            p = parent[n]
-            if n is getattr(p, 'test', None) or n is getattr(p, 'guard', None) or (isinstance(p, ast.comprehension) and n in p.ifs): return True
-            n = p if isinstance(p, ast.BoolOp) or isinstance(getattr(p, 'op', None), ast.Not) else None
-
-    def add(node, kind, a, b, now):
-        was = raw[a:b].decode()
-        if was != now: out.append(dict(file=rel, line=node.lineno, kind=kind, was=was[:120], text=now, start=a, end=b))
-
-    def both(test, kind):
-        add(test, kind, *src.span(test), 'False'); add(test, kind + ', always taken', *src.span(test), 'True')
-
-    def without(node, kind, items, render):      # one edit for each item left out
-        for k, item in enumerate(items):
-            rest = items[:k] + items[k + 1:]
-            if rest: add(node, f'{kind} {k + 1}', *src.span(node), render(rest))
-    returns = []
-    for n in ast.walk(tree):
-        if isinstance(n, ast.comprehension):
-            for t in n.ifs:
-                if touched(t): add(t, 'filter of a comprehension', *src.span(t), 'True')
-        elif isinstance(n, ast.match_case):
-            if n.guard is not None:
-                if touched(n.guard): both(n.guard, 'guard of a match arm')
-            elif touched(n.pattern): add(n.pattern, 'match arm', *src.span(n.pattern), code(n.pattern) + ' if False')
-        elif isinstance(n, ast.If):
-            if touched(n, n.test): both(n.test, 'if')
-        elif isinstance(n, ast.While):
-            if touched(n, n.test): add(n.test, 'while', *src.span(n.test), 'False')
-        elif isinstance(n, ast.IfExp):
-            if touched(n.test): both(n.test, 'A if C else B')
-        elif isinstance(n, ast.Assert):
-            if touched(n): add(n, 'assert', *src.span(n), 'pass')
-        elif isinstance(n, ast.ExceptHandler) and n.type is not None:
-            if touched(n, n.type):
-                add(n.type, 'except', *src.span(n.type), 'KeyboardInterrupt' if 'ZeroDivisionError' in code(n.type) else 'ZeroDivisionError')
-                if isinstance(n.type, ast.Tuple): without(n.type, 'except without its type', n.type.elts, lambda rest: '(' + ''.join(code(e) + ', ' for e in rest).rstrip() + ')')
-        elif isinstance(n, ast.Raise) or (isinstance(n, ast.Expr) and isinstance(n.value, ast.Call) and ast.unparse(n.value.func) == 'sys.exit'):
-            p = parent.get(n)
-            if touched(n) and not (isinstance(p, (ast.If, ast.ExceptHandler)) and p.lineno == n.lineno): add(n, 'raise / exit', *src.span(n), 'pass')
-        elif isinstance(n, ast.BoolOp):
-            if not touched(n): continue
-            word = 'or' if isinstance(n.op, ast.Or) else 'and'
-            if tested(n):
-                for v in n.values: add(v, 'one condition of an ' + word, *src.span(v), 'False' if word == 'or' else 'True')
-            else: without(n, word + ' without operand', n.values, lambda rest: '(' + f' {word} '.join(f'({code(v)})' for v in rest) + ')')
-        elif isinstance(n, ast.Compare):
-            if not touched(n): continue
-            sides = [n.left, *n.comparators]      # a single compare has one link, so nothing to leave out
-            links = [f'(({code(sides[k])}) {OPS[type(op)]} ({code(sides[k + 1])}))' for k, op in enumerate(n.ops)]
-            without(n, 'chain without its link', links, lambda rest: '(' + ' and '.join(rest) + ')')
-            if not tested(n): add(n, 'compare', *src.span(n), '(not (' + code(n) + '))')
-        elif isinstance(n, ast.Call):
-            name = n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, 'id', None)
-            if not touched(n): continue
-            if name == 'suppress':
-                add(n, 'suppress', *src.span(n), code(n.func) + '()')
-                without(n, 'suppress without its type', n.args, lambda rest: code(n.func) + '(' + ', '.join(code(e) for e in rest) + ')')
-            elif isinstance(n.func, ast.Attribute) and name in NORMAL: add(n, '.' + name + '()', *src.span(n), code(n.func.value))
-            elif isinstance(n.func, ast.Attribute) and name == 'get' and len(n.args) == 2 and not n.keywords:
-                add(n, '.get default', src.span(n.args[0])[1], src.span(n.args[1])[1], '')
-        elif isinstance(n, ast.Return) and n.value is not None and touched(n, n.value): returns.append(n)
-    for n in returns:
-        a, b = src.span(n.value)
-        if not any(a <= m['start'] and m['end'] <= b for m in out): add(n.value, 'return', a, b, 'None')      # `return None` is that already: add() drops it
-    seen, uniq = set(), []
-    for m in sorted(out, key=lambda m: (m['line'], m['start'], m['kind'])):
-        if (m['start'], m['end'], m['text']) not in seen: seen.add((m['start'], m['end'], m['text'])); uniq.append(m)
-    return uniq
-
-
-def tests_for(sha, rel, changed):
-    """the test files that should catch an edit of `rel`: those naming its module, the ones this commit adds or changes first, then the commit's other new tests"""
-    stem = pathlib.PurePosixPath(rel).stem
-    r = cc.git('grep', '-l', '-w', '-F', '-e', stem, sha, '--', 'tests')
-    naming = sorted(f for f in (l.partition(':')[2] for l in r.stdout.splitlines()) if cc.re.fullmatch(r'tests/test_\w+\.py', f))
-    order = [t for t in changed if t in naming] + [t for t in naming if t not in changed] + [t for t in changed if t not in naming]
-    return order[:MAX_TESTS]
-
-
 def plan_rows(sha, base, files, changed):
-    """-> (rows for the guard table, notes): every edit of every changed Python file under CODE, each with its tests"""
-    rows, notes = [], []
+    """-> (rows for the guard table, notes, census): guard_edits' rows of every changed Python file under CODE, each with the tests that cover its file. The census counts what
+    became of every changed statement, and must add up to a count made on its own."""
+    rows, notes, census = [], [], dict.fromkeys(guard_edits.CENSUS, 0)
+    times = guard_edits.times_of(str(cc.ROOT), sha); sources = guard_edits.test_sources(str(cc.ROOT), sha)
     for rel in files:
         if not rel.startswith(CODE):
             if rel.endswith('.py') and not rel.startswith('tests/'): notes.append(f'not covered in version 1 (Python outside pipeline/ and scripts/): {rel}')
             continue
-        if not rel.endswith('.py'): notes.append(f'not covered in version 1 (not Python): {rel}'); continue
-        try: ms = mutants_of(rel, git_out('show', f'{sha}:{rel}'), added_lines(base, sha, rel))
+        if not rel.endswith('.py'):
+            if not rel.endswith('.json'): notes.append(f'not covered in version 1 (not Python): {rel}')
+            continue
+        try:
+            text = git_out('show', f'{sha}:{rel}'); lines = added_lines(base, sha, rel)
+            ms, seen = guard_edits.analyse(rel, text, lines); units = guard_edits.changed_units(text, lines)
         except SyntaxError as e: raise cc.NoVerdict(f'{rel} of commit {sha[:12]} is not Python that can be read ({e}). This run launched nothing.')
-        tests = tests_for(sha, rel, changed)
+        if sum(seen.values()) != units: raise cc.NoVerdict(f'REFUSED: the guard table lost count in {rel}: {units} changed statements, {sum(seen.values())} accounted for. A fault of the generator. This run launched nothing.')
+        for k, v in seen.items(): census[k] += v
+        tests, more = guard_edits.covering(sources, rel, changed, times)
+        if more and ms: notes.append(f'{rel}: {more} more test files cover it and are not asked (at most {guard_edits.MAX_TESTS}); a row they alone would catch shows as NOT HELD')
         rows += [dict(m, tests=tests) for m in ms]
-    return [dict(m, i=i) for i, m in enumerate(rows)], notes
+    return [dict(m, i=i) for i, m in enumerate(rows)], notes, census
 
 
 def excused_of(sha):
@@ -210,15 +105,15 @@ def excused_of(sha):
     return out
 
 
-# ---------- the run record of a commit: what its jobs are made from, fixed by the first run ----------
-RECORD = ('commit', 'base', 'files', 'tests', 'rows', 'notes', 'setup', 'source', 'source_sha256', 'rows_per_job', 'times', 'limit')
+# ---------- the run record of a commit: everything that decides a launch, fixed by the first run ----------
+RECORD = ('commit', 'base', 'files', 'tests', 'rows', 'notes', 'census', 'setup', 'source', 'source_sha256', 'times', 'limit', 'flavor', 'guard_flavor', 'image', 'boot', 'jobs', 'failed')
 
 
 def record_of(sha):
     return (cc.ROOT / git_out('rev-parse', '--git-common-dir').strip()).resolve() / 'ys_gate_runs' / f'{sha}.json'      # shared by every worktree, as the paid-job records are
 
 
-def plan_of(sha):
+def plan_of(sha, o):
     """-> the record of this commit, made now if there is none. Written under another name and then linked into place: never half a file, and of two first runs one wins."""
     source = cc.job_source()      # read BEFORE the check below: what is read here is what is committed
     edited = git_out('status', '--porcelain', '--', *PROGRAM)
@@ -227,38 +122,74 @@ def plan_of(sha):
     if not f.exists():
         base = base_of(sha); files = diff_files(base, sha)
         tests = [x for x in files if re.fullmatch(r'tests/test_\w+\.py', x)]
-        rows, notes = plan_rows(sha, base, files, tests)
-        plan = dict(commit=sha, base=base, files=files, tests=tests, rows=rows, notes=notes, setup=cc.ci_plan(sha)[0], source=source,
-                    source_sha256=hashlib.sha256(source.encode()).hexdigest(), rows_per_job=ROWS_PER_JOB, times=REPEAT, limit=SLOW_S)
+        rows, notes, census = plan_rows(sha, base, files, tests)
+        plan = dict(commit=sha, base=base, files=files, tests=tests, rows=rows, notes=notes, census=census, setup=cc.ci_plan(sha)[0], source=source,
+                    source_sha256=hashlib.sha256(source.encode()).hexdigest(), times=REPEAT, limit=SLOW_S, flavor=o.flavor, guard_flavor=o.guard_flavor, image=cc.CI_IMAGE, boot=cc.BOOT, jobs={}, failed={})
         f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_name(f'.{f.name}.{os.getpid()}.tmp'); tmp.write_text(json.dumps(plan))
         with contextlib.suppress(FileExistsError): os.link(tmp, f)
         tmp.unlink()
-    try:
-        plan = json.loads(f.read_text())
-        whole = all(k in plan for k in RECORD) and plan['commit'] == sha and hashlib.sha256(plan['source'].encode()).hexdigest() == plan['source_sha256']
-    except (ValueError, TypeError, AttributeError): whole = False
-    if not whole: raise cc.NoVerdict(f'REFUSED: the run record {f} is damaged. Look at the Hugging Face jobs, then delete the file (the next run plans the commit anew and may pay for jobs again). This run launched nothing.')
+    plan = read_record(sha)
     if plan['source'] != source: print(f"note: the jobs of this commit use the job program of its first run (sha256 {plan['source_sha256'][:12]}), not the one here. To judge it with the one here, delete {f}: every guards and repeat job is then paid again.")
+    if (plan['flavor'], plan['guard_flavor']) != (o.flavor, o.guard_flavor): print(f"note: the jobs of this commit keep the machines of its first run ({plan['flavor']}; guard table {plan['guard_flavor']})")
     return plan
 
 
+def read_record(sha):
+    f = record_of(sha)
+    try:
+        plan = json.loads(f.read_text())
+        whole = all(k in plan for k in RECORD) and plan['commit'] == sha and hashlib.sha256(plan['source'].encode()).hexdigest() == plan['source_sha256']
+    except (OSError, ValueError, TypeError, AttributeError): whole = False
+    if not whole: raise cc.NoVerdict(f'REFUSED: the run record {f} is damaged. Look at the Hugging Face jobs, then delete the file (the next run plans the commit anew and may pay for jobs again). This run launched nothing.')
+    return plan
+
+
+def update(ctx, change):
+    """one change of the run record, read and written under the paid-job lock, so two runs never drop each other's jobs or failures"""
+    with paidjob.locked():
+        plan = read_record(ctx['sha']); change(plan); paidjob.atomic(record_of(ctx['sha']), json.dumps(plan))
+    ctx['jobs'], ctx['failed'] = plan['jobs'], plan['failed']
+
+
+def remember(ctx, letter, found):
+    """a red run is a red run: what failed is written into the record, and no later run takes it away"""
+    new = {k: v for k, v in found.items() if k not in ctx['failed'].get(letter, {})}
+    if new: update(ctx, lambda p: p['failed'].setdefault(letter, {}).update(new))
+
+
 # ---------- the jobs of one part ----------
-def job_o(o, again): return types.SimpleNamespace(flavor=o.flavor, again=again)
+def job_of(api, ctx, check, mode, part, key_part, flavor, timeout, expected=None, round_=0):
+    """one job as the record keeps it, its key worked out once"""
+    price_h, est, _ = cc.cost_of(api, mode, flavor, timeout)
+    if expected: est = round(min(expected / 3600 * price_h, timeout / 3600 * price_h), 4)
+    return dict(check=check, mode=mode, part=part, key_part=key_part, flavor=flavor, timeout=timeout, price_h=price_h, est=est, round=round_, image=ctx['image'], boot=ctx['boot'],
+                key=paidjob.key_of(cc.KIND, ctx['sha'], check, key_part, ctx['image'], ctx['source'], ctx['boot']))
 
 
-def launch_one(api, o, ctx, mode, check, part, price, again=False):
-    price_h, est, timeout = price
-    part = dict(part, user='runner', setup=ctx['setup'])
-    return cc.launch_job(api, job_o(o, again), ctx['sha'], cc.REPO_VIDEO, check, part, part, mode, cc.CI_IMAGE, ctx['source'], price_h, est, timeout, ctx['branch'], ctx['url'])
+def guard_jobs(api, ctx, rows, round_):
+    times = guard_edits.times_of(str(cc.ROOT), ctx['sha'])
+    send = [m for m in rows if m['tests'] and m['text'] is not None]
+    try: packed = guard_edits.pack(send, times, GUARD_JOBS, thorough=bool(round_)) if send else []
+    except ValueError as e: raise cc.NoVerdict(f'{e} No job of this part was launched.')
+    word = f'r{round_}-' if round_ else ''; out = []
+    for k, j in enumerate(packed):
+        part = dict(rows=j['rows'], user='runner', setup=ctx['setup'])
+        out.append(job_of(api, ctx, f'guards-{word}{k + 1}of{len(packed)}', 'guards', part, part, ctx['guard_flavor'], j['timeout'], j['seconds'], round_))
+    return out
 
 
-def price_of(api, o, mode, jobs):
-    """refused before the first launch when there are too many jobs or the part's worst case is over the cap"""
-    most = GUARD_JOBS if mode == 'guards' else MAX_JOBS
-    if len(jobs) > most: raise cc.NoVerdict(f'REFUSED: {len(jobs)} {mode} jobs is over the {most} machines one part may use. No job of this part was launched.')
-    timeout = cc.TIMEOUT[mode]; price_h, est, worst = cc.cost_of(api, mode, o.flavor, timeout)
-    if worst * len(jobs) > cc.JOB_CAP_USD: raise cc.NoVerdict(f'REFUSED: worst case ${worst * len(jobs):.2f} for {len(jobs)} {mode} jobs is over the ${cc.JOB_CAP_USD:.2f} a part may cost. No job of this part was launched.')
-    return price_h, est, timeout
+def repeat_jobs(api, ctx, files, round_):
+    n = min(MAX_JOBS, len(files)); word = f'r{round_}-' if round_ else ''; out = []
+    for k in range(n):
+        part = dict(files=files[k::n], times=ctx['times'], limit=ctx['limit'], user='runner', setup=ctx['setup'])
+        out.append(job_of(api, ctx, f'repeat-{word}{k + 1}of{n}', 'repeat', part, part, ctx['flavor'], cc.TIMEOUT['repeat'], round_=round_))
+    return out
+
+
+def afford(api, letter, jobs):
+    """refused before the first launch when the worst case of these jobs is over what a part may cost"""
+    worst = sum(j['timeout'] / 3600 * j['price_h'] for j in jobs)
+    if worst > cc.JOB_CAP_USD: raise cc.NoVerdict(f'REFUSED: worst case ${worst:.2f} for {len(jobs)} {jobs[0]["mode"]} jobs is over the ${cc.JOB_CAP_USD:.2f} a part may cost. No job of this part was launched.')
 
 
 def said(e):
@@ -266,49 +197,63 @@ def said(e):
     return re.sub(r'Nothing was (uploaded or )?launched\.', 'That job was not launched.', str(e)).replace('\n', ' / ')
 
 
-def launch_part(api, o, ctx, mode, jobs):
-    """jobs: [(check name, spec part)] -> ([(record, check)] of those that exist, why the others do not or None). Adopted, never launched twice. A refusal is remembered for this
-    run: the next poll does not ask again, and it keeps the jobs already launched."""
-    if mode in ctx['launched']: return ctx['launched'][mode]
-    price = price_of(api, o, mode, jobs)
-    out, why, final = [], None, True
-    for check, part in jobs:
-        try: out.append((launch_one(api, o, ctx, mode, check, part, price), check))
-        except (cc.NoVerdict, paidjob.Stop) as e: why = f'{check} and any job after it: {said(e)[:220]}'; break
-        except Exception as e: why, final = f'{check} and any job after it: {type(e).__name__}: {str(e)[:160]} (it may exist; run the same command again: a job that exists is adopted)', False; break
-    if final: ctx['launched'][mode] = (out, why)
-    return out, why
+def launch(api, ctx, letter, jobs):
+    """every job of `jobs` not yet launched in this run -> why one is not, or None. Adopted, never launched twice. A refusal is remembered for this run: the next poll does not
+    ask again, and it keeps the jobs already launched. A second try that was refused leaves the record, so that no later run pays for it without --again."""
+    if letter in ctx['refused']: return ctx['refused'][letter]
+    todo = [j for j in jobs if j['check'] not in ctx['recs']]
+    if not todo: return None
+    afford(api, letter, todo)
+    for j in todo:
+        try:
+            ctx['recs'][j['check']] = cc.launch_job(api, types.SimpleNamespace(flavor=j['flavor'], again=False), ctx['sha'], cc.REPO_VIDEO, j['check'], j['part'], j['key_part'], j['mode'], j['image'],
+                                                    ctx['source'], j['price_h'], j['est'], j['timeout'], ctx['branch'], ctx['url'], key=j['key'], boot=j['boot'])
+        except (cc.NoVerdict, paidjob.Stop) as e:
+            ctx['refused'][letter] = why = f"{j['check']} and any job after it: {said(e)[:600]}"
+            drop = {x['check'] for x in todo if x['round'] and x['check'] not in ctx['recs'] and not any(i == f"{ctx['sha'][:12]}:{x['check']}" for r in mine(ctx['sha'], x['check']) if r.get('stage') != 'NEVER_LAUNCHED' for i in r['items'])}
+            if drop: update(ctx, lambda p: p['jobs'].__setitem__(letter, [x for x in p['jobs'][letter] if x['check'] not in drop]))
+            return why
+        except Exception as e: return f"{j['check']} and any job after it: {type(e).__name__}: {str(e)[:160]} (it may exist; run the same command again: a job that exists is adopted)"
+    return None
 
 
-def gather(api, sha, jobs):
-    """-> ({check: result}, [check still running], [why a job gave no result], {checks whose job ran to its end and left nothing to judge})"""
-    results, running, broken, dead = {}, [], [], set()
-    for rec, check in jobs:
-        done = cc.wait(api, rec, 0)
+def gather(api, sha, ctx, jobs):
+    """-> ({check: result}, [check still running], [why a job gave no result]). Of a job whose setup or program broke, only what had already failed is kept: that stands."""
+    results, running, broken = {}, [], []
+    for j in jobs:
+        check = j['check']
+        if check not in ctx['recs']: continue
+        done = cc.wait(api, ctx['recs'][check], 0)
         if done is None: running.append(check); continue
-        try: results[check] = cc.collect(api, done, check, sha)[0]
-        except cc.NoVerdict as e:
-            broken.append(f'{check}: {str(e).splitlines()[0][:200]}')
-            if 'left no result' in str(e): dead.add(check)      # not: a result that exists and could not be fetched
-        if check in results and results[check].get('error'): broken.append(f"{check}: {results[check].pop('error')}"); del results[check]; dead.add(check)
-    return results, running, broken, dead
-
-
-def run_jobs(api, o, ctx, mode, jobs, lacking):
-    """launch or adopt, then collect. With --again, a job that ended without a verdict (no result, a failed setup, or `lacking(part, result)`) is launched once more, once a run."""
-    out, why = launch_part(api, o, ctx, mode, jobs)
-    results, running, broken, dead = gather(api, ctx['sha'], out)
-    if o.again:
-        redo = [(check, part) for check, part in jobs if check not in ctx['again'] and (check in dead or (check in results and lacking(part, results[check])))]
-        for check, part in redo:
-            ctx['again'].add(check)
-            try: rec = launch_one(api, o, ctx, mode, check, part, price_of(api, o, mode, redo), again=True)
-            except (cc.NoVerdict, paidjob.Stop) as e: why = f'--again of {check}: {said(e)[:220]}'; break
-            out = [(rec if c == check else r, c) for r, c in out]
-        if redo:
-            ctx['launched'][mode] = (out, why); results, running, broken, dead = gather(api, ctx['sha'], out)
-    if why: broken.append(why)
+        try: res = cc.collect(api, done, check, sha)[0]
+        except cc.NoVerdict as e: broken.append(f'{check}: {str(e).splitlines()[0][:200]}'); continue
+        if res.get('error'):
+            broken.append(f"{check}: {res['error']}")
+            res = dict(res, steps=[s for s in res.get('steps') or [] if not s['ok']], rows=[r for r in res.get('rows') or [] if r['end'] in BAD_ROWS])
+        results[check] = res
     return results, running, broken
+
+
+def run_jobs(api, o, ctx, letter, plan, retry):
+    """plan() -> the jobs of the first try, made once and recorded. Launch or adopt, collect. With --again, what has no verdict (retry(results) -> what is left, and the jobs for
+    it) gets NEW jobs of their own names, added to the record before the launch: an earlier run is never launched again and never replaced."""
+    if letter not in ctx['jobs']:
+        jobs = plan()
+        update(ctx, lambda p: p['jobs'].setdefault(letter, jobs))
+    jobs = ctx['jobs'][letter]
+    why = launch(api, ctx, letter, jobs)
+    results, running, broken = gather(api, ctx['sha'], ctx, jobs)
+    if o.again and letter not in ctx['again'] and not running and not why:
+        round_ = 1 + max((j['round'] for j in jobs), default=0)
+        new = retry(results, round_)
+        if new and round_ > AGAIN_MAX: broken.insert(0, f'NO VERDICT after {AGAIN_MAX} more tries: another --again launches nothing. Fix the cause in a new commit.')
+        elif new:
+            ctx['again'].add(letter); afford(api, letter, new)
+            update(ctx, lambda p: p['jobs'][letter].extend(j for j in new if j['check'] not in {x['check'] for x in p['jobs'][letter]}))
+            why = launch(api, ctx, letter, new); jobs = ctx['jobs'][letter]
+            results, running, broken = gather(api, ctx['sha'], ctx, jobs)
+    if why: broken.append(why)
+    return jobs, results, running, broken
 
 
 def mine(sha, prefix):
@@ -316,20 +261,23 @@ def mine(sha, prefix):
 
 
 def money(sha, prefix):
-    """-> (estimate, actual so far, jobs, is a cost still to come) of this commit's jobs whose check name starts with prefix: the run records of jobs that exist, or may
-    (a lost reply). A launch the hub refused or an upload that failed made no job and is not counted."""
-    rs = [r for r in mine(sha, prefix) if r.get('job_id') or r.get('launching')]      # a NEVER_LAUNCHED record has neither
+    """-> (estimate, actual so far, jobs, is a cost still to come) of this commit's jobs whose check name starts with prefix: every run record but one that says no job was made
+    (NEVER_LAUNCHED), so what a human abandoned is counted as the ledger counts it"""
+    rs = [r for r in mine(sha, prefix) if r.get('stage') != 'NEVER_LAUNCHED']
     return round(sum(r['est'] for r in rs), 4), round(sum(r.get('actual_usd') or 0 for r in rs), 4), len(rs), any(r.get('actual_usd') is None for r in rs)
 
 
 def live(api, sha, prefix):
-    """the jobs of this part that are still running, whoever launched them and whatever happened to this part: they are asked about (which also books one that has ended)"""
+    """the jobs of this part that are still running, whoever launched them and whatever happened to this part: they are asked about (which also books one that has ended).
+    A launch that got no reply is running when the hub lists a job with its tag, or when the hub cannot be asked."""
     out = []
     for r in mine(sha, prefix):
-        if r.get('state') != 'open' or not r.get('job_id') or r.get('stage') in paidjob.TERMINAL: continue
-        name = f"{r['items'][0].partition(':')[2]} (job {r['job_id']})"
+        if r.get('state') != 'open' or r.get('stage') in paidjob.TERMINAL or not (r.get('job_id') or r.get('launching')): continue
+        name = f"{r['items'][0].partition(':')[2]} (job {r.get('job_id') or 'of a launch with no reply'})"
         try:
-            if cc.wait(api, r, 0) is None: out.append(name)
+            if not r.get('job_id'):
+                if list(api.list_jobs(labels={'ys_run': r['tag']})): out.append(name)
+            elif cc.wait(api, r, 0) is None: out.append(name)
         except Exception as e: out.append(f'{name}, state not known ({type(e).__name__})')
     return out
 
@@ -337,47 +285,92 @@ def live(api, sha, prefix):
 def part(letter, what, state, detail, seconds=None): return dict(part=letter, what=what, state=state, detail=detail, seconds=seconds)
 
 
-def slowest(results): return max((r['seconds'] for r in results.values()), default=None)
+def slowest(results): return max((r.get('seconds') or 0 for r in results.values()), default=None)
+
+
+def some(items, n): return '; '.join(items[:n]) + (f'; and {len(items) - n} more' if len(items) > n else '')
 
 
 # ---------- part a: the suite ----------
 def suite_once(api, o, ctx, again):
     buf = io.StringIO()
+    args = types.SimpleNamespace(commit=ctx['sha'], wait=0, again=again, timeout=0, flavor=ctx['flavor'], shards=0, source=ctx['source'], jobs=ctx['jobs'].get('a'))
     try:
-        with contextlib.redirect_stdout(buf): code = cc.suite_in_shards(api, types.SimpleNamespace(commit=ctx['sha'], wait=0, again=again, timeout=0, flavor=o.flavor, shards=0, source=ctx['source']))
+        with contextlib.redirect_stdout(buf): code = cc.suite_in_shards(api, args)
     finally: (ctx['out'] / 'suite.txt').write_text(buf.getvalue())      # also what it said before a refusal part-way
     return code, buf.getvalue()
 
 
 def part_suite(api, o, ctx):
-    if 'suite' in ctx['launched']: raise cc.NoVerdict(ctx['launched']['suite'])      # refused earlier in this run: not asked again
+    if 'a' in ctx['refused']: raise cc.NoVerdict(ctx['refused']['a'])      # refused earlier in this run: not asked again
+    if 'a' not in ctx['jobs']:
+        jobs = [job_of(api, ctx, j['check'], j['mode'], j['part'], j['key_part'], ctx['flavor'], cc.TIMEOUT['shard']) for j in cc.shard_jobs(ctx['sha'])]
+        update(ctx, lambda p: p['jobs'].setdefault('a', jobs))
     try:
         code, text = suite_once(api, o, ctx, False)
-        if code == 2 and o.again and 'suite' not in ctx['again'] and ('left no result' in text or 'NO VERDICT (setup failed' in text):
-            ctx['again'].add('suite'); code, text = suite_once(api, o, ctx, True)      # as `cloud_checks.py suite --again`: every shard of the suite is paid again
+        if code == 2 and o.again and 'a' not in ctx['again'] and ('left no result' in text or 'NO VERDICT (setup failed' in text):
+            ctx['again'].add('a'); code, text = suite_once(api, o, ctx, True)      # as `cloud_checks.py suite --again`: every shard of the suite is paid again
     except (cc.NoVerdict, paidjob.Stop) as e:
-        ctx['launched']['suite'] = said(e); raise cc.NoVerdict(said(e))
+        ctx['refused']['a'] = said(e)[:600]; raise cc.NoVerdict(said(e))
+    last = (text.splitlines() or [''])[-1][:200]
+    if code == 1: remember(ctx, 'a', {'suite': last})
+    red = ctx['failed'].get('a', {}).get('suite')
+    if red and code != 3: code, last = 1, red if code == 1 else f'an earlier run of this commit was red, and that stands: {red}'
     f = cc.ROOT / 'WORK/cloud_checks/checks' / ctx['sha'] / 'suite/result.json'
     secs = json.loads(f.read_text()).get('slowest_job_seconds') if code != 3 and f.exists() else None
-    return part('a', 'full test suite', STATE[code], (text.splitlines() or [''])[-1][:200], secs)
+    return part('a', 'full test suite', STATE[code], last, secs)
 
 
 # ---------- part b: the guard-removal table ----------
+BAD_ROWS = ('STILL GREEN', 'ESCAPE', 'EDIT INVALID')      # a row's failures: once seen they stand
+VERDICTS = ('RED',) + BAD_ROWS
+
+
+def row_results(rows, jobs, results, failed):
+    """{i: result} from every job of every try. In one try a row split over several jobs is RED when one of them caught it, STILL GREEN only when all of them ran it to the end
+    and none did. A failure of any try stands."""
+    out = {}
+    for m in rows:
+        tries = {}
+        for j in jobs:
+            if any(x['i'] == m['i'] for x in j['part']['rows']):
+                got = next((r for r in (results.get(j['check']) or {}).get('rows') or [] if r['i'] == m['i']), None)
+                tries.setdefault(j['round'], []).append(got)
+        said_ = []
+        for parts in tries.values():
+            have = [r for r in parts if r]; pick = lambda *ends: next((r for r in have if r['end'] in ends), None)
+            whole = len(have) == len(parts) and all(r['end'] == 'STILL GREEN' for r in have)
+            r = pick('ESCAPE', 'EDIT INVALID') or pick('RED') or (have[0] if whole else None) or next((r for r in have if r['end'] != 'STILL GREEN'), None)
+            if r: said_.append(r)
+        kept = failed.get(str(m['i']))
+        r = dict(i=m['i'], end=kept[0], test=kept[1], why=kept[2]) if kept else next((r for r in said_ if r['end'] in BAD_ROWS), None) or next((r for r in said_ if r['end'] == 'RED'), None) or (said_[-1] if said_ else None)
+        if r: out[m['i']] = r
+    return out
+
+
 def judge_rows(rows, got, excused):
-    """-> (state, [(row, result, why)]): RED holds; STILL GREEN fails unless excused; anything else is no verdict for that row, an ESCAPE fails"""
+    """-> (state, [(row, result, why)]): RED holds; STILL GREEN and NOT COVERED fail unless excused; EDIT INVALID (the edit, not a test, broke the program) and ESCAPE fail;
+    anything else is no verdict for that row"""
     table, bad, unknown, seen = [], 0, 0, {}
     for m in rows:
         where = (m['file'], m['kind'], m['was'], m['line']); n = seen[where] = seen.get(where, 0) + 1
-        r = got.get(m['i']) or (dict(end='STILL GREEN', why='no test file names this module', test='') if not m['tests'] else dict(end='NOT RUN', why='its job gave no result for this row', test=''))
+        if m.get('text', '') is None: r = dict(end='NOT COVERED', why='no edit of this statement keeps the program valid: nothing shows that a test holds it', test='')
+        else: r = got.get(m['i']) or (dict(end='STILL GREEN', why='no test file names this module', test='') if not m['tests'] else dict(end='NOT RUN', why='its job gave no result for this row', test=''))
         end, why = r['end'], r['why']
-        if end == 'STILL GREEN':
+        if end in ('STILL GREEN', 'NOT COVERED'):
             reason = excused.get((*where, n))
             if reason: end, why = 'excused', reason
-            else: end, bad, why = 'NOT HELD', bad + 1, why + (f' (to excuse it: line {m["line"]}, n {n})' if n > 1 else '')
-        elif end == 'ESCAPE': bad += 1
+            else: end, bad, why = 'NOT HELD' if end == 'STILL GREEN' else end, bad + 1, why + (f' (to excuse it: line {m["line"]}, n {n})' if n > 1 else '')
+        elif end in ('ESCAPE', 'EDIT INVALID'): bad += 1
         elif end != 'RED': unknown += 1
         table.append((m, end, f"{r['test']}: {why}" if r['test'] else why))
     return 'FAIL' if bad else 'NO VERDICT' if unknown else 'PASS', table
+
+
+def census_line(rows, census):
+    total = sum(census[k] for k in ('decision', 'removal', 'not_covered'))
+    return (f"{total} changed statements that do something: {census['decision']} with decision rows, {census['removal']} with a removal row, {census['not_covered']} NOT COVERED; "
+            f"{census['nothing']} with nothing to take out (docstring, pass, global, try:, a def without decorator or default); {len(rows)} rows")
 
 
 def write_table(ctx, table, notes, state):
@@ -385,32 +378,38 @@ def write_table(ctx, table, notes, state):
     count = {}
     for _, end, _ in table: count[end] = count.get(end, 0) + 1
     L = [f"# Guard-removal table, commit {ctx['sha']}", '', f"{state}: {len(table)} edits on the lines the diff against {ctx['base'][:12]} adds or changes: " + ', '.join(f'{v} {k}' for k, v in sorted(count.items())), '',
-         'Made from the diff by pipeline/cloud_gate.py (its `mutants_of` says what counts as a decision and what the one edit for each is). NOT HELD = no test went red with the decision taken out.', '']
+         census_line(ctx['rows'], ctx['census']), '',
+         'Made from the diff by pipeline/guard_edits.py. NOT HELD = no test went red with the statement or decision taken out.', '']
     L += [f'- {n}' for n in notes] + ([''] if notes else []) + ['| # | file:line | decision | was | edited to | result | test and why |', '|---|---|---|---|---|---|---|']
-    L += [f"| {m['i'] + 1} | {m['file']}:{m['line']} | {m['kind']} | {cell(m['was'])} | {cell(m['text'] or '(removed)')} | {end} | {str(why).replace('|', '/')[:200]} |" for m, end, why in table]
+    L += [f"| {m['i'] + 1} | {m['file']}:{m['line']} | {m['kind']} | {cell(m['was'])} | {cell(m['text'] if m['text'] else '(removed)' if m['text'] == '' else '-')} | {end} | {str(why).replace('|', '/')[:200]} |" for m, end, why in table]
     f = ctx['out'] / 'guards.md'; f.write_text('\n'.join(L) + '\n'); return f, count
 
 
 def part_guards(api, o, ctx):
     rows, notes = ctx['rows'], ctx['notes']; what = f'guard-removal table ({len(rows)} edits)'
-    send = [m for m in rows if m['tests']]
-    n = min(GUARD_JOBS, math.ceil(len(send) / ctx['rows_per_job']))
-    lacking = lambda p, res: not {m['i'] for m in p['rows']} <= {r['i'] for r in res.get('rows') or [] if r['end'] in ('RED', 'STILL GREEN', 'ESCAPE')}
-    results, running, broken = run_jobs(api, o, ctx, 'guards', [(f'guards-{k + 1}of{n}', dict(rows=send[k::n])) for k in range(n)], lacking)
-    if running: return part('b', what, 'RUNNING', '; '.join([f'{len(running)} of {n} jobs still running ({", ".join(running)})', *broken[-1:]]))
-    got = {r['i']: r for res in results.values() for r in res.get('rows') or []}
+    got_of = lambda jobs, results: row_results(rows, jobs, results, ctx['failed'].get('b', {}))
+
+    def retry(results, round_):
+        got = got_of(ctx['jobs']['b'], results)
+        left = [m for m in rows if m['tests'] and m['text'] is not None and (got.get(m['i']) or {}).get('end') not in VERDICTS]
+        return guard_jobs(api, ctx, left, round_)
+    jobs, results, running, broken = run_jobs(api, o, ctx, 'b', lambda: guard_jobs(api, ctx, rows, 0), retry)
+    got = got_of(jobs, results)
+    remember(ctx, 'b', {str(i): [r['end'], r['test'], r['why']] for i, r in got.items() if r['end'] in BAD_ROWS and not (running and r['end'] == 'STILL GREEN')})
+    if running: return part('b', what, 'RUNNING', '; '.join([f'{len(running)} of {len(jobs)} jobs still running ({some(running, 6)})', *broken[-1:]]))
     state, table = judge_rows(rows, got, ctx['excused'])
     f, count = write_table(ctx, table, notes + broken, state)
-    return part('b', what, state, ', '.join(f'{v} {k}' for k, v in sorted(count.items())) + f' in {n} jobs; table: {f}' + ''.join(f'; {x}' for x in (broken + notes)[:3]), slowest(results))
+    return part('b', what, state, ', '.join(f'{v} {k}' for k, v in sorted(count.items())) + f' in {len(jobs)} jobs; {census_line(rows, ctx["census"])}; table: {f}' + ''.join(f'; {x}' for x in [some(broken + notes, 3)] if x), slowest(results))
 
 
 # ---------- part d: new and changed tests, ten times ----------
 def judge_repeat(f, steps):
-    """the runs of one test file -> (verdict, line). ok only when all REPEAT ran, all passed and none was stopped at the limit. A run cut by the end of its job is no run."""
+    """the runs of one test file -> (verdict, line). A red or stopped run is a failure however few runs there are; ok only when all REPEAT ran and passed. A run cut by the end
+    of its job is no run."""
     mine_ = [s for s in steps if s['name'].rpartition(' #')[0] == f and not s.get('cut')]; secs = [s['seconds'] for s in mine_]
     times = f'{len(mine_)} runs, {min(secs):.0f} / {statistics.median(secs):.0f} / {max(secs):.0f} s (fastest / median / slowest)' if mine_ else 'no run'
     red = sum(not s['ok'] for s in mine_)
-    end = 'NO VERDICT' if len(mine_) != REPEAT else 'SLOW' if any(s['rc'] is None for s in mine_) else 'ok' if not red else 'FLAKY' if red < REPEAT else 'FAILS'
+    end = 'SLOW' if any(s['rc'] is None for s in mine_) else ('FLAKY' if red < len(mine_) else 'FAILS') if red else 'NO VERDICT' if len(mine_) != REPEAT else 'ok'
     return end, f'{end} {f}: {times}' + (f', {red} of {len(mine_)} red' if red else '')
 
 
@@ -425,6 +424,16 @@ def runs_nothing(sha, f):
     return bool(re.search(r'(?m)^def test_\w+\(', text)) and '__main__' not in text
 
 
+def file_results(tests, jobs, results, failed):
+    """[(verdict, line)] per file, each job's runs judged by themselves: a failure in any try stands, else ten green runs in one try"""
+    out = []
+    for f in tests:
+        each = [judge_repeat(f, (results.get(j['check']) or {}).get('steps') or []) for j in jobs if f in j['part']['files']]
+        kept = failed.get(f)
+        out.append(tuple(kept) if kept else next((e for e in each if e[0] not in ('ok', 'NO VERDICT')), None) or next((e for e in each if e[0] == 'ok'), None) or (each[-1] if each else judge_repeat(f, [])))
+    return out
+
+
 def part_repeat(api, o, ctx):
     tests = ctx['tests']; what = f'{len(tests)} new or changed test files x{REPEAT}'
     skipped = unrepeated(ctx['files']); note = [f'NOT COVERED (changed, not repeated): {", ".join(skipped)}'] if skipped else []
@@ -432,16 +441,20 @@ def part_repeat(api, o, ctx):
     empty = [f'NOTHING RAN {f}: it defines test_ functions and has no `if __name__ == "__main__":` runner' for f in quiet]
     tests = [f for f in tests if f not in quiet]
     if not tests and not empty: return part('d', what, 'PASS', note[0] if note else 'the diff adds or changes no test file')
-    n = min(MAX_JOBS, len(tests))
-    lacking = lambda p, res: any(judge_repeat(f, res['steps'])[0] == 'NO VERDICT' for f in p['files'])
-    results, running, broken = run_jobs(api, o, ctx, 'repeat', [(f'repeat-{k + 1}of{n}', dict(files=tests[k::n], times=ctx['times'], limit=ctx['limit'])) for k in range(n)], lacking)
-    if running: return part('d', what, 'RUNNING', '; '.join([f'{len(running)} of {n} jobs still running ({", ".join(running)})', *broken[-1:]]))
-    steps = [s for res in results.values() for s in res['steps']]
-    ends = [judge_repeat(f, steps) for f in tests]
+    ends_of = lambda jobs, results: file_results(tests, jobs, results, ctx['failed'].get('d', {}))
+
+    def retry(results, round_):
+        left = [f for f, (e, _) in zip(tests, ends_of(ctx['jobs']['d'], results)) if e == 'NO VERDICT']
+        return repeat_jobs(api, ctx, left, round_) if left else []
+    jobs, results, running, broken = run_jobs(api, o, ctx, 'd', lambda: repeat_jobs(api, ctx, tests, 0), retry)
+    ends = ends_of(jobs, results)
+    remember(ctx, 'd', {f: [e, l] for f, (e, l) in zip(tests, ends) if e in ('SLOW', 'FLAKY', 'FAILS')})
+    if running: return part('d', what, 'RUNNING', '; '.join([f'{len(running)} of {len(jobs)} jobs still running ({some(running, 6)})', *broken[-1:]]))
     (ctx['out'] / 'repeat.txt').write_text('\n'.join([l for _, l in ends] + empty + note) + '\n')
-    bad = [l for e, l in ends if e in ('SLOW', 'FLAKY', 'FAILS')] + empty; unknown = [l for e, l in ends if e == 'NO VERDICT'] + broken
+    bad = [l for e, l in ends if e in ('SLOW', 'FLAKY', 'FAILS')] + empty; unknown = [l for e, l in ends if e == 'NO VERDICT']
+    if unknown: unknown += broken
     state = 'FAIL' if bad else 'NO VERDICT' if unknown else 'PASS'
-    return part('d', what, state, '; '.join((bad + unknown)[:4] + note) or f"all {len(tests)} files green {REPEAT} times; times: {ctx['out'] / 'repeat.txt'}", slowest(results))
+    return part('d', what, state, '; '.join([x for x in [some(bad + unknown, 4)] if x] + note) or f"all {len(tests)} files green {REPEAT} times; times: {ctx['out'] / 'repeat.txt'}", slowest(results))
 
 
 # name prefix of each part's jobs in the run records, and the part. A version 2 part (c, e, f) is one more function(api, o, ctx) -> part(...) added here.
@@ -451,7 +464,7 @@ PARTS = (('a', 'suite-', part_suite), ('b', 'guards-', part_guards), ('d', 'repe
 def run_part(letter, prefix, fn, api, o, ctx):
     """one part never hides the others: a refusal or a hub error in it is that part's NO VERDICT. While any job of the part still runs, the part is RUNNING and names it."""
     try: p = fn(api, o, ctx)
-    except (cc.NoVerdict, paidjob.Stop) as e: p = part(letter, fn.__name__.removeprefix('part_'), 'NO VERDICT', said(e)[:300])
+    except (cc.NoVerdict, paidjob.Stop) as e: p = part(letter, fn.__name__.removeprefix('part_'), 'NO VERDICT', said(e)[:600])
     except Exception as e: p = part(letter, fn.__name__.removeprefix('part_'), 'NO VERDICT', f'{type(e).__name__}: {str(e)[:200]} (run the same command again: a job that exists is adopted)'.replace('\n', ' / ')[:300])
     if p['state'] != 'RUNNING':
         running = live(api, ctx['sha'], prefix)
@@ -475,23 +488,41 @@ def report(ctx, parts):
         print(f"  {p['part']}  {p['state']:<10} {t:>9}  est ${e:.4f}  actual ${a:.4f}  {n:>2} jobs  {p['what']}: {p['detail']}")
     for letter, what in V2: print(f'  {letter}  not built (version 2): {what}')
     print(f"  cost: estimated ${est:.4f}, actual {'so far ' if pending else ''}${act:.4f}; files: {ctx['out']}")
+    if code == 2: print(f"  NO VERDICT: once the cause is fixed, python3 pipeline/cloud_gate.py {ctx['sha']} --again launches what has no verdict, and only that (the suite: every shard)")
     if code == 3: print('  STILL RUNNING: run the same command again (without --again); it only polls, nothing is launched twice.')
     (ctx['out'] / 'gate.json').write_text(json.dumps(dict(commit=ctx['sha'], base=ctx['base'], verdict=STATE[code], est_usd=round(est, 4), actual_usd=round(act, 4), parts=parts), indent=1))
     return code
 
 
+def estimate(api, sha, o):
+    """--plan: what the first run of this commit would launch and cost. Launches nothing, writes nothing."""
+    base = base_of(sha); files = diff_files(base, sha); tests = [x for x in files if re.fullmatch(r'tests/test_\w+\.py', x)]
+    rows, notes, census = plan_rows(sha, base, files, tests)
+    ctx = dict(sha=sha, setup=cc.ci_plan(sha)[0], source=cc.job_source(), image=cc.CI_IMAGE, boot=cc.BOOT, flavor=o.flavor, guard_flavor=o.guard_flavor, times=REPEAT, limit=SLOW_S)
+    print(f'{census_line(rows, census)}; {sum(1 for m in rows if not m["tests"])} rows with no test')
+    total = 0.0
+    for what, jobs in (('suite', [job_of(api, ctx, j['check'], j['mode'], j['part'], j['key_part'], o.flavor, cc.TIMEOUT['shard']) for j in cc.shard_jobs(sha)]),
+                       ('guards', guard_jobs(api, ctx, rows, 0)), ('repeat', repeat_jobs(api, ctx, [f for f in tests if not runs_nothing(sha, f)], 0))):
+        est = sum(j['est'] for j in jobs); total += est
+        print(f"{what}: {len(jobs)} jobs, estimate ${est:.4f}, worst case ${sum(j['timeout'] / 3600 * j['price_h'] for j in jobs):.4f} (a part may cost ${cc.JOB_CAP_USD:.2f}), timeouts up to {max([j['timeout'] for j in jobs], default=0)} s")
+    print(f'estimate for the run: ${total:.4f}')
+    return 0
+
+
 def main(argv, api=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('commit'); a.add_argument('--wait', type=int, default=480); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--again', action='store_true')
+    a.add_argument('--guard-flavor', default=GUARD_FLAVOR); a.add_argument('--plan', action='store_true')
     o = a.parse_args(argv)
     try:
         if api is None:
             from huggingface_hub import HfApi
             api = HfApi()
         sha, branch, url = cc.pushed_commit(o.commit)
-        plan = plan_of(sha)
+        if o.plan: return estimate(api, sha, o)
+        plan = plan_of(sha, o)
         out = cc.ROOT / 'WORK/cloud_gate' / sha; out.mkdir(parents=True, exist_ok=True)
-        ctx = dict(plan, sha=sha, branch=branch, url=url, excused=excused_of(sha), out=out, launched={}, again=set())
+        ctx = dict(plan, sha=sha, branch=branch, url=url, excused=excused_of(sha), out=out, recs={}, refused={}, again=set())
         end = time.time() + o.wait
         while True:
             parts = [run_part(letter, prefix, fn, api, o, ctx) for letter, prefix, fn in PARTS]
