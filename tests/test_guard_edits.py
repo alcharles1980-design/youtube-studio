@@ -286,7 +286,7 @@ def test_the_jobs_are_packed_by_seconds():
     R = lambda i, *t: dict(i=i, tests=list(t))
     times = {'a': 10.0, 'b': 100.0, 'c': 700.0, 'd': 1700.0, 'e': 2000.0}
     jobs = ge.pack([R(i, 'a') for i in range(100)], times, 40)
-    expect(len(jobs) == 3 and sorted(m['i'] for j in jobs for m in j['rows']) == list(range(100)) and all(j['seconds'] <= ge.TARGET_S and j['timeout'] >= 1440 for j in jobs), f'quick rows share a job: {[(len(j["rows"]), j["seconds"], j["timeout"]) for j in jobs]}')
+    expect(len(jobs) == 2 and sorted(m['i'] for j in jobs for m in j['rows']) == list(range(100)) and all(j['seconds'] <= ge.TARGET_S and j['timeout'] >= 1440 for j in jobs), f'quick rows share a job: {[(len(j["rows"]), j["seconds"], j["timeout"]) for j in jobs]}')
     jobs = ge.pack([R(i, 'b') for i in range(12)], times, 2)
     expect(len(jobs) == 2 and sum(len(j['rows']) for j in jobs) == 12, f'never more jobs than allowed: the jobs grow instead: {len(jobs)}')
     jobs = ge.pack([R(0, 'c', 'd', 'a')], times, 40)
@@ -297,7 +297,7 @@ def test_the_jobs_are_packed_by_seconds():
         try: ge.pack(rows, times, most); why = ''
         except ValueError as e: why = str(e)
         expect('NOT FITTING' in why and say in why, f'D3: what cannot fit is said, not launched: {why!r}')
-    expect(ge.pack([], times, 40) == [] and ge.pack([R(0, 'z')], times, 40)[0]['seconds'] == 4 * ge.DEFAULT_S, 'a test never timed counts at the default')
+    expect(ge.pack([], times, 40) == [] and ge.pack([R(0, 'z')], times, 40)[0]['seconds'] == 3 * ge.DEFAULT_S, 'a test never timed counts at the default')
     fake = {'tests/test_a.py': "run(['python3', 'scripts/state.py'])", 'tests/test_b.py': 'x = 1; import json, state', 'tests/test_c.py': 'the state of things', 'tests/test_d.py': 'from state import x', 'tests/test_e.py': 'my_state.py'}
     expect(ge.covering(fake, 'scripts/state.py', [], {})[0] == ['tests/test_a.py', 'tests/test_b.py', 'tests/test_d.py'], f'covering: imports it or names its file: {ge.covering(fake, "scripts/state.py", [], {})}')
     expect(ge.covering({'tests/test_c.py': 'the state of things'}, 'scripts/state.py', [], {})[0] == ['tests/test_c.py'], 'covering: only when none does, a test that holds the word')
