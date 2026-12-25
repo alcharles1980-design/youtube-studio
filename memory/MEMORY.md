@@ -130,6 +130,9 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-25 · A new workspace's money guard under-counts: job records of the old workspace are gone; read the true month figure from Hugging Face billing before the first paid run _(ops/test-budget, unknown)_
 - 2026-12-25 · ship preflight found three things only at the end: a remote branch turned 8 days old (pm REAL), an inbox id without a claim, finding files counted as code after the review: run ship.sh --preflight-fast BEFORE the counted pass, not after _(ops/test-budget, unknown)_
 - 2026-12-25 · tests/test_c9_clean_tree.py runs 440 to over 600 s on GitHub (244 s on an idle 2-CPU box): at 600 s it turned four runs red in a row; split it _(ops/test-budget, unknown)_
+- 2026-12-25 · Never run pipeline/cloud_gate.py or cloud_checks.py from a work copy with uncommitted edits to the job program: the job key holds its source, so every job is launched and paid again (learning/PROBLEMS.md P31); the gate now refuses _(ops/cloud-gate, unknown)_
+- 2026-12-25 · Test the gate with the real paidjob records and a fake hub (in a scratch repo): stand-ins for the launcher hid that a refused launch stamped in the same second could hide the job that ran _(ops/cloud-gate, claude-sonnet-5-6)_
+- 2026-12-25 · Run the picked guard rows locally (mutated copies under safe_run) before paying: all of them can be proven in under ten minutes _(ops/cloud-gate, claude-sonnet-5-6)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

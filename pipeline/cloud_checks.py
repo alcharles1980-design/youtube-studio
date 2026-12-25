@@ -31,8 +31,8 @@ KIND = spend_guard.TEST_KIND      # 'check': the one kind of job the money guard
 REPO_VIDEO = spend_guard.TEST_LINE      # 'repo-checks': the name the run record and cost rows use for a check that belongs to no video; the money guard gives that name its own line
 PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (22 Dec 2026; used only when HfApi().list_jobs_hardware() is not reachable)
 JOB_CAP_USD = 0.50
-TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600}
-EXPECTED_MIN = {'suite': 60, 'shard': 12, 'tests': 4, 'pictures': 20}      # only for the estimate on the ESTIMATE row
+TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600, 'repeat': 3600, 'guards': 1440}      # repeat and guards: the cloud gate's jobs (pipeline/cloud_gate.py)
+EXPECTED_MIN = {'suite': 60, 'shard': 18, 'tests': 4, 'pictures': 20, 'repeat': 8, 'guards': 11}      # only for the estimate on the ESTIMATE row
 POLL = 15
 
 
@@ -164,9 +164,10 @@ def cost_of(api, mode, flavor, timeout):
     return round(price * 60, 5), round(min(EXPECTED_MIN[mode] * price, worst), 4), worst
 
 
-def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, source, price_h, est, timeout, branch, url):
-    """the job of this exact check: adopted if there is one, launched if not -> its record"""
-    key = paidjob.key_of(KIND, sha, check, key_part, image, source, BOOT)
+def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, source, price_h, est, timeout, branch, url, key=None, boot=None):
+    """the job of this exact check: adopted if there is one, launched if not -> its record. key, boot: what a run record fixed earlier (the cloud gate), used instead of what
+    this file would work out today"""
+    key = key or paidjob.key_of(KIND, sha, check, key_part, image, source, BOOT)
     spec = dict(spec_part, mode=mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
     what = f'{check} of commit {sha[:12]}'
     common = dict(kind=KIND, video=video, key=key, items=[f'{sha[:12]}:{check}'], flavor=o.flavor, price_h=price_h, timeout=timeout, est=est, what=what, fetches=True,
@@ -175,17 +176,18 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
         known = {r.get('job_id') for r in paidjob.records()}
         for job in api.list_jobs(labels={'ys_key': key}):      # a lost record (fresh clone): the job on the hub is taken over, not paid again
             if job.id not in known and not (o.again and paidjob.stage_of(job) in paidjob.TERMINAL): paidjob.adopt(api, job, **common)
-        mine = [r for r in paidjob.records(KIND, video) if r['key'] == key]
+        mine = [r for r in paidjob.records(KIND, video) if r['key'] == key and r.get('stage') != 'NEVER_LAUNCHED']      # a refused launch made no job: it never hides the one that ran (same-second stamps)
+        mine.sort(key=lambda r: (r['created'], str(r.get('job_id'))))      # the NEWEST job: by when the job was made (adopt keeps that stamp), never by the order the hub listed them
         last = mine[-1] if mine else None
         if last and last['state'] == 'open': last = paidjob.resolve(api, last)
-        if last and last.get('stage') != 'NEVER_LAUNCHED':
+        if last and last.get('stage') != 'NEVER_LAUNCHED':      # resolve() may just have found that no job was made
             running = last['state'] == 'open' and last['stage'] not in paidjob.TERMINAL
             if running or not o.again: return last
         from huggingface_hub import get_token
         token = get_token()
         if not token: raise NoVerdict('no Hugging Face token on this machine')
         def create(tag, labels):
-            return api.run_job(image=image, command=['bash', '-c', BOOT, source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
+            return api.run_job(image=image, command=['bash', '-c', boot or BOOT, source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
         def prepare(tag): api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True)
         if o.again: shutil.rmtree(ROOT / 'WORK/cloud_checks' / spec['dir'], ignore_errors=True)      # the earlier run's outputs here
         rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)
@@ -214,22 +216,32 @@ def files_at(sha):
     return sorted(f for f in git('ls-tree', '--name-only', sha, 'tests/').stdout.split('\n') if re.fullmatch(r'tests/test_[^/]*\.py', f))
 
 
-def launch_shards(api, o, sha, branch, url):
-    """-> [(record, check name)]: job 1 runs CI's other steps, then one job per CI test shard. The whole suite's worst case is checked before the first launch."""
+def shard_jobs(sha, shards=0):
+    """-> [dict(check, part, key_part, mode)]: what the suite of this commit is made of. Job 1 runs CI's other steps, then one job per CI test shard."""
     _, steps, split = ci_plan(sha)
     if not split: raise NoVerdict('REFUSED: validate.yml at this commit has no sharded repo check step to split. Use --shards 1. Nothing was launched.')
-    n = o.shards - 1 if o.shards else split['shards']
-    if n <= len(ci_shards.ALONE): raise NoVerdict(f"--shards {o.shards}: 1, or at least {len(ci_shards.ALONE) + 2} (one job for CI's other steps, one for each file that runs alone, one for the rest)")
+    n = shards - 1 if shards else split['shards']
+    if n <= len(ci_shards.ALONE): raise NoVerdict(f"--shards {shards}: 1, or at least {len(ci_shards.ALONE) + 2} (one job for CI's other steps, one for each file that runs alone, one for the rest)")
     other = [c for c in steps if not re.search(CHECK_REPO_STEP, c)]
-    timeout = o.timeout or TIMEOUT['shard']; price_h, est, worst = cost_of(api, 'shard', o.flavor, timeout)
-    if worst * (n + 1) > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst * (n + 1):.2f} for {n + 1} shards is over the ${JOB_CAP_USD:.2f} a check may cost. Nothing was launched.')
-    print(f'suite of {sha[:12]}: {len(files_at(sha))} test files, CI\'s other steps in 1 job and the tests in {n}, worst case ${worst * (n + 1):.2f}')
-    source = job_source(); out = []
+    out = []
     for i in range(1, n + 2):
         check = f'suite-{i}of{n + 1}'
         part = dict(user='runner', setup=split['setup'], **({'steps': other} if i == 1 else {'run': split['cmd'], 'shard': i - 1, 'of': n}))
-        key_part = dict(part, shard_job=check)
-        out.append((launch_job(api, o, sha, REPO_VIDEO, check, part, key_part, 'suite' if i == 1 else 'shard', CI_IMAGE, source, price_h, est, timeout, branch, url), check))
+        out.append(dict(check=check, part=part, key_part=dict(part, shard_job=check), mode='suite' if i == 1 else 'shard'))
+    return out
+
+
+def launch_shards(api, o, sha, branch, url):
+    """-> [(record, check name)]: the jobs of shard_jobs, or the ones a run record fixed earlier (o.jobs). The whole suite's worst case is checked before the first launch."""
+    jobs = getattr(o, 'jobs', None) or shard_jobs(sha, o.shards)
+    n = len(jobs) - 1
+    timeout = o.timeout or jobs[0].get('timeout') or TIMEOUT['shard']; price_h, est, worst = cost_of(api, 'shard', o.flavor, timeout)
+    if worst * (n + 1) > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst * (n + 1):.2f} for {n + 1} shards is over the ${JOB_CAP_USD:.2f} a check may cost. Nothing was launched.')
+    print(f'suite of {sha[:12]}: {len(files_at(sha))} test files, CI\'s other steps in 1 job and the tests in {n}, worst case ${worst * (n + 1):.2f}')
+    source = getattr(o, 'source', None) or job_source(); out = []      # the cloud gate hands in the program of its first run
+    for j in jobs:
+        out.append((launch_job(api, o, sha, REPO_VIDEO, j['check'], j['part'], j['key_part'], j['mode'], j.get('image') or CI_IMAGE, source, price_h, est, timeout, branch, url,
+                               key=j.get('key'), boot=j.get('boot')), j['check']))
     return out
 
 
@@ -261,7 +273,7 @@ def suite_in_shards(api, o):
         if check in results: report(results[check], paidjob.find(tag=d['tag']) or d, folders[check])
     faults = broken + merge(files_at(sha), results, n)
     ok = not faults and len(results) == n and all(r['ok'] for r in results.values())
-    failed = any(not r['ok'] and not r.get('error') for r in results.values())
+    failed = any(not r['ok'] and (not r.get('error') or any(not s['ok'] for s in r.get('steps') or [])) for r in results.values())      # a red step stays red, whatever broke after it
     cost = sum(r.get('actual_usd') or 0 for r in recs)
     ran = {f: s for r in results.values() for f, s in (r.get('durations') or {}).items()}
     top = sorted(results.items(), key=lambda kv: -kv[1]['seconds'])[:1]
