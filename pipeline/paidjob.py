@@ -4,7 +4,7 @@
 
   python3 pipeline/paidjob.py status                every run record on this machine: kind, video, job, stage, what is logged
   python3 pipeline/paidjob.py reconcile             ask the hub about every job with no ACTUAL row; write the row of each one that has ended (launches nothing)
-  python3 pipeline/paidjob.py abandon TAG           a human's decision: cancel the job if it lives, charge it (a job that may exist but is not listed: at the worst case), close the record
+  python3 pipeline/paidjob.py abandon TAG           a human's decision: cancel the job if it lives (the cloud tail's: only with --cancel), charge it (a job that may exist but is not listed: at the worst case), close the record
 
 One record per job (<git common dir>/ys_paid_runs/<tag>.json, shared by all worktrees, never committed; WORK/paid_runs without git). The rules, in start():
   - OFF SWITCH: nothing is uploaded or launched unless ops/engine.json says "paid_jobs": "on"; YS_PAID_JOBS=off stops them too (the environment can only switch OFF).
@@ -304,7 +304,9 @@ def write_actual(api, rec, stage):
     if rec.get('actual_written'): return
     mins = None
     try: mins = running_minutes(api.inspect_job(job_id=rec['job_id']))
-    except Exception: pass
+    except Exception as e:      # ODD_ANSWER_KINDS: a failed call, or a 404 before the job's time is up, books nothing: a worst-case row cannot be taken back
+        if rec.get('kind') in ODD_ANSWER_KINDS and not (_is_404(e) and time_up(rec)):
+            print(f"run {rec['tag']}: its cost is not booked yet: the hub gave no answer about job {rec['job_id']} ({type(e).__name__}). python3 pipeline/paidjob.py reconcile books it later."); return
     known = _money(mins) and _money(rec.get('price_h'))      # a running time or a price that is not a plain amount (the hub's answer, an older record): the worst case, never a raw error or a NaN row
     usd = round(mins / 60 * rec['price_h'] if known else rec['worst'], 4)
     if not known: mins = None
@@ -326,9 +328,10 @@ def refresh(api, rec):
     save(rec); return rec
 
 
-def done(rec, ok=True, why=''):
-    """the results are here (or the job made nothing: ok=False counts as a failure): close the record"""
-    _close(rec, rec['stage'] if ok else 'NO_OUTPUT', fetched=ok, fetched_in=str(ROOT), reason=why)
+def done(rec, ok=True, why='', keep=False):
+    """the results are here (or the job made nothing: ok=False counts as a failure): close the record.
+    keep: not fetched here, but a job that COMPLETED stays recorded as COMPLETED: what it made was paid for and may still be fetched"""
+    _close(rec, rec['stage'] if ok or (keep and rec['stage'] == 'COMPLETED') else 'NO_OUTPUT', fetched=ok, fetched_in=str(ROOT), reason=why)
 
 
 def _by_label(api, **labels):
@@ -391,13 +394,15 @@ def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, w
     save(rec); print(f"adopted: job {job.id} ({rec['stage']}) was on the hub and had no record here"); return rec
 
 
-def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, create, prepare=None, approval='', again=False, branch=None, approved_by=None, block_done=False, fetches=True, sigs=None, money=None, waiter=None):
+def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, create, prepare=None, approval='', again=False, branch=None, approved_by=None, block_done=False, fetches=True, sigs=None, money=None, waiter=None, supersede=()):
     """Launch one job, or adopt the one that is already there. create(tag, labels) -> job; prepare(tag) uploads what the job reads.
     waiter: who waits for the job (dict with `pid`): written into the record under the lock, with the launch or the adoption, so no other call ever sees the job without it.
     money(worst) -> a line of numbers, or raises Stop: another money rule in place of guard() (the cloud tail holds itself to cloud_render's, which knows a video's approved higher budget).
     sigs: {item: fingerprint of what it was asked to make}; a fetch into another worktree takes only items whose fingerprint still matches.
     fetches: the record stays open after a COMPLETED job until done() (the results are fetched); False for a job nobody fetches here.
     block_done: a COMPLETED record of the same key is not launched again without `again` (pictures pass False: the caller drops what it already has).
+    supersede: tags of open records of this key whose ended job is paid again on purpose: they are not adopted, and they are given up only once the new job exists (or may exist), so a launch
+    that is refused or fails changes nothing in them.
     -> the record; rec['adopted'] says whether this call adopted instead of launching."""
     import jobids
     launch_problem(kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what, branch=branch, approved_by=approved_by, sigs=sigs,
@@ -407,7 +412,7 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         for job in _by_label(api, ys_key=key):      # the record may be lost (a fresh clone): every job the hub has under this key becomes a record first, so the rules below see it
             if job.id not in known and not (again and stage_of(job) in TERMINAL):
                 adopt(api, job, kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what, branch=branch, approved_by=approved_by, fetches=fetches, sigs=sigs)
-        same = [r for r in records(kind, video) if r['key'] == key]
+        same = [r for r in records(kind, video) if r['key'] == key and r['tag'] not in supersede]
         for r in same:
             if r['state'] == 'open': r = resolve(api, r)
             if r['state'] == 'open' and not (block_done and again and r['stage'] == 'COMPLETED'):
@@ -415,15 +420,19 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
                 print(f"adopted: job {r['job_id']} of run {r['tag']} is already out ({r['stage']}); nothing is launched"); return dict(r, adopted=True)
         if again:
             for r in records(kind, video):
-                if r['key'] == key and r['state'] == 'open' and r['stage'] == 'COMPLETED': _close(r, 'COMPLETED', reason='run again on purpose (--again) before its results were fetched')
+                if r['key'] == key and r['state'] == 'open' and r['stage'] == 'COMPLETED' and r['tag'] not in supersede: _close(r, 'COMPLETED', reason='run again on purpose (--again) before its results were fetched')
         same = [r for r in records(kind, video) if r['key'] == key]
+        def give_up():
+            for t in supersede:
+                old = find(tag=t)
+                if old and old['state'] == 'open': done(old, ok=False, why='paid again on purpose')
         if not again:
             if block_done:
                 fin = [r for r in same if r.get('stage') == 'COMPLETED']
                 if fin: raise Stop(f"REFUSED: this job was done already (run {fin[-1]['tag']}, job {fin[-1]['job_id']}): fetch its results; to pay for it again on purpose add --again. Nothing was launched.")
             bad = [r for r in same if r.get('stage') not in ('COMPLETED', 'NEVER_LAUNCHED', None) and not r.get('abandoned')]
             if len(bad) >= 2: raise Stop(f"REFUSED: this job has failed twice ({', '.join(r['stage'] for r in bad)}; jobs {', '.join(str(r.get('job_id')) for r in bad)}): read the job log, fix the cause, then add --again. Nothing was launched.")
-        clash = [r for r in records(kind, video) if r['state'] == 'open' and set(r['items']) & set(items)]
+        clash = [r for r in records(kind, video) if r['state'] == 'open' and r['tag'] not in supersede and set(r['items']) & set(items)]
         if clash: raise Stop(f"REFUSED: run {clash[0]['tag']} is still open for {sorted(set(clash[0]['items']) & set(items))[:4]}: fetch it, or python3 pipeline/paidjob.py abandon {clash[0]['tag']}. Nothing was launched.")
         worst = round(timeout / 3600 * price_h, 4)
         rec = dict(tag=None, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=worst, created=now_utc(), state='open',
@@ -445,9 +454,10 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         rec['launching'] = now_utc(); save(rec)      # BEFORE run_job: from here a job may exist
         try: j = create(tag, {'ys_run': tag, 'ys_key': key, 'video': video[:50], 'stage': kind})
         except Exception as e:
-            if not refused(e): print(f'the reply to the launch was lost ({type(e).__name__}): run the same command again, it adopts the job if one was made'); raise      # the mark stays
+            if not refused(e): give_up(); print(f'the reply to the launch was lost ({type(e).__name__}): run the same command again, it adopts the job if one was made'); raise      # the mark stays
             never_launched(rec, 'the hub refused the job at creation'); raise Stop(f'the hub refused to create the job ({type(e).__name__}: {str(e)[:200]}); no job exists and $0 was charged.')
         rec.update(job_id=j.id, stage='SCHEDULING', launching=None); save(rec)
+        give_up()
         return dict(rec, adopted=False)
 
 
@@ -457,8 +467,9 @@ def add_waiter(rec, waiter):
     rec['waiters'] = [w for w in old if isinstance(w, dict) and (w.get('pid'), w.get('started')) != (waiter.get('pid'), waiter.get('started'))] + [waiter]
 
 
-def abandon(api, tag):
-    """cancel the job if it lives, charge it, close. -> 0 closed, 1 still open (try again), 2 no such run"""
+def abandon(api, tag, cancel=False):
+    """cancel the job if it lives, charge it, close. A job of ODD_ANSWER_KINDS that is still out is cancelled only with cancel=True (abandon TAG --cancel): the command is printed by stops that
+    a person may follow long after they were written, and it must not end a live paid job. -> 0 closed, 1 still open (try again), 2 no such run"""
     with locked():
         rec = find(tag=tag)
         if not rec: print(f'no run {tag}'); return 2
@@ -473,11 +484,18 @@ def abandon(api, tag):
                 _row(rec, 'ACTUAL', 'UNSEEN_LAUNCH, abandoned; charged at the worst case: it may exist', actual=rec['worst']); rec.update(actual_written=True, actual_usd=rec['worst'], abandoned=True); _close(rec, 'UNSEEN_LAUNCH'); return 0
         st = stage_answer(rec, inspect_stage(api, rec['job_id']))
         if st not in TERMINAL:
+            if rec.get('kind') in ODD_ANSWER_KINDS and not cancel:
+                print(f"run {tag}: job {rec['job_id']} is not seen to have ended ({st}); nothing is cancelled and the run stays open. It ends by itself within its timeout of {int(rec.get('timeout') or 0) // 60} min: "
+                      f"run the render command again after that. (Ending a running job on purpose: docs/CLOUD_TAIL.md, 'abandon'.)"); return 1
             try: api.cancel_job(job_id=rec['job_id'])
             except Exception as e: print(f'the cancel did not go through ({type(e).__name__})')
             st = stage_answer(rec, inspect_stage(api, rec['job_id']))
             if st not in TERMINAL: print(f"the hub does not confirm that {rec['job_id']} has stopped ({st}); the run stays open: abandon again"); return 1
-        write_actual(api, rec, st); _close(rec, st, abandoned=True); print(f"run {tag} abandoned ({st}), {cost_text(rec)} logged"); return 0
+        write_actual(api, rec, st)
+        if not rec.get('actual_written'): rec['stage'] = st; save(rec); print(f'run {tag} stays open: abandon again once the hub answers'); return 1
+        _close(rec, st, abandoned=True); print(f"run {tag} abandoned ({st}), {cost_text(rec)} logged")
+        if st == 'COMPLETED' and rec.get('kind') in ODD_ANSWER_KINDS: print('the job had completed: its result is not given up, the same render command fetches it for $0')
+        return 0
 
 
 def reconcile(api):
@@ -495,11 +513,14 @@ def status():
     if why: print(why)
 
 
-if __name__ == '__main__':
-    a = sys.argv[1:]
-    if a == ['status']: status()
-    elif a == ['reconcile'] or (len(a) == 2 and a[0] == 'abandon'):
+def main(a, api=None):
+    if a == ['status']: status(); return 0
+    if not (a == ['reconcile'] or (a[:1] == ['abandon'] and len(a) in (2, 3) and a[2:] in ([], ['--cancel']))): sys.exit(__doc__)
+    if api is None:
         from huggingface_hub import HfApi
-        if a[0] == 'reconcile': reconcile(HfApi())
-        else: sys.exit(abandon(HfApi(), a[1]))
-    else: sys.exit(__doc__)
+        api = HfApi()
+    if a[0] == 'reconcile': reconcile(api); return 0
+    return abandon(api, a[1], cancel=len(a) == 3)
+
+
+if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

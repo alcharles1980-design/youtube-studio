@@ -281,7 +281,7 @@ def decide(heard, recs, here, again):
     out = [r for r in recs if r['state'] == 'open']
     if out: return 'launch' if again and all(r.get('stage') == 'COMPLETED' for r in out) else 'adopt'
     if again or heard == 'half': return 'launch'
-    if here or any(r.get('stage') == 'COMPLETED' and r.get('fetched') for r in recs): return 'stop'
+    if here or any(r.get('stage') == 'COMPLETED' for r in recs): return 'stop'      # fetched or not: a job that completed made something that was paid for (one given up on purpose says NO_OUTPUT)
     return 'launch'
 
 
@@ -334,7 +334,7 @@ def wait(api, rec, limit, watch=None):
             fails += 1; print(f'a call to the hub failed ({type(e).__name__}); trying again', flush=True)
         if rec['state'] != 'open' or rec.get('stage') in paidjob.TERMINAL: return rec
         if watch: watch(rec, waited)
-        if waited > limit: raise TailFailed(f"job {rec['job_id']} of run {rec['tag']} is still {rec.get('stage')} after {waited // 60} min. It stays open; run the same command again to go on waiting, or: python3 pipeline/paidjob.py abandon {rec['tag']}")
+        if waited > limit: raise TailFailed(f"job {rec['job_id']} of run {rec['tag']} is still {rec.get('stage')} after {waited // 60} min. It stays open; run the same command again to go on waiting, or: python3 pipeline/paidjob.py abandon {rec['tag']} (it books a job that has ended or is gone, and cancels nothing that is running)")
         _sleep(gap); waited = max(waited + gap, int(time.monotonic() - t0)); gap = min(30 if watch else 60, gap * 2)      # the naps and the time the hub calls took: whichever is more
 
 
@@ -434,6 +434,14 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
         still_the_same()
         key = spec['key']; again = os.environ.get('YS_TAIL_AGAIN') == '1'
         heard, doc, why = hub_result(api, key, work); res = doc if heard == 'result' else None
+        price_h = C.price_of(FLAVOR, api) * 60; timeout = max(2400, int(total * 4) + 900) + LIMIT_ROOM_S; est = round((EST_SETUP_MIN + total * EST_PER_VIDEO_S / 60) / 60 * price_h, 4)
+        if res is None:
+            with paidjob.locked():      # a launch of this machine holds this lock from the job's creation to its record, so none is taken for unrecorded here
+                mine_tags = {r['tag'] for r in paidjob.records()}
+                for j in paidjob.unrecorded(api, 'tail', video.name):      # a fresh clone or a replaced machine: a job of this video for OTHER inputs that is still out gets a record, so the loop below names and books it
+                    lab = j.labels or {}; k2 = lab.get('ys_key')
+                    if not k2 or k2 == key or lab.get('ys_run') in mine_tags or paidjob.stage_of(j) in paidjob.TERMINAL: continue
+                    paidjob.adopt(api, j, kind='tail', video=video.name, key=k2, items=[k2], flavor=FLAVOR, price_h=price_h, timeout=timeout, est=est, what='cloud render tail for other inputs, found on the hub')
         for tag in [r['tag'] for r in paidjob.records('tail', video.name) if r['key'] != key and r['state'] == 'open']:      # a tail job of this video for OTHER inputs (the client was stopped, then a wav or a page changed)
             with paidjob.locked():      # who waits for it is read from the record as it is NOW, and nothing can join or launch between that and what is done with it
                 r = paidjob.find(tag=tag)
@@ -445,28 +453,29 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
                 except paidjob.Stop as e:
                     if res is None: raise
                     print(f'cloud tail: NOTE {e}', flush=True); continue
-                if r['state'] == 'open' and r.get('stage') in paidjob.TERMINAL and r.get('actual_written'): r = close_open(r['tag'], ok=False, why='its inputs were changed before its result was fetched')
+                if r['state'] == 'open' and r.get('stage') in paidjob.TERMINAL and r.get('actual_written'): r = close_open(r['tag'], ok=False, keep=True, why='its inputs were changed before its result was fetched')
+            if r['state'] == 'open' and r.get('stage') in paidjob.TERMINAL and res is None:
+                raise TailFailed(f"the tail job of run {r['tag']} (job {r.get('job_id')}) for OTHER inputs has ended, but its cost could not be read from the hub yet: run the same command again. Nothing was launched.")
             if r['state'] != 'open': print(f"cloud tail: run {r['tag']} (job {r.get('job_id')}) was a tail job of this video for OTHER inputs (they were changed since); it ended, cost {paidjob.cost_text(r)}, and is closed now", flush=True)
             elif res is None:
                 raise TailFailed(f"another tail job of this video is still out for OTHER inputs: run {r['tag']}, job {r.get('job_id')}, {r.get('stage')}. The inputs here are no longer the ones it was given, so its film is not this one, "
-                                 f"and it is being paid for. Stop it and book it: python3 pipeline/paidjob.py abandon {r['tag']}  then run the render again. Nothing was launched.")
-            else: print(f"cloud tail: NOTE run {r['tag']} (job {r.get('job_id')}, {r.get('stage')}) is a tail job of this video for OTHER inputs and is still out: python3 pipeline/paidjob.py abandon {r['tag']}", flush=True)
-        made = lambda: {r['tag'] for r in paidjob.records('tail', video.name) if r['key'] == key and r.get('stage') == 'COMPLETED' and r.get('fetched')}
-        before = made()      # results of these inputs fetched already when the decision is made
+                                 f"and it is being paid for. It ends by itself (within {int(r.get('timeout') or timeout) // 60} min of its launch): run the same command again after that; it is booked then and this film is made. Nothing was launched.")
+            else: print(f"cloud tail: NOTE run {r['tag']} (job {r.get('job_id')}, {r.get('stage')}) is a tail job of this video for OTHER inputs and is still out: once it has ended, python3 pipeline/paidjob.py reconcile books it", flush=True)
+        made = lambda: {r['tag'] for r in paidjob.records('tail', video.name) if r['key'] == key and r.get('stage') == 'COMPLETED' and r['state'] != 'open'}
+        before = made()      # jobs of these inputs that had completed and were closed already when the decision is made
         mine = [r for r in paidjob.records('tail', video.name) if r['key'] == key]
         action = decide(heard, mine, finished_here(work, key), again)
         if action == 'stop':
-            had = [r for r in mine if r.get('stage') == 'COMPLETED' and r.get('fetched')]
+            had = [r for r in mine if r.get('stage') == 'COMPLETED']
             raise TailFailed(f"the hub does not show the result that {('run ' + had[-1]['tag'] + ' (job ' + str(had[-1]['job_id']) + ')') if had else 'an earlier run'} made for exactly these inputs "
                              f"(no answer: {why}). One such answer is not proof that it is gone, so no tail job is launched: run the same command again. "
                              "If the result was really deleted, pay for it again on purpose with YS_TAIL_AGAIN=1 in front.")
-        if action == 'launch':      # on purpose: an ended job whose result was never shown is given up first, or paidjob.start would only adopt it
-            for r in mine:
-                if r['state'] == 'open' and r.get('stage') == 'COMPLETED': close_open(r['tag'], ok=False, why='paid again on purpose: the hub showed no result')
+        # on purpose: an ended job whose result was never shown is not adopted; paidjob.start gives it up only once the new job exists, so a refused or failed launch leaves it as it is
+        give_up = tuple(r['tag'] for r in mine if action == 'launch' and r['state'] == 'open' and r.get('stage') == 'COMPLETED')
         records = lambda: [r for r in paidjob.records('tail', video.name) if r['key'] == key and r['state'] == 'open']
-        price_h = C.price_of(FLAVOR, api) * 60; timeout = max(2400, int(total * 4) + 900) + LIMIT_ROOM_S; est = round((EST_SETUP_MIN + total * EST_PER_VIDEO_S / 60) / 60 * price_h, 4)
+        fresh = lambda: [r for r in records() if r['tag'] not in give_up]
         if res is None:
-            if not records():
+            if not fresh():
                 paidjob.require_on()      # before any upload
                 prog('tail: sending the inputs the hub does not hold', 1); place(api, spec, files, work)
             else: place(api, spec, files, work)
@@ -474,7 +483,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             source = (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text(); url = origin_url()
 
             # before paidjob.start, not inside it: a wait for the commit limit must hold no lock, and a failure here has no paid record and no job
-            if not records(): committed('the job spec', lambda: api.upload_file(path_or_fileobj=json.dumps(spec).encode(), path_in_repo=f'tail/{key}/spec.json', repo_id=C.REPO, repo_type='dataset'))
+            if not fresh(): committed('the job spec', lambda: api.upload_file(path_or_fileobj=json.dumps(spec).encode(), path_in_repo=f'tail/{key}/spec.json', repo_id=C.REPO, repo_type='dataset'))
 
             def create(tag, labels):
                 return api.run_job(image=C.IMAGE, command=['python', '-c', source], flavor=FLAVOR, env={'REPO': C.REPO, 'KEY': key, 'COMMIT': commit, 'URL': url, 'RUN': tag}, secrets={'HF_TOKEN': get_token()},
@@ -487,7 +496,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
                 return ask
             with said('waiting for the heavy lock of this machine before the launch'): mine = C.acquire_waiting('cloud tail launch', C.REGAIN_WAIT, release_at_exit=False)
             try: rec = paidjob.start(api, kind='tail', video=video.name, key=key, items=[key], flavor=FLAVOR, price_h=price_h, timeout=timeout, est=est, what=f"cloud render tail, {total:.0f} s of film, commit {commit[:12]}",
-                                     create=create, again=again, branch=paidjob.branch_of(video), money=guarded(money(video, est)), waiter=waiter(work))
+                                     create=create, again=again, branch=paidjob.branch_of(video), money=guarded(money(video, est)), waiter=waiter(work), supersede=give_up)
             except paidjob.Stop as e:      # paidjob speaks of its --again flag; a render is retried with YS_TAIL_AGAIN=1 (render_video.py has no --again) (cloudtail_review1 T1)
                 msg = str(e.code if isinstance(e.code, str) else e)
                 raise paidjob.Stop(msg.replace('add --again', 'run the same cloud render command again with YS_TAIL_AGAIN=1 in front (render_video.py has no --again flag)')) from None

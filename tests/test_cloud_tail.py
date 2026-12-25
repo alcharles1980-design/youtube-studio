@@ -662,10 +662,10 @@ def test_a_tail_job_left_out_for_other_inputs_is_named_and_settled_before_anothe
                 assert len(W.api.launched) == 2 and first in out and 'OTHER inputs' in out, out[-900:]
                 assert old['state'] == 'closed' and old['actual_written'] and len(W.rows('ESTIMATE')) == 2 and len(W.rows('ACTUAL')) == 2, (old, W.rows('ACTUAL'))
                 assert not [r for r in paidjob.records('tail', v.name) if r['state'] == 'open']
-            else:      # it still runs: no second job beside it; the stop names it and the command that ends and books it
+            else:      # it still runs: no second job beside it; the stop names it and says to come back when it has ended
                 try: W.run(v, w, h, b); end = 'ran'
                 except CT.TailFailed as e: end = str(e)
-                assert f'paidjob.py abandon {first}' in end and 'OTHER inputs' in end and 'Nothing was launched' in end, end
+                assert first in end and 'run the same command again after that' in end and 'abandon' not in end and 'OTHER inputs' in end and 'Nothing was launched' in end, end
                 assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and paidjob.find(tag=first)['state'] == 'open'
 
 
@@ -829,7 +829,7 @@ def test_one_404_for_a_job_of_other_inputs_closes_nothing_and_launches_nothing()
         W.api.inspect_job = once
         end, out = ends(W, v, w, h, b, stopped_client)
         r = paidjob.find(tag=first)
-        assert 'OTHER inputs' in end and f'abandon {first}' in end and len(W.api.launched) == 1 and r['state'] == 'open' and r['stage'] != 'DELETED' and not W.rows('ACTUAL') and 'is closed now' not in out, (end, len(W.api.launched), r, out)
+        assert 'OTHER inputs' in end and first in end and 'abandon' not in end and len(W.api.launched) == 1 and r['state'] == 'open' and r['stage'] != 'DELETED' and not W.rows('ACTUAL') and 'is closed now' not in out, (end, len(W.api.launched), r, out)
 
 
 def test_a_render_that_is_launching_or_joins_later_never_has_its_job_named_for_abandoning():
@@ -1049,6 +1049,16 @@ STATES = {      # -> (records, finished_here); then what a run does on NO ANSWER
     'closed, gone after its time': (_R('closed', 'DELETED'), False, 'launch', 'launch', 'launch', 'launch'),
     'closed, made nothing': (_R('closed', 'NO_OUTPUT'), False, 'launch', 'launch', 'launch', 'launch'),
     'closed, abandoned': (_R('closed', 'CANCELED', abandoned=True), False, 'launch', 'launch', 'launch', 'launch'),
+    # the safe outcome of a job that COMPLETED and was never fetched: it made something that was paid for, so no answer never buys it again
+    'closed, completed and not fetched (inputs changed, then changed back)': (_R('closed', 'COMPLETED', fetched=False), False, 'stop', 'launch', 'launch', 'launch'),
+    'closed, abandoned after it had completed': (_R('closed', 'COMPLETED', fetched=False, abandoned=True), False, 'stop', 'launch', 'launch', 'launch'),
+    'closed, never launched': (_R('closed', 'NEVER_LAUNCHED'), False, 'launch', 'launch', 'launch', 'launch'),
+    'closed, a launch never seen and abandoned': (_R('closed', 'UNSEEN_LAUNCH', abandoned=True), False, 'launch', 'launch', 'launch', 'launch'),
+    'two: an older one fetched, one running': (_R('closed', 'COMPLETED', fetched=True) + _R('open', 'RUNNING'), False, 'adopt', 'adopt', 'adopt', 'adopt'),
+    'two: one failed, one completed and closed': (_R('closed', 'ERROR') + _R('closed', 'COMPLETED', fetched=False), False, 'stop', 'launch', 'launch', 'launch'),
+    'two: one completed and closed, one failed': (_R('closed', 'COMPLETED', fetched=False) + _R('closed', 'ERROR'), False, 'stop', 'launch', 'launch', 'launch'),
+    'two open: one completed, one running': (_R('open', 'COMPLETED') + _R('open', 'RUNNING'), False, 'adopt', 'adopt', 'adopt', 'adopt'),
+    'two open: one running, one completed': (_R('open', 'RUNNING') + _R('open', 'COMPLETED'), False, 'adopt', 'adopt', 'adopt', 'adopt'),
 }
 
 
@@ -1295,10 +1305,11 @@ def test_the_prune_tool_writes_the_list_under_the_lock_from_a_fresh_read():
     assert sorted(listed_files(v)) == ['voice/body.wav', 'voice/hook.wav'], sorted(listed_files(v))
 
 
-def test_a_render_running_in_another_work_folder_keeps_its_tail_job_and_the_printed_command_ends_a_stopped_one_s():
+def test_a_render_running_in_another_work_folder_keeps_its_tail_job_and_a_stopped_one_s_is_settled_when_it_has_ended():
     """the builder's own sweep before the last round. (1) The page promises that two renders of one video in two work folders, a chunk filmed again in one, each pay for and record their
     own tail; the settling of a job left out for other inputs stopped the second one and told its owner to abandon the job the first was waiting for. The open record now names the
-    render that waits for it, and only a job whose render is gone is settled. (2) The command that stop prints, followed once: it ends and books that job, and the render then launches its own."""
+    render that waits for it, and only a job whose render is gone is settled. (2) What that stop says to do, followed: run the same command after the job has ended; it is booked, and the
+    render then launches its own. No command it prints ends a job that is running."""
     for first_render in ('is running', 'is gone', 'its process id now belongs to another process'):
         v, w, h, b = fixture(); other = subprocess.Popen(['sleep', '60'])
         try:
@@ -1315,13 +1326,8 @@ def test_a_render_running_in_another_work_folder_keeps_its_tail_job_and_the_prin
                     continue
                 try: W.run(v, w, h, b); end = 'ran'
                 except CT.TailFailed as e: end = str(e)
-                said = re.search(r'Stop it and book it: python3 pipeline/paidjob\.py abandon (\S+)  then run the render again', end)
-                assert said and said.group(1) == first and len(W.api.launched) == 1, (first_render, end)
-                def cancel_job(*, job_id): W.api.stage = 'CANCELED'
-                W.api.cancel_job = cancel_job
-                with contextlib.redirect_stdout(io.StringIO()): assert paidjob.abandon(W.api, said.group(1)) == 0      # the printed command, followed
-                assert paidjob.find(tag=first)['state'] == 'closed' and len(W.rows('ACTUAL')) == 1
-                W.api.stage = 'COMPLETED'; res, out = W.run(v, w, h, b)      # "then run the render again"
+                assert first in end and 'run the same command again after that' in end and 'abandon' not in end and len(W.api.launched) == 1, (first_render, end)
+                W.api.stage = 'COMPLETED'; res, out = W.run(v, w, h, b)      # "run the same command again after that"
                 assert len(W.api.launched) == 2 and len(W.rows('ESTIMATE')) == 2 and len(W.rows('ACTUAL')) == 2 and not [x for x in paidjob.records('tail', v.name) if x['state'] == 'open'], out[-600:]
         finally: other.kill(); other.wait()
 
@@ -1426,10 +1432,9 @@ def test_each_way_forward_a_new_stop_prints_is_followed_once():
             if way == 'the same command again':
                 W.api.stage = 'COMPLETED'; W.api.run_job_body(key); launches, rows = 1, 1
             else:
-                def cancel_job(*, job_id): W.api.stage = 'CANCELED'
-                W.api.cancel_job = cancel_job
-                with contextlib.redirect_stdout(io.StringIO()): assert paidjob.abandon(W.api, said_.group(1)) == 0
-                W.api.stage = 'COMPLETED'; launches, rows = 2, 2
+                cancelled = cancels(W)      # the job is still running: the printed command ends nothing, and the job's own end is waited for
+                with contextlib.redirect_stdout(io.StringIO()): assert paidjob.abandon(W.api, said_.group(1)) == 1 and not cancelled
+                W.api.stage = 'COMPLETED'; W.api.run_job_body(key); launches, rows = 1, 1
             end, out = ends(W, v, w, h, b)
             assert end == 'ran' and len(W.api.launched) == launches and len(W.rows('ESTIMATE')) == rows and len(W.rows('ACTUAL')) == rows, (way, end, len(W.api.launched), W.rows('ACTUAL'))
             assert not [r for r in paidjob.records('tail', v.name) if r['state'] == 'open']
@@ -2650,6 +2655,247 @@ def types_table(first=0, last=None):
     for s in states: print(f'| {s} | ' + ' | '.join(short.get(cells[s, p], cells[s, p]) for p in places) + ' |')
     print(f'\nSLICE {first}..{last}: {len(states)} states x {len(places)} places = {len(states) * len(places)} cells run; cells of the whole grid that ended in an error instead of a stop: {len(wrong)}' + ''.join('\n- ' + x for x in wrong))
     return 1 if wrong else 0
+
+
+# ---------- practice pass 2 ----------
+NOTHING_LISTED = lambda *a, **k: []      # the worst moment of the hub: a listing that answers, and answers nothing
+
+
+def cancels(W):
+    """-> the list every cancel_job call of this world lands in"""
+    got = []; W.api.cancel_job = lambda **k: got.append(k['job_id']); return got
+
+
+def followed(what, fn):
+    with contextlib.redirect_stdout(io.StringIO()) as out: rc = must(what, fn)
+    return rc, out.getvalue()
+
+
+def test_a_made_result_outlives_inputs_that_changed_and_changed_back():
+    """practice pass 2, 2A-1 (money): the finished job of the first inputs was rewritten as 'made nothing' when the inputs changed; restored, ONE empty listing bought it again"""
+    v, w, h, b = fixture()
+    with World() as W:
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; kept = w / 'body.kept'; shutil.copy(b, kept)
+        tone(b, 3.02); end, out = ends(W, v, w, h, b)
+        assert end == 'ran' and len(W.api.launched) == 2, (end, out[-900:])
+        old = paidjob.find(tag=first); assert old['state'] == 'closed' and old['stage'] == 'COMPLETED' and not old['fetched'], old
+        shutil.copy(kept, b); real = W.api.list_repo_tree; W.api.list_repo_tree = NOTHING_LISTED
+        end, out = ends(W, v, w, h, b)
+        assert len(W.api.launched) == 2 and first in end and 'no tail job is launched' in end, (len(W.api.launched), end, out[-900:])
+        W.api.list_repo_tree = real; end, out = ends(W, v, w, h, b)      # "run the same command again"
+        assert end == 'ran' and len(W.api.launched) == 2 and len(W.rows('ESTIMATE')) == 2 and len(W.rows('ACTUAL')) == 2, (end, len(W.api.launched))
+
+
+def test_abandon_on_a_job_that_had_just_completed_keeps_its_result():
+    """practice pass 2, 2A-1 (money): `abandon`, the command the stops print, met a COMPLETED job; the same render with one empty listing then paid for it a second time"""
+    v, w, h, b = fixture()
+    with World() as W:
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; cancelled = cancels(W)
+        rc, said_ = followed('abandon', lambda: paidjob.abandon(W.api, first))
+        assert rc == 0 and not cancelled and 'fetches it for $0' in said_, (rc, cancelled, said_)
+        real = W.api.list_repo_tree; W.api.list_repo_tree = NOTHING_LISTED; end, out = ends(W, v, w, h, b)
+        assert len(W.api.launched) == 1 and 'no tail job is launched' in end, (len(W.api.launched), end, out[-900:])
+        W.api.list_repo_tree = real; end, out = ends(W, v, w, h, b)
+        assert end == 'ran' and len(W.api.launched) == 1 and len(W.rows('ACTUAL')) == 1 and (w / 'upload-1080p.mp4').exists(), (end, len(W.api.launched))
+
+
+def test_a_fresh_clone_names_and_books_the_running_job_of_other_inputs_and_launches_nothing():
+    """practice pass 2, 2A-2 (money): no records here (fresh clone), a healthy hub, a RUNNING tail job of this video for other inputs: a second job was launched beside it, unnamed and never booked"""
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; cancelled = cancels(W)
+        shutil.rmtree(W.d / 'state'); (W.d / 'state').mkdir(); W.ledger.unlink(); tone(b, 3.02)
+        end, out = ends(W, v, w, h, b)
+        assert len(W.api.launched) == 1 and first in end and 'OTHER inputs' in end and 'Nothing was launched' in end and 'abandon' not in end, (len(W.api.launched), end, out[-900:])
+        r = paidjob.find(tag=first); assert r and r['state'] == 'open' and r['job_id'] and len(W.rows('ESTIMATE')) == 1 and not cancelled, r
+        W.api.stage = 'COMPLETED'; W.api.fail = False; end, out = ends(W, v, w, h, b)      # "run the same command again after that"
+        assert end == 'ran' and len(W.api.launched) == 2 and len(W.rows('ACTUAL')) == 2 and paidjob.find(tag=first)['state'] == 'closed', (end, W.rows('ACTUAL'))
+
+
+def test_only_a_job_that_is_out_and_has_no_record_is_taken_up_for_other_inputs():
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:      # a fresh clone and a job that has ENDED: not taken up (its rows are in the ledger of the clone that launched it)
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; shutil.rmtree(W.d / 'state'); (W.d / 'state').mkdir(); tone(b, 3.02)
+        W.api._jobs[0].status.stage = 'ERROR'; W.api.stage = 'RUNNING'; W.api.fail = False
+        end, out = ends(W, v, w, h, b, stopped_client)
+        assert not paidjob.find(tag=first) and len(W.api.launched) == 2, (end, out[-600:])
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:      # a launch cut off between the job and its record: the record there is goes on, with who waits for it
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; other = subprocess.Popen(['sleep', '60'])
+        try:
+            paidjob.save(dict(paidjob.find(tag=first), job_id=None, stage=None, waiters=[dict(pid=other.pid, started=CT._proc_started(other.pid), work='/another/work')]))
+            tone(b, 3.02); W.api.fail = False
+            end, out = ends(W, v, w, h, b, stopped_client)
+            assert 'is left to that render' in out and (paidjob.find(tag=first).get('waiters') or [{}])[0].get('work') == '/another/work', (end, out[-900:])
+        finally: other.kill(); other.wait()
+
+
+def test_an_ended_job_of_other_inputs_whose_cost_cannot_be_read_is_said_to_have_ended():
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; tone(b, 3.02); real = W.api.inspect_job; W.api.stage = 'ERROR'; n = [0]
+
+        def second(**k):
+            n[0] += 1
+            if n[0] == 2: raise ConnectionError('refused')
+            return real(**k)
+        W.api.inspect_job = second
+        end, out = ends(W, v, w, h, b, stopped_client)
+        assert first in end and 'has ended, but its cost could not be read' in end and len(W.api.launched) == 1 and not W.rows('ACTUAL'), (end, out[-600:])
+
+
+def _completed_and_not_shown(W, v, w, h, b):
+    """a job that COMPLETED, its record open and saying so, its result not listed -> the run's tag"""
+    killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; W.api.stage = 'COMPLETED'; W.api.list_repo_tree = NOTHING_LISTED
+    end, out = ends(W, v, w, h, b); r = paidjob.find(tag=first)
+    assert len(W.api.launched) == 1 and r['state'] == 'open' and r['stage'] == 'COMPLETED', (end, r)
+    return first
+
+
+def test_a_paid_again_run_that_launches_nothing_changes_nothing():
+    """practice pass 2, P2B-1 (money): YS_TAIL_AGAIN=1 closed the finished run before the launch; refused or failed, the next PLAIN command paid for a second job"""
+    def money_no(*a, **k): return False, ['REFUSED: over the budget']
+
+    def no_upload(**k): raise ConnectionError('the upload failed')
+
+    def hub_refuses(**k): e = RuntimeError('402 Payment Required'); e.response = types.SimpleNamespace(status_code=402); raise e
+    for how in ('paid jobs off', 'the spec upload fails', 'the money rule refuses', 'the hub refuses the job'):
+        v, w, h, b = fixture()
+        with World(fail=True, stage='RUNNING') as W:
+            first = _completed_and_not_shown(W, v, w, h, b); before = paidjob.find(tag=first); real_up, real_run = W.api.upload_file, W.api.run_job
+            os.environ['YS_TAIL_AGAIN'] = '1'
+            try:
+                if how == 'paid jobs off': os.environ['YS_PAID_JOBS'] = 'off'
+                if how == 'the spec upload fails': W.api.upload_file = no_upload
+                if how == 'the hub refuses the job': W.api.run_job = hub_refuses
+                with Patched((C, 'guard', money_no if how == 'the money rule refuses' else C.guard)): end, out = ends(W, v, w, h, b)
+            finally: os.environ.pop('YS_TAIL_AGAIN'); os.environ.pop('YS_PAID_JOBS', None)
+            W.api.upload_file, W.api.run_job = real_up, real_run
+            r = paidjob.find(tag=first)
+            assert end != 'ran' and len(W.api.launched) == 1 and (r['state'], r['stage'], r['fetched']) == (before['state'], before['stage'], before['fetched']), (how, end, r)
+            end, out = ends(W, v, w, h, b)      # the next plain command
+            assert len(W.api.launched) == 1, (how, 'the plain command paid for a second job', end, out[-900:])
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:      # a launch whose reply is lost: a job may exist, the NEW run holds the guard
+        first = _completed_and_not_shown(W, v, w, h, b)
+
+        def lost(**k): raise ConnectionError('the reply was lost')
+        real_run, W.api.run_job = W.api.run_job, lost; os.environ['YS_TAIL_AGAIN'] = '1'
+        try: end, out = ends(W, v, w, h, b)
+        finally: os.environ.pop('YS_TAIL_AGAIN')
+        W.api.run_job = real_run; open_ = [r for r in paidjob.records('tail', v.name) if r['state'] == 'open']
+        assert len(open_) == 1 and open_[0]['tag'] != first and paidjob.find(tag=first)['stage'] == 'NO_OUTPUT', (end, open_)
+        end, out = ends(W, v, w, h, b)
+        assert len(W.api.launched) == 1 and 'abandon' in end, (end, out[-600:])
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:      # and one that does launch gives the old run up
+        first = _completed_and_not_shown(W, v, w, h, b); W.api.fail = False; del W.api.list_repo_tree; os.environ['YS_TAIL_AGAIN'] = '1'
+        try: end, out = ends(W, v, w, h, b)
+        finally: os.environ.pop('YS_TAIL_AGAIN')
+        old = paidjob.find(tag=first)
+        assert end == 'ran' and len(W.api.launched) == 2 and old['state'] == 'closed' and old['stage'] == 'NO_OUTPUT', (end, len(W.api.launched), old)
+
+
+def test_abandon_never_cancels_a_tail_job_that_is_out():
+    """every stop that prints `abandon` may be followed at the worst moment: the job still runs, or the hub gives no answer"""
+    def no_answer(**k): raise ConnectionError('refused')
+
+    def not_found(**k): raise NotFound()
+    for moment, stage in (('running', 'RUNNING'), ('scheduling', 'SCHEDULING'), ('no answer', None), ('a 404 while it runs', 404)):
+        v, w, h, b = fixture()
+        with World(fail=True, stage='RUNNING') as W:
+            killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; cancelled = cancels(W); real = W.api.inspect_job
+            if stage is None: W.api.inspect_job = no_answer
+            elif stage == 404: W.api.inspect_job = not_found
+            else: W.api.stage = stage
+            rc, said_ = followed(f'abandon, {moment}', lambda: paidjob.abandon(W.api, first))
+            assert rc == 1 and not cancelled and paidjob.find(tag=first)['state'] == 'open' and not W.rows('ACTUAL') and '--cancel' not in said_, (moment, rc, cancelled, said_)
+            rc, said_ = followed(f'reconcile, {moment}', lambda: paidjob.reconcile(W.api))
+            assert not cancelled and paidjob.find(tag=first)['state'] == 'open' and not W.rows('ACTUAL'), (moment, said_)
+            W.api.inspect_job = real; W.api.stage = 'RUNNING'
+            for again in ('', '1'):      # the same command again, plain and with YS_TAIL_AGAIN=1: the job is taken up, nothing is launched
+                os.environ['YS_TAIL_AGAIN'] = again
+                try: end, out = ends(W, v, w, h, b, stopped_client)
+                finally: os.environ.pop('YS_TAIL_AGAIN')
+                assert len(W.api.launched) == 1 and not cancelled, (moment, again, end)
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:      # ending it on purpose is its own switch
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; got = []
+
+        def cancel(**k): got.append(k['job_id']); W.api.stage = 'CANCELED'
+        W.api.cancel_job = cancel
+        assert hasattr(paidjob, 'main'), 'the command line cannot be run on a given hub'
+
+        def refused(**k): raise ConnectionError('refused')
+        W.api.cancel_job = refused
+        rc, said_ = followed('abandon --cancel, the cancel refused', lambda: paidjob.main(['abandon', first, '--cancel'], W.api))
+        assert rc == 1 and 'the cancel did not go through' in said_ and paidjob.find(tag=first)['state'] == 'open', (rc, said_)
+        W.api.cancel_job = cancel
+        rc, said_ = followed('abandon without --cancel', lambda: paidjob.main(['abandon', first], W.api))
+        assert rc == 1 and not got, (rc, got, said_)
+        rc, said_ = followed('abandon --cancel', lambda: paidjob.main(['abandon', first, '--cancel'], W.api))
+        assert rc == 0 and got and paidjob.find(tag=first)['stage'] == 'CANCELED', (rc, got, said_)
+    for listed in (True, False):      # "it may exist ... if none exists: abandon": it does exist and runs, and the job list shows it, or for once shows nothing
+        v, w, h, b = fixture()
+        with World(fail=True, stage='RUNNING') as W:
+            killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; cancelled = cancels(W)
+            r = paidjob.find(tag=first); paidjob.save(dict(r, job_id=None, stage=None, launching=r['created'], waiters=[])); real = W.api.list_jobs
+            if not listed: W.api.list_jobs = lambda **k: []
+            rc, said_ = followed('abandon of a launch never seen', lambda: paidjob.abandon(W.api, first))
+            W.api.list_jobs = real
+            assert rc == (1 if listed else 0) and not cancelled, (listed, rc, said_)
+            end, out = ends(W, v, w, h, b, stopped_client)
+            assert len(W.api.launched) == 1 and not cancelled, (listed, 'a second job beside the one that runs', end)
+
+
+def test_again_on_a_job_that_has_its_result_fetches_it():
+    v, w, h, b = fixture()
+    with World() as W:
+        killed_after_launch(W, v, w, h, b); os.environ['YS_TAIL_AGAIN'] = '1'
+        try: end, out = ends(W, v, w, h, b)
+        finally: os.environ.pop('YS_TAIL_AGAIN')
+        assert end == 'ran' and len(W.api.launched) == 1 and len(W.rows('ACTUAL')) == 1, (end, len(W.api.launched))
+
+
+def test_no_failed_call_books_a_tail_job_at_the_worst_case():
+    """practice pass 2, P2B-3: a record closed without its cost row, one failed call: the worst case was booked for good"""
+    def fails(**k): raise ConnectionError('refused')
+
+    def not_found(**k): raise NotFound()
+    for state in ('closed', 'open'):
+        for how in ('error', 'a 404 before its time', 'only the second call fails'):
+            v, w, h, b = fixture()
+            with World(fail=True, stage='RUNNING') as W:
+                killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; r = paidjob.find(tag=first)
+                if state == 'closed': paidjob.save(dict(r, state='closed', stage='ERROR'))
+                real = W.api.inspect_job; W.api.stage = 'ERROR'; n = [0]
+
+                def second(**k):
+                    n[0] += 1
+                    if n[0] == 2: raise ConnectionError('refused')
+                    return real(**k)
+                W.api.inspect_job = fails if how == 'error' else not_found if how == 'a 404 before its time' else second
+                followed('reconcile', lambda: paidjob.reconcile(W.api))
+                assert not W.rows('ACTUAL') and not paidjob.find(tag=first)['actual_written'], (state, how, W.rows('ACTUAL'), paidjob.find(tag=first))
+                W.api.inspect_job = real; followed('reconcile', lambda: paidjob.reconcile(W.api))
+                assert len(W.rows('ACTUAL')) == 1 and paidjob.find(tag=first)['actual_written'], (state, how, 'never booked once the hub answered')
+        v, w, h, b = fixture()
+        with World(fail=True, stage='RUNNING') as W:      # long after its time a 404 is an answer: the job is gone, and it is booked at the worst case
+            killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; r = paidjob.find(tag=first)
+            paidjob.save(dict(r, created='2026-01-01T00:00:00Z', state=state, stage='ERROR' if state == 'closed' else 'RUNNING')); W.api.inspect_job = not_found
+            followed('reconcile', lambda: paidjob.reconcile(W.api))
+            assert len(W.rows('ACTUAL')) == 1, (state, 'a job long gone is never booked', paidjob.find(tag=first))
+    v, w, h, b = fixture()
+    with World(fail=True, stage='RUNNING') as W:      # abandon whose cost cannot be read stays open and says so
+        killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']; real = W.api.inspect_job; W.api.stage = 'ERROR'; n = [0]
+
+        def second(**k):
+            n[0] += 1
+            if n[0] == 2: raise ConnectionError('refused')
+            return real(**k)
+        W.api.inspect_job = second
+        rc, said_ = followed('abandon', lambda: paidjob.abandon(W.api, first))
+        assert rc == 1 and not W.rows('ACTUAL') and paidjob.find(tag=first)['state'] == 'open' and 'logged' not in said_, (rc, said_)
 
 
 if __name__ == '__main__':
