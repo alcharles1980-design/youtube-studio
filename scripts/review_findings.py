@@ -646,9 +646,12 @@ def main(a):
             print(add(rest[0], opt['change'], opt.get('round'), opt.get('lines'), opt.get('date'), opt.get('dry', False), source=opt.get('source'), commit=opt.get('commit'), commit_date=opt.get('commit-date')))
             return 0
         print(__doc__); return 0 if a[:1] in (['-h'], ['--help']) else 1
+    except BrokenPipeError: raise          # the reader of our output closed the pipe: not "cannot run"
     except Refused as e: print(f'review_findings: REFUSED: {e}', file=sys.stderr); return 1
     except (Unreadable, OSError, UnicodeError, yaml.YAMLError) as e: print(f'review_findings: CANNOT RUN: {e}', file=sys.stderr); return 2      # UnicodeError: bytes that are not text, from whatever read (a file swapped between two reads of one run)
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    try: rc = main(sys.argv[1:]); sys.stdout.flush()
+    except BrokenPipeError: os._exit(0)          # `review_findings.py kinds | head`: the reader closed the pipe; no traceback
+    sys.exit(rc)

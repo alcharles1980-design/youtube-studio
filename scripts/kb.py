@@ -704,5 +704,6 @@ def main(argv, root=ROOT):
 
 
 if __name__ == '__main__':
-    try: sys.exit(main(sys.argv[1:]))
-    except BrokenPipeError: os._exit(0)
+    try: rc = main(sys.argv[1:]); sys.stdout.flush()
+    except BrokenPipeError: os._exit(0)          # `kb.py index | head`: the reader closed the pipe, also when the last words leave at the flush
+    sys.exit(rc)

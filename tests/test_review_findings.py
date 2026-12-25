@@ -902,7 +902,7 @@ def test_finding_pipe_closed(t):
         r, w = os.pipe(); os.close(r)
         try: p = subprocess.run([sys.executable, *cmd.split()], cwd=ROOT, stdout=w, stderr=subprocess.PIPE, text=True, timeout=120)
         finally: os.close(w)
-        ok('Traceback' not in p.stderr and 'BrokenPipe' not in p.stderr, f'{cmd} with its pipe closed: no traceback: {p.stderr[-200:]}')
+        ok('Traceback' not in p.stderr and 'BrokenPipe' not in p.stderr and 'Broken pipe' not in p.stderr and p.returncode == 0, f'{cmd} with its pipe closed: no traceback and no "cannot run": {p.returncode} {p.stderr[-200:]}')
 
 
 def test_finding_real_tree(t):

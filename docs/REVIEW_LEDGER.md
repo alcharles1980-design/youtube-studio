@@ -75,7 +75,7 @@ The flag switches off the whole review check for that ship and is logged, so ste
 
 Only the reports that the folder holds. `check docs/reviews` therefore compares the reports kept in the repo (the PASS reports saved at
 ship time); most ledger files were written from reports that live outside the repo, and its line counts them as "not in docs/reviews
-(not compared)". A report held twice (by its sha256 or its name) or a finding row held twice stops every command: it would be counted twice. So does a finding row with no id. `kb.py check` runs the same whole-folder reading. `review_stats.py | head` ends in silence when the pipe is closed (it was a traceback).
+(not compared)". A report held twice (by its sha256 or its name) or a finding row held twice stops every command: it would be counted twice. So does a finding row with no id. `kb.py check` runs the same whole-folder reading. `review_stats.py | head`, `review_findings.py kinds | head` and `kb.py index | head` end in silence when the reader closes the pipe (it was a traceback, or "CANNOT RUN: Broken pipe").
 
 Every ledger file that `add` wrote is compared, row by row (ids, labels, kinds), with its report read again, where the
 folder holds that report unchanged. A lost or altered row is a fault naming the file and the first row that differs.
