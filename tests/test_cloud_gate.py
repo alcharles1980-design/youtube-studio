@@ -1,269 +1,13 @@
 """pipeline/cloud_gate.py (one verdict for a pushed commit: suite, guard-removal table, changed tests ten times) and the two job modes it adds to
 pipeline/cloudjobs/run_check.py (repeat, guards). NOTHING IS LAUNCHED AND NOTHING IS SPENT: git is real (a scratch repo with its own origin), the hub and
 cloud_checks' launcher are stood in for. Run: python3 tests/test_cloud_gate.py"""
-import atexit, contextlib, importlib.util, io, json, os, pathlib, shutil, subprocess, sys, tempfile, time, types
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
+import contextlib, io, json, os, pathlib, shutil, subprocess, sys, time, types
+import cloud_gate_fixture as fx
+from cloud_gate_fixture import ROOT, FAILS, expect, refused, git, tmp, patched
 import cloud_checks as cc, cloud_gate as g, paidjob
 
-FAILS = []
 
-
-def expect(c, m):
-    if not c: FAILS.append(m)
-
-
-def refused(fn, *a):
-    try: fn(*a)
-    except cc.NoVerdict as e: return str(e)
-    return ''
-
-
-def git(d, *a):
-    return subprocess.run(['git', '-c', 'user.email=t@t', '-c', 'user.name=t', *a], cwd=d, capture_output=True, text=True, check=True).stdout.strip()
-
-
-def tmp(prefix):
-    d = pathlib.Path(tempfile.mkdtemp(prefix=prefix)); atexit.register(shutil.rmtree, d, True); return d
-
-
-SAMPLE = '''from __future__ import annotations
-import os, sys as s
-from a.b import c as d
-global G
-G: int
-H: int = 1
-x = None
-flag = True
-p, (q, *r) = f()
-o.attr = g()
-o[0] = 1
-y = a or b
-ok = n <= 3
-ok2 = not blocked(n)
-ok3 = s.issuperset({n})
-z = 0 if n > 1 else 1
-z += 1
-del z
-@deco
-@other(1)
-def fn(a, b=None, *, c=2) -> int:
-    """doc"""
-    pass
-    return min(a, 30)
-class K(Base, metaclass=M):
-    def m(self) -> bool:
-        return allowed(self)
-    def n(self):
-        global q
-        return None
-    def o(self):
-        return
-for i in items:
-    if i: continue
-    break
-for j in items:
-    pass
-print(j)
-while n < 3:
-    n += 1
-if (w := find()) is None:
-    raise ValueError
-elif w:
-    sys.exit(2)
-assert w, 'no'
-with open(p) as fh, lock():
-    check(fh)
-try:
-    pass
-except (KeyError, ValueError) as e:
-    print(e)
-except:
-    pass
-finally:
-    close()
-match v:
-    case 1 if ready(v):
-        go()
-    case 'a' | 'b':
-        stop()
-with contextlib.suppress(KeyError, OSError):
-    u = getattr(o, 'k', 3) + d.get('k', 1) + s.strip()
-v = [t for t in seq if t if a < t <= b]
-"""a string"""
-...
-'''
-EDITS = [(2, 'import replaced by None', 'import os, sys as s', 'os = s = None'),
-         (3, 'import replaced by None', 'from a.b import c as d', 'd = None'),
-         (6, 'value', '1', 'None'),
-         (7, 'value', 'None', '0'),
-         (8, 'returned or assigned decision', 'True', 'False'),
-         (9, 'value', 'f()', '(None, (None, None,),)'),
-         (10, 'statement removed', 'o.attr = g()', 'pass'),
-         (11, 'statement removed', 'o[0] = 1', 'pass'),
-         (12, 'or without operand 1', 'a or b', '((b))'),
-         (12, 'or without operand 2', 'a or b', '((a))'),
-         (12, 'value', 'a or b', 'None'),
-         (13, 'returned or assigned decision', 'n <= 3', 'False'),
-         (13, 'returned or assigned decision, always true', 'n <= 3', 'True'),
-         (14, 'returned or assigned decision', 'not blocked(n)', 'False'),
-         (14, 'returned or assigned decision, always true', 'not blocked(n)', 'True'),
-         (15, 'returned or assigned decision', 's.issuperset({n})', 'False'),
-         (15, 'returned or assigned decision, always true', 's.issuperset({n})', 'True'),
-         (16, 'value', '0 if n > 1 else 1', 'None'),
-         (16, 'A if C else B', 'n > 1', 'False'),
-         (16, 'A if C else B, always taken', 'n > 1', 'True'),
-         (17, 'statement removed', 'z += 1', 'pass'),
-         (18, 'statement removed', 'del z', 'pass'),
-         (19, 'decorator 1', '@deco', ''),
-         (20, 'decorator 2', '@other(1)', ''),
-         (21, 'default of a parameter', 'None', '0'),
-         (21, 'default of a parameter', '2', 'None'),
-         (24, 'min is its operand 1 alone', 'min(a, 30)', '(a)'),
-         (24, 'min is its operand 2 alone', 'min(a, 30)', '(30)'),
-         (24, 'return', 'min(a, 30)', 'None'),
-         (25, 'class without its base 1', 'Base, metaclass=M', 'metaclass=M'),
-         (25, 'class without its base 2', 'Base, metaclass=M', 'Base'),
-         (27, 'returned or assigned decision', 'allowed(self)', 'False'),
-         (27, 'returned or assigned decision, always true', 'allowed(self)', 'True'),
-         (30, 'statement removed', 'return None', 'pass'),
-         (32, 'statement removed', 'return', 'pass'),
-         (33, 'loop over nothing', 'items', '()'),
-         (34, 'if', 'i', 'False'),
-         (34, 'if, always taken', 'i', 'True'),
-         (34, 'statement removed', 'continue', 'pass'),
-         (35, 'statement removed', 'break', 'pass'),
-         (36, 'NOT COVERED: For', 'for j in items:', None),
-         (38, 'statement removed', 'print(j)', 'pass'),
-         (39, 'while', 'n < 3', 'False'),
-         (39, 'while, always true', 'n < 3', 'True'),
-         (40, 'NOT COVERED: AugAssign', 'n += 1', None),
-         (41, 'if', '(w := find()) is None', '(((w := find()) is None) and False)'),
-         (41, 'if, always taken', '(w := find()) is None', '(((w := find()) is None) or True)'),
-         (42, 'raise / exit', 'raise ValueError', 'pass'),
-         (43, 'if', 'w', 'False'),
-         (43, 'if, always taken', 'w', 'True'),
-         (44, 'raise / exit', 'sys.exit(2)', 'pass'),
-         (45, 'assert', "assert w, 'no'", 'pass'),
-         (46, 'with without its context 1', 'open(p)', '__import__("contextlib").nullcontext(None)'),
-         (46, 'with without its context 2', 'lock()', '__import__("contextlib").nullcontext()'),
-         (47, 'statement removed', 'check(fh)', 'pass'),
-         (50, 'except', '(KeyError, ValueError)', 'ZeroDivisionError'),
-         (50, 'except without its type 1', '(KeyError, ValueError)', '(ValueError,)'),
-         (50, 'except without its type 2', '(KeyError, ValueError)', '(KeyError,)'),
-         (51, 'statement removed', 'print(e)', 'pass'),
-         (52, 'bare except', '', ' ZeroDivisionError'),
-         (55, 'statement removed', 'close()', 'pass'),
-         (56, 'match subject', 'v', 'None'),
-         (57, 'guard of a match arm', 'ready(v)', 'False'),
-         (57, 'guard of a match arm, always taken', 'ready(v)', 'True'),
-         (58, 'statement removed', 'go()', 'pass'),
-         (59, 'match arm', "'a' | 'b'", "'a' | 'b' if False"),
-         (60, 'statement removed', 'stop()', 'pass'),
-         (61, 'suppress', 'contextlib.suppress(KeyError, OSError)', 'contextlib.suppress()'),
-         (61, 'suppress without its type 1', 'contextlib.suppress(KeyError, OSError)', 'contextlib.suppress(OSError)'),
-         (61, 'suppress without its type 2', 'contextlib.suppress(KeyError, OSError)', 'contextlib.suppress(KeyError)'),
-         (61, 'with without its context 1', 'contextlib.suppress(KeyError, OSError)', '__import__("contextlib").nullcontext()'),
-         (62, 'getattr default', "getattr(o, 'k', 3)", "getattr(o, 'k')"),
-         (62, 'value', "getattr(o, 'k', 3) + d.get('k', 1) + s.strip()", 'None'),
-         (62, '.get default', ', 1', ''),
-         (62, '.strip()', 's.strip()', 's'),
-         (63, 'value', '[t for t in seq if t if a < t <= b]', 'None'),
-         (63, 'filter of a comprehension', 't', 'False'),
-         (63, 'filter of a comprehension, always true', 't', 'True'),
-         (63, 'chain without its link 1', 'a < t <= b', '(((t) <= (b)))'),
-         (63, 'chain without its link 2', 'a < t <= b', '(((a) < (t)))'),
-         (63, 'filter of a comprehension', 'a < t <= b', 'False'),
-         (63, 'filter of a comprehension, always true', 'a < t <= b', 'True')]
-
-
-def rows_in(src, lines=None): return g.guard_edits.analyse("p.py", src, set(range(1, 200)) if lines is None else set(lines))
-def edits(src, lines=None): return [(m['kind'], m['was'], m['text']) for m in rows_in(src, lines)[0]]
-def applied(src, m): raw = src.encode(); return (raw[:m['start']] + m['text'].encode() + raw[m['end']:]).decode()
-
-
-def test_edits_are_made_from_the_syntax_tree():
-    """every statement kind, exactly these edits and no other; each one changes the file where it says, compiles and keeps every name bound"""
-    ge = g.guard_edits; every = set(range(1, 200)); ms, census = ge.analyse('p.py', SAMPLE, every)
-    got = [(m['line'], m['kind'], m['was'], m['text']) for m in ms]
-    for e in EDITS: expect(e in got, f'generator: the edit {e} is missing')
-    for e in got: expect(e in EDITS, f'generator: an edit nobody expects: {e}')
-    expect(got == EDITS, 'generator: each edit once, in line order')
-    expect(census == dict(decision=18, removal=28, not_covered=2, nothing=15) and sum(census.values()) == ge.changed_units(SAMPLE, every), f'generator: every statement ends in one class, and the count is its own check: {census}')
-    raw = SAMPLE.encode(); names = ge.bound(__import__('ast').parse(SAMPLE))
-    for m in ms:
-        if m['text'] is None: continue
-        expect(raw[m['start']:m['end']].decode()[:120] == m['was'], f"generator: the place of the edit is the text it names: {m['line']} {m['kind']}")
-        new = applied(SAMPLE, m)
-        try: compile(new, 'x.py', 'exec')
-        except SyntaxError as e: expect(False, f"generator: the edit of line {m['line']} ({m['kind']}) does not compile: {e}")
-        expect(names <= ge.bound(__import__('ast').parse(new)), f"generator: an edit unbinds a name: {m['line']} {m['kind']}")
-    binds = {(m['line'], tuple(m['binds'])) for m in ms}
-    expect({(2, ('os', 's')), (9, ('p', 'q', 'r')), (33, ('i',)), (41, ('w',)), (46, ('fh',)), (34, ())} <= binds, f'generator: each row says what its statement binds: {sorted(binds)}')
-    long = 'def f(a):\n    return a == "' + 'é' * 200 + '"\n'; m = ge.analyse('p.py', long, {2})[0]
-    expect(len(m) == 2 and len(m[0]['was']) == 120 and [applied(long, x).split('return ')[1] for x in m] == ['False\n', 'True\n'], f'generator: `was` is cut for the table, the place is in bytes: {m}')
-    twice = ge.analyse('p.py', 'def f(a):\n    return [1 for i in a if i if i]\n', {2})[0]
-    expect(len({(x['start'], x['text']) for x in twice}) == len(twice) == 5, f'generator: two equal filters are edited each at its own place: {twice}')
-
-
-def test_every_statement_kind_is_accounted_for():
-    """walk the grammar: a sample of every statement and clause class, none of them dropped in silence (review pass 2, G3)"""
-    import ast
-    ge = g.guard_edits
-    have = {
-        'FunctionDef': 'def f(): pass', 'AsyncFunctionDef': 'async def f(): pass', 'ClassDef': 'class C: pass', 'Return': 'def f(a):\n    return a', 'Delete': 'a = 1\ndel a', 'Assign': 'a = f()', 'AugAssign': 'a = 0\na += 1',
-        'AnnAssign': 'a: int = f()', 'For': 'for i in a: g()', 'AsyncFor': 'async def f():\n    async for i in a: g()', 'While': 'while a: g()', 'If': 'if a: g()', 'With': 'with a(): g()', 'AsyncWith': 'async def f():\n    async with a(): g()',
-        'Raise': 'raise a', 'Try': 'try: g()\nfinally: h()', 'TryStar': 'try: g()\nexcept* E: h()', 'Assert': 'assert a', 'Import': 'import a', 'ImportFrom': 'from a import b', 'Global': 'def f():\n    global a', 'Nonlocal': 'def f():\n    a = 1\n    def h():\n        nonlocal a',
-        'Expr': 'g()', 'Pass': 'pass', 'Break': 'for i in a: break', 'Continue': 'for i in a: continue', 'Match': 'match a:\n    case 1: g()', 'TypeAlias': 'type X = int', 'ExceptHandler': 'try: g()\nexcept E: h()', 'match_case': 'match a:\n    case _: g()'}
-    kinds = [c.__name__ for c in [*ast.stmt.__subclasses__(), *ast.excepthandler.__subclasses__(), ast.match_case]]
-    expect(not set(kinds) - set(have), f'a statement kind of this Python has no sample here: {sorted(set(kinds) - set(have))}')
-    for kind in kinds:
-        src = have.get(kind, 'pass') + '\n'; every = set(range(1, 9))
-        rows, census = ge.analyse('p.py', src, every)
-        units = [n for n in ast.walk(ast.parse(src)) if isinstance(n, (ast.stmt, ast.excepthandler, ast.match_case))]
-        expect(sum(census.values()) == len(units) == ge.changed_units(src, every), f'{kind}: {len(units)} statements, accounted {census}')
-        mine = [n for n in units if type(n).__name__ == kind]
-        expect(mine, f'{kind}: the sample holds no such statement')
-        first = ge.header(mine[0])[0]
-        nothing = kind in ('Pass', 'Global', 'Nonlocal', 'Try', 'TryStar', 'FunctionDef', 'AsyncFunctionDef', 'ClassDef')
-        expect(nothing or any(m['line'] == first for m in rows), f'{kind}: changed, and no row at all: {rows}')
-    for src in ('type X = int\n', 'async def f():\n    async for i in a: g()\n', 'from a import *\n'):
-        rows, census = ge.analyse('p.py', src, set(range(1, 9)))
-        expect(census['not_covered'] == 1 and [m for m in rows if m['text'] is None], f'no valid edit is a NOT COVERED row, never silence: {src!r} {rows}')
-
-
-def test_an_edit_never_breaks_the_program_it_tests():
-    """G1: a walrus stays bound; a loop, a with and an import keep their names"""
-    e = edits('if (x := f()) is None:\n    raise E\nuse(x)\n')
-    expect(('if', '(x := f()) is None', '(((x := f()) is None) and False)') in e and ('if, always taken', '(x := f()) is None', '(((x := f()) is None) or True)') in e and not any(k.startswith('if') and t in ('True', 'False') for k, _, t in e), f'walrus: {e}')
-    e = edits('while (c := read()) and c != "q": use(c)\n'); expect(not any(t in ('True', 'False') and ':=' in w for _, w, t in e), f'walrus in a member: {e}')
-    e = edits('v = g(y := h())\nuse(y)\n'); expect(('value', 'g(y := h())', '((g(y := h())), None)[1]') in e, f'walrus in a value: {e}')
-    e = edits('for i in a: g()\nuse(i)\n'); expect([k for k, _, _ in e] == ['NOT COVERED: For', 'statement removed', 'statement removed'], f'a loop whose name is read after it has no edit: {e}')
-    e = edits('i = 0\nfor i in a: g()\nuse(i)\n'); expect(('loop over nothing', 'a', '()') in e, f'unless the name is bound before it: {e}')
-    e = edits('for i in a: g(i)\nfor i in b: g(i)\nc = [i for i in d]\n'); expect([k for k, _, _ in e].count('loop over nothing') == 2, f'a later loop or comprehension binds its own: {e}')
-    e = edits('with open(p) as fh: fh.read()\n'); expect(('with without its context 1', 'open(p)', '__import__("contextlib").nullcontext(None)') in e, f'with: {e}')
-
-
-def test_again_clamps_and_returns():
-    """G2, G3: the shapes pass 2 found unheld"""
-    for src, was in (('return n <= CAP', 'n <= CAP'), ('return not B.issuperset({n})', 'not B.issuperset({n})'), ('ok = n <= 3', 'n <= 3')):
-        e = edits(f'def f(n):\n    {src}\n'); expect(('returned or assigned decision, always true', was, 'True') in e and ('returned or assigned decision', was, 'False') in e, f'G2: a decision is forced both ways: {src}: {e}')
-    e = edits('while n < 3: n += 1\n'); expect(('while, always true', 'n < 3', 'True') in e and ('while', 'n < 3', 'False') in e, f'G2: while both ways: {e}')
-    for src, row_ in (('check(n)', ('statement removed', 'check(n)', 'pass')), ('for i in a:\n    if i:\n        continue', ('statement removed', 'continue', 'pass')), ('@deny\ndef f(): pass', ('decorator 1', '@deny', '')),
-                      ('x = min(n, 30)', ('min is its operand 1 alone', 'min(n, 30)', '(n)')), ('try: g()\nexcept: pass', ('bare except', '', ' ZeroDivisionError')), ('x = getattr(o, "a", 1)', ('getattr default', 'getattr(o, "a", 1)', "getattr(o, 'a')".replace("'", '"')))):
-        e = edits(src + '\n'); expect(row_ in e, f'G3: {src!r}: {row_} not in {e}')
-
-
-def test_only_the_changed_lines():
-    src = ('def f(a, x):\n    assert a\n    match x:\n        case 1:\n            pass\n        case _ if a:\n            pass\n    if a:\n        x = 1\n    b = x if a else 2\n'
-           '    with suppress(E): pass\n    try: pass\n    except E: pass\n    raise E\n')
-    expect(rows_in(src, set())[0] == [] and rows_in(src, {5})[0] == [], 'no changed statement that does anything, no edit')
-    expect([(m['line'], m['kind']) for m in rows_in(src, {9})[0]] == [(9, 'value')], f'a changed line in the BODY of an if does not edit its condition: {rows_in(src, {9})[0]}')
-    e = edits('if (a\n        or b):\n    pass\n', {2}); expect(('one condition of an or', 'b', 'False') in e and ('if, always taken', 'a\n        or b', 'True') in e, f'a test continued onto a new line: {e}')
-
-
-class Scratch:
-    """a repo with an origin: main, and a pushed branch that changes a module, adds a test, a shell script and a page"""
+class Built:
     def __init__(self):
         self.d = tmp('ys_gate_'); r = self.r = self.d / 'repo'
         for n in ('pipeline', 'scripts', 'tests', 'docs'): (r / n).mkdir(parents=True)
@@ -278,18 +22,21 @@ class Scratch:
         (r / 'other.py').write_text('if 1: pass\n'); git(r, 'rm', '-q', 'docs/a.md')
         git(r, 'add', '-A'); git(r, 'commit', '-qm', 'work'); self.sha = git(r, 'rev-parse', 'HEAD'); git(r, 'push', '-q', 'origin', 'work')
 
+
+_BUILT = []
+
+
+class Scratch:
+    """a repo with an origin: main, and a pushed branch that changes a module, adds a test, a shell script and a page. Built once, then copied."""
+    def __init__(self):
+        if not _BUILT: _BUILT.append(Built())
+        b = _BUILT[0]; self.d = tmp('ys_gate_'); r = self.r = self.d / 'repo'
+        shutil.copytree(b.r, r); shutil.copytree(b.d / 'origin.git', self.d / 'origin.git')
+        git(r, 'remote', 'set-url', 'origin', str(self.d / 'origin.git')); self.first, self.main, self.sha = b.first, b.main, b.sha
+
     def commit(self, files, msg='more'):
         for f, text in files.items(): (self.r / f).write_text(text)
         git(self.r, 'add', '-A'); git(self.r, 'commit', '-qm', msg); return git(self.r, 'rev-parse', 'HEAD')
-
-
-@contextlib.contextmanager
-def patched(obj, **kv):
-    old = {k: getattr(obj, k) for k in kv}
-    for k, v in kv.items(): setattr(obj, k, v)
-    try: yield
-    finally:
-        for k, v in old.items(): setattr(obj, k, v)
 
 
 def test_the_diff_is_read_from_the_commit():
@@ -453,6 +200,8 @@ class Hub:
 
 
 def ten(f): return steps(f, [True] * 10)
+
+
 def rows_of(*ends, test='tests/test_mod.py'): return dict(rows=[dict(i=i, end=e, test=test if e == 'RED' else '', why='FAIL' if e == 'RED' else '') for i, e in enumerate(ends)])
 
 
@@ -529,6 +278,18 @@ def test_one_command_one_verdict():
 
 
 def test_refusals_and_limits():
+    worst = g.MAX_JOBS * (cc.TIMEOUT['repeat'] / 60 * cc.PRICE_MIN['cpu-upgrade'])
+    expect(worst <= cc.JOB_CAP_USD, f'at the listed price a full repeat part stays under the cap: ${worst:.2f}')
+    expect(g.REPEAT * g.SLOW_S + 360 <= cc.TIMEOUT['repeat'] and g.GUARD_JOBS == 40 and g.GUARD_FLAVOR == 'cpu-basic', 'ten runs at the slow limit fit in a repeat job; the guard table uses the small machine')
+    full = [dict(name=f'f #{k + 1}', ok=True, rc=0, seconds=1.0) for k in range(10)]; full[-1].update(ok=False, rc=None, cut=True)
+    expect(g.judge_repeat('f', full)[0] == 'NO VERDICT', 'C2: ten steps with the last cut are nine runs, not SLOW')
+    H = Hub(**GOOD)
+    with patched(g.guard_edits, ROW_LIMIT_S=1): code, out = H.gate()
+    expect(code == 2 and 'NOT FITTING' in out and not any(a['mode'] == 'guards' for a in H.asked), f'no verdict in words, nothing paid: {out}')
+    H = Hub(**GOOD); buf = io.StringIO()
+    with H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--plan'], api=H.api)
+    with H.on(): rec = g.record_of(H.sha)
+    expect(code == 0 and H.asked == [] and not rec.exists() and 'guards: 1 jobs' in buf.getvalue() and 'estimate for the run: $' in buf.getvalue(), f'--plan says the cost and launches and writes nothing: {buf.getvalue()}')
     H = Hub(**GOOD); H.price = 0.006; code, out = H.gate()      # 2 x 3600 s x 0.006 = $0.72 for the repeat part; 1440 s x 0.006 = $0.14 for the one guards job
     expect(code == 2 and [a['check'] for a in H.asked] == ['guards-1of1'] and 'b  PASS' in out and 'd  NO VERDICT' in out and 'worst case $0.72 for 2 repeat jobs is over the $0.50' in out and 'a  PASS' in out, f'a part whose worst case is over the cap is refused before its first launch, and does not hide the others: {out}')
     H = Hub(**GOOD); H.price = 0.004
@@ -593,252 +354,6 @@ def test_polling_until_the_wait_is_over():
     expect(code == 3 and 0.9 < time.time() - t0 < 5 and len(H.asked) == 3, f'the wait ends the polling; polling asks about the jobs it has, it never goes through the launcher again: {code} after {time.time() - t0:.1f} s, {len(H.asked)} asks')
 
 
-# ---------- the job side: pipeline/cloudjobs/run_check.py ----------
-def runner():
-    spec = importlib.util.spec_from_file_location('run_check_gate', ROOT / 'pipeline/cloudjobs/run_check.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    m.Run.say = lambda self, text: (self.log.write(text + '\n'), self.log.flush())[0]      # the job's lines go to its log only: this file's own output names its own failures
-    return m
-
-
-MOD = 'import os\ndef limit(n):\n    if n > 10: return 10\n    return n\ndef unused(n):\n    if n: return 1\n    return 2\ndef spin(n):\n    while n: n = n and os.environ.get("NEVER")\n    return 0\n'
-TEST = 'import sys; sys.path.insert(0, "pipeline"); import mod\nif mod.limit(50) != 10: print("FAIL limit: no cap"); sys.exit(1)\nmod.spin(0)\nprint("ok")\n'
-
-
-def job_repo():
-    d = tmp('ys_gatejob_'); r = d / 'repo'; (r / 'pipeline').mkdir(parents=True); (r / 'tests').mkdir()
-    (r / 'pipeline/mod.py').write_text(MOD); (r / 'tests/test_mod.py').write_text(TEST); (r / 'tests/test_red.py').write_text('raise AssertionError("always")\n')
-    (r / 'tests/test_esc.py').write_text('import os, pathlib, sys; sys.path.insert(0, "pipeline"); import mod\nif mod.unused(1) != 1: pathlib.Path(os.environ["ESC"], "dropped").write_text("x")\n')
-    (r / 'tests/test_litter.py').write_text('import pathlib, subprocess, sys; sys.path.insert(0, "pipeline"); import mod\npathlib.Path("left.txt").write_text("x"); pathlib.Path("pipeline/mod.py").write_text("broken(")\n')
-    (r / '.gitignore').write_text('ignored/\n'); git(r, 'init', '-q', '-b', 'main'); git(r, 'add', '-A'); git(r, 'commit', '-qm', 'x')
-    return d, r
-
-
-def edit(i, was, now, tests, src=MOD, f='pipeline/mod.py'):
-    a = src.encode().index(was.encode()); return dict(i=i, file=f, line=src[:src.index(was)].count('\n') + 1, kind='if', was=was, text=now, start=a, end=a + len(was.encode()), tests=tests)
-
-
-def results(got): return [(x['i'], x['end'], x['test']) for x in got]
-
-
-def test_the_guards_job():
-    m = runner(); d, r = job_repo(); esc = d / 'root'; esc.mkdir()
-    run = m.Run(d, time.time() + 600, dict(os.environ, ESC=str(esc)))
-    rows = [edit(0, 'n > 10', 'False', ['tests/test_red.py', 'tests/test_mod.py']), edit(1, 'if n: return 1', 'if False: return 1', ['tests/test_mod.py']), edit(2, 'n > 10', 'False False', ['tests/test_mod.py']),
-            edit(3, 'n > 10', 'False', ['tests/test_red.py']), edit(4, 'n > 10', 'False', []), edit(5, 'if n: return 1', 'if False: return 1', ['tests/test_red.py', 'tests/test_mod.py']),
-            dict(edit(6, 'n > 10', 'False', ['tests/test_mod.py']), was='n > 99')]
-    got = m.run_guards(run, r, dict(rows=rows), root=str(esc))
-    expect(results(got)[0] == (0, 'RED', 'tests/test_mod.py') and got[0]['why'] == 'FAIL limit: no cap', f'a removal a test catches is RED, with the test and its failing line: {got[0]}')
-    expect(results(got)[1] == (1, 'STILL GREEN', '') and got[1]['why'] == '', f'a removal no test notices is STILL GREEN: {got[1]}')
-    expect(got[2]['end'] == 'RUNNER ERROR' and 'does not compile' in got[2]['why'] and got[6]['end'] == 'RUNNER ERROR' and 'not the one the edit was made from' in got[6]['why'] and got[4]['end'] == 'RUNNER ERROR', f'no edit on other text, none that does not compile, no row without a test: {got}')
-    for i in (3, 5): expect(got[i]['end'] == 'NO VERDICT' and got[i]['test'] == 'tests/test_red.py' and 'not green on the unedited commit (exit 1' in got[i]['why'], f'D2: a test that is red unedited is never left out in silence: {got[i]}')
-    expect((r / 'pipeline/mod.py').read_text() == MOD and git(r, 'status', '--porcelain', '--ignored') == '', 'the cloned copy is never edited')
-    expect(run.steps[-1]['ok'] is True and run.steps[-1]['name'] == 'guard rows: 7 of 7' and all(x['seconds'] >= 0 for x in got), f'the job says it ran every row: {run.steps[-1]}')
-    log = (d / 'log.txt').read_text(); expect('ROW 0 RED pipeline/mod.py:3 if [tests/test_mod.py] FAIL limit: no cap' in log, 'each row is in the job log')
-
-
-def add_test(r, name, text):
-    (r / name).write_text(text); git(r, 'add', '-A'); git(r, 'commit', '-qm', name)
-
-
-def test_each_run_has_a_clean_copy():
-    """G4: nothing one row leaves behind reaches the next"""
-    m = runner(); d, r = job_repo()
-    add_test(r, 'tests/test_dirty.py', 'import os, pathlib, sys\nfor p in (".git/busy", os.environ["HOME"] + "/busy", os.environ["TMPDIR"] + "/busy", "busy", "pipeline/__pycache__"):\n'
-             '    if pathlib.Path(p).exists(): print("FAIL left over:", p); sys.exit(1)\n    pathlib.Path(p).write_text("x")\nsys.path.insert(0, "pipeline"); import mod\n'
-             'pathlib.Path("pipeline/mod.py").write_text("broken(")\n')
-    run = m.Run(d, time.time() + 600, dict(os.environ))
-    got = m.run_guards(run, r, dict(rows=[edit(i, 'n > 10', 'False', ['tests/test_dirty.py']) for i in range(2)]))
-    expect(results(got) == [(0, 'STILL GREEN', ''), (1, 'STILL GREEN', '')], f'each run is in its own clean copy with its own HOME and TMPDIR: {got}')
-    add_test(r, 'tests/test_reach.py', f'import pathlib\npathlib.Path({str(r)!r}, "reached").write_text("x")\n')
-    try: m.run_guards(m.Run(d, time.time() + 600, dict(os.environ)), r, dict(rows=[edit(0, 'n > 10', 'False', ['tests/test_reach.py'])])); expect(False, 'a run that changed the cloned copy must stop the job')
-    except RuntimeError as e: expect('not as it was after a run of tests/test_reach.py' in str(e), f'{e}')
-
-
-def counter(r, name, body):
-    """a test whose n-th run does `body` (n from 1), counted in a file outside every copy"""
-    add_test(r, name, f'import os, pathlib, sys\nf = pathlib.Path(os.environ["MARKS"], {name[-6:-3]!r}); n = int(f.read_text()) + 1 if f.exists() else 1; f.write_text(str(n))\nsys.path.insert(0, "pipeline"); import mod\n{body}\n')
-
-
-def test_red_is_real():
-    """G4, D2: flaky tests decide nothing"""
-    m = runner()
-    for name, body, tests, end, why in (
-            ('tests/test_fl1.py', 'sys.exit(1 if n == 1 else 0)', ['tests/test_fl1.py', 'tests/test_mod.py'], 'RED', ''),
-            ('tests/test_fl2.py', 'sys.exit(1 if n == 1 else 0)', ['tests/test_fl2.py'], 'NO VERDICT', 'not green on the unedited commit'),
-            ('tests/test_fl3.py', 'sys.exit(1 if n == 2 else 0)', ['tests/test_fl3.py'], 'NO VERDICT', 'red once and green once'),
-            ('tests/test_fl4.py', 'sys.exit(1 if n > 1 else 0)', ['tests/test_fl4.py'], 'NO VERDICT', 'after the rows'),
-            ('tests/test_fl5.py', 'sys.exit(1 if n == 3 else 0)', ['tests/test_fl5.py'], 'NO VERDICT', 'after the rows')):
-        d, r = job_repo(); (d / 'marks').mkdir(); counter(r, name, body)
-        got = m.run_guards(m.Run(d, time.time() + 600, dict(os.environ, MARKS=str(d / 'marks'))), r, dict(rows=[edit(0, 'n > 10', 'False', tests)]))
-        expect(got[0]['end'] == end and why in got[0]['why'], f'{name} {body}: {end}, got {got[0]}')
-
-
-def test_an_edit_that_breaks_the_program_is_not_red():
-    m = runner(); d, r = job_repo(); run = m.Run(d, time.time() + 600, dict(os.environ))
-    bad = dict(edit(0, 'n > 10', 'nn > 10', ['tests/test_mod.py']), binds=['nn'])
-    got = m.run_guards(run, r, dict(rows=[bad, dict(bad, i=1, binds=[])]))
-    expect([x['end'] for x in got] == ['EDIT INVALID', 'RED'] and 'fault of the generator' in got[0]['why'], f'a name the edited statement binds going missing is the edit\'s fault; another is a caught guard: {got}')
-    B = lambda out, **row_: m.edit_broke(out, dict(dict(file='pipeline/mod.py', text='x', binds=['a']), **row_))
-    expect(B("NameError: name 'a' is not defined") and B("UnboundLocalError: cannot access local variable 'a' where it is not associated with a value") is True, 'a bound name missing')
-    expect(B("ImportError: cannot import name 'a' from 'mod'") and not B("ImportError: no ffmpeg here") and not B("NameError: name 'b' is not defined") and B("NameError: name '__import__' is not defined", text='__import__("x")'), 'an import of a name the edit dropped; not the program\'s own errors')
-    expect(B('  File "/w/row/repo/pipeline/mod.py", line 3\n    x =\nSyntaxError: bad') and not B('  File "/w/row/repo/pipeline/mod.py", line 3, in f\nSyntaxError: bad') and not B('  File "t.py", line 1\nSyntaxError: bad'), 'the reader could not read the edited file')
-    expect(m.row_verdict(1, "NameError: name 'a' is not defined", False, dict(file='f', text='x', binds=['a']))[0] == 'EDIT INVALID' and m.row_verdict(0, "NameError: name 'a' is not defined", False, dict(binds=['a'], text='x', file='f'))[0] == 'STILL GREEN', 'only a red run can be the edit\'s fault')
-
-
-def test_the_job_ends_without_an_answer():
-    m = runner(); d, r = job_repo(); esc = d / 'root'; esc.mkdir()
-    one = [edit(0, 'if n: return 1', 'if False: return 1', ['tests/test_esc.py']), edit(1, 'n > 10', 'False', ['tests/test_mod.py'])]
-    run = m.Run(d, time.time() + 600, dict(os.environ, ESC=str(esc)))
-    got = m.run_guards(run, r, dict(rows=one), root=str(esc))
-    expect(len(got) == 1 and got[0]['end'] == 'ESCAPE' and 'dropped' in got[0]['why'] and run.steps[-1]['ok'] is False, f'a new name in "/" during a row is an ESCAPE, and the job stops there: {got}')
-    (esc / 'dropped').unlink()
-    two = [edit(i, 'n > 10', 'False', ['tests/test_mod.py']) for i in range(2)]
-    got = m.run_guards(m.Run(d, time.time() + 600, dict(os.environ)), r, dict(rows=two), root=str(d / 'nosuchdir'))
-    expect([x['end'] for x in got] == ['UNKNOWN (98)'] * 2 and 'not an escape' in got[0]['why'], f'a listing of "/" that cannot be made: {got}')
-    for label, seq in (('before', [None, ['a']]), ('after', [['a'], None])):
-        it = iter(seq)
-        with patched(m, root_listing=lambda at: next(it)): got = m.run_guards(m.Run(d, time.time() + 600, dict(os.environ)), r, dict(rows=two[:1]))
-        expect([x['end'] for x in got] == ['UNKNOWN (98)'], f'a listing that could not be made {label} the row: {got}')
-    expect(m.root_listing(str(esc)) == [] and m.root_listing(str(d / 'nosuchdir')) is None and 'tmp' in m.root_listing(), 'the listing: the names, or None when it cannot be read')
-    ok, red = (0, ''), (1, 'FAIL y'); gone = BlockingIOError(11, 'x')
-    for label, seq, end in (('not started before the rows', [gone, ok], 'NO VERDICT'), ('cut with the edit', [ok, 'cut'], 'NOT RUN'),
-                            ('not started with the edit', [ok, gone, ok], 'UNKNOWN (98)'), ('cut while a red is run again', [ok, red, 'cut'], 'NOT RUN'), ('not started when run again', [ok, red, gone, ok], 'UNKNOWN (98)'), ('red twice', [ok, red, red, ok], 'RED'),
-                            ('not green after', [ok, ok, red], 'NO VERDICT'), ('cut after', [ok, ok, 'cut'], 'NO VERDICT')):
-        got = m.run_guards(fake_run(m, d, seq), r, dict(rows=two[:1]))
-        expect([x['end'] for x in got] == [end], f'C1: {label}: {end}, got {got}')
-    expect(m.run_guards(fake_run(m, d, ['cut']), r, dict(rows=two[:1])) == [], 'cut before the rows: no row is started')
-    both = [edit(0, 'n > 10', 'False', ['tests/test_a.py', 'tests/test_b.py'])]
-    for label, seq, end in (('caught by the second', [ok, ok, gone, red, red, ok, ok], 'RED'), ('not known for the first, green on the second', [ok, ok, gone, ok, ok, ok], 'UNKNOWN (98)'),
-                            ('the second not green after, caught by the first', [ok, ok, red, red, ok, red], 'RED'), ('cut in the first: no other is started', [ok, ok, 'cut'], 'NOT RUN')):
-        got = m.run_guards(fake_run(m, d, seq), r, dict(rows=both))
-        expect([x['end'] for x in got] == [end], f'{label}: {end}, got {got}')
-    run = m.Run(d, time.time() + 600, dict(os.environ)); t0 = time.time()
-    with patched(m, ROW_MIN_S=1.5): got = m.run_guards(run, r, dict(rows=[edit(0, 'while n:', 'while True:', ['tests/test_mod.py'])]))
-    expect(got[0]['end'] == 'RED' and 'time limit' in got[0]['why'] and time.time() - t0 < 30, f'an edit that makes the test run for ever is stopped and is RED: {got} {time.time() - t0:.0f} s')
-    expect(m.ROW_MIN_S == 60, 'the floor of a row\'s time limit is a minute')
-    run = m.Run(d, time.time() + 600, dict(os.environ)); limits = []; real = run.sh
-    def sh(cmd, **kv): limits.append(kv['limit']); return real(cmd, **kv)
-    run.sh = sh
-    with patched(m, ROW_MIN_S=0.001, time=types.SimpleNamespace(time=iter(range(0, 100000, 7)).__next__)): m.run_guards(run, r, dict(rows=two[:1]))
-    expect(limits == [m.TEST_LIMIT, 63, 63, 63], f'the first unedited run has a test file\'s limit; the others three times what it took: {limits}')
-    run = m.Run(d, time.time() + 59, dict(os.environ))
-    got = m.run_guards(run, r, dict(rows=two[:1]))
-    expect(got == [] and run.steps[-1]['ok'] is False and run.steps[-1]['name'] == 'guard rows: 0 of 1', f'with under a minute left nothing is started, and the job says rows are missing: {run.steps[-1]}')
-    run = m.Run(d, time.time() + 600, dict(os.environ)); n = []
-    def slow(cmd, **kv): n.append(1); run.deadline = time.time() + 70; return 0, ''
-    run.sh = slow; got = m.run_guards(run, r, dict(rows=two))
-    expect(got == [], f'time for the second unedited run of every test is kept: no row is started into it: {got}')
-    import ctypes
-    def no_lib(*a): raise OSError('no libc here')
-    with patched(ctypes, CDLL=no_lib): got = m.run_guards(m.Run(d, time.time() + 600, dict(os.environ)), r, dict(rows=two[:1]))
-    expect([x['end'] for x in got] == ['RED'], f'guards: without the orphan collector the rows still run: {got}')
-    V = m.row_verdict
-    expect(V(0, 'FAIL x', False) == ('STILL GREEN', '') and V(1, 'a\n  FAIL t: why\nb', False) == ('RED', 'FAIL t: why') and V(2, 'x\nAssertionError: boom', False)[1] == 'AssertionError: boom' and V(3, 'nothing', False) == ('RED', 'exit 3'),
-           'verdict of one run: exit 0 is green whatever it printed; red names the failing line, or the exit code')
-    expect(V(1, 'not ok 3 - x', False)[1] == 'not ok 3 - x' and V(1, 'x\n1 FAILED\n', False)[1] == '1 FAILED' and V(1, 'FAILURES everywhere', False) == ('RED', 'exit 1'), 'verdict of one run: the failing line')
-    expect(V(None, '', False)[0] == 'RED' and V(None, '', True)[0] == 'NOT RUN' and V(98, 'OSError: x', False)[0] == 'UNKNOWN (98)', 'verdict of one run: its own limit, the job\'s end, not started')
-
-
-def test_the_job_user_owns_the_copy():
-    m = runner(); d, r = job_repo(); home = d / 'h'; home.mkdir(); (home / 'cfg').write_text('c')
-    asked = []; real = m.subprocess.run
-    def fake(cmd, **kv):
-        if kv.get('user'): asked.append((cmd, kv['user'], kv['group'])); kv = {k: v for k, v in kv.items() if k not in ('user', 'group', 'extra_groups')}
-        return real(cmd, **kv) if cmd[0] != 'pkill' else types.SimpleNamespace(returncode=0)
-    add_test(r, 'tests/test_home.py', 'import os, pathlib, sys\nassert pathlib.Path(os.environ["HOME"], "cfg").read_text() == "c"\npathlib.Path("/tmp", "ys_gate_left_" + str(os.getpid())).write_text("x")\n')
-    before = set(os.listdir('/tmp'))
-    run = m.Run(d, time.time() + 600, dict(os.environ, HOME=str(home))); run.user = 'runner'; real_sh = run.sh
-    run.sh = lambda cmd, **kv: real_sh(cmd, **dict(kv, user=None))
-    with patched(m.subprocess, run=fake): got = m.run_guards(run, r, dict(rows=[edit(0, 'n > 10', 'False', ['tests/test_home.py'])]))
-    expect([x['end'] for x in got] == ['STILL GREEN'] and asked and {(u, g_) for _, u, g_ in asked} == {('runner', 'runner')}, f'with a test user every copy is made as that user, with its HOME as the job set it up: {got}')
-    expect(not [n for n in set(os.listdir('/tmp')) - before if n.startswith('ys_gate_left_')], 'what a run left in /tmp is removed')
-    try: m.run_guards(m.Run(d, time.time() + 600, dict(os.environ)), d / 'nosuch', dict(rows=[])); expect(False, 'a copy that cannot be checked must stop the job')
-    except (RuntimeError, OSError): pass
-
-
-def test_sweep_and_repeat():
-    m = runner(); d, r = job_repo()
-    alive = subprocess.Popen(['sleep', '30']); t0 = time.time()
-    expect(m.sweep(None) == 0 and time.time() - t0 < 5, 'sweep: a child that is still alive is not waited for')
-    alive.kill(); alive.wait()
-    p = subprocess.Popen(['true']); time.sleep(0.3)
-    expect(m.sweep(None) == 1 and m.sweep(None) == 0, 'sweep: every dead child is collected, and it says how many')
-    killed = []
-    with patched(m.subprocess, run=lambda cmd, **kv: killed.append(cmd)): m.sweep('runner'); m.sweep(None); m.sweep('')
-    expect(killed == [['pkill', '-KILL', '-u', 'runner']], f'sweep: what the test user left running is killed, and only with a user: {killed}')
-    def gone(cmd, **kv): raise OSError('no pkill')
-    with patched(m.subprocess, run=gone): expect(m.sweep('runner') == 0, 'sweep: a machine that cannot start pkill still collects')
-
-    run = m.Run(d, time.time() + 600, dict(os.environ))
-    (r / 'tests/test_flaky.py').write_text('import pathlib, sys\nf = pathlib.Path("count"); n = int(f.read_text()) if f.exists() else 0; f.write_text(str(n + 1)); sys.exit(1 if n == 1 else 0)\n')
-    (r / 'tests/test_slow.py').write_text('import time; time.sleep(30)\n')
-    m.run_repeat(run, r, dict(files=['tests/test_flaky.py', 'tests/test_slow.py'], times=3, limit=1))
-    got = [(s['name'], s['ok'], s['rc']) for s in run.steps]
-    expect(got == [('tests/test_flaky.py #1', True, 0), ('tests/test_flaky.py #2', False, 1), ('tests/test_flaky.py #3', True, 0), ('tests/test_slow.py #1', False, None), ('tests/test_slow.py #2', False, None), ('tests/test_slow.py #3', False, None)],
-           f'repeat: each file the asked number of times, numbered from 1, a run past the limit stopped: {got}')
-    expect(g.judge_repeat('tests/test_flaky.py', run.steps)[0] == 'FLAKY', 'the gate reads the job\'s own step names')
-
-
-def test_modes_reach_the_job():
-    """the real main() of the job program, apt, pip and the upload stood in for"""
-    m = runner(); d, src = job_repo()
-    real = m.Run.must; ran = []
-    def must(self, cmd, **kv): ran.append(cmd); return real(self, cmd, **kv) if cmd[0] == 'git' else ''
-    m.Run.must = must; m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
-    def job(n, **part):
-        spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='c', setup=['pip install setup-step'], image='i', timeout=900, work=str(d / f'w{n}'), **part)
-        old = dict(os.environ)
-        try: os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
-        finally: os.environ.clear(); os.environ.update(old)
-        return sent[-1]
-    res = job(1, mode='guards', rows=[edit(0, 'n > 10', 'False', ['tests/test_mod.py'])])
-    expect(res['ok'] is True and [(x['i'], x['end']) for x in res['rows']] == [(0, 'RED')] and ['bash', '-e', '-c', 'pip install setup-step'] in ran, f'guards mode: CI\'s installs first, the rows in result.json: {res}')
-    res = job(2, mode='repeat', files=['tests/test_mod.py'], times=2, limit=60)
-    expect(res['ok'] is True and [s['name'] for s in res['steps']] == ['tests/test_mod.py #1', 'tests/test_mod.py #2'] and 'rows' not in res, f'repeat mode: {res}')
-    res = job(3, mode='tests', files=['tests/test_mod.py'])
-    expect([s['name'] for s in res['steps']] == ['tests/test_mod.py'], f'tests mode is unchanged: {res}')
-    expect(cc.TIMEOUT['guards'] == 1440 and cc.TIMEOUT['repeat'] == 3600 and cc.EXPECTED_MIN['guards'] == 11 and cc.EXPECTED_MIN['repeat'] == 8, 'the two kinds of job have their timeout and estimate in cloud_checks')
-    worst = g.MAX_JOBS * (cc.TIMEOUT['repeat'] / 60 * cc.PRICE_MIN['cpu-upgrade'])
-    expect(worst <= cc.JOB_CAP_USD, f'at the listed price a full repeat part stays under the cap: ${worst:.2f}')
-    expect(g.REPEAT * g.SLOW_S + 360 <= cc.TIMEOUT['repeat'] and g.GUARD_JOBS == 40 and g.GUARD_FLAVOR == 'cpu-basic', 'ten runs at the slow limit fit in a repeat job; the guard table uses the small machine')
-
-
-# ---------- review round 1 (25 Dec 2026): each finding, named ----------
-def test_f1_a_positive_guard_is_also_removed():
-    e = edits('def f(ok):\n    if ok: return "sent"\n    return "refused"\n')
-    expect(('if, always taken', 'ok', 'True') in e and ('if', 'ok', 'False') in e, f'F1: `if ok: act()` is tried both ways: {e}')
-    e = edits('x = a() if ok else b()\n'); expect(('A if C else B, always taken', 'ok', 'True') in e, f'F1: a ternary too: {e}')
-
-
-def test_f2_each_member_of_a_compound_gets_its_own_edit():
-    e = edits('def f(a, b, c):\n    if not (a and b): raise E\n    if c or (a and b): pass\n')
-    for want in (('one condition of an and', 'a', 'True'), ('one condition of an and', 'b', 'True'), ('one condition of an or', 'c', 'False')):
-        expect(want in e, f'F2: {want} under `not` or nested: {e}')
-    expect(sum(k == 'one condition of an and' for k, _, _ in e) == 4, f'F2: both `a and b` give both their members: {e}')
-    e = edits('try: pass\nexcept (KeyError, ValueError): pass\n')
-    expect(('except without its type 1', '(KeyError, ValueError)', '(ValueError,)') in e and ('except without its type 2', '(KeyError, ValueError)', '(KeyError,)') in e, f'F2: each type of an except is left out in turn: {e}')
-    e = edits('x = a or b\n'); expect(('or without operand 1', 'a or b', '((b))') in e and ('or without operand 2', 'a or b', '((a))') in e, f'F2: in a value the first operand is dropped too: {e}')
-    e = edits('if 0 <= v <= 9: pass\n'); expect(('chain without its link 1', '0 <= v <= 9', '(((v) <= (9)))') in e and ('chain without its link 2', '0 <= v <= 9', '(((0) <= (v)))') in e, f'F2: each bound of a chain: {e}')
-
-
-def test_f3_asserts_match_guards_and_suppress_get_an_edit():
-    e = edits('def f(p):\n    assert p.exists(), "no"\n'); expect(e == [('assert', 'assert p.exists(), "no"', 'pass')], f'F3: an assert without a compare: {e}')
-    src = 'match x:\n    case 1 if ready(x): go()\n    case 2: stop()\n'; e = edits(src)
-    expect(('guard of a match arm, always taken', 'ready(x)', 'True') in e and ('guard of a match arm', 'ready(x)', 'False') in e and ('match arm', '2', '2 if False') in e, f'F3: match guards and arms: {e}')
-    src2 = 'import contextlib\nwith contextlib.suppress(KeyError, OSError):\n    pass\n'; e = edits(src2)
-    expect(('suppress', 'contextlib.suppress(KeyError, OSError)', 'contextlib.suppress()') in e and ('suppress without its type 1', 'contextlib.suppress(KeyError, OSError)', 'contextlib.suppress(OSError)') in e, f'F3: suppress: {e}')
-    e = edits('from contextlib import suppress\nwith suppress(KeyError): pass\n'); expect(('suppress', 'suppress(KeyError)', 'suppress()') in e, f'F3: a bare suppress: {e}')
-    for text in (src, src2):
-        for m in g.guard_edits.mutants_of('p.py', text, set(range(1, 9))): compile(applied(text, m), 'p.py', 'exec')
-
-
-def test_f4_a_condition_added_on_a_continuation_line_is_found():
-    e = edits('if (a\n        or b):\n    pass\n', {2}); expect(('one condition of an or', 'b', 'False') in e and ('if, always taken', 'a\n        or b', 'True') in e, f'F4: a bare name on the second line of an old test: {e}')
-    e = edits('v = [i for i in z if (i\n     and i != 3)]\n', {2}); expect(('filter of a comprehension, always true', 'i\n     and i != 3', 'True') in e and ('one condition of an and', 'i != 3', 'True') in e, f'F4: a filter continued onto a new line: {e}')
-    e = edits('while (a and\n       b):\n    pass\n', {2}); expect(('one condition of an and', 'b', 'True') in e, f'F4: while: {e}')
-    e = edits('x = y(1) if (a or\n     b) else 2\n', {2}); expect(('one condition of an or', 'b', 'False') in e, f'F4: ternary: {e}')
-
-
 def test_f5_an_excuse_names_one_guard():
     rows = [row(0, was='x is None', line=5), row(1, was='x is None', line=90), row(2, was='x is None', line=90)]
     got = {i: dict(i=i, end='STILL GREEN', test='', why='') for i in range(3)}; why = 'line 90, the first one: main() has returned above it'
@@ -854,33 +369,6 @@ def test_f6_changed_shell_tests_are_named():
     expect('NOT COVERED (changed, not repeated): tests/sub/test_deep.py, tests/test_hooks.sh' in out and 'adds or changes no test file' not in out, f'F6: {out}')
     S = Scratch(); c = S.commit({'tests/test_quiet.py': 'def test_a():\n    assert 0\n'}); git(S.r, 'push', '-q', 'origin', 'work'); H = Hub(S, **{'guards-1of1': rows_of(*['RED'] * 6), 'repeat-1of2': dict(steps=ten('tests/test_mod.py')), 'repeat-2of2': dict(steps=ten('tests/test_new.py'))}); H.sha = c; code, out = H.gate()
     expect(code == 1 and 'NOTHING RAN tests/test_quiet.py' in out and [x for a in H.asked if a['mode'] == 'repeat' for x in a['part']['files']] == ['tests/test_mod.py', 'tests/test_new.py'], f'sweep: a test file that runs nothing is not ten green runs: {out}')
-
-
-def fake_run(m, d, seq, deadline=600):
-    """run.sh answers from `seq`: (rc, out) , an exception, or 'cut' (stopped by the job's end)"""
-    run = m.Run(d, time.time() + deadline, dict(os.environ)); it = iter(seq)
-    def sh(cmd, **kv):
-        x = next(it)
-        if x == 'cut': run.deadline = time.time() + 2; return None, ''
-        if isinstance(x, Exception): raise x
-        return x
-    run.sh = sh; return run
-
-
-def test_c2_a_repeat_run_cut_by_the_job_is_no_run():
-    m = runner(); d, r = job_repo(); (r / 'tests/q.py').write_text('import time; time.sleep(3)\n')
-    run = m.Run(d, time.time() + 7.5, dict(os.environ)); m.run_repeat(run, r, dict(files=['tests/q.py'], times=10, limit=300))
-    end, line = g.judge_repeat('tests/q.py', run.steps)
-    expect(end == 'NO VERDICT' and run.steps[-1].get('cut') is True and len(run.steps) < 10, f'C2: {line} {run.steps[-2:]}')
-    n = len(run.steps); run.deadline = time.time() + 0.5; m.run_repeat(run, r, dict(files=['tests/q.py'], times=3, limit=300))
-    expect(len(run.steps) == n, 'C2: no run is started when the job is at its end')
-    full = [dict(name=f'f #{k + 1}', ok=True, rc=0, seconds=1.0) for k in range(10)]; full[-1].update(ok=False, rc=None, cut=True)
-    expect(g.judge_repeat('f', full)[0] == 'NO VERDICT', 'C2: ten steps with the last cut are nine runs, not SLOW')
-
-
-def test_c3_removing_a_syntaxerror_handler_is_a_caught_guard():
-    out = 'Traceback (most recent call last):\n  File "t.py"\nSyntaxError: invalid syntax\n'
-    expect(runner().row_verdict(1, out, False)[0] == 'RED', 'C3: a plain traceback ending in SyntaxError')
 
 
 def test_c5_any_error_is_exit_2():
@@ -1078,31 +566,6 @@ def test_a_red_shard_stays_red():
     expect(code == 1, f'a shard with a red step that then broke is a failure, not "no verdict": {code}')
 
 
-def test_the_jobs_are_packed_by_seconds():
-    ge = g.guard_edits; R = lambda i, *t: dict(i=i, tests=list(t))
-    times = {'a': 10.0, 'b': 100.0, 'c': 700.0, 'd': 1700.0, 'e': 2000.0}
-    jobs = ge.pack([R(i, 'a') for i in range(100)], times, 40)
-    expect(len(jobs) == 3 and sorted(m['i'] for j in jobs for m in j['rows']) == list(range(100)) and all(j['seconds'] <= ge.TARGET_S and j['timeout'] >= 1440 for j in jobs), f'quick rows share a job: {[(len(j["rows"]), j["seconds"], j["timeout"]) for j in jobs]}')
-    jobs = ge.pack([R(i, 'b') for i in range(12)], times, 2)
-    expect(len(jobs) == 2 and sum(len(j['rows']) for j in jobs) == 12, f'never more jobs than allowed: the jobs grow instead: {len(jobs)}')
-    jobs = ge.pack([R(0, 'c', 'd', 'a')], times, 40)
-    expect([m['tests'] for j in jobs for m in j['rows']] == [['c'], ['d', 'a']] and all(j['timeout'] >= 4 * sum(times[t] for t in j['rows'][0]['tests']) for j in jobs), f'D3: a row whose tests fit no one job is split over jobs, each long enough: {jobs}')
-    quick, sure = ge.pack([R(i, 'a', 'b') for i in range(8)], times, 1)[0], ge.pack([R(i, 'a', 'b') for i in range(8)], times, 1, thorough=True)[0]
-    expect(sure['timeout'] >= ge.SETUP_S + 2 * 110 + 8 * 210 > quick['timeout'], f'a second try holds the case where no edit is caught: {quick["timeout"]} {sure["timeout"]}')
-    for rows, most, say in (([R(0, 'e')], 40, 'takes 2000 s'), ([R(i, 'd') for i in range(30)], 2, 'need more than 2 jobs')):
-        try: ge.pack(rows, times, most); why = ''
-        except ValueError as e: why = str(e)
-        expect('NOT FITTING' in why and say in why, f'D3: what cannot fit is said, not launched: {why!r}')
-    expect(ge.pack([], times, 40) == [] and ge.pack([R(0, 'z')], times, 40)[0]['seconds'] == 4 * ge.DEFAULT_S, 'a test never timed counts at the default')
-    H = Hub(**GOOD)
-    with patched(g.guard_edits, ROW_LIMIT_S=1): code, out = H.gate()
-    expect(code == 2 and 'NOT FITTING' in out and not any(a['mode'] == 'guards' for a in H.asked), f'no verdict in words, nothing paid: {out}')
-    H = Hub(**GOOD); buf = io.StringIO()
-    with H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--plan'], api=H.api)
-    with H.on(): rec = g.record_of(H.sha)
-    expect(code == 0 and H.asked == [] and not rec.exists() and 'guards: 1 jobs' in buf.getvalue() and 'estimate for the run: $' in buf.getvalue(), f'--plan says the cost and launches and writes nothing: {buf.getvalue()}')
-
-
 def test_again_of_the_suite_is_narrow_and_once():
     broke = '  run t left no result.\nSUITE NO VERDICT: x'
     def run(codes_text, *a, **other):
@@ -1188,31 +651,6 @@ def test_report_lines_say_only_what_is_so():
     expect(code == 1 and 'NOTHING RAN tests/test_only.py' in out and H.asked == [], f'the only changed test runs nothing: FAIL, and nothing to launch: {code} {out}')
 
 
-def test_the_job_keeps_and_marks_the_right_runs():
-    m = runner(); d, r = job_repo(); (r / 'tests/q.py').write_text('pass\n'); (r / 'tests/z.py').write_text('import time; time.sleep(9)\n')
-    run = m.Run(d, time.time() + 600, dict(os.environ)); m.run_repeat(run, r, dict(files=['tests/z.py'], times=1, limit=0.5))
-    m.run_repeat(run, r, dict(files=['tests/q.py'], times=1, limit=60))
-    run.deadline = time.time() + 4; m.run_repeat(run, r, dict(files=['tests/q.py'], times=1, limit=60))
-    expect([(s['rc'], 'cut' in s) for s in run.steps] == [(None, False), (0, False), (0, False)], f'a run over its own limit, or ended well near the job\'s end, is not a cut one: {run.steps}')
-
-    def counted(seq, deadline=600):
-        run = fake_run(m, d, seq, deadline); n = []; sh = run.sh
-        def count(*a, **k): n.append(1); return sh(*a, **k)
-        run.sh = count; return run, n
-    ok = (0, ''); two = [edit(i, 'n > 10', 'False', ['tests/test_a.py', 'tests/test_b.py']) for i in range(2)]
-    run, n = counted([ok] * 20); m.run_guards(run, r, dict(rows=two))
-    expect(len(n) == 8, f'each test runs twice on the unedited commit, however many rows use it, and once a row: {len(n)}')
-    run, n = counted([ok, ok, (1, 'FAIL z'), (1, 'FAIL z'), ok, ok]); got = m.run_guards(run, r, dict(rows=two[:1]))
-    expect(len(n) == 6 and got[0]['end'] == 'RED', f'after a red test no other is run for the row: {len(n)} {got}')
-    run = m.Run(d, time.time() + 600, dict(os.environ)); asked = []
-    def late(*a, **k):
-        asked.append(1)
-        if len(asked) == 2: run.deadline = time.time() + 4
-        return 0, ''
-    run.sh = late; got = m.run_guards(run, r, dict(rows=[edit(0, 'n > 10', 'False', ['tests/test_a.py'])]))
-    expect([x['end'] for x in got] == ['NO VERDICT'] and 'no time left' in got[0]['why'], f'a row whose test could not be run again afterwards has no verdict: {got}')
-
-
 def test_a_resolved_launch_that_never_happened_is_launched():
     key = paidjob.key_of(cc.KIND, 's', 'c', {}, 'i', 'src', cc.BOOT); rec = dict(tag='a', key=key, state='open', stage=None, created='2026-12-25T10:00:00Z')
     def resolve(api, r): return dict(r, state='closed', stage='NEVER_LAUNCHED')
@@ -1223,13 +661,4 @@ def test_a_resolved_launch_that_never_happened_is_launched():
     expect(seen == [1], 'a record that turns out to have made no job does not stand for one')
 
 
-if __name__ == '__main__':
-    for n, f in list(globals().items()):
-        if n.startswith('test_') and callable(f):
-            before = len(FAILS)
-            try: f()
-            except (Exception, SystemExit) as e: FAILS.append(f'{n} broke: {type(e).__name__}: {str(e)[:300]}')
-            FAILS[before:] = [f'{n}: {x}' for x in FAILS[before:]]
-            if FAILS: break      # one failing test is the answer, and the guard table runs this file once per edit (25 Dec 2026: the slowest job took 29.5 min)
-    print('FAIL ' + '\nFAIL '.join(FAILS) if FAILS else 'ok: cloud gate (edits from the diff, the table, ten runs, one verdict, limits, the job modes)')
-    sys.exit(1 if FAILS else 0)
+if __name__ == '__main__': fx.main(globals(), 'cloud gate (the table judged, ten runs, one verdict, the record, limits, --again)')

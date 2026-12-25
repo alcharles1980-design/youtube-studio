@@ -25,7 +25,7 @@
  "tests/test_clock_use.py": 0.5,
  "tests/test_cloud_checks.py": 50.2,
  "tests/test_cloud_fast.py": 11.8,
- "tests/test_cloud_gate.py": 90.0,
+ "tests/test_cloud_gate.py": 35.0,
  "tests/test_cloud_harden.py": 16.2,
  "tests/test_cloud_regressions.py": 28.2,
  "tests/test_cloud_render.py": 19.2,
@@ -203,5 +203,7 @@
  "tests/test_upscale_deterministic.py": 0.7,
  "tests/test_variety_check.py": 0.2,
  "tests/test_watchdog.py": 0.3,
- "tests/test_xbrl_match.py": 0.2
+ "tests/test_xbrl_match.py": 0.2,
+ "tests/test_cloud_job.py": 35.0,
+ "tests/test_guard_edits.py": 2.0
 }

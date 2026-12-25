@@ -351,7 +351,7 @@ def pack(rows, times, most, thorough=False):
     is caught, so no row can be left over again."""
     t = lambda x: times.get(x, DEFAULT_S)
     units = sorted((dict(row, tests=c) for row in rows for c in chunks(row['tests'], times)), key=lambda u: (u['tests'], u['i']))
-    exp = lambda u: 2 * t(u['tests'][0]) + 0.2 * sum(t(x) for x in u['tests'][1:])      # caught by the first test, which runs twice; one in ten runs them all
+    exp = lambda u: t(u['tests'][0]) + 0.2 * sum(t(x) for x in u['tests'][1:])      # caught by the first test, run twice and stopping at its first failure; one in ten runs them all
     full = lambda u: sum(t(x) for x in u['tests']) + max(t(x) for x in u['tests'])
     target = TARGET_S
     while True:
