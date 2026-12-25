@@ -187,7 +187,7 @@ def sync(push=False, root=None):
             rows = merge(read_claims(mine, root) if mine else [], read_claims(theirs, root))
             if not cas(commit_claims(rows, [theirs, mine], root), mine, root): continue
         if not push or not tip(REF, root): return 'claims merged with origin'
-        # --no-verify: a data-only ref (ids and branch names); the pre-push hook would run the whole repo test on a commit that holds no repo
+        # --no-verify: a data-only ref (ids and branch names); the pre-push hook checks a pushed commit with that commit's own scripts/repo_ci.sh, and refuses one that holds no repo
         try: git('push', '-q', '--no-verify', 'origin', f'{REF}:{BRANCH}', root=root); return 'claims pushed'
         except Bad as e: why = str(e)
     raise Bad(f'could not push the claims: origin kept changing or refused ({why})')
