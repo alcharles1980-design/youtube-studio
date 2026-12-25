@@ -1408,8 +1408,8 @@ def test_each_way_forward_a_new_stop_prints_is_followed_once():
 
     class NotFound(Exception):
         def __init__(self): super().__init__('404 Client Error: Not Found'); self.response = type('R', (), {'status_code': 404})()
-    # one 404 for a running job's stage: "run the same command again after that (a result it made meanwhile is fetched for $0), or pay again now on purpose with YS_TAIL_AGAIN=1 in front"
-    for way in ('its result came meanwhile', 'YS_TAIL_AGAIN=1'):
+    # one 404 for a running job's stage: the job is waited for, and the stop at the end of the wait says "run the same command again to go on waiting, or: python3 pipeline/paidjob.py abandon <run>"
+    for way in ('the same command again', 'the printed abandon command'):
         v, w, h, b = fixture()
         with World(fail=True, stage='RUNNING') as W:
             key = killed_after_launch(W, v, w, h, b); real = W.api.inspect_job; n = [0]
@@ -1419,17 +1419,19 @@ def test_each_way_forward_a_new_stop_prints_is_followed_once():
                 if n[0] == 1: raise NotFound()
                 return real(**k)
             W.api.inspect_job = once
-            with Patched((CT, '_sleep', lambda s: None)), contextlib.redirect_stdout(io.StringIO()):
-                try: CT.run(v, w, h, b, 'HEAD', api=W.api); end = 'ran'
-                except (CT.TailFailed, SystemExit) as e: end = str(getattr(e, 'code', None) or e)
-            assert 'a result it made meanwhile is fetched for $0' in end and 'YS_TAIL_AGAIN=1 in front' in end and len(W.api.launched) == 1, end
-            W.api.fail = False; W.api.stage = 'COMPLETED'
-            if way == 'its result came meanwhile':
-                W.api.run_job_body(key); res, out = W.run(v, w, h, b)
-                assert res['rc'] is not None and len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1, (way, len(W.api.launched), W.rows('ACTUAL'))
+            end, _ = ends(W, v, w, h, b)
+            said_ = re.search(r'run the same command again to go on waiting, or: python3 pipeline/paidjob\.py abandon (\S+)', end)
+            assert said_ and len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and not W.rows('ACTUAL'), end
+            W.api.fail = False
+            if way == 'the same command again':
+                W.api.stage = 'COMPLETED'; W.api.run_job_body(key); launches, rows = 1, 1
             else:
-                with Patched((os, 'environ', dict(os.environ, YS_TAIL_AGAIN='1'))): res, out = W.run(v, w, h, b)
-                assert res['rc'] is not None and len(W.api.launched) == 2 and len(W.rows('ESTIMATE')) == 2 and len(W.rows('ACTUAL')) == 2, (way, len(W.api.launched))
+                def cancel_job(*, job_id): W.api.stage = 'CANCELED'
+                W.api.cancel_job = cancel_job
+                with contextlib.redirect_stdout(io.StringIO()): assert paidjob.abandon(W.api, said_.group(1)) == 0
+                W.api.stage = 'COMPLETED'; launches, rows = 2, 2
+            end, out = ends(W, v, w, h, b)
+            assert end == 'ran' and len(W.api.launched) == launches and len(W.rows('ESTIMATE')) == rows and len(W.rows('ACTUAL')) == rows, (way, end, len(W.api.launched), W.rows('ACTUAL'))
             assert not [r for r in paidjob.records('tail', v.name) if r['state'] == 'open']
     # the master command after a hub failure: "run the same command again when the hub answers"
     v, w, h, b = fixture()
