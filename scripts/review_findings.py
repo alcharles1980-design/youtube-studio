@@ -67,12 +67,12 @@ BEGAN = '2026-01-01'      # the year this repo began: no review is older
 NUMBER = r'[0-9]{1,7}'      # ASCII digits only: str.isdigit() also takes a superscript two and the digits of other scripts
 
 
-def day_fault(v, last=None):
+def day_fault(v, last=None, first=BEGAN):
     if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', v): return 'is not YYYY-MM-DD'
     try: datetime.date.fromisoformat(v)
     except ValueError: return 'is not a day of the calendar'
     last = last or clock.today().isoformat()
-    return '' if BEGAN <= v <= last else f'is not a day from {BEGAN} to today ({last}): a review is not older than the repo and not from the future'
+    return '' if first <= v <= last else f'is not a day from {first} to today ({last}): a review is not older than the repo and not from the future'
 
 
 def moment_fault(v):
@@ -769,7 +769,11 @@ def finish(main, name):
         rc = main(sys.argv[1:])
         if sys.stdout is not None: sys.stdout.flush()
     except BrokenPipeError: os._exit(0)          # `... | head`: the reader closed the pipe; no traceback
-    except OSError as e:
+    except Exception as e:
+        if not isinstance(e, OSError):
+            try: print(f'{name}: CANNOT RUN: an error nobody foresaw ({type(e).__name__}: {str(e)[:120]})', file=sys.stderr); sys.stderr.flush()
+            except Exception: pass
+            os._exit(2)
         try: print(f'{name}: CANNOT WRITE its answer ({type(e).__name__}: {e.strerror}); what it printed is not whole', file=sys.stderr); sys.stderr.flush()
         except Exception: pass
         os._exit(2)

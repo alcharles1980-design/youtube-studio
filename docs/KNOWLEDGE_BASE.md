@@ -105,6 +105,19 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
 - Those two pages hold old rows with another number of cells than their table. Their ids are listed in `loose:` on the page's line in
   `ops/kb_sources.yaml`. A row outside that list that reads this way is a fault: write a pipe inside a cell as `\|`.
 
+## Columns left out on purpose
+`tests/test_kb.py` `test_content_whole` holds, on the real pages, that every non-empty cell of every row, every value of every entry and
+every bullet lands whole in one field of an item (a cell that is no field of its own goes into `more`, under its column's name; `show
+<id>` prints it and `search` reads it). It names page, row, column and words of any cell that does not. Left out on purpose, and why:
+- The index (`evals/LESSONS_INDEX.md`): `lesson`. It is a copy of the pilot page's own words, made by `scripts/evals.py`; "held by" is read.
+- The findings ledger: `record`, `round`, `verdict`, `lines`, `sha`, `source`, `commit`, `commit_date`, `date_from`, `ancestors`,
+  `descendants`. They place a REVIEW (its round, its size, its commit); `scripts/review_stats.py` counts them. An item is a finding.
+- The retro lines: `agent`, `agents`, `correction_flaws`, `correction_refs`, `correction_sources`, `corrections`, `external`,
+  `fingerprint`, `guardrail_ideas`, `model`, `outcome`, `procedures`, `project`, `scope`, `skill_feedback`, `skills_used`, `went_well`.
+  `scripts/learn.py` reads them and files their lessons on the other pages (inbox, memory, skills' lessons), which are sources here; a
+  retro with no gotcha gives no item, so its id, branch and task then describe nothing; the time of day of a retro is not kept, its day is.
+- A row read loosely (more cells than its table, listed in `loose:`): its further cells are kept in `more` as "further cells".
+
 ## Limits: no word is said
 - One file of a pattern removed by a commit, where git's history here does not reach that commit (a shallow copy, as on GitHub's
   runner: `check` prints a NOTE saying so). Why it stays: only history knows what a pattern once matched; a tracked list of every

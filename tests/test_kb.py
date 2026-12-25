@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """scripts/kb.py on a small fixed repo (stated results), then on the real one. No network. Run as a script."""
-import contextlib, io, json, pathlib, re, shutil, subprocess, sys, tempfile
+import contextlib, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -790,7 +790,7 @@ def test_finding_removed_with_a_commit(t):
     skill's lessons: every item it held gone, `check: ok`). Git's history names it; a removal that is meant is stated in ops/kb_sources.yaml."""
     git = lambda d, *a: subprocess.run(['git', '-C', str(d), '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', *a], check=True, capture_output=True)
     extra = {'.claude/skills/other/LEARNINGS.md': '- 2026-12-10 · a second skill lesson\n', 'learning/retros/c.jsonl': json.dumps(dict(id='abd', task='t', utc='2026-12-15T00:00:00', gotchas=['okapi gotcha'])) + '\n',
-             'ops/review_findings/b_review1.csv': FILES['ops/review_findings/a_review1.csv'].replace('a_review1', 'b_review1'), 'learning/external-skills/outside.md': '- 2026-12-10 · a lesson of a skill from outside\n'}
+             'ops/review_findings/b_review1.csv': FILES['ops/review_findings/a_review1.csv'].replace('a_review1', 'b_review1').replace('trusted as typed', 'copied from another row'), 'learning/external-skills/outside.md': '- 2026-12-10 · a lesson of a skill from outside\n'}
     for n, f in enumerate(extra):
         d = repo(t / f'rm{n}', **extra); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'base'); ok(not kb.load(d)[1]['problems'], f'the committed fixture reads clean: {kb.load(d)[1]["problems"]}')
         git(d, 'rm', '-q', f); git(d, 'commit', '-qm', 'gone'); rc, o, e = run(d, 'check'); p = kb.load(d)[1]['problems']
@@ -814,6 +814,185 @@ def test_finding_removed_with_a_commit(t):
         kb.subprocess.run = lambda a, **kw: keep(['false'], **{k: v for k, v in kw.items()}) if a[:2] == ['git', 'log'] else keep(a, **kw)
         d = repo(t / 'rmg'); keep(['git', '-C', str(d), 'add', '-A'], check=True); git(d, 'commit', '-qm', 'base'); p = kb.load(d)[1]['problems']; ok(any('git log' in x for x in p), f'git cannot tell which files were removed: said, not read as none: {p}')
     finally: kb.subprocess.run = keep
+
+
+def norm(s): return ' '.join(str(s).split())
+
+
+def test_content_whole():
+    """Attack 4, part A: whole cells reached no field (the inbox's seen cell, the Check column of the flaws page, the pilot page's Kind and How):
+    the builder's sweep called a row "held" when ONE word of it stood in an item. Standing, on the REAL pages: every non-empty cell of every
+    row, every value of every entry and every bullet lands WHOLE in one field of an item, or its column is declared left out (SCHEMA `left`,
+    `unread`) and stands on docs/KNOWLEDGE_BASE.md with the reason. A cell that does not is named: page, row, column, words."""
+    got, rep = kb.load(ROOT); by = {r['id']: r for r in got}; conf = kb.read_yaml((ROOT / kb.CONFIG).read_text()); files = kb.repo_files(ROOT)
+    every = [norm(x) for r in got for x in r['also']]
+    def lands(item, cell):
+        c = norm(cell)
+        return item is not None and any(c in norm(item[k]) for k in kb.FIELDS if k not in ('seen', 'also')) or any(c in a for a in (item or {}).get('also', []))
+    pages, cells, miss, left = 0, 0, [], set()
+    PRE = {'inbox': 'in:{}', 'pilot': 'pl:PL{}', 'flaws': 'sf:{}', 'problems': 'pb:{}'}
+    for s in conf['sources']:
+        kind, spec = s['type'], kb.SCHEMA[s['type']]
+        for f in [f for f in files if kb.glob_re(s['glob']).match(f)]:
+            pages += 1; text = (ROOT / f).read_text()
+            if spec['kind'] == 'table':
+                for r in kb.table_rows(text, [], kind, []):
+                    idc = next(iter(spec['cols'])); item = by.get(PRE[kind].format(r[idc]))
+                    for c in spec['cols']:
+                        if not r[c] or c in spec.get('left', {}): continue
+                        cells += 1
+                        if not lands(item, r[c]): miss.append(f'{f}, row {r[idc]}, column "{c}": {r[c][:60]}')
+                    if r.get('~rest'):
+                        cells += 1
+                        if not lands(item, r['~rest']): miss.append(f'{f}, row {r[idc]}, the cells beyond its table: {r["~rest"][:60]}')
+                if kind == 'pilot':
+                    pages += 1; ispec = kb.SCHEMA['index']; left |= {('index', c) for c in ispec['left']}
+                    for r in kb.table_rows((ROOT / 'evals/LESSONS_INDEX.md').read_text(), [], 'index'):
+                        cells += 1
+                        if not lands(by.get(f'pl:PL{r["#"]}'), r['held by']): miss.append(f'evals/LESSONS_INDEX.md, row {r["#"]}, column "held by": {r["held by"][:60]}')
+            elif spec['kind'] == 'yaml':
+                for d in kb.read_yaml(text)[spec['top']]:
+                    item = by.get(('af:' if kind == 'failures' else 'dr:') + d['id'])
+                    for k, v in d.items():
+                        for x in (v if isinstance(v, list) else [v]):
+                            cells += 1
+                            if not lands(item, x) and x not in by: miss.append(f'{f}, entry {d["id"]}, key "{k}": {str(x)[:60]}')
+            elif spec['kind'] == 'jsonl':
+                left |= {('retros', k) for k in spec['unread']}
+                for line in text.splitlines():
+                    d = json.loads(line); mine = [r for r in got if r['id'].startswith(f'rt:{d["id"]}:')]
+                    for k in spec['keys']:
+                        v = d.get(k)
+                        for x in ([v] if isinstance(v, str) else [f'{a}: {b}' for a, b in v.items()] if isinstance(v, dict) else v or []):
+                            if not x: continue
+                            cells += 1
+                            if k in ('utc', 'day'): hit = not mine or any(r['date'] == x[:10] for r in mine) or bool(d.get('utc') and k == 'day')
+                            elif k in ('id', 'branch', 'task'): hit = not mine or any(lands(r, x) for r in mine)          # a retro with no lesson gives no item: its id, branch and task have nothing to describe
+                            else: hit = any(lands(r, x) for r in mine) or any(norm(x) in a for a in every)          # or folded into the lesson it names
+                            if not hit: miss.append(f'{f}, retro {d["id"]}, key "{k}": {str(x)[:60]}')
+            elif spec['kind'] == 'ledger':
+                left |= {('ledger', c) for c in spec['left']}
+                for x in kb.ledger.read_file(ROOT / f, kb.ledger.kinds(ROOT)[0]):
+                    if x['record'] != 'finding': continue
+                    item = by.get(f'rf:{x["report"].removesuffix(".md")}:{x["id"]}')
+                    for c in kb.ledger.COLS:
+                        if not x[c] or c in spec['left']: continue
+                        cells += 1
+                        if not lands(item, x[c]): miss.append(f'{f}, row {x["id"]}, column "{c}": {x[c][:60]}')
+            else:
+                for _, line in kb.bullets(text):
+                    cells += 1; words = norm(re.sub(r'^(?:\[[ xX]\] )?\d{4}-\d\d-\d\d\b\s*[·:]?\s*', '', line))
+                    if not any(words in norm(r['what']) for r in got if r['source'] == f or f in r['also']) and not any(words in a for a in every): miss.append(f'{f}, a bullet: {line[:60]}')
+    ok(not miss, f'{len(miss)} cell(s) of the real pages land whole in no field of their item, e.g. {miss[:6]}')
+    page = (ROOT / 'docs/KNOWLEDGE_BASE.md').read_text()
+    ok(all(f'`{c}`' in page.split('## Columns left out on purpose')[-1].split('\n## ')[0] for _, c in left), f'every column left out on purpose stands on the page with its reason: {sorted(c for _, c in left if f"`{c}`" not in page.split("## Columns left out on purpose")[-1].split(chr(10) + "## ")[0])}')
+    ok(pages >= 150 and cells >= 9000, f'content whole: {pages} pages, {cells} cells'); print(f'content whole: {pages} pages, {cells} cells, {len(left)} columns left out on purpose')
+
+
+def test_finding_seen_as_the_writer_writes_it(t):
+    """Attack 4, part A: the inbox's seen count was read only from a cell of digits; scripts/evals.py writes "seen +1, near iNNN". Writer and reader
+    against each other, in a copy of the tree's tools."""
+    ok(kb.seen_count('3') == 3 and kb.seen_count('seen') == 1 and kb.seen_count('') == 1 and kb.seen_count('seen +1, near i083; seen +1, near i095; moved 22 Dec 2026') == 3 and kb.seen_count('near i5; seen +1, near i9') == 2, 'the count: a number, or one and one more for every mark')
+    d = t / 'seen'; (d / 'scripts').mkdir(parents=True); (d / 'evals').mkdir()
+    for f in (ROOT / 'scripts').glob('*.py'): shutil.copy(f, d / 'scripts' / f.name)
+    (d / 'evals/INBOX.md').write_text('| id | date | source | agent | suggestion | flaw ID | seen | status/decision | due |\n|---|---|---|---|---|---|---|---|---|\n| i001 | 2026-12-14 | a retro | builder | check the cost row of every paid render job before launch | NEW |  | open | 2026-12-21 |\n')
+    code = 'import sys; sys.path.insert(0, "scripts"); import evals\nfor s in ("check the cost row of every paid render job before the launch", "check the cost row of each paid render job before launch"): print(evals.inbox_add("a retro", "builder", s))'
+    r = subprocess.run([sys.executable, '-c', code], cwd=d, capture_output=True, text=True, timeout=120); text = (d / 'evals/INBOX.md').read_text(); marks = text.count('seen +1')
+    ok(r.returncode == 0 and marks >= 1, f'the writer marked a recurrence in its own form: {r.returncode} {marks} {r.stdout[-200:]}{r.stderr[-300:]}')
+    e = repo(t / 'seen2', **{'evals/INBOX.md': text}); got = {x['id']: x for x in kb.load(e)[0]}
+    ok(got['in:i001']['seen'] == 1 + marks and 'seen +1' in got['in:i001']['more'], f'the reader counts what the writer wrote, and keeps the cell: {got["in:i001"]["seen"]} {got["in:i001"]["more"]}')
+    rc, o, _ = run(e, 'index', '--top'); ok('in:i001' in o and f'seen {1 + marks}' in o, f'a lesson seen again stands among the top traps: {o[:300]}')
+
+
+def test_printed_commands(t):
+    """Attack 4, part A: `for <area word>` printed "all of them: kb.py search ..." and that command left out 43 of 128. Every command the tool
+    prints is run here and compared with what its line says. A print site of a `kb.py ...` command with no row below fails the test."""
+    src = (ROOT / 'scripts/kb.py').read_text().split('def main(')[0] + (ROOT / 'scripts/kb.py').read_text().split('def main(')[1]
+    sites = sorted(set(re.findall(r'kb\.py (search|for|show|check|stats|index|export)\b', '\n'.join(l for l in src.splitlines() if 'print(' in l or l.startswith('MORE') or 'return f' in l or 'rep[' in l))))
+    TESTED = {'show', 'for', 'search', 'index'}; ok(set(sites) <= TESTED, f'every printed command has its check here: {sorted(set(sites) - TESTED)}'); n = 0
+    ids = lambda o: re.findall(r'^(?:- )?((?:in|pl|sf|pb|rf|af|dr|rt|mem|sl|ow|oc):.*?)  \[', o, re.M)
+    for word in ('voice', 'money', 'render', 'approval'):
+        rc, o, _ = run(ROOT, 'for', word, '--n', '3'); n += 1
+        m = re.search(r'(\d+) more item\(s\) are not filed under it', o); cmd = re.search(r'all of them: kb\.py (for \S+ --n \d+)', o)
+        if not m: continue
+        ok(bool(cmd), f'for {word}: the line with the command is printed: {o[-300:]}')
+        rc, o2, _ = run(ROOT, *cmd[1].split()); part = o2.split('more item(s) are not filed under it')[1].split('all of them:')[0]; shown = ids(part)
+        ok(rc == 0 and len(shown) == int(m[1]) and len(set(shown)) == len(shown), f'for {word}: "all of them" shows all {m[1]} of them: {len(shown)}')
+        filed = re.search(rf'^{word}: (\d+) item\(s\)', o2, re.M)
+        if filed: ok(len(ids(o2.split('more item(s) are not filed under it')[0])) == int(filed[1]), f'for {word}: and all {filed[1]} filed under it')
+    rc, o, _ = run(ROOT, 'for', 'scripts/ship.sh', '--n', '2'); more = re.search(r'\.\.\. (\d+) more: (--n \d+)', o); n += 1
+    ok(bool(more), f'a cut list says how to see the rest: {o[:300]}')
+    rc, o2, _ = run(ROOT, 'for', 'scripts/ship.sh', *more[2].split()); ok(len(ids(o2.split('more item(s)')[0])) == int(more[1]) + 2 and ' more: --n ' not in o2, f'"N more: --n M" shows them all: {len(ids(o2.split("more item(s)")[0]))}')
+    rc, o, _ = run(ROOT, 'search', 'cost', 'row', '--n', '5'); n += 1; ok(kb.MORE in o, 'search ends with the show line')
+    for i in ids(o): rc, s, _ = run(ROOT, 'show', i); ok(rc == 0 and f'\nid: {i}\n' in s and f'no item {i}' not in s, f'"kb.py show <id>" shows {i}')
+    rc, o, _ = run(ROOT, 'for', 'no-such-area-word-xyz'); try_ = re.search(r'try: kb\.py search "([^"]*)"', o); n += 1; ok(bool(try_) and run(ROOT, 'search', try_[1])[0] == 0, f'the "try: kb.py search" line runs: {o[:200]}')
+    rc, o, e = run(ROOT, 'search', 'cost', '--area', 'no-such-area-xyz'); try_ = re.search(r'try `for ([^`]*)`', e); n += 1; ok(rc == 2 and bool(try_) and run(ROOT, 'for', try_[1])[0] == 0, f'the "try `for`" line runs: {e}')
+    rc, o, _ = run(ROOT, 'index', '--top'); n += 1; ok(rc == 0 and 'generated by scripts/kb.py index' in o and len(ids(o)) == 30, f'the index names the command that makes it, and --top holds 30: {len(ids(o))}')
+    print(f'printed commands: {n} run and compared ({len(sites)} kinds of command printed)')
+
+
+def test_finding_attack4_rest(t):
+    """Attack 4, part A, the other rows: a removal inside a merge commit, a removal staged with `git rm`, the note on a shallow copy (held by
+    no test), odd arguments and a lost or non-UTF-8 output (tracebacks), a date in another spelling, status words in another case, the names
+    of a retro's named sayings, a NUL byte in the lessons index."""
+    git = lambda d, *a: subprocess.run(['git', '-C', str(d), '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', *a], check=True, capture_output=True, text=True).stdout.strip()
+    extra = {'.claude/skills/other/LEARNINGS.md': '- 2026-12-10 · a second skill lesson\n', '.claude/skills/third/LEARNINGS.md': '- 2026-12-10 · a third skill lesson\n', 'learning/retros/c.jsonl': json.dumps(dict(id='abd', task='t', utc='2026-12-15T00:00:00', gotchas=['okapi gotcha'])) + '\n'}
+    def base(name):
+        d = repo(t / name, **extra); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'base'); git(d, 'branch', '-M', 'trunk'); return d
+    def named(d, f, what):
+        p = kb.load(d)[1]['problems']; ok(any(f in x and 'removed by a commit' in x for x in p) and run(d, 'check')[0] == 2, f'{what}: {f} is named: {p}')
+    f = '.claude/skills/other/LEARNINGS.md'
+    d = base('m1'); git(d, 'checkout', '-qb', 'side'); (d / 'side.txt').write_text('x'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'side'); git(d, 'checkout', '-q', 'trunk'); (d / 'main.txt').write_text('y'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'main')
+    git(d, 'merge', '-q', '--no-ff', '--no-commit', 'side'); git(d, 'rm', '-q', f); git(d, 'commit', '-qm', 'merge side'); named(d, f, 'removed inside the merge commit itself')
+    d = base('m2'); git(d, 'checkout', '-qb', 'side'); git(d, 'rm', '-q', f); git(d, 'commit', '-qm', 'side removes'); git(d, 'checkout', '-q', 'trunk'); (d / f).write_text('- 2026-12-10 · a second skill lesson, changed\n'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'main changes')
+    subprocess.run(['git', '-C', str(d), '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'merge', '-q', 'side'], capture_output=True); git(d, 'rm', '-q', f); git(d, 'commit', '-qm', 'conflict resolved by removing'); named(d, f, 'a modify/delete conflict resolved by removing')
+    d = base('m3'); git(d, 'checkout', '-qb', 's1'); (d / 'a.txt').write_text('x'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 's1'); git(d, 'checkout', '-q', 'trunk'); git(d, 'checkout', '-qb', 's2'); (d / 'b.txt').write_text('x'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 's2'); git(d, 'checkout', '-q', 'trunk')
+    git(d, 'merge', '-q', '--no-commit', 's1', 's2'); git(d, 'rm', '-q', f); git(d, 'commit', '-qm', 'octopus'); named(d, f, 'removed inside a merge of three')
+    d = base('m4'); git(d, 'checkout', '-qb', 'side'); git(d, 'rm', '-q', f); git(d, 'commit', '-qm', 'side removes'); git(d, 'checkout', '-q', 'trunk'); (d / 'main.txt').write_text('y'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'main'); git(d, 'merge', '-q', '--no-ff', 'side', '-m', 'merge'); named(d, f, 'removed on a side branch, then merged')
+    d = base('m5'); git(d, 'checkout', '-qb', 'side'); (d / '.claude/skills/fourth').mkdir(); (d / '.claude/skills/fourth/LEARNINGS.md').write_text('- 2026-12-11 · a fourth\n'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'side adds'); git(d, 'checkout', '-q', 'trunk'); (d / 'main.txt').write_text('y'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'main'); git(d, 'merge', '-q', '--no-ff', 'side', '-m', 'merge')
+    ok(not kb.load(d)[1]['problems'], f'a merge that removes nothing (one side added a source file) names nothing: {kb.load(d)[1]["problems"]}')
+    d = base('st1'); git(d, 'rm', '-q', f); named(d, f, 'removed with git rm, not yet committed')
+    d = base('st2'); git(d, 'mv', f, 'notes_elsewhere.md'); named(d, f, 'moved out of every pattern with git mv, not yet committed')
+    d = base('st3'); git(d, 'mv', '.claude/skills/other', '.claude/skills/renamed'); ok(not kb.load(d)[1]['problems'], f'a staged move inside the pattern is not a removal: {kb.load(d)[1]["problems"]}')
+    # the note on a shallow copy, on which a stated limit rests
+    d = base('sh'); git(d, 'rm', '-q', f); git(d, 'commit', '-qm', 'gone'); (d / 'more.txt').write_text('x'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'later'); cut = t / 'shallow'
+    subprocess.run(['git', 'clone', '-q', '--depth', '1', f'file://{d}', str(cut)], check=True, capture_output=True); got, rep = kb.load(cut); rc, o, e = run(cut, 'check')
+    ok(any('cut short' in x for x in rep['notes']) and 'NOTE git history is cut short here' in o and rc == 0 and not rep['problems'], f'a shallow copy cannot see the older removal and SAYS so: {rc} {rep["notes"]} {rep["problems"]}')
+    ok(not kb.load(d)[1]['notes'] and 'NOTE' not in run(base('sh2'), 'check')[1], 'a whole history prints no such note')
+    # odd arguments and outputs: one named line, never a traceback (the same list as for the ledger's commands)
+    d = repo(t / 'args'); n = 0
+    for cmd in ('search cost', 'for money', 'index', 'show in:i001'):
+        for bad in (['--n', '\u00b2'], ['--n', '-1'], ['--n', '1.5'], ['--n', ''], ['--n', '1234567'], ['--n'], ['--since', '20261224'], ['--since', '2026-13-45'], ['--since', '24 Dec'], ['--since', ''], ['--nope'], ['--kind']):
+            n += 1; r = subprocess.run([sys.executable, str(ROOT / 'scripts/kb.py'), *cmd.split(), *bad], cwd=d, capture_output=True, text=True, timeout=60)
+            ok('Traceback' not in r.stderr and r.returncode in (0, 2) and r.returncode == 2, f'kb.py {cmd} {bad}: a named refusal: {r.returncode} {r.stderr[-200:]}')
+    for cmd in ('index --top', 'check'):
+        for how, env in (('>&-', {}), ('> /dev/full', {}), ('>&- 2>&-', {}), ('', {'PYTHONIOENCODING': 'ascii'}), ('', {'PYTHONIOENCODING': 'latin-1'}), ('| head -1', {}), ('| true', {})):
+            n += 1; r = subprocess.run(f'{sys.executable} {ROOT}/scripts/kb.py {cmd} {how}', shell=True, cwd=ROOT, capture_output=True, text=True, errors='replace', timeout=120, env={**os.environ, **env})
+            ok('Traceback' not in r.stderr and 'Exception ignored' not in r.stderr and 'Error' not in r.stderr.replace('OSError', '') and (how != '> /dev/full' or 'CANNOT WRITE' in r.stderr), f'kb.py {cmd} {how} {env}: {r.returncode} {r.stderr[-200:]}')
+    keep = kb.load
+    try: kb.load = lambda root: [][1]; r = None; rc = run(d, 'search', 'x')[0]; ok(False, 'the stand-in did not raise')
+    except IndexError: pass          # main itself lets it pass: the one catch stands where every command leaves (ledger.finish), run below
+    finally: kb.load = keep
+    r = subprocess.run([sys.executable, '-c', f'import sys; sys.path.insert(0, {str(ROOT / "scripts")!r}); import kb; kb.load = lambda root: [][1]; sys.argv = ["kb.py", "search", "x"]; kb.ledger.finish(kb.main, "kb")'], cwd=d, capture_output=True, text=True, timeout=60)
+    ok(r.returncode == 2 and 'kb: CANNOT RUN: an error nobody foresaw (IndexError' in r.stderr and 'Traceback' not in r.stderr, f'an error nobody foresaw is one named line: {r.returncode} {r.stderr[-200:]}')
+    print(f'odd arguments and outputs: {n} cases')
+    # a date in another spelling is named (--since compares dates as written); status words in another case mean the same
+    for n_, day in enumerate(('24 Dec 2026', '2026/12/24', 'Dec 24', '12/24/2026', '2026-13-45', '20261224')):
+        d = repo(t / f'dt{n_}', **{'evals/INBOX.md': FILES['evals/INBOX.md'].replace('| i001 | 2026-12-14 |', f'| i001 | {day} |')}); p = kb.load(d)[1]['problems']
+        ok(any('evals/INBOX.md' in x and 'YYYY-MM-DD' in x for x in p), f'an inbox date written "{day}" is named: {p}')
+    inbox = FILES['evals/INBOX.md'].replace('| open |', '| Dropped: not needed |').replace('check: test:t.py', 'Check: test:t.py')
+    d = repo(t / 'case', **{'evals/INBOX.md': inbox, 'evals/LESSONS_INDEX.md': FILES['evals/LESSONS_INDEX.md'].replace('tool named', 'Tool named'), 'channel/SCRIPT_FLAWS.md': FILES['channel/SCRIPT_FLAWS.md'].replace('[auto]', '[AUTO]')}); got = {r['id']: r for r in kb.load(d)[0]}
+    ok('DROPPED' in kb.line(got['in:i001']) and got['in:i002']['held'] == 'check' and got['pl:PL1']['held'] == 'check' and got['sf:F\x31']['held'] == 'check', f'a status word with a capital means the same: {kb.line(got["in:i001"])} {got["in:i002"]["held"]} {got["pl:PL1"]["held"]} {got["sf:F1"]["held"]}')
+    d = repo(t / 'names', **{'learning/retros/b.jsonl': json.dumps(dict(id='abc', task='t', utc='2026-12-15T00:00:00', gotchas={'ship.sh': 'hangs on a full disk'})) + '\n'}); got = [r for r in kb.load(d)[0] if r['id'].startswith('rt:')]
+    ok(len(got) == 1 and got[0]['what'] == 'ship.sh: hangs on a full disk', f'a named saying keeps its name: {[r["what"] for r in got]}')
+    for n_, (what, data) in enumerate((('a NUL byte', FILES['evals/LESSONS_INDEX.md'].replace('robotic', 'rob\0otic').encode()), ('bytes that are not text', FILES['evals/LESSONS_INDEX.md'].encode().replace(b'robotic', b'rob\xff\xfeotic')))):
+        d = repo(t / f'ix{n_}'); (d / 'evals/LESSONS_INDEX.md').write_bytes(data); p = kb.load(d)[1]['problems']; ok(any('LESSONS_INDEX' in x for x in p) and run(d, 'check')[0] == 2, f'{what} in the lessons index is named: {p}')
+    d = repo(t / 'more'); got = {r['id']: r for r in kb.load(d)[0]}
+    ok('seen: seen' in got['in:i001']['more'] and 'due: 2026-12-21' in got['in:i001']['more'] and got['sf:F\x31']['more'] == 'check: [auto]' and 'times: 7+' in got['pb:P\x31']['more'] and 'held by: tool named: ai_tells.py' in got['pl:PL1']['more'],
+       f'the cells that are no field of their own stand in "more": {got["in:i001"]["more"]} | {got["sf:F1"]["more"]} | {got["pb:P1"]["more"]} | {got["pl:PL1"]["more"]}')
+    rc, o, _ = run(d, 'search', 'ai_tells'); ok('pl:PL1' in o, f'and a search reads them: {o[:200]}')
+    d = repo(t / 'flawfix', **{'channel/SCRIPT_FLAWS.md': '| ID | Flaw | Example | Check |\n|---|---|---|---|\n| P\x38 | a quoted figure with no source | 14 billion | Primary source first; one combined line per scene |\n'}); got = {r['id']: r for r in kb.load(d)[0]}
+    ok(got['sf:P\x38']['fix'] == 'Primary source first; one combined line per scene' and 'sf:P\x38' in run(d, 'search', 'primary source combined line scene')[1], f'a flaws table with no "right" column: its check cell is the fix, and is found: {got["sf:P8"]}')
 
 
 def test_finding_source_keys(t):
@@ -860,9 +1039,9 @@ def test_real():
 if __name__ == '__main__':
     tmp = pathlib.Path(tempfile.mkdtemp())
     only = sys.argv[1:]      # test names: run these alone
-    takes = {'test_good': lambda f: f(repo(tmp / 'good')), 'test_finding_K6': lambda f: f(), 'test_twenty': lambda f: f(), 'test_real': lambda f: f()}
+    takes = {'test_good': lambda f: f(repo(tmp / 'good')), 'test_finding_K6': lambda f: f(), 'test_twenty': lambda f: f(), 'test_real': lambda f: f(), 'test_content_whole': lambda f: f()}
     order = ['test_good', 'test_faults', 'test_nothing_dropped', 'test_named_losses', 'test_answers', 'test_processes', 'test_twenty',
-             *sorted(k for k in globals() if k.startswith('test_finding_')), 'test_ranking_weights', 'test_every_file_read_every_way', 'test_register_dates', 'test_broken_kb_stops_nothing', 'test_guards_attack2', 'test_guards_attack2_more', 'test_real']
+             *sorted(k for k in globals() if k.startswith('test_finding_')), 'test_ranking_weights', 'test_every_file_read_every_way', 'test_register_dates', 'test_broken_kb_stops_nothing', 'test_guards_attack2', 'test_guards_attack2_more', 'test_content_whole', 'test_printed_commands', 'test_real']
     try:
         for n in only or order: takes.get(n, lambda f: f(tmp))(globals()[n])
     finally: shutil.rmtree(tmp, ignore_errors=True)

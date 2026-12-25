@@ -25,7 +25,7 @@ except Exception as e:          # advisory tool: one line, never a traceback in 
 
 read_yaml = ledger.read_yaml          # refuses a key written twice
 
-FIELDS = ['id', 'date', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix', 'held', 'status', 'seen', 'source', 'also']
+FIELDS = ['id', 'date', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix', 'held', 'status', 'seen', 'source', 'more', 'also']      # more: the cells of the row that are no other field, each under its column's name
 CONFIG, SYNONYMS, QUERY_LOG = 'ops/kb_sources.yaml', 'ops/kb_synonyms.yaml', 'WORK/kb/queries.log'
 LOOKS = ('lesson', 'learning', 'flaw', 'problem', 'finding', 'retro', 'correction', 'error', 'bug', 'mistake', 'gotcha')
 PAGES = ('.md', '.yaml', '.yml', '.jsonl', '.json', '.csv', '.txt')
@@ -83,7 +83,11 @@ def removed_files(root, globs):
     run = lambda *a: subprocess.run(['git', *a], cwd=root, capture_output=True, text=True, timeout=20)
     try:
         if run('rev-parse', '-q', '--verify', 'HEAD').returncode: return [], ''
-        r = run('log', '-M', '--diff-filter=D', '--name-only', '--format=', '-z', 'HEAD', '--', *[f':(glob){g}' for g in globs])
+        spec = [f':(glob){g}' for g in globs]
+        r = run('log', '-m', '-M', '--diff-filter=D', '--name-only', '--format=', '-z', 'HEAD', '--', *spec)          # -m: also what a merge commit itself removed
+        s = run('diff', '--cached', '-M', '--diff-filter=D', '--name-only', '-z', 'HEAD', '--', *spec)          # removed with `git rm`, not yet committed
+        if s.returncode: return None, ''
+        r.stdout += '\0' + s.stdout
         shallow = run('rev-parse', '--is-shallow-repository').stdout.strip() == 'true'
     except (OSError, subprocess.TimeoutExpired): return None, ''
     if r.returncode: return None, ''
@@ -126,7 +130,7 @@ SCHEMA = {
                   names={'what': ('what went', 'what happened'), 'found by': ('found by', 'who'), 'guard': ('guard', 'rule')}),
     'flaws': dict(kind='table', cols={'id': NEEDED, 'flaw': NEEDED, 'wrong': MAY, 'right': MAY, 'check': MAY}, names={'wrong': ('wrong', 'example'), 'right': ('right', 'fix')}),
     'problems': dict(kind='table', cols={'id': NEEDED, 'first seen': MAY, 'problem': NEEDED, 'cause': NEEDED, 'fix': NEEDED, 'status': NEEDED, 'times': NEEDED}),
-    'index': dict(kind='table', cols={'#': NEEDED, 'lesson': MAY, 'held by': NEEDED}),          # evals/LESSONS_INDEX.md, read beside the pilot page
+    'index': dict(kind='table', cols={'#': NEEDED, 'lesson': MAY, 'held by': NEEDED}, left={'lesson': 'a copy of the pilot page\'s own words, made by scripts/evals.py'}),          # evals/LESSONS_INDEX.md, read beside the pilot page
     'failures': dict(kind='yaml', top='failures', keys={'id': (NEEDED, TEXT), 'agent': (MAY, TEXT), 'date': (MAY, TEXT), 'failure': (NEEDED, TEXT), 'prevented_by': (MAY, TEXT)}),
     'design': dict(kind='yaml', top='rules', keys={'id': (NEEDED, TEXT), 'text': (NEEDED, TEXT), 'findings': (NEEDED, WORDS)}),
     'retros': dict(kind='jsonl', keys={'id': (NEEDED, TEXT), 'utc': (MAY, TEXT), 'day': (MAY, TEXT), 'branch': (MAY, TEXT), 'task': (MAY, TEXT), 'gotchas': (MAY, SAYINGS),
@@ -134,7 +138,9 @@ SCHEMA = {
                    # written by scripts/retro.py (learning/retro.schema.json) and read by scripts/learn.py, not here: their lessons reach the other pages
                    unread=('agent', 'agents', 'correction_flaws', 'correction_refs', 'correction_sources', 'corrections', 'external', 'fingerprint', 'guardrail_ideas', 'model', 'outcome',
                            'procedures', 'project', 'scope', 'skill_feedback', 'skills_used', 'went_well')),
-    'corrections': dict(kind='bullets'), 'bullets': dict(kind='bullets'), 'ledger': dict(kind='ledger'),
+    'corrections': dict(kind='bullets'), 'bullets': dict(kind='bullets'),
+    # the ledger's columns that place a review (round, verdict, size, commit and its ancestry, the report's sha256) are scripts/review_stats.py's to count; an item is a finding
+    'ledger': dict(kind='ledger', left={c: 'the review\'s own bookkeeping, counted by scripts/review_stats.py' for c in ('record', 'round', 'verdict', 'lines', 'sha', 'source', 'commit', 'commit_date', 'date_from', 'ancestors', 'descendants')}),
 }
 
 
@@ -183,8 +189,18 @@ def table_rows(text, bad, kind, loose=None):
         elif loose is None or len(c) < 2: bad.append(f'line {n + 1}: {len(c)} cells where the table has {len(head)}')
         else:
             loose.append((n + 1, c[0]))
-            yield row(c) if len(c) < len(head) else row(c[:2]) | {'~loose': True}
+            yield row(c) if len(c) < len(head) else row(c[:2]) | {'~loose': True, '~rest': ' | '.join(x for x in c[2:] if x)}
     closed()
+
+
+def rest(r, kind, used):
+    """The cells of a row that the reader puts in no other field, each under its column's name: nothing a row holds is dropped."""
+    return '; '.join([f'{c}: {r[c]}' for c in SCHEMA[kind]['cols'] if c not in used and c not in SCHEMA[kind].get('left', {}) and r.get(c)] + ([f'further cells: {r["~rest"]}'] if r.get('~rest') else []))
+
+
+def seen_count(cell):
+    """How often an inbox lesson was seen: the number in its cell, or one and one more for every "seen +1" that scripts/evals.py wrote there."""
+    return int(cell) if re.fullmatch(r'[0-9]{1,6}', cell.strip()) else 1 + len(re.findall(r'\bseen \+1\b', cell))
 
 
 def outside(text, dashes_read=True):
@@ -249,10 +265,11 @@ def json_lines(text, bad, kind):
 def read_inbox(path, text, bad):
     for r in table_rows(text, bad, 'inbox'):
         if not re.fullmatch(r'i\d+', r['id']): bad.append(f'a row with no i-number: "{r["id"][:30]}"'); continue
-        st = r['status']
+        st = r['status']; s = st.lower()
+        if r['date'] and ledger.day_fault(r['date'], '9999-12-31', '0001-01-01'): bad.append(f'row {r["id"]}: its date "{r["date"][:20]}" is not YYYY-MM-DD (--since compares dates as written)'); continue
         yield rec(f'in:{r["id"]}', 'lesson', r['suggestion'], path, date=r['date'], area=r['agent'], status=st,
-                  held='check' if st.startswith('check:') else 'nothing' if st.startswith('open') else 'unknown',
-                  cause=r['source'], recur=r['flaw id']) | {'seen': int(r['seen']) if r['seen'].isdigit() else 1}
+                  held='check' if s.startswith('check:') else 'nothing' if s.startswith('open') else 'unknown',
+                  cause=r['source'], recur=r['flaw id'], more=rest(r, 'inbox', ('id', 'date', 'source', 'agent', 'suggestion', 'flaw id', 'status'))) | {'seen': seen_count(r['seen'])}
 
 
 def read_pilot(path, text, bad):
@@ -260,7 +277,10 @@ def read_pilot(path, text, bad):
     idx = ROOT_OF[0] / 'evals/LESSONS_INDEX.md'
     if not idx.is_file(): bad.append('evals/LESSONS_INDEX.md is not there: what holds each pilot lesson is not known')
     else:
-        index, faults = idx.read_text(errors='replace'), []
+        faults = []
+        try: index = idx.read_text()
+        except (OSError, UnicodeError) as e: index = ''; faults.append(f'cannot be read ({type(e).__name__})')
+        if '\0' in index: faults.append('holds a NUL byte')
         OUTSIDE['evals/LESSONS_INDEX.md'] = outside(index, False)
         rows = list(table_rows(index, faults, 'index')); held = {r['#']: r['held by'] for r in rows}
         mine = {r['#'] for r in table_rows(text, [], 'pilot', [])}
@@ -272,8 +292,8 @@ def read_pilot(path, text, bad):
     for r in table_rows(text, bad, 'pilot', loose):
         if not r['#'].isdigit(): bad.append(f'a row with no number or no "what" column: "{r["#"][:30]}"'); continue
         h = held.get(r['#'], '')
-        yield rec(f'pl:PL{r["#"]}', 'lesson', r['what'], path, fix=r['guard'], cause=r['found by'],
-                  held='check' if h.startswith(('tool', 'test', 'check')) else 'rule' if h else 'unknown', area='video')
+        yield rec(f'pl:PL{r["#"]}', 'lesson', r['what'], path, fix=r['guard'], cause=r['found by'], more='; '.join(x for x in (rest(r, 'pilot', ('#', 'what', 'found by', 'guard')), f'held by: {h}' if h else '') if x),
+                  held='check' if h.lower().startswith(('tool', 'test', 'check')) else 'rule' if h else 'unknown', area='video')
     for _, line in bullets(text): yield bullet('pl', 'lesson', line, path, 'video')          # the lessons and the row notes written under the tables
 
 
@@ -281,8 +301,8 @@ def read_flaws(path, text, bad):
     LOOSE[path] = loose = []
     for r in table_rows(text, bad, 'flaws', loose):
         if not re.fullmatch(r'[A-Z]+\d+[a-z]?', r['id']): bad.append(f'a row with no flaw id: "{r["id"][:30]}"'); continue
-        yield rec(f'sf:{r["id"]}', 'lesson', r['flaw'], path, recur=r['wrong'], fix=r['right'], area='video script and pictures',
-                  held='check' if '[auto]' in r['check'] else 'rule' if 'check' in r['~cols'] else 'unknown')
+        yield rec(f'sf:{r["id"]}', 'lesson', r['flaw'], path, recur=r['wrong'], fix=r['right'] or r['check'], area='video script and pictures',          # a table with no "right" column writes the remedy in "check"
+                  more=rest(r, 'flaws', ('id', 'flaw', 'wrong', 'right') + (() if r['right'] else ('check',))), held='check' if '[auto]' in r['check'].lower() else 'rule' if 'check' in r['~cols'] else 'unknown')
     for _, line in bullets(text): yield bullet('sf', 'lesson', line, path, 'video script and pictures')
 
 
@@ -327,7 +347,7 @@ def read_bullets(path, text, bad):
 
 def read_retros(path, text, bad):
     for n, d in json_lines(text, bad, 'retros'):
-        items = [x for k in ('gotchas', 'gotcha', 'time_lost_on', 'time_lost') for v in [d[k] or []] for x in ([v] if isinstance(v, str) else list(v.values()) if isinstance(v, dict) else v)]          # the layer has made every one of them text; a mapping's words are its values
+        items = [x for k in ('gotchas', 'gotcha', 'time_lost_on', 'time_lost') for v in [d[k] or []] for x in ([v] if isinstance(v, str) else [f'{name}: {said}' for name, said in v.items()] if isinstance(v, dict) else v)]          # the layer has made every one of them text; a mapping's words are each name with what is said under it
         for k, g in enumerate(items):
             yield rec(f'rt:{d["id"]}:{k}', 'lesson', g, path, date=(d['utc'] or d['day'] or '')[:10], area=d['branch'] or '', cause=d['task'] or '')
 
@@ -354,7 +374,7 @@ def read_problems(path, text, bad):
         s = st.upper()
         date, last = register_date(r['first seen'], last)
         yield rec(f'pb:{r["id"]}', 'process-problem', r['problem'], path, date=date, cause=r['cause'], fix=r['fix'],
-                  status=st, held='tool' if s.startswith(('TOOL', 'VERIFIED')) else 'rule' if s.startswith('RULE') else 'nothing' if s.startswith('OPEN') else 'unknown',
+                  more=rest(r, 'problems', ('id', 'problem', 'cause', 'fix', 'status')), status=st, held='tool' if s.startswith(('TOOL', 'VERIFIED')) else 'rule' if s.startswith('RULE') else 'nothing' if s.startswith('OPEN') else 'unknown',
                   area='process', recur=f'times: {times}' if times and not n else '') | {'seen': int(n.group()) if n else 2 if times else 1}          # "many", "several": more than once, no number is made up
 
 
@@ -365,7 +385,7 @@ def read_ledger(path, text, bad):
         if x['record'] != 'finding': continue
         report = x['report'].removesuffix('.md')
         yield rec(f'rf:{report}:{x["id"]}', 'review-finding', x['description'], path, date=x['date'], area=x['change'], files=x['files'],
-                  cause=x['kind'], status=x['label'], fix=x['prevention'],
+                  cause=x['kind'], status=x['label'], fix=x['prevention'], more=f'caught by: {x["caught_by"]}' if x['caught_by'] else '',
                   held='check' if x['prevention'].startswith('test:') else 'rule' if x['prevention'].startswith('reviewer') else 'unknown')
 
 
@@ -453,7 +473,7 @@ def load(root=ROOT):
                 else: rep['problems'].append(f'{f}: id {r["id"]} is used twice with different words or fields')
     was, note = removed_files(root, [s['glob'] for s in conf['sources']])
     if was is None: rep['problems'].append('git log cannot say which source files were removed by a commit: not checked')
-    rep['problems'] += [f'{f}: removed by a commit and not there now: what it held is not read (put it back, or state it under removed: in {CONFIG} with the reason)' for f in was or [] if f not in (conf.get('removed') or {}) and f not in GONE]
+    rep['problems'] += [f'{f}: removed by a commit (or by `git rm`, not yet committed) and not there now: what it held is not read (put it back, or state it under removed: in {CONFIG} with the reason)' for f in was or [] if f not in (conf.get('removed') or {}) and f not in GONE]
     if note: rep['notes'].append(note)
     if any(s['type'] == 'ledger' for s in conf['sources']) and not any(p.startswith(ledger.LEDGER + '/') for p in rep['problems']):
         try: ledger.read_rows(root)          # the ledger's own check of the whole folder: one report under two names, a file that is not .csv
@@ -527,7 +547,7 @@ def sayings(q, groups):
 
 
 def text_of(r):
-    return ' '.join([*(str(r[k]) for k in ('id', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix')), *(r['also'] if r['kind'] != 'design-rule' else [])])
+    return ' '.join([*(str(r[k]) for k in ('id', 'kind', 'area', 'files', 'what', 'cause', 'recur', 'fix', 'more')), *(r['also'] if r['kind'] != 'design-rule' else [])])
 
 
 def search(records, query, n=10, groups=None):
@@ -565,7 +585,7 @@ def log_query(root, query, got):
 
 
 def line(r, width=150):
-    tags = f'{r["kind"]}{", seen " + str(r["seen"]) if r["seen"] > 1 else ""}{", " + r["status"].split(":")[0].upper() if r["status"].startswith(("dropped", "duplicate")) else ""}'
+    tags = f'{r["kind"]}{", seen " + str(r["seen"]) if r["seen"] > 1 else ""}{", " + r["status"].split(":")[0].upper() if r["status"].lower().startswith(("dropped", "duplicate")) else ""}'
     like = r.get('like') or []
     return (f'{r["id"]}  [{tags}]  {r["what"][:width]}' + ('...' if len(r['what']) > width else '')
             + (f'  (and {len(like)} like it: {", ".join(like[:2])}{"..." if len(like) > 2 else ""})' if like else ''))
@@ -627,7 +647,7 @@ def also_by_word(t, keep, got, groups, n):
     more = once(sorted(more, key=first))          # sorted() keeps the search order inside each group
     print(f'{t}: {len(more)} more item(s) are not filed under it but hold the word or its sayings (REAL review findings and design rules first):')
     print('\n'.join('- ' + line(r) for r in more[:n]))
-    print(f'  all of them: kb.py search "{t}" --n {len(more)}')
+    print(f'  all of them: kb.py for {t} --n {max(len(more), len(got), 1)}')
 
 
 def once(records):
@@ -656,20 +676,23 @@ def stats(records, rep):
 def opt(argv, name, default=''):
     if name not in argv: return default
     i = argv.index(name)
-    if i + 1 >= len(argv): sys.exit(f'kb: {name} needs a value')
+    if i + 1 >= len(argv): print(f'kb: {name} needs a value', file=sys.stderr); sys.exit(2)
     v = argv[i + 1]; del argv[i:i + 2]
     return v
 
 
 def main(argv, root=ROOT):
     argv = list(argv)
+    for s in (sys.stdout, sys.stderr):          # a terminal that is not UTF-8 gets the sign written out (\xb7), not a traceback
+        if s is not None and hasattr(s, 'reconfigure') and (s.encoding or '').lower().replace('-', '') != 'utf8': s.reconfigure(errors='backslashreplace')
     cmd = argv.pop(0) if argv else ''
     if cmd not in ('search', 'for', 'show', 'stats', 'check', 'index', 'export'): print(__doc__); return 2
-    kind, area, since, out, num = opt(argv, '--kind'), opt(argv, '--area'), opt(argv, '--since'), opt(argv, '--out'), opt(argv, '--n', '10')
+    kind, area, since, out, num = opt(argv, '--kind'), opt(argv, '--area'), opt(argv, '--since', None), opt(argv, '--out'), opt(argv, '--n', '10')
     top_only = '--top' in argv
     if top_only: argv.remove('--top')
-    if not (num.isdigit() and len(num) <= 6) or (since and not re.fullmatch(r'\d{4}-\d\d-\d\d', since)) or any(a.startswith('--') for a in argv):
-        print('kb: --n takes a whole number of at most 6 digits, --since a date YYYY-MM-DD; unknown options are refused', file=sys.stderr); return 2
+    if not re.fullmatch(r'[0-9]{1,6}', num) or (since is not None and ledger.day_fault(since, '9999-12-31', '0001-01-01')) or any(a.startswith('--') for a in argv):
+        print('kb: --n takes a whole number of at most 6 digits, --since a day of the calendar as YYYY-MM-DD; unknown options are refused', file=sys.stderr); return 2
+    since = since or ''
     if cmd == 'for':
         def late(*_): print(f'kb: no answer within {LIMIT} s; carry on (advisory only)', flush=True); os._exit(0)
         signal.signal(signal.SIGALRM, late); signal.alarm(LIMIT)
