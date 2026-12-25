@@ -748,7 +748,4 @@ def main(argv, root=ROOT):
     return 0
 
 
-if __name__ == '__main__':
-    try: rc = main(sys.argv[1:]); sys.stdout.flush()
-    except BrokenPipeError: os._exit(0)          # `kb.py index | head`: the reader closed the pipe, also when the last words leave at the flush
-    sys.exit(rc)
+if __name__ == '__main__': ledger.finish(main, 'kb')
