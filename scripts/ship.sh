@@ -159,7 +159,8 @@ disarm() {  # disarm PR -> 0 only when GitHub CONFIRMS it is off (or the PR is m
   return 1
 }
 arm_record() {      # without the record the push hook cannot block, so nothing is switched on without it
-  state_set PR "$1" && state_set AUTO 1 && state_set RUNNER $$ || die "the record of auto-merge for PR $1 could not be written (disk full?), so it is not switched on by this run. Look at the PR page, free space, then:  $RESUME_CMD"; ARMED="$1"; }     # written BEFORE gh is asked: a kill in between still blocks pushes
+  ARMED="$1"      # first: if the record fails, the stop below still asks GitHub to switch off what an earlier run (or a person) left on
+  state_set PR "$1" && state_set AUTO 1 && state_set RUNNER $$ || die "the record of auto-merge for PR $1 could not be written (disk full?), so it is not switched on by this run. Look at the PR page, free space, then:  $RESUME_CMD"; }     # written BEFORE gh is asked: a kill in between still blocks pushes
 other_run_owns() {  # another ship that is still running switched it on: leave it to that run
   local p; p=$(state_get RUNNER)
   [ -n "$p" ] && [ "$p" != $$ ] && kill -0 "$p" 2>/dev/null && grep -q 'ship\.sh' "/proc/$p/cmdline" 2>/dev/null

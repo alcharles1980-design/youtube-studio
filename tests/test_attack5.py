@@ -130,8 +130,10 @@ state(b, PR=7, SHA=was, MSHA='c' * 40, PHASE='merged'); r = ship(b, '--resume')
 check('--resume with the folder moved on to what main already holds still watches main', r.returncode == 0 and 'SHIPPED' in r.stdout, said(r)[-700:]); b.close()
 # the record of auto-merge cannot be written: it is not switched on
 b = box(); work(b); (b.w / '.git/ship-state-feat-x.new').mkdir(); b.g('push', '-q', 'origin', 'feat/x'); state(b, PR=7, SHA=b.g('rev-parse', 'HEAD'), PHASE='pushed')
-r = ship(b, '--resume', PR_SHA=b.g('rev-parse', 'HEAD'), PULL='{"auto_merge": {"merge_method": "merge"}, "mergeable": true, "merged": false}')
-check('a record that cannot be written stops the run before anything is merged', r.returncode != 0 and 'could not be written' in r.stderr and 'SHIPPED' not in r.stdout, said(r)[-700:]); b.close()
+log = b.td / 'gh.log'; wrap = b.td / 'ghlog'; wrap.write_text(f'#!/bin/sh\necho "$*" >> {log}\nexec {b.gh} "$@"\n'); wrap.chmod(0o755)
+r = ship(b, '--resume', GH=str(wrap), PR_SHA=b.g('rev-parse', 'HEAD'), PULL='{"auto_merge": {"merge_method": "merge"}, "mergeable": true, "merged": false}')
+check('... and auto-merge that GitHub already has on is asked off, record or no record', '--disable-auto' in log.read_text(), log.read_text()[-400:] + said(r)[-400:])
+check('a record that cannot be written stops the run before anything is merged', r.returncode != 0 and 'so it is not switched on by this run' in r.stderr and 'waiting for' not in r.stdout and 'SHIPPED' not in r.stdout, said(r)[-700:]); b.close()
 
 # ---- GitHub not read is never "nothing"
 b = box(); work(b)
