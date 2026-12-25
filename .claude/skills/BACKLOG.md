@@ -43,6 +43,7 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Weakenings in one sandbox hold | 1× (last 2026-12-24) | ? | from retro | candidate |
 | Guard table | 1× (last 2026-12-24) | ? | from retro | candidate |
 | Type grid | 1× (last 2026-12-24) | ? | from retro | candidate |
+| For every edit that stays green | 1× (last 2026-12-25) | ? | from retro | candidate |
 
 ## Done
 - Removed 17 Dec 2026 (coach): full-sweep (AQA release), adv-list-report, supabase-safe-bulk-write, alpaca-paginated-pull. Copied from the trading template in the first commit (d6276c1); no youtube-studio retro ever named them.

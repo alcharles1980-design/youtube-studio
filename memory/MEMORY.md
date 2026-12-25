@@ -128,6 +128,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A weakening that stays green is one of three things: a missing test, a check nothing needs (take it out), or a change that alters nothing (pick another) _(ops/test-budget, unknown)_
 - 2026-12-25 · A video name with a space after it lands on the video line but the adder finds none of its rows, so its budget reads 0: refuse a padded name where the name enters the guard _(ops/test-budget, unknown)_
 - 2026-12-25 · A command that falls through to its default action when a word is missing (tooling_spend.py add x printed the total, exit 0) hides the mistake: anything it does not know is a refusal _(ops/test-budget, unknown)_
+- 2026-12-25 · A hand-made list of guards misses guards: generate the list from the diff with the syntax tree (every if, except, compare, default, strip and return on an added line) and edit each one in a sandbox _(ops/test-budget, unknown)_
+- 2026-12-25 · A package directory a sandbox user cannot read imports as an empty package: a stand-in must be chosen by asking for the name (from x import Name), not by import x _(ops/test-budget, unknown)_
+- 2026-12-25 · A message that names a file must take the name from the constant the reader uses, never from a second literal _(ops/test-budget, unknown)_
+- 2026-12-25 · A detached run dies when the machine shuts down after the last turn: long runs go in resumable chunks with one result file and marker each _(ops/test-budget, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
