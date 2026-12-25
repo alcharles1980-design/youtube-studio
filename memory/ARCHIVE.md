@@ -239,3 +239,11 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-22 · Flipping a config default that was read by every render mode would have refused --stills, --opening and drafts: apply a default only to the mode it is for, and refuse --path=x so an unread flag cannot send paid jobs _(ops/cloud-on, unknown)_
 - 2026-12-22 · The workspace restarts and kills long local jobs: run heavy checks of a pushed commit with pipeline/cloud_checks.py (docs/CLOUD_CHECKS.md) _(ops/cloud-checks, unknown)_
 - 2026-12-22 · A cloud job that runs repo code takes HF_TOKEN out of the environment first; only the media fetch and the upload get it _(ops/cloud-checks, unknown)_
+- 2026-12-22 · auto-merge without a required check merges at once: ship enables it only when main requires the gate job _(ops/fast-ship, unknown)_
+- 2026-12-22 · branch protection refuses a bot that pushes to main (archive-session): grep workflows for git push before protecting a branch _(ops/fast-ship, unknown)_
+- 2026-12-22 · A merge of a new guard with 81 commits of main breaks in files with no conflict: run each new guard's own test after merging (heavy wiring, C9 list, tree guard, evidence lint) _(ops/quality-system, claude-sonnet-5-6)_
+- 2026-12-22 · Short finding ids (N1, F1) repeat across review reports; any id check must namespace by report _(ops/quality-system, claude-opus-5-5)_
+- 2026-12-22 · A sub-agent cannot commit unleased record files or run learn.py outputs; main chat must finish them _(ops/quality-system, claude-opus-5-5)_
+- 2026-12-23 · A default chosen only under one flag (--chunks) left the plain full render filming locally; test every argv form that reaches the expensive path _(ops/cloud-on, unknown)_
+- 2026-12-23 · auto-merge stays on across later pushes and step_done.sh pushes after every agent step: whatever arms it must disarm on every exit and block other pushes while armed _(ops/fast-ship, unknown)_
+- 2026-12-23 · a generator step added to a real ship must collect its failure like the other quick checks (tests/test_ship_fast.py) _(ops/fast-ship, unknown)_
