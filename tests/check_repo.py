@@ -14,7 +14,7 @@ lessons index is current; every claims ledger agrees with its script; the facts 
 self-tests; every blueprint has a version and an evidence block; the template keeps its value and structure fields; no
 saved pull of data has been edited.
 Exit 1 on any failure."""
-import csv, filecmp, importlib.util, json, os, pathlib, py_compile, re, runpy, signal, subprocess, sys, time
+import csv, filecmp, importlib.util, json, os, pathlib, py_compile, re, runpy, signal, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True      # loading the hook helpers must not leave __pycache__ folders in .githooks
@@ -48,9 +48,11 @@ def held(p):
     rel = str(pathlib.Path(p).relative_to(ROOT)) if pathlib.Path(p).is_absolute() else str(p).rstrip('/')
     return rel in HELD or rel in HELD_DIRS
 
-for f in [f for f in files if f.endswith('.py')]:
-    try: py_compile.compile(str(ROOT / f), doraise=True, cfile='/tmp/_check.pyc')
-    except py_compile.PyCompileError as e: fails.append(f'does not compile: {f}: {e.msg.splitlines()[-1]}')
+# the compiled file goes into a folder of this run's own: a fixed /tmp/_check.pyc left by another user crashed the whole check (25 Dec 2026)
+with tempfile.TemporaryDirectory() as pyc_:
+    for f in [f for f in files if f.endswith('.py')]:
+        try: py_compile.compile(str(ROOT / f), doraise=True, cfile=os.path.join(pyc_, '_check.pyc'))
+        except py_compile.PyCompileError as e: fails.append(f'does not compile: {f}: {e.msg.splitlines()[-1]}')
 
 a, b = ROOT / 'pipeline/research', ROOT / '.claude/skills/yt-video-research/scripts'
 for n in ('comp.py', 'prevideo.py', 'ytr.py', 'requirements.txt'):

@@ -104,8 +104,12 @@ with tempfile.TemporaryDirectory() as t:
     r = ci('--test', '--statik'); check('repo_ci.sh refuses an unknown option and runs nothing', r.returncode == 2 and calls() == '', (r.returncode, calls()))
 
     # the lints themselves: the list of files the secret scan reads comes from git; no list must be a failure, never an empty scan
-    r = subprocess.run([sys.executable, str(ROOT / 'tests/check_repo.py'), '--no-tests'], cwd=ROOT, env={**e, **shim('git', ' ls-files ', 'exit 128')}, capture_output=True, text=True, timeout=600)
-    check('refused: check_repo cannot list the files (git ls-files fails)', r.returncode != 0 and 'CalledProcessError' in r.stderr and 'ls-files' in r.stderr, r.stdout[-300:] + r.stderr[-300:])
+    # both lists (the tracked files, and tracked plus new): each failing on its own stops the check where it is, by name
+    for what, pattern, other in (('the tracked files', ' ls-files -z ', True), ('the tracked and new files', ' --cached ', False)):
+        env_ = shim('git', pattern, 'case " $* " in *" --cached "*) ;; *) exit 128 ;; esac' if other else 'exit 128')
+        r = subprocess.run([sys.executable, str(ROOT / 'tests/check_repo.py'), '--no-tests'], cwd=ROOT, env={**e, **env_}, capture_output=True, text=True, timeout=600)
+        check(f'refused: check_repo cannot list {what} (git ls-files fails)', r.returncode != 0 and 'CalledProcessError' in r.stderr and 'ls-files' in r.stderr
+              and ('--cached' in r.stderr) != other, r.stdout[-300:] + r.stderr[-300:])
 
 # what left the push still stands between a change and main: the required check "test" needs every job that runs it
 w = yaml.safe_load((ROOT / '.github/workflows/validate.yml').read_text()); jobs = w['jobs']
