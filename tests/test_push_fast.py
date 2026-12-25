@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A push runs the static checks only, and nothing it stopped running is lost before a merge (Albert, 25 Dec 2026: speed up what every later change waits for).
 The real .githooks/pre-push and the real scripts/repo_ci.sh and adapter in a scratch repo whose test command records how it was called.
-The table (review of this change, finding P1): the hook FAILS CLOSED. Each step of it is broken in each way; every row must refuse the push."""
+The table (the review of this change): the hook FAILS CLOSED. Each step of it is broken in each way; every row must refuse the push."""
 import os, pathlib, shutil, subprocess, sys, tempfile
 import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent

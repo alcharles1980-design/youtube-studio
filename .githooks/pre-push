@@ -8,7 +8,7 @@
 # Other switch: AGENT_TEAM_PREPUSH_TESTED=<commit> (set only by scripts/ship.sh, which has just passed its preflight, lints included, on
 # that exact commit, and merges it only when GitHub has run every test green on it; 22 Dec 2026, docs/SHIPPING.md) skips the static checks
 # for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
-# FAILS CLOSED (25 Dec 2026, review of the fast push, finding P1: a disk too full for the clean copy let a commit holding a key go out, because
+# FAILS CLOSED (25 Dec 2026, review of the fast push: a disk too full for the clean copy let a commit holding a key go out, because
 # this folder was checked in its place): whatever this hook cannot do (read the refs, make the clean copy, run a check) refuses the push.
 # The working folder is never checked in place of the pushed commit. Every row of that table: tests/test_push_fast.py.
 # NEED_MB: free space wanted on the disk of the temporary folder before a clean copy is made. One run used 104 MB at its peak there (measured
