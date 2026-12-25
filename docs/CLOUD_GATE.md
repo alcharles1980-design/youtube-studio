@@ -10,7 +10,7 @@ Exit codes, as `cloud_checks.py`: **0** passed · **1** failed · **2** no verdi
 ## What it runs, on machines side by side
 | part | what | fails when |
 |---|---|---|
-| a | the full test suite: `cloud_checks.py`'s own suite in shards (same jobs, same records) | the suite fails |
+| a | the full test suite: `cloud_checks.py`'s own suite, in 10 jobs (CI's other steps and 9 test shards: the slowest job is then the slowest single test file, about 20 minutes wall) | the suite fails |
 | d | every test file the diff adds or changes, 10 times each | a run fails some of the time (FLAKY) or always (FAILS), or one run takes over 300 s (SLOW) |
 | b | the guard-removal table | **not built in this change: change request 173** |
 | c, e, f | forced failures of outside calls, fresh clone, static rules | **not built** |

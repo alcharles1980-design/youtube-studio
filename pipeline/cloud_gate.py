@@ -21,6 +21,7 @@ import argparse, contextlib, hashlib, io, json, os, re, statistics, sys, time, t
 
 import cloud_checks as cc, paidjob
 
+SUITE_JOBS = 10        # part a: CI's other steps in 1 job, the tests in 9. From 9 on the slowest job is the slowest single test file (814 s; 7 shards: 989 s); billing is by the minute
 REPEAT = 10            # part d: runs of each added or changed test file
 SLOW_S = 300           # part d: a single run longer than this, on the job's machine (2 to 3 times slower than GitHub's), is SLOW
 MAX_JOBS = 16          # machines part d may use
@@ -86,7 +87,7 @@ def read_record(sha):
         plan = json.loads(f.read_text())
         whole = all(k in plan for k in RECORD) and plan['commit'] == sha and hashlib.sha256(plan['source'].encode()).hexdigest() == plan['source_sha256']
     except (OSError, ValueError, TypeError, AttributeError): whole = False
-    if not whole: raise cc.NoVerdict(f'REFUSED: the run record {f} is damaged. Look at the Hugging Face jobs, then delete the file (the next run plans the commit anew and may pay for jobs again). This run launched nothing.')
+    if not whole: raise cc.NoVerdict(f'REFUSED: the run record {f} is damaged. Look at the Hugging Face jobs, then delete the file (the next run plans the commit anew and may pay for jobs again).')      # also raised after a launch: it must not say nothing was launched
     return plan
 
 
@@ -235,7 +236,7 @@ def suite_once(api, o, ctx, again):
 def part_suite(api, o, ctx):
     if 'a' in ctx['refused']: raise cc.NoVerdict(ctx['refused']['a'])      # refused earlier in this run: not asked again
     if 'a' not in ctx['jobs']:
-        jobs = [job_of(api, ctx, j['check'], j['mode'], j['part'], j['key_part'], cc.TIMEOUT['shard']) for j in cc.shard_jobs(ctx['sha'])]
+        jobs = [job_of(api, ctx, j['check'], j['mode'], j['part'], j['key_part'], cc.TIMEOUT['shard']) for j in cc.shard_jobs(ctx['sha'], SUITE_JOBS)]
         update(ctx, lambda p: p['jobs'].setdefault('a', jobs))
     try:
         code, text = suite_once(api, o, ctx, False)

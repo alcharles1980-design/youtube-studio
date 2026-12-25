@@ -48,12 +48,12 @@ def test_modes_reach_the_job():
     expect(cc.TIMEOUT['repeat'] == 3600 and cc.EXPECTED_MIN['repeat'] == 8, 'the repeat job has its timeout and estimate in cloud_checks')
 
 
-def test_c2_a_repeat_run_cut_by_the_job_is_no_run():
+def test_a_repeat_run_cut_by_the_job_is_no_run():
     m = runner(); d, r = job_repo(); (r / 'tests/q.py').write_text('import time; time.sleep(3)\n')
     run = m.Run(d, time.time() + 7.5, dict(os.environ)); m.run_repeat(run, r, dict(files=['tests/q.py'], times=10, limit=300))
-    expect(run.steps[-1].get('cut') is True and len(run.steps) < 10 and not any(x.get('cut') for x in run.steps[:-1]), f'C2: {run.steps[-2:]}')
+    expect(run.steps[-1].get('cut') is True and len(run.steps) < 10 and not any(x.get('cut') for x in run.steps[:-1]), f'cut run: {run.steps[-2:]}')
     n = len(run.steps); run.deadline = time.time() + 0.5; m.run_repeat(run, r, dict(files=['tests/q.py'], times=3, limit=300))
-    expect(len(run.steps) == n, 'C2: no run is started when the job is at its end')
+    expect(len(run.steps) == n, 'cut run: no run is started when the job is at its end')
 
 
 def test_the_job_keeps_and_marks_the_right_runs():

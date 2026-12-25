@@ -41,7 +41,7 @@ Rules: 356. Left out on purpose: 13. Could not place: 8.
 - **F3** Filler phrase -> Cut it and ... [ai_tells] -> SF:F3
 - **F4** Stacked statements that should ... -> "When researchers took ... [ai_tells] -> SF:F4 +1
 - **F5** Same unusual word or ... -> Say it once ... [ai_tells] -> SF:F5
-- **F6** List read out after ... -> "whole businesses, like ... [test_cloud_gate] -> SF:F6
+- **F6** List read out after ... -> "whole businesses, like ... [no check] -> SF:F6
 - **F7** Clipped parallel pair (AI ... -> "So the coins ... [known_wrong.tsv] -> SF:F7 +1
 - **F8** Forced triplet or "not ... -> Two items, or ... [no check] -> SF:F8
 - **F9** Section jump with no ... -> "Warren Buffett, the ... [test_speedup_precheck] -> SF:F9
@@ -66,9 +66,9 @@ Rules: 356. Left out on purpose: 13. Could not place: 8.
 - **F28** The climax number left ... -> Speak the story's ... [no check] -> SF:F28
 - **F29** The same fact said ... -> One date per ... [ai_tells] -> SF:F29 +2
 - **M1** Says the opposite of ... -> "borrowing more cheaply ... [known_wrong.tsv] -> SF:M1 +1
-- **M2** Unclear "it", "he", "his" -> "asked Buffett what ... [test_cloud_gate] -> SF:M2
-- **M3** Wrong object -> "copy him" / ... [test_cloud_gate] -> SF:M3
-- **M4** Reasoning that doesn't prove ... -> "It didn't shrink... ... [test_cloud_gate] -> SF:M4
+- **M2** Unclear "it", "he", "his" -> "asked Buffett what ... [no check] -> SF:M2
+- **M3** Wrong object -> "copy him" / ... [no check] -> SF:M3
+- **M4** Reasoning that doesn't prove ... -> "It didn't shrink... ... [no check] -> SF:M4
 - **M5** Word implies a false ... -> "45 years before ... [no check] -> SF:M5
 - **M6** Clause attaches to the ... -> "paid 8.6 million ... [no check] -> SF:M6
 - **M7** Turns one way, then ... -> "One finding cuts ... [no check] -> SF:M7
@@ -169,10 +169,10 @@ Rules: 356. Left out on purpose: 13. Could not place: 8.
 - **R17** Documentary pictures, not presentation slides: variety and ... -> RU:R17 +1
 - **R18** Documentary imagery: varied, moving, real; text that ... -> RU:R18 +3
 - **R19** Visibly different pictures, about twice as many ... -> RU:R19 +2
-- **P1** Fake lettering in AI ... -> Look at every ... [test_cloud_gate] -> SF:P1 +1
-- **P2** Half-empty frame -> Look at every ... [test_cloud_gate] -> SF:P2
-- **P3** Wrong-era objects or people -> Look at period ... [test_cloud_gate] -> SF:P3
-- **P4** Style reference copied -> One reference plus ... [test_cloud_gate] -> SF:P4
+- **P1** Fake lettering in AI ... -> Look at every ... [border_check] -> SF:P1 +1
+- **P2** Half-empty frame -> Look at every ... [no check] -> SF:P2
+- **P3** Wrong-era objects or people -> Look at period ... [no check] -> SF:P3
+- **P4** Style reference copied -> One reference plus ... [no check] -> SF:P4
 - **P5** Cards hidden under the ... -> render_video.py --stills [seam_stills] -> SF:P5 +2
 - **P6** On-screen text out of ... -> Grep spec.py and ... [no check] -> SF:P6 +1
 - **P7** An overlay step lost ... -> The step check ... [no check] -> SF:P7
