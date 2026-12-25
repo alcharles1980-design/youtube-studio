@@ -11,6 +11,8 @@ python3 pipeline/cloud_checks.py pictures content/<folder>      media fetch, pic
 ```
 Exit codes: **0** passed · **1** the check failed · **2** no verdict (refused, or the job broke) · **3** still running: run the same command again. It never launches a second job for the same check.
 
+One verdict for a commit before review (this suite, the guard-removal table, changed tests ten times): `python3 pipeline/cloud_gate.py <commit>`, `docs/CLOUD_GATE.md`.
+
 A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read the message and `log.txt`, fix the cause, push, run again (`--again` for the same commit).
 
 `tests` mode refuses a file that defines `test_` functions with no `__main__` runner: run as a script it would pass having run nothing.
