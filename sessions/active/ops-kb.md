@@ -6,7 +6,7 @@ Branch: ops/kb
 Status: building
 
 ## Next step
-- python3 pipeline/cloud_checks.py suite --commit <the hand-off commit>, then the second attack; open: scripts/session.sh one-line message (leased by another builder)
+- cd /home/claude/youtube-studio-ops-kb && python3 -c "import json; print(len(json.load(open('/home/claude/kb_handoff/guards_cloud/survivors.json'))))"  # then a test, a removal or a written reason for each of the 220 weakenings no test notices (/home/claude/kb_handoff/HANDOFF.md, top)
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: knowledge base (ops/kb): ready for the second attack
 Status: built; waiting for the second attack
-Next step: python3 pipeline/cloud_checks.py suite --commit <the hand-off commit>, then the second attack; open: scripts/session.sh one-line message (leased by another builder)
+Next step: cd /home/claude/youtube-studio-ops-kb && python3 -c "import json; print(len(json.load(open('/home/claude/kb_handoff/guards_cloud/survivors.json'))))"  # then a test, a removal or a written reason for each of the 220 weakenings no test notices (/home/claude/kb_handoff/HANDOFF.md, top)
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
