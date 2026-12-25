@@ -41,3 +41,4 @@
 - [ ] 2026-12-24 · Before recording an owner's yes about deletion or approvals, quote his words and write no wider scope than they say -> evals/INBOX.md i482 _(ops/failure-ladder, unknown)_
 - [ ] 2026-12-25 · Before any counted review: generate the guard table from the diff, never by hand -> evals/INBOX.md i556 _(ops/test-budget, unknown)_
 - [ ] 2026-12-25 · Run ship.sh --preflight-fast at hand-off time, before the counted review starts -> evals/INBOX.md i560 _(ops/test-budget, unknown)_
+- [ ] 2026-12-25 · Run ship.sh --preflight-fast at hand-off time, before the counted review starts -> evals/INBOX.md i560 _(ops/test-budget, unknown)_
