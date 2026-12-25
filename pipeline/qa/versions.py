@@ -314,7 +314,7 @@ def round_limit():
     if fn is None:
         def fn():
             try: return int(json.load(open(REPO / 'ops/engine.json')).get('max_fix_rounds', 7))
-            except (OSError, ValueError, TypeError): return 3
+            except (OSError, ValueError, TypeError, AttributeError): return 3      # also a file that holds a list or null (only reached when scripts/engine.py cannot be imported)
     return int(fn())
 
 

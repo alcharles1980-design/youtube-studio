@@ -13,7 +13,7 @@ import argparse, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, temp
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
-import paidjob
+import paidjob, spend_guard
 import ci_shards      # CI's own split and its own "every file ran in exactly one shard" verdict (one shard logic)
 
 DATASET = 'Greattests/youtube-studio-media'
@@ -27,8 +27,8 @@ CI_USES = ('actions/checkout', 'gitleaks/gitleaks-action', 'actions/upload-artif
 APT_CACHE_PATH = '~/.cache/ys-apt'
 APT_CACHE_ID = 'echo "id=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"'
 BOOT = 'command -v python3 >/dev/null || (apt-get update -qq && apt-get install -y -qq python3 >/dev/null) || exit 1; exec python3 -c "$0"'      # ubuntu:26.04 has no python
-KIND = 'check'
-REPO_VIDEO = 'repo-checks'      # the name the run record and cost rows use for a check that belongs to no video
+KIND = spend_guard.TEST_KIND      # 'check': the one kind of job the money guard lets book under REPO_VIDEO
+REPO_VIDEO = spend_guard.TEST_LINE      # 'repo-checks': the name the run record and cost rows use for a check that belongs to no video; the money guard gives that name its own line
 PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (22 Dec 2026; used only when HfApi().list_jobs_hardware() is not reachable)
 JOB_CAP_USD = 0.50
 TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600}

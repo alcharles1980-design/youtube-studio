@@ -56,7 +56,7 @@ with tempfile.TemporaryDirectory() as d:
     for rel in ('scripts/approve.py', 'scripts/engine.py', 'scripts/clock.py', 'pipeline/spend_guard.py', 'pipeline/paidjob.py', 'pipeline/qa/spend.py'): (S / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / rel, S / rel)
     shutil.copytree(ROOT / 'pipeline/voice', S / 'pipeline/voice', ignore=shutil.ignore_patterns('*.wav', '*.mp4', '__pycache__', '*.json'))
     (S / 'ops').mkdir(); (S / 'ops/engine.json').write_text(json.dumps(dict(run_limit_usd=1, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=3)))   # the mechanism at a $1 limit (the real one is $3 from 19 Dec 2026: below)
-    (S / 'sessions').mkdir(); (S / 'memory').mkdir(); LED = S / 'memory/APPROVALS.md'; COST = S / 'sessions/costs.csv'
+    (S / 'sessions').mkdir(); (S / 'memory').mkdir(); LED = S / 'memory/APPROVALS.md'; COST = S / 'sessions/costs.csv'; COST.write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')      # a work copy always has the ledger (tracked); the guard refuses without it
     today = clock.today(); T = clock.day_text(today); Y = clock.day_text(today - datetime.timedelta(days=1)); OLD = clock.day_text(today - datetime.timedelta(days=5))
     SPEND = ('\n## 12. Spend (fixture)\n- [ ] **Albert approves the voice-round spend of up to $2.40** (box A)\n- [ ] **Albert approves the voice-round spend of up to $2.40** again (box AA)\n'
              '- [ ] **Albert approves the voice round** (box N)\n- [ ] **Albert approves the voice-round spend of up to $1.50** (box S)\n')
@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory() as d:
     def sap(*a): return subprocess.run([sys.executable, str(S / 'scripts/approve.py'), *a], capture_output=True, text=True, timeout=60, cwd=S)
     def reset():
         for v in (sv, so): (v / 'status.md').write_text(st0)
-        LED.unlink(missing_ok=True); COST.unlink(missing_ok=True)
+        LED.unlink(missing_ok=True); COST.write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
     def rec(date, box, words='TEST ONLY not Albert: yes do it', video='2026-01-01-case', no=False):
         r = sap('record', f'content/{video}', '--box', box, '--words', words, '--source', 'TEST ONLY scratch fixture, not Albert', '--date', date, *(['--no'] if no else []))
         expect(r.returncode == 0, 'fixture record failed: ' + r.stderr[-200:])
@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory() as d:
         new = not COST.exists()
         with open(COST, 'a') as f:
             if new: f.write('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
-            f.write(f'{(day or today).isoformat()}T10:00:00Z,x,youtube-studio,huggingface,{what},{usd},,fixture\n')
+            f.write(f'{(day or datetime.datetime.now(datetime.timezone.utc).date()).isoformat()}T10:00:00Z,x,youtube-studio,huggingface,{what},{usd},,fixture\n')
     big = ('p', sv / 'voice/lines.json', '--timeout', '5400'); ap = ('--approval', 'voice-round spend')
     reset(); rc, out = srun(*big)
     expect(rc != 0 and 'no recorded approval' in out and 'scripts/approve.py ask content/2026-01-01-case' in out and 'scripts/approve.py record content/2026-01-01-case' in out and '--source' in out, f'no ledger row: the exact approve.py lines were not printed:\n{out[-900:]}')

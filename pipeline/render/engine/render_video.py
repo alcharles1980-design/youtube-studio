@@ -57,7 +57,8 @@ if sys.argv.count('--path') > 1: sys.exit('RENDER: --path given more than once; 
 if '--path' in sys.argv:
     _k = sys.argv.index('--path'); _path = sys.argv[_k + 1] if _k + 1 < len(sys.argv) else ''
 elif not DRAFT and '--stills' not in sys.argv and '--opening' not in sys.argv:      # every full render takes the default, --chunks written or not (R20z: local only when asked)
-    try: _path = json.loads((HERE.parents[2] / 'ops/engine.json').read_text()).get('default_path', 'cloud')      # a missing key is cloud, never a quiet local film
+    sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import engine as _engine      # the one reader of the settings file: one object, no key twice (a list or null there was a raw AttributeError here)
+    try: _path = _engine.load_settings(HERE.parents[2] / 'ops/engine.json').get('default_path', 'cloud')      # a missing key is cloud, never a quiet local film
     except (OSError, ValueError): _path = 'cloud'      # unreadable settings: the paid-job switch below refuses and says so; never a quiet switch to local
 else: _path = 'local'
 if _path not in ('local', 'cloud'): sys.exit(f'RENDER: --path is local or cloud, not {_path!r}')

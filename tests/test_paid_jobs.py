@@ -79,6 +79,7 @@ class Repo:
         (r / 'pipeline/voice/fenrir_ref.wav').write_bytes(b'ref')
         (r / 'pipeline/qa/contract_check.py').write_text('def bare_dates(s): return []\nif __name__ == "__main__": print("contract_check: PASS (stand-in)")\n')
         for n in ('sessions', 'memory', 'ops'): (r / n).mkdir()
+        (r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')      # the ledger is a tracked file: a work copy always has it, and the money guard refuses without it
         self.engine(); self.hub = self.d / 'hub'; self.hub.mkdir(); fake = self.d / 'fake/huggingface_hub'; fake.mkdir(parents=True); (fake / '__init__.py').write_text(FAKE)
         v = self.v = r / 'content' / NAME; (v / 'voice').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(parents=True); (v / 'visuals/archive').mkdir()
         (v / 'status.md').write_text(STATUS); (v / 'voice/lines.json').write_text(json.dumps([dict(p=i, s=0, sec='Hook', say=f'Line {i}.') for i in range(3)]))
@@ -110,10 +111,10 @@ class Repo:
         return [dict(zip(keys, r)) for r in csv.reader(open(f)) if r and r[0] != 'utc']
     def spent(self): rc, out = self.run('pipeline/qa/spend.py', '--video', NAME); return float(out.split('$')[1].split()[0])
     def log_spend(self, usd, what=f'earlier [{NAME}]'):
-        sys.path.insert(0, str(ROOT / 'scripts')); import clock
+        import datetime      # stamped in UTC, as every real row is: the guard's month is the UTC month
         g = self.r / 'sessions/costs.csv'
         if not g.exists(): g.write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
-        with open(g, 'a') as f: f.write(f'{clock.today().isoformat()}T00:00:00Z,video/paidcase,youtube-studio,huggingface,{what},{usd},,x\n')
+        with open(g, 'a') as f: f.write(f'{datetime.datetime.now(datetime.timezone.utc).date().isoformat()}T00:00:00Z,video/paidcase,youtube-studio,huggingface,{what},{usd},,x\n')
 
 
 LAUNCHERS = ('img', 'depth', 'voice', 'wan')
@@ -320,7 +321,7 @@ def test_fetch_without_a_record_names_the_video_or_refuses():
     R = Repo(); R.voice(); forget(R); jid = R.jobs()[0]['id']
     R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes')
     act = [r for r in R.rows() if 'ACTUAL' in r['what']]; expect(len(act) == 1 and NAME in act[0]['what'] and abs(R.spent() - 0.07) < 0.011, f'fetch without a record: ${R.spent()} {R.rows()}')
-    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').unlink(); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
+    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n'); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes'); expect(rc != 0 and '--video' in out and not R.rows(), f'a job no one can name was logged without a video: {rc} {R.rows()} {out[-300:]}')
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes', '--video', R.v); expect(rc == 0 and abs(R.spent() - 0.07) < 0.011, f'--video did not name it: {R.rows()} {out[-300:]}')
 

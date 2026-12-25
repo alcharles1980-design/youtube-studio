@@ -275,14 +275,16 @@ def todo(video, work, paras=None):
 def price_of(flavor, api=None):
     try:
         for h in (api or _api()).list_jobs_hardware():
-            if h.name == flavor and getattr(h, 'unit_cost_usd', None) is not None: return float(h.unit_cost_usd) if getattr(h, 'unit_label', 'minute') == 'minute' else float(h.unit_cost_usd) / 60
+            if h.name == flavor and getattr(h, 'unit_cost_usd', None) is not None:
+                v = float(h.unit_cost_usd) if getattr(h, 'unit_label', 'minute') == 'minute' else float(h.unit_cost_usd) / 60
+                if 0 < v < float('inf'): return v      # a price of 0, below 0, NaN or inf is not a price: the table's figure stands (a $0 price made every worst case $0)
     except Exception: pass
     return PRICE[flavor]
 
 
 def workers_per_job(flavor='cpu-upgrade'):
     """how many chunks one job films at once: ops/engine.json cloud_workers_per_job, never more than the flavour's vCPUs"""
-    return max(1, min(int(settings().get('cloud_workers_per_job', 1)), VCPUS.get(flavor, 2)))
+    return max(1, min(whole_setting('cloud_workers_per_job', 1), VCPUS.get(flavor, 2)))
 
 
 def fps_of(workers):
@@ -319,14 +321,26 @@ def slow_seconds(job, workers):
 
 def timeouts(mins, jobs=None, workers=1):
     """per-job timeout in seconds: the largest of the floor (ops/engine.json cloud_timeout_s), 1.5 x the estimate + 5 minutes, and (with the jobs' chunks) the job at the slowest measured rate"""
-    floor = int(settings().get('cloud_timeout_s', TIMEOUT_FLOOR))
+    floor = whole_setting('cloud_timeout_s', TIMEOUT_FLOOR)
     slow = [slow_seconds(j, workers) for j in jobs] if jobs is not None else [0] * len(mins)
     return [max(floor, int((m * 1.5 + 5) * 60), math.ceil(t)) for m, t in zip(mins, slow)]
 
 
 def settings():
-    try: return json.loads((ROOT / 'ops/engine.json').read_text())
+    sys.path.insert(0, str(ROOT / 'scripts')); import engine      # the one reader of the settings file: an object, no key twice
+    try: return engine.load_settings(ROOT / 'ops/engine.json')
     except (OSError, ValueError): return {}
+
+
+def whole_setting(key, default, top=4 * 3600):
+    """a whole number of ops/engine.json that sizes a paid run (a timeout in seconds, a number of jobs or of workers): 1 to `top`, or a named refusal. A word, a NaN or a
+    negative there used to end in a raw ValueError, or to size the run by it."""
+    import spend_guard
+    spend_guard.settings()      # a settings file that cannot be read is a named refusal, never the built-in figure in silence
+    v = settings().get(key, default)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not (1 <= v <= top) or v != int(v):      # NaN fails the range test; inf too, before int() is asked
+        raise SystemExit(f'REFUSED: ops/engine.json {key} is {str(v)[:40]!r}: it must be a whole number from 1 to {top}. Nothing was launched.')
+    return int(v)
 
 
 _CAP = re.compile(r'on this video, up to \$(\d+(?:\.\d+)?)')
@@ -354,8 +368,12 @@ def video_cap(video, base):
 def video_guard(video, worst, spend_now=0.0):
     """-> (ok, line): what sessions/costs.csv (this worktree) already logs for this video, plus open paidjob jobs of other worktrees, plus this run's worst case, against the video's budget. An open CLOUD run of another worktree is not seen until its rows are merged"""
     import clock, spend_guard
-    name = pathlib.Path(video).name; vs, _, vb, _ = spend_guard.logged(name, clock.today()); here = ROOT / 'sessions/costs.csv'; text = here.read_text() if here.exists() else ''
-    vs += sum(max(0.0, r['worst'] - (r['est'] if r['tag'] in text else 0.0)) for r in paidjob.records() if r['video'] == name and not r.get('actual_written'))
+    if not isinstance(video, (str, pathlib.PurePath)): return False, f'REFUSED: the video was handed to the video-budget check as a {type(video).__name__}, not a folder; nothing is launched without it'
+    worst = spend_guard.amount_value(worst, "the cloud render's worst case"); spend_now = 0.0 + spend_now if isinstance(spend_now, (int, float)) and not isinstance(spend_now, bool) and -1e9 <= spend_now <= 1e9 else spend_guard.amount_value(None, 'the spend already counted for this run')
+    name = pathlib.Path(video).name; bad = spend_guard.test_run_problem(name, None)
+    if bad: return False, bad      # a render is never a repo test run: the test line's name is refused, not judged as a video
+    vs, _, vb, _ = spend_guard.logged(name, clock.today()); rows = spend_guard.ledger()      # the rows logged() has just counted
+    vs += sum(paidjob.not_in_ledger(r, rows) for r in paidjob.records() if r['video'] == name)      # open jobs at their worst case, and finished jobs whose ACTUAL row is not in this ledger at their cost (paidjob.guard's own rule)
     cap, why = video_cap(video, vb)
     if vs + spend_now + worst > cap + 1e-9: return False, f'REFUSED: ${vs + spend_now:.2f} already logged for video {name} plus this worst case ${worst:.2f} would pass its ${cap:.2f} video budget ({why}); ask Albert'
     return True, f'video {name}: ${vs:.2f} of ${cap:.2f} logged ({why})'
@@ -363,10 +381,14 @@ def video_guard(video, worst, spend_now=0.0):
 
 def guard(est, worst, jobs, tooling=False, spend_now=0.0, video=None):
     """-> (ok, lines). The run limit is checked on the ESTIMATE (Albert, 21 Dec 2026: "Estimated cost"); the worst case is always printed. A video's run is also held to the video budget."""
-    s = settings(); limit = float(s.get('run_limit_usd', 3)); lines = [f'estimate ${est:.4f} over {jobs} job(s); worst case ${worst:.4f}; run limit ${limit:g} on the estimate']; ok = True
+    import spend_guard
+    est, worst = spend_guard.amount_value(est, "the cloud render's estimate"), spend_guard.amount_value(worst, "the cloud render's worst case")      # a NaN is over no limit and past no budget
+    if isinstance(spend_now, bool) or not isinstance(spend_now, (int, float)) or not (-1e9 <= spend_now <= 1e9): raise SystemExit(f'REFUSED: the spend already counted for this run is {str(spend_now)[:40]!r}: not a finite amount. Nothing is launched.')
+    spend_guard.settings()      # ops/engine.json must be readable, or a named refusal: settings() here reads an unreadable file as {}, and the two limits below would read as the built-in $3 and $40
+    s = settings(); limit = spend_guard.limit_of(s, 'run_limit_usd', 3); lines = [f'estimate ${est:.4f} over {jobs} job(s); worst case ${worst:.4f}; run limit ${limit:g} on the estimate']; ok = True
     if est > limit: ok = False; lines.append(f'REFUSED: the estimate ${est:.2f} is over the ${limit:g} run limit; split the run or ask Albert')
     try:
-        import spend as _sp; month = float(s.get('month_budget_usd', 40)); sofar = _sp.spend(month=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m'))
+        import spend as _sp; month = spend_guard.limit_of(s, 'month_budget_usd', 40); sofar = _sp.spend(month=spend_guard.month_now(), rows=spend_guard.ledger())      # a limit that is not a number, or a ledger that cannot be read, is a named refusal (SystemExit)
         if sofar + spend_now + worst > month: ok = False; lines.append(f'REFUSED: this month ${sofar:.2f} + worst case ${worst:.2f} is past the ${month:g} month budget')
     except Exception as e: ok = False; lines.append(f'REFUSED: the month-budget check could not run ({type(e).__name__}); nothing is launched without it')
     if video and not tooling:      # tooling rows are never charged to a video; they have their own cap below
@@ -375,7 +397,7 @@ def guard(est, worst, jobs, tooling=False, spend_now=0.0, video=None):
         ok = ok and good; lines.append(line)
     if tooling:
         import tooling_spend
-        if not tooling_spend.room(worst + spend_now): ok = False; lines.append(f'REFUSED: tooling ${tooling_spend.total():.2f} + worst case ${worst:.2f} is past the ${tooling_spend.CAP:g} cap')
+        if not tooling_spend.room(max(0.0, worst + spend_now)): ok = False; lines.append(f'REFUSED: tooling ${tooling_spend.total():.2f} + worst case ${worst:.2f} is past the ${tooling_spend.CAP:g} cap')
         else: lines.append(f'tooling so far ${tooling_spend.total():.2f} of ${tooling_spend.CAP:g}')
     return ok, lines
 
@@ -658,7 +680,7 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
     if blocked:
         print(f"{len(blocked)} chunk(s) failed twice in the cloud for the same reason and are not sent again (chunks {sorted(c['i'] for c in pool if c['key'] in blocked)}); to try again after fixing the cause, delete {work}/cloud_failures.json")
     if not film: return 1 if blocked else 0
-    n = min(n, int(settings().get('cloud_jobs_max', 8))); jobs = split(film, n); price = price_of(flavor, api); workers = workers_per_job(flavor); est, mins, basis = estimate(jobs, flavor, price, workers); tos = timeouts(mins, jobs, workers)
+    n = min(n, whole_setting('cloud_jobs_max', 8)); jobs = split(film, n); price = price_of(flavor, api); workers = workers_per_job(flavor); est, mins, basis = estimate(jobs, flavor, price, workers); tos = timeouts(mins, jobs, workers)
     if timeout: tos = [min(t, int(timeout)) for t in tos]
     worst = round(sum(t / 60 * price for t in tos) * ATTEMPTS, 4)
     print(f'{len(film)} chunks over {len(jobs)} job(s); basis {basis}')

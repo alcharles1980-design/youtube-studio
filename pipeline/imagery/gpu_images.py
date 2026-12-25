@@ -51,6 +51,16 @@ def jobs_yaml_add(video, row):
 def price_h(flavor): return hj.PRICE_PER_MIN[flavor] * 60
 
 
+def run_cap():
+    """the pictures launcher's own run limit (channel/imagery_targets.json spend.max_run_usd, the file imagery_plan.targets() reads) by the one rule for a limit, or a named refusal: a NaN there never refused, a missing key was a raw KeyError"""
+    sys.path.insert(0, str(ROOT / 'pipeline')); import spend_guard
+    name = str(ip.TARGETS_FILE.relative_to(ip.ROOT)) if ip.TARGETS_FILE.is_relative_to(ip.ROOT) else str(ip.TARGETS_FILE)      # the file's own name, as imagery_plan holds it: a refusal must send the reader to the file that is read
+    try: t = ip.targets()
+    except (OSError, ValueError, RecursionError) as e: raise SystemExit(f'REFUSED: {name} cannot be read ({type(e).__name__}): the pictures launcher needs its run limit. Nothing was launched.')
+    spend = t.get('spend') if isinstance(t, dict) else None
+    return spend_guard.limit_value(spend.get('max_run_usd') if isinstance(spend, dict) else None, f'{name} spend.max_run_usd')
+
+
 def sigs_now(video, kind, items):
     """{item: fingerprint of what would be asked for TODAY}: a picture = its whole spec entry (prompt, size, seed); a depth map = the content of the picture it is made from, as the launch key does"""
     if kind == 'image':
@@ -162,7 +172,7 @@ def main(a):
                 if r['state'] != 'open' or r['stage'] in paidjob.TERMINAL: results.append(collect(video, r, 'image', model, 0))      # finished while nobody waited: take it before deciding what is missing
                 else: out_now.append(r); print(f"adopted: run {r['tag']} is already out with {len(r['items'])} pictures (job {r['job_id']}, {r['stage']})")
         covered = {i for r in paidjob.records('image', video.name) if r['state'] == 'open' for i in r['items']}      # includes a finished run whose download failed: never sent again
-        items = [it for it in todo(video, rng) if it['id'] not in covered]; cap = ip.targets()['spend']['max_run_usd']; n = max(1, min(n, len(items)))
+        items = [it for it in todo(video, rng) if it['id'] not in covered]; cap = run_cap(); n = max(1, min(n, len(items)))
         worst = hj.worst_cost(flavor, timeout) * n if items else 0.0; est = round(n * (6 + len(items) / n * 0.1) * hj.PRICE_PER_MIN[flavor], 2) if items else 0.0
         print(f'{len(items)} pictures to make, {n} job(s) on {flavor}: expected about ${est}, worst case ${worst} (timeout {timeout}s each; run limit ${cap:g})')
         if a[0] == 'plan':
