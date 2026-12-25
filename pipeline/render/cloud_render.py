@@ -327,16 +327,19 @@ def timeouts(mins, jobs=None, workers=1):
 
 
 def settings():
-    try: return json.loads((ROOT / 'ops/engine.json').read_text())
+    sys.path.insert(0, str(ROOT / 'scripts')); import engine      # the one reader of the settings file: an object, no key twice
+    try: return engine.load_settings(ROOT / 'ops/engine.json')
     except (OSError, ValueError): return {}
 
 
 def whole_setting(key, default, top=4 * 3600):
     """a whole number of ops/engine.json that sizes a paid run (a timeout in seconds, a number of jobs or of workers): 1 to `top`, or a named refusal. A word, a NaN or a
     negative there used to end in a raw ValueError, or to size the run by it."""
+    import spend_guard
+    spend_guard.settings()      # a settings file that cannot be read is a named refusal, never the built-in figure in silence
     v = settings().get(key, default)
     if isinstance(v, bool) or not isinstance(v, (int, float)) or not (1 <= v <= top) or v != int(v):      # NaN fails the range test; inf too, before int() is asked
-        raise SystemExit(f'REFUSED: ops/engine.json {key} is {v!r}: it must be a whole number from 1 to {top}. Nothing was launched.')
+        raise SystemExit(f'REFUSED: ops/engine.json {key} is {str(v)[:40]!r}: it must be a whole number from 1 to {top}. Nothing was launched.')
     return int(v)
 
 
@@ -365,10 +368,12 @@ def video_cap(video, base):
 def video_guard(video, worst, spend_now=0.0):
     """-> (ok, line): what sessions/costs.csv (this worktree) already logs for this video, plus open paidjob jobs of other worktrees, plus this run's worst case, against the video's budget. An open CLOUD run of another worktree is not seen until its rows are merged"""
     import clock, spend_guard
+    if not isinstance(video, (str, pathlib.PurePath)): return False, f'REFUSED: the video was handed to the video-budget check as a {type(video).__name__}, not a folder; nothing is launched without it'
+    worst = spend_guard.amount_value(worst, "the cloud render's worst case"); spend_now = 0.0 + spend_now if isinstance(spend_now, (int, float)) and not isinstance(spend_now, bool) and -1e9 <= spend_now <= 1e9 else spend_guard.amount_value(None, 'the spend already counted for this run')
     name = pathlib.Path(video).name; bad = spend_guard.test_run_problem(name, None)
     if bad: return False, bad      # a render is never a repo test run: the test line's name is refused, not judged as a video
     vs, _, vb, _ = spend_guard.logged(name, clock.today()); here = ROOT / 'sessions/costs.csv'; text = here.read_text() if here.exists() else ''
-    vs += sum(max(0.0, r['worst'] - (r['est'] if r['tag'] in text else 0.0)) for r in paidjob.records() if r['video'] == name and not r.get('actual_written'))
+    vs += sum(max(0.0, r['worst'] - (r['est'] if paidjob.row_here(text, r['tag'], 'ESTIMATE') else 0.0)) for r in paidjob.records() if r['video'] == name and not r.get('actual_written'))
     cap, why = video_cap(video, vb)
     if vs + spend_now + worst > cap + 1e-9: return False, f'REFUSED: ${vs + spend_now:.2f} already logged for video {name} plus this worst case ${worst:.2f} would pass its ${cap:.2f} video budget ({why}); ask Albert'
     return True, f'video {name}: ${vs:.2f} of ${cap:.2f} logged ({why})'
@@ -378,7 +383,7 @@ def guard(est, worst, jobs, tooling=False, spend_now=0.0, video=None):
     """-> (ok, lines). The run limit is checked on the ESTIMATE (Albert, 21 Dec 2026: "Estimated cost"); the worst case is always printed. A video's run is also held to the video budget."""
     import spend_guard
     est, worst = spend_guard.amount_value(est, "the cloud render's estimate"), spend_guard.amount_value(worst, "the cloud render's worst case")      # a NaN is over no limit and past no budget
-    if not math.isfinite(spend_now): raise SystemExit(f'REFUSED: the spend already counted for this run is {spend_now}: not a finite amount. Nothing is launched.')
+    if isinstance(spend_now, bool) or not isinstance(spend_now, (int, float)) or not (-1e9 <= spend_now <= 1e9): raise SystemExit(f'REFUSED: the spend already counted for this run is {str(spend_now)[:40]!r}: not a finite amount. Nothing is launched.')
     spend_guard.settings()      # ops/engine.json must be readable, or a named refusal: settings() here reads an unreadable file as {}, and the two limits below would read as the built-in $3 and $40
     s = settings(); limit = spend_guard.limit_of(s, 'run_limit_usd', 3); lines = [f'estimate ${est:.4f} over {jobs} job(s); worst case ${worst:.4f}; run limit ${limit:g} on the estimate']; ok = True
     if est > limit: ok = False; lines.append(f'REFUSED: the estimate ${est:.2f} is over the ${limit:g} run limit; split the run or ask Albert')

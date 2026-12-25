@@ -89,7 +89,8 @@ def albert_no(text):
 
 def round_limit():
     """The one number of 'at most N rounds, then Albert decides': max_fix_rounds in ops/engine.json (contract C3). Everything reads it here and nowhere else."""
-    return int(settings()['max_fix_rounds'])
+    try: return int(checked_limits(settings())[0]['max_fix_rounds'])
+    except (OSError, ValueError) as e: sys.exit(f'engine: ops/engine.json cannot be read ({type(e).__name__}: {str(e)[:120]}): the limit of fix rounds is not known')
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -372,12 +373,27 @@ def load_asks():
     return out
 
 
+def load_settings(path=None):
+    """the settings file as it is written, or OSError / ValueError saying why not: the ONE reader of ops/engine.json for every money path and every brake (settings() here,
+    pipeline/paidjob.py off_reason, pipeline/render/cloud_render.py settings). It must hold ONE object, and no key twice: a list, a word or null there used to end a paid
+    launch in a raw AttributeError, and a key written twice (a merge that kept both sides' line) was read last-one-wins without a word."""
+    def pairs(items):
+        seen = set()
+        for k, _ in items:
+            if k in seen: raise ValueError(f'ops/engine.json has the key {k!r} twice: one of the two lines must go')
+            seen.add(k)
+        return dict(items)
+    with open(SETTINGS if path is None else path, encoding='utf-8') as fh: d = json.load(fh, object_pairs_hook=pairs)
+    if not isinstance(d, dict): raise ValueError(f'ops/engine.json holds a {type(d).__name__}, not an object of settings')
+    return d
+
+
+NUMBER_SETTINGS = ('max_fix_rounds', 'formula_share_warn', 'policy_check_every_days', 'demand_scan_every_days')      # compared or counted by the engine: a finite number at or above 0
+
+
 def settings():
     s = dict(DEFAULTS)
-    if SETTINGS.exists():
-        d = json.load(open(SETTINGS))
-        if not isinstance(d, dict): raise ValueError('ops/engine.json does not hold an object of settings')      # a list or a word there used to end in a raw TypeError
-        s.update(d)
+    if SETTINGS.exists(): s.update(load_settings())
     return s
 
 
@@ -388,8 +404,9 @@ LIMIT_CEILING = 1000.0      # dollars: no limit of Albert's is near it (the larg
 def limit_problem(v):
     """-> (the limit in dollars, None), or (None, what is wrong with it). The ONE rule for a limit of Albert's: a finite number above 0 and at most LIMIT_CEILING. The money guard
     (pipeline/spend_guard.py limit_value) and the brakes here (checked_limits) both ask this function; it lives here because the engine also runs where pipeline/ is not copied."""
+    if isinstance(v, bool): return None, 'is not a number (bool)'      # true would read as $1
     try: v = float(v)
-    except (ValueError, TypeError) as e: return None, f'is not a number ({type(e).__name__})'
+    except (ValueError, TypeError, OverflowError) as e: return None, f'is not a number ({type(e).__name__})'
     if not (0 < v <= LIMIT_CEILING): return None, f'is {v}: it must be a number above 0 and at most {LIMIT_CEILING:g}'
     return v, None
 
@@ -400,7 +417,12 @@ def checked_limits(s):
     on it can read "no brake" or end in a raw error; [(key, what is wrong)]). A NaN there made every comparison false: no brake; a word ended the engine in a TypeError."""
     s, bad = dict(s), []
     w = s.get('wip_limit')
-    if isinstance(w, bool) or not isinstance(w, (int, float)) or not (0 <= w < float('inf')): bad.append(('wip_limit', f'ops/engine.json wip_limit is {w!r}: it must be a number at or above 0')); s['wip_limit'] = 0
+    plain = lambda v: not isinstance(v, bool) and isinstance(v, (int, float)) and 0 <= v <= 10 ** 9      # NaN, inf and a number too long to be one all fail the range
+    if not plain(w): bad.append(('wip_limit', f'ops/engine.json wip_limit is {str(w)[:40]!r}: it must be a number at or above 0')); s['wip_limit'] = 0
+    for k in NUMBER_SETTINGS:      # the engine's other numbers: its built-in figure stands in, and the STOP says so
+        if not plain(s.get(k)): bad.append((k, f'ops/engine.json {k} is {str(s.get(k))[:40]!r}: it must be a number at or above 0 (the built-in {DEFAULTS[k]} is used meanwhile)')); s[k] = DEFAULTS[k]
+    for k in ('next_topic_asked', 'last_policy_check', 'last_demand_scan'):
+        if not isinstance(s.get(k), str): bad.append((k, f'ops/engine.json {k} is {str(s.get(k))[:40]!r}: it must be text (a date, or empty)')); s[k] = ''
     for k in BRAKE_LIMITS:
         v, why = limit_problem(s.get(k))
         if why: bad.append((k, f'ops/engine.json {k} {why}')); s[k] = 0
@@ -686,7 +708,7 @@ def topics():
 
 
 def cost_rows():
-    return [r for r in csv.DictReader(open(COSTS)) if r.get('project') == 'youtube-studio'] if COSTS.exists() else []
+    return [r for r in csv.DictReader(open(COSTS)) if (r.get('project') or '').strip() == 'youtube-studio'] if COSTS.exists() else []
 
 
 def dollars(r):
@@ -1026,7 +1048,7 @@ def start(n, slug=None, date=None, dry=False):
         if r and r[0] == str(n): r[si] = f'In production: content/{folder.name}'
     buf = io.StringIO(); csv.writer(buf, lineterminator='\n').writerows(rows); TOPICS.write_text(buf.getvalue())
     if SETTINGS.exists():                                       # the question "which topic next" has been answered by this start
-        cfg = json.load(open(SETTINGS))
+        cfg = load_settings()
         if cfg.get('next_topic_asked'): cfg['next_topic_asked'] = ''; SETTINGS.write_text(json.dumps(cfg, indent=2) + '\n')
     BOARD.write_text(render_board(snapshot()))                  # the repo check fails on a stale board, so the claim commit must carry it
     print(f'done, and content/BOARD.md rewritten. Commit and push the branch video/{folder.name[11:]} now (the push is the claim: '

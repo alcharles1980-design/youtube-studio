@@ -227,7 +227,7 @@ def test_a_ledger_row_with_an_amount_that_is_not_an_amount_refuses_and_names_the
                     out = refused(f'{col} cell {cell}, {video}', 0.18, video, None, kind=kind); assert out.startswith(f'REFUSED: sessions/costs.csv row 3: {col}_usd is ') and 'Nothing was uploaded or launched.' in out, (cell, out)
     for row, why in BAD_ROWS:
         with scratch(ledger=HEAD + good + row): out = refused(why, 0.18, LINE, None, kind=KIND); assert out.startswith('REFUSED: sessions/costs.csv ' + why), (why, out)
-    for cell, total in (('-0.0003', '0.10'), ('-0.005', ''), ('', '0.10'), (' 5 ', '5.10'), ('0', '0.10'), ('5e0', '5.10')):      # rounding dust down to minus half a cent passes: the real ledger has an estimate of -0.0003
+    for cell, total in (('-0.0003', '0.10'), ('-0.005', '0.10'), (' 5 ', '5.10'), ('0', '0.10'), ('5e0', '5.10')):      # rounding dust down to minus half a cent passes: the real ledger has an estimate of -0.0003
         with scratch(ledger=HEAD + good + ROW.format(est=cell, act='') + '\n'): ok, out = ask(); assert ok and f'repo test runs this month ${total}' in out, (cell, out)
     with scratch(ledger=HEAD + good + '2026-12-10T00:00:00Z,ops/x,another-project,huggingface,theirs [repo-checks],19.95,,x\n'): ok, out = ask(); assert ok and '$0.10' in out, f"another project's row is not ours: {out}"
     assert spend_guard.DUST == 0.005
@@ -406,10 +406,8 @@ def test_a_run_record_without_its_fields_is_a_named_refusal_that_names_the_file(
     with scratch([(LINE, 1.00)], [rec('good', worst=0.25, est=0.01), rec('done', actual=0.45), dict(rec('nokey', worst=0.1), key='')]): ok, out = ask(); assert ok and 'repo test runs this month $1.80' in out, f'whole records are counted as before: {out}'
     adopted = dict(rec('adopted', worst=0.30, est=0.01), state='closed', actual_written=True, actual_usd=None)      # closed in another work copy with no amount on the record (paidjob.adopt, the ACTUAL row already in its ledger)
     with scratch([(LINE, 19.60)], [adopted]): ok, out = ask(); assert not ok and '$19.90 already logged for repo test runs this month' in out, f'a closed job of another work copy with no amount counts at its worst case, never $0: {out}'
-    with scratch([(LINE, 19.60)], [dict(adopted, root=None)]) as d:
-        paidjob.ROOT = d; adopted['root'] = str(d)
-        (d / 'runs/adopted.json').write_text(json.dumps(adopted)); ok, out = ask(); assert ok and 'repo test runs this month $19.60' in out, f"this work copy's own closed job is in its own ledger: {out}"
-
+    with scratch(ledger=HEAD + ROW.format(est='19.60', act='') + '2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,adopted ACTUAL (COMPLETED) [repo-checks],,0.30,x\n', records=[adopted]) as d:
+        (d / 'runs/adopted.json').write_text(json.dumps(dict(adopted, root=str(d)))); ok, out = ask(worst=0.05); assert ok and 'repo test runs this month $19.90' in out, f"this work copy's own closed job, its ACTUAL row in its own ledger, is counted once: {out}"
 
 BAD_AMOUNTS = (float('nan'), 'nan', float('inf'), '-inf', -1, -0.006, 'x', None, [], '$1')
 
@@ -512,6 +510,104 @@ def test_the_cloud_render_refuses_a_figure_or_a_setting_that_is_not_one():
     table = C.PRICE['cpu-upgrade']
     for bad in (0, 0.0, -0.001, float('nan'), float('inf'), None): assert C.price_of('cpu-upgrade', Hub(Hard('cpu-upgrade', bad))) == table, f'a hub price of {bad!r} was taken as the price'
     assert C.price_of('cpu-upgrade', Hub(Hard('cpu-upgrade', 0.002))) == 0.002 and C.price_of('cpu-upgrade', Hub(Hard('cpu-upgrade', 0.12, 'hour'))) == 0.002 and C.price_of('cpu-upgrade', Hub(Hard('other', 9))) == table
+
+
+# ---------- attack pass 2 (the arithmetic and records angle): blank cells, a miswritten project, dust without a bound, a job counted at its estimate, guards no test held ----------
+JROW = '2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,{tag} {kind} (a check; cpu) [{video}],{est},{act},x\n'
+
+
+def test_a_blank_cell_is_an_empty_cell_and_a_row_without_an_amount_refuses():
+    """a cell of one space passed the guard's check as empty and was then read by the adder as the amount: a true $19.95 read $0.00 and the launch went ahead"""
+    import spend, tooling_spend
+    for blank in (' ', '\t', '\xa0', '  \t '):
+        for video, kind, word in ((LINE, KIND, 'test budget'), (VIDEO, 'image', 'video budget')):
+            row = f'2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,earlier [{video}],19.95,{blank},x\n'
+            with scratch(ledger=HEAD + row, settings=dict(SETTINGS, video_budget_usd=20)): ok, out = ask(video=video); assert not ok and '$19.95 already logged' in out and word in out, f'an actual cell of {blank!r} hid the $19.95 estimate: {out}'
+        assert spend.spend(rows=[dict(project='youtube-studio', utc='2026-12-10T00:00:00Z', branch='b', what='x', est_usd='19.95', actual_usd=blank)]) == 19.95, 'the adder itself reads a blank cell as empty'
+        assert spend.spend(month='2026-12', rows=[dict(project='youtube-studio', utc=' 2026-12-10T00:00:00Z', branch='b', what='x', est_usd=blank, actual_usd=' 2.5 ')]) == 2.5
+        with scratch(settings=TOOL, ledger=HEAD + f'2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,tooling: build ESTIMATE,9.90,{blank},x\n'):
+            assert tooling_spend.total() == 9.90 and not tooling_spend.room(0.5), 'the tooling cap reads the same row the same way'
+        for cells in (',', f'{blank},', f',{blank}', f'{blank},{blank}'):
+            with scratch(ledger=HEAD + ROW.format(est='0.10', act='') + f'2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,earlier [repo-checks],{cells},x\n') as d:
+                out = refused(f'amount cells {cells!r}', 0.18, LINE, None, kind=KIND); assert out.startswith('REFUSED: sessions/costs.csv row 3 has no amount'), out
+                named('the tooling sum over a row with no amount', tooling_spend.total, 'REFUSED: sessions/costs.csv row 3 has no amount')
+    padded = HEAD + '2026-12-10T00:00:00Z , ops/x, youtube-studio , huggingface, earlier [repo-checks], 19.95,  , x\n'      # typed by hand with a space after every comma
+    with scratch(ledger=padded): ok, out = ask(); assert not ok and '$19.95 already logged for repo test runs this month' in out, f'a row padded with spaces is the same row: {out}'
+    with scratch(ledger=padded): assert [r['project'] for r in spend_guard.ledger()] == ['youtube-studio'] and spend_guard.ledger()[0]['utc'] == '2026-12-10T00:00:00Z' and spend_guard.ledger()[0]['actual_usd'] == '', 'every cell is stripped once and the stripped row is what the adders get'
+
+
+def test_a_project_cell_written_another_way_refuses_and_is_never_left_out_in_silence():
+    """a project cell in another case or with a space inside was dropped from every total with no refusal: $19.95 on the line and $39.95 in the month read $0.00"""
+    for cell in ('Youtube-Studio', 'YOUTUBE-STUDIO', 'youtube- studio', 'youtube-studio\u00a0x'[:14].upper(), 'youtube -studio'):
+        for video, kind in ((LINE, KIND), (VIDEO, 'image')):
+            with scratch(ledger=HEAD + ROW.format(est='0.10', act='') + f'2026-12-10T00:00:00Z,ops/x,{cell},huggingface,earlier [{video}],19.95,,x\n'):
+                out = refused(f'project {cell!r}, {video}', 0.18, video, None, kind=kind); assert out.startswith('REFUSED: sessions/costs.csv row 3: its project is written '), (cell, out)
+    for cell in (' youtube-studio', 'youtube-studio ', '\tyoutube-studio  '):
+        with scratch(ledger=HEAD + f'2026-12-10T00:00:00Z,ops/x,{cell},huggingface,earlier [repo-checks],19.95,,x\n'): ok, out = ask(); assert not ok and '$19.95 already logged' in out, f'a project cell with spaces round it is ours and is counted: {out}'
+    with scratch(ledger=HEAD + ROW.format(est='0.10', act='') + '2026-12-10T00:00:00Z,ops/x,quant-research-lab,huggingface,theirs [repo-checks],19.95,,x\n'): ok, out = ask(); assert ok and '$0.10' in out, f"another project's row is still not ours: {out}"
+    assert spend_guard.PROJECT == 'youtube-studio'
+
+
+def test_a_stamp_that_is_not_the_writers_stamp_refuses():
+    for stamp in ('2026-12-32T00:00:00Z', '2026-13-01T00:00:00Z', '2026-12-31T19:30:00-05:00', '2026-12-10T00:00:00', '2026-12-10T00:00Z', '2026-12-10Tnoon', '2026-12-10 00:00:00Z', '2026-00-10T00:00:00Z'):
+        with scratch(ledger=HEAD + ROW.format(est='0.10', act='') + f'{stamp},ops/x,youtube-studio,huggingface,earlier [repo-checks],19.95,,x\n'):
+            out = refused(f'a stamp of {stamp}', 0.18, LINE, None, kind=KIND); assert out.startswith('REFUSED: sessions/costs.csv row 3 has no UTC stamp'), (stamp, out)
+    assert paidjob.now_utc.__module__ and spend_guard.STAMP.fullmatch(__import__('datetime').datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')), "the writer's own stamp passes"
+
+
+def test_dust_is_counted_as_nothing_and_cannot_add_up():
+    """dust was allowed per row with no bound on the rows: 400 rows of -0.005 lowered a $19.95 line to $17.95; a lone -0.005 came out of the adder as -0.01"""
+    big = ROW.format(est='19.95', act='')
+    with scratch(ledger=HEAD + big + ROW.format(est='-0.005', act='') * 400): out = refused('400 rows of dust', 0.18, LINE, None, kind=KIND); assert out.startswith('REFUSED: sessions/costs.csv row 4: est_usd is ') and 'more than rounding dust' in out, out
+    with scratch(ledger=HEAD + big + ROW.format(est='-0.003', act='') + ROW.format(est='', act='-0.003')): out = refused('two rows of dust past the line together', 0.18, LINE, None, kind=KIND); assert 'row 4: actual_usd' in out and 'add up to -0.0060' in out, out
+    for dust in ('-0.005', '-0.0003', '-0.0'):
+        with scratch(ledger=HEAD + big + ROW.format(est=dust, act='')): ok, out = ask(); assert not ok and '$19.95 already logged for repo test runs this month' in out, f'dust of {dust} is counted as nothing, it lowers nothing: {out}'
+        with scratch(ledger=HEAD + ROW.format(est=dust, act='')): ok, out = ask(); assert ok and 'repo test runs this month $0.00,' in out and '$-' not in out, f'a lone dust row reads $0.00, never a figure below 0: {out}'
+    with scratch(ledger=HEAD + ROW.format(est='-0.002', act='') + ROW.format(est='-0.003', act='')): assert [r['est_usd'] for r in spend_guard.ledger()] == ['0', '0'], 'exactly at the dust line passes'
+
+
+def test_a_finished_job_counts_at_its_cost_until_its_actual_row_is_in_this_ledger():
+    """a finished job of another work copy whose ESTIMATE row had been merged here, and whose ACTUAL row had not, was counted at the estimate: $19.50 + a $0.45 job read $19.53"""
+    base = HEAD + ROW.format(est='19.50', act='')
+    est = JROW.format(tag='there', kind='ESTIMATE', video=LINE, est='0.03', act='')
+    act = JROW.format(tag='there', kind='ACTUAL', video=LINE, est='', act='0.45')
+    done = dict(rec('there', actual=0.45, est=0.03, worst=0.50))
+    for name, text, figure in (('no row here', base, '19.95'), ('its ESTIMATE row here', base + est, '19.95'), ('both rows here', base + est + act, '19.95'), ('its ACTUAL row alone here', base + act, '19.95')):
+        with scratch(ledger=text, records=[done]): ok, out = ask(); assert not ok and f'${figure} already logged for repo test runs this month' in out, f'{name}: {out}'
+    with scratch(ledger=base + est, records=[dict(done, actual_usd=None)]): ok, out = ask(); assert not ok and '$20.00 already logged' in out, f'no amount on the record: its worst case, the estimate row counted once: {out}'
+    with scratch(ledger=base + est, records=[rec('there', est=0.03, worst=0.50)]): ok, out = ask(); assert not ok and '$20.00 already logged' in out, f'still open: its worst case, once: {out}'
+    with scratch(ledger=base + est.replace(',there ', ',tooling: there ')[:0] + base[:0] + est.replace('there ESTIMATE', 'xthere ESTIMATE') + JROW.format(tag='there1', kind='ACTUAL', video=LINE, est='', act='0.01'), records=[done]):
+        ok, out = ask(); assert not ok and '$19.99 already logged' in out, f"another run's rows (xthere, there1) are not this run's: $19.50 + $0.03 + $0.01 + the whole $0.45: {out}"
+    with scratch(ledger=base, records=[done]) as d:      # a job of THIS work copy whose rows have left its ledger (the file checked out again): still its cost, never $0
+        (d / 'runs/there.json').write_text(json.dumps(dict(done, root=str(d)))); ok, out = ask(); assert not ok and '$19.95 already logged' in out, out
+    with scratch(ledger=base + est + act, records=[done]) as d:
+        (d / 'runs/there.json').write_text(json.dumps(dict(done, root=str(d)))); ok, out = ask(worst=0.05); assert ok and 'repo test runs this month $19.95' in out, f'its own rows are here: counted once: {out}'
+    import cloud_render
+    vrow = f'2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,earlier [{VIDEO}],7.00,,x\n'
+    with scratch(ledger=HEAD + vrow + JROW.format(tag='xopen1', kind='ESTIMATE', video=VIDEO, est='0.40', act=''), records=[rec('open1', video=VIDEO, worst=0.45, est=0.40)]):
+        good, line = cloud_render.video_guard(pathlib.Path('content') / VIDEO, 0.10); assert not good and '$7.85 already logged' in line, f"the cloud render: another run's estimate row is not this run's: {line}"
+    assert paidjob.row_here('a,"tooling: t1 ACTUAL (x)",', 't1', 'ACTUAL') and paidjob.row_here('z,t1 ESTIMATE (x', 't1', 'ESTIMATE') and not paidjob.row_here('z,t1 ESTIMATE (x', 't1', 'ACTUAL') and not paidjob.row_here('z,t10 ACTUAL (x', 't1', 'ACTUAL') and not paidjob.row_here('z,at1 ACTUAL (x', 't1', 'ACTUAL') and not paidjob.row_here('z,t1 ACTUALLY', 't1', 'ACTUAL')
+
+
+def test_a_videos_budget_counts_every_month_and_the_month_filter_is_the_test_lines_alone():
+    """the condition that keeps a real video's budget as it was (`not test or` in paidjob.guard) was held by no test"""
+    with scratch([(VIDEO, 7.00)], [rec('nov', video=VIDEO, actual=0.45, created='2026-11-30T23:00:00Z')]): ok, out = ask(video=VIDEO); assert not ok and '$7.45 already logged for this video' in out and 'logged this month $7.00' in out, f"a video's budget is for all time: last month's finished job of another work copy counts for the video, not for the month: {out}"
+    with scratch([(VIDEO, 7.00, '2026-11')], [rec('nov', video=VIDEO, actual=0.30, created='2026-11-30T23:00:00Z')]): ok, out = ask(video=VIDEO); assert ok and out.startswith('logged for this video $7.30, logged this month $0.00,'), out
+    with scratch([(LINE, 19.60)], [rec('nov', actual=0.45, created='2026-11-30T23:00:00Z')]): ok, out = ask(); assert ok and 'repo test runs this month $19.60' in out, f"the test line is for the month: {out}"
+    with scratch([(VIDEO, 1.00)], [rec('skipme', video=VIDEO, worst=7.0)]):
+        assert not ask(video=VIDEO)[0] and 'this video $1.00' in paidjob.guard(0.18, VIDEO, None, skip=('skipme',), kind='image'), 'a record named in skip is the launch itself and is not counted twice'
+
+
+def test_check_asked_directly_reads_the_utc_month_too():
+    """the UTC month on spend_guard.check asked directly (the voice launcher, the Wan launcher, the command line) came from two defaults no test held"""
+    eve = dict(now='2027-01-01T01:00:00Z', today=datetime.date(2026, 12, 31))
+    with scratch([('another-video', 39.90, '2027-01-01T00:10:00Z'), (LINE, 19.90, '2027-01-01T00:20:00Z')], **eve):
+        msg, nums = spend_guard.check(0.18, VIDEO); assert msg and 'would pass the $40.00 month budget' in msg and 'logged this month $59.80' in nums, (msg, nums)
+        msg, nums = spend_guard.check(0.18, LINE, kind=KIND); assert msg and '$19.90 already logged for repo test runs this month' in msg, (msg, nums)
+        assert spend_guard.logged(VIDEO)[1] == 59.80 and spend_guard.logged(VIDEO, datetime.date(2026, 12, 31))[1] == 59.80 and spend_guard.logged_test()[:2] == (19.90, 59.80) and spend_guard.logged(VIDEO, None, '2026-12')[1] == 0.0 and spend_guard.logged_test('2026-12')[:2] == (0.0, 0.0)
+    with scratch([(LINE, 19.90, '2026-12')], **eve): assert spend_guard.check(0.18, LINE, kind=KIND)[0] is None, "December's rows are not January's"
+    named('a worst case that is not a number, with the test line named by another kind', lambda: spend_guard.check('x', LINE), "REFUSED: this launch's worst case is not a number")
+    named('the same, NaN', lambda: spend_guard.check(float('nan'), LINE, kind='image'), "REFUSED: this launch's worst case is ")
 
 
 if __name__ == '__main__':

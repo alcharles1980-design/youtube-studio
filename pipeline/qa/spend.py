@@ -27,11 +27,11 @@ _JOBHEX = re.compile(r'job ([0-9a-f]{16,})')
 
 def read(costs=None):
     f = pathlib.Path(costs or COSTS)
-    return [r for r in csv.DictReader(open(f)) if r.get('project') == 'youtube-studio'] if f.exists() else []
+    return [r for r in csv.DictReader(open(f)) if (r.get('project') or '').strip() == 'youtube-studio'] if f.exists() else []
 
 
 def dollars(r):
-    try: return float(r.get('actual_usd') or r.get('est_usd') or 0)
+    try: return float((r.get('actual_usd') or '').strip() or (r.get('est_usd') or '').strip() or 0)      # a blank cell is an empty cell (it used to be read as the amount, and counted $0 over a real estimate)
     except ValueError: return 0.0
 
 
@@ -79,7 +79,7 @@ def detail(video=None, branch=None, kind=None, month=None, costs=None, rows=None
     if branch: rs = [r for r in rs if (r.get('branch') or '') == branch]
     if kind == 'tooling': rs = [r for r in rs if is_tooling(r)]
     elif kind: rs = [r for r in rs if not is_tooling(r) and kind in (r.get('what') or '')]
-    if month: rs = [r for r in rs if (r.get('utc') or '').startswith(month)]
+    if month: rs = [r for r in rs if (r.get('utc') or '').strip().startswith(month)]
     return rs
 
 

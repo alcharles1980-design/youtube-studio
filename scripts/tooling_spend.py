@@ -31,11 +31,15 @@ def total(costs=None, rows=None):
     """the tooling rows' sum by the one adder. The rows come through spend_guard.ledger(): a missing, empty or headerless ledger, or a row whose amount is not an amount, is a
     named refusal (it used to read as $0.00 spent, so the cap never refused). `rows` given by a caller are added as they are."""
     if rows is None: rows = _guard().ledger(costs)
+    elif not isinstance(rows, (list, tuple)) or not all(isinstance(r, dict) for r in rows): raise SystemExit(f'REFUSED: the rows handed to the tooling sum are a {type(rows).__name__}, not ledger rows. Nothing is launched.')
     return S.spend(kind='tooling', rows=rows)
 
 
 def add(what, usd, branch=None, costs=None):
-    g = _guard(); usd = g.amount_value(usd, 'the amount of a tooling row'); f = pathlib.Path(costs or S.COSTS)
+    g = _guard(); usd = g.amount_value(usd, 'the amount of a tooling row')
+    for n, v, ok in (('what it was for', what, isinstance(what, str) and bool(what.strip())), ('the branch', branch, branch is None or isinstance(branch, str)), ('the ledger', costs, costs is None or isinstance(costs, (str, pathlib.PurePath)))):
+        if not ok: raise SystemExit(f'REFUSED: a tooling row needs {n} as text; it was {str(v)[:40]!r} ({type(v).__name__}). Nothing was written.')
+    import engine; f = pathlib.Path(costs) if costs is not None else engine.COSTS      # with no ledger named: the one the guard reads (scripts/engine.py COSTS), never a second idea of where it is
     g.ledger(f)      # the row goes into a ledger the guard can read, or nowhere: a row added to a missing file made a ledger with no header line
     branch = branch or subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip() or 'ops/hf-phase1'
     with f.open('a', newline='') as fh:

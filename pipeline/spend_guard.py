@@ -27,6 +27,8 @@ import csv, datetime, math, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 HEADER = 'utc,branch,project,service,what,est_usd,actual_usd,approved_by'.split(',')      # the ledger's first line, as paidjob.cost_row writes it
+PROJECT = 'youtube-studio'
+STAMP = re.compile(r'\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{2}:\d{2}:\d{2}Z')      # the UTC stamp as paidjob.now_utc writes it; its first 7 characters are the row's month
 DUST = 0.005                # dollars: an amount down to minus half a cent is rounding dust (the adder rounds its total to 2 places); the real ledger has one, an estimate of -0.0003 (21 Dec 2026)
 
 
@@ -49,8 +51,8 @@ def limit_value(v, name):
 def amount_value(v, name):
     """`v` as dollars already spent or about to be spent, or a named refusal: a finite number at or above 0 (rounding dust down to -DUST passes, as in ledger()). A NaN here
     makes every comparison in check() false, so nothing would refuse; a negative figure lowers a total."""
-    try: v = float(v)
-    except (ValueError, TypeError) as e: raise SystemExit(f'REFUSED: {name} is not a number ({type(e).__name__}): the money guard cannot judge a launch on it. Nothing is launched.')
+    try: v = float(v) if not isinstance(v, bool) else float('x')      # true is not an amount
+    except (ValueError, TypeError, OverflowError) as e: raise SystemExit(f'REFUSED: {name} is not a number ({type(e).__name__}): the money guard cannot judge a launch on it. Nothing is launched.')
     if not math.isfinite(v) or v < -DUST: raise SystemExit(f'REFUSED: {name} is {v}: it must be a finite amount at or above 0. Nothing is launched.')
     return v
 
@@ -89,6 +91,7 @@ def ledger(path=None):
     cells, a project, a UTC stamp and amounts that are empty or a finite number at or above 0 (rounding dust down to -DUST passes). The adder (pipeline/qa/spend.py) reads a
     missing file as no rows and an odd amount as $0: fine for a status line, not for a launch (attack pass 1: each of those allowed a launch)."""
     import engine
+    if path is not None and not isinstance(path, (str, pathlib.PurePath)): raise SystemExit(f'REFUSED: the ledger to read was given as a {type(path).__name__}, not a path. Nothing is launched.')
     name = 'sessions/costs.csv' if path is None else str(path)
     bad = lambda why: SystemExit(f'REFUSED: {name} {why}: the money guard cannot tell what is already spent, so nothing is launched. Mend the file (git shows its last good state); do not delete it.')
     try:
@@ -96,20 +99,27 @@ def ledger(path=None):
     except FileNotFoundError: raise bad('is missing')
     except (OSError, ValueError, csv.Error) as e: raise bad(f'cannot be read as the ledger ({type(e).__name__})')
     if not lines or lines[0] != HEADER: raise bad(f"does not start with its header line ({','.join(HEADER)})")
-    out = []
+    out, dust = [], 0.0
     for n, r in enumerate(lines[1:], 2):
         if not r: continue      # an empty line
         if len(r) != len(HEADER): raise bad(f'row {n} has {len(r)} cells, not {len(HEADER)}')
-        d = dict(zip(HEADER, r))
-        if not d['project'].strip(): raise bad(f'row {n} names no project')
-        if not re.match(r'\d{4}-\d{2}-\d{2}T', d['utc']): raise bad(f'row {n} has no UTC stamp ({d["utc"][:25]!r}): the stamp says which month the row is in')
+        d = {k: c.strip() for k, c in zip(HEADER, r)}      # every cell stripped ONCE, here; every adder is handed this row, so no reader judges a cell another one reads differently
+        if not d['project']: raise bad(f'row {n} names no project')
+        if not STAMP.fullmatch(d['utc']): raise bad(f'row {n} has no UTC stamp ({d["utc"][:25]!r}; it is written like 2026-12-24T17:00:00Z): the stamp says which month the row is in')
+        if not d['est_usd'] and not d['actual_usd']: raise bad(f'row {n} has no amount (est_usd and actual_usd are both empty): a row is an estimate or a cost')
         for c in ('est_usd', 'actual_usd'):
-            cell = d[c].strip()
+            cell = d[c]
             if not cell: continue
             try: v = float(cell)
             except ValueError: raise bad(f'row {n}: {c} is {cell[:25]!r}, not a plain number')
             if not math.isfinite(v) or v < -DUST: raise bad(f'row {n}: {c} is {cell[:25]!r}, not a finite amount at or above 0')
-        if d['project'] == 'youtube-studio': out.append(d)
+            if v < 0:      # rounding dust: counted as 0, and all of it together may not pass the dust line either (400 rows of -0.005 lowered a total by $2)
+                dust += v; d[c] = '0'
+                if dust < -DUST: raise bad(f'row {n}: {c} is {cell[:25]!r}, and the amounts below 0 now add up to {dust:.4f}: more than rounding dust')
+        if d['project'] != PROJECT:
+            if ''.join(d['project'].lower().split()) == PROJECT: raise bad(f"row {n}: its project is written {d['project']!r}, not {PROJECT!r}: the row would be left out of every total")
+            continue      # another project's row
+        out.append(d)
     return out
 TEST_LINE = 'repo-checks'      # the name paid repo test runs are booked under (pipeline/cloud_checks.py REPO_VIDEO is this name): their own line, not a video's budget
 TEST_KIND = 'check'            # the kind of job that may book under it (pipeline/cloud_checks.py KIND is this kind: its suite, shard and test-file jobs)
@@ -126,14 +136,15 @@ MAX_TIMEOUT = 4 * 3600
 
 
 def price_of(flavor):
-    if flavor not in PRICE_H: raise SystemExit(f'REFUSED: no price known for the flavor {flavor!r}: add it to pipeline/spend_guard.py PRICE_H before any job of that kind')
+    if not isinstance(flavor, str) or flavor not in PRICE_H: raise SystemExit(f'REFUSED: no price known for the flavor {flavor!r}: add it to pipeline/spend_guard.py PRICE_H before any job of that kind')
     return PRICE_H[flavor]
 
 
 def worst_case(flavor, timeout, jobs=1):
     """price x timeout x jobs. No timeout (or one outside 60 s to 4 h) is refused: without it nothing bounds the cost."""
-    if not timeout or timeout < 60 or timeout > MAX_TIMEOUT: raise SystemExit(f'REFUSED: --timeout {timeout}: a job needs a timeout between 60 s and {MAX_TIMEOUT} s (4 h); worst case = price x timeout, so none given means no bound')
-    if jobs < 1: raise SystemExit(f'REFUSED: a round of {jobs} job(s): the number of jobs must be at least 1')
+    plain = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and -1e9 <= v <= 1e9      # NaN, inf and a number too long to be one fail the range
+    if not plain(timeout) or timeout < 60 or timeout > MAX_TIMEOUT: raise SystemExit(f'REFUSED: --timeout {str(timeout)[:40]}: a job needs a timeout between 60 s and {MAX_TIMEOUT} s (4 h); worst case = price x timeout, so none given means no bound')
+    if not plain(jobs) or jobs < 1: raise SystemExit(f'REFUSED: a round of {str(jobs)[:40]} job(s): the number of jobs must be at least 1')
     return timeout / 3600 * price_of(flavor) * jobs
 
 
@@ -187,12 +198,14 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     """-> (message or None, line of the three numbers). None = the run may go ahead. `rows`, `today`, `verify` and `spent` ((video $, month $, video budget, month budget))
     are for tests; by default the ledger, the clock, approve.row_problem and the logged spend are read from this repo. `kind` is the launcher's own kind of job: a repo
     test run (TEST_LINE with TEST_KIND) is judged on logged_test()'s four and the words say so; TEST_LINE with any other kind, or none, is refused by name."""
+    for what, v, kinds in (('the video name', video, (str,)), ('the approval named', approval, (str, type(None))), ('the kind of job', kind, (str, type(None))), ('the day', today, (datetime.date, type(None))), ('the approval rows', rows, (list, tuple, type(None)))):
+        if not isinstance(v, kinds): raise SystemExit(f'REFUSED: {what} was handed to the money guard as a {type(v).__name__} ({str(v)[:40]!r}). Nothing is launched.')
+    worst = amount_value(worst, "this launch's worst case")      # first of all: a NaN worst case is above no limit and past no budget, and every line below prints it
     bad = test_run_problem(video, kind)
     if bad: return bad, f"this launch's worst case ${worst:.2f} (nothing was counted: the launch is refused by its name)"
     test = video == TEST_LINE
     if today is None:
         import clock; today = clock.today()
-    worst = amount_value(worst, "this launch's worst case")      # a NaN worst case is above no limit and past no budget
     if spent is not None:      # figures handed in by a caller (paidjob.guard adds open jobs to the ledger's; tests) are held to the same rules as the ones read here
         try: vs, ms, vb, mb = spent
         except (TypeError, ValueError) as e: raise SystemExit(f'REFUSED: the spend handed to the money guard is not its four figures ({type(e).__name__}). Nothing is launched.')

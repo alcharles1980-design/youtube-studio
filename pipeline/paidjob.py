@@ -92,8 +92,9 @@ def off_reason():
     """None when paid jobs may be launched, else why not. Fails closed: only "paid_jobs": "on" in ops/engine.json switches them on; the environment can only switch them off."""
     env = os.environ.get('YS_PAID_JOBS', '')
     if env and env.strip().lower() != 'on': return f'paid jobs are OFF (YS_PAID_JOBS={env})'
-    try: v = json.loads((ROOT / 'ops/engine.json').read_text()).get('paid_jobs')
-    except (OSError, ValueError) as e: return f'paid jobs are OFF (ops/engine.json cannot be read: {type(e).__name__})'
+    import engine      # the one reader of the settings file (an object, no key twice); a list or null there used to end in a raw AttributeError here, before any guard was asked
+    try: v = engine.load_settings(ROOT / 'ops/engine.json').get('paid_jobs')
+    except (OSError, ValueError) as e: return f'paid jobs are OFF (ops/engine.json cannot be read: {type(e).__name__}: {str(e)[:120]})'
     return None if v == 'on' else f'paid jobs are OFF (ops/engine.json "paid_jobs" is {v!r}; it must be "on")'
 
 
@@ -136,7 +137,7 @@ def locked():
 def save(rec): atomic(state_dir() / f"{rec['tag']}.json", json.dumps(rec, indent=1))
 
 
-def _money(v): return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and 0 <= v < float('inf')
+def _money(v): return isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 10 ** 9      # NaN, inf and a number too long to be an amount all fail the range
 
 
 def record_problem(r):
@@ -147,11 +148,16 @@ def record_problem(r):
     for k in ('tag', 'kind', 'video', 'key'):
         if not isinstance(r.get(k), str) or not r[k] and k != 'key': return f'its `{k}` is {r.get(k)!r}, not a name'
     if not isinstance(r.get('created'), str) or not re.match(r'\d{4}-\d{2}-\d{2}T', r['created']): return f"its `created` is {r.get('created')!r}, not a UTC stamp: it says which month the job is in"
+    if not isinstance(r.get('actual_written'), bool): return f"its `actual_written` is {str(r.get('actual_written'))[:40]!r}, not true or false: it says whether the job's cost is booked"
     if r.get('state') not in ('open', 'closed'): return f"its `state` is {r.get('state')!r}, not open or closed"
-    if not isinstance(r.get('items'), list): return f"its `items` is {r.get('items')!r}, not a list"
+    if not isinstance(r.get('items'), list) or not all(isinstance(i, str) for i in r['items']): return f"its `items` is {str(r.get('items'))[:40]!r}, not a list of names"
+    for k in ('job_id', 'stage', 'root', 'branch', 'launching', 'flavor', 'closed'):
+        if r.get(k) is not None and not isinstance(r[k], str): return f'its `{k}` is {str(r[k])[:40]!r}, not text'
+    if r.get('timeout') is not None and not _money(r['timeout']): return f"its `timeout` is {str(r['timeout'])[:40]!r}, not a number of seconds"
     for k in ('worst', 'est'):
-        if not _money(r.get(k)): return f'its `{k}` is {r.get(k)!r}, not a finite amount at or above 0'
+        if not _money(r.get(k)): return f'its `{k}` is {str(r.get(k))[:40]!r}, not a finite amount at or above 0'
     if r.get('actual_usd') is not None and not _money(r['actual_usd']): return f"its `actual_usd` is {r['actual_usd']!r}, not a finite amount at or above 0"
+    if r.get('price_h') is not None and not _money(r['price_h']): return f"its `price_h` is {str(r['price_h'])[:40]!r}, not a finite price at or above 0"
     return None
 
 
@@ -194,6 +200,13 @@ def _in(path, text):
     return bool(path) and path.exists() and text in path.read_text()
 
 
+def row_here(text, tag, kind):
+    """is the job's ESTIMATE or ACTUAL row in this ledger's `text`? The row's `what` starts with the tag, then the kind, as _row() writes it ("tooling: " may come first):
+    the tag is matched whole, so run `a1` is not found inside run `xa1` or `a10`, and an ESTIMATE row is not taken for the ACTUAL."""
+    import re
+    return bool(re.search(r'(?m)(?:^|[,"]|tooling: )' + re.escape(tag) + ' ' + kind + r'\b', text))
+
+
 def _row(rec, kind, text, **kv):
     """a row of a record's job, into the launching worktree's ledger. That worktree gone: the record moves here (saved), so the money is never lost."""
     if ledger(rec) is None:
@@ -207,6 +220,9 @@ def guard(worst, video, approval='', skip=(), kind=None):
     Repo test runs (spend_guard.TEST_LINE booked by a job of kind spend_guard.TEST_KIND) have their own line for the calendar month, so their jobs are counted for it as jobs are counted
     for the month budget: this month's, and every open one. `kind` is the launcher's kind of job (start() passes its own); the test line's name with any other kind, or none, is refused."""
     import clock, spend_guard
+    if not isinstance(video, str): raise Stop(f'REFUSED: the video name was handed to the money guard as a {type(video).__name__}. Nothing was uploaded or launched.')
+    try: skip = tuple(skip or ())
+    except TypeError: raise Stop(f'REFUSED: the runs to leave out were handed to the money guard as a {type(skip).__name__}, not a list of tags. Nothing was uploaded or launched.')
     test = video == spend_guard.TEST_LINE      # with any kind but the test runs' own, check() below refuses the name whatever the figures are
     today = clock.today(); month = spend_guard.month_now()      # ONE month for rows, records and both month figures: the UTC month of the clock that stamps them (today, US Eastern, only dates an approval)
     try: vs, ms, vb, mb = spend_guard.logged_test(month) if test else spend_guard.logged(video, today, month)
@@ -214,11 +230,16 @@ def guard(worst, video, approval='', skip=(), kind=None):
     except SystemExit as e: raise Stop(f'{e}\nNothing was uploaded or launched.')      # a limit or a ledger the guard cannot read: a refusal like any other (cloud_checks: no verdict, never "the check failed")
     here = ROOT / 'sessions/costs.csv'
 
+    text = here.read_text() if here.exists() else ''
+
     def extra(r):
-        """what this ledger does not already hold for that job"""
-        if not r.get('actual_written'): return max(0.0, r['worst'] - (r['est'] if _in(here, r['tag']) else 0.0))
-        if r.get('root') == str(ROOT) or _in(here, r['tag']): return 0.0
-        return float(r['worst'] if r.get('actual_usd') is None else r['actual_usd'])      # booked in another ledger with no amount on the record (a job adopted after its ACTUAL row was written): its worst case, never $0
+        """what this ledger does not already hold for that job. Open: its worst case, less its ESTIMATE row when that row is here (the adder counts it). Finished: nothing
+        once its ACTUAL row is here; until then its recorded cost (its worst case when the record has none), less its ESTIMATE row when that one is here: a job whose
+        estimate was merged in while it ran is not counted at the estimate, and a job of this work copy whose rows have left this ledger is not counted at $0."""
+        est = r['est'] if row_here(text, r['tag'], 'ESTIMATE') else 0.0
+        if not r.get('actual_written'): return max(0.0, r['worst'] - est)
+        if row_here(text, r['tag'], 'ACTUAL'): return 0.0
+        return max(0.0, float(r['worst'] if r.get('actual_usd') is None else r['actual_usd']) - est)
     rs = [r for r in records() if r['tag'] not in skip]
     this_month = lambda r: not r.get('actual_written') or r['created'][:7] == month
     mine = sum(extra(r) for r in rs if r['video'] == video and (not test or this_month(r)))
@@ -247,7 +268,9 @@ def write_actual(api, rec, stage):
     mins = None
     try: mins = running_minutes(api.inspect_job(job_id=rec['job_id']))
     except Exception: pass
-    usd = round(mins / 60 * rec['price_h'] if mins is not None else rec['worst'], 4)
+    known = _money(mins) and _money(rec.get('price_h'))      # a running time or a price that is not a plain amount (the hub's answer, an older record): the worst case, never a raw error or a NaN row
+    usd = round(mins / 60 * rec['price_h'] if known else rec['worst'], 4)
+    if not known: mins = None
     _row(rec, 'ACTUAL', f"{stage}, {mins} min{'' if mins is not None else ', charged at the worst case'}, job {rec['job_id']}", actual=usd)
     rec.update(actual_written=True, actual_usd=usd, minutes=mins); save(rec)
 
@@ -297,9 +320,23 @@ def unrecorded(api, kind, video):
     return [j for j in _by_label(api, video=video[:50], stage=kind) if j.id not in known]
 
 
+def launch_problem(*, kind, video, key, items, flavor, price_h, timeout, est, what):
+    """stops (Stop) a launch or an adoption whose own description is not what a record holds, before any record, row, upload or job: a name that is not text, a price,
+    a timeout or an estimate that is not a plain amount. The worst case is price x timeout: a NaN there is above no limit."""
+    no = lambda what_, v: Stop(f'REFUSED: a paid job was described with {what_} of {str(v)[:40]!r} ({type(v).__name__}). Nothing was uploaded or launched.')
+    for n, v in (('a kind', kind), ('a video name', video), ('a flavor', flavor), ('a description', what)):
+        if not isinstance(v, str) or not v.strip(): raise no(n, v)
+    if not isinstance(key, str): raise no('a key', key)
+    if not isinstance(items, (list, tuple)) or not all(isinstance(i, str) for i in items): raise no('items', items)
+    for n, v in (('a price an hour', price_h), ('an estimate', est)):
+        if not _money(v): raise no(n, v)
+    if not _money(timeout) or not (1 <= timeout <= 24 * 3600): raise no('a timeout in seconds', timeout)
+
+
 def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, what, branch=None, approved_by=None, fetches=True, sigs=None):
     """make a record for a job found on the hub, with its rows where they are missing. A finished job's ACTUAL is written; it stays open while its results are still to be fetched. -> the record"""
     import jobids
+    launch_problem(kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what)
     tag = (job.labels or {}).get('ys_run') or jobids.new_tag(video[11:] or video, kind)
     rec = dict(tag=tag, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=round(timeout / 3600 * price_h, 4), created=now_utc(), state='open',
                branch=branch or branch_of(), root=str(ROOT), job_id=job.id, stage=stage_of(job), launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by, sigs=sigs, from_hub=True)
@@ -320,6 +357,7 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
     block_done: a COMPLETED record of the same key is not launched again without `again` (pictures pass False: the caller drops what it already has).
     -> the record; rec['adopted'] says whether this call adopted instead of launching."""
     import jobids
+    launch_problem(kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what)
     with locked():
         known = {r.get('job_id') for r in records()}
         for job in _by_label(api, ys_key=key):      # the record may be lost (a fresh clone): every job the hub has under this key becomes a record first, so the rules below see it
