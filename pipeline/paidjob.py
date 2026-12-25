@@ -343,7 +343,9 @@ def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, w
     import jobids
     launch_problem(kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what, branch=branch, approved_by=approved_by, sigs=sigs)
     tag = (job.labels or {}).get('ys_run') or jobids.new_tag(video[11:] or video, kind)
-    rec = dict(tag=tag, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=round(timeout / 3600 * price_h, 4), created=now_utc(), state='open',
+    made = getattr(job, 'created_at', None)      # when the JOB was made, not when it was adopted: that says which run is the newest, and which month paid
+    made = made.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if isinstance(made, datetime.datetime) else now_utc()
+    rec = dict(tag=tag, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=round(timeout / 3600 * price_h, 4), created=made, state='open',
                branch=branch or branch_of(), root=str(ROOT), job_id=job.id, stage=stage_of(job), launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by, sigs=sigs, from_hub=True)
     here = ledger(rec)
     if not _in(here, f'{tag} ESTIMATE'): _row(rec, 'ESTIMATE', f'{what}; adopted job {job.id}', est=rec['est'])

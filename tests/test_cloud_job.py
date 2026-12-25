@@ -1,0 +1,67 @@
+"""pipeline/cloudjobs/run_check.py's repeat job (the cloud gate's part d), on scratch repos. NOTHING IS LAUNCHED AND NOTHING IS SPENT.
+Run: python3 tests/test_cloud_job.py"""
+import importlib.util, json, os, time
+import cloud_gate_fixture as fx      # first: it puts pipeline/ on the path
+from cloud_gate_fixture import ROOT, expect, git, tmp
+import cloud_checks as cc
+
+
+# ---------- the job side: pipeline/cloudjobs/run_check.py ----------
+def runner():
+    spec = importlib.util.spec_from_file_location('run_check_gate', ROOT / 'pipeline/cloudjobs/run_check.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    m.Run.say = lambda self, text: (self.log.write(text + '\n'), self.log.flush())[0]      # the job's lines go to its log only: this file's own output names its own failures
+    return m
+
+
+def job_repo():
+    d = tmp('ys_gatejob_'); r = d / 'repo'; (r / 'tests').mkdir(parents=True)
+    (r / 'tests/test_mod.py').write_text('print("ok")\n'); git(r, 'init', '-q', '-b', 'main'); git(r, 'add', '-A'); git(r, 'commit', '-qm', 'x')
+    return d, r
+
+
+def test_repeat():
+    m = runner(); d, r = job_repo(); run = m.Run(d, time.time() + 600, dict(os.environ))
+    (r / 'tests/test_flaky.py').write_text('import pathlib, sys\nf = pathlib.Path("count"); n = int(f.read_text()) if f.exists() else 0; f.write_text(str(n + 1)); sys.exit(1 if n == 1 else 0)\n')
+    (r / 'tests/test_slow.py').write_text('import time; time.sleep(30)\n')
+    m.run_repeat(run, r, dict(files=['tests/test_flaky.py', 'tests/test_slow.py'], times=3, limit=1))
+    got = [(s['name'], s['ok'], s['rc']) for s in run.steps]
+    expect(got == [('tests/test_flaky.py #1', True, 0), ('tests/test_flaky.py #2', False, 1), ('tests/test_flaky.py #3', True, 0), ('tests/test_slow.py #1', False, None), ('tests/test_slow.py #2', False, None), ('tests/test_slow.py #3', False, None)],
+           f'repeat: each file the asked number of times, numbered from 1, a run past the limit stopped: {got}')
+
+
+def test_modes_reach_the_job():
+    """the real main() of the job program, apt, pip and the upload stood in for"""
+    m = runner(); d, src = job_repo()
+    real = m.Run.must; ran = []
+    def must(self, cmd, **kv): ran.append(cmd); return real(self, cmd, **kv) if cmd[0] == 'git' else ''
+    m.Run.must = must; m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
+    def job(n, **part):
+        spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='c', setup=['pip install setup-step'], image='i', timeout=900, work=str(d / f'w{n}'), **part)
+        old = dict(os.environ)
+        try: os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
+        finally: os.environ.clear(); os.environ.update(old)
+        return sent[-1]
+    res = job(2, mode='repeat', files=['tests/test_mod.py'], times=2, limit=60)
+    expect(res['ok'] is True and [s['name'] for s in res['steps']] == ['tests/test_mod.py #1', 'tests/test_mod.py #2'] and ['bash', '-e', '-c', 'pip install setup-step'] in ran, f'repeat mode, after CI\'s installs: {res}')
+    res = job(3, mode='tests', files=['tests/test_mod.py'])
+    expect([s['name'] for s in res['steps']] == ['tests/test_mod.py'], f'tests mode is unchanged: {res}')
+    expect(cc.TIMEOUT['repeat'] == 3600 and cc.EXPECTED_MIN['repeat'] == 8, 'the repeat job has its timeout and estimate in cloud_checks')
+
+
+def test_c2_a_repeat_run_cut_by_the_job_is_no_run():
+    m = runner(); d, r = job_repo(); (r / 'tests/q.py').write_text('import time; time.sleep(3)\n')
+    run = m.Run(d, time.time() + 7.5, dict(os.environ)); m.run_repeat(run, r, dict(files=['tests/q.py'], times=10, limit=300))
+    expect(run.steps[-1].get('cut') is True and len(run.steps) < 10 and not any(x.get('cut') for x in run.steps[:-1]), f'C2: {run.steps[-2:]}')
+    n = len(run.steps); run.deadline = time.time() + 0.5; m.run_repeat(run, r, dict(files=['tests/q.py'], times=3, limit=300))
+    expect(len(run.steps) == n, 'C2: no run is started when the job is at its end')
+
+
+def test_the_job_keeps_and_marks_the_right_runs():
+    m = runner(); d, r = job_repo(); (r / 'tests/q.py').write_text('pass\n'); (r / 'tests/z.py').write_text('import time; time.sleep(9)\n')
+    run = m.Run(d, time.time() + 600, dict(os.environ)); m.run_repeat(run, r, dict(files=['tests/z.py'], times=1, limit=0.5))
+    m.run_repeat(run, r, dict(files=['tests/q.py'], times=1, limit=60))
+    run.deadline = time.time() + 4; m.run_repeat(run, r, dict(files=['tests/q.py'], times=1, limit=60))
+    expect([(s['rc'], 'cut' in s) for s in run.steps] == [(None, False), (0, False), (0, False)], f'a run over its own limit, or ended well near the job\'s end, is not a cut one: {run.steps}')
+
+
+if __name__ == '__main__': fx.main(globals(), "the repeat job of the gate (ten runs, cut runs, the mode)")

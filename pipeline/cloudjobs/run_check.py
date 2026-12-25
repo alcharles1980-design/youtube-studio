@@ -96,6 +96,17 @@ def run_tests(run, repo, spec):
 def bash(cmd): return ['bash', '-e', '-c', cmd]      # a GitHub `run:` step with no shell named
 
 
+# ---------- the cloud gate's repeat job (pipeline/cloud_gate.py, docs/CLOUD_GATE.md) ----------
+def run_repeat(run, repo, spec):
+    """each test file spec['times'] times, one run after the other. A run past spec['limit'] seconds is stopped (rc None): the gate reads that as SLOW. A run stopped by the
+    job's own end is marked `cut`, and none is started after it: the gate has no verdict for those."""
+    for f in spec['files']:
+        for k in range(spec['times']):
+            if run.deadline - time.time() < 1: return
+            run.step(f'{f} #{k + 1}', ['python3', f], repo, limit=spec['limit'])
+            if run.steps[-1]['rc'] is None and run.deadline - time.time() < 5: run.steps[-1]['cut'] = True
+
+
 def ci_setup(run, spec, work, token_free_env):
     """this job made into the GitHub runner: its preinstalled programs, node at the runner's version, a venv for the pip installs, a non-root user with sudo"""
     run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(RUNNER_APT) + ' >/dev/null')
@@ -203,7 +214,8 @@ def main():
             elif spec['mode'] == 'shard': run_shard(run, repo, spec, work)
             else:
                 for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
-                run_tests(run, repo, spec)
+                if spec['mode'] == 'repeat': run_repeat(run, repo, spec)
+                else: run_tests(run, repo, spec)
         res['versions'] = versions(run)
     except Exception as e:
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])
