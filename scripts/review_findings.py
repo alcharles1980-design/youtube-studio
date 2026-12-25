@@ -89,6 +89,8 @@ def kinds(root=ROOT):
     try:
         d = read_yaml((root / KINDS).read_text())
         for k, v in d.items():      # a word where the list belongs would be read letter by letter, a mapping by its keys
+            more = [str(x) for x in v if x not in ('title', 'aliases')]
+            if more: raise TypeError(f'the kind "{k}" has a key the reader does not know: "{more[0][:30]}" (it reads title and aliases)')
             if not isinstance(v.get('aliases', []), list) or not all(isinstance(n, str) for n in [k, v['title'], *v.get('aliases', [])]): raise TypeError(f'the kind "{k}" needs a title in words and aliases as a list of words')
         names = {norm(n): k for k, v in d.items() for n in [k, v['title'], *v.get('aliases', [])]}
     except (OSError, UnicodeError, yaml.YAMLError, AttributeError, KeyError, TypeError) as e: raise Unreadable(f'{KINDS} cannot be read: {e}')
@@ -227,6 +229,8 @@ def overrides(root=ROOT):
     names, out = kinds(root)[1], {}
     try:
         for e in read_yaml((root / OVERRIDES).read_text()) or []:
+            more = [str(k) for k in e if k not in ('report', 'row', 'kind', 'reason')] if isinstance(e, dict) else []
+            if more: raise ValueError(f'{e.get("report")} {e.get("row")}: a key the reader does not know: "{more[0][:30]}"')
             if not all(isinstance(e[k], str) or (k == 'row' and type(e[k]) is int) for k in ('report', 'row', 'kind', 'reason')): raise ValueError(f'{e.get("report")} {e.get("row")}: report, row, kind and reason are each written in words (not empty, true, a list; a row may be a whole number)')
             report, row, kind, reason = (str(e[k]).strip() for k in ('report', 'row', 'kind', 'reason'))
             if not reason or norm(kind) not in names or (report, row) in out: raise ValueError(f'{report} {row}: needs a kind of the list and a reason, once')
@@ -538,6 +542,8 @@ def not_counted(root=ROOT):
     try:
         groups = read_yaml((root / NOT_COUNTED).read_text())
         if not all(isinstance(why, str) and isinstance(v, list) and all(isinstance(r, str) for r in v) for why, v in groups.items()): raise TypeError('every reason is written in words and holds a list of names, each one word')
+        twice = [r for r, n in collections.Counter(r for names in groups.values() for r in names).items() if n > 1]
+        if twice: raise TypeError(f'{twice[0]} is listed twice: a report has one reason (the last one would win in silence)')
         return {str(r): str(why) for why, names in groups.items() for r in names}
     except (OSError, UnicodeError, yaml.YAMLError, AttributeError, TypeError) as e: raise Unreadable(f'{NOT_COUNTED} cannot be read: {e}')
 

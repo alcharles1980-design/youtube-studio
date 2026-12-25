@@ -825,6 +825,12 @@ def test_finding_not_text(t):
         d = box(t); (d / page).write_text(text); r = cli(d, 'review_stats.py', '--as-of', '2026-03-20')
         ok(text != kinds_page and r.returncode == 2 and f'CANNOT RUN: {page} cannot be read' in r.stderr and 'Traceback' not in r.stderr, f'{page}, {name}: exit {r.returncode} {r.stderr[-200:]}')
     d = box(t); (d / rf.KINDS).write_text(alias.sub('aliases: zebra', kinds_page, count=1)); r = cli(d, 'review_findings.py', 'kinds'); ok(r.returncode == 2 and 'the kind "' in r.stderr and 'aliases as a list of words' in r.stderr, f'the refusal names the kind: {r.stderr}')
+    d = box(t); (d / rf.KINDS).write_text(alias.sub(lambda m: m[0] + ', means: a word nobody reads', kinds_page, count=1)); r = cli(d, 'review_findings.py', 'kinds')          # the builder's sweep before attack 4
+    ok(r.returncode == 2 and 'a key the reader does not know: "means"' in r.stderr, f'a key of a kind that nothing reads is named, not dropped: {r.returncode} {r.stderr[-200:]}')
+    d = box(t); (d / rf.OVERRIDES).write_text('- {report: x, row: y, kind: logic, reason: r, note: words nobody reads}\n'); r = cli(d, 'review_stats.py', '--as-of', '2026-03-20')
+    ok(r.returncode == 2 and f'CANNOT RUN: {rf.OVERRIDES} cannot be read' in r.stderr and 'a key the reader does not know: "note"' in r.stderr, f'a key of an override that nothing reads is named, not dropped: {r.returncode} {r.stderr[-200:]}')
+    d = box(t); (d / rf.NOT_COUNTED).write_text('one why:\n- zebra_review1\nanother why:\n- zebra_review1\n'); r = cli(d, 'review_stats.py', '--as-of', '2026-03-20')
+    ok(r.returncode == 2 and f'CANNOT RUN: {rf.NOT_COUNTED} cannot be read' in r.stderr and 'zebra_review1' in r.stderr and 'twice' in r.stderr, f'a report listed under two reasons is named (the last reason won in silence): {r.returncode} {r.stderr[-200:]}')
     d = box(t); (d / rf.OVERRIDES).write_text('- {report: x, row: 7, kind: logic, reason: r}\n'); ok(rf.overrides(d) == {('x', '7'): ('logic', 'r')}, 'a row written as a number is that row')
     d = box(t); (d / rs.FIX).write_text('date,area,event,real,findings,source,sha\n2026-01-01,a,review\n')
     r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok(r.returncode == 2 and f'CANNOT RUN: {rs.FIX} cannot be read' in r.stderr and 'Traceback' not in r.stderr, f'a row of {rs.FIX} cut short: exit {r.returncode} {r.stderr[-200:]}')
