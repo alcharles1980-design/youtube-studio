@@ -19,4 +19,4 @@ ci_setup: |
     if [ -n "${GITHUB_ACTIONS:-}" ]; then mkdir -p "$C"; find "$A" -maxdepth 1 -name '*.deb' -exec cp {} "$C"/ \;; echo "ci_setup: kept $(find "$C" -name '*.deb' | wc -l) packages for the cache"; fi
   fi
   pip install -q -r requirements-tests.txt
-test: python3 tests/check_repo.py     # run by CI (scripts/repo_ci.sh), not by scripts/ship.sh (GitHub runs the tests), and by the pre-push hook (scripts/repo_ci.sh --test --fast: skips tests/slow_tests.txt); runs every tests/test_*.py
+test: python3 tests/check_repo.py     # run by CI (scripts/repo_ci.sh), not by scripts/ship.sh (GitHub runs the tests), and by the pre-push hook (scripts/repo_ci.sh --test --static: lints and secret scan, no test file); runs every tests/test_*.py
