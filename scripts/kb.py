@@ -145,26 +145,31 @@ def table_rows(text, bad, kind, loose=None):
     end only leave fields empty."""
     spec, lines, head, at = SCHEMA[kind], text.splitlines(), None, None
     sep = lambda l: l.lstrip().startswith('|') and set(l.strip()) <= set('|-: ')
+    table = None          # [the line of the header that was placed last, the rows seen under it]
+    def closed():
+        if table and not table[1]: bad.append(f'line {table[0]}: a table with a header and no row under it (its rows are gone, or written another way)')
     for n, line in enumerate(lines):
         if not line.lstrip().startswith('|'):
-            if line.startswith('#'): head = None
+            if line.startswith('#'): head = None; closed(); table = None
             elif head is not None and line.strip() and ((line.rstrip().endswith('|') and n and lines[n - 1].lstrip().startswith('|')) or bars(line) >= len(head) - 1):
                 bad.append(f'line {n + 1}: looks like a table row without its first bar (bars that are text go inside code marks, or are written \\|)')
             continue
         if sep(line): continue
         c = cells(line)
         if n + 1 < len(lines) and sep(lines[n + 1]):
-            head = [h.lower() for h in c]; at, faults = place(head, spec)
+            closed(); head = [h.lower() for h in c]; at, faults = place(head, spec); table = None if faults else [n + 1, 0]
             if faults: bad.extend(f'line {n + 1}: {f}' for f in faults); at = None          # named; its rows are not half-read
             continue
         if head is None: bad.append(f'line {n + 1}: a table row under no header'); continue
         if at is None: continue
+        table[1] += 1
         row = lambda cs: {col: (cs[at[col]] if col in at and at[col] < len(cs) else '') for col in spec['cols']} | {'~cols': {col for col in at if at[col] < len(cs)}}          # ~cols: the columns this row really has
         if len(c) == len(head): yield row(c)
         elif loose is None or len(c) < 2: bad.append(f'line {n + 1}: {len(c)} cells where the table has {len(head)}')
         else:
             loose.append((n + 1, c[0]))
             yield row(c) if len(c) < len(head) else row(c[:2]) | {'~loose': True}
+    closed()
 
 
 def is_a(v, t):

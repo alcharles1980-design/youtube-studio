@@ -733,6 +733,10 @@ def test_finding_builder_sweep(t):
     ok(any('evals/INBOX.md' in x and 'NUL' in x for x in p), f'a NUL byte in a page is named: {p}')
     d = repo(t / 'w2', **{'channel/PILOT_LESSONS.md': 'The tables were turned into a list.\n\n- 1: robotic opening (a rule)\n- 2: a second lesson\n'}); p = probs(d)
     ok(any('channel/PILOT_LESSONS.md' in x and 'no table row' in x for x in p), f'a table page whose tables are gone (bullets stay) is named: {p}')
+    head = FILES['evals/INBOX.md'].split('\n')[0] + '\n' + FILES['evals/INBOX.md'].split('\n')[1] + '\n'
+    for n, page in enumerate((FILES['evals/INBOX.md'] + '\n## More\n\n' + head, head + '\n## More\n\n' + FILES['evals/INBOX.md'], FILES['evals/INBOX.md'] + '\n' + head)):
+        d = repo(t / f'w2{n}', **{'evals/INBOX.md': page}); p = probs(d)
+        ok(any('evals/INBOX.md' in x and 'a header and no row' in x for x in p), f'a table that kept its header and lost every row is named ({n}): {p}')
     for n, part in enumerate(("## Albert's exact words\n", '## What Albert said, in our words\n', '## Not from Albert\n')):
         d = repo(t / f'w3{n}', **{'memory/CORRECTIONS.md': FILES['memory/CORRECTIONS.md'].replace(part, '')}); p = probs(d)
         ok(any('memory/CORRECTIONS.md' in x and 'part' in x for x in p), f'a part heading of the corrections page that is gone ({part.strip()}) is named, its bullets are not read as another kind: {p}')
@@ -740,7 +744,7 @@ def test_finding_builder_sweep(t):
     for n, v in enumerate(([7], [None], [['zebra']], [{'a': 'zebra'}], {'a': 7}, {'a': ['zebra']}, [True])):
         for k in ('gotchas', 'gotcha', 'time_lost_on', 'time_lost'):
             d = repo(t / f'w4{n}{k}', **{'learning/retros/b.jsonl': line(**{k: v})}); got, rep = kb.load(d)
-            ok(any('learning/retros/b.jsonl' in x for x in rep['problems']) and not [r for r in got if r['id'].startswith('rt:')], f'a retro whose {k} holds {json.dumps(v)} is named, not read as the word: {rep["problems"]}')
+            ok(any('learning/retros/b.jsonl' in x and f'"{k}" is not words' in x for x in rep['problems']) and not [r for r in got if r['id'].startswith('rt:')], f'a retro whose {k} holds {json.dumps(v)} is named, not read as the word: {rep["problems"]}')
     for n, v in enumerate((['zebra one', 'zebra two'], 'zebra one', {'a': 'zebra one', 'b': 'zebra two'}, [])):
         d = repo(t / f'w5{n}', **{'learning/retros/b.jsonl': line(gotchas=v)}); got, rep = kb.load(d)
         ok(not rep['problems'] and len([r for r in got if r['id'].startswith('rt:')]) == (len(v) if not isinstance(v, str) else 1), f'a retro whose gotchas are {json.dumps(v)} is read: {rep["problems"]}')

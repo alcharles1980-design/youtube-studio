@@ -80,7 +80,8 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
   - The twelve pages the reader must always read stand in `scripts/kb.py` (`CORE`: reader and pattern). `ops/kb_sources.yaml` must hold
     each as a `required: true` line of that reader: a line removed, its pattern mistyped, `required` taken off or the page given to
     another reader is a refusal ("no source is read"), not a smaller answer.
-  - A NUL byte in a page; a table page (inbox, pilot lessons, script flaws, register) from which no table row is read; a part heading
+  - A NUL byte in a page; a table page (inbox, pilot lessons, script flaws, register) from which no table row is read, and any table
+    that kept its header and has no row under it; a part heading
     of `memory/CORRECTIONS.md` that is missing or stands twice (the bullets under it would be read as another kind).
   - A retro whose `gotchas`, `gotcha`, `time_lost_on` or `time_lost` holds anything but words, a list of words or a set of named words
     (a number, nothing, a list inside a list): it was read as the word "7" or "null" before.
