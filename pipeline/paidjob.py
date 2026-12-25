@@ -212,7 +212,7 @@ def _row(rec, kind, text, **kv):
     if ledger(rec) is None:
         print(f"run {rec['tag']} was launched from {rec['root']}, which is gone (no sessions/ folder): its rows are booked in this worktree from now on")
         rec['root'] = str(ROOT); save(rec)
-    cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec['branch'], tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=ledger(rec), **kv)
+    cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec.get('branch'), tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=ledger(rec), **kv)      # a record with no branch: the row is booked under this work copy's
 
 
 def not_in_ledger(r, text):

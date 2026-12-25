@@ -198,8 +198,9 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     """-> (message or None, line of the three numbers). None = the run may go ahead. `rows`, `today`, `verify` and `spent` ((video $, month $, video budget, month budget))
     are for tests; by default the ledger, the clock, approve.row_problem and the logged spend are read from this repo. `kind` is the launcher's own kind of job: a repo
     test run (TEST_LINE with TEST_KIND) is judged on logged_test()'s four and the words say so; TEST_LINE with any other kind, or none, is refused by name."""
-    for what, v, kinds in (('the video name', video, (str,)), ('the approval named', approval, (str, type(None))), ('the kind of job', kind, (str, type(None))), ('the day', today, (datetime.date, type(None))), ('the approval rows', rows, (list, tuple, type(None)))):
+    for what, v, kinds in (('the video name', video, (str,)), ('the approval named', approval, (str, type(None))), ('the kind of job', kind, (str, type(None))), ('the day', today, (datetime.date, type(None))), ('the approval rows', rows, (list, tuple, type(None))), ('the check of an approval row', verify if verify is None or not callable(verify) else None, (type(None),))):
         if not isinstance(v, kinds) or (what == 'the approval rows' and v is not None and not all(isinstance(r, dict) for r in v)): raise SystemExit(f'REFUSED: {what} was handed to the money guard as a {type(v).__name__} ({str(v)[:40]!r}). Nothing is launched.')
+    if video != video.strip(): raise SystemExit(f'REFUSED: the video name {video!r} has a space before or after it: its rows in the ledger would not be found under that name, so its budget would read $0.00. Nothing is launched.')
     worst = amount_value(worst, "this launch's worst case")      # first of all: a NaN worst case is above no limit and past no budget, and every line below prints it
     bad = test_run_problem(video, kind)
     if bad: return bad, f"this launch's worst case ${worst:.2f} (nothing was counted: the launch is refused by its name)"

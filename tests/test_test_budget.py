@@ -646,6 +646,49 @@ def test_check_asked_directly_reads_the_utc_month_too():
     named('the same, NaN', lambda: spend_guard.check(float('nan'), LINE, kind='image'), "REFUSED: this launch's worst case is ")
 
 
+
+def test_a_name_that_only_looks_like_the_test_lines_is_judged_as_a_video():
+    """`Repo-Checks`, `repo_checks` and the like, whatever kind the launch states: the tighter video budget, the run limit and the month budget; never the $20 line and never no line"""
+    for name in ('Repo-Checks', 'REPO-CHECKS', 'repo_checks', 'repo-checks-2', 'repochecks'):
+        for kind in (KIND, 'image', None):
+            with scratch([(name.strip(), 7.40), (LINE, 1.00)]):
+                out = refused(f'{name!r} of kind {kind!r} past the video budget', 0.18, name, None, kind=kind); assert 'would pass the $7.50 video budget' in out and 'test budget' not in out and NAMED not in out, (name, kind, out)
+                out = refused(f'{name!r} of kind {kind!r} past the run limit', 3.01, name, None, kind=kind); assert 'is above the $3.00 limit' in out, (name, kind, out)
+            with scratch([(name.strip(), 1.00), (LINE, 19.99)]):
+                line = paidjob.guard(0.18, name, None, kind=kind); assert '$3.00 a run, $7.50 a video, $40.00 a month)' in line and 'repo test runs' not in line, f'{name!r} of kind {kind!r} is on the video line, with every limit named: {line}'
+            with scratch([(name.strip(), 1.00), ('another-video', 38.90)]):
+                out = refused(f'{name!r} of kind {kind!r} past the month budget', 0.18, name, None, kind=kind); assert 'would pass the $40.00 month budget' in out, (name, kind, out)
+    for name in ('repo-checks ', ' repo-checks', '\trepo-checks', VIDEO + ' ', ' ' + VIDEO):      # padded: its ledger rows would not be found, so its budget would read $0.00
+        for kind in (KIND, 'image', None):
+            with scratch([(name.strip(), 7.40)]):
+                out = refused(f'{name!r} of kind {kind!r}', 0.18, name, None, kind=kind); assert out.startswith('REFUSED: the video name ') and 'has a space before or after it' in out, (name, kind, out)
+                named(f'{name!r} asked of check directly', lambda: spend_guard.check(0.18, name, kind=kind), 'REFUSED: the video name ')
+    page = (ROOT / 'docs/CLOUD_CHECKS.md').read_text(); assert 'A name with a space before or after it' in page and 'A name that only looks like the test line' in page and 'it is judged as a video, on the tighter $7.50 video budget' in page, 'the page says which line such a name lands on'
+
+
+def test_the_settings_file_has_one_reader_and_the_pictures_limit_goes_through_the_rule():
+    """every read of ops/engine.json in pipeline/ and scripts/ goes through engine.load_settings (one object, no key twice); the render's `default_path` read was a raw
+    AttributeError on a list. The pictures launcher's own run limit is a limit like the others."""
+    own = []
+    for f in sorted(list((ROOT / 'pipeline').rglob('*.py')) + list((ROOT / 'scripts').rglob('*.py'))):
+        for n, line in enumerate(f.read_text(errors='replace').splitlines(), 1):
+            if re.search(r'json\.loads?\(', line) and re.search(r"engine\.json|\bSETTINGS\b", line): own.append(f'{f.relative_to(ROOT)}:{n}')
+    allowed = [x for x in own if x.startswith('scripts/engine.py:') or x.startswith('pipeline/qa/versions.py:')]      # the reader itself; and the fix-round count's fallback for when scripts/engine.py cannot be imported (not money: it reads 3 on any error)
+    assert own == allowed and len(allowed) == 2, f'a read of the settings file that does not go through engine.load_settings: {sorted(set(own) - set(allowed))} (all: {own})'
+    src = (ROOT / 'pipeline/render/engine/render_video.py').read_text(); assert "_engine.load_settings(HERE.parents[2] / 'ops/engine.json').get('default_path', 'cloud')" in src
+    assert 'except (OSError, ValueError, TypeError, AttributeError): return 3' in (ROOT / 'pipeline/qa/versions.py').read_text()
+    sys.path.insert(0, str(ROOT / 'pipeline/imagery')); import gpu_images, imagery_plan
+    real = imagery_plan.targets
+    try:
+        for bad in BAD_LIMITS + (True, 10 ** 400):
+            imagery_plan.targets = lambda: dict(spend=dict(max_run_usd=bad)); named(f'max_run_usd = {str(bad)[:20]!r}', gpu_images.run_cap, 'REFUSED: pipeline/imagery/imagery_targets.json spend.max_run_usd is ')
+        for shape in ({}, dict(spend={}), dict(spend=None), dict(spend=[3]), [], None):
+            imagery_plan.targets = lambda: shape; named(f'targets = {shape!r}', gpu_images.run_cap, 'REFUSED: pipeline/imagery/imagery_targets.json spend.max_run_usd is not a number')
+        imagery_plan.targets = lambda: dict(spend=dict(max_run_usd='2.5')); assert gpu_images.run_cap() == 2.5
+    finally: imagery_plan.targets = real
+    assert gpu_images.run_cap() == real()['spend']['max_run_usd'] == 3 and 'cap = run_cap(); n = max(1' in (ROOT / 'pipeline/imagery/gpu_images.py').read_text()
+
+
 if __name__ == '__main__':
     only = sys.argv[1:]; fails = []
     for n, f in sorted(globals().items()):

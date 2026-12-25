@@ -2,7 +2,7 @@
 every value of a grid of wrong types for every argument, every setting it reads and every field of a run record it counts. The only ends allowed are a result, a named
 refusal (SystemExit or paidjob.Stop that carries words) or, for the engine, a STOP brake / its named exit. Any other exception type fails the test, and so does a launch.
 Nothing is launched, nothing is spent: scratch ledger, scratch settings, scratch run records, a stand-in for the hub. Run: python3 tests/test_money_type_grid.py"""
-import contextlib, io, json, pathlib, sys
+import contextlib, io, json, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 import test_test_budget as T
@@ -62,7 +62,7 @@ def test_every_argument_of_every_entry():
     with scratch([(VIDEO, 1.00), (LINE, 1.00)], settings=FULL) as d:
         grid('spend_guard.check', dict(worst=0.18, video=VIDEO, approval='', kind=None, today=None, rows=None), lambda **k: said(spend_guard.check(**k)), must_refuse=('worst',))
         grid('spend_guard.check (a repo test run)', dict(worst=0.18, video=LINE, approval=None, kind=KIND), lambda **k: said(spend_guard.check(**k)), must_refuse=('worst', 'kind'))
-        grid('spend_guard.check (past the run limit, an approval named: the approval path)', dict(worst=3.5, video=VIDEO, approval='the spend', kind=None, today=None, rows=None), lambda **k: said(spend_guard.check(**k)), sound='refusal', must_refuse=('worst', 'video', 'approval', 'kind', 'today', 'rows'))
+        grid('spend_guard.check (past the run limit, an approval named: the approval path)', dict(worst=3.5, video=VIDEO, approval='the spend', kind=None, today=None, rows=None, verify=None), lambda **k: said(spend_guard.check(**k)), sound='refusal', must_refuse=('worst', 'video', 'approval', 'kind', 'today', 'rows', 'verify'))
         grid('paidjob.guard (past the run limit, an approval named)', dict(worst=3.5, video=VIDEO, approval='the spend', skip=(), kind='image'), lambda **k: paidjob.guard(**k), sound='refusal', must_refuse=('worst', 'video', 'approval', 'kind'))
         for i, name in enumerate(('logged for the video', 'logged for the month', 'the budget', 'the month budget')):
             grid(f'spend_guard.check spent[{i}] ({name})', dict(v=(1.0, 1.0, 7.5, 40.0)[i]), lambda v: said(spend_guard.check(0.18, VIDEO, spent=tuple(v if j == i else x for j, x in enumerate((1.0, 1.0, 7.5, 40.0))))), must_refuse=('v',) if i < 2 else ())
@@ -173,6 +173,72 @@ def test_every_setting_the_engine_reads():
                             sound = key in engine.NUMBER_SETTINGS + ('wip_limit',) and name == 'True' and False
                             assert sound or (rc == 1 and f'STOP  ops/engine.json {key} is ' in out.getvalue()), f'engine check, {key} = {name}: no STOP brake (exit {rc}): {out.getvalue()[:300]}'
     finally: engine.video_dirs = real
+
+
+
+def test_abandon_and_a_check_of_an_approval_row_that_is_not_one():
+    whole = dict(rec('r1', video=VIDEO, worst=0.5, est=0.01), price_h=0.03, timeout=600, job_id=None, stage=None, launching=None)
+    for name, v in GRID + (('a tag no run has', 'nosuch'),):
+        with scratch([(VIDEO, 1.00)], [whole], settings=FULL) as d:
+            got = end_of('paidjob.abandon', f'tag = {name}', lambda: paidjob.abandon(Api(), v)); assert json.loads((d / 'runs/r1.json').read_text())['state'] == 'open', f'abandon with tag = {name} closed another run'
+    with scratch([(VIDEO, 1.00)], [whole], settings=FULL) as d:
+        with contextlib.redirect_stdout(io.StringIO()): rc = paidjob.abandon(Api(), 'r1')
+        assert rc == 0 and json.loads((d / 'runs/r1.json').read_text())['state'] == 'closed' and len(spend_guard.ledger()) == 2, 'the sound case: a run that never launched is closed with its $0 row'
+    with scratch([(VIDEO, 1.00)], settings=FULL):
+        for name, v in GRID[1:]:      # None is the default: approve.py's own check
+            try: spend_guard.check(0.18, VIDEO, verify=v); raise AssertionError(f'verify = {name} went ahead')
+            except SystemExit as e: assert str(e).startswith('REFUSED: the check of an approval row was handed to the money guard'), (name, e)
+            COUNT['cases'] += 1; COUNT['entries'].add('spend_guard.check verify')
+        assert spend_guard.check(0.18, VIDEO, verify=lambda r: None)[0] is None
+
+
+CLI_FILES = ('scripts/tooling_spend.py', 'scripts/engine.py', 'scripts/clock.py', 'scripts/approve.py', 'pipeline/spend_guard.py', 'pipeline/paidjob.py', 'pipeline/qa/spend.py')
+WORDS = (('empty', ''), ('a word', 'word'), ('nan', 'nan'), ('inf', 'inf'), ('-1', '-1'), ('a 400-digit number', '9' * 400))
+
+
+def test_the_command_lines_end_in_an_exit_code_and_a_named_line():
+    """pipeline/spend_guard.py and scripts/tooling_spend.py as commands, in a scratch copy of the repo's money files: every argument position with every wrong word, an
+    argument missing, one too many. Exit 0, 1 or 2, a line that says why when it is not 0, never a traceback, and the ledger is only ever given a row the guard can read."""
+    d = pathlib.Path(tempfile.mkdtemp(prefix='ys_cli_grid_'))
+    try:
+        for f in CLI_FILES: (d / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / f, d / f)
+        for sub in ('ops', 'sessions', 'memory'): (d / sub).mkdir()
+        (d / 'ops/engine.json').write_text(json.dumps(FULL)); ledger = d / 'sessions/costs.csv'; ledger.write_text(HEAD)
+
+        def run(entry, case, *argv, want=None):
+            COUNT['cases'] += 1; COUNT['entries'].add(entry)
+            r = subprocess.run([sys.executable, '-B', *argv], cwd=d, capture_output=True, text=True, timeout=60); out = r.stdout + r.stderr
+            assert 'Traceback' not in out and r.returncode in (0, 1, 2), f'{entry}, {case}: exit {r.returncode}: {out[-300:]}'
+            assert r.returncode == 0 or any(w in out for w in ('REFUSED', 'error:', 'usage:')), f'{entry}, {case}: exit {r.returncode} with no line that says why: {out[-300:]}'
+            assert want is None or r.returncode == want, f'{entry}, {case}: exit {r.returncode}, not {want}: {out[-300:]}'
+            assert spend_guard.ledger(ledger) is not None      # whatever was written, the guard can read it
+            return r.returncode, out
+        sg, ts = 'pipeline/spend_guard.py', 'scripts/tooling_spend.py'
+        assert run(sg, 'the sound case', sg, 't4-small', '600', '--jobs', '1', '--video', VIDEO, want=0)[1].count('ok: within the limits') == 1
+        good = ['t4-small', '600', '--jobs', '1', '--video', VIDEO, '--approval', 'the spend']
+        for pos, what in ((0, 'the flavor'), (1, 'the timeout'), (3, '--jobs'), (5, '--video'), (7, '--approval')):
+            for name, w in WORDS:
+                argv = list(good); argv[pos] = w
+                rc, out = run(sg, f'{what} = {name}', sg, *argv); assert rc != 0 or pos in (5, 7), f'{sg}: {what} = {name} was accepted: {out[-200:]}'
+        run(sg, 'no arguments', sg, want=2); run(sg, 'the timeout missing', sg, 't4-small', want=2); run(sg, 'an argument too many', sg, 't4-small', '600', 'more', want=2)
+        run(sg, '--jobs with no value', sg, 't4-small', '600', '--jobs', want=2); run(sg, 'a flag it does not know', sg, 't4-small', '600', '--kind', 'check', want=2)
+        rc, out = run(sg, 'the test line named on the command line', sg, 't4-small', '600', '--video', LINE, want=1); assert 'repo-checks is the test line' in out, out
+        assert run(ts, 'the sound case', ts, want=0)[1].startswith('tooling $0.00 of $10.00')
+        for name, w in WORDS:
+            rc, out = run(ts, f'room {name}', ts, 'room', w); assert rc == 1 and 'REFUSED' in out, (name, rc, out[-200:])
+            rc, out = run(ts, f'add x {name}', ts, 'add', 'x', w); assert rc == 1 and 'REFUSED' in out and ledger.read_text() == HEAD, (name, rc, out[-200:])
+            rc, out = run(ts, f'add {name} 0.01', ts, 'add', w, '0.01'); assert (rc == 1 and ledger.read_text() == HEAD) or (name != 'empty' and rc == 0), (name, rc, out[-200:])
+            ledger.write_text(HEAD)
+            rc, out = run(ts, f'a first word of {name}', ts, w); assert rc == 1 and 'REFUSED: tooling_spend.py takes' in out, (name, rc, out[-200:])
+        for case, argv in (('room with no amount', ['room']), ('add with no amount', ['add', 'x']), ('add with nothing', ['add']), ('room with a word too many', ['room', '0.01', 'more']), ('add with a word too many', ['add', 'x', '0.01', 'more'])):
+            rc, out = run(ts, case, ts, *argv); assert rc == 1 and 'REFUSED: tooling_spend.py takes' in out and ledger.read_text() == HEAD, (case, rc, out[-200:])
+        assert run(ts, 'room 0.01', ts, 'room', '0.01', want=0) and run(ts, 'room 10.01', ts, 'room', '10.01', want=1)[1].count('past the $10 cap') == 1
+        assert run(ts, 'add x 0.25', ts, 'add', 'x', '0.25', want=0) and len(spend_guard.ledger(ledger)) == 1 and run(ts, 'the total after it', ts, want=0)[1].startswith('tooling $0.25 of $10.00')
+        for text in ('[1, 2]', 'null', '{', '{"run_limit_usd": 3, "run_limit_usd": 30}'):
+            (d / 'ops/engine.json').write_text(text)
+            for entry, argv in ((sg, [sg, 't4-small', '600']), (ts, [ts]), (ts, [ts, 'room', '0.01'])):
+                rc, out = run(entry, f'the settings file holding {text}', *argv); assert rc == 1 and 'REFUSED: ops/engine.json cannot be read' in out, (text, argv, rc, out[-200:])
+    finally: shutil.rmtree(d, ignore_errors=True)
 
 
 if __name__ == '__main__':

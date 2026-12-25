@@ -54,6 +54,7 @@ def room(usd, costs=None, rows=None):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a[:1] == ['add'] and len(a) >= 3: add(a[1], a[2])
-    elif a[:1] == ['room'] and len(a) >= 2: sys.exit(0 if room(a[1]) else (print(f'REFUSED: tooling ${total():.2f} + ${a[1]} is past the ${cap():g} cap') or 1))
+    if a[:1] == ['add'] and len(a) == 3: add(a[1], a[2])
+    elif a[:1] == ['room'] and len(a) == 2: sys.exit(0 if room(a[1]) else (print(f'REFUSED: tooling ${total():.2f} + ${a[1]} is past the ${cap():g} cap') or 1))
+    elif a: sys.exit('REFUSED: tooling_spend.py takes no arguments, `add WHAT USD` or `room USD` (it got: ' + ' '.join(x[:20] for x in a[:4]) + '). Nothing was written.')      # a missing or an extra word used to be read as "print the total"
     else: print(f'tooling ${total():.2f} of ${cap():.2f}'); sys.exit(1 if total() > cap() else 0)
