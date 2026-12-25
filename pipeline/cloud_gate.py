@@ -17,9 +17,8 @@ limits or this file launches or pays for anything again. A fresh clone has no re
 the job's own time. Nothing depends on this process staying alive: every job is a pipeline/paidjob.py run record (kind 'check', the test line) and a Hugging Face job found
 again by its key. Each job has a timeout; the jobs of one try of a part are under $0.50 at worst. Run it from a work copy whose gate program files are committed: it refuses
 otherwise."""
-import argparse, contextlib, hashlib, io, json, os, pathlib, re, statistics, sys, time, types
+import argparse, contextlib, hashlib, io, json, os, re, statistics, sys, time, types
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
 import cloud_checks as cc, paidjob
 
 REPEAT = 10            # part d: runs of each added or changed test file
@@ -143,7 +142,7 @@ def launch(api, ctx, letter, jobs):
                                                     ctx['source'], j['price_h'], j['est'], j['timeout'], ctx['branch'], ctx['url'], key=j['key'], boot=j['boot'])
         except (cc.NoVerdict, paidjob.Stop) as e:
             ctx['refused'][letter] = why = f"{j['check']} and any job after it: {said(e)[:600]}"
-            drop = {x['check'] for x in todo if x['round'] and x['check'] not in ctx['recs'] and not any(i == f"{ctx['sha'][:12]}:{x['check']}" for r in mine(ctx['sha'], x['check']) if r.get('stage') != 'NEVER_LAUNCHED' for i in r['items'])}
+            drop = {x['check'] for x in todo if x['round'] and not any(r.get('stage') != 'NEVER_LAUNCHED' for r in mine(ctx['sha'], x['check']))}
             update(ctx, lambda p: p['jobs'].__setitem__(letter, [x for x in p['jobs'][letter] if x['check'] not in drop]))
             return why
         except Exception as e: return f"{j['check']} and any job after it: {type(e).__name__}: {str(e)[:160]} (it may exist; run the same command again: a job that exists is adopted)"
@@ -281,7 +280,7 @@ def file_results(tests, jobs, results, failed, times):
     for f in tests:
         each = [judge_repeat(f, (results.get(j['check']) or {}).get('steps') or [], times) for j in jobs if f in j['part']['files']]
         kept = failed.get(f)
-        out.append(tuple(kept) if kept else next((e for e in each if e[0] not in ('ok', 'NO VERDICT')), None) or next((e for e in each if e[0] == 'ok'), None) or (each[-1] if each else judge_repeat(f, [], times)))
+        out.append(tuple(kept) if kept else next((e for e in each if e[0] not in ('ok', 'NO VERDICT')), None) or next((e for e in each if e[0] == 'ok'), None) or each[-1])      # every file is in a job of the first try
     return out
 
 
@@ -296,7 +295,7 @@ def part_repeat(api, o, ctx):
 
     def retry(results, round_):
         left = [f for f, (e, _) in zip(tests, ends_of(ctx['jobs']['d'], results)) if e == 'NO VERDICT']
-        return repeat_jobs(api, ctx, left, round_) if left else []
+        return repeat_jobs(api, ctx, left, round_)      # no file left = no job
     jobs, results, running, broken = run_jobs(api, o, ctx, 'd', lambda: repeat_jobs(api, ctx, tests, 0), retry)
     ends = ends_of(jobs, results)
     remember(ctx, 'd', {f: [e, l] for f, (e, l) in zip(tests, ends) if e in ('SLOW', 'FLAKY', 'FAILS')})
