@@ -433,6 +433,19 @@ def without_albert(f):
     return out
 
 
+def owed_line():
+    """Reviews owed after a review-after ship (scripts/review_after.py): count and age, or ''. A failure to read them is said, never hidden."""
+    if not (ROOT / 'scripts' / 'review_after.py').exists(): return ''
+    try:
+        import review_after
+        d = review_after.listing()
+    except Exception as e: return f'REVIEWS OWED: could not be read ({short(str(e), 80)})'
+    if not d: return ''
+    oldest = max(x['age_hours'] for x in d)
+    late = sum(x['overdue'] for x in d)
+    return f'REVIEWS OWED: {len(d)}, oldest {oldest:.0f} h' + (f'; {late} OVER 24 h, so every ship is stopped' if late else '') + ' (python3 scripts/review_after.py status)'
+
+
 def approvals_recent(days=7):
     """Rows of memory/APPROVALS.md dated in the last `days` days, as shown to Albert: [(date, video, box, words, yes/no)] (read-only; the ledger's only writer is scripts/approve.py)."""
     if not APPROVALS.exists(): return None
@@ -492,6 +505,8 @@ def show(fetch=False, branch=None, bundle=False):
         W.append('automatic checks on GitHub are not read here: run bash scripts/ci_status.sh (red = unknown until you do)')
     L.append(f'WHERE WE ARE  {clock.stamp()}  branch {here}  last commit {commit}' + (f' ({ctime})' if ctime and ctime not in commit else ''))
     L.append(f'Objective: {short(session_fields(f)["objective"], 160)}')
+    owed = owed_line()
+    if owed: L.append(owed)
     nxt = f['next']
     L.append('NEXT (agent): ' + (f"{nxt['action'].upper()}: " + short(nxt.get('step') or nxt.get('why', ''), 170)))
     L.append('VIDEOS')

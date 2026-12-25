@@ -88,7 +88,7 @@ def scratch():
     t = pathlib.Path(tempfile.mkdtemp()); (t / '.githooks').mkdir()
     for n in ('pre-commit', 'secret_patterns.sh', 'secret_patterns.py', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / n, t / '.githooks' / n)
     g = lambda *a: subprocess.run(['git', '-C', str(t), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], capture_output=True, text=True)
-    g('init', '-q', '-b', 'main'); (t / 'base.txt').write_text('base\n'); g('add', '-A'); g('commit', '-qm', 'base', '--no-verify')
+    g('init', '-q', '-b', 'main'); (t / 'base.txt').write_text('base\n'); (t / '.gitignore').write_text('__pycache__/\n'); g('add', '-A'); g('commit', '-qm', 'base', '--no-verify')      # the hook's py_compile leaves a .pyc holding the fake key; binaries are scanned too
     return t, g
 
 def hook(t, g, rel, content):
@@ -108,9 +108,12 @@ for name, content in SHAPES:
 for name, content in FALSE_ALARMS:
     rc, out = hook(t, g, 'notes.md', content)
     check(f'no false alarm: {name}', rc == 0, out[-200:])
-for rel in ('integrations/SECRETS.md', '.githooks/secret-patterns.txt'):                    # the real files that name key shapes
-    rc, out = hook(t, g, rel, (ROOT / rel).read_text()[:6000])
-    check(f'no false alarm: the real {rel}', rc == 0, out[-200:])
+rc, out = hook(t, g, 'integrations/SECRETS.md', (ROOT / 'integrations/SECRETS.md').read_text()[:6000])      # the real files that name key shapes
+check('no false alarm: the real integrations/SECRETS.md', rc == 0, out[-200:])
+# the real list, staged as a new file (writing other bytes into the hook's own list makes it unusable, and the commit is then refused)
+t2, g2 = scratch(); g2('rm', '-q', '--cached', '.githooks/secret-patterns.txt'); g2('commit', '-qm', 'without', '--no-verify'); g2('add', '.githooks/secret-patterns.txt')
+r = subprocess.run(['bash', str(t2 / '.githooks/pre-commit')], cwd=t2, capture_output=True, text=True, env={**os.environ, 'GIT_CONFIG_GLOBAL': '/dev/null'})
+check('no false alarm: the real .githooks/secret-patterns.txt', r.returncode == 0, r.stdout[-200:] + r.stderr[-200:]); shutil.rmtree(t2)
 # a renamed file that is also edited to add a key: the old hook exited 0 at "nothing staged" (the diff filter dropped renames)
 (t / 'old.md').write_text('line one\nline two\nline three\nline four\n'); g('add', '-A'); g('commit', '-qm', 'old', '--no-verify')
 g('mv', 'old.md', 'new.md'); (t / 'new.md').write_text('line one\nline two\nline three\nline four\nvalue: ' + J(['AI', 'za']) + A35 + '\n'); g('add', '-A')

@@ -35,7 +35,7 @@ START_FP=$(cat "$(marker_file)" 2>/dev/null || echo "unknown")
 
 RETRO="$ROOT/learning/retros/$SLUG.jsonl"
 LAST_FP=$(tail -n 1 "$RETRO" 2>/dev/null | jq -r '.fingerprint // ""' 2>/dev/null)
-if [ "$LAST_FP" != "$FP" ]; then
+if [ "$LAST_FP" != "$FP" ] && ! { [ -n "$LAST_FP" ] && grep -qxF "$LAST_FP $FP" "$ROOT/learning/carried/$SLUG.txt" 2>/dev/null; }; then   # carried over a merge of main (scripts/merge_main.sh)
   SF=$(session_file)
   STATE_F=$(adapter state_file); DEC_F=$(adapter decisions_file); END_CMD=$(adapter session_end)
   echo "Wrap-up: work changed since the last retro on this branch. Before stopping:

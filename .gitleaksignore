@@ -12,3 +12,5 @@
 a1445d80b3a656c09b4590b9bd61d32c1c9bda8c:learning/retros/ops-film-fast.jsonl:generic-api-key:1
 a1445d80b3a656c09b4590b9bd61d32c1c9bda8c:evals/INBOX.md:generic-api-key:407
 a1445d80b3a656c09b4590b9bd61d32c1c9bda8c:memory/MEMORY.md:generic-api-key:131
+# 24 Dec 2026: NOT a secret: the git hash of .githooks/secret-patterns.txt, held in a variable since renamed (PATTERNS_LIST_SHA1).
+c439d13ba3c9f48f0028495c4a9da894ab3841ed:.githooks/secret_patterns.sh:generic-api-key:10

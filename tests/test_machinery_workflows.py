@@ -71,7 +71,8 @@ old = 'SLUG=$(echo "${{ github.event.pull_request.head.ref }}" | tr \'/ \' \'--\
 if not UNTRUSTED.search(old): fails.append('selftest: the old archive-session line is not caught by the untrusted-text rule')
 
 pp = (ROOT / '.githooks/pre-push').read_text()
-if 'repo_ci.sh --test --fast' not in pp: fails.append('.githooks/pre-push does not run scripts/repo_ci.sh --test --fast, but .agent-team.yaml says it runs the repo test')
+if 'repo_ci.sh --test --fast' not in pp or 'AGENT_TEAM_PREPUSH_FULL' not in pp: fails.append('.githooks/pre-push must keep the full local run (scripts/repo_ci.sh --test --fast) behind AGENT_TEAM_PREPUSH_FULL=1')
+if 'secrets_in "$local_sha"' not in pp: fails.append('.githooks/pre-push must scan everything it pushes for secrets')
 if 'trap' not in pp or 'git worktree prune' not in pp: fails.append('.githooks/pre-push must remove its temporary work copy on every exit path (a trap) and prune stale ones')
 
 # The one required check is the job "test" (docs/SHIPPING.md). GitHub takes ANY Actions job of that name, in any workflow, as that check.
@@ -83,8 +84,60 @@ for bad in ({'jobs': {'test': {}}}, {'jobs': {'j': {'name': 'test'}}}):
 # `always()` is load-bearing: with `!cancelled()`, `success()` or no `if`, `test` is SKIPPED when a needed job fails, and GitHub counts a skipped required check as passed.
 if str((v['jobs'].get('test') or {}).get('if')) != 'always()': fails.append('validate.yml: job `test` must keep `if: always()`')
 
+# The secret-scan ACTION reads commits with --no-merges, so a key added while settling a merge is never read: our own step scans with --remerge-diff (24 Dec 2026)
+import subprocess, tempfile, os, shutil
+if not any('scripts/scan_merges.sh' in str(st.get('run', '')) for j in docs['validate.yml']['jobs'].values() for st in j.get('steps', [])):
+    fails.append('validate.yml must run scripts/scan_merges.sh (the gitleaks action never reads merge commits)')
+vm = [st for st in docs['validate.yml']['jobs']['static'].get('steps', []) if '.githooks/verify_merges.sh' in str(st.get('run', ''))]
+if len(vm) != 1 or str(vm[0]['run']).strip() != 'bash .githooks/verify_merges.sh HEAD' or set(vm[0]) - {'name', 'run'}: fails.append('validate.yml must run exactly `bash .githooks/verify_merges.sh HEAD` in job static, with no `if`, no `continue-on-error` and nothing after it')
+def asked(origin, commit_on_branch):
+    """run the step with a stand-in scanner that records what it was asked -> (its arguments, the commit main is at)"""
+    with tempfile.TemporaryDirectory() as t:
+        t = pathlib.Path(t); r = t / 'r'; r.mkdir()
+        g = lambda *a: subprocess.run(['git', '-C', str(r), '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.hooksPath=/dev/null', *a], check=True, capture_output=True, text=True).stdout.strip()
+        g('init', '-q', '-b', 'main'); g('commit', '-q', '--allow-empty', '-m', '1'); g('commit', '-q', '--allow-empty', '-m', '2'); main = g('rev-parse', 'HEAD'); parent = g('rev-parse', 'HEAD^')
+        if origin: g('update-ref', 'refs/remotes/origin/main', main)
+        if commit_on_branch: g('commit', '-q', '--allow-empty', '-m', '3')
+        stub = t / 'gitleaks'; stub.write_text('#!/bin/sh\necho "$@" > "%s"\nexit ${STUB_RC:-0}\n' % (t / 'asked')); stub.chmod(0o755)
+        script = str(ROOT / 'scripts/scan_merges.sh'); env = dict(os.environ, GITLEAKS_BIN=str(stub))
+        ok = subprocess.run(['bash', script], cwd=r, env=env, capture_output=True, text=True)
+        found = subprocess.run(['bash', script], cwd=r, env=dict(env, STUB_RC='1'), capture_output=True, text=True)
+        if ok.returncode or not found.returncode: fails.append(f'scan_merges.sh must pass a clean scan and fail a finding (got {ok.returncode} and {found.returncode}): {ok.stderr[-200:]}')
+        return (t / 'asked').read_text() if (t / 'asked').exists() else '', main, parent
+for origin, branch, want, what in ((True, True, lambda m, p: f'--text --remerge-diff {m}..HEAD', 'a branch: what it adds to main'),
+                                   (True, False, lambda m, p: f'--text --remerge-diff {p}..HEAD', 'main itself: what the last merge brought in'),
+                                   (False, True, lambda m, p: '--text --remerge-diff HEAD', 'no origin/main: the whole history, never nothing')):
+    args, main, parent = asked(origin, branch)
+    if '--log-opts=' + want(main, parent) + ' ' not in args: fails.append(f'scan_merges.sh, {what}: asked {args.strip()!r}')
+
+# a merge of three or more parents shows nothing with --remerge-diff: the step refuses it, the scanner is not even asked
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t); r = t / 'r'; r.mkdir()
+    g = lambda *a: subprocess.run(['git', '-C', str(r), '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.hooksPath=/dev/null', *a], check=True, capture_output=True, text=True).stdout.strip()
+    g('init', '-q', '-b', 'main'); g('commit', '-q', '--allow-empty', '-m', 'base'); g('update-ref', 'refs/remotes/origin/main', 'HEAD')
+    for n in ('s1', 's2'):
+        g('switch', '-q', '-c', n, 'main'); (r / n).write_text('x'); g('add', n); g('commit', '-qm', n)
+    g('switch', '-q', '-c', 'b', 'main'); (r / 'm').write_text('x'); g('add', 'm'); g('commit', '-qm', 'm'); g('merge', '-q', '--no-edit', 's1', 's2')
+    stub = t / 'gitleaks'; stub.write_text('#!/bin/sh\necho asked > "%s"\n' % (t / 'asked')); stub.chmod(0o755)
+    p = subprocess.run(['bash', str(ROOT / 'scripts/scan_merges.sh')], cwd=r, env=dict(os.environ, GITLEAKS_BIN=str(stub)), capture_output=True, text=True)
+    if p.returncode == 0 or 'three or more' not in p.stderr or (t / 'asked').exists(): fails.append(f'scan_merges.sh must refuse a three-parent merge it cannot read (rc {p.returncode}; {p.stderr[-200:]!r})')
+
+# git failing on the question "where is HEAD" (FI-5): on main that left the range HEAD..HEAD, so nothing was scanned and the step passed
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t); r = t / 'r'; r.mkdir(); (t / 'bin').mkdir()
+    g = lambda *a: subprocess.run(['git', '-C', str(r), '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.hooksPath=/dev/null', *a], check=True, capture_output=True, text=True).stdout.strip()
+    g('init', '-q', '-b', 'main'); g('commit', '-q', '--allow-empty', '-m', '1'); g('commit', '-q', '--allow-empty', '-m', '2'); g('update-ref', 'refs/remotes/origin/main', 'HEAD')
+    (t / 'bin/git').write_text('#!/bin/sh\n[ "$*" != "rev-parse HEAD" ] || exit 2\nexec %s "$@"\n' % shutil.which('git')); (t / 'bin/git').chmod(0o755)
+    stub = t / 'gitleaks'; stub.write_text('#!/bin/sh\necho asked > "%s"\n' % (t / 'asked')); stub.chmod(0o755)
+    p = subprocess.run(['bash', str(ROOT / 'scripts/scan_merges.sh')], cwd=r, env=dict(os.environ, GITLEAKS_BIN=str(stub), PATH=f'{t / "bin"}:' + os.environ['PATH']), capture_output=True, text=True)
+    if p.returncode == 0 or (t / 'asked').exists(): fails.append(f'scan_merges.sh, git cannot say where HEAD is: it must stop before the scanner (rc {p.returncode})')
+
+# the weekly scan of the whole history reads merge commits too (a key added while settling a merge)
+if not any('--log-opts="--all --remerge-diff"' in str(st.get('run', '')) for j in docs['secret-scan.yml']['jobs'].values() for st in j.get('steps', [])):
+    fails.append('secret-scan.yml: the history scan must pass --log-opts="--all --remerge-diff"')
+
 # actions that are not pinned to a full commit id (for Albert: pinning needs the network)
 unpinned = sorted({st['uses'] for d in docs.values() for job in (d.get('jobs') or {}).values() for st in job.get('steps') or [] if 'uses' in st and not re.search(r'@[0-9a-f]{40}$', st['uses'])})
 print('actions not pinned to a commit id (Albert decides; pinning needs the network): ' + ', '.join(unpinned))
-print('\n'.join(fails) if fails else 'workflow checks: all good')
+print('\n'.join(f'FAIL {f}' for f in fails) if fails else 'workflow checks: all good')
 sys.exit(1 if fails else 0)

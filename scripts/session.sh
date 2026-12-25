@@ -16,6 +16,8 @@ case "${1:-start}" in
     fi
     CLAUDE_PROJECT_DIR="$ROOT" bash "$ROOT/.claude/hooks/session-start.sh"
     command -v python3 >/dev/null && python3 "$ROOT/scripts/check_feeds.py" 2>/dev/null | grep -Ev '^(OK|SKIP)' || true
+    # reviews owed after a review-after ship (count and age): a debt older than 24 hours stops every ship
+    if [ -f "$ROOT/scripts/review_after.py" ]; then echo "=== reviews owed (python3 scripts/review_after.py status) ==="; timeout 30 python3 "$ROOT/scripts/review_after.py" status 2>&1 | head -n 8; fi
     # the project manager's check: printed, never blocking (exit 1 = a REAL finding for the main chat to route)
     if [ -f "$ROOT/scripts/pm.py" ]; then echo "=== python3 scripts/pm.py check ==="; timeout 90 python3 "$ROOT/scripts/pm.py" check 2>&1 | head -n 30; echo "(pm.py check exit: ${PIPESTATUS[0]}; printed, not blocking)"; fi
     ;;
@@ -38,10 +40,13 @@ case "${1:-start}" in
     FPRETRO=$(tail -n 1 "$ROOT/learning/retros/$SLUG.jsonl" 2>/dev/null | python3 -c "import sys,json
 try: print(json.loads(sys.stdin.read()).get('fingerprint',''))
 except Exception: print('')" 2>/dev/null)
-    chk "retro written for the work as it is now" "[ '$FPNOW' = '$FPRETRO' ] || [ '$FPNOW' = '$FPSTART' ]"
+    # scripts/merge_main.sh records "<retro fingerprint> <fingerprint after the merge>" when the merge needed no hand work: that retro still covers
+    grep -qxF "$FPRETRO $FPNOW" "$ROOT/learning/carried/$SLUG.txt" 2>/dev/null && [ -n "$FPRETRO" ] && FPRETRO="$FPNOW"
+    chk "retro written for the work as it is now" "[ -n '$FPNOW' ] && { [ '$FPNOW' = '$FPRETRO' ] || [ '$FPNOW' = '$FPSTART' ]; }"
     python3 "$ROOT/scripts/learn.py" --check-urgent --dry-run >/dev/null 2>&1; U=$?      # --dry-run: a check never writes a file
     chk "no urgent learning items"             "[ $U -ne 3 ]"
-    END_CMD=$(adapter session_end)
+    END_CMD=""
+    if [ -f "$ROOT/scripts/adapter.py" ]; then END_CMD=$(python3 "$ROOT/scripts/adapter.py" get session_end 2>/dev/null) || chk "the adapter can be read (python3 scripts/adapter.py get session_end)" "false"; fi
     if [ -n "$END_CMD" ]; then chk "repo's own hand-off check ($END_CMD)" "(cd '$ROOT' && bash -c \"$END_CMD\" >/dev/null 2>&1)"; fi
     # the one HANDOFF-READY check (17 Dec 2026, Albert 21:00 ET): state, engine, pm, rules, evals, session, bundle, docs, pushed. It writes no tracked file (C9).
     # state and clean are already checked above/below, so they are skipped here; during a ship (SHIP_RUNNING=1) "pushed" is skipped because ship pushes next.
@@ -50,7 +55,7 @@ except Exception: print('')" 2>/dev/null)
       chk "HANDOFF-READY (python3 scripts/handoff_check.py)" "[ $HC_RC -eq 0 ]"
       [ $HC_RC -ne 0 ] && echo "$HC_OUT" | grep -E 'FAIL|NOT handoff' | sed 's/^/      /'
     fi
-    chk "nothing uncommitted"                 "[ -z \"\$(git -C '$ROOT' status --porcelain -- . ':!sessions/ledger' ':!sessions/logs')\" ]"
+    chk "nothing uncommitted"                 "s=\$(git -C '$ROOT' status --porcelain -- . ':!sessions/ledger' ':!sessions/logs') && [ -z \"\$s\" ]"
     # the ledger is an untracked work log (sessions/ledger is git-ignored); where it is still tracked, `end` does not write it, so a clean tree stays clean
     git -C "$ROOT" check-ignore -q "sessions/ledger/$SLUG.csv" 2>/dev/null && ledger session_end_manual "missing=$MISS"
     [ $MISS = 0 ] && echo "Handoff complete." || { echo "Incomplete: see continuity/PROTOCOL.md."; exit 1; }

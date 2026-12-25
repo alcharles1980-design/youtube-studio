@@ -59,6 +59,7 @@ if path == 'repos/o/r': print(json.dumps({'allow_auto_merge': sc.get('allow_auto
 if path == 'repos/o/r/branches/main':
     print(json.dumps({'protection': {'required_status_checks': {'contexts': sc.get('required', [])}}})); sys.exit(0)
 if path == 'repos/o/r/rules/branches/main': print('[]'); sys.exit(0)
+if path == 'repos/o/r/pulls/7' and sc.get('unreadable') and seq_next('pr7', list(range(1000))) < sc['unreadable']: sys.exit(1)
 if path == 'repos/o/r/pulls/7' and sc.get('auto'):
     armed = os.path.exists(d + '/armed') and not os.path.exists(d + '/disarmed')
     head = sc['head']
@@ -466,12 +467,28 @@ with tempfile.TemporaryDirectory() as t:
 
 # --resume stops (F2): each one switches auto-merge off
 def agents_stub(work, body): (work / 'scripts/agents.py').write_text(body)
+with armed_repo(recorded=False, unreadable=2) as (td, work, head):      # switched on outside this tool, and GitHub cannot be read when ship first asks
+    (work / '.git' / 'ship-state-feat-x').write_text(f'PR=7\nSHA={head}\nPHASE=pushed\n')
+    agents_stub(work, "import sys; sys.exit(1 if sys.argv[1] == 'ship-review' else 0)\n")
+    r, calls = ship(td, work, args=('--resume',))
+    check('--resume when GitHub cannot say whether auto-merge is on: it is switched off at the stop all the same', r.returncode == 1 and is_off(td), r.stderr + calls)
+# the two other places that ask GitHub: an answer that cannot be read is never "off" there either
+with armed_repo(recorded=False, unreadable=1, disarm_fails=True) as (td, work, head):
+    g_(work, 'commit', '-q', '--allow-empty', '-m', 'new work')
+    r, calls = ship(td, work)
+    check('before a push, GitHub cannot say whether auto-merge is on: not pushed until it is confirmed off', r.returncode == 1 and 'not pushed' in r.stderr, r.stdout + r.stderr + calls)
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = setup(td)
+    scenario(td, head, prs=[], unreadable=3, runs={head: [done('pull_request')]}, **ON)
+    (td / 'stub' / 'armed').write_text('1')
+    r, calls = ship(td, work, args=('title', '--no-merge'))
+    check('at the merge step, GitHub cannot say whether auto-merge is on: it is switched off all the same', is_off(td), r.stdout + r.stderr + calls)
 with armed_repo() as (td, work, head):
     agents_stub(work, "import sys; sys.exit(1 if sys.argv[1] == 'ship-review' else 0)\n")
     r, calls = ship(td, work, args=('--resume',))
     check('--resume without a fresh review: refused AND auto-merge switched off', r.returncode == 1 and 'no fresh review' in r.stderr and is_off(td) and record(work, 'AUTO') == '0', r.stderr + calls)
 with armed_repo() as (td, work, head):
-    agents_stub(work, "import subprocess, sys\nif sys.argv[1] == 'ship-review': subprocess.run('git -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved', shell=True, check=True)\n")
+    agents_stub(work, "import subprocess, sys\nif sys.argv[1] == 'ship-review': subprocess.run('git -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved', shell=True, check=True); print('ship: review record ok')\n")
     r, calls = ship(td, work, args=('--resume',))
     check('--resume when HEAD moved while resuming: auto-merge switched off', r.returncode == 1 and 'HEAD moved' in r.stderr and is_off(td), r.stderr + calls)
 with armed_repo(recorded=False) as (td, work, head):
@@ -532,7 +549,8 @@ t.cleanup()
 # the pre-push guard, through the REAL .githooks/pre-push and the REAL scripts/step_done.sh
 def guard(work):
     (work / '.githooks').mkdir(exist_ok=True)
-    shutil.copy(ROOT / '.githooks/pre-push', work / '.githooks/pre-push'); (work / '.githooks/pre-push').chmod(0o755)
+    for n in ('pre-push', 'verify_merges.sh', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)
+    (work / '.githooks/pre-push').chmod(0o755)
     shutil.copy(ROOT / 'scripts/step_done.sh', work / 'scripts/step_done.sh')
     for n in ('state.py', 'learn.py', 'pm.py'): (work / 'scripts' / n).write_text('')
     g_(work, 'config', 'core.hooksPath', '.githooks')
@@ -594,7 +612,7 @@ def real_session_repo(td, ignore_ledger):
     for n in ('session.sh', 'fingerprint.sh', 'adapter.py', 'learn.py', 'retro.py', 'clock.py', '__init__.py'): shutil.copy(ROOT / 'scripts' / n, work / 'scripts' / n)
     (work / '.claude/hooks').mkdir(parents=True); shutil.copy(ROOT / '.claude/hooks/lib.sh', work / '.claude/hooks/lib.sh')
     (work / '.githooks').mkdir()
-    for n in ('secret-patterns.txt', 'secret_patterns.sh', 'secret_patterns.py'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)   # the shared reader lives beside the list
+    for n in ('secret-patterns.txt', 'secret_patterns.sh', 'secret_patterns.py', 'verify_merges.sh'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)   # the shared reader lives beside the list
     shutil.copy(ROOT / 'learning/retro.schema.json', work / 'learning/retro.schema.json')
     (work / '.gitignore').write_text('__pycache__/\nsessions/logs/\n' + ('sessions/ledger/\n' if ignore_ledger else ''))
     (work / '.agent-team.yaml').write_text('project: x\n')
@@ -607,11 +625,12 @@ def real_session_repo(td, ignore_ledger):
     (work / 'learning/retros/t.jsonl').write_text(json.dumps({'task': 'x', 'outcome': 'success', 'fingerprint': fp}) + '\n')
     (work / 'learning/retros/feat-x.jsonl').write_text(json.dumps({'task': 'x', 'outcome': 'success', 'fingerprint': fp}) + '\n')
     g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'retro'); return work, g_(work, 'rev-parse', 'HEAD').stdout.strip()
+REAL_ARGS = ('title', '--checks-changed', 'TEST ONLY: the real session scripts are copied in')      # adapter.py is on the changed-checks list
 env_real = {'HOME': os.environ.get('HOME', '/tmp'), 'CLAUDE_PROJECT_DIR': ''}
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = real_session_repo(td, ignore_ledger=True)
     scenario(td, head, runs={head: [done('pull_request')], MSHA: [done('push')]})
-    r, calls = ship(td, work, {'CLAUDE_PROJECT_DIR': str(work)})
+    r, calls = ship(td, work, args=REAL_ARGS, extra_env={'CLAUDE_PROJECT_DIR': str(work)})
     check('R1: with the REAL session.sh end, ship.sh gets past it and ships', r.returncode == 0 and 'Handoff complete' in r.stdout and 'SHIPPED' in r.stdout, r.stdout + r.stderr)
     check('R1: the real session.sh end left no tracked file changed', g_(work, 'status', '--porcelain', '--untracked-files=no').stdout == '')
 # R1 (rebuilt, join 1): a check of the test's OWN that writes a tracked file (a tracked sessions/ledger file, as the old session.sh end did) is named with the file and the command
@@ -619,7 +638,7 @@ with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = real_session_repo(td, ignore_ledger=False)
     scenario(td, head)
     stub_check = 'echo more >> sessions/ledger/feat-x.csv'
-    r, calls = ship(td, work, {'CLAUDE_PROJECT_DIR': str(work), 'SHIP_SESSION_CMD': stub_check})
+    r, calls = ship(td, work, args=REAL_ARGS, extra_env={'CLAUDE_PROJECT_DIR': str(work), 'SHIP_SESSION_CMD': stub_check})
     check('R1: a stub check that writes a tracked file stops ship.sh, naming the file and the command', r.returncode == 1 and 'sessions/ledger/feat-x.csv' in r.stderr and stub_check in r.stderr and calls == '', r.stdout + r.stderr)
     check('R1: the scratch repo holds .githooks/ (no "No such file" from lib.sh)', 'No such file' not in r.stdout + r.stderr, r.stdout + r.stderr)
 
@@ -655,10 +674,11 @@ check('G1: armed and merged at the checked commit while the run still reads pend
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = setup(td); guard(work)
     g_(work, 'push', '-q', '--no-verify', 'origin', 'feat/x')
-    (work / 'scripts/repo_ci.sh').write_text(f"printf 'PR=7\\nAUTO=1\\n' > {work}/.git/ship-state-feat-x\n"); (work / '.agent-team.yaml').write_text('test: true\n')
+    (work / 'tests').mkdir(exist_ok=True)      # one of the hook's quick checks: the record turns AUTO=1 while it runs
+    (work / 'tests/test_append_only.py').write_text(f"open(r'{work}/.git/ship-state-feat-x', 'w').write('PR=7\\nAUTO=1\\n')\n")
     g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'next step')
     r = run_in(work, ['git', 'push', '-q', 'origin', 'feat/x'])
-    check('G1: armed during the hook\'s repo test: the push is refused and origin does not move', r.returncode != 0 and 'auto-merge is on' in r.stderr and remote_head(work) == head, r.stdout + r.stderr)
+    check('G1: armed during the hook\'s checks: the push is refused and origin does not move', r.returncode != 0 and 'auto-merge is on' in r.stderr and remote_head(work) == head, r.stdout + r.stderr)
 
 # G2: --resume records the commit it now checks
 with armed_repo() as (td, work, head):
@@ -678,7 +698,7 @@ with armed_repo() as (td, work, head):
 # G7: a switch-off that fails keeps the ship queue
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = setup(td); log = td / 'lock.log'
-    agents_stub(work, f"import sys; open(r'{log}', 'a').write(' '.join(sys.argv[1:]) + '\\n')\n")
+    agents_stub(work, f"import sys; open(r'{log}', 'a').write(' '.join(sys.argv[1:]) + '\\n'); print('ship: review record ok')\n")
     g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'agents stub'); head = g_(work, 'rev-parse', 'HEAD').stdout.strip()
     scenario(td, head, runs={head: [{'workflow_runs': [run_('pull_request', 'completed', 'failure')]}]}, disarm_fails=True, **ON)
     r, calls = ship(td, work, args=('title', '--checks-changed', 'TEST ONLY: agents stub'))      # agents.py is on the changed-checks list (PILOT_LESSONS 224)

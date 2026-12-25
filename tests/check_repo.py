@@ -1,7 +1,7 @@
 """Quick health check of the youtube-studio repo (13 Dec 2026). Run before merging any change to the pipeline or the docs:
     python3 tests/check_repo.py            everything (CI)
-    python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (the pre-push hook)
-    python3 tests/check_repo.py --no-tests the lints only, no test file is run; it says so in a loud line (used by tests/test_check_tracked_only.py)
+    python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (the pre-push hook with AGENT_TEAM_PREPUSH_FULL=1)
+    python3 tests/check_repo.py --no-tests the lints only, no test file is run; it says so in a loud line (tests/test_check_tracked_only.py; scripts/ship.sh preflight)
 The check judges what git holds: tracked files, plus new files that are NOT ignored. A git-ignored scratch folder (content/zz-*/, a local
 trial script) is never read: on 15 Dec 2026 such folders failed the local run before a push although a clean copy passed.
 Checks: every tracked .py compiles; the research scripts and their copy in the yt-video-research skill are identical;
@@ -32,7 +32,7 @@ if not NO_TESTS:      # 21 Dec 2026: a full run once filled the disk (a test hel
     _min = float(os.environ.get('CHECK_REPO_MIN_FREE_GB', diskcheck.MIN_FREE_GB))
     for _d in (ROOT, pathlib.Path('/tmp')):
         if diskcheck.free_gb(_d) < _min: sys.exit(f'check_repo: not started: {diskcheck.free_gb(_d):.1f} GB free on the disk of {_d}, under {_min:g} GB; free disk first (the tests write temp files).\n' + '\n'.join(diskcheck.report(None, ROOT)))
-if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); never use it before a push !!!')
+if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); GitHub runs them on the pull request !!!')
 # Q12: the repo check is light and NEVER takes the machine's heavy lock (a render running for hours must not refuse a push or a ship). Its tests get a private lock, so the small renders and packs
 # they make do not meet a real one. The one heavy file, test_cloud_states.py, is given the real lock and runs its quick set when another job holds it (the check on GitHub, on an idle machine, runs it in full).
 TEST_LOCK = os.environ.get('YS_HEAVY_LOCK') or '/tmp/ys-heavy.lock'
