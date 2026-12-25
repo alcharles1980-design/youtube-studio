@@ -3,3 +3,4 @@
 origin/wip/setup-review-backup 4eb654f8 2026-12-22 one-commit backup of 15 Dec setup-review work in progress; kept as a record (main chat, system build)
 origin/video/spacex-filings-story 06545d9a 2026-12-22 old SpaceX working branch with image history; main was published without it on purpose (ENGINE.md); kept as a record (main chat)
 origin/ids-claims cb6c1a17 2026-12-23 data only (claims.csv for scripts/ids.py): never merged and never deleted; the git proxy refuses non-branch refs (builder-q2)
+origin/learning/digest-6 36bca40e 2026-12-25 automatic branch of the learning-loop job (17 Dec digest); Actions may not open change requests here and this workspace cannot delete a remote branch (403); its lessons were filed by later learn.py runs; kept until Albert deletes it on GitHub (main chat)
