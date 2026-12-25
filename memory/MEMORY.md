@@ -128,6 +128,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A guard added to a script that test fixtures copy alone (scripts/engine.py) must not import from a folder the fixtures do not copy: the pre-push run showed 12 engine and state tests red for a missing pipeline/spend_guard.py; the one rule now lives in the engine and the money guard asks it _(ops/test-budget, unknown)_
 - 2026-12-24 · Values made safe where settings are loaded must carry their problems with them: checking the already replaced figure again downstream reported the stand-in 0, not the bad value _(ops/test-budget, unknown)_
 - 2026-12-24 · max(0.0, nan) is 0.0 in Python: check a figure is finite before any clamp _(ops/test-budget, unknown)_
+- 2026-12-24 · A check that strips a cell and an adder that does not are two readers: normalise the row once and hand that row to every sum _(ops/test-budget, unknown)_
+- 2026-12-24 · A grid harness that calls the readability check itself hides that the entry under test lacks it: the test must call the entry bare _(ops/test-budget, unknown)_
+- 2026-12-24 · A test case that passes None for a path falls back to the real file: the type grid wrote two rows into the real ledger until the writer took the guard's own path; a test of writers should check the real file is unchanged _(ops/test-budget, unknown)_
+- 2026-12-24 · A weakening that stays green is one of three things: a missing test, a check nothing needs (take it out), or a change that alters nothing (pick another) _(ops/test-budget, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
