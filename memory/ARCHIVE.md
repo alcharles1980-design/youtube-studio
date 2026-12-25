@@ -200,18 +200,6 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-21 · A source-window test (render_video 900 chars) broke when a loop grew: widen windows or keep edits short _(ops/hf-cloud-v2, unknown)_
 - 2026-12-21 · Test the cap through run() on a raw api with literal numbers and keep the mutations in the test file; fakes must return 404 or the wedge path is never tested _(ops/hf-cloud-v2, unknown)_
 - 2026-12-21 · huggingface_hub 2.7 transport errors (httpx2) are not OSError: classify by module _(ops/hf-cloud-v2, unknown)_
-- 2026-12-20 · Pack copy lacked scene_plan.json; judged other pictures (PL115) _(video/spacex-filings-story, unknown)_
-- 2026-12-20 · The repo's object store is 7.8 GB (SpaceX backgrounds); a --no-hardlinks clone in a test no longer fits the workspace disk: use --local clones _(tools/imagery-rules, unknown)_
-- 2026-12-20 · Pointer lines must name a check file that mentions the lesson id; a new check file needs a 'Holds PILOT_LESSONS N' line _(tools/imagery-rules, unknown)_
-- 2026-12-20 · The SpaceX branch's unpushed background-image history reached 7.9 GB and a push through the proxy failed: sync process files to main on a media-free branch; keep images on Hugging Face _(tools/process-sync, unknown)_
-- 2026-12-20 · spend test test_video_total_over_five already failed before this work (the $5 vs $7.50 limit change); thresholds 0.85 and 0.6 are not yet calibrated on real pictures _(ops/overnight-engine, claude-sonnet-5-5)_
-- 2026-12-20 · ship.sh waited on 'pending' though GitHub showed the run completed: its query reads runs by head_sha and an in-flight duplicate keeps it pending; it cleared on its own after a few minutes _(ops/overnight-engine, unknown)_
-- 2026-12-20 · spend_check summed ESTIMATE and ACTUAL rows of one job; read $11.29 for $5.47 spent _(ops/overnight-engine, unknown)_
-- 2026-12-20 · Doc paths and the c9 script list are checked only by the 25-minute run: the fast preflight now runs check_repo.py --no-tests _(ops/overnight-engine, unknown)_
-- 2026-12-21 · cloud and local chunks match only when local films with the same pinned playwright (render_env.json); ~/.venvs/render holds 1.66.1 and chunks.render_python() picks it _(ops/hf-phase1, unknown)_
-- 2026-12-21 · A source-window test (render_video 900 chars) broke when a loop grew: widen windows or keep edits short _(ops/hf-cloud-v2, unknown)_
-- 2026-12-21 · Test the cap through run() on a raw api with literal numbers and keep the mutations in the test file; fakes must return 404 or the wedge path is never tested _(ops/hf-cloud-v2, unknown)_
-- 2026-12-21 · huggingface_hub 2.7 transport errors (httpx2) are not OSError: classify by module _(ops/hf-cloud-v2, unknown)_
 - 2026-12-21 · findings_A.md counted 2 hits from other channels (12 Dec WSJ, More Perfect Union) as breakouts with no ordinary videos of their own; same-channel only, big-number hook is 4/7 against 3/10 _(structure-study-A, claude-opus-5-5)_
 - 2026-12-21 · Merging main brings main's media into the index and the pre-commit media check blocks the merge commit as if the branch added them; check git diff --cached --diff-filter=A origin/main, then --no-verify with the reason _(structure-study-A, claude-opus-5-5)_
 - 2026-12-21 · Main added two single-coder SpaceX rows to videos.csv; compare A after the merge gives 11 against 11, so findings_A.md no longer matches a re-run _(structure-study-A, claude-opus-5-5)_
@@ -232,3 +220,24 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-21 · A clean three-way merge of an engine file can still be wrong: shoot.py merged without conflict but kept the old window._pre wait that main's per-chunk preloadFor replaced (test_chapter_loading caught it); take main's engine files unless the video-specific change is outside the changed lines. Use main's sync commit (5cddbff6) as the merge base, not the branch's old merge base: 78 conflicts became 20. _(video/spacex-v4-pub, unknown)_
 - 2026-12-21 · Tests passed locally but failed on the GitHub runner: test_card_overlap read system font paths and test_r18_imagery_tools imported playwright; a test that needs a browser or a system font must use the repo's bundled fonts (env/fonts) or return early when the library is missing, and a local-only pass is not CI. _(video/spacex-v4-pub, unknown)_
 - 2026-12-21 · A mutation can survive because another check fails with a similar message: assert on the guard's own words (test_failfirst, 'no test'). _(ops/quality-system, unknown)_
+- 2026-12-21 · preflight-fast does not run test_clock_use or test_card_ownership: run the test files before calling a tooling change done. _(ops/quality-system, unknown)_
+- 2026-12-22 · A Fixes: line separated from the last trailer paragraph by a blank line is silently ignored by failfirst _(ops/quality-system, unknown)_
+- 2026-12-22 · Adding a new failure code or a None result needs every caller read: falsy reads as pass _(ops/quality-system, unknown)_
+- 2026-12-22 · tests that read live repo files (inbox, branches) or count report lines fail on a calendar date with no code change; test every date-driven check with the clock faked forward _(ops/main-date-break, unknown)_
+- 2026-12-22 · a rebase over a re-dated evals/INBOX.md clashes on row ids; resolve by keeping main's rows and renumbering only the branch's new rows _(fix/spacex-v4-pack, unknown)_
+- 2026-12-22 · parallel reviewers on one machine must use unique /tmp folder names; one deleted another's /tmp/rv2 mid-run _(ops/agent-leases, unknown)_
+- 2026-12-22 · identity by folder and AGENT_ID stops honest mistakes, not an evasive agent _(ops/agent-leases, unknown)_
+- 2026-12-22 · costs_row in gpu_images.py had one video's branch as its default, so every other video's picture and depth jobs would have been charged to it; a log row takes the branch from cloud_render.branch_of and names the video folder _(ops/hf-phase2a, unknown)_
+- 2026-12-22 · A merge can put back into memory/MEMORY.md lines main had already moved to memory/ARCHIVE.md; learn.py then archives them a second time: diff ARCHIVE.md for duplicate lines after learn.py _(ops/hf-cloud-v2-off, unknown)_
+- 2026-12-22 · The cloud_render tests use a fake hub but start() checks the real local ffmpeg and x264 against render_env.json: on a machine or CI image with another ffmpeg build they fail; stub or update the pin when the runner image changes _(ops/hf-cloud-v2-off, unknown)_
+- 2026-12-22 · a test that re-runs the whole suite inside itself grows past its time limit as tests are added _(ops/agent-leases, unknown)_
+- 2026-12-22 · a merge with merge=union on costs.csv can interleave rows and duplicate CRLF lines; append-only test catches it _(ops/hf-cloud-v2-off, unknown)_
+- 2026-12-22 · Tesseract on a whole picture misses drawn lettering: BONIK reads only at half size; CONRT, I-LET, HAREK need each text row found, straightened and read several ways (pipeline/qa/ocr_check.py) _(ops/picture-checks, claude-sonnet-5-6)_
+- 2026-12-22 · A browser measurement that reads the page before images decode differs between runs: await img.decode() after every render() _(ops/picture-checks, claude-sonnet-5-6)_
+- 2026-12-22 · A measurement's staleness hash must cover every input (voice/*.json, visuals data), and the pictures pack measures a copy whose timing files it rewrites _(ops/picture-checks, claude-sonnet-5-6)_
+- 2026-12-22 · GitHub's runner has no numpy: modules a guard test imports must not need it at import time _(ops/paid-job-guard, unknown)_
+- 2026-12-22 · Flipping a config default that was read by every render mode would have refused --stills, --opening and drafts: apply a default only to the mode it is for, and refuse --path=x so an unread flag cannot send paid jobs _(ops/cloud-on, unknown)_
+- 2026-12-22 · The workspace restarts and kills long local jobs: run heavy checks of a pushed commit with pipeline/cloud_checks.py (docs/CLOUD_CHECKS.md) _(ops/cloud-checks, unknown)_
+- 2026-12-22 · A cloud job that runs repo code takes HF_TOKEN out of the environment first; only the media fetch and the upload get it _(ops/cloud-checks, unknown)_
+- 2026-12-22 · auto-merge without a required check merges at once: ship enables it only when main requires the gate job _(ops/fast-ship, unknown)_
+- 2026-12-22 · branch protection refuses a bot that pushes to main (archive-session): grep workflows for git push before protecting a branch _(ops/fast-ship, unknown)_
