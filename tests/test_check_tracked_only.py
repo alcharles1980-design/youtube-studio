@@ -54,7 +54,12 @@ with tempfile.TemporaryDirectory() as tmp:
     key = 'AIza' + 'x' * 35      # made at run time: the shape of a key, and not one
     for nm in ('zz my notes.md', 'zz-caf\u00e9.md'): write(case / nm, key + '\n')
     subprocess.run(['git', 'add', '--', str(case / 'zz my notes.md'), str(case / 'zz-caf\u00e9.md')], cwd=clone, check=True)      # the scan reads TRACKED files
+    # a NEW folder whose name holds a space and a non-ASCII letter is held by git like any other (25 Dec 2026: split or quoted, it was never judged)
+    odd = clone / 'content/2099-01-02 caf\u00e9'
+    write(odd / 'media.json', '{"storage": "hf", "repo_id": "x/y", "folder": "<folder>", "files": {}}')
     rc, out = run(clone, 'tests/check_repo.py', '--fast', '--no-tests')
+    if '2099-01-02 caf\u00e9/media.json still has' not in out: fails.append(f'a new folder with a space and a non-ASCII letter in its name was not judged (exit {rc}):\n' + out[-500:])
+    shutil.rmtree(odd)
     for nm in ('zz my notes.md', 'zz-caf\u00e9.md'):
         if f'key-shaped string in content/2099-01-01-case/{nm}' not in out: fails.append(f'the secret scan did not read the file {nm!r} (exit {rc}):\n' + out[-500:])
         subprocess.run(['git', 'rm', '-qf', '--', str(case / nm)], cwd=clone, check=True)
@@ -62,5 +67,5 @@ with tempfile.TemporaryDirectory() as tmp:
     rc, out = run(clone, 'tests/test_machinery_deps.py')
     if rc == 0 or 'notarealmodule_xyz' not in out: fails.append(f'test_machinery_deps.py did not catch an unlisted import in an unignored new script (exit {rc}):\n' + out[-500:])
 
-print('\n'.join(fails) if fails else 'tracked-only check: ignored scratch is never read; an unignored new folder is still checked')
+print('\n'.join('FAIL test_check_tracked_only: ' + f for f in fails) if fails else 'tracked-only check: ignored scratch is never read; an unignored new folder is still checked')
 sys.exit(1 if fails else 0)
