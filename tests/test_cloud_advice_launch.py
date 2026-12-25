@@ -9,7 +9,7 @@ NAME, Repo, expect, hub_word, jobs_made, shard_repo, aged, untouched, verdicts, 
 
 
 # what goes wrong while the command itself launches: the words set on the stand-in hub
-EVENTS = {'reply lost': {'losereply': '1'}, 'reply lost, job fails': {'losereply': '1', 'stage': 'ERROR'}, 'reply lost, job runs': {'losereply': '1', 'stage': 'RUNNING'}, 'still running': {'stage': 'RUNNING'},
+EVENTS = {'nothing wrong': {}, 'reply lost': {'losereply': '1'}, 'reply lost, job fails': {'losereply': '1', 'stage': 'ERROR'}, 'reply lost, job runs': {'losereply': '1', 'stage': 'RUNNING'}, 'still running': {'stage': 'RUNNING'},
           'block cut': {'damage': 'noend'}, 'log not fetched': {'damage': 'fetch'}, 'job ends ERROR': {'stage': 'ERROR'}, 'setup failed': {'result': 'setup'}, 'no result': {'result': 'none'},
           'refused': {'refuse': '1'}, 'job list fails': {'listodd': '503'}, 'another commit judged': {'damage': 'other-commit'}}
 
@@ -28,7 +28,7 @@ def test_no_printed_line_after_a_failing_launch_followed_exactly_launches_a_job_
                 for n, w in words.items(): hub_word(R, n, w)
                 rc, out = R.run(*cmd)
                 follow(R, f'{name} / {"over a PASS" if older else "first launch"} / {"--again" if again else "plain"}', cmd, again, rc, out, before, 1, seen)
-        for name in ('reply lost', 'reply lost, job fails', 'still running', 'block cut', 'refused'):      # the suite, 4 jobs
+        for name in ('nothing wrong', 'reply lost', 'reply lost, job fails', 'still running', 'block cut', 'refused'):      # the suite, 4 jobs ('nothing wrong': the reader meets a whole suite verdict)
             for older in (False, True):
                 if (only and 'suite ' + name not in only.split(';')) or (older and not again): continue
                 R = shard_repo(extra=1); s = ('suite', '--shards', '4') + (('--again',) if again else ())
