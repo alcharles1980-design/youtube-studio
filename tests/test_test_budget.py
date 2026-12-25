@@ -383,7 +383,7 @@ BAD_RECORDS = (('no created', dict(created=MISSING), '`created`'), ('created nul
                ('price a word', dict(price_h='0.03'), '`price_h`'), ('price NaN', dict(price_h=float('nan')), '`price_h`'), ('price negative', dict(price_h=-0.03), '`price_h`'), ('price true', dict(price_h=True), '`price_h`'),
                ('created in full-width digits', dict(created='\uff12\uff10\uff12\uff16-12-20T00:00:00Z'), '`created`'), ('created in Arabic digits', dict(created='2026-1\u0662-20T00:00:00Z'), '`created`'),
                ('job id a number', dict(job_id=5), '`job_id`'), ('branch a number', dict(branch=5), '`branch`'), ('root a list', dict(root=['/x']), '`root`'), ('items of numbers', dict(items=[1, 2]), '`items`'), ('not booked or booked unknown', dict(actual_written=None), '`actual_written`'), ('actual negative', dict(actual_usd=-1, actual_written=True, state='closed'), '`actual_usd`'),
-               ('no video', dict(video=MISSING), '`video`'), ('video null', dict(video=None), '`video`'), ('no tag', dict(tag=MISSING), '`tag`'), ('no kind', dict(kind=MISSING), '`kind`'), ('no key', dict(key=MISSING), '`key`'),
+               ('no video', dict(video=MISSING), '`video`'), ('an empty tag', dict(tag=''), '`tag`'), ('an empty kind', dict(kind=''), '`kind`'), ('an empty video', dict(video=''), '`video`'), ('video null', dict(video=None), '`video`'), ('no tag', dict(tag=MISSING), '`tag`'), ('no kind', dict(kind=MISSING), '`kind`'), ('no key', dict(key=MISSING), '`key`'),
                ('no state', dict(state=MISSING), '`state`'), ('state a word', dict(state='done'), '`state`'), ('items null', dict(items=None), '`items`'))
 
 
@@ -657,10 +657,10 @@ def test_a_videos_budget_counts_every_month_and_the_month_filter_is_the_test_lin
 def test_check_asked_directly_reads_the_utc_month_too():
     """the UTC month on spend_guard.check asked directly (the voice launcher, the Wan launcher, the command line) came from two defaults no test held"""
     eve = dict(now='2027-01-01T01:00:00Z', today=datetime.date(2026, 12, 31))
-    with scratch([('another-video', 39.90, '2027-01-01T00:10:00Z'), (LINE, 19.90, '2027-01-01T00:20:00Z')], **eve):
+    with scratch([('another-video', 39.90, '2027-01-01T00:10:00Z'), (LINE, 19.90, '2027-01-01T00:20:00Z'), ('a-third-video', 500.00, '2026-12')], **eve):      # December's $500 is in no January figure
         msg, nums = spend_guard.check(0.18, VIDEO); assert msg and 'would pass the $40.00 month budget' in msg and 'logged this month $59.80' in nums, (msg, nums)
         msg, nums = spend_guard.check(0.18, LINE, kind=KIND); assert msg and '$19.90 already logged for repo test runs this month' in msg, (msg, nums)
-        assert spend_guard.logged(VIDEO)[1] == 59.80 and spend_guard.logged(VIDEO, datetime.date(2026, 12, 31))[1] == 59.80 and spend_guard.logged_test()[:2] == (19.90, 59.80) and spend_guard.logged(VIDEO, None, '2026-12')[1] == 0.0 and spend_guard.logged_test('2026-12')[:2] == (0.0, 0.0)
+        assert spend_guard.logged(VIDEO)[1] == 59.80 and spend_guard.logged('another-video')[0] == 39.90 and spend_guard.logged(VIDEO, datetime.date(2026, 12, 31))[1] == 59.80 and spend_guard.logged_test()[:2] == (19.90, 59.80) and spend_guard.logged(VIDEO, None, '2026-12')[1] == 500.0 and spend_guard.logged_test('2026-12')[:2] == (0.0, 500.0)
     with scratch([(LINE, 19.90, '2026-12')], **eve): assert spend_guard.check(0.18, LINE, kind=KIND)[0] is None, "December's rows are not January's"
     named('a worst case that is not a number, with the test line named by another kind', lambda: spend_guard.check('x', LINE), "REFUSED: this launch's worst case is not a number")
     named('the same, NaN', lambda: spend_guard.check(float('nan'), LINE, kind='image'), "REFUSED: this launch's worst case is ")
@@ -718,6 +718,56 @@ def test_the_settings_file_has_one_reader_and_the_pictures_limit_goes_through_th
         imagery_plan.TARGETS_FILE.write_text('{"spend": {"max_run_usd": 0}}'); named('a limit of 0 in another file', gpu_images.run_cap, f"REFUSED: {d / 'targets.json'} spend.max_run_usd is 0.0")
     finally: imagery_plan.TARGETS_FILE = was
     assert gpu_images.run_cap() == real()['spend']['max_run_usd'] == 3 and 'cap = run_cap(); n = max(1' in (ROOT / 'pipeline/imagery/gpu_images.py').read_text()
+
+
+
+def test_the_conditions_the_generated_guard_table_found_held_by_no_test():
+    """each case here is one condition of the change that could be taken out with every test still green (the guard table generated from the diff, 25 Dec 2026)"""
+    import io, spend, tooling_spend, cloud_render as C
+    # the money guard's small readers
+    assert spend_guard.limit_of({}, 'x', 3) == 3.0 and spend_guard.limit_of({'x': 5}, 'x', 3) == 5.0 and spend_guard.limit_of({'x': '2'}, 'x') == 2.0, 'a default is used only when the key is missing'
+    named('a missing key with no default', lambda: spend_guard.limit_of({}, 'x'), 'REFUSED: ops/engine.json x is not a number')
+    named('settings that are not an object', lambda: spend_guard.limit_of([1], 'x'), 'REFUSED: ops/engine.json x is not a number (AttributeError)')
+    for mod in (spend_guard, tooling_spend):
+        try: mod.no_such_name; raise AssertionError(f'{mod.__name__} answers for a name it does not have')
+        except AttributeError: pass
+        assert not hasattr(mod, 'no_such_name')
+    named('a timeout over four hours', lambda: spend_guard.worst_case('t4-small', 4 * 3600 + 1), 'REFUSED: --timeout'); named('a timeout under a minute', lambda: spend_guard.worst_case('t4-small', 59), 'REFUSED: --timeout')
+    named('no jobs', lambda: spend_guard.worst_case('t4-small', 600, 0), 'REFUSED: a round of 0 job(s)'); assert abs(spend_guard.worst_case('t4-small', 3600, 2) - 0.80) < 1e-9 and spend_guard.worst_case('t4-small', 4 * 3600) > 0
+    with scratch():
+        assert spend_guard.check(0.18, '', spent=(8.0, 0.0, 7.5, 40.0))[0] is None, 'a launch that names no video is not judged on a video budget'
+        msg, _ = spend_guard.check(0.18, VIDEO, spent=(8.0, 0.0, 7.5, 40.0)); assert msg and 'video budget' in msg
+        assert paidjob.guard(0.18, VIDEO, None, skip=None, kind='image') and paidjob.guard(0.18, VIDEO, None, skip=[], kind='image'), 'no runs to leave out, said as None or as an empty list'
+    # the adder read on its own (a status line, or rows handed in): the same cells read the same way
+    rows = lambda **kw: [dict(dict(project='youtube-studio', utc='2026-12-10T00:00:00Z', branch='b', what='x', est_usd='', actual_usd=''), **kw)]
+    assert spend.spend(rows=rows(est_usd=' 19.95 ', actual_usd=' ')) == 19.95 and spend.spend(rows=rows(est_usd='2', actual_usd=None)) == 2.0 and spend.spend(rows=rows(est_usd=None, actual_usd=' 3 ')) == 3.0 and spend.spend(rows=rows(est_usd=None, actual_usd=None)) == 0.0
+    assert spend.spend(rows=rows(project=' youtube-studio ', est_usd='4')) == 4.0 and spend.spend(rows=rows(project='another-project', est_usd='4')) == 0.0 and spend.spend(rows=rows(project=None, est_usd='4')) == 0.0, 'the project filter of rows handed in'
+    r = rows(est_usd='4'); del r[0]['project']; assert spend.spend(rows=r) == 4.0, 'a row handed in with no project cell at all is taken as ours (tests and older callers hand such rows)'
+    with scratch(ledger=HEAD + '2026-12-10T00:00:00Z,b, youtube-studio ,huggingface,x,5,,x\n2026-12-10T00:00:01Z,b,another-project,huggingface,y,7,,x\n') as d:
+        assert spend.spend(costs=d / 'sessions/costs.csv') == 5.0 and len(spend.read(d / 'sessions/costs.csv')) == 1, "the adder's own read of a file: a padded project is ours, another project's row is not"
+    # the engine's brakes
+    with scratch([(VIDEO, 1.00)]):
+        codes = lambda snap: sorted({i['code'] for i in engine.brake_items(snap, TODAY)[0] if i['level'] == 'STOP'})
+        assert codes(dict(snap_of(), videos=[dict(folder=VIDEO, open=2)])) == [], 'a video with no spend figure is at $0: no brake'
+        assert codes(dict(snap_of(), videos=[dict(folder=VIDEO, spent=9.0, open=0)])) == [] and codes(dict(snap_of(), videos=[dict(folder=VIDEO, spent=9.0)])) == [], 'a video past its budget with nothing open is finished: no brake'
+        assert codes(dict(snap_of(), videos=[dict(folder=VIDEO, spent=9.0, open=1)])) == ['video-budget']
+        assert engine.checked_limits(dict(engine.DEFAULTS, video_budget_usd='7.5'))[0]['video_budget_usd'] == 7.5
+    # the tooling cap's writer and its command's exit code
+    with scratch(settings=TOOL) as d:
+        f, other = d / 'sessions/costs.csv', d / 'other.csv'; other.write_text(HEAD)
+        tooling_spend.add('x', 0.5, branch='b', costs=other); assert f.read_text() == HEAD and len(spend_guard.ledger(other)) == 1, 'a row goes to the ledger that was named'
+        tooling_spend.add('y', 0.25, branch='b'); assert len(spend_guard.ledger()) == 1 and tooling_spend.total() == 0.25, 'with none named: the ledger the guard reads'
+        for blank in ('', ' ', '\t'): named(f'a tooling row for {blank!r}', lambda: tooling_spend.add(blank, 0.1, branch='b', costs=f), 'REFUSED: a tooling row needs what it was for')
+    # the cloud render's own reads
+    real = C.settings
+    try:
+        C.settings = lambda: dict(cloud_workers_per_job=4); assert C.workers_per_job('a-flavor-not-in-the-table') == 2 and C.workers_per_job('cpu-upgrade') == min(4, C.VCPUS['cpu-upgrade'])
+    finally: C.settings = real
+    with scratch():
+        named('spend_now = True', lambda: C.guard(0.01, 0.18, 1, spend_now=True), 'REFUSED: the spend already counted for this run is '); named('spend_now = True, the video check', lambda: C.video_guard(pathlib.Path('content') / VIDEO, 0.18, True), 'REFUSED: the spend already counted for this run is ')
+    # a job whose ACTUAL row is in the ledger is counted once, also while its record still says open (a stop between the row and the record's save)
+    with scratch(ledger=HEAD + ROW.format(est='19.00', act='') + JROW.format(tag='half', kind='ESTIMATE', video=LINE, est='0.03', act='') + JROW.format(tag='half', kind='ACTUAL', video=LINE, est='', act='0.45'), records=[rec('half', worst=0.50, est=0.03)]):
+        ok, out = ask(); assert ok and 'repo test runs this month $19.45' in out, f'an open record whose ACTUAL row is already here: the row is the cost, once: {out}'
 
 
 if __name__ == '__main__':

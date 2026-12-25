@@ -214,7 +214,7 @@ def _row(rec, kind, text, **kv):
     if ledger(rec) is None:
         print(f"run {rec['tag']} was launched from {rec['root']}, which is gone (no sessions/ folder): its rows are booked in this worktree from now on")
         rec['root'] = str(ROOT); save(rec)
-    cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec.get('branch'), tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=ledger(rec), **kv)      # a record with no branch: the row is booked under this work copy's
+    cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec.get('branch'), tooling=bool(rec.get('tooling')), approved=rec.get('approved_by'), costs=ledger(rec), **kv)      # a record with no branch: the row is booked under this work copy's
 
 
 def not_in_ledger(r, rows):
@@ -223,8 +223,7 @@ def not_in_ledger(r, rows):
     the record has none), less its ESTIMATE row when that one is here: a job whose estimate was merged in while it ran is not counted at the estimate, and a job of this
     work copy whose rows have left this ledger is not counted at $0."""
     est = r['est'] if row_here(rows, r['tag'], 'ESTIMATE') else 0.0
-    if not r.get('actual_written'): return max(0.0, r['worst'] - est)
-    if row_here(rows, r['tag'], 'ACTUAL'): return 0.0
+    if row_here(rows, r['tag'], 'ACTUAL'): return 0.0      # also for a record still marked open (a stop between the row and the record's save): the row is the cost, counted once
     return max(0.0, float(r['worst'] if r.get('actual_usd') is None else r['actual_usd']) - est)
 
 
@@ -238,7 +237,6 @@ def guard(worst, video, approval='', skip=(), kind=None):
     test = video == spend_guard.TEST_LINE      # with any kind but the test runs' own, check() below refuses the name whatever the figures are
     today = clock.today(); month = spend_guard.month_now()      # ONE month for rows, records and both month figures: the UTC month of the clock that stamps them (today, US Eastern, only dates an approval)
     try: vs, ms, vb, mb = spend_guard.logged_test(month) if test else spend_guard.logged(video, today, month)
-    except Stop: raise
     except SystemExit as e: raise Stop(f'{e}\nNothing was uploaded or launched.')      # a limit or a ledger the guard cannot read: a refusal like any other (cloud_checks: no verdict, never "the check failed")
 
     rows = spend_guard.ledger()      # the rows the adder has just counted (logged() above refused a ledger it could not read): the same rows for the sums and for "is this job's row here"
@@ -247,7 +245,6 @@ def guard(worst, video, approval='', skip=(), kind=None):
     this_month = lambda r: not r.get('actual_written') or r['created'][:7] == month
     mine = sum(extra(r) for r in rs if r['video'] == video and (not test or this_month(r)))
     try: msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + mine, ms + sum(extra(r) for r in rs if this_month(r)), vb, mb), kind=kind)
-    except Stop: raise
     except SystemExit as e: raise Stop(f'{e}\nNothing was uploaded or launched.')
     if msg: raise Stop(msg + '\n' + nums + '\nNothing was uploaded or launched.')
     return nums

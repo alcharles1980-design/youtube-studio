@@ -109,7 +109,11 @@ def test_every_argument_of_every_entry():
                     got = end_of('paidjob.adopt', f'{k} = {name}', lambda: paidjob.adopt(Api(), Job(), **start_args(), **{k: v}))
                     assert name in sound_names or (got == 'refusal' and not list((d / 'runs').glob('*.json'))), f'paidjob.adopt, {k} = {name}: a record was made'
                     assert end_of('paidjob.guard after it', f'adopt {k} = {name}', lambda: paidjob.guard(0.01, VIDEO, None, kind='image')) == 'result', f'paidjob.adopt with {k} = {name} left a record the guard calls damaged'
-    for name, answer in (('a number', 5), ('None', None), ('an empty line', ''), ('a list', ['ok'])):      # another money rule that does not answer with its line of figures
+    for k, v in (('kind', ' '), ('video', '\t'), ('flavor', ''), ('what', '  '), ('branch', ' '), ('approved_by', ''), ('timeout', 0), ('timeout', 24 * 3600 + 1), ('timeout', 0.5)):      # blank names, and a timeout outside 1 s to a day
+        with scratch([(VIDEO, 1.00)], settings=FULL) as d:
+            del LAUNCHED[:]; got = end_of('paidjob.start', f'{k} = {v!r}', lambda: paidjob.start(Api(), create=lambda *a: LAUNCHED.append(a) or Job(), **start_args(**{k: v})))
+            assert got == 'refusal' and not LAUNCHED and not list((d / 'runs').glob('*.json')), f'paidjob.start with {k} = {v!r}: {got}'
+    for name, answer in (('a number', 5), ('None', None), ('an empty line', ''), ('a blank line', '  '), ('a list', ['ok'])):      # another money rule that does not answer with its line of figures
         with scratch([(VIDEO, 1.00)], settings=FULL) as d:
             del LAUNCHED[:]; got = end_of('paidjob.start', f'a money rule that answers {name}', lambda: paidjob.start(Api(), create=lambda *a: LAUNCHED.append(a) or Job(), money=lambda w: answer, **start_args()))
             assert got == 'refusal' and not LAUNCHED and not list((d / 'runs').glob('*.json')) and (d / 'sessions/costs.csv').read_text().count('\n') == 2, (name, got)
@@ -170,6 +174,7 @@ def test_every_field_of_a_run_record():
             r = {k: x for k, x in dict(whole, price_h=price).items() if x is not T.MISSING}; real = paidjob.running_minutes; paidjob.running_minutes = lambda j: mins
             try: end_of('paidjob.write_actual', f'running time {mins!r}, price {price!r}', lambda: paidjob.write_actual(Api(), r, 'COMPLETED'))
             finally: paidjob.running_minutes = real
+            sound = (mins, price) == (5.0, 0.03); assert r['minutes'] == (5.0 if sound else None) and (('5.0 min' in spend_guard.ledger()[0]['what']) if sound else ('None min, charged at the worst case' in spend_guard.ledger()[0]['what'])), f'write_actual with running time {mins!r}: the row and the record say what was known: {spend_guard.ledger()[0]["what"]}'
             rows = spend_guard.ledger(); assert len(rows) == 1 and float(rows[0]['actual_usd']) == (0.0025 if (mins, price) == (5.0, 0.03) else 0.5), f'write_actual with running time {mins!r} and price {price!r} wrote {rows[0]["actual_usd"] if rows else None}: a time or price that is not one is charged at the worst case'
 
 

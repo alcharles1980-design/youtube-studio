@@ -45,7 +45,7 @@ def limit_value(v, name):
     whether it is read from ops/engine.json (limit_of) or handed to check() by a caller in `spent`."""
     import engine      # the rule itself is scripts/engine.py limit_problem (the engine's brakes ask it too, and the engine runs where pipeline/ is not copied)
     x, why = engine.limit_problem(v)
-    if why: raise SystemExit(f'REFUSED: {name} {why}' + (": the money guard needs every one of Albert's limits" if x is None and 'is not a number' in why else ''))
+    if why: raise SystemExit(f"REFUSED: {name} {why}: the money guard needs every one of Albert's limits")
     return x
 
 
@@ -61,8 +61,8 @@ def amount_value(v, name):
 def limit_of(s, key, default=None):
     """one limit of Albert's from the settings `s`, in dollars: a finite number above 0 and at most LIMIT_CEILING, or a named refusal. The ONE reader of every limit the guard
     compares against (the run limit, the video budget, the test line, the month budget, the tooling cap): a NaN made every comparison false, so the limit never refused (attack pass 1)."""
-    try: v = s[key] if default is None else s.get(key, default)
-    except (KeyError, TypeError, AttributeError) as e: raise SystemExit(f'REFUSED: ops/engine.json {key} is not a number ({type(e).__name__}): the money guard needs every one of Albert\'s limits')
+    try: v = s.get(key, default)      # no default given: a missing key reads as None, which is not a number
+    except (AttributeError, TypeError) as e: raise SystemExit(f'REFUSED: ops/engine.json {key} is not a number ({type(e).__name__}): the money guard needs every one of Albert\'s limits')
     return limit_value(v, f'ops/engine.json {key}')
 
 
@@ -113,7 +113,7 @@ def ledger(path=None):
             if not cell: continue
             try: v = float(cell) if AMOUNT.fullmatch(cell) else float('not a plain number')
             except ValueError: raise bad(f'row {n}: {c} is {cell[:25]!r}, not a plain number')
-            if not math.isfinite(v) or v < -DUST: raise bad(f'row {n}: {c} is {cell[:25]!r}, not a finite amount at or above 0')
+            if not math.isfinite(v): raise bad(f'row {n}: {c} is {cell[:25]!r}, not a finite amount')
             if v < 0:      # rounding dust: counted as 0, and all of it together may not pass the dust line either (400 rows of -0.005 lowered a total by $2)
                 dust += v; d[c] = '0'
                 if dust < -DUST: raise bad(f'row {n}: {c} is {cell[:25]!r}, and the amounts below 0 now add up to {dust:.4f}: more than rounding dust')
@@ -199,7 +199,7 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     """-> (message or None, line of the three numbers). None = the run may go ahead. `rows`, `today`, `verify` and `spent` ((video $, month $, video budget, month budget))
     are for tests; by default the ledger, the clock, approve.row_problem and the logged spend are read from this repo. `kind` is the launcher's own kind of job: a repo
     test run (TEST_LINE with TEST_KIND) is judged on logged_test()'s four and the words say so; TEST_LINE with any other kind, or none, is refused by name."""
-    for what, v, kinds in (('the video name', video, (str,)), ('the approval named', approval, (str, type(None))), ('the kind of job', kind, (str, type(None))), ('the day', today, (datetime.date, type(None))), ('the approval rows', rows, (list, tuple, type(None))), ('the check of an approval row', verify if verify is None or not callable(verify) else None, (type(None),))):
+    for what, v, kinds in (('the video name', video, (str,)), ('the approval named', approval, (str, type(None))), ('the kind of job', kind, (str, type(None))), ('the day', today, (datetime.date, type(None))), ('the approval rows', rows, (list, tuple, type(None))), ('the check of an approval row', None if callable(verify) else verify, (type(None),))):
         if not isinstance(v, kinds) or (what == 'the approval rows' and v is not None and not all(isinstance(r, dict) for r in v)): raise SystemExit(f'REFUSED: {what} was handed to the money guard as a {type(v).__name__} ({str(v)[:40]!r}). Nothing is launched.')
     if video != video.strip(): raise SystemExit(f'REFUSED: the video name {video!r} has a space before or after it: its rows in the ledger would not be found under that name, so its budget would read $0.00. Nothing is launched.')
     worst = amount_value(worst, "this launch's worst case")      # first of all: a NaN worst case is above no limit and past no budget, and every line below prints it

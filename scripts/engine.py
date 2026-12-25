@@ -426,7 +426,7 @@ def checked_limits(s):
     for k in BRAKE_LIMITS:
         v, why = limit_problem(s.get(k))
         if why: bad.append((k, f'ops/engine.json {k} {why}')); s[k] = 0
-        elif not isinstance(s[k], (int, float)) or isinstance(s[k], bool): s[k] = v      # "40" reads as 40, as the money guard reads it
+        elif not isinstance(s[k], (int, float)): s[k] = v      # "40" reads as 40, as the money guard reads it
     return s, bad
 
 
@@ -782,7 +782,8 @@ def mark_stop_asks(queue, items, asks):
 
 
 def snapshot():
-    (s, s_bad), vids, tp, order, pil = checked_limits(settings()), [video_state(v) for v in video_dirs() if not v.name.startswith('zz')], topics(), launch_order(), pillars()
+    s, vids, tp, order, pil = settings(), [video_state(v) for v in video_dirs() if not v.name.startswith('zz')], topics(), launch_order(), pillars()
+    s, s_bad = checked_limits(s)      # the figures the brakes compare against, checked once, where they are loaded
     # A topic counts as started when a video folder carries its id or its title, or its row no longer says "Idea"
     # (a folder copied by hand has no topic_id: it must not be offered again).
     norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', (t or '').lower()).strip()

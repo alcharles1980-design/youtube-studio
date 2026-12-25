@@ -26,7 +26,7 @@ def test_the_command_lines_end_in_an_exit_code_and_a_named_line():
             COUNT['cases'] += 1; COUNT['entries'].add(entry)
             r = subprocess.run([sys.executable, '-B', *argv], cwd=d, capture_output=True, text=True, timeout=60); out = r.stdout + r.stderr
             assert 'Traceback' not in out and r.returncode in (0, 1, 2), f'{entry}, {case}: exit {r.returncode}: {out[-300:]}'
-            assert r.returncode == 0 or any(w in out for w in ('REFUSED', 'error:', 'usage:')), f'{entry}, {case}: exit {r.returncode} with no line that says why: {out[-300:]}'
+            assert r.returncode == 0 or any(w in out for w in ('REFUSED', 'error:', 'usage:', 'tooling $')), f'{entry}, {case}: exit {r.returncode} with no line that says why: {out[-300:]}'
             assert want is None or r.returncode == want, f'{entry}, {case}: exit {r.returncode}, not {want}: {out[-300:]}'
             assert spend_guard.ledger(ledger) is not None      # whatever was written, the guard can read it
             return r.returncode, out
@@ -51,6 +51,9 @@ def test_the_command_lines_end_in_an_exit_code_and_a_named_line():
             rc, out = run(ts, case, ts, *argv); assert rc == 1 and 'REFUSED: tooling_spend.py takes' in out and ledger.read_text() == HEAD, (case, rc, out[-200:])
         assert run(ts, 'room 0.01', ts, 'room', '0.01', want=0) and run(ts, 'room 10.01', ts, 'room', '10.01', want=1)[1].count('past the $10 cap') == 1
         assert run(ts, 'add x 0.25', ts, 'add', 'x', '0.25', want=0) and len(spend_guard.ledger(ledger)) == 1 and run(ts, 'the total after it', ts, want=0)[1].startswith('tooling $0.25 of $10.00')
+        ledger.write_text(HEAD + '2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,tooling: build ACTUAL,,10.50,x\n')
+        rc, out = run(ts, 'the total past the cap', ts); assert rc == 1 and out.startswith('tooling $10.50 of $10.00'), f'past the cap the plain command exits 1: {rc} {out[-200:]}'
+        ledger.write_text(HEAD + '2026-12-10T00:00:00Z,ops/x,youtube-studio,huggingface,tooling: build ACTUAL,,10.00,x\n'); run(ts, 'the total at the cap', ts, want=0)
         for text in ('[1, 2]', 'null', '{', '{"run_limit_usd": 3, "run_limit_usd": 30}'):
             (d / 'ops/engine.json').write_text(text)
             for entry, argv in ((sg, [sg, 't4-small', '600']), (ts, [ts]), (ts, [ts, 'room', '0.01'])):
