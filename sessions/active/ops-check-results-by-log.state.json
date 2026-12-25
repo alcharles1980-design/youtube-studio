@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/check-results-by-log)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "check results come back by the job log, no dataset commit",
+  "current_task": "check results come back by the job log: round-5 own sweep done, waiting for the last attack pass",
   "project": "youtube-studio",
   "branch": "ops/check-results-by-log",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "hand-off report to the main chat; then a fresh review. Ship 2 (one commit budget for the dataset) is not started.",
+  "next_step": "the last attack pass (round 5) on the head GitHub ran green; proof, tables and the still-open list are in /home/claude/hflog_handoff/HANDOFF.md (24 Dec, builder-hflog2). Ship 2 (one commit budget for the dataset) is not started.",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",

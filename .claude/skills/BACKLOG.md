@@ -35,7 +35,7 @@ The archivist adds a line at the end of each session when a procedure was done b
 | pictures | 1× (last 2026-12-14) | ? | from retro | candidate |
 | picture review loop | 1× (last 2026-12-14) | ? | from retro | candidate |
 | Parallel picture parts | 1× (last 2026-12-19) | ? | from retro | candidate |
-| Parallel review round | 1× (last 2026-12-19) | ? | from retro | candidate |
+| Parallel review round | 2× (last 2026-12-24) | ? | from retro | candidate |
 | pre-film the chunk cache with prefilm.py while reviews and retakes run | 1× (last 2026-12-19) | ? | from retro | candidate |
 | build the pictures-review pack (check copy, timings, stills, hook every 0.5 s, breaks) | 1× (last 2026-12-19) | ? | from retro | candidate |
 | land fixes from drafts/ and a zz- art copy after a review is saved | 1× (last 2026-12-19) | ? | from retro | candidate |
