@@ -950,6 +950,19 @@ def test_the_narration_choice_is_asked_again_right_before_the_paid_tail_job():
             assert end.startswith('TailFailed: ') and 'no tail job is launched' in end and not W.api.launched and not W.ledger.exists() and not paidjob.records(), (what, end, len(W.api.launched))
 
 
+def test_only_a_record_written_from_the_result_counts_as_made():
+    """the builder's sweep: the two marks finished_here() looks for, each alone; and a record another process closed is left as it closed it"""
+    assert hasattr(CT, 'finished_here') and hasattr(CT, 'close_open'), 'no one place says what counts as made'
+    d = pathlib.Path(tempfile.mkdtemp()); sums = {n: dict(sha256='a') for n in ('final_check.json', 'final_check.md', 'upload-1080p.mp4')}
+    for what, doc, want in (('the result', dict(key='k', rc=0, outputs=sums), True), ('a first version that lists a kept upload copy', dict(key='k', rc=0, outputs=sums, first_version=True), False),
+                            ('an older record of a first version', dict(key='k', rc=0, outputs={n: v for n, v in sums.items() if n != 'upload-1080p.mp4'}), False), ('another key', dict(key='j', rc=0, outputs=sums), False)):
+        (d / 'cloud_tail.json').write_text(json.dumps(doc)); assert CT.finished_here(d, 'k') is want, what
+    with World() as W:
+        paidjob.save(dict(tag='t-1', kind='tail', video='x', key='k', items=['k'], state='closed', stage='ERROR', created=paidjob.now_utc(), actual_written=True, actual_usd=0.01, est=0.01, worst=0.02, job_id='j'))
+        before = paidjob.find(tag='t-1'); CT.close_open('t-1')
+        assert paidjob.find(tag='t-1') == before, ('a closed record was closed again', paidjob.find(tag='t-1'))
+
+
 def test_a_result_another_render_made_during_the_uploads_is_not_paid_for_again():
     """the builder's sweep (a decision on a stale read): 'launch' is decided before the uploads; another render of the same inputs may finish and close its record meanwhile"""
     v, w, h, b = fixture()
@@ -984,19 +997,25 @@ def test_a_result_reply_of_any_kind_stops_nothing_and_buys_nothing():
 
 def test_a_finished_result_is_fetched_whatever_the_hub_says_about_an_open_record():
     """the same class: the result is there, and a record still out gets no answer (404 for its stage, or an empty job list for a launch whose reply was lost): the films come back"""
-    for odd in ('a 404 for the stage', 'an empty job list'):
+    for odd in ('a 404 for the stage', 'an empty job list', 'an unseen launch for other inputs'):
         v, w, h, b = fixture()
         with World(fail=True, stage='RUNNING') as W:
             key = killed_after_launch(W, v, w, h, b); W.api.run_job_body(key)
             if odd == 'a 404 for the stage':
                 def gone(**k): raise NotFound()
                 W.api.inspect_job = gone
-            else:
+            elif odd == 'an empty job list':
                 r = paidjob.records('tail', v.name)[0]; r.update(job_id=None, launching=r['created']); paidjob.save(r); W.api.list_jobs = lambda **k: []
+            else:
+                r = paidjob.records('tail', v.name)[0]; paidjob.save(dict(r, tag=r['tag'] + '-other', key='0' * 16, items=['0' * 16], job_id=None, stage=None, launching=r['created'], waiters=[]))
+                W.api.list_jobs = lambda labels=None, **k: []; W.api.inspect_job = lambda **k: T.Job(k['job_id'], 'COMPLETED')
+            x = paidjob.records('tail', v.name)[0]; x['waiters'] = []; paidjob.save(x)
             assert hasattr(CT, 'SETTLE_S'), 'a record that gets no answer holds the finished films back: there is no limit on waiting for it'
             with Patched((CT, 'SETTLE_S', 0)): end, out = ends(W, v, w, h, b)
+            assert end == 'ran' and (w / 'upload-1080p.mp4').exists() and 'cloud tail: NOTE' in out and len(W.api.launched) == 1, (odd, end, out[-900:])
+            if odd == 'an unseen launch for other inputs': continue
             r = paidjob.records('tail', v.name)[0]
-            assert end == 'ran' and (w / 'upload-1080p.mp4').exists() and 'cloud tail: NOTE' in out and len(W.api.launched) == 1 and r['state'] == 'open' and not W.rows('ACTUAL'), (odd, end, out[-900:], r)
+            assert r['state'] == 'open' and not W.rows('ACTUAL') and [y.get('pid') for y in r.get('waiters') or []] == [os.getpid()], (odd, r)
 
 
 # one rule for what a run does, asked with every kind of reply about the result and every state of this key's records
@@ -2460,6 +2479,9 @@ def test_render_video_checks_the_narration_and_stops_before_anything_is_launched
 
 def test_the_tail_job_sets_up_only_and_runs_the_commit_s_own_code():
     s = (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text(); compile(s, 'run_tail', 'exec')
+    head = s[s.index("with open(log, 'w') as out:"):s.index('    def sh(cmd, **k):')]; log = pathlib.Path(tempfile.mkdtemp()) / 'tail.log'      # the log's first line, run as it stands: a job that dies in its setup is still known by it
+    exec(head + '    pass\n', dict(log=log, os=types.SimpleNamespace(environ={'RUN': 'run-7'})))
+    assert log.read_text() == 'TAIL: run run-7\n', log.read_text()
     assert "cloud_tail.py'), 'job'" in s and 'git checkout -q {COMMIT}' in s and "put([(log, 'tail.log'), (W / 'result.json', 'result.json')])" in s and s.index('if rc:\n    put([(log') < s.index("(W / 'result.json', 'result.json')])")
 
 
