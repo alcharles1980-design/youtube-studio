@@ -440,7 +440,7 @@ def test_again_of_the_suite_is_narrow_and_once():
     broke = '  run t left no result.\nSUITE NO VERDICT: x'
     def run(codes_text, *a, **other):
         H = Hub(**dict(GOOD, **other)); asked = []
-        def suite(api, o): asked.append(o.again); code, text = codes_text; print(text); return code
+        def suite(api, o): asked.append(o.again); code, text = codes_text; o.outcomes['suite-1of8'] = cc.outcome('COMPLETED', None, []); print(text); return code
         with patched(H, suite_in_shards=suite), H.on(), patched(g, POLL=0.3), contextlib.redirect_stdout(io.StringIO()) as buf: code = g.main([H.sha, *a], api=object())
         return code, asked, buf.getvalue()
     code, asked, out = run((1, broke), '--wait', '0', '--again')
@@ -593,9 +593,9 @@ def test_what_is_a_failed_suite():
     ok = [dict(name='s', ok=True, failing=[], seconds=1)]
     expect(code(error='x', steps=ok) == 2, 'a shard that broke with no red step has no verdict')
     expect(code(error='x', steps=None) == 2, 'also with no step list at all')
-    expect(code() == 1, 'a shard that is not ok and did not break is a failure')
+    expect(code() == 2, 'a shard that is not ok and names no red test has no verdict')
     red = [dict(name='s', ok=False, failing=[], seconds=1)]
-    expect(code(error='x', steps=red, ok=True) != 1, 'a shard that says it is ok is not counted as failed')
+    expect(code(error='x', steps=red, ok=True) == 1, 'a red step is a red test, whatever else the result says')
 
 
 def test_an_unreadable_record_and_the_lock():
@@ -624,12 +624,13 @@ def test_the_first_failure_is_the_one_kept():
 
 
 def test_the_suite_is_paid_again_only_when_asked_and_broken():
-    for text, flag, want in (('  run t left no result.\nSUITE NO VERDICT: x', (), [False]), ('SUITE NO VERDICT: a job is still open', ('--again',), [False]),
-                             ('NO VERDICT (setup failed: apt)\nSUITE NO VERDICT: x', ('--again',), [False, True])):
+    broke, pending = cc.outcome('ERROR', None, []), cc.outcome('COMPLETED', cc.UNFETCHED, None)
+    for seen, flag, want in ((broke, (), [False]), (pending, ('--again',), [False]), (None, ('--again',), [False]), (broke, ('--again',), [False, True])):
         H = Hub(**GOOD); asked = []
-        def suite(api, o): asked.append(o.again); print(text); return 2
+        def suite(api, o):
+            asked.append(o.again); o.outcomes.update({'suite-1of8': seen} if seen else {}); print('SUITE NO VERDICT: x'); return 2
         with patched(H, suite_in_shards=suite): H.gate(*flag)
-        expect(asked == want, f'{text[:30]!r} {flag}: asked {asked}')
+        expect(asked == want, f'{seen and seen.state} {flag}: asked {asked}')
 
 
 def test_a_refusal_keeps_its_reason_over_polls():
@@ -687,7 +688,7 @@ def test_a_refused_second_try_keeps_a_job_that_may_exist():
 def test_the_answer_of_a_file_over_tries():
     job = lambda c: dict(check=c, part=dict(files=['t']))
     good = dict(steps=ten('t')); bad = dict(steps=steps('t', [True] * 9 + [False])); few = dict(steps=ten('t')[:3])
-    R = lambda **res: g.file_results(['t'], [job(c) for c in res], res, {}, 10)[0][0]
+    R = lambda **res: g.file_results(['t'], [job(c) for c in res], {c: types.SimpleNamespace(result=r) for c, r in res.items()}, {}, 10)[0][0]
     expect((R(a=good, b=bad), R(a=bad, b=good), R(a=few, b=good), R(a=good, b=few), R(a=few, b={})) == ('FLAKY', 'FLAKY', 'ok', 'ok', 'NO VERDICT'),
            f'a failure in any try, else ten green in one try, else the last: {(R(a=good, b=bad), R(a=bad, b=good), R(a=few, b=good), R(a=good, b=few), R(a=few, b={}))}')
 

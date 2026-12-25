@@ -9,8 +9,10 @@
   c  forced failures of outside calls, e  fresh clone, f  static rules: not built
 
 Exit, as cloud_checks.py: 0 passed, 1 failed, 2 no verdict, 3 still running: run the SAME command again (it only polls; nothing is launched twice).
---again pays on purpose for a job that broke and left no verdict: part d gets NEW jobs for just the files left over (the suite, as in cloud_checks.py: every shard).
-What has failed stays failed: it is written into the run record, and no later run takes it away.
+What a job's end means is cloud_checks.outcome(), for the suite and the ten runs alike. --again pays on purpose for a job that broke and left no verdict, and only for that: part d
+gets NEW jobs for just the files left over, the suite launches just the broken shards again. A finished job whose result cannot be fetched is pending: run the same command
+again; nothing pays for it twice.
+What has failed stays failed, also when seen only in a job log: it is written into the run record, and no later run takes it away.
 The first run of a commit writes its run record (in the git folder, ys_gate_runs/<commit>.json): everything that decides a launch (base, changed files, CI setup, job program
 with its sha256, machine type, limits, image, boot line, and every job with its key). Every later run uses it, so neither a merge to main nor a later edit of the program, its
 limits or this file launches or pays for anything again. A fresh clone has no record: it plans anew, adopts the jobs whose keys match, and takes the newest job of a key by
@@ -26,6 +28,7 @@ REPEAT = 10            # part d: runs of each added or changed test file
 SLOW_S = 300           # part d: a single run longer than this, on the job's machine (2 to 3 times slower than GitHub's), is SLOW
 MAX_JOBS = 16          # machines part d may use
 AGAIN_MAX = 3          # how often --again adds new jobs for what has no verdict
+BAD = ('SLOW', 'FLAKY', 'FAILS', 'RED')      # the answers about a test file that fail the commit
 NOT_BUILT = (('b', 'not built in this change (guard table: change request 173)'), ('c', 'not built: forced failures of outside calls'), ('e', 'not built: fresh clone'), ('f', 'not built: static rules'))
 FLAVOR = 'cpu-upgrade'      # the machine of every job of the gate
 STATE = {0: 'PASS', 1: 'FAIL', 2: 'NO VERDICT', 3: 'RUNNING'}
@@ -149,43 +152,64 @@ def launch(api, ctx, letter, jobs):
         except Exception as e: return f"{j['check']} and any job after it: {type(e).__name__}: {str(e)[:160]} (it may exist; run the same command again: a job that exists is adopted)"
 
 
+def note_reds(ctx, jobs, judged):
+    """part d: a red or slow run SEEN, in a result or only in a job log, goes into the run record at once, under its file"""
+    found = {}
+    for j in jobs:
+        x = judged.get(j['check'])
+        if x is None or not x.red: continue
+        files = j['part']['files']
+        for f in files:
+            if x.result is not None:
+                end, line = judge_repeat(f, x.result.get('steps') or [], ctx['times'])
+                if end in BAD: found.setdefault(f, [end, line])
+                continue
+            seen = [(name, rc, failing) for name, rc, failing in x.red if name.rpartition(' #')[0] == f or name.rpartition(' #')[0] not in files]      # a line too cut to name a file counts for each of them
+            if seen:
+                end = 'SLOW' if any(rc is None for _, rc, _ in seen) else 'RED'
+                found.setdefault(f, [end, f"{end} {f}: seen in the job log of {j['check']}, which gave no result: {'; '.join(f'{n}: {(l or [rc])[-1]}' for n, rc, l in seen[:2])[:300]}"])
+    remember(ctx, 'd', found)
+
+
 def gather(api, sha, ctx, jobs):
-    """-> ({check: result}, [check still running], [why a job gave no result]). Of a job whose setup or program broke, only what had already failed is kept: that stands."""
-    results, running, broken = {}, [], []
+    """-> ({check: outcome of an ended job}, [check still running], [why a job gave no verdict]). The last list names the pending ones first: those are never paid for again."""
+    judged, running, pending, broken = {}, [], [], []
     for j in jobs:
         check = j['check']
         if check not in ctx['recs']: continue
         done = cc.wait(api, ctx['recs'][check], 0)
         if done is None: running.append(check); continue
-        try: res = cc.collect(api, done, check, sha)[0]
-        except cc.NoVerdict as e: broken.append(f'{check}: {str(e).splitlines()[0][:200]}'); continue
-        if res.get('error'):
-            broken.append(f"{check}: {res['error']}")
-            res = dict(res, steps=[s for s in res.get('steps') or [] if not s['ok']])
-        results[check] = res
-    return results, running, broken
+        x = judged[check] = cc.judge(api, done, check, sha)
+        if x.state == 'PENDING': pending.append(f'{check}: result pending, {x.why}: run the same command again (nothing is launched)')
+        elif x.result is None: broken.append(f"{check}: {x.said.splitlines()[0][:200] if x.said else x.why}" + ('; the job log is unclear' if 'unclear' in x.why else ''))
+        elif x.result.get('error'):
+            broken.append(f"{check}: {x.result['error']}")
+            x.result = dict(x.result, steps=[s for s in x.result.get('steps') or [] if not s['ok']])      # of a job that broke, only what had already failed counts
+        elif x.state == 'NONE': broken.append(f'{check}: {x.why}')
+    if jobs and jobs[0]['mode'] == 'repeat': note_reds(ctx, jobs, judged)
+    return judged, running, pending + broken
 
 
 def run_jobs(api, o, ctx, letter, plan, retry):
-    """plan() -> the jobs of the first try, made once and recorded. Launch or adopt, collect. With --again, what has no verdict (retry(results) -> what is left, and the jobs for
-    it) gets NEW jobs of their own names, added to the record before the launch: an earlier run is never launched again and never replaced."""
+    """plan() -> the jobs of the first try, made once and recorded. Launch or adopt, collect. With --again, what has no verdict (retry(judged) -> the jobs for what is left)
+    gets NEW jobs of their own names, added to the record before the launch: an earlier run is never launched again and never replaced."""
     if letter not in ctx['jobs']:
         jobs = plan()
         update(ctx, lambda p: p['jobs'].setdefault(letter, jobs))
     jobs = ctx['jobs'][letter]
     why = launch(api, ctx, letter, jobs)
-    results, running, broken = gather(api, ctx['sha'], ctx, jobs)
+    judged, running, broken = gather(api, ctx['sha'], ctx, jobs)
     if o.again and letter not in ctx['again'] and not running and not why:
         round_ = 1 + max((j['round'] for j in jobs), default=0)
-        new = retry(results, round_)
+        new = retry(judged, round_)
         if new and round_ > AGAIN_MAX: broken.insert(0, f'NO VERDICT after {AGAIN_MAX} more tries: another --again launches nothing. Fix the cause in a new commit.')
         elif new:
             ctx['again'].add(letter); afford(api, letter, new)
             update(ctx, lambda p: p['jobs'][letter].extend(j for j in new if j['check'] not in {x['check'] for x in p['jobs'][letter]}))
             why = launch(api, ctx, letter, new); jobs = ctx['jobs'][letter]
-            results, running, broken = gather(api, ctx['sha'], ctx, jobs)
+            judged, running, broken = gather(api, ctx['sha'], ctx, jobs)
     if why: broken.append(why)
-    return jobs, results, running, broken
+    return jobs, judged, running, broken
 
 
 def mine(sha, prefix):
@@ -193,10 +217,19 @@ def mine(sha, prefix):
 
 
 def money(sha, prefix):
-    """-> (estimate, actual so far, jobs, is a cost still to come) of this commit's jobs whose check name starts with prefix: every run record but one that says no job was made
-    (NEVER_LAUNCHED), so what a human abandoned is counted as the ledger counts it"""
-    rs = [r for r in mine(sha, prefix) if r.get('stage') != 'NEVER_LAUNCHED']
-    return round(sum(r['est'] for r in rs), 4), round(sum(r.get('actual_usd') or 0 for r in rs), 4), len(rs), any(r.get('actual_usd') is None for r in rs)
+    """-> (estimate, actual so far, jobs, is a cost still to come) of this commit's jobs whose check name starts with prefix, from the ledger's rows wherever they are (this
+    work copy's, the launching ones', rows committed by an earlier session) and, for a run with no row there, from its record. Left out: only a job that was never made."""
+    recs = {r.get('tag') or f'record {i}': r for i, r in enumerate(mine(sha, prefix))}
+    rows = cc.booked([cc.ROOT / 'sessions/costs.csv', *[paidjob.ledger(r) for r in recs.values() if r.get('root')]])
+    made = re.compile(rf'ESTIMATE \({re.escape(prefix)}[^ ;]* of commit {sha[:12]}\b')
+    tags = dict.fromkeys([*recs, *[t for (t, kind), (_, text) in rows.items() if kind == 'ESTIMATE' and made.search(text)]])
+    est = act = 0.0; jobs = 0; owed = False
+    for t in tags:
+        r = recs.get(t) or {}; a = rows.get((t, 'ACTUAL'))
+        if r.get('stage') == 'NEVER_LAUNCHED' or (a and 'NEVER_LAUNCHED' in a[1]): continue
+        e = rows.get((t, 'ESTIMATE')); cost = a[0] if a else r.get('actual_usd')
+        jobs += 1; est += e[0] if e else r.get('est') or 0; act += cost or 0; owed = owed or cost is None
+    return round(est, 4), round(act, 4), jobs, owed
 
 
 def live(api, sha, prefix):
@@ -214,10 +247,10 @@ def live(api, sha, prefix):
     return out
 
 
-def part(letter, what, state, detail, seconds=None): return dict(part=letter, what=what, state=state, detail=detail, seconds=seconds)
+def part(letter, what, state, detail, seconds=None, pending=False): return dict(part=letter, what=what, state=state, detail=detail, seconds=seconds, pending=pending)
 
 
-def slowest(results): return max((r.get('seconds') or 0 for r in results.values()), default=None)
+def slowest(judged): return max((x.result.get('seconds') or 0 for x in judged.values() if x.result is not None), default=None)
 
 
 def some(items, n): return '; '.join(items[:n]) + (f'; and {len(items) - n} more' if len(items) > n else '')
@@ -225,12 +258,15 @@ def some(items, n): return '; '.join(items[:n]) + (f'; and {len(items) - n} more
 
 # ---------- part a: the suite ----------
 def suite_once(api, o, ctx, again):
+    """-> (exit code, its text, {check: outcome}); again: the shards that broke, and only those, are launched again"""
     buf = io.StringIO()
-    args = types.SimpleNamespace(commit=ctx['sha'], wait=0, again=again, timeout=0, flavor=ctx['flavor'], shards=0, source=ctx['source'], jobs=ctx['jobs'].get('a'))
+    args = types.SimpleNamespace(commit=ctx['sha'], wait=0, again=again, timeout=0, flavor=ctx['flavor'], shards=0, source=ctx['source'], jobs=ctx['jobs'].get('a'), outcomes={}, relaunch=lambda x: x.state == 'NONE')
     try:
         with contextlib.redirect_stdout(buf): code = cc.suite_in_shards(api, args)
-    finally: (ctx['out'] / 'suite.txt').write_text(buf.getvalue())      # also what it said before a refusal part-way
-    return code, buf.getvalue()
+    finally:      # also what it said, and the red it saw, before a refusal part-way
+        (ctx['out'] / 'suite.txt').write_text(buf.getvalue())
+        remember(ctx, 'a', {check: f'{check}: {cc.red_line(x)}' for check, x in args.outcomes.items() if x.state == 'RED'})
+    return code, buf.getvalue(), args.outcomes
 
 
 def part_suite(api, o, ctx):
@@ -239,25 +275,30 @@ def part_suite(api, o, ctx):
         jobs = [job_of(api, ctx, j['check'], j['mode'], j['part'], j['key_part'], cc.TIMEOUT['shard']) for j in cc.shard_jobs(ctx['sha'], SUITE_JOBS)]
         update(ctx, lambda p: p['jobs'].setdefault('a', jobs))
     try:
-        code, text = suite_once(api, o, ctx, False)
-        if code == 2 and o.again and 'a' not in ctx['again'] and ('left no result' in text or 'NO VERDICT (setup failed' in text):
-            ctx['again'].add('a'); code, text = suite_once(api, o, ctx, True)      # as `cloud_checks.py suite --again`: every shard of the suite is paid again
+        code, text, seen = suite_once(api, o, ctx, False)
+        if code == 2 and o.again and 'a' not in ctx['again'] and any(x.state == 'NONE' for x in seen.values()):
+            ctx['again'].add('a'); code, text, seen = suite_once(api, o, ctx, True)
     except (cc.NoVerdict, paidjob.Stop) as e:
         ctx['refused']['a'] = said(e)[:600]; raise cc.NoVerdict(said(e))
-    last = (text.splitlines() or [''])[-1][:200]
+    last = (text.splitlines() or [''])[-1][:400]
     if code == 1: remember(ctx, 'a', {'suite': last})
-    red = ctx['failed'].get('a', {}).get('suite')
-    if red and code != 3: code, last = 1, red if code == 1 else f'an earlier run of this commit was red, and that stands: {red}'
+    red = ctx['failed'].get('a', {})
+    named = some([v for k, v in red.items() if k != 'suite'], 3)
+    if red and code != 3:
+        line = red.get('suite') or ''
+        if code != 1: line = 'an earlier run of this commit was red, and that stands: ' + line
+        code, last = 1, line + (f'; red: {named}' if named and named[:80] not in line else '')
+    elif red: last += f'; already red: {named}'
     f = cc.ROOT / 'WORK/cloud_checks/checks' / ctx['sha'] / 'suite/result.json'
     secs = json.loads(f.read_text()).get('slowest_job_seconds') if code != 3 and f.exists() else None
-    return part('a', 'full test suite', STATE[code], last, secs)
+    return part('a', 'full test suite', STATE[code], last, secs, any(x.state == 'PENDING' for x in seen.values()))
 
 
 # ---------- part d: new and changed tests, ten times ----------
 def judge_repeat(f, steps, times_wanted=REPEAT):
     """the runs of one test file -> (verdict, line). A red or stopped run is a failure however few runs there are; ok only when all `times_wanted` ran and passed (the number the run record fixed). A run cut by the end
-    of its job is no run."""
-    mine_ = [s for s in steps if s['name'].rpartition(' #')[0] == f and not s.get('cut')]; secs = [s['seconds'] for s in mine_]
+    of its job, or one that was killed, is no run."""
+    mine_ = [s for s in steps if s['name'].rpartition(' #')[0] == f and not s.get('cut') and not s.get('none')]; secs = [s['seconds'] for s in mine_]
     times = f'{len(mine_)} runs, {min(secs):.0f} / {statistics.median(secs):.0f} / {max(secs):.0f} s (fastest / median / slowest)' if mine_ else 'no run'
     red = sum(not s['ok'] for s in mine_)
     end = 'SLOW' if any(s['rc'] is None for s in mine_) else ('FLAKY' if red < len(mine_) else 'FAILS') if red else 'NO VERDICT' if len(mine_) != times_wanted else 'ok'
@@ -275,13 +316,14 @@ def runs_nothing(sha, f):
     return bool(re.search(r'(?m)^def test_\w+\(', text)) and '__main__' not in text
 
 
-def file_results(tests, jobs, results, failed, times):
+def file_results(tests, jobs, judged, failed, times):
     """[(verdict, line)] per file, each job's runs judged by themselves: a failure in any try stands, else ten green runs in one try"""
     out = []
     for f in tests:
-        each = [judge_repeat(f, (results.get(j['check']) or {}).get('steps') or [], times) for j in jobs if f in j['part']['files']]
+        steps_of = lambda x: (x.result.get('steps') or []) if x is not None and x.result is not None else []
+        each = [judge_repeat(f, steps_of(judged.get(j['check'])), times) for j in jobs if f in j['part']['files']]
         kept = failed.get(f)
-        out.append(tuple(kept) if kept else next((e for e in each if e[0] not in ('ok', 'NO VERDICT')), None) or next((e for e in each if e[0] == 'ok'), None) or each[-1])      # every file is in a job of the first try
+        out.append(tuple(kept) if kept else next((e for e in each if e[0] in BAD), None) or next((e for e in each if e[0] == 'ok'), None) or each[-1])      # every file is in a job of the first try
     return out
 
 
@@ -292,20 +334,21 @@ def part_repeat(api, o, ctx):
     empty = [f'NOTHING RAN {f}: it defines test_ functions and has no `if __name__ == "__main__":` runner' for f in quiet]
     tests = [f for f in tests if f not in quiet]
     if not tests and not empty: return part('d', what, 'PASS', note[0] if note else 'the diff adds or changes no test file')
-    ends_of = lambda jobs, results: file_results(tests, jobs, results, ctx['failed'].get('d', {}), ctx['times'])
+    ends_of = lambda jobs, judged: file_results(tests, jobs, judged, ctx['failed'].get('d', {}), ctx['times'])
+    waiting = lambda jobs, judged: {f for j in jobs if j['check'] in judged and judged[j['check']].state == 'PENDING' for f in j['part']['files']}
 
-    def retry(results, round_):
-        left = [f for f, (e, _) in zip(tests, ends_of(ctx['jobs']['d'], results)) if e == 'NO VERDICT']
+    def retry(judged, round_):
+        jobs = ctx['jobs']['d']; pending = waiting(jobs, judged)      # a pending file is never paid for again
+        left = [f for f, (e, _) in zip(tests, ends_of(jobs, judged)) if e == 'NO VERDICT' and f not in pending]
         return repeat_jobs(api, ctx, left, round_)      # no file left = no job
-    jobs, results, running, broken = run_jobs(api, o, ctx, 'd', lambda: repeat_jobs(api, ctx, tests, 0), retry)
-    ends = ends_of(jobs, results)
-    remember(ctx, 'd', {f: [e, l] for f, (e, l) in zip(tests, ends) if e in ('SLOW', 'FLAKY', 'FAILS')})
-    if running: return part('d', what, 'RUNNING', '; '.join([f'{len(running)} of {len(jobs)} jobs still running ({some(running, 6)})', *broken[-1:]]))
+    jobs, judged, running, broken = run_jobs(api, o, ctx, 'd', lambda: repeat_jobs(api, ctx, tests, 0), retry)
+    ends = ends_of(jobs, judged); pending = any(x.state == 'PENDING' for x in judged.values())
+    if running: return part('d', what, 'RUNNING', '; '.join([f'{len(running)} of {len(jobs)} jobs still running ({some(running, 6)})', *broken[-1:]]), pending=pending)
     (ctx['out'] / 'repeat.txt').write_text('\n'.join([l for _, l in ends] + empty + note) + '\n')
-    bad = [l for e, l in ends if e in ('SLOW', 'FLAKY', 'FAILS')] + empty; unknown = [l for e, l in ends if e == 'NO VERDICT']
+    bad = [l for e, l in ends if e in BAD] + empty; unknown = [l for e, l in ends if e == 'NO VERDICT']
     if unknown: unknown += broken
     state = 'FAIL' if bad else 'NO VERDICT' if unknown else 'PASS'
-    return part('d', what, state, '; '.join([x for x in [some(bad + unknown, 4)] if x] + note) or f"all {len(tests)} files green {ctx['times']} times; times: {ctx['out'] / 'repeat.txt'}", slowest(results))
+    return part('d', what, state, '; '.join([x for x in [some(bad + unknown, 4)] if x] + note) or f"all {len(tests)} files green {ctx['times']} times; times: {ctx['out'] / 'repeat.txt'}", slowest(judged), pending)
 
 
 # name prefix of each part's jobs in the run records, and the part. A part not built yet (b, c, e, f) is one more function(api, o, ctx) -> part(...) added here.
@@ -339,7 +382,9 @@ def report(ctx, parts):
         print(f"  {p['part']}  {p['state']:<10} {t:>9}  est ${e:.4f}  actual ${a:.4f}  {n:>2} jobs  {p['what']}: {p['detail']}")
     for letter, why in NOT_BUILT: print(f'  {letter}  {why}')
     print(f"  cost: estimated ${est:.4f}, actual {'so far ' if pending else ''}${act:.4f}; files: {ctx['out']}")
-    if code == 2: print(f"  NO VERDICT: once the cause is fixed, python3 pipeline/cloud_gate.py {ctx['sha']} --again launches again only what broke and left no verdict (the suite: every shard)")
+    if code == 2:
+        if any(p.get('pending') for p in parts): print(f"  NO VERDICT: a finished job's result cannot be read yet: python3 pipeline/cloud_gate.py {ctx['sha']} (without --again); nothing is launched for it")
+        print(f"  NO VERDICT: once the cause is fixed, python3 pipeline/cloud_gate.py {ctx['sha']} --again launches again only what broke and left no verdict, never a pending job")
     if code == 3: print('  STILL RUNNING: run the same command again (without --again); it only polls, nothing is launched twice.')
     (ctx['out'] / 'gate.json').write_text(json.dumps(dict(commit=ctx['sha'], base=ctx['base'], verdict=STATE[code], est_usd=round(est, 4), actual_usd=round(act, 4), parts=parts), indent=1))
     return code

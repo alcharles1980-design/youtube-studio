@@ -1,9 +1,9 @@
 """pipeline/cloudjobs/run_check.py's repeat job (the cloud gate's part d), on scratch repos. NOTHING IS LAUNCHED AND NOTHING IS SPENT.
 Run: python3 tests/test_cloud_job.py"""
-import importlib.util, json, os, time
+import contextlib, importlib.util, io, json, os, time, types
 import cloud_gate_fixture as fx      # first: it puts pipeline/ on the path
 from cloud_gate_fixture import ROOT, expect, git, tmp
-import cloud_checks as cc
+import cloud_checks as cc, paidjob
 
 
 # ---------- the job side: pipeline/cloudjobs/run_check.py ----------
@@ -62,6 +62,43 @@ def test_the_job_keeps_and_marks_the_right_runs():
     m.run_repeat(run, r, dict(files=['tests/q.py'], times=1, limit=60))
     run.deadline = time.time() + 4; m.run_repeat(run, r, dict(files=['tests/q.py'], times=1, limit=60))
     expect([(s['rc'], 'cut' in s) for s in run.steps] == [(None, False), (0, False), (0, False)], f'a run over its own limit, or ended well near the job\'s end, is not a cut one: {run.steps}')
+
+
+def shard(ci_setup=None, test='true', timeout=900):
+    """the runner's shard mode on the real scripts/repo_ci.sh -> (result, the job's log)"""
+    m = runner(); d, r = job_repo(); (r / 'scripts').mkdir()
+    for f in ('scripts/repo_ci.sh', 'scripts/adapter.py'): (r / f).write_text((ROOT / f).read_text())
+    team = (ROOT / '.agent-team.yaml').read_text(); a, b = team.index('\nci_setup:') + 1, team.index('\ntest:')
+    rest = team[b:].split('\n', 2)[2]
+    (r / '.agent-team.yaml').write_text(team[:a] + 'ci_setup: ' + json.dumps(ci_setup or 'true') + '\ntest: ' + json.dumps(test) + '\n' + rest)
+    git(r, 'add', '-A'); git(r, 'commit', '-qm', 'y')
+    real = m.Run.must; m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else ''
+    m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append((json.loads((work / 'result.json').read_text()), (work / 'log.txt').read_text().split('\n')))
+    spec = dict(tag='job-tag-7', key='k', commit=git(r, 'rev-parse', 'HEAD'), branch='main', url=str(r), check='suite-2of2', mode='shard', run='bash scripts/repo_ci.sh', shard=1, of=1, setup=[], image='i', timeout=timeout, work=str(d / 'w'))
+    old = dict(os.environ)
+    try: os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake'); m.main()
+    finally: os.environ.clear(); os.environ.update(old)
+    return sent[0]
+
+
+def suite_code(res):
+    """what cloud_checks' suite makes of this one shard -> its exit code"""
+    with fx.patched(cc, pushed_commit=lambda c: ('s' * 40, 'b', 'u'), launch_shards=lambda *a: [({'tag': res['tag'], 'stage': 'COMPLETED', 'job_id': 'j'}, 'suite-2of2')], wait=lambda a, rec, s: rec,
+                    collect=lambda *a: (res, tmp('ys_gatejob_')), files_at=lambda s: [], ROOT=tmp('ys_gatejob_')), fx.patched(paidjob, find=lambda **k: None), contextlib.redirect_stdout(io.StringIO()):
+        return cc.suite_in_shards(None, types.SimpleNamespace(commit='HEAD', wait=0, again=False))
+
+
+def reds(log): return [l for l in log if l.startswith('YS-RED job-tag-7 ')]
+
+
+def test_setup_that_fails_is_no_red_test():
+    for label, kv in (('apt fails inside repo_ci.sh', dict(ci_setup='echo "E: Failed to fetch"; exit 100')), ('the job ends during setup', dict(ci_setup='sleep 30', timeout=183)),
+                      ('the job ends during the tests', dict(test='sleep 30', timeout=183)), ('the test run is killed', dict(test='kill -9 $$'))):
+        res, log = shard(**kv)
+        expect(suite_code(res) == 2 and not res['ok'] and not reds(log), f'{label}: no verdict, never a red test: {res["steps"]} {reds(log)}')
+    res, log = shard(test='echo "tests/test_a.py fails (exit 1)"; echo "tests run (1): test_a.py"; false')
+    expect(suite_code(res) == 1 and len(reds(log)) == 1 and 'test_a.py fails' in reds(log)[0], f'a red test is red, and the log says so: {res["steps"]} {reds(log)}')
+    expect(any('test_a.py fails' in line for _, _, lines in cc.log_reds(log, 'job-tag-7') for line in lines), 'the gate reads that line back from the log')
 
 
 if __name__ == '__main__': fx.main(globals(), "the repeat job of the gate (ten runs, cut runs, the mode)")

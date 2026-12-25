@@ -137,6 +137,7 @@ def test_result_parsing():
     expect(rc == 1 and 'FAIL:' in out and 'AssertionError: the planted failure' in out and 'tests/test_a.py' in out, f'a failing check: rc {rc}: {out[-800:]}')
     R = Repo(); R.set('result', 'setup'); rc, out = R.tests(); expect(rc == 2 and 'NO VERDICT' in out and 'apt failed' in out, f'a broken setup is no verdict: rc {rc}: {out[-500:]}')
     R = Repo(); R.set('result', 'down'); rc, out = R.tests(); expect(rc == 2 and R.records()[0]['state'] == 'open', f'a failed download leaves the run open: rc {rc}: {out[-500:]}')
+    rc, out = R.tests('--again'); expect(rc == 2 and len(R.jobs()) == 1 and 'nothing is launched' in out, f'a finished job whose result cannot be fetched is not paid again: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
     R.set('result', 'pass'); rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'and the next call fetches it: rc {rc}')
     R = Repo(); R.set('stage', 'ERROR'); R.set('result', 'none'); rc, out = R.tests()
     expect(rc == 2 and 'ran out of memory' in out, f'a dead job shows its log tail: rc {rc}: {out[-500:]}')
@@ -398,6 +399,7 @@ def test_suite_in_shards_launches_once_and_adds_up():
     for word, name, say in (('lose', 'tests/test_x3.py', 'ran in NO shard'), ('twice', 'tests/test_x3.py', 'ran in ')):
         R = shard_repo(); R.set(word, name); rc, out = R.run('suite'); expect(rc == 2 and say in out and 'SUITE PASS' not in out, f'{word}: files that do not add up are never a pass: rc {rc}: {out[-800:]}')
     R = shard_repo(); R.set('result', 'fail'); rc, out = R.run('suite'); expect(rc == 1 and 'SUITE FAIL' in out, f'one failing shard fails the suite: rc {rc}: {out[-500:]}')
+    R = shard_repo(); R.set('result', 'down'); R.run('suite'); rc, out = R.run('suite', '--again'); expect(rc == 2 and len(R.jobs()) == 8 and 'nothing is launched' in out, f'results that cannot be fetched: --again pays nothing: rc {rc}, {len(R.jobs())}: {out[-500:]}')
     R = shard_repo(); rc, out = R.run('suite', '--timeout', '14400'); expect(rc == 2 and '$0.50' in out and not R.jobs(), f'the cap is on the sum of shards, before the first launch: rc {rc}, {len(R.jobs())}: {out[-300:]}')
     R = shard_repo(); rc, out = R.run('suite', '--shards', '3'); expect(rc == 2 and not R.jobs(), f'too few shards: rc {rc}')
     R = shard_repo(); rc, out = R.run('suite', '--shards', '4'); expect(rc == 0 and len(R.jobs()) == 4, f'--shards 4 is 3 test shards: rc {rc}, {len(R.jobs())}: {out[-500:]}')

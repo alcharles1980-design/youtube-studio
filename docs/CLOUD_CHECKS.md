@@ -9,7 +9,9 @@ python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py    some test files
 python3 pipeline/cloud_checks.py pictures content/<folder>      media fetch, pictures pack, note / OCR / legibility checks
   --commit REF (default HEAD)   --wait S (default 480)   --again   --timeout S   --flavor F (default cpu-upgrade)
 ```
-Exit codes: **0** passed · **1** the check failed · **2** no verdict (refused, or the job broke) · **3** still running: run the same command again. It never launches a second job for the same check.
+Exit codes: **0** passed · **1** the check failed · **2** no verdict (refused, the job broke, or its result cannot be fetched now) · **3** still running: run the same command again. It never launches a second job for the same check.
+
+What a job's end means (`cloud_checks.outcome()`, shared with the cloud gate, table in `docs/CLOUD_GATE.md`): a red test seen in the result **or in the job log** is FAIL (1), also when the job then lost its result; setup that failed, a job stopped at its deadline or killed is NO VERDICT (2), not FAIL; a result that cannot be fetched is pending (2) and `--again` does not pay for that job. `--again` launches again only a job that had already ended before the call.
 
 One verdict for a commit before review (this suite, changed tests ten times): `python3 pipeline/cloud_gate.py <commit>`, `docs/CLOUD_GATE.md`.
 

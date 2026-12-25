@@ -36,7 +36,7 @@ PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(
 
 class Run:
     def __init__(self, work, deadline, env):
-        self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []; self.user = None
+        self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []; self.user = None; self.tag = ''
 
     def say(self, text):
         print(text, flush=True); self.log.write(text + '\n'); self.log.flush()
@@ -65,12 +65,30 @@ class Run:
         if rc != 0: raise RuntimeError(f'setup step failed (exit {rc}): {cmd if isinstance(cmd, str) else " ".join(cmd)}'[:300])
         return out
 
-    def step(self, name, cmd, cwd, limit=None, env=None, failing=None):
-        """one check: recorded with its verdict and the lines that say why"""
-        t0 = time.time(); rc, out = self.sh(cmd, cwd=cwd, limit=limit, env=env, user=self.user); ok = rc == 0
+    def step(self, name, cmd, cwd, limit=None, env=None, failing=None, repo_check=False):
+        """one check: recorded with its verdict and the lines that say why. A step that did not end by the check's own answer is marked `none` (no verdict, never a red test):
+        stopped by the job's own end (also `cut`), killed (out of memory), or, for CI's repo check, ended in repo_ci.sh's setup before any test. A red one is also printed as
+        a YS-RED line with this run's tag, so the gate still reads it from the job log when no result arrives."""
+        t0 = time.time(); left = self.deadline - t0; rc, out = self.sh(cmd, cwd=cwd, limit=limit, env=env, user=self.user); ok = rc == 0
         why = [] if ok else (failing or tail)(out)
         if rc is None: why = why + [f'STOPPED: no result inside the time limit ({time.time() - t0:.0f} s)']
-        self.steps.append(dict(name=name, rc=rc, ok=ok, seconds=round(time.time() - t0, 1), failing=why[:80])); return ok, out
+        none = None
+        if rc is None and (limit is None or left <= limit): none = "stopped at the job's deadline"
+        elif rc in (-9, 137): none = 'killed before it ended (out of memory?)'
+        elif not ok and repo_check and setup_only(out): none = 'setup failed: no test ran'
+        step = dict(name=name, rc=rc, ok=ok, seconds=round(time.time() - t0, 1), failing=why[:80])
+        if none:
+            step['none'] = none
+            if rc is None: step['cut'] = True
+        self.steps.append(step)
+        if not ok and not none: self.say(f'YS-RED {self.tag} ' + json.dumps([name, rc, [l[:200] for l in why[-5:]]]))
+        return ok, out
+
+
+def setup_only(out):
+    """did scripts/repo_ci.sh end inside its own setup? It says "repo_ci: setup" before it and names the test command after it"""
+    lines = out.split('\n')
+    return 'repo_ci: setup' in lines and not any(re.match(r'repo_ci: (?!setup$|FAIL )', l) for l in lines)
 
 
 def tail(out): return [l for l in out.rstrip().split('\n') if l.strip()][-30:]
@@ -99,12 +117,11 @@ def bash(cmd): return ['bash', '-e', '-c', cmd]      # a GitHub `run:` step with
 # ---------- the cloud gate's repeat job (pipeline/cloud_gate.py, docs/CLOUD_GATE.md) ----------
 def run_repeat(run, repo, spec):
     """each test file spec['times'] times, one run after the other. A run past spec['limit'] seconds is stopped (rc None): the gate reads that as SLOW. A run stopped by the
-    job's own end is marked `cut`, and none is started after it: the gate has no verdict for those."""
+    job's own end is marked `cut` (Run.step), and none is started after it: the gate has no verdict for those."""
     for f in spec['files']:
         for k in range(spec['times']):
             if run.deadline - time.time() < 1: return
             run.step(f'{f} #{k + 1}', ['python3', f], repo, limit=spec['limit'])
-            if run.steps[-1]['rc'] is None and run.deadline - time.time() < 5: run.steps[-1]['cut'] = True
 
 
 def ci_setup(run, spec, work, token_free_env):
@@ -134,7 +151,7 @@ def run_suite(run, repo, spec, work):
         else:
             check = re.search(CHECK_REPO_STEP, cmd)      # the repo check says what it ran and how long each file took
             env = dict(run.env, CHECK_REPO_SHARD_OUT=str(work / 'runner_temp/shard-all.json')) if check else None
-            run.step(cmd.split('\n')[0][:100], bash(cmd), repo, limit=None if check else CI_STEP_LIMIT, env=env, failing=repo_failures)
+            run.step(cmd.split('\n')[0][:100], bash(cmd), repo, limit=None if check else CI_STEP_LIMIT, env=env, failing=repo_failures, repo_check=bool(check))
     # the commits the branch adds to main (a commit already on main: what it brought in)
     p = subprocess.run(['git', '-c', 'safe.directory=*', 'merge-base', 'origin/main', spec['commit']], cwd=repo, capture_output=True, text=True)
     base = p.stdout.strip() if p.returncode == 0 else ''
@@ -147,7 +164,7 @@ def run_shard(run, repo, spec, work):
     """this job's share of the tests: CI's installs, then CI's own sharded step (spec['run'], from validate.yml at the commit) with the matrix number CI would give it"""
     for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
     env = dict(run.env, SHARD=str(spec['shard']), SHARDS=str(spec['of']))
-    run.step(f"tests/check_repo.py, shard {spec['shard']}/{spec['of']}", bash(spec['run']), repo, env=env, failing=repo_failures)
+    run.step(f"tests/check_repo.py, shard {spec['shard']}/{spec['of']}", bash(spec['run']), repo, env=env, failing=repo_failures, repo_check=True)
 
 
 def report_of(work, spec):
@@ -192,8 +209,9 @@ def versions(run):
 
 def main():
     t0 = time.time(); token = os.environ.pop('HF_TOKEN', '')
-    spec = json.loads(os.environ['SPEC']); work = pathlib.Path(spec.get('work', '/w')); work.mkdir(parents=True, exist_ok=True); repo = work / 'repo'
+    spec = json.loads(os.environ.pop('SPEC')); work = pathlib.Path(spec.get('work', '/w')); work.mkdir(parents=True, exist_ok=True); repo = work / 'repo'
     run = Run(work, t0 + spec['timeout'] - 180, dict(os.environ))      # 3 minutes are kept for the upload: a slow check still reports
+    run.tag = spec['tag']
     res = dict(tag=spec['tag'], key=spec['key'], commit=spec['commit'], check=spec['check'], image=spec['image'], error=None, missing=[])
     try:
         if spec['mode'] == 'pictures':

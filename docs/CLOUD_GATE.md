@@ -11,7 +11,7 @@ Exit codes, as `cloud_checks.py`: **0** passed · **1** failed · **2** no verdi
 | part | what | fails when |
 |---|---|---|
 | a | the full test suite: `cloud_checks.py`'s own suite, in 10 jobs (CI's other steps and 9 test shards: the slowest job is then the slowest single test file, about 20 minutes wall) | the suite fails |
-| d | every test file the diff adds or changes, 10 times each | a run fails some of the time (FLAKY) or always (FAILS), or one run takes over 300 s (SLOW) |
+| d | every test file the diff adds or changes, 10 times each | a run fails some of the time (FLAKY) or always (FAILS), one run takes over 300 s (SLOW), or a red run is seen only in the log of a job that left no result (RED) |
 | b | the guard-removal table | **not built in this change: change request 173** |
 | c, e, f | forced failures of outside calls, fresh clone, static rules | **not built** |
 
@@ -26,4 +26,19 @@ The first run of a commit writes `ys_gate_runs/<commit>.json` in the git folder 
 - Every job goes through `cloud_checks.launch_job`, so through `pipeline/paidjob.py`: kind `check`, the test line (`repo-checks`), an ESTIMATE and an ACTUAL row each, launch-once / adopt by key. Nothing depends on the local process: the same command picks every job up again.
 - Repeat job timeout 3600 s, at most 16 machines; suite shard 2700 s. A part whose worst case is over $0.50 is REFUSED: nothing of it is launched. A part that is refused (the money guard, the off switch, a cap) is NO VERDICT for that part; the other still runs. Jobs launched before a refusal stay known.
 - The report prints each part's time, estimate and actual cost and the total (abandoned launches included, as the ledger counts them); `WORK/cloud_gate/<commit>/gate.json` keeps it.
-- **`--again`** (once the cause is fixed; then poll without it), only for a job that broke and left no verdict: part d gets NEW jobs, with their own names, for only the files that have no verdict; earlier jobs are never launched again or replaced. After 3 tries it launches nothing more. For the suite, `--again` means what it means in `cloud_checks.py`: after a shard broke, every shard is paid again. `python3 pipeline/paidjob.py status` lists the records.
+- **`--again`** (once the cause is fixed; then poll without it), only for a job that broke and left no verdict: part d gets NEW jobs, with their own names, for only the files that have no verdict; earlier jobs are never launched again or replaced. After 3 tries it launches nothing more. The suite launches again only the shards that broke, once a call. `python3 pipeline/paidjob.py status` lists the records.
+- A fresh clone has no record of second tries: a plain run there reads the first tries only and may say NO VERDICT for a commit that is green elsewhere; `--again` adopts the second tries from the hub and pays nothing for them.
+- The actual cost is read from the ledger's ACTUAL rows of this commit, also rows committed by an earlier session.
+
+## What a job's end means
+One function decides it, `cloud_checks.outcome()`, for the suite and the ten runs alike:
+
+| what is known | verdict | paid again by `--again` |
+|---|---|---|
+| a red test anywhere: in the result, in the job log, or recorded earlier | **red**: stays red | never |
+| the job still runs | running | never |
+| its result (or, with no result, its job log) cannot be fetched now | **pending**: run the same command again | never |
+| a readable result, every step green | pass | never |
+| setup failed (clone, apt, pip, `repo_ci.sh`'s setup), the job stopped at its deadline, was killed (out of memory), cancelled or died; no result and no red line in the log | **no verdict**, never a red test; the message says when the log is unclear | yes, those jobs only |
+
+The job prints a `YS-RED <run tag> ...` line for every red step, which is how a red run is still seen when the result never arrives. A job killed in the middle of the repo check has printed nothing about its tests: no verdict.
