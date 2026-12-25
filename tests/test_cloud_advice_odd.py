@@ -166,7 +166,8 @@ def test_the_line_reader_places_every_line_or_says_it_cannot():
     lost = 'the reply to the launch was lost: run the same command again, it adopts the job (a job that has already failed is then tried once more: read its log first)'
     for line, want in ((lost, ['same']), ('  Run the same command again without --again.', ['plain']), ('No new run was started by this call: once that has shown where things stand, add --again for one.', ['add']),
                        ('fetch its results; to pay for it again on purpose add --again', ['add', 'plain']), ('Fix the cause, then add --again to launch a new one.', ['add']),
-                       ('PASS: tests-a of commit 0123abcd (job 1, 60 s in the job, $0.0100)', []), ('a line nobody wrote a rule for', ['unknown']), ('then retry it', ['unknown']),
+                       ('PASS: tests-a of commit 0123abcd (job 1, 60 s in the job, $0.0100)', []), ('run repochecks-check-20261224T000000-abcdef stays open: its ACTUAL row is not written yet (python3 pipeline/paidjob.py reconcile)', []),
+                       ('NOTE: this --again call started no new run for tests-a: the run already out had not ended when it asked, and what is shown is that run\'s result. Add --again for a new one.', ['add']), ('a line nobody wrote a rule for', ['unknown']), ('then retry it', ['unknown']),
                        ('add --again, or else run it again tomorrow', ['unknown', 'add']), ('Run the same command again, and after that again', ['unknown', 'same'])):
         got = [d for d, _ in T.advice(line)]; expect(got == want, f'{line!r}: {got}, not {want}')
 
