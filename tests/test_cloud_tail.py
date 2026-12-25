@@ -1014,6 +1014,93 @@ def test_deliver_and_the_prune_tool_read_the_list_through_the_one_reader_and_say
         assert rc == 1 and '1 files were deleted on the dataset' in out.getvalue() and 'NOT removed' in out.getvalue() and 'previews/old.mp4' in out.getvalue() and mj.read_text() == bad, (bad, rc, out.getvalue())
 
 
+def test_each_way_forward_a_new_stop_prints_is_followed_once():
+    """the builder's own sweep: every line of this round that tells the owner what to do next, done once as printed, to see that the stop is then gone"""
+    import runpy, huggingface_hub, deliver
+
+    def narrate(W, v, *args):
+        out = io.StringIO()
+        with Patched((huggingface_hub, 'HfApi', lambda: W.api), (C, 'throttled', lambda api: api), (sys, 'argv', ['cloud_tail.py', 'narration', str(v), *map(str, args)])), contextlib.redirect_stdout(out):
+            try: runpy.run_path(str(ROOT / 'pipeline/render/cloud_tail.py'), run_name='__main__'); end = ''
+            except SystemExit as e: end = str(e.code)
+        return end, out.getvalue()
+
+    class NotFound(Exception):
+        def __init__(self): super().__init__('404 Client Error: Not Found'); self.response = type('R', (), {'status_code': 404})()
+    # one 404 for a running job's stage: "run the same command again after that (a result it made meanwhile is fetched for $0), or pay again now on purpose with YS_TAIL_AGAIN=1 in front"
+    for way in ('its result came meanwhile', 'YS_TAIL_AGAIN=1'):
+        v, w, h, b = fixture()
+        with World(fail=True, stage='RUNNING') as W:
+            key = killed_after_launch(W, v, w, h, b); real = W.api.inspect_job; n = [0]
+
+            def once(**k):
+                n[0] += 1
+                if n[0] == 1: raise NotFound()
+                return real(**k)
+            W.api.inspect_job = once
+            with Patched((CT, '_sleep', lambda s: None)), contextlib.redirect_stdout(io.StringIO()):
+                try: CT.run(v, w, h, b, 'HEAD', api=W.api); end = 'ran'
+                except (CT.TailFailed, SystemExit) as e: end = str(getattr(e, 'code', None) or e)
+            assert 'a result it made meanwhile is fetched for $0' in end and 'YS_TAIL_AGAIN=1 in front' in end and len(W.api.launched) == 1, end
+            W.api.fail = False; W.api.stage = 'COMPLETED'
+            if way == 'its result came meanwhile':
+                W.api.run_job_body(key); res, out = W.run(v, w, h, b)
+                assert res['rc'] is not None and len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1, (way, len(W.api.launched), W.rows('ACTUAL'))
+            else:
+                with Patched((os, 'environ', dict(os.environ, YS_TAIL_AGAIN='1'))): res, out = W.run(v, w, h, b)
+                assert res['rc'] is not None and len(W.api.launched) == 2 and len(W.rows('ESTIMATE')) == 2 and len(W.rows('ACTUAL')) == 2, (way, len(W.api.launched))
+            assert not [r for r in paidjob.records('tail', v.name) if r['state'] == 'open']
+    # the master command after a hub failure: "run the same command again when the hub answers"
+    v, w, h, b = fixture()
+    with World() as W:
+        res, out = W.run(v, w, h, b); real = W.api.hf_hub_download
+
+        def down(*a, **k): raise ConnectionError('Connection refused')
+        W.api.hf_hub_download = down
+        try: CT.fetch_master(w, W.api); end = 'went on'
+        except SystemExit as e: end = str(e.code)
+        assert end.startswith('MASTER: ') and 'run the same command again when the hub answers' in end and not (w / 'master-1080p.mp4').exists(), end
+        W.api.hf_hub_download = real; got = CT.fetch_master(w, W.api)
+        assert got == w / 'master-1080p.mp4' and CT.sha256(got) == res['outputs']['master-1080p.mp4']['sha256']
+    # deliver.py after a failed upload: "run the same command again when the hub answers"
+    v, w, h, b = fixture(); cut = pathlib.Path(tempfile.mkdtemp()) / 'notes.md'; cut.write_text('notes'); sent = []
+    def refuse(*a): raise TimeoutError('The read operation timed out')
+    rc, lines = deliver.deliver(v, cut, 'full-v3-notes.md', upload=refuse); assert rc == 1 and 'run the same command again when the hub answers' in lines[0], lines
+    rc, lines = deliver.deliver(v, cut, 'full-v3-notes.md', upload=lambda *a: sent.append(a)); assert rc == 0 and len(sent) == 1 and 'previews/full-v3-notes.md' in listed_files(v), (rc, lines)
+    # the list could not be written after the upload: "make the video folder writable and run the same command again (nothing is uploaded twice)"
+    v, w, h, b = voiced(); listed_as(v, {})
+    with World() as W:
+        def cannot(mj, text): raise PermissionError(13, 'Permission denied')
+        with Patched((voice_check, 'write_list', cannot)): end, said = narrate(W, v, h, b)
+        sent = list(W.api.uploaded); assert 'make the video folder writable and run the same command again (nothing is uploaded twice)' in end and len(sent) == 2 and not listed_files(v), (end, sent)
+        end, said = narrate(W, v, h, b); assert end == '' and W.api.uploaded == sent and sorted(listed_files(v)) == ['voice/body.wav', 'voice/hook.wav'], (end, said, W.api.uploaded)
+        assert [l for l in voice_check.check(v, w, 'render')[1] if l.startswith('FAIL')] == []
+    # a folder of another video, of another shape, a key written twice: the line names what to set; set as said, the same command lists
+    for text in ('{"repo_id": "o/d", "folder": "videos/another-video/", "files": {}}', '{"repo_id": "o/d", "folder": "/videos/x/", "files": {}}', '{"repo_id": "o/d", "folder": "videos/NAME/", "files": {}, "files": {}}'):
+        v, w, h, b = voiced(); (v / 'media.json').write_text(text.replace('NAME', v.name))
+        with World() as W:
+            end, said = narrate(W, v, h, b); assert end.startswith('NARRATION: ') and 'run this again' in end and not W.api.uploaded, end
+            want = re.search(r'Set "folder" to "([^"]+)"|Set it to "videos/<the video folder name>/"', end)
+            assert want or 'keep one' in end, end
+            (v / 'media.json').write_text(json.dumps(dict(repo_id='o/d', folder=(want.group(1) if want and want.group(1) else f'videos/{v.name}/'), files={})))
+            end, said = narrate(W, v, h, b); assert end == '' and sorted(listed_files(v)) == ['voice/body.wav', 'voice/hook.wav'], (text, end, said)
+    # the hook voiced again under an old mix: "Make the mix again from the new hook and list both": done, the warning is gone at the render and at the command
+    v, w, h, b = voiced(); mix = v / 'voice/hook_mix.wav'; tone(mix, 2.1); listed_as(v, {'voice/hook_mix.wav': entry(mix), 'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+    tone(h, 2.05); out = io.StringIO()
+    with contextlib.redirect_stdout(out): voice_check.pick_narration(v, w, 'hook', download=False)
+    assert 'Make the mix again from the new hook and list both' in out.getvalue(), out.getvalue()
+    tone(mix, 2.06)
+    with World() as W: end, said = narrate(W, v, mix, h)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out): got = voice_check.pick_narration(v, w, 'hook', download=False)
+    assert end == '' and 'WARNING' not in said and got == mix and 'WARNING' not in out.getvalue() and voice_check.not_the_listed(v, mix) is None, (end, said, out.getvalue())
+    # the delivery check on a film that holds the plain hook of a voice whose mix is listed: "(if this voice has no effects mix, delete the voice/hook_mix.wav entry from media.json and run this check again)"
+    v, w, h, b = voiced(); mix = v / 'voice/hook_mix.wav'; tone(mix, 2.1); listed_as(v, {'voice/hook_mix.wav': entry(mix), 'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+    nr = {'file': 'hook.wav', 'sha256': CT.sha256(h), 'from': 'x'}; line = voice_check.film_narration(v, w / 'film.mp4', 'hook', nr)
+    assert line and 'delete the voice/hook_mix.wav entry from media.json and run this check again' in line, line
+    listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}); assert voice_check.film_narration(v, w / 'film.mp4', 'hook', nr) is None
+
+
 def hub_failures():
     """three ways the hub fails a call: no connection, no answer in time, an answer with a 5xx status"""
     class Http(Exception):
