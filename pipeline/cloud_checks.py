@@ -207,7 +207,7 @@ def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, sour
                     if (labels or {}).get('ys_run') != last['tag']: raise NoVerdict('an answer without the labels of this run')
                     last['call'] = labels.get(CALL_LABEL, ''); paidjob.save(last)
                 except Exception as e:
-                    if getattr(getattr(e, 'response', None), 'status_code', 0) == 404: last['call'] = ''      # a job the hub no longer has is of no recent call
+                    if getattr(getattr(e, 'response', None), 'status_code', 0) == 404 and last['state'] != 'open': last['call'] = ''      # a job the hub no longer has is of no recent call; one 404 says that of no open run
                     else: raise NoVerdict(f"no verdict: the hub did not say which call started job {last['job_id']} ({type(e).__name__}), so --again cannot tell which shards already have a new run. Nothing was launched: run the same command again.")
             return last
         if last:

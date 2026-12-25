@@ -78,6 +78,18 @@ def test_again_after_a_cut_again_launches_only_the_shards_without_their_new_run(
     time.sleep(1.1); rc, out = R.run(*s, '--again'); expect(rc == 0 and len(R.jobs()) == 8 and DONE not in out, f'nothing was ahead: every shard runs: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
 
 
+def test_one_404_does_not_say_that_an_open_run_is_of_no_launch():
+    """own sweep, 25 Dec (row "cut, job made" under job404): a launch cut off after its first job, then --again while that job answered 404 once: the unread run was taken as gone and shard 1 was paid again"""
+    s = ('suite', '--shards', '4')
+    R = shard_repo(extra=1); rc, out = R.run(*s, FAKE_CRASH='1'); expect(rc == 9 and len(R.jobs()) == 1, f'killed outright after the first launch: rc {rc}, {len(R.jobs())} jobs: {out[-300:]}')
+    R.set('inspect', '404'); time.sleep(1.1); rc, out = R.run(*s, '--again'); hub_word(R, 'inspect', None)
+    expect(rc == 2 and len(R.jobs()) == 1 and 'cannot tell which shards already have a new run. Nothing was launched' in out, f'one 404 on an open run: nothing is launched: rc {rc}, {len(R.jobs())} jobs: {out[-600:]}')
+    follow(R, 'one 404 on the run of a cut launch', s + ('--again',), True, rc, out, 1, 4, [])
+    rc, out = R.run(*s, '--again'); expect(rc == 0 and len(R.jobs()) == 4 and 'suite-1of4 already have its run' in out, f'and once the hub answers: the three other shards: rc {rc}, {len(R.jobs())} jobs: {out[-500:]}')
+    R = shard_repo(extra=1); R.run(*s, FAKE_CRASH='1'); R.set('inspect', '404'); time.sleep(1.1); R.run(*s, '--again'); T.aged(R, 910)
+    rc, out = R.run(*s, '--again'); expect(len(R.jobs()) == 5, f'15 min later and still 404 the run is gone and every shard runs: rc {rc}, {len(R.jobs())} jobs: {out[-600:]}')
+
+
 def test_again_that_found_the_run_still_going_says_whose_verdict_it_prints():
     """own sweep, round 5 (the class of review 4 fresh, F4-1): --again launches nothing while the run is out; when that run then ended inside the same call, its PASS was printed with no word that it is not a new run"""
     NOTE = 'this --again call started no new run for'
