@@ -322,6 +322,8 @@ if SHARD:
     SKIPPED += [t_ for t_ in TEST_FILES if t_ not in mine_ and t_ not in SKIPPED]
 for t_ in sorted(SLOW - set(TEST_FILES)): fails.append(f'tests/slow_tests.txt names {t_}, which is not a test file in tests/')
 TEST_LIMIT = int(os.environ.get('CHECK_REPO_TEST_LIMIT', '600'))
+# tests/time_limits.txt: a longer limit for a named test file (25 Dec 2026: test_c9_clean_tree.py ran 440 to over 600 s on GitHub and turned four runs red). Never shorter than TEST_LIMIT.
+LIMITS = {l.split('#')[0].split()[0]: max(TEST_LIMIT, int(l.split('#')[0].split()[1])) for l in (ROOT / 'tests/time_limits.txt').read_text().splitlines() if l.split('#')[0].strip()} if (ROOT / 'tests/time_limits.txt').exists() else {}
 sys.path.insert(0, str(ROOT / 'scripts')); import tempcap      # Q12: each test file gets its own temp folder, capped and removed
 CAPS = {l.split('#')[0].split()[0]: int(l.split('#')[0].split()[1]) for l in (ROOT / 'tests/temp_caps.txt').read_text().splitlines() if l.split('#')[0].strip()} if (ROOT / 'tests/temp_caps.txt').exists() else {}
 # Contract C9: no test leaves a tracked or new file changed (tests/tree_guard.py). Slow tests are outside it, as before.
@@ -331,12 +333,12 @@ for t_ in ([] if NO_TESTS else TEST_FILES):
     if t_ in SKIPPED: continue
     t1 = time.time()
     cap_ = CAPS.get(t_, int(os.environ.get('CHECK_REPO_TEMP_CAP_MB', '1500')))
-    rc_, out_, peak_ = tempcap.run([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT, cap_, cwd=ROOT, env=test_env(t_))      # own process group: a hang is cut off whole
+    rc_, out_, peak_ = tempcap.run([sys.executable, str(ROOT / 'tests' / t_)], LIMITS.get(t_, TEST_LIMIT), cap_, cwd=ROOT, env=test_env(t_))      # own process group: a hang is cut off whole
     if rc_ == 'cap': fails.append(f'tests/{t_} STOPPED: its temp files passed {cap_} MB (peak {peak_:.0f} MB); make the test smaller or clean up as it goes (tests/temp_caps.txt)')
     elif rc_ == 'left': fails.append(f'tests/{t_} left processes running after it ended (they were stopped): wait for or kill what the test starts')
     if 'HEAVY TEST SKIPPED' in out_: print(f'check_repo: !!! tests/{t_}: another heavy job holds the lock, so only its quick set ran !!!')
     if rc_ in ('cap', 'left'): pass
-    elif rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {TEST_LIMIT} s, so it was stopped (run it by hand: python3 tests/{t_})')
+    elif rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {LIMITS.get(t_, TEST_LIMIT)} s, so it was stopped (run it by hand: python3 tests/{t_})')
     elif rc_: fails.append(f'tests/{t_} fails (exit {rc_}; run: python3 tests/{t_}):\n  ' + out_.strip().replace('\n', '\n  ')[-500:])
     ch_ = guard_.changed()
     if ch_ and t_ not in SLOW: fails.append(f'tests/{t_} left the repo changed (a test writes only in its own scratch folder; if something else edited this folder during the run, run the check again):\n  ' + ch_.replace('\n', '\n  '))

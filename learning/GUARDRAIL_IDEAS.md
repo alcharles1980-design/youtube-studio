@@ -41,3 +41,7 @@
 - [ ] 2026-12-24 · Before recording an owner's yes about deletion or approvals, quote his words and write no wider scope than they say -> evals/INBOX.md i482 _(ops/failure-ladder, unknown)_
 - [ ] 2026-12-24 · Mutation runs need a way to run on Hugging Face: cloud_checks tests runs tracked test files only -> evals/INBOX.md i535 _(ops/tail-fast, unknown)_
 - [ ] 2026-12-24 · Keep a change's break list (the guard taken out, the test that must go red) as a file beside its tests and run all of it on the head commit before a hand-off: a break that was red three commits ago can be green now. -> evals/INBOX.md i549 _(ops/tail-fast, claude-fable-5-2)_
+- [ ] 2026-12-25 · Before any counted review: generate the guard table from the diff, never by hand -> evals/INBOX.md i556 _(ops/test-budget, unknown)_
+- [ ] 2026-12-25 · Run ship.sh --preflight-fast at hand-off time, before the counted review starts -> evals/INBOX.md i560 _(ops/test-budget, unknown)_
+- [ ] 2026-12-25 · Run ship.sh --preflight-fast at hand-off time, before the counted review starts -> evals/INBOX.md i560 _(ops/test-budget, unknown)_
+- [ ] 2026-12-25 · Before changing a check file, grep every test and tool that reads it and run them -> evals/INBOX.md i565 _(ops/test-budget, unknown)_
