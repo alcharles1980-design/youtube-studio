@@ -86,9 +86,19 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
   - A retro whose `gotchas`, `gotcha`, `time_lost_on` or `time_lost` holds anything but words, a list of words or a set of named words
     (a number, nothing, a list inside a list): it was read as the word "7" or "null" before.
   - A source file that git still tracks and the folder no longer has (deleted, not yet committed), and one that a commit of this
-    history removed and that is not there now (`git log`; a file moved to another name is not removed). A removal that is meant is
+    history removed (also inside a merge commit itself: `git log -m`) or that `git rm` / `git mv` has staged, and that is not there now
+    (a file moved to another name of its pattern is not removed). A removal that is meant is
     stated in `ops/kb_sources.yaml` under `removed:` as `"file": why`. If git cannot say, that is named too.
-  - A row of `evals/LESSONS_INDEX.md` whose number is not a number, stands twice, or is not on the pilot page.
+  - A row of `evals/LESSONS_INDEX.md` whose number is not a number, stands twice, or is not on the pilot page; a NUL byte or bytes
+    that are not text in that page.
+  - An inbox row whose date is not a day of the calendar written YYYY-MM-DD (`--since` compares dates as written).
+- Read the same whatever the case of the letters: the status words (`open`, `check:`, `dropped`, `duplicate`), the index's "tool",
+  "test", "check" and the flaws page's `[auto]`.
+- The inbox's "seen" is the number in the cell, or one and one more for every "seen +1" that `scripts/evals.py` writes there
+  (`test_finding_seen_as_the_writer_writes_it` runs the writer and the reader against each other).
+- Every command the tool prints is run by `test_printed_commands` and compared with what its line says ("all of them" shows all of
+  them). A wrong argument, an output that is closed, full or not UTF-8, and an error nobody foresaw each end in one named line or in
+  silence, never a traceback (`test_finding_attack4_rest`).
 - COUNTED and printed, not named: on a table or bullet page, every line that is part of no item (a heading, text outside the tables and
   bullets, a "* " or numbered line, a comment, a "- " line on the inbox, the register or the index, where only rows are items). A lesson
   written there in another form cannot be told from prose, so the first lines of every answer carry the total ("kb: N lines on M pages
@@ -120,7 +130,7 @@ every bullet lands whole in one field of an item (a cell that is no field of its
 
 ## Limits: no word is said
 - One file of a pattern removed by a commit, where git's history here does not reach that commit (a shallow copy, as on GitHub's
-  runner: `check` prints a NOTE saying so). Why it stays: only history knows what a pattern once matched; a tracked list of every
+  runner: `check` prints a NOTE saying so). A source file that is in the folder but git-ignored is not read, with no word. Why it stays: only history knows what a pattern once matched; a tracked list of every
   source file would be edited by every branch that files a retro or a review.
 - A row or a bullet deleted or reworded; an optional column or key cut together with its cells (the words are gone from the page itself);
   a value replaced by other words of the right type (it is read as written). Why: the page itself no longer holds the words, and the

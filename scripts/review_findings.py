@@ -188,7 +188,6 @@ def read_file(f, ids):
                 if r['label'] not in (*LABELS.values(), *AGAIN) or (r['kind'] not in ids and (r['kind'] or r['label'] in REALS)): raise ValueError('a finding row needs a label and, when REAL, a kind of the list')
             elif r['record'] == 'prevention':
                 if r['kind'] not in ids or not r['prevention']: raise ValueError('a prevention row needs a kind and what prevents it')
-            else: raise ValueError('unknown record')
         except ValueError as e: raise Unreadable(f'{name} has a row that cannot be read ({e}): {dict(r)}')
     return rows
 
@@ -560,7 +559,6 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
     if source is None and attack_like(path): raise Refused(f'{path.name} says it is an attack (its name, or its first lines), and an attack is not a review round: add it with --source "early attack" (or state --source "gated review" if it really was a counted review)')
     source = source or 'gated review'
     change = change_name(change)
-    if source not in SOURCES: raise Refused(f'--source is one of: {", ".join(SOURCES)}')
     if date is not None: meant('date', date, '--date')
     if rnd is not None and not (type(rnd) is int and 1 <= rnd <= 9999999): raise Refused('--round is a whole number from 1 (at most 7 digits)')
     if lines is not None and not (type(lines) is int and 0 <= lines <= 9999999): raise Refused('--lines is a whole number (at most 7 digits)')

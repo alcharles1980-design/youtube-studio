@@ -83,6 +83,29 @@ A whole lost file shows as a report that is in neither place, when the folder ho
 Such a fault means one of two things: the ledger file was edited (restore it from git), or the reader now reads that saved report
 differently (then change the reader so that saved reports read as they did).
 
+## One validator for every value (attack 4, 24 Dec 2026)
+`fault(field, value)` in `scripts/review_findings.py` holds every value a person types (the options of `add`) and every cell a ledger
+file holds. It is used when a row is WRITTEN and when it is READ, so a value stored as typed is refused at `add` and named by `check`
+and by `review_stats.py`:
+- a date is a day of the calendar written YYYY-MM-DD, from 2026-01-01 (the year the repo began) to today on Albert's clock ("20261224",
+  a year typed one too high, "2026-W52-4" are refused; an early attack's `--date` goes through the same rule);
+- a commit is its full id (40 characters). A report that names a short id git does not know is added with `--commit <the full id>`
+  and `--commit-date`; the full id stands for the short one;
+- a number (`--round`, `--lines`, `--days`) is ASCII digits; an option given twice is refused; change, source, label, kind, verdict,
+  the sha256 and the commit's moment each have their rule; free words (description, files, caught by, prevention) are text on one line;
+- a finding row agrees with the review row of its report on date, change, round, source and commit.
+`tests/test_review_findings.py` `test_finding_typed_values` is generated from the validator's own table: a field with no row of wrong
+values fails it. A wrong argument, a lost output and an error nobody foresaw end in one named line, never a traceback.
+
+## The identity of a report is its content
+A finding is the same finding when its change, its reviewed commit, and its id, label and words are the same (capitals and spaces
+aside). The same report saved again under another name (an empty line added, other line ends, a note added), split in two files, or
+copied with more rows is refused by `add`, naming the report that holds it; two ledger files that hold such a row (two branches, a
+clean merge) stop `check`, `review_stats.py` and `kb.py check`. Not the same: other words under the same id (two reviewers), the same
+words at another commit (still open a round later), another change. A report with no finding row has no content to compare: two
+PASS reports of one commit under two names are two parts of one round (that changes no count of findings or failed rounds).
+A report with two `Reviewed:` lines that name different commits is refused (which round it belongs to cannot be told).
+
 ## What no check notices
 
 - A hand-edited page (`learning/PROBLEMS.md`, `memory/CORRECTIONS.md`, `memory/MEMORY.md`, `memory/ARCHIVE.md`,

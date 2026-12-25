@@ -374,7 +374,7 @@ def row(record, change, rnd, date, **kw):
     r = dict(record=record, change=change, round=rnd, date=date, report=kw.pop('report', f'{change}_{rnd}'), source='gated review')
     sha = lambda n: f'{change}{n}'.encode().hex()[:12].ljust(40, '0')
     if record == 'review': r.update(sha=rf.hashlib.sha256(r['report'].encode()).hexdigest())      # a row `add` writes always holds the report's sha256, its own
-    if record == 'review' and rnd != '': r.update(commit=sha(rnd), commit_date=f'2026-01-{int(rnd):02d}T00:00:00Z', date_from='git', ancestors=' '.join(sha(n) for n in range(1, int(rnd))))
+    if rnd != '': r.update(commit=sha(rnd), commit_date=f'2026-01-{int(rnd):02d}T00:00:00Z', date_from='git', ancestors=' '.join(sha(n) for n in range(1, int(rnd))))
     return dict(r, **kw)
 
 
@@ -710,7 +710,7 @@ def test_finding_K2B_sweep_numbers(t):
     d = box(t); today = datetime.date(2026, 3, 20)
     rf.append_rows([
         row('review', 'p', 1, '2026-03-18', verdict='FAIL', report='p_1a', lines=50), row('review', 'p', 1, '2026-03-10', verdict='PASS', report='p_1b', lines=20),
-        row('finding', 'p', 1, '2026-03-10', report='p_1a', id='one', label='REAL', kind='logic'),
+        row('finding', 'p', 1, '2026-03-18', report='p_1a', id='one', label='REAL', kind='logic'),
         row('review', 'p', 2, '2026-03-19', verdict='FAIL'),      # a FAIL with no REAL row is still a failed round
         row('finding', 'p', 2, '2026-03-19', id='two', label='REAL', kind='logic'), row('review', 'p', 3, '2026-03-19', verdict='FAIL'),
         row('review', 'p', '', '2026-03-19', report='p_early', source='early attack', verdict=''),
@@ -924,6 +924,21 @@ def test_finding_typed_values(t):
             ok(r.returncode == 1 and 'REFUSED' in r.stderr and 'Traceback' not in r.stderr and snap(d) == before, f'add {opt} {v!r} {dry}: a named refusal, nothing written: {r.returncode} {r.stdout[:80]}{r.stderr[-200:]}')
     for opt in ARGS:      # an option twice is refused, not the last one taken
         n += 1; r = cli(d, 'review_findings.py', 'add', str(named), '--change', 'v', opt, 'x', opt, 'y', '--dry-run'); ok(r.returncode == 1 and 'REFUSED' in r.stderr and 'Traceback' not in r.stderr, f'{opt} twice: {r.returncode} {r.stderr[-150:]}')
+    for a in ([str(named)], [str(named), '--date', '2026-03-05'], [str(named), str(none), '--change', 'v'], ['--change', 'v']):
+        n += 1; r = cli(d, 'review_findings.py', 'add', *a, '--dry-run'); ok(r.returncode == 1 and 'REFUSED: usage:' in r.stderr, f'add {a[1:]} without its report or its change: the usage line: {r.returncode} {r.stderr[-120:]}')
+    for v in ('20260320', '2026-3-20', 'today', '', '\u00b2026-03-20', '2026-02-30'):
+        n += 1; r = cli(d, 'review_stats.py', '--as-of', v); ok(r.returncode == 1 and 'REFUSED' in r.stderr and 'Traceback' not in r.stderr, f'review_stats --as-of {v!r}: {r.returncode} {r.stderr[-150:]}')
+    for kw in (dict(lines=-1), dict(lines='12'), dict(lines=10 ** 7), dict(rnd=0), dict(rnd='1'), dict(source=''), dict(source='attack'), dict(date=20260305)):      # the function itself, called by another tool
+        n += 1
+        try: rf.add(named, 'v', root=d, dry=True, **kw); ok(False, f'add({kw}) is taken')
+        except rf.Refused: pass
+        except Exception as x: ok(False, f'add({kw}): {type(x).__name__}')
+    keep = rf.parse_report
+    try:
+        rf.parse_report = lambda *a, **k: ('FAIL', [dict(id='one', label='MAJOR', kind='logic', files='', description='x', caught_by='', prevention='')]); before = snap(d)
+        try: rf.add(named, 'v', root=d); ok(False, 'a row the reader would refuse is written')
+        except rf.Refused as x: ok('label "MAJOR"' in str(x) and snap(d) == before, f'what add is about to write goes through the same rules before the file exists: {x}')
+    finally: rf.parse_report = keep
     r = cli(d, 'review_findings.py', 'add', str(named), '--change', 'v', '--date', '2026-03-05'); ok(r.returncode == 0, f'a good day is taken: {r.stdout}{r.stderr}')
     e = cli(d, 'review_findings.py', 'add', str(report(d, 'v_attack1', commit=None)), '--change', 'v', '--source', 'early attack', '--date', '20260305')
     ok(e.returncode == 1 and '--date' in e.stderr, f"an early attack's required --date is held by the same rule: {e.returncode} {e.stderr}")
