@@ -76,4 +76,9 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 ## Not covered
 - A time limit that ends while Python is running a destructor (`__del__`) is swallowed there, and that limit is gone for the rest of the call. It is as before the change of 24 Dec.
 - In a fresh clone (no records here), a job list that wrongly answers empty while a job runs cannot be told from "no job": a second job is launched.
+- The same holds for a launch that was abandoned before its job was ever listed (its record holds no job id): if that job exists after all and the list answers empty, the plain command launches a new one.
+- An `--again` suite that is killed outright (no chance to print) after some shards were launched says nothing itself; the next plain call says that its verdict mixes launches and names the shards. Another `--again` runs, and pays for, every shard again.
+- A job launched before 24 Dec 2026 carries no label of the call that started it: a suite verdict made only of such jobs has no "not from one launch" note.
+- After 404s 15 min apart a run is closed and booked at its worst case. If the hub shows the job again later, its result is still read and the record put right; an `--again` given in between has paid for a second job.
+- `pictures`: a result file on the dataset that names this run is read whatever stage the hub gives the job (as before 24 Dec).
 - A time limit that ends inside an inner limit and is caught there, between the two, is gone: the work goes on unlimited. No code has that shape (each of the five places that catch a cut and go on sits inside no other limit); keep it so.
