@@ -119,7 +119,7 @@ OWNER="${REPO%%/*}"
 state_get() { local line out=""; [ -e "$STATE" ] || return 0; while IFS= read -r line; do [[ "$line" != "$1="* ]] || out=${line#*=}; done < "$STATE"; [ -z "$out" ] || printf '%s\n' "$out"; }
 state_set() { local line keep=""
   if [ -e "$STATE" ]; then while IFS= read -r line; do [[ "$line" == "$1="* ]] || keep+="$line"$'\n'; done < "$STATE"; fi
-  printf '%s%s=%s\n' "$keep" "$1" "$2" > "$STATE.new" && mv "$STATE.new" "$STATE" || loud "the record $STATE could not be written ($1=$2)"
+  printf '%s%s=%s\n' "$keep" "$1" "$2" > "$STATE.new" && mv "$STATE.new" "$STATE" || { loud "the record $STATE could not be written ($1=$2)"; return 1; }
   [ "$1" != PHASE ] || [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$2"; }
 
 # A yes is the word "true", not an exit status: a jq that answered nothing with status 0 must not switch a block off or a merge on.
@@ -158,7 +158,8 @@ disarm() {  # disarm PR -> 0 only when GitHub CONFIRMS it is off (or the PR is m
   loud "auto-merge of PR $1 could NOT be switched off (or GitHub did not confirm it). GitHub may still merge it. Pushes to $BRANCH stay blocked. Try:  bash scripts/ship.sh --disarm  , or switch it off on the PR page. Last resort, ONLY once the PR page shows auto-merge off:  bash scripts/ship.sh --disarm --force-local-clear"
   return 1
 }
-arm_record() { state_set PR "$1"; state_set AUTO 1; state_set RUNNER $$; ARMED="$1"; }     # written BEFORE gh is asked: a kill in between still blocks pushes
+arm_record() {      # without the record the push hook cannot block, so nothing is switched on without it
+  state_set PR "$1" && state_set AUTO 1 && state_set RUNNER $$ || die "the record of auto-merge for PR $1 could not be written (disk full?), so it is not switched on by this run. Look at the PR page, free space, then:  $RESUME_CMD"; ARMED="$1"; }     # written BEFORE gh is asked: a kill in between still blocks pushes
 other_run_owns() {  # another ship that is still running switched it on: leave it to that run
   local p; p=$(state_get RUNNER)
   [ -n "$p" ] && [ "$p" != $$ ] && kill -0 "$p" 2>/dev/null && grep -q 'ship\.sh' "/proc/$p/cmdline" 2>/dev/null
@@ -506,7 +507,10 @@ merge_and_wait() {  # merge_and_wait PR SHA
 record_is_head() {
   local was at; was=$(state_get SHA); at=$(git rev-parse --verify 'HEAD^{commit}') || die "git cannot say which commit this folder is at"
   [ -n "$was" ] || die "PR $(state_get PR) is recorded as merged, but not at which commit, so it cannot be told whether this folder has shipped. Look at the PR page, or ship: bash scripts/ship.sh \"<title>\""
-  [ "$at" = "$was" ] || die "PR $(state_get PR) was merged at $was, but this folder is at $at, which has NOT shipped by that record. Ship it: bash scripts/ship.sh \"<title>\""
+  [ "$at" != "$was" ] || return 0
+  # moved on, but holding nothing main lacks (main merged or pulled after the ship): there is nothing to ship, so only main's run is left to watch
+  gitnet fetch -q origin main 2>/dev/null && git merge-base --is-ancestor "$at" refs/remotes/origin/main && return 0
+  die "PR $(state_get PR) was merged at $was, but this folder is at $at, which has NOT shipped by that record. Ship it: bash scripts/ship.sh \"<title>\""
 }
 if [ $RESUME = 1 ]; then
   if [ "$(state_get PHASE)" = merged ] && [ -n "$(state_get MSHA)" ]; then record_is_head; fi

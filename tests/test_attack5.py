@@ -92,6 +92,9 @@ b = box(); b.put('content/BOARD.md', 'board\n'); b.save('page'); to_main(b); wor
 b.on_main(lambda: b.put('other.py', 'o = 2\n')); sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main'); (b.w / 'content/BOARD.md').chmod(0o755); b.save('merge by hand')
 r = sh(b.w, 'bash', 'scripts/merge_main.sh', '--verify'); check('--verify refuses a merge that changes the mode of a generated page', r.returncode != 0 and 'content/BOARD.md' in r.stderr and 'mode or type' in r.stderr, said(r))
 (b.w / 'content/BOARD.md').chmod(0o644); b.save('mode back'); r = sh(b.w, 'bash', 'scripts/merge_main.sh', '--verify'); check('... and passes once a later commit puts it back', r.returncode == 0, said(r)); b.close()
+# ... and a merge by hand may add a plain page neither side has (a generator run before the commit)
+b = box(); work(b); b.on_main(lambda: b.put('other.py', 'o = 2\n')); sh(b.w, 'git', 'merge', '--no-commit', '--no-ff', 'origin/main'); b.put('learning/agents/new.md', 'page\n'); b.save('merge with a new page')
+r = sh(b.w, 'bash', 'scripts/merge_main.sh', '--verify'); check('--verify accepts a new plain generated page in a merge', r.returncode == 0, said(r)); b.close()
 # ship first, review after: a mode change alone is owed a review; a symlink never goes before its review
 b = box(); (b.w / 'scripts/metrics.py').chmod(0o755); b.save('mode')
 r = ship(b, 'title', '--review-after', SELF); debt = b.g('show', 'HEAD:ops/review_debt.csv')
@@ -119,6 +122,16 @@ state(b, PR=7, MSHA='c' * 40, PHASE='merged')
 r = ship(b, '--resume'); check('... nor on a record that names no commit', r.returncode != 0 and 'not at which commit' in r.stderr and 'SHIPPED' not in r.stdout, said(r)[-700:])
 state(b, PR=7, SHA=b.g('rev-parse', 'HEAD'), MSHA='c' * 40, PHASE='merged')
 r = ship(b, '--resume'); check('the recorded commit itself: --resume still watches main and reports', r.returncode == 0 and 'SHIPPED' in r.stdout, said(r)[-700:]); b.close()
+
+# the folder moved on to main itself after its ship: nothing is unshipped, and "ship it" could not work
+b = box(); work(b); was = b.g('rev-parse', 'HEAD'); b.g('push', '-q', 'origin', 'HEAD:main')
+b.g('switch', '-q', 'main'); b.g('merge', '-q', '--ff-only', 'feat/x'); b.put('z.txt', 'later\n'); b.save('main moves'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x'); b.g('merge', '-q', '--ff-only', 'main')
+state(b, PR=7, SHA=was, MSHA='c' * 40, PHASE='merged'); r = ship(b, '--resume')
+check('--resume with the folder moved on to what main already holds still watches main', r.returncode == 0 and 'SHIPPED' in r.stdout, said(r)[-700:]); b.close()
+# the record of auto-merge cannot be written: it is not switched on
+b = box(); work(b); (b.w / '.git/ship-state-feat-x.new').mkdir(); b.g('push', '-q', 'origin', 'feat/x'); state(b, PR=7, SHA=b.g('rev-parse', 'HEAD'), PHASE='pushed')
+r = ship(b, '--resume', PR_SHA=b.g('rev-parse', 'HEAD'), PULL='{"auto_merge": {"merge_method": "merge"}, "mergeable": true, "merged": false}')
+check('a record that cannot be written stops the run before anything is merged', r.returncode != 0 and 'could not be written' in r.stderr and 'SHIPPED' not in r.stdout, said(r)[-700:]); b.close()
 
 # ---- GitHub not read is never "nothing"
 b = box(); work(b)

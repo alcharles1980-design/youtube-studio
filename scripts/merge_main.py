@@ -126,7 +126,7 @@ def check_merge(cwd, m, parents, tip):
     mode = lambda rev, f: out(cwd, 'ls-tree', '--full-tree', rev, '--', f).split(' ')[0]
     for f in sorted(changed(cwd, auto, m) - set(stuck)):
         if matches(f, LINE_FILES + GENERATED + APPENDED):      # their text may differ from git's own result; their mode and type may not
-            if mode(m, f) not in ('', *(mode(p, f) for p in parents)) and mode(tip, f) == mode(m, f):
+            if mode(m, f) not in ('', '100644', *(mode(p, f) for p in parents)) and mode(tip, f) == mode(m, f):      # a plain new page is fine
                 bad.append(f'{f}: merge {m[:8]} gives it a mode or type that neither side has')
             continue
         entry = lambda rev: out(cwd, 'ls-tree', '--full-tree', rev, '--', f).split('\t')[0]
