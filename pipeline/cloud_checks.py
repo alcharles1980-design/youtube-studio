@@ -352,7 +352,7 @@ def suite_in_shards(api, o):
     calls = {check: d.get('call', '') for d, _, check in done if check in results}
     if len(set(calls.values())) > 1:      # shards of different launches in one verdict: said, never silent
         newest = max(calls.values()); ran_now = [c for c in calls if calls[c] == newest]
-        print(f"NOTE: this verdict is not from one launch: only {', '.join(ran_now)} were run by the newest call that launched one; {', '.join(c for c in calls if c not in ran_now)} are from an earlier one. For one verdict from one launch, add --again: every shard runs again.")
+        print(f"NOTE: this verdict is not from one launch: only {', '.join(ran_now)} were run by the newest call that launched one; {', '.join(c for c in calls if c not in ran_now)} are from an earlier one. For one verdict from one launch, add --again: every shard runs again, {', '.join(ran_now)} too (a new paid job for each shard).")
     ok = not faults and len(results) == n and all(r['ok'] for r in results.values())
     failed = any(not r['ok'] and not r.get('error') for r in results.values())
     cost = sum(r.get('actual_usd') or 0 for r in recs)

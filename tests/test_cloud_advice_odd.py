@@ -1,6 +1,6 @@
 """pipeline/cloud_checks.py: every odd answer of the hub about a job or a file. Same stand-in hub as tests/test_cloud_checks.py (nothing is launched or spent).
 Run: python3 tests/test_cloud_advice_odd.py"""
-import contextlib, importlib.util, json, os, pathlib, re, shutil, sys, tempfile, time
+import contextlib, importlib.util, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 def _load(name, file):
     spec = importlib.util.spec_from_file_location(name, pathlib.Path(__file__).resolve().parent / file); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 A = _load('tca', 'test_cloud_advice.py'); T = A.T
@@ -116,6 +116,49 @@ def test_abandon_cancels_nothing_on_one_404():
     R = Repo(); R.set('stage', 'RUNNING'); R.tests(); R.set('inspect', '404'); rc = R.abandon()
     expect(rc == 1 and R.count('cancels.json') == 0 and R.records()[0]['state'] == 'open', f'one 404: rc {rc}, {R.count("cancels.json")} cancels, {R.records()[0]["state"]}')
     hub_word(R, 'inspect', None); rc = R.abandon(); expect(rc == 0 and R.count('cancels.json') == 1, f'the job shown running is cancelled: rc {rc}, {R.count("cancels.json")}')
+
+
+# every other launcher's run goes through the same paidjob code: (its kind, how its launcher calls paidjob.start)
+KINDS = {'image': {}, 'depth': {}, 'tail': {}, 'voice': {'block_done': True}, 'wan': {'block_done': True, 'fetches': False}}
+KIND_CODE = r"""
+import json, sys; sys.path.insert(0, 'pipeline'); import paidjob; from huggingface_hub import HfApi; api = HfApi()
+kind, how, op = sys.argv[1], json.loads(sys.argv[2]), sys.argv[3]
+rec = next((r for r in paidjob.records(kind) if r['state'] == 'open'), None)
+try:
+    if op in ('start', 'start-again'):
+        paidjob.start(api, kind=kind, video='2026-01-01-kindcase', key='k', items=['i'], flavor='cpu-upgrade', price_h=0.03, timeout=600, est=0.01, what='w', again=op == 'start-again', **how,
+                      create=lambda tag, labels: api.run_job(labels=labels, image='i', command=[], env={}, secrets={}, timeout=600, flavor='cpu-upgrade'))
+    elif op == 'refresh': paidjob.refresh(api, rec)
+    elif op == 'resolve': paidjob.resolve(api, rec)
+    elif op == 'reconcile': paidjob.reconcile(api)
+    elif op == 'abandon': sys.exit(10 + paidjob.abandon(api, rec['tag']))
+except paidjob.Stop as e: print(e)
+"""
+
+
+def test_one_404_closes_no_other_launchers_run_and_starts_no_second_job():
+    """review 4 fresh, F4-7 and the round-5 own sweep: the two-404 rule is every launcher's (pictures, depth, voice, clips, the cloud tail); no kind but the checks' was ever taken through a 404"""
+    for kind, how in KINDS.items():
+        R = Repo(); R.set('stage', 'RUNNING')
+        def do(op):
+            e = dict(os.environ, PYTHONPATH=str(R.d / 'fake'), FAKE_HUB=str(R.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(R.d / 'home'))
+            p = subprocess.run([sys.executable, '-c', KIND_CODE, kind, json.dumps(how), op], cwd=R.r, env=e, capture_output=True, text=True, timeout=60); return p.returncode, p.stdout + p.stderr
+        def held(what, out=''):
+            rec = R.records()[0]
+            expect(len(R.records()) == 1 and (rec['state'], rec['stage']) == ('open', 'RUNNING') and len(R.jobs()) == 1 and R.count('cancels.json') == 0 and not [r for r in R.rows() if 'ACTUAL' in r['what']] and 'Traceback' not in out,
+                   f'{kind}, {what}: {len(R.records())} records, {rec["state"]} {rec["stage"]}, {len(R.jobs())} jobs, {R.count("cancels.json")} cancels, rows {[r["what"][:40] for r in R.rows()]}: {out[-400:]}')
+        rc, out = do('start'); do('refresh'); held('launched', out)
+        R.set('inspect', '404')
+        for op in ('refresh', 'resolve', 'reconcile', 'start', 'start-again', 'abandon'):
+            rc, out = do(op); held(f'one 404 at {op}', out)
+            if op == 'abandon': expect(rc == 11 and 'stays open' in out, f'{kind}: abandon on one 404 says to come back: rc {rc}: {out[-300:]}')
+            if op.startswith('start'): expect('nothing is launched' in out, f'{kind}: {op} on one 404 adopts the run that is out: {out[-300:]}')
+        hub_word(R, 'inspect', None); do('refresh'); expect(since(R) == [], f'{kind}: the job shown again: the count starts again: {since(R)}')
+        aged(R, 910); R.set('inspect', '404'); rc, out = do('refresh'); held('one 404 a long time after an older one, with the job shown in between', out)
+        aged(R, 910); R.set('inspect', 'text404'); do('refresh')
+        held('an error whose words hold 404, 15 min after a 404, is no second 404')
+        R.set('inspect', '404'); rc, out = do('refresh'); rec = R.records()[0]; act = [r for r in R.rows() if 'ACTUAL' in r['what']]
+        expect((rec['state'], rec['stage']) == ('closed', 'DELETED') and len(act) == 1 and len(R.jobs()) == 1, f'{kind}: 404 again 15 min after the first: gone, booked once: {rec["state"]} {rec["stage"]}, {len(act)} rows: {out[-300:]}')
 
 
 def test_the_line_reader_places_every_line_or_says_it_cannot():

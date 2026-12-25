@@ -48,6 +48,7 @@ def test_a_suite_verdict_from_more_than_one_launch_says_so():
     R.set('listhang', str(R.count('lists.json') + per + 1)); rc, out = R.run(*s, '--again', YS_HUB_LIMIT='1'); hub_word(R, 'listhang', None)
     expect(rc == 2 and len(R.jobs()) == 5 and 'started, or may have started, a new run for suite-1of4 only, of 4 shards' in out, f'cut after the first launch: rc {rc}, {len(R.jobs())} jobs: {out[-600:]}')
     rc, out = R.run(*s); expect(rc == 0 and len(R.jobs()) == 5 and MIX in out, f'the plain command says what its verdict is made of: rc {rc}: {out[-800:]}')
+    expect('every shard runs again, suite-1of4 too (a new paid job for each shard)' in out, f'and that --again from here pays once more for the shard that has its new run: {out[-500:]}')
     time.sleep(1.1); rc, out = R.run(*s, '--again'); expect(rc == 0 and len(R.jobs()) == 9 and 'not from one launch' not in out, f'every shard again: rc {rc}, {len(R.jobs())} jobs: {out[-600:]}')
     rc, out = R.run(*s); expect(rc == 0 and len(R.jobs()) == 9 and 'not from one launch' not in out, f'and the plain command after it: rc {rc}: {out[-500:]}')
     R = shard_repo(extra=1); R.run(*s); time.sleep(1.1); R.set('refuse', '1'); rc, out = R.run(*s, '--again'); hub_word(R, 'refuse', None)
