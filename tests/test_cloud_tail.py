@@ -978,6 +978,19 @@ def test_a_result_another_render_made_during_the_uploads_is_not_paid_for_again()
         assert end.startswith('TailFailed: another render') and not W.api.launched and not W.ledger.exists(), (end, len(W.api.launched))
 
 
+def test_the_bytes_the_job_would_get_are_compared_with_the_checked_ones_too():
+    """a wav that is other bytes only while the job's inputs are read, and the checked ones again afterwards: what is SENT is compared, not only what lies on the disk now"""
+    v, w, h, b = fixture(); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}); proven = [CT.sha256(h), CT.sha256(b)]; real = CT.gather
+
+    def swapped(*a):
+        good = b.read_bytes(); tone(b, 3.02)
+        try: return real(*a)
+        finally: b.write_bytes(good)
+    with World() as W:
+        with Patched((CT, 'gather', swapped)): end, out = ends(W, v, w, h, b, proven=proven)
+        assert end.startswith('TailFailed: a narration wav changed after the render checked it') and not W.api.launched and not W.api.uploaded, (end, len(W.api.launched))
+
+
 def test_a_result_reply_of_any_kind_stops_nothing_and_buys_nothing():
     """the same class as PA-1 and PA-2: a cut reply, a failed call or a reply of another shape about a result that was made"""
     for reply in ('cut', 'another shape', 'listing fails', 'download fails'):
@@ -1650,7 +1663,7 @@ def test_a_job_that_dies_between_two_polls_still_hands_over_its_first_version():
             except CT.TailFailed: pass
         assert 'could not be fetched yet (OSError' in out.getvalue() and 'trying again' not in out.getvalue(), out.getvalue()[-1500:]
     v, w, h, b = fixture()
-    with World() as W:      # the hub says COMPLETED, the first version is there, the result is not: the record is closed NO_OUTPUT and nothing more is waited for
+    with World() as W:      # the hub says COMPLETED, the first version is there, the result is not: the run stays open and nothing more is waited for in this call
         real = W.api.run_job_body
 
         def lost(key): real(key); (W.d / f'hub/tail/{key}/result.json').unlink()
@@ -1659,6 +1672,10 @@ def test_a_job_that_dies_between_two_polls_still_hands_over_its_first_version():
             try: CT.run(v, w, h, b, 'HEAD', api=W.api); assert False
             except CT.TailFailed: pass
         assert 'The job has ended: the upload copy was not fetched.' in out.getvalue() and 'Still waiting for the upload copy' not in out.getvalue(), out.getvalue()[-1500:]
+        rec = paidjob.records('tail', v.name)[0]; said_ = io.StringIO(); (w / 'phone-720p.mp4').unlink()      # the record closed by ANOTHER process, under a stage that is no job stage: that job is over too
+        watch, _ = CT.watcher(W.api, v, w, rec['key'], {'hook': h, 'body': b})
+        with contextlib.redirect_stdout(said_): watch(dict(rec, state='closed', stage='NO_OUTPUT'), 0)
+        assert 'The job has ended: the upload copy was not fetched.' in said_.getvalue() and 'Still waiting' not in said_.getvalue(), said_.getvalue()[-900:]
 
 
 def test_a_refused_listing_in_the_job_is_tried_again():
