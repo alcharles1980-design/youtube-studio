@@ -29,6 +29,8 @@ with tempfile.TemporaryDirectory() as t:
     check('a push runs no hook self-tests and no CI setup', not (td / 'selftests').exists() and not (td / 'setup').exists(), r.stderr)
     r = push(bad)      # this folder no longer holds bad.txt: only a clean copy of the commit can see it
     check('a failing static check of the pushed commit refuses the push and names the command', r.returncode != 0 and 'scripts/repo_ci.sh --test --static' in r.stdout, r.stdout + r.stderr)
+    r = push('1' * 40)      # a commit this clone cannot check out: the fallback runs on this folder, and runs the same static checks
+    check('the fallback without a clean copy runs the static checks only too', r.returncode == 0 and calls() == '--no-tests\n', (r.returncode, calls(), r.stderr))
     def ci(*a):
         (td / 'calls').unlink(missing_ok=True)
         return subprocess.run(['bash', 'scripts/repo_ci.sh', *a], cwd=work, env=e, capture_output=True, text=True, timeout=60)
