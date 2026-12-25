@@ -51,6 +51,13 @@ def g(a, d):
     try: pass
     except: pass
     return a.split() or d
+def h(a, b, d):
+    if a: x = b == d
+    y = [i for i in (a or b)]
+    d.setdefault(a, 2); d.get('k', 1, default=1)
+    if (a and
+            b == d): pass
+    return None
 '''
 EDITS = [(3, 'if', 'a or b', 'False'), (3, 'one condition of an or', 'a', 'False'), (3, 'one condition of an or', 'b', 'False'), (4, 'filter of a comprehension', 'i', 'True'),
          (5, 'A if C else B', 'a and b', 'False'), (5, 'one condition of an and', 'a', 'True'), (5, 'one condition of an and', 'b', 'True'),
@@ -58,7 +65,9 @@ EDITS = [(3, 'if', 'a or b', 'False'), (3, 'one condition of an or', 'a', 'False
          (9, 'compare', 'a == b', '(not (a == b))'), (9, 'or', 'a == b or b', 'a == b'), (10, 'return', 'ok', 'None'),
          (12, '.lower()', 'a.lower()', 'a'), (12, 'A if C else B', 'a in d', 'False'), (13, 'if', 'a', 'False'), (14, 'raise / exit', 'raise KeyError(a)', 'pass'), (15, 'raise / exit', 'sys.exit(3)', 'pass'),
          (17, 'if', 'a == 1 and (d or a)', 'False'), (17, 'one condition of an and', 'a == 1', 'True'), (17, 'one condition of an and', 'd or a', 'True'),
-         (19, 'filter of a comprehension', 'i > 2', 'True'), (21, 'A if C else B', 'a', 'False'), (24, '.split()', 'a.split()', 'a'), (24, 'or', 'a.split() or d', 'a.split()')]
+         (19, 'filter of a comprehension', 'i > 2', 'True'), (21, 'A if C else B', 'a', 'False'), (24, '.split()', 'a.split()', 'a'), (24, 'or', 'a.split() or d', 'a.split()'),
+         (26, 'if', 'a', 'False'), (26, 'compare', 'b == d', '(not (b == d))'), (27, 'or', 'a or b', 'a'),
+         (29, 'if', 'a and\n            b == d', 'False'), (29, 'one condition of an and', 'a', 'True'), (30, 'one condition of an and', 'b == d', 'True')]
 
 
 def test_edits_are_made_from_the_syntax_tree():
@@ -75,8 +84,8 @@ def test_edits_are_made_from_the_syntax_tree():
         expect(raw[m['start']:m['end']].decode() == m['was'], f"generator: the place of the edit is the text it names, also after non-ASCII text on the line: {m['line']} {m['kind']} {raw[m['start']:m['end']]!r}")
         try: compile(new, 'x.py', 'exec')
         except SyntaxError as e: expect(False, f"generator: the edit of line {m['line']} ({m['kind']}) does not compile: {e}")
-    some = [(m['line'], m['kind']) for m in g.mutants_of('pipeline/x.py', SAMPLE, {3, 10, 18, 20, 22})]
-    expect(some == [(3, 'if'), (3, 'one condition of an or'), (3, 'one condition of an or'), (10, 'return')], f'generator: only decisions that START on a line of the diff (a filter or a test on another line is not one): {some}')
+    some = [(m['line'], m['kind']) for m in g.mutants_of('pipeline/x.py', SAMPLE, {3, 10, 18, 20, 22, 30})]
+    expect(some == [(3, 'if'), (3, 'one condition of an or'), (3, 'one condition of an or'), (10, 'return'), (30, 'compare')], f'generator: only decisions that START on a line of the diff (a filter or a test on another line is not one): {some}')
     long = 'def f(a):\n    return a == "' + 'x' * 200 + '"\n'; m = g.mutants_of('p.py', long, {2})
     expect(len(m) == 1 and len(m[0]['was']) == 120 and m[0]['text'].startswith('(not (a == "xxx') and len(m[0]['text']) > 200, f'generator: `was` is cut for the table, the edit itself never: {m}')
     twice = g.mutants_of('p.py', 'def f(a):\n    return [1 for i in a if i if i]\n', {2})
@@ -123,6 +132,8 @@ def test_the_diff_is_read_from_the_commit():
         expect(g.base_of(S.main) == S.first, 'base: a commit already on main is compared with its first parent')
         git(S.r, 'update-ref', '-d', 'refs/remotes/origin/main')
         expect(g.base_of(S.sha) == S.main, 'base: origin is asked itself, a clone without the tracking ref still finds it')
+        other = S.d / 'other'; subprocess.run(['git', 'clone', '-q', '-b', 'main', str(S.d / 'origin.git'), str(other)], check=True); (other / 'docs/z.md').write_text('z\n'); git(other, 'add', '-A'); git(other, 'commit', '-qm', 'ahead'); git(other, 'push', '-q', 'origin', 'main')
+        expect(g.base_of(S.sha) == S.main, 'base: a main that moved on at origin is fetched first, and the base is still where the branch left it')
         files = g.diff_files(S.main, S.sha)
         expect(sorted(files) == ['docs/b.md', 'other.py', 'pipeline/mod.py', 'scripts/x.sh', 'tests/notes.py', 'tests/test_mod.py', 'tests/test_new.py'], f'changed files: added and changed, never a deleted one: {files}')
         expect(g.added_lines(S.main, S.sha, 'pipeline/mod.py') == {2, 4, 5, 6, 7}, f"added lines of a changed file: {sorted(g.added_lines(S.main, S.sha, 'pipeline/mod.py'))}")
@@ -178,7 +189,7 @@ def test_the_guard_table_is_judged():
     out = tmp('ys_gate_out_'); ctx = dict(sha='c' * 40, base='b' * 40, out=out)
     f, count = g.write_table(ctx, [(row(0, was='a|b`c'), 'RED', 't: x|y'), (row(1, text=''), 'NOT HELD', '')], ['a note'], 'FAIL')
     text = f.read_text()
-    expect(count == {'RED': 1, 'NOT HELD': 1} and 'FAIL: 2 edits' in text and '1 NOT HELD, 1 RED' in text and '- a note' in text and "`a\\|b'c`" in text and '`(removed)`' in text and 't: x/y' in text and '| 2 | pipeline/m.py:2 |' in text,
+    expect(count == {'RED': 1, 'NOT HELD': 1} and 'FAIL: 2 edits' in text and '1 NOT HELD, 1 RED' in text and '- a note\n\n| # |' in text and "`a\\|b'c`" in text and '`(removed)`' in text and 't: x/y' in text and '| 2 | pipeline/m.py:2 |' in text,
            f'table file: counts, notes, every row numbered from 1, nothing that breaks the table: {text}')
     expect('- ' not in g.write_table(ctx, [], [], 'PASS')[0].read_text(), 'table file: no notes, no note lines')
 
@@ -207,11 +218,11 @@ def test_ten_runs_of_a_test_are_judged():
 class Hub:
     """cloud_checks' launcher, stood in for: launch_job records what was asked, wait and collect answer from `self.results` ({check: result or 'running' or 'broken'})"""
     def __init__(self, S=None, **results):
-        self.asked, self.results, self.suite, self.price, self.suite_o = [], results, 0, 0.0005, None
+        self.asked, self.results, self.suite, self.price, self.suite_o, self.silent, self.writes = [], results, 0, 0.0005, None, False, (0, 1)
         self.S = S or Scratch(); self.sha = self.S.sha
 
     def launch_job(self, api, o, sha, video, check, part, key_part, mode, image, source, price_h, est, timeout, branch, url):
-        self.asked.append(dict(check=check, part=part, key_part=key_part, mode=mode, sha=sha, video=video, image=image, source=source, timeout=timeout, est=est, price_h=price_h, branch=branch, url=url, again=o.again, flavor=o.flavor))
+        self.asked.append(dict(api=api, check=check, part=part, key_part=key_part, mode=mode, sha=sha, video=video, image=image, source=source, timeout=timeout, est=est, price_h=price_h, branch=branch, url=url, again=o.again, flavor=o.flavor))
         return dict(tag='run-' + check, job_id='job-' + check, state='open')
 
     def wait(self, api, rec, seconds):
@@ -224,8 +235,9 @@ class Hub:
         return dict(dict(error=None, seconds=120.0, steps=[], rows=[]), **r), pathlib.Path('.')
 
     def suite_in_shards(self, api, o):
-        self.suite_o = o; print('MONEY: line'); print(f'SUITE {g.STATE[self.suite]}: commit x')
-        if self.suite != 3:
+        self.suite_o = o
+        if not self.silent: print('MONEY: line'); print(f'SUITE {g.STATE[self.suite]}: commit x')
+        if self.suite in self.writes:
             f = self.S.r / 'WORK/cloud_checks/checks' / self.sha / 'suite/result.json'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(slowest_job_seconds=600.0)))
         return self.suite
 
@@ -277,10 +289,14 @@ def test_one_command_one_verdict():
     expect(code == 3 and 'b  RUNNING' in out and 'a  FAIL' in out, f'still running wins over a failure already known: {code}')
     H = Hub(**GOOD); H.suite = 3; code, out = H.gate()
     expect(code == 3 and 'a  RUNNING' in out and not (H.S.r / 'WORK/cloud_checks').exists(), f'a suite still running has no time yet: {out}')
+    H = Hub(**GOOD); H.suite = 3; H.writes = (3,); code, out = H.gate()
+    expect(code == 3 and 'a  RUNNING            -  est' in out, f'a suite still running shows no time, whatever an earlier run left on disk: {out}')
+    H = Hub(**GOOD); H.silent = True; code, out = H.gate()
+    expect(code == 0 and 'a  PASS' in out and 'full test suite: \n' in out, f'a suite that printed nothing still has its verdict: {out}')
     H = Hub(**GOOD); H.suite = 1; code, out = H.gate()
     expect(code == 1 and 'CLOUD GATE FAIL' in out and 'a  FAIL' in out, f'a red suite fails the gate: {code}')
     H = Hub(**GOOD); H.suite = 2; code, out = H.gate()
-    expect(code == 2 and 'CLOUD GATE NO VERDICT' in out, f'a suite without a verdict: exit 2: {code}')
+    expect(code == 2 and 'CLOUD GATE NO VERDICT' in out and 'a  NO VERDICT         -  est' in out and 'full test suite: SUITE NO VERDICT: commit x' in out, f'a suite without a verdict (and so without a saved result): exit 2, in its own words: {code} {out}')
 
     H = Hub(**dict(GOOD, **{'guards-1of1': dict(rows=[dict(i=0, end='RED', test='t', why=''), dict(i=1, end='STILL GREEN', test='', why='')])})); code, out = H.gate()
     expect(code == 1 and 'b  FAIL' in out and '1 NOT HELD, 1 RED' in out, f'a removal that survives fails the gate: {code} {out}')
@@ -288,6 +304,8 @@ def test_one_command_one_verdict():
     expect('| 2 | pipeline/mod.py:7 | or | `a or 1` | `a` | NOT HELD |' in table and f'diff against {H.S.main[:12]}' in table, f'the table names the surviving edit: {table}')
     H = Hub(**dict(GOOD, **{'guards-1of1': dict(rows=[dict(i=0, end='RED', test='t', why='')])})); code, out = H.gate()
     expect(code == 2 and 'b  NO VERDICT' in out and '1 NOT RUN' in out, f'a row without a result: no verdict: {code} {out}')
+    H = Hub(**dict(GOOD, **{'guards-1of1': dict(rows=None)})); code, out = H.gate()
+    expect(code == 2 and '2 NOT RUN in 1 jobs' in out, f'a result without rows: every row NOT RUN: {out}')
     H = Hub(**dict(GOOD, **{'guards-1of1': 'broken'})); code, out = H.gate()
     expect(code == 2 and 'b  NO VERDICT' in out and '2 NOT RUN' in out and 'guards-1of1: run run-guards-1of1 left no result.' in out and 'oom' not in out, f'a job that left no result: no verdict, its first line shown: {out}')
     H = Hub(**dict(GOOD, **{'guards-1of1': dict(GOOD['guards-1of1'], error='RuntimeError: apt failed')})); code, out = H.gate()
@@ -333,6 +351,19 @@ def test_refusals_and_limits():
     H = Hub(**GOOD); buf = io.StringIO()
     with H.on(), contextlib.redirect_stdout(buf): code = g.main(['nosuchcommit', '--wait', '0'], api=object())
     expect(code == 2 and 'no commit' in buf.getvalue() and H.asked == [], f'a commit that is not here: no verdict, nothing launched: {buf.getvalue()}')
+    H = Hub(**GOOD); buf = io.StringIO(); mine = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda: 'THE REAL HUB')
+    try:
+        with H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '0'])
+    finally:
+        del sys.modules['huggingface_hub']
+        if mine: sys.modules['huggingface_hub'] = mine
+    expect(code == 0 and {a['api'] for a in H.asked} == {'THE REAL HUB'}, f'run as a command (no hub handed in) the gate talks to the hub itself: {code}')
+    p = subprocess.run([sys.executable, str(ROOT / 'pipeline/cloud_gate.py'), '--help'], capture_output=True, text=True)
+    expect(p.returncode == 0 and 'cloud_gate.py: ONE verdict' in p.stdout and 'still running' in p.stdout, f'the file runs as a command and says what it does: {p.stdout[:200]}')
+    H = Hub(**GOOD); (H.S.r / 'pipeline/cloudjobs').mkdir(); (H.S.r / 'pipeline/cloudjobs/run_check.py').write_text('edited\n'); code, out = H.gate()
+    expect(code == 2 and H.asked == [] and H.suite_o is None and 'REFUSED: the gate\'s own program has edits that are not committed' in out and '?? pipeline/cloudjobs/' in out, f'an uncommitted edit of the job program would key every job anew: refused before anything is launched: {code} {out}')
+    (H.S.r / 'pipeline/cloudjobs/run_check.py').unlink(); (H.S.r / 'docs/edited.md').write_text('x\n'); code, out = H.gate()
+    expect(code == 0, f'an edit of any other file does not stop the gate: {code} {out}')
     S = Scratch(); c = S.commit({g.EXCUSED: '{'}); git(S.r, 'push', '-q', 'origin', 'work'); H = Hub(S, **GOOD); H.sha = c; code, out = H.gate()
     expect(code == 2 and 'REFUSED: tests/guard_excused.json' in out and H.asked == [] and H.suite_o is None, f'an excuse file that cannot be read stops the gate before anything is launched: {out}')
 
@@ -407,6 +438,11 @@ def test_the_guards_job():
     run = m.Run(d, time.time() + 600, dict(os.environ, ESC=str(esc)))
     got = m.run_guards(run, r, dict(rows=[edit(0, 'n > 10', 'False', ['tests/test_mod.py']), edit(1, 'n > 10', 'False', ['tests/test_mod.py'])]), root=str(d / 'nosuchdir'))
     expect([x['end'] for x in got] == ['UNKNOWN (98)'] * 2 and 'not an escape' in got[0]['why'], f'a listing of "/" that cannot be made is UNKNOWN (98) for that row, not an escape and not a result, and the job goes on: {got}')
+    for label, seq in (('before the row', [None, ['a']]), ('after the row', [['a'], None])):
+        run = m.Run(d, time.time() + 600, dict(os.environ))
+        it = iter(seq)
+        with patched(m, root_listing=lambda at: next(it)): got = m.run_guards(run, r, dict(rows=[edit(0, 'n > 10', 'False', ['tests/test_mod.py'])]))
+        expect([x['end'] for x in got] == ['UNKNOWN (98)'], f'a listing that could not be made {label} alone makes the row UNKNOWN (98): {got}')
     expect(m.root_listing(str(esc)) == [] and m.root_listing(str(d / 'nosuchdir')) is None and 'tmp' in m.root_listing(), 'the listing: the names, or None when it cannot be read')
 
     run = m.Run(d, time.time() + 600, dict(os.environ)); t0 = time.time()
@@ -460,6 +496,22 @@ def test_tidy_sweep_and_repeat():
     try: m.tidy(run, r); expect(False, 'tidy: a failing git must stop the job, not go on with a dirty copy')
     except RuntimeError as e: expect('could not be put back' in str(e), f'tidy says what failed: {e}')
     shutil.move(d / 'git.away', r / '.git')
+    asked = []
+    def fake(cmd, **kv): asked.append((cmd, kv)); return types.SimpleNamespace(returncode=0, stderr='')
+    run.user = 'runner'
+    with patched(m.subprocess, run=fake): m.tidy(run, r)
+    run.user = None
+    with patched(m.subprocess, run=fake): m.tidy(run, r)
+    expect([c for c, _ in asked][0] == ['pkill', '-KILL', '-u', 'runner'] and asked[1][1].get('user') == 'runner' and asked[1][1].get('group') == 'runner' and len(asked) == 3 and 'user' not in asked[2][1] and asked[2][1]['cwd'] == r,
+           f'tidy: with a test user, its leftovers are killed first and the copy is put back AS that user (root must not leave files the tests cannot write); without one, as this process: {asked}')
+    alive = subprocess.Popen(['sleep', '30']); t0 = time.time()
+    expect(m.sweep(None) == 0 and time.time() - t0 < 5, 'sweep: a child that is still alive is not waited for')
+    alive.kill(); alive.wait()
+    import ctypes
+    def no_lib(*a): raise OSError('no libc here')
+    run2 = m.Run(d, time.time() + 600, dict(os.environ))
+    with patched(ctypes, CDLL=no_lib): got = m.run_guards(run2, r, dict(rows=[edit(0, 'n > 10', 'False', ['tests/test_mod.py'])]))
+    expect([x['end'] for x in got] == ['RED'], f'guards: a machine where this process cannot be made the collector of orphans still runs its rows: {got}')
     p = subprocess.Popen(['true']); time.sleep(0.3)
     expect(m.sweep(None) == 1 and m.sweep(None) == 0, 'sweep: every dead child is collected (no zombie is left to fill the process table), and it says how many')
     killed = []

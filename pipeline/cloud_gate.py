@@ -12,7 +12,7 @@
 
 Exit, as cloud_checks.py: 0 passed, 1 failed, 2 no verdict, 3 still running: run the SAME command again (it only polls; nothing is launched twice).
 Nothing depends on this process staying alive: every job is a pipeline/paidjob.py run record (kind 'check', the test line) and a Hugging Face job found again by its key.
-Each job has a timeout; each part's worst case is under $0.50. The estimated and the actual cost are printed with the verdict."""
+Each job has a timeout; each part's worst case is under $0.50. Run it from a work copy whose gate program files are committed: it refuses otherwise. The estimated and the actual cost are printed with the verdict."""
 import argparse, ast, contextlib, io, json, math, pathlib, statistics, sys, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -30,18 +30,20 @@ NORMAL = ('strip', 'lower', 'lstrip', 'rstrip', 'split')
 V2 = (('c', 'forced failures of outside calls'), ('e', 'fresh clone'), ('f', 'static rules'))
 STATE = {0: 'PASS', 1: 'FAIL', 2: 'NO VERDICT', 3: 'RUNNING'}
 POLL = 45
+# the files a job's key is made from: with an edit of one of them not committed, every job would be keyed anew and paid for a second time (25 Dec 2026: 16 jobs)
+PROGRAM = ('pipeline/cloud_gate.py', 'pipeline/cloud_checks.py', 'pipeline/cloudjobs/run_check.py', 'pipeline/paidjob.py')
 
 
 def git_out(*a):
     r = cc.git(*a)
-    if r.returncode: raise cc.NoVerdict(f'git {" ".join(a)[:80]} failed: {r.stderr.strip()[-200:]} Nothing was launched.')
+    if r.returncode: raise cc.NoVerdict(f'git {" ".join(a)[:80]} failed: {r.stderr[-200:]} Nothing was launched.')
     return r.stdout
 
 
 # ---------- what the commit changes ----------
 def base_of(sha):
     """the commit the diff is taken against: where the commit left origin's main (asked of origin itself); for a commit already on main, its first parent"""
-    tip = git_out('ls-remote', 'origin', 'refs/heads/main').split('\t')[0].strip()
+    tip = git_out('ls-remote', 'origin', 'refs/heads/main').split('\t')[0]
     if not tip: raise cc.NoVerdict('origin has no branch main to compare the commit with. Nothing was launched.')
     if cc.git('cat-file', '-e', tip + '^{commit}').returncode: git_out('fetch', '-q', '--no-tags', 'origin', 'refs/heads/main')
     base = git_out('merge-base', tip, sha).strip()
@@ -89,7 +91,6 @@ def mutants_of(rel, text, lines):
             if isinstance(p, (ast.If, ast.While, ast.IfExp)) and p.test is n and p.lineno in lines: return True
             if isinstance(p, ast.comprehension) and n in p.ifs: return True
             n = p
-        return False
 
     def add(node, kind, a, b, now): out.append(dict(file=rel, line=node.lineno, kind=kind, was=raw[a:b].decode()[:120], text=now, start=a, end=b))
     code = lambda node: raw[slice(*src.span(node))].decode()
@@ -201,7 +202,7 @@ def slowest(results): return max((r['seconds'] for r in results.values()), defau
 def part_suite(api, o, ctx):
     buf = io.StringIO(); sha = ctx['sha']
     with contextlib.redirect_stdout(buf): code = cc.suite_in_shards(api, types.SimpleNamespace(commit=sha, wait=0, again=False, timeout=0, flavor=o.flavor, shards=0))
-    text = buf.getvalue().rstrip(); (ctx['out'] / 'suite.txt').write_text(text + '\n')
+    text = buf.getvalue(); (ctx['out'] / 'suite.txt').write_text(text)
     f = cc.ROOT / 'WORK/cloud_checks/checks' / sha / 'suite/result.json'
     secs = json.loads(f.read_text()).get('slowest_job_seconds') if code != 3 and f.exists() else None
     return part('a', 'full test suite', STATE[code], (text.splitlines() or [''])[-1][:200], secs)
@@ -282,7 +283,7 @@ def run_part(letter, fn, api, o, ctx):
     try: return fn(api, o, ctx)
     except (cc.NoVerdict, paidjob.Stop) as e: why = str(e)
     except Exception as e: why = f'{type(e).__name__}: {str(e)[:200]} (run the same command again: a job that exists is adopted)'
-    return part(letter, fn.__name__.removeprefix('part_'), 'NO VERDICT', why.strip().replace('\n', ' / ')[:300])
+    return part(letter, fn.__name__.removeprefix('part_'), 'NO VERDICT', why.replace('\n', ' / ')[:300])
 
 
 def verdict(parts):
@@ -313,6 +314,8 @@ def main(argv, api=None):
         if api is None:
             from huggingface_hub import HfApi
             api = HfApi()
+        edited = git_out('status', '--porcelain', '--', *PROGRAM)
+        if edited: raise cc.NoVerdict('REFUSED: the gate\'s own program has edits that are not committed, so its jobs would be launched and paid a second time:\n' + edited + 'Commit or put them back, then run this again. Nothing was launched.')
         sha, branch, url = cc.pushed_commit(o.commit)
         base = base_of(sha); files = diff_files(base, sha)
         tests = [f for f in files if cc.re.fullmatch(r'tests/test_\w+\.py', f)]

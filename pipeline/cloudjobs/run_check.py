@@ -125,7 +125,7 @@ def tidy(run, repo):
     sweep(run.user)
     p = subprocess.run('find . -name __pycache__ -prune -exec rm -rf {} + && git -c safe.directory=* checkout -q -- . && git -c safe.directory=* clean -fdxq', shell=True, cwd=repo,
                        capture_output=True, text=True, env=run.env, **(dict(user=run.user, group=run.user, extra_groups=[]) if run.user else {}))
-    if p.returncode: raise RuntimeError(f'the copy could not be put back after a guard row (exit {p.returncode}): {p.stderr.strip()[-200:]}')
+    if p.returncode: raise RuntimeError(f'the copy could not be put back after a guard row (exit {p.returncode}): {p.stderr[-200:]}')
 
 
 def root_listing(at='/'):
