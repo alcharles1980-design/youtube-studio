@@ -785,6 +785,37 @@ def test_finding_builder_sweep(t):
     ok(any('.claude/skills/other/LEARNINGS.md' in x and 'gone' in x for x in p), f'a source file that git still tracks and the folder no longer has is named: {p}')
 
 
+def test_finding_removed_with_a_commit(t):
+    """Rule 52 round before attack 4b: one file of a pattern removed AND the removal committed was named by nothing (a ledger file, a retro, a
+    skill's lessons: every item it held gone, `check: ok`). Git's history names it; a removal that is meant is stated in ops/kb_sources.yaml."""
+    git = lambda d, *a: subprocess.run(['git', '-C', str(d), '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', *a], check=True, capture_output=True)
+    extra = {'.claude/skills/other/LEARNINGS.md': '- 2026-12-10 · a second skill lesson\n', 'learning/retros/c.jsonl': json.dumps(dict(id='abd', task='t', utc='2026-12-15T00:00:00', gotchas=['okapi gotcha'])) + '\n',
+             'ops/review_findings/b_review1.csv': FILES['ops/review_findings/a_review1.csv'].replace('a_review1', 'b_review1'), 'learning/external-skills/outside.md': '- 2026-12-10 · a lesson of a skill from outside\n'}
+    for n, f in enumerate(extra):
+        d = repo(t / f'rm{n}', **extra); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'base'); ok(not kb.load(d)[1]['problems'], f'the committed fixture reads clean: {kb.load(d)[1]["problems"]}')
+        git(d, 'rm', '-q', f); git(d, 'commit', '-qm', 'gone'); rc, o, e = run(d, 'check'); p = kb.load(d)[1]['problems']
+        ok(rc == 2 and any(f in x and 'removed by a commit' in x for x in p) and f in run(d, 'search', 'cost')[1].split('\n')[0], f'{f} removed with a commit is named by check and in the first line of every answer: {rc} {p}')
+        (d / 'ops/kb_sources.yaml').write_text(SRC + f'removed:\n  "{f}": "meant: the test says why"\n'); rc, o, e = run(d, 'check'); ok(rc == 0, f'{f}: a removal stated with its reason is accepted: {rc} {(o + e)[-300:]}')
+        (d / f).parent.mkdir(parents=True, exist_ok=True); (d / f).write_text(extra[f]); (d / 'ops/kb_sources.yaml').write_text(SRC); ok(not kb.load(d)[1]['problems'], f'{f} put back reads clean: {kb.load(d)[1]["problems"]}')
+    d = repo(t / 'rmv', **extra); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'base'); git(d, 'mv', '.claude/skills/other', '.claude/skills/renamed'); git(d, 'commit', '-qm', 'moved')
+    ok(not kb.load(d)[1]['problems'], f'a file moved to another name of its pattern is not "removed": {kb.load(d)[1]["problems"]}')
+    for n, (bad, word) in enumerate((('removed: [a.md]\n', 'removed'), ('removed:\n  "a.md": 7\n', 'removed'), ('removed:\n  "a.md": ""\n', 'removed'))):
+        d = repo(t / f'rmc{n}', **{'ops/kb_sources.yaml': SRC + bad}); rc, o, e = run(d, 'check'); ok(rc == 2 and 'kb_sources.yaml' in e and word in e, f'a removed list that is not "file": why is refused: {rc} {e[-200:]}')
+    # the one source line that is not among the twelve, with a real file of its kind (learn.py writes such pages)
+    conf = kb.yaml.safe_load(SRC); i = next(k for k, s in enumerate(conf['sources']) if s['glob'] == 'learning/external-skills/*.md'); s = conf['sources'][i]; page = 'learning/external-skills/outside.md'
+    d = repo(t / 'ex0', **{page: extra[page]}); got, rep = kb.load(d); ok(not rep['problems'] and any('skill from outside' in r['what'] and r['area'] == 'outside' for r in got), f'a lesson page of a skill from outside is read: {rep["problems"]}')
+    for n, (what, new, word) in enumerate((('removed', None, 'not covered'), ('with a typo in its pattern', {**s, 'glob': s['glob'] + 'x'}, 'not covered'), ('given to the inbox reader', {**s, 'type': 'inbox'}, 'no item found'),
+                                           ('given to the retro reader', {**s, 'type': 'retros'}, 'not a retro'), ('given to the design reader', {**s, 'type': 'design'}, 'not a list of rules'))):
+        text = kb.yaml.safe_dump({**conf, 'sources': conf['sources'][:i] + ([new] if new else []) + conf['sources'][i + 1:]}, sort_keys=False)
+        d = repo(t / f'ex{n + 1}', **{page: extra[page], 'ops/kb_sources.yaml': text}); rc, o, e = run(d, 'check')
+        ok(rc == 2 and page in o + e and word in o + e, f'the source line of the outside skills {what}: the page is named ({word}): {rc} {(o + e)[-300:]}')
+    keep = kb.subprocess.run
+    try:
+        kb.subprocess.run = lambda a, **kw: keep(['false'], **{k: v for k, v in kw.items()}) if a[:2] == ['git', 'log'] else keep(a, **kw)
+        d = repo(t / 'rmg'); keep(['git', '-C', str(d), 'add', '-A'], check=True); git(d, 'commit', '-qm', 'base'); p = kb.load(d)[1]['problems']; ok(any('git log' in x for x in p), f'git cannot tell which files were removed: said, not read as none: {p}')
+    finally: kb.subprocess.run = keep
+
+
 def test_finding_source_keys(t):
     """A key of a source line typed wrong ("requred: true") was read as a source that is not required: its missing page then said nothing."""
     for name, text in (('a misspelt key', SRC.replace('glob: "learning/PROBLEMS.md", required: true', 'glob: "learning/PROBLEMS.md", requred: true')), ('required as a word', SRC.replace('glob: "learning/PROBLEMS.md", required: true', 'glob: "learning/PROBLEMS.md", required: "yes"'))):

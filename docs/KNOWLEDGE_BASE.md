@@ -85,7 +85,9 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
     of `memory/CORRECTIONS.md` that is missing or stands twice (the bullets under it would be read as another kind).
   - A retro whose `gotchas`, `gotcha`, `time_lost_on` or `time_lost` holds anything but words, a list of words or a set of named words
     (a number, nothing, a list inside a list): it was read as the word "7" or "null" before.
-  - A source file that git still tracks and the folder no longer has (deleted, not yet committed).
+  - A source file that git still tracks and the folder no longer has (deleted, not yet committed), and one that a commit of this
+    history removed and that is not there now (`git log`; a file moved to another name is not removed). A removal that is meant is
+    stated in `ops/kb_sources.yaml` under `removed:` as `"file": why`. If git cannot say, that is named too.
   - A row of `evals/LESSONS_INDEX.md` whose number is not a number, stands twice, or is not on the pilot page.
 - COUNTED and printed, not named: on a table or bullet page, every line that is part of no item (a heading, text outside the tables and
   bullets, a "* " or numbered line, a comment, a "- " line on the inbox, the register or the index, where only rows are items). A lesson
@@ -104,14 +106,17 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
   `ops/kb_sources.yaml`. A row outside that list that reads this way is a fault: write a pipe inside a cell as `\|`.
 
 ## Limits: no word is said
-- One file of a pattern removed AND the removal committed (one ledger file, one retro, one skill's `LEARNINGS.md`): nothing knows what it
-  held. Git history is the guard. (Before the commit it is named: git still tracks the file.)
+- One file of a pattern removed by a commit, where git's history here does not reach that commit (a shallow copy, as on GitHub's
+  runner: `check` prints a NOTE saying so). Why it stays: only history knows what a pattern once matched; a tracked list of every
+  source file would be edited by every branch that files a retro or a review.
 - A row or a bullet deleted or reworded; an optional column or key cut together with its cells (the words are gone from the page itself);
-  a value replaced by other words of the right type (it is read as written); a bullet wrapped in an HTML comment; a row whose bars became tabs. A table row inside a code
+  a value replaced by other words of the right type (it is read as written). Why: the page itself no longer holds the words, and the
+  reader has no earlier copy to compare with; git's diff is the guard. Also: a bullet wrapped in an HTML comment; a row whose bars became tabs. A table row inside a code
   fence, indented as code or inside an HTML comment IS read as an item.
 - Under the tables of the two channel pages only "- " bullets are items: a "* " bullet or a numbered line there is not read. A plain
   sentence before the first bullet of `memory/MEMORY.md` is not read. (Both are counted: see "COUNTED and printed" above. Nobody
-  compares the count with yesterday's; it is a number to notice, not a refusal.)
+  compares the count with yesterday's; it is a number to notice, not a refusal. Why not a refusal: every page holds prose, headings
+  and procedure lists (214 such lines on 10 pages on 24 Dec 2026), and nothing in a line tells a lesson from prose.)
 - A row with one bar too many in a cell AND one cell missing at its end has the right number of cells and is read shifted.
 - Words are a to z, digits and the underscore: a word with an accent is cut at the accent, and other scripts are not matched.
 - A lesson line folded into the pilot lesson or inbox row it names is shown under that item (`show <id>`); the item takes the newest
@@ -123,6 +128,14 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
 - `export --out` writes in place (a reader during the write can see a cut file) and prints what was not read on stderr only; it will
   overwrite any file it is given. `index` cuts a line at 110 characters with no mark.
 - A finding id written twice in one design rule counts twice in its "seen".
+- `ops/fix_areas.yaml`: an area with no patterns, or an area name that is a number, reads clean: `for <area>` then matches by the area
+  word alone. `ops/kb_synonyms.yaml`: `groups: []` or an empty group reads clean: no synonyms are used. Why: neither loses an item;
+  both pages only widen what a question finds, and an empty list is a valid one.
+- `ops/fix_rounds.csv` belongs to the fix-rounds tool; `scripts/review_stats.py` reads four of its columns (date, event, real, source) for
+  one cross-check line and no total comes from it. Named: one of those columns missing or renamed, a count that is no number, bytes that
+  are not text. Printed as INCOMPLETE or DISAGREE: a changed count or source. With no word: a row with a cell fewer or more, a row
+  twice, a second header line, a changed `event` cell (the row leaves the cross-check), a file with its header only. Why: the file's
+  own shape is checked by its own tool (`scripts/fix_rounds.py`), and a cross-check that compares nothing changes no number of the ledger.
 - A sentence of plain text under a table is not an item.
 - A row listed in `loose:` that is damaged further, while it keeps two cells.
 - A retro's lessons under another name than `gotchas`, `gotcha`, `time_lost_on` or `time_lost` are not read.

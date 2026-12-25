@@ -76,6 +76,21 @@ def repo_files(root):
     return [f for f in listed if f not in GONE]
 
 
+def removed_files(root, globs):
+    """-> (the files of these patterns that a commit of this history removed and that are not there now, a note). A file moved to another
+    name is not removed. None when git cannot say; a repository with no commit yet has removed nothing. The note says when the history
+    here is cut short (a shallow copy), so older removals cannot be seen."""
+    run = lambda *a: subprocess.run(['git', *a], cwd=root, capture_output=True, text=True, timeout=20)
+    try:
+        if run('rev-parse', '-q', '--verify', 'HEAD').returncode: return [], ''
+        r = run('log', '-M', '--diff-filter=D', '--name-only', '--format=', '-z', 'HEAD', '--', *[f':(glob){g}' for g in globs])
+        shallow = run('rev-parse', '--is-shallow-repository').stdout.strip() == 'true'
+    except (OSError, subprocess.TimeoutExpired): return None, ''
+    if r.returncode: return None, ''
+    gone = sorted({f for f in r.stdout.replace('\n', '\0').split('\0') if f and not (pathlib.Path(root) / f).is_file()})
+    return gone, 'git history is cut short here (a shallow copy): a source file removed by an older commit cannot be seen' if shallow else ''
+
+
 def cells(line):
     """A table row's cells; a pipe inside `code` or written \\| is text."""
     out, cur, code, prev = [], '', False, ''
@@ -375,7 +390,9 @@ OUTSIDE = {}          # path -> the lines of a table page that nobody reads, in 
 def conf_fault(conf):
     """Why ops/kb_sources.yaml cannot be used, or '' when every part of it can."""
     if not isinstance(conf, dict) or not isinstance(conf.get('sources'), list) or not conf['sources']: return 'holds no list of sources'
-    if set(conf) - {'sources', 'not_a_source'}: return f'has a top key the reader does not know: "{sorted(map(str, set(conf) - {"sources", "not_a_source"}))[0]}"'
+    if set(conf) - {'sources', 'not_a_source', 'removed'}: return f'has a top key the reader does not know: "{sorted(map(str, set(conf) - {"sources", "not_a_source", "removed"}))[0]}"'
+    meant = conf.get('removed') or {}
+    if not isinstance(meant, dict) or not all(type(f) is str and type(w) is str and w.strip() for f, w in meant.items()): return 'has a removed list that is not "file": why (each in words)'
     for s in conf['sources']:
         if not isinstance(s, dict) or set(s) - {'type', 'glob', 'required', 'loose'} or not isinstance(s.get('glob'), str) or s.get('type') not in READERS or not isinstance(s.get('loose', []), list) or type(s.get('required', False)) is not bool: return f'has a source that is not {{type: one of {", ".join(READERS)}; glob: text; required: true or false; loose: a list}} and nothing else: {str(s)[:60]}'
     held = {(s['type'], s['glob']) for s in conf['sources'] if s.get('required') is True}
@@ -394,7 +411,7 @@ def same_item(a, b):
 def load(root=ROOT):
     """-> (records sorted by id, report). report: read {path: items}, problems [..], uncovered [..]."""
     ROOT_OF[0] = root = pathlib.Path(root)
-    rep = dict(read={}, problems=[], uncovered=[], loose={}, outside={})
+    rep = dict(read={}, problems=[], uncovered=[], loose={}, outside={}, notes=[])
     LOOSE.clear(); OUTSIDE.clear()
     try: conf = read_yaml((root / CONFIG).read_text())
     except (OSError, UnicodeError, yaml.YAMLError) as e: rep['problems'].append(f'{CONFIG} cannot be read ({type(e).__name__}): no source is read'); return [], rep
@@ -434,6 +451,10 @@ def load(root=ROOT):
                 if r['id'] not in out: out[r['id']] = r
                 elif same_item(out[r['id']], r): out[r['id']]['also'].append(f)          # the same item twice: one item
                 else: rep['problems'].append(f'{f}: id {r["id"]} is used twice with different words or fields')
+    was, note = removed_files(root, [s['glob'] for s in conf['sources']])
+    if was is None: rep['problems'].append('git log cannot say which source files were removed by a commit: not checked')
+    rep['problems'] += [f'{f}: removed by a commit and not there now: what it held is not read (put it back, or state it under removed: in {CONFIG} with the reason)' for f in was or [] if f not in (conf.get('removed') or {}) and f not in GONE]
+    if note: rep['notes'].append(note)
     if any(s['type'] == 'ledger' for s in conf['sources']) and not any(p.startswith(ledger.LEDGER + '/') for p in rep['problems']):
         try: ledger.read_rows(root)          # the ledger's own check of the whole folder: one report under two names, a file that is not .csv
         except ledger.Unreadable as e: rep['problems'].append(f'{ledger.LEDGER}/: {str(e)[:200]}')
@@ -664,6 +685,7 @@ def main(argv, root=ROOT):
         if areas(root) is None: rep['problems'].append('ops/fix_areas.yaml cannot be read'); print('ops/fix_areas.yaml cannot be read: `for` matches nothing by area')
         if synonyms(root) is None: rep['problems'].append(f'{SYNONYMS} cannot be read'); print(f'{SYNONYMS} cannot be read (every entry is text; quote words like "yes")')
         if rep['outside']: print('lines that are part of no item, by page: ' + ', '.join(f'{f} {c}' for f, c in sorted(rep['outside'].items())))
+        for n in rep['notes']: print(f'NOTE {n}')
         for f in rep['uncovered']: print(f'WARNING not covered by any source (add it to {CONFIG}, sources or not_a_source): {f}')
         print('check: FAIL' if rep['problems'] else f'check: ok, {len(records)} items, ids unique, two builds equal')
         return 2 if rep['problems'] else 0
