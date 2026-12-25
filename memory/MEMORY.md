@@ -130,6 +130,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-25 · A new workspace's money guard under-counts: job records of the old workspace are gone; read the true month figure from Hugging Face billing before the first paid run _(ops/test-budget, unknown)_
 - 2026-12-25 · ship preflight found three things only at the end: a remote branch turned 8 days old (pm REAL), an inbox id without a claim, finding files counted as code after the review: run ship.sh --preflight-fast BEFORE the counted pass, not after _(ops/test-budget, unknown)_
 - 2026-12-25 · tests/test_c9_clean_tree.py runs 440 to over 600 s on GitHub (244 s on an idle 2-CPU box): at 600 s it turned four runs red in a row; split it _(ops/test-budget, unknown)_
+- 2026-12-25 · mutate_cloud.py books kind mutate, which the money guard now refuses on the repo-checks line: a cloud mutation run needs kind check _(ops/push-fast, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
