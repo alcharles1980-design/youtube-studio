@@ -55,6 +55,22 @@ def test_a_suite_verdict_from_more_than_one_launch_says_so():
     rc, out = R.run(*s); expect(rc == 0 and 'never started' in out, f'an --again refused at the first shard is named: rc {rc}: {out[-600:]}')
 
 
+def test_again_that_found_the_run_still_going_says_whose_verdict_it_prints():
+    """own sweep, round 5 (the class of review 4 fresh, F4-1): --again launches nothing while the run is out; when that run then ended inside the same call, its PASS was printed with no word that it is not a new run"""
+    NOTE = 'this --again call started no new run for'
+    R = Repo(); R.set('stage', 'RUNNING'); R.tests(); hub_word(R, 'stage', None)
+    R.set('inspect', '404at%d' % (R.count('inspects.json') + 1)); rc, out = R.tests('--again')      # the first read of the job says nothing of its end; the poll then sees it ended
+    expect(rc == 0 and len(R.jobs()) == 1 and verdicts(out) and NOTE in out, f'one job: the verdict of the run already out is named as that: rc {rc}, {len(R.jobs())} jobs: {out[-600:]}')
+    rc, out = R.tests(); expect(rc == 0 and NOTE not in out, f'the plain command has nothing to say of it: {out[-300:]}')
+    time.sleep(1.1); rc, out = R.tests('--again'); expect(rc == 0 and len(R.jobs()) == 2 and NOTE not in out, f'a real new run carries no such note: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
+    R = shard_repo(extra=1); s = ('suite', '--shards', '4'); R.set('stage', 'RUNNING'); R.run(*s); n = R.count('inspects.json'); R.run(*s); each = (R.count('inspects.json') - n) // 2
+    hub_word(R, 'stage', None); R.set('inspect', 'runninguntil%d' % (R.count('inspects.json') + each + 1)); rc, out = R.run(*s, '--again'); hub_word(R, 'inspect', None)      # every shard still out when asked, ended at the poll
+    expect(rc == 0 and len(R.jobs()) == 4 and 'SUITE PASS' in out and NOTE + ' suite-1of4, suite-2of4, suite-3of4, suite-4of4' in out, f'a suite: rc {rc}, {len(R.jobs())} jobs: {out[-700:]}')
+    R = shard_repo(extra=1); R.set('stage', 'RUNNING'); R.run(*s); hub_word(R, 'stage', None); time.sleep(1.1)
+    R.set('inspect', '404at%d' % (R.count('inspects.json') + 1)); rc, out = R.run(*s, '--again'); hub_word(R, 'inspect', None)      # shard 1 alone is taken as still out
+    expect(rc == 0 and len(R.jobs()) == 7 and NOTE + ' suite-1of4:' in out and 'not from one launch' in out, f'a suite with one shard kept: rc {rc}, {len(R.jobs())} jobs: {out[-900:]}')
+
+
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_') and callable(f): f()

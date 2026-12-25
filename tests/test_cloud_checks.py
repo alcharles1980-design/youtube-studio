@@ -52,6 +52,7 @@ class HfApi:
             if j['id'] == job_id and not _gone(job_id):
                 job = _job(j)
                 if w == 'nolabels': job.labels = None
+                if w.startswith('runninguntil') and n < int(w[12:]): job.status.stage = 'RUNNING'      # still going at the first reads of a call, ended at its later ones
                 return job
         raise _http(404, 'job not found')      # as the real hub: an HTTP error with a status
     def cancel_job(self, *, job_id):

@@ -320,6 +320,12 @@ def say(o, text):
     print(text)
 
 
+def kept_note(o, checks):
+    """--again launches nothing for a run that is still out. When that run has ended by the time this call reads it, its verdict is printed: said, so it is not taken for a new run's"""
+    kept = [c for c in checks if c not in o.started]
+    if o.again and kept: print(f"NOTE: this --again call started no new run for {', '.join(kept)}: the run already out had not ended when it asked, and what is shown is that run's result. Add --again for a new one" + (' (every shard runs again).' if len(checks) > 1 else '.'))
+
+
 def merge(files, results, n):
     """-> fault lines: every job reported, and every test file ran in exactly one (from what each job's tests/check_repo.py says it RAN). The judge is CI's: ci_shards.verify."""
     faults = [f'no result from shard {i} of {n}' for i in range(1, n + 1) if f'suite-{i}of{n}' not in results]
@@ -353,6 +359,7 @@ def suite_in_shards(api, o):
     if len(set(calls.values())) > 1:      # shards of different launches in one verdict: said, never silent
         newest = max(calls.values()); ran_now = [c for c in calls if calls[c] == newest]
         print(f"NOTE: this verdict is not from one launch: only {', '.join(ran_now)} were run by the newest call that launched one; {', '.join(c for c in calls if c not in ran_now)} are from an earlier one. For one verdict from one launch, add --again: every shard runs again, {', '.join(ran_now)} too (a new paid job for each shard).")
+    kept_note(o, [check for _, _, check in done if check in results])
     ok = not faults and len(results) == n and all(r['ok'] for r in results.values())
     failed = any(not r['ok'] and not r.get('error') for r in results.values())
     cost = sum(r.get('actual_usd') or 0 for r in recs)
@@ -591,7 +598,7 @@ def main(argv, api=None):
         if done is None:
             say(o, missing_note(rec) or f"STILL RUNNING: job {rec['job_id']} (run {rec['tag']}). Run the same command again; it does not launch another."); return 3
         res, folder = collect(api, done, check, sha)
-        return report(res, paidjob.find(tag=done['tag']) or done, folder)
+        rc = report(res, paidjob.find(tag=done['tag']) or done, folder); kept_note(o, [check]); return rc
     except NoVerdict as e: say(o, e); return 2
     except paidjob.Stop as e: say(o, e); return 2      # the money guard, the off switch, a launch that needs a human: no verdict, never "the check failed"
     except SystemExit: raise
