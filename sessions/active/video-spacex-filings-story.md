@@ -16,7 +16,7 @@ Status: blocked
 - [not asked yet; raised 20 Dec 2026] (spacex-v4-preview) SpaceX v4 preview: a sheet of the new scenes and one 2-minute sample (made with the R18 imagery: NASA archive, GPU images, motion, new layouts), sent before the full v4 render. Is the new look right? -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]
-- (+88 more: ops/asks.yaml)
+- (+87 more: ops/asks.yaml)
 
 ## STOP brakes (python3 scripts/engine.py check)
 - 2026-12-17-spacex-filings-story: status behind the work: 5 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render); media.json previews/full-v4-phone-720p.mp4 (a full render)) but th...

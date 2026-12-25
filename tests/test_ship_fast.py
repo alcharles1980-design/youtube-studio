@@ -59,11 +59,11 @@ with tempfile.TemporaryDirectory() as t:
     r = subprocess.run(['bash', 'scripts/ship.sh', '--preflight', '--checks-changed', 'TEST stub suite'], cwd=work, env=e, capture_output=True, text=True, timeout=120)
     check('a full preflight runs no local test suite and says GitHub runs it', r.returncode == 0 and not ran.exists() and 'no local test suite' in r.stdout, r.stdout + r.stderr)
 
-# pre-push: the ship's own push runs nothing again; anyone else's push runs the repo test and, when hooks changed, the self-tests
+# pre-push: the ship's own push runs nothing again; anyone else's push runs the static checks; no push runs the hook self-tests (GitHub does)
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work = td / 'w'; (work / 'scripts').mkdir(parents=True); (work / '.githooks').mkdir(); (work / 'tests').mkdir()
     shutil.copy(ROOT / '.githooks/pre-push', work / '.githooks/pre-push')
-    (work / 'scripts/repo_ci.sh').write_text(f'echo x >> {td}/suite\n'); (work / 'tests/test_hooks.sh').write_text(f'echo x >> {td}/selftests\n')
+    (work / 'scripts/repo_ci.sh').write_text(f'echo "$@" >> {td}/suite\n'); (work / 'tests/test_hooks.sh').write_text(f'echo x >> {td}/selftests\n')
     (work / '.agent-team.yaml').write_text('test: true\n')
     e = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_TEAM_'))}; e['GIT_CONFIG_GLOBAL'] = '/dev/null'
     g = lambda *a: subprocess.run(['git', '-C', str(work), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True, env=e).stdout.strip()
@@ -76,9 +76,9 @@ with tempfile.TemporaryDirectory() as t:
     r = push(sha)
     check("the ship's push: no repo test and no hook self-tests again", r.returncode == 0 and not (td / 'suite').exists() and not (td / 'selftests').exists() and 'SKIPPED' in r.stderr, r.stderr)
     r = push('')
-    check('any other push: repo test and hook self-tests both run', r.returncode == 0 and (td / 'suite').exists() and (td / 'selftests').exists(), r.stderr)
+    check('any other push: the static checks run, no test suite and no hook self-tests', r.returncode == 0 and (td / 'suite').read_text() == '--test --static\n' and not (td / 'selftests').exists(), r.stderr)
     r = push('0' * 39 + '1')
-    check('a switch naming another commit skips nothing', r.returncode == 0 and (td / 'suite').exists() and (td / 'selftests').exists(), r.stderr)
+    check('a switch naming another commit skips nothing', r.returncode == 0 and (td / 'suite').read_text() == '--test --static\n', r.stderr)
 
 # render_fg.sh checks disk before it starts a render
 src = (ROOT / 'scripts/render_fg.sh').read_text()

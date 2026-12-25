@@ -1,7 +1,7 @@
 """Quick health check of the youtube-studio repo (13 Dec 2026). Run before merging any change to the pipeline or the docs:
     python3 tests/check_repo.py            everything (CI)
-    python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (the pre-push hook)
-    python3 tests/check_repo.py --no-tests the lints only, no test file is run; it says so in a loud line (used by tests/test_check_tracked_only.py)
+    python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (by hand)
+    python3 tests/check_repo.py --no-tests the lints only, no test file is run; it says so in a loud line (the pre-push hook, as repo_ci.sh --static)
 The check judges what git holds: tracked files, plus new files that are NOT ignored. A git-ignored scratch folder (content/zz-*/, a local
 trial script) is never read: on 15 Dec 2026 such folders failed the local run before a push although a clean copy passed.
 Checks: every tracked .py compiles; the research scripts and their copy in the yt-video-research skill are identical;
@@ -14,7 +14,7 @@ lessons index is current; every claims ledger agrees with its script; the facts 
 self-tests; every blueprint has a version and an evidence block; the template keeps its value and structure fields; no
 saved pull of data has been edited.
 Exit 1 on any failure."""
-import csv, filecmp, importlib.util, json, os, pathlib, py_compile, re, runpy, signal, subprocess, sys, time
+import csv, filecmp, importlib.util, json, os, pathlib, py_compile, re, runpy, signal, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True      # loading the hook helpers must not leave __pycache__ folders in .githooks
@@ -25,30 +25,34 @@ def lap(name):
     """Record how long the part since the last lap took (the three slowest are printed at the end)."""
     global T_LAP
     LAPS.append((time.time() - T_LAP, name)); T_LAP = time.time()
-files = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+# -z and check=True: split on spaces, a tracked file with a space or a non-ASCII name came out in pieces (or quoted) that no lint and not the secret
+# scan could open, and was skipped in silence; a git that fails must never read as "no files" (25 Dec 2026).
+files = [f for f in subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0') if f]
 NO_TESTS = '--no-tests' in sys.argv[1:]
 if not NO_TESTS:      # 21 Dec 2026: a full run once filled the disk (a test held 2.9 GB of temp files); refuse to start under 6 GB free (diskcheck.MIN_FREE_GB), for the repo's disk and for /tmp
     sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import diskcheck
     _min = float(os.environ.get('CHECK_REPO_MIN_FREE_GB', diskcheck.MIN_FREE_GB))
     for _d in (ROOT, pathlib.Path('/tmp')):
         if diskcheck.free_gb(_d) < _min: sys.exit(f'check_repo: not started: {diskcheck.free_gb(_d):.1f} GB free on the disk of {_d}, under {_min:g} GB; free disk first (the tests write temp files).\n' + '\n'.join(diskcheck.report(None, ROOT)))
-if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); never use it before a push !!!')
+if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); GitHub runs them before anything merges !!!')
 # Q12: the repo check is light and NEVER takes the machine's heavy lock (a render running for hours must not refuse a push or a ship). Its tests get a private lock, so the small renders and packs
 # they make do not meet a real one. The one heavy file, test_cloud_states.py, is given the real lock and runs its quick set when another job holds it (the check on GitHub, on an idle machine, runs it in full).
 TEST_LOCK = os.environ.get('YS_HEAVY_LOCK') or '/tmp/ys-heavy.lock'
 def test_env(name):
     if name == 'test_cloud_states.py': return {'YS_HEAVY_LOCK': TEST_LOCK, 'YS_HEAVY_FALLBACK': 'quick'}
     return {'YS_HEAVY_LOCK': f'/tmp/ys-heavy-tests.{os.getpid()}.lock'}
-HELD = {h for h in subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n') if h}
+HELD = {h for h in subprocess.run(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0') if h}
 HELD_DIRS = {str(par) for h in HELD for par in pathlib.PurePosixPath(h).parents if str(par) != '.'}
 def held(p):
     """Is this file, or any file under this folder, held by git (tracked, or new and not ignored)? Ignored local files are never checked."""
     rel = str(pathlib.Path(p).relative_to(ROOT)) if pathlib.Path(p).is_absolute() else str(p).rstrip('/')
     return rel in HELD or rel in HELD_DIRS
 
-for f in [f for f in files if f.endswith('.py')]:
-    try: py_compile.compile(str(ROOT / f), doraise=True, cfile='/tmp/_check.pyc')
-    except py_compile.PyCompileError as e: fails.append(f'does not compile: {f}: {e.msg.splitlines()[-1]}')
+# the compiled file goes into a folder of this run's own: a fixed /tmp/_check.pyc left by another user crashed the whole check (25 Dec 2026)
+with tempfile.TemporaryDirectory() as pyc_:
+    for f in [f for f in files if f.endswith('.py')]:
+        try: py_compile.compile(str(ROOT / f), doraise=True, cfile=os.path.join(pyc_, '_check.pyc'))
+        except py_compile.PyCompileError as e: fails.append(f'does not compile: {f}: {e.msg.splitlines()[-1]}')
 
 a, b = ROOT / 'pipeline/research', ROOT / '.claude/skills/yt-video-research/scripts'
 for n in ('comp.py', 'prevideo.py', 'ytr.py', 'requirements.txt'):
@@ -408,7 +412,8 @@ for t_, d_ in sorted(ran_.items()): print(f'dur tests/{t_} {d_}')     # python3 
 if SHARD_OUT: pathlib.Path(SHARD_OUT).write_text(json.dumps({'shard': SHARD, 'ran': ran_}))
 slow = sorted(LAPS, reverse=True)[:3]
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
-print(f'tests run ({len(TEST_FILES) - len(SKIPPED)}): ' + ', '.join(t_ for t_ in TEST_FILES if t_ not in SKIPPED))
+ran_names_ = [] if NO_TESTS else [t_ for t_ in TEST_FILES if t_ not in SKIPPED]
+print(f'tests run ({len(ran_names_)}): ' + ('none (--no-tests)' if NO_TESTS else ', '.join(ran_names_)))
 if SKIPPED and not SHARD: print(f'--fast SKIPPED {len(SKIPPED)} slow test file(s) (tests/slow_tests.txt; the check on GitHub runs them): ' + ', '.join(SKIPPED))
 print(f'took {time.time() - T0:.0f} s; slowest: ' + '; '.join(f'{n} {d:.1f} s' for d, n in slow))
 sys.exit(1 if fails else 0)
