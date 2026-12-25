@@ -382,21 +382,29 @@ def settings():
 
 
 BRAKE_LIMITS = ('run_limit_usd', 'video_budget_usd', 'month_budget_usd')
+LIMIT_CEILING = 1000.0      # dollars: no limit of Albert's is near it (the largest is the $40 month budget); a figure above it is a slip of the hand or a damaged file
+
+
+def limit_problem(v):
+    """-> (the limit in dollars, None), or (None, what is wrong with it). The ONE rule for a limit of Albert's: a finite number above 0 and at most LIMIT_CEILING. The money guard
+    (pipeline/spend_guard.py limit_value) and the brakes here (checked_limits) both ask this function; it lives here because the engine also runs where pipeline/ is not copied."""
+    try: v = float(v)
+    except (ValueError, TypeError) as e: return None, f'is not a number ({type(e).__name__})'
+    if not (0 < v <= LIMIT_CEILING): return None, f'is {v}: it must be a number above 0 and at most {LIMIT_CEILING:g}'
+    return v, None
 
 
 def checked_limits(s):
-    """the figures the brakes compare against, checked ONCE: wip_limit (a finite number at or above 0) and the three money limits (pipeline/spend_guard.py limit_of: the one
+    """the figures the brakes compare against, checked ONCE: wip_limit (a finite number at or above 0) and the three money limits (limit_problem: the one
     rule for a limit, a finite number above 0 and at most its ceiling). -> (a copy of the settings in which a figure that fails is 0, the tightest reading, so no comparison
     on it can read "no brake" or end in a raw error; [(key, what is wrong)]). A NaN there made every comparison false: no brake; a word ended the engine in a TypeError."""
-    sys.path.insert(0, str(ROOT / 'pipeline')); import spend_guard
     s, bad = dict(s), []
     w = s.get('wip_limit')
     if isinstance(w, bool) or not isinstance(w, (int, float)) or not (0 <= w < float('inf')): bad.append(('wip_limit', f'ops/engine.json wip_limit is {w!r}: it must be a number at or above 0')); s['wip_limit'] = 0
     for k in BRAKE_LIMITS:
-        try: v = spend_guard.limit_of(s, k)
-        except SystemExit as e: bad.append((k, str(e).removeprefix('REFUSED: '))); s[k] = 0
-        else:
-            if not isinstance(s[k], (int, float)) or isinstance(s[k], bool): s[k] = v      # "40" reads as 40, as the money guard reads it
+        v, why = limit_problem(s.get(k))
+        if why: bad.append((k, f'ops/engine.json {k} {why}')); s[k] = 0
+        elif not isinstance(s[k], (int, float)) or isinstance(s[k], bool): s[k] = v      # "40" reads as 40, as the money guard reads it
     return s, bad
 
 

@@ -26,7 +26,6 @@ usage (a check, never starts anything): python3 pipeline/spend_guard.py FLAVOR T
 import csv, datetime, math, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-LIMIT_CEILING = 1000.0      # dollars: no limit of Albert's is near it (the largest is the $40 month budget); a figure above it is a slip of the hand or a damaged file
 HEADER = 'utc,branch,project,service,what,est_usd,actual_usd,approved_by'.split(',')      # the ledger's first line, as paidjob.cost_row writes it
 DUST = 0.005                # dollars: an amount down to minus half a cent is rounding dust (the adder rounds its total to 2 places); the real ledger has one, an estimate of -0.0003 (21 Dec 2026)
 
@@ -41,10 +40,10 @@ def settings():
 def limit_value(v, name):
     """`v` as a limit in dollars, or a named refusal: a finite number above 0 and at most LIMIT_CEILING. `name` says where the figure came from. The ONE rule for every limit,
     whether it is read from ops/engine.json (limit_of) or handed to check() by a caller in `spent`."""
-    try: v = float(v)
-    except (ValueError, TypeError) as e: raise SystemExit(f'REFUSED: {name} is not a number ({type(e).__name__}): the money guard needs every one of Albert\'s limits')
-    if not (0 < v <= LIMIT_CEILING): raise SystemExit(f'REFUSED: {name} is {v}: it must be a number above 0 and at most {LIMIT_CEILING:g}')
-    return v
+    import engine      # the rule itself is scripts/engine.py limit_problem (the engine's brakes ask it too, and the engine runs where pipeline/ is not copied)
+    x, why = engine.limit_problem(v)
+    if why: raise SystemExit(f'REFUSED: {name} {why}' + (": the money guard needs every one of Albert's limits" if x is None and 'is not a number' in why else ''))
+    return x
 
 
 def amount_value(v, name):
@@ -73,6 +72,8 @@ def _run_limit():
 def __getattr__(name):
     """spend_guard.LIMIT, read when it is asked for and never at import: a broken ops/engine.json must not stop `cloud_checks.py --help`, a collect of a paid job or an import."""
     if name == 'LIMIT': return _run_limit()
+    if name == 'LIMIT_CEILING':
+        import engine; return engine.LIMIT_CEILING      # one place for the ceiling: scripts/engine.py
     raise AttributeError(name)
 
 

@@ -459,6 +459,7 @@ def test_a_brake_limit_the_engine_cannot_read_is_a_stop_brake_never_no_brake():
             got = stops(snap_of(wip_limit=bad), 'bad-setting'); assert len(got) == 1 and got[0]['message'].startswith('ops/engine.json wip_limit is '), (bad, got)
         for good in (0, 1, 2, 2.0): assert not stops(snap_of(wip_limit=good), 'bad-setting'), good
         assert len(stops(snap_of(wip_limit='x', month_budget_usd=float('nan'), video_budget_usd=None, run_limit_usd=0), 'bad-setting')) == 4
+        for key in ('wip_limit', 'video_budget_usd', 'month_budget_usd'): assert codes(snap_of(**{key: float('nan')})) == ['bad-setting'], f'{key}: the brake on a figure that cannot be read is the one named line, not also a comparison with the 0 that stands in for it: {codes(snap_of(**{key: float("nan")}))}'
         s, bad = engine.checked_limits(dict(engine.DEFAULTS, month_budget_usd='40', video_budget_usd=float('nan'))); assert s['month_budget_usd'] == 40.0 and s['video_budget_usd'] == 0 and [k for k, _ in bad] == ['video_budget_usd']
         assert codes(dict(snap_of(wip_limit=0), wip=1)) == ['wip-limit'] and codes(dict(snap_of(), wip=3)) == ['wip-limit']
     with scratch([(VIDEO, 40.00)]): assert codes(dict(snap_of(), videos=[])) == ['month-budget'], 'the brakes on good settings are the brakes as before'
