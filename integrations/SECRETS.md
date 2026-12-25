@@ -44,16 +44,16 @@ Every publishing rule in this repo (ENGINE.md section 5) is backed by a pattern 
 | Switch | Skips | Loud line? |
 |---|---|---|
 | `git commit --no-verify` | pre-commit (secret scan, syntax, board rebuild) and the commit-msg trailer rule | No (git skips the hook). The Claude hook `pre-tool-use.sh` asks Albert first; CI still scans the commit |
-| `git push --no-verify` | pre-push (main block, fast repo test, hook self-tests) | No (git skips the hook). The Claude hook blocks it; CI and `scripts/ship.sh` still wait for the full check on GitHub |
+| `git push --no-verify` | pre-push (main block, the repo test's static checks) | No (git skips the hook). The Claude hook blocks it; CI and `scripts/ship.sh` still wait for the full check on GitHub |
 | `git config agentteam.allowMainPush true` or `allow_main_push: true` in `.agent-team.yaml` | the block on pushing to main | Yes, on each push to main (`pre-push`); the Claude hook asks before the setting is typed |
-| `AGENT_TEAM_PREPUSH_TESTED=<commit>` | pre-push's repo test for that exact commit (set only by `scripts/ship.sh`, which has just run the full check on it) | Yes |
+| `AGENT_TEAM_PREPUSH_TESTED=<commit>` | pre-push's static checks for that exact commit (set only by `scripts/ship.sh`, which has just run the full check on it) | Yes |
 | `SHIP_TEST_CMD=...` | `ship.sh`'s one local repo check (replaced by that command) | Yes |
 | `SHIP_SESSION_CMD=...` | `ship.sh`'s end-of-session checks (replaced) | Yes |
 | `SHIP_NO_RETRO_CHECK=1` | `ship.sh`'s retro check | Yes |
 | `GH=<program>` | `ship.sh` talks to that program instead of `gh` (a test stand-in) | Yes, when it is not `gh` |
 | `ship.sh --checks-changed "<why>"` | not a skip: it lets a branch that edits the checks themselves (`validate.yml`, `scripts/repo_ci.sh`, `tests/check_repo.py`, the `test` / `ci_setup` lines) go on; the file list and the reason go into the pull request text | Yes (the list) |
 | `install.sh --overwrite PATH` / `--overwrite-all` | the refusal to replace a shared file changed in this repo | Yes |
-| `python3 tests/check_repo.py --fast` | the test files named in `tests/slow_tests.txt` (the pre-push hook uses it; ship.sh and CI do not) | Yes: it prints which it skipped |
+| `python3 tests/check_repo.py --fast` | the test files named in `tests/slow_tests.txt` (by hand only; ship.sh and CI do not use it) | Yes: it prints which it skipped |
 | `tests/legacy_handoffs.txt`, `tests/append_only_baseline.txt`, `tests/optional_imports.txt`, `tests/slow_tests.txt` | one rule each, for the files named | They are tracked: any addition shows in the diff |
 | jq missing | the Claude hooks that parse JSON (`pre-tool-use.sh`) | One line on stderr ("guardrail skipped"). `publish_guard.py` needs no jq |
 | `commit-msg` `Agent:` trailer rule | OURS (the setup review, 14 Dec 2026), not Albert's; merges and reverts are exempt | n/a |
