@@ -86,6 +86,11 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
   - A retro whose `gotchas`, `gotcha`, `time_lost_on` or `time_lost` holds anything but words, a list of words or a set of named words
     (a number, nothing, a list inside a list): it was read as the word "7" or "null" before.
   - A source file that git still tracks and the folder no longer has (deleted, not yet committed).
+  - A row of `evals/LESSONS_INDEX.md` whose number is not a number, stands twice, or is not on the pilot page.
+- COUNTED and printed, not named: on a table or bullet page, every line that is part of no item (a heading, text outside the tables and
+  bullets, a "* " or numbered line, a comment, a "- " line on the inbox, the register or the index, where only rows are items). A lesson
+  written there in another form cannot be told from prose, so the first lines of every answer carry the total ("kb: N lines on M pages
+  are part of no item") and `check` and `stats` list the count per page: the number moves when such a line is added.
   - What the ledger's own check of its whole folder refuses (`review_findings.read_rows`): one report under two file names, a file
     that is not .csv, a finding row with no id.
 - A new key in the retro lines (`scripts/retro.py`) must be declared in `SCHEMA['retros']` (read, or `unread`), or `check` fails.
@@ -105,7 +110,8 @@ Any other text page that appears under `learning/` or `memory/` fails `check` un
   a value replaced by other words of the right type (it is read as written); a bullet wrapped in an HTML comment; a row whose bars became tabs. A table row inside a code
   fence, indented as code or inside an HTML comment IS read as an item.
 - Under the tables of the two channel pages only "- " bullets are items: a "* " bullet or a numbered line there is not read. A plain
-  sentence before the first bullet of `memory/MEMORY.md` is not read.
+  sentence before the first bullet of `memory/MEMORY.md` is not read. (Both are counted: see "COUNTED and printed" above. Nobody
+  compares the count with yesterday's; it is a number to notice, not a refusal.)
 - A row with one bar too many in a cell AND one cell missing at its end has the right number of cells and is read shifted.
 - Words are a to z, digits and the underscore: a word with an accent is cut at the accent, and other scripts are not matched.
 - A lesson line folded into the pilot lesson or inbox row it names is shown under that item (`show <id>`); the item takes the newest

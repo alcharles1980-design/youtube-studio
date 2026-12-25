@@ -172,6 +172,19 @@ def table_rows(text, bad, kind, loose=None):
     closed()
 
 
+def outside(text, dashes_read=True):
+    """How many lines of a table or bullet page are part of no item: headings, text outside the tables and bullets, "* " and numbered lines,
+    comments, and "- " lines on a page where only the rows are items. A lesson written there in another form cannot be told from prose, so
+    these lines are COUNTED and the count is printed with every answer (`check` and `stats` list the pages): the number moves when one is added."""
+    n, cur = 0, False
+    for l in text.splitlines():
+        if not l.strip() or l.lstrip().startswith('|'): cur = False
+        elif l.startswith('- ') and dashes_read: cur = True
+        elif cur and l[:1] in (' ', '\t'): pass          # a bullet's further lines
+        else: cur = False; n += 1
+    return n
+
+
 def is_a(v, t):
     if t == 'sayings': return type(v) is str or (type(v) in (list, dict) and all(type(x) is str for x in (v.values() if type(v) is dict else v)))
     return (isinstance(v, list) and all(type(x) is str for x in v)) if t == 'words' else type(v) is t          # type(): true is not a number, a number not text
@@ -233,8 +246,12 @@ def read_pilot(path, text, bad):
     if not idx.is_file(): bad.append('evals/LESSONS_INDEX.md is not there: what holds each pilot lesson is not known')
     else:
         index, faults = idx.read_text(errors='replace'), []
-        held = {r['#']: r['held by'] for r in table_rows(index, faults, 'index')}
-        if not held or faults or '\n<<<<<<< ' in '\n' + index: bad.append('evals/LESSONS_INDEX.md holds no table of "#" and "held by" rows, or a merge conflict: what holds each pilot lesson is not known' + (f' ({faults[0][:90]})' if faults else ''))
+        OUTSIDE['evals/LESSONS_INDEX.md'] = outside(index, False)
+        rows = list(table_rows(index, faults, 'index')); held = {r['#']: r['held by'] for r in rows}
+        mine = {r['#'] for r in table_rows(text, [], 'pilot', [])}
+        faults += [f'index row "{r["#"][:20]}": not a number' for r in rows if not r['#'].isdigit()][:1] + [f'lesson {n} twice in the index' for n, c in collections.Counter(r['#'] for r in rows).items() if c > 1][:1]
+        faults += [f'lesson {r["#"]} of the index is not on this page' for r in rows if r['#'].isdigit() and r['#'] not in mine][:1]
+        if not held or faults or '\n<<<<<<< ' in '\n' + index: bad.append('evals/LESSONS_INDEX.md: ' + (faults[0][:90] if faults else 'no table of "#" and "held by" rows, or a merge conflict') + ': what holds each pilot lesson is not known')
     loose = []
     LOOSE[path] = loose
     for r in table_rows(text, bad, 'pilot', loose):
@@ -352,6 +369,7 @@ ROOT_OF = [ROOT]
 MORE = 'full text and fix: kb.py show <id>'
 LIMIT = 10          # seconds `for` may take before it gives up
 LOOSE = {}          # path -> (line number, id) of the rows read loosely in the last load()
+OUTSIDE = {}          # path -> the lines of a table page that nobody reads, in the last load()
 
 
 def conf_fault(conf):
@@ -376,8 +394,8 @@ def same_item(a, b):
 def load(root=ROOT):
     """-> (records sorted by id, report). report: read {path: items}, problems [..], uncovered [..]."""
     ROOT_OF[0] = root = pathlib.Path(root)
-    rep = dict(read={}, problems=[], uncovered=[], loose={})
-    LOOSE.clear()
+    rep = dict(read={}, problems=[], uncovered=[], loose={}, outside={})
+    LOOSE.clear(); OUTSIDE.clear()
     try: conf = read_yaml((root / CONFIG).read_text())
     except (OSError, UnicodeError, yaml.YAMLError) as e: rep['problems'].append(f'{CONFIG} cannot be read ({type(e).__name__}): no source is read'); return [], rep
     if conf_fault(conf): rep['problems'].append(f'{CONFIG} {conf_fault(conf)}: no source is read'); return [], rep
@@ -398,6 +416,7 @@ def load(root=ROOT):
                 text = (root / f).read_text()
                 if '\0' in text: bad.append(f'{text.count(chr(0))} NUL byte(s) (a write that was cut off, or not a text file)')
                 bad += [f'line {n}: a merge conflict marker' for n, l in enumerate(text.splitlines(), 1) if l.startswith(('<<<<<<< ', '>>>>>>> '))]
+                if SCHEMA[s['type']]['kind'] in ('table', 'bullets'): OUTSIDE[f] = outside(text, s['type'] not in ('inbox', 'problems'))          # on those two pages only the rows are items
                 got = list(READERS[s['type']](f, text, bad))
             except (OSError, UnicodeError) as e: bad.append(f'cannot be read ({type(e).__name__})')
             except Exception as e: bad.append(f'the reader failed ({type(e).__name__}: {str(e)[:80]})')
@@ -418,7 +437,7 @@ def load(root=ROOT):
     if any(s['type'] == 'ledger' for s in conf['sources']) and not any(p.startswith(ledger.LEDGER + '/') for p in rep['problems']):
         try: ledger.read_rows(root)          # the ledger's own check of the whole folder: one report under two names, a file that is not .csv
         except ledger.Unreadable as e: rep['problems'].append(f'{ledger.LEDGER}/: {str(e)[:200]}')
-    rep['loose'] = {f: len(v) for f, v in LOOSE.items() if v}
+    rep['loose'] = {f: len(v) for f, v in LOOSE.items() if v}; rep['outside'] = {f: n for f, n in OUTSIDE.items() if n}
     skip = [glob_re(g) for g in conf.get('not_a_source') or {}]
     rep['uncovered'] = [f for f in files if lesson_like(f) and f not in taken and not any(x.match(f) for x in skip)]
     # a lesson that names exactly one other item (a pilot lesson or inbox id) is another source line of that item, not a second item
@@ -539,8 +558,10 @@ def head(records, rep):
     s = f'kb: {len(records)} items ({sum(rep["read"].values())} rows read from {len(rep["read"])} files)'
     s += '; NOT READ: ' + ' | '.join(rep['problems']) if rep['problems'] else '; every declared source read'
     n = sum(rep['loose'].values())
-    return s + (f'\nkb: {n} rows read loosely (another number of cells than their table: id and text only, or later fields empty): '
-                + ', '.join(f'{f} {c}' for f, c in sorted(rep['loose'].items())) if n else '')
+    s += (f'\nkb: {n} rows read loosely (another number of cells than their table: id and text only, or later fields empty): '
+          + ', '.join(f'{f} {c}' for f, c in sorted(rep['loose'].items())) if n else '')
+    m = sum(rep['outside'].values())
+    return s + (f'\nkb: {m} lines on {len(rep["outside"])} pages are part of no item (headings, text outside tables and bullets, "* " and numbered lines; `check` lists the pages)' if m else '')
 
 
 def areas(root):
@@ -642,10 +663,12 @@ def main(argv, root=ROOT):
         if rep['uncovered']: rep['problems'].append(f'{len(rep["uncovered"])} lessons-like file(s) that no source covers')
         if areas(root) is None: rep['problems'].append('ops/fix_areas.yaml cannot be read'); print('ops/fix_areas.yaml cannot be read: `for` matches nothing by area')
         if synonyms(root) is None: rep['problems'].append(f'{SYNONYMS} cannot be read'); print(f'{SYNONYMS} cannot be read (every entry is text; quote words like "yes")')
+        if rep['outside']: print('lines that are part of no item, by page: ' + ', '.join(f'{f} {c}' for f, c in sorted(rep['outside'].items())))
         for f in rep['uncovered']: print(f'WARNING not covered by any source (add it to {CONFIG}, sources or not_a_source): {f}')
         print('check: FAIL' if rep['problems'] else f'check: ok, {len(records)} items, ids unique, two builds equal')
         return 2 if rep['problems'] else 0
     if cmd == 'stats':
+        if rep['outside']: print('lines that are part of no item, by page: ' + ', '.join(f'{f} {c}' for f, c in sorted(rep['outside'].items())))
         print('\n'.join(stats(records, rep))); return 2 if rep['problems'] else 0
     if cmd == 'export':
         text = ''.join(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n' for r in records)

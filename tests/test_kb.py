@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """scripts/kb.py on a small fixed repo (stated results), then on the real one. No network. Run as a script."""
-import contextlib, io, json, pathlib, shutil, subprocess, sys, tempfile
+import contextlib, io, json, pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -731,12 +731,26 @@ def test_finding_builder_sweep(t):
     probs = lambda d: kb.load(d)[1]['problems']
     d = repo(t / 'w1', **{'evals/INBOX.md': FILES['evals/INBOX.md'].replace('check the cost row', 'check the \0cost row')}); p = probs(d)
     ok(any('evals/INBOX.md' in x and 'NUL' in x for x in p), f'a NUL byte in a page is named: {p}')
-    d = repo(t / 'w2', **{'channel/PILOT_LESSONS.md': 'The tables were turned into a list.\n\n- 1: robotic opening (a rule)\n- 2: a second lesson\n'}); p = probs(d)
-    ok(any('channel/PILOT_LESSONS.md' in x and 'no table row' in x for x in p), f'a table page whose tables are gone (bullets stay) is named: {p}')
+    d = repo(t / 'w2', **{'channel/SCRIPT_FLAWS.md': 'The tables were turned into a list.\n\n- headline fragment: write a sentence\n- a second flaw\n'}); p = probs(d)
+    ok(any('channel/SCRIPT_FLAWS.md' in x and 'no table row' in x for x in p), f'a table page whose tables are gone (bullets stay) is named: {p}')
     head = FILES['evals/INBOX.md'].split('\n')[0] + '\n' + FILES['evals/INBOX.md'].split('\n')[1] + '\n'
     for n, page in enumerate((FILES['evals/INBOX.md'] + '\n## More\n\n' + head, head + '\n## More\n\n' + FILES['evals/INBOX.md'], FILES['evals/INBOX.md'] + '\n' + head)):
         d = repo(t / f'w2{n}', **{'evals/INBOX.md': page}); p = probs(d)
         ok(any('evals/INBOX.md' in x and 'a header and no row' in x for x in p), f'a table that kept its header and lost every row is named ({n}): {p}')
+    d = repo(t / 'wo0'); base = kb.load(d)[1]['outside']; total = lambda o: int(re.search(r'kb: (\d+) lines on \d+ pages are part of no item', o)[1])
+    cases = (('evals/INBOX.md', '\n* okapi as a starred lesson\n', 1), ('evals/INBOX.md', '\n1. okapi as a numbered lesson\n', 1), ('evals/INBOX.md', '\n- okapi as a dashed lesson\n  on two lines\n', 2),
+             ('evals/INBOX.md', '\nOkapi as a plain sentence.\n', 1), ('learning/PROBLEMS.md', '\n- okapi as a dashed lesson\n', 1), ('channel/PILOT_LESSONS.md', '\n* okapi as a starred lesson\n', 1),
+             ('channel/SCRIPT_FLAWS.md', '\nOkapi as a plain sentence.\n', 1), ('evals/LESSONS_INDEX.md', '\n- okapi as a dashed lesson\n', 1), ('channel/PILOT_LESSONS.md', '\n- okapi as a dashed lesson\n  on two lines\n', 0),
+             ('memory/MEMORY.md', '\n## Okapi as a heading\n', 1), ('memory/ARCHIVE.md', '\n<!-- okapi inside a comment -->\n', 1), ('memory/CORRECTIONS.md', "## Albert's exact words\n", "Okapi as a sentence before the bullets.\n\n## Albert's exact words\n"),
+             ('.claude/skills/check/LEARNINGS.md', '- 2026-12-10', 'Okapi as a sentence before the first bullet.\n\n- 2026-12-10'))
+    for n, (page, add, more) in enumerate(cases):
+        text, more = (FILES[page] + add, more) if isinstance(more, int) else (FILES[page].replace(add, more, 1), 1)
+        d = repo(t / f'wo{n + 1}', **{page: text}); got, rep = kb.load(d); o = run(d, 'search', 'cost')[1]; c = run(d, 'check')[1]; held = any('okapi' in r['what'].lower() for r in got)
+        ok(not [x for x in rep['problems'] if 'looks like' not in x] and rep['outside'].get(page, 0) == base.get(page, 0) + more and (held if not more else not held and total(o) == sum(base.values()) + more and f'{page} {base.get(page, 0) + more}' in c),
+           f'words written outside the items of {page} ({text[-30:].strip()[:14]}) are an item, or are counted, the count printed with every answer and the page listed by check: {rep["outside"]} {rep["problems"]} {o[:300]}')
+    for n, (row, word) in enumerate((('| x | a lesson | tool named: t.py |\n', 'not a number'), ('| 1 | robotic opening again | a rule |\n', 'twice'), ('| 9 | a lesson the pilot page lacks | a rule |\n', 'not on this page'))):
+        d = repo(t / f'wi{n}', **{'evals/LESSONS_INDEX.md': FILES['evals/LESSONS_INDEX.md'] + row}); p = probs(d)
+        ok(any('LESSONS_INDEX' in x and word in x for x in p), f'an index row that is {word} is named: {p}')
     for n, part in enumerate(("## Albert's exact words\n", '## What Albert said, in our words\n', '## Not from Albert\n')):
         d = repo(t / f'w3{n}', **{'memory/CORRECTIONS.md': FILES['memory/CORRECTIONS.md'].replace(part, '')}); p = probs(d)
         ok(any('memory/CORRECTIONS.md' in x and 'part' in x for x in p), f'a part heading of the corrections page that is gone ({part.strip()}) is named, its bullets are not read as another kind: {p}')
