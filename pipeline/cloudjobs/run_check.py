@@ -14,6 +14,7 @@ CHECK_REPO_STEP = r'scripts/repo_ci\.sh|tests/check_repo\.py'
 APT = ['git', 'jq', 'ffmpeg', 'tesseract-ocr', 'wamerican']
 PIP = ['playwright==1.66.1', 'huggingface_hub']      # the image's browsers are built for this playwright (pipeline/render/engine/render_env.json)
 TEST_LIMIT = 1800      # one test file (also check_repo's own limit in this job), and the secret scan. CI keeps 600 s: this machine is 2 to 3 times slower than GitHub's (23 Dec 2026)
+ROW_MIN_S = 60      # guard table: the least time an edited test gets (else three times what the unchanged run took)
 CI_STEP_LIMIT = 1500      # a CI step other than the repo check: CI sets none; this only stops a hang from eating the time of the steps after it (test_hooks.sh: 265 s on GitHub, over 600 s here)
 # gitleaks, as CI's secret scan: a pinned release, checked against its sha256 before it is unpacked
 GITLEAKS_URL = 'https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz'
@@ -94,6 +95,92 @@ def run_tests(run, repo, spec):
 
 
 def bash(cmd): return ['bash', '-e', '-c', cmd]      # a GitHub `run:` step with no shell named
+
+
+# ---------- the cloud gate's two kinds of job (pipeline/cloud_gate.py, docs/CLOUD_GATE.md) ----------
+def run_repeat(run, repo, spec):
+    """each test file spec['times'] times, one run after the other. A run past spec['limit'] seconds is stopped (rc None): the gate reads that as SLOW."""
+    for f in spec['files']:
+        for k in range(spec['times']): run.step(f'{f} #{k + 1}', ['python3', f], repo, limit=spec['limit'])
+
+
+def sweep(user):
+    """kill what a test left running as `user` and collect every dead child -> how many were collected. This program is the job's first process: one that never
+    waits keeps each dead orphan as a zombie, and one runaway row then fills the process limit so every later row fails at fork (24 Dec 2026: 99 rows lost)."""
+    if user:
+        try: subprocess.run(['pkill', '-KILL', '-u', user], capture_output=True)
+        except OSError: pass
+        time.sleep(0.2)
+    n = 0
+    while True:
+        try: pid, _ = os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError: break
+        if pid == 0: break
+        n += 1
+    return n
+
+
+def tidy(run, repo):
+    """after every run of a test in the guard table: nothing left running, no compiled file of an edited module, the tree as the commit has it"""
+    sweep(run.user)
+    p = subprocess.run('find . -name __pycache__ -prune -exec rm -rf {} + && git -c safe.directory=* checkout -q -- . && git -c safe.directory=* clean -fdxq', shell=True, cwd=repo,
+                       capture_output=True, text=True, env=run.env, **(dict(user=run.user, group=run.user, extra_groups=[]) if run.user else {}))
+    if p.returncode: raise RuntimeError(f'the copy could not be put back after a guard row (exit {p.returncode}): {p.stderr.strip()[-200:]}')
+
+
+def root_listing(at='/'):
+    """the names in "/" (read without a fork), or None when they cannot be read: that is NOT a changed listing"""
+    try: return sorted(os.listdir(at))
+    except OSError: return None
+
+
+def row_verdict(rc, out, cut):
+    """one run of a test against an edited file -> (result, why). RED only for a test that ran and failed, or ran past its own limit."""
+    if rc == 0: return 'STILL GREEN', ''
+    if rc == 98: return 'UNKNOWN (98)', 'the test could not be started: ' + out[:120]
+    if rc is None: return ('NOT RUN', 'the job reached its own time limit during this row') if cut else ('RED', 'time limit: the test did not end')
+    if re.search(r'(?m)^\s*(SyntaxError|IndentationError)\b', out): return 'RUNNER ERROR', 'the edit broke the syntax, not a guard'
+    return 'RED', ([l.strip() for l in out.split('\n') if re.match(r'\s*(FAIL|not ok)\b|.*(FAILED|AssertionError)', l)] or [f'exit {rc}'])[0][:160]
+
+
+def run_guards(run, repo, spec, root='/'):
+    """the guard-removal table: each row is one edit that takes one decision out of a file (made from the diff by cloud_gate.py). The edit is applied, the row's tests are run until
+    one goes red, the file is put back. -> rows [{i, end, test, why, seconds}]. A test that is red on the unchanged commit is left out; a row with none left is a RUNNER ERROR."""
+    try:
+        import ctypes; ctypes.CDLL(None).prctl(36, 1, 0, 0, 0)      # PR_SET_CHILD_SUBREAPER: orphans come to this process, which collects them (sweep)
+    except Exception: pass
+    env = dict(run.env, PYTHONDONTWRITEBYTECODE='1'); base, rows, root0 = {}, [], root_listing(root)
+
+    def once(t, limit):
+        t0 = time.time()
+        try: rc, out = run.sh(['python3', '-B', t], cwd=repo, limit=limit, env=env, user=run.user)
+        except OSError as e: rc, out = 98, f'{type(e).__name__}: {e}'
+        finally: tidy(run, repo)
+        return rc, out, time.time() - t0
+
+    for m in spec['rows']:
+        if run.deadline - time.time() < 60: break      # the rows left are NOT RUN: the gate gives no verdict for them
+        t0 = time.time(); path = repo / m['file']; raw = path.read_bytes(); new = raw[:m['start']] + m['text'].encode() + raw[m['end']:]
+        row = dict(i=m['i'], end='RUNNER ERROR', test='', why='no test of this row passes on the unchanged commit')
+        try: compile(new, m['file'], 'exec')
+        except (SyntaxError, ValueError) as e: row['why'] = f'the edit does not compile: {e}'[:160]
+        else:
+            for t in m['tests']:
+                if t not in base: base[t] = once(t, TEST_LIMIT)
+                if base[t][0] != 0: continue
+                path.write_bytes(new)
+                try: rc, out, _ = once(t, max(ROW_MIN_S, 3 * base[t][2]))
+                finally: path.write_bytes(raw)
+                row['end'], row['why'] = row_verdict(rc, out, run.deadline - time.time() < 5)
+                if rc != 0: row['test'] = t; break
+        now = root_listing(root)
+        if now is None or root0 is None: row.update(end='UNKNOWN (98)', why='the listing of / could not be made: not an escape, the result of this row is unknown')
+        elif now != root0: row.update(end='ESCAPE', why='the listing of / changed during this row: ' + ', '.join(sorted(set(now) ^ set(root0)))[:120])
+        row['seconds'] = round(time.time() - t0, 1); rows.append(row)
+        run.say(f"ROW {m['i']} {row['end']} {m['file']}:{m['line']} {m['kind']} [{row['test']}] {row['why']}"[:300])
+        if row['end'] in ('ESCAPE', 'NOT RUN'): break
+    run.steps.append(dict(name=f"guard rows: {len(rows)} of {len(spec['rows'])}", rc=0, ok=len(rows) == len(spec['rows']), seconds=round(sum(r['seconds'] for r in rows), 1), failing=[]))
+    return rows
 
 
 def ci_setup(run, spec, work, token_free_env):
@@ -203,7 +290,9 @@ def main():
             elif spec['mode'] == 'shard': run_shard(run, repo, spec, work)
             else:
                 for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
-                run_tests(run, repo, spec)
+                if spec['mode'] == 'repeat': run_repeat(run, repo, spec)
+                elif spec['mode'] == 'guards': res['rows'] = run_guards(run, repo, spec)
+                else: run_tests(run, repo, spec)
         res['versions'] = versions(run)
     except Exception as e:
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])
