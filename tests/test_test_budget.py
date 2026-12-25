@@ -7,7 +7,7 @@ Run: python3 tests/test_test_budget.py [test name ...]"""
 import contextlib, datetime, importlib, json, pathlib, re, subprocess, sys, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 for _d in ('pipeline', 'pipeline/qa', 'pipeline/render', 'pipeline/voice', 'scripts'): sys.path.insert(0, str(ROOT / _d))
-try: import huggingface_hub      # noqa: F401
+try: from huggingface_hub import HfApi as _HfApi      # noqa: F401  (a package a sandbox user cannot read imports as an empty one: ask for the name itself)
 except ImportError:      # a stand-in at the boundary: nothing here calls the hub, but pipeline/imagery/_hfjob.py imports three names from it when it is imported (a sandbox user cannot read the installed package)
     sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda *a, **k: None, get_token=lambda *a, **k: None, hf_hub_download=None, CommitOperationAdd=None)
 import approve, clock, engine, paidjob, spend_guard
