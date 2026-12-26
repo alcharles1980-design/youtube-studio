@@ -155,9 +155,6 @@ def main(quick=False):
             scenario(n_jobs, st, later, crash=rnd.choice([None, None, None, 1])); n += 1
     return n
 
-def test_state_machine_quick():
-    assert main(quick=True) > 20
-
 if __name__ == '__main__':
     import time; t = time.time()
     try: n = main(quick='--quick' in sys.argv)

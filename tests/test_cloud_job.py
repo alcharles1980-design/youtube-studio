@@ -3,6 +3,8 @@ Run: python3 tests/test_cloud_job.py"""
 import contextlib, importlib.util, io, json, os, pathlib, sys, tempfile, time, types
 import cloud_gate_fixture as fx      # first: it puts pipeline/ on the path
 from cloud_gate_fixture import ROOT, expect, git, tmp
+import sys
+sys.path.insert(0, str(ROOT / 'pipeline'))
 import cloud_checks as cc, paidjob
 
 
@@ -30,7 +32,7 @@ def test_repeat():
 
 
 def test_upload_sends_the_runs_own_copy():
-    """the real upload(), the hub stood in for: result and log go to the check's folder AND to runs/<tag>.*, which no later job of the same check writes over"""
+    """the real upload(), the hub stood in for: result and log go to runs/<tag>.*, which nothing writes over; the log and the pictures also to the check's folder"""
     m = runner(); work = pathlib.Path(tempfile.mkdtemp(prefix='ys_job_up_')); sent = []
     (work / 'result.json').write_text('{"tag": "t9"}'); (work / 'log.txt').write_text('the log'); (work / 'pack').mkdir(); (work / 'pack/a.md').write_text('p')
     class Api:
@@ -43,8 +45,8 @@ def test_upload_sends_the_runs_own_copy():
         del sys.modules['huggingface_hub']
         if had: sys.modules['huggingface_hub'] = had
     expect(len(sent) == 1 and sent[0][:2] == ('D', 'tok'), f'one commit to the dataset: {sent}')
-    expect(sent and sent[0][2] == {'checks/s/c/result.json': '{"tag": "t9"}', 'checks/s/c/log.txt': 'the log', 'checks/s/c/pack/a.md': 'p', 'checks/s/c/runs/t9.json': '{"tag": "t9"}', 'checks/s/c/runs/t9.log.txt': 'the log'},
-           f'the result and the log are sent twice, once under the run\'s own name: {sent and sorted(sent[0][2])}')
+    expect(sent and sent[0][2] == {'checks/s/c/log.txt': 'the log', 'checks/s/c/pack/a.md': 'p', 'runs/t9.json': '{"tag": "t9"}', 'runs/t9.log.txt': 'the log'},
+           f'the result under the run\'s own name only: {sent and sorted(sent[0][2])}')
 
 
 def test_modes_reach_the_job():
@@ -52,7 +54,7 @@ def test_modes_reach_the_job():
     m = runner(); d, src = job_repo()
     real = m.Run.must; ran = []
     def must(self, cmd, **kv): ran.append(cmd); return real(self, cmd, **kv) if cmd[0] == 'git' else ''
-    m.Run.must = must; m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
+    m.Run.must = must; m.versions = lambda run: {}; m.put = lambda *a: None; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
     def job(n, **part):
         spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='c', setup=['pip install setup-step'], image='i', timeout=900, work=str(d / f'w{n}'), **part)
         old = dict(os.environ)
@@ -104,7 +106,7 @@ def shard(ci_setup=None, test='true', timeout=900):
     (r / '.agent-team.yaml').write_text(team[:a] + 'ci_setup: ' + json.dumps(ci_setup or 'true') + '\ntest: ' + json.dumps(test) + '\n' + rest)
     git(r, 'add', '-A'); git(r, 'commit', '-qm', 'y')
     real = m.Run.must; m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else ''
-    m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append((json.loads((work / 'result.json').read_text()), (work / 'log.txt').read_text().split('\n')))
+    m.versions = lambda run: {}; m.put = lambda *a: None; sent = []; m.upload = lambda spec, work, token: sent.append((json.loads((work / 'result.json').read_text()), (work / 'log.txt').read_text().split('\n')))
     spec = dict(tag='job-tag-7', key='k', commit=git(r, 'rev-parse', 'HEAD'), branch='main', url=str(r), check='suite-2of2', mode='shard', run='bash scripts/repo_ci.sh', shard=1, of=1, setup=[], image='i', timeout=timeout, work=str(d / 'w'))
     old = dict(os.environ)
     try: os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake'); m.main()
@@ -113,10 +115,11 @@ def shard(ci_setup=None, test='true', timeout=900):
 
 
 def suite_code(res):
-    """what cloud_checks' suite makes of this one shard -> its exit code"""
-    with fx.patched(cc, pushed_commit=lambda c: ('s' * 40, 'b', 'u'), launch_shards=lambda *a: [({'tag': res['tag'], 'stage': 'COMPLETED', 'job_id': 'j'}, 'suite-2of2')], wait=lambda a, rec, s: rec,
-                    collect=lambda *a: (res, tmp('ys_gatejob_')), files_at=lambda s: [], ROOT=tmp('ys_gatejob_')), fx.patched(paidjob, find=lambda **k: None), contextlib.redirect_stdout(io.StringIO()):
-        return cc.suite_in_shards(None, types.SimpleNamespace(commit='HEAD', wait=0, again=False))
+    """what the engine makes of this one shard -> its exit code"""
+    slot = dict(mode='shard', steps=['tests/check_repo.py, shard 1/1'], spec=dict(shard=1, of=1))
+    result, red = cc.read_result(res, slot)
+    state = cc.job_state('ended', result, 'noend', False, bool(red), 'present')
+    return cc.verdict([state], bool(red))
 
 
 def reds(log): return [l for l in log if l.startswith('YS-RED job-tag-7 ')]
@@ -164,6 +167,126 @@ def test_a_step_runs_as_the_jobs_user_and_the_repo_check_is_marked():
     try: m.run_suite(run, r, dict(steps=['bash scripts/repo_ci.sh', 'python3 x.py'], commit='c'), d)
     finally: m.subprocess.run = real
     expect([(k.get('failing') is m.repo_failures, k.get('repo_check', False)) for k in got[:3]] == [(True, True), (True, True), (True, False)], f'the repo check, sharded or whole, is read and judged as CI\'s repo check: {got}')
+
+
+T = 'import unittest\nclass T(unittest.TestCase):\n    def test_a(self): pass\n'
+
+NOT_RUN = {
+    'class with a helper call, no runner': 'def load(n): return n\nCASE = load("a")\n' + T,
+    'module-level helper call': 'def load(): return {}\nDATA = load()\ndef test_a(): assert 0\n',
+    'helper class': 'class Fake: pass\nAPI = Fake()\ndef test_a(): assert 0\n',
+    'pytest class and helper': 'def mk(): return 1\nX = mk()\nclass TestA:\n    def test_a(self): assert 0\n',
+    'data only': 'import os\nX = 1\ndef test_a(): assert 0\n',
+    'runner calls one of two': "def test_a(): pass\ndef test_b(): assert 0\nif __name__ == '__main__': test_a()\n",
+    'imported base': 'import unittest\nfrom unittest import TestCase as TC\nclass A(TC):\n    def testX(self): assert 0\n',
+    'runner under a wrong name': "def test_a(): assert 0\nif __name__ == 'main': test_a()\n",
+    'under an if': 'import os\nif os:\n    def test_a(): assert 0\n',
+    'async never awaited': 'async def test_a(): assert 0\ntest_a()\n',
+    'same name called elsewhere': 'import types\ndef test_a(): assert 0\no = types.SimpleNamespace(test_a=lambda: 1); o.test_a()\n',
+    'left early': 'import os\ndef test_a(): assert 0\nos._exit(0)\n',
+    'runner skips it': 'import unittest\nclass T(unittest.TestCase):\n    @unittest.skip("x")\n    def test_a(self): assert 0\nunittest.main()\n',
+    'empty': '', 'comment only': '# x\n', 'definitions only': '"""page"""\ndef helper(): pass\n',
+}
+
+
+RUN = {
+    'plain script': 'assert 1\n', 'runner': "def test_a(): pass\nif __name__ == '__main__': test_a()\n", 'unittest.main': T + 'unittest.main()\n',
+    'globals': "def test_a(): pass\nfor n, f in list(globals().items()):\n    if n.startswith('test_'): f()\n", 'in a thread': 'import threading\ndef test_a(): pass\nt = threading.Thread(target=test_a); t.start(); t.join()\n',
+    'sys.exit(0) after': 'import sys\ndef test_a(): pass\ntest_a(); sys.exit(0)\n', 'decorated': 'import functools\ndef d(f): return functools.wraps(f)(lambda: f())\n@d\ndef test_a(): pass\ntest_a()\n',
+    'as a script': "import os, pickle, sys\nclass C: pass\ndef test_a():\n    assert __name__ == '__main__' and sys.argv == [__file__] and sys.path[0] == os.path.dirname(__file__)\n    pickle.dumps(C())\ntest_a()\n",
+}
+
+
+def test_what_a_file_ran_is_counted_in_the_job():
+    """a fact from the run, not a guess from the text (R7): name AND first line; a file with no test* function must run what it defines"""
+    m = runner(); d = tmp('ys_gate_'); (d / 'tests').mkdir(); run = m.Run(d, time.time() + 600, dict(os.environ)); run.tag = 't'
+    more_not = dict({'a later test of the same name hides the first': 'def test_a():\n    pass\ndef test_a():\n    pass\nif __name__ == "__main__":\n    test_a()\n' if False else 'class T:\n    def test_a(self):\n        pass\n    test_b = test_a\n    def test_a(self):\n        pass\nif __name__ == "__main__":\n    T().test_a()\n',
+                     'skipped by a decorator': 'def skip(f):\n    return lambda: None\n@skip\ndef test_a():\n    pass\nif __name__ == "__main__":\n    test_a()\n',
+                     'imports and constants only': 'import os\nfrom sys import path\nX = 1\nY: int = [2]\n',
+                     'a check nobody calls': 'def check_a():\n    pass\ndef check_b():\n    pass\ncheck_a()\n',
+                     'a main nobody calls': 'def main():\n    pass\ndef f():\n    pass\nf()\n',
+                     'no function of its own entered': 'def f():\n    pass\nprint(1)\n'})
+    more_run = {'a statement and no function': 'print(1)\n', 'main called': 'def main():\n    pass\nmain()\n', 'checks all called': 'def check_a():\n    pass\ncheck_a()\n',
+                'a decorated test that is entered': 'def keep(f):\n    return f\n@keep\n@keep\ndef test_a():\n    pass\ntest_a()\n', 'one of its functions': 'def a():\n    pass\ndef b():\n    pass\na()\n', 'a constant call': 'X = len("a")\n'}
+    for cases, ok in ((dict(NOT_RUN, **more_not), False), (dict(RUN, **more_run), True)):
+        for name, text in cases.items():
+            (d / 'tests/test_x.py').write_text(text); run.steps.clear()
+            with contextlib.redirect_stdout(io.StringIO()): m.run_repeat(run, d, dict(files=['tests/test_x.py'], times=1, limit=60))
+            expect([s['ok'] for s in run.steps] == [ok], f'{name}: ok={ok}: {[(s["ok"], s["failing"][-2:]) for s in run.steps]}')
+
+
+def test_the_tests_parent_is_not_the_jobs_own_process():
+    m = runner(); d = tmp('ys_gate_'); (d / 'tests').mkdir(); run = m.Run(d, time.time() + 600, dict(os.environ))
+    (d / 'tests/test_x.py').write_text(f'import os\nassert os.getppid() != {os.getpid()}, "my parent is the job program"\n')
+    m.run_tests(run, d, dict(files=['tests/test_x.py'])); expect(run.steps[-1]['ok'], f'{run.steps[-1]["failing"]}')
+
+
+def job_of(mode='tests', files=('tests/test_mod.py',), body=None, upload=None, mark_fails=0, timeout=900, more=None, **extra):
+    """the real main() -> (result, printed lines, what was sent to the hub with put())"""
+    m = runner(); d, src = job_repo()
+    if body: (src / 'tests/test_mod.py').write_text(body); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'b')
+    real = m.Run.must; m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else ''
+    m.versions = lambda run: {}; sent = []; puts = []
+    def put(spec, token, files_, message):
+        puts.append([p for p, _ in files_])
+        if mark_fails and files_[0][0].startswith('began/'): raise OSError('hub 503')
+        for p, x in files_:
+            if p.startswith('runs/') and p.endswith('.json'): sent.append(json.loads(pathlib.Path(x).read_text()))
+        if upload and not files_[0][0].startswith('began/'): raise OSError('hub 503')
+    m.put = put
+    if mark_fails:
+        def capture(spec, work, token): sent.append(json.loads((work / 'result.json').read_text()))
+        m.upload = capture
+    spec = dict(tag='T9', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='c', dir='checks/s/c', dataset='D', setup=[], image='i', timeout=timeout, work=str(d / 'w'), mode=mode, files=list(files), times=2, limit=60, **extra)
+    old = dict(os.environ); buf = io.StringIO()
+    try:
+        os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token')
+        with contextlib.redirect_stdout(buf):
+            try: m.main()
+            except OSError: pass
+    finally: os.environ.clear(); os.environ.update(old)
+    return (sent[-1] if sent else None), buf.getvalue().strip().split('\n'), puts, m
+
+
+def test_the_start_marker_comes_before_the_first_test():
+    res, lines, puts, _ = job_of(files=['tests/test_mod.py', 'tests/test_mod.py'])
+    expect(puts[0] == ['began/T9'] and len(puts) == 2 and puts[1][0] == 'runs/T9.json', f'marker once, before the result: {puts}')
+    expect(res['ok'] and (res['reds'], res['open']) == (0, 0) and lines[-1] == 'YS-END T9 reds=0 open=0', f'{res} {lines[-3:]}')
+    res, lines, puts, _ = job_of(mark_fails=1)
+    expect(res['steps'] == [] and (res['reds'], res['open']) == (0, 0) and 'OSError' in res['error'] and not any(l.startswith('$ sh -c') for l in lines), f'no success answer: no test runs: {res}')
+
+
+def test_the_end_line_says_reds_and_open_also_when_the_upload_fails():
+    res, lines, puts, _ = job_of(body='raise SystemExit(1)\n')
+    expect((res['reds'], res['open']) == (1, 0) and lines[-1] == 'YS-END T9 reds=1 open=0', f'{res} {lines[-3:]}')
+    res, lines, puts, _ = job_of(body='raise SystemExit(1)\n', upload=True)
+    expect(lines[-1] == 'YS-END T9 reds=1 open=0' and lines.count(lines[-1]) == 1, f'{lines[-4:]}')
+    res, lines, _, _ = job_of(body='import time; time.sleep(9)\n', timeout=183)
+    expect((res['reds'], res['open']) == (0, 1) and res['steps'][0]['cut'] and lines[-1] == 'YS-END T9 reds=0 open=1', f'cut at the deadline is open: {res} {lines[-3:]}')
+    res, lines, _, _ = job_of(body='import os, signal; os.kill(os.getpid(), signal.SIGKILL)\n')
+    expect((res['reds'], res['open']) == (0, 1) and res['steps'][0]['none'].startswith('killed'), f'killed is open: {res}')
+
+
+def test_a_step_lost_in_an_exception_stays_open():
+    m = runner(); d, r = job_repo(); run = m.Run(d, time.time() + 600, dict(os.environ))
+    run.sh = lambda *a, **k: 1 / 0
+    with contextlib.suppress(ZeroDivisionError): run.step('x', ['true'], r)
+    expect(run.open == 1 and not run.steps, f'{run.open}')
+    run = m.Run(d, time.time() + 600, dict(os.environ)); run.say = lambda t: None
+    run.step('setup', m.bash('echo "repo_ci: setup"; exit 1'), r, repo_check=True); expect(run.open == 0, 'a setup that failed before any test is not open')
+
+
+def test_the_expected_steps_are_the_ones_the_job_reports():
+    """the gate's list of steps against the real run_suite and run_shard"""
+    m = runner(); d, r = job_repo(); names = []
+    run = m.Run(d, time.time() + 600, dict(os.environ)); run.step = lambda name, cmd, cwd, **kv: names.append(name) or (True, ''); run.must = lambda *a, **k: ''
+    cmds = ['sudo apt-get install -y jq && pip install -r x', 'bash tests/test_hooks.sh', 'python3 a.py\nsecond line', 'bash scripts/repo_ci.sh', 'pip3 install y', 'python3 ' + 'z' * 200]
+    m.run_suite(run, r, dict(steps=cmds, commit='c'), d)
+    expect(names == cc.suite_steps(cmds), f'{names} {cc.suite_steps(cmds)}')
+    names.clear(); m.run_shard(run, r, dict(setup=[], shard=2, of=7, run='x'), d)
+    expect(names == ['tests/check_repo.py, shard 2/7'], f'{names}')
+    with fx.patched(cc, shard_jobs=lambda s, n: [dict(check='suite-3of8', mode='shard', part=dict(shard=2, of=7), key_part={})]):
+        expect(cc.shard_slots('c', 'src')[0]['steps'] == names and cc.shard_slots('c', 'src')[0]['timeout'] == 2700, 'the shard slot expects that step')
 
 
 if __name__ == '__main__': fx.main(globals(), "the repeat job of the gate (ten runs, cut runs, the mode)")

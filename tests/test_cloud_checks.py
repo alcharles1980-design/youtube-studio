@@ -1,9 +1,9 @@
-"""pipeline/cloud_checks.py (heavy checks on a Hugging Face CPU job) and pipeline/cloudjobs/run_check.py (the program in the job). FAKE HUB ONLY: the tool runs as its real command
-line in a scratch git repo with its own origin, with a stand-in `huggingface_hub` first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent.
+"""pipeline/cloud_checks.py's reading of CI, and pipeline/cloudjobs/run_check.py (the program in the job). The engine that judges a job: test_cloud_engine.py. Nothing is launched.
 Run: python3 tests/test_cloud_checks.py"""
 import atexit, csv, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+# the stand-in hub and scratch repo below are what tests/test_stall.py runs its printed commands against
 FAKE = r'''
 import json, os, pathlib, types
 D = pathlib.Path(os.environ['FAKE_HUB'])
@@ -33,25 +33,25 @@ class HfApi:
         raise Http404('404')
     def fetch_job_logs(self, *, job_id): return ['the container ran out of memory']
     def list_jobs_hardware(self):
-        v = _word('price', '')
-        if not v: raise OSError('price list not reachable')
+        v = _word('price', '0.0005')
         return [types.SimpleNamespace(name='cpu-upgrade', unit_cost_usd=float(v), unit_label='minute')]
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     kind = _word('result', 'pass')
     if kind == 'down': raise OSError('network down')
-    d, name = path.rsplit('/', 1); jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['dir'] == d]
-    if kind == 'none' or not jobs: raise EntryNotFoundError(path)
-    s = json.loads(jobs[-1]['env']['SPEC']); out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True)
-    step = dict(name='tests/test_a.py', rc=0 if kind == 'pass' else 1, ok=kind == 'pass', seconds=1.0, failing=[] if kind == 'pass' else ['AssertionError: the planted failure'])
-    res = dict(tag=s['tag'], key=s['key'], commit=s['commit'], check=s['check'], ok=kind == 'pass', error='RuntimeError: apt failed' if kind == 'setup' else None, steps=[] if kind == 'setup' else [step], missing=[], seconds=60.0, pack=['pack/map.md'])
-    ran = {}; res['shard'] = ''
-    if s['mode'] == 'shard':
-        import ci_shards
-        res['shard'] = '%d/%d' % (s['shard'], s['of']); ran = {'tests/' + f: 1.0 for f in ci_shards.shard(ci_shards.test_files(), res['shard'])}
-    if _word('lose', '') in ran: del ran[_word('lose', '')]
-    if s['mode'] == 'shard' and _word('twice', ''): ran[_word('twice', '')] = 1.0
-    res['durations'] = ran
-    out.write_text(json.dumps(res) if name == 'result.json' else 'the log'); return str(out)
+    top, _, name = path.partition('/'); tag = name.split('.')[0]
+    jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['tag'] == tag]
+    if top == 'began' and jobs: text = 'began'
+    else:
+        if top != 'runs' or not jobs or kind == 'none': raise EntryNotFoundError(path)
+        s = json.loads(jobs[0]['env']['SPEC']); import cloud_checks as cc
+        names = {'shard': lambda: ['tests/check_repo.py, shard %d/%d' % (s['shard'], s['of'])], 'suite': lambda: cc.suite_steps(s['steps']), 'tests': lambda: s['files'], 'pictures': lambda: cc.PICTURE_STEPS}[s['mode']]()
+        steps = [dict(name=n, rc=0, ok=True, seconds=1.0, failing=[]) for n in names]
+        res = dict(tag=tag, key=s['key'], commit=s['commit'], check=s['check'], ok=True, reds=0, open=0, error=None, steps=steps, missing=[], seconds=60.0, pack=[], shard='', durations={})
+        if s['mode'] == 'shard':
+            import ci_shards
+            res['shard'] = '%d/%d' % (s['shard'], s['of']); res['durations'] = {'tests/' + f: 1.0 for f in ci_shards.shard([f.split('/')[-1] for f in cc.files_at(s['commit'])], res['shard'])}
+        text = json.dumps(res) if name.endswith('.json') else 'the log'
+    out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(text); return str(out)
 def snapshot_download(repo, repo_type=None, local_dir=None, allow_patterns=(), **k):
     import fnmatch
     d = json.loads(_load('jobs.json', [])[-1]['env']['SPEC'])['dir']
@@ -110,99 +110,24 @@ class Repo:
         return [dict(zip(keys, r)) for r in csv.reader(open(f)) if r and r[0] != 'utc']
 
 
-def test_launch_once_then_result():
-    R = Repo(); R.set('stage', 'RUNNING')
-    rc, out = R.tests(); expect(rc == 3 and len(R.jobs()) == 1, f'first call: rc {rc}, {len(R.jobs())} jobs: {out[-800:]}')
-    rc, out = R.tests(); expect(rc == 3 and len(R.jobs()) == 1, f'second call while running: rc {rc}, {len(R.jobs())} jobs: {out[-500:]}')
-    rc, out = R.tests('--again'); expect(rc == 3 and len(R.jobs()) == 1, f'--again while it runs must not launch: {len(R.jobs())} jobs')
-    j = R.jobs()[0]; spec = json.loads(j['env']['SPEC'])
-    expect(j['secrets'] == {'HF_TOKEN': 'fake-secret-token'} and 'fake-secret' not in json.dumps([j['env'], j['command'], j['labels']]), 'the token goes only as a job secret')
-    expect(spec['commit'] == git(R.r, 'rev-parse', 'HEAD') and spec['branch'] == 'main' and j['timeout'] == 1200 and j['image'] == 'ubuntu:26.04' and spec['user'] == 'runner' and spec['setup'] and 'python3' in j['command'][2], f'job spec: {spec}, timeout {j["timeout"]}, {j["image"]}')
-    expect([r['what'].count('ESTIMATE') for r in R.rows()] == [1], f'one ESTIMATE row before the end: {R.rows()}')
-    R.set('stage', 'COMPLETED'); rc, out = R.tests()
-    expect(rc == 0 and 'PASS:' in out and len(R.jobs()) == 1, f'finished: rc {rc}: {out[-800:]}')
-    rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'asking again fetches, never relaunches: rc {rc}, {len(R.jobs())} jobs')
-    act = [r for r in R.rows() if 'ACTUAL' in r['what']]; expect(len(act) == 1 and float(act[0]['actual_usd']) == 0.005, f'one ACTUAL row, 10 min at $0.03/h: {act}')
-    expect('fake-secret' not in out + json.dumps(R.records()) + json.dumps(R.rows()), 'the token is never printed or stored')
-    rc, out = R.tests('--again'); expect(len(R.jobs()) == 2, f'--again after the end launches: {len(R.jobs())} jobs: {out[-500:]}')
-
-
-def test_adopt_after_crash():
-    R = Repo(); R.set('stage', 'RUNNING')
-    rc, out = R.tests(FAKE_CRASH='1'); expect(rc == 9 and len(R.jobs()) == 1, f'the crash: rc {rc}: {out[-500:]}')
-    rc, out = R.tests(); expect(rc == 3 and len(R.jobs()) == 1 and 'adopted' in out, f'after a crash the job is adopted: rc {rc}, {len(R.jobs())} jobs: {out[-800:]}')
-    shutil.rmtree(R.r / '.git/ys_paid_runs'); (R.r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')      # the record itself lost (a fresh clone: the ledger as committed, without this job's rows)
-    rc, out = R.tests(); expect(rc == 3 and len(R.jobs()) == 1, f'a lost record: taken over from the hub: rc {rc}, {len(R.jobs())} jobs: {out[-800:]}')
-    R.set('stage', 'COMPLETED'); rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'and its result read: rc {rc}: {out[-500:]}')
-
-
-def test_result_parsing():
-    R = Repo(); R.set('result', 'fail'); rc, out = R.tests()
-    expect(rc == 1 and 'FAIL:' in out and 'AssertionError: the planted failure' in out and 'tests/test_a.py' in out, f'a failing check: rc {rc}: {out[-800:]}')
-    R = Repo(); R.set('result', 'setup'); rc, out = R.tests(); expect(rc == 2 and 'NO VERDICT' in out and 'apt failed' in out, f'a broken setup is no verdict: rc {rc}: {out[-500:]}')
-    R = Repo(); R.set('result', 'down'); rc, out = R.tests(); expect(rc == 2 and R.records()[0]['state'] == 'open', f'a failed download leaves the run open: rc {rc}: {out[-500:]}')
-    rc, out = R.tests('--again'); expect(rc == 2 and len(R.jobs()) == 1 and 'nothing is launched' in out, f'a finished job whose result cannot be fetched is not paid again: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
-    R.set('result', 'pass'); rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'and the next call fetches it: rc {rc}')
-    R = Repo(); R.set('stage', 'ERROR'); R.set('result', 'none'); rc, out = R.tests()
-    expect(rc == 2 and 'no end line' in out and 'may have been red' in out and '--accept-lost' in out, f'a dead job with no end line: nothing proves how it ended: rc {rc}: {out[-500:]}')
-    tag = R.records()[0]['tag']
-    time.sleep(1); rc, out = R.tests('--again'); expect(rc == 2 and len(R.jobs()) == 1, f'and --again alone pays for nothing: rc {rc}, {len(R.jobs())} jobs')
-    rc, out = R.tests('--accept-lost', tag, ' '); expect(rc == 2 and 'needs a reason' in out, f'no word without a reason: {out[-300:]}')
-    rc, out = R.tests('--accept-lost', 'no-such-run', 'x'); expect(rc == 2 and 'no check run of commit' in out, f'only a run of this commit: {out[-300:]}')
-    rc, out = R.tests('--accept-lost', tag, 'the machine ran out of memory'); expect('ACCEPTED AS LOST: run ' + tag in out and 'hub stage ERROR' in out and 'the machine ran out of memory' in out and len(R.jobs()) == 1, f'the word is printed, and launches nothing by itself: rc {rc}: {out[-600:]}')
-    word = next(r for r in R.records() if r['tag'] == tag)['accepted_lost']; expect(word['why'] == 'the machine ran out of memory' and word['stage'] == 'ERROR' and word['when'], f'and stored in the run record: {word}')
-    rc, out = R.tests(); expect(rc == 2 and len(R.jobs()) == 1, f'a dead job is not relaunched by itself: rc {rc}, {len(R.jobs())} jobs')
-    rc, out = R.tests('--again'); expect(len(R.jobs()) == 2, f'--again relaunches it now: {out[-300:]}')
-    R = Repo(); R.set('result', 'none'); rc, out = R.tests(); rc2, out = R.tests(); expect(rc == 2 and rc2 == 2 and len(R.jobs()) == 1, f'completed with no result: {rc} {rc2}, {len(R.jobs())} jobs')
-
-
-def test_off_switch():
-    for how in ('file', 'env'):
-        R = Repo(); env = {}
-        if how == 'file': R.engine(paid_jobs='off')
-        else: env = {'YS_PAID_JOBS': 'off'}
-        rc, out = R.tests(**env); expect(rc == 2 and 'OFF' in out and not R.jobs() and not R.rows(), f'off switch ({how}): rc {rc}, jobs {len(R.jobs())}: {out[-500:]}')
-
-
-def test_cap_and_budget_refusals():
-    R = Repo(); rc, out = R.tests('--flavor', 'cpu-xl', '--timeout', '3600'); expect(rc == 2 and '$0.50' in out and not R.jobs() and not R.rows(), f'$1.00 worst case is refused: rc {rc}: {out[-500:]}')
-    R = Repo(); rc, out = R.tests('--flavor', 't4-small'); expect(rc == 2 and not R.jobs(), f'a flavor with no price is refused: rc {rc}: {out[-300:]}')
-    R = Repo(); R.engine(month_budget_usd=0.001); rc, out = R.tests(); expect(rc == 2 and 'month budget' in out and not R.jobs(), f'the money guard holds: rc {rc}: {out[-500:]}')
-
-
-def test_refuses_what_the_job_cannot_see():
-    R = Repo(); (R.r / 'tests/test_new.py').write_text('print(1)\n')
-    rc, out = R.run('tests', 'tests/test_new.py'); expect(rc == 2 and 'not a test file of commit' in out and not R.jobs(), f'uncommitted test: rc {rc}: {out[-300:]}')
-    rc, out = R.run('tests', 'tests/../x.py'); expect(rc == 2 and not R.jobs(), 'a path outside tests/')
-    git(R.r, 'add', '-A'); git(R.r, 'commit', '-qm', 'y')
-    rc, out = R.run('suite'); expect(rc == 2 and 'push it first' in out and not R.jobs(), f'unpushed commit: rc {rc}: {out[-300:]}')
-    rc, out = R.run('suite', '--shards', '1', '--commit', 'origin/main'); expect(len(R.jobs()) == 1 and rc == 0, f'the pushed one runs: rc {rc}: {out[-500:]}')
-    rc, out = R.run('pictures', f'content/{NAME}', '--commit', 'origin/main'); expect(len(R.jobs()) == 2 and R.jobs()[1]['labels']['video'] == NAME and R.jobs()[1]['image'].endswith('v1.66.1-noble'), f'pictures run is booked to the video: {out[-500:]}')
-
-
-def test_pytest_style_file_that_runs_nothing_is_refused():
-    R = Repo(); (R.r / 'tests/test_quiet.py').write_text('def test_x():\n    assert False\n')
-    (R.r / 'tests/test_runner.py').write_text("def test_x():\n    pass\n\nif __name__ == '__main__':\n    test_x()\n")
+def shard_repo(extra=7):
+    R = Repo()
+    for n in ['c9_clean_tree', 'cloud_states'] + [f'x{i}' for i in range(extra)]: (R.r / f'tests/test_{n}.py').write_text('print(1)\n')
     git(R.r, 'add', '-A'); git(R.r, 'commit', '-qm', 'y'); git(R.r, 'push', '-q', 'origin', 'main')
-    rc, out = R.run('tests', 'tests/test_a.py', 'tests/test_quiet.py')
-    expect(rc == 2 and 'tests/test_quiet.py' in out and '__main__' in out and not R.jobs() and not R.rows(), f'a file whose tests never run must not PASS: rc {rc}: {out[-500:]}')
-    rc, out = R.run('tests', 'tests/test_runner.py'); expect(rc == 0 and len(R.jobs()) == 1, f'a file with a runner is accepted: rc {rc}: {out[-500:]}')
+    return R
 
 
-def test_price_is_the_hubs_when_reachable():
-    R = Repo(); R.set('price', '0.002'); rc, out = R.tests()
-    act = [r for r in R.rows() if 'ACTUAL' in r['what']]; expect(rc == 0 and float(act[0]['actual_usd']) == 0.02, f'10 min at the hub price $0.002/min: rc {rc}, {act}')
-    R = Repo(); R.set('price', '0.05'); rc, out = R.tests(); expect(rc == 2 and '$0.50' in out and not R.jobs(), f'the cap uses the hub price: rc {rc}: {out[-300:]}')
-    R = Repo(); rc, out = R.tests(); act = [r for r in R.rows() if 'ACTUAL' in r['what']]
-    expect(rc == 0 and float(act[0]['actual_usd']) == 0.005, f'list not reachable: the table: rc {rc}, {act}')
-
-
-def test_again_leaves_no_old_pack_files():
-    R = Repo(); a = ('pictures', f'content/{NAME}'); rc, out = R.run(*a); expect(rc == 0, f'pictures: {out[-500:]}')
-    pack = next((R.r / 'WORK/cloud_checks').rglob('pack'))
-    expect(sorted(p.name for p in pack.iterdir()) == ['map.md'], f'only the files this run uploaded are fetched: {sorted(p.name for p in pack.iterdir())}')
-    (pack / 'stale.jpg').write_text('x'); R.set('stage', 'RUNNING'); rc, out = R.run(*a, '--again')
-    expect(rc == 3 and not (pack / 'stale.jpg').exists(), f'--again clears the old local pack at launch: rc {rc}')
+def test_pushed_branch_outside_the_fetch_refspec_is_found():
+    d = pathlib.Path(tempfile.mkdtemp(prefix='ys_push_')); atexit.register(shutil.rmtree, d, True); r = d / 'repo'; r.mkdir()
+    spec = importlib.util.spec_from_file_location('cloud_checks_y', ROOT / 'pipeline/cloud_checks.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); m.ROOT = r
+    (r / 'a').write_text('1'); git(r, 'init', '-q', '-b', 'main'); git(r, 'add', '-A'); git(r, 'commit', '-qm', 'x')
+    subprocess.run(['git', 'init', '-q', '--bare', str(d / 'origin.git')], check=True); git(r, 'remote', 'add', 'origin', str(d / 'origin.git')); git(r, 'push', '-q', 'origin', 'main')
+    git(r, 'config', 'remote.origin.fetch', '+refs/heads/main:refs/remotes/origin/main')
+    git(r, 'checkout', '-q', '-b', 'ops/side'); (r / 'a').write_text('2'); git(r, 'commit', '-qam', 's'); git(r, 'push', '-q', 'origin', 'ops/side')
+    sha, branch, _ = m.pushed_commit('HEAD'); expect(branch == 'ops/side', f'a pushed branch this clone does not track: {branch}')
+    git(r, 'push', '-q', 'origin', ':ops/side')
+    try: m.pushed_commit('HEAD'); expect(False, 'deleted at origin')
+    except m.NoVerdict as e: expect('push it first' in str(e), str(e))
 
 
 def runner():
@@ -216,8 +141,8 @@ def test_runner_in_the_job():
     git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
     real = m.Run.must
     m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else ''      # no apt-get, no pip
-    m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append((json.loads((work / 'result.json').read_text()), (work / 'log.txt').read_text(), token))
-    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='tests-x', mode='tests', files=['tests/test_ok.py', 'tests/test_bad.py'], setup=[], image='i', timeout=900, work=str(d / 'w'))
+    m.versions = lambda run: {}; m.put = lambda *a: None; sent = []; m.upload = lambda spec, work, token: sent.append((json.loads((work / 'result.json').read_text()), (work / 'log.txt').read_text(), token))
+    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='tests-x', mode='tests', files=['tests/test_ok.py', 'tests/test_bad.py'], setup=[], image='i', dataset='D', timeout=900, work=str(d / 'w'))
     old = dict(os.environ)
     try:
         os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
@@ -269,10 +194,10 @@ def suite_job(broken=None, limits=None):
         if 'gitleaks' in ran[-1] and 'sha256' in ran[-1]:      # the download is stood in for by a script that says what it was asked
             f = d / 'w/gitleaks'; f.write_text('#!/bin/sh\necho "$@"\nexit %d\n' % (broken == 'gitleaks')); f.chmod(0o755); return ''
         return real(self, cmd, **kv) if cmd[0] == 'git' else ''
-    m.Run.must = must; m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append((json.loads((work / 'result.json').read_text()), (work / 'log.txt').read_text()))
+    m.Run.must = must; m.versions = lambda run: {}; m.put = lambda *a: None; sent = []; m.upload = lambda spec, work, token: sent.append((json.loads((work / 'result.json').read_text()), (work / 'log.txt').read_text()))
     step = m.Run.step
     if limits is not None: m.Run.step = lambda self, name, cmd, cwd, **kv: (limits.update({name: kv.get('limit')}), step(self, name, cmd, cwd, **kv))[1]
-    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='suite', mode='suite', image='i', timeout=900, work=str(d / 'w'), steps=CI_STEPS, setup=CI_STEPS[:1])
+    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='suite', mode='suite', image='i', dataset='D', timeout=900, work=str(d / 'w'), steps=CI_STEPS, setup=CI_STEPS[:1])
     old = dict(os.environ)
     try:
         os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
@@ -347,9 +272,9 @@ def shard_job(shard, broken=False, silent=False):
     git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
     must = m.Run.must
     m.Run.must = lambda self, cmd, **kv: must(self, cmd, **kv) if cmd[0] == 'git' else ''
-    m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
+    m.versions = lambda run: {}; m.put = lambda *a: None; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
     step = ci_plan_of((ROOT / '.github/workflows/validate.yml').read_text())[1][2]['cmd']
-    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='suite-x', mode='shard', run=step, shard=shard, of=7, setup=[], image='i', timeout=900, work=str(d / 'w'))
+    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='suite-x', mode='shard', run=step, shard=shard, of=7, setup=[], image='i', dataset='D', timeout=900, work=str(d / 'w'))
     old = dict(os.environ)
     try:
         os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
@@ -364,14 +289,6 @@ def test_runner_shard_runs_cis_step_and_reports_it():
         expect(res['ok'] and res['shard'] == f'{shard}/7' and want and sorted(res['durations']) == want and set(res['durations'].values()) == {2.0}, f'CI\'s shard {shard}, its files and their times: {want} {res}')
     res, want = shard_job(3, broken=True); expect(not res['ok'] and not res['error'] and sorted(res['durations']) == want, f'a red shard fails and still says what it ran: {res}')
     res, _ = shard_job(3, silent=True); expect(res['shard'] == '' and res['durations'] == {}, f'a step that reports nothing claims nothing: {res}')
-
-
-def test_pushed_branch_outside_the_fetch_refspec_is_found():
-    R = Repo(); git(R.r, 'config', 'remote.origin.fetch', '+refs/heads/main:refs/remotes/origin/main')
-    git(R.r, 'checkout', '-q', '-b', 'ops/side'); (R.r / 'tests/test_a.py').write_text('print("side")\n'); git(R.r, 'commit', '-qam', 's'); git(R.r, 'push', '-q', 'origin', 'ops/side')
-    git(R.r, 'update-ref', '-d', 'refs/remotes/origin/ops/side') if git(R.r, 'for-each-ref', 'refs/remotes/origin/ops/side') else None
-    rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1 and json.loads(R.jobs()[0]['env']['SPEC'])['branch'] == 'ops/side', f'a pushed branch this clone does not track: rc {rc}: {out[-400:]}')
-    git(R.r, 'push', '-q', 'origin', ':ops/side'); rc, out = R.tests('--again'); expect(rc == 2 and 'push it first' in out and len(R.jobs()) == 1, f'deleted at origin: rc {rc}: {out[-300:]}')
 
 
 def test_ci_steps_are_not_cut_at_a_test_files_limit():
@@ -389,32 +306,6 @@ def test_hash_follows_a_rewrite_with_equal_times():
     os.utime(p, ns=(0, 0)); h = f.file_hash(p); n = len(f._MEMO); expect(f.file_hash(p) == h and len(f._MEMO) == n and n > 0, 'an old file is still hashed once')
 
 
-def shard_repo(extra=7):
-    R = Repo()
-    for n in ['c9_clean_tree', 'cloud_states'] + [f'x{i}' for i in range(extra)]: (R.r / f'tests/test_{n}.py').write_text('print(1)\n')
-    git(R.r, 'add', '-A'); git(R.r, 'commit', '-qm', 'y'); git(R.r, 'push', '-q', 'origin', 'main')
-    return R
-
-
-def test_suite_in_shards_launches_once_and_adds_up():
-    R = shard_repo(); R.set('stage', 'RUNNING'); rc, out = R.run('suite')
-    specs = [json.loads(j['env']['SPEC']) for j in R.jobs()]
-    expect(rc == 3 and len(specs) == 8, f'CI\'s 7 shards and one job for its other steps: rc {rc}, {len(specs)}: {out[-600:]}')
-    if len(specs) != 8: return
-    expect([(s['mode'], s.get('shard'), s.get('of')) for s in specs[1:]] == [('shard', i, 7) for i in range(1, 8)] and all('CHECK_REPO_SHARD=' in s['run'] for s in specs[1:]), f'CI\'s own step, one job a shard: {specs[1:2]}')
-    one = specs[0]; expect(one['mode'] == 'suite' and any('test_hooks.sh' in c for c in one['steps']) and not any('repo_ci.sh' in c for c in one['steps']), f'CI\'s other steps have their own job: {one.get("steps")}')
-    expect(sum(float(r['est_usd'] or 0) > 0 for r in R.rows()) == 8, f'an ESTIMATE row a job: {R.rows()}')
-    rc, out = R.run('suite'); expect(rc == 3 and len(R.jobs()) == 8, f'asked again, nothing new: rc {rc}, {len(R.jobs())}')
-    R.set('stage', 'COMPLETED'); rc, out = R.run('suite'); expect(rc == 0 and 'SUITE PASS' in out and len(R.jobs()) == 8, f'pass: rc {rc}: {out[-800:]}')
-    for word, name, say in (('lose', 'tests/test_x3.py', 'ran in NO shard'), ('twice', 'tests/test_x3.py', 'ran in ')):
-        R = shard_repo(); R.set(word, name); rc, out = R.run('suite'); expect(rc == 2 and say in out and 'SUITE PASS' not in out, f'{word}: files that do not add up are never a pass: rc {rc}: {out[-800:]}')
-    R = shard_repo(); R.set('result', 'fail'); rc, out = R.run('suite'); expect(rc == 1 and 'SUITE FAIL' in out, f'one failing shard fails the suite: rc {rc}: {out[-500:]}')
-    R = shard_repo(); R.set('result', 'down'); R.run('suite'); rc, out = R.run('suite', '--again'); expect(rc == 2 and len(R.jobs()) == 8 and 'nothing is launched' in out, f'results that cannot be fetched: --again pays nothing: rc {rc}, {len(R.jobs())}: {out[-500:]}')
-    R = shard_repo(); rc, out = R.run('suite', '--timeout', '14400'); expect(rc == 2 and '$0.50' in out and not R.jobs(), f'the cap is on the sum of shards, before the first launch: rc {rc}, {len(R.jobs())}: {out[-300:]}')
-    R = shard_repo(); rc, out = R.run('suite', '--shards', '3'); expect(rc == 2 and not R.jobs(), f'too few shards: rc {rc}')
-    R = shard_repo(); rc, out = R.run('suite', '--shards', '4'); expect(rc == 0 and len(R.jobs()) == 4, f'--shards 4 is 3 test shards: rc {rc}, {len(R.jobs())}: {out[-500:]}')
-
-
 def pictures_job(files):
     """the runner's pictures mode on a stand-in commit -> (result, the setup commands it ran)"""
     m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runpics_')); atexit.register(shutil.rmtree, d, True); src = d / 'src'; (src / 'pipeline/qa').mkdir(parents=True); (src / 'pipeline/imagery').mkdir()
@@ -426,8 +317,8 @@ def pictures_job(files):
     def must(self, cmd, **kv):
         ran.append(cmd if isinstance(cmd, str) else ' '.join(cmd))
         return real(self, cmd, **kv) if cmd[0] == 'git' or 'media_sync' in ran[-1] else ''
-    m.Run.must = must; m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
-    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='pictures-x', mode='pictures', video='x', image='i', timeout=900, work=str(d / 'w'))
+    m.Run.must = must; m.versions = lambda run: {}; m.put = lambda *a: None; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
+    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='pictures-x', mode='pictures', video='x', image='i', dataset='D', timeout=900, work=str(d / 'w'))
     old = dict(os.environ)
     try:
         os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); os.environ.pop('HF_HUB_OFFLINE', None); m.main()
@@ -441,10 +332,12 @@ def test_runner_pictures_with_the_clip_model():
     get = [i for i, c in enumerate(ran) if 'hf_hub_download' in c]
     expect(len(get) == 1 and get[0] < next(i for i, c in enumerate(ran) if 'media_sync' in c) and 'Xenova/clip-vit-base-patch32 6b7c523703ae26e39be4b03774966f8571c7f523 onnx/vision_model_quantized.onnx' in ran[get[0]], f'the pinned model is fetched during setup: {ran}')
     expect(any('tesseract-ocr wamerican' in c for c in ran) and any('onnxruntime==' in c for c in ran), 'OCR and model programs installed')
-    expect([(s['name'], s['ok']) for s in res['steps']] == [('pictures_pack', False), ('note_screen', True), ('ocr_check', True), ('note_match', True)] and not res['missing'], f'all picture checks ran, offline: {res}')
+    expect([(s['name'], s['ok']) for s in res['steps']] == [('pictures_pack', False), ('note_screen', True), ('ocr_check', True), ('note_match', True)] and not res['missing'] and res['reds'] == 1, f'all picture checks ran, offline: {res}')
     expect(any('NOTEMATCH FAIL' in l for l in res['steps'][0]['failing']), 'a FAIL line in map.md fails the run although the pack exits 0')
     res, ran = pictures_job(dict(pictures_pack=PACK, note_screen=CHECK))
     expect(not any('hf_hub_download' in c for c in ran) and res['missing'] == [f'pipeline/qa/{n}.py' for n in ('ocr_check', 'note_match', 'legibility')], f'a commit without the picture checks says what was not run: {res}')
+    absent = [s for s in res['steps'] if s['name'] in ('ocr_check', 'note_match', 'legibility')]
+    expect(len(absent) == 3 and not any(s['ok'] for s in absent) and all(s.get('none') for s in absent) and res['reds'] == 1 and res['ok'] is False, f'a named check that is missing: a step that did not pass, and no red: {res}')
     res, ran = pictures_job(dict(pictures_pack=PACK, note_match="REVISION = 'abcdef12'\n"))
     expect(res['error'] and 'approved CLIP revision' in res['error'] and not any('hf_hub_download' in c for c in ran), f'another revision is not downloaded: {res}')
 
@@ -452,5 +345,5 @@ def test_runner_pictures_with_the_clip_model():
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_') and callable(f): f()
-    print('FAIL\n  ' + '\n  '.join(FAILS) if FAILS else 'ok: cloud checks (launch once, adopt, results, off switch, caps, the runner)')
+    print('FAIL\n  ' + '\n  '.join(FAILS) if FAILS else 'ok: cloud checks (CI plan, the runner, pictures)')
     sys.exit(1 if FAILS else 0)

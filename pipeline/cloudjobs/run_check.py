@@ -279,7 +279,7 @@ def main():
     run = Run(work, t0 + spec['timeout'] - 180, dict(os.environ))      # 3 minutes are kept for the upload: a slow check still reports
     run.tag = spec['tag']
     res = dict(tag=spec['tag'], key=spec['key'], commit=spec['commit'], check=spec['check'], image=spec['image'], error=None, missing=[])
-    run.mark = lambda: put(spec, token, [(f"began/{spec['tag']}", b'began')], f"{spec['dir']}: {spec['tag']} begins")
+    run.mark = lambda: put(spec, token, [(f"began/{spec['tag']}", b'began')], f"{spec['tag']} begins")
     try:
         if spec['mode'] == 'pictures':
             run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(APT) + ' >/dev/null')

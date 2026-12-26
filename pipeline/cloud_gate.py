@@ -162,7 +162,7 @@ def coverage(sha, slots, seen):
     mine = [s for s in slots if s['label'] == 'a' and s['steps'] is not None]
     if not mine or any(seen[s['check']].state != 'GREEN' for s in mine): return []
     results = {s['check']: next(j.res for j in seen[s['check']].jobs if j.state == 'GREEN') for s in mine}
-    return cc.merge(cc.files_at(sha), results, len(mine) - 1)
+    return cc.merge(cc.files_at(sha), results, len(mine))
 
 
 def report(sha, plan, slots, seen, reds, faults, notes, why, code):
@@ -211,7 +211,7 @@ def gate(api, o, sha, branch, url, reds):
     for check, found in plan['reds'].items(): cc.add_reds(reds.setdefault(check, []), found)
     slots = plan['slots'] + foreign_slots(foreign)
     keep = lambda check, found: keep_red(sha, reds, check, found)
-    if o.accept_lost: cc.accept_lost(api, sha, slots, o.accept_lost)
+    if o.accept_lost: cc.accept_lost(api, sha, slots, o.accept_lost, keep)
     seen = cc.observe(api, sha, slots, keep); overlay(seen, reds)
     if why: notes = [why]
     else: notes = cc.launch(api, sha, branch, url, plan['source'], plan['slots'], seen, o.again, bool(reds), gate=True)

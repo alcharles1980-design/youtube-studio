@@ -96,11 +96,6 @@ def check(root):
     return fails, canon
 
 
-def test_docs_order():
-    fails, canon = check(DEFAULT_ROOT)
-    assert not fails, '\n'.join(fails)
-
-
 if __name__ == '__main__':
     root = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]) else DEFAULT_ROOT
     fails, canon = check(root)

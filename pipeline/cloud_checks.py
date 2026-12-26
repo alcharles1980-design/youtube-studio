@@ -11,7 +11,7 @@ The engine that decides what a job's end means is here, once, for this tool and 
 Exit: 0 passed, 1 a red (for good: only a new commit), 2 no verdict, 3 still running: run the SAME command again (it polls; nothing is bought twice).
 One run record, the ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 The jobs bought at once, with those of theirs still out, cost under $0.50 at worst. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, collections, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
+import argparse, collections, contextlib, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
@@ -270,7 +270,7 @@ def read_result(res, slot):
     if res.get('reds') != 0 or res.get('open') != 0: return 'open', []
     want = slot.get('steps'); steps = res.get('steps') or []
     whole = bool(want) and res.get('ok') is True and not res.get('error') and all(s['ok'] for s in steps) and not collections.Counter(want) - collections.Counter(s['name'] for s in steps)
-    if whole and slot['mode'] == 'shard': whole = res.get('shard') == f"{slot['spec']['shard']}/{slot['spec']['of']}" and bool(res.get('durations'))
+    if whole and slot['mode'] == 'shard': whole = res.get('shard') == f"{slot['spec']['shard']}/{slot['spec']['of']}"
     return ('green' if whole else 'clean'), []
 
 
@@ -392,6 +392,7 @@ def common_of(slot, sha, price_h):
 def book(api, slot, sha, j):
     """AFTER the facts are taken: the record of a job found on the hub, the ACTUAL row, the record closed, the log and the pictures kept for people. Nothing here removes a fact."""
     try:
+        paidjob.records()      # a damaged record stops the booking: adopting the job would write over the file a person must look at
         if j.hubjob is not None and (not j.rec or (not j.rec.get('job_id') and j.rec['state'] == 'closed')):      # also a launch abandoned unseen whose job turned up: its cost is measured
             j.rec = paidjob.adopt(api, j.hubjob, **common_of(slot, sha, round(prices(api)[slot['flavor']] * 60, 5)))
         if j.rec:
@@ -537,7 +538,7 @@ def cost_text(seen):
 def lost_line(tag, w): return f"ACCEPTED AS LOST: run {tag} ({w['check']}), hub stage {w['stage']}, hub message {w['message']!r}; reason given {w['when']}: {w['why']}"
 
 
-def accept_lost(api, sha, slots, pairs):
+def accept_lost(api, sha, slots, pairs, keep=lambda check, reds: None):
     """the explicit, recorded word that an UNPROVEN run of this commit is taken as lost (--again may then buy another): stored in its run record, printed in every later report"""
     for tag, why in pairs:
         if not why.strip(): raise NoVerdict('REFUSED: --accept-lost needs a reason')
@@ -545,6 +546,7 @@ def accept_lost(api, sha, slots, pairs):
         slot = next((s for s in slots if rec and rec['key'] == s['key']), None)
         if not slot: raise NoVerdict(f'REFUSED: {tag} has no run record here that belongs to this check of commit {sha[:12]} (run the command once without --accept-lost; python3 pipeline/paidjob.py status)')
         j = read_job(api, slot, tag, rec, None)
+        if j.reds: keep(slot['check'], j.reds)
         if j.state != 'UNPROVEN': raise NoVerdict(f'REFUSED: run {tag} is {j.state}, not UNPROVEN: nothing is accepted')
         try:
             s = api.inspect_job(job_id=rec['job_id']).status; stage, message = str(s.stage), str(getattr(s, 'message', None) or '')[:300]
@@ -579,15 +581,15 @@ def slots_of(o, sha, source):
     return [make_slot(sha, source, check, o.mode, spec, spec, suite_steps(cmds) if o.mode == 'suite' else part['files'], timeout=o.timeout, video=video, flavor=o.flavor)]
 
 
-def run(api, o, reds):
-    sha, branch, url = pushed_commit(o.commit); source = job_source(); slots = slots_of(o, sha, source)
+def run(api, o, reds, at):
+    sha, branch, url = pushed_commit(o.commit); source = job_source(); slots = at['slots'] = slots_of(o, sha, source)
     keep = lambda check, found: add_reds(reds, found)
-    if o.accept_lost: accept_lost(api, sha, slots, o.accept_lost)
+    if o.accept_lost: accept_lost(api, sha, slots, o.accept_lost, keep)
     seen = observe(api, sha, slots, keep)
     notes = launch(api, sha, branch, url, source, slots, seen, o.again, bool(reds))
     seen = poll(api, sha, slots, o.wait, keep)
     results = {c: next(j.res for j in x.jobs if j.state == 'GREEN') for c, x in seen.items() if x.state == 'GREEN'}
-    faults = merge(files_at(sha), results, len(slots) - 1) if o.mode == 'suite' and len(slots) > 1 and len(results) == len(slots) else []
+    faults = merge(files_at(sha), results, len(slots)) if o.mode == 'suite' and len(slots) > 1 and len(results) == len(slots) else []
     code = verdict([x.state for x in seen.values()], bool(reds), faults)
     try:      # the report cannot change the exit code
         for s in slots:
@@ -608,14 +610,17 @@ def main(argv, api=None):
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
     a.add_argument('--accept-lost', nargs=2, metavar=('TAG', 'WHY'), action='append')
     o = a.parse_args(argv)
-    reds = []
+    reds, at = [], {}
     try:
         if api is None:
             from huggingface_hub import HfApi
             api = HfApi()
-        return run(api, o, reds)
+        return run(api, o, reds, at)
     except (Exception, paidjob.Stop) as e:      # never "the check failed" for an error; a red that was seen stays one
         print(e if isinstance(e, (NoVerdict, paidjob.Stop)) else f'no verdict ({why_of(e)}). Run the same command again: a job that exists is read, not bought again.')
+        with contextlib.suppress(Exception, paidjob.Stop):      # and what the records of these slots hold
+            for r in paidjob.records(KIND):
+                if r['key'] in {s['key'] for s in at.get('slots', [])}: add_reds(reds, r.get('reds') or [])
         for n, rc, f in reds: print(f'  RED {n}: ' + str((f or [f"exit {rc}"])[-1])[:200])
         return 1 if reds else 2
 
