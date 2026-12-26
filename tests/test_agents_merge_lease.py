@@ -211,6 +211,63 @@ def delete_in_the_merge(b):
 def new_file_in_the_merge(b):
     scene(b); merge(b.wa, 'main'); put(b.wa, 'code/extra.txt', 'x\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
 
+CSV = 'ops/fix_rounds.csv'      # the append-only record: in a merge of main it is held to main's rows AND to the branch's own
+ROWS = 'h\nr1\n'
+
+
+def rows_scene(b, ours, main=ROWS + 'm\n'):
+    """both sides had ROWS; the branch then had `ours` and main has `main` ('' = main deleted the file); a merge of main is started"""
+    def om(): ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
+    scene(b); put(b.main, CSV, ROWS); save(b.main, 'the rows'); om(); ok_(g(b.wa, 'merge', '-q', '--no-verify', '--no-edit', 'main'))
+    if ours != ROWS: put(b.wa, CSV, ours); save(b.wa, 'own rows')
+    if main: put(b.main, CSV, main)
+    else: ok_(g(b.main, 'rm', '-q', CSV))
+    put(b.main, 'code/b.txt', 'third\n'); save(b.main, 'main, third'); om()
+
+
+def rows(ours, result, conflict=True, held_by=None, **kw):
+    def row(b):
+        rows_scene(b, ours, **kw); merge(b.wa, 'main', conflict=conflict); put(b.wa, CSV, result); ok_(g(b.wa, 'add', CSV))
+        if held_by: ok_(b.agents('lease', held_by, CSV))
+        return b.wa, 'b1'
+    return row
+
+
+def plain_rows(result):
+    def row(b):
+        scene(b); put(b.wa, CSV, ROWS); save(b.wa, 'the rows'); put(b.wa, CSV, result); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
+    return row
+
+
+def two_bases(b, main_then):      # main took in the branch's older commit, the branch took in main's older commit, main then went on
+    scene(b); ok_(g(b.wa, 'tag', 'q')); ok_(g(b.wa, 'merge', '-q', '--no-verify', 'main'))
+    ok_(g(b.main, 'merge', '-q', '--no-ff', '--no-verify', '-m', 'main takes in q', 'q')); main_then(); save(b.main, 'main, after')
+    ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
+    assert len(ok_(g(b.wa, 'merge-base', '--all', 'HEAD', 'main')).stdout.split()) == 2
+    merge(b.wa, 'main')
+
+def two_bases_main_back_to_one_base(b):
+    two_bases(b, lambda: put(b.main, 'code/b.txt', '1\n')); ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/b.txt')); return b.wa, 'b1'
+
+def two_bases_main_back_to_the_other_base(b):
+    two_bases(b, lambda: (b.main / 'code/own.txt').unlink()); ok_(b.agents('release', 'b1', 'code/own.txt')); ok_(b.agents('lease', 'b2', 'code/own.txt'))
+    ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/own.txt')); return b.wa, 'b1'
+
+def older_main_clean_over_a_file_main_changes_later(b):
+    scene(b, clash=True); merge(b.wa, 'main~1'); return b.wa, 'b1'
+
+def older_main_change_dropped_that_the_newest_main_has_put_back(b):
+    scene(b); put(b.main, 'code/b.txt', '1\n'); save(b.main, 'newest main: b back'); ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
+    merge(b.wa, 'main~1'); ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/b.txt')); return b.wa, 'b1'
+
+def name_not_utf8_that_reads_as_a_held_name(b):
+    scene(b); (b.wa / 'code').joinpath(os.fsdecode(b'\xffown.txt')).write_text('x'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
+
+def unrelated_history(b):
+    scene(b); ok_(g(b.wa, 'checkout', '-q', '--orphan', 'orph')); ok_(g(b.wa, 'rm', '-rqf', '.'))
+    put(b.wa, 'code/own.txt', 'own\n'); save(b.wa, 'no shared history')
+    ok_(g(b.wa, 'merge', '-q', '--no-commit', '--allow-unrelated-histories', 'main')); return b.wa, 'b1'
+
 def octopus(b):
     scene(b); other = b.wt('other'); ok_(g(other, 'reset', '-q', '--hard', 'base2')); put(other, 'code/z.txt', 'z\n'); save(other, 'another branch')
     merge(b.wa, 'main', 'other'); assert len(merge_head(b.wa).read_text().split()) == 2; return b.wa, 'b1'
@@ -301,6 +358,28 @@ CASES = [   # (what is committed, the row, OK or the words of the refusal; a wor
     ('MERGE_HEAD forged: main\'s tree, not a commit', forged(tree), ('code/b.txt', 'leased by b2')),
     ('MERGE_HEAD forged: empty', forged(lambda b: ''), ('code/b.txt', 'leased by b2')),
     ('MERGE_HEAD of a real merge of main gains a second line', merge_head_gains_a_second_line, ('leased by b2',)),
+]
+
+
+CASES += [
+    ('rows main added are dropped (conflict, own version kept)', rows(ROWS + 'o\n', ROWS + 'o\n'), (CSV, 'outside')),
+    ('rows main added are dropped (no conflict, file put back)', rows(ROWS, ROWS, conflict=False), (CSV, 'outside')),
+    ('rows main added are dropped while another builder leases the file', rows(ROWS + 'o\n', ROWS + 'o\n', held_by='b2'), (CSV, 'leased by b2')),
+    ('rows: main\'s first, then the branch\'s own, no lease', rows(ROWS + 'o\n', ROWS + 'm\no\n'), OK),
+    ('rows: the branch\'s own first, then main\'s', rows(ROWS + 'o\n', ROWS + 'o\nm\n'), (CSV, 'outside')),
+    ('rows: the branch\'s own row is replaced by another', rows(ROWS + 'o\n', ROWS + 'm\np\n'), (CSV, 'outside')),
+    ('rows: one of two equal rows of the branch is lost', rows(ROWS + 'r1\n', ROWS + 'm\n'), (CSV, 'outside')),
+    ('rows: main\'s copy taken as it is, so the branch\'s own row is lost', rows(ROWS + 'o\n', ROWS + 'm\n'), (CSV, 'outside')),
+    ('rows: main\'s copy taken as it is, the branch added none', rows(ROWS, ROWS + 'm\n', conflict=False), OK),
+    ('rows: main deleted the file, the branch keeps it', rows(ROWS + 'o\n', ROWS + 'o\n', main=''), (CSV, 'outside')),
+    ('rows: an ordinary commit adds a row', plain_rows(ROWS + 'o\n'), OK),
+    ('rows: an ordinary commit removes a row', plain_rows('h\n'), (CSV, 'outside')),
+    ('two merge bases: main went back to one of them, the merge undoes that', two_bases_main_back_to_one_base, ('code/b.txt', 'leased by b2')),
+    ('two merge bases: main went back to the other, the merge undoes that', two_bases_main_back_to_the_other_base, ('code/own.txt', 'leased by b2')),
+    ('merge of an older main over a file that only a newer main changes', older_main_clean_over_a_file_main_changes_later, OK),
+    ('merge of an older main that drops a change the newest main has put back', older_main_change_dropped_that_the_newest_main_has_put_back, ('code/b.txt', 'leased by b2')),
+    ('a name that is not UTF-8 and without its bad byte is a held name', name_not_utf8_that_reads_as_a_held_name, ('own.txt', 'outside', '!Traceback')),
+    ('merge of main with no shared history: the full rule', unrelated_history, ('outside',)),
 ]
 
 

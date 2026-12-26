@@ -16,7 +16,7 @@ A SEPARATE CLONE (another machine, a fresh cloud session, a GitHub runner) does 
 
 Names come from the AGENT_ID environment variable; every chat has its own id (whoami). An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
 heartbeat, or after a restart of the machine. A convention backed by hooks, not a lock against someone who sets the wrong name on purpose."""
-import argparse, contextlib, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
+import collections, argparse, contextlib, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
 
 STALE_MIN = float(os.environ.get('AGENTS_STALE_MIN', '30'))
 SHIP_HOLD_MIN = float(os.environ.get('SHIP_HOLD_MIN', '90'))      # a cut-off ship with an open pull request keeps its turn this long
@@ -442,6 +442,18 @@ def appended_only(old, path, new='HEAD'):
     return was is None or now == was or now.startswith(was.rstrip('\n') + '\n')
 
 
+def rows_lost(path):
+    """True when a line of the branch's own copy (HEAD) is not in the staged copy."""
+    def lines(rev): return collections.Counter((git('show', f'{rev}:{path}', check=False) or '').splitlines())
+    return bool(lines('HEAD') - lines(''))
+
+
+def rows_kept(main, path):
+    """For an append-only record in a merge of MAIN, on the staged copy: main's copy with lines added at the end (main must still have the
+    file), and no line of the branch's own copy lost."""
+    return blob(main, path) is not None and appended_only(main, path, '') and not rows_lost(path)
+
+
 def review_problem(branch):
     """-> '' when the recorded PASS review still covers the code at HEAD, else why not."""
     rec = read_json(reviews_path(), {}).get(branch)
@@ -563,13 +575,15 @@ def merged_main():
     """-> the commit of main that this commit merges in, or None (then every staged file is checked, as for any commit).
     It counts only when MERGE_HEAD is ONE commit, written as its full id (it is looked up in a list of ids, never handed to git as a name), on the first-parent line of origin/main (a version main itself had: a branch that was
     shipped is inside main but not on that line, and its files are not main's), that HEAD does not have yet. An octopus merge, another branch,
-    a local main that was never pushed, a missing origin/main, a commit already merged or a MERGE_HEAD that cannot be read get the full rule."""
+    a local main that was never pushed, a missing origin/main, a commit already merged, a history not shared with HEAD or a MERGE_HEAD that cannot
+    be read get the full rule."""
     try:
         with open(git('rev-parse', '--git-path', 'MERGE_HEAD'), errors='replace') as f: heads = f.read().split()
     except OSError: return None
     if len(heads) != 1: return None
     if heads[0] not in (git('rev-list', '--first-parent', 'refs/remotes/origin/main', check=False) or '').split(): return None
     if git('merge-base', '--is-ancestor', heads[0], 'HEAD', check=False) is not None: return None
+    if not git('merge-base', 'HEAD', heads[0], check=False): return None
     return heads[0]
 
 
@@ -609,10 +623,11 @@ def cmd_hook_commit(a):
             if row['worktree'] != top: raise Refused(f'stray commit: {who} works in {row["worktree"]}, not in {top}')
         staged = names('diff', '--cached', '--name-only', '--no-renames')
         main = merged_main()
-        if main: staged = own_in_merge(staged, main)      # a merge of main: only the files whose merged version is not main's own
+        if main:      # a merge of main: only the files whose merged version is not main's own, and a record that lost the branch's rows (even to main's copy)
+            staged = own_in_merge(staged, main) + [f for f in APPEND_ONLY_RECORDS if rows_lost(f)]
         for f in staged:
             if any(fnmatch.fnmatch(f, p) for p in RECORDS): continue
-            if f in APPEND_ONLY_RECORDS and appended_only('HEAD', f, ''): continue
+            if f in APPEND_ONLY_RECORDS and (rows_kept(main, f) if main else appended_only('HEAD', f, '')): continue
             for i, o in live_agents(reg).items():
                 if i != who and any(covers(p, f) for p in o['paths']): raise Refused(f'{f} is leased by {i}')
             if row and not any(covers(p, f) for p in row['paths']):
