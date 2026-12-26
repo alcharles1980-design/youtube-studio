@@ -601,11 +601,12 @@ def test_which_file_runs_no_test():
     cases = dict(
         nothing=['def test_a():\n    assert 0\n', '# no __main__ here\ndef test_a(): assert 0\n', 'import unittest\nclass T(unittest.TestCase):\n    def test_a(self):\n        assert 0\n',
                  'class TestA:\n    def test_a(self): assert 0\n', 'async def test_a():\n    assert 0\n', 'import sys\nsys.path.insert(0, ".")\ndef test_a(): assert 0\n',
-                 'def test_a(): assert 0\nX = "__main__"\n', '', '# only a comment\n', '"""a page"""\n'],
+                 'def test_a(): assert 0\nX = "__main__"\n', 'def h():\n    pass\ndef test_a(): h()\n', 'import unittest\nclass T(unittest.TestCase):\n    def runTest(self): assert 0\n', '', '# only a comment\n', '"""a page"""\n'],
         something=['print("x")\n', 'import mod\n', 'assert 0\n', 'def f():\n    pass\nf()\n', 'def test_a(): pass\nif __name__ == "__main__": test_a()\n', 'def test_a(): pass\ntest_a()\n',
                    'def test_a(): pass\nfor t in (test_a,): t()\n', 'def test_a(): pass\nimport fx\nfx.main(globals(), "w")\n', 'def test_a(): pass\nimport fx\nfx.run(vars())\n',
                    'import unittest\nclass T(unittest.TestCase):\n    def test_a(self): pass\nunittest.main()\n', 'def test_a(): pass\nimport pytest, sys\nsys.exit(pytest.main([__file__]))\n',
-                   'def test_a(): pass\ndef main(): test_a()\nmain()\n', 'def test_a(:\n'])
+                   'def test_a(): pass\ndef main(): test_a()\nmain()\n', 'def test_a(:\n', 'class A(object):\n    pass\nx = 1\n', 'class test_helper:\n    pass\nx = 1\n',
+                   'def test_a(): pass\nimport sys, fx\nfx.run(sys.modules[__name__])\n', 'def test_a(): pass\nimport fx\nfx.go(globals())\n'])
     for text in cases['nothing']: expect(cc.runs_no_test(text) is True, f'runs no test: {text!r}')
     for text in cases['something']: expect(cc.runs_no_test(text) is False, f'runs something: {text!r}')
     wrong = [f.name for f in sorted((ROOT / 'tests').glob('test_*.py')) if cc.runs_no_test(f.read_text())]

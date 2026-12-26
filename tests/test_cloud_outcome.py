@@ -141,7 +141,7 @@ def test_a_log_counts_only_when_it_is_whole():
     rec = dict(tag='T', job_id='j', stage='ERROR', state='closed')
     with patched(cc, ROOT=base), patched(cc.time, time=lambda: now[0]):
         table = ((['a', 'YS-END T'], 0, list, 'the end line: whole at once'), (['a'], 0, cc.Cut, 'no end line, first read: not known whole'), (['a'], 29, cc.Cut, 'the same lines too soon after'),
-                 (['a'], 31, list, 'the same lines half a minute later: whole'), (['a', 'b'], 40, cc.Cut, 'more lines than before: the earlier read was cut, start again'),
+                 (['a'], 1, list, 'the same lines half a minute (30 s) after the first read: whole'), (['a', 'b'], 40, cc.Cut, 'more lines than before: the earlier read was cut, start again'),
                  (['a', 'b'], 80, list, 'and the same again later: whole'), (['a', 'YS-END OTHER'], 0, cc.Cut, 'another run\'s end line is none'), (['a', '  YS-END T'], 0, cc.Cut, 'an end line inside a test\'s output is none'))
         for lines, later, kind, why in table:
             now[0] += later; reads.append(lines); got = cc.job_log(api, rec); expect(type(got) is kind and list(got) == lines, f'whole log: {why}: {type(got).__name__} {got}')
@@ -223,6 +223,94 @@ def test_the_cost_is_read_from_the_whole_ledger():
         expect(g.money(sha, 'suite-') == (0.027, 0.02, 3, False), f'cost: every ACTUAL row of this commit, adopted or not: {g.money(sha, "suite-")}')
         expect(g.money(sha, 'repeat-') == (0.004, 0.002, 1, False), f'cost: of rows alone: {g.money(sha, "repeat-")}')
         expect(cc.actual_of(rec('a', 'suite-1of2')) == 0.007, 'cost: the suite line reads the row too')
+
+
+def test_the_limits_are_the_stated_ones():
+    """each of these decides what a job may cost or how long it may run: a change is a decision, made here too"""
+    expect(cc.TIMEOUT == dict(suite=5400, shard=2700, tests=1200, pictures=3600, repeat=3600), f'job timeouts: {cc.TIMEOUT}')
+    expect(cc.EXPECTED_MIN == dict(suite=60, shard=18, tests=4, pictures=20, repeat=8), f'expected minutes: {cc.EXPECTED_MIN}')
+    expect(cc.PRICE_MIN == {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667} and cc.JOB_CAP_USD == 0.50 and cc.AGREE_S == 30, 'prices, cap, log wait')
+    expect((g.SUITE_JOBS, g.REPEAT, g.SLOW_S, g.MAX_JOBS, g.AGAIN_MAX, g.FLAVOR, g.POLL) == (10, 10, 300, 16, 3, 'cpu-upgrade', 45), 'the gate\'s limits')
+
+
+def test_the_suite_launch_passes_every_value_in_its_place():
+    split = dict(cmd='run', setup=['s'], shards=9); asked = []
+    def launch_job(api, o, *a, key=None, boot=None): asked.append((api, o.flavor, o.again, *a)); return dict(tag='t')
+    with patched(cc, ci_plan=lambda sha: ([], ['x'], split)):
+        jobs = cc.shard_jobs('s')
+    expect(len(jobs) == 10 and [j['key_part']['shard_job'] for j in jobs] == [j['check'] for j in jobs] and jobs[0]['check'] == 'suite-1of10', f'CI\'s own count of shards when none is asked for: {[j["check"] for j in jobs]}')
+    o = types.SimpleNamespace(flavor='cpu-upgrade', jobs=jobs, timeout=600, source='SRC')
+    for price, refused_ in ((0.005, False), (0.00505, True)):      # 10 jobs of 10 minutes: exactly the cap, then a little over it
+        asked.clear()
+        with patched(cc, price_min=lambda api, flavor: price, launch_job=launch_job, files_at=lambda s: []), contextlib.redirect_stdout(io.StringIO()):
+            why = fx.refused(cc.launch_shards, 'API', o, 'SHA', 'BRANCH', 'URL', ('suite-2of10',))
+        expect(bool(why) == refused_ and len(asked) == (0 if refused_ else 10), f'the cap for all the jobs together, at ${price} a minute: {why!r} {len(asked)}')
+        if refused_: expect('for 10 shards' in why, why)
+        else:
+            j = jobs[1]
+            expect(asked[1] == ('API', 'cpu-upgrade', True, 'SHA', cc.REPO_VIDEO, j['check'], j['part'], j['key_part'], j['mode'], cc.CI_IMAGE, 'SRC', 0.3, 0.05, 600, 'BRANCH', 'URL') and asked[0][2] is False, f'what a launch is handed: {asked[1]}')
+
+
+def test_the_suite_again_hands_the_same_values_to_the_second_launch():
+    got = []; waits = []
+    def launch_shards(api, o, sha, branch, url, pick=()):
+        got.append((sha, branch, url, pick)); return [(dict(tag='t', job_id='j', stage='ERROR'), 'suite-1of1')]
+    x = cc.outcome('ERROR', None, ['YS-END t'], 't')
+    for again_ in (True, None):
+        got.clear()
+        o = types.SimpleNamespace(commit='HEAD', wait=0)
+        if again_: o.again = True
+        with patched(cc, pushed_commit=lambda c: ('SHA', 'BRANCH', 'URL'), launch_shards=launch_shards, wait=lambda api, rec, s: None if len(got) == 2 else rec, judge=lambda *a: x, files_at=lambda s: [], ROOT=fx.tmp('ys_gate_')), \
+                patched(paidjob, find=lambda **k: None), contextlib.redirect_stdout(io.StringIO()):
+            cc.suite_in_shards(None, o)
+        want = [('SHA', 'BRANCH', 'URL', ())] + ([('SHA', 'BRANCH', 'URL', ('suite-1of1',))] if again_ else [])
+        expect(got == want, f'a broken shard is launched again only when asked, with the same commit, branch and url: {got}')
+
+
+def test_the_tests_mode_waits_and_reads_its_own_record():
+    waits = []; found = []
+    rec = dict(tag='mine', job_id='j9', stage='COMPLETED', adopted=True)
+    x = cc.outcome('COMPLETED', dict(ok=True, error=None, steps=[]), None); x.folder = pathlib.Path('.'); x.result.update(check='c', commit='s' * 40, seconds=1.0)
+    def wait(api, r, seconds): waits.append(seconds); return r
+    with patched(cc, launch=lambda api, o: (rec, 'c', 's' * 40), wait=wait, judge=lambda *a: x, actual_of=lambda r: 0.001), patched(paidjob, find=lambda tag=None, job_id=None: found.append(tag) or dict(rec, job_id='J-' + str(tag))):
+        code, out = said(cc.main, ['tests', 'tests/a.py', '--again', '--wait', '7'], api=object())
+    expect(code == 0 and waits == [0, 7] and found == ['mine'] and 'job J-mine' in out, f'--again looks without waiting, then waits as long as asked, and reports its own run\'s record: {code} {waits} {found} {out}')
+
+
+def test_what_judge_and_the_log_reader_say_at_the_edges():
+    rec = dict(tag='T', job_id='j', stage='ERROR', state='closed')
+    def raising(e):
+        def collect(*a): raise e
+        return collect
+    for log, why, want_state, want in ((['YS-END T'], 'a reason', 'PENDING', 'a reason'), (None, None, 'PENDING', 'could not be downloaded'), ([red_line('T')], 'a reason', 'RED', 'a red test was seen')):
+        with patched(cc, collect=raising(cc.Pending('m', log, why))): x = cc.judge(None, rec, 'c', 's')
+        expect(x.state == want_state and want in x.why, f'judge of a pending run, why={why}: {x.state} {x.why}')
+    with patched(cc, collect=raising(cc.NoVerdict('refused'))): x = cc.judge(None, rec, 'c', 's')
+    expect(x.state == 'NONE' and 'it is empty' in x.why and x.said == 'refused', f'a run that gave only a refusal has no verdict: {x.state} {x.why}')
+    expect(cc.log_reds(['YS-RED T ["' + 'n' * 900], 'T')[0][2] == ['["' + 'n' * 198], 'a cut red line is kept to 200 characters')
+    three = cc.outcome('ERROR', None, [red_line('T', f'tests/t{i}.py #1') for i in range(3)], 'T'); four = cc.outcome('ERROR', None, [red_line('T', f'tests/t{i}.py #1') for i in range(4)], 'T')
+    expect('more' not in cc.red_line(three) and cc.red_line(four).endswith('; and 1 more'), f'three red tests are all named; a fourth is counted: {cc.red_line(three)} | {cc.red_line(four)}')
+    base = fx.tmp('ys_gate_'); api = types.SimpleNamespace(fetch_job_logs=lambda job_id: ['a'])
+    with patched(cc, ROOT=base):
+        cc.job_log(api, rec); f = base / 'WORK/cloud_checks/log_seen/T.json'; d = json.loads(f.read_text()); d.pop('at'); f.write_text(json.dumps(d))
+        expect(type(cc.job_log(api, rec)) is cc.Cut, 'an earlier read with no time on it proves nothing: not known whole, and no error')
+    def down(*a, **k): raise OSError('503')
+    fake = types.SimpleNamespace(hf_hub_download=down, snapshot_download=None); had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    class Gone(Exception): pass
+    def missing(repo, path, **k): raise NotThere(path)
+    try:
+        with patched(cc, ROOT=base, job_log=lambda api, r: None):
+            fake.hf_hub_download = missing
+            try: cc.collect(None, rec, 'c', 's'); e = None
+            except cc.NoVerdict as x: e = x
+            expect(isinstance(e, cc.Pending) and e.log is None and 'cannot be read now' in str(e) and e.why == 'it left no result and its job log cannot be read now', f'no result, no log: pending, said so: {e!r} {getattr(e, "why", None)}')
+        with patched(cc, ROOT=base, job_log=lambda api, r: []):
+            try: cc.collect(None, dict(rec, job_id=None), 'c', 's'); e = None
+            except cc.NoVerdict as x: e = x
+            expect(isinstance(e, cc.Lost) and e.log == [] and str(e).startswith('run T never had a job on the hub') and '--again' in str(e), f'an abandoned launch: says so and what to do: {e!r}')
+    finally:
+        del sys.modules['huggingface_hub']
+        if had: sys.modules['huggingface_hub'] = had
 
 
 def said(fn, *a, **k):
@@ -316,6 +404,7 @@ def test_how_a_result_is_collected():
     """cloud_checks.collect on a stand-in hub: what is a result, what is another run's, what is asked again later"""
     base = fx.tmp('ys_gate_'); files = {}; asked = []; snaps = []
     def download(repo, path, repo_type=None, local_dir=None):
+        expect((repo, repo_type) == (cc.DATASET, 'dataset'), f'every file is asked of the dataset, as a dataset: {repo} {repo_type}')
         name = path.rsplit('/', 1)[1]; asked.append(name); v = files.get(name, NotThere(path))
         if isinstance(v, Exception): raise v
         out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(v); return str(out)

@@ -383,7 +383,7 @@ def outcome(stage, result, log, tag='', recorded=()):
     red = list(recorded)
     for r in (reds_of(result) if isinstance(result, dict) else []) + log_reds(log, tag):
         if r[0] not in [x[0] for x in red]: red.append(r)
-    o = lambda state, why='': types.SimpleNamespace(state=state, why=why, red=red, result=result if isinstance(result, dict) else None, folder=None, said='')
+    o = lambda state, why='': types.SimpleNamespace(state=state, why=why, red=red, result=result if isinstance(result, dict) else None, said='')
     if red: return o('RED', 'a red test was seen')
     if stage is None: return o('RUNNING')
     if result == UNFETCHED: return o('PENDING', 'its result could not be downloaded')
@@ -431,7 +431,7 @@ def job_log(api, rec):
     if isinstance(was, dict) and was.get('mark') == mark:
         if now - was.get('at', now) >= AGREE_S: return lines
         return Cut(lines)
-    seen.parent.mkdir(parents=True, exist_ok=True); paidjob.atomic(seen, json.dumps(dict(mark=mark, at=now, lines=len(lines))))
+    seen.parent.mkdir(parents=True, exist_ok=True); paidjob.atomic(seen, json.dumps(dict(mark=mark, at=now)))
     return Cut(lines)
 
 
