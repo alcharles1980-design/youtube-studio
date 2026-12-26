@@ -1,14 +1,15 @@
-"""A merge of main needs leases only on the files the branch itself changes (scripts/agents.py hook-commit; docs/AGENTS_PARALLEL.md, "Merging main").
+"""A merge of main needs leases only on the files whose merged version is not main's own (scripts/agents.py hook-commit; docs/AGENTS_PARALLEL.md, "Merging main").
 Run: python3 tests/test_agents_merge_lease.py
 
 Before 25 Dec 2026 the commit of such a merge needed a lease on EVERY file main had changed, so one builder holding one of them blocked every other
 builder's merge for hours. The table below is the whole rule: each row builds real history in a scratch repo with linked worktrees, asks the hook
 (`agents.py hook-commit`) and then runs the real `git commit`, and holds the two to the same answer.
 
-History of every row: base has a, b, conf, both, gone. Builder b1 (worktree wa) has its own commit (own.txt, and conf / both when the row says so).
-Main then makes a first commit (edits b, adds new) and a second (edits conf and the far end of both, deletes gone, adds a record page). `side` is a branch that is NOT
-on main and edits b. origin/main is main's second commit. b1 holds only code/own.txt; b2 (worktree wb) holds b, new and gone: files main changed, the case that used to block."""
-import pathlib, sys
+History of every row: base2 has a, b, conf, both, gone. Builder b1 (worktree wa) has its own commit (own.txt, and conf / both when the row says so).
+Main then takes in the branch `shipped` (a merge commit, as ship.sh makes them), makes a first commit (edits b, adds new) and a second (edits conf
+and the far end of both, deletes gone, adds a record page). `side` is a branch that is NOT on main and edits b. origin/main is main's second commit.
+b1 holds only code/own.txt; b2 (worktree wb) holds b, new and gone: files main changed, the case that used to block."""
+import os, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from test_agents_leases import Box, sh, clean_env, ok_, no_
 
@@ -28,17 +29,22 @@ def save(wt, msg):
     ok_(g(wt, 'add', '-A')); ok_(g(wt, 'commit', '-qm', msg, '--no-verify'), msg)
 
 
-def scene(b, clash=False, both=False, ahead=False):
-    put(b.main, 'code/conf.txt', 'base\n'); put(b.main, 'code/both.txt', ''.join(BOTH)); put(b.main, 'code/gone.txt', '1\n'); save(b.main, 'base2')
+def scene(b, clash=False, both=False, ahead=False, spaces=False, odd=False):
+    put(b.main, 'code/conf.txt', 'base\n'); put(b.main, 'code/both.txt', ''.join(BOTH)); put(b.main, 'code/gone.txt', '1\n'); save(b.main, 'base2'); ok_(g(b.main, 'tag', 'base2'))
     b.side, b.wc = b.wt('side'), b.wt('wc')
     for w in (b.wa, b.wb): ok_(g(w, 'merge', '-q', '--ff-only', 'main'))
     put(b.side, 'code/b.txt', 'side\n'); save(b.side, 'side edits b')
     put(b.wc, 'code/own2.txt', 'own\n'); save(b.wc, 'the chat folder own work')
+    b.shipped = b.wt('shipped'); put(b.shipped, 'code/ship.txt', 'shipped\n'); save(b.shipped, 'a branch that main then takes in')
     put(b.wa, 'code/own.txt', 'own\n')
+    if odd: (b.wa / 'code').joinpath(os.fsdecode(b'\xff own.txt')).write_text('own\n')
     if clash: put(b.wa, 'code/conf.txt', 'branch\n')
     if both: put(b.wa, 'code/both.txt', ''.join(['line 1 branch\n'] + BOTH[1:]))
     save(b.wa, 'the branch own work')
-    put(b.main, 'code/b.txt', '1\nmain\n'); put(b.main, 'code/new.txt', 'new\n'); save(b.main, 'main, first')
+    ok_(g(b.main, 'merge', '-q', '--no-ff', '--no-verify', '-m', 'the shipped branch, merged as ship.sh does', 'shipped'))
+    put(b.main, 'code/b.txt', '1\nmain\n'); put(b.main, 'code/new.txt', 'new\n')
+    if spaces: put(b.main, ' a.txt', 'main\n')      # at the top of the repo: the first name git lists
+    save(b.main, 'main, first')
     put(b.main, 'code/conf.txt', 'main\n'); put(b.main, 'code/both.txt', ''.join(BOTH[:-1] + ['line 9 main\n']))
     (b.main / 'code/gone.txt').unlink(); put(b.main, 'sessions/s.md', 's\n'); save(b.main, 'main, second')
     ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
@@ -105,6 +111,52 @@ def conflict_taken_from_main(b):
 def conflict_kept_as_the_branch_had_it(b):
     scene(b, clash=True); merge(b.wa, 'main', conflict=True); resolve(b, 'branch\n'); return b.wa, 'b1'
 
+def conflict_kept_as_the_branch_had_it_held(b):
+    scene(b, clash=True); merge(b.wa, 'main', conflict=True); resolve(b, 'branch\n'); ok_(b.agents('lease', 'b1', 'code/conf.txt')); return b.wa, 'b1'
+
+def mains_new_file_dropped(b):
+    scene(b); merge(b.wa, 'main'); ok_(g(b.wa, 'rm', '-qf', 'code/new.txt')); return b.wa, 'b1'
+
+def mains_edit_put_back(b):
+    scene(b); merge(b.wa, 'main'); ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/b.txt')); return b.wa, 'b1'
+
+def mains_delete_undone(b):
+    scene(b); merge(b.wa, 'main'); ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/gone.txt')); return b.wa, 'b1'
+
+def only_mains_change_dropped(b):      # nothing else staged: the commit differs from HEAD in no file that the old rule looked at
+    scene(b); ok_(g(b.wa, 'merge', '-q', '--no-verify', 'main~1')); ok_(b.agents('lease', 'b2', 'code/conf.txt', 'code/both.txt', 'sessions/s.md'))
+    merge(b.wa, 'main'); ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/gone.txt', 'code/conf.txt', 'code/both.txt')); ok_(g(b.wa, 'rm', '-qf', 'sessions/s.md'))
+    return b.wa, 'b1'
+
+def shipped_branch_inside_main(b):
+    scene(b); ok_(b.agents('lease', 'b2', 'code/ship.txt')); ok_(g(b.wa, 'reset', '-q', '--hard', 'base2')); put(b.wa, 'code/own.txt', 'own\n'); save(b.wa, 'own work again')
+    merge(b.wa, 'shipped'); return b.wa, 'b1'
+
+def forged_at_a_main_commit_already_merged(b):
+    scene(b); ok_(g(b.wa, 'merge', '-q', '--no-verify', 'main'))
+    ok_(g(b.wa, 'checkout', 'base2', '--', 'code/b.txt')); merge_head(b.wa).write_text(ok_(g(b.main, 'rev-parse', 'base2')).stdout); return b.wa, 'b1'
+
+def forged_bytes(b):
+    scene(b); put(b.wa, 'code/b.txt', 'mine\n'); ok_(g(b.wa, 'add', '-A')); merge_head(b.wa).write_bytes(b'\xff\xfe\x00\n'); return b.wa, 'b1'
+
+def name_with_a_leading_space_in_the_merge(b):
+    scene(b, spaces=True); merge(b.wa, 'main'); put(b.wa, ' b.txt', 'mine\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
+
+def name_with_a_trailing_space_in_the_merge(b):
+    scene(b, spaces=True); merge(b.wa, 'main'); put(b.wa, 'zz.txt ', 'mine\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
+
+def name_with_a_leading_space_plain(b):
+    scene(b); put(b.wa, ' first.txt', 'mine\n'); put(b.wa, 'code/own.txt', 'own\nmore\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
+
+def clean_merge_with_spaced_names_on_main(b):
+    scene(b, spaces=True); merge(b.wa, 'main'); return b.wa, 'b1'
+
+def clean_merge_branch_has_a_name_that_is_not_utf8(b):
+    scene(b, odd=True); merge(b.wa, 'main'); return b.wa, 'b1'
+
+def name_that_is_not_utf8_added_in_the_merge(b):
+    scene(b); merge(b.wa, 'main'); (b.wa / 'code').joinpath(os.fsdecode(b'\xff new.txt')).write_text('x\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
+
 def both_sides_unheld(b):
     scene(b, both=True); merge(b.wa, 'main'); return b.wa, 'b1'
 
@@ -127,7 +179,7 @@ def new_file_in_the_merge(b):
     scene(b); merge(b.wa, 'main'); put(b.wa, 'code/extra.txt', 'x\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
 
 def octopus(b):
-    scene(b); other = b.wt('other'); ok_(g(other, 'reset', '-q', '--hard', 'main~2')); put(other, 'code/z.txt', 'z\n'); save(other, 'another branch')
+    scene(b); other = b.wt('other'); ok_(g(other, 'reset', '-q', '--hard', 'base2')); put(other, 'code/z.txt', 'z\n'); save(other, 'another branch')
     merge(b.wa, 'main', 'other'); assert len(merge_head(b.wa).read_text().split()) == 2; return b.wa, 'b1'
 
 def other_branch(b):
@@ -173,7 +225,21 @@ CASES = [   # (what is committed, the row, OK or the words of the refusal; a wor
     ('conflict, resolved by hand, lease on it was REFUSED', conflict_lease_refused, ('code/conf.txt', 'leased by b2')),
     ('conflict left unresolved', conflict_unresolved, ('code/conf.txt',)),
     ('conflict, main\'s version taken as it is (another builder holds the file)', conflict_taken_from_main, OK),
-    ('conflict, the branch\'s version kept (not a change of this commit: as before)', conflict_kept_as_the_branch_had_it, OK),
+    ('conflict, the branch\'s version kept (main\'s change is undone), file not held', conflict_kept_as_the_branch_had_it, ('code/conf.txt', 'outside')),
+    ('conflict, the branch\'s version kept, file held', conflict_kept_as_the_branch_had_it_held, OK),
+    ('a file main added is deleted in the merge', mains_new_file_dropped, ('code/new.txt', 'leased by b2')),
+    ('a file main edited is put back to the branch\'s old version', mains_edit_put_back, ('code/b.txt', 'leased by b2')),
+    ('a file main deleted is kept', mains_delete_undone, ('code/gone.txt', 'leased by b2')),
+    ('every change of main is dropped, so nothing at all is staged', only_mains_change_dropped, ('leased by b2',)),
+    ('merge of a shipped branch that is inside main but was never main: the full rule', shipped_branch_inside_main, ('code/ship.txt', 'leased by b2')),
+    ('MERGE_HEAD forged at a commit of main that HEAD already has: the full rule', forged_at_a_main_commit_already_merged, ('code/b.txt', 'leased by b2')),
+    ('MERGE_HEAD forged: bytes that are not text', forged_bytes, ('code/b.txt', 'leased by b2')),
+    ('own new file whose name begins with a space, added in the merge', name_with_a_leading_space_in_the_merge, ('REFUSED:  b.txt', 'outside')),
+    ('own new file whose name ends with a space, added in the merge', name_with_a_trailing_space_in_the_merge, ('zz.txt ', 'outside')),
+    ('plain commit with a file whose name begins with a space', name_with_a_leading_space_plain, ('REFUSED:  first.txt', 'outside')),
+    ('clean merge of main, main has a file whose name begins with a space', clean_merge_with_spaced_names_on_main, OK),
+    ('clean merge of main, the branch has a file name that is not UTF-8', clean_merge_branch_has_a_name_that_is_not_utf8, OK),
+    ('own new file with a name that is not UTF-8, added in the merge', name_that_is_not_utf8_added_in_the_merge, ('new.txt', 'outside', '!Traceback')),
     ('file changed on both sides, merged by git, not held', both_sides_unheld, ('code/both.txt', 'outside', '!code/b.txt')),
     ('file changed on both sides, merged by git, held', both_sides_held, OK),
     ('own edit of a file of main made in the merge', edit_of_mains_file_in_the_merge, ('code/new.txt', 'leased by b2')),
@@ -211,7 +277,7 @@ def run_case(b, row, want):
         no_(r, msg='git commit')
         assert head(wt) == before, 'a refused commit was made all the same'
         said = hook.stdout + hook.stderr
-        assert 'REFUSED' in said, said
+        assert 'REFUSED' in said and 'Traceback' not in said, said
         for n in want:
             assert (n[1:] not in said) if n.startswith('!') else (n in said), f'the refusal {"names" if n.startswith("!") else "does not say"} {n.lstrip("!")!r}: {said}'
 
