@@ -48,6 +48,19 @@ def test_modes_reach_the_job():
     expect(cc.TIMEOUT['repeat'] == 3600 and cc.EXPECTED_MIN['repeat'] == 8, 'the repeat job has its timeout and estimate in cloud_checks')
 
 
+def test_where_the_job_works_when_the_spec_does_not_say():
+    m = runner(); made = []
+    class Stop(Exception): pass
+    def run(work, deadline, env): made.append(str(work)); raise Stop()
+    m.Run = run; old = dict(os.environ); real = m.pathlib.Path.mkdir
+    m.pathlib.Path.mkdir = lambda self, **kv: None
+    try:
+        os.environ['SPEC'] = json.dumps(dict(timeout=900))
+        with contextlib.suppress(Stop): m.main()
+    finally: m.pathlib.Path.mkdir = real; os.environ.clear(); os.environ.update(old)
+    expect(made == ['/w'], f'its own folder, never where it was started: {made}')
+
+
 def test_a_repeat_run_cut_by_the_job_is_no_run():
     m = runner(); d, r = job_repo(); (r / 'tests/q.py').write_text('import time; time.sleep(3)\n')
     run = m.Run(d, time.time() + 7.5, dict(os.environ)); m.run_repeat(run, r, dict(files=['tests/q.py'], times=10, limit=300))
@@ -115,6 +128,8 @@ def test_which_step_gets_a_red_line():
     run.step('refused before setup', m.bash('echo "repo_ci: FAIL .agent-team.yaml is missing"; exit 1'), r, repo_check=True); expect('none' not in run.steps[-1], f'no setup line: red: {run.steps[-1]}')
     run.step('outer limit', m.bash('echo "repo_ci: setup"; echo "repo_ci: FAIL setup ran past 900 s"; exit 1'), r, repo_check=True); expect(run.steps[-1].get('none'), f'a FAIL line is no test command: {run.steps[-1]}')
     run.step('its own limit', ['sleep', '5'], r, limit=0.3); expect('none' not in run.steps[-1] and run.steps[-1]['rc'] is None, f'a run over its own limit: {run.steps[-1]}')
+    end = run.deadline; run.deadline = time.time() + 0.5; run.step('no limit of its own', ['sleep', '2'], r); run.deadline = end
+    expect(run.steps[-1].get('cut') is True and run.steps[-1]['none'] == "stopped at the job's deadline", f'a step with no limit, stopped by the job\'s end: {run.steps[-1]}')
     run.step('killed', m.bash('exit 137'), r); expect(run.steps[-1]['none'].startswith('killed') and 'cut' not in run.steps[-1], f'137: {run.steps[-1]}')
 
 

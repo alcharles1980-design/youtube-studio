@@ -401,6 +401,14 @@ def test_again_of_a_suite_by_hand():
     expect(code == 0 and out.rstrip().endswith('$0.5000') and 'job now-suite-1of2,' in out and '$0.2500' in out, f'the figures are those of the record as it is now: {out}')
 
 
+def test_the_suite_is_announced_once():
+    o = types.SimpleNamespace(shards=None, jobs=[dict(check='suite-ci', part={}, key_part={}, mode='shard', timeout=900)], timeout=None, flavor='cpu-basic', source='x')
+    with patched(cc, cost_of=lambda *a: (1.0, 0.01, 0.02), launch_job=lambda *a, **k: {}, files_at=lambda s: []):
+        first = said(cc.launch_shards, None, o, 's' * 40, 'b', 'u')[1]
+        again = said(cc.launch_shards, None, o, 's' * 40, 'b', 'u', pick=('suite-ci',))[1]
+    expect(first.startswith('suite of ssssssssssss') and again == '', f'the size and worst case are printed for the suite, not again for a relaunch: {first!r} {again!r}')
+
+
 def test_more_edges():
     expect(str(cc.Pending('words', ['l'])) == 'words' and str(cc.Lost('words', ['l'])) == 'words', 'an exception says its words, not its parts')
     expect(cc.log_reds(['', 'x', 'y YS-RED T ["a", 1, []]'], 'T') == [], 'no line without the mark at its start is a red line')
