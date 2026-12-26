@@ -741,6 +741,18 @@ def test_every_job_is_asked_about_on_the_hub_given_also_after_again():
     expect(code == 0 and all(a for a, _ in seen) and any('-r1-' in t for _, t in seen), f'{code} {seen} {out}')
 
 
+def test_the_one_file_too_slow_to_repeat_is_named_and_no_other():
+    """tests/test_cloud_states.py takes 991 s a run on the job's machine: ten runs fit no job. The suite runs it; part d says on its line that it did not repeat it."""
+    expect(g.NOT_REPEATED == ('tests/test_cloud_states.py',), f'the list is written out here: a file is added to it only on purpose: {g.NOT_REPEATED}')
+    S = Scratch(); git(S.r, 'checkout', '-q', 'work'); c = S.commit({'tests/test_cloud_states.py': 'print("s")\n'}); git(S.r, 'push', '-q', 'origin', 'work')
+    H = Hub(S, **GOOD); H.sha = c; code, out = H.gate()
+    sent = [f for a in H.asked for f in a['part']['files']]
+    expect(code == 0 and sorted(sent) == ['tests/test_mod.py', 'tests/test_new.py'] and 'NOT COVERED (changed, not repeated): tests/test_cloud_states.py' in out, f'named, not repeated, the others are: {code} {sent} {out}')
+    S = Scratch(); git(S.r, 'checkout', '-q', 'main'); git(S.r, 'checkout', '-q', '-b', 'q'); c = S.commit({'tests/test_cloud_states.py': 'print("s")\n'}); git(S.r, 'push', '-q', 'origin', 'q')
+    H = Hub(S); H.sha = c; code, out = H.gate()
+    expect(code == 0 and H.asked == [] and 'NOT COVERED (changed, not repeated): tests/test_cloud_states.py' in out, f'the only changed test: nothing to repeat, and it says so: {code} {out}')
+
+
 def test_a_resolved_launch_that_never_happened_is_launched():
     key = paidjob.key_of(cc.KIND, 's', 'c', {}, 'i', 'src', cc.BOOT); rec = dict(tag='a', key=key, state='open', stage=None, created='2026-12-25T10:00:00Z')
     def resolve(api, r): return dict(r, state='closed', stage='NEVER_LAUNCHED')

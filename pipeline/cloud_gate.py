@@ -27,6 +27,7 @@ SUITE_JOBS = 10        # part a: CI's other steps in 1 job, the tests in 9. From
 REPEAT = 10            # part d: runs of each added or changed test file
 SLOW_S = 300           # part d: a single run longer than this, on the job's machine (2 to 3 times slower than GitHub's), is SLOW
 MAX_JOBS = 16          # machines part d may use
+NOT_REPEATED = ('tests/test_cloud_states.py',)      # part d: one run takes 991 s on the job's machine, ten fit no job. The suite (part a) runs it; part d names it NOT COVERED
 AGAIN_MAX = 3          # how often --again adds new jobs for what has no verdict
 BAD = ('SLOW', 'FLAKY', 'FAILS', 'RED')      # the answers about a test file that fail the commit
 NOT_BUILT = (('b', 'not built in this change (guard table: change request 173)'), ('c', 'not built: forced failures of outside calls'), ('e', 'not built: fresh clone'), ('f', 'not built: static rules'))
@@ -321,8 +322,8 @@ def judge_repeat(f, steps, times_wanted=REPEAT):
 
 
 def unrepeated(files):
-    """changed test files part d does not run: shell tests, and test_*.py anywhere else under tests/"""
-    return [f for f in files if f.startswith('tests/') and (f.endswith('.sh') or (re.search(r'/test_[^/]*\.py$', f) and not re.fullmatch(r'tests/test_\w+\.py', f)))]
+    """changed test files part d does not run: shell tests, test_*.py anywhere else under tests/, and NOT_REPEATED"""
+    return [f for f in files if f.startswith('tests/') and (f in NOT_REPEATED or f.endswith('.sh') or (re.search(r'/test_[^/]*\.py$', f) and not re.fullmatch(r'tests/test_\w+\.py', f)))]
 
 
 def runs_nothing(sha, f): return cc.runs_no_test(cc.git('show', f'{sha}:{f}').stdout)      # cloud_checks' rule
@@ -344,7 +345,7 @@ def part_repeat(api, o, ctx):
     skipped = unrepeated(ctx['files']); note = [f'NOT COVERED (changed, not repeated): {", ".join(skipped)}'] if skipped else []
     quiet = [f for f in tests if runs_nothing(ctx['sha'], f)]
     empty = [f'NOTHING RAN {f}: running it would run none of its tests (no `if __name__ == "__main__":` runner, or nothing at all)' for f in quiet]
-    tests = [f for f in tests if f not in quiet]
+    tests = [f for f in tests if f not in quiet and f not in skipped]
     if not tests and not empty: return part('d', what, 'PASS', note[0] if note else 'the diff adds or changes no test file')
     ends_of = lambda jobs, judged: file_results(tests, jobs, judged, ctx['failed']['d'], ctx['times'])
     waiting = lambda jobs, judged: {f for j in jobs if judged[j['check']].state == 'PENDING' for f in j['part']['files']}
