@@ -34,7 +34,7 @@ def test_repeat():
 def test_upload_sends_the_runs_own_copy():
     """the real upload(), the hub stood in for: result and log go to runs/<tag>.*, which nothing writes over; the log and the pictures also to the check's folder"""
     m = runner(); work = pathlib.Path(tempfile.mkdtemp(prefix='ys_job_up_')); sent = []
-    (work / 'result.json').write_text('{"tag": "t9"}'); (work / 'log.txt').write_text('the log'); (work / 'pack').mkdir(); (work / 'pack/a.md').write_text('p')
+    (work / 'result.json').write_text('{"tag": "t9"}'); (work / 'log.txt').write_text('the log'); (work / 'pack/sub').mkdir(parents=True); (work / 'pack/a.md').write_text('p')
     class Api:
         def __init__(self, token=None): self.token = token
         def create_commit(self, repo, ops, repo_type=None, commit_message=None): sent.append((repo, self.token, {o.path_in_repo: pathlib.Path(o.path_or_fileobj).read_text() for o in ops}))
@@ -105,7 +105,7 @@ def shard(ci_setup=None, test='true', timeout=900):
     rest = team[b:].split('\n', 2)[2]
     (r / '.agent-team.yaml').write_text(team[:a] + 'ci_setup: ' + json.dumps(ci_setup or 'true') + '\ntest: ' + json.dumps(test) + '\n' + rest)
     git(r, 'add', '-A'); git(r, 'commit', '-qm', 'y')
-    real = m.Run.must; m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else ''
+    real = m.Run.must; m.musts = []; m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else m.musts.append(cmd) or ''
     m.versions = lambda run: {}; m.put = lambda *a: None; sent = []; m.upload = lambda spec, work, token: sent.append((json.loads((work / 'result.json').read_text()), (work / 'log.txt').read_text().split('\n')))
     spec = dict(tag='job-tag-7', key='k', commit=git(r, 'rev-parse', 'HEAD'), branch='main', url=str(r), check='suite-2of2', mode='shard', run='bash scripts/repo_ci.sh', shard=1, of=1, setup=[], image='i', timeout=timeout, work=str(d / 'w'))
     old = dict(os.environ)
@@ -222,12 +222,12 @@ def test_the_tests_parent_is_not_the_jobs_own_process():
     m.run_tests(run, d, dict(files=['tests/test_x.py'])); expect(run.steps[-1]['ok'], f'{run.steps[-1]["failing"]}')
 
 
-def job_of(mode='tests', files=('tests/test_mod.py',), body=None, upload=None, mark_fails=0, timeout=900, more=None, **extra):
+def job_of(mode='tests', files=('tests/test_mod.py',), body=None, upload=None, mark_fails=0, timeout=900, more=None, later=None, versions=None, **extra):
     """the real main() -> (result, printed lines, what was sent to the hub with put())"""
     m = runner(); d, src = job_repo()
     if body: (src / 'tests/test_mod.py').write_text(body); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'b')
-    real = m.Run.must; m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else ''
-    m.versions = lambda run: {}; sent = []; puts = []
+    real = m.Run.must; m.musts = []; m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else m.musts.append(cmd) or ''
+    m.versions = versions or (lambda run: {}); sent = []; puts = []
     def put(spec, token, files_, message):
         puts.append([p for p, _ in files_]); expect(spec['tag'] == 'T9' and token == 'fake-secret-token' and isinstance(message, str), f'put: {token}')
         if mark_fails and files_[0][0].startswith('began/'): raise OSError('hub 503')
@@ -239,6 +239,7 @@ def job_of(mode='tests', files=('tests/test_mod.py',), body=None, upload=None, m
         def capture(spec, work, token): sent.append(json.loads((work / 'result.json').read_text()))
         m.upload = capture
     spec = dict(tag='T9', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='c', dir='checks/s/c', dataset='D', setup=[], image='i', timeout=timeout, work=str(d / 'w'), mode=mode, files=list(files), times=2, limit=60, **extra)
+    if later: (src / 'tests/test_mod.py').write_text(later); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'later')
     old = dict(os.environ); buf = io.StringIO()
     try:
         os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token')
@@ -315,6 +316,52 @@ def test_a_stale_proof_file_proves_nothing_and_a_green_step_has_no_failing_lines
     (d / 'tests/test_ok.py').write_text('print(1)\n'); (d / 'tests/test_leaves.py').write_text('import os\nos._exit(0)\n')
     m.run_tests(run, d, dict(files=['tests/test_ok.py'])); expect(run.steps[-1]['ok'] and run.steps[-1]['failing'] == [] and run.open == 0 and 0 <= run.steps[-1]['seconds'] < 60, f'{run.steps[-1]} {run.open}')
     m.run_tests(run, d, dict(files=['tests/test_leaves.py'])); expect(not run.steps[-1]['ok'] and run.open == 0, f'a run that left early, after a green one: {run.steps[-1]}')
+
+
+def test_the_job_checks_out_the_commit_and_says_what_it_did():
+    res, lines, puts, m = job_of(later='raise SystemExit(1)\n')
+    expect(res['ok'] and res['versions'] == {} and 'RESULT UPLOADED PASS' in lines, f'the asked commit, not the branch tip: {res} {lines}')
+    hub = [c for c in m.musts if isinstance(c, list) and c[1:4] == ['-m', 'pip', 'install']]
+    expect(len(hub) == 1 and hub[0][-1] == 'huggingface_hub' and hub[0][hub[0].index('--target') + 1] in sys.path, f'the upload has its library: {hub}')
+    def boom(run): raise OSError('no versions')
+    res, lines, _, _ = job_of(versions=boom)
+    expect(res['ok'] is False and res['steps'] and res['error'] == 'OSError: no versions' and 'RESULT UPLOADED FAIL' in lines, f'an error after green steps is no pass: {res} {lines}')
+    res = job_of(files=())[0]; expect(res['ok'] is False and not res['steps'] and not res['error'], f'no step is no pass: {res}')
+    res, _, _, m = job_of(mode='pictures', video='content/x')
+    reqs = [c for c in m.musts if isinstance(c, list) and '-q' in c and 'playwright==1.66.1' in c]
+    expect(len(reqs) == 1 and '-r' not in reqs[0], f'no requirements file that is not there: {reqs} {m.musts}')
+
+
+def test_a_red_picture_map_is_printed_and_a_missing_one_is_not():
+    for none, printed in ((None, True), ('killed', False)):
+        m = runner(); d = tmp('ys_gate_'); work = d / 'w'; (work / 'pack').mkdir(parents=True); said = []
+        m.clip_setup = lambda *a: None
+        class Run:
+            steps, env, tag = [], {}, 't9'
+            def must(self, *a, **k): return ''
+            def say(self, text): said.append(text)
+            def step(self, name, *a, **k):
+                self.steps.append(dict(name=name, rc=0, ok=True, failing=[], **({'none': none} if none else {})))
+                if name == 'pictures_pack': (work / 'pack/map.md').write_text('PACE FAIL too slow\n')
+        run = Run(); run.steps = []; m.run_pictures(run, d, dict(video='v'), 'tok', work, [])
+        expect(run.steps[0]['ok'] is False and any(l.startswith('YS-RED t9 ') and 'PACE FAIL' in l for l in said) is printed, f'{none}: {said}')
+
+
+def test_a_step_keeps_the_lines_its_own_reader_chose_and_the_count_reads_names_exactly():
+    m = runner(); d = tmp('ys_gate_'); (d / 'tests').mkdir(); run = m.Run(d, time.time() + 600, dict(os.environ)); run.tag = 't'
+    run.step('s', ['false'], d, failing=lambda out: ['the chosen line'])
+    expect(run.steps[-1]['failing'] == ['the chosen line'], f'{run.steps[-1]}')
+    (d / 'tests/other.py').write_text('def test_a(): pass\n')
+    cases = {'another file has the same name at the same line': ('def test_a(): pass\nimport other; other.test_a()\n', False),
+             'a runTest nobody calls': ('import unittest\nclass T(unittest.TestCase):\n    def runTest(self): pass\nprint(1)\n', False),
+             'only checks, main not called': ('def check_a(): pass\ndef main(): pass\ncheck_a()\n', False),
+             'a decorator runs the test': ('def run(f): f(); return f\n@run\ndef test_a(): pass\n', True),
+             'a method test and an unused helper': ('def helper(): pass\nclass T:\n    def test_a(self): pass\nT().test_a()\n', True),
+             'runTest and an unused helper': ('import unittest\ndef helper(): pass\nclass T(unittest.TestCase):\n    def runTest(self): pass\nunittest.main()\n', True)}
+    for name, (text, ok) in cases.items():
+        (d / 'tests/test_x.py').write_text(text); run.steps.clear()
+        with contextlib.redirect_stdout(io.StringIO()): m.run_repeat(run, d, dict(files=['tests/test_x.py'], times=1, limit=60))
+        expect([s['ok'] for s in run.steps] == [ok], f'{name}: ok={ok}: {run.steps[0]["failing"][-3:]}')
 
 
 if __name__ == '__main__': fx.main(globals(), "the repeat job of the gate (ten runs, cut runs, the mode)")

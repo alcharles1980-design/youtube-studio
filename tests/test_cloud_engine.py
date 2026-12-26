@@ -609,4 +609,75 @@ def test_the_suite_by_hand_and_pictures():
     code, out = W.run(cc, 'tests', 'tests/none.py'); expect(code == 2 and 'not a test file' in out, out)
 
 
+def test_missing_shards_blank_amounts_and_red_counts():
+    expect(cc.merge([], {}, 2)[:2] == ['no result from shard 1 of 2', 'no result from shard 2 of 2'], f"{cc.merge([], {}, 2)}")
+    W.reset(); (W.r / 'sessions/costs.csv').write_text(W.head + '2026-12-26T10:00:00Z,b,youtube-studio,huggingface,t5 ACTUAL (x),1,,me\n')
+    expect(cc.booked([W.r / 'sessions/costs.csv'])[('t5', 'ACTUAL')][0] == 0.0, 'a blank amount is nothing')
+    want = [('a red counted in the end line of the job log', 1, [])]
+    expect(cc.read_log(['YS-END t reds=1 open=0'], 't') == ('red', want), 'a counted red')
+    expect(cc.read_result(dict(reds=1, steps=[], open=0), dict(steps=[])) == ('red', [('a red counted by the job', 1, [])]), 'the same from a result')
+
+
+def test_booking_leaves_nothing_behind_and_no_note():
+    h, slot, rec, sha = one_slot(); seen = cc.observe(h, sha, [slot]); j = seen[slot['check']].jobs[0]
+    expect(W.records()[0]['state'] == 'open' and j.rec['state'] == 'open', 'a running job keeps its run open')
+    h.finish(job(h), 'red'); j = cc.observe(h, sha, [slot])[slot['check']].jobs[0]
+    expect(not j.notes and j.rec['state'] == 'closed', f'the red is written, the booked record is what is handed on: {j.notes} {j.rec}')
+    h, slot, rec, sha = one_slot(); h.jobs.clear(); lost = dict(rec, job_id=None, launching=None, abandoned=True, state='closed', stage='UNSEEN_LAUNCH'); pj.save(lost)
+    j = cc.read_job(h, slot, rec['tag'], lost, None); cc.book(h, slot, sha, j); expect(not j.notes, f'no job to adopt: {j.notes}')
+
+
+def test_a_failed_listing_inside_the_lock_buys_nothing():
+    h = W.reset(); n = []
+    def second(labels=None):
+        if labels and 'ys_key' in labels:
+            n.append(1)
+            if len(n) > 1: raise fx.Down('list_jobs')
+    h.hook['list_jobs'] = second; code, out = W.tests()
+    expect(not h.jobs and code == 2 and 'not bought: the hub could not be asked' in out, f'{code} {out}')
+
+
+def test_again_after_a_completed_job_whose_result_is_unreadable():
+    h = W.reset(); W.tests(); h.finish(job(h), 'setup'); tag = job(h)['spec']['tag']; h.files[f'runs/{tag}.json'] = b'{'
+    code, out = W.tests(); expect(W.records()[0]['state'] == 'open' and 'BROKEN' in out, f'garbled: the run stays open: {code} {out}')
+    code, out = W.tests('--again'); expect(len(h.jobs) == 2 and code == 3, f'the completed, unfetched run is closed and bought again: {code} {out}')
+
+
+def test_a_shard_bought_twice_is_added_up_from_its_green_job():
+    go = lambda *a: W.run(cc, 'suite', '--shards', '4', *a)
+    h = W.reset(); go(); h.finish(job(h), 'setup')
+    for x in h.jobs[1:]: h.finish(x, change=lambda r: r['durations'].clear())      # no test file is reported run
+    go('--again'); h.finish(job(h, 4)); code, out = go()
+    expect(len(h.jobs) == 5 and code == 2 and 'do not add up' in out, f'the green job of each slot is added up: {code} {out}')
+
+
+def test_a_crash_prints_every_recorded_red():
+    h = W.reset(); W.tests(); rec = W.records()[0]; pj.save({k: v for k, v in rec.items() if k != 'reds'})
+    pj.save(dict(rec, tag=rec['tag'] + 'z', reds=[['planted', 1, []]]))
+    def boom(*a, **k): raise OSError('gone')
+    with fx.patched(cc, observe=boom): code, out = W.tests()
+    expect(code == 1 and 'RED planted: exit 1' in out, f'{code} {out}')
+
+
+def test_other_jobs_without_a_key_and_an_old_record_with_no_red():
+    h = W.reset(); W.gate(); shutil.rmtree(W.r / '.git/ys_gate_runs')
+    for i, labels in enumerate((dict(ys_gate=W.sha), dict(ys_gate=W.sha, ys_key='0' * 16))):
+        h.jobs.append(dict(job(h), id=str(i) * 24, labels=labels))
+    code, out = W.gate(); expect('not of this plan' in out and 'TypeError' not in out and code in (2, 3), f'{code} {out}')
+    h = W.reset(); f = W.r / f'.git/ys_gate_runs/{W.sha}.json'; f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(dict(commit=W.sha, jobs={}, failed=dict(a=dict(x='x: red'))))); code, out = W.gate()
+    expect(code == 1 and out.count('CLOUD GATE') == 1 and 'RED x: red' in out, f'{code} {out}')
+
+
+def test_judging_runs_from_unusual_results():
+    st = lambda n, **k: dict(dict(name=n, ok=True, rc=0, seconds=1.0, failing=[]), **k)
+    expect(cg.judge_repeat('t', [st('t #1', cut=True)], 1)[0] == 'NO VERDICT', 'a cut run is no run')
+    got = cg.judge_repeat('t', [st('t #1', failing=['noise']), st('t #2', ok=False, rc=1)], 2)[1]; expect('noise' not in got, got)
+    slot = dict(check='r', label='d', steps=['x'], spec=dict(files=['t']))
+    expect(cg.repeat_lines([slot], {'r': NS(jobs=[NS(res=dict(x=1))])}, 2)[0][0] == 'NO VERDICT', 'a result with no steps')
+    shard = dict(check='s', label='a', steps=['x']); other = dict(check='o', label='a', steps=None)
+    got = cg.coverage(W.sha, [shard, other], {'s': NS(state='GREEN', jobs=[NS(state='GREEN', res={})]), 'o': NS(state='BROKEN', jobs=[])})
+    expect(got and 'do' not in got[0][:0], f'a job of another plan does not stop the adding up: {got}')
+
+
 if __name__ == '__main__': fx.main(globals(), "the cloud gate's core: the lists, the invariants, the failure cases")
