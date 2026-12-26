@@ -208,7 +208,8 @@ def test_what_a_file_ran_is_counted_in_the_job():
                      'no function of its own entered': 'def f():\n    pass\nprint(1)\n'})
     more_run = {'a statement and no function': 'print(1)\n', 'main called': 'def main():\n    pass\nmain()\n', 'checks all called': 'def check_a():\n    pass\ncheck_a()\n',
                 'a decorated test that is entered': 'def keep(f):\n    return f\n@keep\n@keep\ndef test_a():\n    pass\ntest_a()\n', 'one of its functions': 'def a():\n    pass\ndef b():\n    pass\na()\n', 'a constant call': 'X = len("a")\n'}
-    more_not['a name with no value'] = 'x: int\n'; more_not['a docstring alone'] = '"""page"""\n'
+    more_not['a name with no value'] = 'x: int\n'; more_not['a forked child reaches the end, the test process leaves early'] = 'import os\ndef test_a():\n    pid = os.fork()\n    if pid:\n        os.waitpid(pid, 0); os._exit(0)\ntest_a()\n'
+    more_not['a docstring alone'] = '"""page"""\n'
     for cases, ok in ((dict(NOT_RUN, **more_not), False), (dict(RUN, **more_run), True)):
         for name, text in cases.items():
             (d / 'tests/test_x.py').write_text(text); run.steps.clear()
