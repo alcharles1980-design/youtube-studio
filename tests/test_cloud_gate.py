@@ -724,6 +724,7 @@ def test_an_error_inside_a_part_is_that_parts_line():
     def part_x(api, o, ctx): raise cc.NoVerdict('REFUSED: no')
     with patched(g, live=lambda *a: []): p = g.run_part('a', 'suite-', part_x, None, None, dict(sha='a' * 40))
     expect((p['part'], p['what'], p['state'], p['detail']) == ('a', 'x', 'NO VERDICT', 'REFUSED: no'), f'{p}')
+    expect(p['pending'] is False and g.part('a', 'x', 'NO VERDICT', 'y')['pending'] is False, f'a part that failed by itself waits for no result: {p}')
 
 
 def test_without_wait_the_gate_polls_for_480_seconds():
