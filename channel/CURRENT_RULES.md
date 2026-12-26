@@ -44,7 +44,7 @@ Rules: 356. Left out on purpose: 13. Could not place: 8.
 - **F6** List read out after ... -> "whole businesses, like ... [no check] -> SF:F6
 - **F7** Clipped parallel pair (AI ... -> "So the coins ... [known_wrong.tsv] -> SF:F7 +1
 - **F8** Forced triplet or "not ... -> Two items, or ... [no check] -> SF:F8
-- **F9** Section jump with no ... -> "Warren Buffett, the ... [test_speedup_precheck] -> SF:F9
+- **F9** Section jump with no ... -> "Warren Buffett, the ... [test_agents_merge_lease] -> SF:F9
 - **F10** A sentence too long ... -> Split at the ... [test_machinery_ship] -> SF:F10
 - **F11** Voice switches person in ... -> "...and you might ... [no check] -> SF:F11
 - **F12** Bullet-point narration: a run ... -> "Every January, a ... [no check] -> RU:[R13 Punchy, but] +1
@@ -66,7 +66,7 @@ Rules: 356. Left out on purpose: 13. Could not place: 8.
 - **F28** The climax number left ... -> Speak the story's ... [no check] -> SF:F28
 - **F29** The same fact said ... -> One date per ... [ai_tells] -> SF:F29 +2
 - **M1** Says the opposite of ... -> "borrowing more cheaply ... [known_wrong.tsv] -> SF:M1 +1
-- **M2** Unclear "it", "he", "his" -> "asked Buffett what ... [no check] -> SF:M2
+- **M2** Unclear "it", "he", "his" -> "asked Buffett what ... [test_agents_merge_lease] -> SF:M2
 - **M3** Wrong object -> "copy him" / ... [no check] -> SF:M3
 - **M4** Reasoning that doesn't prove ... -> "It didn't shrink... ... [no check] -> SF:M4
 - **M5** Word implies a false ... -> "45 years before ... [no check] -> SF:M5

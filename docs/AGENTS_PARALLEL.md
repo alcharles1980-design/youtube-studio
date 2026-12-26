@@ -14,6 +14,19 @@ Albert, 21 Dec 2026 23:58 ET: "ensure that we set up the use of parallel agents 
 ## A sub-agent
 Commit only in your own worktree, only inside your leased paths (`agents.py lease ID PATH` to take more). Record pages (session files, retros, BOARD, STATE, the lessons index and cards, CURRENT_RULES, saved reviews in `docs/reviews/`, and lines added at the end of `ops/fix_rounds.csv`) are always allowed. Refused? Stop and report; do not rename yourself. Never ship, never `lead`, never register others. Long job: `agents.py heartbeat ID` at least every 30 minutes.
 
+## Merging main (changed 25 Dec 2026)
+A merge of main that you commit yourself (after a conflict, or after `git merge --no-commit`) is checked by its RESULT against main's version, file by file:
+- **No lease needed:** a file that ends up exactly as main has it, whoever holds it (except the review-round log, below); and your branch's earlier work in files main did not change.
+- **Lease needed:** a file that ends up different from main's version AND that either this commit changes (a conflict resolved by hand, a file both sides changed that git merged, anything you edit, add or delete while merging) or that main changed since your branch left it. So keeping your own version of a file main edited, deleting a file main added, or keeping a file main deleted needs the lease: it undoes main's change.
+- **The review-round log `ops/fix_rounds.csv`** (rows are only ever added) needs no lease in a merge when it ends up as main's copy followed by your own rows: main's rows first, every row your branch had still there. Dropping or moving main's rows, losing one of yours, or keeping the file after main deleted it needs the lease. In any other commit: lines added at the end need none.
+- **The record pages** (`sessions/`, `learning/retros/`, `content/BOARD.md`, the generated pages, `docs/reviews/`) never need a lease, in a merge too: the hook does not notice main's change to one of them being dropped. So it was before this change.
+
+Before this, such a commit needed every file main had changed, so one builder's lease blocked everyone's merge (problem P1).
+- It counts as a merge of main only when it merges ONE commit that is a version main itself had (on the first-parent line of `origin/main`, so `git fetch origin main` first) and that your branch does not have yet. Everything else keeps the full rule, every file the commit changes: a merge of another branch (also one that was shipped and is inside main), of several branches at once, of a local main that was never pushed, of a history with nothing shared with your branch, with no `origin/main` here, or when the merge state cannot be read.
+- Every other commit keeps the full rule. A refused lease still refuses the commit: take the lease (`agents.py lease ID PATH`), read its answer, and commit only when it said "holds".
+- A merge that git commits by itself (no conflict) runs no hook, as before.
+The table of cases: `tests/test_agents_merge_lease.py`.
+
 ## Scheduled jobs and wake-ups
 A wake inside the chat's own session uses that chat's id. Any other job takes `agents.py lead <its-own-name>` first; exit 3 means someone else leads, so it only reports. It runs `done <name>` at the end. A lead stops a second orchestrator and other named actors' ships; with no agents live it blocks nobody's ordinary commit or ship.
 
