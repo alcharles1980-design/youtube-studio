@@ -128,6 +128,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-26 · tests of an append-only file added by example leave holes each review round: build the grid {commit kind} x {every way the file can differ} from the start _(ops/lease-merge-scope, unknown)_
 - 2026-12-26 · a machine that runs many test processes must reap orphans and re-check the unchanged copy after the rows, or red rows prove nothing _(ops/cloud-gate-core, unknown)_
 - 2026-12-26 · chain a commit on the test's own exit code, never on a grep of its output _(ops/cloud-gate-core, unknown)_
+- 2026-12-26 · A mutation job over about 125 mutants passes its own 1650 s guard on a cloud machine: split so each job has about 110, and print the line each 'drop statement' mutant really removed before classing a survivor. _(ops/cloud-gate-core, unknown)_
+- 2026-12-26 · bash /home/claude/safe_run.sh --make takes a commit from the main clone: pass the full id of the work copy's commit, not HEAD. _(ops/cloud-gate-core, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
