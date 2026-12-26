@@ -553,6 +553,18 @@ def cmd_ship_release(a):
 
 
 # ---- the pre-commit check ----
+def merged_main():
+    """-> the commit of main that this commit merges in, or None (then every staged file is checked, as for any commit).
+    Only ONE commit in MERGE_HEAD, written as a full id, that origin/main contains, counts: an octopus merge, another branch, a local main that was
+    never pushed, a missing origin/main or a MERGE_HEAD that cannot be read all get the full rule."""
+    try:
+        with open(git('rev-parse', '--git-path', 'MERGE_HEAD')) as f: heads = f.read().split()
+    except OSError: return None
+    if len(heads) != 1 or not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', heads[0]): return None
+    if git('merge-base', '--is-ancestor', heads[0], 'refs/remotes/origin/main', check=False) is None: return None
+    return heads[0]
+
+
 def cmd_hook_commit(a):
     if not os.path.isfile(os.path.join(store(), 'agents_live.json')): return
     who = os.environ.get('AGENT_ID', '')
@@ -579,6 +591,10 @@ def cmd_hook_commit(a):
             if row['read_only']: raise Refused(f'{who} is read-only and never commits')
             if row['worktree'] != top: raise Refused(f'stray commit: {who} works in {row["worktree"]}, not in {top}')
         staged = [f for f in git('diff', '--cached', '--name-only', '--no-renames', '-z').split('\0') if f]
+        main = merged_main()
+        if main:      # a merge of main: only what this commit changes against main's own version needs a lease
+            own = set(git('diff', '--cached', '--name-only', '--no-renames', '-z', main).split('\0'))
+            staged = [f for f in staged if f in own]
         for f in staged:
             if any(fnmatch.fnmatch(f, p) for p in RECORDS): continue
             if f in APPEND_ONLY_RECORDS and appended_only('HEAD', f, ''): continue

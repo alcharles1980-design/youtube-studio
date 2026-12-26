@@ -14,6 +14,13 @@ Albert, 21 Dec 2026 23:58 ET: "ensure that we set up the use of parallel agents 
 ## A sub-agent
 Commit only in your own worktree, only inside your leased paths (`agents.py lease ID PATH` to take more). Record pages (session files, retros, BOARD, STATE, the lessons index and cards, CURRENT_RULES, saved reviews in `docs/reviews/`, and lines added at the end of `ops/fix_rounds.csv`) are always allowed. Refused? Stop and report; do not rename yourself. Never ship, never `lead`, never register others. Long job: `agents.py heartbeat ID` at least every 30 minutes.
 
+## Merging main (changed 25 Dec 2026)
+A merge of main that you commit yourself (after a conflict, or after `git merge --no-commit`) needs a lease only on the files **your commit changes against main's own version**: a conflict you resolved by hand, a file both sides changed that git merged, anything you edit, add or delete while merging. A file taken from main exactly as main has it needs no lease, whoever holds it. Before this, such a commit needed every file main had changed, so one builder's lease blocked everyone's merge (problem P1).
+- It counts as a merge of main only when it merges ONE commit that `origin/main` contains (so `git fetch origin main` first). A merge of any other branch, of several branches at once, of a local main that was never pushed, or with no `origin/main` here, keeps the full rule: every file in the commit.
+- Every other commit keeps the full rule. A refused lease still refuses the commit: take the lease (`agents.py lease ID PATH`), read its answer, and commit only when it said "holds".
+- A merge that git commits by itself (no conflict) runs no hook, as before.
+The table of cases: `tests/test_agents_merge_lease.py`.
+
 ## Scheduled jobs and wake-ups
 A wake inside the chat's own session uses that chat's id. Any other job takes `agents.py lead <its-own-name>` first; exit 3 means someone else leads, so it only reports. It runs `done <name>` at the end. A lead stops a second orchestrator and other named actors' ships; with no agents live it blocks nobody's ordinary commit or ship.
 
