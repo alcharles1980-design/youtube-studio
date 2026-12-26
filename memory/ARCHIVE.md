@@ -224,3 +224,11 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-22 · A Fixes: line separated from the last trailer paragraph by a blank line is silently ignored by failfirst _(ops/quality-system, unknown)_
 - 2026-12-22 · Adding a new failure code or a None result needs every caller read: falsy reads as pass _(ops/quality-system, unknown)_
 - 2026-12-22 · tests that read live repo files (inbox, branches) or count report lines fail on a calendar date with no code change; test every date-driven check with the clock faked forward _(ops/main-date-break, unknown)_
+- 2026-12-22 · a rebase over a re-dated evals/INBOX.md clashes on row ids; resolve by keeping main's rows and renumbering only the branch's new rows _(fix/spacex-v4-pack, unknown)_
+- 2026-12-22 · parallel reviewers on one machine must use unique /tmp folder names; one deleted another's /tmp/rv2 mid-run _(ops/agent-leases, unknown)_
+- 2026-12-22 · identity by folder and AGENT_ID stops honest mistakes, not an evasive agent _(ops/agent-leases, unknown)_
+- 2026-12-22 · costs_row in gpu_images.py had one video's branch as its default, so every other video's picture and depth jobs would have been charged to it; a log row takes the branch from cloud_render.branch_of and names the video folder _(ops/hf-phase2a, unknown)_
+- 2026-12-22 · A merge can put back into memory/MEMORY.md lines main had already moved to memory/ARCHIVE.md; learn.py then archives them a second time: diff ARCHIVE.md for duplicate lines after learn.py _(ops/hf-cloud-v2-off, unknown)_
+- 2026-12-22 · The cloud_render tests use a fake hub but start() checks the real local ffmpeg and x264 against render_env.json: on a machine or CI image with another ffmpeg build they fail; stub or update the pin when the runner image changes _(ops/hf-cloud-v2-off, unknown)_
+- 2026-12-22 · a test that re-runs the whole suite inside itself grows past its time limit as tests are added _(ops/agent-leases, unknown)_
+- 2026-12-22 · a merge with merge=union on costs.csv can interleave rows and duplicate CRLF lines; append-only test catches it _(ops/hf-cloud-v2-off, unknown)_
