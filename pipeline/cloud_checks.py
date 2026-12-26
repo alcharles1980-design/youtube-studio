@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """cloud_checks.py: run a heavy check of one PUSHED commit on a Hugging Face CPU job and bring the verdict back (docs/CLOUD_CHECKS.md; Albert, 22 Dec 2026: cloud first).
+The engine that decides what a job's end means is here, once, for this tool and for the cloud gate (docs/redesign/cloud-gate.md: observe, job_state, slot_state, verdict, launch).
 
   python3 pipeline/cloud_checks.py suite                         everything CI runs, split into jobs side by side as CI splits it (--shards: default CI's count + 1; 1 = one job)
   python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py   those test files
   python3 pipeline/cloud_checks.py pictures content/<folder>     media fetch, pictures pack, note / OCR / legibility checks
-  --accept-lost TAG "why": a run that left no result and no end line may have been red; with this recorded word, and then --again, it is run again
-  options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (pay for it again on purpose)  --timeout S  --flavor F
+  --accept-lost TAG "why" (may be given several times): a run that is UNPROVEN (may have been red) is taken as lost; with --again it is then run again
+  options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (a new job for each BROKEN one)  --timeout S  --flavor F
 
-Exit: 0 passed, 1 the check failed, 2 no verdict (refused, the job broke, or its result could not be fetched), 3 still running: run the SAME command again (it polls that job;
-it never launches another). What a job's end means is decided in one place, outcome(): a red test seen in the result or in the job log is FAIL; setup that failed, a job that
-died or was stopped is no verdict, never a red test; a result that cannot be fetched is pending, and nothing, not even --again, pays for that job again.
-One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
-Each job has a timeout; its worst case (price x timeout) must be under $0.50. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
+Exit: 0 passed, 1 a red (for good: only a new commit), 2 no verdict, 3 still running: run the SAME command again (it polls; nothing is bought twice).
+One run record, the ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
+The jobs bought at once, with those of theirs still out, cost under $0.50 at worst. The job's program is pipeline/cloudjobs/run_check.py."""
+import argparse, collections, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
@@ -32,28 +31,15 @@ APT_CACHE_ID = 'echo "id=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"'
 BOOT = 'command -v python3 >/dev/null || (apt-get update -qq && apt-get install -y -qq python3 >/dev/null) || exit 1; exec python3 -c "$0"'      # ubuntu:26.04 has no python
 KIND = spend_guard.TEST_KIND      # 'check': the one kind of job the money guard lets book under REPO_VIDEO
 REPO_VIDEO = spend_guard.TEST_LINE      # 'repo-checks': the name the run record and cost rows use for a check that belongs to no video; the money guard gives that name its own line
-PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (22 Dec 2026; used only when HfApi().list_jobs_hardware() is not reachable)
 JOB_CAP_USD = 0.50
 TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600, 'repeat': 3600}      # repeat: the cloud gate's job (pipeline/cloud_gate.py)
+MAX_JOBS = 4      # jobs of one slot
 EXPECTED_MIN = {'suite': 60, 'shard': 18, 'tests': 4, 'pictures': 20, 'repeat': 8}      # only for the estimate on the ESTIMATE row
 POLL = 15
 
 
 class NoVerdict(Exception):
     pass
-
-
-class Pending(NoVerdict):
-    """the job ended and its answer cannot be read now: look again later, never launch or pay again"""
-    def __init__(self, said, log=None): super().__init__(said); self.log = log
-
-
-class Lost(NoVerdict):
-    """the job ended and left no readable result: `log` is its job log, `result` None (no file) or UNREADABLE"""
-    def __init__(self, said, log, result=None): super().__init__(said); self.log, self.result = log, result
-
-
-UNREADABLE, UNFETCHED = 'a result file that cannot be read', 'a result that could not be downloaded'
 
 
 def git(*a):
@@ -150,9 +136,6 @@ def plan(mode, targets, sha):
         if not files: raise NoVerdict('name at least one tests/<file>.py')
         bad = [f for f in files if not re.fullmatch(r'tests/\w+\.py', f) or not has(f)]
         if bad: raise NoVerdict(f'not a test file of commit {sha[:12]}: {", ".join(bad)}')
-        src = {f: git('show', f'{sha}:{f}').stdout for f in files}      # check_repo.py's rule: run as a script, such a file exits 0 having run nothing
-        quiet = [f for f in files if re.search(r'(?m)^def test_\w+\(', src[f]) and '__main__' not in src[f]]      # spares a job; what really ran is counted in the job (run_check.py)
-        if quiet: raise NoVerdict(f'REFUSED: {", ".join(quiet)} defines test_ functions but has no `if __name__ == "__main__":` runner, so none of its tests would run. Add the runner, push, and run this again. Nothing was launched.')
         return 'tests-' + hashlib.sha256('\n'.join(files).encode()).hexdigest()[:8], REPO_VIDEO, {'files': files}
     if len(targets) != 1: raise NoVerdict('pictures takes one content/<folder>')
     name = pathlib.PurePosixPath(targets[0]).name
@@ -161,72 +144,6 @@ def plan(mode, targets, sha):
     return f'pictures-{name}', name, {'video': name}
 
 
-def price_min(api, flavor):
-    """dollars a minute: the hub's own price list, else the table above; None for a flavor neither knows"""
-    try:
-        for h in api.list_jobs_hardware():
-            if h.name == flavor and h.unit_label == 'minute' and h.unit_cost_usd > 0: return float(h.unit_cost_usd)
-    except Exception: pass
-    return PRICE_MIN.get(flavor)
-
-
-def cost_of(api, mode, flavor, timeout):
-    """-> (price an hour, estimate, worst). Refuses an unknown flavor, a timeout outside 300 s .. 4 h, or a worst case over the cap."""
-    price = price_min(api, flavor)
-    if price is None: raise NoVerdict(f'no price known for flavor {flavor!r}: one of {", ".join(PRICE_MIN)}')
-    if not 300 <= timeout <= 4 * 3600: raise NoVerdict(f'--timeout {timeout}: between 300 and 14400 s')
-    worst = timeout / 60 * price
-    if worst > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst:.2f} ({flavor}, {timeout} s) is over the ${JOB_CAP_USD:.2f} a check job may cost. Nothing was launched.')
-    return round(price * 60, 5), round(min(EXPECTED_MIN[mode] * price, worst), 4), worst
-
-
-def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, source, price_h, est, timeout, branch, url, key=None, boot=None):
-    """the job of this exact check: adopted if there is one, launched if not -> its record. key, boot: what a run record fixed earlier (the cloud gate), used instead of what
-    this file would work out today"""
-    key = key or paidjob.key_of(KIND, sha, check, key_part, image, source, BOOT)
-    spec = dict(spec_part, mode=mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
-    what = f'{check} of commit {sha[:12]}'
-    common = dict(kind=KIND, video=video, key=key, items=[f'{sha[:12]}:{check}'], flavor=o.flavor, price_h=price_h, timeout=timeout, est=est, what=what, fetches=True,
-                  approved_by='agent within the $3 run limit (Albert 19 Dec 2026)')
-    with paidjob.locked():
-        known = {r.get('job_id') for r in paidjob.records()}
-        for job in api.list_jobs(labels={'ys_key': key}):      # a lost record (fresh clone): the job on the hub is taken over, not paid again
-            if job.id not in known and not (o.again and paidjob.stage_of(job) in paidjob.TERMINAL): paidjob.adopt(api, job, **common)
-        mine = [r for r in paidjob.records(KIND, video) if r['key'] == key and r.get('stage') != 'NEVER_LAUNCHED']      # a refused launch made no job: it never hides the one that ran (same-second stamps)
-        mine.sort(key=lambda r: (r['created'], str(r.get('job_id'))))      # the NEWEST job: by when the job was made (adopt keeps that stamp), never by the order the hub listed them
-        last = mine[-1] if mine else None
-        if last and last['state'] == 'open': last = paidjob.resolve(api, last)
-        if last and last.get('stage') != 'NEVER_LAUNCHED':      # resolve() may just have found that no job was made
-            running = last['state'] == 'open' and last['stage'] not in paidjob.TERMINAL
-            if running or not o.again: return last
-        from huggingface_hub import get_token
-        token = get_token()
-        if not token: raise NoVerdict('no Hugging Face token on this machine')
-        def create(tag, labels):
-            return api.run_job(image=image, command=['bash', '-c', boot or BOOT, source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
-        def prepare(tag): api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True)
-        if o.again: shutil.rmtree(ROOT / 'WORK/cloud_checks' / spec['dir'], ignore_errors=True)      # the earlier run's outputs here
-        rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)
-        if not rec['adopted']: print(f"launched job {rec['job_id']} (run {rec['tag']}): {what}, {o.flavor}, timeout {timeout} s")
-        return rec
-
-
-def job_source(): return (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
-
-
-def launch(api, o):
-    """-> (record, check name, sha): one job"""
-    sha, branch, url = pushed_commit(o.commit)
-    check, video, part = plan(o.mode, o.targets, sha)
-    timeout = o.timeout or TIMEOUT[o.mode]; price_h, est, _ = cost_of(api, o.mode, o.flavor, timeout)
-    image = IMAGE if o.mode == 'pictures' else CI_IMAGE
-    if o.mode != 'pictures':
-        setup, steps, _ = ci_plan(sha)
-        part = dict(part, user='runner', setup=setup, **({'steps': steps} if o.mode == 'suite' else {}))
-    return launch_job(api, o, sha, video, check, part, part, o.mode, image, job_source(), price_h, est, timeout, branch, url), check, sha
-
-
-# ---------- the suite in shards ----------
 def files_at(sha):
     """the test files tests/check_repo.py runs in a clean clone of the commit"""
     return sorted(f for f in git('ls-tree', '--name-only', sha, 'tests/').stdout.split('\n') if re.fullmatch(r'tests/test_[^/]*\.py', f))
@@ -252,64 +169,6 @@ def said(e):
     return re.sub(r'Nothing was (uploaded or )?launched\.', 'That job was not launched.', str(e)).replace('\n', ' / ')
 
 
-def job_there(api, flavor, j):
-    """is there a job for this key already -> (its price an hour, its worst case, its estimate), or None. From its record here, else from the hub (a fresh clone). Nothing is
-    refused for it: such a job is adopted and read, whatever a job costs today."""
-    for r in reversed(paidjob.records(KIND, REPO_VIDEO)):
-        if r.get('key') == j['key'] and (r.get('job_id') or r.get('launching')) and r.get('stage') != 'NEVER_LAUNCHED' and r.get('price_h') is not None: return r['price_h'], r.get('worst') or 0, r.get('est') or 0
-    if not list(api.list_jobs(labels={'ys_key': j['key']})): return None
-    price = price_min(api, flavor) or 0
-    return round(price * 60, 5), round(j['timeout'] / 60 * price, 4), round(min(EXPECTED_MIN[j['mode']], j['timeout'] / 60) * price, 4)
-
-
-def launch_jobs(api, flavor, jobs, start, what, pick=(), refused=None):
-    """THE order of a launch, for the suite and the ten runs: every job that exists is adopted FIRST, at no price check; only then are the jobs still to be launched priced and
-    held to the cap (with what the existing ones may cost). jobs: dicts(check, key, mode, timeout); start(job, price_h, est) -> record; pick: paid again on purpose; refused:
-    why nothing new is launched (an earlier refusal of this run). -> ({check: record}, why some job is not launched or not read, or None, is that a refusal to remember)"""
-    got, why, new, there, no = {}, [], [], 0.0, False
-    for j in jobs:
-        try:
-            old = None if j['check'] in pick else job_there(api, flavor, j)
-            if old is None: new.append(j); continue
-            there += old[1]; got[j['check']] = start(j, old[0], old[2])
-        except (NoVerdict, paidjob.Stop) as e: why.append(f"{j['check']}: {said(e)[:600]}")
-        except Exception as e: why.append(f"{j['check']}: {type(e).__name__}: {str(e)[:160]} (run the same command again: a job that exists is adopted)")
-    if new and refused: why.append(refused)
-    elif new:
-        at = new[0]['check']
-        try:
-            costs = [cost_of(api, j['mode'], flavor, j['timeout']) for j in new]      # one price for the cap and for the launches
-            total = there + sum(c[2] for c in costs)
-            if total > JOB_CAP_USD + 1e-9:
-                rest = 'None of them was launched.' if len(new) == len(jobs) else f'{len(new)} of them were not launched; the {len(jobs) - len(new)} that exist are read.'
-                raise NoVerdict(f'REFUSED: worst case ${total:.2f} for {len(jobs)} {what} is over the ${JOB_CAP_USD:.2f} a check may cost. {rest}')
-            for j, (price_h, est, _) in zip(new, costs):
-                at = j['check']; got[at] = start(j, price_h, est)
-        except (NoVerdict, paidjob.Stop) as e: no = True; why.append(f'{at} and any job after it: {said(e)[:600]}')
-        except Exception as e: why.append(f'{at} and any job after it: {type(e).__name__}: {str(e)[:160]} (it may exist; run the same command again: a job that exists is adopted)')
-    return got, '; '.join(why) or None, no
-
-
-def launch_shards(api, o, sha, branch, url, pick=()):
-    """-> [(record, check name)]: the jobs of shard_jobs, or the ones a run record fixed earlier (o.jobs): adopted, or launched if there is none. Only the jobs named in `pick`
-    are launched again (paid again). o.why says why one is missing from the answer (o.total: how many there are); with none to hand back at all, that is raised."""
-    jobs = getattr(o, 'jobs', None) or shard_jobs(sha, o.shards)
-    n = len(jobs) - 1
-    source = getattr(o, 'source', None) or job_source()      # the cloud gate hands in the program of its first run
-    full = [dict(j, timeout=o.timeout or jobs[0].get('timeout') or TIMEOUT['shard'], image=j.get('image') or CI_IMAGE,
-                 key=j.get('key') or paidjob.key_of(KIND, sha, j['check'], j['key_part'], j.get('image') or CI_IMAGE, source, BOOT)) for j in jobs]
-    def start(j, price_h, est):
-        return launch_job(api, types.SimpleNamespace(flavor=o.flavor, again=j['check'] in pick), sha, REPO_VIDEO, j['check'], j['part'], j['key_part'], j['mode'], j['image'], source, price_h, est, j['timeout'], branch, url,
-                          key=j['key'], boot=j.get('boot'))
-    if not pick:
-        price = price_min(api, o.flavor) or 0
-        print(f'suite of {sha[:12]}: {len(files_at(sha))} test files, CI\'s other steps in 1 job and the tests in {n}, worst case ${full[0]["timeout"] / 60 * price * (n + 1):.2f}')
-    got, why, no = launch_jobs(api, o.flavor, full, start, 'shards', pick, getattr(o, 'refused', None))
-    o.total, o.why, o.no = len(full), why, no
-    if why and not got: raise NoVerdict(why)
-    return [(got[j['check']], j['check']) for j in full if j['check'] in got]
-
-
 def merge(files, results, n):
     """-> fault lines: every job reported, and every test file ran in exactly one (from what each job's tests/check_repo.py says it RAN). The judge is CI's: ci_shards.verify."""
     faults = [f'no result from shard {i} of {n}' for i in range(1, n + 1) if f'suite-{i}of{n}' not in results]
@@ -320,77 +179,6 @@ def merge(files, results, n):
     return faults
 
 
-def suite_in_shards(api, o):
-    """-> exit code. o.outcomes, when the caller gave a dict, is filled with each ended shard's outcome. --again is decided AFTER the shards' answers were read: o.relaunch(outcome)
-    says which are paid again (default: every one whose answer could be read, never a pending one; a shard still running is never launched again)."""
-    t0 = time.time()
-    sha, branch, url = pushed_commit(o.commit)
-    jobs = launch_shards(api, o, sha, branch, url); n = getattr(o, 'total', len(jobs)); end = time.time() + o.wait
-    seen = getattr(o, 'outcomes', None); seen = {} if seen is None else seen
-    lost = {}      # {check: why it could not be asked}
-
-    def look(rec, check, seconds):
-        try:
-            d = wait(api, rec, seconds)
-            if d is not None: seen[check] = judge(api, d, check, sha); lost.pop(check, None)
-        except Exception as e:
-            d, lost[check] = rec, f'{type(e).__name__}: {said(e)[:200]} (run the same command again: a job that exists is adopted)'
-        return d, rec, check
-    if getattr(o, 'again', False):      # decided on what had already ended before this call: a job launched just now, or still running, is never launched again
-        relaunch = getattr(o, 'relaunch', None) or (lambda x: x.state not in ('PENDING', 'UNPROVEN'))
-        for rec, check in jobs:
-            if rec.get('adopted') is not False: look(rec, check, 0)
-        pick = tuple(check for check, x in seen.items() if relaunch(x))
-        if pick:
-            jobs = launch_shards(api, o, sha, branch, url, pick)
-            for check in pick: seen.pop(check, None)
-    done = [look(rec, check, max(0, end - time.time())) for rec, check in jobs]
-    running = [check for d, _, check in done if d is None]
-    red = [f'{check}: {red_line(x)}' for check, x in seen.items() if x.state == 'RED']
-    if running:
-        for x in red: print('  RED ' + x)
-        print(f'STILL RUNNING: {len(running)} of {n} shards ({", ".join(running)}). Run the same command again; it does not launch another.'); return 3
-    results = {check: x.result for check, x in seen.items() if x.result is not None}
-    recs = [paidjob.find(tag=d['tag']) or d for d, _, _ in done]
-    broken = []
-    for d, _, check in done:
-        if check in lost: broken.append(f'{check}: {lost[check]}'); continue
-        x = seen[check]
-        if x.result is not None: report(x.result, paidjob.find(tag=d['tag']) or d, x.folder, x)
-        else: broken.append(f'{check}: {x.said}')
-    if getattr(o, 'why', None): broken.append(o.why)
-    faults = broken + merge(files_at(sha), results, n)
-    ok = not faults and all(x.state == 'PASS' for x in seen.values())      # a shard with no result is a fault
-    failed = bool(red)      # a red test stays red, whatever broke after it
-    cost = sum(actual_of(r) or 0 for r in recs)
-    ran = {f: s for r in results.values() for f, s in (r.get('durations') or {}).items()}
-    top = sorted(results.items(), key=lambda kv: -kv[1]['seconds'])[:1]
-    whole = dict(commit=sha, check='suite', ok=ok, shards=n, durations=ran, faults=faults, cost_usd=round(cost, 4), slowest_job_seconds=top[0][1]['seconds'] if top else None)
-    f = ROOT / 'WORK/cloud_checks/checks' / sha / 'suite/result.json'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(whole, indent=1))
-    for x in faults: print('  ' + x)
-    for x in red: print('  RED ' + x)
-    pending = [check for check, x in seen.items() if x.state == 'PENDING']
-    unproven = [check for check, x in seen.items() if x.state == 'UNPROVEN']
-    todo = ([f'{len(unproven)} shard(s) UNPROVEN (may have been red): run again later; if it stays, --accept-lost TAG "why"'] if unproven else []) + ([f'{len(pending)} finished shard(s) cannot be read yet: run the same command again, nothing is launched'] if pending else []) + (['add --again to launch what broke'] if any(x.state == 'NONE' for x in seen.values()) else [])
-    verdict = 'PASS' if ok else 'FAIL' if failed else f'NO VERDICT ({"; ".join(todo) or "a shard gave none or the files do not add up; add --again"})'
-    slow = f'; slowest job {top[0][0]} {top[0][1]["seconds"] / 60:.1f} min' if top else ''
-    said = f'; red: {"; ".join(red)[:300]}' if failed else ''
-    print(f'SUITE {verdict}: commit {sha[:12]}, {len(ran)} of {len(files_at(sha))} test files in {n} jobs{slow}; this call took {(time.time() - t0) / 60:.1f} min; ${cost:.4f}{said}')
-    return 0 if ok else 1 if failed else 2
-
-
-def wait(api, rec, seconds):
-    """-> the record once its job has ended, or None when it is still running after `seconds`"""
-    end = time.time() + seconds
-    while True:
-        with paidjob.locked():
-            rec = paidjob.find(tag=rec['tag'])
-            if rec['state'] == 'open' or not rec.get('actual_written'): rec = paidjob.refresh(api, rec)
-        if rec['state'] == 'closed' or rec['stage'] in paidjob.TERMINAL: return rec
-        if time.time() >= end: return None
-        time.sleep(min(POLL, max(0.1, end - time.time())))
-
-
 def _missing(e):
     """the FILE is known not to be in a dataset that could be read: the hub's entry-not-found answer. NOT its LocalEntryNotFoundError, a kind of it that the library raises when
     the hub could not be asked (503, 500, 429, 403, no connection). That, a 404 for the whole dataset (gone, or a token that cannot read it) and any other error mean "cannot
@@ -399,7 +187,6 @@ def _missing(e):
     return 'EntryNotFoundError' in kinds and 'LocalEntryNotFoundError' not in kinds
 
 
-# ---------- what a job's end means: ONE place, used by the suite, the test files and the cloud gate ----------
 def reds_of(result):
     """[(step name, rc, failing lines)] of the red tests in a result: a step that did not pass and is not marked as having no verdict"""
     return [(s['name'], s.get('rc'), s.get('failing')) for s in result.get('steps') or [] if not s['ok'] and not s.get('cut') and not s.get('none')]
@@ -417,81 +204,6 @@ def log_reds(log, tag):
     return out
 
 
-def outcome(stage, result, log, tag='', recorded=()):
-    """-> .state RUNNING | PASS | RED | NONE (no verdict: a new job may be paid for) | PENDING (read again later, never pay again) |
-    UNPROVEN (no result and no end line: may have been red; never replaced without accept_lost); .why; .red [(name, rc, failing)].
-    stage: the hub's stage, None while the job runs. result: the result dict, None (no file), UNREADABLE or UNFETCHED. log: the job log's lines, None when it cannot be read.
-    recorded: red runs written into a run record earlier. A red test seen ANYWHERE decides; then only a readable result can say PASS."""
-    red = list(recorded)
-    for r in (reds_of(result) if isinstance(result, dict) else []) + log_reds(log, tag):
-        if r[0] not in [x[0] for x in red]: red.append(r)
-    o = lambda state, why='': types.SimpleNamespace(state=state, why=why, red=red, result=result if isinstance(result, dict) else None, said='')
-    if red: return o('RED', 'a red test was seen')
-    if stage is None: return o('RUNNING')
-    if result == UNFETCHED: return o('PENDING', 'its result could not be downloaded')
-    if isinstance(result, dict):
-        if result.get('error'): return o('NONE', str(result['error']))
-        bad = [s for s in result.get('steps') or [] if not s['ok']]
-        if bad: return o('NONE', f"{bad[0]['name']}: {bad[0].get('none') or 'stopped, no verdict'}")
-        return o('PASS') if result.get('ok') else o('NONE', 'the result is not ok and names no red test')
-    what = 'it left no result' if result is None else 'it left ' + UNREADABLE
-    if log is None: return o('UNPROVEN', what + ' and its job log cannot be read: it may have been red')
-    if f'{END} {tag}' not in log: return o('UNPROVEN', what + ' and its job log has no end line: it may have been red')
-    if any(re.fullmatch(r'\((exit -?[1-9][0-9]*|STOPPED after [^)]*)\)', str(l).strip()) for l in log):
-        return o('NONE', what + '; the job log is unclear: something ended badly and the log does not say it was a test')
-    return o('NONE', what + '; the job log shows no red test')
-
-
-def red_line(x):
-    """the red tests of an outcome, in one line"""
-    return '; '.join(f"{name}: {(failing or [f'exit {rc}'])[-1][:160]}" for name, rc, failing in x.red[:3]) + (f'; and {len(x.red) - 3} more' if len(x.red) > 3 else '')
-
-
-END = 'YS-END'      # the job program's last line: f'{END} <run tag>' (pipeline/cloudjobs/run_check.py)
-
-
-def job_log(api, rec):
-    """-> the lines of the job log, or None when it cannot be read. A red line in them is a red test. That there is none says something only when the job's own end line is
-    there too (outcome): the hub's log call returns what has arrived, and an absent, empty or cut log is no evidence of anything."""
-    if not rec.get('job_id'): return [f"{END} {rec['tag']}"]      # the run never had a job on the hub (an abandoned launch): nothing ran
-    try: return [str(l).rstrip() for l in api.fetch_job_logs(job_id=rec['job_id'])]
-    except Exception as e: return [] if paidjob._is_404(e) else None
-
-
-def lost_line(tag, w): return f"ACCEPTED AS LOST: run {tag} ({w['check']}), hub stage {w['stage']}, hub message {w['message']!r}; reason given {w['when']}: {w['why']}"
-
-
-def accept_lost(api, sha, tag, why):
-    """the explicit, recorded word that an UNPROVEN run of this commit may be run again with --again: stored in its run record, printed, shown in the gate's report"""
-    rec = paidjob.find(tag=tag)
-    if not why.strip(): raise NoVerdict('REFUSED: --accept-lost needs a reason')
-    if not rec or rec['kind'] != KIND or not any(i.startswith(f'{sha[:12]}:') for i in rec['items']): raise NoVerdict(f'REFUSED: {tag} is no check run of commit {sha[:12]} (python3 pipeline/paidjob.py status)')
-    check = rec['items'][0].partition(':')[2]; done = wait(api, rec, 0)
-    x = None if done is None else judge(api, done, check, sha)
-    if x is None or x.state != 'UNPROVEN': raise NoVerdict(f"REFUSED: run {tag} is not unproven ({'still running' if x is None else x.state}): nothing is accepted")
-    try:
-        s = api.inspect_job(job_id=rec['job_id']).status; stage, message = str(s.stage), str(getattr(s, 'message', None) or '')[:300]
-    except Exception as e: stage, message = done.get('stage'), f'the hub could not be asked ({type(e).__name__})'
-    word = dict(check=check, stage=stage, message=message, why=why.strip(), when=paidjob.now_utc())
-    with paidjob.locked(): paidjob.save(dict(paidjob.find(tag=tag), accepted_lost=word))
-    print(lost_line(tag, word))
-
-
-def judge(api, rec, check, sha):
-    """-> the outcome() of one ENDED job, with .result, .folder and .said (why there is no result)"""
-    stage = 'COMPLETED'      # it has ended: outcome() asks only whether it has
-    try:
-        res, folder = collect(api, rec, check, sha); x = outcome(stage, res, None); x.folder = folder
-    except Pending as e:
-        x = outcome(stage, UNFETCHED, e.log, rec['tag']); x.said = str(e)
-    except Lost as e: x = outcome(stage, e.result, e.log, rec['tag']); x.said = str(e)
-    except NoVerdict as e: x = outcome(stage, None, [], rec['tag']); x.said = str(e)
-    if x.state == 'UNPROVEN':
-        if rec.get('accepted_lost'): x.state, x.why = 'NONE', f"accepted as lost: {rec['accepted_lost']['why']}"
-        else: x.why += f"; run {rec['tag']}: run the same command again later; if it stays so: --accept-lost {rec['tag']} \"why\""
-    return x
-
-
 def booked(paths):
     """{(run tag, 'ESTIMATE' | 'ACTUAL'): (dollars, the row's text)} of the cost ledgers at `paths`, each run and kind once. A ledger that cannot be read adds nothing."""
     out = {}
@@ -507,70 +219,386 @@ def booked(paths):
     return out
 
 
-def actual_of(rec):
-    """what a run cost, or None: its ACTUAL row wherever it is (a job adopted in a fresh clone has the row from the committed ledger and no figure in its record), else the record's"""
-    row = booked([ROOT / 'sessions/costs.csv', paidjob.ledger(rec)]).get((rec.get('tag'), 'ACTUAL'))
-    return row[0] if row else rec.get('actual_usd')
+# ---------- the pure parts: no I/O ----------
+ORDER = ('RED', 'RUNNING', 'PENDING', 'UNPROVEN', 'GREEN', 'BROKEN')      # a slot has the first of these that any of its jobs has, else ABSENT
+STATE = {0: 'PASS', 1: 'FAIL', 2: 'NO VERDICT', 3: 'RUNNING'}
+END = 'YS-END'      # the job program's last line: f'{END} <run tag> reds=N open=M' (pipeline/cloudjobs/run_check.py)
 
 
-def own_result(get, base, d, tag):
-    """result.json in the check's folder is ANOTHER run's (a later job of the same check and commit, launched with another key: another version of the job program, another
-    tool, writes over it). The job also sends its result as runs/<its tag>.json, which nothing writes over -> that result (kept here as result.json) or UNREADABLE.
-    Raises what the download raises: collect() reads "no such file" as no result (this run sent none) and any other failure as pending, never 'no result'."""
-    path = pathlib.Path(get(DATASET, f'{d}/runs/{tag}.json', repo_type='dataset', local_dir=str(base)))      # no such file, or a download that fails: raised, and collect() judges it as it does for result.json
-    try: res = json.loads(path.read_text())
-    except ValueError: return UNREADABLE
-    if not (isinstance(res, dict) and res.get('tag') == tag): return UNREADABLE
-    shutil.copyfile(path, base / d / 'result.json')
-    return res
+def job_state(hub, result, log, word, recorded, began):
+    """the ONE ordered list: the first line that fits (docs/redesign/cloud-gate.md, R3).
+    hub: running | ended | unknown | no-job-yet (a launch was asked, the hub lists no job)     result (under the job's own tag): green | clean (reds=0 open=0, not green) | open | red | absent | garbled | readfail
+    log: red | end00 | endopen | noend | readfail     word: a recorded accept-lost or abandon     recorded: a red in a record     began (began/<tag>): present | missing | unread"""
+    nothing = result in ('absent', 'garbled')
+    if recorded or result == 'red' or (result != 'green' and log == 'red'): return 'RED'
+    if hub == 'running': return 'RUNNING'
+    if result == 'green': return 'GREEN'
+    if hub == 'ended' and result == 'absent' and began == 'missing' and log != 'endopen': return 'BROKEN'      # no test began
+    if hub == 'unknown' or result == 'readfail' or (nothing and log == 'readfail') or (hub == 'no-job-yet' and not word): return 'PENDING'
+    if result == 'clean' or (nothing and log == 'end00') or word: return 'BROKEN'
+    return 'UNPROVEN'
 
 
-def collect(api, rec, check, sha):
-    """fetch result.json (and log.txt and the pack) of this run -> (result, local folder). Lost when the job left none; Pending when it cannot be fetched now."""
-    from huggingface_hub import hf_hub_download, snapshot_download
-    base = ROOT / 'WORK/cloud_checks'; d = f'checks/{sha}/{check}'
+def slot_state(states, listed=True):
+    """listed: the records and the hub could be asked which jobs there are; if not there may be one more, about which nothing is known"""
+    have = set(states) | (set() if listed else {'PENDING'})
+    return next((s for s in ORDER if s in have), 'ABSENT')
+
+
+def verdict(states, red, faults=(), readable=True):
+    """-> exit code. states: the slots' states; red: any red known; faults: of coverage; readable: the commit can be read in full"""
+    if red or 'RED' in states: return 1
+    if 'RUNNING' in states: return 3
+    if readable and states and set(states) == {'GREEN'} and not faults: return 0
+    return 2
+
+
+def read_log(lines, tag):
+    """-> (what the job log says, the reds in it)"""
+    red = log_reds(lines, tag)
+    ends = [(int(m[1]), int(m[2])) for l in lines if (m := re.fullmatch(re.escape(f'{END} {tag}') + r' reds=(\d+) open=(\d+)', str(l).rstrip()))]
+    if not red and any(r for r, _ in ends): red = [('a red counted in the end line of the job log', 1, [])]
+    if red: return 'red', red
+    return ('noend' if not ends else 'endopen' if any(o for _, o in ends) else 'end00'), []
+
+
+def read_result(res, slot):
+    """a result dict under the job's own tag -> (green | clean | open | red, its reds)"""
+    red = reds_of(res)
+    if not red and res.get('reds'): red = [('a red counted by the job', 1, [])]
+    if red: return 'red', red
+    if res.get('reds') != 0 or res.get('open') != 0: return 'open', []
+    want = slot.get('steps'); steps = res.get('steps') or []
+    whole = bool(want) and res.get('ok') is True and not res.get('error') and all(s['ok'] for s in steps) and not collections.Counter(want) - collections.Counter(s['name'] for s in steps)
+    if whole and slot['mode'] == 'shard': whole = res.get('shard') == f"{slot['spec']['shard']}/{slot['spec']['of']}" and bool(res.get('durations'))
+    return ('green' if whole else 'clean'), []
+
+
+def make_slot(sha, source, check, mode, spec, key_part, steps, label='a', timeout=0, video=REPO_VIDEO, flavor='cpu-upgrade', image=CI_IMAGE, boot=BOOT):
+    timeout = timeout or TIMEOUT[mode]
+    if not 300 <= timeout <= 4 * 3600: raise NoVerdict(f'--timeout {timeout}: between 300 and 14400 s')
+    return dict(check=check, mode=mode, spec=spec, steps=steps, label=label, video=video, flavor=flavor, timeout=timeout, image=image, boot=boot,
+                key=paidjob.key_of(KIND, sha, check, key_part, image, source, boot))
+
+
+def suite_steps(cmds):
+    """the step names run_check.run_suite reports for these commands: every one that is not an install, and the secret scan"""
+    return [c.split('\n')[0][:100] for c in cmds if not re.search(r'\b(apt-get|pip3?)\b[^\n]*\binstall\b', c)] + ['gitleaks (secret scan)']
+
+
+PICTURE_STEPS = ['pictures_pack', 'note_screen', 'ocr_check', 'note_match']
+
+
+def shard_slots(sha, source, shards=0, timeout=0, **kv):
+    out = []
+    for j in shard_jobs(sha, shards):
+        p = j['part']; steps = suite_steps(p['steps']) if j['mode'] == 'suite' else [f"tests/check_repo.py, shard {p['shard']}/{p['of']}"]
+        out.append(make_slot(sha, source, j['check'], j['mode'], p, j['key_part'], steps, timeout=timeout or TIMEOUT['shard'], **kv))
+    return out
+
+
+# ---------- observe: read everything first, never raise ----------
+def why_of(e): return f'{type(e).__name__}: {said(e)[:160]}'
+
+
+def download(path):
+    """one file of the dataset -> its local path. Raises what the library raises (_missing tells "there is no such file" from "it could not be asked")"""
+    from huggingface_hub import hf_hub_download
+    return pathlib.Path(hf_hub_download(DATASET, path, repo_type='dataset', local_dir=str(ROOT / 'WORK/cloud_checks')))
+
+
+def add_reds(into, more):
+    """add-only, by the step's name"""
+    have = {r[0] for r in into}
+    for r in more:
+        if r[0] not in have: into.append(list(r)); have.add(r[0])
+    return into
+
+
+def jobs_known(api, slot):
+    """-> ({run tag: (record or None, hub job or None)}, [why the list may not be whole])"""
+    out, faults, recs = {}, [], []
+    try: recs = paidjob.records(KIND, slot['video'])
+    except (Exception, paidjob.Stop) as e: faults.append(f'the run records could not be read ({why_of(e)})')
+    tags = {r['tag']: r for r in recs}
+    for r in recs:      # NEVER_LAUNCHED, or nothing was ever asked of the hub: not a job
+        if r['key'] == slot['key'] and r.get('stage') != 'NEVER_LAUNCHED' and (r.get('job_id') or r.get('launching') or r.get('stage') == 'UNSEEN_LAUNCH'): out[r['tag']] = (r, None)
     try:
-        path = pathlib.Path(hf_hub_download(DATASET, f'{d}/result.json', repo_type='dataset', local_dir=str(base)))
+        for job in api.list_jobs(labels={'ys_key': slot['key']}):
+            tag = (job.labels or {}).get('ys_run') or job.id
+            out[tag] = (out.get(tag, (tags.get(tag), None))[0], job)
+    except Exception as e: faults.append(f'the hub could not be asked for its jobs ({why_of(e)})')
+    return out, faults
+
+
+def read_job(api, slot, tag, rec, hubjob):
+    """the facts of one job, read in this order: the stage, then the result under its own tag, then (unless green) the log, then, if it could matter, began/<tag>. Never raises."""
+    j = types.SimpleNamespace(tag=tag, rec=rec, hubjob=hubjob, job_id=(rec or {}).get('job_id') or getattr(hubjob, 'id', None), res=None, reds=[], notes=[])
+    note = lambda what, e: j.notes.append(f'{what} could not be read ({why_of(e)})')
+    hub, result, log, began = 'unknown', 'absent', 'noend', 'unread'
+    try:
+        if not j.job_id:
+            have = list(api.list_jobs(labels={'ys_run': tag}))
+            if have: j.hubjob, j.job_id = have[0], have[0].id
+        if not j.job_id: hub = 'no-job-yet'
+        else:
+            stage = paidjob.inspect_stage(api, j.job_id)
+            hub = 'unknown' if stage == 'UNKNOWN' else 'ended' if stage in paidjob.TERMINAL else 'running'
+    except Exception as e: note('its stage', e)
+    try:
+        path = download(f'runs/{tag}.json')
         try: res = json.loads(path.read_text())
-        except ValueError: res = UNREADABLE
-        if not (isinstance(res, dict) and 'tag' in res): res = UNREADABLE
-        own = isinstance(res, dict) and res['tag'] != rec['tag']      # another run's: this run's own copy, if it sent one
-        if own: res = own_result(hf_hub_download, base, d, rec['tag'])
-        if isinstance(res, dict):
-            try:
-                got = hf_hub_download(DATASET, f"{d}/runs/{rec['tag']}.log.txt" if own else f'{d}/log.txt', repo_type='dataset', local_dir=str(base))
-                if own: shutil.copyfile(got, base / d / 'log.txt')
-            except Exception: pass      # the verdict is in the result: a log that does not come down changes nothing
-            shutil.rmtree(base / d / 'pack', ignore_errors=True)
-            want = [glob.escape(f'{d}/{f}') for f in res.get('pack') or []]      # only this run's files, never what an earlier run left in the folder
-            if want: snapshot_download(DATASET, repo_type='dataset', local_dir=str(base), allow_patterns=want)
+        except ValueError: res = None
+        if isinstance(res, dict) and res.get('tag') == tag: j.res = res; result, red = read_result(res, slot); add_reds(j.reds, red)
+        else: result = 'garbled'
     except Exception as e:
-        if not _missing(e): raise Pending(f"the results of run {rec['tag']} could not be fetched ({type(e).__name__}): run the same command again (nothing is launched)", job_log(api, rec))
-        res = None
-    if isinstance(res, dict):
-        if rec['state'] == 'open': paidjob.done(rec)
-        return res, base / d
-    if rec['state'] == 'open' and rec['stage'] == 'COMPLETED': paidjob.done(rec, False, 'the job completed but left no result')
-    lines = job_log(api, rec)
-    if not rec.get('job_id'): raise Lost(f"run {rec['tag']} never had a job on the hub (its launch was abandoned): there is no result and no log to wait for. Add --again to launch a new one.", lines, res)
-    ended = lines is not None and f"{END} {rec['tag']}" in lines
-    how = 'Fix the cause, then add --again to launch a new one.' if ended else f"Nothing proves how it ended (no end line): it may have been red. Run the same command again later; if it stays so: --accept-lost {rec['tag']} \"why\", then --again."
-    raise Lost(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result. " + ('Its job log cannot be read.' if lines is None else 'Last job log lines:\n  ' + '\n  '.join(lines[-30:])) + '\n' + how, lines, res)
+        if not _missing(e): result = 'readfail'; note('its result', e)
+    if result != 'green' and j.job_id:
+        try:
+            log, red = read_log([str(l).rstrip() for l in api.fetch_job_logs(job_id=j.job_id)], tag); add_reds(j.reds, red)
+        except Exception as e:
+            if not paidjob._is_404(e): log = 'readfail'; note('its job log', e)
+    if hub == 'ended' and result == 'absent':
+        try: download(f'began/{tag}'); began = 'present'
+        except Exception as e:
+            if _missing(e): began = 'missing'
+            else: note('the start marker', e)
+    rec = j.rec or {}
+    word = bool(rec.get('accepted_lost') or (not j.job_id and rec.get('abandoned') and hub == 'no-job-yet'))
+    add_reds(j.reds, rec.get('reds') or [])
+    j.hub, j.result, j.log, j.began, j.word = hub, result, log, began, word
+    j.state = job_state(hub, result, log, word, bool(j.reds), began)
+    return j
 
 
-def report(res, rec, folder, x):
-    """print the verdict and the failing lines -> exit code"""
-    verdict = {'PASS': 'PASS', 'RED': 'FAIL', 'PENDING': 'NO VERDICT (result pending)'}.get(x.state, 'NO VERDICT (setup failed or the job was stopped; add --again)')
-    print(f"{verdict}: {res['check']} of commit {res['commit'][:12]} (job {rec['job_id']}, {res['seconds']:.0f} s in the job, ${actual_of(rec) or 0:.4f})")
-    if res.get('error'): print('  ' + res['error'])
-    for s in res['steps']:
-        print(f"  {'ok  ' if s['ok'] else 'NONE' if s.get('none') else 'FAIL'} {s['name']} ({s['seconds']:.0f} s)" + (f": {s['none']}" if s.get('none') else ''))
-        for l in s['failing']: print('       ' + l)
-    d = sorted((res.get('durations') or {}).items(), key=lambda kv: -kv[1])
-    if d: print(f'  {len(d)} test files timed (all in {folder / "result.json"}); slowest: ' + '; '.join(f'{n} {s:.0f} s' for n, s in d[:3]))
-    if res.get('missing'): print('  NOT RUN (not in this commit): ' + ', '.join(res['missing']))
-    print(f'  full log: {folder / "log.txt"}')
-    return 0 if x.state == 'PASS' else 1 if x.state == 'RED' else 2
+def keep_reds(tag, reds):
+    with paidjob.locked():
+        r = paidjob.find(tag=tag)
+        if r: paidjob.save(dict(r, reds=add_reds(list(r.get('reds') or []), reds)))
+
+
+def prices(api):
+    """$ a minute of each flavor, from the hub's own list, asked now. No fallback table: no price, nothing is bought."""
+    return {h.name: float(h.unit_cost_usd) for h in api.list_jobs_hardware() if h.unit_label == 'minute' and h.unit_cost_usd > 0}
+
+
+def common_of(slot, sha, price_h):
+    """what paidjob is told of a job of this slot"""
+    return dict(kind=KIND, video=slot['video'], key=slot['key'], items=[f"{sha[:12]}:{slot['check']}"], flavor=slot['flavor'], price_h=price_h, timeout=slot['timeout'],
+                est=round(min(EXPECTED_MIN[slot['mode']], slot['timeout'] / 60) * price_h / 60, 4), what=f"{slot['check']} of commit {sha[:12]}", fetches=True,
+                approved_by='agent within the $3 run limit (Albert 19 Dec 2026)')
+
+
+def book(api, slot, sha, j):
+    """AFTER the facts are taken: the record of a job found on the hub, the ACTUAL row, the record closed, the log and the pictures kept for people. Nothing here removes a fact."""
+    try:
+        if j.hubjob is not None and (not j.rec or (not j.rec.get('job_id') and j.rec['state'] == 'closed')):      # also a launch abandoned unseen whose job turned up: its cost is measured
+            j.rec = paidjob.adopt(api, j.hubjob, **common_of(slot, sha, round(prices(api)[slot['flavor']] * 60, 5)))
+        if j.rec:
+            with paidjob.locked():
+                r = paidjob.find(tag=j.rec['tag'])
+                if not r.get('job_id') and j.job_id: r = paidjob.resolve(api, r)
+                if r['state'] == 'open' or not r.get('actual_written'): r = paidjob.refresh(api, r)
+                if r['state'] == 'open' and j.hub == 'ended':
+                    if j.res is not None: paidjob.done(r)
+                    elif j.result == 'absent' and r['stage'] == 'COMPLETED': paidjob.done(r, False, 'the job completed but left no result')
+                j.rec = r
+    except (Exception, paidjob.Stop) as e: j.notes.append(f'its cost is not booked yet ({why_of(e)})')
+    if j.reds:
+        try: keep_reds(j.tag, j.reds)      # again: booking a found job wrote a new record
+        except (Exception, paidjob.Stop) as e: j.notes.append(f'its red could not be written into its record ({why_of(e)})')
+    if j.res is not None:
+        base = ROOT / 'WORK/cloud_checks'; d = f"checks/{sha}/{slot['check']}"
+        try:
+            got = download(f'runs/{j.tag}.log.txt'); (base / d).mkdir(parents=True, exist_ok=True); shutil.copyfile(got, base / d / 'log.txt')
+            want = [glob.escape(f'{d}/{f}') for f in j.res.get('pack') or []]      # only this run's files, never what an earlier run left in the folder
+            if want:
+                from huggingface_hub import snapshot_download
+                shutil.rmtree(base / d / 'pack', ignore_errors=True)
+                snapshot_download(DATASET, repo_type='dataset', local_dir=str(base), allow_patterns=want)
+        except Exception as e: j.notes.append(f'the log or the pictures did not come down ({why_of(e)})')
+
+
+def observe(api, sha, slots, keep=lambda check, reds: None):
+    """-> {check: slot: state, jobs, faults}. keep(check, reds) is told of each red before the next job is read."""
+    seen = {}
+    for slot in slots:
+        known, faults = jobs_known(api, slot); jobs = []
+        for tag, (rec, hubjob) in sorted(known.items()):
+            j = read_job(api, slot, tag, rec, hubjob); jobs.append(j)
+            if j.reds:
+                for save in (lambda: keep_reds(tag, j.reds), lambda: keep(slot['check'], j.reds)):
+                    try: save()
+                    except (Exception, paidjob.Stop) as e: j.notes.append(f'its red could not be written down ({why_of(e)})')
+            book(api, slot, sha, j)
+        seen[slot['check']] = types.SimpleNamespace(state=slot_state([j.state for j in jobs], not faults), jobs=jobs, faults=faults)
+    return seen
+
+
+# ---------- launch: the ONLY place a price to buy and a limit are asked ----------
+def launch(api, sha, branch, url, source, slots, seen, again=False, red=False, gate=False):
+    """buys a job for each ABSENT slot, and with `again` for each BROKEN one that has under MAX_JOBS; -> the lines that say why something was not bought.
+    red: a red is known (then `again` buys nothing). gate: the jobs carry the label ys_gate=<commit>."""
+    red = red or any(o.state == 'RED' for o in seen.values())
+    if again and red: return ['--again buys nothing: a red stands, the next step is a new commit']
+    want = [s for s in slots if seen[s['check']].state == 'ABSENT' or (again and seen[s['check']].state == 'BROKEN' and len(seen[s['check']].jobs) < MAX_JOBS)]
+    if not want: return []
+    try: per_min = prices(api); price = {s['check']: per_min[s['flavor']] for s in want}
+    except Exception as e: return [f'nothing was bought: the hub\'s price list gave no price ({why_of(e)}); run the same command again']
+    out = []
+    for label in sorted({s['label'] for s in want}):
+        mine = [s for s in want if s['label'] == label]
+        live = [j for s in slots if s['label'] == label for j in seen[s['check']].jobs if j.state in ('RUNNING', 'PENDING')]
+        if any(not j.rec for j in live): out.append(f'part {label}: nothing was bought: a job that is still out has no run record here yet (its cost cannot be counted); run the same command again'); continue
+        total = sum(price[s['check']] * s['timeout'] / 60 for s in mine) + sum(j.rec['worst'] for j in live)
+        if total > JOB_CAP_USD + 1e-9: out.append(f'part {label}: REFUSED, nothing was bought: worst case ${total:.2f} of {len(mine)} new and {len(live)} unfinished jobs is over the ${JOB_CAP_USD:.2f} a check may cost'); continue
+        for s in mine:
+            try: out += buy(api, sha, branch, url, source, s, seen[s['check']], round(price[s['check']] * 60, 5), gate)
+            except (Exception, paidjob.Stop) as e: out.append(f"{s['check']}: not bought: {why_of(e)[:400]}")
+    return out
+
+
+def buy(api, sha, branch, url, source, slot, obs, price_h, gate):
+    from huggingface_hub import get_token
+    token = get_token()
+    if not token: raise NoVerdict('no Hugging Face token on this machine')
+    spec = dict(slot['spec'], mode=slot['mode'], check=slot['check'], commit=sha, branch=branch, url=url, key=slot['key'], image=slot['image'], timeout=slot['timeout'],
+                dataset=DATASET, dir=f"checks/{sha}/{slot['check']}")
+    def create(tag, labels):
+        return api.run_job(image=slot['image'], command=['bash', '-c', slot['boot'], source], flavor=slot['flavor'], env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token},
+                           timeout=slot['timeout'], labels=dict(labels, **({'ys_gate': sha} if gate else {})))
+    with paidjob.locked():      # held until start() returns: of two machines' processes only one buys
+        known, faults = jobs_known(api, slot)
+        if faults or set(known) != {j.tag for j in obs.jobs}: return [f"{slot['check']}: not bought: {faults[0] if faults else 'its jobs changed since they were read'}"]
+        rec = paidjob.start(api, create=create, prepare=lambda tag: api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True), again=obs.state == 'BROKEN', block_done=True,
+                            **common_of(slot, sha, price_h))
+    if rec['adopted']: return [f"{slot['check']}: not bought: run {rec['tag']} is still open ({rec.get('stage')}): python3 pipeline/paidjob.py reconcile"]
+    print(f"launched job {rec['job_id']} (run {rec['tag']}): {slot['check']} of commit {sha[:12]}, {slot['flavor']}, timeout {slot['timeout']} s")
+    return []
+
+
+# ---------- what a person sees and does next ----------
+def next_step(obs):
+    """-> one line for a slot that is not GREEN"""
+    state = obs.state
+    if state == 'RED': return 'a red stays: fix it in a new commit'
+    if state == 'RUNNING': return 'run the same command again; a hung job: python3 pipeline/paidjob.py abandon TAG'
+    if state == 'PENDING':
+        lost = [j.tag for j in obs.jobs if j.state == 'PENDING' and j.hub == 'no-job-yet']
+        if lost: return f'a launch got no reply: run the same command again; if no job appears: python3 pipeline/paidjob.py abandon {lost[0]}'
+        return 'something could not be read: run the same command again; if it keeps failing: a new commit'
+    if state == 'UNPROVEN':
+        tag = next(j.tag for j in obs.jobs if j.state == 'UNPROVEN')
+        cut = any(s.get('cut') for j in obs.jobs if j.state == 'UNPROVEN' and j.res for s in j.res.get('steps') or [])
+        return ('cut by the job\'s time: split the change; or ' if cut else '') + f'it may have been red: run the same command again later; if it stays so: --accept-lost {tag} "why"'
+    if state == 'BROKEN':
+        return 'no red in it: --again buys another job, once the cause is fixed' if len(obs.jobs) < MAX_JOBS else f'{MAX_JOBS} jobs gave no verdict: fix the cause in a new commit'
+    if state == 'ABSENT': return 'no job: run the same command once the printed reason is gone'
+    return ''
+
+
+def slot_lines(sha, slot, obs):
+    """-> the report of one slot"""
+    tags = ', '.join(f'{j.tag} {j.state}' for j in obs.jobs)
+    out = [f"  {slot['check']}: {obs.state}" + (f' ({tags})' if tags else '') + (f'; next: {next_step(obs)}' if obs.state != 'GREEN' else '')]
+    out += [f'      {x}' for x in obs.faults]
+    for j in obs.jobs:
+        out += [f'      {j.tag}: {x}' for x in j.notes]
+        if j.state == 'UNPROVEN' and j.began == 'unread': out.append(f'      {j.tag}: the start marker could not be read: run again first')
+        if j.state == 'GREEN': continue
+        out += [f'      RED {n}: ' + str((f or [f'exit {rc}'])[-1])[:200] for n, rc, f in j.reds[:8]]
+        if j.res:
+            if j.res.get('error'): out.append(f"      {j.res['error']}")
+            for s in j.res.get('steps') or []:
+                if not s['ok']: out.append(f"      {'NONE' if s.get('none') else 'FAIL'} {s['name']}" + (f": {s['none']}" if s.get('none') else ''))
+                if not s['ok']: out += [f'        {l[:300]}' for l in s.get('failing') or []][-30:]
+        w = (j.rec or {}).get('accepted_lost')
+        if w: out.append('      ' + lost_line(j.tag, w))
+    return out
+
+
+def cost(seen):
+    """-> (estimate, actual so far, jobs, is a cost still to come) of the jobs observed, from the ledger's rows (else their records)"""
+    jobs = [j for o in seen.values() for j in o.jobs]
+    rows = booked([ROOT / 'sessions/costs.csv', *[paidjob.ledger(j.rec) for j in jobs if j.rec]])
+    est = act = 0.0; owed = False
+    for j in jobs:
+        rec = j.rec or {}; e = rows.get((j.tag, 'ESTIMATE')); a = rows.get((j.tag, 'ACTUAL'))
+        c = a[0] if a else rec.get('actual_usd')
+        est += e[0] if e else rec.get('est') or 0; act += c or 0; owed = owed or c is None
+    return round(est, 4), round(act, 4), len(jobs), owed
+
+
+def cost_text(seen):
+    try: est, act, n, owed = cost(seen); return f"{n} jobs; cost: estimated ${est:.4f}, actual {'so far ' if owed else ''}${act:.4f}"
+    except (Exception, SystemExit) as e: return f'cost not known ({type(e).__name__})'
+
+
+def lost_line(tag, w): return f"ACCEPTED AS LOST: run {tag} ({w['check']}), hub stage {w['stage']}, hub message {w['message']!r}; reason given {w['when']}: {w['why']}"
+
+
+def accept_lost(api, sha, slots, pairs):
+    """the explicit, recorded word that an UNPROVEN run of this commit is taken as lost (--again may then buy another): stored in its run record, printed in every later report"""
+    for tag, why in pairs:
+        if not why.strip(): raise NoVerdict('REFUSED: --accept-lost needs a reason')
+        rec = paidjob.find(tag=tag)
+        slot = next((s for s in slots if rec and rec['key'] == s['key']), None)
+        if not slot: raise NoVerdict(f'REFUSED: {tag} has no run record here that belongs to this check of commit {sha[:12]} (run the command once without --accept-lost; python3 pipeline/paidjob.py status)')
+        j = read_job(api, slot, tag, rec, None)
+        if j.state != 'UNPROVEN': raise NoVerdict(f'REFUSED: run {tag} is {j.state}, not UNPROVEN: nothing is accepted')
+        try:
+            s = api.inspect_job(job_id=rec['job_id']).status; stage, message = str(s.stage), str(getattr(s, 'message', None) or '')[:300]
+        except Exception as e: stage, message = rec.get('stage'), f'the hub could not be asked ({type(e).__name__})'
+        word = dict(check=slot['check'], stage=stage, message=message, why=why.strip(), when=paidjob.now_utc())
+        with paidjob.locked(): paidjob.save(dict(paidjob.find(tag=tag), accepted_lost=word))
+        print(lost_line(tag, word))
+
+
+def poll(api, sha, slots, wait, keep=lambda check, reds: None):
+    """observe until nothing runs or `wait` seconds are over; buys nothing"""
+    end = time.time() + wait
+    while True:
+        seen = observe(api, sha, slots, keep)
+        if not any(o.state == 'RUNNING' for o in seen.values()) or time.time() >= end: return seen
+        time.sleep(min(POLL, max(0.1, end - time.time())))
+
+
+# ---------- the command ----------
+def job_source(): return (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
+
+
+def slots_of(o, sha, source):
+    """the slots of a standalone command, worked out from its arguments"""
+    if o.mode == 'suite' and o.shards != 1:
+        if o.targets: raise NoVerdict('suite takes no target')
+        return shard_slots(sha, source, o.shards, timeout=o.timeout, flavor=o.flavor)
+    check, video, part = plan(o.mode, o.targets, sha)
+    if o.mode == 'pictures': return [make_slot(sha, source, check, o.mode, part, part, PICTURE_STEPS, timeout=o.timeout, video=video, flavor=o.flavor, image=IMAGE)]
+    setup, cmds, _ = ci_plan(sha)
+    spec = dict(part, user='runner', setup=setup, **({'steps': cmds} if o.mode == 'suite' else {}))
+    return [make_slot(sha, source, check, o.mode, spec, spec, suite_steps(cmds) if o.mode == 'suite' else part['files'], timeout=o.timeout, video=video, flavor=o.flavor)]
+
+
+def run(api, o, reds):
+    sha, branch, url = pushed_commit(o.commit); source = job_source(); slots = slots_of(o, sha, source)
+    keep = lambda check, found: add_reds(reds, found)
+    if o.accept_lost: accept_lost(api, sha, slots, o.accept_lost)
+    seen = observe(api, sha, slots, keep)
+    notes = launch(api, sha, branch, url, source, slots, seen, o.again, bool(reds))
+    seen = poll(api, sha, slots, o.wait, keep)
+    results = {c: next(j.res for j in x.jobs if j.state == 'GREEN') for c, x in seen.items() if x.state == 'GREEN'}
+    faults = merge(files_at(sha), results, len(slots) - 1) if o.mode == 'suite' and len(slots) > 1 and len(results) == len(slots) else []
+    code = verdict([x.state for x in seen.values()], bool(reds), faults)
+    try:      # the report cannot change the exit code
+        for s in slots:
+            for line in slot_lines(sha, s, seen[s['check']]): print(line)
+        for line in notes + faults: print('  ' + line)
+        if faults: print('  the test files do not add up: fix the cause in a new commit; this commit gets no verdict')
+        folder = ROOT / 'WORK/cloud_checks/checks' / sha
+        print(f"{'STILL RUNNING' if code == 3 else o.mode.upper() + ' ' + STATE[code]}: commit {sha[:12]}; {cost_text(seen)}; files: {folder}")
+        if code == 3: print('  Run the same command again (without --again); it only polls.')
+    except Exception as e: print(f'the report could not be printed whole ({why_of(e)}); verdict: {STATE[code]}')
+    return code
 
 
 def main(argv, api=None):
@@ -578,33 +606,18 @@ def main(argv, api=None):
     a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
-    a.add_argument('--accept-lost', nargs=2, metavar=('TAG', 'WHY'))
+    a.add_argument('--accept-lost', nargs=2, metavar=('TAG', 'WHY'), action='append')
     o = a.parse_args(argv)
+    reds = []
     try:
         if api is None:
             from huggingface_hub import HfApi
             api = HfApi()
-        if o.accept_lost: accept_lost(api, pushed_commit(o.commit)[0], *o.accept_lost)
-        if o.mode == 'suite' and o.shards != 1:
-            if o.targets: raise NoVerdict('suite takes no target')
-            return suite_in_shards(api, o)
-        again = o.again; o.again = False      # first what is there: a job whose result is pending is never paid for again
-        rec, check, sha = launch(api, o)
-        if again and rec.get('adopted') is not False:      # only a job that had already ended before this call, and whose answer can be read
-            done = wait(api, rec, 0)
-            if done is not None and judge(api, done, check, sha).state not in ('PENDING', 'UNPROVEN'): o.again = True; rec, check, sha = launch(api, o)
-        done = wait(api, rec, o.wait); x = None if done is None else judge(api, done, check, sha)
-        if done is None:
-            print(f"STILL RUNNING: job {rec['job_id']} (run {rec['tag']}). Run the same command again; it does not launch another."); return 3
-        done = paidjob.find(tag=done['tag']) or done
-        if x.result is not None: return report(x.result, done, x.folder, x)
-        if x.state == 'RED': print(f'FAIL: {check} of commit {sha[:12]}, a red test in its job log: {red_line(x)}'); print(x.said); return 1
-        print(x.said); return 2
-    except NoVerdict as e: print(e); return 2
-    except paidjob.Stop as e: print(e); return 2      # the money guard, the off switch, a launch that needs a human: no verdict, never "the check failed"
-    except SystemExit: raise
-    except Exception as e:
-        print(f'no verdict ({type(e).__name__}: {str(e)[:200]}). Run the same command again: a job that exists is adopted, not relaunched.'); return 2
+        return run(api, o, reds)
+    except (Exception, paidjob.Stop) as e:      # never "the check failed" for an error; a red that was seen stays one
+        print(e if isinstance(e, (NoVerdict, paidjob.Stop)) else f'no verdict ({why_of(e)}). Run the same command again: a job that exists is read, not bought again.')
+        for n, rc, f in reds: print(f'  RED {n}: ' + str((f or [f"exit {rc}"])[-1])[:200])
+        return 1 if reds else 2
 
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))
