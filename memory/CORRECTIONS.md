@@ -116,6 +116,11 @@ way a new line reaches part 1.
 
 - 2026-12-21 · gate before any new video version (chat, 21 Dec 2026 22:41 ET; given to the builder by the main chat) · flaw NEW · "we need our new improved and efficient world class systems in place first before making any more video versions"
 
+- 2026-12-25 · one change at a time with agents, to save usage (chat, 25 Dec 2026 23:09 ET; given to the builder by the main chat; replaces the 25 Dec start-in-parallel order) · flaw NEW · "Yes, I would rather you only run the current task in hand only and sequentially move on."
+
+- 2026-12-26 · missing-test findings (chat, 26 Dec 2026 01:09 ET; given to the builder by the main chat; answering 'Should I merge now and treat missing tests like these as follow-ups, except for money and publishing code?': a review finding that is ONLY a missing test, where the reviewer showed the shipped code gives the right answer, no longer blocks a merge; it is a registered follow-up. It does NOT apply to code that handles money or publishing, and real code faults always block.) · flaw NEW · "Yes"
+
+
 ## Not from Albert
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-22 · flaw NEW · a check on uncalibrated proposal thresholds stays WARN; a new FAIL gate is Albert's rule to set _(from reviewer)_ _(retro a7aa3594309d, ops/picture-checks)_

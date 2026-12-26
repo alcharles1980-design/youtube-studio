@@ -16,7 +16,7 @@ A SEPARATE CLONE (another machine, a fresh cloud session, a GitHub runner) does 
 
 Names come from the AGENT_ID environment variable; every chat has its own id (whoami). An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
 heartbeat, or after a restart of the machine. A convention backed by hooks, not a lock against someone who sets the wrong name on purpose."""
-import argparse, contextlib, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
+import collections, argparse, contextlib, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
 
 STALE_MIN = float(os.environ.get('AGENTS_STALE_MIN', '30'))
 SHIP_HOLD_MIN = float(os.environ.get('SHIP_HOLD_MIN', '90'))      # a cut-off ship with an open pull request keeps its turn this long
@@ -39,13 +39,19 @@ class Refused(Exception):
         super().__init__(msg); self.code = code
 
 
-def git(*args, cwd=None, check=True):
+def git(*args, cwd=None, check=True, whole=False):
     env = None
     if cwd is not None:      # a hook hands down its own GIT_DIR: clear it before asking about another folder
         env = {k: v for k, v in os.environ.items() if k not in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR')}
-    r = subprocess.run(['git', *args], cwd=cwd, env=env, capture_output=True, text=True)
+    r = subprocess.run(['git', *args], cwd=cwd, env=env, capture_output=True, text=True, errors='surrogateescape')   # a file name need not be UTF-8
     if r.returncode and check: raise Refused(f'git {" ".join(args)} failed: {r.stderr.strip()[:200]}')
-    return r.stdout.strip() if not r.returncode else None
+    if r.returncode: return None
+    return r.stdout if whole else r.stdout.strip()
+
+
+def names(*args):
+    """-> the file names a `git ... -z` command lists, exactly as git has them (a name may begin or end with a space, or not be ASCII)."""
+    return [f for f in git(*args, '-z', whole=True).split('\0') if f]
 
 
 def store():
@@ -436,6 +442,18 @@ def appended_only(old, path, new='HEAD'):
     return was is None or now == was or now.startswith(was.rstrip('\n') + '\n')
 
 
+def rows_lost(path):
+    """True when a line of the branch's own copy (HEAD) is not in the staged copy."""
+    def lines(rev): return collections.Counter((git('show', f'{rev}:{path}', check=False) or '').splitlines())
+    return bool(lines('HEAD') - lines(''))
+
+
+def rows_kept(main, path):
+    """For an append-only record in a merge of MAIN, on the staged copy: main's copy with lines added at the end (main must still have the
+    file), and no line of the branch's own copy lost."""
+    return blob(main, path) is not None and appended_only(main, path, '') and not rows_lost(path)
+
+
 def review_problem(branch):
     """-> '' when the recorded PASS review still covers the code at HEAD, else why not."""
     rec = read_json(reviews_path(), {}).get(branch)
@@ -553,6 +571,31 @@ def cmd_ship_release(a):
 
 
 # ---- the pre-commit check ----
+def merged_main():
+    """-> the commit of main that this commit merges in, or None (then every staged file is checked, as for any commit).
+    It counts only when MERGE_HEAD is ONE commit, written as its full id (it is looked up in a list of ids, never handed to git as a name), on the first-parent line of origin/main (a version main itself had: a branch that was
+    shipped is inside main but not on that line, and its files are not main's), that HEAD does not have yet. An octopus merge, another branch,
+    a local main that was never pushed, a missing origin/main, a commit already merged, a history not shared with HEAD or a MERGE_HEAD that cannot
+    be read get the full rule."""
+    try:
+        with open(git('rev-parse', '--git-path', 'MERGE_HEAD'), errors='replace') as f: heads = f.read().split()
+    except OSError: return None
+    if len(heads) != 1: return None
+    if heads[0] not in (git('rev-list', '--first-parent', 'refs/remotes/origin/main', check=False) or '').split(): return None
+    if git('merge-base', '--is-ancestor', heads[0], 'HEAD', check=False) is not None: return None
+    if not git('merge-base', 'HEAD', heads[0], check=False): return None
+    return heads[0]
+
+
+def own_in_merge(staged, main):
+    """-> the files a merge of main must hold: those whose merged version is not main's, and that this commit changes (staged) or that main
+    changed since the branch left it (keeping the branch's version of such a file undoes main's change). A file taken as main has it, and
+    the branch's earlier work that main never touched, need nothing. With several merge bases, main's changes since each of them count."""
+    mains = set(staged)
+    for base in git('merge-base', '--all', 'HEAD', main).split(): mains.update(names('diff', '--name-only', '--no-renames', base, main))
+    return [f for f in names('diff', '--cached', '--name-only', '--no-renames', main) if f in mains]
+
+
 def cmd_hook_commit(a):
     if not os.path.isfile(os.path.join(store(), 'agents_live.json')): return
     who = os.environ.get('AGENT_ID', '')
@@ -578,10 +621,13 @@ def cmd_hook_commit(a):
             row = revive(reg, who)
             if row['read_only']: raise Refused(f'{who} is read-only and never commits')
             if row['worktree'] != top: raise Refused(f'stray commit: {who} works in {row["worktree"]}, not in {top}')
-        staged = [f for f in git('diff', '--cached', '--name-only', '--no-renames', '-z').split('\0') if f]
+        staged = names('diff', '--cached', '--name-only', '--no-renames')
+        main = merged_main()
+        if main:      # a merge of main: only the files whose merged version is not main's own, and a record that lost the branch's rows (even to main's copy)
+            staged = own_in_merge(staged, main) + [f for f in APPEND_ONLY_RECORDS if rows_lost(f)]
         for f in staged:
             if any(fnmatch.fnmatch(f, p) for p in RECORDS): continue
-            if f in APPEND_ONLY_RECORDS and appended_only('HEAD', f, ''): continue
+            if f in APPEND_ONLY_RECORDS and (rows_kept(main, f) if main else appended_only('HEAD', f, '')): continue
             for i, o in live_agents(reg).items():
                 if i != who and any(covers(p, f) for p in o['paths']): raise Refused(f'{f} is leased by {i}')
             if row and not any(covers(p, f) for p in row['paths']):
@@ -617,7 +663,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try: a.fn(a)
     except Refused as e:
-        print(f'agents: REFUSED: {e}', file=sys.stderr); return e.code
+        print(f'agents: REFUSED: {e}'.encode('utf-8', 'backslashreplace').decode(), file=sys.stderr); return e.code
     return 0
 
 
