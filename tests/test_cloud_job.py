@@ -208,7 +208,7 @@ def test_what_a_file_ran_is_counted_in_the_job():
                      'no function of its own entered': 'def f():\n    pass\nprint(1)\n'})
     more_run = {'a statement and no function': 'print(1)\n', 'main called': 'def main():\n    pass\nmain()\n', 'checks all called': 'def check_a():\n    pass\ncheck_a()\n',
                 'a decorated test that is entered': 'def keep(f):\n    return f\n@keep\n@keep\ndef test_a():\n    pass\ntest_a()\n', 'one of its functions': 'def a():\n    pass\ndef b():\n    pass\na()\n', 'a constant call': 'X = len("a")\n'}
-    more_not['a name with no value'] = 'x: int\n'
+    more_not['a name with no value'] = 'x: int\n'; more_not['a docstring alone'] = '"""page"""\n'
     for cases, ok in ((dict(NOT_RUN, **more_not), False), (dict(RUN, **more_run), True)):
         for name, text in cases.items():
             (d / 'tests/test_x.py').write_text(text); run.steps.clear()
@@ -222,12 +222,12 @@ def test_the_tests_parent_is_not_the_jobs_own_process():
     m.run_tests(run, d, dict(files=['tests/test_x.py'])); expect(run.steps[-1]['ok'], f'{run.steps[-1]["failing"]}')
 
 
-def job_of(mode='tests', files=('tests/test_mod.py',), body=None, upload=None, mark_fails=0, timeout=900, more=None, later=None, versions=None, **extra):
+def job_of(mode='tests', files=('tests/test_mod.py',), body=None, upload=None, mark_fails=0, timeout=900, more=None, later=None, versions=None, patch=None, **extra):
     """the real main() -> (result, printed lines, what was sent to the hub with put())"""
     m = runner(); d, src = job_repo()
     if body: (src / 'tests/test_mod.py').write_text(body); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'b')
     real = m.Run.must; m.musts = []; m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else m.musts.append(cmd) or ''
-    m.versions = versions or (lambda run: {}); sent = []; puts = []
+    m.versions = versions or (lambda run: {}); patch and patch(m); sent = []; puts = []
     def put(spec, token, files_, message):
         puts.append([p for p, _ in files_]); expect(spec['tag'] == 'T9' and token == 'fake-secret-token' and isinstance(message, str), f'put: {token}')
         if mark_fails and files_[0][0].startswith('began/'): raise OSError('hub 503')
@@ -326,6 +326,10 @@ def test_the_job_checks_out_the_commit_and_says_what_it_did():
     def boom(run): raise OSError('no versions')
     res, lines, _, _ = job_of(versions=boom)
     expect(res['ok'] is False and res['steps'] and res['error'] == 'OSError: no versions' and 'RESULT UPLOADED FAIL' in lines, f'an error after green steps is no pass: {res} {lines}')
+    as_who = []
+    job_of(patch=lambda m: setattr(m, 'as_runner', lambda run, spec, work: as_who.append(spec['commit']))); expect(len(as_who) == 1, f'the checks are set up to run as CI runs them: {as_who}')
+    def pack(run): (run.work / 'pack/sub').mkdir(parents=True); (run.work / 'pack/sub/a.md').write_text('a'); return {}
+    res = job_of(versions=pack)[0]; expect(res['pack'] == ['pack/sub/a.md'], f"the result names this run's files, and no folder: {res['pack']}")
     res = job_of(files=())[0]; expect(res['ok'] is False and not res['steps'] and not res['error'], f'no step is no pass: {res}')
     res, _, _, m = job_of(mode='pictures', video='content/x')
     reqs = [c for c in m.musts if isinstance(c, list) and '-q' in c and 'playwright==1.66.1' in c]

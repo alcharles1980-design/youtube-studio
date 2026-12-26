@@ -622,6 +622,7 @@ def test_missing_shards_blank_amounts_and_red_counts():
 def test_booking_leaves_nothing_behind_and_no_note():
     h, slot, rec, sha = one_slot(); seen = cc.observe(h, sha, [slot]); j = seen[slot['check']].jobs[0]
     expect(W.records()[0]['state'] == 'open' and j.rec['state'] == 'open' and not j.notes, f'a running job keeps its run open and nothing is tried on it: {j.notes}')
+    expect(not W.records()[0].get('reason'), f'a running job is never said to have left nothing: {W.records()}')
     h.finish(job(h), 'red'); j = cc.observe(h, sha, [slot])[slot['check']].jobs[0]
     expect(not j.notes and j.rec['state'] == 'closed', f'the red is written, the booked record is what is handed on: {j.notes} {j.rec}')
     for how in ('observe alone', 'booking alone'):
