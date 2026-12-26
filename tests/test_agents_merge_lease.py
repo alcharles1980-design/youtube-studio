@@ -6,8 +6,8 @@ builder's merge for hours. The table below is the whole rule: each row builds re
 (`agents.py hook-commit`) and then runs the real `git commit`, and holds the two to the same answer.
 
 History of every row: base has a, b, conf, both, gone. Builder b1 (worktree wa) has its own commit (own.txt, and conf / both when the row says so).
-Main then makes M1 (edits b, adds new) and M2 (edits conf and the far end of both, deletes gone, adds a record page). `side` is a branch that is NOT
-on main and edits b. origin/main is M2. b1 holds only code/own.txt; b2 (worktree wb) holds b, new and gone: files main changed, the case that used to block."""
+Main then makes a first commit (edits b, adds new) and a second (edits conf and the far end of both, deletes gone, adds a record page). `side` is a branch that is NOT
+on main and edits b. origin/main is main's second commit. b1 holds only code/own.txt; b2 (worktree wb) holds b, new and gone: files main changed, the case that used to block."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from test_agents_leases import Box, sh, clean_env, ok_, no_
@@ -38,11 +38,11 @@ def scene(b, clash=False, both=False, ahead=False):
     if clash: put(b.wa, 'code/conf.txt', 'branch\n')
     if both: put(b.wa, 'code/both.txt', ''.join(['line 1 branch\n'] + BOTH[1:]))
     save(b.wa, 'the branch own work')
-    put(b.main, 'code/b.txt', '1\nmain\n'); put(b.main, 'code/new.txt', 'new\n'); save(b.main, 'M1')
+    put(b.main, 'code/b.txt', '1\nmain\n'); put(b.main, 'code/new.txt', 'new\n'); save(b.main, 'main, first')
     put(b.main, 'code/conf.txt', 'main\n'); put(b.main, 'code/both.txt', ''.join(BOTH[:-1] + ['line 9 main\n']))
-    (b.main / 'code/gone.txt').unlink(); put(b.main, 'sessions/s.md', 's\n'); save(b.main, 'M2')
+    (b.main / 'code/gone.txt').unlink(); put(b.main, 'sessions/s.md', 's\n'); save(b.main, 'main, second')
     ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
-    if ahead: put(b.main, 'code/b.txt', '1\nmain\nnot pushed\n'); save(b.main, 'M3, only on the local main')
+    if ahead: put(b.main, 'code/b.txt', '1\nmain\nnot pushed\n'); save(b.main, 'main, third, only on the local main')
     ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa), '--area', 'code/own.txt'))
     ok_(b.agents('register', 'b2', '--role', 'builder', '--worktree', str(b.wb), '--area', 'code/b.txt', 'code/new.txt', 'code/gone.txt'))
 
