@@ -149,6 +149,7 @@ def test_which_step_gets_a_red_line():
     end = run.deadline; run.deadline = time.time() + 0.5; run.step('no limit of its own', ['sleep', '2'], r); run.deadline = end
     expect(run.steps[-1].get('cut') is True and run.steps[-1]['none'] == "stopped at the job's deadline", f'a step with no limit, stopped by the job\'s end: {run.steps[-1]}')
     run.step('killed', m.bash('exit 137'), r); expect(run.steps[-1]['none'].startswith('killed') and 'cut' not in run.steps[-1], f'137: {run.steps[-1]}')
+    run.step('killed by the signal itself', ['sh', '-c', 'kill -9 $$'], r); expect(run.steps[-1]['rc'] == -9 and run.steps[-1].get('none', '').startswith('killed'), f'SIGKILL (out of memory) is no verdict, never a red test: {run.steps[-1]}')
     got = run.step('says', m.bash('echo hello-step'), r); bad = run.step('says no', m.bash('echo no-step; exit 3'), r)      # guard table of 9e4776ed, row 315: only a crash held it
     expect(isinstance(got, tuple) and got[0] is True and 'hello-step' in got[1] and isinstance(bad, tuple) and bad[0] is False and 'no-step' in bad[1], f'a step hands back (passed?, what it printed): {got!r} {bad!r}')
 
