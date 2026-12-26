@@ -622,6 +622,15 @@ def test_a_copied_or_renamed_test_is_repeated_whatever_git_is_set_to():
         expect(sorted(files) == ['tests/test_a.py', 'tests/test_b.py', 'tests/test_z.py'], f'diff.renames={setting}: a copy, a change and a rename are all listed, a deleted name is not: {files}')
 
 
+def test_fewer_runs_than_recorded_is_never_a_pass():
+    """B2, B4: a job that says it is fine but ran a file 4 times, or holds a step that was cut"""
+    H = Hub(**{'repeat-1of2': dict(mod(4), ok=True), 'repeat-2of2': dict(steps=ten('tests/test_new.py'), ok=True)}); code, out = H.gate()
+    expect(code == 2 and 'd  NO VERDICT' in out and 'NO VERDICT tests/test_mod.py: 4 runs' in out, f'4 green runs of 10, and nothing else said: no verdict, never PASS: {code} {out}')
+    cut = dict(name='a', ok=False, rc=None, cut=True, none="stopped at the job's deadline")
+    x = cc.outcome('COMPLETED', dict(ok=True, error=None, steps=[cut]), None)
+    expect(x.state == 'NONE', f'a result that says ok and holds a step with no answer is no verdict, never PASS: {x.state}')
+
+
 def test_a_resolved_launch_that_never_happened_is_launched():
     key = paidjob.key_of(cc.KIND, 's', 'c', {}, 'i', 'src', cc.BOOT); rec = dict(tag='a', key=key, state='open', stage=None, created='2026-12-25T10:00:00Z')
     def resolve(api, r): return dict(r, state='closed', stage='NEVER_LAUNCHED')
