@@ -88,7 +88,6 @@ class Hub:
 
     def wait(self, api, rec, seconds):
         expect(seconds == 0, 'the gate never sits inside one job\'s wait: every part is polled')
-        expect(api is self.api or getattr(self, 'any_api', False), f'the job is asked about on the hub the gate was given: {api!r}'[:200])
         return None if self.results.get(rec['tag'][4:]) == 'running' else rec
 
     def collect(self, api, rec, check, sha):
@@ -208,7 +207,7 @@ def test_refusals_and_limits():
     H = Hub(**GOOD); buf = io.StringIO()
     with H.on(), contextlib.redirect_stdout(buf): code = g.main(['nosuchcommit', '--wait', '0'], api=object())
     expect(code == 2 and 'no commit' in buf.getvalue() and H.asked == [], f'a commit that is not here: no verdict, nothing launched: {buf.getvalue()}')
-    H = Hub(**GOOD); H.any_api = True; buf = io.StringIO(); mine = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda: 'THE REAL HUB')
+    H = Hub(**GOOD); buf = io.StringIO(); mine = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda: 'THE REAL HUB')
     try:
         with H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '0'])
     finally:
@@ -233,10 +232,10 @@ def test_polling_until_the_wait_is_over():
         if len(seen) > 4: H.results['repeat-2of2'] = dict(steps=ten('tests/test_new.py'))
         return None if H.results.get(rec['tag'][4:]) == 'running' else rec
     buf = io.StringIO()
-    with patched(H, wait=wait), H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '30'], api=object())
+    with patched(H, wait=wait), H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '30'], api=H.api)
     expect(code == 0 and len(seen) == 6, f'while a job runs and the wait is not over, every part is polled again; it stops at the first full verdict: {code} {len(seen)}')
     H = Hub(**dict(GOOD, **{'repeat-2of2': 'running'})); t0 = time.time(); buf = io.StringIO()
-    with H.on(), patched(g, POLL=0.2), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '1'], api=object())
+    with H.on(), patched(g, POLL=0.2), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '1'], api=H.api)
     expect(code == 3 and 0.9 < time.time() - t0 < 5 and len(H.asked) == 2, f'the wait ends the polling; polling asks about the jobs it has, it never goes through the launcher again: {code} after {time.time() - t0:.1f} s, {len(H.asked)} asks')
 
 
@@ -732,6 +731,13 @@ def test_without_wait_the_gate_polls_for_480_seconds():
     def sleep(s): slept.append(s); now[0] += s
     with H.on(), patched(g, POLL=45), patched(g.time, time=lambda: now[0], sleep=sleep), contextlib.redirect_stdout(io.StringIO()): code = g.main([H.sha], api=H.api)
     expect(code == 3 and sum(slept) == 480, f'{code} {sum(slept)}')
+
+
+def test_every_job_is_asked_about_on_the_hub_given_also_after_again():
+    H = Hub(**dict(GOOD, **{'repeat-1of2': 'broken', 'repeat-r1-1of1': mod()})); seen = []; H.gate()
+    def wait(api, rec, seconds): seen.append((api is H.api, rec['tag'])); return rec
+    with patched(H, wait=wait): code, out = H.gate('--again')
+    expect(code == 0 and all(a for a, _ in seen) and any('-r1-' in t for _, t in seen), f'{code} {seen} {out}')
 
 
 def test_a_resolved_launch_that_never_happened_is_launched():
