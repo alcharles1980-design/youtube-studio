@@ -632,6 +632,22 @@ def test_fewer_runs_than_recorded_is_never_a_pass():
     expect(x.state == 'NONE', f'a result that says ok and holds a step with no answer is no verdict, never PASS: {x.state}')
 
 
+def test_a_job_that_exists_is_never_priced_again():
+    """a price rise after the launch: the jobs that exist are read, not refused (they cost nothing more)"""
+    sha = 'a' * 40; j = dict(check='repeat-1of1', key='k', mode='repeat', flavor='cpu-upgrade', timeout=3600, part={}, key_part={}, image='i', boot='b', round=0)
+    have = dict(items=[f'{sha[:12]}:repeat-1of1'], key='k', job_id='j1', price_h=0.03)
+    api = types.SimpleNamespace(list_jobs_hardware=lambda: [types.SimpleNamespace(name='cpu-upgrade', unit_label='minute', unit_cost_usd=0.03)])
+    ctx = dict(sha=sha, recs={}, refused={}, branch='b', url='u', source='S', jobs={}, failed={}); got = []
+    with patched(paidjob, records=lambda *a: [have]), patched(cc, launch_job=lambda api, o, *a, **k: got.append(a) or dict(tag='t')):
+        expect(g.price_now(api, ctx, j) == (0.03, 0), 'the price of its record, and no estimate of its own')
+        why = g.launch(api, ctx, 'd', [j])
+        expect(why is None and len(got) == 1, f'worst case at today\'s price is $1.80, over the part cap, and the job exists: it is read: {why}')
+    ctx.update(recs={}, refused={})
+    with patched(paidjob, records=lambda *a: [dict(have, job_id=None)]):
+        expect('over the $0.50 a part may cost' in fx.refused(g.launch, api, ctx, 'd', [j]), 'a record with no job is no job: priced and refused')
+    with patched(cc, price_min=lambda api, flavor: None): expect(fx.refused(g.afford, api, 'd', [j]) == '', 'a flavor with no price is left to price_now, and no error here')
+
+
 def test_a_resolved_launch_that_never_happened_is_launched():
     key = paidjob.key_of(cc.KIND, 's', 'c', {}, 'i', 'src', cc.BOOT); rec = dict(tag='a', key=key, state='open', stage=None, created='2026-12-25T10:00:00Z')
     def resolve(api, r): return dict(r, state='closed', stage='NEVER_LAUNCHED')

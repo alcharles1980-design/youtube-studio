@@ -313,6 +313,20 @@ def test_what_judge_and_the_log_reader_say_at_the_edges():
         if had: sys.modules['huggingface_hub'] = had
 
 
+def test_a_lost_run_shows_the_end_of_its_log():
+    expect(cc.log_reds(['YS-RED T ["cut'], 'T')[0][1] == 1, 'a cut red line is a failed test (rc 1), never a stopped one')
+    rec = dict(tag='T', job_id='j', stage='ERROR', state='closed'); lines = [f'line {i:02d}' for i in range(40)]
+    fake = types.SimpleNamespace(hf_hub_download=lambda *a, **k: (_ for _ in ()).throw(NotThere('x')), snapshot_download=None); had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    try:
+        with patched(cc, ROOT=fx.tmp('ys_gate_'), job_log=lambda api, r: lines):
+            try: cc.collect(None, rec, 'c', 's'); said_ = ''
+            except cc.NoVerdict as e: said_ = str(e)
+            expect('line 10' in said_ and 'line 39' in said_ and 'line 09' not in said_, f'the last 30 lines of the log, no more: {said_}')
+    finally:
+        del sys.modules['huggingface_hub']
+        if had: sys.modules['huggingface_hub'] = had
+
+
 def said(fn, *a, **k):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf): code = fn(*a, **k)

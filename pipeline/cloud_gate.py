@@ -124,9 +124,14 @@ def repeat_jobs(api, ctx, files, round_):
     return out
 
 
+def existing(ctx, j):
+    """the records of job j that the hub has made"""
+    return [r for r in paidjob.records(cc.KIND, cc.REPO_VIDEO) if f"{ctx['sha'][:12]}:{j['check']}" in r['items'] and r.get('key') == j['key'] and r.get('job_id') and r.get('price_h') is not None]
+
+
 def price_now(api, ctx, j):
-    """-> (price an hour, estimate) for the launch of job j, read NOW. A job of this run that already exists keeps the price its record was launched at (it is adopted, not paid)."""
-    have = [r for r in paidjob.records(cc.KIND, cc.REPO_VIDEO) if f"{ctx['sha'][:12]}:{j['check']}" in r['items'] and r.get('key') == j['key'] and r.get('job_id') and r.get('price_h') is not None]
+    """-> (price an hour, estimate) for the launch of job j, read NOW. A job that already exists keeps the price its record was launched at (it is adopted, not paid)."""
+    have = existing(ctx, j)
     if have: return have[-1]['price_h'], have[-1].get('est') or 0
     price_h, est, _ = cc.cost_of(api, j['mode'], j['flavor'], j['timeout'])
     return price_h, est
@@ -148,7 +153,7 @@ def launch(api, ctx, letter, jobs):
     ask again, and it keeps the jobs already launched. A second try that was refused leaves the record, so that no later run pays for it without --again."""
     if letter in ctx['refused']: return ctx['refused'][letter]
     todo = [j for j in jobs if j['check'] not in ctx['recs']]
-    afford(api, letter, todo)
+    if any(not existing(ctx, j) for j in todo): afford(api, letter, todo)      # jobs that all exist cost nothing more: a price rise never keeps their results from being read
     for j in todo:
         try:
             price_h, est = price_now(api, ctx, j)
