@@ -336,9 +336,11 @@ def wait(api, rec, seconds):
 
 
 def _missing(e):
-    """the FILE is known not to be in a dataset that could be read: the hub's entry-not-found error (or a class made from it). Any other error, also a 404 for the whole dataset
-    (gone, or a token that cannot read it), means "cannot be fetched now": pending, never "the job left no result"."""
-    return any(c.__name__ in ('EntryNotFoundError', 'RemoteEntryNotFoundError') for c in type(e).__mro__)
+    """the FILE is known not to be in a dataset that could be read: the hub's entry-not-found answer. NOT its LocalEntryNotFoundError, a kind of it that the library raises when
+    the hub could not be asked (503, 500, 429, 403, no connection). That, a 404 for the whole dataset (gone, or a token that cannot read it) and any other error mean "cannot
+    be fetched now": pending, never "the job left no result"."""
+    kinds = {c.__name__ for c in type(e).__mro__}
+    return 'EntryNotFoundError' in kinds and 'LocalEntryNotFoundError' not in kinds
 
 
 # ---------- what a job's end means: ONE place, used by the suite, the test files and the cloud gate ----------

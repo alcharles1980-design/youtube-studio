@@ -329,6 +329,7 @@ def test_how_a_result_is_collected():
         if own is not None: files['T.json'] = own; files['T.log.txt'] = 'own log'
         try: return cc.collect(api, rec, 'c', 's')[0]
         except cc.NoVerdict as e: return e
+    import huggingface_hub.errors as hub_errors      # the real error classes, held before the stand-in takes the library's name
     had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
     try:
         with patched(cc, ROOT=base):
@@ -355,7 +356,13 @@ def test_how_a_result_is_collected():
             class RepositoryNotFoundError(Exception): response = types.SimpleNamespace(status_code=404)      # pass 2, A4: the whole dataset answers 404 (gone, or a token that cannot read it)
             for err, why in ((RepositoryNotFoundError('404 repo'), 'the dataset itself is not found'), (type('HfHubHTTPError', (Exception,), dict(response=types.SimpleNamespace(status_code=404)))('404'), 'a bare 404'), (KeyError('EntryNotFoundError in words only'), 'the words of an error')):
                 e = get(err); expect(isinstance(e, cc.Pending) and 'nothing is launched' in str(e), f'{why}: cannot be fetched now = pending, never "left no result": {e!r}')
-            expect(cc._missing(NotThere('x')) and cc._missing(type('RemoteEntryNotFoundError', (Exception,), {})('x')), 'only the hub\'s entry-not-found error says the file is missing')
+            answered = types.SimpleNamespace(status_code=404, headers={}, request=None)
+            expect(cc._missing(NotThere('x')) and cc._missing(hub_errors.EntryNotFoundError('x')) and cc._missing(hub_errors.RemoteEntryNotFoundError('x', response=answered)), 'only the hub\'s entry-not-found answer says the file is missing')
+            # the real library raises LocalEntryNotFoundError, a KIND of EntryNotFoundError, for every outage: 503, 500, 429, 403, no connection (checked against huggingface_hub 2.8.0 on a local server)
+            for err in (hub_errors.LocalEntryNotFoundError('the hub could not be asked'), type('Later', (hub_errors.LocalEntryNotFoundError,), {})('x'), hub_errors.RepositoryNotFoundError('404', response=answered), ConnectionError('x'), FileNotFoundError('x')):
+                expect(not cc._missing(err), f'{type(err).__name__} does not say the file is missing')
+                e = get(err); expect(isinstance(e, cc.Pending) and 'nothing is launched' in str(e), f'{type(err).__name__}: pending, never "left no result": {e!r}')
+                e = get(other, own=err); expect(isinstance(e, cc.Pending), f'{type(err).__name__} for the run\'s own copy: pending: {e!r}')
             e = get(OSError('503')); expect(isinstance(e, cc.Pending) and e.log == ['L', 'YS-END T'] and 'nothing is launched' in str(e), f'a failed download is pending, with the log: {e!r}')
     finally:
         del sys.modules['huggingface_hub']
