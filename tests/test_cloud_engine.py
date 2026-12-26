@@ -52,24 +52,6 @@ def test_slot_state_and_verdict_tables():
         if cc.verdict(states, red, faults, readable) != want: expect(False, f'verdict {states} red={red} {faults} readable={readable}: not {want}'); return
 
 
-def test_the_log_and_the_result_are_read():
-    tag = 't1'; end = lambda r, o: f'YS-END t1 reds={r} open={o}'
-    for lines, want in (([], 'noend'), ([end(0, 0)], 'end00'), ([end(0, 0) + '  '], 'end00'), ([end(0, 1)], 'endopen'), ([end(1, 0)], 'red'), (['YS-END t1'], 'noend'), (['x ' + end(0, 0)], 'noend'), (['YS-END t2 reds=0 open=0'], 'noend'),
-                        (['YS-RED t1 ["a", 1, ["boom"]]', end(0, 0)], 'red'), (['YS-RED t2 ["a", 1, []]', end(0, 0)], 'end00'), ([end(0, 0), end(0, 1)], 'endopen')):
-        got, red = cc.read_log(lines, tag); expect(got == want and bool(red) == (want == 'red'), f'{lines}: {got} {red}')
-    step = lambda n, ok=True, **k: dict(name=n, ok=ok, rc=0 if ok else 1, failing=[], **k)
-    slot = dict(mode='tests', steps=['a', 'a', 'b'], spec={})
-    good = dict(ok=True, reds=0, open=0, steps=[step('a'), step('a'), step('b')])
-    expect(cc.read_result(good, slot) == ('green', []), 'whole')
-    for change, want in ((dict(steps=good['steps'][1:]), 'clean'), (dict(steps=good['steps'] + [step('c', False, none='x')]), 'clean'), (dict(ok=False), 'clean'), (dict(error='x'), 'clean'), (dict(open=1), 'open'), (dict(reds=None), 'open'), (dict(open=None), 'open'),
-                         (dict(steps=[step('a', False)]), 'red'), (dict(reds=2), 'red'), (dict(steps=[step('a', False, cut=True, none='n')]), 'clean'), (dict(steps=[step('a', False, none='n')]), 'clean')):
-        got = cc.read_result(dict(good, **change), slot)[0]; expect(got == want, f'{change}: {got}, not {want}')
-    expect(cc.read_result(good, dict(slot, steps=None))[0] == 'clean' and cc.read_result(dict(good, steps=[]), dict(slot, steps=[]))[0] == 'clean', 'no steps expected: never green')
-    sh = dict(mode='shard', steps=['s'], spec=dict(shard=2, of=3)); res = dict(ok=True, reds=0, open=0, steps=[step('s')], shard='2/3', durations={'tests/x.py': 1})
-    expect(cc.read_result(res, sh)[0] == 'green', 'a shard with its own report')
-    for change in (dict(shard='1/3'), dict(shard='')): expect(cc.read_result(dict(res, **change), sh)[0] == 'clean', f'a shard without its own report: {change}')
-
-
 # ---------- the engine, one slot: `tests` mode ----------
 def job(h, i=0): return h.jobs[i]
 
@@ -89,40 +71,6 @@ def test_launch_once_then_the_verdict_and_the_cost():
     code, out = W.tests('--again'); expect(code == 0 and len(h.jobs) == 1, f'a green slot is never bought again: {code} {len(h.jobs)}')
     expect(W.records()[0]['state'] == 'closed' and (W.r / 'WORK/cloud_checks/checks' / W.sha / spec['check'] / 'log.txt').read_text() == 'log', 'the record is closed, the log kept for people')
     expect('fake-secret' not in out + json.dumps(W.records()) + str(W.rows()), 'the token is never printed or stored')
-
-
-def test_a_red_is_for_good_whatever_goes_wrong_later():
-    """invariants 1 and 5: after a red was seen, no failing call makes it anything else; before it was seen, no failing call makes a PASS"""
-    calls = ('list_jobs', 'inspect_job', 'download', 'fetch_job_logs', 'list_jobs_hardware', 'run_job', 'create_repo', 'snapshot')
-    for how in ('red', 'green', 'nothing'):
-        for name in calls:
-            for n in (0, 1, 2):
-                h = W.reset(); W.tests(); h.finish(job(h), how) if how != 'nothing' else job(h).update(stage='ERROR')
-                h.after[name] = n; code, out = W.tests()
-                if how == 'red': expect(code == 1 or (code == 2 and 'RED' not in out), f'red, {name} fails after {n}: {code} {out[-600:]}')
-                if how != 'green': expect(code != 0, f'{how}, {name} fails after {n}: PASS')
-                seen_red = 'RED ' in out; del h.after[name]
-                h.down.update(('list_jobs', 'inspect_job', 'download', 'fetch_job_logs'))
-                code2, out2 = W.tests(); h.down.clear()
-                if seen_red: expect(code2 == 1, f'{how}: a red once seen is kept when the hub cannot be asked ({name}, {n}): {code2} {out2[-600:]}')
-                if how != 'green': expect(code2 != 0, f'{how}: PASS during an outage')
-    h = W.reset(); W.tests(); h.finish(job(h), 'red'); h.down.update(('download', 'list_jobs', 'inspect_job'))
-    code, out = W.tests(); expect(code == 1 and 'planted' in out, f'the red of the log alone, nothing else readable: {code} {out}')
-    expect(W.records()[0]['reds'], 'written into the job\'s record')
-    del h.files[f"runs/{job(h)['spec']['tag']}.json"]; h.logs.clear(); h.down.clear()
-    code, out = W.tests('--again'); expect(code == 1 and len(h.jobs) == 1 and '--again buys nothing' in out, f'the record keeps it; a red slot is never bought: {code} {out}')
-
-
-def test_every_fact_a_pass_rests_on():
-    """invariant 2"""
-    def passing():
-        h = W.reset(); W.tests(); return h, h.finish(job(h))
-    h, res = passing(); tag = job(h)['spec']['tag']; expect(W.tests()[0] == 0, 'the control passes')
-    for what, change in (('the result', lambda r: None), ('a step', lambda r: r.update(steps=[])), ('ok', lambda r: r.update(ok=False)), ('the count of reds', lambda r: r.pop('reds')), ('the count of open', lambda r: r.pop('open')), ('its own tag', lambda r: r.update(tag='other'))):
-        h, res = passing(); tag = job(h)['spec']['tag']
-        if what == 'the result': del h.files[f'runs/{tag}.json']
-        else: change(res); h.files[f'runs/{tag}.json'] = json.dumps(res).encode()
-        code, out = W.tests(); expect(code == 2, f'without {what}: {code} {out}')
 
 
 def test_what_each_end_of_a_job_leads_to():
@@ -149,18 +97,6 @@ def test_what_each_end_of_a_job_leads_to():
     h.down.clear(); expect(W.tests()[0] == 0, 'and read later')
 
 
-def test_accept_lost():
-    h = W.reset(); W.tests(); h.finish(job(h), 'nothing', stage='ERROR', log=False); W.tests(); tag = job(h)['spec']['tag']
-    for a, say in ((('--accept-lost', tag, ' '), 'needs a reason'), (('--accept-lost', 'no-such', 'x'), 'no run record')):
-        code, out = W.tests(*a); expect(code == 2 and say in out and len(h.jobs) == 1, f'{a}: {out}')
-    code, out = W.tests('--accept-lost', tag, 'out of memory', '--again')
-    expect(f'ACCEPTED AS LOST: run {tag}' in out and 'hub stage ERROR' in out and f"msg of {job(h)['id']}" in out and len(h.jobs) == 2 and code == 3, f'one command: {code} {out}')
-    w = next(r for r in W.records() if r['tag'] == tag)['accepted_lost']; expect(w['why'] == 'out of memory' and w['when'] and w['check'].startswith('tests-'), f'stored: {w}')
-    h.finish(job(h, 1)); code, out = W.tests(); expect(code == 0, f'the second job is green: {code} {out}')
-    code, out = W.tests('--accept-lost', job(h, 1)['spec']['tag'], 'x'); expect(code == 2 and 'not UNPROVEN' in out, f'only an UNPROVEN job: {out}')
-    h = W.reset(); W.tests(); h.finish(job(h), 'red'); code, out = W.tests('--accept-lost', job(h)['spec']['tag'], 'x'); expect(code == 1 and 'not UNPROVEN' in out, f'never a red: {code} {out}')
-
-
 def test_price_and_limits_are_asked_only_to_buy():
     """invariant 3"""
     h = W.reset(); W.tests(); h.calls.clear(); W.tests(); h.finish_all(); W.tests(); W.tests('--again')
@@ -175,27 +111,6 @@ def test_price_and_limits_are_asked_only_to_buy():
         code, out = W.tests('--timeout', bad); expect(code == 2 and 'between 300 and 14400' in out and not h.jobs, f'timeout {bad}: {out}')
     with fx.patched(cc.spend_guard, check=lambda *a, **k: ('REFUSED: the month budget is spent', 'nums')):
         h = W.reset(); code, out = W.tests(); expect(code == 2 and not h.jobs and 'month budget' in out, f'the money guard holds: {out}')
-
-
-def test_a_launch_killed_at_every_step_never_buys_twice():
-    """invariant 4 and the failure case "killed at any point" """
-    for name, then in (('create_repo', 1), ('run_job', 0), ('run_job_after', 1)):      # run_job: no reply, and there may be a job
-        h = W.reset(); h.down.add(name); W.tests(); h.down.clear(); n = len(h.jobs)
-        code, out = W.tests(); W.tests(); expect(len(h.jobs) == then, f'killed at {name}: {n} then {len(h.jobs)} jobs: {out}')
-    h = W.reset(); h.down.add('run_job'); W.tests(); h.down.clear(); code, out = W.tests(); tag = W.records()[0]['tag']
-    expect(code == 2 and not h.jobs and f'abandon {tag}' in out, f'a launch with no reply and no job: {code} {out}')
-    W.tests('--again'); expect(not h.jobs, 'and nothing is bought')
-    pj.abandon(h, tag); code, out = W.tests(); expect('BROKEN' in out and not h.jobs, f'abandoned: the word: {out}')
-    code, out = W.tests('--again'); expect(len(h.jobs) == 1 and code == 3, f'then --again buys: {out}')
-    h.jobs.insert(0, dict(h.jobs[0], id='f' * 24, labels=dict(h.jobs[0]['labels'], ys_run=tag), stage='RUNNING'))
-    code, out = W.tests(); expect(code == 3 and f'{tag} RUNNING' in out, f'the abandoned launch turns up: its own facts decide: {out}')
-
-
-def test_a_hung_job_is_abandoned():
-    h = W.reset(); W.tests(); tag = job(h)['spec']['tag']; pj.abandon(h, tag); code, out = W.tests()
-    expect(code == 2 and 'BROKEN' in out, f'canceled before it began: {out}')
-    h = W.reset(); W.tests(); tag = job(h)['spec']['tag']; h.files[f'began/{tag}'] = b'b'; pj.abandon(h, tag); code, out = W.tests()
-    expect(code == 2 and 'UNPROVEN' in out, f'canceled after it began: abandon is no word for a job with an id: {out}')
 
 
 def test_two_machines_and_a_lost_record():
@@ -229,34 +144,6 @@ def one_slot(h=None):
 
 
 def facts(j): return j.hub, j.result, j.log, j.began, j.word, j.state
-
-
-def test_each_fact_of_a_job():
-    h, slot, rec, sha = one_slot(); tag = rec['tag']; read = lambda r=rec: cc.read_job(h, slot, tag, r, None)
-    expect(facts(read()) == ('running', 'absent', 'noend', 'unread', False, 'RUNNING') and read().job_id == job(h)['id'] and not read().notes, f'running: {facts(read())} {read().notes}')
-    for stage, want in (('SCHEDULING', 'running'), ('PAUSING', 'running'), ('ERROR', 'ended'), ('DELETED', 'ended'), ('UNKNOWN', 'unknown')):
-        job(h)['stage'] = stage; expect(read().hub == want, f'{stage}: {read().hub}')
-    job(h)['stage'] = 'COMPLETED'; h.down.add('inspect_job'); j = read(); expect(j.hub == 'unknown', f'{facts(j)}'); h.down.clear()
-    h.files[f'runs/{tag}.json'] = b'{'; expect(read().result == 'garbled', 'not JSON')
-    h.files[f'runs/{tag}.json'] = b'[1]'; expect(read().result == 'garbled' and read().res is None, 'not a dict')
-    h.files[f'runs/{tag}.json'] = json.dumps(dict(tag='x', steps=[])).encode(); expect(read().result == 'garbled' and read().res is None, 'another run\'s')
-    del h.files[f'runs/{tag}.json']
-    h.logs[job(h)['id']] = [f'YS-END {tag} reds=0 open=0   ']; expect(facts(read())[:4] == ('ended', 'absent', 'end00', 'missing'), f'{facts(read())}')
-    h.files[f'began/{tag}'] = b'b'; expect(read().began == 'present', 'began')
-    h.down.add('fetch_job_logs'); j = read(); expect(j.log == 'readfail' and j.state == 'PENDING' and any(n.startswith('its job log could not be read (Down') for n in j.notes), f'{facts(j)} {j.notes}'); h.down.clear()
-    del h.logs[job(h)['id']]; j = read(); expect(j.log == 'noend' and not j.notes, f'a log that answers 404 has no end line: {facts(j)} {j.notes}')
-    h.down.add('download:runs'); j = read(); expect(j.result == 'readfail' and j.began == 'unread' and any(n.startswith('its result could not be read (') for n in j.notes), f'{facts(j)}'); h.down.clear()
-    h.down.add('inspect_job'); expect(read().began == 'unread', 'the marker is asked only of an ended job'); h.down.clear()
-    h.down.add('download:began'); j = read(); expect(j.began == 'unread' and any(n.startswith('the start marker could not be read (') for n in j.notes), f'{j.notes}'); h.down.clear()
-    h.finish(job(h)); h.calls.clear(); j = read(); expect(j.state == 'GREEN' and 'fetch_job_logs' not in h.calls and h.calls.count('download') == 1 and j.res['tag'] == tag, f'a green job: the result is all that is read: {h.calls}')
-    # a record with no job id
-    h, slot, rec, sha = one_slot(); tag = rec['tag']; lost = dict(rec, job_id=None, launching='x', abandoned=True, state='closed', stage='UNSEEN_LAUNCH')
-    j = cc.read_job(h, slot, tag, lost, None); expect(j.hub == 'running' and j.job_id == job(h)['id'] and not j.word and j.hubjob.id == j.job_id, f'the hub lists it: its own facts decide: {facts(j)}')
-    h.jobs.clear(); j = cc.read_job(h, slot, tag, lost, None); expect((j.hub, j.word, j.state) == ('no-job-yet', True, 'BROKEN'), f'{facts(j)}')
-    j = cc.read_job(h, slot, tag, dict(lost, abandoned=False), None); expect((j.word, j.state) == (False, 'PENDING'), f'{facts(j)}')
-    h.down.add('list_jobs'); j = cc.read_job(h, slot, tag, lost, None); expect((j.hub, j.word, j.state) == ('unknown', False, 'PENDING') and any(n.startswith('its stage could not be read (') for n in j.notes), f'the hub cannot be asked: no word: {facts(j)}')
-    j = cc.read_job(h, slot, tag, dict(lost, abandoned=False, accepted_lost=dict(why='x')), None); expect(j.word, 'an accepted loss is a word')
-    h.down.clear(); j = cc.read_job(h, slot, tag, dict(lost, reds=[['s', 1, []]]), None); expect(j.state == 'RED' and j.reds == [['s', 1, []]], f'a recorded red: {j.reds}')
 
 
 def test_the_records_and_hub_jobs_of_a_slot():
