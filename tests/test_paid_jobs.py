@@ -408,7 +408,7 @@ def test_fake_launches_never_meet_the_machines_lock():
 
 
 def test_a_gone_job_is_decided_by_the_status_code_never_by_words():
-    """pass 2, C3: the hub's error text holds the url with the job id and a request id, so '404' can stand in any 503. Only HTTP status 404 means the job is gone."""
+    """hf_rev2_C3: the hub's error text holds the url with the job id and a request id, so '404' can stand in any 503. Only HTTP status 404 means the job is gone."""
     sys.path.insert(0, str(ROOT / 'pipeline'))
     import paidjob as P
     def err(status, text):

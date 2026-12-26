@@ -134,7 +134,7 @@ def test_a_red_run_seen_in_a_job_log_stays():
 
 
 def test_a_log_counts_only_when_it_is_whole():
-    """pass 2, C2: the hub's log call returns what has arrived and raises nothing when the stream pauses. A log with no end line is not known to be whole: its red lines count,
+    """hf_rev2_C2: the hub's log call returns what has arrived and raises nothing when the stream pauses. A log with no end line is not known to be whole: its red lines count,
     the absence of one does not, and nothing is paid for until a later read agrees (or the end line arrives)."""
     base = fx.tmp('ys_gate_'); now = [1000.0]; reads = []
     api = types.SimpleNamespace(fetch_job_logs=lambda job_id: reads[-1])
@@ -164,7 +164,7 @@ def test_a_log_counts_only_when_it_is_whole():
 
 
 def test_every_state_of_a_run_has_one_answer():
-    """pass 2, C1: record state x (plain, --again) -> exactly one of wait / collect / relaunch allowed (only with --again) / final. Nothing stays 'pending' for good."""
+    """hf_rev2_C1: record state x (plain, --again) -> exactly one of wait / collect / relaunch allowed (only with --again) / final. Nothing stays 'pending' for good."""
     ok = good()['repeat-1of2']; end = lambda c: ['x', 'YS-END run-' + c]
     #        name                              result      stage            job id  log                       plain -> (exit, launched again)   --again -> (exit, launched again)
     rows = (('still running',                  'running',  'RUNNING',       True,   None,                     (3, False),                        (3, False)),
@@ -475,7 +475,7 @@ def test_how_a_result_is_collected():
             for bad in ('{', '[1]', json.dumps(dict(tag='OTHER')), '{"x": 1}'):
                 e = get(other, own=bad); expect(isinstance(e, cc.Lost) and e.result == cc.UNREADABLE, f'an own copy that cannot be read, or is not this run\'s ({bad}): unreadable: {e!r}')
             r = get(mine_, own=other); expect(isinstance(r, dict) and r['tag'] == 'T' and 'T.json' not in asked, f'result.json is this run\'s: the own copy is not asked for: {asked}')
-            class RepositoryNotFoundError(Exception): response = types.SimpleNamespace(status_code=404)      # pass 2, A4: the whole dataset answers 404 (gone, or a token that cannot read it)
+            class RepositoryNotFoundError(Exception): response = types.SimpleNamespace(status_code=404)      # hf_rev2_A4: the whole dataset answers 404 (gone, or a token that cannot read it)
             for err, why in ((RepositoryNotFoundError('404 repo'), 'the dataset itself is not found'), (type('HfHubHTTPError', (Exception,), dict(response=types.SimpleNamespace(status_code=404)))('404'), 'a bare 404'), (KeyError('EntryNotFoundError in words only'), 'the words of an error')):
                 e = get(err); expect(isinstance(e, cc.Pending) and 'nothing is launched' in str(e), f'{why}: cannot be fetched now = pending, never "left no result": {e!r}')
             answered = types.SimpleNamespace(status_code=404, headers={}, request=None)

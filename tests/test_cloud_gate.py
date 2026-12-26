@@ -514,7 +514,7 @@ def test_again_waits_for_a_launch_that_failed_and_names_no_end_when_nothing_is_l
 
 
 def test_the_price_is_read_when_a_job_is_launched():
-    """pass 2, A1: what a job costs is asked at LAUNCH, for every kind of job; a price seen at planning (the hub's list, or the fallback table while the list was down) is never
+    """hf_rev2_A1: what a job costs is asked at LAUNCH, for every kind of job; a price seen at planning (the hub's list, or the fallback table while the list was down) is never
     the price of a later launch, of the cap or of the booked estimate."""
     def planned_then(price_then, price_now_, stale=None):
         H = Hub(**GOOD); H.price = price_then
