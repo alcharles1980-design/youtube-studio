@@ -2898,14 +2898,122 @@ def test_no_failed_call_books_a_tail_job_at_the_worst_case():
         assert rc == 1 and not W.rows('ACTUAL') and paidjob.find(tag=first)['state'] == 'open' and 'logged' not in said_, (rc, said_)
 
 
-if __name__ == '__main__':
-    if sys.argv[1:2] == ['hook-table']: hook_table(); sys.exit(0)
-    if sys.argv[1:2] == ['types-table']: sys.exit(types_table(*map(int, sys.argv[2:4])))
+def test_a_cancelled_job_is_booked_by_what_the_hub_shows_of_it_never_always_at_the_worst_case():
+    """sweep after practice pass 2 (class: a cancelled job booked at the worst case): the hub gives a CANCELED job no durations and no end time, so EVERY cancelled job was booked at price x timeout.
+    The table: the answer's shape x the kind of job x the path that books it."""
+    import datetime
+    utc = datetime.timezone.utc; now = datetime.datetime.now(utc); ago = lambda s: now - datetime.timedelta(seconds=s); PRICE, TIMEOUT = 0.6, 3600; WORST = round(TIMEOUT / 3600 * PRICE, 4)
+    job = lambda stage, **k: types.SimpleNamespace(id='j1', labels={}, status=types.SimpleNamespace(stage=stage), **k)
+    shapes = (      # name, the hub's answer, the least and the most that may be booked, words the row must carry
+        ('cancelled before it got a machine', lambda: job('CANCELED', created_at=ago(600), started_at=None, finished_at=None, durations=None), 0, 0, 'cancelled before it got a machine'),
+        ('cancelled 3 minutes after its start', lambda: job('CANCELED', created_at=ago(200), started_at=ago(180), finished_at=None, durations=None), 0.03, 0.0305, 'at most'),
+        ('cancelled, its start without a time zone', lambda: job('CANCELED', created_at=ago(200), started_at=ago(180).replace(tzinfo=None), finished_at=None, durations=None), 0.03, 0.0305, 'at most'),
+        ('cancelled, started longer ago than its timeout', lambda: job('CANCELED', created_at=ago(9000), started_at=ago(8000), finished_at=None, durations=None), WORST, WORST, 'at most'),
+        ('cancelled, a start in the future', lambda: job('CANCELED', created_at=ago(10), started_at=ago(-500), finished_at=None, durations=None), 0, 0, 'at most'),
+        ('cancelled, the hub gives its running time', lambda: job('CANCELED', created_at=ago(600), started_at=ago(500), finished_at=None, durations=types.SimpleNamespace(running_secs=120)), 0.02, 0.02, '2.0 min,'),
+        ('cancelled, start and end given', lambda: job('CANCELED', created_at=ago(600), started_at=ago(500), finished_at=ago(440), durations=None), 0.01, 0.01, '1.0 min,'),
+        ('cancelled, an answer with no creation time (not a whole answer)', lambda: job('CANCELED', started_at=None, finished_at=None, durations=None), WORST, WORST, 'charged at the worst case'),
+        ('cancelled, a start that is not a time', lambda: job('CANCELED', created_at=ago(600), started_at='yesterday', finished_at=None, durations=None), WORST, WORST, 'charged at the worst case'),
+        ('failed, nothing about its time', lambda: job('ERROR', created_at=ago(600), started_at=None, finished_at=None, durations=None), WORST, WORST, 'charged at the worst case'),
+        ('completed, nothing about its time', lambda: job('COMPLETED', created_at=ago(600), started_at=None, finished_at=None, durations=None), WORST, WORST, 'charged at the worst case'))
+    for name, answer, least, most, words in shapes:
+        for kind in ('tail', 'check', 'pictures'):
+            for path in ('abandon', 'abandon --cancel', 'reconcile', 'resolve', 'closed without its row'):
+                with World() as W:
+                    api = types.SimpleNamespace(inspect_job=lambda job_id: answer(), cancel_job=lambda job_id: None, list_jobs=lambda **k: [])
+                    rec = dict(tag='run1', key='k1', kind=kind, video='2026-01-01-x', items=['k1'], flavor='cpu-upgrade', price_h=PRICE, timeout=TIMEOUT, est=0.05, worst=WORST, created=paidjob.now_utc(), state='open', branch='b',
+                               root=None, job_id='j1', stage='RUNNING', launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=True, approved_by=None)
+                    if path == 'closed without its row': rec.update(state='closed', stage=answer().status.stage)
+                    paidjob.save(rec)
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        if path.startswith('abandon'): paidjob.abandon(api, 'run1', cancel=path.endswith('--cancel'))
+                        elif path == 'resolve': paidjob.resolve(api, rec)
+                        else: paidjob.reconcile(api)
+                    rows, r = W.rows('ACTUAL'), paidjob.find(tag='run1'); where = (name, kind, path, rows, r.get('actual_usd'))
+                    assert len(rows) == 1 and r['actual_written'], ('booked once', where)
+                    assert least <= r['actual_usd'] <= most, ('the amount', least, most, where)
+                    assert words in rows[0] and float(rows[0].rsplit(',', 2)[1]) == r['actual_usd'], ('the row says how the amount was found, and holds the amount of the record', words, where)
+                    with contextlib.redirect_stdout(io.StringIO()): paidjob.reconcile(api); paidjob.abandon(api, 'run1', cancel=True)
+                    assert len(W.rows('ACTUAL')) == 1 and paidjob.find(tag='run1')['actual_usd'] == r['actual_usd'], ('never booked a second time', where)
+    assert paidjob.running_minutes(job('CANCELED', created_at=ago(200), started_at=None, finished_at=None, durations=None)) is None, 'the cloud film reads this one too and books its own rows: it is not changed here'
+    for bad in (None, 'an hour', float('nan'), True, -1):
+        assert paidjob.cancelled_minutes(job('CANCELED', created_at=ago(200), started_at=ago(180), finished_at=None, durations=None), bad) == (None, ''), ('a bound needs a limit that is an amount', bad)
+
+
+def slices(names, k):
+    """the test names in k slices, every name in exactly one: the file's tests run side by side, one process a slice (25 Dec 2026: at 483 s and growing on GitHub, the file ran past the 600 s a
+    test file may take and turned six runs of this change red). Round robin over the sorted names."""
+    names = sorted(names); return [names[i::k] for i in range(k)]
+
+
+def jobs():
+    """how many slices: one a CPU, four at most (YS_TEST_JOBS=1 runs them in one process, as before)"""
+    try: n = int(os.environ.get('YS_TEST_JOBS') or 0)
+    except ValueError: n = 0
+    return max(1, min(n or (os.cpu_count() or 1), 4))
+
+
+def run_names(names):
     fails = []
-    for n, f in sorted((n, f) for n, f in globals().items() if n.startswith('test_') and callable(f)):
-        before = set(os.listdir(T._BASE))
-        try: f(); print('ok', n)
+    for n in names:
+        before = set(os.listdir(T._BASE)); t0 = time.time()
+        try: globals()[n](); print(f'ok {n} ({time.time() - t0:.1f} s)', flush=True)
         except Exception as e: fails.append(f'{n}: {type(e).__name__}: {str(e)[:1500]}')
         finally:      # each test's films go when it ends: together they passed the 1500 MB a test may keep (suite of 8740f950)
             for x in set(os.listdir(T._BASE)) - before: shutil.rmtree(os.path.join(T._BASE, x), ignore_errors=True)
-    print('\n'.join(fails) if fails else 'cloud tail test: all good'); sys.exit(1 if fails else 0)
+    return fails
+
+
+def verdict(names, outs):
+    """the slices' outputs -> the lines that fail the file: a test's own failure, a slice that died, a test that ran in no slice or in two"""
+    fails, ran = [], []
+    for i, (rc, out) in enumerate(outs):
+        lines = out.splitlines(); ran += [l.split()[1] for l in lines if l.startswith('ok ')] + [l[5:].split(':')[0] for l in lines if l.startswith('FAIL ')]
+        fails += [l[5:] for l in lines if l.startswith('FAIL ')]
+        if rc != (1 if any(l.startswith('FAIL ') for l in lines) else 0) or 'SLICE END' not in lines: fails.append(f'slice {i} ended with exit {rc} and no proper end: {out[-1500:]}')
+    fails += [f'{n}: ran in no slice' for n in names if n not in ran] + [f'{n}: ran {ran.count(n)} times' for n in sorted(set(ran)) if ran.count(n) > 1 or n not in names]
+    return fails
+
+
+def main(argv):
+    names = sorted(n for n, f in globals().items() if n.startswith('test_') and callable(f))
+    if argv[:1] == ['--slice']:
+        i, k = map(int, argv[1].split('/')); fails = run_names(slices(names, k)[i])
+        for f in fails: print('FAIL ' + f.replace('\n', ' | '))
+        print('SLICE END', flush=True); return 1 if fails else 0
+    k = jobs()
+    if k == 1: fails = run_names(names)
+    else:
+        env = {a: b for a, b in os.environ.items() if a not in ('YS_WORK_REGISTRY', 'YS_HEAVY_LOCK')}      # this process made those two for itself (test_cloud_render.py): each slice makes its own
+        ps = [subprocess.Popen([sys.executable, '-B', os.path.abspath(__file__), '--slice', f'{i}/{k}'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env) for i in range(k)]
+        outs = [(lambda o: (p.returncode, o))(p.communicate()[0]) for p in ps]
+        for _, o in outs: print('\n'.join(l for l in o.splitlines() if l.startswith('ok ')))
+        fails = verdict(names, outs)
+    print('\n'.join(fails) if fails else 'cloud tail test: all good'); return 1 if fails else 0
+
+
+def test_every_test_of_this_file_runs_in_exactly_one_slice_and_a_dead_slice_fails_the_file():
+    names = sorted(n for n, f in globals().items() if n.startswith('test_') and callable(f)); mk = globals().get('slices')
+    assert callable(mk), 'the file runs its tests one after the other in one process: 483 s on GitHub at f1886eda, past the 600 s limit since 1744e6a9'
+    for k in range(1, 9):
+        parts = mk(names, k); flat = [n for part in parts for n in part]
+        assert len(parts) == k and sorted(flat) == names, (k, 'a test in no slice, or in two')
+    with Patched((os, 'environ', dict(os.environ, YS_TEST_JOBS='1'))): assert jobs() == 1
+    with Patched((os, 'environ', dict(os.environ, YS_TEST_JOBS='99'))): assert jobs() == 4
+    with Patched((os, 'environ', dict(os.environ, YS_TEST_JOBS='x'))): assert 1 <= jobs() <= 4
+    two = ['test_a', 'test_b']; good = [(0, 'ok test_a (0.1 s)\nSLICE END\n'), (0, 'ok test_b (0.1 s)\nSLICE END\n')]
+    assert verdict(two, good) == []
+    for what, outs, word in (('a slice killed before its end', [good[0], (-9, 'ok test_b (0.1 s)\n')], 'no proper end'),
+                             ('a slice that died at once', [good[0], (1, 'Traceback (most recent call last):\n')], 'ran in no slice'),
+                             ('a failed test', [good[0], (1, 'FAIL test_b: AssertionError: x\nSLICE END\n')], 'test_b: AssertionError'),
+                             ('exit 0 with a failed test', [good[0], (0, 'FAIL test_b: AssertionError: x\nSLICE END\n')], 'no proper end'),
+                             ('exit 1 with no failed test', [good[0], (1, 'ok test_b (0.1 s)\nSLICE END\n')], 'no proper end'),
+                             ('a test that ran twice', [good[0], (0, 'ok test_a (0.1 s)\nok test_b (0.1 s)\nSLICE END\n')], 'test_a: ran 2 times'),
+                             ('a test left out', [good[0], (0, 'SLICE END\n')], 'test_b: ran in no slice')):
+        assert any(word in f for f in verdict(two, outs)), (what, verdict(two, outs))
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['hook-table']: hook_table(); sys.exit(0)
+    if sys.argv[1:2] == ['types-table']: sys.exit(types_table(*map(int, sys.argv[2:4])))
+    sys.exit(main(sys.argv[1:]))

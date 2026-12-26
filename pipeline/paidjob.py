@@ -78,6 +78,19 @@ def running_minutes(j):
     return round(s / 60, 2) if s is not None else None
 
 
+def cancelled_minutes(j, limit_s):
+    """for a job whose running time the hub does not give -> (minutes or None, a note for the cost row). The hub gives a CANCELED job no `durations` and no `finished_at` (37 of 37
+    cancelled jobs on our account, 25 Dec 2026), so every cancelled job used to be booked at its worst case. Cancelled with no `started_at` on a whole answer (it has `created_at`):
+    it never got a machine, 0 minutes. Cancelled after its start: at most the time from its start to now, never more than `limit_s` (its timeout). Anything else: None (the worst case)."""
+    t0 = getattr(j, 'started_at', None)
+    if stage_of(j) != 'CANCELED' or not isinstance(getattr(j, 'created_at', None), datetime.datetime): return None, ''
+    if t0 is None: return 0.0, ', cancelled before it got a machine'
+    if not isinstance(t0, datetime.datetime) or not _money(limit_s): return None, ''
+    if t0.tzinfo is None: t0 = t0.replace(tzinfo=datetime.timezone.utc)
+    s = min(max(0.0, (datetime.datetime.now(datetime.timezone.utc) - t0).total_seconds()), float(limit_s))
+    return round(s / 60, 2), ', at most: cancelled, and the hub gives a cancelled job no end time'
+
+
 def _is_404(e): return getattr(getattr(e, 'response', None), 'status_code', None) == 404      # the status code only: a job id or a request id may hold '404', and a job wrongly taken for gone is paid for twice
 
 
@@ -302,15 +315,17 @@ def never_launched(rec, why):
 def write_actual(api, rec, stage):
     """the ACTUAL row, once. Unknown running time: charged at the worst case."""
     if rec.get('actual_written'): return
-    mins = None
-    try: mins = running_minutes(api.inspect_job(job_id=rec['job_id']))
+    mins, note = None, ''
+    try:
+        job = api.inspect_job(job_id=rec['job_id']); mins = running_minutes(job)
+        if mins is None: mins, note = cancelled_minutes(job, rec.get('timeout'))
     except Exception as e:      # ODD_ANSWER_KINDS: a failed call, or a 404 before the job's time is up, books nothing: a worst-case row cannot be taken back
         if rec.get('kind') in ODD_ANSWER_KINDS and not (_is_404(e) and time_up(rec)):
             print(f"run {rec['tag']}: its cost is not booked yet: the hub gave no answer about job {rec['job_id']} ({type(e).__name__}). python3 pipeline/paidjob.py reconcile books it later."); return
     known = _money(mins) and _money(rec.get('price_h'))      # a running time or a price that is not a plain amount (the hub's answer, an older record): the worst case, never a raw error or a NaN row
     usd = round(mins / 60 * rec['price_h'] if known else rec['worst'], 4)
     if not known: mins = None
-    _row(rec, 'ACTUAL', f"{stage}, {mins} min{'' if mins is not None else ', charged at the worst case'}, job {rec['job_id']}", actual=usd)
+    _row(rec, 'ACTUAL', f"{stage}, {mins} min{note if mins is not None else ', charged at the worst case'}, job {rec['job_id']}", actual=usd)
     rec.update(actual_written=True, actual_usd=usd, minutes=mins); save(rec)
 
 
