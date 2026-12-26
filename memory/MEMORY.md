@@ -128,6 +128,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-25 · The money guard lets only pipeline/cloud_checks.py book on repo-checks, so a scratch mutation launcher is refused there: never relabel a launcher to get past it; run the guard table through safe_run until cloud_checks has a mutation mode (learning/PROBLEMS.md P47) _(ops/push-fast)_
 - 2026-12-25 · a fallback that is weaker than the check, taken in silence, is a fail-open: a hook refuses what it cannot do, and each guard is tested by the words of its own refusal _(ops/push-fast, claude-sonnet-5-6)_
 - 2026-12-25 · a new test is run once before it is pushed: an unrun test cost a round of 10 paid runs (the files it planted were untracked, which the scan does not read) _(ops/push-fast, claude-sonnet-5-6)_
+- 2026-12-25 · A hand-off that says 'waiting for GitHub' while the last six runs of the branch are red hides the cause: read the failed job's log first (P85). _(ops/tail-fast, unknown)_
+- 2026-12-25 · The Hugging Face hub gives a CANCELED job no durations and no finished_at: a cost derived from them alone is always the worst case (P86). _(ops/tail-fast, unknown)_
+- 2026-12-25 · About one cloud check job in ten hung in apt's setup (debconf lines, no test run) and ran until cancelled. _(ops/tail-fast, unknown)_
+- 2026-12-25 · Review reports kept only in the workspace are lost with it: tail_practice2A.md and tail_practice2B.md were not in the hand-off archive, so fix_rounds.py cannot log the findings their Fixes trailer names. _(ops/tail-fast, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
