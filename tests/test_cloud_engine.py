@@ -604,6 +604,7 @@ def test_the_suite_by_hand_and_pictures():
     expect(job(h)['labels']['video'] == '2026-01-01-case' and job(h)['image'] == cc.IMAGE, f'{job(h)["labels"]}')
     res = h.finish(job(h), change=lambda r: r.update(pack=['pack/map.md'])); tag = job(h)['spec']['tag']; d = job(h)['spec']['dir']
     h.files[f'{d}/pack/map.md'] = b'map'; h.files[f'{d}/pack/old.jpg'] = b'old'
+    (W.r / 'WORK/cloud_checks' / d / 'pack').mkdir(parents=True, exist_ok=True); (W.r / 'WORK/cloud_checks' / d / 'pack/stale.jpg').write_bytes(b'left by an earlier run')
     code, out = W.run(cc, 'pictures', 'content/2026-01-01-case'); folder = W.r / 'WORK/cloud_checks' / d / 'pack'
     expect(code == 0 and [p.name for p in folder.iterdir()] == ['map.md'], f'only this run\'s pictures: {code} {out}')
     code, out = W.run(cc, 'tests', 'tests/none.py'); expect(code == 2 and 'not a test file' in out, out)
@@ -620,9 +621,16 @@ def test_missing_shards_blank_amounts_and_red_counts():
 
 def test_booking_leaves_nothing_behind_and_no_note():
     h, slot, rec, sha = one_slot(); seen = cc.observe(h, sha, [slot]); j = seen[slot['check']].jobs[0]
-    expect(W.records()[0]['state'] == 'open' and j.rec['state'] == 'open', 'a running job keeps its run open')
+    expect(W.records()[0]['state'] == 'open' and j.rec['state'] == 'open' and not j.notes, f'a running job keeps its run open and nothing is tried on it: {j.notes}')
     h.finish(job(h), 'red'); j = cc.observe(h, sha, [slot])[slot['check']].jobs[0]
     expect(not j.notes and j.rec['state'] == 'closed', f'the red is written, the booked record is what is handed on: {j.notes} {j.rec}')
+    for how in ('observe alone', 'booking alone'):
+        h, slot, rec, sha = one_slot(); h.finish(job(h), 'red')
+        if how == 'observe alone':
+            with fx.patched(cc, book=lambda *a: None): cc.observe(h, sha, [slot])
+        else:
+            shutil.rmtree(W.r / '.git/ys_paid_runs'); cc.observe(h, sha, [slot])
+        expect(W.records()[0]['reds'], f'{how}: one pass writes the red into the record: {W.records()}')
     h, slot, rec, sha = one_slot(); h.jobs.clear(); lost = dict(rec, job_id=None, launching=None, abandoned=True, state='closed', stage='UNSEEN_LAUNCH'); pj.save(lost)
     j = cc.read_job(h, slot, rec['tag'], lost, None); cc.book(h, slot, sha, j); expect(not j.notes, f'no job to adopt: {j.notes}')
 
@@ -645,10 +653,10 @@ def test_again_after_a_completed_job_whose_result_is_unreadable():
 
 def test_a_shard_bought_twice_is_added_up_from_its_green_job():
     go = lambda *a: W.run(cc, 'suite', '--shards', '4', *a)
-    h = W.reset(); go(); h.finish(job(h), 'setup')
-    for x in h.jobs[1:]: h.finish(x, change=lambda r: r['durations'].clear())      # no test file is reported run
-    go('--again'); h.finish(job(h, 4)); code, out = go()
-    expect(len(h.jobs) == 5 and code == 2 and 'do not add up' in out, f'the green job of each slot is added up: {code} {out}')
+    h = W.reset(); go()
+    for x in h.jobs[:3]: h.finish(x)
+    h.finish(job(h, 3), 'setup', change=lambda r: r['durations'].clear()); go('--again'); h.finish(job(h, 4)); code, out = go()
+    expect(len(h.jobs) == 5 and code == 0 and 'do not add up' not in out, f'the green job of each slot is added up, not its first: {code} {out}')
 
 
 def test_a_crash_prints_every_recorded_red():
