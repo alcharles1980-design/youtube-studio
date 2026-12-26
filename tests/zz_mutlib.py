@@ -144,5 +144,5 @@ def one(job):
 def run(shard, of):
     jobs = list(enumerate(mutants()))
     print('MUTANTS', len(jobs), flush=True)
-    with ThreadPoolExecutor(os.cpu_count() or 2) as p: list(p.map(one, jobs[shard::of]))
+    with ThreadPoolExecutor(8 if (os.cpu_count() or 2) > 4 else 2) as p: list(p.map(one, jobs[shard::of]))
     print('SHARD DONE', shard)
