@@ -2940,10 +2940,38 @@ def test_a_cancelled_job_is_booked_by_what_the_hub_shows_of_it_never_always_at_t
         assert paidjob.cancelled_minutes(job('CANCELED', created_at=ago(200), started_at=ago(180), finished_at=None, durations=None), bad) == (None, ''), ('a bound needs a limit that is an amount', bad)
 
 
+# seconds of the tests that take 15 s or more (cloud run of 4b26b04c, 8 CPUs, four slices); every other test counts as LIGHT_S. Only the balance of the slices reads this: a name
+# that is missing or stale changes how long the file takes, never which tests run.
+HEAVY_S = {
+    'test_the_delivery_check_stops_an_unproven_narration_and_shows_an_opening_s_warning': 102,
+    'test_no_wrong_type_in_media_json_ends_in_a_traceback_or_lets_unproven_narration_through': 64,
+    'test_a_film_s_record_that_names_no_narration_or_cannot_be_read_is_a_stop_in_words': 41,
+    'test_a_result_reply_of_any_kind_stops_nothing_and_buys_nothing': 35,
+    'test_every_remedy_printed_can_be_followed': 34,
+    'test_one_odd_listing_after_a_completed_job_is_asked_again_and_a_work_folder_file_of_another_shape_stops_nothing': 31,
+    'test_each_way_forward_a_new_stop_prints_is_followed_once': 30,
+    'test_one_404_for_a_running_job_s_stage_never_buys_a_second_job_beside_it': 30,
+    'test_a_render_running_in_another_work_folder_keeps_its_tail_job_and_a_stopped_one_s_is_settled_when_it_has_ended': 28,
+    'test_refused_input_downloads_leave_the_commits_their_waits': 27,
+    'test_a_finished_result_is_fetched_whatever_the_hub_says_about_an_open_record': 24,
+    'test_a_first_version_is_never_read_as_the_finished_result': 23,
+    'test_a_job_that_dies_between_two_polls_still_hands_over_its_first_version': 22,
+    'test_one_odd_answer_of_the_hub_never_buys_a_second_tail_job_for_a_result_that_was_made': 21,
+    'test_a_paid_again_run_that_launches_nothing_changes_nothing': 20,
+    'test_a_client_commit_that_never_gets_through_launches_nothing_and_the_rerun_launches_once': 18,
+    'test_a_made_result_outlives_inputs_that_changed_and_changed_back': 16,
+    'test_an_adopted_record_that_carries_no_amount_is_no_crash': 15,
+}
+LIGHT_S = 5
+
+
 def slices(names, k):
     """the test names in k slices, every name in exactly one: the file's tests run side by side, one process a slice (25 Dec 2026: at 483 s and growing on GitHub, the file ran past the 600 s a
-    test file may take and turned six runs of this change red). Round robin over the sorted names."""
-    names = sorted(names); return [names[i::k] for i in range(k)]
+    test file may take and turned six runs of this change red). The longest tests first, each into the slice that holds the least so far, so no slice is much longer than another."""
+    out, load = [[] for _ in range(k)], [0] * k
+    for n in sorted(names, key=lambda n: (-HEAVY_S.get(n, LIGHT_S), n)):
+        i = load.index(min(load)); out[i].append(n); load[i] += HEAVY_S.get(n, LIGHT_S)
+    return out
 
 
 def jobs():
@@ -2998,6 +3026,9 @@ def test_every_test_of_this_file_runs_in_exactly_one_slice_and_a_dead_slice_fail
     for k in range(1, 9):
         parts = mk(names, k); flat = [n for part in parts for n in part]
         assert len(parts) == k and sorted(flat) == names, (k, 'a test in no slice, or in two')
+        loads = [sum(HEAVY_S.get(n, LIGHT_S) for n in part) for part in parts]
+        assert max(loads) - min(loads) <= max(HEAVY_S.values()), (k, loads, 'one slice holds far more than another: the file takes as long as its longest slice')
+    assert all(n in names for n in HEAVY_S), ('a test named in HEAVY_S is not in this file any more', [n for n in HEAVY_S if n not in names])
     with Patched((os, 'environ', dict(os.environ, YS_TEST_JOBS='1'))): assert jobs() == 1
     with Patched((os, 'environ', dict(os.environ, YS_TEST_JOBS='99'))): assert jobs() == 4
     with Patched((os, 'environ', dict(os.environ, YS_TEST_JOBS='x'))): assert 1 <= jobs() <= 4
@@ -3007,6 +3038,7 @@ def test_every_test_of_this_file_runs_in_exactly_one_slice_and_a_dead_slice_fail
                              ('a slice that died at once', [good[0], (1, 'Traceback (most recent call last):\n')], 'ran in no slice'),
                              ('a failed test', [good[0], (1, 'FAIL test_b: AssertionError: x\nSLICE END\n')], 'test_b: AssertionError'),
                              ('exit 0 with a failed test', [good[0], (0, 'FAIL test_b: AssertionError: x\nSLICE END\n')], 'no proper end'),
+                             ('exit 0 and every test ok, but the slice never said it reached its end', [good[0], (0, 'ok test_b (0.1 s)\n')], 'no proper end'),
                              ('exit 1 with no failed test', [good[0], (1, 'ok test_b (0.1 s)\nSLICE END\n')], 'no proper end'),
                              ('a test that ran twice', [good[0], (0, 'ok test_a (0.1 s)\nok test_b (0.1 s)\nSLICE END\n')], 'test_a: ran 2 times'),
                              ('a test left out', [good[0], (0, 'SLICE END\n')], 'test_b: ran in no slice')):
