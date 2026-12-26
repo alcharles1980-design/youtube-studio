@@ -17,7 +17,7 @@ One verdict for a commit before review (this suite, changed tests ten times): `p
 
 A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read the message and `log.txt`, fix the cause, push, run again (`--again` for the same commit).
 
-`tests` mode refuses a file that defines `test_` functions with no `__main__` runner: run as a script it would pass having run nothing.
+`tests` mode refuses a file that would run none of its tests (tests with no `__main__` runner or other call at module level, or an empty file): run as a script it would pass having run nothing.
 
 ## `suite` and `tests` copy CI's machine; what a PASS covers
 - The commands are read at launch from the commit's own `.github/workflows/validate.yml` (every `run:` step, in order) and `.agent-team.yaml` `ci_setup`, so a new apt or pip install in CI reaches the job by itself. The secret scan is gitleaks 8.24.3 over the commits the branch adds to `origin/main`. CI's sharded test step runs here sharded too (next section); with `--shards 1` it is one whole run. The job that gathers CI's artifacts may only judge (the job-results loop, `ci_shards.py verify`); anything more in it is refused. CI's cache of apt's `.deb` files (`actions/cache` on `~/.cache/ys-apt`, and the step that names the runner image for its key) is skipped: the job has no GitHub cache and installs as usual.

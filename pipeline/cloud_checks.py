@@ -11,7 +11,7 @@ it never launches another). What a job's end means is decided in one place, outc
 died or was stopped is no verdict, never a red test; a result that cannot be fetched is pending, and nothing, not even --again, pays for that job again.
 One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 Each job has a timeout; its worst case (price x timeout) must be under $0.50. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
+import argparse, ast, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
@@ -138,6 +138,21 @@ def pushed_commit(ref):
     return sha, branch, url
 
 
+def runs_no_test(text):
+    """would running this file as a script (CI's way, and the job's) run no test at all? Yes when the file holds nothing to run, or when it defines tests (test_ functions, also
+    in a class, or a TestCase) and nothing at module level can reach them: no `__name__` check, no call or mention of a name it defines, no `main(...)` of unittest or pytest, no
+    globals() or vars() handed to a runner. A file that does not parse is not one: running it fails by itself."""
+    try: tree = ast.parse(text)
+    except (SyntaxError, ValueError): return False
+    defs = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+    live = [n for n in tree.body if not isinstance(n, (*defs, ast.Pass)) and not (isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant))]
+    if not live: return True
+    tests = any(isinstance(n, defs[:2]) and n.name.startswith('test_') or isinstance(n, ast.ClassDef) and any('TestCase' in ast.dump(b) for b in n.bases) for n in ast.walk(tree))
+    if not tests: return False
+    reach = {n.name for n in tree.body if isinstance(n, defs)} | {'__name__', 'globals', 'vars'}
+    return not any(isinstance(x, ast.Name) and x.id in reach or isinstance(x, ast.Attribute) and x.attr == 'main' for n in live for x in ast.walk(n))
+
+
 def plan(mode, targets, sha):
     """-> (check name, run record's video, spec part for the job). Refuses a target the commit does not hold."""
     has = lambda p: git('cat-file', '-e', f'{sha}:{p}').returncode == 0
@@ -150,8 +165,8 @@ def plan(mode, targets, sha):
         bad = [f for f in files if not re.fullmatch(r'tests/\w+\.py', f) or not has(f)]
         if bad: raise NoVerdict(f'not a test file of commit {sha[:12]}: {", ".join(bad)}')
         src = {f: git('show', f'{sha}:{f}').stdout for f in files}      # check_repo.py's rule: run as a script, such a file exits 0 having run nothing
-        quiet = [f for f in files if re.search(r'(?m)^def test_\w+\(', src[f]) and '__main__' not in src[f]]
-        if quiet: raise NoVerdict(f'REFUSED: {", ".join(quiet)} defines test_ functions but has no `if __name__ == "__main__":` runner, so none of its tests would run. Add the runner, push, and run this again. Nothing was launched.')
+        quiet = [f for f in files if runs_no_test(src[f])]
+        if quiet: raise NoVerdict(f'REFUSED: running {", ".join(quiet)} would run none of its tests: it has no `if __name__ == "__main__":` runner (or nothing at all). Add the runner, push, and run this again. Nothing was launched.')
         return 'tests-' + hashlib.sha256('\n'.join(files).encode()).hexdigest()[:8], REPO_VIDEO, {'files': files}
     if len(targets) != 1: raise NoVerdict('pictures takes one content/<folder>')
     name = pathlib.PurePosixPath(targets[0]).name

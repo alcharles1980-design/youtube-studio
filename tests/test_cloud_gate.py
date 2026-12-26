@@ -596,6 +596,32 @@ def test_a_file_that_runs_nothing_is_never_green():
     expect(code == 1 and 'NOTHING RAN tests/test_only.py' in out and H.asked == [], f'the only changed test runs nothing: FAIL, and nothing to launch: {code} {out}')
 
 
+def test_which_file_runs_no_test():
+    """B1 (25 Dec): a text match let a class with no runner, or '__main__' in a comment, be green ten times over nothing"""
+    cases = dict(
+        nothing=['def test_a():\n    assert 0\n', '# no __main__ here\ndef test_a(): assert 0\n', 'import unittest\nclass T(unittest.TestCase):\n    def test_a(self):\n        assert 0\n',
+                 'class TestA:\n    def test_a(self): assert 0\n', 'async def test_a():\n    assert 0\n', 'import sys\nsys.path.insert(0, ".")\ndef test_a(): assert 0\n',
+                 'def test_a(): assert 0\nX = "__main__"\n', '', '# only a comment\n', '"""a page"""\n'],
+        something=['print("x")\n', 'import mod\n', 'assert 0\n', 'def f():\n    pass\nf()\n', 'def test_a(): pass\nif __name__ == "__main__": test_a()\n', 'def test_a(): pass\ntest_a()\n',
+                   'def test_a(): pass\nfor t in (test_a,): t()\n', 'def test_a(): pass\nimport fx\nfx.main(globals(), "w")\n', 'def test_a(): pass\nimport fx\nfx.run(vars())\n',
+                   'import unittest\nclass T(unittest.TestCase):\n    def test_a(self): pass\nunittest.main()\n', 'def test_a(): pass\nimport pytest, sys\nsys.exit(pytest.main([__file__]))\n',
+                   'def test_a(): pass\ndef main(): test_a()\nmain()\n', 'def test_a(:\n'])
+    for text in cases['nothing']: expect(cc.runs_no_test(text) is True, f'runs no test: {text!r}')
+    for text in cases['something']: expect(cc.runs_no_test(text) is False, f'runs something: {text!r}')
+    wrong = [f.name for f in sorted((ROOT / 'tests').glob('test_*.py')) if cc.runs_no_test(f.read_text())]
+    expect(wrong == [], f'no test file of this repo is taken for one that runs nothing: {wrong}')
+
+
+def test_a_copied_or_renamed_test_is_repeated_whatever_git_is_set_to():
+    body = ''.join(f'x{i} = {i}\n' for i in range(40))
+    for setting in ('copies', 'true', 'false'):
+        S = Scratch(); git(S.r, 'checkout', '-q', 'main'); S.commit({'tests/test_a.py': body, 'tests/test_r.py': body + 'y = 0\n' * 30}); git(S.r, 'push', '-q', 'origin', 'main')
+        git(S.r, 'checkout', '-q', '-b', 'q'); git(S.r, 'config', 'diff.renames', setting); git(S.r, 'mv', 'tests/test_r.py', 'tests/test_z.py'); git(S.r, 'rm', '-q', 'tests/test_mod.py') if (S.r / 'tests/test_mod.py').exists() else None
+        c = S.commit({'tests/test_b.py': body + 'raise SystemExit(1)\n', 'tests/test_a.py': body + 'pass\n'})
+        with patched(cc, ROOT=S.r): files = g.diff_files(g.base_of(c), c)
+        expect(sorted(files) == ['tests/test_a.py', 'tests/test_b.py', 'tests/test_z.py'], f'diff.renames={setting}: a copy, a change and a rename are all listed, a deleted name is not: {files}')
+
+
 def test_a_resolved_launch_that_never_happened_is_launched():
     key = paidjob.key_of(cc.KIND, 's', 'c', {}, 'i', 'src', cc.BOOT); rec = dict(tag='a', key=key, state='open', stage=None, created='2026-12-25T10:00:00Z')
     def resolve(api, r): return dict(r, state='closed', stage='NEVER_LAUNCHED')

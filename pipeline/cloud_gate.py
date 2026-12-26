@@ -54,7 +54,7 @@ def base_of(sha):
 
 
 def diff_files(base, sha):
-    return [f for f in git_out('diff', '--name-only', '--diff-filter=AMRT', '-z', base, sha).split('\0') if f]
+    return [f for f in git_out('diff', '--name-only', '--no-renames', '--diff-filter=AMT', '-z', base, sha).split('\0') if f]      # --no-renames: a copy or a rename is an added file, whatever diff.renames says
 
 
 # ---------- the run record of a commit: everything that decides a launch, fixed by the first run ----------
@@ -320,10 +320,7 @@ def unrepeated(files):
     return [f for f in files if f.startswith('tests/') and (f.endswith('.sh') or (re.search(r'/test_[^/]*\.py$', f) and not re.fullmatch(r'tests/test_\w+\.py', f)))]
 
 
-def runs_nothing(sha, f):
-    """cloud_checks' rule: test_ functions and no `__main__` runner, so running the file runs no test"""
-    text = cc.git('show', f'{sha}:{f}').stdout
-    return bool(re.search(r'(?m)^def test_\w+\(', text)) and '__main__' not in text
+def runs_nothing(sha, f): return cc.runs_no_test(cc.git('show', f'{sha}:{f}').stdout)      # cloud_checks' rule
 
 
 def file_results(tests, jobs, judged, failed, times):
@@ -341,7 +338,7 @@ def part_repeat(api, o, ctx):
     tests = ctx['tests']; what = f'{len(tests)} new or changed test files x{ctx["times"]}'
     skipped = unrepeated(ctx['files']); note = [f'NOT COVERED (changed, not repeated): {", ".join(skipped)}'] if skipped else []
     quiet = [f for f in tests if runs_nothing(ctx['sha'], f)]
-    empty = [f'NOTHING RAN {f}: it defines test_ functions and has no `if __name__ == "__main__":` runner' for f in quiet]
+    empty = [f'NOTHING RAN {f}: running it would run none of its tests (no `if __name__ == "__main__":` runner, or nothing at all)' for f in quiet]
     tests = [f for f in tests if f not in quiet]
     if not tests and not empty: return part('d', what, 'PASS', note[0] if note else 'the diff adds or changes no test file')
     ends_of = lambda jobs, judged: file_results(tests, jobs, judged, ctx['failed']['d'], ctx['times'])
