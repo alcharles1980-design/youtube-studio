@@ -128,6 +128,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-25 · A lease rule for a merge must compare the merge RESULT with main, not the files staged against HEAD: undoing main's change stages nothing _(ops/lease-merge-scope, unknown)_
 - 2026-12-25 · A commit that origin/main contains is not a version of main: only its first-parent line is _(ops/lease-merge-scope, unknown)_
 - 2026-12-25 · Labels like M2 in a test file make scripts/rules.py list that test as the check of rule M2 and CURRENT_RULES.md goes stale _(ops/lease-merge-scope, unknown)_
+- 2026-12-26 · In a merge, an exemption that compares a file with HEAD compares with the wrong side; and a file that ends up as main's copy can still have lost the branch's own append-only rows _(ops/lease-merge-scope, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
