@@ -93,7 +93,8 @@ class Hub:
         self.call('list_jobs_hardware')
         return [types.SimpleNamespace(name='cpu-upgrade', unit_label='minute', unit_cost_usd=self.price)]
 
-    def create_repo(self, *a, **k): self.call('create_repo')
+    def create_repo(self, *a, **k):
+        self.call('create_repo'); assert k == dict(repo_type='dataset', private=True, exist_ok=True), f'the dataset is private: {k}'
     def cancel_job(self, *, job_id): self.find(job_id)['stage'] = 'CANCELED'
 
     def module(self):

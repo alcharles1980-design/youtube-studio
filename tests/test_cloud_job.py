@@ -208,6 +208,7 @@ def test_what_a_file_ran_is_counted_in_the_job():
                      'no function of its own entered': 'def f():\n    pass\nprint(1)\n'})
     more_run = {'a statement and no function': 'print(1)\n', 'main called': 'def main():\n    pass\nmain()\n', 'checks all called': 'def check_a():\n    pass\ncheck_a()\n',
                 'a decorated test that is entered': 'def keep(f):\n    return f\n@keep\n@keep\ndef test_a():\n    pass\ntest_a()\n', 'one of its functions': 'def a():\n    pass\ndef b():\n    pass\na()\n', 'a constant call': 'X = len("a")\n'}
+    more_not['a name with no value'] = 'x: int\n'
     for cases, ok in ((dict(NOT_RUN, **more_not), False), (dict(RUN, **more_run), True)):
         for name, text in cases.items():
             (d / 'tests/test_x.py').write_text(text); run.steps.clear()
@@ -228,7 +229,7 @@ def job_of(mode='tests', files=('tests/test_mod.py',), body=None, upload=None, m
     real = m.Run.must; m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else ''
     m.versions = lambda run: {}; sent = []; puts = []
     def put(spec, token, files_, message):
-        puts.append([p for p, _ in files_])
+        puts.append([p for p, _ in files_]); expect(spec['tag'] == 'T9' and token == 'fake-secret-token' and isinstance(message, str), f'put: {token}')
         if mark_fails and files_[0][0].startswith('began/'): raise OSError('hub 503')
         for p, x in files_:
             if p.startswith('runs/') and p.endswith('.json'): sent.append(json.loads(pathlib.Path(x).read_text()))
@@ -253,7 +254,7 @@ def test_the_start_marker_comes_before_the_first_test():
     expect(puts[0] == ['began/T9'] and len(puts) == 2 and puts[1][0] == 'runs/T9.json', f'marker once, before the result: {puts}')
     expect(res['ok'] and (res['reds'], res['open']) == (0, 0) and lines[-1] == 'YS-END T9 reds=0 open=0', f'{res} {lines[-3:]}')
     res, lines, puts, _ = job_of(mark_fails=1)
-    expect(res['steps'] == [] and (res['reds'], res['open']) == (0, 0) and 'OSError' in res['error'] and not any(l.startswith('$ sh -c') for l in lines), f'no success answer: no test runs: {res}')
+    expect(res['ok'] is False and res['steps'] == [] and (res['reds'], res['open']) == (0, 0) and 'OSError' in res['error'] and not any(l.startswith('$ sh -c') for l in lines), f'no success answer: no test runs: {res}')
 
 
 def test_the_end_line_says_reds_and_open_also_when_the_upload_fails():
@@ -286,7 +287,34 @@ def test_the_expected_steps_are_the_ones_the_job_reports():
     names.clear(); m.run_shard(run, r, dict(setup=[], shard=2, of=7, run='x'), d)
     expect(names == ['tests/check_repo.py, shard 2/7'], f'{names}')
     with fx.patched(cc, shard_jobs=lambda s, n: [dict(check='suite-3of8', mode='shard', part=dict(shard=2, of=7), key_part={})]):
-        expect(cc.shard_slots('c', 'src')[0]['steps'] == names and cc.shard_slots('c', 'src')[0]['timeout'] == 2700, 'the shard slot expects that step')
+        expect(cc.shard_slots('c', 'src', 0)[0]['steps'] == names and cc.shard_slots('c', 'src', 0)[0]['timeout'] == 2700, 'the shard slot expects that step')
+
+
+def test_put_tries_until_the_hub_has_it_and_gives_up():
+    m = runner(); naps = []; calls = []
+    class Api:
+        def __init__(self, token=None): pass
+        def create_commit(self, *a, **k):
+            calls.append(1)
+            if len(calls) <= fails: raise OSError('busy')
+    fake = types.SimpleNamespace(HfApi=Api, CommitOperationAdd=lambda **k: None)
+    had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake; m.time = types.SimpleNamespace(sleep=naps.append, time=time.time)
+    try:
+        for fails, ok in ((7, True), (8, False)):
+            calls.clear(); naps.clear()
+            try: m.put(dict(dataset='D'), 't', [('p', b'x')], 'msg'); got = True
+            except OSError: got = False
+            expect(got == ok and len(calls) == 8 and len(naps) == 7, f'{fails} failures: {got} {len(calls)} {len(naps)}')
+    finally:
+        del sys.modules['huggingface_hub']
+        if had: sys.modules['huggingface_hub'] = had
+
+
+def test_a_stale_proof_file_proves_nothing_and_a_green_step_has_no_failing_lines():
+    m = runner(); d = tmp('ys_gate_'); (d / 'tests').mkdir(); run = m.Run(d, time.time() + 600, dict(os.environ))
+    (d / 'tests/test_ok.py').write_text('print(1)\n'); (d / 'tests/test_leaves.py').write_text('import os\nos._exit(0)\n')
+    m.run_tests(run, d, dict(files=['tests/test_ok.py'])); expect(run.steps[-1]['ok'] and run.steps[-1]['failing'] == [] and run.open == 0 and 0 <= run.steps[-1]['seconds'] < 60, f'{run.steps[-1]} {run.open}')
+    m.run_tests(run, d, dict(files=['tests/test_leaves.py'])); expect(not run.steps[-1]['ok'] and run.open == 0, f'a run that left early, after a green one: {run.steps[-1]}')
 
 
 if __name__ == '__main__': fx.main(globals(), "the repeat job of the gate (ten runs, cut runs, the mode)")

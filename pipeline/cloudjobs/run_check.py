@@ -306,7 +306,7 @@ def main():
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])
     res['shard'], res['durations'] = report_of(work, spec)
     res['pack'] = sorted(p.relative_to(work).as_posix() for p in (work / 'pack').rglob('*') if p.is_file())      # this run's files: the dataset folder may also hold an earlier run's
-    reds = sum(not s['ok'] and not s.get('cut') and not s.get('none') for s in run.steps)
+    reds = sum(not s['ok'] and not s.get('none') for s in run.steps)
     res.update(reds=reds, open=run.open, steps=run.steps, ok=not res['error'] and bool(run.steps) and all(s['ok'] for s in run.steps), seconds=round(time.time() - t0, 1))
     run.log.close(); (work / 'result.json').write_text(json.dumps(res, indent=1))
     try:

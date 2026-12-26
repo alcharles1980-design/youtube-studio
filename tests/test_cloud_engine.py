@@ -62,7 +62,7 @@ def test_the_log_and_the_result_are_read():
     good = dict(ok=True, reds=0, open=0, steps=[step('a'), step('a'), step('b')])
     expect(cc.read_result(good, slot) == ('green', []), 'whole')
     for change, want in ((dict(steps=good['steps'][1:]), 'clean'), (dict(steps=good['steps'] + [step('c', False, none='x')]), 'clean'), (dict(ok=False), 'clean'), (dict(error='x'), 'clean'), (dict(open=1), 'open'), (dict(reds=None), 'open'), (dict(open=None), 'open'),
-                         (dict(steps=[step('a', False)]), 'red'), (dict(reds=2), 'red'), (dict(steps=[step('a', False, cut=True)]), 'clean'), (dict(steps=[step('a', False, none='n')]), 'clean')):
+                         (dict(steps=[step('a', False)]), 'red'), (dict(reds=2), 'red'), (dict(steps=[step('a', False, cut=True, none='n')]), 'clean'), (dict(steps=[step('a', False, none='n')]), 'clean')):
         got = cc.read_result(dict(good, **change), slot)[0]; expect(got == want, f'{change}: {got}, not {want}')
     expect(cc.read_result(good, dict(slot, steps=None))[0] == 'clean' and cc.read_result(dict(good, steps=[]), dict(slot, steps=[]))[0] == 'clean', 'no steps expected: never green')
     sh = dict(mode='shard', steps=['s'], spec=dict(shard=2, of=3)); res = dict(ok=True, reds=0, open=0, steps=[step('s')], shard='2/3', durations={'tests/x.py': 1})
@@ -243,18 +243,18 @@ def test_each_fact_of_a_job():
     del h.files[f'runs/{tag}.json']
     h.logs[job(h)['id']] = [f'YS-END {tag} reds=0 open=0   ']; expect(facts(read())[:4] == ('ended', 'absent', 'end00', 'missing'), f'{facts(read())}')
     h.files[f'began/{tag}'] = b'b'; expect(read().began == 'present', 'began')
-    h.down.add('fetch_job_logs'); j = read(); expect(j.log == 'readfail' and j.state == 'PENDING' and any('its job log could not be read' in n and 'Down' in n for n in j.notes), f'{facts(j)} {j.notes}'); h.down.clear()
+    h.down.add('fetch_job_logs'); j = read(); expect(j.log == 'readfail' and j.state == 'PENDING' and any(n.startswith('its job log could not be read (Down') for n in j.notes), f'{facts(j)} {j.notes}'); h.down.clear()
     del h.logs[job(h)['id']]; j = read(); expect(j.log == 'noend' and not j.notes, f'a log that answers 404 has no end line: {facts(j)} {j.notes}')
-    h.down.add('download:runs'); j = read(); expect(j.result == 'readfail' and j.began == 'unread' and any('its result could not be read' in n for n in j.notes), f'{facts(j)}'); h.down.clear()
+    h.down.add('download:runs'); j = read(); expect(j.result == 'readfail' and j.began == 'unread' and any(n.startswith('its result could not be read (') for n in j.notes), f'{facts(j)}'); h.down.clear()
     h.down.add('inspect_job'); expect(read().began == 'unread', 'the marker is asked only of an ended job'); h.down.clear()
-    h.down.add('download:began'); j = read(); expect(j.began == 'unread' and any('the start marker could not be read' in n for n in j.notes), f'{j.notes}'); h.down.clear()
+    h.down.add('download:began'); j = read(); expect(j.began == 'unread' and any(n.startswith('the start marker could not be read (') for n in j.notes), f'{j.notes}'); h.down.clear()
     h.finish(job(h)); h.calls.clear(); j = read(); expect(j.state == 'GREEN' and 'fetch_job_logs' not in h.calls and h.calls.count('download') == 1 and j.res['tag'] == tag, f'a green job: the result is all that is read: {h.calls}')
     # a record with no job id
     h, slot, rec, sha = one_slot(); tag = rec['tag']; lost = dict(rec, job_id=None, launching='x', abandoned=True, state='closed', stage='UNSEEN_LAUNCH')
     j = cc.read_job(h, slot, tag, lost, None); expect(j.hub == 'running' and j.job_id == job(h)['id'] and not j.word and j.hubjob.id == j.job_id, f'the hub lists it: its own facts decide: {facts(j)}')
     h.jobs.clear(); j = cc.read_job(h, slot, tag, lost, None); expect((j.hub, j.word, j.state) == ('no-job-yet', True, 'BROKEN'), f'{facts(j)}')
     j = cc.read_job(h, slot, tag, dict(lost, abandoned=False), None); expect((j.word, j.state) == (False, 'PENDING'), f'{facts(j)}')
-    h.down.add('list_jobs'); j = cc.read_job(h, slot, tag, lost, None); expect((j.hub, j.word, j.state) == ('unknown', False, 'PENDING') and any('its stage' in n for n in j.notes), f'the hub cannot be asked: no word: {facts(j)}')
+    h.down.add('list_jobs'); j = cc.read_job(h, slot, tag, lost, None); expect((j.hub, j.word, j.state) == ('unknown', False, 'PENDING') and any(n.startswith('its stage could not be read (') for n in j.notes), f'the hub cannot be asked: no word: {facts(j)}')
     j = cc.read_job(h, slot, tag, dict(lost, abandoned=False, accepted_lost=dict(why='x')), None); expect(j.word, 'an accepted loss is a word')
     h.down.clear(); j = cc.read_job(h, slot, tag, dict(lost, reds=[['s', 1, []]]), None); expect(j.state == 'RED' and j.reds == [['s', 1, []]], f'a recorded red: {j.reds}')
 
@@ -290,7 +290,7 @@ def test_what_is_booked_after_the_facts():
     # a job that is only on the hub: a record with what the slot says
     h, slot, rec, sha = one_slot(); shutil.rmtree(W.r / '.git/ys_paid_runs'); h.price = 0.001; W.tests(); r = W.records()[0]
     expect((r['tag'], r['price_h'], r['est'], r['flavor'], r['timeout'], r['items'], r['video'], r['kind']) == (rec['tag'], 0.06, 0.004, 'cpu-upgrade', 1200, [f"{sha[:12]}:{slot['check']}"], cc.REPO_VIDEO, cc.KIND) and r['approved_by'] and r['fetches'], f'{r}')
-    c = cc.common_of(dict(slot, timeout=120), sha, 0.06); expect(c['est'] == 0.002, f'the estimate is never over the timeout: {c}')
+    c = cc.common_of(dict(slot, timeout=120), sha, 6.0); expect(c['est'] == 0.2, f'the estimate is never over the timeout: {c}')
 
 
 def test_the_cost_of_what_was_seen():
@@ -303,9 +303,11 @@ def test_the_cost_of_what_was_seen():
     expect(cc.cost(seen(j('t2'))) == (0.04, 0.0, 1, True), f'no actual yet: {cc.cost(seen(j("t2")))}')
     expect(cc.cost(seen(j('t2', actual_usd=0.00512, est=9.0), j('t9', est=0.0051234))) == (0.0451, 0.0051, 2, True), f'the record where there is no row: {cc.cost(seen(j("t2", actual_usd=0.00512, est=9.0), j("t9", est=0.0051234)))}')
     expect(cc.cost(seen(j('t9', actual_usd=0.000012345), j('t8'))) == (0.0, 0.0, 2, True), 'no row, no estimate')
-    expect(cc.cost(seen(j('t1'), j('t4')))[3] is False, 'all booked')
+    expect(cc.cost(seen(j('t1'), j('t4')))[3] is False, 'all booked'); expect(cc.cost(seen(j('t2'), j('t1')))[3] is True, 'one still owed, whatever comes after it')
     expect('actual so far' in cc.cost_text(seen(j('t2'))) and 'actual $' in cc.cost_text(seen(j('t1'))), 'so far only while owed')
     expect(cc.booked([None, W.r / 'nope.csv', W.r / 'sessions/costs.csv'])[('t1', 'ESTIMATE')][0] == 0.01, 'a ledger that is not there adds nothing')
+    rows(('t5 ACTUAL (x)', '', '')); expect(cc.cost(seen(j('t5')))[1] == 0.0, 'a blank amount')
+    (W.r / 'sessions/costs.csv').write_text('broken'); expect(cc.cost(seen(j('t6', est=1.0)))[0] == 1.0, 'a ledger that cannot be read adds nothing')
 
 
 def test_the_log_lines_and_the_red_lists():
@@ -329,7 +331,7 @@ def test_what_a_person_is_told():
     lost = step('PENDING', j('PENDING', 'A'), j('BROKEN', 'B', 'no-job-yet'), j('PENDING', 'C', 'no-job-yet')); expect('abandon C' in lost, lost)
     read = step('PENDING', j('PENDING', 'A'), j('BROKEN', 'B', 'no-job-yet')); expect('could not be read' in read and 'abandon' not in read, read)
     cut = dict(steps=[dict(ok=False, cut=True)]); plain = dict(steps=[dict(ok=False)])
-    for jobs, want in (((j('UNPROVEN', 'U', res=cut),), True), ((j('BROKEN', 'B', res=cut), j('UNPROVEN', 'U', res=plain)), False), ((j('UNPROVEN', 'U'),), False), ((j('UNPROVEN', 'U', res={}),), False)):
+    for jobs, want in (((j('UNPROVEN', 'U', res=cut),), True), ((j('BROKEN', 'B', res=cut), j('UNPROVEN', 'U', res=plain)), False), ((j('UNPROVEN', 'U'),), False), ((j('UNPROVEN', 'U', res={'steps': None}),), False)):
         t = step('UNPROVEN', *jobs); expect(('split the change' in t) == want and '--accept-lost U ' in t, t)
     expect('--again buys' in step('BROKEN', *[j('BROKEN')] * 3) and 'new commit' in step('BROKEN', *[j('BROKEN')] * 4), 'broken')
     expect('printed reason' in step('ABSENT') and step('GREEN') == '', 'absent, green')
@@ -358,6 +360,126 @@ def test_a_refused_or_tokenless_buy():
 
 
 # ---------- the gate ----------
+def test_edges_of_the_pure_parts():
+    expect(cc.log_reds([''], 't1') == [], 'an empty line is no red')
+    red = dict(steps=[dict(name='a', ok=False, rc=1, failing=['x'])], reds=1)
+    expect(cc.read_result(red, dict(steps=['a'], mode='tests'))[1][0][0] == 'a', 'the red is named by its step')
+    for res in (dict(ok=True, reds=0, open=0), dict(ok=True, reds=0, open=0, steps=None)): expect(cc.read_result(res, dict(steps=['a'], mode='tests')) == ('clean', []), f'no steps: {res}')
+
+
+def test_the_keys_and_specs_are_the_stated_ones():
+    h = W.reset(); W.tests(); spec = job(h)['spec']; sha = W.sha
+    part = dict(files=['tests/test_a.py'], user='runner', setup=cc.ci_plan(sha)[0])
+    expect(spec['key'] == pj.key_of(cc.KIND, sha, spec['check'], part, cc.CI_IMAGE, cc.job_source(), cc.BOOT) and 'steps' not in spec and spec['setup'] == part['setup'], f'the key of a tests job: {spec}')
+    h = W.reset(); W.run(cc, 'suite', '--timeout', '600'); expect({j['timeout'] for j in h.jobs} == {600}, f'--timeout: {[j["timeout"] for j in h.jobs]}')
+    want = {j['check']: pj.key_of(cc.KIND, sha, j['check'], j['key_part'], cc.CI_IMAGE, cc.job_source(), cc.BOOT) for j in cc.shard_jobs(sha)}
+    expect({j['spec']['check']: j['spec']['key'] for j in h.jobs} == want, 'the keys of the shards')
+    h = W.reset(); W.run(cc, 'pictures', 'content/2026-01-01-case'); spec = job(h)['spec']
+    expect(spec['key'] == pj.key_of(cc.KIND, sha, spec['check'], {'video': '2026-01-01-case'}, cc.IMAGE, cc.job_source(), cc.BOOT), 'the key of a pictures job')
+    for ok in ('300', '14400'):
+        h = W.reset(); h.price = 0.00001; W.tests('--timeout', ok); expect(len(h.jobs) == 1, f'timeout {ok} is allowed')
+    h = W.reset(); W.gate(); rec = W.gate_record()
+    for s in rec['slots']:
+        if s['label'] == 'd': expect(s['spec']['setup'] == part['setup'] and s['key'] == pj.key_of(cc.KIND, sha, s['check'], s['spec'], cc.CI_IMAGE, rec['source'], cc.BOOT), f'part d: {s}')
+
+
+def test_the_limit_is_exactly_half_a_dollar():
+    for price, n in ((0.025, 1), (0.025001, 0)):
+        h = W.reset(); h.price = price; code, out = W.tests(); expect(len(h.jobs) == n, f'20 min at ${price}: {len(h.jobs)} {out}')
+    h = W.reset(); code, out = W.tests(); expect('not bought' not in out, f'a bought job is not called unbought: {out}')
+
+
+def test_reds_are_written_before_the_next_job_and_notes_say_what_failed():
+    h = W.reset(); W.tests(); h.finish(job(h), 'setup'); W.tests('--again'); first, second = [j['spec']['tag'] for j in h.jobs]; h.finish(job(h, 1), 'red'); h.finish(job(h), 'red')
+    held = []
+    def look(path):
+        if path.startswith('runs/') and path.endswith('.json'):
+            held.append(sum(bool(r.get('reds')) for r in W.records()))
+    h.hook['download'] = look; W.tests(); expect(held[:2] == [0, 1], f'the first red is in its record when the second job is read: {held}')
+    h = W.reset(); W.tests(); h.finish(job(h), 'red'); shutil.rmtree(W.r / '.git/ys_paid_runs'); W.tests(); expect(W.records()[0]['reds'], 'a job known only to the hub: its red goes into the record booking makes')
+    h = W.reset(); W.tests(); h.finish(job(h), 'red')
+    def no(*a, **k): raise OSError('disk')
+    with fx.patched(cc, keep_reds=no):
+        code, out = W.tests(); expect(code == 1 and 'its red could not be written down (OSError' in out and 'its red could not be written into its record' in out, out)
+    h = W.reset(); W.tests(); shutil.rmtree(W.r / '.git/ys_paid_runs')
+    with fx.patched(pj, adopt=no):
+        code, out = W.tests(); expect('its cost is not booked yet (OSError' in out, out)
+    h = W.reset(); W.tests(); h.finish(job(h)); del h.files[f"runs/{job(h)['spec']['tag']}.log.txt"]; code, out = W.tests(); expect(code == 0 and 'did not come down' in out, out)
+    h = W.reset(); W.tests(); code, out = W.tests(); expect('did not come down' not in out and 'snapshot' not in h.calls, f'no result: nothing fetched: {out}')
+    h.finish(job(h), change=lambda r: r.pop('pack')); code, out = W.tests(); expect(code == 0 and 'did not come down' not in out and 'snapshot' not in h.calls, f'no pictures: {out}')
+    h = W.reset(); W.run(cc, 'pictures', 'content/2026-01-01-case'); h.finish(job(h), change=lambda r: r.update(pack=['pack/map.md'])); h.files[job(h)['spec']['dir'] + '/pack/map.md'] = b'm'
+    code, out = W.run(cc, 'pictures', 'content/2026-01-01-case'); expect('did not come down' not in out, out)
+    h = W.reset(); W.tests(); h.finish(job(h), began=True); job(h)['stage'] = 'RUNNING'; W.tests(); expect(W.records()[0]['state'] == 'open', 'a job still running stays open, also with its result there')
+    h = W.reset(); W.tests(); h.finish(job(h), stage='ERROR'); W.tests(); expect(W.records()[0]['stage'] == 'ERROR' and not W.records()[0]['fetched'], f'a closed record is not closed again: {W.records()}')
+    h = W.reset(); h.down.add('run_job'); W.tests(); h.calls.clear(); h.down.clear(); W.tests(); expect('fetch_job_logs' not in h.calls, f'no job id, no log asked: {h.calls}')
+    h = W.reset(); W.tests(); spec = job(h)['spec']; job(h)['labels'].pop('ys_run'); shutil.rmtree(W.r / '.git/ys_paid_runs'); code, out = W.tests(); expect(code == 3 and len(h.jobs) == 1, f'a hub job with no run label is still asked its stage: {code} {out}')
+
+
+def test_the_standalone_report_and_its_crash():
+    h = W.reset(); code, out = W.run(cc, 'suite')
+    expect('STILL RUNNING: commit ' + W.sha[:12] + ';' in out and 'Run the same command again (without --again)' in out, out)
+    h.finish(job(h)); code, out = W.run(cc, 'suite'); expect(code == 3 and 'no result from shard' not in out, f'coverage is asked only when every shard is green: {out}')
+    h = W.reset(); W.run(cc, 'suite')
+    for j in h.jobs: h.finish(j, change=lambda r: r['durations'].pop('tests/test_b.py', None))
+    code, out = W.run(cc, 'suite'); expect(code == 2 and 'test_b.py' in out and 'do not add up' in out and 'SUITE NO VERDICT: commit' in out and 'Run the same command' not in out, f'{code} {out}')
+    h = W.reset(); W.tests(); h.finish(job(h)); code, out = W.tests(); expect('do not add up' not in out and 'no result from shard' not in out, out)
+    with fx.patched(cc, slot_lines=lambda *a: 1 / 0):
+        code, out = W.tests(); expect(code == 0 and 'could not be printed' in out, f'{code} {out}')
+    h = W.reset(); W.tests(); h.finish(job(h), 'red')
+    with fx.patched(cc, launch=lambda *a, **k: 1 / 0):
+        code, out = W.tests(); expect(code == 1 and '  RED tests/test_a.py: AssertionError: planted' in out and 'no verdict (ZeroDivisionError' in out, f'a crash after a red was seen: {code} {out}')
+    with fx.patched(cc, observe=lambda *a, **k: 1 / 0):
+        code, out = W.tests(); expect(code == 1 and '  RED tests/test_a.py: AssertionError: planted' in out, f'a crash before: the record\'s red: {code} {out}')
+    pj.save(dict(W.records()[0], tag='other-slot', key='0' * 16, reds=[['elsewhere', 1, []]]))
+    with fx.patched(cc, observe=lambda *a, **k: 1 / 0):
+        code, out = W.tests(); expect('elsewhere' not in out, f'only the reds of these slots: {out}')
+    code, out = W.tests('--accept-lost', 'other-slot', 'x'); expect(code == 1 and 'no run record here that belongs' in out, f'a run of another check: {out}')
+    h = W.reset(); W.tests(); h.finish(job(h), 'nothing', stage='ERROR', log=False); W.tests(); tag = job(h)['spec']['tag']; h.after['inspect_job'] = 1
+    code, out = W.tests('--accept-lost', tag, 'why'); expect('the hub could not be asked (Down)' in out, out)
+    expect(out.count(f'ACCEPTED AS LOST: run {tag}') == 2, f'said when stored and in the report: {out}')
+
+
+def test_the_gate_record_and_reds_by_hand():
+    h = W.reset(); W.gate(); h.finish(job(h), 'red'); W.gate(); h.jobs.pop(0); shutil.rmtree(W.r / '.git/ys_paid_runs'); code, out = W.gate()
+    expect(code == 1 and len(h.jobs) == 10 and 'suite-1of10: RED' in out, f'a slot the record has red is not bought again: {len(h.jobs)} {out}')
+    W.reset(); W.gate(); reds = {}; cg.keep_red(W.sha, reds, 'suite-2of10', [('n', 1, [])]); cg.keep_red(W.sha, reds, 'suite-2of10', [('m', 1, [])])
+    expect([r[0] for r in reds['suite-2of10']] == ['n', 'm'] and [r[0] for r in W.gate_record()['reds']['suite-2of10']] == ['n', 'm'], f'{reds} {W.gate_record()["reds"]}')
+    expect(not list((W.r / '.git/ys_gate_runs').glob('.*')), 'no temp file is left')
+    for rec_ in (None, dict(commit=W.sha, failed={})):
+        W.reset(); f = cg.record_of(W.sha)
+        if rec_: f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(rec_))
+        before = f.read_text() if rec_ else None; reds = {}; cg.keep_red(W.sha, reds, 'c', [('n', 1, [])])
+        expect(reds['c'] and (f.read_text() if f.exists() else None) == before, f'no record to write into: memory holds it: {reds}')
+    f = cg.record_of(W.sha)
+    for bad in (dict(commit='0' * 40, failed={}), dict(commit=W.sha, failed=[])):
+        f.write_text(json.dumps(bad)); code, out = W.gate(); expect(code == 2 and 'damaged' in out, f'{bad}: {out}')
+    f.write_text(json.dumps(dict(commit=W.sha, failed=dict(a={'s': 'old red one'})))); expect(cg.known_reds(W.sha, {'m': [('k', 1, ['why k'])]}) == ['m: k: why k', 'old record: old red one: old red one'], f'{cg.known_reds(W.sha, {"m": [("k", 1, ["why k"])]})}')
+    W.reset(); W.gate(); reds = {}; cg.keep_red(W.sha, reds, 'c', [('n', 3, [])]); expect(cg.known_reds(W.sha, {}) == ['c: n: exit 3'], f'{cg.known_reds(W.sha, {})}')
+    with fx.patched(cc, observe=lambda *a, **k: 1 / 0):
+        h = W.reset(); code, out = W.gate(); expect(code == 2 and 'CLOUD GATE NO VERDICT' in out, out)
+    W.reset(); W.gate(); W.commit('tests/test_new.py', 'print(3)\n'); old = W.sha; new = fx.git(W.r, 'rev-parse', 'HEAD')
+    try:
+        code, out = W.run(cg, new); expect(code == 3, f'a second commit beside the first: {code} {out}')
+        rec = json.loads((W.r / f'.git/ys_gate_runs/{new}.json').read_text()); expect({'tests/test_a.py', 'tests/test_new.py'} <= set(rec['files']), f'{rec["files"]}')
+        expect('note: the jobs of this commit use' not in out, out)
+        rec['source'] += '#'; rec['source_sha256'] = __import__('hashlib').sha256(rec['source'].encode()).hexdigest(); (W.r / f'.git/ys_gate_runs/{new}.json').write_text(json.dumps(rec))
+        code, out = W.run(cg, new); expect('note: the jobs of this commit use the job program of its first run' in out, out)
+    finally: fx.git(W.r, 'reset', '-q', '--hard', old); fx.git(W.r, 'push', '-q', '-f', 'origin', 'work')
+
+
+def test_part_ds_lines_and_the_coverage_of_shards():
+    st = lambda n, ok=True, **k: dict(name=n, ok=ok, rc=0 if ok else 1, seconds=1.0, failing=[] if ok else ['boom'], **k)
+    slot = dict(check='r', label='d', steps=['x'], spec=dict(files=['t']))
+    seen = lambda *res: {'r': NS(jobs=[NS(res=r) for r in res])}
+    good = dict(steps=[st('t #1'), st('t #2')]); bad = dict(steps=[st('t #1'), st('t #2', False)]); none = dict(steps=[])
+    for res, want in (((), 'NO VERDICT'), ((None,), 'NO VERDICT'), ((none,), 'NO VERDICT'), ((none, good), 'ok'), ((good, none), 'ok'), ((good, bad), 'FLAKY'), ((bad, good), 'FLAKY'), ((dict(),), 'NO VERDICT')):
+        got = cg.repeat_lines([slot], seen(*res), 2); expect(len(got) == 1 and got[0][0] == want, f'{res}: {got}')
+    expect(cg.repeat_lines([dict(slot, label='a'), dict(slot, steps=None)], seen(good), 2) == [], 'only part d\'s own slots')
+    shard = dict(check='s', label='a', steps=['x']); other = dict(check='o', label='a', steps=None)
+    expect(cg.coverage(W.sha, [other, slot], {'o': NS(state='BROKEN'), 'r': NS(state='GREEN')}) == [], 'no shard slots: nothing to add up')
+    expect(cg.coverage(W.sha, [shard, other], {'s': NS(state='BROKEN'), 'o': NS(state='BROKEN')}) == [], 'not every shard green')
+
+
 def gate_jobs(h, mode=None): return [j for j in h.jobs if mode in (None, j['spec']['mode'])]
 
 

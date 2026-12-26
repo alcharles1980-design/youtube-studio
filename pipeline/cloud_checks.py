@@ -189,7 +189,7 @@ def _missing(e):
 
 def reds_of(result):
     """[(step name, rc, failing lines)] of the red tests in a result: a step that did not pass and is not marked as having no verdict"""
-    return [(s['name'], s.get('rc'), s.get('failing')) for s in result.get('steps') or [] if not s['ok'] and not s.get('cut') and not s.get('none')]
+    return [(s['name'], s.get('rc'), s.get('failing')) for s in result.get('steps') or [] if not s['ok'] and not s.get('none')]      # a cut step is marked `none` too
 
 
 def log_reds(log, tag):
@@ -248,7 +248,7 @@ def verdict(states, red, faults=(), readable=True):
     """-> exit code. states: the slots' states; red: any red known; faults: of coverage; readable: the commit can be read in full"""
     if red or 'RED' in states: return 1
     if 'RUNNING' in states: return 3
-    if readable and states and set(states) == {'GREEN'} and not faults: return 0
+    if readable and set(states) == {'GREEN'} and not faults: return 0
     return 2
 
 
@@ -288,7 +288,7 @@ def suite_steps(cmds):
 PICTURE_STEPS = ['pictures_pack', 'note_screen', 'ocr_check', 'note_match']
 
 
-def shard_slots(sha, source, shards=0, timeout=0, **kv):
+def shard_slots(sha, source, shards, timeout=0, **kv):
     out = []
     for j in shard_jobs(sha, shards):
         p = j['part']; steps = suite_steps(p['steps']) if j['mode'] == 'suite' else [f"tests/check_repo.py, shard {p['shard']}/{p['of']}"]
@@ -324,7 +324,7 @@ def jobs_known(api, slot):
         if r['key'] == slot['key'] and r.get('stage') != 'NEVER_LAUNCHED' and (r.get('job_id') or r.get('launching') or r.get('stage') == 'UNSEEN_LAUNCH'): out[r['tag']] = (r, None)
     try:
         for job in api.list_jobs(labels={'ys_key': slot['key']}):
-            tag = (job.labels or {}).get('ys_run') or job.id
+            tag = job.labels.get('ys_run') or job.id
             out[tag] = (out.get(tag, (tags.get(tag), None))[0], job)
     except Exception as e: faults.append(f'the hub could not be asked for its jobs ({why_of(e)})')
     return out, faults
@@ -363,7 +363,7 @@ def read_job(api, slot, tag, rec, hubjob):
             if _missing(e): began = 'missing'
             else: note('the start marker', e)
     rec = j.rec or {}
-    word = bool(rec.get('accepted_lost') or (not j.job_id and rec.get('abandoned') and hub == 'no-job-yet'))
+    word = bool(rec.get('accepted_lost') or (rec.get('abandoned') and hub == 'no-job-yet'))      # an abandon is a word only for a launch with no job id
     add_reds(j.reds, rec.get('reds') or [])
     j.hub, j.result, j.log, j.began, j.word = hub, result, log, began, word
     j.state = job_state(hub, result, log, word, bool(j.reds), began)
@@ -397,16 +397,14 @@ def book(api, slot, sha, j):
         if j.rec:
             with paidjob.locked():
                 r = paidjob.find(tag=j.rec['tag'])
-                if not r.get('job_id') and j.job_id: r = paidjob.resolve(api, r)
-                if r['state'] == 'open' or not r.get('actual_written'): r = paidjob.refresh(api, r)
-                if r['state'] == 'open' and j.hub == 'ended':
+                if j.job_id: r = paidjob.refresh(api, paidjob.resolve(api, r))      # a lost launch's job id, the stage, the ACTUAL row
+                if r['state'] == 'open' and j.hub == 'ended':      # it completed: with its cost booked the run can be closed
                     if j.res is not None: paidjob.done(r)
-                    elif j.result == 'absent' and r['stage'] == 'COMPLETED': paidjob.done(r, False, 'the job completed but left no result')
+                    elif j.result == 'absent': paidjob.done(r, False, 'the job completed but left no result')
                 j.rec = r
     except (Exception, paidjob.Stop) as e: j.notes.append(f'its cost is not booked yet ({why_of(e)})')
-    if j.reds:
-        try: keep_reds(j.tag, j.reds)      # again: booking a found job wrote a new record
-        except (Exception, paidjob.Stop) as e: j.notes.append(f'its red could not be written into its record ({why_of(e)})')
+    try: keep_reds(j.tag, j.reds)      # again: booking a job found on the hub wrote a new record
+    except (Exception, paidjob.Stop) as e: j.notes.append(f'its red could not be written into its record ({why_of(e)})')
     if j.res is not None:
         base = ROOT / 'WORK/cloud_checks'; d = f"checks/{sha}/{slot['check']}"
         try:
@@ -436,7 +434,7 @@ def observe(api, sha, slots, keep=lambda check, reds: None):
 
 
 # ---------- launch: the ONLY place a price to buy and a limit are asked ----------
-def launch(api, sha, branch, url, source, slots, seen, again=False, red=False, gate=False):
+def launch(api, sha, branch, url, source, slots, seen, again, red, gate=False):
     """buys a job for each ABSENT slot, and with `again` for each BROKEN one that has under MAX_JOBS; -> the lines that say why something was not bought.
     red: a red is known (then `again` buys nothing). gate: the jobs carry the label ys_gate=<commit>."""
     if again and red: return ['--again buys nothing: a red stands, the next step is a new commit']
@@ -587,7 +585,7 @@ def run(api, o, reds, at):
     notes = launch(api, sha, branch, url, source, slots, seen, o.again, bool(reds))
     seen = poll(api, sha, slots, o.wait, keep)
     results = {c: next(j.res for j in x.jobs if j.state == 'GREEN') for c, x in seen.items() if x.state == 'GREEN'}
-    faults = merge(files_at(sha), results, len(slots)) if o.mode == 'suite' and len(slots) > 1 and len(results) == len(slots) else []
+    faults = merge(files_at(sha), results, len(slots)) if len(slots) > 1 and len(results) == len(slots) else []      # several slots: a suite in shards
     code = verdict([x.state for x in seen.values()], bool(reds), faults)
     try:      # the report cannot change the exit code
         for s in slots:

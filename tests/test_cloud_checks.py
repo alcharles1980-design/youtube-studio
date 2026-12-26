@@ -325,6 +325,15 @@ def pictures_job(files):
     return sent[0], ran
 
 
+def test_pictures_red_lines_and_a_pack_with_no_map():
+    pin = "REVISION = '6b7c523703ae26e39be4b03774966f8571c7f523'\n"; said = []
+    m_say = runner().Run.say
+    ok = CHECK + "pathlib.Path(sys.argv[2]).mkdir(parents=True)\n"
+    args = CHECK + "assert sys.argv[2:] == []\n"; withdir = CHECK + "assert sys.argv[2] == '--out' and sys.argv[3].endswith('/pack'), sys.argv\n"
+    res, _ = pictures_job(dict(pictures_pack=ok, note_screen=args, ocr_check=withdir, note_match=pin + withdir, legibility=''))
+    expect(res['ok'] and res['reds'] == 0 and all(s['ok'] for s in res['steps']), f'a pack with no map.md, and what each check is handed: {res}')
+
+
 def test_runner_pictures_with_the_clip_model():
     pin = "REVISION = '6b7c523703ae26e39be4b03774966f8571c7f523'\n"
     res, ran = pictures_job(dict(pictures_pack=PACK, note_screen=CHECK, ocr_check=CHECK, note_match=pin + CHECK, legibility=''))
@@ -333,6 +342,7 @@ def test_runner_pictures_with_the_clip_model():
     expect(any('tesseract-ocr wamerican' in c for c in ran) and any('onnxruntime==' in c for c in ran), 'OCR and model programs installed')
     expect([(s['name'], s['ok']) for s in res['steps']] == [('pictures_pack', False), ('note_screen', True), ('ocr_check', True), ('note_match', True)] and not res['missing'] and res['reds'] == 1, f'all picture checks ran, offline: {res}')
     expect(any('NOTEMATCH FAIL' in l for l in res['steps'][0]['failing']), 'a FAIL line in map.md fails the run although the pack exits 0')
+    expect(any('apt-get install' in c for c in ran) and any('pip install' in c and 'playwright==' in c for c in ran), f'the programs and packages are installed: {ran}')
     res, ran = pictures_job(dict(pictures_pack=PACK, note_screen=CHECK))
     expect(not any('hf_hub_download' in c for c in ran) and res['missing'] == [f'pipeline/qa/{n}.py' for n in ('ocr_check', 'note_match', 'legibility')], f'a commit without the picture checks says what was not run: {res}')
     absent = [s for s in res['steps'] if s['name'] in ('ocr_check', 'note_match', 'legibility')]

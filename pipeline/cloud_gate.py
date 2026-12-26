@@ -97,7 +97,7 @@ def plan_of(api, sha):
         try: listed = list(api.list_jobs(labels={'ys_gate': sha}))
         except Exception as e: return plan, False, f'the hub could not be asked whether this commit has jobs already ({cc.why_of(e)}): nothing is bought; run the same command again', []
         keys = {s['key'] for s in plan['slots']}
-        foreign = [j for j in listed if (j.labels or {}).get('ys_key') not in keys]
+        foreign = [j for j in listed if j.labels.get('ys_key') not in keys]
         if foreign: return plan, False, f'the hub has {len(foreign)} job(s) of this commit that are not of this plan (main moved, or the job program changed): it cannot be read in full, nothing is bought; the next step is a new commit', foreign
         f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_name(f'.{f.name}.{os.getpid()}.tmp'); tmp.write_text(json.dumps(plan))
         with contextlib.suppress(FileExistsError): os.link(tmp, f)
@@ -110,7 +110,7 @@ def plan_of(api, sha):
 
 def foreign_slots(jobs):
     """the other jobs of the commit, so that their reds are read: no steps are expected of them, so none is ever green, and nothing is bought for them"""
-    keys = sorted({(j.labels or {}).get('ys_key') or j.id for j in jobs})
+    keys = sorted({j.labels.get('ys_key') or j.id for j in jobs})
     return [dict(check=f'other-{k}', mode='shard', key=k, steps=None, label='a', video=cc.REPO_VIDEO, flavor=FLAVOR, timeout=cc.TIMEOUT['shard']) for k in keys]
 
 

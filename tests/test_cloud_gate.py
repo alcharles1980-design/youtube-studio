@@ -94,6 +94,17 @@ def test_ten_runs_of_a_test_are_judged():
     expect(end == 'NO VERDICT' and 'no run' in line, f'no run at all: no verdict: {line}')
 
 
+def test_the_base_of_a_branch_two_commits_deep_and_what_a_cut_run_counts_for():
+    S = Scratch(); c = S.commit({'docs/c.md': 'c\n'}); git(S.r, 'push', '-q', 'origin', 'work')
+    with patched(cc, ROOT=S.r): expect(g.base_of(c) == S.main, 'where the branch left main, not the parent')
+    f = 'tests/test_a.py'; ran = steps(f, [True] * 10)
+    cut = dict(name=f'{f} #11', ok=False, rc=None, seconds=1.0, failing=['x'], cut=True, none='n'); killed = dict(name=f'{f} #12', ok=False, rc=137, seconds=1.0, failing=['x'], none='killed')
+    end, line = g.judge_repeat(f, ran + [cut]); expect(end == 'ok', f'a cut run is no run: {line}')
+    end, line = g.judge_repeat(f, ran + [killed]); expect(end == 'ok', f'a killed run is no run: {line}')
+    end, line = g.judge_repeat(f, steps(f, [True] * 10)); expect(line.endswith('(fastest / median / slowest)'), f'nothing more when all is green: {line}')
+    bad = steps(f, [True] * 9 + [False]); bad[-1]['failing'] = ['first', 'z' * 300]; end, line = g.judge_repeat(f, bad); expect(line.endswith(': ' + 'z' * 200), f'why, from the last failing line: {line}')
+
+
 def test_which_changed_files_are_repeated_and_which_are_named():
     files = ['tests/test_a.py', 'tests/test_cloud_states.py', 'tests/test_hooks.sh', 'tests/sub/test_deep.py', 'tests/notes.py', 'pipeline/test_x.py', 'docs/a.md']
     expect(g.unrepeated(files) == ['tests/test_cloud_states.py', 'tests/test_hooks.sh', 'tests/sub/test_deep.py'], f'{g.unrepeated(files)}')
