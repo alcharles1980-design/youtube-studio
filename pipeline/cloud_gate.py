@@ -12,7 +12,8 @@ Exit, as cloud_checks.py: 0 passed, 1 failed, 2 no verdict, 3 still running: run
 What a job's end means is cloud_checks.outcome(), for the suite and the ten runs alike. --again pays on purpose for a job that broke and left no verdict, and only for that: part d
 gets NEW jobs for just the files left over, the suite launches just the broken shards again. A finished job whose result cannot be fetched is pending: run the same command
 again; nothing pays for it twice.
-What has failed stays failed, also when seen only in a job log: it is written into the run record, and no later run takes it away.
+What has failed stays failed, also when seen only in a job log: it is written into the run record, no later run takes it away, and the verdict is FAIL whatever else goes wrong.
+A job that left no result and no end line in its log is UNPROVEN (it may have been red): nothing replaces it until --accept-lost TAG "why" records that it may be run again.
 The first run of a commit writes its run record (in the git folder, ys_gate_runs/<commit>.json): everything that decides a launch (base, changed files, CI setup, job program
 with its sha256, machine type, limits, image, boot line, and every job with its key). Every later run uses it, so neither a merge to main nor a later edit of the program, its
 limits or this file launches or pays for anything again. A fresh clone has no record: it plans anew, adopts the jobs whose keys match, and takes the newest job of a key by
@@ -95,24 +96,28 @@ def read_record(sha):
     return plan
 
 
+def add_reds(into, more):
+    for letter, found in more.items():
+        have = into.setdefault(letter, {})
+        for k, v in found.items(): have.setdefault(k, v)
+
+
 def update(ctx, change):
-    """one change of the run record, read and written under the paid-job lock, so two runs never drop each other's jobs or failures"""
+    """one change of the run record, read and written under the paid-job lock, so two runs never drop each other's jobs or failures. Every red this run knows is written with it."""
     with paidjob.locked():
-        plan = read_record(ctx['sha']); change(plan); paidjob.atomic(record_of(ctx['sha']), json.dumps(plan))
+        plan = read_record(ctx['sha']); add_reds(plan['failed'], ctx['failed']); change(plan); paidjob.atomic(record_of(ctx['sha']), json.dumps(plan))
     ctx['jobs'], ctx['failed'] = plan['jobs'], plan['failed']
 
 
 def remember(ctx, letter, found):
-    """a red run is a red run: what failed is written into the record, and no later run takes it away"""
-    new = {k: v for k, v in found.items() if k not in ctx['failed'].get(letter, {})}
-    update(ctx, lambda p: p['failed'].setdefault(letter, {}).update(new))
+    """a red run is a red run: known at once (also when the record cannot be written), written into the record, and no later run takes it away"""
+    add_reds(ctx['failed'], {letter: found})
+    update(ctx, lambda p: None)
 
 
 # ---------- the jobs of one part ----------
 def job_of(api, ctx, check, mode, part, key_part, timeout, round_=0):
-    """one job as the record keeps it, its key worked out once. NO price is kept: what a job costs is read when it is launched (price_now), never when it was planned (the
-    hub's price list may have been down then, or the price may have changed before a launch that was refused the first time)"""
-    cc.cost_of(api, mode, ctx['flavor'], timeout)      # refused now: a flavor nobody knows, a timeout out of range, one job over the cap at today's price
+    """one job as the record keeps it, its key worked out once. NO price is kept or asked: what a job costs is read when it is launched (cloud_checks.launch_jobs)"""
     return dict(check=check, mode=mode, part=part, key_part=key_part, flavor=ctx['flavor'], timeout=timeout, round=round_, image=ctx['image'], boot=ctx['boot'],
                 key=paidjob.key_of(cc.KIND, ctx['sha'], check, key_part, ctx['image'], ctx['source'], ctx['boot']))
 
@@ -125,47 +130,24 @@ def repeat_jobs(api, ctx, files, round_):
     return out
 
 
-def existing(ctx, j):
-    """the records of job j that the hub has made"""
-    return [r for r in paidjob.records(cc.KIND, cc.REPO_VIDEO) if f"{ctx['sha'][:12]}:{j['check']}" in r['items'] and r.get('key') == j['key'] and r.get('job_id') and r.get('price_h') is not None]
-
-
-def price_now(api, ctx, j):
-    """-> (price an hour, estimate) for the launch of job j, read NOW. A job that already exists keeps the price its record was launched at (it is adopted, not paid)."""
-    have = existing(ctx, j)
-    if have: return have[-1]['price_h'], have[-1].get('est') or 0
-    price_h, est, _ = cc.cost_of(api, j['mode'], j['flavor'], j['timeout'])
-    return price_h, est
-
-
-def afford(api, letter, jobs):
-    """refused before the first launch when the worst case of these jobs is over what a part may cost"""
-    worst = sum(j['timeout'] / 60 * (cc.price_min(api, j['flavor']) or 0) for j in jobs)      # at the price of this moment; a flavor with no price is refused job by job (price_now)
-    if worst > cc.JOB_CAP_USD: raise cc.NoVerdict(f'REFUSED: worst case ${worst:.2f} for {len(jobs)} {jobs[0]["mode"]} jobs is over the ${cc.JOB_CAP_USD:.2f} a part may cost. No job of this part was launched.')
-
-
-def said(e):
-    """an exception as one line of a part that may already have launched jobs: paidjob's and cloud_checks' "Nothing ... launched" is about the one job they refused"""
-    return re.sub(r'Nothing was (uploaded or )?launched\.', 'That job was not launched.', str(e)).replace('\n', ' / ')
+said = cc.said
 
 
 def launch(api, ctx, letter, jobs):
-    """every job of `jobs` not yet launched in this run -> why one is not, or None. Adopted, never launched twice. A refusal is remembered for this run: the next poll does not
-    ask again, and it keeps the jobs already launched. A second try that was refused leaves the record, so that no later run pays for it without --again."""
-    if letter in ctx['refused']: return ctx['refused'][letter]
+    """every job of `jobs` not yet launched in this run -> why one is not, or None. Adopted, never launched twice (cloud_checks.launch_jobs: the existing ones first). A refusal
+    is remembered for this run: the next poll launches nothing new, and still reads every job that exists. A second try that was refused leaves the record, so that no later run
+    pays for it without --again."""
     todo = [j for j in jobs if j['check'] not in ctx['recs']]
-    if any(not existing(ctx, j) for j in todo): afford(api, letter, todo)      # jobs that all exist cost nothing more: a price rise never keeps their results from being read
-    for j in todo:
-        try:
-            price_h, est = price_now(api, ctx, j)
-            ctx['recs'][j['check']] = cc.launch_job(api, types.SimpleNamespace(flavor=j['flavor'], again=False), ctx['sha'], cc.REPO_VIDEO, j['check'], j['part'], j['key_part'], j['mode'], j['image'],
-                                                    ctx['source'], price_h, est, j['timeout'], ctx['branch'], ctx['url'], key=j['key'], boot=j['boot'])
-        except (cc.NoVerdict, paidjob.Stop) as e:
-            ctx['refused'][letter] = why = f"{j['check']} and any job after it: {said(e)[:600]}"
-            drop = {x['check'] for x in todo if x['round'] and not any(r.get('stage') != 'NEVER_LAUNCHED' for r in mine(ctx['sha'], x['check']))}
-            update(ctx, lambda p: p['jobs'].__setitem__(letter, [x for x in p['jobs'][letter] if x['check'] not in drop]))
-            return why
-        except Exception as e: return f"{j['check']} and any job after it: {type(e).__name__}: {str(e)[:160]} (it may exist; run the same command again: a job that exists is adopted)"
+    def start(j, price_h, est):
+        return cc.launch_job(api, types.SimpleNamespace(flavor=j['flavor'], again=False), ctx['sha'], cc.REPO_VIDEO, j['check'], j['part'], j['key_part'], j['mode'], j['image'],
+                             ctx['source'], price_h, est, j['timeout'], ctx['branch'], ctx['url'], key=j['key'], boot=j['boot'])
+    got, why, no = cc.launch_jobs(api, ctx['flavor'], todo, start, f'{todo[0]["mode"]} jobs' if todo else 'jobs', refused=ctx['refused'].get(letter))
+    ctx['recs'].update(got)
+    if no:
+        ctx['refused'][letter] = why
+        drop = {x['check'] for x in todo if x['round'] and x['check'] not in got and not any(r.get('stage') != 'NEVER_LAUNCHED' for r in mine(ctx['sha'], x['check']))}
+        update(ctx, lambda p: p['jobs'].__setitem__(letter, [x for x in p['jobs'][letter] if x['check'] not in drop]))
+    return why or ctx['refused'].get(letter)
 
 
 def note_reds(ctx, jobs, judged):
@@ -193,16 +175,19 @@ def gather(api, sha, ctx, jobs):
     for j in jobs:
         check = j['check']
         if check not in ctx['recs']: continue
-        done = cc.wait(api, ctx['recs'][check], 0)
-        if done is None: running.append(check); continue
-        x = judged[check] = cc.judge(api, done, check, sha)
-        if x.state == 'PENDING': pending.append(f'{check}: result pending, {x.why}: run the same command again (nothing is launched)')
-        elif x.result is None: broken.append(f"{check}: {x.said.splitlines()[0][:200] if x.said else x.why}" + ('; the job log is unclear' if 'unclear' in x.why else ''))
-        elif x.result.get('error'):
-            broken.append(f"{check}: {x.result['error']}")
-            x.result = dict(x.result, steps=[s for s in x.result.get('steps') or [] if not s['ok']])      # of a job that broke, only what had already failed counts
-        elif x.state == 'NONE': broken.append(f'{check}: {x.why}')
-    note_reds(ctx, jobs, judged)
+        try:      # job by job: one that cannot be asked, read or recorded hides nothing of the others
+            done = cc.wait(api, ctx['recs'][check], 0)
+            if done is None: running.append(check); continue
+            x = judged[check] = cc.judge(api, done, check, sha)
+            if x.state == 'PENDING': pending.append(f'{check}: result pending, {x.why}: run the same command again (nothing is launched)')
+            elif x.state == 'UNPROVEN': pending.append(f'{check}: UNPROVEN, {x.why}')
+            elif x.result is None: broken.append(f"{check}: {x.said.splitlines()[0][:200] if x.said else x.why}" + ('; the job log is unclear' if 'unclear' in x.why else ''))
+            elif x.result.get('error'):
+                broken.append(f"{check}: {x.result['error']}")
+                x.result = dict(x.result, steps=[s for s in x.result.get('steps') or [] if not s['ok']])      # of a job that broke, only what had already failed counts
+            elif x.state == 'NONE': broken.append(f'{check}: {x.why}')
+            note_reds(ctx, [j], judged)
+        except Exception as e: broken.append(f'{check}: {type(e).__name__}: {said(e)[:160]} (run the same command again: a job that exists is adopted)')
     return judged, running, pending + broken
 
 
@@ -220,7 +205,7 @@ def run_jobs(api, o, ctx, letter, plan, retry):
         new = retry(judged, round_)
         if new and round_ > AGAIN_MAX: broken.insert(0, f'NO VERDICT after {AGAIN_MAX} more tries: another --again launches nothing. Fix the cause in a new commit.')
         elif new:
-            ctx['again'].add(letter); afford(api, letter, new)
+            ctx['again'].add(letter)
             update(ctx, lambda p: p['jobs'][letter].extend(j for j in new if j['check'] not in {x['check'] for x in p['jobs'][letter]}))
             why = launch(api, ctx, letter, new); jobs = ctx['jobs'][letter]
             judged, running, broken = gather(api, ctx['sha'], ctx, jobs)
@@ -276,41 +261,32 @@ def some(items, n): return '; '.join(items[:n]) + (f'; and {len(items) - n} more
 def suite_once(api, o, ctx, again):
     """-> (exit code, its text, {check: outcome}); again: the shards that broke, and only those, are launched again"""
     buf = io.StringIO()
-    args = types.SimpleNamespace(commit=ctx['sha'], wait=0, again=again, timeout=0, flavor=ctx['flavor'], shards=0, source=ctx['source'], jobs=ctx['jobs'].get('a'), outcomes={}, relaunch=lambda x: x.state == 'NONE')
+    args = types.SimpleNamespace(commit=ctx['sha'], wait=0, again=again, timeout=0, flavor=ctx['flavor'], shards=0, source=ctx['source'], jobs=ctx['jobs'].get('a'), outcomes={}, relaunch=lambda x: x.state == 'NONE',
+                                 refused=ctx['refused'].get('a'))
     try:
         with contextlib.redirect_stdout(buf): code = cc.suite_in_shards(api, args)
     finally:      # also what it said, and the red it saw, before a refusal part-way
+        if getattr(args, 'no', False): ctx['refused']['a'] = args.why
         (ctx['out'] / 'suite.txt').write_text(buf.getvalue())
         remember(ctx, 'a', {check: f'{check}: {cc.red_line(x)}' for check, x in args.outcomes.items() if x.state == 'RED'})
     return code, buf.getvalue(), args.outcomes
 
 
 def part_suite(api, o, ctx):
-    if 'a' in ctx['refused']: raise cc.NoVerdict(ctx['refused']['a'])      # refused earlier in this run: not asked again
     if 'a' not in ctx['jobs']:
         jobs = [job_of(api, ctx, j['check'], j['mode'], j['part'], j['key_part'], cc.TIMEOUT['shard']) for j in cc.shard_jobs(ctx['sha'], SUITE_JOBS)]
         update(ctx, lambda p: p['jobs'].setdefault('a', jobs))
-    try:
-        code, text, seen = suite_once(api, o, ctx, False)
-        if code == 2 and o.again and 'a' not in ctx['again'] and any(x.state == 'NONE' for x in seen.values()):
-            ctx['again'].add('a'); code, text, seen = suite_once(api, o, ctx, True)
-    except (cc.NoVerdict, paidjob.Stop) as e:
-        ctx['refused']['a'] = said(e)[:600]; raise cc.NoVerdict(said(e))
+    code, text, seen = suite_once(api, o, ctx, False)
+    if code == 2 and o.again and 'a' not in ctx['again'] and any(x.state == 'NONE' for x in seen.values()):
+        ctx['again'].add('a'); code, text, seen = suite_once(api, o, ctx, True)
     last = (text.splitlines() or [''])[-1][:400]
     if code == 1: remember(ctx, 'a', {'suite': last})
-    red = ctx['failed']['a']      # suite_once made the key
-    named = some([v for k, v in red.items() if k != 'suite'], 3)
-    if red and code != 3:
-        line = red.get('suite', 'seen while other shards ran')
-        if code != 1: line = 'an earlier run of this commit was red, and that stands: ' + line
-        code, last = 1, line + (f'; red: {named}' if named[:80] not in line else '')
-    elif red: last += f'; already red: {named}'
+    if ctx['refused'].get('a'): last += f"; {ctx['refused']['a'][:600]}"
     f = cc.ROOT / 'WORK/cloud_checks/checks' / ctx['sha'] / 'suite/result.json'
     secs = json.loads(f.read_text()).get('slowest_job_seconds') if code != 3 and f.exists() else None
     return part('a', 'full test suite', STATE[code], last, secs, any(x.state == 'PENDING' for x in seen.values()))
 
 
-# ---------- part d: new and changed tests, ten times ----------
 def judge_repeat(f, steps, times_wanted=REPEAT):
     """the runs of one test file -> (verdict, line). A red or stopped run is a failure however few runs there are; ok only when all `times_wanted` ran and passed (the number the run record fixed). A run cut by the end
     of its job, or one that was killed, is no run."""
@@ -318,15 +294,13 @@ def judge_repeat(f, steps, times_wanted=REPEAT):
     times = f'{len(mine_)} runs, {min(secs):.0f} / {statistics.median(secs):.0f} / {max(secs):.0f} s (fastest / median / slowest)' if mine_ else 'no run'
     red = sum(not s['ok'] for s in mine_)
     end = 'SLOW' if any(s['rc'] is None for s in mine_) else ('FLAKY' if red < len(mine_) else 'FAILS') if red else 'NO VERDICT' if len(mine_) != times_wanted else 'ok'
-    return end, f'{end} {f}: {times}' + (f', {red} of {len(mine_)} red' if red else '')
+    why = next((s['failing'][-1][:200] for s in mine_ if not s['ok'] and s.get('failing')), '')
+    return end, f'{end} {f}: {times}' + (f', {red} of {len(mine_)} red' if red else '') + (f': {why}' if why else '')
 
 
 def unrepeated(files):
     """changed test files part d does not run: shell tests, test_*.py anywhere else under tests/, and NOT_REPEATED"""
     return [f for f in files if f.startswith('tests/') and (f in NOT_REPEATED or f.endswith('.sh') or (re.search(r'/test_[^/]*\.py$', f) and not re.fullmatch(r'tests/test_\w+\.py', f)))]
-
-
-def runs_nothing(sha, f): return cc.runs_no_test(cc.git('show', f'{sha}:{f}').stdout)      # cloud_checks' rule
 
 
 def file_results(tests, jobs, judged, failed, times):
@@ -341,24 +315,21 @@ def file_results(tests, jobs, judged, failed, times):
 
 
 def part_repeat(api, o, ctx):
-    tests = ctx['tests']; what = f'{len(tests)} new or changed test files x{ctx["times"]}'
     skipped = unrepeated(ctx['files']); note = [f'NOT COVERED (changed, not repeated): {", ".join(skipped)}'] if skipped else []
-    quiet = [f for f in tests if runs_nothing(ctx['sha'], f)]
-    empty = [f'NOTHING RAN {f}: running it would run none of its tests (no `if __name__ == "__main__":` runner, or nothing at all)' for f in quiet]
-    tests = [f for f in tests if f not in quiet and f not in skipped]
-    if not tests and not empty: return part('d', what, 'PASS', note[0] if note else 'the diff adds or changes no test file')
-    ends_of = lambda jobs, judged: file_results(tests, jobs, judged, ctx['failed']['d'], ctx['times'])
-    waiting = lambda jobs, judged: {f for j in jobs if judged[j['check']].state == 'PENDING' for f in j['part']['files']}
+    tests = [f for f in ctx['tests'] if f not in skipped]; what = f'{len(tests)} new or changed test files x{ctx["times"]}'
+    if not tests: return part('d', what, 'PASS', note[0] if note else 'the diff adds or changes no test file')
+    ends_of = lambda jobs, judged: file_results(tests, jobs, judged, ctx['failed'].get('d', {}), ctx['times'])
+    waiting = lambda jobs, judged: {f for j in jobs if j['check'] not in judged or judged[j['check']].state in ('PENDING', 'UNPROVEN') for f in j['part']['files']}      # not judged, or nothing proven about it
 
     def retry(judged, round_):
-        jobs = ctx['jobs']['d']; pending = waiting(jobs, judged)      # a pending file is never paid for again
+        jobs = ctx['jobs']['d']; pending = waiting(jobs, judged)      # a pending or unproven file is never paid for again
         left = [f for f, (e, _) in zip(tests, ends_of(jobs, judged)) if e == 'NO VERDICT' and f not in pending]
         return repeat_jobs(api, ctx, left, round_)      # no file left = no job
     jobs, judged, running, broken = run_jobs(api, o, ctx, 'd', lambda: repeat_jobs(api, ctx, tests, 0), retry)
     ends = ends_of(jobs, judged); pending = any(x.state == 'PENDING' for x in judged.values())
     if running: return part('d', what, 'RUNNING', '; '.join([f'{len(running)} of {len(jobs)} jobs still running ({some(running, 6)})', *broken[-1:]]), pending=pending)
-    (ctx['out'] / 'repeat.txt').write_text('\n'.join([l for _, l in ends] + empty + note) + '\n')
-    bad = [l for e, l in ends if e in BAD] + empty; unknown = [l for e, l in ends if e == 'NO VERDICT']
+    (ctx['out'] / 'repeat.txt').write_text('\n'.join([l for _, l in ends] + note) + '\n')
+    bad = [l for e, l in ends if e in BAD]; unknown = [l for e, l in ends if e == 'NO VERDICT']
     if unknown: unknown += broken
     state = 'FAIL' if bad else 'NO VERDICT' if unknown else 'PASS'
     return part('d', what, state, '; '.join([x for x in [some(bad + unknown, 4)] if x] + note) or f"all {len(tests)} files green {ctx['times']} times; times: {ctx['out'] / 'repeat.txt'}", slowest(judged), pending)
@@ -370,43 +341,74 @@ PARTS = (('a', 'suite-', part_suite), ('d', 'repeat-', part_repeat))
 
 def run_part(letter, prefix, fn, api, o, ctx):
     """one part never hides the others: a refusal or a hub error in it is that part's NO VERDICT. While any job of the part still runs, the part is RUNNING and names it."""
-    try: p = fn(api, o, ctx)
+    try:
+        p = fn(api, o, ctx)
     except (cc.NoVerdict, paidjob.Stop) as e: p = part(letter, fn.__name__.removeprefix('part_'), 'NO VERDICT', said(e)[:600])
     except Exception as e: p = part(letter, fn.__name__.removeprefix('part_'), 'NO VERDICT', f'{type(e).__name__}: {str(e)[:200]} (run the same command again: a job that exists is adopted)'.replace('\n', ' / ')[:300])
-    if p['state'] != 'RUNNING':
-        running = live(api, ctx['sha'], prefix)
-        if running: p.update(state='RUNNING', detail=f"{p['detail']}; still running: {', '.join(running)}")
+    try: running = [] if p['state'] == 'RUNNING' else live(api, ctx['sha'], prefix)
+    except Exception as e: running = [f'jobs not known ({type(e).__name__}: {str(e)[:160]})']
+    if running: p.update(state='RUNNING', detail=f"{p['detail']}; still running: {', '.join(running)}")
     return p
 
 
+def red_lines(found):
+    """one line a red test; the suite's own last line only when it names no shard"""
+    return [v if isinstance(v, str) else v[1] for k, v in found.items() if k != 'suite' or len(found) == 1]
+
+
 def verdict(parts):
-    """-> exit code: still running wins (run it again), then a failure, then a missing verdict"""
+    """-> exit code: a failure wins (also while other jobs run), then still running (run it again), then a missing verdict"""
     states = [p['state'] for p in parts]
-    return 3 if 'RUNNING' in states else 1 if 'FAIL' in states else 2 if set(states) != {'PASS'} else 0
+    return 1 if 'FAIL' in states else 3 if 'RUNNING' in states else 2 if set(states) != {'PASS'} else 0
+
+
+def conclude(ctx, parts):
+    """THE verdict, in this one place, from everything known: a red run in the run record or seen in this call is FAIL, whatever else raised, was refused, could not be asked
+    or still runs. -> exit code; the parts are marked."""
+    with contextlib.suppress(cc.NoVerdict): add_reds(ctx['failed'], read_record(ctx['sha'])['failed'])      # another run's too
+    for p in parts:
+        p['running'] = p['state'] == 'RUNNING'
+        lines = red_lines(ctx['failed'].get(p['part']) or {})
+        if not lines: continue
+        if not all(l[:80] in p['detail'] for l in lines[:3]): p['detail'] = f"RED: {some(lines, 3)}; {p['detail']}"
+        if p['state'] != 'FAIL': p['state'], p['detail'] = 'FAIL', 'a red run of this commit stands. ' + p['detail']
+    return verdict(parts)
 
 
 def report(ctx, parts):
-    code = verdict(parts); est = act = 0.0
+    code = conclude(ctx, parts); est = act = 0.0
     print(f"CLOUD GATE {STATE[code]}: commit {ctx['sha'][:12]} against {ctx['base'][:12]} ({len(ctx['files'])} files changed)")
-    pending = code == 3
+    running = any(p['running'] for p in parts); pending = running
     for (_, prefix, _), p in zip(PARTS, parts):
         e, a, n, owed = money(ctx['sha'], prefix); est += e; act += a; pending = pending or owed; p.update(est_usd=e, actual_usd=a, jobs=n)
         t = f"{p['seconds'] / 60:.1f} min" if p['seconds'] else '-'
         print(f"  {p['part']}  {p['state']:<10} {t:>9}  est ${e:.4f}  actual ${a:.4f}  {n:>2} jobs  {p['what']}: {p['detail']}")
     for letter, why in NOT_BUILT: print(f'  {letter}  {why}')
+    accepted = [cc.lost_line(r['tag'], r['accepted_lost']) for r in mine(ctx['sha'], '') if r.get('accepted_lost')]
+    for line in accepted: print('  ' + line)
     print(f"  cost: estimated ${est:.4f}, actual {'so far ' if pending else ''}${act:.4f}; files: {ctx['out']}")
     if code == 2:
         if any(p.get('pending') for p in parts): print(f"  NO VERDICT: a finished job's result cannot be read yet: python3 pipeline/cloud_gate.py {ctx['sha']} (without --again); nothing is launched for it")
-        print(f"  NO VERDICT: once the cause is fixed, python3 pipeline/cloud_gate.py {ctx['sha']} --again launches again only what broke and left no verdict, never a pending job")
+        print(f"  NO VERDICT: once the cause is fixed, python3 pipeline/cloud_gate.py {ctx['sha']} --again launches again only what broke and left no verdict, never a pending or unproven job")
     if code == 3: print('  STILL RUNNING: run the same command again (without --again); it only polls, nothing is launched twice.')
-    (ctx['out'] / 'gate.json').write_text(json.dumps(dict(commit=ctx['sha'], base=ctx['base'], verdict=STATE[code], est_usd=round(est, 4), actual_usd=round(act, 4), parts=parts), indent=1))
+    if code == 1 and running: print('  Jobs are still running: run the same command again to collect them; the verdict stays FAIL.')
+    (ctx['out'] / 'gate.json').write_text(json.dumps(dict(commit=ctx['sha'], base=ctx['base'], verdict=STATE[code], est_usd=round(est, 4), actual_usd=round(act, 4), accepted_lost=accepted, parts=parts), indent=1))
     return code
+
+
+def known_reds(commit, ctx):
+    """every red known for this commit, from this run and from its record, when the run itself could not finish"""
+    found = {}
+    if ctx: add_reds(found, ctx['failed'])
+    with contextlib.suppress(Exception): add_reds(found, read_record(git_out('rev-parse', '--verify', f'{commit}^{{commit}}').strip())['failed'])
+    return [l for f in found.values() for l in red_lines(f)]
 
 
 def main(argv, api=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('commit'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
+    a.add_argument('commit'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true'); a.add_argument('--accept-lost', nargs=2, metavar=('TAG', 'WHY'))
     o = a.parse_args(argv)
+    ctx = None
     try:
         if api is None:
             from huggingface_hub import HfApi
@@ -415,15 +417,19 @@ def main(argv, api=None):
         plan = plan_of(sha)
         out = cc.ROOT / 'WORK/cloud_gate' / sha; out.mkdir(parents=True, exist_ok=True)
         ctx = dict(plan, sha=sha, branch=branch, url=url, out=out, recs={}, refused={}, again=set())
+        if o.accept_lost: cc.accept_lost(api, sha, *o.accept_lost)
         end = time.time() + o.wait
         while True:
             parts = [run_part(letter, prefix, fn, api, o, ctx) for letter, prefix, fn in PARTS]
-            if verdict(parts) != 3 or time.time() >= end: break
+            if all(p['state'] != 'RUNNING' for p in parts) or time.time() >= end: break
             time.sleep(min(POLL, max(0.1, end - time.time())))
         return report(ctx, parts)
-    except (cc.NoVerdict, paidjob.Stop) as e: print(e); return 2
+    except (cc.NoVerdict, paidjob.Stop) as e: print(e)
     except Exception as e:      # never a traceback with exit 1, which means "the commit failed"
-        print(f'CLOUD GATE NO VERDICT ({type(e).__name__}: {str(e)[:200]}). Jobs already launched stay launched: run the same command again, they are adopted.'); return 2
+        print(f'CLOUD GATE NO VERDICT ({type(e).__name__}: {str(e)[:200]}). Jobs already launched stay launched: run the same command again, they are adopted.')
+    reds = known_reds(o.commit, ctx)
+    if not reds: return 2
+    print(f'CLOUD GATE FAIL: a red run of this commit is known, whatever else went wrong: {some(reds, 3)}'); return 1
 
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

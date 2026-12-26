@@ -144,12 +144,15 @@ def test_result_parsing():
     rc, out = R.tests('--again'); expect(rc == 2 and len(R.jobs()) == 1 and 'nothing is launched' in out, f'a finished job whose result cannot be fetched is not paid again: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
     R.set('result', 'pass'); rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'and the next call fetches it: rc {rc}')
     R = Repo(); R.set('stage', 'ERROR'); R.set('result', 'none'); rc, out = R.tests()
-    expect(rc == 2 and 'not known to be whole' in out and 'nothing is launched' in out, f'a dead job, first look: its log has no end line, so it is not yet taken as whole: rc {rc}: {out[-500:]}')
-    rc, out = R.tests('--again'); expect(rc == 2 and len(R.jobs()) == 1, f'and --again pays for nothing while that is open: rc {rc}, {len(R.jobs())} jobs')
-    for f in (R.r / 'WORK/cloud_checks/log_seen').glob('*.json'): f.write_text(json.dumps(dict(json.loads(f.read_text()), at=time.time() - 60)))      # a minute later
-    rc, out = R.tests(); expect(rc == 2 and 'ran out of memory' in out and '--again' in out, f'the same log a minute later: whole; a dead job shows its log tail: rc {rc}: {out[-500:]}')
+    expect(rc == 2 and 'no end line' in out and 'may have been red' in out and '--accept-lost' in out, f'a dead job with no end line: nothing proves how it ended: rc {rc}: {out[-500:]}')
+    tag = R.records()[0]['tag']
+    time.sleep(1); rc, out = R.tests('--again'); expect(rc == 2 and len(R.jobs()) == 1, f'and --again alone pays for nothing: rc {rc}, {len(R.jobs())} jobs')
+    rc, out = R.tests('--accept-lost', tag, ' '); expect(rc == 2 and 'needs a reason' in out, f'no word without a reason: {out[-300:]}')
+    rc, out = R.tests('--accept-lost', 'no-such-run', 'x'); expect(rc == 2 and 'no check run of commit' in out, f'only a run of this commit: {out[-300:]}')
+    rc, out = R.tests('--accept-lost', tag, 'the machine ran out of memory'); expect('ACCEPTED AS LOST: run ' + tag in out and 'hub stage ERROR' in out and 'the machine ran out of memory' in out and len(R.jobs()) == 1, f'the word is printed, and launches nothing by itself: rc {rc}: {out[-600:]}')
+    word = next(r for r in R.records() if r['tag'] == tag)['accepted_lost']; expect(word['why'] == 'the machine ran out of memory' and word['stage'] == 'ERROR' and word['when'], f'and stored in the run record: {word}')
     rc, out = R.tests(); expect(rc == 2 and len(R.jobs()) == 1, f'a dead job is not relaunched by itself: rc {rc}, {len(R.jobs())} jobs')
-    rc, out = R.tests('--again'); expect(len(R.jobs()) == 2, '--again relaunches it')
+    rc, out = R.tests('--again'); expect(len(R.jobs()) == 2, f'--again relaunches it now: {out[-300:]}')
     R = Repo(); R.set('result', 'none'); rc, out = R.tests(); rc2, out = R.tests(); expect(rc == 2 and rc2 == 2 and len(R.jobs()) == 1, f'completed with no result: {rc} {rc2}, {len(R.jobs())} jobs')
 
 

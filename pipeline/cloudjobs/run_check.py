@@ -34,9 +34,46 @@ CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']
 PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(sys.argv[1], f, revision=sys.argv[2]) for f in sys.argv[3:]]'
 
 
+# what a test file really RAN, counted while it runs as a script: every function or method it defines whose name starts with "test" (or runTest) must have been entered, and it
+# must hold some statement to run. Else the run is red. The proof file is written only by this program's own end: a run that leaves early (os._exit) has proved nothing.
+RAN = r'''import ast, os, sys, types
+
+def main():
+    path, proof = os.path.abspath(sys.argv[1]), sys.argv[2]
+    with open(path, 'rb') as f: source = f.read()
+    tree = ast.parse(source, path); want, seen, me = set(), set(), os.getpid()
+    defs = (ast.FunctionDef, ast.AsyncFunctionDef)
+    def walk(node, head):
+        for n in ast.iter_child_nodes(node):
+            if isinstance(n, ast.ClassDef): walk(n, head + n.name + '.')
+            elif isinstance(n, defs):
+                if n.name.startswith('test') or n.name == 'runTest': want.add(head + n.name)
+            else: walk(n, head)
+    walk(tree, '')
+    idle = all(isinstance(n, (*defs, ast.ClassDef, ast.Pass)) or isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant) for n in tree.body)
+    mon = sys.monitoring
+    def start(code, at):
+        if code.co_filename == path: seen.add(code.co_qualname)
+        return mon.DISABLE
+    mon.use_tool_id(4, 'ys-ran'); mon.register_callback(4, mon.events.PY_START, start); mon.set_events(4, mon.events.PY_START)
+    sys.argv = [path]; sys.path[0] = os.path.dirname(path)
+    module = sys.modules['__main__'] = types.ModuleType('__main__'); module.__file__ = path      # the file is __main__, as when python runs it
+    try: exec(compile(source, path, 'exec'), module.__dict__)
+    except SystemExit as e:
+        if e.code not in (None, 0): raise
+    missing = sorted(want - seen)
+    if idle or missing:
+        print('NOTHING RAN: ' + (('never called: ' + ', '.join(missing[:5])) if missing else 'the file holds nothing to run')); sys.exit(1)
+    if os.getpid() == me:
+        with open(proof, 'w') as f: f.write('ran')
+
+main()
+'''
+
+
 class Run:
     def __init__(self, work, deadline, env):
-        self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []; self.user = None; self.tag = ''
+        self.work = work; self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []; self.user = None; self.tag = ''
 
     def say(self, text):
         print(text, flush=True); self.log.write(text + '\n'); self.log.flush()
@@ -65,11 +102,12 @@ class Run:
         if rc != 0: raise RuntimeError(f'setup step failed (exit {rc}): {cmd if isinstance(cmd, str) else " ".join(cmd)}'[:300])
         return out
 
-    def step(self, name, cmd, cwd, limit=None, env=None, failing=None, repo_check=False):
+    def step(self, name, cmd, cwd, limit=None, env=None, failing=None, repo_check=False, proof=None):
         """one check: recorded with its verdict and the lines that say why. A step that did not end by the check's own answer is marked `none` (no verdict, never a red test):
         stopped by the job's own end (also `cut`), killed (out of memory), or, for CI's repo check, ended in repo_ci.sh's setup before any test. A red one is also printed as
         a YS-RED line with this run's tag, so the gate still reads it from the job log when no result arrives."""
         t0 = time.time(); left = self.deadline - t0; rc, out = self.sh(cmd, cwd=cwd, limit=limit, env=env, user=self.user); ok = rc == 0
+        if ok and proof and not proof.exists(): ok, rc, out = False, 1, out + '\nNOTHING RAN: the run ended before its tests could be counted'
         why = [] if ok else (failing or tail)(out)
         if rc is None: why = why + [f'STOPPED: no result inside the time limit ({time.time() - t0:.0f} s)']
         none = None
@@ -107,8 +145,15 @@ def map_failures(text):
     return [l[:300] for l in text.split('\n')[:30] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
 
 
+def run_file(run, repo, name, f, limit):
+    """one run of one test file, under RAN: green only when what it defines was really run"""
+    program, proof = run.work / 'ran.py', run.work / 'ran'
+    program.write_text(RAN); proof.unlink(missing_ok=True)
+    run.step(name, ['python3', str(program), f, str(proof)], repo, limit=limit, proof=proof)
+
+
 def run_tests(run, repo, spec):
-    for f in spec['files']: run.step(f, ['python3', f], repo, limit=TEST_LIMIT)
+    for f in spec['files']: run_file(run, repo, f, f, TEST_LIMIT)
 
 
 def bash(cmd): return ['bash', '-e', '-c', cmd]      # a GitHub `run:` step with no shell named
@@ -121,7 +166,7 @@ def run_repeat(run, repo, spec):
     for f in spec['files']:
         for k in range(spec['times']):
             if run.deadline - time.time() < 1: return
-            run.step(f'{f} #{k + 1}', ['python3', f], repo, limit=spec['limit'])
+            run_file(run, repo, f'{f} #{k + 1}', f, spec['limit'])
 
 
 def ci_setup(run, spec, work, token_free_env):

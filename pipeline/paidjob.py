@@ -86,8 +86,8 @@ def inspect_stage(api, jid):
 
 
 def refused(e):
-    """a definitive refusal (HTTP 400 / 422; 401 / 402 / 403: bad token, no credit, not allowed): the hub made no job"""
-    return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 401, 402, 403, 422)
+    """a definitive refusal (HTTP 400 / 422; 401 / 402 / 403: bad token, no credit, not allowed; 429: rate limit): the hub made no job"""
+    return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 401, 402, 403, 422, 429)      # 429: turned away by the rate limit
 
 
 def off_reason():

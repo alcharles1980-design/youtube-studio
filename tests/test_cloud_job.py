@@ -88,7 +88,7 @@ def test_a_repeat_run_cut_by_the_job_is_no_run():
 
 
 def test_the_job_keeps_and_marks_the_right_runs():
-    m = runner(); d, r = job_repo(); (r / 'tests/q.py').write_text('pass\n'); (r / 'tests/z.py').write_text('import time; time.sleep(9)\n')
+    m = runner(); d, r = job_repo(); (r / 'tests/q.py').write_text('print(1)\n'); (r / 'tests/z.py').write_text('import time; time.sleep(9)\n')
     run = m.Run(d, time.time() + 600, dict(os.environ)); m.run_repeat(run, r, dict(files=['tests/z.py'], times=1, limit=0.5))
     m.run_repeat(run, r, dict(files=['tests/q.py'], times=1, limit=60))
     run.deadline = time.time() + 4; m.run_repeat(run, r, dict(files=['tests/q.py'], times=1, limit=60))

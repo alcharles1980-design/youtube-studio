@@ -1,10 +1,11 @@
 """What the two test files of the cloud gate share (test_cloud_job.py, test_cloud_gate.py). Not a test file."""
-import atexit, contextlib, pathlib, shutil, subprocess, sys, tempfile
+import atexit, contextlib, pathlib, shutil, subprocess, sys, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
 import cloud_checks as cc
 
 FAILS = []
+NOHUB = types.SimpleNamespace(list_jobs=lambda labels=None: [])      # a hub that holds no job
 
 
 def expect(c, m):

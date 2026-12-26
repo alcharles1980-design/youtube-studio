@@ -1,6 +1,6 @@
 """What a job's end means (cloud_checks.outcome) and what the suite and the ten runs do with it. NOTHING IS LAUNCHED AND NOTHING IS SPENT: the launcher is stood in for,
 collecting and judging are the real code on a stand-in hub. Run: python3 tests/test_cloud_outcome.py"""
-import contextlib, csv, io, itertools, json, pathlib, sys, types
+import contextlib, csv, io, itertools, json, pathlib, sys, time, types
 import cloud_gate_fixture as fx
 from cloud_gate_fixture import expect, git, patched
 import cloud_checks as cc, cloud_gate as g, paidjob
@@ -81,15 +81,17 @@ def test_the_table():
     results = {'none': (None, None), 'unreadable': (cc.UNREADABLE, None), 'unfetched': (cc.UNFETCHED, 'PENDING'), 'green': (res([step()]), 'PASS'), 'red': (res([red]), 'RED'),
                'setup failed': (res([], error='RuntimeError: apt'), 'NONE'), 'red then broke': (res([red], error='x'), 'RED'), 'cut': (res([cut]), 'NONE'), 'killed': (res([step(), killed]), 'NONE'),
                'no step, not ok': (res([], ok=False), 'NONE')}
-    logs = {'unreadable': (None, 'PENDING'), 'empty': ([], 'NONE'), 'red': (['x', red_line('T')], 'RED'), 'another run\'s red': ([red_line('U')], 'NONE'),
-            'an indented red line (a test\'s output)': (['  ' + red_line('T')], 'NONE'), 'ended badly': (['$ apt-get', '(exit 100)'], 'NONE'), 'stopped': (['(STOPPED after 9 s)'], 'NONE')}
+    end = 'YS-END T'
+    logs = {'unreadable': (None, 'UNPROVEN'), 'empty': ([], 'UNPROVEN'), 'no end line': (['x'], 'UNPROVEN'), 'another run\'s end line': (['YS-END U'], 'UNPROVEN'), 'red': (['x', red_line('T')], 'RED'),
+            'another run\'s red': ([red_line('U'), end], 'NONE'), 'an indented red line (a test\'s output)': (['  ' + red_line('T'), end], 'NONE'), 'ended badly': (['$ apt-get', '(exit 100)', end], 'NONE'),
+            'stopped': (['(STOPPED after 9 s)', end], 'NONE'), 'an indented end line': (['  ' + end], 'UNPROVEN')}
     n = 0
     for stage, (rk, (r, says)), (lk, (log, by_log)), rec in itertools.product((None, 'COMPLETED', 'ERROR', 'CANCELED', 'DELETED'), results.items(), logs.items(), ((), (('t', 1, []),))):
         want = 'RED' if rec or says == 'RED' or lk == 'red' else 'RUNNING' if stage is None else says or by_log
         x = cc.outcome(stage, r, log, 'T', rec); n += 1
         expect(x.state == want, f'table: stage {stage}, result {rk}, log {lk}, record {bool(rec)}: {x.state}, not {want}')
         if lk in ('ended badly', 'stopped') and r in (None, cc.UNREADABLE) and x.state == 'NONE': expect('unclear' in x.why, f'table: a log that cannot tell says so: {x.why}')
-    expect(n == 5 * 10 * 7 * 2, f'table: {n} combinations')
+    expect(n == 5 * 10 * 10 * 2, f'table: {n} combinations')
 
 
 def test_a_result_that_cannot_be_fetched_is_never_paid_again():
@@ -105,7 +107,7 @@ def test_a_result_that_cannot_be_fetched_is_never_paid_again():
     H = real(**{'suite-1of2': 'lost', 'suite-2of2': 'down'}); H.gate(); H.asked.clear(); H.gate('--again')
     expect(again(H) == ['suite-1of2'], f'the suite, pending beside broken: only the broken shard: {again(H)}')
     H = real(**{'suite-2of2': 'lost'}); H.logs['suite-2of2'] = OSError('log 503'); H.gate(); H.asked.clear(); code, out = H.gate('--again')
-    expect(code == 2 and again(H) == [] and 'cannot be read' in out, f'no result and no log: looked at again, not paid: {again(H)} {out}')
+    expect(code == 2 and again(H) == [] and 'UNPROVEN' in out, f'no result and no log: looked at again, not paid: {again(H)} {out}')
 
 
 def test_again_of_the_suite_launches_only_the_broken_shard():
@@ -128,37 +130,30 @@ def test_a_red_run_seen_in_a_job_log_stays():
     H.results.update(good()); code2, out2 = H.gate()
     expect(code == code2 == 1 and 'the flake' in out2, f'red in the log of a pending job: recorded at once: {code} {code2} {out2}')
     H = real(**{'suite-1of2': 'running', 'suite-2of2': dict(steps=steps('tests/test_a.py', [False]))}); code, out = H.gate()
-    expect(code == 3, f'still running: {out}')
+    expect(code == 1 and 'Jobs are still running' in out, f'a red shard is the verdict while another runs: {out}')
     H.results.update(good()); code, out = H.gate()
     expect(code == 1 and 'tests/test_a.py' in out, f'a red shard seen while another ran is recorded: {code} {out}')
 
 
-def test_a_log_counts_only_when_it_is_whole():
-    """hf_rev2_C2: the hub's log call returns what has arrived and raises nothing when the stream pauses. A log with no end line is not known to be whole: its red lines count,
-    the absence of one does not, and nothing is paid for until a later read agrees (or the end line arrives)."""
-    base = fx.tmp('ys_gate_'); now = [1000.0]; reads = []
-    api = types.SimpleNamespace(fetch_job_logs=lambda job_id: reads[-1])
+def test_no_end_line_is_never_proof():
+    """3a-A2: two equal reads of a stalled stream agree too, and so do two empty ones. A log with no end line proves nothing but the red lines in it, however often it is read."""
     rec = dict(tag='T', job_id='j', stage='ERROR', state='closed')
-    with patched(cc, ROOT=base), patched(cc.time, time=lambda: now[0]):
-        table = ((['a', 'YS-END T'], 0, list, 'the end line: whole at once'), (['a'], 0, cc.Cut, 'no end line, first read: not known whole'), (['a'], 29, cc.Cut, 'the same lines too soon after'),
-                 (['a'], 1, list, 'the same lines half a minute (30 s) after the first read: whole'), (['a', 'b'], 40, cc.Cut, 'more lines than before: the earlier read was cut, start again'),
-                 (['a', 'b'], 80, list, 'and the same again later: whole'), (['a', 'YS-END OTHER'], 0, cc.Cut, 'another run\'s end line is none'), (['a', '  YS-END T'], 0, cc.Cut, 'an end line inside a test\'s output is none'))
-        for lines, later, kind, why in table:
-            now[0] += later; reads.append(lines); got = cc.job_log(api, rec); expect(type(got) is kind and list(got) == lines, f'whole log: {why}: {type(got).__name__} {got}')
-        def boom(job_id): raise OSError('503 for /jobs/x404y, request id 404404')
-        expect(cc.job_log(types.SimpleNamespace(fetch_job_logs=boom), rec) is None, 'a log that cannot be read now, whatever its message holds: None (pending)')
-        def gone(job_id): raise NotThere('gone')
-        expect(cc.job_log(types.SimpleNamespace(fetch_job_logs=gone), rec) == [] and type(cc.job_log(types.SimpleNamespace(fetch_job_logs=gone), rec)) is list, 'the hub answers 404 for the job: nothing to read, for good: an empty whole log')
-        expect(cc.job_log(types.SimpleNamespace(), dict(tag='N', job_id=None, stage='UNSEEN_LAUNCH', state='closed')) == [], 'a run that never had a job: nothing to read, for good, and the hub is not asked')
-    red = red_line('T')
-    for log, want in ((cc.Cut(['x']), 'PENDING'), (cc.Cut([]), 'PENDING'), (cc.Cut(['x', red]), 'RED'), (['x'], 'NONE'), (['x', red], 'RED')):
-        for result in (None, cc.UNREADABLE):
-            x = cc.outcome('ERROR', result, log, 'T'); expect(x.state == want, f'outcome of a {type(log).__name__} log {log} with result {result}: {x.state}, not {want}')
-    # the gate: a red repeat job that lost its result, read while the stream pauses: pending, never "broke"; --again pays nothing; the whole log then says red, for good
+    for lines in (['a'], [], ['a', 'YS-END OTHER'], ['a', '  YS-END T']):
+        api = types.SimpleNamespace(fetch_job_logs=lambda job_id: lines)
+        for later in (0, 31, 3600):
+            with patched(cc.time, time=lambda: 1000.0 + later): x = cc.outcome('ERROR', None, cc.job_log(api, rec), 'T')
+            expect(x.state == 'UNPROVEN', f'read {lines} again after {later} s: still no proof: {x.state}')
+    def boom(job_id): raise OSError('503 for /jobs/x404y, request id 404404')
+    expect(cc.job_log(types.SimpleNamespace(fetch_job_logs=boom), rec) is None, 'a log that cannot be read now, whatever its message holds: None')
+    def gone(job_id): raise NotThere('gone')
+    expect(cc.outcome('DELETED', None, cc.job_log(types.SimpleNamespace(fetch_job_logs=gone), rec), 'T').state == 'UNPROVEN', 'the hub has no log any more: what the job saw is not known')
+    expect(cc.outcome('UNSEEN_LAUNCH', None, cc.job_log(types.SimpleNamespace(), dict(rec, job_id=None)), 'T').state == 'NONE', 'a run that never had a job: nothing ran, and the hub is not asked')
+    # the gate: a red repeat job that lost its result, read while the stream pauses: unproven, --again pays nothing however late; the whole log then says red, for good
     check = 'repeat-1of2'; whole = ['noise', red_line('run-' + check, 'tests/test_mod.py #3', 1, 'AssertionError: the flake'), 'YS-END run-' + check]
     H = real(**{check: 'lost'}); H.stage[check] = 'ERROR'; H.logs[check] = whole[:1]; H.after = {check: good()[check]}
-    code, out = H.gate(); H.asked.clear(); code2, out2 = H.gate('--again')
-    expect(code == code2 == 2 and again(H) == [] and 'not known to be whole' in out and 'without --again' in out2, f'a cut log: pending, and --again launches nothing: {code} {code2} {again(H)} {out2}')
+    code, out = H.gate(); H.asked.clear(); code2, out2 = H.gate('--again'); now = time.time()
+    with patched(cc.time, time=lambda: now + 3600): code3, out3 = H.gate('--again')
+    expect(code == code2 == code3 == 2 and again(H) == [] and 'UNPROVEN' in out3 and '--accept-lost run-repeat-1of2' in out3, f'a cut log: unproven, --again launches nothing: {code} {code2} {code3} {again(H)} {out3}')
     H.logs[check] = whole; code, out = H.gate(); H.asked.clear(); H.results[check] = good()[check]; code2, out2 = H.gate('--again')
     expect(code == code2 == 1 and 'the flake' in out and again(H) == [], f'the whole log shows the red run: FAIL, and it stays: {code} {code2} {again(H)} {out2}')
 
@@ -174,7 +169,7 @@ def test_every_state_of_a_run_has_one_answer():
             ('ended, no result, whole log',    'lost',     'ERROR',         True,   'end',                    (2, False),                        (0, True)),
             ('ended, no result, cut log',      'lost',     'ERROR',         True,   ['x'],                    (2, False),                        (2, False)),
             ('ended, no result, log unreadable', 'lost',   'ERROR',         True,   OSError('503'),           (2, False),                        (2, False)),
-            ('gone from the hub (404)',        'lost',     'DELETED',       True,   NotThere('gone'),         (2, False),                        (0, True)),
+            ('gone from the hub (404)',        'lost',     'DELETED',       True,   NotThere('gone'),         (2, False),                        (2, False)),
             ('abandoned before a job was seen', 'lost',    'UNSEEN_LAUNCH', False,  OSError('never asked'),   (2, False),                        (0, True)))
     for name, result, stage, has_job, log, plain, again_ in rows:
         for flag, (want, relaunch) in (((), plain), (('--again',), again_)):
@@ -182,7 +177,7 @@ def test_every_state_of_a_run_has_one_answer():
             if log is not None: H.logs['repeat-1of2'] = end('repeat-1of2') if log == 'end' else log
             H.gate(); H.asked.clear(); code, out = H.gate(*flag)
             expect(code == want and bool(again(H)) == relaunch, f'state "{name}" {flag or "plain"}: exit {code} (want {want}), launched again {again(H)} (want {relaunch}): {out[-400:]}')
-            if want == 2 and not again_[1]: expect('nothing is launched' in out or 'without --again' in out, f'state "{name}": a pending answer says to run the same command again: {out[-300:]}')
+            if want == 2 and not again_[1]: expect('nothing is launched' in out or 'without --again' in out or '--accept-lost' in out, f'state "{name}": a pending answer says to run the same command again: {out[-300:]}')
             if want == 2 and again_[1] and not flag: expect('--again' in out and 'result pending' not in out, f'state "{name}": no verdict for good says --again, never pending: {out[-400:]}')
 
 
@@ -229,11 +224,12 @@ def test_the_limits_are_the_stated_ones():
     """each of these decides what a job may cost or how long it may run: a change is a decision, made here too"""
     expect(cc.TIMEOUT == dict(suite=5400, shard=2700, tests=1200, pictures=3600, repeat=3600), f'job timeouts: {cc.TIMEOUT}')
     expect(cc.EXPECTED_MIN == dict(suite=60, shard=18, tests=4, pictures=20, repeat=8), f'expected minutes: {cc.EXPECTED_MIN}')
-    expect(cc.PRICE_MIN == {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667} and cc.JOB_CAP_USD == 0.50 and cc.AGREE_S == 30, 'prices, cap, log wait')
+    expect(cc.PRICE_MIN == {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667} and cc.JOB_CAP_USD == 0.50, 'prices, cap')
     expect((g.SUITE_JOBS, g.REPEAT, g.SLOW_S, g.MAX_JOBS, g.AGAIN_MAX, g.FLAVOR, g.POLL) == (10, 10, 300, 16, 3, 'cpu-upgrade', 45), 'the gate\'s limits')
 
 
 def test_the_suite_launch_passes_every_value_in_its_place():
+    API = types.SimpleNamespace(list_jobs=lambda labels=None: [])
     split = dict(cmd='run', setup=['s'], shards=9); asked = []
     def launch_job(api, o, *a, key=None, boot=None): asked.append((api, o.flavor, o.again, *a)); return dict(tag='t')
     with patched(cc, ci_plan=lambda sha: ([], ['x'], split)):
@@ -243,12 +239,12 @@ def test_the_suite_launch_passes_every_value_in_its_place():
     for price, refused_ in ((0.005, False), (0.00505, True)):      # 10 jobs of 10 minutes: exactly the cap, then a little over it
         asked.clear()
         with patched(cc, price_min=lambda api, flavor: price, launch_job=launch_job, files_at=lambda s: []), contextlib.redirect_stdout(io.StringIO()):
-            why = fx.refused(cc.launch_shards, 'API', o, 'SHA', 'BRANCH', 'URL', ('suite-2of10',))
+            why = fx.refused(cc.launch_shards, API, o, 'SHA', 'BRANCH', 'URL', ('suite-2of10',))
         expect(bool(why) == refused_ and len(asked) == (0 if refused_ else 10), f'the cap for all the jobs together, at ${price} a minute: {why!r} {len(asked)}')
         if refused_: expect('for 10 shards' in why, why)
         else:
             j = jobs[1]
-            expect(asked[1] == ('API', 'cpu-upgrade', True, 'SHA', cc.REPO_VIDEO, j['check'], j['part'], j['key_part'], j['mode'], cc.CI_IMAGE, 'SRC', 0.3, 0.05, 600, 'BRANCH', 'URL') and asked[0][2] is False, f'what a launch is handed: {asked[1]}')
+            expect(asked[1] == (API, 'cpu-upgrade', True, 'SHA', cc.REPO_VIDEO, j['check'], j['part'], j['key_part'], j['mode'], cc.CI_IMAGE, 'SRC', 0.3, 0.05, 600, 'BRANCH', 'URL') and asked[0][2] is False, f'what a launch is handed: {asked[1]}')
 
 
 def test_the_suite_again_hands_the_same_values_to_the_second_launch():
@@ -282,18 +278,15 @@ def test_what_judge_and_the_log_reader_say_at_the_edges():
     def raising(e):
         def collect(*a): raise e
         return collect
-    for log, why, want_state, want in ((['YS-END T'], 'a reason', 'PENDING', 'a reason'), (None, None, 'PENDING', 'could not be downloaded'), ([red_line('T')], 'a reason', 'RED', 'a red test was seen')):
-        with patched(cc, collect=raising(cc.Pending('m', log, why))): x = cc.judge(None, rec, 'c', 's')
-        expect(x.state == want_state and want in x.why, f'judge of a pending run, why={why}: {x.state} {x.why}')
+    for log, want_state, want in ((['YS-END T'], 'PENDING', 'could not be downloaded'), (None, 'PENDING', 'could not be downloaded'), ([red_line('T')], 'RED', 'a red test was seen')):
+        with patched(cc, collect=raising(cc.Pending('m', log))): x = cc.judge(None, rec, 'c', 's')
+        expect(x.state == want_state and want in x.why, f'judge of a pending run: {x.state} {x.why}')
     with patched(cc, collect=raising(cc.NoVerdict('refused'))): x = cc.judge(None, rec, 'c', 's')
-    expect(x.state == 'NONE' and 'it is empty' in x.why and x.said == 'refused', f'a run that gave only a refusal has no verdict: {x.state} {x.why}')
+    expect(x.state == 'UNPROVEN' and x.said == 'refused', f'a run that gave only a refusal proves nothing: {x.state} {x.why}')
     expect(cc.log_reds(['YS-RED T ["' + 'n' * 900], 'T')[0][2] == ['["' + 'n' * 198], 'a cut red line is kept to 200 characters')
     three = cc.outcome('ERROR', None, [red_line('T', f'tests/t{i}.py #1') for i in range(3)], 'T'); four = cc.outcome('ERROR', None, [red_line('T', f'tests/t{i}.py #1') for i in range(4)], 'T')
     expect('more' not in cc.red_line(three) and cc.red_line(four).endswith('; and 1 more'), f'three red tests are all named; a fourth is counted: {cc.red_line(three)} | {cc.red_line(four)}')
-    base = fx.tmp('ys_gate_'); api = types.SimpleNamespace(fetch_job_logs=lambda job_id: ['a'])
-    with patched(cc, ROOT=base):
-        cc.job_log(api, rec); f = base / 'WORK/cloud_checks/log_seen/T.json'; d = json.loads(f.read_text()); d.pop('at'); f.write_text(json.dumps(d))
-        expect(type(cc.job_log(api, rec)) is cc.Cut, 'an earlier read with no time on it proves nothing: not known whole, and no error')
+    base = fx.tmp('ys_gate_')
     def down(*a, **k): raise OSError('503')
     fake = types.SimpleNamespace(hf_hub_download=down, snapshot_download=None); had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
     class Gone(Exception): pass
@@ -303,7 +296,7 @@ def test_what_judge_and_the_log_reader_say_at_the_edges():
             fake.hf_hub_download = missing
             try: cc.collect(None, rec, 'c', 's'); e = None
             except cc.NoVerdict as x: e = x
-            expect(isinstance(e, cc.Pending) and e.log is None and 'cannot be read now' in str(e) and e.why == 'it left no result and its job log cannot be read now', f'no result, no log: pending, said so: {e!r} {getattr(e, "why", None)}')
+            expect(isinstance(e, cc.Lost) and e.log is None and 'job log cannot be read' in str(e) and '--accept-lost T' in str(e), f'no result, no log: unproven, and the way out is said: {e!r}')
         with patched(cc, ROOT=base, job_log=lambda api, r: []):
             try: cc.collect(None, dict(rec, job_id=None), 'c', 's'); e = None
             except cc.NoVerdict as x: e = x
@@ -366,7 +359,9 @@ NONE = lambda: of(steps=[], error='apt', ok=False)
 
 
 def lost(state_log, why='why'):
-    x = cc.outcome('COMPLETED', None, state_log); x.said = why; return x
+    if state_log is None: x = cc.outcome('COMPLETED', cc.UNFETCHED, None)      # the result cannot be downloaded now
+    else: x = cc.outcome('COMPLETED', None, [*state_log, 'YS-END T'], 'T')      # it broke, and its log proves no red
+    x.said = why; return x
 
 
 def test_what_the_suite_prints():
@@ -413,9 +408,10 @@ def test_the_small_parts_of_an_outcome():
     expect(x.why == 's: stopped, no verdict', f'why of a cut step: {x.why}')
     x = cc.outcome('COMPLETED', dict(ok=False, error=None, steps=[step_(name='s', ok=False, none='killed')]), None)
     expect(x.why == 's: killed', f'why of a step with its own words: {x.why}')
-    expect(cc.outcome('ERROR', None, ['x']).why == 'it left no result; the job log shows no red test' and cc.outcome('ERROR', cc.UNREADABLE, ['x']).why.startswith('it left a result file that cannot be read;'), 'why says which of the two')
-    expect(cc.outcome('ERROR', None, []).why == 'it left no result; the job log is unclear: it is empty', 'why of an empty log')
-    expect('unclear' in cc.outcome('ERROR', None, ['  (exit 2)  ']).why and 'unclear' not in cc.outcome('ERROR', None, ['(exit 0)']).why, 'a command that ended badly makes the log unclear, one that ended well does not')
+    end = 'YS-END T'
+    expect(cc.outcome('ERROR', None, ['x', end], 'T').why == 'it left no result; the job log shows no red test' and cc.outcome('ERROR', cc.UNREADABLE, ['x', end], 'T').why.startswith('it left a result file that cannot be read;'), 'why says which of the two')
+    expect(cc.outcome('ERROR', None, [], 'T').why == 'it left no result and its job log has no end line: it may have been red', 'why of an empty log')
+    expect('unclear' in cc.outcome('ERROR', None, ['  (exit 2)  ', end], 'T').why and 'unclear' not in cc.outcome('ERROR', None, ['(exit 0)', end], 'T').why, 'a command that ended badly makes the log unclear, one that ended well does not')
     expect(cc.log_reds(['YS-RED T 5'], 'T')[0][0].startswith('a red step') and cc.log_reds(['YS-RED  ["a", 1, []]'], '') == [] and cc.log_reds(['x'], 'T') == [] and cc.log_reds(None, 'T') == [], 'red lines: a cut one counts; no tag and no mark give nothing')
     expect(cc.red_line(types.SimpleNamespace(red=[('a', 1, []), ('b', 2, ['why'])])) == 'a: exit 1; b: why', 'a red line without failing lines says the exit code')
     four = cc.red_line(types.SimpleNamespace(red=[(n, 1, []) for n in 'abcd'])); expect(four.endswith('c: exit 1; and 1 more'), f'a long list says how many more: {four}')
@@ -573,11 +569,11 @@ def test_more_of_the_cost_and_the_record():
 def test_the_gate_names_what_it_saw_red():
     red_shard = dict(steps=[step_(name='tests/test_a.py #1', ok=False, rc=1)])
     H = real(**{'suite-2of2': red_shard, 'suite-1of2': 'running'}); code, out = H.gate()
-    expect(code == 3 and '; already red: suite-2of2: tests/test_a.py #1: ' in out, f'running, with a red already seen: {out}')
-    H = real(**{'suite-1of2': 'running'}); code, out = H.gate(); expect(code == 3 and 'already red' not in out, f'running with nothing red says none: {out}')
+    expect(code == 1 and 'RED: suite-2of2: tests/test_a.py #1: ' in out and 'Jobs are still running' in out, f'running, with a red already seen: {out}')
+    H = real(**{'suite-1of2': 'running'}); code, out = H.gate(); expect(code == 3 and 'RED: ' not in out, f'running with nothing red says none: {out}')
     H = real(**{'suite-2of2': red_shard}); code, out = H.gate(); H.results.update(good()); code2, out2 = H.gate()
     row = next(l for l in out.split('\n') if l.startswith('  a  ')); expect(row.count('suite-2of2: tests/test_a.py #1') == 1, f'the red is named once: {row}')
-    row = next(l for l in out2.split('\n') if l.startswith('  a  ')); expect('an earlier run of this commit was red, and that stands: SUITE FAIL' in row and row.count('suite-2of2: tests/test_a.py #1') >= 1, f'and again later: {row}')
+    row = next(l for l in out2.split('\n') if l.startswith('  a  ')); expect('a red run of this commit stands. RED: ' in row and row.count('suite-2of2: tests/test_a.py #1') >= 1, f'and again later: {row}')
     with H.on(): kept = json.loads(g.record_of(H.sha).read_text())['failed']['a']
     expect(sorted(kept) == ['suite', 'suite-2of2'], f'the record keeps the line and each red shard: {kept}')
 
@@ -606,8 +602,8 @@ def test_again_of_a_suite_by_hand():
 def test_the_suite_is_announced_once():
     o = types.SimpleNamespace(shards=None, jobs=[dict(check='suite-ci', part={}, key_part={}, mode='shard', timeout=900)], timeout=None, flavor='cpu-basic', source='x')
     with patched(cc, cost_of=lambda *a: (1.0, 0.01, 0.02), launch_job=lambda *a, **k: {}, files_at=lambda s: []):
-        first = said(cc.launch_shards, None, o, 's' * 40, 'b', 'u')[1]
-        again = said(cc.launch_shards, None, o, 's' * 40, 'b', 'u', pick=('suite-ci',))[1]
+        first = said(cc.launch_shards, fx.NOHUB, o, 's' * 40, 'b', 'u')[1]
+        again = said(cc.launch_shards, fx.NOHUB, o, 's' * 40, 'b', 'u', pick=('suite-ci',))[1]
     expect(first.startswith('suite of ssssssssssss') and again == '', f'the size and worst case are printed for the suite, not again for a relaunch: {first!r} {again!r}')
 
 

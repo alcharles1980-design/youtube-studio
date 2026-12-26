@@ -71,8 +71,8 @@ def test_ten_runs_of_a_test_are_judged():
     end, line = g.judge_repeat(f, [])
     expect(end == 'NO VERDICT' and 'no run' in line, f'no run at all: no verdict: {line}')
     P = lambda *s: [dict(state=x) for x in s]
-    expect([g.verdict(P(*s)) for s in (('PASS', 'PASS'), ('PASS', 'FAIL'), ('PASS', 'NO VERDICT'), ('FAIL', 'NO VERDICT'), ('FAIL', 'RUNNING'), ('NO VERDICT', 'RUNNING'), ('PASS', 'SOMETHING NEW'))] == [0, 1, 2, 1, 3, 3, 2],
-           'one verdict: still running first, then a failure, then a missing verdict; only all-PASS passes')
+    expect([g.verdict(P(*s)) for s in (('PASS', 'PASS'), ('PASS', 'FAIL'), ('PASS', 'NO VERDICT'), ('FAIL', 'NO VERDICT'), ('FAIL', 'RUNNING'), ('NO VERDICT', 'RUNNING'), ('PASS', 'SOMETHING NEW'))] == [0, 1, 2, 1, 1, 3, 2],
+           'one verdict: a failure first, then still running, then a missing verdict; only all-PASS passes')
 
 
 class Hub:
@@ -92,7 +92,7 @@ class Hub:
 
     def collect(self, api, rec, check, sha):
         r = self.results.get(check)
-        if r in (None, 'broken'): raise cc.NoVerdict(f"run {rec['tag']} left no result.\nLast job log lines:\n  oom")
+        if r in (None, 'broken'): raise cc.Lost(f"run {rec['tag']} left no result.\nLast job log lines:\n  oom", [f"YS-END {rec['tag']}"], None)      # it broke and its log proves no red
         return dict(dict(error=None, seconds=120.0, steps=[]), **r), pathlib.Path('.')
 
     def suite_in_shards(self, api, o):
@@ -150,7 +150,7 @@ def test_one_command_one_verdict():
     H = Hub(**dict(GOOD, **{'repeat-2of2': 'running'})); code, out = H.gate()
     expect(code == 3 and 'CLOUD GATE RUNNING' in out and 'd  RUNNING' in out and '1 of 2 jobs still running' in out and 'STILL RUNNING: run the same command again' in out and 'actual so far $' in out, f'a job still running: exit 3: {code} {out}')
     H = Hub(**dict(GOOD, **{'repeat-1of2': 'running'})); H.suite = 1; code, out = H.gate()
-    expect(code == 3 and 'd  RUNNING' in out and 'a  FAIL' in out, f'still running wins over a failure already known: {code}')
+    expect(code == 1 and 'd  RUNNING' in out and 'a  FAIL' in out and 'Jobs are still running' in out and 'actual so far $' in out, f'a failure already known is the verdict while other jobs run: {code} {out}')
     H = Hub(**GOOD); H.suite = 3; code, out = H.gate()
     expect(code == 3 and 'a  RUNNING' in out and not (H.S.r / 'WORK/cloud_checks').exists(), f'a suite still running has no time yet: {out}')
     H = Hub(**GOOD); H.suite = 3; H.writes = (3,); code, out = H.gate()
@@ -161,7 +161,7 @@ def test_one_command_one_verdict():
     expect(code == 1 and 'CLOUD GATE FAIL' in out and 'a  FAIL' in out, f'a red suite fails the gate: {code}')
     for later in (0, 2):
         H.suite = later; code, out = H.gate()
-        expect(code == 1 and 'a  FAIL' in out and 'an earlier run of this commit was red, and that stands' in out, f'a red run stays red: a red suite is never replaced by a later run: {code} {out}')
+        expect(code == 1 and 'a  FAIL' in out and 'a red run of this commit stands. RED: ' in out, f'a red run stays red: a red suite is never replaced by a later run: {code} {out}')
     H = Hub(**GOOD); H.suite = 2; code, out = H.gate()
     expect(code == 2 and 'CLOUD GATE NO VERDICT' in out and 'a  NO VERDICT         -  est' in out and 'full test suite: SUITE NO VERDICT: commit x' in out, f'a suite without a verdict (and so without a saved result): exit 2, in its own words: {code} {out}')
 
@@ -205,15 +205,15 @@ def test_refusals_and_limits():
     with patched(H, wait=boom): code, out = H.gate()
     expect(code == 2 and 'OSError: hub down (run the same command again' in out, f'a hub error is no verdict and says what to do: {out}')
     H = Hub(**GOOD); buf = io.StringIO()
-    with H.on(), contextlib.redirect_stdout(buf): code = g.main(['nosuchcommit', '--wait', '0'], api=object())
+    with H.on(), contextlib.redirect_stdout(buf): code = g.main(['nosuchcommit', '--wait', '0'], api=H.api)
     expect(code == 2 and 'no commit' in buf.getvalue() and H.asked == [], f'a commit that is not here: no verdict, nothing launched: {buf.getvalue()}')
-    H = Hub(**GOOD); buf = io.StringIO(); mine = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda: 'THE REAL HUB')
+    H = Hub(**GOOD); buf = io.StringIO(); mine = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda: types.SimpleNamespace(name='THE REAL HUB', list_jobs=lambda labels=None: []))
     try:
         with H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '0'])
     finally:
         del sys.modules['huggingface_hub']
         if mine: sys.modules['huggingface_hub'] = mine
-    expect(code == 0 and {a['api'] for a in H.asked} == {'THE REAL HUB'}, f'run as a command (no hub handed in) the gate talks to the hub itself: {code}')
+    expect(code == 0 and {a['api'].name for a in H.asked} == {'THE REAL HUB'}, f'run as a command (no hub handed in) the gate talks to the hub itself: {code}')
     p = subprocess.run([sys.executable, str(ROOT / 'pipeline/cloud_gate.py'), '--help'], capture_output=True, text=True)
     expect(p.returncode == 0 and 'cloud_gate.py: ONE verdict' in p.stdout and 'still running' in p.stdout, f'the file runs as a command and says what it does: {p.stdout[:200]}')
     H = Hub(**GOOD); (H.S.r / 'pipeline/cloudjobs').mkdir(); (H.S.r / 'pipeline/cloudjobs/run_check.py').write_text('edited\n'); code, out = H.gate()
@@ -244,8 +244,6 @@ def test_changed_shell_tests_are_named():
     c = S.commit({'tests/test_hooks.sh': 'exit $((RANDOM % 2))\n', 'tests/sub/test_deep.py': 'x = 1\n'}); git(S.r, 'push', '-q', 'origin', 'sh')
     H = Hub(S); H.sha = c; code, out = H.gate()
     expect('NOT COVERED (changed, not repeated): tests/sub/test_deep.py, tests/test_hooks.sh' in out and 'adds or changes no test file' not in out, f'shell tests: {out}')
-    S = Scratch(); c = S.commit({'tests/test_quiet.py': 'def test_a():\n    assert 0\n'}); git(S.r, 'push', '-q', 'origin', 'work'); H = Hub(S, **GOOD); H.sha = c; code, out = H.gate()
-    expect(code == 1 and 'NOTHING RAN tests/test_quiet.py' in out and [x for a in H.asked for x in a['part']['files']] == ['tests/test_mod.py', 'tests/test_new.py'], f'sweep: a test file that runs nothing is not ten green runs: {out}')
 
 
 def test_any_error_is_exit_2():
@@ -265,10 +263,10 @@ def test_the_job_program_is_fixed_once_a_run():
     reads = []
     def source(): reads.append(1); return f'SOURCE {len(reads)}'
     H = Hub(**dict(GOOD, **{'repeat-2of2': 'running'}))
-    with H.on(), patched(cc, job_source=source), contextlib.redirect_stdout(io.StringIO()): g.main([H.sha, '--wait', '1'], api=object())
+    with H.on(), patched(cc, job_source=source), contextlib.redirect_stdout(io.StringIO()): g.main([H.sha, '--wait', '1'], api=H.api)
     expect({a['source'] for a in H.asked} == {'SOURCE 1'} and len(reads) == 1 and len(H.asked) == 2 and H.suite_o.source == 'SOURCE 1', f'program read once: read once, handed to every job and to the suite: {reads} {[a["source"] for a in H.asked]}')
     H.asked.clear()
-    with H.on(), patched(cc, job_source=lambda: 'EDITED AND COMMITTED'), contextlib.redirect_stdout(io.StringIO()) as buf: g.main([H.sha, '--wait', '0'], api=object())
+    with H.on(), patched(cc, job_source=lambda: 'EDITED AND COMMITTED'), contextlib.redirect_stdout(io.StringIO()) as buf: g.main([H.sha, '--wait', '0'], api=H.api)
     expect({a['source'] for a in H.asked} == {'SOURCE 1'} and 'use the job program of its first run' in buf.getvalue(), f'program read once: a later run uses the recorded program and says so: {buf.getvalue()[:300]}')
     with H.on(): rec = g.record_of(H.sha)
     d = json.loads(rec.read_text()); expect(d['source'] == 'SOURCE 1' and d['source_sha256'] == __import__('hashlib').sha256(b'SOURCE 1').hexdigest() and rec.parent.name == 'ys_gate_runs' and rec.parent.parent.name == '.git' and list(rec.parent.iterdir()) == [rec], f'program read once: the run record holds the program and its hash: {rec}')
@@ -278,8 +276,8 @@ def test_the_job_program_is_fixed_once_a_run():
     # the suite's own launcher takes the program it is handed
     S = Scratch(); used = []
     with patched(cc, ci_plan=lambda sha: ([], ['x'], dict(cmd='c', setup=[], shards=3)), job_source=lambda: 'ON DISK', launch_job=lambda *a, **k: used.append(a[9]) or {}, cost_of=lambda *a: (1, 0.001, 0.01), files_at=lambda sha: []), contextlib.redirect_stdout(io.StringIO()):
-        cc.launch_shards(None, types.SimpleNamespace(shards=0, timeout=0, flavor='cpu-upgrade', source='HANDED'), S.sha, 'work', 'u')
-        cc.launch_shards(None, types.SimpleNamespace(shards=0, timeout=0, flavor='cpu-upgrade'), S.sha, 'work', 'u')
+        cc.launch_shards(types.SimpleNamespace(list_jobs=lambda labels=None: []), types.SimpleNamespace(shards=0, timeout=0, flavor='cpu-upgrade', source='HANDED'), S.sha, 'work', 'u')
+        cc.launch_shards(types.SimpleNamespace(list_jobs=lambda labels=None: []), types.SimpleNamespace(shards=0, timeout=0, flavor='cpu-upgrade'), S.sha, 'work', 'u')
     expect(used == ['HANDED'] * 4 + ['ON DISK'] * 4, f'program read once: {used}')
 
 
@@ -318,19 +316,20 @@ def test_jobs_launched_before_a_refusal_stay_known():
     H.results['repeat-1of2'] = GOOD['repeat-1of2']; code, out = H.gate()
     expect(code == 2 and 'd  NO VERDICT' in out and 'repeat-2of2 and any job after it' in out, f'refusal part-way: once it ends: no verdict, with why: {code} {out}')
     H = Ledgered(refuse='repeat-2of2', **dict(GOOD, **{'repeat-1of2': 'running'}))
-    with H.on(), contextlib.redirect_stdout(io.StringIO()): g.main([H.sha, '--wait', '1'], api=object())
+    with H.on(), contextlib.redirect_stdout(io.StringIO()): g.main([H.sha, '--wait', '1'], api=H.api)
     expect([a['check'] for a in H.asked].count('repeat-2of2') == 1, f'refusal part-way: a refused launch is not asked again at every poll: {[a["check"] for a in H.asked]}')
     H = Ledgered(lost='repeat-2of2', **dict(GOOD, **{'repeat-1of2': 'running'})); code, out = H.gate()
     expect(code == 3 and 'it may exist' in out, f'refusal part-way: a lost reply says the job may exist: {out}')
     # the suite: its own launcher refused part-way
     H = Ledgered(**GOOD); calls = []
     def suite(api, o):
-        calls.append(1); H.recs.append(dict(tag='run-suite-1of8', items=[f'{H.sha[:12]}:suite-1of8'], est=0.006, actual_usd=None, job_id='job-s1', stage='RUNNING', state='open'))
-        raise paidjob.Stop('REFUSED: the month is used up.\nNothing was uploaded or launched.')
+        calls.append(o.refused); o.no, o.why = True, o.refused or 'REFUSED: the month is used up.\nNothing was uploaded or launched.'
+        if len(calls) == 1: H.recs.append(dict(tag='run-suite-1of8', items=[f'{H.sha[:12]}:suite-1of8'], est=0.006, actual_usd=None, job_id='job-s1', stage='RUNNING', state='open'))
+        raise cc.NoVerdict(o.why)
     H.results['suite-1of8'] = 'running'
-    with patched(H, suite_in_shards=suite), H.on(), contextlib.redirect_stdout(io.StringIO()) as buf: code = g.main([H.sha, '--wait', '1'], api=object())
+    with patched(H, suite_in_shards=suite), H.on(), contextlib.redirect_stdout(io.StringIO()) as buf: code = g.main([H.sha, '--wait', '1'], api=H.api)
     out = buf.getvalue()
-    expect(code == 3 and 'a  RUNNING' in out and 'suite-1of8 (job job-s1)' in out and len(calls) == 1 and 'Nothing was uploaded' not in out, f'refusal part-way: the suite\'s launched shards too, and it is asked once: {code} {len(calls)} {out}')
+    expect(code == 3 and 'a  RUNNING' in out and 'suite-1of8 (job job-s1)' in out and len(calls) > 1 and calls[0] is None and all(calls[1:]) and 'Nothing was uploaded' not in out, f'refusal part-way: the suite\'s launched shards too, and after it nothing new is asked for: {code} {len(calls)} {out}')
     def lost(api, rec, seconds): raise OSError('hub down')
     with H.on(), patched(cc, wait=lost): names = g.live(None, H.sha, 'suite-')
     expect(names == ['suite-1of8 (job job-s1), state not known (OSError)'], f'refusal part-way: a job that cannot be asked about is not called finished: {names}')
@@ -440,8 +439,8 @@ def test_again_of_the_suite_is_narrow_and_once():
     broke = '  run t left no result.\nSUITE NO VERDICT: x'
     def run(codes_text, *a, **other):
         H = Hub(**dict(GOOD, **other)); asked = []
-        def suite(api, o): asked.append(o.again); code, text = codes_text; o.outcomes['suite-1of8'] = cc.outcome('COMPLETED', None, []); print(text); return code
-        with patched(H, suite_in_shards=suite), H.on(), patched(g, POLL=0.3), contextlib.redirect_stdout(io.StringIO()) as buf: code = g.main([H.sha, *a], api=object())
+        def suite(api, o): asked.append(o.again); code, text = codes_text; o.outcomes['suite-1of8'] = cc.outcome('COMPLETED', None, ['YS-END t'], 't'); print(text); return code
+        with patched(H, suite_in_shards=suite), H.on(), patched(g, POLL=0.3), contextlib.redirect_stdout(io.StringIO()) as buf: code = g.main([H.sha, *a], api=H.api)
         return code, asked, buf.getvalue()
     code, asked, out = run((1, broke), '--wait', '0', '--again')
     expect(asked == [False], f'a suite that FAILED is not paid again, whatever one of its shards did: {asked}')
@@ -450,9 +449,9 @@ def test_again_of_the_suite_is_narrow_and_once():
     for exc in (cc.NoVerdict('the suite was refused: words'), paidjob.Stop('the month is used up')):
         H = Hub(**dict(GOOD, **{'repeat-2of2': 'running'})); calls = []
         def suite(api, o): calls.append(1); raise exc
-        with patched(H, suite_in_shards=suite), H.on(), patched(g, POLL=0.3), contextlib.redirect_stdout(io.StringIO()) as buf: g.main([H.sha, '--wait', '1'], api=object())
+        with patched(H, suite_in_shards=suite), H.on(), patched(g, POLL=0.3), contextlib.redirect_stdout(io.StringIO()) as buf: g.main([H.sha, '--wait', '1'], api=H.api)
         out = buf.getvalue()
-        expect(len(calls) == 1 and str(exc) in out and 'UnboundLocalError' not in out, f'a refused suite is asked once and keeps its words: {len(calls)} {out}')
+        expect(calls and str(exc) in out and 'UnboundLocalError' not in out, f'a refused suite keeps its words: {len(calls)} {out}')
         H = Hub(**GOOD)
         with patched(H, suite_in_shards=suite): code, out = H.gate()
         expect(str(exc) in out and 'UnboundLocalError' not in out, f'also when the gate ends after that one call: {out}')
@@ -540,7 +539,7 @@ def test_the_price_is_read_when_a_job_is_launched():
     for now_, launched in ((0.001, 2), (0.002, 2), (0.03, 0)):
         asked.clear()
         with patched(cc, price_min=lambda api, flavor: now_, files_at=lambda sha: ['tests/test_a.py'], launch_job=lambda api, o, sha, video, check, part, key_part, mode, image, source, price_h, est, *a, **k: asked.append((price_h, est)) or dict(tag=check)), contextlib.redirect_stdout(io.StringIO()):
-            try: cc.launch_shards(None, o, 'a' * 40, 'b', 'u')
+            try: cc.launch_shards(fx.NOHUB, o, 'a' * 40, 'b', 'u')
             except cc.NoVerdict as e: expect(launched == 0 and 'REFUSED' in str(e), f'suite, price {now_}: {e}')
         expect(len(asked) == launched and all(abs(p - now_ * 60) < 1e-9 for p, _ in asked), f'suite, price now {now_} a minute: {launched} launches at that price, never the recorded one: {asked}')
     down = types.SimpleNamespace(list_jobs_hardware=lambda: (_ for _ in ()).throw(OSError('down'))); up = types.SimpleNamespace(list_jobs_hardware=lambda: [types.SimpleNamespace(name='cpu-upgrade', unit_label='minute', unit_cost_usd=0.002)])
@@ -572,7 +571,7 @@ def test_live_jobs_and_owed_costs():
 
 
 def test_the_api_handed_in_is_used():
-    H = Hub(**GOOD); mine_ = object(); real = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda: 'another hub')
+    H = Hub(**GOOD); mine_ = types.SimpleNamespace(list_jobs=lambda labels=None: []); real = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda: 'another hub')
     try:
         with H.on(), contextlib.redirect_stdout(io.StringIO()): g.main([H.sha, '--wait', '0'], api=mine_)
     finally:
@@ -593,7 +592,7 @@ def test_refusals_keep_their_words():
         p = g.run_part('d', 'repeat-', lambda *a: g.part('d', 'w', 'RUNNING', 'already said'), None, None, ctx)
     expect(p['detail'] == 'already said', f'a part that already says it runs is left as it is: {p}')
     H = Hub(**GOOD); buf = io.StringIO()
-    with H.on(), contextlib.redirect_stdout(buf): g.main(['nosuchcommit', '--wait', '0'], api=object())
+    with H.on(), contextlib.redirect_stdout(buf): g.main(['nosuchcommit', '--wait', '0'], api=H.api)
     expect('CLOUD GATE NO VERDICT (' not in buf.getvalue(), f'a refusal is printed as it is: {buf.getvalue()}')
     def stop(*a): raise paidjob.Stop('STOPPED: a human must look')
     H = Hub(**GOOD)
@@ -601,31 +600,6 @@ def test_refusals_keep_their_words():
         with patched(g, plan_of=stop): code, out = H.gate()
     except BaseException as e: code, out = 'escaped', repr(e)
     expect(code == 2 and out.strip() == 'STOPPED: a human must look', f'paidjob\'s stop outside a part is exit 2 in its own words: {code} {out}')
-
-
-def test_a_file_that_runs_nothing_is_never_green():
-    S = Scratch(); c = S.commit({'tests/test_quiet.py': 'def test_a():\n    pass\n\nif __name__ == "__main__": test_a()\n'}); git(S.r, 'push', '-q', 'origin', 'work')
-    with patched(cc, ROOT=S.r): expect(g.runs_nothing(c, 'tests/test_quiet.py') is False and g.runs_nothing(c, 'tests/test_new.py') is False, 'a file with its runner, or with no test_ function, runs something')
-    S = Scratch(); git(S.r, 'checkout', '-q', 'main'); git(S.r, 'checkout', '-q', '-b', 'q'); c = S.commit({'tests/test_only.py': 'def test_a():\n    assert 0\n'}); git(S.r, 'push', '-q', 'origin', 'q')
-    H = Hub(S); H.sha = c; code, out = H.gate()
-    expect(code == 1 and 'NOTHING RAN tests/test_only.py' in out and H.asked == [], f'the only changed test runs nothing: FAIL, and nothing to launch: {code} {out}')
-
-
-def test_which_file_runs_no_test():
-    """B1 (25 Dec): a text match let a class with no runner, or '__main__' in a comment, be green ten times over nothing"""
-    cases = dict(
-        nothing=['def test_a():\n    assert 0\n', '# no __main__ here\ndef test_a(): assert 0\n', 'import unittest\nclass T(unittest.TestCase):\n    def test_a(self):\n        assert 0\n',
-                 'class TestA:\n    def test_a(self): assert 0\n', 'async def test_a():\n    assert 0\n', 'import sys\nsys.path.insert(0, ".")\ndef test_a(): assert 0\n',
-                 'def test_a(): assert 0\nX = "__main__"\n', 'def h():\n    pass\ndef test_a(): h()\n', 'import unittest\nclass T(unittest.TestCase):\n    def runTest(self): assert 0\n', '', '# only a comment\n', '"""a page"""\n'],
-        something=['print("x")\n', 'import mod\n', 'assert 0\n', 'def f():\n    pass\nf()\n', 'def test_a(): pass\nif __name__ == "__main__": test_a()\n', 'def test_a(): pass\ntest_a()\n',
-                   'def test_a(): pass\nfor t in (test_a,): t()\n', 'def test_a(): pass\nimport fx\nfx.main(globals(), "w")\n', 'def test_a(): pass\nimport fx\nfx.run(vars())\n',
-                   'import unittest\nclass T(unittest.TestCase):\n    def test_a(self): pass\nunittest.main()\n', 'def test_a(): pass\nimport pytest, sys\nsys.exit(pytest.main([__file__]))\n',
-                   'def test_a(): pass\ndef main(): test_a()\nmain()\n', 'def test_a(:\n', 'class A(object):\n    pass\nx = 1\n', 'class test_helper:\n    pass\nx = 1\n',
-                   'def test_a(): pass\nimport sys, fx\nfx.run(sys.modules[__name__])\n', 'def test_a(): pass\nimport fx\nfx.go(globals())\n'])
-    for text in cases['nothing']: expect(cc.runs_no_test(text) is True, f'runs no test: {text!r}')
-    for text in cases['something']: expect(cc.runs_no_test(text) is False, f'runs something: {text!r}')
-    wrong = [f.name for f in sorted((ROOT / 'tests').glob('test_*.py')) if cc.runs_no_test(f.read_text())]
-    expect(wrong == [], f'no test file of this repo is taken for one that runs nothing: {wrong}')
 
 
 def test_a_copied_or_renamed_test_is_repeated_whatever_git_is_set_to():
@@ -647,22 +621,6 @@ def test_fewer_runs_than_recorded_is_never_a_pass():
     expect(x.state == 'NONE', f'a result that says ok and holds a step with no answer is no verdict, never PASS: {x.state}')
 
 
-def test_a_job_that_exists_is_never_priced_again():
-    """a price rise after the launch: the jobs that exist are read, not refused (they cost nothing more)"""
-    sha = 'a' * 40; j = dict(check='repeat-1of1', key='k', mode='repeat', flavor='cpu-upgrade', timeout=3600, part={}, key_part={}, image='i', boot='b', round=0)
-    have = dict(items=[f'{sha[:12]}:repeat-1of1'], key='k', job_id='j1', price_h=0.03)
-    api = types.SimpleNamespace(list_jobs_hardware=lambda: [types.SimpleNamespace(name='cpu-upgrade', unit_label='minute', unit_cost_usd=0.03)])
-    ctx = dict(sha=sha, recs={}, refused={}, branch='b', url='u', source='S', jobs={}, failed={}); got = []
-    with patched(paidjob, records=lambda *a: [have]), patched(cc, launch_job=lambda api, o, *a, **k: got.append(a) or dict(tag='t')):
-        expect(g.price_now(api, ctx, j) == (0.03, 0), 'the price of its record, and no estimate of its own')
-        why = g.launch(api, ctx, 'd', [j])
-        expect(why is None and len(got) == 1, f'worst case at today\'s price is $1.80, over the part cap, and the job exists: it is read: {why}')
-    ctx.update(recs={}, refused={})
-    with patched(paidjob, records=lambda *a: [dict(have, job_id=None)]):
-        expect('over the $0.50 a part may cost' in fx.refused(g.launch, api, ctx, 'd', [j]), 'a record with no job is no job: priced and refused')
-    with patched(cc, price_min=lambda api, flavor: None): expect(fx.refused(g.afford, api, 'd', [j]) == '', 'a flavor with no price is left to price_now, and no error here')
-
-
 def test_each_bad_answer_fails_the_commit():
     """the sweep dropped 'SLOW' from the gate's list of failing answers and nothing noticed"""
     f = 'tests/test_mod.py'
@@ -678,10 +636,11 @@ def test_a_second_commit_is_planned_beside_the_first():
 
 
 def test_only_this_jobs_own_record_counts_as_existing():
-    sha = 'a' * 40; j = dict(check='repeat-1of1', key='k'); ctx = dict(sha=sha)
-    good = dict(items=[f'{sha[:12]}:repeat-1of1'], key='k', job_id='j1', price_h=0.03)
-    for change, n in (({}, 1), (dict(items=[f'{sha[:12]}:repeat-2of2']), 0), (dict(items=['b' * 12 + ':repeat-1of1']), 0), (dict(key='other'), 0), (dict(job_id=None), 0), (dict(price_h=None), 0)):
-        with patched(paidjob, records=lambda *a: [dict(good, **change)]): expect(len(g.existing(ctx, j)) == n, f'record with {change or "nothing changed"}: {n} expected')
+    j = dict(check='repeat-1of1', key='k', mode='repeat', timeout=3600)
+    good = dict(key='k', job_id='j1', price_h=0.03, worst=0.03, est=0.004)
+    for change, there in (({}, True), (dict(key='other'), False), (dict(job_id=None), False), (dict(job_id=None, launching='now'), True), (dict(price_h=None), False), (dict(stage='NEVER_LAUNCHED'), False)):
+        with patched(paidjob, records=lambda *a: [dict(good, **change)]):
+            got = cc.job_there(fx.NOHUB, 'cpu-upgrade', j); expect((got == (0.03, 0.03, 0.004)) if there else got is None, f'record with {change or "nothing changed"}: there={there}: {got}')
 
 
 def test_the_suite_jobs_record_part_and_key_part_in_place():
@@ -690,12 +649,6 @@ def test_the_suite_jobs_record_part_and_key_part_in_place():
         g.main([H.sha, '--wait', '0'], api=H.api); j = g.read_record(H.sha)['jobs']['a'][0]
         want = paidjob.key_of(cc.KIND, H.sha, 'suite-1of8', key_part, j['image'], 'SOURCE', cc.BOOT)
     expect((j['part'], j['key_part'], j['key']) == (part_, key_part, want), f'what the job is sent, and what its key is made from: {j}')
-
-
-def test_again_with_no_job_at_all_launches_nothing():
-    S = Scratch(); git(S.r, 'checkout', '-q', 'main'); git(S.r, 'checkout', '-q', '-b', 'q'); c = S.commit({'tests/test_only.py': 'def test_a():\n    assert 0\n'}); git(S.r, 'push', '-q', 'origin', 'q')
-    H = Hub(S); H.sha = c; code, out = H.gate('--again')
-    expect(code == 1 and 'NOTHING RAN' in out and H.asked == [], f'{code} {out}')
 
 
 def test_a_job_on_the_hub_is_running_only_under_its_own_label():
@@ -782,8 +735,8 @@ def test_the_launcher_uses_what_was_recorded():
     split = dict(cmd='c', setup=[], shards=3)
     o = lambda **kv: types.SimpleNamespace(shards=0, timeout=0, flavor='cpu-upgrade', source='S', **kv)
     with patched(cc, ci_plan=lambda sha: ([], ['x'], split), launch_job=launch, cost_of=lambda *a: (1, 0.001, 0.01), files_at=lambda sha: ['a', 'b']), contextlib.redirect_stdout(io.StringIO()) as buf:
-        cc.launch_shards(None, o(jobs=[dict(check='one', part={}, key_part={}, mode='suite', timeout=77, image='IMG', key='K', boot='B'), dict(check='two', part={}, key_part={}, mode='shard')]), S.sha, 'work', 'u')
-    expect(used == [('one', 'IMG', 77, 'K', 'B'), ('two', cc.CI_IMAGE, 77, None, None)], f'the recorded jobs: {used}')
+        cc.launch_shards(fx.NOHUB, o(jobs=[dict(check='one', part={}, key_part={}, mode='suite', timeout=77, image='IMG', key='K', boot='B'), dict(check='two', part={}, key_part={}, mode='shard')]), S.sha, 'work', 'u')
+    expect(used == [('one', 'IMG', 77, 'K', 'B'), ('two', cc.CI_IMAGE, 77, paidjob.key_of(cc.KIND, S.sha, 'two', {}, cc.CI_IMAGE, 'S', cc.BOOT), None)], f'the recorded jobs, and the key of one with none: {used}')
     expect(f'suite of {S.sha[:12]}: 2 test files, CI\'s other steps in 1 job and the tests in 1' in buf.getvalue(), f'the launcher says what it is about to run: {buf.getvalue()}')
     ran = []
     def start(api, create=None, **k): create('tag', {}); return dict(adopted=True)
@@ -828,14 +781,14 @@ def test_the_first_failure_is_the_one_kept():
     H = Hub(**GOOD); words = ['FIRST', 'SECOND']
     def suite(api, o): print(f'SUITE FAIL: {words.pop(0)}'); return 1
     with patched(H, suite_in_shards=suite): first = H.gate()[1]; code, out = H.gate()
-    expect('SUITE FAIL: FIRST' in first and 'an earlier run' not in first and code == 1 and 'full test suite: SUITE FAIL: FIRST' in out, f'a red run stays red: the first red line stands: {out}')
+    expect('SUITE FAIL: FIRST' in first and 'an earlier run' not in first and code == 1 and 'RED: SUITE FAIL: FIRST' in out, f'a red run stays red: the first red line stands: {out}')
     H.suite = 3; code, out = H.gate()
-    expect(code == 3 and 'a  RUNNING' in out, f'a suite that is running again is running, also after a red run: {code} {out}')
+    expect(code == 1 and 'Jobs are still running' in out, f'a suite that is running again: the red stays the verdict: {code} {out}')
 
 
 def test_the_suite_is_paid_again_only_when_asked_and_broken():
-    broke, pending = cc.outcome('ERROR', None, []), cc.outcome('COMPLETED', cc.UNFETCHED, None)
-    for seen, flag, want in ((broke, (), [False]), (pending, ('--again',), [False]), (None, ('--again',), [False]), (broke, ('--again',), [False, True])):
+    broke, pending, unproven = cc.outcome('ERROR', None, ['YS-END t'], 't'), cc.outcome('COMPLETED', cc.UNFETCHED, None), cc.outcome('ERROR', None, [], 't')
+    for seen, flag, want in ((broke, (), [False]), (pending, ('--again',), [False]), (None, ('--again',), [False]), (broke, ('--again',), [False, True]), (unproven, ('--again',), [False])):
         H = Hub(**GOOD); asked = []
         def suite(api, o):
             asked.append(o.again); o.outcomes.update({'suite-1of8': seen} if seen else {}); print('SUITE NO VERDICT: x'); return 2
@@ -850,7 +803,7 @@ def test_a_refusal_keeps_its_reason_over_polls():
         if len(seen) > 2: H.results['repeat-1of2'] = GOOD['repeat-1of2']
         return Ledgered.wait(H, api, rec, seconds)
     buf = io.StringIO()
-    with patched(H, wait=wait), H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '5'], api=object())
+    with patched(H, wait=wait), H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '5'], api=H.api)
     expect(code == 2 and 'used up' in buf.getvalue(), f'the reason of a refusal is still said at a later poll: {code} {buf.getvalue()}')
 
 
@@ -873,14 +826,15 @@ def test_a_second_try_that_cannot_be_paid_leaves_no_job():
 
 
 def test_two_runs_add_the_same_second_try_once():
-    H = again_hub(**dict(GOOD, **{'repeat-1of2': 'broken'})); H.gate(); real = g.afford; done = []
-    def afford(api, letter, jobs):
-        real(api, letter, jobs)
-        if jobs and jobs[0]['round'] and not done:
+    H = again_hub(**dict(GOOD, **{'repeat-1of2': 'broken'})); H.gate(); real = g.repeat_jobs; done = []
+    def repeat_jobs(api, ctx, files, round_):
+        jobs = real(api, ctx, files, round_)
+        if jobs and round_ and not done:
             done.append(1)
             with paidjob.locked():      # another run adds the same try first
                 plan = json.loads(g.record_of(H.sha).read_text()); plan['jobs']['d'].extend(jobs); g.record_of(H.sha).write_text(json.dumps(plan))
-    with patched(g, afford=afford): H.gate('--again')
+        return jobs
+    with patched(g, repeat_jobs=repeat_jobs): H.gate('--again')
     with H.on(): names = [j['check'] for j in json.loads(g.record_of(H.sha).read_text())['jobs']['d']]
     expect(names == ['repeat-1of2', 'repeat-2of2', 'repeat-r1-1of1'], f'each job once in the record: {names}')
 
@@ -923,7 +877,7 @@ def test_the_waits_between_polls():
         def sleep(s):
             slept.append(s); now[0] += s
             if len(slept) > 20: raise RuntimeError('polls without end')
-        with H.on(), patched(g, POLL=45, time=types.SimpleNamespace(time=time_, sleep=sleep)), contextlib.redirect_stdout(io.StringIO()): code = g.main([H.sha, '--wait', str(wait)], api=object())
+        with H.on(), patched(g, POLL=45, time=types.SimpleNamespace(time=time_, sleep=sleep)), contextlib.redirect_stdout(io.StringIO()): code = g.main([H.sha, '--wait', str(wait)], api=H.api)
         return code, slept
     expect(run([], 100) == (3, [45, 45, 10]), f'a poll every POLL seconds, the last one when the wait ends: {run([], 100)}')
     got = run([0.0, 99.0, 101.0, 200.0], 100)
