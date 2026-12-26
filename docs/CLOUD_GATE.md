@@ -48,3 +48,5 @@ One **slot** is one job spec. A slot's state is the first of these that any of i
 
 ## What the job leaves behind
 Dataset: `runs/<tag>.json`, `runs/<tag>.log.txt`, `began/<tag>` (uploaded before the first test; without the hub's answer no test runs), `checks/<commit>/<check>/log.txt` and `pack/` for people. The log's last line: `YS-END <tag> reds=N open=M`. Nothing deletes `began/`.
+
+Two limits of this: jobs launched by the program before this one have other keys, so they are never read as a slot's job (their reds are not carried over). `began/` is kept because nothing in the repo deletes dataset files outside a video's media folder (`scripts/media_prune.py` deletes only those).
