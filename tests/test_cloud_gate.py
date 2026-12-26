@@ -88,6 +88,7 @@ class Hub:
 
     def wait(self, api, rec, seconds):
         expect(seconds == 0, 'the gate never sits inside one job\'s wait: every part is polled')
+        expect(api is self.api or getattr(self, 'any_api', False), f'the job is asked about on the hub the gate was given: {api!r}'[:200])
         return None if self.results.get(rec['tag'][4:]) == 'running' else rec
 
     def collect(self, api, rec, check, sha):
@@ -207,7 +208,7 @@ def test_refusals_and_limits():
     H = Hub(**GOOD); buf = io.StringIO()
     with H.on(), contextlib.redirect_stdout(buf): code = g.main(['nosuchcommit', '--wait', '0'], api=object())
     expect(code == 2 and 'no commit' in buf.getvalue() and H.asked == [], f'a commit that is not here: no verdict, nothing launched: {buf.getvalue()}')
-    H = Hub(**GOOD); buf = io.StringIO(); mine = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda: 'THE REAL HUB')
+    H = Hub(**GOOD); H.any_api = True; buf = io.StringIO(); mine = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = types.SimpleNamespace(HfApi=lambda: 'THE REAL HUB')
     try:
         with H.on(), contextlib.redirect_stdout(buf): code = g.main([H.sha, '--wait', '0'])
     finally:
@@ -479,6 +480,21 @@ def test_record_is_made_once():
         rec.write_text(bad); code, out = H.gate(); expect(code == 2 and 'damaged' in out, f'a record of the wrong shape is damaged, in words: {bad[:30]} {out}')
 
 
+def test_every_program_file_and_every_record_field_is_needed():
+    """the lists are written out here: a name dropped from the gate's own list fails"""
+    for f in ('pipeline/cloud_gate.py', 'pipeline/cloud_checks.py', 'pipeline/cloudjobs/run_check.py', 'pipeline/paidjob.py'):
+        H = Hub(**GOOD); (H.S.r / f).parent.mkdir(parents=True, exist_ok=True); (H.S.r / f).write_text('edited\n'); code, out = H.gate()
+        expect(code == 2 and H.asked == [] and 'edits that are not committed' in out, f'an uncommitted edit of {f} is refused before any launch: {code} {out}')
+    H = Hub(**GOOD); H.gate()
+    with H.on():
+        rec = g.record_of(H.sha); whole = json.loads(rec.read_text())
+        for k in ('commit', 'base', 'files', 'tests', 'setup', 'source', 'source_sha256', 'times', 'limit', 'flavor', 'image', 'boot', 'jobs', 'failed'):
+            rec.write_text(json.dumps({a: b for a, b in whole.items() if a != k}))
+            try: g.read_record(H.sha); why = ''
+            except (cc.NoVerdict, KeyError) as e: why = f'{type(e).__name__} {e}'
+            expect(why.startswith('NoVerdict REFUSED') and 'damaged' in why, f'a record without "{k}" is damaged: {why}')
+
+
 def test_again_waits_for_a_launch_that_failed_and_names_no_end_when_nothing_is_left():
     """guard table of 9e4776ed, rows 174 and 176 (nothing held them)"""
     H = Hub(**dict(GOOD, **{'repeat-1of2': 'broken'}))
@@ -646,6 +662,76 @@ def test_a_job_that_exists_is_never_priced_again():
     with patched(paidjob, records=lambda *a: [dict(have, job_id=None)]):
         expect('over the $0.50 a part may cost' in fx.refused(g.launch, api, ctx, 'd', [j]), 'a record with no job is no job: priced and refused')
     with patched(cc, price_min=lambda api, flavor: None): expect(fx.refused(g.afford, api, 'd', [j]) == '', 'a flavor with no price is left to price_now, and no error here')
+
+
+def test_each_bad_answer_fails_the_commit():
+    """the sweep dropped 'SLOW' from the gate's list of failing answers and nothing noticed"""
+    f = 'tests/test_mod.py'
+    for word, runs in (('SLOW', steps(f, [True] * 9 + [False], rcs=[0] * 9 + [None])), ('FLAKY', steps(f, [True] * 9 + [False])), ('FAILS', steps(f, [False] * 10))):
+        H = Hub(**dict(GOOD, **{'repeat-1of2': dict(steps=runs)})); code, out = H.gate()
+        expect(code == 1 and f'd  FAIL' in out and f'{word} {f}' in out, f'{word}: the commit fails: {code} {out}')
+
+
+def test_a_second_commit_is_planned_beside_the_first():
+    H = Hub(**GOOD); H.gate(); H.S.commit({'docs/next.md': 'n\n'}); git(H.S.r, 'push', '-q', 'origin', 'work'); H.sha = git(H.S.r, 'rev-parse', 'HEAD'); code, out = H.gate()
+    with H.on(): kept = sorted(p.name for p in g.record_of(H.sha).parent.iterdir())
+    expect(code == 0 and len(kept) == 2, f'the folder of run records is there already: {code} {kept} {out}')
+
+
+def test_only_this_jobs_own_record_counts_as_existing():
+    sha = 'a' * 40; j = dict(check='repeat-1of1', key='k'); ctx = dict(sha=sha)
+    good = dict(items=[f'{sha[:12]}:repeat-1of1'], key='k', job_id='j1', price_h=0.03)
+    for change, n in (({}, 1), (dict(items=[f'{sha[:12]}:repeat-2of2']), 0), (dict(items=['b' * 12 + ':repeat-1of1']), 0), (dict(key='other'), 0), (dict(job_id=None), 0), (dict(price_h=None), 0)):
+        with patched(paidjob, records=lambda *a: [dict(good, **change)]): expect(len(g.existing(ctx, j)) == n, f'record with {change or "nothing changed"}: {n} expected')
+
+
+def test_the_suite_jobs_record_part_and_key_part_in_place():
+    S = Scratch(); H = Hub(S, **GOOD); part_, key_part = dict(shard=1), dict(shard=1, shard_job='suite-1of8')
+    with H.on(), patched(cc, shard_jobs=lambda sha, shards=0: [dict(check='suite-1of8', part=part_, key_part=key_part, mode='suite')]), contextlib.redirect_stdout(io.StringIO()):
+        g.main([H.sha, '--wait', '0'], api=H.api); j = g.read_record(H.sha)['jobs']['a'][0]
+        want = paidjob.key_of(cc.KIND, H.sha, 'suite-1of8', key_part, j['image'], 'SOURCE', cc.BOOT)
+    expect((j['part'], j['key_part'], j['key']) == (part_, key_part, want), f'what the job is sent, and what its key is made from: {j}')
+
+
+def test_again_with_no_job_at_all_launches_nothing():
+    S = Scratch(); git(S.r, 'checkout', '-q', 'main'); git(S.r, 'checkout', '-q', '-b', 'q'); c = S.commit({'tests/test_only.py': 'def test_a():\n    assert 0\n'}); git(S.r, 'push', '-q', 'origin', 'q')
+    H = Hub(S); H.sha = c; code, out = H.gate('--again')
+    expect(code == 1 and 'NOTHING RAN' in out and H.asked == [], f'{code} {out}')
+
+
+def test_a_job_on_the_hub_is_running_only_under_its_own_label():
+    rec = dict(tag='mine', items=['a' * 12 + ':repeat-1of1'], state='open', stage=None, job_id=None, launching='x')
+    other = types.SimpleNamespace(id='o')
+    for have, want in ((True, 1), (False, 0)):
+        api = types.SimpleNamespace(list_jobs=lambda labels=None: [other] if labels is None or (have and labels == {'ys_run': 'mine'}) else [])
+        with patched(paidjob, records=lambda *a: [rec]): got = g.live(api, 'a' * 40, 'repeat-')
+        expect(len(got) == want, f'a launch with no reply, listed={have}: {got}')
+
+
+def test_what_the_report_and_gate_json_hold():
+    H = Hub(**dict(GOOD, **{'repeat-1of2': mod(4)})); code, out = H.gate()
+    expect(code == 2 and 'cannot be read yet' not in out, f'a plain NO VERDICT says nothing about a result still to be read: {out}')
+    d = json.loads((H.S.r / 'WORK/cloud_gate' / H.sha / 'gate.json').read_text())
+    expect(d['commit'] == H.sha and d['base'] == H.S.main and all({'est_usd', 'actual_usd', 'jobs'} <= set(p) for p in d['parts']) and [p['est_usd'] for p in d['parts']] == [0.012, 0.004] and [p['actual_usd'] for p in d['parts']] == [0.004, 0.001],
+           f'gate.json names the commit, its base and each part\'s money: {d}')
+    S = Scratch(); git(S.r, 'checkout', '-q', 'main'); git(S.r, 'checkout', '-q', '-b', 'pages'); c = S.commit({'docs/c.md': 'c\n'}); git(S.r, 'push', '-q', 'origin', 'pages'); H = Hub(S); H.sha = c; code, out = H.gate()
+    expect(code == 0 and '\n  d  PASS' in out, f'the line of a part with nothing to do is part d\'s: {out}')
+
+
+def test_an_error_inside_a_part_is_that_parts_line():
+    def boom(api, o, ctx): raise ValueError('first\nsecond')
+    with patched(g, live=lambda *a: []): p = g.run_part('d', 'repeat-', boom, None, None, dict(sha='a' * 40))
+    expect((p['part'], p['state']) == ('d', 'NO VERDICT') and p['detail'].startswith('ValueError: first / second') and '\n' not in p['detail'], f'{p}')
+    def part_x(api, o, ctx): raise cc.NoVerdict('REFUSED: no')
+    with patched(g, live=lambda *a: []): p = g.run_part('a', 'suite-', part_x, None, None, dict(sha='a' * 40))
+    expect((p['part'], p['what'], p['state'], p['detail']) == ('a', 'x', 'NO VERDICT', 'REFUSED: no'), f'{p}')
+
+
+def test_without_wait_the_gate_polls_for_480_seconds():
+    H = Hub(**dict(GOOD, **{'repeat-1of2': 'running'})); now = [1000.0]; slept = []
+    def sleep(s): slept.append(s); now[0] += s
+    with H.on(), patched(g, POLL=45), patched(g.time, time=lambda: now[0], sleep=sleep), contextlib.redirect_stdout(io.StringIO()): code = g.main([H.sha], api=H.api)
+    expect(code == 3 and sum(slept) == 480, f'{code} {sum(slept)}')
 
 
 def test_a_resolved_launch_that_never_happened_is_launched():

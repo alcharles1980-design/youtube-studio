@@ -4,7 +4,7 @@ import contextlib, csv, io, itertools, json, pathlib, sys, types
 import cloud_gate_fixture as fx
 from cloud_gate_fixture import expect, git, patched
 import cloud_checks as cc, cloud_gate as g, paidjob
-from test_cloud_gate import Hub, ten, steps
+from test_cloud_gate import Hub, Scratch, ten, steps
 
 
 def red_line(tag, name='tests/test_mod.py #3', rc=1, say='AssertionError: the flake'): return f'YS-RED {tag} ' + json.dumps([name, rc, [say]])
@@ -325,6 +325,25 @@ def test_a_lost_run_shows_the_end_of_its_log():
     finally:
         del sys.modules['huggingface_hub']
         if had: sys.modules['huggingface_hub'] = had
+
+
+def test_an_adopted_job_keeps_its_timeout_and_is_booked_at_the_worst_case():
+    S = Scratch(); (S.r / 'sessions').mkdir(); (S.r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
+    job = types.SimpleNamespace(id='j1', labels={'ys_run': 'repochecks-check-20261226T000000-abcdef'}, status=types.SimpleNamespace(stage='CANCELED'), created_at=None)
+    api = types.SimpleNamespace(inspect_job=lambda job_id: job)
+    with patched(paidjob, ROOT=S.r), contextlib.redirect_stdout(io.StringIO()):
+        rec = paidjob.adopt(api, job, kind='check', video='repo-checks', key='k', items=['x'], flavor='cpu-upgrade', price_h=0.6, timeout=1800, est=0.01, what='t', branch='work')
+    expect((rec['timeout'], rec['worst'], rec['actual_usd']) == (1800, 0.3, 0.3), f'half an hour at $0.60 an hour is $0.30, the worst case, booked when the running time is unknown: {rec}')
+
+
+def test_the_render_poll_calls_a_job_gone_only_on_404():
+    sys.path.insert(0, str(fx.ROOT / 'pipeline/render')); import cloud_render as cr
+    class Down(Exception): response = types.SimpleNamespace(status_code=503)
+    for err, want in ((NotThere('x'), 'NOT_FOUND'), (Down('503 for /jobs/404'), 'UNKNOWN'), (OSError('404 in words'), 'UNKNOWN')):
+        def inspect_job(job_id): raise err
+        rec = dict(tag='t', jobs=[dict(job_id='j', terminal=False)])
+        cr._poll_once(types.SimpleNamespace(list_jobs=lambda labels=None: [], inspect_job=inspect_job), rec)
+        expect(rec['jobs'][0]['stage'] == want, f'{err!r}: {rec["jobs"][0]["stage"]}, want {want}')
 
 
 def said(fn, *a, **k):

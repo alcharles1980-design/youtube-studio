@@ -153,4 +153,16 @@ def test_which_step_gets_a_red_line():
     expect(isinstance(got, tuple) and got[0] is True and 'hello-step' in got[1] and isinstance(bad, tuple) and bad[0] is False and 'no-step' in bad[1], f'a step hands back (passed?, what it printed): {got!r} {bad!r}')
 
 
+def test_a_step_runs_as_the_jobs_user_and_the_repo_check_is_marked():
+    m = runner(); d, r = job_repo(); run = m.Run(d, time.time() + 600, dict(os.environ)); run.user = 'runner'; asked = []
+    run.say = lambda t: None; run.sh = lambda cmd, **kv: asked.append(kv) or (0, '')
+    run.step('s', ['true'], r); expect(asked[0]['user'] == 'runner' and run.steps[-1]['seconds'] < 100, f'CI runs as `runner`, not root: {asked} {run.steps}')
+    got = []; run.step = lambda name, cmd, cwd, **kv: got.append(kv) or (True, ''); run.must = lambda *a, **k: ''
+    m.run_shard(run, r, dict(setup=[], shard=1, of=2, run='x'), d)
+    real = m.subprocess.run; m.subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=1, stdout='')
+    try: m.run_suite(run, r, dict(steps=['bash scripts/repo_ci.sh', 'python3 x.py'], commit='c'), d)
+    finally: m.subprocess.run = real
+    expect([(k.get('failing') is m.repo_failures, k.get('repo_check', False)) for k in got[:3]] == [(True, True), (True, True), (True, False)], f'the repo check, sharded or whole, is read and judged as CI\'s repo check: {got}')
+
+
 if __name__ == '__main__': fx.main(globals(), "the repeat job of the gate (ten runs, cut runs, the mode)")
