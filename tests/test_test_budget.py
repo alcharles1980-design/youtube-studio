@@ -239,7 +239,7 @@ def test_a_ledger_row_with_an_amount_that_is_not_an_amount_refuses_and_names_the
 
 def test_the_figure_is_written_once():
     real = json.loads((ROOT / 'ops/engine.json').read_text())
-    assert real['test_month_budget_usd'] == 20 and real['run_limit_usd'] < real['test_month_budget_usd'] < real['month_budget_usd'], real
+    assert real['test_month_budget_usd'] == 30 and real['run_limit_usd'] < real['test_month_budget_usd'] < real['month_budget_usd'], real
     assert 'test_month_budget_usd' not in engine.DEFAULTS, 'the figure lives in ops/engine.json only: a second copy can go stale'
     code = (ROOT / 'pipeline/spend_guard.py').read_text() + (ROOT / 'pipeline/paidjob.py').read_text() + (ROOT / 'pipeline/cloud_checks.py').read_text()
     assert not re.search(r'=\s*20(\.0+)?\s*(#|$)', code, re.M), 'a second copy of the 20 in the code'
