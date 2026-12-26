@@ -29,7 +29,7 @@ def save(wt, msg):
     ok_(g(wt, 'add', '-A')); ok_(g(wt, 'commit', '-qm', msg, '--no-verify'), msg)
 
 
-def scene(b, clash=False, both=False, ahead=False, spaces=False, odd=False):
+def scene(b, clash=False, both=False, ahead=False, spaces=False, odd=False, moved=False):
     put(b.main, 'code/conf.txt', 'base\n'); put(b.main, 'code/both.txt', ''.join(BOTH)); put(b.main, 'code/gone.txt', '1\n'); save(b.main, 'base2'); ok_(g(b.main, 'tag', 'base2'))
     b.side, b.wc = b.wt('side'), b.wt('wc')
     for w in (b.wa, b.wb): ok_(g(w, 'merge', '-q', '--ff-only', 'main'))
@@ -46,6 +46,8 @@ def scene(b, clash=False, both=False, ahead=False, spaces=False, odd=False):
     if spaces: put(b.main, ' a.txt', 'main\n')      # at the top of the repo: the first name git lists
     save(b.main, 'main, first')
     put(b.main, 'code/conf.txt', 'main\n'); put(b.main, 'code/both.txt', ''.join(BOTH[:-1] + ['line 9 main\n']))
+    put(b.main, 'code/new.txt', 'new\nsecond\n')      # the same file in both commits of main: an older main is not the newest main
+    if moved: ok_(g(b.main, 'mv', 'code/a.txt', 'code/a2.txt'))
     (b.main / 'code/gone.txt').unlink(); put(b.main, 'sessions/s.md', 's\n'); save(b.main, 'main, second')
     ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
     if ahead: put(b.main, 'code/b.txt', '1\nmain\nnot pushed\n'); save(b.main, 'main, third, only on the local main')
@@ -157,6 +159,37 @@ def clean_merge_branch_has_a_name_that_is_not_utf8(b):
 def name_that_is_not_utf8_added_in_the_merge(b):
     scene(b); merge(b.wa, 'main'); (b.wa / 'code').joinpath(os.fsdecode(b'\xff new.txt')).write_text('x\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
 
+def older_main_with_the_newest_version_of_a_file(b):
+    scene(b); merge(b.wa, 'main~1'); ok_(g(b.wa, 'checkout', 'main', '--', 'code/new.txt')); return b.wa, 'b1'
+
+def mains_file_renamed_in_the_merge(b):
+    scene(b); merge(b.wa, 'main'); ok_(b.agents('lease', 'b1', 'code/renamed.txt')); ok_(g(b.wa, 'mv', 'code/new.txt', 'code/renamed.txt')); return b.wa, 'b1'
+
+def file_main_renamed_is_kept_under_its_old_name(b):
+    scene(b, moved=True); merge(b.wa, 'main'); ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/a.txt')); return b.wa, 'b1'
+
+def plain_rename_of_a_held_file(b):
+    scene(b); ok_(b.agents('lease', 'b1', 'code/moved.txt')); ok_(g(b.wa, 'mv', 'code/b.txt', 'code/moved.txt')); return b.wa, 'b1'
+
+def tag_named_like_the_remote_main(b):
+    scene(b); ok_(g(b.main, 'tag', 'origin/main', 'side')); merge(b.wa, 'side'); return b.wa, 'b1'
+
+def accented_name_held(b):
+    scene(b); merge(b.wa, 'main'); ok_(b.agents('lease', 'b1', 'code/caf\u00e9.txt')); put(b.wa, 'code/caf\u00e9.txt', 'x\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
+
+def accented_name_unheld(b):
+    scene(b); merge(b.wa, 'main'); put(b.wa, 'code/caf\u00e9.txt', 'x\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
+
+def criss_cross(b):      # two merge bases: main took in the branch's older commit, the branch took in main's older commit
+    scene(b); ok_(g(b.wa, 'tag', 'q')); ok_(g(b.wa, 'merge', '-q', '--no-verify', 'main'))
+    ok_(g(b.main, 'merge', '-q', '--no-ff', '--no-verify', '-m', 'main takes in q', 'q')); put(b.main, 'code/b.txt', '1\nmain\nagain\n'); save(b.main, 'main, third')
+    ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
+    assert len(ok_(g(b.wa, 'merge-base', '--all', 'HEAD', 'main')).stdout.split()) == 2
+    merge(b.wa, 'main'); return b.wa, 'b1'
+
+def criss_cross_undoing_main(b):
+    criss_cross(b); ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/b.txt')); return b.wa, 'b1'
+
 def both_sides_unheld(b):
     scene(b, both=True); merge(b.wa, 'main'); return b.wa, 'b1'
 
@@ -164,7 +197,7 @@ def both_sides_held(b):
     scene(b, both=True); merge(b.wa, 'main'); ok_(b.agents('lease', 'b1', 'code/both.txt')); return b.wa, 'b1'
 
 def edit_of_mains_file_in_the_merge(b):
-    scene(b); merge(b.wa, 'main'); put(b.wa, 'code/new.txt', 'new\nmine\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
+    scene(b); merge(b.wa, 'main'); put(b.wa, 'code/new.txt', 'new\nsecond\nmine\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
 
 def edit_of_an_untouched_file_in_the_merge(b):
     scene(b); merge(b.wa, 'main'); put(b.wa, 'code/a.txt', 'mine\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
@@ -225,6 +258,15 @@ CASES = [   # (what is committed, the row, OK or the words of the refusal; a wor
     ('conflict, resolved by hand, lease on it was REFUSED', conflict_lease_refused, ('code/conf.txt', 'leased by b2')),
     ('conflict left unresolved', conflict_unresolved, ('code/conf.txt',)),
     ('conflict, main\'s version taken as it is (another builder holds the file)', conflict_taken_from_main, OK),
+    ('merge of an older main, a file set to main\'s NEWEST version in the merge', older_main_with_the_newest_version_of_a_file, ('code/new.txt', 'leased by b2')),
+    ('a file of main renamed in the merge to a name the builder holds', mains_file_renamed_in_the_merge, ('code/new.txt', 'leased by b2')),
+    ('a file main renamed is kept under its old name', file_main_renamed_is_kept_under_its_old_name, ('code/a.txt', 'outside')),
+    ('plain commit: a file another builder holds renamed to a name the builder holds', plain_rename_of_a_held_file, ('code/b.txt', 'leased by b2')),
+    ('merge of another branch while a local tag is called origin/main: the full rule', tag_named_like_the_remote_main, ('code/b.txt', 'leased by b2')),
+    ('own new file with an accent in its name, added in the merge, held', accented_name_held, OK),
+    ('own new file with an accent in its name, added in the merge, not held', accented_name_unheld, ('code/caf\u00e9.txt', 'outside')),
+    ('clean merge of main with two merge bases (criss-cross)', criss_cross, OK),
+    ('criss-cross merge that puts a file of main back', criss_cross_undoing_main, ('code/b.txt', 'leased by b2')),
     ('conflict, the branch\'s version kept (main\'s change is undone), file not held', conflict_kept_as_the_branch_had_it, ('code/conf.txt', 'outside')),
     ('conflict, the branch\'s version kept, file held', conflict_kept_as_the_branch_had_it_held, OK),
     ('a file main added is deleted in the merge', mains_new_file_dropped, ('code/new.txt', 'leased by b2')),
