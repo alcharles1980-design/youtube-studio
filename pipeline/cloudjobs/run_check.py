@@ -35,7 +35,8 @@ CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']
 PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(sys.argv[1], f, revision=sys.argv[2]) for f in sys.argv[3:]]'
 
 
-# what a test file really RAN, counted while it runs as a script: every function or method it defines whose name starts with "test" (or runTest) must have been entered, and it
+# what a test file really RAN, counted while it runs as a script: every function or method it defines AT ANY DEPTH whose name starts with "test" (or runTest; or a lambda
+# given a "test" name) must have been entered, and it
 # must hold some statement to run. Else the run is red. The proof file is written only by this program's own end: a run that leaves early (os._exit) has proved nothing.
 RAN = r'''import ast, os, sys, types
 
@@ -51,7 +52,10 @@ def main():
             elif isinstance(n, defs):
                 if n.name.startswith('test') or n.name == 'runTest': want.add((head + n.name, first(n)))
                 elif n.name.startswith('check'): checks.add((head + n.name, first(n)))
-            else: walk(n, head)
+                walk(n, head + n.name + '.<locals>.')      # one indent too many must not hide a test
+            else:
+                if isinstance(n, ast.Assign) and isinstance(n.value, ast.Lambda) and any(getattr(t, 'id', '').startswith('test') for t in n.targets): want.add((head + '<lambda>', n.value.lineno))
+                walk(n, head)
     walk(tree, '')
     def constant(n):
         if not isinstance(n, (ast.Assign, ast.AnnAssign)): return False

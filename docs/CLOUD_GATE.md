@@ -16,7 +16,7 @@ Exit: **0** PASS · **1** FAIL (a red, for good) · **2** NO VERDICT · **3** RU
 
 Part d takes `tests/test_*.py` only; a changed shell test, a test in a sub-folder and `tests/test_cloud_states.py` (991 s a run) are named NOT COVERED. Above 16 files a job holds several; a job cut by its time limit ends UNPROVEN: split the change.
 
-**What a file ran is counted in the job** (`run_check.RAN`): every function it defines whose name starts with `test` (or `runTest`) must be entered, told apart by name and first line. A file with none needs a statement of its own, every `check*` function it defines entered, one top-level function entered if it has any, and `main` if it has one. Else the run is red (`NOTHING RAN`).
+**What a file ran is counted in the job** (`run_check.RAN`): every function it defines, at any depth, whose name starts with `test` (or `runTest`, or a lambda given a `test` name) must be entered, told apart by name and first line. A file with none needs a statement of its own, every `check*` function it defines entered, one top-level function entered if it has any, and `main` if it has one. Else the run is red (`NOTHING RAN`).
 
 ## What you see, what you do next
 One **slot** is one job spec. A slot's state is the first of these that any of its jobs has.

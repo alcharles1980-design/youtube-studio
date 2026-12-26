@@ -460,6 +460,14 @@ def test_the_cap_counts_the_jobs_still_out():
     for price, want in ((0.0022, 11), (0.002, 12)):
         h = W.reset(); h.price = 0.001; W.gate(); h.finish(job(h, 1), 'setup'); h.price = price; W.gate('--again')
         expect(len(h.jobs) == want, f'9 jobs still out ($0.405 recorded) and one more at {price}: {len(h.jobs)}')
+    # the same with the other jobs PENDING (their stage cannot be read): they are still out, and still counted
+    for price, want in ((0.0022, 11), (0.002, 12)):
+        h = W.reset(); h.price = 0.001; W.gate(); ended = job(h, 1); h.finish(ended, 'setup'); h.price = price; real = h.inspect_job
+        def only(*, job_id, ended=ended, real=real):
+            if job_id != ended['id']: raise fx.Down('inspect_job')
+            return real(job_id=job_id)
+        h.inspect_job = only; code, out = W.gate('--again')
+        expect(len(h.jobs) == want and 'PENDING' in out, f'9 jobs PENDING and one more at {price}: {len(h.jobs)} {out}')
     h = W.reset(); h.after['create_repo'] = 5; W.gate(); del h.after['create_repo']; shutil.rmtree(W.r / '.git/ys_paid_runs'); h.down.add('list_jobs_hardware'); code, out = W.gate()
     expect(len(h.jobs) == 5 and 'no price' in out, f'no price, nothing booked, nothing bought: {len(h.jobs)} {out}')
     h.down.clear(); h.after['list_jobs_hardware'] = 0
@@ -574,6 +582,80 @@ def test_judging_runs_from_unusual_results():
     shard = dict(check='s', label='a', steps=['x']); other = dict(check='o', label='a', steps=None)
     got = cg.coverage(W.sha, [shard, other], {'s': NS(state='GREEN', jobs=[NS(state='GREEN', res={})]), 'o': NS(state='BROKEN', jobs=[])})
     expect(got and 'do' not in got[0][:0], f'a job of another plan does not stop the adding up: {got}')
+
+
+def test_the_flavor_asked_for_is_the_machine_bought_and_its_price():
+    h = W.reset()
+    h.list_jobs_hardware = lambda: [fx.types.SimpleNamespace(name=n, unit_label='minute', unit_cost_usd=c) for n, c in (('cpu-upgrade', 0.0005), ('cpu-basic', 0.0002))]
+    W.tests('--flavor', 'cpu-basic'); r = W.records()[0]
+    expect(h.jobs[0]['flavor'] == 'cpu-basic' and (r['flavor'], r['price_h'], r['worst']) == ('cpu-basic', 0.012, 0.004), f"{h.jobs[0]['flavor']} {r['flavor']} {r['price_h']} {r['worst']}")
+
+
+def test_green_jobs_on_a_clone_where_the_commit_cannot_be_read_in_full_are_no_pass():
+    h = W.reset(); W.gate(); h.finish_all(); shutil.rmtree(W.r / '.git/ys_gate_runs')
+    def down(labels):
+        if labels and 'ys_gate' in labels: raise fx.Down('list_jobs')
+    h.hook['list_jobs'] = down; code, out = W.gate()
+    expect(code == 2 and 'could not be asked whether' in out and len(h.jobs) == 11, f'every slot green, the commit not read in full: {code} {out}')
+    h.hook.clear(); code, out = W.gate(); expect(code == 0, f'read in full: {code} {out}')
+
+
+def test_of_two_first_runs_the_record_made_in_between_is_kept():
+    """3b-B4: the other run's record appears after this one looked for it and before it wrote its own"""
+    h = W.reset(); f = cg.record_of(W.sha); plan = cg.plan_of(h, W.sha)[0]; f.unlink()
+    theirs = json.dumps(dict(plan, reds={'suite-1of10': [['a step', 1, []]]}))
+    def other(labels):
+        if labels and 'ys_gate' in labels: f.write_text(theirs)
+    h.hook['list_jobs'] = other; got = cg.plan_of(h, W.sha)[0]
+    expect(f.read_text() == theirs and got['reds'], f'the first record and its red stay: {got["reds"]}')
+    expect(not list(f.parent.glob('*.tmp')), 'no half file is left')
+
+
+def test_a_dataset_that_answers_404_is_not_a_missing_result():
+    """2a-A4: only the hub's entry-not-found answer says the FILE is not there"""
+    h = W.reset(); W.tests(); h.finish_all(); real = sys.modules['huggingface_hub'].hf_hub_download
+    def gone(*a, **k): raise fx.RepositoryNotFoundError('404')
+    sys.modules['huggingface_hub'].hf_hub_download = gone
+    code, out = W.tests(); code2, out2 = W.tests('--again'); sys.modules['huggingface_hub'].hf_hub_download = real
+    expect((code, code2, len(h.jobs)) == (2, 2, 1) and 'PENDING' in out and 'PENDING' in out2, f'pending, never bought again: {code} {code2} {len(h.jobs)} {out2}')
+    code, out = W.tests(); expect(code == 0 and len(h.jobs) == 1, f'{out}')
+
+
+def test_a_launch_turned_away_by_the_rate_limit_made_no_job():
+    """3a-A7: HTTP 429 is a definite refusal: nothing to abandon, nothing booked, the same command launches"""
+    h = W.reset()
+    def busy(): raise fx.TooManyRequests('429 Too Many Requests')
+    h.hook['run_job'] = busy; code, out = W.tests(); r = W.records()[0]
+    expect((code, r['state'], r['stage']) == (2, 'closed', 'NEVER_LAUNCHED') and '$0 was charged' in out, f'{code} {r["stage"]} {out}')
+    h.hook.clear(); W.tests(); expect(len(h.jobs) == 1, f'the same command launches: {len(h.jobs)}')
+
+
+def test_no_token_from_the_remote_url_reaches_the_job():
+    was = fx.git(W.r, 'remote', 'get-url', 'origin')
+    try:
+        fx.git(W.r, 'remote', 'set-url', 'origin', 'https://x-access-token:SEKRET@github.com/o/r.git')
+        with fx.patched(cc, origin_heads_with=lambda sha: ['main']): url = cc.pushed_commit(W.sha)[2]
+        expect(url == 'https://github.com/o/r.git', url.replace('SEKRET', '<the token>'))
+    finally: fx.git(W.r, 'remote', 'set-url', 'origin', was)
+
+
+def test_a_job_cut_by_its_time_limit_gets_no_advice_about_a_marker_nobody_asked_for():
+    h = W.reset(); W.tests(); h.finish(job(h), 'open'); code, out = W.tests()
+    expect('UNPROVEN' in out and 'start marker' not in out and '--accept-lost' in out, out)
+    h = W.reset(); W.tests(); h.finish(job(h), 'nothing', began=False); h.down.add('download:began'); code, out = W.tests()
+    expect('the start marker could not be read: run again first' in out, f'asked and not answered: {out}')
+
+
+def test_a_damaged_record_is_told_with_what_to_do():
+    h = W.reset(); W.tests(); next((W.r / '.git/ys_paid_runs').glob('*.json')).write_text('{'); code, out = W.tests()
+    expect('mend or delete the file' in out, out)
+
+
+def test_the_same_accept_lost_command_can_be_run_again():
+    h = W.reset(); W.tests(); h.finish(job(h), 'open'); W.tests(); tag = job(h)['spec']['tag']
+    code, out = W.tests('--again', '--accept-lost', tag, 'it was cut'); h.finish(job(h, 1))
+    code, out = W.tests('--accept-lost', tag, 'it was cut')
+    expect(code == 0 and 'REFUSED' not in out and len(h.jobs) == 2, f'{code} {out}')
 
 
 if __name__ == '__main__': fx.main(globals(), "the cloud gate's core: the lists, the invariants, the failure cases")

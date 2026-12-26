@@ -297,7 +297,7 @@ def shard_slots(sha, source, shards, timeout=0, **kv):
 
 
 # ---------- observe: read everything first, never raise ----------
-def why_of(e): return f'{type(e).__name__}: {said(e)[:160]}'
+def why_of(e): return f'{type(e).__name__}: {said(e)[:400]}'
 
 
 def download(path):
@@ -501,7 +501,7 @@ def slot_lines(sha, slot, obs):
     out += [f'      {x}' for x in obs.faults]
     for j in obs.jobs:
         out += [f'      {j.tag}: {x}' for x in j.notes]
-        if j.state == 'UNPROVEN' and j.began == 'unread': out.append(f'      {j.tag}: the start marker could not be read: run again first')
+        if j.state == 'UNPROVEN' and any(n.startswith('the start marker') for n in j.notes): out.append(f'      {j.tag}: the start marker could not be read: run again first')
         if j.state == 'GREEN': continue
         out += [f'      RED {n}: ' + str((f or [f'exit {rc}'])[-1])[:200] for n, rc, f in j.reds[:8]]
         if j.res:
@@ -541,6 +541,7 @@ def accept_lost(api, sha, slots, pairs, keep=lambda check, reds: None):
         rec = paidjob.find(tag=tag)
         slot = next((s for s in slots if rec and rec['key'] == s['key']), None)
         if not slot: raise NoVerdict(f'REFUSED: {tag} has no run record here that belongs to this check of commit {sha[:12]} (run the command once without --accept-lost; python3 pipeline/paidjob.py status)')
+        if rec.get('accepted_lost'): continue      # the same command repeated: the word is recorded already
         j = read_job(api, slot, tag, rec, None)
         if j.reds: keep(slot['check'], j.reds)
         if j.state != 'UNPROVEN': raise NoVerdict(f'REFUSED: run {tag} is {j.state}, not UNPROVEN: nothing is accepted')

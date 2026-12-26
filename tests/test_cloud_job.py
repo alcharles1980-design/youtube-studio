@@ -210,6 +210,16 @@ def test_what_a_file_ran_is_counted_in_the_job():
                 'a decorated test that is entered': 'def keep(f):\n    return f\n@keep\n@keep\ndef test_a():\n    pass\ntest_a()\n', 'one of its functions': 'def a():\n    pass\ndef b():\n    pass\na()\n', 'a constant call': 'X = len("a")\n'}
     more_not['a name with no value'] = 'x: int\n'; more_not['a forked child reaches the end, the test process leaves early'] = 'import os\ndef test_a():\n    pid = os.fork()\n    if pid:\n        os.waitpid(pid, 0); os._exit(0)\ntest_a()\n'
     more_not['a docstring alone'] = '"""page"""\n'
+    # one indent too many: a test* at any depth that nothing calls is red (R7: every one the file defines)
+    inner = 'def test_a():\n    def test_b():\n        assert 0\n'
+    more_not.update({'nested in a test': inner + 'test_a()\n', 'in a class in a function': 'def test_a():\n    class T:\n        def test_b(self):\n            assert 0\ntest_a()\n',
+                     'in if, try and with in a function': 'import contextlib\ndef test_a():\n    if 1:\n        try:\n            with contextlib.nullcontext():\n                def test_b():\n                    assert 0\n        finally:\n            pass\ntest_a()\n',
+                     'nested async': 'def test_a():\n    async def test_b():\n        assert 0\ntest_a()\n', 'a lambda with a test name': 'def test_a():\n    test_b = lambda: 0\ntest_a()\n',
+                     'a module lambda with a test name': 'def f():\n    pass\nf()\ntest_b = lambda: 0\n',
+                     'the nested one of two with one name': 'def test_a():\n    pass\ndef f():\n    def test_a():\n        assert 0\ntest_a(); f()\n'})
+    more_run.update({'a nested helper called test_ that its parent calls': 'def test_a():\n    def test_b():\n        pass\n    test_b()\ntest_a()\n',
+                     'nested in a method and a lambda, all entered': 'class T:\n    def test_a(self):\n        class U:\n            def test_b(self):\n                pass\n        test_c = lambda: 0\n        U().test_b(); test_c()\nT().test_a()\n',
+                     'a nested async test that is run': 'import asyncio\ndef test_a():\n    async def test_b():\n        pass\n    asyncio.run(test_b())\ntest_a()\n'})
     for cases, ok in ((dict(NOT_RUN, **more_not), False), (dict(RUN, **more_run), True)):
         for name, text in cases.items():
             (d / 'tests/test_x.py').write_text(text); run.steps.clear()
@@ -300,7 +310,11 @@ def test_put_tries_until_the_hub_has_it_and_gives_up():
             calls.append(1)
             if len(calls) <= fails: raise OSError('busy')
     fake = types.SimpleNamespace(HfApi=Api, CommitOperationAdd=lambda **k: None)
-    had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake; m.time = types.SimpleNamespace(sleep=naps.append, time=time.time)
+    had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    def nap(s):      # as time.sleep: a negative number raises, and the retry would be lost
+        if s < 0: raise ValueError('sleep length must be non-negative')
+        naps.append(s)
+    m.time = types.SimpleNamespace(sleep=nap, time=time.time); m.random = types.SimpleNamespace(random=lambda: 0.999)
     try:
         for fails, ok in ((7, True), (8, False)):
             calls.clear(); naps.clear()

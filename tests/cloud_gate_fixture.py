@@ -48,6 +48,9 @@ class Http404(Exception):
 class EntryNotFoundError(Exception): pass
 class LocalEntryNotFoundError(EntryNotFoundError): pass
 class Down(Exception): pass
+class RepositoryNotFoundError(Http404): pass      # the whole dataset is gone, or the token cannot read it
+class TooManyRequests(Exception):
+    response = types.SimpleNamespace(status_code=429)
 
 
 class Hub:
