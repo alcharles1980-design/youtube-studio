@@ -1,0 +1,50 @@
+# The cloud gate: one verdict for a pushed commit
+
+Albert, 24 Dec 2026: offload as much as we can to Hugging Face. Design, approved by review: `docs/redesign/cloud-gate.md`. The guard-removal table is its own change (change request 173).
+
+```
+python3 pipeline/cloud_gate.py <commit>        --wait S (default 480)   --again   --accept-lost TAG "why" (may be repeated)
+```
+Exit: **0** PASS · **1** FAIL (a red, for good) · **2** NO VERDICT · **3** RUNNING.
+
+## What it runs
+| part | what | fails when |
+|---|---|---|
+| a | the full test suite in 10 jobs (CI's other steps, 9 test shards); every test file must have run in exactly one shard | a red step |
+| d | every test file the diff adds or changes, 10 times, `min(16, files)` jobs | a run fails some of the time (FLAKY) or always (FAILS), or takes over 300 s (SLOW) |
+| b, c, e, f | guard table, forced failures, fresh clone, static rules | **not built: PASS says nothing about them** |
+
+Part d takes `tests/test_*.py` only; a changed shell test, a test in a sub-folder and `tests/test_cloud_states.py` (991 s a run) are named NOT COVERED. Above 16 files a job holds several; a job cut by its time limit ends UNPROVEN: split the change.
+
+**What a file ran is counted in the job** (`run_check.RAN`): every function it defines whose name starts with `test` (or `runTest`) must be entered, told apart by name and first line. A file with none needs a statement of its own, every `check*` function it defines entered, one top-level function entered if it has any, and `main` if it has one. Else the run is red (`NOTHING RAN`).
+
+## What you see, what you do next
+One **slot** is one job spec. A slot's state is the first of these that any of its jobs has.
+
+| you see | it means | what you do next |
+|---|---|---|
+| RED / FAIL | a red step was seen: in a result, a job log or a record. It stays | fix it in a **new commit** (`--again` buys nothing) |
+| RUNNING | the hub says a job has not ended | the same command; a hung job: `python3 pipeline/paidjob.py abandon TAG` |
+| GREEN | its own result is whole: every expected step, `reds=0 open=0` | nothing |
+| PENDING | something could not be read, or a launch got no reply | the same command; a lost launch: `abandon TAG`; a read that keeps failing: a new commit |
+| UNPROVEN | it may have been red (no result and no end line, or a step began and never finished) | the same command later; then `--accept-lost TAG "why"` |
+| BROKEN | proven no red (setup failed, no test began, or your recorded word) | `--again` (at most 4 jobs a slot), else a new commit |
+| ABSENT | the hub was asked and has no job | the same command once the printed reason is gone (price list, cap, money guard, off switch) |
+| "the start marker could not be read" | `began/<tag>` could not be asked for | run again first, before any `--accept-lost` |
+| test files do not add up | a file ran in no shard or in two | a new commit; this commit gets no verdict |
+| "cannot be read in full" (other jobs of this commit on the hub, or an old record) | main moved or the job program changed | a new commit |
+| damaged record | a person must look | read the Hugging Face jobs, then delete the named file |
+
+## The two records
+- **Commit record** `ys_gate_runs/<commit>.json` (git folder, shared by all worktrees): the slots, written once and never changed, and the commit's reds, which only grow. Written only after the hub was asked for this commit's jobs (label `ys_gate`) and every one is a slot of it. A fresh clone reads the jobs by key and buys nothing that exists.
+- **Paid-job record** per job (`pipeline/paidjob.py`): its cost, its reds, the accepted-lost word. `cloud_checks.py suite | tests | pictures` use these only, and the same engine.
+
+## Money
+- A price is asked, and the $0.50 limit applied, only when a job is about to be bought: the hub's own price list (no fallback). The limit counts what is bought now plus the worst case of the same part's jobs still running or pending.
+- Each command reads every job first, buys once, then only polls. Under the paid-job lock the slot's jobs are listed again before it buys.
+- One machine at a time per commit. Two machines within the hub's listing lag can each buy a slot (cents).
+- Money guard and off switch are `pipeline/paidjob.py`'s. The report prints actual cost from the ledger; `WORK/cloud_gate/<commit>/` holds `gate.json` and `repeat.txt`.
+- A job is launched with one attempt (the hub does not restart it under the same id).
+
+## What the job leaves behind
+Dataset: `runs/<tag>.json`, `runs/<tag>.log.txt`, `began/<tag>` (uploaded before the first test; without the hub's answer no test runs), `checks/<commit>/<check>/log.txt` and `pack/` for people. The log's last line: `YS-END <tag> reds=N open=M`. Nothing deletes `began/`.

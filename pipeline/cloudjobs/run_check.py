@@ -1,6 +1,7 @@
 """run_check.py: the program INSIDE the Hugging Face CPU job of pipeline/cloud_checks.py (docs/CLOUD_CHECKS.md). Its source is sent with the job (`python3 -c`), so the commit being
-checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch), and uploads result.json + log.txt (+ the pictures pack) to the
-private dataset under checks/<commit>/<check>/. It exits 0 whenever result.json was uploaded (pass or fail is IN the file). The token is taken out of the environment before any
+checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch), and uploads result.json + log.txt as runs/<tag>.* (+ a log.txt and the pictures
+pack under checks/<commit>/<check>/) to the private dataset. Before its first test step it uploads began/<tag>. Its last line: YS-END <tag> reds=N open=M.
+It exits 0 whenever result.json was uploaded (pass or fail is IN the file). The token is taken out of the environment before any
 repo code runs; only the media fetch and the upload get it. Env: SPEC (json), HF_TOKEN (secret)."""
 import json, os, pathlib, platform, random, re, signal, subprocess, sys, time
 
@@ -34,9 +35,58 @@ CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']
 PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(sys.argv[1], f, revision=sys.argv[2]) for f in sys.argv[3:]]'
 
 
+# what a test file really RAN, counted while it runs as a script: every function or method it defines whose name starts with "test" (or runTest) must have been entered, and it
+# must hold some statement to run. Else the run is red. The proof file is written only by this program's own end: a run that leaves early (os._exit) has proved nothing.
+RAN = r'''import ast, os, sys, types
+
+def main():
+    path, proof = os.path.abspath(sys.argv[1]), sys.argv[2]
+    with open(path, 'rb') as f: source = f.read()
+    tree = ast.parse(source, path); want, checks, seen, me = set(), set(), set(), os.getpid()
+    defs = (ast.FunctionDef, ast.AsyncFunctionDef)
+    first = lambda n: min([n.lineno, *[d.lineno for d in n.decorator_list]])      # as the compiled code says it
+    def walk(node, head):
+        for n in ast.iter_child_nodes(node):
+            if isinstance(n, ast.ClassDef): walk(n, head + n.name + '.')
+            elif isinstance(n, defs):
+                if n.name.startswith('test') or n.name == 'runTest': want.add((head + n.name, first(n)))
+                elif n.name.startswith('check'): checks.add((head + n.name, first(n)))
+            else: walk(n, head)
+    walk(tree, '')
+    def constant(n):
+        if not isinstance(n, (ast.Assign, ast.AnnAssign)): return False
+        if n.value is None: return True
+        try: ast.literal_eval(n.value); return True
+        except ValueError: return False
+    idle = not want and all(isinstance(n, (*defs, ast.ClassDef, ast.Pass, ast.Import, ast.ImportFrom)) or constant(n) or isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant) for n in tree.body)
+    top = {(n.name, first(n)) for n in tree.body if isinstance(n, defs)}
+    if not want: want = checks
+    mon = sys.monitoring
+    def start(code, at):
+        if code.co_filename == path: seen.add((code.co_qualname, code.co_firstlineno))
+        return mon.DISABLE
+    mon.use_tool_id(4, 'ys-ran'); mon.register_callback(4, mon.events.PY_START, start); mon.set_events(4, mon.events.PY_START)
+    sys.argv = [path]; sys.path[0] = os.path.dirname(path)
+    module = sys.modules['__main__'] = types.ModuleType('__main__'); module.__file__ = path      # the file is __main__, as when python runs it
+    try: exec(compile(source, path, 'exec'), module.__dict__)
+    except SystemExit as e:
+        if e.code not in (None, 0): raise
+    missing = sorted(n for n, _ in want - seen)
+    if not any('test' == n[:4] or n == 'runTest' for n in (w[0].rpartition('.')[2] for w in want)) and top:      # no test* function: its own functions must be what ran
+        if not top & seen: missing.append('every top-level function')
+        missing += sorted(n for n, line in top - seen if n == 'main')
+    if idle or missing:
+        print('NOTHING RAN: ' + (('never called: ' + ', '.join(missing[:5])) if missing else 'the file holds nothing to run')); sys.exit(1)
+    if os.getpid() == me:
+        with open(proof, 'w') as f: f.write('ran')
+
+main()
+'''
+
+
 class Run:
     def __init__(self, work, deadline, env):
-        self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []; self.user = None
+        self.work = work; self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []; self.user = None; self.tag = ''; self.open = 0; self.mark = None      # open: test steps that began and did not reach their own end
 
     def say(self, text):
         print(text, flush=True); self.log.write(text + '\n'); self.log.flush()
@@ -65,12 +115,34 @@ class Run:
         if rc != 0: raise RuntimeError(f'setup step failed (exit {rc}): {cmd if isinstance(cmd, str) else " ".join(cmd)}'[:300])
         return out
 
-    def step(self, name, cmd, cwd, limit=None, env=None, failing=None):
-        """one check: recorded with its verdict and the lines that say why"""
-        t0 = time.time(); rc, out = self.sh(cmd, cwd=cwd, limit=limit, env=env, user=self.user); ok = rc == 0
+    def step(self, name, cmd, cwd, limit=None, env=None, failing=None, repo_check=False, proof=None):
+        """one check: recorded with its verdict and the lines that say why. A step that did not end by the check's own answer is marked `none` (no verdict, never a red test):
+        stopped by the job's own end (also `cut`), killed (out of memory), or, for CI's repo check, ended in repo_ci.sh's setup before any test. A red one is also printed as
+        a YS-RED line with this run's tag, so the gate still reads it from the job log when no result arrives."""
+        if self.mark: self.mark(); self.mark = None      # began/<tag>, before the FIRST test step: if it raises, no test runs
+        self.open += 1
+        t0 = time.time(); left = self.deadline - t0; rc, out = self.sh(cmd, cwd=cwd, limit=limit, env=env, user=self.user); ok = rc == 0
+        if ok and proof and not proof.exists(): ok, rc, out = False, 1, out + '\nNOTHING RAN: the run ended before its tests could be counted'
         why = [] if ok else (failing or tail)(out)
         if rc is None: why = why + [f'STOPPED: no result inside the time limit ({time.time() - t0:.0f} s)']
-        self.steps.append(dict(name=name, rc=rc, ok=ok, seconds=round(time.time() - t0, 1), failing=why[:80])); return ok, out
+        none = None
+        if rc is None and (limit is None or left <= limit): none = "stopped at the job's deadline"
+        elif rc in (-9, 137): none = 'killed before it ended (out of memory?)'
+        elif not ok and repo_check and setup_only(out): none = 'setup failed: no test ran'
+        step = dict(name=name, rc=rc, ok=ok, seconds=round(time.time() - t0, 1), failing=why[:80])
+        if none:
+            step['none'] = none
+            if rc is None: step['cut'] = True
+        self.steps.append(step)
+        if not none or none.startswith('setup'): self.open -= 1      # it reached its own end, or never got to a test
+        if not ok and not none: self.say(f'YS-RED {self.tag} ' + json.dumps([name, rc, [l[:200] for l in why[-5:]]]))
+        return ok, out
+
+
+def setup_only(out):
+    """did scripts/repo_ci.sh end inside its own setup? It says "repo_ci: setup" before it and names the test command after it"""
+    lines = out.split('\n')
+    return 'repo_ci: setup' in lines and not any(re.match(r'repo_ci: (?!setup$|FAIL )', l) for l in lines)
 
 
 def tail(out): return [l for l in out.rstrip().split('\n') if l.strip()][-30:]
@@ -89,11 +161,28 @@ def map_failures(text):
     return [l[:300] for l in text.split('\n')[:30] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
 
 
+def run_file(run, repo, name, f, limit):
+    """one run of one test file, under RAN: green only when what it defines was really run"""
+    program, proof = run.work / 'ran.py', run.work / 'ran'
+    program.write_text(RAN); proof.unlink(missing_ok=True)
+    run.step(name, ['sh', '-c', '"$@"; exit $?', 'sh', 'python3', str(program), f, str(proof)], repo, limit=limit, proof=proof)      # the test's parent is that shell, never the job's pid 1
+
+
 def run_tests(run, repo, spec):
-    for f in spec['files']: run.step(f, ['python3', f], repo, limit=TEST_LIMIT)
+    for f in spec['files']: run_file(run, repo, f, f, TEST_LIMIT)
 
 
 def bash(cmd): return ['bash', '-e', '-c', cmd]      # a GitHub `run:` step with no shell named
+
+
+# ---------- the cloud gate's repeat job (pipeline/cloud_gate.py, docs/CLOUD_GATE.md) ----------
+def run_repeat(run, repo, spec):
+    """each test file spec['times'] times, one run after the other. A run past spec['limit'] seconds is stopped (rc None): the gate reads that as SLOW. A run stopped by the
+    job's own end is marked `cut` (Run.step), and none is started after it: the gate has no verdict for those."""
+    for f in spec['files']:
+        for k in range(spec['times']):
+            if run.deadline - time.time() < 1: return
+            run_file(run, repo, f'{f} #{k + 1}', f, spec['limit'])
 
 
 def ci_setup(run, spec, work, token_free_env):
@@ -123,7 +212,7 @@ def run_suite(run, repo, spec, work):
         else:
             check = re.search(CHECK_REPO_STEP, cmd)      # the repo check says what it ran and how long each file took
             env = dict(run.env, CHECK_REPO_SHARD_OUT=str(work / 'runner_temp/shard-all.json')) if check else None
-            run.step(cmd.split('\n')[0][:100], bash(cmd), repo, limit=None if check else CI_STEP_LIMIT, env=env, failing=repo_failures)
+            run.step(cmd.split('\n')[0][:100], bash(cmd), repo, limit=None if check else CI_STEP_LIMIT, env=env, failing=repo_failures, repo_check=bool(check))
     # the commits the branch adds to main (a commit already on main: what it brought in)
     p = subprocess.run(['git', '-c', 'safe.directory=*', 'merge-base', 'origin/main', spec['commit']], cwd=repo, capture_output=True, text=True)
     base = p.stdout.strip() if p.returncode == 0 else ''
@@ -136,7 +225,7 @@ def run_shard(run, repo, spec, work):
     """this job's share of the tests: CI's installs, then CI's own sharded step (spec['run'], from validate.yml at the commit) with the matrix number CI would give it"""
     for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
     env = dict(run.env, SHARD=str(spec['shard']), SHARDS=str(spec['of']))
-    run.step(f"tests/check_repo.py, shard {spec['shard']}/{spec['of']}", bash(spec['run']), repo, env=env, failing=repo_failures)
+    run.step(f"tests/check_repo.py, shard {spec['shard']}/{spec['of']}", bash(spec['run']), repo, env=env, failing=repo_failures, repo_check=True)
 
 
 def report_of(work, spec):
@@ -164,12 +253,17 @@ def run_pictures(run, repo, spec, token, work, missing):
     out = work / 'pack'
     run.step('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', video, str(out), '--work', str(work / 'pack_work')], repo, env=offline)
     m = out / 'map.md'; bad = map_failures(m.read_text()) if m.exists() else []
-    if bad: run.steps[-1].update(ok=False, failing=run.steps[-1]['failing'] + bad)
+    if bad:
+        s = run.steps[-1]; s.update(ok=False, failing=s['failing'] + bad)
+        if not s.get('none'): run.say(f'YS-RED {run.tag} ' + json.dumps([s['name'], s['rc'], bad[-5:]]))
+    def absent(tool):      # a named check that is missing: a step that did not pass, and no red
+        missing.append(f'pipeline/qa/{tool}.py')
+        run.steps.append(dict(name=tool, rc=1, ok=False, seconds=0, failing=[], none=f'pipeline/qa/{tool}.py is not in this commit'))
     for tool in ('note_screen', 'ocr_check', 'note_match'):
-        if not (repo / f'pipeline/qa/{tool}.py').exists(): missing.append(f'pipeline/qa/{tool}.py'); continue
+        if not (repo / f'pipeline/qa/{tool}.py').exists(): absent(tool); continue
         extra = [] if tool == 'note_screen' else ['--out', str(out)]
         run.step(tool, ['python3', f'pipeline/qa/{tool}.py', video, *extra], repo, limit=1200, env=offline)
-    if not (repo / 'pipeline/qa/legibility.py').exists(): missing.append('pipeline/qa/legibility.py')      # it needs the built page, so it runs inside the pack (map.md)
+    if not (repo / 'pipeline/qa/legibility.py').exists(): absent('legibility')      # it needs the built page, so it runs inside the pack (map.md)
 
 
 def versions(run):
@@ -181,9 +275,11 @@ def versions(run):
 
 def main():
     t0 = time.time(); token = os.environ.pop('HF_TOKEN', '')
-    spec = json.loads(os.environ['SPEC']); work = pathlib.Path(spec.get('work', '/w')); work.mkdir(parents=True, exist_ok=True); repo = work / 'repo'
+    spec = json.loads(os.environ.pop('SPEC')); work = pathlib.Path(spec.get('work', '/w')); work.mkdir(parents=True, exist_ok=True); repo = work / 'repo'
     run = Run(work, t0 + spec['timeout'] - 180, dict(os.environ))      # 3 minutes are kept for the upload: a slow check still reports
+    run.tag = spec['tag']
     res = dict(tag=spec['tag'], key=spec['key'], commit=spec['commit'], check=spec['check'], image=spec['image'], error=None, missing=[])
+    run.mark = lambda: put(spec, token, [(f"began/{spec['tag']}", b'began')], f"{spec['tag']} begins")
     try:
         if spec['mode'] == 'pictures':
             run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(APT) + ' >/dev/null')
@@ -203,28 +299,39 @@ def main():
             elif spec['mode'] == 'shard': run_shard(run, repo, spec, work)
             else:
                 for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
-                run_tests(run, repo, spec)
+                if spec['mode'] == 'repeat': run_repeat(run, repo, spec)
+                else: run_tests(run, repo, spec)
         res['versions'] = versions(run)
     except Exception as e:
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])
     res['shard'], res['durations'] = report_of(work, spec)
     res['pack'] = sorted(p.relative_to(work).as_posix() for p in (work / 'pack').rglob('*') if p.is_file())      # this run's files: the dataset folder may also hold an earlier run's
-    res.update(steps=run.steps, ok=not res['error'] and bool(run.steps) and all(s['ok'] for s in run.steps), seconds=round(time.time() - t0, 1))
+    reds = sum(not s['ok'] and not s.get('none') for s in run.steps)
+    res.update(reds=reds, open=run.open, steps=run.steps, ok=not res['error'] and bool(run.steps) and all(s['ok'] for s in run.steps), seconds=round(time.time() - t0, 1))
     run.log.close(); (work / 'result.json').write_text(json.dumps(res, indent=1))
-    upload(spec, work, token)
-    print('RESULT UPLOADED', 'PASS' if res['ok'] else 'FAIL', flush=True)
+    try:
+        upload(spec, work, token)
+        print('RESULT UPLOADED', 'PASS' if res['ok'] else 'FAIL', flush=True)
+    finally: print(f"YS-END {spec['tag']} reds={reds} open={run.open}", flush=True)      # the log's end line, result sent or not: without it the log proves nothing (cloud_checks.read_log)
 
 
-def upload(spec, work, token):
+def put(spec, token, files, message):
+    """[(path in the dataset, bytes or local path)] in one commit; tried until the hub says it has it, 8 times"""
     from huggingface_hub import CommitOperationAdd, HfApi
-    files = [work / 'result.json', work / 'log.txt'] + sorted(p for p in (work / 'pack').rglob('*') if p.is_file())
-    ops = [CommitOperationAdd(path_in_repo=f"{spec['dir']}/{p.relative_to(work).as_posix()}", path_or_fileobj=str(p)) for p in files]
+    ops = [CommitOperationAdd(path_in_repo=p, path_or_fileobj=x) for p, x in files]
     for n in range(8):      # shards of one suite commit to the same dataset at about the same time: the hub refuses all but one
         try:
-            HfApi(token=token).create_commit(spec['dataset'], ops, repo_type='dataset', commit_message=f"{spec['dir']}: {spec['tag']}"); return
+            HfApi(token=token).create_commit(spec['dataset'], ops, repo_type='dataset', commit_message=message); return
         except Exception:
             if n == 7: raise
             time.sleep(10 + random.random() * 20)
+
+
+def upload(spec, work, token):
+    """the result and the log under the run's OWN tag, which nothing writes over; log.txt and the pictures also in the check's folder, for people"""
+    files = [(f"runs/{spec['tag']}.json", str(work / 'result.json')), (f"runs/{spec['tag']}.log.txt", str(work / 'log.txt')), (f"{spec['dir']}/log.txt", str(work / 'log.txt'))]
+    files += [(f"{spec['dir']}/{p.relative_to(work).as_posix()}", str(p)) for p in sorted((work / 'pack').rglob('*')) if p.is_file()]
+    put(spec, token, files, f"{spec['dir']}: {spec['tag']}")
 
 
 if __name__ == '__main__': main()

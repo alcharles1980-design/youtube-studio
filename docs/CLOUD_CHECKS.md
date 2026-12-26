@@ -7,13 +7,17 @@ Albert, 22 Dec 2026: cloud first. The workspace (2 cores) restarts often and kil
 python3 pipeline/cloud_checks.py suite                          the steps CI runs, split into jobs side by side as CI splits them (--shards 1 = one job)
 python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py    some test files
 python3 pipeline/cloud_checks.py pictures content/<folder>      media fetch, pictures pack, note / OCR / legibility checks
-  --commit REF (default HEAD)   --wait S (default 480)   --again   --timeout S   --flavor F (default cpu-upgrade)
+  --commit REF (default HEAD)   --wait S (default 480)   --again   --accept-lost TAG "why"   --timeout S   --flavor F (default cpu-upgrade)
 ```
-Exit codes: **0** passed · **1** the check failed · **2** no verdict (refused, or the job broke) · **3** still running: run the same command again. It never launches a second job for the same check.
+Exit codes: **0** passed · **1** a red (for good: only a new commit) · **2** no verdict · **3** still running: run the same command again. `--again` buys another job only for a BROKEN one.
+
+Each command is one engine with the cloud gate: what you see and what to do next is the table in `docs/CLOUD_GATE.md`. Here a red and an accepted loss live in the job's paid-job record.
+
+One verdict for a commit before review (this suite, changed tests ten times): `python3 pipeline/cloud_gate.py <commit>`, `docs/CLOUD_GATE.md`.
 
 A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read the message and `log.txt`, fix the cause, push, run again (`--again` for the same commit).
 
-`tests` mode refuses a file that defines `test_` functions with no `__main__` runner: run as a script it would pass having run nothing.
+In the job a test file is green only if what it defines was really entered (`run_check.RAN`, as in the cloud gate).
 
 ## `suite` and `tests` copy CI's machine; what a PASS covers
 - The commands are read at launch from the commit's own `.github/workflows/validate.yml` (every `run:` step, in order) and `.agent-team.yaml` `ci_setup`, so a new apt or pip install in CI reaches the job by itself. The secret scan is gitleaks 8.24.3 over the commits the branch adds to `origin/main`. CI's sharded test step runs here sharded too (next section); with `--shards 1` it is one whole run. The job that gathers CI's artifacts may only judge (the job-results loop, `ci_shards.py verify`); anything more in it is refused. CI's cache of apt's `.deb` files (`actions/cache` on `~/.cache/ys-apt`, and the step that names the runner image for its key) is skipped: the job has no GitHub cache and installs as usual.
@@ -27,31 +31,31 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 
 ## The suite in shards
 - One shard logic, CI's. Job 1 runs CI's other steps (adapter check, skill lint, hooks self-test, secret scan). Then one job per CI shard (`SHARDS` in validate.yml, today 7, so 8 jobs): each runs CI's own step at the commit, `CHECK_REPO_SHARD="$SHARD/$SHARDS" ... bash scripts/repo_ci.sh`, so job i+1 runs the files of CI's `shard (i)` (`scripts/ci_shards.py`). `--shards N` (N >= 4) splits the tests into N-1 instead. A commit whose workflow has no sharded step needs `--shards 1`.
-- PASS only if every job passed AND every `tests/test_*.py` of the commit ran in exactly one job, judged by `ci_shards.verify` from what each `check_repo.py` says it ran. A missing shard or file is NO VERDICT, never a pass. The merged result is `suite/result.json`.
-- One record, ESTIMATE row and ACTUAL row per job. The worst case of all jobs together must be under $0.50, checked before the first launch (8 jobs x 45 min: $0.18).
+- PASS only if every job passed AND every `tests/test_*.py` of the commit ran in exactly one job, judged by `ci_shards.verify` from what each `check_repo.py` says it ran. A missing shard or file is NO VERDICT, never a pass. 
+- One record, ESTIMATE row and ACTUAL row per job. The worst case of the jobs bought, with those still out, must be under $0.50 (8 jobs x 45 min: $0.18).
 - The longest single test file sets the floor (about 9 min plus setup); more shards do not go below it.
 - Python packages are whatever the requirements files resolve to that day.
 
 ## What happens
 - The job (`pipeline/cloudjobs/run_check.py`, sent with the launch) sets up the machine above (pictures: below), clones the public repo at the commit and runs the check.
 - "Pushed" is asked of origin itself (`git ls-remote`), so a clone that tracks only `main` still finds a pushed branch.
-- It writes `result.json`, `log.txt` (and `pack/` for pictures) to the private dataset `Greattests/youtube-studio-media`, `checks/<commit>/<check>/`. Fetched to `WORK/cloud_checks/`.
+- It writes its result and log as `runs/<run tag>.json` and `.log.txt` in the private dataset `Greattests/youtube-studio-media`, plus `checks/<commit>/<check>/log.txt` (and `pack/` for pictures). Fetched to `WORK/cloud_checks/`.
 
 ## Picture checks (when the picture-checks work is on main)
 - `pictures` is not a CI step: image `mcr.microsoft.com/playwright/python:v1.66.1-noble`, `ffmpeg jq tesseract-ocr wamerican`, `requirements-tests.txt`, `requirements-render.txt`, Playwright 1.66.1.
-- `ocr_check.py`, `note_match.py` and `legibility.py` run when the checked commit has them; until then the result lists them under NOT RUN. Legibility needs the built page, so it runs inside the pictures pack and shows in `map.md`.
+- `ocr_check.py`, `note_match.py` and `legibility.py`: one that the commit lacks is a failed step with no red (the run cannot PASS). Legibility needs the built page, so it runs inside the pictures pack and shows in `map.md`.
 - CLIP ViT-B/32 ONNX (MIT; Albert, 22 Dec 2026: "Yes - can we build it into cloud?"), revision `6b7c5237`, is fetched while the job is set up; the checks then run with `HF_HUB_OFFLINE=1`. A commit whose `note_match.py` pins another revision gets no download and no verdict.
 - A `map.md` line that says FAIL, "could not run" or `X: skipped` (a check that crashed) fails the run.
 
 ## Money and safety
 - Records, launch-once, adopt after a crash, ESTIMATE and ACTUAL rows, the money guard and the off switch (`ops/engine.json` `paid_jobs`, `YS_PAID_JOBS=off`) are `pipeline/paidjob.py`'s. `paidjob.py status | reconcile | abandon TAG` work on these runs.
-- cpu-upgrade is $0.03 an hour (the price is read from Hugging Face at launch; a built-in table is used if that list cannot be read). Every job has a timeout (a shard 45 min, a one-job suite 1.5 h, pictures 1 h, tests 20 min); a worst case above $0.50 is refused.
+- cpu-upgrade is $0.03 an hour (the price is read from Hugging Face when a job is bought; without it nothing is bought). Every job has a timeout (a shard 45 min, a one-job suite 1.5 h, pictures 1 h, tests 20 min); a worst case above $0.50 is refused.
 - The token is a job secret. It is removed from the environment before repo code runs; only the media fetch and the upload get it. Repo code runs as root in the job and could still dig it out, so check only commits of our own branches (only commits on an `origin/` branch are accepted).
 
 ## Limits
 - A launch takes no heavy lock (Q12): nothing heavy runs on this machine, so a check can start while a render holds it. `tests/test_heavy_lock.py` `NO_LOCK_LAUNCHERS` names it, and stops excusing it if `cloud_checks.py` ever starts a browser, ffmpeg or tesseract.
 - A commit must be pushed first. Uncommitted work is not checked.
-- A dead or broken job is not retried by itself: read the message, then `--again`.
+- A dead or broken job is not retried by itself: read the message; the table in `docs/CLOUD_GATE.md` says what to do.
 - A pictures run is booked to the video, so it counts against the video budget; other checks are booked to `repo-checks`, which has its own line: $20 a UTC month (`ops/engine.json` `test_month_budget_usd`; Albert, 24 Dec 2026), not the video budget. The $3 run limit and the $40 month budget hold for them too, and their spend counts toward the $40.
   - The line belongs to the kind of job, not to the name: only this launcher's jobs (kind `check`) may book under `repo-checks`. Any other launcher, or `pipeline/spend_guard.py` on the command line, given that name is refused ("repo-checks is the test line: only repo test runs book against it"); no approval lifts that refusal. What is on the line: the ledger rows that name `repo-checks` (as a whole word, in `what` or the branch) in the month, rows marked `tooling:` left out, plus open jobs and other work copies' finished jobs booked under the name.
   - A month, for this line and for the $40 month budget, is the UTC month of the clock that stamps every ledger row and run record (`paidjob.now_utc`), in every paid-job guard (`paidjob.guard`, `spend_guard.check`, `cloud_render.guard`). It was the US Eastern day's month until 24 Dec 2026: for the last hours of an Eastern month finished runs were then in no total. The Eastern day now only dates an approval. The board's and the project report's month figure (`scripts/engine.py`, `scripts/pm.py`, `scripts/status_now.py`) still use the Eastern day: they are pages, not guards, and can differ from the guard's figure for those hours.

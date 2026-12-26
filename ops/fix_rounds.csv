@@ -69,3 +69,10 @@ date,area,event,real,findings,source,sha
 2026-12-25,ship-checks,review,0,,docs/reviews/pushfast_attack1a.md,893fc28e5f6578fa42eca958545e3dd263cbf1bfbb73f803b071c2f6871ed87c
 2026-12-25,ship-checks,review,0,,docs/reviews/pushfast_attack2a.md,56d1ff67da4c41124f2ae8b739b1c75f0730467c79e899fe43f7b8970e714a61
 2026-12-25,ship-checks,review,0,,docs/reviews/pushfast_attack3.md,5704b058f3908b4777d3b31f8084d19a9cb2c8dd5509912d76c9fe6d8ae391a1
+2026-12-26,cloud-gate,review,3,A1;A2;A3,docs/reviews/core_attack2a.md,d884ec6ece20b24edeb2837be5b4850a4494a9fadc2199bd00ba9c85b6440e64
+2026-12-26,cloud-gate,review,4,B1;B2;B3;B4,docs/reviews/core_attack2b.md,9448246beb043e3c300902d7905c08ab7895170becb70e17bc2ae0b533b0d643
+2026-12-26,cloud-gate,review,3,C1;C2;C3,docs/reviews/core_attack2c.md,f67f9ebb6c267473103190f431fbb7f2d5c2ccc40b3d0ad6de9cfff1ccca2ddb
+2026-12-26,cloud-gate,review,4,A1;A2;A3;A4,docs/reviews/core_attack3a.md,945448635ea3e6a2c6d4ff0c0e19d44d72dd34be899b4f8526860b04dff1303a
+2026-12-26,cloud-gate,review,3,B1;B2;B3,docs/reviews/core_attack3b.md,2c7774829b66f158aeedc44c5e3de3231c799b9ed979fff0076a92d1deecfd67
+2026-12-26,cloud-gate,review,0,,docs/reviews/cloud-gate.review.md,6ad4ece8f745eada5df8bcee62361c3a04de3ecd31a31ffc738745acce1d001f
+2026-12-26,cloud-gate,redesign,,,docs/redesign/cloud-gate.md,03c84cc422d097dbb215f3ddf70601f5027f9dd2b7d5b5b863394cbb7a4da471

@@ -120,11 +120,6 @@ def run(root):
     return fails, marked, len(files), seen
 
 
-def test_docs_quotes():
-    fails, marked, nfiles, seen = run(DEFAULT_ROOT)
-    assert not fails, '\n'.join(fails)
-
-
 if __name__ == '__main__':
     root = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]) else DEFAULT_ROOT
     fails, marked, nfiles, seen = run(root)

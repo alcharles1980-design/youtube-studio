@@ -1,13 +1,17 @@
 """Every paid Hugging Face job (pictures, depth, voice, video clips) goes through pipeline/paidjob.py: one run record a job, launched once, adopted not relaunched, the money guard and an
 ESTIMATE row before the launch, an off switch, a $0 close on a refused job, an ACTUAL row after. FAKE HUB ONLY: each launcher runs as its real command line in a scratch copy of the repo, with a
 stand-in `huggingface_hub` package first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent. Run: python3 tests/test_paid_jobs.py"""
-import atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ.setdefault('YS_HEAVY_LOCK', tempfile.mkdtemp(prefix='ys_heavy_') + '/heavy.lock')      # fake launches never take the machine's real heavy lock
 
 FAKE = r'''
 import io, json, os, pathlib, tarfile, types
 D = pathlib.Path(os.environ['FAKE_HUB'])
+class Http404(Exception):      # what the hub raises for a job it no longer has: decided by the status code, never by the words
+    response = types.SimpleNamespace(status_code=404)
+
+
 def _load(n, d):
     f = D / n
     return json.loads(f.read_text()) if f.exists() else d
@@ -41,7 +45,7 @@ class HfApi:
     def inspect_job(self, *, job_id):
         for j in _load('jobs.json', []):
             if j['id'] == job_id: return _job(j)
-        raise KeyError('404')
+        raise Http404('404')
     def cancel_job(self, *, job_id):
         jobs = _load('jobs.json', []); [j.update(canceled=True) for j in jobs if j['id'] == job_id]; _save('jobs.json', jobs)
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
@@ -401,6 +405,29 @@ def test_fake_launches_never_meet_the_machines_lock():
             rc, out = getattr(R, how)()
             expect(rc != 0 and 'held by this test' in out and not R.jobs(), f'{how} did not look at the test\'s own lock: rc {rc} {out[-300:]}')
     finally: holder.kill(); holder.wait()
+
+
+def test_a_gone_job_is_decided_by_the_status_code_never_by_words():
+    """hf_rev2_C3: the hub's error text holds the url with the job id and a request id, so '404' can stand in any 503. Only HTTP status 404 means the job is gone."""
+    sys.path.insert(0, str(ROOT / 'pipeline'))
+    import paidjob as P
+    def err(status, text):
+        e = RuntimeError(text)
+        if status is not None: e.response = types.SimpleNamespace(status_code=status)
+        return e
+    table = ((404, 'Not Found', 'DELETED'), (404, 'no digits in this message', 'DELETED'), (503, '503 Service Unavailable for url /api/jobs/me/6b2f404aa (Request ID: Root=1-404404)', 'UNKNOWN'),
+             (504, 'Gateway Time-out 404', 'UNKNOWN'), (500, '404', 'UNKNOWN'), (None, '404 Client Error: job not found', 'UNKNOWN'), (None, 'connection reset', 'UNKNOWN'), (429, 'too many requests 404', 'UNKNOWN'))
+    for status, text, want in table:
+        def inspect_job(*, job_id, e=err(status, text)): raise e
+        got = P.inspect_stage(types.SimpleNamespace(inspect_job=inspect_job), 'j'); expect(got == want, f'hub error status {status} "{text}": {got}, not {want}')
+        expect(P._is_404(err(status, text)) == (want == 'DELETED'), f'_is_404 for status {status} "{text}"')
+    # a running job whose inspect fails with such a 503 stays open and is not booked
+    rec = dict(tag='t', job_id='j', state='open', stage='RUNNING', worst=0.03, price_h=0.03)
+    def inspect_job(*, job_id): raise err(503, 'for url /jobs/x404y, request id 404')
+    saved = []; real = P.save; P.save = saved.append
+    try: out = P.refresh(types.SimpleNamespace(inspect_job=inspect_job), rec)
+    finally: P.save = real
+    expect(out['state'] == 'open' and out['stage'] == 'UNKNOWN' and not out.get('actual_written'), f'a 503 with 404 in its words: the run stays open, nothing is booked: {out}')
 
 
 if __name__ == '__main__':

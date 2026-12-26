@@ -26,7 +26,7 @@ HUB_LOG = []      # (virtual time, method) of every call that reached the api
 class Api(T.FakeApi):
     def __init__(s): super().__init__('RUNNING'); s.out = {}; s.crash_after_create = None
     def cancel_job(s, *, job_id):
-        if s.out.get(job_id) == 'NOTFOUND': raise RuntimeError('404 Client Error: job not found')      # a job the hub lost cannot be cancelled
+        if s.out.get(job_id) == 'NOTFOUND': raise T.Http404('404 Client Error: job not found')      # a job the hub lost cannot be cancelled
         super().cancel_job(job_id=job_id); HUB_LOG.append((T.VT[0], 'cancel_job')); s.out[job_id] = 'CANCELED'
     def create_repo(s, *a, **k): HUB_LOG.append((T.VT[0], 'create_repo'))
     def upload_file(s, **k): HUB_LOG.append((T.VT[0], 'upload_file')); return super().upload_file(**k)
@@ -43,7 +43,7 @@ class Api(T.FakeApi):
         return out
     def inspect_job(s, *, job_id):
         HUB_LOG.append((T.VT[0], 'inspect_job'))
-        if s.out.get(job_id) == 'NOTFOUND': raise RuntimeError('404 Client Error: job not found')
+        if s.out.get(job_id) == 'NOTFOUND': raise T.Http404('404 Client Error: job not found')
         return T.Job(job_id, REAL.get(s.out.get(job_id, 'RUNNING'), 'RUNNING'))
 
 def fake_fetch(api):
@@ -154,9 +154,6 @@ def main(quick=False):
             later = [tuple(rnd.choice(OUTCOMES) for _ in st) for _ in range(2)]
             scenario(n_jobs, st, later, crash=rnd.choice([None, None, None, 1])); n += 1
     return n
-
-def test_state_machine_quick():
-    assert main(quick=True) > 20
 
 if __name__ == '__main__':
     import time; t = time.time()
