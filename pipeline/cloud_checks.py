@@ -424,12 +424,9 @@ def actual_of(rec):
 
 def own_result(get, base, d, tag):
     """result.json in the check's folder is ANOTHER run's (a later job of the same check and commit, launched with another key: another version of the job program, another
-    tool, writes over it). The job also sends its result as runs/<its tag>.json, which nothing writes over -> that result (kept here as result.json), UNREADABLE, or None
-    when this run sent none. A download that fails for any other reason is raised: the caller says pending, never 'no result'."""
-    try: path = pathlib.Path(get(DATASET, f'{d}/runs/{tag}.json', repo_type='dataset', local_dir=str(base)))
-    except Exception as e:
-        if _missing(e): return None
-        raise
+    tool, writes over it). The job also sends its result as runs/<its tag>.json, which nothing writes over -> that result (kept here as result.json) or UNREADABLE.
+    Raises what the download raises: collect() reads "no such file" as no result (this run sent none) and any other failure as pending, never 'no result'."""
+    path = pathlib.Path(get(DATASET, f'{d}/runs/{tag}.json', repo_type='dataset', local_dir=str(base)))      # no such file, or a download that fails: raised, and collect() judges it as it does for result.json
     try: res = json.loads(path.read_text())
     except ValueError: return UNREADABLE
     if not (isinstance(res, dict) and res.get('tag') == tag): return UNREADABLE

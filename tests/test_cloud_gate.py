@@ -479,6 +479,25 @@ def test_record_is_made_once():
         rec.write_text(bad); code, out = H.gate(); expect(code == 2 and 'damaged' in out, f'a record of the wrong shape is damaged, in words: {bad[:30]} {out}')
 
 
+def test_again_waits_for_a_launch_that_failed_and_names_no_end_when_nothing_is_left():
+    """guard table of 9e4776ed, rows 174 and 176 (nothing held them)"""
+    H = Hub(**dict(GOOD, **{'repeat-1of2': 'broken'}))
+    def launch(api, o, sha, video, check, *a, **k):
+        if check == 'repeat-2of2': raise ConnectionError('lost')
+        return Hub.launch_job(H, api, o, sha, video, check, *a, **k)
+    with patched(H, launch_job=launch): code, out = H.gate('--again')
+    expect(code == 2 and later(H) == [] and 'repeat-2of2 and any job after it' in out, f'--again pays for no second try while a first-try job could not be launched (it may exist): {code} {later(H)} {out}')
+    H = Hub(**dict(GOOD, **{f'repeat-{x}': 'broken' for x in ('1of2', 'r1-1of1', 'r2-1of1')}))
+    for n in range(3): H.gate('--again')
+    real = H.collect
+    def collect(api, rec, check, sha):
+        if check == 'repeat-r3-1of1': raise cc.Pending('the results of run r3 could not be fetched (OSError): run the same command again (nothing is launched)', ['L'])
+        return real(api, rec, check, sha)
+    H.asked.clear()
+    with patched(H, collect=collect): code, out = H.gate('--again')
+    expect(code == 2 and later(H)[-1][0] == 'repeat-r3-1of1' and 'result pending' in out and 'NO VERDICT after' not in out, f'the last try is only pending: nothing is left to pay for, so no "after 3 more tries, fix the cause" line: {code} {later(H)} {out}')
+
+
 def test_launch_errors_are_remembered_or_retried():
     for label, exc, times in (('a refusal', cc.NoVerdict('no token'), 1), ('a lost reply', ConnectionError('lost'), 2)):
         H = Hub(**dict(GOOD, **{'repeat-1of2': 'running'})); tries = []
