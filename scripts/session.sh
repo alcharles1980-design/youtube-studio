@@ -18,6 +18,12 @@ case "${1:-start}" in
     command -v python3 >/dev/null && python3 "$ROOT/scripts/check_feeds.py" 2>/dev/null | grep -Ev '^(OK|SKIP)' || true
     # the project manager's check: printed, never blocking (exit 1 = a REAL finding for the main chat to route)
     if [ -f "$ROOT/scripts/pm.py" ]; then echo "=== python3 scripts/pm.py check ==="; timeout 90 python3 "$ROOT/scripts/pm.py" check 2>&1 | head -n 30; echo "(pm.py check exit: ${PIPESTATUS[0]}; printed, not blocking)"; fi
+    # what is already known about the files this branch changes (scripts/kb.py); advisory, never blocking
+    if [ -f "$ROOT/scripts/kb.py" ]; then
+      mapfile -t CHANGED < <(git -C "$ROOT" diff --name-only origin/main...HEAD -- scripts pipeline .githooks docs 2>/dev/null | head -n 5)
+      echo "=== what we already learned: python3 scripts/kb.py search \"words\"  |  kb.py for <path or area> ==="
+      if [ ${#CHANGED[@]} -gt 0 ]; then timeout 30 python3 "$ROOT/scripts/kb.py" for "${CHANGED[@]}" --n 3 2>&1 | head -n 30 || true; fi
+    fi
     ;;
   end)
     MISS=0

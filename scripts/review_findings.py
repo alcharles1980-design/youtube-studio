@@ -4,20 +4,24 @@
   python3 scripts/review_findings.py add REPORT.md --change ID [--source "early attack"] [--commit SHA] [--commit-date WHEN] [--round N]
           [--lines N] [--date YYYY-MM-DD] [--dry-run]
       ID = the change that was reviewed, as STATED ([A-Za-z0-9._-]+, the same id review.py save code is given); nothing is guessed.
-      --source: "gated review" (default) or "early attack". An early attack is not a review round: it needs no verdict line, no
+      --source: "gated review" (default) or "early attack". A report that says it is an attack (in its name, or in its first 12 lines: "attack pass",
+      "early attack", "not a counted round", "(not counted)") is refused until the source is stated. An early attack is not a review round: it needs no verdict line, no
       "REAL findings: N" line and has no round; its REAL rows still need a kind.
       WHICH ROUND (main chat, 24 Dec 2026): a round is the reviewed COMMIT. Reports of one commit are parts of one round, whatever they are
       called; the round FAILs if any part FAILs or holds a REAL finding. Rounds are ordered by ANCESTRY (read from git at `add` and stored): the
       ancestor is the earlier round. Only where neither commit is an ancestor of the other: by the committer date, then sha, and the change is
       then left out of the first-pass figure and named. No file time and no number in a file name orders anything.
-      The commit is read from the first line that begins "Reviewed commit:", "Reviewed:" or "Commit reviewed:" (of a range a..b, the end b).
+      The commit is read from the first line that begins "Reviewed commit:", "Reviewed:" or "Commit reviewed:". Ids joined there as a range or
+      a list ("a..b", "a, b and c") are meant oldest first: where git knows every one, the id that all the others are ancestors of is taken,
+      wherever it stands; otherwise the last. `add` says one line when that is not the last written, and when git could not check the order.
       --commit states it for a report that names none; --round N instead joins that report to round N, already in the ledger.
       --commit-date states the date (YYYY-MM-DD[THH:MM], Albert's clock) of a commit git does not know; without it such a report is refused.
       --date: the review's day (default: the commit's day; an early attack that names no commit needs it).
-      --lines: code and test lines changed (default: counted with git from the reviewed commit; left empty, and said, when git cannot).
+      --lines: code and test lines changed (default: counted with git from the reviewed commit against main; left empty, and said, when git
+      cannot, and when that commit is already on main: the count against main is then 0, and the size is not known).
   python3 scripts/review_findings.py kinds           the list of kinds (ops/finding_kinds.yaml)
   python3 scripts/review_findings.py check [FOLDER]  the ledger reads and agrees with the overrides; with the folder of reports: no stored report was
-      changed, and every .md there that looks like a report (a line beginning Area:, REAL findings:, REAL open: or Verdict:, or review, attack or
+      changed, every ledger file that `add` wrote holds the rows of its report as read again, and every .md there that looks like a report (a line beginning Area:, REAL findings:, REAL open: or Verdict:, or review, attack or
       confirm in its name) is in the ledger or in ops/review_not_counted.yaml.
 A reviewer's file is never edited. Where a REAL row names no kind, or not one of the list, ops/review_overrides.yaml states it (report, row,
 kind, reason); it never replaces a kind of the list that the reviewer wrote. Every run says how many kinds come from there.
@@ -31,7 +35,7 @@ prevented only through a row of record "prevention".
 Exit: 0 added (or this exact report is already there), 1 the report is refused, 2 the ledger or the list of kinds cannot be read. The numbers:
 scripts/review_stats.py. ONE FILE PER REVIEW REPORT (<report name>.csv; 0_seed.csv is the history), so parallel branches never edit the same
 file; a file is written once and never changed. read_rows() and append_rows() are the only two functions that touch the folder."""
-import collections, csv, datetime, fcntl, functools, hashlib, io, os, pathlib, re, subprocess, sys
+import collections, collections.abc, csv, datetime, fcntl, functools, hashlib, io, itertools, os, pathlib, re, subprocess, sys
 import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock      # Albert's day
@@ -50,8 +54,85 @@ CODE = ('.py', '.sh', '.yml', '.yaml', '.js', '.jq', '.toml')
 RECORDS = ('memory/', 'learning/', 'sessions/', 'evals/', 'docs/reviews/', 'records/')
 
 
+SHA = r'(?<![\w-])(?=[a-f]*\d)[0-9a-f]{7,40}(?![\w-])'      # a commit id standing alone
+SEED_FILE = '0_seed.csv'      # the history: the one file whose reports may carry no sha256
+
+
 class Refused(Exception): pass      # the report is at fault
+
+
+# ---- ONE validator for every value that a person types (the options of `add`) or a ledger file holds: used when a row is WRITTEN and when
+# it is READ, so a value stored as typed is refused at `add` and named by `check`. fault(field, value) -> why it is not one, or ''.
+BEGAN = '2026-01-01'      # the year this repo began: no review is older
+NUMBER = r'[0-9]{1,7}'      # ASCII digits only: str.isdigit() also takes a superscript two and the digits of other scripts
+
+
+def day_fault(v, last=None, first=BEGAN):
+    if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', v): return 'is not YYYY-MM-DD'
+    try: datetime.date.fromisoformat(v)
+    except ValueError: return 'is not a day of the calendar'
+    last = last or clock.today().isoformat()
+    return '' if first <= v <= last else f'is not a day from {first} to today ({last}): a review is not older than the repo and not from the future'
+
+
+def moment_fault(v):
+    if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', v): return 'is not YYYY-MM-DDTHH:MM:SSZ'
+    try: datetime.datetime.fromisoformat(v[:-1])
+    except ValueError: return 'is not a moment of the calendar'
+    return day_fault(v[:10], (clock.today() + datetime.timedelta(days=1)).isoformat())      # the same moment is a day later in UTC
+
+
+FIELD = {
+    'record': lambda v, ids: '' if v in ('review', 'finding', 'prevention') else 'is not review, finding or prevention',
+    'date': lambda v, ids: day_fault(v),
+    'change': lambda v, ids: '' if v == '' or (re.fullmatch(r'[A-Za-z0-9._-]+', v) and v not in ('main', 'master', 'HEAD')) else 'is not the id of a change ([A-Za-z0-9._-]+, not main, master or HEAD)',
+    'round': lambda v, ids: '' if v == '' or (re.fullmatch(NUMBER, v) and int(v) >= 1) else 'is not a whole number from 1 (at most 7 digits)',
+    'report': lambda v, ids: '' if v == '' or (re.fullmatch(r'[^\s/\\]+', v) and not v.startswith(('.', '0_', 'prevention-'))) else 'is not a name a report may have',
+    'id': lambda v, ids: '' if v == v.strip() else 'has a space at its edge',
+    'label': lambda v, ids: '' if v in ('', *LABELS.values(), *AGAIN) else f'is not one of {", ".join((*LABELS.values(), *AGAIN))}',
+    'kind': lambda v, ids: '' if v == '' or v in ids else 'is not a kind of the list',
+    'verdict': lambda v, ids: '' if v in ('', 'PASS', 'FAIL') else 'is not PASS or FAIL',
+    'lines': lambda v, ids: '' if v == '' or re.fullmatch(NUMBER, v) else 'is not a whole number (at most 7 digits)',
+    'sha': lambda v, ids: '' if v == '' or re.fullmatch(r'[0-9a-f]{64}', v) else 'is not a sha256 (64 characters, 0-9 a-f)',
+    'source': lambda v, ids: '' if v in ('', *SOURCES) else f'is not one of: {", ".join(SOURCES)}',
+    'commit': lambda v, ids: '' if v == '' or re.fullmatch(r'[0-9a-f]{40}', v) else 'is not the full id of a commit (40 characters, 0-9 a-f)',
+    'commit_date': lambda v, ids: '' if v == '' else moment_fault(v),
+    'date_from': lambda v, ids: '' if v in ('', 'git', 'stated') else 'is not git or stated',
+    'ancestors': lambda v, ids: '' if all(re.fullmatch(r'[0-9a-f]{40}', c) for c in v.split(' ') if v) else 'is not a list of full commit ids',
+    'descendants': lambda v, ids: '' if all(re.fullmatch(r'[0-9a-f]{40}', c) for c in v.split(' ') if v) else 'is not a list of full commit ids',
+}
+
+
+def fault(field, v, ids=()):
+    """Why this value is not one this field may hold, or ''. A field with no rule here holds free words."""
+    if type(v) is not str: return 'is not text'
+    if '\0' in v or '\n' in v or '\r' in v: return 'holds a line end or a NUL byte'
+    why = FIELD[field](v, ids) if field in FIELD else ''
+    return f'{field} "{v[:30]}" {why}' if why else ''
+
+
+def meant(field, v, option, ids=()):
+    """The value of an option of `add`, or Refused by the option's name."""
+    why = fault(field, v, ids)
+    if why: raise Refused(f'{option}: {why}')
+    return v
 class Unreadable(Exception): pass      # the check cannot run: never read as "fine"
+
+
+class Once(yaml.SafeLoader):
+    """YAML keeps the LAST of two equal keys and drops the first in silence (a second "rules:" block appended at the end, a union merge): refused."""
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for k, _ in node.value:
+            if k.tag == 'tag:yaml.org,2002:merge': continue
+            key = self.construct_object(k, deep=True)
+            if not isinstance(key, collections.abc.Hashable): continue      # refused by the loader itself
+            if key in seen: raise yaml.constructor.ConstructorError(None, None, f'the key "{key}" stands twice', k.start_mark)
+            seen.add(key)
+        return super().construct_mapping(node, deep)
+
+
+def read_yaml(text): return yaml.load(text, Loader=Once)
 
 
 def norm(s):
@@ -63,9 +144,13 @@ def norm(s):
 def kinds(root=ROOT):
     """-> (ids, {normalised name: id})."""
     try:
-        d = yaml.safe_load((root / KINDS).read_text())
+        d = read_yaml((root / KINDS).read_text())
+        for k, v in d.items():      # a word where the list belongs would be read letter by letter, a mapping by its keys
+            more = [str(x) for x in v if x not in ('title', 'aliases')]
+            if more: raise TypeError(f'the kind "{k}" has a key the reader does not know: "{more[0][:30]}" (it reads title and aliases)')
+            if not isinstance(v.get('aliases', []), list): raise TypeError(f'the kind "{k}" needs aliases as a list of words')
         names = {norm(n): k for k, v in d.items() for n in [k, v['title'], *v.get('aliases', [])]}
-    except (OSError, yaml.YAMLError, AttributeError, KeyError, TypeError) as e: raise Unreadable(f'{KINDS} cannot be read: {e}')
+    except (OSError, UnicodeError, yaml.YAMLError, AttributeError, KeyError, TypeError) as e: raise Unreadable(f'{KINDS} cannot be read: {e}')
     if not d: raise Unreadable(f'{KINDS} names no kind')
     return list(d), names
 
@@ -87,31 +172,64 @@ def read_file(f, ids):
     for r in rows:
         try:
             if None in r or None in r.values(): raise ValueError('wrong number of columns')
-            datetime.date.fromisoformat(r['date'])
+            for c in COLS:
+                why = fault(c, r[c], ids)
+                if why: raise ValueError(why)
             if r['record'] != 'prevention' and r['source'] not in SOURCES: raise ValueError('unknown source')
             gated = r['source'] == 'gated review'
             if r['record'] == 'review' and gated and not (r['commit'] and r['commit_date'] and r['date_from'] in ('git', 'stated')): raise ValueError('a gated review needs the reviewed commit, its date and where the date is from')
             if r['record'] != 'prevention' and (not r['change'] or not r['report'] or (int(r['round']) < 1 if gated else r['round'])): raise ValueError('needs change, report and, for a gated review only, a round')
             if r['record'] == 'review':
+                if not r['sha'] and f.name != SEED_FILE: raise ValueError(f'no sha256: only the history in {SEED_FILE} may lack it, and rows are written by `add`, never typed')
                 if r['verdict'] not in (('PASS', 'FAIL') if gated else ('',)): raise ValueError('a gated review is PASS or FAIL, an early attack has no verdict')
                 if r['lines']: int(r['lines'])
             elif r['record'] == 'finding':
+                if not r['id']: raise ValueError('a finding row needs an id')
                 if r['label'] not in (*LABELS.values(), *AGAIN) or (r['kind'] not in ids and (r['kind'] or r['label'] in REALS)): raise ValueError('a finding row needs a label and, when REAL, a kind of the list')
             elif r['record'] == 'prevention':
                 if r['kind'] not in ids or not r['prevention']: raise ValueError('a prevention row needs a kind and what prevents it')
-            else: raise ValueError('unknown record')
         except ValueError as e: raise Unreadable(f'{name} has a row that cannot be read ({e}): {dict(r)}')
     return rows
 
 
 def read_rows(root=ROOT):
-    """Every row of every file of the ledger. A missing, empty or damaged ledger raises: an empty answer would read as "no mistakes"."""
+    """Every row of every file of the ledger. A missing, empty or damaged ledger raises: an empty answer would read as "no mistakes". So does a
+    report held twice (by its sha256 or its name) and a finding row held twice: `add` refuses both, but only inside one branch."""
     ids = kinds(root)[0]
     files = sorted((root / LEDGER).glob('[!.]*'))      # a missing folder gives no file
     odd = [f.name for f in files if f.suffix != '.csv']
     if odd: raise Unreadable(f'{LEDGER}/ holds files that are not .csv, so they would not be read: {", ".join(odd)}')
     if not files: raise Unreadable(f'{LEDGER}/ cannot be read: it holds no file')
-    return [r for f in files for r in read_file(f, ids)]
+    rows, seen = [], {}      # a report or a row held twice (two branches filing one report under two names, a file copied, a row doubled) would be counted twice
+    for f in files:
+        for r in read_file(f, ids):
+            keys = [('the sha256', r['sha']), ('the report', r['report'])] if r['record'] == 'review' else [('the finding', (r['report'], r['id']))] if r['record'] == 'finding' else []
+            for what, k in keys:
+                if k and (what, k) in seen: raise Unreadable(f'{LEDGER}/{f.name} holds {what} of {r["report"]}{" " + r["id"] if r["record"] == "finding" else ""} that {LEDGER}/{seen[what, k]} holds already: one report twice would be counted twice (remove the copy; a ledger file is written once, by `add`)')
+                seen[what, k] = f.name
+            rows.append(r)
+    review = {r['report']: r for r in rows if r['record'] == 'review'}
+    for r in rows:      # a finding row is of its report: where the review row is held, the two agree on what places them in a change, a round and a day
+        head = review.get(r['report']) if r['record'] == 'finding' else None
+        odd = [c for c in ('date', 'change', 'round', 'source', 'commit', 'commit_date', 'date_from') if head and r[c] != head[c]]
+        if odd: raise Unreadable(f'{LEDGER}/ holds the finding {r["id"]} of {r["report"]} with another {odd[0]} ("{r[odd[0]][:30]}") than its review row ("{head[odd[0]][:30]}"): it would be counted in another change, round or period')
+    twin = twins(rows)
+    if twin: raise Unreadable(f'{LEDGER}/ holds the same finding row twice under two report names: {twin}: one report saved again (other spaces, line ends or name) or split in two files would be counted twice (remove the copy)')
+    return rows
+
+
+def same_words(r): return (r['change'], r['id'].lower(), r['label'], ' '.join(r['description'].lower().split()))
+
+
+def twins(rows):
+    """The identity of a finding is its CONTENT, not the bytes or the name of its report: the change, the reviewed commit, and the row's id,
+    label and words. -> a sentence naming the first row that two reports of one change and one commit both hold (None when none)."""
+    seen = {}
+    for r in rows:
+        if r['record'] != 'finding' or not r['description'].strip(): continue      # a row with no words has no content to be the same
+        k = (same_words(r), r['commit'])
+        if k in seen and seen[k] != r['report']: return f'{r["id"]} of {r["change"]} ("{r["description"][:40]}") in {seen[k]} and in {r["report"]}'
+        seen.setdefault(k, r['report'])
 
 
 def append_rows(new, root=ROOT, name=None, note=''):
@@ -138,11 +256,18 @@ def split_row(line):
 
 
 def tables(text):
-    """-> [(header cells, [row cells])]: a table is a row followed by |---|."""
+    """-> [(header cells, [row cells])]: a table is a row followed by |---|. Lines inside a fenced code block (``` or ~~~) are code, not rows: a
+    diff or a shell line that starts with a bar is passed over. A row there that carries a label is refused, and so is a fence never closed."""
     L = [l.strip() for l in text.splitlines()]
     sep = lambda l: l.startswith('|') and set(l) <= set('|-: ') and '-' in l
-    out, i = [], 0
+    out, i, fence = [], 0, None
     while i < len(L):
+        m = re.match(r'(`{3,}|~{3,})', L[i])
+        if fence or m:
+            if not fence: fence = (m[1], i + 1)
+            elif m and L[i] == m[1] and m[1].startswith(fence[0]): fence = None
+            elif '|' in L[i] and any(label_of(c) for c in split_row(L[i])): raise Refused(f'line {i + 1} is a finding row inside a fenced code block (opened at line {fence[1]}): rows are read from tables only, so move it out of the block')
+            i += 1; continue
         if L[i].startswith('|') and i + 1 < len(L) and sep(L[i + 1]):
             head, rows, i = split_row(L[i]), [], i + 2
             while i < len(L) and L[i].startswith('|'): rows.append(split_row(L[i])); i += 1
@@ -150,6 +275,7 @@ def tables(text):
         else:
             if L[i].startswith('|') or (L[i].endswith('|') and L[i].count('|') > 1) or ('|' in L[i] and any(label_of(c) for c in split_row(L[i]))): raise Refused(f'line {i + 1} looks like a table row but is in no table (a blank line above it, no leading bar, or no |---| line under the header?): {L[i][:80]}')
             i += 1
+    if fence: raise Refused(f'the fenced code block opened at line {fence[1]} is never closed: the rest of the report would not be read')
     return out
 
 
@@ -181,7 +307,10 @@ def overrides(root=ROOT):
     if not (root / OVERRIDES).exists(): return {}
     names, out = kinds(root)[1], {}
     try:
-        for e in yaml.safe_load((root / OVERRIDES).read_text()) or []:
+        for e in read_yaml((root / OVERRIDES).read_text()) or []:
+            more = [str(k) for k in e if k not in ('report', 'row', 'kind', 'reason')] if isinstance(e, dict) else []
+            if more: raise ValueError(f'{e.get("report")} {e.get("row")}: a key the reader does not know: "{more[0][:30]}"')
+            if not all(isinstance(e[k], str) or (k == 'row' and type(e[k]) is int) for k in ('report', 'row', 'kind', 'reason')): raise ValueError(f'{e.get("report")} {e.get("row")}: report, row, kind and reason are each written in words (not empty, true, a list; a row may be a whole number)')
             report, row, kind, reason = (str(e[k]).strip() for k in ('report', 'row', 'kind', 'reason'))
             if not reason or norm(kind) not in names or (report, row) in out: raise ValueError(f'{report} {row}: needs a kind of the list and a reason, once')
             out[report, row] = (names[norm(kind)], reason)
@@ -189,12 +318,46 @@ def overrides(root=ROOT):
     return out
 
 
-def reviewed_commit(text):
-    """The commit the report says it reviewed (the end of a range), or ''."""
+def report_number(name):
+    """The number in a report's own name: the digits after the LAST "review" that has any (review-learning_review3 is 3), 1 when none has;
+    None when the name holds no "review"."""
+    n = re.findall(r'review(\d*)', name)
+    return int(next((x for x in reversed(n) if x), 1)) if n else None
+
+
+def latest(ids, root=None, said=None):
+    """Of the ids joined on one Reviewed line: where `root` is given and its git knows every one, the id that all the others are ancestors
+    of, wherever it stands; otherwise the last (such a line is meant oldest first). `said` (a list) gets one line when that is not the last
+    written, and when git could not check the order."""
+    if len(ids) < 2 or root is None: return ids[-1]
+    full = [(git_commit(i, root) or ('',))[0] for i in ids]
+    top = [i for i, c in zip(ids, full) if all(full) and all(is_ancestor(o, c, root) for o in full)]
+    pick, gone = (top or ids)[-1], [i for i, c in zip(ids, full) if not c]
+    why = (f'git does not know {", ".join(gone)}, so their order was not checked: the last written, {pick}, is taken' if gone else
+           f'git finds none that all the others are ancestors of (two branches, or a history cut short): the last written, {pick}, is taken' if not top else
+           f'they are not written oldest first: every other is an ancestor of {pick}, which is taken, not the last written ({ids[-1]})' if pick != ids[-1] else '')
+    if why and said is not None: said.append(f'the Reviewed line joins {len(ids)} commits; {why}')
+    return pick
+
+
+def reviewed_commit(text, root=None, said=None):
+    """The commit the report says it reviewed, or ''. Ids joined as a range or a list ("a..b", "a to b", "a -> b", "a, b and c"), with or
+    without a bracketed note after each, are meant oldest first: latest() takes the one git says is the newest, else the last (with no
+    `root`, git is not asked: the last). An id after other words ("against b") is not."""
     for line in re.findall(r'(?im)^\W*(?:Reviewed commits?|Commit reviewed|Reviewed)[*_]*[ \t]*:(.*)$', text):
-        m = re.search(r'(?<![\w-])(?=[a-f]*\d)([0-9a-f]{7,40})(?:\.\.\.?([0-9a-f]{7,40}))?(?![\w-])', line)
-        if m: return m.group(2) or m.group(1)
+        line = re.sub(r'(?<=[0-9a-f]{7})([`*]*)\s*\([^()]*\)', r'\1', line)
+        m = re.search(rf'{SHA}(?:[`*]*(?:\s*(?:\.\.\.?|->|,\s*and\b|,|\band\b|\bto\b)\s*)[`*]*{SHA})*', line)
+        if m: return latest(re.findall(SHA, m.group(0)), root, said)
     return ''
+
+
+def reviewed_lines(text, root=None):
+    """The commit of EVERY Reviewed line of the report that names one."""
+    out = []
+    for line in re.findall(r'(?im)^\W*(?:Reviewed commits?|Commit reviewed|Reviewed)[*_]*[ \t]*:(.*)$', text):
+        c = reviewed_commit('Reviewed:' + line, root)
+        if c: out.append(c)
+    return out
 
 
 def same_commit(a, b): return bool(a and b) and (a.startswith(b) or b.startswith(a))
@@ -213,9 +376,10 @@ def git_commit(commit, root=ROOT):
 
 
 def stated_date(text):
-    try: when = datetime.datetime.fromisoformat(text)
-    except ValueError: raise Refused(f'--commit-date {text} is not YYYY-MM-DD[THH:MM]')
-    return utc(when if when.tzinfo else when.replace(tzinfo=clock.TZ))
+    if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2})?', text): raise Refused(f'--commit-date "{text[:30]}" is not YYYY-MM-DD[THH:MM]')
+    try: when = utc(datetime.datetime.fromisoformat(text).replace(tzinfo=clock.TZ))
+    except (ValueError, OverflowError): raise Refused(f'--commit-date {text} is not a moment of the calendar')
+    return meant('commit_date', when, '--commit-date')
 
 
 @functools.lru_cache(maxsize=None)
@@ -268,8 +432,8 @@ def against_numbers(rows, root=ROOT):
     by = collections.defaultdict(list)
     for r in numbered(rows, root):
         if r['record'] != 'review' or r['source'] != 'gated review': continue
-        m = re.search(r'review(\d*)', r['report'])
-        if m: by[r['change']].append((int(r['round']), int(m[1] or 1), r['report']))
+        m = report_number(r['report'])
+        if m: by[r['change']].append((int(r['round']), m, r['report']))
     out = []
     for change, seq in sorted(by.items()):
         seq.sort()
@@ -290,6 +454,14 @@ def distinct(rows):
     return real + out, len(real) + len(again)
 
 
+def attack_like(path):
+    """Does the report say by its name, or in its first lines, that it is an attack pass and not a counted review round?"""
+    path = pathlib.Path(path)
+    try: head = '\n'.join(path.read_text(errors='replace').splitlines()[:12])
+    except OSError: head = ''
+    return bool(re.search(r'(?i)attack', path.stem) or re.search(r'(?i)\battack pass\b|\bearly attack\b|\bunlogged attack\b|not a counted (round|review)|\(not counted\)', head))
+
+
 def parse_report(path, root=ROOT, source='gated review'):
     """-> (verdict, [findings]). Refuses anything that cannot be counted."""
     ids, names = kinds(root)
@@ -300,7 +472,7 @@ def parse_report(path, root=ROOT, source='gated review'):
     gated = source == 'gated review'
     if gated and (len(said) != 1 or said[0] not in ('Verdict: PASS', 'Verdict: FAIL')): raise Refused(f'needs exactly one verdict line, "Verdict: PASS" or "Verdict: FAIL"; found {said or "none"}')
     verdict = said[0].split()[1] if gated else ''
-    counts = {int(n) for n in re.findall(r'(?im)^\W*REAL findings[ \t*_]*:[ \t*_]*(\d+)', text)}
+    counts = {int(n) for n in re.findall(r'(?im)^\W*REAL findings[ \t*_]*:[ \t*_]*(\d{1,6})(?!\d)', text)}
     if len(counts) > 1 or (gated and not counts): raise Refused('needs a line "REAL findings: N" (one number)')
     found, seen, still, closed, unknown, used, clash = [], set(), [], [], [], set(), []
     stated = {row: v[0] for (rep, row), v in overrides(root).items() if rep == pathlib.Path(path).stem}
@@ -358,10 +530,11 @@ def parse_report(path, root=ROOT, source='gated review'):
 
 
 def count_lines(path, root=ROOT):
-    """Code and test lines the reviewed commit changes against main; '' when git cannot say."""
-    commit = reviewed_commit(pathlib.Path(path).read_text(errors='replace'))
-    if not commit: return ''
-    try: r = subprocess.run(['git', 'diff', '--numstat', f'refs/remotes/origin/main...{commit}'], cwd=root, capture_output=True, text=True, timeout=60)
+    """Code and test lines the reviewed commit changes against main; '' when git cannot say, and when that commit is already on main: the
+    count against main is then 0 whatever the change was, so the size is not known. The ref of main is read once, as a commit."""
+    commit, main = reviewed_commit(pathlib.Path(path).read_text(errors='replace'), root), git_commit('refs/remotes/origin/main', root)
+    if not commit or not main or is_ancestor(commit, main[0], root): return ''
+    try: r = subprocess.run(['git', 'diff', '--numstat', f'{main[0]}...{commit}'], cwd=root, capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired): return ''
     if r.returncode: return ''
     total = 0
@@ -377,11 +550,16 @@ def change_name(change):
     return change
 
 
-def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, source='gated review', commit=None, commit_date=None):
-    """-> a line saying what happened."""
+def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, source=None, commit=None, commit_date=None):
+    """-> a line saying what happened. source None = not stated: a gated review, unless the report says it is an attack."""
     path = pathlib.Path(report)
+    if source is not None and source not in SOURCES: raise Refused(f'--source is one of: {", ".join(SOURCES)}, not "{str(source)[:30]}"')
+    if source is None and attack_like(path): raise Refused(f'{path.name} says it is an attack (its name, or its first lines), and an attack is not a review round: add it with --source "early attack" (or state --source "gated review" if it really was a counted review)')
+    source = source or 'gated review'
     change = change_name(change)
-    if source not in SOURCES: raise Refused(f'--source is one of: {", ".join(SOURCES)}')
+    if date is not None: meant('date', date, '--date')
+    if rnd is not None and not (type(rnd) is int and 1 <= rnd <= 9999999): raise Refused('--round is a whole number from 1 (at most 7 digits)')
+    if lines is not None and not (type(lines) is int and 0 <= lines <= 9999999): raise Refused('--lines is a whole number (at most 7 digits)')
     if source != 'gated review' and rnd is not None: raise Refused('an early attack is not a review round: no --round')
     verdict, found = parse_report(path, root, source)
     if path.stem.startswith(('.', '0_', 'prevention-')): raise Refused(f'"{path.stem}" is not a name a report may have')
@@ -396,12 +574,16 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
         mine = [r for r in rows if r['record'] == 'review' and r['report'] == path.stem]
         if mine:
             if mine[0]['change'] != change: raise Refused(f'{path.stem} is in the ledger under the change {mine[0]["change"]}, not {change}')
-            if mine[0]['sha'] in (sha, ''): return f'{path.stem} is already in the ledger: nothing added'
+            if mine[0]['sha'] == sha: return f'{path.stem} is already in the ledger: nothing added'
+            if not mine[0]['sha']: raise Refused(f'the ledger holds {path.stem} from the seeded history with no sha256, so whether these are the same bytes cannot be told: nothing added')
             raise Refused(f'the ledger already holds another report called {path.stem}: give this one its own name')
         gated = [r for r in rows if r['record'] == 'review' and r['change'] == change and r['source'] == 'gated review']
-        named = reviewed_commit(path.read_text(errors='replace'))
+        order = []      # one line when the ids of the Reviewed line had to be ordered with git, or could not be
+        named = reviewed_commit(path.read_text(errors='replace'), root, order)
+        other = next((c for c in reviewed_lines(path.read_text(errors='replace'), root) if not same_commit(c, named)), '')
+        if other: raise Refused(f'{path.stem} has two Reviewed lines that name different commits ({named[:12]} and {other[:12]}): a report is of one commit; which round it belongs to cannot be told')
         if named and commit and not same_commit(named, commit.lower()): raise Refused(f'{path.stem} names the commit {named}; --commit is for a report that names none')
-        commit, date_from = (named or (commit or '').lower()), ''
+        commit, date_from = max(named, (commit or '').lower(), key=len), ''      # the report's short id written in full by --commit is the same commit
         if commit and not re.fullmatch(r'[0-9a-f]{7,40}', commit): raise Refused(f'--commit {commit} is not a sha of 7 to 40 characters')
         held, when = numbered(gated, root), ''
         part = None
@@ -418,15 +600,14 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
             if known:
                 if commit_date: raise Refused(f'git knows {commit}: its date is read from git, no --commit-date')
                 (commit, when), date_from = known, 'git'
-            elif commit_date: when, date_from = stated_date(commit_date), 'stated'
+            elif commit_date: when, date_from = stated_date(commit_date), 'stated'; meant('commit', commit, f'the commit {commit} that git does not know must be written in full: the reviewed commit')
             else: raise Refused(f'git does not know the commit {commit}: fetch it, or state --commit-date YYYY-MM-DD[THH:MM]')
         elif commit_date: raise Refused(f'{path.stem} names no commit: --commit-date goes with --commit')
         elif source == 'gated review': raise Refused(f'{path.stem} names no reviewed commit: give --commit SHA (or --round N for a part of a round the ledger holds)')
         if not date:
             if not when: raise Refused(f'{path.stem} names no commit: state the day of the review with --date')
             date = datetime.datetime.fromisoformat(when.replace('Z', '+00:00')).astimezone(clock.TZ).date().isoformat()
-        try: datetime.date.fromisoformat(date)
-        except ValueError: raise Refused(f'--date {date} is not YYYY-MM-DD')
+        meant('date', date, 'the day of the review (--date, or the day of the reviewed commit)')
         rnd, up, down = '', '', ''
         if source == 'gated review':
             others = sorted({r['commit'] for r in gated if not same_commit(r['commit'], commit)})
@@ -436,6 +617,12 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
         lines = count_lines(path, root) if lines is None else str(lines)
         base = dict(date=date, change=change, round=rnd, report=path.stem, source=source, commit=commit, commit_date=when, date_from=date_from, ancestors=up, descendants=down)
         new = [dict(base, record='review', verdict=verdict, lines=lines, sha=sha)] + [dict(base, record='finding', **f) for f in found]
+        new = [{c: ' '.join(str(r.get(c, '')).split()) for c in COLS} for r in new]
+        for r in new:      # what is written is what the reader will take: the same rules, before the file exists
+            why = next((w for w in (fault(c, r[c], kinds(root)[0]) for c in COLS) if w), '')
+            if why: raise Refused(f'{path.stem}: {why}')
+        twin = twins(rows + new)
+        if twin: raise Refused(f'this report holds a finding row the ledger holds already under another name: {twin}: the same report saved again (other spaces, line ends or name) would count twice')
         mine = [x for x in overrides(root) if x[0] == path.stem]
         if not dry: append_rows(new, root, note=f'kinds of {", ".join(sorted(x[1] for x in mine))} are stated in {OVERRIDES}, not by the report' if mine else '')
     real = sum(f['label'] in REALS for f in found)
@@ -443,6 +630,7 @@ def add(report, change, rnd=None, lines=None, date=None, dry=False, root=ROOT, s
     check_line = against_numbers([r for r in rows + new if r['record'] == 'review' and r['change'] == change], root)
     said = f'{"would add" if dry else "added"}: {change} {what}, {real} REAL row(s), {len(found)} finding row(s), ' + (f'{lines} changed line(s)' if lines else 'changed lines NOT counted (give --lines)')
     if date_from == 'stated': said += f'\n  the date of commit {commit} is STATED ({when}), not read from git'
+    said += ''.join(f'\n  {n}' for n in order)
     if not check_line.endswith(': none'): said += f'\n  {check_line}'
     return said + ''.join(f'\n  {n}' for n in NOTES)
 
@@ -451,19 +639,55 @@ def not_counted(root=ROOT):
     """-> {report name: why} of reports seen and left out; None when there is no list."""
     if not (root / NOT_COUNTED).exists(): return None
     try:
-        groups = yaml.safe_load((root / NOT_COUNTED).read_text())
-        if not all(isinstance(v, list) for v in groups.values()): raise TypeError('every reason holds a list of names')
+        groups = read_yaml((root / NOT_COUNTED).read_text())
+        if not all(isinstance(why, str) and isinstance(v, list) and all(isinstance(r, str) for r in v) for why, v in groups.items()): raise TypeError('every reason is written in words and holds a list of names, each one word')
+        twice = [r for r, n in collections.Counter(r for names in groups.values() for r in names).items() if n > 1]
+        if twice: raise TypeError(f'{twice[0]} is listed twice: a report has one reason (the last one would win in silence)')
         return {str(r): str(why) for why, names in groups.items() for r in names}
-    except (OSError, yaml.YAMLError, AttributeError, TypeError) as e: raise Unreadable(f'{NOT_COUNTED} cannot be read: {e}')
+    except (OSError, UnicodeError, yaml.YAMLError, AttributeError, TypeError) as e: raise Unreadable(f'{NOT_COUNTED} cannot be read: {e}')
+
+
+def noted(root=ROOT):
+    """-> {(report, row id)}: the rows whose kind, by the first line `add` wrote on their ledger file, was stated in the overrides."""
+    out = set()
+    for f in sorted((root / LEDGER).glob('[!.]*.csv')):
+        m = re.match(rf'# kinds of (.*) are stated in {re.escape(OVERRIDES)}, not by the report\n', f.read_text())
+        if m: out |= {(f.stem, i) for i in m[1].split(', ')}
+    return out
 
 
 def override_line(rows, root=ROOT):
-    """-> (what to say, faults): the stored kinds that come from the overrides, each agreeing with them."""
+    """-> (what to say, faults): the stored kinds that come from the overrides, each agreeing with them, and none lost from the file since."""
     held = {r['report'] for r in rows if r['record'] == 'review'}
     kind = {(r['report'], r['id']): r['kind'] for r in rows if r['record'] == 'finding'}
     mine = {k: v for k, v in overrides(root).items() if k[0] in held}
-    said = f'{len(mine)} kind(s) come from {OVERRIDES}, not from the reviewer' if (root / OVERRIDES).exists() else f'how many kinds were stated by the builder is UNKNOWN: {OVERRIDES} is not there'
-    return said, [f'{OVERRIDES} says {r} {i} is {v[0]}, the ledger holds {kind.get((r, i), "no such row")}' for (r, i), v in mine.items() if kind.get((r, i)) != v[0]]
+    why = 'is not there' if not (root / OVERRIDES).exists() else 'holds nothing (cut off?)' if yaml.safe_load((root / OVERRIDES).read_text()) is None else ''      # overrides() above has read it
+    said = f'how many kinds were stated by the builder is UNKNOWN: {OVERRIDES} {why}' if why else f'{len(mine)} kind(s) come from {OVERRIDES}, not from the reviewer'
+    lost = [f'{OVERRIDES} no longer states the kind of {r} {i}, and the ledger file says it was stated there (a line lost in a merge or a cut write?)' for r, i in sorted(noted(root) - set(mine))]
+    return said, lost + [f'{OVERRIDES} says {r} {i} is {v[0]}, the ledger holds {kind.get((r, i), "no such row")}' for (r, i), v in mine.items() if kind.get((r, i)) != v[0]]
+
+
+REMEDY = ('. Either the ledger file was edited (restore it from git), or the reader now reads this saved report differently (then the reader change '
+          'must keep saved reports reading as they did)')
+
+
+def reread(folder, root=ROOT):
+    """Every ledger file `add` wrote (never the hand-made seed) against its report, read again where the folder holds those very bytes:
+    ids, labels and kinds, row by row. -> (files compared, faults)"""
+    ids, n, faults = kinds(root)[0], 0, []
+    for led in sorted((root / LEDGER).glob('[!.]*.csv')):
+        if led.name == SEED_FILE: continue
+        rows = read_file(led, ids)
+        for head in rows:      # only a review row holds a sha256, so only a review row gets past the next two lines
+            f = folder / f'{head["report"]}.md'
+            if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != head['sha']: continue      # gone or changed: said elsewhere
+            n += 1
+            have = [(r['id'], r['label'], r['kind']) for r in rows if r['record'] == 'finding']
+            try: got = [tuple(' '.join(g[k].split()) for k in ('id', 'label', 'kind')) for g in parse_report(f, root, head['source'])[1]]
+            except Refused as e: faults.append(f'{LEDGER}/{led.name} cannot be compared: {f.name} is refused when read again ({e}){REMEDY}'); continue
+            differ = next((p for p in itertools.zip_longest(have, got) if p[0] != p[1]), None)
+            if differ: faults.append(f'{LEDGER}/{led.name} does not hold what {f.name} says, first at: the file has {differ[0] or "no row"}, the report {differ[1] or "no row"}{REMEDY}')
+    return n, faults
 
 
 def check(folder=None, root=ROOT):
@@ -476,19 +700,27 @@ def check(folder=None, root=ROOT):
     if folder is None: return faults, f'{len(rows)} rows read; {said}; reports not compared (give the folder they are in){order}'
     folder = pathlib.Path(folder)
     if not folder.is_dir(): raise Unreadable(f'{folder} is not a folder')
-    gone = 0
+    gone = blind = 0; moved = []
     for r in heads:
         f = folder / f'{r["report"]}.md'
+        named = reviewed_commit(f.read_text(errors='replace'), root) if f.is_file() and r['commit'] else ''
+        if named and not same_commit(named, r['commit']): moved.append(f'{r["report"]} (held under {r["commit"][:8]}, its line gives {named[:8]})')
         if not f.is_file(): gone += 1
-        elif r['sha'] and hashlib.sha256(f.read_bytes()).hexdigest() != r['sha']: faults.append(f'{f.name} was changed after it was read into the ledger')
+        elif not r['sha']: blind += 1
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != r['sha']: faults.append(f'{f.name} was changed after it was read into the ledger')
+    again, differs = reread(folder, root); faults += differs
     known = {r['report'] for r in heads} | set(not_counted(root) or {})
     every = sorted(f for f in folder.iterdir() if f.is_file() and f.suffix.lower() == '.md')
     # by what a file holds, and by its name as well: an early attack may hold none of these lines
     holds = lambda t: re.search(r'(?im)^\W*(Area|Verdict|REAL findings|REAL open)\b[ \t*_]*:', t) or re.search(r'(?m)^\|.*\|[ \t*`]*REAL\b[^|]{0,40}\|', t)      # or a table row labelled REAL
     looks = lambda f: re.search(r'(?i)(review|attack|confirm)', f.stem) or holds(f.read_text(errors='replace'))
     seen = [f for f in every if looks(f)]
-    faults += [f'{f.name} is neither in the ledger nor listed in {NOT_COUNTED}' for f in seen if f.stem not in known]
-    return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone} report(s) compared, {gone} not in {folder} (not compared); {len(every) - len(seen)} other .md file(s) there not taken for reports{order}'
+    more = lambda f: ' --source "early attack"' if attack_like(f) else ''      # an attack with a verdict line would otherwise be filed as a failed round
+    faults += [f'{f.name} is neither in the ledger nor listed in {NOT_COUNTED}: add it with `python3 scripts/review_findings.py add {f} --change <change id>{more(f)}` '
+               f'(or list it in {NOT_COUNTED} under the reason it is not a review round). Until the fast-merge change is on main, either file then counts as code to the '
+               f'fresh-review gate: ship with --no-review-check naming that file and the saved report (docs/REVIEW_LEDGER.md, "At ship time")' for f in seen if f.stem not in known]
+    order += '\n  Held under another commit than the report\'s Reviewed line gives today (a file is written once; a cross-check, nothing is changed by it): ' + ('; '.join(moved) or 'none')
+    return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone - blind} report(s) compared, {gone} not in {folder} (not compared), {blind} with no sha256 (not compared); {again} ledger file(s) compared row by row with their report ({SEED_FILE} is not); {len(every) - len(seen)} other .md file(s) there not taken for reports{order}'
 
 
 def main(a):
@@ -500,28 +732,48 @@ def main(a):
             print(f'review_findings check: {head}: {len(faults)} fault(s)' + (f'\n{rest}' if rest else ''))
             return 1 if faults else 0
         if a == ['kinds']:
-            d = yaml.safe_load((ROOT / KINDS).read_text()); kinds()
+            kinds(); d = yaml.safe_load((ROOT / KINDS).read_text())      # kinds() first: a page that cannot be read is refused by name
             for k, v in d.items(): print(f'{k}: {v["title"]}')
             return 0
         if len(a) >= 2 and a[0] == 'add':
             opt, rest, i = {}, [], 1
             while i < len(a):
                 if a[i] == '--dry-run': opt['dry'] = True
-                elif a[i] in ('--change', '--round', '--lines', '--date', '--source', '--commit', '--commit-date') and i + 1 < len(a): opt[a[i][2:]] = a[i + 1]; i += 1
+                elif a[i] in ('--change', '--round', '--lines', '--date', '--source', '--commit', '--commit-date') and i + 1 < len(a):
+                    if a[i][2:] in opt: raise Refused(f'{a[i]} is given twice')
+                    opt[a[i][2:]] = a[i + 1]; i += 1
                 elif a[i].startswith('--'): raise Refused(f'unknown or incomplete option {a[i]}')
                 else: rest.append(a[i])
                 i += 1
             if len(rest) != 1 or 'change' not in opt: raise Refused('usage: review_findings.py add REPORT.md --change ID [--source "early attack"] [--round N] [--lines N] [--date D] [--dry-run]')
             for k in ('round', 'lines'):
                 if k in opt:
-                    if not opt[k].isdigit(): raise Refused(f'--{k} is a whole number')
+                    if not re.fullmatch(NUMBER, opt[k]): raise Refused(f'--{k} is a whole number of at most 7 digits (0-9), not "{opt[k][:20]}"')
                     opt[k] = int(opt[k])
-            print(add(rest[0], opt['change'], opt.get('round'), opt.get('lines'), opt.get('date'), opt.get('dry', False), source=opt.get('source', 'gated review'), commit=opt.get('commit'), commit_date=opt.get('commit-date')))
+            print(add(rest[0], opt['change'], opt.get('round'), opt.get('lines'), opt.get('date'), opt.get('dry'), source=opt.get('source'), commit=opt.get('commit'), commit_date=opt.get('commit-date')))
             return 0
         print(__doc__); return 0 if a[:1] in (['-h'], ['--help']) else 1
+    except BrokenPipeError: raise          # the reader of our output closed the pipe: not "cannot run"
     except Refused as e: print(f'review_findings: REFUSED: {e}', file=sys.stderr); return 1
-    except (Unreadable, OSError, yaml.YAMLError) as e: print(f'review_findings: CANNOT RUN: {e}', file=sys.stderr); return 2
+    except (Unreadable, OSError, UnicodeError, yaml.YAMLError) as e: print(f'review_findings: CANNOT RUN: {e}', file=sys.stderr); return 2      # UnicodeError: bytes that are not text, from whatever read (a file swapped between two reads of one run)
+    except Exception as e: print(f'review_findings: CANNOT RUN: an error nobody foresaw ({type(e).__name__}: {str(e)[:120]}); nothing is taken as read or written', file=sys.stderr); return 2      # one named line, never a traceback
 
 
-if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+def finish(main, name):
+    """Run a command's main and leave: a closed pipe ends it in silence, an answer that cannot be written (no output, a full disk) in one named line."""
+    try:
+        rc = main(sys.argv[1:])
+        if sys.stdout is not None: sys.stdout.flush()
+    except BrokenPipeError: os._exit(0)          # `... | head`: the reader closed the pipe; no traceback
+    except Exception as e:
+        if not isinstance(e, OSError):
+            try: print(f'{name}: CANNOT RUN: an error nobody foresaw ({type(e).__name__}: {str(e)[:120]})', file=sys.stderr); sys.stderr.flush()
+            except Exception: pass
+            os._exit(2)
+        try: print(f'{name}: CANNOT WRITE its answer ({type(e).__name__}: {e.strerror}); what it printed is not whole', file=sys.stderr); sys.stderr.flush()
+        except Exception: pass
+        os._exit(2)
+    sys.exit(rc)
+
+
+if __name__ == '__main__': finish(main, 'review_findings')

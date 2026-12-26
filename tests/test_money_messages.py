@@ -8,7 +8,7 @@ FILES = ('pipeline/spend_guard.py', 'pipeline/paidjob.py', 'pipeline/cloud_check
          'scripts/tooling_spend.py', 'scripts/engine.py')
 PATH = re.compile(r'(?<![\w./<{$-])((?:[A-Za-z_.][\w.-]*/)+[\w.-]+\.(?:py|json|md|csv|yaml|yml|sh|txt))(?![\w/])')
 CMD = re.compile(r'python3? ((?:[\w.-]+/)*[\w.-]+\.py)((?: [a-z][a-z_-]{2,}(?![\w.]))?)')      # the script, and the word after ONE space when it is a plain word (a subcommand, not a value like t4-small)
-TOP = {p.name for p in ROOT.iterdir() if p.is_dir()}      # a path is checked when it starts at the repo's top (pipeline/..., sessions/...); others are inside a video folder or a work folder
+TOP = {p.name for p in ROOT.iterdir() if p.is_dir()} - {'WORK'}      # WORK is a git-ignored scratch folder that a test or a job may make; a path is checked when it starts at the repo's top (pipeline/..., sessions/...); others are inside a video folder or a work folder
 # made on purpose, never in the repo: run records and job files in the git folder or WORK, files of a job on the hub, examples in a docstring
 NOT_REPO_FILES = {'tests/a.py', 'tests/b.py'}      # the two example names in cloud_checks.py's usage text
 

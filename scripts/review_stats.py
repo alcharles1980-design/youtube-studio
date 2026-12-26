@@ -8,11 +8,12 @@ commit (review_findings.py says how); it is failed when any of its reports is. R
 round, but its findings count in the kinds. A kind is prevented only by a row of record "prevention"; a finding's own "planned: ..." does not. "Repeat" = a REAL finding of a kind already named on the same change in an earlier round. "No prevention linked" = a kind with
 2 or more REAL findings in the period and no prevention row. Saved reviews in ops/fix_rounds.csv that the findings ledger does not hold, or
 counts differently, are listed: the numbers are then incomplete. Exit 0; 2 when a source cannot be read."""
-import collections, csv, datetime, json, pathlib, re, sys
+import collections, csv, datetime, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock, review_findings as rf      # noqa: E402
 
 FIX = 'ops/fix_rounds.csv'
+MOST_DAYS = 36500
 
 
 def fix_reviews(root):
@@ -22,7 +23,7 @@ def fix_reviews(root):
             rd = csv.DictReader(fh, strict=True)
             if not {'date', 'event', 'real', 'source'} <= set(rd.fieldnames or []): raise rf.Unreadable(f'{FIX} has the wrong header')
             return {pathlib.Path(r['source']).stem: (r['date'], int(r['real'])) for r in rd if r['event'] == 'review' and not (r['source'].endswith('.review.md') and r['real'] == '0')}
-    except (OSError, csv.Error, ValueError, TypeError, UnicodeError) as e: raise rf.Unreadable(f'{FIX} cannot be read: {e}')
+    except (OSError, csv.Error, ValueError, TypeError, AttributeError, UnicodeError) as e: raise rf.Unreadable(f'{FIX} cannot be read: {e}')      # AttributeError: a row cut short has no source
 
 
 def stats(rows, days, today, root=rf.ROOT):
@@ -34,22 +35,20 @@ def stats(rows, days, today, root=rf.ROOT):
     unordered = rf.rounds_of(held, root)[1]
     rounds = collections.defaultdict(dict)      # change -> round -> [failed, date]
     size = collections.defaultdict(int)      # (change, round) -> lines
+    low, numbers = collections.defaultdict(list), collections.defaultdict(set)      # change -> the numbers in its report names: of round 1, of all
     found_in = {(r['change'], r['report']) for r in past if r['record'] == 'finding' and r['label'] in rf.REALS}      # a PASS that found and fixed still failed
     for r in past:
         if r['record'] != 'review' or r['source'] != 'gated review': continue
         x = rounds[r['change']].setdefault(int(r['round']), [False, r['date']])
         x[0] |= r['verdict'] == 'FAIL' or (r['change'], r['report']) in found_in; x[1] = min(x[1], r['date'])
         size[r['change'], int(r['round'])] = max(size[r['change'], int(r['round'])], int(r['lines'] or 0))
+        if m := rf.report_number(r['report']):
+            numbers[r['change']].add(m)
+            if int(r['round']) == 1: low[r['change']].append(m)
     # A first round whose reports are all numbered above 1 in their own names (..._review2) is probably not the first review: the change is
     # left out of the first-pass figure and named. The number orders nothing; it only withholds a claim nobody can check.
-    low = collections.defaultdict(list)
-    for r in past:
-        if r['record'] == 'review' and r['source'] == 'gated review' and int(r['round']) == 1 and (m := re.search(r'review(\d*)', r['report'])): low[r['change']].append(int(m[1] or 1))
     unsure = sorted(c for c, n in low.items() if min(n) > 1)
     changes = {c: v for c, v in rounds.items() if since <= v[min(v)][1] and c not in unsure and c not in unordered}
-    numbers = collections.defaultdict(set)
-    for r in past:
-        if r['record'] == 'review' and r['source'] == 'gated review' and (m := re.search(r'review(\d*)', r['report'])): numbers[r['change']].add(int(m[1] or 1))
     holes = sorted(c for c in changes if set(range(1, max(numbers[c], default=0) + 1)) - numbers[c])      # a review numbered below the last is not held
     first_pass = [c for c, v in changes.items() if not v[min(v)][0]]
     to_pass = [next(n for n, k in enumerate(sorted(v), 1) if not v[k][0]) for c, v in changes.items() if c not in holes and any(not x[0] for x in v.values())]
@@ -95,7 +94,7 @@ def text(s, x):
     out = [f'Last {s["days"]} days ({s["since"]} to {s["until"]})',
            f'  First-pass rate: {none(s["first_pass_rate"], "%")} ({s["first_pass"]} of the {s["changes"]} changes IN THE LEDGER; what it does not count is below)' + (f'; a STATED commit date in: {", ".join(s["stated"])}' if s.get('stated') else ''),
            f'  Rounds to the first PASS: {none(s["rounds_to_pass"])} (mean of the {s["passed"]} that passed)' + (f'; left out, a review numbered below their last is not held: {", ".join(s["holes"])}' if s.get('holes') else ''),
-           f'  Failed rounds per change: {none(s["failed_per_change"])} ({s["failed_rounds"]} in all' + (', at least: see the rounds left out' if s.get('holes') else '') + ')' + ('; worst: ' + ', '.join(f'{c} {n}' for c, n in list(s['failed_by_change'].items())[:3] if n) if s['failed_rounds'] else ''),
+           f'  Failed rounds per change: {none(s["failed_per_change"])} ({s["failed_rounds"]} in all' + (', at least: see the rounds and changes left out below' if s.get('holes') or s.get('unordered') or s.get('no_first_review') else '') + ')' + ('; worst: ' + ', '.join(f'{c} {n}' for c, n in list(s['failed_by_change'].items())[:3] if n) if s['failed_rounds'] else ''),
            f'  REAL findings per 100 changed lines: {none(s["real_per_100_lines"])} ({s["sized_changes"]} of {s["changes"]} changes have a size; {s["sized_lines"]} lines)' + (f'; no size, left out: {", ".join(s["no_size"])}' if s.get('no_size') else ''),
            f'  REAL findings in early attacks (not rounds): {s["early_real"]}',
            f'  REAL findings in gated reviews: {s["real"]}; repeats of a kind already named on the same change: {s["repeats"]} ({none(s["repeat_share"], "%")})']
@@ -108,6 +107,7 @@ def text(s, x):
     if x.get('override_rows'): out.append(f'  [override] ' + '; '.join(x['override_rows']))
     if x.get('approvals'): out.append(f'  {x["approvals"]} saved redesign approval(s) in {FIX} (*.review.md, 0 REAL) are not rounds')
     if x.get('not_counted') is None: out.append(f'  REPORTS NOT COUNTED: unknown, {rf.NOT_COUNTED} is not there')
+    elif not x['not_counted']: out.append(f'  NOT COUNTED: nothing is listed in {rf.NOT_COUNTED} that the ledger does not hold')
     elif x['not_counted']:
         pages = sum(len(v) for why, v in x['not_counted'].items() if why.startswith('not a review report'))
         out.append(f'  NOT COUNTED (every number above is without them): {sum(map(len, x["not_counted"].values())) - pages} reports, {pages} pages that are not reports: ' + '; '.join(f'{why}: {", ".join(v)}' for why, v in x['not_counted'].items()))
@@ -121,8 +121,12 @@ def main(a, root=rf.ROOT):
     try:
         while i < len(a):
             if a[i] == '--json': js = True
-            elif a[i] == '--days' and i + 1 < len(a) and a[i + 1].isdigit() and int(a[i + 1]) > 0: days.append(int(a[i + 1])); i += 1
-            elif a[i] == '--as-of' and i + 1 < len(a): today = datetime.date.fromisoformat(a[i + 1]); i += 1
+            elif a[i] == '--days' and i + 1 < len(a):
+                if not (re.fullmatch(r'[0-9]{1,5}', a[i + 1]) and 0 < int(a[i + 1]) <= MOST_DAYS): raise ValueError(f'--days is a whole number from 1 to {MOST_DAYS} (100 years), not "{a[i + 1][:20]}"')
+                days.append(int(a[i + 1])); i += 1
+            elif a[i] == '--as-of' and i + 1 < len(a):
+                if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', a[i + 1]): raise ValueError(f'--as-of is a day YYYY-MM-DD, not "{a[i + 1][:20]}"')
+                today = datetime.date.fromisoformat(a[i + 1]); i += 1
             else: print(__doc__); return 0 if a[i] in ('-h', '--help') else 1
             i += 1
         rows, fix = rf.read_rows(root), fix_reviews(root)
@@ -139,11 +143,12 @@ def main(a, root=rf.ROOT):
         extra = dict(not_counted=left, overrides=said, approvals=approvals, distinct=f'{len(found)} distinct real findings ({m} rows) in {sum(r["record"] == "review" for r in rows)} reports, all dates',
                      order=rf.against_numbers(rows, root), stated_line=rf.stated_line(rows), override_rows=[f'{a} {b}={v[0]}' for (a, b), v in sorted(rf.overrides(root).items()) if a in held])
         got = [(stats(rows, d, today, root), dict(cross_check(rows, fix, d, today), **extra)) for d in days or [7, 30]]
-    except ValueError as e: print(f'review_stats: REFUSED: {e}', file=sys.stderr); return 1
+    except (OSError, UnicodeError, rf.yaml.YAMLError) as e: print(f'review_stats: CANNOT RUN: a source could not be read ({type(e).__name__}: {e})', file=sys.stderr); return 2      # from whatever read (a file swapped between two reads of one run); before ValueError, which bytes that are not text also are
+    except (ValueError, OverflowError) as e: print(f'review_stats: REFUSED: {e}', file=sys.stderr); return 1      # OverflowError: a period that starts before the year 1
     except rf.Unreadable as e: print(f'review_stats: CANNOT RUN: {e}', file=sys.stderr); return 2
+    except Exception as e: print(f'review_stats: CANNOT RUN: an error nobody foresaw ({type(e).__name__}: {str(e)[:120]}); no number is printed', file=sys.stderr); return 2      # one named line, never a traceback
     print(json.dumps([dict(s, **x) for s, x in got], indent=1) if js else '\n\n'.join(text(s, x) for s, x in got))
     return 0
 
 
-if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+if __name__ == '__main__': rf.finish(main, 'review_stats')
