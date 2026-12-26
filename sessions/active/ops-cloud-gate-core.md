@@ -6,7 +6,7 @@ Branch: ops/cloud-gate-core
 Status: building
 
 ## Next step
-- fresh review of change request 175 at 86870781, then ship from this work copy (bash scripts/ship.sh) so the local records commit goes with it; hand-off page /home/claude/core_handoff/HANDOFF.md
+- fresh review of change request 175 at its final head (GitHub run named in /home/claude/core_handoff/HANDOFF.md), then ship from this work copy
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -24,7 +24,7 @@ Status: building
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
 Objective: build a faceless YouTube channel business
 Current task: cloud gate core: suite and 10-times parts
-Status: built; cloud gate PASS on 86870781 (25 Dec); change request 175 waits for review
-Next step: fresh review of change request 175 at 86870781, then ship from this work copy (bash scripts/ship.sh) so the local records commit goes with it; hand-off page /home/claude/core_handoff/HANDOFF.md
+Status: pass 2 findings and attackers A and B fixed; four mutation sweeps done; change request 175 waits for the next review pass
+Next step: fresh review of change request 175 at its final head (GitHub run named in /home/claude/core_handoff/HANDOFF.md), then ship from this work copy
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
