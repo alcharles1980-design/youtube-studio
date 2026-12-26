@@ -132,6 +132,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-25 · a fallback that is weaker than the check, taken in silence, is a fail-open: a hook refuses what it cannot do, and each guard is tested by the words of its own refusal _(ops/push-fast, claude-sonnet-5-6)_
 - 2026-12-25 · a new test is run once before it is pushed: an unrun test cost a round of 10 paid runs (the files it planted were untracked, which the scan does not read) _(ops/push-fast, claude-sonnet-5-6)_
 - 2026-12-25 · after merging main, the branch own real-tree ledger test and the append-only order of costs.csv fail until main new review reports are filed and new cost rows are moved after main rows _(ops/kb, unknown)_
+- 2026-12-25 · a records push by another session to the same branch made the builder push non-fast-forward and logged the suite jobs twice (adopted rows): fetch the branch before committing cost rows and keep each job's rows once _(ops/kb, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
