@@ -22,14 +22,14 @@ Two records, two names. The **commit record** (`ys_gate_runs`; only the gate wri
 
 The suite's shards and part d's groups are slots of the same kind; "part a/d" is a label for printing and for the cap. No later run adds, renames or removes a slot. `--again` buys another job of the SAME slot (same key). At most 4 jobs a slot.
 
-Part d: `min(16, files)` groups, one file each up to 16 files. Above 16, a group can be cut by the job's time limit and ends UNPROVEN: split the change.
+Part d: `min(16, files)` groups, one file each up to 16 files. Above 16, a group can be cut by the job's time limit; it ends UNPROVEN and prints "cut by the job's time: split the change".
 
 **A commit seen before that cannot be read in full is never PASS and buys nothing; the next step is a new commit.** Two cases, one rule:
-- no commit record: every gate job carries the hub label `ys_gate=<commit>`; if the hub cannot be asked for them, or one has a key that is no slot of the plan made now (main moved, the job program changed), this is that case. Else they are read like any job. This also covers a record a person deleted as damaged;
+- no commit record: every gate job carries the hub label `ys_gate=<commit>`. The commit record is written only after the hub was asked for the commit's `ys_gate` jobs and every one listed has a key that is a slot of the plan. Otherwise no record is written and nothing is bought, so the next run asks again. Hub could not be asked: next step, the same command. A foreign key (main moved, the job program changed): next step, a new commit. The listed jobs are then read like any job. This also covers a record a person deleted as damaged;
 - a commit record of the old format (no slots): its `failed` entries are reds (FAIL), else NO VERDICT. It is not "damaged" and is not to be deleted.
 
 ### R2. Observe: read everything first, never raise
-`observe(slot)` reads every job of the slot's key that the paidjob records or the hub know: stage, the result under the job's OWN tag, and, unless that result is green, the log. It needs no price and no record. It never raises (`paidjob.Stop`, a `SystemExit`, included): a failed read IS a fact and is printed. A red it sees is written to the job's paidjob record, and by the gate also to the commit record, before the next job is read. The set of reds only grows. Booking a cost, closing a record, fetching the log file or picture pack happen AFTER the facts are taken and cannot remove them.
+`observe(slot)` reads every job of the slot's key that the paidjob records or the hub know: stage, the result under the job's OWN tag, and, unless that result is green, the log. It needs no price and no record. It never raises (`paidjob.Stop`, a `SystemExit`, included): a failed read IS a fact and is printed. A red it sees is written to the job's paidjob record, and by the gate also to the commit record, before the next job is read. The set of reds only grows. Booking a cost, closing a record, fetching the log file or picture pack happen AFTER the facts are taken and cannot remove them; after booking, the reds seen are written to the paidjob record again (booking a found job writes a new record).
 
 ### R3. A job's state: the first line that fits
 A NEVER_LAUNCHED record, and an open record with no job id and no `launching` mark, is not a job: it counts neither here nor towards the 4.
@@ -37,17 +37,21 @@ A NEVER_LAUNCHED record, and an open record with no job id and no `launching` ma
 | # | State | Fits when | Verdict effect | Next step |
 |---|---|---|---|---|
 | 1 | RED | a red step in its result, its log, the end line's count, or a record | FAIL, for good | new commit |
-| 2 | RUNNING | the hub says it has not ended | exit 3 (unless red) | same command |
-| 3 | GREEN | its own whole result: ok, `reds=0 open=0`, EVERY expected step present and green. The log does not matter | towards PASS | none |
-| 4 | PENDING | the stage or the result could not be read; or there is no readable result and the log could not be read; or a launch was asked, the hub lists no job and there is no word | exit 2 | same command; a lost launch: `paidjob.py abandon TAG`; a read that keeps failing: new commit |
+| 2 | RUNNING | the hub says it has not ended | exit 3 (unless red) | same command; a hung job: `paidjob.py abandon TAG`, then row 5 or 6 |
+| 3 | GREEN | its own whole result: ok, `reds=0 open=0`, EVERY expected step present and green; a shard also needs its own shard report. The log does not matter | towards PASS | none |
+| 4 | PENDING | the stage or the result could not be read; or there is no readable result and the log could not be read (not when proof (d) holds); or a launch was asked, the hub lists no job and there is no word | exit 2 | same command; a lost launch: `paidjob.py abandon TAG`; a read that keeps failing: new commit |
 | 5 | BROKEN | proof of no red (below) | exit 2 | `--again` (under 4 jobs), else new commit |
 | 6 | UNPROVEN | everything else | exit 2 | same command later; then `--accept-lost TAG "why"` |
 
 "Could not be read" is any failure other than 404 / entry-not-found. A result "known absent" is a 404; one that does not parse counts as absent. A log that answers 404 is a log with no end line.
 
-**Proof of no red, only one of:** (a) its own readable result with `reds=0 open=0`; (b) with no readable result, the end line `YS-END <tag> reds=0 open=0`; (c) a recorded word: `--accept-lost`, or `paidjob.py abandon` for a launch with no job id, which counts only while the hub, asked now, lists no job with that tag (once listed, the job's own facts decide). `open` counts test steps that began and did not reach their own end (cut at the deadline, killed, lost in an exception): they may hold a failure nobody printed. A setup that failed before any test is not open.
+ABSENT (a slot with no job) after `launch()`: the same command, once the printed reason is gone.
 
-Checked by enumeration (hub 4 x result 7 x log 5 x word 2 x recorded red 2 = 560 combinations): each has exactly one state and a next step; none loses a red; none is BROKEN over an open step or an unread result without the word.
+**Proof of no red, only one of:** (a) its own readable result with `reds=0 open=0`; (b) with no readable result, the end line `YS-END <tag> reds=0 open=0`; (c) a recorded word: `--accept-lost`, or `paidjob.py abandon` for a launch with no job id, which counts only while the hub, asked now, lists no job with that tag (once listed, the job's own facts decide); (d) no test began: the job has ended, its result is known absent, `began/<tag>` is KNOWN missing (entry-not-found from a readable repo, asked of the hub; an outage, a 403 or repo-not-found is no proof), and no end line says `open` above 0. `open` counts test steps that began and did not reach their own end (cut at the deadline, killed, lost in an exception): they may hold a failure nobody printed. A setup that failed before any test is not open.
+
+**`began/<tag>`** (for jobs that hang or die in setup, about one in ten): before its FIRST test step the job uploads this small file and must have the hub's success answer. No answer, after the retries the result upload has: it runs no test and says so. `Run.step` is the one place a test step starts, so it is the one place this is done. A job killed after the upload and before the first test stays UNPROVEN. About 14 lines: the upload retry made a helper, the hook in `step`, one read in `observe`.
+
+Checked by enumeration (hub 4 x result 7 x log 5 x word 2 x recorded red 2 x began 3 = 1680 combinations): each has exactly one state and a next step; none loses a red; none is BROKEN over an open step or an unread result without the word.
 
 **A slot's state** is the first of RED, RUNNING, PENDING, UNPROVEN, GREEN, BROKEN that any of its jobs has, else ABSENT. No "newest job wins". ABSENT is a positive fact: the hub was asked and listed none. If it could not be asked, the slot is PENDING.
 
@@ -58,7 +62,7 @@ Checked by enumeration (hub 4 x result 7 x log 5 x word 2 x recorded red 2 = 560
 3. else the commit is readable in full (R1), every slot GREEN and no coverage fault (`merge()`: every test file ran in exactly one shard): **PASS** (0);
 4. else **NO VERDICT** (2).
 
-Errors are not inputs. They reach the function only as slot states and are printed beside it. A shard is GREEN only with its own shard report. A coverage fault with every slot GREEN, like a fourth BROKEN job, prints as next step: fix the cause in a new commit; this commit gets no verdict. A crash outside `observe` prints the reds in memory and in the record and exits 1 if there are any, else 2. The report cannot change the exit code: a cost line that cannot be computed prints "cost not known".
+Errors are not inputs. They reach the function only as slot states and are printed beside it. A coverage fault with every slot GREEN, like a fourth BROKEN job, prints as next step: fix the cause in a new commit; this commit gets no verdict. A crash outside `observe` prints the reds in memory and in the record and exits 1 if there are any, else 2. The report cannot change the exit code: a cost line that cannot be computed prints "cost not known".
 
 ### R5. Read, then buy, once a command
 Order: observe all slots; one `launch()`; then poll, which only observes. `launch()` takes the ABSENT slots, plus BROKEN ones with `--again`. It is the ONLY place a price is asked and a limit applied:
@@ -71,10 +75,10 @@ Order: observe all slots; one `launch()`; then poll, which only observes. `launc
 A price to buy, and a limit, are asked only inside `launch()`. Booking a job found on the hub may ask a price and can refuse nothing; if it cannot be read, booking waits and the job is still read.
 
 ### R6. The explicit word
-`--accept-lost TAG "why"` only on a job that is UNPROVEN now; stored in its paidjob record with stage, hub message, time and reason; printed in every later report. It turns UNPROVEN into BROKEN. It never touches a red.
+`--accept-lost TAG "why"` only on a job that is UNPROVEN now; stored in its paidjob record with stage, hub message, time and reason; printed in every later report. It may be given several times in one call and is applied before the gate observes, so `--accept-lost TAG why --again` is one command. It turns UNPROVEN into BROKEN. It never touches a red.
 
 ### R7. How the count of tests really run is obtained
-As 93a3e8a5 does it (`RAN` in `run_check.py`): the test file is run as `__main__` under `sys.monitoring`; every function or method named `test*` or `runTest` that the file defines must be ENTERED in that process, and a function is told apart by name AND first line (so a `test*` hidden by a later one of the same name is `NOTHING RAN`). A file with no `test*` function must hold, at top level, a statement other than an import, a definition, a docstring, `pass` or a constant assignment, and every `check*` function it defines must be entered. A test skipped by a decorator is not entered: red. The green proof file is written only at the runner's own end. Else the step is red: `NOTHING RAN`. A call made only in a child process does not count. No exemption list: a file that trips it is changed. By reading (26 Dec), the last two rules change no existing test file: of 119 files with no `test*` function none is import-and-constants only, and the 11 with a `check*` function all call it. The static guess in `cloud_checks.plan()` (`__main__` in the text) is deleted.
+As 93a3e8a5 does it (`RAN` in `run_check.py`): the test file is run as `__main__` under `sys.monitoring`; every function or method named `test*` or `runTest` that the file defines must be ENTERED in that process, and a function is told apart by name AND first line (so a `test*` hidden by a later one of the same name is `NOTHING RAN`). A file with no `test*` function must hold, at top level, a statement other than an import, a definition, a docstring, `pass` or a constant assignment, and every `check*` function it defines must be entered; and if it defines functions at top level, at least one must be entered, and `main` too when it defines one. A test skipped by a decorator is not entered: red. The green proof file is written only at the runner's own end. Else the step is red: `NOTHING RAN`. A call made only in a child process does not count. No exemption list: a file that trips it is changed. By reading (26 Dec), the last two rules change no existing test file: of 119 files with no `test*` function none is import-and-constants only, the 11 with a `check*` function all call it, and the one that calls none of its functions by name (test_depth_no_numpy.py, `imp`, installed as `__import__`) is entered by its imports; the build step runs it to confirm. The static guess in `cloud_checks.plan()` (`__main__` in the text) is deleted.
 
 **Settled by running it** (26 Dec 2026, e7c49de9, all 210 `tests/test_*.py`, 12 cloud jobs, $0.052). Five files trip it; 204 pass; one failed for another reason before it was counted.
 | File | Never entered | Why | Change in the build step |
@@ -95,7 +99,7 @@ The other failure: `test_not_run_callers.py`, `test_a_reused_pid_is_not_the_hold
 5. Reds only grow; the commit record's slots never change.
 6. Every combination of R3's facts has exactly one state and a next step.
 
-Also tested: two gates buying at once, a killed shard, an old-format commit record, a fresh clone after a merge to main.
+Also tested: two gates buying at once, a killed shard, a job killed before and after `began/<tag>`, the same first run repeated on a fresh clone with a foreign key, an old-format commit record, a fresh clone after a merge to main.
 
 ## Failure cases
 | Case | Result |
@@ -112,14 +116,14 @@ Red first in `verdict`; reds stored add-only in the record; record linked into p
 
 ## What must change
 - `cloud_checks.py` gets the one engine: `observe`, `job_state`, `slot_state`, `verdict`, `launch`. The gate, `suite`, `tests` and `pictures` all use it, so standalone `--again` follows the same table (today it re-buys green and red jobs).
-- `run_check.py`: result and end line carry `reds` and `open`; gate jobs get the label `ys_gate`; result and log are uploaded under `runs/<tag>` (and `log.txt` pointer for people) only; a named check tool that is missing is a red-free failed step, not a note; tests run one process below pid 1.
+- `run_check.py`: result and end line carry `reds` and `open`; gate jobs get the label `ys_gate`; `began/<tag>` before the first step; result and log are uploaded under `runs/<tag>` (and `log.txt` pointer for people) only; a named check tool that is missing is a red-free failed step, not a note; tests run one process below pid 1.
 - Part d's GREEN is "all `file #1..#10` present and green"; SLOW, FLAKY and the times are wording only.
 
 ## What is removed
 - `cloud_gate.py`: the text-scraping suite wrapper (`suite_once`, `part_suite`, redirected stdout, `o.outcomes/refused/no/why`), `note_reds`, `gather`, `run_jobs`, `launch`, `live`, `mine`, the ledger regex in `money` (cost = the jobs observed), round jobs `r1-...`, `retry`, `waiting`, `drop`, `file_results`, `PARTS` machinery, `conclude`/`known_reds` doubles.
 - `cloud_checks.py`: `Pending`/`Lost` exceptions as control flow, `outcome`+`judge`, `job_there`, `launch_jobs`, `launch_shards`, the second loop in `suite_in_shards`, the `--again` dance in `main`, `PRICE_MIN`, the "newest job" sort, the shared `result.json` read and `own_result`'s two steps, the "unclear log" wording, the suite announcement's price, the static `quiet` rule.
 
-Estimate, not measured: cloud_gate.py 435 to about 250 lines, cloud_checks.py 610 to about 540, run_check.py +15. Net about -240 lines: still smaller than what it replaces.
+Estimate, not measured: cloud_gate.py 435 to about 250 lines, cloud_checks.py 610 to about 540, run_check.py +25. Net about -230 lines: still smaller than what it replaces.
 
 **Not worth its complexity:** re-splitting only the left-over files on `--again` (saves a fraction of a cent, needed rounds, a mutable record and three guards): cut. Everything else in the gate is kept.
 
@@ -210,5 +214,6 @@ The build step rewrites the two bent ones against the invariants.
 ## Assumptions (not proven)
 - The hub lists a commit's ended jobs by label for as long as its gate is of use. Within its listing lag, a second machine can buy a slot again (cents; both jobs are read).
 - The gate is not on main: jobs of the program before this change carry no `ys_gate` label, and the commits it gated are all superseded by the build step's head.
+- A file uploaded with a success answer is seen by the next read, and nothing deletes files under `began/` (nothing in the repo deletes from the dataset today).
 - A log that holds the end line holds the lines before it (needed only for the wording; the counts carry the verdict).
 - `sys.monitoring` sees every entry of a test function, including ones run on threads.
