@@ -249,6 +249,7 @@ def upload(spec, work, token):
     from huggingface_hub import CommitOperationAdd, HfApi
     files = [work / 'result.json', work / 'log.txt'] + sorted(p for p in (work / 'pack').rglob('*') if p.is_file())
     ops = [CommitOperationAdd(path_in_repo=f"{spec['dir']}/{p.relative_to(work).as_posix()}", path_or_fileobj=str(p)) for p in files]
+    ops += [CommitOperationAdd(path_in_repo=f"{spec['dir']}/runs/{spec['tag']}{end}", path_or_fileobj=str(work / name)) for name, end in (('result.json', '.json'), ('log.txt', '.log.txt'))]      # this run's own copy: a later job of the same check (another key) writes over the two above, never over these
     for n in range(8):      # shards of one suite commit to the same dataset at about the same time: the hub refuses all but one
         try:
             HfApi(token=token).create_commit(spec['dataset'], ops, repo_type='dataset', commit_message=f"{spec['dir']}: {spec['tag']}"); return

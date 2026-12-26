@@ -37,6 +37,7 @@ One function decides it, `cloud_checks.outcome()`, for the suite and the ten run
 |---|---|---|
 | a red test anywhere: in the result, in the job log, or recorded earlier | **red**: stays red | never |
 | the job still runs | running | never |
+| its `result.json` was written over by another run of the same check (another key) | read from the run's own copy, `runs/<run tag>.json`; then as any result | never |
 | its result (or, with no result, its job log) cannot be fetched now | **pending**: run the same command again | never |
 | a readable result, every step green | pass | never |
 | setup failed (clone, apt, pip, `repo_ci.sh`'s setup), the job stopped at its deadline, was killed (out of memory), cancelled or died; no result and no red line in the log | **no verdict**, never a red test; the message says when the log is unclear | yes, those jobs only |

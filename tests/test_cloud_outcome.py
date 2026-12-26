@@ -266,10 +266,11 @@ def test_how_a_result_is_collected():
     fake = types.SimpleNamespace(hf_hub_download=download, snapshot_download=lambda *a, **k: snaps.append(k['allow_patterns']))
     api = types.SimpleNamespace(fetch_job_logs=lambda job_id: ['L'])
     rec = dict(tag='T', job_id='j', stage='ERROR', state='closed')
-    def get(result, log='log'):
+    def get(result, log='log', own=None):
         files.clear(); asked.clear()
         if result is not None: files['result.json'] = result
         files['log.txt'] = log
+        if own is not None: files['T.json'] = own; files['T.log.txt'] = 'own log'
         try: return cc.collect(api, rec, 'c', 's')[0]
         except cc.NoVerdict as e: return e
     had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
@@ -283,6 +284,18 @@ def test_how_a_result_is_collected():
                 expect('log.txt' not in asked, f'no log file is asked for an unreadable result: {asked}')
             e = get(json.dumps(dict(tag='OTHER'))); expect(isinstance(e, cc.Lost) and e.result is None and 'log.txt' not in asked, f'another run\'s result is no result: {e!r}')
             e = get(None); expect(isinstance(e, cc.Lost) and e.result is None and 'left no result' in str(e), f'no result file: {e!r}')
+            # a later job of the same check and commit, launched with another key, wrote over result.json: this run's own copy (runs/<tag>.json) is its result
+            other = json.dumps(dict(tag='OTHER', ok=False, steps=[dict(name='x', ok=False, rc=1, seconds=1.0, failing=['theirs'])]))
+            mine_ = json.dumps(dict(tag='T', ok=True, error=None, steps=[dict(name='x', ok=True, rc=0, seconds=1.0, failing=[])]))
+            r = get(other, own=mine_); here = base / 'WORK/cloud_checks/checks/s/c'
+            expect(isinstance(r, dict) and r['tag'] == 'T' and asked[:2] == ['result.json', 'T.json'], f'written over by another run: this run\'s own copy is read: {r!r} {asked}')
+            expect(json.loads((here / 'result.json').read_text())['tag'] == 'T' and (here / 'log.txt').read_text() == 'own log', 'the files kept here are this run\'s own, not the other run\'s')
+            files['result.json'] = other; files['T.json'] = mine_; x = cc.judge(api, rec, 'c', 's'); expect(x.state == 'PASS' and x.result['tag'] == 'T', f'a run that passed and was written over is PASS, never "left no result" (nothing to pay again): {x.state} {x.said}')
+            files.pop('T.json'); x = cc.judge(api, rec, 'c', 's'); expect(x.state == 'NONE', f'written over and no own copy (a job from before the copies): no verdict: {x.state}')
+            e = get(other, own=OSError('503')); expect(isinstance(e, cc.Pending) and 'nothing is launched' in str(e), f'the own copy cannot be fetched now: pending, never "no result": {e!r}')
+            for bad in ('{', '[1]', json.dumps(dict(tag='OTHER')), '{"x": 1}'):
+                e = get(other, own=bad); expect(isinstance(e, cc.Lost) and e.result == cc.UNREADABLE, f'an own copy that cannot be read, or is not this run\'s ({bad}): unreadable: {e!r}')
+            r = get(mine_, own=other); expect(isinstance(r, dict) and r['tag'] == 'T' and 'T.json' not in asked, f'result.json is this run\'s: the own copy is not asked for: {asked}')
             e = get(OSError('503')); expect(isinstance(e, cc.Pending) and e.log == ['L'] and 'nothing is launched' in str(e), f'a failed download is pending, with the log: {e!r}')
     finally:
         del sys.modules['huggingface_hub']

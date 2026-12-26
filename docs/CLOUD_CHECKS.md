@@ -40,6 +40,7 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 - The job (`pipeline/cloudjobs/run_check.py`, sent with the launch) sets up the machine above (pictures: below), clones the public repo at the commit and runs the check.
 - "Pushed" is asked of origin itself (`git ls-remote`), so a clone that tracks only `main` still finds a pushed branch.
 - It writes `result.json`, `log.txt` (and `pack/` for pictures) to the private dataset `Greattests/youtube-studio-media`, `checks/<commit>/<check>/`. Fetched to `WORK/cloud_checks/`.
+- The job also sends its result and log as `runs/<run tag>.json` and `runs/<run tag>.log.txt` in the same folder. A later job of the same check and commit that was launched with another key (another version of the job program, another tool) writes over `result.json`; the earlier run is then read from its own copy, so a run that passed is never reported as "left no result" and never paid again for that reason. A job from before 26 Dec 2026 has no copy: written over, it is no verdict. The `pack/` files (pictures) have no per-run copy.
 
 ## Picture checks (when the picture-checks work is on main)
 - `pictures` is not a CI step: image `mcr.microsoft.com/playwright/python:v1.66.1-noble`, `ffmpeg jq tesseract-ocr wamerican`, `requirements-tests.txt`, `requirements-render.txt`, Playwright 1.66.1.

@@ -1,6 +1,6 @@
 """pipeline/cloudjobs/run_check.py's repeat job (the cloud gate's part d), on scratch repos. NOTHING IS LAUNCHED AND NOTHING IS SPENT.
 Run: python3 tests/test_cloud_job.py"""
-import contextlib, importlib.util, io, json, os, time, types
+import contextlib, importlib.util, io, json, os, pathlib, sys, tempfile, time, types
 import cloud_gate_fixture as fx      # first: it puts pipeline/ on the path
 from cloud_gate_fixture import ROOT, expect, git, tmp
 import cloud_checks as cc, paidjob
@@ -27,6 +27,24 @@ def test_repeat():
     got = [(s['name'], s['ok'], s['rc']) for s in run.steps]
     expect(got == [('tests/test_flaky.py #1', True, 0), ('tests/test_flaky.py #2', False, 1), ('tests/test_flaky.py #3', True, 0), ('tests/test_slow.py #1', False, None), ('tests/test_slow.py #2', False, None), ('tests/test_slow.py #3', False, None)],
            f'repeat: each file the asked number of times, numbered from 1, a run past the limit stopped: {got}')
+
+
+def test_upload_sends_the_runs_own_copy():
+    """the real upload(), the hub stood in for: result and log go to the check's folder AND to runs/<tag>.*, which no later job of the same check writes over"""
+    m = runner(); work = pathlib.Path(tempfile.mkdtemp(prefix='ys_job_up_')); sent = []
+    (work / 'result.json').write_text('{"tag": "t9"}'); (work / 'log.txt').write_text('the log'); (work / 'pack').mkdir(); (work / 'pack/a.md').write_text('p')
+    class Api:
+        def __init__(self, token=None): self.token = token
+        def create_commit(self, repo, ops, repo_type=None, commit_message=None): sent.append((repo, self.token, {o.path_in_repo: pathlib.Path(o.path_or_fileobj).read_text() for o in ops}))
+    fake = types.SimpleNamespace(HfApi=Api, CommitOperationAdd=lambda path_in_repo, path_or_fileobj: types.SimpleNamespace(path_in_repo=path_in_repo, path_or_fileobj=path_or_fileobj))
+    had = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    try: m.upload(dict(dir='checks/s/c', tag='t9', dataset='D'), work, 'tok')
+    finally:
+        del sys.modules['huggingface_hub']
+        if had: sys.modules['huggingface_hub'] = had
+    expect(len(sent) == 1 and sent[0][:2] == ('D', 'tok'), f'one commit to the dataset: {sent}')
+    expect(sent and sent[0][2] == {'checks/s/c/result.json': '{"tag": "t9"}', 'checks/s/c/log.txt': 'the log', 'checks/s/c/pack/a.md': 'p', 'checks/s/c/runs/t9.json': '{"tag": "t9"}', 'checks/s/c/runs/t9.log.txt': 'the log'},
+           f'the result and the log are sent twice, once under the run\'s own name: {sent and sorted(sent[0][2])}')
 
 
 def test_modes_reach_the_job():

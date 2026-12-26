@@ -422,6 +422,21 @@ def actual_of(rec):
     return row[0] if row else rec.get('actual_usd')
 
 
+def own_result(get, base, d, tag):
+    """result.json in the check's folder is ANOTHER run's (a later job of the same check and commit, launched with another key: another version of the job program, another
+    tool, writes over it). The job also sends its result as runs/<its tag>.json, which nothing writes over -> that result (kept here as result.json), UNREADABLE, or None
+    when this run sent none. A download that fails for any other reason is raised: the caller says pending, never 'no result'."""
+    try: path = pathlib.Path(get(DATASET, f'{d}/runs/{tag}.json', repo_type='dataset', local_dir=str(base)))
+    except Exception as e:
+        if _missing(e): return None
+        raise
+    try: res = json.loads(path.read_text())
+    except ValueError: return UNREADABLE
+    if not (isinstance(res, dict) and res.get('tag') == tag): return UNREADABLE
+    shutil.copyfile(path, base / d / 'result.json')
+    return res
+
+
 def collect(api, rec, check, sha):
     """fetch result.json (and log.txt and the pack) of this run -> (result, local folder). Lost when the job left none; Pending when it cannot be fetched now."""
     from huggingface_hub import hf_hub_download, snapshot_download
@@ -431,9 +446,12 @@ def collect(api, rec, check, sha):
         try: res = json.loads(path.read_text())
         except ValueError: res = UNREADABLE
         if not (isinstance(res, dict) and 'tag' in res): res = UNREADABLE
-        if isinstance(res, dict) and res['tag'] != rec['tag']: res = None      # another run's
+        own = isinstance(res, dict) and res['tag'] != rec['tag']      # another run's: this run's own copy, if it sent one
+        if own: res = own_result(hf_hub_download, base, d, rec['tag'])
         if isinstance(res, dict):
-            try: hf_hub_download(DATASET, f'{d}/log.txt', repo_type='dataset', local_dir=str(base))
+            try:
+                got = hf_hub_download(DATASET, f"{d}/runs/{rec['tag']}.log.txt" if own else f'{d}/log.txt', repo_type='dataset', local_dir=str(base))
+                if own: shutil.copyfile(got, base / d / 'log.txt')
             except Exception: pass      # the verdict is in the result: a log that does not come down changes nothing
             shutil.rmtree(base / d / 'pack', ignore_errors=True)
             want = [glob.escape(f'{d}/{f}') for f in res.get('pack') or []]      # only this run's files, never what an earlier run left in the folder
