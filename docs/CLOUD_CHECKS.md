@@ -7,17 +7,17 @@ Albert, 22 Dec 2026: cloud first. The workspace (2 cores) restarts often and kil
 python3 pipeline/cloud_checks.py suite                          the steps CI runs, split into jobs side by side as CI splits them (--shards 1 = one job)
 python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py    some test files
 python3 pipeline/cloud_checks.py pictures content/<folder>      media fetch, pictures pack, note / OCR / legibility checks
-  --commit REF (default HEAD)   --wait S (default 480)   --again   --timeout S   --flavor F (default cpu-upgrade)
+  --commit REF (default HEAD)   --wait S (default 480)   --again   --accept-lost TAG "why"   --timeout S   --flavor F (default cpu-upgrade)
 ```
 Exit codes: **0** passed · **1** the check failed · **2** no verdict (refused, the job broke, or its result cannot be fetched now) · **3** still running: run the same command again. It never launches a second job for the same check.
 
-What a job's end means (`cloud_checks.outcome()`, shared with the cloud gate, table in `docs/CLOUD_GATE.md`): a red test seen in the result **or in the job log** is FAIL (1), also when the job then lost its result; setup that failed, a job stopped at its deadline or killed is NO VERDICT (2), not FAIL; a result that cannot be fetched is pending (2) and `--again` does not pay for that job. `--again` launches again only a job that had already ended before the call.
+What a job's end means (`cloud_checks.outcome()`, shared with the cloud gate, table in `docs/CLOUD_GATE.md`): a red test seen in the result **or in the job log** is FAIL (1), also when the job then lost its result; setup that failed, a job stopped at its deadline or killed is NO VERDICT (2), not FAIL; a result that cannot be fetched is pending (2) and `--again` does not pay for that job; a job with no result and no end line in its log is UNPROVEN (2): `--again` does not pay for it either until `--accept-lost TAG "why"` records that it may be run again. `--again` launches again only a job that had already ended before the call.
 
 One verdict for a commit before review (this suite, changed tests ten times): `python3 pipeline/cloud_gate.py <commit>`, `docs/CLOUD_GATE.md`.
 
 A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read the message and `log.txt`, fix the cause, push, run again (`--again` for the same commit).
 
-`tests` mode refuses a file that would run none of its tests (tests with no `__main__` runner or other call at module level, or an empty file): run as a script it would pass having run nothing.
+`tests` mode refuses a file with `def test_` functions and no `__main__` runner before it launches, and in the job each file is green only if every test function it defines was really entered (`run_check.RAN`, as in the cloud gate).
 
 ## `suite` and `tests` copy CI's machine; what a PASS covers
 - The commands are read at launch from the commit's own `.github/workflows/validate.yml` (every `run:` step, in order) and `.agent-team.yaml` `ci_setup`, so a new apt or pip install in CI reaches the job by itself. The secret scan is gitleaks 8.24.3 over the commits the branch adds to `origin/main`. CI's sharded test step runs here sharded too (next section); with `--shards 1` it is one whole run. The job that gathers CI's artifacts may only judge (the job-results loop, `ci_shards.py verify`); anything more in it is refused. CI's cache of apt's `.deb` files (`actions/cache` on `~/.cache/ys-apt`, and the step that names the runner image for its key) is skipped: the job has no GitHub cache and installs as usual.

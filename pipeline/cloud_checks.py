@@ -281,7 +281,7 @@ def launch_jobs(api, flavor, jobs, start, what, pick=(), refused=None):
             costs = [cost_of(api, j['mode'], flavor, j['timeout']) for j in new]      # one price for the cap and for the launches
             total = there + sum(c[2] for c in costs)
             if total > JOB_CAP_USD + 1e-9:
-                rest = 'Nothing was launched.' if len(new) == len(jobs) else f'{len(new)} of them were not launched; the {len(jobs) - len(new)} that exist are read.'
+                rest = 'None of them was launched.' if len(new) == len(jobs) else f'{len(new)} of them were not launched; the {len(jobs) - len(new)} that exist are read.'
                 raise NoVerdict(f'REFUSED: worst case ${total:.2f} for {len(jobs)} {what} is over the ${JOB_CAP_USD:.2f} a check may cost. {rest}')
             for j, (price_h, est, _) in zip(new, costs):
                 at = j['check']; got[at] = start(j, price_h, est)
