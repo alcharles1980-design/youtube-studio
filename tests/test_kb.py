@@ -357,7 +357,7 @@ def test_finding_K11(t):
         try: rc, o = names(repo(t / f'k11{n}', **{'ops/kb_sources.yaml': conf}), 'search', 'x')
         except Exception as x: ok(False, f'K\x311 {conf!r}: {type(x).__name__}'); continue
         ok(rc == 2 and 'kb_sources.yaml' in o, f'K\x311 {conf!r}: {rc} {o[:200]}')
-    for n, areas in enumerate(('empty:\n', 'bad: 3\n', 'bad: [3]\n', '- a list\n')):
+    for n, areas in enumerate(('empty:\n', 'bad: 3\n', 'bad: [3]\n', '- a list\n', '{}\n')):     # an empty map names no area: said, as an unreadable one is
         try: rc, o = names(repo(t / f'k11a{n}', **{'ops/fix_areas.yaml': areas}), 'for', 'pipeline/spend_guard.py')
         except Exception as x: ok(False, f'K\x311 areas {areas!r}: {type(x).__name__}'); continue
         ok(rc == 0 and 'rf:a_review1:R\x31' in o and (n == 0 or 'fix_areas.yaml cannot be read' in o), f'K\x311 areas {areas!r}: {rc} {o[:200]}')
