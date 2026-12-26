@@ -212,10 +212,23 @@ def new_file_in_the_merge(b):
     scene(b); merge(b.wa, 'main'); put(b.wa, 'code/extra.txt', 'x\n'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
 
 CSV = 'ops/fix_rounds.csv'      # the append-only record: in a merge of main it is held to main's rows AND to the branch's own
-ROWS = 'h\nr1\n'
 
 
-def rows_scene(b, ours, main=ROWS + 'm\n'):
+def line(area, real, findings, sha):      # a whole row, shaped as ops/fix_rounds.csv has them: two rows share dates, words and fields
+    return f'2026-12-25,{area},review,{real},{findings},docs/reviews/{area}.md,{sha}\n'
+
+
+HEADER = 'date,area,event,real,findings,source,sha\n'
+R1 = line('ship', 1, 'F1 old finding', 'e7ecefec')
+M = line('main', 1, 'N1 main finding', 'e6625368')
+M2 = line('later', 1, 'L1 later finding', '0a1b2c3d')
+O = line('lease', 1, 'F1 alpha beta F2', '8fdc60fb')
+P = line('lease', 0, '', '9df7386d')
+X = line('next', 0, '', 'a6e8c814')
+ROWS = HEADER + R1
+
+
+def rows_scene(b, ours, main=ROWS + M):
     """both sides had ROWS; the branch then had `ours` and main has `main` ('' = main deleted the file); a merge of main is started"""
     def om(): ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
     scene(b); put(b.main, CSV, ROWS); save(b.main, 'the rows'); om(); ok_(g(b.wa, 'merge', '-q', '--no-verify', '--no-edit', 'main'))
@@ -367,18 +380,18 @@ CASES = [   # (what is committed, the row, OK or the words of the refusal; a wor
 
 
 CASES += [
-    ('rows main added are dropped (conflict, own version kept)', rows(ROWS + 'o\n', ROWS + 'o\n'), (CSV, 'outside')),
+    ('rows main added are dropped (conflict, own version kept)', rows(ROWS + O, ROWS + O), (CSV, 'outside')),
     ('rows main added are dropped (no conflict, file put back)', rows(ROWS, ROWS, conflict=False), (CSV, 'outside')),
-    ('rows main added are dropped while another builder leases the file', rows(ROWS + 'o\n', ROWS + 'o\n', held_by='b2'), (CSV, 'leased by b2')),
-    ('rows: main\'s first, then the branch\'s own, no lease', rows(ROWS + 'o\n', ROWS + 'm\no\n'), OK),
-    ('rows: the branch\'s own first, then main\'s', rows(ROWS + 'o\n', ROWS + 'o\nm\n'), (CSV, 'outside')),
-    ('rows: the branch\'s own row is replaced by another', rows(ROWS + 'o\n', ROWS + 'm\np\n'), (CSV, 'outside')),
-    ('rows: one of two equal rows of the branch is lost', rows(ROWS + 'r1\n', ROWS + 'm\n'), (CSV, 'outside')),
-    ('rows: main\'s copy taken as it is, so the branch\'s own row is lost', rows(ROWS + 'o\n', ROWS + 'm\n'), (CSV, 'outside')),
-    ('rows: main\'s copy taken as it is, the branch added none', rows(ROWS, ROWS + 'm\n', conflict=False), OK),
-    ('rows: main deleted the file, the branch keeps it', rows(ROWS + 'o\n', ROWS + 'o\n', main=''), (CSV, 'outside')),
-    ('rows: an ordinary commit adds a row', plain_rows(ROWS + 'o\n'), OK),
-    ('rows: an ordinary commit removes a row', plain_rows('h\n'), (CSV, 'outside')),
+    ('rows main added are dropped while another builder leases the file', rows(ROWS + O, ROWS + O, held_by='b2'), (CSV, 'leased by b2')),
+    ('rows: main\'s first, then the branch\'s own, no lease', rows(ROWS + O, ROWS + M + O), OK),
+    ('rows: the branch\'s own first, then main\'s', rows(ROWS + O, ROWS + O + M), (CSV, 'outside')),
+    ('rows: the branch\'s own row is replaced by another', rows(ROWS + O, ROWS + M + P), (CSV, 'outside')),
+    ('rows: one of two equal rows of the branch is lost', rows(ROWS + R1, ROWS + M), (CSV, 'outside')),
+    ('rows: main\'s copy taken as it is, so the branch\'s own row is lost', rows(ROWS + O, ROWS + M), (CSV, 'outside')),
+    ('rows: main\'s copy taken as it is, the branch added none', rows(ROWS, ROWS + M, conflict=False), OK),
+    ('rows: main deleted the file, the branch keeps it', rows(ROWS + O, ROWS + O, main=''), (CSV, 'outside')),
+    ('rows: an ordinary commit adds a row', plain_rows(ROWS + O), OK),
+    ('rows: an ordinary commit removes a row', plain_rows(HEADER), (CSV, 'outside')),
     ('two merge bases: main went back to one of them, the merge undoes that', two_bases_main_back_to_one_base, ('code/b.txt', 'leased by b2')),
     ('two merge bases: main went back to the other, the merge undoes that', two_bases_main_back_to_the_other_base, ('code/own.txt', 'leased by b2')),
     ('merge of an older main over a file that only a newer main changes', older_main_clean_over_a_file_main_changes_later, OK),
@@ -387,6 +400,94 @@ CASES += [
     ('a name that is not UTF-8 and without its bad byte is a held name', name_not_utf8_that_reads_as_a_held_name, ('own.txt', 'outside', '!Traceback')),
     ('merge of main with no shared history: the full rule', unrelated_history, ('outside',)),
 ]
+
+
+# ---- the log, the whole grid: {ordinary commit, merge of the newest main, merge of an older main} x every way the staged log can differ ----
+KEEP = 'the newest main is the merged one / main did not touch the log'
+
+
+def log_row(kind, result, base=ROWS, own=O, main=M, newest=M2, disk=KEEP, held=False, also=None):
+    """kind: 'plain', 'newest' or 'older'. base: the log both sides had (None: none); own: what the branch added (None: nothing); main: what main
+    added to it ('delete': main deleted it; None: main did not touch it); newest: what a still newer main did after the merged one (older only).
+    result: what is staged (None: the log is removed). disk: what the folder holds after staging, when that differs."""
+    def row(b):
+        def om(): ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
+        def change(add, msg):
+            if add == 'delete': ok_(g(b.main, 'rm', '-q', CSV))
+            elif add is not None:
+                p = b.main / CSV
+                put(b.main, CSV, (p.read_text() if p.exists() else HEADER) + add)
+            put(b.main, 'code/b.txt', msg + '\n'); save(b.main, msg)
+        scene(b)
+        if base is not None:
+            put(b.main, CSV, base); save(b.main, 'the log'); om(); ok_(g(b.wa, 'merge', '-q', '--no-verify', '--no-edit', 'main'))
+        if own is not None:
+            put(b.wa, CSV, (base or HEADER) + own); save(b.wa, 'own rows')
+        change(main, 'main, third')
+        if kind == 'older': change(newest, 'main, newest')
+        om()
+        if kind != 'plain':
+            merge(b.wa, 'main' if kind == 'newest' else 'main~1', conflict=own is not None and main is not None)
+        if held: ok_(b.agents('lease', 'b1', CSV))
+        if also: also(b)
+        if result is None: ok_(g(b.wa, 'rm', '-qf', '--ignore-unmatch', CSV))
+        else: put(b.wa, CSV, result); ok_(g(b.wa, 'add', CSV))
+        if disk != KEEP: put(b.wa, CSV, disk)
+        return b.wa, 'b1'
+    return row
+
+
+def grid(kind):
+    merged = kind != 'plain'
+    had = ROWS + (M if merged else '')                  # the right log is `had` and then the branch's own row
+    good = had + O
+    mains = M if merged else ''
+    ok, bad = OK, (CSV, 'outside')
+    cells = [
+        ('a row added at the end', good + X, ok, {}),
+        *([('the right log', good, ok, {})] if merged else []),      # an ordinary commit of HEAD's own copy stages nothing
+        ('a row inserted above an older one', ROWS + X + mains + O, bad, {}),
+        ('the last row extended', good[:-1] + 'f\n', bad, {}),
+        ('an old row edited', good.replace('F1 old', 'F9 old'), bad, {}),
+        ('the own row turned from 1 REAL to 0 REAL', had + O.replace('review,1', 'review,0'), bad, {}),
+        ('two words of the own row swapped', had + O.replace('alpha beta', 'beta alpha'), bad, {}),
+        ('only capitals of the own row changed', had + O.replace('F1 alpha', 'f1 alpha'), bad, {}),
+        ('a space added at the end of an old row', good.replace(R1, R1[:-1] + ' \n'), bad, {}),
+        ('an old row removed', HEADER + mains + O, bad, {}),
+        ('the own row removed', had, bad, {}),
+        ('the own row removed, the builder holds the log', had, ok, {'held': True}),
+        ('the order of two rows swapped', ROWS + O + M if merged else HEADER + O + R1, bad, {}),
+        ('the log deleted here', None, bad, {}),
+        ('staged right, the folder has a row less', good if merged else good + X, ok, {'disk': had}),
+        ('staged a row short, the folder still has it', had, bad, {'disk': good}),
+        ('the log created for the first time', HEADER + O, ok, {'base': None, 'own': None, 'main': None}) if not merged else
+        ('the log created by main, taken as it is', HEADER + M, ok, {'base': None, 'own': None}),
+        ('main deleted the log, the branch keeps it and adds a row' if merged else 'main deleted the log (not merged here), a row is added',
+         ROWS + O + X, bad if merged else ok, {'main': 'delete', 'newest': None}),
+    ]
+    if merged:
+        cells += [
+            ('main\'s row extended', ROWS + M[:-1] + 'f\n' + O, bad, {}),
+            ('main\'s row removed', ROWS + O, bad, {}),
+            ('the log created by the branch, main never had it', HEADER + O, ok, {'base': None, 'main': None, 'newest': None}),
+            ('both created the log: main\'s rows, then own', HEADER + M + O, ok, {'base': None}),
+            ('both created the log: own rows first', HEADER + O + M, bad, {'base': None}),
+            ('the log created in the merge itself', HEADER + O, bad, {'base': None, 'own': None, 'main': None, 'newest': None}),
+            ('main deleted the log, the deletion is taken and the own row lost', None, bad, {'main': 'delete', 'newest': None}),
+            ('main deleted the log, the deletion is taken, no own row', None, bad, {'own': None, 'main': 'delete', 'newest': None}),
+        ]
+    if kind == 'older':
+        cells += [('the newest main deleted the log after the merged one', good, ok, {'newest': 'delete'})]
+    title = {'plain': 'ordinary commit', 'newest': 'merge of the newest main', 'older': 'merge of an older main'}[kind]
+    return [(f'log, {title}: {what}', log_row(kind, result, **kw), want) for what, result, want, kw in cells]
+
+
+def loses_a_log_row_and_a_held_file(b):      # the log may be written (b1 holds it); the other file of another builder may not
+    return log_row('newest', ROWS + M, held=True, also=lambda b: ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/b.txt')))(b)
+
+
+CASES += grid('plain') + grid('newest') + grid('older')
+CASES += [('log: the builder holds it and loses a row, and also puts back a file another builder holds', loses_a_log_row_and_a_held_file, ('code/b.txt', 'leased by b2'))]
 
 
 def run_case(b, row, want):

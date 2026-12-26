@@ -16,7 +16,7 @@ Commit only in your own worktree, only inside your leased paths (`agents.py leas
 
 ## Merging main (changed 25 Dec 2026)
 A merge of main that you commit yourself (after a conflict, or after `git merge --no-commit`) is checked by its RESULT against main's version, file by file:
-- **No lease needed:** a file that ends up exactly as main has it, whoever holds it; and your branch's earlier work in files main did not change.
+- **No lease needed:** a file that ends up exactly as main has it, whoever holds it (except the review-round log, below); and your branch's earlier work in files main did not change.
 - **Lease needed:** a file that ends up different from main's version AND that either this commit changes (a conflict resolved by hand, a file both sides changed that git merged, anything you edit, add or delete while merging) or that main changed since your branch left it. So keeping your own version of a file main edited, deleting a file main added, or keeping a file main deleted needs the lease: it undoes main's change.
 - **The review-round log `ops/fix_rounds.csv`** (rows are only ever added) needs no lease in a merge when it ends up as main's copy followed by your own rows: main's rows first, every row your branch had still there. Dropping or moving main's rows, losing one of yours, or keeping the file after main deleted it needs the lease. In any other commit: lines added at the end need none.
 - **The record pages** (`sessions/`, `learning/retros/`, `content/BOARD.md`, the generated pages, `docs/reviews/`) never need a lease, in a merge too: the hook does not notice main's change to one of them being dropped. So it was before this change.
