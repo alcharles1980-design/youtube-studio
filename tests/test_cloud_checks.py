@@ -99,7 +99,6 @@ class Repo:
         p = subprocess.run([sys.executable, str(self.r / 'pipeline/cloud_checks.py'), *a, '--wait', '0'], capture_output=True, text=True, timeout=60, cwd=self.r, env=e)
         return p.returncode, p.stdout + p.stderr
 
-    def tests(self, *a, **env): return self.run('tests', 'tests/test_a.py', *a, **env)
     def jobs(self): f = self.hub / 'jobs.json'; return json.loads(f.read_text()) if f.exists() else []
     def set(self, name, word): (self.hub / name).write_text(word)
     def records(self): return [json.loads(f.read_text()) for f in sorted((self.r / '.git/ys_paid_runs').glob('*.json'))]

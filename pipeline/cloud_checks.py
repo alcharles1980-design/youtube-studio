@@ -208,7 +208,6 @@ def booked(paths):
     """{(run tag, 'ESTIMATE' | 'ACTUAL'): (dollars, the row's text)} of the cost ledgers at `paths`, each run and kind once. A ledger that cannot be read adds nothing."""
     out = {}
     for path in dict.fromkeys(paths):
-        if path is None: continue      # None would mean this work copy's own ledger to the reader
         try: rows = spend_guard.ledger(path)
         except SystemExit: continue
         for r in rows:
@@ -440,7 +439,6 @@ def observe(api, sha, slots, keep=lambda check, reds: None):
 def launch(api, sha, branch, url, source, slots, seen, again=False, red=False, gate=False):
     """buys a job for each ABSENT slot, and with `again` for each BROKEN one that has under MAX_JOBS; -> the lines that say why something was not bought.
     red: a red is known (then `again` buys nothing). gate: the jobs carry the label ys_gate=<commit>."""
-    red = red or any(o.state == 'RED' for o in seen.values())
     if again and red: return ['--again buys nothing: a red stands, the next step is a new commit']
     want = [s for s in slots if seen[s['check']].state == 'ABSENT' or (again and seen[s['check']].state == 'BROKEN' and len(seen[s['check']].jobs) < MAX_JOBS)]
     if not want: return []
@@ -483,7 +481,7 @@ def next_step(obs):
     """-> one line for a slot that is not GREEN"""
     state = obs.state
     if state == 'RED': return 'a red stays: fix it in a new commit'
-    if state == 'RUNNING': return 'run the same command again; a hung job: python3 pipeline/paidjob.py abandon TAG'
+    if state == 'RUNNING': return f"run the same command again; a hung job: python3 pipeline/paidjob.py abandon {next(j.tag for j in obs.jobs if j.state == 'RUNNING')}"
     if state == 'PENDING':
         lost = [j.tag for j in obs.jobs if j.state == 'PENDING' and j.hub == 'no-job-yet']
         if lost: return f'a launch got no reply: run the same command again; if no job appears: python3 pipeline/paidjob.py abandon {lost[0]}'

@@ -218,7 +218,7 @@ def gate(api, o, sha, branch, url, reds):
     seen = cc.poll(api, sha, slots, o.wait, keep); overlay(seen, reds)
     faults = coverage(sha, slots, seen)
     code = cc.verdict([x.state for x in seen.values()], any(reds.values()), faults, not why)
-    try: report(sha, plan, slots, seen, reds, faults, notes if not why else [], why, code)      # the report cannot change the exit code
+    try: report(sha, plan, slots, seen, reds, faults, notes, why, code)      # the report cannot change the exit code
     except (Exception, paidjob.Stop) as e: print(f'the report could not be printed whole ({cc.why_of(e)}); CLOUD GATE {cc.STATE[code]}')
     return code
 
