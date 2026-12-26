@@ -260,6 +260,11 @@ def older_main_change_dropped_that_the_newest_main_has_put_back(b):
     scene(b); put(b.main, 'code/b.txt', '1\n'); save(b.main, 'newest main: b back'); ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main'))
     merge(b.wa, 'main~1'); ok_(g(b.wa, 'checkout', 'HEAD', '--', 'code/b.txt')); return b.wa, 'b1'
 
+def older_main_after_a_branch_taken_in_here_was_shipped(b):      # the base is that of the main being MERGED, not of the newest main
+    scene(b); q = b.wt('q'); ok_(g(q, 'reset', '-q', '--hard', 'base2')); put(q, 'code/q.txt', 'q\n'); save(q, 'a branch the builder takes in')
+    ok_(g(b.wa, 'merge', '-q', '--no-verify', '--no-edit', 'q')); ok_(g(b.main, 'merge', '-q', '--no-ff', '--no-verify', '-m', 'q is shipped', 'q'))
+    ok_(g(b.main, 'update-ref', 'refs/remotes/origin/main', 'main')); merge(b.wa, 'main~1'); return b.wa, 'b1'
+
 def name_not_utf8_that_reads_as_a_held_name(b):
     scene(b); (b.wa / 'code').joinpath(os.fsdecode(b'\xffown.txt')).write_text('x'); ok_(g(b.wa, 'add', '-A')); return b.wa, 'b1'
 
@@ -378,6 +383,7 @@ CASES += [
     ('two merge bases: main went back to the other, the merge undoes that', two_bases_main_back_to_the_other_base, ('code/own.txt', 'leased by b2')),
     ('merge of an older main over a file that only a newer main changes', older_main_clean_over_a_file_main_changes_later, OK),
     ('merge of an older main that drops a change the newest main has put back', older_main_change_dropped_that_the_newest_main_has_put_back, ('code/b.txt', 'leased by b2')),
+    ('merge of an older main after a branch taken in here was shipped', older_main_after_a_branch_taken_in_here_was_shipped, OK),
     ('a name that is not UTF-8 and without its bad byte is a held name', name_not_utf8_that_reads_as_a_held_name, ('own.txt', 'outside', '!Traceback')),
     ('merge of main with no shared history: the full rule', unrelated_history, ('outside',)),
 ]
