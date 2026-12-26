@@ -418,11 +418,13 @@ def check_paid(c):
         tag, age = r['tag'], max(0, now - ts(r['created']))
         what = f'run {tag} ({r["kind"]}, job {r.get("job_id")})'
         abandon = f'python3 pipeline/paidjob.py status; to give it up: python3 pipeline/paidjob.py abandon {q(tag)}'
+        if r['kind'] in paidjob.ODD_ANSWER_KINDS: abandon = f'python3 pipeline/paidjob.py status; once its job has ended or is gone: python3 pipeline/paidjob.py abandon {q(tag)} (it cancels nothing that is running)'
         if not r.get('job_id'):
             out.append(item('paid-job', tag, what + ': open, no job id (a launch that was cut off)', age, cfg['paid_grace'] * 60, unstick=abandon)); continue
         if api is None: out.append(unknown('paid-job', f'{tag}: no Hugging Face client')); continue
-        stage = paidjob.inspect_stage(api, r['job_id'])
-        if stage == 'UNKNOWN': out.append(unknown('paid-job', f'{tag}: the hub could not be asked about job {r["job_id"]}')); continue
+        said = paidjob.inspect_stage(api, r['job_id'])
+        stage = paidjob.stage_answer(r, said)      # the one rule: for some kinds one error or an early 404 is no answer, never "the job is gone"
+        if stage == 'UNKNOWN' or (stage != said and stage not in paidjob.TERMINAL): out.append(unknown('paid-job', f'{tag}: the hub gave no answer about job {r["job_id"]} ({said})')); continue
         if stage not in paidjob.TERMINAL:
             out.append(item('paid-job', tag, what + f': {stage}, launched {age / 60:.0f} min ago, timeout {r["timeout"] / 60:.0f} min', age, r['timeout'] + cfg['paid_grace'] * 60, unstick=abandon)); out[-1]['billing'] = True; continue
         ended = None
@@ -441,8 +443,9 @@ def check_paid(c):
             if j.id in known: continue
             if not getattr(j, 'created_at', None): out.append(unknown('hub-job', f'running job {j.id} has no start time')); continue
             jid = q(j.id)
+            tail = (getattr(j, 'labels', None) or {}).get('stage') in paidjob.ODD_ANSWER_KINDS      # its job ends by its own timeout, and a render on another machine may be waiting for it
             out.append(item('hub-job', j.id, f'Hugging Face job {j.id} RUNNING with no record in this clone', now - j.created_at.timestamp(), cfg['hub_orphan'] * 60,
-                            unstick=f'hf jobs logs {jid}; if it is stuck: hf jobs cancel {jid}'))
+                            unstick=f'hf jobs logs {jid}; it ends by itself at its timeout' if tail else f'hf jobs logs {jid}; if it is stuck: hf jobs cancel {jid}'))
     except Exception as e: out.append(unknown('hub-job', f'the hub job list could not be read ({type(e).__name__})'))
     return out
 

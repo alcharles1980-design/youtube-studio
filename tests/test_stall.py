@@ -271,6 +271,29 @@ def paid_state(d):
     finally: paidjob.state_dir = old
 
 
+def test_one_404_for_a_running_tail_job_is_not_a_gone_job():
+    """practice pass 2, P2B-2: the report called a live paid job gone and printed the command that cancelled it"""
+    class Odd:
+        def __init__(self): self.say = 404; self.cancelled = []
+        def inspect_job(self, *, job_id):
+            if self.say == 404: e = RuntimeError('404 Client Error'); e.response = type('R', (), {'status_code': 404})(); raise e
+            return type('J', (), dict(status=type('S', (), dict(stage=self.say))()))()
+        def cancel_job(self, *, job_id): self.cancelled.append(job_id)
+        def list_jobs(self, **k): return [type('J', (), dict(id='stray', labels=dict(stage='tail'), created_at=datetime.datetime.fromtimestamp(NOW - 300 * MIN, datetime.timezone.utc)))()]
+    hub = Odd()
+    with scratch() as d:
+        c = ctx(d, hf=hub); record(d, 't1', 'j1', age=5 * MIN); f = d / 'paid/t1.json'; f.write_text(json.dumps(dict(json.loads(f.read_text()), kind='tail', created=paidjob.now_utc())))
+        out = stall.check_paid(c)
+        assert not [i for i in out if 'gone' in i.get('what', '') or (i['id'] == 't1' and i.get('stalled'))], out
+        assert 'gave no answer' in str(out), out
+        stray = one(out, 'hub-job'); assert 'cancel' not in stray['unstick'], stray
+        hub.say = 'RUNNING'
+        f.write_text(json.dumps(dict(json.loads(f.read_text()), created=iso(90 * MIN))))      # past its timeout: the line says what to do
+        line = [i for i in stall.check_paid(c) if i['id'] == 't1'][0]; assert line['stalled'] and 'cancels nothing' in line['unstick'], line
+        with paid_state(d), contextlib.redirect_stdout(io.StringIO()): rc = paidjob.abandon(hub, 't1')
+        assert rc == 1 and not hub.cancelled, (rc, hub.cancelled)
+
+
 def test_paid_jobs_past_timeout_and_uncollected():
     hub = Hub({'j1': 'RUNNING', 'j2': 'RUNNING', 'j3': 'COMPLETED'},
               running=[type('J', (), dict(id='stray', created_at=datetime.datetime.fromtimestamp(NOW - 300 * MIN, datetime.timezone.utc)))()])

@@ -39,6 +39,8 @@
 - [ ] 2026-12-23 · rules.py should read rule ids from tests only in an explicit form, not any bare id in a comment -> evals/INBOX.md i468 _(ops/ci-apt-cache, unknown)_
 - [ ] 2026-12-23 · coach: agents.py review_problem should count docs/redesign/<area>.review.md as a record page, so saving a redesign approval does not undo the recorded code review -> evals/INBOX.md i473 _(ops/picture-cache, unknown)_
 - [ ] 2026-12-24 · Before recording an owner's yes about deletion or approvals, quote his words and write no wider scope than they say -> evals/INBOX.md i482 _(ops/failure-ladder, unknown)_
+- [ ] 2026-12-24 · Mutation runs need a way to run on Hugging Face: cloud_checks tests runs tracked test files only -> evals/INBOX.md i535 _(ops/tail-fast, unknown)_
+- [ ] 2026-12-24 · Keep a change's break list (the guard taken out, the test that must go red) as a file beside its tests and run all of it on the head commit before a hand-off: a break that was red three commits ago can be green now. -> evals/INBOX.md i549 _(ops/tail-fast, claude-fable-5-2)_
 - [ ] 2026-12-25 · Before any counted review: generate the guard table from the diff, never by hand -> evals/INBOX.md i556 _(ops/test-budget, unknown)_
 - [ ] 2026-12-25 · Run ship.sh --preflight-fast at hand-off time, before the counted review starts -> evals/INBOX.md i560 _(ops/test-budget, unknown)_
 - [ ] 2026-12-25 · Run ship.sh --preflight-fast at hand-off time, before the counted review starts -> evals/INBOX.md i560 _(ops/test-budget, unknown)_

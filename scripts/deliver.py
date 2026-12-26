@@ -70,19 +70,31 @@ def deliver(folder, file, name, what='', for_review='', upload=None, pre=None, d
     if for_review and len(for_review.strip()) < 15: return 2, ['deliver: --for-albert-review needs a reason of 15+ characters (checked before anything is uploaded)']
     if for_review.strip().startswith('-'): return 2, ['deliver: --for-albert-review needs a reason in words, not another option']
     mj_path = folder / 'media.json'
-    m = json.loads(mj_path.read_text())
+    import voice_check
+    try: m = voice_check.read_media(mj_path)      # the one reader of the list: a key written twice is a stop here too (this tool writes the list back, and one of the two would be dropped without a word)
+    except SystemExit as e: return 2, [f'deliver: {e}. Nothing was uploaded']
+    if not isinstance(m.get('files', {}), dict): return 2, [f'deliver: {mj_path} cannot be read as a JSON object whose "files" is an object: repair it (git checkout -- brings back the committed file). Nothing was uploaded']
     hf_folder = m.get('folder', '')
-    if not hf_folder or '<' in hf_folder: return 2, [f'deliver: media.json has no real "folder" ({hf_folder!r})']
+    if not isinstance(hf_folder, str) or not hf_folder or '<' in hf_folder: return 2, [f'deliver: media.json has no real "folder" ({hf_folder!r})']
     hf_folder = hf_folder if hf_folder.endswith('/') else hf_folder + '/'
     repo = m.get('repo_id') or DEFAULT_REPO
-    key = 'previews/' + name; remote = hf_folder + key
-    if key in m.get('files', {}) and m['files'][key].get('sha256') != sha256(file): return 2, [f'deliver: {key} is already listed with other bytes: a new cut gets a new version number in its name (full-v{{N+1}}-...), never an overwrite']
+    if not isinstance(repo, str): return 2, [f'deliver: the "repo_id" of media.json is not a dataset name ({repo!r}). Nothing was uploaded']
+    key = 'previews/' + name; remote = hf_folder + key; old = m.get('files', {}).get(key)
+    if key in m.get('files', {}) and not (isinstance(old, dict) and old.get('sha256') == sha256(file)): return 2, [f'deliver: {key} is already listed with other bytes: a new cut gets a new version number in its name (full-v{{N+1}}-...), never an overwrite']
     digest, size = sha256(file), file.stat().st_size
     if dry_run:
         return 0, [f'DRY RUN: would upload {file.name} ({size} bytes, sha256 {digest[:12]}) to {repo} {remote}, list it in media.json as {key}, ' + (f'then run pre_albert.py{" --opening" if name.startswith("opening-") else " --render"}.' if ext == '.mp4' else 'and stop (not a video: pre_albert.py is not run).') + ' Nothing was uploaded or written.']
-    upload(file, repo, remote)
-    m.setdefault('files', {})[key] = {'what': what or f'{name}: delivered {clock.day_text()}', 'sha256': digest, 'size': size}
-    mj_path.write_text(json.dumps(m, indent=2, ensure_ascii=False) + '\n')
+    try: upload(file, repo, remote)
+    except Exception as e:      # the hub is down, slow or refuses: words, never the hub library's traceback
+        status = getattr(getattr(e, 'response', None), 'status_code', None)
+        return 1, [f"deliver: the upload of {name} to {repo} {remote} did not go through ({type(e).__name__}{f', HTTP {status}' if status else ''}: {' '.join(str(e).split())[:140]}). media.json is unchanged, {name} is NOT listed and pre_albert.py was not run: "
+                   f"run the same command again when the hub answers (a file that did arrive is sent again under the same name; nothing is listed twice)."]
+    with voice_check.list_lock(mj_path, 'deliver'):      # the same lock as the narration command: neither writes the other's change away (the upload above took minutes and is not under it)
+        try: m = voice_check.read_media(mj_path); m.setdefault('files', {})[key] = {'what': what or f'{name}: delivered {clock.day_text()}', 'sha256': digest, 'size': size}      # read again: the upload took minutes and another tool may have added entries
+        except (OSError, ValueError, AttributeError, TypeError, SystemExit) as e:
+            return 1, [f'deliver: {name} is uploaded ({repo} {remote}), but {mj_path} changed meanwhile and cannot be read now ({e if isinstance(e, SystemExit) else type(e).__name__}). It is NOT listed and pre_albert.py was not run: repair media.json and run the same command again']
+        try: voice_check.write_list(mj_path, json.dumps(m, indent=2, ensure_ascii=False) + '\n')
+        except OSError as e: return 1, [f'deliver: {name} is uploaded ({repo} {remote}), but {mj_path} could not be written ({type(e).__name__}). It is NOT listed and pre_albert.py was not run: make the video folder writable and run the same command again.']
     out = [f'uploaded {name} ({size} bytes, sha256 {digest[:12]}) and listed it in {mj_path.relative_to(ROOT) if mj_path.is_relative_to(ROOT) else mj_path}']
     link = f'Hugging Face {repo} {remote}'
     if ext != '.mp4': return 0, out + [f'not a video: pre_albert.py not run. {link}']

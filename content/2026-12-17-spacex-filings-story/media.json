@@ -169,7 +169,22 @@
       "what": "SpaceX v4 repair (same pictures; copies rebuilt from a checked master), upload-1080p",
       "sha256": "5a3c12adbc32b4704b6a66a3c72d676e4a21c2bf2d120dd43f787b12a512305e",
       "size": 387074666
+    },
+    "voice/hook_mix.wav": {
+      "what": "narration (hook_mix.wav), what the renders and the cloud tail read",
+      "sha256": "ca33f6e2a5685325cf1f69858ee653fdd7a0bbe8e837aed61a67c253f0316d51",
+      "size": 6964134
+    },
+    "voice/body.wav": {
+      "what": "narration (body.wav), what the renders and the cloud tail read",
+      "sha256": "2e194bc1b87173bb9670d53a78c813c16b6fd35cb7d2a0d7f1ca7dbdbc0c717e",
+      "size": 93040162
+    },
+    "voice/hook.wav": {
+      "what": "narration (hook.wav), what the renders and the cloud tail read",
+      "sha256": "104124a782915cd275efd8630f4b53cf6d0c86675bba7b4f70dbeec5290d3ff8",
+      "size": 3482106
     }
   },
-  "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
+  "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, except for voice/*.wav (a full render stops on a narration with no sha256); pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
 }

@@ -1,5 +1,5 @@
-"""render_tail.py: everything after the body film exists: join the hook and the body, mux the master, encode the upload and phone copies, then the checks of the FINISHED file (final_check, the
-P27 number holds, pace). One function, run by render_video.py on this machine (--path local) and by the cloud tail job (pipeline/render/cloud_tail.py), so the frames, the check lines and the
+"""render_tail.py: everything after the body film exists: join the hook and the body, mux the master, encode the phone copy, the checks of the FINISHED file (final_check, the P27 number holds,
+pace), and LAST the upload copy (only publishing needs it; the first version he watches is the phone copy and the check results: 23 Dec 2026, plan P1). One function, run by render_video.py on this machine (--path local) and by the cloud tail job (pipeline/render/cloud_tail.py), so the frames, the check lines and the
 exit code are made by the same code in both places. Moved out of render_video.py on 23 Dec 2026 (stage 4 of the cloud plan)."""
 import json, os, pathlib, subprocess, sys
 HERE = pathlib.Path(__file__).resolve().parent
@@ -13,10 +13,12 @@ X264_THREADS = 8      # pinned: x264's own default follows the machine's cores (
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 
 
-def finish(video, work, hook_wav, body_wav, draft=False, py=sys.executable, prog=lambda note, n: None, have=lambda name: None, made=lambda name, path: None):
+def finish(video, work, hook_wav, body_wav, draft=False, py=sys.executable, prog=lambda note, n: None, have=lambda name: None, made=lambda name, path: None, step=lambda name: None, first=lambda rc: None):
     """WORK/parts.txt (the hook film and the body film) + the two narration files -> the outputs in WORK; -> the exit code of the checks (0 pass, 1 a check failed, 3 a check did not run).
-    have(name) -> the path of an output that an earlier run already made and checked (the cloud job's second try), else None; made(name, path): called as soon as an output is finished."""
+    have(name) -> the path of an output that an earlier run already made and checked (the cloud job's second try), else None; made(name, path): called as soon as an output is finished.
+    step(name): a part is starting. first(rc): the phone copy and every check are done and rc is the final exit code; only the upload copy is still to be made."""
     def make(name, args, inputs, **k):
+        step(name)
         got = have(name)
         if got: print(f'kept {name}: made and checked by an earlier run of this same job', flush=True); return got
         out = media_safe.make(work / name, args, inputs, **k); made(name, out); return out
@@ -35,18 +37,17 @@ def finish(video, work, hook_wav, body_wav, draft=False, py=sys.executable, prog
         mux('draft-720p.mp4', '128k', True)
         print('DRAFT done (1280x720, a look only, never to be delivered as a cut):', work / 'draft-720p.mp4'); return 0
     master = mux('master-1080p.mp4', '256k', True)      # decoded from end to end BEFORE the copies are made from it
-    kbps = int(380 * 8 * 1024 / total) - 200          # keep the upload copy under ~380 MB (chat limit 400 MB)
-    make('upload-1080p.mp4', ['-i', master, '-vf', 'hqdn3d=2:2:4:4', '-c:v', 'libx264', '-threads', X264_THREADS, '-preset', 'fast',
-        '-b:v', f'{min(kbps, 6000)}k', '-maxrate', f'{min(kbps, 6000) * 3 // 2}k', '-bufsize', f'{min(kbps, 6000) * 3}k', '-pix_fmt', 'yuv420p',
-        '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k'], [master], frames=frames)
     make('phone-720p.mp4', ['-i', master, '-vf', 'scale=1280:-2,hqdn3d=2:2:4:4', '-c:v', 'libx264', '-threads', X264_THREADS,
         '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart'], [master], frames=frames)
-    prog('copies done; final_check running', 3)
+    prog('phone copy done; final_check running', 3)
     qa = QA / 'final_check.py'
     import chunks   # chapter starts in video time, from this render's own pages (the hook comes first)
     hook_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', work / 'hook_v.mp4'], capture_output=True, text=True).stdout)
     json.dump([round(hook_s, 2)] + [round(hook_s + q['t0'], 2) for q in chunks.page_data(work / 'page.html')[1] if q.get('chapter')], open(work / 'chapters.json', 'w'))
+    made('chapters.json', work / 'chapters.json')
+    step('final_check')
     rc = subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json']).returncode
+    step('number holds')
     rc_holds = subprocess.run([py, QA / 'opening_check.py', work / 'master-1080p.mp4', '--holds-only', '--video-dir', video]).returncode   # P27: declared number holds in the hook
     if rc_holds == 3: print('NUMBER HOLDS NOT RUN on the finished render (heavy lock or disk floor): do not deliver until `opening_check.py --holds-only` has run.')
     rc = rc or rc_holds
@@ -57,10 +58,16 @@ def finish(video, work, hook_wav, body_wav, draft=False, py=sys.executable, prog
     try: _end = max(float(r_['t0']) + float(r_['dur']) for r_ in json.load(open(video / 'voice/sentences.json'))) + 0.3
     except (OSError, ValueError, KeyError): pass
     import pace_probe
+    step('pace')
     _fail, _txt = pace_probe.finished_pace(work / 'phone-720p.mp4', hook_s, _end); print(_txt)
     if _fail is None: print('PACE NOT RUN on the finished render (heavy lock or disk floor): do not deliver until `pace_probe.py finished` has run.'); rc = rc or 3
     if _fail: print('PACE FAIL on the finished render (PILOT_LESSONS 163): still stretches over the limit, see above; do not deliver. Fix visuals/, film the paragraph with shoot.py --probe 6 --range, check with pace_check, render again.'); rc = rc or 1
     sys.stdout.flush()
+    first(rc)      # the first version is complete: the upload copy changes no check
+    kbps = int(380 * 8 * 1024 / total) - 200          # keep the upload copy under ~380 MB (chat limit 400 MB)
+    make('upload-1080p.mp4', ['-i', master, '-vf', 'hqdn3d=2:2:4:4', '-c:v', 'libx264', '-threads', X264_THREADS, '-preset', 'fast',
+        '-b:v', f'{min(kbps, 6000)}k', '-maxrate', f'{min(kbps, 6000) * 3 // 2}k', '-bufsize', f'{min(kbps, 6000) * 3}k', '-pix_fmt', 'yuv420p',
+        '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k'], [master], frames=frames)
     return rc
 
 

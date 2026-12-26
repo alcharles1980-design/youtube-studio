@@ -87,7 +87,9 @@ def film_sample(video, work, a_s, z_s, out):
                         '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', str(out)], check=True)
         silent.unlink()
     else: silent.replace(out)
-    return True, f'{a / FPS:.1f}-{z / FPS:.1f} s of the body ({(z - a) / FPS:.0f} s)' + ('' if wav else '; NO body narration on disk: the sample is silent')
+    other = voice_check.not_the_listed(video, wav) if wav else None
+    if other: print(f'WARN body: {other}', flush=True)
+    return True, f'{a / FPS:.1f}-{z / FPS:.1f} s of the body ({(z - a) / FPS:.0f} s)' + ('' if wav else '; NO body narration on disk: the sample is silent') + (f'; WARN body: {other}' if other else '')
 
 
 def write_note(video, work, pack, sheets, nstills, sample_ok, sample_note, window):

@@ -38,6 +38,8 @@ with tempfile.TemporaryDirectory() as d:
     json.dump([dict(p=0, t0=0, dur=4.0), dict(p=0, t0=4.0, dur=6.2)], open(w / 'voice/hook_sentences.json', 'w'))
     json.dump([dict(p=1, t0=0, dur=20.2)], open(w / 'voice/body_sentences.json', 'w'))
     json.dump({'durs': [4.0, 6.2]}, open(w / 'voice/hook_durs.json', 'w'))
+    ok, lines = vc.check(w, None, 'render'); expect(not ok and sum('listed nowhere' in l for l in lines) == 2, f'a narration media.json does not list went into a full render: {lines}')
+    json.dump({'files': {f'voice/{n}': {'sha256': vc.sha256(w / 'voice' / n)} for n in ('hook.wav', 'body.wav')}}, open(w / 'media.json', 'w'))      # a full render takes listed bytes only
     ok, lines = vc.check(w, None, 'render'); expect(ok, f'a matching narration failed: {lines}')
     json.dump([dict(p=1, t0=0, dur=34.6)], open(w / 'voice/body_sentences.json', 'w'))    # the pilot's case: the wav is 14 s shorter than its timings
     ok, lines = vc.check(w, None, 'render'); expect(not ok and any('body' in l and '-14.6' in l for l in lines), f'a 14.6 s drift was not caught: {lines}')
