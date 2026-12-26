@@ -204,6 +204,16 @@ def test_off_switch():
     R = Repo(); R.engine(paid_jobs='off'); rc, out = R.voice(YS_PAID_JOBS='on'); expect(rc != 0 and not R.jobs(), 'the environment switched paid jobs ON over ops/engine.json')
 
 
+def test_which_answers_of_the_hub_say_no_job_was_made():
+    sys.path.insert(0, str(ROOT / 'pipeline'))
+    import paidjob
+    class E(Exception):
+        def __init__(self, status): self.response = None if status is None else types.SimpleNamespace(status_code=status)
+    for status, no_job in ((400, True), (401, True), (402, True), (403, True), (422, True), (429, True), (404, False), (408, False), (409, False), (500, False), (502, False), (503, False), (504, False), (None, False)):
+        expect(paidjob.refused(E(status)) is no_job, f'HTTP {status}: a refusal {no_job}')
+    expect(paidjob.refused(type('BadRequestError', (Exception,), {})()), 'the hub library\'s bad request')
+
+
 def test_a_refused_job_closes_at_zero():
     for k in LAUNCHERS:
         R = Repo(); rc, out = getattr(R, k)(FAKE_REFUSE='1')
