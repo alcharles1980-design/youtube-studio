@@ -241,8 +241,10 @@ def main():
     res['pack'] = sorted(p.relative_to(work).as_posix() for p in (work / 'pack').rglob('*') if p.is_file())      # this run's files: the dataset folder may also hold an earlier run's
     res.update(steps=run.steps, ok=not res['error'] and bool(run.steps) and all(s['ok'] for s in run.steps), seconds=round(time.time() - t0, 1))
     run.log.close(); (work / 'result.json').write_text(json.dumps(res, indent=1))
-    upload(spec, work, token)
-    print('RESULT UPLOADED', 'PASS' if res['ok'] else 'FAIL', flush=True)
+    try:
+        upload(spec, work, token)
+        print('RESULT UPLOADED', 'PASS' if res['ok'] else 'FAIL', flush=True)
+    finally: print(f"YS-END {spec['tag']}", flush=True)      # the log's end line, result sent or not: cloud_checks.job_log takes a log without it as not known to be whole
 
 
 def upload(spec, work, token):

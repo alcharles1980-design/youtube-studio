@@ -498,6 +498,40 @@ def test_again_waits_for_a_launch_that_failed_and_names_no_end_when_nothing_is_l
     expect(code == 2 and later(H)[-1][0] == 'repeat-r3-1of1' and 'result pending' in out and 'NO VERDICT after' not in out, f'the last try is only pending: nothing is left to pay for, so no "after 3 more tries, fix the cause" line: {code} {later(H)} {out}')
 
 
+def test_the_price_is_read_when_a_job_is_launched():
+    """pass 2, A1: what a job costs is asked at LAUNCH, for every kind of job; a price seen at planning (the hub's list, or the fallback table while the list was down) is never
+    the price of a later launch, of the cap or of the booked estimate."""
+    def planned_then(price_then, price_now_, stale=None):
+        H = Hub(**GOOD); H.price = price_then
+        def refuse(*a, **k): raise cc.NoVerdict('REFUSED: the test line is used up. Nothing was launched.')
+        with patched(H, launch_job=refuse): code, out = H.gate()
+        expect(code == 2 and H.asked == [], f'planned, nothing launched: {code} {H.asked}')
+        if stale is not None:      # a record written before this fix kept a price with each job
+            with H.on():
+                rec = g.read_record(H.sha)
+                for j in rec['jobs']['d']: j.update(price_h=stale, est=stale)
+                paidjob.atomic(g.record_of(H.sha), json.dumps(rec))
+        H.price = price_now_; code, out = H.gate(); return H, code, out
+    for why, then, now_, stale in (('planned and refused, then the price changed', 0.0005, 0.001, None), ('planned with the fallback table while the hub list was down', cc.PRICE_MIN['cpu-upgrade'], 0.002, None),
+                                   ('an older record that kept a price', 0.0005, 0.001, 0.00001)):
+        H, code, out = planned_then(then, now_, stale); got = {a['check']: a['price_h'] for a in H.asked if a['check'].startswith('repeat')}
+        expect(code == 0 and got and all(abs(v - now_ * 60) < 1e-9 for v in got.values()), f'repeat, {why}: launched at the price of the launch ({now_ * 60} an hour): {code} {got} {out[-300:]}')
+        est = {a['check']: a['est'] for a in H.asked if a['check'].startswith('repeat')}; expect(all(abs(v - round(cc.EXPECTED_MIN['repeat'] * now_, 4)) < 1e-9 for v in est.values()), f'repeat, {why}: and the estimate booked is at that price: {est}')
+    H, code, out = planned_then(0.0005, 0.03)
+    expect(code == 2 and not [a for a in H.asked if a['check'].startswith('repeat')] and 'REFUSED' in out and 'over the $0.50' in out, f'repeat, the price rose past the cap after planning: refused at the launch, nothing launched: {code} {[a["check"] for a in H.asked]} {out[-400:]}')
+    # the suite: cloud_checks.launch_shards asks the price itself at every call, whatever the recorded jobs hold
+    asked = []; jobs = [dict(check='suite-1of2', part={}, key_part={}, mode='suite', price_h=0.00001, est=0.00001, timeout=2700), dict(check='suite-2of2', part={}, key_part={}, mode='shard', price_h=0.00001, est=0.00001, timeout=2700)]
+    o = types.SimpleNamespace(jobs=jobs, shards=0, timeout=0, flavor='cpu-upgrade', source='S')
+    for now_, launched in ((0.001, 2), (0.002, 2), (0.03, 0)):
+        asked.clear()
+        with patched(cc, price_min=lambda api, flavor: now_, files_at=lambda sha: ['tests/test_a.py'], launch_job=lambda api, o, sha, video, check, part, key_part, mode, image, source, price_h, est, *a, **k: asked.append((price_h, est)) or dict(tag=check)), contextlib.redirect_stdout(io.StringIO()):
+            try: cc.launch_shards(None, o, 'a' * 40, 'b', 'u')
+            except cc.NoVerdict as e: expect(launched == 0 and 'REFUSED' in str(e), f'suite, price {now_}: {e}')
+        expect(len(asked) == launched and all(abs(p - now_ * 60) < 1e-9 for p, _ in asked), f'suite, price now {now_} a minute: {launched} launches at that price, never the recorded one: {asked}')
+    down = types.SimpleNamespace(list_jobs_hardware=lambda: (_ for _ in ()).throw(OSError('down'))); up = types.SimpleNamespace(list_jobs_hardware=lambda: [types.SimpleNamespace(name='cpu-upgrade', unit_label='minute', unit_cost_usd=0.002)])
+    expect(cc.cost_of(down, 'repeat', 'cpu-upgrade', 3600)[0] == round(cc.PRICE_MIN['cpu-upgrade'] * 60, 5) and cc.cost_of(up, 'repeat', 'cpu-upgrade', 3600)[0] == 0.12, 'the fallback table is used only for the call in which the hub list is down, and kept nowhere')
+
+
 def test_launch_errors_are_remembered_or_retried():
     for label, exc, times in (('a refusal', cc.NoVerdict('no token'), 1), ('a lost reply', ConnectionError('lost'), 2)):
         H = Hub(**dict(GOOD, **{'repeat-1of2': 'running'})); tries = []

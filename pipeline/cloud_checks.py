@@ -44,7 +44,7 @@ class NoVerdict(Exception):
 
 class Pending(NoVerdict):
     """the job ended and its answer cannot be read now: look again later, never launch or pay again"""
-    def __init__(self, said, log=None): super().__init__(said); self.log = log
+    def __init__(self, said, log=None, why=''): super().__init__(said); self.log, self.why = log, why      # why: the short reason, when it is not the download of the result
 
 
 class Lost(NoVerdict):
@@ -336,7 +336,9 @@ def wait(api, rec, seconds):
 
 
 def _missing(e):
-    return type(e).__name__ in ('EntryNotFoundError', 'RemoteEntryNotFoundError') or getattr(getattr(e, 'response', None), 'status_code', 0) == 404
+    """the FILE is known not to be in a dataset that could be read: the hub's entry-not-found error (or a class made from it). Any other error, also a 404 for the whole dataset
+    (gone, or a token that cannot read it), means "cannot be fetched now": pending, never "the job left no result"."""
+    return any(c.__name__ in ('EntryNotFoundError', 'RemoteEntryNotFoundError') for c in type(e).__mro__)
 
 
 # ---------- what a job's end means: ONE place, used by the suite, the test files and the cloud gate ----------
@@ -374,6 +376,7 @@ def outcome(stage, result, log, tag='', recorded=()):
         if bad: return o('NONE', f"{bad[0]['name']}: {bad[0].get('none') or 'stopped, no verdict'}")
         return o('PASS') if result.get('ok') else o('NONE', 'the result is not ok and names no red test')
     if log is None: return o('PENDING', 'it left no readable result and its job log cannot be read')
+    if isinstance(log, Cut): return o('PENDING', 'it left no readable result and its job log is not known to be whole yet (it has no end line)')
     what = 'it left no result' if result is None else 'it left ' + UNREADABLE
     if not log: return o('NONE', what + '; the job log is unclear: it is empty')
     if any(re.fullmatch(r'\((exit -?[1-9][0-9]*|STOPPED after [^)]*)\)', str(l).strip()) for l in log):
@@ -386,10 +389,33 @@ def red_line(x):
     return '; '.join(f"{name}: {(failing or [f'exit {rc}'])[-1][:160]}" for name, rc, failing in x.red[:3]) + (f'; and {len(x.red) - 3} more' if len(x.red) > 3 else '')
 
 
+END = 'YS-END'      # the job program's last line: f'{END} <run tag>' (pipeline/cloudjobs/run_check.py)
+AGREE_S = 30      # a log with no end line counts as whole when a read at least this much later is the same
+
+
+class Cut(list):
+    """job log lines that are not known to be the WHOLE log: a red line in them is a red test, the absence of one says nothing"""
+
+
 def job_log(api, rec):
-    """-> the job log's lines, or None when it cannot be read"""
-    try: return [str(l).rstrip() for l in api.fetch_job_logs(job_id=rec['job_id'])]
-    except Exception: return None
+    """-> the lines of the job log when it is known to be WHOLE; Cut(lines) when it is not known to be (look again later); None when it cannot be read now.
+    The hub's log call returns what has arrived and raises nothing when the stream pauses, so a read alone proves nothing. Whole means one of:
+      - the job's own end line is in it (the job reached the end of its program, with or without a result);
+      - a job that never reached that line (killed, stopped at its deadline, cancelled, a job from before the end line): a read at least AGREE_S seconds after an earlier one
+        gives the same lines (kept under WORK/cloud_checks/log_seen/, so normally the next call of the same command confirms it);
+      - there is nothing to read, for good: the run never had a job on the hub (a launch abandoned before a job was seen), or the hub answers 404 for it. Then [] is the log."""
+    if not rec.get('job_id'): return []
+    try: lines = [str(l).rstrip() for l in api.fetch_job_logs(job_id=rec['job_id'])]
+    except Exception as e: return [] if paidjob._is_404(e) else None
+    if f"{END} {rec['tag']}" in lines: return lines
+    seen = ROOT / 'WORK/cloud_checks/log_seen' / f"{rec['tag']}.json"; mark = hashlib.sha256('\n'.join(lines).encode()).hexdigest(); now = time.time()
+    try: was = json.loads(seen.read_text())
+    except (OSError, ValueError): was = None
+    if isinstance(was, dict) and was.get('mark') == mark:
+        if now - was.get('at', now) >= AGREE_S: return lines
+        return Cut(lines)
+    seen.parent.mkdir(parents=True, exist_ok=True); paidjob.atomic(seen, json.dumps(dict(mark=mark, at=now, lines=len(lines))))
+    return Cut(lines)
 
 
 def judge(api, rec, check, sha):
@@ -397,7 +423,9 @@ def judge(api, rec, check, sha):
     stage = 'COMPLETED'      # it has ended: outcome() asks only whether it has
     try:
         res, folder = collect(api, rec, check, sha); x = outcome(stage, res, None); x.folder = folder
-    except Pending as e: x = outcome(stage, UNFETCHED, e.log, rec['tag']); x.said = str(e)
+    except Pending as e:
+        x = outcome(stage, UNFETCHED, e.log, rec['tag']); x.said = str(e)
+        if x.state == 'PENDING' and e.why: x.why = e.why
     except Lost as e: x = outcome(stage, e.result, e.log, rec['tag']); x.said = str(e)
     except NoVerdict as e: x = outcome(stage, None, [], rec['tag']); x.said = str(e)
     return x
@@ -461,7 +489,9 @@ def collect(api, rec, check, sha):
         return res, base / d
     if rec['state'] == 'open' and rec['stage'] == 'COMPLETED': paidjob.done(rec, False, 'the job completed but left no result')
     lines = job_log(api, rec)
-    if lines is None: raise Pending(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result and its job log cannot be read now: run the same command again (nothing is launched)")
+    if isinstance(lines, Cut): raise Pending(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result and its job log is not known to be whole yet (no end line in it): run the same command again in half a minute (nothing is launched)", lines, 'it left no result and its job log is not known to be whole yet')
+    if lines is None: raise Pending(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result and its job log cannot be read now: run the same command again (nothing is launched)", None, 'it left no result and its job log cannot be read now')
+    if not rec.get('job_id'): raise Lost(f"run {rec['tag']} never had a job on the hub (its launch was abandoned): there is no result and no log to wait for. Add --again to launch a new one.", lines, res)
     raise Lost(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result. Last job log lines:\n  " + '\n  '.join(lines[-30:]) + '\nFix the cause, then add --again to launch a new one.', lines, res)
 
 

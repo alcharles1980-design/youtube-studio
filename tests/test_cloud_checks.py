@@ -1,12 +1,16 @@
 """pipeline/cloud_checks.py (heavy checks on a Hugging Face CPU job) and pipeline/cloudjobs/run_check.py (the program in the job). FAKE HUB ONLY: the tool runs as its real command
 line in a scratch git repo with its own origin, with a stand-in `huggingface_hub` first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent.
 Run: python3 tests/test_cloud_checks.py"""
-import atexit, csv, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, csv, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 FAKE = r'''
 import json, os, pathlib, types
 D = pathlib.Path(os.environ['FAKE_HUB'])
+class Http404(Exception):      # what the hub raises for a job it no longer has: decided by the status code, never by the words
+    response = types.SimpleNamespace(status_code=404)
+
+
 def _load(n, d):
     f = D / n
     return json.loads(f.read_text()) if f.exists() else d
@@ -26,7 +30,7 @@ class HfApi:
     def inspect_job(self, *, job_id):
         for j in _load('jobs.json', []):
             if j['id'] == job_id: return _job(j)
-        raise KeyError('404')
+        raise Http404('404')
     def fetch_job_logs(self, *, job_id): return ['the container ran out of memory']
     def list_jobs_hardware(self):
         v = _word('price', '')
@@ -140,7 +144,10 @@ def test_result_parsing():
     rc, out = R.tests('--again'); expect(rc == 2 and len(R.jobs()) == 1 and 'nothing is launched' in out, f'a finished job whose result cannot be fetched is not paid again: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
     R.set('result', 'pass'); rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'and the next call fetches it: rc {rc}')
     R = Repo(); R.set('stage', 'ERROR'); R.set('result', 'none'); rc, out = R.tests()
-    expect(rc == 2 and 'ran out of memory' in out, f'a dead job shows its log tail: rc {rc}: {out[-500:]}')
+    expect(rc == 2 and 'not known to be whole' in out and 'nothing is launched' in out, f'a dead job, first look: its log has no end line, so it is not yet taken as whole: rc {rc}: {out[-500:]}')
+    rc, out = R.tests('--again'); expect(rc == 2 and len(R.jobs()) == 1, f'and --again pays for nothing while that is open: rc {rc}, {len(R.jobs())} jobs')
+    for f in (R.r / 'WORK/cloud_checks/log_seen').glob('*.json'): f.write_text(json.dumps(dict(json.loads(f.read_text()), at=time.time() - 60)))      # a minute later
+    rc, out = R.tests(); expect(rc == 2 and 'ran out of memory' in out and '--again' in out, f'the same log a minute later: whole; a dead job shows its log tail: rc {rc}: {out[-500:]}')
     rc, out = R.tests(); expect(rc == 2 and len(R.jobs()) == 1, f'a dead job is not relaunched by itself: rc {rc}, {len(R.jobs())} jobs')
     rc, out = R.tests('--again'); expect(len(R.jobs()) == 2, '--again relaunches it')
     R = Repo(); R.set('result', 'none'); rc, out = R.tests(); rc2, out = R.tests(); expect(rc == 2 and rc2 == 2 and len(R.jobs()) == 1, f'completed with no result: {rc} {rc2}, {len(R.jobs())} jobs')

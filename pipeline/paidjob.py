@@ -75,7 +75,9 @@ def running_minutes(j):
     return round(s / 60, 2) if s is not None else None
 
 
-def _is_404(e): return '404' in str(e) or getattr(getattr(e, 'response', None), 'status_code', 0) == 404
+def _is_404(e):
+    """the hub answered 404: decided by the HTTP status of the error, never by its words (a url, a job id or a request id in the message of a 503 can hold '404')"""
+    return getattr(getattr(e, 'response', None), 'status_code', 0) == 404
 
 
 def inspect_stage(api, jid):

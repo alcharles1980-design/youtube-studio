@@ -109,9 +109,10 @@ def remember(ctx, letter, found):
 
 # ---------- the jobs of one part ----------
 def job_of(api, ctx, check, mode, part, key_part, timeout, round_=0):
-    """one job as the record keeps it, its key worked out once"""
-    price_h, est, _ = cc.cost_of(api, mode, ctx['flavor'], timeout)
-    return dict(check=check, mode=mode, part=part, key_part=key_part, flavor=ctx['flavor'], timeout=timeout, price_h=price_h, est=est, round=round_, image=ctx['image'], boot=ctx['boot'],
+    """one job as the record keeps it, its key worked out once. NO price is kept: what a job costs is read when it is launched (price_now), never when it was planned (the
+    hub's price list may have been down then, or the price may have changed before a launch that was refused the first time)"""
+    cc.cost_of(api, mode, ctx['flavor'], timeout)      # refused now: a flavor nobody knows, a timeout out of range, one job over the cap at today's price
+    return dict(check=check, mode=mode, part=part, key_part=key_part, flavor=ctx['flavor'], timeout=timeout, round=round_, image=ctx['image'], boot=ctx['boot'],
                 key=paidjob.key_of(cc.KIND, ctx['sha'], check, key_part, ctx['image'], ctx['source'], ctx['boot']))
 
 
@@ -123,9 +124,17 @@ def repeat_jobs(api, ctx, files, round_):
     return out
 
 
+def price_now(api, ctx, j):
+    """-> (price an hour, estimate) for the launch of job j, read NOW. A job of this run that already exists keeps the price its record was launched at (it is adopted, not paid)."""
+    have = [r for r in paidjob.records(cc.KIND, cc.REPO_VIDEO) if f"{ctx['sha'][:12]}:{j['check']}" in r['items'] and r.get('key') == j['key'] and r.get('job_id') and r.get('price_h') is not None]
+    if have: return have[-1]['price_h'], have[-1].get('est') or 0
+    price_h, est, _ = cc.cost_of(api, j['mode'], j['flavor'], j['timeout'])
+    return price_h, est
+
+
 def afford(api, letter, jobs):
     """refused before the first launch when the worst case of these jobs is over what a part may cost"""
-    worst = sum(j['timeout'] / 3600 * j['price_h'] for j in jobs)
+    worst = sum(j['timeout'] / 60 * (cc.price_min(api, j['flavor']) or 0) for j in jobs)      # at the price of this moment; a flavor with no price is refused job by job (price_now)
     if worst > cc.JOB_CAP_USD: raise cc.NoVerdict(f'REFUSED: worst case ${worst:.2f} for {len(jobs)} {jobs[0]["mode"]} jobs is over the ${cc.JOB_CAP_USD:.2f} a part may cost. No job of this part was launched.')
 
 
@@ -142,8 +151,9 @@ def launch(api, ctx, letter, jobs):
     afford(api, letter, todo)
     for j in todo:
         try:
+            price_h, est = price_now(api, ctx, j)
             ctx['recs'][j['check']] = cc.launch_job(api, types.SimpleNamespace(flavor=j['flavor'], again=False), ctx['sha'], cc.REPO_VIDEO, j['check'], j['part'], j['key_part'], j['mode'], j['image'],
-                                                    ctx['source'], j['price_h'], j['est'], j['timeout'], ctx['branch'], ctx['url'], key=j['key'], boot=j['boot'])
+                                                    ctx['source'], price_h, est, j['timeout'], ctx['branch'], ctx['url'], key=j['key'], boot=j['boot'])
         except (cc.NoVerdict, paidjob.Stop) as e:
             ctx['refused'][letter] = why = f"{j['check']} and any job after it: {said(e)[:600]}"
             drop = {x['check'] for x in todo if x['round'] and not any(r.get('stage') != 'NEVER_LAUNCHED' for r in mine(ctx['sha'], x['check']))}

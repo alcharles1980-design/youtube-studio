@@ -38,8 +38,19 @@ One function decides it, `cloud_checks.outcome()`, for the suite and the ten run
 | a red test anywhere: in the result, in the job log, or recorded earlier | **red**: stays red | never |
 | the job still runs | running | never |
 | its `result.json` was written over by another run of the same check (another key) | read from the run's own copy, `runs/<run tag>.json`; then as any result | never |
-| its result (or, with no result, its job log) cannot be fetched now | **pending**: run the same command again | never |
+| its result cannot be fetched now (any error but the hub's "no such file": a 5xx, a 404 for the whole dataset), or it left no result and its job log cannot be read now, or that log is not known to be WHOLE yet | **pending**: run the same command again | never |
+| it left no result and there is nothing more to wait for: the run never had a job on the hub (a launch abandoned with `paidjob.py abandon`), or the hub answers HTTP 404 for the job | **no verdict** | yes |
 | a readable result, every step green | pass | never |
 | setup failed (clone, apt, pip, `repo_ci.sh`'s setup), the job stopped at its deadline, was killed (out of memory), cancelled or died; no result and no red line in the log | **no verdict**, never a red test; the message says when the log is unclear | yes, those jobs only |
 
 The job prints a `YS-RED <run tag> ...` line for every red step, which is how a red run is still seen when the result never arrives. A job killed in the middle of the repo check has printed nothing about its tests: no verdict.
+
+
+## When a job log counts (pass 2, 26 Dec 2026)
+The hub's log call returns the lines that have arrived and raises nothing when the stream pauses, so one read proves nothing. A red line in any read is a red test, at once. "No red line" counts only in a WHOLE log:
+- the job's own last line `YS-END <run tag>` is in it (the job program prints it whether or not the result was sent); or
+- for a job that never got there (killed, stopped at its deadline, cancelled, launched before 26 Dec 2026): a read at least 30 seconds after an earlier one gives the same lines (`WORK/cloud_checks/log_seen/` keeps the earlier one), so the next call of the same command normally settles it.
+Until then the job is pending and `--again` launches nothing for it.
+
+## Prices (pass 2)
+The run record keeps no price. Each launch asks the hub's price list then (the table in `cloud_checks.py` only while the list cannot be reached, for that call only); the $0.50 limits, the money guard and the ESTIMATE row use that figure. A job that already exists is adopted at the price in its own record. A job is "gone" only on HTTP status 404 from the hub, never on the words of an error.

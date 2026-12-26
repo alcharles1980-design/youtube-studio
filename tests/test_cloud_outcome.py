@@ -10,7 +10,10 @@ from test_cloud_gate import Hub, ten, steps
 def red_line(tag, name='tests/test_mod.py #3', rc=1, say='AssertionError: the flake'): return f'YS-RED {tag} ' + json.dumps([name, rc, [say]])
 
 
-class NotThere(Exception):
+class EntryNotFoundError(Exception): pass      # the hub's own name for "no such file in a dataset that was read"
+
+
+class NotThere(EntryNotFoundError):
     response = types.SimpleNamespace(status_code=404)
 
 
@@ -22,16 +25,16 @@ class Real(Hub):
         self.api = types.SimpleNamespace(list_jobs=lambda labels=None: [], fetch_job_logs=self.log)
 
     def log(self, job_id):
-        l = self.logs.get(job_id.removeprefix('job-'), ['the container ran out of memory'])
+        check = job_id.removeprefix('job-'); l = self.logs.get(check, ['the upload of the result was refused', f'YS-END run-{check}'])      # by default the job reached its end line: its log is whole
         if isinstance(l, Exception): raise l
         return l
 
     def launch_job(self, api, o, sha, video, check, *a, **k):
         super().launch_job(api, o, sha, video, check, *a, **k)
         if o.again and check in self.after: self.results[check] = self.after[check]
-        return dict(tag='run-' + check, job_id='job-' + check, state='closed', stage=self.stage.get(check, 'COMPLETED'))
+        return dict(tag='run-' + check, job_id=None if check in self.no_job else 'job-' + check, state='closed', stage=self.stage.get(check, 'COMPLETED'))
 
-    after = {}
+    after = {}; no_job = ()
 
     def download(self, repo, path, repo_type=None, local_dir=None):
         _, sha, check, name = path.split('/'); r = self.results.get(check)
@@ -128,6 +131,59 @@ def test_a_red_run_seen_in_a_job_log_stays():
     expect(code == 3, f'still running: {out}')
     H.results.update(good()); code, out = H.gate()
     expect(code == 1 and 'tests/test_a.py' in out, f'a red shard seen while another ran is recorded: {code} {out}')
+
+
+def test_a_log_counts_only_when_it_is_whole():
+    """pass 2, C2: the hub's log call returns what has arrived and raises nothing when the stream pauses. A log with no end line is not known to be whole: its red lines count,
+    the absence of one does not, and nothing is paid for until a later read agrees (or the end line arrives)."""
+    base = fx.tmp('ys_gate_'); now = [1000.0]; reads = []
+    api = types.SimpleNamespace(fetch_job_logs=lambda job_id: reads[-1])
+    rec = dict(tag='T', job_id='j', stage='ERROR', state='closed')
+    with patched(cc, ROOT=base), patched(cc.time, time=lambda: now[0]):
+        table = ((['a', 'YS-END T'], 0, list, 'the end line: whole at once'), (['a'], 0, cc.Cut, 'no end line, first read: not known whole'), (['a'], 29, cc.Cut, 'the same lines too soon after'),
+                 (['a'], 31, list, 'the same lines half a minute later: whole'), (['a', 'b'], 40, cc.Cut, 'more lines than before: the earlier read was cut, start again'),
+                 (['a', 'b'], 80, list, 'and the same again later: whole'), (['a', 'YS-END OTHER'], 0, cc.Cut, 'another run\'s end line is none'), (['a', '  YS-END T'], 0, cc.Cut, 'an end line inside a test\'s output is none'))
+        for lines, later, kind, why in table:
+            now[0] += later; reads.append(lines); got = cc.job_log(api, rec); expect(type(got) is kind and list(got) == lines, f'whole log: {why}: {type(got).__name__} {got}')
+        def boom(job_id): raise OSError('503 for /jobs/x404y, request id 404404')
+        expect(cc.job_log(types.SimpleNamespace(fetch_job_logs=boom), rec) is None, 'a log that cannot be read now, whatever its message holds: None (pending)')
+        def gone(job_id): raise NotThere('gone')
+        expect(cc.job_log(types.SimpleNamespace(fetch_job_logs=gone), rec) == [] and type(cc.job_log(types.SimpleNamespace(fetch_job_logs=gone), rec)) is list, 'the hub answers 404 for the job: nothing to read, for good: an empty whole log')
+        expect(cc.job_log(types.SimpleNamespace(), dict(tag='N', job_id=None, stage='UNSEEN_LAUNCH', state='closed')) == [], 'a run that never had a job: nothing to read, for good, and the hub is not asked')
+    red = red_line('T')
+    for log, want in ((cc.Cut(['x']), 'PENDING'), (cc.Cut([]), 'PENDING'), (cc.Cut(['x', red]), 'RED'), (['x'], 'NONE'), (['x', red], 'RED')):
+        for result in (None, cc.UNREADABLE):
+            x = cc.outcome('ERROR', result, log, 'T'); expect(x.state == want, f'outcome of a {type(log).__name__} log {log} with result {result}: {x.state}, not {want}')
+    # the gate: a red repeat job that lost its result, read while the stream pauses: pending, never "broke"; --again pays nothing; the whole log then says red, for good
+    check = 'repeat-1of2'; whole = ['noise', red_line('run-' + check, 'tests/test_mod.py #3', 1, 'AssertionError: the flake'), 'YS-END run-' + check]
+    H = real(**{check: 'lost'}); H.stage[check] = 'ERROR'; H.logs[check] = whole[:1]; H.after = {check: good()[check]}
+    code, out = H.gate(); H.asked.clear(); code2, out2 = H.gate('--again')
+    expect(code == code2 == 2 and again(H) == [] and 'not known to be whole' in out and 'without --again' in out2, f'a cut log: pending, and --again launches nothing: {code} {code2} {again(H)} {out2}')
+    H.logs[check] = whole; code, out = H.gate(); H.asked.clear(); H.results[check] = good()[check]; code2, out2 = H.gate('--again')
+    expect(code == code2 == 1 and 'the flake' in out and again(H) == [], f'the whole log shows the red run: FAIL, and it stays: {code} {code2} {again(H)} {out2}')
+
+
+def test_every_state_of_a_run_has_one_answer():
+    """pass 2, C1: record state x (plain, --again) -> exactly one of wait / collect / relaunch allowed (only with --again) / final. Nothing stays 'pending' for good."""
+    ok = good()['repeat-1of2']; end = lambda c: ['x', 'YS-END run-' + c]
+    #        name                              result      stage            job id  log                       plain -> (exit, launched again)   --again -> (exit, launched again)
+    rows = (('still running',                  'running',  'RUNNING',       True,   None,                     (3, False),                        (3, False)),
+            ('ended, a green result',          ok,         'COMPLETED',     True,   None,                     (0, False),                        (0, False)),
+            ('ended, a red result',            dict(steps=steps('tests/test_mod.py', [True, False])), 'COMPLETED', True, None, (1, False),       (1, False)),
+            ('ended, result not fetchable',    'down',     'COMPLETED',     True,   None,                     (2, False),                        (2, False)),
+            ('ended, no result, whole log',    'lost',     'ERROR',         True,   'end',                    (2, False),                        (0, True)),
+            ('ended, no result, cut log',      'lost',     'ERROR',         True,   ['x'],                    (2, False),                        (2, False)),
+            ('ended, no result, log unreadable', 'lost',   'ERROR',         True,   OSError('503'),           (2, False),                        (2, False)),
+            ('gone from the hub (404)',        'lost',     'DELETED',       True,   NotThere('gone'),         (2, False),                        (0, True)),
+            ('abandoned before a job was seen', 'lost',    'UNSEEN_LAUNCH', False,  OSError('never asked'),   (2, False),                        (0, True)))
+    for name, result, stage, has_job, log, plain, again_ in rows:
+        for flag, (want, relaunch) in (((), plain), (('--again',), again_)):
+            H = real(**{'repeat-1of2': result}); H.stage['repeat-1of2'] = stage; H.no_job = set() if has_job else {'repeat-1of2'}; H.results['repeat-r1-1of1'] = ok
+            if log is not None: H.logs['repeat-1of2'] = end('repeat-1of2') if log == 'end' else log
+            H.gate(); H.asked.clear(); code, out = H.gate(*flag)
+            expect(code == want and bool(again(H)) == relaunch, f'state "{name}" {flag or "plain"}: exit {code} (want {want}), launched again {again(H)} (want {relaunch}): {out[-400:]}')
+            if want == 2 and not again_[1]: expect('nothing is launched' in out or 'without --again' in out, f'state "{name}": a pending answer says to run the same command again: {out[-300:]}')
+            if want == 2 and again_[1] and not flag: expect('--again' in out and 'result pending' not in out, f'state "{name}": no verdict for good says --again, never pending: {out[-400:]}')
 
 
 def test_again_never_pays_twice_in_one_call():
@@ -242,9 +298,9 @@ def test_the_small_parts_of_an_outcome():
     expect(cc.log_reds(['YS-RED T 5'], 'T')[0][0].startswith('a red step') and cc.log_reds(['YS-RED  ["a", 1, []]'], '') == [] and cc.log_reds(['x'], 'T') == [] and cc.log_reds(None, 'T') == [], 'red lines: a cut one counts; no tag and no mark give nothing')
     expect(cc.red_line(types.SimpleNamespace(red=[('a', 1, []), ('b', 2, ['why'])])) == 'a: exit 1; b: why', 'a red line without failing lines says the exit code')
     four = cc.red_line(types.SimpleNamespace(red=[(n, 1, []) for n in 'abcd'])); expect(four.endswith('c: exit 1; and 1 more'), f'a long list says how many more: {four}')
-    api = types.SimpleNamespace(fetch_job_logs=lambda job_id: ['a  \n'])
+    api = types.SimpleNamespace(fetch_job_logs=lambda job_id: ['a  \n', 'YS-END t\n'])
     def down(job_id): raise OSError('x')
-    expect(cc.job_log(api, dict(job_id='j')) == ['a'] and cc.job_log(types.SimpleNamespace(fetch_job_logs=down), dict(job_id='j')) is None, 'the job log: lines, or None when it cannot be read')
+    expect(cc.job_log(api, dict(job_id='j', tag='t')) == ['a', 'YS-END t'] and cc.job_log(types.SimpleNamespace(fetch_job_logs=down), dict(job_id='j')) is None, 'the job log: lines, or None when it cannot be read')
     with patched(cc, collect=lambda *a: (dict(ok=True, error=None, steps=[]), pathlib.Path('f'))):
         expect(cc.judge(None, dict(tag='t'), 'c', 's').state == 'PASS' and cc.judge(None, dict(tag='t', stage=None), 'c', 's').state == 'PASS', 'a job handed to judge has ended, whatever its record says')
 
@@ -264,7 +320,7 @@ def test_how_a_result_is_collected():
         if isinstance(v, Exception): raise v
         out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(v); return str(out)
     fake = types.SimpleNamespace(hf_hub_download=download, snapshot_download=lambda *a, **k: snaps.append(k['allow_patterns']))
-    api = types.SimpleNamespace(fetch_job_logs=lambda job_id: ['L'])
+    api = types.SimpleNamespace(fetch_job_logs=lambda job_id: ['L', 'YS-END T'])      # a whole log: the job's end line is in it
     rec = dict(tag='T', job_id='j', stage='ERROR', state='closed')
     def get(result, log='log', own=None):
         files.clear(); asked.clear()
@@ -280,7 +336,7 @@ def test_how_a_result_is_collected():
             expect(get(ok)['tag'] == 'T' and asked == ['result.json', 'log.txt'] and snaps == [['checks/s/c/pack/a[[]1].md']], f'a result, its log and its pack: {asked} {snaps}')
             expect(get(ok, OSError('log 503'))['tag'] == 'T', 'a log that does not come down changes nothing')
             for bad, why in (('{', 'cut json'), ('[1]', 'not a dict'), ('{"x": 1}', 'no tag'), ('5', 'a number'), ('"tag"', 'a word')):
-                e = get(bad); expect(isinstance(e, cc.Lost) and e.result == cc.UNREADABLE and e.log == ['L'], f'unreadable ({why}): {e!r}')
+                e = get(bad); expect(isinstance(e, cc.Lost) and e.result == cc.UNREADABLE and e.log == ['L', 'YS-END T'], f'unreadable ({why}): {e!r}')
                 expect('log.txt' not in asked, f'no log file is asked for an unreadable result: {asked}')
             e = get(json.dumps(dict(tag='OTHER'))); expect(isinstance(e, cc.Lost) and e.result is None and 'log.txt' not in asked, f'another run\'s result is no result: {e!r}')
             e = get(None); expect(isinstance(e, cc.Lost) and e.result is None and 'left no result' in str(e), f'no result file: {e!r}')
@@ -296,7 +352,11 @@ def test_how_a_result_is_collected():
             for bad in ('{', '[1]', json.dumps(dict(tag='OTHER')), '{"x": 1}'):
                 e = get(other, own=bad); expect(isinstance(e, cc.Lost) and e.result == cc.UNREADABLE, f'an own copy that cannot be read, or is not this run\'s ({bad}): unreadable: {e!r}')
             r = get(mine_, own=other); expect(isinstance(r, dict) and r['tag'] == 'T' and 'T.json' not in asked, f'result.json is this run\'s: the own copy is not asked for: {asked}')
-            e = get(OSError('503')); expect(isinstance(e, cc.Pending) and e.log == ['L'] and 'nothing is launched' in str(e), f'a failed download is pending, with the log: {e!r}')
+            class RepositoryNotFoundError(Exception): response = types.SimpleNamespace(status_code=404)      # pass 2, A4: the whole dataset answers 404 (gone, or a token that cannot read it)
+            for err, why in ((RepositoryNotFoundError('404 repo'), 'the dataset itself is not found'), (type('HfHubHTTPError', (Exception,), dict(response=types.SimpleNamespace(status_code=404)))('404'), 'a bare 404'), (KeyError('EntryNotFoundError in words only'), 'the words of an error')):
+                e = get(err); expect(isinstance(e, cc.Pending) and 'nothing is launched' in str(e), f'{why}: cannot be fetched now = pending, never "left no result": {e!r}')
+            expect(cc._missing(NotThere('x')) and cc._missing(type('RemoteEntryNotFoundError', (Exception,), {})('x')), 'only the hub\'s entry-not-found error says the file is missing')
+            e = get(OSError('503')); expect(isinstance(e, cc.Pending) and e.log == ['L', 'YS-END T'] and 'nothing is launched' in str(e), f'a failed download is pending, with the log: {e!r}')
     finally:
         del sys.modules['huggingface_hub']
         if had: sys.modules['huggingface_hub'] = had
