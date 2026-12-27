@@ -218,11 +218,14 @@ def test_what_a_file_ran_is_counted_in_the_job():
                      'a module lambda with a test name': 'def f():\n    pass\nf()\ntest_b = lambda: 0\n',
                      'the nested one of two with one name': 'def test_a():\n    pass\ndef f():\n    def test_a():\n        assert 0\ntest_a(); f()\n'})
     lam = 'class T: pass\ndef f(): pass\nf()\n'
-    more_not.update({f'a lambda bound {k}': lam + v for k, v in (('with a note of its type', 'test_b: object = lambda: 0\n'), ('to an attribute', 'T.test_b = lambda self: 0\n'), ('among several', 'a, test_b = lambda: 0, lambda: 0\n'),
-                     ('by :=', 'print((test_b := lambda: 0))\n'), ('by a starred list', '[*test_b] = [lambda: 0]\n'), ('under a string key', 'd = {}\nd["test_b"] = lambda: 0\n'), ('by setattr', 'setattr(T, "test_b", lambda self: 0)\n'))})
-    more_run.update({'lambdas under other names, and a list of them called tests': 'def test_a():\n    pass\ntest_a()\na = lambda: 0\nb: object = lambda: 0\ntests = [lambda: 0]\nd = {}\nd[a] = lambda: 0\nsetattr(a, "other", lambda: 0)\n'})
+    lam = 'class T: pass\ndef f(): pass\nf()\n'      # a lambda bound to a test name is never counted: refused, in every form it can be bound
+    more_not.update({f'a lambda bound {k}': lam + v for k, v in (('plainly, and called', 'test_b = lambda: 0\ntest_b()\n'), ('with a note of its type', 'test_b: object = lambda: 0\n'), ('to an attribute', 'T.test_b = lambda self: 0\n'),
+                     ('among several', 'a, test_b = lambda: 0, lambda: 0\n'), ('by :=', 'print((test_b := lambda: 0))\n'), ('by a starred list', '[*test_b] = [lambda: 0]\n'), ('under a string key', 'd = {}\nd["test_b"] = lambda: 0\n'),
+                     ('by setattr', 'setattr(T, "test_b", lambda self: 0)\n'), ('through a call', 'def keep(x): return x\ntest_b = keep(lambda: 0)\n'), ('by an if', 'test_b = (lambda: 0) if T else None\n'),
+                     ('as the second of two on a line', 'test_a = lambda: 1; test_b = lambda: 0\ntest_a()\n'), ('after a call on its line', 'x = (lambda: 1)(); test_b = lambda: 0\n'))})
+    more_run.update({'lambdas under other names': 'def test_a():\n    pass\ntest_a()\na = lambda: 0\nb: object = lambda: 0\nd = {}\nd[a] = lambda: 0\nsetattr(a, "other", lambda: 0)\n'})
     more_run.update({'a nested helper called test_ that its parent calls': 'def test_a():\n    def test_b():\n        pass\n    test_b()\ntest_a()\n',
-                     'nested in a method and a lambda, all entered': 'class T:\n    def test_a(self):\n        class U:\n            def test_b(self):\n                pass\n        test_c = lambda: 0\n        U().test_b(); test_c()\nT().test_a()\n',
+                     'nested in a method and a lambda, all entered': 'class T:\n    def test_a(self):\n        class U:\n            def test_b(self):\n                pass\n        c = lambda: 0\n        U().test_b(); c()\nT().test_a()\n',
                      'a nested async test that is run': 'import asyncio\ndef test_a():\n    async def test_b():\n        pass\n    asyncio.run(test_b())\ntest_a()\n'})
     for cases, ok in ((dict(NOT_RUN, **more_not), False), (dict(RUN, **more_run), True)):
         for name, text in cases.items():

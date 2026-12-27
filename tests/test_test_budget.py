@@ -242,7 +242,7 @@ def test_the_figure_is_written_once():
     assert real['test_month_budget_usd'] == 30 and real['run_limit_usd'] < real['test_month_budget_usd'] < real['month_budget_usd'], real
     assert 'test_month_budget_usd' not in engine.DEFAULTS, 'the figure lives in ops/engine.json only: a second copy can go stale'
     code = (ROOT / 'pipeline/spend_guard.py').read_text() + (ROOT / 'pipeline/paidjob.py').read_text() + (ROOT / 'pipeline/cloud_checks.py').read_text()
-    assert not re.search(r'=\s*20(\.0+)?\s*(#|$)', code, re.M), 'a second copy of the 20 in the code'
+    assert not re.search(rf"=\s*{real['test_month_budget_usd']:g}(\.0+)?\s*(#|$)", code, re.M), 'a second copy of the figure in the code'
     doc = [l for l in (ROOT / 'docs/CLOUD_CHECKS.md').read_text().splitlines() if l.startswith('- ') and '`repo-checks`' in l and 'test_month_budget_usd' in l]
     assert len(doc) == 1 and f"${real['test_month_budget_usd']:g} a UTC month" in doc[0] and f"${real['run_limit_usd']:g} run limit" in doc[0] and f"${real['month_budget_usd']:g} month budget" in doc[0], doc
 

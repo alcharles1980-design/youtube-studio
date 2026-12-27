@@ -35,8 +35,8 @@ CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']
 PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(sys.argv[1], f, revision=sys.argv[2]) for f in sys.argv[3:]]'
 
 
-# what a test file really RAN, counted while it runs as a script: every function or method it defines AT ANY DEPTH whose name starts with "test" (or runTest; or a lambda
-# given a "test" name) must have been entered, and it
+# what a test file really RAN, counted while it runs as a script: every function or method it defines AT ANY DEPTH whose name starts with "test" (or runTest)
+# must have been entered (a lambda bound to a "test" name cannot be counted: the file is refused), and it
 # must hold some statement to run. Else the run is red. The proof file is written only by this program's own end: a run that leaves early (os._exit) has proved nothing.
 RAN = r'''import ast, os, sys, types
 
@@ -51,14 +51,13 @@ def main():
         if isinstance(t, ast.Starred): return testish(t.value)
         name = t.id if isinstance(t, ast.Name) else t.attr if isinstance(t, ast.Attribute) else t.slice.value if isinstance(t, ast.Subscript) and isinstance(t.slice, ast.Constant) else ''
         return str(name).startswith('test')
-    def bound(n):      # the lambdas this node gives a test-like name, in every binding form: =, annotated, :=, several at once, setattr
+    refused = []
+    def bound(n):      # a lambda, anywhere in what is bound to a test-like name: =, annotated, :=, several at once, setattr
         if isinstance(n, ast.Assign): targets, value = n.targets, n.value
         elif isinstance(n, (ast.AnnAssign, ast.NamedExpr)): targets, value = [n.target], n.value
         elif isinstance(n, ast.Call) and getattr(n.func, 'id', '') == 'setattr' and len(n.args) == 3 and isinstance(n.args[1], ast.Constant): targets, value = [ast.Name(str(n.args[1].value))], n.args[2]
-        else: return []
-        if not any(testish(t) for t in targets): return []
-        several = isinstance(value, (ast.Tuple, ast.List)) and any(isinstance(t, (ast.Tuple, ast.List)) for t in targets)      # a, test_b = ..: a list bound to one name is no function
-        return [x for x in (value.elts if several else [value]) if isinstance(x, ast.Lambda)]
+        else: return
+        if value is not None and any(testish(t) for t in targets) and any(isinstance(x, ast.Lambda) for x in ast.walk(value)): refused.append(n.lineno)
     def walk(node, head):
         for n in ast.iter_child_nodes(node):
             if isinstance(n, ast.ClassDef): walk(n, head + n.name + '.')
@@ -67,9 +66,10 @@ def main():
                 elif n.name.startswith('check'): checks.add((head + n.name, first(n)))
                 walk(n, head + n.name + '.<locals>.')      # one indent too many must not hide a test
             else:
-                for x in bound(n): want.add((head + '<lambda>', x.lineno))
+                bound(n)
                 walk(n, head)
     walk(tree, '')
+    if refused: print(f'NOTHING RAN: a lambda is bound to a test name (line {min(refused)}): it cannot be counted, write it as def'); sys.exit(1)
     def constant(n):
         if not isinstance(n, (ast.Assign, ast.AnnAssign)): return False
         if n.value is None: return True

@@ -140,6 +140,30 @@ def test_a_start_and_its_launch_are_one_step_under_the_lock():
     W.tests(); h.hook.clear(); expect(held and all(held), f'{held}')
 
 
+def test_what_another_command_bought_before_the_lock_was_got_is_not_bought_again():
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], 'setup'); W.tests(); jobs, rec = list(h.jobs), W.records()[0]; h.jobs.clear(); shutil.rmtree(records_dir())
+    with meanwhile(lambda: (h.jobs.extend(jobs), pj.save(rec))): code, out = W.tests()
+    expect(len(h.jobs) == 1 and 'its jobs changed' in out, f'{len(h.jobs)} {out}')
+
+
+def test_a_start_holds_the_lock_of_its_own():
+    W.reset(); asked = []
+    with fx.patched(pj, start=lambda api, real=pj.start, **k: asked.append(k) or real(api, **k)): W.tests()
+    h = W.reset(); held = []
+    def create(tag, labels): held.append(someone_else_has_the_lock()); raise fx.Down('no reply')
+    with contextlib.redirect_stdout(io.StringIO()):
+        try: pj.start(h, **dict(asked[0], create=create))
+        except (Exception, pj.Stop): pass
+    expect(held == [True], f'{held}')
+
+
+def test_the_record_a_report_is_made_from_is_the_one_under_the_lock():
+    h = W.reset(); h.down.add('run_job'); seen = []
+    with fx.patched(cc, observe=lambda *a, real=cc.observe: seen.append(a) or real(*a)): W.tests(); h.down.clear(); tag = W.records()[0]['tag']; W.tests()
+    with meanwhile(lambda: mark(tag, note='theirs')): got = cc.observe(*seen[-1])
+    rec = [j.rec for s in got.values() for j in s.jobs][0]; expect(rec.get('note') == 'theirs', f'{rec}')
+
+
 # ---------- a job that exists is what IT says, whatever this command was told ----------
 def two_prices(h):
     h.list_jobs_hardware = lambda: [NS(name=n, unit_label='minute', unit_cost_usd=c) for n, c in (('cpu-upgrade', 0.0005), ('cpu-performance', 0.001))]
