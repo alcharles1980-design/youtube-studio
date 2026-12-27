@@ -134,7 +134,7 @@ def plan(mode, targets, sha):
     if mode == 'tests':
         files = sorted(set(targets))
         if not files: raise NoVerdict('name at least one tests/<file>.py')
-        bad = [f for f in files if not re.fullmatch(r'tests/\w+\.py', f) or not has(f)]
+        bad = [f for f in files if not re.fullmatch(r'tests/test_\w+\.py', f) or not has(f)]      # any other file in tests/ holds no test: its run would be a red
         if bad: raise NoVerdict(f'not a test file of commit {sha[:12]}: {", ".join(bad)}')
         return 'tests-' + hashlib.sha256('\n'.join(files).encode()).hexdigest()[:8], REPO_VIDEO, {'files': files}
     if len(targets) != 1: raise NoVerdict('pictures takes one content/<folder>')
@@ -443,6 +443,30 @@ def observe(api, sha, slots, keep=lambda check, reds: None):
     return seen
 
 
+# ---------- the other jobs of the commit: bought by another command, or by another job program ----------
+COUNTS = ('RED', 'RUNNING', 'PENDING')      # the states in which a job that is no slot of this command counts
+
+
+def other_slot(key, **kv):
+    """no steps are expected of it, so it is never green, and nothing is bought for it"""
+    return dict(check=f'other-{key}', mode='shard', key=key, steps=None, label='a', video=REPO_VIDEO, flavor='cpu-upgrade', timeout=TIMEOUT['shard'], **kv)
+
+
+def others(api, sha, slots):
+    """-> (a slot for every check job of the commit that is none of `slots`, whoever bought it: listed by its ys_commit label, or in a run record here; [why the list may not be whole])"""
+    keys, faults = set(), []
+    try: keys = {j.labels.get('ys_key') or j.id for j in api.list_jobs(labels={'ys_commit': sha})}
+    except Exception as e: faults.append(f"the hub could not be asked for the commit's jobs ({why_of(e)}): nothing is bought; run the same command again")
+    with contextlib.suppress(Exception, paidjob.Stop):
+        keys |= {r['key'] for r in paidjob.records(KIND, REPO_VIDEO, loose=True) if (r['items'] or [''])[0].startswith(f'{sha[:12]}:')}
+    return [other_slot(k, other=True) for k in sorted(keys - {s['key'] for s in slots})], faults
+
+
+def counted(slots, seen):
+    """the states the verdict rests on: every slot's, and of another command's job only a red one or one that is not over"""
+    return [seen[s['check']].state for s in slots if not s.get('other') or seen[s['check']].state in COUNTS]
+
+
 # ---------- the reds written down on this machine ----------
 def record_of(sha):
     r = git('rev-parse', '--git-common-dir')
@@ -491,9 +515,9 @@ def overlay(seen, reds):
 # ---------- launch: the ONLY place a price to buy and a limit are asked ----------
 def launch(api, sha, branch, url, source, slots, seen, again, red, gate=False):
     """buys a job for each ABSENT slot, and with `again` for each BROKEN one that has under MAX_JOBS; -> the lines that say why something was not bought.
-    red: a red is known (then `again` buys nothing). gate: the jobs carry the label ys_gate=<commit>."""
+    red: a red is known (then `again` buys nothing). Every check job carries the label ys_commit=<commit>; gate: ys_gate=<commit> too."""
     if again and red: return ['--again buys nothing: a red stands, the next step is a new commit']
-    want = [s for s in slots if seen[s['check']].state == 'ABSENT' or (again and seen[s['check']].state == 'BROKEN' and len(seen[s['check']].jobs) < MAX_JOBS)]
+    want = [s for s in slots if s['steps'] is not None and (seen[s['check']].state == 'ABSENT' or (again and seen[s['check']].state == 'BROKEN' and len(seen[s['check']].jobs) < MAX_JOBS))]
     if not want: return []
     try: per_min = prices(api); price = {s['check']: per_min[s['flavor']] for s in want}
     except Exception as e: return [f'nothing was bought: the hub\'s price list gave no price ({why_of(e)}); run the same command again']
@@ -518,7 +542,7 @@ def buy(api, sha, branch, url, source, slot, obs, price_h, gate):
                 dataset=DATASET, dir=f"checks/{sha}/{slot['check']}")
     def create(tag, labels):
         return api.run_job(image=slot['image'], command=['bash', '-c', slot['boot'], source], flavor=slot['flavor'], env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token},
-                           timeout=slot['timeout'], labels=dict(labels, **({'ys_gate': sha} if gate else {})))
+                           timeout=slot['timeout'], labels=dict(labels, **({'ys_commit': sha} if slot['mode'] != 'pictures' else {}), **({'ys_gate': sha} if gate else {})))
     with paidjob.locked():      # held until start() returns: of two machines' processes only one buys
         known, faults = jobs_known(api, slot)
         if faults or set(known) != {j.tag for j in obs.jobs}: return [f"{slot['check']}: not bought: {faults[0] if faults else 'its jobs changed since they were read'}"]
@@ -552,7 +576,10 @@ def next_step(obs):
 def slot_lines(sha, slot, obs):
     """-> the report of one slot"""
     tags = ', '.join(f'{j.tag} {j.state}' for j in obs.jobs)
-    step = 'not a job of this plan: a new commit' if slot.get('steps', 0) is None and obs.state not in ('RED', 'RUNNING') else next_step(obs)      # nothing buys for it
+    step = next_step(obs)
+    if slot.get('other'):
+        if obs.state not in COUNTS: step = "another command's job: it does not count here"
+    elif slot.get('steps', 0) is None and obs.state not in ('RED', 'RUNNING'): step = 'not a job of this plan: a new commit'      # nothing buys for it
     out = [f"  {slot['check']}: {obs.state}" + (f' ({tags})' if tags else '') + (f'; next: {step}' if obs.state != 'GREEN' else '')]
     out += [f'      {x}' for x in obs.faults]
     for j in obs.jobs:
@@ -641,15 +668,21 @@ def run(api, o, reds):
     sha, branch, url = pushed_commit(o.commit); source = job_source(); slots = slots_of(o, sha, source)
     gather(sha, reds)
     def keep(check, found): add_reds(reds.setdefault(check, []), found); write_red(sha, check, found)
-    if o.accept_lost: accept_lost(api, sha, slots, o.accept_lost, keep)
-    seen = observe(api, sha, slots, keep); overlay(seen, reds)
-    notes = launch(api, sha, branch, url, source, slots, seen, o.again, bool(reds))
-    seen = poll(api, sha, slots, o.wait, keep); gather(sha, reds); overlay(seen, reds)
+    extra, lost = others(api, sha, slots) if o.mode == 'suite' else ([], [])
+    every = slots + extra
+    if o.accept_lost: accept_lost(api, sha, every, o.accept_lost, keep)
+    seen = observe(api, sha, every, keep); overlay(seen, reds)
+    notes = lost or launch(api, sha, branch, url, source, every, seen, o.again, bool(reds))
+    seen = poll(api, sha, every, o.wait, keep)
+    if o.mode == 'suite':      # asked again: a job another command bought meanwhile
+        late, more = others(api, sha, every); seen.update(observe(api, sha, late, keep)); every += late
+        notes += [x for x in more if x not in notes]; lost = lost or more
+    gather(sha, reds); overlay(seen, reds)
     results = {c: next(j.res for j in x.jobs if j.state == 'GREEN') for c, x in seen.items() if x.state == 'GREEN'}
     faults = merge(files_at(sha), results, len(slots)) if len(slots) > 1 and len(results) == len(slots) else []      # several slots: a suite in shards
-    code = verdict([x.state for x in seen.values()], bool(reds), faults)
+    code = verdict(counted(every, seen) + (['PENDING'] if lost else []), bool(reds), faults)
     try:      # the report cannot change the exit code
-        for s in slots:
+        for s in every:
             for line in slot_lines(sha, s, seen[s['check']]): print(line)
         for line in red_lines(reds) + notes + faults: print('  ' + line)
         if faults: print('  the test files do not add up: fix the cause in a new commit; this commit gets no verdict')

@@ -449,4 +449,132 @@ def test_a_slot_whose_launch_got_no_answer_is_named_with_its_way_out():
     expect(len(pending) >= len(lost) > 0, out)
 
 
+# ---------- practice check 7, P1: every check job of a commit is listed by one label, whoever bought it ----------
+def fresh_clone():
+    """nothing this machine wrote down is left"""
+    paid(); shutil.rmtree(W.r / '.git/ys_gate_runs', ignore_errors=True); shutil.rmtree(W.r / 'WORK', ignore_errors=True); (W.r / 'sessions/costs.csv').write_text(W.head)
+
+
+def newer_program():
+    real = cc.job_source()
+    return fx.patched(cc, job_source=lambda: real + '\n# newer\n')
+
+
+def red_by(*args):
+    """a standalone command buys, its first job ends red, the command is run again and shows it"""
+    h = W.reset(); W.run(cc, *args); h.finish(h.jobs[0], 'red');
+    for j in h.jobs[1:]: h.finish(j)
+    code, out = W.run(cc, *args); expect(code == 1, out); return h
+
+
+def test_every_check_job_carries_the_commit_and_a_picture_job_does_not():
+    for args in (('tests', 'tests/test_a.py'), ('suite', '--shards', '1'), ('suite', '--shards', '5'), None):
+        h = W.reset(); W.run(cc, *args) if args else W.gate()
+        expect(h.jobs and all(j['labels'].get('ys_commit') == W.sha for j in h.jobs), f'{args}: {[j["labels"] for j in h.jobs][:2]}')
+        expect(all(('ys_gate' in j['labels']) == (args is None) for j in h.jobs), f'{args}')
+    h = W.reset(); W.run(cc, 'pictures', 'content/2026-01-01-case'); expect(h.jobs and not any('ys_commit' in j['labels'] for j in h.jobs), f'{h.jobs[0]["labels"]}')
+
+
+def test_a_red_bought_by_tests_or_suite_reaches_the_gate_of_a_fresh_clone():
+    """stories B and C"""
+    for args in (('tests', 'tests/test_a.py'), ('suite', '--shards', '5')):
+        red_by(*args); fresh_clone(); code, out = W.gate(); expect(code == 1 and 'planted' in out, f'{args}: {code} {out}')
+        code, out = W.gate(); expect(code == 1, f'{args}, again: {code} {out}')
+
+
+def test_a_red_of_an_older_job_program_still_fails_the_commit():
+    """story E2: the same suite under another program has other keys"""
+    red_by('suite'); fresh_clone()
+    with newer_program():
+        code, out = W.gate(); expect(code == 1 and 'planted' in out, f'{code} {out}')
+
+
+def test_an_unread_red_of_a_standalone_job_is_in_the_gate():
+    """story G: the run record is open on this machine and holds no red yet"""
+    h = W.reset(); W.run(cc, 'suite', '--shards', '5'); h.finish(h.jobs[0], 'red')
+    for j in h.jobs[1:]: h.finish(j)
+    code, out = W.gate(); expect(code == 1 and 'planted' in out, f'{code} {out}')
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], 'red'); h.down.add('list_jobs'); code, out = W.gate(); h.down.clear()
+    expect(code == 1 and 'planted' in out, f'the hub cannot be listed, the run record is read: {code} {out}')
+
+
+def test_a_red_of_the_gate_reaches_a_standalone_suite():
+    """the reverse order"""
+    h = W.reset(); W.gate(); h.finish(h.jobs[-1], 'red')
+    for j in h.jobs[:-1]: h.finish(j)
+    fresh_clone(); n = len(h.jobs); W.run(cc, 'suite'); h.finish_all(); code, out = W.run(cc, 'suite')
+    expect(code == 1 and 'planted' in out, f'{code} {out}')
+
+
+def test_a_red_from_another_worktree_is_in_the_gate():
+    h = W.reset(); wt = W.d / 'wt'; fx.git(W.r, 'worktree', 'add', '-q', '--detach', str(wt))
+    try:
+        with fx.patched(cc, ROOT=wt): W.run(cc, 'suite', '--shards', '5'); h.finish(h.jobs[0], 'red'); [h.finish(j) for j in h.jobs[1:]]
+        code, out = W.gate(); expect(code == 1 and 'planted' in out, f'{code} {out}')
+    finally: fx.git(W.r, 'worktree', 'remove', '--force', str(wt))
+
+
+def test_another_commands_job_without_a_red_never_holds_a_sound_commit():
+    """can the label stop a sound commit for ever: no. A green, a broken or an unproven job of another command does not count"""
+    for how in ('green', 'setup', 'open'):
+        h = W.reset(); W.tests(); h.finish(h.jobs[0], how); fresh_clone(); code, out = W.gate(); expect(code == 3 and len(h.jobs) > 1, f'{how}: {code} {out}')
+        h.finish_all() if how == 'green' else [h.finish(j) for j in h.jobs[1:]]
+        code, out = W.gate(); expect(code == 0, f'{how}: {code} {out}')
+    h = W.reset(); W.run(cc, 'suite', '--shards', '5'); [h.finish(j, 'setup') for j in h.jobs]; fresh_clone(); W.run(cc, 'suite'); n = len(h.jobs)
+    [h.finish(j) for j in h.jobs[5:]]; code, out = W.run(cc, 'suite'); expect(code == 0, f'suite: {code} {out}')
+
+
+def test_another_commands_job_that_is_not_over_counts():
+    h = W.reset(); W.tests(); fresh_clone(); W.gate(); [h.finish(j) for j in h.jobs[1:]]
+    code, out = W.gate(); expect(code == 3, f'running: {code} {out}')
+    tag = h.jobs[0]['spec']['tag']; h.finish(h.jobs[0]); real = cc.download
+    def down(path):
+        if tag in path: raise fx.Down(path)
+        return real(path)
+    with fx.patched(cc, download=down): code, out = W.gate()
+    line = next(l for l in out.split('\n') if l.startswith('  other-')); expect(code == 2 and 'PENDING' in line and 'run the same command again' in line, f'unreadable: {code} {out}')
+    code, out = W.gate(); expect(code == 0, f'read again: {code} {out}')
+
+
+def test_the_gate_and_suite_do_not_pass_or_buy_while_the_commits_jobs_cannot_be_listed():
+    for run in (W.gate, lambda: W.run(cc, 'suite')):
+        h = W.reset(); real = h.list_jobs
+        def listing(*a, labels=None, **k):
+            if 'ys_commit' in (labels or {}): raise fx.Down('x')
+            return real(*a, labels=labels, **k)
+        h.list_jobs = listing; code, out = run(); expect(code == 2 and not h.jobs and 'run the same command again' in out, f'{code} {len(h.jobs)} {out}')
+        h.list_jobs = real; run(); h.finish_all(); h.list_jobs = listing; code, out = run(); expect(code == 2, f'all green, still not listed: {code} {out}')
+        h.list_jobs = real; code, out = run(); expect(code == 0, f'{code} {out}')
+
+
+def test_a_job_another_command_buys_during_the_run_is_in_the_verdict():
+    for run, label in ((W.gate, 'gate'), (lambda: W.run(cc, 'suite'), 'suite')):
+        h = W.reset(); run(); h.finish_all(); done = []
+        real = h.list_jobs
+        def listing(*a, labels=None, **k):
+            got = real(*a, labels=labels, **k)
+            if 'ys_commit' in (labels or {}) and not done:
+                done.append(1); foreign(h, 7, 'red'); h.jobs[-1]['labels'] = dict(ys_commit=W.sha, ys_key='7' * 16, ys_run='old7')
+            return got
+        h.list_jobs = listing; code, out = run(); expect(code == 1 and 'planted' in out, f'{label}: {code} {out}')
+
+
+def test_running_jobs_of_the_commit_count_against_the_cap():
+    """practice 7, N2: a fresh clone with a newer program"""
+    h = W.reset(); h.price = 0.001; W.run(cc, 'suite'); n = len(h.jobs); fresh_clone(); h.price = 0.0011
+    with newer_program():
+        code, out = W.run(cc, 'suite'); expect(len(h.jobs) == n and 'REFUSED' in out, f'{code} {len(h.jobs) - n} {out}')
+        h.finish_all(); code, out = W.run(cc, 'suite'); expect(len(h.jobs) == 2 * n, f'once they are over it buys: {code} {out}')
+
+
+def test_only_a_test_file_is_taken_by_tests():
+    """practice 7, N1: whatever else the commit holds under tests/ has no test to run"""
+    import types
+    with fx.patched(cc, git=lambda *a, **k: types.SimpleNamespace(returncode=0)):      # the commit holds every file
+        for f in ('tests/cloud_gate_fixture.py', 'tests/check_repo.py', 'tests/helper.py'):
+            try: cc.plan('tests', [f], W.sha); expect(False, f'{f}: taken')
+            except cc.NoVerdict as e: expect('not a test file' in str(e), str(e))
+        expect(cc.plan('tests', ['tests/test_a.py'], W.sha)[2] == dict(files=['tests/test_a.py']), 'a test file is taken')
+
+
 if __name__ == '__main__': fx.main(globals(), 'the finish line')

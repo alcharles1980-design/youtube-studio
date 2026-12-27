@@ -108,9 +108,8 @@ def plan_of(api, sha):
 
 
 def foreign_slots(jobs):
-    """the other jobs of the commit, so that their reds are read: no steps are expected of them, so none is ever green, and nothing is bought for them"""
-    keys = sorted({j.labels.get('ys_key') or j.id for j in jobs})
-    return [dict(check=f'other-{k}', mode='shard', key=k, steps=None, label='a', video=cc.REPO_VIDEO, flavor=FLAVOR, timeout=cc.TIMEOUT['shard']) for k in keys]
+    """the gate jobs of the commit that are no slot of the plan: unlike another command's job, each one must be read for the commit to be read in full"""
+    return [cc.other_slot(k) for k in sorted({j.labels.get('ys_key') or j.id for j in jobs})]
 
 
 def keep_red(sha, reds, check, found):
@@ -156,7 +155,7 @@ def report(sha, plan, slots, seen, reds, faults, notes, why, code):
     ends = repeat_lines(slots, seen, plan['times']); skipped = unrepeated(plan['files'])
     for label, what in PARTS:
         mine = [s for s in slots if s['label'] == label]
-        states = [seen[s['check']].state for s in mine]
+        states = cc.counted(mine, seen)
         state = cc.STATE[cc.verdict(states, any(reds.get(s['check']) for s in mine), faults if label == 'a' else (), not why)] if mine else 'PASS'
         detail = ', '.join(f'{states.count(x)} {x}' for x in dict.fromkeys(states)) if mine else 'the diff adds or changes no test file'
         if label == 'd':
@@ -194,16 +193,21 @@ def gate(api, o, sha, branch, url, reds):
         return code
     slots = plan['slots'] + foreign_slots(foreign)
     keep = lambda check, found: keep_red(sha, reds, check, found)
+    extra, lost = cc.others(api, sha, slots); slots += extra
     if o.accept_lost: cc.accept_lost(api, sha, slots, o.accept_lost, keep)
     seen = cc.observe(api, sha, slots, keep); cc.overlay(seen, reds)
     ours = {s['key']: s['check'] for s in plan['slots']}
     if not why and any(key not in ours if key else check not in ours.values() for check, key in written):
         why = 'a red is written down on this machine for a job of this commit that is no slot of this plan: nothing is bought; the next step is a new commit'
+    why = why or next(iter(lost), None)
     if why: notes = [why]
-    else: notes = cc.launch(api, sha, branch, url, plan['source'], plan['slots'], seen, o.again, bool(reds), gate=True)
-    seen = cc.poll(api, sha, slots, o.wait, keep); cc.gather(sha, reds); cc.overlay(seen, reds)
+    else: notes = cc.launch(api, sha, branch, url, plan['source'], slots, seen, o.again, bool(reds), gate=True)
+    seen = cc.poll(api, sha, slots, o.wait, keep)
+    late, lost = cc.others(api, sha, slots); seen.update(cc.observe(api, sha, late, keep)); slots += late      # asked again: a job another command bought meanwhile
+    why = why or next(iter(lost), None)
+    cc.gather(sha, reds); cc.overlay(seen, reds)
     faults = coverage(sha, slots, seen)
-    code = cc.verdict([x.state for x in seen.values()], any(reds.values()), faults, not why)
+    code = cc.verdict(cc.counted(slots, seen), any(reds.values()), faults, not why)
     try: report(sha, plan, slots, seen, reds, faults, notes, why, code)      # the report cannot change the exit code
     except (Exception, paidjob.Stop) as e: print(f'the report could not be printed whole ({cc.why_of(e)}); CLOUD GATE {cc.STATE[code]}')
     return code
