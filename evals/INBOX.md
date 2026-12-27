@@ -437,3 +437,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i563 | 2026-12-25 | retro 62ffe5b91944 (gotcha) | showrunner | An env line on the shard step of validate.yml breaks pipeline/cloud_checks.py ci_plan (env must be exactly SHARD) and three test files: before editing the workflow, grep tests/ and pipeline/ for validate.yml and run those tests | NEW |  | open | 2027-01-01 |
 | i564 | 2026-12-25 | retro 62ffe5b91944 (gotcha) | showrunner | tests/test_c9_clean_tree.py runs 440 to 600 s on GitHub; its limit is 900 s in tests/time_limits.txt until it is split | NEW | near i561 | open | 2027-01-01 |
 | i565 | 2026-12-25 | retro 62ffe5b91944 (guardrail idea) | showrunner | Before changing a check file, grep every test and tool that reads it and run them | NEW | near i090 | open | 2027-01-01 |
+| i575 | 2026-12-27 | retro f35844a89f6a (guardrail idea) | - | grid tool refuses results when the unchanged copy is red | NEW |  | open | 2027-01-03 |
