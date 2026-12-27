@@ -93,6 +93,20 @@ def test_what_is_copied_from_ci():
         eq(plan_of(wf(run('a')), gone=(gone,)), ('refused', f'{gone} is not in commit {S[:12]}: nothing to copy CI from. Nothing was launched.'), gone)
 
 
+def test_what_is_copied_from_ci_when_parts_are_left_out():
+    run = lambda c, **k: dict(run=c, **k)
+    eq(plan_of(wf(run('a')), team=''), ([], ['a'], None), 'a team file that says nothing')
+    w = wf(run('a')); w['jobs']['none'] = {'runs-on': 'ubuntu-latest'}; eq(plan_of(w), ([], ['a'], None), 'a job with no steps')
+    eq(plan_of(wf(run('echo "$CHECK_REPO_SHARD_OUT"'))), ([], ['echo "$CHECK_REPO_SHARD_OUT"'], None), 'the name alone is no repo check')
+    eq(plan_of(wf(dict(uses='other/thing@v1', **{'with': {'path': '~/.cache/ys-apt'}}))), ('refused', HEAD + 'uses other/thing@v1' + TAIL), "another action with the cache's path")
+    split = HEAD + 'splits the repo check in a way this does not know (job test: env SHARD, SHARDS and the matrix 1..SHARDS are expected)' + TAIL
+    w = shard_wf(); del w['env']; eq(plan_of(w), ('refused', split), 'no SHARDS at all')
+    w = shard_wf(); del w['jobs']['test']['steps'][0]['env']; eq(plan_of(w), ('refused', split), 'a split step with no env')
+    eq(plan_of(wf(run('a'), top={'env': {'A': 1, 'SHARD': 1, 'SHARDS': 2}})), ('refused', HEAD + 'sets env A on the workflow' + TAIL), 'only the unknown ones are named')
+    every = dict(name='n', run='a', uses='u', env={}, id='i', **{'with': {}, 'if': 1})
+    eq(plan_of(wf(every)), ('refused', HEAD + 'has a step with if' + TAIL), 'only the unknown keys are named')
+
+
 # ---------- which commit, branch and address the job clones ----------
 def git_stub(answers, log):
     def fake(*a):
@@ -136,7 +150,7 @@ def test_what_is_known_of_a_pushed_commit():
         with fx.patched(cc, git=git_stub(answers(mine, url, sha), log), origin_heads_with=lambda s: on if s == S else []): return said_by(cc.pushed_commit, 'REF')
     eq(pushed(['main', 'work']), (S, 'work', 'https://github.com/o/r.git'), 'my own branch first')
     eq(log, [('rev-parse', '--verify', 'REF^{commit}'), ('rev-parse', '--abbrev-ref', 'HEAD'), ('remote', 'get-url', 'origin')], 'what git is asked')
-    eq(pushed(['z', 'main'])[1], 'main', 'then main'); eq(pushed(['z', 'b'])[1], 'b', 'then the first by name')
+    eq(pushed(['z', 'main'])[1], 'main', 'then main'); eq(pushed(['a', 'main'])[1], 'main', 'main before an earlier name'); eq(pushed(['z', 'b'])[1], 'b', 'then the first by name')
     eq(pushed(['main'], url='git@github.com:o/r.git')[2], 'https://github.com/o/r.git', 'ssh address')
     eq(pushed(['main'], url='https://u:SECRET@github.com/o/r.git')[2], 'https://github.com/o/r.git', 'no secret')
     eq(pushed(['main'], url='https://example.invalid/git@github.com:x')[2], 'https://example.invalid/git@github.com:x', 'only at the start')
@@ -201,11 +215,12 @@ def test_what_is_said_of_one_slot():
     step = lambda n, ok=False, **k: dict(name=n, ok=ok, **k)
     res = dict(error='Boom', steps=[step('s0', True), step('s1', none='cut short'), step('s2', failing=['l%d' % i for i in range(35)]), step('s3', failing=['y' * 400])])
     jobs = [j('t1', 'GREEN', notes=['n1'], reds=[['never', 1, ['x']]]), j('t2', 'UNPROVEN', reds=[[f'r{i}', 7, [] if i == 0 else ['first', 'z' * 300]] for i in range(10)], res=res,
-              notes=['the start marker could not be read (x)'], rec=dict(accepted_lost=dict(check='c', stage='ERROR', message='m', when='W', why='because')))]
-    want = ['  c: UNPROVEN (t1 GREEN, t2 UNPROVEN); next: it may have been red: run the same command again later; if it stays so: --accept-lost t2 "why"', '      a fault',
+              notes=['the start marker could not be read (x)'], rec=dict(accepted_lost=dict(check='c', stage='ERROR', message='m', when='W', why='because'))),
+            j('t3', 'BROKEN', notes=['the start marker could not be read (y)'], res=dict(steps=[step('fine', True, failing=['not to be said'])])), j('t4', 'BROKEN', res={'error': ''})]
+    want = ['  c: UNPROVEN (t1 GREEN, t2 UNPROVEN, t3 BROKEN, t4 BROKEN); next: it may have been red: run the same command again later; if it stays so: --accept-lost t2 "why"', '      a fault',
             '      t1: n1', '      t2: the start marker could not be read (x)', '      t2: the start marker could not be read: run again first', '      RED r0: exit 7']
     want += [f'      RED r{i}: ' + 'z' * 200 for i in range(1, 8)] + ['      Boom', '      NONE s1: cut short', '      FAIL s2']
-    want += [f'        l{i}' for i in range(5, 35)] + ['      FAIL s3', '        ' + 'y' * 300, "      ACCEPTED AS LOST: run t2 (c), hub stage ERROR, hub message 'm'; reason given W: because"]
+    want += [f'        l{i}' for i in range(5, 35)] + ['      FAIL s3', '        ' + 'y' * 300, "      ACCEPTED AS LOST: run t2 (c), hub stage ERROR, hub message 'm'; reason given W: because", '      t3: the start marker could not be read (y)']
     eq(cc.slot_lines(S, slot, NS(state='UNPROVEN', jobs=jobs, faults=['a fault'])), want, 'the report of a slot')
     eq(cc.slot_lines(S, slot, NS(state='GREEN', jobs=[j('t', 'GREEN')], faults=[])), ['  c: GREEN (t GREEN)'], 'a green slot')
     eq(cc.slot_lines(S, slot, NS(state='ABSENT', jobs=[], faults=[])), ['  c: ABSENT; next: no job: run the same command once the printed reason is gone'], 'no job')
@@ -249,6 +264,11 @@ def test_the_gates_report_line_by_line():
                 f'  SLOT s1 of {S[:4]}', f'  SLOT s2 of {S[:4]}', '  RED s2: r: why', '  COST; files: OUT', '  STILL RUNNING: run the same command again (without --again); it only polls.'], 'still running')
     lines, *_ = report(1, None, two, seen_of(s1=('RUNNING', job('RUNNING')), s2=('GREEN',)))
     eq(lines[-1], '  FAIL stays for this commit: fix it in a new commit. Jobs still run: the same command collects them.', 'red with jobs out')
+    for n, more in ((2, ''), (4, ''), (5, '; and 1 more'), (6, '; and 2 more')):
+        fs = [f'tests/test_{i}.py' for i in range(n)]; bad = dict(steps=[st(f'{f} #{i}', ok=False, rc=1) for f in fs for i in (1, 2)])
+        g = report(1, None, [dict(check='r', label='d', steps=[1], spec=dict(files=fs))], seen_of(r=('GREEN', job('GREEN', bad))), files=())[1]
+        want = '1 GREEN; ' + '; '.join(f'FAILS {f}: 2 runs, 1 / 1 / 1 s (fastest / median / slowest), 2 of 2 red' for f in fs[:4]) + more
+        eq(g['parts'][1]['detail'], want, f'{n} bad files')
     one = [dict(check='s1', label='a')]; green = seen_of(s1=('GREEN', job('GREEN')))
     eq(report(2, 'REASON', one, green)[0][-1], '  NO VERDICT: the next step is above (REASON)', 'not read in full')
     eq(report(2, None, one, green, faults=['F'])[0][-1], '  NO VERDICT: fix the cause in a new commit; this commit gets no verdict', 'coverage')
@@ -314,6 +334,7 @@ def test_the_shard_job_and_its_report():
 
 def test_the_lines_a_red_step_keeps():
     m = runner()
+    eq(m.tail('a\n\n  \nb\n'), ['a', 'b'], 'no blank lines')
     eq(m.tail('a\n\n  \n' + '\n'.join(map(str, range(40))) + '\n\n'), [str(i) for i in range(10, 40)], 'tail')
     eq(m.map_failures('\n'.join(['PACE FAIL x', 'INFO FAIL ' + 'y' * 400, 'ok', 'A FAIL no', 'OCR could not run', 'XY PASS (z): XY: skipped'] + [''] * 23 + ['AT FAIL', 'PAST FAIL'])),
        ['PACE FAIL x', ('INFO FAIL ' + 'y' * 400)[:300], 'OCR could not run', 'XY PASS (z): XY: skipped', 'AT FAIL'], 'the map')
@@ -353,7 +374,7 @@ def test_how_a_command_of_the_job_is_run():
     with contextlib.redirect_stdout(io.StringIO()) as out:
         eq(run.sh('hang', limit=9000), (None, 'OUT\n'), 'stopped'); eq(run.sh('hang', limit=7), (None, 'OUT\n'), 'gone already')
     eq([x for x in seen if x[0] == 'wait'], [('wait', 500.0), ('wait', None), ('wait', 7), ('wait', None)], 'never past the deadline; the dead process is collected')
-    eq(killed, [(4321, signal.SIGKILL)] * 2, 'the whole group'); expect('(STOPPED after 500 s)' in out.getvalue() and '(STOPPED after 7 s)' in out.getvalue(), out.getvalue())
+    eq(killed, [(4321, signal.SIGKILL)] * 2, 'the whole group'); expect(out.getvalue().startswith('$ hang\n'), 'a shell string is shown as it is'); expect('(STOPPED after 500 s)' in out.getvalue() and '(STOPPED after 7 s)' in out.getvalue(), out.getvalue())
     seen.clear(); m.time = NS(time=lambda: 9000.0)
     with contextlib.redirect_stdout(io.StringIO()): run.sh('x')
     eq(seen[1], ('wait', 1), 'past the deadline a second is left')
@@ -377,7 +398,8 @@ def test_bytes_that_are_no_text_do_not_stop_the_job():
 
 def test_the_model_the_job_fetches_and_the_versions_it_tells():
     m = runner(); d = tmp('ys_exact_'); r = Rec(); m.clip_setup(r, d); eq(r.calls, [], 'a commit without the check')
-    f = d / 'pipeline/qa/note_match.py'; f.parent.mkdir(parents=True); f.write_text('REV = "other"')
+    f = d / 'pipeline/qa/note_match.py'; f.parent.mkdir(parents=True); f.write_text('REV = "6b7c5237"'); short = Rec(); m.clip_setup(short, d); eq(len(short.calls), 2, 'the first eight characters are the pin')
+    f.write_text('REV = "other"')
     try: m.clip_setup(r, d); got = ''
     except RuntimeError as e: got = str(e)
     eq((got, r.calls), ('note_match.py at this commit does not pin the approved CLIP revision 6b7c5237: nothing was downloaded', []), 'another revision')
