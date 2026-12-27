@@ -434,4 +434,19 @@ def test_every_picture_of_a_pack_is_sent():
     m.upload(dict(tag='T', dir='checks/s/c'), d, 'x'); expect(all(f'checks/s/c/pack/{n}.png' in sent for n in (1, 2, 3)), f'{sent}')
 
 
+def test_every_command_that_is_not_an_install_is_a_step_asked_for():
+    """R3: the steps a suite's slot expects"""
+    got = cc.suite_steps(['bash a.sh', 'pip install x', 'bash b.sh', 'sudo apt-get install y', 'bash c.sh'])
+    expect(got == ['bash a.sh', 'bash b.sh', 'bash c.sh', 'gitleaks (secret scan)'], f'{got}')
+
+
+def test_a_slot_whose_launch_got_no_answer_is_named_with_its_way_out():
+    """R3: PENDING with no job id; its next step is abandon once the Hub shows no such job"""
+    h = W.reset(); lost = []
+    def gone(*a): lost.append(h.jobs.pop()); raise OSError('no reply')
+    h.hook['run_job_after'] = gone; code, out = W.gate(); h.hook.clear(); code, out = W.gate('--wait', '0')
+    pending = [l for l in out.split('\n') if ': PENDING' in l and l.startswith('  ') and 'abandon' in l]
+    expect(len(pending) >= len(lost) > 0, out)
+
+
 if __name__ == '__main__': fx.main(globals(), 'the finish line')
