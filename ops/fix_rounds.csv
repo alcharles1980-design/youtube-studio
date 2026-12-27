@@ -78,3 +78,6 @@ date,area,event,real,findings,source,sha
 2026-12-26,cloud-gate,redesign,,,docs/redesign/cloud-gate.md,03c84cc422d097dbb215f3ddf70601f5027f9dd2b7d5b5b863394cbb7a4da471
 2026-12-26,cloud-gate,review,2,A1;A2,docs/reviews/core_attack4a.md,a307247cdd4b69c402f03be2cbf01a888eeb832ba5402b70375260116ed152d1
 2026-12-26,cloud-gate,review,6,B1;B2;B3;B4;B5;B6,docs/reviews/core_attack4b.md,3dc3d54326e9784ab323c2e4963d6543cfe732a873c2ab9bab31f7a1ff039a8c
+2026-12-27,cloud-gate,review,3,C1;C2;C3,docs/reviews/core_attack5a.md,b2b14e4a9d601aa47e12ad13236b283c4cd549c7a54e9852542965ff2b763665
+2026-12-27,cloud-gate,review,7,B1;B2;B3;B4;B5,docs/reviews/core_attack5b.md,38808e147990d64097588685eddbc171214fc6889d33cf6f97b07a69b3bdc7ba
+2026-12-27,cloud-gate,thaw,,,memory/APPROVALS.md,52d616192307abcd827f158e6bb032d0ca47033d119b9661aecfed0ba9487a4d
