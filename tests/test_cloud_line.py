@@ -288,6 +288,7 @@ def test_the_files_of_a_run_lie_under_the_full_commit():
     """the job's folder is checks/<commit>/<check> (docs/CLOUD_GATE.md), also when the command names the commit otherwise"""
     h = W.reset(); W.tests(); h.finish_all(); W.run(cc, 'tests', 'tests/test_a.py')
     expect([p.name for p in (W.r / 'WORK/cloud_checks/checks').iterdir()] == [W.sha], f'{list((W.r / "WORK/cloud_checks/checks").iterdir())}')
+    h = W.reset(); W.run(cg, 'HEAD'); h.finish_all(); W.run(cg, 'HEAD'); got = [p.name for p in (W.r / 'WORK/cloud_checks/checks').iterdir()]; expect(got == [W.sha], f'the gate: {got}')
     h = W.reset(); W.run(cg, 'HEAD'); expect(h.jobs and all(j['labels']['ys_gate'] == W.sha and j['spec']['commit'] == W.sha for j in h.jobs), f'{h.jobs[0]["labels"]}')
 
 
@@ -449,7 +450,7 @@ def test_a_slot_whose_launch_got_no_answer_is_named_with_its_way_out():
     expect(len(pending) >= len(lost) > 0, out)
 
 
-# ---------- practice check 7, P1: every check job of a commit is listed by one label, whoever bought it ----------
+# ---------- practice check 7: every check job of a commit is listed by one label, whoever bought it ----------
 def fresh_clone():
     """nothing this machine wrote down is left"""
     paid(); shutil.rmtree(W.r / '.git/ys_gate_runs', ignore_errors=True); shutil.rmtree(W.r / 'WORK', ignore_errors=True); (W.r / 'sessions/costs.csv').write_text(W.head)
@@ -560,7 +561,7 @@ def test_a_job_another_command_buys_during_the_run_is_in_the_verdict():
 
 
 def test_running_jobs_of_the_commit_count_against_the_cap():
-    """practice 7, N2: a fresh clone with a newer program"""
+    """practice check 7: a fresh clone with a newer program"""
     h = W.reset(); h.price = 0.001; W.run(cc, 'suite'); n = len(h.jobs); fresh_clone(); h.price = 0.0011
     with newer_program():
         code, out = W.run(cc, 'suite'); expect(len(h.jobs) == n and 'REFUSED' in out, f'{code} {len(h.jobs) - n} {out}')
@@ -651,10 +652,9 @@ def test_the_run_records_are_read_also_when_the_listing_shows_nothing():
 
 
 def test_every_run_record_of_the_commit_is_read_the_first_and_the_last():
-    for bad in (0, 1):
-        h = W.reset(); W.tests(); W.run(cc, 'tests', 'tests/test_b.py'); h.finish(h.jobs[bad], 'red'); h.finish(h.jobs[1 - bad])
-        real = listing(h, lambda n, got: []); code, out = W.gate(); h.list_jobs = real
-        expect(code == 1 and 'planted' in out, f'job {bad}: {code} {out}')
+    h = W.reset(); W.tests(); W.run(cc, 'tests', 'tests/test_b.py'); h.finish(h.jobs[0], 'red'); h.finish(h.jobs[1], 'red')
+    real = listing(h, lambda n, got: []); code, out = W.gate(); h.list_jobs = real
+    expect(code == 1 and sum(l.startswith('  other-') for l in out.split('\n')) == 2, f'{code} {out}')
 
 
 def test_a_run_record_of_another_commit_is_not_read():
@@ -663,8 +663,9 @@ def test_a_run_record_of_another_commit_is_not_read():
 
 
 def test_unreadable_run_records_do_not_hide_the_red_the_hub_lists():
-    h = unread(); fresh_clone(); real = pj.records
-    for error in (OSError, pj.Stop):
+    real = pj.records
+    for error in (pj.Stop, OSError):
+        h = unread(); fresh_clone()
         def records(*a, loose=False, **k):
             if loose and len(a) > 1: raise error('x')
             return real(*a, loose=loose, **k)
@@ -701,7 +702,7 @@ def test_a_gate_job_outside_the_plan_says_the_way_out_of_its_state():
 
 # ---------- practice check 8 ----------
 def test_a_red_first_read_by_the_gate_buys_nothing():
-    """Q1, stories 1 and 2: the red of another command's job is in no file yet when the gate starts"""
+    """practice check 8, stories 1 and 2: the red of another command's job is in no file yet when the gate starts"""
     for args, clone in ((('tests', 'tests/test_a.py'), False), (('suite', '--shards', '5'), False), (('tests', 'tests/test_a.py'), True), (('suite', '--shards', '5'), True)):
         h = W.reset(); W.run(cc, *args); h.finish(h.jobs[0], 'red'); [h.finish(j) for j in h.jobs[1:]]
         if clone: fresh_clone()
@@ -710,7 +711,7 @@ def test_a_red_first_read_by_the_gate_buys_nothing():
 
 
 def test_an_unproven_job_of_another_command_holds_until_it_is_accepted_as_lost():
-    """N1, story 8: a red that stood only in the log, the log lost since"""
+    """practice check 8, story 8: a red that stood only in the log, the log lost since"""
     h = W.reset(); W.tests(); j = h.jobs[0]; tag = j['spec']['tag']; h.finish(j, 'nothing', stage='ERROR'); h.logs[j['id']] = [f'YS-RED {tag} ' + json.dumps(RED)]
     expect(W.tests()[0] == 1, 'the red is seen'); fresh_clone(); h.logs.pop(j['id']); code, out = W.gate(); [h.finish(x) for x in h.jobs[1:]]
     code, out = W.gate(); expect(code == 2 and f'--accept-lost {tag}' in line_of(out), f'{code} {out}')
@@ -737,7 +738,7 @@ def test_every_job_of_another_command_is_named_not_only_the_last():
 
 
 def test_a_job_of_another_command_that_only_cannot_be_read_does_not_stop_buying():
-    """Q1 is for a red: an unreadable one holds the verdict, not the buying"""
+    """the earlier stop is for a red: an unreadable one holds the verdict, not the buying"""
     h = W.reset(); add_job(h, 7); real = cc.download
     def down(path):
         if 'old7' in path: raise fx.Down(path)
@@ -747,8 +748,22 @@ def test_a_job_of_another_command_that_only_cannot_be_read_does_not_stop_buying(
     expect(code == 3 and len(h.jobs) > 1 and 'PENDING' in line_of(out), f'{code} {out}')
 
 
+def test_the_gates_cap_counts_the_running_jobs_of_other_commands():
+    """part a: ten suite jobs of another command still out, and the gate's own ten would be over $0.50 with them"""
+    h = W.reset(); h.price = 0.001; W.run(cc, 'suite'); n = len(h.jobs); fresh_clone(); h.price = 0.0011
+    with newer_program():
+        code, out = W.gate(); expect('part a: REFUSED' in out and not any(j['spec']['check'].startswith('suite') for j in h.jobs[n:]), f'{code} {len(h.jobs) - n} {out}')
+
+
+def test_a_written_red_of_no_slot_stops_buying_wherever_it_stands_among_the_others():
+    for at in (0, 1, 2):
+        h = W.reset(); checks = ['suite-1of10', 'suite-2of10', 'suite-3of10']; checks[at] = 'other-gone'
+        for c in checks: cc.write_red(W.sha, c, [RED])
+        code, out = W.gate(); expect(code == 1 and not h.jobs and 'no slot of this plan' in out, f'{at}: {code} {len(h.jobs)} {out}')
+
+
 def test_only_a_test_file_is_taken_by_tests():
-    """practice 7, N1: whatever else the commit holds under tests/ has no test to run"""
+    """practice check 7: whatever else the commit holds under tests/ has no test to run"""
     import types
     with fx.patched(cc, git=lambda *a, **k: types.SimpleNamespace(returncode=0)):      # the commit holds every file
         for f in ('tests/cloud_gate_fixture.py', 'tests/check_repo.py', 'tests/helper.py'):
