@@ -237,7 +237,7 @@ def report(code, why, slots, seen, reds=None, faults=(), notes=(), files=('tests
 
 def test_the_gates_report_line_by_line():
     st = lambda n, **k: dict(dict(name=n, ok=True, rc=0, seconds=1.0, failing=[]), **k)
-    job = lambda state, res=None, rec=None, notes=(): NS(state=state, res=res, rec=rec, notes=list(notes), tag='tg')
+    job = lambda state, res=None, rec=None, notes=(): NS(state=state, hub='running' if state == 'RUNNING' else 'ended', res=res, rec=rec, notes=list(notes), tag='tg')
     seen_of = lambda **k: {n: NS(state=v[0], jobs=list(v[1:]), faults=[]) for n, v in k.items()}
     lost = dict(check='s2', stage='ERROR', message='m', when='W', why='y')
     files = [f'tests/test_{i}.py' for i in range(1, 7)]
