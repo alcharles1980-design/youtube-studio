@@ -552,7 +552,8 @@ def next_step(obs):
 def slot_lines(sha, slot, obs):
     """-> the report of one slot"""
     tags = ', '.join(f'{j.tag} {j.state}' for j in obs.jobs)
-    out = [f"  {slot['check']}: {obs.state}" + (f' ({tags})' if tags else '') + (f'; next: {next_step(obs) if slot["steps"] is not None or obs.state in ("RED", "RUNNING") else "not a job of this plan: a new commit"}' if obs.state != 'GREEN' else '')]
+    step = 'not a job of this plan: a new commit' if slot.get('steps', 0) is None and obs.state not in ('RED', 'RUNNING') else next_step(obs)      # nothing buys for it
+    out = [f"  {slot['check']}: {obs.state}" + (f' ({tags})' if tags else '') + (f'; next: {step}' if obs.state != 'GREEN' else '')]
     out += [f'      {x}' for x in obs.faults]
     for j in obs.jobs:
         out += [f'      {j.tag}: {x}' for x in j.notes]
