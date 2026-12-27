@@ -67,7 +67,7 @@ class Hub:
         if name in self.down: raise Down(name)
 
     def _job(self, j):
-        return types.SimpleNamespace(id=j['id'], labels=dict(j['labels']), status=types.SimpleNamespace(stage=j['stage'], message='msg of ' + j['id']), durations=types.SimpleNamespace(running_secs=600),
+        return types.SimpleNamespace(id=j['id'], labels=dict(j['labels']), flavor=j.get('flavor', 'cpu-upgrade'), environment=dict(SPEC=json.dumps(dict(dict(timeout=j.get('timeout', 2700)), **j.get('spec', {})))), status=types.SimpleNamespace(stage=j['stage'], message='msg of ' + j['id']), durations=types.SimpleNamespace(running_secs=600),
                                      started_at=None, finished_at=None, created_at=None)
 
     def run_job(self, *, image, command, flavor, env, secrets, timeout, labels):

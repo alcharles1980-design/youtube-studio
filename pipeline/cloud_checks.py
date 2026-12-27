@@ -388,14 +388,24 @@ def common_of(slot, sha, price_h):
                 approved_by='agent within the $3 run limit (Albert 19 Dec 2026)')
 
 
+def own(slot, job):
+    """a job found on the hub is booked as ITSELF: its own machine, time limit, mode and branch, as the job says them, never this command's --flavor, --timeout or branch. A job that does not say is not booked."""
+    spec = json.loads(job.environment['SPEC'])
+    return dict(slot, flavor=str(job.flavor), timeout=int(spec['timeout']), mode=spec.get('mode', slot['mode']), branch=spec.get('branch'))
+
+
 def book(api, slot, sha, j):
     """AFTER the facts are taken: the record of a job found on the hub, the ACTUAL row, the record closed, the log and the pictures kept for people. Nothing here removes a fact."""
     try:
         paidjob.records()      # a damaged record stops the booking: adopting the job would write over the file a person must look at
-        if j.hubjob is not None and (not j.rec or (not j.rec.get('job_id') and j.rec['state'] == 'closed')):      # also a launch abandoned unseen whose job turned up: its cost is measured
-            j.rec = paidjob.adopt(api, j.hubjob, **common_of(slot, sha, round(prices(api)[slot['flavor']] * 60, 5)))
-        if j.rec:
-            with paidjob.locked():
+        with paidjob.locked():      # the record is read again and written under one lock: another process may have made it, or put a red into it
+            if j.hubjob is not None:
+                had = paidjob.find(tag=j.tag)
+                if not had or (not had.get('job_id') and had['state'] == 'closed'):      # also a launch abandoned unseen whose job turned up: its cost is measured
+                    its = own(slot, j.hubjob)
+                    had = paidjob.adopt(api, j.hubjob, branch=its['branch'], **common_of(its, sha, round(prices(api)[its['flavor']] * 60, 5)))
+                j.rec = had
+            if j.rec:
                 r = paidjob.find(tag=j.rec['tag'])
                 if j.job_id: r = paidjob.refresh(api, paidjob.resolve(api, r))      # a lost launch's job id, the stage, the ACTUAL row
                 if r['state'] == 'open' and j.hub == 'ended':      # it completed: with its cost booked the run can be closed

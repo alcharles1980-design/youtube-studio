@@ -46,6 +46,19 @@ def main():
     tree = ast.parse(source, path); want, checks, seen, me = set(), set(), set(), os.getpid()
     defs = (ast.FunctionDef, ast.AsyncFunctionDef)
     first = lambda n: min([n.lineno, *[d.lineno for d in n.decorator_list]])      # as the compiled code says it
+    def testish(t):      # does the thing bound to have a test-like name: a name, an attribute, a string key, or one of several targets
+        if isinstance(t, (ast.Tuple, ast.List)): return any(testish(e) for e in t.elts)
+        if isinstance(t, ast.Starred): return testish(t.value)
+        name = t.id if isinstance(t, ast.Name) else t.attr if isinstance(t, ast.Attribute) else t.slice.value if isinstance(t, ast.Subscript) and isinstance(t.slice, ast.Constant) else ''
+        return str(name).startswith('test')
+    def bound(n):      # the lambdas this node gives a test-like name, in every binding form: =, annotated, :=, several at once, setattr
+        if isinstance(n, ast.Assign): targets, value = n.targets, n.value
+        elif isinstance(n, (ast.AnnAssign, ast.NamedExpr)): targets, value = [n.target], n.value
+        elif isinstance(n, ast.Call) and getattr(n.func, 'id', '') == 'setattr' and len(n.args) == 3 and isinstance(n.args[1], ast.Constant): targets, value = [ast.Name(str(n.args[1].value))], n.args[2]
+        else: return []
+        if not any(testish(t) for t in targets): return []
+        several = isinstance(value, (ast.Tuple, ast.List)) and any(isinstance(t, (ast.Tuple, ast.List)) for t in targets)      # a, test_b = ..: a list bound to one name is no function
+        return [x for x in (value.elts if several else [value]) if isinstance(x, ast.Lambda)]
     def walk(node, head):
         for n in ast.iter_child_nodes(node):
             if isinstance(n, ast.ClassDef): walk(n, head + n.name + '.')
@@ -54,7 +67,7 @@ def main():
                 elif n.name.startswith('check'): checks.add((head + n.name, first(n)))
                 walk(n, head + n.name + '.<locals>.')      # one indent too many must not hide a test
             else:
-                if isinstance(n, ast.Assign) and isinstance(n.value, ast.Lambda) and any(getattr(t, 'id', '').startswith('test') for t in n.targets): want.add((head + '<lambda>', n.value.lineno))
+                for x in bound(n): want.add((head + '<lambda>', x.lineno))
                 walk(n, head)
     walk(tree, '')
     def constant(n):
