@@ -197,7 +197,7 @@ def gate(api, o, sha, branch, url, reds):
     if o.accept_lost: cc.accept_lost(api, sha, slots, o.accept_lost, keep)
     seen = cc.observe(api, sha, slots, keep); cc.overlay(seen, reds)
     ours = {s['key']: s['check'] for s in plan['slots']}
-    if not why and any(key not in ours if key else check not in ours.values() for check, key in written):
+    if not why and (any(key not in ours if key else check not in ours.values() for check, key in written) or any(seen[s['check']].state == 'RED' for s in extra)):      # also a red first read now
         why = 'a red is written down on this machine for a job of this commit that is no slot of this plan: nothing is bought; the next step is a new commit'
     why = why or next(iter(lost), None)
     if why: notes = [why]

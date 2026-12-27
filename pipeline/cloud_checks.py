@@ -444,7 +444,7 @@ def observe(api, sha, slots, keep=lambda check, reds: None):
 
 
 # ---------- the other jobs of the commit: bought by another command, or by another job program ----------
-COUNTS = ('RED', 'RUNNING', 'PENDING')      # the states in which a job that is no slot of this command counts
+COUNTS = ('RED', 'RUNNING', 'PENDING', 'UNPROVEN')      # the states in which a job that is no slot of this command counts
 
 
 def other_slot(key, **kv):
@@ -463,7 +463,7 @@ def others(api, sha, slots):
 
 
 def counted(slots, seen):
-    """the states the verdict rests on: every slot's, and of another command's job only a red one or one that is not over"""
+    """the states the verdict rests on: every slot's, and of another command's job only a red one, one that is not over, or one that may have been red (--accept-lost ends that)"""
     return [seen[s['check']].state for s in slots if not s.get('other') or seen[s['check']].state in COUNTS]
 
 

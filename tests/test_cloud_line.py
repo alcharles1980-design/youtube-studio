@@ -515,8 +515,8 @@ def test_a_red_from_another_worktree_is_in_the_gate():
 
 
 def test_another_commands_job_without_a_red_never_holds_a_sound_commit():
-    """can the label stop a sound commit for ever: no. A green, a broken or an unproven job of another command does not count"""
-    for how in ('green', 'setup', 'open'):
+    """can the label stop a sound commit for ever: no. A green or a broken job of another command does not count"""
+    for how in ('green', 'setup'):
         h = W.reset(); W.tests(); h.finish(h.jobs[0], how); fresh_clone(); code, out = W.gate(); expect(code == 3 and len(h.jobs) > 1, f'{how}: {code} {out}')
         h.finish_all() if how == 'green' else [h.finish(j) for j in h.jobs[1:]]
         code, out = W.gate(); expect(code == 0, f'{how}: {code} {out}')
@@ -565,6 +565,164 @@ def test_running_jobs_of_the_commit_count_against_the_cap():
     with newer_program():
         code, out = W.run(cc, 'suite'); expect(len(h.jobs) == n and 'REFUSED' in out, f'{code} {len(h.jobs) - n} {out}')
         h.finish_all(); code, out = W.run(cc, 'suite'); expect(len(h.jobs) == 2 * n, f'once they are over it buys: {code} {out}')
+
+
+def line_of(out, head='  other-'): return next((l for l in out.split('\n') if l.startswith(head)), '')
+
+
+def listing(h, when):
+    """the hub's listing by the commit's label, changed at its n-th call of a command: when(n, got) -> what is answered, or raises"""
+    real = h.list_jobs; n = [0]
+    def f(*a, labels=None, **k):
+        got = real(*a, labels=labels, **k)
+        if 'ys_commit' not in (labels or {}): return got
+        n[0] += 1; return when(n[0], got)
+    h.list_jobs = f
+    return real
+
+
+def down_at(*at):
+    def f(n, got):
+        if n in at: raise fx.Down('x')
+        return got
+    return f
+
+
+def suite(*a): return W.run(cc, 'suite', *a)
+
+
+def test_either_listing_of_a_run_failing_alone_means_no_pass():
+    for run in (W.gate, suite):
+        for at in (1, 2):
+            h = W.reset(); run(); h.finish_all(); real = listing(h, down_at(at)); code, out = run(); h.list_jobs = real
+            expect(code == 2, f'listing {at}: {code} {out}'); expect(run()[0] == 0, 'listed again')
+
+
+def add_job(h, i, how=None):
+    """another command's job of this commit, bought now"""
+    j = foreign(h, i, how or 'green'); j['labels'] = dict(ys_commit=W.sha, ys_key=str(i) * 16, ys_run=f'old{i}')
+    if how is None: j['stage'] = 'RUNNING'; h.files.pop(f'runs/old{i}.json'); h.logs.pop(j['id'], None)
+    return j
+
+
+def test_a_job_bought_during_the_run_counts_while_it_runs_and_its_red_is_written_down():
+    for run in (lambda: W.run(cg, 'HEAD'), suite):
+        for how, want in ((None, 3), ('red', 1)):
+            h = W.reset(); run(); h.finish_all()
+            def when(n, got):
+                if n == 1: add_job(h, 7, how)
+                return [] if n == 1 else got
+            real = listing(h, when); code, out = run(); h.list_jobs = real
+            expect(code == want and sum(l.startswith('  other-') for l in out.split('\n')) == 1, f'{how}: {code} {out}')
+            if how: paid(); h.jobs.pop(); code, out = run(); expect(code == 1, f'written down: {code} {out}')
+
+
+def test_a_red_read_before_the_buying_stops_again():
+    for run in (W.gate, suite):
+        h = W.reset(); run(); [h.finish(j, 'setup') for j in h.jobs]; add_job(h, 7, 'red'); n = len(h.jobs); code, out = run('--again')
+        expect(code == 1 and len(h.jobs) == n, f'{code} {len(h.jobs) - n} {out}')
+
+
+def test_suite_waits_as_long_as_asked():
+    import types, io, contextlib
+    h = W.reset(); now = [0.0]; naps = []
+    def sleep(s): naps.append(s); now[0] += s; h.finish_all()
+    with fx.patched(cc, time=types.SimpleNamespace(time=lambda: now[0], sleep=sleep)):
+        with contextlib.redirect_stdout(io.StringIO()): code = cc.main(['suite', '--commit', W.sha, '--wait', '100'], api=h)
+    expect(code == 0 and naps, f'{code} {naps}')
+
+
+def test_pictures_do_not_wait_for_the_commits_check_jobs():
+    h = W.reset(); add_job(h, 7); W.run(cc, 'pictures', 'content/2026-01-01-case'); [h.finish(j) for j in h.jobs[1:]]
+    code, out = W.run(cc, 'pictures', 'content/2026-01-01-case'); expect(code == 0, f'{code} {out}')
+
+
+def unread(how='red'):
+    """a standalone job whose result no command has read: only its run record and the hub know it"""
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], how); return h
+
+
+def test_the_run_records_are_read_also_when_the_listing_shows_nothing():
+    for extra in ('', 'damaged'):
+        h = unread()
+        if extra: (W.r / '.git/ys_paid_runs/zz-damaged.json').write_text('{')
+        real = listing(h, lambda n, got: []); code, out = W.gate(); h.list_jobs = real
+        expect(code == 1 and 'planted' in out, f'{extra}: {code} {out}')
+
+
+def test_every_run_record_of_the_commit_is_read_the_first_and_the_last():
+    for bad in (0, 1):
+        h = W.reset(); W.tests(); W.run(cc, 'tests', 'tests/test_b.py'); h.finish(h.jobs[bad], 'red'); h.finish(h.jobs[1 - bad])
+        real = listing(h, lambda n, got: []); code, out = W.gate(); h.list_jobs = real
+        expect(code == 1 and 'planted' in out, f'job {bad}: {code} {out}')
+
+
+def test_a_run_record_of_another_commit_is_not_read():
+    h = unread(); f = next((W.r / '.git/ys_paid_runs').glob('*.json')); r = json.loads(f.read_text()); r.update(items=['000000000000:tests-x'], reds=[RED]); f.write_text(json.dumps(r)); h.jobs.clear()
+    code, out = W.gate(); h.finish_all(); code, out = W.gate(); expect(code == 0, f'{code} {out}')
+
+
+def test_unreadable_run_records_do_not_hide_the_red_the_hub_lists():
+    h = unread(); fresh_clone(); real = pj.records
+    def records(*a, loose=False, **k):
+        if loose and len(a) > 1: raise OSError('x')
+        return real(*a, loose=loose, **k)
+    with fx.patched(pj, records=records): code, out = W.gate()
+    expect(code == 1 and 'planted' in out, f'{code} {out}')
+    def stop(*a, loose=False, **k):
+        if loose and len(a) > 1: raise KeyboardInterrupt
+        return real(*a, loose=loose, **k)
+    W.reset()
+    with fx.patched(pj, records=stop):
+        try: W.gate(); expect(False, 'an interrupt was swallowed')
+        except KeyboardInterrupt: pass
+
+
+def test_the_next_step_of_another_commands_job_fits_its_state():
+    h = unread(); fresh_clone(); code, out = W.gate(); expect(line_of(out).endswith('next: a red stays: fix it in a new commit'), line_of(out))
+    h = unread('setup'); fresh_clone(); code, out = W.gate(); expect(line_of(out).endswith("next: another command's job: it does not count here"), line_of(out))
+    h = unread('open'); fresh_clone(); code, out = W.gate(); expect('--accept-lost' in line_of(out), line_of(out))
+
+
+def test_a_launch_that_never_happened_is_not_counted_and_not_bought():
+    h = W.reset(); W.tests(); f = next((W.r / '.git/ys_paid_runs').glob('*.json')); r = json.loads(f.read_text()); r.update(stage='NEVER_LAUNCHED', state='closed', job_id=None); f.write_text(json.dumps(r)); h.jobs.clear()
+    code, out = W.gate(); expect(code == 3 and 'not bought' not in out, f'{code} {out}'); h.finish_all(); code, out = W.gate(); expect(code == 0, f'{code} {out}')
+
+
+def test_a_gate_job_outside_the_plan_says_the_way_out_of_its_state():
+    """the earlier rule for foreign gate jobs: run again while it runs, else a new commit"""
+    h = W.reset(); j = foreign(h, 1); j['stage'] = 'RUNNING'; h.files.pop('runs/old1.json'); h.logs.pop(j['id'], None); code, out = W.gate()
+    expect('next: run the same command again' in line_of(out), line_of(out))
+    for how in ('open', 'nothing'):
+        h = W.reset(); foreign(h, 1, how); h.down.add('download:runs') if how == 'nothing' else None; code, out = W.gate(); h.down.clear()
+        expect(line_of(out).endswith('next: not a job of this plan: a new commit'), f'{how}: {line_of(out)}')
+
+
+# ---------- practice check 8 ----------
+def test_a_red_first_read_by_the_gate_buys_nothing():
+    """Q1, stories 1 and 2: the red of another command's job is in no file yet when the gate starts"""
+    for args, clone in ((('tests', 'tests/test_a.py'), False), (('suite', '--shards', '5'), False), (('tests', 'tests/test_a.py'), True), (('suite', '--shards', '5'), True)):
+        h = W.reset(); W.run(cc, *args); h.finish(h.jobs[0], 'red'); [h.finish(j) for j in h.jobs[1:]]
+        if clone: fresh_clone()
+        n = len(h.jobs); code, out = W.gate()
+        expect(code == 1 and len(h.jobs) == n and 'planted' in out and 'no slot of this plan: nothing is bought; the next step is a new commit' in out, f'{args}, clone {clone}: {code} {len(h.jobs) - n} {out}')
+
+
+def test_an_unproven_job_of_another_command_holds_until_it_is_accepted_as_lost():
+    """N1, story 8: a red that stood only in the log, the log lost since"""
+    h = W.reset(); W.tests(); j = h.jobs[0]; tag = j['spec']['tag']; h.finish(j, 'nothing', stage='ERROR'); h.logs[j['id']] = [f'YS-RED {tag} ' + json.dumps(RED)]
+    expect(W.tests()[0] == 1, 'the red is seen'); fresh_clone(); h.logs.pop(j['id']); code, out = W.gate(); [h.finish(x) for x in h.jobs[1:]]
+    code, out = W.gate(); expect(code == 2 and f'--accept-lost {tag}' in line_of(out), f'{code} {out}')
+    code, out = W.gate('--accept-lost', tag, 'the machine was lost'); expect(code == 0 and 'ACCEPTED AS LOST' in out, f'{code} {out}')
+    code, out = W.gate(); expect(code == 0, f'{code} {out}')
+    h = W.reset(); W.tests(); j = h.jobs[0]; h.finish(j, 'open'); fresh_clone(); tag = j['spec']['tag']; W.run(cc, 'suite'); [h.finish(x) for x in h.jobs[1:]]
+    code, out = W.run(cc, 'suite'); expect(code == 2 and f'--accept-lost {tag}' in out, f'suite: {code} {out}')
+    code, out = W.run(cc, 'suite', '--accept-lost', tag, 'why'); expect(code == 0, f'suite, accepted: {code} {out}')
+
+
+def test_a_hung_job_that_was_cancelled_before_it_began_does_not_count():
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], 'nothing', stage='CANCELED', began=False, log=False); fresh_clone(); W.gate(); [h.finish(x) for x in h.jobs[1:]]
+    code, out = W.gate(); expect(code == 0 and 'BROKEN' in line_of(out), f'{code} {out}')
 
 
 def test_only_a_test_file_is_taken_by_tests():
