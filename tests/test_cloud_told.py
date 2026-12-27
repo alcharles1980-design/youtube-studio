@@ -100,7 +100,8 @@ def test_records_or_keep_that_stop_or_fail_never_lose_the_verdict():
             W.reset(); code, out = tool(); expect(out.startswith('REFUSED: no commit'), f'{out}')
     h = W.reset(); W.tests(); h.finish(h.jobs[0], 'red'); W.tests()
     with fx.patched(cc, observe=raising(cc.NoVerdict('x'))), fx.patched(pj, records=raising(pj.Stop('damaged'))):
-        code, out = W.tests(); expect(code == 2, f'records that stop inside the crash path: {code} {out}')
+        code, out = W.tests(); expect(code == 1 and 'RED ' in out, f'records that stop inside the crash path: the reds file still holds it: {code} {out}')
+        (W.r / f'.git/ys_gate_runs/{W.sha}.reds').unlink(); code, out = W.tests(); expect(code == 2, f'nothing readable holds a red: no verdict, no crash: {code} {out}')
     h = W.reset(); W.gate(); h.finish_all()
     with fx.patched(cg, report=raising(pj.Stop('no room'))):
         code, out = W.gate(); expect(code == 0 and 'could not be printed whole' in out, f'the report cannot change the code: {code} {out}')
