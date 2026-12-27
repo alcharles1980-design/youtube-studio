@@ -153,6 +153,7 @@ def test_two_jobs_out_one_of_them_with_no_record():
         return real(api, job, **k)
     with fx.patched(pj, adopt=adopt): code, out = W.gate()
     expect(code == 3 and 'has no run record here yet' in out, f'{code} {out}')
+    expect(W.records() and all(r.get('from_hub') for r in W.records()), 'a record made from a job found on the hub says so (gpu_images reads it as not started here)')
 
 
 def test_the_record_is_shared_by_every_worktree():
@@ -203,6 +204,10 @@ def test_a_damaged_commit_record_does_not_hide_a_red_from_a_standalone_run():
     """R4: an error is not an input of the verdict"""
     h = W.reset(); W.tests(); h.finish(h.jobs[0], 'red'); f = cg.record_of(W.sha); f.parent.mkdir(parents=True, exist_ok=True); f.write_text('{')
     code, out = W.tests(); expect(code == 1, f'{code} {out}')
+    for name, text in (('.reds', '{'), ('.json', '{')):      # either file damaged: the red is still in the run record
+        f.with_suffix(name).write_text(text)
+        for tool in (W.tests, W.gate):
+            code, out = tool(); expect(code == 1, f'{name}: {code} {out}')
 
 
 def test_a_person_ending_the_command_is_never_turned_into_a_verdict():
@@ -294,6 +299,139 @@ def test_the_gate_waits_as_long_as_asked():
         out = __import__('io').StringIO()
         with __import__('contextlib').redirect_stdout(out): code = cg.main([W.sha, '--wait', '100'], api=h)
     expect(code == 0 and naps, f'{code} {naps}')
+
+
+def runner():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('run_check_line', fx.ROOT / 'pipeline/cloudjobs/run_check.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def test_an_interrupt_at_any_one_hub_call_comes_out():
+    """R4: an interrupt is no fact. It is raised at the n-th call only, so a call site that swallows it is not saved by a later one raising it again"""
+    def red_one(h): W.tests(); h.finish(h.jobs[0], 'red')
+    def green_one(h): W.tests(); h.finish(h.jobs[0])
+    def nothing(h): W.tests(); h.finish(h.jobs[0], 'nothing', stage='ERROR')
+    def found(h): W.tests(); h.finish(h.jobs[0]); paid()
+    for before in (lambda h: None, red_one, green_one, nothing, found):
+        for name in ('list_jobs', 'list_jobs_hardware', 'inspect_job', 'download', 'fetch_job_logs', 'create_repo'):
+            for n in (1, 2, 3, 4):
+                h = W.reset(); before(h); seen = []
+                def hook(*a):
+                    seen.append(1)
+                    if len(seen) == n: raise KeyboardInterrupt
+                h.hook[name] = hook
+                try: W.tests(); came = False
+                except KeyboardInterrupt: came = True
+                expect(came == (len(seen) >= n), f'{name}, call {n}: swallowed')
+                if len(seen) < n: break
+
+
+def test_a_green_result_holds_every_step_asked_for():
+    """R3: GREEN only when every step the slot expects ran and passed"""
+    for i in (0, -1):
+        h = W.reset(); W.run(cc, 'suite', '--shards', '1'); h.finish(h.jobs[0], change=lambda r, i=i: r['steps'].pop(i)); code, out = W.run(cc, 'suite', '--shards', '1')
+        expect(code == 2, f'step {i} missing: {code} {out}')
+
+
+def test_the_gate_names_every_failing_step_of_a_red_job():
+    """the report names each red step"""
+    h = W.reset(); W.gate(); h.finish_all()
+    h.finish(h.jobs[2], 'red', change=lambda r: r.update(steps=[dict(name=f'step-{i:02}', rc=1, ok=False, seconds=1.0, failing=[f'why-{i:02}']) for i in range(12)], reds=12))
+    code, out = W.gate(); expect(code == 1 and all(f'step-{i:02}' in out and f'why-{i:02}' in out for i in range(12)), out)
+
+
+def test_the_gate_names_the_reds_of_every_check():
+    W.reset()
+    for c in ('c1', 'c2', 'c3'): cc.write_red(W.sha, c, [[f'name-of-{c}', 1, ['why']]])
+    code, out = W.gate(); expect(code == 1 and all(f'name-of-{c}' in out for c in ('c1', 'c2', 'c3')), out)
+
+
+def gate_json(): return json.loads((W.r / f'WORK/cloud_gate/{W.sha}/gate.json').read_text())
+
+
+def test_every_accepted_word_is_in_the_gate_file():
+    """R6: an accepted run is printed in every later report"""
+    h = W.reset(); W.gate(); h.finish_all(); two = [h.jobs[0], h.jobs[-1]]
+    for j in two: h.finish(j, 'open')
+    W.gate(); W.gate(*[w for j in two for w in ('--accept-lost', j['spec']['tag'], 'why')])
+    W.gate(); got = gate_json()['accepted_lost']; expect(len(got) == 2 and all(any(j['spec']['tag'] in x for x in got) for j in two), f'{got}')
+
+
+def test_every_slot_that_is_not_green_is_named_with_its_state():
+    h = W.reset(); h.price = 0.002; code, out = W.gate(); slots = W.gate_record()['slots']
+    expect(all(f"  {s['check']}: ABSENT" in out for s in slots if s['label'] == 'a'), out)
+    h = W.reset(); W.gate(); h.down |= {'inspect_job', 'download:runs'}; code, out = W.gate(); h.down.clear()
+    expect(all(f"  {s['check']}: PENDING" in out for s in W.gate_record()['slots']), out)
+    h = W.reset(); W.run(cc, 'suite'); code, out = W.run(cc, 'suite')
+    expect(len(h.jobs) > 1 and all(f"  {j['spec']['check']}: RUNNING" in out for j in h.jobs), out)
+
+
+def test_a_part_shows_the_time_of_its_longest_job():
+    for i in (0, -2):
+        h = W.reset(); W.gate(); h.finish_all(); h.finish(h.jobs[i], change=lambda r: r.update(seconds=600.0)); W.gate()
+        got = [p['seconds'] for p in gate_json()['parts'] if p['part'] == 'a']; expect(got == [600.0], f'{i}: {got}')
+
+
+def test_a_red_gate_says_that_jobs_still_run_when_only_some_do():
+    h = W.reset(); W.gate(); n = len(h.jobs); h.finish_all(); h.finish(h.jobs[0], 'red'); h.jobs[n // 2]['stage'] = 'RUNNING'
+    code, out = W.gate(); expect(code == 1 and 'Jobs still run' in out, out)
+    h.finish(h.jobs[n // 2]); code, out = W.gate(); expect(code == 1 and 'Jobs still run' not in out, out)
+
+
+def test_the_gate_is_green_only_when_every_slot_is_the_first_and_last_too():
+    """R4: the verdict is over every slot"""
+    for i in (0, -2, -1):
+        h = W.reset(); W.gate(); h.finish_all(); h.jobs[i]['stage'] = 'RUNNING'; del h.files[f"runs/{h.jobs[i]['spec']['tag']}.json"]
+        code, out = W.gate(); expect(code == 3, f'{i}: {code} {out}')
+
+
+def test_a_red_of_a_slot_of_the_plan_is_never_called_a_stray():
+    for i in (0, -1):
+        h = W.reset(); W.gate(); h.finish_all(); h.finish(h.jobs[i], 'red'); W.gate(); code, out = W.gate()
+        expect(code == 1 and 'no slot of this plan' not in out, f'{i}: {out}')
+
+
+def test_a_commit_that_cannot_be_read_in_full_passes_no_part():
+    h = W.reset(); W.gate(); h.finish_all(); expect(W.gate()[0] == 0, 'green first'); W.gate_record(); (W.r / f'.git/ys_gate_runs/{W.sha}.json').unlink(); foreign(h, 1, 'green')
+    code, out = W.gate(); parts = {p['part']: p['state'] for p in gate_json()['parts']}
+    expect(code == 2 and parts['a'] != 'PASS' and parts['d'] != 'PASS' and 'a new commit' in out, f'{code} {parts} {out}')
+
+
+def test_a_run_cut_at_any_place_is_slow():
+    """docs/CLOUD_GATE.md part d: a run that did not end inside the limit is SLOW"""
+    for at in (0, 1, 2):
+        steps = [dict(name=f'tests/t.py #{i + 1}', rc=None if i == at else 1, ok=False, seconds=1.0) for i in range(3)]
+        expect(cg.judge_repeat('tests/t.py', steps, 3)[0] == 'SLOW', f'run {at + 1}: {cg.judge_repeat("tests/t.py", steps, 3)}')
+
+
+def test_every_repeated_file_has_its_own_line():
+    import types
+    files = ['tests/a.py', 'tests/b.py', 'tests/c.py']; slot = dict(label='d', steps=['x'], check='r', spec=dict(files=files))
+    res = dict(steps=[dict(name=f'{f} #1', rc=0, ok=True, seconds=1.0) for f in files])
+    got = cg.repeat_lines([slot], dict(r=types.SimpleNamespace(jobs=[types.SimpleNamespace(res=res)])), 1)
+    expect([e for e, _ in got] == ['ok'] * 3 and all(f in l for f, (_, l) in zip(files, got)), f'{got}')
+
+
+def test_a_job_outside_the_plan_that_the_hub_stops_listing_is_still_not_offered():
+    h = W.reset(); foreign(h, 1)
+    real = h.list_jobs; h.list_jobs = lambda *a, labels=None, **k: [] if 'ys_key' in (labels or {}) else real(*a, labels=labels, **k)
+    code, out = W.gate()
+    line = next(l for l in out.split('\n') if l.startswith('  other-')); expect('ABSENT' in line and line.endswith('next: not a job of this plan: a new commit'), line)
+
+
+def test_a_step_stopped_with_exactly_its_limit_left_was_stopped_by_the_job():
+    import types
+    m = runner(); d = fx.tmp('ys_line_'); m.time = types.SimpleNamespace(time=lambda: 1000.0, sleep=lambda s: None)
+    run = m.Run(d, 1050.0, {}); run.tag = 'T'; run.say = lambda t: None; run.sh = lambda *a, **k: (None, '')
+    run.step('n', ['c'], d, limit=50); expect(run.steps[0].get('none') and run.steps[0].get('cut'), f'{run.steps}')
+
+
+def test_every_picture_of_a_pack_is_sent():
+    m = runner(); d = fx.tmp('ys_line_'); (d / 'pack').mkdir(); sent = []
+    for n in ('1.png', '2.png', '3.png'): (d / 'pack' / n).write_bytes(b'p')
+    m.put = lambda spec, token, files, message: sent.extend(p for p, _ in files)
+    m.upload(dict(tag='T', dir='checks/s/c'), d, 'x'); expect(all(f'checks/s/c/pack/{n}.png' in sent for n in (1, 2, 3)), f'{sent}')
 
 
 if __name__ == '__main__': fx.main(globals(), 'the finish line')
