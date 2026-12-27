@@ -132,6 +132,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-26 · bash /home/claude/safe_run.sh --make takes a commit from the main clone: pass the full id of the work copy's commit, not HEAD. _(ops/cloud-gate-core, unknown)_
 - 2026-12-26 · Removing a test file that an earlier Fixes commit of the same branch changed fails scripts/failfirst.py (test on HEAD: the test file is not there): run it before deleting test files, and move the regression tests rather than drop them. _(ops/cloud-gate-core, unknown)_
 - 2026-12-26 · A scratch copy for a break run needs channel/, sessions/costs.csv, its own git repo and a TMPDIR outside it, else the unchanged copy is red _(ops/cloud-gate-core, unknown)_
+- 2026-12-26 · The dataset takes 128 commits an hour and a check job makes 2: a large break run plus a gate needs the count of the last hour first _(ops/cloud-gate-core, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
