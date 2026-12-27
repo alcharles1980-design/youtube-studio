@@ -450,7 +450,7 @@ def test_two_first_runs_and_two_buys_at_once():
         f.write_text(first); cg.plan_of(h, W.sha); expect(f.read_text() == first, 'one record wins')
     h = W.reset()
     def racer(labels):
-        if labels and 'ys_key' in labels and h.calls.count('list_jobs') == 13: h.jobs.append(dict(id='c' * 24, labels=dict(labels, ys_run='racer', ys_gate=W.sha), stage='RUNNING'))
+        if labels and 'ys_key' in labels and h.calls.count('list_jobs') == 14: h.jobs.append(dict(id='c' * 24, labels=dict(labels, ys_run='racer', ys_gate=W.sha), stage='RUNNING'))
     h.hook['list_jobs'] = racer; code, out = W.gate(); expect(len(h.jobs) == 11 and 'jobs changed' in out, f'the other gate bought it first: {len(h.jobs)} {out}')
 
 

@@ -159,16 +159,16 @@ def test_what_is_known_of_a_pushed_commit():
 
 
 def test_what_a_standalone_command_may_name():
-    log = []; have = {'tests/a.py', 'tests/b.py', 'tests/sub/c.py', 'tests/d.txt', 'content/v-1.x/visuals/media_manifest.json', 'content/bad name/visuals/media_manifest.json'}
+    log = []; have = {'tests/test_a.py', 'tests/test_b.py', 'tests/sub/test_c.py', 'tests/test_d.txt', 'tests/helper.py', 'content/v-1.x/visuals/media_manifest.json', 'content/bad name/visuals/media_manifest.json'}
     def plan(mode, targets):
         with fx.patched(cc, git=git_stub(lambda a: '' if a[2].startswith(S + ':') and a[2].split(':', 1)[1] in have else None, log)): return said_by(cc.plan, mode, targets, S)
     eq(plan('suite', []), ('suite', 'repo-checks', {}), 'suite')
     eq(plan('suite', ['x']), ('refused', 'suite takes no target'), 'suite with a target')
-    h = hashlib.sha256(b'tests/a.py\ntests/b.py').hexdigest()[:8]
-    log.clear(); eq(plan('tests', ['tests/b.py', 'tests/a.py', 'tests/b.py']), ('tests-' + h, 'repo-checks', {'files': ['tests/a.py', 'tests/b.py']}), 'tests')
-    eq(log, [('cat-file', '-e', f'{S}:tests/a.py'), ('cat-file', '-e', f'{S}:tests/b.py')], 'each is looked up in the commit')
+    h = hashlib.sha256(b'tests/test_a.py\ntests/test_b.py').hexdigest()[:8]
+    log.clear(); eq(plan('tests', ['tests/test_b.py', 'tests/test_a.py', 'tests/test_b.py']), ('tests-' + h, 'repo-checks', {'files': ['tests/test_a.py', 'tests/test_b.py']}), 'tests')
+    eq(log, [('cat-file', '-e', f'{S}:tests/test_a.py'), ('cat-file', '-e', f'{S}:tests/test_b.py')], 'each is looked up in the commit')
     eq(plan('tests', []), ('refused', 'name at least one tests/<file>.py'), 'no file')
-    eq(plan('tests', ['tests/a.py', 'tests/none.py', 'tests/sub/c.py', 'tests/d.txt']), ('refused', f'not a test file of commit {S[:12]}: tests/d.txt, tests/none.py, tests/sub/c.py'), 'bad files')
+    eq(plan('tests', ['tests/test_a.py', 'tests/test_none.py', 'tests/sub/test_c.py', 'tests/test_d.txt', 'tests/helper.py']), ('refused', f'not a test file of commit {S[:12]}: tests/helper.py, tests/sub/test_c.py, tests/test_d.txt, tests/test_none.py'), 'bad files')
     eq(plan('pictures', ['content/v-1.x']), ('pictures-v-1.x', 'v-1.x', {'video': 'v-1.x'}), 'pictures')
     eq(plan('pictures', ['content/v-1.x/']), ('pictures-v-1.x', 'v-1.x', {'video': 'v-1.x'}), 'a slash after it')
     for bad in ([], ['content/a', 'content/b']): eq(plan('pictures', bad), ('refused', 'pictures takes one content/<folder>'), f'{bad}')
