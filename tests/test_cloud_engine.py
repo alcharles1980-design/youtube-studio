@@ -314,12 +314,12 @@ def test_the_standalone_report_and_its_crash():
         code, out = W.tests(); expect(code == 0 and 'could not be printed' in out, f'{code} {out}')
     h = W.reset(); W.tests(); h.finish(job(h), 'red')
     with fx.patched(cc, launch=lambda *a, **k: 1 / 0):
-        code, out = W.tests(); expect(code == 1 and '  RED tests/test_a.py: AssertionError: planted' in out and 'no verdict (ZeroDivisionError' in out, f'a crash after a red was seen: {code} {out}')
+        code, out = W.tests(); expect(code == 1 and ': tests/test_a.py: AssertionError: planted' in out and 'no verdict (ZeroDivisionError' in out, f'a crash after a red was seen: {code} {out}')
     with fx.patched(cc, observe=lambda *a, **k: 1 / 0):
-        code, out = W.tests(); expect(code == 1 and '  RED tests/test_a.py: AssertionError: planted' in out, f'a crash before: the record\'s red: {code} {out}')
-    pj.save(dict(W.records()[0], tag='other-slot', key='0' * 16, reds=[['elsewhere', 1, []]]))
+        code, out = W.tests(); expect(code == 1 and ': tests/test_a.py: AssertionError: planted' in out, f'a crash before: the record\'s red: {code} {out}')
+    pj.save(dict(W.records()[0], tag='other-slot', key='0' * 16, reds=[['elsewhere', 1, []]])); pj.save(dict(W.records()[0], tag='other-commit', key='1' * 16, items=['0' * 12 + ':x'], reds=[['foreign-commit', 1, []]]))
     with fx.patched(cc, observe=lambda *a, **k: 1 / 0):
-        code, out = W.tests(); expect('elsewhere' not in out, f'only the reds of these slots: {out}')
+        code, out = W.tests(); expect('elsewhere' in out and 'foreign-commit' not in out, f'every red of this commit, none of another: {out}')
     code, out = W.tests('--accept-lost', 'other-slot', 'x'); expect(code == 1 and 'no run record here that belongs' in out, f'a run of another check: {out}')
     h = W.reset(); W.tests(); h.finish(job(h), 'nothing', stage='ERROR', log=False); W.tests(); tag = job(h)['spec']['tag']; h.after['inspect_job'] = 1
     code, out = W.tests('--accept-lost', tag, 'why'); expect('the hub could not be asked (Down)' in out, out)
@@ -337,7 +337,7 @@ def test_the_gate_record_and_reds_by_hand():
         if rec_: f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(rec_))
         before = f.read_text() if rec_ else None; reds = {}; cg.keep_red(W.sha, reds, 'c', [('n', 1, [])])
         expect(reds['c'] and (f.read_text() if f.exists() else None) == before, f'no record to write into: memory holds it: {reds}')
-    f = cg.record_of(W.sha)
+    W.reset(); f = cg.record_of(W.sha); f.parent.mkdir(parents=True, exist_ok=True)
     for bad in (dict(commit='0' * 40, failed={}), dict(commit=W.sha, failed=[])):
         f.write_text(json.dumps(bad)); code, out = W.gate(); expect(code == 2 and 'damaged' in out, f'{bad}: {out}')
     f.write_text(json.dumps(dict(commit=W.sha, failed=dict(a={'s': 'old red one'})))); expect(cg.known_reds(W.sha, {'m': [('k', 1, ['why k'])]}) == ['m: k: why k', 'old record: old red one: old red one'], f'{cg.known_reds(W.sha, {"m": [("k", 1, ["why k"])]})}')

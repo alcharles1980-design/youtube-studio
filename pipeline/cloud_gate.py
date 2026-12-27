@@ -68,8 +68,7 @@ def slots_of(sha, source, files):
 
 
 # ---------- the commit record ----------
-def record_of(sha):
-    return (cc.ROOT / git_out('rev-parse', '--git-common-dir').strip()).resolve() / 'ys_gate_runs' / f'{sha}.json'      # shared by every worktree, as the paid-job records are
+record_of = cc.record_of
 
 
 def read_record(sha):
@@ -115,23 +114,8 @@ def foreign_slots(jobs):
 
 
 def keep_red(sha, reds, check, found):
-    """a red run is a red run: in memory at once, then into the commit record, and no later run takes it away"""
-    cc.add_reds(reds.setdefault(check, []), found)
-    with paidjob.locked():
-        if not record_of(sha).exists(): return
-        r, old = read_record(sha)
-        if old: return
-        cc.add_reds(r['reds'].setdefault(check, []), found); paidjob.atomic(record_of(sha), json.dumps(r))
-
-
-def overlay(seen, reds):
-    """a red in the commit record stands for its slot, whatever its jobs say now"""
-    for check, x in seen.items():
-        if reds.get(check): x.state = 'RED'
-
-
-def old_reds(record):
-    return [v if isinstance(v, str) else v[1] for found in record['failed'].values() for v in found.values()]
+    """a red run is a red run: in memory at once, then written down, and no later run takes it away"""
+    cc.add_reds(reds.setdefault(check, []), found); cc.write_red(sha, check, found)
 
 
 # ---------- part d's words (the verdict is the slot's) ----------
@@ -194,28 +178,30 @@ def report(sha, plan, slots, seen, reds, faults, notes, why, code):
     for line in notes + faults: print('  ' + line)
     (out / 'repeat.txt').write_text('\n'.join(l for _, l in ends) + '\n')
     print(f'  {cc.cost_text(seen)}; files: {out}')
-    if code == 1: print('  FAIL stays for this commit: fix it in a new commit.' + (' Jobs still run: the same command collects them.' if any(x.state == 'RUNNING' for x in seen.values()) else ''))
-    if code == 3: print('  STILL RUNNING: run the same command again (without --again); it only polls.')
+    if code == 1: print('  FAIL stays for this commit: fix it in a new commit.' + (' Jobs still run: the same command collects them.' if any(j.hub == 'running' for x in seen.values() for j in x.jobs) else ''))
+    if code == 3: print('  STILL RUNNING: run the same command again (without --again).')
     if code == 2: print(f'  NO VERDICT: ' + ('the next step is above (' + why + ')' if why else 'the next step of each slot is above' if not faults else 'fix the cause in a new commit; this commit gets no verdict'))
     (out / 'gate.json').write_text(json.dumps(dict(commit=sha, base=plan['base'], verdict=cc.STATE[code], reds=reds, accepted_lost=accepted, parts=parts), indent=1))
 
 
 def gate(api, o, sha, branch, url, reds):
+    written = cc.gather(sha, reds)      # first: what is written down is in the verdict and is not bought over, whatever the hub says
     plan, old, why, foreign = plan_of(api, sha)
     if old:
-        for line in old_reds(plan): cc.add_reds(reds.setdefault('old record', []), [(line, 1, [line])])
         code = cc.verdict([], bool(reds), readable=False)
         print(f'CLOUD GATE {cc.STATE[code]}: commit {sha[:12]}: {why}')
-        for r in reds.get('old record', []): print(f'  RED {r[0][:300]}')
+        for r in (r for rows in reds.values() for r in rows): print(f'  RED {r[0][:300]}')
         return code
-    for check, found in plan['reds'].items(): cc.add_reds(reds.setdefault(check, []), found)
     slots = plan['slots'] + foreign_slots(foreign)
     keep = lambda check, found: keep_red(sha, reds, check, found)
     if o.accept_lost: cc.accept_lost(api, sha, slots, o.accept_lost, keep)
-    seen = cc.observe(api, sha, slots, keep); overlay(seen, reds)
+    seen = cc.observe(api, sha, slots, keep); cc.overlay(seen, reds)
+    ours = {s['key']: s['check'] for s in plan['slots']}
+    if not why and any(key not in ours if key else check not in ours.values() for check, key in written):
+        why = 'a red is written down on this machine for a job of this commit that is no slot of this plan: nothing is bought; the next step is a new commit'
     if why: notes = [why]
     else: notes = cc.launch(api, sha, branch, url, plan['source'], plan['slots'], seen, o.again, bool(reds), gate=True)
-    seen = cc.poll(api, sha, slots, o.wait, keep); overlay(seen, reds)
+    seen = cc.poll(api, sha, slots, o.wait, keep); cc.gather(sha, reds); cc.overlay(seen, reds)
     faults = coverage(sha, slots, seen)
     code = cc.verdict([x.state for x in seen.values()], any(reds.values()), faults, not why)
     try: report(sha, plan, slots, seen, reds, faults, notes, why, code)      # the report cannot change the exit code
@@ -224,12 +210,9 @@ def gate(api, o, sha, branch, url, reds):
 
 
 def known_reds(commit, reds):
-    """every red known for this commit, from this run and from its record, when the run itself could not finish"""
-    found = {k: list(v) for k, v in reds.items()}
-    with contextlib.suppress(Exception):
-        r, old = read_record(git_out('rev-parse', '--verify', f'{commit}^{{commit}}').strip())
-        for check, more in ({'old record': [(l, 1, [l]) for l in old_reds(r)]} if old else r['reds']).items(): cc.add_reds(found.setdefault(check, []), more)
-    return [f'{check}: {n}: ' + str((f or [f'exit {rc}'])[-1])[:200] for check, rows in found.items() for n, rc, f in rows]
+    """every red known for this commit, from this run and written down, when the run itself could not finish"""
+    found = {k: list(v) for k, v in reds.items()}; cc.gather(commit, found)
+    return [l[4:] for l in cc.red_lines(found)]
 
 
 def main(argv, api=None):

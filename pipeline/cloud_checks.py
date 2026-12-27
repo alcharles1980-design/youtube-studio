@@ -443,6 +443,51 @@ def observe(api, sha, slots, keep=lambda check, reds: None):
     return seen
 
 
+# ---------- the reds written down on this machine ----------
+def record_of(sha):
+    r = git('rev-parse', '--git-common-dir')
+    if r.returncode: raise NoVerdict(f'git could not name its folder: {r.stderr[-200:]}')
+    return (ROOT / r.stdout.strip()).resolve() / 'ys_gate_runs' / f'{sha}.json'      # shared by every worktree, as the paid-job records are
+
+
+def write_red(sha, check, found):
+    """into the commit record when the gate has made one, else into the reds file beside it: a red seen is written down whether or not its job can be booked"""
+    with paidjob.locked():
+        f = record_of(sha)
+        try: r = json.loads(f.read_text()); into = r['reds']
+        except (OSError, ValueError, KeyError, TypeError):
+            f = f.with_suffix('.reds'); r = into = json.loads(f.read_text()) if f.exists() else {}
+        add_reds(into.setdefault(check, []), found); f.parent.mkdir(parents=True, exist_ok=True); paidjob.atomic(f, json.dumps(r))
+
+
+def gather(commit, reds):
+    """THE one place a commit's written reds are read, whatever the hub lists: the commit record (either format), the reds file beside it, and EVERY paid-job record of the commit,
+    of a job in this plan or not. Adds them to `reds` {check: rows} -> [(check, job key or None)] of what was found. A source that cannot be read hides nothing of the others."""
+    sha = git('rev-parse', '--verify', f'{commit}^{{commit}}').stdout.strip()
+    out = []
+    def take(check, key, rows):
+        if rows: add_reds(reds.setdefault(check, []), rows); out.append((check, key))
+    with contextlib.suppress(Exception):
+        r = json.loads(record_of(sha).read_text())
+        for check, rows in r.get('reds', {}).items(): take(check, None, rows)
+        for found in r.get('failed', {}).values():
+            for v in found.values():
+                line = v if isinstance(v, str) else v[1]; take('old record', None, [(line, 1, [line])])
+    with contextlib.suppress(Exception):
+        for check, rows in json.loads(record_of(sha).with_suffix('.reds').read_text()).items(): take(check, None, rows)
+    with contextlib.suppress(Exception, paidjob.Stop):
+        for r in paidjob.records(KIND, loose=True):
+            of, _, check = (r['items'] or [''])[0].partition(':')
+            if of == sha[:12]: take(check, r['key'], r.get('reds'))
+    return out
+
+
+def overlay(seen, reds):
+    """a red written down for a slot stands for it, whatever its jobs say now"""
+    for check, x in seen.items():
+        if reds.get(check): x.state = 'RED'
+
+
 # ---------- launch: the ONLY place a price to buy and a limit are asked ----------
 def launch(api, sha, branch, url, source, slots, seen, again, red, gate=False):
     """buys a job for each ABSENT slot, and with `again` for each BROKEN one that has under MAX_JOBS; -> the lines that say why something was not bought.
@@ -455,7 +500,7 @@ def launch(api, sha, branch, url, source, slots, seen, again, red, gate=False):
     out = []
     for label in sorted({s['label'] for s in want}):
         mine = [s for s in want if s['label'] == label]
-        live = [j for s in slots if s['label'] == label for j in seen[s['check']].jobs if j.state in ('RUNNING', 'PENDING')]
+        live = [j for s in slots if s['label'] == label for j in seen[s['check']].jobs if j.hub in ('running', 'unknown') or j.state == 'PENDING']      # still out, whatever its state is called: a red one too
         if any(not j.rec for j in live): out.append(f'part {label}: nothing was bought: a job that is still out has no run record here yet (its cost cannot be counted); run the same command again'); continue
         total = sum(price[s['check']] * s['timeout'] / 60 for s in mine) + sum(j.rec['worst'] for j in live)
         if total > JOB_CAP_USD + 1e-9: out.append(f'part {label}: REFUSED, nothing was bought: worst case ${total:.2f} of {len(mine)} new and {len(live)} unfinished jobs is over the ${JOB_CAP_USD:.2f} a check may cost'); continue
@@ -507,7 +552,7 @@ def next_step(obs):
 def slot_lines(sha, slot, obs):
     """-> the report of one slot"""
     tags = ', '.join(f'{j.tag} {j.state}' for j in obs.jobs)
-    out = [f"  {slot['check']}: {obs.state}" + (f' ({tags})' if tags else '') + (f'; next: {next_step(obs)}' if obs.state != 'GREEN' else '')]
+    out = [f"  {slot['check']}: {obs.state}" + (f' ({tags})' if tags else '') + (f'; next: {next_step(obs) if slot["steps"] is not None or obs.state in ("RED", "RUNNING") else "not a job of this plan: a new commit"}' if obs.state != 'GREEN' else '')]
     out += [f'      {x}' for x in obs.faults]
     for j in obs.jobs:
         out += [f'      {j.tag}: {x}' for x in j.notes]
@@ -539,6 +584,9 @@ def cost(seen):
 def cost_text(seen):
     try: est, act, n, owed = cost(seen); return f"{n} jobs; cost: estimated ${est:.4f}, actual {'so far ' if owed else ''}${act:.4f}"
     except (Exception, SystemExit) as e: return f'cost not known ({type(e).__name__})'
+
+
+def red_lines(reds): return [f'RED {check}: {n}: ' + str((f or [f'exit {rc}'])[-1])[:200] for check, rows in reds.items() for n, rc, f in rows]
 
 
 def lost_line(tag, w): return f"ACCEPTED AS LOST: run {tag} ({w['check']}), hub stage {w['stage']}, hub message {w['message']!r}; reason given {w['when']}: {w['why']}"
@@ -588,24 +636,25 @@ def slots_of(o, sha, source):
     return [make_slot(sha, source, check, o.mode, spec, spec, suite_steps(cmds) if o.mode == 'suite' else part['files'], timeout=o.timeout, video=video, flavor=o.flavor)]
 
 
-def run(api, o, reds, at):
-    sha, branch, url = pushed_commit(o.commit); source = job_source(); slots = at['slots'] = slots_of(o, sha, source)
-    keep = lambda check, found: add_reds(reds, found)
+def run(api, o, reds):
+    sha, branch, url = pushed_commit(o.commit); source = job_source(); slots = slots_of(o, sha, source)
+    gather(sha, reds)
+    def keep(check, found): add_reds(reds.setdefault(check, []), found); write_red(sha, check, found)
     if o.accept_lost: accept_lost(api, sha, slots, o.accept_lost, keep)
-    seen = observe(api, sha, slots, keep)
+    seen = observe(api, sha, slots, keep); overlay(seen, reds)
     notes = launch(api, sha, branch, url, source, slots, seen, o.again, bool(reds))
-    seen = poll(api, sha, slots, o.wait, keep)
+    seen = poll(api, sha, slots, o.wait, keep); gather(sha, reds); overlay(seen, reds)
     results = {c: next(j.res for j in x.jobs if j.state == 'GREEN') for c, x in seen.items() if x.state == 'GREEN'}
     faults = merge(files_at(sha), results, len(slots)) if len(slots) > 1 and len(results) == len(slots) else []      # several slots: a suite in shards
     code = verdict([x.state for x in seen.values()], bool(reds), faults)
     try:      # the report cannot change the exit code
         for s in slots:
             for line in slot_lines(sha, s, seen[s['check']]): print(line)
-        for line in notes + faults: print('  ' + line)
+        for line in red_lines(reds) + notes + faults: print('  ' + line)
         if faults: print('  the test files do not add up: fix the cause in a new commit; this commit gets no verdict')
         folder = ROOT / 'WORK/cloud_checks/checks' / sha
         print(f"{'STILL RUNNING' if code == 3 else o.mode.upper() + ' ' + STATE[code]}: commit {sha[:12]}; {cost_text(seen)}; files: {folder}")
-        if code == 3: print('  Run the same command again (without --again); it only polls.')
+        if code == 3: print('  Run the same command again (without --again).')
     except Exception as e: print(f'the report could not be printed whole ({why_of(e)}); verdict: {STATE[code]}')
     return code
 
@@ -617,18 +666,16 @@ def main(argv, api=None):
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
     a.add_argument('--accept-lost', nargs=2, metavar=('TAG', 'WHY'), action='append')
     o = a.parse_args(argv)
-    reds, at = [], {}
+    reds = {}
     try:
         if api is None:
             from huggingface_hub import HfApi
             api = HfApi()
-        return run(api, o, reds, at)
+        return run(api, o, reds)
     except (Exception, paidjob.Stop) as e:      # never "the check failed" for an error; a red that was seen stays one
         print(e if isinstance(e, (NoVerdict, paidjob.Stop)) else f'no verdict ({why_of(e)}). Run the same command again: a job that exists is read, not bought again.')
-        with contextlib.suppress(Exception, paidjob.Stop):      # and what the records of these slots hold
-            for r in paidjob.records(KIND):
-                if r['key'] in {s['key'] for s in at.get('slots', [])}: add_reds(reds, r.get('reds') or [])
-        for n, rc, f in reds: print(f'  RED {n}: ' + str((f or [f"exit {rc}"])[-1])[:200])
+        gather(o.commit, reds)
+        for line in red_lines(reds): print('  ' + line)
         return 1 if reds else 2
 
 

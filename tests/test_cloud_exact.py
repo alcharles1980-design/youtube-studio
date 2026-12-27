@@ -261,7 +261,7 @@ def test_the_gates_report_line_by_line():
     lines, g, txt, _ = report(3, None, two, seen_of(s1=('RUNNING', job('RUNNING')), s2=('GREEN', job('GREEN', notes=['n']))), reds={'s2': [['r', 1, ['why']]]}, files=())
     eq(lines, [f'CLOUD GATE RUNNING: commit {S[:12]} against bbbbbbbbbbbb (0 files changed)', '  a  FAIL               -   2 slots  full test suite: 1 RUNNING, 1 GREEN', '  d  PASS               -   0 slots  new or changed test files: the diff adds or changes no test file'] +
                ['  b  not built in this change (guard table: change request 173)', '  c  not built: forced failures of outside calls', '  e  not built: fresh clone', '  f  not built: static rules',
-                f'  SLOT s1 of {S[:4]}', f'  SLOT s2 of {S[:4]}', '  RED s2: r: why', '  COST; files: OUT', '  STILL RUNNING: run the same command again (without --again); it only polls.'], 'still running')
+                f'  SLOT s1 of {S[:4]}', f'  SLOT s2 of {S[:4]}', '  RED s2: r: why', '  COST; files: OUT', '  STILL RUNNING: run the same command again (without --again).'], 'still running')
     lines, *_ = report(1, None, two, seen_of(s1=('RUNNING', job('RUNNING')), s2=('GREEN',)))
     eq(lines[-1], '  FAIL stays for this commit: fix it in a new commit. Jobs still run: the same command collects them.', 'red with jobs out')
     for n, more in ((2, ''), (4, ''), (5, '; and 1 more'), (6, '; and 2 more')):

@@ -1,0 +1,180 @@
+"""The finish line of change request 175: the faults of the last practice round and the lines a single edit could break with every other cloud test green.
+NOTHING IS LAUNCHED AND NOTHING IS SPENT. Run: python3 tests/test_cloud_line.py"""
+import json, shutil, sys
+import cloud_gate_fixture as fx
+from cloud_gate_fixture import expect
+
+W = fx.World(); cc, cg, pj = W.cc, W.cg, W.pj
+RED = ['s', 1, ['why']]
+
+
+def foreign(h, i, how='red', check='x', **kv):
+    """a job of this commit that is no slot of the plan, finished"""
+    k = str(i) * 16; tag = f'old{i}'
+    h.jobs.append(dict(id=str(i) * 24, labels=dict(ys_gate=W.sha, ys_key=k, ys_run=tag), stage='RUNNING', spec=dict(tag=tag, mode='tests', files=['tests/test_a.py'], key=k, commit=W.sha, check=check)))
+    h.finish(h.jobs[-1], how, **kv); return h.jobs[-1]
+
+
+def paid(): shutil.rmtree(W.r / '.git/ys_paid_runs', ignore_errors=True)
+def side(): return W.r / f'.git/ys_gate_runs/{W.sha}.reds'
+
+
+def test_a_red_of_a_job_outside_the_plan_stays_and_nothing_is_bought_over_it():
+    h = W.reset(); foreign(h, 1); code, out = W.gate(); expect(code == 1 and len(h.jobs) == 1, f'{code} {out}')
+    h.down.add('list_jobs'); code, out = W.gate(); h.down.clear(); expect(code == 1 and 'RED other-' in out, f'the hub cannot be listed: {code} {out}')
+    h.jobs.clear(); code, out = W.gate(); expect(code == 1 and not h.jobs and 'no slot of this plan' in out, f'the hub lists it no longer: {code} {len(h.jobs)} {out}')
+
+
+def test_each_place_a_red_is_written_in_is_read_alone():
+    # the reds file alone: the job cannot be booked (no price list) and there is no commit record
+    h = W.reset(); foreign(h, 1); h.down.add('list_jobs_hardware'); code, out = W.gate(); h.down.clear()
+    expect(code == 1 and side().exists() and not W.records(), f'{code} {out}')
+    h.jobs.clear(); code, out = W.gate(); expect(code == 1 and not h.jobs, f'gate from the reds file: {code} {out}')
+    code, out = W.tests(); expect(code == 1 and 'RED other-' in out, f'standalone from the reds file: {code} {out}')
+    # the commit record alone
+    h = W.reset(); W.gate(); h.finish(h.jobs[0], 'red'); W.gate(); paid(); h.jobs.clear(); h.logs.clear(); h.files.clear()
+    code, out = W.tests(); expect(code == 1 and 'RED suite-1of10' in out, f'standalone from the commit record: {code} {out}')
+    expect(not side().exists(), 'a commit record takes the red: no second file')
+    # a paid-job record alone, of a job that is no slot of the plan
+    h = W.reset(); foreign(h, 1); W.gate(); side().unlink(); h.jobs.clear()
+    code, out = W.gate(); expect(code == 1 and not h.jobs and 'RED x' not in out and 'RED other-' in out, f'gate from the run record: {code} {out}')
+
+
+def test_a_red_from_a_standalone_run_is_the_gates_too():
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], 'red'); code, out = W.tests(); expect(code == 1, out)
+    code, out = W.gate(); expect(code == 1 and len(h.jobs) == 1 and 'no slot of this plan' in out, f'{code} {len(h.jobs)} {out}')
+    h.jobs.clear(); code, out = W.run(cg, W.sha, '--accept-lost', 'no-such', 'why'); expect(code == 1 and 'RED tests-' in out, f'the gate stops with an error: the red is still said: {code} {out}')
+    code, out = W.run(cc, 'tests', 'tests/test_b.py', '--commit', W.sha); expect(code == 1 and 'RED tests-' in out, f'another check of the same commit: {code} {out}')
+    with fx.patched(cc, observe=lambda *a, **k: 1 / 0):
+        code, out = W.run(cc, 'tests', 'tests/test_b.py', '--commit', W.sha); expect(code == 1 and 'RED tests-' in out, f'the standalone command stops with an error: {code} {out}')
+
+
+def test_a_red_another_process_writes_during_the_run_is_in_the_verdict():
+    for run, names in ((W.gate, 'gate'), (W.tests, 'tests')):
+        h = W.reset(); h.hook['run_job_after'] = lambda *a: cc.write_red(W.sha, 'elsewhere', [RED])
+        code, out = run(); expect(code == 1 and 'RED elsewhere' in out, f'{names}: {code} {out}')
+
+
+def test_a_red_recorded_for_one_slot_of_a_standalone_run_is_not_bought_again():
+    h = W.reset(); W.tests(); check = h.jobs[0]['spec']['check']; paid(); h.jobs.clear(); cc.write_red(W.sha, check, [RED])
+    code, out = W.tests(); expect(code == 1 and not h.jobs and f'{check}: RED' in out, f'{code} {len(h.jobs)} {out}')
+    h = W.reset(); h.hook['run_job_after'] = lambda *a: cc.write_red(W.sha, check, [RED]); code, out = W.tests()
+    expect(code == 1 and f'{check}: RED' in out, f'written during the run, the slot says so: {out}')
+
+
+def test_recorded_reds_of_any_slot_the_last_one_too_are_not_bought_again():
+    for ix in ((1, 2), (10,)):
+        h = W.reset(); W.gate()
+        for i in ix: h.finish(h.jobs[i], 'red')
+        W.gate(); paid()
+        for i in sorted(ix, reverse=True): h.jobs.pop(i)
+        n = len(h.jobs); code, out = W.gate(); expect(code == 1 and len(h.jobs) == n, f'{ix}: {code} {len(h.jobs) - n} {out}')
+
+
+def test_every_job_outside_the_plan_is_read_not_only_the_first():
+    h = W.reset(); foreign(h, 1, 'green'); foreign(h, 2)
+    code, out = W.gate(); expect(code == 1, f'{code} {out}')
+
+
+def test_a_job_that_is_not_of_this_plan_is_not_offered_again():
+    h = W.reset(); foreign(h, 1, 'setup'); code, out = W.gate()
+    line = next(l for l in out.split('\n') if 'other-' in l and 'BROKEN' in l); expect(line.endswith('next: not a job of this plan: a new commit'), line)
+
+
+def test_a_red_job_that_still_runs_is_said_and_counted():
+    h = W.reset(); h.price = 0.001; h.after['create_repo'] = 5; W.gate(); del h.after['create_repo']; n = len(h.jobs)
+    for j in h.jobs: h.logs[j['id']] = [f"YS-RED {j['spec']['tag']} " + json.dumps(RED)]
+    h.price = 0.002; code, out = W.gate()
+    expect(n == 5 and code == 1 and not any(j['spec']['check'].startswith('suite') for j in h.jobs[n:]) and 'part a: REFUSED' in out, f'{code} {len(h.jobs)} {out}')
+    expect('Jobs still run: the same command collects them.' in out, out)
+    for j in h.jobs: j['stage'] = 'UNKNOWN'
+    n = len(h.jobs); code, out = W.gate(); expect(len(h.jobs) == n and 'part a: REFUSED' in out, f'a stage that cannot be read counts too: {out}')
+
+
+def test_ended_jobs_do_not_count_against_the_cap():
+    h = W.reset(); W.gate()
+    suite = [j for j in h.jobs if j['spec']['check'].startswith('suite')]
+    for j in suite[1:]: h.finish(j, 'open')
+    h.finish(suite[0], 'setup'); h.finish_all(); h.price = 0.0022; n = len(h.jobs); code, out = W.gate('--again')
+    expect(len(h.jobs) == n + 1, f'{len(h.jobs) - n} {out}')
+
+
+def test_every_word_of_one_command_is_taken():
+    for first in (False, True):
+        h = W.reset(); W.gate(); h.finish_all()
+        for j in h.jobs[1:3]: h.finish(j, 'open')
+        W.gate(); a, b = [j['spec']['tag'] for j in h.jobs[1:3]]
+        if first: W.gate('--accept-lost', a, 'x')
+        n = len(h.jobs); code, out = W.gate('--accept-lost', a, 'x', '--accept-lost', b, 'y', '--again')
+        expect(sum(bool(r.get('accepted_lost')) for r in W.records()) == 2 and len(h.jobs) == n + 2, f'{first}: {code} {len(h.jobs) - n} {out}')
+
+
+def test_a_word_is_refused_while_the_job_cannot_be_read():
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], 'open'); tag = h.jobs[0]['spec']['tag']; h.down.add('download:runs')
+    code, out = W.tests('--accept-lost', tag, 'why'); expect(code == 2 and 'is PENDING, not UNPROVEN' in out and not W.records()[0].get('accepted_lost'), out)
+
+
+def test_only_a_missing_file_says_no_test_began_and_only_404_says_no_log():
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], 'nothing', stage='ERROR', log=False); m = sys.modules['huggingface_hub']; real = m.hf_hub_download
+    def get(repo, path, **k):
+        if path.startswith('began/'): raise fx.RepositoryNotFoundError('404')
+        return real(repo, path, **k)
+    with fx.patched(m, hf_hub_download=get): code, out = W.tests('--again')
+    expect(code == 2 and len(h.jobs) == 1 and 'UNPROVEN' in out, f'{code} {out}')
+    class Forbidden(Exception): response = type('R', (), dict(status_code=403))
+    def no(*a): raise Forbidden()
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], 'nothing', stage='ERROR'); h.hook['fetch_job_logs'] = no
+    code, out = W.tests('--again'); expect('PENDING' in out and len(h.jobs) == 1, out)
+
+
+def test_a_job_that_ends_while_it_is_read_is_not_bought_again():
+    h = W.reset(); W.tests(); j = h.jobs[0]; done = []
+    h.hook['inspect_job'] = lambda *a: done or done.append(h.finish(j))
+    code, out = W.tests('--again'); expect(code == 0 and len(h.jobs) == 1, f'{code} {len(h.jobs)} {out}')
+
+
+def test_a_red_is_written_before_its_job_is_booked():
+    h = W.reset(); W.gate(); h.finish_all(); j = h.jobs[2]; h.finish(j, 'red'); real = pj.refresh
+    def cut(api, rec):
+        if rec['tag'] == j['spec']['tag']: raise KeyboardInterrupt
+        return real(api, rec)
+    with fx.patched(pj, refresh=cut):
+        try: W.gate()
+        except KeyboardInterrupt: pass
+    check = j['spec']['check']
+    expect(check in W.gate_record()['reds'] and next(r for r in W.records() if r['tag'] == j['spec']['tag']).get('reds'), f'{W.gate_record()["reds"]}')
+
+
+def test_two_jobs_out_one_of_them_with_no_record():
+    h = W.reset(); W.gate(); paid(); (W.r / 'sessions/costs.csv').write_text(W.head); h.jobs.pop(1)
+    bad = h.jobs[0]['spec']['tag']; real = pj.adopt
+    def adopt(api, job, **k):
+        if job.labels['ys_run'] == bad: raise pj.Stop('planted')
+        return real(api, job, **k)
+    with fx.patched(pj, adopt=adopt): code, out = W.gate()
+    expect(code == 3 and 'has no run record here yet' in out, f'{code} {out}')
+
+
+def test_the_record_is_shared_by_every_worktree():
+    W.reset(); here = cc.record_of(W.sha); wt = W.d / 'wt'
+    fx.git(W.r, 'worktree', 'add', '-q', '--detach', str(wt))
+    try:
+        with fx.patched(cc, ROOT=wt): expect(cc.record_of(W.sha) == here, f'{cc.record_of(W.sha)} {here}')
+    finally: fx.git(W.r, 'worktree', 'remove', '--force', str(wt))
+
+
+def test_a_launch_abandoned_unseen_whose_job_ended_is_booked_at_what_it_cost():
+    h = W.reset(); unseen = []
+    def lost(*a): unseen.append(h.jobs.pop()); raise OSError('no reply')
+    h.hook['run_job_after'] = lost; W.tests(); h.hook.clear(); tag = W.records()[0]['tag']; j = unseen[0]
+    pj.abandon(h, tag); h.jobs.append(j); h.finish(j); code, out = W.tests(); r = W.records()[0]
+    expect(code == 0 and r['actual_usd'] == 0.005 and r['worst'] != 0.005, f'{code} {r} {out}')
+    n = len(W.rows()); (W.r / '.git/ys_paid_runs' / f'{tag}.json').unlink(); W.tests()
+    expect(len(W.rows()) == n and sum('ACTUAL' in x for x in W.rows()) == 2, f'booked once: {W.rows()}')
+
+
+def test_part_d_leaves_out_one_file_only():
+    expect(cg.NOT_REPEATED == ('tests/test_cloud_states.py',), f'{cg.NOT_REPEATED}')
+
+
+if __name__ == '__main__': fx.main(globals(), 'the finish line')

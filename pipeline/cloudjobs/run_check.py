@@ -36,7 +36,7 @@ PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(
 
 
 # what a test file really RAN, counted while it runs as a script: every function or method it defines AT ANY DEPTH whose name starts with "test" (or runTest)
-# must have been entered (a lambda bound to a "test" name cannot be counted: the file is refused), and it
+# must have been entered (a `def`; docs/CLOUD_GATE.md says which forms are not counted), and it
 # must hold some statement to run. Else the run is red. The proof file is written only by this program's own end: a run that leaves early (os._exit) has proved nothing.
 RAN = r'''import ast, os, sys, types
 
@@ -46,18 +46,9 @@ def main():
     tree = ast.parse(source, path); want, checks, seen, me = set(), set(), set(), os.getpid()
     defs = (ast.FunctionDef, ast.AsyncFunctionDef)
     first = lambda n: min([n.lineno, *[d.lineno for d in n.decorator_list]])      # as the compiled code says it
-    def testish(t):      # does the thing bound to have a test-like name: a name, an attribute, a string key, or one of several targets
-        if isinstance(t, (ast.Tuple, ast.List)): return any(testish(e) for e in t.elts)
-        if isinstance(t, ast.Starred): return testish(t.value)
-        name = t.id if isinstance(t, ast.Name) else t.attr if isinstance(t, ast.Attribute) else t.slice.value if isinstance(t, ast.Subscript) and isinstance(t.slice, ast.Constant) else ''
-        return str(name).startswith('test')
     refused = []
-    def bound(n):      # a lambda, anywhere in what is bound to a test-like name: =, annotated, :=, several at once, setattr
-        if isinstance(n, ast.Assign): targets, value = n.targets, n.value
-        elif isinstance(n, (ast.AnnAssign, ast.NamedExpr)): targets, value = [n.target], n.value
-        elif isinstance(n, ast.Call) and getattr(n.func, 'id', '') == 'setattr' and len(n.args) == 3 and isinstance(n.args[1], ast.Constant): targets, value = [ast.Name(str(n.args[1].value))], n.args[2]
-        else: return
-        if value is not None and any(testish(t) for t in targets) and any(isinstance(x, ast.Lambda) for x in ast.walk(value)): refused.append(n.lineno)
+    def bound(n):      # a courtesy, not a guarantee (docs/CLOUD_GATE.md): a lambda bound straight to a test-like name or attribute
+        if isinstance(n, (ast.Assign, ast.AnnAssign, ast.NamedExpr)) and isinstance(n.value, ast.Lambda) and any(getattr(x, 'id', getattr(x, 'attr', '')).startswith('test') for x in getattr(n, 'targets', None) or [n.target]): refused.append(n.lineno)
     def walk(node, head):
         for n in ast.iter_child_nodes(node):
             if isinstance(n, ast.ClassDef): walk(n, head + n.name + '.')

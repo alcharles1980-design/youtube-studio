@@ -16,7 +16,7 @@ Exit: **0** PASS · **1** FAIL (a red, for good) · **2** NO VERDICT · **3** RU
 
 Part d takes `tests/test_*.py` only; a changed shell test, a test in a sub-folder and `tests/test_cloud_states.py` (991 s a run) are named NOT COVERED. Above 16 files a job holds several; a job cut by its time limit ends UNPROVEN: split the change.
 
-**What a file ran is counted in the job** (`run_check.RAN`): every function it defines, at any depth, whose name starts with `test` (or `runTest`) must be entered, told apart by name and first line; a lambda bound to a `test` name cannot be counted, so the file is refused (write it as `def`). A file with none needs a statement of its own, every `check*` function it defines entered, one top-level function entered if it has any, and `main` if it has one. Else the run is red (`NOTHING RAN`).
+**What a file ran is counted in the job** (`run_check.RAN`): every function it defines, at any depth, whose name starts with `test` (or `runTest`) must be entered, told apart by name and first line; A lambda or a name made while running (setattr, globals(), type(), a loop or `with` target) is **not an accepted form** and may go uncounted: write every test as `def` (a lambda bound straight to a `test` name is refused, as a courtesy, not a guarantee). A file with none needs a statement of its own, every `check*` function it defines entered, one top-level function entered if it has any, and `main` if it has one. Else the run is red (`NOTHING RAN`).
 
 ## What you see, what you do next
 One **slot** is one job spec. A slot's state is the first of these that any of its jobs has.
@@ -37,10 +37,11 @@ One **slot** is one job spec. A slot's state is the first of these that any of i
 
 ## The two records
 - **Commit record** `ys_gate_runs/<commit>.json` (git folder, shared by all worktrees): the slots, written once and never changed, and the commit's reds, which only grow. Written only after the hub was asked for this commit's jobs (label `ys_gate`) and every one is a slot of it. A fresh clone reads the jobs by key and buys nothing that exists.
+- **A red written down is in every later verdict** of the commit, for the gate and for `suite | tests | pictures`, whatever the hub lists: one place (`cloud_checks.gather`) reads the commit record, the reds file beside it (`<commit>.reds`, written when there is no commit record) and every paid-job record of the commit. A red of a job that is no slot of the gate's plan: the gate buys nothing; next step a new commit.
 - **Paid-job record** per job (`pipeline/paidjob.py`): its cost, its reds, the accepted-lost word. `cloud_checks.py suite | tests | pictures` use these only, and the same engine.
 
 ## Money
-- A price is asked, and the $0.50 limit applied, only when a job is about to be bought: the hub's own price list (no fallback). The limit counts what is bought now plus the worst case of the same part's jobs still running or pending.
+- A price is asked, and the $0.50 limit applied, only when a job is about to be bought: the hub's own price list (no fallback). The limit counts what is bought now plus the worst case of the same part's jobs still running (red or not), unreadable or pending.
 - Each command reads every job first, buys once, then only polls. Under the paid-job lock the slot's jobs are listed again before it buys.
 - One machine at a time per commit. Two machines within the hub's listing lag can each buy a slot (cents).
 - Money guard and off switch are `pipeline/paidjob.py`'s. The report prints actual cost from the ledger; `WORK/cloud_gate/<commit>/` holds `gate.json` and `repeat.txt`.

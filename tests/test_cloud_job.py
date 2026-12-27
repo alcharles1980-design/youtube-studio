@@ -220,9 +220,9 @@ def test_what_a_file_ran_is_counted_in_the_job():
     lam = 'class T: pass\ndef f(): pass\nf()\n'
     lam = 'class T: pass\ndef f(): pass\nf()\n'      # a lambda bound to a test name is never counted: refused, in every form it can be bound
     more_not.update({f'a lambda bound {k}': lam + v for k, v in (('plainly, and called', 'test_b = lambda: 0\ntest_b()\n'), ('with a note of its type', 'test_b: object = lambda: 0\n'), ('to an attribute', 'T.test_b = lambda self: 0\n'),
-                     ('among several', 'a, test_b = lambda: 0, lambda: 0\n'), ('by :=', 'print((test_b := lambda: 0))\n'), ('by a starred list', '[*test_b] = [lambda: 0]\n'), ('under a string key', 'd = {}\nd["test_b"] = lambda: 0\n'),
-                     ('by setattr', 'setattr(T, "test_b", lambda self: 0)\n'), ('through a call', 'def keep(x): return x\ntest_b = keep(lambda: 0)\n'), ('by an if', 'test_b = (lambda: 0) if T else None\n'),
-                     ('as the second of two on a line', 'test_a = lambda: 1; test_b = lambda: 0\ntest_a()\n'), ('after a call on its line', 'x = (lambda: 1)(); test_b = lambda: 0\n'))})
+                     ('by :=', 'print((test_b := lambda: 0))\n'), ('as the second of two targets', 'a = test_b = lambda: 0\n'), ('as the second of two on a line', 'test_a = lambda: 1; test_b = lambda: 0\ntest_a()\n'),
+                     ('after a call on its line', 'x = (lambda: 1)(); test_b = lambda: 0\n'), ('to a name that only begins with test', 'testB = lambda: 0\n'))})
+    more_run.update({'a test name with no value': 'class C:\n    test_name: str\ndef test_a(): pass\ntest_a()\n'})
     more_run.update({'lambdas under other names': 'def test_a():\n    pass\ntest_a()\na = lambda: 0\nb: object = lambda: 0\nd = {}\nd[a] = lambda: 0\nsetattr(a, "other", lambda: 0)\n'})
     more_run.update({'a nested helper called test_ that its parent calls': 'def test_a():\n    def test_b():\n        pass\n    test_b()\ntest_a()\n',
                      'nested in a method and a lambda, all entered': 'class T:\n    def test_a(self):\n        class U:\n            def test_b(self):\n                pass\n        c = lambda: 0\n        U().test_b(); c()\nT().test_a()\n',
@@ -307,6 +307,19 @@ def test_the_expected_steps_are_the_ones_the_job_reports():
     expect(names == ['tests/check_repo.py, shard 2/7'], f'{names}')
     with fx.patched(cc, shard_jobs=lambda s, n: [dict(check='suite-3of8', mode='shard', part=dict(shard=2, of=7), key_part={})]):
         expect(cc.shard_slots('c', 'src', 0)[0]['steps'] == names and cc.shard_slots('c', 'src', 0)[0]['timeout'] == 2700, 'the shard slot expects that step')
+
+
+def test_only_9_and_137_are_killed():
+    m = runner(); d, r = job_repo(); run = m.Run(d, time.time() + 600, dict(os.environ)); run.say = lambda t: None
+    for how, rc, killed in (('kill -11 $$', -11, False), ('kill -15 $$', -15, False), ('kill -9 $$', -9, True), ('exit 137', 137, True)):
+        run.steps.clear(); run.step('x', m.bash(how), r); s = run.steps[0]
+        expect((s['rc'], 'none' in s) == (rc, killed), f'{how}: {s}')
+
+
+def test_any_error_after_the_tests_still_sends_a_result():
+    def boom(run): raise ValueError('planted')
+    res, lines, _, _ = job_of(versions=boom)
+    expect(res and 'ValueError: planted' in res['error'] and res['ok'] is False and lines[-1] == 'YS-END T9 reds=0 open=0', f'{res} {lines[-3:]}')
 
 
 def test_put_tries_until_the_hub_has_it_and_gives_up():

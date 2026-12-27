@@ -352,7 +352,8 @@ def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, w
     here = ledger(rec)
     if not _in(here, f'{tag} ESTIMATE'): _row(rec, 'ESTIMATE', f'{what}; adopted job {job.id}', est=rec['est'])
     if rec['stage'] in TERMINAL:
-        if _in(here, f'{tag} ACTUAL'): rec['actual_written'] = True
+        had = here.read_text() if here and here.exists() else ''
+        if had.count(f'{tag} ACTUAL') > had.count(f'{tag} ACTUAL (UNSEEN_LAUNCH'): rec['actual_written'] = True      # a worst case booked for a launch nobody saw is not this job's cost
         else: write_actual(api, rec, rec['stage'])
         if rec['stage'] != 'COMPLETED' or not fetches: _close(rec, rec['stage'], abandoned=rec['stage'] in ('CANCELED', 'DELETED'))
     save(rec); print(f"adopted: job {job.id} ({rec['stage']}) was on the hub and had no record here"); return rec
