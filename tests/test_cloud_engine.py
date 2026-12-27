@@ -560,7 +560,7 @@ def test_a_crash_prints_every_recorded_red():
     pj.save(dict(rec, tag=rec['tag'] + 'z', reds=[['planted', 1, []]]))
     def boom(*a, **k): raise OSError('gone')
     with fx.patched(cc, observe=boom): code, out = W.tests()
-    expect(code == 1 and 'RED planted: exit 1' in out, f'{code} {out}')
+    expect(code == 1 and ': planted: exit 1' in out, f'{code} {out}')
 
 
 def test_other_jobs_without_a_key_and_an_old_record_with_no_red():
