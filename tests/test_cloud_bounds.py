@@ -16,7 +16,7 @@ def quiet(f, *a, **k):
 def test_one_slot_that_is_not_green_keeps_the_commit_from_passing():
     for tool in ('gate', 'suite'):
         for state, want in (('GREEN', 0), ('ABSENT', 2), ('BROKEN', 2), ('PENDING', 2), ('UNPROVEN', 2), ('RUNNING', 3), ('RED', 1)):
-            h = W.reset(); go = W.gate if tool == 'gate' else lambda: W.run(cc, 'suite', '--shards', '1')
+            h = W.reset(); go = W.gate if tool == 'gate' else lambda: W.run(cc, 'suite')
             go(); h.finish_all()
             def poll(*a, real=cc.poll):
                 seen = real(*a); seen[list(seen)[-1]].state = state; return seen

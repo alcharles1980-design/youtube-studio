@@ -44,6 +44,7 @@ One **slot** is one job spec. A slot's state is the first of these that any of i
 - Each command reads every job first, buys once, then only polls. Under the paid-job lock the slot's jobs are listed again before it buys.
 - One machine at a time per commit. Two machines within the hub's listing lag can each buy a slot (cents).
 - Money guard and off switch are `pipeline/paidjob.py`'s. The report prints actual cost from the ledger; `WORK/cloud_gate/<commit>/` holds `gate.json` and `repeat.txt`.
+- A job found on the hub with no record here is booked as itself: its machine, time limit, mode and branch are the job's own, never this command's `--flavor`, `--timeout` or branch. A job whose machine or limit cannot be read is not booked, and the report says so.
 - A job is launched with one attempt (the hub does not restart it under the same id).
 
 ## What the job leaves behind
