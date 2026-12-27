@@ -72,8 +72,8 @@ def test_recorded_reds_of_any_slot_the_last_one_too_are_not_bought_again():
 
 
 def test_every_job_outside_the_plan_is_read_not_only_the_first():
-    h = W.reset(); foreign(h, 1, 'green'); foreign(h, 2)
-    code, out = W.gate(); expect(code == 1, f'{code} {out}')
+    for first, last in (('green', 'red'), ('red', 'green')):
+        h = W.reset(); foreign(h, 1, first); foreign(h, 2, last); code, out = W.gate(); expect(code == 1, f'{first}, {last}: {code} {out}')
 
 
 def test_a_job_that_is_not_of_this_plan_is_not_offered_again():
@@ -92,7 +92,7 @@ def test_a_red_job_that_still_runs_is_said_and_counted():
 
 
 def test_ended_jobs_do_not_count_against_the_cap():
-    h = W.reset(); W.gate()
+    h = W.reset(); h.price = 0.001; W.gate()      # 10 jobs of $0.045 each in part a
     suite = [j for j in h.jobs if j['spec']['check'].startswith('suite')]
     for j in suite[1:]: h.finish(j, 'open')
     h.finish(suite[0], 'setup'); h.finish_all(); h.price = 0.0022; n = len(h.jobs); code, out = W.gate('--again')
@@ -175,6 +175,125 @@ def test_a_launch_abandoned_unseen_whose_job_ended_is_booked_at_what_it_cost():
 
 def test_part_d_leaves_out_one_file_only():
     expect(cg.NOT_REPEATED == ('tests/test_cloud_states.py',), f'{cg.NOT_REPEATED}')
+
+
+# ---------- expected values from docs/redesign/cloud-gate.md (R1 to R7) and docs/CLOUD_GATE.md ----------
+def names(rec): return sorted(r[0] for r in rec.get('reds') or [])
+
+
+def test_every_red_of_a_job_is_kept_from_its_result_and_its_log():
+    """R2: every red seen is written; the log is read unless the result is green; R3 row 1: a red in the log is RED whatever a result that is not green says"""
+    def two(r): r['steps'] = [dict(name=n, rc=1, ok=False, seconds=1.0, failing=['why']) for n in ('first', 'second')]; r.update(reds=2, ok=False)
+    def odd(r): r.update(ok=False)
+    for how, change, log, want in (('green', two, [], ['first', 'second']), ('green', two, ['third', 'fourth'], ['first', 'fourth', 'second', 'third']), ('green', odd, ['only in the log'], ['only in the log']), ('open', None, ['only in the log'], ['only in the log'])):
+        h = W.reset(); W.tests(); j = h.jobs[0]; tag = j['spec']['tag']; h.finish(j, how, change=change)
+        h.logs[j['id']] = [f'YS-RED {tag} ' + json.dumps([n, 1, []]) for n in log]
+        code, out = W.tests(); expect(code == 1 and names(W.records()[0]) == want, f'{how} {log}: {code} {names(W.records()[0])}')
+        expect(all(f': {n}: ' in out for n in want), f'every red is named: {out}')
+
+
+def test_every_red_of_an_old_record_is_named():
+    """R1: an old record's failed entries are reds"""
+    for tool in (W.gate, W.tests):
+        W.reset(); f = cg.record_of(W.sha); f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(commit=W.sha, failed=dict(a=dict(s='old one', t='old two'), b=dict(u='old three')))))
+        code, out = tool(); expect(code == 1 and all(x in out for x in ('old one', 'old two', 'old three')), f'{code} {out}')
+
+
+def test_a_damaged_commit_record_does_not_hide_a_red_from_a_standalone_run():
+    """R4: an error is not an input of the verdict"""
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], 'red'); f = cg.record_of(W.sha); f.parent.mkdir(parents=True, exist_ok=True); f.write_text('{')
+    code, out = W.tests(); expect(code == 1, f'{code} {out}')
+
+
+def test_a_person_ending_the_command_is_never_turned_into_a_verdict():
+    """R2 and R4: what a failed read or a refusal becomes is a fact and an exit code; an interrupt is neither"""
+    def stop(*a, **k): raise KeyboardInterrupt
+    def red_one(h): W.tests(); h.finish(h.jobs[0], 'red')
+    def green_one(h): W.tests(); h.finish(h.jobs[0])
+    def nothing(h): W.tests(); h.finish(h.jobs[0], 'nothing', stage='ERROR')
+    def found(h): W.tests(); paid()
+    hub = [(n, before) for n, before in (('list_jobs', None), ('list_jobs_hardware', None), ('inspect_job', green_one), ('download', green_one), ('fetch_job_logs', red_one), ('create_repo', None), ('snapshot', None))]
+    for name, before in hub:
+        h = W.reset(); before and before(h)
+        if name == 'snapshot': W.tests(); h.finish(h.jobs[0], change=lambda r: r.update(pack=['pack/p.png']))
+        h.hook[name] = stop
+        try: W.tests(); expect(False, f'{name}: swallowed')
+        except KeyboardInterrupt: pass
+    h = W.reset(); nothing(h)
+    def began(repo, path, **k):
+        if path.startswith('began/'): raise KeyboardInterrupt
+        raise fx.EntryNotFoundError(path)
+    with fx.patched(sys.modules['huggingface_hub'], hf_hub_download=began):
+        try: W.tests(); expect(False, 'began: swallowed')
+        except KeyboardInterrupt: pass
+    for obj, name, before in ((pj, 'records', red_one), (pj, 'refresh', green_one), (pj, 'adopt', found), (cc, 'keep_reds', red_one), (cc, 'write_red', red_one), (cc, 'slot_lines', green_one), (cc, 'buy', None)):
+        h = W.reset(); before and before(h)
+        with fx.patched(obj, **{name: stop}):
+            try: W.tests(); expect(False, f'{name}: swallowed')
+            except KeyboardInterrupt: pass
+    for obj, name in ((cg, 'report'), (cc, 'pushed_commit')):
+        W.reset()
+        with fx.patched(obj, **{name: stop}):
+            try: W.gate(); expect(False, f'{name}: swallowed')
+            except KeyboardInterrupt: pass
+    h = W.reset(); red_one(h)
+    def twice(*a, **k):
+        twice.n += 1
+        if twice.n == 2: raise KeyboardInterrupt
+    twice.n = 0
+    with fx.patched(cc, keep_reds=twice):
+        try: W.tests(); expect(False, 'the second write of a red: swallowed')
+        except KeyboardInterrupt: pass
+
+
+def test_each_kind_of_job_gets_its_limit_and_its_estimate():
+    """docs/CLOUD_GATE.md, Money"""
+    limits = dict(suite=5400, shard=2700, tests=1200, pictures=3600, repeat=3600); minutes = dict(suite=60, shard=18, tests=4, pictures=20, repeat=8)
+    for args in (('tests', 'tests/test_a.py'), ('suite',), ('suite', '--shards', '1'), ('pictures', 'content/2026-01-01-case'), None):
+        h = W.reset(); W.run(cc, *args) if args else W.gate()
+        for j in h.jobs:
+            mode = j['spec']['mode']; limit = limits['shard' if mode == 'suite' and '--shards' not in (args or ()) else mode]; rec = next(r for r in W.records() if r['tag'] == j['spec']['tag'])
+            expect(j['timeout'] == limit and rec['est'] == round(min(minutes[mode], limit / 60) * 0.03 / 60, 4) and rec['worst'] == round(limit / 3600 * 0.03, 4) and rec['items'] == [f"{W.sha[:12]}:{j['spec']['check']}"], f'{mode}: {j["timeout"]} {rec}')
+        expect(h.jobs, f'{args}')
+    W.reset(); W.gate(); paid(); (W.r / 'sessions/costs.csv').write_text(W.head); W.gate()
+    expect(sorted({r['worst'] for r in W.records()}) == [0.0225, 0.03], f"a job found on the hub, to 4 decimals: {[r['worst'] for r in W.records()]}")
+
+
+def test_one_part_over_the_cap_does_not_stop_the_other():
+    """R5: the cap is per part"""
+    h = W.reset(); h.price = 0.002; code, out = W.gate()
+    expect([j['spec']['mode'] for j in h.jobs] == ['repeat'] and 'part a: REFUSED' in out, f'{code} {out}')
+
+
+def test_a_job_with_a_record_and_a_job_id_is_not_booked_anew():
+    """R5: a price is asked to book only a job with no record here"""
+    h = W.reset()
+    def lose(*a): raise OSError('no reply')
+    h.hook['run_job_after'] = lose; W.tests(); h.hook.clear(); h.finish_all(); W.tests(); n = h.calls.count('list_jobs_hardware'); W.tests()
+    expect(h.calls.count('list_jobs_hardware') == n == 1, f'{h.calls.count("list_jobs_hardware")} {n}')
+
+
+def test_a_job_the_hub_cannot_speak_for_is_not_offered_for_abandon():
+    """R3, the next step of PENDING: abandon is for a launch with no job id only"""
+    h = W.reset(); W.tests(); h.down.add('inspect_job'); h.down.add('download:runs'); code, out = W.tests()
+    expect('abandon' not in out and 'run the same command again' in out, out)
+
+
+def test_the_files_of_a_run_lie_under_the_full_commit():
+    """the job's folder is checks/<commit>/<check> (docs/CLOUD_GATE.md), also when the command names the commit otherwise"""
+    h = W.reset(); W.tests(); h.finish_all(); W.run(cc, 'tests', 'tests/test_a.py')
+    expect([p.name for p in (W.r / 'WORK/cloud_checks/checks').iterdir()] == [W.sha], f'{list((W.r / "WORK/cloud_checks/checks").iterdir())}')
+    h = W.reset(); W.run(cg, 'HEAD'); expect(h.jobs and all(j['labels']['ys_gate'] == W.sha and j['spec']['commit'] == W.sha for j in h.jobs), f'{h.jobs[0]["labels"]}')
+
+
+def test_the_gate_waits_as_long_as_asked():
+    """R5: then poll, which only observes"""
+    h = W.reset(); now = [0.0]; naps = []
+    def sleep(s): naps.append(s); now[0] += s; h.finish_all()
+    with fx.patched(cc, time=__import__('types').SimpleNamespace(time=lambda: now[0], sleep=sleep)):
+        out = __import__('io').StringIO()
+        with __import__('contextlib').redirect_stdout(out): code = cg.main([W.sha, '--wait', '100'], api=h)
+    expect(code == 0 and naps, f'{code} {naps}')
 
 
 if __name__ == '__main__': fx.main(globals(), 'the finish line')
