@@ -107,18 +107,18 @@ def test_records_or_keep_that_stop_or_fail_never_lose_the_verdict():
 
 
 def test_a_red_that_vanishes_while_the_command_polls_stays():
-    """the red is read, the job's evidence goes, and the run record cannot be written: the command's own memory keeps the red"""
-    h = W.reset(); W.run(cc, 'suite'); j = h.jobs[0]; h.finish(j, 'red'); tag = j['spec']['tag']
-    def later(*a):
-        if h.calls.count('list_jobs_hardware') > 0 and h.calls.count('download') > 0 and f'runs/{tag}.json' in h.files and seen:
-            h.files.pop(f'runs/{tag}.json'); h.logs.pop(j['id']); h.finish_all()
-    seen = []; h.hook['list_jobs'] = later; real = cc.observe
+    """the poll reads the red, the job's evidence goes, and the run record cannot be written: the command's own memory keeps the red"""
+    h = W.reset(); real = cc.observe; n = []
     def watch(*a, **k):
-        got = real(*a, **k); seen.append(1); return got
+        n.append(1)
+        if len(n) == 2: h.finish(h.jobs[0], 'red')
+        if len(n) == 3:
+            j = h.jobs[0]; del h.files[f"runs/{j['spec']['tag']}.json"]; del h.logs[j['id']]; h.finish_all()
+        return real(*a, **k)
     with fx.patched(cc, observe=watch, keep_reds=raising(OSError('disk')), POLL=0):
         out = io.StringIO()
         with contextlib.redirect_stdout(out): code = cc.main(['suite', '--wait', '30'], api=h)
-    expect(code == 1, f'{code} {out.getvalue()[-900:]}')
+    expect(code == 1 and len(n) >= 3, f'{code} {len(n)} {out.getvalue()[-900:]}')
 
 
 def test_a_red_found_while_polling_or_accepting_goes_into_the_commit_record():
@@ -224,9 +224,9 @@ def test_every_damaged_shape_of_a_commit_record():
 def test_an_old_records_reds_survive_a_crash_of_its_report():
     W.reset(); f = cg.record_of(W.sha); f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(commit=W.sha, failed=dict(a={'s': 'a red of last week'}))))
     with fx.patched(cc, verdict=raising(OSError('x'))):
-        code, out = W.gate(); expect(code == 1 and 'a red of last week' in out and 'CLOUD GATE FAIL' in out, f'{code} {out}')
+        code, out = W.gate(); expect(code == 1 and '  RED old record: a red of last week: a red of last week' in out and 'CLOUD GATE FAIL' in out, f'{code} {out}')
     W.reset(); f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(commit=W.sha, failed={}))); code, out = W.gate()
-    expect(code == 2 and 'older gate' in out, f'an old record with no red: {code} {out}')
+    expect(code == 2 and 'older gate' in out and 'Error' not in out and 'CLOUD GATE NO VERDICT: commit' in out, f'an old record with no red: {code} {out}')
 
 
 def test_a_bad_end_of_part_d_wins_over_a_good_one():
@@ -249,6 +249,37 @@ def test_the_diff_is_of_the_commit_asked_and_keeps_a_changed_kind():
         files = cg.diff_files(base, git(W.r, 'rev-parse', 'HEAD~1')); expect('tests/test_b.py' in files, f'a file turned into a link is a changed file: {files}')
         git(W.r, 'config', 'diff.renames', 'true'); files = cg.diff_files(git(W.r, 'rev-parse', 'HEAD~1'), git(W.r, 'rev-parse', 'HEAD')); expect(files == ['tests/test_c.py'], f'a renamed file is an added one: {files}')
     finally: git(W.r, 'reset', '-q', '--hard', was)
+
+
+def test_which_record_stands_for_a_job_on_the_hub():
+    h = W.reset(); W.tests(); rec = W.records()[0]; j = h.jobs[0]
+    slot = dict(key=j['spec']['key'], video='repo-checks')
+    pj.save(dict(rec, tag='other-video', video='somewhere-else'))
+    expect(set(cc.jobs_known(h, slot)[0]) == {rec['tag']}, f"a record of another video is not this check's: {set(cc.jobs_known(h, slot)[0])}")
+    pj.save(dict(rec, stage='NEVER_LAUNCHED', reds=[['seen', 1, []]])); known = cc.jobs_known(h, slot)[0]
+    expect(known[rec['tag']][0] and known[rec['tag']][0]['reds'], f'the hub has the job after all: its own record, with what it holds: {known}')
+
+
+def test_an_accepted_word_when_the_hub_gives_no_message():
+    h = W.reset(); W.tests(); h.finish(h.jobs[0], 'open', stage='ERROR'); W.tests(); tag = h.jobs[0]['spec']['tag']; real = h.inspect_job
+    def bare(*, job_id):
+        x = real(job_id=job_id); x.status = NS(stage=x.status.stage); return x
+    h.inspect_job = bare; W.tests('--accept-lost', tag, 'why'); w = W.records()[0]['accepted_lost']
+    expect((w['stage'], w['message']) == ('ERROR', ''), f'{w}')
+
+
+def test_main_is_fetched_also_where_the_clone_does_not_follow_it():
+    was = git(W.r, 'config', '--get-all', 'remote.origin.fetch'); other = tmp('ys_other_') / 'c'
+    subprocess.run(['git', 'clone', '-q', str(W.d / 'origin.git'), str(other)], check=True)
+    git(other, 'checkout', '-q', 'main'); (other / 'new').write_text('x'); git(other, 'add', '-A'); git(other, 'commit', '-qm', 'main moved'); git(other, 'push', '-q', 'origin', 'main')
+    tip = git(other, 'rev-parse', 'HEAD'); base = git(other, 'rev-parse', 'HEAD~1')
+    try:
+        git(W.r, 'config', '--replace-all', 'remote.origin.fetch', '+refs/heads/work:refs/remotes/origin/work')
+        try: got = cg.base_of(W.sha)
+        except cc.NoVerdict as e: got = str(e)
+        expect(got == base, f'{got} is not {base}')
+    finally:
+        git(W.r, 'config', '--replace-all', 'remote.origin.fetch', was); git(other, 'push', '-q', '-f', 'origin', f'{base}:main')
 
 
 # ---------- the job's own program ----------
@@ -341,13 +372,14 @@ def test_a_steps_own_limit_and_the_jobs_end():
     run = m.Run(d, time.time() + 100, dict(os.environ)); run.tag = 't'
     with contextlib.redirect_stdout(io.StringIO()): run.step('no limit given', ['sleep', '2'], d)
     expect(run.steps[-1]['ok'], f'a step with no limit of its own has the time the job has: {run.steps[-1]}')
+    s = run.steps[-1]['seconds']; expect(isinstance(s, float) and s == round(s, 1) and s >= 1.9, f'{s!r}')
 
 
 def test_more_ways_a_file_runs_nothing_or_something():
     m = runner(); d = tmp('ys_told_'); (d / 'tests').mkdir(); run = m.Run(d, time.time() + 600, dict(os.environ)); run.tag = 't'
-    for text, ok in (('class T:\n    pass\n', False), ('pass\n', False), ('import sys\ndef test_a():\n    pass\ntest_a(); sys.exit()\n', True),
+    for text, ok in (('# -*- coding: latin-1 -*-\ndef test_a():\n    assert len("\xe9") == 1\ntest_a()\n'.encode('latin-1'), True), ('class T:\n    pass\n', False), ('pass\n', False), ('import sys\ndef test_a():\n    pass\ntest_a(); sys.exit()\n', True),
                      ('class X:\n    pass\nx = X()\nx.y = lambda: 0\ndef test_a():\n    pass\ntest_a()\n', True)):
-        (d / 'tests/test_x.py').write_text(text); run.steps.clear()
+        (d / 'tests/test_x.py').write_bytes(text if isinstance(text, bytes) else text.encode()); run.steps.clear()
         with contextlib.redirect_stdout(io.StringIO()): m.run_repeat(run, d, dict(files=['tests/test_x.py'], times=1, limit=60))
         expect([s['ok'] for s in run.steps] == [ok], f'{text!r}: ok={ok}: {run.steps[-1]["failing"][-2:]}')
 
