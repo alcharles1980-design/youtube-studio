@@ -664,11 +664,12 @@ def test_a_run_record_of_another_commit_is_not_read():
 
 def test_unreadable_run_records_do_not_hide_the_red_the_hub_lists():
     h = unread(); fresh_clone(); real = pj.records
-    def records(*a, loose=False, **k):
-        if loose and len(a) > 1: raise OSError('x')
-        return real(*a, loose=loose, **k)
-    with fx.patched(pj, records=records): code, out = W.gate()
-    expect(code == 1 and 'planted' in out, f'{code} {out}')
+    for error in (OSError, pj.Stop):
+        def records(*a, loose=False, **k):
+            if loose and len(a) > 1: raise error('x')
+            return real(*a, loose=loose, **k)
+        with fx.patched(pj, records=records): code, out = W.gate()
+        expect(code == 1 and 'planted' in out, f'{error.__name__}: {code} {out}')
     def stop(*a, loose=False, **k):
         if loose and len(a) > 1: raise KeyboardInterrupt
         return real(*a, loose=loose, **k)
@@ -723,6 +724,27 @@ def test_an_unproven_job_of_another_command_holds_until_it_is_accepted_as_lost()
 def test_a_hung_job_that_was_cancelled_before_it_began_does_not_count():
     h = W.reset(); W.tests(); h.finish(h.jobs[0], 'nothing', stage='CANCELED', began=False, log=False); fresh_clone(); W.gate(); [h.finish(x) for x in h.jobs[1:]]
     code, out = W.gate(); expect(code == 0 and 'BROKEN' in line_of(out), f'{code} {out}')
+
+
+def test_a_gate_job_outside_the_plan_is_one_slot_not_two():
+    h = W.reset(); j = foreign(h, 1); j['labels']['ys_commit'] = W.sha; code, out = W.gate()
+    expect(sum(l.startswith('  other-') for l in out.split('\n')) == 1, out)
+
+
+def test_every_job_of_another_command_is_named_not_only_the_last():
+    h = W.reset(); add_job(h, 1, 'red'); add_job(h, 2, 'red'); code, out = W.gate()
+    expect(code == 1 and sum(l.startswith('  other-') for l in out.split('\n')) == 2, f'{code} {out}')
+
+
+def test_a_job_of_another_command_that_only_cannot_be_read_does_not_stop_buying():
+    """Q1 is for a red: an unreadable one holds the verdict, not the buying"""
+    h = W.reset(); add_job(h, 7); real = cc.download
+    def down(path):
+        if 'old7' in path: raise fx.Down(path)
+        return real(path)
+    h.jobs[0]['stage'] = 'COMPLETED'
+    with fx.patched(cc, download=down): code, out = W.gate()
+    expect(code == 3 and len(h.jobs) > 1 and 'PENDING' in line_of(out), f'{code} {out}')
 
 
 def test_only_a_test_file_is_taken_by_tests():
