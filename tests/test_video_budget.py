@@ -121,13 +121,13 @@ def test_the_picture_spend_check_allows_the_figure_but_not_a_big_run():
         assert not spend_check.run(d / OWN, d / 'c.csv')[0]
 
 
-def test_this_repo_gives_spacex_eleven_dollars_and_no_other_video_more():
+def test_this_repo_gives_spacex_sixteen_dollars_and_no_other_video_more():      # Albert, 28 Dec 2026 03:33 ET: "Increase budget to 16", this video only
     s = engine.settings()
-    assert engine.video_budget(OWN, s['video_budget_usd'], s)[0] == 11
+    assert engine.video_budget(OWN, s['video_budget_usd'], s)[0] == 16
     assert all(engine.video_budget(v.name, s['video_budget_usd'], s)[0] == s['video_budget_usd'] for v in engine.video_dirs() if v.name not in s['video_budgets'])
-    assert f'a video, $11 for {OWN}' in engine.render_board(engine.snapshot()), 'the board names the one figure that differs'
+    assert f'a video, $16 for {OWN}' in engine.render_board(engine.snapshot()), 'the board names the one figure that differs'
     page = pm.render_report(pm.gather())
-    assert any(OWN[11:] in line and 'of $11' in line for line in page.splitlines()), [l for l in page.splitlines() if OWN[11:] in l]
+    assert any(OWN[11:] in line and 'of $16' in line for line in page.splitlines()), [l for l in page.splitlines() if OWN[11:] in l]
 
 
 if __name__ == '__main__':
