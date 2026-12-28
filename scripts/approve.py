@@ -17,9 +17,9 @@ his word reaches a status page:
   A box that says "Albert decides" (the rounds box, "at most 3 rounds, then Albert decides") can be asked and recorded like a box marked **Albert**: yes = he accepts the work as it
       stands (box ticked, no further round without a later word); no = rework, exactly ONE more round of each kind. The tool writes the rounds scored at that moment
       beside the row in memory/APPROVALS.md ("[rounds when recorded: cold=7 viewer=4]"). A word typed by hand on a page counts for nothing (`check` fails it).
-  python3 scripts/approve.py ask content/<folder> --box "<text of ONE box of his>" --question "<the one question>"
+  python3 scripts/approve.py ask content/<folder> --box "<text of ONE box of his>" --question "<the one question>" [--ask <id>]
       marks that box "(asked <date>)" (an older question on it is replaced, never two open) and prints the exact message to send Albert: one box, one question,
-      one phone screen. Refuses a box that is not his, one that already carries his word, a question with more than one question mark, or one over 600 characters.
+      one phone screen. --ask <id> (28 Dec 2026, INBOX i030) also writes that day as `asked` on the open ask in ops/asks.yaml (same checks as `record --ask`). Refuses a box that is not his, one that already carries his word, a question with more than one question mark, or one over 600 characters.
       His answer is then written with `record` (post-mortem N16: on 14 Dec he was once asked four things at once). A question of his is not an approval.
   python3 scripts/approve.py check [content/<folder> ...]
       FAILS (exit 1) when (a) a status page carries Albert's word, in either form, that the ledger does not hold (so a word cannot be typed in by hand), or (b) the
@@ -215,8 +215,19 @@ def close_ask(e, ask_id, words, d, video, source=None):
     path.write_text('\n'.join(out)); print(f'ask {ask_id}: set to answered in ops/asks.yaml')
 
 
+def mark_asked(e, ask_id):
+    """Write today as the ask's `asked` day (an older one is replaced); ask_problem has already found the ask and its status line."""
+    out = []; inside = False
+    for ln in e.ASKS.read_text().split('\n'):
+        if ln.startswith('- id:'): inside = ln.split(':', 1)[1].strip().strip('"') == ask_id
+        if inside and re.match(r'  asked:', ln): continue
+        if inside and re.match(r'  status:', ln): out.append(f'  asked: "{clock.today().isoformat()}"')
+        out.append(ln)
+    e.ASKS.write_text('\n'.join(out))
+
+
 def ask(a):
-    opt, pos = parse(a, ('--box', '--question'))
+    opt, pos = parse(a, ('--box', '--question', '--ask'))
     if len(pos) != 1 or not opt.get('box') or not opt.get('question'): die('usage: approve.py ask content/<folder> --box "<box text>" --question "<the one question>"')
     q = ' '.join(opt['question'].split())
     if q.count('?') > 1: die('one question only: that is more than one. Albert reads on a phone; ask the others in later messages.')
@@ -226,6 +237,7 @@ def ask(a):
     n = hits[0]; b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', lines[n])
     if not (e.ALBERT.search(b.group(4)) or e.is_decision_box(folder, b.group(4))): die('that box is not one of Albert\'s (no **Albert** in it, and it does not say Albert decides): an agent does that work; nothing to ask.')
     if e.albert_word(b.group(4)): die('that box already carries his word.')
+    if opt.get('ask'): ask_problem(e, opt['ask'], folder, b.group(4)); mark_asked(e, opt['ask'])
     text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4)).rstrip()
     lines[n] = f'{b.group(1)}{b.group(2)}{b.group(3)}{text} (asked {clock.day_text()})'
     (folder / 'status.md').write_text('\n'.join(lines))
