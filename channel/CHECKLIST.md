@@ -111,8 +111,12 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
   (V13 -> passages read in one go is our trial, not his rule yet (join_check); his words: handoff/10-sweep-to-scriptwriter.md)
   (Added 19 Dec 2026: Albert made joined passages the STANDARD, "It should be perfectly seamless" (RULES R13, dated line); the trial wording above is history.)
 - [ ] Every chart to scale, inside the frame with headroom, making the voice's comparison (P22); no card clipped at an edge
+- [ ] P28 -> every image used once, every setting in one passage only, six or more ways to show numbers (`shot_kind.py`, `near_copy.py`) (added 28 Dec 2026)
   (P23); no placeholder or colour change on a number card (P25); real people from the approved reference drawings (P24)
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)
+- [ ] V15 -> the narration is not flat: `monotony_gate.py` read section by section (his ear decides) (added 28 Dec 2026)
+- [ ] V16, V17 -> close and clear: no added echo, no software slowing, no breath before a word; every pause of 0.25 s or more checked (added 28 Dec 2026)
+- [ ] V15-V17 -> Albert hears about one minute of a NEW voice or setting before the full narration is made (added 28 Dec 2026)
 - [ ] PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop)
 - [ ] PILOT_LESSONS 73 -> joined body voice: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools)
 - [ ] V14, PILOT_LESSONS 76 -> every date in lines.json say reads "the Nth of Month"; listen to every date (contract_check)
