@@ -45,7 +45,7 @@ class Api(Hub):
         return j
     def run_job_body(self, key):
         w = pathlib.Path(tempfile.mkdtemp()); shutil.copy(self.root / f'tail/{key}/spec.json', w / 'spec.json')
-        env = dict(os.environ, REPO=C.REPO, YS_HEAVY_LOCK=str(w / 'heavy.lock')); env.pop('YS_HEAVY_HELD', None)
+        env = dict(os.environ, REPO=C.REPO, RUN=self.launched[-1]['env'].get('RUN', ''), YS_HEAVY_LOCK=str(w / 'heavy.lock')); env.pop('YS_HEAVY_HELD', None)
         r = subprocess.run([sys.executable, '-u', '-c', JOB, str(self.root), str(w), str(ROOT / 'pipeline/render')], capture_output=True, text=True, env=env)
         self.log = r.stdout + r.stderr
         assert r.returncode == 0, self.log[-3000:]
@@ -171,7 +171,7 @@ def test_a_twice_failed_tail_names_the_switch_render_video_reads():
 def test_a_run_killed_after_the_launch_is_adopted_not_launched_again():
     v, w, h, b = fixture()
     with World(fail=True, stage='RUNNING') as W:
-        def killed(api, rec, limit): raise KeyboardInterrupt
+        def killed(api, rec, limit, watch=None): raise KeyboardInterrupt
         with Patched((CT, 'wait', killed)):
             try: W.run(v, w, h, b)
             except KeyboardInterrupt: pass
