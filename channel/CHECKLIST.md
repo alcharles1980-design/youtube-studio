@@ -198,7 +198,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 ## Documentary imagery, R18 (added 20 Dec 2026, PILOT_LESSONS 150-156; Albert 16:10 ET)
 - [ ] R18a -> no scene image used twice, a new background at least every 6 s, 4+ distinct images a paragraph (unique_images)
 - [ ] R18b -> every archive item has a visuals/sources.yaml row with an allowed licence and its credit line in the description; no NASA logo; at least 1 archive item in each real-subject chapter (archive_sources)
-- [ ] R18c -> every background moves; no region still over 2 s (motion_check)
+- [ ] R18c (changed 28 Dec 2026) -> no parallax, no constant push or pan; a picture that would sit still too long is cut to the next relevant one (motion_check reads STILL as "cut sooner")
 - [ ] R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in a row (layout_variety)
 - [ ] R18e -> every text box inside its container and clear of other text, measured on the built page (text_fit)
 - [ ] R18f/g/h -> at most 10 AI clips, key moments only; models from models_allowed.yaml; every job in sessions/costs.csv; $3 a run, $5 a video; a cloud render passes the same final_check (clips_check, spend_check)

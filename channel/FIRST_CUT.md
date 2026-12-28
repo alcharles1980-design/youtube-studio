@@ -89,7 +89,7 @@ PILOT_LESSONS 108 -> full renders only via scripts/render_fg.sh, in the foregrou
 
 ## Added 20 Dec 2026 (Albert 16:10 ET: imagery rules, PILOT_LESSONS 150-156)
 R18a -> 4-5 different images a paragraph, none twice, new background every 6 s (unique_images)
-R18c -> motion on every background: parallax, camera move or moving elements (motion_check)
+R18c (changed 28 Dec 2026) -> punch from relevant pictures cut on the word, about every 2 s; no parallax, no constant camera move (RULES R1, first line)
 R18d -> 6+ layout types rotated, none over 20% of screen time (layout_variety)
 R18b -> real subjects get licensed archive pictures with a sources row (archive_sources)
 R18e -> size every card to its words so nothing overlaps (text_fit)
