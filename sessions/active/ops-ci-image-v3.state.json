@@ -1,9 +1,9 @@
 {
-  "generated_by": "python3 scripts/state.py write (branch ops/ci-image-v2)",
+  "generated_by": "python3 scripts/state.py write (branch ops/ci-image-v3)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "Ship the prebuilt image (change request 169, now branch ops/ci-image-v2)",
+  "current_task": "Ship the prebuilt image (change request 169, now branch ops/ci-image-v3)",
   "project": "youtube-studio",
-  "branch": "ops/ci-image-v2",
+  "branch": "ops/ci-image-v3",
   "status": "building",
   "plan": [],
   "results": [],
