@@ -143,7 +143,7 @@ def analyse(takes_dir, J, lines, only=None):
         k, t = map(int, stem.split('_'))
         jf = d / job / 'rows.json'
         rows = load(jf)
-        row = rows[k]; full = row['full_row']; key = f'{full:03d}_{t:02d}'
+        row = rows[k]; full = row['full_row']; key = f'{full:03d}_{t:02d}' + (f'r{job[1:]}' if 'seed' in row['takes'][t] else '')   # a retake never hides an original take
         if key in res: continue
         wj = d / job / 'words.json'
         W = (load(wj).get(stem) if wj.exists() else None)
@@ -473,7 +473,7 @@ def gap_after(n, chosen, J, D):
     return round(max(0.0, want - cur['tail'] - nxt['lead']), 3)
 
 
-def join_raw(chosen, J, D, gaps=None):
+def join_raw(chosen, J, D, gaps=None, words=None):
     """-> (audio, sr, one row a sentence: t0, dur, take), in the engine's own level."""
     import numpy as np, soundfile as sf
     takes = [sf.read(t['path'], dtype='float32') for _, t in chosen]; sr = takes[0][1]; takes = [a for a, _ in takes]
@@ -486,6 +486,8 @@ def join_raw(chosen, J, D, gaps=None):
             r = D.lines[i]
             rows.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], say=r['say'], t0=round(t + edges[q], 3),
                              dur=round(edges[q + 1] - edges[q], 3), take=key, passage=tk['row']))
+        for w in tk['words']:
+            if words is not None and w[1] is not None: words.append([w[0].strip(), round(t + w[1], 3), round(t + w[2], 3), tk['row']])
         t += len(a) / sr + len(parts[-1]) / sr
     return np.concatenate(parts), sr, rows
 
@@ -505,7 +507,9 @@ def one_gain(raw, sr, wav, gain=None):
 def assemble_raw(a, v, D, J, chosen, out):
     import numpy as np, soundfile as sf
     hook_n = sum(1 for r in D.lines if r['p'] < 4)
-    both, sr, rows = join_raw(chosen, J, D)
+    W = []
+    both, sr, rows = join_raw(chosen, J, D, words=W)
+    (out / 'narration_words.json').write_text(json.dumps({'note': 'video time (hook first); [word as heard, start s, end s, passage]', 'words': W}, ensure_ascii=False))
     first_body = next(r for r in rows if r['p'] >= 4); cut = first_body['t0']
     g, over = one_gain(both, sr, out / 'narration.wav')
     one_gain(both[:int(cut * sr)], sr, out / 'hook.wav', g); one_gain(both[int(cut * sr):], sr, out / 'body.wav', g)

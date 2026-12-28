@@ -1,0 +1,16 @@
+[
+ {
+  "t0": 0.0,
+  "sim": 0.947,
+  "flags": "RUSHED END? \"satellites.\" 0.54s",
+  "text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.",
+  "heard": "In  the  three  months  to  September  2026,  SpaceX  spent  $19 .6  billion  building  data  centers,  rockets  and  satellites."
+ },
+ {
+  "t0": 23.46,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"money.\" 0.24s",
+  "text": "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us follow the money.",
+  "heard": "Its  own  filings,  with  records  from  NASA  and  from  the  FAA,  the  US  launch  regulator,  let  us  follow  the  money."
+ }
+]
