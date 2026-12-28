@@ -132,6 +132,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-27 · A sum made from run records reads the stage last written, which is behind for jobs the command did not read: count only from what was just read _(ops/cloud-gate-core, unknown)_
 - 2026-12-28 · A merge that joins two append-only files can put rows in the middle: write main's file first, then the branch's rows, before the first cloud run _(ops/ci-image-v2, unknown)_
 - 2026-12-28 · Fixes: trailers need the report's name (report:R1); a bare R1 in a pushed commit cannot be corrected, only a clean branch _(ops/ci-image-v2, unknown)_
+- 2026-12-28 · A Fixes: trailer is a claim that a new test fails without the fix: a data repair proven by an existing test names the finding in the text, not in the trailer _(ops/ci-image-v3, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
