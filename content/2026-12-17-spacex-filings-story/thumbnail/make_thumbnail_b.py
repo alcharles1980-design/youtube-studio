@@ -1,12 +1,20 @@
-"""Thumbnail B (the A/B test): a drawn scene with a caricature of the real person (never a photo, rule R6), 2-4 words and the
-Analyst small in a corner. usage: python make_thumbnail_b.py  -> thumbnail-b.png next to this file.
-1. Draw the scene (channel/PACKAGING.md section 2, prompt recipe; make three, keep the most recognisable) and save it as
-   visuals/backgrounds/thumb_b_scene.jpg.
-2. Edit TOP and KEY ("|" in KEY starts a second yellow line), FACE, and SIDE (the side away from the person), then run this.
-Pilot example: TOP "BUFFETT'S", KEY "OTHER PEOPLE'S|MONEY", FACE 6, SIDE 'right'."""
-import sys, pathlib
-HERE = pathlib.Path(__file__).resolve().parent; REPO = HERE.parents[2]
-sys.path.insert(0, str(REPO / 'pipeline/thumbnail'))
-from thumb_b import make
-TOP, KEY, FACE, SIDE = "NAME'S", "KEY|WORDS", 6, 'right'
-print(make(HERE.parent / 'visuals/backgrounds/thumb_b_scene.jpg', HERE / 'thumbnail-b.png', TOP, KEY, FACE, side=SIDE))
+"""Thumbnail B for title B ("How SpaceX Makes Money in 2026"): the painted Musk (v5_musk5, used in p54.1) on its own blue canvas, with the
+satellite dish (v5_p04_02, used in p04.1). Words: MUSK'S PROFIT ENGINE. True to the film: Starlink's internet is the part with the profit
+("Only Starlink was paying its own running costs", nine months of 2026, p40). usage: SPACEX_V5_PICS=<backgrounds> python3 make_thumbnail_b.py"""
+from thumb_common import *
+im = vivid(pic('v5_musk5.jpg', (190, 10, 1630, 820), (W, H)), 1.2, 1.08, 1.05)
+src = pic('v5_p04_02.jpg'); w, h = src.size; a = np.asarray(src)
+m = np.full(a.shape[:2], cv2.GC_BGD, np.uint8)
+cv2.ellipse(m, (int(w * .397), int(h * .53)), (int(w * .30), int(h * .53)), -20, 0, 360, cv2.GC_PR_FGD, -1)
+cv2.ellipse(m, (int(w * .397), int(h * .53)), (int(w * .2), int(h * .36)), -20, 0, 360, cv2.GC_FGD, -1)
+cv2.grabCut(cv2.cvtColor(a, cv2.COLOR_RGB2BGR), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK)
+mask = Image.fromarray(np.where((m == 1) | (m == 3), 255, 0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
+box = (int(w * .1), 0, int(w * .69), h); s = 470 / h; size = (int((box[2] - box[0]) * s), 470)
+dish, dm = src.crop(box).resize(size, Image.LANCZOS), mask.crop(box).resize(size, Image.LANCZOS)
+pos = (700, 300)
+sh = Image.new('L', (W, H), 0); sh.paste(dm.point(lambda v: v * .6), (pos[0] + 14, pos[1] + 16))
+im.paste(Image.new('RGB', (W, H), (0, 10, 50)), (0, 0), sh.filter(ImageFilter.GaussianBlur(16)))
+im.paste(dish, pos, dm)
+word(im, "MUSK'S", (1240, 30), 120, WHITE, 640, anchor='ra')
+word(im, 'PROFIT ENGINE', (1240, 170), 170, YEL, 690, stroke=10, anchor='ra')
+save(im, 'thumbnail-b.png')

@@ -1,36 +1,50 @@
-# Packaging worksheet: The SpaceX IPO Explained Like You're 5   (process: channel/PACKAGING.md)
+# Packaging worksheet: SpaceX v5 (process: channel/PACKAGING.md)
 
-Start at gate 1 (title and thumbnail words, from the research gate); finish at gate 11 (images, description, tags,
-hashtags, chapters). Every pick has its evidence here. `python3 pipeline/qa/package_check.py content/<folder>` must show
-0 FAIL before Albert approves.
+Draft of 28 Dec 2026 (packager). Nothing here is approved by Albert yet.
 
-## 1. Evidence (from research/research.md and research/winners.csv)
-| Rival video (link) | Views | Outlier (x channel median) | Title formula | Thumbnail: hero, words, style |
-|---|---|---|---|---|
-| | | | | |
-The three searches this video should win (phrases people type): 1. 2. 3.
+## 1. Evidence (research/topics/2026-12-17_video3, search of 17 Dec 2026)
+| Rival video (link) | Views | Outlier (x channel median) | Title formula |
+|---|---|---|---|
+| [How does SpaceX make money?](https://youtu.be/SqVTrw9WjeY) (arcane global) | 2,188,795 | 3,104.7 | the search question |
+| [SpaceX: The Biggest Money Loser in IPO History](https://youtu.be/IHD8BDFYyGI) (Patrick Boyle) | 2,205,058 | 1.5 | company: superlative |
+| [The SpaceX IPO... It's Worse Than You Think](https://youtu.be/-X6YzlY_8tM) (Casual Finance) | 1,714,696 | 1.7 | event, then a twist |
+| [The Real Reason SpaceX Makes Billions (It's Not Rockets)](https://youtu.be/AyAQ3Bkxamo) (How They Make Billions) | 1,419,383 | 275.6 | the real reason |
+| [The ENTIRE History of SpaceX in 9 Minutes](https://youtu.be/TZIOfwN7bVI) (CEOzoned) | 270,251 | 3.3 | ENTIRE history in N minutes |
 
-## 2. Title candidates (lint: `python3 .claude/skills/yt-package/title.py titles.txt`)
-| # | Candidate | Formula | Score | Notes (number sourced? name in first 40 chars?) |
-|---|---|---|---|---|
-| 1 | | | | |
-- **Title A (Albert approved, date):**
-- **Title B (for the title test, a different formula):**
+Rival thumbnails were not logged at gate 1, so none are described here.
+The three searches: 1. how does spacex make money 2. spacex ipo explained 3. starlink profit. Search 1 rests on the views above; 2 and 3 are our picks, no keyword volume was bought.
+
+## 2. Title candidates (title.py, 28 Dec 2026, scored alone)
+| # | Candidate | Score | Notes |
+|---|---|---|---|
+| A | SpaceX Spent $19.6 Billion in 3 Months. Who Pays? | 98 (100 with its thumbnail) | c71, spoken in the first sentence. "Spent" is money spent on building, not every cost. The film ends by answering "who pays" (p57) |
+| B | How SpaceX Makes Money in 2026 | 100 | the search phrase; answered in chapters 3 to 5 |
+| spare 1 | Who Really Pays for Elon Musk's SpaceX? | 94 | the film's main question; no number |
+| spare 2 | SpaceX: 3 Failed Launches to a $63 Billion Backlog | 94 | c03 to c05, c83; both ends of the story |
+| spare 3 | SpaceX Builds $2.18 of AI for Every $1 of AI Sales | 94 | c73, our arithmetic, one quarter only, so it dates fastest |
+| not used | The SpaceX IPO Explained Like You're 5 | 100 | see below |
+| not used | The ENTIRE History of SpaceX in 16 Minutes | 98 | CEOzoned has this title (nothing copied); the film is the money story, not the whole history |
+| not used | How Elon Musk's SpaceX Makes Money in 2026 | 94 | B without the name is shorter; the name is on the thumbnail |
+| not used | How Elon Musk's SpaceX Spent $19.6 Billion in 3 Months | 94 | makes Musk the one who spent it (outline M21) |
+| not used | Elon Musk's SpaceX Is $10 Billion Short. Who Pays? | 98 | misleads: the gap is one quarter's, with about $90 billion still in hand |
+
+**"The SpaceX IPO Explained Like You're 5" is not Albert's choice for this film.** It is row 31 of the topics list he retitled on 13 Dec 2026, copied in as the working title. On 17 Dec he changed the angle to the company story from its own filings, and on 18 Dec 01:21 ET he said "The title can be decided later." It no longer fits: the share sale is part of one chapter of seven, and "Like You're 5" is flagged by the safety check for a children's audience.
+- **Title A (Albert approved, date):** not yet
+- **Title B:** not yet
 
 ## 3. Thumbnails
-| | Words (2-4, with the person's name; nothing else from its paired title) | Shown with (title A or B) / lint | Hero / scene | Face | File |
-|---|---|---|---|---|---|
-| A (layout 6) | | | | | thumbnail/thumbnail.png |
-| B (drawn scene) | | | caricature of <name>, drawn (R6) | | thumbnail/thumbnail-b.png |
-- B scene prompt used: <paste>; picked from <n> drafts because <reason>
-- Checked at phone size (320 px): [ ] words readable [ ] hero recognisable [ ] nothing under the timestamp [ ] no fake lettering
+| | Words | Shown with / lint | Picture | File |
+|---|---|---|---|---|
+| A | MUSK'S / AI BILL | title A, no repeat | painted Musk v5_musk4 (p52.1), data-centre racks v5r_p05_03 (p05.2) | thumbnail/thumbnail.png |
+| B | MUSK'S / PROFIT ENGINE | title B, no repeat | painted Musk v5_musk5 (p54.1), satellite dish v5_p04_02 (p04.1) | thumbnail/thumbnail-b.png |
+- True to the film: A, "The biggest bill, though, is for AI" (p49) and "AI took most of the building money" (p44). B, "Only Starlink was paying its own running costs" (p40, nine months of 2026).
+- No dollar figure beside Musk's name: the money is SpaceX's.
+- **Rule clash, his later words followed:** PACKAGING section 2, RULES R6 and the status.md box ask for a drawn caricature, the cartoon Analyst and the white layout with a yellow bar. V5_NOTES.md (21, 23 and 27 Dec) asks for realistic, not cartoon, no repeated white, yellow and red card, and approved the painted Musk style. So: paintings, realistic pictures, no Analyst, no card, no logo of anyone's, ours included.
+- Made locally with Pillow and OpenCV, $0. Rebuild: SPACEX_V5_PICS=<backgrounds folder> python3 thumbnail/make_thumbnail.py (and _b).
+- Checked at 320 px: [x] words readable [x] Musk recognisable [x] nothing that matters under the timestamp [x] no lettering in the pictures
 
-## 4. Description, tags, hashtags, chapters
-- First two lines (carry the three searches):
-- Tags (8-15):
-- Hashtags (exactly 3: person, company or event, subject):
-- Chapters: from WORK/chapters.json; package_check PASS
-- Pinned comment:
+## 4. Description, tags, hashtags, chapters: metadata.json and UPLOAD.md
+- Chapters are drafts from the final narration's word times: check after the render.
 
 ## 5. A/B test log (YouTube Studio > Content > the video > Title or Thumbnail > A/B Testing)
 | Started | Test (titles / thumbnails / pairs) | Options | Ended | Result (Winner / Performed Same / Inconclusive) | Watch-time shares |

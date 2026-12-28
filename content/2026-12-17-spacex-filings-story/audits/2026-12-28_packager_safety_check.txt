@@ -1,0 +1,14 @@
+PASS  no advice wording in the narration or the package
+PASS  the narrator speaks as the channel, never as a human expert ("I am an analyst", "in my experience")
+PASS  the narration ends with the education-only, not-investment-advice line
+PASS  description has "not investment advice"
+PASS  description has "synthetic voice"
+PASS  description says the pictures are made with AI tools (YouTube shows labels for non-realistic AI content in the description)
+PASS  the script carries the channel's own analysis ("our arithmetic", "in our view")
+PASS  brief.md says what this video adds that others do not ("Original angle")
+PASS  no accusation-type words (fraud, convicted, alleged, investigation, lawsuit, violation ...) in the narration
+PASS  metadata.json made_for_kids is false
+PASS  captions.srt made
+WARN  end card on screen 6.1 s (YouTube's end screen uses the last 5-20 s; our aim of 15-20 s is proposed, not yet a rule: channel/GROWTH.md section 4)
+
+0 FAIL, 1 WARN  (answer every WARN in status.md; then the fresh-agent compliance review)
