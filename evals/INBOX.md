@@ -438,3 +438,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i564 | 2026-12-25 | retro 62ffe5b91944 (gotcha) | showrunner | tests/test_c9_clean_tree.py runs 440 to 600 s on GitHub; its limit is 900 s in tests/time_limits.txt until it is split | NEW | near i561 | open | 2027-01-01 |
 | i565 | 2026-12-25 | retro 62ffe5b91944 (guardrail idea) | showrunner | Before changing a check file, grep every test and tool that reads it and run them | NEW | near i090 | open | 2027-01-01 |
 | i575 | 2026-12-27 | retro f35844a89f6a (guardrail idea) | qc-inspector | grid tool refuses results when the unchanged copy is red | NEW |  | open | 2027-01-03 |
+| i576 | 2026-12-27 | content/2026-12-17-spacex-filings-story/handoff/61-art-director-to-showrunner.md line 8 | art-director | NEW: checks for setting used in one passage only, neighbour difference, and number-display style (V5_NOTES 14); none exists today. | NEW |  | open | 2027-01-03 |
