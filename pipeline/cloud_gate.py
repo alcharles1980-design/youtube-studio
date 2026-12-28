@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """cloud_gate.py: ONE verdict for one PUSHED commit before it goes to review, from Hugging Face machines side by side (docs/CLOUD_GATE.md; design: docs/redesign/cloud-gate.md).
 
-  python3 pipeline/cloud_gate.py <commit>   [--wait S: poll up to S seconds, default 480]   [--again]   [--accept-lost TAG "why" ...]
+  python3 pipeline/cloud_gate.py <commit>   [--wait S: poll up to S seconds, default 480]   [--again]   [--accept-lost TAG "why" ...]   [--no-image: install in the jobs]
 
   a  the full test suite, split over machines        the same slots and engine as `cloud_checks.py suite`
   d  every test file the diff adds or changes, run 10 times     a run that fails some of the time is FLAKY, a run past 300 s is SLOW: both fail, with the times
@@ -201,7 +201,7 @@ def gate(api, o, sha, branch, url, reds):
         why = 'a red is written down on this machine for a job of this commit that is no slot of this plan: nothing is bought; the next step is a new commit'
     why = why or next(iter(lost), None)
     if why: notes = [why]
-    else: notes = cc.launch(api, sha, branch, url, plan['source'], slots, seen, o.again, bool(reds), gate=True)
+    else: notes = cc.launch(api, sha, branch, url, plan['source'], slots, seen, o.again, bool(reds), gate=True, no_image=o.no_image)
     seen = cc.poll(api, sha, slots, o.wait, keep)
     late, lost = cc.others(api, sha, slots); seen.update(cc.observe(api, sha, late, keep)); slots += late      # asked again: a job another command bought meanwhile
     why = why or next(iter(lost), None)
@@ -222,6 +222,7 @@ def known_reds(commit, reds):
 def main(argv, api=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('commit'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true'); a.add_argument('--accept-lost', nargs=2, metavar=('TAG', 'WHY'), action='append')
+    a.add_argument('--no-image', action='store_true')
     o = a.parse_args(argv)
     reds = {}
     try:

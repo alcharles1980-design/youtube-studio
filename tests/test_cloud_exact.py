@@ -283,12 +283,13 @@ class Rec:
     """stands for Run: keeps every call"""
     def __init__(self, **env): self.calls, self.env, self.user, self.open = [], env, None, 0
     def must(self, cmd, **kv): self.calls.append(('must', cmd, kv)); return ''
+    def say(self, text): pass
     def step(self, name, cmd, cwd, **kv): self.calls.append(('step', name, cmd, cwd, kv)); return True, ''
 
 
 def test_the_job_made_into_the_runner():
     m = runner(); work = tmp('ys_exact_'); r = Rec(); m.ci_setup(r, {}, work, {'PATH': '/bin', 'KEEP': '1'}); venv = str(work / 'venv')
-    eq(r.calls, [('must', 'apt-get update -qq && apt-get install -y -qq ' + ' '.join(m.RUNNER_APT) + ' >/dev/null', {}), ('must', [sys.executable, '-c', m.FETCH, m.NODE_URL, m.NODE_SHA, str(work), 'node.tar.xz'], {}),
+    eq(r.calls, [('must', 'apt-get update -qq && apt-get install -y -qq ' + ' '.join(m.RUNNER_APT) + ' >/dev/null', {'limit': 400}), ('must', [sys.executable, '-c', m.FETCH, m.NODE_URL, m.NODE_SHA, str(work), 'node.tar.xz'], {'limit': 180}),
                  ('must', [sys.executable, '-m', 'venv', venv], {})], 'the setup')
     eq(r.env, dict(PATH=f'{venv}/bin:{work}/node-v24.24.0-linux-x64/bin:/bin', KEEP='1', CI='true', LANG='C.UTF-8', RUNNER_TEMP=str(work / 'runner_temp'), CHECK_REPO_TEST_LIMIT='1800'), 'its environment')
     r = Rec(); m.ci_setup(r, {}, work, {}); eq(r.env['PATH'], f'{venv}/bin:{work}/node-v24.24.0-linux-x64/bin:', 'no PATH, and the folder is there already'); expect((work / 'runner_temp').is_dir(), 'the folder')
@@ -310,7 +311,7 @@ def test_the_suite_job_step_by_step():
     m, work, repo, r, asked = suite('BASE\n')
     env = dict(A='1', CHECK_REPO_SHARD_OUT=str(work / 'runner_temp/shard-all.json')); bash = lambda c: ['bash', '-e', '-c', c]; long = 'echo ' + 'q' * 120
     step = lambda name, c, **kv: ('step', name, bash(c), repo, kv)
-    eq(r.calls, [('must', [sys.executable, '-c', m.FETCH, m.GITLEAKS_URL, m.GITLEAKS_SHA, str(work), 'gitleaks.tar.gz'], {})] + [('must', bash(c), dict(cwd=repo, user='u')) for c in ('pip install a\nb', 'sudo apt-get -y install c', 'pip3 install d')] +
+    eq(r.calls, [('must', [sys.executable, '-c', m.FETCH, m.GITLEAKS_URL, m.GITLEAKS_SHA, str(work), 'gitleaks.tar.gz'], {'limit': 180})] + [('must', bash(c), dict(cwd=repo, user='u', limit=600)) for c in ('pip install a\nb', 'sudo apt-get -y install c', 'pip3 install d')] +
                 [step('bash scripts/repo_ci.sh', 'bash scripts/repo_ci.sh\nsecond', limit=None, env=env, failing=m.repo_failures, repo_check=True),
                  step('python3 tests/check_repo.py', 'python3 tests/check_repo.py', limit=None, env=env, failing=m.repo_failures, repo_check=True),
                  step(long[:100], long, limit=1500, env=None, failing=m.repo_failures, repo_check=False),
@@ -326,7 +327,7 @@ def test_the_suite_job_step_by_step():
 def test_the_shard_job_and_its_report():
     m = runner(); work = tmp('ys_exact_'); r = Rec(A='1'); r.user = 'u'
     m.run_shard(r, work, dict(setup=['one', 'two'], shard=2, of=7, run='RUN'), work)
-    eq(r.calls, [('must', ['bash', '-e', '-c', c], dict(cwd=work, user='u')) for c in ('one', 'two')] + [('step', 'tests/check_repo.py, shard 2/7', ['bash', '-e', '-c', 'RUN'], work, dict(env=dict(A='1', SHARD='2', SHARDS='7'), failing=m.repo_failures, repo_check=True))], 'the shard')
+    eq(r.calls, [('must', ['bash', '-e', '-c', c], dict(cwd=work, user='u', limit=600)) for c in ('one', 'two')] + [('step', 'tests/check_repo.py, shard 2/7', ['bash', '-e', '-c', 'RUN'], work, dict(env=dict(A='1', SHARD='2', SHARDS='7'), failing=m.repo_failures, repo_check=True))], 'the shard')
     eq(m.report_of(work, {}), ('', {}), 'no report')
     (work / 'runner_temp').mkdir(); (work / 'runner_temp/shard-all.json').write_text(json.dumps(dict(shard='1/1', ran={'test_a.py': 3}))); (work / 'runner_temp/shard-2.json').write_text(json.dumps(dict(shard='2/7', ran={})))
     eq(m.report_of(work, {}), ('1/1', {'tests/test_a.py': 3}), 'the one-job report'); eq(m.report_of(work, {'shard': 2}), ('2/7', {}), "a shard's report")
@@ -404,8 +405,8 @@ def test_the_model_the_job_fetches_and_the_versions_it_tells():
     except RuntimeError as e: got = str(e)
     eq((got, r.calls), ('note_match.py at this commit does not pin the approved CLIP revision 6b7c5237: nothing was downloaded', []), 'another revision')
     f.write_text('REV = "6b7c523703ae26e39be4b03774966f8571c7f523"'); m.clip_setup(r, d)
-    eq(r.calls, [('must', [sys.executable, '-m', 'pip', 'install', '-q', 'onnxruntime==1.23.2', 'tokenizers==0.22.1'], {}),
-                 ('must', [sys.executable, '-c', m.PRELOAD, 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523', 'onnx/vision_model_quantized.onnx', 'onnx/text_model_quantized.onnx', 'tokenizer.json'], {})], 'the model')
+    eq(r.calls, [('must', [sys.executable, '-m', 'pip', 'install', '-q', 'onnxruntime==1.23.2', 'tokenizers==0.22.1'], {'limit': 300}),
+                 ('must', [sys.executable, '-c', m.PRELOAD, 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523', 'onnx/vision_model_quantized.onnx', 'onnx/text_model_quantized.onnx', 'tokenizer.json'], {'limit': 180})], 'the model')
     asked = []
     m.subprocess = NS(run=lambda c, **kv: asked.append((c, kv)) or NS(stdout=f' {c.split()[0]} 1\n{c.split()[0]} 2 \n')); m.platform = NS(python_version=lambda: 'P', machine=lambda: 'M', release=lambda: 'K'); m.os = NS(cpu_count=lambda: 8)
     apt = 'dpkg-query -W ca-certificates curl ffmpeg file fontconfig fonts-dejavu-core gh git jq openssh-client procps psmisc python3-pip python3-venv rsync sudo tesseract-ocr tzdata unzip wamerican wget xz-utils zip'

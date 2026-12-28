@@ -3,7 +3,7 @@
 Albert, 24 Dec 2026: offload as much as we can to Hugging Face. Design, approved by review: `docs/redesign/cloud-gate.md`. The guard-removal table is its own change (change request 173).
 
 ```
-python3 pipeline/cloud_gate.py <commit>        --wait S (default 480)   --again   --accept-lost TAG "why" (may be repeated)
+python3 pipeline/cloud_gate.py <commit>        --wait S (default 480)   --again   --accept-lost TAG "why" (may be repeated)   --no-image (install in the jobs: docs/CLOUD_CHECKS.md)
 ```
 Exit: **0** PASS · **1** FAIL (a red, for good) · **2** NO VERDICT · **3** RUNNING.
 

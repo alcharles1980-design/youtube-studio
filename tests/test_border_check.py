@@ -57,6 +57,14 @@ def main():
     assert not bc.check_paragraph(nt, (1.09, 1.15, 0, 0))[0], 'nasa_table: hidden at z0 1.09'
     w = bc.window(1.0)
     assert abs(w[2] - 40) < 1.5 and abs(w[3] - 727) < 1.5 and abs(w[0] - 61) < 1.5 and abs(w[1] - 1283) < 1.5, w     # the engine's z 1.0 window
+    # INBOX i181: contract_check --stage render runs it and a finding is a FAIL
+    import contract_check as cc, tempfile
+    v = pathlib.Path(tempfile.mkdtemp()) / '2099-01-01-x'; (v / 'visuals/backgrounds').mkdir(parents=True); (v / 'visuals/spec.py').write_text('SPEC = []\n')
+    real, out = bc.run, []; bc.run = lambda *a, **k: ([dict(para=1, bg='x', zlow=1.0, need=1.08, cam=(1, 1, 0, 0), kind='paper margin', edge='top')], [], 1)
+    try: cc.check_borders(v, lambda l, m: out.append((l, m)))
+    finally: bc.run = real; import shutil; shutil.rmtree(v.parent)
+    assert any(l == 'FAIL' and 'BORDER' in m for l, m in out), out
+    assert 'check_borders(v, add)' in (ROOT / 'pipeline/qa/contract_check.py').read_text().split('def main(')[1], 'contract_check main() runs check_borders'
     print('test_border_check: PASS')
 
 
