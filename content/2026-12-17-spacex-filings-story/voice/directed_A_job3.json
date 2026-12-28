@@ -1,0 +1,506 @@
+[
+ {
+  "p": 11,
+  "say": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much.",
+  "idx": [
+   18
+  ],
+  "text": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 11,
+  "full_row": 11,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much."
+   }
+  ]
+ },
+ {
+  "p": 15,
+  "say": "Then came the fourth try. On the twenty-eighth of September two thousand eight, Falcon one reached orbit.",
+  "idx": [
+   25,
+   26
+  ],
+  "text": "Then came the fourth try. On 28 September 2008, Falcon 1 reached orbit.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 14,
+  "full_row": 15,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then came the fourth try. On the twenty-eighth of September two thousand eight, Falcon one reached orbit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then came the fourth try. On the twenty-eighth of September two thousand eight, Falcon one reached orbit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then came the fourth try. On the twenty-eighth of September two thousand eight, Falcon one reached orbit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then came the fourth try. On the twenty-eighth of September two thousand eight, Falcon one reached orbit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then came the fourth try. On the twenty-eighth of September two thousand eight, Falcon one reached orbit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then came the fourth try. On the twenty-eighth of September two thousand eight, Falcon one reached orbit."
+   }
+  ]
+ },
+ {
+  "p": 30,
+  "say": "Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part. Research on this next-generation rocket cost three billion dollars in twenty twenty-five, close to three quarters of what the whole rocket business sold that year.",
+  "idx": [
+   53,
+   54,
+   55
+  ],
+  "text": "Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part. Research on this next-generation rocket cost 3 billion dollars in 2025, close to three quarters of what the whole rocket business sold that year.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 28,
+  "full_row": 30,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part. Research on this next-generation rocket cost three billion dollars in twenty twenty-five, close to three quarters of what the whole rocket business sold that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part. Research on this next-generation rocket cost three billion dollars in twenty twenty-five, close to three quarters of what the whole rocket business sold that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part. Research on this next-generation rocket cost three billion dollars in twenty twenty-five, close to three quarters of what the whole rocket business sold that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part. Research on this next-generation rocket cost three billion dollars in twenty twenty-five, close to three quarters of what the whole rocket business sold that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part. Research on this next-generation rocket cost three billion dollars in twenty twenty-five, close to three quarters of what the whole rocket business sold that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part. Research on this next-generation rocket cost three billion dollars in twenty twenty-five, close to three quarters of what the whole rocket business sold that year."
+   }
+  ]
+ },
+ {
+  "p": 45,
+  "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+  "idx": [
+   88,
+   89,
+   90
+  ],
+  "text": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 39,
+  "full_row": 45,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok."
+   }
+  ]
+ },
+ {
+  "p": 50,
+  "say": "In the third quarter alone, SpaceX spent nineteen point six billion dollars on building. That's the number we started with. After paying its running costs, its operations brought in nine point six billion dollars of cash, far more than its profit.",
+  "idx": [
+   100,
+   101,
+   102
+  ],
+  "text": "In the third quarter alone, SpaceX spent 19.6 billion dollars on building. That's the number we started with. After paying its running costs, its operations brought in 9.6 billion dollars of cash, far more than its profit.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 42,
+  "full_row": 50,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In the third quarter alone, SpaceX spent nineteen point six billion dollars on building. That's the number we started with. After paying its running costs, its operations brought in nine point six billion dollars of cash, far more than its profit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In the third quarter alone, SpaceX spent nineteen point six billion dollars on building. That's the number we started with. After paying its running costs, its operations brought in nine point six billion dollars of cash, far more than its profit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In the third quarter alone, SpaceX spent nineteen point six billion dollars on building. That's the number we started with. After paying its running costs, its operations brought in nine point six billion dollars of cash, far more than its profit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In the third quarter alone, SpaceX spent nineteen point six billion dollars on building. That's the number we started with. After paying its running costs, its operations brought in nine point six billion dollars of cash, far more than its profit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In the third quarter alone, SpaceX spent nineteen point six billion dollars on building. That's the number we started with. After paying its running costs, its operations brought in nine point six billion dollars of cash, far more than its profit."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In the third quarter alone, SpaceX spent nineteen point six billion dollars on building. That's the number we started with. After paying its running costs, its operations brought in nine point six billion dollars of cash, far more than its profit."
+   }
+  ]
+ },
+ {
+  "p": 51,
+  "say": "Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front. Even so, by our arithmetic, SpaceX was about ten billion dollars short.",
+  "idx": [
+   103,
+   104
+  ],
+  "text": "Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front. Even so, by our arithmetic, SpaceX was about 10 billion dollars short.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 42,
+  "full_row": 51,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front. Even so, by our arithmetic, SpaceX was about ten billion dollars short."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front. Even so, by our arithmetic, SpaceX was about ten billion dollars short."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front. Even so, by our arithmetic, SpaceX was about ten billion dollars short."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front. Even so, by our arithmetic, SpaceX was about ten billion dollars short."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front. Even so, by our arithmetic, SpaceX was about ten billion dollars short."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front. Even so, by our arithmetic, SpaceX was about ten billion dollars short."
+   }
+  ]
+ },
+ {
+  "p": 53,
+  "say": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for AI. For the rockets it was about ninety-one cents, and for Starlink only about twenty-nine cents.",
+  "idx": [
+   107,
+   108,
+   109
+  ],
+  "text": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for AI. For the rockets it was about 91 cents, and for Starlink only about 29 cents.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 44,
+  "full_row": 53,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for AI. For the rockets it was about ninety-one cents, and for Starlink only about twenty-nine cents."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for AI. For the rockets it was about ninety-one cents, and for Starlink only about twenty-nine cents."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for AI. For the rockets it was about ninety-one cents, and for Starlink only about twenty-nine cents."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for AI. For the rockets it was about ninety-one cents, and for Starlink only about twenty-nine cents."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for AI. For the rockets it was about ninety-one cents, and for Starlink only about twenty-nine cents."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for AI. For the rockets it was about ninety-one cents, and for Starlink only about twenty-nine cents."
+   }
+  ]
+ },
+ {
+  "p": 55,
+  "say": "And it wasn't a one-off. In the first nine months of twenty twenty-six, sales almost doubled from a year earlier, to twenty-seven point one billion dollars. Spending on building more than tripled.",
+  "idx": [
+   111,
+   112,
+   113
+  ],
+  "text": "And it wasn't a one-off. In the first nine months of 2026, sales almost doubled from a year earlier, to 27.1 billion dollars. Spending on building more than tripled.",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 45,
+  "full_row": 55,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And it wasn't a one-off. In the first nine months of twenty twenty-six, sales almost doubled from a year earlier, to twenty-seven point one billion dollars. Spending on building more than tripled."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And it wasn't a one-off. In the first nine months of twenty twenty-six, sales almost doubled from a year earlier, to twenty-seven point one billion dollars. Spending on building more than tripled."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And it wasn't a one-off. In the first nine months of twenty twenty-six, sales almost doubled from a year earlier, to twenty-seven point one billion dollars. Spending on building more than tripled."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And it wasn't a one-off. In the first nine months of twenty twenty-six, sales almost doubled from a year earlier, to twenty-seven point one billion dollars. Spending on building more than tripled."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And it wasn't a one-off. In the first nine months of twenty twenty-six, sales almost doubled from a year earlier, to twenty-seven point one billion dollars. Spending on building more than tripled."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And it wasn't a one-off. In the first nine months of twenty twenty-six, sales almost doubled from a year earlier, to twenty-seven point one billion dollars. Spending on building more than tripled."
+   }
+  ]
+ },
+ {
+  "p": 68,
+  "say": "But if that one customer left, about a third of the company's sales would go with it.",
+  "idx": [
+   143
+  ],
+  "text": "But if that one customer left, about a third of the company's sales would go with it.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 51,
+  "full_row": 68,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it."
+   }
+  ]
+ },
+ {
+  "p": 70,
+  "say": "Not every number is going up, either. Launches fell to thirty-five in the third quarter of twenty twenty-six, from forty-four a year earlier. Starlink kept adding consumer subscribers, but each one paid less on average than a year before.",
+  "idx": [
+   147,
+   148,
+   149
+  ],
+  "text": "Not every number is going up, either. Launches fell to 35 in the third quarter of 2026, from 44 a year earlier. Starlink kept adding consumer subscribers, but each one paid less on average than a year before.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 53,
+  "full_row": 70,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not every number is going up, either. Launches fell to thirty-five in the third quarter of twenty twenty-six, from forty-four a year earlier. Starlink kept adding consumer subscribers, but each one paid less on average than a year before."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not every number is going up, either. Launches fell to thirty-five in the third quarter of twenty twenty-six, from forty-four a year earlier. Starlink kept adding consumer subscribers, but each one paid less on average than a year before."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not every number is going up, either. Launches fell to thirty-five in the third quarter of twenty twenty-six, from forty-four a year earlier. Starlink kept adding consumer subscribers, but each one paid less on average than a year before."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not every number is going up, either. Launches fell to thirty-five in the third quarter of twenty twenty-six, from forty-four a year earlier. Starlink kept adding consumer subscribers, but each one paid less on average than a year before."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not every number is going up, either. Launches fell to thirty-five in the third quarter of twenty twenty-six, from forty-four a year earlier. Starlink kept adding consumer subscribers, but each one paid less on average than a year before."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not every number is going up, either. Launches fell to thirty-five in the third quarter of twenty twenty-six, from forty-four a year earlier. Starlink kept adding consumer subscribers, but each one paid less on average than a year before."
+   }
+  ]
+ }
+]

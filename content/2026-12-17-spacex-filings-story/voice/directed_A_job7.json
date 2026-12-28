@@ -1,0 +1,552 @@
+[
+ {
+  "p": 4,
+  "say": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.",
+  "idx": [
+   5
+  ],
+  "text": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.",
+  "sec": "Promise",
+  "para": 4,
+  "full_row": 4,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence."
+   }
+  ]
+ },
+ {
+  "p": 13,
+  "say": "In her words, I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it.",
+  "idx": [
+   21
+  ],
+  "text": "In her words, \"I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it\".",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 12,
+  "full_row": 13,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In her words, I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In her words, I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In her words, I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In her words, I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In her words, I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In her words, I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it."
+   }
+  ]
+ },
+ {
+  "p": 22,
+  "say": "A rocket that lands can be used again. By twenty seventeen, SpaceX was routinely reusing Falcon nine's first stage, which it says brought the cost of reaching space down sharply. As of March twenty twenty-six, one had been reflown thirty-four times.",
+  "idx": [
+   37,
+   38,
+   39
+  ],
+  "text": "A rocket that lands can be used again. By 2017, SpaceX was routinely reusing Falcon 9's first stage, which it says brought the cost of reaching space down sharply. As of March 2026, one had been reflown 34 times.",
+  "sec": "Chapter 2: A customer, then a rocket that comes back",
+  "para": 21,
+  "full_row": 22,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "A rocket that lands can be used again. By twenty seventeen, SpaceX was routinely reusing Falcon nine's first stage, which it says brought the cost of reaching space down sharply. As of March twenty twenty-six, one had been reflown thirty-four times."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "A rocket that lands can be used again. By twenty seventeen, SpaceX was routinely reusing Falcon nine's first stage, which it says brought the cost of reaching space down sharply. As of March twenty twenty-six, one had been reflown thirty-four times."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "A rocket that lands can be used again. By twenty seventeen, SpaceX was routinely reusing Falcon nine's first stage, which it says brought the cost of reaching space down sharply. As of March twenty twenty-six, one had been reflown thirty-four times."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "A rocket that lands can be used again. By twenty seventeen, SpaceX was routinely reusing Falcon nine's first stage, which it says brought the cost of reaching space down sharply. As of March twenty twenty-six, one had been reflown thirty-four times."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "A rocket that lands can be used again. By twenty seventeen, SpaceX was routinely reusing Falcon nine's first stage, which it says brought the cost of reaching space down sharply. As of March twenty twenty-six, one had been reflown thirty-four times."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "A rocket that lands can be used again. By twenty seventeen, SpaceX was routinely reusing Falcon nine's first stage, which it says brought the cost of reaching space down sharply. As of March twenty twenty-six, one had been reflown thirty-four times."
+   }
+  ]
+ },
+ {
+  "p": 33,
+  "say": "Then, in June twenty twenty-six, SpaceX published its prospectus, the document a company files before selling shares to the public. Inside it was the third business, AI.",
+  "idx": [
+   60,
+   61
+  ],
+  "text": "Then, in June 2026, SpaceX published its prospectus, the document a company files before selling shares to the public. Inside it was the third business, AI.",
+  "sec": "Chapter 4: A third business, and a share sale",
+  "para": 30,
+  "full_row": 33,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then, in June twenty twenty-six, SpaceX published its prospectus, the document a company files before selling shares to the public. Inside it was the third business, AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then, in June twenty twenty-six, SpaceX published its prospectus, the document a company files before selling shares to the public. Inside it was the third business, AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then, in June twenty twenty-six, SpaceX published its prospectus, the document a company files before selling shares to the public. Inside it was the third business, AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then, in June twenty twenty-six, SpaceX published its prospectus, the document a company files before selling shares to the public. Inside it was the third business, AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then, in June twenty twenty-six, SpaceX published its prospectus, the document a company files before selling shares to the public. Inside it was the third business, AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then, in June twenty twenty-six, SpaceX published its prospectus, the document a company files before selling shares to the public. Inside it was the third business, AI."
+   }
+  ]
+ },
+ {
+  "p": 43,
+  "say": "By the end of June twenty twenty-six, SpaceX had a pile of about a hundred billion dollars, most of it cash and the rest lent to governments. Where is that pile going? Can the business pay its own way yet?",
+  "idx": [
+   82,
+   83,
+   84
+  ],
+  "text": "By the end of June 2026, SpaceX had a pile of about 100 billion dollars, most of it cash and the rest lent to governments. Where is that pile going? Can the business pay its own way yet?",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 37,
+  "full_row": 43,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the end of June twenty twenty-six, SpaceX had a pile of about a hundred billion dollars, most of it cash and the rest lent to governments. Where is that pile going? Can the business pay its own way yet?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the end of June twenty twenty-six, SpaceX had a pile of about a hundred billion dollars, most of it cash and the rest lent to governments. Where is that pile going? Can the business pay its own way yet?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the end of June twenty twenty-six, SpaceX had a pile of about a hundred billion dollars, most of it cash and the rest lent to governments. Where is that pile going? Can the business pay its own way yet?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the end of June twenty twenty-six, SpaceX had a pile of about a hundred billion dollars, most of it cash and the rest lent to governments. Where is that pile going? Can the business pay its own way yet?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the end of June twenty twenty-six, SpaceX had a pile of about a hundred billion dollars, most of it cash and the rest lent to governments. Where is that pile going? Can the business pay its own way yet?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the end of June twenty twenty-six, SpaceX had a pile of about a hundred billion dollars, most of it cash and the rest lent to governments. Where is that pile going? Can the business pay its own way yet?"
+   }
+  ]
+ },
+ {
+  "p": 46,
+  "say": "Cursor helped too, an AI coding company it bought in August twenty twenty-six. Anthropic alone agreed to pay one point two five billion dollars a month. Over a full year, that would be about fifteen billion, though after the first three months, either side may walk away.",
+  "idx": [
+   91,
+   92,
+   93
+  ],
+  "text": "Cursor helped too, an AI coding company it bought in August 2026. Anthropic alone agreed to pay 1.25 billion dollars a month. Over a full year, that would be about 15 billion, though after the first three months, either side may walk away.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 39,
+  "full_row": 46,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Cursor helped too, an AI coding company it bought in August twenty twenty-six. Anthropic alone agreed to pay one point two five billion dollars a month. Over a full year, that would be about fifteen billion, though after the first three months, either side may walk away."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Cursor helped too, an AI coding company it bought in August twenty twenty-six. Anthropic alone agreed to pay one point two five billion dollars a month. Over a full year, that would be about fifteen billion, though after the first three months, either side may walk away."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Cursor helped too, an AI coding company it bought in August twenty twenty-six. Anthropic alone agreed to pay one point two five billion dollars a month. Over a full year, that would be about fifteen billion, though after the first three months, either side may walk away."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Cursor helped too, an AI coding company it bought in August twenty twenty-six. Anthropic alone agreed to pay one point two five billion dollars a month. Over a full year, that would be about fifteen billion, though after the first three months, either side may walk away."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Cursor helped too, an AI coding company it bought in August twenty twenty-six. Anthropic alone agreed to pay one point two five billion dollars a month. Over a full year, that would be about fifteen billion, though after the first three months, either side may walk away."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Cursor helped too, an AI coding company it bought in August twenty twenty-six. Anthropic alone agreed to pay one point two five billion dollars a month. Over a full year, that would be about fifteen billion, though after the first three months, either side may walk away."
+   }
+  ]
+ },
+ {
+  "p": 47,
+  "say": "Earlier, we asked which of the three pays for the others. We added up what each business made or lost from its day-to-day running over the first nine months of twenty twenty-six.",
+  "idx": [
+   94,
+   95
+  ],
+  "text": "Earlier, we asked which of the three pays for the others. We added up what each business made or lost from its day-to-day running over the first nine months of 2026.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 40,
+  "full_row": 47,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Earlier, we asked which of the three pays for the others. We added up what each business made or lost from its day-to-day running over the first nine months of twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Earlier, we asked which of the three pays for the others. We added up what each business made or lost from its day-to-day running over the first nine months of twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Earlier, we asked which of the three pays for the others. We added up what each business made or lost from its day-to-day running over the first nine months of twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Earlier, we asked which of the three pays for the others. We added up what each business made or lost from its day-to-day running over the first nine months of twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Earlier, we asked which of the three pays for the others. We added up what each business made or lost from its day-to-day running over the first nine months of twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Earlier, we asked which of the three pays for the others. We added up what each business made or lost from its day-to-day running over the first nine months of twenty twenty-six."
+   }
+  ]
+ },
+ {
+  "p": 48,
+  "say": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of seven hundred and five million dollars, before interest and tax. Only Starlink was paying its own running costs.",
+  "idx": [
+   96,
+   97
+  ],
+  "text": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of 705 million dollars, before interest and tax. Only Starlink was paying its own running costs.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 40,
+  "full_row": 48,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of seven hundred and five million dollars, before interest and tax. Only Starlink was paying its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of seven hundred and five million dollars, before interest and tax. Only Starlink was paying its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of seven hundred and five million dollars, before interest and tax. Only Starlink was paying its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of seven hundred and five million dollars, before interest and tax. Only Starlink was paying its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of seven hundred and five million dollars, before interest and tax. Only Starlink was paying its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of seven hundred and five million dollars, before interest and tax. Only Starlink was paying its own running costs."
+   }
+  ]
+ },
+ {
+  "p": 54,
+  "say": "AI took most of the building money.",
+  "idx": [
+   110
+  ],
+  "text": "AI took most of the building money.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 44,
+  "full_row": 54,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "AI took most of the building money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "AI took most of the building money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "AI took most of the building money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "AI took most of the building money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "AI took most of the building money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "AI took most of the building money."
+   }
+  ]
+ },
+ {
+  "p": 56,
+  "say": "The gap was getting wider.",
+  "idx": [
+   114
+  ],
+  "text": "The gap was getting wider.",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 45,
+  "full_row": 56,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider."
+   }
+  ]
+ },
+ {
+  "p": 75,
+  "say": "After that came the millions of people paying for Starlink. Since June twenty twenty-six, the new money has come from the buyers of its shares and its bonds. Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces.",
+  "idx": [
+   161,
+   162,
+   163
+  ],
+  "text": "After that came the millions of people paying for Starlink. Since June 2026, the new money has come from the buyers of its shares and its bonds. Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces.",
+  "sec": "Payoff",
+  "para": 57,
+  "full_row": 75,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "After that came the millions of people paying for Starlink. Since June twenty twenty-six, the new money has come from the buyers of its shares and its bonds. Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "After that came the millions of people paying for Starlink. Since June twenty twenty-six, the new money has come from the buyers of its shares and its bonds. Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "After that came the millions of people paying for Starlink. Since June twenty twenty-six, the new money has come from the buyers of its shares and its bonds. Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "After that came the millions of people paying for Starlink. Since June twenty twenty-six, the new money has come from the buyers of its shares and its bonds. Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "After that came the millions of people paying for Starlink. Since June twenty twenty-six, the new money has come from the buyers of its shares and its bonds. Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "After that came the millions of people paying for Starlink. Since June twenty twenty-six, the new money has come from the buyers of its shares and its bonds. Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces."
+   }
+  ]
+ }
+]

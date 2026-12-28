@@ -1,0 +1,703 @@
+[
+ {
+  "p": 1,
+  "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+  "idx": [
+   2
+  ],
+  "text": "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.",
+  "sec": "Hook",
+  "para": 1,
+  "full_row": 1,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+    "seed": 5001
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+    "seed": 5002
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+    "seed": 5003
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+    "seed": 5004
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+    "seed": 5005
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+    "seed": 5006
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+    "seed": 5007
+   }
+  ]
+ },
+ {
+  "p": 8,
+  "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+  "idx": [
+   12,
+   13
+  ],
+  "text": "Its first rocket was Falcon 1, the one that failed in March 2006. The FAA thought that first failure had been caused by a fuel leak.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 8,
+  "full_row": 8,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+    "seed": 5100
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+    "seed": 5101
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+    "seed": 5102
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+    "seed": 5103
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+    "seed": 5104
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+    "seed": 5105
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+    "seed": 5106
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+    "seed": 5107
+   }
+  ]
+ },
+ {
+  "p": 18,
+  "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+  "idx": [
+   30
+  ],
+  "text": "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.",
+  "sec": "Chapter 2: A customer, then a rocket that comes back",
+  "para": 17,
+  "full_row": 18,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+    "seed": 5200
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+    "seed": 5201
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+    "seed": 5202
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+    "seed": 5203
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+    "seed": 5204
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+    "seed": 5205
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+    "seed": 5206
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+    "seed": 5207
+   }
+  ]
+ },
+ {
+  "p": 36,
+  "say": "On that count, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five. You might take that for a healthy company. But in twenty twenty-five, running the business cost more than it brought in.",
+  "idx": [
+   65,
+   66,
+   67
+  ],
+  "text": "On that count, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025. You might take that for a healthy company. But in 2025, running the business cost more than it brought in.",
+  "sec": "Chapter 4: A third business, and a share sale",
+  "para": 33,
+  "full_row": 36,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "On that count, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five. You might take that for a healthy company. But in twenty twenty-five, running the business cost more than it brought in.",
+    "seed": 5300
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "On that count, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five. You might take that for a healthy company. But in twenty twenty-five, running the business cost more than it brought in.",
+    "seed": 5301
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "On that count, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five. You might take that for a healthy company. But in twenty twenty-five, running the business cost more than it brought in.",
+    "seed": 5302
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "On that count, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five. You might take that for a healthy company. But in twenty twenty-five, running the business cost more than it brought in.",
+    "seed": 5303
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "On that count, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five. You might take that for a healthy company. But in twenty twenty-five, running the business cost more than it brought in.",
+    "seed": 5304
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "On that count, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five. You might take that for a healthy company. But in twenty twenty-five, running the business cost more than it brought in.",
+    "seed": 5305
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "On that count, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five. You might take that for a healthy company. But in twenty twenty-five, running the business cost more than it brought in.",
+    "seed": 5306
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "On that count, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five. You might take that for a healthy company. But in twenty twenty-five, running the business cost more than it brought in.",
+    "seed": 5307
+   }
+  ]
+ },
+ {
+  "p": 45,
+  "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+  "idx": [
+   88,
+   89,
+   90
+  ],
+  "text": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 39,
+  "full_row": 45,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+    "seed": 5400
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+    "seed": 5401
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+    "seed": 5402
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+    "seed": 5403
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+    "seed": 5404
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+    "seed": 5405
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+    "seed": 5406
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic. More people were using Grok.",
+    "seed": 5407
+   }
+  ]
+ },
+ {
+  "p": 56,
+  "say": "The gap was getting wider.",
+  "idx": [
+   114
+  ],
+  "text": "The gap was getting wider.",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 45,
+  "full_row": 56,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider.",
+    "seed": 5500
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider.",
+    "seed": 5501
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider.",
+    "seed": 5502
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider.",
+    "seed": 5503
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider.",
+    "seed": 5504
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider.",
+    "seed": 5505
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider.",
+    "seed": 5506
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The gap was getting wider.",
+    "seed": 5507
+   }
+  ]
+ },
+ {
+  "p": 62,
+  "say": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+  "idx": [
+   129,
+   130,
+   131
+  ],
+  "text": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 49,
+  "full_row": 62,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+    "seed": 5600
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+    "seed": 5601
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+    "seed": 5602
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+    "seed": 5603
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+    "seed": 5604
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+    "seed": 5605
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+    "seed": 5606
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once. Two other plans are less certain.",
+    "seed": 5607
+   }
+  ]
+ },
+ {
+  "p": 63,
+  "say": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than sixteen point eight billion dollars. Musk called it the most epic chip-building effort, but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+  "idx": [
+   132,
+   133,
+   134
+  ],
+  "text": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars. Musk called it \"the most epic chip-building effort\", but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 49,
+  "full_row": 63,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than sixteen point eight billion dollars. Musk called it the most epic chip-building effort, but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+    "seed": 5700
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than sixteen point eight billion dollars. Musk called it the most epic chip-building effort, but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+    "seed": 5701
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than sixteen point eight billion dollars. Musk called it the most epic chip-building effort, but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+    "seed": 5702
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than sixteen point eight billion dollars. Musk called it the most epic chip-building effort, but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+    "seed": 5703
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than sixteen point eight billion dollars. Musk called it the most epic chip-building effort, but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+    "seed": 5704
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than sixteen point eight billion dollars. Musk called it the most epic chip-building effort, but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+    "seed": 5705
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than sixteen point eight billion dollars. Musk called it the most epic chip-building effort, but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+    "seed": 5706
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than sixteen point eight billion dollars. Musk called it the most epic chip-building effort, but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.",
+    "seed": 5707
+   }
+  ]
+ },
+ {
+  "p": 68,
+  "say": "But if that one customer left, about a third of the company's sales would go with it.",
+  "idx": [
+   143
+  ],
+  "text": "But if that one customer left, about a third of the company's sales would go with it.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 51,
+  "full_row": 68,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it.",
+    "seed": 5800
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it.",
+    "seed": 5801
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it.",
+    "seed": 5802
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it.",
+    "seed": 5803
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it.",
+    "seed": 5804
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it.",
+    "seed": 5805
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it.",
+    "seed": 5806
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that one customer left, about a third of the company's sales would go with it.",
+    "seed": 5807
+   }
+  ]
+ },
+ {
+  "p": 69,
+  "say": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+  "idx": [
+   144,
+   145,
+   146
+  ],
+  "text": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about 82 percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 52,
+  "full_row": 69,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+    "seed": 5900
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+    "seed": 5901
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+    "seed": 5902
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+    "seed": 5903
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+    "seed": 5904
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+    "seed": 5905
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+    "seed": 5906
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Musk himself is on that list too. Once the shares were sold, the prospectus said, he would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.",
+    "seed": 5907
+   }
+  ]
+ }
+]

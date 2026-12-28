@@ -1,0 +1,27 @@
+[
+ {
+  "p": 66,
+  "say": "The biggest spender had, for one quarter, covered its own running costs.",
+  "idx": [
+   139
+  ],
+  "text": "The biggest spender had, for one quarter, covered its own running costs.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 50,
+  "full_row": 66,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The biggest spender had, for one quarter, covered its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The biggest spender had, for one quarter, covered its own running costs."
+   }
+  ]
+ }
+]
