@@ -15,7 +15,7 @@ def too_short(whole):
 
 def label_spoken(words, spoken, a, b):
     """words: the label; spoken: [[word, start, ...]]; a..b: the picture, same clock."""
-    if words.startswith('Model:'): return True      # it discloses that the picture shows a model; it names nothing that could be spoken
+    if words.startswith('Model:') or words.endswith('(model)'): return True      # it discloses that the picture shows a model; it names nothing that could be spoken
     stems = {norm(w)[:5] for w in words.split() if len(norm(w)) >= 3 and norm(w) not in STOPWORDS}
     said = [norm(w[0]) for w in spoken if a - 0.5 <= w[1] <= b + 0.3]
     return not stems or any(x.startswith(m) or (len(x) >= 4 and m.startswith(x)) for x in said for m in stems)

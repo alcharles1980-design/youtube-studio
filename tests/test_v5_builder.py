@@ -30,6 +30,7 @@ if V5.exists():      # the three build stops of the draft 5d pictures review
     said = [['the', 1.0], ['airlines,', 1.4], ['shipping', 2.6]]
     assert stops.label_spoken('Airlines', said, 1.0, 3.0) and not stops.label_spoken('Homes', said, 1.0, 3.0)
     assert not stops.label_spoken('Shipping firms', said, 4.0, 6.0)
+    assert stops.label_spoken('Starship (model)', said, 4.0, 6.0)         # the same disclosure written after the name
     assert stops.label_spoken('Model: none in 2025', said, 4.0, 6.0)      # a model disclosure, not a label of a noun
     built = (V5 / 'build_scenes.py').read_text()
     assert all(x in built for x in ('kicker(SEC[', 'short = too_short(WHOLE)', 'label_spoken(pic[', 'if UNSPOKEN', 'if short: sys.exit'))

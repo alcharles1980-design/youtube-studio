@@ -1182,7 +1182,7 @@ claims:
   source: Louisiana Economic Development, news release of 25 Aug 2026
   url: https://www.opportunitylouisiana.gov/news/spacex-launches-new-era-of-commercial-spaceflight-with-100-billion-louisiana-campus
   kind: primary
-  quote: Vermilion Parish will become the company's fourth and largest launch site
+  quote: "Vermilion Parish will become the company's fourth and largest launch site ... Construction is expected to begin in 2027 with the first launch targeted to be as soon as 2029."
   retrieved: '2026-12-28'
   saved: research/sources/louisiana-led-2026-08-25-spacex-campus-excerpt.txt
   note: 'The dateline of the release is Pecan Island. The pin (29.65, -92.45) is our reading of that place and approximate.'
@@ -1733,7 +1733,7 @@ claims:
   source: SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Connectivity Business Highlights and table
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
   kind: primary
-  quote: Starlink consumer ARPU ($ per month)
+  quote: 'Starlink consumer ARPU ($ per month) | $69 | | $66 | | $83'
   retrieved: '2026-12-28'
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
   note: 'Table row "Starlink consumer ARPU ($ per month) $69 $66 $83 $67 $84": Q3 2026, Q2 2026, Q3 2025, 9M 2026, 9M 2025. The third figure is this row.'
@@ -2673,4 +2673,4 @@ claims:
   unit: USD
   as_of: '2026-09-30'
   stale_after: '2027-01-15'
-  note: Screen figure only, nothing spoken. The same arithmetic already stands inside c66. Added 28 Dec 2026 (render gate, CARD-SOURCES on p40.2.0).
+  note: Screen figure only, nothing spoken; drawn as a minus sign beside $4.5bn ("minus $4.5bn"). The same arithmetic already stands inside c66. Added 28 Dec 2026 (render gate, CARD-SOURCES on p40.2.0).
