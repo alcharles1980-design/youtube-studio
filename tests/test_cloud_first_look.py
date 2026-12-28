@@ -145,15 +145,16 @@ def test_a_first_look_that_is_not_what_the_job_made_is_not_shown():
 
 
 def test_a_silent_step_of_the_job_prints_a_line():
-    """the real run_tail.py, with pip, apt-get, git and the hub replaced; its tail step is silent for 1.5 s"""
+    """the real run_tail.py, with pip, apt-get, git and the hub replaced; each step is silent for 3 s, fifteen times the limit set here, so a loaded machine still prints twice"""
     d = pathlib.Path(tempfile.mkdtemp())
     for p in ('lib/pip', 'lib/huggingface_hub', 'bin', 'apt', 'job', 'put'): (d / p).mkdir(parents=True)
-    (d / 'lib/pip/__main__.py').write_text('import time; time.sleep(0.8)\n')
+    (d / 'lib/pip/__init__.py').write_text('')      # without it `python -m pip` runs the real pip, which is done before a second line is due
+    (d / 'lib/pip/__main__.py').write_text('import time; time.sleep(3)\n')
     (d / 'spec.json').write_text(json.dumps(dict(apt_preferences='', pins=dict(apt='1'))))
     (d / 'lib/huggingface_hub/__init__.py').write_text(f"import shutil\nclass HfApi:\n    def upload_file(self, path_or_fileobj, path_in_repo, **k): shutil.copy(path_or_fileobj, '{d}/put/' + path_in_repo.rsplit('/', 1)[1])\n"
                                                        f"def hf_hub_download(*a, **k): return '{d}/spec.json'\n")
-    (d / 'bin/apt-get').write_text('#!/bin/sh\n[ "$1" = install ] && sleep 1\nexit 0\n')
-    (d / 'bin/git').write_text('#!/bin/sh\nif [ "$1" = init ]; then mkdir -p "$3/pipeline/render"; printf "import time; time.sleep(1.5)\\n" > "$3/pipeline/render/cloud_tail.py"; printf \'{}\' > "$YS_JOB_DIR/result.json"; fi\n')
+    (d / 'bin/apt-get').write_text('#!/bin/sh\n[ "$1" = install ] && sleep 3\nexit 0\n')
+    (d / 'bin/git').write_text('#!/bin/sh\nif [ "$1" = init ]; then mkdir -p "$3/pipeline/render"; printf "import time; time.sleep(3)\\n" > "$3/pipeline/render/cloud_tail.py"; printf \'{}\' > "$YS_JOB_DIR/result.json"; fi\n')
     for f in (d / 'bin').iterdir(): f.chmod(0o755)
     env = dict(os.environ, PATH=f"{d / 'bin'}:{os.environ['PATH']}", PYTHONPATH=str(d / 'lib'), REPO='r', KEY='k', COMMIT='c', URL='u', YS_APT_DIR=str(d / 'apt'), YS_JOB_DIR=str(d / 'job'), YS_TAIL_SILENT='0.2')
     r = subprocess.run([sys.executable, '-u', str(ROOT / 'pipeline/cloudjobs/run_tail.py')], capture_output=True, text=True, env=env, timeout=60)
@@ -161,6 +162,21 @@ def test_a_silent_step_of_the_job_prints_a_line():
     for what in ('setting up (pip)', 'installing the pinned ffmpeg', 'in the tail step'): assert r.stdout.count(f'run_tail: still {what}') >= 2, (what, r.stdout)
     assert 'run_tail: still' not in (d / 'put/tail.log').read_text(), 'the check lines that come back to the render are not buried'
     assert "os.environ.get('YS_TAIL_SILENT') or 28)" in (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text(), '28 s plus the 2 s poll: at least a line every 30 s'
+
+
+def test_watching_waits_out_the_same_hub_outage_as_before():
+    """review first-look F1: asked every 30 s instead of 60, the five tries were used up after 166 s of outage; without a watcher the wait lives through 280 s"""
+    def lives(outage, watch):
+        clock = [0.0]
+        def resolve(api, rec):
+            if 900 <= clock[0] < 900 + outage: raise ConnectionError('hub down')
+            return dict(rec, state='closed', stage='COMPLETED') if clock[0] > 2000 else rec
+        with Patched((CT, '_sleep', lambda s: clock.__setitem__(0, clock[0] + s)), (paidjob, 'resolve', resolve), (CT.C, '_hub_error', lambda e: isinstance(e, ConnectionError))), contextlib.redirect_stdout(io.StringIO()):
+            try: return CT.wait(None, dict(tag='t', job_id='j', state='open', stage='RUNNING'), 5000, watch=watch)['state'] == 'closed'
+            except ConnectionError: return False
+    for outage in (120, 200, 280):
+        assert lives(outage, None) and lives(outage, lambda rec, waited: None), f'{outage} s: without a watcher {lives(outage, None)}, with one {lives(outage, lambda rec, waited: None)}'
+    assert not lives(2000, lambda rec, waited: None), 'a hub that stays away still ends the wait'
 
 
 if __name__ == '__main__':
