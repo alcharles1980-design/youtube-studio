@@ -30,7 +30,9 @@ CI_USES = ('actions/checkout', 'gitleaks/gitleaks-action', 'actions/upload-artif
 # command writing a step output, is refused): a cache restored elsewhere could change what the tests read
 APT_CACHE_PATH = '~/.cache/ys-apt'
 APT_CACHE_ID = 'echo "id=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"'
-BOOT = 'command -v python3 >/dev/null || (apt-get update -qq && apt-get install -y -qq python3 >/dev/null) || exit 1; exec python3 -c "$0"'      # ubuntu:26.04 has no python
+BOOT = ('command -v python3 >/dev/null || for n in 1 2 3; do echo "network step apt: python3: try $n of 3, limit 120 s"; '      # the same limit and retries as run_check.net, for the one step before it can run
+        'timeout -k 10 120 sh -c "apt-get update -qq && apt-get install -y -qq python3 >/dev/null" && break; timeout -k 10 60 dpkg --configure -a; done; '
+        'command -v python3 >/dev/null || { echo "setup failed: python3 could not be installed: no check ran"; exit 1; }; exec python3 -c "$0"')      # ubuntu:26.04 has no python
 KIND = spend_guard.TEST_KIND      # 'check': the one kind of job the money guard lets book under REPO_VIDEO
 REPO_VIDEO = spend_guard.TEST_LINE      # 'repo-checks': the name the run record and cost rows use for a check that belongs to no video; the money guard gives that name its own line
 JOB_CAP_USD = 0.50

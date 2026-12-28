@@ -316,13 +316,13 @@ def test_the_commands_of_a_job_and_what_its_result_says():
     for mode in ('tests', 'pictures'):
         res, musts, out, flushed, spec, d = job(mode)
         repo = pathlib.Path(spec['work']) / 'repo'; cmds = [c for c, _ in musts]
-        expect(['git', 'clone', '-q', spec['url'], str(repo)] in cmds and (['git', 'checkout', '-q', '-B', 'br', spec['commit']], dict(cwd=repo)) in musts, f'{mode}: {musts}')
+        expect(['git', 'clone', '-q', spec['url'], str(repo)] in cmds and (['git', 'checkout', '-q', '-B', 'br', spec['commit']], dict(cwd=repo)) in musts and (['git', 'clone', '-q', spec['url'], str(repo)], dict(limit=120)) in musts, f'{mode}: {musts}')
         if mode == 'pictures':
             want = [sys.executable, '-m', 'pip', 'install', '-q', '-r', 'requirements-tests.txt', '-r', 'requirements-render.txt', 'playwright==1.66.1', 'huggingface_hub']
-            expect((want, dict(cwd=repo)) in musts, f'{musts}')
+            expect((want, dict(cwd=repo, limit=300)) in musts, f'{musts}')
         else:
             expect([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', str(pathlib.Path(spec['work']) / 'hub'), 'huggingface_hub'] in cmds, f'{cmds}')
-            expect((['bash', '-e', '-c', 'echo setup'], dict(cwd=repo, user=None)) in musts, f'the setup runs as the checks do: {musts}')
+            expect((['bash', '-e', '-c', 'echo setup'], dict(cwd=repo, user=None, limit=600)) in musts, f'the setup runs as the checks do: {musts}')
         expect({k: res[k] for k in ('tag', 'key', 'commit', 'check', 'image', 'missing')} == dict(tag='T9', key='K', commit=spec['commit'], check='C', image='I', missing=[]), f'{res}')
         expect(isinstance(res['seconds'], float) and res['seconds'] == round(res['seconds'], 1), f"{res['seconds']}")
         expect(any(t.rstrip().endswith('YS-END T9 reds=0 open=0') for t in flushed) and any(t.rstrip().endswith('RESULT UPLOADED PASS' if res['ok'] else 'RESULT UPLOADED FAIL') for t in flushed), f'the lines leave the job at once: {out}')
@@ -346,7 +346,7 @@ def test_the_pictures_commands_limits_and_the_record_of_a_missing_tool():
             steps.append((name, cmd, cwd, kv)); self.steps.append(dict(name=name, rc=2, ok=True, failing=['f']))
             if name == 'pictures_pack': (work / 'pack/map.md').write_text('PACE FAIL too slow\n')
     run = Run(); missing = []; m.run_pictures(run, d, dict(video='v'), 'tok', work, missing)
-    expect(musts == [(['python3', 'pipeline/imagery/media_sync.py', 'fetch', 'content/v'], dict(cwd=d, env=dict(A='1', HF_TOKEN='tok')))], f'{musts}')
+    expect(musts == [(['python3', 'pipeline/imagery/media_sync.py', 'fetch', 'content/v'], dict(cwd=d, env=dict(A='1', HF_TOKEN='tok'), limit=900))], f'{musts}')
     off = dict(A='1', HF_HUB_OFFLINE='1')
     expect(steps == [('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', 'content/v', str(work / 'pack'), '--work', str(work / 'pack_work')], d, dict(env=off)),
                      ('ocr_check', ['python3', 'pipeline/qa/ocr_check.py', 'content/v', '--out', str(work / 'pack')], d, dict(limit=1200, env=off))], f'{steps}')

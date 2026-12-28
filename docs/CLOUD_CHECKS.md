@@ -52,6 +52,7 @@ Setting a job up (apt, node, pip) took a median 109 s on every call. Measured 24
 - Python packages are whatever the requirements files resolve to that day.
 
 ## What happens
+- **No network step of the setup can hang a job** (28 Dec 2026: a clone hung one job of 16 for 38 minutes). Each has a time limit and 3 tries, written in the log: clone 120 s (the half-made folder is removed first), python3 for the job program 120 s, apt 400 s, a CI install command 600 s, pip 300 s, downloads 180 s, the pictures' media fetch 900 s. After the last failure the job ends with the reason and no verdict (BROKEN, never red, never passed). All of it stays inside the job's own timeout.
 - The job (`pipeline/cloudjobs/run_check.py`, sent with the launch) sets up the machine above (pictures: below), clones the public repo at the commit and runs the check.
 - "Pushed" is asked of origin itself (`git ls-remote`), so a clone that tracks only `main` still finds a pushed branch.
 - It writes its result and log as `runs/<run tag>.json` and `.log.txt` in the private dataset `Greattests/youtube-studio-media`, plus `checks/<commit>/<check>/log.txt` (and `pack/` for pictures). Fetched to `WORK/cloud_checks/`.
