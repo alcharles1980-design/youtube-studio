@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/check-results-by-log)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "change request 167: check results by job log, ported onto the new engine; waiting for gate and review",
+  "current_task": "Ship change request 167: check results through the job log",
   "project": "youtube-studio",
   "branch": "ops/check-results-by-log",
   "status": "building",
