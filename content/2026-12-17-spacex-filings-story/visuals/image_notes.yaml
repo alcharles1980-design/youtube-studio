@@ -1535,3 +1535,131 @@ images:
     w: 1920
     h: 1088
     people: true
+  v5t_p02:
+    p: 2
+    note: "a trail of small plain smooth gold discs with blank faces leading across a dark slate table to a small white model rocket, one hand setting down the last disc, warm side light."
+    w: 1920
+    h: 1088
+  v5t_p04:
+    p: 4
+    note: "a small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole, fixed on the terracotta tile roof of a brick house, green hills and a blue evening sky behind."
+    w: 1920
+    h: 1088
+  v5t_p05:
+    p: 5
+    note: "a silver camper van parked by a turquoise mountain lake with a small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole on its roof, pine trees, a person seen from behind sitting on a folding chair."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p12:
+    p: 12
+    note: "two young engineers seen from behind showing a small white model rocket to three serious older investors in suits across a long glass table in a high-rise meeting room, bright city view."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p22:
+    p: 22
+    note: "a neat column of flat thin rectangular slab-shaped satellites, each with one single very long narrow solar panel wing extending from one side only, separating from each other high above the blue curve of the Earth with white clouds, black sky."
+    w: 1920
+    h: 1088
+  v5t_p23:
+    p: 23
+    note: "a technician in an orange jacket seen from behind fixing a small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole to the ridge of a red metal farmhouse roof, golden fields below."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p24a:
+    p: 24
+    note: "high aerial view of a leafy suburb at golden hour, many house roofs each carrying one small flat white rectangular antenna panel, no round dishes."
+    w: 1920
+    h: 1088
+  v5t_p24b:
+    p: 24
+    note: "a lone white stone cottage on a green sea cliff with a small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole on its chimney wall, lit windows, stormy purple sky."
+    w: 1920
+    h: 1088
+  v5t_p24c:
+    p: 24
+    note: "close view of a climber's gloved hand holding a smartphone on a rocky red canyon ledge, the phone screen completely black and switched off."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p25:
+    p: 25
+    note: "a bright warehouse aisle with tall stacks of identical flat thin white rectangular antenna panels on wooden pallets, a worker in a yellow vest seen from behind with a forklift."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p26a:
+    p: 26
+    note: "a remote solar powered research hut on an orange desert plain with a small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole beside it, long shadows, deep blue sky."
+    w: 1920
+    h: 1088
+  v5t_p26b:
+    p: 26
+    note: "close view of a ship's deck rail at sunrise with two small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole side by side, a deckhand seen from behind, calm sea."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p34:
+    p: 34
+    note: "a smartphone lying flat on a round marble cafe table beside a red coffee cup, the screen completely black and switched off, a person's hand reaching for it, sunny street blurred behind."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p39:
+    p: 39
+    note: "over the shoulder view of a young woman on a sofa at night holding a smartphone with a completely black switched off screen, warm lamp and purple room light."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p41:
+    p: 41
+    note: "a clean white assembly hall where two technicians in blue gowns seen from behind work on flat thin rectangular slab-shaped satellites stacked on a metal stand, each with one single very long narrow solar panel wing extending from one side only."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p47a:
+    p: 47
+    note: "a stack of flat thin rectangular slab-shaped satellites, sliding out one by one from the open side of a huge stainless steel rocket nose section in orbit, the Earth's night side lights below."
+    w: 1920
+    h: 1088
+  v5t_p47b:
+    p: 47
+    note: "one single flat thin rectangular slab-shaped satellite with one very long narrow solar panel wing on one side, glinting in orange sunrise light over the ocean from orbit."
+    w: 1920
+    h: 1088
+  v5t_p53:
+    p: 53
+    note: "a family of three seen from behind on a wooden porch looking up at a small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole mounted on the porch roof, warm sunset over a forest."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p60:
+    p: 60
+    note: "a street market vendor's hand holding a smartphone among bright fruit stalls, the phone screen completely black and switched off."
+    w: 1920
+    h: 1088
+    people: true
+  v5t_p24d:
+    p: 24
+    note: "an olive green field tent on a snowy plain with a small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole on the snow beside it, two soldiers seen from behind in winter gear, cold blue light."
+    w: 1920
+    h: 1088
+    people: true
+  v5u_p22:
+    p: 22
+    note: "seen from orbit above the blue Earth and white clouds: a flat rectangular dark grey metal slab as thin as a tabletop, with only ONE long narrow blue solar array attached to its right edge and stretching far out to the right like a long flag, the left edge completely bare, black sky."
+    w: 1920
+    h: 1088
+  v5u_p41:
+    p: 41
+    note: "a bright clean factory hall, a flat rectangular dark grey metal slab as thin as a tabletop, with only ONE long narrow blue solar array attached to its right edge and stretching far out to the right like a long flag, the left edge completely bare, lying level on a long assembly bench, one technician in a white gown seen from behind tightening a bolt on the slab."
+    w: 1920
+    h: 1088
+    people: true
+  v5u_p47:
+    p: 47
+    note: "at night above the glowing city lights of Earth: a flat rectangular dark grey metal slab as thin as a tabletop, with only ONE long narrow blue solar array attached to its right edge and stretching far out to the right like a long flag, the left edge completely bare, lit by warm sunrise light."
+    w: 1920
+    h: 1088
