@@ -1912,14 +1912,14 @@ scenes:
       at_about_s: 369.7
       place: bottom left
     credit: ILLUSTRATION
-    layout: document
+    layout: list
     graphic:
-      title: SpaceX prospectus, 11 June 2026
-      lines:
-      - text: The document filed before selling shares to the public
+      title: 'In our words: the SpaceX prospectus of 11 June 2026'
+      list:
+      - n: ''
+        text: The document filed before selling shares to the public
         claim: c36
         'on': prospectus
-      note: In our words
   - file: visuals/backgrounds/v5_p30_02.jpg
     from_words: the document a
     seconds: 4.6
@@ -2689,8 +2689,8 @@ scenes:
       title: THE JUMP IN SALES
       rings:
       - share: 0.75
-        shown: 75%
-        label: came from AI, about
+        shown: About 75%
+        label: came from AI
         claim: c195
         'on': 75 percent
         colour: yellow
@@ -4102,17 +4102,18 @@ scenes:
       at_about_s: 800.7
       place: top right
     credit: ILLUSTRATION
-    layout: document
+    layout: list
     graphic:
-      title: SpaceX prospectus, June 2026
-      lines:
-      - text: After the share sale
+      title: 'In our words: the SpaceX prospectus, June 2026'
+      list:
+      - n: '1'
+        text: After the share sale
         claim: c40
         'on': shares were sold
-      - text: Musk would control the vote
+      - n: '2'
+        text: Musk would control the vote
         claim: c40
         'on': prospectus
-      note: In our words
   link_to_next: how much of the vote
 - paragraph: 52
   scene: p52.2
@@ -4137,8 +4138,8 @@ scenes:
       title: VOTES AFTER THE SHARE SALE
       rings:
       - share: 0.82
-        shown: 82%
-        label: Musk's, about
+        shown: About 82%
+        label: Musk's
         claim: c40
         'on': 82 percent
         colour: yellow

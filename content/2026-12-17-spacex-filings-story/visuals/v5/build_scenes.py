@@ -7,7 +7,7 @@ import json, os, pathlib, re, sys, wave
 HERE = pathlib.Path(__file__).resolve().parent
 import site; sys.path += [site.getusersitepackages(), f'{sys.base_prefix}/lib/python{sys.version_info[0]}.{sys.version_info[1]}/site-packages']      # PyYAML and fontTools sit outside the pinned render venv
 import yaml
-sys.path.insert(0, str(HERE)); from stops import HOLD, kicker, too_short, label_spoken
+sys.path.insert(0, str(HERE)); from stops import HOLD, kicker, too_short, label_spoken, takeaway
 video, work = (pathlib.Path(a).resolve() for a in sys.argv[1:3]); work.mkdir(parents=True, exist_ok=True)
 mode = (sys.argv[3:] or ['--body'])[0].lstrip('-')
 REPO = video.parents[1]; sys.path.insert(0, str(REPO / 'pipeline/render/engine'))
@@ -113,7 +113,7 @@ def need(sh):
         said = [w for w in (word_at(sh, x.get('on')) for x in ps) if w is not None]
         late = max(said) - sh['t'] - EARLY + GROW[kind] if said else 0
         # wait for the words only as far as the plan leaves room before the next picture: pushing it would take it off its own words
-        sh['base'] = lead(sh) + build + hold(kind) + 0.03
+        sh['base'] = max(MIN, lead(sh) + build + hold(kind) + 0.03)
         return max(sh['base'], min(late + hold(kind) + 0.03, sh['room'] + WAIT))
     a = 0
     g = GRAPH.get(key)
@@ -250,15 +250,6 @@ def payer_picture(x):
     im = ImageOps.fit(Image.open(video / row[0]).convert('RGB'), (280, 270), Image.LANCZOS, centering=(0.5, 0.35))
     buf = io.BytesIO(); im.save(buf, 'JPEG', quality=88)
     return ['data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode(), row[1]]
-def takeaway(shot, pic):
-    """False when the box under a full-frame graphic would only say again what the graphic and the headline already say."""
-    def words(g):
-        if isinstance(g, dict): return [x for k, v in g.items() if k not in ('claim', 'on', 'state', 'colour', 'kind', 'view') for x in words(v)]
-        if isinstance(g, list): return [x for v in g for x in words(v)]
-        return [str(g)]
-    tok = lambda t: {w[:5] if not w[0].isdigit() else w for w in re.findall(r'\d+(?:\.\d+)?|[a-z]{4,}', t.lower())}
-    new = tok(pic['text']['words']); have = tok(' '.join(words(pic['graphic']) + [shot['sc']['headline']]))
-    return bool(new) and len(new & have) < 0.5 * len(new)
 PAY = ['cyan', 'violet', 'lime', 'orange', 'yellow', 'pink']
 def world(pl): return [round(((pl['lon'] % 360) - 140) * 20, 1), round((60 - pl['lat']) * 20, 1)]
 def full_el(shot, pic, key, t, end):
@@ -274,12 +265,12 @@ def full_el(shot, pic, key, t, end):
         delays[id(x)] = prev = round(d, 3)
         if at is not None: PARTS.append((key, x.get('on'), round(t0 + d + T0 - at, 2)))
     whole = max(delays.values(), default=STEP) + GROW[kind]
-    B = 880 if takeaway(shot, pic) else 1008
+    B = 880 if takeaway(shot['sc']['headline'], pic) else 1008
     e = dict(t0=round(t0, 3), t1=round(end - 0.02, 3), title=esc(g.get('title', '')), box=[120, 232, 1680, B - 232])
     if kind == 'who':
         e.update(k='gwho', items=[[esc(x['name']), esc(x.get('when', '')), PAY[i], x.get('state', 'empty'), delays.get(id(x), 0.1), *payer_picture(x)] for i, x in enumerate(g['payers'])], vsize=54, box=[70, 232, 1780, min(B, 962) - 232])
     elif kind == 'chart':
-        e.update(k='gchart', box=[140, 215, 1640, (900 if takeaway(shot, pic) else 1010) - 215], items=[[esc(x['label']), x['value'], esc(x['shown']), x.get('colour', 'cyan'), delays[id(x)]] for x in ps])
+        e.update(k='gchart', box=[140, 215, 1640, (900 if takeaway(shot['sc']['headline'], pic) else 1010) - 215], items=[[esc(x['label']), x['value'], esc(x['shown']), x.get('colour', 'cyan'), delays[id(x)]] for x in ps])
         if g.get('max'): e['max'] = g['max']
         if any(x['value'] < 0 for x in ps): e['vsize'] = 110
     elif kind == 'ring' and len(g['rings']) > 1:
@@ -320,7 +311,7 @@ def full_el(shot, pic, key, t, end):
         sides = v.get('sides', {})
         e.update(k='gmap', t0=round(t, 3), pins=[world(x) + [esc(x['name']), esc(x.get('note', '')), 1 if x.get('state') == 'new' else 0, sides.get(x['name'], 'r'), delays.get(id(x), 0.1)] for x in g['places']])
         e['from'], e['to'], e['zoom_s'] = v['from'], v['to'], v.get('zoom_s', 1.4)
-        e.pop('box'); e['ty'] = 960 if not takeaway(shot, pic) else 210
+        e.pop('box'); e['ty'] = 960 if not takeaway(shot['sc']['headline'], pic) else 210
         whole = max(whole + t0 - t, e['zoom_s']) - LEAD
     return e, t0 + whole
 
@@ -405,7 +396,7 @@ for j, i in enumerate(use):
         e_['t0'] = round(max(t + lead(s), min(e_['t0'], end - 0.02 - a_ - HOLD)), 3)
         WHOLE.append((key, e_['mode'], round(end - e_['t0'] - a_, 2), HOLD))
     if el['k'] == 'panel': hold_panel(el)
-    if not (isfull and not takeaway(s, pic)): add.append(el)
+    if not (isfull and not takeaway(sc['headline'], pic)): add.append(el)
     if isfull:
         ge, whole = full_el(s, pic, key, t, end); add.insert(1, ge)
         WHOLE.append((key, ge['k'], round(end - whole, 2), hold(parts(pic)[0])))

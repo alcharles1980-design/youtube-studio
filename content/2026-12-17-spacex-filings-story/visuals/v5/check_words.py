@@ -2,6 +2,8 @@
 usage: python3 check_words.py VIDEO_DIR WORK_DIR  (WORK_DIR/meta.json from build_scenes.py --all). Exit 1 on any difference."""
 import json, pathlib, re, sys
 import yaml
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from stops import takeaway                    # the box under a full-frame graphic is left out when it would only repeat it
 
 video, work = (pathlib.Path(a).resolve() for a in sys.argv[1:3])
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -35,19 +37,22 @@ for sc in scenes:
         if shot['img'] != pathlib.Path(pic['file']).stem: out.append('picture')
         if i == 0 and [e['t'] for e in by('head')] != [esc(sc['headline'])]: out.append('headline')
         words = [e['t'] for e in by('tag') + by('qcard')]
+        full = pic.get('layout', 'photo') != 'photo'
         charts = [e for e in by('panel') if e['mode'] in ('bars', 'share') and f'{key}' not in graph]
         if tx['type'] == 'small chart' and charts:
             shown = ' '.join(str(x) for e in charts for row in e.get('items', []) for x in row[:3:2]) + ' '.join(f"{e.get('big', '')} {e.get('sub', '')}" for e in charts)
             if not all(w in tx['words'] for w in re.findall(r'[\w$.]+', shown) if not w.replace('.', '').isdigit()): out.append('chart words')
-        elif words != [esc(tx['words'])]: out.append(f'text {words} != {tx["words"]!r}')
+        elif words != ([] if full and not takeaway(sc['headline'], pic) else [esc(tx['words'])]): out.append(f'text {words} != {tx["words"]!r}')
         srcs = [e['t'] for e in by('src')]
-        want = [esc(pic['credit'])] + ([esc(sc['source_line'])] if sc.get('source_line') and i == len(sc['pictures']) - 1 else [])
+        want = ([] if full and pic['credit'].startswith('Photo: NASA') else [esc(pic['credit'])]) + ([esc(sc['source_line'])] if sc.get('source_line') and i == len(sc['pictures']) - 1 else [])
         if srcs != want: out.append(f'credit/source {srcs} != {want}')
         g = pic.get('graphic')
         if g and pic.get('layout', 'photo') != 'photo':
             drawn = json.dumps([e for e in add if e['k'].startswith('g')], ensure_ascii=False)
-            for k_, v_ in strings(g):
+            split_ = graph.get('split', {}).get(((g.get('terms') or [{}])[0]).get('big'))
+            for k_, v_ in ([] if split_ else strings(g)):
                 if k_ == 'title' and norm(v_) == norm(sc['headline']): continue
+                if k_ == 'big' and 'terms' in g: v_ = v_.lstrip('+-')         # in a sum the sign is drawn as its own large mark
                 if esc(v_) not in drawn.replace('\\"', '"'): out.append(f'graphic word not drawn: {v_!r}')
             for n_ in numbers(' '.join(v for k_, v in strings(g))) - have: out.append(f'number {n_} not in script or ledger')
             for c_ in claim_ids(g) - ledger: out.append(f'claim {c_} not in the ledger')

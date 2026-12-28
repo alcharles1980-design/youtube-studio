@@ -2662,3 +2662,15 @@ claims:
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-06-12-424b4.txt
   note: Saved file lines 12739-12742; the same row of the table reads "Up to 6.4 billion shares of Class A common stock, representing all shares held by Mr. Musk". Added 28 Dec 2026 (fact review r48, finding 6).
+- id: c206
+  fact: "OURS - rockets and AI together lost 4.506bn on operations in the nine months to 30 September 2026 (1.211 + 3.295), shown on screen as -$4.5bn."
+  says: []
+  used_in:
+  - screen
+  kind: own
+  calc: c60 + c61
+  value: -4506000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: Screen figure only, nothing spoken. The same arithmetic already stands inside c66. Added 28 Dec 2026 (render gate, CARD-SOURCES on p40.2.0).

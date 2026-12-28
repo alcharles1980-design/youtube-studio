@@ -19,3 +19,13 @@ def label_spoken(words, spoken, a, b):
     stems = {norm(w)[:5] for w in words.split() if len(norm(w)) >= 3 and norm(w) not in STOPWORDS}
     said = [norm(w[0]) for w in spoken if a - 0.5 <= w[1] <= b + 0.3]
     return not stems or any(x.startswith(m) or (len(x) >= 4 and m.startswith(x)) for x in said for m in stems)
+
+def takeaway(headline, pic):
+    """False when the box under a full-frame graphic would only say again what the graphic and the headline already say."""
+    def words(g):
+        if isinstance(g, dict): return [x for k, v in g.items() if k not in ('claim', 'on', 'state', 'colour', 'kind', 'view') for x in words(v)]
+        if isinstance(g, list): return [x for v in g for x in words(v)]
+        return [str(g)]
+    tok = lambda t: {w[:5] if not w[0].isdigit() else w for w in re.findall(r'\d+(?:\.\d+)?|[a-z]{4,}', t.lower())}
+    new = tok(pic['text']['words']); have = tok(' '.join(words(pic['graphic']) + [headline]))
+    return bool(new) and len(new & have) < 0.5 * len(new)
