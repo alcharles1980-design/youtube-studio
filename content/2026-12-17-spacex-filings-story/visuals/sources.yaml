@@ -120,3 +120,16 @@ items:
     sky, July 2011; shows the company name on the building; no people
   file_url: http://images-assets.nasa.gov/image/KSC-2011-5103/KSC-2011-5103~large.jpg
   date_created: '2011-07-06'
+- id: nasa_0700860
+  url: https://images.nasa.gov/details/0700860
+  title: International Space Station (ISS)
+  author: MSFC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / MSFC'
+  date_fetched: '2026-12-27'
+  chapter: '1'
+  kind: photo
+  looked: ISS from Space Shuttle above Earth's blue limb, 17 Sept 2006, gold solar
+    wings; no logo or lettering visible
+  file_url: http://images-assets.nasa.gov/image/0700860/0700860~large.jpg
+  date_created: '2006-09-17'

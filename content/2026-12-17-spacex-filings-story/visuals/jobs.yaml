@@ -160,3 +160,24 @@ jobs:
   est_usd: 0.25
   actual_usd: 0.06
   note: 1 pictures + depth (Depth Anything V2 Small), job 6b28c9d1b24e6835cb5cff85
+- id: spacexfiling-image-20261228T041437-e14603
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3
+  actual_usd: 0.2842
+  note: v5 look sample, 41 candidates, job 6b31e26b16600d2fc6ec3915, COMPLETED
+- id: spacexfiling-image-20261228T042739-b32c41
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.17
+  actual_usd: 0.1429
+  note: v5 look sample, 14 candidates, job 6b31e55bde475a52db2e561a, COMPLETED
+- id: spacexfiling-image-20261228T043211-ad0e2f
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.1
+  actual_usd: 0.1029
+  note: v5 look sample, 6 candidates, job 6b31e64d16600d2fc6ec3f9f, COMPLETED
