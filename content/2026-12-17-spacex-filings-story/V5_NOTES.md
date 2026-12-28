@@ -73,3 +73,10 @@ The motion that "distorts every image, almost gives it kind of double vision fee
 
 ## Derived
 19. The sample is better than before ("The same", read as "The sample"). Punch comes from MORE pictures that show exactly what is being said, cut on the word that names them, not from pushing and panning one picture. Each picture shows the thing named in that phrase. Slow camera moves are the exception, for a big moment.
+
+## Albert, 28 Dec 2026 02:51 ET (verbatim, on sample 4, the fast-cut one)
+"These are just images changing there isn't enough text on the screen and it doesnt flow i dont need just pictures flashing I need relevance and smooth transitions a professional documentary style explained video that's engaging"
+"The images are good but they need to have links to whats being said and we need text on them"
+
+## Derived (replaces the "cut every 2 seconds" of 19)
+20. An explained documentary, like the NVIDIA video but with v5's realistic pictures: scenes of one thought (5 to 9 s) with a headline that stays; 2 or 3 pictures a scene; on every picture a text element tied to the spoken word (label, name, date, figure, phrase, quote, chart); graphics that explain; soft dissolves and matched moves, no flashing.
