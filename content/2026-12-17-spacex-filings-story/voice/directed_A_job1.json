@@ -1,0 +1,504 @@
+[
+ {
+  "p": 2,
+  "say": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator, let us follow the money.",
+  "idx": [
+   3
+  ],
+  "text": "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us follow the money.",
+  "sec": "Hook",
+  "para": 2,
+  "full_row": 2,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator, let us follow the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator, let us follow the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator, let us follow the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator, let us follow the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator, let us follow the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator, let us follow the money."
+   }
+  ]
+ },
+ {
+  "p": 7,
+  "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public.",
+  "idx": [
+   10,
+   11
+  ],
+  "text": "Before any NASA money, there was private money, some of it Musk's own. In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 7,
+  "full_row": 7,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   }
+  ]
+ },
+ {
+  "p": 14,
+  "say": "Meanwhile the rockets kept failing. A second try, in March two thousand seven, climbed to about three hundred kilometres but still missed orbit. A third, in August two thousand eight, failed too.",
+  "idx": [
+   22,
+   23,
+   24
+  ],
+  "text": "Meanwhile the rockets kept failing. A second try, in March 2007, climbed to about 300 kilometres but still missed orbit. A third, in August 2008, failed too.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 13,
+  "full_row": 14,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Meanwhile the rockets kept failing. A second try, in March two thousand seven, climbed to about three hundred kilometres but still missed orbit. A third, in August two thousand eight, failed too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Meanwhile the rockets kept failing. A second try, in March two thousand seven, climbed to about three hundred kilometres but still missed orbit. A third, in August two thousand eight, failed too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Meanwhile the rockets kept failing. A second try, in March two thousand seven, climbed to about three hundred kilometres but still missed orbit. A third, in August two thousand eight, failed too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Meanwhile the rockets kept failing. A second try, in March two thousand seven, climbed to about three hundred kilometres but still missed orbit. A third, in August two thousand eight, failed too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Meanwhile the rockets kept failing. A second try, in March two thousand seven, climbed to about three hundred kilometres but still missed orbit. A third, in August two thousand eight, failed too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Meanwhile the rockets kept failing. A second try, in March two thousand seven, climbed to about three hundred kilometres but still missed orbit. A third, in August two thousand eight, failed too."
+   }
+  ]
+ },
+ {
+  "p": 21,
+  "say": "In December twenty fifteen, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth.",
+  "idx": [
+   35,
+   36
+  ],
+  "text": "In December 2015, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth.",
+  "sec": "Chapter 2: A customer, then a rocket that comes back",
+  "para": 20,
+  "full_row": 21,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth."
+   }
+  ]
+ },
+ {
+  "p": 40,
+  "say": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors. When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace.",
+  "idx": [
+   74,
+   75,
+   76
+  ],
+  "text": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors. When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs. That was about 4.6 years of sales, at its 2025 pace.",
+  "sec": "Chapter 4: A third business, and a share sale",
+  "para": 35,
+  "full_row": 40,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors. When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors. When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors. When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors. When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors. When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors. When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace."
+   }
+  ]
+ },
+ {
+  "p": 58,
+  "say": "Nine months later, it was sixty-three billion, and SpaceX expects about two thirds of it to count as sales within a year. One of the new orders is to land cargo on the Moon with Starship.",
+  "idx": [
+   118,
+   119
+  ],
+  "text": "Nine months later, it was 63 billion, and SpaceX expects about two thirds of it to count as sales within a year. One of the new orders is to land cargo on the Moon with Starship.",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 46,
+  "full_row": 58,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Nine months later, it was sixty-three billion, and SpaceX expects about two thirds of it to count as sales within a year. One of the new orders is to land cargo on the Moon with Starship."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Nine months later, it was sixty-three billion, and SpaceX expects about two thirds of it to count as sales within a year. One of the new orders is to land cargo on the Moon with Starship."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Nine months later, it was sixty-three billion, and SpaceX expects about two thirds of it to count as sales within a year. One of the new orders is to land cargo on the Moon with Starship."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Nine months later, it was sixty-three billion, and SpaceX expects about two thirds of it to count as sales within a year. One of the new orders is to land cargo on the Moon with Starship."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Nine months later, it was sixty-three billion, and SpaceX expects about two thirds of it to count as sales within a year. One of the new orders is to land cargo on the Moon with Starship."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Nine months later, it was sixty-three billion, and SpaceX expects about two thirds of it to count as sales within a year. One of the new orders is to land cargo on the Moon with Starship."
+   }
+  ]
+ },
+ {
+  "p": 60,
+  "say": "Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for twenty twenty-nine. Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them.",
+  "idx": [
+   123,
+   124,
+   125
+  ],
+  "text": "Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for 2029. Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them.",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 48,
+  "full_row": 60,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for twenty twenty-nine. Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for twenty twenty-nine. Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for twenty twenty-nine. Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for twenty twenty-nine. Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for twenty twenty-nine. Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for twenty twenty-nine. Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them."
+   }
+  ]
+ },
+ {
+  "p": 66,
+  "say": "The biggest spender had, for one quarter, covered its own running costs.",
+  "idx": [
+   139
+  ],
+  "text": "The biggest spender had, for one quarter, covered its own running costs.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 50,
+  "full_row": 66,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The biggest spender had, for one quarter, covered its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The biggest spender had, for one quarter, covered its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The biggest spender had, for one quarter, covered its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The biggest spender had, for one quarter, covered its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The biggest spender had, for one quarter, covered its own running costs."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The biggest spender had, for one quarter, covered its own running costs."
+   }
+  ]
+ },
+ {
+  "p": 73,
+  "say": "The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?",
+  "idx": [
+   155,
+   156,
+   157
+  ],
+  "text": "The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 56,
+  "full_row": 73,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?"
+   }
+  ]
+ },
+ {
+  "p": 78,
+  "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX.",
+  "idx": [
+   167,
+   168
+  ],
+  "text": "On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX.",
+  "sec": "Payoff",
+  "para": 59,
+  "full_row": 78,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX."
+   }
+  ]
+ }
+]

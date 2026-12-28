@@ -83,10 +83,10 @@ def round_jobs(given=None):
     return max(R13_JOBS, given or 0)
 
 
-def costs(n, takes, timeout, jobs, price=PRICE_H):
+def costs(n, takes, timeout, jobs, price=PRICE_H, secs=17):
     """-> dict(est_min, est, worst_job, worst_round, jobs). est is this job; worst_round = price x timeout x jobs for the WHOLE round."""
     if jobs < 1: raise SystemExit(f'REFUSED: a round of {jobs} job(s): the number of jobs must be at least 1')
-    est_min = 5 + n * takes * 17 / 60         # measured 13 Dec 2026: ~17 s a take on a T4, plus install and model load
+    est_min = 5 + n * takes * secs / 60         # measured 13 Dec 2026: ~17 s a take on a T4, plus install and model load
     worst_job = timeout / 3600 * price
     return dict(est_min=est_min, est=est_min / 60 * price, worst_job=worst_job, worst_round=worst_job * jobs, jobs=jobs)
 
@@ -267,8 +267,9 @@ def main(argv):
     if o.hook_only: o.only = hook_rows(rows, video_dir)
     n = len(rows); n = min(n, o.only) if o.only else n
     takes = len([x for x in o.seeds.split(',') if x]) or 1
-    c = costs(n, takes, o.timeout, jobs)
-    print(f"{n} lines x {takes} take(s): about {c['est_min']:.0f} min, about ${c['est']:.2f}; worst case this job (timeout {o.timeout // 60} min) ${c['worst_job']:.2f}; "
+    directed = sum(len(r.get('takes') or []) for r in rows[:n])   # a row may carry its own list of takes (v5): count those, not one a line
+    c = costs(directed, 1, o.timeout, jobs, secs=14) if directed else costs(n, takes, o.timeout, jobs)   # measured 28 Dec 2026: ~12 s a passage take
+    print(f"{n} lines x {directed / n if directed else takes:g} take(s): about {c['est_min']:.0f} min, about ${c['est']:.2f}; worst case this job (timeout {o.timeout // 60} min) ${c['worst_job']:.2f}; "
           f"worst case for the whole round of {c['jobs']} job(s) ${c['worst_round']:.2f}")
     print('MONEY: ' + spend_guard.check(c['worst_round'], video_dir.name, o.approval)[1])
     msg = check_money(c, o.approval, o.timeout, video_dir.name)

@@ -61,3 +61,16 @@ for i,r in enumerate(rows):
         safe_upload(lambda: upload_file(path_or_fileobj='partial.tar',path_in_repo=f'{PFX}/partial_{TAR}',repo_id=R,repo_type='dataset'),'partial tar after line %d'%(i+1))
 with tarfile.open(TAR,'w') as t: t.add('wav')
 safe_upload(lambda: upload_file(path_or_fileobj=TAR,path_in_repo=f'{PFX}/{TAR}',repo_id=R,repo_type='dataset'),'final tar',tries=5,last=True); print('DONE')
+if any(r.get('takes') for r in rows):   # word times of every take, on the GPU, AFTER the takes are safe (a failure here loses nothing)
+    try:
+        import glob, librosa
+        from transformers import pipeline
+        asr=pipeline('automatic-speech-recognition',model='openai/whisper-small.en',device=0)
+        W={}
+        for f in sorted(glob.glob('wav/*.wav')):
+            y,_=librosa.load(f,sr=16000)
+            o=asr({'raw':y,'sampling_rate':16000},return_timestamps='word',**({'chunk_length_s':30} if len(y)>30*16000 else {}))
+            W[os.path.basename(f)[:-4]]=[[c['text'],c['timestamp'][0],c['timestamp'][1] or len(y)/16000,None] for c in o['chunks']]
+        json.dump(W,open('words.json','w'))
+        upload_file(path_or_fileobj='words.json',path_in_repo=f'{PFX}/words.json',repo_id=R,repo_type='dataset'); print('WORDS',len(W))
+    except Exception as e: print('WORDS not written:',type(e).__name__,str(e)[:300])
