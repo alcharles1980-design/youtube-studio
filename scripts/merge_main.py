@@ -4,9 +4,10 @@
 git fetches origin/main and merges it (never committing by itself), then: every line file BOTH sides changed gets main's lines first, then the
 branch's (git's own union puts the branch's first, which the append-only check refuses); a generated page both sides changed takes main's copy (this
 branch's own session page stays its own; STATE.md's hand text is merged under main's Now block). Then one ordinary `git commit`, so every hook runs.
-A conflict in anything else, a line the branch removed or rewrote in a line file main also changed, or a refusing hook: `git merge --abort`, nothing
-is changed, and it says what needs a person. The generated pages are rebuilt by the next ship (or: bash scripts/ship.sh --prepare)."""
-import fnmatch, os, pathlib, signal, subprocess, sys, tempfile, time
+A conflict in anything else, a line the branch removed or rewrote in a line file main also changed, a refusing hook or a stop signal: `git merge
+--abort`, and the folder is then LOOKED at: if it is not as it was, it says so (NOT UNDONE) with the commands that put it back. A signal never
+kills a running git (it would leave index.lock): the child is waited for, then the merge is undone. After a SIGKILL the next run says so. The generated pages are rebuilt by the next ship (or: bash scripts/ship.sh --prepare)."""
+import fnmatch, json, os, pathlib, shlex, signal, subprocess, sys, tempfile, time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import agents
@@ -22,9 +23,21 @@ class Stop(Exception):
     pass
 
 
-def run(*a, timeout=120):
-    try: return subprocess.run(['git', '-c', 'core.quotepath=off', *a], capture_output=True, timeout=timeout)
-    except subprocess.TimeoutExpired: raise Stop(f'git {a[0]} took more than {timeout} s')
+SIGNALLED, SETTLING = [], []      # a signal is only noted; once SETTLING (undoing, or the commit is made) it no longer stops anything
+
+
+def run(*a, timeout=120, finish=False):
+    """git, never cut in the middle by our own stop: a signal is acted on after the child ends; a child over its time is asked to end (git then
+    removes its lock) before it is killed."""
+    p = subprocess.Popen(['git', '-c', 'core.quotepath=off', *a], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    try: out, err = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        p.terminate()
+        try: p.communicate(timeout=30)
+        except subprocess.TimeoutExpired: p.kill(); p.wait()
+        raise Stop(f'git {a[0]} took more than {timeout} s')
+    if SIGNALLED and not SETTLING and not finish: raise Stop(f'stopped by signal {SIGNALLED[0]}')
+    return subprocess.CompletedProcess(a, p.returncode, out, err)
 
 
 def git(*a):
@@ -92,10 +105,53 @@ def resolve(base, main, branch):
     return sorted(left)
 
 
+def untracked(): return names('ls-files', '-o', '--exclude-standard')
+
+
+def left_over(before):
+    """What is not as it was before the merge -> (a merge is open, changed tracked files, files of main's lying there untracked)."""
+    new = untracked() - set(before)
+    if new: new &= names('ls-tree', '-r', '--name-only', MAIN)
+    return run('rev-parse', '-q', '--verify', 'MERGE_HEAD').returncode == 0, names('diff', '--name-only', '--no-renames', 'HEAD'), sorted(new)
+
+
+def way_back(new):
+    lock = pathlib.Path(git('rev-parse', '--git-path', 'index.lock')).resolve()
+    cmds = [f'cd {shlex.quote(os.getcwd())}'] + ([f'rm -f {shlex.quote(str(lock))}'] if lock.exists() else []) + ['git reset --hard HEAD']
+    if new: cmds.append('rm -f -- ' + ' '.join(map(shlex.quote, new)))
+    return ('Do NOT commit what is there (half of main). First see that no other git is running in this folder. Nothing was uncommitted when the merge\n'
+            'began, so these lose nothing of yours (if you have edited files since, save those first):\n' + ''.join(f'    {c}\n' for c in cmds))
+
+
+def undo(before):
+    """Undo the merge, then look. -> '' when the folder is as it was, else what to run."""
+    SETTLING.append(True)
+    for wait in (0, 2):      # a lock another git holds for a moment: once more
+        time.sleep(wait)
+        run('merge', '--abort')      # its answer is not enough: it also "fails" when no merge ever started
+        merging, dirty, new = left_over(before)
+        if not (merging or dirty or new): return ''
+    return 'THE MERGE IS NOT UNDONE: git could not put the folder back. ' + way_back(new)
+
+
+def interrupted(mark):
+    """A run that was killed outright left its note: say what the folder holds, not "commit your changes"."""
+    try: note = json.loads(mark.read_text())
+    except (OSError, ValueError): return
+    if note['head'] == git('rev-parse', 'HEAD'):
+        merging, dirty, new = left_over(note['untracked'])
+        # changes outside what a merge of main touches are a person's later work, and are not called half a merge
+        if (merging or dirty or new) and dirty <= names('diff', '--name-only', '--no-renames', 'HEAD', MAIN):
+            raise Stop('an earlier run of this command was interrupted and left half a merge of main. ' + way_back(new))
+    mark.unlink()
+
+
 def merge():
     os.chdir(git('rev-parse', '--show-toplevel'))
     branch = git('branch', '--show-current')
     if branch in ('', 'main', 'master'): raise Stop(f'you are on {branch or "no branch"}: switch to the branch that takes main in')
+    mark = pathlib.Path(git('rev-parse', '--git-path', 'merge_main_running')).resolve()
+    if mark.exists(): interrupted(mark)
     if run('rev-parse', '-q', '--verify', 'MERGE_HEAD').returncode == 0:
         raise Stop('a merge is already in progress (a run that was killed, or your own). Finish it, or  git merge --abort  and run this again')
     if git('status', '--porcelain', '--untracked-files=no'): raise Stop('uncommitted changes to tracked files: commit them first (git status)')
@@ -108,24 +164,32 @@ def merge():
     if run('merge-base', '--is-ancestor', main, 'HEAD').returncode == 0: return print(f'merge_main: {branch} already holds origin/main: nothing to merge')
     bases = git('merge-base', '--all', 'HEAD', main).split()
     if len(bases) != 1: raise Stop(f'{branch} and origin/main have {len(bases)} merge bases: merge by hand, main\'s rows before yours in every log')
-    r = run('merge', '-q', '--no-commit', '--no-ff', main)
-    if run('rev-parse', '-q', '--verify', 'MERGE_HEAD').returncode: raise Stop(f'git merge did not start: {(r.stderr or r.stdout).decode(errors="replace").strip()[:1500]}')
-    done = False
+    before = sorted(untracked())
+    mark.write_text(json.dumps(dict(head=git('rev-parse', 'HEAD'), untracked=before)))
+    done, why, bad = False, '', ''
     try:
+        r = run('merge', '-q', '--no-commit', '--no-ff', main)
+        if run('rev-parse', '-q', '--verify', 'MERGE_HEAD').returncode: raise Stop(f'git merge did not start: {(r.stderr or r.stdout).decode(errors="replace").strip()[:1500]}')
         left = resolve(bases[0], main, branch)
-        if left: raise Stop('nothing was changed. These need a person:\n  ' + '\n  '.join(left) + '\nMerge by hand (git merge origin/main), keep main\'s rows BEFORE yours in every log, commit.')
-        c = run('commit', '-q', '-m', f'Merge origin/main into {branch} (merge_main.sh)', '-m', 'Co-Authored-By: Claude <noreply@anthropic.com>')
+        if left: raise Stop('these need a person:\n  ' + '\n  '.join(left) + '\nMerge by hand (git merge origin/main), keep main\'s rows BEFORE yours in every log, commit.')
+        c = run('commit', '-q', '-m', f'Merge origin/main into {branch} (merge_main.sh)', '-m', 'Co-Authored-By: Claude <noreply@anthropic.com>', finish=True)
         if c.returncode:
-            raise Stop('nothing was changed: the commit hooks refused the merge:\n' + (c.stdout + c.stderr).decode(errors='replace').strip()[-2000:]
+            raise Stop('the commit hooks refused the merge:\n' + (c.stdout + c.stderr).decode(errors='replace').strip()[-2000:]
                        + '\n(an agent missing a lease takes it with  python3 scripts/agents.py lease <id> <path>  and runs this again)')
-        done = True
+        done = True; SETTLING.append(True)
+    except (Stop, OSError) as e: why = str(e)
     finally:
-        if not done: run('merge', '--abort')
+        if not done:
+            bad = undo(before)
+            if not bad: mark.unlink(missing_ok=True)
+            if not why: print(bad, file=sys.stderr)      # an error nobody expected goes on up, after this
+    if not done: raise Stop(why + '\n' + (bad or 'The merge was undone: nothing is changed.'))
+    mark.unlink(missing_ok=True)
     print(f'merge_main: done, {git("rev-parse", "--short", "HEAD")}. Next: bash scripts/ship.sh --prepare  (rebuilds the generated pages)')
 
 
 if __name__ == '__main__':
-    for s in (signal.SIGTERM, signal.SIGHUP): signal.signal(s, lambda n, frame: sys.exit(128 + n))      # so the merge is aborted on the way out
+    for s in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT): signal.signal(s, lambda n, frame: SIGNALLED.append(n))      # run() acts on it, between two gits
     try:
         if sys.argv[1:]: raise Stop('it takes no arguments: bash scripts/merge_main.sh')
         merge()

@@ -91,5 +91,39 @@ b = small(); b.g('switch', '-q', 'main'); r = b.merge(); check('refused on main'
 b = small(); b.g('fetch', '-q', 'origin'); b.run('git', 'merge', '--no-commit', '--no-ff', 'origin/main'); r = b.merge()
 check('refused while a merge is in progress, which is left alone', r.returncode == 1 and 'already in progress' in r.stderr and b.run('git', 'rev-parse', '-q', '--verify', 'MERGE_HEAD').returncode == 0, r.stderr); b.done()
 
+# a merge is never left half done in silence (review ship-faults R1)
+def shim(b, when, script):
+    """A git on PATH that runs SCRIPT in place of the first git call whose arguments hold WHEN ($real is git, $@ its arguments)."""
+    d = b.td / 'bin'; d.mkdir(exist_ok=True)
+    (d / 'git').write_text(f'#!/bin/sh\nreal={shutil.which("git")}\ncase " $* " in *{when}*) if [ ! -e {d}/done ]; then touch {d}/done; {script}; fi;; esac\nexec $real "$@"\n'); (d / 'git').chmod(0o755)
+    return dict(PATH=f'{d}:' + os.environ['PATH'])
+def shimmed(b, *s): return b.run('bash', 'scripts/merge_main.sh', **shim(b, *s))
+def two():      # a merge that changes several files, one of them code
+    b = Box(BASE); b.add(COSTS, 'mine'); b.save('mine'); b.on_main(lambda: (b.add(COSTS, 'main'), b.put('code.py', 'a = 2\n'), b.put('new.py', 'n\n'))); return b
+def way_back(b, r):
+    """Run the commands the tool printed."""
+    cmds = [l.strip() for l in r.stderr.splitlines() if l.startswith('    ')]
+    for c in cmds: subprocess.run(['bash', '-c', c], cwd=b.w, env=env(), capture_output=True, timeout=60)
+    return cmds
+
+for sig in ('TERM', 'INT'):
+    b = two(); head0 = b.head(); r = shimmed(b, '" merge -q "', f'$real "$@"; rc=$?; kill -{sig} $PPID; sleep 1; exit $rc')
+    check(f'SIG{sig} during git\'s merge: the child is waited for and the merge is undone', r.returncode != 0 and 'signal' in r.stderr and b.untouched(head0) and not b.read('new.py'), f'{r.returncode} {r.stderr} {b.g("status", "--short")}'); b.done()
+
+b = two(); head0 = b.head(); r = shimmed(b, '" add "', ': > .git/index.lock')
+check('index lock held: it says the merge is NOT undone, never "nothing is changed", and how to get back', r.returncode != 0 and 'NOT UNDONE' in r.stderr and 'index.lock' in r.stderr and 'nothing is changed' not in r.stderr, r.stderr)
+cmds = way_back(b, r); check('and the printed commands do get back', cmds and b.untouched(head0) and not b.read('new.py'), f'{cmds} {b.g("status", "--short")}'); b.done()
+
+b = two(); hooks = b.td / 'hooks'; hooks.mkdir(); (hooks / 'pre-commit').write_text('#!/bin/sh\necho edited >> sessions/costs.csv\necho "no" >&2\nexit 1\n'); (hooks / 'pre-commit').chmod(0o755)
+b.g('config', 'core.hooksPath', str(hooks)); head0 = b.head(); r = b.merge()
+check('a refusing hook that edited a log: the failed undo is said, with the way back', r.returncode != 0 and 'NOT UNDONE' in r.stderr and 'git reset --hard HEAD' in r.stderr and 'nothing is changed' not in r.stderr, r.stderr)
+cmds = way_back(b, r); check('and the printed commands do get back', cmds and b.untouched(head0), f'{cmds} {b.g("status", "--short")}'); b.done()
+
+b = two(); head0 = b.head(); shimmed(b, '" merge -q "', '$real "$@"; kill -9 $PPID; exit 0'); r = b.merge()
+check('after a killed run (SIGKILL) the next one says it is half a merge, not "commit them first"', r.returncode != 0 and 'interrupted' in r.stderr and 'commit them first' not in r.stderr, r.stderr)
+(b.w / '.git/MERGE_HEAD').unlink(); r = b.merge()
+check('also when git had not written MERGE_HEAD', r.returncode != 0 and 'interrupted' in r.stderr and 'commit them first' not in r.stderr, r.stderr)
+way_back(b, r); r = b.merge(); check('and after the printed commands the merge goes through', r.returncode == 0 and b.read('new.py') == 'n\n', r.stdout + r.stderr); b.done()
+
 print(f'{len(fails)} failure(s)' if fails else 'all merge_main tests passed')
 sys.exit(1 if fails else 0)
