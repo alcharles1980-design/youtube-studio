@@ -430,6 +430,76 @@ def checked_limits(s):
     return s, bad
 
 
+# What may ONE video cost (Albert, 27 Dec 2026 23:41 ET: SpaceX to $11, that video only). The ONE answer for every guard: the money guard (pipeline/spend_guard.py logged),
+# the cloud render (video_cap), the R18g check (pipeline/qa/spend_check.py), the brake and the board here, and scripts/pm.py. The run limit and the month budget stay above it.
+VIDEO_NAME = re.compile(r'\d{4}-\d{2}-\d{2}-[A-Za-z0-9._-]+')
+VIDEO_TICK = re.compile(r'on this video, up to \$(\d+(?:\.\d+)?)')
+ENTRY_KEYS = ('usd', 'date', 'source')
+
+
+def _day(text):
+    """'27 Dec 2026' -> date, else None."""
+    m = re.fullmatch(r'(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})', text) if isinstance(text, str) else None
+    try: return datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1))) if m else None
+    except ValueError: return None
+
+
+def budget_entry(name, s):
+    """-> (dollars, None) for a good ops/engine.json video_budgets entry of this video folder, (None, None) when there is none, (None, what is wrong) when it cannot be used:
+    the general limit then holds (never more money). Good = {"usd": above 0 and at most the month budget, "date": the day of his words, not before the video nor after today,
+    "source": where his words are}, and no other key."""
+    m = s.get('video_budgets')
+    if m is None: return None, None
+    if not isinstance(m, dict): return None, f'video_budgets is a {type(m).__name__}, not a map of video folder to entry'
+    if name not in m: return None, None
+    e = m[name]
+    if not VIDEO_NAME.fullmatch(name): return None, 'is not a video folder name'
+    if not isinstance(e, dict) or sorted(e) != sorted(ENTRY_KEYS): return None, 'must hold exactly usd, date and source'
+    usd = e['usd']
+    if isinstance(usd, bool) or not isinstance(usd, (int, float)): return None, f'usd is not a number ({type(usd).__name__})'
+    month = limit_problem(s.get('month_budget_usd'))[0]
+    if month is None or not 0 < usd <= month: return None, f'usd {str(usd)[:20]} is not above 0 and at most the month budget'
+    d, born = _day(e['date']), _day_iso(name[:10])
+    if d is None or born is None or not born <= d <= _today(): return None, f'date {str(e["date"])[:20]!r} is not a day like 27 Dec 2026 between the video\'s own date and today'
+    if not isinstance(e['source'], str) or not e['source'].strip(): return None, 'source (where his words are) is empty'
+    return float(usd), None
+
+
+def _day_iso(text):
+    try: return datetime.date.fromisoformat(text)
+    except ValueError: return None
+
+
+def _ticked(video, above):
+    """the highest figure above `above` that a TICKED box of the video's status.md says ("... on this video, up to $X", with his words and date) and a yes row of
+    memory/APPROVALS.md backs (approve.row_problem; the same words, date and figure; not dated before the video), else None."""
+    p = pathlib.Path(video); f = (p if len(p.parts) > 1 else CONTENT / p.name) / 'status.md'
+    born = _day_iso(p.name[:10])
+    if born is None or not f.is_file(): return None
+    lines = [(line, float(m.group(1)), m.group(1)) for line in f.read_text().splitlines() for m in [VIDEO_TICK.search(line)] if m and line.lstrip().startswith('- [x]') and float(m.group(1)) > above]
+    if not lines: return None
+    import approve
+    rows = [r for r in approve.ledger_rows() if r['video'] == p.name and r['yn'] == 'yes' and (_day(r['date']) or datetime.date.min) >= born and approve.row_problem(r) is None]
+    return max((v for line, v, text in lines for w in approve.FORM.finditer(line)
+                if not w.group(4) and any(r['date'] == f'{w.group(1)} {w.group(2)} {w.group(3)}' and approve.norm(r['words']) == approve.norm(w.group(5)) and text in VIDEO_TICK.findall(r['box']) for r in rows)), default=None)
+
+
+def video_budget(video, base, s=None):
+    """-> (dollars this video may cost, where that figure comes from, True when it is this video's own and not `base`). `video`: the folder's name or path; `base`: the general
+    limit, already checked by the caller; `s`: the settings (read when not given). A figure of its own is the video_budgets entry, or a higher one from a ticked box of its
+    status.md. Whatever cannot be read gives `base` (or the entry already read): never more money."""
+    cap, why, own = base, 'ops/engine.json video_budget_usd', False
+    try:
+        name = pathlib.Path(video).name      # a `video` that is no name (a list, a number) has no figure of its own; the guard's own check refuses it by name
+        s = settings() if s is None else s
+        usd, _ = budget_entry(name, s)
+        if usd is not None: cap, why, own = usd, f"ops/engine.json video_budgets, Albert {s['video_budgets'][name]['date']}", True
+        v = _ticked(video, cap)
+        if v is not None and limit_problem(v)[0] is not None: cap, why, own = v, 'the approval recorded on status.md', True
+    except Exception: pass
+    return cap, why, own
+
+
 def video_dirs():
     return sorted(p for p in CONTENT.iterdir() if p.is_dir() and re.match(r'\d{4}-\d{2}-\d{2}-', p.name))
 
@@ -900,10 +970,11 @@ def render_board(snap):
     L += ['', f"## Next topics (launch order, `channel/CONTENT_GUIDE.md` section 6): {len(snap['queue'])} not started", '| Order | # | Pillar | Title |', '|---|---|---|---|']
     L += [f"| {i} | {q['id']} | {q['pillar'] or '?'} | {q['title']} |" for i, q in enumerate(snap['queue'][:8], 1)] or ['| - | - | - | the list is empty: run the monthly scan (PRODUCTION_PROCESS step 0a) |']
     f = snap['formula']
+    own = ''.join(f", ${cap:g} for {v['folder']}" for v in snap['videos'] for cap, _, mine in [video_budget(v['folder'], s['video_budget_usd'], s)] if mine)
     L += ['', '## Brakes and settings (`ops/engine.json`)',
           f"- Videos in production (an open box before the package stage): **{snap['wip']}** of {s['wip_limit']} allowed.",
           f"- A new topic starts: **{'on the launch order, without asking' if s['start_without_asking'] else 'only when Albert says which'}** (`start_without_asking`).",
-          f"- Spend logged for {snap['month'] or 'no month yet'}: **${snap['spent']:.2f}** (a paid run above ${float(s['run_limit_usd']):g} needs his recorded yes; brake at ${s['month_budget_usd']} a month, ${s['video_budget_usd']} a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).",
+          f"- Spend logged for {snap['month'] or 'no month yet'}: **${snap['spent']:.2f}** (a paid run above ${float(s['run_limit_usd']):g} needs his recorded yes; brake at ${s['month_budget_usd']} a month, ${s['video_budget_usd']} a video{own}; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).",
           f"- Title mix of the next {f['of']} topics: **{f['eli5']} use \"Explained Like You're 5\"**" + (' (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix")' if f['of'] and f['eli5'] / f['of'] > s['formula_share_warn'] else '') + '.',
           f"- Last policy re-check: {s['last_policy_check'] or 'never'} (every {s['policy_check_every_days']} days). Last demand scan: {s['last_demand_scan'] or 'never'} (every {s['demand_scan_every_days']} days).", '']
     return '\n'.join(L)
@@ -916,6 +987,10 @@ def brake_items(snap, today=None):
     (s, bad), out, today = ((snap['settings'], snap['setting_problems']) if 'setting_problems' in snap else checked_limits(snap['settings'])), [], today or _today()      # snapshot() checked them where it loaded them; a snapshot made by hand is checked here
     add = lambda level, code, message, video='', box='': out.append(dict(level=level, code=code, video=video, box=box, message=message))
     for k, why in bad: add('STOP', 'bad-setting', f"{why}. A limit that cannot be read is a brake: nothing new starts and no paid run goes ahead until ops/engine.json is mended (git shows its last good state)")
+    m = s.get('video_budgets')
+    for name in (m if isinstance(m, dict) else [''] if m is not None else []):
+        why = budget_entry(name, s)[1] or ('' if not name or (CONTENT / name).is_dir() else 'names no video folder here')
+        if why: add('WARN', 'bad-video-budget', f"ops/engine.json video_budgets {name[:60]!r}: {why}; it gives no video more money")
     bad = {k for k, _ in bad}      # the brake on a figure that failed is the line above, not a comparison with the 0 that stands in for it
     if 'wip_limit' not in bad and snap['wip'] > s['wip_limit']: add('STOP', 'wip-limit', f"{snap['wip']} videos in production, limit {s['wip_limit']}: finish one before starting another")
     month, spent = month_spend(today.strftime('%Y-%m'))          # this calendar month, not the last month that happens to be in the log
@@ -924,8 +999,8 @@ def brake_items(snap, today=None):
     elif 'month_budget_usd' not in bad and spent >= s['month_budget_usd']: add('STOP', 'month-budget', f"${spent:.2f} logged for {month}: at the monthly brake (${s['month_budget_usd']}); ask Albert before any paid run")
     for v in snap['videos']:
         if not amount(v.get('spent', 0)): add('STOP', 'bad-ledger', f"{v['folder']}: the spend logged for this video reads as {v.get('spent')!r}, not an amount: mend its rows in sessions/costs.csv before going on with it", v['folder'])
-        elif 'video_budget_usd' not in bad and v.get('spent', 0) >= s['video_budget_usd'] and v.get('open'):
-            add('STOP', 'video-budget', f"{v['folder']}: ${v['spent']:.2f} logged for this video, at the per-video brake (${s['video_budget_usd']}); ask Albert before going on with it", v['folder'])
+        elif 'video_budget_usd' not in bad and v.get('open') and v.get('spent', 0) >= (cap := video_budget(v['folder'], s['video_budget_usd'], s)[0]):
+            add('STOP', 'video-budget', f"{v['folder']}: ${v['spent']:.2f} logged for this video, at the per-video brake (${cap:g}); ask Albert before going on with it", v['folder'])
     if not s['channel_created'] and snap['ready_to_upload']:
         add('WARN', 'no-channel', f"no channel yet: {len(snap['ready_to_upload'])} video(s) are at the package or upload stage and cannot be published (channel/LAUNCH.md is Albert's list)")
     for key, every, what, code in (('last_policy_check', 'policy_check_every_days', 'YouTube policy re-check (channel/POLICY.md)', 'policy-recheck-due'),

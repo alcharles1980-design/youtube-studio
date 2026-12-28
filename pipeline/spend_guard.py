@@ -6,7 +6,8 @@ state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update 
   A run needs a RECORDED approval when
     - its worst case is above the per-run limit (ops/engine.json run_limit_usd: $3 from 19 Dec 2026; $1 before), or
     - this launch's worst case added to what sessions/costs.csv already logs for the video, or for the month, would pass a budget in ops/engine.json
-      (video_budget_usd, month_budget_usd): many launches under the limit are not unlimited.
+      (video_budget_usd, month_budget_usd): many launches under the limit are not unlimited. What ONE video may cost is scripts/engine.py video_budget(): the general
+      video_budget_usd, or that video's own figure (ops/engine.json video_budgets, or a ticked box of its status.md).
   The logged spend is read by scripts/engine.py's own functions (video_spend, month_spend): one way of counting, and no environment variable or flag can point it at
   another file. The three numbers are always printed: logged for the video, logged for the month, this launch's worst case.
   REPO TEST RUNS (Albert, 24 Dec 2026, 16:42 ET: "Make test budget 20"): spend booked under TEST_LINE ('repo-checks': the suite and test-file runs of pipeline/cloud_checks.py)
@@ -184,7 +185,10 @@ def logged(video, today=None, month=None):
     `today` is not used for it (callers still pass the Eastern day they hold)."""
     sys.path.insert(0, str(ROOT / 'pipeline/qa')); import spend
     s = settings(); rows = ledger()
-    return (spend.spend(video=video, rows=rows) if video else 0.0), spend.spend(month=month or month_now(), rows=rows), limit_of(s, 'video_budget_usd'), limit_of(s, 'month_budget_usd')
+    import engine
+    cap = limit_of(s, 'video_budget_usd')      # the general limit must be readable, whatever this video's own figure is
+    if video: cap = engine.video_budget(video, cap, s)[0]      # THE one answer to what this video may cost
+    return (spend.spend(video=video, rows=rows) if video else 0.0), spend.spend(month=month or month_now(), rows=rows), cap, limit_of(s, 'month_budget_usd')
 
 
 def logged_test(month=None):
