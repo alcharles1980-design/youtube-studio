@@ -1,12 +1,11 @@
-"""Thumbnail B (the A/B test): a drawn scene with a caricature of the real person (never a photo, rule R6), 2-4 words and the
-Analyst small in a corner. usage: python make_thumbnail_b.py  -> thumbnail-b.png next to this file.
-1. Draw the scene (channel/PACKAGING.md section 2, prompt recipe; make three, keep the most recognisable) and save it as
-   visuals/backgrounds/thumb_b_scene.jpg.
-2. Edit TOP and KEY ("|" in KEY starts a second yellow line), FACE, and SIDE (the side away from the person), then run this.
-Pilot example: TOP "BUFFETT'S", KEY "OTHER PEOPLE'S|MONEY", FACE 6, SIDE 'right'."""
-import sys, pathlib
-HERE = pathlib.Path(__file__).resolve().parent; REPO = HERE.parents[2]
-sys.path.insert(0, str(REPO / 'pipeline/thumbnail'))
-from thumb_b import make
-TOP, KEY, FACE, SIDE = "NAME'S", "KEY|WORDS", 6, 'right'
-print(make(HERE.parent / 'visuals/backgrounds/thumb_b_scene.jpg', HERE / 'thumbnail-b.png', TOP, KEY, FACE, side=SIDE))
+"""Thumbnail B, the test, for title B ("SpaceX Spent $19.6 Billion in 3 Months. Who Pays?"): the painted Musk (v5_musk4, approved style, used in p52.1)
+against rows of data-centre racks (v5r_p05_03, used in p05.2). Words: MUSK'S AI BILL. True to the film: "The biggest bill, though, is for AI"
+(p49) and "AI took most of the building money" (p44). usage: SPACEX_V5_PICS=<backgrounds> python3 make_thumbnail_b.py"""
+from thumb_common import *
+bg = vivid(pic('v5r_p05_03.jpg', size=(1700, 963)).crop((400, 200, 1680, 920)), 1.35, 1.12, 1.12)
+face = vivid(pic('v5_musk4.jpg', (500, 5, 1390, 806), (800, 720)), 1.18, 1.08, 1.06)
+layer = Image.new('RGB', (W, H)); layer.paste(face, (-70, 0))
+bg.paste(layer, (0, 0), brush_edge(612))
+word(bg, "MUSK'S", (668, 48), 176, WHITE, 570)
+word(bg, 'AI BILL', (668, 262), 262, YEL, 590, stroke=11)
+save(bg, 'thumbnail-b.png')
