@@ -8,8 +8,13 @@ Every picture carries labels written by the art-director in the picture plan (ch
   FAIL  (strict) a picture with no label, or a label outside its list
   FAIL  the same framing+kind combination more than max_same_combo_run (2) pictures in a row (pictures in the order they are first shown)
   FAIL  a chapter that uses fewer than 3 framings or fewer than 3 kinds
+From v5 (visuals/imagery.json "version"; numbers: "r19"."v5"; Albert, 27 Dec 2026: every image and setting different), also:
+  FAIL  a picture whose label has no "setting"; a setting used in two passages (paragraphs); more than max_office_passages office or boardroom passages
+  FAIL  two neighbouring passages whose pictures at the cut have the same framing AND the same tone (light)
+  FAIL  a plan step that does not say whether it shows a number ("number": true|false, or "number_style"); a number step with no number_style from the list; two neighbouring
+        number steps in one style; fewer than min_number_styles styles in the video; a white central card
 Labels are read from the plan's "shots" map ({"<picture>": {...}}) in visuals/imagery_plan.json, else visuals/shots.json; a step may also carry "shots". Advisory (WARN) for videos not under R19."""
-import json, pathlib, sys
+import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import imagery_plan as ip
 
@@ -45,6 +50,66 @@ def analyse(pics, labels, t=None):
     return fails, warns, f'SHOTS: {len(ok)} of {len(pics)} pictures labelled, {len(chapters)} chapter(s), {len({k for _, k in combo})} framing+kind combinations'
 
 
+def v5_of(video):
+    """-> (True when visuals/imagery.json says version v5 or later, None) or (True, why) when the file is there and cannot be read (it cannot say it is older)."""
+    f = pathlib.Path(video) / 'visuals/imagery.json'
+    if not f.exists(): return False, None
+    try: ver = str(json.loads(f.read_text()).get('version', ''))
+    except (OSError, ValueError, AttributeError, RecursionError) as e: return True, f'V5: visuals/imagery.json cannot be read ({type(e).__name__}), so nothing says which rules the pictures are under'
+    m = re.fullmatch(r'v?(\d+)(\.\d+)?', ver.strip().lower())
+    return bool(m) and int(m.group(1)) >= 5, None
+
+
+def v5_checks(steps, labels, T, whole=True):
+    """the v5 rules over the plan's steps (whole=False, a --paras trial: the video-wide minimum of styles is not asked). -> fails"""
+    c = T['r19']['v5']; exempt = set(T['unique']['exempt_images']); fails = []
+    some = lambda xs: f'{len(xs)}, e.g. ' + '; '.join(xs[:4])
+    order = sorted(steps, key=lambda s: (s['t0'] if s.get('t0') is not None else 1e9, s.get('p') or 0, s.get('j') or 0))
+    passages = {}      # p -> the picture lists of its steps, in order
+    for s in order:
+        ims = [i for i in s.get('images', []) if i not in exempt]
+        passages.setdefault(s.get('p'), [])
+        if ims: passages[s.get('p')].append(ims)
+    if None in passages: fails.append('V5: a plan step names no paragraph ("p"), so its passage cannot be judged'); passages.pop(None)
+    seq = sorted(passages)
+    bare = [f'P{p}' for p in seq if not passages[p]]
+    if bare or not seq: fails.append(f'V5: passages with no picture in the plan ({some(bare) if bare else "the plan has none at all"})')
+    lab = lambda i, k: ' '.join(str((labels.get(i) or {}).get(k) or '').lower().replace('-', ' ').replace('_', ' ').split())
+    settings, nolabel, office = {}, [], set()
+    for p in seq:
+        for i in dict.fromkeys(i for ims in passages[p] for i in ims):
+            st = lab(i, 'setting')
+            if not st: nolabel.append(f'{i} (P{p})'); continue
+            settings.setdefault(st, set()).add(p)
+            if any(re.search(rf'\b{w}s?\b', st) for w in c['office_words']): office.add(p)
+    if nolabel: fails.append(f'V5: pictures with no "setting" label ({some(nolabel)})')
+    again = [f'"{st}" in P{", P".join(str(p) for p in sorted(ps))}' for st, ps in settings.items() if len(ps) > 1]
+    if again: fails.append(f'V5: a setting belongs to one passage and never returns; used again: {some(again)}')
+    if len(office) > c['max_office_passages']: fails.append(f'V5: {len(office)} office or boardroom passages (P{", P".join(str(p) for p in sorted(office))}); at most {c["max_office_passages"]}')
+    shown = [p for p in seq if passages[p]]; alike = []
+    for a, b in zip(shown, shown[1:]):
+        for x, y in ((x, y) for x in passages[a][-1] for y in passages[b][0]):
+            if all(lab(x, k) and lab(x, k) == lab(y, k) for k in ('framing', 'tone')): alike.append(f'P{a} to P{b} ({x}, {y}: {lab(x, "framing")}, {lab(x, "tone")})'); break
+    if alike: fails.append(f'V5: neighbouring passages must differ in framing or light at the cut: {some(alike)}')
+    nums = {}      # (p, j) -> (is a number step, style, white card, said)
+    for s in order:
+        k = (s.get('p'), s.get('j')); was = nums.get(k, (False, None, False, False)); style = s.get('number_style')
+        nums[k] = (was[0] or s.get('number') is True or style is not None, was[1] or style, was[2] or bool(s.get('white_card')) or s.get('layout') == 'card', was[3] or isinstance(s.get('number'), bool) or style is not None)
+    at = lambda k: f'P{k[0]} step {k[1]}'
+    unsaid = [at(k) for k, v in nums.items() if not v[3]]
+    if unsaid: fails.append(f'V5: steps that do not say whether they show a number ("number": true or false): {some(unsaid)}')
+    cards = [at(k) for k, v in nums.items() if v[2]]
+    if cards: fails.append(f'V5: a white central card: {some(cards)}')
+    number = [(k, v[1]) for k, v in nums.items() if v[0]]
+    bad = [f'{at(k)} ({st!r})' for k, st in number if st not in c['number_styles']]
+    if bad: fails.append(f'V5: number steps with no number_style of {"|".join(c["number_styles"])}: {some(bad)}')
+    twice = [f'{at(a)} and {at(b)} ({x})' for (a, x), (b, y) in zip(number, number[1:]) if x is not None and x == y]
+    if twice: fails.append(f'V5: two neighbouring number steps in one style: {some(twice)}')
+    used = {st for _, st in number if st in c['number_styles']}
+    if whole and len(used) < c['min_number_styles']: fails.append(f'V5: {len(used)} number style(s) used; at least {c["min_number_styles"]} are needed')
+    return fails
+
+
 def labels_of(video, plan_steps=None):
     video = pathlib.Path(video); lab = {}
     f = video / 'visuals/imagery_plan.json'
@@ -61,12 +126,18 @@ def labels_of(video, plan_steps=None):
 
 
 def run(video, plan=None):
-    pl = plan or ip.plan(video); pics = ip.picture_list(pl['steps']); f, w, i = analyse(pics, labels_of(video, pl['steps']))
+    v5, why = v5_of(video)
+    try:
+        pl = plan or ip.plan(video); pics = ip.picture_list(pl['steps']); labels = labels_of(video, pl['steps']); f, w, i = analyse(pics, labels)
+        if v5: f = f + ([why] if why else v5_checks(pl['steps'], labels, ip.targets(), whole=not ip.PARA_RANGE))
+    except Exception as e:
+        if not v5: raise
+        return [why or f'V5: the picture checks could not run ({type(e).__name__}: {str(e)[:100]})'], [], 'SHOTS: not judged'      # a FAIL, never an exception: contract_check turns that into a warning
     return f, w + [f'SHOTS: {n}' for n in pl['notes']], i
 
 
 def main(argv=None):
-    return ip.run_cli('shot_kind', run, argv, rule='R19', strict_fn=ip.r19_video)
+    return ip.run_cli('shot_kind', run, argv, rule='R19', strict_fn=lambda v: ip.r19_video(v) or v5_of(v)[0])
 
 
 if __name__ == '__main__': sys.exit(main())

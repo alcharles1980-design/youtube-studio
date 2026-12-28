@@ -60,7 +60,10 @@ def r19_video(v):
     im = v / 'visuals/imagery.json'; d = {}
     if im.exists():
         try: d = json.loads(im.read_text())
-        except ValueError: d = {}
+        except (OSError, ValueError): d = None
+        if not isinstance(d, dict):      # it cannot say the video is older than the version R19 starts at (27 Dec 2026): strict for such a video, never advisory by accident
+            if v.name in (t.get('r19_from_version') or {}): return True
+            d = {}
     if str(d.get('r19', '')).lower() == 'strict': return True
     need = (t.get('r19_from_version') or {}).get(v.name)
     if need:
@@ -167,13 +170,22 @@ def derive(v):
             r = rows.get((p, j)); ims = list(dict.fromkeys(by.get((p, j), [])))
             subj = sorted({(tags.get(s) or {}).get('real_subject') for s in ims} - {None})
             steps.append({'p': p, 'j': j, 't0': r['t0'] if r else None, 'dur': r['dur'] if r else None, 'chapter': (r or rows.get((p, 0)) or {}).get('sec'), 'images': ims,
-                          'motion': kind, 'static_ok': bool(exempt), 'real_subjects': subj})
+                          'motion': kind, 'static_ok': bool(exempt), 'real_subjects': subj, **number_of([o for o in st if isinstance(o, dict)])})
         lay = variety_check.layout(e, kinds, scenes); first = rows.get((p, 0)); tot = sum(rows[(p, j)]['dur'] for j in range(len(sts)) if (p, j) in rows)
         layouts.append({'p': p, 't0': first['t0'] if first else None, 'dur': tot if first else None, 'type': alias_layout(lay) or f'?{lay}'})
     return {'steps': steps, 'layouts': layouts, 'source': 'derived from visuals/spec.py', 'notes': notes}
 
 
 LAYOUT_OF = [('map', 'map'), ('wall', 'photo-wall'), ('split', 'split-screen'), ('docz', 'document-zoom'), ('tl', 'timeline'), ('chart2', 'chart'), ('quote', 'quote'), ('card', 'card')]
+
+
+def number_of(objs, numeric=False):
+    """what the v5 checks (shot_kind.py) read from a spec step's overlays: does it show a number (a digit in the words of an overlay; numbers spelled out are not seen),
+    in which number_style (the overlay names it), and is there a white card (the engine draws every `card` white)."""
+    words = lambda o: [o] if isinstance(o, str) else [w for k, x in o.items() if k not in ('k', 'img', 'imgs') for w in words(x)] if isinstance(o, dict) else [w for x in o for w in words(x)] if isinstance(o, (list, tuple)) else []
+    style = next((o['number_style'] for o in objs if o.get('number_style')), None)
+    digits = any(o.get('k') in ('card', 'chart2', 'tl', 'split', 'tag', 'stamp', 'kin', 'quote') and any(re.search(r'\d', w) for w in words(o)) for o in objs)
+    return {'number': bool(numeric or style or digits), 'number_style': style, 'white_card': any(o.get('k') == 'card' for o in objs)}
 
 
 def v4_entry(e, p, sts, rows, tags, steps, layouts, cur_bg):
@@ -196,7 +208,7 @@ def v4_entry(e, p, sts, rows, tags, steps, layouts, cur_bg):
             nxt = cuts[ci + 1] if ci + 1 < len(cuts) else 1.0
             subj = sorted({(tags.get(x) or {}).get('real_subject') for x in ims} - {None})
             steps.append({'p': p, 'j': j, 't0': None if t0 is None else round(t0 + f * dur, 3), 'dur': None if dur is None else round((nxt - f) * dur, 3), 'chapter': (r or rows.get((p, 0)) or {}).get('sec'),
-                          'images': list(dict.fromkeys(ims)), 'motion': 'parallax', 'static_ok': bool(numeric), 'real_subjects': subj})
+                          'images': list(dict.fromkeys(ims)), 'motion': 'parallax', 'static_ok': bool(numeric), 'real_subjects': subj, **number_of(objs, numeric)})
         lay = next((name for k, name in LAYOUT_OF if k in kinds), 'full-bleed photo')
         layouts.append({'p': p, 't0': t0, 'dur': dur, 'type': lay})
     return cur_bg
