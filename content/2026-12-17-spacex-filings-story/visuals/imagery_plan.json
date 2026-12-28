@@ -1,0 +1,6980 @@
+{
+ "note": "v5 PLAN written before the new voice exists: t0/dur are estimates from the script (948 s); rebuild from the voice timings and the v5 spec before any review.",
+ "steps": [
+  {
+   "p": 0,
+   "j": 0,
+   "t0": 0.0,
+   "dur": 2.57,
+   "chapter": "Hook",
+   "images": [
+    "v5_p00_01",
+    "v5_p00_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 0,
+   "j": 1,
+   "t0": 2.57,
+   "dur": 2.57,
+   "chapter": "Hook",
+   "images": [
+    "v5_p00_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 0,
+   "j": 2,
+   "t0": 5.14,
+   "dur": 2.57,
+   "chapter": "Hook",
+   "images": [
+    "v5_p00_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 0,
+   "j": 3,
+   "t0": 7.71,
+   "dur": 2.57,
+   "chapter": "Hook",
+   "images": [
+    "v5_p00_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 0,
+   "j": 4,
+   "t0": 10.29,
+   "dur": 2.57,
+   "chapter": "Hook",
+   "images": [
+    "v5_p00_06"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 0,
+   "j": 5,
+   "t0": 12.86,
+   "dur": 2.57,
+   "chapter": "Hook",
+   "images": [
+    "v5g_p00_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "C"
+  },
+  {
+   "p": 1,
+   "j": 0,
+   "t0": 15.43,
+   "dur": 3.35,
+   "chapter": "Hook",
+   "images": [
+    "v5_p8c_pad",
+    "v5_p01_03",
+    "v5_p01_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 1,
+   "j": 1,
+   "t0": 18.78,
+   "dur": 3.35,
+   "chapter": "Hook",
+   "images": [
+    "v5_p8a_launch",
+    "v5g_p01_map"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": true,
+   "number_style": "L"
+  },
+  {
+   "p": 2,
+   "j": 0,
+   "t0": 22.13,
+   "dur": 3.56,
+   "chapter": "Hook",
+   "images": [
+    "v5_p02_01",
+    "v5_p02_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 2,
+   "j": 1,
+   "t0": 25.69,
+   "dur": 3.56,
+   "chapter": "Hook",
+   "images": [
+    "v5_p02_03",
+    "v5_p02_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 3,
+   "j": 0,
+   "t0": 29.25,
+   "dur": 3.52,
+   "chapter": "Hook",
+   "images": [
+    "v5_p03_01",
+    "v5_p03_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 3,
+   "j": 1,
+   "t0": 32.76,
+   "dur": 3.52,
+   "chapter": "Hook",
+   "images": [
+    "v5_p03_03",
+    "v5_p03_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 4,
+   "j": 0,
+   "t0": 36.28,
+   "dur": 2.88,
+   "chapter": "Promise",
+   "images": [
+    "v5_p04_01",
+    "v5_p04_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 4,
+   "j": 1,
+   "t0": 39.16,
+   "dur": 2.88,
+   "chapter": "Promise",
+   "images": [
+    "v5_p04_03",
+    "v5_p04_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 4,
+   "j": 2,
+   "t0": 42.05,
+   "dur": 2.88,
+   "chapter": "Promise",
+   "images": [
+    "v5g_p04_chart",
+    "v5g_p04_document"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": true,
+   "number_style": "T"
+  },
+  {
+   "p": 5,
+   "j": 0,
+   "t0": 44.93,
+   "dur": 4.12,
+   "chapter": "Promise",
+   "images": [
+    "v5_p05_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 5,
+   "j": 1,
+   "t0": 49.05,
+   "dur": 4.12,
+   "chapter": "Promise",
+   "images": [
+    "v5_p05_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 5,
+   "j": 2,
+   "t0": 53.17,
+   "dur": 4.12,
+   "chapter": "Promise",
+   "images": [
+    "v5_p05_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 5,
+   "j": 3,
+   "t0": 57.29,
+   "dur": 4.12,
+   "chapter": "Promise",
+   "images": [
+    "v5_p05_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 5,
+   "j": 4,
+   "t0": 61.41,
+   "dur": 4.12,
+   "chapter": "Promise",
+   "images": [
+    "v5g_p05_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "U"
+  },
+  {
+   "p": 6,
+   "j": 0,
+   "t0": 65.53,
+   "dur": 2.52,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p6a_street",
+    "v5_p6e_musk_painting"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 6,
+   "j": 1,
+   "t0": 68.05,
+   "dur": 2.52,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p6b_coast"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "T"
+  },
+  {
+   "p": 6,
+   "j": 2,
+   "t0": 70.57,
+   "dur": 2.52,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p6c_engine"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 6,
+   "j": 3,
+   "t0": 73.09,
+   "dur": 2.52,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p6d_polish"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 7,
+   "j": 0,
+   "t0": 75.62,
+   "dur": 2.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p7c_handshake",
+    "v5_p07_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 7,
+   "j": 1,
+   "t0": 78.41,
+   "dur": 2.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p7a_vault"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": true,
+   "number_style": "L"
+  },
+  {
+   "p": 7,
+   "j": 2,
+   "t0": 81.21,
+   "dur": 2.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p07_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 7,
+   "j": 3,
+   "t0": 84.01,
+   "dur": 2.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p07_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 7,
+   "j": 4,
+   "t0": 86.81,
+   "dur": 2.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5g_p07_document"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 8,
+   "j": 0,
+   "t0": 89.6,
+   "dur": 2.94,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p08_02",
+    "v5_p08_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 8,
+   "j": 1,
+   "t0": 92.54,
+   "dur": 2.94,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p08_01",
+    "v5_p08_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 8,
+   "j": 2,
+   "t0": 95.48,
+   "dur": 2.94,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5g_p08_map"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": true,
+   "number_style": "M"
+  },
+  {
+   "p": 9,
+   "j": 0,
+   "t0": 98.42,
+   "dur": 3.36,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p9b_clean_room"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 9,
+   "j": 1,
+   "t0": 101.78,
+   "dur": 3.36,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "nasa_0700860"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "C"
+  },
+  {
+   "p": 9,
+   "j": 2,
+   "t0": 105.13,
+   "dur": 3.36,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p9c_test_stand"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 9,
+   "j": 3,
+   "t0": 108.49,
+   "dur": 3.36,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p09_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 9,
+   "j": 4,
+   "t0": 111.85,
+   "dur": 3.36,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p09_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 10,
+   "j": 0,
+   "t0": 115.2,
+   "dur": 2.88,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p10_01",
+    "v5_p10_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 10,
+   "j": 1,
+   "t0": 118.09,
+   "dur": 2.88,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p10_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 10,
+   "j": 2,
+   "t0": 120.97,
+   "dur": 2.88,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p10_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 11,
+   "j": 0,
+   "t0": 123.85,
+   "dur": 3.08,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p11_01",
+    "v5_p11_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 11,
+   "j": 1,
+   "t0": 126.93,
+   "dur": 3.08,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p11_03",
+    "v5_p11_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 11,
+   "j": 2,
+   "t0": 130.01,
+   "dur": 3.08,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5g_p11_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "P"
+  },
+  {
+   "p": 12,
+   "j": 0,
+   "t0": 133.09,
+   "dur": 4.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_shotwell"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 12,
+   "j": 1,
+   "t0": 137.89,
+   "dur": 4.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p12_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "T"
+  },
+  {
+   "p": 12,
+   "j": 2,
+   "t0": 142.69,
+   "dur": 4.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p12_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 12,
+   "j": 3,
+   "t0": 147.49,
+   "dur": 4.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p12_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 12,
+   "j": 4,
+   "t0": 152.28,
+   "dur": 4.8,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p12_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 13,
+   "j": 0,
+   "t0": 157.08,
+   "dur": 2.63,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "nasa_iss023e057948",
+    "v5_p13_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 13,
+   "j": 1,
+   "t0": 159.71,
+   "dur": 2.63,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p13_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 13,
+   "j": 2,
+   "t0": 162.34,
+   "dur": 2.63,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p13_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 13,
+   "j": 3,
+   "t0": 164.97,
+   "dur": 2.63,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5g_p13_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "G"
+  },
+  {
+   "p": 14,
+   "j": 0,
+   "t0": 167.59,
+   "dur": 4.75,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p14_01",
+    "v5_p14_02",
+    "v5_p14_03",
+    "v5_p14_04",
+    "v5g_p14_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": true,
+   "number_style": "L"
+  },
+  {
+   "p": 15,
+   "j": 0,
+   "t0": 172.34,
+   "dur": 2.94,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p15_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 15,
+   "j": 1,
+   "t0": 175.28,
+   "dur": 2.94,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "nasa_iss028e007274"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 15,
+   "j": 2,
+   "t0": 178.22,
+   "dur": 2.94,
+   "chapter": "Chapter 1: Paid step by step",
+   "images": [
+    "v5_p15_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 16,
+   "j": 0,
+   "t0": 181.16,
+   "dur": 2.71,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p16_01",
+    "v5_p16_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 16,
+   "j": 1,
+   "t0": 183.87,
+   "dur": 2.71,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p16_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 16,
+   "j": 2,
+   "t0": 186.58,
+   "dur": 2.71,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p16_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 17,
+   "j": 0,
+   "t0": 189.29,
+   "dur": 2.61,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "nasa_iss047e050792",
+    "v5_p17_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 17,
+   "j": 1,
+   "t0": 191.9,
+   "dur": 2.61,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p17_03",
+    "v5_p17_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 17,
+   "j": 2,
+   "t0": 194.51,
+   "dur": 2.61,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5g_p17_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "U"
+  },
+  {
+   "p": 17,
+   "j": 3,
+   "t0": 197.11,
+   "dur": 2.61,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5g_p17_document"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 18,
+   "j": 0,
+   "t0": 199.72,
+   "dur": 2.8,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p18_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 18,
+   "j": 1,
+   "t0": 202.52,
+   "dur": 2.8,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p18_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 18,
+   "j": 2,
+   "t0": 205.32,
+   "dur": 2.8,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p18_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 18,
+   "j": 3,
+   "t0": 208.11,
+   "dur": 2.8,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "nasa_iss073e0735314"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 19,
+   "j": 0,
+   "t0": 210.91,
+   "dur": 2.76,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "nasa_ksc_2012_5707"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 19,
+   "j": 1,
+   "t0": 213.67,
+   "dur": 2.76,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "nasa_ksc_2010_5801"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": true,
+   "number_style": "L"
+  },
+  {
+   "p": 19,
+   "j": 2,
+   "t0": 216.42,
+   "dur": 2.76,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p19_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 19,
+   "j": 3,
+   "t0": 219.18,
+   "dur": 2.76,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p19_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 19,
+   "j": 4,
+   "t0": 221.93,
+   "dur": 2.76,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p19_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 19,
+   "j": 5,
+   "t0": 224.69,
+   "dur": 2.76,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p19_06"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 20,
+   "j": 0,
+   "t0": 227.44,
+   "dur": 2.5,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p20_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 20,
+   "j": 1,
+   "t0": 229.94,
+   "dur": 2.5,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p20_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "T"
+  },
+  {
+   "p": 20,
+   "j": 2,
+   "t0": 232.44,
+   "dur": 2.5,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p20_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 20,
+   "j": 3,
+   "t0": 234.94,
+   "dur": 2.5,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p20_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 21,
+   "j": 0,
+   "t0": 237.45,
+   "dur": 2.83,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p21_02",
+    "v5_p21_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 21,
+   "j": 1,
+   "t0": 240.28,
+   "dur": 2.83,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "nasa_ksc_20171215_ph_kls01_0093"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 21,
+   "j": 2,
+   "t0": 243.11,
+   "dur": 2.83,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p21_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 21,
+   "j": 3,
+   "t0": 245.94,
+   "dur": 2.83,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5_p21_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 21,
+   "j": 4,
+   "t0": 248.77,
+   "dur": 2.83,
+   "chapter": "Chapter 2: A customer, then a rocket that comes back",
+   "images": [
+    "v5g_p21_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "O"
+  },
+  {
+   "p": 22,
+   "j": 0,
+   "t0": 251.6,
+   "dur": 3.16,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p22_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 22,
+   "j": 1,
+   "t0": 254.76,
+   "dur": 3.16,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p22_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": true,
+   "number_style": "L"
+  },
+  {
+   "p": 22,
+   "j": 2,
+   "t0": 257.92,
+   "dur": 3.16,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p22_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 22,
+   "j": 3,
+   "t0": 261.08,
+   "dur": 3.16,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p22_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 23,
+   "j": 0,
+   "t0": 264.23,
+   "dur": 2.99,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "nasa_iss052e004998",
+    "nasa_iss072e159172"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 23,
+   "j": 1,
+   "t0": 267.22,
+   "dur": 2.99,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p23_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "T"
+  },
+  {
+   "p": 23,
+   "j": 2,
+   "t0": 270.21,
+   "dur": 2.99,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p23_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 23,
+   "j": 3,
+   "t0": 273.2,
+   "dur": 2.99,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p23_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 24,
+   "j": 0,
+   "t0": 276.19,
+   "dur": 2.94,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "nasa_iss069e032998"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 24,
+   "j": 1,
+   "t0": 279.12,
+   "dur": 2.94,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "nasa_iss062e082060"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": true,
+   "number_style": "M"
+  },
+  {
+   "p": 24,
+   "j": 2,
+   "t0": 282.06,
+   "dur": 2.94,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p24_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 24,
+   "j": 3,
+   "t0": 284.99,
+   "dur": 2.94,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p24_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 24,
+   "j": 4,
+   "t0": 287.93,
+   "dur": 2.94,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p24_06"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 24,
+   "j": 5,
+   "t0": 290.86,
+   "dur": 2.94,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p24_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 24,
+   "j": 6,
+   "t0": 293.8,
+   "dur": 2.94,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p24_07"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 24,
+   "j": 7,
+   "t0": 296.73,
+   "dur": 2.94,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p24_08"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 25,
+   "j": 0,
+   "t0": 299.67,
+   "dur": 3.05,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p25_01",
+    "v5_p25_02",
+    "v5_p25_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 25,
+   "j": 1,
+   "t0": 302.72,
+   "dur": 3.05,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p25_04",
+    "v5g_p25_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "P"
+  },
+  {
+   "p": 26,
+   "j": 0,
+   "t0": 305.77,
+   "dur": 3.42,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p26_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 26,
+   "j": 1,
+   "t0": 309.2,
+   "dur": 3.42,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p26_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 26,
+   "j": 2,
+   "t0": 312.62,
+   "dur": 3.42,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p26_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 26,
+   "j": 3,
+   "t0": 316.05,
+   "dur": 3.42,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p26_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 26,
+   "j": 4,
+   "t0": 319.47,
+   "dur": 3.42,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5g_p26_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "B"
+  },
+  {
+   "p": 27,
+   "j": 0,
+   "t0": 322.89,
+   "dur": 3.09,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "nasa_iss070e062746",
+    "v5_p27_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 27,
+   "j": 1,
+   "t0": 325.99,
+   "dur": 3.09,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "nasa_iss059e104771",
+    "v5g_p27_map"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": true,
+   "number_style": "M"
+  },
+  {
+   "p": 28,
+   "j": 0,
+   "t0": 329.08,
+   "dur": 3.87,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p28_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 28,
+   "j": 1,
+   "t0": 332.95,
+   "dur": 3.87,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p28_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 28,
+   "j": 2,
+   "t0": 336.83,
+   "dur": 3.87,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p28_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 28,
+   "j": 3,
+   "t0": 340.7,
+   "dur": 3.87,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p28_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 28,
+   "j": 4,
+   "t0": 344.57,
+   "dur": 3.87,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p28_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 28,
+   "j": 5,
+   "t0": 348.44,
+   "dur": 3.87,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5g_p28_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "O"
+  },
+  {
+   "p": 29,
+   "j": 0,
+   "t0": 352.31,
+   "dur": 2.93,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p29_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 29,
+   "j": 1,
+   "t0": 355.24,
+   "dur": 2.93,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p29_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 29,
+   "j": 2,
+   "t0": 358.18,
+   "dur": 2.93,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p29_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 29,
+   "j": 3,
+   "t0": 361.11,
+   "dur": 2.93,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5_p29_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 29,
+   "j": 4,
+   "t0": 364.04,
+   "dur": 2.93,
+   "chapter": "Chapter 3: The dish pays",
+   "images": [
+    "v5g_p29_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": true,
+   "number_style": "S"
+  },
+  {
+   "p": 30,
+   "j": 0,
+   "t0": 366.98,
+   "dur": 2.65,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p30_01",
+    "v5_p30_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 30,
+   "j": 1,
+   "t0": 369.63,
+   "dur": 2.65,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p30_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": true,
+   "number_style": "L"
+  },
+  {
+   "p": 30,
+   "j": 2,
+   "t0": 372.27,
+   "dur": 2.65,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p30_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 30,
+   "j": 3,
+   "t0": 374.92,
+   "dur": 2.65,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5g_p30_document"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 31,
+   "j": 0,
+   "t0": 377.57,
+   "dur": 3.02,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p31_02",
+    "v5_p31_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 31,
+   "j": 1,
+   "t0": 380.6,
+   "dur": 3.02,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p31_01",
+    "v5_p31_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": true,
+   "number_style": "T"
+  },
+  {
+   "p": 31,
+   "j": 2,
+   "t0": 383.62,
+   "dur": 3.02,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_musk2"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 32,
+   "j": 0,
+   "t0": 386.64,
+   "dur": 2.92,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p32_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 32,
+   "j": 1,
+   "t0": 389.57,
+   "dur": 2.92,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p32_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 32,
+   "j": 2,
+   "t0": 392.49,
+   "dur": 2.92,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p32_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 32,
+   "j": 3,
+   "t0": 395.42,
+   "dur": 2.92,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p32_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 33,
+   "j": 0,
+   "t0": 398.34,
+   "dur": 4.03,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p33_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 33,
+   "j": 1,
+   "t0": 402.37,
+   "dur": 4.03,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p33_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 33,
+   "j": 2,
+   "t0": 406.39,
+   "dur": 4.03,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p33_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 33,
+   "j": 3,
+   "t0": 410.42,
+   "dur": 4.03,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p33_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 33,
+   "j": 4,
+   "t0": 414.45,
+   "dur": 4.03,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p33_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 33,
+   "j": 5,
+   "t0": 418.47,
+   "dur": 4.03,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5g_p33_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "B"
+  },
+  {
+   "p": 34,
+   "j": 0,
+   "t0": 422.5,
+   "dur": 2.74,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p34_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 34,
+   "j": 1,
+   "t0": 425.24,
+   "dur": 2.74,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p34_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 34,
+   "j": 2,
+   "t0": 427.98,
+   "dur": 2.74,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p34_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 34,
+   "j": 3,
+   "t0": 430.72,
+   "dur": 2.74,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p34_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 34,
+   "j": 4,
+   "t0": 433.47,
+   "dur": 2.74,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p34_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 34,
+   "j": 5,
+   "t0": 436.21,
+   "dur": 2.74,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5g_p34_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "G"
+  },
+  {
+   "p": 35,
+   "j": 0,
+   "t0": 438.95,
+   "dur": 2.78,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p35_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 35,
+   "j": 1,
+   "t0": 441.73,
+   "dur": 2.78,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p35_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 35,
+   "j": 2,
+   "t0": 444.51,
+   "dur": 2.78,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p35_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 35,
+   "j": 3,
+   "t0": 447.3,
+   "dur": 2.78,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p35_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 35,
+   "j": 4,
+   "t0": 450.08,
+   "dur": 2.78,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p35_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 35,
+   "j": 5,
+   "t0": 452.86,
+   "dur": 2.78,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5g_p35_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "C"
+  },
+  {
+   "p": 36,
+   "j": 0,
+   "t0": 455.65,
+   "dur": 2.66,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p36_01",
+    "v5_p36_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 36,
+   "j": 1,
+   "t0": 458.3,
+   "dur": 2.66,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p36_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 36,
+   "j": 2,
+   "t0": 460.96,
+   "dur": 2.66,
+   "chapter": "Chapter 4: A third business, and a share sale",
+   "images": [
+    "v5_p36_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 37,
+   "j": 0,
+   "t0": 463.62,
+   "dur": 4.41,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p37_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 37,
+   "j": 1,
+   "t0": 468.02,
+   "dur": 4.41,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p37_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 37,
+   "j": 2,
+   "t0": 472.43,
+   "dur": 4.41,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p37_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 37,
+   "j": 3,
+   "t0": 476.84,
+   "dur": 4.41,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p37_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 37,
+   "j": 4,
+   "t0": 481.25,
+   "dur": 4.41,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p37_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 37,
+   "j": 5,
+   "t0": 485.66,
+   "dur": 4.41,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5g_p37_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "G"
+  },
+  {
+   "p": 37,
+   "j": 6,
+   "t0": 490.06,
+   "dur": 4.41,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5g_p37_document"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 38,
+   "j": 0,
+   "t0": 494.47,
+   "dur": 2.76,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p38_01",
+    "v5_p38_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 38,
+   "j": 1,
+   "t0": 497.23,
+   "dur": 2.76,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p38_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 38,
+   "j": 2,
+   "t0": 499.98,
+   "dur": 2.76,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p38_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 38,
+   "j": 3,
+   "t0": 502.74,
+   "dur": 2.76,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5g_p38_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "B"
+  },
+  {
+   "p": 39,
+   "j": 0,
+   "t0": 505.49,
+   "dur": 4.52,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p39_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 39,
+   "j": 1,
+   "t0": 510.01,
+   "dur": 4.52,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p39_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "C"
+  },
+  {
+   "p": 39,
+   "j": 2,
+   "t0": 514.53,
+   "dur": 4.52,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p39_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 39,
+   "j": 3,
+   "t0": 519.06,
+   "dur": 4.52,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p39_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 39,
+   "j": 4,
+   "t0": 523.58,
+   "dur": 4.52,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p39_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 39,
+   "j": 5,
+   "t0": 528.1,
+   "dur": 4.52,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p39_06"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 40,
+   "j": 0,
+   "t0": 532.62,
+   "dur": 4.28,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p40_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 40,
+   "j": 1,
+   "t0": 536.9,
+   "dur": 4.28,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p40_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 40,
+   "j": 2,
+   "t0": 541.18,
+   "dur": 4.28,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p40_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 40,
+   "j": 3,
+   "t0": 545.46,
+   "dur": 4.28,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p40_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 40,
+   "j": 4,
+   "t0": 549.74,
+   "dur": 4.28,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p40_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 40,
+   "j": 5,
+   "t0": 554.02,
+   "dur": 4.28,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5g_p40_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "P"
+  },
+  {
+   "p": 41,
+   "j": 0,
+   "t0": 558.31,
+   "dur": 3.17,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p41_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 41,
+   "j": 1,
+   "t0": 561.48,
+   "dur": 3.17,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p41_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 41,
+   "j": 2,
+   "t0": 564.65,
+   "dur": 3.17,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p41_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 41,
+   "j": 3,
+   "t0": 567.82,
+   "dur": 3.17,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p41_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 41,
+   "j": 4,
+   "t0": 570.99,
+   "dur": 3.17,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p41_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 42,
+   "j": 0,
+   "t0": 574.16,
+   "dur": 4.63,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p42_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 42,
+   "j": 1,
+   "t0": 578.79,
+   "dur": 4.63,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p42_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 42,
+   "j": 2,
+   "t0": 583.43,
+   "dur": 4.63,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p42_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 42,
+   "j": 3,
+   "t0": 588.06,
+   "dur": 4.63,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p42_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 42,
+   "j": 4,
+   "t0": 592.69,
+   "dur": 4.63,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p42_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 42,
+   "j": 5,
+   "t0": 597.33,
+   "dur": 4.63,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5g_p42_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": true,
+   "number_style": "S"
+  },
+  {
+   "p": 43,
+   "j": 0,
+   "t0": 601.96,
+   "dur": 3.28,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p43_01",
+    "v5_p43_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 43,
+   "j": 1,
+   "t0": 605.24,
+   "dur": 3.28,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p43_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "T"
+  },
+  {
+   "p": 43,
+   "j": 2,
+   "t0": 608.52,
+   "dur": 3.28,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p43_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 44,
+   "j": 0,
+   "t0": 611.8,
+   "dur": 3.65,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p44_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 44,
+   "j": 1,
+   "t0": 615.44,
+   "dur": 3.65,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p44_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 44,
+   "j": 2,
+   "t0": 619.09,
+   "dur": 3.65,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p44_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 44,
+   "j": 3,
+   "t0": 622.73,
+   "dur": 3.65,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5_p44_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 44,
+   "j": 4,
+   "t0": 626.38,
+   "dur": 3.65,
+   "chapter": "Chapter 5: The third quarter of 2026",
+   "images": [
+    "v5g_p44_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "U"
+  },
+  {
+   "p": 45,
+   "j": 0,
+   "t0": 630.02,
+   "dur": 2.54,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p45_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 45,
+   "j": 1,
+   "t0": 632.57,
+   "dur": 2.54,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p45_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 45,
+   "j": 2,
+   "t0": 635.11,
+   "dur": 2.54,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p45_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 45,
+   "j": 3,
+   "t0": 637.65,
+   "dur": 2.54,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p45_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 45,
+   "j": 4,
+   "t0": 640.19,
+   "dur": 2.54,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5g_p45_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "B"
+  },
+  {
+   "p": 46,
+   "j": 0,
+   "t0": 642.74,
+   "dur": 4.13,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p46_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 46,
+   "j": 1,
+   "t0": 646.86,
+   "dur": 4.13,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p46_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 46,
+   "j": 2,
+   "t0": 650.99,
+   "dur": 4.13,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p46_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 46,
+   "j": 3,
+   "t0": 655.11,
+   "dur": 4.13,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p46_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 46,
+   "j": 4,
+   "t0": 659.24,
+   "dur": 4.13,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p46_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 46,
+   "j": 5,
+   "t0": 663.37,
+   "dur": 4.13,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5g_p46_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "P"
+  },
+  {
+   "p": 47,
+   "j": 0,
+   "t0": 667.49,
+   "dur": 3.77,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p47_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 47,
+   "j": 1,
+   "t0": 671.26,
+   "dur": 3.77,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p47_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "O"
+  },
+  {
+   "p": 47,
+   "j": 2,
+   "t0": 675.04,
+   "dur": 3.77,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p47_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 47,
+   "j": 3,
+   "t0": 678.81,
+   "dur": 3.77,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p47_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 48,
+   "j": 0,
+   "t0": 682.58,
+   "dur": 2.76,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "nasa_iss065e027390",
+    "nasa_iss070e129384"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 48,
+   "j": 1,
+   "t0": 685.34,
+   "dur": 2.76,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p48_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 48,
+   "j": 2,
+   "t0": 688.09,
+   "dur": 2.76,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p48_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 48,
+   "j": 3,
+   "t0": 690.85,
+   "dur": 2.76,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p48_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 48,
+   "j": 4,
+   "t0": 693.6,
+   "dur": 2.76,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p48_06"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 48,
+   "j": 5,
+   "t0": 696.36,
+   "dur": 2.76,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5g_p48_map"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": true,
+   "number_style": "M"
+  },
+  {
+   "p": 49,
+   "j": 0,
+   "t0": 699.11,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 1,
+   "t0": 703.4,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 2,
+   "t0": 707.69,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 3,
+   "t0": 711.98,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 4,
+   "t0": 716.27,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 5,
+   "t0": 720.56,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_06"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 6,
+   "t0": 724.86,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_musk3"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 7,
+   "t0": 729.15,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_08"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 8,
+   "t0": 733.44,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_09"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 9,
+   "t0": 737.73,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_10"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 10,
+   "t0": 742.02,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_11"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 11,
+   "t0": 746.31,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5_p49_12"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 49,
+   "j": 12,
+   "t0": 750.6,
+   "dur": 4.29,
+   "chapter": "Chapter 6: What SpaceX says it is building",
+   "images": [
+    "v5g_p49_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "G"
+  },
+  {
+   "p": 50,
+   "j": 0,
+   "t0": 754.89,
+   "dur": 4.44,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p50_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 50,
+   "j": 1,
+   "t0": 759.33,
+   "dur": 4.44,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p50_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 50,
+   "j": 2,
+   "t0": 763.77,
+   "dur": 4.44,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p50_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 50,
+   "j": 3,
+   "t0": 768.22,
+   "dur": 4.44,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p50_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 50,
+   "j": 4,
+   "t0": 772.66,
+   "dur": 4.44,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5g_p50_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "B"
+  },
+  {
+   "p": 51,
+   "j": 0,
+   "t0": 777.1,
+   "dur": 3.87,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p51_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 51,
+   "j": 1,
+   "t0": 780.97,
+   "dur": 3.87,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p51_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 51,
+   "j": 2,
+   "t0": 784.83,
+   "dur": 3.87,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "nasa_iss063e025381"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 51,
+   "j": 3,
+   "t0": 788.7,
+   "dur": 3.87,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p51_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 51,
+   "j": 4,
+   "t0": 792.56,
+   "dur": 3.87,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5g_p51_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": true,
+   "number_style": "U"
+  },
+  {
+   "p": 52,
+   "j": 0,
+   "t0": 796.43,
+   "dur": 3.9,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_musk4"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 52,
+   "j": 1,
+   "t0": 800.33,
+   "dur": 3.9,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p52_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "T"
+  },
+  {
+   "p": 52,
+   "j": 2,
+   "t0": 804.23,
+   "dur": 3.9,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p52_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 52,
+   "j": 3,
+   "t0": 808.13,
+   "dur": 3.9,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p52_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 53,
+   "j": 0,
+   "t0": 812.03,
+   "dur": 2.8,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p53_01",
+    "v5_p53_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": false
+  },
+  {
+   "p": 53,
+   "j": 1,
+   "t0": 814.82,
+   "dur": 2.8,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p53_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 53,
+   "j": 2,
+   "t0": 817.62,
+   "dur": 2.8,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p53_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 53,
+   "j": 3,
+   "t0": 820.42,
+   "dur": 2.8,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p53_05"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 53,
+   "j": 4,
+   "t0": 823.22,
+   "dur": 2.8,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5g_p53_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "split-screen",
+   "number": true,
+   "number_style": "S"
+  },
+  {
+   "p": 54,
+   "j": 0,
+   "t0": 826.01,
+   "dur": 2.9,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p54_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 54,
+   "j": 1,
+   "t0": 828.91,
+   "dur": 2.9,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p54_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": true,
+   "number_style": "L"
+  },
+  {
+   "p": 54,
+   "j": 2,
+   "t0": 831.81,
+   "dur": 2.9,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p54_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 54,
+   "j": 3,
+   "t0": 834.71,
+   "dur": 2.9,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p54_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 54,
+   "j": 4,
+   "t0": 837.61,
+   "dur": 2.9,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_musk5"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 55,
+   "j": 0,
+   "t0": 840.51,
+   "dur": 2.73,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p55_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 55,
+   "j": 1,
+   "t0": 843.24,
+   "dur": 2.73,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p55_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": true,
+   "number_style": "T"
+  },
+  {
+   "p": 55,
+   "j": 2,
+   "t0": 845.98,
+   "dur": 2.73,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p55_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 55,
+   "j": 3,
+   "t0": 848.71,
+   "dur": 2.73,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p55_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 56,
+   "j": 0,
+   "t0": 851.45,
+   "dur": 3.19,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p56_01",
+    "v5_p56_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 56,
+   "j": 1,
+   "t0": 854.64,
+   "dur": 3.19,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p56_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 56,
+   "j": 2,
+   "t0": 857.83,
+   "dur": 3.19,
+   "chapter": "Chapter 7: Good news, then what could go wrong",
+   "images": [
+    "v5_p56_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 57,
+   "j": 0,
+   "t0": 861.02,
+   "dur": 4.08,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p57_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 57,
+   "j": 1,
+   "t0": 865.1,
+   "dur": 4.08,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p57_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 57,
+   "j": 2,
+   "t0": 869.18,
+   "dur": 4.08,
+   "chapter": "Payoff",
+   "images": [
+    "nasa_ksc_20180206_ph_kls02_0042"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 57,
+   "j": 3,
+   "t0": 873.26,
+   "dur": 4.08,
+   "chapter": "Payoff",
+   "images": [
+    "nasa_iss067e014471"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 57,
+   "j": 4,
+   "t0": 877.34,
+   "dur": 4.08,
+   "chapter": "Payoff",
+   "images": [
+    "nasa_ksc_20230314_ph_kno07_0013"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 57,
+   "j": 5,
+   "t0": 881.42,
+   "dur": 4.08,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p57_06"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 57,
+   "j": 6,
+   "t0": 885.5,
+   "dur": 4.08,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p57_07"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 57,
+   "j": 7,
+   "t0": 889.58,
+   "dur": 4.08,
+   "chapter": "Payoff",
+   "images": [
+    "v5g_p57_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 58,
+   "j": 0,
+   "t0": 893.66,
+   "dur": 3.16,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p58_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 58,
+   "j": 1,
+   "t0": 896.83,
+   "dur": 3.16,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p58_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 58,
+   "j": 2,
+   "t0": 899.99,
+   "dur": 3.16,
+   "chapter": "Payoff",
+   "images": [
+    "nasa_iss067e302248"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": false
+  },
+  {
+   "p": 59,
+   "j": 0,
+   "t0": 903.16,
+   "dur": 3.39,
+   "chapter": "Payoff",
+   "images": [
+    "v5_musk6"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 59,
+   "j": 1,
+   "t0": 906.55,
+   "dur": 3.39,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p59_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "timeline",
+   "number": true,
+   "number_style": "L"
+  },
+  {
+   "p": 59,
+   "j": 2,
+   "t0": 909.94,
+   "dur": 3.39,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p59_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 59,
+   "j": 3,
+   "t0": 913.33,
+   "dur": 3.39,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p59_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 60,
+   "j": 0,
+   "t0": 916.72,
+   "dur": 3.54,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p60_01"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 60,
+   "j": 1,
+   "t0": 920.26,
+   "dur": 3.54,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p60_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "full-bleed photo",
+   "number": false
+  },
+  {
+   "p": 60,
+   "j": 2,
+   "t0": 923.81,
+   "dur": 3.54,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p60_03"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  },
+  {
+   "p": 60,
+   "j": 3,
+   "t0": 927.35,
+   "dur": 3.54,
+   "chapter": "Payoff",
+   "images": [
+    "v5_p60_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": false
+  },
+  {
+   "p": 60,
+   "j": 4,
+   "t0": 930.89,
+   "dur": 3.54,
+   "chapter": "Payoff",
+   "images": [
+    "v5g_p60_map"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "map",
+   "number": true,
+   "number_style": "M"
+  },
+  {
+   "p": 61,
+   "j": 0,
+   "t0": 934.44,
+   "dur": 2.71,
+   "chapter": "Close",
+   "images": [
+    "v5_p61_01",
+    "v5_p61_02"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "photo-wall",
+   "number": false
+  },
+  {
+   "p": 61,
+   "j": 1,
+   "t0": 937.15,
+   "dur": 2.71,
+   "chapter": "Close",
+   "images": [
+    "nasa_iss023e058455"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false
+  },
+  {
+   "p": 61,
+   "j": 2,
+   "t0": 939.86,
+   "dur": 2.71,
+   "chapter": "Close",
+   "images": [
+    "v5_p61_04"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 61,
+   "j": 3,
+   "t0": 942.57,
+   "dur": 2.71,
+   "chapter": "Close",
+   "images": [
+    "v5g_p61_document"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "document-zoom",
+   "number": false
+  },
+  {
+   "p": 61,
+   "j": 4,
+   "t0": 945.29,
+   "dur": 2.71,
+   "chapter": "Close",
+   "images": [
+    "v5g_p61_chart"
+   ],
+   "motion": "camera",
+   "static_ok": false,
+   "real_subjects": [],
+   "layout": "chart",
+   "number": false
+  }
+ ],
+ "shots": {
+  "v5_p00_01": {
+   "setting": "AI data-centre hall",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p00_02": {
+   "setting": "AI data-centre hall",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p00_03": {
+   "setting": "AI data-centre hall",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p00_04": {
+   "setting": "AI data-centre hall",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p00_05": {
+   "setting": "AI data-centre hall",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p00_06": {
+   "setting": "AI data-centre hall",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p00_chart": {
+   "setting": "AI data-centre hall",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm"
+  },
+  "v5_p8c_pad": {
+   "setting": "Pacific atoll launch",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p01_03": {
+   "setting": "Pacific atoll launch",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p01_04": {
+   "setting": "Pacific atoll launch",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p8a_launch": {
+   "setting": "Pacific atoll launch",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p01_map": {
+   "setting": "Pacific atoll launch",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "map",
+   "tone": "cool"
+  },
+  "v5_p02_01": {
+   "setting": "bound record archive",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p02_02": {
+   "setting": "bound record archive",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p02_03": {
+   "setting": "bound record archive",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p02_04": {
+   "setting": "bound record archive",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p03_01": {
+   "setting": "child's bedroom with tin toy rocket",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p03_02": {
+   "setting": "child's bedroom with tin toy rocket",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p03_03": {
+   "setting": "child's bedroom with tin toy rocket",
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p03_04": {
+   "setting": "child's bedroom with tin toy rocket",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p04_01": {
+   "setting": "three worlds triptych",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p04_02": {
+   "setting": "three worlds triptych",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p04_03": {
+   "setting": "three worlds triptych",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p04_04": {
+   "setting": "three worlds triptych",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p04_chart": {
+   "setting": "three worlds triptych",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5g_p04_document": {
+   "setting": "three worlds triptych",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "document",
+   "tone": "warm"
+  },
+  "v5_p05_02": {
+   "setting": "glass marble silos on a quay",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p05_01": {
+   "setting": "glass marble silos on a quay",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p05_03": {
+   "setting": "glass marble silos on a quay",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p05_04": {
+   "setting": "glass marble silos on a quay",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p05_chart": {
+   "setting": "glass marble silos on a quay",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p6a_street": {
+   "setting": "El Segundo 2002 industrial street",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p6e_musk_painting": {
+   "setting": "El Segundo 2002 industrial street",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm"
+  },
+  "v5_p6b_coast": {
+   "setting": "El Segundo 2002 industrial street",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p6c_engine": {
+   "setting": "El Segundo 2002 industrial street",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p6d_polish": {
+   "setting": "El Segundo 2002 industrial street",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p7c_handshake": {
+   "setting": "bank vault and hangar door",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p07_03": {
+   "setting": "bank vault and hangar door",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p7a_vault": {
+   "setting": "bank vault and hangar door",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p07_04": {
+   "setting": "bank vault and hangar door",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p07_05": {
+   "setting": "bank vault and hangar door",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p07_document": {
+   "setting": "bank vault and hangar door",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "document",
+   "tone": "cool"
+  },
+  "v5_p08_02": {
+   "setting": "failure analysis laboratory",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p08_03": {
+   "setting": "failure analysis laboratory",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p08_01": {
+   "setting": "failure analysis laboratory",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p08_04": {
+   "setting": "failure analysis laboratory",
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p08_map": {
+   "setting": "failure analysis laboratory",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "map",
+   "tone": "cool"
+  },
+  "v5_p9b_clean_room": {
+   "setting": "space station orbit 2006",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_0700860": {
+   "setting": "space station orbit 2006",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p9c_test_stand": {
+   "setting": "space station orbit 2006",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p09_04": {
+   "setting": "space station orbit 2006",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p09_05": {
+   "setting": "space station orbit 2006",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p10_01": {
+   "setting": "mountain switchback road",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p10_02": {
+   "setting": "mountain switchback road",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p10_03": {
+   "setting": "mountain switchback road",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p10_04": {
+   "setting": "mountain switchback road",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p11_01": {
+   "setting": "container dock",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p11_02": {
+   "setting": "container dock",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p11_03": {
+   "setting": "container dock",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p11_04": {
+   "setting": "container dock",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p11_chart": {
+   "setting": "container dock",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_shotwell": {
+   "setting": "empty theatre at night with one stage light",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm"
+  },
+  "v5_p12_02": {
+   "setting": "empty theatre at night with one stage light",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p12_03": {
+   "setting": "empty theatre at night with one stage light",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p12_04": {
+   "setting": "empty theatre at night with one stage light",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p12_05": {
+   "setting": "empty theatre at night with one stage light",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_iss023e057948": {
+   "setting": "high above the Earth's limb",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p13_03": {
+   "setting": "high above the Earth's limb",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p13_02": {
+   "setting": "high above the Earth's limb",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p13_04": {
+   "setting": "high above the Earth's limb",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p13_chart": {
+   "setting": "high above the Earth's limb",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p14_01": {
+   "setting": "cliff top dawn watchers",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p14_02": {
+   "setting": "cliff top dawn watchers",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p14_03": {
+   "setting": "cliff top dawn watchers",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p14_04": {
+   "setting": "cliff top dawn watchers",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p14_chart": {
+   "setting": "cliff top dawn watchers",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm"
+  },
+  "v5_p15_02": {
+   "setting": "orbital sunrise",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_iss028e007274": {
+   "setting": "orbital sunrise",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p15_03": {
+   "setting": "orbital sunrise",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p16_01": {
+   "setting": "factory break room payday",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p16_02": {
+   "setting": "factory break room payday",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p16_03": {
+   "setting": "factory break room payday",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p16_04": {
+   "setting": "factory break room payday",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_iss047e050792": {
+   "setting": "cargo crates and capsule",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p17_02": {
+   "setting": "cargo crates and capsule",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p17_03": {
+   "setting": "cargo crates and capsule",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p17_04": {
+   "setting": "cargo crates and capsule",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p17_chart": {
+   "setting": "cargo crates and capsule",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5g_p17_document": {
+   "setting": "cargo crates and capsule",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "document",
+   "tone": "cool"
+  },
+  "v5_p18_01": {
+   "setting": "night freight rail yard",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p18_02": {
+   "setting": "night freight rail yard",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p18_03": {
+   "setting": "night freight rail yard",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_iss073e0735314": {
+   "setting": "night freight rail yard",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_ksc_2012_5707": {
+   "setting": "Cape Canaveral pads",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_ksc_2010_5801": {
+   "setting": "Cape Canaveral pads",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p19_03": {
+   "setting": "Cape Canaveral pads",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p19_04": {
+   "setting": "Cape Canaveral pads",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p19_05": {
+   "setting": "Cape Canaveral pads",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p19_06": {
+   "setting": "Cape Canaveral pads",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p20_01": {
+   "setting": "night landing pad",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p20_02": {
+   "setting": "night landing pad",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p20_03": {
+   "setting": "night landing pad",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p20_04": {
+   "setting": "night landing pad",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p21_02": {
+   "setting": "recovery barge at sea",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p21_03": {
+   "setting": "recovery barge at sea",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_ksc_20171215_ph_kls01_0093": {
+   "setting": "recovery barge at sea",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p21_04": {
+   "setting": "recovery barge at sea",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p21_05": {
+   "setting": "recovery barge at sea",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p21_chart": {
+   "setting": "recovery barge at sea",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p22_01": {
+   "setting": "satellites stacked above Earth",
+   "framing": "close",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p22_02": {
+   "setting": "satellites stacked above Earth",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p22_03": {
+   "setting": "satellites stacked above Earth",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p22_04": {
+   "setting": "satellites stacked above Earth",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_iss052e004998": {
+   "setting": "aurora and campfire sky",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_iss072e159172": {
+   "setting": "aurora and campfire sky",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p23_03": {
+   "setting": "aurora and campfire sky",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p23_04": {
+   "setting": "aurora and campfire sky",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p23_05": {
+   "setting": "aurora and campfire sky",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_iss069e032998": {
+   "setting": "subscribers around the world",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_iss062e082060": {
+   "setting": "subscribers around the world",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p24_03": {
+   "setting": "subscribers around the world",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p24_04": {
+   "setting": "subscribers around the world",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p24_06": {
+   "setting": "subscribers around the world",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p24_05": {
+   "setting": "subscribers around the world",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p24_07": {
+   "setting": "subscribers around the world",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p24_08": {
+   "setting": "subscribers around the world",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p25_01": {
+   "setting": "orchard fruit crates",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p25_02": {
+   "setting": "orchard fruit crates",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p25_03": {
+   "setting": "orchard fruit crates",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p25_04": {
+   "setting": "orchard fruit crates",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p25_chart": {
+   "setting": "orchard fruit crates",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p26_03": {
+   "setting": "hydroelectric dam",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p26_01": {
+   "setting": "hydroelectric dam",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p26_02": {
+   "setting": "hydroelectric dam",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p26_04": {
+   "setting": "hydroelectric dam",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p26_chart": {
+   "setting": "hydroelectric dam",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "nasa_iss070e062746": {
+   "setting": "small satellite deployment and night globe",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p27_03": {
+   "setting": "small satellite deployment and night globe",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_iss059e104771": {
+   "setting": "small satellite deployment and night globe",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p27_map": {
+   "setting": "small satellite deployment and night globe",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "map",
+   "tone": "cool"
+  },
+  "v5_p28_01": {
+   "setting": "Starship stand on the Texas shore",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p28_02": {
+   "setting": "Starship stand on the Texas shore",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p28_03": {
+   "setting": "Starship stand on the Texas shore",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p28_04": {
+   "setting": "Starship stand on the Texas shore",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p28_05": {
+   "setting": "Starship stand on the Texas shore",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p28_chart": {
+   "setting": "Starship stand on the Texas shore",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p29_01": {
+   "setting": "playground seesaw and a second toy rocket",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p29_02": {
+   "setting": "playground seesaw and a second toy rocket",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p29_03": {
+   "setting": "playground seesaw and a second toy rocket",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p29_04": {
+   "setting": "playground seesaw and a second toy rocket",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p29_chart": {
+   "setting": "playground seesaw and a second toy rocket",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p30_01": {
+   "setting": "printing press hall",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p30_02": {
+   "setting": "printing press hall",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p30_03": {
+   "setting": "printing press hall",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p30_04": {
+   "setting": "printing press hall",
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p30_document": {
+   "setting": "printing press hall",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "document",
+   "tone": "cool"
+  },
+  "v5_p31_02": {
+   "setting": "two rivers meeting in a canyon",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p31_03": {
+   "setting": "two rivers meeting in a canyon",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p31_01": {
+   "setting": "two rivers meeting in a canyon",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p31_04": {
+   "setting": "two rivers meeting in a canyon",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_musk2": {
+   "setting": "two rivers meeting in a canyon",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm"
+  },
+  "v5_p32_02": {
+   "setting": "stonemasons building an arch",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p32_01": {
+   "setting": "stonemasons building an arch",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p32_03": {
+   "setting": "stonemasons building an arch",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p32_04": {
+   "setting": "stonemasons building an arch",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p33_01": {
+   "setting": "hot air balloon field",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p33_02": {
+   "setting": "hot air balloon field",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p33_03": {
+   "setting": "hot air balloon field",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p33_04": {
+   "setting": "hot air balloon field",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p33_05": {
+   "setting": "hot air balloon field",
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p33_chart": {
+   "setting": "hot air balloon field",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p34_02": {
+   "setting": "night subway phones",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p34_01": {
+   "setting": "night subway phones",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p34_03": {
+   "setting": "night subway phones",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p34_04": {
+   "setting": "night subway phones",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p34_05": {
+   "setting": "night subway phones",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p34_chart": {
+   "setting": "night subway phones",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p35_01": {
+   "setting": "New York exchange street",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p35_02": {
+   "setting": "New York exchange street",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p35_03": {
+   "setting": "New York exchange street",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p35_04": {
+   "setting": "New York exchange street",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p35_05": {
+   "setting": "New York exchange street",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p35_chart": {
+   "setting": "New York exchange street",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p36_01": {
+   "setting": "launch pad valve manifold",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p36_02": {
+   "setting": "launch pad valve manifold",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p36_03": {
+   "setting": "launch pad valve manifold",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p36_04": {
+   "setting": "launch pad valve manifold",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p37_01": {
+   "setting": "grain elevator filling",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p37_02": {
+   "setting": "grain elevator filling",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p37_03": {
+   "setting": "grain elevator filling",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p37_04": {
+   "setting": "grain elevator filling",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p37_05": {
+   "setting": "grain elevator filling",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p37_chart": {
+   "setting": "grain elevator filling",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5g_p37_document": {
+   "setting": "grain elevator filling",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "document",
+   "tone": "warm"
+  },
+  "v5_p38_01": {
+   "setting": "desert logistics park at blue hour",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p38_02": {
+   "setting": "desert logistics park at blue hour",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p38_03": {
+   "setting": "desert logistics park at blue hour",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p38_04": {
+   "setting": "desert logistics park at blue hour",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p38_chart": {
+   "setting": "desert logistics park at blue hour",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p39_01": {
+   "setting": "fibre patch room and coder at dusk",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p39_02": {
+   "setting": "fibre patch room and coder at dusk",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p39_03": {
+   "setting": "fibre patch room and coder at dusk",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p39_04": {
+   "setting": "fibre patch room and coder at dusk",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p39_05": {
+   "setting": "fibre patch room and coder at dusk",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p39_06": {
+   "setting": "fibre patch room and coder at dusk",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p40_01": {
+   "setting": "town square market scale",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p40_02": {
+   "setting": "town square market scale",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p40_03": {
+   "setting": "town square market scale",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p40_04": {
+   "setting": "town square market scale",
+   "framing": "close",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p40_05": {
+   "setting": "town square market scale",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p40_chart": {
+   "setting": "town square market scale",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p41_01": {
+   "setting": "construction sites in one day",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p41_02": {
+   "setting": "construction sites in one day",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p41_03": {
+   "setting": "construction sites in one day",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p41_04": {
+   "setting": "construction sites in one day",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p41_05": {
+   "setting": "construction sites in one day",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p42_01": {
+   "setting": "brewery copper vats",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p42_02": {
+   "setting": "brewery copper vats",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p42_03": {
+   "setting": "brewery copper vats",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p42_04": {
+   "setting": "brewery copper vats",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p42_05": {
+   "setting": "brewery copper vats",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p42_chart": {
+   "setting": "brewery copper vats",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p43_01": {
+   "setting": "desert hourglass",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p43_02": {
+   "setting": "desert hourglass",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p43_03": {
+   "setting": "desert hourglass",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p43_04": {
+   "setting": "desert hourglass",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p44_01": {
+   "setting": "mill race water wheels",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p44_02": {
+   "setting": "mill race water wheels",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p44_03": {
+   "setting": "mill race water wheels",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p44_04": {
+   "setting": "mill race water wheels",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p44_chart": {
+   "setting": "mill race water wheels",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p45_02": {
+   "setting": "lake speedboat race",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p45_01": {
+   "setting": "lake speedboat race",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p45_03": {
+   "setting": "lake speedboat race",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p45_04": {
+   "setting": "lake speedboat race",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p45_chart": {
+   "setting": "lake speedboat race",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p46_01": {
+   "setting": "restaurant pass of waiting orders",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p46_02": {
+   "setting": "restaurant pass of waiting orders",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p46_03": {
+   "setting": "restaurant pass of waiting orders",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p46_04": {
+   "setting": "restaurant pass of waiting orders",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p46_05": {
+   "setting": "restaurant pass of waiting orders",
+   "framing": "close",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p46_chart": {
+   "setting": "restaurant pass of waiting orders",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p47_02": {
+   "setting": "orbital flight releasing satellites",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p47_01": {
+   "setting": "orbital flight releasing satellites",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p47_03": {
+   "setting": "orbital flight releasing satellites",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p47_04": {
+   "setting": "orbital flight releasing satellites",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_iss065e027390": {
+   "setting": "Louisiana coast and marsh",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "map",
+   "tone": "cool"
+  },
+  "nasa_iss070e129384": {
+   "setting": "Louisiana coast and marsh",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "map",
+   "tone": "cool"
+  },
+  "v5_p48_03": {
+   "setting": "Louisiana coast and marsh",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p48_04": {
+   "setting": "Louisiana coast and marsh",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p48_05": {
+   "setting": "Louisiana coast and marsh",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p48_06": {
+   "setting": "Louisiana coast and marsh",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p48_map": {
+   "setting": "Louisiana coast and marsh",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "map",
+   "tone": "cool"
+  },
+  "v5_p49_01": {
+   "setting": "chip plant and power lines",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p49_02": {
+   "setting": "chip plant and power lines",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p49_03": {
+   "setting": "chip plant and power lines",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p49_04": {
+   "setting": "chip plant and power lines",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p49_05": {
+   "setting": "chip plant and power lines",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p49_06": {
+   "setting": "chip plant and power lines",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_musk3": {
+   "setting": "chip plant and power lines",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm"
+  },
+  "v5_p49_08": {
+   "setting": "chip plant and power lines",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p49_09": {
+   "setting": "chip plant and power lines",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p49_10": {
+   "setting": "chip plant and power lines",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p49_11": {
+   "setting": "chip plant and power lines",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p49_12": {
+   "setting": "chip plant and power lines",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p49_chart": {
+   "setting": "chip plant and power lines",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p50_01": {
+   "setting": "greenhouse first fruit",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p50_02": {
+   "setting": "greenhouse first fruit",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p50_03": {
+   "setting": "greenhouse first fruit",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p50_04": {
+   "setting": "greenhouse first fruit",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p50_chart": {
+   "setting": "greenhouse first fruit",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p51_01": {
+   "setting": "suspension bridge main cable",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p51_02": {
+   "setting": "suspension bridge main cable",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_iss063e025381": {
+   "setting": "suspension bridge main cable",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p51_04": {
+   "setting": "suspension bridge main cable",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p51_chart": {
+   "setting": "suspension bridge main cable",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_musk4": {
+   "setting": "voting marbles and chess pieces",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm"
+  },
+  "v5_p52_02": {
+   "setting": "voting marbles and chess pieces",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p52_03": {
+   "setting": "voting marbles and chess pieces",
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p52_04": {
+   "setting": "voting marbles and chess pieces",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p53_01": {
+   "setting": "foggy mountain chairlift",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p53_02": {
+   "setting": "foggy mountain chairlift",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p53_03": {
+   "setting": "foggy mountain chairlift",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p53_04": {
+   "setting": "foggy mountain chairlift",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p53_05": {
+   "setting": "foggy mountain chairlift",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p53_chart": {
+   "setting": "foggy mountain chairlift",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p54_02": {
+   "setting": "electric car assembly line",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p54_01": {
+   "setting": "electric car assembly line",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p54_03": {
+   "setting": "electric car assembly line",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p54_04": {
+   "setting": "electric car assembly line",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_musk5": {
+   "setting": "electric car assembly line",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm"
+  },
+  "v5_p55_01": {
+   "setting": "two ferries parting",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p55_02": {
+   "setting": "two ferries parting",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p55_03": {
+   "setting": "two ferries parting",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p55_04": {
+   "setting": "two ferries parting",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p56_01": {
+   "setting": "two shutters in a whitewashed wall",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p56_02": {
+   "setting": "two shutters in a whitewashed wall",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p56_03": {
+   "setting": "two shutters in a whitewashed wall",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p56_04": {
+   "setting": "two shutters in a whitewashed wall",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p57_01": {
+   "setting": "relay race on a red track",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p57_02": {
+   "setting": "relay race on a red track",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_ksc_20180206_ph_kls02_0042": {
+   "setting": "relay race on a red track",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_iss067e014471": {
+   "setting": "relay race on a red track",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_ksc_20230314_ph_kno07_0013": {
+   "setting": "relay race on a red track",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p57_06": {
+   "setting": "relay race on a red track",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p57_07": {
+   "setting": "relay race on a red track",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p57_chart": {
+   "setting": "relay race on a red track",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5_p58_01": {
+   "setting": "lighthouse at dusk",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p58_02": {
+   "setting": "lighthouse at dusk",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_iss067e302248": {
+   "setting": "lighthouse at dusk",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_musk6": {
+   "setting": "old city gate and padlock",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm"
+  },
+  "v5_p59_02": {
+   "setting": "old city gate and padlock",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p59_03": {
+   "setting": "old city gate and padlock",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p59_04": {
+   "setting": "old city gate and padlock",
+   "framing": "close",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p60_01": {
+   "setting": "radio mast on a red mesa",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p60_02": {
+   "setting": "radio mast on a red mesa",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p60_03": {
+   "setting": "radio mast on a red mesa",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p60_04": {
+   "setting": "radio mast on a red mesa",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p60_map": {
+   "setting": "radio mast on a red mesa",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "map",
+   "tone": "cool"
+  },
+  "v5_p61_01": {
+   "setting": "city rooftops at dawn",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_p61_02": {
+   "setting": "city rooftops at dawn",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "nasa_iss023e058455": {
+   "setting": "city rooftops at dawn",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5_p61_04": {
+   "setting": "city rooftops at dawn",
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p61_document": {
+   "setting": "city rooftops at dawn",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "document",
+   "tone": "cool"
+  },
+  "v5g_p61_chart": {
+   "setting": "city rooftops at dawn",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm"
+  }
+ },
+ "numbers": {
+  "0": "19.6 billion dollars; 14.6 billion of sales",
+  "1": "March 2006, about 30 seconds",
+  "4": "three businesses",
+  "5": "one in eight; more than a third; about half",
+  "6": "14 March 2002",
+  "7": "August 2002",
+  "8": "March 2006 pin on Kwajalein",
+  "9": "278 million dollars; 18 August",
+  "11": "over half: stacks to scale",
+  "12": "quote",
+  "13": "about 300 kilometres",
+  "14": "28 September 2008, fourth try",
+  "17": "1.6 billion dollars; 12 cargo flights",
+  "19": "4 June 2010; 25 May 2012",
+  "20": "December 2015",
+  "21": "34 reflights as tally marks",
+  "22": "2019",
+  "23": "2020, within three years",
+  "24": "about 10.3 million subscribers",
+  "25": "3.9 billion (2023) to 11.4 billion (2025)",
+  "26": "profit 4.4 billion beside all rocket sales",
+  "27": "over 80 per cent of mass to orbit",
+  "28": "3 billion dollars; close to three quarters",
+  "29": "4.4 billion profit against 657 million loss",
+  "30": "June 2026",
+  "31": "2 February 2026",
+  "33": "about 34 per cent a year; 4.9 billion net loss",
+  "34": "6.4 billion loss against Starlink's 4.4",
+  "35": "85.7 billion dollars; about 4.6 years of sales",
+  "37": "about 100 billion; 25 billion of bonds",
+  "38": "2.6 times; about 75 per cent from AI",
+  "39": "1.25 billion a month; about 15 billion a year",
+  "40": "705 million dollars",
+  "42": "19.6 billion against 9.6; about 10 billion short",
+  "43": "the pile fell by about as much",
+  "44": "2.18, 0.91, 0.29 per dollar of sales",
+  "45": "27.1 billion; building more than tripled",
+  "46": "28.4 to 63 billion; about two thirds",
+  "47": "26 satellites",
+  "48": "2029",
+  "49": "1.7 gigawatts; 51.3 billion; 16.8 billion; 2028",
+  "50": "operating profit about double",
+  "51": "34.5 per cent, about a third",
+  "52": "about 82 per cent of votes",
+  "53": "35 against 44 launches",
+  "54": "20 October 2026",
+  "55": "7 December 2026; quote",
+  "59": "12 June 2027",
+  "60": "2027, two purchases of airwaves"
+ }
+}
