@@ -4,3 +4,10 @@
 4. For the next stage: chapter times come from the narration; check them after the render. The end card should come in at 15:23. 74 ledger rows go stale on 15 Jan 2027. Title, thumbnails and description wait for Albert. Boxes with evidence, for the showrunner to tick or not: titles 85+, description lines, tags and hashtags, pinned comment and A/B pairs. Not ready: thumbnails box (its wording asks for a caricature), chapters, upload extras, Albert's approval.
 5. Definition of done met: no: no film yet, so chapter times and the end card cannot be confirmed; Albert has not approved.
 6. Suggestion: NEW: publish_prep.py should read `ai_disclosure` and print the realistic-pictures wording, without "copies no real person" until RIGHTS question 1 is answered (evidence: its block for v5, 28 Dec 2026).
+
+## Update after the final pictures (28 Dec 2026, branch video/spacex-v5-build f534dadf merged)
+- Description: credits now only for the 69 NASA photos and the map the film uses, full names confirmed on NASA's own records; wording narrowed to what the film says (who has paid, milestone by milestone, first nine months of 2026, the 2003 hearing not called SpaceX's money); the Apollo source line corrected; the Louisiana source added. Titles, chapter times, captions and pinned comment still fit.
+- archive_sources: 13 FAIL, all for photos in sources.yaml that the final film does not use. Clear them by taking the unused rows out of visuals/sources.yaml (art-director), not by crediting them.
+- sources.yaml still has the three short names; the full ones are in research/licences/2026-12-28_lookups.md.
+- The final film draws no end card (safety_check WARN): see UPLOAD.md for where the end screen can go.
+- RIGHTS rows 17 and 18 are proposals.

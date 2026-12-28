@@ -1,5 +1,5 @@
 """Thumbnail A, the lead (28 Dec 2026: Albert, "I like masks profit engine"), for title A ("How SpaceX Makes Money in 2026"): the painted Musk (v5_musk5, used in p54.1) on its own blue canvas, with the
-satellite dish (v5_p04_02, used in p04.1). Words: MUSK'S PROFIT ENGINE. True to the film: Starlink's internet is the part with the profit
+satellite dish (v5_p04_02, not in the final film; p34.2 has a similar one). Words: MUSK'S PROFIT ENGINE. True to the film: Starlink's internet is the part with the profit
 ("Only Starlink was paying its own running costs", nine months of 2026, p40). usage: SPACEX_V5_PICS=<backgrounds> python3 make_thumbnail.py"""
 from thumb_common import *
 im = vivid(pic('v5_musk5.jpg', (190, 10, 1630, 820), (W, H)), 1.2, 1.08, 1.05)

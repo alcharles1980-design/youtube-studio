@@ -9,6 +9,6 @@ PASS  brief.md says what this video adds that others do not ("Original angle")
 PASS  no accusation-type words (fraud, convicted, alleged, investigation, lawsuit, violation ...) in the narration
 PASS  metadata.json made_for_kids is false
 PASS  captions.srt made
-WARN  end card on screen 6.1 s (YouTube's end screen uses the last 5-20 s; our aim of 15-20 s is proposed, not yet a rule: channel/GROWTH.md section 4)
+WARN  end card not measured: visuals/SCENES.yaml does not say when one is drawn; watch the last 20 s of the film
 
 0 FAIL, 1 WARN  (answer every WARN in status.md; then the fresh-agent compliance review)

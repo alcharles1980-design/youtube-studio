@@ -38,11 +38,12 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 | | Words | Shown with / lint | Picture | File |
 |---|---|---|---|---|
 | B, the test | MUSK'S / AI BILL | title B, no repeat | painted Musk v5_musk4 (p52.1), data-centre racks v5r_p05_03 (p05.2) | thumbnail/thumbnail-b.png |
-| A, the lead | MUSK'S / PROFIT ENGINE | title A, no repeat | painted Musk v5_musk5 (p54.1), satellite dish v5_p04_02 (p04.1) | thumbnail/thumbnail.png |
+| A, the lead | MUSK'S / PROFIT ENGINE | title A, no repeat | painted Musk v5_musk5 (p54.1), satellite dish v5_p04_02 (no longer in the film, see below) | thumbnail/thumbnail.png |
 - True to the film: B, "The biggest bill, though, is for AI" (p49) and "AI took most of the building money" (p44). A, "Only Starlink was paying its own running costs" (p40, nine months of 2026).
 - No dollar figure beside Musk's name: the money is SpaceX's.
 - **Rule clash, his later words followed:** PACKAGING section 2, RULES R6 and the status.md box ask for a drawn caricature, the cartoon Analyst and the white layout with a yellow bar. V5_NOTES.md (21, 23 and 27 Dec) asks for realistic, not cartoon, no repeated white, yellow and red card, and approved the painted Musk style. So: paintings, realistic pictures, no Analyst, no card, no logo of anyone's, ours included.
 - The lead was polished after he saw it: a larger headline and a slightly smaller dish; same words, portrait and colours. The version he saw: thumbnail/seen/profit_engine_seen_by_albert_2026-12-28.png.
+- **Lead thumbnail and the film:** this exact dish picture is no longer in the film. The film shows Starlink's dish as a flat white panel (p04.1) and has a similar round white dish at p34.2. The dish stands for satellite internet; Albert liked the picture, so it was not changed. His call.
 - Made locally with Pillow and OpenCV, $0. Rebuild: SPACEX_V5_PICS=<backgrounds folder> python3 thumbnail/make_thumbnail.py (and _b).
 - Checked at 320 px: [x] words readable [x] Musk recognisable [x] nothing that matters under the timestamp [x] no lettering in the pictures
 

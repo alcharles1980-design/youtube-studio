@@ -5,7 +5,7 @@ PASS  thumbnail B: 1280x720, 1257 KB (needs 1280x720, under 2 MB)
 PASS  thumbnail B "MUSK'S AI BILL" shown with title b "SpaceX Spent $19.6 Billion in 3 Months. Who Pays?": no repeat beyond the name, 2-4 words
 PASS  title B score 98/100
 PASS  title score 100/100 (title.py; aim 85+)
-PASS  description opening: 281 characters before "...more"
+PASS  description opening: 299 characters before "...more"
 PASS  description has "Not investment advice"
 PASS  description has "synthetic voice"
 PASS  search "how does spacex make money": 4/4 key words in the title or first two lines
