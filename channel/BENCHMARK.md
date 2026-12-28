@@ -68,3 +68,8 @@ passes (P27 in `channel/SCRIPT_FLAWS.md`). The opening-pace row above is now mea
 - Length: "11-17 min (CONTENT_GUIDE)" in the table has no saved word of Albert's behind it; see `channel/AGENT_STANDARDS.md` section 5.
 - Pace: "25+ in the first 45 s" is a rate of 25 a minute as `pace_check.py` measures it (see the correction under `channel/QUALITY_STANDARD.md` item 7); the pilot fails the newer 4 s gap rule, and the band is Albert's to set.
 - Jargon, plain: LUFS is a loudness unit; dBTP is the highest peak in the sound.
+
+## Added 28 Dec 2026: what the next first cut is also measured against
+- Text and flow: the NVIDIA video v2 (Albert: "much better"); in the minute 2:00 to 3:00 nearly every scene has a headline and building text, and one hard cut (measured 28 Dec 2026).
+- Look: SpaceX v5, scenes of one thought with a headline that stays; every picture shows what is being said and carries text tied to the spoken word; soft transitions, no flashing; realistic, vivid, each picture once (Albert, 28 Dec 2026); RULES R1 first line, SCRIPT_FLAWS P28, P29, P30.
+- Voice: SpaceX v5 "raw take A" (his choice, 28 Dec 2026 01:04 ET): varied pitch, pace and tone, close and clear, the engine take unprocessed, no breath before a word; Albert hears a minute of any new voice first (Albert, 28 Dec 2026); SCRIPT_FLAWS V15, V16, V17.

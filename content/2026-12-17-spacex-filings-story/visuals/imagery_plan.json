@@ -20,8 +20,8 @@
     "type": "card",
     "text": "THREE MONTHS TO SEPTEMBER 2026"
    },
-   "number_style": "T",
-   "text_until": 2.5
+   "text_until": 2.5,
+   "number_style": "L"
   },
   {
    "p": 0,
@@ -71,8 +71,8 @@
    "layout": "chart",
    "number": true,
    "text": "$19.6 BILLION SPENT",
-   "number_style": "T",
-   "text_until": 6.06
+   "text_until": 6.06,
+   "number_style": "B"
   },
   {
    "p": 0,
@@ -154,8 +154,8 @@
    "layout": "full-bleed photo",
    "number": true,
    "text": "SALES $14.6 BILLION",
-   "number_style": "T",
-   "text_until": 12.08
+   "text_until": 12.08,
+   "number_style": "C"
   },
   {
    "p": 0,
@@ -245,8 +245,8 @@
     "type": "card",
     "text": "MARCH 2006"
    },
-   "number_style": "T",
-   "text_until": 17.93
+   "text_until": 17.93,
+   "number_style": "T"
   },
   {
    "p": 1,
@@ -272,7 +272,7 @@
    "chapter": "Hook",
    "words": "its first rocket",
    "images": [
-    "v5_p8c_pad"
+    "v5p_p01_20"
    ],
    "motion": "still",
    "static_ok": true,
@@ -288,7 +288,7 @@
    "chapter": "Hook",
    "words": "had failed",
    "images": [
-    "v5_p8a_launch"
+    "v5p_p01_21"
    ],
    "motion": "still",
    "static_ok": true,
@@ -315,9 +315,9 @@
     "type": "card",
     "text": "ABOUT 30 SECONDS"
    },
-   "over": "v5_p8a_launch",
-   "number_style": "T",
-   "text_until": 22.42
+   "over": "v5p_p01_21",
+   "text_until": 22.42,
+   "number_style": "U"
   },
   {
    "p": 1,
@@ -370,8 +370,8 @@
     "type": "document",
     "text": "NASA SP-2014-617: COMMERCIAL ORBITAL TRANSPORTATION SERVICES"
    },
-   "number_style": "T",
-   "text_until": 25.73
+   "text_until": 25.73,
+   "number_style": "O"
   },
   {
    "p": 2,
@@ -605,8 +605,8 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T",
-   "text_until": 45.56
+   "text_until": 45.56,
+   "number_style": "P"
   },
   {
    "p": 5,
@@ -624,8 +624,8 @@
    "layout": "chart",
    "number": true,
    "text": "SALES, JULY TO SEPTEMBER 2026",
-   "number_style": "T",
-   "text_until": 47.43
+   "text_until": 47.43,
+   "number_style": "S"
   },
   {
    "p": 5,
@@ -889,8 +889,8 @@
     "text": "14 MARCH 2002"
    },
    "over": "v5_p6b_coast",
-   "number_style": "T",
-   "text_until": 69.55
+   "text_until": 69.55,
+   "number_style": "L"
   },
   {
    "p": 6,
@@ -1009,7 +1009,7 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "there was private money,",
    "images": [
-    "v5p_p07_01"
+    "v5p_p07_20"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1025,11 +1025,13 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "some of it Musk's own.",
    "images": [
-    "v5p_p07_02"
+    "v5_musk7"
    ],
    "motion": "still",
    "static_ok": true,
-   "real_subjects": [],
+   "real_subjects": [
+    "Elon Musk"
+   ],
    "layout": "full-bleed photo",
    "number": false
   },
@@ -1052,9 +1054,9 @@
     "type": "card",
     "text": "AUGUST 2002"
    },
-   "over": "v5p_p07_02",
-   "number_style": "T",
-   "text_until": 82.69
+   "over": "v5_musk7",
+   "text_until": 82.69,
+   "number_style": "O"
   },
   {
    "p": 7,
@@ -1117,7 +1119,7 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "from investors",
    "images": [
-    "v5p_p07_04"
+    "v5p_p07_01"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1149,7 +1151,7 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "Its first rocket was Falcon 1,",
    "images": [
-    "v5p_p08_01"
+    "v5p_p08_20"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1165,7 +1167,7 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "the one that failed in March 2006.",
    "images": [
-    "v5_p08_02"
+    "v5p_p08_21"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1213,23 +1215,24 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "had been caused by a fuel leak.",
    "images": [
-    "v5_p08_04"
+    "v5_p08_01"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
    "layout": "full-bleed photo",
-   "number": false
+   "number": false,
+   "text": "FUEL LEAK"
   },
   {
    "p": 9,
    "j": 0,
    "t0": 98.42,
-   "dur": 1.95,
+   "dur": 2.8,
    "chapter": "Chapter 1: Paid step by step",
-   "words": "Later that year, on 18 August,",
+   "words": "Later that year, on 18 August, NASA signed",
    "images": [
-    "v5p_p09_01"
+    "v5p_p09_02"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1240,18 +1243,24 @@
   {
    "p": 9,
    "j": 1,
-   "t0": 100.37,
-   "dur": 2.63,
+   "t0": 101.22,
+   "dur": 1.78,
    "chapter": "Chapter 1: Paid step by step",
-   "words": "NASA signed an agreement with SpaceX",
+   "words": "an agreement with SpaceX",
    "images": [
-    "v5p_p09_02"
+    "v5g_p09_c01"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "document-zoom",
+   "number": true,
+   "graphic": {
+    "type": "document",
+    "text": "NASA AND SPACEX: SPACE ACT AGREEMENT, 18 AUGUST 2006"
+   },
+   "text_until": 103.72,
+   "number_style": "L"
   },
   {
    "p": 9,
@@ -1269,8 +1278,8 @@
    "layout": "full-bleed photo",
    "number": true,
    "text": "$278 MILLION",
-   "number_style": "T",
-   "text_until": 105.5
+   "text_until": 105.5,
+   "number_style": "C"
   },
   {
    "p": 9,
@@ -1280,7 +1289,7 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "This was meant to help",
    "images": [
-    "v5_p9b_clean_room"
+    "nasa_ksc_2012_2515"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1296,7 +1305,7 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "SpaceX develop",
    "images": [
-    "v5_p9c_test_stand"
+    "nasa_ksc_2012_2517"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1328,7 +1337,7 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "of carrying cargo into orbit.",
    "images": [
-    "v5_p09_04"
+    "nasa_iss067e266393"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1486,8 +1495,8 @@
    "layout": "chart",
    "number": true,
    "text": "OVER HALF",
-   "number_style": "T",
-   "text_until": 130.51
+   "text_until": 130.51,
+   "number_style": "G"
   },
   {
    "p": 11,
@@ -1576,8 +1585,8 @@
     "type": "document",
     "text": "NASA SP-2014-617, CHAPTER 5: INTERVIEW, 15 JAN 2013"
    },
-   "number_style": "T",
-   "text_until": 139.49
+   "text_until": 139.49,
+   "number_style": "T"
   },
   {
    "p": 12,
@@ -1752,9 +1761,9 @@
    "p": 13,
    "j": 0,
    "t0": 157.08,
-   "dur": 2.54,
+   "dur": 4.32,
    "chapter": "Chapter 1: Paid step by step",
-   "words": "Meanwhile the rockets kept failing.",
+   "words": "Meanwhile the rockets kept failing. A second try, in March 2007,",
    "images": [
     "v5g_p13_chart"
    ],
@@ -1763,27 +1772,11 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T"
+   "number_style": "B"
   },
   {
    "p": 13,
    "j": 1,
-   "t0": 159.62,
-   "dur": 1.78,
-   "chapter": "Chapter 1: Paid step by step",
-   "words": "A second try, in March 2007,",
-   "images": [
-    "v5_p13_02"
-   ],
-   "motion": "still",
-   "static_ok": true,
-   "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
-  },
-  {
-   "p": 13,
-   "j": 2,
    "t0": 161.4,
    "dur": 2.29,
    "chapter": "Chapter 1: Paid step by step",
@@ -1797,12 +1790,12 @@
    "layout": "full-bleed photo",
    "number": true,
    "text": "ABOUT 300 KM",
-   "number_style": "T",
-   "text_until": 163.9
+   "text_until": 163.9,
+   "number_style": "U"
   },
   {
    "p": 13,
-   "j": 3,
+   "j": 2,
    "t0": 163.69,
    "dur": 1.61,
    "chapter": "Chapter 1: Paid step by step",
@@ -1818,7 +1811,7 @@
   },
   {
    "p": 13,
-   "j": 4,
+   "j": 3,
    "t0": 165.3,
    "dur": 2.29,
    "chapter": "Chapter 1: Paid step by step",
@@ -1857,13 +1850,19 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "On 28 September 2008, Falcon 1",
    "images": [
-    "v5_p14_04"
+    "v5g_p14_c01"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": true,
+   "graphic": {
+    "type": "card",
+    "text": "28 SEPTEMBER 2008"
+   },
+   "text_until": 171.79,
+   "number_style": "O"
   },
   {
    "p": 14,
@@ -1925,7 +1924,7 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "of a privately developed and operated",
    "images": [
-    "v5_p15_02"
+    "v5p_p15_20"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1941,13 +1940,18 @@
    "chapter": "Chapter 1: Paid step by step",
    "words": "liquid-fuelled rocket.",
    "images": [
-    "v5p_p15_01"
+    "v5g_p15_c02"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "LIQUID-FUELLED"
+   },
+   "over": "v5p_p15_20"
   },
   {
    "p": 16,
@@ -1973,7 +1977,7 @@
    "chapter": "Chapter 2: A customer, then a rocket that comes back",
    "words": "anyone's wages, though.",
    "images": [
-    "v5_p16_03"
+    "nasa_ksc_2012_2509"
    ],
    "motion": "still",
    "static_ok": true,
@@ -1989,7 +1993,7 @@
    "chapter": "Chapter 2: A customer, then a rocket that comes back",
    "words": "Regular work does,",
    "images": [
-    "v5r_p16_04"
+    "nasa_iss073e0071511"
    ],
    "motion": "still",
    "static_ok": true,
@@ -2016,7 +2020,7 @@
     "type": "card",
     "text": "A FEW MONTHS LATER"
    },
-   "over": "v5r_p16_04"
+   "over": "nasa_iss073e0071511"
   },
   {
    "p": 16,
@@ -2054,8 +2058,8 @@
     "text": "23 DECEMBER 2008"
    },
    "over": "nasa_ksc_2009_5726",
-   "number_style": "T",
-   "text_until": 191.79
+   "text_until": 191.79,
+   "number_style": "L"
   },
   {
    "p": 17,
@@ -2076,8 +2080,8 @@
     "type": "document",
     "text": "NASA CONTRACT WITH SPACEX: COMMERCIAL RESUPPLY, 23 DECEMBER 2008"
    },
-   "number_style": "T",
-   "text_until": 193.15
+   "text_until": 193.15,
+   "number_style": "T"
   },
   {
    "p": 17,
@@ -2095,8 +2099,8 @@
    "layout": "chart",
    "number": true,
    "text": "$1.6 BILLION",
-   "number_style": "T",
-   "text_until": 195.1
+   "text_until": 195.1,
+   "number_style": "P"
   },
   {
    "p": 17,
@@ -2114,8 +2118,8 @@
    "layout": "full-bleed photo",
    "number": true,
    "text": "12 CARGO FLIGHTS",
-   "number_style": "T",
-   "text_until": 196.88
+   "text_until": 196.88,
+   "number_style": "U"
   },
   {
    "p": 17,
@@ -2169,8 +2173,8 @@
     "text": "2006: PAID PER MILESTONE"
    },
    "over": "nasa_iss074e0723944",
-   "number_style": "T",
-   "text_until": 202.22
+   "text_until": 202.22,
+   "number_style": "O"
   },
   {
    "p": 18,
@@ -2188,8 +2192,8 @@
    "layout": "full-bleed photo",
    "number": true,
    "text": "2008: PAID PER DELIVERY",
-   "number_style": "T",
-   "text_until": 204.43
+   "text_until": 204.43,
+   "number_style": "L"
   },
   {
    "p": 18,
@@ -2303,8 +2307,8 @@
    "layout": "full-bleed photo",
    "number": true,
    "text": "FALCON 9",
-   "number_style": "T",
-   "text_until": 215.87
+   "text_until": 215.87,
+   "number_style": "C"
   },
   {
    "p": 19,
@@ -2427,7 +2431,7 @@
    "chapter": "Chapter 2: A customer, then a rocket that comes back",
    "words": "and bring cargo back.",
    "images": [
-    "nasa_ksc_2013_4503"
+    "nasa_ksc_20210502_ph_jbp01_0001"
    ],
    "motion": "still",
    "static_ok": true,
@@ -2454,9 +2458,9 @@
     "type": "card",
     "text": "DECEMBER 2015"
    },
-   "over": "nasa_ksc_2013_4503",
-   "number_style": "T",
-   "text_until": 229.94
+   "over": "nasa_ksc_20210502_ph_jbp01_0001",
+   "text_until": 229.94,
+   "number_style": "T"
   },
   {
    "p": 20,
@@ -2648,8 +2652,8 @@
     "text": "AS OF MARCH 2026"
    },
    "over": "nasa_ksc_20171215_ph_kls01_0093",
-   "number_style": "T",
-   "text_until": 250.97
+   "text_until": 250.97,
+   "number_style": "O"
   },
   {
    "p": 21,
@@ -2667,8 +2671,8 @@
    "layout": "chart",
    "number": true,
    "text": "34 TIMES",
-   "number_style": "T",
-   "text_until": 252.07
+   "text_until": 252.07,
+   "number_style": "S"
   },
   {
    "p": 22,
@@ -2694,7 +2698,7 @@
    "chapter": "Chapter 3: The dish pays",
    "words": "still needs something to carry.",
    "images": [
-    "nasa_ksc_20211116_ph_egw01_0004"
+    "nasa_ksc_20250118_ph_anv01_0083"
    ],
    "motion": "still",
    "static_ok": true,
@@ -2721,9 +2725,9 @@
     "type": "card",
     "text": "2019"
    },
-   "over": "nasa_ksc_20211116_ph_egw01_0004",
-   "number_style": "T",
-   "text_until": 258.51
+   "over": "nasa_ksc_20250118_ph_anv01_0083",
+   "text_until": 258.51,
+   "number_style": "L"
   },
   {
    "p": 22,
@@ -2825,8 +2829,8 @@
     "text": "2020: CUSTOMER SERVICE ON"
    },
    "over": "v5r_p25_01",
-   "number_style": "T",
-   "text_until": 268.34
+   "text_until": 268.34,
+   "number_style": "T"
   },
   {
    "p": 23,
@@ -2912,8 +2916,8 @@
     "text": "ABOUT 10.3 MILLION SUBSCRIBERS, 31 MARCH 2026"
    },
    "over": "v5r_p25_03",
-   "number_style": "T",
-   "text_until": 280.3
+   "text_until": 280.3,
+   "number_style": "O"
   },
   {
    "p": 24,
@@ -2955,13 +2959,18 @@
    "chapter": "Chapter 3: The dish pays",
    "words": "brings money in every month.",
    "images": [
-    "v5p_p24_02"
+    "v5g_p24_c02"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "EVERY MONTH"
+   },
+   "over": "v5p_p24_01"
   },
   {
    "p": 24,
@@ -3067,7 +3076,7 @@
    "chapter": "Chapter 3: The dish pays",
    "words": "through carriers such as T-Mobile.",
    "images": [
-    "v5g_p24_c02"
+    "v5g_p24_c03"
    ],
    "motion": "still",
    "static_ok": true,
@@ -3127,8 +3136,8 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T",
-   "text_until": 302.17
+   "text_until": 302.17,
+   "number_style": "G"
   },
   {
    "p": 25,
@@ -3165,16 +3174,16 @@
     "type": "chart",
     "text": "STARLINK SALES 2025: $11.4 BILLION"
    },
-   "number_style": "T",
-   "text_until": 306.75
+   "text_until": 306.75,
+   "number_style": "B"
   },
   {
    "p": 26,
    "j": 0,
    "t0": 305.77,
-   "dur": 3.14,
+   "dur": 2.46,
    "chapter": "Chapter 3: The dish pays",
-   "words": "After paying its own running costs that year,",
+   "words": "After paying its own running costs",
    "images": [
     "v5g_p26_chart"
    ],
@@ -3183,17 +3192,18 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T"
+   "text_until": 308.27,
+   "number_style": "P"
   },
   {
    "p": 26,
    "j": 1,
-   "t0": 308.91,
-   "dur": 2.2,
+   "t0": 308.23,
+   "dur": 2.88,
    "chapter": "Chapter 3: The dish pays",
-   "words": "Starlink was left with a profit",
+   "words": "that year, Starlink was left with a profit",
    "images": [
-    "v5p_p26_01"
+    "v5r_p26_04"
    ],
    "motion": "still",
    "static_ok": true,
@@ -3220,8 +3230,8 @@
     "type": "chart",
     "text": "STARLINK 2025 OPERATING PROFIT: $4.4 BILLION"
    },
-   "number_style": "T",
-   "text_until": 313.61
+   "text_until": 313.61,
+   "number_style": "S"
   },
   {
    "p": 26,
@@ -3412,7 +3422,7 @@
    "chapter": "Chapter 3: The dish pays",
    "words": "on government space programmes, grew slowly.",
    "images": [
-    "nasa_iss074e0719724"
+    "nasa_ksc_20240523_ph_ilw01_0285"
    ],
    "motion": "still",
    "static_ok": true,
@@ -3468,8 +3478,8 @@
    "layout": "chart",
    "number": true,
    "text": "$3 BILLION",
-   "number_style": "T",
-   "text_until": 343.37
+   "text_until": 343.37,
+   "number_style": "G"
   },
   {
    "p": 28,
@@ -3531,13 +3541,17 @@
    "chapter": "Chapter 3: The dish pays",
    "words": "It had not yet flown",
    "images": [
-    "v5p_p28_01"
+    "v5g_p28_c02"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "chart",
+   "number": false,
+   "graphic": {
+    "type": "chart",
+    "text": "STARSHIP: NOT YET FLOWN FOR REVENUE"
+   }
   },
   {
    "p": 28,
@@ -3547,7 +3561,7 @@
    "chapter": "Chapter 3: The dish pays",
    "words": "a single mission",
    "images": [
-    "v5g_p28_c02"
+    "v5g_p28_c03"
    ],
    "motion": "still",
    "static_ok": true,
@@ -3557,8 +3571,7 @@
    "graphic": {
     "type": "card",
     "text": "NO REVENUE MISSION YET"
-   },
-   "over": "v5p_p28_01"
+   }
   },
   {
    "p": 28,
@@ -3628,7 +3641,7 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T"
+   "number_style": "B"
   },
   {
    "p": 29,
@@ -3698,8 +3711,8 @@
     "text": "JUNE 2026"
    },
    "over": "nasa_ksc_2012_2935",
-   "number_style": "T",
-   "text_until": 369.48
+   "text_until": 369.48,
+   "number_style": "L"
   },
   {
    "p": 30,
@@ -3805,8 +3818,8 @@
     "type": "card",
     "text": "2 FEBRUARY 2026"
    },
-   "number_style": "T",
-   "text_until": 381.17
+   "text_until": 381.17,
+   "number_style": "T"
   },
   {
    "p": 31,
@@ -3827,8 +3840,8 @@
     "type": "document",
     "text": "SPACEX ACQUIRES xAI, 2 FEBRUARY 2026"
    },
-   "number_style": "T",
-   "text_until": 382.45
+   "text_until": 382.45,
+   "number_style": "O"
   },
   {
    "p": 31,
@@ -4002,8 +4015,8 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T",
-   "text_until": 403.05
+   "text_until": 403.05,
+   "number_style": "P"
   },
   {
    "p": 33,
@@ -4025,8 +4038,8 @@
     "text": "ABOUT 34% A YEAR"
    },
    "over": "v5g_p33_chart",
-   "number_style": "T",
-   "text_until": 404.4
+   "text_until": 404.4,
+   "number_style": "G"
   },
   {
    "p": 33,
@@ -4111,8 +4124,8 @@
     "type": "chart",
     "text": "2025: RUNNING THE BUSINESS COST MORE THAN IT BROUGHT IN"
    },
-   "number_style": "T",
-   "text_until": 413.22
+   "text_until": 413.22,
+   "number_style": "S"
   },
   {
    "p": 33,
@@ -4182,8 +4195,8 @@
     "text": "$4.9 BILLION MORE"
    },
    "over": "nasa_ksc_20180418_ph_awg01_0011",
-   "number_style": "T",
-   "text_until": 419.15
+   "text_until": 419.15,
+   "number_style": "C"
   },
   {
    "p": 33,
@@ -4193,13 +4206,17 @@
    "chapter": "Chapter 4: A third business, and a share sale",
    "words": "than everything it earned.",
    "images": [
-    "v5p_p33_04"
+    "v5g_p33_c05"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "MORE THAN IT EARNED"
+   }
   },
   {
    "p": 33,
@@ -4318,8 +4335,8 @@
    "layout": "chart",
    "number": true,
    "text": "LOSS $6.4 BILLION",
-   "number_style": "T",
-   "text_until": 434.83
+   "text_until": 434.83,
+   "number_style": "B"
   },
   {
    "p": 34,
@@ -4356,8 +4373,8 @@
     "type": "chart",
     "text": "STARLINK PROFIT $4.4B vs AI LOSS $6.4B"
    },
-   "number_style": "T",
-   "text_until": 438.4
+   "text_until": 438.4,
+   "number_style": "P"
   },
   {
    "p": 34,
@@ -4452,13 +4469,18 @@
    "chapter": "Chapter 4: A third business, and a share sale",
    "words": "When the sale closed",
    "images": [
-    "v5_p35_04"
+    "v5g_p35_c02"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "THE SALE CLOSED"
+   },
+   "over": "v5_p35_03"
   },
   {
    "p": 35,
@@ -4468,7 +4490,7 @@
    "chapter": "Chapter 4: A third business, and a share sale",
    "words": "on 15 June 2026,",
    "images": [
-    "v5g_p35_c02"
+    "v5g_p35_c03"
    ],
    "motion": "still",
    "static_ok": true,
@@ -4479,9 +4501,8 @@
     "type": "card",
     "text": "15 JUNE 2026"
    },
-   "over": "v5_p35_04",
-   "number_style": "T",
-   "text_until": 449.25
+   "text_until": 449.25,
+   "number_style": "L"
   },
   {
    "p": 35,
@@ -4499,8 +4520,8 @@
    "layout": "chart",
    "number": true,
    "text": "$85.7 BILLION",
-   "number_style": "T",
-   "text_until": 450.26
+   "text_until": 450.26,
+   "number_style": "S"
   },
   {
    "p": 35,
@@ -4526,7 +4547,7 @@
    "chapter": "Chapter 4: A third business, and a share sale",
    "words": "That was about 4.6 years of sales,",
    "images": [
-    "v5g_p35_c03"
+    "v5g_p35_c04"
    ],
    "motion": "still",
    "static_ok": true,
@@ -4538,8 +4559,8 @@
     "text": "ABOUT 4.6 YEARS OF SALES"
    },
    "over": "v5p_p35_02",
-   "number_style": "T",
-   "text_until": 454.84
+   "text_until": 454.84,
+   "number_style": "U"
   },
   {
    "p": 35,
@@ -4549,7 +4570,7 @@
    "chapter": "Chapter 4: A third business, and a share sale",
    "words": "at its 2025 pace.",
    "images": [
-    "v5g_p35_c04"
+    "v5g_p35_c05"
    ],
    "motion": "still",
    "static_ok": true,
@@ -4560,8 +4581,8 @@
     "type": "card",
     "text": "AT THE 2025 SALES PACE"
    },
-   "number_style": "T",
-   "text_until": 457.04
+   "text_until": 457.04,
+   "number_style": "T"
   },
   {
    "p": 36,
@@ -4598,8 +4619,8 @@
     "type": "document",
     "text": "PROSPECTUS, JUNE 2026: USE OF PROCEEDS"
    },
-   "number_style": "T",
-   "text_until": 459.16
+   "text_until": 459.16,
+   "number_style": "O"
   },
   {
    "p": 36,
@@ -4755,8 +4776,8 @@
    "layout": "document-zoom",
    "number": true,
    "text": "$25 BILLION OF BONDS",
-   "number_style": "T",
-   "text_until": 473.24
+   "text_until": 473.24,
+   "number_style": "C"
   },
   {
    "p": 37,
@@ -4835,13 +4856,18 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "a stop-gap called a bridge loan.",
    "images": [
-    "v5p_p37_05"
+    "v5g_p37_c03"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "BRIDGE LOAN"
+   },
+   "over": "v5p_p37_04"
   },
   {
    "p": 37,
@@ -4851,7 +4877,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "By the end of June 2026,",
    "images": [
-    "v5g_p37_c03"
+    "v5g_p37_c04"
    ],
    "motion": "still",
    "static_ok": true,
@@ -4862,9 +4888,8 @@
     "type": "card",
     "text": "END OF JUNE 2026"
    },
-   "over": "v5p_p37_05",
-   "number_style": "T",
-   "text_until": 484.77
+   "text_until": 484.77,
+   "number_style": "L"
   },
   {
    "p": 37,
@@ -4898,8 +4923,8 @@
    "layout": "chart",
    "number": true,
    "text": "ABOUT $100 BILLION",
-   "number_style": "T",
-   "text_until": 487.48
+   "text_until": 487.48,
+   "number_style": "G"
   },
   {
    "p": 37,
@@ -4941,7 +4966,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "Where is that pile going?",
    "images": [
-    "v5g_p37_c04"
+    "v5g_p37_c05"
    ],
    "motion": "still",
    "static_ok": true,
@@ -4978,7 +5003,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "its own way yet?",
    "images": [
-    "v5g_p37_c05"
+    "v5g_p37_c06"
    ],
    "motion": "still",
    "static_ok": true,
@@ -5022,8 +5047,8 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T",
-   "text_until": 499.09
+   "text_until": 499.09,
+   "number_style": "B"
   },
   {
    "p": 38,
@@ -5045,8 +5070,8 @@
     "text": "ABOUT 2.6 TIMES"
    },
    "over": "v5g_p38_chart",
-   "number_style": "T",
-   "text_until": 501.47
+   "text_until": 501.47,
+   "number_style": "U"
   },
   {
    "p": 38,
@@ -5104,8 +5129,8 @@
     "type": "chart",
     "text": "ABOUT 75% OF THE JUMP CAME FROM AI"
    },
-   "number_style": "T",
-   "text_until": 505.11
+   "text_until": 505.11,
+   "number_style": "P"
   },
   {
    "p": 38,
@@ -5265,8 +5290,8 @@
     "text": "BOUGHT IN AUGUST 2026"
    },
    "over": "v5r_p39_05",
-   "number_style": "T",
-   "text_until": 521.81
+   "text_until": 521.81,
+   "number_style": "T"
   },
   {
    "p": 39,
@@ -5304,8 +5329,8 @@
     "text": "ANTHROPIC: $1.25 BILLION A MONTH"
    },
    "over": "v5_p39_02",
-   "number_style": "T",
-   "text_until": 525.2
+   "text_until": 525.2,
+   "number_style": "C"
   },
   {
    "p": 39,
@@ -5346,8 +5371,8 @@
     "type": "card",
     "text": "ABOUT $15 BILLION A YEAR"
    },
-   "number_style": "T",
-   "text_until": 528.68
+   "text_until": 528.68,
+   "number_style": "P"
   },
   {
    "p": 39,
@@ -5357,13 +5382,17 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "though after the first three months,",
    "images": [
-    "v5p_p39_02"
+    "v5g_p39_c07"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "AFTER THE FIRST THREE MONTHS"
+   }
   },
   {
    "p": 39,
@@ -5470,8 +5499,8 @@
     "text": "FIRST NINE MONTHS OF 2026"
    },
    "over": "nasa_iss075e0226575",
-   "number_style": "T",
-   "text_until": 543.77
+   "text_until": 543.77,
+   "number_style": "O"
   },
   {
    "p": 40,
@@ -5488,8 +5517,8 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T",
-   "text_until": 546.14
+   "text_until": 546.14,
+   "number_style": "S"
   },
   {
    "p": 40,
@@ -5499,13 +5528,18 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "than the losses",
    "images": [
-    "v5_p40_01"
+    "v5g_p40_c03"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "BIGGER THAN THE LOSSES"
+   },
+   "over": "v5g_p40_chart"
   },
   {
    "p": 40,
@@ -5563,7 +5597,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "of 705 million dollars,",
    "images": [
-    "v5g_p40_c03"
+    "v5g_p40_c04"
    ],
    "motion": "still",
    "static_ok": true,
@@ -5575,8 +5609,8 @@
     "text": "$705 MILLION OPERATING PROFIT"
    },
    "over": "v5p_p40_02",
-   "number_style": "T",
-   "text_until": 554.19
+   "text_until": 554.19,
+   "number_style": "C"
   },
   {
    "p": 40,
@@ -5586,7 +5620,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "before interest and tax.",
    "images": [
-    "v5g_p40_c04"
+    "v5g_p40_c05"
    ],
    "motion": "still",
    "static_ok": true,
@@ -5622,7 +5656,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "was paying its own running costs.",
    "images": [
-    "v5g_p40_c05"
+    "v5g_p40_c06"
    ],
    "motion": "still",
    "static_ok": true,
@@ -5643,13 +5677,17 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "Profit leaves something out,",
    "images": [
-    "v5p_p41_01"
+    "v5g_p41_c01"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "PROFIT LEAVES SOMETHING OUT"
+   }
   },
   {
    "p": 41,
@@ -5691,7 +5729,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "By building, we mean",
    "images": [
-    "v5g_p41_c01"
+    "v5g_p41_c02"
    ],
    "motion": "still",
    "static_ok": true,
@@ -5805,7 +5843,7 @@
    "layout": "chart",
    "number": true,
    "text": "$19.6 BILLION",
-   "number_style": "T"
+   "number_style": "G"
   },
   {
    "p": 42,
@@ -5875,8 +5913,8 @@
     "text": "$9.6 BILLION OF CASH FROM OPERATIONS"
    },
    "over": "v5_p41_04",
-   "number_style": "T",
-   "text_until": 588.1
+   "text_until": 588.1,
+   "number_style": "C"
   },
   {
    "p": 42,
@@ -5918,7 +5956,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "on equipment bought earlier,",
    "images": [
-    "v5r_p07_04"
+    "nasa_ksc_2011_3304"
    ],
    "motion": "still",
    "static_ok": true,
@@ -5998,7 +6036,7 @@
     "type": "card",
     "text": "ABOUT $10 BILLION SHORT"
    },
-   "number_style": "T"
+   "number_style": "P"
   },
   {
    "p": 43,
@@ -6008,7 +6046,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "All the while, the pile was shrinking.",
    "images": [
-    "v5p_p43_01"
+    "v5_p43_01"
    ],
    "motion": "still",
    "static_ok": true,
@@ -6024,13 +6062,18 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "Together, SpaceX's cash",
    "images": [
-    "v5p_p43_02"
+    "v5g_p43_c01"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "CASH AND MONEY LENT"
+   },
+   "over": "v5_p43_01"
   },
   {
    "p": 43,
@@ -6056,7 +6099,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "fell by about as much",
    "images": [
-    "v5g_p43_c01"
+    "v5g_p43_c02"
    ],
    "motion": "still",
    "static_ok": true,
@@ -6116,8 +6159,8 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T",
-   "text_until": 615.82
+   "text_until": 615.82,
+   "number_style": "B"
   },
   {
    "p": 44,
@@ -6171,8 +6214,8 @@
     "text": "AI: $2.18 OF BUILDING PER $1 OF SALES"
    },
    "over": "v5r_p44_01",
-   "number_style": "T",
-   "text_until": 623.11
+   "text_until": 623.11,
+   "number_style": "C"
   },
   {
    "p": 44,
@@ -6210,8 +6253,8 @@
     "text": "ROCKETS: 91 CENTS PER $1"
    },
    "over": "nasa_nhq20260213_admin_0009",
-   "number_style": "T",
-   "text_until": 626.16
+   "text_until": 626.16,
+   "number_style": "P"
   },
   {
    "p": 44,
@@ -6281,8 +6324,8 @@
     "text": "FIRST NINE MONTHS OF 2026"
    },
    "over": "v5p_p45_01",
-   "number_style": "T",
-   "text_until": 633.96
+   "text_until": 633.96,
+   "number_style": "L"
   },
   {
    "p": 45,
@@ -6299,8 +6342,8 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T",
-   "text_until": 636.17
+   "text_until": 636.17,
+   "number_style": "S"
   },
   {
    "p": 45,
@@ -6338,8 +6381,8 @@
     "text": "SALES: $27.1 BILLION"
    },
    "over": "nasa_ksc_20201206_ph_kls01_0004",
-   "number_style": "T",
-   "text_until": 639.05
+   "text_until": 639.05,
+   "number_style": "C"
   },
   {
    "p": 45,
@@ -6503,8 +6546,8 @@
     "text": "END OF 2025"
    },
    "over": "nasa_ksc_20211116_ph_egw01_0001",
-   "number_style": "T",
-   "text_until": 654.73
+   "text_until": 654.73,
+   "number_style": "T"
   },
   {
    "p": 46,
@@ -6522,8 +6565,8 @@
    "layout": "chart",
    "number": true,
    "text": "$28.4 BILLION",
-   "number_style": "T",
-   "text_until": 655.92
+   "text_until": 655.92,
+   "number_style": "G"
   },
   {
    "p": 46,
@@ -6544,8 +6587,8 @@
     "type": "card",
     "text": "NINE MONTHS LATER: $63 BILLION"
    },
-   "number_style": "T",
-   "text_until": 658.21
+   "text_until": 658.21,
+   "number_style": "P"
   },
   {
    "p": 46,
@@ -6683,8 +6726,8 @@
     "text": "THIRD QUARTER OF 2026"
    },
    "over": "v5g_p47_starship",
-   "number_style": "T",
-   "text_until": 674.65
+   "text_until": 674.65,
+   "number_style": "U"
   },
   {
    "p": 47,
@@ -6973,8 +7016,8 @@
    "layout": "chart",
    "number": true,
    "text": "1.7 GIGAWATTS",
-   "number_style": "T",
-   "text_until": 713.05
+   "text_until": 713.05,
+   "number_style": "B"
   },
   {
    "p": 49,
@@ -7049,8 +7092,8 @@
     "text": "UP TO ABOUT $51.3 BILLION"
    },
    "over": "v5_p49_05",
-   "number_style": "T",
-   "text_until": 721.36
+   "text_until": 721.36,
+   "number_style": "O"
   },
   {
    "p": 49,
@@ -7235,8 +7278,8 @@
     "text": "MORE THAN $16.8 BILLION"
    },
    "over": "v5p_p49_03",
-   "number_style": "T",
-   "text_until": 737.55
+   "text_until": 737.55,
+   "number_style": "C"
   },
   {
    "p": 49,
@@ -7364,8 +7407,8 @@
     "type": "document",
     "text": "\"We expect to begin deploying our orbital AI compute satellites as early as 2028\""
    },
-   "number_style": "T",
-   "text_until": 750.61
+   "text_until": 750.61,
+   "number_style": "L"
   },
   {
    "p": 49,
@@ -7403,8 +7446,8 @@
     "text": "AS EARLY AS 2028"
    },
    "over": "v5p_p49_05",
-   "number_style": "T",
-   "text_until": 756.29
+   "text_until": 756.29,
+   "number_style": "T"
   },
   {
    "p": 50,
@@ -7458,8 +7501,8 @@
    "real_subjects": [],
    "layout": "chart",
    "number": true,
-   "number_style": "T",
-   "text_until": 760.27
+   "text_until": 760.27,
+   "number_style": "S"
   },
   {
    "p": 50,
@@ -7709,8 +7752,8 @@
    "layout": "chart",
    "number": true,
    "text": "34.5%",
-   "number_style": "T",
-   "text_until": 785.2
+   "text_until": 785.2,
+   "number_style": "G"
   },
   {
    "p": 51,
@@ -7879,8 +7922,8 @@
     "type": "document",
     "text": "PROSPECTUS: ABOUT 82% OF SHAREHOLDER VOTES"
    },
-   "number_style": "T",
-   "text_until": 802.91
+   "text_until": 802.91,
+   "number_style": "U"
   },
   {
    "p": 52,
@@ -7917,8 +7960,8 @@
     "type": "chart",
     "text": "MUSK: ABOUT 82% OF VOTES"
    },
-   "number_style": "T",
-   "text_until": 806.73
+   "text_until": 806.73,
+   "number_style": "B"
   },
   {
    "p": 52,
@@ -7960,7 +8003,7 @@
    "chapter": "Chapter 7: Good news, then what could go wrong",
    "words": "its dependence on him as a risk.",
    "images": [
-    "nasa_ksc_2015_1340"
+    "nasa_nhq202608300023"
    ],
    "motion": "still",
    "static_ok": true,
@@ -7987,7 +8030,7 @@
     "type": "card",
     "text": "NOT EVERY NUMBER IS GOING UP"
    },
-   "over": "nasa_ksc_2015_1340"
+   "over": "nasa_nhq202608300023"
   },
   {
    "p": 53,
@@ -8005,8 +8048,8 @@
    "layout": "chart",
    "number": true,
    "text": "35",
-   "number_style": "T",
-   "text_until": 816.98
+   "text_until": 816.98,
+   "number_style": "S"
   },
   {
    "p": 53,
@@ -8044,8 +8087,8 @@
     "text": "FROM 44 A YEAR EARLIER"
    },
    "over": "nasa_ksc_20220421_ph_kls01_0042",
-   "number_style": "T",
-   "text_until": 820.29
+   "text_until": 820.29,
+   "number_style": "U"
   },
   {
    "p": 53,
@@ -8206,8 +8249,8 @@
     "type": "card",
     "text": "20 OCTOBER 2026"
    },
-   "number_style": "T",
-   "text_until": 835.13
+   "text_until": 835.13,
+   "number_style": "O"
   },
   {
    "p": 54,
@@ -8293,8 +8336,8 @@
     "text": "7 DECEMBER 2026"
    },
    "over": "v5_p54_04",
-   "number_style": "T",
-   "text_until": 844.28
+   "text_until": 844.28,
+   "number_style": "L"
   },
   {
    "p": 55,
@@ -8429,13 +8472,18 @@
    "chapter": "Chapter 7: Good news, then what could go wrong",
    "words": "How will the share-sale money",
    "images": [
-    "v5_p56_04"
+    "v5g_p56_c02"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "HOW WILL THE SHARE-SALE MONEY BE SPLIT?"
+   },
+   "over": "v5r_p56_01"
   },
   {
    "p": 56,
@@ -8445,7 +8493,7 @@
    "chapter": "Chapter 7: Good news, then what could go wrong",
    "words": "be split between AI, launch",
    "images": [
-    "v5p_p56_01"
+    "nasa_iss073e0000706"
    ],
    "motion": "still",
    "static_ok": true,
@@ -8627,8 +8675,8 @@
     "text": "SINCE JUNE 2026"
    },
    "over": "v5p_p57_03",
-   "number_style": "T",
-   "text_until": 877.68
+   "text_until": 877.68,
+   "number_style": "T"
   },
   {
    "p": 57,
@@ -8875,8 +8923,8 @@
     "text": "12 JUNE 2027"
    },
    "over": "nasa_iss067e302248",
-   "number_style": "T",
-   "text_until": 905.66
+   "text_until": 905.66,
+   "number_style": "O"
   },
   {
    "p": 59,
@@ -8921,22 +8969,6 @@
    "chapter": "Payoff",
    "words": "from being sold,",
    "images": [
-    "v5p_p59_01"
-   ],
-   "motion": "still",
-   "static_ok": true,
-   "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
-  },
-  {
-   "p": 59,
-   "j": 4,
-   "t0": 909.68,
-   "dur": 1.02,
-   "chapter": "Payoff",
-   "words": "comes to an end.",
-   "images": [
     "v5g_p59_c02"
    ],
    "motion": "still",
@@ -8946,9 +8978,29 @@
    "number": false,
    "graphic": {
     "type": "card",
-    "text": "THE LOCK-UP ENDS"
+    "text": "KEPT FROM BEING SOLD"
    },
-   "over": "v5p_p59_01"
+   "over": "v5_p59_02"
+  },
+  {
+   "p": 59,
+   "j": 4,
+   "t0": 909.68,
+   "dur": 1.02,
+   "chapter": "Payoff",
+   "words": "comes to an end.",
+   "images": [
+    "v5g_p59_c03"
+   ],
+   "motion": "still",
+   "static_ok": true,
+   "real_subjects": [],
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "THE LOCK-UP ENDS"
+   }
   },
   {
    "p": 59,
@@ -8958,13 +9010,17 @@
    "chapter": "Payoff",
    "words": "After that, he is free to sell some of them,",
    "images": [
-    "v5p_p59_02"
+    "v5g_p59_c04"
    ],
    "motion": "still",
    "static_ok": true,
    "real_subjects": [],
-   "layout": "full-bleed photo",
-   "number": false
+   "layout": "quote",
+   "number": false,
+   "graphic": {
+    "type": "card",
+    "text": "FREE TO SELL SOME"
+   }
   },
   {
    "p": 59,
@@ -9263,7 +9319,7 @@
    "tone": "cool"
   },
   "nasa_ksc_2012_5670": {
-   "setting": "KSC-2012-5670 2012-10-02 2_5670",
+   "setting": "KSC-2012-5670 2012-10-02 sc_2012_5670",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9271,7 +9327,7 @@
    "tone": "cool"
   },
   "nasa_ksc_2012_5656": {
-   "setting": "KSC-2012-5656 2012-10-02 2_5656",
+   "setting": "KSC-2012-5656 2012-10-02 sc_2012_5656",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9287,7 +9343,7 @@
    "tone": "warm"
   },
   "v5_p00_04": {
-   "setting": "AI data-centre hall",
+   "setting": "drone view of huge white computing-hall buildings with rows of cooling fans at golden suns",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -9295,7 +9351,7 @@
    "tone": "warm"
   },
   "nasa_ksc_2012_2923": {
-   "setting": "KSC-2012-2923 2012-05-22 2_2923",
+   "setting": "KSC-2012-2923 2012-05-22 sc_2012_2923",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9303,7 +9359,7 @@
    "tone": "warm"
   },
   "v5_p00_06": {
-   "setting": "AI data-centre hall",
+   "setting": "a flat black satellite with folded gold solar panel wings against the black of space, blue",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -9311,7 +9367,7 @@
    "tone": "cool"
   },
   "v5_p00_01": {
-   "setting": "AI data-centre hall",
+   "setting": "seen from a high gantry, endless rows of black server racks with electric blue lights and ",
    "framing": "wide",
    "place": "inside",
    "angle": "aerial",
@@ -9319,7 +9375,7 @@
    "tone": "cool"
   },
   "v5_p00_02": {
-   "setting": "AI data-centre hall",
+   "setting": "tight view into an open server rack, dense coloured cables and green lights.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -9343,7 +9399,7 @@
    "tone": "warm"
   },
   "nasa_ksc_2012_2911": {
-   "setting": "KSC-2012-2911 2012-05-22 2_2911",
+   "setting": "KSC-2012-2911 2012-05-22 sc_2012_2911",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9351,12 +9407,12 @@
    "tone": "warm"
   },
   "v5g_p00_c02": {
-   "setting": "drawn card: WHERE DID THE MONEY COME FROM?",
+   "setting": "words over nasa_ksc_2012_2911",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p01_c01": {
    "setting": "drawn card: MARCH 2006",
@@ -9367,39 +9423,39 @@
    "tone": "cool"
   },
   "v5_p01_03": {
-   "setting": "Pacific atoll launch",
+   "setting": "aerial view of a tiny palm islet and turquoise reef at first light, a small bare concrete ",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5_p8c_pad": {
-   "setting": "Pacific atoll launch",
-   "framing": "wide",
-   "place": "outside",
-   "angle": "ground",
-   "kind": "photo",
-   "tone": "cool"
-  },
-  "v5_p8a_launch": {
-   "setting": "Pacific atoll launch",
+  "v5p_p01_20": {
+   "setting": "a tiny palm island seen from a small boat, a bare steel launch stand and water tank above ",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5g_p01_c02": {
-   "setting": "drawn card: ABOUT 30 SECONDS",
+  "v5p_p01_21": {
+   "setting": "high aerial view of a small coral atoll with a single dark grey smoke cloud drifting from ",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p01_c02": {
+   "setting": "words over v5p_p01_21",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5_p01_04": {
-   "setting": "Pacific atoll launch",
+   "setting": "close view of orange flame reflections on rippling violet lagoon water at dusk, palm silho",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -9407,7 +9463,7 @@
    "tone": "cool"
   },
   "v5_p02_02": {
-   "setting": "bound record archive",
+   "setting": "a hand pulling one thick plain red cloth binder from a shelf of plain red and cream binder",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -9431,7 +9487,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20230720_ph_kls01_0275": {
-   "setting": "Artemis II Launch Simulation 2023-07-20 1_0275",
+   "setting": "Artemis II Launch Simulation 2023-07-20 h_kls01_0275",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9439,7 +9495,7 @@
    "tone": "warm"
   },
   "v5_p02_03": {
-   "setting": "bound record archive",
+   "setting": "high view down a vast records storehouse with rows of blue archive boxes on steel shelving",
    "framing": "wide",
    "place": "inside",
    "angle": "aerial",
@@ -9452,18 +9508,18 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p03_c01": {
-   "setting": "drawn card: WHO PAID FOR SPACEX?",
-   "framing": "wide",
+   "setting": "words over v5p_p02_01",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "nasa_ksc_2012_5661": {
-   "setting": "KSC-2012-5661 2012-10-02 2_5661",
+   "setting": "KSC-2012-5661 2012-10-02 sc_2012_5661",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9479,7 +9535,7 @@
    "tone": "cool"
   },
   "v5r_p03_03": {
-   "setting": "computing hall building site",
+   "setting": "aerial view of a huge computing hall under construction, rows of cooling units being lifte",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -9487,7 +9543,7 @@
    "tone": "warm"
   },
   "nasa_nhq20260829_admin_0003": {
-   "setting": "rocket on its pad, Nancy Grace Roman Space Telescope Prefli 2026-08-29",
+   "setting": "Nancy Grace Roman Space Telescope Preflight 2026-08-29 9_admin_0003",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -9495,7 +9551,7 @@
    "tone": "cool"
   },
   "nasa_ksc_2012_5669": {
-   "setting": "KSC-2012-5669 2012-10-02 2_5669",
+   "setting": "KSC-2012-5669 2012-10-02 sc_2012_5669",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9503,7 +9559,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20190302_ph_awg05_0009": {
-   "setting": "launch, SpaceX Demo-1 Liftoff 2019-03-02",
+   "setting": "SpaceX Demo-1 Liftoff 2019-03-02 h_awg05_0009",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9511,7 +9567,7 @@
    "tone": "warm"
   },
   "v5_p04_02": {
-   "setting": "three worlds triptych",
+   "setting": "a flat white satellite internet dish on a snowy log cabin roof, deep blue evening.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -9519,7 +9575,7 @@
    "tone": "cool"
   },
   "v5_p04_03": {
-   "setting": "three worlds triptych",
+   "setting": "a long corridor of computer server cabinets glowing magenta and cyan, seen through a glass",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -9543,7 +9599,7 @@
    "tone": "cool"
   },
   "nasa_nhq202608300017": {
-   "setting": "launch, Nancy Grace Roman Space Telescope Launch 2026-08-30",
+   "setting": "Nancy Grace Roman Space Telescope Launch 2026-08-30 202608300017",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -9559,7 +9615,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20180206_ph_kls02_0042": {
-   "setting": "relay race on a red track",
+   "setting": "SpaceX Falcon Heavy Demo Flight - Liftoff 2018-02-06 h_kls02_0042",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -9567,7 +9623,7 @@
    "tone": "cool"
   },
   "v5r_p05_01": {
-   "setting": "satellite dish factory",
+   "setting": "rows of new flat white rectangular satellite internet terminals on a bright factory line.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -9583,7 +9639,7 @@
    "tone": "cool"
   },
   "v5r_p05_03": {
-   "setting": "server hall from above",
+   "setting": "high view over a vast server hall with glowing blue and magenta aisles.",
    "framing": "wide",
    "place": "inside",
    "angle": "aerial",
@@ -9596,10 +9652,10 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5_p00_03": {
-   "setting": "AI data-centre hall",
+   "setting": "two technicians in bright orange vests seen from behind walking a long hot aisle between r",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -9607,15 +9663,15 @@
    "tone": "warm"
   },
   "v5g_p05_c03": {
-   "setting": "drawn card: AI: THE BIGGEST SELLER",
-   "framing": "wide",
+   "setting": "words over v5_p00_03",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5_p39_03": {
-   "setting": "fibre patch room and coder at dusk",
+   "setting": "a teal lit cable vault with thick bundles running overhead into the distance.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -9639,12 +9695,12 @@
    "tone": "warm"
   },
   "v5g_p05_c04": {
-   "setting": "drawn card: WHICH ONE PAYS FOR THE OTHERS?",
+   "setting": "words over v5g_p04_document",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "document",
+   "tone": "warm"
   },
   "v5_p6b_coast": {
    "setting": "El Segundo 2002 industrial street",
@@ -9655,11 +9711,11 @@
    "tone": "cool"
   },
   "v5g_p06_c01": {
-   "setting": "drawn card: 14 MARCH 2002",
+   "setting": "words over v5_p6b_coast",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5g_p06_c02": {
@@ -9703,36 +9759,36 @@
    "tone": "warm"
   },
   "v5g_p07_c01": {
-   "setting": "drawn card: BEFORE ANY NASA MONEY",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
-  },
-  "v5p_p07_01": {
-   "setting": "investors seen from behind sitting at a long wooden table, a small rocket model in the mid",
-   "framing": "medium",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
-  },
-  "v5p_p07_02": {
-   "setting": "close view of a hand writing on a blank cheque beside a small white rocket model, warm lig",
+   "setting": "words over v5_p6d_polish",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5g_p07_c02": {
-   "setting": "drawn card: AUGUST 2002",
-   "framing": "wide",
+  "v5p_p07_20": {
+   "setting": "close view of several pairs of hands passing blank share certificates with gold borders ac",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5_musk7": {
+   "setting": "Elon Musk as a young man in his early thirties, short brown hair, open collar pale blue sh",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm"
+  },
+  "v5g_p07_c02": {
+   "setting": "words over v5_musk7",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm"
   },
   "v5g_p07_document": {
    "setting": "bank vault and hangar door",
@@ -9743,11 +9799,11 @@
    "tone": "cool"
   },
   "v5g_p07_c03": {
-   "setting": "drawn card: SEC: U.S. SECURITIES AND EXCHANGE COMMISSION",
-   "framing": "wide",
+   "setting": "words over v5g_p07_document",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "document",
    "tone": "cool"
   },
   "v5p_p07_03": {
@@ -9756,10 +9812,10 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
-  "v5p_p07_04": {
-   "setting": "a man and a woman seen from behind looking at engine drawings pinned to a workshop wall",
+  "v5p_p07_01": {
+   "setting": "investors seen from behind sitting at a long wooden table looking at a large plain unpaint",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -9767,31 +9823,31 @@
    "tone": "warm"
   },
   "v5_p35_01": {
-   "setting": "New York exchange street",
+   "setting": "the columned front of the New York Stock Exchange with flags on a bright morning, seen low",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5p_p08_01": {
-   "setting": "a slim small white rocket standing on a tiny concrete pad on a coral island, seen from the",
+  "v5p_p08_20": {
+   "setting": "aerial view straight down onto a tiny flat coral island with a small empty concrete launch",
    "framing": "wide",
    "place": "outside",
-   "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
-  },
-  "v5_p08_02": {
-   "setting": "failure analysis laboratory",
-   "framing": "medium",
-   "place": "inside",
    "angle": "aerial",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
+  },
+  "v5p_p08_21": {
+   "setting": "torn curved white painted metal panels lying in shallow turquoise water at the edge of a c",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
   },
   "v5_p08_03": {
-   "setting": "failure analysis laboratory",
+   "setting": "an engineer in a white coat seen from behind holding a large magnifying glass over a soot ",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -9806,18 +9862,10 @@
    "kind": "map",
    "tone": "cool"
   },
-  "v5_p08_04": {
-   "setting": "failure analysis laboratory",
+  "v5_p08_01": {
+   "setting": "macro of two corroded aluminium fuel pipe flanges bolted tightly together with hex bolts, ",
    "framing": "close",
    "place": "inside",
-   "angle": "aerial",
-   "kind": "photo",
-   "tone": "cool"
-  },
-  "v5p_p09_01": {
-   "setting": "a small tropical island pier with a supply boat unloading crates, bright morning, turquois",
-   "framing": "wide",
-   "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
@@ -9830,24 +9878,32 @@
    "kind": "photo",
    "tone": "warm"
   },
+  "v5g_p09_c01": {
+   "setting": "drawn document: NASA AND SPACEX: SPACE ACT AGREEMENT, 18 AUGUST 2006",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "document",
+   "tone": "cool"
+  },
   "nasa_iss052e000436": {
-   "setting": "Dragon at the space station, SpaceX-11 Dragon capture for docking 2017-06-05",
+   "setting": "SpaceX-11 Dragon capture for docking 2017-06-05 ss052e000436",
    "framing": "close",
    "place": "outside",
    "angle": "aerial",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5_p9b_clean_room": {
-   "setting": "space station orbit 2006",
-   "framing": "medium",
-   "place": "inside",
+  "nasa_ksc_2012_2515": {
+   "setting": "KSC-2012-2515 2012-04-04 sc_2012_2515",
+   "framing": "wide",
+   "place": "outside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "cool"
+   "tone": "warm"
   },
-  "v5_p9c_test_stand": {
-   "setting": "space station orbit 2006",
+  "nasa_ksc_2012_2517": {
+   "setting": "KSC-2012-2517 2012-04-04 sc_2012_2517",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9855,23 +9911,23 @@
    "tone": "warm"
   },
   "nasa_ksc_20210114_ilw02_0035": {
-   "setting": "CRS-21 Science Experiments Unpacking 2021-01-14 2_0035",
+   "setting": "CRS-21 Science Experiments Unpacking 2021-01-14 4_ilw02_0035",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5_p09_04": {
-   "setting": "space station orbit 2006",
-   "framing": "close",
-   "place": "inside",
+  "nasa_iss067e266393": {
+   "setting": "iss067e266393 - Unloading SpaceX CRS-25 cargo 2022-08-14 ss067e266393",
+   "framing": "wide",
+   "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
   "nasa_ksc_2010_5801": {
-   "setting": "Cape Canaveral pads",
+   "setting": "KSC-2010-5801 2010-12-08 sc_2010_5801",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9879,7 +9935,7 @@
    "tone": "cool"
   },
   "nasa_ksc_2010_5770": {
-   "setting": "launch, KSC-2010-5770 2010-12-03",
+   "setting": "KSC-2010-5770 2010-12-03 sc_2010_5770",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -9887,7 +9943,7 @@
    "tone": "cool"
   },
   "v5_p10_02": {
-   "setting": "mountain switchback road",
+   "setting": "a single whitewashed stone milestone with a red cap beside the road, alpine flowers.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -9895,7 +9951,7 @@
    "tone": "warm"
   },
   "nasa_ksc_2012_5658": {
-   "setting": "KSC-2012-5658 2012-10-02 2_5658",
+   "setting": "KSC-2012-5658 2012-10-02 sc_2012_5658",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9903,15 +9959,15 @@
    "tone": "cool"
   },
   "v5g_p10_c01": {
-   "setting": "drawn card: PAID PER MILESTONE",
+   "setting": "words over nasa_ksc_2012_5658",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "nasa_ksc_2012_5654": {
-   "setting": "KSC-2012-5654 2012-10-02 2_5654",
+   "setting": "KSC-2012-5654 2012-10-02 sc_2012_5654",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9919,7 +9975,7 @@
    "tone": "warm"
   },
   "v5_p07_05": {
-   "setting": "bank vault and hangar door",
+   "setting": "huge open hangar doors at golden hour, two people in silhouette standing far inside the bi",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -9951,7 +10007,7 @@
    "tone": "warm"
   },
   "v5r_p11_02": {
-   "setting": "metal tank workshop",
+   "setting": "welders seen from behind joining a tall polished aluminium tank section in a factory, oran",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -9959,7 +10015,7 @@
    "tone": "warm"
   },
   "v5r_p12_04": {
-   "setting": "empty concrete pad",
+   "setting": "an empty concrete launch pad with a steel mount and lightning mast under a heavy grey dawn",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -9967,7 +10023,7 @@
    "tone": "cool"
   },
   "v5_shotwell_r5": {
-   "setting": "painted portrait of Gwynne Shotwell on a blue and ochre ground",
+   "setting": "Painted portrait of Gwynne Shotwell, visible brushwork: a woman with long golden hair, dar",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -9996,7 +10052,7 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5p_p12_03": {
    "setting": "two visitors in hard hats seen from behind being shown a satellite on a work stand by an e",
@@ -10007,7 +10063,7 @@
    "tone": "warm"
   },
   "nasa_ksc_20211002_ph_dnq01_0127": {
-   "setting": "launch, DART Spacecraft Arrival 2021-10-02",
+   "setting": "DART Spacecraft Arrival 2021-10-02 h_dnq01_0127",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10015,7 +10071,7 @@
    "tone": "warm"
   },
   "v5r_p12_05": {
-   "setting": "console close up",
+   "setting": "close view of a hand hovering over switches on a launch control console, red and green lam",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -10023,12 +10079,12 @@
    "tone": "warm"
   },
   "v5g_p12_c02": {
-   "setting": "drawn card: BEFORE THE ROCKETS HAD PROVED THEMSELVES",
-   "framing": "wide",
+   "setting": "words over v5r_p12_05",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p12_c03": {
    "setting": "drawn card: \"I was focused on keeping the company alive,",
@@ -10039,7 +10095,7 @@
    "tone": "cool"
   },
   "v5_p16_01": {
-   "setting": "factory break room payday",
+   "setting": "machinists in blue overalls at a long break room bench opening plain brown envelopes, red ",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -10047,7 +10103,7 @@
    "tone": "warm"
   },
   "v5r_p12_02": {
-   "setting": "night launch control room",
+   "setting": "a launch control room at night, a few engineers seen from behind at glowing consoles.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -10055,7 +10111,7 @@
    "tone": "warm"
   },
   "nasa_gsfc_20240207_pace_002325": {
-   "setting": "launch, GSFC_20240207_PACE_002325 2024-02-07",
+   "setting": "GSFC_20240207_PACE_002325 2024-02-07 _pace_002325",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10070,16 +10126,8 @@
    "kind": "chart",
    "tone": "cool"
   },
-  "v5_p13_02": {
-   "setting": "high above the Earth's limb",
-   "framing": "medium",
-   "place": "outside",
-   "angle": "aerial",
-   "kind": "photo",
-   "tone": "cool"
-  },
   "nasa_iss023e057948": {
-   "setting": "high above the Earth's limb",
+   "setting": "Earth Observations taken by the Expedition 23 Crew 2010-05-25 ss023e057948",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10087,7 +10135,7 @@
    "tone": "cool"
   },
   "v5_p13_03": {
-   "setting": "high above the Earth's limb",
+   "setting": "view from very high altitude of swirling cloud tops in late orange light.",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10100,7 +10148,7 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p14_rocket": {
    "setting": "drawn Falcon 1 climb",
@@ -10110,16 +10158,16 @@
    "kind": "chart",
    "tone": "cool"
   },
-  "v5_p14_04": {
-   "setting": "cliff top dawn watchers",
+  "v5g_p14_c01": {
+   "setting": "drawn card: 28 SEPTEMBER 2008",
    "framing": "wide",
-   "place": "outside",
-   "angle": "aerial",
-   "kind": "photo",
-   "tone": "warm"
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
   },
   "v5_p14_02": {
-   "setting": "cliff top dawn watchers",
+   "setting": "people seen from behind on a grassy cliff top raising their arms at a pink dawn sky.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10135,63 +10183,63 @@
    "tone": "cool"
   },
   "nasa_iss028e007274": {
-   "setting": "orbital sunrise",
+   "setting": "Earth Observation 2011-06-11 ss028e007274",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5_p15_02": {
-   "setting": "orbital sunrise",
+  "v5p_p15_20": {
+   "setting": "a small team of engineers in a plain control trailer seen from behind, arms raised, screen",
    "framing": "medium",
-   "place": "outside",
-   "angle": "aerial",
+   "place": "inside",
+   "angle": "ground",
    "kind": "photo",
-   "tone": "cool"
+   "tone": "warm"
   },
-  "v5p_p15_01": {
-   "setting": "close view of frost covered fuel pipes and a valve on a small rocket stage, white vapour, ",
-   "framing": "close",
+  "v5g_p15_c02": {
+   "setting": "words over v5p_p15_20",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
   "nasa_iss073e0685684": {
-   "setting": "Earth at night from orbit, The city lights of New Delhi, India, und 2025-08-21",
+   "setting": "The city lights of New Delhi, India, underneath a starry nig 2025-08-21 s073e0685684",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5_p16_03": {
-   "setting": "factory break room payday",
+  "nasa_ksc_2012_2509": {
+   "setting": "KSC-2012-2509 2012-04-19 sc_2012_2509",
    "framing": "wide",
-   "place": "inside",
-   "angle": "aerial",
+   "place": "outside",
+   "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5r_p16_04": {
-   "setting": "rocket factory floor",
+  "nasa_iss073e0071511": {
+   "setting": "NASA astronaut Nichole Kim works inside the SpaceX Dragon ca 2025-05-15 s073e0071511",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
   "v5g_p16_c01": {
-   "setting": "drawn card: A FEW MONTHS LATER",
+   "setting": "words over nasa_iss073e0071511",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "nasa_ksc_2009_5726": {
-   "setting": "KSC-2009-5726 2009-10-23 9_5726",
+   "setting": "KSC-2009-5726 2009-10-23 sc_2009_5726",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10199,12 +10247,12 @@
    "tone": "warm"
   },
   "v5g_p17_c01": {
-   "setting": "drawn card: 23 DECEMBER 2008",
+   "setting": "words over nasa_ksc_2009_5726",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p17_c02": {
    "setting": "drawn document: NASA CONTRACT WITH SPACEX: COMMERCIAL RESUPPLY, 23 DECEMBER 2008",
@@ -10223,7 +10271,7 @@
    "tone": "cool"
   },
   "nasa_iss047e050792": {
-   "setting": "cargo crates and capsule",
+   "setting": "SPX-8 Dragon Approach and Retreat Monitoring 2016-04-10 ss047e050792",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -10231,7 +10279,7 @@
    "tone": "cool"
   },
   "nasa_iss059e051334": {
-   "setting": "Dragon at the space station, iss059e051334 2019-05-06",
+   "setting": "iss059e051334 2019-05-06 ss059e051334",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -10239,7 +10287,7 @@
    "tone": "warm"
   },
   "nasa_iss074e0723944": {
-   "setting": "Dragon at the space station, A SpaceX Dragon cargo spacecraft departs 2026-06-16",
+   "setting": "A SpaceX Dragon cargo spacecraft departs from the Internatio 2026-06-16 s074e0723944",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -10247,15 +10295,15 @@
    "tone": "warm"
   },
   "v5g_p18_c01": {
-   "setting": "drawn card: 2006: PAID PER MILESTONE",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "setting": "words over nasa_iss074e0723944",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "nasa_iss068e025336": {
-   "setting": "iss068e025336 2022-11-27 025336",
+   "setting": "iss068e025336 2022-11-27 ss068e025336",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10263,7 +10311,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20180402_ph_awg07_0013": {
-   "setting": "launch, SpaceX CRS-14 Liftoff 2018-04-02",
+   "setting": "SpaceX CRS-14 Liftoff 2018-04-02 h_awg07_0013",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10271,7 +10319,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20240130_ph_kls01_0111": {
-   "setting": "booster landing, SpaceX NG-20 Landing 2024-01-30",
+   "setting": "SpaceX NG-20 Landing 2024-01-30 h_kls01_0111",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10279,7 +10327,7 @@
    "tone": "cool"
   },
   "nasa_iss056e075963": {
-   "setting": "Dragon at the space station, iss056e075963 2018-07-03",
+   "setting": "iss056e075963 2018-07-03 ss056e075963",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -10287,7 +10335,7 @@
    "tone": "cool"
   },
   "nasa_iss073e0735314": {
-   "setting": "night freight rail yard",
+   "setting": "A SpaceX Dragon cargo spacecraft approaches the Internationa 2025-08-25 s073e0735314",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -10295,7 +10343,7 @@
    "tone": "cool"
   },
   "v5p_p19_01": {
-   "setting": "stacks of new metal rocket parts on a factory trolley pushed by a worker seen from behind,",
+   "setting": "a factory worker seen from behind pushing a trolley loaded with shiny machined metal rings",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -10308,10 +10356,10 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "nasa_ksc_2012_5665": {
-   "setting": "KSC-2012-5665 2012-10-02 2_5665",
+   "setting": "KSC-2012-5665 2012-10-02 sc_2012_5665",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10319,7 +10367,7 @@
    "tone": "cool"
   },
   "nasa_ksc_2012_5657": {
-   "setting": "KSC-2012-5657 2012-10-02 2_5657",
+   "setting": "KSC-2012-5657 2012-10-02 sc_2012_5657",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10327,7 +10375,7 @@
    "tone": "cool"
   },
   "nasa_ksc_2012_5660": {
-   "setting": "KSC-2012-5660 2012-10-02 2_5660",
+   "setting": "KSC-2012-5660 2012-10-02 sc_2012_5660",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10335,7 +10383,7 @@
    "tone": "cool"
   },
   "nasa_ksc_2012_2939": {
-   "setting": "KSC-2012-2939 2012-05-22 2_2939",
+   "setting": "KSC-2012-2939 2012-05-22 sc_2012_2939",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10343,7 +10391,7 @@
    "tone": "warm"
   },
   "nasa_iss059e043268": {
-   "setting": "Dragon at the space station, iss059e043268 2019-05-06",
+   "setting": "iss059e043268 2019-05-06 ss059e043268",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10351,7 +10399,7 @@
    "tone": "cool"
   },
   "nasa_ksc_2012_5707": {
-   "setting": "Cape Canaveral pads",
+   "setting": "KSC-2012-5707 2012-10-07 sc_2012_5707",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10359,7 +10407,7 @@
    "tone": "cool"
   },
   "nasa_iss065e155930": {
-   "setting": "iss065e155930 2021-07-06 155930",
+   "setting": "iss065e155930 2021-07-06 ss065e155930",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10367,15 +10415,15 @@
    "tone": "warm"
   },
   "nasa_iss068e025141": {
-   "setting": "iss068e025141 2022-11-27 025141",
+   "setting": "iss068e025141 2022-11-27 ss068e025141",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "cool"
   },
-  "nasa_ksc_2013_4503": {
-   "setting": "KSC-2013-4503 2013-12-20 3_4503",
+  "nasa_ksc_20210502_ph_jbp01_0001": {
+   "setting": "SpaceX Crew-1 Splashdown Drone Imagery 2021-05-02 h_jbp01_0001",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10383,15 +10431,15 @@
    "tone": "cool"
   },
   "v5g_p20_c01": {
-   "setting": "drawn card: DECEMBER 2015",
+   "setting": "words over nasa_ksc_20210502_ph_jbp01_0001",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "nasa_ksc_2012_2943": {
-   "setting": "KSC-2012-2943 2012-05-22 2_2943",
+   "setting": "KSC-2012-2943 2012-05-22 sc_2012_2943",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10399,15 +10447,15 @@
    "tone": "warm"
   },
   "v5g_p20_c02": {
-   "setting": "drawn card: \"what many deemed impossible\" (SpaceX filing)",
+   "setting": "words over nasa_ksc_2012_2943",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "nasa_ksc_20240928_ph_kls03_0150": {
-   "setting": "NASA's SpaceX Crew-9 Liftoff 2024-09-28 3_0150",
+   "setting": "NASA's SpaceX Crew-9 Liftoff 2024-09-28 h_kls03_0150",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10415,7 +10463,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20240928_ph_kls03_0159": {
-   "setting": "booster landing, NASA's SpaceX Crew-9 Liftoff 2024-09-28",
+   "setting": "NASA's SpaceX Crew-9 Liftoff 2024-09-28 h_kls03_0159",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10423,7 +10471,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20190725_ph_kls01_0125": {
-   "setting": "booster landing, Live Coverage of SpaceX CRS-18 Launch to 2019-07-25",
+   "setting": "Live Coverage of SpaceX CRS-18 Launch to the International S 2019-07-25 h_kls01_0125",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10431,7 +10479,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20230521_ph_jbs01_0076": {
-   "setting": "booster landing, Axiom-2 Launch Show & Liftoff 2023-05-21",
+   "setting": "Axiom-2 Launch Show & Liftoff 2023-05-21 h_jbs01_0076",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10439,7 +10487,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20240625_ph_kaa01_0003": {
-   "setting": "launch, NASA's SpaceX GOES-U Liftoff 2024-06-25",
+   "setting": "NASA's SpaceX GOES-U Liftoff 2024-06-25 h_kaa01_0003",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10447,7 +10495,7 @@
    "tone": "cool"
   },
   "nasa_nhq202212130019": {
-   "setting": "SWOT Rollout 2022-12-13 130019",
+   "setting": "SWOT Rollout 2022-12-13 202212130019",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10455,15 +10503,15 @@
    "tone": "cool"
   },
   "v5g_p21_c01": {
-   "setting": "drawn card: SPACEX SAYS: THE COST OF REACHING SPACE CAME DOWN SHARPLY",
+   "setting": "words over nasa_nhq202212130019",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "nasa_ksc_20171215_ph_kls01_0093": {
-   "setting": "recovery barge at sea",
+   "setting": "SpaceX CRS-13 First Stage Booster Landing 2017-12-15 h_kls01_0093",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10471,11 +10519,11 @@
    "tone": "cool"
   },
   "v5g_p21_c02": {
-   "setting": "drawn card: AS OF MARCH 2026",
+   "setting": "words over nasa_ksc_20171215_ph_kls01_0093",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5g_p21_chart": {
@@ -10487,31 +10535,31 @@
    "tone": "cool"
   },
   "nasa_ksc_20180418_ph_awg01_0015": {
-   "setting": "SpaceX TESS Liftoff 2018-04-18 1_0015",
+   "setting": "SpaceX TESS Liftoff 2018-04-18 h_awg01_0015",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "cool"
   },
-  "nasa_ksc_20211116_ph_egw01_0004": {
-   "setting": "DART Encapsulation 2021-11-16 1_0004",
-   "framing": "wide",
+  "nasa_ksc_20250118_ph_anv01_0083": {
+   "setting": "PUNCH Satellites Arrival at Astrotech, VSFB 2025-01-18 h_anv01_0083",
+   "framing": "medium",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p22_c01": {
-   "setting": "drawn card: 2019",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over nasa_ksc_20250118_ph_anv01_0083",
+   "framing": "medium",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "nasa_ksc_20230605_ph_fmx01_0206": {
-   "setting": "launch, NASA's SpX-28 Liftoff 2023-06-05",
+   "setting": "NASA's SpX-28 Liftoff 2023-06-05 h_fmx01_0206",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10519,7 +10567,7 @@
    "tone": "cool"
   },
   "v5_p22_02": {
-   "setting": "satellites stacked above Earth",
+   "setting": "a long loose line of small flat rectangular satellites with solar panels drifting apart in",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10527,7 +10575,7 @@
    "tone": "cool"
   },
   "v5_p22_03": {
-   "setting": "satellites stacked above Earth",
+   "setting": "one flat satellite unfolding a long solar wing lit gold by the sun above clouds.",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -10535,7 +10583,7 @@
    "tone": "warm"
   },
   "nasa_iss059e104771": {
-   "setting": "small satellite deployment and night globe",
+   "setting": "JEM Small Satellite Orbital Deployer #11 (J-SSOD #11) micro- 2019-06-17 ss059e104771",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -10543,7 +10591,7 @@
    "tone": "cool"
   },
   "v5r_p25_01": {
-   "setting": "rooftop installer",
+   "setting": "an installer seen from behind fixing a flat white satellite terminal onto a tiled roof at ",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10551,15 +10599,15 @@
    "tone": "cool"
   },
   "v5g_p23_c01": {
-   "setting": "drawn card: 2020: CUSTOMER SERVICE ON",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over v5r_p25_01",
+   "framing": "medium",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5_p23_04": {
-   "setting": "aurora and campfire sky",
+   "setting": "a star filled sky with a faint straight line of satellite lights over jagged black mountai",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10567,7 +10615,7 @@
    "tone": "cool"
   },
   "v5_p23_03": {
-   "setting": "aurora and campfire sky",
+   "setting": "a camper seen from behind by a red campfire looking up at a straight line of bright dots a",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10575,7 +10623,7 @@
    "tone": "cool"
   },
   "v5_p22_01": {
-   "setting": "satellites stacked above Earth",
+   "setting": "a tall stack of flat black and silver satellites inside an open white fairing above blue E",
    "framing": "close",
    "place": "outside",
    "angle": "aerial",
@@ -10583,7 +10631,7 @@
    "tone": "cool"
   },
   "v5r_p25_03": {
-   "setting": "village rooftops with terminals",
+   "setting": "aerial view of a mountain village where many roofs carry small flat white satellite termin",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10591,15 +10639,15 @@
    "tone": "warm"
   },
   "v5g_p24_c01": {
-   "setting": "drawn card: ABOUT 10.3 MILLION SUBSCRIBERS, 31 MARCH 2026",
+   "setting": "words over v5r_p25_03",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "nasa_nhq201805220018": {
-   "setting": "launch, GRACE-FO Launch 2018-05-22",
+   "setting": "GRACE-FO Launch 2018-05-22 201805220018",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10614,8 +10662,8 @@
    "kind": "photo",
    "tone": "warm"
   },
-  "v5p_p24_02": {
-   "setting": "a blank wall calendar with a neat row of green round stickers, a hand adding one more",
+  "v5g_p24_c02": {
+   "setting": "words over v5p_p24_01",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -10623,7 +10671,7 @@
    "tone": "warm"
   },
   "v5_p24_06": {
-   "setting": "subscribers around the world",
+   "setting": "a highland farmstead with a small white dish on the porch roof, orange sunset over moorlan",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10631,7 +10679,7 @@
    "tone": "warm"
   },
   "v5_p24_04": {
-   "setting": "subscribers around the world",
+   "setting": "a passenger plane tail above pink clouds with a low antenna dome on the fuselage, plain li",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10639,7 +10687,7 @@
    "tone": "warm"
   },
   "v5_p24_05": {
-   "setting": "subscribers around the world",
+   "setting": "the bridge of a cargo ship in a blue storm with a white antenna on the rail.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10647,7 +10695,7 @@
    "tone": "cool"
   },
   "v5_p24_03": {
-   "setting": "subscribers around the world",
+   "setting": "a flat white dish antenna on a red barn roof in golden evening light, green fields.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10660,26 +10708,26 @@
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5_p24_07": {
-   "setting": "subscribers around the world",
+   "setting": "a hand holding a phone with a blank glowing screen at the bottom of a deep red canyon.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5g_p24_c02": {
-   "setting": "drawn card: CARRIERS SUCH AS T-MOBILE",
-   "framing": "wide",
-   "place": "inside",
+  "v5g_p24_c03": {
+   "setting": "words over v5_p24_07",
+   "framing": "close",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5_p24_08": {
-   "setting": "subscribers around the world",
+   "setting": "an emergency rescue tent with a satellite dish beside it on flooded land at blue dawn.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10726,11 +10774,11 @@
    "kind": "chart",
    "tone": "cool"
   },
-  "v5p_p26_01": {
-   "setting": "close view of a small clear glass jar half full of plain gold coins on a white dish antenn",
-   "framing": "close",
-   "place": "inside",
-   "angle": "ground",
+  "v5r_p26_04": {
+   "setting": "a lone desert research outpost with a flat white satellite terminal and solar panels, long",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
    "kind": "photo",
    "tone": "warm"
   },
@@ -10743,7 +10791,7 @@
    "tone": "cool"
   },
   "v5r_p26_02": {
-   "setting": "ground station field",
+   "setting": "a field of white ground station antenna domes under a deep blue dusk sky.",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10751,7 +10799,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20190725_ph_csh01_0021": {
-   "setting": "launch, Live Coverage of SpaceX CRS-18 Launch to 2019-07-25",
+   "setting": "Live Coverage of SpaceX CRS-18 Launch to the International S 2019-07-25 h_csh01_0021",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10759,7 +10807,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20180402_ph_awg05_0022": {
-   "setting": "SpaceX CRS-14 Liftoff 2018-04-02 5_0022",
+   "setting": "SpaceX CRS-14 Liftoff 2018-04-02 h_awg05_0022",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10767,7 +10815,7 @@
    "tone": "cool"
   },
   "nasa_iss045e107821": {
-   "setting": "Earth at night from orbit, iss045e107821 2015-11-12",
+   "setting": "iss045e107821 2015-11-12 ss045e107821",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10775,12 +10823,12 @@
    "tone": "warm"
   },
   "v5g_p26_c02": {
-   "setting": "drawn card: STARLINK COULD PAY FOR THE REST",
+   "setting": "words over nasa_iss045e107821",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5p_p27_01": {
    "setting": "a large flat industrial weighing platform with a wrapped stack of flat satellites on it, c",
@@ -10791,7 +10839,7 @@
    "tone": "warm"
   },
   "nasa_ksc_20201103_ph_rnb02_0014": {
-   "setting": "payload hall, Sentinel-6 Encapsulation 2020-11-03",
+   "setting": "Sentinel-6 Encapsulation 2020-11-03 h_rnb02_0014",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10807,7 +10855,7 @@
    "tone": "cool"
   },
   "nasa_iss070e062746": {
-   "setting": "small satellite deployment and night globe",
+   "setting": "iss070e062746 2024-01-10 ss070e062746",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10815,7 +10863,7 @@
    "tone": "warm"
   },
   "nasa_nhq202212130022": {
-   "setting": "SWOT Rollout 2022-12-13 130022",
+   "setting": "SWOT Rollout 2022-12-13 202212130022",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10823,23 +10871,23 @@
    "tone": "cool"
   },
   "nasa_ksc_2010_5768": {
-   "setting": "launch, KSC-2010-5768 2010-12-03",
+   "setting": "KSC-2010-5768 2010-12-03 sc_2010_5768",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "nasa_iss074e0719724": {
-   "setting": "A SpaceX Dragon cargo spacecraft backs away from the Interna 2026-06-16 719724",
-   "framing": "wide",
+  "nasa_ksc_20240523_ph_ilw01_0285": {
+   "setting": "Europa Clipper Arrives in Florida 2024-05-23 h_ilw01_0285",
+   "framing": "medium",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "cool"
   },
   "v5_p28_05": {
-   "setting": "Starship stand on the Texas shore",
+   "setting": "a cluster of many large rocket engine bells seen from below, copper glow.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -10847,7 +10895,7 @@
    "tone": "warm"
   },
   "v5_p28_03": {
-   "setting": "Starship stand on the Texas shore",
+   "setting": "welders in masks seen from behind joining a huge steel ring, fountain of orange sparks.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -10871,7 +10919,7 @@
    "tone": "cool"
   },
   "v5_p28_04": {
-   "setting": "Starship stand on the Texas shore",
+   "setting": "high view inside a tall bay with stacked stainless steel rings and blue work platforms.",
    "framing": "medium",
    "place": "inside",
    "angle": "aerial",
@@ -10879,22 +10927,22 @@
    "tone": "cool"
   },
   "v5_p28_02": {
-   "setting": "Starship stand on the Texas shore",
+   "setting": "close view of white frost and vapour on a huge stainless steel tank wall with weld seams.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5p_p28_01": {
-   "setting": "a very tall shiny stainless steel rocket standing beside its launch tower on a flat coast ",
-   "framing": "wide",
-   "place": "outside",
-   "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
-  },
   "v5g_p28_c02": {
+   "setting": "drawn chart: STARSHIP: NOT YET FLOWN FOR REVENUE",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool"
+  },
+  "v5g_p28_c03": {
    "setting": "drawn card: NO REVENUE MISSION YET",
    "framing": "wide",
    "place": "inside",
@@ -10903,7 +10951,7 @@
    "tone": "cool"
   },
   "nasa_acd25_0156_021": {
-   "setting": "NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames 2025-07-31 56_021",
+   "setting": "NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames 2025-07-31 d25_0156_021",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10911,7 +10959,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20250115_ph_fmx01_0004": {
-   "setting": "launch, NASA's CLPS Firefly Blue Ghost Mission 1 2025-01-15",
+   "setting": "NASA's CLPS Firefly Blue Ghost Mission 1 Launch 2025-01-15 h_fmx01_0004",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10919,12 +10967,12 @@
    "tone": "warm"
   },
   "v5g_p29_c01": {
-   "setting": "drawn card: A ROCKET COMPANY?",
+   "setting": "words over nasa_ksc_20250115_ph_fmx01_0004",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p29_chart": {
    "setting": "playground seesaw and a second toy rocket",
@@ -10935,7 +10983,7 @@
    "tone": "cool"
   },
   "v5r_p29_02": {
-   "setting": "satellite assembly clean room",
+   "setting": "technicians in white suits seen from behind assembling a flat black satellite with solar p",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -10943,7 +10991,7 @@
    "tone": "cool"
   },
   "nasa_nhq202204070002": {
-   "setting": "Axiom Mission 1 (Ax-1) Preflight 2022-04-07 070002",
+   "setting": "Axiom Mission 1 (Ax-1) Preflight 2022-04-07 202204070002",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10951,7 +10999,7 @@
    "tone": "warm"
   },
   "nasa_ksc_2012_2935": {
-   "setting": "KSC-2012-2935 2012-05-22 2_2935",
+   "setting": "KSC-2012-2935 2012-05-22 sc_2012_2935",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -10959,12 +11007,12 @@
    "tone": "warm"
   },
   "v5g_p30_c01": {
-   "setting": "drawn card: JUNE 2026",
+   "setting": "words over nasa_ksc_2012_2935",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p30_document": {
    "setting": "printing press hall",
@@ -10975,7 +11023,7 @@
    "tone": "cool"
   },
   "v5_p30_01": {
-   "setting": "printing press hall",
+   "setting": "a huge printing press with cyan and yellow rollers spinning, sheets blurred.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -10983,7 +11031,7 @@
    "tone": "cool"
   },
   "v5_p30_02": {
-   "setting": "printing press hall",
+   "setting": "close view of thick freshly bound booklets with plain blank covers coming off a conveyor.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -10991,7 +11039,7 @@
    "tone": "cool"
   },
   "v5r_p30_03": {
-   "setting": "computing campus",
+   "setting": "aerial view of long white computing halls with rows of cooling fans beside a highway at su",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -10999,11 +11047,11 @@
    "tone": "cool"
   },
   "v5g_p31_c01": {
-   "setting": "drawn card: MONTHS EARLIER",
+   "setting": "words over v5r_p30_03",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5g_p31_c02": {
@@ -11023,7 +11071,7 @@
    "tone": "cool"
   },
   "v5r_p31_04": {
-   "setting": "chip bench",
+   "setting": "an engineer seen from behind testing a large server processor board under bright bench lig",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -11031,7 +11079,7 @@
    "tone": "warm"
   },
   "v5r_p31_02": {
-   "setting": "data hall at dusk",
+   "setting": "a huge windowless computing hall glowing with blue light at dusk, power lines overhead.",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -11039,7 +11087,7 @@
    "tone": "cool"
   },
   "v5r_p31_03": {
-   "setting": "phone in a street",
+   "setting": "a hand holding a phone with a plain scrolling feed of coloured blocks on a warm evening st",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -11047,7 +11095,7 @@
    "tone": "warm"
   },
   "v5_musk2": {
-   "setting": "two rivers meeting in a canyon",
+   "setting": "Elon Musk in his fifties, short dark hair, dark jacket, three quarter view looking left, d",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -11063,7 +11111,7 @@
    "tone": "warm"
   },
   "v5r_p32_02": {
-   "setting": "hangar beside computing hall",
+   "setting": "aerial view of a large rocket hangar and a long computing hall side by side across one roa",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -11071,15 +11119,15 @@
    "tone": "warm"
   },
   "v5g_p32_c01": {
-   "setting": "drawn card: ALL SPACEX FIGURES INCLUDE xAI AND X",
+   "setting": "words over v5r_p32_02",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "nasa_iss046e021993": {
-   "setting": "Earth at night from orbit, Earth observation taken by the Expeditio 2016-01-23",
+   "setting": "Earth observation taken by the Expedition 46 crew 2016-01-23 ss046e021993",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -11087,11 +11135,11 @@
    "tone": "cool"
   },
   "v5g_p33_c01": {
-   "setting": "drawn card: OUR ARITHMETIC",
+   "setting": "words over nasa_iss046e021993",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5g_p33_chart": {
@@ -11103,7 +11151,7 @@
    "tone": "cool"
   },
   "v5g_p33_c02": {
-   "setting": "drawn card: ABOUT 34% A YEAR",
+   "setting": "words over v5g_p33_chart",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
@@ -11111,7 +11159,7 @@
    "tone": "cool"
   },
   "nasa_nhq202212160007": {
-   "setting": "launch, SWOT Launch 2022-12-16",
+   "setting": "SWOT Launch 2022-12-16 202212160007",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -11124,10 +11172,10 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5r_p33_03": {
-   "setting": "steel frame and cranes",
+   "setting": "a new computing hall steel frame with cranes at sunset, workers in hi-vis seen from behind",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -11135,7 +11183,7 @@
    "tone": "warm"
   },
   "v5_p33_05": {
-   "setting": "hot air balloon field",
+   "setting": "top view of red and black ink bottles and an open blank ledger on a green cloth.",
    "framing": "close",
    "place": "inside",
    "angle": "aerial",
@@ -11151,7 +11199,7 @@
    "tone": "cool"
   },
   "v5p_p33_02": {
-   "setting": "close view of a hand stamping a loan agreement with blank lines, red ink pad beside it",
+   "setting": "close view of a hand stamping a loan agreement with blank lines, red ink pad beside it.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11167,7 +11215,7 @@
    "tone": "warm"
   },
   "nasa_ksc_20180418_ph_awg01_0011": {
-   "setting": "launch, SpaceX TESS Liftoff 2018-04-18",
+   "setting": "SpaceX TESS Liftoff 2018-04-18 h_awg01_0011",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -11175,39 +11223,39 @@
    "tone": "cool"
   },
   "v5g_p33_c04": {
-   "setting": "drawn card: $4.9 BILLION MORE",
+   "setting": "words over nasa_ksc_20180418_ph_awg01_0011",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p33_c05": {
+   "setting": "drawn card: MORE THAN IT EARNED",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
    "kind": "chart",
    "tone": "cool"
   },
-  "v5p_p33_04": {
-   "setting": "close view of a nearly empty glass jar with a few plain coins at the bottom, soft side lig",
-   "framing": "close",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
-  },
   "v5p_p33_05": {
-   "setting": "an accountant seen from behind at a desk piled with binders under a lamp at night",
+   "setting": "an accountant seen from behind at a desk piled with binders under a lamp at night.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p34_c01": {
-   "setting": "drawn card: MOST OF THE TROUBLE: AI",
-   "framing": "wide",
+   "setting": "words over v5p_p33_05",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5_p34_05": {
-   "setting": "night subway phones",
+   "setting": "liquid cooled computer chips with violet tubing, macro.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11215,7 +11263,7 @@
    "tone": "cool"
   },
   "v5_p34_03": {
-   "setting": "night subway phones",
+   "setting": "rain soaked city street at night with huge blank glowing advertising panels, magenta and c",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -11223,7 +11271,7 @@
    "tone": "cool"
   },
   "v5_p34_02": {
-   "setting": "night subway phones",
+   "setting": "close view of a thumb scrolling a phone with soft abstract colours on screen.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11236,7 +11284,7 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p34_chart": {
    "setting": "night subway phones",
@@ -11252,7 +11300,7 @@
    "place": "outside",
    "angle": "aerial",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p34_c02": {
    "setting": "drawn chart: STARLINK PROFIT $4.4B vs AI LOSS $6.4B",
@@ -11263,7 +11311,7 @@
    "tone": "cool"
   },
   "nasa_iss059e043282": {
-   "setting": "Dragon at the space station, iss059e043282 2019-05-06",
+   "setting": "iss059e043282 2019-05-06 ss059e043282",
    "framing": "close",
    "place": "outside",
    "angle": "aerial",
@@ -11271,23 +11319,23 @@
    "tone": "cool"
   },
   "v5g_p35_c01": {
-   "setting": "drawn card: DAYS AFTER THE PROSPECTUS",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "setting": "words over nasa_iss059e043282",
+   "framing": "close",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p35_01": {
-   "setting": "close view of a neat stack of freshly printed blank booklets on a trolley, morning light",
+   "setting": "close view of a neat stack of freshly printed blank booklets on a trolley, morning light.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5_p35_02": {
-   "setting": "New York exchange street",
+   "setting": "a morning crowd on a lower Manhattan street with confetti in the air, seen from behind.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -11295,22 +11343,22 @@
    "tone": "warm"
   },
   "v5_p35_03": {
-   "setting": "New York exchange street",
+   "setting": "aerial view looking down narrow streets between tall glass skyscrapers in blue first light",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5_p35_04": {
-   "setting": "New York exchange street",
-   "framing": "close",
+  "v5g_p35_c02": {
+   "setting": "words over v5_p35_03",
+   "framing": "wide",
    "place": "outside",
-   "angle": "ground",
+   "angle": "aerial",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5g_p35_c02": {
+  "v5g_p35_c03": {
    "setting": "drawn card: 15 JUNE 2026",
    "framing": "wide",
    "place": "inside",
@@ -11334,15 +11382,15 @@
    "kind": "photo",
    "tone": "warm"
   },
-  "v5g_p35_c03": {
-   "setting": "drawn card: ABOUT 4.6 YEARS OF SALES",
+  "v5g_p35_c04": {
+   "setting": "words over v5p_p35_02",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
-  "v5g_p35_c04": {
+  "v5g_p35_c05": {
    "setting": "drawn card: AT THE 2025 SALES PACE",
    "framing": "wide",
    "place": "inside",
@@ -11367,7 +11415,7 @@
    "tone": "cool"
   },
   "v5r_p42_02": {
-   "setting": "transformer lifting",
+   "setting": "a crane lowering a giant transformer beside a new computing hall, noon sun.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -11375,15 +11423,15 @@
    "tone": "cool"
   },
   "v5g_p36_c02": {
-   "setting": "drawn card: FIRST ON THE LIST",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over v5r_p42_02",
+   "framing": "medium",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5r_p36_01": {
-   "setting": "new server aisle",
+   "setting": "a technician seen from behind walking a brand new server aisle with orange cable trays.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -11391,7 +11439,7 @@
    "tone": "warm"
   },
   "nasa_ksc_20250916_ph_kls01_0122": {
-   "setting": "payload hall, IMAP Encapsulation 2025-09-16",
+   "setting": "IMAP Encapsulation 2025-09-16 h_kls01_0122",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -11399,7 +11447,7 @@
    "tone": "cool"
   },
   "nasa_iss035e008056": {
-   "setting": "Earth Observations taken by the Expedition 35 Crew 2013-03-23 008056",
+   "setting": "Earth Observations taken by the Expedition 35 Crew 2013-03-23 ss035e008056",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -11407,7 +11455,7 @@
    "tone": "warm"
   },
   "v5p_p37_01": {
-   "setting": "a man seen from behind pushing open tall glass doors into a bright bank lobby",
+   "setting": "a man seen from behind pushing open tall glass doors into a bright bank lobby.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -11415,15 +11463,15 @@
    "tone": "warm"
   },
   "v5g_p37_c01": {
-   "setting": "drawn card: THIS TIME TO BORROW",
-   "framing": "wide",
+   "setting": "words over v5p_p37_01",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5p_p37_02": {
-   "setting": "close view of several hands each placing a blank sealed bid envelope into a wooden box",
+   "setting": "close view of several hands each placing a blank sealed bid envelope into a wooden box.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11439,7 +11487,7 @@
    "tone": "warm"
   },
   "v5_p37_03": {
-   "setting": "grain elevator filling",
+   "setting": "a hand sliding a blank cream certificate with a gold seal ribbon into a steel cash box.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11447,7 +11495,7 @@
    "tone": "warm"
   },
   "v5p_p37_03": {
-   "setting": "close view of a blank paper calendar page circled in red marker, a small gold coin on it",
+   "setting": "close view of a blank paper calendar page circled in red marker, a small gold coin on it.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11455,30 +11503,30 @@
    "tone": "warm"
   },
   "v5g_p37_c02": {
-   "setting": "drawn card: WITH INTEREST",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
-  },
-  "v5p_p37_04": {
-   "setting": "close view of a hand tearing a blank old loan paper in two over a bright blue desk",
+   "setting": "words over v5p_p37_03",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5p_p37_05": {
-   "setting": "a narrow temporary steel bridge across a green river gorge, morning mist",
-   "framing": "wide",
+  "v5p_p37_04": {
+   "setting": "close view of a hand tearing a blank old loan paper in two over a bright blue desk.",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p37_c03": {
+   "setting": "words over v5p_p37_04",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p37_c04": {
    "setting": "drawn card: END OF JUNE 2026",
    "framing": "wide",
    "place": "inside",
@@ -11487,7 +11535,7 @@
    "tone": "cool"
   },
   "v5_p37_01": {
-   "setting": "grain elevator filling",
+   "setting": "high view of an enormous mound of golden grain inside a huge store barn, shafts of light.",
    "framing": "wide",
    "place": "inside",
    "angle": "aerial",
@@ -11503,47 +11551,47 @@
    "tone": "cool"
   },
   "v5p_p37_06": {
-   "setting": "close view of thick banded stacks of blank green toned paper notes in a steel drawer",
+   "setting": "close view of thick banded stacks of blank green toned paper notes in a steel drawer.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5p_p37_07": {
-   "setting": "a grand domed government building with a flag in clear morning light, wide lawn",
+   "setting": "a grand domed government building with a flag in clear morning light, wide lawn.",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
-  "v5g_p37_c04": {
-   "setting": "drawn card: WHERE IS IT GOING?",
+  "v5g_p37_c05": {
+   "setting": "words over v5p_p37_07",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "nasa_nhq202112090012": {
-   "setting": "launch, IXPE Launch 2021-12-09",
+   "setting": "IXPE Launch 2021-12-09 202112090012",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5g_p37_c05": {
-   "setting": "drawn card: CAN IT PAY ITS OWN WAY?",
+  "v5g_p37_c06": {
+   "setting": "words over nasa_nhq202112090012",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5_p38_03": {
-   "setting": "desert logistics park at blue hour",
+   "setting": "close view of a fibre optic bundle glowing amber and magenta held by a technician.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11559,7 +11607,7 @@
    "tone": "cool"
   },
   "v5g_p38_c01": {
-   "setting": "drawn card: ABOUT 2.6 TIMES",
+   "setting": "words over v5g_p38_chart",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
@@ -11567,7 +11615,7 @@
    "tone": "cool"
   },
   "v5_p38_01": {
-   "setting": "desert logistics park at blue hour",
+   "setting": "aerial view of a sprawling desert industrial park at blue hour with amber windows and floo",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -11575,12 +11623,12 @@
    "tone": "warm"
   },
   "v5g_p38_c02": {
-   "setting": "drawn card: A YEAR EARLIER",
+   "setting": "words over v5_p38_01",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p38_c03": {
    "setting": "drawn chart: ABOUT 75% OF THE JUMP CAME FROM AI",
@@ -11591,7 +11639,7 @@
    "tone": "cool"
   },
   "v5r_p38_02": {
-   "setting": "server hall aisle low",
+   "setting": "a very long server hall aisle seen from floor level, violet and blue lights converging.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -11599,7 +11647,7 @@
    "tone": "cool"
   },
   "v5r_p38_04": {
-   "setting": "transformers by halls",
+   "setting": "rows of large new transformers beside white computing halls at golden hour.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -11607,7 +11655,7 @@
    "tone": "warm"
   },
   "v5_p39_01": {
-   "setting": "fibre patch room and coder at dusk",
+   "setting": "close view of hands plugging bright orange fibre cables into a patch panel, no labels.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11615,7 +11663,7 @@
    "tone": "warm"
   },
   "v5_p39_04": {
-   "setting": "fibre patch room and coder at dusk",
+   "setting": "macro of a glowing circuit board with a wedge of white light on dark glass.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11623,31 +11671,31 @@
    "tone": "cool"
   },
   "v5g_p39_c01": {
-   "setting": "drawn card: CUSTOMERS SUCH AS ANTHROPIC",
-   "framing": "wide",
+   "setting": "words over v5_p39_04",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p39_01": {
-   "setting": "close view of a phone held in two hands showing a blank glowing chat bubble, neon street l",
+   "setting": "close view of a phone held in two hands, the screen glowing plain soft violet, a rainy eve",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p39_c02": {
-   "setting": "drawn card: CURSOR",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over v5p_p39_01",
+   "framing": "close",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5r_p39_05": {
-   "setting": "code on two screens",
+   "setting": "close view over a shoulder of a programmer at two screens with soft colour blocks of code,",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11655,15 +11703,15 @@
    "tone": "cool"
   },
   "v5g_p39_c03": {
-   "setting": "drawn card: BOUGHT IN AUGUST 2026",
-   "framing": "wide",
+   "setting": "words over v5r_p39_05",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5_p39_02": {
-   "setting": "fibre patch room and coder at dusk",
+   "setting": "a young programmer seen from behind at dusk before two monitors with soft abstract colour,",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -11671,11 +11719,11 @@
    "tone": "cool"
   },
   "v5g_p39_c04": {
-   "setting": "drawn card: ANTHROPIC: $1.25 BILLION A MONTH",
-   "framing": "wide",
+   "setting": "words over v5_p39_02",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5g_p39_c05": {
@@ -11694,16 +11742,16 @@
    "kind": "chart",
    "tone": "cool"
   },
-  "v5p_p39_02": {
-   "setting": "close view of a plain hourglass on a desk beside a blank agreement, sand running",
-   "framing": "close",
+  "v5g_p39_c07": {
+   "setting": "drawn card: AFTER THE FIRST THREE MONTHS",
+   "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
+   "kind": "chart",
+   "tone": "cool"
   },
   "v5p_p39_03": {
-   "setting": "two people seen from behind walking away from each other down a long bright corridor",
+   "setting": "two people seen from behind walking away from each other down a long bright corridor.",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
@@ -11711,15 +11759,15 @@
    "tone": "warm"
   },
   "v5g_p40_c01": {
-   "setting": "drawn card: WHICH ONE PAYS FOR THE OTHERS?",
+   "setting": "words over v5p_p39_03",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5r_p40_04": {
-   "setting": "satellite stacking floor",
+   "setting": "a tall stack of flat satellites on a clean room floor with technicians seen from behind, w",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
@@ -11727,7 +11775,7 @@
    "tone": "warm"
   },
   "v5r_p40_03": {
-   "setting": "ship deck terminal",
+   "setting": "a crew member seen from behind securing a white satellite dome on the deck of a ship at se",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -11735,7 +11783,7 @@
    "tone": "cool"
   },
   "nasa_iss075e0226575": {
-   "setting": "Dragon at the space station, A SpaceX Dragon approaches the Internati 2026-10-15",
+   "setting": "A SpaceX Dragon approaches the International Space Station f 2026-10-15 s075e0226575",
    "framing": "close",
    "place": "outside",
    "angle": "aerial",
@@ -11743,11 +11791,11 @@
    "tone": "cool"
   },
   "v5g_p40_c02": {
-   "setting": "drawn card: FIRST NINE MONTHS OF 2026",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "setting": "words over nasa_iss075e0226575",
+   "framing": "close",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5g_p40_chart": {
@@ -11758,16 +11806,16 @@
    "kind": "chart",
    "tone": "cool"
   },
-  "v5_p40_01": {
-   "setting": "town square market scale",
-   "framing": "close",
-   "place": "outside",
+  "v5g_p40_c03": {
+   "setting": "words over v5g_p40_chart",
+   "framing": "wide",
+   "place": "inside",
    "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
+   "kind": "chart",
+   "tone": "cool"
   },
   "nasa_ksc_20190302_ph_kls01_0028": {
-   "setting": "SpaceX Demo-1 Liftoff 2019-03-02 1_0028",
+   "setting": "SpaceX Demo-1 Liftoff 2019-03-02 h_kls01_0028",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -11775,12 +11823,12 @@
    "tone": "warm"
   },
   "v5p_p40_01": {
-   "setting": "rows of power hungry computer cabinets with red warning lamps glowing in a dim hall",
+   "setting": "rows of power hungry computer cabinets with red warning lamps glowing in a dim hall.",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5p_p40_02": {
    "setting": "close view of one small stack of plain coins standing alone on a wide dark table, spotligh",
@@ -11790,15 +11838,15 @@
    "kind": "photo",
    "tone": "warm"
   },
-  "v5g_p40_c03": {
-   "setting": "drawn card: $705 MILLION OPERATING PROFIT",
-   "framing": "wide",
+  "v5g_p40_c04": {
+   "setting": "words over v5p_p40_02",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
-  "v5g_p40_c04": {
+  "v5g_p40_c05": {
    "setting": "drawn card: BEFORE INTEREST AND TAX",
    "framing": "wide",
    "place": "inside",
@@ -11807,31 +11855,31 @@
    "tone": "cool"
   },
   "nasa_iss069e032998": {
-   "setting": "subscribers around the world",
+   "setting": "iss069e032998 2023-07-19 ss069e032998",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5g_p40_c05": {
-   "setting": "drawn card: ONLY STARLINK PAID ITS OWN WAY",
+  "v5g_p40_c06": {
+   "setting": "words over nasa_iss069e032998",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5g_p41_c01": {
+   "setting": "drawn card: PROFIT LEAVES SOMETHING OUT",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
    "kind": "chart",
    "tone": "cool"
   },
-  "v5p_p41_01": {
-   "setting": "close view of a jigsaw of plain wooden pieces with one piece missing, warm light",
-   "framing": "close",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
-  },
   "v5_p41_01": {
-   "setting": "construction sites in one day",
+   "setting": "aerial view of a vast steel frame building going up with yellow cranes on red earth.",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -11839,23 +11887,23 @@
    "tone": "warm"
   },
   "v5_p41_02": {
-   "setting": "construction sites in one day",
+   "setting": "workers in hi-vis pouring wet concrete from a chute, noon sun.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5g_p41_c01": {
-   "setting": "drawn card: BUILDING: THINGS THAT LAST FOR YEARS",
-   "framing": "wide",
-   "place": "inside",
+  "v5g_p41_c02": {
+   "setting": "words over v5_p41_02",
+   "framing": "medium",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5_p41_03": {
-   "setting": "construction sites in one day",
+   "setting": "a tall steel lattice tower being assembled section by section by a giant crane under a col",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -11868,10 +11916,10 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "nasa_ksc_20210113_ph_jbs01_0201": {
-   "setting": "Helicopter Photos and Aerials for CPD & SI 2021-01-13 1_0201",
+   "setting": "Helicopter Photos and Aerials for CPD & SI 2021-01-13 h_jbs01_0201",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -11887,12 +11935,12 @@
    "tone": "warm"
   },
   "v5g_p42_c01": {
-   "setting": "drawn card: THIRD QUARTER ALONE",
-   "framing": "wide",
+   "setting": "words over v5p_p41_03",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p42_chart": {
    "setting": "brewery copper vats",
@@ -11903,7 +11951,7 @@
    "tone": "cool"
   },
   "v5r_p42_01": {
-   "setting": "earthworks for a hall",
+   "setting": "aerial view of a vast red earth building site with excavators and a half finished computin",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -11911,7 +11959,7 @@
    "tone": "warm"
   },
   "v5r_p42_04": {
-   "setting": "rack installation",
+   "setting": "close view of hands in work gloves bolting a heavy server into a rack.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11919,7 +11967,7 @@
    "tone": "warm"
   },
   "v5_p41_04": {
-   "setting": "construction sites in one day",
+   "setting": "gloved hands fitting a blue solar panel onto a boxy satellite frame on a clean room workbe",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11927,15 +11975,15 @@
    "tone": "cool"
   },
   "v5g_p42_c02": {
-   "setting": "drawn card: $9.6 BILLION OF CASH FROM OPERATIONS",
-   "framing": "wide",
+   "setting": "words over v5_p41_04",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p42_01": {
-   "setting": "close view of a small coin stack beside a much taller coin stack on a bright table",
+   "setting": "close view of a small coin stack beside a much taller coin stack on a bright table.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -11943,17 +11991,17 @@
    "tone": "warm"
   },
   "v5p_p42_02": {
-   "setting": "close view of a worn scratched rocket engine pipe joint with scorch marks, workshop light",
+   "setting": "close view of a worn scratched rocket engine pipe joint with scorch marks, workshop light.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5r_p07_04": {
-   "setting": "machine shop bench",
-   "framing": "close",
-   "place": "inside",
+  "nasa_ksc_2011_3304": {
+   "setting": "KSC-2011-3304 2011-04-27 sc_2011_3304",
+   "framing": "wide",
+   "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
@@ -11967,7 +12015,7 @@
    "tone": "warm"
   },
   "nasa_ksc_20190309_ph_ilw01_0179": {
-   "setting": "Dragon recovery at sea, SpaceX Demo-1 Crew Dragon Capsule Return 2019-03-10",
+   "setting": "SpaceX Demo-1 Crew Dragon Capsule Returns to Port Canaveral 2019-03-10 h_ilw01_0179",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -11975,12 +12023,12 @@
    "tone": "warm"
   },
   "v5g_p42_c03": {
-   "setting": "drawn card: OUR ARITHMETIC",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "setting": "words over nasa_ksc_20190309_ph_ilw01_0179",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p42_c04": {
    "setting": "drawn card: ABOUT $10 BILLION SHORT",
@@ -11990,40 +12038,40 @@
    "kind": "chart",
    "tone": "cool"
   },
-  "v5p_p43_01": {
-   "setting": "a huge grain pile inside a warehouse with a loader taking a big scoop out of its side",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
-  },
-  "v5p_p43_02": {
-   "setting": "close view of a hand drawing blank banknotes out of a steel cash drawer",
+  "v5_p43_01": {
+   "setting": "a large glass hourglass standing on a dune, golden sand falling, cobalt sky.",
    "framing": "close",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
-  },
-  "v5r_p43_02": {
-   "setting": "halls at blue hour",
-   "framing": "wide",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "cool"
   },
   "v5g_p43_c01": {
-   "setting": "drawn card: CASH AND GOVERNMENT LOANS FELL BY ABOUT AS MUCH",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over v5_p43_01",
+   "framing": "close",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5r_p43_02": {
+   "setting": "a row of new computing halls with lit windows and cranes at blue hour, wide view.",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5g_p43_c02": {
+   "setting": "words over v5r_p43_02",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
    "tone": "cool"
   },
   "nasa_ksc_20200515_ph_kls01_0122": {
-   "setting": "payload hall, SpaceX Demo-2 Crew Dragon Arrival at Pad 2020-05-15",
+   "setting": "SpaceX Demo-2 Crew Dragon Arrival at Pad 39A 2020-05-15 h_kls01_0122",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -12031,7 +12079,7 @@
    "tone": "warm"
   },
   "v5r_p44_03": {
-   "setting": "roof terminal at dawn",
+   "setting": "close view of one flat white satellite terminal on a farm roof beam at orange dawn.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -12047,15 +12095,15 @@
    "tone": "cool"
   },
   "v5p_p44_01": {
-   "setting": "close view of one plain coin on a glossy black server cabinet top, blue glow",
+   "setting": "close view of one plain coin on a glossy black server cabinet top, blue glow.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5r_p44_01": {
-   "setting": "processor boards",
+   "setting": "macro view of rows of new server processor boards with gold contacts in blue light.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -12063,15 +12111,15 @@
    "tone": "cool"
   },
   "v5g_p44_c01": {
-   "setting": "drawn card: AI: $2.18 OF BUILDING PER $1 OF SALES",
-   "framing": "wide",
+   "setting": "words over v5r_p44_01",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "nasa_nhq20260213_admin_0009": {
-   "setting": "booster landing, Falcon 9 Landing Following NASA\u2019s SpaceX 2026-02-13",
+   "setting": "Falcon 9 Landing Following NASA\u2019s SpaceX Crew-12 Launch 2026-02-13 3_admin_0009",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -12079,15 +12127,15 @@
    "tone": "warm"
   },
   "v5g_p44_c02": {
-   "setting": "drawn card: ROCKETS: 91 CENTS PER $1",
+   "setting": "words over nasa_nhq20260213_admin_0009",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5r_p45_02": {
-   "setting": "hall fit out",
+   "setting": "workers on lifts fitting overhead cable trays inside a huge new server hall, wide view.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12095,7 +12143,7 @@
    "tone": "warm"
   },
   "v5r_p45_03": {
-   "setting": "cooling towers build",
+   "setting": "new industrial cooling units being craned into place beside a computing hall, cold morning",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -12103,7 +12151,7 @@
    "tone": "warm"
   },
   "v5p_p45_01": {
-   "setting": "a row of identical new computing halls stretching to the horizon at sunset, aerial view",
+   "setting": "a row of identical new computing halls stretching to the horizon at sunset, aerial view.",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -12111,12 +12159,12 @@
    "tone": "warm"
   },
   "v5g_p45_c01": {
-   "setting": "drawn card: FIRST NINE MONTHS OF 2026",
+   "setting": "words over v5p_p45_01",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p45_chart": {
    "setting": "lake speedboat race",
@@ -12127,7 +12175,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20201206_ph_kls01_0004": {
-   "setting": "launch, SpaceX CRS-21 Live Launch Coverage  2020-12-06",
+   "setting": "SpaceX CRS-21 Live Launch Coverage  2020-12-06 h_kls01_0004",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -12135,15 +12183,15 @@
    "tone": "cool"
   },
   "v5g_p45_c02": {
-   "setting": "drawn card: SALES: $27.1 BILLION",
+   "setting": "words over nasa_ksc_20201206_ph_kls01_0004",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p45_02": {
-   "setting": "a giant excavation pit with concrete foundations and many trucks, seen from above",
+   "setting": "a giant excavation pit with concrete foundations and many trucks, seen from above.",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
@@ -12151,12 +12199,12 @@
    "tone": "warm"
   },
   "v5g_p45_c03": {
-   "setting": "drawn card: BUILDING SPEND: MORE THAN TRIPLED",
+   "setting": "words over v5p_p45_02",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p45_c04": {
    "setting": "drawn chart: SALES vs BUILDING: THE GAP WIDENS",
@@ -12167,7 +12215,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20211002_ph_dnq01_0044": {
-   "setting": "a customer spacecraft crate arriving at the payload hall",
+   "setting": "DART Spacecraft Arrival 2021-10-02 h_dnq01_0044",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -12175,15 +12223,15 @@
    "tone": "warm"
   },
   "v5g_p46_c01": {
-   "setting": "drawn card: BACKLOG",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over nasa_ksc_20211002_ph_dnq01_0044",
+   "framing": "medium",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5p_p46_01": {
-   "setting": "close view of hands signing an order form beside a small satellite model on a white desk",
+   "setting": "close view of hands signing an order form beside a small satellite model on a white desk.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -12191,7 +12239,7 @@
    "tone": "warm"
   },
   "v5p_p46_02": {
-   "setting": "close view of a hand stamping a blank receipt with a green stamp",
+   "setting": "close view of a hand stamping a blank receipt with a green stamp.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -12199,7 +12247,7 @@
    "tone": "warm"
   },
   "nasa_ksc_20211116_ph_egw01_0001": {
-   "setting": "DART Encapsulation 2021-11-16 1_0001",
+   "setting": "DART Encapsulation 2021-11-16 h_egw01_0001",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -12207,12 +12255,12 @@
    "tone": "warm"
   },
   "v5g_p46_c02": {
-   "setting": "drawn card: END OF 2025",
+   "setting": "words over nasa_ksc_20211116_ph_egw01_0001",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p46_chart": {
    "setting": "restaurant pass of waiting orders",
@@ -12239,7 +12287,7 @@
    "tone": "cool"
   },
   "nasa_iss074e0719682": {
-   "setting": "Dragon at the space station, A SpaceX Dragon cargo spacecraft backs a 2026-06-16",
+   "setting": "A SpaceX Dragon cargo spacecraft backs away from the Interna 2026-06-16 s074e0719682",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -12247,7 +12295,7 @@
    "tone": "cool"
   },
   "nasa_art002e009282": {
-   "setting": "Shadows Across Vavilov Crater 2026-04-06 009282",
+   "setting": "Shadows Across Vavilov Crater 2026-04-06 rt002e009282",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -12255,7 +12303,7 @@
    "tone": "warm"
   },
   "nasa_acd25_0156_026": {
-   "setting": "NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames 2025-07-31 56_026",
+   "setting": "NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames 2025-07-31 d25_0156_026",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -12263,7 +12311,7 @@
    "tone": "cool"
   },
   "v5_p47_04": {
-   "setting": "orbital flight releasing satellites",
+   "setting": "close view of hexagonal black heat shield tiles on a curved steel hull in low sun.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -12271,7 +12319,7 @@
    "tone": "cool"
   },
   "nasa_iss072e220043": {
-   "setting": "Starship climbing, seen from orbit, The launch of the SpaceX Starship 6 rock 2024-11-19",
+   "setting": "The launch of the SpaceX Starship 6 rocket seen from the spa 2024-11-19 ss072e220043",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -12287,15 +12335,15 @@
    "tone": "cool"
   },
   "v5g_p47_c01": {
-   "setting": "drawn card: THIRD QUARTER OF 2026",
+   "setting": "words over v5g_p47_starship",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
    "kind": "chart",
    "tone": "cool"
   },
   "v5_p47_02": {
-   "setting": "orbital flight releasing satellites",
+   "setting": "several flat black satellites with unfolding solar wings drifting against blue ocean.",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -12308,10 +12356,10 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "nasa_acd25_0156_012": {
-   "setting": "NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames 2025-07-31 56_012",
+   "setting": "NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames 2025-07-31 d25_0156_012",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -12319,15 +12367,15 @@
    "tone": "cool"
   },
   "v5g_p47_c02": {
-   "setting": "drawn card: FIRST STARSHIP MISSION TO BRING IN REVENUE",
+   "setting": "words over nasa_acd25_0156_012",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p48_01": {
-   "setting": "a huge launch tower under construction on a marsh coast with cranes at dawn",
+   "setting": "a huge launch tower under construction on a marsh coast with cranes at dawn.",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -12335,12 +12383,12 @@
    "tone": "warm"
   },
   "v5g_p48_c01": {
-   "setting": "drawn card: THOUSANDS OF FLIGHTS A YEAR",
+   "setting": "words over v5p_p48_01",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p48_map": {
    "setting": "Louisiana coast and marsh",
@@ -12351,7 +12399,7 @@
    "tone": "cool"
   },
   "v5_p48_03": {
-   "setting": "Louisiana coast and marsh",
+   "setting": "a Louisiana coastal marsh with brown pelicans flying under a pink sky.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -12359,7 +12407,7 @@
    "tone": "warm"
   },
   "nasa_iss065e027390": {
-   "setting": "Louisiana coast and marsh",
+   "setting": "iss065e027390 2021-05-08 ss065e027390",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -12367,15 +12415,15 @@
    "tone": "cool"
   },
   "v5p_p48_02": {
-   "setting": "a train of bright new flat satellites crossing a deep blue sky above a dark marsh at dusk",
+   "setting": "a line of small bright lights of new satellites crossing a deep blue dusk sky above a dark",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5r_p48_04": {
-   "setting": "gateway antennas in marsh",
+   "setting": "white ground station antenna domes on a raised pad in flat green coastal wetland, pink eve",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -12383,7 +12431,7 @@
    "tone": "warm"
   },
   "v5_p48_06": {
-   "setting": "Louisiana coast and marsh",
+   "setting": "three large white ground station dishes in a green field at sunset.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -12391,15 +12439,15 @@
    "tone": "cool"
   },
   "v5g_p49_c01": {
-   "setting": "drawn card: THE BIGGEST BILL: AI",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over v5_p48_06",
+   "framing": "medium",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5_p49_06": {
-   "setting": "chip plant and power lines",
+   "setting": "macro of a bare processor die with gold contacts.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -12407,7 +12455,7 @@
    "tone": "warm"
   },
   "v5_p49_03": {
-   "setting": "chip plant and power lines",
+   "setting": "rows of giant electricity pylons and lines marching across flat Texas land at orange sunse",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -12415,7 +12463,7 @@
    "tone": "warm"
   },
   "v5_p49_01": {
-   "setting": "chip plant and power lines",
+   "setting": "chip factory workers in full white suits under yellow cleanroom light beside tall machines",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12439,15 +12487,15 @@
    "tone": "warm"
   },
   "v5g_p49_c02": {
-   "setting": "drawn card: APOLLO GLOBAL MANAGEMENT",
-   "framing": "wide",
+   "setting": "words over v5p_p49_01",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5_p49_05": {
-   "setting": "chip plant and power lines",
+   "setting": "plain unbranded forklifts moving tall wrapped server racks in a blue lit loading bay.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12455,15 +12503,15 @@
    "tone": "cool"
   },
   "v5g_p49_c03": {
-   "setting": "drawn card: UP TO ABOUT $51.3 BILLION",
-   "framing": "wide",
+   "setting": "words over v5_p49_05",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5_p49_10": {
-   "setting": "chip plant and power lines",
+   "setting": "a hall of huge green and orange transformers.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12471,7 +12519,7 @@
    "tone": "warm"
   },
   "v5_p49_09": {
-   "setting": "chip plant and power lines",
+   "setting": "close view of large cooling fan blades in motion, cold blue.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -12479,15 +12527,15 @@
    "tone": "cool"
   },
   "v5g_p49_c04": {
-   "setting": "drawn card: RENTED OVER ABOUT FIVE YEARS",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over v5_p49_09",
+   "framing": "close",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p49_02": {
-   "setting": "close view of five small separate stacks of plain coins in a row on a bright table",
+   "setting": "close view of five small separate stacks of plain coins in a row on a bright table.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -12495,12 +12543,12 @@
    "tone": "warm"
   },
   "v5g_p49_c05": {
-   "setting": "drawn card: TWO LESS CERTAIN PLANS",
-   "framing": "wide",
+   "setting": "words over v5p_p49_02",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p49_c06": {
    "setting": "drawn card: TERAFAB",
@@ -12511,7 +12559,7 @@
    "tone": "cool"
   },
   "v5_p49_02": {
-   "setting": "chip plant and power lines",
+   "setting": "close view of a gloved hand holding a shimmering silicon wafer with rainbow reflections.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -12519,11 +12567,11 @@
    "tone": "cool"
   },
   "v5g_p49_c07": {
-   "setting": "drawn card: WITH TESLA AND INTEL",
-   "framing": "wide",
+   "setting": "words over v5_p49_02",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p49_03": {
@@ -12535,15 +12583,15 @@
    "tone": "warm"
   },
   "v5g_p49_c08": {
-   "setting": "drawn card: MORE THAN $16.8 BILLION",
+   "setting": "words over v5p_p49_03",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5_musk3": {
-   "setting": "chip plant and power lines",
+   "setting": "Elon Musk in his fifties speaking with one raised hand, black shirt, three quarter view, e",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12559,7 +12607,7 @@
    "tone": "cool"
   },
   "v5_p49_11": {
-   "setting": "chip plant and power lines",
+   "setting": "close view of a thick copper busbar with bolts glowing warm.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -12575,7 +12623,7 @@
    "tone": "cool"
   },
   "v5_p49_08": {
-   "setting": "chip plant and power lines",
+   "setting": "a concept satellite with very wide solar wings and a glowing compute module above Earth at",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -12588,7 +12636,7 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p49_c11": {
    "setting": "drawn document: \"We expect to begin deploying our orbital AI compute satellites as early as 2028",
@@ -12607,15 +12655,15 @@
    "tone": "warm"
   },
   "v5g_p49_c12": {
-   "setting": "drawn card: AS EARLY AS 2028",
+   "setting": "words over v5p_p49_05",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "nasa_iss066e146457": {
-   "setting": "aurora seen from orbit, iss066e146457 2022-02-18",
+   "setting": "iss066e146457 2022-02-18 ss066e146457",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -12623,11 +12671,11 @@
    "tone": "cool"
   },
   "v5g_p50_c01": {
-   "setting": "drawn card: GOOD NEWS IN THE SAME FILINGS",
+   "setting": "words over nasa_iss066e146457",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5g_p50_chart": {
@@ -12647,15 +12695,15 @@
    "tone": "warm"
   },
   "v5g_p50_c02": {
-   "setting": "drawn card: ABOUT DOUBLE A YEAR EARLIER",
+   "setting": "words over v5p_p50_01",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "nasa_iss040e091231": {
-   "setting": "a desert city grid at night, from orbit",
+   "setting": "Earth Observation 2014-08-10 ss040e091231",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -12663,15 +12711,15 @@
    "tone": "warm"
   },
   "v5g_p50_c03": {
-   "setting": "drawn card: THAT QUARTER ON ITS OWN",
+   "setting": "words over nasa_iss040e091231",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5r_p50_01": {
-   "setting": "glowing server rows",
+   "setting": "wide view of glowing green lit server rows in a dark hall.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12679,15 +12727,15 @@
    "tone": "cool"
   },
   "v5g_p50_c04": {
-   "setting": "drawn card: AI: FIRST OPERATING PROFIT",
-   "framing": "wide",
+   "setting": "words over v5r_p50_01",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "nasa_iss042e037793": {
-   "setting": "aurora seen from orbit, iss042e037793 2014-12-13",
+   "setting": "iss042e037793 2014-12-13 ss042e037793",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -12695,7 +12743,7 @@
    "tone": "cool"
   },
   "v5r_p51_01": {
-   "setting": "single large hall",
+   "setting": "aerial view from high above of one enormous computing hall standing alone in dry land, dus",
    "framing": "wide",
    "place": "inside",
    "angle": "aerial",
@@ -12703,20 +12751,20 @@
    "tone": "cool"
   },
   "v5g_p50_c05": {
-   "setting": "drawn card: FOR ONE QUARTER",
+   "setting": "words over v5r_p51_01",
    "framing": "wide",
    "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p50_02": {
-   "setting": "close view of a green indicator lamp lit on a server cabinet door, others dark",
+   "setting": "close view of a green indicator lamp lit on a server cabinet door, others dark.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p51_c01": {
    "setting": "drawn document: PROSPECTUS AND QUARTERLY FILING: RISK FACTORS",
@@ -12727,7 +12775,7 @@
    "tone": "cool"
   },
   "nasa_iss063e025381": {
-   "setting": "suspension bridge main cable",
+   "setting": "iss063e025381 2020-06-07 ss063e025381",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -12735,7 +12783,7 @@
    "tone": "cool"
   },
   "v5r_p51_02": {
-   "setting": "one locked cage",
+   "setting": "close view of a single locked mesh cage of server racks glowing amber.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -12772,34 +12820,34 @@
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5p_p51_02": {
-   "setting": "a long server hall aisle with one whole row of cabinets dark and empty, the rest lit",
+   "setting": "a data hall aisle where the cabinets on the left side are switched off and completely dark",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p51_c04": {
-   "setting": "drawn card: ABOUT A THIRD OF SALES",
+   "setting": "words over v5p_p51_02",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p51_03": {
-   "setting": "close view of an unplugged bundle of network cables lying on a data hall floor",
+   "setting": "close view of an unplugged bundle of network cables lying on a data hall floor.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5_musk4": {
-   "setting": "voting marbles and chess pieces",
+   "setting": "Elon Musk in his fifties, navy suit, arms folded, seen slightly from below, crimson and go",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12823,7 +12871,7 @@
    "tone": "cool"
   },
   "v5_p52_02": {
-   "setting": "voting marbles and chess pieces",
+   "setting": "a wooden tray of mostly red ballot marbles with a few white ones, crimson cloth.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -12847,28 +12895,28 @@
    "tone": "warm"
   },
   "v5p_p52_02": {
-   "setting": "an empty executive chair facing a wall of screens showing a rocket launch, evening light",
+   "setting": "one empty black leather executive chair alone, seen from behind, facing a floor to ceiling",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
-  "nasa_ksc_2015_1340": {
-   "setting": "launch, KSC-2015-1340 2015-02-11",
-   "framing": "wide",
+  "nasa_nhq202608300023": {
+   "setting": "Nancy Grace Roman Space Telescope Launch 2026-08-30 202608300023",
+   "framing": "medium",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
   "v5g_p53_c01": {
-   "setting": "drawn card: NOT EVERY NUMBER IS GOING UP",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over nasa_nhq202608300023",
+   "framing": "medium",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p53_chart": {
    "setting": "foggy mountain chairlift",
@@ -12879,7 +12927,7 @@
    "tone": "cool"
   },
   "nasa_ksc_20220421_ph_kls01_0042": {
-   "setting": "launch, Artemis I, Crew-4, & Starlink Rockets on 2022-04-21",
+   "setting": "Artemis I, Crew-4, & Starlink Rockets on the Pad 2022-04-21 h_kls01_0042",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -12887,15 +12935,15 @@
    "tone": "cool"
   },
   "v5g_p53_c02": {
-   "setting": "drawn card: FROM 44 A YEAR EARLIER",
+   "setting": "words over nasa_ksc_20220421_ph_kls01_0042",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5r_p53_03": {
-   "setting": "household terminal",
+   "setting": "a family seen from behind setting up a flat white satellite terminal in a back garden, eve",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -12919,12 +12967,12 @@
    "tone": "warm"
   },
   "v5g_p53_c03": {
-   "setting": "drawn card: LESS PER SUBSCRIBER THAN A YEAR BEFORE",
-   "framing": "wide",
+   "setting": "words over v5p_p53_02",
+   "framing": "close",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p54_c01": {
    "setting": "drawn card: FOR A FEW WEEKS",
@@ -12935,7 +12983,7 @@
    "tone": "cool"
   },
   "v5_p54_01": {
-   "setting": "electric car assembly line",
+   "setting": "an electric car assembly line with bright red robot arms around unbadged car bodies.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12943,7 +12991,7 @@
    "tone": "warm"
   },
   "v5_p54_03": {
-   "setting": "electric car assembly line",
+   "setting": "a row of unbadged electric cars charging at sunset with coloured cables.",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -12951,7 +12999,7 @@
    "tone": "warm"
   },
   "v5_musk5": {
-   "setting": "electric car assembly line",
+   "setting": "Elon Musk in his fifties, grey t-shirt, relaxed half smile, head and shoulders on the left",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12967,15 +13015,15 @@
    "tone": "cool"
   },
   "v5p_p54_01": {
-   "setting": "a long empty board table with many chairs in a high glass room at dusk",
+   "setting": "a long empty board table with many chairs in a high glass room at dusk.",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5p_p54_02": {
-   "setting": "four people seen from behind sitting down at a round table with blank folders",
+   "setting": "four people seen from behind sitting down at a round table with blank folders.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12983,7 +13031,7 @@
    "tone": "warm"
   },
   "v5_p54_02": {
-   "setting": "electric car assembly line",
+   "setting": "a robot welder throwing orange sparks on a bare car frame.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -12991,7 +13039,7 @@
    "tone": "warm"
   },
   "v5_p54_04": {
-   "setting": "electric car assembly line",
+   "setting": "close view of a plain unmarked plug in a car charging port with a cool blue ring light.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -12999,12 +13047,12 @@
    "tone": "warm"
   },
   "v5g_p55_c01": {
-   "setting": "drawn card: 7 DECEMBER 2026",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over v5_p54_04",
+   "framing": "close",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p55_c02": {
    "setting": "drawn document: \"unable to reach agreement on price and other terms\"",
@@ -13015,7 +13063,7 @@
    "tone": "cool"
   },
   "v5r_p55_02": {
-   "setting": "electric car plant exterior",
+   "setting": "a long electric car factory with rows of unbadged new cars outside at sunset, aerial.",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -13023,7 +13071,7 @@
    "tone": "warm"
   },
   "v5p_p55_01": {
-   "setting": "close view of two plain pens laid down on an unsigned blank agreement, chairs pushed back",
+   "setting": "close view of two plain pens laid down on an unsigned blank agreement, chairs pushed back.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -13031,7 +13079,7 @@
    "tone": "warm"
   },
   "nasa_ksc_20250226_ph_kwc01_0001": {
-   "setting": "launch, SpaceX CLPS IM-2 Liftoff 2025-02-26",
+   "setting": "SpaceX CLPS IM-2 Liftoff 2025-02-26 h_kwc01_0001",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -13039,12 +13087,12 @@
    "tone": "warm"
   },
   "v5g_p55_c03": {
-   "setting": "drawn card: A SEPARATE COMPANY",
-   "framing": "wide",
-   "place": "inside",
+   "setting": "words over nasa_ksc_20250226_ph_kwc01_0001",
+   "framing": "medium",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p56_c01": {
    "setting": "drawn card: TWO OPEN QUESTIONS",
@@ -13055,31 +13103,31 @@
    "tone": "cool"
   },
   "v5r_p56_01": {
-   "setting": "unmarked server cabinet",
+   "setting": "one unmarked closed server cabinet glowing behind a mesh door, blue light.",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5_p56_04": {
-   "setting": "two shutters in a whitewashed wall",
-   "framing": "close",
+  "v5g_p56_c02": {
+   "setting": "words over v5r_p56_01",
+   "framing": "medium",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
    "tone": "cool"
   },
-  "v5p_p56_01": {
-   "setting": "three tall cylindrical glass containers with coloured sand at different unknown levels hid",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
+  "nasa_iss073e0000706": {
+   "setting": "The SpaceX Dragon cargo craft approaches the International S 2025-04-22 s073e0000706",
+   "framing": "close",
+   "place": "outside",
+   "angle": "aerial",
    "kind": "photo",
    "tone": "warm"
   },
   "nasa_iss072e005655": {
-   "setting": "Dragon at the space station, The SpaceX Dragon Freedom approaches the 2024-09-29",
+   "setting": "The SpaceX Dragon Freedom approaches the International Space 2024-09-29 ss072e005655",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -13087,11 +13135,11 @@
    "tone": "cool"
   },
   "v5g_p57_c01": {
-   "setting": "drawn card: SO WHO PAID FOR SPACEX?",
+   "setting": "words over nasa_iss072e005655",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p57_01": {
@@ -13108,10 +13156,10 @@
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "nasa_ksc_20190309_ph_ilw01_0019": {
-   "setting": "Dragon recovery at sea, SpaceX Demo-1 Crew Dragon Capsule Return 2019-03-09",
+   "setting": "SpaceX Demo-1 Crew Dragon Capsule Returns to Port Canaveral 2019-03-09 h_ilw01_0019",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -13119,15 +13167,15 @@
    "tone": "warm"
   },
   "v5g_p57_c02": {
-   "setting": "drawn card: MILESTONE BY MILESTONE",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "setting": "words over nasa_ksc_20190309_ph_ilw01_0019",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "nasa_iss067e014471": {
-   "setting": "relay race on a red track",
+   "setting": "iss067e014471 2022-04-12 ss067e014471",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -13135,7 +13183,7 @@
    "tone": "cool"
   },
   "nasa_iss062e082060": {
-   "setting": "subscribers around the world",
+   "setting": "iss062e082060 2020-03-05 ss062e082060",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -13148,14 +13196,14 @@
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5g_p57_c03": {
-   "setting": "drawn card: SINCE JUNE 2026",
+   "setting": "words over v5p_p57_03",
    "framing": "wide",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "photo",
    "tone": "cool"
   },
   "v5p_p57_04": {
@@ -13167,7 +13215,7 @@
    "tone": "warm"
   },
   "v5p_p57_05": {
-   "setting": "close view of hands holding a plain certificate with a gold seal and no writing",
+   "setting": "close view of two hands holding a plain cream certificate with a thin gold border and a sm",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -13180,10 +13228,10 @@
    "place": "outside",
    "angle": "aerial",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "nasa_ksc_20230314_ph_kno07_0013": {
-   "setting": "relay race on a red track",
+   "setting": "NASA/SpaceX CRS-27 Liftoff 2023-03-14 h_kno07_0013",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -13207,7 +13255,7 @@
    "tone": "cool"
   },
   "nasa_iss072e004110": {
-   "setting": "Dragon at the space station, The SpaceX Dragon Freedom approaches the 2024-09-29",
+   "setting": "The SpaceX Dragon Freedom approaches the International Space 2024-09-29 ss072e004110",
    "framing": "medium",
    "place": "outside",
    "angle": "aerial",
@@ -13215,12 +13263,12 @@
    "tone": "warm"
   },
   "v5g_p57_c06": {
-   "setting": "drawn card: NEW MONEY IS PAYING THE DIFFERENCE",
-   "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "setting": "words over nasa_iss072e004110",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p58_c01": {
    "setting": "drawn card: THREE THINGS TO COME",
@@ -13231,7 +13279,7 @@
    "tone": "cool"
   },
   "nasa_afrc2025_0036_21": {
-   "setting": "launch, SPHEREx/PUNCH Rocket Launch 2025-03-12",
+   "setting": "SPHEREx/PUNCH Rocket Launch 2025-03-12 2025_0036_21",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -13239,7 +13287,7 @@
    "tone": "warm"
   },
   "v5p_p58_01": {
-   "setting": "close view of a blank desk calendar with pages fanning in a breeze from an open window",
+   "setting": "close view of a blank desk calendar with pages fanning in a breeze from an open window.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -13247,7 +13295,7 @@
    "tone": "warm"
   },
   "nasa_iss040e117941": {
-   "setting": "aurora seen from orbit, Earth Observation 2014-08-27",
+   "setting": "Earth Observation 2014-08-27 ss040e117941",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -13255,7 +13303,7 @@
    "tone": "warm"
   },
   "nasa_iss067e302248": {
-   "setting": "lighthouse at dusk",
+   "setting": "iss067e302248 2022-08-31 ss067e302248",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -13263,15 +13311,15 @@
    "tone": "warm"
   },
   "v5g_p59_c01": {
-   "setting": "drawn card: 12 JUNE 2027",
+   "setting": "words over nasa_iss067e302248",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5_musk6": {
-   "setting": "old city gate and padlock",
+   "setting": "Elon Musk in his fifties looking down thoughtfully, dark blue shirt, close head study, cop",
    "framing": "medium",
    "place": "inside",
    "angle": "ground",
@@ -13279,22 +13327,22 @@
    "tone": "warm"
   },
   "v5_p59_02": {
-   "setting": "old city gate and padlock",
+   "setting": "a big brass padlock hanging open on a rusty chain across an old wooden city gate.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5p_p59_01": {
-   "setting": "close view of a plain certificate lying under a clear glass dome on a velvet cloth",
+  "v5g_p59_c02": {
+   "setting": "words over v5_p59_02",
    "framing": "close",
-   "place": "inside",
+   "place": "outside",
    "angle": "ground",
    "kind": "photo",
    "tone": "warm"
   },
-  "v5g_p59_c02": {
+  "v5g_p59_c03": {
    "setting": "drawn card: THE LOCK-UP ENDS",
    "framing": "wide",
    "place": "inside",
@@ -13302,16 +13350,16 @@
    "kind": "chart",
    "tone": "cool"
   },
-  "v5p_p59_02": {
-   "setting": "close view of a hand lifting a glass dome off a plain certificate",
-   "framing": "close",
+  "v5g_p59_c04": {
+   "setting": "drawn card: FREE TO SELL SOME",
+   "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "photo",
-   "tone": "warm"
+   "kind": "chart",
+   "tone": "cool"
   },
   "nasa_nhq202212160005": {
-   "setting": "booster landing, SWOT Launch 2022-12-16",
+   "setting": "SWOT Launch 2022-12-16 202212160005",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -13319,7 +13367,7 @@
    "tone": "warm"
   },
   "v5_p60_01": {
-   "setting": "radio mast on a red mesa",
+   "setting": "a tall steel lattice radio mast with guy wires on a red rock mesa under a deep blue sky.",
    "framing": "wide",
    "place": "outside",
    "angle": "ground",
@@ -13327,7 +13375,7 @@
    "tone": "cool"
   },
   "v5_p60_03": {
-   "setting": "radio mast on a red mesa",
+   "setting": "aerial view of a lone thin steel lattice radio mast casting a long shadow over snowy blue ",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -13335,7 +13383,7 @@
    "tone": "cool"
   },
   "v5_p60_02": {
-   "setting": "radio mast on a red mesa",
+   "setting": "close view of white rectangular antenna panels on a steel lattice mast lit orange by sunse",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -13348,10 +13396,10 @@
    "place": "outside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5_p60_04": {
-   "setting": "radio mast on a red mesa",
+   "setting": "a hand holding a phone with a blank screen on a remote misty trail.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -13367,23 +13415,23 @@
    "tone": "cool"
   },
   "v5g_p60_c01": {
-   "setting": "drawn card: PAID MOSTLY IN NEW SHARES",
+   "setting": "words over v5g_p60_map",
    "framing": "wide",
    "place": "inside",
    "angle": "ground",
-   "kind": "chart",
+   "kind": "map",
    "tone": "cool"
   },
   "v5p_p60_02": {
-   "setting": "close view of a printing roller feeding out blank certificates with gold borders",
+   "setting": "close view of a printing roller feeding out blank certificates with gold borders.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
    "kind": "photo",
-   "tone": "warm"
+   "tone": "cool"
   },
   "v5_p61_01": {
-   "setting": "city rooftops at dawn",
+   "setting": "people seen from behind on a city rooftop at sunrise watching a long golden exhaust trail ",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -13399,7 +13447,7 @@
    "tone": "cool"
   },
   "v5p_p61_01": {
-   "setting": "close view of a neat stack of thick filings with coloured tabs under a warm lamp",
+   "setting": "close view of a neat stack of thick filings with coloured tabs under a warm lamp.",
    "framing": "close",
    "place": "inside",
    "angle": "ground",
@@ -13407,7 +13455,7 @@
    "tone": "warm"
   },
   "nasa_iss023e058455": {
-   "setting": "city rooftops at dawn",
+   "setting": "Earth Observations taken by the Expedition 23 Crew 2010-05-29 ss023e058455",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",
@@ -13415,12 +13463,12 @@
    "tone": "warm"
   },
   "v5g_p61_c01": {
-   "setting": "drawn card: FOR EDUCATION ONLY",
+   "setting": "words over nasa_iss023e058455",
    "framing": "wide",
-   "place": "inside",
-   "angle": "ground",
-   "kind": "chart",
-   "tone": "cool"
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
   },
   "v5g_p61_c02": {
    "setting": "drawn card: NOT INVESTMENT ADVICE",
@@ -13431,7 +13479,7 @@
    "tone": "cool"
   },
   "v5_p61_02": {
-   "setting": "city rooftops at dawn",
+   "setting": "a child on a parent's shoulders pointing at the bright morning sky.",
    "framing": "close",
    "place": "outside",
    "angle": "ground",
@@ -13439,7 +13487,7 @@
    "tone": "cool"
   },
   "nasa_iss070e026402": {
-   "setting": "aurora seen from orbit, iss070e026402 2023-11-17",
+   "setting": "iss070e026402 2023-11-17 ss070e026402",
    "framing": "wide",
    "place": "outside",
    "angle": "aerial",

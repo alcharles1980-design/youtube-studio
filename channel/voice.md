@@ -34,3 +34,7 @@ Shorts: 30-60 seconds, vertical 9:16. Long videos: 12-16 minutes, 16:9 (the cate
 No intro, no channel name at the start, no subscribe pitch before the payoff.
 Never on camera. Visuals: animated charts, counters, kinetic text, simple 2D illustrations.
 Every video ends with: "Educational only. Not investment advice."
+
+## Added 28 Dec 2026 (Albert)
+- varied pitch, pace and tone, close and clear, the engine take unprocessed, no breath before a word; Albert hears a minute of any new voice first (Albert, 28 Dec 2026); SCRIPT_FLAWS V15, V16, V17.
+- His words: "too monotonous and monotone. We need varied pitch, pace, and tonality" (27 Dec); "some kind of distant sounding voice", "like someone's taking a breath before speaking" (28 Dec 00:46 ET); "Much better i prefer 5 voice A raw take.mp3" (01:04 ET).

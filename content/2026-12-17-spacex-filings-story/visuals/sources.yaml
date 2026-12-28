@@ -6,9 +6,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-20'
-  chapter: '7'
+  chapter: Promise
   kind: photo
-  looked: Falcon Heavy demo flight lifting off from Kennedy Space Center, 6 Feb 2018, seen across marsh and sea; no people; a small SpaceX sign far right (not a logo feature). Must be captioned as 2018, a Falcon Heavy, not a 2026 launch
+  looked: Falcon Heavy demo flight lifting off from Kennedy Space Center, 6 Feb 2018,
+    seen across marsh and sea; no people; a small SpaceX sign far right (not a logo
+    feature). Must be captioned as 2018, a Falcon Heavy, not a 2026 launch
   file_url: http://images-assets.nasa.gov/image/KSC-20180206-PH_KLS02_0042/KSC-20180206-PH_KLS02_0042~large.jpg
   date_created: '2018-02-06'
 - id: nasa_iss073e0735314
@@ -18,9 +20,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-20'
-  chapter: '6'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'A Dragon cargo spacecraft approaching the ISS seen through a window with Earth below; no people, no logos. Caption: Dragon cargo ship (not Starship)'
+  looked: 'A Dragon cargo spacecraft approaching the ISS seen through a window with
+    Earth below; no people, no logos. Caption: Dragon cargo ship (not Starship)'
   file_url: http://images-assets.nasa.gov/image/iss073e0735314/iss073e0735314~large.jpg
   date_created: '2025-08-25'
 - id: nasa_ksc_2010_5801
@@ -30,9 +33,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-20'
-  chapter: '2'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: Falcon 9 with a Dragon spacecraft climbing on a pillar of smoke after launch from Cape Canaveral, seen across the water from far away on 8 Dec 2010; no people, no logos. Caption as the December 2010 demo flight
+  looked: Falcon 9 with a Dragon spacecraft climbing on a pillar of smoke after launch
+    from Cape Canaveral, seen across the water from far away on 8 Dec 2010; no people,
+    no logos. Caption as the December 2010 demo flight
   file_url: http://images-assets.nasa.gov/image/KSC-2010-5801/KSC-2010-5801~large.jpg
   date_created: '2010-12-08'
 - id: nasa_iss047e050792
@@ -42,9 +47,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Tim Kopra'
   date_fetched: '2026-12-20'
-  chapter: '2'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: A SpaceX Dragon cargo craft seen from a station window over cloudy Earth, 10 Apr 2016, about to be grappled; no people; caption as a 2016 cargo flight
+  looked: A SpaceX Dragon cargo craft seen from a station window over cloudy Earth,
+    10 Apr 2016, about to be grappled; no people; caption as a 2016 cargo flight
   file_url: http://images-assets.nasa.gov/image/iss047e050792/iss047e050792~large.jpg
   date_created: '2016-04-10'
 - id: nasa_iss067e014471
@@ -54,9 +60,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-20'
-  chapter: '2'
+  chapter: Payoff
   kind: photo
-  looked: SpaceX Crew Dragon (Endurance) seen from a station window over Earth, 12 Apr 2022; no people. Caption as a 2022 crew capsule, not the first crew flight
+  looked: SpaceX Crew Dragon (Endurance) seen from a station window over Earth, 12
+    Apr 2022; no people. Caption as a 2022 crew capsule, not the first crew flight
   file_url: http://images-assets.nasa.gov/image/iss067e014471/iss067e014471~large.jpg
   date_created: '2022-04-12'
 - id: nasa_ksc_2012_5707
@@ -66,9 +73,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-20'
-  chapter: '2'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: A white Falcon 9 rocket with a Dragon capsule on top, on a pad tower under cloudy sky, Oct 2012 (CRS-1 preparations); no people visible
+  looked: A white Falcon 9 rocket with a Dragon capsule on top, on a pad tower under
+    cloudy sky, Oct 2012 (CRS-1 preparations); no people visible
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5707/KSC-2012-5707~large.jpg
   date_created: '2012-10-07'
 - id: nasa_ksc_20171215_ph_kls01_0093
@@ -78,23 +86,13 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-20'
-  chapter: '2'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: A Falcon 9 first stage descending under its own power against a blue sky with cloud, after the CRS-13 launch on 15 Dec 2017; no people. Caption as 2017, not the December 2015 first landing
+  looked: A Falcon 9 first stage descending under its own power against a blue sky
+    with cloud, after the CRS-13 launch on 15 Dec 2017; no people. Caption as 2017,
+    not the December 2015 first landing
   file_url: http://images-assets.nasa.gov/image/KSC-20171215-PH_KLS01_0093/KSC-20171215-PH_KLS01_0093~large.jpg
   date_created: '2017-12-15'
-- id: nasa_0700860
-  url: https://images.nasa.gov/details/0700860
-  title: International Space Station (ISS)
-  author: MSFC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / MSFC'
-  date_fetched: '2026-12-27'
-  chapter: '1'
-  kind: photo
-  looked: ISS from Space Shuttle above Earth's blue limb, 17 Sept 2006, gold solar wings; no logo or lettering visible
-  file_url: http://images-assets.nasa.gov/image/0700860/0700860~large.jpg
-  date_created: '2006-09-17'
 - id: nasa_iss023e057948
   url: https://images.nasa.gov/details/iss023e057948
   title: Earth Observations taken by the Expedition 23 Crew
@@ -102,9 +100,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '1'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: Sunset layers on Earth limb over the Indian Ocean, 2010; white caption strip cropped off
+  looked: Sunset layers on Earth limb over the Indian Ocean, 2010; white caption strip
+    cropped off
   file_url: http://images-assets.nasa.gov/image/iss023e057948/iss023e057948~large.jpg
   date_created: '2010-05-25'
 - id: nasa_iss028e007274
@@ -114,35 +113,12 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '1'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: Sun on the Earth limb, 2011; no people, no text; cropped off centre so it is not a near copy of iss072e159172
+  looked: Sun on the Earth limb, 2011; no people, no text; cropped off centre so it
+    is not a near copy of iss072e159172
   file_url: http://images-assets.nasa.gov/image/iss028e007274/iss028e007274~large.jpg
   date_created: '2011-06-11'
-- id: nasa_iss052e004998
-  url: https://images.nasa.gov/details/iss052e004998
-  title: Earth observation taken by the Expedition 52 crew
-  author: Jack Fischer
-  licence: NASA public domain
-  credit_line: 'Image: NASA / Jack Fischer'
-  date_fetched: '2026-12-28'
-  chapter: '3'
-  kind: photo
-  looked: Station solar array, aurora and stars, 2017
-  file_url: http://images-assets.nasa.gov/image/iss052e004998/iss052e004998~large.jpg
-  date_created: '2017-06-19'
-- id: nasa_iss072e159172
-  url: https://images.nasa.gov/details/iss072e159172
-  title: The aurora borealis blankets the Earth
-  author: JSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / JSC'
-  date_fetched: '2026-12-28'
-  chapter: '3'
-  kind: photo
-  looked: Aurora over Canada from the station, 2024
-  file_url: http://images-assets.nasa.gov/image/iss072e159172/iss072e159172~large.jpg
-  date_created: '2024-10-30'
 - id: nasa_iss069e032998
   url: https://images.nasa.gov/details/iss069e032998
   title: iss069e032998
@@ -150,7 +126,7 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '3'
+  chapter: 'Chapter 5: The third quarter of 2026'
   kind: photo
   looked: Night lights of Los Angeles from the station, 2023
   file_url: http://images-assets.nasa.gov/image/iss069e032998/iss069e032998~large.jpg
@@ -162,7 +138,7 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '3'
+  chapter: Payoff
   kind: photo
   looked: Night lights of Seoul from the station, 2020
   file_url: http://images-assets.nasa.gov/image/iss062e082060/iss062e082060~large.jpg
@@ -174,19 +150,20 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '3'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
   looked: City lights of North America with airglow, 2024
   file_url: http://images-assets.nasa.gov/image/iss070e062746/iss070e062746~large.jpg
   date_created: '2024-01-10'
 - id: nasa_iss059e104771
   url: https://images.nasa.gov/details/iss059e104771
-  title: 'JEM Small Satellite Orbital Deployer #11 (J-SSOD #11) micro-satellite deployment mission'
+  title: 'JEM Small Satellite Orbital Deployer #11 (J-SSOD #11) micro-satellite deployment
+    mission'
   author: Nick Hague
   licence: NASA public domain
   credit_line: 'Image: NASA / Nick Hague'
   date_fetched: '2026-12-28'
-  chapter: '3'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
   looked: Three small cube satellites leaving the station, 2019; not Starlink
   file_url: http://images-assets.nasa.gov/image/iss059e104771/iss059e104771~large.jpg
@@ -198,23 +175,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '6'
+  chapter: 'Chapter 6: What SpaceX says it is building'
   kind: photo
   looked: Gulf coast from Louisiana to Florida from the station, 2021
   file_url: http://images-assets.nasa.gov/image/iss065e027390/iss065e027390~large.jpg
   date_created: '2021-05-08'
-- id: nasa_iss070e129384
-  url: https://images.nasa.gov/details/iss070e129384
-  title: iss070e129384
-  author: JSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / JSC'
-  date_fetched: '2026-12-28'
-  chapter: '6'
-  kind: photo
-  looked: Atchafalaya Delta, Louisiana, from the station, 2024
-  file_url: http://images-assets.nasa.gov/image/iss070e129384/iss070e129384~large.jpg
-  date_created: '2024-03-23'
 - id: nasa_iss063e025381
   url: https://images.nasa.gov/details/iss063e025381
   title: iss063e025381
@@ -222,7 +187,7 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '7'
+  chapter: 'Chapter 7: Good news, then what could go wrong'
   kind: photo
   looked: Tropical Storm Cristobal from the station, 2020
   file_url: http://images-assets.nasa.gov/image/iss063e025381/iss063e025381~large.jpg
@@ -234,9 +199,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kevin Davis and Kevin O''Con'
   date_fetched: '2026-12-28'
-  chapter: '7'
+  chapter: Payoff
   kind: photo
-  looked: Falcon 9 and Dragon climbing at night from pad 39A, March 2023; no people, no logo visible
+  looked: Falcon 9 and Dragon climbing at night from pad 39A, March 2023; no people,
+    no logo visible
   file_url: http://images-assets.nasa.gov/image/KSC-20230314-PH-KNO07_0013/KSC-20230314-PH-KNO07_0013~large.jpg
   date_created: '2023-03-14'
 - id: nasa_iss067e302248
@@ -246,7 +212,7 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '7'
+  chapter: Payoff
   kind: photo
   looked: Night lights around the Mediterranean from the station, 2022
   file_url: http://images-assets.nasa.gov/image/iss067e302248/iss067e302248~large.jpg
@@ -258,7 +224,7 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '7'
+  chapter: Close
   kind: photo
   looked: Aurora Australis from the station, 2010; white caption strip cropped off
   file_url: http://images-assets.nasa.gov/image/iss023e058455/iss023e058455~large.jpg
@@ -338,9 +304,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / John Kraus'
   date_fetched: '2026-12-28'
-  chapter: '3'
+  chapter: Hook
   kind: photo
-  looked: 'Nancy Grace Roman Space Telescope Preflight; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Nancy Grace Roman Space Telescope Preflight; looked on the contact sheet:
+    SpaceX hardware or the subject as titled, no portrait; any lettering is what is
+    painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ20260829_admin_0003/NHQ20260829_admin_0003~large.jpg
   date_created: '2026-08-29'
 - id: nasa_ksc_20230605_ph_fmx01_0206
@@ -350,23 +318,13 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Frank Michaux'
   date_fetched: '2026-12-28'
-  chapter: '3'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'NASA''s SpX-28 Liftoff; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'NASA''s SpX-28 Liftoff; looked on the contact sheet: SpaceX hardware or
+    the subject as titled, no portrait; any lettering is what is painted on the real
+    vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20230605-PH-FMX01_0206/KSC-20230605-PH-FMX01_0206~large.jpg
   date_created: '2023-06-05'
-- id: nasa_iss040e089021
-  url: https://images.nasa.gov/details/iss040e089021
-  title: Earth Observation
-  author: Reid Wiseman
-  licence: NASA public domain
-  credit_line: 'Image: NASA / Reid Wiseman'
-  date_fetched: '2026-12-28'
-  chapter: '3'
-  kind: photo
-  looked: 'Earth Observation; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/iss040e089021/iss040e089021~large.jpg
-  date_created: '2014-08-06'
 - id: nasa_nhq202608300017
   url: https://images.nasa.gov/details/NHQ202608300017
   title: Nancy Grace Roman Space Telescope Launch
@@ -374,9 +332,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Joel Kowsky'
   date_fetched: '2026-12-28'
-  chapter: '5'
+  chapter: Promise
   kind: photo
-  looked: 'Nancy Grace Roman Space Telescope Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Nancy Grace Roman Space Telescope Launch; looked on the contact sheet:
+    SpaceX hardware or the subject as titled, no portrait; any lettering is what is
+    painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202608300017/NHQ202608300017~large.jpg
   date_created: '2026-08-30'
 - id: nasa_ksc_2010_5768
@@ -386,9 +346,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '10'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'KSC-2010-5768; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'KSC-2010-5768; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-2010-5768/KSC-2010-5768~large.jpg
   date_created: '2010-12-03'
 - id: nasa_ksc_2010_5770
@@ -398,9 +359,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '10'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: 'KSC-2010-5770; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'KSC-2010-5770; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-2010-5770/KSC-2010-5770~large.jpg
   date_created: '2010-12-03'
 - id: nasa_iss052e000436
@@ -410,23 +372,13 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Jack Fischer'
   date_fetched: '2026-12-28'
-  chapter: '10'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: 'SpaceX-11 Dragon capture for docking; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX-11 Dragon capture for docking; looked on the contact sheet: SpaceX
+    hardware or the subject as titled, no portrait; any lettering is what is painted
+    on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss052e000436/iss052e000436~large.jpg
   date_created: '2017-06-05'
-- id: nasa_ksc_2010_5774
-  url: https://images.nasa.gov/details/KSC-2010-5774
-  title: KSC-2010-5774
-  author: KSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / KSC'
-  date_fetched: '2026-12-28'
-  chapter: '11'
-  kind: photo
-  looked: 'KSC-2010-5774; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/KSC-2010-5774/KSC-2010-5774~large.jpg
-  date_created: '2010-12-04'
 - id: nasa_iss073e0685684
   url: https://images.nasa.gov/details/iss073e0685684
   title: The city lights of New Delhi, India, underneath a starry night sky
@@ -434,9 +386,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '15'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'The city lights of New Delhi, India, underneath a starry night sky; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'The city lights of New Delhi, India, underneath a starry night sky; looked
+    on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any
+    lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss073e0685684/iss073e0685684~large.jpg
   date_created: '2025-08-21'
 - id: nasa_iss059e051334
@@ -446,9 +400,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '17'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'iss059e051334; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'iss059e051334; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss059e051334/iss059e051334~large.jpg
   date_created: '2019-05-06'
 - id: nasa_iss074e0723944
@@ -458,23 +413,13 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '17'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'A SpaceX Dragon cargo spacecraft departs from the International Space Station; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'A SpaceX Dragon cargo spacecraft departs from the International Space Station;
+    looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait;
+    any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss074e0723944/iss074e0723944~large.jpg
   date_created: '2026-06-16'
-- id: nasa_iss059e043274
-  url: https://images.nasa.gov/details/iss059e043274
-  title: iss059e043274
-  author: JSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / JSC'
-  date_fetched: '2026-12-28'
-  chapter: '17'
-  kind: photo
-  looked: 'iss059e043274; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/iss059e043274/iss059e043274~large.jpg
-  date_created: '2019-05-06'
 - id: nasa_ksc_20180402_ph_awg07_0013
   url: https://images.nasa.gov/details/KSC-20180402-PH_AWG07_0013
   title: SpaceX CRS-14 Liftoff
@@ -482,9 +427,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Tony Gray; Tim Powers; Tim Terry'
   date_fetched: '2026-12-28'
-  chapter: '18'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'SpaceX CRS-14 Liftoff; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX CRS-14 Liftoff; looked on the contact sheet: SpaceX hardware or
+    the subject as titled, no portrait; any lettering is what is painted on the real
+    vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20180402-PH_AWG07_0013/KSC-20180402-PH_AWG07_0013~large.jpg
   date_created: '2018-04-02'
 - id: nasa_iss056e075963
@@ -494,9 +441,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '18'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'iss056e075963; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'iss056e075963; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss056e075963/iss056e075963~large.jpg
   date_created: '2018-07-03'
 - id: nasa_iss059e043268
@@ -506,9 +454,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '19'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'iss059e043268; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'iss059e043268; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss059e043268/iss059e043268~large.jpg
   date_created: '2019-05-06'
 - id: nasa_ksc_20190725_ph_csh01_0021
@@ -518,35 +467,13 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Cory Huston'
   date_fetched: '2026-12-28'
-  chapter: '19'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'Live Coverage of SpaceX CRS-18 Launch to the International Space; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Live Coverage of SpaceX CRS-18 Launch to the International Space; looked
+    on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any
+    lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20190725-PH_CSH01_0021/KSC-20190725-PH_CSH01_0021~large.jpg
   date_created: '2019-07-25'
-- id: nasa_nhq20261001_admin_0012
-  url: https://images.nasa.gov/details/NHQ20261001_admin_0012
-  title: Falcon 9 Landing Following NASA's SpaceX Crew-13 Launch
-  author: NASA/John Kraus
-  licence: NASA public domain
-  credit_line: 'Image: NASA / John Kraus'
-  date_fetched: '2026-12-28'
-  chapter: '20'
-  kind: photo
-  looked: 'Falcon 9 Landing Following NASA''s SpaceX Crew-13 Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/NHQ20261001_admin_0012/NHQ20261001_admin_0012~large.jpg
-  date_created: '2026-10-01'
-- id: nasa_afrc2025_0170_06
-  url: https://images.nasa.gov/details/AFRC2025-0170-06
-  title: Sentinel Launch-6B Launch
-  author: NASA/Carla Thomas
-  licence: NASA public domain
-  credit_line: 'Image: NASA / Carla Thomas'
-  date_fetched: '2026-12-28'
-  chapter: '20'
-  kind: photo
-  looked: 'Sentinel Launch-6B Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/AFRC2025-0170-06/AFRC2025-0170-06~large.jpg
-  date_created: '2025-11-16'
 - id: nasa_ksc_20190725_ph_kls01_0125
   url: https://images.nasa.gov/details/KSC-20190725-PH_KLS01_0125
   title: Live Coverage of SpaceX CRS-18 Launch to the International Space
@@ -554,9 +481,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '20'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'Live Coverage of SpaceX CRS-18 Launch to the International Space; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Live Coverage of SpaceX CRS-18 Launch to the International Space; looked
+    on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any
+    lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20190725-PH_KLS01_0125/KSC-20190725-PH_KLS01_0125~large.jpg
   date_created: '2019-07-25'
 - id: nasa_ksc_20240928_ph_kls03_0159
@@ -566,9 +495,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '20'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'NASA''s SpaceX Crew-9 Liftoff; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'NASA''s SpaceX Crew-9 Liftoff; looked on the contact sheet: SpaceX hardware
+    or the subject as titled, no portrait; any lettering is what is painted on the
+    real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20240928-PH-KLS03_0159/KSC-20240928-PH-KLS03_0159~large.jpg
   date_created: '2024-09-28'
 - id: nasa_ksc_20230521_ph_jbs01_0076
@@ -578,9 +509,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Ben Smegelsky'
   date_fetched: '2026-12-28'
-  chapter: '21'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'Axiom-2 Launch Show & Liftoff; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Axiom-2 Launch Show & Liftoff; looked on the contact sheet: SpaceX hardware
+    or the subject as titled, no portrait; any lettering is what is painted on the
+    real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20230521-PH-JBS01_0076/KSC-20230521-PH-JBS01_0076~large.jpg
   date_created: '2023-05-21'
 - id: nasa_ksc_20190309_ph_ilw01_0019
@@ -590,9 +523,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Isaac Watson'
   date_fetched: '2026-12-28'
-  chapter: '21'
+  chapter: Payoff
   kind: photo
-  looked: 'SpaceX Demo-1 Crew Dragon Capsule Returns to Port Canaveral; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX Demo-1 Crew Dragon Capsule Returns to Port Canaveral; looked on
+    the contact sheet: SpaceX hardware or the subject as titled, no portrait; any
+    lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20190309-PH_ILW01_0019/KSC-20190309-PH_ILW01_0019~large.jpg
   date_created: '2019-03-09'
 - id: nasa_ksc_20210502_ph_jbp01_0001
@@ -602,47 +537,13 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Jamie Peer'
   date_fetched: '2026-12-28'
-  chapter: '21'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'SpaceX Crew-1 Splashdown Drone Imagery; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX Crew-1 Splashdown Drone Imagery; looked on the contact sheet: SpaceX
+    hardware or the subject as titled, no portrait; any lettering is what is painted
+    on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20210502-PH-JBP01_0001/KSC-20210502-PH-JBP01_0001~large.jpg
   date_created: '2021-05-02'
-- id: nasa_iss053e023965
-  url: https://images.nasa.gov/details/iss053e023965
-  title: iss053e023965
-  author: JSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / JSC'
-  date_fetched: '2026-12-28'
-  chapter: '23'
-  kind: photo
-  looked: 'iss053e023965; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/iss053e023965/iss053e023965~large.jpg
-  date_created: '2017-09-15'
-- id: nasa_iss040e088976
-  url: https://images.nasa.gov/details/iss040e088976
-  title: Earth Observation
-  author: Reid Wiseman
-  licence: NASA public domain
-  credit_line: 'Image: NASA / Reid Wiseman'
-  date_fetched: '2026-12-28'
-  chapter: '25'
-  kind: photo
-  looked: 'Earth Observation; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/iss040e088976/iss040e088976~large.jpg
-  date_created: '2014-08-06'
-- id: nasa_iss040e091208
-  url: https://images.nasa.gov/details/iss040e091208
-  title: Earth Observation
-  author: Reid Wiseman
-  licence: NASA public domain
-  credit_line: 'Image: NASA / Reid Wiseman'
-  date_fetched: '2026-12-28'
-  chapter: '25'
-  kind: photo
-  looked: 'Earth Observation; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/iss040e091208/iss040e091208~large.jpg
-  date_created: '2014-08-10'
 - id: nasa_iss045e107821
   url: https://images.nasa.gov/details/iss045e107821
   title: iss045e107821
@@ -650,23 +551,12 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '26'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'iss045e107821; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'iss045e107821; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss045e107821/iss045e107821~large.jpg
   date_created: '2015-11-12'
-- id: nasa_iss037e018864
-  url: https://images.nasa.gov/details/iss037e018864
-  title: Earth Observation taken during the Expedition 37 mission
-  author: Michael Hopkins
-  licence: NASA public domain
-  credit_line: 'Image: NASA / Michael Hopkins'
-  date_fetched: '2026-12-28'
-  chapter: '26'
-  kind: photo
-  looked: 'Earth Observation taken during the Expedition 37 mission; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/iss037e018864/iss037e018864~large.jpg
-  date_created: '2013-10-23'
 - id: nasa_ksc_20201103_ph_rnb02_0014
   url: https://images.nasa.gov/details/KSC-20201103-PH-RNB02_0014
   title: Sentinel-6 Encapsulation
@@ -674,9 +564,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Randy Beaudoin'
   date_fetched: '2026-12-28'
-  chapter: '27'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'Sentinel-6 Encapsulation; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Sentinel-6 Encapsulation; looked on the contact sheet: SpaceX hardware
+    or the subject as titled, no portrait; any lettering is what is painted on the
+    real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20201103-PH-RNB02_0014/KSC-20201103-PH-RNB02_0014~large.jpg
   date_created: '2020-11-03'
 - id: nasa_nhq202608300023
@@ -686,9 +578,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Joel Kowsky'
   date_fetched: '2026-12-28'
-  chapter: '29'
+  chapter: 'Chapter 7: Good news, then what could go wrong'
   kind: photo
-  looked: 'Nancy Grace Roman Space Telescope Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Nancy Grace Roman Space Telescope Launch; looked on the contact sheet:
+    SpaceX hardware or the subject as titled, no portrait; any lettering is what is
+    painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202608300023/NHQ202608300023~large.jpg
   date_created: '2026-08-30'
 - id: nasa_ksc_20250115_ph_fmx01_0004
@@ -698,9 +592,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Frank Michaux'
   date_fetched: '2026-12-28'
-  chapter: '29'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'NASA''s CLPS Firefly Blue Ghost Mission 1 Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'NASA''s CLPS Firefly Blue Ghost Mission 1 Launch; looked on the contact
+    sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is
+    what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20250115-PH-FMX01_0004/KSC-20250115-PH-FMX01_0004~large.jpg
   date_created: '2025-01-15'
 - id: nasa_iss046e021993
@@ -710,9 +606,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Tim Kopra'
   date_fetched: '2026-12-28'
-  chapter: '32'
+  chapter: 'Chapter 4: A third business, and a share sale'
   kind: photo
-  looked: 'Earth observation taken by the Expedition 46 crew; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Earth observation taken by the Expedition 46 crew; looked on the contact
+    sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is
+    what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss046e021993/iss046e021993~large.jpg
   date_created: '2016-01-23'
 - id: nasa_iss075e0226575
@@ -722,9 +620,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '40'
+  chapter: 'Chapter 5: The third quarter of 2026'
   kind: photo
-  looked: 'A SpaceX Dragon approaches the International Space Station for a docking; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'A SpaceX Dragon approaches the International Space Station for a docking;
+    looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait;
+    any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss075e0226575/iss075e0226575~large.jpg
   date_created: '2026-10-15'
 - id: nasa_ksc_20190309_ph_ilw01_0179
@@ -734,9 +634,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Isaac Watson'
   date_fetched: '2026-12-28'
-  chapter: '42'
+  chapter: 'Chapter 5: The third quarter of 2026'
   kind: photo
-  looked: 'SpaceX Demo-1 Crew Dragon Capsule Returns to Port Canaveral; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX Demo-1 Crew Dragon Capsule Returns to Port Canaveral; looked on
+    the contact sheet: SpaceX hardware or the subject as titled, no portrait; any
+    lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20190309-PH_ILW01_0179/KSC-20190309-PH_ILW01_0179~large.jpg
   date_created: '2019-03-10'
 - id: nasa_ksc_20201206_ph_kls01_0004
@@ -746,9 +648,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '45'
+  chapter: 'Chapter 6: What SpaceX says it is building'
   kind: photo
-  looked: 'SpaceX CRS-21 Live Launch Coverage ; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX CRS-21 Live Launch Coverage ; looked on the contact sheet: SpaceX
+    hardware or the subject as titled, no portrait; any lettering is what is painted
+    on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20201206-PH-KLS01_0004/KSC-20201206-PH-KLS01_0004~large.jpg
   date_created: '2020-12-06'
 - id: nasa_iss059e043282
@@ -758,21 +662,25 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '46'
+  chapter: 'Chapter 4: A third business, and a share sale'
   kind: photo
-  looked: 'iss059e043282; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'iss059e043282; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss059e043282/iss059e043282~large.jpg
   date_created: '2019-05-06'
 - id: nasa_iss074e0719682
   url: https://images.nasa.gov/details/iss074e0719682
-  title: A SpaceX Dragon cargo spacecraft backs away from the International Space Station
+  title: A SpaceX Dragon cargo spacecraft backs away from the International Space
+    Station
   author: JSC
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '46'
+  chapter: 'Chapter 6: What SpaceX says it is building'
   kind: photo
-  looked: 'A SpaceX Dragon cargo spacecraft backs away from the International Space Station; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'A SpaceX Dragon cargo spacecraft backs away from the International Space
+    Station; looked on the contact sheet: SpaceX hardware or the subject as titled,
+    no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss074e0719682/iss074e0719682~large.jpg
   date_created: '2026-06-16'
 - id: nasa_iss072e220043
@@ -782,9 +690,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Don Pettit'
   date_fetched: '2026-12-28'
-  chapter: '47'
+  chapter: 'Chapter 6: What SpaceX says it is building'
   kind: photo
-  looked: 'The launch of the SpaceX Starship 6 rocket seen from the space station; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'The launch of the SpaceX Starship 6 rocket seen from the space station;
+    looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait;
+    any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss072e220043/iss072e220043~large.jpg
   date_created: '2024-11-19'
 - id: nasa_iss066e146457
@@ -794,9 +704,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '50'
+  chapter: 'Chapter 7: Good news, then what could go wrong'
   kind: photo
-  looked: 'iss066e146457; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'iss066e146457; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss066e146457/iss066e146457~large.jpg
   date_created: '2022-02-18'
 - id: nasa_ksc_20200515_ph_kls01_0122
@@ -806,23 +717,13 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '53'
+  chapter: 'Chapter 5: The third quarter of 2026'
   kind: photo
-  looked: 'SpaceX Demo-2 Crew Dragon Arrival at Pad 39A; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX Demo-2 Crew Dragon Arrival at Pad 39A; looked on the contact sheet:
+    SpaceX hardware or the subject as titled, no portrait; any lettering is what is
+    painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20200515-PH-KLS01_0122/KSC-20200515-PH-KLS01_0122~large.jpg
   date_created: '2020-05-15'
-- id: nasa_iss073e0000706
-  url: https://images.nasa.gov/details/iss073e0000706
-  title: The SpaceX Dragon cargo craft approaches the International Space Station
-  author: JSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / JSC'
-  date_fetched: '2026-12-28'
-  chapter: '56'
-  kind: photo
-  looked: 'The SpaceX Dragon cargo craft approaches the International Space Station; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/iss073e0000706/iss073e0000706~large.jpg
-  date_created: '2025-04-22'
 - id: nasa_iss072e005655
   url: https://images.nasa.gov/details/iss072e005655
   title: The SpaceX Dragon Freedom approaches the International Space Station
@@ -830,9 +731,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '57'
+  chapter: 'Chapter 7: Good news, then what could go wrong'
   kind: photo
-  looked: 'The SpaceX Dragon Freedom approaches the International Space Station; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'The SpaceX Dragon Freedom approaches the International Space Station; looked
+    on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any
+    lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss072e005655/iss072e005655~large.jpg
   date_created: '2024-09-29'
 - id: nasa_iss072e004110
@@ -842,9 +745,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '57'
+  chapter: Payoff
   kind: photo
-  looked: 'The SpaceX Dragon Freedom approaches the International Space Station; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'The SpaceX Dragon Freedom approaches the International Space Station; looked
+    on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any
+    lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss072e004110/iss072e004110~large.jpg
   date_created: '2024-09-29'
 - id: nasa_iss040e117941
@@ -854,9 +759,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Alex Gerst'
   date_fetched: '2026-12-28'
-  chapter: '58'
+  chapter: Payoff
   kind: photo
-  looked: 'Earth Observation; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Earth Observation; looked on the contact sheet: SpaceX hardware or the
+    subject as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss040e117941/iss040e117941~large.jpg
   date_created: '2014-08-27'
 - id: nasa_iss070e026402
@@ -866,9 +772,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '61'
+  chapter: Close
   kind: photo
-  looked: 'iss070e026402; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'iss070e026402; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss070e026402/iss070e026402~large.jpg
   date_created: '2023-11-17'
 - id: nasa_nhq202212160007
@@ -878,9 +785,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Keegan Barber'
   date_fetched: '2026-12-28'
-  chapter: '33'
+  chapter: 'Chapter 4: A third business, and a share sale'
   kind: photo
-  looked: 'SWOT Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SWOT Launch; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202212160007/NHQ202212160007~large.jpg
   date_created: '2022-12-16'
 - id: nasa_ksc_20180418_ph_awg01_0011
@@ -890,9 +798,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Tony Gray'
   date_fetched: '2026-12-28'
-  chapter: '33'
+  chapter: 'Chapter 4: A third business, and a share sale'
   kind: photo
-  looked: 'SpaceX TESS Liftoff; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX TESS Liftoff; looked on the contact sheet: SpaceX hardware or the
+    subject as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20180418-PH_AWG01_0011/KSC-20180418-PH_AWG01_0011~large.jpg
   date_created: '2018-04-18'
 - id: nasa_nhq202112090012
@@ -902,21 +811,26 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Joel Kowsky'
   date_fetched: '2026-12-28'
-  chapter: '37'
+  chapter: 'Chapter 5: The third quarter of 2026'
   kind: photo
-  looked: 'IXPE Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'IXPE Launch; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202112090012/NHQ202112090012~large.jpg
   date_created: '2021-12-09'
 - id: nasa_gsfc_20240207_pace_002325
   url: https://images.nasa.gov/details/GSFC_20240207_PACE_002325
   title: GSFC_20240207_PACE_002325
-  author: NASA / Denny Henry; Desiree Stover; Barbara Lambert; Katie Mellos; and Mike Guinto
+  author: NASA / Denny Henry; Desiree Stover; Barbara Lambert; Katie Mellos; and Mike
+    Guinto
   licence: NASA public domain
-  credit_line: 'Image: NASA / Denny Henry; Desiree Stover; Barbara Lambert; Katie Mellos; and Mike Guinto'
+  credit_line: 'Image: NASA / Denny Henry; Desiree Stover; Barbara Lambert; Katie
+    Mellos; and Mike Guinto'
   date_fetched: '2026-12-28'
-  chapter: '12'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: 'GSFC_20240207_PACE_002325; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'GSFC_20240207_PACE_002325; looked on the contact sheet: SpaceX hardware
+    or the subject as titled, no portrait; any lettering is what is painted on the
+    real vehicle'
   file_url: http://images-assets.nasa.gov/image/GSFC_20240207_PACE_002325/GSFC_20240207_PACE_002325~large.jpg
   date_created: '2024-02-07'
 - id: nasa_iss040e091231
@@ -926,9 +840,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Reid Wiseman'
   date_fetched: '2026-12-28'
-  chapter: '50'
+  chapter: 'Chapter 7: Good news, then what could go wrong'
   kind: photo
-  looked: 'Earth Observation; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Earth Observation; looked on the contact sheet: SpaceX hardware or the
+    subject as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss040e091231/iss040e091231~large.jpg
   date_created: '2014-08-10'
 - id: nasa_iss042e037793
@@ -938,9 +853,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '50'
+  chapter: 'Chapter 7: Good news, then what could go wrong'
   kind: photo
-  looked: 'iss042e037793; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'iss042e037793; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss042e037793/iss042e037793~large.jpg
   date_created: '2014-12-13'
 - id: nasa_nhq202212160005
@@ -950,9 +866,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Keegan Barber'
   date_fetched: '2026-12-28'
-  chapter: '59'
+  chapter: Payoff
   kind: photo
-  looked: 'SWOT Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SWOT Launch; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202212160005/NHQ202212160005~large.jpg
   date_created: '2022-12-16'
 - id: nasa_ksc_20190302_ph_awg05_0009
@@ -962,9 +879,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Tony Gray'
   date_fetched: '2026-12-28'
-  chapter: '4'
+  chapter: Promise
   kind: photo
-  looked: 'SpaceX Demo-1 Liftoff; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX Demo-1 Liftoff; looked on the contact sheet: SpaceX hardware or
+    the subject as titled, no portrait; any lettering is what is painted on the real
+    vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20190302-PH_AWG05_0009/KSC-20190302-PH_AWG05_0009~large.jpg
   date_created: '2019-03-02'
 - id: nasa_nhq201805220018
@@ -974,9 +893,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Bill Ingalls'
   date_fetched: '2026-12-28'
-  chapter: '29'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'GRACE-FO Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'GRACE-FO Launch; looked on the contact sheet: SpaceX hardware or the subject
+    as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ201805220018/NHQ201805220018~large.jpg
   date_created: '2018-05-22'
 - id: nasa_nhq20260213_admin_0009
@@ -986,23 +906,13 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / John Kraus'
   date_fetched: '2026-12-28'
-  chapter: '44'
+  chapter: 'Chapter 5: The third quarter of 2026'
   kind: photo
-  looked: 'Falcon 9 Landing Following NASA’s SpaceX Crew-12 Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Falcon 9 Landing Following NASA’s SpaceX Crew-12 Launch; looked on the
+    contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering
+    is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ20260213_admin_0009/NHQ20260213_admin_0009~large.jpg
   date_created: '2026-02-13'
-- id: nasa_ksc_2015_1340
-  url: https://images.nasa.gov/details/KSC-2015-1340
-  title: KSC-2015-1340
-  author: KSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / KSC'
-  date_fetched: '2026-12-28'
-  chapter: '52'
-  kind: photo
-  looked: 'KSC-2015-1340; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
-  file_url: http://images-assets.nasa.gov/image/KSC-2015-1340/KSC-2015-1340~large.jpg
-  date_created: '2015-02-11'
 - id: nasa_afrc2025_0036_21
   url: https://images.nasa.gov/details/AFRC2025-0036-21
   title: SPHEREx/PUNCH Rocket Launch
@@ -1010,9 +920,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Jim Ross'
   date_fetched: '2026-12-28'
-  chapter: '58'
+  chapter: Payoff
   kind: photo
-  looked: 'SPHEREx/PUNCH Rocket Launch; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SPHEREx/PUNCH Rocket Launch; looked on the contact sheet: SpaceX hardware
+    or the subject as titled, no portrait; any lettering is what is painted on the
+    real vehicle'
   file_url: http://images-assets.nasa.gov/image/AFRC2025-0036-21/AFRC2025-0036-21~large.jpg
   date_created: '2025-03-12'
 - id: nasa_ksc_20250118_ph_anv01_0083
@@ -1022,9 +934,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / USSF 30th Space Wing/Alex Valdez'
   date_fetched: '2026-12-28'
-  chapter: '36'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'PUNCH Satellites Arrival at Astrotech, VSFB; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'PUNCH Satellites Arrival at Astrotech, VSFB; looked on the contact sheet:
+    SpaceX hardware or the subject as titled, no portrait; any lettering is what is
+    painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20250118-PH-ANV01_0083/KSC-20250118-PH-ANV01_0083~large.jpg
   date_created: '2025-01-18'
 - id: nasa_ksc_20250916_ph_kls01_0122
@@ -1034,9 +948,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '36'
+  chapter: 'Chapter 4: A third business, and a share sale'
   kind: photo
-  looked: 'IMAP Encapsulation; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'IMAP Encapsulation; looked on the contact sheet: SpaceX hardware or the
+    subject as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20250916-PH-KLS01_0122/KSC-20250916-PH-KLS01_0122~large.jpg
   date_created: '2025-09-16'
 - id: nasa_ksc_20250226_ph_kwc01_0001
@@ -1046,9 +961,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kenneth W. Culberson'
   date_fetched: '2026-12-28'
-  chapter: '55'
+  chapter: 'Chapter 7: Good news, then what could go wrong'
   kind: photo
-  looked: 'SpaceX CLPS IM-2 Liftoff; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX CLPS IM-2 Liftoff; looked on the contact sheet: SpaceX hardware
+    or the subject as titled, no portrait; any lettering is what is painted on the
+    real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20250226-PH-KWC01_0001/KSC-20250226-PH-KWC01_0001~large.jpg
   date_created: '2025-02-26'
 - id: nasa_ksc_20220421_ph_kls01_0042
@@ -1058,9 +975,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '53'
+  chapter: 'Chapter 7: Good news, then what could go wrong'
   kind: photo
-  looked: 'Artemis I, Crew-4, & Starlink Rockets on the Pad; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Artemis I, Crew-4, & Starlink Rockets on the Pad; looked on the contact
+    sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is
+    what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20220421-PH-KLS01_0042/KSC-20220421-PH-KLS01_0042~large.jpg
   date_created: '2022-04-21'
 - id: nasa_ksc_20240130_ph_kls01_0111
@@ -1070,9 +989,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '18'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'SpaceX NG-20 Landing; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'SpaceX NG-20 Landing; looked on the contact sheet: SpaceX hardware or the
+    subject as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20240130-PH-KLS01_0111/KSC-20240130-PH-KLS01_0111~large.jpg
   date_created: '2024-01-30'
 - id: nasa_ksc_20240625_ph_kaa01_0003
@@ -1082,9 +1002,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kenny Allen'
   date_fetched: '2026-12-28'
-  chapter: '21'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'NASA''s SpaceX GOES-U Liftoff; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'NASA''s SpaceX GOES-U Liftoff; looked on the contact sheet: SpaceX hardware
+    or the subject as titled, no portrait; any lettering is what is painted on the
+    real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20240625-PH-KAA01_0003/KSC-20240625-PH-KAA01_0003~large.jpg
   date_created: '2024-06-25'
 - id: nasa_ksc_20211002_ph_dnq01_0127
@@ -1094,9 +1016,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / USSF 30th Space Wing/Danile Quin'
   date_fetched: '2026-12-28'
-  chapter: '43'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: 'DART Spacecraft Arrival; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'DART Spacecraft Arrival; looked on the contact sheet: SpaceX hardware or
+    the subject as titled, no portrait; any lettering is what is painted on the real
+    vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20211002-PH-DNQ01_0127/KSC-20211002-PH-DNQ01_0127~large.jpg
   date_created: '2021-10-02'
 - id: nasa_ksc_20240523_ph_ilw01_0285
@@ -1106,9 +1030,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Isaac Watson'
   date_fetched: '2026-12-28'
-  chapter: '12'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'Europa Clipper Arrives in Florida; looked on the contact sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  looked: 'Europa Clipper Arrives in Florida; looked on the contact sheet: SpaceX
+    hardware or the subject as titled, no portrait; any lettering is what is painted
+    on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20240523-PH-ILW01_0285/KSC-20240523-PH-ILW01_0285~large.jpg
   date_created: '2024-05-23'
 - id: nasa_ksc_20211002_ph_dnq01_0044
@@ -1118,9 +1044,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / USSF 30th Space Wing/Danile Quin'
   date_fetched: '2026-12-28'
-  chapter: '46'
+  chapter: 'Chapter 6: What SpaceX says it is building'
   kind: photo
-  looked: 'DART spacecraft crate arriving, a customer payload for a Falcon 9; looked on the contact sheet: no portrait'
+  looked: 'DART spacecraft crate arriving, a customer payload for a Falcon 9; looked
+    on the contact sheet: no portrait'
   file_url: http://images-assets.nasa.gov/image/KSC-20211002-PH-DNQ01_0044/KSC-20211002-PH-DNQ01_0044~large.jpg
   date_created: '2021-10-02'
 - id: nasa_ksc_2012_5670
@@ -1130,9 +1057,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '0'
+  chapter: Hook
   kind: photo
-  looked: 'KSC-2012-5670; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-5670; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5670/KSC-2012-5670~large.jpg
   date_created: '2012-10-02'
 - id: nasa_ksc_2012_5656
@@ -1142,9 +1070,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '0'
+  chapter: Hook
   kind: photo
-  looked: 'KSC-2012-5656; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-5656; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5656/KSC-2012-5656~large.jpg
   date_created: '2012-10-02'
 - id: nasa_ksc_2012_2911
@@ -1154,9 +1083,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '0'
+  chapter: Hook
   kind: photo
-  looked: 'KSC-2012-2911; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-2911; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-2911/KSC-2012-2911~large.jpg
   date_created: '2012-05-22'
 - id: nasa_ksc_20230720_ph_kls01_0275
@@ -1166,9 +1096,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '2'
+  chapter: Hook
   kind: photo
-  looked: 'Artemis II Launch Simulation; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'Artemis II Launch Simulation; looked on the contact sheet: the subject
+    as titled, no portrait; any lettering is what is painted or signed on the real
+    thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20230720-PH-KLS01_0275/KSC-20230720-PH-KLS01_0275~large.jpg
   date_created: '2023-07-20'
 - id: nasa_ksc_2012_5661
@@ -1178,9 +1110,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '3'
+  chapter: Hook
   kind: photo
-  looked: 'KSC-2012-5661; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-5661; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5661/KSC-2012-5661~large.jpg
   date_created: '2012-10-02'
 - id: nasa_ksc_2012_5669
@@ -1190,9 +1123,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '4'
+  chapter: Promise
   kind: photo
-  looked: 'KSC-2012-5669; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-5669; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5669/KSC-2012-5669~large.jpg
   date_created: '2012-10-02'
 - id: nasa_ksc_20210114_ilw02_0035
@@ -1202,9 +1136,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Isaac Watson'
   date_fetched: '2026-12-28'
-  chapter: '9'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: 'CRS-21 Science Experiments Unpacking; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'CRS-21 Science Experiments Unpacking; looked on the contact sheet: the
+    subject as titled, no portrait; any lettering is what is painted or signed on
+    the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20210114-ILW02_0035/KSC-20210114-ILW02_0035~large.jpg
   date_created: '2021-01-14'
 - id: nasa_ksc_2012_5658
@@ -1214,9 +1150,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '10'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: 'KSC-2012-5658; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-5658; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5658/KSC-2012-5658~large.jpg
   date_created: '2012-10-02'
 - id: nasa_ksc_2012_5654
@@ -1226,9 +1163,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '10'
+  chapter: 'Chapter 1: Paid step by step'
   kind: photo
-  looked: 'KSC-2012-5654; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-5654; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5654/KSC-2012-5654~large.jpg
   date_created: '2012-10-02'
 - id: nasa_ksc_2009_5726
@@ -1238,9 +1176,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '16'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'KSC-2009-5726; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2009-5726; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2009-5726/KSC-2009-5726~large.jpg
   date_created: '2009-10-23'
 - id: nasa_ksc_2012_5665
@@ -1250,9 +1189,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '19'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'KSC-2012-5665; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-5665; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5665/KSC-2012-5665~large.jpg
   date_created: '2012-10-02'
 - id: nasa_ksc_2012_5657
@@ -1262,9 +1202,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '19'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'KSC-2012-5657; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-5657; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5657/KSC-2012-5657~large.jpg
   date_created: '2012-10-02'
 - id: nasa_ksc_2012_5660
@@ -1274,9 +1215,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '19'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'KSC-2012-5660; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-5660; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5660/KSC-2012-5660~large.jpg
   date_created: '2012-10-02'
 - id: nasa_ksc_2012_2939
@@ -1286,9 +1228,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '19'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'KSC-2012-2939; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-2939; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-2939/KSC-2012-2939~large.jpg
   date_created: '2012-05-22'
 - id: nasa_iss065e155930
@@ -1298,9 +1241,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '19'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'iss065e155930; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'iss065e155930; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/iss065e155930/iss065e155930~large.jpg
   date_created: '2021-07-06'
 - id: nasa_iss068e025141
@@ -1310,23 +1254,12 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '19'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'iss068e025141; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'iss068e025141; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/iss068e025141/iss068e025141~large.jpg
   date_created: '2022-11-27'
-- id: nasa_ksc_2013_4503
-  url: https://images.nasa.gov/details/KSC-2013-4503
-  title: KSC-2013-4503
-  author: KSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / KSC'
-  date_fetched: '2026-12-28'
-  chapter: '19'
-  kind: photo
-  looked: 'KSC-2013-4503; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
-  file_url: http://images-assets.nasa.gov/image/KSC-2013-4503/KSC-2013-4503~large.jpg
-  date_created: '2013-12-20'
 - id: nasa_ksc_2012_2943
   url: https://images.nasa.gov/details/KSC-2012-2943
   title: KSC-2012-2943
@@ -1334,9 +1267,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '20'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'KSC-2012-2943; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-2943; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-2943/KSC-2012-2943~large.jpg
   date_created: '2012-05-22'
 - id: nasa_ksc_20240928_ph_kls03_0150
@@ -1346,9 +1280,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '20'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'NASA''s SpaceX Crew-9 Liftoff; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'NASA''s SpaceX Crew-9 Liftoff; looked on the contact sheet: the subject
+    as titled, no portrait; any lettering is what is painted or signed on the real
+    thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20240928-PH-KLS03_0150/KSC-20240928-PH-KLS03_0150~large.jpg
   date_created: '2024-09-28'
 - id: nasa_nhq202212130019
@@ -1358,9 +1294,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Keegan Barber'
   date_fetched: '2026-12-28'
-  chapter: '21'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'SWOT Rollout; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'SWOT Rollout; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/NHQ202212130019/NHQ202212130019~large.jpg
   date_created: '2022-12-13'
 - id: nasa_ksc_20180418_ph_awg01_0015
@@ -1370,23 +1307,12 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Tony Gray'
   date_fetched: '2026-12-28'
-  chapter: '22'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'SpaceX TESS Liftoff; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'SpaceX TESS Liftoff; looked on the contact sheet: the subject as titled,
+    no portrait; any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20180418-PH_AWG01_0015/KSC-20180418-PH_AWG01_0015~large.jpg
   date_created: '2018-04-18'
-- id: nasa_ksc_20211116_ph_egw01_0004
-  url: https://images.nasa.gov/details/KSC-20211116-PH-EGW01_0004
-  title: DART Encapsulation
-  author: NASA/Johns Hopkins APL/Ed Whitma
-  licence: NASA public domain
-  credit_line: 'Image: NASA / Johns Hopkins APL/Ed Whitma'
-  date_fetched: '2026-12-28'
-  chapter: '22'
-  kind: photo
-  looked: 'DART Encapsulation; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
-  file_url: http://images-assets.nasa.gov/image/KSC-20211116-PH-EGW01_0004/KSC-20211116-PH-EGW01_0004~large.jpg
-  date_created: '2021-11-16'
 - id: nasa_ksc_20180402_ph_awg05_0022
   url: https://images.nasa.gov/details/KSC-20180402-PH_AWG05_0022
   title: SpaceX CRS-14 Liftoff
@@ -1394,9 +1320,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Tony Gray; Tim Powers; Tim Terry'
   date_fetched: '2026-12-28'
-  chapter: '26'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'SpaceX CRS-14 Liftoff; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'SpaceX CRS-14 Liftoff; looked on the contact sheet: the subject as titled,
+    no portrait; any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20180402-PH_AWG05_0022/KSC-20180402-PH_AWG05_0022~large.jpg
   date_created: '2018-04-02'
 - id: nasa_nhq202212130022
@@ -1406,23 +1333,12 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Keegan Barber'
   date_fetched: '2026-12-28'
-  chapter: '28'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'SWOT Rollout; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'SWOT Rollout; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/NHQ202212130022/NHQ202212130022~large.jpg
   date_created: '2022-12-13'
-- id: nasa_iss074e0719724
-  url: https://images.nasa.gov/details/iss074e0719724
-  title: A SpaceX Dragon cargo spacecraft backs away from the International Space Station
-  author: JSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / JSC'
-  date_fetched: '2026-12-28'
-  chapter: '28'
-  kind: photo
-  looked: 'A SpaceX Dragon cargo spacecraft backs away from the International Space Station; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
-  file_url: http://images-assets.nasa.gov/image/iss074e0719724/iss074e0719724~large.jpg
-  date_created: '2026-06-16'
 - id: nasa_acd25_0156_021
   url: https://images.nasa.gov/details/ACD25-0156-021
   title: NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames
@@ -1430,9 +1346,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Brandon Torres'
   date_fetched: '2026-12-28'
-  chapter: '28'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames; looked on the contact
+    sheet: the subject as titled, no portrait; any lettering is what is painted or
+    signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/ACD25-0156-021/ACD25-0156-021~large.jpg
   date_created: '2025-07-31'
 - id: nasa_ksc_2012_2935
@@ -1442,9 +1360,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '29'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'KSC-2012-2935; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-2935; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-2935/KSC-2012-2935~large.jpg
   date_created: '2012-05-22'
 - id: nasa_iss035e008056
@@ -1454,9 +1373,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Chris Hadfield'
   date_fetched: '2026-12-28'
-  chapter: '37'
+  chapter: 'Chapter 5: The third quarter of 2026'
   kind: photo
-  looked: 'Earth Observations taken by the Expedition 35 Crew; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'Earth Observations taken by the Expedition 35 Crew; looked on the contact
+    sheet: the subject as titled, no portrait; any lettering is what is painted or
+    signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/iss035e008056/iss035e008056~large.jpg
   date_created: '2013-03-23'
 - id: nasa_ksc_20190302_ph_kls01_0028
@@ -1466,9 +1387,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Kim Shiflett'
   date_fetched: '2026-12-28'
-  chapter: '40'
+  chapter: 'Chapter 5: The third quarter of 2026'
   kind: photo
-  looked: 'SpaceX Demo-1 Liftoff; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'SpaceX Demo-1 Liftoff; looked on the contact sheet: the subject as titled,
+    no portrait; any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20190302-PH_KLS01_0028/KSC-20190302-PH_KLS01_0028~large.jpg
   date_created: '2019-03-02'
 - id: nasa_ksc_20210113_ph_jbs01_0201
@@ -1478,9 +1400,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Ben Smegelsky'
   date_fetched: '2026-12-28'
-  chapter: '41'
+  chapter: 'Chapter 5: The third quarter of 2026'
   kind: photo
-  looked: 'Helicopter Photos and Aerials for CPD & SI; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'Helicopter Photos and Aerials for CPD & SI; looked on the contact sheet:
+    the subject as titled, no portrait; any lettering is what is painted or signed
+    on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20210113-PH-JBS01_0201/KSC-20210113-PH-JBS01_0201~large.jpg
   date_created: '2021-01-13'
 - id: nasa_ksc_20211116_ph_egw01_0001
@@ -1490,9 +1414,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Johns Hopkins APL/Ed Whitma'
   date_fetched: '2026-12-28'
-  chapter: '46'
+  chapter: 'Chapter 6: What SpaceX says it is building'
   kind: photo
-  looked: 'DART Encapsulation; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'DART Encapsulation; looked on the contact sheet: the subject as titled,
+    no portrait; any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20211116-PH-EGW01_0001/KSC-20211116-PH-EGW01_0001~large.jpg
   date_created: '2021-11-16'
 - id: nasa_art002e009282
@@ -1502,9 +1427,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / '
   date_fetched: '2026-12-28'
-  chapter: '46'
+  chapter: 'Chapter 6: What SpaceX says it is building'
   kind: photo
-  looked: 'Shadows Across Vavilov Crater; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'Shadows Across Vavilov Crater; looked on the contact sheet: the subject
+    as titled, no portrait; any lettering is what is painted or signed on the real
+    thing'
   file_url: http://images-assets.nasa.gov/image/art002e009282/art002e009282~large.jpg
   date_created: '2026-04-06'
 - id: nasa_acd25_0156_026
@@ -1514,9 +1441,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Brandon Torres'
   date_fetched: '2026-12-28'
-  chapter: '46'
+  chapter: 'Chapter 6: What SpaceX says it is building'
   kind: photo
-  looked: 'NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames; looked on the contact
+    sheet: the subject as titled, no portrait; any lettering is what is painted or
+    signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/ACD25-0156-026/ACD25-0156-026~large.jpg
   date_created: '2025-07-31'
 - id: nasa_acd25_0156_012
@@ -1526,9 +1455,11 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Brandon Torres'
   date_fetched: '2026-12-28'
-  chapter: '47'
+  chapter: 'Chapter 6: What SpaceX says it is building'
   kind: photo
-  looked: 'NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames; looked on the contact
+    sheet: the subject as titled, no portrait; any lettering is what is painted or
+    signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/ACD25-0156-012/ACD25-0156-012~large.jpg
   date_created: '2025-07-31'
 - id: nasa_ksc_2012_2923
@@ -1538,9 +1469,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / KSC'
   date_fetched: '2026-12-28'
-  chapter: '0'
+  chapter: Hook
   kind: photo
-  looked: 'KSC-2012-2923; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'KSC-2012-2923; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-2923/KSC-2012-2923~large.jpg
   date_created: '2012-05-22'
 - id: nasa_iss068e025336
@@ -1550,9 +1482,10 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / JSC'
   date_fetched: '2026-12-28'
-  chapter: '18'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
   kind: photo
-  looked: 'iss068e025336; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'iss068e025336; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/iss068e025336/iss068e025336~large.jpg
   date_created: '2022-11-27'
 - id: nasa_nhq202204070002
@@ -1562,8 +1495,263 @@ items:
   licence: NASA public domain
   credit_line: 'Image: NASA / Joel Kowsky'
   date_fetched: '2026-12-28'
-  chapter: '29'
+  chapter: 'Chapter 3: The dish pays'
   kind: photo
-  looked: 'Axiom Mission 1 (Ax-1) Preflight; looked on the contact sheet: the subject as titled, no portrait; any lettering is what is painted or signed on the real thing'
+  looked: 'Axiom Mission 1 (Ax-1) Preflight; looked on the contact sheet: the subject
+    as titled, no portrait; any lettering is what is painted or signed on the real
+    thing'
   file_url: http://images-assets.nasa.gov/image/NHQ202204070002/NHQ202204070002~large.jpg
   date_created: '2022-04-07'
+- id: nasa_ksc_2012_2515
+  url: https://images.nasa.gov/details/KSC-2012-2515
+  title: KSC-2012-2515
+  author: KSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / KSC'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 1: Paid step by step'
+  kind: photo
+  looked: 'KSC-2012-2515; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/KSC-2012-2515/KSC-2012-2515~large.jpg
+  date_created: '2012-04-04'
+- id: nasa_ksc_2012_2517
+  url: https://images.nasa.gov/details/KSC-2012-2517
+  title: KSC-2012-2517
+  author: KSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / KSC'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 1: Paid step by step'
+  kind: photo
+  looked: 'KSC-2012-2517; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/KSC-2012-2517/KSC-2012-2517~large.jpg
+  date_created: '2012-04-04'
+- id: nasa_iss067e266393
+  url: https://images.nasa.gov/details/iss067e266393
+  title: iss067e266393 - Unloading SpaceX CRS-25 cargo
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 1: Paid step by step'
+  kind: photo
+  looked: 'iss067e266393 - Unloading SpaceX CRS-25 cargo; looked on the contact sheet:
+    the subject as titled, no portrait; any lettering is what is painted or signed
+    on the real thing'
+  file_url: http://images-assets.nasa.gov/image/iss067e266393/iss067e266393~large.jpg
+  date_created: '2022-08-14'
+- id: nasa_ksc_2012_2509
+  url: https://images.nasa.gov/details/KSC-2012-2509
+  title: KSC-2012-2509
+  author: KSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / KSC'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
+  kind: photo
+  looked: 'KSC-2012-2509; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/KSC-2012-2509/KSC-2012-2509~large.jpg
+  date_created: '2012-04-19'
+- id: nasa_iss073e0071511
+  url: https://images.nasa.gov/details/iss073e0071511
+  title: NASA astronaut Nichole Kim works inside the SpaceX Dragon cargo spacecraft
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
+  kind: photo
+  looked: 'NASA astronaut Nichole Kim works inside the SpaceX Dragon cargo spacecraft;
+    looked on the contact sheet: the subject as titled, no portrait; any lettering
+    is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/iss073e0071511/iss073e0071511~large.jpg
+  date_created: '2025-05-15'
+- id: nasa_ksc_2011_3304
+  url: https://images.nasa.gov/details/KSC-2011-3304
+  title: KSC-2011-3304
+  author: KSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / KSC'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 5: The third quarter of 2026'
+  kind: photo
+  looked: 'KSC-2011-3304; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/KSC-2011-3304/KSC-2011-3304~large.jpg
+  date_created: '2011-04-27'
+- id: nasa_iss073e0000706
+  url: https://images.nasa.gov/details/iss073e0000706
+  title: The SpaceX Dragon cargo craft approaches the International Space Station
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 7: Good news, then what could go wrong'
+  kind: photo
+  looked: 'The SpaceX Dragon cargo craft approaches the International Space Station;
+    looked on the contact sheet: the subject as titled, no portrait; any lettering
+    is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/iss073e0000706/iss073e0000706~large.jpg
+  date_created: '2025-04-22'
+- id: nasa_nhq202204060007
+  url: https://images.nasa.gov/details/NHQ202204060007
+  title: Axiom Mission 1 Static Fire
+  author: NASA/Joel Kowsky
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Joel Kowsky'
+  date_fetched: '2026-12-28'
+  chapter: '0'
+  kind: photo
+  looked: 'Axiom Mission 1 Static Fire; looked on the contact sheet: the subject as
+    titled, no portrait; any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/NHQ202204060007/NHQ202204060007~large.jpg
+  date_created: '2022-04-06'
+- id: nasa_jsc2002e23113
+  url: https://images.nasa.gov/details/jsc2002e23113
+  title: Mission Control Center White Flight Control Room views during launch of STS-111
+  author: Robert Markowitz
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Robert Markowitz'
+  date_fetched: '2026-12-28'
+  chapter: '2'
+  kind: photo
+  looked: 'Mission Control Center White Flight Control Room views during launch of
+    STS-111; looked on the contact sheet: the subject as titled, no portrait; any
+    lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/jsc2002e23113/jsc2002e23113~large.jpg
+  date_created: '2002-06-05'
+- id: nasa_nhq202204070003
+  url: https://images.nasa.gov/details/NHQ202204070003
+  title: Axiom Mission 1 (Ax-1) Preflight
+  author: NASA/Joel Kowsky
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Joel Kowsky'
+  date_fetched: '2026-12-28'
+  chapter: '5'
+  kind: photo
+  looked: 'Axiom Mission 1 (Ax-1) Preflight; looked on the contact sheet: the subject
+    as titled, no portrait; any lettering is what is painted or signed on the real
+    thing'
+  file_url: http://images-assets.nasa.gov/image/NHQ202204070003/NHQ202204070003~large.jpg
+  date_created: '2022-04-07'
+- id: nasa_nhq202112090016
+  url: https://images.nasa.gov/details/NHQ202112090016
+  title: IXPE Launch
+  author: NASA/Joel Kowsky
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Joel Kowsky'
+  date_fetched: '2026-12-28'
+  chapter: '14'
+  kind: photo
+  looked: 'IXPE Launch; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/NHQ202112090016/NHQ202112090016~large.jpg
+  date_created: '2021-12-09'
+- id: nasa_iss040e093914
+  url: https://images.nasa.gov/details/iss040e093914
+  title: Earth observation
+  author: Reid Wiseman
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Reid Wiseman'
+  date_fetched: '2026-12-28'
+  chapter: '15'
+  kind: photo
+  looked: 'Earth observation; looked on the contact sheet: the subject as titled,
+    no portrait; any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/iss040e093914/iss040e093914~large.jpg
+  date_created: '2014-08-14'
+- id: nasa_jsc2001e25454
+  url: https://images.nasa.gov/details/jsc2001e25454
+  title: STS-105 Planning Team
+  author: Robert Markowitz
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Robert Markowitz'
+  date_fetched: '2026-12-28'
+  chapter: '17'
+  kind: photo
+  looked: 'STS-105 Planning Team; looked on the contact sheet: the subject as titled,
+    no portrait; any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/jsc2001e25454/jsc2001e25454~orig.jpg
+  date_created: '2001-08-16'
+- id: nasa_iss053e239527
+  url: https://images.nasa.gov/details/iss053e239527
+  title: iss053e239527
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '35'
+  kind: photo
+  looked: 'iss053e239527; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/iss053e239527/iss053e239527~large.jpg
+  date_created: '2017-11-23'
+- id: nasa_iss040e090540
+  url: https://images.nasa.gov/details/iss040e090540
+  title: Earth Observation
+  author: Reid Wiseman
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Reid Wiseman'
+  date_fetched: '2026-12-28'
+  chapter: '37'
+  kind: photo
+  looked: 'Earth Observation; looked on the contact sheet: the subject as titled,
+    no portrait; any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/iss040e090540/iss040e090540~large.jpg
+  date_created: '2014-08-09'
+- id: nasa_nhq202212130018
+  url: https://images.nasa.gov/details/NHQ202212130018
+  title: SWOT Rollout
+  author: NASA/Keegan Barber
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Keegan Barber'
+  date_fetched: '2026-12-28'
+  chapter: '46'
+  kind: photo
+  looked: 'SWOT Rollout; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/NHQ202212130018/NHQ202212130018~large.jpg
+  date_created: '2022-12-13'
+- id: nasa_ksc_20230626_ph_fmx01_0087
+  url: https://images.nasa.gov/details/KSC-20230626-PH-FMX01_0087
+  title: Psyche Prelaunch Spacecraft Processing
+  author: NASA/Frank Michaux
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Frank Michaux'
+  date_fetched: '2026-12-28'
+  chapter: '46'
+  kind: photo
+  looked: 'Psyche Prelaunch Spacecraft Processing; looked on the contact sheet: the
+    subject as titled, no portrait; any lettering is what is painted or signed on
+    the real thing'
+  file_url: http://images-assets.nasa.gov/image/KSC-20230626-PH-FMX01_0087/KSC-20230626-PH-FMX01_0087~large.jpg
+  date_created: '2023-06-26'
+- id: nasa_iss061e093054
+  url: https://images.nasa.gov/details/iss061e093054
+  title: iss061e093054
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '56'
+  kind: photo
+  looked: 'iss061e093054; looked on the contact sheet: the subject as titled, no portrait;
+    any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/iss061e093054/iss061e093054~large.jpg
+  date_created: '2019-12-20'
+- id: nasa_nhq202204080003
+  url: https://images.nasa.gov/details/NHQ202204080003
+  title: Axiom Mission 1 (Ax-1)
+  author: NASA/Joel Kowsky
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Joel Kowsky'
+  date_fetched: '2026-12-28'
+  chapter: '58'
+  kind: photo
+  looked: 'Axiom Mission 1 (Ax-1); looked on the contact sheet: the subject as titled,
+    no portrait; any lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/NHQ202204080003/NHQ202204080003~large.jpg
+  date_created: '2022-04-08'

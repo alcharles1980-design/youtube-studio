@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 363. Left out on purpose: 13. Could not place: 8.
+Rules: 361. Left out on purpose: 13. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -149,12 +149,11 @@ Rules: 363. Left out on purpose: 13. Could not place: 8.
 - "Change the rule you can do 7 rounds ... -> RU:[R11 Every script]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
-(key `opening`; 6 rules)
+(key `opening`; 5 rules)
 - **R2** Hook: a huge number made concrete, then ... -> RU:R2 +1
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [chart_complete] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
-- **PL220** Review and patch loops: the cloud path ... [fix_rounds] -> PL:PL220 +1
 - Added 22 Dec 2026, docs/QUALITY_SYSTEM.md Q12; applies when ... -> EN:[Faster production: parallel]
 
 ## 5. Lines (gate 5)
@@ -162,7 +161,7 @@ Rules: 363. Left out on purpose: 13. Could not place: 8.
 - **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 69 rules)
+(key `pictures`; 70 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -194,8 +193,9 @@ Rules: 363. Left out on purpose: 13. Could not place: 8.
 - **P22** A chart not to ... -> Every chart drawn ... [chart_complete] -> RU:[R7 Visual language] +5
 - **P23** A card, stamp or ... -> Keep every overlay ... [no check] -> SF:P23
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
-- **P28** The same image, setting ... -> Every image once ... [no check] -> SF:P28 +1
-- **P29** Camera motion in place ... -> A new picture ... [no check] -> SF:P29 +2
+- **P28** The same image, setting ... -> Every image once ... [failfirst] -> SF:P28 +3
+- **P29** Camera motion in place ... -> Each picture shows ... [no check] -> SF:P29 +2
+- **P30** Pictures flashing by with ... -> Scenes of one ... [evidence_lint] -> SF:P30 +3
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
 - **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [contract_check] -> PL:PL97 +1
 - **PL98** Pictures r9 and r10: MEANS stamps and ... [overlay_overlap] -> PL:PL98 +1
@@ -250,7 +250,7 @@ Rules: 363. Left out on purpose: 13. Could not place: 8.
 - **V12** A last word squeezed ... -> listen_check.py now flags ... [no check] -> SF:V12 +1
 - **V13** A sentence-by-sentence read: every ... -> Voice whole passages ... (later: his words are recorded in content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md, not in ...) [join_check] -> RU:[R1 Pace: the] +4
 - **V14** A date said as ... -> A date is ... [contract_check] -> SF:V14 +6
-- **V15** The whole narration is ... -> A tone, pace ... [no check] -> SF:V15 +1
+- **V15** The whole narration is ... -> A tone, pace ... [fix_rounds] -> SF:V15 +3
 - **V16** A distant voice, as ... -> Albert preferred the ... [no check] -> SF:V16 +1
 - **V17** A breath or mouth ... -> Every pause of ... [no check] -> SF:V17
 - **PL28** False number flags ("a hundred" for 100 ... [no check] -> PL:PL28
@@ -272,7 +272,7 @@ Rules: 363. Left out on purpose: 13. Could not place: 8.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 40 rules)
+(key `render`; 38 rules)
 - **R20** Production machinery: restart-proof, measured, content-keyed, two paths ... -> RU:R20
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
@@ -295,8 +295,6 @@ Rules: 363. Left out on purpose: 13. Could not place: 8.
 - **PL213** Local chunks were filmed with whatever Playwright ... [test_chunks_key] -> PL:PL213 +1
 - **PL215** PILOT_LESSONS 215 -> the cloud orchestrator keeps one ... [no check] -> CL:[Production machinery, R20]
 - **PL219** A claim row could rest on a ... [evidence_check] -> PL:PL219 +1
-- **PL221** Tests were added with fixes without ever ... [failfirst] -> PL:PL221 +1
-- **PL222** Progress was stated from a process or ... [evidence_lint] -> PL:PL222 +1
 - **PL224** Two branches minted the same rule, lesson ... [ids] -> PL:PL224 +1
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
 - R18f/g/h -> at most 10 AI clips, key ... -> CL:[Documentary imagery, R18]
@@ -430,9 +428,9 @@ Rules: 363. Left out on purpose: 13. Could not place: 8.
 
 ## Could not place
 Dated or rule lines the script could not give a stage (heuristic parsing); read them on their pages.
-- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:202 (Documentary imagery, R18 (added 20 Dec ...)
-- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:203 (Documentary imagery, R18 (added 20 Dec ...)
-- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:208 (Documentary imagery, R18 (added 20 Dec ...)
+- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:203 (Documentary imagery, R18 (added 20 Dec ...)
+- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:204 (Documentary imagery, R18 (added 20 Dec ...)
+- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:209 (Documentary imagery, R18 (added 20 Dec ...)
 - Text overlapped other text or ran out of its card; it reached a review each time -> PILOT_LESSONS.md:249 (Video 3 (SpaceX), Albert's watch of ...)
 - AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:250 (Video 3 (SpaceX), Albert's watch of ...)
 - Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:251 (Video 3 (SpaceX), Albert's watch of ...)
