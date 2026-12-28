@@ -51,7 +51,10 @@ def events(folder, qa_path=None):
     for a, b in zip(sents, sents[1:]):
         if a['sec'] != b['sec']: ev.append((b['t0'], 'seam', W['seam'], b['sec']))
     spec_file = folder / 'visuals/spec.py'
-    if spec_file.exists():
+    import scene_plan
+    if scene_plan.has(folder):      # where the film's new looks, people and numbers are: from the scene file
+        ev += [(t, kind, W[kind], note) for t, kind, note in scene_plan.review_events(folder)]
+    elif spec_file.exists():
         ns = runpy.run_path(str(spec_file)); spec, hook = ns.get('SPEC', []), ns.get('HOOK_PARAGRAPHS', 0)
         seen_bg = set()
         for s in sents:

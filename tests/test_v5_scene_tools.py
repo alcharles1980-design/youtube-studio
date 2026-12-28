@@ -115,4 +115,21 @@ with tempfile.TemporaryDirectory() as tmp:
           and not any(rows[n][0] for n in ('scene_events', 'overlay_overlap', 'info_check')) and 'SCENES.yaml' in rows['scene_events'][1], rows)
     check('v5: the end card of the old spec.py is not reported for this film', publish_prep.end_card_seconds(v3) is None)
 
+    import versions, voice_check, fact_diff, quote_ground
+    r = video(tmp, '2026-12-30-review'); (r / 'script.md').write_text('## Hook\n[x] Alpha rockets fly high today.\n'); (r / 'audits').mkdir()
+    (r / 'visuals/v5/page2.html').write_text('<html>')
+    (r / 'audits/2026-12-30_fact_review_draft1.md').write_text(f'Script sha: {versions.sha(r / "script.md")}\nClaims sha: {versions.sha(r / "claims.yaml")}\nScreen sha: {versions.screen_sha(r)}\nFact integrity: PASS\n')
+    check('v5: a review of the screens as they are is current', versions.review_status(r)['state'] == 'current', versions.review_status(r))
+    for rel in ('visuals/SCENES.yaml', 'visuals/v5/graphics.yaml', 'visuals/v5/page2.html'):
+        was = (r / rel).read_text(); (r / rel).write_text(was + '# 41\n')
+        check(f'v5: words changed in {rel} make the passed review stale', versions.review_status(r)['state'] == 'stalescreen', versions.review_status(r)['state'])
+        (r / rel).write_text(was)
+    rec = voice_check.input_record(r, 'render')
+    check('v5: the film\'s input record holds the scene file and the graphics file', {'visuals/SCENES.yaml', 'visuals/v5/graphics.yaml'} <= set(rec), sorted(rec))
+    left = safe(lambda: fact_diff.screen_leftovers('## A\n[x] Sales were 41 billion on the green atoll.\n', '## A\n[x] Sales were high.\n', video(tmp, '2026-12-30-left', figure='$41bn')))
+    check('v5: a figure the script dropped and the scene file still shows is listed', '41' in str(left), left)
+    q = video(tmp, '2026-12-30-quote', figure='\u201cwe never said this at all\u201d')
+    got = safe(lambda: quote_ground.screen_quotes(q))
+    check('v5: a quotation on screen in the scene file is read for grounding', 'we never said this at all' in str(got), got)
+
 sys.exit(f'{len(bad)} BAD' if bad else print('all good'))

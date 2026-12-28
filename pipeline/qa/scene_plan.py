@@ -125,6 +125,27 @@ def events(video):
     return sorted(ev), chap, end
 
 
+def screen_texts(video):
+    """-> [(where, text)]: every headline, source line and word put over a picture, the one list of what the film writes."""
+    out = []
+    for s in scenes(video): out += [(str(s.get('scene')), str(s.get(k) or '')) for k in ('headline', 'source_line') if s.get(k)]
+    for sc, i, pic, panel in pictures(video): out += [(f'{sc.get("scene")}.{i}', t) for t in shown_text(pic, panel)]
+    return out
+
+
+def review_events(video):
+    """-> [(second, 'newlook' | 'person' | 'number', note)] for the review pack's choice of clips."""
+    pics = pictures(video); starts, _, _ = times(video); out = []; last = None
+    for n, (sc, i, pic, panel) in enumerate(pics):
+        t = starts[n]; text = pic.get('text') or {}
+        if t is None: continue
+        if sc.get('scene') != last: out.append((round(t, 3), 'newlook', str(sc.get('scene'))))
+        last = sc.get('scene'); words = ' '.join(shown_text(pic, panel))
+        if text.get('type') in ('name', 'quote') or str(pic.get('credit', '')).startswith('PAINTED'): out.append((round(t, 3), 'person', words[:60]))
+        elif re.search(r'\d', words): out.append((round(t, 3), 'number', words[:60]))
+    return out
+
+
 def plan(video):
     import imagery_plan as ip
     v = pathlib.Path(video); pics = pictures(v); starts, end, notes = times(v); tags = ip.scene_tags(v)

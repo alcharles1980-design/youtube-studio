@@ -139,6 +139,8 @@ def export_video(v, out_root, media='light'):
     copy(v / 'drafts', out / '03 Script' / 'drafts')
     copy(v / 'voice', out / '04 Voice')
     for f in ('spec.py', 'hook_page.py', 'background_prompts.py'): copy(v / 'visuals' / f, out / '05 Visuals' / f)
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'pipeline/qa')); import versions
+    for f in versions.scene_screen_files(v): copy(v / f, out / '05 Visuals' / f.removeprefix('visuals/'))
     copy(v / 'visuals' / 'backgrounds', out / '05 Visuals' / 'backgrounds')
     copy(v / 'thumbnail', out / '05 Visuals' / 'thumbnail')
     copy(v / 'research', out / '06 Research')

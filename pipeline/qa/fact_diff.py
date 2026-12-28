@@ -131,19 +131,26 @@ def screen_leftovers(old_md, new_md, folder):
     gone, figs = deleted_phrases(old_md, new_md)
     now = ' ' + ' '.join(_words(' '.join(spoken(new_md)))) + ' '
     out = []
+
+    def judge(name, no, lit):
+        w = ' '.join(_words(lit))
+        if not w or w.replace(' ', '').isdigit() or ' * ' in lit or lit.lower().startswith('source'): return
+        hit = next((g for g in sorted(gone) if f' {g} ' in f' {w} ' and f' {g} ' not in now), None)
+        why = f'holds the deleted words "{hit}"' if hit else None
+        if not why:
+            fg = next((x for x in sorted(figs) if re.search(rf'(?<![\w.-]){re.escape(x)}(?![\w-])', lit)), None)
+            if fg: why = f'holds the figure {fg}, which the script no longer says'
+        if why: out.append((name, no, lit[:90], why))
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+    if scene_plan.has(folder):      # the film's words are in the scene file and the graphics file; spec.py's are another film's
+        for where, text in scene_plan.screen_texts(folder):
+            if len(text) >= 6: judge('SCENES.yaml', where, text)
+        return out
     for name in ('spec.py', 'hook_page.py'):
         f = pathlib.Path(folder) / 'visuals' / name
         if not f.is_file(): continue
         for no, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
-            for m in re.finditer(r"'([^'\n]{6,})'|\"([^\"\n]{6,})\"", line):
-                lit = m.group(1) or m.group(2); w = ' '.join(_words(lit))
-                if not w or w.replace(' ', '').isdigit() or ' * ' in lit or lit.lower().startswith('source'): continue
-                hit = next((g for g in sorted(gone) if f' {g} ' in f' {w} ' and f' {g} ' not in now), None)
-                why = f'holds the deleted words "{hit}"' if hit else None
-                if not why:
-                    fg = next((x for x in sorted(figs) if re.search(rf'(?<![\w.-]){re.escape(x)}(?![\w-])', lit)), None)
-                    if fg: why = f'holds the figure {fg}, which the script no longer says'
-                if why: out.append((name, no, lit[:90], why))
+            for m in re.finditer(r"'([^'\n]{6,})'|\"([^\"\n]{6,})\"", line): judge(name, no, m.group(1) or m.group(2))
     return out
 
 
