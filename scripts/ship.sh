@@ -216,8 +216,11 @@ fi
 
 # --- main as GitHub has it now: everything below is judged against it, so a fetch that fails stops the ship (retried once) ---
 fetch_main() { timeout --foreground -k 10 "${SHIP_NET_SECONDS:-120}" git fetch -q origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null; }
+FETCH_WHY=""
 if ! fetch_main && ! { sleep 3; fetch_main; }; then
-  soft "git fetch origin main failed twice, so nothing can be judged against main as it is now. Nothing was pushed or merged. Check the network and the remote (git fetch origin main), then run it again."
+  FETCH_WHY="git fetch origin main failed twice, so nothing can be judged against main as it is now. Nothing was pushed or merged. Check the network and the remote (git fetch origin main), then run it again."
+  # --resume stops here, before it takes or gives up a turn; a new ship stops below, before anything is judged (nothing is archived meanwhile)
+  [ $RESUME = 0 ] || die "$FETCH_WHY"
 fi
 
 # --- one ship at a time, repo-wide (every worktree of this clone). The lock is released when this run ends, except when it is cut off or times
@@ -237,7 +240,7 @@ elif [ $PREFLIGHT = 0 ] && [ ! -f scripts/agents.py ]; then echo "ship: scripts/
 
 # Finished sessions that are already on main move to sessions/archive/ with this ship (22 Dec 2026: the bot that pushed this to main itself
 # would be refused by branch protection). Never this branch's own session, never main's; only a session whose copy on main says it is done.
-if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -d sessions/active ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then
+if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$FETCH_WHY" ] && [ -d sessions/active ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then
   ARCHIVED=""
   for f in sessions/active/*.md; do
     s=$(basename "$f" .md)
@@ -259,6 +262,7 @@ fi
 if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; fi
 [ $PREFLIGHT = 0 ] || prepare_dry
 
+[ -z "$FETCH_WHY" ] || soft "$FETCH_WHY"
 BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)
 [ -n "$BASE" ] || die "cannot find where this branch left main (no origin/main here and it could not be fetched). Check: git fetch origin main"
 
@@ -269,7 +273,7 @@ changed_checks() {
   out=$(git diff --name-only "$BASE" HEAD -- .github/workflows/ 2>/dev/null | sed 's/^/ /' | tr -d '\n')
   # the second line (21 Dec 2026, PILOT_LESSONS 224): a guard cannot be edited and then judge itself unseen
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
-           scripts/ship.sh scripts/merge_main.py scripts/merge_main.sh .githooks/commit-msg scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
+           scripts/ship.sh .githooks/commit-msg scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
            pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
            .githooks/pre-push scripts/ship_state.jq; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
@@ -371,7 +375,7 @@ holds_turn() { [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-hold
 merge_and_wait() {  # merge_and_wait PR SHA
   local PR="$1" SHA="$2" rc RESP MSHA mg AUTO=0 end head j
   mg=$(pr_json "$PR" | jq -r 'if .mergeable == false then "false" else "ok" end' 2>/dev/null || true)
-  [ "$mg" != "false" ] || die "PR $PR has a merge conflict with main, so GitHub will not run its check. Merge main into the branch (bash scripts/merge_main.sh), then ship again."
+  [ "$mg" != "false" ] || die "PR $PR has a merge conflict with main, so GitHub will not run its check. Merge main into the branch (git fetch origin main && git merge origin/main), fix the conflict, then ship again."
   if pr_armed "$PR"; then
     if [ $MERGE = 1 ]; then AUTO=1; arm_record "$PR"; else arm_record "$PR"; disarm "$PR" || die "--no-merge, but auto-merge of PR $PR is still on (above)."; fi
   elif [ $MERGE = 1 ] && auto_ready; then
