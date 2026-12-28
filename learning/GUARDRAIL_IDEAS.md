@@ -44,3 +44,4 @@
 - [ ] 2026-12-25 · Run ship.sh --preflight-fast at hand-off time, before the counted review starts -> evals/INBOX.md i560 _(ops/test-budget, unknown)_
 - [ ] 2026-12-25 · Before changing a check file, grep every test and tool that reads it and run them -> evals/INBOX.md i565 _(ops/test-budget, unknown)_
 - [ ] 2026-12-27 · grid tool refuses results when the unchanged copy is red -> evals/INBOX.md i575 _(ops/cloud-gate-core, unknown)_
+- [ ] 2026-12-28 · measure echo, fade and breath in every voice sample -> evals/INBOX.md i589 _(video/spacex-v5-script, unknown)_

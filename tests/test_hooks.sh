@@ -138,6 +138,8 @@ for f in .githooks/*; do case "$f" in *.txt|*/__pycache__) continue;; *.py) pyth
 S=$(mktemp -d); copy_tree "$S/kit"; rm -rf "$S/kit/.git" "$S/kit/learning/retros"/*.jsonl "$S/kit/learning/processed.txt" "$S/kit/sessions/ledger"
 # the sandbox must not read the live repo's own lessons (a repeated V13 in the real gate_log is an urgent item of the real repo, not of this test): keep only the log's header
 head -n 1 "$S/kit/evals/gate_log.csv" > "$S/kit/evals/gate_log.new" && mv "$S/kit/evals/gate_log.new" "$S/kit/evals/gate_log.csv"
+# the same for the live suggestions inbox: a row that passes its due date there is an urgent item of the real repo (28 Dec 2026: the rows due 27 Dec turned this red on every commit)
+sed -i '/^| i[0-9]/d' "$S/kit/evals/INBOX.md"
 SK="$S/kit"
 ( cd "$SK" && git init -q -b lt && git add -A && git -c user.name=t -c user.email=t@t commit -qm base --no-verify ) >/dev/null 2>&1
 sx() { ( cd "$SK" && "$@" ); }

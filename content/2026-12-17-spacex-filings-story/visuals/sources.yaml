@@ -133,3 +133,174 @@ items:
     wings; no logo or lettering visible
   file_url: http://images-assets.nasa.gov/image/0700860/0700860~large.jpg
   date_created: '2006-09-17'
+- id: nasa_iss023e057948
+  url: https://images.nasa.gov/details/iss023e057948
+  title: Earth Observations taken by the Expedition 23 Crew
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '1'
+  kind: photo
+  looked: Sunset layers on Earth limb over the Indian Ocean, 2010; white caption strip
+    cropped off
+  file_url: http://images-assets.nasa.gov/image/iss023e057948/iss023e057948~large.jpg
+  date_created: '2010-05-25'
+- id: nasa_iss028e007274
+  url: https://images.nasa.gov/details/iss028e007274
+  title: Earth Observation
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '1'
+  kind: photo
+  looked: Sun on the Earth limb, 2011; no people, no text
+  file_url: http://images-assets.nasa.gov/image/iss028e007274/iss028e007274~large.jpg
+  date_created: '2011-06-11'
+- id: nasa_iss052e004998
+  url: https://images.nasa.gov/details/iss052e004998
+  title: Earth observation taken by the Expedition 52 crew
+  author: Jack Fischer
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Jack Fischer'
+  date_fetched: '2026-12-28'
+  chapter: '3'
+  kind: photo
+  looked: Station solar array, aurora and stars, 2017
+  file_url: http://images-assets.nasa.gov/image/iss052e004998/iss052e004998~large.jpg
+  date_created: '2017-06-19'
+- id: nasa_iss072e159172
+  url: https://images.nasa.gov/details/iss072e159172
+  title: The aurora borealis blankets the Earth
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '3'
+  kind: photo
+  looked: Aurora over Canada from the station, 2024
+  file_url: http://images-assets.nasa.gov/image/iss072e159172/iss072e159172~large.jpg
+  date_created: '2024-10-30'
+- id: nasa_iss069e032998
+  url: https://images.nasa.gov/details/iss069e032998
+  title: iss069e032998
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '3'
+  kind: photo
+  looked: Night lights of Los Angeles from the station, 2023
+  file_url: http://images-assets.nasa.gov/image/iss069e032998/iss069e032998~large.jpg
+  date_created: '2023-07-19'
+- id: nasa_iss062e082060
+  url: https://images.nasa.gov/details/iss062e082060
+  title: iss062e082060
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '3'
+  kind: photo
+  looked: Night lights of Seoul from the station, 2020
+  file_url: http://images-assets.nasa.gov/image/iss062e082060/iss062e082060~large.jpg
+  date_created: '2020-03-05'
+- id: nasa_iss070e062746
+  url: https://images.nasa.gov/details/iss070e062746
+  title: iss070e062746
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '3'
+  kind: photo
+  looked: City lights of North America with airglow, 2024
+  file_url: http://images-assets.nasa.gov/image/iss070e062746/iss070e062746~large.jpg
+  date_created: '2024-01-10'
+- id: nasa_iss059e104771
+  url: https://images.nasa.gov/details/iss059e104771
+  title: 'JEM Small Satellite Orbital Deployer #11 (J-SSOD #11) micro-satellite deployment
+    mission'
+  author: Nick Hague
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Nick Hague'
+  date_fetched: '2026-12-28'
+  chapter: '3'
+  kind: photo
+  looked: Three small cube satellites leaving the station, 2019; not Starlink
+  file_url: http://images-assets.nasa.gov/image/iss059e104771/iss059e104771~large.jpg
+  date_created: '2019-06-17'
+- id: nasa_iss065e027390
+  url: https://images.nasa.gov/details/iss065e027390
+  title: iss065e027390
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '6'
+  kind: photo
+  looked: Gulf coast from Louisiana to Florida from the station, 2021
+  file_url: http://images-assets.nasa.gov/image/iss065e027390/iss065e027390~large.jpg
+  date_created: '2021-05-08'
+- id: nasa_iss070e129384
+  url: https://images.nasa.gov/details/iss070e129384
+  title: iss070e129384
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '6'
+  kind: photo
+  looked: Atchafalaya Delta, Louisiana, from the station, 2024
+  file_url: http://images-assets.nasa.gov/image/iss070e129384/iss070e129384~large.jpg
+  date_created: '2024-03-23'
+- id: nasa_iss063e025381
+  url: https://images.nasa.gov/details/iss063e025381
+  title: iss063e025381
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '7'
+  kind: photo
+  looked: Tropical Storm Cristobal from the station, 2020
+  file_url: http://images-assets.nasa.gov/image/iss063e025381/iss063e025381~large.jpg
+  date_created: '2020-06-07'
+- id: nasa_ksc_20230314_ph_kno07_0013
+  url: https://images.nasa.gov/details/KSC-20230314-PH-KNO07_0013
+  title: NASA/SpaceX CRS-27 Liftoff
+  author: NASA/Kevin Davis and Kevin O'Con
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Kevin Davis and Kevin O''Con'
+  date_fetched: '2026-12-28'
+  chapter: '7'
+  kind: photo
+  looked: Falcon 9 and Dragon climbing at night from pad 39A, March 2023; no people,
+    no logo visible
+  file_url: http://images-assets.nasa.gov/image/KSC-20230314-PH-KNO07_0013/KSC-20230314-PH-KNO07_0013~large.jpg
+  date_created: '2023-03-14'
+- id: nasa_iss067e302248
+  url: https://images.nasa.gov/details/iss067e302248
+  title: iss067e302248
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '7'
+  kind: photo
+  looked: Night lights around the Mediterranean from the station, 2022
+  file_url: http://images-assets.nasa.gov/image/iss067e302248/iss067e302248~large.jpg
+  date_created: '2022-08-31'
+- id: nasa_iss023e058455
+  url: https://images.nasa.gov/details/iss023e058455
+  title: Earth Observations taken by the Expedition 23 Crew
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '7'
+  kind: photo
+  looked: Aurora Australis from the station, 2010; white caption strip cropped off
+  file_url: http://images-assets.nasa.gov/image/iss023e058455/iss023e058455~large.jpg
+  date_created: '2010-05-29'
