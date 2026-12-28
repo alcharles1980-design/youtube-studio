@@ -121,6 +121,8 @@ def spec_hook(m): return m.get('HOOK_PARAGRAPHS', 0)
 def run(video):
     """-> (fails, lines). A video with no spec.py has nothing to read: no lines, no FAIL."""
     v = pathlib.Path(video); f = v / 'visuals/spec.py'
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+    if scene_plan.has(v): return run_scenes(v)
     if not f.exists(): return [], []
     m = runpy.run_path(str(f)); spec = m.get('SPEC') or m.get('S') or []
     bgd = v / 'visuals/backgrounds'
@@ -149,6 +151,24 @@ def run(video):
     lines += ['FAIL VARIETY ' + x for x in fails]
     lines.append(f'VARIETY: {"FAIL" if fails else "PASS"}: {len(fails)} problems in {n} entries (a layout over {MAX_RUN} in a row, or over {MAX_SHARE:.0%} of the video, fails; generic scenes over {MAX_NEUTRAL:.0%} of steps or one scene over {MAX_SCENE_USES} entries fails; R17, PILOT_LESSONS 109, 113)')
     return fails, lines
+
+def run_scenes(v):
+    """A video built from visuals/SCENES.yaml: one entry per picture, the same two limits on layouts. The scene file has no camera field, so the motion
+    share has no equal there: it is a FAIL that says so, never a silent pass."""
+    import scene_plan
+    kinds = [x['type'] for x in scene_plan.plan(v)['layouts']]; n = len(kinds)
+    count = {k: kinds.count(k) for k in dict.fromkeys(kinds)}; fails = []; i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and kinds[j + 1] == kinds[i]: j += 1
+        if j - i + 1 > MAX_RUN: fails.append(f'RUN: {kinds[i]} runs {j - i + 1} pictures in a row (pictures {i + 1} to {j + 1}; the most allowed is {MAX_RUN})')
+        i = j + 1
+    if n >= MIN_ENTRIES:
+        fails += [f'SHARE: layout {k} carries {c / n:.0%} of the {n} pictures (the most allowed is {MAX_SHARE:.0%})' for k, c in count.items() if c / n > MAX_SHARE]
+    fails.append('MOTION: visuals/SCENES.yaml has no camera field, so the share of one camera move was NOT measured (only Albert may drop this rule)')
+    lines = ['VARIETY layout share of pictures: ' + ', '.join(f'{k} {c / n:.0%}' for k, c in sorted(count.items(), key=lambda x: -x[1]))] + ['FAIL VARIETY ' + x for x in fails]
+    return fails, lines + [f'VARIETY: FAIL: {len(fails)} problems in {n} pictures']
+
 
 def main(a):
     pos = [x for x in a if not x.startswith('--')]
