@@ -25,7 +25,7 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: change request 167: check results by job log, ported onto the new engine; waiting for gate and review
 Status: built, not reviewed
-Next step: push the branch, then `python3 pipeline/cloud_gate.py <head>` and a fresh review (decision, proof and commands: /home/claude/v5_handoff/CR167.md)
+Next step: python3 pipeline/cloud_gate.py HEAD (after pushing the branch), then a fresh review; details /home/claude/v5_handoff/CR167.md
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
 
