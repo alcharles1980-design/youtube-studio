@@ -129,6 +129,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-27 · a test that hashes what the code does today is not a check: expected values are written from the spec, rule named _(ops/cloud-gate-core, unknown)_
 - 2026-12-27 · an interrupt test must raise at the n-th call only; a hook that always raises is re-raised by a later call and hides the site that swallowed it _(ops/cloud-gate-core, unknown)_
 - 2026-12-27 · A claim that an edit changes nothing needs a scenario that runs the edited line and gives it another value; a scenario comparison alone called five real differences equal _(ops/cloud-gate-core, unknown)_
+- 2026-12-27 · A sum made from run records reads the stage last written, which is behind for jobs the command did not read: count only from what was just read _(ops/cloud-gate-core, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
