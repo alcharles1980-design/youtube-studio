@@ -90,3 +90,4 @@ date,area,event,real,findings,source,sha
 2026-12-28,cloud-gate,review,1,R1,docs/reviews/bylog_review.md,447ec5e7389f5176f40402d9ed2a513d939b662a6a3524f35009f9c64b28a512
 2026-12-28,cloud-gate,review,0,,docs/reviews/bylog_review2.md,79f10c5819b5dc81c07d285d439c5d23a28824b28dc5bafdc8d68ff77e06f31b
 2026-12-28,ship-checks,review,1,R1,docs/reviews/ship-faults_review.md,963e45d97a39a62d1d62823e870ee2057ac2ce86572ccc86c4c060308170c9d7
+2026-12-28,ship-checks,review,0,,docs/reviews/ship-faults_review2.md,93faaf546a600cca81a37747c99970e7184eeaf4545ac4def3c320dd4940858a
