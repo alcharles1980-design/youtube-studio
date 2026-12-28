@@ -106,6 +106,8 @@ class Run:
         self.work = work; self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []; self.user = None; self.tag = ''; self.open = 0; self.mark = None      # open: test steps that began and did not reach their own end
 
     def say(self, text):
+        # the hub's log client splits lines at these three and then cannot read ANY of the log: the finished result in it would be lost for good
+        text = re.sub('[\x85\u2028\u2029]', ' ', text)
         print(text, flush=True); self.log.write(text + '\n'); self.log.flush()
 
     def sh(self, cmd, cwd=None, limit=None, env=None, user=None):
@@ -384,8 +386,9 @@ def put(spec, token, files, message):
 
 def emit(spec, res, token):
     """the result, printed in the job's own log: cloud_checks.read_block is the reader. The steps' full output is above it already; only the lines that say why are repeated,
-    each cut to 1000 characters, and never the token"""
-    res = dict(res, steps=[dict(s, failing=[l[:1000] for l in s['failing']]) for s in res['steps']])
+    each cut to 1000 characters, and never the token (taken out before the cut, so no piece of it stays)"""
+    hide = lambda l: l.replace(token, '***') if token else l
+    res = dict(res, steps=[dict(s, failing=[hide(l)[:1000] for l in s['failing']]) for s in res['steps']])
     text = json.dumps(res)
     if token: text = text.replace(token, '***')
     data = base64.b64encode(gzip.compress(text.encode())).decode(); tag = spec['tag']

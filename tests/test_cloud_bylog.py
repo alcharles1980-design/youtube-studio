@@ -49,6 +49,21 @@ def test_long_output_and_the_token():
     expect(res and JOBWORD not in json.dumps(res) and max(len(x) for x in res['steps'][0]['failing']) <= 1000, 'the token is taken out and the lines are cut')
 
 
+def test_no_character_that_breaks_the_hubs_log_client():
+    """huggingface_hub reads the log with a line splitter that also splits at U+0085, U+2028 and U+2029; one of them in a test's output made every later read of the log fail"""
+    spec = importlib.util.spec_from_file_location('run_check_say', ROOT / 'pipeline/cloudjobs/run_check.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    d = tmp('ys_bylog_say_'); run = m.Run(d, time.time() + 60, dict(os.environ)); out = io.StringIO()
+    with contextlib.redirect_stdout(out): run.sh([os.sys.executable, '-c', 'import sys; sys.stdout.buffer.write("a\\x85b\\u2028c\\u2029d\\n".encode())'])
+    expect('a b c d' in out.getvalue() and not set('\x85\u2028\u2029') & set(out.getvalue()), f'printed: {out.getvalue()!r}')
+
+
+def test_no_piece_of_the_token_stays_at_the_cut():
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out): runner().emit(dict(tag='T9'), dict(tag='T9', steps=[dict(name='x', failing=['y' * 990 + JOBWORD])], reds=1, open=0, ok=False), JOBWORD)
+    res, why = cc.read_block(out.getvalue().split('\n'), 'T9')
+    expect(res and JOBWORD[:6] not in json.dumps(res), f'{why} {str(res)[-60:]}')
+
+
 def test_pictures_still_save_to_the_dataset():
     m = runner(); work = tmp('ys_bylog_up_'); (work / 'result.json').write_text('{}'); (work / 'log.txt').write_text('l'); sent = []
     m.put = lambda spec, token, files, msg: sent.append([p for p, _ in files])
