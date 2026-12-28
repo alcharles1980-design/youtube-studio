@@ -165,10 +165,11 @@ def run_scenes(v):
     cf = v / 'claims.yaml'
     if not cf.exists(): return ['CARD-SOURCES: no claims.yaml, so no figure on screen has a row'], []
     rows = (yaml.safe_load(cf.read_text()) or {}).get('claims') or []
-    g = scene_plan.graphics(v); fails, warns = [], []; judged = 0
+    fails, warns = [], []; judged = 0; on = {}
+    for sc_, i, p, extra in scene_plan.pictures(v): on.setdefault(str(sc_.get('scene')), []).extend(scene_plan.shown_text(p, extra))
     for sc in scene_plan.scenes(v):
         sid = str(sc.get('scene')); line = str(sc.get('source_line') or '')
-        texts = [str(sc.get('headline') or '')] + [t for i, p in enumerate(sc.get('pictures') or []) for t in scene_plan.shown_text(p, g.get(f'{sid}.{i}'))]
+        texts = [str(sc.get('headline') or '')] + on.get(sid, [])
         figs = []
         for t in texts:
             for f in figures(t):

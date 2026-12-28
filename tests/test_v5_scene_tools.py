@@ -132,4 +132,86 @@ with tempfile.TemporaryDirectory() as tmp:
     got = safe(lambda: quote_ground.screen_quotes(q))
     check('v5: a quotation on screen in the scene file is read for grounding', 'we never said this at all' in str(got), got)
 
+    # ---- review 1: real people, the built page, a broken file, and a planted fault for each check that reads the scene plan
+    import contextlib, io, scene_plan, archive_sources, unique_images, layout_variety, shot_kind, near_copy, text_fit, motion_check
+    items = [{'id': 'x', 'chapter': 'Hook'}]
+    q = video(tmp, '2026-12-30-people')
+    f = archive_sources.analyse(items, [], ip.plan(q)['steps'], None)[0]
+    check('v5: a chapter showing a painted portrait needs an archive picture', any('Chapter 1: Dishes' in x and 'real subjects' in x for x in f), f)
+    (q / 'visuals/SCENES.yaml').write_text((q / 'visuals/SCENES.yaml').read_text().replace('PAINTED PORTRAIT', 'ILLUSTRATION').replace('words: "$9bn"', 'words: "Musk, founder"'))
+    check('v5: a named real person counts too', ip.plan(q)['steps'][2]['real_subjects'] == ['Musk'], ip.plan(q)['steps'][2])
+
+    scene_plan.WORK = pathlib.Path(tmp) / 'WORK'
+    def build(v, edit=lambda beats: None, t0=3.0):
+        """a pictures pack of v with the page its builder would make: one beat a picture, page clock 0 = video t0"""
+        pack = scene_plan.WORK / f'pictures_{v.name}'; work = pack.parent / (pack.name + '_work'); pack.mkdir(parents=True, exist_ok=True); work.mkdir(exist_ok=True)
+        (pack / 'frame_fill.txt').write_text(f'video: {v.name}\n'); beats = []
+        for n, (sc, i, p, extra) in enumerate(scene_plan.pictures(v)):
+            add = [{'k': 'bgm', 'img': pathlib.Path(p['file']).stem}, {'k': 'head', 't': sc['headline']}, {'k': 'src', 't': sc['source_line']}, {'k': 'src', 't': p['credit']}]
+            add += [{'k': 'tag', 't': w, 't0': n * 3.0 + 1} for w in scene_plan.shown_text(p, extra)]
+            beats.append({'id': f'{sc["scene"]}.{i}', 't0': n * 3.0, 'dur': 3.0, 'add': add})
+        edit(beats)
+        (work / 'page.html').write_text('<script>const BEATS=' + json.dumps(beats) + ', PARAS=[];</script>'); (work / 'meta.json').write_text(json.dumps({'T0': t0}))
+    b = video(tmp, '2026-12-30-built'); (b / 'visuals/spec.py').write_text("BUILDER = 'visuals/v5/build_scenes.py'\n")
+    def film(v):
+        out = []; cc.check_scene_film(v, lambda l, m: out.append((l, m))); return out
+    check('v5: no built page fails', any(l == 'FAIL' and 'no built page' in m for l, m in film(b)), film(b))
+    build(b); got = film(b)
+    check('v5: a page that shows the plan passes', any(l == 'PASS' and m.startswith('SCENE-PAGE') for l, m in got), got)
+    pl = ip.plan(b)
+    check('v5: the times are the built page\'s', [x['t0'] for x in pl['steps']] == [3.0, 6.0, 9.0] and pl['page_t0'] == 3.0, pl)
+    for what, edit in (('another picture', lambda B: B[2]['add'][0].update(img='other')), ('other words', lambda B: B[2]['add'].pop()),
+                       ('a picture missing', lambda B: B.pop()), ('a picture too many', lambda B: B.append(dict(B[0], id='p09.9.0'))), ('no credit', lambda B: B[0]['add'].pop(3))):
+        build(b, edit); got = film(b)
+        check(f'v5: a built page with {what} fails', any(l == 'FAIL' and m.startswith('SCENE-PAGE') for l, m in got), got)
+    build(b); (b / 'visuals/spec.py').write_text('SPEC = []\n'); got = film(b)
+    check('v5: a stub scene file beside a film built from spec.py fails', any(l == 'FAIL' and 'names no BUILDER' in m for l, m in got), got)
+    (b / 'visuals/SCENES.yaml').write_text((b / 'visuals/SCENES.yaml').read_text().replace('words: "Today"', 'words: "TBD"'))
+    check('v5: the render gate runs the scene check', any(l == 'FAIL' and m.startswith('SCENES:') for l, m in film(b)), film(b))
+
+    for n, broken in enumerate(('scenes: [\n', '')):
+        k = video(tmp, f'2026-12-30-broken{n}'); (k / 'visuals/SCENES.yaml').write_text(broken); (k / 'script.md').write_text('## Hook\n[x] Alpha rockets fly high today.\n')
+        buf = io.StringIO()
+        def run_all():
+            with contextlib.redirect_stdout(buf): return cc.main(str(k), 'render')
+        got = safe(run_all)
+        check(f'v5: a broken scene file gives FAIL lines, not a traceback ({n})', isinstance(got, int) and got and 'FAIL  SCENES:' in buf.getvalue(), str(got) + buf.getvalue()[-300:])
+
+    d = video(tmp, '2026-12-30-planted')
+    def plant(old, new): (d / 'visuals/SCENES.yaml').write_text((d / 'visuals/SCENES.yaml').read_text().replace(old, new))
+    plant('backgrounds/three.jpg', 'backgrounds/one.jpg')
+    check('v5: planted, a picture used in two paragraphs is caught', any('image one is used' in x for x in unique_images.run(d)[0]), unique_images.run(d)[0])
+    check('v5: planted, too few pictures a paragraph is caught', any(x.startswith('COUNT') for x in unique_images.run(d)[0]))
+    check('v5: planted, one layout all through is caught', layout_variety.run(d)[0])
+    check('v5: planted, pictures with no shot labels are caught', any('no valid shot labels' in x for x in shot_kind.run(d)[0]))
+    plant('words: "Today"', 'words: ""')
+    out = []; cc.check_info(d, lambda l, m: out.append((l, m)))
+    check('v5: planted, a screen with nothing to read is caught', out and out[0][0] == 'FAIL', out)
+    plant('  - file: visuals/backgrounds/two.jpg', '  - file: visuals/backgrounds/two.jpg\n    layout: document\n    graphic: {title: "Filing", lines: [{text: "we will sell the moon for 77"}]}')
+    (d / 'research/sources').mkdir(parents=True); (d / 'research/sources/a.txt').write_text('sales of 9bn')
+    out = []; cc.check_scene_pictures(d, [('', '', 'Alpha rockets fly high today.'), ('', '', 'Beta dishes sell very well indeed.')], '$9bn 10-Q Q3 2026 12', lambda l, m: out.append((l, m)))
+    check('v5: planted, a number inside a full-frame graphic is caught', any(m.startswith('NUMBERS: 77') for l, m in out), out)
+    check('v5: planted, a document line that is in no source is caught', any(l == 'FAIL' and m.startswith('DOCPAGE') for l, m in out), out)
+    check('v5: a document page is its own layout', 'document-zoom' in [x['type'] for x in ip.plan(d)['layouts']], ip.plan(d)['layouts'])
+    plant('words: "Rockets fly"', 'words: \'"We never said it"\'')
+    out = []; cc.check_scene_pictures(d, [('', '', 'Alpha rockets fly high today.'), ('', '', 'Beta dishes sell very well indeed.')], '', lambda l, m: out.append((l, m)))
+    check('v5: planted, an invented quotation is caught', any(m.startswith('QUOTES') for l, m in out), out)
+    check('v5: planted, a paragraph with no picture is caught', any(l == 'FAIL' and m.startswith('PICTURES') for l, m in (lambda o: (cc.check_scene_pictures(d, [('', '', 'a')] * 3, '', lambda l, m: o.append((l, m))), o)[1])([])))
+    long = video(tmp, '2026-12-30-long'); w = json.loads((long / 'voice/narration_words.json').read_text())
+    for row in w['words'][3:]: row[1] += 30; row[2] += 30
+    w['words'].append(['end', 100.0, 101.0, 1])      # the hold check skips the last 30 s
+    (long / 'voice/narration_words.json').write_text(json.dumps(w))
+    check('v5: planted, a picture held 30 s is caught', any(x.startswith('UNIQUE: no new background') for x in unique_images.run(long)[0]) and any(h['span'] > 8 for h in plan_holds.from_folder(long)[0]), plan_holds.from_folder(long))
+    from PIL import Image
+    n2 = video(tmp, '2026-12-30-twins')
+    for name in ('one', 'two', 'three'): Image.linear_gradient('L').save(n2 / f'visuals/backgrounds/{name}.jpg')
+    check('v5: planted, three copies of one picture are caught', any('near-copies' in x for x in near_copy.run(n2)[0]), near_copy.run(n2)[0])
+    check('v5: a film whose text was never measured fails', text_fit.run(n2, work_dir=pathlib.Path(tmp) / 'none')[0])
+    seen = []
+    real_still, real_read = motion_check.still_regions, motion_check.read_probe
+    motion_check.still_regions = lambda frames, fps, exempt=(), parallax=(), masks=(): (seen.append(parallax or exempt), (0.0, []))[1]; motion_check.read_probe = lambda *a, **k: []
+    build(n2); motion_check.run(n2, probe='x.mp4')
+    motion_check.still_regions, motion_check.read_probe = real_still, real_read
+    check('v5: the pixel pass reads the probe film on the body page\'s clock', seen == [[(9.0, 1e9)]], seen)
+
 sys.exit(f'{len(bad)} BAD' if bad else print('all good'))

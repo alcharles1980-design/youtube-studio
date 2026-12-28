@@ -40,7 +40,8 @@
    "insignia"
   ],
   "min_items_per_real_subject_chapter": 1,
-  "real_subjects": [
+  "real_people": ["Musk", "Shotwell"],
+    "real_subjects": [
    "rocket",
    "dragon",
    "starship",
