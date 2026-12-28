@@ -1,3 +1,5 @@
+# Handoff: art-director to render-engineer (28 Dec 2026)
+
 1. Done: visuals/SCENES.yaml, the scene plan for all 62 paragraphs (111 scenes, 273 pictures, about 17 a minute): headline per scene, one text element per picture, link to the next scene. It replaces the 2-second cut plan (imagery_plan.json) as what the render is built from.
 2. Checks run: own generator check (every picture file exists, none used twice, 2-3 pictures a scene, every on-screen word is in script or claims, 0 errors); spend_check PASS ($10.46 of $13); archive_sources PASS (0 FAIL). Contact sheets of all 273 with their text looked at once.
 3. Open doubts: times are letter-share estimates (snap to voice); text places picked by eye (check on stills); about 36 pictures under 2.5 s and 13 over 5.5 s by estimate; shot_kind and layout_variety FAILed on the earlier cut plan and were not re-run for scenes; no SEC or FAA photos (both searches returned 429); no NASA Apollo picture because Apollo Global Management is an investment firm; Albert has not seen v5_musk7.
