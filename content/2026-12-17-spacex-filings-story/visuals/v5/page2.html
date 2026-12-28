@@ -57,8 +57,8 @@ const O={};
 const ORG={bl:'6% 90%',br:'94% 90%',tl:'6% 10%',tr:'94% 10%',l:'6% 50%',r:'94% 50%',c:'50% 50%',tc:'50% 10%',bc:'50% 90%'};
 O.big=(o,a)=>{const sz=o.size||150;const w=o.w||1500;return `<div style="${place(o.pos,o.x,o.y)}max-width:${w}px">${o.k2?`<div class="sub sh" style="color:${c(o.c)};${fade(a,0)};margin-bottom:8px">${o.k2}</div>`:''}<div class="a sh" data-fit="1" style="font-size:${sz}px;color:${c(o.tc||'white')}">${words(o.t,a)}</div><div style="height:12px;width:${E((a-0.15)/0.7)*(o.bar||300)}px;background:${c(o.c)};margin:18px ${POS[o.pos||'bl'][4]==='right'?'0':'auto'} 0 ${POS[o.pos||'bl'][4]==='left'||o.x!=null?'0':'auto'}"></div>${o.s?`<div class="sub sh" style="margin-top:18px;${fade(a,0.35)}">${o.s}</div>`:''}</div>`};
 O.label=(o,a)=>`<div style="${place(o.pos,o.x,o.y)}max-width:${o.w||1300}px;${fade(a,0)}"><span class="sh" data-fit="1" style="display:inline-block;font:800 ${Math.round((o.size||50)*1.12)}px Inter;line-height:1.3;padding:14px 26px;background:rgba(4,8,18,.78);border-left:12px solid ${c(o.c)};border-radius:6px">${o.t}</span>${o.s?`<br><span class="sh" style="display:inline-block;margin-top:8px;font:600 38px Inter;color:#e8edf8;padding:8px 18px;background:rgba(4,8,18,.7);border-radius:6px">${o.s}</span>`:''}</div>`;
-O.src=(o,a)=>`<div class="abs" style="right:36px;${o.top?'top:26px':'bottom:28px'};font:600 26px Inter;color:#e6e9f2;background:rgba(4,8,18,.72);padding:8px 16px;border-radius:6px;${fade(a,0.2)}">${o.t}</div>`;
-O.illus=(o,a)=>`<div class="abs sh" style="left:36px;${o.top?'top:26px':'bottom:28px'};font:600 24px Inter;letter-spacing:2px;color:#e6e9f2;background:rgba(4,8,18,.66);padding:8px 16px;border-radius:6px;${fade(a,0.1)}">${o.t||'ILLUSTRATION'}</div>`;
+O.src=(o,a)=>`<div class="abs" style="${o.left?'left:36px':'right:36px'};${o.top?'top:26px':'bottom:28px'};font:600 ${o.cr?24:26}px Inter;color:#e6e9f2;background:rgba(4,8,18,.72);padding:8px 16px;border-radius:6px;${fade(a,0.2)}">${o.t}</div>`;
+O.illus=(o,a)=>`<div class="abs sh" style="${o.top?'right:36px;top:26px':o.br?'right:36px;bottom:70px':'left:36px;bottom:28px'};font:600 24px Inter;letter-spacing:2px;color:#e6e9f2;background:rgba(4,8,18,.66);padding:8px 16px;border-radius:6px;${fade(a,0.1)}">${o.t||'ILLUSTRATION'}</div>`;
 O.plan=(o,a)=>{const q=E(a/0.35);return `<div class="a sh" style="position:absolute;left:${o.x||1520}px;top:${o.y||110}px;font-size:84px;color:${c(o.c||'yellow')};border:8px solid ${c(o.c||'yellow')};border-radius:12px;padding:8px 34px;background:rgba(4,8,18,.55);opacity:${q};transform:rotate(-5deg) scale(${L(1.7,1,q)})">${o.t||'PLAN'}</div>`};
 /* counter: the digits roll up into place, so only the real figure is ever on screen (P17: no meaningless start value) */
 const num=(v,dec)=>v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
@@ -173,31 +173,66 @@ O.deploy=(o,a)=>{const col=c(o.c||'yellow');let h='<svg class="abs" width="1920"
   return h+'</svg>'+`<div class="abs a sh" style="right:120px;bottom:150px;font-size:190px;color:${col}">${n}</div>`};
 O.ph=(o,a)=>`<div class="abs" style="left:0;right:0;top:470px;text-align:center"><div class="a" style="font-size:70px;opacity:.55">Picture to come</div><div class="sub" style="opacity:.55">${o.t}</div></div>`;
 O.end=(o,a)=>`<div class="abs" style="left:110px;top:110px;width:1100px"><div class="a sh" data-fit="1" style="font-size:${o.size||96}px">${words(o.t,a,0.12)}</div><div class="sub sh" style="margin-top:36px;color:${COL.yellow};${fade(a,1.6)}">${o.s||''}</div></div>`;
-/* ---------- draw ---------- */
-function fit(root){for(const el of root.querySelectorAll('[data-fit]')){let n=0;const p=el.parentElement;let fs=parseFloat(el.style.fontSize)||0;if(!fs){const m=(el.getAttribute('style')||'').match(/font:\s*\d+\s+(\d+)px/);fs=m?+m[1]:0}
-  const max=el.parentElement===root?1920:0;
+/* ---------- scene elements (Albert, 28 Dec 02:51: a headline on every scene, text on every picture tied to the words, smooth transitions) ---------- */
+const BACK='rgba(6,10,24,.84)';
+O.head=(o,a)=>`<div class="abs" style="left:64px;top:52px;max-width:1500px">${o.kick?`<div style="display:inline-block;font:800 28px Inter;letter-spacing:4px;color:${COL.yellow};background:${BACK};padding:8px 18px;margin-bottom:0">${o.kick}</div><br>`:''}<div class="a" data-fit="1" style="display:inline-block;background:${COL.yellow};color:#0a0d18;font-size:74px;padding:10px 28px 6px;box-shadow:0 10px 30px rgba(0,0,0,.45);text-transform:uppercase">${o.t}</div></div>`;
+/* a key card: small coloured line over big words, dark backing; optional pointer to (px,py) */
+O.tag=(o,a)=>{const col=c(o.c||'cyan'),y=o.y!=null?o.y:800,q=E(a/0.35),w=o.w||900,sz=o.size||84;const x=o.center?(1920-w)/2:o.r!=null?1920-o.r-w:(o.x!=null?o.x:70);let line='';
+  if(o.px!=null){const q2=E((a-0.15)/0.4);const sx=o.r!=null?x+w-200:x+200,sy=o.py<y?y:y+150;line=`<svg class="abs" width="1920" height="1080"><path d="M${sx} ${sy}L${L(sx,o.px,q2)} ${L(sy,o.py,q2)}" stroke="${col}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="${o.px}" cy="${o.py}" r="${16*E((a-0.45)/0.2)}" fill="${col}" stroke="#fff" stroke-width="4"/></svg>`}
+  const al=o.center?'center':o.r!=null?'right':'left';
+  return line+`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;text-align:${al};transform:translateX(${((1-q)*(o.r!=null?36:-36)).toFixed(1)}px)"><div style="display:inline-block;text-align:left;max-width:${w}px;background:${BACK};border-left:10px solid ${col};padding:16px 30px 14px 24px">${o.k2?`<div style="font:800 30px Inter;letter-spacing:3px;text-transform:uppercase;color:${col};margin-bottom:6px">${o.k2}</div>`:''}<div class="a" data-fit="1" style="font-size:${sz}px;color:#fff;text-transform:uppercase">${o.t}</div></div></div>`};
+/* a quotation: their words, on a dark backing */
+O.qcard=(o,a)=>{const col=c(o.c||'yellow'),y=o.y!=null?o.y:640,w=o.w||860,q=E(a/0.4);const x=o.center?(1920-w)/2:o.r!=null?1920-o.r-w:(o.x!=null?o.x:70);const al=o.center?'center':o.r!=null?'right':'left';
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;text-align:${al};transform:translateY(${((1-q)*26).toFixed(1)}px)"><div style="display:inline-block;text-align:left;max-width:${w}px;background:${BACK};border-left:10px solid ${col};padding:6px 36px 26px 30px"><div class="a" style="font-size:120px;line-height:1;height:78px;color:${col}">&ldquo;</div><div data-fit="1" style="font:800 ${o.size||52}px Inter;line-height:1.28;color:#fff">${o.t}</div></div></div>`};
+/* an explaining panel over the picture: bars to scale, a share of a ring, a timeline, or a sum */
+O.panel=(o,a)=>{const x=o.x,y=o.y,w=o.w,h=o.h,q=E(a/0.35);let g=`<div class="abs" style="left:${x}px;top:${y+(1-q)*30}px;width:${w}px;height:${h}px;background:${BACK};border-radius:18px;border-top:8px solid ${c(o.c||'cyan')};box-shadow:0 16px 40px rgba(0,0,0,.45)">`;
+  if(o.title)g+=`<div style="position:absolute;left:0;width:${w}px;top:14px;text-align:center;font:800 28px Inter;letter-spacing:3px;color:${c(o.c||'cyan')}">${o.title}</div>`;
+  const top=o.title?66:24;
+  if(o.mode==='bars'){const n=o.items.length,max=Math.max(...o.items.map(i=>Math.abs(i[1]))),neg=o.items.some(i=>i[1]<0),slot=(w-40)/n,bw=Math.min(150,slot*0.56);const H=h-top-(o.items[0][0]?64:24)-64-(neg?58:0);const base=neg?top+64+H*(Math.max(...o.items.map(i=>i[1]))/(Math.max(...o.items.map(i=>i[1]))-Math.min(...o.items.map(i=>i[1])))):top+64+H;const unit=neg?H/(Math.max(...o.items.map(i=>i[1]))-Math.min(...o.items.map(i=>i[1]))):H/max;
+    o.items.forEach((it,i)=>{const p=E((a-0.2-i*0.18)/0.5),hh=Math.abs(it[1])*unit*p,cx=20+slot*(i+0.5),col=c(it[3]||'cyan'),up=it[1]>=0;g+=`<div style="position:absolute;left:${cx-bw/2}px;top:${up?base-hh:base}px;width:${bw}px;height:${hh}px;background:${col};border-radius:6px"></div><div class="a" style="position:absolute;left:${cx-slot/2}px;width:${slot}px;text-align:center;top:${up?base-hh-60:base+hh+4}px;font-size:${o.vsize||52}px;color:${col};opacity:${p}">${it[2]}</div><div style="position:absolute;left:${cx-slot/2}px;width:${slot}px;text-align:center;top:${h-52}px;font:800 ${o.lsize||24}px Inter;color:#fff">${it[0]}</div>`});
+    g+=`<div style="position:absolute;left:24px;right:24px;top:${base-1}px;height:3px;background:rgba(255,255,255,.55)"></div>`}
+  else if(o.mode==='share'){const R=Math.min((h-top-30)/2,150),cx=R+40,cy=top+R+4,len=2*Math.PI*R*0.78,f=o.share*IO((a-0.25)/1.0);g+=`<svg class="abs" width="${w}" height="${h}" style="left:0;top:0"><circle cx="${cx}" cy="${cy}" r="${R*0.78}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="${R*0.42}"/><circle cx="${cx}" cy="${cy}" r="${R*0.78}" fill="none" stroke="${c(o.col||'yellow')}" stroke-width="${R*0.42}" stroke-dasharray="${f*len} ${len}" transform="rotate(-90 ${cx} ${cy})"/></svg><div class="a" style="position:absolute;left:${cx+R+36}px;width:${w-cx-R-60}px;top:${cy-74}px;font-size:88px;color:${c(o.col||'yellow')}">${o.big}</div><div style="position:absolute;left:${cx+R+38}px;width:${w-cx-R-60}px;top:${cy+30}px;font:800 28px Inter;line-height:1.3;color:#fff">${o.sub}</div>`}
+  else if(o.mode==='line'){const n=o.items.length,yy=top+(h-top)*0.48,x0=70,x1=w-70;const grow=E(a/0.9);g+=`<div style="position:absolute;left:${x0}px;top:${yy}px;width:${(x1-x0)*grow}px;height:9px;background:${c(o.c||'cyan')};border-radius:5px"></div>`;
+    o.items.forEach((it,i)=>{const p=E((a-0.15-i*0.3)/0.35),px=n===1?w/2:x0+(x1-x0)*i/(n-1),col=it[2]==='x'?COL.red:it[2]==='ok'?COL.green:it[2]==='on'?c(o.c||'cyan'):'#fff',sl=Math.min(330,(w-20)/n),lx=Math.max(8,Math.min(w-8-sl,px-sl/2));g+=`<div style="position:absolute;left:${px-19}px;top:${yy-15}px;width:38px;height:38px;border-radius:19px;background:${col};border:5px solid #05070d;box-sizing:border-box;transform:scale(${p})"></div><div class="a" style="position:absolute;left:${lx}px;width:${sl}px;text-align:center;top:${yy-70}px;font-size:40px;color:${col};opacity:${p}">${it[0]}</div><div style="position:absolute;left:${lx}px;width:${sl}px;text-align:center;top:${yy+38}px;font:800 24px Inter;line-height:1.3;color:#fff;opacity:${p}">${it[2]==='x'?'&#10007; ':it[2]==='ok'?'&#10003; ':''}${it[1]}</div>`})}
+  else if(o.mode==='sum'){g+=`<div style="position:absolute;left:0;width:${w}px;top:${top+4}px;display:flex;justify-content:center;align-items:flex-end;gap:30px">`+o.items.map((it,i)=>{const p=E((a-0.15-i*0.3)/0.3);return `<div style="opacity:${p};text-align:center;transform:translateY(${(1-p)*24}px)"><div class="a" style="font-size:${o.vsize||78}px;color:${c(it[2]||'white')}">${it[0]}</div><div style="font:800 24px Inter;color:#fff">${it[1]||'&nbsp;'}</div></div>`}).join('')+'</div>'}
+  return g+'</div>'};
+O.stamp=(o,a)=>{const col=c(o.c||'red'),q=E(a/0.22);return `<div class="abs" style="left:${o.x||1180}px;top:${o.y||760}px;transform:rotate(-5deg) scale(${(1.5-0.5*q).toFixed(3)});opacity:${q}"><div class="a" data-fit="1" style="display:inline-block;font-size:${o.size||78}px;color:#fff;border:8px solid ${col};border-radius:14px;padding:12px 28px 6px;background:rgba(40,4,10,.78)">${o.t}</div></div>`};
+O.circle=(o,a)=>{const q=IO(a/0.6),r=o.r||150,len=2*Math.PI*r;return `<svg class="abs" width="1920" height="1080"><circle cx="${o.px}" cy="${o.py}" r="${r}" fill="none" stroke="${c(o.c||'yellow')}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${q*len} ${len}" transform="rotate(-100 ${o.px} ${o.py})"/></svg>`};
+/* money (or anything) flowing from one box to another */
+O.flow=(o,a)=>{const col=c(o.c||'lime'),y=o.y||840,x0=o.x0||90,x1=o.x1||1150,w=o.bw||600,q=E(a/0.7);const box=(x,t,k2,op)=>`<div class="abs" style="left:${x}px;top:${y-70}px;width:${w}px;opacity:${op};text-align:center;background:${BACK};border:5px solid ${col};border-radius:16px;padding:14px 8px 8px">${k2?`<div style="font:800 26px Inter;letter-spacing:3px;color:${col}">${k2}</div>`:''}<div class="a" data-fit="1" style="font-size:${o.size||72}px;color:#fff">${t}</div></div>`;
+  const a0=x0+w+16,a1=x1-16,ax=L(a0,a1,q);let h=`<svg class="abs" width="1920" height="1080"><line x1="${a0}" y1="${y}" x2="${ax}" y2="${y}" stroke="${BACK}" stroke-width="30" stroke-linecap="round"/><line x1="${a0}" y1="${y}" x2="${ax}" y2="${y}" stroke="${col}" stroke-width="12"/><path d="M${ax-30} ${y-28}L${ax+6} ${y}L${ax-30} ${y+28}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round"/>`;
+  if(a>0.6)for(let i=0;i<3;i++){const ph=((a-0.6)*0.55+i/3)%1;h+=`<circle cx="${L(a0,a1-40,ph)}" cy="${y}" r="17" fill="#FFD21F" stroke="#7a5a00" stroke-width="5"/>`}
+  return h+'</svg>'+box(x0,o.a,o.ak,E(a/0.3))+box(x1,o.b,o.bk,E((a-0.5)/0.3))};
+/* ---------- draw: every picture and element carries its own start and end on the page's clock ---------- */
+const ALLI=BEATS.flatMap(b=>b.add);
+const SHOTS=ALLI.filter(o=>o.k==='bgm'||o.k==='scene').sort((a,b)=>a.t0-b.t0);
+const ELS=ALLI.filter(o=>o.k!=='bgm'&&o.k!=='scene');
+function fit(root){for(const el of root.querySelectorAll('[data-fit]')){let n=0;let fs=parseFloat(el.style.fontSize)||0;
   while(n<40&&fs>24&&(el.scrollWidth>el.clientWidth+1||el.getBoundingClientRect().right>1890||el.getBoundingClientRect().bottom>1050)){fs*=0.94;el.style.fontSize=fs+'px';n++}}}
-let lastKey='';
+const HOLD={};
+function layer(i){const s=SHOTS[i],key=i+'';if(!HOLD[key]){const d=document.createElement('div');d.className='abs';d.style.cssText='left:0;top:0;width:1920px;height:1080px;overflow:hidden';
+  if(s.k==='bgm'){if(s.pad){const b=img(s.img).cloneNode();b.style.cssText='position:absolute;left:-60px;top:-60px;width:2040px;height:1200px;object-fit:cover;filter:blur(38px) brightness(.45) saturate(1.2)';d.appendChild(b)}const m=img(s.img).cloneNode();m.style.cssText=`position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:${s.pad?'contain':'cover'}`;d.appendChild(m)}HOLD[key]=d}return HOLD[key]}
+function paint(i,t){const s=SHOTS[i],d=layer(i);const a=Math.max(0,t-s.t0),dur=(SHOTS[i+1]?SHOTS[i+1].t0:window.TOTAL)-s.t0,p=C(a/Math.max(dur+0.5,1));
+  if(s.k==='scene'){d.innerHTML=sceneHTML(s,a);return d}
+  const z=i%2?L(1.085,1.025,p):L(1.025,1.085,p),x=(i%4<2?1:-1)*L(-12,12,p);
+  d.lastChild.style.transformOrigin=`${s.fx!=null?s.fx:50}% ${s.fy!=null?s.fy:50}%`;d.lastChild.style.objectPosition=`${s.ox!=null?s.ox:50}% ${s.oy!=null?s.oy:50}%`;
+  d.lastChild.style.transform=`translate(${x.toFixed(2)}px,0) scale(${((s.z||1)*z).toFixed(4)})`;d.lastChild.style.filter=s.dim?'saturate(.9) brightness(.42)':'saturate(1.1) contrast(1.04)';return d}
 function render(t){
-  let pi=0;while(pi<PARAS.length-1&&t>=PARAS[pi+1].t0-1e-6)pi++;
-  const mine=BEATS.filter(b=>b.para===pi&&b.t0<=t+1e-6);
-  let shot=null,st=PARAS[pi].t0,list=[];
-  for(const b of mine)for(const o of b.add){if(o.k==='bgm'||o.k==='scene'){shot=o;st=b.t0;list=[]}else list.push([o,b.t0])}
-  let end=PARAS[pi].t1;for(const b of BEATS){if(b.para===pi&&b.t0>st+1e-6&&b.add.some(o=>o.k==='bgm'||o.k==='scene')){end=Math.min(end,b.t0)}}
-  const a=Math.max(0,t-st),p=C(a/Math.max(end-st,0.5));
-  const stage=document.getElementById('stage'),scr=document.getElementById('scrim'),fx=document.getElementById('fx');
-  const key=shot?(shot.k+':'+(shot.img||shot.tone)+':'+st):'none';
-  if(!shot){stage.innerHTML='';lastKey=''}
-  else if(shot.k==='scene'){stage.innerHTML=sceneHTML(shot,a);lastKey=''}
-  else{if(lastKey!==key){stage.innerHTML='';const i=img(shot.img).cloneNode();stage.appendChild(i);lastKey=key}
-       const i=stage.firstChild;const cm=camera(shot,p,a),bl=(shot.blur||0)+cm.bl;
-       i.setAttribute('style',cm.t+`;object-position:${shot.ox!=null?shot.ox:50}% ${shot.oy!=null?shot.oy:50}%;filter:saturate(${shot.sat||1.1}) contrast(${shot.con||1.04})${bl>0.05?` blur(${bl.toFixed(2)}px)`:''}`)}
-  let sc=shot&&shot.scrim?SCRIM[shot.scrim]:'';let scA=1;
-  for(const [o,b0] of list){if(o.scrim){sc=SCRIM[o.scrim];scA=E((t-b0)/0.35)}}
-  scr.style.background=sc||'none';scr.style.opacity=shot&&shot.scrim&&scA===1?1:scA;
-  let h='';for(const [o,b0] of list){const la=t-(o.t0!=null?o.t0:b0);if(o.until!=null&&la>o.until)continue;const f=O[o.k];if(!f)continue;let m=f(o,la);
-    if((o.k==='big'||o.k==='count')&&la<0.18){const P=o.x!=null?'50% 50%':ORG[o.pos||'bl'];m=`<div class="abs" style="left:0;top:0;width:1920px;height:1080px;transform-origin:${P};transform:scale(${(1+0.3*(1-E(la/0.18))).toFixed(3)})">${m}</div>`}
-    h+=m}
+  let i=0;while(i<SHOTS.length-1&&t>=SHOTS[i+1].t0-1e-6)i++;
+  const s=SHOTS[i],stage=document.getElementById('stage'),scr=document.getElementById('scrim'),fx=document.getElementById('fx');
+  const tr=s.tr||'dis',D0=tr==='cut'?0:tr==='dis'?0.45:0.6,q=D0?C((t-s.t0)/D0):1;
+  const cur=paint(i,t);cur.style.opacity=1;cur.style.transform='none';cur.style.clipPath='none';const kids=[];
+  if(q<1&&i>0){const prev=paint(i-1,t);prev.style.opacity=1;prev.style.transform='none';prev.style.clipPath='none';
+    if(tr==='slide'){const e=IO(q);prev.style.transform=`translateX(${(-e*420).toFixed(1)}px)`;cur.style.transform=`translateX(${((1-e)*1920).toFixed(1)}px)`}
+    else if(tr==='wipe'){const e=IO(q);cur.style.clipPath=`inset(0 0 0 ${((1-e)*100).toFixed(2)}%)`;prev.style.transform=`translateX(${(-e*160).toFixed(1)}px)`}
+    else if(tr==='up'){const e=IO(q);prev.style.transform=`translateY(${(-e*260).toFixed(1)}px)`;cur.style.transform=`translateY(${((1-e)*1080).toFixed(1)}px)`}
+    else if(tr==='fade'){prev.style.opacity=C(1-q*2);cur.style.opacity=C(q*2-1)}else cur.style.opacity=IO(q);
+    kids.push(prev)}
+  kids.push(cur);
+  if(stage.children.length!==kids.length||kids.some((k,n)=>stage.children[n]!==k))stage.replaceChildren(...kids);
+  scr.style.background='linear-gradient(180deg,rgba(3,6,14,.55) 0%,rgba(3,6,14,0) 24%,rgba(3,6,14,0) 62%,rgba(3,6,14,.5) 100%)';scr.style.opacity=1;
+  let h='';for(const o of ELS){const la=t-o.t0;if(la<0||t>=o.t1)continue;const f=O[o.k];if(!f)continue;const out=C((o.t1-t)/0.3),inn=o.k==='head'||o.k==='chap'?C(la/0.35):C(la/0.22);
+    h+=`<div class="abs" style="left:0;top:0;width:1920px;height:1080px;opacity:${Math.min(inn,out).toFixed(3)}">${f(o,la)}</div>`}
   fx.innerHTML=h;fit(fx);
 }
 function preloadFor(t0,t1){for(const b of BEATS){const p=PARAS[b.para];if(p.t1<t0-1||p.t0>t1+1)continue;for(const o of b.add){if(o.img)img(o.img);for(const s of [o.a,o.b])if(s&&s.img)img(s.img)}}

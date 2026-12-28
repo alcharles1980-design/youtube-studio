@@ -1,0 +1,12 @@
+Hook: 14 pictures, 0 differ from SCENES.yaml
+Promise: 9 pictures, 0 differ from SCENES.yaml
+Chapter 1: Paid step by step: 35 pictures, 0 differ from SCENES.yaml
+Chapter 2: A customer, then a rocket that comes back: 20 pictures, 0 differ from SCENES.yaml
+Chapter 3: The dish pays: 33 pictures, 0 differ from SCENES.yaml
+Chapter 4: A third business, and a share sale: 29 pictures, 0 differ from SCENES.yaml
+Chapter 5: The third quarter of 2026: 49 pictures, 0 differ from SCENES.yaml
+Chapter 6: What SpaceX says it is building: 34 pictures, 0 differ from SCENES.yaml
+Chapter 7: Good news, then what could go wrong: 29 pictures, 0 differ from SCENES.yaml
+Payoff: 18 pictures, 0 differ from SCENES.yaml
+Close: 3 pictures, 0 differ from SCENES.yaml
+graphics: 51 panels, numbers not in script or ledger: 0

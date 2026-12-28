@@ -1,0 +1,252 @@
+PASS  CLAIMS: c62 worked out again: 8.625e+10 (stated 8.625e+10)
+PASS  CLAIMS: c63 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c64 worked out again: 0.3601 (stated 0.3601)
+PASS  CLAIMS: c65 worked out again: 0.5187 (stated 0.5187)
+PASS  CLAIMS: c66 worked out again: 7.05e+08 (stated 7.05e+08)
+PASS  CLAIMS: c67 worked out again: 0.6098 (stated 0.6098)
+PASS  CLAIMS: c68 worked out again: 2.943 (stated 2.943)
+PASS  CLAIMS: c69 worked out again: 1.798 (stated 1.798)
+PASS  CLAIMS: c72 worked out again: 0.8393 (stated 0.8393)
+PASS  CLAIMS: c73 worked out again: 2.175 (stated 2.175)
+PASS  CLAIMS: c76 worked out again: 9.631e+09 (stated 9.631e+09)
+PASS  CLAIMS: c77 worked out again: -9.962e+09 (stated -9.962e+09)
+PASS  CLAIMS: c82 worked out again: -1.015e+10 (stated -1.0154e+10)
+PASS  CLAIMS: c85 worked out again: 2.219 (stated 2.219)
+PASS  CLAIMS: c112 worked out again: 0.3408 (stated 0.3408)
+PASS  CLAIMS: c113 worked out again: 0.3493 (stated 0.3493)
+PASS  CLAIMS: c114 worked out again: 0.3324 (stated 0.3324)
+PASS  CLAIMS: c115 worked out again: 0.9748 (stated 0.9748)
+PASS  CLAIMS: c116 worked out again: 0.02167 (stated 0.0217)
+PASS  CLAIMS: c117 worked out again: 0.5683 (stated 0.5683)
+PASS  CLAIMS: c118 worked out again: 3.802 (stated 3.802)
+PASS  CLAIMS: c119 worked out again: 3.472 (stated 3.472)
+PASS  CLAIMS: c120 worked out again: 0.08105 (stated 0.0811)
+PASS  CLAIMS: c121 worked out again: 6.355e+09 (stated 6.355e+09)
+PASS  CLAIMS: c122 worked out again: 9.962e+09 (stated 9.962e+09)
+PASS  CLAIMS: c125 worked out again: 0.5341 (stated 0.5341)
+PASS  CLAIMS: c157 worked out again: 4.32 (stated 4.3196)
+PASS  CLAIMS: c158 worked out again: 29.4 (stated 29.4)
+PASS  CLAIMS: c159 worked out again: 90.89 (stated 90.9)
+PASS  CLAIMS: c162 worked out again: 72.35 (stated 72.4)
+PASS  CLAIMS: c165 worked out again: 34.5 (stated 34.5)
+PASS  CLAIMS: c166 worked out again: 0.7352 (stated 0.7352)
+PASS  CLAIMS: c167 worked out again: 4.588 (stated 4.588)
+PASS  CLAIMS: c168 worked out again: 0.496 (stated 0.496)
+PASS  CLAIMS: c169 worked out again: 1.989 (stated 1.989)
+PASS  CLAIMS: c173 worked out again: 2.833 (stated 2.833)
+PASS  CLAIMS: c174 worked out again: 1.5e+10 (stated 1.5e+10)
+PASS  CLAIMS: c180 worked out again: 8.986e+10 (stated 8.9855e+10)
+PASS  CLAIMS: c181 worked out again: 1e+11 (stated 1.00009e+11)
+PASS  CLAIMS: c182 worked out again: 17.7 (stated 17.7)
+PASS  CLAIMS: c187 worked out again: 65.5 (stated 65.5)
+PASS  CLAIMS: c189 worked out again: 4.937e+09 (stated 4.937e+09)
+PASS  CLAIMS: c194 worked out again: 2.614 (stated 2.614)
+PASS  CLAIMS: c195 worked out again: 0.7497 (stated 0.7498)
+PASS  CLAIMS: c199 worked out again: 0.1212 (stated 0.1212)
+WARN  CLAIMS: 8 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     three: "Earlier, we asked which of the three pays for the others. We added up what each business made or los"
+WARN     two: "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricit"
+WARN     two: "The filings leave two big questions open. Who is that one customer? How will the share-sale money be"
+WARN     three: "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will s"
+PASS  QUOTES: 4 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 96 of 96 spoken numbers are in the ledger (scope: all); 202 rows, 157 on primary sources
+WARN  QUOTE-GROUND (advisory for this video): 5 finding(s), first: c04 value 300 is not written in its own quote: "On March 20, Space Exploration Technologies (SpaceX) conducted the secon (python3 pipeline/qa/quote_ground.py content/2026-12-17-spacex-filings-story)
+PASS  XBRL-MATCH: 0 row(s) equal to the saved XBRL facts; 99 filing or source number(s) with no XBRL behind them (not checked here); 0 XBRL file(s) saved
+WARN  EVIDENCE (advisory for this video): 22 finding(s), first: research/sources/apollo-2026-02-25-10k-excerpt.txt has no recorded sha256 (1 row(s), first c171): --stamp it when the so (python3 pipeline/qa/evidence_check.py content/2026-12-17-spacex-filings-story)
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 45 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 157 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 24 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half."
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "It launched a rocket to space and landed its first stage back on Earth."
+WARN     Elon: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     Exploration: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     FAA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Falcon: "Its first rocket was Falcon 1, the one that failed in March 2006."
+WARN     Global: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Intel: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Louisiana: "Thousands of flights a year would leave from a new spaceport in Louisiana, with the first "
+WARN     Management: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Moon: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Musk: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     NASA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     SEC: "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money p"
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job ha"
+WARN     Space: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     Starshield: "There's even a secure version, Starshield, for US national security."
+WARN     Starship: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Technologies: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     Terafab: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Tesla: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Texas: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+PASS  FIX-QUOTES: reviewed script = commit 44c0cfa2; no changed sentence
+FAIL  REVIEWED-VERSION: 2026-12-28_fact_review_draft5d.md read claims.yaml d6863c332519, but the ledger now is 1a6ec7bcfa42: rows were edited after the review (the fact-checker opens them again, then a new review file)
+WARN  LEDGER-CHANGED: 1 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob f9536c40d0251dce2019f878230bb925a2f4a37b): the fact-checker re-opens c202
+PASS  LINES: voice/lines.json says what script.md says (175 lines)
+PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (175 lines read)
+PASS  GATE-4: 10 scored cold rounds, past the limit of 7: Albert accepted the work as it stands (2026-12-28: "Yes, I accept the V5 script." on the rounds box)
+PASS  ROUNDS-VIEWER: 10 scored viewer rounds, past the limit of 7: Albert accepted the work as it stands (2026-12-28: "Yes, I accept the V5 script." on the rounds box)
+PASS  GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert's word in the form **Albert (D Mon YYYY):** "his words"
+PASS  SCORECARD: 2026-12-28_scorecard_draft5c.md read an earlier draft, but Albert accepted the fixed draft past the round limit (his recorded word, on or after this review)
+PASS  VALUE_REVIEW: 2026-12-19_value_review_draft3x.md read an earlier draft, but Albert accepted the fixed draft past the round limit (his recorded word, on or after this review)
+PASS  NUMBERS: every number the hook page draws is in the script, its Sources or the ledger (0 text(s) read)
+PASS  PICTURES: one picture-plan entry for each of the 58 paragraphs after the hook
+PASS  PICTURES: no paragraph has more steps than sentences
+PASS  NUMBERS: every number drawn on screen is in the script, its Sources or the ledger
+PASS  DOCPAGE: all 16 document-page cards highlight the source's own words
+WARN  NOTE-SCREEN: p25: 3x is on screen ("Starlink: almost 3x") but is in neither the note nor the spoken words
+PASS  INFO-CHECK: something to read on every screen and no blank document page
+PASS  SCRIPT-ACCEPTED: Albert accepted the script (2026-12-28, his recorded yes on the gate-4 rounds box)
+FAIL  VARIETY RUN: paper runs 8 entries in a row (entries 0 to 7; the most allowed is 2)
+FAIL  VARIETY RUN: paper runs 7 entries in a row (entries 9 to 15; the most allowed is 2)
+FAIL  VARIETY RUN: paper runs 25 entries in a row (entries 20 to 44; the most allowed is 2)
+FAIL  VARIETY RUN: paper runs 5 entries in a row (entries 46 to 50; the most allowed is 2)
+FAIL  VARIETY RUN: paper runs 6 entries in a row (entries 52 to 57; the most allowed is 2)
+FAIL  VARIETY SHARE: layout paper carries 91% of the 58 entries (the most allowed is 25%)
+FAIL  VARIETY SHARE: motion static carries 100% of the 58 entries (the most allowed is 25%)
+PASS  CHART-COMPLETE: every bar and label of every chart is fully drawn and on screen 0.3 s before the scene cuts
+PASS  CARD-OVERLAP: no text line prints over another or runs past its card (charts and panels)
+PASS  CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row's document; no digit in a picture id
+PASS  SCENE-EVENTS: every event scene sits only where the spoken words name that event
+FAIL  FRAME: no pictures pack with a frame_fill.txt for this video yet (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)
+FAIL  COUNT: paragraph 3 has 5 different images (R19a: none under 6)
+FAIL  COUNT: paragraph 4 has 5 different images (R19a: none under 6)
+FAIL  COUNT: paragraph 8 has 5 different images (R19a: none under 6)
+FAIL  COUNT: paragraph 10 has 5 different images (R19a: none under 6)
+FAIL  COUNT: paragraph 11 has 4 different images (R19a: none under 6)
+FAIL  COUNT: paragraph 13 has 4 different images (R19a: none under 6)
+FAIL  UNIQUE: and 16 more: python3 pipeline/qa/unique_images.py content/2026-12-17-spacex-filings-story
+FAIL  ARCHIVE: archive file nasa_0700860.jpg has no row in visuals/sources.yaml
+FAIL  ARCHIVE: archive file nasa_2010_11_24_maf_aerials_city_8x10.jpg has no row in visuals/sources.yaml
+FAIL  ARCHIVE: archive file nasa_afrc2025_0170_06.jpg has no row in visuals/sources.yaml
+FAIL  ARCHIVE: archive file nasa_iss037e018864.jpg has no row in visuals/sources.yaml
+FAIL  ARCHIVE: archive file nasa_iss040e088976.jpg has no row in visuals/sources.yaml
+FAIL  ARCHIVE: archive file nasa_iss040e089021.jpg has no row in visuals/sources.yaml
+FAIL  ARCHIVE: and 13 more: python3 pipeline/qa/archive_sources.py content/2026-12-17-spacex-filings-story
+PASS  MOTION: 62 paragraph(s) read
+FAIL  LAYOUT: 5 layout types (chart, document-zoom, full-bleed photo, map, quote); at least 6 are needed
+FAIL  LAYOUT: full-bleed photo fills 63% of the screen time (the most allowed is 20%)
+FAIL  LAYOUT: quote fills 24% of the screen time (the most allowed is 20%)
+FAIL  LAYOUT: full-bleed photo runs 8 in a row (paragraphs 0 to 0; the most allowed is 2)
+FAIL  LAYOUT: full-bleed photo runs 3 in a row (paragraphs 1 to 1; the most allowed is 2)
+FAIL  LAYOUT: full-bleed photo runs 3 in a row (paragraphs 2 to 2; the most allowed is 2)
+FAIL  LAYOUT: and 51 more: python3 pipeline/qa/layout_variety.py content/2026-12-17-spacex-filings-story
+FAIL  TEXTFIT: this video's text was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round> measures it; or text_fit.py measure)
+PASS  CLIPS: 0 clip(s) (the most allowed is 10)
+PASS  SPEND: 157 costs row(s), $11.55 of $13; 53 job(s)
+PASS  DISCLOSURE: not needed
+FAIL  NEARCOPY: 186 of 523 pictures are not on this disk so they were not fingerprinted (e.g. v5g_p00_c01, v5g_p00_chart, v5g_p00_c02); fetch them from visuals/media_manifest.json first
+FAIL  NEARCOPY: v5g_p27_map (shown at 326.3 s) and nasa_ksc_20190302_ph_kls01_0028 (shown at 546.8 s) are near-copies (pHash distance 32, dHash distance 9 of 64; the limit is 10 / 10)
+FAIL  SCENES: 523 of 523 pictures have no embedding yet (e.g. v5g_p00_c01, nasa_ksc_2012_5670, nasa_ksc_2012_5656); run python3 pipeline/qa/scene_similarity.py content/<folder> --embed (CPU)
+FAIL  SHOTS: wide photo runs 4 pictures in a row (v5_p01_03 at 16.7 s to v5g_p01_c02 at 19.9 s; the most allowed is 2)
+FAIL  SHOTS: wide photo runs 3 pictures in a row (nasa_ksc_2012_5661 at 31.0 s to v5r_p03_03 at 33.3 s; the most allowed is 2)
+FAIL  SHOTS: medium photo runs 4 pictures in a row (v5p_p05_01 at 55.9 s to v5_p39_03 at 60.5 s; the most allowed is 2)
+FAIL  SHOTS: close photo runs 3 pictures in a row (v5_p6d_polish at 74.6 s to v5p_p07_20 at 77.1 s; the most allowed is 2)
+FAIL  SHOTS: wide photo runs 5 pictures in a row (nasa_ksc_2012_2515 at 104.9 s to nasa_ksc_2010_5801 at 110.7 s; the most allowed is 2)
+FAIL  SHOTS: wide photo runs 3 pictures in a row (nasa_ksc_2012_5658 at 117.7 s to nasa_ksc_2012_5654 at 119.8 s; the most allowed is 2)
+FAIL  SHOTS: and 41 more: python3 pipeline/qa/shot_kind.py content/2026-12-17-spacex-filings-story
+FAIL  PACE: no pictures pack of this video yet, so its pace was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)
+PASS  OVERLAP: no stamp overlaps another box, the source line, the Analyst or an edge
+FAIL  MEDIA-LISTED: visuals/backgrounds/v5_p6b_coast.jpg is loaded by the video but is not in visuals/media_manifest.json
+FAIL  MEDIA-LISTED: visuals/backgrounds/v5_p6e_musk_painting.jpg is loaded by the video but is not in visuals/media_manifest.json
+FAIL  MEDIA-LISTED: visuals/depth/nasa_iss047e050792.png is in the manifest but not on this disk (python3 pipeline/imagery/media_sync.py fetch content/<folder>)
+FAIL  MEDIA-LISTED: visuals/depth/nasa_ksc_2010_5801.png is in the manifest but not on this disk (python3 pipeline/imagery/media_sync.py fetch content/<folder>)
+FAIL  MEDIA-LISTED: visuals/depth/nasa_ksc_20180206_ph_kls02_0042.png is in the manifest but not on this disk (python3 pipeline/imagery/media_sync.py fetch content/<folder>)
+FAIL  MEDIA-LISTED: and 178 more: python3 pipeline/qa/media_listed.py content/2026-12-17-spacex-filings-story
+PASS  TIMINGS: voice/sentences.json matches the lines (175 sentences)
+PASS  LISTEN-BODY: 2026-12-28_listen_body.md is saved and stamped with the current body timings
+WARN  LISTEN-BODY: 2026-12-28_listen_close.md: 4 date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or answer each by ear in audits/<date>_listen_close_answers.yaml (t0, heard, reason): 8:08.7 FORM? name: Anthropic; 11:23.2 FORM? name: SpaceX; 13:06.2 FORM? date: the 20th of October; 13:15.6 FORM? date: the 7th of December
+WARN  MONOTONY: flat stretches at 12:52.8-13:10.5 (video time); 6 limit(s) missed, provisional, ours, 24 Dec 2026, not a rule: 2026-12-28_monotony_body.md
+WARN  HOLDS: the plan holds one picture 12.5 s inside a chapter (3:13.6-3:26.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 11.8 s inside a chapter (1:05.3-1:17.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 11.4 s inside a chapter (6:54.7-7:06.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 11.1 s inside a chapter (2:19.6-2:30.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 11.1 s inside a chapter (9:09.6-9:20.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 10.3 s inside a chapter (5:00.3-5:10.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.7 s inside a chapter (6:18.9-6:28.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.5 s inside a chapter (1:21.7-1:31.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.4 s inside a chapter (4:46.5-4:55.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.4 s inside a chapter (11:52.2-12:01.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.3 s inside a chapter (2:08.3-2:17.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.0 s inside a chapter (6:06.6-6:15.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.9 s inside a chapter (1:41.5-1:50.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.9 s inside a chapter (2:57.1-3:05.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.8 s inside a chapter (8:07.7-8:16.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.7 s inside a chapter (0:38.4-0:47.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.6 s inside a chapter (10:31.3-10:39.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.3 s inside a chapter (7:29.1-7:37.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.3 s inside a chapter (12:08.3-12:16.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.2 s inside a chapter (0:57.1-1:05.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.2 s inside a chapter (4:04.4-4:12.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.2 s inside a chapter (13:54.0-14:02.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.2 s inside a chapter (14:54.4-15:02.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.0 s inside a chapter (5:38.5-5:46.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.0 s inside a chapter (6:40.4-6:48.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.0 s inside a chapter (12:26.1-12:34.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.9 s inside a chapter (2:30.7-2:38.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.8 s inside a chapter (5:30.7-5:38.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.8 s inside a chapter (6:28.5-6:36.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.7 s inside a chapter (7:56.2-8:03.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.7 s inside a chapter (9:29.0-9:36.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.6 s inside a chapter (3:43.8-3:51.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.6 s inside a chapter (5:54.6-6:02.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.5 s inside a chapter (10:58.5-11:06.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.5 s inside a chapter (13:44.6-13:52.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.4 s inside a chapter (2:00.9-2:08.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.4 s inside a chapter (4:21.4-4:28.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.4 s inside a chapter (9:02.2-9:09.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.2 s inside a chapter (3:36.6-3:43.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.2 s inside a chapter (11:25.6-11:32.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.2 s inside a chapter (13:13.5-13:20.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.2 s inside a chapter (14:33.5-14:40.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.0 s inside a chapter (3:26.1-3:33.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.0 s inside a chapter (11:11.9-11:18.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.0 s inside a chapter (11:45.2-11:52.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.9 s inside a chapter (12:16.6-12:23.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.9 s inside a chapter (12:55.4-13:02.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.8 s inside a chapter (12:41.1-12:47.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.6 s inside a chapter (4:32.0-4:38.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.6 s inside a chapter (7:09.3-7:15.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.6 s inside a chapter (8:51.8-8:58.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.6 s inside a chapter (9:50.7-9:57.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.5 s inside a chapter (10:05.0-10:11.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.5 s inside a chapter (10:15.2-10:21.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.4 s inside a chapter (9:44.2-9:50.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.4 s inside a chapter (14:48.0-14:54.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.2 s inside a chapter (2:40.9-2:47.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.2 s inside a chapter (5:10.6-5:16.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.1 s inside a chapter (7:50.1-7:56.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.1 s inside a chapter (13:38.5-13:44.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.0 s inside a chapter (8:23.1-8:29.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.9 s inside a chapter (0:47.1-0:53.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.9 s inside a chapter (5:24.8-5:30.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.9 s inside a chapter (13:26.8-13:32.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.7 s inside a chapter (8:34.5-8:40.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.7 s inside a chapter (13:32.7-13:38.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.7 s inside a chapter (14:27.8-14:33.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.6 s inside a chapter (3:51.4-3:57.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (1:50.4-1:55.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (9:36.7-9:42.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (11:32.8-11:38.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (13:05.6-13:11.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (7:23.7-7:29.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (14:08.7-14:14.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (14:19.0-14:24.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.3 s inside a chapter (1:31.2-1:36.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.3 s inside a chapter (9:57.3-10:02.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (8:41.9-8:47.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (1:55.8-2:00.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (4:12.7-4:17.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (5:16.8-5:21.8): add a step or a `frac` reveal on the last line (P20)
+PASS  BORDER: no drawn frame shows at the edge at any paragraph start zoom (0 picture/camera combinations)
+WARN  OCR-PICTURES: could not run ocr_check.py (RuntimeError: no English dictionary: apt-get install wamerican)
+WARN  PICTURE-NOTE: 1 finding(s), first: 281 pictures not compared with their notes since they last changed: python3 pipeline/qa/note_match.py content/2026-12-17-spacex-filings-story (python3 pipeline/qa/note_match.py content/2026-12-17-spacex-filings-story)
+WARN  LEGIBILITY: 1 finding(s), first: text size and reading time never measured (python3 pipeline/qa/pictures_pack.py content/2026-12-17-spacex-filings-story WORK/pictures_<round>, or python3 pipeline/qa/legibility.py content/2026-12-17-s (python3 pipeline/qa/legibility.py content/2026-12-17-spacex-filings-story)
+FAIL  PICTURES-REVIEW: 2026-12-20_pictures_review_draft4_r3.md is stale: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
+PASS  ROUNDS-PICTURES: 13 scored pictures rounds, past the limit of 7: a no of his allowed them (2026-12-28: "As for questions 1,2,3 Yes to all" on the rounds box)
+
+49 FAIL, 92 WARN  (stage: render)
