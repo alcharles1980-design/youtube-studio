@@ -125,3 +125,4 @@ way a new line reaches part 1.
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-22 · flaw NEW · a check on uncalibrated proposal thresholds stays WARN; a new FAIL gate is Albert's rule to set _(from reviewer)_ _(retro a7aa3594309d, ops/picture-checks)_
 - 2026-12-22 · flaw NEW · every finding a check can FAIL on needs a reviewed-exception path, and a test of it _(from reviewer)_ _(retro a7aa3594309d, ops/picture-checks)_
+- 2026-12-27 · v5 voiceover (chat, 22:44 ET) · flaw NEW · "Okay, the voiceover, it was too monotonous and monotone. We need varied pitch, pace, and tonality." · source: content/2026-12-17-spacex-filings-story/V5_NOTES.md

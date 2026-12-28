@@ -24,3 +24,15 @@ The motion that "distorts every image, almost gives it kind of double vision fee
 ## Derived
 10. Show the real people the story is about (Musk, Shotwell, other named figures) as in the NVIDIA video: our drawn/illustrated likenesses or licensed/public-domain photos (NASA etc.), labelled; follow the channel's existing rules on likenesses (NVIDIA precedent) and YouTube policy; no fake photoreal of real people presented as real.
 11. Goal test for every video: cinematic, engaging, enlightening documentary; the viewer leaves knowing things about the company's history, prospects and future they never knew, and can teach them to others (add a "what did you learn" check: 5-7 takeaways the viewer can repeat, each grounded in the ledger).
+
+## Albert, 27 Dec 2026 22:44 ET (verbatim)
+"Okay, the voiceover, it was too monotonous and monotone. We need varied pitch, pace, and tonality."
+
+## Derived
+12. Make the whole narration again: a tone marked for every section, varied pace, wider pitch, real pauses before a reveal; joins stay seamless. The monotony check (change request 160) runs before he hears it. The look sample carries about a minute of the new voice.
+
+## Albert, 27 Dec 2026 22:47 ET (verbatim; two repos sent as screenshots)
+"Yes, go ahead and download them and add them. Yes, go ahead and add them. Download them, add them, use them."
+
+## Derived
+13. Script: the `humanizer` skill as a strict copyedit before the fact check. Animation: `channel/ANIMATION_IDEAS.md`, two or three techniques tried in the look sample.
