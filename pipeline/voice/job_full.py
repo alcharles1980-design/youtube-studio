@@ -41,7 +41,17 @@ rows=rows[:ONLY]
 m.prepare_conditionals('fenrir_ref.wav', exaggeration=EX)
 SEEDS=[int(x) for x in os.environ.get('SEEDS','').split(',') if x]   # optional: several takes per line (wav/NNN_SEED.wav)
 TAR='wav.tar' if not SEEDS else 'wav_seeds.tar'   # two jobs (base + seeds) on one prefix must not overwrite each other
+def save_partial(what):
+    with tarfile.open('partial.tar','w') as t: t.add('wav')
+    safe_upload(lambda: upload_file(path_or_fileobj='partial.tar',path_in_repo=f'{PFX}/partial_{TAR}',repo_id=R,repo_type='dataset'),'partial tar after '+what)
 for i,r in enumerate(rows):
+    if r.get('takes'):   # a directed row (v5, 27 Dec 2026): each take carries its own setting and punctuation -> wav/NNN_TT.wav
+        for t,k in enumerate(r['takes']):
+            torch.manual_seed(1000+i+100*t)
+            w=m.generate(k.get('say',r['say']), exaggeration=float(k['exag']), cfg_weight=float(k['cfg']))
+            torchaudio.save(f'wav/{i:03d}_{t:02d}.wav', w, m.sr); print(i, t, flush=True)
+            if t%8==7: save_partial('row %d take %d'%(i,t))
+        continue
     for sd in (SEEDS or [None]):
         torch.manual_seed(1000+i if sd is None else sd+i)
         w=m.generate(r['say'], exaggeration=EX, cfg_weight=CFG)
