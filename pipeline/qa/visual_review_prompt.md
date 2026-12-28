@@ -48,6 +48,7 @@ fade over each other (P21).
 - Check P22-P26: charts to scale and inside the frame, nothing within 3 vh of an edge, no placeholder numbers, and for an
   opening the pace_check result the launcher attaches (25+ visible changes a minute).
 - Check P27 as well (added 14 Dec 2026, `channel/SCRIPT_FLAWS.md` P27): a picture carrying a number or comparison that is on
+- P29 (Albert, 28 Dec 2026): relevance and punch. For every picture, say which word of the sentence it shows; REAL when it shows none (a key for the SEC, sacks for a contract) or when one picture is pushed or panned while the voice names several things. A new picture about every 2 seconds, cut on the word; a number holds 2.5 s or more.
   screen under about 2.5 s, or too short to read aloud, is REAL.
 - You cannot ask for more stills: if a moment you need is not in the sheets, say which, and mark it as not checked.
 
