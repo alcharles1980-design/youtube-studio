@@ -112,6 +112,26 @@ if HOOK:
     hd = video / 'voice/hook_durs.json'
     if hd.exists() and not estimated: TOTAL = sum(json.load(open(hd))['durs']); paras[-1]['t1'] = TOTAL
 
+# ---------- punch: pictures snap in and hold (Albert, 28 Dec 2026: cuts, not drift); "slow" stays for a big moment ----------
+SNAP = ['pop', 'whipL', 'slam', 'whipR', 'pop', 'rise']; n = 0
+for b in beats:
+    for o in b['add']:
+        if o.get('k') != 'bgm': continue
+        if o['mv'] not in ('still', 'slow', 'punch') + tuple(SNAP): o['mv'] = SNAP[n % len(SNAP)]
+        n += 1
+# every made picture carries ILLUSTRATION (NASA photos, our maps and the painted portraits say what they are themselves)
+for bi, b in enumerate(beats):
+    for o in list(b['add']):
+        img = o.get('img', '') if o.get('k') == 'bgm' else ''
+        if not img.startswith(('v5_', 'v5r_')) or 'musk' in img or 'shotwell' in img: continue
+        shot = list(b['add'])
+        for c in beats[bi + 1:]:
+            if c['para'] != b['para'] or any(x['k'] in ('bgm', 'scene') for x in c['add']): break
+            shot += c['add']
+        if any(x['k'] == 'illus' for x in shot): continue
+        low = any(x.get('pos') in ('bl', 'l') or x['k'] in ('ribbon', 'quote', 'chap') for x in shot if x['k'] != 'bgm')
+        b['add'].append(dict(k='illus', top=low and not any(x.get('pos') == 'tl' for x in shot)))
+
 # ---------- pictures, fonts, page ----------
 used = set()
 for b in beats:

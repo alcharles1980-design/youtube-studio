@@ -79,24 +79,34 @@ P[5] = [S('v5_p05_02', 'push'), big('ONE IN EIGHT', 'ROCKETS', k2='OF EVERY DOLL
         units([dict(n=8, lit=1, cols=4, c='orange', value='1 IN 8', label='ROCKETS'), dict(n=12, lit=4.3, cols=4, c='cyan', value='MORE THAN 1/3', label='STARLINK', delay=0.3), dict(n=8, lit=4, cols=4, c='pink', value='ABOUT HALF', label='AI', delay=0.6)], y=250, vsize=100),
         label('WHICH OF THE THREE PAYS FOR THE OTHERS?', pos='bc', c='yellow', size=60, at='which of the three'), src(SRC_Q3 + '; ' + ARITH, top=1)]
 # ---------------- Chapter 1 ----------------
-P[6] = [S('v5_p6a_street', 'panR'), big('14 MARCH 2002', 'SPACEX IS INCORPORATED', pos='tl', size=190),
-        S('v5_p6b_coast', 'push', at='Space Exploration'), label('SPACE EXPLORATION TECHNOLOGIES', "SPACEX'S FULL NAME", pos='bl', c='cyan', size=56), src(SRC_424),
-        S('v5_p6c_engine', 'push', at="SpaceX's full name"), label('INCORPORATED IN DELAWARE', '14 MARCH 2002', pos='tl', c='yellow', size=56), src(SRC_424),
-        S('v5_p6e_musk_painting', 'push', at='with Elon Musk'), big('ELON MUSK', 'FOUNDER', pos='bl', size=130, w=700, c='orange'), illus('PAINTED PORTRAIT')]
-P[7] = [S('v5_p7c_handshake', 'push'), big('PRIVATE MONEY FIRST', k2='BEFORE ANY NASA MONEY', pos='bl', size=130), src('Source: SEC EDGAR, SpaceX filing index', top=1),
-        S('v5_p07_03', 'panR', at="some of it Musk's own"), big("SOME OF IT MUSK'S OWN", pos='bl', size=120, c='orange'),
-        S('v5_p7a_vault', 'push', at='In August 2002'), K('ribbon', pts=[['14 MAR 2002', 'INCORPORATED'], ['AUGUST 2002', 'PRIVATE SHARE SALE']], on=1, scrim='b'), src('Source: SEC EDGAR, SpaceX filing index', top=1),
-        S('v5_p07_04', 'push', at='told the SEC'), label('SEC', 'THE US MARKETS REGULATOR', pos='tl', c='cyan', size=64),
-        S('v5_p07_05', 'pull', at='that it was raising'), big('RAISING MONEY PRIVATELY', 'FROM INVESTORS, NOT THE PUBLIC', k2='AUGUST 2002', pos='tc', size=110, c='yellow'), label('A PAPER FILING: NO AMOUNT ONLINE', pos='bc', c='yellow', size=44, at='from investors')]
-P[8] = [S('v5_p08_02', 'push'), big('FALCON 1', 'ITS FIRST ROCKET', pos='bl', size=180), src(SRC_FAA + ': 2Q 2006', top=1),
-        S('v5g_p08_map', 'still', at='the one that failed'), pin(873, 552, 'KWAJALEIN ATOLL', 'FAILED, MARCH 2006', side='r', c='yellow'), src('Map: Natural Earth'),
-        S('v5_p08_03', 'panL', at='The FAA thought'), label('THE FAA', 'LICENSES US LAUNCHES', pos='tl', c='cyan', size=60), src(SRC_FAA + ': 2Q 2006'),
-        S('v5_p08_01', 'push', at='had been caused'), quote('thought to have been caused by a fuel leak', 'FAA, 2Q 2006 LAUNCH REPORT', pos='l', c='orange', size=88, w=860, run=1.3)]
-P[9] = [S('v5_p9b_clean_room', 'panR'), ribbon([['MARCH 2006', 'FAILED LAUNCH', 'x'], ['18 AUG 2006', 'NASA AGREEMENT']], on=1, scrim='b'), src(SRC_NASA + ', chapters 3 and 5', top=1),
-        S('nasa_0700860', 'push', at='an agreement'), label('NASA PHOTO, 2006', pos='tr', c='cyan', size=30), count(278, at='worth', pre='$', suf='MILLION', k2='NASA AGREEMENT WITH SPACEX', s='18 AUGUST 2006', c='cyan', pos='bl', size=250),
-        S('v5_p9c_test_stand', 'up', at='This was meant to help'), big('A WAY TO CARRY CARGO TO ORBIT', k2='WHAT IT WAS FOR', pos='tl', size=104, c='yellow', w=1100), illus(),
-        S('v5_p09_04', 'push', at='a commercial way of carrying'), label('A COMMERCIAL WAY TO CARRY CARGO', pos='bl', c='lime', size=56), src(SRC_NASA),
-        S('v5_p09_05', 'panL', at="NASA's money"), big('NASA MONEY, PAID STEP BY STEP', k2='WHAT IT MEANS', pos='bl', size=104, c='lime', w=1200)]
+P[6] = [S('v5_p6c_engine', 'slam'),
+        D('ember', at='14 March'), big('14 MARCH 2002', pos='c', size=270, c='yellow', scrim=None),
+        S('v5_p6b_coast', 'whipL', at='Space Exploration'), label('SPACE EXPLORATION TECHNOLOGIES', pos='bl', c='cyan', size=56),
+        S('v5_p6d_polish', 'pop', at="SpaceX's full name"),
+        S('v5_p6a_street', 'whipR', at='was incorporated'), label('INCORPORATED IN DELAWARE', pos='bl', c='yellow', size=56), src(SRC_424),
+        S('v5_p6e_musk_painting', 'slam', at='Elon Musk'), big('ELON MUSK', 'FOUNDER', pos='bl', size=130, w=700, c='orange'), illus('PAINTED PORTRAIT')]
+P[7] = [D('navy'), big('BEFORE ANY NASA MONEY', pos='c', size=130, c='cyan', scrim=None),
+        S('v5_p7c_handshake', 'pop', at='private money'), big('PRIVATE MONEY', pos='bl', size=150, c='lime'),
+        S('v5_p7c_handshake', 'punch', at='some of it', fx=45, fy=55), label("SOME OF IT MUSK'S OWN", pos='bl', c='orange', size=60),
+        D('plum', at='In August 2002'), K('ribbon', pts=[['14 MAR 2002', 'INCORPORATED'], ['AUGUST 2002', 'PRIVATE SHARE SALE']], on=1, y=640, big=120), src('Source: SEC EDGAR, SpaceX filing index'),
+        D('teal', at='told the SEC'), big('SEC', 'THE US MARKETS REGULATOR', pos='c', size=380, c='cyan', scrim=None),
+        S('v5_p7a_vault', 'slam', at='markets regulator'),
+        S('v5_p7a_vault', 'punch', at='that it was raising', fx=40, fy=55), label('RAISING MONEY PRIVATELY', pos='bl', c='yellow', size=60),
+        S('v5_p07_05', 'rise', at='from investors'),
+        S('v5_p07_05', 'punch', at='rather than', fx=50, fy=75), label('NOT FROM THE PUBLIC', pos='bl', c='yellow', size=60)]
+P[8] = [D('ember'), big('FALCON 1', k2='ITS FIRST ROCKET', pos='c', size=330, c='orange', scrim=None),
+        S('v5_p08_02', 'slam', at='Falcon 1'), big('FAILED', pos='tl', size=190, c='red', at='that failed'),
+        S('v5g_p08_map', 'still', at='in March 2006'), pin(873, 552, 'MARCH 2006', 'KWAJALEIN ATOLL', side='l', c='yellow'), src('Map: Natural Earth'),
+        S('v5_p08_03', 'whipL', at='The FAA thought'), label('THE FAA, THE US REGULATOR', pos='tl', c='cyan', size=56), src(SRC_FAA + ': 2Q 2006'),
+        S('v5_p08_01', 'slam', at='had been caused'), big('A FUEL LEAK', 'THE FAA THOUGHT', pos='bl', size=170, c='orange', at='a fuel leak')]
+P[9] = [D('navy'), ribbon([['MARCH 2006', 'FAILED LAUNCH', 'x', 0.0], ['18 AUG 2006', 'NASA AGREEMENT', None, 0.15]], on=1, y=640, big=120), src(SRC_NASA + ', chapters 3 and 5'),
+        S('nasa_0700860', 'slow', at='NASA signed'), label('NASA PHOTO, 2006', pos='tr', c='cyan', size=30),
+        D('teal', at='worth'), count(278, pre='$', suf='MILLION', s='NASA AGREEMENT WITH SPACEX', pos='c', c='cyan', size=360, scrim=None, run=0.3), src(SRC_NASA),
+        S('v5_p9c_test_stand', 'slam', at='This was meant'),
+        S('v5_p9b_clean_room', 'whipR', at='a commercial way'),
+        S('v5_p09_04', 'pop', at='carrying cargo'), label('A WAY TO CARRY CARGO', pos='bl', c='lime', size=60),
+        S('v5_p09_05', 'whipL', at="NASA's money"), big('NASA MONEY', pos='bl', size=170, c='lime'),
+        S('v5r_p07_04', 'rise', at='next rockets'), label("FOR SPACEX'S NEXT ROCKETS", pos='bl', c='yellow', size=60)]
 P[10] = [S('v5_p10_01', 'push'), big('PAID AT EACH MILESTONE', k2='NASA PAID AS EACH STEP WAS DONE', size=120), src(SRC_NASA + ', chapter 5', top=1),
          S('v5_p10_02', 'push', at='as each agreed milestone'), quote('to be paid in increments upon successful milestone completion', SRC_NASA.upper().replace('SOURCE: ', ''), pos='r', c='yellow', size=62, w=800),
          S('v5_p10_03', 'panL', at='and some of them were proof'), big('PROOF SPACEX COULD RAISE ITS SHARE', k2='SOME OF THE MILESTONES', pos='bl', size=100, c='cyan', w=1000),

@@ -26,7 +26,7 @@ def font(sz):
     return ImageFont.truetype(str(f), sz * SS) if f else ImageFont.load_default(sz * SS)
 
 def text(d, x, y, s, sz, col):
-    d.text((x * SS, y * SS), s, font=font(sz), fill=col, anchor='mm')
+    d.text((x * SS, y * SS), s, font=font(sz), fill=col, anchor='mm', stroke_width=4 * SS, stroke_fill=(3, 14, 30))
 
 def land_layer(im, polys, fill, edge, glow):
     m = Image.new('L', im.size, 0); d = ImageDraw.Draw(m)
@@ -65,9 +65,9 @@ land_layer(im, draw_flat(pj, geo('ne_50m_land'), 5), ((60, 200, 140), (20, 130, 
 d = ImageDraw.Draw(im)
 kx, ky = pj(167.73, 9.0)
 text(d, 1330, 250, 'PACIFIC OCEAN', 58, (150, 205, 240))
-text(d, pj(134, -24)[0] / SS, pj(134, -24)[1] / SS, 'AUSTRALIA', 40, (6, 45, 45))
+text(d, pj(134, -24)[0] / SS, pj(134, -24)[1] / SS, 'AUSTRALIA', 48, (255, 255, 255))
 # inset: the atoll's islands and reef, to their own scale
-cx, cy, R = 420, 330, 260
+cx, cy, R = 1500, 660, 240      # open ocean: no coast under the inset or its label
 d.line([(kx, ky), (cx * SS, cy * SS)], fill=(255, 210, 31), width=3 * SS)
 ins = ocean((30, 170, 190), (10, 90, 130)); di = ImageDraw.Draw(ins)
 def ij(lon, lat): k = 2 * R / 1.55; return ((cx + (lon - 167.35) * k * math.cos(math.radians(9))) * SS, (cy - (lat - 9.05) * k) * SS)
@@ -80,7 +80,7 @@ for name, col in (('ne_10m_reefs', (150, 235, 225)), ('ne_10m_minor_islands', (2
             else: di.line(p, fill=col, width=3 * SS)
 m = Image.new('L', im.size, 0); ImageDraw.Draw(m).ellipse([(cx - R) * SS, (cy - R) * SS, (cx + R) * SS, (cy + R) * SS], fill=255); im.paste(ins, (0, 0), m)
 d = ImageDraw.Draw(im); d.ellipse([(cx - R) * SS, (cy - R) * SS, (cx + R) * SS, (cy + R) * SS], outline=(255, 210, 31), width=6 * SS)
-text(d, cx, cy + R + 44, 'THE ATOLL, ENLARGED', 36, (255, 210, 31))
+text(d, cx, cy + R + 44, 'THE ATOLL, ENLARGED', 46, (255, 210, 31))
 save(im, 'v5g_p08_map'); print('pin p08', round(kx / SS), round(ky / SS))
 
 # 2 and 4. globes (orthographic)
@@ -125,5 +125,5 @@ for f in geo('ne_50m_admin_1_states_provinces_lines'):
         p = [pj(x, y) for x, y in r]
         d.line(p, fill=(255, 240, 200), width=2 * SS)
 text(d, pj(-90, 25.6)[0] / SS, pj(-90, 25.6)[1] / SS, 'GULF OF MEXICO', 52, (160, 215, 250))
-text(d, pj(-99.5, 31.3)[0] / SS, pj(-99.5, 31.3)[1] / SS, 'TEXAS', 52, (80, 40, 10))
+text(d, pj(-99.5, 31.3)[0] / SS, pj(-99.5, 31.3)[1] / SS, 'TEXAS', 56, (255, 255, 255))
 save(im, 'v5g_p48_map'); x, y = pj(-92.4, 30.6); print('pin p48 (the state, not a site)', round(x / SS), round(y / SS))
