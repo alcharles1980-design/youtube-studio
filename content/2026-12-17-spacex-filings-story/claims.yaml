@@ -1576,7 +1576,7 @@ claims:
 
 # ---------------------------------------------------------------- 13. Who paid first (18 Dec 2026, after the draft 1b fact review: "first it was NASA" is not supported)
 - id: c123
-  fact: NASA's own history says Musk used his own resources and led private funding rounds through Silicon Valley contacts to go ahead with the COTS agreement. No amounts or dates are given.
+  fact: NASA's own history says Musk used his own resources and led private funding rounds through Silicon Valley contacts to go ahead with the COTS agreement. No amounts are given; the same chapter dates his capital to 2002 (c203).
   says: ["First it was its founder and private investors", "some of it Musk's own"]
   used_in: [script]
   as_of: '2009-03-31'
@@ -1586,9 +1586,9 @@ claims:
   quote: In addition to his own resources, Musk was able to turn to his network of colleagues in Silicon Valley to lead the subsequent rounds of financing that made it possible to forge ahead with the COTS agreement.
   retrieved: '2026-12-18'
   saved: research/sources/nasa-sp-2014-617-cots.txt
-  note: 'No primary source we hold gives the amount of Musk''s own money or its date (the prospectus says nothing on early funding). Say "his own money and private investors", never a figure.'
+  note: 'No primary source we hold gives the amount of Musk''s own money (the prospectus says nothing on early funding); the year is in c203. Say "his own money and private investors", never a figure.'
 - id: c202
-  fact: 'By 24 July 2003, before any NASA agreement, Musk had put considerable amounts of his own money into "a space venture", said in a joint House and Senate hearing where he appeared as SpaceX''s founder.'
+  fact: 'By 24 July 2003, before any NASA agreement, Musk had put considerable amounts of his own money into "a space venture", said in a joint House and Senate hearing.'
   says: ["some of it Musk's own"]
   used_in: [script]
   as_of: '2003-07-24'
@@ -1599,6 +1599,18 @@ claims:
   retrieved: '2026-12-28'
   saved: research/sources/house-senate-hearing-2003-07-24-excerpt.txt
   note: The speaker is the subcommittee chairman, not Musk; no amount. Dates Musk's own money before NASA's 18 Aug 2006 agreement (c123 gives no date).
+- id: c203
+  fact: Musk founded SpaceX in 2002 with know-how and capital from his earlier company, PayPal. No amount is given.
+  says: ["some of it Musk's own"]
+  used_in: [script]
+  as_of: '2002-12-31'
+  source: NASA, NASA/SP-2014-617 (2014), chapter 5, page 50
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: Musk founded SpaceX in 2002 using his know-how and capital from a previous venture, PayPal
+  retrieved: '2026-12-28'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: 'Lines 4979 to 4982 of the saved text (line breaks removed). It names the company and the year; c202 is a second, dated witness (July 2003).'
 - id: c124
   fact: Under COTS SpaceX financed about 454 million dollars of its own, over half the total, against NASA's 396 million (c11).
   says: ["in the end SpaceX put in over half of the total itself"]
@@ -1699,6 +1711,20 @@ claims:
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
   stale_after: '2027-01-15'
   note: 'Table row: "Starlink consumer ARPU ($ per month) $69 $66 $83 $67 $84" (Q3 2026, Q2 2026, Q3 2025, 9M 2026, 9M 2025). "Fell" is true only against a year earlier: say "lower than a year before".'
+- id: c204
+  fact: Starlink consumer revenue per user (ARPU) was 83 dollars a month in the third quarter of 2025, a year before the 69 dollars of Q3 2026 (c131).
+  says: ["each one paid less on average than a year before"]
+  used_in: ["chart consumer_arpu"]
+  value: 83
+  unit: USD a month
+  as_of: '2025-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Connectivity Business Highlights and table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Starlink consumer ARPU ($ per month)
+  retrieved: '2026-12-28'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  note: 'Table row "Starlink consumer ARPU ($ per month) $69 $66 $83 $67 $84": Q3 2026, Q2 2026, Q3 2025, 9M 2026, 9M 2025. The third figure is this row.'
 - id: c132
   fact: What the AI segment (xAI and X, acquired Feb 2026) sells, as the prospectus describes it - ads on its X platform, and "AI solutions and infrastructure" (subscriptions, data licensing, API access to Grok models), to consumers and businesses.
   says: ["Ads on X brought in sales that year, and so did subscriptions, data deals and access to its Grok AI models"]
