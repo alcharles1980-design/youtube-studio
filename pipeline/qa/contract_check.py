@@ -514,7 +514,57 @@ def strings(x, key=None):
         for val in x: yield from strings(val, key)
 
 
+def scene_video(v):
+    """True when the film is built from visuals/SCENES.yaml: spec.py beside it is then another film, and no check may pass on it."""
+    return (v / 'visuals/SCENES.yaml').exists()
+
+
+UNMEASURED = 'chart completeness (CHART-COMPLETE), text over text (CARD-OVERLAP), event pictures in the right place (SCENE-EVENTS), stamps over other boxes (OVERLAP) and drawn frames at the edge (BORDER)'
+
+
+def check_scene_pictures(v, spoken, raw, add):
+    """PICTURES, NUMBERS and QUOTES for a video built from visuals/SCENES.yaml: the same three questions check_pictures asks of spec.py."""
+    here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here))
+    try:
+        import scene_plan
+        scenes, pics = scene_plan.scenes(v), scene_plan.pictures(v)
+    except Exception as e: add('FAIL', f'PICTURES: visuals/SCENES.yaml does not load: {type(e).__name__}: {str(e)[:120]}'); return
+    have_p = {s.get('paragraph') for s, _, _, _ in pics}
+    bare = sorted(set(range(len(spoken))) - have_p); extra = sorted(str(p) for p in have_p - set(range(len(spoken))))
+    if bare or extra: add('FAIL', f'PICTURES: paragraphs with no scene picture: {bare[:10]}; scene paragraphs not in the script: {extra[:10]}')
+    else: add('PASS', f'PICTURES: every one of the {len(spoken)} paragraphs has a scene with pictures')
+    ledger = (v / 'claims.yaml').read_text() if (v / 'claims.yaml').exists() else ''
+    def numbers(text):
+        out = set()
+        for m in re.finditer(r'\d[\d,]*(?:\.\d+)?', text):
+            try: out.add(float(m.group(0).replace(',', '')))
+            except ValueError: pass
+        return out
+    have = numbers(raw) | numbers(ledger); missing = {}
+    words = [(s.get('paragraph'), t) for s in scenes for t in (str(s.get('headline') or ''), str(s.get('source_line') or ''))]
+    words += [(s.get('paragraph'), t) for s, _, pic, panel in pics for t in scene_plan.shown_text(pic, panel)]
+    for p, text in words:
+        for m in NUM.finditer(text):
+            core = re.sub(r'[^\d.]', '', m.group(0)).strip('.')
+            if len(core.replace('.', '')) < 2 and '.' not in core: continue
+            try: val = float(core)
+            except ValueError: continue
+            if val not in have: missing.setdefault(core, (p, text))
+    for core, (p, text) in sorted(missing.items()): add('FAIL', f'NUMBERS: {core} is drawn on screen in paragraph {p} ("{text[:60]}") but is not in the script, its Sources or the ledger')
+    if not missing: add('PASS', f'NUMBERS: every number the scene file puts on screen is in the script, its Sources or the ledger ({len(words)} texts read)')
+    held = qnorm(' / '.join(t for _, _, t in spoken)) + ' / '
+    if ledger:
+        import yaml
+        try: held += qnorm(' / '.join(str(c.get('quote') or '') for c in (yaml.safe_load(ledger) or {}).get('claims') or []))
+        except yaml.YAMLError: pass
+    for s, _, pic, _ in pics:
+        t = pic.get('text') or {}; m = QUOTED.fullmatch(str(t.get('words') or '').strip())
+        if m and qnorm(m.group(1) or m.group(2)) not in held:
+            add('FAIL', f'QUOTES: the picture text in paragraph {s.get("paragraph")} shows "{(m.group(1) or m.group(2))[:70]}" in quotation marks, but those words are not in the script or in a ledger row\'s quote')
+
+
 def check_pictures(v, spoken, raw, add):
+    if scene_video(v): return check_scene_pictures(v, spoken, raw, add)
     f = v / 'visuals/spec.py'
     if not f.exists(): add('WARN', 'PICTURES: no visuals/spec.py yet (gate 6)'); return
     # 19 Dec 2026 (parallel parts, scripts/spec_join.py): every check reads spec.py's TEXT (the Screen sha that makes reviews go stale, fact_diff,
@@ -578,6 +628,7 @@ def check_note_screen(v, add):
     """NOTE-SCREEN (PILOT_LESSONS 83; 19 Dec 2026): the picture notes in script.md against the text the picture plan draws (pipeline/qa/note_screen.py).
     Run as a WARN, not a FAIL, until it has been measured on more videos: its FAIL lines show here as WARN, its WARN lines as a note."""
     import note_screen
+    if scene_video(v): add('WARN', 'NOTE-SCREEN: not measured: it reads spec.py, and this film is built from visuals/SCENES.yaml'); return
     f = v / 'visuals/spec.py'
     if not f.exists(): return
     try:
@@ -595,6 +646,12 @@ def check_info(v, add):
     DOCPAGE is a FAIL (0 hits on the NVIDIA benchmark). EMPTY and THIN are WARN: the NVIDIA benchmark itself shows 8 of them (a drawn scene for its first
     1-3 s, a few kin-only paragraphs), so a FAIL would refuse the bar; the pictures review reads the WARNs. PACE is a WARN too."""
     import info_check
+    if scene_video(v):      # something to read on every screen: every picture of the scene file carries words
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+        try: bare = [f'{s.get("scene")}.{i}' for s, i, pic, _ in scene_plan.pictures(v) if not str((pic.get('text') or {}).get('words') or '').strip()]
+        except Exception as e: add('FAIL', f'INFO-CHECK: could not read visuals/SCENES.yaml: {type(e).__name__}: {str(e)[:100]}'); return
+        add('FAIL' if bare else 'PASS', f'INFO-CHECK: {len(bare)} picture(s) with nothing to read: {", ".join(bare[:8])}' if bare else 'INFO-CHECK: every picture of the scene file has words to read')
+        return
     f = v / 'visuals/spec.py'
     if not f.exists() or not (v / 'voice/sentences.json').exists(): return
     try:
@@ -628,7 +685,7 @@ def check_r18(v, add, stage='render'):
     """R18 (Albert, 20 Dec 2026): the seven imagery checks, one pipeline/qa file each (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check).
     Strict videos (r18_video): every finding is a FAIL. Other videos with a picture plan: one advisory WARN line. A video with no picture plan is skipped."""
     here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here))
-    if not ((v / 'visuals/spec.py').exists() or (v / 'visuals/imagery_plan.json').exists()): return
+    if not ((v / 'visuals/spec.py').exists() or (v / 'visuals/imagery_plan.json').exists() or (v / 'visuals/SCENES.yaml').exists()): return
     strict = r18_video(v); found = []
     for label, mod in R18_CHECKS:
         try:
@@ -637,7 +694,7 @@ def check_r18(v, add, stage='render'):
                 pk = newest_pack(v); pr = (pk.parent / (pk.name + '_work') / 'probe_5fps.mp4') if pk else None
                 kw = {'probe': pr if pr and pr.exists() else None}
             fails, warns, info = m.run(v, **kw)
-        except Exception as e: add('WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        except Exception as e: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
         if strict:
             for f in fails[:6]: add('FAIL', f[:230])
             if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
@@ -658,11 +715,11 @@ def check_r19(v, add, stage='render'):
     """R19 (Albert, 20 Dec 2026 21:42 ET): near-copies (pHash), same scene (DINOv2 embeddings, read from the cache; the model runs only from scene_similarity.py --embed) and shot-kind rotation. R19a (the count,
     8 a paragraph) is the COUNT part of unique_images and is reported by check_r18's UNIQUE line. Strict videos: every finding is a FAIL. Others with a picture plan: one advisory WARN line."""
     here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here))
-    if not ((v / 'visuals/spec.py').exists() or (v / 'visuals/imagery_plan.json').exists()): return
+    if not ((v / 'visuals/spec.py').exists() or (v / 'visuals/imagery_plan.json').exists() or (v / 'visuals/SCENES.yaml').exists()): return
     strict = r19_video(v); found = []
     for label, mod in R19_CHECKS:
         try: fails, warns, info = __import__(mod).run(v)
-        except Exception as e: add('WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        except Exception as e: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
         if strict:
             for f in fails[:6]: add('FAIL', f[:230])
             if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
@@ -737,7 +794,7 @@ def check_pace_overlap(v, add):
         elif line.startswith('PACE FAIL'): add('FAIL', f'PACE ({pack.name}): {line[:200]}')
         else: add('PASS', f'PACE ({pack.name}): {line[:160]}')
     here = pathlib.Path(__file__).resolve().parent
-    if (here / 'overlay_overlap.py').exists() and (v / 'visuals/spec.py').exists():
+    if (here / 'overlay_overlap.py').exists() and (v / 'visuals/spec.py').exists() and not scene_video(v):
         try:
             sys.path.insert(0, str(here)); import overlay_overlap
             bad = [r for r in overlay_overlap.check(v) if r[0] == 'FAIL']
@@ -751,7 +808,8 @@ def check_frame_variety(v, add):
     """FRAME / VARIETY (R17; PILOT_LESSONS 109 and 110; 20 Dec 2026), wired like DOCPAGE: only for a video built with the panel system (visuals/panels.py), so older videos are untouched.
     VARIETY (pipeline/qa/variety_check.py) reads visuals/spec.py: a FAIL blocks. FRAME reads the newest pictures pack of THIS video (WORK/pictures_*/frame_fill.txt, written by
     pictures_pack.py, first line 'video: <name>'): a FAIL blocks; no pack yet is a note, not a FAIL."""
-    if not (v / 'visuals/spec.py').exists() or not (r17_video(v) or (v / 'visuals/panels.py').exists()): return
+    scene = scene_video(v)
+    if not ((v / 'visuals/spec.py').exists() or scene) or not (r17_video(v) or (v / 'visuals/panels.py').exists()): return
     here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here))
     if (here / 'variety_check.py').exists():
         try:
@@ -760,10 +818,12 @@ def check_frame_variety(v, add):
             for l in lines:
                 if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:220])
             if not fails: add('PASS', 'VARIETY: no layout over twice in a row, none over a quarter of the video')
-        except Exception as e: add('WARN', f'VARIETY: could not run variety_check.py ({type(e).__name__}: {str(e)[:80]})')
+        except Exception as e: add('FAIL' if scene else 'WARN', f'VARIETY: could not run variety_check.py ({type(e).__name__}: {str(e)[:80]})')
+    if scene:      # the checks below read spec.py and charts.py, which this film is not built from
+        add('FAIL', f'SCENE-UNMEASURED: {UNMEASURED} read spec.py, not visuals/SCENES.yaml, so nothing was measured (only Albert may drop them)')
     for mod, label, ok_msg in (('chart_complete', 'CHART-COMPLETE', 'every bar and label of every chart is fully drawn and on screen 0.3 s before the scene cuts'),
                                ('card_overlap', 'CARD-OVERLAP', 'no text line prints over another or runs past its card (charts and panels)')):      # PILOT_LESSONS 130 (pictures review r13)
-        if (here / f'{mod}.py').exists() and (v / 'visuals/charts.py').exists():
+        if (here / f'{mod}.py').exists() and (v / 'visuals/charts.py').exists() and not scene:
             try:
                 m = __import__(mod)
                 fails, lines = m.run(v, quiet=True)
@@ -778,8 +838,8 @@ def check_frame_variety(v, add):
             for l in lines:
                 if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:230])
             if not fails: add('PASS', 'CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row\'s document; no digit in a picture id')
-        except Exception as e: add('WARN', f'CARD-SOURCES: could not run card_sources.py ({type(e).__name__}: {str(e)[:80]})')
-    if (here / 'scene_events.py').exists() and (r17_video(v) or (v / 'visuals/scenes.py').exists()):      # PILOT_LESSONS 111
+        except Exception as e: add('FAIL' if scene else 'WARN', f'CARD-SOURCES: could not run card_sources.py ({type(e).__name__}: {str(e)[:80]})')
+    if not scene and (here / 'scene_events.py').exists() and (r17_video(v) or (v / 'visuals/scenes.py').exists()):      # PILOT_LESSONS 111
         try:
             import scene_events
             fails, lines = scene_events.run(v, quiet=True)
@@ -1092,6 +1152,7 @@ def _boxes4(f):
 
 def check_borders(v, add):
     """BORDER (19 Dec 2026, PILOT_LESSONS 29): no drawn frame (cream margin, ink line) shows at the screen's edge at a paragraph's start zoom (border_check.py)."""
+    if scene_video(v): return      # said once in SCENE-UNMEASURED (check_frame_variety)
     if not (v / 'visuals/spec.py').exists() or not (v / 'visuals/backgrounds').is_dir(): return
     pj = v / 'voice/pronounce.json'
     try: splitter = json.load(open(pj)).get('splitter', 'v2') if pj.exists() else 'v2'

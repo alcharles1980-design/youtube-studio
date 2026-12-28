@@ -47,6 +47,9 @@ def manifest(video):
 def used(video):
     """-> sorted relative paths (visuals/...) of the media the video's pages and drawing code load."""
     video = pathlib.Path(video).resolve(); vis = video / 'visuals'; have = manifest(video) or {}
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+    if scene_plan.has(video):      # the film is built from the scene file: these are the pictures it loads; spec.py's are another film's
+        return sorted({str(pic.get('file')) for _, _, pic, _ in scene_plan.pictures(video)})
     r = subprocess.run([sys.executable, '-B', '-c', _TRACE, str(vis)], cwd=vis, capture_output=True, text=True, timeout=240)
     line = next((l for l in r.stdout.splitlines() if l.startswith('@@')), None)
     if not line: raise RuntimeError('the trace of spec.py / scenes.py failed: ' + (r.stderr.strip().splitlines() or ['no output'])[-1][:200])

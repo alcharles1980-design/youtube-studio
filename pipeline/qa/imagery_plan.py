@@ -7,7 +7,7 @@
   plan(v)             {'steps': [...], 'layouts': [...], 'source': ..., 'notes': [...]} the picture plan in ONE shape:
         steps    [{'p': paragraph, 'j': step, 't0': s or None, 'dur': s or None, 'chapter': 'Chapter 1: ...', 'images': [names], 'motion': kind, 'static_ok': bool, 'real_subjects': [..]}]
         layouts  [{'p': paragraph, 't0': s or None, 'dur': s or None, 'type': a name from layout.named_types}]
-    Read from visuals/imagery_plan.json when the video has one (the new GPU image pipeline writes it: STUB until that exists), else DERIVED from visuals/spec.py,
+    A video with visuals/SCENES.yaml is read from that file (pipeline/qa/scene_plan.py). Else read from visuals/imagery_plan.json when the video has one (the new GPU image pipeline writes it: STUB until that exists), else DERIVED from visuals/spec.py,
     visuals/scenes.py and voice/sentences.json (the SpaceX way). Nothing is imported from outside the video except the existing qa tools.
   run_cli(name, run)  the shared command line of a check: `python3 pipeline/qa/<name>.py content/<folder> [--quiet]`; prints lines, exit 1 on a FAIL when R18 is strict.
 A check's `run(video, ...)` returns (fails, warns, info): lists of messages and one summary string."""
@@ -126,6 +126,8 @@ def plan(v):
 
 def _plan(v):
     v = pathlib.Path(v)
+    import scene_plan
+    if scene_plan.has(v): return scene_plan.plan(v)      # the film is built from the scene file: it wins over spec.py and imagery_plan.json
     f = v / 'visuals/imagery_plan.json'
     if f.exists():
         d = json.loads(f.read_text()); steps = d.get('steps', [])

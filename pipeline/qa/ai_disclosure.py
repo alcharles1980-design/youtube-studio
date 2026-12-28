@@ -9,7 +9,7 @@ or any job in visuals/jobs.yaml marked `realistic: true`.
   FAIL  it needs the disclosure and metadata.json has no `ai_disclosure: true`, or UPLOAD.md lacks the phrase "altered or synthetic content"
         (at --stage render with no metadata.json / UPLOAD.md yet this is a WARN, at upload a FAIL)
   WARN  ai_disclosure: true set while nothing in the video needs it (harmless; say why in the package)"""
-import json, pathlib, sys
+import re, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import imagery_plan as ip
 
@@ -24,10 +24,19 @@ def analyse(needs, meta, upload_text, stage='render', t=None):
     return fails, warns, f'DISCLOSURE: {"needed (" + "; ".join(needs[:2]) + ")" if needs else "not needed"}'
 
 
+# a line that answers No (or says not to tick) where UPLOAD.md speaks of YouTube's question
+NO = re.compile(r"^[^\n]*?(?:altered or synthetic content|ai question)[^\n:?]*[:?][\s*\"']*no\b|(?:do not|don't|no need to) tick[^\n]*altered or synthetic", re.I | re.M)
+
+
 def run(video, stage='render'):
     v = pathlib.Path(video); t = ip.targets()['disclosure']; needs = []
     clips = (ip.load_yaml(v / 'visuals/clips.yaml') or {}).get('clips') or []
     if clips: needs.append(f'{len(clips)} AI video clip(s)')
+    import scene_plan
+    scene = scene_plan.has(v)
+    if scene:      # v5: realistic pictures are told apart by their credit, not by a scene tag
+        made = {str(pic.get('file')) for _, _, pic, _ in scene_plan.pictures(v) if str(pic.get('credit') or '').strip().upper().startswith(('ILLUSTRATION', 'PAINTED PORTRAIT'))}
+        if made: needs.append(f'{len(made)} AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT')
     tags = ip.scene_tags(v); shown = {im for s in ip.plan(v)['steps'] for im in s.get('images', [])}
     real = sorted(x for x in shown if (tags.get(x) or {}).get(t['scene_tag']))
     if real: needs.append(f'{len(real)} realistic AI scene(s) ({", ".join(real[:3])})')
@@ -37,7 +46,9 @@ def run(video, stage='render'):
         try: meta = json.loads((v / t['metadata_file']).read_text())
         except ValueError: meta = {}
     up = (v / t['upload_sheet']).read_text().lower() if (v / t['upload_sheet']).exists() else None
-    return analyse(needs, meta, up, stage)
+    fails, warns, info = analyse(needs, meta, up, stage)
+    if scene and needs and up and NO.search(up): fails.append(f'DISCLOSURE: {t["upload_sheet"]} answers No to the altered or synthetic content question, but the film shows realistic AI-made pictures: the answer is Yes')
+    return fails, warns, info
 
 
 if __name__ == '__main__':
