@@ -3,6 +3,8 @@
 # Times are letter-share estimates: snap from_words and arrives_on to the voice timings. place/arrow_to_xy (x,y as fractions of the frame) are picked by eye from small stills: check on rendered stills.
 # Archive pictures that are portrait-shaped need a two-up or a blurred side fill.
 # credit = small caption on every picture (photo and month, ILLUSTRATION or PAINTED PORTRAIT). Fact check applied (SCREEN_FACTS.md); this file is now edited directly, not regenerated.
+# REVISION 3. layout: photo | chart | timeline | map | sum | quote | split | document. Not photo = FULL-FRAME graphic from `graphic:` over this picture's file, blurred and darkened; it replaces any graphics.yaml entry and the small tag
+# (text.words stays as the graphic's takeaway line, drawn large where it does not collide). Parts arrive on their `on` words. graphic.kind who_paid: six payer slots, state lit (already shown) | new (arrives now) | empty (a dim ? box).
 scenes:
 - paragraph: 0
   scene: p00.1
@@ -22,6 +24,7 @@ scenes:
       at_about_s: 1.5
       place: bottom right
     credit: 'Photo: NASA, August 2026'
+    layout: photo
   - file: visuals/archive/nasa_ksc_2012_5656.jpg
     from_words: SpaceX spent 19.6
     seconds: 2.4
@@ -32,6 +35,7 @@ scenes:
       at_about_s: 3.6
       place: top right
     credit: 'Photo: NASA, October 2012'
+    layout: photo
   link_to_next: 'follow the spending: what was bought'
 - paragraph: 0
   scene: p00.2
@@ -54,6 +58,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p00_06.jpg
     from_words: rockets and satellites.
     seconds: 1.7
@@ -67,6 +72,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: rows of hardware to boxes sold
 - paragraph: 0
   scene: p00.3
@@ -86,6 +92,22 @@ scenes:
       at_about_s: 9.8
       place: lower band, full width
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: JULY TO SEPTEMBER 2026
+      bars:
+      - label: Spent on building
+        value: 19.6
+        shown: $19.6bn
+        claim: c71
+        'on': more than
+        colour: yellow
+      - label: Sales
+        value: 14.6
+        shown: $14.6bn
+        claim: c51
+        'on': 14.6 billion
+        colour: cyan
   - file: visuals/backgrounds/v5p_p00_02.jpg
     from_words: so some of
     seconds: 3.6
@@ -96,6 +118,25 @@ scenes:
       at_about_s: 14.3
       place: top right
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      title: WHERE DID THE MONEY COME FROM?
+      terms:
+      - big: $19.6bn
+        small: spent on building
+        claim: c71
+        'on': so some
+        colour: yellow
+      - big: $14.6bn
+        small: of sales
+        claim: c51
+        'on': of the money
+        colour: yellow
+      - big: '?'
+        small: from somewhere else
+        claim: c51, c71
+        'on': somewhere else
+        colour: yellow
   link_to_next: 'question about money: turn back to 2006'
 - paragraph: 1
   scene: p01.1
@@ -115,6 +156,18 @@ scenes:
       at_about_s: 17.0
       place: bottom left
     credit: ILLUSTRATION
+    layout: map
+    graphic:
+      title: MARCH 2006
+      places:
+      - name: Kwajalein Atoll
+        lat: 8.72
+        lon: 167.73
+        note: first Falcon 1 launch
+        claim: c03
+        'on': Pacific atoll
+        state: new
+      view: Pacific Ocean, then close on the atoll (a low ring of reef)
   - file: visuals/backgrounds/v5_p8a_launch.jpg
     from_words: its first rocket
     seconds: 1.9
@@ -125,6 +178,7 @@ scenes:
       at_about_s: 18.2
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p01_21.jpg
     from_words: about 30 seconds
     seconds: 2.2
@@ -135,6 +189,7 @@ scenes:
       at_about_s: 20.3
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: smoke over the atoll to the records of it
 - paragraph: 2
   scene: p02.1
@@ -157,6 +212,7 @@ scenes:
       - 0.45
       - 0.55
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_ksc_20230720_ph_kls01_0275.jpg
     from_words: from NASA and
     seconds: 2.7
@@ -167,6 +223,7 @@ scenes:
       at_about_s: 25.7
       place: bottom right
     credit: 'Photo: NASA, July 2023'
+    layout: photo
   - file: visuals/backgrounds/v5p_p02_01.jpg
     from_words: regulator, let us
     seconds: 2.4
@@ -177,6 +234,7 @@ scenes:
       at_about_s: 28.6
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: shelves of records to the question
 - paragraph: 3
   scene: p03.1
@@ -196,6 +254,29 @@ scenes:
       at_about_s: 29.9
       place: top right
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      kind: who_paid
+      title: WHO HAS PAID FOR SPACEX?
+      payers:
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
   - file: visuals/backgrounds/v5r_p03_03.jpg
     from_words: and what is
     seconds: 3.0
@@ -206,6 +287,7 @@ scenes:
       at_about_s: 34.2
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: from the question to the company today
 - paragraph: 4
   scene: p04.1
@@ -228,6 +310,7 @@ scenes:
       - 0.5
       - 0.4
     credit: 'Photo: NASA, March 2019'
+    layout: photo
   - file: visuals/backgrounds/v5_p04_02.jpg
     from_words: the Starlink internet
     seconds: 2.5
@@ -241,6 +324,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p04_03.jpg
     from_words: newest of all,
     seconds: 2.8
@@ -251,6 +335,7 @@ scenes:
       at_about_s: 43.1
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: the three now get their shares of sales
 - paragraph: 5
   scene: p05.1
@@ -270,6 +355,7 @@ scenes:
       at_about_s: 46.4
       place: bottom left
     credit: 'Photo: NASA, August 2026'
+    layout: photo
   - file: visuals/archive/nasa_ksc_20180206_ph_kls02_0042.jpg
     from_words: rockets brought in
     seconds: 3.6
@@ -280,6 +366,7 @@ scenes:
       at_about_s: 49.3
       place: top right
     credit: 'Photo: NASA, February 2018'
+    layout: photo
   link_to_next: rocket to dish
 - paragraph: 5
   scene: p05.2
@@ -299,6 +386,7 @@ scenes:
       at_about_s: 53.2
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p05_03.jpg
     from_words: and the AI
     seconds: 2.1
@@ -310,6 +398,7 @@ scenes:
       place: bottom right
       share: 0.519
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: the biggest seller raises the question
 - paragraph: 5
   scene: p05.3
@@ -329,6 +418,7 @@ scenes:
       at_about_s: 59.4
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p05_02.jpg
     from_words: and that raises
     seconds: 5.0
@@ -339,6 +429,7 @@ scenes:
       at_about_s: 62.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: three machines side by side, then back to the start in 2002
 - paragraph: 6
   scene: p06.1
@@ -358,6 +449,7 @@ scenes:
       at_about_s: 67.2
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5q_p06_c02.jpg
     from_words: the day Space
     seconds: 2.9
@@ -371,6 +463,7 @@ scenes:
       - 0.55
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p6e_musk_painting.jpg
     from_words: SpaceX's full name,
     seconds: 4.6
@@ -381,6 +474,7 @@ scenes:
       at_about_s: 73.9
       place: right third
     credit: PAINTED PORTRAIT
+    layout: photo
   link_to_next: 'same founder: from his company to his money'
 - paragraph: 7
   scene: p07.1
@@ -400,6 +494,33 @@ scenes:
       at_about_s: 77.8
       place: lower band, full width
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      kind: who_paid
+      title: WHO HAS PAID
+      payers:
+      - name: Founder
+        when: 2002 on
+        claim: c123, c202
+        state: new
+        'on': private money
+      - name: Private investors
+        when: from August 2002
+        claim: c129
+        state: new
+        'on': private money
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
   - file: visuals/backgrounds/v5p_p07_03.jpg
     from_words: private money, some
     seconds: 2.4
@@ -410,6 +531,16 @@ scenes:
       at_about_s: 79.5
       place: left third
     credit: ILLUSTRATION
+    layout: document
+    graphic:
+      title: US Congress hearing, 24 July 2003
+      lines:
+      - text: Musk had put considerable amounts of his own money
+        claim: c202
+        'on': some of it Musk's own
+      - text: into "a space venture"
+        claim: c202
+        'on': Musk's own
   link_to_next: 'from the money raised to the rocket it paid for: cut to the atoll'
 - paragraph: 7
   scene: p07.2
@@ -429,6 +560,7 @@ scenes:
       at_about_s: 82.3
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p07_01.jpg
     from_words: that it was
     seconds: 5.3
@@ -442,6 +574,7 @@ scenes:
       - 0.5
       - 0.35
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'hand over from paper to hardware: the first rocket'
 - paragraph: 8
   scene: p08.1
@@ -461,6 +594,7 @@ scenes:
       at_about_s: 91.0
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p08_21.jpg
     from_words: that failed in
     seconds: 2.9
@@ -471,6 +605,7 @@ scenes:
       at_about_s: 93.2
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p08_01.jpg
     from_words: that first failure
     seconds: 3.4
@@ -484,6 +619,7 @@ scenes:
       - 0.45
       - 0.5
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'turn: after the failure, NASA signs'
 - paragraph: 9
   scene: p09.1
@@ -503,6 +639,33 @@ scenes:
       at_about_s: 100.4
       place: top right
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      kind: who_paid
+      title: WHO HAS PAID
+      payers:
+      - name: Founder
+        when: 2002 on
+        claim: c123, c202
+        state: lit
+      - name: Private investors
+        when: from August 2002
+        claim: c129
+        state: lit
+      - name: NASA
+        when: from August 2006
+        claim: c09, c10
+        state: new
+        'on': NASA signed
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
   - file: visuals/archive/nasa_iss052e000436.jpg
     from_words: with SpaceX worth
     seconds: 2.7
@@ -513,6 +676,7 @@ scenes:
       at_about_s: 103.4
       place: bottom left
     credit: 'Photo: NASA, June 2017'
+    layout: photo
   link_to_next: the capsule carries into the next scene
 - paragraph: 9
   scene: p09.2
@@ -535,6 +699,7 @@ scenes:
       - 0.6
       - 0.55
     credit: 'Photo: NASA, April 2012'
+    layout: photo
   - file: visuals/archive/nasa_iss067e266393.jpg
     from_words: way of carrying
     seconds: 2.3
@@ -545,6 +710,7 @@ scenes:
       at_about_s: 109.5
       place: bottom left
     credit: 'Photo: NASA, August 2022'
+    layout: photo
   link_to_next: same capsule, loaded then in orbit
 - paragraph: 9
   scene: p09.3
@@ -564,6 +730,7 @@ scenes:
       at_about_s: 111.6
       place: lower band, full width
     credit: 'Photo: NASA, December 2010'
+    layout: photo
   - file: visuals/archive/nasa_ksc_2010_5770.jpg
     from_words: pay for SpaceX's
     seconds: 2.0
@@ -577,6 +744,7 @@ scenes:
       - 0.5
       - 0.35
     credit: 'Photo: NASA, December 2010'
+    layout: photo
   link_to_next: rocket on the pad hands to milestones
 - paragraph: 10
   scene: p10.1
@@ -599,6 +767,7 @@ scenes:
       - 0.3
       - 0.5
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_ksc_2012_5654.jpg
     from_words: and some of
     seconds: 5.2
@@ -609,6 +778,7 @@ scenes:
       at_about_s: 122.5
       place: top right
     credit: 'Photo: NASA, October 2012'
+    layout: photo
   link_to_next: 'proof of its own share: the cost side'
 - paragraph: 11
   scene: p11.1
@@ -628,6 +798,7 @@ scenes:
       at_about_s: 123.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p11_01.jpg
     from_words: in the end
     seconds: 3.6
@@ -638,6 +809,22 @@ scenes:
       at_about_s: 128.0
       place: bottom right
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: WHO PAID FOR THE DEVELOPMENT
+      bars:
+      - label: NASA
+        value: 396
+        shown: $396m
+        claim: c11
+        'on': over half
+        colour: cyan
+      - label: SpaceX
+        value: 454
+        shown: about $454m
+        claim: c124
+        'on': the total
+        colour: yellow
   - file: visuals/backgrounds/v5r_p11_02.jpg
     from_words: which is why
     seconds: 3.1
@@ -648,6 +835,7 @@ scenes:
       at_about_s: 131.9
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'money had to be raised: who raised it'
 - paragraph: 12
   scene: p12.1
@@ -667,6 +855,7 @@ scenes:
       at_about_s: 134.1
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_shotwell_r5.jpg
     from_words: Shotwell, SpaceX's president,
     seconds: 2.0
@@ -677,6 +866,7 @@ scenes:
       at_about_s: 136.2
       place: bottom right
     credit: PAINTED PORTRAIT
+    layout: photo
   link_to_next: her interview
 - paragraph: 12
   scene: p12.2
@@ -699,6 +889,7 @@ scenes:
       - 0.45
       - 0.4
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p12_03.jpg
     from_words: and persuading customers
     seconds: 3.0
@@ -712,6 +903,7 @@ scenes:
       - 0.5
       - 0.4
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p12_05.jpg
     from_words: before the rockets
     seconds: 3.0
@@ -722,6 +914,7 @@ scenes:
       at_about_s: 147.1
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: customers' satellites to the rockets not yet proved
 - paragraph: 12
   scene: p12.3
@@ -741,6 +934,7 @@ scenes:
       at_about_s: 152.2
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p12_02.jpg
     from_words: while we were
     seconds: 3.4
@@ -751,6 +945,7 @@ scenes:
       at_about_s: 154.6
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: struggle to the next failures
 - paragraph: 13
   scene: p13.1
@@ -770,6 +965,7 @@ scenes:
       at_about_s: 162.6
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p13_03.jpg
     from_words: 300 kilometres but
     seconds: 2.7
@@ -780,6 +976,7 @@ scenes:
       at_about_s: 164.4
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p13_01.jpg
     from_words: A third, in
     seconds: 2.3
@@ -790,6 +987,7 @@ scenes:
       at_about_s: 166.0
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'up again: the fourth rocket'
 - paragraph: 14
   scene: p14.1
@@ -809,6 +1007,7 @@ scenes:
       at_about_s: 169.5
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p14_02.jpg
     from_words: 2008, Falcon 1
     seconds: 1.9
@@ -819,6 +1018,7 @@ scenes:
       at_about_s: 171.3
       place: lower band, full width
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: orbit to the regulator's verdict
 - paragraph: 15
   scene: p15.1
@@ -838,6 +1038,7 @@ scenes:
       at_about_s: 174.5
       place: bottom left
     credit: 'Photo: NASA, June 2011'
+    layout: photo
   - file: visuals/backgrounds/v5p_p15_20.jpg
     from_words: of a privately
     seconds: 4.3
@@ -848,6 +1049,7 @@ scenes:
       at_about_s: 179.5
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'from orbit to wages: turn'
 - paragraph: 16
   scene: p16.1
@@ -867,6 +1069,7 @@ scenes:
       at_about_s: 184.9
       place: top right
     credit: 'Photo: NASA, April 2012'
+    layout: photo
   - file: visuals/archive/nasa_ksc_2009_5726.jpg
     from_words: and only a
     seconds: 3.1
@@ -877,6 +1080,7 @@ scenes:
       at_about_s: 188.0
       place: bottom right
     credit: 'Photo: NASA, October 2009'
+    layout: photo
   link_to_next: 'NASA''s offer: the contract'
 - paragraph: 17
   scene: p17.1
@@ -896,6 +1100,20 @@ scenes:
       at_about_s: 190.7
       place: top right
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      title: 23 DECEMBER 2008
+      terms:
+      - big: NASA
+        small: contract
+        claim: c12
+        'on': NASA gave
+        colour: cyan
+      - big: $1.6bn
+        small: for 12 cargo flights
+        claim: c13
+        'on': 1.6 billion
+        colour: yellow
   - file: visuals/archive/nasa_iss047e050792.jpg
     from_words: worth 1.6 billion
     seconds: 3.2
@@ -906,6 +1124,7 @@ scenes:
       at_about_s: 193.0
       place: bottom left
     credit: 'Photo: NASA, April 2016'
+    layout: photo
   - file: visuals/archive/nasa_iss059e051334.jpg
     from_words: to the space
     seconds: 3.9
@@ -919,6 +1138,7 @@ scenes:
       - 0.5
       - 0.45
     credit: 'Photo: NASA, May 2019'
+    layout: photo
   link_to_next: capsule to deliveries
 - paragraph: 18
   scene: p18.1
@@ -938,6 +1158,7 @@ scenes:
       at_about_s: 203.5
       place: bottom left
     credit: 'Photo: NASA, November 2022'
+    layout: photo
   - file: visuals/archive/nasa_ksc_20180402_ph_awg07_0013.jpg
     from_words: so it depended
     seconds: 2.8
@@ -948,6 +1169,7 @@ scenes:
       at_about_s: 206.0
       place: top right
     credit: 'Photo: NASA, April 2018'
+    layout: photo
   - file: visuals/archive/nasa_iss056e075963.jpg
     from_words: As long as
     seconds: 3.8
@@ -958,6 +1180,7 @@ scenes:
       at_about_s: 209.9
       place: bottom right
     credit: 'Photo: NASA, July 2018'
+    layout: photo
   link_to_next: fly again and again, then what the money built
 - paragraph: 19
   scene: p19.1
@@ -980,6 +1203,25 @@ scenes:
       - 0.5
       - 0.4
     credit: 'Photo: NASA, October 2012'
+    layout: map
+    graphic:
+      title: WHERE THEY FLEW FROM
+      places:
+      - name: Kwajalein Atoll
+        lat: 8.72
+        lon: 167.73
+        note: Falcon 1 to orbit, 2008
+        claim: c06
+        'on': milestone money
+        state: lit
+      - name: Cape Canaveral, Florida
+        lat: 28.46
+        lon: -80.53
+        note: first Falcon 9 launch, 4 June 2010
+        claim: c14
+        'on': Falcon 9
+        state: new
+      view: Pacific to Florida
   - file: visuals/archive/nasa_ksc_2012_5657.jpg
     from_words: and the Dragon
     seconds: 4.3
@@ -993,6 +1235,7 @@ scenes:
       - 0.3
       - 0.4
     credit: 'Photo: NASA, October 2012'
+    layout: photo
   link_to_next: both flying, then what Dragon did
 - paragraph: 19
   scene: p19.2
@@ -1012,6 +1255,7 @@ scenes:
       at_about_s: 221.3
       place: top right
     credit: 'Photo: NASA, July 2021'
+    layout: photo
   - file: visuals/archive/nasa_iss068e025141.jpg
     from_words: spacecraft to deliver
     seconds: 2.5
@@ -1025,6 +1269,7 @@ scenes:
       - 0.5
       - 0.45
     credit: 'Photo: NASA, November 2022'
+    layout: photo
   - file: visuals/archive/nasa_ksc_20210502_ph_jbp01_0001.jpg
     from_words: space station and
     seconds: 2.5
@@ -1038,6 +1283,7 @@ scenes:
       - 0.7
       - 0.4
     credit: 'Photo: NASA, May 2021'
+    layout: photo
   link_to_next: splashdown to the landing rocket
 - paragraph: 20
   scene: p20.1
@@ -1057,6 +1303,7 @@ scenes:
       at_about_s: 227.6
       place: right third
     credit: 'Photo: NASA, a Falcon 9 launch in May 2012'
+    layout: photo
   - file: visuals/archive/nasa_ksc_20240928_ph_kls03_0150.jpg
     from_words: it says many
     seconds: 4.5
@@ -1067,6 +1314,7 @@ scenes:
       at_about_s: 231.3
       place: bottom left
     credit: 'Photo: NASA, a later Falcon 9 landing, September 2024'
+    layout: photo
   - file: visuals/archive/nasa_ksc_20240928_ph_kls03_0159.jpg
     from_words: and landed its
     seconds: 2.8
@@ -1080,6 +1328,7 @@ scenes:
       - 0.45
       - 0.45
     credit: 'Photo: NASA, a later Falcon 9 landing, September 2024'
+    layout: photo
   link_to_next: landed rocket to flying it again
 - paragraph: 21
   scene: p21.1
@@ -1099,6 +1348,7 @@ scenes:
       at_about_s: 239.2
       place: top right
     credit: 'Photo: NASA, July 2019'
+    layout: photo
   - file: visuals/archive/nasa_nhq202212130019.jpg
     from_words: By 2017, SpaceX
     seconds: 4.2
@@ -1112,6 +1362,7 @@ scenes:
       - 0.5
       - 0.35
     credit: 'Photo: NASA, December 2022'
+    layout: photo
   link_to_next: 'how often: the count'
 - paragraph: 21
   scene: p21.2
@@ -1131,6 +1382,7 @@ scenes:
       at_about_s: 247.9
       place: bottom right
     credit: 'Photo: NASA, May 2023'
+    layout: photo
   - file: visuals/archive/nasa_ksc_20240625_ph_kaa01_0003.jpg
     from_words: As of March
     seconds: 3.1
@@ -1141,6 +1393,7 @@ scenes:
       at_about_s: 251.0
       place: bottom left
     credit: 'Photo: NASA, June 2024'
+    layout: photo
   link_to_next: a rocket that flies often needs cargo
 - paragraph: 22
   scene: p22.1
@@ -1160,6 +1413,7 @@ scenes:
       at_about_s: 254.7
       place: bottom left
     credit: 'Photo: NASA, April 2018'
+    layout: photo
   - file: visuals/backgrounds/v5_p22_02.jpg
     from_words: Starting in 2019,
     seconds: 5.7
@@ -1170,6 +1424,7 @@ scenes:
       at_about_s: 259.7
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p22_03.jpg
     from_words: which beam internet
     seconds: 2.5
@@ -1183,6 +1438,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: satellites to service
 - paragraph: 23
   scene: p23.1
@@ -1202,6 +1458,7 @@ scenes:
       at_about_s: 267.1
       place: top left, under the headline
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p23_03.jpg
     from_words: Within three years
     seconds: 4.4
@@ -1212,6 +1469,7 @@ scenes:
       at_about_s: 267.5
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p22_01.jpg
     from_words: it had the
     seconds: 4.3
@@ -1222,6 +1480,7 @@ scenes:
       at_about_s: 272.5
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: from satellites to subscribers
 - paragraph: 24
   scene: p24.1
@@ -1241,6 +1500,7 @@ scenes:
       at_about_s: 278.6
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_nhq201805220018.jpg
     from_words: A launch is
     seconds: 3.1
@@ -1251,6 +1511,7 @@ scenes:
       at_about_s: 280.9
       place: top right
     credit: 'Photo: NASA, May 2018'
+    layout: photo
   - file: visuals/backgrounds/v5p_p57_03.jpg
     from_words: brings money in
     seconds: 1.9
@@ -1261,6 +1522,34 @@ scenes:
       at_about_s: 283.7
       place: top right
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      kind: who_paid
+      title: WHO HAS PAID
+      payers:
+      - name: Founder
+        when: 2002 on
+        claim: c123, c202
+        state: lit
+      - name: Private investors
+        when: from August 2002
+        claim: c129
+        state: lit
+      - name: NASA
+        when: from August 2006
+        claim: c09, c10
+        state: lit
+      - name: Starlink subscribers
+        when: from 2020
+        claim: c18, c21
+        state: new
+        'on': every month
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
   link_to_next: monthly money
 - paragraph: 24
   scene: p24.2
@@ -1283,6 +1572,7 @@ scenes:
       - 0.3
       - 0.5
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5s_p24_01.jpg
     from_words: airlines, shipping firms,
     seconds: 1.8
@@ -1296,6 +1586,7 @@ scenes:
       - 0.45
       - 0.43
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p24_05.jpg
     from_words: other businesses and
     seconds: 2.5
@@ -1306,6 +1597,7 @@ scenes:
       at_about_s: 289.7
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: customers on land, sea and air
 - paragraph: 24
   scene: p24.3
@@ -1325,6 +1617,7 @@ scenes:
       at_about_s: 294.4
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p24_04.jpg
     from_words: There's even a
     seconds: 4.7
@@ -1335,6 +1628,7 @@ scenes:
       at_about_s: 298.3
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'subscriptions add up: the sales'
 - paragraph: 25
   scene: p25.1
@@ -1354,6 +1648,7 @@ scenes:
       at_about_s: 301.4
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5q_p25_c01.jpg
     from_words: 3.9 billion dollars
     seconds: 3.4
@@ -1364,6 +1659,7 @@ scenes:
       at_about_s: 304.4
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: sales to what was left as profit
 - paragraph: 26
   scene: p26.1
@@ -1383,6 +1679,7 @@ scenes:
       at_about_s: 307.2
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5q_p26_c01.jpg
     from_words: Starlink was left
     seconds: 3.7
@@ -1393,6 +1690,7 @@ scenes:
       at_about_s: 311.3
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: profit against the whole rocket business
 - paragraph: 26
   scene: p26.2
@@ -1412,6 +1710,7 @@ scenes:
       at_about_s: 315.1
       place: bottom left
     credit: 'Photo: NASA, July 2019'
+    layout: photo
   - file: visuals/archive/nasa_ksc_20180402_ph_awg05_0022.jpg
     from_words: brought in from
     seconds: 2.9
@@ -1422,6 +1721,22 @@ scenes:
       at_about_s: 318.5
       place: bottom left
     credit: 'Photo: NASA, April 2018'
+    layout: chart
+    graphic:
+      title: '2025'
+      bars:
+      - label: Starlink profit
+        value: 4.4
+        shown: $4.4bn
+        claim: c29
+        'on': that year
+        colour: lime
+      - label: All rocket sales
+        value: 4.1
+        shown: $4.1bn
+        claim: c27
+        'on': that year
+        colour: cyan
   - file: visuals/archive/nasa_iss045e107821.jpg
     from_words: Here was the
     seconds: 3.7
@@ -1432,6 +1747,7 @@ scenes:
       at_about_s: 321.8
       place: bottom left
     credit: 'Photo: NASA, November 2015'
+    layout: photo
   link_to_next: what could pay for the rest
 - paragraph: 27
   scene: p27.1
@@ -1454,6 +1770,7 @@ scenes:
       - 0.5
       - 0.6
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_iss070e062746.jpg
     from_words: of what the
     seconds: 2.8
@@ -1464,6 +1781,7 @@ scenes:
       at_about_s: 327.5
       place: bottom right
     credit: 'Photo: NASA, January 2024'
+    layout: photo
   link_to_next: but the rocket business grew slowly
 - paragraph: 28
   scene: p28.1
@@ -1483,6 +1801,7 @@ scenes:
       at_about_s: 332.7
       place: top right
     credit: 'Photo: NASA, December 2022'
+    layout: photo
   - file: visuals/backgrounds/v5_p28_05.jpg
     from_words: grew slowly. Starship
     seconds: 3.1
@@ -1493,6 +1812,7 @@ scenes:
       at_about_s: 336.9
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'the expensive part: Starship'
 - paragraph: 28
   scene: p28.2
@@ -1512,6 +1832,7 @@ scenes:
       at_about_s: 341.2
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5q_p28_c01.jpg
     from_words: close to three
     seconds: 5.1
@@ -1522,6 +1843,7 @@ scenes:
       at_about_s: 343.6
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'research to revenue: none yet'
 - paragraph: 28
   scene: p28.3
@@ -1541,6 +1863,7 @@ scenes:
       at_about_s: 349.0
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_acd25_0156_021.jpg
     from_words: mission that brought
     seconds: 2.3
@@ -1554,6 +1877,7 @@ scenes:
       - 0.6
       - 0.45
     credit: 'Photo: NASA, July 2025, wind-tunnel model'
+    layout: photo
   link_to_next: so is it a rocket company?
 - paragraph: 29
   scene: p29.1
@@ -1573,6 +1897,7 @@ scenes:
       at_about_s: 354.4
       place: bottom right
     credit: 'Photo: NASA, January 2025'
+    layout: photo
   - file: visuals/backgrounds/v5r_p29_02.jpg
     from_words: But by 2025,
     seconds: 5.9
@@ -1583,6 +1908,7 @@ scenes:
       at_about_s: 359.3
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: reading turns to the filing that showed the third business
 - paragraph: 29
   scene: p29.2
@@ -1602,6 +1928,7 @@ scenes:
       at_about_s: 362.6
       place: bottom right
     credit: 'Photo: NASA, April 2022'
+    layout: photo
   - file: visuals/archive/nasa_ksc_2012_2935.jpg
     from_words: two, the rockets
     seconds: 3.0
@@ -1612,6 +1939,7 @@ scenes:
       at_about_s: 366.0
       place: top right
     credit: 'Photo: NASA, May 2012'
+    layout: photo
   link_to_next: 'turn: the filing that showed the third business'
 - paragraph: 30
   scene: p30.1
@@ -1631,6 +1959,7 @@ scenes:
       at_about_s: 369.7
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p30_02.jpg
     from_words: the document a
     seconds: 4.6
@@ -1644,6 +1973,7 @@ scenes:
       - 0.45
       - 0.55
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p30_03.jpg
     from_words: Inside it was
     seconds: 2.5
@@ -1654,6 +1984,7 @@ scenes:
       at_about_s: 376.3
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'inside the booklet: the third business'
 - paragraph: 31
   scene: p31.1
@@ -1673,6 +2004,7 @@ scenes:
       at_about_s: 378.8
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p31_04.jpg
     from_words: an artificial intelligence
     seconds: 2.6
@@ -1686,6 +2018,7 @@ scenes:
       - 0.6
       - 0.4
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p34_01.jpg
     from_words: that also owned
     seconds: 2.5
@@ -1696,6 +2029,7 @@ scenes:
       at_about_s: 385.5
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: what xAI owned, and who controlled both
 - paragraph: 32
   scene: p32.1
@@ -1715,6 +2049,7 @@ scenes:
       at_about_s: 387.8
       place: left third
     credit: PAINTED PORTRAIT
+    layout: photo
   - file: visuals/backgrounds/v5r_p32_02.jpg
     from_words: SpaceX rewrote its
     seconds: 5.0
@@ -1725,6 +2060,7 @@ scenes:
       at_about_s: 391.7
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_iss046e021993.jpg
     from_words: From here on,
     seconds: 4.2
@@ -1735,6 +2071,7 @@ scenes:
       at_about_s: 395.0
       place: bottom right
     credit: 'Photo: NASA, January 2016'
+    layout: photo
   link_to_next: 'all figures include them: so how did it grow?'
 - paragraph: 33
   scene: p33.1
@@ -1754,6 +2091,7 @@ scenes:
       at_about_s: 402.5
       place: bottom left
     credit: 'Photo: NASA, December 2022'
+    layout: photo
   - file: visuals/backgrounds/v5_p08_03.jpg
     from_words: You might take
     seconds: 2.9
@@ -1764,6 +2102,7 @@ scenes:
       at_about_s: 406.6
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: a healthy company? the costs
 - paragraph: 33
   scene: p33.2
@@ -1783,6 +2122,7 @@ scenes:
       at_about_s: 408.2
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p33_03.jpg
     from_words: business cost more
     seconds: 2.6
@@ -1793,6 +2133,7 @@ scenes:
       at_about_s: 409.4
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: then the rest of the costs
 - paragraph: 33
   scene: p33.3
@@ -1815,6 +2156,25 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      title: '2025'
+      terms:
+      - big: Running costs
+        small: more than sales
+        claim: c26
+        'on': interest
+        colour: yellow
+      - big: Interest, tax
+        small: and the rest
+        claim: c188
+        'on': tax and the rest
+        colour: yellow
+      - big: $4.9bn
+        small: more than it earned
+        claim: c189
+        'on': 4.9 billion
+        colour: yellow
   - file: visuals/backgrounds/v5_p33_05.jpg
     from_words: and its costs
     seconds: 4.9
@@ -1825,6 +2185,7 @@ scenes:
       at_about_s: 416.7
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p33_05.jpg
     from_words: earned. Accountants call
     seconds: 2.8
@@ -1835,6 +2196,7 @@ scenes:
       at_about_s: 421.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: what the trouble was
 - paragraph: 34
   scene: p34.1
@@ -1857,6 +2219,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p34_03.jpg
     from_words: Ads on X
     seconds: 2.6
@@ -1867,6 +2230,7 @@ scenes:
       at_about_s: 425.2
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p34_02.jpg
     from_words: so did subscriptions,
     seconds: 4.5
@@ -1877,6 +2241,7 @@ scenes:
       at_about_s: 431.3
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: what AI sold
 - paragraph: 34
   scene: p34.2
@@ -1896,6 +2261,7 @@ scenes:
       at_about_s: 433.3
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5q_p34_c02.jpg
     from_words: Starlink's whole profit
     seconds: 3.1
@@ -1906,6 +2272,7 @@ scenes:
       at_about_s: 438.2
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: so where did new money come from?
 - paragraph: 35
   scene: p35.1
@@ -1925,6 +2292,20 @@ scenes:
       at_about_s: 440.9
       place: top right
     credit: ILLUSTRATION
+    layout: timeline
+    graphic:
+      title: THE SHARE SALE, 2026
+      points:
+      - when: 11 June
+        what: prospectus
+        claim: c36
+        'on': prospectus
+        state: 'on'
+      - when: 15 June
+        what: sale closes
+        claim: c37
+        'on': 15 June 2026
+        state: empty
   - file: visuals/backgrounds/v5_p35_02.jpg
     from_words: SpaceX sold a
     seconds: 3.6
@@ -1938,6 +2319,35 @@ scenes:
       - 0.5
       - 0.6
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      kind: who_paid
+      title: WHO HAS PAID
+      payers:
+      - name: Founder
+        when: 2002 on
+        claim: c123, c202
+        state: lit
+      - name: Private investors
+        when: from August 2002
+        claim: c129
+        state: lit
+      - name: NASA
+        when: from August 2006
+        claim: c09, c10
+        state: lit
+      - name: Starlink subscribers
+        when: from 2020
+        claim: c18, c21
+        state: lit
+      - name: Share buyers
+        when: June 2026
+        claim: c37, c38
+        state: new
+        'on': outside investors
+      - name: '?'
+        when: ''
+        state: empty
   - file: visuals/backgrounds/v5_p35_03.jpg
     from_words: When the sale
     seconds: 2.5
@@ -1948,6 +2358,7 @@ scenes:
       at_about_s: 446.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: the sale closes
 - paragraph: 35
   scene: p35.2
@@ -1967,6 +2378,7 @@ scenes:
       at_about_s: 448.2
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5q_p35_c05.jpg
     from_words: That was about
     seconds: 3.3
@@ -1977,6 +2389,22 @@ scenes:
       at_about_s: 453.4
       place: top right
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: SHARE SALE AGAINST A YEAR OF SALES
+      bars:
+      - label: Share sale, after costs
+        value: 85.7
+        shown: $85.7bn
+        claim: c38
+        'on': about 4.6
+        colour: yellow
+      - label: Sales, 2025
+        value: 18.7
+        shown: $18.7bn
+        claim: c24
+        'on': 2025 pace
+        colour: cyan
   link_to_next: what the money was for
 - paragraph: 36
   scene: p36.1
@@ -1996,6 +2424,19 @@ scenes:
       at_about_s: 458.1
       place: top right
     credit: ILLUSTRATION
+    layout: document
+    graphic:
+      title: 'SpaceX prospectus: Use of Proceeds'
+      lines:
+      - text: AI computing
+        claim: c39
+        'on': AI computing
+      - text: Launch
+        claim: c39
+        'on': launch
+      - text: Satellites
+        claim: c39
+        'on': satellites
   - file: visuals/backgrounds/v5r_p36_01.jpg
     from_words: was for. First
     seconds: 2.1
@@ -2009,6 +2450,7 @@ scenes:
       - 0.3
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_ksc_20250916_ph_kls01_0122.jpg
     from_words: computing, then launch
     seconds: 2.7
@@ -2022,6 +2464,7 @@ scenes:
       - 0.5
       - 0.5
     credit: 'Photo: NASA, September 2025'
+    layout: photo
   link_to_next: 'then back for more: borrowing'
 - paragraph: 37
   scene: p37.1
@@ -2041,6 +2484,7 @@ scenes:
       at_about_s: 463.6
       place: bottom right
     credit: 'Photo: NASA, March 2013'
+    layout: photo
   - file: visuals/backgrounds/v5p_p37_01.jpg
     from_words: SpaceX was back
     seconds: 3.1
@@ -2051,6 +2495,7 @@ scenes:
       at_about_s: 469.0
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p37_02.jpg
     from_words: Investors bought 25
     seconds: 3.5
@@ -2061,6 +2506,36 @@ scenes:
       at_about_s: 470.7
       place: bottom left
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      kind: who_paid
+      title: WHO HAS PAID
+      payers:
+      - name: Founder
+        when: 2002 on
+        claim: c123, c202
+        state: lit
+      - name: Private investors
+        when: from August 2002
+        claim: c129
+        state: lit
+      - name: NASA
+        when: from August 2006
+        claim: c09, c10
+        state: lit
+      - name: Starlink subscribers
+        when: from 2020
+        claim: c18, c21
+        state: lit
+      - name: Share buyers
+        when: June 2026
+        claim: c37, c38
+        state: lit
+      - name: Bond buyers
+        when: June 2026
+        claim: c45, c63
+        state: new
+        'on': 25 billion
   link_to_next: what a bond is
 - paragraph: 37
   scene: p37.2
@@ -2083,6 +2558,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p14_03.jpg
     from_words: and get it
     seconds: 2.5
@@ -2093,6 +2569,20 @@ scenes:
       at_about_s: 477.1
       place: bottom right
     credit: ILLUSTRATION
+    layout: timeline
+    graphic:
+      title: HOW A BOND WORKS
+      points:
+      - when: Now
+        what: investors lend
+        claim: c45
+        'on': lend it money
+        state: 'on'
+      - when: Later
+        what: paid back, with interest
+        claim: c45
+        'on': with interest
+        state: 'on'
   link_to_next: part cleared an old debt
 - paragraph: 37
   scene: p37.3
@@ -2115,6 +2605,7 @@ scenes:
       - 0.6
       - 0.5
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p37_01.jpg
     from_words: By the end
     seconds: 5.4
@@ -2125,6 +2616,7 @@ scenes:
       at_about_s: 485.6
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p37_07.jpg
     from_words: cash and the
     seconds: 2.6
@@ -2138,6 +2630,7 @@ scenes:
       - 0.5
       - 0.4
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: where is it going?
 - paragraph: 37
   scene: p37.4
@@ -2157,6 +2650,7 @@ scenes:
       at_about_s: 491.6
       place: bottom left
     credit: 'Photo: NASA, August 2014'
+    layout: photo
   - file: visuals/archive/nasa_nhq202112090012.jpg
     from_words: the business pay
     seconds: 2.2
@@ -2167,6 +2661,7 @@ scenes:
       at_about_s: 493.7
       place: top right
     credit: 'Photo: NASA, December 2021'
+    layout: photo
   link_to_next: start with the money coming in
 - paragraph: 38
   scene: p38.1
@@ -2186,6 +2681,7 @@ scenes:
       at_about_s: 495.5
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5q_p39_c05.jpg
     from_words: in the third
     seconds: 5.6
@@ -2196,6 +2692,22 @@ scenes:
       at_about_s: 499.7
       place: top right
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: SALES, JULY TO SEPTEMBER
+      bars:
+      - label: '2025'
+        value: 5.6
+        shown: $5.6bn
+        claim: c51
+        'on': year earlier
+        colour: cyan
+      - label: '2026'
+        value: 14.6
+        shown: $14.6bn
+        claim: c51
+        'on': 2.6 times
+        colour: yellow
   - file: visuals/backgrounds/v5q_p38_c03.jpg
     from_words: About 75 percent
     seconds: 2.9
@@ -2206,6 +2718,16 @@ scenes:
       at_about_s: 503.0
       place: bottom left
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: THE JUMP IN SALES
+      rings:
+      - share: 0.75
+        shown: 75%
+        label: came from AI, about
+        claim: c195
+        'on': 75 percent
+        colour: yellow
   link_to_next: why AI sales jumped
 - paragraph: 39
   scene: p39.1
@@ -2225,6 +2747,22 @@ scenes:
       at_about_s: 506.4
       place: top right
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      title: THREE MAIN REASONS SPACEX GIVES
+      list:
+      - n: 1
+        text: Renting out computing power
+        claim: c140
+        'on': three main reasons
+      - n: 2
+        text: More people using Grok
+        claim: c140
+        'on': main reasons
+      - n: 3
+        text: Cursor, bought August 2026
+        claim: c140, c192
+        'on': reasons
   - file: visuals/backgrounds/v5_p39_01.jpg
     from_words: It had started
     seconds: 3.3
@@ -2238,6 +2776,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p39_04.jpg
     from_words: to customers such
     seconds: 3.0
@@ -2248,6 +2787,7 @@ scenes:
       at_about_s: 513.9
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: more users, and a purchase
 - paragraph: 39
   scene: p39.2
@@ -2270,6 +2810,7 @@ scenes:
       - 0.5
       - 0.5
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p39_05.jpg
     from_words: helped too, an
     seconds: 3.9
@@ -2280,6 +2821,7 @@ scenes:
       at_about_s: 520.2
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: what Anthropic agreed to pay
 - paragraph: 39
   scene: p39.3
@@ -2299,6 +2841,7 @@ scenes:
       at_about_s: 523.1
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5q_p39_c06.jpg
     from_words: Over a full
     seconds: 3.2
@@ -2309,6 +2852,7 @@ scenes:
       at_about_s: 527.5
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p39_03.jpg
     from_words: though after the
     seconds: 4.3
@@ -2319,6 +2863,7 @@ scenes:
       at_about_s: 531.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'either side may leave: which business pays?'
 - paragraph: 40
   scene: p40.1
@@ -2338,6 +2883,7 @@ scenes:
       at_about_s: 535.1
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_iss075e0226575.jpg
     from_words: We added up
     seconds: 4.8
@@ -2348,6 +2894,7 @@ scenes:
       at_about_s: 540.0
       place: bottom left
     credit: 'Photo: NASA, October 2026'
+    layout: photo
   - file: visuals/archive/nasa_iss074e0723944.jpg
     from_words: over the first
     seconds: 2.4
@@ -2358,6 +2905,28 @@ scenes:
       at_about_s: 542.3
       place: right third
     credit: 'Photo: NASA, June 2026'
+    layout: chart
+    graphic:
+      title: OPERATIONS, JAN TO SEPT 2026
+      bars:
+      - label: Starlink
+        value: 5.2
+        shown: +$5.2bn
+        claim: c59
+        'on': added up
+        colour: lime
+      - label: Rockets
+        value: -1.2
+        shown: -$1.2bn
+        claim: c59
+        'on': made or lost
+        colour: red
+      - label: AI
+        value: -3.3
+        shown: -$3.3bn
+        claim: c59
+        'on': nine months
+        colour: red
   link_to_next: adding up each business
 - paragraph: 40
   scene: p40.2
@@ -2377,6 +2946,25 @@ scenes:
       at_about_s: 545.2
       place: top right
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      title: JAN TO SEPT 2026
+      terms:
+      - big: +$5.2bn
+        small: Starlink
+        claim: c59
+        'on': Starlink's profit
+        colour: lime
+      - big: -$4.5bn
+        small: rockets and AI together
+        claim: c59, c60, c61
+        'on': losses
+        colour: red
+      - big: $705m
+        small: operating profit
+        claim: c66
+        'on': put together
+        colour: yellow
   - file: visuals/backgrounds/v5p_p40_02.jpg
     from_words: which left a
     seconds: 5.8
@@ -2387,6 +2975,7 @@ scenes:
       at_about_s: 551.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_iss069e032998.jpg
     from_words: Only Starlink was
     seconds: 3.3
@@ -2397,6 +2986,7 @@ scenes:
       at_about_s: 555.0
       place: bottom left
     credit: 'Photo: NASA, July 2023'
+    layout: photo
   link_to_next: profit leaves something out
 - paragraph: 41
   scene: p41.1
@@ -2416,6 +3006,7 @@ scenes:
       at_about_s: 558.8
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p41_02.jpg
     from_words: because SpaceX was
     seconds: 3.8
@@ -2426,6 +3017,7 @@ scenes:
       at_about_s: 564.0
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: what counts as building
 - paragraph: 41
   scene: p41.2
@@ -2448,6 +3040,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_ksc_20210113_ph_jbs01_0201.jpg
     from_words: full of AI
     seconds: 2.8
@@ -2461,6 +3054,7 @@ scenes:
       - 0.4
       - 0.45
     credit: 'Photo: NASA, January 2021'
+    layout: photo
   - file: visuals/backgrounds/v5p_p41_03.jpg
     from_words: sites, and Starlink
     seconds: 2.2
@@ -2471,6 +3065,7 @@ scenes:
       at_about_s: 572.6
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: how much in one quarter
 - paragraph: 42
   scene: p42.1
@@ -2490,6 +3085,7 @@ scenes:
       at_about_s: 577.0
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p42_04.jpg
     from_words: That's the number
     seconds: 2.3
@@ -2500,6 +3096,7 @@ scenes:
       at_about_s: 580.6
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: against the cash coming in
 - paragraph: 42
   scene: p42.2
@@ -2519,6 +3116,7 @@ scenes:
       at_about_s: 585.6
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p42_01.jpg
     from_words: dollars of cash,
     seconds: 2.8
@@ -2529,6 +3127,7 @@ scenes:
       at_about_s: 588.7
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: why cash beats profit
 - paragraph: 42
   scene: p42.3
@@ -2551,6 +3150,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p42_03.jpg
     from_words: while cash includes
     seconds: 3.9
@@ -2561,6 +3161,7 @@ scenes:
       at_about_s: 596.6
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: still not enough
 - paragraph: 42
   scene: p42.4
@@ -2580,6 +3181,7 @@ scenes:
       at_about_s: 597.9
       place: bottom left
     credit: 'Photo: NASA, March 2019'
+    layout: photo
   - file: visuals/archive/nasa_ksc_2011_3304.jpg
     from_words: was about 10
     seconds: 2.5
@@ -2590,6 +3192,25 @@ scenes:
       at_about_s: 600.2
       place: bottom left
     credit: 'Photo: NASA, April 2011'
+    layout: sum
+    graphic:
+      title: JULY TO SEPTEMBER 2026
+      terms:
+      - big: $19.6bn
+        small: spent on building
+        claim: c71
+        'on': SpaceX was about
+        colour: yellow
+      - big: $9.6bn
+        small: cash from operations
+        claim: c76
+        'on': about 10
+        colour: yellow
+      - big: About $10bn
+        small: short, our arithmetic
+        claim: c122
+        'on': short
+        colour: yellow
   link_to_next: the pile shrinks
 - paragraph: 43
   scene: p43.1
@@ -2609,6 +3230,7 @@ scenes:
       at_about_s: 603.7
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p43_03.jpg
     from_words: Together, SpaceX's cash
     seconds: 4.7
@@ -2619,6 +3241,7 @@ scenes:
       at_about_s: 608.9
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_ksc_20200515_ph_kls01_0122.jpg
     from_words: by about as
     seconds: 2.5
@@ -2629,6 +3252,22 @@ scenes:
       at_about_s: 610.9
       place: left third
     credit: 'Photo: NASA, May 2020'
+    layout: chart
+    graphic:
+      title: CASH AND MONEY LENT TO GOVERNMENTS
+      bars:
+      - label: 30 June 2026
+        value: 100.0
+        shown: $100bn
+        claim: c181
+        'on': in just
+        colour: cyan
+      - label: 30 Sept 2026
+        value: 89.9
+        shown: $90bn
+        claim: c180
+        'on': three months
+        colour: yellow
   link_to_next: building against sales
 - paragraph: 44
   scene: p44.1
@@ -2648,6 +3287,7 @@ scenes:
       at_about_s: 615.3
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p44_01.jpg
     from_words: For every dollar
     seconds: 4.2
@@ -2658,6 +3298,7 @@ scenes:
       at_about_s: 619.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p30_04.jpg
     from_words: 2 dollars and
     seconds: 2.6
@@ -2668,6 +3309,7 @@ scenes:
       at_about_s: 622.1
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: rockets and Starlink by comparison
 - paragraph: 44
   scene: p44.2
@@ -2687,6 +3329,7 @@ scenes:
       at_about_s: 624.5
       place: top right
     credit: 'Photo: NASA, February 2026'
+    layout: photo
   - file: visuals/backgrounds/v5r_p05_01.jpg
     from_words: and for Starlink
     seconds: 2.5
@@ -2697,6 +3340,7 @@ scenes:
       at_about_s: 627.1
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p42_02.jpg
     from_words: AI took most
     seconds: 2.4
@@ -2707,6 +3351,28 @@ scenes:
       at_about_s: 628.2
       place: top right
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: BUILDING PER $1 OF SALES, Q3 2026
+      bars:
+      - label: AI
+        value: 2.18
+        shown: $2.18
+        claim: c73
+        'on': AI took
+        colour: yellow
+      - label: Rockets
+        value: 0.91
+        shown: 91¢
+        claim: c159
+        'on': AI took
+        colour: cyan
+      - label: Starlink
+        value: 0.29
+        shown: 29¢
+        claim: c158
+        'on': AI took
+        colour: lime
   link_to_next: not a one-off
 - paragraph: 45
   scene: p45.1
@@ -2726,6 +3392,7 @@ scenes:
       at_about_s: 632.3
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_ksc_20201206_ph_kls01_0004.jpg
     from_words: sales almost doubled
     seconds: 4.5
@@ -2736,6 +3403,23 @@ scenes:
       at_about_s: 636.7
       place: bottom left
     credit: 'Photo: NASA, December 2020'
+    layout: chart
+    graphic:
+      title: SALES, JAN TO SEPT
+      max: 48.1
+      bars:
+      - label: '2025'
+        value: 13.7
+        shown: $13.7bn
+        claim: c99
+        'on': year earlier
+        colour: cyan
+      - label: '2026'
+        value: 27.1
+        shown: $27.1bn
+        claim: c98
+        'on': 27.1 billion
+        colour: yellow
   - file: visuals/backgrounds/v5p_p45_02.jpg
     from_words: Spending on building
     seconds: 4.6
@@ -2746,6 +3430,23 @@ scenes:
       at_about_s: 640.4
       place: top right
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: BUILDING, JAN TO SEPT
+      max: 48.1
+      bars:
+      - label: '2025'
+        value: 13.8
+        shown: $13.8bn
+        claim: c107
+        'on': building
+        colour: cyan
+      - label: '2026'
+        value: 48.1
+        shown: $48.1bn
+        claim: c106
+        'on': tripled
+        colour: orange
   link_to_next: work already lined up
 - paragraph: 46
   scene: p46.1
@@ -2765,6 +3466,7 @@ scenes:
       at_about_s: 646.1
       place: top right
     credit: 'Photo: NASA, October 2021'
+    layout: photo
   - file: visuals/backgrounds/v5p_p46_01.jpg
     from_words: Customers have signed
     seconds: 3.2
@@ -2778,6 +3480,7 @@ scenes:
       - 0.45
       - 0.55
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_ksc_20211116_ph_egw01_0001.jpg
     from_words: already paid, but
     seconds: 2.3
@@ -2788,6 +3491,7 @@ scenes:
       at_about_s: 651.6
       place: left third
     credit: 'Photo: NASA, November 2021'
+    layout: photo
   link_to_next: how big it grew
 - paragraph: 46
   scene: p46.2
@@ -2807,6 +3511,7 @@ scenes:
       at_about_s: 654.3
       place: top right
     credit: 'Photo: NASA, December 2022'
+    layout: photo
   - file: visuals/archive/nasa_ksc_20230626_ph_fmx01_0087.jpg
     from_words: Nine months later,
     seconds: 2.7
@@ -2817,6 +3522,22 @@ scenes:
       at_about_s: 657.4
       place: bottom left
     credit: 'Photo: NASA, June 2023'
+    layout: chart
+    graphic:
+      title: WORK SIGNED, NOT YET DONE
+      bars:
+      - label: End of 2025
+        value: 28.4
+        shown: $28.4bn
+        claim: c84
+        'on': Nine months later
+        colour: cyan
+      - label: Sept 2026
+        value: 63.0
+        shown: $63bn
+        claim: c83
+        'on': 63 billion
+        colour: yellow
   - file: visuals/archive/nasa_iss074e0719682.jpg
     from_words: SpaceX expects about
     seconds: 4.7
@@ -2827,6 +3548,7 @@ scenes:
       at_about_s: 659.9
       place: top right
     credit: 'Photo: NASA, June 2026'
+    layout: photo
   link_to_next: new orders, including the Moon
 - paragraph: 46
   scene: p46.3
@@ -2849,6 +3571,7 @@ scenes:
       - 0.5
       - 0.45
     credit: 'Photo: NASA, April 2026'
+    layout: photo
   - file: visuals/archive/nasa_acd25_0156_026.jpg
     from_words: on the Moon
     seconds: 1.8
@@ -2859,6 +3582,7 @@ scenes:
       at_about_s: 666.8
       place: bottom left
     credit: 'Photo: NASA, July 2025, wind-tunnel model'
+    layout: photo
   link_to_next: the rocket for it
 - paragraph: 47
   scene: p47.1
@@ -2878,6 +3602,7 @@ scenes:
       at_about_s: 668.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_iss072e220043.jpg
     from_words: reached orbit for
     seconds: 4.2
@@ -2888,6 +3613,7 @@ scenes:
       at_about_s: 672.6
       place: bottom left
     credit: 'Photo: NASA, November 2024'
+    layout: photo
   - file: visuals/backgrounds/v5_p47_02.jpg
     from_words: carrying 26 Starlink
     seconds: 3.7
@@ -2898,6 +3624,7 @@ scenes:
       at_about_s: 674.8
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: new satellites on board
 - paragraph: 47
   scene: p47.2
@@ -2920,6 +3647,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_acd25_0156_012.jpg
     from_words: first mission to
     seconds: 2.4
@@ -2930,6 +3658,7 @@ scenes:
       at_about_s: 682.0
       place: top right
     credit: 'Photo: NASA, July 2025, wind-tunnel model'
+    layout: photo
   link_to_next: plans riding on it
 - paragraph: 48
   scene: p48.1
@@ -2949,6 +3678,7 @@ scenes:
       at_about_s: 684.4
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p48_03.jpg
     from_words: would leave from
     seconds: 6.0
@@ -2959,6 +3689,32 @@ scenes:
       at_about_s: 688.9
       place: top right
     credit: ILLUSTRATION
+    layout: map
+    graphic:
+      title: 'PLANNED: A NEW SPACEPORT'
+      places:
+      - name: Kwajalein Atoll
+        lat: 8.72
+        lon: 167.73
+        note: Falcon 1
+        claim: c06
+        'on': spaceport
+        state: lit
+      - name: Cape Canaveral, Florida
+        lat: 28.46
+        lon: -80.53
+        note: Falcon 9
+        claim: c14
+        'on': spaceport
+        state: lit
+      - name: Louisiana
+        lat: 29.9
+        lon: -92.0
+        note: first launch targeted 2029
+        claim: c91
+        'on': Louisiana
+        state: new
+      view: Gulf coast of the United States, Florida and Louisiana; atoll as a small inset
   link_to_next: and what Starlink gets
 - paragraph: 48
   scene: p48.2
@@ -2978,6 +3734,7 @@ scenes:
       at_about_s: 695.4
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p48_06.jpg
     from_words: and the ground
     seconds: 2.9
@@ -2991,6 +3748,7 @@ scenes:
       - 0.5
       - 0.6
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: the biggest bill
 - paragraph: 49
   scene: p49.1
@@ -3010,6 +3768,7 @@ scenes:
       at_about_s: 701.0
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p49_03.jpg
     from_words: of data centres
     seconds: 5.0
@@ -3020,6 +3779,7 @@ scenes:
       at_about_s: 705.0
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: how AI size is measured
 - paragraph: 49
   scene: p49.2
@@ -3039,6 +3799,7 @@ scenes:
       at_about_s: 708.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p49_10.jpg
     from_words: year, to 1.7
     seconds: 2.7
@@ -3049,6 +3810,7 @@ scenes:
       at_about_s: 710.7
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: renting the equipment
 - paragraph: 49
   scene: p49.3
@@ -3068,6 +3830,7 @@ scenes:
       at_about_s: 715.8
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p49_05.jpg
     from_words: has agreed to
     seconds: 4.5
@@ -3078,6 +3841,7 @@ scenes:
       at_about_s: 719.6
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p49_02.jpg
     from_words: SpaceX will rent
     seconds: 5.2
@@ -3088,6 +3852,7 @@ scenes:
       at_about_s: 724.3
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: two less certain plans
 - paragraph: 49
   scene: p49.4
@@ -3107,6 +3872,7 @@ scenes:
       at_about_s: 730.1
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p49_03.jpg
     from_words: whose first phase
     seconds: 4.2
@@ -3117,6 +3883,25 @@ scenes:
       at_about_s: 735.9
       place: top right
     credit: ILLUSTRATION
+    layout: map
+    graphic:
+      title: TERAFAB, A PLANNED CHIP PLANT
+      places:
+      - name: Grimes County, Texas
+        lat: 30.55
+        lon: -95.99
+        note: first phase over $16.8bn, Texas says
+        claim: c92
+        'on': 16.8 billion
+        state: new
+      - name: Cape Canaveral, Florida
+        lat: 28.46
+        lon: -80.53
+        note: Falcon 9
+        claim: c14
+        'on': Texas
+        state: lit
+      view: southern United States, Texas to Florida
   - file: visuals/backgrounds/v5_musk3.jpg
     from_words: Musk called it
     seconds: 3.5
@@ -3127,6 +3912,7 @@ scenes:
       at_about_s: 738.4
       place: right third
     credit: PAINTED PORTRAIT
+    layout: photo
   link_to_next: what was said about it
 - paragraph: 49
   scene: p49.5
@@ -3146,6 +3932,7 @@ scenes:
       at_about_s: 744.0
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p49_08.jpg
     from_words: The other is
     seconds: 2.8
@@ -3159,6 +3946,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'the other plan: orbit'
 - paragraph: 49
   scene: p49.6
@@ -3178,6 +3966,7 @@ scenes:
       at_about_s: 749.3
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p49_05.jpg
     from_words: deploying our orbital
     seconds: 4.3
@@ -3188,6 +3977,7 @@ scenes:
       at_about_s: 754.6
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: good news in the same filings
 - paragraph: 50
   scene: p50.1
@@ -3207,6 +3997,7 @@ scenes:
       at_about_s: 755.5
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p50_01.jpg
     from_words: Starlink's operating profit
     seconds: 5.7
@@ -3217,6 +4008,7 @@ scenes:
       at_about_s: 761.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p50_01.jpg
     from_words: And in that
     seconds: 4.9
@@ -3227,6 +4019,15 @@ scenes:
       at_about_s: 767.1
       place: bottom left
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      title: AI, JULY TO SEPTEMBER 2026
+      terms:
+      - big: $431m
+        small: operating profit
+        claim: c57
+        'on': operating profit
+        colour: lime
   link_to_next: AI's own quarter
 - paragraph: 50
   scene: p50.2
@@ -3246,6 +4047,7 @@ scenes:
       at_about_s: 771.4
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p51_01.jpg
     from_words: The biggest spender
     seconds: 4.9
@@ -3256,6 +4058,7 @@ scenes:
       at_about_s: 774.1
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: what could go wrong
 - paragraph: 51
   scene: p51.1
@@ -3275,6 +4078,7 @@ scenes:
       at_about_s: 779.6
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p51_02.jpg
     from_words: A single customer
     seconds: 4.4
@@ -3285,6 +4089,16 @@ scenes:
       at_about_s: 783.7
       place: bottom left
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: SALES, JULY TO SEPTEMBER 2026
+      rings:
+      - share: 0.345
+        shown: 34.5%
+        label: from one AI customer
+        claim: c152
+        'on': 34.5 percent
+        colour: yellow
   - file: visuals/backgrounds/v5q_p51_c02.jpg
     from_words: of SpaceX's sales
     seconds: 2.6
@@ -3295,6 +4109,7 @@ scenes:
       at_about_s: 786.3
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: the filing does not name it
 - paragraph: 51
   scene: p51.2
@@ -3314,6 +4129,7 @@ scenes:
       at_about_s: 788.5
       place: left third
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p51_02.jpg
     from_words: But if that
     seconds: 3.0
@@ -3324,6 +4140,16 @@ scenes:
       at_about_s: 793.3
       place: top right
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: IF THAT CUSTOMER LEFT
+      rings:
+      - share: 0.345
+        shown: About a third
+        label: of sales would go with it
+        claim: c165
+        'on': a third
+        colour: yellow
   - file: visuals/backgrounds/v5p_p51_03.jpg
     from_words: of the company's
     seconds: 2.6
@@ -3334,6 +4160,7 @@ scenes:
       at_about_s: 795.8
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: Musk is on the risk list too
 - paragraph: 52
   scene: p52.1
@@ -3353,6 +4180,7 @@ scenes:
       at_about_s: 796.4
       place: left third
     credit: PAINTED PORTRAIT
+    layout: photo
   - file: visuals/backgrounds/v5q_p52_c02.jpg
     from_words: the shares were
     seconds: 2.9
@@ -3363,6 +4191,16 @@ scenes:
       at_about_s: 800.7
       place: top right
     credit: ILLUSTRATION
+    layout: document
+    graphic:
+      title: SpaceX prospectus, June 2026
+      lines:
+      - text: After the share sale
+        claim: c40
+        'on': shares were sold
+      - text: Musk would control the vote
+        claim: c40
+        'on': prospectus
   link_to_next: how much of the vote
 - paragraph: 52
   scene: p52.2
@@ -3382,6 +4220,16 @@ scenes:
       at_about_s: 803.5
       place: top right
     credit: ILLUSTRATION
+    layout: chart
+    graphic:
+      title: VOTES AFTER THE SHARE SALE
+      rings:
+      - share: 0.82
+        shown: 82%
+        label: Musk's, about
+        claim: c40
+        'on': 82 percent
+        colour: yellow
   - file: visuals/backgrounds/v5q_p52_c03.jpg
     from_words: enough to decide
     seconds: 3.0
@@ -3392,6 +4240,7 @@ scenes:
       at_about_s: 807.5
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p52_02.jpg
     from_words: SpaceX names its
     seconds: 3.1
@@ -3402,6 +4251,7 @@ scenes:
       at_about_s: 810.2
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: numbers that are not rising
 - paragraph: 53
   scene: p53.1
@@ -3421,6 +4271,22 @@ scenes:
       at_about_s: 813.8
       place: left third
     credit: 'Photo: NASA, August 2026'
+    layout: chart
+    graphic:
+      title: LAUNCHES, JULY TO SEPTEMBER
+      bars:
+      - label: '2025'
+        value: 44
+        shown: '44'
+        claim: c97
+        'on': Launches fell
+        colour: cyan
+      - label: '2026'
+        value: 35
+        shown: '35'
+        claim: c97
+        'on': '35'
+        colour: orange
   - file: visuals/archive/nasa_ksc_20220421_ph_kls01_0042.jpg
     from_words: quarter of 2026,
     seconds: 2.6
@@ -3431,6 +4297,7 @@ scenes:
       at_about_s: 817.3
       place: top right
     credit: 'Photo: NASA, April 2022'
+    layout: photo
   link_to_next: what Starlink did
 - paragraph: 53
   scene: p53.2
@@ -3450,6 +4317,7 @@ scenes:
       at_about_s: 821.5
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p24_03.jpg
     from_words: but each one
     seconds: 3.6
@@ -3460,6 +4328,7 @@ scenes:
       at_about_s: 823.3
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: a merger that was talked about
 - paragraph: 54
   scene: p54.1
@@ -3479,6 +4348,7 @@ scenes:
       at_about_s: 829.6
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_musk5.jpg
     from_words: the electric-car maker
     seconds: 2.6
@@ -3489,6 +4359,7 @@ scenes:
       at_about_s: 831.9
       place: right third
     credit: PAINTED PORTRAIT
+    layout: photo
   link_to_next: the board's committee
 - paragraph: 54
   scene: p54.2
@@ -3508,6 +4379,7 @@ scenes:
       at_about_s: 833.5
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5s_p54_01.jpg
     from_words: had set up
     seconds: 4.1
@@ -3518,6 +4390,7 @@ scenes:
       at_about_s: 837.2
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: nothing came of it
 - paragraph: 55
   scene: p55.1
@@ -3537,6 +4410,7 @@ scenes:
       at_about_s: 842.0
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5r_p55_02.jpg
     from_words: SpaceX said the
     seconds: 5.7
@@ -3547,6 +4421,7 @@ scenes:
       at_about_s: 845.2
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_ksc_20250226_ph_kwc01_0001.jpg
     from_words: It would carry
     seconds: 2.7
@@ -3557,6 +4432,7 @@ scenes:
       at_about_s: 850.2
       place: left third
     credit: 'Photo: NASA, February 2025'
+    layout: photo
   link_to_next: two open questions
 - paragraph: 56
   scene: p56.1
@@ -3576,6 +4452,7 @@ scenes:
       at_about_s: 855.3
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_iss072e005655.jpg
     from_words: How will the
     seconds: 5.0
@@ -3586,6 +4463,23 @@ scenes:
       at_about_s: 858.2
       place: top right
     credit: 'Photo: NASA, September 2024'
+    layout: sum
+    graphic:
+      title: 'SHARE-SALE MONEY: HOW IS IT SPLIT?'
+      list:
+      - n: 1
+        text: AI
+        claim: c39
+        'on': between AI
+      - n: 2
+        text: Launch
+        claim: c39
+        'on': launch
+      - n: 3
+        text: Satellites
+        claim: c39
+        'on': satellites
+      unknown: '?'
   link_to_next: so who has paid? in order
 - paragraph: 57
   scene: p57.1
@@ -3608,6 +4502,33 @@ scenes:
       - 0.3
       - 0.5
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      kind: who_paid
+      title: WHO HAS PAID FOR SPACEX?
+      payers:
+      - name: Founder
+        when: 2002 on
+        claim: c123, c202
+        state: new
+        'on': founder
+      - name: Private investors
+        when: from August 2002
+        claim: c129
+        state: new
+        'on': private investors
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
+      - name: '?'
+        when: ''
+        state: empty
   - file: visuals/archive/nasa_ksc_20190309_ph_ilw01_0019.jpg
     from_words: Next came NASA,
     seconds: 4.9
@@ -3618,6 +4539,7 @@ scenes:
       at_about_s: 866.8
       place: top right
     credit: 'Photo: NASA, March 2019'
+    layout: photo
   - file: visuals/archive/nasa_iss062e082060.jpg
     from_words: After that came
     seconds: 4.2
@@ -3628,6 +4550,7 @@ scenes:
       at_about_s: 874.5
       place: bottom right
     credit: 'Photo: NASA, March 2020'
+    layout: photo
   link_to_next: then subscribers
 - paragraph: 57
   scene: p57.2
@@ -3647,6 +4570,7 @@ scenes:
       at_about_s: 875.6
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p57_05.jpg
     from_words: from the buyers
     seconds: 3.0
@@ -3660,6 +4584,37 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
+    layout: sum
+    graphic:
+      kind: who_paid
+      title: WHO HAS PAID FOR SPACEX?
+      payers:
+      - name: Founder
+        when: 2002 on
+        claim: c123, c202
+        state: lit
+      - name: Private investors
+        when: from August 2002
+        claim: c129
+        state: lit
+      - name: NASA
+        when: from August 2006
+        claim: c09, c10
+        state: lit
+      - name: Starlink subscribers
+        when: from 2020
+        claim: c18, c21
+        state: lit
+      - name: Share buyers
+        when: June 2026
+        claim: c37, c38
+        state: new
+        'on': its shares
+      - name: Bond buyers
+        when: June 2026
+        claim: c45, c63
+        state: new
+        'on': bonds
   link_to_next: where it goes
 - paragraph: 57
   scene: p57.3
@@ -3679,6 +4634,7 @@ scenes:
       at_about_s: 882.8
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_ksc_20230314_ph_kno07_0013.jpg
     from_words: all that building
     seconds: 5.3
@@ -3689,6 +4645,7 @@ scenes:
       at_about_s: 885.0
       place: left third
     credit: 'Photo: NASA, March 2023'
+    layout: photo
   - file: visuals/archive/nasa_iss072e004110.jpg
     from_words: On our reading
     seconds: 4.8
@@ -3699,6 +4656,25 @@ scenes:
       at_about_s: 892.8
       place: bottom left
     credit: 'Photo: NASA, September 2024'
+    layout: sum
+    graphic:
+      title: OUR READING
+      terms:
+      - big: Cash from the business
+        small: less than the building
+        claim: c76, c71
+        'on': new money
+        colour: yellow
+      - big: New money
+        small: shares and bonds
+        claim: c38, c63
+        'on': paying
+        colour: yellow
+      - big: pays
+        small: the difference
+        claim: c77
+        'on': difference
+        colour: yellow
   link_to_next: three things still to come
 - paragraph: 58
   scene: p58.1
@@ -3718,6 +4694,16 @@ scenes:
       at_about_s: 896.7
       place: top right
     credit: ILLUSTRATION
+    layout: document
+    graphic:
+      title: 'Next: SpaceX quarterly results'
+      lines:
+      - text: Date not yet announced
+        claim: c97
+        'on': not yet announced
+      - text: Is the pile still shrinking?
+        claim: c82
+        'on': pile is still shrinking
   - file: visuals/backgrounds/v5_p37_04.jpg
     from_words: will show whether
     seconds: 3.2
@@ -3728,6 +4714,7 @@ scenes:
       at_about_s: 902.4
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: 'the second: the lock-up'
 - paragraph: 59
   scene: p59.1
@@ -3747,6 +4734,7 @@ scenes:
       at_about_s: 903.3
       place: right third
     credit: PAINTED PORTRAIT
+    layout: photo
   - file: visuals/backgrounds/v5_p59_02.jpg
     from_words: the agreement that
     seconds: 4.4
@@ -3760,6 +4748,7 @@ scenes:
       - 0.6
       - 0.55
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/archive/nasa_nhq202212160005.jpg
     from_words: After that, he
     seconds: 6.0
@@ -3770,6 +4759,25 @@ scenes:
       at_about_s: 915.8
       place: right third
     credit: 'Photo: NASA, December 2022'
+    layout: sum
+    graphic:
+      title: IF MUSK SELLS SHARES
+      terms:
+      - big: Musk's shares
+        small: sold after 12 June 2027
+        claim: c201
+        'on': free to sell
+        colour: yellow
+      - big: The money
+        small: goes to Musk
+        claim: c43
+        'on': go to him
+        colour: yellow
+      - big: Not SpaceX
+        small: ''
+        claim: c43
+        'on': not to SpaceX
+        colour: red
   link_to_next: 'the third: airwaves'
 - paragraph: 60
   scene: p60.1
@@ -3792,6 +4800,7 @@ scenes:
       - 0.7
       - 0.4
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p60_02.jpg
     from_words: airwaves, the radio
     seconds: 2.5
@@ -3805,6 +4814,7 @@ scenes:
       - 0.5
       - 0.4
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5s_p60_01.jpg
     from_words: satellites need to
     seconds: 3.0
@@ -3815,6 +4825,7 @@ scenes:
       at_about_s: 924.9
       place: bottom right
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: paid in shares
 - paragraph: 60
   scene: p60.2
@@ -3834,6 +4845,7 @@ scenes:
       at_about_s: 928.9
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p60_02.jpg
     from_words: Once again, its
     seconds: 3.8
@@ -3844,6 +4856,7 @@ scenes:
       at_about_s: 933.8
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: where every figure comes from
 - paragraph: 61
   scene: p61.1
@@ -3863,6 +4876,7 @@ scenes:
       at_about_s: 936.6
       place: top right
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p54_01.jpg
     from_words: This video is
     seconds: 3.9
@@ -3873,6 +4887,7 @@ scenes:
       at_about_s: 943.2
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5_p61_02.jpg
     from_words: Who do you
     seconds: 3.2
@@ -3883,4 +4898,5 @@ scenes:
       at_about_s: 947.3
       place: bottom left
     credit: ILLUSTRATION
+    layout: photo
   link_to_next: end
