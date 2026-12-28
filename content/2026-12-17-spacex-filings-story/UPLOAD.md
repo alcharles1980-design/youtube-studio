@@ -1,6 +1,6 @@
-# Upload package: SpaceX Spent $19.6 Billion in 3 Months. Who Pays?
+# Upload package: How SpaceX Makes Money in 2026
 
-Draft of 28 Dec 2026 for v5 (script draft 5d). Albert has not yet picked the titles or thumbnails, and there is no film yet.
+Draft of 28 Dec 2026 for v5 (script draft 5d). Pair 1 leads because Albert said "I like masks profit engine" (28 Dec 2026 03:35 ET); that is a preference, not an approval. There is no film yet.
 
 File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, expected 15:40); the v5 file does not exist yet
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
@@ -9,16 +9,16 @@ Why: Yes: the film shows many realistic AI-made scenes of places and events (for
 Category: Education. Audience: not made for kids. Paid promotion: none.
 
 ## Before upload
-- Pair that goes live first: ours, proposed: pair 1 (title A with thumbnail A). Albert picks.
+- Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE), after his words above. His approval of the package is still to come.
 - If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
 - Chapter times: check after the render (WORK/chapters.json), here and in metadata.json.
-- Dated facts read again on upload day against their sources: 74 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results). After new results, "3 months" in title A and "in 2026" in title B must be looked at again.
+- Dated facts read again on upload day against their sources: 74 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results). After new results, "in 2026" in title A and "3 months" in title B must be looked at again.
 - Voice statement: "The narration is a synthetic (AI-made) voice." Do not write "copies no real person" until Albert has answered `channel/RIGHTS.md` question 1.
 - Rights row still open: AI-painted portraits of living people and the picture model used for v5 (Z-Image-Turbo) have no row of their own in `channel/RIGHTS.md`.
 
 ## Title
-A: SpaceX Spent $19.6 Billion in 3 Months. Who Pays?
-B (for the title test): How SpaceX Makes Money in 2026
+A: How SpaceX Makes Money in 2026
+B (for the title test): SpaceX Spent $19.6 Billion in 3 Months. Who Pays?
 Spares: Who Really Pays for Elon Musk's SpaceX? | SpaceX: 3 Failed Launches to a $63 Billion Backlog | SpaceX Builds $2.18 of AI for Every $1 of AI Sales
 
 ## Description (copy everything between the lines)
@@ -72,14 +72,14 @@ spacex, elon musk, starlink, how does spacex make money, how spacex makes money,
 #ElonMusk #SpaceX #Business
 
 ## The three searches this video should win
-1. "how does spacex make money" -> description line 1; title B
+1. "how does spacex make money" -> title A; description line 1
 2. "spacex ipo explained" -> description lines 1 and 2; chapter 6:06
 3. "starlink profit" -> description line 2; chapter 4:17
 
 ## A/B test plan (YouTube Studio > the video > Title or Thumbnail > A/B Testing; desktop; Advanced features needed)
 Test "Title and thumbnail" with these pairs (metadata.json `ab_test`). Start when the video goes public; log the result in packaging.md.
-- Pair 1: title A + thumbnail A "MUSK'S AI BILL". The surprise: how much, and what for.
-- Pair 2: title B + thumbnail B "MUSK'S PROFIT ENGINE". The search: how it earns, with the dish as the answer.
+- Pair 1, the lead, goes up first: title A + thumbnail A "MUSK'S PROFIT ENGINE". The search: how it earns, with the dish as the answer.
+- Pair 2, the test: title B + thumbnail B "MUSK'S AI BILL". The surprise: how much, and what for.
 
 ## Upload-day facts for v5 (written by hand)
 **Use this list, not the generated block below.** `publish_prep.py` prints that the pictures are "drawn (non-realistic)" and that the voice "copies no real person"; the first is false for v5 and the second is not allowed yet (RIGHTS question 1).

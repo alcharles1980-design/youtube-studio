@@ -1,10 +1,10 @@
-PASS  title 49 characters (about 60 show in desktop search)
-PASS  thumbnail A: 1280x720, 1257 KB (needs 1280x720, under 2 MB)
-PASS  thumbnail A "MUSK'S AI BILL" shown with title "SpaceX Spent $19.6 Billion in 3 Months. Who Pays?": no repeat beyond the name, 2-4 words
-PASS  thumbnail B: 1280x720, 1175 KB (needs 1280x720, under 2 MB)
-PASS  thumbnail B "MUSK'S PROFIT ENGINE" shown with title b "How SpaceX Makes Money in 2026": no repeat beyond the name, 2-4 words
-PASS  title B score 100/100
-PASS  title score 98/100 (title.py; aim 85+)
+PASS  title 30 characters (about 60 show in desktop search)
+PASS  thumbnail A: 1280x720, 1161 KB (needs 1280x720, under 2 MB)
+PASS  thumbnail A "MUSK'S PROFIT ENGINE" shown with title "How SpaceX Makes Money in 2026": no repeat beyond the name, 2-4 words
+PASS  thumbnail B: 1280x720, 1257 KB (needs 1280x720, under 2 MB)
+PASS  thumbnail B "MUSK'S AI BILL" shown with title b "SpaceX Spent $19.6 Billion in 3 Months. Who Pays?": no repeat beyond the name, 2-4 words
+PASS  title B score 98/100
+PASS  title score 100/100 (title.py; aim 85+)
 PASS  description opening: 281 characters before "...more"
 PASS  description has "Not investment advice"
 PASS  description has "synthetic voice"

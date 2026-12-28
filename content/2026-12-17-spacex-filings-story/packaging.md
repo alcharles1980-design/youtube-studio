@@ -2,6 +2,8 @@
 
 Draft of 28 Dec 2026 (packager). Nothing here is approved by Albert yet.
 
+**Albert's preference, 28 Dec 2026 03:35 ET (voice-to-text), on the two thumbnails:** "I like masks profit engine". Read as MUSK'S PROFIT ENGINE. So that pair is now A, the lead, and MUSK'S AI BILL is B, the test. He saw them with the letters the other way round ("V5 thumbnail B.png" was PROFIT ENGINE). This is not an approval of the title, the thumbnails or the description.
+
 ## 1. Evidence (research/topics/2026-12-17_video3, search of 17 Dec 2026)
 | Rival video (link) | Views | Outlier (x channel median) | Title formula |
 |---|---|---|---|
@@ -17,14 +19,14 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 ## 2. Title candidates (title.py, 28 Dec 2026, scored alone)
 | # | Candidate | Score | Notes |
 |---|---|---|---|
-| A | SpaceX Spent $19.6 Billion in 3 Months. Who Pays? | 98 (100 with its thumbnail) | c71, spoken in the first sentence. "Spent" is money spent on building, not every cost. The film ends by answering "who pays" (p57) |
-| B | How SpaceX Makes Money in 2026 | 100 | the search phrase; answered in chapters 3 to 5 |
+| B | SpaceX Spent $19.6 Billion in 3 Months. Who Pays? | 98 (100 with its thumbnail) | c71, spoken in the first sentence. "Spent" is money spent on building, not every cost. The film ends by answering "who pays" (p57) |
+| A | How SpaceX Makes Money in 2026 | 100 | the search phrase; answered in chapters 3 to 5 |
 | spare 1 | Who Really Pays for Elon Musk's SpaceX? | 94 | the film's main question; no number |
 | spare 2 | SpaceX: 3 Failed Launches to a $63 Billion Backlog | 94 | c03 to c05, c83; both ends of the story |
 | spare 3 | SpaceX Builds $2.18 of AI for Every $1 of AI Sales | 94 | c73, our arithmetic, one quarter only, so it dates fastest |
 | not used | The SpaceX IPO Explained Like You're 5 | 100 | see below |
 | not used | The ENTIRE History of SpaceX in 16 Minutes | 98 | CEOzoned has this title (nothing copied); the film is the money story, not the whole history |
-| not used | How Elon Musk's SpaceX Makes Money in 2026 | 94 | B without the name is shorter; the name is on the thumbnail |
+| not used | How Elon Musk's SpaceX Makes Money in 2026 | 94 | A without the name is shorter; the name is on the thumbnail |
 | not used | How Elon Musk's SpaceX Spent $19.6 Billion in 3 Months | 94 | makes Musk the one who spent it (outline M21) |
 | not used | Elon Musk's SpaceX Is $10 Billion Short. Who Pays? | 98 | misleads: the gap is one quarter's, with about $90 billion still in hand |
 
@@ -35,11 +37,12 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 ## 3. Thumbnails
 | | Words | Shown with / lint | Picture | File |
 |---|---|---|---|---|
-| A | MUSK'S / AI BILL | title A, no repeat | painted Musk v5_musk4 (p52.1), data-centre racks v5r_p05_03 (p05.2) | thumbnail/thumbnail.png |
-| B | MUSK'S / PROFIT ENGINE | title B, no repeat | painted Musk v5_musk5 (p54.1), satellite dish v5_p04_02 (p04.1) | thumbnail/thumbnail-b.png |
-- True to the film: A, "The biggest bill, though, is for AI" (p49) and "AI took most of the building money" (p44). B, "Only Starlink was paying its own running costs" (p40, nine months of 2026).
+| B, the test | MUSK'S / AI BILL | title B, no repeat | painted Musk v5_musk4 (p52.1), data-centre racks v5r_p05_03 (p05.2) | thumbnail/thumbnail-b.png |
+| A, the lead | MUSK'S / PROFIT ENGINE | title A, no repeat | painted Musk v5_musk5 (p54.1), satellite dish v5_p04_02 (p04.1) | thumbnail/thumbnail.png |
+- True to the film: B, "The biggest bill, though, is for AI" (p49) and "AI took most of the building money" (p44). A, "Only Starlink was paying its own running costs" (p40, nine months of 2026).
 - No dollar figure beside Musk's name: the money is SpaceX's.
 - **Rule clash, his later words followed:** PACKAGING section 2, RULES R6 and the status.md box ask for a drawn caricature, the cartoon Analyst and the white layout with a yellow bar. V5_NOTES.md (21, 23 and 27 Dec) asks for realistic, not cartoon, no repeated white, yellow and red card, and approved the painted Musk style. So: paintings, realistic pictures, no Analyst, no card, no logo of anyone's, ours included.
+- The lead was polished after he saw it: a larger headline and a slightly smaller dish; same words, portrait and colours. The version he saw: thumbnail/seen/profit_engine_seen_by_albert_2026-12-28.png.
 - Made locally with Pillow and OpenCV, $0. Rebuild: SPACEX_V5_PICS=<backgrounds folder> python3 thumbnail/make_thumbnail.py (and _b).
 - Checked at 320 px: [x] words readable [x] Musk recognisable [x] nothing that matters under the timestamp [x] no lettering in the pictures
 
