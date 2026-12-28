@@ -4,7 +4,7 @@ WARN  CLAIMS: 8 amount(s) written in words have no row. The check cannot tell a 
 WARN  QUOTE-GROUND (advisory for this video): 9 finding(s), first: quotation in spec.py paragraph 8 quote card is not word for word in any saved source: "THOUGHT TO BE A FUEL LEAK" (python3 pipeline/qa/quote_ground.py content/2026-12-17-spacex-filings-story)
 WARN  EVIDENCE (advisory for this video): 21 finding(s), first: research/sources/apollo-2026-02-25-10k-excerpt.txt has no recorded sha256 (1 row(s), first c171): --stamp it when the so (python3 pipeline/qa/evidence_check.py content/2026-12-17-spacex-filings-story)
 WARN  NAMES: 22 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
-WARN  REVIEWED-VERSION: 2026-12-21_fact_review_draft4_r18.md read script f5277baf9362, but the script now is 633002fc08fc: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+WARN  REVIEWED-VERSION: 2026-12-21_fact_review_draft4_r18.md read script f5277baf9362, but the script now is 559b1b4f4786: the latest draft has no fact review (a fresh fact-checker, then a new review file)
 WARN  LEDGER-CHANGED: 86 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob 84113694cb7e152617daca2dc9685b151807bc58): the fact-checker re-opens c02, c05, c06, c10, c16, c18, c26, c27, c29, c31, c34, c35, c37, c38, c39, c40, c41, c44, c45, c47, c48, c50, c51, c57, c63, c66, c68, c72, c73, c76, c78, c82, c83, c84, c86, c87, c89, c91, c92, c94, c95, c97, c98, c99, c119,
 0 FAIL, 6 WARN  (stage: script)
 == note_screen
@@ -22,7 +22,7 @@ WARN  QUOTE-GROUND: c97 value 35 is not written in its own quote: "Grew our cust
 WARN  QUOTE-GROUND: c141 value 1,250,000,000 is not written in its own quote: "in May 2026, we entered into Cloud Services Agreements with Anthropic PBC (“Anth"
 QUOTE-GROUND: 0 FAIL, 9 WARN
 == tells
-sentences 176, words 2503, mean 14.2, sd 6.2, short(<=5) 12, long(>=25) 7
+sentences 176, words 2504, mean 14.2, sd 6.2, short(<=5) 12, long(>=25) 7
 questions: 8
 
 PHRASE HITS
@@ -50,7 +50,6 @@ NOT-X-BUT-Y / FRAGMENT FLOURISHES
    Not every number is going up, either. Launches fell to 35 in the third quarter of 2026, from 44 a year earlier.
 
 R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
-   Huge plans ride on it, though.
 
 FILLER / LABELS (F2, F3)
 
@@ -209,7 +208,7 @@ FIX-QUOTES: PASS: 121 changed sentence(s) since the reviewed script, 0 without a
 - removed:   - "Further out, SpaceX wants to put AI computers on satellites in orbit." <- narration or our reading, with no figure, date, name or quote of its own
 - added:   - "Growth is what the prospectus said the money was for." <- c39 (SpaceX 424B4, Use of Proceeds: "We intend to use the net proceeds from this offering to fund our growth strategy, including the expa
 - added:   - "How will the share-sale money be split between AI, launch and satellites?" <- c39 (SpaceX 424B4, Use of Proceeds: "We intend to use the net proceeds from this offering to fund our growth strategy
-- added:   - "Huge plans ride on it, though." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Huge plans are riding on it, though." <- narration or our reading, with no figure, date, name or quote of its own
 - removed:   - "If it ran its full course, that would be about 15 billion dollars a year." <- c174 (ours: c141 * 12, = 15000000000)
 - removed:   - "If that one customer left, about a third of the company's sales would go with it." <- c165 (ours: c152, = 34.5)
 - removed:   - "In 2019, SpaceX began launching cargo of its own, the first Starlink satellites, which beam internet down from space." <- c18 (SpaceX 424B4, Prospectus Summary: "Within three years of our first s
