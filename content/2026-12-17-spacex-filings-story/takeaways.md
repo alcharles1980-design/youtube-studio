@@ -1,0 +1,13 @@
+# What a viewer can repeat after this video (V5_NOTES point 11; script draft 5a, 27 Dec 2026)
+
+Each line is said the way a viewer might tell a friend. "Taught in" = the paragraphs that teach it (p0 to p61); "rests on" = rows of claims.yaml.
+
+1. **SpaceX has been paid for by one group after another.** First Musk and private investors, then NASA, then Starlink's customers, and since June 2026 the people who bought its shares and bonds. Taught in p7, p9, p24, p35, p37; summed up in p57. Rests on c123, c129, c09, c10, c21, c38, c45.
+2. **NASA paid step by step, and SpaceX still put in over half.** The 278 million dollar deal of 2006 paid out as each milestone was completed; it took four tries to reach orbit. Taught in p9 to p14. Rests on c10, c11, c124, c125, c03 to c06.
+3. **Landing a rocket matters because you can fly it again.** First landing in December 2015, one first stage reflown 34 times, and SpaceX says that cut the cost of reaching space sharply. Taught in p20, p21. Rests on c16, c191. (The cost line was missing; added in draft 5a.)
+4. **By 2025 SpaceX was an internet company with its own rockets.** Starlink's profit, 4.4 billion dollars, was more than all the rocket business's sales. Taught in p25 to p29. Rests on c29, c27.
+5. **A company can sell more and still lose money.** Sales grew about 34 percent a year, yet 2025 ended in a net loss of about 4.9 billion dollars. The AI business's loss alone was bigger than Starlink's whole profit. A net loss means all the costs came to more than everything earned; a bond is a debt; cash is not the same as profit. Taught in p33, p34, p37, p42. Rests on c112, c26, c188, c189, c121, c45, c151. (Net loss and debt were not explained before; added in draft 5a.)
+6. **The money is going into AI faster than the business makes it.** In one quarter SpaceX spent 19.6 billion dollars on building against 9.6 billion of cash from its operations, and about 2 dollars 18 cents on AI building for every dollar of AI sales. The gap came out of the share-sale money. Taught in p42 to p45. Rests on c71, c76, c122, c73, c82.
+7. **Good news, risks and dates to watch.** The AI business made its first quarterly operating profit, but one unnamed customer was 34.5 percent of sales, and Musk holds about 82 percent of the votes. Watch the next results, 12 June 2027 (his shares can be sold) and the airwaves purchases in 2027. Taught in p50 to p53, p58 to p60. Rests on c57, c152, c165, c40, c164, c43, c95, c143.
+
+**The future plans, and what is only a plan:** the Louisiana spaceport (p48, c91), Terafab, which SpaceX's own prospectus says may not succeed (p49, c92, c190), and AI satellites from 2028 at the earliest (p49, c90).
