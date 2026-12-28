@@ -85,3 +85,4 @@ date,area,event,real,findings,source,sha
 2026-12-27,cloud-gate,review,0,,docs/reviews/core_attack6b.md,631d570cda0f7eced489908bc652b3174e9bbf37d8b38400f543b6ac69967af9
 2026-12-28,pictures,review,2,F1;F2,docs/reviews/v5tools_review1.md,3945f3614afce16356becc788cd51afaa4565e8c03fbefddbfcc0436bf7cf0d9
 2026-12-28,pictures,review,2,v5scenecheck_review1#1;v5scenecheck_review1#2,docs/reviews/v5scenecheck_review1.md,f67bb7b33403be0d9397d4baf8a42dd8e6de4beda1b9e5efd6adc91ba2cdedc1
+2026-12-28,pictures,review,3,v5scenecheck_review2#1;v5scenecheck_review2#2;v5scenecheck_review2#3,docs/reviews/v5scenecheck_review2.md,19d797d7a406957ca407adb33414b420cd2ae32ccbe64010f4f6b82309ee6fad
