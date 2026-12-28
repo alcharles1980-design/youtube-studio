@@ -72,5 +72,5 @@ if any(r.get('takes') for r in rows):   # word times of every take, on the GPU, 
             o=asr({'raw':y,'sampling_rate':16000},return_timestamps='word',**({'chunk_length_s':30} if len(y)>30*16000 else {}))
             W[os.path.basename(f)[:-4]]=[[c['text'],c['timestamp'][0],c['timestamp'][1] or len(y)/16000,None] for c in o['chunks']]
         json.dump(W,open('words.json','w'))
-        upload_file(path_or_fileobj='words.json',path_in_repo=f'{PFX}/words.json',repo_id=R,repo_type='dataset'); print('WORDS',len(W))
+        safe_upload(lambda: upload_file(path_or_fileobj='words.json',path_in_repo=f'{PFX}/words.json',repo_id=R,repo_type='dataset'),'word times'); print('WORDS',len(W))
     except Exception as e: print('WORDS not written:',type(e).__name__,str(e)[:300])
