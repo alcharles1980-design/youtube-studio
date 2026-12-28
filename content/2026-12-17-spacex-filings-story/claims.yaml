@@ -1588,7 +1588,7 @@ claims:
   saved: research/sources/nasa-sp-2014-617-cots.txt
   note: 'No primary source we hold gives the amount of Musk''s own money or its date (the prospectus says nothing on early funding). Say "his own money and private investors", never a figure.'
 - id: c202
-  fact: By 24 July 2003, before any NASA agreement, Musk had put considerable amounts of his own money into SpaceX, as said in a joint House and Senate hearing.
+  fact: 'By 24 July 2003, before any NASA agreement, Musk had put considerable amounts of his own money into "a space venture", said in a joint House and Senate hearing where he appeared as SpaceX''s founder.'
   says: ["some of it Musk's own"]
   used_in: [script]
   as_of: '2003-07-24'
