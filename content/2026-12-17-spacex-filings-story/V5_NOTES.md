@@ -60,3 +60,10 @@ The motion that "distorts every image, almost gives it kind of double vision fee
 
 ## Derived
 17. The voice of the whole video is version A as the engine makes it: no equaliser, compressor, stretching, echo, added noise or breath muting. Only joining the chosen takes and one constant volume. A breath that stands out right before a word is solved with another take, not by processing.
+
+## Albert, 28 Dec 2026 01:39 ET and 01:59 ET (verbatim)
+"As for questions 1,2,3 Yes to all" (carry on to the full render without his verdict; up to two more picture reviews; up to $13 only if needed).
+"All are good of her" (the four painted Shotwell portraits 4 to 7, v5_handoff/shotwell_round2.jpg)
+
+## Derived
+18. Shotwell's portraits 4 to 7 are approved. One where the script names her, another only if she comes back; each once.

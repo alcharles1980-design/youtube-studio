@@ -3,7 +3,7 @@
   "run_limit_usd": 3,
   "video_budget_usd": 7.5,
   "video_budgets": {
-    "2026-12-17-spacex-filings-story": {"usd": 11, "date": "27 Dec 2026", "source": "Albert, 27 Dec 2026 23:41 ET, \"Yes for both\" to raising this video's budget from $7.50 to $11, this video only (memory/DECISIONS.md)"}
+    "2026-12-17-spacex-filings-story": {"usd": 13, "date": "28 Dec 2026", "source": "Albert, 28 Dec 2026 01:39 ET, \"As for questions 1,2,3 Yes to all\": up to $13 for this video only, only if needed (was $11, 27 Dec) (memory/DECISIONS.md)"}
   },
   "month_budget_usd": 40,
   "test_month_budget_usd": 30,
