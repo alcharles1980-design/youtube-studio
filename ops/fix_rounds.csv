@@ -86,3 +86,4 @@ date,area,event,real,findings,source,sha
 2026-12-28,cloud-gate,review,2,R1,docs/reviews/ci-image_review.md,84a5fdeced14abb3ede9a329c76863f34f936f0c505723b36e471477e3364754
 2026-12-28,cloud-gate,review,0,,docs/reviews/ci-image_review2.md,efca63616483c0875825c308a802f8efd9726fa49e6d7e92db0fef71aa6db400
 2026-12-28,review-gates,review,0,,docs/reviews/ci-image-v2_review.md,16c21bddb8f7b2171e7058e0cb16af42699719b99c372a80f89b51c637ae6138
+2026-12-28,review-gates,review,0,,docs/reviews/ci-image-v3_review.md,4240e91ed903771642b75d4f84ec9bf36fb28262ffa0439bba89907209142994
