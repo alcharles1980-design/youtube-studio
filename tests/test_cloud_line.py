@@ -772,38 +772,6 @@ def test_only_a_test_file_is_taken_by_tests():
         expect(cc.plan('tests', ['tests/test_a.py'], W.sha)[2] == dict(files=['tests/test_a.py']), 'a test file is taken')
 
 
-def part_a_worst(h, price): return sum(j['timeout'] / 60 * price for j in h.jobs if not j['spec']['check'].startswith('repeat') and j['stage'] == 'RUNNING')
-
-
-def with_second(point, second, price=0.0005, after=0):
-    """the gate, and a second command of the same commit that runs when the gate has read the jobs and bought `after` of them"""
-    h = W.reset(); h.price = price; ran = []; said = []
-    def other(*a):
-        if ran or len(h.jobs) < after: return
-        ran.append(1); said.append(W.run(cc, *second)[1])
-    if point == 'get_token':      # asked in buy() before the lock is taken
-        real = sys.modules['huggingface_hub'].get_token
-        sys.modules['huggingface_hub'].get_token = lambda: (other(), real())[1]
-    else: h.hook[point] = other
-    code, out = W.gate(); expect(ran, f'the second command never ran ({point})')
-    return h, out + said[0] if said else out
-
-
-def test_two_commands_of_one_commit_keep_to_the_cap_together():
-    for second, price in ((('suite', '--timeout', '5400'), 0.0005), (('suite', '--shards', '13'), 0.0005), (('suite',), 0.0007)):
-        for point, after in (('list_jobs_hardware', 0), ('get_token', 1)):
-            h, out = with_second(point, second, price, after)
-            expect(part_a_worst(h, price) <= cc.JOB_CAP_USD + 1e-9, f'{second} {price} {point}: ${part_a_worst(h, price):.4f} out')
-            expect('not bought' in out or 'REFUSED' in out, f'{second} {price} {point}: nothing says why: {out}')
-
-
-def test_a_job_read_as_over_does_not_hold_the_cap_though_its_record_is_behind():
-    """no commit sticks: the sum made again under the lock leaves out every job this run read as over"""
-    h = W.reset(); W.run(cc, 'suite', '--timeout', '5400'); h.finish_all('setup'); n = len(h.jobs)      # $0.405 of records, none of them a slot of the gate
-    with fx.patched(cc, book=lambda *a: None): code, out = W.gate()
-    expect(len(h.jobs) - n == 11 and 'not bought' not in out, f'{code} {len(h.jobs) - n} {out}')
-
-
 def test_a_launch_that_was_lost_and_abandoned_does_not_count_against_the_cap():
     """an abandoned launch is over; it is not one of the jobs still out"""
     h = W.reset(); args = ('suite', '--shards', '4', '--timeout', '14400')

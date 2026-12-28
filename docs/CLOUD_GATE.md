@@ -43,7 +43,7 @@ One **slot** is one job spec. A slot's state is the first of these that any of i
 - **Paid-job record** per job (`pipeline/paidjob.py`): its cost, its reds, the accepted-lost word. `cloud_checks.py suite | tests | pictures` use these only, and the same engine.
 
 ## Money
-- A price is asked, and the $0.50 limit applied, only when a job is about to be bought: the hub's own price list (no fallback). The limit counts what is bought now plus the worst case of the same part's jobs still running (red or not), unreadable or pending.
+- A price is asked, and the $0.50 limit applied, only when a job is about to be bought: the hub's own price list (no fallback). The limit counts what is bought now plus the worst case of the same part's jobs still running (red or not), unreadable or pending. Two commands of one commit started at the same moment can together pass the $0.50 cap, because each counts only the jobs it saw (shown: $0.585); the run limit and the month guards still hold.
 - A job's time limit in seconds: an unsplit suite 5400, every job of a split suite 2700, tests 1200, pictures 3600, repeat 3600. Its ESTIMATE row assumes 60, 18, 4, 20 and 8 minutes (never more than the limit); its worst case is the price times the whole limit, to 4 decimals.
 - Each command reads every job first, buys once, then only polls. Under the paid-job lock the slot's jobs are listed again before it buys.
 - One machine at a time per commit. Two machines within the hub's listing lag can each buy a slot (cents).

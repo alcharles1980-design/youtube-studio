@@ -527,15 +527,14 @@ def launch(api, sha, branch, url, source, slots, seen, again, red, gate=False):
         live = [j for s in slots if s['label'] == label for j in seen[s['check']].jobs if j.hub in ('running', 'unknown') or j.state == 'PENDING']      # still out, whatever its state is called: a red one too
         if any(not j.rec for j in live): out.append(f'part {label}: nothing was bought: a job that is still out has no run record here yet (its cost cannot be counted); run the same command again'); continue
         total = sum(price[s['check']] * s['timeout'] / 60 for s in mine) + sum(j.rec['worst'] for j in live)
-        out_of_it = {j.tag for x in seen.values() for j in x.jobs} - {j.tag for j in live}      # read as over: buy() does not count one of these, whatever its record still says
         if total > JOB_CAP_USD + 1e-9: out.append(f'part {label}: REFUSED, nothing was bought: worst case ${total:.2f} of {len(mine)} new and {len(live)} unfinished jobs is over the ${JOB_CAP_USD:.2f} a check may cost'); continue
         for s in mine:
-            try: out += buy(api, sha, branch, url, source, s, seen[s['check']], round(price[s['check']] * 60, 5), gate, out_of_it)
+            try: out += buy(api, sha, branch, url, source, s, seen[s['check']], round(price[s['check']] * 60, 5), gate)
             except (Exception, paidjob.Stop) as e: out.append(f"{s['check']}: not bought: {why_of(e)[:400]}")
     return out
 
 
-def buy(api, sha, branch, url, source, slot, obs, price_h, gate, over):
+def buy(api, sha, branch, url, source, slot, obs, price_h, gate):
     from huggingface_hub import get_token
     token = get_token()
     if not token: raise NoVerdict('no Hugging Face token on this machine')
@@ -547,11 +546,6 @@ def buy(api, sha, branch, url, source, slot, obs, price_h, gate, over):
     with paidjob.locked():      # held until start() returns: of two machines' processes only one buys
         known, faults = jobs_known(api, slot)
         if faults or set(known) != {j.tag for j in obs.jobs}: return [f"{slot['check']}: not bought: {faults[0] if faults else 'its jobs changed since they were read'}"]
-        of = f'{sha[:12]}:'      # the cap again, under the lock: another command of this commit may have bought since the sum in launch() was made
-        out = [r['worst'] for r in paidjob.records(KIND, slot['video']) if r['state'] == 'open' and r.get('stage') not in paidjob.TERMINAL and r['tag'] not in over
-               and r['items'][0].startswith(of) and r['items'][0].startswith(of + 'repeat-') == (slot['label'] == 'd')]
-        total = price_h * slot['timeout'] / 3600 + sum(out)
-        if total > JOB_CAP_USD + 1e-9: return [f"{slot['check']}: not bought: worst case ${total:.2f} with the {len(out)} unfinished jobs of part {slot['label']} is over the ${JOB_CAP_USD:.2f} a check may cost; run the same command again"]
         rec = paidjob.start(api, create=create, prepare=lambda tag: api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True), again=obs.state == 'BROKEN', block_done=True,
                             **common_of(slot, sha, price_h))
     if rec['adopted']: return [f"{slot['check']}: not bought: run {rec['tag']} is still open ({rec.get('stage')}): python3 pipeline/paidjob.py reconcile"]

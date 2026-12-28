@@ -32,7 +32,7 @@ In the job a test file is green only if what it defines was really entered (`run
 ## The suite in shards
 - One shard logic, CI's. Job 1 runs CI's other steps (adapter check, skill lint, hooks self-test, secret scan). Then one job per CI shard (`SHARDS` in validate.yml, today 7, so 8 jobs): each runs CI's own step at the commit, `CHECK_REPO_SHARD="$SHARD/$SHARDS" ... bash scripts/repo_ci.sh`, so job i+1 runs the files of CI's `shard (i)` (`scripts/ci_shards.py`). `--shards N` (N >= 4) splits the tests into N-1 instead. A commit whose workflow has no sharded step needs `--shards 1`.
 - PASS only if every job passed AND every `tests/test_*.py` of the commit ran in exactly one job, judged by `ci_shards.verify` from what each `check_repo.py` says it ran. A missing shard or file is NO VERDICT, never a pass. 
-- One record, ESTIMATE row and ACTUAL row per job. The worst case of the jobs bought, with those still out, must be under $0.50 (8 jobs x 45 min: $0.18).
+- One record, ESTIMATE row and ACTUAL row per job. The worst case of the jobs bought, with those still out, must be under $0.50 (8 jobs x 45 min: $0.18). Two commands of one commit started at the same moment can together pass the $0.50 cap, because each counts only the jobs it saw (shown: $0.585); the run limit and the month guards still hold.
 - The longest single test file sets the floor (about 9 min plus setup); more shards do not go below it.
 - Python packages are whatever the requirements files resolve to that day.
 
