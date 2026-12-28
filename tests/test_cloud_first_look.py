@@ -163,6 +163,21 @@ def test_a_silent_step_of_the_job_prints_a_line():
     assert "os.environ.get('YS_TAIL_SILENT') or 28)" in (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text(), '28 s plus the 2 s poll: at least a line every 30 s'
 
 
+def test_watching_waits_out_the_same_hub_outage_as_before():
+    """review first-look F1: asked every 30 s instead of 60, the five tries were used up after 166 s of outage; without a watcher the wait lives through 280 s"""
+    def lives(outage, watch):
+        clock = [0.0]
+        def resolve(api, rec):
+            if 900 <= clock[0] < 900 + outage: raise ConnectionError('hub down')
+            return dict(rec, state='closed', stage='COMPLETED') if clock[0] > 2000 else rec
+        with Patched((CT, '_sleep', lambda s: clock.__setitem__(0, clock[0] + s)), (paidjob, 'resolve', resolve), (CT.C, '_hub_error', lambda e: isinstance(e, ConnectionError))), contextlib.redirect_stdout(io.StringIO()):
+            try: return CT.wait(None, dict(tag='t', job_id='j', state='open', stage='RUNNING'), 5000, watch=watch)['state'] == 'closed'
+            except ConnectionError: return False
+    for outage in (120, 200, 280):
+        assert lives(outage, None) and lives(outage, lambda rec, waited: None), f'{outage} s: without a watcher {lives(outage, None)}, with one {lives(outage, lambda rec, waited: None)}'
+    assert not lives(2000, lambda rec, waited: None), 'a hub that stays away still ends the wait'
+
+
 if __name__ == '__main__':
     fails = []
     for n, f in sorted((n, f) for n, f in globals().items() if n.startswith('test_') and callable(f)):

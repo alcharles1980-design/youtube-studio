@@ -225,6 +225,7 @@ def wait(api, rec, limit, watch=None):
         if rec['state'] != 'open' or rec.get('stage') in paidjob.TERMINAL: return rec
         if watch: watch(rec, waited)
         if waited > limit: raise TailFailed(f"job {rec['job_id']} of run {rec['tag']} is still {rec.get('stage')} after {waited // 60} min. It stays open; run the same command again to go on waiting, or: python3 pipeline/paidjob.py abandon {rec['tag']}")
+        if watch and fails: gap = 60      # a failing hub is asked at the old pace: five tries last five minutes, not two and a half
         _sleep(gap); waited += gap; gap = min(30 if watch else 60, gap * 2)
 
 
