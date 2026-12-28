@@ -152,15 +152,19 @@ def measure(video):
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock
     heavylock.acquire('scene_check film')      # Q12: it decodes a whole video
     with tempfile.TemporaryDirectory() as d:
-        graph = (f"[0:v]split[a][b];[a]scale=160:90,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file={d}/y.txt[o1];"
-                 f"[b]select='gt(scene,{CUT_SCORE})',metadata=print:file={d}/c.txt[o2]")
-        r = subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-i', str(video), '-filter_complex', graph, '-map', '[o1]', '-f', 'null', '-', '-map', '[o2]', '-f', 'null', '-'], capture_output=True, text=True)
+        # Every frame goes through one chain and out: newer ffmpeg versions fail an output that gets no frame (a film with no hard cut), so the cut limit is applied here, not in the filter.
+        graph = (f"select='gte(scene,0)',metadata=print:key=lavfi.scene_score:file={d}/c.txt,"
+                 f"scale=160:90,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file={d}/y.txt")
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-i', str(video), '-map', '0:v:0', '-vf', graph, '-f', 'null', '-'], capture_output=True, text=True)
         if r.returncode: raise RuntimeError(f'ffmpeg failed on {video}: {r.stderr.strip()[-200:]}')
-        y = pathlib.Path(d, 'y.txt').read_text(); c = pathlib.Path(d, 'c.txt').read_text() if pathlib.Path(d, 'c.txt').exists() else ''
+        y = pathlib.Path(d, 'y.txt').read_text(); c = pathlib.Path(d, 'c.txt').read_text()
     times = lambda text: [float(x) for x in re.findall(r'pts_time:([0-9.]+)', text)]
     luma = list(zip(times(y), (float(x) for x in re.findall(r'YAVG=([0-9.]+)', y))))
     if len(luma) < 2: raise RuntimeError(f'no frames were read from {video}')
-    return luma[-1][0] + (luma[-1][0] - luma[-2][0]), times(c), flashes(luma)
+    scores = [float(x) for x in re.findall(r'scene_score=([0-9.]+)', c)]
+    if len(scores) != len(luma): raise RuntimeError(f'{len(scores)} cut scores for {len(luma)} frames in {video}')
+    cuts = [t for t, x in zip(times(c), scores) if x > CUT_SCORE]
+    return luma[-1][0] + (luma[-1][0] - luma[-2][0]), cuts, flashes(luma)
 
 
 def film_report(duration, cuts, flash):
