@@ -1,24 +1,24 @@
-# Explaining graphics over the pictures, keyed by "scene.picture" of SCENES.yaml. Figures and words come from the script
+# Explaining graphics over the pictures, keyed by "scene.picture" of SCENES.yaml. Labels are the fact-checker's (GRAPHIC_FACTS.md, 28 Dec). Figures and words come from the script
 # and claims.yaml (checked by v5/check_words.py: every number here must be in one of them). NOT yet read by the fact check.
 # bars item: [label, value, shown, colour]; line item: [when, what, state on|ok|x|""]; sum item: [big, small, colour]
 p00.3.0: {mode: bars, title: "JULY TO SEPTEMBER 2026", "on": "14.6 billion", items: [["Spent on building", 19.6, "$19.6bn", yellow], ["Sales", 14.6, "$14.6bn", cyan]]}
-p01.1.2: {mode: line, title: "THE FIRST LAUNCH", items: [["March 2006", "lift-off", "on"], ["30 seconds", "failed", x]]}
-p05.1.1: {mode: share, title: "SALES, JULY TO SEPTEMBER 2026", share: 0.125, big: "1 in 8", sub: "dollars from rockets", col: yellow}
+p01.1.2: {mode: line, title: "THE FIRST LAUNCH", items: [["Lift-off", "March 2006", "on"], ["About 30 seconds", "failed", x]]}
+p05.1.1: {mode: share, title: "SALES, JULY TO SEPTEMBER 2026", share: 0.121, big: "1 in 8", sub: "dollars from rockets, about", col: yellow}
 p05.2.0: {mode: share, title: "SALES, JULY TO SEPTEMBER 2026", share: 0.36, big: "36%", sub: "Starlink", col: cyan, "on": "a third"}
 p06.1.0: {mode: line, title: "THE FIRST YEARS", items: [["March 2002", "incorporated", "on"], ["March 2006", "first launch", ""], ["August 2006", "NASA agreement", ""]]}
 p07.2.0: {mode: line, title: "PRIVATE MONEY FIRST", items: [["March 2002", "incorporated", ""], ["August 2002", "raising money privately", "on"], ["August 2006", "NASA agreement", ""]]}
 p08.1.1: {mode: line, title: "FALCON 1", items: [["March 2006", "first flight failed", x]]}
-p09.1.1: {mode: sum, title: "18 AUGUST 2006", items: [["NASA", "agreement", cyan], ["&#8594;", "", yellow], ["$278m", "to SpaceX", yellow]]}
-p11.1.1: {mode: bars, title: "WHO PAID FOR THE DEVELOPMENT", items: [["NASA", 396, "$396m", cyan], ["SpaceX", 454, "$454m", yellow]]}
+p09.1.1: {mode: sum, title: "18 AUGUST 2006", items: [["NASA", "agreement", cyan], ["&#8594;", "", yellow], ["$278m", "to SpaceX, in steps", yellow]]}
+p11.1.1: {mode: bars, title: "WHO PAID FOR THE DEVELOPMENT", items: [["NASA", 396, "$396m", cyan], ["SpaceX", 454, "about $454m", yellow]]}
 p13.1.2: {mode: line, title: "FALCON 1", items: [["March 2006", "failed", x], ["March 2007", "about 300 km, no orbit", x], ["August 2008", "failed", x]]}
 p14.1.0: {mode: line, title: "FALCON 1", items: [["2006", "failed", x], ["2007", "failed", x], ["2008", "failed", x], ["28 Sept 2008", "orbit", ok]]}
 p17.1.1: {mode: sum, title: "23 DECEMBER 2008", items: [["NASA", "contract", cyan], ["&#8594;", "", yellow], ["$1.6bn", "12 cargo flights", yellow]]}
-p20.1.0: {mode: line, title: "THE ROCKETS", items: [["2008", "Falcon 1 in orbit", ""], ["2012", "Dragon at the station", ""], ["December 2015", "first stage landed", "on"]]}
+p20.1.0: {mode: line, title: "SPACEX, STEP BY STEP", items: [["2008", "Falcon 1 in orbit", ""], ["2012", "Dragon at the station", ""], ["December 2015", "first stage landed", "on"]]}
 p21.2.1: {mode: sum, items: [["34", "reflights, one booster", yellow]], w: 520}
 p22.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", "on"], ["2020", "service on", ""]]}
-p23.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", ""], ["2020", "service on", ""], ["3 years", "largest, SpaceX says", "on"]]}
+p23.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", ""], ["2020", "service on", ""], ["By 2022", "largest in low orbit, SpaceX says", "on"]]}
 p24.1.2: {mode: sum, title: "HOW THE MONEY COMES IN", items: [["ONCE", "a launch", white], ["EVERY MONTH", "a subscription", yellow]], w: 900}
-p27.1.1: {mode: share, title: "BY WEIGHT, SPACEX SAYS", share: 0.8, big: "80%+", sub: "sent to orbit by SpaceX", col: cyan}
+p27.1.1: {mode: share, title: "SENT TO ORBIT, SPACEX SAYS", share: 0.8, big: "80%+", sub: "of the world's weight, 2025", col: cyan}
 p28.2.1: {mode: bars, title: "2025", items: [["Starship research", 3.0, "$3bn", orange], ["All rocket sales", 4.1, "$4.1bn", cyan]]}
 p29.2.1: {mode: bars, title: "2025, FROM OPERATIONS", items: [["Starlink", 4.4, "+$4.4bn", lime], ["Rockets", -0.657, "-$657m", red]]}
 p30.1.0: {mode: line, items: [["February 2026", "bought xAI", ""], ["June 2026", "prospectus", "on"]]}
@@ -26,31 +26,88 @@ p31.1.0: {mode: line, items: [["2 February 2026", "SpaceX buys xAI", "on"], ["Ju
 p33.1.0: {mode: bars, title: "SALES A YEAR", items: [["2023", 10.4, "$10.4bn", cyan], ["2024", 14.0, "$14.0bn", cyan], ["2025", 18.7, "$18.7bn", yellow]]}
 p33.3.1: {mode: sum, title: "2025", items: [["$4.9bn", "net loss", red]]}
 p34.2.1: {mode: bars, title: "2025, FROM OPERATIONS", items: [["Starlink", 4.4, "+$4.4bn", lime], ["AI", -6.4, "-$6.4bn", red]]}
-p35.2.1: {mode: bars, items: [["New cash, June 2026", 85.7, "$85.7bn", yellow], ["Sales, 2025", 18.7, "$18.7bn", cyan]]}
+p35.2.1: {mode: bars, title: "JUNE 2026 AGAINST ALL OF 2025", items: [["Share sale, after costs", 85.7, "$85.7bn", yellow], ["Sales, 2025", 18.7, "$18.7bn", cyan]]}
 p37.1.2: {mode: sum, title: "BONDS", items: [["INVESTORS", "lend", cyan], ["&#8594;", "", yellow], ["$25bn", "to SpaceX", yellow]]}
 p37.3.1: {mode: bars, title: "THE PILE, END OF JUNE 2026", items: [["Cash", 93.5, "$93.5bn", yellow], ["Lent to governments", 6.5, "$6.5bn", cyan]]}
 p38.1.1: {mode: bars, title: "SALES, THIRD QUARTER", items: [["2025", 5.6, "$5.6bn", cyan], ["2026", 14.6, "$14.6bn", yellow]]}
-p38.1.2: {mode: share, title: "THE JUMP IN SALES", share: 0.75, big: "75%", sub: "came from AI", col: yellow}
-p39.3.1: {mode: sum, items: [["$1.25bn", "a month", white], ["&#215; 12", "months", white], ["$15bn", "a year", yellow]]}
-p40.2.0: {mode: bars, title: "FIRST NINE MONTHS OF 2026", items: [["Starlink", 5.2, "+$5.2bn", lime], ["Rockets", -1.2, "-$1.2bn", red], ["AI", -3.3, "-$3.3bn", red]]}
+p38.1.2: {mode: share, title: "THE JUMP IN SALES", share: 0.75, big: "75%", sub: "came from AI, about", col: yellow}
+p39.3.1: {mode: sum, items: [["$1.25bn", "a month", white], ["&#215; 12", "months", white], ["= $15bn", "a year, if it runs", yellow]]}
+p40.2.0: {mode: bars, title: "OPERATIONS, JAN TO SEPT 2026", items: [["Starlink", 5.2, "+$5.2bn", lime], ["Rockets", -1.2, "-$1.2bn", red], ["AI", -3.3, "-$3.3bn", red]]}
 p42.4.1: {mode: bars, title: "THIRD QUARTER OF 2026", items: [["Building", 19.6, "$19.6bn", yellow], ["Cash from operations", 9.6, "$9.6bn", lime]]}
-p44.2.2: {mode: bars, title: "BUILDING PER $1 OF SALES", items: [["AI", 2.18, "$2.18", yellow], ["Rockets", 0.91, "91&#162;", cyan], ["Starlink", 0.29, "29&#162;", lime]]}
-p45.1.1: {mode: bars, title: "SALES, NINE MONTHS", items: [["2025", 13.7, "$13.7bn", cyan], ["2026", 27.1, "$27.1bn", yellow]]}
-p45.1.2: {mode: bars, title: "BUILDING, NINE MONTHS", items: [["2025", 13.8, "$13.8bn", cyan], ["2026", 48.1, "$48.1bn", yellow]]}
+p44.2.2: {mode: bars, title: "BUILDING PER $1 SOLD, Q3 2026", items: [["AI", 2.18, "$2.18", yellow], ["Rockets", 0.91, "91&#162;", cyan], ["Starlink", 0.29, "29&#162;", lime]]}
+p45.1.1: {mode: bars, title: "SALES, JAN TO SEPT", max: 48.1, items: [["2025", 13.7, "$13.7bn", cyan], ["2026", 27.1, "$27.1bn", yellow]]}
+p45.1.2: {mode: bars, title: "BUILDING, JAN TO SEPT", max: 48.1, items: [["2025", 13.8, "$13.8bn", cyan], ["2026", 48.1, "$48.1bn", yellow]]}
 p46.2.1: {mode: bars, title: "WORK SIGNED, NOT YET DONE", items: [["End of 2025", 28.4, "$28.4bn", cyan], ["Sept 2026", 63.0, "$63bn", yellow]]}
-p46.2.2: {mode: share, title: "THE BACKLOG", share: 0.667, big: "2/3", sub: "expected as sales within a year", col: yellow}
-p47.1.2: {mode: line, title: "STARSHIP", items: [["Q3 2026", "first orbit", "on"], ["26", "new Starlink satellites", ""]]}
-p48.2.0: {mode: line, title: "LOUISIANA, PLANNED", items: [["2026", "planned", ""], ["2029", "first launch targeted", "on"]]}
+p46.2.2: {mode: share, title: "THE BACKLOG, SPACEX EXPECTS", share: 0.667, big: "2/3", sub: "about, as sales within a year", col: yellow}
+p47.1.2: {mode: sum, title: "STARSHIP, Q3 2026", items: [["FIRST", "orbit", cyan], ["26", "new Starlink satellites", yellow]]}
+p48.1.1: {mode: line, title: "LOUISIANA, PLANNED", items: [["2026", "plan announced", ""], ["2029", "first launch targeted", "on"]]}
 p49.2.1: {mode: bars, title: "COMPUTING CAPACITY", items: [["Sept 2025", 0.6, "0.6 GW", cyan], ["Sept 2026", 1.7, "1.7 GW", yellow]]}
-p49.3.1: {mode: sum, items: [["$51.3bn", "up to, of equipment", yellow], ["5", "years of rent, about", white]]}
-p50.1.1: {mode: bars, title: "STARLINK OPERATING PROFIT, THIRD QUARTER", items: [["2025", 1.2, "$1.2bn", cyan], ["2026", 2.4, "$2.4bn", lime]]}
+p49.3.1: {mode: sum, title: "THE AI EQUIPMENT DEAL", items: [["UP TO $51.3BN", "about, bought by the Apollo-linked vehicle", yellow], ["ABOUT 5 YEARS", "of rent, paid by SpaceX", white]], w: 1200}
+p50.1.1: {mode: bars, title: "STARLINK OPERATING PROFIT, Q3", items: [["2025", 1.2, "$1.2bn", cyan], ["2026", 2.4, "$2.4bn", lime]]}
 p50.2.1: {mode: sum, title: "AI, THIRD QUARTER OF 2026", items: [["$431m", "operating profit", lime]]}
 p51.2.1: {mode: share, title: "SALES, THIRD QUARTER OF 2026", share: 0.345, big: "34.5%", sub: "from one AI customer", col: yellow}
-p52.2.0: {mode: share, title: "SHAREHOLDER VOTES", share: 0.82, big: "82%", sub: "Musk's, about", col: yellow}
+p52.2.0: {mode: share, title: "VOTES AFTER THE SHARE SALE", share: 0.82, big: "82%", sub: "Musk's, about", col: yellow}
 p53.1.0: {mode: bars, title: "LAUNCHES, THIRD QUARTER", items: [["2025", 44, "44", cyan], ["2026", 35, "35", orange]]}
-p53.2.1: {mode: bars, title: "STARLINK, PER SUBSCRIBER A MONTH", items: [["A year earlier", 83, "$83", cyan], ["2026", 69, "$69", orange]]}
-p55.1.0: {mode: line, title: "SPACEX AND TESLA", items: [["20 October 2026", "committee set up", ""], ["7 December 2026", "no agreement", x]]}
+p53.2.1: {mode: bars, title: "PER CONSUMER SUBSCRIBER A MONTH", items: [["Q3 2025", 83, "$83", cyan], ["Q3 2026", 69, "$69", orange]]}
+p55.1.0: {mode: line, title: "SPACEX AND TESLA", items: [["20 October 2026", "committee announced", ""], ["7 December 2026", "no agreement", x]]}
 p57.2.0: {mode: line, title: "WHO HAS PAID", items: [["2002", "founder, investors", ""], ["2006", "NASA", ""], ["2020", "Starlink users", ""], ["2026", "shares and bonds", "on"]], w: 1500}
-p59.1.0: {mode: line, items: [["June 2026", "shares sold", ""], ["12 June 2027", "lock-up ends", "on"]]}
-# pointer ends moved after looking at the stills (art-director placed them by eye): "scene.picture" of SCENES.yaml
-arrows: {p19.2.2: [0.73, 0.52], p09.2.0: [0.8, 0.55]}
+p59.1.0: {mode: line, items: [["June 2026", "SpaceX sells shares", ""], ["12 June 2027", "Musk's lock-up ends", "on"]]}
+# Pointers: drawn ONLY for a picture listed here, keyed by the picture's file name, so a swapped picture never keeps a stale pointer. The point is
+# [x, y] as fractions of the frame, chosen by looking at the picture. Left out on purpose (nothing for the words to touch): investors, crowds, a committee, a founder.
+points:
+  v5_p00_04: [0.42, 0.36]
+  v5_p00_06: [0.5, 0.4]
+  v5_p02_02: [0.57, 0.42]
+  nasa_ksc_20190302_ph_awg05_0009: [0.643, 0.15]
+  v5_p04_02: [0.4, 0.4]
+  v5q_p06_c02: [0.42, 0.46]
+  v5_p08_01: [0.47, 0.58]
+  nasa_ksc_2012_2515: [0.6, 0.62]
+  nasa_ksc_2010_5770: [0.505, 0.45]
+  v5_p10_02: [0.29, 0.45]
+  nasa_iss059e051334: [0.49, 0.21]
+  nasa_ksc_2012_5665: [0.505, 0.38]
+  nasa_ksc_2012_5657: [0.18, 0.36]
+  nasa_iss068e025141: [0.5, 0.46]
+  nasa_ksc_20210502_ph_jbp01_0001: [0.727, 0.47]
+  nasa_ksc_20240928_ph_kls03_0159: [0.503, 0.42]
+  nasa_nhq202212130019: [0.34, 0.2]
+  v5_p22_03: [0.43, 0.54]
+  v5_p24_06: [0.25, 0.55]
+  v5_p24_04: [0.45, 0.53]
+  v5p_p27_01: [0.5, 0.36]
+  nasa_acd25_0156_021: [0.24, 0.35]
+  v5_p30_02: [0.47, 0.4]
+  v5r_p31_04: [0.42, 0.46]
+  v5r_p31_03: [0.42, 0.5]
+  v5_p34_05: [0.52, 0.55]
+  v5r_p36_01: [0.43, 0.4]
+  nasa_ksc_20250916_ph_kls01_0122: [0.5, 0.48]
+  v5_p37_03: [0.35, 0.55]
+  v5p_p37_04: [0.56, 0.5]
+  v5p_p37_07: [0.5, 0.43]
+  v5_p39_01: [0.36, 0.52]
+  v5p_p39_01: [0.45, 0.5]
+  v5p_p41_02: [0.66, 0.45]
+  nasa_ksc_20210113_ph_jbs01_0201: [0.423, 0.49]
+  v5p_p42_02: [0.58, 0.45]
+  v5p_p46_01: [0.52, 0.74]
+  nasa_art002e009282: [0.47, 0.47]
+  v5p_p47_01: [0.54, 0.47]
+  v5_p48_06: [0.52, 0.38]
+  v5_p49_08: [0.55, 0.45]
+  v5p_p57_05: [0.45, 0.4]
+  v5_p59_02: [0.56, 0.64]
+  v5_p60_01: [0.575, 0.3]
+  v5_p60_02: [0.46, 0.4]
+# Placing changed after looking at the stills (text or chart was over the subject), by file name: text = a place name, panel = [x, y], shift = picture moved down (px).
+layout:
+  nasa_ksc_20240625_ph_kaa01_0003: {panel: [70, 330]}
+  v5r_p26_04: {text: bottom left}
+  nasa_acd25_0156_012: {text: bottom right}
+  v5_p22_02: {panel: [1100, 170, 740]}
+  v5_p16_01: {text: bottom left}
+  nasa_ksc_2012_2509: {text: bottom right}
+  nasa_ksc_20230626_ph_fmx01_0087: {panel: [70, 290]}
+  v5_musk5: {shift: 110}
+  v5_p48_03: {panel: [60, 800, 720]}

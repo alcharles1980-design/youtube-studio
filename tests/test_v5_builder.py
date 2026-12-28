@@ -22,5 +22,5 @@ with tempfile.TemporaryDirectory() as d:
         pic = dict(file='visuals/backgrounds/nowhere.jpg', from_words='One line', credit='ILLUSTRATION', text=dict(type='label', words='One', arrives_on='One', place='bottom left'))
         (video / 'visuals/SCENES.yaml').write_text(yaml.safe_dump(dict(scenes=[dict(paragraph=0, scene='x.1', headline='One', source_line='', pictures=[pic])])))
         r = run(V5 / 'build_scenes.py', video, pathlib.Path(d) / 'w2', '--hook')
-        assert r.returncode != 0 and 'V5 BUILD FAIL' in r.stderr and 'nowhere' in r.stderr, r.stdout + r.stderr
+        assert r.returncode != 0 and 'V5 BUILD FAIL' in r.stderr and 'SCENES: FAIL' in r.stdout and 'nowhere' in r.stdout, r.stdout + r.stderr
 print('test_v5_builder: OK')

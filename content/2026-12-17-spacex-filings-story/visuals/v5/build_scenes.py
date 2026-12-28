@@ -11,6 +11,8 @@ video, work = (pathlib.Path(a).resolve() for a in sys.argv[1:3]); work.mkdir(par
 mode = (sys.argv[3:] or ['--body'])[0].lstrip('-')
 REPO = video.parents[1]; sys.path.insert(0, str(REPO / 'pipeline/render/engine'))
 
+sys.path.insert(0, str(REPO / 'pipeline/qa')); import scene_check
+if scene_check.main(['plan', str(video / 'visuals/SCENES.yaml'), '--video', str(video)]): sys.exit('V5 BUILD FAIL: scene_check.py plan failed on visuals/SCENES.yaml (lines above)')
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 lines = json.load(open(video / 'voice/lines.json'))
@@ -166,28 +168,32 @@ for j, i in enumerate(use):
         if s['chapter'] and SEC[s['p']]: head['kick'] = esc(SEC[s['p']])
         add.append(head)
     has_kick = any(x['p'] in chapter_first and SEC[x['p']] for x in shots if x['sc'] is sc and x['chapter'])
+    lay = GRAPH.get('layout', {}).get(stem, {})
+    if lay.get('text'): pic = dict(pic, text=dict(pic['text'], place=lay['text']))
+    if lay.get('shift'):
+        for x_ in [shot]: x_['pad'] = 1; x_['ty'] = lay['shift']
     el = text_el(s, pic)
     at, _ = find(s['p'], pic['text']['arrives_on'], max(0, s['k'] - 3))
     at = (at - T0 - 0.05) if at is not None else t + 0.4
     el['t0'] = round(min(max(at, t + 0.3), max(t + 0.3, end - 1.6)), 3); el['t1'] = round(end - 0.02, 3)
     if has_kick and el.get('y', 999) < 300: el['y'] += 60
-    arrow = pic['text'].get('arrow_to_xy')
-    if arrow: arrow = GRAPH.get('arrows', {}).get(key, arrow)
+    point = GRAPH.get('points', {}).get(stem)
     px = py = None
-    if arrow:
-        sc_ = (min if pad else max)(1920 / iw, 1080 / ih)
-        px = round(arrow[0] * iw * sc_ - (iw * sc_ - 1920) / 2); py = round(arrow[1] * ih * sc_ - (ih * sc_ - 1080) / 2)
-        if el['k'] == 'tag':
-            # a tag whose box would cover its own target moves to the other side
-            ew, eh = el['w'], 190
-            ex = (1920 - ew) / 2 if el.get('center') else (1920 - el['r'] - ew) if el.get('r') is not None else el.get('x', 70)
-            if ex - 30 < px < ex + ew + 30 and el['y'] - 30 < py < el['y'] + eh:
-                el['y'] = 200 if el['y'] > 500 else 780
-            el['px'], el['py'] = px, py
+    if point and el['k'] == 'tag':      # screen fractions; the light drift scales the picture about its centre by ~1.055
+        px = round(960 + (point[0] * 1920 - 960) * 1.055); py = round(540 + (point[1] * 1080 - 540) * 1.055)
+        ew, eh = el['w'], 190
+        ex = (1920 - ew) / 2 if el.get('center') else (1920 - el['r'] - ew) if el.get('r') is not None else el.get('x', 70)
+        if ex - 30 < px < ex + ew + 30 and el['y'] - 30 < py < el['y'] + eh:      # a tag never covers its own target
+            el['y'] = 200 if el['y'] > 500 else 780
+        el['px'], el['py'] = px, py
+    if lay.get('panel') and el['k'] == 'panel': el['x'], el['y'] = lay['panel'][:2]
     add.append(el)
     g = GRAPH.get(key)
     if g:
         ge = graphic(g, pic['text']['place'], has_kick)
+        if lay.get('panel'):
+            ge['x'], ge['y'] = lay['panel'][:2]
+            if len(lay['panel']) > 2: ge['w'] = lay['panel'][2]
         gat = None
         if g.get('on'): gat, _ = find(s['p'], g['on'], max(0, s['k'] - 3))
         gat = (gat - T0) if gat is not None else t + 0.5

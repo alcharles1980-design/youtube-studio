@@ -35,13 +35,13 @@ def numbers(text): return {float(m.replace(',', '')) for m in re.findall(r'\d+(?
 have = numbers((video / 'script.md').read_text()) | numbers((video / 'claims.yaml').read_text())
 own = []
 for key, g in graph.items():
-    if key == 'arrows': continue
+    if key in ('points', 'layout'): continue
     text = ' '.join([str(g.get(k, '')) for k in ('title', 'big', 'sub')] + [str(x) for row in g.get('items', []) for x in (row[:2] if g['mode'] != 'bars' else [row[0], row[2]]) if not str(x).startswith('&')])
     text = re.sub(r'&#\d+;', ' ', text)
     miss = sorted(numbers(text) - have)
     if miss: own.append(f'{key}: {miss}')
 for c, (n, b) in per.items(): print(f'{c}: {n} pictures, {b} differ from SCENES.yaml')
 for x in bad: print('DIFF', x)
-print(f'graphics: {len(graph) - 1} panels, numbers not in script or ledger: {len(own)}')
+print(f'graphics: {len(graph) - 2} panels, numbers not in script or ledger: {len(own)}')
 for x in own: print('NUMBER', x)
 sys.exit(1 if bad or own else 0)
