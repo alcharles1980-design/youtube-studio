@@ -521,6 +521,7 @@ def assemble_raw(a, v, D, J, chosen, out):
 
 
 def assemble(a):
+    sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import heavylock; heavylock.acquire('directed assemble')      # Q12: a speech model and every take
     v = vdir(a.video); D = Direction(v); J = load(v / 'v5_joined_lines.json')
     td = pathlib.Path(a.takes_dir); out = pathlib.Path(a.out or td / 'out'); out.mkdir(parents=True, exist_ok=True)
     for d in sorted(td.glob('j*')):

@@ -89,9 +89,9 @@ PILOT_LESSONS 108 -> full renders only via scripts/render_fg.sh, in the foregrou
 
 ## Added 20 Dec 2026 (Albert 16:10 ET: imagery rules, PILOT_LESSONS 150-156)
 R18a -> 4-5 different images a paragraph, none twice, new background every 6 s (unique_images)
-R18c (changed 28 Dec 2026) -> scenes with a headline, relevant pictures with text tied to the spoken word, soft dissolves; no flashing, no parallax, no constant camera move (RULES R1, first line)
-P28, P29, P30 -> scenes of one thought with a headline that stays; every picture shows what is being said and carries text tied to the spoken word; soft transitions, no flashing; realistic, vivid, each picture once (Albert, 28 Dec 2026); RULES R1 first line, SCRIPT_FLAWS P28, P29, P30
-V15, V16, V17 -> varied pitch, pace and tone, close and clear, the engine take unprocessed, no breath before a word; Albert hears a minute of any new voice first (Albert, 28 Dec 2026); SCRIPT_FLAWS V15, V16, V17
+R18c -> changed 28 Dec 2026: no parallax or constant camera move (RULES)
+P28, P29, P30 -> relevant pictures, once each, tied text: RULES R1 (no check)
+V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (no check)
 R18d -> 6+ layout types rotated, none over 20% of screen time (layout_variety)
 R18b -> real subjects get licensed archive pictures with a sources row (archive_sources)
 R18e -> size every card to its words so nothing overlaps (text_fit)

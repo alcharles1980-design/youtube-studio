@@ -35,9 +35,9 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
   (13 Dec 2026): four takes a line picked as one performance (pipeline/voice/README.md). Kokoro am_fenrir 0.9 = free fallback only.
 
 ## Look and flow since SpaceX v5 (Albert, 27-28 Dec 2026; wins over the older lines on this page where they differ)
-- Pictures: scenes of one thought with a headline that stays; every picture shows what is being said and carries text tied to the spoken word; soft transitions, no flashing; realistic, vivid, each picture once (Albert, 28 Dec 2026); RULES R1 first line, SCRIPT_FLAWS P28, P29, P30.
+- P28, P29, P30 -> relevant pictures, once each, tied text: RULES R1 (no check)
 - No white boxes for numbers, no 3D depth effect, no constant camera move; numbers shown in many ways.
-- Voice: varied pitch, pace and tone, close and clear, the engine take unprocessed, no breath before a word; Albert hears a minute of any new voice first (Albert, 28 Dec 2026); SCRIPT_FLAWS V15, V16, V17.
+- V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (no check)
 
 ## Pilot look (Dec 2026 pilots): SUPERSEDED, look C is final. Do not use the dark palette or music below; only the Shorts layout numbers (1080x1920, caption box near y 1650) still apply
 

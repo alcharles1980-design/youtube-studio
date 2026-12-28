@@ -41,4 +41,4 @@ def main():
 def test_sound_check(): assert main() == 0
 
 
-if __name__ == '__main__': sys.exit(main())
+if __name__ == '__main__': test_sound_check()

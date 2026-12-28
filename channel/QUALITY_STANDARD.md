@@ -60,7 +60,7 @@ The detail lives in these files; this page is the map and the order:
     source, at least one sum of our own shown step by step, and three things the viewer can explain afterwards, proved
     by a fresh viewer test. No voice job starts without them.
 
-**Added 28 Dec 2026 (Albert):** *Pictures and flow:* scenes of one thought with a headline that stays; every picture shows what is being said and carries text tied to the spoken word; soft transitions, no flashing; realistic, vivid, each picture once (Albert, 28 Dec 2026); RULES R1 first line, SCRIPT_FLAWS P28, P29, P30. *Voice:* varied pitch, pace and tone, close and clear, the engine take unprocessed, no breath before a word; Albert hears a minute of any new voice first (Albert, 28 Dec 2026); SCRIPT_FLAWS V15, V16, V17.
+**Added 28 Dec 2026 (Albert):** pictures: R1, P28, P29, P30 (RULES). Voice: V15, V16, V17.
 
 ## 2. The order of work (gates: never skip one, never reorder)
 

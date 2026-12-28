@@ -35,4 +35,5 @@ R18 -> find repeats, still stretches, clipped text, missing credit or disclosure
 **Visibly different pictures (added 20 Dec 2026, Albert 21:42 ET; `channel/RULES.md` R19):**
 R19 -> find near-copies, the same scene twice within 30 s, fewer than 8 different images in a paragraph, an unlabelled picture (contract_check NEARCOPY, SCENES, SHOTS)
 
-P28, P29, P30 (28 Dec 2026) -> on the render: a scene without a headline, a picture without text tied to the words, a wrong object, flashing or hard cuts without flow, a white number box. V15, V16, V17 -> flat, distant, breaths (no check; report times for his ear)
+P28, P29, P30 -> check the render for headline, tied text, right object, flow (no check)
+V15, V16, V17 -> flat, distant or breaths: report times for his ear (no check)

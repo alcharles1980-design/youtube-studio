@@ -39,7 +39,7 @@
 | 53 | "TWO SOFTER SPOTS" (spec.py also "IN THE LATEST RESULTS") | "Not every number is going up, either" |
 | 55 | "GOING FORWARD: A SEPARATE COMPANY" fits | the outcome comes first: "Nothing came of it" |
 | 56 | "THREE QUESTIONS OPEN"; "WHICH TERMS / BEYOND PRICE" | two questions; the terms question is cut |
-| 57 | "AI COMPUTERS: AN APOLLO-LINKED INVESTOR IS BUYING THE EQUIPMENT" | not spoken; new: most of what it is building is for AI |
+| 57 | "AI COMPUTERS: AN APOLLO-LINKED INVESTOR IS BUYING THE EQUIPMENT" | not spoken; new line, reworded here: SpaceX's building is mostly for AI (exact words in script.md) |
 | 58 | "THREE THINGS WILL SHOW WHETHER THAT CAN LAST" | "Three things are still to come" |
 | 59 | "AFTER THAT, HE IS FREE TO SELL SOME OF THEM" fits | add THAT MONEY GOES TO HIM, NOT TO SPACEX |
 | 60 | "EACH OF THOSE WILL SHOW WHO IS PAYING FOR SPACEX NEXT" | drop (the cold review's fault 1); "its shares would be paying for the next step" |

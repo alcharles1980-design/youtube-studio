@@ -82,8 +82,8 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: dates read "the twenty-second of January" in voice/lines.json `say`; `python3 pipeline/qa/contract_check.py content/<folder> --stage voice` DATES PASS.)
 
 ## 6. Pictures (gates 6-7b)
-- [ ] P28, P29 -> every picture shows what its phrase names and is used once; the right object, not only the right topic; archive photos of the real thing first (pictures review)
-- [ ] P30 -> a scene plan before any build: one thought a scene (5 to 9 s), a headline that stays, 2 or 3 pictures, a text element tied to the spoken word on every picture, soft transitions (pictures review; reference: the NVIDIA video for text, SpaceX v5 for the look)
+- [ ] P28, P29 -> each picture shows its phrase, once, archive first (pictures review) (no check)
+- [ ] P30 -> scene plan before any build, headline and tied text, soft transitions (no check)
 - [ ] P28-P30 -> Albert sees about one minute of a NEW look before the whole video is built (no check)
 - [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
 - [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page

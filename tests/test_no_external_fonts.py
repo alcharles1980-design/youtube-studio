@@ -12,16 +12,43 @@ BAD = re.compile(r'fonts\.googleapis|fonts\.gstatic|@font-face[^}]*url\(\s*["\']
 
 def test_static_no_external_fonts():
     hits = []
-    for pat in ('pipeline/**/*.py', 'pipeline/**/*.html', 'pipeline/**/*.css', 'content/*/visuals/**/*.py', 'content/_template/visuals/**/*.py', 'env/**/*.css'):
+    for pat in ('pipeline/**/*.py', 'pipeline/**/*.html', 'pipeline/**/*.css', 'content/*/visuals/**/*.py', 'content/*/visuals/**/*.html', 'content/_template/visuals/**/*.py', 'env/**/*.css'):
         for f in ROOT.glob(pat):
             if str(f.relative_to(ROOT)) in EXCEPTIONS or f.name == 'test_no_external_fonts.py': continue
             if BAD.search(f.read_text(errors='ignore')): hits.append(str(f.relative_to(ROOT)))
     assert not hits, f'a page loads a font from the network: {hits}; link fonts/fonts.css instead'
 
+def drawn_pages(hook):
+    """The files that hold the page HOOK draws: itself, or, when it only hands over to a builder of its own folder (SpaceX v5: hook_page.py runs
+    v5/build_scenes.py, which fills v5/page2.html), that builder's templates. A builder followed this way must check the glyphs of what it writes."""
+    hook = pathlib.Path(hook); t = hook.read_text()
+    if 'fonts/fonts.css' in t or '<html' in t or '<style' in t: return [hook]
+    out = []
+    for b in re.findall(r"video\s*/\s*'visuals/([\w./-]+\.py)'", t):
+        builder = hook.parent / b; code = builder.read_text()
+        assert 'glyphs.check_file(' in code, f'{builder} builds the hook page and does not check its glyphs'
+        out += [builder.parent / h for h in re.findall(r"HERE\s*/\s*'([\w.-]+\.html)'", code)]
+    return out or [hook]
+
+def all_pages():
+    fixed = ['pipeline/render/engine/page_tmpl.html', 'content/_template/visuals/hook_page.py', 'pipeline/render/buffett_hook/page.py']
+    return [ROOT / p for p in fixed] + [q for h in sorted(glob.glob(str(ROOT / 'content/*/visuals/hook_page.py'))) for q in drawn_pages(h)]
+
 def test_pages_link_the_bundled_css():
-    for p in ['pipeline/render/engine/page_tmpl.html', 'content/_template/visuals/hook_page.py', 'pipeline/render/buffett_hook/page.py'] + sorted(glob.glob(str(ROOT / 'content/*/visuals/hook_page.py'))):
-        t = (ROOT / p if not pathlib.Path(p).is_absolute() else pathlib.Path(p)).read_text()
-        assert 'fonts/fonts.css' in t, f'{p} does not link fonts/fonts.css'
+    for p in all_pages():
+        assert 'fonts/fonts.css' in p.read_text(), f'{p} does not link fonts/fonts.css'
+
+def test_a_hook_page_that_hands_over_is_followed_to_its_template():
+    v = pathlib.Path(tempfile.mkdtemp()) / 'visuals'; (v / 'b').mkdir(parents=True)
+    (v / 'hook_page.py').write_text("subprocess.run([sys.executable, str(video / 'visuals/b/build.py')])")
+    (v / 'b/build.py').write_text("html = open(HERE / 'page.html').read(); glyphs.check_file(out)")
+    (v / 'b/page.html').write_text('<html></html>')
+    assert drawn_pages(v / 'hook_page.py') == [v / 'b/page.html'], 'the template is what gets judged, so one without the css fails'
+    (v / 'b/build.py').write_text("html = open(HERE / 'page.html').read()")
+    try: drawn_pages(v / 'hook_page.py')
+    except AssertionError: pass
+    else: assert False, 'a builder that skips the glyph check is refused'
+    (v / 'hook_page.py').write_text('print("<html>")'); assert drawn_pages(v / 'hook_page.py') == [v / 'hook_page.py'], 'a page of its own is judged itself'
 
 sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
 import glyphs
@@ -48,8 +75,8 @@ def test_escaped_script_text_is_decoded_and_checked():
     f.write_text(blk('caf\u00e9 \u2192 \u25cf')); assert glyphs.check_file(f)
 
 def test_glyph_coverage_of_templates():
-    for p in ['pipeline/render/engine/page_tmpl.html', 'content/_template/visuals/hook_page.py', 'pipeline/render/buffett_hook/page.py'] + sorted(str(f.relative_to(ROOT)) for f in ROOT.glob('content/*/visuals/hook_page.py')):
-        miss = check_page((ROOT / p).read_text()); assert not miss, f'{p}: no bundled font has {miss}: bundle an OFL fallback (e.g. Noto Sans Symbols 2) as the last family'
+    for p in all_pages():
+        miss = check_page(p.read_text()); assert not miss, f'{p}: no bundled font has {miss}: bundle an OFL fallback (e.g. Noto Sans Symbols 2) as the last family'
     assert '\u2192' in ''.join(map(chr, covered())) and '\u25cf' in ''.join(map(chr, covered())), 'arrow and bullet must be covered'
 
 def test_licences_and_hashes_recorded():

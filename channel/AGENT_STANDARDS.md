@@ -41,7 +41,7 @@ The order is the order of the numbered sections of `content/_template/status.md`
 Other pages point here and say nothing of their own. A page that puts the opening test after the voice is out of date, and a dated line under it says so. The table above lists agents, not stages: the opening row runs straight after gate 4.
 
 ## 3. Albert's corrections that keep coming back (newest first)
-- **Pictures (28 Dec 2026): relevant and punchy.** Albert, 28 Dec 2026 02:06 ET: "the images per scene need to be more relevant and we need to be more punchy with the changes [...] the constant motion is not a substitute for punch and lively engaging video". Each picture shows what its phrase names (P29); and carries a text element tied to the spoken word (P30: "there isn't enough text on the screen and it doesnt flow"); scenes of one thought with a headline that stays, 2 or 3 pictures each, soft dissolves, no flashing; numbers hold 2.5 s+; no parallax, no constant strong push. RULES R1, first line.
+- P29, P30 -> relevant, punchy pictures with tied text: see RULES R1 (no check)
 - 17 Dec 2026, full video v2 (chat, 02:18 ET): his words are in PILOT_LESSONS 78 -> PL78-81 (contract_check, test_pipeline_close_listen, test_pipeline_retake)
 - 17 Dec 2026, full video v1 (chat, 00:38 ET): his nine notes in full: `memory/CORRECTIONS.md` -> V14, PL76, PL77 (contract_check)
 - 14 Dec 2026, opening v3: his words in `memory/CORRECTIONS.md` and `channel/SCRIPT_FLAWS.md` -> P27 (opening_check)
