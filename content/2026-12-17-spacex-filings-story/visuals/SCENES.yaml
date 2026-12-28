@@ -80,7 +80,7 @@ scenes:
   spoken: That was more than its 14.6 billion dollars of sales, so some of the money had to come from somewhere else.
   t0: 8.3
   dur: 7.1
-  source_line: SpaceX Q3 2026 results release, 20 Oct 2026.
+  source_line: SpaceX Q3 2026 release; 10-Qs, Q2 and Q3 2026; our sums.
   pictures:
   - file: visuals/backgrounds/v5_p00_01.jpg
     from_words: That was more
@@ -476,7 +476,7 @@ scenes:
   spoken: Before any NASA money, there was private money, some of it Musk's own.
   t0: 75.6
   dur: 4.6
-  source_line: SEC EDGAR index (2002-2008); US Congress hearing, 24 Jul 2003.
+  source_line: SEC EDGAR index (2002-2008); NASA SP-2014-617, chapter 5; US Congress hearing, 24 Jul 2003.
   pictures:
   - file: visuals/backgrounds/v5p_p07_20.jpg
     from_words: Before any NASA
@@ -3586,7 +3586,7 @@ scenes:
   spoken: Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for 2029.
   t0: 682.6
   dur: 9.8
-  source_line: SpaceX Q3 2026 release; 424B4.
+  source_line: SpaceX Q3 2026 release; Louisiana state release, 25 Aug 2026.
   pictures:
   - file: visuals/backgrounds/v5_p48_04.jpg
     from_words: Huge plans are
@@ -3765,12 +3765,12 @@ scenes:
     graphic:
       title: THE AI EQUIPMENT DEAL
       terms:
-      - big: Up to $51.3bn
-        small: of AI equipment, bought by the Apollo-linked vehicle
+      - big: Up to about $51.3bn
+        small: of AI equipment, to be bought by the Apollo-linked vehicle
         claim: c50, c147
         'on': 51.3 billion
         colour: yellow
-      - big: Rented
+      - big: To be rented
         small: by SpaceX
         claim: c50
         'on': rent it
@@ -3975,12 +3975,13 @@ scenes:
     graphic:
       title: In SpaceX's published figures
       lines:
-      - text: The AI business made an operating profit
+      - text: The AI business's first operating profit
         claim: c57
         'on': first time
       - text: It covered its own running costs, for one quarter
         claim: c57
         'on': one quarter
+      note: In our words
   link_to_next: what could go wrong
 - paragraph: 51
   scene: p51.1
@@ -4050,6 +4051,7 @@ scenes:
       - text: Not named
         claim: c152
         'on': guess
+      note: 'Not named: our words'
   - file: visuals/backgrounds/v5p_p51_02.jpg
     from_words: But if that
     seconds: 5.6
@@ -4245,7 +4247,7 @@ scenes:
       - label: Q3 2025
         value: 83
         shown: $83
-        claim: c131
+        claim: c204
         'on': a year before
         colour: cyan
       - label: Q3 2026
@@ -4770,7 +4772,7 @@ scenes:
     credit: ILLUSTRATION
     layout: sum
     graphic:
-      title: OUR SOURCES
+      title: BEFORE WE ASK
       list:
       - n: 1
         text: 'Every figure: a dated source'

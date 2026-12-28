@@ -18,13 +18,10 @@ p28.2.1: {mode: bars, title: "2025", items: [["Starship research", 3.0, "$3bn", 
 p29.2.1: {mode: bars, title: "2025, FROM OPERATIONS", items: [["Starlink", 4.4, "+$4.4bn", lime], ["Rockets", -0.657, "-$657m", red]]}
 p31.1.0: {mode: line, items: [["2 February 2026", "SpaceX buys xAI", "on"], ["June 2026", "prospectus", ""]]}
 p33.1.0: {mode: bars, title: "SALES A YEAR", items: [["2023", 10.4, "$10.4bn", cyan], ["2024", 14.0, "$14.0bn", cyan], ["2025", 18.7, "$18.7bn", yellow]]}
-p33.3.1: {mode: sum, title: "2025", items: [["$4.9bn", "net loss", red]]}
 p37.3.1: {mode: bars, title: "THE PILE, END OF JUNE 2026", items: [["Cash", 93.5, "$93.5bn", yellow], ["Lent to governments", 6.5, "$6.5bn", cyan]]}
 p39.3.1: {mode: sum, items: [["$1.25bn", "a month", white], ["&#215; 12", "months", white], ["= $15bn", "a year, if it runs", yellow]]}
 p46.2.2: {mode: share, title: "THE BACKLOG, SPACEX EXPECTS", share: 0.667, big: "2/3", sub: "about, as sales within a year", col: yellow}
 p49.2.1: {mode: bars, title: "COMPUTING CAPACITY", items: [["Sept 2025", 0.6, "0.6 GW", cyan], ["Sept 2026", 1.7, "1.7 GW", yellow]]}
-p49.3.1: {mode: sum, title: "THE AI EQUIPMENT DEAL", items: [["UP TO $51.3BN", "about, bought by the Apollo-linked vehicle", yellow], ["ABOUT 5 YEARS", "of rent, paid by SpaceX", white]], w: 1200}
-p50.2.1: {mode: sum, title: "AI, THIRD QUARTER OF 2026", items: [["$431m", "operating profit", lime]]}
 p55.1.0: {mode: line, title: "SPACEX AND TESLA", items: [["20 October 2026", "committee announced", ""], ["7 December 2026", "no agreement", x]]}
 p57.2.0: {mode: line, title: "WHO HAS PAID", items: [["2002", "founder, investors", ""], ["2006", "NASA", ""], ["2020", "Starlink users", ""], ["2026", "shares and bonds", "on"]], w: 1500}
 p59.1.0: {mode: line, items: [["June 2026", "SpaceX sells shares", ""], ["12 June 2027", "Musk's lock-up ends", "on"]]}
@@ -92,3 +89,28 @@ screens:
   v5t_p60: [{box: [1084, 250, 250, 550], rot: -37, kind: signal, t: "Starlink", bg: none}]
   v5r_p39_05: [{box: [225, 318, 690, 525], kind: blur}, {box: [936, 318, 975, 640], kind: blur}]
 
+
+# revision 4. The signs of a sum, by its first term (the plan's "ops" wins when it gives one); ' ' = no sign before that term.
+ops:
+  "NASA": ["", "="]
+  "$2.6bn": ["", "+", "="]
+  "+$5.2bn": ["", "&minus;", "="]
+  "$19.6bn": ["", "&minus;", "="]
+  "Cash from the business": ["", "+", "="]
+  "Musk's shares": ["", "&rarr;", " "]
+  "Airwaves": ["", "&larr;"]
+  "SpaceX": ["", "+", "="]
+  "Up to about $51.3bn": ["", "&rarr;", " "]
+  "$9.6bn": ["", "&gt;"]
+# one bar that splits, by the first term: the whole is c71, the lower part cash from operations c76, the rest c77
+split:
+  "Some": {total: "$19.6bn", total_label: "spent on building", parts: [0.49, 0.51], colours: [cyan, orange], suffix: ["", " ?"]}
+
+# a small picture in each payer card (pictures the film already uses)
+payer_pictures:
+  "Founder": [visuals/backgrounds/v5_p6e_musk_painting.jpg, "PAINTED PORTRAIT"]
+  "Private investors": [visuals/backgrounds/v5p_p07_01.jpg, ""]
+  "NASA": [visuals/archive/nasa_iss047e050792.jpg, ""]
+  "Starlink subscribers": [visuals/backgrounds/v5t_p24b.jpg, ""]
+  "Share buyers": [visuals/backgrounds/v5_p35_02.jpg, ""]
+  "Bond buyers": [visuals/backgrounds/v5p_p37_02.jpg, ""]

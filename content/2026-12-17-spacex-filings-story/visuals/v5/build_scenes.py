@@ -2,7 +2,7 @@
 usage: python build_scenes.py VIDEO_DIR WORK_DIR [--body | --hook | --all]
 Every headline, text and source line is read from SCENES.yaml; nothing is typed here. --body (default, what the engine asks
 for) = paragraph 4 to the end, clock 0 = the end of the hook; --hook = paragraphs 0-3; --all = one page on the video clock."""
-import json, pathlib, re, sys, wave
+import json, os, pathlib, re, sys, wave
 
 HERE = pathlib.Path(__file__).resolve().parent
 import site; sys.path += [site.getusersitepackages(), f'{sys.base_prefix}/lib/python{sys.version_info[0]}.{sys.version_info[1]}/site-packages']      # PyYAML and fontTools sit outside the pinned render venv
@@ -65,7 +65,7 @@ for si, sc in enumerate(SCENES):
 shots[0]['t'] = 0.0
 # ---------- 2. balance: every picture long enough; a chart or graphic holds whole for HOLD s ----------
 LEAD, STEP, MIN = 0.1, 0.2, 2.52                                     # seconds (stops.HOLD: a chart whole on screen); element after picture; between parts; shortest picture
-SOFT = {'map': 2.0, 'who': 2.0, 'document': 2.0, 'list': 2.0}        # not charts: whole for this long
+SOFT = {'map': 1.1, 'who': 1.5, 'document': 1.6, 'list': 1.6}        # not charts: whole for at least this long (the graphic stays on; the word decides when it builds)
 hold = lambda kind: SOFT.get(kind, HOLD)
 GROW = {'chart': 0.55, 'ring': 1.0, 'timeline': 0.35, 'sum': 0.35, 'list': 0.35, 'who': 0.4, 'document': 0.7, 'map': 0.4}
 def full(pic): return pic.get('layout', 'photo') not in (None, 'photo')
@@ -100,19 +100,35 @@ def screen_mask(path, box):
 def panel_anim(mode_, n):
     return {'bars': 0.2 + (n - 1) * 0.18 + 0.5, 'share': 1.25, 'line': max(0.9, 0.15 + (n - 1) * 0.3 + 0.35), 'sum': 0.15 + (n - 1) * 0.3 + 0.3}[mode_]
 lead = lambda sh: LEAD + (0.35 if sh['chapter'] else 0)                   # after a fade through dark, nothing is drawn over the old picture
+EARLY = 0.3                                                             # seconds a part may show before its word
+def word_at(sh, phrase):
+    """Video-clock time the phrase is said, looked for from just before the picture's own first word; None when not found."""
+    return find(sh['p'], phrase, max(0, sh['k'] - 3))[0] if phrase else None
 def need(sh):
     pic, key = sh['pic'], f"{sh['sc']['scene']}.{sh['pi']}"
     if full(pic):
         kind, ps = parts(pic)
         build = STEP + STEP * max(len(ps) - 1, 0) + GROW[kind]
         if kind == 'map': build = max(build, VIEWS.get(key, {}).get('zoom_s', 1.4) + 0.2)
-        return lead(sh) + build + hold(kind)
+        said = [w for w in (word_at(sh, x.get('on')) for x in ps) if w is not None]
+        late = max(said) - sh['t'] - EARLY + GROW[kind] if said else 0
+        # wait for the words only as far as the plan leaves room before the next picture: pushing it would take it off its own words
+        sh['base'] = lead(sh) + build + hold(kind) + 0.03
+        return max(sh['base'], min(late + hold(kind) + 0.03, sh['room'] + WAIT))
     a = 0
     g = GRAPH.get(key)
     if g: a = panel_anim(g['mode'], len(g.get('items', [1])))
-    if pic['text']['type'] == 'small chart': a = max(a, panel_anim('bars', len(pic['text']['words'].split(' / '))), 1.25)
+    on_ = g.get('on') if g else None
+    if pic['text']['type'] == 'small chart':
+        a = max(a, panel_anim('bars', len(pic['text']['words'].split(' / '))), 1.25); on_ = on_ or pic['text'].get('arrives_on')
+    said = word_at(sh, on_) if a else None
+    anim_ = a
+    if said is not None: a = max(a, min(said - sh['t'] - EARLY - lead(sh) + anim_, sh['room'] - lead(sh) - HOLD - 0.02))
     return max(MIN, lead(sh) + a + HOLD + 0.02) if a else MIN
 VIEWS = GRAPH.get('views', {})
+WAIT = float(os.environ.get('V5_WAIT', 0.5))                          # seconds a graphic may take from the next pictures to wait for a word
+SPLIT = GRAPH.get('split', {})
+for i_, x in enumerate(shots): x['room'] = (shots[i_ + 1]['t'] if i_ + 1 < len(shots) else END) - x['t']
 M = [need(x) for x in shots]
 for i_, x in enumerate(shots):                                        # a label stays up until its own noun has been said
     tx_ = x['pic']['text']
@@ -122,22 +138,44 @@ for i_, x in enumerate(shots):                                        # a label 
     if said_: M[i_] = max(M[i_], round(said_[0] - x['t'] + 0.25, 2))
 # every picture as near its words as the needed lengths allow: isotonic regression (pool adjacent violators), the start of the
 # video and of the body fixed. t[i] = u[i] + the lengths needed before i, and u may never fall.
-cum = [0.0]
-for m_ in M[:-1]: cum.append(cum[-1] + m_)
-cuts = [0] + [i for i, x in enumerate(shots) if x['pi'] == 0 and x['p'] == 4 and i] + [len(shots)]
-for n_, (a_, b_) in enumerate(zip(cuts, cuts[1:])):
-    t_a = 0.0 if a_ == 0 else HOOK_END
-    t_b = HOOK_END if b_ < len(shots) else END
-    low, high = t_a - cum[a_], t_b - sum(M[a_:b_]) - cum[a_]
-    if high < low - 1e-6: sys.exit(f'V5 BUILD FAIL: {b_ - a_} pictures need {sum(M[a_:b_]):.1f} s and have {t_b - t_a:.1f} s')
-    blocks = []
-    for i in range(a_ + 1, b_):
-        blocks.append([shots[i]['t'] - cum[i], 1])
-        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
-            v2, w2 = blocks.pop(); v1, w1 = blocks.pop(); blocks.append([(v1 * w1 + v2 * w2) / (w1 + w2), w1 + w2])
-    shots[a_]['t'] = t_a; i = a_ + 1
-    for v_, w_ in blocks:
-        for _ in range(w_): shots[i]['t'] = min(max(v_, low), high) + cum[i]; i += 1
+ideal = [x['t'] for x in shots]
+def balance():
+    for x, t_ in zip(shots, ideal): x['t'] = t_
+    cum = [0.0]
+    for m_ in M[:-1]: cum.append(cum[-1] + m_)
+    cuts = [0] + [i for i, x in enumerate(shots) if x['pi'] == 0 and x['p'] == 4 and i] + [len(shots)]
+    for n_, (a_, b_) in enumerate(zip(cuts, cuts[1:])):
+        t_a = 0.0 if a_ == 0 else HOOK_END
+        t_b = HOOK_END if b_ < len(shots) else END
+        low, high = t_a - cum[a_], t_b - sum(M[a_:b_]) - cum[a_]
+        if high < low - 1e-6: raise OverflowError(f'{b_ - a_} pictures need {sum(M[a_:b_]):.1f} s and have {t_b - t_a:.1f} s')
+        blocks = []
+        for i in range(a_ + 1, b_):
+            blocks.append([shots[i]['t'] - cum[i], 1])
+            while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
+                v2, w2 = blocks.pop(); v1, w1 = blocks.pop(); blocks.append([(v1 * w1 + v2 * w2) / (w1 + w2), w1 + w2])
+        shots[a_]['t'] = t_a; i = a_ + 1
+        for v_, w_ in blocks:
+            for _ in range(w_): shots[i]['t'] = min(max(v_, low), high) + cum[i]; i += 1
+def off_their_words():
+    """Pictures whose label's noun is no longer said while they show."""
+    return [i for i, x in enumerate(shots) if not full(x['pic']) and x['pic']['text']['type'] in ('label', 'name')
+            and not label_spoken(x['pic']['text']['words'], W, x['t'], shots[i + 1]['t'] if i + 1 < len(shots) else END)]
+extra = lambda i: M[i] - shots[i].get('base', M[i])
+for _ in range(900):                       # wait for every word, then take back only what a label or the hook's length needs
+    try: balance()
+    except OverflowError as e_:
+        wide = [i for i in range(len(shots)) if extra(i) > 0.001]
+        if not wide: sys.exit(f'V5 BUILD FAIL: {e_}')
+        for i in wide: M[i] -= min(0.2, extra(i))
+        continue
+    cut = False
+    for j in off_their_words():
+        before = [i for i in range(j - 1, max(j - 8, -1), -1) if extra(i) > 0.001][:1]          # it starts late: something before it
+        after = [i for i in range(j, min(j + 8, len(shots))) if extra(i) > 0.001][:1]              # it ends early: something after pulls it
+        near = (before or after) if shots[j]['t'] >= ideal[j] - 0.05 else (after or before)
+        if near: M[near[0]] -= min(0.25, extra(near[0])); cut = True
+    if not cut: break
 ends = lambda i: shots[i + 1]['t'] if i + 1 < len(shots) else END
 for i, x in enumerate(shots): x['end'] = ends(i)
 
@@ -203,45 +241,86 @@ def graphic(spec, place, has_kick):
         if place == 'lower band, full width': y = 250 if not has_kick else 330
     return dict(k='panel', x=x, y=g.pop('y', y), w=w, h=h, **g)
 
+def payer_picture(x):
+    """[data URI, caption] of a known payer's small picture; ['', ''] for an empty slot."""
+    row = GRAPH.get('payer_pictures', {}).get(x.get('name'))
+    if not row or x.get('state') == 'empty': return ['', '']
+    import base64, io
+    from PIL import Image, ImageOps
+    im = ImageOps.fit(Image.open(video / row[0]).convert('RGB'), (280, 270), Image.LANCZOS, centering=(0.5, 0.35))
+    buf = io.BytesIO(); im.save(buf, 'JPEG', quality=88)
+    return ['data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode(), row[1]]
+def takeaway(shot, pic):
+    """False when the box under a full-frame graphic would only say again what the graphic and the headline already say."""
+    def words(g):
+        if isinstance(g, dict): return [x for k, v in g.items() if k not in ('claim', 'on', 'state', 'colour', 'kind', 'view') for x in words(v)]
+        if isinstance(g, list): return [x for v in g for x in words(v)]
+        return [str(g)]
+    tok = lambda t: {w[:5] if not w[0].isdigit() else w for w in re.findall(r'\d+(?:\.\d+)?|[a-z]{4,}', t.lower())}
+    new = tok(pic['text']['words']); have = tok(' '.join(words(pic['graphic']) + [shot['sc']['headline']]))
+    return bool(new) and len(new & have) < 0.5 * len(new)
 PAY = ['cyan', 'violet', 'lime', 'orange', 'yellow', 'pink']
 def world(pl): return [round(((pl['lon'] % 360) - 140) * 20, 1), round((60 - pl['lat']) * 20, 1)]
 def full_el(shot, pic, key, t, end):
     """The full-frame graphic of one picture: element + (seconds after picture start at which it is whole)."""
-    g = pic['graphic']; kind, ps = parts(pic); t0 = t + lead(shot); last = end - hold(kind) - GROW[kind] - t0; k = len(ps)
+    g = pic['graphic']; kind, ps = parts(pic); t0 = t + lead(shot)
     if norm(g.get('title', '')) == norm(shot['sc']['headline']): g = dict(g, title='')            # not the headline twice
     delays, prev = {}, 0.0
     for i, x in enumerate(ps):
-        at, _ = find(shot['p'], x['on'], max(0, shot['k'] - 3)) if x.get('on') else (None, 0)
-        d = (at - T0 - t0 - 0.05) if at is not None else STEP + i * 0.6
-        d = max(d, STEP + i * STEP, prev + (STEP if i else 0)); d = min(d, last - (k - 1 - i) * STEP + 1e-3)
-        delays[id(x)] = prev = round(max(d, 0.05), 3)
+        at = word_at(shot, x.get('on'))
+        d = (at - T0 - t0 - EARLY) if at is not None else STEP + i * 0.6
+        d = min(d, end - hold(kind) - GROW[kind] - t0)                     # no room: early rather than gone too soon
+        d = max(d, STEP + (i * STEP if at is None else 0))
+        delays[id(x)] = prev = round(d, 3)
+        if at is not None: PARTS.append((key, x.get('on'), round(t0 + d + T0 - at, 2)))
     whole = max(delays.values(), default=STEP) + GROW[kind]
-    e = dict(t0=round(t0, 3), t1=round(end - 0.02, 3), title=esc(g.get('title', '')), box=[120, 250, 1680, 620])
+    B = 880 if takeaway(shot, pic) else 1008
+    e = dict(t0=round(t0, 3), t1=round(end - 0.02, 3), title=esc(g.get('title', '')), box=[120, 232, 1680, B - 232])
     if kind == 'who':
-        e.update(k='gwho', items=[[esc(x['name']), esc(x.get('when', '')), PAY[i], x.get('state', 'empty'), delays.get(id(x), 0.1)] for i, x in enumerate(g['payers'])], vsize=44)
+        e.update(k='gwho', items=[[esc(x['name']), esc(x.get('when', '')), PAY[i], x.get('state', 'empty'), delays.get(id(x), 0.1), *payer_picture(x)] for i, x in enumerate(g['payers'])], vsize=54, box=[70, 232, 1780, min(B, 962) - 232])
     elif kind == 'chart':
-        e.update(k='gchart', box=[200, 250, 1520, 620], items=[[esc(x['label']), x['value'], esc(x['shown']), x.get('colour', 'cyan'), delays[id(x)]] for x in ps])
+        e.update(k='gchart', box=[140, 215, 1640, (900 if takeaway(shot, pic) else 1010) - 215], items=[[esc(x['label']), x['value'], esc(x['shown']), x.get('colour', 'cyan'), delays[id(x)]] for x in ps])
         if g.get('max'): e['max'] = g['max']
-        if any(x['value'] < 0 for x in ps): e['box'], e['vsize'] = [200, 240, 1520, 660], 90
+        if any(x['value'] < 0 for x in ps): e['vsize'] = 110
     elif kind == 'ring' and len(g['rings']) > 1:
-        e.update(k='grings', box=[260, 250, 1400, 640], items=[[x['share'], esc(x['shown']), esc(x['label']), x.get('colour', 'yellow'), delays[id(x)]] for x in ps])
+        e.update(k='grings', box=[160, 232, 1600, B - 232], items=[[x['share'], esc(x['shown']), esc(x['label']), x.get('colour', 'yellow'), delays[id(x)]] for x in ps])
     elif kind == 'ring':
-        x = g['rings'][0]; e.update(k='gshare', box=[150, 250, 1620, 620], share=x['share'], big=esc(x['shown']), sub=esc(x['label']), col=x.get('colour', 'yellow'), d=delays[id(x)])
+        x = g['rings'][0]; e.update(k='gshare', share=x['share'], big=esc(x['shown']), sub=esc(x['label']), col=x.get('colour', 'yellow'), d=delays[id(x)])
     elif kind == 'timeline':
         e.update(k='gline', items=[[esc(x['when']), esc(x['what']), 'on' if x.get('state') == 'on' else '', delays[id(x)]] for x in ps])
+    elif kind == 'sum' and ps[0]['big'] in SPLIT:
+        sp = SPLIT[ps[0]['big']]
+        e.update(k='gsplit', total=esc(sp['total']), total_label=esc(sp['total_label']),
+                 parts=[[sp['parts'][i], esc(x['small'] + sp['suffix'][i]), sp['colours'][i], delays[id(x)]] for i, x in enumerate(ps)])
     elif kind == 'sum':
-        e.update(k='gsum', items=[[esc(x['big']), esc(x['small']), x.get('colour', 'white'), delays[id(x)]] for x in ps])
+        ops = g.get('ops') or GRAPH.get('ops', {}).get(ps[0]['big'])
+        if len(ps) > 1 and (not ops or len(ops) != len(ps)): sys.exit(f'V5 BUILD FAIL: {key} is a sum with no signs (+, -, =) between its terms: add them to graphics.yaml ops')
+        ops = ops or ['']
+        big = lambda x, i: re.sub(r'^[+-]', '', x['big']) if i and ops[i] else (x['big'][1:] if x['big'].startswith('+') else x['big'])
+        def amount(t):
+            m = re.search(r'\$(\d+(?:\.\d+)?)\s?(bn|m|billion|million)', t)
+            return None if not m else float(m.group(1)) / (1000 if m.group(2) in ('m', 'million') else 1)
+        am = [amount(x['big']) for x in ps]; top = max([v for v in am if v], default=0); blocks, run = [None] * len(ps), 0.0
+        if sum(v is not None for v in am) > 1:
+            for i, v in enumerate(am):
+                if v is None: continue
+                sign = ops[i]
+                if sign == '&minus;': run -= v; blocks[i] = [run / top, v / top]                  # taken off the end
+                elif sign == '+': blocks[i] = [run / top, v / top]; run += v
+                elif sign == '=' and '&minus;' in ops: blocks[i] = [0.0, v / top]                  # what is left
+                else: blocks[i] = [0.0, v / top]; run = v if i == 0 else run
+        e.update(k='gsum', items=[[esc(big(x, i)), esc(x['small']), x.get('colour', 'white'), delays[id(x)], ops[i], blocks[i]] for i, x in enumerate(ps)])
     elif kind == 'list':
         e.update(k='glist', items=[[esc(str(x['n'])), esc(x['text']), delays[id(x)]] for x in ps], mark=esc(g.get('unknown', '')))
     elif kind == 'document':
-        e.update(k='gdoc', box=[120, 250, 1680, 610], kick=esc(g.get('note', '')), tight=int(k > 2 or len(g.get('title', '')) > 40), size=68 if k < 3 and len(g.get('title', '')) <= 40 else 46, msize=50 if k < 3 and len(g.get('title', '')) <= 40 else 38, rows=2 if k < 3 and len(g.get('title', '')) <= 40 else 0, lines=[[esc(x['text']), delays[id(x)]] for x in ps])
+        e.update(k='gdoc', box=[120, 232, 1680, B - 232 - 6], kick=esc(g.get('note', '')), tight=int(k > 2), size=92 if k < 3 else 74, msize=66 if k < 3 else 56, rows=3 if k < 3 else 0, lines=[[esc(x['text']), delays[id(x)]] for x in ps])
     elif kind == 'map':
         v = VIEWS.get(key)
         if not v: sys.exit(f'V5 BUILD FAIL: {key} is a map with no view in graphics.yaml')
         sides = v.get('sides', {})
         e.update(k='gmap', t0=round(t, 3), pins=[world(x) + [esc(x['name']), esc(x.get('note', '')), 1 if x.get('state') == 'new' else 0, sides.get(x['name'], 'r'), delays.get(id(x), 0.1)] for x in g['places']])
         e['from'], e['to'], e['zoom_s'] = v['from'], v['to'], v.get('zoom_s', 1.4)
-        e.pop('box')
+        e.pop('box'); e['ty'] = 960 if not takeaway(shot, pic) else 210
         whole = max(whole + t0 - t, e['zoom_s']) - LEAD
     return e, t0 + whole
 
@@ -259,7 +338,7 @@ for n, p in enumerate(paras_in):
     a = next(s['t'] for s in shots if s['p'] == p); b = max(s['end'] for s in shots if s['p'] == p)
     PARAS.append(dict(bg='paper', p=p, t0=round(a - T0, 3), t1=round(min(b - T0, TOTAL), 3), chapter=None))
 ntr = 0
-UNSPOKEN, WHOLE = [], []
+UNSPOKEN, WHOLE, PARTS = [], [], []
 last_scene_of_chapter = None
 for j, i in enumerate(use):
     s = shots[i]; pic = s['pic']; sc = s['sc']; key = f"{sc['scene']}.{s['pi']}"
@@ -273,7 +352,10 @@ for j, i in enumerate(use):
     if s['p'] <= 3 and not s['chapter']: shot['tr'] = 'dis'                     # the opening has no hard-edged wipes or slides
     if j == 0: shot['tr'] = 'cut'
     side = None
-    if isfull: shot['soft'] = 1
+    if isfull:       # every graphic's background lands at the same middle level, whatever its picture
+        from PIL import ImageStat
+        lum = ImageStat.Stat(Image.open(picfile(pic['file'])).convert('L').resize((96, 54))).mean[0]
+        shot['soft'], shot['bright'] = 1, round(min(2.8, max(0.4, 78 / max(lum, 1))), 2)
     elif iw / ih < 1.2:                                                         # an upright picture: half the frame, the words on the other half
         side = 'left' if 'right' in pic['text']['place'] or 'left' not in pic['text']['place'] else 'right'
         shot['split'], shot['cw'] = side, 960
@@ -323,7 +405,7 @@ for j, i in enumerate(use):
         e_['t0'] = round(max(t + lead(s), min(e_['t0'], end - 0.02 - a_ - HOLD)), 3)
         WHOLE.append((key, e_['mode'], round(end - e_['t0'] - a_, 2), HOLD))
     if el['k'] == 'panel': hold_panel(el)
-    add.append(el)
+    if not (isfull and not takeaway(s, pic)): add.append(el)
     if isfull:
         ge, whole = full_el(s, pic, key, t, end); add.insert(1, ge)
         WHOLE.append((key, ge['k'], round(end - whole, 2), hold(parts(pic)[0])))
@@ -339,7 +421,7 @@ for j, i in enumerate(use):
         ge['t0'] = round(max(gat, t + 0.3), 3); ge['t1'] = round(end - 0.02, 3)
         hold_panel(ge); add.append(ge)
     if not pic.get('credit'): sys.exit(f'V5 BUILD FAIL: {key} has no credit')
-    add.append(dict(k='src', cr=1, t=esc(pic['credit']), top=True, t0=round(t + 0.2, 3), t1=round(end - 0.02, 3)))
+    if not (isfull and pic['credit'].startswith('Photo: NASA')): add.append(dict(k='src', cr=1, t=esc(pic['credit']), top=True, t0=round(t + 0.2, 3), t1=round(end - 0.02, 3)))
     bottom_right = pic['text']['place'] in ('bottom right', 'lower band, full width')
     if sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
         add.append(dict(k='src', t=esc(sc['source_line']), left=bottom_right, t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
@@ -362,7 +444,7 @@ html = (open(HERE / 'page2.html').read().replace('__BEATS__', json.dumps(BEATS))
         .replace('__MAP__', (HERE / 'worldmap.json').read_text()).replace('__FACES__', '{}').replace('__LOGO__', '""').replace('__TOTAL__', str(round(TOTAL, 3))))
 out = work / ('hook.html' if mode == 'hook' else 'page.html'); out.write_text(html)
 import glyphs; glyphs.check_file(out)
-json.dump(dict(T0=T0, TOTAL=TOTAL, mode=mode, beats=[{k: b[k] for k in ('t0', 'dur', 'para', 'id', 'add')} for b in BEATS], whole=WHOLE), open(work / ('hook_meta.json' if mode == 'hook' else 'meta.json'), 'w'))
+json.dump(dict(T0=T0, TOTAL=TOTAL, mode=mode, beats=[{k: b[k] for k in ('t0', 'dur', 'para', 'id', 'add')} for b in BEATS], whole=WHOLE, parts=PARTS), open(work / ('hook_meta.json' if mode == 'hook' else 'meta.json'), 'w'))
 (work / 'build_warnings.txt').write_text('\n'.join(WARN))
 ds = [b['dur'] for b in BEATS]
 print(f'scene page [{mode}]: {len(BEATS)} pictures, {TOTAL:.1f} s, clock 0 = video {T0:.2f} s; {len(BEATS) / TOTAL * 60:.1f} a minute; '
