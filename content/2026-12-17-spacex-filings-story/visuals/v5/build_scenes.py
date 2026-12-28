@@ -7,7 +7,7 @@ import json, os, pathlib, re, sys, wave
 HERE = pathlib.Path(__file__).resolve().parent
 import site; sys.path += [site.getusersitepackages(), f'{sys.base_prefix}/lib/python{sys.version_info[0]}.{sys.version_info[1]}/site-packages']      # PyYAML and fontTools sit outside the pinned render venv
 import yaml
-sys.path.insert(0, str(HERE)); from stops import HOLD, kicker, too_short, label_spoken, takeaway
+sys.path.insert(0, str(HERE)); from stops import HOLD, kicker, too_short, label_spoken, takeaway, title_only, FIGURES, FIRST
 video, work = (pathlib.Path(a).resolve() for a in sys.argv[1:3]); work.mkdir(parents=True, exist_ok=True)
 mode = (sys.argv[3:] or ['--body'])[0].lstrip('-')
 REPO = video.parents[1]; sys.path.insert(0, str(REPO / 'pipeline/render/engine'))
@@ -255,7 +255,7 @@ PAY = ['cyan', 'violet', 'lime', 'orange', 'yellow', 'pink']
 def world(pl): return [round(((pl['lon'] % 360) - 140) * 20, 1), round((60 - pl['lat']) * 20, 1)]
 def full_el(shot, pic, key, t, end):
     """The full-frame graphic of one picture: element + (seconds after picture start at which it is whole)."""
-    g = pic['graphic']; kind, ps = parts(pic); t0 = t + lead(shot)
+    g = pic['graphic']; kind, ps = parts(pic); t0 = t + min(lead(shot), 0.3)          # the empty frame is up by 0.4 s, also after a chapter's fade
     if norm(g.get('title', '')) == norm(shot['sc']['headline']): g = dict(g, title='')            # not the headline twice
     delays, prev = {}, 0.0
     for i, x in enumerate(ps):
@@ -265,7 +265,11 @@ def full_el(shot, pic, key, t, end):
         d = max(d, STEP + (i * STEP if at is None else 0))
         delays[id(x)] = prev = round(d, 3)
         if at is not None: PARTS.append((key, x.get('on'), round(t0 + d + T0 - at, 2)))
+    if kind in FIGURES and ps:                                             # the first figure or line lights by 1.0 s; the others stay on their words
+        first = min(ps, key=lambda x: delays[id(x)])
+        delays[id(first)] = min(delays[id(first)], round(FIRST - (t0 - t), 3))
     whole = max(delays.values(), default=STEP) + GROW[kind]
+    BUILDUP.append((key, kind, round(t0 - t, 2), round(t0 - t + min(delays.values(), default=STEP), 2)))
     B = 880 if takeaway(shot['sc']['headline'], pic) else 1008
     e = dict(t0=round(t0, 3), t1=round(end - 0.02, 3), title=esc(g.get('title', '')), box=[120, 232, 1680, B - 232])
     if kind == 'who':
@@ -330,7 +334,7 @@ for n, p in enumerate(paras_in):
     a = next(s['t'] for s in shots if s['p'] == p); b = max(s['end'] for s in shots if s['p'] == p)
     PARAS.append(dict(bg='paper', p=p, t0=round(a - T0, 3), t1=round(min(b - T0, TOTAL), 3), chapter=None))
 ntr = 0
-UNSPOKEN, WHOLE, PARTS = [], [], []
+UNSPOKEN, WHOLE, PARTS, BUILDUP = [], [], [], []
 last_scene_of_chapter = None
 for j, i in enumerate(use):
     s = shots[i]; pic = s['pic']; sc = s['sc']; key = f"{sc['scene']}.{s['pi']}"
@@ -427,6 +431,8 @@ for j, i in enumerate(use):
     BEATS.append(dict(t0=round(t, 3), dur=round(end - t, 3), para=paras_in.index(s['p']), add=add, id=key))
 
 if UNSPOKEN: sys.exit('V5 BUILD FAIL: a label whose own noun is not spoken while its picture shows: ' + '; '.join(UNSPOKEN))
+bare = title_only(BUILDUP)
+if bare: sys.exit('V5 BUILD FAIL: a full-frame graphic with only its title: ' + '; '.join(bare))
 short = too_short(WHOLE)
 if short: sys.exit('V5 BUILD FAIL: a chart or graphic fully drawn for too short a time: ' + '; '.join(short))
 used = {o['img']: shots[i]['pic']['file'] for i in use for o in [dict(img=pathlib.Path(shots[i]['pic']['file']).stem)]}

@@ -145,7 +145,8 @@ def built_pages(video):
 def _tokens(x):
     out = set()
     def walk(x):
-        if isinstance(x, str): out.update(re.findall(r'[a-z0-9]+', re.sub(r'</?[a-zA-Z][^>]*>', ' ', html.unescape(x)).lower()))
+        if isinstance(x, str):
+            if not x.startswith('data:'): out.update(re.findall(r'[a-z0-9]+', re.sub(r'</?[a-zA-Z][^>]*>', ' ', html.unescape(x)).lower()))      # an embedded picture is not words
         elif isinstance(x, dict):
             for k, v in x.items():
                 if k not in ('mask', 'img', 'k'): walk(v)
@@ -166,13 +167,96 @@ def builder(video):
     return None
 
 
-def page_faults(video):
+# What a page element holds that is not words (visuals/v5/page2.html's renderers). Everything else is taken as drawn, so a new key is read, not skipped.
+NOT_TEXT = ('k', 'c', 'col', 'img', 'mask', 'bg', 'tr', 'mode', 'kind', 'split', 'colour')      # strings: kinds, colours, file names
+GEOMETRY = ('x', 'y', 'w', 'h', 'r', 'box', 't0', 't1', 'size', 'vsize', 'lsize', 'msize', 'tsize', 'ty', 'd', 'max', 'share', 'from', 'to', 'zoom_s',
+            'cr', 'px', 'py', 'rot', 'rows', 'tight', 'z', 'fx', 'fy', 'ox', 'oy', 'pad', 'cw', 'dim', 'bright', 'soft', 'run')      # numbers only
+# the places in a row of items/parts/pins/lines that are a number to scale, a delay, a colour or a state: (element kind or panel mode, list) -> indexes
+ROW_DATA = {('gchart', 'items'): (1, 3, 4), ('gline', 'items'): (2, 3), ('gsum', 'items'): (2, 3, 5), ('gsplit', 'parts'): (0, 2, 3),
+            ('grings', 'items'): (0, 3, 4), ('gwho', 'items'): (2, 3, 4, 5), ('glist', 'items'): (2,), ('gmap', 'pins'): (0, 1, 4, 5, 6), ('gdoc', 'lines'): (1,),
+            ('bars', 'items'): (1, 3), ('line', 'items'): (2,), ('sum', 'items'): (2,)}
+
+
+def drawn_texts(el):
+    """-> every text one element of a built page draws, as the screen shows it (for a picture: the screens drawn inside it)."""
+    kind = el.get('mode') if el.get('k') == 'panel' else el.get('k'); out = []
+
+    def walk(x, key):
+        if isinstance(x, str):
+            if key not in NOT_TEXT and not x.startswith('data:'): out.append(html.unescape(re.sub(r'</?[a-zA-Z][^>]*>', ' ', x)))
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                if (kind, k) in ROW_DATA and isinstance(v, list):
+                    for row in v:
+                        if not isinstance(row, list): walk(row, k); continue
+                        for n, cell in enumerate(row):
+                            if n not in ROW_DATA[(kind, k)]: walk(cell, None)
+                else: walk(v, k)
+        elif isinstance(x, list):
+            for v in x: walk(v, key)
+        elif isinstance(x, (int, float)) and not isinstance(x, bool) and key not in GEOMETRY: out.append(str(x))
+    walk(el.get('screen') if el.get('k') == 'bgm' else el, None)
+    return [t for t in out if t]
+
+
+def page_texts(video):
+    """-> [(where, text, the text's own record)] of everything the built pages draw, then what graphics.yaml holds for drawings that are not tied to one
+    picture (split bar, payer captions), so an edit there is read even before the page is rebuilt. The record is non-empty only for the plan's on-screen
+    credit of a picture that has a row in visuals/sources.yaml: the year in "Photo: NASA, June 2011" is that row's date, not a claim of the script."""
+    rows = _source_rows(video)
+    record = {f'{sc.get("scene")}.{i}': (str(p.get('credit') or ''), rows.get(pathlib.PurePosixPath(str(p.get('file'))).stem) or {}) for sc, i, p, _ in pictures(video)}
+    out = []
+    for _, beats, _ in built_pages(video):
+        for b in beats:
+            credit, row = record.get(str(b.get('id')), ('', {}))
+            for el in b.get('add', []):
+                for t in drawn_texts(el):
+                    own = f'{row.get("date_created") or ""} {row.get("title") or ""}' if el.get('k') == 'src' and el.get('cr') and t == html.unescape(credit) else ''
+                    out.append((str(b.get('id')), t, own))
+    g = _graphics_file(video)
+    for sp in (g.get('split') or {}).values():
+        for k, v in sp.items():
+            if k not in ('colours', 'parts'): out += [('graphics.yaml split', html.unescape(str(x)), '') for x in (v if isinstance(v, list) else [v])]
+    out += [('graphics.yaml payer_pictures', str(row[1]), '') for row in (g.get('payer_pictures') or {}).values()]
+    return out
+
+
+def _graphics_file(video):
+    import yaml
+    f = pathlib.Path(video) / 'visuals/v5/graphics.yaml'
+    return (yaml.safe_load(f.read_text()) if f.exists() else None) or {}
+
+
+def _takeaway(video):
+    """The builder's own rule for leaving out the takeaway line under a full-frame graphic (stops.py beside the BUILDER), else None."""
+    f = (pathlib.Path(video) / str(builder(video))).parent / 'stops.py'
+    if not f.is_file(): return None
+    ns = {'__name__': 'v5_stops'}; exec(compile(f.read_text(), str(f), 'exec'), ns)
+    return ns.get('takeaway')
+
+
+def _source_rows(video):
+    """-> {picture name: its row} of visuals/sources.yaml."""
+    import yaml
+    f = pathlib.Path(video) / 'visuals/sources.yaml'
+    d = (yaml.safe_load(f.read_text()) if f.exists() else None) or {}
+    return {str(r.get('id')): r for r in d.get('items') or []}
+
+
+def page_faults(video, notes=None):
     """Is the built film the scene file's? -> (fails, how many pictures matched). Every picture of the plan is on a built page with its own file, its words,
-    credit, headline and source line; no page picture is missing from the plan."""
+    credit, headline and source line; no page picture is missing from the plan; the page draws no word that no plan file holds.
+    Two omissions are the film's design and nothing else is: the takeaway line under a full-frame graphic when the builder's own takeaway() says it only
+    repeats; and the on-screen "Photo: NASA" credit on a full-frame graphic (the photo is a blurred background), if the picture's credit line is in
+    visuals/sources.yaml. notes (a list) is filled with what was left out."""
     if not builder(video): return ['visuals/spec.py names no BUILDER, so the film is built from spec.py and not from visuals/SCENES.yaml: the scene checks judged a film that is not made'], 0
     pages = built_pages(video)
     if not pages: return ['no built page to compare with visuals/SCENES.yaml (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round> builds it)'], 0
     beats = {str(b.get('id')): b for _, bs, _ in pages for b in bs}
+    takeaway, rows = _takeaway(video), _source_rows(video); no_line, no_credit, split_bars = [], [], []
+    splits = _graphics_file(video).get('split') or {}
+    # the plan's files: the scene file, the builder's graphics file, and the section names of the narration (the chapter kicker)
+    held = _tokens(scenes(video)) | _tokens(_graphics_file(video)) | _tokens([r.get('sec') for r in lines(video)])
     per = {}
     for sc, i, pic, extra in pictures(video): per.setdefault(str(sc.get('scene')), []).append((f'{sc.get("scene")}.{i}', sc, pic, extra))
     fails, missing, ids = [], [], set()
@@ -185,11 +269,37 @@ def page_faults(video):
             shown = [str(o.get('img')) for o in b.get('add', []) if o.get('k') == 'bgm']
             if stem not in shown: fails.append(f'{key}: the built page shows {", ".join(dict.fromkeys(shown)) or "no picture"}, the plan says {stem}'); continue
             here = _tokens(b.get('add'))
-            lost = _tokens(shown_text(pic, extra) + [str(pic.get('credit') or '')]) - here - _tokens(str(sc.get('headline') or ''))
+            full = pic.get('layout') not in (None, 'photo'); text = (pic.get('text') or {}).get('words')
+            want = _tokens(shown_text(pic, extra))
+            if full and text and takeaway and not takeaway(str(sc.get('headline') or ''), pic):
+                rest = _tokens(shown_text(dict(pic, text=None), extra))
+                if (want - rest) - here: no_line.append(key)
+                want = rest
+            graphic = pic.get('graphic') if full else None
+            terms = graphic.get('terms') if isinstance(graphic, dict) else None
+            sp = splits.get(terms[0].get('big')) if terms else None
+            if sp and any(o.get('k') == 'gsplit' for o in b.get('add', [])):
+                # the builder draws this sum as one bar that splits (graphics.yaml "split"): the bar's total and part labels stand for the terms' "big"
+                left = _tokens(shown_text(dict(pic, text=None, graphic=dict(graphic, terms=[dict(t, big='') for t in terms])), extra))
+                gone = _tokens([t.get('big') for t in terms]) - left
+                want = (want - gone) | _tokens([sp.get('total'), sp.get('total_label'), sp.get('parts')]); split_bars.append(key)
+            credit = str(pic.get('credit') or ''); absent = _tokens(credit) - here
+            if full and absent and credit.startswith('Photo: NASA'):
+                if 'NASA' in str((rows.get(stem) or {}).get('credit_line') or ''): no_credit.append(key)
+                else: fails.append(f'{key}: no on-screen credit on this full-frame graphic (blurred photo), so {stem} needs its NASA credit_line in visuals/sources.yaml for the description, and has none')
+            else: want |= _tokens(credit)
+            lost = want - here - _tokens(str(sc.get('headline') or ''))
             if n == 0: lost |= _tokens(str(sc.get('headline') or '')) - whole
             if n == len(items) - 1: lost |= _tokens(str(sc.get('source_line') or '')) - here
             if lost: fails.append(f'{key}: words of the plan that the built page does not show: {", ".join(sorted(lost)[:6])}')
     if missing: fails.insert(0, f'{len(missing)} of {len(ids)} pictures of the plan are on no built page, e.g. {", ".join(missing[:5])}')
+    for key, b in beats.items():
+        alien = _tokens([drawn_texts(el) for el in b.get('add', [])]) - held
+        if alien: fails.append(f'{key}: the built page draws words that no plan file holds: {", ".join(sorted(alien)[:6])}')
+    if notes is not None:
+        if no_line: notes.append(f"{len(no_line)} takeaway lines left out by the builder's takeaway() rule")
+        if split_bars: notes.append(f'{len(split_bars)} sums drawn as one split bar (graphics.yaml split)')
+        if no_credit: notes.append(f'{len(no_credit)} full-frame graphics with no on-screen NASA credit (blurred photo): their credit lines are in visuals/sources.yaml and belong in the package description')
     extra_ids = sorted(set(beats) - ids)
     if extra_ids: fails.append(f'{len(extra_ids)} pictures on the built page are not in the plan, e.g. {", ".join(extra_ids[:5])}')
     return fails, len(ids) - len(missing)

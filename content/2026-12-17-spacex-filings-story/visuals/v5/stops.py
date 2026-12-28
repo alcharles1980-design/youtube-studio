@@ -20,6 +20,20 @@ def label_spoken(words, spoken, a, b):
     said = [norm(w[0]) for w in spoken if a - 0.5 <= w[1] <= b + 0.3]
     return not stems or any(x.startswith(m) or (len(x) >= 4 and m.startswith(x)) for x in said for m in stems)
 
+FIRST = 1.0                                                  # seconds after the picture's start by which the first figure or line shows
+FIGURES = ('chart', 'ring', 'timeline', 'sum', 'list')       # kinds whose parts are figures or lines
+FRAMED = FIGURES + ('who', 'map', 'document')                # kinds page2.html draws an empty frame for (tests/test_v5_builder.py drives each)
+
+def title_only(graphics):
+    """graphics: [(key, kind, frame at, first part at)], seconds after the picture's start -> the lines that fail: nothing but the
+    title for over 0.6 s, or a first figure later than FIRST."""
+    out = []
+    for k, kind, frame, first in graphics:
+        bare = frame if kind in FRAMED else first
+        if bare > 0.6: out.append(f'{k} {kind} only its title for {bare:.2f} s')
+        elif kind in FIGURES and first > FIRST + 0.01: out.append(f'{k} {kind} first figure at {first:.2f} s')
+    return out
+
 def takeaway(headline, pic):
     """False when the box under a full-frame graphic would only say again what the graphic and the headline already say."""
     def words(g):

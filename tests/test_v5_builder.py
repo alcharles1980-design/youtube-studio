@@ -32,6 +32,36 @@ if V5.exists():      # the three build stops of the draft 5d pictures review
     assert not stops.label_spoken('Shipping firms', said, 4.0, 6.0)
     assert stops.label_spoken('Starship (model)', said, 4.0, 6.0)         # the same disclosure written after the name
     assert stops.label_spoken('Model: none in 2025', said, 4.0, 6.0)      # a model disclosure, not a label of a noun
+    # build-up: a full-frame graphic is never only its title
+    assert stops.title_only([('a', 'chart', 0.3, 0.9), ('b', 'map', 0.1, 5.0)]) == []
+    assert stops.title_only([('a', 'chart', 0.3, 5.6)]) == ['a chart first figure at 5.60 s']
+    assert stops.title_only([('a', 'new kind', 0.1, 4.0)]) == ['a new kind only its title for 4.00 s']
     built = (V5 / 'build_scenes.py').read_text()
+    assert 'bare = title_only(BUILDUP)' in built
     assert all(x in built for x in ('kicker(SEC[', 'short = too_short(WHOLE)', 'label_spoken(pic[', 'if UNSPOKEN', 'if short: sys.exit'))
+try: from playwright.sync_api import sync_playwright
+except ImportError: sync_playwright = None
+if V5.exists() and sync_playwright:      # the renderers themselves: every part due at 9 s, seen at 0.6 s
+    html = (V5 / 'page2.html').read_text()
+    for a, b in (('__BEATS__', '[]'), ('__PARAS__', '[]'), ('__MAP__', '{"land":"","reefs":"","states":""}'), ('__FACES__', '{}'), ('__LOGO__', '""'), ('__TOTAL__', '10')): html = html.replace(a, b)
+    box = dict(box=[120, 232, 1680, 700], title='T')
+    cases = {'gchart': dict(items=[['2025', 5, '$5bn', 'cyan', 9], ['2026', 9, '$9bn', 'cyan', 9]]), 'gline': dict(items=[['2025', 'w', '', 9], ['2026', 'w', '', 9]]),
+             'gsum': dict(items=[['$1', 'w', 'white', 9, '', None], ['$2', 'w', 'white', 9, '=', None]]), 'gshare': dict(share=.3, big='30%', sub='of it', d=9),
+             'grings': dict(items=[[.3, '30%', 'x', 'cyan', 9], [.4, '40%', 'y', 'cyan', 9]]), 'glist': dict(items=[['1', 'w', 9], ['2', 'w', 9]]),
+             'gwho': dict(items=[['n', '', 'cyan', 'new', 9, '', '']]), 'gmap': {'from': [0, 0, 1], 'to': [0, 0, 1], 'zoom_s': 1, 'pins': [[0, 0, 'n', '', 1, 'r', 9]]}}
+    seen = '''([k, o]) => { const d = document.getElementById('fx'); d.innerHTML = O[k](o, 0.6);
+      const up = e => { let v = 1; for (; e && e !== d; e = e.parentElement) v *= +getComputedStyle(e).opacity; return v; };
+      const holes = [...d.querySelectorAll('[data-hole],[style*="dashed"]')].filter(e => up(e) > 0.15).length;
+      return [holes, ['$5bn', '$9bn', '$1', '$2', '30%', '40%'].filter(t => [...d.querySelectorAll('*')].some(e => !e.children.length && e.textContent === t && up(e) > 0.05))]; }'''
+    try:
+        import os
+        if pathlib.Path('/opt/pw-browsers').is_dir(): os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/opt/pw-browsers')
+        with sync_playwright() as pw, tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / 'p.html'; f.write_text(html); br = pw.chromium.launch(); pg = br.new_page(); pg.goto(f.as_uri())
+            for k, o in cases.items():
+                holes, early = pg.evaluate(seen, [k, {**box, **o}])
+                assert holes >= 1 and not early, (k, holes, early)
+            br.close()
+    except Exception as e:
+        if 'Executable doesn' not in str(e): raise
 print('test_v5_builder: OK')
