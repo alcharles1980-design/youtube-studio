@@ -50,17 +50,10 @@ def analyse(pics, labels, t=None):
     return fails, warns, f'SHOTS: {len(ok)} of {len(pics)} pictures labelled, {len(chapters)} chapter(s), {len({k for _, k in combo})} framing+kind combinations'
 
 
-def v5_of(video):
-    """-> (True when visuals/imagery.json says version v5 or later, None) or (True, why) when the file is there and cannot be read (it cannot say it is older)."""
-    f = pathlib.Path(video) / 'visuals/imagery.json'
-    if not f.exists(): return False, None
-    try: ver = str(json.loads(f.read_text()).get('version', ''))
-    except (OSError, ValueError, AttributeError, RecursionError) as e: return True, f'v5: visuals/imagery.json cannot be read ({type(e).__name__}), so nothing says which rules the pictures are under'
-    m = re.fullmatch(r'v?(\d+)(\.\d+)?', ver.strip().lower())
-    return bool(m) and int(m.group(1)) >= 5, None
+v5_of = ip.v5_of
 
 
-def v5_checks(steps, labels, T, whole=True):
+def v5_checks(steps, labels, T, whole=True, layouts=()):
     """the v5 rules over the plan's steps (whole=False, a --paras trial: the video-wide minimum of styles is not asked). -> fails"""
     c = T['r19']['v5']; exempt = set(T['unique']['exempt_images']); fails = []
     some = lambda xs: f'{len(xs)}, e.g. ' + '; '.join(xs[:4])
@@ -98,7 +91,9 @@ def v5_checks(steps, labels, T, whole=True):
     at = lambda k: f'P{k[0]} step {k[1]}'
     unsaid = [at(k) for k, v in nums.items() if not v[3]]
     if unsaid: fails.append(f'v5: steps that do not say whether they show a number ("number": true or false): {some(unsaid)}')
-    cards = [at(k) for k, v in nums.items() if v[2]]
+    strange = sorted({f'"{k}" (P{s.get("p")})' for s in order for k in s.get('unknown_overlays') or []})
+    if strange: fails.append(f'v5: overlay kinds the number check does not know, so what they show was not read (add each to imagery_plan.SHOWN): {some(strange)}')
+    cards = [at(k) for k, v in nums.items() if v[2]] + [f'P{l.get("p")} (layout)' for l in layouts if ip.alias_layout(str(l.get('type'))) == 'card' and not any(v[2] and k[0] == l.get('p') for k, v in nums.items())]
     if cards: fails.append(f'v5: a white central card: {some(cards)}')
     number = [(k, v[1]) for k, v in nums.items() if v[0]]
     bad = [f'{at(k)} ({st!r})' for k, st in number if st not in c['number_styles']]
@@ -129,10 +124,13 @@ def run(video, plan=None):
     v5, why = v5_of(video)
     try:
         pl = plan or ip.plan(video); pics = ip.picture_list(pl['steps']); labels = labels_of(video, pl['steps']); f, w, i = analyse(pics, labels)
-        if v5: f = f + ([why] if why else v5_checks(pl['steps'], labels, ip.targets(), whole=not ip.PARA_RANGE))
+        if v5: f = f + ([why] if why else v5_checks(pl['steps'], labels, ip.targets(), whole=not ip.PARA_RANGE, layouts=pl['layouts']))
     except Exception as e:
         if not v5: raise
         return [why or f'v5: the picture checks could not run ({type(e).__name__}: {str(e)[:100]})'], [], 'SHOTS: not judged'      # a FAIL, never an exception: contract_check turns that into a warning
+    first = min((s['p'] for s in pl['steps'] if isinstance(s.get('p'), int)), default=0)
+    if v5 and first and pl.get('source') == 'derived from visuals/spec.py':      # said, never silent: the hook is drawn by its own page, not by spec.py
+        w = w + [f'v5: paragraphs 0-{first - 1} (the hook) are not in the plan read from spec.py: their pictures, settings and numbers were NOT checked; look at them by hand']
     return f, w + [f'SHOTS: {n}' for n in pl['notes']], i
 
 

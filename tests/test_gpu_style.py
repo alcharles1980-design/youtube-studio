@@ -42,7 +42,7 @@ def test_v5_takes_its_style_and_people_only_where_the_note_says():
 
 
 def test_a_style_that_cannot_be_trusted_launches_nothing():
-    bad = ['{', '[]', {'version': 'v5'}, {'version': 'v5', 'style': ''}, {'version': 'v5', 'style': 3}, {'version': 'v4', 'style': PHOTO}, {'style': PHOTO},
+    bad = ['{', '[]', {'version': 'v5'}, {'version': 'v5', 'style': ''}, {'version': 'v5', 'style': 3}, {'version': 'v4', 'style': PHOTO}, {'style': PHOTO}, {'version': 'v5 draft'}, {'version': 'v5.1.2', 'style': PHOTO},
            {'version': 'v5', 'style': PHOTO, 'portrait_style': ' '}, {'version': 'v5', 'style': PHOTO}]      # the last: the notes have a portrait and no portrait_style
     with tempfile.TemporaryDirectory() as d:
         for im in bad:
