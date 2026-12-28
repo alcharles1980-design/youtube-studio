@@ -1055,7 +1055,7 @@ scenes:
       arrives_on: December 2015
       at_about_s: 227.6
       place: right third
-    credit: 'Photo: NASA, May 2012'
+    credit: 'Photo: NASA, a Falcon 9 launch in May 2012'
   - file: visuals/archive/nasa_ksc_20240928_ph_kls03_0150.jpg
     from_words: it says many
     seconds: 4.5
@@ -1065,7 +1065,7 @@ scenes:
       arrives_on: deemed impossible
       at_about_s: 231.3
       place: bottom left
-    credit: 'Photo: NASA, September 2024'
+    credit: 'Photo: NASA, a later Falcon 9 landing, September 2024'
   - file: visuals/archive/nasa_ksc_20240928_ph_kls03_0159.jpg
     from_words: and landed its
     seconds: 2.8
@@ -1078,7 +1078,7 @@ scenes:
       arrow_to_xy:
       - 0.45
       - 0.45
-    credit: 'Photo: NASA, September 2024'
+    credit: 'Photo: NASA, a later Falcon 9 landing, September 2024'
   link_to_next: landed rocket to flying it again
 - paragraph: 21
   scene: p21.1
