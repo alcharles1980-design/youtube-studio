@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i444 NEW -> every finding a check can FAIL on needs a reviewed-exception path, and a test... -> no check yet
 - i468 NEW -> rules.py should read rule ids from tests only in an explicit form, not any... -> no check yet
 - i473 NEW -> coach: agents.py review_problem should count docs/redesign/<area>.review.md as a record page, so saving a redesign... -> no check yet
+- i596 NEW -> A merge that joins two append-only files can put rows in the middle: write... -> no check yet
+- i597 NEW -> Fixes: trailers need the report's name; a bare R1 in a pushed commit cannot... -> no check yet
 - i031 NEW -> check: test:tests/test_brief_rules.py
-- i038 PL69 -> check: test:tests/test_lessons_inbox.py
-- i046 NEW -> check: test:tests/test_shellcheck.py
-- ... and 2 more caught by a check: `evals/INBOX.md`
+- ... and 4 more caught by a check: `evals/INBOX.md`
