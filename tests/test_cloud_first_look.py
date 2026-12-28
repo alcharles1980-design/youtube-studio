@@ -145,15 +145,15 @@ def test_a_first_look_that_is_not_what_the_job_made_is_not_shown():
 
 
 def test_a_silent_step_of_the_job_prints_a_line():
-    """the real run_tail.py, with pip, apt-get, git and the hub replaced; its tail step is silent for 1.5 s"""
+    """the real run_tail.py, with pip, apt-get, git and the hub replaced; each step is silent for 3 s, fifteen times the limit set here, so a loaded machine still prints twice"""
     d = pathlib.Path(tempfile.mkdtemp())
     for p in ('lib/pip', 'lib/huggingface_hub', 'bin', 'apt', 'job', 'put'): (d / p).mkdir(parents=True)
-    (d / 'lib/pip/__main__.py').write_text('import time; time.sleep(0.8)\n')
+    (d / 'lib/pip/__main__.py').write_text('import time; time.sleep(3)\n')
     (d / 'spec.json').write_text(json.dumps(dict(apt_preferences='', pins=dict(apt='1'))))
     (d / 'lib/huggingface_hub/__init__.py').write_text(f"import shutil\nclass HfApi:\n    def upload_file(self, path_or_fileobj, path_in_repo, **k): shutil.copy(path_or_fileobj, '{d}/put/' + path_in_repo.rsplit('/', 1)[1])\n"
                                                        f"def hf_hub_download(*a, **k): return '{d}/spec.json'\n")
-    (d / 'bin/apt-get').write_text('#!/bin/sh\n[ "$1" = install ] && sleep 1\nexit 0\n')
-    (d / 'bin/git').write_text('#!/bin/sh\nif [ "$1" = init ]; then mkdir -p "$3/pipeline/render"; printf "import time; time.sleep(1.5)\\n" > "$3/pipeline/render/cloud_tail.py"; printf \'{}\' > "$YS_JOB_DIR/result.json"; fi\n')
+    (d / 'bin/apt-get').write_text('#!/bin/sh\n[ "$1" = install ] && sleep 3\nexit 0\n')
+    (d / 'bin/git').write_text('#!/bin/sh\nif [ "$1" = init ]; then mkdir -p "$3/pipeline/render"; printf "import time; time.sleep(3)\\n" > "$3/pipeline/render/cloud_tail.py"; printf \'{}\' > "$YS_JOB_DIR/result.json"; fi\n')
     for f in (d / 'bin').iterdir(): f.chmod(0o755)
     env = dict(os.environ, PATH=f"{d / 'bin'}:{os.environ['PATH']}", PYTHONPATH=str(d / 'lib'), REPO='r', KEY='k', COMMIT='c', URL='u', YS_APT_DIR=str(d / 'apt'), YS_JOB_DIR=str(d / 'job'), YS_TAIL_SILENT='0.2')
     r = subprocess.run([sys.executable, '-u', str(ROOT / 'pipeline/cloudjobs/run_tail.py')], capture_output=True, text=True, env=env, timeout=60)
