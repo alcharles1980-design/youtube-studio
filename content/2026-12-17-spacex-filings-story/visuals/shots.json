@@ -1,0 +1,514 @@
+{
+ "v5q_p01_c01": {
+  "setting": "island chain in a blue sea",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5t_p02": {
+  "setting": "dark slate table with coins and a model rocket",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5t_p04": {
+  "setting": "terracotta tile roof with green hills",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5t_p05": {
+  "setting": "turquoise mountain lake shore",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5q_p06_c02": {
+  "setting": "red brick wall",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p09_c01": {
+  "setting": "wooden desk with a pad and pens",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p13_02": {
+  "setting": "rocket booster high above the Earth",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p15_02": {
+  "setting": "rocket booster high above the Earth",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5t_p47a": {
+  "setting": "open rocket nose in orbit",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5t_p23": {
+  "setting": "red farm roof beside a wheat field",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5t_p24a": {
+  "setting": "suburb roofs seen from above",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5t_p24b": {
+  "setting": "white cottage on a sea cliff",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5s_p24_01": {
+  "setting": "airliner above the clouds",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5t_p24c": {
+  "setting": "red rock canyon ledge",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5t_p24d": {
+  "setting": "snowy plain with a field tent",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5q_p25_c01": {
+  "setting": "warehouse loading dock with stacked boxes",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5t_p26a": {
+  "setting": "orange desert dunes",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5t_p26b": {
+  "setting": "ship deck rail over the open sea",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5q_p28_c01": {
+  "setting": "rocket ring assembly hall",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5q_p28_c02": {
+  "setting": "coast road with a transporter",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p31_c03": {
+  "setting": "white equipment store with a roller door",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p34_01": {
+  "setting": "crowded metro carriage",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p32_01": {
+  "setting": "old stone arch under a blue sky",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p33_c03": {
+  "setting": "lorry park seen from above",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p16_03": {
+  "setting": "machine tool workshop floor",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5t_p34": {
+  "setting": "marble cafe table on a street",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p34_c02": {
+  "setting": "ground dish beside a dark solar wall",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5q_p35_c05": {
+  "setting": "box conveyor line with a yellow wall",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p30_03": {
+  "setting": "printing press room",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5r_p29_03": {
+  "setting": "electronics assembly bench",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p35_04": {
+  "setting": "bronze bells against the sky",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p14_03": {
+  "setting": "hand with an hourglass under a blue sky",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p51_01": {
+  "setting": "orange suspension bridge",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p39_c05": {
+  "setting": "server hall aisle with green lights",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5q_p38_c03": {
+  "setting": "server hall with orange racks",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p36_01": {
+  "setting": "yellow valve wheels against the sky",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p46_03": {
+  "setting": "queue of people at a dark doorway",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p39_c06": {
+  "setting": "rooftop cooling fans",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p05_04": {
+  "setting": "coloured storage tanks",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5u_p47": {
+  "setting": "flat satellite over city lights at night",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5u_p41": {
+  "setting": "long panel assembly bench in a white hall",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5r_p16_04": {
+  "setting": "factory hall with white spherical tanks",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p40_01": {
+  "setting": "brass scales by red crates",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5r_p30_04": {
+  "setting": "server rack with a circuit board",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p46_01": {
+  "setting": "restaurant kitchen order rail",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p28_01": {
+  "setting": "landed rocket under a pink sky",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5t_p47b": {
+  "setting": "flat satellite over an orange lit sea",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5u_p22": {
+  "setting": "flat satellite above the Earth",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p48_04": {
+  "setting": "cypress swamp",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5q_p49_c09": {
+  "setting": "yellow lit chip clean room",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p49_c10": {
+  "setting": "steel building frame and crane",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5q_p49_c11": {
+  "setting": "clean room with a satellite panel",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p02_01": {
+  "setting": "library shelves of red and green volumes",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p51_c01": {
+  "setting": "warning beacon in an equipment room",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p56_02": {
+  "setting": "red door with an iron latch",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p52_c02": {
+  "setting": "paper stack on a mahogany table",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p52_c03": {
+  "setting": "clear ballot box with a yellow wall",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5t_p53": {
+  "setting": "farmhouse porch at sunset",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p54_c02": {
+  "setting": "covered car park of new white cars",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5s_p54_01": {
+  "setting": "boardroom with a long wooden table",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5r_p37_04": {
+  "setting": "power substation and computing hall",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p58_01": {
+  "setting": "lighthouse at sea at dusk",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "nasa_nhq202212130018": {
+  "setting": "rocket nose on a transporter at a hilltop launch base",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "nasa_ksc_20230626_ph_fmx01_0087": {
+  "setting": "spacecraft processing clean room",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ }
+}
