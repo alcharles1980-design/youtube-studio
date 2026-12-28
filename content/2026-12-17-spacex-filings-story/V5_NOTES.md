@@ -67,3 +67,9 @@ The motion that "distorts every image, almost gives it kind of double vision fee
 
 ## Derived
 18. Shotwell's portraits 4 to 7 are approved. One where the script names her, another only if she comes back; each once.
+
+## Albert, 28 Dec 2026 02:06 ET (verbatim, on the sample minute)
+"The same is better - the images per scene need to be more relevant and we need to be more punchy with the changes - that is we need more relevant images and so on the constant motion is not a substitute for punch and lively engaging video"
+
+## Derived
+19. The sample is better than before ("The same", read as "The sample"). Punch comes from MORE pictures that show exactly what is being said, cut on the word that names them, not from pushing and panning one picture. Each picture shows the thing named in that phrase. Slow camera moves are the exception, for a big moment.

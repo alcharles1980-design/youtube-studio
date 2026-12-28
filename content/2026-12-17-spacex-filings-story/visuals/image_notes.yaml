@@ -1,3 +1,4 @@
+# v5 picture notes (art-director).
 images:
   v5_p00_01:
     p: 0
@@ -40,11 +41,6 @@ images:
     note: close view of orange flame reflections on rippling violet lagoon water at dusk, palm silhouettes.
     w: 1920
     h: 1088
-  v5_p02_01:
-    p: 2
-    note: a sunlit archive aisle of tall shelves of red and green bound volumes, plain spines.
-    w: 1920
-    h: 1088
   v5_p02_02:
     p: 2
     note: a hand pulling one thick plain red cloth binder from a shelf of plain red and cream binders, warm light.
@@ -54,39 +50,6 @@ images:
   v5_p02_03:
     p: 2
     note: high view down a vast records storehouse with rows of blue archive boxes on steel shelving.
-    w: 1920
-    h: 1088
-  v5_p02_04:
-    p: 2
-    note: a stack of thick paper folders tied with red ribbon on a steel trolley, cool window light.
-    w: 1920
-    h: 1088
-  v5_p03_01:
-    p: 3
-    note: a painted red and yellow tin toy rocket on a child's windowsill at sunrise, teal wall.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p03_02:
-    p: 3
-    note: a child's wooden floor seen low, tin toy rocket beside stacked coloured building blocks in morning sun.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p03_03:
-    p: 3
-    note: top view of a navy blue bedspread with the tin toy rocket and a few glass marbles.
-    w: 1920
-    h: 1088
-  v5_p03_04:
-    p: 3
-    note: a child's bedroom at blue dusk, the toy rocket silhouetted by the window, star shaped night light.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p04_01:
-    p: 4
-    note: a plain white rocket fuel tank section on a transporter under blazing blue sky, yellow straps.
     w: 1920
     h: 1088
   v5_p04_02:
@@ -99,43 +62,6 @@ images:
     note: a long corridor of computer server cabinets glowing magenta and cyan, seen through a glass door.
     w: 1920
     h: 1088
-  v5_p04_04:
-    p: 4
-    note: close view of frost and steam on a stainless cryogenic pipe valve in warm sun.
-    w: 1920
-    h: 1088
-  v5_p05_02:
-    p: 5
-    note: close view of bright glass marbles pouring in a stream, sparkling sun.
-    w: 1920
-    h: 1088
-  v5_p05_01:
-    p: 5
-    note: three tall clear glass cylinders on a sunny quay filled with marbles to very different heights, magenta amber cyan.
-    w: 1920
-    h: 1088
-  v5_p05_03:
-    p: 5
-    note: a worker's gloved hands tipping a steel bucket of blue marbles into a chute, seen close.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p05_04:
-    p: 5
-    note: aerial view of three round colourful storage tanks of very different sizes.
-    w: 1920
-    h: 1088
-  v5_p07_03:
-    p: 7
-    note: rows of plain polished steel safe deposit box doors with small keyholes and no markings, one standing open, cool blue light.
-    w: 1920
-    h: 1088
-  v5_p07_04:
-    p: 7
-    note: a hand turning a brass key in an old steel lock box, warm light, macro.
-    w: 1920
-    h: 1088
-    people: true
   v5_p07_05:
     p: 7
     note: huge open hangar doors at golden hour, two people in silhouette standing far inside the big empty hangar.
@@ -173,84 +99,9 @@ images:
     note: close view of crinkled gold foil insulation on a boxy satellite catching hard sunlight against black space.
     w: 1920
     h: 1088
-  v5_p10_01:
-    p: 10
-    note: a red switchback road climbing a green mountain with white stone markers at each bend.
-    w: 1920
-    h: 1088
   v5_p10_02:
     p: 10
     note: a single whitewashed stone milestone with a red cap beside the road, alpine flowers.
-    w: 1920
-    h: 1088
-  v5_p10_03:
-    p: 10
-    note: a hiker seen from behind reaching a cairn on a blue misty ridge.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p10_04:
-    p: 10
-    note: close view of a plain unbranded hiking boot stepping past a red painted marker post on wet rock.
-    w: 1920
-    h: 1088
-  v5_p11_01:
-    p: 11
-    note: two stacks of bright shipping containers on a dock, the orange stack clearly taller than the blue stack, plain sides.
-    w: 1920
-    h: 1088
-  v5_p11_02:
-    p: 11
-    note: aerial view of a colourful container yard with cranes and turquoise water.
-    w: 1920
-    h: 1088
-  v5_p11_03:
-    p: 11
-    note: a yellow crane spreader lowering a single orange container, blue sky.
-    w: 1920
-    h: 1088
-  v5_p11_04:
-    p: 11
-    note: close view of a steel container corner lock and chain, blue paint, sea light.
-    w: 1920
-    h: 1088
-  v5_shotwell:
-    p: 12
-    note: Gwynne Shotwell, president of SpaceX, an American woman in her late forties with shoulder length blonde hair and a warm confident expression, dark blazer, head and shoulders on the right third, loose indigo and tangerine painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_shotwell_b:
-    p: 12
-    note: Gwynne Shotwell, president of SpaceX, an American woman in her late forties with shoulder length blonde hair and a warm confident expression, dark blazer, head and shoulders on the right third, loose indigo and tangerine painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_shotwell_c:
-    p: 12
-    note: Gwynne Shotwell, president of SpaceX, an American woman in her late forties with shoulder length blonde hair and a warm confident expression, dark blazer, head and shoulders on the right third, loose indigo and tangerine painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_p12_02:
-    p: 12
-    note: a single bare stage lamp glowing on a dark empty wooden theatre stage.
-    w: 1920
-    h: 1088
-  v5_p12_03:
-    p: 12
-    note: a lone person seen from behind sitting late at night on the edge of a dim blue theatre stage.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p12_04:
-    p: 12
-    note: a heavy red velvet curtain rope held taut around a brass cleat, warm side light.
-    w: 1920
-    h: 1088
-  v5_p12_05:
-    p: 12
-    note: rows of empty velvet theatre seats in deep indigo light.
     w: 1920
     h: 1088
   v5_p13_03:
@@ -263,25 +114,9 @@ images:
     note: a spent silver cylindrical rocket stage tumbling slowly high above Earth's thin blue limb, black sky.
     w: 1920
     h: 1088
-  v5_p13_04:
-    p: 13
-    note: macro of frost crystals on a brushed metal tank skin under violet light.
-    w: 1920
-    h: 1088
-  v5_p14_01:
-    p: 14
-    note: a thin plain white rocket, lower part wrapped in bright smoke, climbing into a pink and gold dawn, seen across a calm bay.
-    w: 1920
-    h: 1088
   v5_p14_02:
     p: 14
     note: people seen from behind on a grassy cliff top raising their arms at a pink dawn sky.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p14_03:
-    p: 14
-    note: a brass sand timer held in a hand at sunrise, golden rim light.
     w: 1920
     h: 1088
     people: true
@@ -293,11 +128,6 @@ images:
   v5_p15_02:
     p: 15
     note: a single white cylindrical rocket upper stage with one wide bell engine nozzle, floating sideways in orbit above blue ocean and white clouds.
-    w: 1920
-    h: 1088
-  v5_p15_03:
-    p: 15
-    note: condensation drops running down a cold blue steel surface lit by a low white sun.
     w: 1920
     h: 1088
   v5_p16_01:
@@ -315,103 +145,6 @@ images:
   v5_p16_03:
     p: 16
     note: high view of a quiet machine floor at shift change, green painted lathes and yellow walkways.
-    w: 1920
-    h: 1088
-  v5_p16_04:
-    p: 16
-    note: a row of hanging work gloves and hard hats on hooks under fluorescent light.
-    w: 1920
-    h: 1088
-  v5_p17_02:
-    p: 17
-    note: twelve identical wooden cargo crates in a neat grid on a sunlit warehouse floor.
-    w: 1920
-    h: 1088
-  v5_p17_03:
-    p: 17
-    note: close view of a bright red ratchet strap tightened across a white cargo container.
-    w: 1920
-    h: 1088
-  v5_p17_04:
-    p: 17
-    note: a gleaming cone shaped white capsule hanging from a yellow crane in a tall assembly hall.
-    w: 1920
-    h: 1088
-  v5_p18_01:
-    p: 18
-    note: aerial night view of a freight rail yard with many trains, sodium orange lamps and deep blue shadows.
-    w: 1920
-    h: 1088
-  v5_p18_02:
-    p: 18
-    note: a freight locomotive headlight coming through orange dusk, containers behind.
-    w: 1920
-    h: 1088
-  v5_p18_03:
-    p: 18
-    note: close view of steel train wheels on wet rails reflecting blue signal light.
-    w: 1920
-    h: 1088
-  v5_p19_03:
-    p: 19
-    note: a Florida marsh at sunrise with herons taking off, distant steel lightning towers, coral sky.
-    w: 1920
-    h: 1088
-  v5_p19_04:
-    p: 19
-    note: close view of an alligator's eye and wet scales in green water with orange sunrise reflection.
-    w: 1920
-    h: 1088
-  v5_p19_05:
-    p: 19
-    note: palm fronds whipped by a hot gust in front of a billowing white steam cloud.
-    w: 1920
-    h: 1088
-  v5_p19_06:
-    p: 19
-    note: aerial view of a long straight gravel crawler road cutting through green wetland to the blue Atlantic.
-    w: 1920
-    h: 1088
-  v5_p20_01:
-    p: 20
-    note: a tall slender white rocket first stage descending on a bright orange flame onto a round concrete pad at night, four small landing legs spread.
-    w: 1920
-    h: 1088
-  v5_p20_02:
-    p: 20
-    note: close view of orange lit dust and smoke billowing across cracked concrete at night.
-    w: 1920
-    h: 1088
-  v5_p20_03:
-    p: 20
-    note: people seen from behind on a dark hillside cheering as a thin bright streak of orange light climbs far away into the night sky.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p20_04:
-    p: 20
-    note: aerial night view of a round floodlit concrete landing pad in dark scrubland, blue shadows.
-    w: 1920
-    h: 1088
-  v5_p21_02:
-    p: 21
-    note: one lone tall thin soot streaked white cylinder standing upright on four splayed black legs on a flat barge deck on grey sea, tiny crew in neon yellow jackets beside it.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p21_03:
-    p: 21
-    note: close view of a curved white metal cylinder surface streaked with black soot and brown scorch marks, warm evening sun.
-    w: 1920
-    h: 1088
-  v5_p21_04:
-    p: 21
-    note: a tugboat towing a flat barge under an orange evening sky.
-    w: 1920
-    h: 1088
-  v5_p21_05:
-    p: 21
-    note: close view of a thick wet mooring rope on a steel bollard, grey blue spray.
     w: 1920
     h: 1088
   v5_p22_01:
@@ -445,11 +178,6 @@ images:
     note: a star filled sky with a faint straight line of satellite lights over jagged black mountains.
     w: 1920
     h: 1088
-  v5_p23_05:
-    p: 23
-    note: close view of campfire sparks rising into a deep blue night.
-    w: 1920
-    h: 1088
   v5_p24_03:
     p: 24
     note: a flat white dish antenna on a red barn roof in golden evening light, green fields.
@@ -481,57 +209,6 @@ images:
     note: an emergency rescue tent with a satellite dish beside it on flooded land at blue dawn.
     w: 1920
     h: 1088
-  v5_p25_01:
-    p: 25
-    note: three stacks of bright fruit crates in an orchard, each clearly taller than the last, lime green and tangerine.
-    w: 1920
-    h: 1088
-  v5_p25_02:
-    p: 25
-    note: close view of ripe oranges with dew piled in a wooden crate.
-    w: 1920
-    h: 1088
-  v5_p25_03:
-    p: 25
-    note: aerial view of orchard rows in bloom with a red tractor pulling a trailer of crates.
-    w: 1920
-    h: 1088
-  v5_p25_04:
-    p: 25
-    note: a picker seen from behind on a ladder among leaves in cool morning shade.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p26_03:
-    p: 26
-    note: a long hydroelectric power hall with a receding row of huge round red and yellow generator housings on a polished floor.
-    w: 1920
-    h: 1088
-  v5_p26_01:
-    p: 26
-    note: aerial view of a tall concrete dam releasing white water from several gates into an emerald river.
-    w: 1920
-    h: 1088
-  v5_p26_02:
-    p: 26
-    note: huge jets of white spray from a dam gate with a small rainbow.
-    w: 1920
-    h: 1088
-  v5_p26_04:
-    p: 26
-    note: high voltage pylons leaving a dam across gold hills at sunset.
-    w: 1920
-    h: 1088
-  v5_p27_03:
-    p: 27
-    note: a heavy steel industrial scale platform with a single large brass weight, warm light.
-    w: 1920
-    h: 1088
-  v5_p28_01:
-    p: 28
-    note: a gigantic shining stainless steel rocket with two small flaps near the nose and two near the base on a launch mount by the sea, pink evening sky.
-    w: 1920
-    h: 1088
   v5_p28_02:
     p: 28
     note: close view of white frost and vapour on a huge stainless steel tank wall with weld seams.
@@ -553,26 +230,6 @@ images:
     note: a cluster of many large rocket engine bells seen from below, copper glow.
     w: 1920
     h: 1088
-  v5_p29_01:
-    p: 29
-    note: a weathered wooden toy rocket with red fins standing in a playground sandpit, morning sun.
-    w: 1920
-    h: 1088
-  v5_p29_02:
-    p: 29
-    note: a bright red and green seesaw tipped hard to one side on an empty playground.
-    w: 1920
-    h: 1088
-  v5_p29_03:
-    p: 29
-    note: a playground frame with two swings side by side, one swung high in the air and the other hanging straight down, grey blue sky.
-    w: 1920
-    h: 1088
-  v5_p29_04:
-    p: 29
-    note: aerial view of a round colourful playground in a green park.
-    w: 1920
-    h: 1088
   v5_p30_01:
     p: 30
     note: a huge printing press with cyan and yellow rollers spinning, sheets blurred.
@@ -583,36 +240,9 @@ images:
     note: close view of thick freshly bound booklets with plain blank covers coming off a conveyor.
     w: 1920
     h: 1088
-  v5_p30_03:
-    p: 30
-    note: a print worker in an apron seen from behind holding up a large blank white paper sheet beside a printing press.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p30_04:
-    p: 30
-    note: top view of neat stacks of blank white booklets on a blue pallet.
-    w: 1920
-    h: 1088
-  v5_p31_02:
-    p: 31
-    note: aerial view of the sharp winding boundary where muddy orange river water meets clear deep blue water.
-    w: 1920
-    h: 1088
-  v5_p31_03:
-    p: 31
-    note: two canoes with paddlers meeting on a wide canyon river at golden hour.
-    w: 1920
-    h: 1088
-    people: true
   v5_p31_01:
     p: 31
     note: aerial view of two rivers of clearly different colours, brown and jade, joining in a red rock canyon.
-    w: 1920
-    h: 1088
-  v5_p31_04:
-    p: 31
-    note: close view of two streams of water colliding over dark stones.
     w: 1920
     h: 1088
   v5_musk2:
@@ -621,48 +251,6 @@ images:
     w: 1920
     h: 1088
     portrait: true
-  v5_p32_02:
-    p: 32
-    note: a finished sandstone arch of three great blocks glowing at sunset.
-    w: 1920
-    h: 1088
-  v5_p32_01:
-    p: 32
-    note: stonemasons in dusty shirts fitting a third sandstone block into an arch, blue sky.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p32_03:
-    p: 32
-    note: close view of a chisel on cool grey stone with flying chips.
-    w: 1920
-    h: 1088
-  v5_p32_04:
-    p: 32
-    note: aerial view of an old stone aqueduct with three arches in dry hills.
-    w: 1920
-    h: 1088
-  v5_p33_01:
-    p: 33
-    note: aerial view of bright striped hot air balloons rising over a misty green valley at dawn.
-    w: 1920
-    h: 1088
-  v5_p33_02:
-    p: 33
-    note: a balloon crew seen from behind firing the burner, huge orange flame into the envelope.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p33_03:
-    p: 33
-    note: close view of a sandbag and taut rope on a balloon basket, cool shadow.
-    w: 1920
-    h: 1088
-  v5_p33_04:
-    p: 33
-    note: a half deflated striped hot air balloon sagging toward a green field under a dark storm sky.
-    w: 1920
-    h: 1088
   v5_p33_05:
     p: 33
     note: top view of red and black ink bottles and an open blank ledger on a green cloth.
@@ -683,11 +271,6 @@ images:
   v5_p34_03:
     p: 34
     note: rain soaked city street at night with huge blank glowing advertising panels, magenta and cyan.
-    w: 1920
-    h: 1088
-  v5_p34_04:
-    p: 34
-    note: a draining glass tank of bright orange liquid with a spiralling vortex.
     w: 1920
     h: 1088
   v5_p34_05:
@@ -717,40 +300,9 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p35_05:
-    p: 35
-    note: a whole golden pie in a glass dish with one slice lifted out on a silver cake server.
-    w: 1920
-    h: 1088
-  v5_p36_01:
-    p: 36
-    note: three big painted valve wheels on a pipe manifold, yellow pipes, blue sky.
-    w: 1920
-    h: 1088
-  v5_p36_02:
-    p: 36
-    note: a worker in a hard hat seen from behind turning a red valve wheel.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p36_03:
-    p: 36
-    note: a maze of silver cryogenic pipes and vapour in blue morning light.
-    w: 1920
-    h: 1088
-  v5_p36_04:
-    p: 36
-    note: close view of a frosted brass pipe fitting and steel tubes beaded with condensation.
-    w: 1920
-    h: 1088
   v5_p37_01:
     p: 37
     note: high view of an enormous mound of golden grain inside a huge store barn, shafts of light.
-    w: 1920
-    h: 1088
-  v5_p37_02:
-    p: 37
-    note: a golden stream of grain pouring from a red auger onto a growing heap, blue sky.
     w: 1920
     h: 1088
   v5_p37_03:
@@ -759,24 +311,9 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p37_04:
-    p: 37
-    note: tall silver grain silos under a cool dawn sky.
-    w: 1920
-    h: 1088
-  v5_p37_05:
-    p: 37
-    note: close view of wheat kernels spilling over the rim of a copper measure.
-    w: 1920
-    h: 1088
   v5_p38_01:
     p: 38
     note: aerial view of a sprawling desert industrial park at blue hour with amber windows and floodlights.
-    w: 1920
-    h: 1088
-  v5_p38_02:
-    p: 38
-    note: a field of large white dish antennas tilted to a violet desert sky.
     w: 1920
     h: 1088
   v5_p38_03:
@@ -785,11 +322,6 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p38_04:
-    p: 38
-    note: a convoy of white trucks on a desert highway at orange sunset.
-    w: 1920
-    h: 1088
   v5_p39_01:
     p: 39
     note: close view of hands plugging bright orange fibre cables into a patch panel, no labels.
@@ -812,40 +344,9 @@ images:
     note: macro of a glowing circuit board with a wedge of white light on dark glass.
     w: 1920
     h: 1088
-  v5_p39_05:
-    p: 39
-    note: aerial view of rows of bright coloured rental storage units beside a long grey hall.
-    w: 1920
-    h: 1088
-  v5_p39_06:
-    p: 39
-    note: a grey metal cabinet standing open on a concrete wall showing neat coils of coloured wires, blue evening.
-    w: 1920
-    h: 1088
   v5_p40_01:
     p: 40
     note: a large old brass balance scale on a market stall tipping to one side, red crates behind.
-    w: 1920
-    h: 1088
-  v5_p40_02:
-    p: 40
-    note: an old stone town square market at blue dawn with stacked crates and pigeons.
-    w: 1920
-    h: 1088
-  v5_p40_03:
-    p: 40
-    note: a trader's hands placing iron weights on a brass scale pan.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p40_04:
-    p: 40
-    note: top view of three iron weights of very different sizes on wet grey cobbles.
-    w: 1920
-    h: 1088
-  v5_p40_05:
-    p: 40
-    note: aerial view of a town square with striped red and yellow market awnings.
     w: 1920
     h: 1088
   v5_p41_01:
@@ -875,113 +376,9 @@ images:
     note: close view of red steel beams being bolted, sparks of sunlight.
     w: 1920
     h: 1088
-  v5_p42_01:
-    p: 42
-    note: two huge copper brewing vats side by side in a brick brew hall, one much taller than the other.
-    w: 1920
-    h: 1088
-  v5_p42_02:
-    p: 42
-    note: close view of a thin stream of amber liquid filling a steel measure.
-    w: 1920
-    h: 1088
-  v5_p42_03:
-    p: 42
-    note: a brewer seen from behind opening a large valve, liquid gushing into an open tank.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p42_04:
-    p: 42
-    note: high view of two open round fermentation vats side by side, one full of foaming amber liquid and one half empty.
-    w: 1920
-    h: 1088
-  v5_p42_05:
-    p: 42
-    note: a worn brass gear wheel with chipped teeth on an oily bench, warm light.
-    w: 1920
-    h: 1088
   v5_p43_01:
     p: 43
     note: a large glass hourglass standing on a dune, golden sand falling, cobalt sky.
-    w: 1920
-    h: 1088
-  v5_p43_02:
-    p: 43
-    note: aerial view of wind shaped dunes with long shadows, one lone figure.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p43_03:
-    p: 43
-    note: macro of sand grains streaming through a narrow glass neck, cool light.
-    w: 1920
-    h: 1088
-  v5_p43_04:
-    p: 43
-    note: a retreating shoreline leaving cracked blue grey mud flats.
-    w: 1920
-    h: 1088
-  v5_p44_01:
-    p: 44
-    note: three wooden water wheels of clearly different sizes along a mill race, moss green and white water.
-    w: 1920
-    h: 1088
-  v5_p44_02:
-    p: 44
-    note: close view of the wet wooden paddles of a water mill wheel lifting out of a stream and throwing a sheet of spray.
-    w: 1920
-    h: 1088
-  v5_p44_03:
-    p: 44
-    note: an old stone mill lit orange at sunset with its big wheel turning.
-    w: 1920
-    h: 1088
-  v5_p44_04:
-    p: 44
-    note: aerial view of a river channel splitting into three separate streams of different widths among autumn trees.
-    w: 1920
-    h: 1088
-  v5_p45_02:
-    p: 45
-    note: a red speedboat bow leaping over spray at sunset.
-    w: 1920
-    h: 1088
-  v5_p45_01:
-    p: 45
-    note: aerial view of two speedboats on turquoise lake water, one pulling far ahead of the other, white wakes.
-    w: 1920
-    h: 1088
-  v5_p45_03:
-    p: 45
-    note: close view of a churning white wake behind the stern of a boat, cold blue water.
-    w: 1920
-    h: 1088
-  v5_p45_04:
-    p: 45
-    note: an empty lake jetty with two coiled ropes and a distant wake at golden hour.
-    w: 1920
-    h: 1088
-  v5_p46_01:
-    p: 46
-    note: a busy restaurant kitchen pass with a long row of blank order slips clipped under warm lamps.
-    w: 1920
-    h: 1088
-  v5_p46_02:
-    p: 46
-    note: close view of chef hands in a white jacket clipping a blank white paper ticket onto a steel kitchen rail.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p46_03:
-    p: 46
-    note: a queue of people seen from behind outside a bakery on a sunny morning.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p46_04:
-    p: 46
-    note: a huge full Moon rising over black pine hills with a small silhouetted steel tower.
     w: 1920
     h: 1088
   v5_p46_05:
@@ -994,16 +391,6 @@ images:
     note: several flat black satellites with unfolding solar wings drifting against blue ocean.
     w: 1920
     h: 1088
-  v5_p47_01:
-    p: 47
-    note: a huge smooth shiny steel spaceship with a pointed nose and small black wing flaps in orbit above Earth, a small flat satellite floating beside it.
-    w: 1920
-    h: 1088
-  v5_p47_03:
-    p: 47
-    note: a gigantic stainless steel rocket lifting off on many engines into an orange morning, huge dust cloud.
-    w: 1920
-    h: 1088
   v5_p47_04:
     p: 47
     note: close view of hexagonal black heat shield tiles on a curved steel hull in low sun.
@@ -1012,16 +399,6 @@ images:
   v5_p48_03:
     p: 48
     note: a Louisiana coastal marsh with brown pelicans flying under a pink sky.
-    w: 1920
-    h: 1088
-  v5_p48_04:
-    p: 48
-    note: cypress trees with hanging moss in still green bayou water.
-    w: 1920
-    h: 1088
-  v5_p48_05:
-    p: 48
-    note: close view of a pelican's head and orange bill in warm light.
     w: 1920
     h: 1088
   v5_p48_06:
@@ -1093,42 +470,6 @@ images:
     note: cooling towers releasing white steam into a deep blue dusk.
     w: 1920
     h: 1088
-  v5_p50_01:
-    p: 50
-    note: a glasshouse at sunrise with vines heavy with bright red tomatoes.
-    w: 1920
-    h: 1088
-  v5_p50_02:
-    p: 50
-    note: close view of a hand picking the first ripe red tomato with dew.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p50_03:
-    p: 50
-    note: small green seedlings in trays under cool blue grow lights.
-    w: 1920
-    h: 1088
-  v5_p50_04:
-    p: 50
-    note: macro of a new green shoot curling open, soft cool light.
-    w: 1920
-    h: 1088
-  v5_p51_01:
-    p: 51
-    note: an orange suspension bridge seen low with its enormous main cable against blue sky.
-    w: 1920
-    h: 1088
-  v5_p51_02:
-    p: 51
-    note: close view of the thick bundled steel strands of a bridge cable clamp.
-    w: 1920
-    h: 1088
-  v5_p51_04:
-    p: 51
-    note: storm waves breaking around the concrete foot of a bridge tower in grey light.
-    w: 1920
-    h: 1088
   v5_musk4:
     p: 52
     note: Elon Musk in his fifties, navy suit, arms folded, seen slightly from below, crimson and gold painted background.
@@ -1138,42 +479,6 @@ images:
   v5_p52_02:
     p: 52
     note: a wooden tray of mostly red ballot marbles with a few white ones, crimson cloth.
-    w: 1920
-    h: 1088
-  v5_p52_03:
-    p: 52
-    note: top view of one very large glass marble beside a few tiny ones on slate.
-    w: 1920
-    h: 1088
-  v5_p52_04:
-    p: 52
-    note: one tall white king chess piece standing among many small red pawns, dramatic side light.
-    w: 1920
-    h: 1088
-  v5_p53_01:
-    p: 53
-    note: an empty mountain chairlift disappearing into thick fog, red chairs.
-    w: 1920
-    h: 1088
-  v5_p53_02:
-    p: 53
-    note: close view of a wet yellow chairlift seat with water drops.
-    w: 1920
-    h: 1088
-  v5_p53_03:
-    p: 53
-    note: aerial view of chairlift towers crossing a misty pine slope.
-    w: 1920
-    h: 1088
-  v5_p53_04:
-    p: 53
-    note: a family seen from behind riding a chairlift into a warm evening sky.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p53_05:
-    p: 53
-    note: close view of a chairlift pulley wheel and steel cable in cold mist.
     w: 1920
     h: 1088
   v5_p54_02:
@@ -1203,78 +508,9 @@ images:
     w: 1920
     h: 1088
     portrait: true
-  v5_p55_01:
-    p: 55
-    note: aerial view of two white ferries steaming apart from the same harbour, diverging wakes.
-    w: 1920
-    h: 1088
-  v5_p55_02:
-    p: 55
-    note: a red ferry leaving a quay at orange evening.
-    w: 1920
-    h: 1088
-  v5_p55_03:
-    p: 55
-    note: close view of a loosed mooring line slipping into dark water.
-    w: 1920
-    h: 1088
-  v5_p55_04:
-    p: 55
-    note: two wooden piers reaching in different directions into blue mist.
-    w: 1920
-    h: 1088
-  v5_p56_01:
-    p: 56
-    note: two closed wooden shutters, one blue one yellow, in a sunlit whitewashed wall.
-    w: 1920
-    h: 1088
-  v5_p56_02:
-    p: 56
-    note: close view of an old iron latch on a red shutter.
-    w: 1920
-    h: 1088
-  v5_p56_03:
-    p: 56
-    note: aerial view of a fork where two empty paths divide across purple lavender fields.
-    w: 1920
-    h: 1088
   v5_p56_04:
     p: 56
     note: an unmarked sealed blue envelope on a cold marble table.
-    w: 1920
-    h: 1088
-  v5_p57_01:
-    p: 57
-    note: relay runners in plain bright kit on a red athletics track under blue sky.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p57_02:
-    p: 57
-    note: close view of two hands of two runners, one passing a red relay baton into the open palm of the other.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p57_06:
-    p: 57
-    note: a painted blue and white toy rocket held up in two small hands against a sunny window.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p57_07:
-    p: 57
-    note: runners feet in plain unbranded white shoes leaving starting blocks, cool morning shadow.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p58_01:
-    p: 58
-    note: a red and white lighthouse sweeping a gold beam across a violet evening sea.
-    w: 1920
-    h: 1088
-  v5_p58_02:
-    p: 58
-    note: close view of a lighthouse lens with glass prisms throwing blue light.
     w: 1920
     h: 1088
   v5_musk6:
@@ -1286,16 +522,6 @@ images:
   v5_p59_02:
     p: 59
     note: a big brass padlock hanging open on a rusty chain across an old wooden city gate.
-    w: 1920
-    h: 1088
-  v5_p59_03:
-    p: 59
-    note: an ancient stone city gate with its great doors opening onto blue morning light.
-    w: 1920
-    h: 1088
-  v5_p59_04:
-    p: 59
-    note: top view of coiled iron chain links on wet stone.
     w: 1920
     h: 1088
   v5_p60_01:
@@ -1331,8 +557,794 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p61_04:
-    p: 61
-    note: close view of dew on a rooftop railing with a blurred blue city behind.
+  v5r_p03_03:
+    p: 3
+    note: aerial view of a huge computing hall under construction, rows of cooling units being lifted by cranes, evening sun.
     w: 1920
     h: 1088
+  v5r_p05_01:
+    p: 5
+    note: rows of new flat white rectangular satellite internet terminals on a bright factory line.
+    w: 1920
+    h: 1088
+  v5r_p05_03:
+    p: 5
+    note: high view over a vast server hall with glowing blue and magenta aisles.
+    w: 1920
+    h: 1088
+  v5r_p07_04:
+    p: 7
+    note: close view of engineers hands assembling shiny metal engine parts and fuel lines on a workbench.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p11_02:
+    p: 11
+    note: welders seen from behind joining a tall polished aluminium tank section in a factory, orange sparks.
+    w: 1920
+    h: 1088
+  v5r_p12_02:
+    p: 12
+    note: a launch control room at night, a few engineers seen from behind at glowing consoles.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p12_04:
+    p: 12
+    note: an empty concrete launch pad with a steel mount and lightning mast under a heavy grey dawn sky by the sea.
+    w: 1920
+    h: 1088
+  v5r_p12_05:
+    p: 12
+    note: close view of a hand hovering over switches on a launch control console, red and green lamps.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p16_04:
+    p: 16
+    note: a bright factory floor with large white cylindrical tank sections on trolleys and workers in overalls seen from behind.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p25_01:
+    p: 25
+    note: an installer seen from behind fixing a flat white satellite terminal onto a tiled roof at golden hour.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p25_03:
+    p: 25
+    note: aerial view of a mountain village where many roofs carry small flat white satellite terminals.
+    w: 1920
+    h: 1088
+  v5r_p26_02:
+    p: 26
+    note: a field of white ground station antenna domes under a deep blue dusk sky.
+    w: 1920
+    h: 1088
+  v5r_p26_04:
+    p: 26
+    note: a lone desert research outpost with a flat white satellite terminal and solar panels, long shadows.
+    w: 1920
+    h: 1088
+  v5r_p29_02:
+    p: 29
+    note: technicians in white suits seen from behind assembling a flat black satellite with solar panels in a clean room.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p29_03:
+    p: 29
+    note: close view of a round antenna circuit board being fitted into a flat white terminal by gloved hands.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p30_03:
+    p: 30
+    note: aerial view of long white computing halls with rows of cooling fans beside a highway at sunrise.
+    w: 1920
+    h: 1088
+  v5r_p30_04:
+    p: 30
+    note: close view of gloved hands sliding a heavy circuit tray with many chips into a server rack.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p31_02:
+    p: 31
+    note: a huge windowless computing hall glowing with blue light at dusk, power lines overhead.
+    w: 1920
+    h: 1088
+  v5r_p31_03:
+    p: 31
+    note: a hand holding a phone with a plain scrolling feed of coloured blocks on a warm evening street.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p31_04:
+    p: 31
+    note: an engineer seen from behind testing a large server processor board under bright bench light.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p32_02:
+    p: 32
+    note: aerial view of a large rocket hangar and a long computing hall side by side across one road, afternoon sun.
+    w: 1920
+    h: 1088
+  v5r_p32_01:
+    p: 32
+    note: two workers seen from behind laying thick orange cables across a factory floor beside silver tanks.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p33_03:
+    p: 33
+    note: a new computing hall steel frame with cranes at sunset, workers in hi-vis seen from behind.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p36_01:
+    p: 36
+    note: a technician seen from behind walking a brand new server aisle with orange cable trays.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p37_04:
+    p: 37
+    note: a large new electrical substation being built beside a computing hall under a bright sky.
+    w: 1920
+    h: 1088
+  v5r_p38_02:
+    p: 38
+    note: a very long server hall aisle seen from floor level, violet and blue lights converging.
+    w: 1920
+    h: 1088
+  v5r_p38_04:
+    p: 38
+    note: rows of large new transformers beside white computing halls at golden hour.
+    w: 1920
+    h: 1088
+  v5r_p39_05:
+    p: 39
+    note: close view over a shoulder of a programmer at two screens with soft colour blocks of code, evening window.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p40_03:
+    p: 40
+    note: a crew member seen from behind securing a white satellite dome on the deck of a ship at sea, blue morning.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p40_04:
+    p: 40
+    note: a tall stack of flat satellites on a clean room floor with technicians seen from behind, warm light.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p42_01:
+    p: 42
+    note: aerial view of a vast red earth building site with excavators and a half finished computing hall.
+    w: 1920
+    h: 1088
+  v5r_p42_02:
+    p: 42
+    note: a crane lowering a giant transformer beside a new computing hall, noon sun.
+    w: 1920
+    h: 1088
+  v5r_p42_04:
+    p: 42
+    note: close view of hands in work gloves bolting a heavy server into a rack.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p43_02:
+    p: 43
+    note: a row of new computing halls with lit windows and cranes at blue hour, wide view.
+    w: 1920
+    h: 1088
+  v5r_p44_01:
+    p: 44
+    note: macro view of rows of new server processor boards with gold contacts in blue light.
+    w: 1920
+    h: 1088
+  v5r_p44_03:
+    p: 44
+    note: close view of one flat white satellite terminal on a farm roof beam at orange dawn.
+    w: 1920
+    h: 1088
+  v5r_p45_02:
+    p: 45
+    note: workers on lifts fitting overhead cable trays inside a huge new server hall, wide view.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p45_03:
+    p: 45
+    note: new industrial cooling units being craned into place beside a computing hall, cold morning.
+    w: 1920
+    h: 1088
+  v5r_p48_04:
+    p: 48
+    note: white ground station antenna domes on a raised pad in flat green coastal wetland, pink evening.
+    w: 1920
+    h: 1088
+  v5r_p50_01:
+    p: 50
+    note: wide view of glowing green lit server rows in a dark hall.
+    w: 1920
+    h: 1088
+  v5r_p51_01:
+    p: 51
+    note: aerial view from high above of one enormous computing hall standing alone in dry land, dusk.
+    w: 1920
+    h: 1088
+  v5r_p51_02:
+    p: 51
+    note: close view of a single locked mesh cage of server racks glowing amber.
+    w: 1920
+    h: 1088
+  v5r_p53_03:
+    p: 53
+    note: a family seen from behind setting up a flat white satellite terminal in a back garden, evening.
+    w: 1920
+    h: 1088
+    people: true
+  v5r_p55_02:
+    p: 55
+    note: a long electric car factory with rows of unbadged new cars outside at sunset, aerial.
+    w: 1920
+    h: 1088
+  v5r_p56_01:
+    p: 56
+    note: one unmarked closed server cabinet glowing behind a mesh door, blue light.
+    w: 1920
+    h: 1088
+  v5_shotwell_r5:
+    p: 12
+    w: 1920
+    h: 1088
+    portrait: true
+    note: 'Painted portrait of Gwynne Shotwell, visible brushwork: a woman with long golden hair, dark jacket, on a blue and ochre ground. Made from words only (no input picture). Albert approved it (relayed: "All are good of her"). Name card with it.'
+  v5p_p00_01:
+    p: 0
+    w: 1920
+    h: 1088
+    note: a warehouse dispatch bay, rows of white boxed satellite dish kits on pallets being loaded into an open truck, morning sun.
+  v5p_p00_02:
+    p: 0
+    w: 1920
+    h: 1088
+    note: close view of two hands passing a thick plain folder across a bright wooden table, warm light.
+    people: true
+  v5p_p02_01:
+    p: 2
+    w: 1920
+    h: 1088
+    note: close view of hands leafing through a thick bound financial report with blank charts in blue and orange, desk lamp light.
+    people: true
+  v5p_p05_01:
+    p: 5
+    w: 1920
+    h: 1088
+    note: a technician seen from behind sliding a server blade into a tall glowing rack, cool teal light.
+    people: true
+  v5p_p05_02:
+    p: 5
+    w: 1920
+    h: 1088
+    note: three very different machines in one bright hangar, a rocket nozzle, a flat white dish and a server rack, side by side.
+  v5p_p06_01:
+    p: 6
+    w: 1920
+    h: 1088
+    note: close view of a hand signing the last page of a blank legal document with a fountain pen, bright daylight.
+    people: true
+  v5p_p07_01:
+    p: 7
+    w: 1920
+    h: 1088
+    note: investors seen from behind sitting at a long wooden table, a small rocket model in the middle, warm afternoon light.
+    people: true
+  v5p_p07_02:
+    p: 7
+    w: 1920
+    h: 1088
+    note: close view of a hand writing on a blank cheque beside a small white rocket model, warm light.
+    people: true
+  v5p_p07_03:
+    p: 7
+    w: 1920
+    h: 1088
+    note: two pairs of hands, one signing a blank agreement while the other holds it flat, on a dark green table, faces out of frame.
+    people: true
+  v5p_p07_04:
+    p: 7
+    w: 1920
+    h: 1088
+    note: a man and a woman seen from behind looking at engine drawings pinned to a workshop wall.
+    people: true
+  v5p_p08_01:
+    p: 8
+    w: 1920
+    h: 1088
+    note: a slim small white rocket standing on a tiny concrete pad on a coral island, seen from the beach, palm trees, morning light.
+  v5p_p09_01:
+    p: 9
+    w: 1920
+    h: 1088
+    note: a small tropical island pier with a supply boat unloading crates, bright morning, turquoise water.
+  v5p_p09_02:
+    p: 9
+    w: 1920
+    h: 1088
+    note: a formal signing at a long table seen from behind the two signers, small American flag, blank papers, bright room.
+    people: true
+  v5p_p11_01:
+    p: 11
+    w: 1920
+    h: 1088
+    note: close view of a hand adding a new page to a thick blank contract bound with a clip, bright desk.
+    people: true
+  v5p_p11_02:
+    p: 11
+    w: 1920
+    h: 1088
+    note: a founder seen from behind presenting a rocket drawing to three seated listeners, faces not visible, warm meeting room.
+    people: true
+  v5p_p12_01:
+    p: 12
+    w: 1920
+    h: 1088
+    note: a long empty airport corridor at dawn, one traveller seen from behind pulling a case and a long drawing tube.
+    people: true
+  v5p_p12_02:
+    p: 12
+    w: 1920
+    h: 1088
+    note: a boardroom handover seen from behind, one person presenting a model rocket to seated listeners, evening window light.
+    people: true
+  v5p_p12_03:
+    p: 12
+    w: 1920
+    h: 1088
+    note: two visitors in hard hats seen from behind being shown a satellite on a work stand by an engineer.
+    people: true
+  v5p_p13_01:
+    p: 13
+    w: 1920
+    h: 1088
+    note: close view of scorched twisted thin metal lying in shallow turquoise water on a coral beach.
+  v5p_p15_01:
+    p: 15
+    w: 1920
+    h: 1088
+    note: close view of frost covered fuel pipes and a valve on a small rocket stage, white vapour, morning sun.
+  v5p_p19_01:
+    p: 19
+    w: 1920
+    h: 1088
+    note: stacks of new metal rocket parts on a factory trolley pushed by a worker seen from behind, bright daylight.
+    people: true
+  v5p_p19_02:
+    p: 19
+    w: 1920
+    h: 1088
+    note: close view of a gloved hand marking a blank engineering drawing of a capsule, bright clean bench.
+    people: true
+  v5p_p24_01:
+    p: 24
+    w: 1920
+    h: 1088
+    note: close view of a hand tapping a blank glowing phone screen at a kitchen table, morning coffee beside it.
+    people: true
+  v5p_p24_02:
+    p: 24
+    w: 1920
+    h: 1088
+    note: a blank wall calendar with a neat row of green round stickers, a hand adding one more.
+    people: true
+  v5p_p24_03:
+    p: 24
+    w: 1920
+    h: 1088
+    note: a white flat satellite dish on the roof of a plain government style stone building with a flag, blue sky.
+  v5p_p24_04:
+    p: 24
+    w: 1920
+    h: 1088
+    note: a military style green field tent with a flat white satellite dish beside it at dawn, a flag, no people.
+    people: true
+  v5p_p25_01:
+    p: 25
+    w: 1920
+    h: 1088
+    note: a huge village of rooftops each with a small flat white dish, golden evening light, aerial view.
+  v5p_p26_01:
+    p: 26
+    w: 1920
+    h: 1088
+    note: close view of a small clear glass jar half full of plain gold coins on a white dish antenna base, sunlight.
+  v5p_p27_01:
+    p: 27
+    w: 1920
+    h: 1088
+    note: a large flat industrial weighing platform with a wrapped stack of flat satellites on it, clean bright hall.
+  v5p_p28_01:
+    p: 28
+    w: 1920
+    h: 1088
+    note: a very tall shiny stainless steel rocket standing beside its launch tower on a flat coast at dusk, empty road in front.
+  v5p_p32_01:
+    p: 32
+    w: 1920
+    h: 1088
+    note: close view of a hand erasing a pencil line on squared graph paper with a white eraser, bright desk lamp.
+    people: true
+  v5p_p33_01:
+    p: 33
+    w: 1920
+    h: 1088
+    note: a man seen from behind standing before a huge glass window looking at a bright factory floor full of white tanks.
+    people: true
+  v5p_p33_02:
+    p: 33
+    w: 1920
+    h: 1088
+    note: close view of a hand stamping a loan agreement with blank lines, red ink pad beside it.
+    people: true
+  v5p_p33_03:
+    p: 33
+    w: 1920
+    h: 1088
+    note: close view of a calculator with blank keys and a long curling roll of blank paper tape on a yellow desk.
+  v5p_p33_04:
+    p: 33
+    w: 1920
+    h: 1088
+    note: close view of a nearly empty glass jar with a few plain coins at the bottom, soft side light.
+  v5p_p33_05:
+    p: 33
+    w: 1920
+    h: 1088
+    note: an accountant seen from behind at a desk piled with binders under a lamp at night.
+    people: true
+  v5p_p34_01:
+    p: 34
+    w: 1920
+    h: 1088
+    note: long aisle of data storage cabinets with cables overhead, a technician seen from behind with a tablet.
+    people: true
+  v5p_p34_02:
+    p: 34
+    w: 1920
+    h: 1088
+    note: a huge dark computing hall at night with only a few small lights and steaming cooling units, aerial view.
+  v5p_p35_01:
+    p: 35
+    w: 1920
+    h: 1088
+    note: close view of a neat stack of freshly printed blank booklets on a trolley, morning light.
+  v5p_p35_02:
+    p: 35
+    w: 1920
+    h: 1088
+    note: a bank style grand marble hall with tall columns and light from high windows, a few tiny figures seen from behind.
+    people: true
+  v5p_p36_01:
+    p: 36
+    w: 1920
+    h: 1088
+    note: steel frame of an enormous new hall going up with three cranes at sunrise, workers small on the ground.
+  v5p_p37_01:
+    p: 37
+    w: 1920
+    h: 1088
+    note: a man seen from behind pushing open tall glass doors into a bright bank lobby.
+    people: true
+  v5p_p37_02:
+    p: 37
+    w: 1920
+    h: 1088
+    note: close view of several hands each placing a blank sealed bid envelope into a wooden box.
+    people: true
+  v5p_p37_03:
+    p: 37
+    w: 1920
+    h: 1088
+    note: close view of a blank paper calendar page circled in red marker, a small gold coin on it.
+  v5p_p37_04:
+    p: 37
+    w: 1920
+    h: 1088
+    note: close view of a hand tearing a blank old loan paper in two over a bright blue desk.
+    people: true
+  v5p_p37_05:
+    p: 37
+    w: 1920
+    h: 1088
+    note: a narrow temporary steel bridge across a green river gorge, morning mist.
+  v5p_p37_06:
+    p: 37
+    w: 1920
+    h: 1088
+    note: close view of thick banded stacks of blank green toned paper notes in a steel drawer.
+  v5p_p37_07:
+    p: 37
+    w: 1920
+    h: 1088
+    note: a grand domed government building with a flag in clear morning light, wide lawn.
+  v5p_p39_01:
+    p: 39
+    w: 1920
+    h: 1088
+    note: close view of a phone held in two hands showing a blank glowing chat bubble, neon street light behind.
+    people: true
+  v5p_p39_02:
+    p: 39
+    w: 1920
+    h: 1088
+    note: close view of a plain hourglass on a desk beside a blank agreement, sand running.
+  v5p_p39_03:
+    p: 39
+    w: 1920
+    h: 1088
+    note: two people seen from behind walking away from each other down a long bright corridor.
+    people: true
+  v5p_p40_01:
+    p: 40
+    w: 1920
+    h: 1088
+    note: rows of power hungry computer cabinets with red warning lamps glowing in a dim hall.
+  v5p_p40_02:
+    p: 40
+    w: 1920
+    h: 1088
+    note: close view of one small stack of plain coins standing alone on a wide dark table, spotlight.
+  v5p_p41_01:
+    p: 41
+    w: 1920
+    h: 1088
+    note: close view of a jigsaw of plain wooden pieces with one piece missing, warm light.
+  v5p_p41_02:
+    p: 41
+    w: 1920
+    h: 1088
+    note: a long data hall seen from a gantry, dozens of technicians small below among rows of glowing AI computer cabinets.
+    people: true
+  v5p_p41_03:
+    p: 41
+    w: 1920
+    h: 1088
+    note: a flat satellite with two golden solar wings being lowered onto a stack by a crane hook in a clean room.
+  v5p_p42_01:
+    p: 42
+    w: 1920
+    h: 1088
+    note: close view of a small coin stack beside a much taller coin stack on a bright table.
+  v5p_p42_02:
+    p: 42
+    w: 1920
+    h: 1088
+    note: close view of a worn scratched rocket engine pipe joint with scorch marks, workshop light.
+  v5p_p42_03:
+    p: 42
+    w: 1920
+    h: 1088
+    note: a customer and an engineer seen from behind shaking hands beside a boxed satellite in a clean hall.
+    people: true
+  v5p_p43_01:
+    p: 43
+    w: 1920
+    h: 1088
+    note: a huge grain pile inside a warehouse with a loader taking a big scoop out of its side.
+  v5p_p43_02:
+    p: 43
+    w: 1920
+    h: 1088
+    note: close view of a hand drawing blank banknotes out of a steel cash drawer.
+    people: true
+  v5p_p44_01:
+    p: 44
+    w: 1920
+    h: 1088
+    note: close view of one plain coin on a glossy black server cabinet top, blue glow.
+  v5p_p45_01:
+    p: 45
+    w: 1920
+    h: 1088
+    note: a row of identical new computing halls stretching to the horizon at sunset, aerial view.
+  v5p_p45_02:
+    p: 45
+    w: 1920
+    h: 1088
+    note: a giant excavation pit with concrete foundations and many trucks, seen from above.
+  v5p_p46_01:
+    p: 46
+    w: 1920
+    h: 1088
+    note: close view of hands signing an order form beside a small satellite model on a white desk.
+    people: true
+  v5p_p46_02:
+    p: 46
+    w: 1920
+    h: 1088
+    note: close view of a hand stamping a blank receipt with a green stamp.
+    people: true
+  v5p_p47_01:
+    p: 47
+    w: 1920
+    h: 1088
+    note: a new larger flat satellite with huge golden solar wings unfolding above the blue curve of the earth.
+  v5p_p48_01:
+    p: 48
+    w: 1920
+    h: 1088
+    note: a huge launch tower under construction on a marsh coast with cranes at dawn.
+  v5p_p48_02:
+    p: 48
+    w: 1920
+    h: 1088
+    note: a train of bright new flat satellites crossing a deep blue sky above a dark marsh at dusk.
+  v5p_p49_01:
+    p: 49
+    w: 1920
+    h: 1088
+    note: investors seen from behind in a bright high rise meeting room facing a model of a long computing hall on the table.
+    people: true
+  v5p_p49_02:
+    p: 49
+    w: 1920
+    h: 1088
+    note: close view of five small separate stacks of plain coins in a row on a bright table.
+  v5p_p49_03:
+    p: 49
+    w: 1920
+    h: 1088
+    note: flat Texas scrubland with survey stakes and one crane at sunset, a road running to the horizon.
+  v5p_p49_04:
+    p: 49
+    w: 1920
+    h: 1088
+    note: a concept satellite carrying racks of computer boards with huge radiator panels, deep blue space, the earth far below.
+  v5p_p49_05:
+    p: 49
+    w: 1920
+    h: 1088
+    note: three concept computing satellites in a line with wide golden solar wings against the black sky and a sunrise on the earth rim.
+  v5p_p50_01:
+    p: 50
+    w: 1920
+    h: 1088
+    note: a yurt on a green mountain plateau with a flat white satellite dish beside it, horses grazing, clear sky.
+  v5p_p50_02:
+    p: 50
+    w: 1920
+    h: 1088
+    note: close view of a green indicator lamp lit on a server cabinet door, others dark.
+  v5p_p51_01:
+    p: 51
+    w: 1920
+    h: 1088
+    note: a lone figure in silhouette with no visible features standing before a bright doorway in a dark server hall.
+    people: true
+  v5p_p51_02:
+    p: 51
+    w: 1920
+    h: 1088
+    note: a long server hall aisle with one whole row of cabinets dark and empty, the rest lit.
+  v5p_p51_03:
+    p: 51
+    w: 1920
+    h: 1088
+    note: close view of an unplugged bundle of network cables lying on a data hall floor.
+  v5p_p52_01:
+    p: 52
+    w: 1920
+    h: 1088
+    note: close view of a single hand raised in front of an empty row of wooden chairs, warm side light.
+    people: true
+  v5p_p52_02:
+    p: 52
+    w: 1920
+    h: 1088
+    note: an empty executive chair facing a wall of screens showing a rocket launch, evening light.
+  v5p_p53_01:
+    p: 53
+    w: 1920
+    h: 1088
+    note: delivery van open with stacks of flat white boxed satellite dishes, a courier seen from behind, suburban street.
+    people: true
+  v5p_p53_02:
+    p: 53
+    w: 1920
+    h: 1088
+    note: close view of a hand holding a few small plain coins over a kitchen table with a flat white router.
+    people: true
+  v5p_p54_01:
+    p: 54
+    w: 1920
+    h: 1088
+    note: a long empty board table with many chairs in a high glass room at dusk.
+  v5p_p54_02:
+    p: 54
+    w: 1920
+    h: 1088
+    note: four people seen from behind sitting down at a round table with blank folders.
+    people: true
+  v5p_p55_01:
+    p: 55
+    w: 1920
+    h: 1088
+    note: close view of two plain pens laid down on an unsigned blank agreement, chairs pushed back.
+  v5p_p56_01:
+    p: 56
+    w: 1920
+    h: 1088
+    note: three tall cylindrical glass containers with coloured sand at different unknown levels hidden by a cloth.
+  v5p_p57_01:
+    p: 57
+    w: 1920
+    h: 1088
+    note: a founder seen from behind standing alone in an empty new workshop with a rocket drawing in one hand, morning light through the door.
+    people: true
+  v5p_p57_02:
+    p: 57
+    w: 1920
+    h: 1088
+    note: a small group seen from behind watching a small rocket engine test fire at dusk in open country.
+    people: true
+  v5p_p57_03:
+    p: 57
+    w: 1920
+    h: 1088
+    note: a remote cabin in deep snow with a lit window and a flat white dish on the roof at blue dusk.
+  v5p_p57_04:
+    p: 57
+    w: 1920
+    h: 1088
+    note: a wide city financial street with tall stone buildings at golden hour, many people seen from behind crossing.
+    people: true
+  v5p_p57_05:
+    p: 57
+    w: 1920
+    h: 1088
+    note: close view of hands holding a plain certificate with a gold seal and no writing.
+    people: true
+  v5p_p57_06:
+    p: 57
+    w: 1920
+    h: 1088
+    note: a gigantic new computing campus glowing at blue hour with cooling towers steaming, aerial view.
+  v5p_p58_01:
+    p: 58
+    w: 1920
+    h: 1088
+    note: close view of a blank desk calendar with pages fanning in a breeze from an open window.
+  v5p_p59_01:
+    p: 59
+    w: 1920
+    h: 1088
+    note: close view of a plain certificate lying under a clear glass dome on a velvet cloth.
+  v5p_p59_02:
+    p: 59
+    w: 1920
+    h: 1088
+    note: close view of a hand lifting a glass dome off a plain certificate.
+    people: true
+  v5p_p60_01:
+    p: 60
+    w: 1920
+    h: 1088
+    note: a flat satellite with a broad antenna panel above the night side of the earth, city lights below.
+  v5p_p60_02:
+    p: 60
+    w: 1920
+    h: 1088
+    note: close view of a printing roller feeding out blank certificates with gold borders.
+  v5p_p61_01:
+    p: 61
+    w: 1920
+    h: 1088
+    note: close view of a neat stack of thick filings with coloured tabs under a warm lamp.
