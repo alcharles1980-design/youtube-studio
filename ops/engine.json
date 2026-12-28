@@ -2,6 +2,9 @@
   "wip_limit": 2,
   "run_limit_usd": 3,
   "video_budget_usd": 7.5,
+  "video_budgets": {
+    "2026-12-17-spacex-filings-story": {"usd": 11, "date": "27 Dec 2026", "source": "Albert, 27 Dec 2026 23:41 ET, \"Yes for both\" to raising this video's budget from $7.50 to $11, this video only (memory/DECISIONS.md)"}
+  },
   "month_budget_usd": 40,
   "test_month_budget_usd": 30,
   "max_fix_rounds": 7,
