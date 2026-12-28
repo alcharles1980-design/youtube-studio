@@ -120,6 +120,7 @@ way a new line reaches part 1.
 
 - 2026-12-26 · missing-test findings (chat, 26 Dec 2026 01:09 ET; given to the builder by the main chat; answering 'Should I merge now and treat missing tests like these as follow-ups, except for money and publishing code?': a review finding that is ONLY a missing test, where the reviewer showed the shipped code gives the right answer, no longer blocks a merge; it is a registered follow-up. It does NOT apply to code that handles money or publishing, and real code faults always block.) · flaw NEW · "Yes"
 - 2026-12-26 18:56 ET · "Yes", answering "Can I raise December's test budget from $20 to $30?" (test budget $30 for December only, back to $20 on 1 January) _(main chat, relayed)_
+- 2026-12-28 · flaw NEW · learnings go into skills, log, flaws and checklists along the way _(retro says Albert; not filed as his exact words: these words are not in memory/DECISIONS.md (checked word for word; whitespace aside))_ _(retro a38793ee4dde, video/spacex-v5-script)_
 
 ## Not from Albert
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
