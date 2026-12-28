@@ -250,7 +250,7 @@ Rules: 362. Left out on purpose: 13. Could not place: 8.
 - **V13** A sentence-by-sentence read: every ... -> Voice whole passages ... (later: his words are recorded in content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md, not in ...) [join_check] -> RU:[R1 Pace: the] +4
 - **V14** A date said as ... -> A date is ... [contract_check] -> SF:V14 +6
 - **V15** The whole narration is ... -> A tone, pace ... [no check] -> SF:V15 +1
-- **V16** A distant voice, as ... -> No tempo stretching ... [no check] -> SF:V16 +1
+- **V16** A distant voice, as ... -> Albert preferred the ... [no check] -> SF:V16 +1
 - **V17** A breath or mouth ... -> Every pause of ... [no check] -> SF:V17
 - **PL28** False number flags ("a hundred" for 100 ... [no check] -> PL:PL28
 - **PL69** Albert, 14 Dec: "You're making a lot ... [test_lessons_inbox] -> PL:PL69

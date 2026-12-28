@@ -54,3 +54,9 @@ The motion that "distorts every image, almost gives it kind of double vision fee
 
 ## Derived
 16. Voice: version A's delivery, but close and clear: no added echo, no breath or mouth noise before words, no stretching. B is out. He hears the cleaned version before the full narration is made.
+
+## Albert, 28 Dec 2026 01:04 ET (verbatim, on the cleaned voice samples)
+"Much better i prefer 5 voice A raw take.mp3"
+
+## Derived
+17. The voice of the whole video is version A as the engine makes it: no equaliser, compressor, stretching, echo, added noise or breath muting. Only joining the chosen takes and one constant volume. A breath that stands out right before a word is solved with another take, not by processing.
