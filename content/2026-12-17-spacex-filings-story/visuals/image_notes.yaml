@@ -1512,3 +1512,26 @@ images:
     h: 1088
     note: a man seen from behind walking out through an open glass door into bright sunshine carrying a plain folder.
     people: true
+  v5s_p54_01:
+    p: 54
+    note: "four adults in business clothes, all over forty with some grey hair, seated around a long dark walnut boardroom table with closed plain folders, a tall window behind with soft afternoon light, seen from across the table."
+    w: 1920
+    h: 1088
+    people: true
+  v5s_p24_01:
+    p: 24
+    note: "a plain white passenger airliner with a completely blank smooth fuselage and blank white tail, no markings or stripes of any kind, climbing above a sea of clouds in a deep blue sky, seen from the side."
+    w: 1920
+    h: 1088
+  v5s_p24_02:
+    p: 24
+    note: "close view of a hiker's hand holding a smartphone in a green mountain valley with snowy peaks behind, the phone screen one flat solid teal colour with nothing on it."
+    w: 1920
+    h: 1088
+    people: true
+  v5s_p60_01:
+    p: 60
+    note: "a farmer's weathered hand holding a smartphone at the edge of a golden wheat field under a wide evening sky, a wooden fence post beside, the phone screen one flat solid orange colour with nothing on it."
+    w: 1920
+    h: 1088
+    people: true

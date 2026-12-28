@@ -452,3 +452,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i587 | 2026-12-28 | retro a38793ee4dde (gotcha) | showrunner | An unquoted heredoc in the shell drops every backticked name: quote it | NEW |  | open | 2027-01-04 |
 | i588 | 2026-12-28 | retro a38793ee4dde (correction) | showrunner | [What Albert said, in our words] learnings go into skills, log, flaws and checklists along the way | NEW |  | open | 2027-01-04 |
 | i589 | 2026-12-28 | retro a38793ee4dde (guardrail idea) | showrunner | measure echo, fade and breath in every voice sample | NEW | near i586 | open | 2027-01-04 |
+| i590 | 2026-12-28 | content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_review_draft5d_r2.md (Suggestion line) | fact-checker | have contract_check fail when a claims row's `says` phrase is in the script but the Sources line for that sentence does not name the row (here c202, line 105). | NEW |  | open | 2027-01-04 |
