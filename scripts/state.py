@@ -461,6 +461,14 @@ def inbox_line():
     return 'evals inbox: not available (python3 scripts/evals.py inbox --count did not answer)'
 
 
+def stall_lines():
+    """what the local stall watch last saw (docs/STALLS.md); one file read, and never a reason for `show` to fail"""
+    try:
+        import stall
+        return stall.latest_lines(stall.common_dir(), limit=4)
+    except Exception as e: return [f'stall watch: could not be read ({type(e).__name__})']
+
+
 def show(fetch=False, branch=None, bundle=False):
     f = facts(branch)
     here = f['branch']
@@ -526,6 +534,7 @@ def show(fetch=False, branch=None, bundle=False):
     L += [f'- {short(w, 160)}' for w in W]
     L += ['NEVER', '- upload or publish anything;', "- tick a box or write a word of Albert's except through scripts/approve.py, with his exact words;",
           f"- run a paid job above ${float(engine.settings()['run_limit_usd']):g} without a recorded approval;", '- edit .claude/settings.json or .claude/CLAUDE.md.']
+    if not bundle: L += stall_lines()      # this machine's state: never in the bundle for an AI elsewhere
     L.append('THEN READ: AGENTS.md; channel/AGENT_STANDARDS.md; the video\'s content/<folder>/status.md. Rules, not state.')
     if len(L) > 60: L = L[:59] + ['(cut at 60 lines; the full lists are in ops/asks.yaml and content/BOARD.md)']
     print('\n'.join(L))

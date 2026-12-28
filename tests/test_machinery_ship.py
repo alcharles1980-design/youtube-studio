@@ -535,6 +535,10 @@ def guard(work):
     shutil.copy(ROOT / '.githooks/pre-push', work / '.githooks/pre-push'); (work / '.githooks/pre-push').chmod(0o755)
     shutil.copy(ROOT / 'scripts/step_done.sh', work / 'scripts/step_done.sh')
     for n in ('state.py', 'learn.py', 'pm.py'): (work / 'scripts' / n).write_text('')
+    # the hook refuses a commit it cannot check, so the pushed commit holds a repo test (a stand-in that passes)
+    (work / 'scripts/repo_ci.sh').write_text('exit 0\n'); (work / '.agent-team.yaml').write_text('test: true\n')
+    g_(work, 'add', 'scripts/repo_ci.sh', '.agent-team.yaml')
+    if g_(work, 'diff', '--cached', '--name-only').stdout.strip(): g_(work, 'commit', '-qm', 'repo test stand-in', '--', 'scripts/repo_ci.sh', '.agent-team.yaml')
     g_(work, 'config', 'core.hooksPath', '.githooks')
 def remote_head(work): return (g_(work, 'ls-remote', 'origin', 'refs/heads/feat/x').stdout.split() or [''])[0]
 def run_in(cwd, cmd, **env):
@@ -654,7 +658,7 @@ check('G1: armed and merged at the checked commit while the run still reads pend
 # G1a: a push whose hook read AUTO=0 before the ship armed (the record turns AUTO=1 while the repo test runs)
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = setup(td); guard(work)
-    g_(work, 'push', '-q', '--no-verify', 'origin', 'feat/x')
+    g_(work, 'push', '-q', '--no-verify', 'origin', 'feat/x'); head = remote_head(work)
     (work / 'scripts/repo_ci.sh').write_text(f"printf 'PR=7\\nAUTO=1\\n' > {work}/.git/ship-state-feat-x\n"); (work / '.agent-team.yaml').write_text('test: true\n')
     g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'next step')
     r = run_in(work, ['git', 'push', '-q', 'origin', 'feat/x'])

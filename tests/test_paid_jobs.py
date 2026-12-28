@@ -1,13 +1,17 @@
 """Every paid Hugging Face job (pictures, depth, voice, video clips) goes through pipeline/paidjob.py: one run record a job, launched once, adopted not relaunched, the money guard and an
 ESTIMATE row before the launch, an off switch, a $0 close on a refused job, an ACTUAL row after. FAKE HUB ONLY: each launcher runs as its real command line in a scratch copy of the repo, with a
 stand-in `huggingface_hub` package first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent. Run: python3 tests/test_paid_jobs.py"""
-import atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ.setdefault('YS_HEAVY_LOCK', tempfile.mkdtemp(prefix='ys_heavy_') + '/heavy.lock')      # fake launches never take the machine's real heavy lock
 
 FAKE = r'''
 import io, json, os, pathlib, tarfile, types
 D = pathlib.Path(os.environ['FAKE_HUB'])
+class Http404(Exception):      # what the hub raises for a job it no longer has: decided by the status code, never by the words
+    response = types.SimpleNamespace(status_code=404)
+
+
 def _load(n, d):
     f = D / n
     return json.loads(f.read_text()) if f.exists() else d
@@ -41,7 +45,7 @@ class HfApi:
     def inspect_job(self, *, job_id):
         for j in _load('jobs.json', []):
             if j['id'] == job_id: return _job(j)
-        raise KeyError('404')
+        raise Http404('404')
     def cancel_job(self, *, job_id):
         jobs = _load('jobs.json', []); [j.update(canceled=True) for j in jobs if j['id'] == job_id]; _save('jobs.json', jobs)
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
@@ -79,6 +83,7 @@ class Repo:
         (r / 'pipeline/voice/fenrir_ref.wav').write_bytes(b'ref')
         (r / 'pipeline/qa/contract_check.py').write_text('def bare_dates(s): return []\nif __name__ == "__main__": print("contract_check: PASS (stand-in)")\n')
         for n in ('sessions', 'memory', 'ops'): (r / n).mkdir()
+        (r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')      # the ledger is a tracked file: a work copy always has it, and the money guard refuses without it
         self.engine(); self.hub = self.d / 'hub'; self.hub.mkdir(); fake = self.d / 'fake/huggingface_hub'; fake.mkdir(parents=True); (fake / '__init__.py').write_text(FAKE)
         v = self.v = r / 'content' / NAME; (v / 'voice').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(parents=True); (v / 'visuals/archive').mkdir()
         (v / 'status.md').write_text(STATUS); (v / 'voice/lines.json').write_text(json.dumps([dict(p=i, s=0, sec='Hook', say=f'Line {i}.') for i in range(3)]))
@@ -110,10 +115,10 @@ class Repo:
         return [dict(zip(keys, r)) for r in csv.reader(open(f)) if r and r[0] != 'utc']
     def spent(self): rc, out = self.run('pipeline/qa/spend.py', '--video', NAME); return float(out.split('$')[1].split()[0])
     def log_spend(self, usd, what=f'earlier [{NAME}]'):
-        sys.path.insert(0, str(ROOT / 'scripts')); import clock
+        import datetime      # stamped in UTC, as every real row is: the guard's month is the UTC month
         g = self.r / 'sessions/costs.csv'
         if not g.exists(): g.write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
-        with open(g, 'a') as f: f.write(f'{clock.today().isoformat()}T00:00:00Z,video/paidcase,youtube-studio,huggingface,{what},{usd},,x\n')
+        with open(g, 'a') as f: f.write(f'{datetime.datetime.now(datetime.timezone.utc).date().isoformat()}T00:00:00Z,video/paidcase,youtube-studio,huggingface,{what},{usd},,x\n')
 
 
 LAUNCHERS = ('img', 'depth', 'voice', 'wan')
@@ -197,6 +202,16 @@ def test_off_switch():
             R = Repo(); R.engine(**kw); rc, out = getattr(R, k)(**env)
             expect(rc != 0 and 'OFF' in out and not R.jobs() and not R.uploads() and not R.rows(), f'{k}: {how} did not stop the launch: rc {rc} {out[-400:]}')
     R = Repo(); R.engine(paid_jobs='off'); rc, out = R.voice(YS_PAID_JOBS='on'); expect(rc != 0 and not R.jobs(), 'the environment switched paid jobs ON over ops/engine.json')
+
+
+def test_which_answers_of_the_hub_say_no_job_was_made():
+    sys.path.insert(0, str(ROOT / 'pipeline'))
+    import paidjob
+    class E(Exception):
+        def __init__(self, status): self.response = None if status is None else types.SimpleNamespace(status_code=status)
+    for status, no_job in ((400, True), (401, True), (402, True), (403, True), (422, True), (429, True), (404, False), (408, False), (409, False), (500, False), (502, False), (503, False), (504, False), (None, False)):
+        expect(paidjob.refused(E(status)) is no_job, f'HTTP {status}: a refusal {no_job}')
+    expect(paidjob.refused(type('BadRequestError', (Exception,), {})()), 'the hub library\'s bad request')
 
 
 def test_a_refused_job_closes_at_zero():
@@ -320,7 +335,7 @@ def test_fetch_without_a_record_names_the_video_or_refuses():
     R = Repo(); R.voice(); forget(R); jid = R.jobs()[0]['id']
     R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes')
     act = [r for r in R.rows() if 'ACTUAL' in r['what']]; expect(len(act) == 1 and NAME in act[0]['what'] and abs(R.spent() - 0.07) < 0.011, f'fetch without a record: ${R.spent()} {R.rows()}')
-    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').unlink(); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
+    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n'); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes'); expect(rc != 0 and '--video' in out and not R.rows(), f'a job no one can name was logged without a video: {rc} {R.rows()} {out[-300:]}')
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes', '--video', R.v); expect(rc == 0 and abs(R.spent() - 0.07) < 0.011, f'--video did not name it: {R.rows()} {out[-300:]}')
 
@@ -400,6 +415,29 @@ def test_fake_launches_never_meet_the_machines_lock():
             rc, out = getattr(R, how)()
             expect(rc != 0 and 'held by this test' in out and not R.jobs(), f'{how} did not look at the test\'s own lock: rc {rc} {out[-300:]}')
     finally: holder.kill(); holder.wait()
+
+
+def test_a_gone_job_is_decided_by_the_status_code_never_by_words():
+    """hf_rev2_C3: the hub's error text holds the url with the job id and a request id, so '404' can stand in any 503. Only HTTP status 404 means the job is gone."""
+    sys.path.insert(0, str(ROOT / 'pipeline'))
+    import paidjob as P
+    def err(status, text):
+        e = RuntimeError(text)
+        if status is not None: e.response = types.SimpleNamespace(status_code=status)
+        return e
+    table = ((404, 'Not Found', 'DELETED'), (404, 'no digits in this message', 'DELETED'), (503, '503 Service Unavailable for url /api/jobs/me/6b2f404aa (Request ID: Root=1-404404)', 'UNKNOWN'),
+             (504, 'Gateway Time-out 404', 'UNKNOWN'), (500, '404', 'UNKNOWN'), (None, '404 Client Error: job not found', 'UNKNOWN'), (None, 'connection reset', 'UNKNOWN'), (429, 'too many requests 404', 'UNKNOWN'))
+    for status, text, want in table:
+        def inspect_job(*, job_id, e=err(status, text)): raise e
+        got = P.inspect_stage(types.SimpleNamespace(inspect_job=inspect_job), 'j'); expect(got == want, f'hub error status {status} "{text}": {got}, not {want}')
+        expect(P._is_404(err(status, text)) == (want == 'DELETED'), f'_is_404 for status {status} "{text}"')
+    # a running job whose inspect fails with such a 503 stays open and is not booked
+    rec = dict(tag='t', job_id='j', state='open', stage='RUNNING', worst=0.03, price_h=0.03)
+    def inspect_job(*, job_id): raise err(503, 'for url /jobs/x404y, request id 404')
+    saved = []; real = P.save; P.save = saved.append
+    try: out = P.refresh(types.SimpleNamespace(inspect_job=inspect_job), rec)
+    finally: P.save = real
+    expect(out['state'] == 'open' and out['stage'] == 'UNKNOWN' and not out.get('actual_written'), f'a 503 with 404 in its words: the run stays open, nothing is booked: {out}')
 
 
 if __name__ == '__main__':

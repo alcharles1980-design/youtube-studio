@@ -1,6 +1,6 @@
 # Runs on every pull request and every push to main, so every change is checked before and after it reaches main (any LLM, any tool, any person).
-# (Albert, 19 Dec 2026 02:16 ET, "Lets do option 1 and 2": no longer on every branch push. Branch pushes are already checked on the machine by
-# .githooks/pre-push (the fast repo test).
+# (Albert, 19 Dec 2026 02:16 ET, "Lets do option 1 and 2": no longer on every branch push. A push runs only the static checks on the machine
+# (.githooks/pre-push: lints and secret scan); the test files and hook self-tests run here, before anything merges.
 # scripts/ship.sh waits only for the pull_request run on the branch head and the push run on main's merge commit, so nothing reaches main unchecked.)
 # Sharded 22 Dec 2026 (docs/SHIPPING.md): the test files are split over the "shard (n)" jobs by scripts/ci_shards.py; the job "test" is the one
 # main's protection requires (keep that exact name), and it is red unless every job passed AND every tests/test_*.py ran in exactly one shard. To change the number of shards,

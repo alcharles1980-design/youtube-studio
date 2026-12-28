@@ -146,60 +146,67 @@ def scratch():
     return R
 
 
+def another(R, *push):
+    """a new pushed commit: a green or a red is for good, so each new case needs one"""
+    (R.r / 'note.txt').write_text(str(time.time_ns())); git(R.r, 'add', '-A'); git(R.r, 'commit', '-qm', 'next'); git(R.r, 'push', '-q', 'origin', *(push or ['main']))
+
+
 def test_the_launch():
     R = scratch(); env = dict(no_proxy='127.0.0.1', NO_PROXY='127.0.0.1'); built = f'ghcr.io/{ci_image.NAME}@{R.reg.digest}'
-    spec = lambda: json.loads(R.jobs()[-1]['env']['SPEC'])
-    R.set('stage', 'RUNNING'); rc, out = R.tests(**env)
-    expect(rc == 3 and R.jobs()[-1]['image'] == built and spec()['image'] == built and spec()['image_inputs'] == R.want, f'the job runs the image by digest: rc {rc} {out[-700:]}')
-    R.reg.how = '503'; rc, out = R.tests(**env)
+    fake = R.d / 'fake/huggingface_hub/__init__.py'; text = fake.read_text(); began = "if top == 'began' and jobs:"
+    expect(began in text, 'the stand-in hub still has its start marker line')
+    fake.write_text(text.replace(began, "if top == 'began' and jobs and _word('began', 'yes') == 'yes':"))
+    one = lambda *a: R.run('tests', 'tests/test_a.py', *a, **env)
+    last = lambda: (R.jobs()[-1]['image'], json.loads(R.jobs()[-1]['env']['SPEC']))
+    R.set('stage', 'RUNNING'); rc, out = one(); image, spec = last()
+    expect(rc == 3 and image == built and spec['image'] == built and spec['image_inputs'] == R.want, f'the job runs the image by digest: rc {rc} {out[-700:]}')
+    R.reg.how = '503'; rc, out = one()
     expect(rc == 3 and len(R.jobs()) == 1, f'the registry going down between two calls must not buy a second job: {len(R.jobs())} {out[-500:]}')
-    R.reg.how = 'ok'; R.set('stage', 'ERROR'); R.set('result', 'none'); R.tests(**env)
-    R.set('stage', 'COMPLETED'); R.set('result', 'pass'); rc, out = R.tests('--again', **env)
-    expect(len(R.jobs()) == 2 and R.jobs()[-1]['image'] == 'ubuntu:26.04' and 'image_inputs' not in spec(), f'after a job died on the image, --again installs as usual: {R.jobs()[-1]["image"]} {out[-500:]}')
-    rc, out = R.tests('--again', **env); expect(R.jobs()[-1]['image'] == built, f'after a run that ended, the image is used again: {out[-500:]}')
-    rc, out = R.tests('--again', '--no-image', **env); expect(R.jobs()[-1]['image'] == 'ubuntu:26.04' and '--no-image' in out, f'--no-image: {out[-500:]}')
-    R.reg.how = '401'; rc, out = R.tests('--again', **env)
-    expect(rc == 0 and R.jobs()[-1]['image'] == 'ubuntu:26.04' and 'installs as usual' in out, f'a private package: a slower run, not a failure: rc {rc} {out[-500:]}')
-    R.reg.how = 'ok'; n = len(R.jobs()); rc, out = R.run('suite', '--wait', '0', **env)
+    R.reg.how = 'ok'; R.set('stage', 'ERROR'); R.set('result', 'none'); R.set('began', 'no'); rc, out = one('--again'); image, spec = last()
+    expect(len(R.jobs()) == 2 and image == 'ubuntu:26.04' and 'image_inputs' not in spec and 'gave no verdict' in out, f'a check whose job died on the image is run again without it: {image} {out[-700:]}')
+    R.set('stage', 'COMPLETED'); R.set('result', 'pass'); R.set('began', 'yes')
+    another(R); rc, out = one(); expect(rc == 0 and last()[0] == built, f'a new commit uses the image again: rc {rc} {out[-700:]}')
+    another(R); rc, out = one('--no-image'); expect(rc == 0 and last()[0] == 'ubuntu:26.04' and '--no-image' in out, f'--no-image: rc {rc} {out[-500:]}')
+    another(R); R.reg.how = '401'; rc, out = one()
+    expect(rc == 0 and last()[0] == 'ubuntu:26.04' and 'installs as usual' in out, f'a private package: a slower run, not a failure: rc {rc} {out[-500:]}')
+    R.reg.how = 'ok'; another(R); n = len(R.jobs()); rc, out = R.run('suite', **env)
     expect(len(R.jobs()) > n + 2 and all(j['image'] == built for j in R.jobs()[n:]), f'every job of a suite runs the image: {[j["image"][:20] for j in R.jobs()[n:]]} {out[-500:]}')
-    n = len(R.jobs()); R.run('pictures', f'content/{box.NAME}', **env); expect(R.jobs()[-1]['image'] == cloud_checks.IMAGE, 'pictures keep their own image')
+    R.run('pictures', f'content/{box.NAME}', **env); expect(last()[0] == cloud_checks.IMAGE, 'pictures keep their own image')
     # the author tries to choose the judge: a lock on the branch only, pointing at an image of his own
-    mine = Registry(R.want); (R.r / 'ci/image.lock').write_text(json.dumps({'digest': 'sha256:' + 'a' * 64, 'inputs': R.want}))
-    git(R.r, 'checkout', '-q', '-b', 'mine'); git(R.r, 'commit', '-qam', 'my own image'); git(R.r, 'push', '-q', 'origin', 'mine')
-    rc, out = R.tests('--again', **env); expect(R.jobs()[-1]['image'] == built, f"the lock is main's, not the branch's: {R.jobs()[-1]['image']} {out[-500:]}")
+    git(R.r, 'checkout', '-q', '-b', 'mine'); (R.r / 'ci/image.lock').write_text(json.dumps({'digest': 'sha256:' + 'a' * 64, 'inputs': R.want}))
+    another(R, 'mine'); rc, out = one(); expect(last()[0] == built, f"the lock is main's, not the branch's: {last()[0]} {out[-500:]}")
     # nor by moving the local tracking ref, and there is no option that names another place
-    git(R.r, 'update-ref', 'refs/remotes/origin/main', 'HEAD'); rc, out = R.tests('--again', **env)
-    expect(R.jobs()[-1]['image'] == built, f"origin itself is asked, not the local ref: {R.jobs()[-1]['image']} {out[-500:]}")
-    n = len(R.jobs()); rc, out = R.tests('--again', '--image-lock', 'HEAD', **env); expect(rc == 2 and len(R.jobs()) == n, f'no option points the lock elsewhere: rc {rc} {out[-300:]}')
+    another(R, 'mine'); git(R.r, 'update-ref', 'refs/remotes/origin/main', 'HEAD'); rc, out = one()
+    expect(last()[0] == built, f"origin itself is asked, not the local ref: {last()[0]} {out[-500:]}")
+    n = len(R.jobs()); rc, out = one('--image-lock', 'HEAD'); expect(rc == 2 and len(R.jobs()) == n, f'no option points the lock elsewhere: rc {rc} {out[-300:]}')
     # a work copy whose tracking ref is old (or gone) still reads today's lock
-    git(R.r, 'update-ref', '-d', 'refs/remotes/origin/main'); rc, out = R.tests('--again', **env); expect(R.jobs()[-1]['image'] == built, f'a stale work copy: {out[-500:]}')
+    another(R, 'mine'); git(R.r, 'update-ref', '-d', 'refs/remotes/origin/main'); rc, out = one(); expect(last()[0] == built, f'a stale work copy: {out[-500:]}')
 
 
 def test_the_registry_is_never_asked_under_the_paid_job_lock():
-    """every other launch on the machine waits on that lock: also for a check whose last launch never happened"""
-    import contextlib, types
-    for records in ([], 'never'):
-        held = []; asked = []
-        @contextlib.contextmanager
-        def locked():
-            held.append(1)
-            try: yield
-            finally: held.pop()
-        P, C = cloud_checks.paidjob, cloud_checks
-        old = P.locked, P.records, P.start, P.key_of, C.ci_image.choose, C.ci_plan
-        P.locked = locked; P.key_of = lambda *a: 'k'
-        P.records = lambda *a: [dict(key='k', state='closed', stage='NEVER_LAUNCHED', job_id=None)] if records else []
-        def start(api, create=None, **kw): create('t', {}); return dict(adopted=True)
-        P.start = start
-        C.ci_image.choose = lambda *a: asked.append(bool(held)) or (None, '', 'none')
-        C.ci_plan = lambda sha: ([], [], None); C._CHOSEN.clear()
-        import huggingface_hub
-        api = types.SimpleNamespace(list_jobs=lambda **k: [], run_job=lambda **k: None)
-        had = huggingface_hub.get_token; huggingface_hub.get_token = lambda: 'x'
-        try: C.launch_job(api, types.SimpleNamespace(again=False, no_image=False, flavor='cpu-upgrade'), 'a' * 40, 'v', 'c', {}, {}, 'tests', C.CI_IMAGE, C.job_source(), 0.03, 0.001, 600, 'b', 'u')
-        finally:
-            P.locked, P.records, P.start, P.key_of, C.ci_image.choose, C.ci_plan = old; huggingface_hub.get_token = had; C._CHOSEN.clear()
-        expect(asked == [False], f'asked once, outside the lock (records: {records or "none"}): {asked}')
+    """every other launch on the machine waits on that lock"""
+    import contextlib, types, huggingface_hub
+    C, P = cloud_checks, cloud_checks.paidjob
+    held, asked, ran = [], [], []
+    @contextlib.contextmanager
+    def locked():
+        held.append(1)
+        try: yield
+        finally: held.pop()
+    def start(api, create=None, **kw): create('t', {}); return dict(adopted=False, job_id='j', tag='t')
+    slots = [C.make_slot('a' * 40, C.job_source(), n, 'tests', {}, {}, ['tests/test_a.py']) for n in ('one', 'two')]
+    seen = {s['check']: types.SimpleNamespace(state='ABSENT', jobs=[]) for s in slots}
+    api = types.SimpleNamespace(run_job=lambda **k: ran.append(k), create_repo=lambda *a, **k: None)
+    old = P.locked, P.start, C.jobs_known, C.prices, C.ci_image.choose, C.ci_plan, huggingface_hub.__dict__.get('get_token')
+    P.locked, P.start, C.jobs_known, C.prices = locked, start, lambda *a: ({}, []), lambda api: {'cpu-upgrade': 0.0005}
+    C.ci_image.choose = lambda *a: asked.append(bool(held)) or ('img@sha256:x', 'h', 'line')
+    C.ci_plan = lambda sha: ([], [], None); C._CHOSEN.clear(); huggingface_hub.get_token = lambda: 'x'
+    try: notes = C.launch(api, 'a' * 40, 'b', 'u', C.job_source(), slots, seen, False, False)
+    finally:
+        P.locked, P.start, C.jobs_known, C.prices, C.ci_image.choose, C.ci_plan, huggingface_hub.get_token = old; C._CHOSEN.clear()
+    expect(not notes and asked == [False], f'asked once for both jobs, outside the lock: {asked} {notes}')
+    expect([k['image'] for k in ran] == ['img@sha256:x'] * 2 and all(json.loads(k['env']['SPEC'])['image_inputs'] == 'h' for k in ran), f'both jobs get the image: {[k["image"] for k in ran]}')
+    expect([s['image'] for s in slots] == [C.CI_IMAGE] * 2, 'the slot, and so its key, never names the prebuilt image')
 
 
 # ---------- inside the job ----------
@@ -210,27 +217,28 @@ def in_job(mode, matching):
     (d / 'w/repo').mkdir(parents=True)
     m.BUILT = str(built); cmds = []
     def sh(self, cmd, **kw): cmds.append(cmd if isinstance(cmd, str) else ' '.join(cmd)); self.env_seen = kw.get('env') or self.env; return 0, ''
-    m.Run.sh = sh; m.upload = lambda *a: None; m.versions = lambda run: {}
+    m.Run.sh = sh; m.upload = lambda *a: None; m.put = lambda *a: None; m.versions = lambda run: {}
     spec = dict(tag='t', key='k', commit='c' * 40, check='x', image='i', mode=mode, user='runner', url='u', branch='b', timeout=600, work=str(d / 'w'), image_inputs='a' * 64 if matching else 'b' * 64,
-                setup=['sudo apt-get install -y jq && pip install -r requirements-agent-team.txt', 'sudo apt-get install -y ffmpeg'], files=['tests/test_a.py'], shard=1, of=2,
+                setup=['sudo apt-get install -y jq && pip install -r requirements-agent-team.txt', 'sudo apt-get install -y ffmpeg'], files=['tests/test_a.py'], times=1, limit=300, shard=1, of=2,
                 run='CHECK_REPO_SHARD="$SHARD/$SHARDS" bash scripts/repo_ci.sh', steps=['sudo apt-get install -y jq', 'python scripts/adapter.py check', 'bash scripts/repo_ci.sh'])
     old = os.environ.get('SPEC'); os.environ['SPEC'] = json.dumps(spec); path = list(sys.path)
     try: m.main()
     finally:
         sys.path[:] = path
-        if old is None: del os.environ['SPEC']
+        if old is None: os.environ.pop('SPEC', None)
         else: os.environ['SPEC'] = old
     res = json.loads((d / 'w/result.json').read_text()); shutil.rmtree(d, True)
     return cmds, str(built), res
 
 
 def test_the_job():
-    for mode in ('tests', 'shard', 'suite'):
+    for mode in ('tests', 'repeat', 'shard', 'suite'):
         cmds, built, res = in_job(mode, True); text = '\n'.join(cmds)
         installs = [c for c in cmds if re.search(r'apt-get|pip[^\n]*install|node\.tar|-m venv', c)]
         expect(not res['error'] and not installs, f'{mode} on the matching image installs nothing: {installs} {res["error"]}')
-        if mode != 'tests': expect('bash scripts/repo_ci.sh --test' in text, f'{mode}: repo_ci.sh must not set up again: {text[-600:]}')
-        else: expect('python3 tests/test_a.py' in text, f'the test runs: {text}')
+        if mode in ('shard', 'suite'): expect('bash scripts/repo_ci.sh --test' in text, f'{mode}: repo_ci.sh must not set up again: {text[-600:]}')
+        else: expect('tests/test_a.py' in text, f'{mode}: the test runs: {text}')
+        if mode == 'suite': names = [s['name'] for s in res['steps']]; expect(names == cloud_checks.suite_steps(['sudo apt-get install -y jq', 'python scripts/adapter.py check', 'bash scripts/repo_ci.sh']), f'on the image each step keeps the name the plan expects, or a green run reads as no verdict: {names}')
         cmds, built, res = in_job(mode, False); text = '\n'.join(cmds)
         expect('apt-get update' in text and '-m venv' in text and '--target' in text and ('apt-get install -y jq' if mode == 'suite' else 'requirements-agent-team.txt') in text, f'{mode} on an image of other inputs installs as before: {text[:600]}')
         expect('--test' not in text, f'{mode}: with installs, repo_ci.sh sets up as before')

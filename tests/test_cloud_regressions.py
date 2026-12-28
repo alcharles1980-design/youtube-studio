@@ -8,6 +8,10 @@ import test_cloud_render as T
 C, ROWS, FakeApi, Patched = T.C, T.ROWS, T.FakeApi, T.Patched
 
 
+class Http404(Exception):      # what the hub raises for a job it no longer has: decided by the status code, never by the words
+    response = types.SimpleNamespace(status_code=404)
+
+
 def _start(w, v, api, n=2, **k): return C.run(v, w, n, None, 'cpu-upgrade', wait=False, api=api, **k)
 def _rec(w): return C.load_run(w)
 def _acts(): return [r for r in ROWS if 'ACTUAL' in r['what']]
@@ -25,10 +29,10 @@ class HubApi(FakeApi):
         if s.fail_list: raise OSError('429 too many requests')
         return [] if s.hide else [j for j in super().list_jobs(labels=labels) if j.id not in s.vanished]
     def inspect_job(s, *, job_id):
-        if job_id in s.vanished: raise RuntimeError('404 Client Error: job not found')
+        if job_id in s.vanished: raise Http404('404 Client Error: job not found')
         return super().inspect_job(job_id=job_id)
     def cancel_job(s, *, job_id):
-        if job_id in s.vanished: raise RuntimeError('404 Client Error: job not found')
+        if job_id in s.vanished: raise Http404('404 Client Error: job not found')
         if s.cancel_fails: raise RuntimeError('503')
         s.cancelled.append(job_id)
         if s.cancel_confirms: s.canceled_ids.add(job_id)
@@ -68,7 +72,7 @@ class CountingApi(HubApi):
     LOG = []
     def __init__(s, stage='RUNNING'):
         super().__init__(stage)
-        for n in ('create_repo', 'upload_file', 'run_job', 'list_jobs', 'inspect_job', 'cancel_job', 'list_jobs_hardware'):
+        for n in ('create_repo', 'create_commit', 'run_job', 'list_jobs', 'inspect_job', 'cancel_job', 'list_jobs_hardware'):
             f = getattr(s, n); setattr(s, n, (lambda f, n: lambda *a, **k: (CountingApi.LOG.append(T.VT[0]), f(*a, **k))[1])(f, n))
 
 
@@ -290,7 +294,7 @@ def test_H2_n9_an_unknown_running_time_is_charged_at_every_attempt():
 
 def test_H2_N11_an_unknown_or_missing_job_is_inspected_and_never_assumed_deleted():
     class A(HubApi):
-        def inspect_job(self, *, job_id): raise RuntimeError('404 not found')
+        def inspect_job(self, *, job_id): raise Http404('404 not found')
     w, v = T.make_page(); api = A('RUNNING'); _start(w, v, api, n=1); api.list_jobs = lambda **k: []; C.wait_for(api, w, seconds=0)
     assert _rec(w)['jobs'][0]['stage'] == 'NOT_FOUND' and _rec(w)['state'] == 'open'
 
@@ -350,7 +354,7 @@ def test_H5_n7_the_month_is_read_in_utc_and_only_one_place_creates_a_job():
 
 def test_H5_n3_an_inspect_error_on_a_vanished_job_does_not_raise_out_of_run():
     class A(HubApi):
-        def inspect_job(self, *, job_id): raise RuntimeError('404')
+        def inspect_job(self, *, job_id): raise Http404('404')
     w, v = T.make_page(); api = A('RUNNING'); _start(w, v, api, n=1); api.list_jobs = lambda **k: []
     for _ in range(2):
         with contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False) in (1, 3)
@@ -522,7 +526,7 @@ def test_V3_row4_downloads_alone_are_held_to_the_cap_and_the_unwrapped_mutation_
 def test_V4_smoke_the_hub_rejects_the_label_key_label_so_the_job_carries_chunks_instead():
     w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=1); lab = api.last['labels']
     assert set(lab) == {'ys_run', 'video', 'stage', 'k', 'chunks'}, lab      # real hub, 21 Dec 2026: "Invalid key in record at labels.label"; these five keys are accepted
-    assert all(k in ('REPO', 'TAG', 'JOBK') for k in api.last['env'])
+    assert set(api.last['env']) == {'REPO', 'TAG', 'JOBK', 'HF_HUB_DISABLE_PROGRESS_BARS'}      # no key or token in plain env: the token is a secret
 
 
 class BadRequestError(Exception):

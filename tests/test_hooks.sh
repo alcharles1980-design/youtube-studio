@@ -108,7 +108,11 @@ git -C "$D/self" config core.hooksPath .githooks; git -C "$D/self" add -A
 rm -rf "$D" /tmp/self_err
 OUT=$(echo "refs/heads/main 1 refs/heads/main 0" | (cd "$G" && bash .githooks/pre-push 2>&1)) && { echo "FAIL pre-push allowed main"; FAIL=1; } || echo "ok   git pre-push blocks main"
 git -C "$G" config agentteam.allowMainPush true
-echo "refs/heads/main 1 refs/heads/main 0" | (cd "$G" && bash .githooks/pre-push >/dev/null 2>&1) && echo "ok   pre-push main opt-out works" || { echo "FAIL opt-out"; FAIL=1; }
+# the pushed commit is checked wherever it goes (the hook refuses what it cannot check), so this one is real and has a test line of its own
+mkdir -p "$G/scripts"; cp scripts/repo_ci.sh scripts/adapter.py "$G/scripts/"; printf 'project: x\ntest: "true"\n' > "$G/.agent-team.yaml"; git -C "$G" add scripts .agent-team.yaml; git -C "$G" -c core.hooksPath=/dev/null commit -qm repotest
+GSHA=$(git -C "$G" rev-parse HEAD)
+echo "refs/heads/main $GSHA refs/heads/main 0000000000000000000000000000000000000000" | (cd "$G" && bash .githooks/pre-push >/dev/null 2>&1) && echo "ok   pre-push main opt-out works" || { echo "FAIL opt-out"; FAIL=1; }
+rm -rf "$G/scripts" "$G/.agent-team.yaml"
 # Worktree flow
 mkdir -p "$G/sessions/active" "$G/scripts"; cp sessions/_template.md "$G/sessions/"; cp scripts/worktree.sh "$G/scripts/"
 WT_OUT=$(cd "$G" && bash scripts/worktree.sh new feat-x "Test objective" 2>&1)
@@ -254,7 +258,8 @@ fi
 M=$(mktemp -d); git -C "$M" init -q; cp -R .githooks scripts .claude "$M"/
 echo "refs/heads/main 1 refs/heads/main 0" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL main push allowed without the setting"; FAIL=1; }
 printf 'allow_main_push: true\ntest: "true"\n' > "$M/.agent-team.yaml"      # a test line is required now: repo_ci.sh fails closed without one (G18)
-echo "refs/heads/main 1 refs/heads/main 0" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) \
+git -C "$M" config user.email t@t; git -C "$M" config user.name t; git -C "$M" add -A; git -C "$M" -c core.hooksPath=/dev/null commit -qm base; MSHA=$(git -C "$M" rev-parse HEAD)
+echo "refs/heads/main $MSHA refs/heads/main 0000000000000000000000000000000000000000" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) \
   && echo "ok   allow_main_push in .agent-team.yaml lets the pre-push hook allow main" || { echo "FAIL allow_main_push"; FAIL=1; }
 git -C "$M" config --unset core.hooksPath 2>/dev/null
 CLAUDE_PROJECT_DIR="$M" bash "$M/.claude/hooks/session-start.sh" >/dev/null 2>&1
@@ -319,12 +324,14 @@ rm -rf "$LC"
 # pre-push runs the repo's own test, as .agent-team.yaml says (review 06 finding 2)
 PP=$(mktemp -d); git -C "$PP" init -q; cp -R .githooks scripts "$PP"/
 printf 'project: x\ntest: "echo REPO-TEST-RAN >> %s/ran; exit 7"\n' "$PP" > "$PP/.agent-team.yaml"
-OUT=$(echo "refs/heads/feat 1 refs/heads/feat 0" | (cd "$PP" && bash .githooks/pre-push 2>&1)); RC=$?
+ppc() { git -C "$PP" add -A scripts .agent-team.yaml; git -C "$PP" -c user.name=t -c user.email=t@t -c core.hooksPath=/dev/null commit -qm "$1"; PSHA=$(git -C "$PP" rev-parse HEAD); }
+ppc red
+OUT=$(echo "refs/heads/feat $PSHA refs/heads/feat 0000000000000000000000000000000000000000" | (cd "$PP" && bash .githooks/pre-push 2>&1)); RC=$?
 [ $RC != 0 ] && grep -q REPO-TEST-RAN "$PP/ran" && echo "$OUT" | grep -q 'repo test' && echo "$OUT" | grep -q 'scripts/repo_ci.sh --test' \
   && echo "ok   pre-push blocks when the repo test fails, and says how to see the output" || { echo "FAIL pre-push did not run/enforce the repo test: $OUT"; FAIL=1; }
-printf 'project: x\ntest: "true"\n' > "$PP/.agent-team.yaml"
-echo "refs/heads/feat 1 refs/heads/feat 0" | (cd "$PP" && bash .githooks/pre-push >/dev/null 2>&1) && echo "ok   pre-push passes when the repo test passes" || { echo "FAIL pre-push blocked a passing repo test"; FAIL=1; }
-echo "refs/heads/main 1 refs/heads/main 0" | (cd "$PP" && bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL pre-push allowed main"; FAIL=1; } || echo "ok   pre-push still blocks main"
+printf 'project: x\ntest: "true"\n' > "$PP/.agent-team.yaml"; ppc green
+echo "refs/heads/feat $PSHA refs/heads/feat 0000000000000000000000000000000000000000" | (cd "$PP" && bash .githooks/pre-push >/dev/null 2>&1) && echo "ok   pre-push passes when the repo test passes" || { echo "FAIL pre-push blocked a passing repo test"; FAIL=1; }
+echo "refs/heads/main $PSHA refs/heads/main 0000000000000000000000000000000000000000" | (cd "$PP" && bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL pre-push allowed main"; FAIL=1; } || echo "ok   pre-push still blocks main"
 rm -rf "$PP"
 # check_feeds --help prints help and runs nothing (review 06 finding 13); an unknown feed id is an error, not a silent pass
 OUT=$(env -u APCA_KEY python3 scripts/check_feeds.py --help 2>&1); echo "$OUT" | head -1 | grep -q 'health check' && ! echo "$OUT" | grep -qE '^(OK|STALE|FAIL|SKIP) ' && echo "ok   check_feeds --help prints help only" || { echo "FAIL check_feeds --help"; FAIL=1; }
@@ -379,10 +386,10 @@ git -C "$CR" switch -q main; (cd "$CR" && git merge --no-ff --no-edit side >/dev
 (cd "$CR" && git revert --no-edit HEAD >/dev/null 2>&1; true); echo d > "$CR/content/v1/script.md"; git -C "$CR" add -A
 printf 'Revert "edit"\n\nThis reverts commit abc.\n' > "$CR/.git/rmsg"; (cd "$CR" && git commit -q -F .git/rmsg >/dev/null 2>&1) && echo "ok   commit-msg does not block a message that starts Revert" || { echo "FAIL commit-msg blocked a revert"; FAIL=1; }
 rm -rf "$CR"
-# pre-push removes its clean work copy when it is interrupted, and the repo test it runs is --fast
+# pre-push removes its clean work copy when it is interrupted or the repo test fails (it runs repo_ci.sh --test --static)
 IP=$(mktemp -d); git -C "$IP" init -q -b main; git -C "$IP" config user.email t@t; git -C "$IP" config user.name t
 cp -R .githooks scripts "$IP"/; # G21 (15 Dec 2026): the old case ran "sleep 30 --fast", which failed at once, so nothing was ever interrupted and the case passed with the trap removed.
-# "sleep 30 #" swallows the --fast the hook appends, so the test step really runs until it is interrupted; and a second case makes the test step FAIL.
+# "sleep 30 #" swallows the flag repo_ci.sh appends, so the test step really runs until it is interrupted; and a second case makes the test step FAIL.
 # Both assert that the work copy is gone from `git worktree list` AND from the temp folder (the hook gets its own TMPDIR to look in).
 printf 'project: x\ntest: "sleep 30 #"\n' > "$IP/.agent-team.yaml"; git -C "$IP" add -A; git -C "$IP" -c core.hooksPath=/dev/null commit -qm base; ISHA=$(git -C "$IP" rev-parse HEAD)
 TT=$(mktemp -d)

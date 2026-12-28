@@ -19,6 +19,10 @@ F._FF[:] = [PINS['ffmpeg_version'] + ' (stubbed by the test)']; F._X264[:] = [PI
 
 ROWS = []
 VT = [0.0]; SLEPT = []      # a virtual clock: nothing in a test really sleeps, and the sleeps are counted
+class Http404(Exception):      # what the hub raises for a job it no longer has: decided by the status code, never by the words
+    response = types.SimpleNamespace(status_code=404)
+
+
 def _vsleep(s): SLEPT.append(s); VT[0] += s
 C._sleep = _vsleep; C._clock = lambda: VT[0]
 C.cost_row = lambda what, est=None, actual=None, branch=None, tooling=False, costs=None: ROWS.append(dict(what=what, est=est, actual=actual, tooling=tooling))
@@ -48,6 +52,8 @@ class FakeApi:
     def create_repo(self, *a, **k): pass
     def upload_file(self, *, path_or_fileobj, path_in_repo, **k):
         self.uploads.append((path_in_repo, path_or_fileobj if isinstance(path_or_fileobj, bytes) else pathlib.Path(path_or_fileobj).read_bytes()))
+    def create_commit(self, *, operations, repo_id=None, **k):
+        for o in operations: self.upload_file(path_or_fileobj=o.path_or_fileobj, path_in_repo=o.path_in_repo, repo_id=repo_id)
     def run_job(self, **k):
         j = Job(f'job{len(self.launched):016d}', 'RUNNING'); j.labels = k['labels']; self.launched.append(k); self.last = k; return j
     def list_jobs(self, labels=None, **k):
@@ -182,7 +188,7 @@ def test_env_mismatch_is_not_cached_and_counts_as_a_failure():
 
 def test_unknown_stage_and_not_found_never_close_the_run_only_abandon_does():
     class A(FakeApi):
-        def inspect_job(self, *, job_id): raise RuntimeError('404 not found')
+        def inspect_job(self, *, job_id): raise Http404('404 not found')
     ROWS.clear(); w, v = make_page(); api = A('PAUSING'); _start(w, v, api, n=1)
     for _ in range(3):
         with Patched((C, 'wait_for', lambda *a, **k: False)): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 3
@@ -242,7 +248,7 @@ def test_cloud_job_script_uses_far_plate_name():
     import fingerprint; assert any(n.endswith('_far.jpg') for n in fingerprint.beat_images([dict(para=0, add=[dict(k='bgm', img='z', L=1)])], [dict(bg='paper')], 0))
 
 def test_timeouts_and_split():
-    assert C.timeouts([2.0]) == [600] and C.timeouts([20]) == [(30 + 5) * 60]
+    assert C.timeouts([2.0]) == [1800] and C.timeouts([40]) == [(60 + 5) * 60]      # floor = ops/engine.json cloud_timeout_s
     j = C.split([dict(i=0, n=100), dict(i=1, n=90), dict(i=2, n=10)], 2); assert sorted(sum(c['n'] for c in x) for x in j) == [100, 100]
 
 def test_production_job_script_is_valid_python():
