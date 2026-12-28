@@ -9,4 +9,4 @@ Chapter 6: What SpaceX says it is building: 34 pictures, 0 differ from SCENES.ya
 Chapter 7: Good news, then what could go wrong: 29 pictures, 0 differ from SCENES.yaml
 Payoff: 18 pictures, 0 differ from SCENES.yaml
 Close: 3 pictures, 0 differ from SCENES.yaml
-graphics: 51 panels, numbers not in script or ledger: 0
+graphics: 52 panels, numbers not in script or ledger: 0

@@ -18,6 +18,7 @@ p21.2.1: {mode: sum, items: [["34", "reflights, one booster", yellow]], w: 520}
 p22.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", "on"], ["2020", "service on", ""]]}
 p23.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", ""], ["2020", "service on", ""], ["By 2022", "largest in low orbit, SpaceX says", "on"]]}
 p24.1.2: {mode: sum, title: "HOW THE MONEY COMES IN", items: [["ONCE", "a launch", white], ["EVERY MONTH", "a subscription", yellow]], w: 900}
+p26.2.0: {mode: bars, title: "2025", items: [["Starlink profit", 4.4, "$4.4bn", lime], ["Rocket sales", 4.1, "$4.1bn", cyan]]}
 p27.1.1: {mode: share, title: "SENT TO ORBIT, SPACEX SAYS", share: 0.8, big: "80%+", sub: "of the world's weight, 2025", col: cyan}
 p28.2.1: {mode: bars, title: "2025", items: [["Starship research", 3.0, "$3bn", orange], ["All rocket sales", 4.1, "$4.1bn", cyan]]}
 p29.2.1: {mode: bars, title: "2025, FROM OPERATIONS", items: [["Starlink", 4.4, "+$4.4bn", lime], ["Rockets", -0.657, "-$657m", red]]}
@@ -55,6 +56,7 @@ p59.1.0: {mode: line, items: [["June 2026", "SpaceX sells shares", ""], ["12 Jun
 # Pointers: drawn ONLY for a picture listed here, keyed by the picture's file name, so a swapped picture never keeps a stale pointer. The point is
 # [x, y] as fractions of the frame, chosen by looking at the picture. Left out on purpose (nothing for the words to touch): investors, crowds, a committee, a founder.
 points:
+  v5s_p24_01: [0.65, 0.47]
   v5_p00_04: [0.42, 0.36]
   v5_p00_06: [0.5, 0.4]
   v5_p02_02: [0.57, 0.42]
@@ -74,12 +76,10 @@ points:
   nasa_nhq202212130019: [0.34, 0.2]
   v5_p22_03: [0.43, 0.54]
   v5_p24_06: [0.25, 0.55]
-  v5_p24_04: [0.45, 0.53]
   v5p_p27_01: [0.5, 0.36]
   nasa_acd25_0156_021: [0.24, 0.35]
   v5_p30_02: [0.47, 0.4]
   v5r_p31_04: [0.42, 0.46]
-  v5r_p31_03: [0.42, 0.5]
   v5_p34_05: [0.52, 0.55]
   v5r_p36_01: [0.43, 0.4]
   nasa_ksc_20250916_ph_kls01_0122: [0.5, 0.48]
@@ -111,3 +111,5 @@ layout:
   nasa_ksc_20230626_ph_fmx01_0087: {panel: [70, 290]}
   v5_musk5: {shift: 110}
   v5_p48_03: {panel: [60, 800, 720]}
+  v5_p58_01: {text: bottom left}
+  v5_p36_01: {text: bottom right}

@@ -84,14 +84,14 @@ WARN     Terafab: "One is Terafab, a chip project with Tesla and Intel, whose fi
 WARN     Tesla: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
 WARN     Texas: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
 PASS  FIX-QUOTES: reviewed script = commit 44c0cfa2; no changed sentence
-FAIL  REVIEWED-VERSION: 2026-12-28_fact_review_draft5d.md read claims.yaml d6863c332519, but the ledger now is 1a6ec7bcfa42: rows were edited after the review (the fact-checker opens them again, then a new review file)
-WARN  LEDGER-CHANGED: 1 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob f9536c40d0251dce2019f878230bb925a2f4a37b): the fact-checker re-opens c202
+FAIL  SCREEN-CHANGED: 2026-12-28_fact_review_draft5d_r2.md: Screen sha 994e245f526d is not the screens now (d60f32a94bcb): a screen file (visuals/*.py) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob 10e77e74f0e5e2d54858ce85708d3117cbd3e75a)
 PASS  LINES: voice/lines.json says what script.md says (175 lines)
 PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (175 lines read)
 PASS  GATE-4: 10 scored cold rounds, past the limit of 7: Albert accepted the work as it stands (2026-12-28: "Yes, I accept the V5 script." on the rounds box)
 PASS  ROUNDS-VIEWER: 10 scored viewer rounds, past the limit of 7: Albert accepted the work as it stands (2026-12-28: "Yes, I accept the V5 script." on the rounds box)
 PASS  GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert's word in the form **Albert (D Mon YYYY):** "his words"
-PASS  SCORECARD: 2026-12-28_scorecard_draft5c.md read an earlier draft, but Albert accepted the fixed draft past the round limit (his recorded word, on or after this review)
+PASS  SCORECARD: 2026-12-28_scorecard_draft5c.md is a current pass (score 87, fact integrity PASS)
 PASS  VALUE_REVIEW: 2026-12-19_value_review_draft3x.md read an earlier draft, but Albert accepted the fixed draft past the round limit (his recorded word, on or after this review)
 PASS  NUMBERS: every number the hook page draws is in the script, its Sources or the ledger (0 text(s) read)
 PASS  PICTURES: one picture-plan entry for each of the 58 paragraphs after the hook
@@ -137,7 +137,7 @@ FAIL  LAYOUT: full-bleed photo runs 3 in a row (paragraphs 2 to 2; the most allo
 FAIL  LAYOUT: and 51 more: python3 pipeline/qa/layout_variety.py content/2026-12-17-spacex-filings-story
 FAIL  TEXTFIT: this video's text was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round> measures it; or text_fit.py measure)
 PASS  CLIPS: 0 clip(s) (the most allowed is 10)
-PASS  SPEND: 157 costs row(s), $11.55 of $13; 53 job(s)
+PASS  SPEND: 158 costs row(s), $11.62 of $16; 54 job(s)
 PASS  DISCLOSURE: not needed
 FAIL  NEARCOPY: 186 of 523 pictures are not on this disk so they were not fingerprinted (e.g. v5g_p00_c01, v5g_p00_chart, v5g_p00_c02); fetch them from visuals/media_manifest.json first
 FAIL  NEARCOPY: v5g_p27_map (shown at 326.3 s) and nasa_ksc_20190302_ph_kls01_0028 (shown at 546.8 s) are near-copies (pHash distance 32, dHash distance 9 of 64; the limit is 10 / 10)
@@ -151,12 +151,12 @@ FAIL  SHOTS: wide photo runs 3 pictures in a row (nasa_ksc_2012_5658 at 117.7 s 
 FAIL  SHOTS: and 41 more: python3 pipeline/qa/shot_kind.py content/2026-12-17-spacex-filings-story
 FAIL  PACE: no pictures pack of this video yet, so its pace was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)
 PASS  OVERLAP: no stamp overlaps another box, the source line, the Analyst or an edge
-FAIL  MEDIA-LISTED: visuals/backgrounds/v5_p6b_coast.jpg is loaded by the video but is not in visuals/media_manifest.json
-FAIL  MEDIA-LISTED: visuals/backgrounds/v5_p6e_musk_painting.jpg is loaded by the video but is not in visuals/media_manifest.json
 FAIL  MEDIA-LISTED: visuals/depth/nasa_iss047e050792.png is in the manifest but not on this disk (python3 pipeline/imagery/media_sync.py fetch content/<folder>)
 FAIL  MEDIA-LISTED: visuals/depth/nasa_ksc_2010_5801.png is in the manifest but not on this disk (python3 pipeline/imagery/media_sync.py fetch content/<folder>)
 FAIL  MEDIA-LISTED: visuals/depth/nasa_ksc_20180206_ph_kls02_0042.png is in the manifest but not on this disk (python3 pipeline/imagery/media_sync.py fetch content/<folder>)
-FAIL  MEDIA-LISTED: and 178 more: python3 pipeline/qa/media_listed.py content/2026-12-17-spacex-filings-story
+FAIL  MEDIA-LISTED: visuals/depth/v5_musk2.png is in the manifest but not on this disk (python3 pipeline/imagery/media_sync.py fetch content/<folder>)
+FAIL  MEDIA-LISTED: visuals/depth/v5_musk3.png is in the manifest but not on this disk (python3 pipeline/imagery/media_sync.py fetch content/<folder>)
+FAIL  MEDIA-LISTED: and 177 more: python3 pipeline/qa/media_listed.py content/2026-12-17-spacex-filings-story
 PASS  TIMINGS: voice/sentences.json matches the lines (175 sentences)
 PASS  LISTEN-BODY: 2026-12-28_listen_body.md is saved and stamped with the current body timings
 WARN  LISTEN-BODY: 2026-12-28_listen_close.md: 4 date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or answer each by ear in audits/<date>_listen_close_answers.yaml (t0, heard, reason): 8:08.7 FORM? name: Anthropic; 11:23.2 FORM? name: SpaceX; 13:06.2 FORM? date: the 20th of October; 13:15.6 FORM? date: the 7th of December
@@ -244,9 +244,9 @@ WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (4:12.7-4:17.8): 
 WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (5:16.8-5:21.8): add a step or a `frac` reveal on the last line (P20)
 PASS  BORDER: no drawn frame shows at the edge at any paragraph start zoom (0 picture/camera combinations)
 WARN  OCR-PICTURES: could not run ocr_check.py (RuntimeError: no English dictionary: apt-get install wamerican)
-WARN  PICTURE-NOTE: 1 finding(s), first: 281 pictures not compared with their notes since they last changed: python3 pipeline/qa/note_match.py content/2026-12-17-spacex-filings-story (python3 pipeline/qa/note_match.py content/2026-12-17-spacex-filings-story)
+WARN  PICTURE-NOTE: 1 finding(s), first: 285 pictures not compared with their notes since they last changed: python3 pipeline/qa/note_match.py content/2026-12-17-spacex-filings-story (python3 pipeline/qa/note_match.py content/2026-12-17-spacex-filings-story)
 WARN  LEGIBILITY: 1 finding(s), first: text size and reading time never measured (python3 pipeline/qa/pictures_pack.py content/2026-12-17-spacex-filings-story WORK/pictures_<round>, or python3 pipeline/qa/legibility.py content/2026-12-17-s (python3 pipeline/qa/legibility.py content/2026-12-17-spacex-filings-story)
 FAIL  PICTURES-REVIEW: 2026-12-20_pictures_review_draft4_r3.md is stale: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
 PASS  ROUNDS-PICTURES: 13 scored pictures rounds, past the limit of 7: a no of his allowed them (2026-12-28: "As for questions 1,2,3 Yes to all" on the rounds box)
 
-49 FAIL, 92 WARN  (stage: render)
+49 FAIL, 91 WARN  (stage: render)

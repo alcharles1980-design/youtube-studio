@@ -101,7 +101,7 @@ def text_el(shot, pic):
             x = 1920 - 70 - w if ('right' in tx['place']) else 70
             return dict(k='panel', mode='bars', x=x, y=560 if 'bottom' in tx['place'] else 280, w=w, h=420,
                         items=[[esc(l), numval(v), esc(v), COLS[n % 4]] for n, (l, v) in enumerate(vals)])
-        frac = {'about half': 0.5, 'a third': 1 / 3}.get(next((k for k in ('about half', 'a third') if k in words), ''), None)
+        frac = tx.get('share') or {'about half': 0.5, 'a third': 1 / 3}.get(next((k for k in ('about half', 'a third') if k in words), ''), None)
         if frac and len(vals) == 1:
             lab, v = vals[0]
             w = 720; x = 1920 - 70 - w if 'right' in tx['place'] else 70
