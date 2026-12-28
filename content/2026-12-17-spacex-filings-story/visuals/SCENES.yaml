@@ -3971,17 +3971,18 @@ scenes:
       at_about_s: 771.4
       place: bottom left
     credit: ILLUSTRATION
-    layout: document
+    layout: list
     graphic:
-      title: In SpaceX's published figures
-      lines:
-      - text: The AI business's first operating profit
+      title: 'In our words: in SpaceX''s published figures'
+      list:
+      - n: '1'
+        text: The AI business's first operating profit
         claim: c57
         'on': first time
-      - text: It covered its own running costs, for one quarter
+      - n: '2'
+        text: It covered its own running costs, for one quarter
         claim: c57
         'on': one quarter
-      note: In our words
   link_to_next: what could go wrong
 - paragraph: 51
   scene: p51.1
