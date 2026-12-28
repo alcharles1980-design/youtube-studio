@@ -42,3 +42,9 @@ The motion that "distorts every image, almost gives it kind of double vision fee
 
 ## Derived
 14. Every image is unique: none used twice, none a near copy of another. Every setting belongs to ONE passage of the video and never comes back later. Neighbouring passages differ in setting, framing, light and kind of picture. Realistic throughout; no cartoon look, also for the portraits of real people (realistic painted style, clearly art, never passed off as a photo). Measured with shot_kind.py labels plus a near-duplicate check over all pictures, before he sees a cut. The toy rocket: never the same picture twice.
+
+## Albert, 27 Dec 2026 23:41 ET (verbatim)
+"Yes for both", to "Do you approve the painted Musk portrait style, and raising the SpaceX video's budget from $7.50 to $11?" (he had the contact sheet sample_sheet.jpg)
+
+## Derived
+15. The painted portrait style of Musk (sample p6e) is approved. Shotwell is made in the same style and shown to him BEFORE it is used. This video alone may cost up to $11 in all; every other video stays at $7.50.
