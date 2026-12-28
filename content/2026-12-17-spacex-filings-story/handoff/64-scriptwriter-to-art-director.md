@@ -1,6 +1,6 @@
 # Handoff 64: scriptwriter to art-director: v4 screen text that draft 5c no longer supports (28 Dec 2026)
 
-1. Done: every card of the v4 screens (visuals/r18_body.py; visuals/trial_ch6.py for p45 to p53; the fallback visuals/spec.py) read against script draft 5c. Do not carry the "Wrong or outdated" texts into v5. p = paragraph, 0 to 61. No code was changed.
+1. **Done:** every card of the v4 screens (visuals/r18_body.py; visuals/trial_ch6.py for p45 to p53; the fallback visuals/spec.py) read against script draft 5c. Do not carry the "Wrong or outdated" texts into v5. p = paragraph, 0 to 61. No code was changed.
 
 **Wrong as facts or quotes**
 | p | v4 card | Why, and what to write |
@@ -44,8 +44,8 @@
 | 59 | "AFTER THAT, HE IS FREE TO SELL SOME OF THEM" fits | add THAT MONEY GOES TO HIM, NOT TO SPACEX |
 | 60 | "EACH OF THOSE WILL SHOW WHO IS PAYING FOR SPACEX NEXT" | drop (the cold review's fault 1); "its shares would be paying for the next step" |
 
-2. Checks: script side in audits/2026-12-28_scriptwriter_checks_draft5c.txt. The table is my reading; no tool compares cards with the script line by line.
-3. Not done: V5_LOOK.md still plans p35, p38, p45, p48, p49 and p56 from older words (handoff 63, line 4).
-4. For the next stage: the script's own picture notes match 5c; the v5 screen text needs its own fact check once it is built.
-5. Boxes to tick: none; the pictures boxes stay open.
-6. Suggestion: NEW: fact_diff's list of left-behind cards reads spec.py and hook_page.py only; it should also read r18_body.py and trial_ch6.py.
+2. **Checks run:** script side in audits/2026-12-28_scriptwriter_checks_draft5c.txt. The table is my reading; no tool compares cards with the script line by line.
+3. **Open doubts:** Not done: V5_LOOK.md still plans p35, p38, p45, p48, p49 and p56 from older words (handoff 63, line 4).
+4. **For the next stage:** the script's own picture notes match 5c; the v5 screen text needs its own fact check once it is built.
+5. **Definition of done met:** yes for the list; the v5 screens are not built. Boxes to tick: none; the pictures boxes stay open.
+6. **Suggestion:** NEW: fact_diff's list of left-behind cards reads spec.py and hook_page.py only; it should also read r18_body.py and trial_ch6.py.
