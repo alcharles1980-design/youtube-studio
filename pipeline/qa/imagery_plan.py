@@ -11,7 +11,7 @@
     visuals/scenes.py and voice/sentences.json (the SpaceX way). Nothing is imported from outside the video except the existing qa tools.
   run_cli(name, run)  the shared command line of a check: `python3 pipeline/qa/<name>.py content/<folder> [--quiet]`; prints lines, exit 1 on a FAIL when R18 is strict.
 A check's `run(video, ...)` returns (fails, warns, info): lists of messages and one summary string."""
-import json, pathlib, re, runpy, sys
+import html, json, pathlib, re, runpy, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PARA_RANGE = None      # (first, last) script paragraph: `--paras 45-53` judges only those paragraphs (a trial chapter)
@@ -157,11 +157,12 @@ def derive(v):
     for p, j, sc, how in shown: by.setdefault((p, j), []).append(sc)
     prefixes = tuple(targets()['motion']['exempt_background_prefixes'])
     steps, layouts = [], []
-    cur_bg = None
+    cur_bg = None; carried = {}; v5 = v5_of(v)[0]
     for i, e in enumerate(spec):
         p = i + hook; sts = e.get('steps') or [[]]
         if e.get('v4'):
-            cur_bg = v4_entry(e, p, sts, rows, tags, steps, layouts, cur_bg); continue
+            # v5: a passage starts on its OWN background (the engine draws `bg` until the first bgm), not on the picture the passage before ended on
+            cur_bg = v4_entry(e, p, sts, rows, tags, steps, layouts, str(e.get('bg') or '') or None if v5 else cur_bg, carried, v5); continue
         mot = variety_check.motion(e.get('cam')); bg = str(e.get('bg', ''))
         exempt = bg.startswith(prefixes) or (mot == 'static' and any(isinstance(o, dict) and o.get('k') == 'card' and re.search(r'\d', str(o.get('big', '') or o.get('t', ''))) for st in sts for o in st))
         moving_els = sum(1 for st in sts if st) >= 2
@@ -170,7 +171,7 @@ def derive(v):
             r = rows.get((p, j)); ims = list(dict.fromkeys(by.get((p, j), [])))
             subj = sorted({(tags.get(s) or {}).get('real_subject') for s in ims} - {None})
             steps.append({'p': p, 'j': j, 't0': r['t0'] if r else None, 'dur': r['dur'] if r else None, 'chapter': (r or rows.get((p, 0)) or {}).get('sec'), 'images': ims,
-                          'motion': kind, 'static_ok': bool(exempt), 'real_subjects': subj, **number_of([o for o in st if isinstance(o, dict)])})
+                          'motion': kind, 'static_ok': bool(exempt), 'real_subjects': subj, **number_of([o for o in st if isinstance(o, dict)], carried)})
         lay = variety_check.layout(e, kinds, scenes); first = rows.get((p, 0)); tot = sum(rows[(p, j)]['dur'] for j in range(len(sts)) if (p, j) in rows)
         layouts.append({'p': p, 't0': first['t0'] if first else None, 'dur': tot if first else None, 'type': alias_layout(lay) or f'?{lay}'})
     return {'steps': steps, 'layouts': layouts, 'source': 'derived from visuals/spec.py', 'notes': notes}
@@ -179,16 +180,71 @@ def derive(v):
 LAYOUT_OF = [('map', 'map'), ('wall', 'photo-wall'), ('split', 'split-screen'), ('docz', 'document-zoom'), ('tl', 'timeline'), ('chart2', 'chart'), ('quote', 'quote'), ('card', 'card')]
 
 
-def number_of(objs, numeric=False):
-    """what the v5 checks (shot_kind.py) read from a spec step's overlays: does it show a number (a digit in the words of an overlay; numbers spelled out are not seen),
-    in which number_style (the overlay names it), and is there a white card (the engine draws every `card` white)."""
-    words = lambda o: [o] if isinstance(o, str) else [w for k, x in o.items() if k not in ('k', 'img', 'imgs') for w in words(x)] if isinstance(o, dict) else [w for x in o for w in words(x)] if isinstance(o, (list, tuple)) else []
-    style = next((o['number_style'] for o in objs if o.get('number_style')), None)
-    digits = any(o.get('k') in ('card', 'chart2', 'tl', 'split', 'tag', 'stamp', 'kin', 'quote') and any(re.search(r'\d', w) for w in words(o)) for o in objs)
-    return {'number': bool(numeric or style or digits), 'number_style': style, 'white_card': any(o.get('k') == 'card' for o in objs)}
+# EVERY overlay kind the engine draws (pipeline/render/engine/page_tmpl.html) and the fields it PRINTS for the viewer ('*' = each element). This is the ONE list the v5 number
+# check reads; a kind that is not here fails that check by name (tests/test_v5_pictures.py holds it against the template). Source and credit lines are deliberately not
+# numbers: the `src` overlay, a small `note`, quote.s (who said it), docz.src, float.src, formula.src and paper.journal. A field that only places or sizes (x, r, max) is not printed.
+_RULER = ('label', 'mid', 'good', 'bad')
+SHOWN = {'clear': (), 'bgm': (), 'face': (), 'src': (), 'note': ('t',), 'card': ('kick', 'big'), 'stamp': ('t',), 'kin': ('t',), 'tag': ('a', 'v'), 'quote': ('q',), 'name': ('n', 'r'),
+         'chap': ('n', 't'), 'jar': ('a', 'b'), 'split2': ('a', 'b'), 'blocks': ('items',), 'formula': ('a', 'b'), 'paper': ('title', 'authors'), 'endcard': ('next',), 'scale': ('l', 'r'),
+         'ruler': _RULER, 'rulerv': _RULER + ('v',), 'years': ('label',), 'timeline': ('title', 'items'), 'tl': ('title', 'items'), 'wall': ('t',), 'map': ('pins.*.l',),
+         'docz': ('title', 'hl'), 'split': ('a.big', 'a.cap', 'b.big', 'b.cap'), 'pie': ('title', 'big', 'a', 'b', 'rest', 'pct'), 'bars': ('title', 'items.*.0', 'items.*.1'),
+         'float': ('title', 'note', 'items.*.0', 'items.*.2'), 'chart2': ('title', 'note', 'a', 'b', 'pct', 'items.*.0', 'items.*.2')}
+WHITE_CARDS = ('card', 'chap', 'split2', 'blocks', 'jar', 'formula')      # the kinds the engine draws as a white `.card` box
+CARRIED = {'ruler': 'ruler', 'rulerv': 'ruler', 'years': 'years', 'timeline': 'timeline', 'float': 'float', 'formula': 'formula', 'paper': 'paper', 'endcard': 'endcard'}      # as build.py: a later step may leave the data out
 
 
-def v4_entry(e, p, sts, rows, tags, steps, layouts, cur_bg):
+def _at(x, path):
+    if not path: return [x]
+    head, rest = path[0], path[1:]
+    if head == '*': return [v for e in (x if isinstance(x, (list, tuple)) else []) for v in _at(e, rest)]
+    if isinstance(x, dict): return _at(x[head], rest) if head in x else []
+    return _at(x[int(head)], rest) if isinstance(x, (list, tuple)) and head.isdigit() and int(head) < len(x) else []
+
+
+def _printed(v):
+    """the text a value puts on screen (markup dropped), as a list of strings"""
+    if isinstance(v, str): return [html.unescape(re.sub(r'</?[a-zA-Z][^>]*>', ' ', v))]
+    if isinstance(v, (dict, list, tuple)): return [w for x in (v.values() if isinstance(v, dict) else v) for w in _printed(x)]
+    return [str(v)] if isinstance(v, (int, float)) and not isinstance(v, bool) else []
+
+
+def number_of(objs, last=None):
+    """what the v5 checks (shot_kind.py) read from a spec step's overlays: is a number SHOWN (a digit in a printed field; numbers spelled out are not seen), in which
+    number_style (the overlay names it), is there a white card, and which overlay kinds are not known. last: the data carried forward from earlier steps (kept up to date)."""
+    last = {} if last is None else last; number = white = False; style = None; unknown = []
+    for o in objs:
+        k = o.get('k'); style = style or o.get('number_style') or None
+        if k not in SHOWN: unknown.append(str(k)); continue
+        if k in CARRIED:
+            o = {**last.get(CARRIED[k], {}), **o}
+            if k != 'rulerv': last[CARRIED[k]] = o
+        white = white or k in WHITE_CARDS
+        if k == 'note' and not o.get('big'): continue
+        number = number or any(re.search(r'\d', w) for f in SHOWN[k] for x in _at(o, f.split('.')) for w in _printed(x))
+    return {'number': bool(number or style), 'number_style': style, 'white_card': white, 'unknown_overlays': unknown}
+
+
+def version_kind(text):
+    """a video's visuals/imagery.json "version" -> 'v5' (v5 or later, written v5 or v5.1), 'old', or 'unknown' (it looks like 5 or later and is not written that way)."""
+    s = str('' if text is None else text).strip().lower()
+    m = re.fullmatch(r'v?(\d+)(\.\d+)?', s)
+    if m: return 'v5' if int(m.group(1)) >= 5 else 'old'
+    first = re.search(r'\d+', s)
+    return 'unknown' if 'v5' in s or first and int(first.group()) >= 5 else 'old'
+
+
+def v5_of(video):
+    """-> (False, None) for an older video; (True, None) at v5 or later; (True, why) when the file cannot be read or its version is not in a known form: neither can say it is older."""
+    f = pathlib.Path(video) / 'visuals/imagery.json'
+    if not f.exists(): return False, None
+    try: ver = json.loads(f.read_text()).get('version')
+    except (OSError, ValueError, AttributeError, RecursionError) as e: return True, f'v5: visuals/imagery.json cannot be read ({type(e).__name__}), so nothing says which rules the pictures are under'
+    kind = version_kind(ver)
+    if kind == 'unknown': return True, f'v5: visuals/imagery.json version {str(ver)[:30]!r} is not a known form (write v5 or v5.1)'
+    return kind == 'v5', None
+
+
+def v4_entry(e, p, sts, rows, tags, steps, layouts, cur_bg, carried=None, v5=False):
     """An entry written the R18 way (visuals/trial_ch6.py style: bgm pictures and the new layout overlays). Plan steps: one per picture change (a sentence is cut at the fractions where a new
     picture lands, so the 6 s rule sees real changes); each shows its pictures (bgm, split, wall, map; the picture carried over when it has none); motion = every bgm / map is a parallax or camera move.
     Layout: one segment per sentence, named by the overlays that sentence adds (any timing), else a full-bleed photo."""
@@ -196,10 +252,11 @@ def v4_entry(e, p, sts, rows, tags, steps, layouts, cur_bg):
         r = rows.get((p, j)); t0 = r['t0'] if r else None; dur = r['dur'] if r else None
         objs = [o for o in st if isinstance(o, dict)]
         kinds = {o.get('k') for o in objs if o.get('k') not in ('clear', 'bgm', 'src', 'note', 'kin', 'tag', 'stamp', 'chap', 'face', 'name')}
-        pics = lambda o: ([o['img']] if o.get('k') in ('bgm', 'map') else [o['a']['img'], o['b']['img']] if o.get('k') == 'split' else list(o['imgs']) if o.get('k') == 'wall' else [])
+        pics = lambda o: ([o['img']] if o.get('k') in ('bgm', 'map') else [o['a']['img'], o['b']['img']] if o.get('k') == 'split' else list(o['imgs']) if o.get('k') == 'wall' else re.findall(r'bg/([\w\-]+)\.jpg', json.dumps(o)) if v5 else [])      # v5: a picture inside an overlay's markup (the end card) is shown too
         # a numeric hold (R18c): a chart, timeline, figure card or split with numbers on it stays up for the number-hold rule (pace_targets number_hold_min_s), so its window is exempt from the still-region pass
         numeric = any(o.get('k') in ('chart2', 'tl', 'card', 'split', 'tag', 'stamp') and re.search(r'\d', json.dumps({k: v for k, v in o.items() if k not in ('k', 'frac', 'x', 'y')})) for o in objs)
         cuts = sorted({round(o.get('frac') or 0.0, 3) for o in objs if pics(o)} | {0.0})
+        shows = number_of(objs, carried)
         for ci, f in enumerate(cuts):
             ims = [x for o in objs if round(o.get('frac') or 0.0, 3) == f for x in pics(o)]
             for o in objs:
@@ -208,7 +265,7 @@ def v4_entry(e, p, sts, rows, tags, steps, layouts, cur_bg):
             nxt = cuts[ci + 1] if ci + 1 < len(cuts) else 1.0
             subj = sorted({(tags.get(x) or {}).get('real_subject') for x in ims} - {None})
             steps.append({'p': p, 'j': j, 't0': None if t0 is None else round(t0 + f * dur, 3), 'dur': None if dur is None else round((nxt - f) * dur, 3), 'chapter': (r or rows.get((p, 0)) or {}).get('sec'),
-                          'images': list(dict.fromkeys(ims)), 'motion': 'parallax', 'static_ok': bool(numeric), 'real_subjects': subj, **number_of(objs, numeric)})
+                          'images': list(dict.fromkeys(ims)), 'motion': 'parallax', 'static_ok': bool(numeric), 'real_subjects': subj, **shows})
         lay = next((name for k, name in LAYOUT_OF if k in kinds), 'full-bleed photo')
         layouts.append({'p': p, 't0': t0, 'dur': dur, 'type': lay})
     return cur_bg

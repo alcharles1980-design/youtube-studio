@@ -13,7 +13,7 @@ Pictures are made with Z-Image-Turbo (Apache-2.0) on a100-large in N parallel jo
 with their depth maps (Depth Anything V2 Small, Apache-2.0) in visuals/depth/<id>.png (same job; see depth_motion.py). It appends the model, licence and cost to visuals/jobs.yaml and sessions/costs.csv
 (an ESTIMATE row before each job, the ACTUAL row after). Refuses above the run limit ($3, imagery_targets.json spend.max_run_usd) by worst case.
 Launch, run record, money guard and off switch: pipeline/paidjob.py."""
-import contextlib, hashlib, json, pathlib, re, shutil, sys
+import contextlib, hashlib, json, pathlib, shutil, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.path.insert(0, str(ROOT / 'pipeline'))
 import imagery_plan as ip
@@ -39,8 +39,9 @@ def style_of(video):
     try: d = json.loads(f.read_text())
     except (OSError, ValueError, RecursionError) as e: raise no(f'cannot be read ({type(e).__name__})')
     if not isinstance(d, dict): raise no('is not an object')
-    m = re.fullmatch(r'v?(\d+)(\.\d+)?', str(d.get('version', '')).strip().lower()); v5 = bool(m) and int(m.group(1)) >= 5
-    if not v5:
+    kind = ip.version_kind(d.get('version'))
+    if kind == 'unknown': raise no(f'has version {str(d.get("version"))[:30]!r}, not a known form (write v5 or v5.1)')
+    if kind != 'v5':
         if 'style' in d or 'portrait_style' in d: raise no(f'sets a style but its version is {d.get("version")!r}, not v5 or later')
         return None
     out = {}
