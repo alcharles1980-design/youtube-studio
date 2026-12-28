@@ -240,7 +240,7 @@ Rules: 361. Left out on purpose: 13. Could not place: 8.
 - **V2** Names and abbreviations misread -> PRON list in ... [test_r18_clips_check] -> SF:V2
 - **V3** Numbers read like a ... -> prep_lines.py: "a hundred ... [test_card_overlap] -> SF:V3
 - **V4** Words dropped or changed -> pipeline/qa/listen_check.py [listen_check] -> SF:V4 +3
-- **V5** Even pauses -> assemble.py pause rules [no check] -> SF:V5
+- **V5** Even pauses -> assemble.py pause rules [test_v5_builder] -> SF:V5
 - **V6** Lines sound like different ... -> pipeline/voice/pick_takes.py picks the ... [no check] -> SF:V6 +1
 - **V7** A statement ends going ... -> pick_takes.py penalises rising ... [no check] -> SF:V7
 - **V8** One fixed tiny gap ... -> Gaps by meaning ... [no check] -> SF:V8
