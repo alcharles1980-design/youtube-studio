@@ -24,7 +24,7 @@ def run(steps, labs, imagery={'version': 'v5'}, name='2099-01-01-t'):
         v = pathlib.Path(d) / name; (v / 'visuals').mkdir(parents=True)
         (v / 'visuals/imagery_plan.json').write_text(json.dumps({'steps': steps, 'shots': labs}))
         if imagery is not None: (v / 'visuals/imagery.json').write_text(imagery if isinstance(imagery, str) else json.dumps(imagery))
-        return [f for f in sk.run(v)[0] if f.startswith('V5')], sk.main([str(v), '--quiet'])
+        return [f for f in sk.run(v)[0] if f.startswith('v5')], sk.main([str(v), '--quiet'])
 
 
 def fails(change):
@@ -51,7 +51,7 @@ def test_a_setting_belongs_to_one_passage():
 
 def test_neighbours_differ_in_framing_or_light_at_the_cut():
     def same(s, l): l['i3_0'].update(framing=l['i2_2']['framing'], tone=l['i2_2']['tone'])
-    assert 'P2 to P3' in fails(same)
+    assert 'P%d to P%d' % (2, 3) in fails(same)
     def light_only(s, l): l['i3_0'].update(framing=l['i2_2']['framing'])
     assert fails(light_only) == ''
 

@@ -55,7 +55,7 @@ def v5_of(video):
     f = pathlib.Path(video) / 'visuals/imagery.json'
     if not f.exists(): return False, None
     try: ver = str(json.loads(f.read_text()).get('version', ''))
-    except (OSError, ValueError, AttributeError, RecursionError) as e: return True, f'V5: visuals/imagery.json cannot be read ({type(e).__name__}), so nothing says which rules the pictures are under'
+    except (OSError, ValueError, AttributeError, RecursionError) as e: return True, f'v5: visuals/imagery.json cannot be read ({type(e).__name__}), so nothing says which rules the pictures are under'
     m = re.fullmatch(r'v?(\d+)(\.\d+)?', ver.strip().lower())
     return bool(m) and int(m.group(1)) >= 5, None
 
@@ -70,10 +70,10 @@ def v5_checks(steps, labels, T, whole=True):
         ims = [i for i in s.get('images', []) if i not in exempt]
         passages.setdefault(s.get('p'), [])
         if ims: passages[s.get('p')].append(ims)
-    if None in passages: fails.append('V5: a plan step names no paragraph ("p"), so its passage cannot be judged'); passages.pop(None)
+    if None in passages: fails.append('v5: a plan step names no paragraph ("p"), so its passage cannot be judged'); passages.pop(None)
     seq = sorted(passages)
     bare = [f'P{p}' for p in seq if not passages[p]]
-    if bare or not seq: fails.append(f'V5: passages with no picture in the plan ({some(bare) if bare else "the plan has none at all"})')
+    if bare or not seq: fails.append(f'v5: passages with no picture in the plan ({some(bare) if bare else "the plan has none at all"})')
     lab = lambda i, k: ' '.join(str((labels.get(i) or {}).get(k) or '').lower().replace('-', ' ').replace('_', ' ').split())
     settings, nolabel, office = {}, [], set()
     for p in seq:
@@ -82,31 +82,31 @@ def v5_checks(steps, labels, T, whole=True):
             if not st: nolabel.append(f'{i} (P{p})'); continue
             settings.setdefault(st, set()).add(p)
             if any(re.search(rf'\b{w}s?\b', st) for w in c['office_words']): office.add(p)
-    if nolabel: fails.append(f'V5: pictures with no "setting" label ({some(nolabel)})')
+    if nolabel: fails.append(f'v5: pictures with no "setting" label ({some(nolabel)})')
     again = [f'"{st}" in P{", P".join(str(p) for p in sorted(ps))}' for st, ps in settings.items() if len(ps) > 1]
-    if again: fails.append(f'V5: a setting belongs to one passage and never returns; used again: {some(again)}')
-    if len(office) > c['max_office_passages']: fails.append(f'V5: {len(office)} office or boardroom passages (P{", P".join(str(p) for p in sorted(office))}); at most {c["max_office_passages"]}')
+    if again: fails.append(f'v5: a setting belongs to one passage and never returns; used again: {some(again)}')
+    if len(office) > c['max_office_passages']: fails.append(f'v5: {len(office)} office or boardroom passages (P{", P".join(str(p) for p in sorted(office))}); at most {c["max_office_passages"]}')
     shown = [p for p in seq if passages[p]]; alike = []
     for a, b in zip(shown, shown[1:]):
         for x, y in ((x, y) for x in passages[a][-1] for y in passages[b][0]):
             if all(lab(x, k) and lab(x, k) == lab(y, k) for k in ('framing', 'tone')): alike.append(f'P{a} to P{b} ({x}, {y}: {lab(x, "framing")}, {lab(x, "tone")})'); break
-    if alike: fails.append(f'V5: neighbouring passages must differ in framing or light at the cut: {some(alike)}')
+    if alike: fails.append(f'v5: neighbouring passages must differ in framing or light at the cut: {some(alike)}')
     nums = {}      # (p, j) -> (is a number step, style, white card, said)
     for s in order:
         k = (s.get('p'), s.get('j')); was = nums.get(k, (False, None, False, False)); style = s.get('number_style')
         nums[k] = (was[0] or s.get('number') is True or style is not None, was[1] or style, was[2] or bool(s.get('white_card')) or s.get('layout') == 'card', was[3] or isinstance(s.get('number'), bool) or style is not None)
     at = lambda k: f'P{k[0]} step {k[1]}'
     unsaid = [at(k) for k, v in nums.items() if not v[3]]
-    if unsaid: fails.append(f'V5: steps that do not say whether they show a number ("number": true or false): {some(unsaid)}')
+    if unsaid: fails.append(f'v5: steps that do not say whether they show a number ("number": true or false): {some(unsaid)}')
     cards = [at(k) for k, v in nums.items() if v[2]]
-    if cards: fails.append(f'V5: a white central card: {some(cards)}')
+    if cards: fails.append(f'v5: a white central card: {some(cards)}')
     number = [(k, v[1]) for k, v in nums.items() if v[0]]
     bad = [f'{at(k)} ({st!r})' for k, st in number if st not in c['number_styles']]
-    if bad: fails.append(f'V5: number steps with no number_style of {"|".join(c["number_styles"])}: {some(bad)}')
+    if bad: fails.append(f'v5: number steps with no number_style of {"|".join(c["number_styles"])}: {some(bad)}')
     twice = [f'{at(a)} and {at(b)} ({x})' for (a, x), (b, y) in zip(number, number[1:]) if x is not None and x == y]
-    if twice: fails.append(f'V5: two neighbouring number steps in one style: {some(twice)}')
+    if twice: fails.append(f'v5: two neighbouring number steps in one style: {some(twice)}')
     used = {st for _, st in number if st in c['number_styles']}
-    if whole and len(used) < c['min_number_styles']: fails.append(f'V5: {len(used)} number style(s) used; at least {c["min_number_styles"]} are needed')
+    if whole and len(used) < c['min_number_styles']: fails.append(f'v5: {len(used)} number style(s) used; at least {c["min_number_styles"]} are needed')
     return fails
 
 
@@ -132,7 +132,7 @@ def run(video, plan=None):
         if v5: f = f + ([why] if why else v5_checks(pl['steps'], labels, ip.targets(), whole=not ip.PARA_RANGE))
     except Exception as e:
         if not v5: raise
-        return [why or f'V5: the picture checks could not run ({type(e).__name__}: {str(e)[:100]})'], [], 'SHOTS: not judged'      # a FAIL, never an exception: contract_check turns that into a warning
+        return [why or f'v5: the picture checks could not run ({type(e).__name__}: {str(e)[:100]})'], [], 'SHOTS: not judged'      # a FAIL, never an exception: contract_check turns that into a warning
     return f, w + [f'SHOTS: {n}' for n in pl['notes']], i
 
 
