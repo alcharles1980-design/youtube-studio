@@ -100,3 +100,4 @@ date,area,event,real,findings,source,sha
 2026-12-28,pictures,thaw,,,memory/APPROVALS.md,62ad67544c0df3f3ec4b5fbdf04f6a5f7ef60aeb2125709a21a5345174441f55
 2026-12-28,pictures,review,0,,docs/reviews/v5tools_review2.md,614126c94165e233c801e080bc022a58908a85492bae8571470e21ec22bcd58c
 2026-12-28,pictures,review,0,,docs/reviews/v5scenecheck_review3.md,3a7fe0c2331e46f77e58d2f14cc30df0e5b839e570a20861adc54dba507bbf5d
+2026-12-28,review-gates,review,0,,docs/reviews/v5branch_review.md,cc167804569583a635ed3d6ff5def5e21ad5db142c9f36558f4fae98b9b4af8a

@@ -174,6 +174,36 @@
       "sha256": "5a3c12adbc32b4704b6a66a3c72d676e4a21c2bf2d120dd43f787b12a512305e",
       "size": 387074666,
       "superseded": "21 Dec 2026: Albert sent v4 back with v5 notes: \"I don't like that 3D depth parallax move. It's way too much.\" (memory/CORRECTIONS.md, 23:00 ET)"
+    },
+    "voice/v5/final/body.wav": {
+      "what": "SpaceX v5 final narration (draft 5d, raw takes, 15:37); copy to voice/ (WORK for narration.wav) to use it: the files at voice/*.wav on the store are still version 4",
+      "sha256": "46ed241ba05f33575153152a7f727c8b2be5e10113ddc25129b4f123b96ad3d1",
+      "size": 86222466
+    },
+    "voice/v5/final/hook.wav": {
+      "what": "SpaceX v5 final narration (draft 5d, raw takes, 15:37); copy to voice/ (WORK for narration.wav) to use it: the files at voice/*.wav on the store are still version 4",
+      "sha256": "153775288118f76b55f9139987b7f53e95a9882bda189a7cf79a501bd6a89da1",
+      "size": 3685038
+    },
+    "voice/v5/final/hook_mix.wav": {
+      "what": "SpaceX v5 final narration (draft 5d, raw takes, 15:37); copy to voice/ (WORK for narration.wav) to use it: the files at voice/*.wav on the store are still version 4",
+      "sha256": "b07fd40cd608eb3a1a89431f3f983c683c17a5762d0db6419812c26680333eee",
+      "size": 7369998
+    },
+    "voice/v5/final/narration.wav": {
+      "what": "SpaceX v5 final narration (draft 5d, raw takes, 15:37); copy to voice/ (WORK for narration.wav) to use it: the files at voice/*.wav on the store are still version 4",
+      "sha256": "a5dc4807a29cb747990ba91641b4c0c08defe956f7f3b5eae34542c0da8ca644",
+      "size": 89907426
+    },
+    "voice/v5/final/narration_words.json": {
+      "what": "SpaceX v5 final narration (draft 5d, raw takes, 15:37); copy to voice/ (WORK for narration.wav) to use it: the files at voice/*.wav on the store are still version 4",
+      "sha256": "de8ced4cccbc35d6156164dbddae5bbe4b9a6fafa96c6476f9925b10353881a1",
+      "size": 78500
+    },
+    "voice/v5/final/sentences.json": {
+      "what": "SpaceX v5 final narration (draft 5d, raw takes, 15:37); copy to voice/ (WORK for narration.wav) to use it: the files at voice/*.wav on the store are still version 4",
+      "sha256": "4fb46ea8b67a373e1712935757270bdb91a78c8c9fece90409cb49543f0af8e0",
+      "size": 152597
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
