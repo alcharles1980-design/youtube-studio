@@ -29,5 +29,5 @@ Next step: <the exact next command>
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
 
-Next step (builder, 28 Dec): main merged in (cloud gate redesign); the image hooks are redone on it and the tests of the touched files pass here. Not done: any cloud run of the merged code, a full review. `python3 pipeline/cloud_gate.py <pushed head>` once, then a full review.
+Next step (builder, 28 Dec): main merged in (cloud gate redesign); the image hooks are redone on it; network steps of the job setup now have time limits and 3 tries; the cloud, image, stall and money tests pass here (test_cloud_states not run: it does not touch these files). Not done: any cloud run of the merged code, a full review. `python3 pipeline/cloud_gate.py <pushed head>` once, then a full review.
 After this merges to main: wait for the `ci-image` workflow to go green, then `python3 pipeline/ci_image.py check`; ship `python3 pipeline/ci_image.py lock` if it says the lock is stale. Branches `tmp/ci-image-build` and `tmp/ci-image-build2` on GitHub are throwaway and can be deleted.

@@ -405,8 +405,8 @@ def test_the_model_the_job_fetches_and_the_versions_it_tells():
     except RuntimeError as e: got = str(e)
     eq((got, r.calls), ('note_match.py at this commit does not pin the approved CLIP revision 6b7c5237: nothing was downloaded', []), 'another revision')
     f.write_text('REV = "6b7c523703ae26e39be4b03774966f8571c7f523"'); m.clip_setup(r, d)
-    eq(r.calls, [('must', [sys.executable, '-m', 'pip', 'install', '-q', 'onnxruntime==1.23.2', 'tokenizers==0.22.1'], {}),
-                 ('must', [sys.executable, '-c', m.PRELOAD, 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523', 'onnx/vision_model_quantized.onnx', 'onnx/text_model_quantized.onnx', 'tokenizer.json'], {})], 'the model')
+    eq(r.calls, [('must', [sys.executable, '-m', 'pip', 'install', '-q', 'onnxruntime==1.23.2', 'tokenizers==0.22.1'], {'limit': 300}),
+                 ('must', [sys.executable, '-c', m.PRELOAD, 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523', 'onnx/vision_model_quantized.onnx', 'onnx/text_model_quantized.onnx', 'tokenizer.json'], {'limit': 180})], 'the model')
     asked = []
     m.subprocess = NS(run=lambda c, **kv: asked.append((c, kv)) or NS(stdout=f' {c.split()[0]} 1\n{c.split()[0]} 2 \n')); m.platform = NS(python_version=lambda: 'P', machine=lambda: 'M', release=lambda: 'K'); m.os = NS(cpu_count=lambda: 8)
     apt = 'dpkg-query -W ca-certificates curl ffmpeg file fontconfig fonts-dejavu-core gh git jq openssh-client procps psmisc python3-pip python3-venv rsync sudo tesseract-ocr tzdata unzip wamerican wget xz-utils zip'
