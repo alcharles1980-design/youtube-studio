@@ -74,6 +74,9 @@ layout:
   v5_p48_03: {panel: [60, 800, 720]}
   v5_p58_01: {text: bottom left}
   v5_p36_01: {text: bottom right}
+  v5t_p47a: {panel: [1050, 770, 800]}
+  v5_p23_03: {panel: [210, 300, 1500]}
+  nasa_iss074e0723944: {bright: 0.24}
 
 # map views, world units of worldmap.py: [centre x, centre y, scale]; sides = where a pin's name sits (r, l, c)
 views:

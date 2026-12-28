@@ -227,6 +227,7 @@ def graphic(spec, place, has_kick):
     mode_ = g['mode']
     size = {'bars': (680, 430), 'share': (740, 340), 'line': (1240, 250), 'sum': (820, 230)}[mode_]
     w, h = g.pop('w', size[0]), g.pop('h', size[1])
+    if mode_ == 'line' and any(len(str(i_[1])) > 24 for i_ in g.get('items', [])): h = max(h, 290)      # a two-line label stays inside the card
     top = 330 if has_kick else 290
     right, left = 1920 - 70 - w, 70
     if mode_ == 'line':
@@ -346,7 +347,7 @@ for j, i in enumerate(use):
     if isfull:       # every graphic's background lands at the same middle level, whatever its picture
         from PIL import ImageStat
         lum = ImageStat.Stat(Image.open(picfile(pic['file'])).convert('L').resize((96, 54))).mean[0]
-        shot['soft'], shot['bright'] = 1, round(min(2.8, max(0.4, 78 / max(lum, 1))), 2)
+        shot['soft'], shot['bright'] = 1, GRAPH.get('layout', {}).get(pathlib.Path(pic['file']).stem, {}).get('bright') or round(min(2.8, max(0.4, 78 / max(lum, 1))), 2)
     elif iw / ih < 1.2:                                                         # an upright picture: half the frame, the words on the other half
         side = 'left' if 'right' in pic['text']['place'] or 'left' not in pic['text']['place'] else 'right'
         shot['split'], shot['cw'] = side, 960

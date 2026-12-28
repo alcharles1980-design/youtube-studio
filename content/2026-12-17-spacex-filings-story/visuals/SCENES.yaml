@@ -4407,7 +4407,7 @@ scenes:
     seconds: 5.1
     text:
       type: label
-      words: 1. Founder and private investors
+      words: Founder and private investors
       arrives_on: founder
       at_about_s: 863.9
       place: top right
@@ -4447,7 +4447,7 @@ scenes:
     seconds: 4.9
     text:
       type: label
-      words: '2. NASA: per milestone, per delivery'
+      words: 'NASA: per milestone, per delivery'
       arrives_on: NASA
       at_about_s: 866.8
       place: top right
@@ -4458,7 +4458,7 @@ scenes:
     seconds: 4.2
     text:
       type: label
-      words: 3. People paying for Starlink
+      words: People paying for Starlink
       arrives_on: Starlink
       at_about_s: 874.5
       place: bottom right
@@ -4489,7 +4489,7 @@ scenes:
     seconds: 3.0
     text:
       type: label
-      words: 4. Buyers of shares and bonds
+      words: Buyers of shares and bonds
       arrives_on: bonds
       at_about_s: 880.4
       place: top right
@@ -4609,13 +4609,13 @@ scenes:
     credit: ILLUSTRATION
     layout: sum
     graphic:
-      title: 'Next: SpaceX quarterly results'
+      title: 1. NEXT QUARTERLY RESULTS
       list:
-      - n: 1
+      - n: ''
         text: Date not yet announced
         claim: c51
         'on': not yet announced
-      - n: 2
+      - n: ''
         text: Is the pile still shrinking?
         claim: c82
         'on': pile is still shrinking

@@ -27,5 +27,6 @@ def takeaway(headline, pic):
         if isinstance(g, list): return [x for v in g for x in words(v)]
         return [str(g)]
     tok = lambda t: {w[:5] if not w[0].isdigit() else w for w in re.findall(r'\d+(?:\.\d+)?|[a-z]{4,}', t.lower())}
-    new = tok(pic['text']['words']); have = tok(' '.join(words(pic['graphic']) + [headline]))
+    n_ = lambda t: re.sub(r'\b(one|two|three|four|five|six)\b', lambda m: str('one two three four five six'.split().index(m.group(1)) + 1), t.lower())
+    new = tok(n_(pic['text']['words'])); have = tok(n_(' '.join(words(pic['graphic']) + [headline])))
     return bool(new) and len(new & have) < 0.5 * len(new)
