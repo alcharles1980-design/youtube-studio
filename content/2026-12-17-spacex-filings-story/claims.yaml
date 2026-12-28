@@ -1174,6 +1174,18 @@ claims:
   quote: Announced the planned development of Starbase, Louisiana, our next-generation spaceport designed to support thousands of Starship flights a year, with the first launch targeted for 2029
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+- id: c205
+  fact: The planned Louisiana launch site is at Pecan Island, Vermilion Parish, on the coast; the state says building starts in 2027 and the first launch could come as soon as 2029.
+  says: ["a new spaceport in Louisiana, with the first launch targeted for 2029"]
+  used_in: ["map louisiana_pin"]
+  as_of: '2026-08-25'
+  source: Louisiana Economic Development, news release of 25 Aug 2026
+  url: https://www.opportunitylouisiana.gov/news/spacex-launches-new-era-of-commercial-spaceflight-with-100-billion-louisiana-campus
+  kind: primary
+  quote: Vermilion Parish will become the company's fourth and largest launch site.
+  retrieved: '2026-12-28'
+  saved: research/sources/louisiana-led-2026-08-25-spacex-campus-excerpt.txt
+  note: 'The dateline of the release is Pecan Island. The pin (29.65, -92.45) is our reading of that place and approximate.'
 - id: c92
   fact: Terafab - SpaceX chip plant in Grimes County, Texas; first phase a capital investment of more than 16.8 billion dollars and 3,000 new jobs; 100-million-square-foot facility; 30 million dollar Texas Enterprise Fund grant (announced 6 Aug 2026).
   says: ["whose first phase Texas put at more than 16.8 billion dollars"]
