@@ -284,7 +284,7 @@ Rules: 361. Left out on purpose: 13. Could not place: 8.
 - **PL117** A look at the whole film needed ... [test_speedup_draft_clean] -> PL:PL117 +1
 - **PL118** Fresh reviews were launched, and rounds spent ... [precheck] -> PL:PL118 +1
 - **PL119** The disk (about 3 GB free) filled ... [deliver] -> PL:PL119 +1
-- **PL162** A parallax far plate with the near ... [no check] -> PL:PL162 +1
+- **PL162** A parallax far plate with the near ... [test_r18_imagery_tools] -> PL:PL162 +1
 - **PL171** The disk filled during a long ship ... [test_ship_fast] -> PL:PL171 +1
 - **PL201** ETAs were guessed ("about 50 minutes") with ... [stagetime] -> PL:PL201 +1
 - **PL205** Pages loaded Anton and Inter from Google ... [test_no_external_fonts] -> PL:PL205 +1

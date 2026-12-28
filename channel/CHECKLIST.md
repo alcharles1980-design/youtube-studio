@@ -137,7 +137,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 88 -> pace checked on the pack before filming (no check)
 - [ ] PILOT_LESSONS 89 -> something to read on every screen, no blank pages (info_check)
 - [ ] PILOT_LESSONS 90 -> every number with its context, in plain words (no check)
-- [ ] PILOT_LESSONS 91 -> picture pace at the NVIDIA bar, checked on the pack (no check)
+- [ ] PILOT_LESSONS 91 -> picture pace at the NVIDIA bar, checked on the pack (test_pace_invariant)
 - [ ] PILOT_LESSONS 92 -> nothing written into a video folder while its review runs (no check)
 - [ ] PILOT_LESSONS 93 -> every figure names its period when chapters share a business (no check)
 - [ ] PILOT_LESSONS 94 -> every plain-word gloss has a ledger row and source (no check)

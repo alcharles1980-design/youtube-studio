@@ -50,3 +50,4 @@ The archivist adds a line at the end of each session when a procedure was done b
 
 ## Done
 - Removed 17 Dec 2026 (coach): full-sweep (AQA release), adv-list-report, supabase-safe-bulk-write, alpaca-paginated-pull. Copied from the trading template in the first commit (d6276c1); no youtube-studio retro ever named them.
+| Parallel review round | 2× (last 2026-12-24) | ? | from retro | candidate |

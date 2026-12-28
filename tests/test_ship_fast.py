@@ -80,6 +80,17 @@ with tempfile.TemporaryDirectory() as t:
     r = push('0' * 39 + '1')
     check('a switch naming another commit skips nothing', r.returncode == 0 and (td / 'suite').read_text() == '--test --static\n', r.stderr)
 
+# INBOX i277: the quick steps run the repo's lints (check_repo.py --no-tests), so a dead doc path is found in a minute and not at the end of the long run
+with tempfile.TemporaryDirectory() as td:
+    td = pathlib.Path(td); work, g = setup(td); (work / 'tests').mkdir(); (work / 'tests/check_repo.py').write_text("import sys; print('dead doc path docs/none.md'); sys.exit('--no-tests' in sys.argv)\n")
+    r = ship(work, td / 'ran'); check('the quick steps run the repo lints', r.returncode != 0 and 'the repo lints failed' in r.stdout + r.stderr and 'docs/none.md' in r.stdout + r.stderr, (r.stdout + r.stderr)[-400:])
+
+# INBOX i442: --help prints the help and ships nothing (the script stops there, before any step runs)
+with tempfile.TemporaryDirectory() as td:
+    td = pathlib.Path(td); work, g = setup(td); marker = td / 'ran'; before = g('ls-remote', 'origin').stdout
+    r = ship(work, marker, args=('--help',))
+    check('--help prints the help, runs nothing and pushes nothing', r.returncode == 0 and '--preflight-fast' in r.stdout and 'preflight' not in r.stderr.lower() and not marker.exists() and g('ls-remote', 'origin').stdout == before, r.stdout[-200:] + r.stderr[-200:])
+
 # render_fg.sh checks disk before it starts a render
 src = (ROOT / 'scripts/render_fg.sh').read_text()
 check('render_fg.sh runs the disk preflight before starting a render', 'diskcheck.py' in src and src.index('diskcheck.py') < src.index('python3 pipeline/render/engine/render_video.py'))

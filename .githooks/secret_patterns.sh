@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # The ONE shell reader of .githooks/secret-patterns.txt (source this file; it prints nothing and runs nothing). One pattern per line, no
 # comments, no blank lines (a comment line would be a pattern). Used by the git hooks, the Claude hooks, scripts/package_skill.sh.
 # A bad pattern makes grep exit 2, which a bare `if grep -Eqf` reads as "no match", and the scan is silently off (15 Dec 2026 review).

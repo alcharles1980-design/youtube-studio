@@ -1,0 +1,33 @@
+Area: ship-checks (ship faults, and the command that merges main)
+REAL findings: 1
+Reviewed: 3c7f58a03f9dc4cf62da180c14eb5cfdbbf0372f (code commits 2876f629 and 68bdfdd4; change = origin/main eaa70abc...HEAD)
+
+| id | label | finding | proof |
+|---|---|---|---|
+| R1 | REAL | `scripts/merge_main.py` can leave a half-finished merge behind, although it promises to undo it on every way out. Three causes: (a) `run('merge', ...)` sits outside the `try/finally`, so a stop signal, Ctrl-C or the 120 s limit during git's own merge undoes nothing; (b) a git child killed on the way out leaves `.git/index.lock`, and then `git merge --abort` fails; (c) the result of `git merge --abort` is never looked at, so nothing is said, and after a refusing hook the text still reads "nothing was changed". When git was cut before it wrote MERGE_HEAD, the next run says "uncommitted changes to tracked files: commit them first": wrong advice, those changes are half of main. Harm: a stuck folder and wrong instructions. Nothing wrong reached main in any run (ship.sh refuses the dirty tree). | Scratch clone, origin/ops/v5-scene-check plus main. 90 runs, each sent SIGTERM at a different moment (0.08 to 0.74 s of a 2.7 s run): 16 were left dirty; 14 of them with MERGE_HEAD, most of those with index.lock too, and one with 38 changed files, a lock and no MERGE_HEAD. No kill needed: another git holding the index lock for 1 s during one `git add` gives "STOPPED: git add failed", 64 files and MERGE_HEAD left, not mentioned. A pre-commit hook that edits a tracked log and refuses gives "nothing was changed: the commit hooks refused", 64 files and MERGE_HEAD left. Fix: put the merge inside the try; on the way out wait for the child, check the abort's result, and when it failed say so with the exact recovery command. |
+| N1 | safe-but-noted | `union_lines` drops a line both sides added with the same text, even when it belongs to two different entries (a blank line, a repeated "- why: ..." line under two headings in DECISIONS.md). Real rows are one line each with a date or job id: over all the origin branches, every line dropped was already in main's copy, word for word. | made-up DECISIONS.md: the branch's entry lost its blank line and its detail line |
+| N2 | safe-but-noted | The commit-msg check reads trailers with `git interpret-trailers --parse`, which stops at a `---` line; ship reads them with git log, which does not. A bad `Fixes:` below a `---` passes the hook and is refused only at ship time, as before this change. `--no-divider` closes it. | commit "above / --- / below / Fixes: R1": accepted, and git log shows the trailer R1 |
+| N3 | safe-but-noted | Only the title given to this run is checked for a skip mark. A pull request already open keeps its old title, and that one goes into main's merge commit. | ship.sh sets the title only when it opens the pull request; read, not run |
+| N4 | safe-but-noted | An evals/INBOX.md whose old rows were re-dated on the branch is left to a person (origin/video/spacex-v5-build: 2 rows, ops/ci-image-v2: 82). learning/PROBLEMS.md is not a line file, so it conflicts on every old branch that added a problem. Both are refused with the file named; the way out is a hand merge. | runs on 11 old branches |
+| N5 | cosmetic | After an interrupted commit, an orphaned pre-commit hook can still write content/BOARD.md into the index. | 1 of the 90 runs |
+| N6 | cosmetic | No test for: a signal during the merge, a failed abort, CRLF, a missing last newline, or a branch that merged main before. | tests/test_merge_main.py |
+| N7 | cosmetic | A skip-marked head stops --preflight at once, so the other failures are not listed in that run. `SHIP_NET_SECONDS` is not in integrations/SECRETS.md. | ship.sh, the skip-mark line and `fetch_main` |
+
+## What held
+- **ship.sh against main's, line by line:** no refusal got weaker. The two silent fetches became one that stops the ship. --resume accepts a merged record only when this head is in origin/main, and a recorded merged pull request only for this exact commit.
+- **ship.sh run with a fake gh and a fake origin:** later work after a real merge (refused, not SHIPPED); merged by GitHub while away (SHIPPED); offline (stops); auto-merge on plus a skip-marked head (stops and asks GitHub to switch it off); GitHub unreadable (not pushed); --disarm --force-local-clear with GitHub down (still works); a merged head with a skip mark (--resume still finishes).
+- **Ship's own commits** (prepare, archive) and the merge command's commit carry no skip mark, and the empty-commit way out works.
+- **Fingerprint:** it newly ignores only docs/reviews/ and ops/fix_rounds.csv. docs/reviews holds only .md files. The review check does not use the fingerprint, so code cannot hide from it there.
+- **Fixes: trailer** on a commit that also saves its review: accepted. A bare id, `#12`, or a sentence in the trailer place: refused with the form to use.
+- **Merging main into 11 old branches:** 3 merged, 8 stopped with files named, and those 8 were left as they were. ops/tail-fast and ops/fast-merge both stop: real code conflicts in 5 and 10+ files, plus learning/PROBLEMS.md. None was settled silently.
+- **Row counts, ops/v5-scene-check (the merge with rows on both sides):** costs.csv main 3341 + branch's own 173 = 3514; fix_rounds.csv 91 + 4 = 95; INBOX.md 459 + 1 = 460. 0 lost, 0 doubled, main's rows first, append-only check passes. Against git's own merge, only the line files and generated pages differ; no code file does. `ship.sh --prepare` then rebuilt the pages cleanly.
+- **Also right:** a second merge after an earlier hand merge, CRLF on both sides (CRLF on one side goes to a person), no last newline, a file new on both sides, modify against delete, an untracked file in the way, a run from a subfolder. Refusals on main, on a dirty tree and on a failed fetch pass in the test file.
+
+## Tests
+In a scratch clone of this commit, one by one, all exit 0: test_ship_faults, test_merge_main, test_machinery_ship, test_ship_fast, test_ship_lock, test_ship_status, test_fix_rounds, test_fix_rounds_trailers, test_failfirst, test_append_only, test_c9_clean_tree, the 8 test_agents_*, test_hooks.sh.
+
+## Not reached
+The full suite and any real GitHub or cloud run. A merge under a registered agent with leases (only test_agents_merge_lease). A real merge with rows on both sides of DECISIONS.md, APPROVALS.md, ARCHIVE.md or gate_log.csv: every such branch stopped on other files, so the joining function was run on those files alone. The 120 s limit was read, not run.
+The uncommitted change in sessions/costs.csv in the work copy was there before this review started.
+
+Verdict: FAIL

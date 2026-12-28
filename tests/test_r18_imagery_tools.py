@@ -59,6 +59,8 @@ def test_layers_are_three_and_far_plate_has_no_ghost():
     assert c[0] < 215 and c[1] > 150                                                     # the near red block is filled from its surroundings in the far plate
     assert np.asarray(near)[near.height // 2, near.width // 2, 3] > 200                  # and kept opaque in the near layer
     assert dm.make_layers(img, None)[3]['fake_depth']
+    d[:] = 255; d[:, :12] = 0                                                            # PILOT_LESSONS 162: a near object that fills the frame leaves no black hole in the far plate
+    g = np.asarray(img).copy(); g[:, 12:] = (180, 170, 160); far = np.asarray(dm.make_layers(Image.fromarray(g), Image.fromarray(d))[0]); assert far.min() > 100, far.min()
 
 
 def test_cloud_split_balances_by_frames():

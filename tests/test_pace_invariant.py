@@ -59,6 +59,12 @@ def test_disk_preflight():
     try: diskcheck.preflight('.', 'T', min_gb=1e9); raise AssertionError('should refuse')
     except SystemExit as e: assert 'free' in str(e) and 'largest in' in str(e), str(e)[:300]
 
+def test_the_pace_band_is_his():
+    # PILOT_LESSONS 91 (a target of 15 let a slow video pass); Albert, 20 Dec 2026 04:46 ET: "Yes raise the minimum to 30 / And tighten the 8 second limit down to 5"
+    import json
+    b = json.loads((ROOT / 'pipeline/qa/pace_targets.json').read_text())['body']
+    assert b['min_changes_per_minute'] >= 30 and b['max_gap_s'] <= 5.0, f'the body pace band was loosened: {b}'
+
 if __name__ == '__main__':
     for n, f in sorted(globals().items()):
         if n.startswith('test_') and callable(f): f(); print('ok', n)

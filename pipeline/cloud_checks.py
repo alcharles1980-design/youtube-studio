@@ -7,15 +7,17 @@ The engine that decides what a job's end means is here, once, for this tool and 
   python3 pipeline/cloud_checks.py pictures content/<folder>     media fetch, pictures pack, note / OCR / legibility checks
   --accept-lost TAG "why" (may be given several times): a run that is UNPROVEN (may have been red) is taken as lost; with --again it is then run again
   options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (a new job for each BROKEN one)  --timeout S  --flavor F
+           --no-image (install in the job, do not use the prebuilt image; which image is used is read from ci/image.lock on origin's main)
 
 Exit: 0 passed, 1 a red (for good: only a new commit), 2 no verdict, 3 still running: run the SAME command again (it polls; nothing is bought twice).
 One run record, the ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 The jobs bought at once, with those of theirs still out, cost under $0.50 at worst. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, collections, contextlib, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
+import argparse, base64, collections, contextlib, glob, gzip, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
 import paidjob, spend_guard
+import ci_image      # the prebuilt image of the suite and tests jobs
 import ci_shards      # CI's own split and its own "every file ran in exactly one shard" verdict (one shard logic)
 
 DATASET = 'Greattests/youtube-studio-media'
@@ -28,7 +30,9 @@ CI_USES = ('actions/checkout', 'gitleaks/gitleaks-action', 'actions/upload-artif
 # command writing a step output, is refused): a cache restored elsewhere could change what the tests read
 APT_CACHE_PATH = '~/.cache/ys-apt'
 APT_CACHE_ID = 'echo "id=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"'
-BOOT = 'command -v python3 >/dev/null || (apt-get update -qq && apt-get install -y -qq python3 >/dev/null) || exit 1; exec python3 -c "$0"'      # ubuntu:26.04 has no python
+BOOT = ('command -v python3 >/dev/null || for n in 1 2 3; do echo "network step apt: python3: try $n of 3, limit 120 s"; '      # the same limit and retries as run_check.net, for the one step before it can run
+        'timeout -k 10 120 sh -c "apt-get update -qq && apt-get install -y -qq python3 >/dev/null" && break; timeout -k 10 60 dpkg --configure -a; done; '
+        'command -v python3 >/dev/null || { echo "setup failed: python3 could not be installed: no check ran"; exit 1; }; exec python3 -c "$0"')      # ubuntu:26.04 has no python
 KIND = spend_guard.TEST_KIND      # 'check': the one kind of job the money guard lets book under REPO_VIDEO
 REPO_VIDEO = spend_guard.TEST_LINE      # 'repo-checks': the name the run record and cost rows use for a check that belongs to no video; the money guard gives that name its own line
 JOB_CAP_USD = 0.50
@@ -261,6 +265,24 @@ def read_log(lines, tag):
     return ('noend' if not ends else 'endopen' if any(o for _, o in ends) else 'end00'), []
 
 
+def read_block(lines, tag):
+    """the result this run printed in its job log (run_check.emit) -> (result, ''), or (None, '') when the log holds none, or (None, why it cannot be read): a block that is cut,
+    short of a line, or not what its checksum says is no result at all"""
+    begin = f'YS-RESULT-BEGIN {tag} '
+    at = next((i for i in range(len(lines) - 1, -1, -1) if lines[i].startswith(begin)), None)
+    if at is None: return None, ''
+    stop = next((i for i in range(at + 1, len(lines)) if lines[i] == f'YS-RESULT-END {tag}'), None)
+    if stop is None: return None, 'the result in the job log is cut (no end of its block)'
+    try:
+        sha, n = lines[at][len(begin):].split(); mark = f'YS-R {tag} '
+        got = [l[len(mark):] for l in lines[at + 1:stop] if l.startswith(mark)]; data = ''.join(got)
+        if len(got) != int(n) or hashlib.sha256(data.encode()).hexdigest() != sha: return None, f'the result in the job log is damaged ({len(got)} of {n} lines, or a wrong checksum)'
+        res = json.loads(gzip.decompress(base64.b64decode(data, validate=True)))
+        if res['tag'] != tag: return None, 'the result in the job log is of another run'
+    except Exception as e: return None, f'the result in the job log is damaged ({type(e).__name__})'
+    return res, ''
+
+
 def read_result(res, slot):
     """a result dict under the job's own tag -> (green | clean | open | red, its reds)"""
     red = reds_of(res)
@@ -331,8 +353,9 @@ def jobs_known(api, slot):
 
 
 def read_job(api, slot, tag, rec, hubjob):
-    """the facts of one job, read in this order: the stage, then the result under its own tag, then (unless green) the log, then, if it could matter, began/<tag>. Never raises."""
-    j = types.SimpleNamespace(tag=tag, rec=rec, hubjob=hubjob, job_id=(rec or {}).get('job_id') or getattr(hubjob, 'id', None), res=None, reds=[], notes=[])
+    """the facts of one job, read in this order: the stage, the log, the result (the block in the log; without one, the dataset file under its own tag), then (unless green) what the
+    log says, then, if it could matter, began/<tag>. Never raises."""
+    j = types.SimpleNamespace(tag=tag, rec=rec, hubjob=hubjob, job_id=(rec or {}).get('job_id') or getattr(hubjob, 'id', None), res=None, reds=[], notes=[], printed=None)
     note = lambda what, e: j.notes.append(f'{what} could not be read ({why_of(e)})')
     hub, result, log, began = 'unknown', 'absent', 'noend', 'unread'
     try:
@@ -344,17 +367,28 @@ def read_job(api, slot, tag, rec, hubjob):
             stage = paidjob.inspect_stage(api, j.job_id)
             hub = 'unknown' if stage == 'UNKNOWN' else 'ended' if stage in paidjob.TERMINAL else 'running'
     except Exception as e: note('its stage', e)
-    try:
-        path = download(f'runs/{tag}.json')
-        try: res = json.loads(path.read_text())
-        except ValueError: res = None
-        if isinstance(res, dict) and res.get('tag') == tag: j.res = res; result, red = read_result(res, slot); add_reds(j.reds, red)
-        else: result = 'garbled'
-    except Exception as e:
-        if not _missing(e): result = 'readfail'; note('its result', e)
+    lines, unread, printed, why = None, None, None, ''
+    if j.job_id:
+        try: lines = [str(l).rstrip() for l in api.fetch_job_logs(job_id=j.job_id)]
+        except Exception as e: unread = e
+        else: printed, why = read_block(lines, tag)
+    if printed is not None: j.res = printed; j.printed = lines; result, red = read_result(printed, slot); add_reds(j.reds, red)
+    else:      # pictures, and jobs of the older job program, save the result to the dataset
+        try:
+            path = download(f'runs/{tag}.json')
+            try: res = json.loads(path.read_text())
+            except ValueError: res = None
+            if isinstance(res, dict) and res.get('tag') == tag: j.res = res; result, red = read_result(res, slot); add_reds(j.reds, red)
+            else: result = 'garbled'
+        except Exception as e:
+            if not _missing(e): result = 'readfail'; note('its result', e)
+        if why:
+            j.notes.append(why)
+            if result == 'absent': result = 'garbled'
     if result != 'green' and j.job_id:
         try:
-            log, red = read_log([str(l).rstrip() for l in api.fetch_job_logs(job_id=j.job_id)], tag); add_reds(j.reds, red)
+            if unread is not None: raise unread
+            log, red = read_log(lines, tag); add_reds(j.reds, red)
         except Exception as e:
             if not paidjob._is_404(e): log = 'readfail'; note('its job log', e)
     if hub == 'ended' and result == 'absent':
@@ -418,7 +452,9 @@ def book(api, slot, sha, j):
     if j.res is not None:
         base = ROOT / 'WORK/cloud_checks'; d = f"checks/{sha}/{slot['check']}"
         try:
-            got = download(f'runs/{j.tag}.log.txt'); (base / d).mkdir(parents=True, exist_ok=True); shutil.copyfile(got, base / d / 'log.txt')
+            (base / d).mkdir(parents=True, exist_ok=True)
+            if j.printed: (base / d / 'log.txt').write_text('\n'.join(j.printed) + '\n')      # the job's log is the only copy
+            else: shutil.copyfile(download(f'runs/{j.tag}.log.txt'), base / d / 'log.txt')
             want = [glob.escape(f'{d}/{f}') for f in j.res.get('pack') or []]      # only this run's files, never what an earlier run left in the folder
             if want:
                 from huggingface_hub import snapshot_download
@@ -512,8 +548,27 @@ def overlay(seen, reds):
         if reds.get(check): x.state = 'RED'
 
 
+# ---------- the prebuilt image (pipeline/ci_image.py): which machine a bought job starts from. Never part of a key: the registry's mood must not buy a second job ----------
+_CHOSEN = {}      # one question to origin and the registry for each commit, not one a job
+
+
+def prebuilt_for(sha, source, slot, obs, no_image):
+    """-> (image by digest, input hash) for the job about to be bought, or None: it starts from the slot's own image and installs as usual. Never raises.
+    Called BEFORE the paid-job lock is taken: every other launch on this machine waits on it."""
+    try:
+        if slot['image'] != CI_IMAGE or slot['boot'] != BOOT or source != job_source(): return None      # pictures; an older job program does not know the image
+        if no_image or obs.state == 'BROKEN':      # a check that gave no verdict is not sent there again
+            print(f"{slot['check']}: no prebuilt image ({'--no-image' if no_image else 'its last job gave no verdict'}): the job installs as usual."); return None
+        if sha not in _CHOSEN:
+            _CHOSEN[sha] = ci_image.choose(sha, ci_plan(sha)[0]); print(_CHOSEN[sha][2])
+        image, want, _ = _CHOSEN[sha]
+        return (image, want) if image else None
+    except Exception as e:
+        print(f'no prebuilt image ({type(e).__name__}): the job installs as usual.'); return None
+
+
 # ---------- launch: the ONLY place a price to buy and a limit are asked ----------
-def launch(api, sha, branch, url, source, slots, seen, again, red, gate=False):
+def launch(api, sha, branch, url, source, slots, seen, again, red, gate=False, no_image=False):
     """buys a job for each ABSENT slot, and with `again` for each BROKEN one that has under MAX_JOBS; -> the lines that say why something was not bought.
     red: a red is known (then `again` buys nothing). Every check job carries the label ys_commit=<commit>; gate: ys_gate=<commit> too."""
     if again and red: return ['--again buys nothing: a red stands, the next step is a new commit']
@@ -529,19 +584,21 @@ def launch(api, sha, branch, url, source, slots, seen, again, red, gate=False):
         total = sum(price[s['check']] * s['timeout'] / 60 for s in mine) + sum(j.rec['worst'] for j in live)
         if total > JOB_CAP_USD + 1e-9: out.append(f'part {label}: REFUSED, nothing was bought: worst case ${total:.2f} of {len(mine)} new and {len(live)} unfinished jobs is over the ${JOB_CAP_USD:.2f} a check may cost'); continue
         for s in mine:
-            try: out += buy(api, sha, branch, url, source, s, seen[s['check']], round(price[s['check']] * 60, 5), gate)
+            pre = prebuilt_for(sha, source, s, seen[s['check']], no_image)
+            try: out += buy(api, sha, branch, url, source, s, seen[s['check']], round(price[s['check']] * 60, 5), gate, pre)
             except (Exception, paidjob.Stop) as e: out.append(f"{s['check']}: not bought: {why_of(e)[:400]}")
     return out
 
 
-def buy(api, sha, branch, url, source, slot, obs, price_h, gate):
+def buy(api, sha, branch, url, source, slot, obs, price_h, gate, prebuilt=None):
     from huggingface_hub import get_token
     token = get_token()
     if not token: raise NoVerdict('no Hugging Face token on this machine')
     spec = dict(slot['spec'], mode=slot['mode'], check=slot['check'], commit=sha, branch=branch, url=url, key=slot['key'], image=slot['image'], timeout=slot['timeout'],
                 dataset=DATASET, dir=f"checks/{sha}/{slot['check']}")
+    if prebuilt: spec.update(image=prebuilt[0], image_inputs=prebuilt[1])      # the job checks the image's own hash against this before it skips an install
     def create(tag, labels):
-        return api.run_job(image=slot['image'], command=['bash', '-c', slot['boot'], source], flavor=slot['flavor'], env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token},
+        return api.run_job(image=spec['image'], command=['bash', '-c', slot['boot'], source], flavor=slot['flavor'], env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token},
                            timeout=slot['timeout'], labels=dict(labels, **({'ys_commit': sha} if slot['mode'] != 'pictures' else {}), **({'ys_gate': sha} if gate else {})))
     with paidjob.locked():      # held until start() returns: of two machines' processes only one buys
         known, faults = jobs_known(api, slot)
@@ -592,6 +649,7 @@ def slot_lines(sha, slot, obs):
             for s in j.res.get('steps') or []:
                 if not s['ok']: out.append(f"      {'NONE' if s.get('none') else 'FAIL'} {s['name']}" + (f": {s['none']}" if s.get('none') else ''))
                 if not s['ok']: out += [f'        {l[:300]}' for l in s.get('failing') or []][-30:]
+        if str((j.res or {}).get('image', '')).startswith(ci_image.HOST): out.append(f'      {j.tag} ran on the prebuilt image; to rule the image out, run a new commit with --no-image')
         w = (j.rec or {}).get('accepted_lost')
         if w: out.append('      ' + lost_line(j.tag, w))
     return out
@@ -672,7 +730,7 @@ def run(api, o, reds):
     every = slots + extra
     if o.accept_lost: accept_lost(api, sha, every, o.accept_lost, keep)
     seen = observe(api, sha, every, keep); overlay(seen, reds)
-    notes = lost or launch(api, sha, branch, url, source, every, seen, o.again, bool(reds))
+    notes = lost or launch(api, sha, branch, url, source, every, seen, o.again, bool(reds), no_image=o.no_image)
     seen = poll(api, sha, every, o.wait, keep)
     if o.mode == 'suite':      # asked again: a job another command bought meanwhile
         late, more = others(api, sha, every); seen.update(observe(api, sha, late, keep)); every += late
@@ -699,6 +757,7 @@ def main(argv, api=None):
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
     a.add_argument('--accept-lost', nargs=2, metavar=('TAG', 'WHY'), action='append')
+    a.add_argument('--no-image', action='store_true')
     o = a.parse_args(argv)
     reds = {}
     try:

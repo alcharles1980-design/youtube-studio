@@ -12,6 +12,8 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           OCR-PICTURES / PICTURE-NOTE / LEGIBILITY (render, upload)  ocr_check.py, note_match.py, legibility.py (MASTER_PLAN phase 3)
           QUOTES    words in quotation marks are the source's own words: some row's "quote" holds them (a real person is
                     never given words the source does not have); the same for a quote card drawn on screen
+          R14       (28 Dec 2026, INBOX i122; Albert, 18 Dec 2026; videos from 2026-12-21) outline.md's "Money, plans and deals" table has at least one filled row for
+                    each kind: revenue line, future plan, investment, partnership; each says where it is told or why it is left out
           NAMES     every name in the script is one the voice has said before (pipeline/voice/known_names.txt) or has
                     a respelling; a new name needs one test take first
   voice   LINES     voice/lines.json still says what script.md says (the script was not changed after its lines were made)
@@ -786,6 +788,23 @@ def check_script_accepted(v, add):
     add('PASS' if ok else 'FAIL', f'SCRIPT-ACCEPTED: {why}' if ok else f'SCRIPT-ACCEPTED: gate 4 is not closed for the current script, so pictures should not have started ({why})')
 
 
+R14_FROM = '2026-12-21'
+R14_KINDS = (('revenue line', 'revenue lines'), ('future plan', 'future plans'), ('investment', 'investments'), ('partnership', 'partnerships'))
+
+
+def check_r14(v, add):
+    """R14 (Albert, 18 Dec 2026: "i also want the content to cover all the ways the businesses make money currently and future plans and options"): the outline's
+    "Money, plans and deals" table has a filled row of each kind, with the item and where it is told or why it is left out ("none" with the reason is an answer)."""
+    if v.name[:10] < R14_FROM or not re.match(r'\d{4}-\d\d-\d\d-', v.name): return
+    o = v / 'outline.md'
+    if not o.exists(): add('WARN', 'R14: no outline.md, so the "Money, plans and deals" table was not checked'); return
+    m = re.search(r'(?ms)^## Money, plans and deals.*?$(.*?)(?=^## |\Z)', o.read_text())
+    rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in (m.group(1) if m else '').splitlines() if l.startswith('|')]
+    empty = [name for key, name in R14_KINDS if not any(len(r) >= 5 and r[0].lower().startswith(key) and r[1] and r[4] for r in rows)]
+    if empty: add('FAIL', f'R14: outline.md "Money, plans and deals" has no filled row for: {", ".join(empty)} (the item, and where it is told or why it is left out)')
+    else: add('PASS', 'R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told')
+
+
 def check_fix_quotes(v, add):
     """FIX-QUOTES (PILOT_LESSONS 100): each sentence changed since the script the latest fact review read has a changes_log.md entry that quotes its source line, found in research/sources."""
     if not r17_video(v) or not (here := pathlib.Path(__file__).resolve().parent / 'fix_quotes.py').exists(): return
@@ -1256,7 +1275,7 @@ def main(folder, stage='render', as_json=False):
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
+        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add); check_r14(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
         if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_scene_film(v, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))

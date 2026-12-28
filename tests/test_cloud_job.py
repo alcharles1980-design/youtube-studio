@@ -271,12 +271,14 @@ def job_of(mode='tests', files=('tests/test_mod.py',), body=None, upload=None, m
             try: m.main()
             except OSError: pass
     finally: os.environ.clear(); os.environ.update(old)
+    printed = cc.read_block(buf.getvalue().split('\n'), 'T9')[0]      # a log mode hands its result back there, not through put()
+    if printed: sent.append(printed)
     return (sent[-1] if sent else None), buf.getvalue().strip().split('\n'), puts, m
 
 
 def test_the_start_marker_comes_before_the_first_test():
     res, lines, puts, _ = job_of(files=['tests/test_mod.py', 'tests/test_mod.py'])
-    expect(puts[0] == ['began/T9'] and len(puts) == 2 and puts[1][0] == 'runs/T9.json', f'marker once, before the result: {puts}')
+    expect(puts == [['began/T9']], f'the marker once, and no commit for the result: {puts}')
     expect(res['ok'] and (res['reds'], res['open']) == (0, 0) and lines[-1] == 'YS-END T9 reds=0 open=0', f'{res} {lines[-3:]}')
     res, lines, puts, _ = job_of(mark_fails=1)
     expect(res['ok'] is False and res['steps'] == [] and (res['reds'], res['open']) == (0, 0) and 'OSError' in res['error'] and not any(l.startswith('$ sh -c') for l in lines), f'no success answer: no test runs: {res}')
@@ -361,12 +363,12 @@ def test_a_stale_proof_file_proves_nothing_and_a_green_step_has_no_failing_lines
 
 def test_the_job_checks_out_the_commit_and_says_what_it_did():
     res, lines, puts, m = job_of(later='raise SystemExit(1)\n')
-    expect(res['ok'] and res['versions'] == {} and 'RESULT UPLOADED PASS' in lines, f'the asked commit, not the branch tip: {res} {lines}')
+    expect(res['ok'] and res['versions'] == {} and 'RESULT PRINTED PASS' in lines, f'the asked commit, not the branch tip: {res} {lines}')
     hub = [c for c in m.musts if isinstance(c, list) and c[1:4] == ['-m', 'pip', 'install']]
     expect(len(hub) == 1 and hub[0][-1] == 'huggingface_hub' and hub[0][hub[0].index('--target') + 1] in sys.path, f'the upload has its library: {hub}')
     def boom(run): raise OSError('no versions')
     res, lines, _, _ = job_of(versions=boom)
-    expect(res['ok'] is False and res['steps'] and res['error'] == 'OSError: no versions' and 'RESULT UPLOADED FAIL' in lines, f'an error after green steps is no pass: {res} {lines}')
+    expect(res['ok'] is False and res['steps'] and res['error'] == 'OSError: no versions' and 'RESULT PRINTED FAIL' in lines, f'an error after green steps is no pass: {res} {lines}')
     as_who = []
     job_of(patch=lambda m: setattr(m, 'as_runner', lambda run, spec, work: as_who.append(spec['commit']))); expect(len(as_who) == 1, f'the checks are set up to run as CI runs them: {as_who}')
     def pack(run): (run.work / 'pack/sub').mkdir(parents=True); (run.work / 'pack/sub/a.md').write_text('a'); return {}

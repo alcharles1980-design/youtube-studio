@@ -83,6 +83,17 @@ date,area,event,real,findings,source,sha
 2026-12-27,cloud-gate,thaw,,,memory/APPROVALS.md,52d616192307abcd827f158e6bb032d0ca47033d119b9661aecfed0ba9487a4d
 2026-12-27,cloud-gate,review,1,A1,docs/reviews/core_attack6a.md,89b45ca85c112a6633a9935b9b8027aa47aed91c7d9eec971022c7dc5aac8554
 2026-12-27,cloud-gate,review,0,,docs/reviews/core_attack6b.md,631d570cda0f7eced489908bc652b3174e9bbf37d8b38400f543b6ac69967af9
+2026-12-28,cloud-gate,review,2,R1,docs/reviews/ci-image_review.md,84a5fdeced14abb3ede9a329c76863f34f936f0c505723b36e471477e3364754
+2026-12-28,cloud-gate,review,0,,docs/reviews/ci-image_review2.md,efca63616483c0875825c308a802f8efd9726fa49e6d7e92db0fef71aa6db400
+2026-12-28,review-gates,review,0,,docs/reviews/ci-image-v2_review.md,16c21bddb8f7b2171e7058e0cb16af42699719b99c372a80f89b51c637ae6138
+2026-12-28,review-gates,review,0,,docs/reviews/ci-image-v3_review.md,4240e91ed903771642b75d4f84ec9bf36fb28262ffa0439bba89907209142994
+2026-12-28,cloud-gate,review,1,R1,docs/reviews/bylog_review.md,447ec5e7389f5176f40402d9ed2a513d939b662a6a3524f35009f9c64b28a512
+2026-12-28,cloud-gate,review,0,,docs/reviews/bylog_review2.md,79f10c5819b5dc81c07d285d439c5d23a28824b28dc5bafdc8d68ff77e06f31b
+2026-12-28,ship-checks,review,1,R1,docs/reviews/ship-faults_review.md,963e45d97a39a62d1d62823e870ee2057ac2ce86572ccc86c4c060308170c9d7
+2026-12-28,ship-checks,review,0,,docs/reviews/ship-faults_review2.md,93faaf546a600cca81a37747c99970e7184eeaf4545ac4def3c320dd4940858a
+2026-12-28,cloud-render,review,1,F1,docs/reviews/first-look_review.md,f8c4364ef92a177d7e5b2ba61e5fffa393493c7a295503ef78c537af6414115a
+2026-12-28,cloud-render,review,1,G1,docs/reviews/first-look_review2.md,c70494730b418fbf49fca64d3d1610cf5122a727f95c2fbcd7077eb4dbd09325
+2026-12-28,cloud-render,review,0,,docs/reviews/first-look_review3.md,763991dc18ddd23c33b661d9908a3cd8f380a9c59ea44df6eb3472eb6c57c50b
 2026-12-28,pictures,review,2,F1;F2,docs/reviews/v5tools_review1.md,3945f3614afce16356becc788cd51afaa4565e8c03fbefddbfcc0436bf7cf0d9
 2026-12-28,pictures,review,2,v5scenecheck_review1#1;v5scenecheck_review1#2,docs/reviews/v5scenecheck_review1.md,f67bb7b33403be0d9397d4baf8a42dd8e6de4beda1b9e5efd6adc91ba2cdedc1
 2026-12-28,pictures,review,3,v5scenecheck_review2#1;v5scenecheck_review2#2;v5scenecheck_review2#3,docs/reviews/v5scenecheck_review2.md,19d797d7a406957ca407adb33414b420cd2ae32ccbe64010f4f6b82309ee6fad

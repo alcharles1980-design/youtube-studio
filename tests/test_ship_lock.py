@@ -367,6 +367,7 @@ def test_the_queue_is_free_while_mains_run_is_watched(b):
 def test_resume_after_the_merge_needs_no_turn(b):
     b.reviewed(); gh, seen = stub_gh(b, b.g('rev-parse', 'HEAD'))
     (b.work / '.git/ship-state-feat-x').write_text('PR=7\nPHASE=merged\nMSHA=' + 'm' * 40 + '\n')
+    b.g('push', '-q', 'origin', 'HEAD:main')      # as GitHub has it after a merge
     p = subprocess.Popen(['sleep', '60'])
     try:
         hold(b, 'ops/other', p.pid)

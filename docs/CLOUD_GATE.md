@@ -3,7 +3,7 @@
 Albert, 24 Dec 2026: offload as much as we can to Hugging Face. Design, approved by review: `docs/redesign/cloud-gate.md`. The guard-removal table is its own change (change request 173).
 
 ```
-python3 pipeline/cloud_gate.py <commit>        --wait S (default 480)   --again   --accept-lost TAG "why" (may be repeated)
+python3 pipeline/cloud_gate.py <commit>        --wait S (default 480)   --again   --accept-lost TAG "why" (may be repeated)   --no-image (install in the jobs: docs/CLOUD_CHECKS.md)
 ```
 Exit: **0** PASS · **1** FAIL (a red, for good) · **2** NO VERDICT · **3** RUNNING.
 
@@ -52,6 +52,6 @@ One **slot** is one job spec. A slot's state is the first of these that any of i
 - A job is launched with one attempt (the hub does not restart it under the same id).
 
 ## What the job leaves behind
-Dataset: `runs/<tag>.json`, `runs/<tag>.log.txt`, `began/<tag>` (uploaded before the first test; without the hub's answer no test runs), `checks/<commit>/<check>/log.txt` and `pack/` for people. The log's last line: `YS-END <tag> reds=N open=M`. Nothing deletes `began/`.
+Dataset (since 28 Dec 2026 a suite, tests or repeat job puts its result in its job log, `docs/CLOUD_CHECKS.md`, and commits only `began/<tag>`; `runs/` is for pictures and older jobs): `runs/<tag>.json`, `runs/<tag>.log.txt`, `began/<tag>` (uploaded before the first test; without the hub's answer no test runs), `checks/<commit>/<check>/log.txt` and `pack/` for people. The log's last line: `YS-END <tag> reds=N open=M`. Nothing deletes `began/`.
 
 Two limits of this: jobs launched by the program before this one have other keys, so they are never read as a slot's job (their reds are not carried over). `began/` is kept because nothing in the repo deletes dataset files outside a video's media folder (`scripts/media_prune.py` deletes only those).

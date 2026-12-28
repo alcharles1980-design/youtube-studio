@@ -270,6 +270,7 @@ with tempfile.TemporaryDirectory() as t:
     check('R6: --resume merges the exact commit and waits for main, with no second local test', r.returncode == 0 and f'SHIPPED: PR 7 merged, main green at {MSHA}' in r.stdout and merge_pinned(calls, head) and marker.read_text().count('x') == 1, r.stdout + r.stderr)
     # resume after the merge went through but main's run was cut off
     scenario(td, head, prs=[], runs={MSHA: [done('push')]})
+    subprocess.run(['git', '-C', str(work), 'push', '-q', '--no-verify', 'origin', f'{head}:main'], check=True)      # as GitHub has it after a merge
     open(work / '.git' / 'ship-state-feat-x', 'a').write(f'PHASE=merged\nMSHA={MSHA}\nPR=7\n')
     r, calls = ship(td, work, args=('--resume',))
     check('R6: --resume after a merge only waits for main', r.returncode == 0 and 'SHIPPED' in r.stdout and '/merge' not in calls, r.stdout + r.stderr)

@@ -7,6 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - S5 (2026-12-14) reviewers' reports were retyped and shortened by the showrunner before they were saved -> now prevented by: the reviewer writes its own file and `python3 scripts/review.py save` takes that file as written and records its sha256
 - S6 (2026-12-14) pull requests were merged into main before their check had finished (three on red) -> now prevented by: `bash scripts/ship.sh "<title>"` is the only way to main: it waits for the check on that exact commit and merges only on green
 - Albert 2026-12-14 PL69 -> NEW process: 'a lot of mistakes that should not have happened... already gone over... -> caught by: test_lessons_inbox.py
-- i004 NEW -> Audit file names carry the version in a fixed form; check_repo fails on others -> no check yet
-- i023 NEW -> every stage agent: leave the six-line handoff note -> no check yet
-- ... and 112 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- i025 NEW -> showrunner: launch each reviewer as its own card, never with a wider tool list -> no check yet
+- i035 PL74 -> Open until he decides; no pictures-rounds ask exists in ops/asks.yaml yet. -> no check yet
+- ... and 104 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
