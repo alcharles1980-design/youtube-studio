@@ -41,7 +41,7 @@ if [ "$TOOL" = "Bash" ]; then
   if [ -n "$PUSHES" ]; then
     grep -Eq '(^| )(--force|--force-with-lease(=[^ ]*)?|-f|--mirror|--delete|-d)( |=|$)' <<<"$PUSHES" && block "force push, mirror push or branch deletion by push. Branches are removed by the delete-merged-branches workflow."
     grep -Eq ' \+[^ ]' <<<"$PUSHES" && block "force push (a + refspec)."
-    grep -Eq '(^| )--no-verify( |$)' <<<"$PUSHES" && block "push with --no-verify skips the pre-push test. Fix what it reports (bash scripts/repo_ci.sh --test)."
+    grep -Eq '(^| )--no-verify( |$)' <<<"$PUSHES" && block "push with --no-verify skips the pre-push checks. Fix what they report (bash scripts/repo_ci.sh --test --static)."
     grep -Eq 'git push( +-[^ ]+)* +[^ -][^ ]* +([^ ]*:)?(refs/heads/)?(main|master)( |$)' <<<"$PUSHES" && block "direct push to main. Use a branch and: bash scripts/ship.sh \"<title>\"."
     case "$(git -C "$ROOT" branch --show-current 2>/dev/null)" in main|master) grep -Eq '(^| )--dry-run( |$)' <<<"$PUSHES" || block "you are on main: a push from here goes to main. Switch to a branch and ship it (bash scripts/ship.sh)." ;; esac
   fi

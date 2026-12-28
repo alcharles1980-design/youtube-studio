@@ -28,5 +28,19 @@ ok(run('staleclaims', True) == 'stale', 'a fact review of another ledger never m
 ok(run('current', False) == 'stale', 'a failing fact review never makes the scorecard count')
 ok(run('stalescreen', True, accepted=False) == 'stale', 'without his acceptance a stale scorecard stays stale')
 ok(run('current', True, decided=()) == 'stale', 'his yes must decide the cold review (the kind at the limit)')
+# INBOX i182 (28 Dec 2026): contract_check's voice guard reads his accept through versions.round_check: a stale scorecard passes only when he accepted past the limit, on or after it
+import contract_check as cc
+def guard(accepted=True, rounds=8, date='2026-12-18', state='stale'):
+    real = versions.review_status, versions.round_check
+    versions.review_status = lambda v, k: dict(state=state, file=pathlib.Path('2026-12-18_x_draft1.md'), stamp='1', now='2', verdict=False, verdict_note='low')
+    versions.round_check = lambda v, kind: dict(ok=True, accepted=accepted, rounds=rounds, limit=7, word=(date, 'Accept'))
+    out = []
+    try: cc.check_cold_viewer(d, lambda l, m: out.append(l), 'voice')
+    finally: versions.review_status, versions.round_check = real
+    return set(out)
+for st in ('stale', 'current'):
+    ok(guard(state=st) == {'PASS'}, f'his accept past the limit passes the voice guard ({st})')
+    ok(guard(state=st, accepted=False) == {'FAIL'} and guard(state=st, rounds=7) == {'FAIL'}, f'no accept, or rounds left, still fails ({st})')
+ok(guard(date='2026-12-17') == {'FAIL'}, 'an accept older than the review does not count for a stale one')
 if fails: print('scorecard acceptance test fails:'); [print('  ' + f) for f in fails]; sys.exit(1)
 print('scorecard acceptance test: all good')

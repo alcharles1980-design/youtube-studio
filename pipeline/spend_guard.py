@@ -10,7 +10,7 @@ state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update 
   The logged spend is read by scripts/engine.py's own functions (video_spend, month_spend): one way of counting, and no environment variable or flag can point it at
   another file. The three numbers are always printed: logged for the video, logged for the month, this launch's worst case.
   REPO TEST RUNS (Albert, 24 Dec 2026, 16:42 ET: "Make test budget 20"): spend booked under TEST_LINE ('repo-checks': the suite and test-file runs of pipeline/cloud_checks.py)
-  is judged against its OWN line, ops/engine.json test_month_budget_usd ($20) a calendar month, counted as the month budget is counted, and NOT against the video budget. The run
+  is judged against its OWN line, ops/engine.json test_month_budget_usd ($30 for December 2026, Albert 26 Dec; back to $20 from January) a calendar month, counted as the month budget is counted, and NOT against the video budget. The run
   limit and the month budget hold for it as for everything else, and its spend still counts toward the month budget. The printed line names the limits that applied.
   The line belongs to what a job IS, not to the name it is booked under: only a launch of kind TEST_KIND (the check launcher's) may use the name; any other launch that
   gives the name is refused by test_run_problem(): in check() here (so in paidjob.guard, which states the kind to it), in paidjob.start and in cloud_render.video_guard. No approval lifts that refusal.

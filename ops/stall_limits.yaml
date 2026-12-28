@@ -11,7 +11,7 @@ mergeable_unknown: 15   # GitHub still "unknown" this long after the last push o
 ci_no_run: 10           # assumed: an open pull request whose head commit has no run (ship.sh waited 30 min on "run state: missing")
 process:                # a local process older than this
   ship: 45              # scripts/ship.sh header: "allow 45 minutes"
-  git_push: 5           # main chat, 23 Dec 21:46 ET: with the fast hook a push takes seconds; the old hook was seen 23-70 min
+  git_push: 5           # main chat, 23 Dec 21:46 ET; a push now runs the static checks only, about 2 min (25 Dec); the old hook was seen 23-70 min
   pre_push: 5           # the same, seen from the hook
   cloud_checks: 20      # one call returns after --wait 480 s plus launch and collect (assumed margin)
   render: 90            # longest local render about 69 min (cloud tail notes, 23 Dec)
@@ -30,20 +30,20 @@ heavy_lock: 90          # the longest heavy job (the local render, above)
 paid_lock: 20           # pipeline/paidjob.py LOCK_WAIT: after this other steps give up
 run:                    # scripts/step_beat.py run --kind: silence_s without any output, total_s altogether, retries = runs again after being stopped
   default:  {silence_s: 600, total_s: 0, retries: 0}      # assumed
-  push:     {silence_s: 300, total_s: 300, retries: 1}    # a push is safe to repeat; 5 min as process.git_push above (use the fast hook)
+  push:     {silence_s: 300, total_s: 300, retries: 1}    # a push is safe to repeat; 5 min as process.git_push above
   tests:    {silence_s: 600, total_s: 3600, retries: 0}   # assumed: the slowest single test file takes minutes
   setup:    {silence_s: 180, total_s: 480, retries: 1}    # apt / pip: the CI setup line allows each apt-get 60-180 s (tests/test_ci_timeouts.py)
   fetch:    {silence_s: 300, total_s: 1800, retries: 1}   # downloads and Hub calls: safe to repeat (assumed)
   paid:     {silence_s: 14400, total_s: 0, retries: 0}    # the client of a paid job: pass --limit <the job's own timeout in s>. 14400 = the longest job cloud_checks allows.
                                                            # The film and tail clients are silent up to 30 min today; once they print every 30 s, set 180.
 disk_warn_gb: 10        # free space on the disk of /tmp: list what is taking it (seen 23 Dec: /tmp 21 GB in 6,000+ entries)
-disk_stall_gb: 7        # under this, stalled: pre-push and heavy jobs refuse under 6 GB (diskcheck.MIN_FREE_GB)
+disk_stall_gb: 7        # under this, stalled: heavy jobs and the full repo check refuse under 6 GB (diskcheck.MIN_FREE_GB); a push needs 500 MB
 scratch_age_h: 6        # a folder changed (contents or arrival) within this is not listed (assumed: longer than any test run or review)
 scratch_list_n: 15      # how many of the largest old unused folders are listed (seen: thousands)
 load_per_cpu: 2         # the 5- and 15-minute load averages both above this times the CPU count: saturated for about 10 minutes (main chat, 23 Dec)
-# what to push with instead of a pre-push hook that runs the whole test (the ops/fast-merge hook: secret scan and static checks, about 9 s).
-# Until that branch is on main the hook lives in its worktree; drop the -c part afterwards.
-fast_push: 'git -c core.hooksPath=/home/claude/ys-fm/.githooks push -u origin <branch>'
+# what to push with: this repo's own hook, which runs the static checks only (lints and the secret scan; 25 Dec 2026). A work copy whose
+# branch does not hold that hook yet: merge main first. Never push with another branch's hook: it replaces this repo's checks.
+fast_push: 'git push -u origin <branch>'
 # these nest: hub_deadline_s + source_deadline_s + 30 s for the local sources <= check_budget_s < watch_run_s (tests/test_stall.py holds it)
 source_deadline_s: 150  # the GitHub source (and any local one) may take this long, then it is UNKNOWN; under the workflow job's 5 min (a whole run took 22 s; assumed margin)
 hub_deadline_s: 60      # the paid-jobs source, which asks Hugging Face

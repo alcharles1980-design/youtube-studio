@@ -3,7 +3,7 @@
 github.event.* (titles, bodies, branch names, commit messages), github.actor, inputs.* (archive-session did: a branch name with a quote or $( ) ran as
 shell with a write token); pass such text through env: and read it as "$VAR";  3 no workflow uses pull_request_target;  4 validate has a concurrency
 group that gives every push to main its OWN group (so GitHub never cancels or replaces a queued run on main) and cancels only older runs of the
-same branch;  5 the pre-push hook runs the repo test;  6 learn.yml can push only HEAD:refs/heads/learning/<name> with the name built in the
+same branch;  5 the pre-push hook runs the repo test's static checks;  6 learn.yml can push only HEAD:refs/heads/learning/<name> with the name built in the
 workflow from a fixed prefix and the run number, and the AI step is given no `git push`;  7 validate keeps fetch-depth: 0 (the append-only check
 needs origin/main);  8 third-party actions are listed in the output (pinning to a commit id needs the network and Albert's say)."""
 import pathlib, re, sys
@@ -71,7 +71,7 @@ old = 'SLUG=$(echo "${{ github.event.pull_request.head.ref }}" | tr \'/ \' \'--\
 if not UNTRUSTED.search(old): fails.append('selftest: the old archive-session line is not caught by the untrusted-text rule')
 
 pp = (ROOT / '.githooks/pre-push').read_text()
-if 'repo_ci.sh --test --fast' not in pp: fails.append('.githooks/pre-push does not run scripts/repo_ci.sh --test --fast, but .agent-team.yaml says it runs the repo test')
+if 'repo_ci.sh --test --static' not in pp: fails.append('.githooks/pre-push does not run scripts/repo_ci.sh --test --static, but .agent-team.yaml says it runs the static checks')
 if 'trap' not in pp or 'git worktree prune' not in pp: fails.append('.githooks/pre-push must remove its temporary work copy on every exit path (a trap) and prune stale ones')
 
 # The one required check is the job "test" (docs/SHIPPING.md). GitHub takes ANY Actions job of that name, in any workflow, as that check.

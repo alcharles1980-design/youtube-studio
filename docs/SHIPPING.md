@@ -15,6 +15,13 @@
 
 Cut off? `bash scripts/ship.sh --resume`.
 
+## At a push, and before a review (25 Dec 2026)
+Albert, 25 Dec 2026 14:29 ET: "I go with your recommendation" (`memory/DECISIONS.md`, same date).
+- A push runs the static checks only (`.githooks/pre-push`: lints and the secret scan of the pushed commit). Whatever the hook cannot do refuses the push.
+- No test runs because of a push for: a branch with no change request; a head commit marked `[skip ci]`; a change request that conflicts with main.
+- Everything is still tested before a merge: GitHub's required check `test`.
+- **Before asking for a review, run the cloud suite on the pushed commit:** `python3 pipeline/cloud_checks.py suite --commit <pushed sha>`. A hand-off carries its PASS line.
+
 ## A red main
 - The next ship stops at its start and says so. It looks at main's last FINISHED run.
 - The ship that repairs it: add `--fix-red-main "why, in words"` (written into the pull request).

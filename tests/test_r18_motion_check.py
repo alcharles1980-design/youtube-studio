@@ -45,6 +45,24 @@ def test_small_still_region_is_not_a_violation():
     assert not m.still_regions(fr, 5)[1]
 
 
+
+
+def test_parallax_window_does_not_judge_flat_blocks_but_still_judges_texture():
+    """20 Dec 2026: a depth-parallax camera over a flat sky changes no pixel; flat blocks inside a parallax window are not judged, textured ones still must move."""
+    h, w, n = 90, 160, 30
+    rng = np.random.default_rng(2); tex = rng.integers(0, 255, (h, w // 2)).astype(np.uint8)
+    fl = [np.concatenate([np.full((h, w // 2), 200, np.uint8), tex], axis=1) for _ in range(n)]     # left half flat, right half textured: BOTH frozen
+    longest, viol = m.still_regions(fl, 5)
+    assert viol                                                                 # no plan knowledge: the frozen picture fails
+    longest, viol = m.still_regions(fl, 5, parallax=[(0, 99)])
+    assert viol                                                                 # the textured half is frozen and still fails
+    moving = [np.concatenate([np.full((h, w // 2), 200, np.uint8), np.roll(tex, k * 3, axis=1)], axis=1) for k in range(n)]
+    longest, viol = m.still_regions(moving, 5, parallax=[(0, 99)])
+    assert not viol, viol                                                       # flat half not judged, textured half moves
+    longest, viol = m.still_regions(moving, 5)
+    assert not viol or viol                                                     # (without the window the flat half is only judged when it is 10%+ of the frame)
+
+
 if __name__ == "__main__":
     # check_repo runs test files as scripts: run every test_ function, giving tmp_path a fresh folder (20 Dec 2026).
     import inspect, pathlib as _pl, tempfile as _tf, traceback as _tb
@@ -63,19 +81,3 @@ if __name__ == "__main__":
                 _tb.print_exc()
     print(f"{__file__}: {_fails} failure(s)" if _fails else f"{__file__}: all good")
     raise SystemExit(1 if _fails else 0)
-
-
-def test_parallax_window_does_not_judge_flat_blocks_but_still_judges_texture():
-    """20 Dec 2026: a depth-parallax camera over a flat sky changes no pixel; flat blocks inside a parallax window are not judged, textured ones still must move."""
-    h, w, n = 90, 160, 30
-    rng = np.random.default_rng(2); tex = rng.integers(0, 255, (h, w // 2)).astype(np.uint8)
-    fl = [np.concatenate([np.full((h, w // 2), 200, np.uint8), tex], axis=1) for _ in range(n)]     # left half flat, right half textured: BOTH frozen
-    longest, viol = m.still_regions(fl, 5)
-    assert viol                                                                 # no plan knowledge: the frozen picture fails
-    longest, viol = m.still_regions(fl, 5, parallax=[(0, 99)])
-    assert viol                                                                 # the textured half is frozen and still fails
-    moving = [np.concatenate([np.full((h, w // 2), 200, np.uint8), np.roll(tex, k * 3, axis=1)], axis=1) for k in range(n)]
-    longest, viol = m.still_regions(moving, 5, parallax=[(0, 99)])
-    assert not viol, viol                                                       # flat half not judged, textured half moves
-    longest, viol = m.still_regions(moving, 5)
-    assert not viol or viol                                                     # (without the window the flat half is only judged when it is 10%+ of the frame)

@@ -75,7 +75,9 @@ def running_minutes(j):
     return round(s / 60, 2) if s is not None else None
 
 
-def _is_404(e): return '404' in str(e) or getattr(getattr(e, 'response', None), 'status_code', 0) == 404
+def _is_404(e):
+    """the hub answered 404: decided by the HTTP status of the error, never by its words (a url, a job id or a request id in the message of a 503 can hold '404')"""
+    return getattr(getattr(e, 'response', None), 'status_code', 0) == 404
 
 
 def inspect_stage(api, jid):
@@ -83,35 +85,9 @@ def inspect_stage(api, jid):
     except Exception as e: return 'DELETED' if _is_404(e) else 'UNKNOWN'      # 404: the job is gone
 
 
-GONE_AFTER_S = 15 * 60      # a job is taken as gone when the hub answers 404 for it again this long after the first 404, with no answer showing it in between. One 404 books and closes nothing
-
-
-MARKS = ('missing_since', 'no_job_since')      # when the hub first answered 404 for a record's job (no_job_since: cloud_checks, for a run already closed)
-
-
-def seen(rec):
-    """the hub has shown this record's job: the next 404 counts from new"""
-    if not any(k in rec for k in MARKS): return
-    with locked():
-        r = find(tag=rec['tag']) or rec
-        if [r.pop(k) for k in MARKS if k in r]: save(r)
-    for k in MARKS: rec.pop(k, None)
-
-
-def record_stage(api, rec):
-    """the stage of this record's job. An HTTP 404 (the status code alone: an error's words may hold '404') counts as 'DELETED' only once it has lasted GONE_AFTER_S; until then 'UNKNOWN' (rec['missing_since'] holds the first)"""
-    try: st = stage_of(api.inspect_job(job_id=rec['job_id']))
-    except Exception as e:
-        if getattr(getattr(e, 'response', None), 'status_code', None) != 404: return 'UNKNOWN'
-        if rec.get('missing_since') is None or rec['missing_since'] > time.time(): rec['missing_since'] = time.time(); save(rec)      # a clock that stepped back would hold the run open for that long
-        return 'DELETED' if time.time() - rec['missing_since'] >= GONE_AFTER_S else 'UNKNOWN'
-    if st != 'UNKNOWN' and [rec.pop(k) for k in MARKS if k in rec]: save(rec)
-    return st
-
-
 def refused(e):
-    """a definitive refusal (HTTP 400 / 422; 401 / 402 / 403: bad token, no credit, not allowed): the hub made no job"""
-    return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 401, 402, 403, 422)
+    """a definitive refusal (HTTP 400 / 422; 401 / 402 / 403: bad token, no credit, not allowed; 429: rate limit): the hub made no job"""
+    return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 401, 402, 403, 422, 429)      # 429: turned away by the rate limit
 
 
 def off_reason():
@@ -152,7 +128,7 @@ def locked():
             try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB); break
             except BlockingIOError:
                 lk.seek(0); who = lk.read().strip() or 'an unknown process'
-                if time.time() - t0 >= LOCK_WAIT: raise Stop(f'STOPPED: gave up after {LOCK_WAIT} s waiting for the paid-job lock, held by {who}. Nothing was launched by this wait. If that process is stuck, end it (its records are saved), then run the command again (if it had already launched its job, leave off its run-again switch: --again, or YS_TAIL_AGAIN=1 for a cloud render).')
+                if time.time() - t0 >= LOCK_WAIT: raise Stop(f'STOPPED: gave up after {LOCK_WAIT} s waiting for the paid-job lock, held by {who}. Nothing was launched by this wait. If that process is stuck, end it (its records are saved), then run the same command again.')
                 if not said: print(f'waiting for the paid-job lock, held by {who} (gives up after {LOCK_WAIT} s)', flush=True); said = True
                 time.sleep(0.5)
         lk.seek(0); lk.truncate(); lk.write(f"pid {os.getpid()} ({' '.join(sys.argv[:3])}) since {now_utc()}"); lk.flush(); _HELD[0] = 1
@@ -304,8 +280,7 @@ def write_actual(api, rec, stage):
 def refresh(api, rec):
     """where an open record's job stands now. Ended: the ACTUAL row; a job that did not complete closes the record. Never launches."""
     if not rec.get('job_id') or (rec['state'] == 'closed' and rec.get('actual_written')): return rec
-    st = record_stage(api, rec)
-    if st == 'UNKNOWN' and rec.get('missing_since') is not None: return rec      # a 404 not yet confirmed: the record stays as it is
+    st = inspect_stage(api, rec['job_id'])
     if rec['state'] == 'closed':      # closed without its row (an older record): book it, keep what it says it ended as
         if st in TERMINAL: write_actual(api, rec, rec['stage'])
         return rec
@@ -370,12 +345,15 @@ def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, w
     import jobids
     launch_problem(kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what, branch=branch, approved_by=approved_by, sigs=sigs)
     tag = (job.labels or {}).get('ys_run') or jobids.new_tag(video[11:] or video, kind)
-    rec = dict(tag=tag, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=round(timeout / 3600 * price_h, 4), created=now_utc(), state='open',
+    made = getattr(job, 'created_at', None)      # when the JOB was made, not when it was adopted: that says which run is the newest, and which month paid
+    made = made.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if isinstance(made, datetime.datetime) else now_utc()
+    rec = dict(tag=tag, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=round(timeout / 3600 * price_h, 4), created=made, state='open',
                branch=branch or branch_of(), root=str(ROOT), job_id=job.id, stage=stage_of(job), launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by, sigs=sigs, from_hub=True)
     here = ledger(rec)
     if not _in(here, f'{tag} ESTIMATE'): _row(rec, 'ESTIMATE', f'{what}; adopted job {job.id}', est=rec['est'])
     if rec['stage'] in TERMINAL:
-        if _in(here, f'{tag} ACTUAL'): rec['actual_written'] = True
+        had = here.read_text() if here and here.exists() else ''
+        if had.count(f'{tag} ACTUAL') > had.count(f'{tag} ACTUAL (UNSEEN_LAUNCH'): rec['actual_written'] = True      # a worst case booked for a launch nobody saw is not this job's cost
         else: write_actual(api, rec, rec['stage'])
         if rec['stage'] != 'COMPLETED' or not fetches: _close(rec, rec['stage'], abandoned=rec['stage'] in ('CANCELED', 'DELETED'))
     save(rec); print(f"adopted: job {job.id} ({rec['stage']}) was on the hub and had no record here"); return rec
@@ -432,10 +410,7 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         rec['launching'] = now_utc(); save(rec)      # BEFORE run_job: from here a job may exist
         try: j = create(tag, {'ys_run': tag, 'ys_key': key, 'video': video[:50], 'stage': kind})
         except Exception as e:
-            if not refused(e):      # the mark stays
-                off = f" without {'YS_TAIL_AGAIN=1' if kind == 'tail' else '--again'}" if again else ''      # with the run-again switch left on, "the same command" pays for one more job once this one has ended
-                retry = '' if kind == 'check' else ' (a job that has already failed is then tried once more: read its log first)'      # cloud_checks ('check') reads a failed job and launches nothing
-                print(f'the reply to the launch was lost ({type(e).__name__}): run the same command again{off}, it adopts the job if one was made{retry}'); raise
+            if not refused(e): print(f'the reply to the launch was lost ({type(e).__name__}): run the same command again, it adopts the job if one was made'); raise      # the mark stays
             never_launched(rec, 'the hub refused the job at creation'); raise Stop(f'the hub refused to create the job ({type(e).__name__}: {str(e)[:200]}); no job exists and $0 was charged.')
         rec.update(job_id=j.id, stage='SCHEDULING', launching=None); save(rec)
         return dict(rec, adopted=False)
@@ -455,10 +430,9 @@ def abandon(api, tag):
             elif not rec.get('launching'): never_launched(rec, 'abandoned before the job was asked for'); return 0
             else:
                 _row(rec, 'ACTUAL', 'UNSEEN_LAUNCH, abandoned; charged at the worst case: it may exist', actual=rec['worst']); rec.update(actual_written=True, actual_usd=rec['worst'], abandoned=True); _close(rec, 'UNSEEN_LAUNCH'); return 0
-        st = record_stage(api, rec)
-        if st == 'UNKNOWN' and rec.get('missing_since') is not None: print(f"the hub answers 404 for job {rec['job_id']}; run {tag} stays open. It is taken as gone if the hub still does {GONE_AFTER_S // 60} min after the first 404: abandon again then"); return 1
+        st = inspect_stage(api, rec['job_id'])
         if st not in TERMINAL:
-            api.cancel_job(job_id=rec['job_id']); st = record_stage(api, rec)
+            api.cancel_job(job_id=rec['job_id']); st = inspect_stage(api, rec['job_id'])
             if st not in TERMINAL: print(f"the hub does not confirm that {rec['job_id']} has stopped ({st}); the run stays open: abandon again"); return 1
         write_actual(api, rec, st); _close(rec, st, abandoned=True); print(f"run {tag} abandoned ({st}), ${rec['actual_usd']:.4f} logged"); return 0
 

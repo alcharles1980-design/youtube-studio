@@ -1,35 +1,52 @@
 #!/usr/bin/env bash
-# Git pre-push: for every tool and every person. Blocks pushes to main/master, then runs the repo's own test (and, when hooks/scripts
-# changed, the guardrail self-tests). A hook is a local guard: `git push --no-verify` skips it, so CI and scripts/ship.sh are the real gate.
+# Git pre-push: for every tool and every person. Blocks pushes to main/master, then runs the STATIC checks of the repo's own test (every lint and
+# the secret scan of the pushed commit; no test file is run). The test files and the guardrail self-tests run on GitHub, in the jobs "shard (n)"
+# and "hooks", both needed by the check "test" that main requires, so nothing merges without them. A hook is a local guard: `git push --no-verify` skips it, so CI and scripts/ship.sh are the real gate.
 # Per-repo opt-out for repos that deploy from main (e.g. AQA's sweep):  git config agentteam.allowMainPush true   (each use prints a loud line)
 # Also refused (22 Dec 2026): any push to a branch whose pull request has auto-merge on (scripts/ship.sh records AUTO=1 in
 # <git common dir>/ship-state-<branch>), except the ship's own tested commit: GitHub would merge the new commit on green, unreviewed.
 # Other switch: AGENT_TEAM_PREPUSH_TESTED=<commit> (set only by scripts/ship.sh, which has just passed its preflight, lints included, on
-# that exact commit, and merges it only when GitHub has run every test green on it; 22 Dec 2026, docs/SHIPPING.md) skips the repo test and
-# the guardrail self-tests for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
+# that exact commit, and merges it only when GitHub has run every test green on it; 22 Dec 2026, docs/SHIPPING.md) skips the static checks
+# for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
+# FAILS CLOSED (25 Dec 2026, review of the fast push: a disk too full for the clean copy let a commit holding a key go out, because
+# this folder was checked in its place): whatever this hook cannot do (read the refs, make the clean copy, run a check) refuses the push.
+# The working folder is never checked in place of the pushed commit. Every row of that table: tests/test_push_fast.py.
+# NEED_MB: free space wanted on the disk of the temporary folder before a clean copy is made. One run used 104 MB at its peak there (measured
+# 25 Dec 2026; the copy alone is 102 MB of tracked files); 500 MB leaves room for pushes side by side and for the repo to grow. The 6 GB floor
+# of the full repo check and the heavy jobs (diskcheck.MIN_FREE_GB) is for test files, which no longer run here.
+NEED_MB=500
+refuse() { echo "pre-push: REFUSED: $1. Nothing was pushed." >&2; exit 1; }      # ONE line: step_done.sh shows only the last lines
 ALLOW_MAIN=$(git config --get agentteam.allowMainPush || echo false)
 [ -f scripts/adapter.py ] && [ "$(python3 scripts/adapter.py get allow_main_push 2>/dev/null)" = "true" ] && ALLOW_MAIN=true
-PUSHED_REFS=$(mktemp); cat > "$PUSHED_REFS"
-LOG=$(mktemp); CLEANS=""
+# The ref lines are kept in memory: a list kept in a temporary file came out empty on a full disk, and an empty list checks nothing.
+mapfile -t REFS || refuse "the list of refs to push could not be read"
+LOG=""; CLEANS=""
 # Every exit path, an interrupt included, removes the temporary work copies it made (15 Dec 2026: an interrupted push left a 73 MB one).
-cleanup() { local c; for c in $CLEANS; do git worktree remove --force "$c/clean" >/dev/null 2>&1; rm -rf "$c"; done; rm -f "$PUSHED_REFS"; [ "${PUSH_OK:-0}" = 1 ] && rm -f "$LOG"; return 0; }
+cleanup() { local c; for c in $CLEANS; do git worktree remove --force "$c/clean" >/dev/null 2>&1; rm -rf "$c"; done; [ "${PUSH_OK:-0}" = 1 ] && [ -n "$LOG" ] && rm -f "$LOG"; return 0; }
 trap cleanup EXIT; trap 'exit 130' INT TERM HUP
+LOG=$(mktemp) && [ -n "$LOG" ] || refuse "no temporary file could be made (disk full, or ${TMPDIR:-/tmp} missing or not writable)"
 git worktree prune >/dev/null 2>&1
-COMMONDIR=$(git rev-parse --git-common-dir)
-# Read TWICE: at once, and again just before the push goes out, because the repo test takes about a minute and a ship may switch auto-merge on in it.
+COMMONDIR=$(git rev-parse --git-common-dir) && [ -n "$COMMONDIR" ] || refuse "git could not name its common directory, so the auto-merge record cannot be read"
+# split_ref <line> -> local_ref local_sha remote_ref remote_sha (a ref name holds no space)
+split_ref() { read -r local_ref local_sha remote_ref remote_sha <<<"$1"; [ -n "$remote_sha" ] || refuse "a line of the refs to push could not be read"; }
+# Read TWICE: at once, and again just before the push goes out, because the checks take a minute or two and a ship may switch auto-merge on in it.
 armed_refusal() {
-  local local_ref local_sha remote_ref remote_sha b rec
-  while read -r local_ref local_sha remote_ref remote_sha; do
+  local local_ref local_sha remote_ref remote_sha line b rec auto
+  for line in "${REFS[@]}"; do
+    split_ref "$line"
     case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac      # a branch delete merges nothing
-    b=${remote_ref#refs/heads/}; rec="$COMMONDIR/ship-state-$(echo "$b" | tr '/ ' '--')"
-    if [ "$(sed -n 's/^AUTO=//p' "$rec" 2>/dev/null | tail -n 1)" = 1 ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" != "$local_sha" ]; then
+    b=${remote_ref#refs/heads/}; rec="$COMMONDIR/ship-state-${b//[\/ ]/-}"
+    [ -e "$rec" ] || continue
+    [ -f "$rec" ] && auto=$(sed -n 's/^AUTO=//p' "$rec") || refuse "the ship record $rec could not be read, so auto-merge may be on"
+    if [ "${auto##*$'\n'}" = 1 ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" != "$local_sha" ]; then
       # ONE line: scripts/step_done.sh shows only the last lines of a refused push
       echo "pre-push: REFUSED: auto-merge is on for PR $(sed -n 's/^PR=//p' "$rec" | tail -n 1) ($b); GitHub would merge this unreviewed push. First: bash scripts/ship.sh --disarm (on $b), or --resume" >&2; exit 1
     fi
-  done < "$PUSHED_REFS"
+  done
 }
 armed_refusal
-while read -r local_ref local_sha remote_ref remote_sha; do
+for line in "${REFS[@]}"; do
+  split_ref "$line"
   if [ "$ALLOW_MAIN" = "true" ]; then
     case "$remote_ref" in refs/heads/main|refs/heads/master) echo "pre-push: !!! the main-push block is OFF here (agentteam.allowMainPush / allow_main_push): pushing to ${remote_ref#refs/heads/} !!!" >&2 ;; esac
     continue
@@ -38,55 +55,45 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     refs/heads/main|refs/heads/master)
       echo "pre-push: direct push to ${remote_ref#refs/heads/} is blocked. Push a branch and ship it: bash scripts/ship.sh \"<title>\"."; exit 1 ;;
   esac
-done < "$PUSHED_REFS"
-# What the push carries decides how much to run: the repo's own FAST test (tests/check_repo.py --fast: it skips the slow files named in
-# tests/slow_tests.txt and says which) on every push, and the guardrail self-tests (about 45-90 s) when the push touches a hook, a script,
-# the settings or the self-test itself. The check on GitHub and scripts/ship.sh run everything. Output goes to a per-run log in /tmp (its
-# name and the last lines are shown when something fails).
-# Git hands a hook its own GIT_DIR (an absolute path when the push comes from a linked worktree). The self-tests make
-# scratch repositories; with that variable set, their "git init", "git config" and "git commit" land in THIS repository
-# (14 Dec 2026: a push from a worktree set core.bare=true here and put test commits on the branch). Clear them first.
-HOOKS_TOUCHED=0; NOT_FROM_SHIP=0
-while read -r local_ref local_sha remote_ref remote_sha; do
-  case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac     # a branch delete carries no code
-  [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ] || NOT_FROM_SHIP=1
-  if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
-    RANGE="$(git merge-base "$local_sha" origin/main 2>/dev/null || echo)"; [ -n "$RANGE" ] && RANGE="$RANGE..$local_sha"
-  else RANGE="$remote_sha..$local_sha"; fi
-  if [ -z "$RANGE" ] || ! CH=$(git diff --name-only "$RANGE" 2>/dev/null); then HOOKS_TOUCHED=1; continue; fi   # cannot tell: run everything
-  echo "$CH" | grep -Eq '^(\.githooks/|\.claude/hooks/|\.claude/settings\.json|scripts/[^/]*\.sh$|tests/test_hooks\.sh|\.github/workflows/)' && HOOKS_TOUCHED=1
-done < "$PUSHED_REFS"
+done
+# Git hands a hook its own GIT_DIR (an absolute path when the push comes from a linked worktree). A check that makes a scratch repository would
+# then write into THIS one (14 Dec 2026: a push from a worktree set core.bare=true here and put test commits on the branch). Clear them first.
 fail() { echo "pre-push: $1 FAILED. Last lines (full output: $LOG):"; tail -n 15 "$LOG"; echo "pre-push: fix it, or see the whole run with:  $2"; exit 1; }
 # The repo test runs on a CLEAN COPY of each commit being pushed (a detached worktree), not on this folder: an edited, untracked or
-# ignored file here must not make a red commit look green (14 Dec 2026: twelve red commits were catchable locally).
-repo_test_on() {  # repo_test_on <sha or "">: "" = this folder (the fallback when the commit cannot be checked out)
-  if [ -n "$1" ]; then
-    local D; D=$(mktemp -d); CLEANS="$CLEANS $D"
-    if git worktree add -q --detach "$D/clean" "$1" >>"$LOG" 2>&1; then
-      ( cd "$D/clean" && unset $(git rev-parse --local-env-vars 2>/dev/null); bash scripts/repo_ci.sh --test --fast ) >>"$LOG" 2>&1; local rc=$?
-      git worktree remove --force "$D/clean" >/dev/null 2>&1; rm -rf "$D"; return $rc
-    fi
-  fi
-  ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash scripts/repo_ci.sh --test --fast ) >>"$LOG" 2>&1
+# ignored file here must not make a red commit look green (14 Dec 2026: twelve red commits were catchable locally). The commit's own
+# scripts/repo_ci.sh and .agent-team.yaml judge it; a commit without them is refused, whatever this folder holds.
+disk_floor() {
+  local d free
+  for d in "${TMPDIR:-/tmp}" /tmp; do      # the clean copy goes to TMPDIR; some lints write to /tmp
+    free=$(df -Pk "$d" 2>/dev/null | awk 'NR==2 {print int($4/1024)}')
+    case "$free" in ''|*[!0-9]*) refuse "the free space on the disk of $d could not be read (df)" ;; esac
+    [ "$free" -ge "$NEED_MB" ] || refuse "only $free MB free on the disk of $d and the static checks need $NEED_MB MB; free some space and push again"
+  done
 }
-if [ -f scripts/repo_ci.sh ] && [ -f .agent-team.yaml ]; then
-  echo "pre-push: running the fast repo test on a clean copy of what is pushed (about a minute)" >&2
-  TESTED=""
-  while read -r local_ref local_sha remote_ref remote_sha; do
-    case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
-    case " $TESTED " in *" $local_sha "*) continue ;; esac
-    TESTED="$TESTED $local_sha"
-    git cat-file -e "$local_sha^{commit}" 2>/dev/null || local_sha=""
-    if [ -n "$local_sha" ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
-      echo "pre-push: !!! repo test SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge !!!" >&2; continue
-    fi
-    repo_test_on "$local_sha" || fail "the repo test (on a clean copy of ${local_sha:-this folder})" "bash scripts/repo_ci.sh --test   (after: git stash -u, or in a fresh clone, to see what CI sees)"
-  done < "$PUSHED_REFS"
-fi
-if [ -f tests/test_hooks.sh ] && [ "$HOOKS_TOUCHED" = 1 ] && [ "$NOT_FROM_SHIP" = 1 ]; then
-  echo "pre-push: hooks, scripts or settings changed: running the guardrail self-tests (about 65 s)" >&2
-  ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash tests/test_hooks.sh ) >>"$LOG" 2>&1 || fail "the guardrail self-tests" "bash tests/test_hooks.sh"
-fi
+repo_test_on() {  # repo_test_on <sha>: returns the checks' own status; anything that stops them from running refuses here
+  local D VARS
+  disk_floor
+  VARS=$(git rev-parse --local-env-vars) && [ -n "$VARS" ] || refuse "git could not list the variables a check must not inherit"
+  D=$(mktemp -d) && [ -d "$D" ] || refuse "no temporary folder could be made for the clean copy (disk full, or ${TMPDIR:-/tmp} missing)"
+  CLEANS="$CLEANS $D"
+  # sparse checkout off: this folder's setting would be copied, and a file left out of the clean copy is never scanned
+  git -c core.sparseCheckout=false worktree add -q --detach "$D/clean" "$1" >>"$LOG" 2>&1 || refuse "commit ${1:0:12} could not be checked out into a clean copy (disk full, $D too small, or a git error): $(grep . "$LOG" | tail -n 1)"
+  ( cd "$D/clean" && unset $VARS && bash scripts/repo_ci.sh --test --static ) >>"$LOG" 2>&1; local rc=$?
+  git worktree remove --force "$D/clean" >/dev/null 2>&1; rm -rf "$D"; return $rc
+}
+TESTED=""
+for line in "${REFS[@]}"; do
+  split_ref "$line"
+  case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
+  case " $TESTED " in *" $local_sha "*) continue ;; esac
+  TESTED="$TESTED $local_sha"
+  git cat-file -e "$local_sha^{commit}" 2>/dev/null || refuse "$local_sha is not a commit this clone can read, so it cannot be checked"
+  if [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
+    echo "pre-push: !!! repo test SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge !!!" >&2; continue
+  fi
+  echo "pre-push: running the static checks of the repo test on a clean copy of ${local_sha:0:12} (the test files run on GitHub)" >&2
+  repo_test_on "$local_sha" || fail "the repo test (on a clean copy of $local_sha)" "bash scripts/repo_ci.sh --test --static   (after: git stash -u, or in a fresh clone, to see what CI sees)"
+done
 armed_refusal
 PUSH_OK=1
 exit 0
