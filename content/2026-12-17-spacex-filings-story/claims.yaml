@@ -479,7 +479,7 @@ claims:
   note: The ~$75bn in the press is this base deal. With the underwriters' extra shares (c37) the raise was about $86.25bn gross (c62, ours). Both reports were "right"; say which one.
 - id: c37
   fact: The IPO closed on 15 June 2026 with 638,888,888 shares at 135 dollars, including all 83,333,333 extra shares the underwriters had the option to buy.
-  says: ["Days after publishing that prospectus, SpaceX had sold a slice of itself to outside investors"]
+  says: ["Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors"]
   used_in: [script]
   value: 638888888
   unit: shares
@@ -644,7 +644,7 @@ claims:
   note: 'Next sentence: "SpaceX will continue to focus on executing its stand-alone strategy and mission." Say no more than this: no reasons beyond "price and other terms" (N2).'
 - id: c50
   fact: On 1 Dec 2026 SpaceX signed a master lease with an Apollo-managed entity for GPU pods and related equipment, up to about 51.3 billion dollars of purchases, roughly five-year terms, about 8.28% weighted-average rate.
-  says: ["has agreed to buy up to about 51.3 billion dollars of AI equipment, and SpaceX will rent it over about five years"]
+  says: ["has agreed to buy up to about 51.3 billion dollars of AI equipment", "SpaceX will rent it over about five years"]
   used_in: [script]
   value: 51300000000
   unit: USD
@@ -659,7 +659,7 @@ claims:
 # ---------------------------------------------------------------- 7. Present day: the third quarter of 2026 (results release 20 Oct 2026 and 10-Q 22 Oct 2026)
 - id: c51
   fact: Q3 2026 revenue 14.575bn dollars, up 161% from 5.576bn a year earlier.
-  says: ["That was more than the 14.6 billion dollars its customers paid it"]
+  says: ["That was more than its 14.6 billion dollars of sales"]
   used_in: [script]
   value: 14575000000
   unit: USD
@@ -926,7 +926,7 @@ claims:
   stale_after: '2027-01-15'
 - id: c72
   fact: OURS - AI's share of Q3 2026 capital spending = 16,444 / 19,593 = 84%.
-  says: ["Most of what it is building is for AI", "The biggest bill, though, is for AI"]
+  says: ["Most of what it is building is for AI", "The biggest bill, though, is for AI", "AI took most of the building money"]
   used_in: [script]
   kind: own
   calc: c70 / c71
@@ -1176,7 +1176,7 @@ claims:
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
 - id: c92
   fact: Terafab - SpaceX chip plant in Grimes County, Texas; first phase a capital investment of more than 16.8 billion dollars and 3,000 new jobs; 100-million-square-foot facility; 30 million dollar Texas Enterprise Fund grant (announced 6 Aug 2026).
-  says: ["Texas put its first phase at more than 16.8 billion dollars"]
+  says: ["whose first phase Texas put at more than 16.8 billion dollars"]
   used_in: [script]
   value: 16800000000
   unit: USD
@@ -1915,7 +1915,7 @@ claims:
   note: "Screen wording that matches the filing: \"a fund managed by an Apollo affiliate\" or \"an Apollo-managed entity\". Do not say \"Apollo lent\" or \"Apollo bought the chips\": the lessor buys the equipment and leases it to SpaceX (finance lease). \"Since then\" in the script (draft 3r) follows \"by the end of September 2026\": the commitment letter came on 26 Oct 2026 (same 8-K, \"As previously announced on October 26, 2026\") and the Master Lease on 1 Dec 2026, both after 30 Sep 2026. Draft 3x \"the investment firm Apollo Global Management\": \"investment firm\" is our plain word for Apollo's own description, \"a high-growth, global alternative asset manager and a retirement services provider\" (row c171, Apollo 10-K for 2025). The SpaceX filings themselves only name it. Draft 3y \"an Apollo-linked investor is buying the equipment\": holds - the 8-K of 4 Dec says the Lessor is \"an entity managed by an affiliate of Apollo Global Management, Inc.\" and \"will acquire and lease to the Company\" the equipment (c50); the 26 Oct 8-K says \"an entity managed by Apollo Global Management, Inc.\". \"linked\" keeps that scope (managed by, not Apollo itself); never \"Apollo is buying\"."
 - id: c148
   fact: Terafab - SpaceX announced a collaboration with Tesla in March 2026 (a general framework agreed), aiming long term at one terawatt of compute hardware a year; Intel joined in April 2026. Specific projects, timelines and spending are still to be negotiated (not yet determined).
-  says: ["Terafab is a chip project with Tesla and Intel"]
+  says: ["Terafab, a chip project with Tesla and Intel"]
   used_in: [script]
   as_of: '2026-06-11'
   source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Prospectus Summary, Our Leading Capabilities, AI Compute Infrastructure (the quote) and Our AI Compute Infrastructure Advantage and Growth Strategy (the dates, in the note)
@@ -2115,7 +2115,7 @@ claims:
   note: 'OUR READING, not the filing''s words (scriptwriter handoff 44, line 3). The 0.67 is the 10-Q''s "Approximately 67% is expected to be recognized within one year" (c83 quote). Caveats: four times the Q3 rate is a size yardstick, not a forecast of next year''s sales; part of the backlog is deferred revenue already paid or billed (17.52bn, c83). "Much of" holds on either reading (42.2bn of about 58bn). Never in quotation marks.'
 - id: c163
   fact: OUR READING - because SpaceX leases the AI equipment (c50) rather than buying it, less leaves the cash pile at once - an initial rent of 15% of each tranche (about 7.7bn of 51.3bn if all is bought), then quarterly rent over about five years.
-  says: ["Not all of the next machines will be paid for up front"]
+  says: ["rather than pay for it all at once"]
   used_in: [script]
   as_of: '2026-12-01'
   source: SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03

@@ -1,5 +1,5 @@
 {
- "script": "draft 5c, 28 Dec 2026",
+ "script": "draft 5d, 28 Dec 2026",
  "how": "Direction for the voice step (V5_NOTES point 12), one entry a paragraph (p as in lines.json and V5_LOOK.md), one a sentence (s as in lines.json). Never spoken, never in script.md. pace: 1.0 = the normal reading speed, below 1 slower. pause_after_s: the silence after the sentence. All are our proposals for the takes, not measured; the ear and pipeline/qa/monotony_gate.py decide. p6 to p9 follow the voice sample made the same night; where they differ, the sample wins. Nothing here may break a passage into separately read sentences (R13, V13).",
  "paragraphs": [
   {
@@ -17,7 +17,7 @@
     },
     {
      "s": 1,
-     "text": "That was more than the 14.6 billion dollars its customers paid it, so the difference had to come from somewhere else.",
+     "text": "That was more than its 14.6 billion dollars of sales, so some of the money had to come from somewhere else.",
      "tone": "level, then a dip on \"somewhere else\"",
      "pace": 0.98,
      "pause_after_s": 0.7
@@ -808,7 +808,7 @@
    "sentences": [
     {
      "s": 0,
-     "text": "Days after publishing that prospectus, SpaceX had sold a slice of itself to outside investors.",
+     "text": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
      "tone": "excited",
      "pace": 1.05,
      "pause_after_s": 0.35
@@ -1089,8 +1089,8 @@
    "sentences": [
     {
      "s": 0,
-     "text": "The pile, as we read it, covered the difference.",
-     "tone": "low",
+     "text": "All the while, the pile was shrinking.",
+     "tone": "low, short",
      "pace": 0.94,
      "pause_after_s": 0.35
     },
@@ -1132,8 +1132,8 @@
     },
     {
      "s": 3,
-     "text": "On our reading, AI is where most of the pile is going.",
-     "tone": "certain; \"on our reading\" light and quick",
+     "text": "AI took most of the building money.",
+     "tone": "flat, certain",
      "pace": 0.94,
      "pause_after_s": 0.6
     }
@@ -1183,7 +1183,7 @@
    "sentences": [
     {
      "s": 0,
-     "text": "There is work lined up, though, which SpaceX calls its backlog.",
+     "text": "But there is work lined up, which SpaceX calls its backlog.",
      "tone": "brighter",
      "pace": 1.04,
      "pause_after_s": 0.3
@@ -1255,7 +1255,7 @@
    "sentences": [
     {
      "s": 0,
-     "text": "Huge plans are riding on it, though.",
+     "text": "Huge plans are riding on it.",
      "tone": "wide, imagining",
      "pace": 0.96,
      "pause_after_s": 0.35
@@ -1301,20 +1301,20 @@
      "text": "SpaceX's computing capacity nearly tripled in a year, to 1.7 gigawatts by September 2026.",
      "tone": "surprised",
      "pace": 1.03,
-     "pause_after_s": 0.5
+     "pause_after_s": 0.55
     },
     {
      "s": 3,
-     "text": "Not all of the next machines will be paid for up front.",
-     "tone": "low, a hint",
-     "pace": 0.97,
-     "pause_after_s": 0.3
+     "text": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment.",
+     "tone": "careful with the names",
+     "pace": 1.02,
+     "pause_after_s": 0.35
     },
     {
      "s": 4,
-     "text": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment, and SpaceX will rent it over about five years.",
-     "tone": "careful with the names",
-     "pace": 1.02,
+     "text": "SpaceX will rent it over about five years, rather than pay for it all at once.",
+     "tone": "practical, lighter",
+     "pace": 1.05,
      "pause_after_s": 0.6
     },
     {
@@ -1326,35 +1326,28 @@
     },
     {
      "s": 6,
-     "text": "Terafab is a chip project with Tesla and Intel.",
-     "tone": "plain",
-     "pace": 1.03,
-     "pause_after_s": 0.25
+     "text": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars.",
+     "tone": "plain, moving",
+     "pace": 1.04,
+     "pause_after_s": 0.35
     },
     {
      "s": 7,
-     "text": "Texas put its first phase at more than 16.8 billion dollars, and Musk called it \"the most epic chip-building effort\".",
-     "tone": "big; Musk's words with relish",
-     "pace": 1.0,
-     "pause_after_s": 0.4
-    },
-    {
-     "s": 8,
-     "text": "SpaceX's own prospectus had warned that it might not succeed.",
-     "tone": "dry, a step down",
-     "pace": 0.94,
+     "text": "Musk called it \"the most epic chip-building effort\", but SpaceX's own prospectus had warned that it might not succeed.",
+     "tone": "Musk's words with relish, then a dry step down",
+     "pace": 0.99,
      "pause_after_s": 0.6
     },
     {
-     "s": 9,
-     "text": "Further off, SpaceX wants to put AI computers in orbit.",
+     "s": 8,
+     "text": "The other is to put AI computers in orbit.",
      "tone": "dreamy",
      "pace": 0.95,
      "pause_after_s": 0.3
     },
     {
-     "s": 10,
-     "text": "In its own words, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
+     "s": 9,
+     "text": "In SpaceX's words, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
      "tone": "the quote: formal, slower",
      "pace": 0.96,
      "pause_after_s": 0.7
@@ -1621,7 +1614,7 @@
     },
     {
      "s": 6,
-     "text": "On our reading of the figures, the share sale's cash is paying the difference.",
+     "text": "On our reading of the figures, that new money is paying the difference.",
      "tone": "quiet, certain",
      "pace": 0.94,
      "pause_after_s": 0.8
