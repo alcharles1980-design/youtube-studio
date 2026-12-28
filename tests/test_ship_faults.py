@@ -128,6 +128,7 @@ r = commit('fix\n\nFixes: rep1:R9'); check('a finding that no saved report holds
 r = commit('fix\n\nfixes: nope:R1'); check('the key in any case', r.returncode != 0, r.stderr)
 r = commit('fix\n\nFixes: rep1:R1, R9'); check('one bad id among good ones is refused', r.returncode != 0 and 'R9' in r.stderr, r.stderr)
 r = commit('fix\n\nFixes: rep1:R1 rep1:F2, rep1#3'); check('saved findings, named with their report, are accepted', r.returncode == 0, r.stderr)
+r = commit('above\n\n---\n\nbelow\n\nFixes: R1'); check('a --- line above the trailers hides nothing', r.returncode != 0, r.stderr)
 r = commit('text that says Fixes: R1 in the body\n\nmore'); check('a mention outside the trailers is no trailer', r.returncode == 0, r.stderr)
 b.put('docs/reviews/rep1.md', 'changed\n'); r = commit('fix\n\nFixes: rep1:R1'); check('a report changed since it was saved does not count', r.returncode != 0, r.stderr)
 b.done()

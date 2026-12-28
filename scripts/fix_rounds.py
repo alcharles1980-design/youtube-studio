@@ -205,7 +205,7 @@ def trailers(sha, key):
 def message_problems(message):
     """-> what is wrong with the "Fixes:" trailers of a commit message that is not made yet (.githooks/commit-msg): the same ids `check` would
     refuse at ship time, when the pushed commit can no longer be corrected."""
-    r = subprocess.run(['git', 'interpret-trailers', '--parse', '--unfold'], input=message, cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(['git', 'interpret-trailers', '--parse', '--unfold', '--no-divider'], input=message, cwd=ROOT, capture_output=True, text=True)
     if r.returncode: raise Bad(f'git interpret-trailers failed: {r.stderr.strip()[:200]}')
     ids = [v for l in r.stdout.splitlines() if l.lower().startswith('fixes:') for v in re.split(r'[,\s]+', l.split(':', 1)[1]) if v]
     if not ids: return []
