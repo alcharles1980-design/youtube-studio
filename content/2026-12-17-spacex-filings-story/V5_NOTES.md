@@ -36,3 +36,9 @@ The motion that "distorts every image, almost gives it kind of double vision fee
 
 ## Derived
 13. Script: the `humanizer` skill as a strict copyedit before the fact check. Animation: `channel/ANIMATION_IDEAS.md`, two or three techniques tried in the look sample.
+
+## Albert, 27 Dec 2026 23:05 ET (verbatim)
+"Again, I want a more realistic video and not cartoony, and I want it to be completely use of different images as unique, and no going back to reusing the same setting and style of image and completely using different, so we always keep the user engaged."
+
+## Derived
+14. Every image is unique: none used twice, none a near copy of another. Every setting belongs to ONE passage of the video and never comes back later. Neighbouring passages differ in setting, framing, light and kind of picture. Realistic throughout; no cartoon look, also for the portraits of real people (realistic painted style, clearly art, never passed off as a photo). Measured with shot_kind.py labels plus a near-duplicate check over all pictures, before he sees a cut. The toy rocket: never the same picture twice.
