@@ -19,6 +19,10 @@ F._FF[:] = [PINS['ffmpeg_version'] + ' (stubbed by the test)']; F._X264[:] = [PI
 
 ROWS = []
 VT = [0.0]; SLEPT = []      # a virtual clock: nothing in a test really sleeps, and the sleeps are counted
+class Http404(Exception):      # what the hub raises for a job it no longer has: decided by the status code, never by the words
+    response = types.SimpleNamespace(status_code=404)
+
+
 def _vsleep(s): SLEPT.append(s); VT[0] += s
 C._sleep = _vsleep; C._clock = lambda: VT[0]
 C.cost_row = lambda what, est=None, actual=None, branch=None, tooling=False, costs=None: ROWS.append(dict(what=what, est=est, actual=actual, tooling=tooling))
@@ -184,7 +188,7 @@ def test_env_mismatch_is_not_cached_and_counts_as_a_failure():
 
 def test_unknown_stage_and_not_found_never_close_the_run_only_abandon_does():
     class A(FakeApi):
-        def inspect_job(self, *, job_id): raise RuntimeError('404 not found')
+        def inspect_job(self, *, job_id): raise Http404('404 not found')
     ROWS.clear(); w, v = make_page(); api = A('PAUSING'); _start(w, v, api, n=1)
     for _ in range(3):
         with Patched((C, 'wait_for', lambda *a, **k: False)): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 3

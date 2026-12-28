@@ -708,7 +708,7 @@ def _poll_once(api, rec):
         if j is not None: job['stage'] = stage_of(j)
         else:
             try: job['stage'] = stage_of(api.inspect_job(job_id=job['job_id']))
-            except Exception as e: job['stage'] = 'NOT_FOUND' if ('404' in str(e) or getattr(getattr(e, 'response', None), 'status_code', 0) == 404) else 'UNKNOWN'
+            except Exception as e: job['stage'] = 'NOT_FOUND' if getattr(getattr(e, 'response', None), 'status_code', 0) == 404 else 'UNKNOWN'
         job['terminal'] = job['stage'] in TERMINAL
         if job['terminal'] and job.get('cancel_failed') and job['stage'] in ('CANCELED', 'DELETED'): job['abandoned'] = True      # our own cancel landing late is not a chunk failure
 
