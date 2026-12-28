@@ -402,7 +402,7 @@ scenes:
   dur: 9.7
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
-  - file: visuals/backgrounds/v5_p49_02.jpg
+  - file: visuals/backgrounds/v5r_p31_02.jpg
     from_words: The newest of
     seconds: 4.7
     text:
@@ -685,7 +685,7 @@ scenes:
     seconds: 3.6
     text:
       type: label
-      words: A commercial way
+      words: A commercial way to carry cargo
       arrives_on: commercial
       at_about_s: 107.6
       place: right third
@@ -789,11 +789,11 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5p_p11_01.jpg
     from_words: in the end
-    seconds: 3.6
+    seconds: 6.7
     text:
-      type: figure
-      words: Over half from SpaceX itself
-      arrives_on: over half
+      type: key phrase
+      words: Why raising money mattered so much
+      arrives_on: mattered
       at_about_s: 128.0
       place: bottom right
     credit: ILLUSTRATION
@@ -813,17 +813,6 @@ scenes:
         claim: c124
         'on': the total
         colour: yellow
-  - file: visuals/backgrounds/v5_p10_03.jpg
-    from_words: which is why
-    seconds: 3.1
-    text:
-      type: key phrase
-      words: Raising money mattered
-      arrives_on: mattered
-      at_about_s: 131.9
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   link_to_next: 'money had to be raised: who raised it'
 - paragraph: 12
   scene: p12.1
@@ -833,20 +822,9 @@ scenes:
   dur: 3.9
   source_line: NASA SP-2014-617, chapter 5, interview of 15 Jan 2013.
   pictures:
-  - file: visuals/backgrounds/v5_p10_01.jpg
-    from_words: Raising it was
-    seconds: 1.9
-    text:
-      type: key phrase
-      words: SpaceX had to raise money
-      arrives_on: hard
-      at_about_s: 134.1
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/backgrounds/v5_shotwell_r5.jpg
-    from_words: Shotwell, SpaceX's president,
-    seconds: 2.0
+    from_words: Raising it was
+    seconds: 3.9
     text:
       type: name
       words: Gwynne Shotwell, SpaceX's president
@@ -1620,24 +1598,13 @@ scenes:
   dur: 6.1
   source_line: SpaceX 424B4 (11 Jun 2026); our sum.
   pictures:
-  - file: visuals/backgrounds/v5t_p25.jpg
+  - file: visuals/backgrounds/v5q_p25_c01.jpg
     from_words: Sales almost tripled
-    seconds: 2.7
+    seconds: 6.1
     text:
       type: key phrase
       words: Starlink sales almost tripled
-      arrives_on: two years
-      at_about_s: 301.4
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5q_p25_c01.jpg
-    from_words: 3.9 billion dollars
-    seconds: 3.4
-    text:
-      type: small chart
-      words: '2023: $3.9 billion / 2025: $11.4 billion'
-      arrives_on: 11.4 billion
+      arrives_on: '11.4'
       at_about_s: 304.4
       place: bottom left
     credit: ILLUSTRATION
@@ -1710,11 +1677,11 @@ scenes:
     layout: photo
   - file: visuals/archive/nasa_ksc_20180402_ph_awg05_0022.jpg
     from_words: brought in from
-    seconds: 2.9
+    seconds: 6.6
     text:
-      type: figure
-      words: 'That year: the whole rocket business'
-      arrives_on: that year
+      type: key phrase
+      words: The part that could pay for the rest
+      arrives_on: pay for the rest
       at_about_s: 318.5
       place: bottom left
     credit: 'Photo: NASA, April 2018'
@@ -1734,17 +1701,6 @@ scenes:
         claim: c27
         'on': that year
         colour: cyan
-  - file: visuals/backgrounds/v5_p25_03.jpg
-    from_words: Here was the
-    seconds: 3.7
-    text:
-      type: key phrase
-      words: The part that could pay for the rest
-      arrives_on: pay for the rest
-      at_about_s: 321.8
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   link_to_next: what could pay for the rest
 - paragraph: 27
   scene: p27.1
@@ -1866,7 +1822,7 @@ scenes:
     seconds: 2.3
     text:
       type: label
-      words: 'Model: no revenue mission yet'
+      words: 'Model: none in 2025'
       arrives_on: revenue
       at_about_s: 351.7
       place: bottom left
@@ -2056,26 +2012,33 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5_p32_01.jpg
     from_words: SpaceX rewrote its
-    seconds: 5.0
-    text:
-      type: key phrase
-      words: As if xAI and X had always been part
-      arrives_on: xAI and X
-      at_about_s: 391.7
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5_p31_02.jpg
-    from_words: From here on,
-    seconds: 4.2
+    seconds: 9.2
     text:
       type: key phrase
       words: SpaceX totals now include them
       arrives_on: every figure
-      at_about_s: 395.0
-      place: bottom right
+      at_about_s: 391.7
+      place: top right
     credit: ILLUSTRATION
-    layout: photo
+    layout: sum
+    graphic:
+      title: SPACEX'S PAST FIGURES, REWRITTEN
+      terms:
+      - big: SpaceX
+        small: rockets and Starlink
+        claim: c44
+        'on': rewrote
+        colour: cyan
+      - big: xAI and X
+        small: as if always part of it
+        claim: c44
+        'on': xAI and X
+        colour: yellow
+      - big: One total
+        small: every figure for SpaceX as a whole
+        claim: c44
+        'on': every figure
+        colour: lime
   link_to_next: 'all figures include them: so how did it grow?'
 - paragraph: 33
   scene: p33.1
@@ -2149,7 +2112,7 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5p_p33_02.jpg
     from_words: Add interest on
-    seconds: 2.8
+    seconds: 7.7
     text:
       type: label
       words: Interest, tax and the rest
@@ -2179,17 +2142,6 @@ scenes:
         claim: c189
         'on': 4.9 billion
         colour: yellow
-  - file: visuals/backgrounds/v5_p33_04.jpg
-    from_words: and its costs
-    seconds: 4.9
-    text:
-      type: figure
-      words: About $4.9 billion
-      arrives_on: 4.9 billion
-      at_about_s: 416.7
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/backgrounds/v5p_p33_05.jpg
     from_words: earned. Accountants call
     seconds: 2.8
@@ -2226,7 +2178,7 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5t_p34.jpg
     from_words: Ads on X
-    seconds: 2.6
+    seconds: 7.1
     text:
       type: label
       words: Ads on X
@@ -2254,17 +2206,6 @@ scenes:
         text: Access to Grok
         claim: c132
         'on': Grok
-  - file: visuals/backgrounds/v5_p56_04.jpg
-    from_words: so did subscriptions,
-    seconds: 4.5
-    text:
-      type: key phrase
-      words: Subscriptions, data deals, Grok
-      arrives_on: Grok
-      at_about_s: 431.3
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   link_to_next: what AI sold
 - paragraph: 34
   scene: p34.2
@@ -2675,20 +2616,9 @@ scenes:
   dur: 4.2
   source_line: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.
   pictures:
-  - file: visuals/backgrounds/v5_p05_03.jpg
-    from_words: Where is that
-    seconds: 1.9
-    text:
-      type: key phrase
-      words: Where is that pile going?
-      arrives_on: going
-      at_about_s: 491.6
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/archive/nasa_nhq202112090012.jpg
-    from_words: the business pay
-    seconds: 2.2
+    from_words: Where is that
+    seconds: 4.1
     text:
       type: key phrase
       words: The business, not the pile
@@ -2696,7 +2626,19 @@ scenes:
       at_about_s: 493.7
       place: top right
     credit: 'Photo: NASA, December 2021'
-    layout: photo
+    layout: sum
+    graphic:
+      title: TWO QUESTIONS
+      list:
+      - n: 1
+        text: Where is that pile going?
+        claim: c80
+        'on': going
+      - n: 2
+        text: Can the business pay its own way yet?
+        claim: c77
+        'on': own way
+      unknown: '?'
   link_to_next: start with the money coming in
 - paragraph: 38
   scene: p38.1
@@ -2706,20 +2648,9 @@ scenes:
   dur: 11.0
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
-  - file: visuals/backgrounds/v5_p38_03.jpg
-    from_words: Start with the
-    seconds: 2.5
-    text:
-      type: key phrase
-      words: Start with sales
-      arrives_on: money
-      at_about_s: 495.5
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/backgrounds/v5q_p39_c05.jpg
-    from_words: in the third
-    seconds: 5.6
+    from_words: Start with the
+    seconds: 8.1
     text:
       type: figure
       words: 'Q3 2026 sales: about 2.6 times a year earlier'
@@ -2915,21 +2846,26 @@ scenes:
       at_about_s: 535.1
       place: top right
     credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5_p40_03.jpg
-    from_words: We added up
-    seconds: 4.8
-    text:
-      type: key phrase
-      words: Made or lost, day to day
-      arrives_on: day-to-day
-      at_about_s: 540.0
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
+    layout: sum
+    graphic:
+      title: WHICH ONE PAYS FOR THE OTHERS?
+      list:
+      - n: 1
+        text: Rockets
+        claim: c52
+        'on': we asked
+      - n: 2
+        text: Starlink
+        claim: c52
+        'on': of the three
+      - n: 3
+        text: AI
+        claim: c52
+        'on': pays for the others
+      unknown: '?'
   - file: visuals/archive/nasa_iss074e0723944.jpg
-    from_words: over the first
-    seconds: 2.4
+    from_words: We added up
+    seconds: 7.2
     text:
       type: date
       words: First nine months of 2026
@@ -2970,11 +2906,11 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5p_p40_01.jpg
     from_words: Starlink's profit was
-    seconds: 5.5
+    seconds: 11.3
     text:
       type: sum
-      words: Starlink's profit bigger than rockets and AI losses
-      arrives_on: bigger
+      words: 'Nine months: only Starlink paid its way'
+      arrives_on: Only Starlink
       at_about_s: 545.2
       place: top right
     credit: ILLUSTRATION
@@ -2988,8 +2924,8 @@ scenes:
         'on': Starlink's profit
         colour: lime
       - big: -$4.5bn
-        small: rockets and AI together
-        claim: c59, c60, c61
+        small: rockets and AI together, our sum
+        claim: c60, c61
         'on': losses
         colour: red
       - big: $705m
@@ -2997,24 +2933,13 @@ scenes:
         claim: c66
         'on': put together
         colour: yellow
-  - file: visuals/backgrounds/v5_p37_05.jpg
-    from_words: which left a
-    seconds: 5.8
-    text:
-      type: figure
-      words: 'Operating profit: $705 million'
-      arrives_on: 705 million
-      at_about_s: 551.9
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5r_p40_03.jpg
+  - file: visuals/backgrounds/v5u_p47.jpg
     from_words: Only Starlink was
     seconds: 3.3
     text:
       type: key phrase
-      words: 'Nine months: only Starlink paid its way'
-      arrives_on: Only Starlink
+      words: Paying its own running costs
+      arrives_on: running costs
       at_about_s: 555.0
       place: bottom left
     credit: ILLUSTRATION
@@ -3028,23 +2953,12 @@ scenes:
   dur: 6.4
   source_line: SpaceX 10-Q Q3 2026 (MD&A, cash flows); 424B4, Risk Factors; Q3 2026 release; our sum.
   pictures:
-  - file: visuals/backgrounds/v5r_p32_01.jpg
-    from_words: Profit leaves something
-    seconds: 2.5
-    text:
-      type: key phrase
-      words: 'Left out: building spend'
-      arrives_on: leaves something
-      at_about_s: 558.8
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/backgrounds/v5_p41_02.jpg
-    from_words: because SpaceX was
-    seconds: 3.8
+    from_words: Profit leaves something
+    seconds: 6.3
     text:
       type: label
-      words: Spending heavily on building
+      words: 'Left out so far: building spend'
       arrives_on: building
       at_about_s: 564.0
       place: top right
@@ -3140,26 +3054,28 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5r_p16_04.jpg
     from_words: After paying its
-    seconds: 4.8
+    seconds: 7.6
     text:
       type: figure
-      words: 'Cash from operations: $9.6 billion'
-      arrives_on: 9.6 billion
+      words: Far more than its profit
+      arrives_on: far more
       at_about_s: 585.6
       place: top right
     credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5p_p42_01.jpg
-    from_words: dollars of cash,
-    seconds: 2.8
-    text:
-      type: key phrase
-      words: Far more than its profit
-      arrives_on: profit
-      at_about_s: 588.7
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
+    layout: sum
+    graphic:
+      title: JULY TO SEPTEMBER 2026
+      terms:
+      - big: $9.6bn
+        small: cash from operations
+        claim: c76
+        'on': 9.6 billion
+        colour: lime
+      - big: Profit
+        small: far smaller
+        claim: c196
+        'on': profit
+        colour: cyan
   link_to_next: why cash beats profit
 - paragraph: 42
   scene: p42.3
@@ -3263,20 +3179,9 @@ scenes:
       place: top right
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v5_p43_03.jpg
-    from_words: Together, SpaceX's cash
-    seconds: 4.7
-    text:
-      type: key phrase
-      words: 'Cash and money lent: down about $10bn'
-      arrives_on: fell
-      at_about_s: 608.9
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/archive/nasa_ksc_20200515_ph_kls01_0122.jpg
-    from_words: by about as
-    seconds: 2.5
+    from_words: Together, SpaceX's cash
+    seconds: 7.2
     text:
       type: date
       words: In just three months
@@ -3414,20 +3319,9 @@ scenes:
   dur: 12.7
   source_line: SpaceX Q3 2026 10-Q and release; our sums.
   pictures:
-  - file: visuals/backgrounds/v5_p16_04.jpg
-    from_words: And it wasn't
-    seconds: 3.6
-    text:
-      type: date
-      words: First nine months of 2026
-      arrives_on: nine months
-      at_about_s: 632.3
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/archive/nasa_ksc_20201206_ph_kls01_0004.jpg
-    from_words: sales almost doubled
-    seconds: 4.5
+    from_words: And it wasn't
+    seconds: 8.1
     text:
       type: figure
       words: 'Sales almost doubled: $27.1 billion'
@@ -3859,26 +3753,33 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5_p49_05.jpg
     from_words: has agreed to
-    seconds: 4.5
+    seconds: 9.7
     text:
       type: figure
-      words: Up to about $51.3 billion
-      arrives_on: 51.3 billion
+      words: Rent over about five years
+      arrives_on: five years
       at_about_s: 719.6
       place: bottom left
     credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5_p07_04.jpg
-    from_words: SpaceX will rent
-    seconds: 5.2
-    text:
-      type: key phrase
-      words: Rent over about five years
-      arrives_on: five years
-      at_about_s: 724.3
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
+    layout: sum
+    graphic:
+      title: THE AI EQUIPMENT DEAL
+      terms:
+      - big: Up to $51.3bn
+        small: of AI equipment, bought by the Apollo-linked vehicle
+        claim: c50, c147
+        'on': 51.3 billion
+        colour: yellow
+      - big: Rented
+        small: by SpaceX
+        claim: c50
+        'on': rent it
+        colour: cyan
+      - big: About 5 years
+        small: not all at once
+        claim: c50
+        'on': five years
+        colour: yellow
   link_to_next: two less certain plans
 - paragraph: 49
   scene: p49.4
@@ -4006,20 +3907,9 @@ scenes:
   dur: 13.5
   source_line: SpaceX Q3 2026 release; 10-Q.
   pictures:
-  - file: visuals/backgrounds/v5_p50_03.jpg
-    from_words: There is good
-    seconds: 2.9
-    text:
-      type: key phrase
-      words: Good news in the same filings
-      arrives_on: good news
-      at_about_s: 755.5
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/backgrounds/v5p_p50_01.jpg
-    from_words: Starlink's operating profit
-    seconds: 5.7
+    from_words: There is good
+    seconds: 8.6
     text:
       type: figure
       words: 'Starlink profit: about double a year earlier'
@@ -4073,7 +3963,7 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5_p02_01.jpg
     from_words: for the first
-    seconds: 3.8
+    seconds: 8.7
     text:
       type: key phrase
       words: In the figures SpaceX has published
@@ -4081,18 +3971,16 @@ scenes:
       at_about_s: 771.4
       place: bottom left
     credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5_p44_02.jpg
-    from_words: The biggest spender
-    seconds: 4.9
-    text:
-      type: key phrase
-      words: Covered its own running costs, for one quarter
-      arrives_on: one quarter
-      at_about_s: 774.1
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
+    layout: document
+    graphic:
+      title: In SpaceX's published figures
+      lines:
+      - text: The AI business made an operating profit
+        claim: c57
+        'on': first time
+      - text: It covered its own running costs, for one quarter
+        claim: c57
+        'on': one quarter
   link_to_next: what could go wrong
 - paragraph: 51
   scene: p51.1
@@ -4115,7 +4003,7 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5r_p51_02.jpg
     from_words: A single customer
-    seconds: 4.4
+    seconds: 7.0
     text:
       type: figure
       words: 'One customer: 34.5 percent of sales'
@@ -4133,17 +4021,6 @@ scenes:
         claim: c152
         'on': 34.5 percent
         colour: yellow
-  - file: visuals/backgrounds/v5_p52_03.jpg
-    from_words: of SpaceX's sales
-    seconds: 2.6
-    text:
-      type: date
-      words: In the third quarter of 2026
-      arrives_on: same quarter
-      at_about_s: 786.3
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   link_to_next: the filing does not name it
 - paragraph: 51
   scene: p51.2
@@ -4158,15 +4035,24 @@ scenes:
     seconds: 3.6
     text:
       type: key phrase
-      words: Not named
-      arrives_on: name
+      words: Any name would be a guess
+      arrives_on: guess
       at_about_s: 788.5
       place: left third
     credit: ILLUSTRATION
-    layout: photo
+    layout: document
+    graphic:
+      title: SpaceX 10-Q, third quarter 2026
+      lines:
+      - text: '"Customer B"'
+        claim: c152
+        'on': name it
+      - text: Not named
+        claim: c152
+        'on': guess
   - file: visuals/backgrounds/v5p_p51_02.jpg
     from_words: But if that
-    seconds: 3.0
+    seconds: 5.6
     text:
       type: sum
       words: About a third of sales would go
@@ -4184,17 +4070,6 @@ scenes:
         claim: c165
         'on': a third
         colour: yellow
-  - file: visuals/backgrounds/v5p_p51_03.jpg
-    from_words: of the company's
-    seconds: 2.6
-    text:
-      type: key phrase
-      words: Sales that would go
-      arrives_on: go with it
-      at_about_s: 795.8
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   link_to_next: Musk is on the risk list too
 - paragraph: 52
   scene: p52.1
@@ -4492,43 +4367,28 @@ scenes:
   dur: 9.6
   source_line: SpaceX 10-Q Q3 2026; 424B4 (11 Jun 2026).
   pictures:
-  - file: visuals/backgrounds/v5_p56_01.jpg
-    from_words: The filings leave
-    seconds: 4.6
-    text:
-      type: key phrase
-      words: Who is that one customer?
-      arrives_on: customer
-      at_about_s: 855.3
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/archive/nasa_iss072e005655.jpg
-    from_words: How will the
-    seconds: 5.0
+    from_words: The filings leave
+    seconds: 9.6
     text:
       type: key phrase
-      words: 'How is the share money split: AI, launch, satellites?'
-      arrives_on: split
+      words: Between AI, launch and satellites
+      arrives_on: between AI
       at_about_s: 858.2
       place: top right
     credit: 'Photo: NASA, September 2024'
     layout: sum
     graphic:
-      title: 'SHARE-SALE MONEY: HOW IS IT SPLIT?'
+      title: TWO BIG OPEN QUESTIONS
       list:
       - n: 1
-        text: AI
-        claim: c39
-        'on': between AI
+        text: Who is that one customer?
+        claim: c152
+        'on': customer
       - n: 2
-        text: Launch
+        text: How will the share-sale money be split?
         claim: c39
-        'on': launch
-      - n: 3
-        text: Satellites
-        claim: c39
-        'on': satellites
+        'on': money be split
       unknown: '?'
   link_to_next: so who has paid? in order
 - paragraph: 57
@@ -4736,7 +4596,7 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5_p58_01.jpg
     from_words: Three things are
-    seconds: 6.3
+    seconds: 9.5
     text:
       type: key phrase
       words: 1. Next quarterly results
@@ -4756,17 +4616,6 @@ scenes:
         text: Is the pile still shrinking?
         claim: c82
         'on': pile is still shrinking
-  - file: visuals/backgrounds/v5_p37_04.jpg
-    from_words: will show whether
-    seconds: 3.2
-    text:
-      type: key phrase
-      words: Is the pile still shrinking?
-      arrives_on: shrinking
-      at_about_s: 902.4
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   link_to_next: 'the second: the lock-up'
 - paragraph: 59
   scene: p59.1
@@ -4855,27 +4704,16 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5_p60_02.jpg
     from_words: airwaves, the radio
-    seconds: 2.5
+    seconds: 5.5
     text:
       type: label
-      words: Radio frequencies
-      arrives_on: radio frequencies
+      words: Radio frequencies to reach ordinary phones
+      arrives_on: ordinary phones
       at_about_s: 921.6
       place: bottom left
       arrow_to_xy:
       - 0.5
       - 0.4
-    credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5t_p60.jpg
-    from_words: satellites need to
-    seconds: 3.0
-    text:
-      type: key phrase
-      words: To reach ordinary phones
-      arrives_on: ordinary phones
-      at_about_s: 924.9
-      place: bottom right
     credit: ILLUSTRATION
     layout: photo
   link_to_next: paid in shares
@@ -4889,11 +4727,11 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5p_p60_01.jpg
     from_words: One will be
-    seconds: 4.5
+    seconds: 8.3
     text:
       type: key phrase
-      words: 'One: mostly new shares, not cash'
-      arrives_on: shares
+      words: Its shares would pay again
+      arrives_on: next step
       at_about_s: 928.9
       place: top right
     credit: ILLUSTRATION
@@ -4911,17 +4749,6 @@ scenes:
         claim: c142
         'on': new SpaceX shares
         colour: yellow
-  - file: visuals/backgrounds/v5_p57_02.jpg
-    from_words: Once again, its
-    seconds: 3.8
-    text:
-      type: key phrase
-      words: Its shares would pay again
-      arrives_on: next step
-      at_about_s: 933.8
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   link_to_next: where every figure comes from
 - paragraph: 61
   scene: p61.1
@@ -4933,7 +4760,7 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5p_p61_01.jpg
     from_words: Every figure here
-    seconds: 6.4
+    seconds: 10.3
     text:
       type: key phrase
       words: 'Every figure: a dated source'
@@ -4941,18 +4768,16 @@ scenes:
       at_about_s: 936.6
       place: top right
     credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5p_p54_01.jpg
-    from_words: This video is
-    seconds: 3.9
-    text:
-      type: label
-      words: Education only, not investment advice
-      arrives_on: not investment advice
-      at_about_s: 943.2
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
+    layout: sum
+    graphic:
+      title: OUR SOURCES
+      list:
+      - n: 1
+        text: 'Every figure: a dated source'
+        'on': dated source
+      - n: 2
+        text: Education only, not investment advice
+        'on': not investment advice
   - file: visuals/backgrounds/v5_p61_02.jpg
     from_words: Who do you
     seconds: 3.2
