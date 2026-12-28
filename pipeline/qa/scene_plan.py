@@ -13,6 +13,7 @@ import difflib, html, json, pathlib, re
 
 FILE = 'visuals/SCENES.yaml'
 LEAD_S, MIN_SHOT_S, CHAPTER_PAUSE_S = 0.25, 2.6, 0.55
+WORK = pathlib.Path(__file__).resolve().parents[2] / 'WORK'      # pictures packs and their built pages (a test points it elsewhere)
 PANEL = {'bars': ('chart', 'B'), 'share': ('chart', 'B'), 'line': ('timeline', 'L'), 'sum': (None, None)}
 
 
@@ -27,6 +28,19 @@ def scenes(video):
     return s
 
 
+# the plan's picture "layout" -> (the named layout it is, the number style it draws)
+FULL = {'chart': ('chart', 'B'), 'sum': ('chart', None), 'timeline': ('timeline', 'L'), 'map': ('map', 'M'), 'document': ('document-zoom', None)}
+NOT_DRAWN = ('mode', 'on', 'col', 'colour', 'w', 'h', 'x', 'y', 'share', 'value', 'max', 'claim', 'claims', 'state', 'lat', 'lon', 'kind', 'view', 'box', 'rot', 'bg', 'key', 'mask')
+
+
+def screens(video):
+    """-> {picture name: [words drawn on a screen inside the picture]} (visuals/v5/graphics.yaml "screens")."""
+    import yaml
+    f = pathlib.Path(video) / 'visuals/v5/graphics.yaml'
+    d = yaml.safe_load(f.read_text()) if f.exists() else None
+    return (d or {}).get('screens') or {}
+
+
 def graphics(video):
     """-> {'<scene>.<picture index>': panel} of visuals/v5/graphics.yaml (the panels drawn over pictures), else {}."""
     import yaml
@@ -38,7 +52,15 @@ def graphics(video):
 def pictures(video):
     """-> [(scene, index in scene, picture, panel or None)] in file order."""
     g = graphics(video)
-    return [(sc, i, p, g.get(f'{sc.get("scene")}.{i}')) for sc in scenes(video) for i, p in enumerate(sc.get('pictures') or [])]
+    on = screens(video); out = []
+    for sc in scenes(video):
+        for i, p in enumerate(sc.get('pictures') or []):
+            full = p.get('layout') not in (None, 'photo')
+            panel = None if full else g.get(f'{sc.get("scene")}.{i}')      # a full-frame graphic replaces the panel
+            inside = None if full else on.get(pathlib.PurePosixPath(str(p.get('file'))).stem)
+            extra = {k: v for k, v in (('panel', panel), ('screens', inside)) if v}
+            out.append((sc, i, p, extra or None))
+    return out
 
 
 def lines(video):
@@ -49,6 +71,11 @@ def lines(video):
 def times(video, arrivals=None):
     """-> ([start s of each picture], end s, [notes]); arrivals (a list) is filled with the second each picture's text lands. Starts are None when the narration words or lines are missing."""
     v = pathlib.Path(video); pics = pictures(v); wf = v / 'voice/narration_words.json'; rows = lines(v)
+    built = built_beats(v)
+    if built:      # the film as built is the truth about its own times
+        got = [built[f'{sc.get("scene")}.{i}'] for sc, i, _, _ in pics]
+        if arrivals is not None: arrivals.extend([None] * len(pics))
+        return [g[0] for g in got], max(g[2] for g in got), []
     if not wf.exists() or not rows: return [None] * len(pics), None, ['no voice/narration_words.json or voice/lines.json: picture times are unknown']
     W = json.loads(wf.read_text()); W = W['words'] if isinstance(W, dict) else W
     import wave
@@ -93,21 +120,108 @@ def times(video, arrivals=None):
         starts[0] = 0.0
         for n in range(1, len(starts)): starts[n] = max(starts[n], starts[n - 1] + MIN_SHOT_S)
         for n in range(len(starts) - 1, 0, -1): starts[n] = min(starts[n], (starts[n + 1] if n + 1 < len(starts) else end) - MIN_SHOT_S)
+    if starts: notes.append('no built page holds these pictures, so their times are ESTIMATED from the narration words (the builder may set them differently)')
     return starts, end, notes
+
+
+def built_pages(video):
+    """-> [(page file, its beats, meta or {})] of the newest pictures pack of this video (WORK/pictures_*_work/page.html and hook.html), else []."""
+    name = pathlib.Path(video).resolve().name
+    packs = sorted(WORK.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
+    pack = next((f.parent for f in packs if f.read_text().split('\n', 1)[0] == f'video: {name}'), None)
+    out = []
+    if pack is None: return out
+    for page, meta in (('hook.html', 'hook_meta.json'), ('page.html', 'meta.json')):
+        f = pack.parent / (pack.name + '_work') / page
+        if not f.is_file(): continue
+        s = f.read_text(); i = s.find('const BEATS=')
+        try: beats = json.JSONDecoder().raw_decode(s[i + len('const BEATS='):])[0] if i >= 0 else []
+        except ValueError: beats = []
+        m = f.parent / meta
+        out.append((f, beats, json.loads(m.read_text()) if m.is_file() else {}))
+    return out
+
+
+def _tokens(x):
+    out = set()
+    def walk(x):
+        if isinstance(x, str): out.update(re.findall(r'[a-z0-9]+', re.sub(r'</?[a-zA-Z][^>]*>', ' ', html.unescape(x)).lower()))
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                if k not in ('mask', 'img', 'k'): walk(v)
+        elif isinstance(x, (list, tuple)):
+            for v in x: walk(v)
+        elif isinstance(x, (int, float)) and not isinstance(x, bool): out.update(re.findall(r'[a-z0-9]+', str(x)))
+    walk(x)
+    return out
+
+
+def builder(video):
+    """-> the BUILDER path spec.py names (the engine builds the film from it), else None. Read with ast, never run."""
+    import ast
+    f = pathlib.Path(video) / 'visuals/spec.py'
+    if not f.is_file(): return None
+    for n in ast.parse(f.read_text()).body:
+        if isinstance(n, ast.Assign) and any(getattr(t, 'id', None) == 'BUILDER' for t in n.targets) and isinstance(n.value, ast.Constant): return n.value.value
+    return None
+
+
+def page_faults(video):
+    """Is the built film the scene file's? -> (fails, how many pictures matched). Every picture of the plan is on a built page with its own file, its words,
+    credit, headline and source line; no page picture is missing from the plan."""
+    if not builder(video): return ['visuals/spec.py names no BUILDER, so the film is built from spec.py and not from visuals/SCENES.yaml: the scene checks judged a film that is not made'], 0
+    pages = built_pages(video)
+    if not pages: return ['no built page to compare with visuals/SCENES.yaml (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round> builds it)'], 0
+    beats = {str(b.get('id')): b for _, bs, _ in pages for b in bs}
+    per = {}
+    for sc, i, pic, extra in pictures(video): per.setdefault(str(sc.get('scene')), []).append((f'{sc.get("scene")}.{i}', sc, pic, extra))
+    fails, missing, ids = [], [], set()
+    for sid, items in per.items():
+        whole = set().union(*[_tokens(beats.get(k, {}).get('add')) for k, _, _, _ in items])
+        for n, (key, sc, pic, extra) in enumerate(items):
+            ids.add(key); b = beats.get(key)
+            if b is None: missing.append(key); continue
+            stem = pathlib.PurePosixPath(str(pic.get('file'))).stem
+            shown = [str(o.get('img')) for o in b.get('add', []) if o.get('k') == 'bgm']
+            if stem not in shown: fails.append(f'{key}: the built page shows {", ".join(dict.fromkeys(shown)) or "no picture"}, the plan says {stem}'); continue
+            here = _tokens(b.get('add'))
+            lost = _tokens(shown_text(pic, extra) + [str(pic.get('credit') or '')]) - here - _tokens(str(sc.get('headline') or ''))
+            if n == 0: lost |= _tokens(str(sc.get('headline') or '')) - whole
+            if n == len(items) - 1: lost |= _tokens(str(sc.get('source_line') or '')) - here
+            if lost: fails.append(f'{key}: words of the plan that the built page does not show: {", ".join(sorted(lost)[:6])}')
+    if missing: fails.insert(0, f'{len(missing)} of {len(ids)} pictures of the plan are on no built page, e.g. {", ".join(missing[:5])}')
+    extra_ids = sorted(set(beats) - ids)
+    if extra_ids: fails.append(f'{len(extra_ids)} pictures on the built page are not in the plan, e.g. {", ".join(extra_ids[:5])}')
+    return fails, len(ids) - len(missing)
+
+
+def built_beats(video):
+    """-> {'scene.i': (start s on the video clock, [seconds its elements land], end s)} when the built pages hold every picture of the plan with its file, else None."""
+    out = {}
+    for _, beats, meta in built_pages(video):
+        t0 = float(meta.get('T0', 0.0))
+        for b in beats:
+            a = t0 + float(b['t0'])
+            out[str(b.get('id'))] = (a, [t0 + float(o['t0']) for o in b.get('add', []) if o.get('k') != 'src' and 't0' in o], a + float(b['dur']),
+                                     [o.get('img') for o in b.get('add', []) if o.get('k') == 'bgm'])
+    want = {f'{sc.get("scene")}.{i}': pathlib.PurePosixPath(str(p.get('file'))).stem for sc, i, p, _ in pictures(video)}
+    return out if out and all(k in out and want[k] in out[k][3] for k in want) else None
 
 
 def shown_text(pic, panel):
     """every word this picture puts over itself: the text tag and the panel's strings and figures."""
     out = [str((pic.get('text') or {}).get('words') or '')]
+    full = pic.get('layout') not in (None, 'photo')
 
     def walk(x):
         if isinstance(x, str): out.append(x)
         elif isinstance(x, dict):
             for k, v in x.items():
-                if k not in ('mode', 'on', 'col', 'w', 'h', 'x', 'y', 'share'): walk(v)
+                if k not in NOT_DRAWN: walk(v)
         elif isinstance(x, (list, tuple)):
             for v in x: walk(v)
     if panel: walk(panel)
+    if full: walk(pic.get('graphic'))
     # as the screen shows it: character codes turned into their characters (&#215; is a times sign, not the number 215), markup dropped
     return [html.unescape(re.sub(r'</?[a-zA-Z][^>]*>', ' ', s)) for s in out if s]
 
@@ -117,6 +231,8 @@ def events(video):
     pics = pictures(video); arr = []; starts, end, _ = times(video, arr)
     if not starts or starts[0] is None: return [], set(), None
     sec = {r['p']: r.get('sec') for r in lines(video)}; ev, chap, last = set(), set(), None
+    built = built_beats(video)
+    if built: ev.update(round(t, 3) for b in built.values() for t in b[1])
     for n, (sc, i, pic, _) in enumerate(pics):
         t = round(starts[n], 3); ev.add(t); p = sc.get('paragraph')
         if p != last and p and sec.get(p) != sec.get(p - 1): chap.add(t)
@@ -146,6 +262,27 @@ def review_events(video):
     return out
 
 
+def people(scene, pic):
+    """The real people a picture shows or names: a painted portrait is of a real person; a name in the picture's words or its scene's headline that
+    channel/imagery_targets.json "archive" "real_people" lists; and whatever the scene file itself says (picture "real_subjects")."""
+    import imagery_plan as ip
+    out = {str(x) for x in pic.get('real_subjects') or []}
+    if str(pic.get('credit') or '').strip().upper().startswith('PAINTED PORTRAIT'): out.add('a real person (painted portrait)')
+    words = f'{(pic.get("text") or {}).get("words") or ""} {scene.get("headline") or ""}'
+    out |= {n for n in ip.targets()['archive'].get('real_people', []) if re.search(rf'\b{re.escape(n)}\b', words, re.I)}
+    return out
+
+
+def page_t0(video):
+    """The second of the video where the body page's clock starts (the hook is its own page): from the built page's meta, else the hook sound's length."""
+    for f, _, meta in built_pages(video):
+        if f.name == 'page.html' and 'T0' in meta: return float(meta['T0'])
+    wav = pathlib.Path(video) / 'voice/hook_mix.wav'
+    if not wav.is_file(): return 0.0
+    import wave
+    with wave.open(str(wav)) as w: return w.getnframes() / w.getframerate()
+
+
 def plan(video):
     import imagery_plan as ip
     v = pathlib.Path(video); pics = pictures(v); starts, end, notes = times(v); tags = ip.scene_tags(v)
@@ -155,11 +292,12 @@ def plan(video):
         t0 = starts[n]; dur = None if t0 is None else round((starts[n + 1] if n + 1 < len(pics) else end) - t0, 3)
         t0 = None if t0 is None else round(t0, 3)
         name = pathlib.PurePosixPath(str(pic.get('file'))).stem; text = pic.get('text') or {}
-        lay, style = PANEL.get((panel or {}).get('mode'), (None, None))
+        lay, style = PANEL.get(((panel or {}).get('panel') or {}).get('mode'), (None, None))
+        if pic.get('layout') not in (None, 'photo'): lay, style = FULL.get(pic.get('layout'), (f'?{pic.get("layout")}', None))
         if not lay: lay = 'quote' if text.get('type') == 'quote' else 'chart' if text.get('type') == 'small chart' and ' / ' in str(text.get('words')) else 'full-bleed photo'
         number = any(re.search(r'\d', s) for s in shown_text(pic, panel))
         steps.append({'p': p, 'j': j, 't0': t0, 'dur': dur, 'chapter': sec.get(p), 'images': [name], 'motion': 'camera', 'static_ok': False,
-                      'real_subjects': sorted({(tags.get(name) or {}).get('real_subject')} - {None}), 'layout': lay, 'number': number,
+                      'real_subjects': sorted(({(tags.get(name) or {}).get('real_subject')} - {None}) | people(sc, pic)), 'layout': lay, 'number': number,
                       'number_style': (text.get('number_style') or pic.get('number_style') or style) if number else None, 'white_card': False, 'unknown_overlays': []})
         layouts.append({'p': p, 't0': t0, 'dur': dur, 'type': lay})
-    return {'steps': steps, 'layouts': layouts, 'source': FILE, 'notes': notes}
+    return {'steps': steps, 'layouts': layouts, 'source': FILE, 'notes': notes, 'page_t0': page_t0(v)}

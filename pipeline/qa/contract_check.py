@@ -557,10 +557,43 @@ def check_scene_pictures(v, spoken, raw, add):
         import yaml
         try: held += qnorm(' / '.join(str(c.get('quote') or '') for c in (yaml.safe_load(ledger) or {}).get('claims') or []))
         except yaml.YAMLError: pass
-    for s, _, pic, _ in pics:
-        t = pic.get('text') or {}; m = QUOTED.fullmatch(str(t.get('words') or '').strip())
-        if m and qnorm(m.group(1) or m.group(2)) not in held:
-            add('FAIL', f'QUOTES: the picture text in paragraph {s.get("paragraph")} shows "{(m.group(1) or m.group(2))[:70]}" in quotation marks, but those words are not in the script or in a ledger row\'s quote')
+    for s, _, pic, panel in pics:
+        for text in scene_plan.shown_text(pic, panel):
+            m = QUOTED.fullmatch(text.strip())
+            if m and qnorm(m.group(1) or m.group(2)) not in held:
+                add('FAIL', f'QUOTES: the picture text in paragraph {s.get("paragraph")} shows "{(m.group(1) or m.group(2))[:70]}" in quotation marks, but those words are not in the script or in a ledger row\'s quote')
+    # DOCPAGE for this format: every line of a drawn document page is in a saved source, as the old document cards had to be
+    docs = [(s, i, pic) for s, i, pic, _ in pics if pic.get('layout') == 'document']
+    if docs:
+        try:
+            import docpage_quotes
+            src = docpage_quotes.sources_text(v); bad = []; n = 0
+            for s, i, pic in docs:
+                for line in (pic.get('graphic') or {}).get('lines') or []:
+                    n += 1
+                    if not src or [x for x in docpage_quotes.segments(str(line.get('text'))) if x not in src]: bad.append(f'{s.get("scene")}.{i} "{str(line.get("text"))[:90]}"')
+            for b in bad[:6]: add('FAIL', f'DOCPAGE: a document page shows a line that is not in any saved source: {b}'[:230])
+            if len(bad) > 6: add('FAIL', f'DOCPAGE: and {len(bad) - 6} more such lines')
+            if not bad: add('PASS', f'DOCPAGE: all {n} lines on the document pages are in a saved source')
+        except Exception as e: add('FAIL', f'DOCPAGE: the document pages could not be checked ({type(e).__name__}: {str(e)[:80]})')
+
+
+def check_scene_film(v, add):
+    """SCENES and SCENE-PAGE (review of 28 Dec 2026): the scene file passes its own check (scene_check.py plan) and is the film that was built, so a
+    stub or a stale file cannot earn a pass. A file that cannot be read is one FAIL line, never a traceback."""
+    if not scene_video(v): return
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    try:
+        import scene_check, scene_plan
+        scenes = scene_plan.scenes(v); found = scene_check.check_plan(scenes, v)
+        for f in found[:6]: add('FAIL', f'SCENES: {f}'[:230])
+        if len(found) > 6: add('FAIL', f'SCENES: and {len(found) - 6} more: python3 pipeline/qa/scene_check.py plan content/{v.name}/visuals/SCENES.yaml --video content/{v.name}')
+        if not found: add('PASS', 'SCENES: the scene file passes scene_check.py plan')
+        faults, n = scene_plan.page_faults(v)
+        for f in faults[:6]: add('FAIL', f'SCENE-PAGE: {f}'[:230])
+        if len(faults) > 6: add('FAIL', f'SCENE-PAGE: and {len(faults) - 6} more pictures differ between the built page and visuals/SCENES.yaml')
+        if not faults: add('PASS', f'SCENE-PAGE: the built page shows the {n} pictures of the scene file with their words')
+    except Exception as e: add('FAIL', f'SCENES: visuals/SCENES.yaml cannot be checked: {type(e).__name__}: {str(e)[:150]}'.replace('\n', ' '))
 
 
 def check_pictures(v, spoken, raw, add):
@@ -860,7 +893,10 @@ def check_plan_holds(v, add):
     """HOLDS (PILOT_LESSONS 71, P20; 16 Dec 2026): a picture held into a chapter break, estimated from the plan and the voice timings
     before any filming (pipeline/qa/plan_holds.py): FAIL at 4.5 s+ into a break, WARN at 3.5 s+; WARN at 8 s+ anywhere else."""
     import plan_holds
-    hs, note = plan_holds.from_folder(v)
+    try: hs, note = plan_holds.from_folder(v)
+    except Exception as e:
+        if not scene_video(v): raise
+        add('FAIL', f'HOLDS: visuals/SCENES.yaml cannot be read, so no hold was measured ({type(e).__name__})'); return
     if note: add('WARN', 'HOLDS: ' + note); return
     bad = [(l, m) for l, m in plan_holds.lines(hs) if l in ('FAIL', 'WARN')]
     for l, m in bad: add(l, m)
@@ -1219,7 +1255,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_scene_film(v, add); check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]
