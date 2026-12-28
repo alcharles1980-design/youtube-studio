@@ -89,11 +89,10 @@ def fetch(a):
     sys.path.insert(0, str(HERE)); import launch_job as L, paidjob
     H = L.hf(); api = H.HfApi(); v = vdir(a.video)
     n = len(jobfiles(v, a.version))
-    ids = {}
-    import csv
-    for row in csv.reader(open(L.COSTS)):
-        m = len(row) > 4 and re.search(rf'narration {a.version} job (\d+)/{n}.*?job ([0-9a-f]{{24}})', row[4])
-        if m: ids[int(m.group(1))] = m.group(2)
+    ids = {}                                   # job number -> the newest job id with this prefix (read from the hub's own job list)
+    for job in sorted(api.list_jobs(), key=lambda x: x.created_at):
+        m = re.fullmatch(rf'{prefix(a, "")}(\d+)', (job.environment or {}).get('VOICE_PREFIX', ''))
+        if m: ids[int(m.group(1))] = job.id
     for j in range(1, n + 1):
         d = pathlib.Path(a.into) / f'j{j}'
         if j in ids: L.fetch(ids[j], prefix(a, j), into=d)
@@ -117,16 +116,29 @@ def toks(s):
     s = s.replace('%', ' percent').replace('$', ' ')
     s = re.sub(r'\b(\w+)teenth\b', r'\1teen', s).replace("musks", "musk's").replace("market's", 'markets')
     s = re.sub(r'dollars( dollars)+', 'dollars', s)
-    return [w for w in re.findall(r"[a-z']+", s.replace('-', ' ')) if w != 'and']
+    s = s.replace('-', ' ')
+    # what a transcript writes differently for the SAME sound: years said in pairs, American spellings, closed compounds
+    s = re.sub(r'\btwo thousand (and )?(?=(ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)\b)', 'twenty ', s)
+    months = 'january|february|march|april|may|june|july|august|september|october|november|december'
+    ords = dict(first='one', second='two', third='three', fourth='four', fifth='five', sixth='six', seventh='seven', eighth='eight', ninth='nine', tenth='ten',
+                eleventh='eleven', twelfth='twelve', twentieth='twenty', thirtieth='thirty')
+    s = re.sub(rf'\b(?:the )?(?:(twenty|thirty) )?(\w+?) (?:of )?(?=({months})\b)', lambda m: ((m.group(1) + ' ') if m.group(1) else '') + ords.get(m.group(2), re.sub(r'teenth$', 'teen', m.group(2))) + ' ' if (m.group(2) in ords or re.search(r'(teen|teenth|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty)$', m.group(2))) else m.group(0), s)
+    s = re.sub(r'\ba (hundred|thousand|million|billion)\b', r'one \1', s)
+    for us, uk in (('centers', 'centres'), ('center', 'centre'), ('programs', 'programmes'), ('program', 'programme'), ('meters', 'metres'), ('fueled', 'fuelled'),
+                   ('lift off', 'liftoff'), ('stop gap', 'stopgap'), ('star shield', 'starshield')):
+        s = re.sub(rf'\b(kilo)?{us}\b', lambda m: (m.group(1) or '') + uk, s)
+    return [w for w in re.findall(r"[a-z']+", s) if w != 'and']
 
 
-def analyse(takes_dir, J, lines):
+def analyse(takes_dir, J, lines, only=None):
+    """-> {key: measures} for every take (of job folder `only`, else all); cached per job folder."""
     sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / '.claude/skills'), str(HERE)]
     import numpy as np, soundfile as sf, monotony_gate as G, listen_check as L
-    d = pathlib.Path(takes_dir); cache = d / 'analysis.json'
-    res = load(cache) if cache.exists() else {}
-    model = None
-    for f in sorted(d.glob('j*/wav/*.wav')):
+    d = pathlib.Path(takes_dir); res = {}; model = None
+    for jd in sorted(d.glob(only or 'j*')):
+        cache = jd / 'analysis.json'
+        if cache.exists(): res.update(load(cache))
+    for f in sorted(d.glob(f'{only or "j*"}/wav/*.wav')):
         job, stem = f.parts[-3], f.stem
         k, t = map(int, stem.split('_'))
         jf = d / job / 'rows.json'
@@ -143,10 +155,14 @@ def analyse(takes_dir, J, lines):
             segs, _ = model.transcribe(y, language='en', word_timestamps=True, beam_size=3, condition_on_previous_text=False)
             W = [[w.word, w.start, w.end, w.probability] for s in segs for w in s.words]
         r = one(f, y, W, [lines[i]['say'] for i in J[full]['idx']], np, sf, G, L)
-        r.update(row=full, take=t, ver=row['takes'][t]['ver'], path=str(f))
+        r.setdefault('path', str(f)); r.update(row=full, take=t, ver=row['takes'][t]['ver'], path=str(f))
         res[key] = r
-        if len(res) % 20 == 0: cache.write_text(json.dumps(res)); print('analysed', len(res), flush=True)
-    cache.write_text(json.dumps(res))
+        cache = d / job / 'analysis.json'
+        mine = {k_: v_ for k_, v_ in res.items() if pathlib.Path(v_.get('path', '')).parts[-3:-2] == (job,)}
+        if len(mine) % 10 == 0 or len(res) % 25 == 0: cache.write_text(json.dumps(mine))
+        if len(res) % 25 == 0: print('analysed', len(res), flush=True)
+    for jd in sorted(d.glob(only or 'j*')):
+        (jd / 'analysis.json').write_text(json.dumps({k_: v_ for k_, v_ in res.items() if pathlib.Path(v_.get('path', '')).parts[-3:-2] == (jd.name,)}))
     return res
 
 
@@ -229,7 +245,7 @@ def cost(t, J, D, ver, ref):
     c = 40 * (1 - t['acc']) + 3 * max(0, 0.55 - t['minp']) + 0.35 * max(0, t['spk'] - 2) + 2 * max(0, t['extra'] - 0.6)
     if t['ver'] != ver: c += 0.8 if ver == 'A' else 3.0
     if D.raw:        # nothing can be repaired afterwards: distant takes (V16) and loud breaths (V17) are refused by choice
-        c += 4.0 * max(0, 8.4 - t['clarity']) + 1.5 * len(t['loud_breaths']) + 0.15 * max(0, abs(t['level'] - D.level) - 1.5)
+        c += 4.0 * max(0, 8.4 - t['clarity']) + sum(max(0, b[1] + 30) / 3 for b in t['loud_breaths']) + 0.15 * max(0, abs(t['level'] - D.level) - 1.5)
     k = 1.0 if ver == 'A' else 1.7
     for s, i in zip(t['sents'], J[t['row']]['idx']):
         c += 0.45 * abs(12 * math.log2(s['hz'] / ref) - (D.cat(i)['level'] * k - 0.8))
@@ -244,6 +260,10 @@ def cost(t, J, D, ver, ref):
 def pick(res, J, D, ver, force):
     import numpy as np
     ref = float(np.median([s['hz'] for t in res.values() if 'sents' in t for s in t['sents']]))
+    for t in res.values():        # the words are checked again on every pick, so a better reading of a transcript needs no new measurement
+        if 'sents' in t:
+            want = toks(' '.join(D.lines[i]['say'] for i in J[t['row']]['idx'])); got = toks(''.join(w[0] for w in t['words']))
+            t['acc'] = round(difflib.SequenceMatcher(None, want, got, autojunk=False).ratio(), 3)
     D.level = float(np.median([t['level'] for t in res.values() if 'level' in t]))
     pools = []
     for k in range(len(J)):
@@ -516,7 +536,7 @@ def assemble(a):
     (out / 'hook_durs.json').write_text(json.dumps({'lines': [r['text'] for r in hook], 'durs': [r['dur'] for r in hook], 'pdurs': [pd[p] for p in sorted(pd)]}))
     (out / 'body_passages.json').write_text(json.dumps({'passages': [dict(passage=k, idx=j['idx'], say=j['say']) for k, j in enumerate(J) if j['idx'][0] >= hook_n]}, indent=0))
     (out / 'body_joins.json').write_text(json.dumps([dict(sentence=n + 1, boundary_t=round(r['t0'] + r['dur'], 3), how='raw takes joined' if D.raw else 'directed') for n, r in enumerate(body)], indent=1))
-    (out / 'takes_directed.json').write_text(json.dumps([dict(passage=t['row'], take=k, acc=t['acc'], minp=t['minp'], spk=t['spk']) for k, t in chosen], indent=1))
+    (out / 'takes_directed.json').write_text(json.dumps([dict(passage=t['row'], take=k, acc=t['acc'], clarity=t['clarity'], breaths=t['loud_breaths'], level=t['level']) for k, t in chosen], indent=1))
     bad = [(t['row'], k) for k, t in chosen if t['acc'] < 0.99]
     print(f"hook {sum(r['dur'] for r in hook):.1f} s, body {sum(r['dur'] for r in body):.1f} s; passages whose best take is under 0.99 heard (listen, retake): {bad or 'none'}")
 

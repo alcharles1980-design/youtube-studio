@@ -47,7 +47,7 @@ def save_partial(what):
 for i,r in enumerate(rows):
     if r.get('takes'):   # a directed row (v5, 27 Dec 2026): each take carries its own setting and punctuation -> wav/NNN_TT.wav
         for t,k in enumerate(r['takes']):
-            torch.manual_seed(1000+i+100*t)
+            torch.manual_seed(int(k.get('seed',1000+i+100*t)))   # a retake brings its own seeds
             w=m.generate(k.get('say',r['say']), exaggeration=float(k['exag']), cfg_weight=float(k['cfg']))
             torchaudio.save(f'wav/{i:03d}_{t:02d}.wav', w, m.sr); print(i, t, flush=True)
             if t%8==7: save_partial('row %d take %d'%(i,t))
