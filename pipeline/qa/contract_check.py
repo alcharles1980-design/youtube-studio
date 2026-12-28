@@ -543,15 +543,19 @@ def check_scene_pictures(v, spoken, raw, add):
     have = numbers(raw) | numbers(ledger); missing = {}
     words = [(s.get('paragraph'), t) for s in scenes for t in (str(s.get('headline') or ''), str(s.get('source_line') or ''))]
     words += [(s.get('paragraph'), t) for s, _, pic, panel in pics for t in scene_plan.shown_text(pic, panel)]
-    for p, text in words:
+    words = [(f'in paragraph {p}', t, '') for p, t in words]
+    try: page = scene_plan.page_texts(v)      # what is really drawn: split bars, payer captions, signs and any later drawing
+    except Exception as e: add('FAIL', f'NUMBERS: the texts of the built page cannot be read: {type(e).__name__}: {str(e)[:100]}'); page = []
+    words += [(f'at {k}', t, own) for k, t, own in page]
+    for p, text, own in words:
         for m in NUM.finditer(text):
             core = re.sub(r'[^\d.]', '', m.group(0)).strip('.')
             if len(core.replace('.', '')) < 2 and '.' not in core: continue
             try: val = float(core)
             except ValueError: continue
-            if val not in have: missing.setdefault(core, (p, text))
-    for core, (p, text) in sorted(missing.items()): add('FAIL', f'NUMBERS: {core} is drawn on screen in paragraph {p} ("{text[:60]}") but is not in the script, its Sources or the ledger')
-    if not missing: add('PASS', f'NUMBERS: every number the scene file puts on screen is in the script, its Sources or the ledger ({len(words)} texts read)')
+            if val not in have and not (own and val in numbers(own)): missing.setdefault(core, (p, text))
+    for core, (p, text) in sorted(missing.items()): add('FAIL', f'NUMBERS: {core} is drawn on screen {p} ("{text[:60]}") but is not in the script, its Sources or the ledger')
+    if not missing: add('PASS', f'NUMBERS: every number the scene file and the built page put on screen is in the script, its Sources or the ledger ({len(words)} texts read, {len(page)} of them from the page and its graphics file)')
     held = qnorm(' / '.join(t for _, _, t in spoken)) + ' / '
     if ledger:
         import yaml
@@ -589,10 +593,10 @@ def check_scene_film(v, add):
         for f in found[:6]: add('FAIL', f'SCENES: {f}'[:230])
         if len(found) > 6: add('FAIL', f'SCENES: and {len(found) - 6} more: python3 pipeline/qa/scene_check.py plan content/{v.name}/visuals/SCENES.yaml --video content/{v.name}')
         if not found: add('PASS', 'SCENES: the scene file passes scene_check.py plan')
-        faults, n = scene_plan.page_faults(v)
+        notes = []; faults, n = scene_plan.page_faults(v, notes)
         for f in faults[:6]: add('FAIL', f'SCENE-PAGE: {f}'[:230])
         if len(faults) > 6: add('FAIL', f'SCENE-PAGE: and {len(faults) - 6} more pictures differ between the built page and visuals/SCENES.yaml')
-        if not faults: add('PASS', f'SCENE-PAGE: the built page shows the {n} pictures of the scene file with their words')
+        if not faults: add('PASS', f'SCENE-PAGE: the built page shows the {n} pictures of the scene file with their words' + ''.join(f'; {x}' for x in notes))
     except Exception as e: add('FAIL', f'SCENES: visuals/SCENES.yaml cannot be checked: {type(e).__name__}: {str(e)[:150]}'.replace('\n', ' '))
 
 
@@ -1255,7 +1259,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_scene_film(v, add); check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_scene_film(v, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

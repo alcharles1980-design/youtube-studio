@@ -147,7 +147,7 @@ with tempfile.TemporaryDirectory() as tmp:
         pack = scene_plan.WORK / f'pictures_{v.name}'; work = pack.parent / (pack.name + '_work'); pack.mkdir(parents=True, exist_ok=True); work.mkdir(exist_ok=True)
         (pack / 'frame_fill.txt').write_text(f'video: {v.name}\n'); beats = []
         for n, (sc, i, p, extra) in enumerate(scene_plan.pictures(v)):
-            add = [{'k': 'bgm', 'img': pathlib.Path(p['file']).stem}, {'k': 'head', 't': sc['headline']}, {'k': 'src', 't': sc['source_line']}, {'k': 'src', 't': p['credit']}]
+            add = [{'k': 'bgm', 'img': pathlib.Path(p['file']).stem}, {'k': 'head', 't': sc['headline']}, {'k': 'src', 't': sc['source_line']}, {'k': 'src', 'cr': 1, 't': p['credit']}]
             add += [{'k': 'tag', 't': w, 't0': n * 3.0 + 1} for w in scene_plan.shown_text(p, extra)]
             beats.append({'id': f'{sc["scene"]}.{i}', 't0': n * 3.0, 'dur': 3.0, 'add': add})
         edit(beats)
@@ -168,6 +168,61 @@ with tempfile.TemporaryDirectory() as tmp:
     check('v5: a stub scene file beside a film built from spec.py fails', any(l == 'FAIL' and 'names no BUILDER' in m for l, m in got), got)
     (b / 'visuals/SCENES.yaml').write_text((b / 'visuals/SCENES.yaml').read_text().replace('words: "Today"', 'words: "TBD"'))
     check('v5: the render gate runs the scene check', any(l == 'FAIL' and m.startswith('SCENES:') for l, m in film(b)), film(b))
+
+    # v5: what the builder leaves out on purpose, and what the page draws that the plan's text lists do not name
+    g = video(tmp, '2026-12-30-full'); (g / 'visuals/spec.py').write_text("BUILDER = 'visuals/v5/build_scenes.py'\n"); sf = g / 'visuals/SCENES.yaml'
+    sf.write_text(sf.read_text().replace('  - file: visuals/backgrounds/two.jpg', '  - file: visuals/backgrounds/two.jpg\n    layout: sum\n    graphic: {title: "MONEY", terms: [{big: "Alpha", small: "from trade"}]}').replace('words: "Today"', 'words: "Say again"'))
+    stops, srcs = g / 'visuals/v5/stops.py', g / 'visuals/sources.yaml'
+    stops.write_text("def takeaway(headline, pic):\n    return pic['text']['words'] != 'Say again'\n")
+    srcs.write_text('items:\n- {id: two, credit_line: "Image: NASA / JSC", date_created: "1987-05-01"}\n')
+    def page(*edits):
+        def all_(B):
+            for e in edits: e(B[1]['add'])
+        build(g, all_); return film(g)
+    def drop(words): return lambda add: add.__delitem__(next(n for n, o in enumerate(add) if o.get('t') == words))
+    def scene_page(got): return [m for l, m in got if l == 'FAIL' and m.startswith('SCENE-PAGE')]
+    no_take, no_credit = drop('Say again'), drop('Photo: NASA, May 2020')
+    got = page(no_take)
+    check('v5: a takeaway line the builder\'s takeaway() leaves out passes', not scene_page(got) and any('takeaway lines left out' in m for l, m in got), got)
+    check('v5: the graphic\'s own words may not be lost with it', scene_page(page(no_take, drop('from trade'))), page(no_take, drop('from trade')))
+    got = page(no_credit)
+    check('v5: a NASA credit off a full-frame graphic passes when sources.yaml holds its line', not scene_page(got) and any('package description' in m for l, m in got), got)
+    srcs.write_text('items:\n- {id: two, date_created: "1987-05-01"}\n'); got = page(no_credit)
+    check('v5: and fails when it does not', any('credit_line' in m for m in scene_page(got)), got)
+    srcs.write_text('items:\n- {id: two, credit_line: "Image: NASA / JSC", date_created: "1987-05-01"}\n')
+    stops.write_text("def takeaway(headline, pic):\n    return True\n"); got = page(no_take)
+    check('v5: a takeaway line the builder\'s rule keeps may not be missing', scene_page(got), got)
+    stops.unlink(); got = page(no_take)
+    check('v5: with no builder rule nothing may be left out', scene_page(got), got)
+    bar = lambda add: (drop('Alpha')(add), add.append({'k': 'gsplit', 'total': '$9bn', 'total_label': 'trade', 'parts': [[0.5, 'from trade', 'cyan', 0.2]]}))
+    split = 'p01.1.0: {mode: sum, title: "DISHES", items: [["&#215; 12", "", cyan]]}\nsplit: {Alpha: {total: "$9bn", total_label: "trade", parts: [from], suffix: [""], colours: [cyan]}}\n'
+    (g / 'visuals/v5/graphics.yaml').write_text(split)
+    check('v5: a term the split bar replaces is not a lost word', not scene_page(page(bar)), page(bar))
+    check('v5: without the bar on the page it is', scene_page(page(drop('Alpha'))), page(drop('Alpha')))
+    held = lambda o: lambda add: add.append(o)
+    got = page(held({'k': 'tag', 't': 'Bankrupt'}))
+    check('v5: a page word that no plan file holds fails', any('no plan file holds: bankrupt' in m for m in scene_page(got)), got)
+    def numbers(*edits):
+        page(*edits); out = []
+        cc.check_scene_pictures(g, [('', '', 'a'), ('', '', 'b')], '$9bn 10-Q Q3 2026 12', lambda l, m: out.append((l, m)))
+        return [m for l, m in out if m.startswith('NUMBERS')]
+    got = numbers()
+    check('v5: a credit year that is not its picture\'s own record fails', any(m.startswith('NUMBERS: 2020') for m in got), got)
+    srcs.write_text(srcs.read_text().replace('1987', '2020')); got = numbers()
+    check('v5: the credit\'s year is its picture\'s own record, not a claim of the script', got and all('every number' in m for m in got), got)
+    for what, el in (('a split total', {'k': 'gsplit', 'total': '$777bn', 'total_label': '', 'parts': []}), ('a payer caption', {'k': 'gwho', 'items': [['a', 'b', 'cyan', 'new', 0.1, '', 'held 777']]}),
+                     ('a new key', {'k': 'gsum', 'banner': 777}), ('a new kind of drawing', {'k': 'ticker', 'rows': [], 'lines': ['$777bn']})):
+        got = numbers(held(el))
+        check(f'v5: a number in {what} on the page is read', any(m.startswith('NUMBERS: 777') for m in got), got)
+    got = numbers(held({'k': 'gchart', 'box': [777, 1, 2, 3], 'items': [['a', 777, '$9bn', 'cyan', 777]]}))
+    check('v5: sizes, bar heights and delays are not numbers on screen', got and all('every number' in m for m in got), got)
+    (g / 'visuals/v5/graphics.yaml').write_text(split.replace('total: "$9bn"', 'total: "$91.6bn"')); got = numbers()
+    check('v5: an edited split total is read before the page is rebuilt', any(m.startswith('NUMBERS: 91.6') for m in got), got)
+    (g / 'visuals/v5/graphics.yaml').write_text(split)
+    hidden = held({'k': 'gwho', 'items': [['', '', 'cyan', 'new', 0.1, 'data:image/jpeg;base64,+fly+', '']]})
+    build(g, lambda B: (B[0]['add'].__delitem__(next(n for n, o in enumerate(B[0]['add']) if o.get('t') == 'Rockets fly')), B[0]['add'].__delitem__(1), hidden(B[0]['add'])))
+    got = scene_page(film(g))
+    check('v5: letters inside an embedded picture are not words on screen', any('fly' in m for m in got), got)
 
     for n, broken in enumerate(('scenes: [\n', '')):
         k = video(tmp, f'2026-12-30-broken{n}'); (k / 'visuals/SCENES.yaml').write_text(broken); (k / 'script.md').write_text('## Hook\n[x] Alpha rockets fly high today.\n')
