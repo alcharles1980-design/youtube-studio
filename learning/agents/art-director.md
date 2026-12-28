@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i127 NEW -> NEW: hook_page templates should compute NUMBER_HOLDS from the shot table, so a re-timed voice... -> no check yet
 - i174 NEW -> NEW: charts.py `save` could keep a backup of a hand-cleaned background so an inpaint... -> no check yet
 - i184 PL85 -> plan_holds passed a hold the seam check caught: a tag drawn under a full-frame... -> no check yet
-- ... and 31 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 32 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
