@@ -1,0 +1,143 @@
+Checks by the scriptwriter, script draft 5c, 28 Dec 2026
+== contract
+WARN  CLAIMS: 8 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN  QUOTE-GROUND (advisory for this video): 9 finding(s), first: quotation in spec.py paragraph 8 quote card is not word for word in any saved source: "THOUGHT TO BE A FUEL LEAK" (python3 pipeline/qa/quote_ground.py content/2026-12-17-spacex-filings-story)
+WARN  EVIDENCE (advisory for this video): 21 finding(s), first: research/sources/apollo-2026-02-25-10k-excerpt.txt has no recorded sha256 (1 row(s), first c171): --stamp it when the so (python3 pipeline/qa/evidence_check.py content/2026-12-17-spacex-filings-story)
+WARN  NAMES: 22 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN  REVIEWED-VERSION: 2026-12-28_fact_review_draft5b.md read script 559b1b4f4786, but the script now is d08eee9097fa: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+WARN  LEDGER-CHANGED: 9 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob 8225346397d3b5daf6caf283292b272b332b0858): the fact-checker re-opens c37, c43, c45, c65, c82, c155, c199, c200, c201
+0 FAIL, 6 WARN  (stage: script)
+== note_screen
+NOTE-SCREEN: 0 FAIL, 45 WARN (58 body paragraphs read)
+== say
+        AI | ...at it is building is for AI, and all that building n... -> at it is building is for AI, and all that building n
+        12 | ...is still shrinking.  On 12 June 2027, the lock-up o... -> is still shrinking.  On 12 June twenty twenty-seven, the lock-up o
+     2027, | ...l shrinking.  On 12 June 2027, the lock-up on Musk's ow... -> l shrinking.  On 12 June twenty twenty-seven, the lock-up on Musk's ow
+     2027, | ..., not to SpaceX.  During 2027, SpaceX also plans to clo... -> , not to SpaceX.  During twenty twenty-seven, SpaceX also plans to clo
+== quote_ground
+WARN  QUOTE-GROUND: c04 value 300 is not written in its own quote: "On March 20, Space Exploration Technologies (SpaceX) conducted the second launch"
+WARN  QUOTE-GROUND: c16 value 34 is not written in its own quote: "In December 2015, we achieved what many deemed impossible: landing a rocket laun"
+WARN  QUOTE-GROUND: c46 value 18,000,000,000 is not written in its own quote: "$6.0 billion aggregate principal amount of its 5.650% Senior Notes due 2033 (the"
+WARN  QUOTE-GROUND: c97 value 35 is not written in its own quote: "Grew our customer launch pipeline, including signing three additional NASA ISS C"
+WARN  QUOTE-GROUND: c141 value 1,250,000,000 is not written in its own quote: "in May 2026, we entered into Cloud Services Agreements with Anthropic PBC (“Anth"
+QUOTE-GROUND: 0 FAIL, 9 WARN
+== tells
+sentences 176, words 2510, mean 14.3, sd 6.2, short(<=5) 11, long(>=25) 7
+questions: 8
+
+PHRASE HITS
+
+TRIPLETS
+    dollars building data centres, rockets and satellites.
+   Its own filings, with records from NASA and from the FAA,
+    new money was for deliveries, so it depended on flying again and again.
+   shipping firms, other businesses and governments,
+   Add interest on its debt, tax and the rest, and its costs came to about 4.
+   and so did subscriptions, data deals and access to its Grok AI models.
+    on its list was AI computing, then launch and satellites.
+    of about 100 billion dollars, most of it cash and the rest lent to governments.
+    profit of 705 million dollars, before interest and tax.
+    centres full of AI computers, rockets and launch sites, and Starlink satellites.
+    of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for AI.
+   Next came NASA, milestone by milestone and later delivery by delivery.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025. | After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars. | That profit alone was
+   That was about 4.6 years of sales, at its 2025 pace. | Growth is what the prospectus said the money was for. | First on its list was AI computing, then launch and satellites.
+   Think of data centres full of chips, measured by the electricity they can draw. | SpaceX's computing capacity nearly tripled in a year, to 1.7 gigawatts by September 2026. | Not all of the next machines will be paid for 
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+   Not every number is going up, either. Launches fell to 35 in the third quarter of 2026, from 44 a year earlier.
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['raising']: NASA later added more to the deal, but in the end SpaceX put...
+  ['flying']: Unlike the milestone payments, this new money was for delive...
+  ['dragon']: The milestone money helped pay for the Falcon 9 rocket and t...
+  ['stage']: It launched a rocket to space and landed its first stage bac...
+  ['cents']: For every dollar of AI sales that quarter, SpaceX spent abou...
+  ['starship']: One of the new orders is to land cargo on the Moon with Star...
+  ['operating']: Starlink's operating profit in the third quarter was about d...
+  ['customer']: A single customer of the AI business accounted for 34.5 perc...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.43  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 5  [flag >= 5]
+  spoken sentences over 25 words: 5  [ear rule: one breath; keep few]
+  distinct first words: 0.60  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors.
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 50 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  5 (2.0 per 1k words): , keeping, , using, , shipping, , running, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spacex spent billion dollars; was more than the; so who has paid; who has paid for; has paid for spacex; which of the three; of the three pays; the three pays for; three pays for the; pays for the others; pay for spacex's next; to the space station; paying its own running; its own running costs; on our reading of
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars.
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+== fix_quotes
+NOTE FIX-QUOTES reviewed script = commit 43294e0c
+FIX-QUOTES: PASS: 4 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+== fact_diff (against draft 5b)
+# Fact diff: git:eb6512f0:content/2026-12-17-spacex-filings-story/script.md -> content/2026-12-17-spacex-filings-story/script.md
+
+0 fact mentions gone, 2 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **name** `AI`: Starlink brought in more than a third and the AI business about half.
+- **name** `SpaceX`: In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "AI is where the pile is going." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Days after publishing that prospectus, SpaceX had sold a slice of itself to outside investors." <- c37 (SpaceX Form 8-K filed 15 Jun 2026 (accession 0001628280-26-043288), Item 8.01: "On June 15,
+- removed:   - "Days after publishing that prospectus, SpaceX turned to the public, and sold a slice of itself to outside investors." <- c37 (SpaceX Form 8-K filed 15 Jun 2026 (accession 0001628280-26-043288), I
+- added:   - "Of the sales in those three months, the rockets brought in about one dollar in every eight." <- c199 (ours: c52 / c51, = 0.1212)
+- removed:   - "Of the sales in those three months, the rockets brought in about one dollar in every eight." <- c65 (ours: c54 / c51, = 0.5187)
+- removed:   - "On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end." <- c43 (SpaceX 424B4, Shares Eligible for Future Sale: "Together, the shares
+- added:   - "On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end." <- c43 (SpaceX 424B4, Shares Eligible for Future Sale: "Together, the shares
+- added:   - "On our reading, AI is where most of the pile is going." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Some of that cleared an older debt, a stop-gap called a bridge loan." <- c200 (SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026, Liquidity: "partially used to repay the SpaceX Br
+- removed:   - "Some of that cleared an older debt, a stop-gap called a bridge loan." <- c45 (SpaceX Form 8-K filed 26 Jun 2026 (accession 0001628280-26-045763), Item 8.01: "the Company issued $7.0 billion aggre
+- removed:   - "SpaceX's cash, and the money it had lent to governments, fell by about as much in just three months." <- c82 (ours: (c80 + c81) - (c78 + c79), = -10154000000); c155 (SpaceX Form 10-Q for the quar
+- removed:   - "The pile covered the difference." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "The pile, as we read it, covered the difference." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months." <- c82 (ours: (c80 + c81) - (c78 + c79), = -10154000000); c155 (SpaceX Form 10-Q for 
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
