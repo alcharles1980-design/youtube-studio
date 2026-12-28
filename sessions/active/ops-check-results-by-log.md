@@ -6,7 +6,7 @@ Branch: ops/check-results-by-log
 Status: building
 
 ## Next step
-- push the branch, then `python3 pipeline/cloud_gate.py <head>` and a fresh review (decision, proof and commands: /home/claude/v5_handoff/CR167.md)
+- python3 pipeline/cloud_gate.py HEAD (after pushing the branch), then a fresh review; details /home/claude/v5_handoff/CR167.md
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -29,4 +29,4 @@ Next step: python3 pipeline/cloud_gate.py HEAD (after pushing the branch), then 
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
 
-Next step: push the branch, then `python3 pipeline/cloud_gate.py <head>` and a fresh review (decision, proof and commands: /home/claude/v5_handoff/CR167.md)
+Next step: python3 pipeline/cloud_gate.py HEAD (after pushing the branch), then a fresh review; details /home/claude/v5_handoff/CR167.md
