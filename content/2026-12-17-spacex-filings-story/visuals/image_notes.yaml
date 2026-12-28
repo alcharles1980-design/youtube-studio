@@ -1295,3 +1295,220 @@ images:
     h: 1088
     portrait: true
     note: Elon Musk as a young man in his early thirties, short brown hair, open collar pale blue shirt, three quarter view looking right, warm crimson and cream painted background.
+  v5q_p01_c01:
+    p: 1
+    w: 1920
+    h: 1088
+    note: a chain of tiny green coral islands in a huge deep blue ocean seen from very high, a few white clouds, morning.
+  v5q_p02_c02:
+    p: 2
+    w: 1920
+    h: 1088
+    note: a tall white airport control tower with dark glass windows against a clear blue sky, no signs.
+  v5q_p06_c02:
+    p: 6
+    w: 1920
+    h: 1088
+    note: close view of a blank polished brass nameplate being screwed onto a red brick wall beside a workshop door, a hand with a screwdriver, morning sun.
+    people: true
+  v5q_p09_c01:
+    p: 9
+    w: 1920
+    h: 1088
+    note: close view of a thick bound blank agreement with two fountain pens and a small model space capsule on a polished wooden table, window light.
+  v5q_p12_c01:
+    p: 12
+    w: 1920
+    h: 1088
+    note: close view of a small audio recorder and a studio microphone on a table beside a metal rocket engine nozzle model, warm lamp.
+  v5q_p25_c01:
+    p: 25
+    w: 1920
+    h: 1088
+    note: a long warehouse aisle stacked to the roof with plain white boxed satellite dish kits, a forklift, bright daylight from the far door.
+  v5q_p26_c01:
+    p: 26
+    w: 1920
+    h: 1088
+    note: a technician seen from behind cleaning the white face of a large satellite dish from a lift, bright blue sky.
+    people: true
+  v5q_p28_c01:
+    p: 28
+    w: 1920
+    h: 1088
+    note: welders seen from behind working on huge shiny stainless steel rocket rings inside a tall white tent, sparks.
+    people: true
+  v5q_p28_c02:
+    p: 28
+    w: 1920
+    h: 1088
+    note: a very large shiny stainless steel rocket section on a multi wheeled transporter driving along a flat coastal road at golden hour.
+  v5q_p28_c03:
+    p: 28
+    w: 1920
+    h: 1088
+    note: an empty steel launch mount and flame trench on a flat coast at dawn, a tall tower beside it, no rocket.
+  v5q_p31_c02:
+    p: 31
+    w: 1920
+    h: 1088
+    note: two modern glass buildings joined by a new enclosed walkway being lifted into place by a crane, sunrise.
+  v5q_p31_c03:
+    p: 31
+    w: 1920
+    h: 1088
+    note: two workers in blue overalls seen from behind rolling a tall black computer cabinet through wide doors into a bright aerospace factory hall.
+    people: true
+  v5q_p33_c03:
+    p: 33
+    w: 1920
+    h: 1088
+    note: a busy loading yard with many trucks unloading heavy crates of equipment at a factory, seen from above, late sun.
+  v5q_p33_c05:
+    p: 33
+    w: 1920
+    h: 1088
+    note: close view of an open shop till drawer with only a few coins left in its trays, side light.
+  v5q_p34_c02:
+    p: 34
+    w: 1920
+    h: 1088
+    note: a small white satellite dish on a post in the foreground dwarfed by an enormous windowless computing hall behind it, dusk.
+  v5q_p35_c05:
+    p: 35
+    w: 1920
+    h: 1088
+    note: a conveyor belt in a bright packing hall carrying a line of plain white satellite terminal boxes.
+  v5q_p36_c01:
+    p: 36
+    w: 1920
+    h: 1088
+    note: close view of a finger running down a page of a thick printed report, the small print softly blurred, a yellow highlighter beside it.
+    people: true
+  v5q_p38_c03:
+    p: 38
+    w: 1920
+    h: 1088
+    note: a vast data hall seen from a high walkway, long rows of cabinets glowing bright orange.
+  v5q_p39_c05:
+    p: 39
+    w: 1920
+    h: 1088
+    note: long rows of server cabinets with streaks of green and white status light, low viewpoint down the aisle.
+  v5q_p39_c06:
+    p: 39
+    w: 1920
+    h: 1088
+    note: rows of huge industrial cooling fans on the roof of a computing hall under a bright sky, seen from above.
+  v5q_p39_c07:
+    p: 39
+    w: 1920
+    h: 1088
+    note: a heavy data hall door standing half open with bright light beyond, cable trays overhead.
+  v5q_p40_c05:
+    p: 40
+    w: 1920
+    h: 1088
+    note: close view of a hand sliding two small coins away from a larger group of coins on a dark wooden desk.
+    people: true
+  v5q_p41_c01:
+    p: 41
+    w: 1920
+    h: 1088
+    note: a tall yellow crane lifting a steel beam high over a half built hall, deep blue sky, low viewpoint.
+  v5q_p45_c04:
+    p: 45
+    w: 1920
+    h: 1088
+    note: an enormous construction site with many cranes and half built halls at orange dusk, aerial view.
+  v5q_p49_c06:
+    p: 49
+    w: 1920
+    h: 1088
+    note: a robot arm holding a round silicon wafer with rainbow reflections in a clean yellow lit chip factory.
+  v5q_p49_c09:
+    p: 49
+    w: 1920
+    h: 1088
+    note: a vast clean room chip factory with long rows of white machines under yellow light, two workers in white suits far away.
+    people: true
+  v5q_p49_c10:
+    p: 49
+    w: 1920
+    h: 1088
+    note: an unfinished steel frame of a large factory with an idle crane and stacked beams, weeds in the foreground, bright overcast sky.
+  v5q_p49_c11:
+    p: 49
+    w: 1920
+    h: 1088
+    note: an engineer in a white clean room suit seen from behind fitting a circuit board into an open compact satellite on a work stand.
+    people: true
+  v5q_p51_c01:
+    p: 51
+    w: 1920
+    h: 1088
+    note: close view of an amber warning beacon glowing on top of a server cabinet in a dim data hall.
+  v5q_p51_c02:
+    p: 51
+    w: 1920
+    h: 1088
+    note: one single server cabinet glowing bright among many dark switched off cabinets in a data hall.
+  v5q_p51_c03:
+    p: 51
+    w: 1920
+    h: 1088
+    note: close view of an empty blank name card holder on a black server cabinet door.
+  v5q_p52_c01:
+    p: 52
+    w: 1920
+    h: 1088
+    note: a crowded stock exchange trading floor seen from a high balcony, many blue lit screens with no writing, people seen from behind.
+    people: true
+  v5q_p52_c02:
+    p: 52
+    w: 1920
+    h: 1088
+    note: close view of a tall stack of blank ballot papers beside one single blank paper on a polished table.
+  v5q_p52_c03:
+    p: 52
+    w: 1920
+    h: 1088
+    note: close view of one hand dropping a very thick bundle of blank ballot papers into a clear ballot box, bright room.
+    people: true
+  v5q_p54_c01:
+    p: 54
+    w: 1920
+    h: 1088
+    note: a shiny unbadged red electric sedan parked beside a large rocket engine nozzle inside a bright hangar.
+  v5q_p54_c02:
+    p: 54
+    w: 1920
+    h: 1088
+    note: the long low front of a modern electric car factory at dawn with rows of new unbadged cars outside, no signs.
+  v5q_p55_c02:
+    p: 55
+    w: 1920
+    h: 1088
+    note: a car transporter truck and a rocket transporter truck driving away from each other on a long desert highway, aerial view.
+  v5q_p57_c04:
+    p: 57
+    w: 1920
+    h: 1088
+    note: a huge new computing campus under construction with cranes, seen from the air at sunset, concrete and steel everywhere.
+  v5q_p57_c05:
+    p: 57
+    w: 1920
+    h: 1088
+    note: close view of hands holding a magnifying glass over a printed table of figures, softly blurred print, a calculator beside it.
+    people: true
+  v5q_p59_c03:
+    p: 59
+    w: 1920
+    h: 1088
+    note: a tall metal gate swinging open onto a sunny straight road through green fields.
+  v5q_p59_c04:
+    p: 59
+    w: 1920
+    h: 1088
+    note: a man seen from behind walking out through an open glass door into bright sunshine carrying a plain folder.
+    people: true
