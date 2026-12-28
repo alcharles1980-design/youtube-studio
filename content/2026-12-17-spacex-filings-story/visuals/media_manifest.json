@@ -6611,6 +6611,27 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/backgrounds/v5_p6a_street.jpg",
+   "sha256": "474e3470b04059bbbb45ce88a0cc4d991cce9310502f6caa8dd62e13641a5d3e",
+   "size": 525263,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p6a_street.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/v5_p6b_coast.jpg",
+   "sha256": "fd2a95c4045565eade500be56511bdb223c01c110760b6bfc7ca2444a0b0230e",
+   "size": 832070,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p6b_coast.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/v5_p6e_musk_painting.jpg",
+   "sha256": "280f30fd5ed609a11830b3a54dfd07527eba867f1daa55463d58e80369de2f8b",
+   "size": 456781,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p6e_musk_painting.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/backgrounds/v5_shotwell.jpg",
    "sha256": "81a3fd7a4229b28871b8a63ddf77af32e2011b97f5405c124e357627f5d10498",
    "size": 503830,
@@ -7973,6 +7994,34 @@
    "sha256": "d31f3186ff7609217195a42b4ac8c09bbb83d4ee4a1b2440fd913818ffaa4418",
    "size": 770512,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p56_01.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/v5s_p24_01.jpg",
+   "sha256": "a6fbebde29c920be6aad3dac4c78f731337f1dcc5c52134c0ca2ac32ec032479",
+   "size": 284806,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v5s_p24_01.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/v5s_p24_02.jpg",
+   "sha256": "e3843f5a9a642f3cf18c944d00a297b1f12e2dbc8d49f01633adc67a51995baf",
+   "size": 548153,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v5s_p24_02.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/v5s_p54_01.jpg",
+   "sha256": "359daec24a81d8b539675976968050b416f9ed3d6e36bd70d2421c21f71e55c2",
+   "size": 340460,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v5s_p54_01.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/v5s_p60_01.jpg",
+   "sha256": "6024a8d4df9ebbb0cbd9aada7535d2ab3c082c40ee96153170a67390f61a4ebc",
+   "size": 394308,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v5s_p60_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
@@ -13566,6 +13615,34 @@
    "sha256": "35129d5eadbaeabdb7a185e8a46b0178b721fe9bfcf9369fb655782d99190e25",
    "size": 124066,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/depth/v5r_p56_01.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/v5s_p24_01.png",
+   "sha256": "545bb434b0776460c3e17705467aeff388f2dfab98a8b8d57e34d26ab84d3ebb",
+   "size": 70411,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/depth/v5s_p24_01.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/v5s_p24_02.png",
+   "sha256": "6b8730470e9bab93c865bf82977bbdff8d66a90b56133bcf091f8509639443f8",
+   "size": 111511,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/depth/v5s_p24_02.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/v5s_p54_01.png",
+   "sha256": "8bc012eeb1196e361acb0bc6d3d39fb2eded8e2505aa7f6e62ffb860b04e11d2",
+   "size": 126398,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/depth/v5s_p54_01.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/v5s_p60_01.png",
+   "sha256": "6b4eb0f6fd53d004c0f8bbdbaa29982a9613e6975a18fb723669b993a8420673",
+   "size": 171612,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/depth/v5s_p60_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   }
  ]

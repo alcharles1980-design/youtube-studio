@@ -115,7 +115,7 @@ scenes:
       at_about_s: 17.0
       place: bottom left
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5p_p01_20.jpg
+  - file: visuals/backgrounds/v5_p8a_launch.jpg
     from_words: its first rocket
     seconds: 1.9
     text:
@@ -191,7 +191,7 @@ scenes:
     seconds: 4.1
     text:
       type: key phrase
-      words: Who has paid for SpaceX?
+      words: At each step since its first days
       arrives_on: paid for SpaceX
       at_about_s: 29.9
       place: top right
@@ -308,6 +308,7 @@ scenes:
       arrives_on: about half
       at_about_s: 55.1
       place: bottom right
+      share: 0.519
     credit: ILLUSTRATION
   link_to_next: the biggest seller raises the question
 - paragraph: 5
@@ -318,7 +319,7 @@ scenes:
   dur: 9.7
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
-  - file: visuals/backgrounds/v5_p00_03.jpg
+  - file: visuals/backgrounds/v5r_p31_02.jpg
     from_words: The newest of
     seconds: 4.7
     text:
@@ -387,7 +388,7 @@ scenes:
   spoken: Before any NASA money, there was private money, some of it Musk's own.
   t0: 75.6
   dur: 4.6
-  source_line: SEC EDGAR index (2002-2008); NASA SP-2014-617, chapter 5.
+  source_line: SEC EDGAR index (2002-2008); US Congress hearing, 24 Jul 2003.
   pictures:
   - file: visuals/backgrounds/v5p_p07_20.jpg
     from_words: Before any NASA
@@ -418,7 +419,7 @@ scenes:
   dur: 9.4
   source_line: SEC EDGAR, SpaceX filing index (Regulation D notices, 2002-2008).
   pictures:
-  - file: visuals/backgrounds/v5_p07_03.jpg
+  - file: visuals/backgrounds/v5_p02_03.jpg
     from_words: In August 2002,
     seconds: 4.2
     text:
@@ -661,7 +662,7 @@ scenes:
     seconds: 1.9
     text:
       type: key phrase
-      words: Raising it was hard
+      words: SpaceX had to raise money
       arrives_on: hard
       at_about_s: 134.1
       place: top right
@@ -1250,7 +1251,7 @@ scenes:
       at_about_s: 280.9
       place: top right
     credit: 'Photo: NASA, May 2018'
-  - file: visuals/backgrounds/v5p_p24_01.jpg
+  - file: visuals/backgrounds/v5p_p57_03.jpg
     from_words: brings money in
     seconds: 1.9
     text:
@@ -1282,7 +1283,7 @@ scenes:
       - 0.3
       - 0.5
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5_p24_04.jpg
+  - file: visuals/backgrounds/v5s_p24_01.jpg
     from_words: airlines, shipping firms,
     seconds: 1.8
     text:
@@ -1292,8 +1293,8 @@ scenes:
       at_about_s: 286.4
       place: bottom left
       arrow_to_xy:
-      - 0.5
-      - 0.5
+      - 0.45
+      - 0.43
     credit: ILLUSTRATION
   - file: visuals/backgrounds/v5_p24_05.jpg
     from_words: other businesses and
@@ -1314,7 +1315,7 @@ scenes:
   dur: 9.1
   source_line: SpaceX 424B4, Business, Connectivity.
   pictures:
-  - file: visuals/backgrounds/v5_p24_07.jpg
+  - file: visuals/backgrounds/v5s_p24_02.jpg
     from_words: and reaches ordinary
     seconds: 4.4
     text:
@@ -1343,7 +1344,7 @@ scenes:
   dur: 6.1
   source_line: SpaceX 424B4 (11 Jun 2026); our sum.
   pictures:
-  - file: visuals/backgrounds/v5p_p25_01.jpg
+  - file: visuals/backgrounds/v5p_p00_01.jpg
     from_words: Sales almost tripled
     seconds: 2.7
     text:
@@ -1405,11 +1406,11 @@ scenes:
     from_words: That profit alone
     seconds: 3.6
     text:
-      type: small chart
-      words: Starlink profit $4.4bn / rocket sales $4.1bn
+      type: key phrase
+      words: More than the rocket business brought in
       arrives_on: rocket business
       at_about_s: 315.1
-      place: top right
+      place: bottom left
     credit: 'Photo: NASA, July 2019'
   - file: visuals/archive/nasa_ksc_20180402_ph_awg05_0022.jpg
     from_words: brought in from
@@ -1567,7 +1568,7 @@ scenes:
     seconds: 3.2
     text:
       type: key phrase
-      words: A rocket company?
+      words: Easy to think so
       arrives_on: rocket company
       at_about_s: 354.4
       place: bottom right
@@ -1685,7 +1686,7 @@ scenes:
       - 0.6
       - 0.4
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5r_p31_03.jpg
+  - file: visuals/backgrounds/v5_p34_01.jpg
     from_words: that also owned
     seconds: 2.5
     text:
@@ -1694,9 +1695,6 @@ scenes:
       arrives_on: social network
       at_about_s: 385.5
       place: bottom right
-      arrow_to_xy:
-      - 0.4
-      - 0.5
     credit: ILLUSTRATION
   link_to_next: what xAI owned, and who controlled both
 - paragraph: 32
@@ -1756,7 +1754,7 @@ scenes:
       at_about_s: 402.5
       place: bottom left
     credit: 'Photo: NASA, December 2022'
-  - file: visuals/backgrounds/v5p_p33_01.jpg
+  - file: visuals/backgrounds/v5_p08_03.jpg
     from_words: You might take
     seconds: 2.9
     text:
@@ -1817,7 +1815,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5q_p33_c05.jpg
+  - file: visuals/backgrounds/v5_p33_05.jpg
     from_words: and its costs
     seconds: 4.9
     text:
@@ -1988,7 +1986,7 @@ scenes:
   dur: 8.0
   source_line: SpaceX 424B4, Use of Proceeds.
   pictures:
-  - file: visuals/backgrounds/v5q_p36_c01.jpg
+  - file: visuals/backgrounds/v5_p30_03.jpg
     from_words: Growth is what
     seconds: 3.1
     text:
@@ -2085,7 +2083,7 @@ scenes:
       - 0.5
       - 0.45
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5p_p37_03.jpg
+  - file: visuals/backgrounds/v5_p14_03.jpg
     from_words: and get it
     seconds: 2.5
     text:
@@ -2164,7 +2162,7 @@ scenes:
     seconds: 2.2
     text:
       type: key phrase
-      words: Can it pay its own way yet?
+      words: The business, not the pile
       arrives_on: own way
       at_about_s: 493.7
       place: top right
@@ -2188,7 +2186,7 @@ scenes:
       at_about_s: 495.5
       place: top right
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5_p38_01.jpg
+  - file: visuals/backgrounds/v5q_p39_c05.jpg
     from_words: in the third
     seconds: 5.6
     text:
@@ -2217,7 +2215,7 @@ scenes:
   dur: 9.2
   source_line: SpaceX Q3 2026 release; 424B4, Business; 10-Q Q3 2026; 8-K 14 Aug 2026.
   pictures:
-  - file: visuals/backgrounds/v5r_p38_04.jpg
+  - file: visuals/backgrounds/v5_p36_01.jpg
     from_words: SpaceX gives three
     seconds: 2.9
     text:
@@ -2413,7 +2411,7 @@ scenes:
     seconds: 2.5
     text:
       type: key phrase
-      words: Profit leaves something out
+      words: 'Left out: what SpaceX built'
       arrives_on: leaves something
       at_about_s: 558.8
       place: top right
@@ -2511,7 +2509,7 @@ scenes:
   dur: 7.6
   source_line: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.
   pictures:
-  - file: visuals/backgrounds/v5_p41_04.jpg
+  - file: visuals/backgrounds/v5q_p52_c01.jpg
     from_words: After paying its
     seconds: 4.8
     text:
@@ -2606,12 +2604,12 @@ scenes:
     seconds: 2.5
     text:
       type: key phrase
-      words: The pile was shrinking
+      words: While SpaceX was building
       arrives_on: shrinking
       at_about_s: 603.7
       place: top right
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5r_p43_02.jpg
+  - file: visuals/backgrounds/v5_p43_03.jpg
     from_words: Together, SpaceX's cash
     seconds: 4.7
     text:
@@ -2640,7 +2638,7 @@ scenes:
   dur: 10.8
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
-  - file: visuals/backgrounds/v5r_p44_03.jpg
+  - file: visuals/backgrounds/v5_p40_01.jpg
     from_words: Now set that
     seconds: 3.9
     text:
@@ -2660,7 +2658,7 @@ scenes:
       at_about_s: 619.9
       place: top right
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5p_p44_01.jpg
+  - file: visuals/backgrounds/v5r_p30_04.jpg
     from_words: 2 dollars and
     seconds: 2.6
     text:
@@ -2699,7 +2697,7 @@ scenes:
       at_about_s: 627.1
       place: bottom right
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5r_p45_03.jpg
+  - file: visuals/backgrounds/v5r_p42_02.jpg
     from_words: AI took most
     seconds: 2.4
     text:
@@ -2718,7 +2716,7 @@ scenes:
   dur: 12.7
   source_line: SpaceX Q3 2026 10-Q and release; our sums.
   pictures:
-  - file: visuals/backgrounds/v5p_p45_01.jpg
+  - file: visuals/backgrounds/v5p_p34_01.jpg
     from_words: And it wasn't
     seconds: 3.6
     text:
@@ -2870,7 +2868,7 @@ scenes:
   dur: 10.3
   source_line: SpaceX Q3 2026 release; 424B4.
   pictures:
-  - file: visuals/backgrounds/v5_p47_04.jpg
+  - file: visuals/backgrounds/v5_p28_01.jpg
     from_words: That rocket is
     seconds: 2.4
     text:
@@ -3007,7 +3005,7 @@ scenes:
     seconds: 2.7
     text:
       type: key phrase
-      words: 'The biggest bill: AI'
+      words: Data centres full of chips
       arrives_on: for AI
       at_about_s: 701.0
       place: top right
@@ -3138,7 +3136,7 @@ scenes:
   dur: 7.3
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
-  - file: visuals/backgrounds/v5_p49_11.jpg
+  - file: visuals/backgrounds/v5q_p49_c10.jpg
     from_words: but SpaceX's own
     seconds: 4.5
     text:
@@ -3199,7 +3197,7 @@ scenes:
   dur: 13.5
   source_line: SpaceX Q3 2026 release; 10-Q.
   pictures:
-  - file: visuals/archive/nasa_iss066e146457.jpg
+  - file: visuals/backgrounds/v5_p02_04.jpg
     from_words: There is good
     seconds: 2.9
     text:
@@ -3208,7 +3206,7 @@ scenes:
       arrives_on: good news
       at_about_s: 755.5
       place: bottom left
-    credit: 'Photo: NASA, February 2022'
+    credit: ILLUSTRATION
   - file: visuals/backgrounds/v5p_p50_01.jpg
     from_words: Starlink's operating profit
     seconds: 5.7
@@ -3238,7 +3236,7 @@ scenes:
   dur: 8.7
   source_line: SpaceX Q3 2026 release; 10-Q.
   pictures:
-  - file: visuals/archive/nasa_iss042e037793.jpg
+  - file: visuals/backgrounds/v5_p30_04.jpg
     from_words: for the first
     seconds: 3.8
     text:
@@ -3247,7 +3245,7 @@ scenes:
       arrives_on: published
       at_about_s: 771.4
       place: bottom left
-    credit: 'Photo: NASA, December 2014'
+    credit: ILLUSTRATION
   - file: visuals/backgrounds/v5r_p51_01.jpg
     from_words: The biggest spender
     seconds: 4.9
@@ -3452,7 +3450,7 @@ scenes:
       at_about_s: 821.5
       place: bottom left
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5p_p53_02.jpg
+  - file: visuals/backgrounds/v5p_p24_03.jpg
     from_words: but each one
     seconds: 3.6
     text:
@@ -3510,7 +3508,7 @@ scenes:
       at_about_s: 833.5
       place: top right
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5p_p54_02.jpg
+  - file: visuals/backgrounds/v5s_p54_01.jpg
     from_words: had set up
     seconds: 4.1
     text:
@@ -3519,9 +3517,6 @@ scenes:
       arrives_on: special committee
       at_about_s: 837.2
       place: top right
-      arrow_to_xy:
-      - 0.5
-      - 0.55
     credit: ILLUSTRATION
   link_to_next: nothing came of it
 - paragraph: 55
@@ -3674,7 +3669,7 @@ scenes:
   dur: 12.9
   source_line: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.
   pictures:
-  - file: visuals/backgrounds/v5p_p57_06.jpg
+  - file: visuals/backgrounds/v5r_p37_04.jpg
     from_words: Most of what
     seconds: 2.7
     text:
@@ -3713,7 +3708,7 @@ scenes:
   dur: 9.5
   source_line: SpaceX Q3 2026 release.
   pictures:
-  - file: visuals/archive/nasa_nhq202204080003.jpg
+  - file: visuals/backgrounds/v5_p58_01.jpg
     from_words: Three things are
     seconds: 6.3
     text:
@@ -3722,8 +3717,8 @@ scenes:
       arrives_on: quarterly results
       at_about_s: 896.7
       place: top right
-    credit: 'Photo: NASA, April 2022'
-  - file: visuals/archive/nasa_iss040e117941.jpg
+    credit: ILLUSTRATION
+  - file: visuals/backgrounds/v5_p37_04.jpg
     from_words: will show whether
     seconds: 3.2
     text:
@@ -3732,7 +3727,7 @@ scenes:
       arrives_on: shrinking
       at_about_s: 902.4
       place: bottom left
-    credit: 'Photo: NASA, August 2014'
+    credit: ILLUSTRATION
   link_to_next: 'the second: the lock-up'
 - paragraph: 59
   scene: p59.1
@@ -3810,7 +3805,7 @@ scenes:
       - 0.5
       - 0.4
     credit: ILLUSTRATION
-  - file: visuals/backgrounds/v5_p60_04.jpg
+  - file: visuals/backgrounds/v5s_p60_01.jpg
     from_words: satellites need to
     seconds: 3.0
     text:
@@ -3868,7 +3863,7 @@ scenes:
       at_about_s: 936.6
       place: top right
     credit: ILLUSTRATION
-  - file: visuals/archive/nasa_iss023e058455.jpg
+  - file: visuals/backgrounds/v5p_p54_01.jpg
     from_words: This video is
     seconds: 3.9
     text:
@@ -3877,7 +3872,7 @@ scenes:
       arrives_on: not investment advice
       at_about_s: 943.2
       place: bottom left
-    credit: 'Photo: NASA, May 2010'
+    credit: ILLUSTRATION
   - file: visuals/backgrounds/v5_p61_02.jpg
     from_words: Who do you
     seconds: 3.2
