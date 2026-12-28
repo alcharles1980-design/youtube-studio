@@ -10,6 +10,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 BUILDER = 'visuals/v5/build_scenes.py'
 HOOK_PARAGRAPHS = 4
 
+def _words(g):
+    if isinstance(g, dict): return [x for k, v in g.items() if k not in ('title', 'claim', 'on', 'state', 'colour', 'kind', 'view', 'lat', 'lon') for x in _words(v)]
+    if isinstance(g, list): return [x for v in g for x in _words(v)]
+    return [str(g)]
+
 def _load():
     scenes = yaml.safe_load(open(HERE / 'SCENES.yaml'))['scenes']
     graph = yaml.safe_load(open(HERE / 'v5/graphics.yaml'))
@@ -27,6 +32,10 @@ def _load():
             tx = pic['text']
             items.append(dict(k='quote', q=tx['words']) if tx['type'] == 'quote' else dict(k='label', t=tx['words']))
             if sc.get('source_line') and i == len(sc['pictures']) - 1: items.append(dict(k='src', t=sc['source_line']))
+            if pic.get('graphic') and pic.get('layout', 'photo') != 'photo':
+                items.append(dict(k='panel', title=pic['graphic'].get('title', ''), words=_words(pic['graphic'])))
+            for d in graph.get('screens', {}).get(pathlib.Path(pic['file']).stem, []):
+                items.append(dict(k='label', t=' '.join(str(d.get(x, '')) for x in ('t', 's')).strip()))
             g = graph.get(f"{sc['scene']}.{i}")
             if g: items.append(dict(k='panel', title=g.get('title', ''), words=[str(x) for row in g.get('items', []) for x in row[:3]] + [str(g.get('big', '')), str(g.get('sub', ''))]))
             steps[p][si] += items

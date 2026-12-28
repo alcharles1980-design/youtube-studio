@@ -1,0 +1,20 @@
+"""The three build stops of SpaceX v5 (pictures review of draft 5d): a kicker that is not "Chapter N: ...", a chart whole for too
+short a time, a label whose own noun is not spoken while its picture shows. Plain functions, so tests/test_v5_builder.py can prove them."""
+import re
+HOLD = 2.5
+norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+STOPWORDS = {'with', 'from', 'that', 'this', 'than', 'more', 'about', 'over', 'into', 'their', 'some', 'what', 'when', 'your'}
+
+def kicker(sec):
+    """The section name, when it may be shown over a headline; None for Promise, Payoff, Close and the like."""
+    return sec if re.match(r'Chapter \d+: ', sec or '') else None
+
+def too_short(whole):
+    """whole: [(key, kind, seconds whole, seconds needed)] -> the lines that fail."""
+    return [f'{k} {m} {h:.2f} s of {n:.1f}' for k, m, h, n in whole if h < n - 0.03]
+
+def label_spoken(words, spoken, a, b):
+    """words: the label; spoken: [[word, start, ...]]; a..b: the picture, same clock."""
+    stems = {norm(w)[:5] for w in words.split() if len(norm(w)) >= 3 and norm(w) not in STOPWORDS}
+    said = [norm(w[0]) for w in spoken if a - 0.5 <= w[1] <= b + 0.3]
+    return not stems or any(x.startswith(m) or (len(x) >= 4 and m.startswith(x)) for x in said for m in stems)

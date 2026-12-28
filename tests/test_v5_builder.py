@@ -23,4 +23,13 @@ with tempfile.TemporaryDirectory() as d:
         (video / 'visuals/SCENES.yaml').write_text(yaml.safe_dump(dict(scenes=[dict(paragraph=0, scene='x.1', headline='One', source_line='', pictures=[pic])])))
         r = run(V5 / 'build_scenes.py', video, pathlib.Path(d) / 'w2', '--hook')
         assert r.returncode != 0 and 'V5 BUILD FAIL' in r.stderr and 'SCENES: FAIL' in r.stdout and 'nowhere' in r.stdout, r.stdout + r.stderr
+if V5.exists():      # the three build stops of the draft 5d pictures review
+    sys.path.insert(0, str(V5)); import stops
+    assert stops.kicker('Chapter 3: The dish pays') and not any(stops.kicker(x) for x in ('Promise', 'Payoff', 'Close', 'Hook', None))
+    assert stops.too_short([('a', 'gchart', 1.5, 2.5), ('b', 'gchart', 2.5, 2.5)]) == ['a gchart 1.50 s of 2.5']
+    said = [['the', 1.0], ['airlines,', 1.4], ['shipping', 2.6]]
+    assert stops.label_spoken('Airlines', said, 1.0, 3.0) and not stops.label_spoken('Homes', said, 1.0, 3.0)
+    assert not stops.label_spoken('Shipping firms', said, 4.0, 6.0)
+    built = (V5 / 'build_scenes.py').read_text()
+    assert all(x in built for x in ('kicker(SEC[', 'short = too_short(WHOLE)', 'label_spoken(pic[', 'if UNSPOKEN', 'if short: sys.exit'))
 print('test_v5_builder: OK')

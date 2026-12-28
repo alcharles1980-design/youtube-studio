@@ -122,21 +122,14 @@ scenes:
     graphic:
       title: WHERE DID THE MONEY COME FROM?
       terms:
-      - big: $19.6bn
-        small: spent on building
-        claim: c71
-        'on': so some
-        colour: yellow
-      - big: $14.6bn
-        small: of sales
-        claim: c51
+      - big: Some
+        small: from the business
+        claim: c76
         'on': of the money
-        colour: yellow
-      - big: '?'
+      - big: Some
         small: from somewhere else
-        claim: c51, c71
+        claim: c77
         'on': somewhere else
-        colour: yellow
   link_to_next: 'question about money: turn back to 2006'
 - paragraph: 1
   scene: p01.1
@@ -148,7 +141,7 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5q_p01_c01.jpg
     from_words: Back in March
-    seconds: 2.5
+    seconds: 3.5
     text:
       type: date
       words: March 2006, a Pacific atoll
@@ -161,27 +154,16 @@ scenes:
       title: MARCH 2006
       places:
       - name: Kwajalein Atoll
-        lat: 8.72
-        lon: 167.73
+        lat: 9.05
+        lon: 167.74
         note: first Falcon 1 launch
         claim: c03
         'on': Pacific atoll
         state: new
       view: Pacific Ocean, then close on the atoll (a low ring of reef)
-  - file: visuals/backgrounds/v5_p8a_launch.jpg
-    from_words: its first rocket
-    seconds: 1.9
-    text:
-      type: label
-      words: First launch
-      arrives_on: first rocket
-      at_about_s: 18.2
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/backgrounds/v5p_p01_21.jpg
     from_words: about 30 seconds
-    seconds: 2.2
+    seconds: 3.2
     text:
       type: figure
       words: Failed about 30 seconds after lift-off
@@ -403,7 +385,7 @@ scenes:
         shown: 36%
         label: Starlink
         claim: c64
-        'on': about half
+        'on': a third
         colour: cyan
       - share: 0.519
         shown: 52%
@@ -512,8 +494,8 @@ scenes:
       title: WHO HAS PAID
       payers:
       - name: Founder
-        when: 2002 on
-        claim: c123, c202
+        when: '2002'
+        claim: c203
         state: new
         'on': private money
       - name: Private investors
@@ -545,12 +527,12 @@ scenes:
     credit: ILLUSTRATION
     layout: document
     graphic:
-      title: US Congress hearing, 24 July 2003
+      title: Rep. Dana Rohrabacher, US Congress hearing, 24 July 2003
       lines:
-      - text: Musk had put considerable amounts of his own money
+      - text: '"Mr. Musk has invested considerable amounts'
         claim: c202
         'on': some of it Musk's own
-      - text: into "a space venture"
+      - text: of his money into a space venture."
         claim: c202
         'on': Musk's own
   link_to_next: 'from the money raised to the rocket it paid for: cut to the atoll'
@@ -657,15 +639,15 @@ scenes:
       title: WHO HAS PAID
       payers:
       - name: Founder
-        when: 2002 on
-        claim: c123, c202
+        when: '2002'
+        claim: c203
         state: lit
       - name: Private investors
         when: from August 2002
         claim: c129
         state: lit
       - name: NASA
-        when: from August 2006
+        when: deal of August 2006
         claim: c09, c10
         state: new
         'on': NASA signed
@@ -703,7 +685,7 @@ scenes:
     seconds: 3.6
     text:
       type: label
-      words: Dragon
+      words: A commercial way
       arrives_on: commercial
       at_about_s: 107.6
       place: right third
@@ -1214,8 +1196,8 @@ scenes:
       title: WHERE THEY FLEW FROM
       places:
       - name: Kwajalein Atoll
-        lat: 8.72
-        lon: 167.73
+        lat: 9.05
+        lon: 167.74
         note: Falcon 1 to orbit, 2008
         claim: c06
         'on': milestone money
@@ -1531,15 +1513,15 @@ scenes:
       title: WHO HAS PAID
       payers:
       - name: Founder
-        when: 2002 on
-        claim: c123, c202
+        when: '2002'
+        claim: c203
         state: lit
       - name: Private investors
         when: from August 2002
         claim: c129
         state: lit
       - name: NASA
-        when: from August 2006
+        when: deal of August 2006
         claim: c09, c10
         state: lit
       - name: Starlink subscribers
@@ -1884,7 +1866,7 @@ scenes:
     seconds: 2.3
     text:
       type: label
-      words: 'Starship (model): none in 2025'
+      words: 'Model: no revenue mission yet'
       arrives_on: revenue
       at_about_s: 351.7
       place: bottom left
@@ -1981,6 +1963,7 @@ scenes:
       - text: The document filed before selling shares to the public
         claim: c36
         'on': prospectus
+      note: In our words
   - file: visuals/backgrounds/v5_p30_02.jpg
     from_words: the document a
     seconds: 4.6
@@ -2181,8 +2164,8 @@ scenes:
     graphic:
       title: '2025'
       terms:
-      - big: Running costs
-        small: more than sales
+      - big: $2.6bn
+        small: running costs above sales
         claim: c26
         'on': interest
         colour: yellow
@@ -2191,8 +2174,8 @@ scenes:
         claim: c188
         'on': tax and the rest
         colour: yellow
-      - big: $4.9bn
-        small: more than it earned
+      - big: About $4.9bn
+        small: net loss
         claim: c189
         'on': 4.9 billion
         colour: yellow
@@ -2380,15 +2363,15 @@ scenes:
       title: WHO HAS PAID
       payers:
       - name: Founder
-        when: 2002 on
-        claim: c123, c202
+        when: '2002'
+        claim: c203
         state: lit
       - name: Private investors
         when: from August 2002
         claim: c129
         state: lit
       - name: NASA
-        when: from August 2006
+        when: deal of August 2006
         claim: c09, c10
         state: lit
       - name: Starlink subscribers
@@ -2483,13 +2466,16 @@ scenes:
     graphic:
       title: 'SpaceX prospectus: Use of Proceeds'
       lines:
-      - text: AI computing
+      - text: AI compute infrastructure
         claim: c39
         'on': AI computing
-      - text: Launch
+      - text: launch infrastructure and launch vehicles
         claim: c39
         'on': launch
-      - text: Satellites
+      - text: satellite constellations
+        claim: c39
+        'on': satellites
+      - text: general corporate purposes
         claim: c39
         'on': satellites
   - file: visuals/backgrounds/v5r_p29_03.jpg
@@ -2564,15 +2550,15 @@ scenes:
       title: WHO HAS PAID
       payers:
       - name: Founder
-        when: 2002 on
-        claim: c123, c202
+        when: '2002'
+        claim: c203
         state: lit
       - name: Private investors
         when: from August 2002
         claim: c129
         state: lit
       - name: NASA
-        when: from August 2006
+        when: deal of August 2006
         claim: c09, c10
         state: lit
       - name: Starlink subscribers
@@ -3047,7 +3033,7 @@ scenes:
     seconds: 2.5
     text:
       type: key phrase
-      words: 'Left out: what SpaceX built'
+      words: 'Left out: building spend'
       arrives_on: leaves something
       at_about_s: 558.8
       place: top right
@@ -3304,13 +3290,13 @@ scenes:
       bars:
       - label: 30 June 2026
         value: 100.0
-        shown: $100bn
+        shown: about $100bn
         claim: c181
         'on': in just
         colour: cyan
       - label: 30 Sept 2026
         value: 89.9
-        shown: $90bn
+        shown: about $90bn
         claim: c180
         'on': three months
         colour: yellow
@@ -3399,7 +3385,7 @@ scenes:
     credit: ILLUSTRATION
     layout: chart
     graphic:
-      title: BUILDING PER $1 OF SALES, Q3 2026
+      title: BUILDING PER $1 OF SALES, Q3 2026, ABOUT
       bars:
       - label: AI
         value: 2.18
@@ -3640,7 +3626,7 @@ scenes:
     seconds: 4.0
     text:
       type: label
-      words: Reached orbit
+      words: Starship is still new
       arrives_on: reached orbit
       at_about_s: 668.9
       place: top right
@@ -3651,7 +3637,7 @@ scenes:
     seconds: 2.6
     text:
       type: date
-      words: An earlier Starship test
+      words: An earlier Starship launch
       arrives_on: first time
       at_about_s: 672.6
       place: bottom left
@@ -3734,8 +3720,8 @@ scenes:
       title: 'PLANNED: A NEW SPACEPORT'
       places:
       - name: Kwajalein Atoll
-        lat: 8.72
-        lon: 167.73
+        lat: 9.05
+        lon: 167.74
         note: Falcon 1
         claim: c06
         'on': spaceport
@@ -3748,10 +3734,10 @@ scenes:
         'on': spaceport
         state: lit
       - name: Louisiana
-        lat: 29.9
-        lon: -92.0
+        lat: 29.65
+        lon: -92.45
         note: first launch targeted 2029
-        claim: c91
+        claim: c205
         'on': Louisiana
         state: new
       view: Gulf coast of the United States, Florida and Louisiana; atoll as a small inset
@@ -3860,12 +3846,12 @@ scenes:
   dur: 14.4
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
-  - file: visuals/backgrounds/v5_p38_04.jpg
+  - file: visuals/backgrounds/v5p_p49_01.jpg
     from_words: An investment vehicle
     seconds: 4.7
     text:
       type: name
-      words: Vehicle linked to Apollo Global Management
+      words: Investment vehicle linked to Apollo
       arrives_on: Apollo
       at_about_s: 715.8
       place: top right
@@ -3934,14 +3920,7 @@ scenes:
         claim: c92
         'on': 16.8 billion
         state: new
-      - name: Cape Canaveral, Florida
-        lat: 28.46
-        lon: -80.53
-        note: Falcon 9
-        claim: c14
-        'on': Texas
-        state: lit
-      view: southern United States, Texas to Florida
+      view: Texas
   - file: visuals/backgrounds/v5_musk3.jpg
     from_words: Musk called it
     seconds: 3.5
@@ -4256,6 +4235,7 @@ scenes:
       - text: Musk would control the vote
         claim: c40
         'on': prospectus
+      note: In our words
   link_to_next: how much of the vote
 - paragraph: 52
   scene: p52.2
@@ -4578,8 +4558,8 @@ scenes:
       title: WHO HAS PAID FOR SPACEX?
       payers:
       - name: Founder
-        when: 2002 on
-        claim: c123, c202
+        when: '2002'
+        claim: c203
         state: new
         'on': founder
       - name: Private investors
@@ -4660,15 +4640,15 @@ scenes:
       title: WHO HAS PAID FOR SPACEX?
       payers:
       - name: Founder
-        when: 2002 on
-        claim: c123, c202
+        when: '2002'
+        claim: c203
         state: lit
       - name: Private investors
         when: from August 2002
         claim: c129
         state: lit
       - name: NASA
-        when: from August 2006
+        when: deal of August 2006
         claim: c09, c10
         state: lit
       - name: Starlink subscribers
@@ -4764,14 +4744,16 @@ scenes:
       at_about_s: 896.7
       place: top right
     credit: ILLUSTRATION
-    layout: document
+    layout: sum
     graphic:
       title: 'Next: SpaceX quarterly results'
-      lines:
-      - text: Date not yet announced
-        claim: c97
+      list:
+      - n: 1
+        text: Date not yet announced
+        claim: c51
         'on': not yet announced
-      - text: Is the pile still shrinking?
+      - n: 2
+        text: Is the pile still shrinking?
         claim: c82
         'on': pile is still shrinking
   - file: visuals/backgrounds/v5_p37_04.jpg
@@ -4917,7 +4899,7 @@ scenes:
     credit: ILLUSTRATION
     layout: sum
     graphic:
-      title: 'THE FIRST PURCHASE: HOW IT IS PAID'
+      title: 'ONE OF THE TWO: HOW IT IS PAID'
       terms:
       - big: Airwaves
         small: for phones
