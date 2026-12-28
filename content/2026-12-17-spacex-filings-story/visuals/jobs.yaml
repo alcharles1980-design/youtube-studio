@@ -272,3 +272,80 @@ jobs:
   est_usd: 0.31
   actual_usd: 0.1471
   note: 14 pictures, job 6b32012f16600d2fc6ec673e, COMPLETED
+- id: spacexfiling-image-20261228T063950-bc9d47
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.27
+  actual_usd: 0.0908
+  note: 4 pictures, job 6b32043816600d2fc6ec6e03, COMPLETED
+- id: spacexfiling-image-20261228T064630-47c962
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3167
+  actual_usd: 0.1633
+  note: 17 pictures, job 6b320603de475a52db2e8537, COMPLETED
+- id: spacexfiling-image-20261228T064732-62723c
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3167
+  actual_usd: 0.1346
+  note: 16 pictures, job 6b320642de475a52db2e85eb, COMPLETED
+- id: spacexfiling-image-20261228T064835-9e6b96
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3167
+  actual_usd: 0.1383
+  note: 16 pictures, job 6b320681de475a52db2e8603, COMPLETED
+- id: spacexfiling-image-20261228T071812-d29f44
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3525
+  actual_usd: 0.2071
+  note: 25 pictures, job 6b320d53de475a52db2e9458, COMPLETED
+- id: spacexfiling-image-20261228T071845-dc8319
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3525
+  actual_usd: 0.1867
+  note: 25 pictures, job 6b320d92de475a52db2e949c, COMPLETED
+- id: spacexfiling-image-20261228T071948-d93f85
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3525
+  actual_usd: 0.2104
+  note: 25 pictures, job 6b320d9516600d2fc6ec80da, COMPLETED
+- id: spacexfiling-image-20261228T071950-05a502
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3525
+  actual_usd: 0.1792
+  note: 24 pictures, job 6b320db616600d2fc6ec80fc, COMPLETED
+- id: spacexfiling-image-20261228T072650-33cceb
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.28
+  actual_usd: 0.1167
+  note: 8 pictures, job 6b320f5ade475a52db2e96ff, COMPLETED
+- id: spacexfiling-image-20261228T073244-248052
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.25
+  actual_usd: 0.0571
+  note: 1 pictures, job 6b32109e16600d2fc6ec8680, COMPLETED
+- id: spacexfiling-image-20261228T074155-326a2a
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.29
+  actual_usd: 0.1167
+  note: 9 pictures, job 6b3212c516600d2fc6ec88dc, COMPLETED

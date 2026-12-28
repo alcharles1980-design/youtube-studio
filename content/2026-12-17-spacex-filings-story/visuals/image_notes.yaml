@@ -845,13 +845,7 @@ images:
     p: 7
     w: 1920
     h: 1088
-    note: investors seen from behind sitting at a long wooden table, a small rocket model in the middle, warm afternoon light.
-    people: true
-  v5p_p07_02:
-    p: 7
-    w: 1920
-    h: 1088
-    note: close view of a hand writing on a blank cheque beside a small white rocket model, warm light.
+    note: investors seen from behind sitting at a long wooden table looking at a large plain unpainted metal engine nozzle standing on the table, no flags, warm afternoon light.
     people: true
   v5p_p07_03:
     p: 7
@@ -859,22 +853,6 @@ images:
     h: 1088
     note: two pairs of hands, one signing a blank agreement while the other holds it flat, on a dark green table, faces out of frame.
     people: true
-  v5p_p07_04:
-    p: 7
-    w: 1920
-    h: 1088
-    note: a man and a woman seen from behind looking at engine drawings pinned to a workshop wall.
-    people: true
-  v5p_p08_01:
-    p: 8
-    w: 1920
-    h: 1088
-    note: a slim small white rocket standing on a tiny concrete pad on a coral island, seen from the beach, palm trees, morning light.
-  v5p_p09_01:
-    p: 9
-    w: 1920
-    h: 1088
-    note: a small tropical island pier with a supply boat unloading crates, bright morning, turquoise water.
   v5p_p09_02:
     p: 9
     w: 1920
@@ -916,16 +894,11 @@ images:
     w: 1920
     h: 1088
     note: close view of scorched twisted thin metal lying in shallow turquoise water on a coral beach.
-  v5p_p15_01:
-    p: 15
-    w: 1920
-    h: 1088
-    note: close view of frost covered fuel pipes and a valve on a small rocket stage, white vapour, morning sun.
   v5p_p19_01:
     p: 19
     w: 1920
     h: 1088
-    note: stacks of new metal rocket parts on a factory trolley pushed by a worker seen from behind, bright daylight.
+    note: a factory worker seen from behind pushing a trolley loaded with shiny machined metal rings and copper pipes through a bright hall.
     people: true
   v5p_p19_02:
     p: 19
@@ -938,12 +911,6 @@ images:
     w: 1920
     h: 1088
     note: close view of a hand tapping a blank glowing phone screen at a kitchen table, morning coffee beside it.
-    people: true
-  v5p_p24_02:
-    p: 24
-    w: 1920
-    h: 1088
-    note: a blank wall calendar with a neat row of green round stickers, a hand adding one more.
     people: true
   v5p_p24_03:
     p: 24
@@ -961,21 +928,11 @@ images:
     w: 1920
     h: 1088
     note: a huge village of rooftops each with a small flat white dish, golden evening light, aerial view.
-  v5p_p26_01:
-    p: 26
-    w: 1920
-    h: 1088
-    note: close view of a small clear glass jar half full of plain gold coins on a white dish antenna base, sunlight.
   v5p_p27_01:
     p: 27
     w: 1920
     h: 1088
     note: a large flat industrial weighing platform with a wrapped stack of flat satellites on it, clean bright hall.
-  v5p_p28_01:
-    p: 28
-    w: 1920
-    h: 1088
-    note: a very tall shiny stainless steel rocket standing beside its launch tower on a flat coast at dusk, empty road in front.
   v5p_p32_01:
     p: 32
     w: 1920
@@ -999,11 +956,6 @@ images:
     w: 1920
     h: 1088
     note: close view of a calculator with blank keys and a long curling roll of blank paper tape on a yellow desk.
-  v5p_p33_04:
-    p: 33
-    w: 1920
-    h: 1088
-    note: close view of a nearly empty glass jar with a few plain coins at the bottom, soft side light.
   v5p_p33_05:
     p: 33
     w: 1920
@@ -1060,11 +1012,6 @@ images:
     h: 1088
     note: close view of a hand tearing a blank old loan paper in two over a bright blue desk.
     people: true
-  v5p_p37_05:
-    p: 37
-    w: 1920
-    h: 1088
-    note: a narrow temporary steel bridge across a green river gorge, morning mist.
   v5p_p37_06:
     p: 37
     w: 1920
@@ -1079,13 +1026,8 @@ images:
     p: 39
     w: 1920
     h: 1088
-    note: close view of a phone held in two hands showing a blank glowing chat bubble, neon street light behind.
+    note: close view of a phone held in two hands, the screen glowing plain soft violet, a rainy evening street blurred behind with no signs.
     people: true
-  v5p_p39_02:
-    p: 39
-    w: 1920
-    h: 1088
-    note: close view of a plain hourglass on a desk beside a blank agreement, sand running.
   v5p_p39_03:
     p: 39
     w: 1920
@@ -1102,11 +1044,6 @@ images:
     w: 1920
     h: 1088
     note: close view of one small stack of plain coins standing alone on a wide dark table, spotlight.
-  v5p_p41_01:
-    p: 41
-    w: 1920
-    h: 1088
-    note: close view of a jigsaw of plain wooden pieces with one piece missing, warm light.
   v5p_p41_02:
     p: 41
     w: 1920
@@ -1133,17 +1070,6 @@ images:
     w: 1920
     h: 1088
     note: a customer and an engineer seen from behind shaking hands beside a boxed satellite in a clean hall.
-    people: true
-  v5p_p43_01:
-    p: 43
-    w: 1920
-    h: 1088
-    note: a huge grain pile inside a warehouse with a loader taking a big scoop out of its side.
-  v5p_p43_02:
-    p: 43
-    w: 1920
-    h: 1088
-    note: close view of a hand drawing blank banknotes out of a steel cash drawer.
     people: true
   v5p_p44_01:
     p: 44
@@ -1186,7 +1112,7 @@ images:
     p: 48
     w: 1920
     h: 1088
-    note: a train of bright new flat satellites crossing a deep blue sky above a dark marsh at dusk.
+    note: a line of small bright lights of new satellites crossing a deep blue dusk sky above a dark flat marsh with reflections in the water.
   v5p_p49_01:
     p: 49
     w: 1920
@@ -1233,7 +1159,7 @@ images:
     p: 51
     w: 1920
     h: 1088
-    note: a long server hall aisle with one whole row of cabinets dark and empty, the rest lit.
+    note: a data hall aisle where the cabinets on the left side are switched off and completely dark and the cabinets on the right glow bright blue.
   v5p_p51_03:
     p: 51
     w: 1920
@@ -1249,7 +1175,7 @@ images:
     p: 52
     w: 1920
     h: 1088
-    note: an empty executive chair facing a wall of screens showing a rocket launch, evening light.
+    note: one empty black leather executive chair alone, seen from behind, facing a floor to ceiling window with a city at blue hour outside, warm desk lamp.
   v5p_p53_01:
     p: 53
     w: 1920
@@ -1278,11 +1204,6 @@ images:
     w: 1920
     h: 1088
     note: close view of two plain pens laid down on an unsigned blank agreement, chairs pushed back.
-  v5p_p56_01:
-    p: 56
-    w: 1920
-    h: 1088
-    note: three tall cylindrical glass containers with coloured sand at different unknown levels hidden by a cloth.
   v5p_p57_01:
     p: 57
     w: 1920
@@ -1310,7 +1231,7 @@ images:
     p: 57
     w: 1920
     h: 1088
-    note: close view of hands holding a plain certificate with a gold seal and no writing.
+    note: close view of two hands holding a plain cream certificate with a thin gold border and a smooth plain gold disc seal, garden light.
     people: true
   v5p_p57_06:
     p: 57
@@ -1322,17 +1243,6 @@ images:
     w: 1920
     h: 1088
     note: close view of a blank desk calendar with pages fanning in a breeze from an open window.
-  v5p_p59_01:
-    p: 59
-    w: 1920
-    h: 1088
-    note: close view of a plain certificate lying under a clear glass dome on a velvet cloth.
-  v5p_p59_02:
-    p: 59
-    w: 1920
-    h: 1088
-    note: close view of a hand lifting a glass dome off a plain certificate.
-    people: true
   v5p_p60_01:
     p: 60
     w: 1920
@@ -1348,3 +1258,40 @@ images:
     w: 1920
     h: 1088
     note: close view of a neat stack of thick filings with coloured tabs under a warm lamp.
+  v5p_p01_20:
+    p: 1
+    w: 1920
+    h: 1088
+    note: a tiny palm island seen from a small boat, a bare steel launch stand and water tank above the trees, hazy morning.
+  v5p_p01_21:
+    p: 1
+    w: 1920
+    h: 1088
+    note: high aerial view of a small coral atoll with a single dark grey smoke cloud drifting from one tiny island, blue ocean all around.
+  v5p_p07_20:
+    p: 7
+    w: 1920
+    h: 1088
+    note: close view of several pairs of hands passing blank share certificates with gold borders across a wooden table, warm light.
+    people: true
+  v5p_p08_20:
+    p: 8
+    w: 1920
+    h: 1088
+    note: aerial view straight down onto a tiny flat coral island with a small empty concrete launch pad and a few white tents, turquoise reef around it.
+  v5p_p08_21:
+    p: 8
+    w: 1920
+    h: 1088
+    note: torn curved white painted metal panels lying in shallow turquoise water at the edge of a coral beach, bright noon sun.
+  v5p_p15_20:
+    p: 15
+    w: 1920
+    h: 1088
+    note: a small team of engineers in a plain control trailer seen from behind, arms raised, screens glowing.
+  v5_musk7:
+    p: 7
+    w: 1920
+    h: 1088
+    portrait: true
+    note: Elon Musk as a young man in his early thirties, short brown hair, open collar pale blue shirt, three quarter view looking right, warm crimson and cream painted background.
