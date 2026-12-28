@@ -8,7 +8,7 @@
 scenes:
 - paragraph: 0
   scene: p00.1
-  headline: $19.6bn on building, Q3 2026
+  headline: SpaceX spent $19.6bn on building
   spoken: In the three months to September 2026, SpaceX spent 19.6 billion dollars
   t0: 0.0
   dur: 5.0
@@ -1658,7 +1658,7 @@ scenes:
   link_to_next: profit against the whole rocket business
 - paragraph: 26
   scene: p26.2
-  headline: '2025: Starlink beat rocket sales'
+  headline: '2025: Starlink''s profit beat rocket sales'
   spoken: That profit alone was more than the rocket business brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest.
   t0: 312.6
   dur: 10.3
@@ -2042,7 +2042,7 @@ scenes:
   link_to_next: 'all figures include them: so how did it grow?'
 - paragraph: 33
   scene: p33.1
-  headline: Sales up 34% a year, 2023-25
+  headline: Sales up about 34% a year, 2023-25
   spoken: On that count, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025. You might take that for a healthy company.
   t0: 398.3
   dur: 9.4
@@ -2898,7 +2898,7 @@ scenes:
   link_to_next: adding up each business
 - paragraph: 40
   scene: p40.2
-  headline: '2026: Starlink carried the rest'
+  headline: 'Jan to Sept 2026: Starlink carried the rest'
   spoken: Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of 705 million dollars, before interest and tax. Only Starlink was paying its own running costs.
   t0: 543.6
   dur: 14.7
