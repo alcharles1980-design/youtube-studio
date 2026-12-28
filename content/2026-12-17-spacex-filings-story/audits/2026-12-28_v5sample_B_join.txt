@@ -1,0 +1,15 @@
+join_check: /home/claude/v5_handoff/voice_sample_B.wav (8 sentences, 7 joins)
+  join 1 at 14.06 s: gap 1.20 s, pitch 130.4 -> 135.1 Hz, step 0.61 st (edge 0.3 s voiced, 30/30 frames), level step -1.61 st
+  join 2 at 19.90 s: gap 0.84 s, pitch 123.3 -> 149.1 Hz, step 3.28 st (edge 0.3 s voiced, 30/30 frames), level step 3.19 st
+  join 3 at 30.47 s: gap 1.26 s, pitch 154.9 -> 149.3 Hz, step -0.63 st (edge 0.3 s voiced, 30/30 frames), level step -5.34 st
+  join 4 at 36.35 s: gap 0.72 s, pitch 93.8 -> 154.1 Hz, step 8.59 st (edge 0.3 s voiced, 30/30 frames), level step 0.79 st
+  join 5 at 42.42 s: gap 1.22 s, pitch 137.8 -> 175.5 Hz, step 4.19 st (edge 0.3 s voiced, 28/30 frames), level step 5.67 st
+  join 6 at 50.66 s: gap 0.46 s, pitch 223.2 -> 148.7 Hz, step -7.03 st (edge 0.3 s voiced, 30/30 frames), level step -3.69 st
+  join 7 at 55.87 s: gap 1.00 s, pitch 101.0 -> 132.0 Hz, step 4.64 st (edge 0.3 s voiced, 30/30 frames), level step 1.33 st
+  summary: mean gap 0.96 s, mean |step| 4.14 st, max |step| 8.59 st, mean |level step| 3.09 st
+  reference pasted: mean gap 0.41 s, mean |step| 5.56 st, max |step| 7.44 st, mean |level step| 1.49 st (sentence-by-sentence read: NVIDIA opening v1 hook, five sentences voiced as five generations (content/2026-12-14-nvidia-jensen-huang/voice/trial_joined/old_hook.wav with old_hook_sentences.json; pre-change text))
+  reference joined: mean gap 0.2 s, mean |step| 7.61 st, max |step| 14.1 st, mean |level step| 0.65 st (joined read: NVIDIA hook trial, two passages each one generation, split by word times (content/2026-12-14-nvidia-jensen-huang/voice/hook.wav with hook_sentences.json, assemble_joined.py))
+  gap: this file 0.96; pasted reference 0.41, joined reference 0.2 -> nearer pasted
+  edge pitch step: this file 4.14; the references do not separate on it (pasted 5.56, joined 7.61): not used
+  sentence level step: this file 3.09; pasted reference 1.49, joined reference 0.65 -> nearer pasted
+WARN join_check: pasted-like (flaw V13: a sentence-by-sentence read; voice whole passages in one generation, pipeline/voice/assemble_joined.py). A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
