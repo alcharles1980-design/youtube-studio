@@ -45,7 +45,7 @@ class Api(Hub):
         return j
     def run_job_body(self, key):
         w = pathlib.Path(tempfile.mkdtemp()); shutil.copy(self.root / f'tail/{key}/spec.json', w / 'spec.json')
-        env = dict(os.environ, REPO=C.REPO, YS_HEAVY_LOCK=str(w / 'heavy.lock')); env.pop('YS_HEAVY_HELD', None)
+        env = dict(os.environ, REPO=C.REPO, RUN=self.launched[-1]['env'].get('RUN', ''), YS_HEAVY_LOCK=str(w / 'heavy.lock')); env.pop('YS_HEAVY_HELD', None)
         r = subprocess.run([sys.executable, '-u', '-c', JOB, str(self.root), str(w), str(ROOT / 'pipeline/render')], capture_output=True, text=True, env=env)
         self.log = r.stdout + r.stderr
         assert r.returncode == 0, self.log[-3000:]
@@ -121,6 +121,11 @@ def test_the_cloud_tail_gives_the_local_tail_s_verdict_frames_and_bytes():
         assert not (w / 'master-1080p.mp4').exists() and not (w / 'all_v.mp4').exists() and not (w / 'body_v.mp4').exists(), 'nothing is joined or muxed here'
         assert media_safe.stamped(w / 'upload-1080p.mp4') and (W.d / 'hub' / f"tail/{res['key']}/master-1080p.mp4").exists()
         assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1, W.ledger.read_text()
+        # the first look comes first: phone copy and check report are made and stored before the slow upload copy is encoded (change request 152, part 1)
+        when = lambda n: (local / n).stat().st_mtime_ns
+        assert when('phone-720p.mp4') < when('final_check.md') < when('upload-1080p.mp4'), {n: when(n) for n in ('phone-720p.mp4', 'final_check.md', 'upload-1080p.mp4')}
+        hub = lambda n: (W.d / 'hub' / f"tail/{res['key']}" / n).stat().st_mtime_ns
+        assert hub('phone-720p.mp4') < hub('upload-1080p.mp4') and hub('final_check.md') < hub('upload-1080p.mp4'), 'the first look is stored before the upload copy exists'
         # the same inputs again: fetched from the hub, nothing launched, nothing paid, nothing uploaded
         (w / 'upload-1080p.mp4').unlink(); before = list(W.api.uploaded)
         res2, _ = W.run(v, w, h, b)
@@ -166,7 +171,7 @@ def test_a_twice_failed_tail_names_the_switch_render_video_reads():
 def test_a_run_killed_after_the_launch_is_adopted_not_launched_again():
     v, w, h, b = fixture()
     with World(fail=True, stage='RUNNING') as W:
-        def killed(api, rec, limit): raise KeyboardInterrupt
+        def killed(api, rec, limit, watch=None): raise KeyboardInterrupt
         with Patched((CT, 'wait', killed)):
             try: W.run(v, w, h, b)
             except KeyboardInterrupt: pass
