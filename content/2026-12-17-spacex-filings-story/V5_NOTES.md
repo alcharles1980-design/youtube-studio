@@ -48,3 +48,9 @@ The motion that "distorts every image, almost gives it kind of double vision fee
 
 ## Derived
 15. The painted portrait style of Musk (sample p6e) is approved. Shotwell is made in the same style and shown to him BEFORE it is used. This video alone may cost up to $11 in all; every other video stays at $7.50.
+
+## Albert, 28 Dec 2026 00:46 ET (verbatim, on voice samples A and B)
+"Okay, I listened to both samples. First of all, there's a problem with the audio quality. It's got some kind of distant sounding voice. Version A is good. Version B seems to have like a sound like someone's taking a breath before speaking. It sounds completely off. Review both and get back to me."
+
+## Derived
+16. Voice: version A's delivery, but close and clear: no added echo, no breath or mouth noise before words, no stretching. B is out. He hears the cleaned version before the full narration is made.
