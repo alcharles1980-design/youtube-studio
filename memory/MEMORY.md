@@ -116,6 +116,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-28 · Hugging Face's log client splits lines at U+0085, U+2028 and U+2029 and then reads nothing: take them out of anything a job prints _(ops/check-results-by-log, unknown)_
 - 2026-12-28 · A reviewer scanning hundreds of job logs uses up the hub's request limit and slows a running gate: say so in the brief _(ops/check-results-by-log, unknown)_
 - 2026-12-28 · Keep the slowest test (test_c9_clean_tree.py) out of a change: a changed test is repeated ten times under a 300 s limit and it needs 233 s or more _(ops/ship-faults, unknown)_
+- 2026-12-28 · Run a new timing test ten times on a quiet machine AND under load before its first review: a stand-in that is not really used can pass by luck _(ops/first-look-v2, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
