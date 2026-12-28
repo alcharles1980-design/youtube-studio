@@ -12,3 +12,8 @@
 a1445d80b3a656c09b4590b9bd61d32c1c9bda8c:learning/retros/ops-film-fast.jsonl:generic-api-key:1
 a1445d80b3a656c09b4590b9bd61d32c1c9bda8c:evals/INBOX.md:generic-api-key:407
 a1445d80b3a656c09b4590b9bd61d32c1c9bda8c:memory/MEMORY.md:generic-api-key:131
+# 26 Dec 2026: NOT secrets. A test double's constructor line (a keyword argument named after the hub's Api class plus a lambda) in the cloud gate's job test.
+38fa4d48ca1c20e7767434f4f8ac64b8461fb38c:tests/test_cloud_job.py:generic-api-key:300
+17e846e797118f3d8c25c8b929f16dbdbba7fda1:tests/test_cloud_job.py:generic-api-key:39
+# 26 Dec 2026: NOT a secret. The same kind of test double line (HfApi=Api and a lambda) in tests/test_cloud_told.py; read by eye.
+ea5b99608d9b84630e4701a18369569b92a9155b:tests/test_cloud_told.py:generic-api-key:331
