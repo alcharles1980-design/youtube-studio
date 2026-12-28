@@ -1,4 +1,4 @@
-# What a viewer can repeat after this video (V5_NOTES point 11; script draft 5b, 28 Dec 2026)
+# What a viewer can repeat after this video (V5_NOTES point 11; script draft 5c, 28 Dec 2026)
 
 Each line is said the way a viewer might tell a friend. "Taught in" = the paragraphs that teach it (p0 to p61); "rests on" = rows of claims.yaml.
 

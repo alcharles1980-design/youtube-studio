@@ -1,5 +1,5 @@
 {
- "script": "draft 5b, 28 Dec 2026",
+ "script": "draft 5c, 28 Dec 2026",
  "how": "Direction for the voice step (V5_NOTES point 12), one entry a paragraph (p as in lines.json and V5_LOOK.md), one a sentence (s as in lines.json). Never spoken, never in script.md. pace: 1.0 = the normal reading speed, below 1 slower. pause_after_s: the silence after the sentence. All are our proposals for the takes, not measured; the ear and pipeline/qa/monotony_gate.py decide. p6 to p9 follow the voice sample made the same night; where they differ, the sample wins. Nothing here may break a passage into separately read sentences (R13, V13).",
  "paragraphs": [
   {
@@ -808,7 +808,7 @@
    "sentences": [
     {
      "s": 0,
-     "text": "Days after publishing that prospectus, SpaceX turned to the public, and sold a slice of itself to outside investors.",
+     "text": "Days after publishing that prospectus, SpaceX had sold a slice of itself to outside investors.",
      "tone": "excited",
      "pace": 1.05,
      "pause_after_s": 0.35
@@ -1089,15 +1089,15 @@
    "sentences": [
     {
      "s": 0,
-     "text": "The pile covered the difference.",
+     "text": "The pile, as we read it, covered the difference.",
      "tone": "low",
      "pace": 0.94,
      "pause_after_s": 0.35
     },
     {
      "s": 1,
-     "text": "SpaceX's cash, and the money it had lent to governments, fell by about as much in just three months.",
-     "tone": "even",
+     "text": "Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months.",
+     "tone": "even; a small stress on \"together\"",
      "pace": 1.0,
      "pause_after_s": 0.6
     }
@@ -1132,8 +1132,8 @@
     },
     {
      "s": 3,
-     "text": "AI is where the pile is going.",
-     "tone": "certain",
+     "text": "On our reading, AI is where most of the pile is going.",
+     "tone": "certain; \"on our reading\" light and quick",
      "pace": 0.94,
      "pause_after_s": 0.6
     }

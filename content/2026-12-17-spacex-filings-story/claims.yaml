@@ -479,7 +479,7 @@ claims:
   note: The ~$75bn in the press is this base deal. With the underwriters' extra shares (c37) the raise was about $86.25bn gross (c62, ours). Both reports were "right"; say which one.
 - id: c37
   fact: The IPO closed on 15 June 2026 with 638,888,888 shares at 135 dollars, including all 83,333,333 extra shares the underwriters had the option to buy.
-  says: ["Days after publishing that prospectus, SpaceX turned to the public, and sold a slice of itself to outside investors"]
+  says: ["Days after publishing that prospectus, SpaceX had sold a slice of itself to outside investors"]
   used_in: [script]
   value: 638888888
   unit: shares
@@ -553,7 +553,7 @@ claims:
   note: The schedule says "up to"; no filing we read says how many shares were actually sold. Do not say "102 billion dollars of shares were unlocked" (press figure, row x02).
 - id: c43
   fact: All of Musk's shares (up to 6.4 billion) stay locked until 12 June 2027; 7.8 billion shares, about 60% of all shares, are locked for over a year.
-  says: ["On 12 June 2027, the lock-up on Musk's own shares"]
+  says: ["the agreement that has kept them from being sold"]
   used_in: [script]
   as_of: '2027-06-12'
   source: SpaceX 424B4, Shares Eligible for Future Sale
@@ -579,7 +579,7 @@ claims:
   note: "Draft 3x (19 Dec 2026) \"Both companies had the same controlling owner\": 424B4 saved lines 14948-14949, \"The Mergers have been accounted for as reorganizations of entities under common control as Mr. Elon Musk had a controlling financial interest in the Company, xAI and X through his majority voting interest in each such entity\" (again at lines 19981-19982). Checked by the source-researcher. Draft 3y gloss \"rewrote its past figures as if the three had always been one company\": 424B4 saved lines 14950-14951, \"The Company's consolidated financial statements have been prepared to reflect the retrospective combination of the net assets of the entities at their historical carrying amounts for all periods presented\"; \"under the same control\" = lines 14948-14949 (Musk's controlling financial interest in all three). Checked 19 Dec 2026."
 - id: c45
   fact: SpaceX sold 25 billion dollars of bonds in five series on 26 June 2026 (7.0 + 6.0 + 6.0 + 2.5 + 3.5bn; 5.35% to 6.65%; due 2031 to 2056), to repay a bridge loan.
-  says: ["Eleven days after the share sale closed, SpaceX was back for more, this time to borrow", "Some of that cleared an older debt, a stop-gap called a bridge loan", "the buyers of its shares and its bonds"]
+  says: ["Eleven days after the share sale closed, SpaceX was back for more, this time to borrow", "the buyers of its shares and its bonds"]
   used_in: [script]
   value: 7000000000
   unit: USD
@@ -849,7 +849,7 @@ claims:
   stale_after: '2027-01-15'
 - id: c65
   fact: OURS - AI (SI) share of Q3 2026 revenue = 7,560 / 14,575 = 52%; rockets (Space) 1,767 / 14,575 = 12%.
-  says: ["the rockets brought in about one dollar in every eight", "the AI business about half"]
+  says: ["the AI business about half"]
   used_in: [script]
   kind: own
   calc: c54 / c51
@@ -1050,7 +1050,7 @@ claims:
   stale_after: '2027-01-15'
 - id: c82
   fact: OURS - cash plus marketable securities fell by about 10.15bn in Q3 2026 (100.009bn to 89.855bn).
-  says: ["SpaceX's cash, and the money it had lent to governments, fell by about as much in just three months"]
+  says: ["Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months"]
   used_in: [script]
   kind: own
   calc: (c80 + c81) - (c78 + c79)
@@ -2012,7 +2012,7 @@ claims:
   note: 'Saved file lines 2699-2703 (risk factor heading lines 2696-2698). A risk factor and a plan ("expect to increase"), dated to the prospectus: say it as what SpaceX spends on, never as a forecast of ours. "rockets" is our plain word for "launch vehicles", "launch sites" rests on c153 ("space launch facilities"), "data centres full of AI computers" on "AI compute infrastructure, data centers". Terafab is in the list but has no amount in any SpaceX filing (c148, c92). Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-2).'
 - id: c155
   fact: SpaceX's marketable securities at 30 Sep 2026 (38.561bn, c81) were government securities 38.487bn and corporate debt securities 74m at fair value (cost 38.508bn and 74m); a further 283m of government and 14m of corporate debt were long-term, outside that total.
-  says: ["SpaceX's cash, and the money it had lent to governments, fell by about as much in just three months"]
+  says: ["Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months"]
   used_in: [script]
   value: 38487000000
   unit: USD
@@ -2570,3 +2570,45 @@ claims:
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-06-12-424b4.txt
   note: Saved file lines 14948-14950. "both companies" = SpaceX and xAI, just named; X belonged to xAI. Added 28 Dec 2026.
+# ---------------------------------------------------------------- 20. Rows for script draft 5c (28 Dec 2026): the three Sources lines of fact review r48
+- id: c199
+  fact: OURS - the rockets' (Space) share of Q3 2026 revenue = 1,767 / 14,575 = 12.1%, about one dollar in every eight.
+  says:
+  - the rockets brought in about one dollar in every eight
+  used_in:
+  - script
+  kind: own
+  calc: c52 / c51
+  value: 0.1212
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Arithmetic: 1,767 / 14,575 = 0.1212; one in eight is 0.125. Was under c65 (the AI share). Added 28 Dec 2026 (fact review r48, finding 6).'
+- id: c200
+  fact: The June 2026 bond money was partly used to repay the SpaceX bridge loan in full.
+  says:
+  - Some of that cleared an older debt, a stop-gap called a bridge loan
+  used_in:
+  - script
+  as_of: '2026-06-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026, Liquidity
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm
+  kind: primary
+  quote: partially used to repay the SpaceX Bridge Loan in full
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-08-04-10q-q2.txt
+  note: Saved file line 1701. The loan was made in March 2026 (line 792). Added 28 Dec 2026 (fact review r48, finding 6).
+- id: c201
+  fact: Musk's shares leave the lock-up on 12 June 2027 (date row; the restriction itself is c43).
+  says:
+  - On 12 June 2027, the lock-up on Musk's own shares
+  used_in:
+  - script
+  as_of: '2027-06-12'
+  source: SpaceX 424B4, Shares Eligible for Future Sale
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: June 12, 2027 (366th day after the date of this prospectus)
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: Saved file lines 12739-12742; the same row of the table reads "Up to 6.4 billion shares of Class A common stock, representing all shares held by Mr. Musk". Added 28 Dec 2026 (fact review r48, finding 6).
