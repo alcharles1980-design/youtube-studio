@@ -180,5 +180,7 @@
     "level_db": 1.4
    }
   }
- }
+ },
+ "chain": "raw",
+ "chain_note": "Albert, 28 Dec 2026 01:04 ET: 'Much better i prefer 5 voice A raw take.mp3'. Raw = the engine's takes joined, one constant gain. Left out on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level."
 }

@@ -121,7 +121,7 @@ def toks(s):
 
 
 def analyse(takes_dir, J, lines):
-    sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / '.claude/skills')]
+    sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / '.claude/skills'), str(HERE)]
     import numpy as np, soundfile as sf, monotony_gate as G, listen_check as L
     d = pathlib.Path(takes_dir); cache = d / 'analysis.json'
     res = load(cache) if cache.exists() else {}
@@ -153,6 +153,7 @@ def analyse(takes_dir, J, lines):
 def one(path, y, W, sents, np, sf, G, L):
     a, sr = sf.read(path, dtype='float32')
     f0, db = G.frames(y); top = np.percentile(db, 95); sp = db > top - 30
+    e_, _n = envelope(a, sr)
     want, owner = [], []
     for k, s in enumerate(sents):
         t = toks(s); want += t; owner += [k] * len(t)
@@ -190,8 +191,16 @@ def one(path, y, W, sents, np, sf, G, L):
         S.append(dict(hz=med, rate=G.spoken_letters({'say': sents[k]}) / ((last - first) * 0.02), sd=float((12 * np.log2(hz / med)).std()),
                       fall=L.end_fall(y, last * 0.02 + 0.05), sil=sil * 0.02,
                       squeezed=bool(lw and lw[-1][2] - lw[-1][1] < 0.28 and len(lw[-1][0].strip(' .,?!')) > 4)))
+    # how close it sounds, how loud and bright it is (joins), and breaths loud enough to stand out before a word
+    n_ = 1024; fr = np.array([a[i:i + n_] for i in range(0, len(a) - n_, n_ // 2)]); lv = np.mean(fr ** 2, 1); fr = fr[lv > np.percentile(lv, 95) * .01]
+    P = (np.abs(np.fft.rfft(fr * np.hanning(n_), axis=1)) ** 2).mean(0); f = np.fft.rfftfreq(n_, 1 / sr)
+    from sound_check import clarity, breaths
+    extra_ = dict(clarity=clarity(a.astype(np.float64), sr), level=round(float(10 * np.log10(lv[lv > np.percentile(lv, 95) * .01].mean())), 2),
+                  tilt=round(float(10 * np.log10(P[(f >= 2000) & (f < 8000)].sum() / P[(f >= 200) & (f < 2000)].sum())), 2),
+                  loud_breaths=[b for b in breaths(a.astype(np.float64), sr) if b[1] > -30],
+                  lead=round(float(np.argmax(e_ > -42) * .005), 3), tail=round(float(np.argmax(e_[::-1] > -42) * .005), 3))
     probs = [w[3] for w in W[1:] if len(w) > 3 and w[3] is not None and len(w[0].strip(" .,!?'")) > 3]
-    return dict(acc=round(sm.ratio(), 3), sents=S, cuts=cuts, words=W, minp=round(min(probs or [1.0]), 2),
+    return dict(**extra_, acc=round(sm.ratio(), 3), sents=S, cuts=cuts, words=W, minp=round(min(probs or [1.0]), 2),
                 spk=int(((f0 > med0 * 1.68) & v).sum()), extra=round(len(a) / sr - W[-1][2], 2), dur=len(a) / sr)
 
 
@@ -199,6 +208,7 @@ def one(path, y, W, sents, np, sf, G, L):
 class Direction:
     def __init__(self, v):
         self.lines = load(v / 'lines.json'); self.st = load(v / 'v5_settings.json')
+        self.raw = self.st.get('chain', 'raw') == 'raw'; self.level = 0.0
         D = load(v / 'v5_direction.json')
         self.s = {}
         flat = {p['p']: p['sentences'] for p in D['paragraphs']}
@@ -218,6 +228,8 @@ class Direction:
 def cost(t, J, D, ver, ref):
     c = 40 * (1 - t['acc']) + 3 * max(0, 0.55 - t['minp']) + 0.35 * max(0, t['spk'] - 2) + 2 * max(0, t['extra'] - 0.6)
     if t['ver'] != ver: c += 0.8 if ver == 'A' else 3.0
+    if D.raw:        # nothing can be repaired afterwards: distant takes (V16) and loud breaths (V17) are refused by choice
+        c += 4.0 * max(0, 8.4 - t['clarity']) + 1.5 * len(t['loud_breaths']) + 0.15 * max(0, abs(t['level'] - D.level) - 1.5)
     k = 1.0 if ver == 'A' else 1.7
     for s, i in zip(t['sents'], J[t['row']]['idx']):
         c += 0.45 * abs(12 * math.log2(s['hz'] / ref) - (D.cat(i)['level'] * k - 0.8))
@@ -232,6 +244,7 @@ def cost(t, J, D, ver, ref):
 def pick(res, J, D, ver, force):
     import numpy as np
     ref = float(np.median([s['hz'] for t in res.values() if 'sents' in t for s in t['sents']]))
+    D.level = float(np.median([t['level'] for t in res.values() if 'level' in t]))
     pools = []
     for k in range(len(J)):
         pool = [(key, t) for key, t in res.items() if t.get('row') == k and 'sents' in t]
@@ -249,7 +262,9 @@ def pick(res, J, D, ver, force):
             opts = []
             for m, (_, p) in enumerate(pools[n - 1]):
                 step = st(t['sents'][0]['hz']) - st(p['sents'][-1]['hz'])
-                opts.append(best[-1][m] + 0.35 * abs(step - want) + 1.0 * max(0, abs(step) - 4))
+                c_ = best[-1][m] + 0.35 * abs(step - want) + 1.0 * max(0, abs(step) - 4)
+                if D.raw: c_ += 0.6 * max(0, abs(t['level'] - p['level']) - 1.5) + 0.4 * max(0, abs(t['tilt'] - p['tilt']) - 2.5)   # no jump in level or tone
+                opts.append(c_)
             m = int(np.argmin(opts)); row.append(opts[m] + cost(t, J, D, ver, ref)); bk.append(m)
         best.append(row); back.append(bk)
     m = int(np.argmin(best[-1])); path = [m]
@@ -410,6 +425,77 @@ def master(items, sr, D, out, name):
     return recs
 
 
+# ---------------- the raw chain (the default) ----------------
+# Albert, 28 Dec 2026: "Much better i prefer 5 voice A raw take.mp3". The takes are joined whole, as the engine made them.
+# LEFT OUT on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level.
+# The only change to the sound: one constant gain for the whole narration (and a limiter that touches single peaks only).
+def room(takes, sr, sec):
+    """`sec` seconds of the engine's own quiet (its quietest 0.1 s, forwards and backwards), never digital zeros."""
+    import numpy as np
+    n = int(.1 * sr); best = None
+    for a in takes:
+        for i in range(0, len(a) - n, n):
+            x = a[i:i + n]; r = float(np.mean(x * x))
+            if r > 0 and (best is None or r < best[0]): best = (r, x)
+    if best is None: return np.zeros(int(sec * sr), np.float32)
+    loop = np.concatenate([best[1], best[1][::-1]])
+    return np.resize(loop, int(sec * sr)).astype(np.float32)
+
+
+def gap_after(n, chosen, J, D):
+    """Silence added after passage n so that the whole pause (the take's own tail + this + the next take's lead) follows the meaning."""
+    if n + 1 == len(chosen): return 0.3
+    cur, nxt = chosen[n][1], chosen[n + 1][1]
+    i, j = J[cur['row']]['idx'][-1], J[nxt['row']]['idx'][0]
+    want = D.pause(i, 'A')
+    if D.lines[i]['p'] == D.lines[j]['p']: want = min(want, 0.45)       # a long paragraph cut in two generations
+    if D.lines[i]['sec'] != D.lines[j]['sec']: want += 0.3
+    return round(max(0.0, want - cur['tail'] - nxt['lead']), 3)
+
+
+def join_raw(chosen, J, D, gaps=None):
+    """-> (audio, sr, one row a sentence: t0, dur, take), in the engine's own level."""
+    import numpy as np, soundfile as sf
+    takes = [sf.read(t['path'], dtype='float32') for _, t in chosen]; sr = takes[0][1]; takes = [a for a, _ in takes]
+    parts, rows, t = [], [], 0.0
+    for n, ((key, tk), a) in enumerate(zip(chosen, takes)):
+        g = gaps[n] if gaps is not None else gap_after(n, chosen, J, D)
+        parts += [a, room(takes, sr, g)]
+        idx = J[tk['row']]['idx']; edges = [0.0] + tk['cuts'] + [len(a) / sr + g]
+        for q, i in enumerate(idx):
+            r = D.lines[i]
+            rows.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], say=r['say'], t0=round(t + edges[q], 3),
+                             dur=round(edges[q + 1] - edges[q], 3), take=key, passage=tk['row']))
+        t += len(a) / sr + len(parts[-1]) / sr
+    return np.concatenate(parts), sr, rows
+
+
+def one_gain(raw, sr, wav, gain=None):
+    """Write wav at 48 kHz with ONE constant gain (-16 LUFS when gain is None). -> (gain dB, samples the limiter touched, share)."""
+    import numpy as np, soundfile as sf
+    tmp = pathlib.Path(str(wav) + '.raw.wav'); sf.write(tmp, raw, sr, subtype='FLOAT')
+    g = -16 - lufs(tmp) if gain is None else gain
+    over = float(np.mean(np.abs(raw) * 10 ** (g / 20) > 0.84))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-af', f'volume={g:.2f}dB,aresample=192000,alimiter=limit=0.84:attack=2:release=30:level=false,aresample=48000',
+                    '-ar', '48000', '-c:a', 'pcm_s16le', str(wav)], check=True)
+    tmp.unlink()
+    return g, over
+
+
+def assemble_raw(a, v, D, J, chosen, out):
+    import numpy as np, soundfile as sf
+    hook_n = sum(1 for r in D.lines if r['p'] < 4)
+    both, sr, rows = join_raw(chosen, J, D)
+    first_body = next(r for r in rows if r['p'] >= 4); cut = first_body['t0']
+    g, over = one_gain(both, sr, out / 'narration.wav')
+    one_gain(both[:int(cut * sr)], sr, out / 'hook.wav', g); one_gain(both[int(cut * sr):], sr, out / 'body.wav', g)
+    hook = rows[:hook_n]; body = [dict(r, t0=round(r['t0'] - cut, 3)) for r in rows[hook_n:]]
+    for name, rs in (('hook_sentences', hook), ('body_sentences', body), ('sentences', hook + body)):
+        (out / f'{name}.json').write_text(json.dumps(rs, indent=0, ensure_ascii=False))
+    print(f'one gain {g:+.2f} dB; share of samples at the limiter {over:.5%}')
+    return hook, body
+
+
 def assemble(a):
     v = vdir(a.video); D = Direction(v); J = load(v / 'v5_joined_lines.json')
     td = pathlib.Path(a.takes_dir); out = pathlib.Path(a.out or td / 'out'); out.mkdir(parents=True, exist_ok=True)
@@ -419,15 +505,17 @@ def assemble(a):
     res = analyse(td, J, D.lines)
     force = {int(k): t for k, t in (x.split('=') for x in a.force.split(',') if x)}
     chosen = pick(res, J, D, a.version, force)
-    sr, items = segments(chosen, J, D, a.version); shape(items, sr, D, a.version)
     hook_n = sum(1 for r in D.lines if r['p'] < 4)
-    hook = master(items[:hook_n], sr, D, out, 'hook'); body = master(items[hook_n:], sr, D, out, 'body')
-    (out / 'sentences.json').write_text(json.dumps(hook + body, indent=0, ensure_ascii=False))
+    if D.raw: hook, body = assemble_raw(a, v, D, J, chosen, out)
+    else:
+        sr, items = segments(chosen, J, D, a.version); shape(items, sr, D, a.version)
+        hook = master(items[:hook_n], sr, D, out, 'hook'); body = master(items[hook_n:], sr, D, out, 'body')
+        (out / 'sentences.json').write_text(json.dumps(hook + body, indent=0, ensure_ascii=False))
     pd = {}
     for r in hook: pd[r['p']] = pd.get(r['p'], 0) + r['dur']
     (out / 'hook_durs.json').write_text(json.dumps({'lines': [r['text'] for r in hook], 'durs': [r['dur'] for r in hook], 'pdurs': [pd[p] for p in sorted(pd)]}))
     (out / 'body_passages.json').write_text(json.dumps({'passages': [dict(passage=k, idx=j['idx'], say=j['say']) for k, j in enumerate(J) if j['idx'][0] >= hook_n]}, indent=0))
-    (out / 'body_joins.json').write_text(json.dumps([dict(sentence=n + 1, gap_after=r['pause'], boundary_t=round(r['t0'] + r['dur'] - r['pause'], 3), how='directed') for n, r in enumerate(body)], indent=1))
+    (out / 'body_joins.json').write_text(json.dumps([dict(sentence=n + 1, boundary_t=round(r['t0'] + r['dur'], 3), how='raw takes joined' if D.raw else 'directed') for n, r in enumerate(body)], indent=1))
     (out / 'takes_directed.json').write_text(json.dumps([dict(passage=t['row'], take=k, acc=t['acc'], minp=t['minp'], spk=t['spk']) for k, t in chosen], indent=1))
     bad = [(t['row'], k) for k, t in chosen if t['acc'] < 0.99]
     print(f"hook {sum(r['dur'] for r in hook):.1f} s, body {sum(r['dur'] for r in body):.1f} s; passages whose best take is under 0.99 heard (listen, retake): {bad or 'none'}")
