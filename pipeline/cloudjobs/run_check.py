@@ -1,10 +1,11 @@
 """run_check.py: the program INSIDE the Hugging Face CPU job of pipeline/cloud_checks.py (docs/CLOUD_CHECKS.md). Its source is sent with the job (`python3 -c`), so the commit being
-checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch), and uploads result.json + log.txt as runs/<tag>.* (+ a log.txt and the pictures
-pack under checks/<commit>/<check>/) to the private dataset. Before its first test step it uploads began/<tag>. Its last line: YS-END <tag> reds=N open=M.
-It exits 0 whenever result.json was uploaded (pass or fail is IN the file). The token is taken out of the environment before any
+checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch) and hands the result back. Suite, tests and repeat jobs PRINT it in their own log (emit) and
+commit nothing for it (the hub takes 128 commits an hour); pictures upload result.json + log.txt as runs/<tag>.* (+ a log.txt and the pack under checks/<commit>/<check>/) to the
+private dataset. Before its first test step every job uploads began/<tag>. Its last line: YS-END <tag> reds=N open=M.
+It exits 0 whenever the result was handed back (pass or fail is IN it). The token is taken out of the environment before any
 repo code runs; only the media fetch and the upload get it. Every network step of the setup has a time limit and 3 tries (net); after the last one the job ends with no verdict.
 Env: SPEC (json), HF_TOKEN (secret)."""
-import json, os, pathlib, platform, random, re, shutil, signal, subprocess, sys, time
+import base64, gzip, hashlib, json, os, pathlib, platform, random, re, shutil, signal, subprocess, sys, time
 
 # suite and tests copy the GitHub runner (ubuntu-latest = ubuntu-26.04, image 20261214.36): what it has preinstalled, and nothing that validate.yml installs for itself.
 RUNNER_APT = ['git', 'curl', 'wget', 'ca-certificates', 'sudo', 'python3-venv', 'python3-pip', 'gh', 'unzip', 'zip', 'xz-utils', 'file', 'rsync', 'procps', 'psmisc', 'tzdata', 'openssh-client', 'fontconfig', 'fonts-dejavu-core']
@@ -38,6 +39,8 @@ with tarfile.open(where + '/' + name) as t:
 CLIP_REPO, CLIP_REV = 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523'
 CLIP_FILES = ['onnx/vision_model_quantized.onnx', 'onnx/text_model_quantized.onnx', 'tokenizer.json']
 CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']
+LOG_MODES = ('suite', 'shard', 'tests', 'repeat')      # their result comes back in the job log, not through the dataset
+LOG_LINE = 980      # characters of the result on one log line
 PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(sys.argv[1], f, revision=sys.argv[2]) for f in sys.argv[3:]]'
 
 
@@ -103,6 +106,8 @@ class Run:
         self.work = work; self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []; self.user = None; self.tag = ''; self.open = 0; self.mark = None      # open: test steps that began and did not reach their own end
 
     def say(self, text):
+        # the hub's log client splits lines at these three and then cannot read ANY of the log: the finished result in it would be lost for good
+        text = re.sub('[\x85\u2028\u2029]', ' ', text)
         print(text, flush=True); self.log.write(text + '\n'); self.log.flush()
 
     def sh(self, cmd, cwd=None, limit=None, env=None, user=None):
@@ -361,8 +366,9 @@ def main():
     res.update(reds=reds, open=run.open, steps=run.steps, ok=not res['error'] and bool(run.steps) and all(s['ok'] for s in run.steps), seconds=round(time.time() - t0, 1))
     run.log.close(); (work / 'result.json').write_text(json.dumps(res, indent=1))
     try:
+        if spec['mode'] in LOG_MODES: emit(spec, res, token)
         upload(spec, work, token)
-        print('RESULT UPLOADED', 'PASS' if res['ok'] else 'FAIL', flush=True)
+        print('RESULT PRINTED' if spec['mode'] in LOG_MODES else 'RESULT UPLOADED', 'PASS' if res['ok'] else 'FAIL', flush=True)
     finally: print(f"YS-END {spec['tag']} reds={reds} open={run.open}", flush=True)      # the log's end line, result sent or not: without it the log proves nothing (cloud_checks.read_log)
 
 
@@ -378,8 +384,22 @@ def put(spec, token, files, message):
             time.sleep(10 + random.random() * 20)
 
 
+def emit(spec, res, token):
+    """the result, printed in the job's own log: cloud_checks.read_block is the reader. The steps' full output is above it already; only the lines that say why are repeated,
+    each cut to 1000 characters, and never the token (taken out before the cut, so no piece of it stays)"""
+    hide = lambda l: l.replace(token, '***') if token else l
+    res = dict(res, steps=[dict(s, failing=[hide(l)[:1000] for l in s['failing']]) for s in res['steps']])
+    text = json.dumps(res)
+    if token: text = text.replace(token, '***')
+    data = base64.b64encode(gzip.compress(text.encode())).decode(); tag = spec['tag']
+    lines = [data[i:i + LOG_LINE] for i in range(0, len(data), LOG_LINE)]
+    block = [f'YS-RESULT-BEGIN {tag} {hashlib.sha256(data.encode()).hexdigest()} {len(lines)}', *[f'YS-R {tag} {l}' for l in lines], f'YS-RESULT-END {tag}']
+    print('\n' + '\n'.join(block), flush=True)      # the leading newline: a test's last output may not end its line
+
+
 def upload(spec, work, token):
-    """the result and the log under the run's OWN tag, which nothing writes over; log.txt and the pictures also in the check's folder, for people"""
+    """pictures only (a log mode has printed its result): the result and the log under the run's OWN tag, which nothing writes over; log.txt and the pictures also in the check's folder, for people"""
+    if spec.get('mode') in LOG_MODES: return
     files = [(f"runs/{spec['tag']}.json", str(work / 'result.json')), (f"runs/{spec['tag']}.log.txt", str(work / 'log.txt')), (f"{spec['dir']}/log.txt", str(work / 'log.txt'))]
     files += [(f"{spec['dir']}/{p.relative_to(work).as_posix()}", str(p)) for p in sorted((work / 'pack').rglob('*')) if p.is_file()]
     put(spec, token, files, f"{spec['dir']}: {spec['tag']}")

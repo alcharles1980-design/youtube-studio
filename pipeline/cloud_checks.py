@@ -12,7 +12,7 @@ The engine that decides what a job's end means is here, once, for this tool and 
 Exit: 0 passed, 1 a red (for good: only a new commit), 2 no verdict, 3 still running: run the SAME command again (it polls; nothing is bought twice).
 One run record, the ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 The jobs bought at once, with those of theirs still out, cost under $0.50 at worst. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, collections, contextlib, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
+import argparse, base64, collections, contextlib, glob, gzip, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
@@ -265,6 +265,24 @@ def read_log(lines, tag):
     return ('noend' if not ends else 'endopen' if any(o for _, o in ends) else 'end00'), []
 
 
+def read_block(lines, tag):
+    """the result this run printed in its job log (run_check.emit) -> (result, ''), or (None, '') when the log holds none, or (None, why it cannot be read): a block that is cut,
+    short of a line, or not what its checksum says is no result at all"""
+    begin = f'YS-RESULT-BEGIN {tag} '
+    at = next((i for i in range(len(lines) - 1, -1, -1) if lines[i].startswith(begin)), None)
+    if at is None: return None, ''
+    stop = next((i for i in range(at + 1, len(lines)) if lines[i] == f'YS-RESULT-END {tag}'), None)
+    if stop is None: return None, 'the result in the job log is cut (no end of its block)'
+    try:
+        sha, n = lines[at][len(begin):].split(); mark = f'YS-R {tag} '
+        got = [l[len(mark):] for l in lines[at + 1:stop] if l.startswith(mark)]; data = ''.join(got)
+        if len(got) != int(n) or hashlib.sha256(data.encode()).hexdigest() != sha: return None, f'the result in the job log is damaged ({len(got)} of {n} lines, or a wrong checksum)'
+        res = json.loads(gzip.decompress(base64.b64decode(data, validate=True)))
+        if res['tag'] != tag: return None, 'the result in the job log is of another run'
+    except Exception as e: return None, f'the result in the job log is damaged ({type(e).__name__})'
+    return res, ''
+
+
 def read_result(res, slot):
     """a result dict under the job's own tag -> (green | clean | open | red, its reds)"""
     red = reds_of(res)
@@ -335,8 +353,9 @@ def jobs_known(api, slot):
 
 
 def read_job(api, slot, tag, rec, hubjob):
-    """the facts of one job, read in this order: the stage, then the result under its own tag, then (unless green) the log, then, if it could matter, began/<tag>. Never raises."""
-    j = types.SimpleNamespace(tag=tag, rec=rec, hubjob=hubjob, job_id=(rec or {}).get('job_id') or getattr(hubjob, 'id', None), res=None, reds=[], notes=[])
+    """the facts of one job, read in this order: the stage, the log, the result (the block in the log; without one, the dataset file under its own tag), then (unless green) what the
+    log says, then, if it could matter, began/<tag>. Never raises."""
+    j = types.SimpleNamespace(tag=tag, rec=rec, hubjob=hubjob, job_id=(rec or {}).get('job_id') or getattr(hubjob, 'id', None), res=None, reds=[], notes=[], printed=None)
     note = lambda what, e: j.notes.append(f'{what} could not be read ({why_of(e)})')
     hub, result, log, began = 'unknown', 'absent', 'noend', 'unread'
     try:
@@ -348,17 +367,28 @@ def read_job(api, slot, tag, rec, hubjob):
             stage = paidjob.inspect_stage(api, j.job_id)
             hub = 'unknown' if stage == 'UNKNOWN' else 'ended' if stage in paidjob.TERMINAL else 'running'
     except Exception as e: note('its stage', e)
-    try:
-        path = download(f'runs/{tag}.json')
-        try: res = json.loads(path.read_text())
-        except ValueError: res = None
-        if isinstance(res, dict) and res.get('tag') == tag: j.res = res; result, red = read_result(res, slot); add_reds(j.reds, red)
-        else: result = 'garbled'
-    except Exception as e:
-        if not _missing(e): result = 'readfail'; note('its result', e)
+    lines, unread, printed, why = None, None, None, ''
+    if j.job_id:
+        try: lines = [str(l).rstrip() for l in api.fetch_job_logs(job_id=j.job_id)]
+        except Exception as e: unread = e
+        else: printed, why = read_block(lines, tag)
+    if printed is not None: j.res = printed; j.printed = lines; result, red = read_result(printed, slot); add_reds(j.reds, red)
+    else:      # pictures, and jobs of the older job program, save the result to the dataset
+        try:
+            path = download(f'runs/{tag}.json')
+            try: res = json.loads(path.read_text())
+            except ValueError: res = None
+            if isinstance(res, dict) and res.get('tag') == tag: j.res = res; result, red = read_result(res, slot); add_reds(j.reds, red)
+            else: result = 'garbled'
+        except Exception as e:
+            if not _missing(e): result = 'readfail'; note('its result', e)
+        if why:
+            j.notes.append(why)
+            if result == 'absent': result = 'garbled'
     if result != 'green' and j.job_id:
         try:
-            log, red = read_log([str(l).rstrip() for l in api.fetch_job_logs(job_id=j.job_id)], tag); add_reds(j.reds, red)
+            if unread is not None: raise unread
+            log, red = read_log(lines, tag); add_reds(j.reds, red)
         except Exception as e:
             if not paidjob._is_404(e): log = 'readfail'; note('its job log', e)
     if hub == 'ended' and result == 'absent':
@@ -422,7 +452,9 @@ def book(api, slot, sha, j):
     if j.res is not None:
         base = ROOT / 'WORK/cloud_checks'; d = f"checks/{sha}/{slot['check']}"
         try:
-            got = download(f'runs/{j.tag}.log.txt'); (base / d).mkdir(parents=True, exist_ok=True); shutil.copyfile(got, base / d / 'log.txt')
+            (base / d).mkdir(parents=True, exist_ok=True)
+            if j.printed: (base / d / 'log.txt').write_text('\n'.join(j.printed) + '\n')      # the job's log is the only copy
+            else: shutil.copyfile(download(f'runs/{j.tag}.log.txt'), base / d / 'log.txt')
             want = [glob.escape(f'{d}/{f}') for f in j.res.get('pack') or []]      # only this run's files, never what an earlier run left in the folder
             if want:
                 from huggingface_hub import snapshot_download

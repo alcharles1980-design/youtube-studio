@@ -63,7 +63,8 @@ def test_each_fact_of_a_job():
     h.down.add('download:runs'); j = read(); expect(j.result == 'readfail' and j.began == 'unread' and any(n.startswith('its result could not be read (') for n in j.notes), f'{facts(j)}'); h.down.clear()
     h.down.add('inspect_job'); expect(read().began == 'unread', 'the marker is asked only of an ended job'); h.down.clear()
     h.down.add('download:began'); j = read(); expect(j.began == 'unread' and any(n.startswith('the start marker could not be read (') for n in j.notes), f'{j.notes}'); h.down.clear()
-    h.finish(job(h)); h.calls.clear(); j = read(); expect(j.state == 'GREEN' and 'fetch_job_logs' not in h.calls and h.calls.count('download') == 1 and j.res['tag'] == tag, f'a green job: the result is all that is read: {h.calls}')
+    h.finish(job(h)); h.calls.clear(); j = read(); expect(j.state == 'GREEN' and h.calls.count('fetch_job_logs') == 1 and h.calls.count('download') == 1 and j.res['tag'] == tag, f'a green job: the log is asked for a printed result, then the dataset: {h.calls}')
+    h.down.add('fetch_job_logs'); j = read(); expect(j.state == 'GREEN' and not j.notes, f'a result in the dataset needs no log: {facts(j)} {j.notes}'); h.down.clear()
     # a record with no job id
     h, slot, rec, sha = one_slot(); tag = rec['tag']; lost = dict(rec, job_id=None, launching='x', abandoned=True, state='closed', stage='UNSEEN_LAUNCH')
     j = cc.read_job(h, slot, tag, lost, None); expect(j.hub == 'running' and j.job_id == job(h)['id'] and not j.word and j.hubjob.id == j.job_id, f'the hub lists it: its own facts decide: {facts(j)}')

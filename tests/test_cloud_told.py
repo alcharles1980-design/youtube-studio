@@ -309,6 +309,7 @@ def job(mode, **extra):
     try:
         with contextlib.redirect_stdout(buf): m.main()
     finally: os.environ.clear(); os.environ.update(had)
+    sent += [r for r in [cc.read_block(buf.getvalue().split('\n'), 'T9')[0]] if r]      # a log mode prints its result
     return sent[0], musts, buf.getvalue(), flushed, spec, d
 
 
@@ -325,7 +326,7 @@ def test_the_commands_of_a_job_and_what_its_result_says():
             expect((['bash', '-e', '-c', 'echo setup'], dict(cwd=repo, user=None, limit=600)) in musts, f'the setup runs as the checks do: {musts}')
         expect({k: res[k] for k in ('tag', 'key', 'commit', 'check', 'image', 'missing')} == dict(tag='T9', key='K', commit=spec['commit'], check='C', image='I', missing=[]), f'{res}')
         expect(isinstance(res['seconds'], float) and res['seconds'] == round(res['seconds'], 1), f"{res['seconds']}")
-        expect(any(t.rstrip().endswith('YS-END T9 reds=0 open=0') for t in flushed) and any(t.rstrip().endswith('RESULT UPLOADED PASS' if res['ok'] else 'RESULT UPLOADED FAIL') for t in flushed), f'the lines leave the job at once: {out}')
+        expect(any(t.rstrip().endswith('YS-END T9 reds=0 open=0') for t in flushed) and any(t.rstrip().endswith(('RESULT UPLOADED ' if mode == 'pictures' else 'RESULT PRINTED ') + ('PASS' if res['ok'] else 'FAIL')) for t in flushed), f'the lines leave the job at once: {out}')
     res, musts, *_ , spec, d = job('tests')
     m = runner(); (d / 'again').mkdir(); spec2 = dict(spec, work=str(d / 'again')); os.environ['SPEC'] = json.dumps(spec2); m.put = lambda *a: None; m.Run.must = lambda *a, **k: ''; m.versions = lambda run: {}
     try:
