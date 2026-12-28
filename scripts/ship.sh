@@ -31,6 +31,8 @@
 # already on main to sessions/archive/ (one commit; the archive-session job no longer pushes to main).
 # TIME: the sharded run on GitHub takes about 8 minutes (up to 15), then main's run the same again, so allow 45 minutes. Run it in the
 # background. If it is cut off, every stop prints the command that carries on: --resume.
+# Refused at once (28 Dec 2026): a head commit, or a title, that carries GitHub's skip mark (it would get no run). A failed fetch of origin main
+# stops the ship after one retry (nothing is judged against an old main). --resume believes a "merged" record only when this head is in main.
 # State for --resume is kept inside .git/ (untracked). Last line: "SHIPPED: PR N merged, main green at <sha>" or the reason (exit 1).
 # One ship at a time and a fresh review first (21 Dec 2026; scripts/agents.py, docs/AGENTS_PARALLEL.md): a real ship and --resume take the repo-wide
 # ship lock, and refuse unless  agents.py reviewed <branch> <report> <commit>  covers the code at HEAD (--no-review-check "why" is logged).
@@ -71,6 +73,9 @@ while [ $# -gt 0 ]; do
 done
 [ $FORCE = 0 ] || [ $DISARM = 1 ] || die "--force-local-clear only goes with --disarm"
 [ $RESUME = 1 ] || [ $PREFLIGHT = 1 ] || [ $DISARM = 1 ] || [ $PREP = 1 ] || [ -n "$TITLE" ] || die "give a title: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge]   (or --resume)"
+# GitHub starts no run for a head commit whose message holds one of these, and a title goes into main's merge commit
+skip_marked() { grep -qiE '\[(skip ci|ci skip|no ci|skip actions|actions skip)\]|^skip-checks: *true' <<<"$1"; }
+! skip_marked "$TITLE" || die "the title carries a skip-CI mark: it goes into main's merge commit, and main would get no run. Take the mark out of the title."
 command -v jq >/dev/null || die "jq is not installed (sudo apt-get install -y jq). Nothing was done."
 
 BRANCH=$(git branch --show-current)
@@ -97,6 +102,12 @@ pr_json() { $GH api "repos/$REPO/pulls/$1" 2>/dev/null; }
 pr_armed() { pr_json "$1" | jq -e '.auto_merge != null' >/dev/null 2>&1; }
 # merged_sha PR SHA -> the merge commit, only when PR is merged with exactly SHA as its head
 merged_sha() { pr_json "$1" | jq -r --arg s "$2" 'if .merged == true and .head.sha == $s then .merge_commit_sha // empty else empty end' 2>/dev/null || true; }
+# find_pr -> "<number> <head>" of the open pull request from this branch INTO MAIN (head and base both checked), "" when there is none;
+# status 2 = GitHub's answer could not be read, which is never taken as "there is none"
+find_pr() {
+  local j; j=$($GH api "repos/$REPO/pulls?head=$OWNER:$BRANCH&base=main&state=open" 2>/dev/null) && [ -n "$j" ] && jq -e 'type == "array"' >/dev/null 2>&1 <<<"$j" || return 2
+  jq -r --arg b "$BRANCH" '[.[] | select(.base.ref == "main" and .head.ref == $b)][0] | if . then "\(.number) \(.head.sha)" else empty end' <<<"$j" 2>/dev/null || return 2
+}
 
 # --- auto-merge never outlives its run (22 Dec 2026, fresh review 1) ---
 # GitHub keeps auto-merge on across later pushes, and scripts/step_done.sh pushes after every agent step: an armed PR left behind would merge an
@@ -133,7 +144,10 @@ on_exit() {
 
 if [ $DISARM = 1 ]; then
   PR=$(state_get PR)
-  [ -n "$PR" ] || { found=$($GH api "repos/$REPO/pulls?head=${REPO%%/*}:$BRANCH&base=main&state=open" 2>/dev/null | jq -r '.[0].number // empty' 2>/dev/null); PR="$found"; }
+  if [ -z "$PR" ]; then
+    if found=$(find_pr); then PR=${found% *}
+    else [ $FORCE = 1 ] || die "GitHub could not be read, so whether a pull request of $BRANCH has auto-merge on is NOT known. Try again, or look at the PR page."; fi
+  fi
   if [ -n "$PR" ] && disarm "$PR"; then exit 0; fi
   if [ $FORCE = 0 ]; then
     [ -n "$PR" ] || die "no pull request on record or open for $BRANCH: nothing to switch off"
@@ -200,11 +214,22 @@ if [ $PREFLIGHT = 0 ]; then
 fi
 [ -z "$(git status --porcelain --untracked-files=no)" ] || soft "uncommitted changes to tracked files. Commit them first (git status)."
 
+# --- main as GitHub has it now: everything below is judged against it, so a fetch that fails stops the ship (retried once) ---
+fetch_main() { timeout --foreground -k 10 "${SHIP_NET_SECONDS:-120}" git fetch -q origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null; }
+if ! fetch_main && ! { sleep 3; fetch_main; }; then
+  soft "git fetch origin main failed twice, so nothing can be judged against main as it is now. Nothing was pushed or merged. Check the network and the remote (git fetch origin main), then run it again."
+fi
+
 # --- one ship at a time, repo-wide (every worktree of this clone). The lock is released when this run ends, except when it is cut off or times
 # out with a pull request open: then the branch keeps its turn for --resume. ---
 # A --resume of a ship that is already merged only watches main's run: it takes no turn (22 Dec 2026).
 MERGED_RESUME=0
-if [ $RESUME = 1 ] && grep -q '^MSHA=.' "$STATE" 2>/dev/null && [ "$(sed -n 's/^PHASE=//p' "$STATE" | tail -n 1)" = merged ]; then MERGED_RESUME=1; fi
+if [ $RESUME = 1 ] && [ -n "$(state_get MSHA)" ] && [ "$(state_get PHASE)" = merged ]; then
+  # the record alone is not believed: it may be of an earlier piece of work on this branch
+  if git merge-base --is-ancestor "$HEAD0" refs/remotes/origin/main 2>/dev/null; then MERGED_RESUME=1
+  else loud "the record says PR $(state_get PR) was merged ($(state_get MSHA)), but this folder's commit $HEAD0 is NOT in main: that record is of other work"; fi
+fi
+[ $MERGED_RESUME = 1 ] || ! skip_marked "$(git log -1 --format=%B "$HEAD0")" || die "the head commit $HEAD0 carries a skip-CI mark, so GitHub starts no run for it and the ship would wait for nothing. Add one more commit without the mark:  git commit --allow-empty -m \"run the checks\"  then ship again."
 if [ $PREFLIGHT = 0 ] && [ $MERGED_RESUME = 0 ] && [ -f scripts/agents.py ]; then
   python3 scripts/agents.py ship-acquire "$BRANCH" $$ || die "no turn in the ship queue (above). Nothing was run."
   LOCKED=1
@@ -213,7 +238,6 @@ elif [ $PREFLIGHT = 0 ] && [ ! -f scripts/agents.py ]; then echo "ship: scripts/
 # Finished sessions that are already on main move to sessions/archive/ with this ship (22 Dec 2026: the bot that pushed this to main itself
 # would be refused by branch protection). Never this branch's own session, never main's; only a session whose copy on main says it is done.
 if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -d sessions/active ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then
-  git fetch -q origin main 2>/dev/null || true
   ARCHIVED=""
   for f in sessions/active/*.md; do
     s=$(basename "$f" .md)
@@ -235,7 +259,6 @@ fi
 if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; fi
 [ $PREFLIGHT = 0 ] || prepare_dry
 
-git fetch -q origin main 2>/dev/null || true
 BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)
 [ -n "$BASE" ] || die "cannot find where this branch left main (no origin/main here and it could not be fetched). Check: git fetch origin main"
 
@@ -246,7 +269,7 @@ changed_checks() {
   out=$(git diff --name-only "$BASE" HEAD -- .github/workflows/ 2>/dev/null | sed 's/^/ /' | tr -d '\n')
   # the second line (21 Dec 2026, PILOT_LESSONS 224): a guard cannot be edited and then judge itself unseen
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
-           scripts/ship.sh scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
+           scripts/ship.sh scripts/merge_main.py scripts/merge_main.sh .githooks/commit-msg scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
            pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
            .githooks/pre-push scripts/ship_state.jq; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
@@ -329,10 +352,6 @@ wait_main() {  # wait_main MSHA PR
   state_set PHASE done
   echo "SHIPPED: PR $PR merged, main green at $MSHA"; exit 0
 }
-find_pr() {  # the open pull request from this branch INTO MAIN (head and base both checked)
-  $GH api "repos/$REPO/pulls?head=$OWNER:$BRANCH&base=main&state=open" 2>/dev/null \
-    | jq -r --arg b "$BRANCH" '[.[]? | select(.base.ref == "main" and .head.ref == $b)][0] | if . then "\(.number) \(.head.sha)" else empty end' 2>/dev/null || true
-}
 merged_now() {  # merged_now PR MSHA: record it, free the queue, watch main
   state_set PHASE merged; state_set MSHA "$2"; state_set AUTO 0; ARMED=""
   echo "ship: merged as $2"
@@ -352,7 +371,7 @@ holds_turn() { [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-hold
 merge_and_wait() {  # merge_and_wait PR SHA
   local PR="$1" SHA="$2" rc RESP MSHA mg AUTO=0 end head j
   mg=$(pr_json "$PR" | jq -r 'if .mergeable == false then "false" else "ok" end' 2>/dev/null || true)
-  [ "$mg" != "false" ] || die "PR $PR has a merge conflict with main, so GitHub will not run its check. Merge main into the branch (git fetch origin main && git merge origin/main), fix the conflict, then ship again."
+  [ "$mg" != "false" ] || die "PR $PR has a merge conflict with main, so GitHub will not run its check. Merge main into the branch (bash scripts/merge_main.sh), then ship again."
   if pr_armed "$PR"; then
     if [ $MERGE = 1 ]; then AUTO=1; arm_record "$PR"; else arm_record "$PR"; disarm "$PR" || die "--no-merge, but auto-merge of PR $PR is still on (above)."; fi
   elif [ $MERGE = 1 ] && auto_ready; then
@@ -420,16 +439,17 @@ merge_and_wait() {  # merge_and_wait PR SHA
 
 # --- --resume: no local tests; re-read the exact commit and carry on waiting and merging ---
 if [ $RESUME = 1 ]; then
-  PR_OPEN=1; [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$(state_get PHASE | grep . || echo pushed)"
-  if [ "$(state_get PHASE)" = merged ] && [ -n "$(state_get MSHA)" ]; then
+  PHASE_NOW=$(state_get PHASE | grep . || echo pushed); [ "$PHASE_NOW" != merged ] || [ $MERGED_RESUME = 1 ] || PHASE_NOW=pushed
+  PR_OPEN=1; [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$PHASE_NOW"
+  if [ $MERGED_RESUME = 1 ]; then
     echo "ship: resuming: PR $(state_get PR) was merged; waiting for main's run"; wait_main "$(state_get MSHA)" "$(state_get PR)"
   fi
-  found=$(find_pr)
-  if [ -z "$found" ] && [ -n "$(state_get PR)" ] && [ -n "$(state_get SHA)" ]; then     # GitHub may have merged it while no ship was running
+  found=$(find_pr) || die "GitHub could not be read, so there is no telling what is open or merged for $BRANCH. To carry on:  $RESUME_CMD"
+  if [ -z "$found" ] && [ -n "$(state_get PR)" ] && [ "$(state_get SHA)" = "$HEAD0" ]; then     # GitHub may have merged it while no ship was running
     MSHA=$(merged_sha "$(state_get PR)" "$(state_get SHA)")
     [ -z "$MSHA" ] || merged_now "$(state_get PR)" "$MSHA"
   fi
-  [ -n "$found" ] || die "no open pull request from $BRANCH into main, and nothing recorded as merged. Nothing to resume: run  bash scripts/ship.sh \"<title>\""
+  [ -n "$found" ] || die "no open pull request from $BRANCH into main, and nothing recorded as merged for this commit. Nothing to resume: run  bash scripts/ship.sh \"<title>\""
   PR=${found% *}; PSHA=${found#* }
   ! pr_armed "$PR" || { [ "$(state_get PR)" = "$PR" ] || state_set SHA "$PSHA"; arm_record "$PR"; }      # any stop below switches it off
   LOCAL=$(git rev-parse HEAD)
@@ -583,7 +603,8 @@ if [ $PREFLIGHT = 1 ]; then
 fi
 same_head
 SHA="$HEAD0"
-found=$(find_pr); OLD=${found% *}; [ -n "$OLD" ] || OLD="$ARMED"
+found=$(find_pr) || die "not pushed: GitHub could not be read, so whether a pull request of $BRANCH has auto-merge on is not known. Run it again."
+OLD=${found% *}; [ -n "$OLD" ] || OLD="$ARMED"
 if [ -n "$OLD" ] && { [ -n "$ARMED" ] || pr_armed "$OLD"; }; then
   ARMED="$OLD"; disarm "$OLD" || die "not pushed: auto-merge of PR $OLD is still on, so GitHub could merge the new commit before this ship's checks (above)."
 fi

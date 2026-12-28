@@ -12,7 +12,7 @@ fails = []
 # 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
 LISTED = {'adapter.py', 'agents.py', 'check_feeds.py', 'evals.py', 'media_prune.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py',
           'approve.py', 'evidence_lint.py', 'failfirst.py', 'fix_rounds.py', 'ids.py', 'tempcap.py',      # tempcap.py is only named in ship.sh (the checks list): nothing to run
-          'ci_shards.py', 'step_done.sh'}      # both only named in ship.sh (the checks list, a comment): nothing ship.sh runs
+          'ci_shards.py', 'step_done.sh', 'merge_main.py', 'merge_main.sh'}      # only named in ship.sh (the checks list, a comment, a message): nothing ship.sh runs
 for f in ('scripts/session.sh', 'scripts/ship.sh'):
     for n in set(re.findall(r'scripts/([A-Za-z0-9_]+\.(?:py|sh))', (ROOT / f).read_text())):
         if n not in LISTED: fails.append(f'{f} runs scripts/{n}, which this test does not list: add it to LISTED and run it below')
@@ -31,6 +31,9 @@ try:
     g('init', '-q', '-b', 'c9test'); g('config', 'core.hooksPath', '/dev/null'); g('add', '-A'); g('commit', '-qm', 'base', '--no-verify')
     (d / 'learning/retros').mkdir(parents=True, exist_ok=True); (d / 'learning/retros/c9test.jsonl').write_text('{"task": "c9 scratch", "outcome": "success"}\n')
     g('add', '-A'); g('commit', '-qm', 'retro', '--no-verify')
+    # an origin with a main: ship.sh stops at once when main cannot be fetched (28 Dec 2026), and would then run none of its steps
+    bare = pathlib.Path(tempfile.mkdtemp()); subprocess.run(['git', 'init', '-q', '--bare', str(bare)], check=True, env=env)
+    g('remote', 'add', 'origin', str(bare)); g('push', '-q', '--no-verify', 'origin', 'HEAD~1:refs/heads/main')
     def run(label, *cmd, extra=None):
         e = dict(env); e.update(extra or {})
         r = subprocess.run(list(cmd), cwd=d, capture_output=True, text=True, env=e, timeout=900)
@@ -38,6 +41,7 @@ try:
         ok = not st
         print(('ok   ' if ok else 'FAIL ') + f'{label} (exit {r.returncode}) leaves no tracked or new file changed')
         if not ok: fails.append(f'{label} left files changed:\n' + st[:600]); g('checkout', '-q', '--', '.'); g('clean', '-fdq')
+        return r
     py = sys.executable
     run('session.sh end', 'bash', 'scripts/session.sh', 'end')
     run('state.py check', py, 'scripts/state.py', 'check')
@@ -59,8 +63,12 @@ try:
     run('skill_lint.py', py, 'scripts/skill_lint.py')
     run('adapter.py check', py, 'scripts/adapter.py', 'check')
     run('media_prune.py clean (dry run)', py, 'scripts/media_prune.py', 'clean')   # 20 Dec 2026: ship.sh's disk preflight prints its dry run; it must write no tracked file
-    run('scripts/ship.sh (to its push)', 'bash', 'scripts/ship.sh', 'c9 scratch', '--no-review-check', 'c9 scratch copy', extra={'GH': 'true', 'SHIP_REPO': 'o/r', 'SHIP_TEST_CMD': 'true'})
+    shipped = run('scripts/ship.sh (to its push)', 'bash', 'scripts/ship.sh', 'c9 scratch', '--no-review-check', 'c9 scratch copy', extra={'GH': 'true', 'SHIP_REPO': 'o/r', 'SHIP_TEST_CMD': 'true'})
+    # it got past the fetch and the generated pages into the quick checks (what stops it there is no matter: nothing is shipped from here)
+    if 'disk ok' not in shipped.stdout: fails.append('ship.sh stopped before its local checks: ' + (shipped.stdout + shipped.stderr)[-600:])
     # the repo check's own steps only: its test files are each checked by tests/tree_guard.py as check_repo runs them (22 Dec 2026)
     run('tests/check_repo.py --no-tests', py, 'tests/check_repo.py', '--no-tests')
-finally: shutil.rmtree(d, ignore_errors=True)
+finally:
+    shutil.rmtree(d, ignore_errors=True)
+    if 'bare' in dir(): shutil.rmtree(bare, ignore_errors=True)
 print('\n'.join(fails) if fails else 'c9 clean-tree test: all good'); sys.exit(1 if fails else 0)
