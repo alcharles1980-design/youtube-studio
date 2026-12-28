@@ -400,6 +400,7 @@ for j, i in enumerate(use):
     if not (isfull and not takeaway(sc['headline'], pic)): add.append(el)
     if isfull:
         ge, whole = full_el(s, pic, key, t, end); add.insert(1, ge)
+        if has_kick and ge.get('box'): x_, y_, w_, h_ = ge['box']; ge['box'] = [x_, y_ + 36, w_, h_ - 36]      # air under a two-storey headline
         WHOLE.append((key, ge['k'], round(end - whole, 2), hold(parts(pic)[0])))
     g = None if isfull else GRAPH.get(key)
     if g:

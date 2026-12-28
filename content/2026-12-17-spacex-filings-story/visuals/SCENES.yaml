@@ -30,7 +30,7 @@ scenes:
     seconds: 2.4
     text:
       type: figure
-      words: $19.6 billion spent on building
+      words: $19.6 billion, July to September 2026
       arrives_on: 19.6 billion
       at_about_s: 3.6
       place: top right
@@ -407,7 +407,7 @@ scenes:
     seconds: 4.7
     text:
       type: key phrase
-      words: 'AI: already the biggest seller'
+      words: 'AI: the biggest seller, Q3 2026'
       arrives_on: biggest seller
       at_about_s: 59.4
       place: bottom left
@@ -1010,7 +1010,7 @@ scenes:
     seconds: 4.3
     text:
       type: label
-      words: Private, liquid-fuelled rocket
+      words: First private, liquid-fuelled rocket to orbit
       arrives_on: liquid-fuelled
       at_about_s: 179.5
       place: bottom right
@@ -1245,7 +1245,7 @@ scenes:
       arrow_to_xy:
       - 0.7
       - 0.4
-    credit: 'Photo: NASA, May 2021'
+    credit: 'Photo: NASA, a crew capsule returning, May 2021'
     layout: photo
   link_to_next: splashdown to the landing rocket
 - paragraph: 20
@@ -1272,7 +1272,7 @@ scenes:
     seconds: 4.5
     text:
       type: quote
-      words: '"many deemed impossible"'
+      words: 'SpaceX: "many deemed impossible"'
       arrives_on: deemed impossible
       at_about_s: 231.3
       place: bottom left
@@ -1375,7 +1375,7 @@ scenes:
       arrives_on: something to carry
       at_about_s: 254.7
       place: bottom left
-    credit: 'Photo: NASA, April 2018'
+    credit: 'Photo: NASA, an earlier Falcon 9 launch, April 2018'
     layout: photo
   - file: visuals/backgrounds/v5t_p47a.jpg
     from_words: Starting in 2019,
@@ -1405,7 +1405,7 @@ scenes:
   link_to_next: satellites to service
 - paragraph: 23
   scene: p23.1
-  headline: 'Starlink: largest, SpaceX says'
+  headline: Largest in low orbit, SpaceX says
   spoken: Service for customers was switched on in 2020. Within three years of that first satellite launch, SpaceX says, it had the largest group of satellites of its kind in low orbit.
   t0: 264.2
   dur: 12.0
@@ -1561,7 +1561,7 @@ scenes:
   link_to_next: customers on land, sea and air
 - paragraph: 24
   scene: p24.3
-  headline: Phones and security
+  headline: 'Starlink: phones and security'
   spoken: and reaches ordinary phones through carriers such as T-Mobile. There's even a secure version, Starshield, for US national security.
   t0: 290.6
   dur: 9.1
@@ -1715,7 +1715,7 @@ scenes:
     seconds: 3.4
     text:
       type: label
-      words: By weight
+      words: By weight, of all sent to orbit
       arrives_on: weight
       at_about_s: 323.7
       place: top right
@@ -1738,7 +1738,7 @@ scenes:
   link_to_next: but the rocket business grew slowly
 - paragraph: 28
   scene: p28.1
-  headline: Rockets grew slowly
+  headline: Rocket sales grew slowly, 2023-25
   spoken: Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part.
   t0: 329.1
   dur: 8.9
@@ -1800,7 +1800,7 @@ scenes:
   link_to_next: 'research to revenue: none yet'
 - paragraph: 28
   scene: p28.3
-  headline: 'Starship by 2025: no revenue'
+  headline: 'Starship by 2025: no revenue flight'
   spoken: It had not yet flown a single mission that brought in revenue.
   t0: 348.1
   dur: 4.2
@@ -1993,7 +1993,7 @@ scenes:
   link_to_next: what xAI owned, and who controlled both
 - paragraph: 32
   scene: p32.1
-  headline: Past figures were rewritten
+  headline: SpaceX's past figures now include xAI
   spoken: Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them.
   t0: 386.6
   dur: 11.7
@@ -2004,7 +2004,7 @@ scenes:
     seconds: 2.5
     text:
       type: name
-      words: Musk controlled both companies
+      words: Musk controlled SpaceX and xAI
       arrives_on: both companies
       at_about_s: 387.8
       place: left third
@@ -2042,7 +2042,7 @@ scenes:
   link_to_next: 'all figures include them: so how did it grow?'
 - paragraph: 33
   scene: p33.1
-  headline: Sales up about 34% a year, 2023-25
+  headline: 'SpaceX sales: about +34% a year, 2023-25'
   spoken: On that count, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025. You might take that for a healthy company.
   t0: 398.3
   dur: 9.4
@@ -2147,7 +2147,7 @@ scenes:
     seconds: 2.8
     text:
       type: name
-      words: Net loss
+      words: '2025 net loss: about $4.9 billion'
       arrives_on: net loss
       at_about_s: 421.9
       place: top right
@@ -2352,7 +2352,7 @@ scenes:
     seconds: 4.6
     text:
       type: figure
-      words: $85.7 billion after costs
+      words: 'Share sale: $85.7 billion after costs'
       arrives_on: 85.7 billion
       at_about_s: 448.2
       place: bottom left
@@ -2565,7 +2565,7 @@ scenes:
   link_to_next: part cleared an old debt
 - paragraph: 37
   scene: p37.3
-  headline: 'June 2026: a $100bn pile'
+  headline: 'June 2026: about $100bn in hand'
   spoken: Some of that cleared an older debt, a stop-gap called a bridge loan. By the end of June 2026, SpaceX had a pile of about 100 billion dollars, most of it cash and the rest lent to governments.
   t0: 477.8
   dur: 12.5
@@ -2576,7 +2576,7 @@ scenes:
     seconds: 4.5
     text:
       type: label
-      words: 'An older debt: bridge loan'
+      words: Bond money repaid an older loan
       arrives_on: bridge loan
       at_about_s: 481.4
       place: bottom left
@@ -2621,7 +2621,7 @@ scenes:
     seconds: 4.1
     text:
       type: key phrase
-      words: The business, not the pile
+      words: Can the business pay its way yet?
       arrives_on: own way
       at_about_s: 493.7
       place: top right
@@ -2697,7 +2697,7 @@ scenes:
   link_to_next: why AI sales jumped
 - paragraph: 39
   scene: p39.1
-  headline: Renting out computing power
+  headline: Why AI sales jumped, Q3 2026
   spoken: SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic.
   t0: 505.5
   dur: 9.2
@@ -2788,7 +2788,7 @@ scenes:
   link_to_next: what Anthropic agreed to pay
 - paragraph: 39
   scene: p39.3
-  headline: 'Anthropic: $1.25bn a month'
+  headline: Anthropic agreed to pay $1.25bn monthly
   spoken: Anthropic alone agreed to pay 1.25 billion dollars a month. Over a full year, that would be about 15 billion, though after the first three months, either side may walk away.
   t0: 521.0
   dur: 11.6
@@ -3079,7 +3079,7 @@ scenes:
   link_to_next: why cash beats profit
 - paragraph: 42
   scene: p42.3
-  headline: Why cash beat profit
+  headline: 'Q3 2026: why cash beat profit'
   spoken: Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front.
   t0: 589.2
   dur: 8.1
@@ -3208,7 +3208,7 @@ scenes:
   link_to_next: building against sales
 - paragraph: 44
   scene: p44.1
-  headline: 'Q3 2026: AI took most building'
+  headline: 'Q3 2026: AI took most building spend'
   spoken: Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for AI.
   t0: 611.8
   dur: 10.8
@@ -3261,7 +3261,7 @@ scenes:
     seconds: 2.5
     text:
       type: figure
-      words: About 91 cents
+      words: 'Rockets: about 91 cents per $1 sold'
       arrives_on: 91 cents
       at_about_s: 624.5
       place: top right
@@ -3272,7 +3272,7 @@ scenes:
     seconds: 2.5
     text:
       type: figure
-      words: 'Starlink: 29 cents'
+      words: 'Starlink: about 29 cents per $1 sold'
       arrives_on: 29 cents
       at_about_s: 627.1
       place: bottom right
@@ -3313,7 +3313,7 @@ scenes:
   link_to_next: not a one-off
 - paragraph: 45
   scene: p45.1
-  headline: The gap was widening
+  headline: Building spend outgrew sales in 2026
   spoken: And it wasn't a one-off. In the first nine months of 2026, sales almost doubled from a year earlier, to 27.1 billion dollars. Spending on building more than tripled. The gap was getting wider.
   t0: 630.0
   dur: 12.7
@@ -3562,7 +3562,7 @@ scenes:
     seconds: 2.4
     text:
       type: label
-      words: New generation
+      words: New generation of Starlink satellites
       arrives_on: also
       at_about_s: 679.1
       place: bottom right
@@ -3593,7 +3593,7 @@ scenes:
     seconds: 3.8
     text:
       type: key phrase
-      words: 'Planned: thousands a year'
+      words: 'Planned: thousands of flights a year'
       arrives_on: Thousands of flights
       at_about_s: 684.4
       place: top right
@@ -3694,7 +3694,7 @@ scenes:
     seconds: 5.0
     text:
       type: label
-      words: Measured in electricity
+      words: 'Data centres: measured in electricity'
       arrives_on: electricity
       at_about_s: 705.0
       place: bottom right
@@ -3703,7 +3703,7 @@ scenes:
   link_to_next: how AI size is measured
 - paragraph: 49
   scene: p49.2
-  headline: AI computing nearly tripled
+  headline: SpaceX's AI computing nearly tripled
   spoken: SpaceX's computing capacity nearly tripled in a year, to 1.7 gigawatts by September 2026.
   t0: 706.8
   dur: 6.1
@@ -3734,7 +3734,7 @@ scenes:
   link_to_next: renting the equipment
 - paragraph: 49
   scene: p49.3
-  headline: Renting AI equipment
+  headline: SpaceX to rent AI equipment
   spoken: An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once.
   t0: 712.9
   dur: 14.4
@@ -3827,7 +3827,7 @@ scenes:
     seconds: 3.5
     text:
       type: quote
-      words: '"the most epic chip-building effort"'
+      words: 'Musk: "the most epic chip-building effort"'
       arrives_on: the most epic
       at_about_s: 738.4
       place: right third
@@ -3836,7 +3836,7 @@ scenes:
   link_to_next: what was said about it
 - paragraph: 49
   scene: p49.5
-  headline: It might not succeed
+  headline: Two less certain plans
   spoken: but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.
   t0: 740.8
   dur: 7.3
@@ -3847,7 +3847,7 @@ scenes:
     seconds: 4.5
     text:
       type: key phrase
-      words: 'SpaceX: it might not succeed'
+      words: 'Prospectus: Terafab may not be successful'
       arrives_on: might not succeed
       at_about_s: 744.0
       place: top right
@@ -3870,7 +3870,7 @@ scenes:
   link_to_next: 'the other plan: orbit'
 - paragraph: 49
   scene: p49.6
-  headline: 'Plan: AI in orbit'
+  headline: 'SpaceX''s plan: AI in orbit'
   spoken: In SpaceX's words, "We expect to begin deploying our orbital AI compute satellites as early as 2028".
   t0: 748.1
   dur: 6.8
@@ -4075,7 +4075,7 @@ scenes:
   link_to_next: Musk is on the risk list too
 - paragraph: 52
   scene: p52.1
-  headline: Musk is on the list
+  headline: 'Depending on Musk: a named risk'
   spoken: Musk himself is on that list too. Once the shares were sold, the prospectus said,
   t0: 796.4
   dur: 5.4
@@ -4179,7 +4179,7 @@ scenes:
     seconds: 4.7
     text:
       type: date
-      words: Third quarter of 2026
+      words: Third quarter, 2025 and 2026
       arrives_on: third quarter of 2026
       at_about_s: 813.8
       place: left third
@@ -4205,7 +4205,7 @@ scenes:
     seconds: 2.6
     text:
       type: figure
-      words: 'Launches: 35, from 44 a year earlier'
+      words: 'Q3 2026 launches: 35, down from 44'
       arrives_on: '44'
       at_about_s: 817.3
       place: top right
@@ -4214,7 +4214,7 @@ scenes:
   link_to_next: what Starlink did
 - paragraph: 53
   scene: p53.2
-  headline: More subscribers, paying less
+  headline: 'Starlink: more subscribers, each paying less'
   spoken: Starlink kept adding consumer subscribers, but each one paid less on average than a year before.
   t0: 819.3
   dur: 6.7
@@ -4302,7 +4302,7 @@ scenes:
     seconds: 3.8
     text:
       type: date
-      words: 20 October 2026
+      words: Announced 20 October 2026
       arrives_on: 20 October 2026
       at_about_s: 833.5
       place: top right
@@ -4622,7 +4622,7 @@ scenes:
   link_to_next: 'the second: the lock-up'
 - paragraph: 59
   scene: p59.1
-  headline: '12 June 2027: lock-up'
+  headline: '12 June 2027: lock-up ends'
   spoken: On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX.
   t0: 903.2
   dur: 13.6
@@ -4644,7 +4644,7 @@ scenes:
     seconds: 4.4
     text:
       type: label
-      words: Shares kept from being sold
+      words: 'Until then: Musk''s shares kept from sale'
       arrives_on: being sold
       at_about_s: 908.9
       place: top right
@@ -4722,7 +4722,7 @@ scenes:
   link_to_next: paid in shares
 - paragraph: 60
   scene: p60.2
-  headline: Shares pay again
+  headline: SpaceX shares would pay again
   spoken: One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step.
   t0: 926.1
   dur: 8.3
