@@ -1587,6 +1587,18 @@ claims:
   retrieved: '2026-12-18'
   saved: research/sources/nasa-sp-2014-617-cots.txt
   note: 'No primary source we hold gives the amount of Musk''s own money or its date (the prospectus says nothing on early funding). Say "his own money and private investors", never a figure.'
+- id: c202
+  fact: By 24 July 2003, before any NASA agreement, Musk had put considerable amounts of his own money into SpaceX, as said in a joint House and Senate hearing.
+  says: ["some of it Musk's own"]
+  used_in: [script]
+  as_of: '2003-07-24'
+  source: US Congress, joint hearing Commercial Human Space Flight, 24 Jul 2003, Serial No. 108-26, closing remarks of Rep. Dana Rohrabacher
+  url: https://www.govinfo.gov/content/pkg/CHRG-108jhrg88501/html/CHRG-108jhrg88501.htm
+  kind: primary
+  quote: Mr. Musk has invested considerable amounts of his money into a space venture.
+  retrieved: '2026-12-28'
+  saved: research/sources/house-senate-hearing-2003-07-24-excerpt.txt
+  note: The speaker is the subcommittee chairman, not Musk; no amount. Dates Musk's own money before NASA's 18 Aug 2006 agreement (c123 gives no date).
 - id: c124
   fact: Under COTS SpaceX financed about 454 million dollars of its own, over half the total, against NASA's 396 million (c11).
   says: ["in the end SpaceX put in over half of the total itself"]
