@@ -32,6 +32,8 @@ NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', '*.schema.json', 'c
 RECORD_FILES = ('content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md', 'ops/asks.yaml',
                 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')     # generated (state.py check holds it to a fresh build) · saved review reports
 APPEND_ONLY_RECORDS = ('ops/fix_rounds.csv',)                        # a record only while the rows the reviewer saw are all still there, unchanged
+# Line files two branches both add rows to: a merge of main puts main's rows first, then the branch's (union_lines; scripts/merge_main.py).
+MERGE_LINES = APPEND_ONLY_RECORDS + ('memory/DECISIONS.md', 'memory/ARCHIVE.md', 'sessions/costs.csv', 'evals/gate_log.csv')
 
 
 class Refused(Exception):
@@ -440,6 +442,22 @@ def appended_only(old, path, new='HEAD'):
     now, was = text(new), text(old)
     if now is None: return False
     return was is None or now == was or now.startswith(was.rstrip('\n') + '\n')
+
+
+def union_lines(first, base, other):
+    """FIRST's lines, then the lines OTHER added since BASE that FIRST does not already hold. None when OTHER removed or changed a BASE line."""
+    had = collections.Counter(base)
+    if had - collections.Counter(other): return None
+    extras = []
+    for l in other:
+        if had[l]: had[l] -= 1
+        else: extras.append(l)
+    there = collections.Counter(first) - collections.Counter(base)      # the same line added on both sides is one event
+    out = list(first)
+    for l in extras:
+        if there[l]: there[l] -= 1
+        else: out.append(l)
+    return out
 
 
 def rows_lost(path):

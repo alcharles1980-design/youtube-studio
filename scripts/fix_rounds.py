@@ -5,6 +5,7 @@
   python3 scripts/fix_rounds.py status                      rounds and freezes per area
   python3 scripts/fix_rounds.py spec-sha A | redesign A     hash of docs/redesign/A.md | thaw A with the reviewed spec (the review saved with review.py save code)
   python3 scripts/fix_rounds.py thaw A                      thaw A on Albert's recorded word (python3 scripts/approve.py record --thaw A ...)
+  python3 scripts/fix_rounds.py msg FILE                    (.githooks/commit-msg) refuse a "Fixes:" trailer that names no saved finding
   python3 scripts/fix_rounds.py check --base REF            (ship.sh) exit 1 when this branch patches a frozen area, narrows its paths, fixes an unlogged finding, or the log was edited
 
 A failed fix round = a review that still finds REAL after an earlier REAL one in the same area since its last redesign. After 2 of them the area is frozen; other areas go on."""
@@ -201,6 +202,27 @@ def trailers(sha, key):
     return [v for line in git('log', '-1', f'--format=%(trailers:key={key},valueonly,unfold)', sha).splitlines() for v in re.split(r'[,\s]+', line) if v]
 
 
+def message_problems(message):
+    """-> what is wrong with the "Fixes:" trailers of a commit message that is not made yet (.githooks/commit-msg): the same ids `check` would
+    refuse at ship time, when the pushed commit can no longer be corrected."""
+    r = subprocess.run(['git', 'interpret-trailers', '--parse', '--unfold', '--no-divider'], input=message, cwd=ROOT, capture_output=True, text=True)
+    if r.returncode: raise Bad(f'git interpret-trailers failed: {r.stderr.strip()[:200]}')
+    ids = [v for l in r.stdout.splitlines() if l.lower().startswith('fixes:') for v in re.split(r'[,\s]+', l.split(':', 1)[1]) if v]
+    if not ids: return []
+    saved = set()
+    for row_ in rows():
+        f = ROOT / row_['source']
+        if row_['event'] == 'review' and row_['source'].startswith(REVIEWS + '/') and f.is_file() and file_sha(f) == row_['sha']:
+            saved |= {qualified(i, f) for i in findings_of(f)}
+    bad = []
+    for i in ids:
+        if i in saved: continue
+        near = sorted(s for s in saved if s.endswith((':' + i, '#' + i.lstrip('#'))))[-4:]
+        bad.append(f'"Fixes: {i}" names no finding of a saved review report' + (f' (did you mean  Fixes: {", ".join(near)} ?)' if near else ''))
+    if bad: bad.append('Write it as  Fixes: <report name>:<id>  (a numbered row: <report name>#<n>). Save the report first: python3 scripts/review.py save code <report> --area <area> prints the ids to paste.')
+    return bad
+
+
 def check(base):
     """-> list of failures."""
     ar = areas(); rs = rows(); bad = []; noted = set()      # ids of every finding row in the saved reports whose hash still matches the log
@@ -254,6 +276,10 @@ def main(argv):
         elif cmd == 'spec-sha' and len(argv) == 2: print(spec_sha(argv[1]))
         elif cmd == 'redesign' and len(argv) == 2: redesign(argv[1])
         elif cmd == 'thaw' and len(argv) == 2: thaw(argv[1])
+        elif cmd == 'msg' and len(argv) == 2:
+            bad = message_problems(pathlib.Path(argv[1]).resolve().read_text(errors='replace'))
+            if bad: print('\n'.join(bad), file=sys.stderr)
+            return 1 if bad else 0
         elif cmd == 'check' and opt('--base'):
             bad = check(opt('--base'))
             print('\n'.join(bad) if bad else 'fix rounds: ok'); return 1 if bad else 0

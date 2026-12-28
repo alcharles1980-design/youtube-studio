@@ -9,6 +9,14 @@
 # these files: channel/TEAM.md lists the owners). Merge commits and reverts are exempt: they carry no new authorship. `git commit --no-verify` skips this hook, like the others.
 MSG="$1"
 [ -f "$MSG" ] || exit 0
+# A "Fixes:" trailer must name a finding of a saved report (28 Dec 2026): ship.sh refused it only after the push, when it could no longer be
+# corrected. Comment lines git adds are stripped first, as git does.
+if [ -f scripts/fix_rounds.py ] && grep -qiE '^fixes *:' "$MSG"; then
+  CLEAN=$(mktemp) || { echo "commit-msg: no temporary file, so the Fixes: ids cannot be checked: refused." >&2; exit 1; }
+  git stripspace --strip-comments < "$MSG" > "$CLEAN" && python3 scripts/fix_rounds.py msg "$CLEAN"; RC=$?
+  rm -f "$CLEAN"
+  [ $RC = 0 ] || { echo "commit-msg: refused (above). Nothing was committed." >&2; exit 1; }
+fi
 git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1 && exit 0
 git rev-parse -q --verify REVERT_HEAD >/dev/null 2>&1 && exit 0
 head -n 1 "$MSG" | grep -Eq '^(Merge |Revert ")' && exit 0
