@@ -71,7 +71,7 @@ def main():
     if not want: want = checks
     mon = sys.monitoring
     def start(code, at):
-        if code.co_filename == path: seen.add((code.co_qualname, code.co_firstlineno))
+        if code.co_filename == path: seen.add((code.co_name, code.co_firstlineno))      # name and first line: a `global` def has another qualified name than the file shows
         return mon.DISABLE
     mon.use_tool_id(4, 'ys-ran'); mon.register_callback(4, mon.events.PY_START, start); mon.set_events(4, mon.events.PY_START)
     sys.argv = [path]; sys.path[0] = os.path.dirname(path)
@@ -79,7 +79,7 @@ def main():
     try: exec(compile(source, path, 'exec'), module.__dict__)
     except SystemExit as e:
         if e.code not in (None, 0): raise
-    missing = sorted(n for n, _ in want - seen)
+    missing = sorted(n for n, line in want if (n.rpartition('.')[2], line) not in seen)
     if not any('test' == n[:4] or n == 'runTest' for n in (w[0].rpartition('.')[2] for w in want)) and top:      # no test* function: its own functions must be what ran
         if not top & seen: missing.append('every top-level function')
         missing += sorted(n for n, line in top - seen if n == 'main')

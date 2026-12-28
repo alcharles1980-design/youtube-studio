@@ -227,6 +227,12 @@ def test_what_a_file_ran_is_counted_in_the_job():
     more_run.update({'a nested helper called test_ that its parent calls': 'def test_a():\n    def test_b():\n        pass\n    test_b()\ntest_a()\n',
                      'nested in a method and a lambda, all entered': 'class T:\n    def test_a(self):\n        class U:\n            def test_b(self):\n                pass\n        c = lambda: 0\n        U().test_b(); c()\nT().test_a()\n',
                      'a nested async test that is run': 'import asyncio\ndef test_a():\n    async def test_b():\n        pass\n    asyncio.run(test_b())\ntest_a()\n'})
+    # testX, the usual unittest name, is a test
+    more_not['a testX method nobody calls'] = 'class T:\n    def testB(self):\n        assert 0\n    def helper(self):\n        pass\nT().helper()\n'
+    # a plain file is judged by all its statements, not the last one; and counted by name and first line, so a def declared global is seen
+    more_run.update({'a plain file ending in a constant': 'assert 1\nX = 1\n', 'a plain file ending in a docstring': 'assert 1\n"""end"""\n',
+                     'a test defined global by its parent': 'def f():\n    global test_a\n    def test_a():\n        pass\nf(); test_a()\n',
+                     'a class declared global': 'def f():\n    global T\n    class T:\n        def test_b(self):\n            pass\nf(); T().test_b()\n'})
     for cases, ok in ((dict(NOT_RUN, **more_not), False), (dict(RUN, **more_run), True)):
         for name, text in cases.items():
             (d / 'tests/test_x.py').write_text(text); run.steps.clear()

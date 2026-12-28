@@ -1,6 +1,6 @@
 """The finish line of change request 175: the faults of the last practice round and the lines a single edit could break with every other cloud test green.
 NOTHING IS LAUNCHED AND NOTHING IS SPENT. Run: python3 tests/test_cloud_line.py"""
-import json, shutil, sys
+import contextlib, io, json, shutil, sys
 import cloud_gate_fixture as fx
 from cloud_gate_fixture import expect
 
@@ -770,6 +770,103 @@ def test_only_a_test_file_is_taken_by_tests():
             try: cc.plan('tests', [f], W.sha); expect(False, f'{f}: taken')
             except cc.NoVerdict as e: expect('not a test file' in str(e), str(e))
         expect(cc.plan('tests', ['tests/test_a.py'], W.sha)[2] == dict(files=['tests/test_a.py']), 'a test file is taken')
+
+
+def part_a_worst(h, price): return sum(j['timeout'] / 60 * price for j in h.jobs if not j['spec']['check'].startswith('repeat') and j['stage'] == 'RUNNING')
+
+
+def with_second(point, second, price=0.0005, after=0):
+    """the gate, and a second command of the same commit that runs when the gate has read the jobs and bought `after` of them"""
+    h = W.reset(); h.price = price; ran = []; said = []
+    def other(*a):
+        if ran or len(h.jobs) < after: return
+        ran.append(1); said.append(W.run(cc, *second)[1])
+    if point == 'get_token':      # asked in buy() before the lock is taken
+        real = sys.modules['huggingface_hub'].get_token
+        sys.modules['huggingface_hub'].get_token = lambda: (other(), real())[1]
+    else: h.hook[point] = other
+    code, out = W.gate(); expect(ran, f'the second command never ran ({point})')
+    return h, out + said[0] if said else out
+
+
+def test_two_commands_of_one_commit_keep_to_the_cap_together():
+    for second, price in ((('suite', '--timeout', '5400'), 0.0005), (('suite', '--shards', '13'), 0.0005), (('suite',), 0.0007)):
+        for point, after in (('list_jobs_hardware', 0), ('get_token', 1)):
+            h, out = with_second(point, second, price, after)
+            expect(part_a_worst(h, price) <= cc.JOB_CAP_USD + 1e-9, f'{second} {price} {point}: ${part_a_worst(h, price):.4f} out')
+            expect('not bought' in out or 'REFUSED' in out, f'{second} {price} {point}: nothing says why: {out}')
+
+
+def test_a_job_read_as_over_does_not_hold_the_cap_though_its_record_is_behind():
+    """no commit sticks: the sum made again under the lock leaves out every job this run read as over"""
+    h = W.reset(); W.run(cc, 'suite', '--timeout', '5400'); h.finish_all('setup'); n = len(h.jobs)      # $0.405 of records, none of them a slot of the gate
+    with fx.patched(cc, book=lambda *a: None): code, out = W.gate()
+    expect(len(h.jobs) - n == 11 and 'not bought' not in out, f'{code} {len(h.jobs) - n} {out}')
+
+
+def test_a_launch_that_was_lost_and_abandoned_does_not_count_against_the_cap():
+    """an abandoned launch is over; it is not one of the jobs still out"""
+    h = W.reset(); args = ('suite', '--shards', '4', '--timeout', '14400')
+    def lose(*a): h.jobs.pop(); raise OSError('no reply')
+    for _ in range(3): h.hook['run_job_after'] = lose; W.run(cc, *args); h.hook.clear()
+    for r in W.records():
+        if not r.get('job_id'):
+            with contextlib.redirect_stdout(io.StringIO()): pj.abandon(h, r['tag'])
+    n = len(h.jobs); code, out = W.run(cc, *args, '--again'); expect(len(h.jobs) > n and 'REFUSED' not in out, f'{code} {len(h.jobs) - n} {out}')
+
+
+def test_a_green_job_a_short_listing_hid_is_adopted_and_not_bought_again():
+    """two listings come short, the third, inside the launch, is whole"""
+    h = W.reset(); W.tests(); h.finish_all(); fresh_clone()
+    real = h.list_jobs; n = []
+    def short(labels=None):
+        got = real(labels)
+        if 'ys_key' in (labels or {}):
+            n.append(1)
+            if len(n) <= 2: return []
+        return got
+    h.list_jobs = short; W.tests(); expect(len(h.jobs) == 1, f'{len(h.jobs)} jobs')
+
+
+def test_the_real_librarys_not_found_is_a_missing_file():
+    """the library raises a child of EntryNotFoundError for a file that is not there, not the class itself"""
+    class RemoteEntryNotFoundError(fx.Http404, fx.EntryNotFoundError): pass
+    with fx.patched(fx, EntryNotFoundError=RemoteEntryNotFoundError):
+        h = W.reset(); W.gate(); h.finish(h.jobs[0], 'nothing', stage='ERROR', log=False, began=False)
+        for j in h.jobs[1:]: h.finish(j)
+        n = len(h.jobs); code, out = W.gate('--again'); expect(len(h.jobs) == n + 1, f'a job that left nothing is bought again: {code} {len(h.jobs) - n} {out}')
+        h.finish_all(); code, out = W.gate(); expect(code == 0, f'{code} {out}')
+
+
+def test_a_commit_with_no_changed_test_file_passes():
+    """there is no part d, so every slot, the last one too, is a shard of the suite"""
+    old = W.sha
+    try:
+        fx.git(W.r, 'checkout', '-q', '-B', 'work', 'origin/main'); W.commit('docs.md', 'x\n'); W.sha = fx.git(W.r, 'rev-parse', 'HEAD')
+        h = W.reset(); W.gate(); h.finish_all(); code, out = W.gate(); expect(code == 0, f'{code} {out}')
+    finally:
+        W.sha = old; fx.git(W.r, 'reset', '-q', '--hard', old); fx.git(W.r, 'push', '-q', '-f', 'origin', 'work')
+
+
+def test_a_changed_test_that_is_not_repeated_is_named_wherever_it_stands():
+    plain = ['tests/test_a.py', 'tests/test_b.py']
+    for odd in ('tests/test_x.sh', 'tests/test_x-y.py', 'tests/sub/test_s.py', 'tests/test_cloud_states.py'):
+        for files in ([odd], [odd, *plain], [plain[0], odd, plain[1]], [*plain, odd]):
+            expect(cg.unrepeated(files) == [odd], f'{files}: {cg.unrepeated(files)}')
+            expect(cg.repeated(files) == [f for f in files if f != odd], f'{files}: {cg.repeated(files)}')
+
+
+def test_a_second_job_still_out_that_cannot_be_booked_stops_buying():
+    for bad in (1, 4):
+        h = W.reset(); W.gate(); j = h.jobs[bad]; gone = h.jobs.pop(7)      # the gate has one slot to buy again
+        for x in (j, gone): (W.r / f".git/ys_paid_runs/{x['labels']['ys_run']}.json").unlink()
+        real = h._job
+        def unsaid(x, real=real, j=j):
+            got = real(x)
+            if x is j: got.environment = dict(SPEC='{}')
+            return got
+        h._job = unsaid; n = len(h.jobs); code, out = W.gate()
+        expect(code == 3 and len(h.jobs) == n and 'has no run record here yet' in out, f'{bad}: {code} {len(h.jobs) - n} {out}')
 
 
 if __name__ == '__main__': fx.main(globals(), 'the finish line')
