@@ -1,0 +1,194 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+/* Anton's own line box is 1.5 em, taller than its capitals: trimmed to the glyphs, so two lines never share a box (text_fit) */
+@font-face{font-family:'AntonT';src:url(fonts/Anton-Regular.ttf);ascent-override:101%;descent-override:6%;line-gap-override:0%}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#05070d;font-family:Inter;color:#fff}
+#stage,#scrim,#fx,#grain{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+#stage img{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;will-change:transform}
+#grain{background:url(noise.png);background-size:960px 540px;mix-blend-mode:overlay;opacity:.05}
+.a{font-family:AntonT,Anton,sans-serif;text-transform:uppercase;line-height:1.14;letter-spacing:.5px}
+.abs{position:absolute}
+.sh{text-shadow:0 4px 22px rgba(0,0,0,.85),0 2px 5px rgba(0,0,0,.9)}
+.sub{font:800 44px Inter;letter-spacing:2px;text-transform:uppercase;line-height:1.3}
+.nw{white-space:nowrap}
+.fw{display:inline-block;margin-right:.27em}
+</style></head><body><div id="stage"></div><div id="scrim"></div><div id="fx"></div><div id="grain"></div>
+<script>
+const BEATS=__BEATS__, PARAS=__PARAS__, FACE=__FACES__, LOGO=__LOGO__; window.TOTAL=__TOTAL__;
+const C=p=>Math.min(1,Math.max(0,p)), E=p=>{p=C(p);return 1-Math.pow(1-p,3)}, L=(a,b,p)=>a+(b-a)*p, IO=p=>{p=C(p);return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2};
+const COL={yellow:'#FFD21F',cyan:'#2EE6FF',pink:'#FF4D8D',orange:'#FF8A1F',lime:'#A6F53A',white:'#FFFFFF',red:'#FF3B30',violet:'#B28DFF',green:'#2BE38A'};
+const c=k=>COL[k]||k||COL.yellow;
+const TONE={navy:['#14306b','#060b1c'],teal:['#0a5a66','#04161c'],plum:['#5a1a63','#160522'],ember:['#7a2a0c','#1c0803'],forest:['#10603a','#04180f'],indigo:['#2a2487','#0a0826'],wine:['#70143a','#1d0410'],slate:['#2b4560','#0a1018']};
+const esc=s=>String(s);
+/* ---------- picture ---------- */
+const IMG={};
+function img(n){if(!IMG[n]){const i=new Image();i.src='bg/'+n+'.jpg';IMG[n]=i}return IMG[n]}
+function camera(o,p){const mv=o.mv||'push';const ax=o.fx!=null?o.fx:50, ay=o.fy!=null?o.fy:50;const q=p*0.82+IO(p)*0.18;
+  let s=1.08,x=0,y=0;
+  if(mv==='push')s=L(1.03,1.17,q);else if(mv==='pull')s=L(1.19,1.04,q);
+  else if(mv==='panL'){s=1.16;x=L(130,-130,q)}else if(mv==='panR'){s=1.16;x=L(-130,130,q)}
+  else if(mv==='up'){s=1.18;y=L(-85,85,q)}else if(mv==='down'){s=1.18;y=L(85,-85,q)}
+  else if(mv==='pushL'){s=L(1.08,1.2,q);x=L(60,-60,q)}else if(mv==='still'){s=1.02}
+  else if(mv==='drift'){s=L(1.1,1.16,q);x=L(-50,50,q);y=L(30,-30,q)}
+  return `transform-origin:${ax}% ${ay}%;transform:translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${s.toFixed(4)})`}
+function sceneHTML(o,a){const T=TONE[o.tone]||TONE.navy;const g=o.glow?c(o.glow):T[0];const x=50+18*Math.sin(a*0.35+(o.seed||0));
+  let rays='';for(let i=0;i<5;i++){const xx=((i*437+(o.seed||0)*131)%1900)+Math.sin(a*0.4+i)*60;rays+=`<polygon points="${xx},-20 ${xx+90},-20 ${xx-260},1100 ${xx-430},1100" fill="#fff" opacity="${0.022+0.012*Math.sin(a*0.7+i*2)}"/>`}
+  let dots='';for(let i=0;i<60;i++){const xx=(i*211+(o.seed||0)*53)%1920,yy=((i*373)%1080-a*(6+i%7)*1.4+2160)%1080;dots+=`<circle cx="${xx}" cy="${yy.toFixed(1)}" r="${1+i%3}" fill="#fff" opacity="${0.10+0.02*(i%8)}"/>`}
+  return `<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:radial-gradient(ellipse 1500px 900px at ${x}% 38%,${T[0]},${T[1]} 72%)"></div><svg class="abs" width="1920" height="1080">${rays}${dots}<ellipse cx="960" cy="1150" rx="1200" ry="190" fill="${g}" opacity=".20"/></svg>`}
+/* ---------- scrims (dark, never white) ---------- */
+const SCRIM={bl:'linear-gradient(20deg,rgba(3,6,14,.90) 0%,rgba(3,6,14,.62) 34%,rgba(3,6,14,0) 62%)',
+ br:'linear-gradient(-20deg,rgba(3,6,14,.90) 0%,rgba(3,6,14,.62) 34%,rgba(3,6,14,0) 62%)',
+ tl:'linear-gradient(160deg,rgba(3,6,14,.90) 0%,rgba(3,6,14,.6) 32%,rgba(3,6,14,0) 60%)',
+ tr:'linear-gradient(-160deg,rgba(3,6,14,.90) 0%,rgba(3,6,14,.6) 32%,rgba(3,6,14,0) 60%)',
+ l:'linear-gradient(90deg,rgba(3,6,14,.93) 0%,rgba(3,6,14,.78) 40%,rgba(3,6,14,0) 68%)',
+ r:'linear-gradient(-90deg,rgba(3,6,14,.93) 0%,rgba(3,6,14,.78) 40%,rgba(3,6,14,0) 68%)',
+ b:'linear-gradient(0deg,rgba(3,6,14,.93) 0%,rgba(3,6,14,.7) 30%,rgba(3,6,14,0) 58%)',
+ t:'linear-gradient(180deg,rgba(3,6,14,.9) 0%,rgba(3,6,14,.65) 26%,rgba(3,6,14,0) 52%)',
+ all:'linear-gradient(rgba(3,6,14,.72),rgba(3,6,14,.78))', dim:'linear-gradient(rgba(3,6,14,.45),rgba(3,6,14,.55))'};
+/* ---------- overlay helpers ---------- */
+const POS={bl:[110,null,null,110,'left'],br:[null,null,110,110,'right'],tl:[110,100,null,null,'left'],tr:[null,100,110,null,'right'],
+  l:[110,360,null,null,'left'],r:[null,360,110,null,'right'],c:[160,360,160,null,'center'],tc:[160,110,160,null,'center'],bc:[160,null,160,110,'center']};
+function place(pos,x,y){const P=POS[pos||'bl'];let s='position:absolute;';if(x!=null){s+=`left:${x}px;top:${y}px;text-align:left;`;return s}
+  if(P[0]!=null)s+=`left:${P[0]}px;`;if(P[1]!=null)s+=`top:${P[1]}px;`;if(P[2]!=null)s+=`right:${P[2]}px;`;if(P[3]!=null)s+=`bottom:${P[3]}px;`;return s+`text-align:${P[4]};`}
+function words(t,a,step){return String(t).split(' ').map((w,i)=>{const q=E((a-i*(step||0.09))/0.35);return `<span style="display:inline-block;opacity:${q};transform:translateY(${((1-q)*46).toFixed(1)}px)">${w}</span>`}).join(' ')}
+const fade=(a,d,o)=>`opacity:${E((a-(d||0))/(o||0.4))}`;
+const O={};
+O.big=(o,a)=>{const sz=o.size||150;const w=o.w||1500;return `<div style="${place(o.pos,o.x,o.y)}max-width:${w}px">${o.k2?`<div class="sub sh" style="color:${c(o.c)};${fade(a,0)};margin-bottom:8px">${o.k2}</div>`:''}<div class="a sh" data-fit="1" style="font-size:${sz}px;color:${c(o.tc||'white')}">${words(o.t,a)}</div><div style="height:12px;width:${E((a-0.15)/0.7)*(o.bar||300)}px;background:${c(o.c)};margin:18px ${POS[o.pos||'bl'][4]==='right'?'0':'auto'} 0 ${POS[o.pos||'bl'][4]==='left'||o.x!=null?'0':'auto'}"></div>${o.s?`<div class="sub sh" style="margin-top:18px;${fade(a,0.35)}">${o.s}</div>`:''}</div>`};
+O.label=(o,a)=>`<div style="${place(o.pos,o.x,o.y)}max-width:${o.w||1300}px;${fade(a,0)}"><span class="sh" data-fit="1" style="display:inline-block;font:800 ${Math.round((o.size||50)*1.12)}px Inter;line-height:1.3;padding:14px 26px;background:rgba(4,8,18,.78);border-left:12px solid ${c(o.c)};border-radius:6px">${o.t}</span>${o.s?`<br><span class="sh" style="display:inline-block;margin-top:8px;font:600 38px Inter;color:#e8edf8;padding:8px 18px;background:rgba(4,8,18,.7);border-radius:6px">${o.s}</span>`:''}</div>`;
+O.src=(o,a)=>`<div class="abs" style="right:36px;${o.top?'top:26px':'bottom:28px'};font:600 26px Inter;color:#e6e9f2;background:rgba(4,8,18,.72);padding:8px 16px;border-radius:6px;${fade(a,0.2)}">${o.t}</div>`;
+O.illus=(o,a)=>`<div class="abs sh" style="left:36px;bottom:28px;font:600 24px Inter;letter-spacing:2px;color:#e6e9f2;background:rgba(4,8,18,.66);padding:8px 16px;border-radius:6px;${fade(a,0.1)}">${o.t||'ILLUSTRATION'}</div>`;
+O.plan=(o,a)=>{const q=E(a/0.35);return `<div class="a sh" style="position:absolute;left:${o.x||1520}px;top:${o.y||110}px;font-size:84px;color:${c(o.c||'yellow')};border:8px solid ${c(o.c||'yellow')};border-radius:12px;padding:8px 34px;background:rgba(4,8,18,.55);opacity:${q};transform:rotate(-5deg) scale(${L(1.7,1,q)})">${o.t||'PLAN'}</div>`};
+/* counter: the digits roll up into place, so only the real figure is ever on screen (P17: no meaningless start value) */
+const num=(v,dec)=>v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const roll=(t,a,run)=>{const n=t.length;return `<span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em">${[...t].map((ch,i)=>{const q=E((a-0.05-i*(run||0.7)*0.5/n)/((run||0.7)*0.6));return `<span style="display:inline-block;transform:translateY(${((1-q)*112).toFixed(1)}%)">${ch}</span>`}).join('')}</span>`};
+O.count=(o,a)=>{const v=num(o.to,o.dec||0);const sz=o.size||220;
+  return `<div style="${place(o.pos,o.x,o.y)}${fade(a,0,0.2)}">${o.k2?`<div class="sub sh" style="color:${c(o.c)}">${o.k2}</div>`:''}<div class="a sh nw" data-fit="1" style="font-size:${sz}px;color:${c(o.c)}">${roll((o.pre||'')+v,a,o.run)}${o.suf?`<span style="font-size:.52em;color:#fff;margin-left:26px;${fade(a,0.3)}">${o.suf}</span>`:''}</div>${o.s?`<div class="sub sh" style="${fade(a,0.5)}">${o.s}</div>`:''}</div>`};
+/* timeline ribbon: pts [date, words, state('ok'|'x'|''), delay] */
+O.ribbon=(o,a)=>{const P=o.pts,n=P.length;const x0=190,x1=1730,y=o.y||880;const X=i=>n===1?960:x0+(x1-x0)*i/(n-1);const on=o.on!=null?o.on:n-1;
+  const lx=L(70,n===1?1850:X(on),E(a/0.9));let h=`<svg class="abs" width="1920" height="1080"><line x1="70" y1="${y}" x2="1850" y2="${y}" stroke="#ffffff" stroke-opacity=".35" stroke-width="8"/><line x1="70" y1="${y}" x2="${lx}" y2="${y}" stroke="${c(o.c)}" stroke-width="12"/>`;
+  P.forEach((p,i)=>{const q=E((a-(p[3]!=null?p[3]:0.15+i*0.22))/0.35);const act=i===on;const col=p[2]==='x'?COL.red:p[2]==='ok'?COL.green:act?c(o.c):'#ffffff';
+    h+=`<circle cx="${X(i)}" cy="${y}" r="${(act?30+4*Math.sin(a*5):20)*q}" fill="${col}" stroke="#05070d" stroke-width="6"/>`;
+    if(p[2]==='x')h+=`<path d="M${X(i)-13} ${y-13}l26 26M${X(i)+13} ${y-13}l-26 26" stroke="#fff" stroke-width="8" opacity="${q}"/>`;
+    if(p[2]==='ok')h+=`<path d="M${X(i)-15} ${y}l10 12 20 -24" stroke="#05070d" stroke-width="8" fill="none" opacity="${q}"/>`});
+  h+='</svg>';
+  P.forEach((p,i)=>{const q=E((a-(p[3]!=null?p[3]:0.15+i*0.22))/0.35);const act=i===on;const w=Math.min(420,(x1-x0)/Math.max(n-1,1)-30);const big=act?(o.big||96):54;
+    let left=X(i)-w/2,al='center';if(n>1&&i===0){left=70;al='left'}if(n>1&&i===n-1){left=1850-w;al='right'}
+    h+=`<div class="abs sh" style="left:${left}px;width:${w}px;bottom:${1080-y+44}px;text-align:${al};opacity:${q}"><div class="a" data-fit="1" style="font-size:${big}px;color:${act?c(o.c):'#fff'}">${p[0]}</div></div>`;
+    if(p[1])h+=`<div class="abs sh" style="left:${left}px;width:${w}px;top:${y+44}px;text-align:${al};font:800 34px Inter;line-height:1.25;opacity:${q}">${p[1]}</div>`});
+  return h};
+/* unit grid: groups [{n,lit,label,value,c,cols,delay}] */
+O.units=(o,a)=>{const G=o.groups;const w=o.w||1700,x0=o.x!=null?o.x:110,y0=o.y!=null?o.y:300;const gw=w/G.length;let h='';
+  G.forEach((g,gi)=>{const cols=g.cols||Math.ceil(Math.sqrt(g.n));const rows=Math.ceil(g.n/cols);const cell=Math.min((gw-70)/cols,(o.hh||440)/rows);const d=g.delay!=null?g.delay:gi*0.7;let s=`<svg width="${cell*cols}" height="${cell*rows}">`;
+    for(let i=0;i<g.n;i++){const q=E((a-d-i*(Math.min(0.9/g.n,0.09)))/0.3);const full=C(g.lit-i);const cx=(i%cols)*cell,cy=Math.floor(i/cols)*cell,pad=cell*0.09,sz=cell-2*pad;
+      const lit=E((a-d-0.6-i*(Math.min(1/Math.max(g.lit,1),0.12)))/0.25)*full;
+      if(o.shape==='coin'){s+=`<g opacity="${q}"><circle cx="${cx+cell/2}" cy="${cy+cell/2}" r="${sz/2}" fill="#ffffff" fill-opacity=".13" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>`;if(full>0){const R=sz/2,mx=cx+cell/2,my=cy+cell/2;const ang=full*lit/Math.max(full,.0001)*full*2*Math.PI;s+= full>=1?`<circle cx="${mx}" cy="${my}" r="${R*E(lit)}" fill="${c(g.c)}"/>`:`<path d="M${mx} ${my}L${mx} ${my-R}A${R} ${R} 0 ${full>.5?1:0} 1 ${mx+R*Math.sin(full*2*Math.PI)} ${my-R*Math.cos(full*2*Math.PI)}Z" fill="${c(g.c)}" opacity="${E((a-d-0.6)/0.5)}"/>`}s+='</g>'}
+      else if(o.shape==='crate'){s+=`<g opacity="${q}" transform="translate(${cx+pad} ${cy+pad-(1-q)*60})"><rect width="${sz}" height="${sz*.82}" rx="8" fill="${c(g.c)}" fill-opacity="${0.18+0.82*lit}" stroke="${c(g.c)}" stroke-width="5"/><path d="M8 8L${sz-8} ${sz*.82-8}M${sz-8} 8L8 ${sz*.82-8}" stroke="#05070d" stroke-width="7" opacity="${lit*.55}"/></g>`}
+      else{s+=`<rect x="${cx+pad}" y="${cy+pad}" width="${sz}" height="${sz}" rx="${o.shape==='dot'?sz/2:Math.max(4,sz*.12)}" fill="#ffffff" fill-opacity=".15" opacity="${q}"/>`;if(full>0)s+=`<rect x="${cx+pad}" y="${cy+pad}" width="${sz*full}" height="${sz}" rx="${o.shape==='dot'?sz/2:Math.max(4,sz*.12)}" fill="${c(g.c)}" opacity="${lit/Math.max(full,.0001)}"/>`}}
+    s+='</svg>';h+=`<div class="abs" style="left:${x0+gi*gw}px;top:${y0}px;width:${gw-40}px;text-align:center"><div class="a sh" data-fit="1" style="font-size:${o.vsize||118}px;color:${c(g.c)};${fade(a,d+0.5)}">${g.value||''}</div><div style="height:${cell*rows}px;margin:24px auto 0;width:${cell*cols}px">${s}</div><div class="sub sh" data-fit="1" style="margin-top:26px;${fade(a,d+0.2)}">${g.label||''}</div></div>`});
+  return h};
+/* to-scale object stacks: items [{v,txt,label,c,delay}] shape container|coin|block|weight */
+O.stacks=(o,a)=>{const I=o.items;const max=o.max||Math.max(...I.map(i=>i.v));const H=o.H||520;const base=o.base||900;const w=o.iw||300;const gap=o.gap||180;const tw=I.length*w+(I.length-1)*gap;const x0=o.x!=null?o.x:(1920-tw)/2;let h='<svg class="abs" width="1920" height="1080">';let t='';
+  h+=`<line x1="${x0-60}" y1="${base}" x2="${x0+tw+60}" y2="${base}" stroke="#fff" stroke-opacity=".5" stroke-width="6"/>`;
+  I.forEach((it,i)=>{const d=it.delay!=null?it.delay:0.2+i*0.6;const q=E((a-d)/0.9);const hh=it.v/max*H;const x=x0+i*(w+gap);const shp=o.shape||'block';const n=shp==='coin'?Math.max(1,Math.round(hh/30)):shp==='container'?Math.max(1,Math.round(hh/88)):1;const uh=hh/n;
+    for(let k=0;k<n;k++){const qk=E((a-d-k*(0.6/n))/0.35);const y=base-(k+1)*uh-(1-qk)*220;
+      if(shp==='coin')h+=`<g opacity="${qk}"><ellipse cx="${x+w/2}" cy="${y+uh}" rx="${w/2}" ry="24" fill="#8a5a00"/><rect x="${x}" y="${y+4}" width="${w}" height="${uh-4}" fill="${c(it.c)}"/><ellipse cx="${x+w/2}" cy="${y+4}" rx="${w/2}" ry="24" fill="${c(it.c)}" stroke="#fff6c0" stroke-width="3"/></g>`;
+      else if(shp==='container'){h+=`<g opacity="${qk}"><rect x="${x}" y="${y+3}" width="${w}" height="${uh-6}" rx="6" fill="${c(it.c)}"/>`;for(let r=1;r<9;r++)h+=`<rect x="${x+r*w/9-4}" y="${y+10}" width="8" height="${Math.max(0,uh-20)}" fill="#000" opacity=".22"/>`;h+='</g>'}
+      else h+=`<g opacity="${qk}"><rect x="${x}" y="${y}" width="${w}" height="${uh}" rx="10" fill="${c(it.c)}"/><rect x="${x}" y="${y}" width="${w*.16}" height="${uh}" fill="#fff" opacity=".18"/></g>`}
+    t+=`<div class="abs sh" style="left:${x-gap/2+10}px;width:${w+gap-20}px;bottom:${1080-base+hh+34}px;text-align:center;${fade(a,d+0.5)}"><div class="a" data-fit="1" style="font-size:${o.vsize||110}px;color:${c(it.c)}">${it.txt}</div></div><div class="abs sub sh" data-fit="1" style="left:${x-gap/2+10}px;width:${w+gap-20}px;top:${base+24}px;text-align:center;font-size:34px;${fade(a,d)}">${it.label}</div>`});
+  return h+'</svg>'+t};
+/* animated columns: items [label, value, text, colour, delay]; value<0 draws below the zero line */
+O.cols=(o,a)=>{const I=o.items;const H=o.H||500,base=o.base||860,w=o.iw||250,gap=o.gap||130;const max=o.max||Math.max(...I.map(i=>Math.abs(i[1])));const tw=I.length*w+(I.length-1)*gap;const x0=o.x!=null?o.x:(1920-tw)/2;let h='<svg class="abs" width="1920" height="1080">',t='';
+  for(let g=0;g<=4;g++)h+=`<line x1="${x0-50}" x2="${x0+tw+50}" y1="${base-H*g/4}" y2="${base-H*g/4}" stroke="#fff" stroke-opacity="${g?0.12:0.6}" stroke-width="${g?3:6}"/>`;
+  I.forEach((it,i)=>{const d=it[4]!=null?it[4]:0.2+i*0.45;const q=E((a-d)/0.8);const hh=Math.abs(it[1])/max*H*q;const neg=it[1]<0;const x=x0+i*(w+gap);
+    h+=`<rect x="${x}" y="${neg?base:base-hh}" width="${w}" height="${hh}" rx="8" fill="${c(it[3])}"/><rect x="${x}" y="${neg?base:base-hh}" width="${w*.18}" height="${hh}" fill="#fff" opacity=".2"/>`;
+    t+=`<div class="abs sh" style="left:${x-gap/2+6}px;width:${w+gap-12}px;${neg?`top:${base+hh+16}px`:`bottom:${1080-base+hh+22}px`};text-align:center;${fade(a,d+0.4)}"><div class="a" data-fit="1" style="font-size:${o.vsize||92}px;color:${c(it[3])}">${it[2]}</div></div><div class="abs sub sh" data-fit="1" style="left:${x-gap/2+6}px;width:${w+gap-12}px;${neg?`bottom:${1080-base+18}px`:`top:${base+20}px`};text-align:center;font-size:34px;${fade(a,d)}">${it[0]}</div>`});
+  return h+'</svg>'+t};
+/* line chart, optionally born from a launch trail (o.trail: points on the picture) */
+O.line=(o,a)=>{const I=o.items;const x0=o.x0||320,x1=o.x1||1600,base=o.base||850,H=o.H||500;const max=o.max||Math.max(...I.map(i=>i[1]));const P=I.map((it,i)=>[x0+(x1-x0)*i/(I.length-1),base-it[1]/max*H]);
+  const N=40,samp=(Q,u)=>{const s=u*(Q.length-1),k=Math.min(Q.length-2,Math.floor(s)),f=s-k;return [L(Q[k][0],Q[k+1][0],f),L(Q[k][1],Q[k+1][1],f)]};
+  const m=o.trail?IO((a-0.5)/1.1):1;const draw=o.trail?1:IO((a-0.2)/1.4);let pts=[];for(let i=0;i<=N;i++){const u=i/N;if(u>draw+1e-6)break;let p=samp(P,u);if(o.trail){const t=samp(o.trail,u);p=[L(t[0],p[0],m),L(t[1],p[1],m)]}pts.push(p)}
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');const col=c(o.c||'orange');let h=`<svg class="abs" width="1920" height="1080">`;
+  h+=`<g opacity="${o.trail?m:1}">`;for(let g=0;g<=4;g++)h+=`<line x1="${x0-60}" x2="${x1+60}" y1="${base-H*g/4}" y2="${base-H*g/4}" stroke="#fff" stroke-opacity="${g?0.14:0.6}" stroke-width="${g?3:6}"/>`;h+='</g>';
+  if(pts.length>1){h+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="44" stroke-opacity=".25" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`}
+  let t='';I.forEach((it,i)=>{const d0=o.trail?1.5+i*0.18:0.2+1.4*i/(I.length-1);const q=E((a-d0)/0.3);h+=`<circle cx="${P[i][0]}" cy="${P[i][1]}" r="${18*q}" fill="#fff" stroke="${col}" stroke-width="8"/>`;
+    t+=`<div class="abs sh" style="left:${P[i][0]-220}px;width:440px;bottom:${1080-P[i][1]+34}px;text-align:center;opacity:${q}"><div class="a" style="font-size:${o.vsize||96}px">${it[2]}</div></div><div class="abs sub sh" style="left:${P[i][0]-200}px;width:400px;top:${base+20}px;text-align:center;opacity:${q}">${it[0]}</div>`});
+  return h+'</svg>'+t};
+/* gauge: kind tank|meter|level. marks [[value,text,colour,delay]] */
+O.gauge=(o,a)=>{const q=IO((a-0.25)/(o.run||1.3));const from=o.from||0;const v=L(from,o.v,q);const col=c(o.c||'cyan');let h='<svg class="abs" width="1920" height="1080">',t='';
+  if(o.kind==='meter'){const cx=o.cx||960,cy=o.cy||800,R=o.R||430;const ang=x=>Math.PI*(1-x/o.max);const pt=(x,r)=>[cx+r*Math.cos(ang(x)),cy-r*Math.sin(ang(x))];const arc=(a0,a1,w,cl,op)=>{const p0=pt(a0,R),p1=pt(a1,R);return `<path d="M${p0[0]} ${p0[1]}A${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}" fill="none" stroke="${cl}" stroke-width="${w}" opacity="${op}" stroke-linecap="round"/>`};
+    h+=arc(0,o.max,70,'#fff',.14);if(v>0.001)h+=arc(0,v,70,col,1);(o.marks||[]).forEach(m=>{const p=pt(m[0],R+52),p2=pt(m[0],R-52),lp=pt(m[0],R+110);const qq=E((a-(m[3]||0.3))/0.4);h+=`<line x1="${p[0]}" y1="${p[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${c(m[2]||'white')}" stroke-width="10" opacity="${qq}"/>`;t+=`<div class="abs sub sh" style="left:${lp[0]-200}px;width:400px;top:${lp[1]-30}px;text-align:center;color:${c(m[2]||'white')};opacity:${qq}">${m[1]}</div>`});
+    const n=pt(v,R-70);h+=`<line x1="${cx}" y1="${cy}" x2="${n[0]}" y2="${n[1]}" stroke="#fff" stroke-width="18" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="34" fill="${col}"/>`;
+    t+=`<div class="abs sh" style="left:${cx-500}px;width:1000px;top:${cy+40}px;text-align:center"><div class="a" data-fit="1" style="font-size:${o.vsize||150}px;color:${col}">${o.txt}</div><div class="sub">${o.label||''}</div></div>`}
+  else{const x=o.x||760,y=o.y||190,w=o.w||400,hh=o.h||700;const ly=v2=>y+hh-v2/o.max*hh;const wave=Math.sin(a*3)*7;
+    h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="30" fill="#ffffff" fill-opacity=".09" stroke="#fff" stroke-opacity=".7" stroke-width="8"/>`;
+    h+=`<clipPath id="gc"><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${hh-16}" rx="24"/></clipPath><g clip-path="url(#gc)"><path d="M${x} ${ly(v)}C${x+w*.3} ${ly(v)-18+wave} ${x+w*.7} ${ly(v)+18-wave} ${x+w} ${ly(v)}V${y+hh}H${x}Z" fill="${col}"/></g>`;
+    (o.marks||[]).forEach(m=>{const qq=E((a-(m[3]||0.3))/0.4);const my=ly(m[0]);const left=m[4]==='l';h+=`<line x1="${left?x-70:x}" x2="${left?x+w:x+w+70}" y1="${my}" y2="${my}" stroke="${c(m[2]||'white')}" stroke-width="7" stroke-dasharray="22 14" opacity="${qq}"/>`;t+=`<div class="abs sub sh" style="${left?`right:${1920-x+90}px;text-align:right`:`left:${x+w+90}px`};top:${my-44}px;width:${o.mw||600}px;color:${c(m[2]||'white')};opacity:${qq}">${m[1]}</div>`});
+    t+=`<div class="abs sh" style="${o.tx!=null?`left:${o.tx}px;top:${o.ty}px`:`left:110px;top:380px`};width:${o.tw||560}px"><div class="a" data-fit="1" style="font-size:${o.vsize||150}px;color:${col}">${o.txt}</div><div class="sub" style="margin-top:14px">${o.label||''}</div></div>`}
+  return h+'</svg>'+t};
+/* map pins, rings, routes, outlines (over a map picture; points in page pixels) */
+O.pin=(o,a)=>{const q=E(a/0.4);const col=c(o.c||'yellow');const side=o.side||'r';let h=`<svg class="abs" width="1920" height="1080">`;for(let i=0;i<3;i++){const ph=((a*0.7+i/3)%1);h+=`<circle cx="${o.px}" cy="${o.py}" r="${20+ph*(o.r||90)}" fill="none" stroke="${col}" stroke-width="6" opacity="${(1-ph)*q}"/>`}
+  h+=`<circle cx="${o.px}" cy="${o.py}" r="${17*q}" fill="${col}" stroke="#05070d" stroke-width="6"/></svg>`;const st=side==='r'?`left:${o.px+52}px`:`right:${1920-o.px+52}px;text-align:right`;
+  return h+`<div class="abs sh" style="${st};top:${o.py-(o.s?96:56)}px;${fade(a,0.2)}"><div class="a nw" data-fit="1" style="font-size:${o.size||70}px;color:${col}">${o.t}</div>${o.s?`<div class="sub nw" style="font-size:34px">${o.s}</div>`:''}</div>`};
+O.route=(o,a)=>{const q=IO((a-0.1)/(o.run||1.4));const P=o.pts;const d=`M${P[0][0]} ${P[0][1]}Q${P[1][0]} ${P[1][1]} ${P[2][0]} ${P[2][1]}`;return `<svg class="abs" width="1920" height="1080"><path d="${d}" fill="none" stroke="${c(o.c||'cyan')}" stroke-width="${o.width||9}" pathLength="1" stroke-dasharray="${q} 1" stroke-linecap="round"/></svg>`};
+O.outline=(o,a)=>{const q=IO((a-0.1)/1.4);return `<svg class="abs" width="1920" height="1080"><path d="${o.d}" fill="${c(o.c)}" fill-opacity="${0.22*q}" stroke="${c(o.c)}" stroke-width="10" pathLength="1" stroke-dasharray="${q} 1"/></svg>`};
+/* rings of orbit round a globe: share of a ring lit */
+O.ring=(o,a)=>{const q=IO((a-0.3)/1.3);const R=o.R||360,cx=o.cx||960,cy=o.cy||540,len=2*Math.PI*R;const f=o.share*q;const ex=cx+R*Math.sin(f*2*Math.PI),ey=cy-R*Math.cos(f*2*Math.PI);
+  return `<svg class="abs" width="1920" height="1080"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="44"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${c(o.c)}" stroke-width="44" stroke-dasharray="${f*len} ${len}" transform="rotate(-90 ${cx} ${cy})"/><circle cx="${ex}" cy="${ey}" r="30" fill="#fff"/></svg>`};
+/* quote over a darkened picture, typed a word at a time */
+O.quote=(o,a)=>{const W=o.q.split(' ');const run=o.run||Math.min(4,W.length*0.18);const sz=o.size||(o.q.length>150?58:o.q.length>90?68:84);
+  const body=W.map((w,i)=>{const q=E((a-0.15-i*run/W.length)/0.25);return `<span style="opacity:${q}">${w}</span>`}).join(' ');
+  return `<div style="${place(o.pos||'l',o.x,o.y)}width:${o.w||1100}px"><div class="a sh" style="font-size:130px;color:${c(o.c)};height:150px;${fade(a,0)}">&ldquo;</div><div class="sh" data-fit="1" style="font:800 ${sz}px Inter;line-height:1.22">${body}</div><div class="sub sh" style="font-size:32px;color:${c(o.c)};margin-top:30px;${fade(a,0.6)}">${o.s||''}</div></div>`};
+/* a quote that follows an orbit (text on a path) */
+O.arcq=(o,a)=>{const lines=o.lines;let h='<svg class="abs" width="1920" height="1080"><defs>';const y0=o.y||560;lines.forEach((l,i)=>{const y=y0+i*(o.lh||110);h+=`<path id="arc${i}" d="M40 ${y+150}Q960 ${y-(o.rise||170)} 1880 ${y+150}"/>`});h+='</defs>';
+  h+=`<path d="M40 ${y0+150-130}Q960 ${y0-(o.rise||170)-130} 1880 ${y0+150-130}" fill="none" stroke="${c(o.c)}" stroke-width="7" pathLength="1" stroke-dasharray="${IO(a/2)} 1"/>`;
+  lines.forEach((l,i)=>{const q=E((a-0.25-i*0.9)/0.6);h+=`<text font-family="Inter" font-weight="800" font-size="${o.size||60}" fill="#fff" opacity="${q}" text-anchor="middle" style="paint-order:stroke;stroke:rgba(3,6,14,.85);stroke-width:10px"><textPath href="#arc${i}" startOffset="${L(62,50,E((a-0.25-i*0.9)/1.6))}%">${l}</textPath></text>`});
+  return h+`</svg><div class="abs sub sh" style="left:160px;right:160px;bottom:90px;text-align:center;color:${c(o.c)};font-size:32px;${fade(a,1)}">${o.s||''}</div>`};
+/* split screen: two pictures (or two coloured halves), one figure each */
+O.split=(o,a)=>{let h='';[o.a,o.b].forEach((s,i)=>{const d=i?(o.db!=null?o.db:0.7):0.1;const q=E((a-d)/0.5);const x=i*960;
+   h+=`<div class="abs" style="left:${x}px;top:0;width:960px;height:1080px;overflow:hidden;transform:translateY(${(1-E((a-i*0.15)/0.5))*(i?-1080:1080)}px)">${s.img?`<img src="bg/${s.img}.jpg" style="position:absolute;left:-480px;top:0;width:1920px;height:1080px;object-fit:cover;transform:scale(${L(1.04,1.14,C(a/6))})">`:`<div class="abs" style="left:0;top:0;width:960px;height:1080px;background:linear-gradient(${i?200:160}deg,${(TONE[s.tone]||TONE.navy)[0]},${(TONE[s.tone]||TONE.navy)[1]})"></div>`}<div class="abs" style="left:0;top:0;width:960px;height:1080px;background:${SCRIM.b}"></div>
+   <div class="abs sh" style="left:50px;right:50px;bottom:${o.base||170}px;text-align:center;opacity:${q};transform:translateY(${(1-q)*60}px)"><div class="a" data-fit="1" style="font-size:${s.size||150}px;color:${c(s.c)}">${s.t}</div><div class="sub" style="margin-top:14px">${s.s||''}</div></div></div>`});
+  h+=`<div class="abs" style="left:955px;top:0;width:10px;height:1080px;background:#05070d"></div>`;return h};
+/* leader-line labels and tally marks painted on an object in the picture */
+O.call=(o,a)=>{const q=E(a/0.5);const col=c(o.c);const right=o.tx>=o.px;return `<svg class="abs" width="1920" height="1080"><path d="M${o.px} ${o.py}L${o.tx} ${o.ty}h${right?60:-60}" fill="none" stroke="${col}" stroke-width="8" pathLength="1" stroke-dasharray="${q} 1"/><circle cx="${o.px}" cy="${o.py}" r="${16*q}" fill="${col}" stroke="#05070d" stroke-width="5"/></svg><div class="abs sh" style="${right?`left:${o.tx+80}px`:`right:${1920-o.tx+80}px;text-align:right`};top:${o.ty-70}px;max-width:${o.w||700}px;${fade(a,0.35)}"><div class="a" data-fit="1" style="font-size:${o.size||110}px;color:${col}">${o.t}</div>${o.s?`<div class="sub" style="font-size:34px">${o.s}</div>`:''}</div>`};
+O.tally=(o,a)=>{const per=o.per||17;const s=o.s2||64;let h='<svg class="abs" width="1920" height="1080">';for(let i=0;i<o.n;i++){const q=E((a-0.2-i*(1.6/o.n))/0.15);const g=Math.floor(i/5),k=i%5;const gx=(g%(o.cols||4))*s*3.6,gy=Math.floor(g/(o.cols||4))*s*1.9;const x=(o.x||1000)+gx,y=(o.y||200)+gy;
+   h+=k<4?`<line x1="${x+k*s*.55}" y1="${y}" x2="${x+k*s*.55-8}" y2="${y+s*1.4}" stroke="${c(o.c)}" stroke-width="12" stroke-linecap="round" opacity="${q}"/>`:`<line x1="${x-s*.35}" y1="${y+s*1.1}" x2="${x+s*2}" y2="${y+s*.25}" stroke="${c(o.c)}" stroke-width="12" stroke-linecap="round" opacity="${q}"/>`}
+   return h+'</svg>'};
+/* filing words on a dark page: the real words with a highlighter, never a white sheet */
+O.filing=(o,a)=>{const hl=o.hl||[];let marks=[];hl.forEach((h,i)=>{const k=o.words.indexOf(h);if(k>=0)marks.push([k,k+h.length,i])});let pos=0;
+  const text=o.words.split('<br>').map(line=>{const out=line.split(' ').map(w=>{const k=o.words.indexOf(w,pos);pos=k+w.length;const m=marks.find(x=>k<x[1]&&k+w.length>x[0]);let st='';if(m){const q=IO((a-0.7-m[2]*0.7)/0.8);if(q>0.5)st=`background:${c(o.c)};color:#05070d;text-shadow:none;border-radius:6px;padding:0 8px;margin-left:-8px;`}return `<span class="fw" style="${st}">${w}</span>`}).join('');return out}).join('<br>');
+  const q=E(a/0.4);return `<div class="abs" style="left:200px;top:${L(230,190,q)}px;width:1520px;opacity:${L(0.6,1,q)}"><div class="sub" style="color:${c(o.c)};border-bottom:6px solid ${c(o.c)};padding-bottom:16px">${o.head}</div><div style="font:600 ${o.size||60}px Inter;line-height:1.6;margin-top:40px">${text}</div>${o.s?`<div class="sub" style="font-size:30px;color:#c9d2e6;margin-top:36px">${o.s}</div>`:''}</div>`};
+O.chap=(o,a)=>{if(a>3.0)return '';const q=E(a/0.4)*(1-E((a-2.5)/0.5));return `<div data-slide="1" class="abs" style="left:0;width:1920px;top:${L(1100,884,q)}px;height:196px;background:linear-gradient(90deg,#05070d,#101c46);border-top:8px solid ${c(o.c||'yellow')};display:flex;align-items:center;padding-left:110px;gap:36px"><div class="a" style="font-size:54px;color:${c(o.c||'yellow')}">${o.n?'CHAPTER '+o.n:'&#9679;'}</div><div class="a" style="font-size:80px">${o.t}</div></div>`};
+/* a plume or trail drawn over a picture */
+O.trail=(o,a)=>{const q=IO((a-0.1)/(o.run||2));const d=o.pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('');return `<svg class="abs" width="1920" height="1080"><path d="${d}" fill="none" stroke="${c(o.c||'orange')}" stroke-width="40" stroke-opacity=".3" pathLength="1" stroke-dasharray="${q} 1" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c(o.c||'orange')}" stroke-width="12" pathLength="1" stroke-dasharray="${q} 1" stroke-linecap="round"/></svg>`};
+O.ph=(o,a)=>`<div class="abs" style="left:0;right:0;top:470px;text-align:center"><div class="a" style="font-size:70px;opacity:.55">Picture to come</div><div class="sub" style="opacity:.55">${o.t}</div></div>`;
+O.end=(o,a)=>`<div class="abs" style="left:110px;top:110px;width:1100px"><div class="a sh" data-fit="1" style="font-size:${o.size||96}px">${words(o.t,a,0.12)}</div><div class="sub sh" style="margin-top:36px;color:${COL.yellow};${fade(a,1.6)}">${o.s||''}</div></div>`;
+/* ---------- draw ---------- */
+function fit(root){for(const el of root.querySelectorAll('[data-fit]')){let n=0;const p=el.parentElement;let fs=parseFloat(el.style.fontSize)||0;if(!fs){const m=(el.getAttribute('style')||'').match(/font:\s*\d+\s+(\d+)px/);fs=m?+m[1]:0}
+  const max=el.parentElement===root?1920:0;
+  while(n<40&&fs>24&&(el.scrollWidth>el.clientWidth+1||el.getBoundingClientRect().right>1890||el.getBoundingClientRect().bottom>1050)){fs*=0.94;el.style.fontSize=fs+'px';n++}}}
+let lastKey='';
+function render(t){
+  let pi=0;while(pi<PARAS.length-1&&t>=PARAS[pi+1].t0-1e-6)pi++;
+  const mine=BEATS.filter(b=>b.para===pi&&b.t0<=t+1e-6);
+  let shot=null,st=PARAS[pi].t0,list=[];
+  for(const b of mine)for(const o of b.add){if(o.k==='bgm'||o.k==='scene'){shot=o;st=b.t0;list=[]}else list.push([o,b.t0])}
+  let end=PARAS[pi].t1;for(const b of BEATS){if(b.para===pi&&b.t0>st+1e-6&&b.add.some(o=>o.k==='bgm'||o.k==='scene')){end=Math.min(end,b.t0)}}
+  const a=Math.max(0,t-st),p=C(a/Math.max(end-st,0.5));
+  const stage=document.getElementById('stage'),scr=document.getElementById('scrim'),fx=document.getElementById('fx');
+  const key=shot?(shot.k+':'+(shot.img||shot.tone)+':'+st):'none';
+  if(!shot){stage.innerHTML='';lastKey=''}
+  else if(shot.k==='scene'){stage.innerHTML=sceneHTML(shot,a);lastKey=''}
+  else{if(lastKey!==key){stage.innerHTML='';const i=img(shot.img).cloneNode();stage.appendChild(i);lastKey=key}
+       const i=stage.firstChild;i.setAttribute('style',camera(shot,p)+`;object-position:${shot.ox!=null?shot.ox:50}% ${shot.oy!=null?shot.oy:50}%;filter:saturate(${shot.sat||1.1}) contrast(${shot.con||1.04})${shot.blur?` blur(${shot.blur}px)`:''}`)}
+  let sc=shot&&shot.scrim?SCRIM[shot.scrim]:'';let scA=1;
+  for(const [o,b0] of list){if(o.scrim){sc=SCRIM[o.scrim];scA=E((t-b0)/0.35)}}
+  scr.style.background=sc||'none';scr.style.opacity=shot&&shot.scrim&&scA===1?1:scA;
+  let h='';for(const [o,b0] of list){const la=t-b0;if(o.until!=null&&la>o.until)continue;const f=O[o.k];if(f)h+=f(o,la)}
+  fx.innerHTML=h;fit(fx);
+}
+function preloadFor(t0,t1){for(const b of BEATS){const p=PARAS[b.para];if(p.t1<t0-1||p.t0>t1+1)continue;for(const o of b.add){if(o.img)img(o.img);for(const s of [o.a,o.b])if(s&&s.img)img(s.img)}}
+  return Promise.all(Object.values(IMG).map(i=>i.decode().catch(()=>0)))}
+window._pre=[];preloadFor(0,30);
+</script></body></html>

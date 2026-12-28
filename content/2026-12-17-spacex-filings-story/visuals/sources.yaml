@@ -304,3 +304,47 @@ items:
   looked: Aurora Australis from the station, 2010; white caption strip cropped off
   file_url: http://images-assets.nasa.gov/image/iss023e058455/iss023e058455~large.jpg
   date_created: '2010-05-29'
+- id: v5g_p08_map
+  url: https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2
+  title: Natural Earth 1:50m land and 1:10m reefs and islands, drawn by visuals/v5/maps.py
+  author: Natural Earth
+  licence: Public Domain Mark
+  credit_line: 'Map: Natural Earth'
+  date_fetched: '2026-12-28'
+  chapter: '1'
+  kind: map
+  looked: Pacific map with Kwajalein pinned and the atoll enlarged; drawn by us
+  file_url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson
+- id: v5g_p27_map
+  url: https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2
+  title: Natural Earth 1:50m land, globe drawn by visuals/v5/maps.py
+  author: Natural Earth
+  licence: Public Domain Mark
+  credit_line: 'Map: Natural Earth'
+  date_fetched: '2026-12-28'
+  chapter: '3'
+  kind: map
+  looked: A globe with a star field; drawn by us
+  file_url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson
+- id: v5g_p48_map
+  url: https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2
+  title: Natural Earth land and state lines, the Gulf coast, drawn by visuals/v5/maps.py
+  author: Natural Earth
+  licence: Public Domain Mark
+  credit_line: 'Map: Natural Earth'
+  date_fetched: '2026-12-28'
+  chapter: '6'
+  kind: map
+  looked: The US Gulf coast with state lines; drawn by us
+  file_url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_1_states_provinces_lines.geojson
+- id: v5g_p60_map
+  url: https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2
+  title: Natural Earth 1:50m land, globe drawn by visuals/v5/maps.py
+  author: Natural Earth
+  licence: Public Domain Mark
+  credit_line: 'Map: Natural Earth'
+  date_fetched: '2026-12-28'
+  chapter: '8'
+  kind: map
+  looked: A globe over North America; drawn by us
+  file_url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_land.geojson
