@@ -1,5 +1,3 @@
-# v5 picture notes (art-director, 28 Dec 2026), script draft 5d. Ids ending _b/_c/_d are extra candidates of one picture: after looking, the chosen file takes the base id.
-# v5_shotwell*: shown to Albert BEFORE any use (V5_NOTES 15).
 images:
   v5_p00_01:
     p: 0
@@ -17,12 +15,6 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p00_03_b:
-    p: 0
-    note: two technicians in bright orange vests seen from behind walking a long hot aisle between racks.
-    w: 1920
-    h: 1088
-    people: true
   v5_p00_04:
     p: 0
     note: drone view of huge white computing-hall buildings with rows of cooling fans at golden sunset, desert around.
@@ -30,20 +22,10 @@ images:
     h: 1088
   v5_p00_05:
     p: 0
-    note: a row of shining copper and steel rocket engine nozzles under warm lamps.
-    w: 1920
-    h: 1088
-  v5_p00_05_b:
-    p: 0
-    note: a row of shining copper and steel rocket engine nozzles under warm lamps.
+    note: one large bell shaped engine nozzle of brushed copper on a steel stand in a clean engine workshop, warm lamps.
     w: 1920
     h: 1088
   v5_p00_06:
-    p: 0
-    note: a flat black satellite with folded gold solar panel wings against the black of space, blue light.
-    w: 1920
-    h: 1088
-  v5_p00_06_b:
     p: 0
     note: a flat black satellite with folded gold solar panel wings against the black of space, blue light.
     w: 1920
@@ -65,22 +47,11 @@ images:
     h: 1088
   v5_p02_02:
     p: 2
-    note: a hand pulling one thick red bound volume from a shelf, warm light.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p02_02_b:
-    p: 2
-    note: a hand pulling one thick red bound volume from a shelf, warm light.
+    note: a hand pulling one thick plain red cloth binder from a shelf of plain red and cream binders, warm light.
     w: 1920
     h: 1088
     people: true
   v5_p02_03:
-    p: 2
-    note: high view down a vast records storehouse with rows of blue archive boxes on steel shelving.
-    w: 1920
-    h: 1088
-  v5_p02_03_b:
     p: 2
     note: high view down a vast records storehouse with rows of blue archive boxes on steel shelving.
     w: 1920
@@ -91,12 +62,6 @@ images:
     w: 1920
     h: 1088
   v5_p03_01:
-    p: 3
-    note: a painted red and yellow tin toy rocket on a child's windowsill at sunrise, teal wall.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p03_01_b:
     p: 3
     note: a painted red and yellow tin toy rocket on a child's windowsill at sunrise, teal wall.
     w: 1920
@@ -124,11 +89,6 @@ images:
     note: a plain white rocket fuel tank section on a transporter under blazing blue sky, yellow straps.
     w: 1920
     h: 1088
-  v5_p04_01_b:
-    p: 4
-    note: a plain white rocket fuel tank section on a transporter under blazing blue sky, yellow straps.
-    w: 1920
-    h: 1088
   v5_p04_02:
     p: 4
     note: a flat white satellite internet dish on a snowy log cabin roof, deep blue evening.
@@ -136,15 +96,10 @@ images:
     h: 1088
   v5_p04_03:
     p: 4
-    note: a futuristic computer corridor glowing magenta and cyan behind a glass door.
+    note: a long corridor of computer server cabinets glowing magenta and cyan, seen through a glass door.
     w: 1920
     h: 1088
   v5_p04_04:
-    p: 4
-    note: close view of frost and steam on a stainless cryogenic pipe valve in warm sun.
-    w: 1920
-    h: 1088
-  v5_p04_04_b:
     p: 4
     note: close view of frost and steam on a stainless cryogenic pipe valve in warm sun.
     w: 1920
@@ -159,18 +114,7 @@ images:
     note: three tall clear glass cylinders on a sunny quay filled with marbles to very different heights, magenta amber cyan.
     w: 1920
     h: 1088
-  v5_p05_01_b:
-    p: 5
-    note: three tall clear glass cylinders on a sunny quay filled with marbles to very different heights, magenta amber cyan.
-    w: 1920
-    h: 1088
   v5_p05_03:
-    p: 5
-    note: a worker's gloved hands tipping a steel bucket of blue marbles into a chute, seen close.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p05_03_b:
     p: 5
     note: a worker's gloved hands tipping a steel bucket of blue marbles into a chute, seen close.
     w: 1920
@@ -183,7 +127,7 @@ images:
     h: 1088
   v5_p07_03:
     p: 7
-    note: rows of polished steel safe deposit box doors, one standing open, cool blue light.
+    note: rows of plain polished steel safe deposit box doors with small keyholes and no markings, one standing open, cool blue light.
     w: 1920
     h: 1088
   v5_p07_04:
@@ -192,49 +136,26 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p07_04_b:
-    p: 7
-    note: a hand turning a brass key in an old steel lock box, warm light, macro.
-    w: 1920
-    h: 1088
-    people: true
   v5_p07_05:
     p: 7
-    note: a wide open aircraft hangar door at golden hour with two people in silhouette far inside.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p07_05_b:
-    p: 7
-    note: a wide open aircraft hangar door at golden hour with two people in silhouette far inside.
+    note: huge open hangar doors at golden hour, two people in silhouette standing far inside the big empty hangar.
     w: 1920
     h: 1088
     people: true
   v5_p08_02:
     p: 8
-    note: scorched twisted aluminium rocket fragments laid out in rows on a bright yellow laboratory floor, seen from above.
+    note: a pile of torn twisted scorched metal wreckage and bent pipes spread on a bright yellow floor, seen from above.
     w: 1920
     h: 1088
   v5_p08_03:
     p: 8
-    note: an engineer in a white coat seen from behind examining a sooty rocket engine part under a bright magnifier lamp.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p08_03_b:
-    p: 8
-    note: an engineer in a white coat seen from behind examining a sooty rocket engine part under a bright magnifier lamp.
+    note: an engineer in a white coat seen from behind holding a large magnifying glass over a soot blackened bell shaped engine nozzle on a workbench, bright lamp.
     w: 1920
     h: 1088
     people: true
   v5_p08_01:
     p: 8
-    note: macro of a corroded aluminium rocket fuel pipe with a solid hexagonal coupling nut screwed fully onto the pipe so no opening shows, a hairline crack in the nut, one drop of amber kerosene seeping from the crack.
-    w: 1920
-    h: 1088
-  v5_p08_01_b:
-    p: 8
-    note: macro of a corroded aluminium rocket fuel pipe with a solid hexagonal coupling nut screwed fully onto the pipe so no opening shows, a hairline crack in the nut, one drop of amber kerosene seeping from the crack.
+    note: macro of two corroded aluminium fuel pipe flanges bolted tightly together with hex bolts, a hairline crack across one flange, one drop of amber kerosene seeping from the crack.
     w: 1920
     h: 1088
   v5_p08_04:
@@ -249,12 +170,7 @@ images:
     h: 1088
   v5_p09_05:
     p: 9
-    note: close view of a gold foil wrapped spacecraft panel catching hard sunlight against black sky.
-    w: 1920
-    h: 1088
-  v5_p09_05_b:
-    p: 9
-    note: close view of a gold foil wrapped spacecraft panel catching hard sunlight against black sky.
+    note: close view of crinkled gold foil insulation on a boxy satellite catching hard sunlight against black space.
     w: 1920
     h: 1088
   v5_p10_01:
@@ -273,20 +189,9 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p10_03_b:
-    p: 10
-    note: a hiker seen from behind reaching a cairn on a blue misty ridge.
-    w: 1920
-    h: 1088
-    people: true
   v5_p10_04:
     p: 10
-    note: close view of a hiking boot stepping past a red painted marker post on wet rock.
-    w: 1920
-    h: 1088
-  v5_p10_04_b:
-    p: 10
-    note: close view of a hiking boot stepping past a red painted marker post on wet rock.
+    note: close view of a plain unbranded hiking boot stepping past a red painted marker post on wet rock.
     w: 1920
     h: 1088
   v5_p11_01:
@@ -300,11 +205,6 @@ images:
     w: 1920
     h: 1088
   v5_p11_03:
-    p: 11
-    note: a yellow crane spreader lowering a single orange container, blue sky.
-    w: 1920
-    h: 1088
-  v5_p11_03_b:
     p: 11
     note: a yellow crane spreader lowering a single orange container, blue sky.
     w: 1920
@@ -343,18 +243,7 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p12_03_b:
-    p: 12
-    note: a lone person seen from behind sitting late at night on the edge of a dim blue theatre stage.
-    w: 1920
-    h: 1088
-    people: true
   v5_p12_04:
-    p: 12
-    note: a heavy red velvet curtain rope held taut around a brass cleat, warm side light.
-    w: 1920
-    h: 1088
-  v5_p12_04_b:
     p: 12
     note: a heavy red velvet curtain rope held taut around a brass cleat, warm side light.
     w: 1920
@@ -374,27 +263,12 @@ images:
     note: a spent silver cylindrical rocket stage tumbling slowly high above Earth's thin blue limb, black sky.
     w: 1920
     h: 1088
-  v5_p13_02_b:
-    p: 13
-    note: a spent silver cylindrical rocket stage tumbling slowly high above Earth's thin blue limb, black sky.
-    w: 1920
-    h: 1088
   v5_p13_04:
     p: 13
     note: macro of frost crystals on a brushed metal tank skin under violet light.
     w: 1920
     h: 1088
-  v5_p13_04_b:
-    p: 13
-    note: macro of frost crystals on a brushed metal tank skin under violet light.
-    w: 1920
-    h: 1088
   v5_p14_01:
-    p: 14
-    note: a thin plain white rocket, lower part wrapped in bright smoke, climbing into a pink and gold dawn, seen across a calm bay.
-    w: 1920
-    h: 1088
-  v5_p14_01_b:
     p: 14
     note: a thin plain white rocket, lower part wrapped in bright smoke, climbing into a pink and gold dawn, seen across a calm bay.
     w: 1920
@@ -405,21 +279,9 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p14_02_b:
-    p: 14
-    note: people seen from behind on a grassy cliff top raising their arms at a pink dawn sky.
-    w: 1920
-    h: 1088
-    people: true
   v5_p14_03:
     p: 14
-    note: close view of a brass stopwatch held in a hand at sunrise, plain face without numbers.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p14_03_b:
-    p: 14
-    note: close view of a brass stopwatch held in a hand at sunrise, plain face without numbers.
+    note: a brass sand timer held in a hand at sunrise, golden rim light.
     w: 1920
     h: 1088
     people: true
@@ -430,12 +292,7 @@ images:
     h: 1088
   v5_p15_02:
     p: 15
-    note: a small white upper stage with a single bell nozzle drifting above a sunlit blue ocean world.
-    w: 1920
-    h: 1088
-  v5_p15_02_b:
-    p: 15
-    note: a small white upper stage with a single bell nozzle drifting above a sunlit blue ocean world.
+    note: a single white cylindrical rocket upper stage with one wide bell engine nozzle, floating sideways in orbit above blue ocean and white clouds.
     w: 1920
     h: 1088
   v5_p15_03:
@@ -449,19 +306,7 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p16_01_b:
-    p: 16
-    note: machinists in blue overalls at a long break room bench opening plain brown envelopes, red lockers.
-    w: 1920
-    h: 1088
-    people: true
   v5_p16_02:
-    p: 16
-    note: close view of weathered hands holding a plain brown pay envelope over a lunch tin.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p16_02_b:
     p: 16
     note: close view of weathered hands holding a plain brown pay envelope over a lunch tin.
     w: 1920
@@ -482,22 +327,12 @@ images:
     note: twelve identical wooden cargo crates in a neat grid on a sunlit warehouse floor.
     w: 1920
     h: 1088
-  v5_p17_02_b:
-    p: 17
-    note: twelve identical wooden cargo crates in a neat grid on a sunlit warehouse floor.
-    w: 1920
-    h: 1088
   v5_p17_03:
     p: 17
     note: close view of a bright red ratchet strap tightened across a white cargo container.
     w: 1920
     h: 1088
   v5_p17_04:
-    p: 17
-    note: a gleaming cone shaped white capsule hanging from a yellow crane in a tall assembly hall.
-    w: 1920
-    h: 1088
-  v5_p17_04_b:
     p: 17
     note: a gleaming cone shaped white capsule hanging from a yellow crane in a tall assembly hall.
     w: 1920
@@ -532,22 +367,12 @@ images:
     note: palm fronds whipped by a hot gust in front of a billowing white steam cloud.
     w: 1920
     h: 1088
-  v5_p19_05_b:
-    p: 19
-    note: palm fronds whipped by a hot gust in front of a billowing white steam cloud.
-    w: 1920
-    h: 1088
   v5_p19_06:
     p: 19
     note: aerial view of a long straight gravel crawler road cutting through green wetland to the blue Atlantic.
     w: 1920
     h: 1088
   v5_p20_01:
-    p: 20
-    note: a tall slender white rocket first stage descending on a bright orange flame onto a round concrete pad at night, four small landing legs spread.
-    w: 1920
-    h: 1088
-  v5_p20_01_b:
     p: 20
     note: a tall slender white rocket first stage descending on a bright orange flame onto a round concrete pad at night, four small landing legs spread.
     w: 1920
@@ -559,13 +384,7 @@ images:
     h: 1088
   v5_p20_03:
     p: 20
-    note: people seen from behind on a dark hillside cheering at a distant column of orange light.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p20_03_b:
-    p: 20
-    note: people seen from behind on a dark hillside cheering at a distant column of orange light.
+    note: people seen from behind on a dark hillside cheering as a thin bright streak of orange light climbs far away into the night sky.
     w: 1920
     h: 1088
     people: true
@@ -576,24 +395,13 @@ images:
     h: 1088
   v5_p21_02:
     p: 21
-    note: a soot streaked white rocket booster standing on a flat barge on grey sea, four legs, crew in neon yellow far below.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p21_02_b:
-    p: 21
-    note: a soot streaked white rocket booster standing on a flat barge on grey sea, four legs, crew in neon yellow far below.
+    note: one lone tall thin soot streaked white cylinder standing upright on four splayed black legs on a flat barge deck on grey sea, tiny crew in neon yellow jackets beside it.
     w: 1920
     h: 1088
     people: true
   v5_p21_03:
     p: 21
-    note: close view of soot streaked white metal hull with peeling heat stains, warm evening sun.
-    w: 1920
-    h: 1088
-  v5_p21_03_b:
-    p: 21
-    note: close view of soot streaked white metal hull with peeling heat stains, warm evening sun.
+    note: close view of a curved white metal cylinder surface streaked with black soot and brown scorch marks, warm evening sun.
     w: 1920
     h: 1088
   v5_p21_04:
@@ -611,19 +419,9 @@ images:
     note: a tall stack of flat black and silver satellites inside an open white fairing above blue Earth.
     w: 1920
     h: 1088
-  v5_p22_01_b:
-    p: 22
-    note: a tall stack of flat black and silver satellites inside an open white fairing above blue Earth.
-    w: 1920
-    h: 1088
   v5_p22_02:
     p: 22
-    note: a long loose line of small flat satellites drifting apart above the sunlit ocean.
-    w: 1920
-    h: 1088
-  v5_p22_02_b:
-    p: 22
-    note: a long loose line of small flat satellites drifting apart above the sunlit ocean.
+    note: a long loose line of small flat rectangular satellites with solar panels drifting apart in orbit high above a sunlit blue ocean.
     w: 1920
     h: 1088
   v5_p22_03:
@@ -631,23 +429,12 @@ images:
     note: one flat satellite unfolding a long solar wing lit gold by the sun above clouds.
     w: 1920
     h: 1088
-  v5_p22_03_b:
-    p: 22
-    note: one flat satellite unfolding a long solar wing lit gold by the sun above clouds.
-    w: 1920
-    h: 1088
   v5_p22_04:
     p: 22
-    note: macro of a gold and copper phased array antenna tile with a fine hexagon pattern.
+    note: macro of a flat square electronics tile covered in a regular grid of tiny gold hexagons with fine copper traces.
     w: 1920
     h: 1088
   v5_p23_03:
-    p: 23
-    note: a camper seen from behind by a red campfire looking up at a straight line of bright dots across an indigo desert sky.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p23_03_b:
     p: 23
     note: a camper seen from behind by a red campfire looking up at a straight line of bright dots across an indigo desert sky.
     w: 1920
@@ -658,22 +445,12 @@ images:
     note: a star filled sky with a faint straight line of satellite lights over jagged black mountains.
     w: 1920
     h: 1088
-  v5_p23_04_b:
-    p: 23
-    note: a star filled sky with a faint straight line of satellite lights over jagged black mountains.
-    w: 1920
-    h: 1088
   v5_p23_05:
     p: 23
     note: close view of campfire sparks rising into a deep blue night.
     w: 1920
     h: 1088
   v5_p24_03:
-    p: 24
-    note: a flat white dish antenna on a red barn roof in golden evening light, green fields.
-    w: 1920
-    h: 1088
-  v5_p24_03_b:
     p: 24
     note: a flat white dish antenna on a red barn roof in golden evening light, green fields.
     w: 1920
@@ -693,18 +470,7 @@ images:
     note: the bridge of a cargo ship in a blue storm with a white antenna on the rail.
     w: 1920
     h: 1088
-  v5_p24_05_b:
-    p: 24
-    note: the bridge of a cargo ship in a blue storm with a white antenna on the rail.
-    w: 1920
-    h: 1088
   v5_p24_07:
-    p: 24
-    note: a hand holding a phone with a blank glowing screen at the bottom of a deep red canyon.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p24_07_b:
     p: 24
     note: a hand holding a phone with a blank glowing screen at the bottom of a deep red canyon.
     w: 1920
@@ -730,18 +496,7 @@ images:
     note: aerial view of orchard rows in bloom with a red tractor pulling a trailer of crates.
     w: 1920
     h: 1088
-  v5_p25_03_b:
-    p: 25
-    note: aerial view of orchard rows in bloom with a red tractor pulling a trailer of crates.
-    w: 1920
-    h: 1088
   v5_p25_04:
-    p: 25
-    note: a picker seen from behind on a ladder among leaves in cool morning shade.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p25_04_b:
     p: 25
     note: a picker seen from behind on a ladder among leaves in cool morning shade.
     w: 1920
@@ -749,7 +504,7 @@ images:
     people: true
   v5_p26_03:
     p: 26
-    note: a row of giant red and yellow generator turbines in a dam power hall.
+    note: a long hydroelectric power hall with a receding row of huge round red and yellow generator housings on a polished floor.
     w: 1920
     h: 1088
   v5_p26_01:
@@ -777,11 +532,6 @@ images:
     note: a gigantic shining stainless steel rocket with two small flaps near the nose and two near the base on a launch mount by the sea, pink evening sky.
     w: 1920
     h: 1088
-  v5_p28_01_b:
-    p: 28
-    note: a gigantic shining stainless steel rocket with two small flaps near the nose and two near the base on a launch mount by the sea, pink evening sky.
-    w: 1920
-    h: 1088
   v5_p28_02:
     p: 28
     note: close view of white frost and vapour on a huge stainless steel tank wall with weld seams.
@@ -793,18 +543,7 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p28_03_b:
-    p: 28
-    note: welders in masks seen from behind joining a huge steel ring, fountain of orange sparks.
-    w: 1920
-    h: 1088
-    people: true
   v5_p28_04:
-    p: 28
-    note: high view inside a tall bay with stacked stainless steel rings and blue work platforms.
-    w: 1920
-    h: 1088
-  v5_p28_04_b:
     p: 28
     note: high view inside a tall bay with stacked stainless steel rings and blue work platforms.
     w: 1920
@@ -814,17 +553,7 @@ images:
     note: a cluster of many large rocket engine bells seen from below, copper glow.
     w: 1920
     h: 1088
-  v5_p28_05_b:
-    p: 28
-    note: a cluster of many large rocket engine bells seen from below, copper glow.
-    w: 1920
-    h: 1088
   v5_p29_01:
-    p: 29
-    note: a weathered wooden toy rocket with red fins standing in a playground sandpit, morning sun.
-    w: 1920
-    h: 1088
-  v5_p29_01_b:
     p: 29
     note: a weathered wooden toy rocket with red fins standing in a playground sandpit, morning sun.
     w: 1920
@@ -836,7 +565,7 @@ images:
     h: 1088
   v5_p29_03:
     p: 29
-    note: two swings, one flying high and one hanging still, under a grey blue sky.
+    note: a playground frame with two swings side by side, one swung high in the air and the other hanging straight down, grey blue sky.
     w: 1920
     h: 1088
   v5_p29_04:
@@ -854,20 +583,9 @@ images:
     note: close view of thick freshly bound booklets with plain blank covers coming off a conveyor.
     w: 1920
     h: 1088
-  v5_p30_02_b:
-    p: 30
-    note: close view of thick freshly bound booklets with plain blank covers coming off a conveyor.
-    w: 1920
-    h: 1088
   v5_p30_03:
     p: 30
-    note: a printer in an apron seen from behind checking a large blank sheet.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p30_03_b:
-    p: 30
-    note: a printer in an apron seen from behind checking a large blank sheet.
+    note: a print worker in an apron seen from behind holding up a large blank white paper sheet beside a printing press.
     w: 1920
     h: 1088
     people: true
@@ -878,7 +596,7 @@ images:
     h: 1088
   v5_p31_02:
     p: 31
-    note: low aerial view of muddy orange water curling into clear blue water.
+    note: aerial view of the sharp winding boundary where muddy orange river water meets clear deep blue water.
     w: 1920
     h: 1088
   v5_p31_03:
@@ -887,18 +605,7 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p31_03_b:
-    p: 31
-    note: two canoes with paddlers meeting on a wide canyon river at golden hour.
-    w: 1920
-    h: 1088
-    people: true
   v5_p31_01:
-    p: 31
-    note: aerial view of two rivers of clearly different colours, brown and jade, joining in a red rock canyon.
-    w: 1920
-    h: 1088
-  v5_p31_01_b:
     p: 31
     note: aerial view of two rivers of clearly different colours, brown and jade, joining in a red rock canyon.
     w: 1920
@@ -914,30 +621,12 @@ images:
     w: 1920
     h: 1088
     portrait: true
-  v5_musk2_b:
-    p: 31
-    note: Elon Musk in his fifties, short dark hair, dark jacket, three quarter view looking left, deep jade green painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_musk2_c:
-    p: 31
-    note: Elon Musk in his fifties, short dark hair, dark jacket, three quarter view looking left, deep jade green painted background.
-    w: 1920
-    h: 1088
-    portrait: true
   v5_p32_02:
     p: 32
     note: a finished sandstone arch of three great blocks glowing at sunset.
     w: 1920
     h: 1088
   v5_p32_01:
-    p: 32
-    note: stonemasons in dusty shirts fitting a third sandstone block into an arch, blue sky.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p32_01_b:
     p: 32
     note: stonemasons in dusty shirts fitting a third sandstone block into an arch, blue sky.
     w: 1920
@@ -964,12 +653,6 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p33_02_b:
-    p: 33
-    note: a balloon crew seen from behind firing the burner, huge orange flame into the envelope.
-    w: 1920
-    h: 1088
-    people: true
   v5_p33_03:
     p: 33
     note: close view of a sandbag and taut rope on a balloon basket, cool shadow.
@@ -977,12 +660,7 @@ images:
     h: 1088
   v5_p33_04:
     p: 33
-    note: one half deflated balloon sinking toward a field under a dark sky.
-    w: 1920
-    h: 1088
-  v5_p33_04_b:
-    p: 33
-    note: one half deflated balloon sinking toward a field under a dark sky.
+    note: a half deflated striped hot air balloon sagging toward a green field under a dark storm sky.
     w: 1920
     h: 1088
   v5_p33_05:
@@ -996,19 +674,7 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p34_02_b:
-    p: 34
-    note: close view of a thumb scrolling a phone with soft abstract colours on screen.
-    w: 1920
-    h: 1088
-    people: true
   v5_p34_01:
-    p: 34
-    note: a crowded night subway carriage with passengers looking at phones with blank glowing screens.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p34_01_b:
     p: 34
     note: a crowded night subway carriage with passengers looking at phones with blank glowing screens.
     w: 1920
@@ -1040,15 +706,9 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p35_02_b:
-    p: 35
-    note: a morning crowd on a lower Manhattan street with confetti in the air, seen from behind.
-    w: 1920
-    h: 1088
-    people: true
   v5_p35_03:
     p: 35
-    note: aerial view of the tight blue canyons of the financial district at first light.
+    note: aerial view looking down narrow streets between tall glass skyscrapers in blue first light.
     w: 1920
     h: 1088
   v5_p35_04:
@@ -1057,20 +717,9 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p35_04_b:
-    p: 35
-    note: close view of a brass hand bell mid swing, cool light.
-    w: 1920
-    h: 1088
-    people: true
   v5_p35_05:
     p: 35
-    note: a glass pie dish with one bright slice lifted out on a silver server.
-    w: 1920
-    h: 1088
-  v5_p35_05_b:
-    p: 35
-    note: a glass pie dish with one bright slice lifted out on a silver server.
+    note: a whole golden pie in a glass dish with one slice lifted out on a silver cake server.
     w: 1920
     h: 1088
   v5_p36_01:
@@ -1084,12 +733,6 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p36_02_b:
-    p: 36
-    note: a worker in a hard hat seen from behind turning a red valve wheel.
-    w: 1920
-    h: 1088
-    people: true
   v5_p36_03:
     p: 36
     note: a maze of silver cryogenic pipes and vapour in blue morning light.
@@ -1097,7 +740,7 @@ images:
     h: 1088
   v5_p36_04:
     p: 36
-    note: close view of a pressure gauge with a plain blank dial among steel tubes.
+    note: close view of a frosted brass pipe fitting and steel tubes beaded with condensation.
     w: 1920
     h: 1088
   v5_p37_01:
@@ -1116,23 +759,12 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p37_03_b:
-    p: 37
-    note: a hand sliding a blank cream certificate with a gold seal ribbon into a steel cash box.
-    w: 1920
-    h: 1088
-    people: true
   v5_p37_04:
     p: 37
     note: tall silver grain silos under a cool dawn sky.
     w: 1920
     h: 1088
   v5_p37_05:
-    p: 37
-    note: close view of wheat kernels spilling over the rim of a copper measure.
-    w: 1920
-    h: 1088
-  v5_p37_05_b:
     p: 37
     note: close view of wheat kernels spilling over the rim of a copper measure.
     w: 1920
@@ -1153,12 +785,6 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p38_03_b:
-    p: 38
-    note: close view of a fibre optic bundle glowing amber and magenta held by a technician.
-    w: 1920
-    h: 1088
-    people: true
   v5_p38_04:
     p: 38
     note: a convoy of white trucks on a desert highway at orange sunset.
@@ -1170,19 +796,7 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p39_01_b:
-    p: 39
-    note: close view of hands plugging bright orange fibre cables into a patch panel, no labels.
-    w: 1920
-    h: 1088
-    people: true
   v5_p39_02:
-    p: 39
-    note: a young programmer seen from behind at dusk before two monitors with soft abstract colour, large window.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p39_02_b:
     p: 39
     note: a young programmer seen from behind at dusk before two monitors with soft abstract colour, large window.
     w: 1920
@@ -1205,12 +819,7 @@ images:
     h: 1088
   v5_p39_06:
     p: 39
-    note: a meter cabinet on a concrete wall with spinning dials without numbers, blue evening.
-    w: 1920
-    h: 1088
-  v5_p39_06_b:
-    p: 39
-    note: a meter cabinet on a concrete wall with spinning dials without numbers, blue evening.
+    note: a grey metal cabinet standing open on a concrete wall showing neat coils of coloured wires, blue evening.
     w: 1920
     h: 1088
   v5_p40_01:
@@ -1224,12 +833,6 @@ images:
     w: 1920
     h: 1088
   v5_p40_03:
-    p: 40
-    note: a trader's hands placing iron weights on a brass scale pan.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p40_03_b:
     p: 40
     note: a trader's hands placing iron weights on a brass scale pan.
     w: 1920
@@ -1256,35 +859,18 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p41_02_b:
-    p: 41
-    note: workers in hi-vis pouring wet concrete from a chute, noon sun.
-    w: 1920
-    h: 1088
-    people: true
   v5_p41_03:
     p: 41
-    note: a tall launch tower being assembled by a giant crane under a cold blue sky.
+    note: a tall steel lattice tower being assembled section by section by a giant crane under a cold blue sky.
     w: 1920
     h: 1088
   v5_p41_04:
     p: 41
-    note: gloved hands fitting a silver solar panel onto a satellite frame, blue light.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p41_04_b:
-    p: 41
-    note: gloved hands fitting a silver solar panel onto a satellite frame, blue light.
+    note: gloved hands fitting a blue solar panel onto a boxy satellite frame on a clean room workbench, blue light.
     w: 1920
     h: 1088
     people: true
   v5_p41_05:
-    p: 41
-    note: close view of red steel beams being bolted, sparks of sunlight.
-    w: 1920
-    h: 1088
-  v5_p41_05_b:
     p: 41
     note: close view of red steel beams being bolted, sparks of sunlight.
     w: 1920
@@ -1305,15 +891,9 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p42_03_b:
-    p: 42
-    note: a brewer seen from behind opening a large valve, liquid gushing into an open tank.
-    w: 1920
-    h: 1088
-    people: true
   v5_p42_04:
     p: 42
-    note: high view of a half empty open fermentation tank beside a full one.
+    note: high view of two open round fermentation vats side by side, one full of foaming amber liquid and one half empty.
     w: 1920
     h: 1088
   v5_p42_05:
@@ -1337,11 +917,6 @@ images:
     note: macro of sand grains streaming through a narrow glass neck, cool light.
     w: 1920
     h: 1088
-  v5_p43_03_b:
-    p: 43
-    note: macro of sand grains streaming through a narrow glass neck, cool light.
-    w: 1920
-    h: 1088
   v5_p43_04:
     p: 43
     note: a retreating shoreline leaving cracked blue grey mud flats.
@@ -1354,7 +929,7 @@ images:
     h: 1088
   v5_p44_02:
     p: 44
-    note: close view of a turning wet wooden wheel paddle throwing spray.
+    note: close view of the wet wooden paddles of a water mill wheel lifting out of a stream and throwing a sheet of spray.
     w: 1920
     h: 1088
   v5_p44_03:
@@ -1364,15 +939,10 @@ images:
     h: 1088
   v5_p44_04:
     p: 44
-    note: aerial view of a mill channel splitting into three streams of different width through autumn trees.
+    note: aerial view of a river channel splitting into three separate streams of different widths among autumn trees.
     w: 1920
     h: 1088
   v5_p45_02:
-    p: 45
-    note: a red speedboat bow leaping over spray at sunset.
-    w: 1920
-    h: 1088
-  v5_p45_02_b:
     p: 45
     note: a red speedboat bow leaping over spray at sunset.
     w: 1920
@@ -1384,12 +954,7 @@ images:
     h: 1088
   v5_p45_03:
     p: 45
-    note: close view of a churning propeller wake, cold blue and white.
-    w: 1920
-    h: 1088
-  v5_p45_03_b:
-    p: 45
-    note: close view of a churning propeller wake, cold blue and white.
+    note: close view of a churning white wake behind the stern of a boat, cold blue water.
     w: 1920
     h: 1088
   v5_p45_04:
@@ -1402,30 +967,13 @@ images:
     note: a busy restaurant kitchen pass with a long row of blank order slips clipped under warm lamps.
     w: 1920
     h: 1088
-  v5_p46_01_b:
-    p: 46
-    note: a busy restaurant kitchen pass with a long row of blank order slips clipped under warm lamps.
-    w: 1920
-    h: 1088
   v5_p46_02:
     p: 46
-    note: close view of a chef's hands clipping one more blank ticket to a steel rail.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p46_02_b:
-    p: 46
-    note: close view of a chef's hands clipping one more blank ticket to a steel rail.
+    note: close view of chef hands in a white jacket clipping a blank white paper ticket onto a steel kitchen rail.
     w: 1920
     h: 1088
     people: true
   v5_p46_03:
-    p: 46
-    note: a queue of people seen from behind outside a bakery on a sunny morning.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p46_03_b:
     p: 46
     note: a queue of people seen from behind outside a bakery on a sunny morning.
     w: 1920
@@ -1446,27 +994,12 @@ images:
     note: several flat black satellites with unfolding solar wings drifting against blue ocean.
     w: 1920
     h: 1088
-  v5_p47_02_b:
-    p: 47
-    note: several flat black satellites with unfolding solar wings drifting against blue ocean.
-    w: 1920
-    h: 1088
   v5_p47_01:
     p: 47
-    note: a huge stainless steel spacecraft with small black flaps in orbit above Earth releasing flat satellites from a side slot.
-    w: 1920
-    h: 1088
-  v5_p47_01_b:
-    p: 47
-    note: a huge stainless steel spacecraft with small black flaps in orbit above Earth releasing flat satellites from a side slot.
+    note: a huge smooth shiny steel spaceship with a pointed nose and small black wing flaps in orbit above Earth, a small flat satellite floating beside it.
     w: 1920
     h: 1088
   v5_p47_03:
-    p: 47
-    note: a gigantic stainless steel rocket lifting off on many engines into an orange morning, huge dust cloud.
-    w: 1920
-    h: 1088
-  v5_p47_03_b:
     p: 47
     note: a gigantic stainless steel rocket lifting off on many engines into an orange morning, huge dust cloud.
     w: 1920
@@ -1491,11 +1024,6 @@ images:
     note: close view of a pelican's head and orange bill in warm light.
     w: 1920
     h: 1088
-  v5_p48_05_b:
-    p: 48
-    note: close view of a pelican's head and orange bill in warm light.
-    w: 1920
-    h: 1088
   v5_p48_06:
     p: 48
     note: three large white ground station dishes in a green field at sunset.
@@ -1507,19 +1035,7 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p49_01_b:
-    p: 49
-    note: chip factory workers in full white suits under yellow cleanroom light beside tall machines.
-    w: 1920
-    h: 1088
-    people: true
   v5_p49_02:
-    p: 49
-    note: close view of a gloved hand holding a shimmering silicon wafer with rainbow reflections.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p49_02_b:
     p: 49
     note: close view of a gloved hand holding a shimmering silicon wafer with rainbow reflections.
     w: 1920
@@ -1537,13 +1053,7 @@ images:
     h: 1088
   v5_p49_05:
     p: 49
-    note: forklifts moving tall wrapped server racks in a blue lit loading bay.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p49_05_b:
-    p: 49
-    note: forklifts moving tall wrapped server racks in a blue lit loading bay.
+    note: plain unbranded forklifts moving tall wrapped server racks in a blue lit loading bay.
     w: 1920
     h: 1088
     people: true
@@ -1558,24 +1068,7 @@ images:
     w: 1920
     h: 1088
     portrait: true
-  v5_musk3_b:
-    p: 49
-    note: Elon Musk in his fifties speaking with one raised hand, black shirt, three quarter view, electric violet and amber painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_musk3_c:
-    p: 49
-    note: Elon Musk in his fifties speaking with one raised hand, black shirt, three quarter view, electric violet and amber painted background.
-    w: 1920
-    h: 1088
-    portrait: true
   v5_p49_08:
-    p: 49
-    note: a concept satellite with very wide solar wings and a glowing compute module above Earth at night.
-    w: 1920
-    h: 1088
-  v5_p49_08_b:
     p: 49
     note: a concept satellite with very wide solar wings and a glowing compute module above Earth at night.
     w: 1920
@@ -1595,11 +1088,6 @@ images:
     note: close view of a thick copper busbar with bolts glowing warm.
     w: 1920
     h: 1088
-  v5_p49_11_b:
-    p: 49
-    note: close view of a thick copper busbar with bolts glowing warm.
-    w: 1920
-    h: 1088
   v5_p49_12:
     p: 49
     note: cooling towers releasing white steam into a deep blue dusk.
@@ -1611,12 +1099,6 @@ images:
     w: 1920
     h: 1088
   v5_p50_02:
-    p: 50
-    note: close view of a hand picking the first ripe red tomato with dew.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p50_02_b:
     p: 50
     note: close view of a hand picking the first ripe red tomato with dew.
     w: 1920
@@ -1647,24 +1129,7 @@ images:
     note: storm waves breaking around the concrete foot of a bridge tower in grey light.
     w: 1920
     h: 1088
-  v5_p51_04_b:
-    p: 51
-    note: storm waves breaking around the concrete foot of a bridge tower in grey light.
-    w: 1920
-    h: 1088
   v5_musk4:
-    p: 52
-    note: Elon Musk in his fifties, navy suit, arms folded, seen slightly from below, crimson and gold painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_musk4_b:
-    p: 52
-    note: Elon Musk in his fifties, navy suit, arms folded, seen slightly from below, crimson and gold painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_musk4_c:
     p: 52
     note: Elon Musk in his fifties, navy suit, arms folded, seen slightly from below, crimson and gold painted background.
     w: 1920
@@ -1706,29 +1171,12 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p53_04_b:
-    p: 53
-    note: a family seen from behind riding a chairlift into a warm evening sky.
-    w: 1920
-    h: 1088
-    people: true
   v5_p53_05:
     p: 53
     note: close view of a chairlift pulley wheel and steel cable in cold mist.
     w: 1920
     h: 1088
-  v5_p53_05_b:
-    p: 53
-    note: close view of a chairlift pulley wheel and steel cable in cold mist.
-    w: 1920
-    h: 1088
   v5_p54_02:
-    p: 54
-    note: a robot welder throwing orange sparks on a bare car frame.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p54_02_b:
     p: 54
     note: a robot welder throwing orange sparks on a bare car frame.
     w: 1920
@@ -1746,22 +1194,10 @@ images:
     h: 1088
   v5_p54_04:
     p: 54
-    note: close view of a plug in a car charging port with a cool blue ring light.
+    note: close view of a plain unmarked plug in a car charging port with a cool blue ring light.
     w: 1920
     h: 1088
   v5_musk5:
-    p: 54
-    note: Elon Musk in his fifties, grey t-shirt, relaxed half smile, head and shoulders on the left third, lemon yellow and cobalt painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_musk5_b:
-    p: 54
-    note: Elon Musk in his fifties, grey t-shirt, relaxed half smile, head and shoulders on the left third, lemon yellow and cobalt painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_musk5_c:
     p: 54
     note: Elon Musk in his fifties, grey t-shirt, relaxed half smile, head and shoulders on the left third, lemon yellow and cobalt painted background.
     w: 1920
@@ -1783,11 +1219,6 @@ images:
     w: 1920
     h: 1088
   v5_p55_04:
-    p: 55
-    note: two wooden piers reaching in different directions into blue mist.
-    w: 1920
-    h: 1088
-  v5_p55_04_b:
     p: 55
     note: two wooden piers reaching in different directions into blue mist.
     w: 1920
@@ -1818,21 +1249,9 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p57_01_b:
-    p: 57
-    note: relay runners in plain bright kit on a red athletics track under blue sky.
-    w: 1920
-    h: 1088
-    people: true
   v5_p57_02:
     p: 57
-    note: close view of a baton passing from one hand to another.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p57_02_b:
-    p: 57
-    note: close view of a baton passing from one hand to another.
+    note: close view of two hands of two runners, one passing a red relay baton into the open palm of the other.
     w: 1920
     h: 1088
     people: true
@@ -1842,21 +1261,9 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p57_06_b:
-    p: 57
-    note: a painted blue and white toy rocket held up in two small hands against a sunny window.
-    w: 1920
-    h: 1088
-    people: true
   v5_p57_07:
     p: 57
-    note: runners' feet leaving starting blocks, cool morning shadow.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p57_07_b:
-    p: 57
-    note: runners' feet leaving starting blocks, cool morning shadow.
+    note: runners feet in plain unbranded white shoes leaving starting blocks, cool morning shadow.
     w: 1920
     h: 1088
     people: true
@@ -1876,34 +1283,12 @@ images:
     w: 1920
     h: 1088
     portrait: true
-  v5_musk6_b:
-    p: 59
-    note: Elon Musk in his fifties looking down thoughtfully, dark blue shirt, close head study, copper and teal painted background.
-    w: 1920
-    h: 1088
-    portrait: true
-  v5_musk6_c:
-    p: 59
-    note: Elon Musk in his fifties looking down thoughtfully, dark blue shirt, close head study, copper and teal painted background.
-    w: 1920
-    h: 1088
-    portrait: true
   v5_p59_02:
     p: 59
     note: a big brass padlock hanging open on a rusty chain across an old wooden city gate.
     w: 1920
     h: 1088
-  v5_p59_02_b:
-    p: 59
-    note: a big brass padlock hanging open on a rusty chain across an old wooden city gate.
-    w: 1920
-    h: 1088
   v5_p59_03:
-    p: 59
-    note: an ancient stone city gate with its great doors opening onto blue morning light.
-    w: 1920
-    h: 1088
-  v5_p59_03_b:
     p: 59
     note: an ancient stone city gate with its great doors opening onto blue morning light.
     w: 1920
@@ -1915,17 +1300,17 @@ images:
     h: 1088
   v5_p60_01:
     p: 60
-    note: a tall radio mast on a red rock mesa under a deep blue sky.
+    note: a tall steel lattice radio mast with guy wires on a red rock mesa under a deep blue sky.
     w: 1920
     h: 1088
   v5_p60_02:
     p: 60
-    note: close view of white antenna panels on a mast lit orange by sunset.
+    note: close view of white rectangular antenna panels on a steel lattice mast lit orange by sunset.
     w: 1920
     h: 1088
   v5_p60_03:
     p: 60
-    note: aerial view of a lone mast casting a long shadow over snowy blue hills.
+    note: aerial view of a lone thin steel lattice radio mast casting a long shadow over snowy blue hills.
     w: 1920
     h: 1088
   v5_p60_04:
@@ -1934,31 +1319,13 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p60_04_b:
-    p: 60
-    note: a hand holding a phone with a blank screen on a remote misty trail.
-    w: 1920
-    h: 1088
-    people: true
   v5_p61_01:
     p: 61
-    note: people seen from behind on a city rooftop watching a long golden launch trail at sunrise.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p61_01_b:
-    p: 61
-    note: people seen from behind on a city rooftop watching a long golden launch trail at sunrise.
+    note: people seen from behind on a city rooftop at sunrise watching a long golden exhaust trail arc across the sky above the skyline.
     w: 1920
     h: 1088
     people: true
   v5_p61_02:
-    p: 61
-    note: a child on a parent's shoulders pointing at the bright morning sky.
-    w: 1920
-    h: 1088
-    people: true
-  v5_p61_02_b:
     p: 61
     note: a child on a parent's shoulders pointing at the bright morning sky.
     w: 1920
