@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """cloud_tail.py: the tail of a cloud render on ONE Hugging Face CPU job (stage 4 of the cloud plan, 23 Dec 2026): join the hook and the body chunks, mux the master, encode the upload and phone
 copies, final_check, the P27 number holds and the pace of the finished file.
+FIRST LOOK: once the phone copy and the checks are on the hub (tail/<key>/first.json, the upload copy still to be made) they are fetched into WORK/first_look/, compared (sha256, frames) and named in one
+line. It is a look only: no record is written for it, nothing in WORK changes, the final result and verdict do not depend on it, and a failure to make or fetch it is only said.
 
   render_video.py --path cloud calls it after the chunks are filmed (render_step).
   python3 pipeline/render/cloud_tail.py master WORK     fetch the master of WORK's last cloud render (it stays in the cloud otherwise)
@@ -24,6 +26,7 @@ FLAVOR = 'cpu-upgrade'
 TAIL_VERSION = 'tail-1'      # part of the key: change it when what the job makes changes without a change under pipeline/
 LOCAL = ('upload-1080p.mp4', 'phone-720p.mp4', 'final_check.json', 'final_check.md', 'chapters.json')      # what comes back; the master stays in the cloud
 FILMS = ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4')
+FIRST = ('phone-720p.mp4', 'final_check.json', 'final_check.md')      # the first look (WORK/first_look/)
 DATA_FILES = ('visuals/hook_page.py', 'voice/sentences.json', 'voice/lines.json', 'voice/hook_sentences.json', 'legacy_exceptions.json')      # everything the checks read from the video folder
 FLAC_OK = ('pcm_u8', 'pcm_s16le', 'pcm_s24le')      # FLAC holds these samples exactly; anything else is sent as it is
 EST_SETUP_MIN, EST_PER_VIDEO_S = 3.0, 1.2      # minutes of job = setup + seconds of video x this / 60 (cpu-upgrade)
@@ -170,8 +173,49 @@ def money(video_dir, est):
     return check
 
 
-def wait(api, rec, limit):
-    """until the job has ended (paidjob.resolve writes its one ACTUAL row then). Never launches. -> the record"""
+def first_look(api, work, key, tag, frames):
+    """-> (folder, checks word) when the first look of run `tag` of `key` is in WORK/first_look/, whole and compared with the job's sums; None when that job has not made one yet. Raises when it cannot be fetched or is not what the job made."""
+    if f'tail/{key}/first.json' not in {f.path for f in _tree(api, f'tail/{key}')}: return None
+    look = pathlib.Path(work) / 'first_look'; dl = look / '.dl'; shutil.rmtree(dl, ignore_errors=True)      # a fresh folder each time: the hub library hands back an old local copy when it cannot ask
+    try:
+        doc = json.loads(_get(api, f'tail/{key}/first.json', dl).read_text())
+        if doc.get('key') != key or doc.get('run') != tag: return None      # left by an earlier job of the same inputs
+        outputs = doc['outputs']; got = []
+        for name in FIRST:
+            if name != 'phone-720p.mp4' and name not in outputs: continue      # a check that did not run made no report
+            f = _get(api, f'tail/{key}/{name}', dl)
+            if sha256(f) != outputs[name]['sha256']: raise TailFailed(f'{name} has other bytes than the job made')
+            if name == 'phone-720p.mp4' and media_safe.nframes(f) != frames: raise TailFailed(f'{name} has {media_safe.nframes(f)} frames, not {frames}')
+            got.append((f, name))
+        for f, name in got: os.replace(f, look / name)      # only when every file is right
+    finally: shutil.rmtree(dl, ignore_errors=True)      # a half-fetched file is not left to fill the disk
+    reports = all(n in outputs for n in ('final_check.json', 'final_check.md'))
+    return look, {0: 'PASS', 1: 'FAIL'}.get(doc['rc'], 'NOT RUN') if reports else 'NOT RUN'
+
+
+def watcher(api, work, key, frames):
+    """-> watch(rec, seconds waited, ended) for wait(): the first look as soon as it is there (said once), and a status line a minute. It never raises: nothing here may change the render's result."""
+    state = dict(shown=False, failed=False, minute=0)
+
+    def watch(rec, waited, ended=False):
+        try:
+            got = None if state['shown'] else first_look(api, work, key, rec['tag'], frames)
+            if got:
+                state['shown'] = True
+                print(f"FIRST LOOK ready: {got[0] / 'phone-720p.mp4'}, checks {got[1]}; " + ('the job has ended without the upload copy' if ended else 'the upload copy is still being made'), flush=True)
+        except Exception as e:
+            if not state['failed']: print(f"cloud tail: the first look could not be fetched ({type(e).__name__}: {str(e)[:120]}){'' if ended else '; trying again'}. The render goes on.", flush=True)
+            state['failed'] = True
+        if not ended and waited // 60 > state['minute']:
+            state['minute'] = waited // 60
+            try: last = str(list(api.fetch_job_logs(job_id=rec['job_id'], tail=1))[-1]).strip()[:160]
+            except Exception: last = '(no job log)'
+            print(f"cloud tail: {waited // 60} min, job {rec.get('stage')}: {last}", flush=True)
+    return watch
+
+
+def wait(api, rec, limit, watch=None):
+    """until the job has ended (paidjob.resolve writes its one ACTUAL row then). Never launches. watch(rec, seconds waited) is called while it runs. -> the record"""
     gap, waited, fails = 10, 0, 0
     while True:
         try: rec = paidjob.resolve(api, rec); fails = 0
@@ -179,8 +223,9 @@ def wait(api, rec, limit):
             if not C._hub_error(e) or fails >= 5: raise
             fails += 1; print(f'a call to the hub failed ({type(e).__name__}); trying again', flush=True)
         if rec['state'] != 'open' or rec.get('stage') in paidjob.TERMINAL: return rec
+        if watch: watch(rec, waited)
         if waited > limit: raise TailFailed(f"job {rec['job_id']} of run {rec['tag']} is still {rec.get('stage')} after {waited // 60} min. It stays open; run the same command again to go on waiting, or: python3 pipeline/paidjob.py abandon {rec['tag']}")
-        _sleep(gap); waited += gap; gap = min(60, gap * 2)
+        _sleep(gap); waited += gap; gap = min(30 if watch else 60, gap * 2)
 
 
 def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: None):
@@ -192,6 +237,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
     api = C.throttled(api)
     with C.locked(work) as got:
         if not got: raise TailFailed(f'another cloud call is using {work}: wait for it')
+        shutil.rmtree(work / 'first_look', ignore_errors=True)      # an earlier render's first look never lies beside this one's
         _clean_code(commit)      # filming can take an hour: still the code of the pushed commit?
         mine = C.acquire_waiting('cloud tail: read the inputs', C.REGAIN_WAIT, release_at_exit=False)
         try: spec, files, total = gather(video, work, hook_wav, body_wav, commit)
@@ -211,7 +257,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             def prepare(tag): api.upload_file(path_or_fileobj=json.dumps(spec).encode(), path_in_repo=f'tail/{key}/spec.json', repo_id=C.REPO, repo_type='dataset')
 
             def create(tag, labels):
-                return api.run_job(image=C.IMAGE, command=['python', '-c', source], flavor=FLAVOR, env={'REPO': C.REPO, 'KEY': key, 'COMMIT': commit, 'URL': url}, secrets={'HF_TOKEN': get_token()},
+                return api.run_job(image=C.IMAGE, command=['python', '-c', source], flavor=FLAVOR, env={'REPO': C.REPO, 'KEY': key, 'COMMIT': commit, 'URL': url, 'RUN': tag}, secrets={'HF_TOKEN': get_token()},
                                    timeout=timeout, scheduling_timeout=C.SCHED_TIMEOUT, labels=labels)
             mine = C.acquire_waiting('cloud tail launch', C.REGAIN_WAIT, release_at_exit=False)
             try: rec = paidjob.start(api, kind='tail', video=video.name, key=key, items=[key], flavor=FLAVOR, price_h=price_h, timeout=timeout, est=est, what=f"cloud render tail, {total:.0f} s of film, commit {commit[:12]}",
@@ -222,10 +268,12 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             finally: heavylock.release(mine)
             print(f"cloud tail: job {rec['job_id']} (run {rec['tag']}), estimate ${rec['est']:.4f}, worst ${rec['worst']:.4f}", flush=True)
             prog('tail: the cloud job is joining, encoding and checking', 2)
-            rec = wait(api, rec, timeout + C.SCHED_TIMEOUT + 600)
+            watch = watcher(api, work, key, sum(c['n'] for c in spec['chunks']) + media_safe.nframes(work / 'hook_v.mp4'))
+            rec = wait(api, rec, timeout + C.SCHED_TIMEOUT + 600, watch)
             res = result_of(api, key, work)
             if res is None or (rec.get('stage') != 'COMPLETED' and not complete(res)):      # the last: an older run's half answer is not this failed job's
                 if rec['state'] == 'open': paidjob.done(rec, ok=False, why='the job ended without a result')
+                watch(rec, 0, ended=True)      # it may have died between two polls, after its first look was stored
                 raise TailFailed(f"job {rec['job_id']} ended {rec.get('stage')} without a result. Its last lines:\n{log_tail(api, key, work, rec['job_id'])}\n"
                                  "Fix the cause, commit and push, and run the render again (after two failed jobs of the same inputs add YS_TAIL_AGAIN=1). Finished outputs are kept on the hub and not made again.")
         for r in records():      # a result is there: close what is still open (a run killed between the job's end and the download)
@@ -324,7 +372,13 @@ def job(folder):
     def made(name, path):
         retry(name, lambda: api.upload_file(path_or_fileobj=str(path), path_in_repo=f'tail/{key}/{name}', repo_id=repo, repo_type='dataset'))
         note(name, path); print(f'TAIL: uploaded {name} ({pathlib.Path(path).stat().st_size / 1e6:.0f} MB) at {time.time() - t0:.0f} s')
-    rc = render_tail.finish(video, work, hook_a, body_a, have=have, made=made)
+    def first(rc):
+        """the phone copy and the reports are stored: say so on the hub (first.json), before the long upload encode. A failure here changes nothing."""
+        doc = dict(key=key, run=os.environ.get('RUN'), rc=rc, outputs={n: outputs[n] for n in FIRST if n in outputs})
+        try: retry('first.json', lambda: api.upload_file(path_or_fileobj=json.dumps(doc).encode(), path_in_repo=f'tail/{key}/first.json', repo_id=repo, repo_type='dataset'), tries=2)
+        except Exception as e: print(f'TAIL: the first look could not be stored ({type(e).__name__}); the job goes on')
+        else: print(f'TAIL: the first look is on the hub at {time.time() - t0:.0f} s (verdict exit {rc}); now the upload copy', flush=True)
+    rc = render_tail.finish(video, work, hook_a, body_a, have=have, made=made, first=first)
     made('chapters.json', work / 'chapters.json')
     ffmpeg = subprocess.run(['ffmpeg', '-version'], capture_output=True, text=True).stdout.split('\n')[0]
     print('TAIL frames: ' + ', '.join(f"{n} {outputs[n]['frames']}" for n in FILMS) + f' | verdict exit {rc} | {time.time() - t0:.0f} s')
