@@ -20,7 +20,7 @@ def label_spoken(words, spoken, a, b):
     said = [norm(w[0]) for w in spoken if a - 0.5 <= w[1] <= b + 0.3]
     return not stems or any(x.startswith(m) or (len(x) >= 4 and m.startswith(x)) for x in said for m in stems)
 
-FIRST = 1.0                                                  # seconds after the picture's start by which the first figure or line shows
+FIRST = 0.7                                                  # seconds after the picture's start at which the first figure or line begins to rise: readable by 1.0
 FIGURES = ('chart', 'ring', 'timeline', 'sum', 'list')       # kinds whose parts are figures or lines
 FRAMED = FIGURES + ('who', 'map', 'document')                # kinds page2.html draws an empty frame for (tests/test_v5_builder.py drives each)
 

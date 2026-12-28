@@ -33,7 +33,7 @@ if V5.exists():      # the three build stops of the draft 5d pictures review
     assert stops.label_spoken('Starship (model)', said, 4.0, 6.0)         # the same disclosure written after the name
     assert stops.label_spoken('Model: none in 2025', said, 4.0, 6.0)      # a model disclosure, not a label of a noun
     # build-up: a full-frame graphic is never only its title
-    assert stops.title_only([('a', 'chart', 0.3, 0.9), ('b', 'map', 0.1, 5.0)]) == []
+    assert stops.title_only([('a', 'chart', 0.3, 0.7), ('b', 'map', 0.1, 5.0)]) == []
     assert stops.title_only([('a', 'chart', 0.3, 5.6)]) == ['a chart first figure at 5.60 s']
     assert stops.title_only([('a', 'new kind', 0.1, 4.0)]) == ['a new kind only its title for 4.00 s']
     built = (V5 / 'build_scenes.py').read_text()
