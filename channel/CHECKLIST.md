@@ -115,7 +115,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
   (P23); no placeholder or colour change on a number card (P25); real people from the approved reference drawings (P24)
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)
 - [ ] V15 -> the narration is not flat: `monotony_gate.py` read section by section (his ear decides) (added 28 Dec 2026)
-- [ ] V16, V17 -> close and clear: no added echo, no software slowing, no breath before a word; every pause of 0.25 s or more checked (added 28 Dec 2026)
+- [ ] V16, V17 -> close and clear: the engine's take unprocessed (no EQ, compressor, stretching, echo, noise or muting: Albert, 28 Dec 2026); clarity and loud breaths measured with `sound_check.py`; a fault is solved with another take
 - [ ] V15-V17 -> Albert hears about one minute of a NEW voice or setting before the full narration is made (added 28 Dec 2026)
 - [ ] PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop)
 - [ ] PILOT_LESSONS 73 -> joined body voice: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools)
