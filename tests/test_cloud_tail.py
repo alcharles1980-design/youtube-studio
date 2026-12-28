@@ -121,6 +121,11 @@ def test_the_cloud_tail_gives_the_local_tail_s_verdict_frames_and_bytes():
         assert not (w / 'master-1080p.mp4').exists() and not (w / 'all_v.mp4').exists() and not (w / 'body_v.mp4').exists(), 'nothing is joined or muxed here'
         assert media_safe.stamped(w / 'upload-1080p.mp4') and (W.d / 'hub' / f"tail/{res['key']}/master-1080p.mp4").exists()
         assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1, W.ledger.read_text()
+        # the first look comes first: phone copy and check report are made and stored before the slow upload copy is encoded (change request 152, part 1)
+        when = lambda n: (local / n).stat().st_mtime_ns
+        assert when('phone-720p.mp4') < when('final_check.md') < when('upload-1080p.mp4'), {n: when(n) for n in ('phone-720p.mp4', 'final_check.md', 'upload-1080p.mp4')}
+        hub = lambda n: (W.d / 'hub' / f"tail/{res['key']}" / n).stat().st_mtime_ns
+        assert hub('phone-720p.mp4') < hub('upload-1080p.mp4') and hub('final_check.md') < hub('upload-1080p.mp4'), 'the first look is stored before the upload copy exists'
         # the same inputs again: fetched from the hub, nothing launched, nothing paid, nothing uploaded
         (w / 'upload-1080p.mp4').unlink(); before = list(W.api.uploaded)
         res2, _ = W.run(v, w, h, b)
