@@ -42,5 +42,10 @@ for kind in review.KINDS:
 ok(review.structure_problems('cold', good('cold').replace('| 5 | c | 80 | q |\n', '')) != [], 'a scorecard without criterion 5 is refused')
 ok(review.structure_problems('cold', good('cold').replace('| 2 | c | 80 | q |', '| 2 | c | many | q |')) != [], 'a scorecard line with no score is refused')
 ok(review.structure_problems('compliance', good('compliance').replace('7. PASS\n', '')) != [], 'a compliance report without answer 7 is refused')
+# INBOX i004: an audit file's name carries the version in one fixed form, _draft<number><letter>, because review.py writes the name and refuses any other label
+for lab in ('final', 'v5', '5dd', ''):
+    try: review.derive_draft(ROOT / 'content/_none', dict(draft=lab)); ok(False, f'--draft {lab!r} was accepted')
+    except SystemExit: pass
+ok(review.derive_draft(ROOT / 'content/_none', dict(draft='5d')) == '5d' and review.report_name(ROOT / 'content/_none', 'cold', '5d', '2099-01-01').endswith('_draft5d.md'), 'the report name ends _draft5d.md')
 if bad: print('review structure test fails:\n  ' + '\n  '.join(bad)); sys.exit(1)
 print('review structure test: all good')
