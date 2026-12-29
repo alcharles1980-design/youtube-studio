@@ -21,7 +21,12 @@ AUDIBLE = -40      # an island that never gets above this is not heard
 FULL = -18         # a take whose first or last 5 ms is this loud was cut
 LATE = 0.45        # s after the last word: nothing that starts here belongs to it
 MODEL = 'Xenova/wav2vec2-base-960h'      # letters every 20 ms; onnxruntime, on the CPU
+MIN_SCORE = .85    # mean chance of the letters on their best frames: right words 0.96-1.00 on 168 real takes (v5, v6), other words 0.77 at most
 _session = None
+
+
+class WrongWords(SystemExit):
+    """The sound does not say the words it was given."""
 
 
 def envelope(a, sr):
@@ -113,7 +118,7 @@ def emissions(a, sr):
 
 
 def forced(L, tokens):
-    """The best path of the known letters through the frames (CTC): -> (frame of the first letter, frame of the last letter)."""
+    """The best path of the known letters through the frames (CTC): -> (frame of the first letter, frame of the last letter, mean letter score)."""
     seq = np.zeros(2 * len(tokens) + 1, int); seq[1::2] = tokens
     T, N = len(L), len(seq)
     skip = np.zeros(N, bool); skip[2:] = (seq[2:] != 0) & (seq[2:] != seq[:-2])
@@ -124,12 +129,14 @@ def forced(L, tokens):
         step = c.argmax(0); d = c[step, idx] + L[t, seq]; back[t] = step
     s = N - 1 if d[N - 1] >= d[N - 2] else N - 2
     first = last = None
+    best = np.zeros(len(tokens))
     for t in range(T - 1, -1, -1):
         if s % 2:
+            best[s // 2] = max(best[s // 2], np.exp(L[t, seq[s]]))
             first = t
             if last is None: last = t
         s -= int(back[t, s])
-    return first, last
+    return first, last, float(best.mean())
 
 
 def align(a, sr, say):
@@ -137,7 +144,8 @@ def align(a, sr, say):
     L, vocab = emissions(a, sr)
     tokens = [vocab[c] for c in '|'.join(spoken(say))]
     if len(L) < 2 * len(tokens) // 2 + 1 or not tokens: raise SystemExit(f'SCRAP CHECK: the sound is too short for its words: {say[:60]!r}')
-    i, j = forced(L, tokens)
+    i, j, score = forced(L, tokens)
+    if score < MIN_SCORE: raise WrongWords(f'SCRAP CHECK: the sound does not say these words (letter score {score:.2f}, under {MIN_SCORE}): {say[:60]!r}')
     return (i - 5) * .02, (j - 4) * .02
 
 
@@ -155,7 +163,9 @@ def check(a, sr, sentences, aligner=align):
         if not spoken(' '.join(says)): raise SystemExit(f'SCRAP CHECK: FAIL: passage {passage} has no words, so its take cannot be measured')
         t1 = starts[n + 1][1] if n + 1 < len(starts) else len(a) / sr
         seg = a[int(round(t0 * sr)):int(round(t1 * sr))]
-        first, last = aligner(seg, sr, ' '.join(says))
+        try: first, last = aligner(seg, sr, ' '.join(says))
+        except WrongWords:
+            out.append(dict(kind='wrong-words', t0=0.0, t1=round(len(seg) / sr, 3), peak=0, passage=passage, film=round(t0, 2))); continue
         out += [dict(f, passage=passage, film=round(t0 + f['t0'], 2)) for f in find(seg, sr, first, last)]
     return out
 

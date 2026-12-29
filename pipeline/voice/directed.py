@@ -203,8 +203,8 @@ def analyse(takes_dir, J, lines, only=None):
         r = one(f, y, W, [lines[i]['say'] for i in J[full]['idx']], np, sf, G, L)
         import scrap_check as C
         a_, sr_ = sf.read(f, dtype='float32')
-        heard = C.find(a_, sr_, *C.align(a_, sr_, ' '.join(lines[i]['say'] for i in J[full]['idx'])))
-        r['scraps'] = [x['kind'] for x in heard]
+        try: r['scraps'] = [x['kind'] for x in C.find(a_, sr_, *C.align(a_, sr_, ' '.join(lines[i]['say'] for i in J[full]['idx'])))]
+        except C.WrongWords: r['scraps'] = ['wrong-words']
         r.setdefault('path', str(f)); r.update(row=full, take=t, ver=row['takes'][t]['ver'], path=str(f))
         res[key] = r
         cache = d / job / 'analysis.json'
@@ -295,7 +295,7 @@ def cost(t, J, D, ver, ref):
     c = 40 * (1 - t['acc']) + 3 * max(0, 0.55 - t['minp']) + 0.35 * max(0, t['spk'] - 2) + 2 * max(0, t['extra'] - 0.6)
     if t['ver'] != ver: c += 0.8 if ver == 'A' else 3.0
     k_ = t.get('scraps', [])      # a take with no scrap is preferred (a scrap is cut off before joining); a CUT word cannot be repaired
-    c += 1.0 * sum(x in ('head', 'tail') for x in k_) + 8.0 * sum(x.startswith('clipped') for x in k_)
+    c += 1.0 * sum(x in ('head', 'tail') for x in k_) + 8.0 * sum(x.startswith('clipped') or x == 'wrong-words' for x in k_)
     if D.raw:        # nothing can be repaired afterwards: distant takes (V16) and loud breaths (V17) are refused by choice
         c += 4.0 * max(0, 8.4 - t['clarity']) + sum(max(0, b[1] + 30) / 3 for b in t['loud_breaths']) + 0.15 * max(0, abs(t['level'] - D.level) - 1.5)
     k = 1.0 if ver == 'A' else 1.7

@@ -122,6 +122,20 @@ def main():
         try: C.check(clean(), SR, S, aligner=al); fails.append(f'{name}: passed having measured nothing')
         except SystemExit: pass
 
+    # v6tools_review1 S2: words that are not the ones spoken must not be laid on the sound and passed (made letter scores, no model)
+    vocab = {c: n + 1 for n, c in enumerate("|ABCDEFGHIJKLMNOPQRSTUVWXYZ'")}
+    said = [0, 0] + [x for c in 'HI|YOU' for x in (vocab[c], 0)] + [0, 0]
+    p = np.full((len(said), len(vocab) + 1), .001); p[np.arange(len(said)), said] = 1; L = np.log(p / p.sum(1, keepdims=True))
+    real, C.emissions = C.emissions, lambda a, sr: (L, vocab)
+    try:
+        try: C.align(clean(), SR, 'Hi you.')
+        except SystemExit as e: fails.append(f'the right words refused: {e}')
+        try: C.align(clean(), SR, 'Big cat.'); fails.append('wrong words were aligned and accepted')
+        except SystemExit: pass
+        got = C.check(clean(), SR, [dict(passage=0, t0=0.0, dur=1.9, say='Big cat.')])
+        want('wrong words are a finding', kinds(got), ['wrong-words'])
+    finally: C.emissions = real
+
     print('\n'.join(fails) if fails else 'scrap check tests: all good')
     return 1 if fails else 0
 
