@@ -3,8 +3,8 @@
   "key": "fact_review",
   "video": "2026-12-17-spacex-filings-story",
   "draft": "5d",
-  "round": 54,
-  "scored_rounds_before": 53,
+  "round": 55,
+  "scored_rounds_before": 54,
   "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_review_draft5d_r6.md",
   "prompt": "pipeline/qa/fact_review_prompt.md",
   "agent": "fact-checker",
@@ -13,10 +13,10 @@
   "stamp": [
     "Script sha: 2f8a3a0bb954",
     "Claims sha: 5049c0cf0ffa",
-    "Revision: 2b77bf32",
+    "Revision: d2d4e8fa",
     "Claims blob: 69965f0e1cdbecbd717812407db5dea8823c4113",
     "Spoken sha: 506539708c38",
-    "Screen sha: 85e5c795b831",
+    "Screen sha: 56b4473a3db5",
     "Scope: full"
   ],
   "scope": "full",
@@ -25,29 +25,33 @@
   "script_sha": "2f8a3a0bb954",
   "script_blob": "756c5f1bb91930beab22b5fd448f53b38b37b0f4",
   "tools": {
-    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_ai_tells_fact_draft5d_round54.txt",
-    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_diff_fact_draft5d_round54.txt",
-    "contract_script": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_contract_check_fact_draft5d_round54.txt",
-    "facts_check": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_facts_check_fact_draft5d_round54.txt"
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_ai_tells_fact_draft5d_round55.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_diff_fact_draft5d_round55.txt",
+    "contract_script": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_contract_check_fact_draft5d_round55.txt",
+    "facts_check": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_facts_check_fact_draft5d_round55.txt"
   },
   "attach": [],
   "cut": null,
-  "head": "2b77bf329c32d0a6448b8948486a8cbc394fd863",
+  "head": "d2d4e8faf413ee7aa21e2983ef8d49d122e0d35e",
   "precheck": "SKIPPED by --skip-precheck: Script stage passed in the pictures precheck at 19:58 ET and no spoken word changed since; only on-screen texts of 34 pictures changed",
   "tree": {
-    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_ai_tells_fact_draft5d_round54.txt": [
+    "content/2026-12-17-spacex-filings-story/audits/_launch/2026-12-28_fact_review_draft5d_r6.json": [
+      " M",
+      "b5ef0add10d0b67c"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_ai_tells_fact_draft5d_round55.txt": [
       "??",
       "ee1a960973c27001"
     ],
-    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_contract_check_fact_draft5d_round54.txt": [
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_contract_check_fact_draft5d_round55.txt": [
       "??",
-      "d55d0f23a1ee9082"
+      "e7e231fb7b7e703b"
     ],
-    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_diff_fact_draft5d_round54.txt": [
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_diff_fact_draft5d_round55.txt": [
       "??",
       "04a83325e3ba88d9"
     ],
-    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_facts_check_fact_draft5d_round54.txt": [
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_facts_check_fact_draft5d_round55.txt": [
       "??",
       "2fb19dc883d9cffd"
     ]
@@ -4798,8 +4802,9 @@
       1798445411948802377
     ]
   },
-  "launched": "2026-12-28 21:21 ET",
-  "state": "launched",
+  "launched": "2026-12-28 21:24 ET",
+  "state": "rejected",
   "albert_word": null,
-  "frames": []
+  "frames": [],
+  "why": "a git-ignored file this review reads changed since launch (git does not see these): content/2026-12-17-spacex-filings-story/visuals/archive/nasa_2010_11_24_maf_aerials_city_8x10.jpg, content/2026-12-17-spacex-filings-story/visuals/archive/nasa_afrc2025_0036_21.jpg, content/2026-12-17-spacex-filings-story/visuals/archive/nasa_gsfc_20240207_pace_002325.jpg, content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss023e057948.jpg, content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss023e058455.jpg, content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss035e008056.jpg ..."
 }
