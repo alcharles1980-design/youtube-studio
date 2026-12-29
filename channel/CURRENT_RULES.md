@@ -201,7 +201,7 @@ Rules: 372. Left out on purpose: 11. Could not place: 8.
 - **P29** Camera motion in place ... -> Each picture shows ... [no check] -> SF:P29 +2
 - **P30** Pictures flashing by with ... -> Scenes of one ... [no check] -> SF:P30 +3
 - **P31** A bent, cut or ... -> Every made picture ... [no check] -> SF:P31 +3
-- **P32** A label repeated on ... -> No ILLUSTRATION label ... [scene_plan] -> SF:P32 +3
+- **P32** A label repeated on ... -> No ILLUSTRATION label ... [scene_facts] -> SF:P32 +3
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
 - **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [contract_check] -> PL:PL97 +1
 - **PL98** Pictures r9 and r10: MEANS stamps and ... [overlay_overlap] -> PL:PL98 +1

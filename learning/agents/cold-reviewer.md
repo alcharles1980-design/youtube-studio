@@ -3,10 +3,10 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i066 PL65 -> no check makes the sweep happen on the final draft -> no check yet
 - i085 NEW -> NEW: add an ATTRIBUTION check to contract_check or fact_diff: for each spoken quote, the... -> no check yet
 - i093 NEW -> NEW. fact_diff's "SOURCES QUOTES NOT IN THE SCRIPT" warns only on notes introduced with... -> no check yet
+- i132 NEW -> have `opening_check.py` NUMBER_HOLDS also flag any on-screen number that is not in the spoken... -> no check yet
 - i175 NEW -> have contract_check.py fail any claims.yaml row in the R14 section whose `says` is empty... -> no check yet
 - i591 NEW -> have build_scenes.py fail when a chart is fully drawn for under 2.5 s, when... -> no check yet
 - i002 NEW -> check: test:tests/test_review_flow.py
 - i014 NEW -> check: test:tests/test_ai_tells_lists.py
 - i015 N6 -> check: test:tests/check_repo.py
-- i027 NEW -> check: test:tests/test_review_frozen_clean.py
-- ... and 9 more caught by a check: `evals/INBOX.md`
+- ... and 10 more caught by a check: `evals/INBOX.md`
