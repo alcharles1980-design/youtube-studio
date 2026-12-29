@@ -1,0 +1,419 @@
+Checks by the scriptwriter, script draft 6a, 28 Dec 2026
+== contract
+WARN  CLAIMS: c209 rests on a secondary source (Elon Musk, note to SpaceX staff after Falcon 1 fli): find the primary one
+WARN  CLAIMS: c211 rests on a secondary source (GeekWire, transcript of Elon Musk's talk in Seattl): find the primary one
+WARN  CLAIMS: c212 rests on a secondary source (Deseret News, 12 Jun 2026, quoting Elon Musk at th): find the primary one
+WARN  CLAIMS: c215 rests on a secondary source (Spaceflight Now, Stephen Clark, "Sweet success at ): find the primary one
+WARN  CLAIMS: c216 rests on a secondary source (GeekWire, transcript of Elon Musk's talk in Seattl): find the primary one
+WARN  CLAIMS: c220 rests on a secondary source (FOX Business, 1 Dec 2021, quoting Elon Musk's post): find the primary one
+WARN  CLAIMS: c221 rests on a secondary source (SpacePolicyOnline.com, "Starship Demonstrates Full): find the primary one
+WARN  CLAIMS: c225 rests on a secondary source (Space.com, 21 Apr 2023, quoting Elon Musk's post o): find the primary one
+WARN  CLAIMS: c230 rests on a secondary source (Spaceflight Now, Stephen Clark, "Sweet success at ): find the primary one
+WARN  CLAIMS: c235 rests on a secondary source (SpacePolicyOnline.com, "SpaceX Catches a Starship"): find the primary one
+WARN  CLAIMS: c236 rests on a secondary source (SpacePolicyOnline.com, "Starship Demonstrates Full): find the primary one
+WARN  CLAIMS: 9 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     eleven: "In that same Seattle talk of 2015, Musk had also said, "We won't take SpaceX public for quite a long"
+WARN     three: "Earlier, we asked which of the three pays for the others. We added up what each business made or los"
+WARN     two: "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricit"
+WARN     two: "The filings leave two big questions open. Who is that one customer? How will the share-sale money be"
+WARN     three: "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will s"
+PASS  QUOTES: 13 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 101 of 101 spoken numbers are in the ledger (scope: all); 236 rows, 179 on primary sources
+WARN  QUOTE-GROUND (advisory for this video): 7 finding(s), first: quotation in scene p20.1 quote card is not word for word in any saved source: "SpaceX: "many deemed impossible" (python3 pipeline/qa/quote_ground.py content/2026-12-17-spacex-filings-story)
+PASS  XBRL-MATCH: 0 row(s) equal to the saved XBRL facts; 103 filing or source number(s) with no XBRL behind them (not checked here); 0 XBRL file(s) saved
+PASS  EVIDENCE: 190 claim row(s) have their evidence file on disk with the recorded sha256
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 46 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 190 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 30 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half."
+WARN     American: "Another failure, he told the American network CBS six years later, "would have been absolu"
+WARN     CBS: "Another failure, he told the American network CBS six years later, "would have been absolu"
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "It launched a rocket to space and landed its first stage back on Earth."
+WARN     Elon: "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+WARN     Exploration: "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or"
+WARN     FAA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Falcon: "Its first rocket was Falcon 1, the one that failed in March 2006."
+WARN     Global: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Intel: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Louisiana: "Thousands of flights a year would leave from a new spaceport in Louisiana, with the first "
+WARN     Management: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Mars: "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+WARN     Moon: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Musk: "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+WARN     NASA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     Russia: "American rockets cost too much, he later said, and he went to Russia to try to buy old mis"
+WARN     SEC: "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money p"
+WARN     Seattle: "Back in January 2015, Musk had told an audience in Seattle that internet satellites could "
+WARN     Senate: "Two years later, he told the US Senate that some of his friends thought the real goal was "
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job ha"
+WARN     Space: "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or"
+WARN     Starshield: "There's even a secure version, Starshield, for US national security."
+WARN     Starship: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Technologies: "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or"
+WARN     Terafab: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Tesla: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Texas: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+PASS  FIX-QUOTES: 23 changed sentence(s) since the reviewed script, each with a quoted source line found in research/sources
+WARN  REVIEWED-VERSION: 2026-12-28_fact_review_draft5d_r7.md read script 2f8a3a0bb954, but the script now is 2df954a23e89: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+WARN  LEDGER-CHANGED: 34 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob 69965f0e1cdbecbd717812407db5dea8823c4113): the fact-checker re-opens c01, c03, c06, c16, c207, c208, c209, c210, c211, c212, c213, c214, c215, c216, c217, c218, c219, c220, c221, c222, c223, c224, c225, c226, c227, c228, c229, c230, c231, c232, c233, c234, c235, c236
+
+0 FAIL, 16 WARN  (stage: script)
+== note_screen
+FAIL  NOTE-SCREEN: p25 (Chapter 3: The dish pays): 3x is on screen ("Starlink: almost 3x") but is in neither the note nor the spoken words
+FAIL  NOTE-SCREEN: p33 (Chapter 4: A third business,): 25 is on screen ("SpaceX sales: about +34% a year, 2023-25") but is in neither the note nor the spoken words
+NOTE-SCREEN: 2 FAIL, 110 WARN (58 body paragraphs read)
+== say
+         6 | ...Video version v6. Draft 6a follows draft... -> Video version v6. Draft 6a follows draft
+         6 | ...Video version v6. Draft 6a follows draft 5d and ad... -> Video version v6. Draft 6a follows draft 5d and ad
+         5 | .... Draft 6a follows draft 5d and adds the founder's... -> . Draft 6a follows draft 5d and adds the founder's
+         0 | ...Paragraphs are numbered p0 to p61; none was added,... -> Paragraphs are numbered p0 to p61; none was added,
+        61 | ...aphs are numbered p0 to p61; none was added, removed... -> aphs are numbered p0 to p61; none was added, removed
+        6, | ...oved or moved. Changed: p6, p8, p13, p14, p17, p20,... -> oved or moved. Changed: p6, p8, p13, p14, p17, p20,
+        8, | ...or moved. Changed: p6, p8, p13, p14, p17, p20, p22,... -> or moved. Changed: p6, p8, p13, p14, p17, p20, p22,
+       13, | ...moved. Changed: p6, p8, p13, p14, p17, p20, p22, p26,... -> moved. Changed: p6, p8, p13, p14, p17, p20, p22, p26,
+       14, | .... Changed: p6, p8, p13, p14, p17, p20, p22, p26, p28,... -> . Changed: p6, p8, p13, p14, p17, p20, p22, p26, p28,
+       17, | ...nged: p6, p8, p13, p14, p17, p20, p22, p26, p28, p35,... -> nged: p6, p8, p13, p14, p17, p20, p22, p26, p28, p35,
+       20, | ...p6, p8, p13, p14, p17, p20, p22, p26, p28, p35, p60;... -> p6, p8, p13, p14, p17, p20, p22, p26, p28, p35, p60;
+       22, | ...p8, p13, p14, p17, p20, p22, p26, p28, p35, p60; ever... -> p8, p13, p14, p17, p20, p22, p26, p28, p35, p60; ever
+       26, | ...13, p14, p17, p20, p22, p26, p28, p35, p60; every oth... -> 13, p14, p17, p20, p22, p26, p28, p35, p60; every oth
+       28, | ...14, p17, p20, p22, p26, p28, p35, p60; every other pa... -> 14, p17, p20, p22, p26, p28, p35, p60; every other pa
+       35, | ...17, p20, p22, p26, p28, p35, p60; every other paragra... -> 17, p20, p22, p26, p28, p35, p60; every other paragra
+        60 | ...20, p22, p26, p28, p35, p60; every other paragraph i... -> 20, p22, p26, p28, p35, p60; every other paragraph i
+         5 | ...ord for word as in draft 5d. The picture notes give... -> ord for word as in draft 5d. The picture notes give
+         5 | ...w a picture looks is in V5_LOOK.md, except in the c... -> w a picture looks is in V5_LOOK.md, except in the c
+        14 | ...yaml. Dates are written "14 March 2002"; the voice s... -> yaml. Dates are written 14 March two thousand two; the voice s
+      2002 | ...es are written "14 March 2002"; the voice says them as... -> es are written 14 March two thousand two; the voice says them as
+        14 | ...e fourteenth of March" (V14). Earlier drafts and the... -> e fourteenth of March (V14). Earlier drafts and the
+        96 | ...n drafts/ (PILOT_LESSONS 96).   In the three months... -> n drafts/ (PILOT_LESSONS 96).   In the three months
+     2026, | ...hree months to September 2026, SpaceX spent 19.6 billio... -> hree months to September twenty twenty-six, SpaceX spent 19.6 billio
+      19.6 | ...ember 2026, SpaceX spent 19.6 billion dollars building... -> ember twenty twenty-six, SpaceX spent 19.6 billion dollars building
+      14.6 | .... That was more than its 14.6 billion dollars of sales... -> . That was more than its 14.6 billion dollars of sales
+     2006, | ...ere else.  Back in March 2006, on a Pacific atoll, its... -> ere else.  Back in March two thousand six, on a Pacific atoll, its
+        30 | ...rocket had failed about 30 seconds after lift-off.... -> rocket had failed about 30 seconds after lift-off.
+      NASA | ...lings, with records from NASA and from the FAA, the US... -> lings, with records from NASA and from the FAA, the US
+       FAA | ...s from NASA and from the FAA, the US launch regulator... -> s from NASA and from the FAA, the US launch regulator
+        US | ...SA and from the FAA, the US launch regulator, let us... -> SA and from the FAA, the US launch regulator, let us
+        AI | ...ore than a third and the AI business about half. The... -> ore than a third and the AI business about half. The
+        14 | ...buy old missiles. So on 14 March 2002, he founded h... -> buy old missiles. So on 14 March two thousand two, he founded h
+     2002, | ...missiles. So on 14 March 2002, he founded his own rocke... -> missiles. So on 14 March two thousand two, he founded his own rocke
+        US | ...years later, he told the US Senate that some of his... -> years later, he told the US Senate that some of his
+      NASA | ...small one".  Before any NASA money, there was private... -> small one.  Before any NASA money, there was private
+     2002, | ...it Musk's own. In August 2002, SpaceX told the SEC, the... -> it Musk's own. In August two thousand two, SpaceX told the SEC, the
+       SEC | ...st 2002, SpaceX told the SEC, the US markets regulato... -> st two thousand two, SpaceX told the SEC, the US markets regulato
+        US | ...SpaceX told the SEC, the US markets regulator, that... -> SpaceX told the SEC, the US markets regulator, that
+        1, | ...first rocket was Falcon 1, the one that failed in M... -> first rocket was Falcon 1, the one that failed in M
+      2006 | ...one that failed in March 2006. The FAA thought a fuel... -> one that failed in March two thousand six. The FAA thought a fuel
+       FAA | ...ailed in March 2006. The FAA thought a fuel leak had... -> ailed in March two thousand six. The FAA thought a fuel leak had
+        18 | ...k".  Later that year, on 18 August, NASA signed an a... -> k.  Later that year, on 18 August, NASA signed an a
+      NASA | ...that year, on 18 August, NASA signed an agreement with... -> that year, on 18 August, NASA signed an agreement with
+       278 | ...eement with SpaceX worth 278 million dollars. This wa... -> eement with SpaceX worth 278 million dollars. This wa
+      NASA | ...nto orbit. From then on, NASA's money would help pay f... -> nto orbit. From then on, NASA's money would help pay f
+      NASA | ...SpaceX's next rockets.  NASA paid as each agreed mile... -> SpaceX's next rockets.  NASA paid as each agreed mile
+      NASA | ...s own part of the cost.  NASA later added more to the... -> s own part of the cost.  NASA later added more to the
+      NASA | ...president, later told a NASA interviewer that her har... -> president, later told a NASA interviewer that her har
+     2007, | .... A second try, in March 2007, climbed to about 300 kil... -> . A second try, in March two thousand seven, climbed to about 300 kil
+       300 | ...h 2007, climbed to about 300 kilometres but still mis... -> h two thousand seven, climbed to about 300 kilometres but still mis
+     2008, | ...rbit. A third, in August 2008, failed too. Musk wrote t... -> rbit. A third, in August two thousand eight, failed too. Musk wrote t
+       100 | ...mate, Musk had put about 100 million dollars of his o... -> mate, Musk had put about 100 million dollars of his o
+         1 | ...s of his own into Falcon 1. Another failure, he tol... -> s of his own into Falcon 1. Another failure, he tol
+       CBS | ...old the American network CBS six years later, "would... -> old the American network CBS six years later, would
+        28 | ...relief than joy when, on 28 September 2008, Falcon 1... -> relief than joy when, on 28 September two thousand eight, Falcon 1
+     2008, | ...oy when, on 28 September 2008, Falcon 1 reached orbit.... -> oy when, on 28 September two thousand eight, Falcon 1 reached orbit.
+         1 | ...8 September 2008, Falcon 1 reached orbit.  Accordin... -> 8 September two thousand eight, Falcon 1 reached orbit.  Accordin
+       FAA | ...orbit.  According to the FAA, it was the first succes... -> orbit.  According to the FAA, it was the first succes
+      NASA | ...only a few months later, NASA offered some.  On 23 Dec... -> only a few months later, NASA offered some.  On 23 Dec
+        23 | ..., NASA offered some.  On 23 December 2008, NASA gave... -> , NASA offered some.  On 23 December two thousand eight, NASA gave
+     2008, | ...ed some.  On 23 December 2008, NASA gave SpaceX a contr... -> ed some.  On 23 December two thousand eight, NASA gave SpaceX a contr
+      NASA | ...e.  On 23 December 2008, NASA gave SpaceX a contract w... -> e.  On 23 December two thousand eight, NASA gave SpaceX a contract w
+       1.6 | ...SpaceX a contract worth 1.6 billion dollars for 12 c... -> SpaceX a contract worth 1.6 billion dollars for 12 c
+        12 | ...1.6 billion dollars for 12 cargo flights to the spa... -> 1.6 billion dollars for 12 cargo flights to the spa
+       CBS | ...capsule. Musk later told CBS that when NASA called wi... -> capsule. Musk later told CBS that when NASA called wi
+      NASA | ...later told CBS that when NASA called with the news, he... -> later told CBS that when NASA called with the news, he
+         9 | ...elped pay for the Falcon 9 rocket and the Dragon ca... -> elped pay for the Falcon 9 rocket and the Dragon ca
+     2015, | ...cargo back.  In December 2015, six months after losing... -> cargo back.  In December twenty fifteen, six months after losing
+      NASA | ...osing a cargo flight for NASA, SpaceX did something it... -> osing a cargo flight for NASA, SpaceX did something it
+     2017, | ...ds can be used again. By 2017, SpaceX was routinely reu... -> ds can be used again. By twenty seventeen, SpaceX was routinely reu
+         9 | ...routinely reusing Falcon 9's first stage, which it... -> routinely reusing Falcon 9's first stage, which it
+     2026, | ...own sharply. As of March 2026, one had been reflown 34... -> own sharply. As of March twenty twenty-six, one had been reflown 34
+        34 | ...26, one had been reflown 34 times.   A rocket that c... -> 26, one had been reflown 34 times.   A rocket that c
+     2015, | ...o carry. Back in January 2015, Musk had told an audienc... -> o carry. Back in January twenty fifteen, Musk had told an audienc
+     2019, | ...ty on Mars". Starting in 2019, SpaceX launched cargo of... -> ty on Mars. Starting in twenty nineteen, SpaceX launched cargo of
+      2020 | ...omers was switched on in 2020. Within three years of t... -> omers was switched on in twenty twenty. Within three years of t
+        US | ...version, Starshield, for US national security.  Sale... -> version, Starshield, for US national security.  Sale
+       3.9 | ...ipled in two years, from 3.9 billion dollars in 2023... -> ipled in two years, from 3.9 billion dollars in twenty twenty-three
+      2023 | ...m 3.9 billion dollars in 2023 to 11.4 billion in 2025.... -> m 3.9 billion dollars in twenty twenty-three to 11.4 billion in twenty twenty-five.
+      11.4 | ...llion dollars in 2023 to 11.4 billion in 2025.  After... -> llion dollars in twenty twenty-three to 11.4 billion in twenty twenty-five.  After
+      2025 | ...2023 to 11.4 billion in 2025.  After paying its own r... -> twenty twenty-three to 11.4 billion in twenty twenty-five.  After paying its own r
+       4.4 | ...as left with a profit of 4.4 billion dollars. That pr... -> as left with a profit of 4.4 billion dollars. That pr
+     2023, | ...st full flight, in April 2023, it tumbled and had to be... -> st full flight, in April twenty twenty-three, it tumbled and had to be
+         3 | ...t-generation rocket cost 3 billion dollars in 2025,... -> t-generation rocket cost 3 billion dollars in twenty twenty-five,
+     2025, | ...ost 3 billion dollars in 2025, close to three quarters... -> ost 3 billion dollars in twenty twenty-five, close to three quarters
+     2025, | ...a rocket company. But by 2025, on our reading of the fi... -> a rocket company. But by twenty twenty-five, on our reading of the fi
+     2026, | ...g money.   Then, in June 2026, SpaceX published its pro... -> g money.   Then, in June twenty twenty-six, SpaceX published its pro
+        AI | ...was the third business, AI.  Months earlier, on 2 F... -> was the third business, AI.  Months earlier, on 2 F
+         2 | ...AI.  Months earlier, on 2 February 2026, SpaceX ha... -> AI.  Months earlier, on 2 February twenty twenty-six, SpaceX ha
+     2026, | ...s earlier, on 2 February 2026, SpaceX had bought xAI, a... -> s earlier, on 2 February twenty twenty-six, SpaceX had bought xAI, a
+        34 | ...eX's sales grew by about 34 percent a year from 2023... -> eX's sales grew by about 34 percent a year from twenty twenty-three
+      2023 | ...t 34 percent a year from 2023 to 2025. You might take... -> t 34 percent a year from twenty twenty-three to twenty twenty-five. You might take
+      2025 | ...cent a year from 2023 to 2025. You might take that for... -> cent a year from twenty twenty-three to twenty twenty-five. You might take that for
+     2025, | ...healthy company. But in 2025, running the business cos... -> healthy company. But in twenty twenty-five, running the business cos
+       4.9 | ...its costs came to about 4.9 billion dollars more tha... -> its costs came to about 4.9 billion dollars more tha
+        AI | ...t of the trouble was the AI business. Ads on X broug... -> t of the trouble was the AI business. Ads on X broug
+        AI | ...s and access to its Grok AI models. Still, it lost 6... -> s and access to its Grok AI models. Still, it lost 6
+       6.4 | ...I models. Still, it lost 6.4 billion dollars on its o... -> I models. Still, it lost 6.4 billion dollars on its o
+     2015, | ...hat same Seattle talk of 2015, Musk had also said, "We... -> hat same Seattle talk of twenty fifteen, Musk had also said, We
+        15 | ...When the sale closed on 15 June 2026, about 85.7 bi... -> When the sale closed on 15 June twenty twenty-six, about 85.7 bi
+     2026, | ...e sale closed on 15 June 2026, about 85.7 billion dolla... -> e sale closed on 15 June twenty twenty-six, about 85.7 billion dolla
+      85.7 | ...d on 15 June 2026, about 85.7 billion dollars of new c... -> d on 15 June twenty twenty-six, about 85.7 billion dollars of new c
+       4.6 | ...er costs. That was about 4.6 years of sales, at its 2... -> er costs. That was about 4.6 years of sales, at its 2
+      2025 | ...6 years of sales, at its 2025 pace.  Growth is what th... -> 6 years of sales, at its twenty twenty-five pace.  Growth is what th
+        AI | ...r. First on its list was AI computing, then launch a... -> r. First on its list was AI computing, then launch a
+        25 | ...borrow. Investors bought 25 billion dollars of its b... -> borrow. Investors bought 25 billion dollars of its b
+     2026, | ...loan. By the end of June 2026, SpaceX had a pile of abo... -> loan. By the end of June twenty twenty-six, SpaceX had a pile of abo
+       100 | ...aceX had a pile of about 100 billion dollars, most of... -> aceX had a pile of about 100 billion dollars, most of
+      2026 | ...in the third quarter of 2026 were about 2.6 times wha... -> in the third quarter of twenty twenty-six were about 2.6 times wha
+       2.6 | ...arter of 2026 were about 2.6 times what they had been... -> arter of twenty twenty-six were about 2.6 times what they had been
+        75 | ...en a year earlier. About 75 percent of that jump cam... -> en a year earlier. About 75 percent of that jump cam
+        AI | ...t of that jump came from AI.  SpaceX gives three mai... -> t of that jump came from AI.  SpaceX gives three mai
+        AI | ...to customers such as the AI firm Anthropic. More peo... -> to customers such as the AI firm Anthropic. More peo
+        AI | ...k. Cursor helped too, an AI coding company it bought... -> k. Cursor helped too, an AI coding company it bought
+      2026 | ...pany it bought in August 2026. Anthropic alone agreed... -> pany it bought in August twenty twenty-six. Anthropic alone agreed
+      1.25 | ...opic alone agreed to pay 1.25 billion dollars a month.... -> opic alone agreed to pay 1.25 billion dollars a month.
+        15 | ...ear, that would be about 15 billion, though after th... -> ear, that would be about 15 billion, though after th
+      2026 | ...the first nine months of 2026. Starlink's profit was b... -> the first nine months of twenty twenty-six. Starlink's profit was b
+        AI | ...osses of the rockets and AI put together, which left... -> osses of the rockets and AI put together, which left
+       705 | ...mall operating profit of 705 million dollars, before... -> mall operating profit of 705 million dollars, before
+        AI | ...ike data centres full of AI computers, rockets and l... -> ike data centres full of AI computers, rockets and l
+      19.6 | ...rter alone, SpaceX spent 19.6 billion dollars on build... -> rter alone, SpaceX spent 19.6 billion dollars on build
+       9.6 | ...ts operations brought in 9.6 billion dollars of cash,... -> ts operations brought in 9.6 billion dollars of cash,
+        10 | ...hmetic, SpaceX was about 10 billion dollars short.... -> hmetic, SpaceX was about 10 billion dollars short.
+        AI | ...lls. For every dollar of AI sales that quarter, Spac... -> lls. For every dollar of AI sales that quarter, Spac
+         2 | ...rter, SpaceX spent about 2 dollars and 18 cents bui... -> rter, SpaceX spent about 2 dollars and 18 cents bui
+        18 | ...pent about 2 dollars and 18 cents building for AI. F... -> pent about 2 dollars and 18 cents building for AI. F
+        AI | ...nd 18 cents building for AI. For the rockets it was... -> nd 18 cents building for AI. For the rockets it was
+        91 | ...the rockets it was about 91 cents, and for Starlink... -> the rockets it was about 91 cents, and for Starlink
+        29 | ...for Starlink only about 29 cents. AI took most of t... -> for Starlink only about 29 cents. AI took most of t
+        AI | ...ink only about 29 cents. AI took most of the buildin... -> ink only about 29 cents. AI took most of the buildin
+     2026, | ...the first nine months of 2026, sales almost doubled fro... -> the first nine months of twenty twenty-six, sales almost doubled fro
+      27.1 | ...from a year earlier, to 27.1 billion dollars. Spendin... -> from a year earlier, to 27.1 billion dollars. Spendin
+     2025, | ...done yet. At the end of 2025, that came to 28.4 billio... -> done yet. At the end of twenty twenty-five, that came to 28.4 billio
+      28.4 | ...nd of 2025, that came to 28.4 billion dollars. Nine mo... -> nd of twenty twenty-five, that came to 28.4 billion dollars. Nine mo
+        63 | ...ine months later, it was 63 billion, and SpaceX expe... -> ine months later, it was 63 billion, and SpaceX expe
+     2026, | ...in the third quarter of 2026, carrying 26 Starlink sat... -> in the third quarter of twenty twenty-six, carrying 26 Starlink sat
+        26 | ...uarter of 2026, carrying 26 Starlink satellites of a... -> uarter of twenty twenty-six, carrying 26 Starlink satellites of a
+      2029 | ...irst launch targeted for 2029. Starlink, meanwhile, ge... -> irst launch targeted for twenty twenty-nine. Starlink, meanwhile, ge
+        AI | ...est bill, though, is for AI. Think of data centres f... -> est bill, though, is for AI. Think of data centres f
+       1.7 | ...ly tripled in a year, to 1.7 gigawatts by September 2... -> ly tripled in a year, to 1.7 gigawatts by September 2
+      2026 | ...7 gigawatts by September 2026. An investment vehicle l... -> 7 gigawatts by September twenty twenty-six. An investment vehicle l
+      51.3 | ...greed to buy up to about 51.3 billion dollars of AI eq... -> greed to buy up to about 51.3 billion dollars of AI eq
+        AI | ...51.3 billion dollars of AI equipment. SpaceX will r... -> 51.3 billion dollars of AI equipment. SpaceX will r
+      16.8 | ...e Texas put at more than 16.8 billion dollars. Musk ca... -> e Texas put at more than 16.8 billion dollars. Musk ca
+        AI | ...eed. The other is to put AI computers in orbit. In S... -> eed. The other is to put AI computers in orbit. In S
+        AI | ...in deploying our orbital AI compute satellites as ea... -> in deploying our orbital AI compute satellites as ea
+      2028 | ...e satellites as early as 2028".   There is good news i... -> e satellites as early as twenty twenty-eight.   There is good news i
+        AI | ...quarter on its own, the AI business made an operati... -> quarter on its own, the AI business made an operati
+        AI | ...A single customer of the AI business accounted for 3... -> A single customer of the AI business accounted for 3
+      34.5 | ...I business accounted for 34.5 percent of SpaceX's sale... -> I business accounted for 34.5 percent of SpaceX's sale
+        82 | ..., he would control about 82 percent of the sharehold... -> , he would control about 82 percent of the sharehold
+        35 | ...either. Launches fell to 35 in the third quarter of... -> either. Launches fell to 35 in the third quarter of
+     2026, | ...in the third quarter of 2026, from 44 a year earlier.... -> in the third quarter of twenty twenty-six, from 44 a year earlier.
+        44 | ...rd quarter of 2026, from 44 a year earlier. Starlink... -> rd quarter of twenty twenty-six, from 44 a year earlier. Starlink
+        20 | ...also runs. Word came on 20 October 2026, when Space... -> also runs. Word came on 20 October twenty twenty-six, when Space
+     2026, | ...Word came on 20 October 2026, when SpaceX said its boa... -> Word came on 20 October twenty twenty-six, when SpaceX said its boa
+         7 | ...Nothing came of it. On 7 December 2026, SpaceX sa... -> Nothing came of it. On 7 December twenty twenty-six, SpaceX sa
+     2026, | ...ame of it. On 7 December 2026, SpaceX said the two side... -> ame of it. On 7 December twenty twenty-six, SpaceX said the two side
+        AI | ...e money be split between AI, launch and satellites?... -> e money be split between AI, launch and satellites?
+      NASA | ...ate investors. Next came NASA, milestone by milestone... -> ate investors. Next came NASA, milestone by milestone
+     2026, | ...for Starlink. Since June 2026, the new money has come f... -> for Starlink. Since June twenty twenty-six, the new money has come f
+        AI | ...at it is building is for AI, and all that building n... -> at it is building is for AI, and all that building n
+        12 | ...is still shrinking.  On 12 June 2027, the lock-up o... -> is still shrinking.  On 12 June twenty twenty-seven, the lock-up o
+     2027, | ...l shrinking.  On 12 June 2027, the lock-up on Musk's ow... -> l shrinking.  On 12 June twenty twenty-seven, the lock-up on Musk's ow
+     2027, | ..., not to SpaceX.  During 2027, SpaceX also plans to clo... -> , not to SpaceX.  During twenty twenty-seven, SpaceX also plans to clo
+== quote_ground
+WARN  QUOTE-GROUND: c04 value 300 is not written in its own quote: "On March 20, Space Exploration Technologies (SpaceX) conducted the second launch"
+WARN  QUOTE-GROUND: c16 value 34 is not written in its own quote: "In December 2015, we achieved what many deemed impossible: landing a rocket laun"
+WARN  QUOTE-GROUND: c46 value 18,000,000,000 is not written in its own quote: "$6.0 billion aggregate principal amount of its 5.650% Senior Notes due 2033 (the"
+WARN  QUOTE-GROUND: c97 value 35 is not written in its own quote: "Grew our customer launch pipeline, including signing three additional NASA ISS C"
+WARN  QUOTE-GROUND: c141 value 1,250,000,000 is not written in its own quote: "in May 2026, we entered into Cloud Services Agreements with Anthropic PBC (“Anth"
+WARN  QUOTE-GROUND: quotation in scene p20.1 quote card is not word for word in any saved source: "SpaceX: "many deemed impossible"
+WARN  QUOTE-GROUND: quotation in scene p49.4 quote card is not word for word in any saved source: "Musk: "the most epic chip-building effort"
+QUOTE-GROUND: 0 FAIL, 7 WARN
+== fix_quotes
+NOTE FIX-QUOTES reviewed script = commit 82e9f59f
+FIX-QUOTES: PASS: 23 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+== tells
+sentences 193, words 2788, mean 14.4, sd 6.1, short(<=5) 12, long(>=25) 8
+questions: 8
+
+PHRASE HITS
+
+TRIPLETS
+    dollars building data centres, rockets and satellites.
+   Its own filings, with records from NASA and from the FAA,
+    new money was for deliveries, so it depended on flying again and again.
+   shipping firms, other businesses and governments,
+   in April 2023, it tumbled and had to be destroyed.
+   Add interest on its debt, tax and the rest, and its costs came to about 4.
+   and so did subscriptions, data deals and access to its Grok AI models.
+    on its list was AI computing, then launch and satellites.
+    of about 100 billion dollars, most of it cash and the rest lent to governments.
+    profit of 705 million dollars, before interest and tax.
+    centres full of AI computers, rockets and launch sites, and Starlink satellites.
+    of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for AI.
+   One is Terafab, a chip project with Tesla and Intel,
+   Next came NASA, milestone by milestone and later delivery by delivery.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   The milestone money helped pay for the Falcon 9 rocket and the Dragon capsule, and within a few years both were flying. | Dragon, by SpaceX's count, was the first commercial spacecraft to deliver cargo to the space stati
+   Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025. | After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars. | That profit alone was
+   After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars. | That profit alone was more than the rocket business brought in from all of its sales that year. | The satellites tha
+   That profit alone was more than the rocket business brought in from all of its sales that year. | The satellites that were meant to help pay for Mars could now pay for the rest of SpaceX. | Counting by weight, SpaceX say
+   That was about 4.6 years of sales, at its 2025 pace. | Growth is what the prospectus said the money was for. | First on its list was AI computing, then launch and satellites.
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+   Not every number is going up, either. Launches fell to 35 in the third quarter of 2026, from 44 a year earlier.
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['raising']: NASA later added more to the deal, but in the end SpaceX put...
+  ['flying']: Unlike the milestone payments, this new money was for delive...
+  ['dragon']: The milestone money helped pay for the Falcon 9 rocket and t...
+  ['internet']: Back in January 2015, Musk had told an audience in Seattle t...
+  ['while']: Profit also takes off the wear on equipment bought earlier, ...
+  ['cents']: For every dollar of AI sales that quarter, SpaceX spent abou...
+  ['starship']: One of the new orders is to land cargo on the Moon with Star...
+  ['operating']: Starlink's operating profit in the third quarter was about d...
+  ['customer']: A single customer of the AI business accounted for 34.5 perc...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.42  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 6  [flag >= 5]
+  spoken sentences over 25 words: 6  [ear rule: one breath; keep few]
+  distinct first words: 0.55  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors.
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 52 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  5 (1.8 per 1k words): , keeping, , using, , shipping, , running, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spacex spent billion dollars; so who has paid; who has paid for; has paid for spacex; which of the three; of the three pays; the three pays for; three pays for the; pays for the others; pay for spacex's next; to the space station; paying its own running; its own running costs; on our reading of; our reading of the
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars.
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+== fact_diff 5d to 6a
+# Fact diff: content/2026-12-17-spacex-filings-story/drafts/script_draft5d.md -> content/2026-12-17-spacex-filings-story/script.md
+
+0 fact mentions gone, 42 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **number** `1`: Its first rocket was Falcon 1, the one that failed in March 2006.
+- **number** `100 million`: By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1.
+- **number** `2015` x2: In December 2015, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible.
+- **number** `2023`: Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025.
+- **date** `April 2023`: On its first full flight, in April 2023, it tumbled and had to be destroyed.
+- **date** `January 2015`: Back in January 2015, Musk had told an audience in Seattle that internet satellites could "help fund a city on Mars".
+- **quote** `For my part, I will never give up and I mean never`: Musk wrote to his staff that same day, "For my part, I will never give up and I mean never".
+- **quote** `I love you guys`: He just blurted out, "I love you guys".
+- **quote** `We won't take SpaceX public for quite a long time`: In that same Seattle talk of 2015, Musk had also said, "We won't take SpaceX public for quite a long time", and not before regular flights to Mars.
+- **quote** `come hell or high water, we are going to make this work`: The morning after, Musk's statement said that "come hell or high water, we are going to make this work".
+- **quote** `couldn't even hold the phone`: Musk later told CBS that when NASA called with the news, he "couldn't even hold the phone".
+- **quote** `help fund a city on Mars`: Back in January 2015, Musk had told an audience in Seattle that internet satellites could "help fund a city on Mars".
+- **quote** `thought at first that it had exploded`: He told reporters he had "thought at first that it had exploded".
+- **quote** `turn a large fortune into a small one`: Two years later, he told the US Senate that some of his friends thought the real goal was to "turn a large fortune into a small one".
+- **quote** `would have been absolutely game over`: Another failure, he told the American network CBS six years later, "would have been absolutely game over".
+- **name** `American`: Another failure, he told the American network CBS six years later, "would have been absolutely game over".
+- **name** `April`: On its first full flight, in April 2023, it tumbled and had to be destroyed.
+- **name** `CBS` x2: Another failure, he told the American network CBS six years later, "would have been absolutely game over".
+- **name** `Falcon`: Its first rocket was Falcon 1, the one that failed in March 2006.
+- **name** `January`: Back in January 2015, Musk had told an audience in Seattle that internet satellites could "help fund a city on Mars".
+- **name** `Mars` x5: SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars.
+- **name** `Musk` x4: Before any NASA money, there was private money, some of it Musk's own.
+- **name** `NASA` x2: Its own filings, with records from NASA and from the FAA, the US launch regulator, let us follow the money.
+- **name** `Russia`: American rockets cost too much, he later said, and he went to Russia to try to buy old missiles.
+- **name** `Seattle` x2: Back in January 2015, Musk had told an audience in Seattle that internet satellites could "help fund a city on Mars".
+- **name** `SpaceX` x2: In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.
+- **name** `US Senate`: Two years later, he told the US Senate that some of his friends thought the real goal was to "turn a large fortune into a small one".
+- **absolute** `first`: Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.
+- **absolute** `never` x2: Musk wrote to his staff that same day, "For my part, I will never give up and I mean never".
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added:   - "All the while, the pile was shrinking." <- c82 (ours: (c80 + c81) - (c78 + c79), = -10154000000)
+- removed:   - "All the while, the pile was shrinking." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "American rockets cost too much, he later said, and he went to Russia to try to buy old missiles." <- c228 (CBS News, Sunday Morning, extended transcript of Jeffrey Kluger's interview with Elon Mu
+- added:   - "Another failure, he told the American network CBS six years later, "would have been absolutely game over"." <- c207 (CBS News, 60 Minutes, "Fast Cars and Rocket Ships" (Scott Pelley), aired 30 Ma
+- added:   - "As for Mars, the prospectus says that taking people there is still at an early stage." <- SpaceX 424B4 (11 Jun 2026), Risk Factors, saved file lines 2829-2831: "transport humans and cargo to the 
+- added:   - "Back in January 2015, Musk had told an audience in Seattle that internet satellites could "help fund a city on Mars"." <- c216 (GeekWire, transcript of Elon Musk's talk in Seattle on 16 Jan 2015,
+- removed:   - "Before any NASA money, there was private money, some of it Musk's own." <- c123 (NASA, NASA/SP-2014-617 (2014), chapter 5, Financial Milestones: "In addition to his own resources, Musk was able t
+- added:   - "Before any NASA money, there was private money, some of it Musk's own." <- c203 (NASA, NASA/SP-2014-617 (2014), chapter 5, page 50: "Musk founded SpaceX in 2002 using his know-how and capital fro
+- added:   - "But the bang was a sonic boom, and the rocket was still standing." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's first rocket landing", transcript of h: "I actually thought at firs
+- added:   - "By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1." <- c230 (Spaceflight Now, Stephen Clark, "Sweet success at last for Falcon 1 rocket", 28 Sep 2008 (: "Musk e
+- added:   - "Eleven years on, the plan had changed." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "He just blurted out, "I love you guys"." <- c208 (CBS News, 60 Minutes, "Fast Cars and Rocket Ships" (Scott Pelley), aired 30 Mar 2014, the : "I couldn't even hold the phone, I just blurted out, 
+- added:   - "He told reporters he had "thought at first that it had exploded"." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's first rocket landing", transcript of h: "I actually thought at firs
+- removed:   - "Here was the part of SpaceX that could pay for the rest." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "In December 2015, SpaceX did something it says many had deemed impossible." <- c16 (SpaceX 424B4, Prospectus Summary, Our Unparalleled Launch Capabilities: "In December 2015, we achieved what man
+- added:   - "In December 2015, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible." <- c16 (SpaceX 424B4, Prospectus Summary, Our Unparalleled Launch Capa
+- added:   - "In that same Seattle talk of 2015, Musk had also said, "We won't take SpaceX public for quite a long time", and not before regular flights to Mars." <- c211 (GeekWire, transcript of Elon Musk's t
+- added:   - "Musk had run outside to watch." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's first rocket landing", transcript of h: "I actually thought at first that it had exploded")
+- added:   - "Musk later told CBS that when NASA called with the news, he "couldn't even hold the phone"." <- c208 (CBS News, 60 Minutes, "Fast Cars and Rocket Ships" (Scott Pelley), aired 30 Mar 2014, the : "
+- added:   - "Musk said he felt much more relief than joy when, on 28 September 2008, Falcon 1 reached orbit." <- c06 (NASA, "Commercial Orbital Transportation Services - A New Era in Spaceflight", NASA/SP-201
+- added:   - "Musk wrote to his staff that same day, "For my part, I will never give up and I mean never"." <- c209 (Elon Musk, note to SpaceX staff after Falcon 1 flight 3, 2 Aug 2008, forwarded in full to : 
+- removed:   - "On 28 September 2008, Falcon 1 reached orbit." <- c06 (NASA, "Commercial Orbital Transportation Services - A New Era in Spaceflight", NASA/SP-201: "After three failed attempts to reach orbit, the
+- added:   - "On its first full flight, in April 2023, it tumbled and had to be destroyed." <- c233 (SpaceX, mission page "Starship Flight Test", 20 Apr 2023: "The vehicle experienced multiple engines out duri
+- removed:   - "On our reading of the figures, that new money is paying the difference." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "On our reading of the figures, that new money is paying the difference." <- our reading of c38 (share sale proceeds), c45 (bonds), c122 (building less the business's own cash, = 9962000000) and c
+- added:   - "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or SpaceX." <- c01 (Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026,
+- removed:   - "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder." <- c01 (Space Exploration Technologies Corp.,
+- added:   - "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars." <- c228 (CBS News, Sunday Morning, extended transcript of Jeffrey Kluger's interview with Elon Musk: "So in 2001 an
+- added:   - "The FAA thought a fuel leak had caused it." <- c03 (US Federal Aviation Administration, Office of Commercial Space Transportation, Second Quar: "On March 25, the Falcon 1 vehicle, developed and o
+- removed:   - "The FAA thought that first failure had been caused by a fuel leak." <- c03 (US Federal Aviation Administration, Office of Commercial Space Transportation, Second Quar: "On March 25, the Falcon 1 
+- added:   - "The morning after, Musk's statement said that "come hell or high water, we are going to make this work"." <- c210 (Elon Musk, statement on the first Falcon 1 launch, 25 Mar 2006, posted in full o
+- added:   - "The satellites that were meant to help pay for Mars could now pay for the rest of SpaceX." <- c216 (GeekWire, transcript of Elon Musk's talk in Seattle on 16 Jan 2015, made from an audience : "Th
+- added:   - "This time, it worked." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Two years later, he told the US Senate that some of his friends thought the real goal was to "turn a large fortune into a small one"." <- c218 (US Senate Commerce Committee, hearing Space Shuttle
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "Musk had run outside to watch." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's fi`
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "He told reporters he had "thought at first that it had exploded"." <- c213 (Spaceflight Now, "Q`
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "But the bang was a sonic boom, and the rocket was still standing." <- c213 (Spaceflight Now, "Q`
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- SCENES.yaml:p26.2.1 "The part that could pay for the rest": holds the deleted words "could pay for"
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
