@@ -521,6 +521,7 @@ def scene_video(v):
     return (v / 'visuals/SCENES.yaml').exists()
 
 
+SCENE_EVENTS_UNMEASURED = 'event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at'
 UNMEASURED = 'chart completeness (CHART-COMPLETE), text over text (CARD-OVERLAP), event pictures in the right place (SCENE-EVENTS), stamps over other boxes (OVERLAP) and drawn frames at the edge (BORDER)'
 
 
@@ -867,15 +868,26 @@ def check_frame_variety(v, add):
     scene = scene_video(v)
     if not ((v / 'visuals/spec.py').exists() or scene) or not (r17_video(v) or (v / 'visuals/panels.py').exists()): return
     here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here))
+    import scene_plan
     if (here / 'variety_check.py').exists():
         try:
             import variety_check
             fails, lines = variety_check.run(v)
             for l in lines:
                 if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:220])
-            if not fails: add('PASS', 'VARIETY: no layout over twice in a row, none over a quarter of the video')
+            if not fails: add('PASS', 'VARIETY: no layout over twice in a row, none over a quarter of the video' if not (scene and scene_plan.filmed(v)) else 'VARIETY: scene video: no layout limit; movement gentle (R18c)')
         except Exception as e: add('FAIL' if scene else 'WARN', f'VARIETY: could not run variety_check.py ({type(e).__name__}: {str(e)[:80]})')
-    if scene:      # the checks below read spec.py and charts.py, which this film is not built from
+    if scene and scene_plan.filmed(v):      # the scene versions read the built page and the scene file (scene_drawn.py)
+        try:
+            import scene_drawn
+            for label, fails, warns, info in scene_drawn.run(v):
+                for f in fails[:6]: add('FAIL', f[:230])
+                if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/scene_drawn.py content/{v.name}')
+                if warns: add('WARN', f'{len(warns)} finding(s), first: {warns[0][:180]}')
+                if not fails: add('PASS', info[:200])
+        except Exception as e: add('FAIL', f'CHART-COMPLETE: scene_drawn.py could not run ({type(e).__name__}: {str(e)[:100]})')
+        add('FAIL', f'SCENE-UNMEASURED: {SCENE_EVENTS_UNMEASURED}, so nothing was measured (only Albert may drop it)')
+    elif scene:      # the checks below read spec.py and charts.py, which this film is not built from
         add('FAIL', f'SCENE-UNMEASURED: {UNMEASURED} read spec.py, not visuals/SCENES.yaml, so nothing was measured (only Albert may drop them)')
     for mod, label, ok_msg in (('chart_complete', 'CHART-COMPLETE', 'every bar and label of every chart is fully drawn and on screen 0.3 s before the scene cuts'),
                                ('card_overlap', 'CARD-OVERLAP', 'no text line prints over another or runs past its card (charts and panels)')):      # PILOT_LESSONS 130 (pictures review r13)

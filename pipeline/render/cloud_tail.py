@@ -95,6 +95,9 @@ def gather(video, work, hook_wav, body_wav, commit):
 
     def add(f, **kv):
         f = pathlib.Path(f); s = sha256(f); files[s] = f; return dict(kv, sha=s, ext=f.suffix)
+    import pace_probe
+    try: scene_files, built_files = pace_probe.scene_inputs(video, work)      # a scene video's limits are read from these: the job gets them or nothing is launched
+    except pace_probe.NotJudged as e: raise NotReady(f'the job could not judge this scene video: {e}')
     rows = []
     for c in plan:
         f = work / 'chunks' / f"{c['key']}.mp4"
@@ -102,13 +105,24 @@ def gather(video, work, hook_wav, body_wav, commit):
         rows.append(add(f, **c, checked=bool(media_safe.stamped(f))))
     hook = add(work / 'hook_v.mp4')
     voice = [add(pack_voice(w, work / '_tail'), wav_sha=sha256(w)) for w in (hook_wav, body_wav)]
-    text = {n: (video / n).read_text() for n in DATA_FILES if (video / n).exists()}
+    text = {n: (video / n).read_text() for n in (*DATA_FILES, *scene_files) if (video / n).exists()}
+    built = {n: (work / n).read_text() for n in built_files if n != 'page.html'}      # page.html travels as spec['page']
+    limits = [built, _git('rev-parse', f'{commit}:channel/imagery_targets.json').stdout.strip()] if scene_files else []      # in the key: a new limit or page is a new job
     tree = _git('rev-parse', f'{commit}:pipeline').stdout.strip()
     if not tree: raise NotReady(f'commit {commit[:12]} has no pipeline/ here.')
-    key = paidjob.key_of(TAIL_VERSION, tree, video.name, [(c['key'], c['n'], c['sha']) for c in rows], hook['sha'], [v['wav_sha'] for v in voice], (work / 'page.html').read_bytes(), text)
-    spec = dict(key=key, video=video.name, commit=commit, chunks=rows, hook=hook, voice=voice, files=text, page=(work / 'page.html').read_text(), pins=C.job_pins(), apt_preferences=C.apt_preferences())
+    key = paidjob.key_of(TAIL_VERSION, tree, video.name, [(c['key'], c['n'], c['sha']) for c in rows], hook['sha'], [v['wav_sha'] for v in voice], (work / 'page.html').read_bytes(), text, *limits)
+    spec = dict(key=key, video=video.name, commit=commit, chunks=rows, hook=hook, voice=voice, files=text, work=built, page=(work / 'page.html').read_text(), pins=C.job_pins(), apt_preferences=C.apt_preferences())
     frames = sum(c['n'] for c in plan)
     return spec, files, frames / chunks.FPS
+
+
+def unpack(spec, video, work):
+    """the text inputs of a spec into the job's video folder and WORK"""
+    for name, text in spec['files'].items():
+        (video / name).parent.mkdir(parents=True, exist_ok=True); (video / name).write_text(text)
+    work.mkdir(parents=True, exist_ok=True)
+    for name, text in spec.get('work', {}).items(): (work / name).write_text(text)
+    (work / 'page.html').write_text(spec['page'])
 
 
 # ---------- the hub ----------
@@ -339,9 +353,7 @@ def job(folder):
 
     def get(path): return pathlib.Path(retry(path, lambda: api.hf_hub_download(repo, path, repo_type='dataset', local_dir=str(W / 'dl'))))
     video = W / 'video' / spec['video']; work = W / 'work'; (work / 'chunks').mkdir(parents=True, exist_ok=True)
-    for name, text in spec['files'].items():
-        (video / name).parent.mkdir(parents=True, exist_ok=True); (video / name).write_text(text)
-    (work / 'page.html').write_text(spec['page'])
+    unpack(spec, video, work)
 
     def place_file(item, dst):
         f = get(item['path'])
