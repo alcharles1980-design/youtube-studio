@@ -115,7 +115,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] P29 -> every picture shows what that phrase names; no loosely related metaphor; motion never stands in for it (added 28 Dec 2026)
 - [ ] P30 -> headline stays, text tied to every picture, soft transitions, NVIDIA v2 reference (no check)
 - [ ] P31 -> hands, papers, tools and vehicles whole and unbent, each looked at full size (no check)
-- [ ] P32 -> no ILLUSTRATION label on pictures; one line at the end (no check)
+- [ ] P32 -> no ILLUSTRATION label on the drawn page (the credit stays in the data); one line at the end (no check)
   (P23); no placeholder or colour change on a number card (P25); real people from the approved reference drawings (P24)
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)
 - [ ] V15 -> not flat: `monotony_gate.py` read section by section, his ear decides (no check)
