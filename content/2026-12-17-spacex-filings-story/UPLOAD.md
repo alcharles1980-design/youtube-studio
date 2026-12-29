@@ -1,8 +1,9 @@
 # Upload package: How SpaceX Makes Money in 2026
 
-Draft of 28 Dec 2026 for v5 (script draft 5d). Pair 1 leads because Albert said "I like masks profit engine" (28 Dec 2026 03:35 ET); that is a preference, not an approval. The first full cut was made and sent to him on 28 Dec 2026 (22:06 ET).
+Draft of 29 Dec 2026 for v6 (script draft 6c). Nothing here is approved, and nothing is on YouTube. Pair 1 leads because Albert said "I like masks profit engine" (28 Dec 2026 03:35 ET); that is a preference, not an approval. Titles and thumbnails are the same as for v5; v6 still keeps their promise (packaging.md section 3).
 
-File: renders/full-v5-upload-1080p.mp4 on Hugging Face (media.json; sha256 starts b67b0126d81f) (1920x1080, 30 fps, 15:37, 384 MB, final check 28 Dec 2026: 0 faults)
+File: renders/full-v6-upload-1080p.mp4 on Hugging Face, in videos/2026-12-17-spacex-filings-story/ (length 17:17); 1920x1080, 30 fps, 384,283,509 bytes (384 MB); final check 29 Dec 2026: 0 faults
+sha256: 7c302bdd23b5f7fb95fa90e4e75151a0c42f4f23e1c446b14e94b41a8887cbb8 (media.json holds the same). Do not upload full-v5: it is the older film.
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
 Altered or synthetic content label (YouTube Studio): **Yes**. Tick YouTube's "altered or synthetic content" box: this video has realistic AI-generated scenes or clips.
 Why: Yes: the film shows many realistic AI-made scenes of places and events (for example smoke rising from a Pacific atoll after a rocket failure) that are not real footage, and AI-made painted portraits of real people (Elon Musk, Gwynne Shotwell); the narrator is a synthetic voice. channel/POLICY.md 'AI labels' (disclosure when altered or synthetic content looks realistic) and RULES R18i. The paintings and the voice alone might not need it; the realistic scenes do, and in doubt we disclose.
@@ -11,9 +12,10 @@ Category: Education. Audience: not made for kids. Paid promotion: none.
 ## Before upload
 - Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE), after his words above. His approval of the package is still to come.
 - If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
-- Chapter times: checked 28 Dec 2026 against the voice timings of the finished film; all nine are within a second.
-- Dated facts read again on upload day against their sources: 75 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results). After new results, "in 2026" in title A must be looked at again.
+- Chapter times: from the v6 voice timings (29 Dec 2026); all eight after 0:00 also checked against frames of the phone copy: each chapter title is on screen within a second of its time.
+- Dated facts read again on upload day against their sources: 76 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results). After new results, "in 2026" in title A must be looked at again.
 - Voice statement: "The narration is a synthetic (AI-made) voice." Do not write "copies no real person" until Albert has answered `channel/RIGHTS.md` question 1.
+- The film is 17:17. Our pages give 12-16 minutes (saved decision) or 11-17: Albert has not settled it.
 - Rights rows: rows 17 and 18 of `channel/RIGHTS.md` (painted portraits of living people; the picture model Z-Image-Turbo) are proposals of 28 Dec 2026, awaiting Albert.
 
 ## Title
@@ -23,21 +25,23 @@ Spares: SpaceX: 3 Failed Launches to a $63 Billion Backlog | SpaceX Builds $2.18
 
 ## Description (copy everything between the lines)
 ---
-How does SpaceX make money, and who has paid for what it builds? Rockets, Starlink and AI, explained from its own filings and NASA and FAA records.
+How does SpaceX make money, and who has paid for what it builds? Rockets, Starlink and AI, explained from its own filings, NASA and FAA records, and Elon Musk's own words.
 From three failed Falcon 1 launches to Starlink's profit and the June 2026 SpaceX IPO, this follows the money behind Elon Musk's company, step by step.
 
-The numbers come from SpaceX's prospectus and quarterly reports, NASA's own history of its deal with SpaceX, and FAA launch reports. Along the way: how NASA paid milestone by milestone, why a rocket that lands can fly again, which of the three businesses paid its own running costs in the first nine months of 2026, how much of the building money went to AI, and what the filings say could go wrong.
+The founder's story, in his own dated words: a greenhouse for Mars, three failed rockets ("I will never give up and I mean never"), about $100 million of his own money by his own estimate, and a fourth launch whose failure "would have been absolutely game over". Then the turning points: the NASA contract of December 2008, the first landing in December 2015, Starlink, the share sale, and the Starship flight of December 2026 whose two halves were both caught at the launch tower.
+
+Most of the numbers come from SpaceX's prospectus and quarterly reports, NASA's own history of its deal with SpaceX, and FAA launch reports. Along the way: how NASA paid milestone by milestone, which of the three businesses paid its own running costs in the first nine months of 2026, how much of the building money went to AI, and what the filings say could go wrong.
 
 Chapters
 0:00 Who pays for SpaceX?
-1:05 Paid step by step: NASA and Falcon 1
-3:05 Falcon 9, Dragon and a rocket that lands
-4:17 Starlink: the dish pays
-6:06 xAI and the 2026 share sale (IPO)
-7:50 Where is the money going? The 2026 figures
-10:29 What SpaceX is building: Starship and AI
-12:34 Good news, then what could go wrong
-14:14 So who has paid for SpaceX?
+1:03 Elon Musk, NASA and four Falcon 1 launches
+3:46 Falcon 9, Dragon and a rocket that lands
+5:17 Starlink: the dish pays
+7:16 xAI and the 2026 share sale (IPO)
+9:11 Where is the money going? The 2026 figures
+11:50 What SpaceX is building: Starship and AI
+14:07 Good news, then what could go wrong
+15:47 So who has paid for SpaceX?
 
 Sources
 - SpaceX prospectus (Form 424B4), June 2026
@@ -48,22 +52,30 @@ Sources
 - NASA, "Commercial Orbital Transportation Services: A New Era in Spaceflight" (SP-2014-617)
 - US Federal Aviation Administration launch reports, 2006 to 2008
 - US Congress, joint House and Senate hearing, July 2003 (Musk investing his own money in a space venture)
+- US Senate Commerce Committee hearing, 5 May 2004 (S. Hrg. 108-1001), statement of Elon Musk
+- Elon Musk, statement after the first Falcon 1 launch, 25 March 2006 (on Kimbal Musk's blog)
+- Elon Musk, note to SpaceX staff, 2 August 2008 (as forwarded to the AMSAT-BB mailing list)
+- CBS News: 60 Minutes, 30 March 2014, and Sunday Morning, extended interview transcript, 21 July 2019
+- GeekWire, transcript of Musk's Seattle talk of 16 January 2015
+- Spaceflight Now, 28 September 2008 and 22 December 2015 (Musk speaking to reporters)
+- NASA Office of Inspector General, report IG-16-025, June 2016 (the cargo flight lost in 2015)
+- SpacePolicyOnline, 22 December 2026 (Starship Flight 16, with Musk's post)
 - Office of the Texas Governor, August 2026 (the Terafab chip project)
 - Louisiana Economic Development, August 2026 (the planned spaceport)
 - Apollo Global Management annual report (what the firm is)
 
-SpaceX also reported net income of $4.4 billion for the third quarter of 2026, helped by interest, other income and a tax benefit; the video uses operating profit to compare the three businesses.
+The video gives the net loss for 2025 ($4.9 billion). For the third quarter of 2026 SpaceX reported net income of $4.4 billion, helped by interest income, other income and a tax benefit. The video compares the three businesses by operating profit, which is before those items.
 
-Our own arithmetic, from the filings' figures: the shares of sales, growth rates, the gap between cash coming in and building, and building per dollar of sales. Where we give our reading, the video says so.
+Our own arithmetic: the shares of sales, growth rates, the gap between cash coming in and building, and building per dollar of sales. Where we give our reading, the video says so.
 
 Photo and map credits
-Image: NASA · Image: NASA / Ben Smegelsky · Image: NASA / Bill Ingalls · Image: NASA / Brandon Torres · Image: NASA / Cory Huston · Image: NASA / Don Pettit · Image: NASA / Frank Michaux · Image: NASA / Isaac Watson · Image: NASA / JSC · Image: NASA / Jack Fischer · Image: NASA / Jamie Peer · Image: NASA / Joel Kowsky · Image: NASA / John Kraus · Image: NASA / KSC · Image: NASA / Keegan Barber · Image: NASA / Kenneth W. Culberson · Image: NASA / Kenny Allen · Image: NASA / Kevin Davis and Kevin O'Connell · Image: NASA / Kim Shiflett · Image: NASA / Robert Markowitz · Image: NASA / Tim Kopra · Image: NASA / Tony Gray · Image: NASA / Tony Gray; Tim Powers; Tim Terry · Image: NASA / USSF 30th Space Wing/Alex Valdez · Image: NASA / USSF 30th Space Wing/Danile Quinajon · Map: Natural Earth
+Image: NASA · Image: NASA / Ben Smegelsky · Image: NASA / Bill Ingalls · Image: NASA / Brandon Torres · Image: NASA / Cory Huston · Image: NASA / Don Pettit · Image: NASA / Frank Michaux · Image: NASA / Isaac Watson · Image: NASA / JSC · Image: NASA / Jack Fischer · Image: NASA / Jamie Peer · Image: NASA / Joel Kowsky · Image: NASA / John Kraus · Image: NASA / KSC · Image: NASA / Keegan Barber · Image: NASA / Kenneth W. Culberson · Image: NASA / Kenny Allen · Image: NASA / Kevin Davis and Kevin O'Connell · Image: NASA / Kim Shiflett · Image: NASA / Robert Markowitz · Image: NASA / Tim Kopra · Image: NASA / Tony Gray · Image: NASA / Tony Gray; Tim Powers; Tim Terry · Image: NASA / USSF 30th Space Wing/Danile Quinajon · Map: Natural Earth
 
 SpaceX, NASA and the other organisations named here have not endorsed this video.
 
 Educational only. Not investment advice.
 Narrated with a synthetic voice and illustrated with AI tools. Research, script, illustration direction and editing by Capital Unwrapped.
-Pictures marked "Illustration" are not real footage; most are realistic scenes made with AI tools. The portraits of Elon Musk and Gwynne Shotwell are AI-made paintings, not photographs.
+Most pictures are illustrations made with AI, many of them realistic scenes. They are not real footage, and the film says so at the end. The real photographs are NASA's, credited above. The portraits of Elon Musk and Gwynne Shotwell are AI-made paintings, not photographs.
 
 #ElonMusk #SpaceX #Business
 ---
@@ -76,32 +88,27 @@ spacex, elon musk, starlink, how does spacex make money, how spacex makes money,
 
 ## The three searches this video should win
 1. "how does spacex make money" -> title A; description line 1
-2. "spacex ipo explained" -> description lines 1 and 2; chapter 6:06
-3. "starlink profit" -> description line 2; chapter 4:17
+2. "spacex ipo explained" -> description lines 1 and 2; chapter 7:16
+3. "starlink profit" -> description line 2; chapter 5:17
 
 ## A/B test plan (YouTube Studio > the video > Title or Thumbnail > A/B Testing; desktop; Advanced features needed)
 Test "Title and thumbnail" with these pairs (metadata.json `ab_test`). Start when the video goes public; log the result in packaging.md.
 - Pair 1, the lead, goes up first: title A + thumbnail A "MUSK'S PROFIT ENGINE". The search: how it earns, with the dish as the answer.
 - Pair 2, the test: title B + thumbnail B "MUSK'S AI BILL". The question the film answers, beside its biggest bill. (28 Dec 2026: the "$19.6 billion" title was dropped from this pair: beside "MUSK'S AI BILL" it read as a $19.6 billion AI bill; AI was $16.4 billion of it.)
 
-## Upload-day facts for v5 (written by hand)
-The generated block below was corrected on 28 Dec 2026 and now agrees with this list.
-- **Captions:** upload `captions.srt` (254 captions, made from the final v5 narration). The last caption ends at 15:36.5, the end of the film.
-- **YouTube's AI question:** Yes, for the reason above. No AI music. No AI video clips; the realistic pictures are still pictures.
-- **Audience:** "No, it's not made for kids". Look again after the upload.
-- **Playlist:** Company Stories.
-- **End screen (end-card note):** the last spoken passage starts at 15:23 and the film ends at 15:36.5, so an end screen from 15:23 gives about 13 seconds (YouTube allows 5 to 20; our aim is 15 to 20). The final picture plan draws no end card: 15:23 shows a two-line list, then the closing question from about 15:33. The question is on screen for only about 3 seconds, too short for an end screen (at least 5). For the next render: hold the last picture about 8 seconds longer, with room for the end screen. If this cut is uploaded as it is, start the end screen at 15:24, in the empty right side. Subscribe, plus one video set to "Best for viewer": the film names no next video, so nothing is promised.
-- **Ad breaks** (only once the channel is in the Partner Programme): chapter starts 3:05, 7:50 and 12:34 (the tool's own spacing). 
+## Upload-day facts for v6 (written by hand; the generated block below holds the rest)
+- **End screen:** start it at 17:09, when the last word ends. The last picture (a boy pointing at an empty sky) then holds for 8 seconds, to 17:17. Put both elements in the empty sky on the right. Keep the bottom left clear: from 17:11 it carries the line "Most pictures in this video are illustrations made with AI." The closing question stays on screen until 17:11, bottom left. The film names no next video, so nothing is promised.
+- **AI pictures:** v6 has no label on each illustration (Albert, 28 Dec 2026). That one line says it, and so does the description. The painted portraits still carry a small PAINTED PORTRAIT label, and NASA photographs their credit, except where a photograph is only the blurred background of a chart.
 
 <!-- publish_prep:start (generated by pipeline/publish/publish_prep.py: do not edit between the markers) -->
 ## Upload-day extras
-Made from the voice timings and `metadata.json` (video length 15:36).
-- **Captions:** upload `captions.srt` from this folder (Subtitles > Add language > English > Upload file > With timing). 254 captions.
+Made from the voice timings and `metadata.json` (video length 17:17).
+- **Captions:** upload `captions.srt` from this folder (Subtitles > Add language > English > Upload file > With timing). 286 captions.
 - **Audience:** "No, it's not made for kids". Look again after the upload: if it says "Set to made for kids" by YouTube, appeal (channel/POLICY.md, 13 Dec 2026 re-check).
-- **YouTube's AI question:** answer **Yes** (altered or synthetic content). The film shows: 171 realistic AI-made still pictures of places, objects and events that are not real footage (credited ILLUSTRATION); 7 AI-made painted portraits of real people (credited PAINTED PORTRAIT); 69 real photographs; the narration is a synthetic (AI-made) voice; no AI video clips; no AI music.
+- **YouTube's AI question:** answer **Yes** (altered or synthetic content). The film shows: 194 realistic AI-made still pictures of places, objects and events that are not real footage (said by one line at the end of the film: "Most pictures in this video are illustrations made with AI."); 8 AI-made painted portraits of real people (credited PAINTED PORTRAIT); 69 real photographs; the narration is a synthetic (AI-made) voice; no AI video clips; no AI music.
 - **Playlist:** Company Stories.
-- **End screen:** visuals/SCENES.yaml does not say when an end card is drawn: watch the last 20 s of the film and start the end screen where it appears (YouTube allows 5-20 s).
-- **Ad breaks** (only once the channel is in the Partner Programme): manual breaks at these chapter starts: 3:05, 7:50, 12:34. Never before the first chapter ends (channel/RULES.md R8).
+- **End screen:** the last word ends at 17:09 and the last picture then holds for 8 s, kept clear for it (YouTube allows 5-20 s; we aim for 15-20). Start the end screen at 17:09: Subscribe, plus one video (the next video when it exists; "Best for viewer" until then).
+- **Ad breaks** (only once the channel is in the Partner Programme): manual breaks at these chapter starts: 3:46, 9:11, 14:07. Never before the first chapter ends (channel/RULES.md R8).
 - **After publishing:** the video id into `status.md`; pin the comment; start the A/B test; two days later `python3 scripts/scoreboard.py add 2026-12-17-spacex-filings-story 48h views=... impressions=... ctr=... avd=m:ss apv=... hours=... subs=...`.
 <!-- publish_prep:end -->
 
