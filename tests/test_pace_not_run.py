@@ -36,6 +36,23 @@ def test_a_measured_result_reads_as_before():
     assert pa.pace_verdict(True, 1, '')[0].startswith('PACE: FAIL') and pa.pace_verdict(False, 1, '')[0] is None and pa.pace_verdict(True, 0, '') == (None, None)
 
 
+
+def test_the_last_gate_judges_a_scene_film_by_the_limits_he_accepted():
+    '''28 Dec 2026: the render said PACE PASS and pre_albert measured the same film by the older limits.'''
+    import json
+    d = pathlib.Path(tempfile.mkdtemp()); v = d / '2026-12-30-scene'
+    for x in ('voice', 'visuals/v5'): (v / x).mkdir(parents=True)
+    (v / 'voice/hook_durs.json').write_text(json.dumps({'durs': [10.0, 5.0]})); (v / 'voice/sentences.json').write_text(json.dumps([dict(t0=0, dur=20.0)]))
+    class Probe:
+        def __init__(s, a): s.a = a
+        def finished_pace(s, *x): s.got = x; return s.a, 'text'
+    assert pa.scene_pace(v, d / 'film.mp4', Probe(True)) is None, 'a film with no scene file keeps the old rule'
+    (v / 'visuals/SCENES.yaml').write_text('{"scenes": []}'); (v / 'visuals/spec.py').write_text("BUILDER = 'visuals/v5/build_scenes.py'\n"); (v / 'visuals/v5/build_scenes.py').write_text("open('visuals/SCENES.yaml')\n")
+    ok = Probe(False); assert pa.scene_pace(v, d / 'film.mp4', ok) == (None, None) and ok.got == (d / 'film.mp4', 15.0, 20.3, v, d), ok.got
+    assert pa.scene_pace(v, d / 'film.mp4', Probe(True))[0].startswith('PACE: FAIL') and pa.scene_pace(v, d / 'film.mp4', Probe(None))[0].startswith('PACE: not measured')
+    shutil.rmtree(d, ignore_errors=True)
+
+
 if __name__ == '__main__':
     fails = []
     for n, f in sorted(globals().items()):
