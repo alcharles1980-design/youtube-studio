@@ -1020,12 +1020,25 @@ def check_listen_body(v, add):
 def check_scraps(v, add):
     """SCRAPS (V18; 29 Dec 2026, INBOX i617, i628, i629): a scrap of voice reached Albert in a film whose listen-back had passed. A render needs a saved scrap report that
     says PASS and is of the voice timings the film plays. FAIL for videos dated 2026-12-30 or later, WARN before."""
-    now = {hashlib.sha256(f.read_bytes()).hexdigest()[:16] for f in (v / 'voice/sentences.json', v / 'voice/body_sentences.json') if f.exists()}
-    if not now: return
+    voice = {n: v / 'voice' / f for n, f in (('film', 'sentences.json'), ('opening', 'hook_sentences.json'), ('body', 'body_sentences.json'))}
+    have = {n: f for n, f in voice.items() if f.exists()}
+    if not have: return
+    lvl = 'FAIL' if v.name[:10] >= '2026-12-30' else 'WARN'
+    def rows(n):
+        try: return [(r.get('text'), r.get('dur'), r.get('p')) for r in json.loads(have[n].read_text())]
+        except (KeyError, ValueError, AttributeError, TypeError): return []
+    # the opening is where he heard them: a report of the body alone is not a report of the film (review F4), and neither is one of an older joined file
+    film = rows('film'); parts = rows('opening') + rows('body')
+    whole = bool(film) and film[0][2] in (0, None) and (not (rows('opening') and rows('body')) or [r[:2] for r in film] == [r[:2] for r in parts])
+    need = ['film'] if whole else ['opening', 'body']
     reps = [(f.name, f.read_text(errors='ignore')) for f in sorted((v / 'audits').glob('*scrap_check*.md'))] if (v / 'audits').exists() else []
-    cur = [(n, t) for n, t in reps if any(f'Sentences sha: {h}' in t for h in now)]; lvl = 'FAIL' if v.name[:10] >= '2026-12-30' else 'WARN'
-    if cur and re.search(r'^SCRAP CHECK: PASS', cur[-1][1], re.M): add('PASS', f'SCRAPS: {cur[-1][0]} is of the current voice timings and found no scrap or cut word (V18)'); return
-    why = f'{cur[-1][0]} found scraps or cut words' if cur else f'{len(reps)} report(s) in audits/, none of the voice timings as they are now' if reps else 'no report in audits/'
+    good, bad, none = [], [], []
+    for n in need:
+        sha = hashlib.sha256(have[n].read_bytes()).hexdigest()[:16] if n in have else None
+        cur = [(r, t) for r, t in reps if sha and f'Sentences sha: {sha}' in t]
+        (none if not cur else good if re.search(r'^SCRAP CHECK: PASS', cur[-1][1], re.M) else bad).append(cur[-1][0] if cur else n)
+    if not bad and not none: add('PASS', f'SCRAPS: {", ".join(good)}: the voice of the whole film as it is timed now, with no scrap or cut word (V18)'); return
+    why = f'{", ".join(bad)} found scraps or cut words' if bad else f'no report of the {" and the ".join(none)} as it is timed now ({len(reps)} report(s) in audits/)'
     add(lvl, f'SCRAPS: {why}: python3 pipeline/voice/scrap_check.py NARRATION.wav content/{v.name}/voice/sentences.json --out content/{v.name}/audits/<date>_scrap_check.md (V18)')
 
 

@@ -1,6 +1,6 @@
 """contract_check.py: a proposed says file is tried without touching the ledger (--says, INBOX i079), and every spoken ledger row is named in Sources (SOURCES-ROWS, i204, i590).
 Run: python3 tests/test_contract_says.py"""
-import json, pathlib, subprocess, sys, tempfile
+import json, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPT = '## Hook\n[n] It sold 14.6 billion dollars of things. Sales grew by 50 percent.\n\n## Sources\n- "It sold 14.6 billion dollars of things." <- c1\n- "Sales grew by 50 percent." <- c2\n'
 
@@ -54,14 +54,21 @@ def test_a_render_needs_a_scrap_report_of_this_voice():      # V18; INBOX i617, 
     import hashlib
     sys.path.insert(0, str(ROOT / 'pipeline/qa')); import contract_check as cc
     assert "'Sentences sha: '" in (ROOT / 'pipeline/voice/scrap_check.py').read_text() and 'check_monotony(v, add); check_scraps(v, add)' in (ROOT / 'pipeline/qa/contract_check.py').read_text()
+    A, B = dict(p=0, text='the opening', dur=1.0), dict(p=4, text='the body', dur=2.0); sha = lambda rows: hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:16]
+    say = lambda rows, word='PASS': f'SCRAP CHECK: {word}: 0 scraps\nSentences sha: {sha(rows)} (x.json)\n'
     with tempfile.TemporaryDirectory() as d:
-        def got(name='2026-12-30-x', report=None, words='[1]'):
-            v = pathlib.Path(d) / name; (v / 'audits').mkdir(parents=True, exist_ok=True); (v / 'voice').mkdir(exist_ok=True); (v / 'voice/sentences.json').write_text(words)
-            for f in (v / 'audits').glob('*'): f.unlink()
-            if report: (v / 'audits/2026-12-30_v_scrap_check.md').write_text(report)
+        def got(*reports, name='2026-12-30-x', film=[A, B], opening=None, body=None):
+            v = pathlib.Path(d) / name; shutil.rmtree(v, ignore_errors=True); (v / 'audits').mkdir(parents=True); (v / 'voice').mkdir()
+            for f, r in (('sentences', film), ('hook_sentences', opening), ('body_sentences', body)):
+                if r is not None: (v / f'voice/{f}.json').write_text(json.dumps(r))
+            for n, t in enumerate(reports): (v / f'audits/2026-12-30_v{n}_scrap_check.md').write_text(t)
             out = []; cc.check_scraps(v, lambda l, m: out.append(l)); return out
-        sha = hashlib.sha256(b'[1]').hexdigest()[:16]; good = f'SCRAP CHECK: PASS: 0 scraps\nSentences sha: {sha} (sentences.json)\n'
-        assert got(report=good) == ['PASS'] and got(report=good, words='[2]') == ['FAIL'] == got() == got(report=good.replace('PASS', 'FAIL')) == got(report='SCRAP CHECK: PASS: 0\n') and got('2026-12-17-x') == ['WARN']
+        assert got(say([A, B])) == ['PASS'] and got(say([A])) == ['FAIL'] == got() == got(say([A, B], 'FAIL')) == got('SCRAP CHECK: PASS: 0\n') == got(say([A, B]), say([A, B], 'FAIL')) and got(name='2026-12-17-x') == ['WARN'] and got(film=None) == []
+        # review F4: the opening, where he heard the scraps, is part of the film
+        parts = dict(opening=[A], body=[B])
+        assert got(say([B]), **parts) == ['FAIL'] and got(say([A, B]), **parts) == ['PASS'] and got(say([B]), film=None, body=[B]) == ['FAIL'] == got(say([B]), film=[B], body=[B])
+        assert got(say([A]), say([B]), film=None, **parts) == ['PASS'] and got(say([A]), say([B], 'FAIL'), film=None, **parts) == ['FAIL']
+        new = [dict(B, dur=2.5)]; assert got(say([A, B]), opening=[A], body=new) == ['FAIL'], 'the joined file is older than the body: a report of it is not of this voice'
 
 
 if __name__ == '__main__':
