@@ -27,6 +27,15 @@ def test_good_quotes_pass(tmp):
               files=SRC, script='## Hook\n[n] He said "we had one shot left" that day.\n')
     res = C.check(v); assert not sev(res, 'FAIL') and not sev(res, 'WARN'), res
 
+def test_a_word_split_at_a_line_end_is_one_word(tmp):
+    v = video(tmp, [row('c1', 'provides high-speed internet - and more'), row('c2', 'provides high speed internet')], files=dict(SRC, **{'research/sources/a.txt': 'It provides high-\nspeed internet - and more.'}))
+    f = sev(C.check(v), 'FAIL'); assert len(f) == 1 and 'c2' in f[0], f
+
+def test_a_quote_card_may_name_its_speaker(tmp):      # INBOX i602: SpaceX: "many deemed impossible" was reported as not in the source
+    sc = "scenes:\n- headline: A\n  spoken: x\n  pictures:\n  - file: a.jpg\n    text: {type: quote, words: '%s'}\n"
+    got = lambda w: [m for m in sev(C.check(video(pathlib.Path(tmp) / str(len(w)), [], files=dict(SRC, **{'visuals/SCENES.yaml': sc % w}))), 'FAIL')]
+    assert not got('SpaceX: "we had one shot left"') and len(got('SpaceX: "we had two shots left now"')) == 2
+
 def test_one_changed_word_fails(tmp):
     v = video(tmp, [row('c1', 'failed approximately 31 seconds into its initial launch attempt'), row('c2', 'The rock failed')], files=SRC)
     f = sev(C.check(v), 'FAIL'); assert len(f) == 2 and 'c1' in f[0] and 'c2' in f[1], f
