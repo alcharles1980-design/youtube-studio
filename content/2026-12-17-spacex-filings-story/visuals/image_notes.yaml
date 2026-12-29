@@ -1755,11 +1755,6 @@ images:
     note: extreme close view of a steel fuel pipe coupling on a rocket engine with one amber drop of fuel hanging from the fitting, dramatic side light.
     w: 1920
     h: 1088
-  v6_p08_debris:
-    p: 8
-    note: scorched and soot blackened torn curved panels of white painted metal skin, twisted pipes and one dented bell shaped engine nozzle washed up and half sunk in wet sand on a coral reef beach at sunrise, foam from small waves.
-    w: 1920
-    h: 1088
   v6_p08_dawn:
     p: 8
     note: a small slim plain white rocket standing on a simple launch pad on a tiny tropical atoll at golden sunrise, palm trees, calm ocean.
@@ -1776,13 +1771,6 @@ images:
     note: high above the Earth at the edge of space, a small slim plain white rocket upper stage with a single engine nozzle, the curved blue horizon far below, black sky.
     w: 1920
     h: 1088
-  v6_p13_letter:
-    p: 13
-    note: a man seen from directly behind, sitting alone late at night at a plain wooden desk writing on a laptop whose screen faces away, one warm desk lamp, bare dark office wall.
-    w: 1920
-    h: 1088
-    people: true
-    edit: screen text blurred
   v6_p14_pad:
     p: 14
     note: a slim plain white small rocket on its pad on a tropical atoll at violet dusk, floodlights on, reflection in a lagoon.
@@ -1809,11 +1797,6 @@ images:
   v6_p14_orbit:
     p: 14
     note: high above the Earth at the edge of space, a small slim plain white rocket upper stage with a single engine nozzle, the curved blue horizon far below, black sky.
-    w: 1920
-    h: 1088
-  v6_p17_phone:
-    p: 17
-    note: an old black cordless telephone handset lying on a wooden desk beside a small lit Christmas tree and warm fairy lights, snow falling outside the dark window.
     w: 1920
     h: 1088
   v6_p17_office:
@@ -1910,13 +1893,6 @@ images:
     w: 1920
     h: 1088
     edit: crop of the candidate
-  v6_p13_night:
-    p: 13
-    note: a man seen from behind sitting alone late at night at a desk typing on a laptop in a dark office, one warm desk lamp, city lights outside the window, his face not visible.
-    w: 1920
-    h: 1088
-    people: true
-    edit: crop of the candidate
   v6_p14_stage:
     p: 14
     note: a small plain rocket upper stage drifting in orbit above the bright blue Earth with white clouds and a golden sunrise on the horizon.
@@ -1928,3 +1904,21 @@ images:
     w: 1920
     h: 1088
     edit: v5r_p12_04 (made for this video, not used before) graded to night, one lamp drawn on the mast
+  v6_p13_desk:
+    p: 13
+    note: 'close view of an old wooden office desk at night: one glowing open laptop showing a plain soft blank white screen, one lit brass desk lamp, a coffee mug and some loose blank paper, an empty chair pushed back, dark room, nobody there.'
+    w: 1920
+    h: 1088
+    edit: screen marks blurred
+  v6_p13_shop:
+    p: 13
+    note: 'wide view of an empty rocket engine workshop late at night: in the foreground a steel workbench with one lit computer monitor showing a plain blank blue screen and one clamp lamp switched on, metal parts and tools, a large bell shaped engine nozzle in the shadows behind, concrete floor, completely deserted.'
+    w: 1920
+    h: 1088
+    edit: screen icons painted out, graded to night, cropped
+  v6_p17_desk:
+    p: 17
+    note: an old black cordless telephone handset lying on a wooden desk beside a small lit Christmas tree and warm fairy lights, snow falling outside the dark window.
+    w: 1920
+    h: 1088
+    edit: 'crop of v6_p17_phone: the snowy window cut away'

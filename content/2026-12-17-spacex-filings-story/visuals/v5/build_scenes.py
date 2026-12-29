@@ -109,6 +109,7 @@ EARLY = 0.3                                                             # second
 def word_at(sh, phrase):
     """Video-clock time the phrase is said, looked for from just before the picture's own first word; None when not found."""
     return find(sh['p'], phrase, max(0, sh['k'] - 3))[0] if phrase else None
+QUOTE_AFTER = 1.7        # seconds from the start of a quotation's last word to the next picture (at least 1.2 s after the word ends)
 QUOTE_HOLD = 1.3                                                        # seconds a quotation stays after its last word begins
 def quote_times(sh):
     """Video-clock start of every word of the picture's quotation, as the voice says it; [] when the words are not found."""
@@ -192,6 +193,14 @@ for _ in range(900):                       # wait for every word, then take back
         near = (before or after) if shots[j]['t'] >= ideal[j] - 0.05 else (after or before)
         if near: M[near[0]] -= min(0.25, extra(near[0])); cut = True
     if not cut: break
+for i, x in enumerate(shots):              # a quotation stands whole after its last word: the next picture (and any it crowds) starts later
+    times = quote_times(x) if x['pic']['text'].get('who') else []
+    if not times or i + 1 >= len(shots): continue
+    t_, j, moved = times[-1] + QUOTE_AFTER, i + 1, {}
+    while j < len(shots) and shots[j]['t'] < t_ - 0.001:        # each crowded picture keeps the length it needs (M: a chart stays whole)
+        moved[j] = t_; t_, j = t_ + M[j], j + 1
+    if t_ <= END + 0.001:
+        for k, at_ in moved.items(): shots[k]['t'] = at_
 ends = lambda i: shots[i + 1]['t'] if i + 1 < len(shots) else END
 for i, x in enumerate(shots): x['end'] = ends(i)
 

@@ -6,3 +6,5 @@
 4. **For the next stage:** when the voice is in, rebuild and look at the quote pictures first (the words light on the spoken words); then the pictures pack, a fresh fact review of the screen text and a fresh pictures review.
 5. **Definition of done met:** no; the ten paragraphs are drawn, but timing, the pictures pack and the fresh reviews need the new voice.
 6. **Suggestion:** NEW: pipeline/imagery/gpu_images.py adds a "Rockets, if any" sentence to own-style prompts, and it put toy rockets into rooms, portraits and a hall; add it only when the prompt names a rocket.
+
+Added 29 Dec, after audits/2026-12-29_fact_review_draft6c_r2.md: findings 1 to 5, 7, 8 and 9 corrected (p13.2 has no person, p08.2 no wreck); 6 not done (needs new pictures); quotes now stand at least 1.7 s from their last word's start (v5/build_scenes.py). Image cost $0.061. No full pictures pack was run after this change.

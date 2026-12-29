@@ -567,14 +567,6 @@
   "kind": "photo",
   "tone": "warm"
  },
- "v6_p08_debris": {
-  "setting": "scorched engine section on a surf beach",
-  "framing": "medium",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm"
- },
  "v6_p08_dawn": {
   "setting": "palm trunk and dawn sea",
   "framing": "wide",
@@ -598,14 +590,6 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool"
- },
- "v6_p13_letter": {
-  "setting": "man writing under a desk lamp",
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm"
  },
  "v6_p14_pad": {
   "setting": "island launch pad at violet dusk",
@@ -646,14 +630,6 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool"
- },
- "v6_p17_phone": {
-  "setting": "telephone by a snowy window",
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm"
  },
  "v6_p17_office": {
   "setting": "office desks after a party",
@@ -767,14 +743,6 @@
   "kind": "photo",
   "tone": "warm"
  },
- "v6_p13_night": {
-  "setting": "man at a laptop by a night window",
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool"
- },
  "v6_p14_stage": {
   "setting": "stage falling away above clouds",
   "framing": "medium",
@@ -809,6 +777,38 @@
  },
  "v6_p14_mount": {
   "setting": "empty round pad at night under one lamp",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p13_desk": {
+  "setting": "wooden desk with laptop and brass lamp at night",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p13_shop": {
+  "setting": "empty engine workshop bench at night",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p17_desk": {
+  "setting": "telephone and small tree on a table",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5_p01_04": {
+  "setting": "dawn lagoon with palm reflections",
   "framing": "wide",
   "place": "outside",
   "angle": "ground",

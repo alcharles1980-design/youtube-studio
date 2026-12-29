@@ -7,7 +7,7 @@
 # (text.words stays as the graphic's takeaway line, drawn large where it does not collide). Parts arrive on their `on` words. graphic.kind who_paid: six payer slots, state lit (already shown) | new (arrives now) | empty (a dim ? box).
 end:
   tail_s: 8
-  line: Some pictures in this video are illustrations made with AI.
+  line: Most pictures in this video are illustrations made with AI.
 scenes:
 - paragraph: 0
   scene: p00.1
@@ -503,7 +503,7 @@ scenes:
   link_to_next: two years on, in the Senate
 - paragraph: 6
   scene: p06.3
-  headline: A warning from friends
+  headline: What some friends thought
   spoken: Two years later, he told the US Senate that some of his friends thought the real goal was to "turn a large fortune into a small one".
   t0: 85.8
   dur: 10.8
@@ -675,12 +675,12 @@ scenes:
   dur: 7.7
   source_line: Elon Musk, statement on the first Falcon 1 launch, 25 Mar 2006.
   pictures:
-  - file: visuals/backgrounds/v6_p08_debris.jpg
+  - file: visuals/backgrounds/v5_p01_04.jpg
     from_words: The morning after
     seconds: 2.7
     text:
       type: key phrase
-      words: Kwajalein, the next morning
+      words: The morning after
       arrives_on: morning after
       place: bottom left
       at_about_s: 120.3
@@ -1050,7 +1050,7 @@ scenes:
   dur: 8.1
   source_line: Elon Musk, note to SpaceX staff, 2 Aug 2008 (AMSAT-BB list).
   pictures:
-  - file: visuals/backgrounds/v6_p13_letter.jpg
+  - file: visuals/backgrounds/v6_p13_shop.jpg
     from_words: Musk wrote
     seconds: 3.1
     text:
@@ -1061,7 +1061,7 @@ scenes:
       at_about_s: 198.6
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v6_p13_night.jpg
+  - file: visuals/backgrounds/v6_p13_desk.jpg
     from_words: For my part
     seconds: 5.0
     text:
@@ -1305,7 +1305,7 @@ scenes:
   dur: 10.4
   source_line: CBS 60 Minutes, 30 Mar 2014.
   pictures:
-  - file: visuals/backgrounds/v6_p17_phone.jpg
+  - file: visuals/backgrounds/v6_p17_desk.jpg
     from_words: Musk later
     seconds: 6.9
     text:
@@ -1656,7 +1656,7 @@ scenes:
   link_to_next: a rocket that flies often needs cargo
 - paragraph: 22
   scene: p22.1
-  headline: Satellites to pay for Mars
+  headline: Satellites to help fund Mars
   spoken: A rocket that can fly that often still needs something to carry. Back in January 2015, Musk had told an audience in Seattle that internet satellites could "help fund a city on Mars".
   t0: 339.7
   dur: 13.4
@@ -2619,7 +2619,7 @@ scenes:
     seconds: 4.2
     text:
       type: key phrase
-      words: 'Seattle, 2015: would SpaceX sell shares?'
+      words: 'Seattle, 2015: would SpaceX go public?'
       arrives_on: talk of 2015
       place: bottom left
       at_about_s: 540.8
@@ -4016,7 +4016,7 @@ scenes:
     seconds: 3.5
     text:
       type: date
-      words: '21 December: the booster'
+      words: 'December 2026: the booster'
       arrives_on: December 2026
       place: bottom left
       at_about_s: 798.9

@@ -454,3 +454,10 @@ jobs:
   est_usd: 0.34
   actual_usd: 0.2029
   note: 21 pictures, job 6b33473707e612fe866fd132, COMPLETED
+- id: spacexfiling-image-20261229T080650-6d6fe4
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.26
+  actual_usd: 0.0613
+  note: 2 pictures, job 6b336a3a07e612fe86700ed0, COMPLETED
