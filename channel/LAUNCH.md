@@ -67,22 +67,23 @@ Order, so YouTube's waiting time starts first: (1) account, 2-step, recovery; (2
 ## 8. The short list for the first upload (29 Dec 2026; ours, proposed, awaiting Albert; it replaces no line above)
 The open questions were sorted again, for the SpaceX video as the first upload (ask `launch-first-video`). The pilot's and NVIDIA's own questions, and four about our workspace, moved to "later" in `ops/asks.yaml`; none was answered for him.
 
-**Only Albert can do or answer these (8):**
+**Only Albert can do or answer these (9):**
 1. Watch SpaceX v6: accept it, or say what changes; the two younger paintings of Musk; the rights notes, RIGHTS rows 17 and 18 (ask `spacex-v5-pictures`).
 2. Yes to its title, both thumbnails and description.
 3. SpaceX first? (ask `launch-first-video`)
-4. Create the channel, verify it by phone, ask for Advanced features the same day (ask `create-channel`). Without the phone step a video over 15 minutes and our own thumbnail cannot go up.
+4. Create the channel, verify it by phone, ask for Advanced features the same day (ask `create-channel`). Without the phone step a video over 15 minutes and our own thumbnail cannot go up. Without Advanced features the chapters and the source links in the description do not work (re-read 29 Dec 2026, POLICY).
 5. Replace the two keys that were pasted in chat (ask `rotate-two-keys`).
 6. Which country's rules on promoting financial products apply to him, and does he publish as himself or as a company (ask `financial-promotion-check`)?
 7. The day and time, the publishing rhythm after it, and phone or computer (asks `cadence`, `upload-device`). The title and thumbnail test can only be started on a computer.
 8. The contact email of the channel, which also goes in our requests to the SEC (ask `sec-email`).
+9. The voice. We looked: the engine and the voice files may be used commercially, but nobody says where the voice am_fenrir came from, and a Google voice has the same name. Keep it, described only as a synthetic, AI-made voice, or move to a voice he owns (his own recording as the reference)? (asks `voice-ai-disclosure`, `voice-switch-if-unclear`; `research/2026-12-29_launch_lookups.md`)
 
 **One yes covers these safe settings (ask `launch-safe-settings`):**
 - Not made for kids; Education; English; doubtful comments held for review; three playlists; automatic dubbing off.
 - A second Google account of his as a second owner.
-- We search the trade mark registers for the name before it is claimed.
+- The name: web, YouTube, app stores and the US register show no exact match (29 Dec 2026). He opens the register of his own country once, with the link in `research/2026-12-29_launch_lookups.md` B2, before he claims it.
 - YouTube's AI question is answered Yes whenever a video has realistic AI pictures or painted real people.
-- The voice is described only as "a synthetic, AI-made voice"; we never say it copies no real person. We look up its licences and origin; if they stay unclear, we test a voice with a clean record and bring him the result.
+- The voice is described only as "a synthetic, AI-made voice"; we never say it copies no real person. (Its origin stays unclear after the look-up: point 9 above.)
 - The connected YouTube tools ask every time before they upload, change, publish or reply.
 - No YouTube sign-in key is kept where an agent can read it.
 - The channel's chats are opened on this project alone.

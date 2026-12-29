@@ -223,3 +223,10 @@ Dated corrections to the sections above (15 Dec 2026 ET): (1) four places still 
 P32 -> no label on the pictures, one line at the end (scene_plan)
 
 What does not change: YouTube's altered-content question is answered **Yes** whenever realistic AI pictures are used, the description says it, and real people are only painted portraits with their credit. YouTube's own rule asks for the upload answer, not for a label on each picture (section 3 above).
+
+## Re-read of 29 Dec 2026 (launch look-ups; every source in `research/2026-12-29_launch_lookups.md`)
+- The upload question is now called "AI use" (Attributes). AI help with thumbnails, titles and infographics needs no disclosure.
+- A person can ask YouTube to remove a realistic synthetic likeness of them (privacy complaint; answer 2801895).
+- **Advanced features are needed for clickable links in the description, chapters, pinned comments, A/B tests, and to apply to earn.** Ask for them before the first upload; only the primary owner can verify.
+- From 1 Feb 2027 an "active" channel means any one of: 1,000 watch hours in 365 days, 1 million Shorts views in 90 days, or 2 long videos or 5 Shorts every 90 days (answer 12843009; first-hand now, it replaces the second-hand line of 13 Dec).
+- Earnings may be switched off after 6 months with no upload or post (answer 72851).
