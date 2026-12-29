@@ -67,7 +67,7 @@ Setting a job up (apt, node, pip) took a median 109 s on every call. Measured 24
 - **A scene film** (visuals/SCENES.yaml is what spec.py's BUILDER films): the job also fetches the narration (`media_sync.py narration`: the newest `voice/v<N>/final/` files media.json records, sha256 checked), and `note_screen` is NOT RUN (it reads spec.py, which is not that film). Its INFO line is judged from the scene file.
 - Same-scene embeddings (DINOv2 small, pinned) are made in the job before the pack. OCR readings are kept in the dataset (`cache/ocr_pictures/`), so a later job reads only new or changed pictures.
 - **Where the results land:** the pack in `WORK/pictures_cloud_<video>_<commit>/`, its built pages and probe film in `..._work/`, the OCR, note-match and embedding readings in `.cache/`: what `contract_check` reads. Only a pack that finished is placed; a red one is placed too (its FAIL lines are what the gate should see).
-- Run of SpaceX v6, 29 Dec 2026, no OCR cache: 17.1 min, $0.0086 (media 63 s, embeddings 46 s, OCR and note match 492 s, pack 388 s).
+- Runs of SpaceX v6, 29 Dec 2026: 17.1 min, $0.0086 (media 63 s, embeddings 46 s, OCR and note match 492 s, pack 388 s); 19.5 min, $0.0098 with 425 of 951 readings cached (OCR and note match 396 s, pack 608 s: the probe film took 410 s against 249 s on another host).
 
 ## Money and safety
 - Records, launch-once, adopt after a crash, ESTIMATE and ACTUAL rows, the money guard and the off switch (`ops/engine.json` `paid_jobs`, `YS_PAID_JOBS=off`) are `pipeline/paidjob.py`'s. `paidjob.py status | reconcile | abandon TAG` work on these runs.
