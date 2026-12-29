@@ -526,3 +526,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i645 | 2026-12-29 | retro 04153d6f2207 (gotcha) | coach | a new check is tried against the real builder's page first: the film's own end line would have failed every new film | NEW |  | open | 2027-01-05 |
 | i646 | 2026-12-29 | retro 5e6f73a00314 (gotcha) | render-engineer | code that catches a refused download, logs it and goes on lets an old file stand in: refuse before writing | NEW |  | open | 2027-01-05 |
 | i647 | 2026-12-29 | retro a2790378e906 (gotcha) | render-engineer | run bash scripts/ship.sh --preflight-fast before asking for the review: a missing line in tests/optional_imports.txt cost a round after the pass | NEW | near i560 | open | 2027-01-05 |
+| i648 | 2026-12-29 | retro 96bca358a28b (gotcha) | render-engineer | a test that scans all code is in no changed file's name: the chooser must list it, and a test now keeps that list whole | NEW |  | open | 2027-01-05 |

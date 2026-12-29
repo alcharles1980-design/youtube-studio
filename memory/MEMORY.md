@@ -117,6 +117,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-29 · a new check is tried against the real builder's page first: the film's own end line would have failed every new film _(ops/coach-dec29b, unknown)_
 - 2026-12-29 · code that catches a refused download, logs it and goes on lets an old file stand in: refuse before writing _(ops/listen-cloud-dec29, unknown)_
 - 2026-12-29 · run bash scripts/ship.sh --preflight-fast before asking for the review: a missing line in tests/optional_imports.txt cost a round after the pass _(ops/listen-cloud-dec29, unknown)_
+- 2026-12-29 · a test that scans all code is in no changed file's name: the chooser must list it, and a test now keeps that list whole _(ops/listen-cloud-dec29, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
