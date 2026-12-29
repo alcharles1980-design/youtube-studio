@@ -129,3 +129,8 @@ Tests: `tests/test_pipeline_close_listen.py`, `tests/test_pipeline_retake.py`, `
 - Every finished narration: `python3 pipeline/voice/scrap_check.py NARRATION.wav sentences.json --out audits/<date>_scrap_check.md` must PASS. A CLIPPED word cannot be trimmed: take another take.
 - Not judged by it: sounds in the middle of a take (breaths between phrases). Tests: `tests/test_pipeline_scrap_check.py`, `tests/test_pipeline_directed_extra.py`.
 
+
+## Voicing only new passages (directed.py prepare --new-only)
+- `--new-only --takes-dir DIR` skips every passage that a take in DIR or a job file already holds (by its words).
+- `--quotes` (on `prepare`) voices a passage the direction marks as a quote a little calmer; without it nothing changes. v6's quote takes were made this way.
+- `launch` and `fetch` refuse a job file prepared under another `--name`; job files that record no name need `--from-job` for any name but v5.

@@ -82,7 +82,7 @@ def number(f): return int(f.stem.rsplit('job', 1)[1])
 
 
 def prepare(a):
-    v = vdir(a.video); lines = load(v / 'lines.json'); st = settings(v, a.name); Q = quoted(v, a.name, lines)
+    v = vdir(a.video); lines = load(v / 'lines.json'); st = settings(v, a.name); Q = quoted(v, a.name, lines) if a.quotes else set()
     J = passages(lines)
     (v / f'{a.name}_joined_lines.json').write_text(json.dumps(J, indent=1, ensure_ascii=False))
     todo, first = list(enumerate(J)), 1
@@ -644,7 +644,7 @@ def assemble(a):
 def main(argv):
     p = argparse.ArgumentParser(description='directed narration'); p.add_argument('step', choices=['prepare', 'launch', 'fetch', 'assemble']); p.add_argument('video')
     p.add_argument('--version', choices=['A', 'B'], required=True); p.add_argument('--takes', type=int, default=6); p.add_argument('--jobs', type=int, default=8)
-    p.add_argument('--name', default='v5'); p.add_argument('--new-only', action='store_true'); p.add_argument('--from-job', type=int, default=1)
+    p.add_argument('--name', default='v5'); p.add_argument('--new-only', action='store_true'); p.add_argument('--quotes', action='store_true', help='voice passages the direction marks as a quote a little calmer'); p.add_argument('--from-job', type=int, default=1)
     p.add_argument('--timeout', type=int, default=1500); p.add_argument('--go', action='store_true'); p.add_argument('--into', default='')
     p.add_argument('--takes-dir', default=''); p.add_argument('--out', default=''); p.add_argument('--force', default='')
     a = p.parse_args(argv)
