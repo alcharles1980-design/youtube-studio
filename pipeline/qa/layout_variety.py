@@ -41,6 +41,9 @@ def analyse(layouts, t=None):
 
 
 def run(video, plan=None):
+    import scene_plan
+    if plan is None and scene_plan.filmed(video):
+        return [], [], 'LAYOUT: not applied to a scene video (Albert, 28 Dec 2026: no limit on full-screen pictures); UNIQUE holds its limits'
     pl = plan or ip.plan(video); f, w, i = analyse(pl['layouts'])
     return f, w + [f'LAYOUT: {n}' for n in pl['notes']], i
 

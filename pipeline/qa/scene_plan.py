@@ -124,15 +124,27 @@ def times(video, arrivals=None):
     return starts, end, notes
 
 
-def built_pages(video):
-    """-> [(page file, its beats, meta or {})] of the newest pictures pack of this video (WORK/pictures_*_work/page.html and hook.html), else []."""
+def filmed(video):
+    """True when the film is really filmed from the scene file: visuals/spec.py names a BUILDER that exists in the video and reads SCENES.yaml.
+    Only then do the scene video's picture limits apply (scene_limits.py); a SCENES.yaml beside another film keeps the old ones."""
+    if not has(video): return False
+    try:
+        b = builder(video)
+        return bool(b) and 'SCENES.yaml' in (pathlib.Path(video) / b).read_text()
+    except (OSError, SyntaxError, ValueError): return False
+
+
+def built_pages(video, work=None):
+    """-> [(page file, its beats, meta or {})] of the newest pictures pack of this video (WORK/pictures_*_work/page.html and hook.html), else []. work: read this folder instead."""
     name = pathlib.Path(video).resolve().name
     packs = sorted(WORK.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
     pack = next((f.parent for f in packs if f.read_text().split('\n', 1)[0] == f'video: {name}'), None)
     out = []
-    if pack is None: return out
+    if work: folder = pathlib.Path(work)
+    elif pack is None: return out
+    else: folder = pack.parent / (pack.name + '_work')
     for page, meta in (('hook.html', 'hook_meta.json'), ('page.html', 'meta.json')):
-        f = pack.parent / (pack.name + '_work') / page
+        f = folder / page
         if not f.is_file(): continue
         s = f.read_text(); i = s.find('const BEATS=')
         try: beats = json.JSONDecoder().raw_decode(s[i + len('const BEATS='):])[0] if i >= 0 else []
@@ -305,10 +317,10 @@ def page_faults(video, notes=None):
     return fails, len(ids) - len(missing)
 
 
-def built_beats(video):
+def built_beats(video, work=None):
     """-> {'scene.i': (start s on the video clock, [seconds its elements land], end s)} when the built pages hold every picture of the plan with its file, else None."""
     out = {}
-    for _, beats, meta in built_pages(video):
+    for _, beats, meta in built_pages(video, work):
         t0 = float(meta.get('T0', 0.0))
         for b in beats:
             a = t0 + float(b['t0'])

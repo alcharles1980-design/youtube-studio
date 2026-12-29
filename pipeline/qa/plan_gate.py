@@ -28,7 +28,7 @@ R19_LABELS = ('COUNT', 'NEARCOPY', 'SCENES', 'SHOTS')
 
 def checks():
     import unique_images, layout_variety, variety_check, near_copy, scene_similarity, spend_check
-    return [('UNIQUE', unique_images.run), ('LAYOUT', layout_variety.run), ('VARIETY', variety_check.run), ('INFO', _info),
+    return [('UNIQUE', lambda v: unique_images.run(v, at='plan')), ('LAYOUT', layout_variety.run), ('VARIETY', variety_check.run), ('INFO', _info),
             ('NEARCOPY', near_copy.run), ('SCENES', scene_similarity.run), ('SPEND', spend_check.run)]
 
 

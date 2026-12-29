@@ -7,6 +7,13 @@
    "2026-12-17-spacex-filings-story"
   ]
  },
+ "scene_video": {
+  "note": "Only videos filmed from visuals/SCENES.yaml (pipeline/qa/scene_limits.py). Albert, 28 Dec 2026 19:52 ET: 'Yes to the V5 picture limits, yes run one more picture review, and close 173.' The limits he said yes to: at least 3 different pictures a paragraph on average and no scene picture used twice; a normal picture stays up to 6 seconds and a chart that is still building up to 12; no limit on the number of full-screen pictures. For those videos they stand in for unique.max_gap_s, the per-paragraph counts of unique and r19.count, layout.* and the layout run and share of variety_check. Every other check and every other video: unchanged.",
+  "per_paragraph_avg_min": 3.0,
+  "picture_max_s": 6.0,
+  "graphic_max_s": 12.0,
+  "new_part_max_s": 6.0
+ },
  "unique": {
   "max_uses_per_image": 1,
   "exempt_images": [

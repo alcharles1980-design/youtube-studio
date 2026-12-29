@@ -111,7 +111,8 @@ def pace_into_map(work, out, video=None):
     pace_probe.keep_probe(work, out)                                                   # kept beside the pack so a later difference can be diffed
     # (20 Dec 2026) judge only up to the end of the narration: after it comes the engine's end card, which holds by design (final_check skips it too).
     end = (narration_end(pathlib.Path(video)) if video else None) or narration_end(pathlib.Path(work))
-    r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe] + (['--dur', f'{end:.2f}'] if end else []), capture_output=True, text=True)
+    excuse = pace_probe.excused(video, work) if video else []
+    r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe] + (['--dur', f'{end:.2f}'] if end else []) + excuse, capture_output=True, text=True)
     res = pace_check.summarise(r.stdout, r.returncode)
     t = m.read_text().split('\n')
     if res['fail'] is None:
@@ -173,7 +174,7 @@ def r18_into_map(video, work, out, real=None):
     def tf(v):
         f = pathlib.Path(out) / 'textfit.json'
         return text_fit.analyse(json.loads(f.read_text())['steps']) if f.exists() else (['TEXTFIT: no built page (work/page.html) to measure'], [], 'TEXTFIT: no measurement')
-    for label, fn in (('UNIQUE', unique_images.run), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
+    for label, fn in (('UNIQUE', lambda v: unique_images.run(v, work=work)), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
         try: f, w, i = fn(video)
         except Exception as e: f, w, i = [], [f'{label}: could not run ({type(e).__name__}: {str(e)[:80]})'], f'{label}: skipped'
         res[label] = (f, i)
@@ -193,6 +194,8 @@ def r19_into_map(video, out, real=None):
     import imagery_plan, unique_images, near_copy, scene_similarity, shot_kind
     video = pathlib.Path(video); real = pathlib.Path(real or video); strict = imagery_plan.r19_video(real); T = imagery_plan.targets()
     def count(v):
+        import scene_plan
+        if scene_plan.filmed(real): return [], [], 'COUNT: replaced for a scene video by UNIQUE (at least 3 pictures a paragraph on average; Albert, 28 Dec 2026)'
         pl = imagery_plan.plan(v); f, w, i = unique_images.analyse(pl['steps'], r19=True)
         f = [x for x in f if x.startswith('COUNT')]; n = len({p['name'] for p in imagery_plan.picture_list(pl['steps'])})
         return f, w, f'COUNT: {n} different pictures, {i.split(" distinct a paragraph")[0].split(", ")[-1]} distinct a paragraph (R19a: 8 a paragraph at least, 6 for every paragraph, target {T["r19"]["count"]["target"]:g})'

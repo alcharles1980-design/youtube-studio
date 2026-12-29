@@ -153,17 +153,18 @@ def run(video):
     return fails, lines
 
 def run_scenes(v):
-    """A video built from visuals/SCENES.yaml: one entry per picture, the same two limits on layouts. The scene file has no camera field, so the motion
+    """A video built from visuals/SCENES.yaml: one entry per picture; the two layout limits apply only when the film is NOT filmed from it (scene_plan.filmed). The scene file has no camera field, so the motion
     share has no equal there: it is a FAIL that says so, never a silent pass."""
     import scene_plan
     kinds = [x['type'] for x in scene_plan.plan(v)['layouts']]; n = len(kinds)
     count = {k: kinds.count(k) for k in dict.fromkeys(kinds)}; fails = []; i = 0
-    while i < n:
+    own = scene_plan.filmed(v)      # Albert, 28 Dec 2026: no limit on full-screen pictures for a video filmed from the scene file
+    while i < n and not own:
         j = i
         while j + 1 < n and kinds[j + 1] == kinds[i]: j += 1
         if j - i + 1 > MAX_RUN: fails.append(f'RUN: {kinds[i]} runs {j - i + 1} pictures in a row (pictures {i + 1} to {j + 1}; the most allowed is {MAX_RUN})')
         i = j + 1
-    if n >= MIN_ENTRIES:
+    if n >= MIN_ENTRIES and not own:
         fails += [f'SHARE: layout {k} carries {c / n:.0%} of the {n} pictures (the most allowed is {MAX_SHARE:.0%})' for k, c in count.items() if c / n > MAX_SHARE]
     fails.append('MOTION: visuals/SCENES.yaml has no camera field, so the share of one camera move was NOT measured (only Albert may drop this rule)')
     lines = ['VARIETY layout share of pictures: ' + ', '.join(f'{k} {c / n:.0%}' for k, c in sorted(count.items(), key=lambda x: -x[1]))] + ['FAIL VARIETY ' + x for x in fails]

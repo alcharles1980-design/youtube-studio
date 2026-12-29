@@ -30,9 +30,22 @@ def keep_probe(work, out):
     if (work / 'probe_5fps.page_sha').exists(): shutil.copy(work / 'probe_5fps.page_sha', out / 'probe_5fps.page_sha')
     return out / 'probe_5fps.mp4'
 
-def finished_pace(video, hook_s=0.0, end=None):
+def excused(video_dir, work=None, start=None):
+    """-> pace_check's --excuse argument for a scene video: the graphics that keep building, on the measured file's clock. start: the second of the
+    video where that clock starts (default: the body page's own start). Any doubt -> [] (every stretch keeps the normal limit)."""
+    try:
+        sys.path.insert(0, str(HERE)); import scene_plan, scene_limits
+        spans = scene_limits.building(video_dir, work)
+        if not spans: return []
+        if start is None: start = next(float(m['T0']) for f, _, m in scene_plan.built_pages(video_dir, work) if f.name == 'page.html')
+        return ['--excuse', ','.join(f'{max(0.0, a - start):.2f}-{b - start:.2f}' for a, b in spans if b > start)]
+    except Exception as e:
+        print(f'PACE: the building graphics could not be read ({type(e).__name__}: {str(e)[:80]}): every stretch keeps the normal limit'); return []
+
+def finished_pace(video, hook_s=0.0, end=None, video_dir=None, work=None):
     """pace_check on a finished render, body only. end = narration end in body time (the engine's end card after it holds by design)."""
     cmd = [sys.executable, HERE / 'pace_check.py', video, '--start', f'{hook_s:.2f}'] + (['--dur', f'{end:.2f}'] if end else [])
+    if video_dir: cmd += excused(video_dir, work, hook_s)
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode == 3: return None, r.stderr.strip()      # not started (heavy lock or disk floor): neither pass nor fail
     return r.returncode != 0, r.stdout.strip()
@@ -51,7 +64,7 @@ if __name__ == '__main__':
     end = None
     if vd and (vd / 'voice/sentences.json').exists():
         rows = json.loads((vd / 'voice/sentences.json').read_text()); end = max(float(r['t0']) + float(r['dur']) for r in rows) + 0.3
-    fail, text = finished_pace(a[1], hook_s, end)
+    fail, text = finished_pace(a[1], hook_s, end, vd)
     if fail is None: print(f'PACE FINISHED RENDER: not run (heavy lock or disk floor). {text}'); sys.exit(3)
     print(text); print('PACE FINISHED RENDER: ' + ('FAIL (a still stretch the pictures pack missed: fix visuals/, film only that paragraph with shoot.py --probe 6 --range, then render)' if fail else 'PASS'))
     sys.exit(1 if fail else 0)
