@@ -13,11 +13,11 @@ The engine that decides what a job's end means is here, once, for this tool and 
 Exit: 0 passed, 1 a red (for good: only a new commit), 2 no verdict, 3 still running: run the SAME command again (it polls; nothing is bought twice).
 One run record, the ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 The jobs bought at once, with those of theirs still out, cost under $0.50 at worst. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, base64, collections, contextlib, datetime, glob, gzip, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tarfile, tempfile, time, types
+import argparse, base64, collections, contextlib, glob, gzip, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tarfile, tempfile, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
-import paidjob, spend_guard
+import clock, paidjob, spend_guard
 sys.path.insert(0, str(ROOT / 'pipeline/qa'))
 import packs      # which pictures pack the gates read
 import ci_image      # the prebuilt image of the suite and tests jobs
@@ -698,7 +698,7 @@ def place_listen(res, folder, root=None):
     try: rows = json.loads((folder / 'status.json').read_text())
     except (OSError, ValueError):
         print('  no sound report placed: the job sent no status.json' + (f" ({res['error']})" if res.get('error') else '')); return list(listen_all.NAMES)
-    audits = video / 'audits'; audits.mkdir(exist_ok=True); date = datetime.date.today().isoformat(); unplaced = []; lines = []
+    audits = video / 'audits'; audits.mkdir(exist_ok=True); date = clock.today().isoformat(); unplaced = []; lines = []
 
     def put(name, data):
         """-> the path: the newest file of this name when it holds the same bytes, else a new one"""
@@ -870,7 +870,7 @@ def slots_of(o, sha, source):
         steps = [s for s in PICTURE_STEPS if not (part.get('scene_film') and s == 'note_screen')]
         return [make_slot(sha, source, check, o.mode, part, part, steps, timeout=o.timeout, video=video, flavor=o.flavor, image=IMAGE)]
     if o.mode == 'listen':      # the date is the reports' name, never part of the key: a run of yesterday's commit is read, not bought again
-        return [make_slot(sha, source, check, o.mode, dict(part, date=datetime.date.today().isoformat()), part, list(listen_all.NAMES), timeout=o.timeout, video=video, flavor=o.flavor, image=IMAGE)]
+        return [make_slot(sha, source, check, o.mode, dict(part, date=clock.today().isoformat()), part, list(listen_all.NAMES), timeout=o.timeout, video=video, flavor=o.flavor, image=IMAGE)]
     setup, cmds, _ = ci_plan(sha)
     spec = dict(part, user='runner', setup=setup, **({'steps': cmds} if o.mode == 'suite' else {}))
     return [make_slot(sha, source, check, o.mode, spec, spec, suite_steps(cmds) if o.mode == 'suite' else part['files'], timeout=o.timeout, video=video, flavor=o.flavor)]

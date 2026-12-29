@@ -10,11 +10,12 @@ The cloud job (pipeline/cloud_checks.py listen content/<folder>) runs exactly th
 
 The sound is the newest version media.json records, by sha256, and every report names that sha256. A check that did not run is NOT RUN: it has no report and it never passes.
 usage: python3 pipeline/qa/listen_all.py plan content/<folder> OUT [YYYY-MM-DD]     prints the list and each command (runs nothing)"""
-import datetime, hashlib, json, pathlib, re, sys
+import hashlib, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline/imagery'))
-import media_sync
+sys.path.insert(0, str(ROOT / 'scripts'))
+import clock, media_sync
 
 # name -> (sound, sentences, report name after the date; {v} = the narration's version); longest first
 CHECKS = dict(
@@ -49,7 +50,7 @@ def command(name, video, sound, rows, report, version):
 
 def plan(video, out, date=None):
     """-> one dict a check: name, sound, sha, report, cmd, why_not (set: the check cannot run; it reads NOT RUN)"""
-    video = pathlib.Path(video); date = date or datetime.date.today().isoformat(); todo = []
+    video = pathlib.Path(video); date = date or clock.today().isoformat(); todo = []
     for name, (sound, rows, rep) in CHECKS.items():
         key, sha, version = recorded(video, sound)
         report = f"{out}/{date}_{rep.format(v=version or 'v1')}"
