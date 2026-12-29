@@ -3,10 +3,10 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - Albert 2026-12-14 P26, PL62 -> opening v2: too less, too slow, not captivating; pace counted on the plan, not... -> caught by: pre_albert.py, test_gate_order.py
 - i495 NEW -> GitHub's secret scan runs gitleaks' default rule generic-api-key, which the local hooks do not... -> no check yet
 - i621 PL232 -> No room for the end screen: a check that a film holds its last... -> no check yet
+- i646 NEW -> code that catches a refused download, logs it and goes on lets an old... -> no check yet
 - i032 PL70 -> check: test:tests/test_pipeline_render_guard.py
 - i033 PL71, P20 -> check: test:tests/test_pipeline_plan_holds.py
 - i253 PL116 -> check: test:tests/test_speedup_preview.py
 - i254 PL117 -> check: test:tests/test_speedup_draft_clean.py
 - i260 PL153 -> check: test:tests/test_r18_text_fit.py
-- i405 PL134 -> check: test:tests/test_map_card_words.py
-- ... and 54 more caught by a check: `evals/INBOX.md`
+- ... and 55 more caught by a check: `evals/INBOX.md`
