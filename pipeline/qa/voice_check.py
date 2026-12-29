@@ -158,6 +158,19 @@ def stale_line(video, part, rows):
     return False, f'FAIL {part}: stale voice: {n} of {m} lines changed since voicing; first: ' + ' | '.join(first) + ': voice the part again (the narration and its timing file were made from an older script)'
 
 
+def length_faults(video, work=None):
+    """-> FAIL lines where a narration on this disk and its timing file differ in length (cloudpics_review1:F2: a voice that does not belong to the timings films a wrong
+    film). No script comparison: a pack of a rewritten script over the old voice is a legitimate preview. A part with no sound or no timing file is not judged here."""
+    video = pathlib.Path(video); out = []
+    for part in ('hook', 'body'):
+        wav = pick_narration(video, work, part, download=False); tim = video / f'voice/{part}_sentences.json'
+        if wav is None or not tim.exists(): continue
+        if part == 'hook': ok, line = compare_hook('hook', wav_seconds(wav), sentences_end(tim), video, out)
+        else: ok, line = compare('body', wav_seconds(wav), sentences_end(tim))
+        if not ok: out.append(line)
+    return [l for l in out if l.startswith('FAIL')]
+
+
 def check(video, work=None, stage='opening', hook=None, body=None):
     """-> (ok, lines). Never downloads (pass hook / body paths that pick_narration already fetched); a missing file is a FAIL (render) or a skipped body (opening)."""
     video = pathlib.Path(video); v = video / 'voice'; ok_all, out = True, []

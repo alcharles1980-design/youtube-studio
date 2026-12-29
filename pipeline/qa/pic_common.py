@@ -8,7 +8,7 @@ Numbers: pipeline/qa/picture_targets.json. Reviewed exceptions: <video>/visuals/
   legibility: {"<key>": {reason: "..."}}    key, as written in legibility.md: the small text; "no headline: <biggest text on that screen>";
                                             the new words of a rushed screen; or the name of a drawn picture whose words could not be read (cv_x_0)
 An exception without a reason of 15+ characters is ignored."""
-import hashlib, json, pathlib, re
+import hashlib, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STRICT_FROM = '2026-12-23'
@@ -62,6 +62,22 @@ def missing_pictures(video):
     """ids named by the notes with no local file."""
     have = pictures(video)
     return [i for i in notes(video) if i not in have]
+
+
+def film_pictures(video):
+    """-> ({id: path}, [ids not on this machine]) of the pictures the FILM shows. A scene film (visuals/SCENES.yaml is what is filmed): the drawn pictures its scenes name,
+    and any named in the hook page or the panel files. Any other video, or a scene list that names none: every picture, as pictures() does."""
+    video = pathlib.Path(video); have = pictures(video)
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+    if not scene_plan.filmed(video): return have, missing_pictures(video)
+    named = [str(p.get('file')) for _, _, p, _ in scene_plan.pictures(video)]
+    if not named: return have, missing_pictures(video)
+    want = {pathlib.PurePosixPath(n).stem for n in named if n.startswith(('visuals/backgrounds/', 'visuals/images/', 'visuals/pictures/'))}
+    want = {s for s in want if not s.startswith(('ch_', 'cv_'))}
+    text = ' '.join(f.read_text(errors='replace') for f in [video / 'visuals/hook_page.py', *sorted((video / 'visuals/v5').glob('*.yaml'))] if f.is_file())
+    words = set(re.findall(r'\w+', text))
+    want |= {s for s in {*have, *notes(video)} if s in words}
+    return {s: f for s, f in have.items() if s in want}, sorted(s for s in want if s not in have)
 
 
 def sha(path): return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()

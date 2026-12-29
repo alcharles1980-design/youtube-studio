@@ -297,6 +297,9 @@ def main(a):
              else 'word-count ESTIMATES (no body voice yet)' + ('; the hook keeps its recorded timings' if p['hook_real'] else '')))
     print(f"check copy {p['copy']}; work {work}; out {out}")
     if '--plan' in flags: return p
+    import voice_check      # cloudpics_review1:F2, here and in the cloud job: a narration that does not belong to the timing files films a wrong film
+    wrong = voice_check.length_faults(p['video'])
+    if wrong: sys.exit('PICTURES PACK: nothing was filmed: the voice on this disk does not belong to the timing files.\n' + '\n'.join(wrong))
     guard_accepted(p['video'], allow)               # PILOT_LESSONS 97: pictures start only on a script Albert accepted (exit 2)
     heavylock.acquire(f"pictures_pack {p['video'].name}")      # Q12: one heavy job on the machine at a time
     diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders

@@ -851,9 +851,9 @@ def check_fix_quotes(v, add):
 
 def newest_pack(v):
     """-> the newest pictures pack folder of THIS video (WORK/pictures_*/frame_fill.txt whose first line is 'video: <name>'), or None."""
-    packs = sorted(WORK_DIR.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
-    mine = next((f for f in packs if f.read_text().split('\n', 1)[0] == f'video: {v.name}'), None)
-    return mine.parent if mine else None
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import packs
+    f = packs.newest(WORK_DIR, 'frame_fill.txt', v, lambda f: f.read_text().split('\n', 1)[0] == f'video: {v.name}')
+    return f.parent if f else None
 
 
 def check_media_listed(v, add):
@@ -947,8 +947,7 @@ def check_frame_variety(v, add):
             if not fails: add('PASS', 'SCENE-EVENTS: every event scene sits only where the spoken words name that event')
         except Exception as e: add('WARN', f'SCENE-EVENTS: could not run scene_events.py ({type(e).__name__}: {str(e)[:80]})')
     if (here / 'frame_fill.py').exists():
-        packs = sorted(WORK_DIR.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
-        mine = next((f for f in packs if f.read_text().split('\n', 1)[0] == f'video: {v.name}'), None)
+        pk = newest_pack(v); mine = pk / 'frame_fill.txt' if pk else None
         if not mine: add('FAIL' if r17_video(v) else 'WARN', 'FRAME: no pictures pack with a frame_fill.txt for this video yet (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)'); return
         rows = mine.read_text().splitlines()[1:]; bad = [r for r in rows if r.startswith('FAIL FRAME-FILL ')]
         for r in bad[:6]: add('FAIL', 'FRAME ' + r.replace('FAIL FRAME-FILL ', '', 1)[:200])

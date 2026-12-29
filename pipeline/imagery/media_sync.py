@@ -100,6 +100,13 @@ def narration(video, names=('hook_mix.wav', 'body.wav')):
             if sha(p) != want: raise SystemExit(f'media_sync: {key} on the hub is not the file media.json records')
             f.parent.mkdir(parents=True, exist_ok=True); t = f.with_name(f.name + '.tmp'); shutil.copy(p, t); os.replace(t, f)
         used.append(key); print(f'media_sync: voice/{n} = {key}')
+    cuts = {re.match(r'voice/(v\d+/)?', k)[1] for k in used if k.endswith('.wav')}
+    if len(cuts) > 1: raise SystemExit(f'media_sync: the newest recorded files are of different cuts ({", ".join(used)}): record the whole narration of one version in media.json')
+    for cut in cuts - {None}:      # cloudpics_review1:F2: the timing files here must be the ones recorded with that cut
+        for t in ('sentences.json', 'narration_words.json'):
+            want = (files.get(f'voice/{cut}final/{t}') or {}).get('sha256'); f = video / 'voice' / t
+            if want and f.exists() and sha(f) != want:
+                raise SystemExit(f'media_sync: voice/{t} here is not the one recorded with voice/{cut}final: media.json lists another voice than the timing files are of')
     return used
 
 

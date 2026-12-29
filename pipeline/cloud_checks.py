@@ -12,11 +12,13 @@ The engine that decides what a job's end means is here, once, for this tool and 
 Exit: 0 passed, 1 a red (for good: only a new commit), 2 no verdict, 3 still running: run the SAME command again (it polls; nothing is bought twice).
 One run record, the ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 The jobs bought at once, with those of theirs still out, cost under $0.50 at worst. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, base64, collections, contextlib, glob, gzip, hashlib, json, pathlib, re, shutil, subprocess, sys, tarfile, tempfile, time, types
+import argparse, os, base64, collections, contextlib, glob, gzip, hashlib, json, pathlib, re, shutil, subprocess, sys, tarfile, tempfile, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
 import paidjob, spend_guard
+sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+import packs      # which pictures pack the gates read
 import ci_image      # the prebuilt image of the suite and tests jobs
 import ci_shards      # CI's own split and its own "every file ran in exactly one shard" verdict (one shard logic)
 
@@ -623,7 +625,7 @@ def place_caches(tar):
     """the readings of the job's model checks into .cache/. Only the three folders and plain file names: the archive is a job's output, not trusted to name a path"""
     with tarfile.open(tar) as t:
         for m in t:
-            if not (m.isfile() and re.fullmatch(r'(ocr_pictures|note_match|r19_embeddings)/[0-9a-f]+(\.v\d+)?\.(json|npy)', m.name)): continue
+            if not (m.isfile() and re.fullmatch(r'(ocr_pictures|note_match|r19_embeddings)/[0-9a-f]+(\.v\d+(-[0-9a-f]+)?)?\.(json|npy)', m.name)): continue
             dst = ROOT / '.cache' / m.name; dst.parent.mkdir(parents=True, exist_ok=True)
             tmp = dst.with_name(f'.tmp-{dst.name}'); tmp.write_bytes(t.extractfile(m).read()); tmp.replace(dst)
 
@@ -640,8 +642,15 @@ def place_pack(res, folder):
         print('  pictures pack NOT placed: the run did not finish it (' + (res.get('error') or (f'{len(missing)} file(s) missing' if missing else 'the pack stopped early')) + '); the gates keep reading what they read before'); return None
     out = ROOT / 'WORK' / f"pictures_cloud_{name}_{res['commit'][:8]}"; work = out.with_name(out.name + '_work')
     mark = dict(commit=res['commit'], tag=res.get('tag'), video=name)
+    def aged():      # the files carry the COMMIT's time, never the time of collecting (packs.py), and a pack of other files than these is said at once
+        when = packs.made_at(ROOT, res['commit'])
+        for d in (out, work):
+            for x in d.rglob('*') if d.is_dir() else []:
+                if x.is_file(): os.utime(x, (when, when))
+        why = packs.stale(out, ROOT / 'content' / name)
+        if why: print(f'  the gates will NOT read this pack: {why}')
     try:
-        if json.loads((out / 'cloud_pack.json').read_text()) == mark: print(f'  pictures pack: {out}'); return out
+        if json.loads((out / 'cloud_pack.json').read_text()) == mark: aged(); print(f'  pictures pack: {out}'); return out
     except (OSError, ValueError): pass
     tmp, tmpw = out.with_name('.tmp-' + out.name), work.with_name('.tmp-' + work.name)
     for d in (tmp, tmpw): shutil.rmtree(d, ignore_errors=True)
@@ -650,14 +659,14 @@ def place_pack(res, folder):
     (tmp / 'cloud_pack.json').write_text(json.dumps(mark))
     for d in (out, work): shutil.rmtree(d, ignore_errors=True)
     if tmpw.is_dir(): tmpw.rename(work)      # the pages first: the pack is found by its frame_fill.txt, so it appears last
-    tmp.rename(out)
+    tmp.rename(out); aged()
     print(f'  pictures pack: {out}')
     return out
 
 
 def pictures_report(sha, check, seen):
     """the newest finished job's pack placed, what it did not run said, and where its minutes went"""
-    for j in seen[check].jobs:
+    for j in reversed(seen[check].jobs):      # the newest that reported: the one download folder holds ITS files (the last booked), never an older job's
         if not j.res: continue
         folder = ROOT / 'WORK/cloud_checks/checks' / sha / check
         for line in j.res.get('skipped') or []: print('  ' + line)
@@ -666,6 +675,7 @@ def pictures_report(sha, check, seen):
         if t.is_file(): print('  pack steps: ' + '; '.join(' '.join(l.split()) for l in t.read_text().splitlines()))
         try: place_pack(j.res, folder)
         except Exception as e: print(f'  pictures pack NOT placed ({why_of(e)}); run the same command again')
+        return
 
 
 # ---------- what a person sees and does next ----------
