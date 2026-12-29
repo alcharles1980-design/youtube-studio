@@ -3,13 +3,13 @@ Objective: build a faceless YouTube channel business
 Current task: 6. Pictures (gates 6-7b): Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped (19 Dec 2026: 4 rocket s...
 Project: youtube-studio
 Branch: video/spacex-filings-story
-Status: building
+Status: blocked
 
 ## Next step
-- python3 scripts/engine.py next  (stage: 6. Pictures (gates 6-7b); then do the box named there)
+- HELD by a STOP: 2026-12-17-spacex-filings-story: status behind the work: 2 file(s) of a later stage exist (media.json previews/full-v5-phone-720p.mp4 (a full render); media.json renders/full-v5-upload-1080p.mp4 (a... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).
 
 ## This video (from its status.md through scripts/engine.py)
-- 2026-12-17-spacex-filings-story: 6. Pictures (gates 6-7b) | agent: art-director | Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cr...
+- 2026-12-17-spacex-filings-story: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-17-spacex-filings-story: status behind the work: 2 file(s) of a later stage exist (media.json previews/full-v5-phone-72...
 - (other videos: 2; `python3 scripts/state.py show`)
 
 ## Blockers / needs Albert (this video first; what blocks work now first)
@@ -17,6 +17,9 @@ Status: building
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]
 - [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]
 - (+86 more: ops/asks.yaml)
+
+## STOP brakes (python3 scripts/engine.py check)
+- 2026-12-17-spacex-filings-story: status behind the work: 2 file(s) of a later stage exist (media.json previews/full-v5-phone-720p.mp4 (a full render); media.json renders/full-v5-upload-1080p.mp4 (a full render)) but t...
 
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 

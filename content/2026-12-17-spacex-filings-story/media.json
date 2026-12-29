@@ -204,6 +204,26 @@
       "what": "SpaceX v5 final narration (draft 5d, raw takes, 15:37); copy to voice/ (WORK for narration.wav) to use it: the files at voice/*.wav on the store are still version 4",
       "sha256": "4fb46ea8b67a373e1712935757270bdb91a78c8c9fece90409cb49543f0af8e0",
       "size": 152597
+    },
+    "previews/full-v5-phone-720p.mp4": {
+      "what": "SpaceX v5 first full cut, phone copy, 28 Dec 2026",
+      "sha256": "2ccb586af332706999292869cb05f4a51dc9b805ff33a96d2e97371013bc61bc",
+      "size": 57750122
+    },
+    "renders/full-v5-upload-1080p.mp4": {
+      "what": "SpaceX v5 first full cut, 1080p upload copy, 28 Dec 2026 (not approved, not uploaded)",
+      "sha256": "b67b0126d81f77654fe3af09b46a393a3f32da2cfdc14bec939c4015f7bc43ec",
+      "size": 384069129
+    },
+    "thumbnail/v5-thumbnail.png": {
+      "what": "v5 thumbnail A (MUSK'S PROFIT ENGINE), not approved",
+      "sha256": "22a0d2f80f2d1506fe416aae27cc3906e6e96a3159dfee29e71ee8f441bcd03d",
+      "size": 1189480
+    },
+    "thumbnail/v5-thumbnail-b.png": {
+      "what": "v5 thumbnail B (MUSK'S AI BILL), not approved",
+      "sha256": "112481c61264b51b82babecb90cc4f4c5e6fecf37764a5fe2db8971ebf103cb1",
+      "size": 1288180
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."

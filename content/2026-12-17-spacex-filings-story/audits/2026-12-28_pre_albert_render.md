@@ -1,8 +1,8 @@
-# pre_albert render: FAIL (2026-12-28 22:06 ET)
+# pre_albert render: FAIL (2026-12-28 22:10 ET)
 
 - video: /home/claude/v5_build/final/phone-720p.mp4
 - sha256: 2ccb586af332706999292869cb05f4a51dc9b805ff33a96d2e97371013bc61bc
-- stored: not listed in media.json
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-17-spacex-filings-story/previews/full-v5-phone-720p.mp4
 - contact sheet: none found next to the video
 
 ```
@@ -65,6 +65,7 @@ NOTE PASS body voice matches the current script (170 lines, by text and by spoke
 NOTE PASS body: narration 898.15 s, timings end 898.15 s, difference -0.00 s (limit 0.5 s)
 NOTE NUMBER HOLDS: 3 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE headline: SpaceX spent $19.6bn on building: a cut at 2.80 s (score 0.33) inside the hold 0.2-5 s, declared the same figure: the headline stays while the photo behind it changes once
+NOTE phone-720p.mp4 is on Hugging Face as videos/2026-12-17-spacex-filings-story/previews/full-v5-phone-720p.mp4 with the same sha256
 FAIL MADE-FROM: visuals/hook_page.py changed after the video was made (sha256 differs): film it again
 FAIL VIEWER-TEST: 2026-12-19_value_review_draft3x.md read script ceece67433fc, not the current 2f8a3a0bb954: the final draft has no viewer test (Viewer test: PASS)
 FAIL CONTRACT: SCREEN-CHANGED: 2026-12-28_fact_review_draft5d_r7.md: Screen sha 56b4473a3db5 is not the screens now (d3a0d730b447): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the s
@@ -76,7 +77,6 @@ FAIL CONTRACT: FRAME body/159.21s: bare 34%, cards 1 ; 34% bare background (over
 FAIL CONTRACT: FRAME body/171.06s: bare 86%, cards 0 ; 86% of the frame is bare background (over 45%)
 FAIL CONTRACT: FRAME body/191.32s: bare 67%, cards 0 ; 67% of the frame is bare background (over 45%)
 FAIL CONTRACT: and 26 more FAIL lines: python3 pipeline/qa/contract_check.py <folder> --stage voice
-FAIL MEDIA: phone-720p.mp4 (sha256 2ccb586af332) is not listed in media.json under files with that sha256: upload exactly this file to Hugging Face and list it as {"what", "sha256", "size"}
 FAIL STATE: state files are stale: run python3 scripts/state.py write
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
