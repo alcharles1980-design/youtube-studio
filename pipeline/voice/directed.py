@@ -99,7 +99,7 @@ def prepare(a):
     for k, r in sorted(todo, key=lambda x: -len(x[1]['say'])):     # longest first onto the least loaded job
         j = load_.index(min(load_)); jobs[j].append(k); load_[j] += len(r['say'])
     for j, ks in enumerate(jobs):
-        rows = [dict(J[k], full_row=k, takes=takes_for(J[k], st, a.version, a.takes, bool(Q & set(J[k]['idx'])))) for k in sorted(ks)]
+        rows = [dict(J[k], full_row=k, name=a.name, new_only=a.new_only, takes=takes_for(J[k], st, a.version, a.takes, bool(Q & set(J[k]['idx'])))) for k in sorted(ks)]
         if a.new_only:                  # a seed in the take: its key gets the job number and cannot hide an earlier take
             for r in rows:
                 for n, t in enumerate(r['takes']): t['seed'] = 2000 + 1000 * n
@@ -115,8 +115,19 @@ def jobfiles(v, ver): return sorted(v.glob(f'directed_{ver}_job*.json'), key=lam
 def prefix(a, j): return f'spx{a.name}{a.version.lower()}{j}'
 
 
+def chosen_jobs(a, v):
+    """The job files to launch or fetch. A file is sent only under the --name it was prepared with."""
+    files = [f for f in jobfiles(v, a.version) if number(f) >= a.from_job]
+    if not files: raise SystemExit(f'DIRECTED: no job file {a.version} numbered {a.from_job} or higher')
+    for f in files:
+        made = {r.get('name') for r in load(f)} - {None}
+        if made and made != {a.name}: raise SystemExit(f'DIRECTED: {f.name} was prepared as {", ".join(sorted(made))}, not {a.name}: start at your own jobs with --from-job')
+        if not made and a.name != 'v5' and a.from_job <= 1: raise SystemExit(f'DIRECTED: {f.name} records no name: say which jobs are {a.name} with --from-job')
+    return files
+
+
 def launch(a):
-    v = vdir(a.video); files = [f for f in jobfiles(v, a.version) if number(f) >= a.from_job]
+    v = vdir(a.video); files = chosen_jobs(a, v)
     n = len(files)
     print(f'{n} jobs x timeout {a.timeout} s x ${PRICE_H}/h: worst case ${n * a.timeout / 3600 * PRICE_H:.2f}')
     p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), a.video, '--stage', 'voice', '--lines', str(v / f'{a.name}_joined_lines.json')], capture_output=True, text=True, cwd=ROOT)
@@ -136,7 +147,7 @@ def fetch(a):
     import shutil
     sys.path.insert(0, str(HERE)); import launch_job as L, paidjob
     H = L.hf(); api = H.HfApi(); v = vdir(a.video)
-    numbers = [number(f) for f in jobfiles(v, a.version) if number(f) >= a.from_job]
+    numbers = [number(f) for f in chosen_jobs(a, v)]
     ids = {}                                   # job number -> the newest job id with this prefix (read from the hub's own job list)
     for job in sorted(api.list_jobs(), key=lambda x: x.created_at):
         m = re.fullmatch(rf'{prefix(a, "")}(\d+)', (job.environment or {}).get('VOICE_PREFIX', ''))

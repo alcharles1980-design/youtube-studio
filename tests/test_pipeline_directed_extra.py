@@ -62,6 +62,25 @@ def main():
         (v / 'directed_A_job1.json').write_text(json.dumps([dict(say=l['say'], full_row=k, takes=[{}]) for k, l in enumerate(lines) if k != 1]))
         X.main(args + [str(td)])
         if not refused(args + [str(td)]): fails.append(f'S4: the same words were prepared twice: {[f.name for f in X.jobfiles(v, "A")]}')
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d); v, lines = setup(d)
+        # v6tools_review1 S5: another --name never sends job files made under the first name; v6tools_review1 S9: --from-job past the last job is refused
+        (v / 'v5_joined_lines.json').write_text('[]')
+        X.main(['prepare', str(d / 'video'), '--version', 'A', '--takes', '2', '--jobs', '2'])
+        ran = []
+        class R: returncode, stdout, stderr = 0, 'job ok', ''
+        real, X.subprocess.run = X.subprocess.run, lambda cmd, **k: ran.append(cmd) or R()
+        try:
+            go = ['launch', str(d / 'video'), '--version', 'A']
+            if not refused(go + ['--name', 'v6']): fails.append(f'S5: --name v6 launched the v5 job files ({len(ran)} calls)')
+            if not refused(go + ['--name', 'v6', '--from-job', '2']): fails.append('S5: a job file recorded as v5 launched as v6')
+            if refused(go): fails.append(f'S5: the files of this name are refused: {refused(go)}')
+            (v / 'directed_A_job9.json').write_text('[{}]')      # an older job file with no name recorded
+            if not refused(go + ['--name', 'v6']): fails.append('S5: unrecorded files launched under another name without --from-job')
+            if refused(go + ['--name', 'v6', '--from-job', '9']): fails.append('S5: an unrecorded file named with --from-job is refused')
+            ran.clear()
+            if not refused(go + ['--from-job', '99']): fails.append(f'S9: --from-job 99 launched nothing and reported success ({len(ran)} calls)')
+        finally: X.subprocess.run = real
     print('\n'.join(fails) if fails else 'directed extra-passage tests: all good')
     return 1 if fails else 0
 
