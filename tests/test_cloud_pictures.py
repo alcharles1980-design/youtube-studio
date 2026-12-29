@@ -6,7 +6,7 @@ import atexit, hashlib, io, json, pathlib, shutil, sys, tarfile, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 for d in ('tests', 'pipeline', 'pipeline/qa', 'pipeline/imagery', 'pipeline/render/engine'): sys.path.insert(0, str(ROOT / d))
 import test_cloud_checks as base
-import cloud_checks, contract_check, media_sync, pictures_pack as pack
+import cloud_checks, contract_check, media_sync, packs, pictures_pack as pack
 
 LINES = ('PACE', 'INFO', 'FRAME', 'VARIETY', 'UNIQUE', 'ARCHIVE', 'MOTION', 'LAYOUT', 'TEXTFIT', 'COUNT', 'NEARCOPY', 'SCENES', 'SHOTS', 'OCR', 'NOTEMATCH', 'LEGIBILITY')
 PIN = "REVISION = '6b7c523703ae26e39be4b03774966f8571c7f523'\n"
@@ -146,21 +146,157 @@ def got_pack(d, name, finished=True, files=(), commit='a' * 40, tag='t1', error=
     return dict(check=f'pictures-{name}', commit=commit, tag=tag, error=error, pack=listed + list(files)), f
 
 
+def film_repo(d, name, day=1):
+    """a git checkout with one video, committed on a given day -> (video folder, commit)"""
+    v = d / 'content' / name; (v / 'visuals').mkdir(parents=True, exist_ok=True)
+    if not (d / '.git').exists(): base.git(d, 'init', '-q', '-b', 'main')
+    return v, commit(d, v, 'first', day)
+
+
+def commit(d, v, text, day):
+    import os
+    (v / 'visuals/SCENES.yaml').write_text(f'scenes: []  # {text}\n'); base.git(d, 'add', 'content')
+    old = dict(os.environ)
+    try: os.environ.update(GIT_COMMITTER_DATE=f'2026-12-{day:02d}T12:00:00Z'); base.git(d, 'commit', '-qm', text)
+    finally: os.environ.clear(); os.environ.update(old)
+    return base.git(d, 'rev-parse', 'HEAD')
+
+
+def pace_pack(d, name, sha, verdict):
+    res, folder = got_pack(d, name, commit=sha, tag=sha[:8] + verdict)
+    (folder / 'pack/map.md').write_text(f'# map\nPACE {verdict} ({sha[:8]})\n'); (folder / 'pack/textfit.json').write_text(json.dumps(dict(video=name, steps=[])))
+    (folder / 'pack/legibility.json').write_text(json.dumps(dict(video=name)))
+    res['pack'] += ['pack/textfit.json', 'pack/legibility.json']
+    return res, folder
+
+
+def test_an_older_commits_pack_never_gets_in_front_of_the_current_one():
+    """cloudpics_review1:F1: current commit red, then an older green job collected: the gates read the older one"""
+    import scene_plan, text_fit, legibility
+    d = tmp(); name = '2026-12-25-t'; v, a = film_repo(d, name, day=1); b = commit(d, v, 'second', 2)
+    undo = [patched(cloud_checks, 'ROOT', d), patched(contract_check, 'WORK_DIR', d / 'WORK'), patched(scene_plan, 'WORK', d / 'WORK'), patched(contract_check, 'r17_video', lambda v: True)]
+    def pace():
+        got = []; contract_check.check_pace_overlap(v, lambda s, m: got.append((s, m))); return [g for g in got if g[1].startswith('PACE')][0]
+    try:
+        cloud_checks.place_pack(*pace_pack(d, name, b, 'FAIL'))
+        assert pace()[0] == 'FAIL' and b[:8] in pace()[1], pace()
+        old = pace_pack(d, name, a, 'PASS'); cloud_checks.place_pack(*old)
+        assert pace()[0] == 'FAIL' and b[:8] in pace()[1], ('a red became a pass', pace())
+        mine = d / f'WORK/pictures_cloud_{name}_{b[:8]}'
+        assert contract_check.newest_pack(v) == mine and scene_plan.built_pages(v)[0][0].parent.name == mine.name + '_work'
+        for f, _ in (text_fit.newest_measure(v, d / 'WORK'), legibility.newest(v, d / 'WORK')): assert f.parent == mine, f
+        shutil.rmtree(mine)      # only the older commit's pack is left
+        assert contract_check.newest_pack(v) is None and pace()[0] == 'FAIL' and scene_plan.built_pages(v) == [], pace()
+        assert text_fit.newest_measure(v, d / 'WORK') == (None, None) and legibility.newest(v, d / 'WORK') == (None, None)
+    finally:
+        for u in undo: u()
+
+
+def test_a_cloud_pack_is_not_read_after_its_inputs_change_and_nothing_older_takes_its_place():
+    d = tmp(); name = '2026-12-25-t'; v, a = film_repo(d, name)
+    undo = [patched(cloud_checks, 'ROOT', d), patched(contract_check, 'WORK_DIR', d / 'WORK')]
+    try:
+        local = d / 'WORK/pictures_local'; local.mkdir(parents=True); (local / 'frame_fill.txt').write_text(f'video: {name}\n')
+        import os; os.utime(local / 'frame_fill.txt', (10, 10))
+        out = cloud_checks.place_pack(*got_pack(d, name, commit=a)); assert contract_check.newest_pack(v) == out
+        (v / 'visuals/picture_checks_ok.yaml').write_text('{}'); assert contract_check.newest_pack(v) == out, 'a reviewed exception is read at judging time'
+        (v / 'visuals/SCENES.yaml').write_text('scenes: []  # edited\n')
+        assert contract_check.newest_pack(v) is None, 'a stale pack, or the older local one, was read'
+    finally:
+        for u in undo: u()
+
+
+def test_only_the_newest_job_of_a_commit_is_placed():
+    """cloudpics_review1:F3"""
+    placed = []
+    jobs = [types.SimpleNamespace(tag=t, res=dict(tag=t)) for t in ('older', 'newer')] + [types.SimpleNamespace(tag='newest-no-result', res=None)]
+    undo = patched(cloud_checks, 'place_pack', lambda res, folder: placed.append(res['tag']))
+    try: cloud_checks.pictures_report('s', 'c', {'c': types.SimpleNamespace(jobs=jobs)})
+    finally: undo()
+    assert placed == ['newer'], placed
+
+
+def test_a_pack_is_not_filmed_with_a_voice_that_does_not_belong_to_the_timings():
+    """cloudpics_review1:F2"""
+    import voice_check, wave
+    d = tmp(); v = d / 'x'; (v / 'voice').mkdir(parents=True)
+    def wav(name, s):
+        with wave.open(str(v / 'voice' / name), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(100); w.writeframes(b'\0\0' * int(100 * s))
+    for part, name in (('hook', 'hook_mix.wav'), ('body', 'body.wav')):
+        (v / f'voice/{part}_sentences.json').write_text(json.dumps([dict(t0=0, dur=10, text='x')])); wav(name, 10)
+    assert voice_check.length_faults(v) == []
+    wav('body.wav', 7); bad = voice_check.length_faults(v)
+    assert len(bad) == 1 and 'body' in bad[0], bad
+    films = []
+    undo = [patched(pack, 'plan', lambda x: dict(video=v, hook=0, timings='x', why=[], hook_real=False, copy=d / 'c')), patched(pack, 'guard_accepted', lambda *a: films.append('went on'))]
+    try:
+        try: pack.main([str(v), str(d / 'out')]); raise AssertionError('not refused')
+        except SystemExit as e: assert 'does not belong' in str(e), e
+    finally:
+        for u in undo: u()
+    assert not films
+
+
+def test_the_fetched_narration_is_refused_when_the_timing_files_are_of_another_cut():
+    """cloudpics_review1:F2: a new voice's timing files with media.json still listing the old voice"""
+    d = tmp(); v = d / 'v'; (v / 'voice').mkdir(parents=True); h = lambda b: hashlib.sha256(b).hexdigest()
+    (v / 'voice/body.wav').write_bytes(b'w'); (v / 'voice/sentences.json').write_text('new timings')
+    files = {'voice/v5/final/body.wav': {'sha256': h(b'w')}, 'voice/v5/final/sentences.json': {'sha256': h(b'old timings')}}
+    (v / 'media.json').write_text(json.dumps(dict(repo_id='d', folder='v/', files=files)))
+    fake = types.ModuleType('huggingface_hub'); fake.hf_hub_download = None; old = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    try:
+        try: media_sync.narration(v, ('body.wav',)); raise AssertionError('not refused')
+        except SystemExit as e: assert 'sentences.json' in str(e), e
+    finally:
+        if old: sys.modules['huggingface_hub'] = old
+        else: sys.modules.pop('huggingface_hub', None)
+
+
+def test_ocr_reads_only_the_pictures_the_film_shows():
+    import pic_common, scene_plan
+    d = tmp(); (d / 'visuals/backgrounds').mkdir(parents=True)
+    for n in ('used', 'onhook', 'old'): (d / f'visuals/backgrounds/{n}.jpg').write_text(n)
+    (d / 'visuals/hook_page.py').write_text("bg('onhook')\n"); (d / 'visuals/image_notes.yaml').write_text('images: {old: {note: x}, gone: {note: y}}\n')
+    scenes = [(None, 0, {'file': f'visuals/backgrounds/{n}.jpg'}, None) for n in ('used', 'lost')] + [(None, 0, {'file': 'visuals/archive/photo.jpg'}, None)]
+    undo = [patched(scene_plan, 'filmed', lambda v: True), patched(scene_plan, 'pictures', lambda v: scenes)]
+    try:
+        have, gone = pic_common.film_pictures(d); assert sorted(have) == ['onhook', 'used'] and gone == ['lost'], (have, gone)
+        undo.append(patched(scene_plan, 'pictures', lambda v: [])); assert sorted(pic_common.film_pictures(d)[0]) == ['old', 'onhook', 'used'], 'no list: read them all'
+    finally:
+        for u in reversed(undo): u()
+    undo = patched(scene_plan, 'filmed', lambda v: False)
+    try: assert sorted(pic_common.film_pictures(d)[0]) == ['old', 'onhook', 'used'] and pic_common.film_pictures(d)[1] == ['gone']
+    finally: undo()
+    assert 'film_pictures' in (ROOT / 'pipeline/qa/ocr_check.py').read_text()
+
+
+def test_a_changed_reader_does_not_take_another_readers_readings():
+    """cloudpics_review1:F4"""
+    import ocr_check
+    d = tmp(); (d / 'p.jpg').write_text('x'); before = ocr_check.cache_file(d / 'p.jpg').name
+    assert ocr_check.reader() in before
+    undo = patched(ocr_check, 'MAX_ROWS', 7)
+    try: assert ocr_check.cache_file(d / 'p.jpg').name != before
+    finally: undo()
+    import re
+    assert re.fullmatch(r'[0-9a-f]+(\.v\d+(-[0-9a-f]+)?)?\.json', before), before
+
+
 def test_a_collected_pack_lands_where_contract_check_reads_it():
     import scene_plan
-    d = tmp(); name = '2026-12-25-t'; v = d / 'content' / name; v.mkdir(parents=True)
+    d = tmp(); name = '2026-12-25-t'; v, head = film_repo(d, name)
     undo = [patched(cloud_checks, 'ROOT', d), patched(contract_check, 'WORK_DIR', d / 'WORK'), patched(scene_plan, 'WORK', d / 'WORK')]
     try:
         for kw in (dict(finished=False, tag='a'), dict(error='RuntimeError: apt', tag='b'), dict(files=['pack/gone.jpg'], tag='c')):
-            res, folder = got_pack(d, name, **kw)
+            res, folder = got_pack(d, name, commit=head, **kw)
             assert cloud_checks.place_pack(res, folder) is None and contract_check.newest_pack(v) is None, kw
-        res, folder = got_pack(d, name); out = cloud_checks.place_pack(res, folder)
-        assert out == d / f'WORK/pictures_cloud_{name}_aaaaaaaa' and contract_check.newest_pack(v) == out and (out / 'cloud_pack.json').is_file()
+        res, folder = got_pack(d, name, commit=head); out = cloud_checks.place_pack(res, folder)
+        assert out == d / f'WORK/pictures_cloud_{name}_{head[:8]}' and contract_check.newest_pack(v) == out and (out / 'cloud_pack.json').is_file()
         assert [f.name for f, _, _ in scene_plan.built_pages(v)] == ['page.html'] and not (out / 'pages').exists()
         for n in ('note_match/abc123.json', 'ocr_pictures/def.v1.json', 'r19_embeddings/0a.npy'): assert (d / '.cache' / n).is_file(), n
         assert not list(d.parent.glob('evil.json')) and not list(d.glob('**/evil.json'))
-        import os
-        os.utime(out / 'frame_fill.txt', (5, 5)); assert cloud_checks.place_pack(res, folder) == out and (out / 'frame_fill.txt').stat().st_mtime == 5, 'collect twice changes nothing'
+        (out / 'kept').write_text('x')
+        assert cloud_checks.place_pack(res, folder) == out and (out / 'kept').is_file() and (out / 'frame_fill.txt').stat().st_mtime == packs.made_at(d, head), 'collect twice changes nothing'
     finally:
         for u in undo: u()
 

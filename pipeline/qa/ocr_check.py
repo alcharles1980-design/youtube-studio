@@ -13,7 +13,7 @@ mostly grass, coin edges or girders: with it, SpaceX went from 37 flagged pictur
 FAIL for videos dated 2026-12-23 or later, else WARN. A reviewed false alarm goes in visuals/picture_checks_ok.yaml (pic_common.py).
 Limits (measured on SpaceX): about 3 flags in 10 are not lettering, so look at the crop; a word only one pass can read is missed; lettering under about 14 px high, curved, heavily tilted or drawn in outline is not found; a misread letter may show (HAREK reads WAREK).
 contract_check reads the cache only (.cache/ocr_pictures/<sha256>.json); a picture never read is reported, never passed."""
-import csv, difflib, io, json, os, pathlib, re, shutil, subprocess, sys, threading
+import csv, difflib, hashlib, inspect, io, json, os, pathlib, re, shutil, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pic_common as pc
@@ -161,7 +161,13 @@ def judge(spots, entry, dictionary):
     return out
 
 
-def cache_file(path): return CACHE / f'{pc.sha(path)}.v{VERSION}.json'
+def reader():
+    """the source of what turns a picture into readings (cloudpics_review1:F4): a change to it, with or without a new VERSION, reads every picture again"""
+    text = ''.join(inspect.getsource(f) for f in (tesseract, letters, letter_rows, row_images, read_spots)) + repr((MAX_ROWS, VARIANTS))
+    return hashlib.sha256(text.encode()).hexdigest()[:8]
+
+
+def cache_file(path): return CACHE / f'{pc.sha(path)}.v{VERSION}-{reader()}.json'
 
 
 def spots_of(path, read=False):
@@ -177,7 +183,7 @@ def spots_of(path, read=False):
 
 def findings(video, read=False):
     """-> ({picture id: [finding]}, [ids never read])"""
-    pics = pc.pictures(video); entries = pc.notes(video); ok = pc.exceptions(video, 'ocr')
+    pics, _ = pc.film_pictures(video); entries = pc.notes(video); ok = pc.exceptions(video, 'ocr')
     if read:
         if not shutil.which('tesseract'): raise RuntimeError('tesseract is not installed: apt-get install tesseract-ocr')
         with ThreadPoolExecutor(int(os.environ.get('YS_OCR_WORKERS') or 2)) as ex: list(ex.map(lambda p: spots_of(p, True), pics.values()))
@@ -196,7 +202,7 @@ def report(video, out):
     """OUT/ocr_report.md and a crop of every finding."""
     from PIL import Image
     out = pathlib.Path(out); (out / 'ocr_crops').mkdir(parents=True, exist_ok=True)
-    found, unread = findings(video); pics = pc.pictures(video)
+    found, unread = findings(video); pics, _ = pc.film_pictures(video)
     lines = [f'# Lettering found in AI pictures of {pc.name_of(video)}', '', f'{len(pics)} pictures, {len(found)} with lettering, {len(unread)} never read.', '',
              '| picture | read as | kind | confidence | crop |', '|---|---|---|---|---|']
     for i, fs in sorted(found.items()):
@@ -210,7 +216,7 @@ def report(video, out):
 
 def check(video):
     """-> [(FAIL|WARN|PASS, message)] from the cache."""
-    video = pathlib.Path(video); sev = pc.bad(video); pics = pc.pictures(video); gone = pc.missing_pictures(video)
+    video = pathlib.Path(video); sev = pc.bad(video); pics, gone = pc.film_pictures(video)
     if not pics and not gone: return []
     found, unread = findings(video); res = []
     cmd = f'python3 pipeline/qa/ocr_check.py content/{pc.name_of(video)}'

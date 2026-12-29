@@ -153,9 +153,9 @@ def copy_film(video, copy):
 def built_pages(video, work=None):
     """-> [(page file, its beats, meta or {})] of the newest pictures pack of this video (WORK/pictures_*_work/page.html and hook.html), else []. work: read this folder instead."""
     name = pathlib.Path(video).resolve().name
-    packs = sorted(WORK.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
-    pack = next((f.parent for f in packs if f.read_text().split('\n', 1)[0] == f'video: {name}'), None)
-    out = []
+    import packs
+    f = packs.newest(WORK, 'frame_fill.txt', video, lambda f: f.read_text().split('\n', 1)[0] == f'video: {name}')
+    pack = f.parent if f else None; out = []
     if work: folder = pathlib.Path(work)
     elif pack is None: return out
     else: folder = pack.parent / (pack.name + '_work')

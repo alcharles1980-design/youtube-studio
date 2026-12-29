@@ -98,18 +98,22 @@ def test_the_job_runs_every_check_and_a_check_that_did_not_run_never_passes():
     assert status['quotes_joins']['state'] == 'NOT RUN' and status['quotes_joins']['report'] is None and status['scrap_check']['state'] == 'FOUND', status
 
 
-def sent(folder, video, rows):
+def committed(root):
+    base.git(root, 'init', '-q', '-b', 'main'); base.git(root, 'add', '-A'); base.git(root, 'commit', '-qm', 'x'); return base.git(root, 'rev-parse', 'HEAD')
+
+
+def sent(folder, video, rows, commit):
     (folder / 'pack/listen').mkdir(parents=True, exist_ok=True)
     (folder / 'pack/listen/status.json').write_text(json.dumps([dict(dict(seconds=1, why='w', sound='body.wav', sha=sha(b'body.wav'), key='k'), **r) for r in rows]))
-    return dict(check='listen-x', commit='c' * 40, tag='t', seconds=60)
+    return dict(check='listen-x', commit=commit, tag='t', seconds=60)
 
 
 def test_only_reports_of_the_recorded_sound_are_placed_and_nothing_is_written_over():
     d = tmp(); v = film(d / 'r'); folder = d / 'job'; rep = folder / 'pack/listen'; rep.mkdir(parents=True)
     (rep / '2026-12-29_listen_body.md').write_text('new ' + sha(b'body.wav')); (v / 'audits').mkdir(); (v / 'audits/2026-12-29_listen_body.md').write_text('older')
     (rep / '2026-12-29_listen_close.md').write_text('other sound')
-    res = sent(folder, v, [dict(name='listen_body', state='DONE', report='2026-12-29_listen_body.md'), dict(name='listen_close', state='DONE', report='2026-12-29_listen_close.md'),
-                           dict(name='listen_hook', state='NOT RUN', report=None)])
+    head = committed(d / 'r'); res = sent(folder, v, [dict(name='listen_body', state='DONE', report='2026-12-29_listen_body.md'), dict(name='listen_close', state='DONE', report='2026-12-29_listen_close.md'),
+                           dict(name='listen_hook', state='NOT RUN', report=None)], head)
     cloud_checks.place_listen(res, folder, root=d / 'r'); cloud_checks.place_listen(res, folder, root=d / 'r')
     assert (v / 'audits/2026-12-29_listen_body.md').read_text() == 'older' and not (v / 'audits/2026-12-29_listen_close.md').exists()
     new = [f.name for f in v.glob('audits/*_listen_body.md')]
@@ -117,6 +121,22 @@ def test_only_reports_of_the_recorded_sound_are_placed_and_nothing_is_written_ov
     summary = sorted(v.glob('audits/*_listen_cloud.md'))[-1].read_text()
     for n in listen_all.NAMES: assert n in summary, (n, summary)
     assert 'listen_close: NOT RUN' in summary and 'listen_hook: NOT RUN' in summary and 'scrap_check: NOT RUN: the job did not report it' in summary, summary
+
+
+def test_reports_of_an_older_commit_are_not_placed():
+    d = tmp(); v = film(d / 'r'); head = committed(d / 'r'); folder = d / 'job'; rep = folder / 'pack/listen'; rep.mkdir(parents=True)
+    (rep / '2026-12-29_listen_body.md').write_text('older pass ' + sha(b'body.wav'))
+    (v / 'voice/body_sentences.json').write_text('[1]')      # the timings were changed after that commit
+    cloud_checks.place_listen(sent(folder, v, [dict(name='listen_body', state='DONE', report='2026-12-29_listen_body.md')], head), folder, root=d / 'r')
+    assert not list(v.glob('audits/*_listen_body.md')) and 'listen_body: NOT RUN' in next(v.glob('audits/*_listen_cloud.md')).read_text()
+
+
+def test_only_the_newest_jobs_reports_are_placed():
+    import types
+    got = []; old = cloud_checks.place_listen; cloud_checks.place_listen = lambda res, folder: got.append(res['tag'])
+    try: cloud_checks.listen_report('s', 'c', {'c': types.SimpleNamespace(jobs=[types.SimpleNamespace(res=dict(tag=t)) for t in ('older', 'newer')])})
+    finally: cloud_checks.place_listen = old
+    assert got == ['newer'], got
 
 
 def test_the_command_expects_every_check():
