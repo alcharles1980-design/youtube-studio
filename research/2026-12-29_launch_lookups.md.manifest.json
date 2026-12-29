@@ -1,16 +1,16 @@
 {
   "output": "research/2026-12-29_launch_lookups.md",
-  "sha256": "f9d2aa01a6ef1a59994fc5707a7bcb0bfe82230b3c6ea63383104873649817f0",
-  "created_utc": "2026-12-29T15:10:46+00:00",
-  "commit": "f43b758f",
+  "sha256": "7926b7a5b279ef3e341c5d7f6c29befede1291f07746a3ad4ce28745558b76b5",
+  "created_utc": "2026-12-29T15:39:29+00:00",
+  "commit": "a9a10c07",
   "branch": "ops/launch-lookups",
   "dirty": true,
-  "command": "scripts/manifest.py research/2026-12-29_launch_lookups.md --model claude-sonnet-5-6 --notes web reading only; raw rows in research/data/2026-12-29_launch_lookups/",
+  "command": "scripts/manifest.py research/2026-12-29_launch_lookups.md --model claude-sonnet-5-6 --notes web reading only; section D added: reference voices",
   "feeds": [],
   "rows_fetched": {},
   "params": {},
   "experiment": "",
   "cost_per_share_round_trip": 0.005,
   "produced_by": "claude-sonnet-5-6",
-  "notes": "web reading only; raw rows in research/data/2026-12-29_launch_lookups/"
+  "notes": "web reading only; section D added: reference voices"
 }
