@@ -110,3 +110,4 @@ date,area,event,real,findings,source,sha
 2026-12-28,review-learning,review,0,,docs/reviews/notes_review2.md,b7902234f97e063559abc39ae20926dfc865ebbfe2098a0d65f55b35a86f8c7a
 2026-12-29,voice,review,7,S1;S2;S3;S4;S5;S6;S7,docs/reviews/v6tools_review1.md,ef65293ae8eb5cde89421dd317fc1b1e06eb329e366cac761e98df93117c45c7
 2026-12-29,voice,review,0,,docs/reviews/v6tools_review2.md,4d0d6d7b3c6603c1837ca86a4def4988cf0c7a2c60ecb5c632f9465ef7fcb7f7
+2026-12-29,review-gates,review,0,,docs/reviews/v6late_review2.md,f36cb7a3b9d77deb0de46db27aaaf0a431223fb28c47b66afe9be200f80330af
