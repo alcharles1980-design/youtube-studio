@@ -8,7 +8,7 @@ p08.1.0: {mode: line, title: "FALCON 1", items: [["March 2006", "first flight fa
 p09.1.1: {mode: sum, title: "18 AUGUST 2006", items: [["NASA", "agreement", cyan], ["&#8594;", "", yellow], ["$278m", "to SpaceX, in steps", yellow]]}
 p13.1.2: {mode: line, title: "FALCON 1", items: [["March 2006", "failed", x], ["March 2007", "about 300 km, no orbit", x], ["August 2008", "failed", x]]}
 p14.2.1: {mode: line, title: "FALCON 1", items: [["2006", "failed", x], ["2007", "failed", x], ["2008", "failed", x], ["28 Sept 2008", "orbit", ok]]}
-p20.1.3: {mode: line, title: "SPACEX, STEP BY STEP", items: [["2008", "Falcon 1 in orbit", ""], ["2012", "Dragon at the station", ""], ["December 2015", "first stage landed", "on"]]}
+p20.1.2: {mode: line, title: "SPACEX, STEP BY STEP", items: [["2008", "Falcon 1 in orbit", ""], ["2012", "Dragon at the station", ""], ["December 2015", "first stage landed", "on"]]}
 p21.2.1: {mode: sum, items: [["34", "reflights, one booster", yellow]], w: 520}
 p22.2.0: {mode: line, title: "STARLINK", items: [["2019", "first satellites", "on"], ["2020", "service on", ""]]}
 p23.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", ""], ["2020", "service on", ""], ["By 2022", "largest in low orbit, SpaceX says", "on"]]}

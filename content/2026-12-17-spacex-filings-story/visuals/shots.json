@@ -528,9 +528,9 @@
   "tone": "cool"
  },
  "v6_p06_missiles": {
-  "setting": "snowbound concrete hangar with old missiles",
-  "framing": "medium",
-  "place": "inside",
+  "setting": "long old missile on a transporter at a snowy hangar",
+  "framing": "wide",
+  "place": "outside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool"
@@ -568,12 +568,12 @@
   "tone": "warm"
  },
  "v6_p08_debris": {
-  "setting": "rocket section afloat on open sea",
+  "setting": "scorched engine section on a surf beach",
   "framing": "medium",
   "place": "outside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
-  "tone": "cool"
+  "tone": "warm"
  },
  "v6_p08_dawn": {
   "setting": "palm trunk and dawn sea",
@@ -664,15 +664,15 @@
   "tone": "warm"
  },
  "v6_p20_breakup": {
-  "setting": "break-up cloud in a blue sky",
-  "framing": "medium",
+  "setting": "thin trail and white puff high in a blue sky",
+  "framing": "wide",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm"
+  "tone": "cool"
  },
  "v6_p20_land": {
-  "setting": "night landing on a round pad",
+  "setting": "landed booster between two floodlight masts",
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
@@ -680,7 +680,7 @@
   "tone": "cool"
  },
  "v6_p20_smoke": {
-  "setting": "standing stage in orange smoke",
+  "setting": "standing stage in drifting smoke",
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
@@ -712,10 +712,10 @@
   "tone": "warm"
  },
  "v6_p35_tomars": {
-  "setting": "silver ship before mars",
+  "setting": "mars through a cabin porthole",
   "framing": "close",
-  "place": "outside",
-  "angle": "aerial",
+  "place": "inside",
+  "angle": "ground",
   "kind": "photo",
   "tone": "warm"
  },
@@ -798,5 +798,21 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool"
+ },
+ "v6_p20_watch": {
+  "setting": "silhouettes watching a light on a night horizon",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p26_payers": {
+  "setting": "white cottages with flat antennas on a green hill",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
  }
 }

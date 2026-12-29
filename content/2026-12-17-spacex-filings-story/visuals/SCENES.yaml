@@ -1057,7 +1057,7 @@ scenes:
       type: key phrase
       words: That same day, to his staff
       arrives_on: same day
-      place: top right
+      place: bottom left
       at_about_s: 198.6
     credit: ILLUSTRATION
     layout: photo
@@ -1479,12 +1479,12 @@ scenes:
     layout: photo
   link_to_next: splashdown to the landing rocket
 - paragraph: 20
-  scene: p20.1
-  headline: Landed, Dec 2015
-  spoken: In December 2015, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth.
+  scene: p20.0
+  headline: Six months earlier, a loss
+  spoken: In December 2015, six months after losing a cargo flight for NASA,
   t0: 297.8
-  dur: 14.6
-  source_line: SpaceX 424B4 (11 Jun 2026), Prospectus Summary; NASA OIG IG-16-025.
+  dur: 4.6
+  source_line: NASA OIG IG-16-025.
   pictures:
   - file: visuals/backgrounds/v6_p20_breakup.jpg
     from_words: In December
@@ -1497,6 +1497,15 @@ scenes:
       at_about_s: 298.2
     credit: ILLUSTRATION
     layout: photo
+  link_to_next: what came next
+- paragraph: 20
+  scene: p20.1
+  headline: Landed, Dec 2015
+  spoken: SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth.
+  t0: 302.4
+  dur: 10.0
+  source_line: SpaceX 424B4 (11 Jun 2026), Prospectus Summary; NASA OIG IG-16-025.
+  pictures:
   - file: visuals/archive/nasa_ksc_20240928_ph_kls03_0150.jpg
     from_words: SpaceX did
     seconds: 3.9
@@ -1542,14 +1551,14 @@ scenes:
   dur: 13.1
   source_line: Spaceflight Now, Q&A with Elon Musk, 22 Dec 2015.
   pictures:
-  - file: visuals/backgrounds/v5p_p57_02.jpg
+  - file: visuals/backgrounds/v6_p20_watch.jpg
     from_words: Musk had
     seconds: 2.7
     text:
       type: key phrase
       words: He ran outside to watch
       arrives_on: run outside
-      place: bottom left
+      place: top right
       at_about_s: 312.8
     credit: ILLUSTRATION
     layout: photo
@@ -1560,11 +1569,11 @@ scenes:
       type: quote
       words: '"thought at first that it had exploded"'
       arrives_on: thought at first
-      place: bottom left
+      place: right third
       who: Elon Musk
       when: December 2015
       where: To reporters, after the landing
-      design: lower
+      design: side
       at_about_s: 315.5
     credit: ILLUSTRATION
     layout: photo
@@ -1575,7 +1584,7 @@ scenes:
       type: key phrase
       words: 'A sonic boom: still standing'
       arrives_on: sonic boom
-      place: bottom right
+      place: top right
       at_about_s: 320.5
     credit: ILLUSTRATION
     layout: photo
@@ -1671,7 +1680,7 @@ scenes:
       type: key phrase
       words: Seattle, January 2015
       arrives_on: January 2015
-      place: bottom left
+      place: top right
       at_about_s: 345.1
     credit: ILLUSTRATION
     layout: photo
@@ -2034,7 +2043,7 @@ scenes:
       at_about_s: 417.1
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v5p_p25_01.jpg
+  - file: visuals/backgrounds/v6_p26_payers.jpg
     from_words: could now
     seconds: 3.9
     text:

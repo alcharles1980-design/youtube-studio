@@ -1730,7 +1730,7 @@ images:
     h: 1088
   v6_p06_missiles:
     p: 6
-    note: three long old plain olive-green military missiles lying on wheeled cradles inside a cold vast concrete Soviet-era hangar, snow drifting in through the open door, winter light.
+    note: side view of one enormous old Cold War intercontinental missile, thirty metres long, a thick dull olive cylinder as wide as a bus with a blunt rounded dome nose and no wings, lying flat along a long military transporter trailer with many big wheels, inside a huge dim hangar with its doors open onto deep snow.
     w: 1920
     h: 1088
   v6_p06_portrait:
@@ -1739,7 +1739,7 @@ images:
     w: 1920
     h: 1088
     portrait: true
-    edit: crop of the candidate
+    edit: crop of the candidate; toy rocket painted out, cropped
   v6_p06_senate:
     p: 6
     note: an empty stately wood-panelled government committee hearing room, curved raised wooden bench with high leather chairs, a witness table with two microphones and a glass of water in the foreground, warm light.
@@ -1757,7 +1757,7 @@ images:
     h: 1088
   v6_p08_debris:
     p: 8
-    note: a torn curved white rocket fairing panel floating in deep blue ocean waves, seen from above.
+    note: scorched and soot blackened torn curved panels of white painted metal skin, twisted pipes and one dented bell shaped engine nozzle washed up and half sunk in wet sand on a coral reef beach at sunrise, foam from small waves.
     w: 1920
     h: 1088
   v6_p08_dawn:
@@ -1794,7 +1794,7 @@ images:
     w: 1920
     h: 1088
     portrait: true
-    edit: crop of the candidate
+    edit: crop of the candidate; toy rocket painted out, cropped
   v6_p14_room:
     p: 14
     note: an empty dark control room at night, rows of switched-off black computer monitors, one office chair pushed back, one small red warning light.
@@ -1824,12 +1824,26 @@ images:
     edit: crop of the candidate
   v6_p20_breakup:
     p: 20
-    note: high in a clear blue sky a huge ragged white and orange burst of vapour with many falling fragments trailing thin white smoke lines, seen from the ground.
+    note: a vast deep blue daytime sky, one very thin straight white vapour trail climbing from the bottom of the frame to very high up, ending in one small soft white puff with a few tiny specks of debris falling from it, mostly empty sky, low dark treeline at the very bottom.
     w: 1920
     h: 1088
+    edit: falling fragments drawn in
+  v6_p20_watch:
+    p: 20
+    note: night, three people seen from behind as dark silhouettes in the lower foreground of a flat open field, looking at one single small bright orange point of light far away just above the dark horizon, with a soft warm glow around it on the low haze, a few stars.
+    w: 1920
+    h: 1088
+    people: true
+    edit: crop of the candidate
+  v6_p26_payers:
+    p: 26
+    note: golden evening light, three neat white country houses with dark tiled roofs on a green hill, each roof carrying exactly one small flat rectangular white satellite antenna panel on a short pole, the size of a suitcase, clear sharp view.
+    w: 1920
+    h: 1088
+    edit: round dishes replaced by drawn flat antenna panels
   v6_p20_land:
     p: 20
-    note: at night, seen from far away across flat dark land, a single smooth tall plain white cylinder first stage with a flat open top, no nose cone, no side boosters, four thin black landing legs spread wide, coming down on a short bright orange flame just above a round concrete landing pad.
+    note: night photograph from far away, a very tall slender plain white tube with a completely flat black open top end, standing upright on four long thin black legs spread wide apart on a flat round concrete pad, two tall floodlight masts, thin white smoke drifting low around the legs, dark sky.
     w: 1920
     h: 1088
   v6_p20_smoke:
@@ -1837,6 +1851,7 @@ images:
     note: at night, a single smooth tall plain white cylinder first stage with a flat open top, no nose cone, no side boosters, four thin black landing legs spread wide, standing on a round concrete landing pad, thick orange-lit smoke and dust rolling around its base.
     w: 1920
     h: 1088
+    edit: nose cone painted out, black top ring added, smoke calmed
   v6_p22_hall:
     p: 22
     note: an audience seen from behind in a dim modern lecture hall facing a lit empty stage with a blank deep blue screen.
@@ -1857,7 +1872,7 @@ images:
     edit: crop of the candidate
   v6_p35_tomars:
     p: 35
-    note: a tall bullet-shaped stainless steel spaceship without windows, two small flaps near the nose and two near the tail, gliding through black space toward the huge red planet Mars.
+    note: view from inside a dim spacecraft cabin through one large round porthole window with a thick metal rim, the red planet Mars filling much of the window against black space.
     w: 1920
     h: 1088
   v6_p35_exchange:
@@ -1888,6 +1903,7 @@ images:
     note: the red rocky landscape of Mars at blue sunrise with a small distant human outpost of white domes and a tall steel spacecraft standing beside it.
     w: 1920
     h: 1088
+    edit: crop of the candidate
   v6_p06_mics:
     p: 6
     note: an empty stately wood-panelled United States Senate committee hearing room, curved raised wooden bench with leather chairs, a witness table with two microphones in the foreground, warm light.
