@@ -51,6 +51,16 @@ if V5.exists():      # the end screen tail (Albert, 28 Dec): SCENES.yaml `end:`,
         assert len(line) == 1 and line[0]['t1'] > tail['TOTAL'] and line[0]['t0'] == 11.5, line
         assert all(o.get('t1', 0) <= 11.5 for o in adds(tail) if o is not line[0]), 'an overlay runs into the end screen'
         assert tail['beats'][-1]['t0'] + tail['beats'][-1]['dur'] == 18 and all(o['t0'] < 10 for o in tail['beats'][-1]['add'] if o['k'] == 'bgm'), 'the picture changes in the tail'
+        # "Facts: " before the source line of a made picture (safety review of v6); a photograph keeps its line as it is
+        def cited(credit):
+            sc = scene(0, 'a.1', 0, 4, 'One line.', 'line'); sc['source_line'] = 'Outlet, 1 May.'; sc['pictures'][0]['credit'] = credit
+            if credit.startswith('Photo'):      # a photograph lives in visuals/archive/ (scene_check)
+                (video / 'visuals/archive').mkdir(exist_ok=True); shutil.copy(video / 'visuals/backgrounds/a.jpg', video / 'visuals/archive/a.jpg'); sc['pictures'][0]['file'] = 'visuals/archive/a.jpg'
+            (video / 'visuals/SCENES.yaml').write_text(yaml.safe_dump(dict(scenes=[sc, scene(1, 'b.1', 4, 6, 'The end.', 'end')])))
+            work = pathlib.Path(d) / f'w_cited_{credit[:5]}'; r = run(V5 / 'build_scenes.py', video, work, '--all'); assert r.returncode == 0, r.stdout + r.stderr
+            return [o['t'] for o in adds(json.load(open(work / 'meta.json'))) if o['k'] == 'src' and not o.get('cr')]
+        assert cited('ILLUSTRATION') == ['Facts: Outlet, 1 May.'] and cited('PAINTED PORTRAIT') == ['Facts: Outlet, 1 May.'], (cited('ILLUSTRATION'), cited('PAINTED PORTRAIT'))
+        assert cited('Photo: NASA, May 2019') == ['Outlet, 1 May.'], cited('Photo: NASA, May 2019')
         r, hook = page(dict(tail_s=8), '--hook'); assert hook and hook['TOTAL'] == 4, r.stdout + r.stderr
         r, _ = page(dict(tail_s=60), '--all'); assert r.returncode != 0 and 'end.tail_s' in r.stderr, r.stderr
 if V5.exists():      # the three build stops of the draft 5d pictures review

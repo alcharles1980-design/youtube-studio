@@ -13,6 +13,7 @@ mode = (sys.argv[3:] or ['--body'])[0].lstrip('-')
 REPO = video.parents[1]; sys.path.insert(0, str(REPO / 'pipeline/render/engine'))
 
 sys.path.insert(0, str(REPO / 'pipeline/qa')); import scene_check
+from scene_check import MADE
 if scene_check.main(['plan', str(video / 'visuals/SCENES.yaml'), '--video', str(video)]): sys.exit('V5 BUILD FAIL: scene_check.py plan failed on visuals/SCENES.yaml (lines above)')
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -466,7 +467,9 @@ for j, i in enumerate(use):
     if not (hidden or (isfull and pic['credit'].startswith('Photo: NASA'))): add.append(dict(k='src', cr=1, t=esc(pic['credit']), top=True, t0=round(t + 0.2, 3), t1=round(end - 0.02, 3)))
     bottom_right = pic['text']['place'] in ('bottom right', 'lower band, full width')
     if sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
-        add.append(dict(k='src', t=esc(sc['source_line']), left=bottom_right, t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
+        # over a made picture a news outlet's name reads as a photo credit: "Facts: " says what the line is (safety review of v6)
+        cited = ('Facts: ' if pic['credit'].startswith(MADE) else '') + sc['source_line']
+        add.append(dict(k='src', t=esc(cited), left=bottom_right, t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
     said = min(end, VOICE_TOTAL)               # where the speech over this picture stops (the last picture runs on through the tail)
     # a long picture gets a second framing, pushed in on the thing it is about
     if said - t > 5.5 and not isfull and not side:

@@ -18,3 +18,5 @@
 - p15.1: put back the FAA's words "developed and operated"; p40.1: the Rockets and AI bars cite rows c60 and c61.
 - 3:09 to 3:24: his August 2008 note also said "more than sufficient funding on hand"; say it, or keep the 2014 quote clearly dated as now.
 - Show Albert the two younger Musk paintings (1:17 and 3:18): no record that he has seen them before the film.
+
+Prepared on 29 Dec 2026 (branch video/spacex-v7-prep, not filmed): the "Facts:" source lines, the two catch pictures, the Terafab site, p15.1 and p40.1 above. Still open: the August 2008 note (3:09 to 3:24) and showing Albert the two paintings.

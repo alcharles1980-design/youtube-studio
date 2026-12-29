@@ -1154,7 +1154,7 @@ scenes:
     seconds: 4.3
     text:
       type: label
-      words: First private, liquid-fuelled rocket to orbit
+      words: First privately developed and operated liquid-fuelled rocket to orbit
       arrives_on: liquid-fuelled
       at_about_s: 239.4
       place: bottom right
@@ -3240,13 +3240,13 @@ scenes:
       - label: Rockets
         value: -1.2
         shown: -$1.2bn
-        claim: c59
+        claim: c60
         'on': made or lost
         colour: red
       - label: AI
         value: -3.3
         shown: -$3.3bn
-        claim: c59
+        claim: c61
         'on': nine months
         colour: red
   link_to_next: adding up each business
@@ -3942,7 +3942,7 @@ scenes:
   dur: 7.7
   source_line: SpacePolicyOnline, 22 Dec 2026.
   pictures:
-  - file: visuals/backgrounds/v6_p47_booster.jpg
+  - file: visuals/backgrounds/v7_p47_booster.jpg
     from_words: Then, in
     seconds: 3.5
     text:
@@ -3953,7 +3953,7 @@ scenes:
       at_about_s: 798.9
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v6_p47_ship.jpg
+  - file: visuals/backgrounds/v7_p47_ship.jpg
     from_words: caught both
     seconds: 4.2
     text:
@@ -4262,7 +4262,7 @@ scenes:
   dur: 7.3
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
-  - file: visuals/backgrounds/v5q_p49_c10.jpg
+  - file: visuals/backgrounds/v7_terafab.jpg
     from_words: but SpaceX's own
     seconds: 4.5
     text:

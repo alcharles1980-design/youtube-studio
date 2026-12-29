@@ -1922,3 +1922,21 @@ images:
     w: 1920
     h: 1088
     edit: 'crop of v6_p17_phone: the snowy window cut away'
+  v7_p47_booster:
+    p: 47
+    w: 1920
+    h: 1088
+    note: "extreme close-up of one heavy steel arm with a padded bumper pressing against the curved stainless steel skin of a huge rocket, pale neutral sky; no tower, so it claims no number of towers and no time of day."
+    edit: "candidate 9 of 12"
+  v7_p47_ship:
+    p: 47
+    w: 1920
+    h: 1088
+    note: "bright early afternoon, deep blue sky: an upright stainless steel spaceship with black tiles and flaps held by steel lattice arms beside one single tower (the ship was caught about 1:46 pm Central, row c236 source)."
+    edit: "candidate 7 of 12, cropped to leave one tower"
+  v7_terafab:
+    p: 49
+    w: 1920
+    h: 1088
+    note: "an empty graded plot in rural Texas with survey stakes and orange ribbon, a far tree line, big sky; nothing built (the plant is only planned)."
+    edit: "candidate 3 of 4"

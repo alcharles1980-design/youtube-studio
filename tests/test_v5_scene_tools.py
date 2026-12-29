@@ -199,6 +199,22 @@ with tempfile.TemporaryDirectory() as tmp:
     build(b, with_line); got = film(b)
     check('v6: no label on the pictures and the line drawn at the end passes', not any(l == 'FAIL' and m.startswith('SCENE-PAGE') for l, m in got), got)
     (b / 'visuals/SCENES.yaml').write_text(plain)
+    def facts(want):      # "Facts: " before the source line is the builder's own word, on a made picture only
+        def edit(B):
+            for x in B:
+                if (x['id'], True) in want:
+                    for o in x['add']:
+                        if o.get('k') == 'src' and not o.get('cr') and o.get('t') == '10-Q, Q3 2026.': o['t'] = 'Facts: ' + o['t']
+        return edit
+    import yaml
+    ids = [f'{s["scene"]}.{i}' for s in yaml.safe_load(plain)['scenes'] for i in range(len(s['pictures']))]
+    made = {f'{sc["scene"]}.{i}' for sc, i, p, _ in scene_plan.pictures(b) if p['credit'].startswith(('ILLUSTRATION', 'PAINTED PORTRAIT'))}
+    build(b, facts({(i, True) for i in made})); got = film(b)
+    check('v7: "Facts: " before the source line of a made picture passes', not any(l == 'FAIL' and m.startswith('SCENE-PAGE') for l, m in got), got)
+    (b / 'visuals/SCENES.yaml').write_text(plain.replace('ILLUSTRATION', 'Photo: NASA, 2019').replace('PAINTED PORTRAIT', 'Photo: NASA, 2019'))
+    build(b, facts({(i, True) for i in ids})); got = film(b)
+    check('v7: "Facts: " before the source line of a photograph fails', any(l == 'FAIL' and 'facts' in m for l, m in got), got)
+    (b / 'visuals/SCENES.yaml').write_text(plain)
     build(b); (b / 'visuals/spec.py').write_text('SPEC = []\n'); got = film(b)
     check('v5: a stub scene file beside a film built from spec.py fails', any(l == 'FAIL' and 'names no BUILDER' in m for l, m in got), got)
     (b / 'visuals/SCENES.yaml').write_text((b / 'visuals/SCENES.yaml').read_text().replace('words: "Today"', 'words: "TBD"'))

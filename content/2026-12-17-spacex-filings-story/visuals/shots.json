@@ -814,5 +814,29 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool"
+ },
+ "v7_p47_booster": {
+  "setting": "padded arm against a steel rocket hull",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v7_p47_ship": {
+  "setting": "tower arms holding a ship in afternoon sun",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v7_terafab": {
+  "setting": "empty graded building plot with stakes",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
  }
 }

@@ -330,8 +330,11 @@ def page_faults(video, notes=None):
             fails.append(f'{len(unlabelled)} made pictures carry no ILLUSTRATION credit and the last picture draws no line that says so (SCENES.yaml `end: line`; P32)')
         elif notes is not None: notes.append(f'{len(unlabelled)} made pictures without a label: the line at the end says it for all (P32)')
     if missing: fails.insert(0, f'{len(missing)} of {len(ids)} pictures of the plan are on no built page, e.g. {", ".join(missing[:5])}')
+    from scene_check import MADE
+    made = {f'{sc.get("scene")}.{i}' for sc, i, pic, _ in pictures(video) if str(pic.get('credit') or '').startswith(MADE)}      # the builder writes "Facts: " before their source line
     for key, b in beats.items():
         alien = _tokens([drawn_texts(el) for el in b.get('add', [])]) - held
+        if key in made and any(el.get('k') == 'src' and not el.get('cr') and str(el.get('t', '')).startswith('Facts: ') for el in b.get('add', [])): alien.discard('facts')
         if alien: fails.append(f'{key}: the built page draws words that no plan file holds: {", ".join(sorted(alien)[:6])}')
     if notes is not None:
         if no_line: notes.append(f"{len(no_line)} takeaway lines left out by the builder's takeaway() rule")
