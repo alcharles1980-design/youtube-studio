@@ -135,3 +135,4 @@ way a new line reaches part 1.
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-22 · flaw NEW · a check on uncalibrated proposal thresholds stays WARN; a new FAIL gate is Albert's rule to set _(from reviewer)_ _(retro a7aa3594309d, ops/picture-checks)_
 - 2026-12-22 · flaw NEW · every finding a check can FAIL on needs a reviewed-exception path, and a test of it _(from reviewer)_ _(retro a7aa3594309d, ops/picture-checks)_
+- 2026-12-28 · never idle while waiting for his answer (chat, 19:55 ET; repeated: 21 Dec "I don't want work to stop") · decision NEW · "Make a rule to continue working always when awaiting answers set that in stone you let me down" · source: memory/DECISIONS.md line 206
