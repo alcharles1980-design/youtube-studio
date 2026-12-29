@@ -285,6 +285,37 @@ def test_a_scene_video_missing_an_input_is_never_judged_without_it(tmp_path, mon
     assert failed is None and text.startswith('PACE: NOT RUN: '), text
 
 
+# ---------- the gate before filming, and check copies ----------
+def test_the_plan_gate_can_pass_a_sound_scene_video_with_no_built_page(tmp_path):
+    v, work = video(tmp_path, [three()], built=False)
+    got = dict(plan_gate.checks())
+    f, w = got['VARIETY'](v)
+    assert not f and w[0].startswith('VARIETY MOTION: not measured at this gate'), (f, w)
+    assert not got['UNIQUE'](v)[0]
+    fails, _ = variety_check.run(v)      # anywhere else an unmeasured movement is no pass
+    assert any('NOT measured' in x for x in fails), fails
+
+
+def test_the_plan_gate_reads_the_page_of_its_own_run(tmp_path):
+    v, work = video(tmp_path, [[picture(8), picture(4), picture(4)]])
+    add(work, {'k': 'bgm', 'img': 'pic1', 't0': 4, 'z': 1.6})
+    got = dict(plan_gate.checks(work))
+    assert any('pushes in' in x for x in got['VARIETY'](v)[0])
+    assert any('8.00 s' in x for x in got['UNIQUE'](v)[0])
+
+
+def test_a_check_copy_of_a_scene_video_is_still_that_scene_video(tmp_path):
+    import pictures_pack
+    sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import prefilm
+    v, _ = video(tmp_path, [three()], built=False)
+    (v / 'voice').mkdir(); (v / 'voice/body.wav').write_bytes(b'w'); (v / 'visuals/v5/page2.html').write_text('p'); (v / 'visuals/archive').mkdir()
+    pictures_pack.make_copy(dict(video=v, copy=tmp_path / 'zz-x-pics')); prefilm.make_copy(v, tmp_path / 'zz-x-prefilm')
+    for copy in (tmp_path / 'zz-x-pics', tmp_path / 'zz-x-prefilm'):
+        assert scene_plan.filmed(copy), copy
+        for n in ('visuals/SCENES.yaml', 'visuals/v5/page2.html', 'voice/body.wav'): assert (copy / n).is_file() and not (copy / n).is_symlink(), (copy, n)
+        assert (copy / 'visuals/archive').is_symlink()
+
+
 # ---------- the drawing checks (scene_drawn.py) ----------
 def drawn(tmp, elements, graphic={'bars': [{}, {}]}, texts=(), measured=True, bgm=()):
     """one scene picture with a full-frame chart (elements: the page elements drawn on it) and the pack's text measurement."""

@@ -134,6 +134,22 @@ def filmed(video):
     except (OSError, SyntaxError, ValueError): return False
 
 
+def copy_film(video, copy):
+    """what a check copy of a scene video needs beside its text files, so that it is still a scene video and its page can be built: the data files of
+    visuals/, the builder's own folder and the recorded narration the builder times by (copies: nothing written to the copy reaches the video)."""
+    import shutil
+    video, copy = pathlib.Path(video), pathlib.Path(copy)
+    try: named = has(video) and builder(video)
+    except (OSError, SyntaxError, ValueError): return
+    if not named: return
+    for f in (video / 'visuals').iterdir():
+        if f.is_file() and f.suffix.lower() in ('.py', '.json', '.yaml', '.yml', '.txt', '.csv'): shutil.copy(f, copy / 'visuals' / f.name)
+    folder = pathlib.PurePosixPath(named).parent
+    if str(folder) != 'visuals' and (video / folder).is_dir(): shutil.copytree(video / folder, copy / folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
+    for f in (video / 'voice').glob('*.wav'): shutil.copy(f, copy / 'voice' / f.name)
+    if (video / 'visuals/archive').exists() and not (copy / 'visuals/archive').exists(): (copy / 'visuals/archive').symlink_to(video / 'visuals/archive')
+
+
 def built_pages(video, work=None):
     """-> [(page file, its beats, meta or {})] of the newest pictures pack of this video (WORK/pictures_*_work/page.html and hook.html), else []. work: read this folder instead."""
     name = pathlib.Path(video).resolve().name

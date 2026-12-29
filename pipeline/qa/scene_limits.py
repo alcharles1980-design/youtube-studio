@@ -37,9 +37,9 @@ def parts_of(el, t0):
     return [a + float(r[at]) for r in el.get(name) or [] if len(r) > at and (need is None or r[need[0]] == need[1])]
 
 
-def measure(video, work=None):
-    """-> (items in film order, 'built' | 'estimated' | 'none'). work: read the built page from this folder instead of the newest pictures pack."""
-    v = pathlib.Path(video); pics = scene_plan.pictures(v); built = scene_plan.built_beats(v, work)
+def measure(video, work=None, pages=True):
+    """-> (items in film order, 'built' | 'estimated' | 'none'). work: read the built page from this folder instead of the newest pictures pack; pages=False: read none."""
+    v = pathlib.Path(video); pics = scene_plan.pictures(v); built = scene_plan.built_beats(v, work) if pages else None
     beats = {}
     if built:
         for f, bs, meta in scene_plan.built_pages(v, work):
@@ -154,6 +154,7 @@ def analyse(items, how, near=((), ()), at='film', min_front_s=None, t=None):
 
 
 def run(video, at='film', work=None):
-    items, how = measure(video, work)
+    # the gate before filming reads only a page built by its own run: an older pack's page is another film's timing
+    items, how = measure(video, work, pages=at != 'plan' or bool(work))
     files = list(dict.fromkeys(it['file'] for it in items if not it['full']))
     return analyse(items, how, near_pairs(video, files), at, ip.targets()['r19']['count']['min_front_hold_s'] if ip.r19_video(video) else None)

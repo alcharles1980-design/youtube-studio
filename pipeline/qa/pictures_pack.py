@@ -69,6 +69,7 @@ def make_copy(p):
         if f.is_file() and f.suffix.lower() in ('.py', '.json', '.yaml', '.yml', '.txt', '.csv'): shutil.copy(f, copy / 'visuals' / f.name)
     (copy / 'visuals/backgrounds').symlink_to(video / 'visuals/backgrounds')
     if (video / 'visuals/archive').exists(): (copy / 'visuals/archive').symlink_to(video / 'visuals/archive')      # PILOT_LESSONS 207: archive pictures are real pictures too; the copy used to miss them
+    import scene_plan; scene_plan.copy_film(video, copy)      # a scene video's builder and narration: without them the copy is judged as another film and builds no page
     for f in ('status.md', 'media.json'): assert not (copy / f).exists(), f'{f} in a check copy'
 
 _STEPS = {'work': None, 'n': 0}
@@ -152,12 +153,12 @@ def frame_into_map(video, work, out):
             f'FRAME PASS ({n} stills, no frame over 45% bare, no card over 40% empty; {nw} WARN)')
     t = m.read_text().split('\n'); t.insert(3, head); m.write_text('\n'.join(t)); print(head); return not nf
 
-def variety_into_map(video, out):
+def variety_into_map(video, out, work=None):
     """(20 Dec 2026, R17) the variety check (pipeline/qa/variety_check.py) on the picture plan, as a VARIETY line in map.md's header."""
     m = pathlib.Path(out) / 'map.md'
     if not m.exists() or not (ROOT / 'pipeline/qa/variety_check.py').exists() or not (pathlib.Path(video) / 'visuals/spec.py').exists(): return None
     import variety_check
-    fails, lines = variety_check.run(video)
+    fails, lines = variety_check.run(video, work=work)
     head = (f'VARIETY FAIL ({len(fails)} problems: ' + ' | '.join(l.split('VARIETY', 2)[-1].strip()[:80] for l in lines if l.startswith('FAIL'))[:300] + '; python3 pipeline/qa/variety_check.py content/<folder>)') if fails else 'VARIETY PASS (' + lines[-1][:120] + ')'
     t = m.read_text().split('\n'); t.insert(4, head); m.write_text('\n'.join(t)); print(head); return not fails
 
@@ -306,7 +307,7 @@ def main(a):
     pace_into_map(work, out, p['copy'])
     info_into_map(p['copy'], out)
     frame_into_map(p['copy'], work, out)
-    variety_into_map(p['copy'], out)
+    variety_into_map(p['copy'], out, work)
     r18_into_map(p['copy'], work, out, p['video'])
     r19_into_map(p['copy'], out, p['video'])
     picture_checks_into_map(p['copy'], work, out, p['video'], real_timings=p['timings'] == 'recorded' and not est_notes)

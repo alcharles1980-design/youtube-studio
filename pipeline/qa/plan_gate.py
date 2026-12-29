@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """plan_gate.py: the cheap plan checks, run BEFORE any long film (PILOT_LESSONS 207; R20c, 21 Dec 2026).
 
-  python3 pipeline/qa/plan_gate.py content/<folder> [--work WORK]       exit 1 when a strict check FAILs; nothing is filmed, no browser starts (text_fit is not run here; --work is accepted and unused)
+  python3 pipeline/qa/plan_gate.py content/<folder> [--work WORK]       exit 1 when a strict check FAILs; nothing is filmed, no browser starts (text_fit is not run here)
+  --work: a folder holding the page already built (render_video.py passes its own): a scene video's UNIQUE times and MOTION are read from it; without it they are estimates / not yet measured, and it says so
 
 Before this, the variety, layout, unique, info and near-copy checks ran only after the 50-minute stills film of the pictures pack, so a repeated picture cost an hour.
 The gate runs, in order: UNIQUE (unique_images), COUNT/LAYOUT (layout_variety), VARIETY (variety_check), INFO (info_check), NEARCOPY (near_copy), SCENES (scene_similarity,
@@ -26,9 +27,9 @@ def _info(video):
 R19_LABELS = ('COUNT', 'NEARCOPY', 'SCENES', 'SHOTS')
 
 
-def checks():
+def checks(work=None):
     import unique_images, layout_variety, variety_check, near_copy, scene_similarity, spend_check
-    return [('UNIQUE', lambda v: unique_images.run(v, at='plan')), ('LAYOUT', layout_variety.run), ('VARIETY', variety_check.run), ('INFO', _info),
+    return [('UNIQUE', lambda v: unique_images.run(v, at='plan', work=work)), ('LAYOUT', layout_variety.run), ('VARIETY', lambda v: variety_check.run(v, at='plan', work=work)), ('INFO', _info),
             ('NEARCOPY', near_copy.run), ('SCENES', scene_similarity.run), ('SPEND', spend_check.run)]
 
 
@@ -43,7 +44,7 @@ def gate(video, work=None, run_checks=None, real=None):
     import imagery_plan
     video = pathlib.Path(video); real = pathlib.Path(real) if real else video; strict = imagery_plan.r18_video(real) or imagery_plan.r19_video(real); lines, bad = [], False
     t0 = time.time()
-    for label, fn in (run_checks if run_checks is not None else checks()):
+    for label, fn in (run_checks if run_checks is not None else checks(work)):
         # each check is judged by ITS OWN rule's scope (21 Dec 2026): R19 checks by r19_video, the rest by r18_video (which is also true for any R19 video). One flag for all made SpaceX v4 (R18 strict, R19 not) FAIL on R19 checks.
         strict = imagery_plan.r19_video(real) if label in R19_LABELS else imagery_plan.r18_video(real)
         try:
@@ -62,4 +63,4 @@ def gate(video, work=None, run_checks=None, real=None):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a or a[0] in ('-h', '--help'): sys.exit(__doc__)
-    ok, lines = gate(a[0]); print('\n'.join(lines)); sys.exit(0 if ok else 1)
+    ok, lines = gate(a[0], a[a.index('--work') + 1] if '--work' in a else None); print('\n'.join(lines)); sys.exit(0 if ok else 1)
