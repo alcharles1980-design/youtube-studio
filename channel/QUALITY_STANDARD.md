@@ -61,6 +61,7 @@ The detail lives in these files; this page is the map and the order:
     by a fresh viewer test. No voice job starts without them.
 
 **Added 28 Dec 2026 (Albert):** pictures: R1, P28, P29, P30 (RULES). Voice: V15, V16, V17.
+**Added 28 Dec 2026, 23:23 ET (Albert, on SpaceX v5):** V18, P31, P32, R27 (RULES).
 
 ## 2. The order of work (gates: never skip one, never reorder)
 
