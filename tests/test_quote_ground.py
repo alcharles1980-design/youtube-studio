@@ -27,6 +27,10 @@ def test_good_quotes_pass(tmp):
               files=SRC, script='## Hook\n[n] He said "we had one shot left" that day.\n')
     res = C.check(v); assert not sev(res, 'FAIL') and not sev(res, 'WARN'), res
 
+def test_a_word_split_at_a_line_end_is_one_word(tmp):
+    v = video(tmp, [row('c1', 'provides high-speed internet - and more'), row('c2', 'provides high speed internet')], files=dict(SRC, **{'research/sources/a.txt': 'It provides high-\nspeed internet - and more.'}))
+    f = sev(C.check(v), 'FAIL'); assert len(f) == 1 and 'c2' in f[0], f
+
 def test_one_changed_word_fails(tmp):
     v = video(tmp, [row('c1', 'failed approximately 31 seconds into its initial launch attempt'), row('c2', 'The rock failed')], files=SRC)
     f = sev(C.check(v), 'FAIL'); assert len(f) == 2 and 'c1' in f[0] and 'c2' in f[1], f

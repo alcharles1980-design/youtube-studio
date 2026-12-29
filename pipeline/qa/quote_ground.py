@@ -37,7 +37,7 @@ def untag(t):
 
 def norm(t):
     t = re.sub(r'\.{3,}', ' ', unicodedata.normalize('NFKC', str(t)).replace('|', ' '))      # NFKC: a PDF's "ﬁve" is "five"
-    return re.sub(r'\$ (?=\d)', '$', docpage_quotes.norm(t))
+    return re.sub(r'(?<=[a-z]-) (?=[a-z])', '', re.sub(r'\$ (?=\d)', '$', docpage_quotes.norm(t)))      # "high-<line end>speed" in a saved filing is "high-speed" (INBOX i112)
 
 
 def read_source(f):
