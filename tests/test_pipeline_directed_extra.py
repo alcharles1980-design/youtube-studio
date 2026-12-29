@@ -81,6 +81,29 @@ def main():
             ran.clear()
             if not refused(go + ['--from-job', '99']): fails.append(f'S9: --from-job 99 launched nothing and reported success ({len(ran)} calls)')
         finally: X.subprocess.run = real
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d); v, lines = setup(d)
+        # v6tools_review1 S6: an old take not yet measured is measured against the passage with ITS words, not the one now holding its old number
+        import numpy as np, soundfile as sf, scrap_check as C
+        td = d / 'takes'; (td / 'j1/wav').mkdir(parents=True)
+        sf.write(td / 'j1/wav/000_00.wav', np.zeros(2400, np.float32), 24000); sf.write(td / 'j1/wav/001_00.wav', np.zeros(2400, np.float32), 24000)
+        (td / 'j1/rows.json').write_text(json.dumps([dict(say='Old second line.', full_row=1, takes=[{'ver': 'A'}]), dict(say='A line since cut.', full_row=2, takes=[{'ver': 'A'}])]))
+        (td / 'j1/words.json').write_text(json.dumps({'000_00': [], '001_00': []}))
+        J = X.passages(lines); seen, aligned = [], []
+        real = X.one, C.align, C.find
+        X.one = lambda f, y, W, sents, *m: seen.append(sents) or dict(acc=1)
+        C.align = lambda a, sr, say: aligned.append(say) or (0, 0)
+        C.find = lambda *a: []
+        try:
+            res = X.analyse(td, J, lines)
+            if seen != [['Old second line.']] or aligned != ['Old second line.']: fails.append(f'S6: old take measured against {seen}')
+            if [t['row'] for t in res.values()] != [2]: fails.append(f'S6: moved or dropped wrongly: {res}')
+            # v6tools_review1 S8: a cached measure from before the scrap check is measured again, not counted as clean
+            (td / 'j1/analysis.json').write_text(json.dumps({'001_00': dict(acc=1, row=2, path=str(td / 'j1/wav/000_00.wav'))}))
+            C.find = lambda *a: [dict(kind='clipped-tail')]
+            got = X.analyse(td, J, lines)['001_00'].get('scraps')
+            if got != ['clipped-tail']: fails.append(f'S8: a cached take without scraps counts as clean: {got}')
+        finally: X.one, C.align, C.find = real
     print('\n'.join(fails) if fails else 'directed extra-passage tests: all good')
     return 1 if fails else 0
 

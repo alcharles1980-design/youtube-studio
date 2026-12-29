@@ -195,6 +195,7 @@ def analyse(takes_dir, J, lines, only=None):
     sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / '.claude/skills'), str(HERE)]
     import numpy as np, soundfile as sf, monotony_gate as G, listen_check as L
     d = pathlib.Path(takes_dir); res = {}; model = None
+    at = {tuple(words(r['say'])): k for k, r in enumerate(J)}      # an old take keeps its old number; it is measured by its WORDS
     for jd in sorted(d.glob(only or 'j*')):
         cache = jd / 'analysis.json'
         if cache.exists(): res.update(load(cache))
@@ -204,7 +205,9 @@ def analyse(takes_dir, J, lines, only=None):
         jf = d / job / 'rows.json'
         rows = load(jf)
         row = rows[k]; full = row['full_row']; key = f'{full:03d}_{t:02d}' + (f'r{job[1:]}' if 'seed' in row['takes'][t] else '')   # a retake never hides an original take
-        if key in res: continue
+        if key in res and 'scraps' in res[key]: continue      # a measure from before the scrap check is made again
+        now = at.get(tuple(words(row['say'])))
+        if now is None: continue      # its passage is gone
         wj = d / job / 'words.json'
         W = (load(wj).get(stem) if wj.exists() else None)
         y = G.read_audio(f)
@@ -214,12 +217,12 @@ def analyse(takes_dir, J, lines, only=None):
                 model = WhisperModel('small.en', device='cpu', compute_type='int8')
             segs, _ = model.transcribe(y, language='en', word_timestamps=True, beam_size=3, condition_on_previous_text=False)
             W = [[w.word, w.start, w.end, w.probability] for s in segs for w in s.words]
-        r = one(f, y, W, [lines[i]['say'] for i in J[full]['idx']], np, sf, G, L)
+        r = one(f, y, W, [lines[i]['say'] for i in J[now]['idx']], np, sf, G, L)
         import scrap_check as C
         a_, sr_ = sf.read(f, dtype='float32')
-        try: r['scraps'] = [x['kind'] for x in C.find(a_, sr_, *C.align(a_, sr_, ' '.join(lines[i]['say'] for i in J[full]['idx'])))]
+        try: r['scraps'] = [x['kind'] for x in C.find(a_, sr_, *C.align(a_, sr_, ' '.join(lines[i]['say'] for i in J[now]['idx'])))]
         except C.WrongWords: r['scraps'] = ['wrong-words']
-        r.setdefault('path', str(f)); r.update(row=full, take=t, ver=row['takes'][t]['ver'], path=str(f))
+        r.setdefault('path', str(f)); r.update(row=now, take=t, ver=row['takes'][t]['ver'], path=str(f))
         res[key] = r
         cache = d / job / 'analysis.json'
         mine = {k_: v_ for k_, v_ in res.items() if pathlib.Path(v_.get('path', '')).parts[-3:-2] == (job,)}
