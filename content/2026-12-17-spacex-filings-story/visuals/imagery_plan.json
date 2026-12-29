@@ -13493,6 +13493,126 @@
    "angle": "aerial",
    "kind": "photo",
    "tone": "warm"
+  },
+  "nasa_jsc2002e23113": {
+   "setting": "mission control room with wall maps",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5w_p07b": {
+   "setting": "closed wooden door behind a rope barrier",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5w_p08b": {
+   "setting": "tiny palm island with a launch pad in a turquoise lagoon",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_iss061e093054": {
+   "setting": "cargo craft held by a robot arm over cloudy Earth",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5w_p13a": {
+   "setting": "white rocket nose against the edge of space",
+   "framing": "close",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5w_p14a": {
+   "setting": "small white rocket climbing a deep blue sky",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "nasa_iss059e043274": {
+   "setting": "cargo capsule docked among station modules against black",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5w_p22a": {
+   "setting": "tall stack of flat satellites in a clean room",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5w_p23a": {
+   "setting": "many small satellites spread above the blue planet",
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5w_p37a": {
+   "setting": "blurred desk with papers in warm light",
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5w_p40a": {
+   "setting": "one gold satellite with long panels above the Earth edge",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5w_p47f": {
+   "setting": "silver satellite over brown desert with a winding river",
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm"
+  },
+  "v5w_p47h": {
+   "setting": "close silver satellite body against black space",
+   "framing": "close",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5w_p49a": {
+   "setting": "long white aisle of server cabinets",
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
+  },
+  "v5w_p49d": {
+   "setting": "wrapped server racks on pallets with a blue pallet jack",
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool"
   }
  },
  "numbers": {
