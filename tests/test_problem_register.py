@@ -2,7 +2,9 @@
 the fix so far, a status and how often it was seen; and every agent is told to add to it. Run: python3 tests/test_problem_register.py"""
 import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-STATUS = re.compile(r'(OPEN|RULE|TOOL|VERIFIED|NOTE|tools? (in|building|queued)\b)')
+PAGE = (ROOT / 'learning/PROBLEMS.md').read_text()
+WORDS = re.findall(r'\b([A-Z]{4,}) =', PAGE.split('**Statuses**', 1)[1].split('\n\n', 1)[0])      # the page says which words are allowed
+STATUS = re.compile('(' + '|'.join(WORDS) + r'|tools? (in|building|queued))\b')
 
 
 def problems(text):
@@ -15,19 +17,25 @@ def problems(text):
         seen.add(pid)
         for name, x in zip(('first seen', 'problem', 'cause and how it recurs', 'fix so far', 'status', 'times'), c[1:]):
             if not x: out.append(f'{pid}: no {name}')
-        if not STATUS.match(c[5]): out.append(f'{pid}: status {c[5][:40]!r} is not OPEN, RULE, TOOL, VERIFIED or NOTE')
+        if not STATUS.match(c[5]): out.append(f'{pid}: status {c[5][:40]!r} starts with none of the page\'s words: {", ".join(WORDS)}')
     return out if seen else ['no rows found']
 
 
 def test_the_register_is_whole():
-    bad = problems((ROOT / 'learning/PROBLEMS.md').read_text()); assert not bad, bad
+    bad = problems(PAGE); assert not bad, bad
 
 
 def test_a_bad_row_is_named():
     good = '| P1 | 1 Dec | it broke | a guess; recurs anywhere | a tool | TOOL | 1 |'
     assert not problems(good) and problems('nothing')
-    for old, new in (('a guess; recurs anywhere', ''), ('| a tool ', ''), ('| TOOL |', '| fixed |'), ('it broke', 'it | broke')): assert problems(good.replace(old, new)), new
+    for old, new in (('a guess; recurs anywhere', ''), ('| a tool ', ''), ('| TOOL |', '| SOLVED |'), ('it broke', 'it | broke')): assert problems(good.replace(old, new)), new
     assert problems(good + '\n' + good)
+
+
+def test_the_words_in_use_are_allowed():
+    """rows on other branches (28 Dec 2026) say WORKING, DONE and FIXED: a merge must not turn this red"""
+    assert WORDS == ['OPEN', 'WORKING', 'RULE', 'TOOL', 'DONE', 'FIXED', 'NOTE', 'VERIFIED'], WORDS
+    for w in (*WORDS, 'FIXED (this change)', 'RULE, tool in review', 'tools in review'): assert not problems(f'| P1 | 1 Dec | it broke | a guess | a tool | {w} | 1 |'), w
 
 
 def test_every_agent_is_told():

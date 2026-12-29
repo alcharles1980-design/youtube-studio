@@ -9,7 +9,8 @@ is being built on branch `ops/review-learning` and is not on main yet.
 **Columns:** id (a register number only, not the picture flaw ids of `channel/SCRIPT_FLAWS.md`) · first seen (times in ET, December 2026) · problem and what it cost ·
 cause, and how it can happen again · fix so far · status · times seen.
 
-**Statuses:** OPEN = no fix · RULE = held by a rule only · TOOL = held by a tool or a check · VERIFIED = seen not to recur.
+**Statuses** (a row starts with one of these; `tests/test_problem_register.py` reads this line): OPEN = no fix · WORKING = the fix is being made · RULE = held by a rule only ·
+TOOL = held by a tool or a check · DONE = fixed once, nothing holds it · FIXED = the same as DONE, on older rows · NOTE = written down only · VERIFIED = seen not to recur.
 "tool in review / in attack / building / queued" = the tool is not in force yet.
 
 "The main chat" is the chat that runs the agents and ships. "The main chat's working files" are notes and helper scripts that live outside this repo.
