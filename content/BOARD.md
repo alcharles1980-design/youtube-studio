@@ -29,7 +29,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 14 Dec 2026] (sec-email) Which email address may go in the header of our requests to the US securities regulator (SEC), from today? [blocks: first-upload]
 - [not asked yet; raised 14 Dec 2026] (upload-device) Will you upload from your phone or from a computer? [blocks: first-upload]
 - [not asked yet; raised 14 Dec 2026] (voice-ai-disclosure) Are you content to tell YouTube the voice “copies no real person” before we know what the voice (Kokoro “am_fenrir”) was built from? Where did that reference voice come from? [blocks: first-upload]
-- [not asked yet; raised 14 Dec 2026] (voice-switch-if-unclear) If the voice’s licences turn out unclear, switch now to a voice with a clean record (your own recording, or a blind-tested successor)? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (voice-switch-if-unclear) Keep today’s voice (its origin is not written down anywhere), or change before the first upload to a donated voice (three samples made 29 Dec 2026) or your own recording? [blocks: first-upload]
 - [not asked yet; raised 14 Dec 2026] (yt-ai-question) For videos with AI drawings of real people in imagined scenes, answer “Yes” to YouTube’s question about realistic AI content, to be safe? [blocks: first-upload]
 - [not asked yet; raised 15 Dec 2026] (second-owner) Add a second owner (your own second Google account) to the channel, as a way back in if the first account is locked? [blocks: first-upload]
 - [not asked yet; raised 15 Dec 2026] (trademark-search) Before the channel name is claimed, may we search the trade mark registers (your country and the US) for “Capital Unwrapped”? [blocks: first-upload]
@@ -125,6 +125,6 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 ## Brakes and settings (`ops/engine.json`)
 - Videos in production (an open box before the package stage): **2** of 2 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
-- Spend logged for 2026-12: **$32.41** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
+- Spend logged for 2026-12: **$32.48** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
 - Last policy re-check: 2026-12-13 (every 60 days). Last demand scan: 2026-12-13 (every 31 days).
