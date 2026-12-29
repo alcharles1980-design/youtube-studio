@@ -92,6 +92,23 @@ print(f"  distinct first words: {len(set(firsts)) / max(1, len(firsts)):.2f}  [f
 long_p = [(len(p.split()), p) for p in paras if len(p.split()) > 120]      # 28 Dec 2026: a paragraph of 169 words stopped the reviewer (INBOX i581)
 print(f"  spoken paragraphs over 120 words: {len(long_p)}  [flag: split it, or give the listener a rest]")
 for n_, p_ in long_p: print(f"    {n_} words: {p_[:80]}")
+# 29 Dec 2026 (INBOX i082, i193, i202): two lists to read by ear, per section, never a verdict
+print("\nPERIOD SWITCH (the period changes between figures of one section: is each one named?)")
+PERIOD = [("a quarter", r"\b(quarter|three months)\b(?!\s+of\s+the\s+way)"), ("nine months", r"\b(nine months|first three quarters)\b"), ("a year", r"\b(full year|whole year|all of 20\d\d|in the year to)\b")]
+sections = [[x for l in sec_.splitlines() if l.startswith("[") for x in re.split(r"(?<=[.?!])\s+", re.sub(r"\[[^\]]*\]", "", l).strip()) if x] for sec_ in re.split(r"(?m)^## ", _body)]
+for ss in sections:
+    was = None
+    for x in ss:
+        now = "nine months" if re.search(PERIOD[1][1], x, re.I) else next((n for n, r in PERIOD if re.search(r, x, re.I)), None)
+        if now and was and now != was[0]: print(f"  {was[0]} -> {now}: {was[1][:70]} | {x[:90]}")
+        if now: was = (now, x)
+print("\nSAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why it returns)")
+for ss in sections:
+    seen = {}
+    for n, x in enumerate(ss):
+        for f in dict.fromkeys(re.findall(r"\$?\d[\d,]*(?:\.\d+)? (?:billion|million|trillion|thousand|percent|dollars)\b", x)):
+            if f in seen and 0 < n - seen[f][0] <= 6: print(f"  {f}: {seen[f][1][:70]} | {x[:70]}")
+            seen[f] = (n, x)
 print("\nSELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)")
 qa = []   # a question answered by the narrator in the same paragraph (13 Dec: the 5-word limit missed long answers)
 for p_ in paras:

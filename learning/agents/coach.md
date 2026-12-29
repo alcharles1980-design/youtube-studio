@@ -3,10 +3,10 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i028 NEW -> coach: planted-fault cases that test the judges; split the scorecard into escaped-from and missed-by... -> no check yet
 - i071 NEW -> fingerprint.sh excludes evals/INBOX.md, so an inbox drop/dup made after the retro is not seen... -> no check yet
 - i077 V4 -> NEW. Give each "tool not proven" voice flaw a golden case in `evals/golden/` with... -> no check yet
-- i444 NEW -> every finding a check can FAIL on needs a reviewed-exception path, and a test... -> no check yet
-- i643 NEW -> a fix made from a reviewer's small note was itself wrong: a hyphen with... -> no check yet
+- i645 NEW -> a new check is tried against the real builder's page first: the film's own... -> no check yet
 - i031 NEW -> check: test:tests/test_brief_rules.py
 - i038 PL69 -> check: test:tests/test_lessons_inbox.py
 - i046 NEW -> check: test:tests/test_shellcheck.py
 - i055 NEW -> check: test:tests/test_card_ownership.py
+- i442 NEW -> check: test:tests/test_ship_fast.py
 - ... and 3 more caught by a check: `evals/INBOX.md`
