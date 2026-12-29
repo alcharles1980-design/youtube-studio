@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/spacex-v5-build)",
-  "objective": "(no objective written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
-  "current_task": "(no task written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
+  "objective": "build a faceless YouTube channel business",
+  "current_task": "merge SpaceX v5 (first full cut) and its tools into main",
   "project": "youtube-studio",
   "branch": "video/spacex-v5-build",
   "status": "building",
