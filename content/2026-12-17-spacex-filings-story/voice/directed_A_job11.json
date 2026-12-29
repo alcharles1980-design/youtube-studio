@@ -1,0 +1,284 @@
+[
+ {
+  "p": 7,
+  "say": "Two years later, he told the U.S. Senate that some of his friends thought the real goal was to turn a large fortune into a small one.",
+  "idx": [
+   12
+  ],
+  "text": "Two years later, he told the US Senate that some of his friends thought the real goal was to \"turn a large fortune into a small one\".",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 6,
+  "full_row": 7,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Two years later, he told the U.S. Senate that some of his friends thought the real goal was to turn a large fortune into a small one.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Two years later, he told the U.S. Senate that some of his friends thought the real goal was to turn a large fortune into a small one.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Two years later, he told the U.S. Senate that some of his friends thought the real goal was to turn a large fortune into a small one.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Two years later, he told the U.S. Senate that some of his friends thought the real goal was to turn a large fortune into a small one.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Two years later, he told the U.S. Senate that some of his friends thought the real goal was to turn a large fortune into a small one.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Two years later, he told the U.S. Senate that some of his friends thought the real goal was to turn a large fortune into a small one.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 17,
+  "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+  "idx": [
+   30,
+   31,
+   32
+  ],
+  "text": "Then came the fourth try. By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1. Another failure, he told the American network CBS in 2014, \"would have been absolutely game over\".",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 14,
+  "full_row": 17,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 25,
+  "say": "He told reporters he had thought at first that it had exploded. But the bang was a sonic boom, and the rocket was still standing.",
+  "idx": [
+   48,
+   49
+  ],
+  "text": "He told reporters he had \"thought at first that it had exploded\". But the bang was a sonic boom, and the rocket was still standing.",
+  "sec": "Chapter 2: A customer, then a rocket that comes back",
+  "para": 20,
+  "full_row": 25,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "He told reporters he had thought at first that it had exploded. But the bang was a sonic boom, and the rocket was still standing.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "He told reporters he had thought at first that it had exploded. But the bang was a sonic boom, and the rocket was still standing.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "He told reporters he had thought at first that it had exploded. But the bang was a sonic boom, and the rocket was still standing.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "He told reporters he had thought at first that it had exploded. But the bang was a sonic boom, and the rocket was still standing.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "He told reporters he had thought at first that it had exploded. But the bang was a sonic boom, and the rocket was still standing.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "He told reporters he had thought at first that it had exploded. But the bang was a sonic boom, and the rocket was still standing.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 27,
+  "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+  "idx": [
+   53,
+   54,
+   55
+  ],
+  "text": "A rocket that can fly that often still needs something to carry. Back in January 2015, Musk had told an audience in Seattle that internet satellites could \"help fund a city on Mars\". Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 22,
+  "full_row": 27,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 44,
+  "say": "In that same Seattle talk of twenty fifteen, Musk had also said he would not take SpaceX public for quite a long time, and not before regular flights to Mars. Eleven years on, the plan had changed. Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+  "idx": [
+   88,
+   89,
+   90
+  ],
+  "text": "In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public \"for quite a long time\", and not before regular flights to Mars. Eleven years on, the plan had changed. Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+  "sec": "Chapter 4: A third business, and a share sale",
+  "para": 35,
+  "full_row": 44,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In that same Seattle talk of twenty fifteen, Musk had also said he would not take SpaceX public for quite a long time, and not before regular flights to Mars. Eleven years on, the plan had changed. Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In that same Seattle talk of twenty fifteen, Musk had also said he would not take SpaceX public for quite a long time, and not before regular flights to Mars. Eleven years on, the plan had changed. Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In that same Seattle talk of twenty fifteen, Musk had also said he would not take SpaceX public for quite a long time, and not before regular flights to Mars. Eleven years on, the plan had changed. Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In that same Seattle talk of twenty fifteen, Musk had also said he would not take SpaceX public for quite a long time, and not before regular flights to Mars. Eleven years on, the plan had changed. Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In that same Seattle talk of twenty fifteen, Musk had also said he would not take SpaceX public for quite a long time, and not before regular flights to Mars. Eleven years on, the plan had changed. Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In that same Seattle talk of twenty fifteen, Musk had also said he would not take SpaceX public for quite a long time, and not before regular flights to Mars. Eleven years on, the plan had changed. Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+    "seed": 7000
+   }
+  ]
+ }
+]
