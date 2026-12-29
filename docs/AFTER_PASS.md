@@ -7,7 +7,7 @@ bash scripts/after_pass.sh <report file> --task "<one line>" --agent <specialist
 ```
 
 It checks everything first (nothing is written if a check refuses), then: saves and logs the report, records it with
-`agents.py reviewed`, writes the retro, runs `learn.py` and the generators listed in `ship.sh`, runs the hand-off check,
+`agents.py reviewed`, writes the retro, fills the empty lines of the session page (`state.py fill`), runs `learn.py` and the generators listed in `ship.sh`, runs the hand-off check,
 pushes, and prints `READY TO SHIP <branch> <commit>`. It never ships or merges. Stopped or killed? Run the same command again.
 Exit 0 ready, 1 refused or failed, 2 a check could not run, 3 only the recording is left (for the main chat).
 

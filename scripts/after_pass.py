@@ -266,6 +266,8 @@ def step_retro(branch, a, sha, gens, resumed):
         cmd += [f'--gotcha={g}' for g in a.gotcha] + ([f'--went-well={a.went_well}'] if a.went_well else [])
         print(must(cmd, 'retro.py').rstrip())
     must(queued(sys.executable, 'scripts/learn.py'), 'learn.py')
+    # a fresh branch has an empty session page, and the hand-off check then stops (three merges running, 29 Dec 2026). A fill that fails stops nothing here: that check still decides
+    if run(queued(sys.executable, 'scripts/state.py', 'fill', f'--task={a.task}'), 'state.py fill')[0]: print('  the session page could not be filled in; the hand-off check will say what is missing')
     for c in gens:
         parts = c.split()
         if (ROOT / 'scripts' / parts[0]).is_file(): must(queued(sys.executable, 'scripts/' + parts[0], *parts[1:]), c)
