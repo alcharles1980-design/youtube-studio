@@ -49,6 +49,12 @@ if V5.exists():      # the end screen tail (Albert, 28 Dec): SCENES.yaml `end:`,
         assert not any(o['k'] == 'src' for o in adds(plain)), 'the ILLUSTRATION label is drawn'
         line = [o for o in adds(tail) if o.get('t') == 'Made with AI.']
         assert len(line) == 1 and line[0]['t1'] > tail['TOTAL'] and line[0]['t0'] == 11.5, line
+        # SCENE-FACTS on this very page (coach2_review1 F1): the quiet end line over a made picture is no source line, so a right film is not stopped
+        sys.path.insert(0, str(ROOT / 'pipeline/qa')); import scene_facts, scene_plan
+        keep, scene_plan.built_pages = scene_plan.built_pages, lambda v, w=None: [(None, tail['beats'], tail)]
+        try: got = scene_facts.facts_lines(video)
+        finally: scene_plan.built_pages = keep
+        assert not got[0] and '0 source lines' in got[2] and any(b['id'].startswith('b.1') and any(o.get('t') == 'Made with AI.' for o in b['add']) for b in tail['beats']), got
         assert all(o.get('t1', 0) <= 11.5 for o in adds(tail) if o is not line[0]), 'an overlay runs into the end screen'
         assert tail['beats'][-1]['t0'] + tail['beats'][-1]['dur'] == 18 and all(o['t0'] < 10 for o in tail['beats'][-1]['add'] if o['k'] == 'bgm'), 'the picture changes in the tail'
         r, hook = page(dict(tail_s=8), '--hook'); assert hook and hook['TOTAL'] == 4, r.stdout + r.stderr
