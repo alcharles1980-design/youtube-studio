@@ -263,9 +263,9 @@ def check_sources_rows(v, spoken, raw, add):
     A section that names no ids (the first pilot) is not judged; FAIL for videos dated 2026-12-21 or later, WARN before (quote_ground.strict)."""
     import quote_ground
     part = raw.split('\n## Sources', 1)[-1].split('\n## Changes')[0] if '\n## Sources' in raw else ''
-    def ids(t):      # "c34-c50" and "c34 to c50" name every row between them too
+    def ids(t):      # "c34-c50" and "c34 to c50" name every row between them too; "c71 - c76" is one of our own sums, not a range
         out = set(re.findall(r'\bc\d+\b', t))
-        for x, y in re.findall(r'\bc(\d+)\s*(?:-|\u2013|to)\s*c(\d+)\b', t): out |= {f'c{k:0{len(x)}d}' for k in range(int(x), min(int(y), int(x) + 500) + 1)}
+        for x, y in re.findall(r'\bc(\d+)(?:-|\u2013|\s+to\s+)c(\d+)\b', t): out |= {f'c{k:0{len(x)}d}' for k in range(int(x), min(int(y), int(x) + 500) + 1)}
         return out
     if not ids(part): return
     paras = [norm(t) for _, _, t in spoken]; lines = [(norm(l), ids(l)) for l in part.splitlines() if l.strip()]; bad = []; n = 0

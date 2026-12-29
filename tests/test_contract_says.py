@@ -46,6 +46,7 @@ def test_every_spoken_row_is_named_in_sources():
         gone = got(SCRIPT.replace('<- c2', '<- narration')); assert [l for l, _ in gone] == ['FAIL'] and 'c2 is spoken' in gone[0][1], gone
         swapped = got(SCRIPT.replace('<- c1', '<- c2')+ '- c1 stands here alone\n'); assert [l for l, _ in swapped] == ['FAIL'] and 'does not name its row c1' in swapped[0][1], swapped
         assert [l for l, _ in got(SCRIPT.replace('<- c1', '<- c0-c2').replace('<- c2', '<- c1 to c3'))] == ['PASS'], 'a range names the rows inside it (C2)'
+        minus = got(SCRIPT.replace('<- c1', '<- c1 (ours: c0 - c3)').replace('<- c2', '<- c0 (ours: c0 - c3)')); assert [l for l, _ in minus] == ['FAIL'] and 'c2 is spoken' in minus[0][1], ('a sum is no range (D1)', minus)
         assert [l for l, _ in got(SCRIPT.replace('<- c2', ''), date='2026-12-17')] == ['WARN'] and not got(SCRIPT.replace('<- c1', '').replace('<- c2', ''))
 
 
