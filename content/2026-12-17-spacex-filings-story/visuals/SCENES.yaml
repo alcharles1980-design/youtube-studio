@@ -50,27 +50,13 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5_p00_04.jpg
     from_words: building data centres,
-    seconds: 1.6
+    seconds: 3.3
     text:
       type: label
       words: Data centres
       arrives_on: data centres
       at_about_s: 5.7
       place: bottom left
-      arrow_to_xy:
-      - 0.5
-      - 0.45
-    credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5_p00_06.jpg
-    from_words: rockets and satellites.
-    seconds: 1.7
-    text:
-      type: label
-      words: Satellites
-      arrives_on: satellites
-      at_about_s: 7.5
-      place: bottom right
       arrow_to_xy:
       - 0.5
       - 0.45
@@ -86,7 +72,7 @@ scenes:
   source_line: SpaceX Q3 2026 release; 10-Qs, Q2 and Q3 2026; our sums.
   pictures:
   - file: visuals/backgrounds/v5_p00_01.jpg
-    from_words: That was more
+    from_words: than its
     seconds: 3.6
     text:
       type: sum
@@ -112,7 +98,7 @@ scenes:
         'on': 14.6 billion
         colour: cyan
   - file: visuals/backgrounds/v5p_p00_02.jpg
-    from_words: so some of
+    from_words: some of
     seconds: 3.6
     text:
       type: key phrase
@@ -199,7 +185,7 @@ scenes:
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_jsc2002e23113.jpg
-    from_words: from NASA and
+    from_words: and from the
     seconds: 2.7
     text:
       type: name
@@ -1145,24 +1131,13 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v6_p14_lift.jpg
     from_words: it worked
-    seconds: 2.6
+    seconds: 6.4
     text:
       type: key phrase
       words: This time, it worked
       arrives_on: it worked
       place: bottom left
       at_about_s: 222.7
-    credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v6_p14_stage.jpg
-    from_words: Musk said
-    seconds: 3.8
-    text:
-      type: key phrase
-      words: More relief than joy, he said
-      arrives_on: relief than joy
-      place: bottom left
-      at_about_s: 225.3
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p14_orbit.jpg
@@ -2642,24 +2617,13 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v6_p35_tomars.jpg
     from_words: regular flights
-    seconds: 3.1
+    seconds: 6.2
     text:
       type: key phrase
       words: Not before regular flights to Mars
       arrives_on: regular flights
       place: bottom left
       at_about_s: 549.2
-    credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5q_p52_c01.jpg
-    from_words: Eleven years
-    seconds: 3.1
-    text:
-      type: date
-      words: '11 years on: the plan changed'
-      arrives_on: Eleven years
-      place: bottom right
-      at_about_s: 552.3
     credit: ILLUSTRATION
     layout: photo
   link_to_next: the plan changes
@@ -2697,7 +2661,7 @@ scenes:
         state: empty
   - file: visuals/backgrounds/v5_p35_02.jpg
     from_words: SpaceX sold a
-    seconds: 3.6
+    seconds: 6.1
     text:
       type: label
       words: Outside investors
@@ -2737,17 +2701,6 @@ scenes:
       - name: '?'
         when: ''
         state: empty
-  - file: visuals/backgrounds/v5_p35_03.jpg
-    from_words: When the sale
-    seconds: 2.5
-    text:
-      type: date
-      words: Closed 15 June 2026
-      arrives_on: 15 June 2026
-      at_about_s: 561.8
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   link_to_next: the sale closes
 - paragraph: 35
   scene: p35.3
