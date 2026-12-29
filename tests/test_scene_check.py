@@ -121,6 +121,15 @@ def test_film_counts_cuts_and_flashes():
     assert any('in minute 1' in l for l in sc.film_report(600.0, [float(i) for i in range(20)], [])), 'a busy first minute in a long film'
 
 
+def test_the_seconds_a_bar_waits_are_not_text_on_the_screen():
+    """28 Dec 2026: the bars of p33.1.0 come one by one; their delay (1.18 s) was read as a figure drawn on the screen, and the words that time them as words the page leaves out"""
+    import scene_plan as sp
+    el = {'k': 'panel', 'mode': 'bars', 'title': 'SALES', 'items': [['2023', 10.4, '$10.4bn', 'cyan', 0.0], ['2024', 14.0, '$14.0bn', 'cyan', 1.18], ['2025', 18.7, '$99bn', 'yellow', 2.0]]}
+    got = sp.drawn_texts(el); assert '1.18' not in got and '2.0' not in got and '$99bn' in got, got
+    said = sp.shown_text({'layout': 'photo', 'text': {}}, {'mode': 'bars', 'title': 'SALES', 'items': [['2023', 10.4, '$10.4bn', 'cyan']], 'on': 'by our', 'ons': ['grew']})
+    assert 'grew' not in said and '$10.4bn' in said, said
+
+
 if __name__ == '__main__':
     bad = 0
     for k, f in sorted(globals().items()):

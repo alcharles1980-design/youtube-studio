@@ -34,7 +34,7 @@ p29.2.1 | bars | 362.4 | 3.57 | 2.52 | 2.5 | -
 p30.1.0 | glist | 365.9 | 5.65 | 4.60 | 1.6 | prospectus -1.01
 p31.1.0 | line | 378.6 | 4.77 | 3.37 | 2.5 | -
 p32.1.1 | gsum | 390.9 | 9.20 | 2.85 | 2.5 | rewrote -0.18; xAI and X -0.30; every figure -0.30
-p33.1.0 | bars | 400.1 | 7.21 | 5.26 | 2.5 | -
+p33.1.0 | bars | 400.1 | 7.21 | 3.26 | 2.5 | -
 p33.3.0 | gsum | 414.9 | 8.30 | 2.65 | 2.5 | interest +0.04; tax and the rest -0.30; 4.9 billion -0.30
 p34.1.1 | glist | 428.8 | 7.13 | 1.60 | 1.6 | Ads on X -0.17; subscriptions -0.30; data deals -0.30; Grok -0.49
 p34.2.1 | gchart | 439.3 | 3.58 | 2.50 | 2.5 | Starlink's -1.04; cover -2.62

@@ -30,7 +30,7 @@ def scenes(video):
 
 # the plan's picture "layout" -> (the named layout it is, the number style it draws)
 FULL = {'chart': ('chart', 'B'), 'sum': ('chart', None), 'timeline': ('timeline', 'L'), 'map': ('map', 'M'), 'document': ('document-zoom', None)}
-NOT_DRAWN = ('mode', 'on', 'col', 'colour', 'w', 'h', 'x', 'y', 'share', 'value', 'max', 'claim', 'claims', 'state', 'lat', 'lon', 'kind', 'view', 'box', 'rot', 'bg', 'key', 'mask')
+NOT_DRAWN = ('mode', 'on', 'ons', 'col', 'colour', 'w', 'h', 'x', 'y', 'share', 'value', 'max', 'claim', 'claims', 'state', 'lat', 'lon', 'kind', 'view', 'box', 'rot', 'bg', 'key', 'mask')
 
 
 def screens(video):
@@ -202,7 +202,7 @@ GEOMETRY = ('x', 'y', 'w', 'h', 'r', 'box', 't0', 't1', 'size', 'vsize', 'lsize'
 # the places in a row of items/parts/pins/lines that are a number to scale, a delay, a colour or a state: (element kind or panel mode, list) -> indexes
 ROW_DATA = {('gchart', 'items'): (1, 3, 4), ('gline', 'items'): (2, 3), ('gsum', 'items'): (2, 3, 5), ('gsplit', 'parts'): (0, 2, 3),
             ('grings', 'items'): (0, 3, 4), ('gwho', 'items'): (2, 3, 4, 5), ('glist', 'items'): (2,), ('gmap', 'pins'): (0, 1, 4, 5, 6), ('gdoc', 'lines'): (1,),
-            ('bars', 'items'): (1, 3), ('line', 'items'): (2,), ('sum', 'items'): (2,)}
+            ('bars', 'items'): (1, 3, 4), ('line', 'items'): (2,), ('sum', 'items'): (2,)}
 
 
 def drawn_texts(el):
