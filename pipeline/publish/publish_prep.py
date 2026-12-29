@@ -94,12 +94,21 @@ def scene_pictures(v):
     return [pic for _, _, pic, _ in scene_plan.pictures(v)] if scene_plan.has(v) else None
 
 
-def ai_facts(pics, clips):
-    """The answer and the facts for YouTube's altered-content question, read from the credits of the pictures the film shows."""
+def ending(v):
+    """-> (seconds the last picture holds after the last word, the line it carries), from SCENES.yaml `end:`; (0.0, '') without one."""
+    if scene_pictures(v) is None: return 0.0, ''
+    import scene_limits, yaml
+    d = (yaml.safe_load((v / 'visuals/SCENES.yaml').read_text()) or {}).get('end') or {}
+    return scene_limits.silent_end(v), str(d.get('line') or '').strip()
+
+
+def ai_facts(pics, clips, line=''):
+    """The answer and the facts for YouTube's altered-content question, read from the credits of the pictures the film shows.
+    line = the one line at the end of a film that carries no ILLUSTRATION label on its pictures (Albert, 28 Dec 2026)."""
     cr = [str(p.get('credit') or '').strip() for p in pics]
     drawn = sum(c.upper().startswith('ILLUSTRATION') for c in cr); painted = sum(c.upper().startswith('PAINTED PORTRAIT') for c in cr); photo = sum(c.lower().startswith('photo') for c in cr)
     other = len(cr) - drawn - painted - photo
-    facts = [f'{drawn} realistic AI-made still pictures of places, objects and events that are not real footage (credited ILLUSTRATION)' if drawn else '',
+    facts = [f'{drawn} realistic AI-made still pictures of places, objects and events that are not real footage ' + (f'(said by one line at the end of the film: "{line}")' if line else '(credited ILLUSTRATION)') if drawn else '',
              f'{painted} AI-made painted portraits of real people (credited PAINTED PORTRAIT)' if painted else '',
              f'{photo} real photographs' if photo else '', f'{other} pictures with another credit (read them in visuals/SCENES.yaml)' if other else '',
              'the narration is a synthetic (AI-made) voice', 'realistic AI video clips are used' if clips else 'no AI video clips', 'no AI music']
@@ -113,14 +122,16 @@ def clips_shown(v, m, pics):
     return any(str(p.get('file') or '').lower().endswith(('.mp4', '.webm', '.mov')) for p in pics)
 
 
-def film_length(rows, pics):
-    """Seconds of the film: a scene film ends with its last word, an older one holds its last picture END_TAIL seconds more."""
-    return round(max(b for _, b, _, _ in rows) + 0.12 + (END_TAIL if pics is None else 0), 2)
+def film_length(rows, pics, tail=0.0):
+    """Seconds of the film: a scene film ends with its last word plus its own quiet ending (`tail`), an older one holds its last picture END_TAIL seconds more."""
+    return round(max(b for _, b, _, _ in rows) + 0.12 + (END_TAIL if pics is None else tail), 2)
 
 
 def end_card_seconds(v, rows=None):
-    """Seconds the end card is on screen: from the step that draws it to the end of the video. None if the spec has no end card."""
-    if scene_pictures(v) is not None or not (v / 'visuals/spec.py').exists(): return None      # spec.py is not the film of a scene-file video
+    """Seconds the end card is on screen: from the step that draws it to the end of the video. None if the spec has no end card.
+    A scene film draws none: its quiet ending (SCENES.yaml `end: tail_s`) is the room for YouTube's end screen."""
+    if scene_pictures(v) is not None: return ending(v)[0] or None
+    if not (v / 'visuals/spec.py').exists(): return None      # spec.py is not the film of a scene-file video
     rows = rows or timings(v)[0]
     spec = runpy.run_path(str(v / 'visuals/spec.py'))
     n = hook_paragraphs(v)
@@ -152,18 +163,21 @@ def block(v):
     m = json.load(open(v / 'metadata.json')) if (v / 'metadata.json').exists() else {}
     _, n = captions(rows)
     pics = scene_pictures(v)
-    length = film_length(rows, pics)
+    tail, line = ending(v)
+    length = film_length(rows, pics, tail)
     ec = end_card_seconds(v, rows)
     clips = clips_shown(v, m, pics)
     L = [START, '## Upload-day extras', f'Made from the voice timings and `metadata.json` (video length {clock(length)}).',
          f'- **Captions:** upload `captions.srt` from this folder (Subtitles > Add language > English > Upload file > With timing). {n} captions.',
          '- **Audience:** "No, it\'s not made for kids". Look again after the upload: if it says "Set to made for kids" by YouTube, appeal (channel/POLICY.md, 13 Dec 2026 re-check).',
-         ai_facts(pics, clips) if pics is not None else
+         ai_facts(pics, clips, line) if pics is not None else
          '- **YouTube\'s AI question:** answer it as asked, truthfully. The facts: the pictures are drawn (non-realistic) illustrations made with AI tools; '
          'the narrator is a synthetic voice that copies no real person; no AI music; ' +
          ('**realistic AI clips are used: say Yes to altered or synthetic content.**' if clips else 'no realistic footage of real people, places or events.'),
          f"- **Playlist:** {PLAYLISTS.get(m.get('pillar', ''), 'the playlist for this video\'s pillar (channel/LAUNCH.md)')}."]
-    if pics is not None: L.append('- **End screen:** visuals/SCENES.yaml does not say when an end card is drawn: watch the last 20 s of the film and start the end screen where it appears (YouTube allows 5-20 s).')
+    if tail >= 5: L.append(f'- **End screen:** the last word ends at {clock(length - tail)} and the last picture then holds for {tail:g} s, kept clear for it (YouTube allows 5-20 s; we aim for 15-20). '
+                           f'Start the end screen at {clock(length - tail)}: Subscribe, plus one video (the next video when it exists; "Best for viewer" until then).')
+    elif pics is not None: L.append('- **End screen:** visuals/SCENES.yaml does not say when an end card is drawn: watch the last 20 s of the film and start the end screen where it appears (YouTube allows 5-20 s).')
     elif ec is None: L.append('- **End screen:** this video has no end card in its spec: add one (channel/GROWTH.md, "The last 20 seconds").')
     else:
         window = min(ec, 20)

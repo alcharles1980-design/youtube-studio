@@ -82,6 +82,13 @@ with tempfile.TemporaryDirectory() as tmp:
     check('v5: an older video keeps the flag', safe(lambda: publish_prep.clips_shown(v, flagged, None)) is True)
     check('v5: a scene film ends with its last word, with no 4 s tail', safe(lambda: publish_prep.film_length([(0, 936.4, '', 1)], [])) == 936.52 and safe(lambda: publish_prep.film_length([(0, 936.4, '', 1)], None)) == 940.52)
 
+    check('v6: no quiet ending in the scene file, none said', safe(lambda: publish_prep.ending(v)) == (0.0, ''), safe(lambda: publish_prep.ending(v)))
+    q = video(tmp, '2026-12-30-quiet-end'); sf = q / 'visuals/SCENES.yaml'; sf.write_text('end:\n  tail_s: 8\n  line: Most pictures are made with AI.\n' + sf.read_text())
+    check('v6: the quiet ending is read, counted in the length and given as room for the end screen', safe(lambda: publish_prep.ending(q)) == (8.0, 'Most pictures are made with AI.')
+          and safe(lambda: publish_prep.film_length([(0, 936.4, '', 1)], [], 8.0)) == 944.52 and safe(lambda: publish_prep.end_card_seconds(q)) == 8.0, safe(lambda: publish_prep.ending(q)))
+    lined = safe(lambda: publish_prep.ai_facts(publish_prep.scene_pictures(q), False, 'Most pictures are made with AI.'))
+    check('v6: a film with one line at the end is not said to label its pictures', 'credited ILLUSTRATION' not in lined and 'one line at the end' in lined and '**Yes**' in lined, lined)
+
     out = []; add = lambda l, m: out.append((l, m))
     cc.check_pictures(v, [('', '', 'Alpha rockets fly high today.'), ('', '', 'Beta dishes sell very well indeed.')], '$9bn 10-Q Q3 2026 12', add)
     check('v5: the numbers on screen are read from the scene file (spec.py\'s 77 is another film\'s; &#215; is not 215)', ('PASS' in [l for l, m in out if m.startswith('NUMBERS')]) and not any('77' in m or '215' in m for l, m in out), out)
