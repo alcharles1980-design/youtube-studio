@@ -355,14 +355,14 @@
   source: "channel/RIGHTS.md (the voice statement); research/process/2026-12-14_setup_review/10_rights_policy.md"
 
 - id: "voice-switch-if-unclear"
-  ask: "If the voice’s licences turn out unclear, switch now to a voice with a clean record (your own recording, or a blind-tested successor)?"
+  ask: "Keep today’s voice (its origin is not written down anywhere), or change before the first upload to a donated voice (three samples made 29 Dec 2026) or your own recording?"
   raised: "2026-12-14"
   why: "Changing now costs one video; changing later costs every video."
   unblocks: "No re-voicing of the back catalogue."
   status: "open"
   blocks: "first-upload"
-  default: "(ours) Decide after the look-up."
-  source: "research/process/2026-12-14_setup_review/10_rights_policy.md"
+  default: "(ours) Listen to the four samples and choose by ear. A change means voicing SpaceX again before upload, and the line that we copied no real person’s voice may not be used."
+  source: "research/2026-12-29_voice_choice.md; research/process/2026-12-14_setup_review/10_rights_policy.md"
 
 - id: "pilot-omaha-picture"
   ask: "One picture in the pilot opening (the Omaha street) was made by Kie.ai, not by the cleared picture model. Redraw it, or keep it and look up Kie.ai’s terms?"
