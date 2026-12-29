@@ -1079,7 +1079,7 @@
   stop: "status-behind-the-work"
 
 - id: "spacex-v5-pictures"
-  ask: "Watch SpaceX v6 (phone copy sent 29 Dec 2026 about 04:07 ET, 17:17). Do you accept the film and its pictures as you saw them, or what should change? Does the story now feel like the NVIDIA one? Some automatic checks still fail because they were built for the old drawn style; your eye decides."
+  ask: "Watch SpaceX v6 (phone copy sent 29 Dec 2026 about 04:07 ET, 17:17). Do you accept the film and its pictures as you saw them, or what should change? Does the story now feel like the NVIDIA one? Some automatic checks still fail because they were built for the old drawn style; your eye decides. Also say yes or no to the two younger paintings of Musk (at 1:17 and 3:18) and to the rights notes for painted portraits and for the picture maker (channel/RIGHTS.md rows 17 and 18)."
   raised: "2026-12-28"
   why: "The review rounds are used up and the older checks cannot read this kind of film, so your eye decides (channel/QUALITY_STANDARD.md, gate 7)."
   unblocks: "Closes the picture boxes of v6, then its upload files can be finished."

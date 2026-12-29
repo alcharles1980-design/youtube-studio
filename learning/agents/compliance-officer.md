@@ -2,3 +2,4 @@
 Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's findings, then open rows, then rows a check now catches. Each line: id -> what is still missing -> its check; the wording is in the record (`channel/ONE_RECORD.md`).
 - i603 NEW -> have package_check.py print each A/B pair as one line and warn when one half... -> no check yet
 - i634 NEW -> have scene_check.py list every AI picture whose text is a date and whose source... -> no check yet
+- i635 NEW -> have package_check.py list every on-screen picture, chart tiles included, that is a photograph with... -> no check yet
