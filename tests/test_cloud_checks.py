@@ -328,10 +328,12 @@ def pictures_job(files):
 def test_pictures_red_lines_and_a_pack_with_no_map():
     pin = "REVISION = '6b7c523703ae26e39be4b03774966f8571c7f523'\n"; said = []
     m_say = runner().Run.say
-    ok = CHECK + "pathlib.Path(sys.argv[2]).mkdir(parents=True)\n"
+    ok = CHECK + "o = pathlib.Path(sys.argv[2]); o.mkdir(parents=True)\n(o / 'map.md').write_text(''.join(n + ' PASS (ok)\\n' for n in " + repr(runner().PACK_LINES) + "))\n"      # every line a pack owes
     args = CHECK + "assert sys.argv[2:] == []\n"; withdir = CHECK + "assert sys.argv[2] == '--out' and sys.argv[3].endswith('/pack'), sys.argv\n"
     res, _ = pictures_job(dict(pictures_pack=ok, note_screen=args, ocr_check=withdir, note_match=pin + withdir, legibility=''))
-    expect(res['ok'] and res['reds'] == 0 and all(s['ok'] for s in res['steps']), f'a pack with no map.md, and what each check is handed: {res}')
+    expect(res['ok'] and res['reds'] == 0 and all(s['ok'] for s in res['steps']), f'a whole pack passes, and what each check is handed: {res}')
+    res, _ = pictures_job(dict(pictures_pack=CHECK, note_screen=CHECK, ocr_check=CHECK, note_match=pin + CHECK, legibility=''))
+    expect(not res['ok'] and res['reds'] == 1, f'a pack with no map.md checked nothing: it cannot pass: {res}')
 
 
 def test_runner_pictures_with_the_clip_model():

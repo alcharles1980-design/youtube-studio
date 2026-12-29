@@ -384,12 +384,12 @@ def test_a_red_picture_map_is_printed_and_a_missing_one_is_not():
         m = runner(); d = tmp('ys_gate_'); work = d / 'w'; (work / 'pack').mkdir(parents=True); said = []
         m.clip_setup = lambda *a: None
         class Run:
-            steps, env, tag = [], {}, 't9'
+            steps, env, tag, deadline = [], {}, 't9', 2e9
             def must(self, *a, **k): return ''
             def say(self, text): said.append(text)
             def step(self, name, *a, **k):
                 self.steps.append(dict(name=name, rc=0, ok=True, failing=[], **({'none': none} if none else {})))
-                if name == 'pictures_pack': (work / 'pack/map.md').write_text('PACE FAIL too slow\n')
+                if name == 'pictures_pack': o = pathlib.Path(a[0][3]); o.mkdir(parents=True); (o / 'map.md').write_text('PACE FAIL too slow\n')
         run = Run(); run.steps = []; m.run_pictures(run, d, dict(video='v'), 'tok', work, [])
         expect(run.steps[0]['ok'] is False and any(l.startswith('YS-RED t9 ') and 'PACE FAIL' in l for l in said) is printed, f'{none}: {said}')
 
