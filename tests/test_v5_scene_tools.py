@@ -86,6 +86,9 @@ with tempfile.TemporaryDirectory() as tmp:
     q = video(tmp, '2026-12-30-quiet-end'); sf = q / 'visuals/SCENES.yaml'; sf.write_text('end:\n  tail_s: 8\n  line: Most pictures are made with AI.\n' + sf.read_text())
     check('v6: the quiet ending is read, counted in the length and given as room for the end screen', safe(lambda: publish_prep.ending(q)) == (8.0, 'Most pictures are made with AI.')
           and safe(lambda: publish_prep.film_length([(0, 936.4, '', 1)], [], 8.0)) == 944.52 and safe(lambda: publish_prep.end_card_seconds(q)) == 8.0, safe(lambda: publish_prep.ending(q)))
+    g = q / 'visuals/v5/graphics.yaml'; g.write_text(g.read_text() + 'payer_pictures:\n  A: [visuals/backgrounds/face.jpg, "PAINTED PORTRAIT"]\n  B: [visuals/backgrounds/one.jpg, ""]\n  C: [visuals/backgrounds/new.jpg, ""]\n')
+    extra = safe(lambda: publish_prep.small_pictures(q, publish_prep.scene_pictures(q)))
+    check('v6: a small picture inside a chart is counted once, and only when the scene file does not list it', [x['credit'] for x in extra] == ['PAINTED PORTRAIT', 'ILLUSTRATION'], extra)
     lined = safe(lambda: publish_prep.ai_facts(publish_prep.scene_pictures(q), False, 'Most pictures are made with AI.'))
     check('v6: a film with one line at the end is not said to label its pictures', 'credited ILLUSTRATION' not in lined and 'one line at the end' in lined and '**Yes**' in lined, lined)
 

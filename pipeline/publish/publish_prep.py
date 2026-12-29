@@ -94,6 +94,17 @@ def scene_pictures(v):
     return [pic for _, _, pic, _ in scene_plan.pictures(v)] if scene_plan.has(v) else None
 
 
+def small_pictures(v, pics):
+    """The small pictures inside charts (visuals/v5/graphics.yaml `payer_pictures`) that SCENES.yaml does not list: the film shows them too, so they are counted."""
+    f = v / 'visuals/v5/graphics.yaml'
+    if pics is None or not f.exists(): return []
+    import yaml
+    seen = {p.get('file') for p in pics}; out = []
+    for name, credit in ((yaml.safe_load(f.read_text()) or {}).get('payer_pictures') or {}).values():
+        if name not in seen: seen.add(name); out.append({'file': name, 'credit': credit or ('ILLUSTRATION' if '/backgrounds/' in name else 'Photo')})
+    return out
+
+
 def ending(v):
     """-> (seconds the last picture holds after the last word, the line it carries), from SCENES.yaml `end:`; (0.0, '') without one."""
     if scene_pictures(v) is None: return 0.0, ''
@@ -170,7 +181,7 @@ def block(v):
     L = [START, '## Upload-day extras', f'Made from the voice timings and `metadata.json` (video length {clock(length)}).',
          f'- **Captions:** upload `captions.srt` from this folder (Subtitles > Add language > English > Upload file > With timing). {n} captions.',
          '- **Audience:** "No, it\'s not made for kids". Look again after the upload: if it says "Set to made for kids" by YouTube, appeal (channel/POLICY.md, 13 Dec 2026 re-check).',
-         ai_facts(pics, clips, line) if pics is not None else
+         ai_facts(pics + small_pictures(v, pics), clips, line) if pics is not None else
          '- **YouTube\'s AI question:** answer it as asked, truthfully. The facts: the pictures are drawn (non-realistic) illustrations made with AI tools; '
          'the narrator is a synthetic voice that copies no real person; no AI music; ' +
          ('**realistic AI clips are used: say Yes to altered or synthetic content.**' if clips else 'no realistic footage of real people, places or events.'),
