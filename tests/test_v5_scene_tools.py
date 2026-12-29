@@ -17,6 +17,11 @@ def safe(fn):
     except BaseException as e: return f'{type(e).__name__}: {e}'
 
 
+def scene_words(el):
+    import scene_plan
+    return scene_plan.drawn_texts(el)
+
+
 def pic(name, words, credit, on, text, typ='label'):
     return f'  - file: visuals/backgrounds/{name}.jpg\n    from_words: "{words}"\n    seconds: 2.0\n    credit: "{credit}"\n    text: {{type: {typ}, words: "{text}", arrives_on: "{on}", at_about_s: 1.0, place: bottom left}}\n'
 
@@ -69,6 +74,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check('v5: it never says drawn, non-realistic or copies no real person', not any(x in facts for x in ('drawn', 'non-realistic', 'copies no real person')), facts)
     check('v5: the sheet\'s own Yes line passes the No test', not ai_disclosure.NO.search(facts.lower()) if hasattr(ai_disclosure, 'NO') else False)
 
+    said = safe(lambda: scene_words({'k': 'say', 'words': [['the', 0.0], ['4.4', 0.017], ['billion', 1.337]], 't0': 3.0}))
+    check('v6: a quote drawn word by word gives its words and no start time', said == ['the', '4.4', 'billion'], said)
     flagged = {'contains_synthetic_media': True}
     check('v5: the synthetic-media flag alone never says AI video clips are used', safe(lambda: publish_prep.clips_shown(v, flagged, [{'file': 'a.jpg'}])) is False)
     check('v5: a clip among the scene pictures is said', safe(lambda: publish_prep.clips_shown(v, {}, [{'file': 'a.mp4'}])) is True)

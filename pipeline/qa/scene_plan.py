@@ -202,6 +202,7 @@ GEOMETRY = ('x', 'y', 'w', 'h', 'r', 'box', 't0', 't1', 'size', 'vsize', 'lsize'
 # the places in a row of items/parts/pins/lines that are a number to scale, a delay, a colour or a state: (element kind or panel mode, list) -> indexes
 ROW_DATA = {('gchart', 'items'): (1, 3, 4), ('gline', 'items'): (2, 3), ('gsum', 'items'): (2, 3, 5), ('gsplit', 'parts'): (0, 2, 3),
             ('grings', 'items'): (0, 3, 4), ('gwho', 'items'): (2, 3, 4, 5), ('glist', 'items'): (2,), ('gmap', 'pins'): (0, 1, 4, 5, 6), ('gdoc', 'lines'): (1,),
+            ('say', 'words'): (1,),      # a founder's quote drawn word by word: [word, start in seconds]
             ('bars', 'items'): (1, 3, 4), ('line', 'items'): (2,), ('sum', 'items'): (2,)}
 
 
