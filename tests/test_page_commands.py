@@ -1,8 +1,7 @@
 """The commands printed, and the claims made about tools, on the pages of the failure ladder change. Run: python3 tests/test_page_commands.py
 A review found a printed command that matched no box, so a page's command is taken FROM THE PAGE and run in a scratch copy. A command printed there with no
 entry below fails this test.
-The two `approve.py record` commands for a video started from a topic message are not on the pages: they arrive with the change ops/topic-yes, which adds a
-runner for them here (tick the work above the box, run the printed command, exactly one box changes)."""
+The whole way of the two topic-message commands (a real page, exactly one box changes) is run by tests/test_topic_yes.py; here their printed form must be the tool's own."""
 import datetime, pathlib, re, shlex, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -64,7 +63,11 @@ try:
         sub = c.split()[2]
         return r.returncode == 0 and re.search(r'\{[^}]*\b' + sub + r'\b[^}]*\}', r.stdout) is not None and '--commit' in r.stdout
 
-    RUNNERS = [('python3 scripts/approve.py raise ', raise_ask), ('python3 scripts/fix_rounds.py redesign ', redesign),
+    def topic(c):      # no video of that name: the form is read (no usage error) and the tool names the missing folder; nothing is written
+        argv = shlex.split(c.replace('content/<folder>', 'content/none-such').replace('topic|opening', 'topic').replace('<D Mon YYYY he sent it>', '24 Dec 2026'))[1:]
+        r = run(argv); return r.returncode != 0 and 'none-such' in r.stdout + r.stderr and 'usage' not in (r.stdout + r.stderr).lower()
+
+    RUNNERS = [('python3 scripts/approve.py topic-message ', topic), ('python3 scripts/approve.py record-topic ', topic), ('python3 scripts/approve.py raise ', raise_ask), ('python3 scripts/fix_rounds.py redesign ', redesign),
                ('bash scripts/slot.sh', slot), ('python3 pipeline/cloud_checks.py tests ', cloud), ('python3 pipeline/cloud_checks.py suite ', cloud)]
     for prefix, _ in RUNNERS:
         ok(any(c.startswith(prefix) for c in printed), f'still printed on a page: {prefix.strip()}')
@@ -78,28 +81,11 @@ try:
     ok(re.sub(r'\s+', ' ', on).strip() == 'push: branches: [main] pull_request:', 'the checks run for a change request and for main, for no other push')
     ok("cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}" in wf, 'a newer run of a branch cancels the older one')
 
-    # what the dated line on the three pages says the tools do not do yet: checked while ANY of the three says it, and all three must say the same
+    # the rule about his topic message stands on three pages: the same words on each
     PAGES3 = ['channel/ENGINE.md', 'channel/PRODUCTION_PROCESS.md', 'content/_template/status.md']
-    said = {p: sorted(l.strip() for l in (ROOT / p).read_text().split('\n') if 'topic message' in l) for p in PAGES3}
-    ok(said[PAGES3[0]] == said[PAGES3[1]] == said[PAGES3[2]], 'the line about his topic message is the same on all three pages, or on none: ' + str({p: len(v) for p, v in said.items()}))
-    template = (ROOT / 'content/_template/status.md').read_text()
-    if any('NOT IN FORCE' in l for v in said.values() for l in v):
-        status = S / 'content/x/status.md'
-        top, mark, rest = template.partition('## 4b.')
-        sec, box, tail = rest.partition('- [ ] **Albert approved the opening**')
-        assert mark and box, 'the template no longer has the opening box'
-        sec = '\n'.join(l if 'Hook voiced' in l else l.replace('- [ ] ', '- [x] ') for l in sec.split('\n'))
-        status.write_text(top + mark + sec + box + tail)      # everything above section 4b open, and the voicing of the hook not done
-        r = run(['scripts/approve.py', 'record', 'content/x', '--box', 'approved the opening', '--words', 'Acme Corp, a story', '--source', 'chat, 23 Dec 2026 23:30 ET'])
-        ok(r.returncode == 0, 'approve.py still records the opening with work above it open (the dated line says so): ' + (r.stderr or r.stdout)[-160:])
-        if (ROOT / 'ops/engine.json').exists(): shutil.copy(ROOT / 'ops/engine.json', S / 'ops/engine.json')
-        sys.path.insert(0, str(S / 'scripts')); sys.dont_write_bytecode = True
-        import engine      # the scratch copy
-        for name, start in (('topic', '- [ ] **Albert said yes** to the topic'), ('opening', '- [ ] **Albert approved the opening**')):
-            before, box, after = template.partition(start)
-            status.write_text(before.replace('- [ ] ', '- [~] ') + box + after)      # everything above the box is done, the box is next
-            got = engine.video_state(S / 'content/x').get('next', '')
-            ok('approve.py ask' in got, f'engine.py still says to ask him at the {name} box: {got[:100]}')
+    said = {p: [l.strip() for l in (ROOT / p).read_text().split('\n') if 'change ops/topic-yes, which puts in force' in l] for p in PAGES3}
+    ok(len(said[PAGES3[0]]) == 1 and said[PAGES3[0]] == said[PAGES3[1]] == said[PAGES3[2]], 'the rule about his topic message is there once, with the same words, on all three pages: ' + str({p: len(v) for p, v in said.items()}))
+    ok(not any('ops/topic-yes lands' in (ROOT / p).read_text() for p in PAGES3), 'no page still says the tools do not do it yet')
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 

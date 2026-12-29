@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 372. Left out on purpose: 13. Could not place: 8.
+Rules: 372. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -428,12 +428,10 @@ Rules: 372. Left out on purpose: 13. Could not place: 8.
 - superseded: PILOT_LESSONS 208 -> cloud path hardening (cloud tests; the ... -> CL:[Production machinery, R20] (replaced by R20z)
 - superseded: PILOT_LESSONS 209 -> path switch, local by default (test_render_path_switch) -> CL:[Production machinery, R20] (replaced by R20z)
 - superseded: PILOT_LESSONS 214 -> the cloud path is off unless ... -> CL:[Production machinery, R20] (replaced by R20z)
-- not in force: (Dated line, 23 Dec 2026 ET; Albert, 23 Dec ... -> EN:[Albert's five approvals]
 - not in force: listen_check.py marked 40 of 114 body sentences "to listen ... -> PL:PL75
 - superseded: No way to choose where chunks are filmed; cloud ... -> PL:PL209 (replaced by R20z)
 - superseded: Six review rounds each found another way the cloud ... -> PL:PL214 (replaced by R20z)
 - superseded: The cloud path was rewritten as one run record ... -> PL:PL215 (replaced by R20z)
-- not in force: (Dated line, 23 Dec 2026 ET; Albert, 23 Dec ... -> PP:[]
 - superseded: (Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ... -> RU:[R11 Every script] (replaced by RULES.md:113 ("This replaces the 5 above"))
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 

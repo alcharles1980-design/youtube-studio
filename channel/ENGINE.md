@@ -102,7 +102,6 @@ the template) are changed on their own small branch and merged before the other 
 
 (Added 14 Dec 2026, setup review: these are the gating approvals. His other yeses are listed in `channel/PRODUCTION_PROCESS.md` under "Albert approves five times". The opening test is status section 4b, straight after gate 4. When he answers, the word is recorded with `scripts/approve.py record` (usage at the top of `content/_template/status.md`).)
 
-(Dated line, 23 Dec 2026 ET; Albert, 23 Dec 2026 21:30 ET: "yes, you can work on that provision for the first version." and 23:21 ET: "YES is the answer" (his words: `memory/CORRECTIONS.md` and `memory/DECISIONS.md`). He decided that his topic message carries a new video through to the first version without waiting for him. The tools do not do this yet: at the topic and opening boxes `engine.py` still says to `approve.py ask` him, and `approve.py` does not refuse every early record of the opening. Until the change ops/topic-yes lands, agents follow the tools as they are: NOT IN FORCE until then.)
 
 | Approval (box) | Send | Ask |
 |---|---|---|
