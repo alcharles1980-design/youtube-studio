@@ -1,0 +1,9 @@
+GeekWire, transcript of Elon Musk's talk at Seattle Center on Friday 16 Jan 2015, made by GeekWire from an audience member's video
+URL: https://www.geekwire.com/2015/elon-musk-plans-get-mars-via-seattle-spacex-founder-said-private-event/
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+It was a private event, and no media were allowed, but nothing is truly private these days, especially when there’s 400 tech-savvy people in the room. A full video of Musk’s talk, taken by someone in the audience, was posted on YouTube this weekend. We’ve embedded the video above and transcribed the talk below.
+[...]
+Over time, to build a full version of the system, we’re talking about something that would be $10 or $15 billion to create, maybe more, and then the user terminals, would be at least $100 to $300 depending on which type of terminal. This is intended to generate a significant amount of revenue, and help fund a city on Mars. So in looking in the long term, and saying what’s needed to create a city on Mars, well one thing’s for sure: a lot of money. So we need things that will generate a lot of money.
+[...]
+MUSK: We won’t take SpaceX public for quite a long time. What I’ve said is, when we’re doing regular flights to Mars, that might be a good time to go public. But not before then, because the long-term goals of SpaceX are really long term. … That doesn’t match with the short-term timeframe of public shareholders and portfolio manager who are looking at two- or four-year time horizons. So we’ll need to hold off going public for a while.

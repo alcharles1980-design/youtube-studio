@@ -1,0 +1,8 @@
+# Handoff: source-researcher to story-editor (28 Dec 2026, founder quotes for v6)
+
+1. **Done:** 21 Elon Musk quotes (c207-c227; 16 ranked, 5 in reserve) and 9 milestones v5 leaves out (c228-c236) added to `claims.yaml`. Readable list: `research/2026-12-29_musk_quotes.md`. 23 new saved sources in `research/sources/`; `research/evidence.sha256` made by the stamp (it also stamps the older files). The spoken script and its Sources section are untouched: no new words are spoken yet.
+2. **Checks run:** `contract_check.py --stage script`: 0 FAIL, 16 WARN (11 are the new second-best sources). `quote_ground.py`: 0 FAIL, none of its warnings on a new row. `check_quotes.py`: 190 checked, 1 missing (c205, an older row with a gap in its quote; it missed before this work). `evidence_check.py --stamp`: 46 files stamped.
+3. **Open doubts:** (a) "nearly out of money" is his later telling (2014, 2016); on 2 Aug 2008 he wrote "more than sufficient funding on hand". (b) p47 stops at Starship's first orbit; the ship was caught on 14 Nov 2026 and both stages on 21-22 Dec 2026 (c235, c236). (c) His X posts could not be opened at X.
+4. **For the next stage:** new rows have `says: []` and `used_in: [outline]`; send the spoken lines back so `says` can be filled. Say "he later said" for c207, c208 and c217. Keep NASA's $1.6 billion, not his $1.5 billion. Best pair: c211 (2015, not going public) with c212 (June 2026).
+5. **Definition of done met:** yes for this task. 13 of the 21 quotes and 6 of the 9 milestones rest on primary sources.
+6. **Suggestion:** NEW. `check_quotes.py` should split a quote at "..." as `quote_ground.py` does (c205 fails one and passes the other).

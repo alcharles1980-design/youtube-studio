@@ -343,7 +343,7 @@
    "chapter": "Hook",
    "words": "Its own filings,",
    "images": [
-    "v5_p02_02"
+    "v6_p02_01"
    ],
    "motion": "still",
    "static_ok": true,
@@ -5172,7 +5172,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "It had started renting out",
    "images": [
-    "v5_p39_01"
+    "v6_p39_01"
    ],
    "motion": "still",
    "static_ok": true,
@@ -5713,7 +5713,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "was also spending heavily on building.",
    "images": [
-    "v5_p41_02"
+    "v6_p41_01"
    ],
    "motion": "still",
    "static_ok": true,
@@ -5740,7 +5740,7 @@
     "type": "card",
     "text": "BUILDING: THINGS THAT LAST FOR YEARS"
    },
-   "over": "v5_p41_02"
+   "over": "v6_p41_01"
   },
   {
    "p": 41,
@@ -5869,7 +5869,7 @@
    "chapter": "Chapter 5: The third quarter of 2026",
    "words": "After paying its running costs,",
    "images": [
-    "v5r_p42_04"
+    "v6_p42_01"
    ],
    "motion": "still",
    "static_ok": true,
@@ -9462,7 +9462,7 @@
    "kind": "photo",
    "tone": "cool"
   },
-  "v5_p02_02": {
+  "v6_p02_01": {
    "setting": "a hand pulling one thick plain red cloth binder from a shelf of plain red and cream binder",
    "framing": "close",
    "place": "inside",
@@ -11654,7 +11654,7 @@
    "kind": "photo",
    "tone": "warm"
   },
-  "v5_p39_01": {
+  "v6_p39_01": {
    "setting": "close view of hands plugging bright orange fibre cables into a patch panel, no labels.",
    "framing": "close",
    "place": "inside",
@@ -11886,7 +11886,7 @@
    "kind": "photo",
    "tone": "warm"
   },
-  "v5_p41_02": {
+  "v6_p41_01": {
    "setting": "workers in hi-vis pouring wet concrete from a chute, noon sun.",
    "framing": "medium",
    "place": "outside",
@@ -11895,7 +11895,7 @@
    "tone": "warm"
   },
   "v5g_p41_c02": {
-   "setting": "words over v5_p41_02",
+   "setting": "words over v6_p41_01",
    "framing": "medium",
    "place": "outside",
    "angle": "ground",
@@ -11958,7 +11958,7 @@
    "kind": "photo",
    "tone": "warm"
   },
-  "v5r_p42_04": {
+  "v6_p42_01": {
    "setting": "close view of hands in work gloves bolting a heavy server into a rack.",
    "framing": "close",
    "place": "inside",

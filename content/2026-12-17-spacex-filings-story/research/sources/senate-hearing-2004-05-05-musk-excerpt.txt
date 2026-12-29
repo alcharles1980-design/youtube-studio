@@ -1,0 +1,5 @@
+US Senate, Committee on Commerce, Science, and Transportation, hearing "Space Shuttle and the Future of Space Launch Vehicles", 5 May 2004, S. Hrg. 108-1001 (CHRG-108shrg20624), statement of Elon Musk
+URL: https://www.govinfo.gov/content/pkg/CHRG-108shrg20624/html/CHRG-108shrg20624.htm
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+In fact, it was precisely to improve the cost and reliability of access to space--initially for satellites, and later for humans--that I established SpaceX, although some of my friends still think the real goal was turn a large fortune into a small one.

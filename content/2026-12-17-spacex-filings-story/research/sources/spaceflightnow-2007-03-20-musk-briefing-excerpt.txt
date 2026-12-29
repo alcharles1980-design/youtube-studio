@@ -1,0 +1,7 @@
+Spaceflight Now, "SpaceX founder Elon Musk briefs media following launch", partial transcript, 20 Mar 2007
+URL: https://spaceflightnow.com/falcon/f2/070320briefingquotes.html
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+SpaceX founder Elon Musk briefs media following launch BY SPACEFLIGHT NOW Posted: March 20, 2007 The following is a partial transcript of SpaceX founder Elon Musk's post-launch briefing to reporters. It begins with Musk's opening comments: "I think I'll characterize this as a very good day for SpaceX. We successfully reached space and really retired almost all the risk associated with the rocket. So I feel very good about where things are.
+[...]
+Question: How disappointed are you? "This was a pretty nerve-wracking day, to say the least...The rocket business is definitely not a low-stress business, that's for sure. I don't think I'm disappointed actually. I'm actually pretty happy, so I'm sorry if I'm not conveying that...It definitely could have gone a little better today, but if we've retired almost all the risk associated with the rocket, I think it is hard to characterize that (as) anything but a success, at least in my book, because this is a test launch of the rocket and not a satellite launch.
