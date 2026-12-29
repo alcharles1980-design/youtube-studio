@@ -22,7 +22,7 @@ Publishing them is likely worth more than remaking them.
 
 | | 1. BlackRock (pick) | 2. Berkshire after Buffett | 3. Larry Ellison / Oracle (fresh idea) |
 |---|---|---|---|
-| Why | proven views, rich founder letters, slow to go stale | follows our Buffett video, which promises it | most recent searches with a 500K+ video (9); BlackRock leads on the top video and on beating its channel |
+| Why | proven views, rich founder letters, slow to go stale | follows our Buffett video, which promises it | most videos over 500K views in the last 12 months (9); BlackRock leads on the top video and on beating its channel |
 | Angle | "It is not his money." Fink's own dated letters; how a small fee on $15.5tn becomes revenue | Buffett is gone: what changed in 2026, who holds the votes, what is still unknown | one founder, one very large bet on AI, read from Oracle's filings |
 | Title A | BlackRock: How Larry Fink Got $15 Trillion to Manage (94) | Berkshire After Buffett: What Changed in 2026? (98) | Larry Ellison's $638 Billion AI Bet, Explained (94) |
 | Title B | Whose Money Is BlackRock's $15 Trillion? (100) | Warren Buffett Is Gone. Who Runs Berkshire in 2027? (98) | How Oracle Got $638 Billion of Orders to Fill (94) |
