@@ -25,7 +25,7 @@ Rules: 372. Left out on purpose: 11. Could not place: 8.
 - **R8** Clean structure and ending -> RU:R8 +1
 - **R14** Every company story covers how it makes ... -> RU:R14 +3
 - **R27** A company story is told through its ... -> RU:R27 +2
-- **PL93** A period word drifted: chapter 5 said ... [no check] -> PL:PL93 +1
+- **PL93** A period word drifted: chapter 5 said ... [ai_tells] -> PL:PL93 +1
 - Long videos 12-16 minutes (or the blueprint's range) ... (later: this page says 12-16, channel/CONTENT_GUIDE.md says 11-17; no ...) -> CL:[Body]
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
@@ -259,7 +259,7 @@ Rules: 372. Left out on purpose: 11. Could not place: 8.
 - **V15** The whole narration is ... -> A tone, pace ... [no check] -> RU:[R13 Punchy, but] +4
 - **V16** A distant voice, as ... -> Albert preferred the ... [no check] -> SF:V16 +1
 - **V17** A breath or mouth ... -> Every pause of ... [no check] -> SF:V17
-- **V18** A scrap of voice ... -> Every take's first ... [test_pipeline_scrap_check] -> SF:V18 +4
+- **V18** A scrap of voice ... -> Every take's first ... [contract_check] -> SF:V18 +4
 - **PL28** False number flags ("a hundred" for 100 ... [no check] -> PL:PL28
 - **PL69** Albert, 14 Dec: "You're making a lot ... [test_lessons_inbox] -> PL:PL69
 - **PL72** A notes-only fix to script.md (header, a ... [no check] -> PL:PL72 +1
