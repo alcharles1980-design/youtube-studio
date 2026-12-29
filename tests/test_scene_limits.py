@@ -101,7 +101,7 @@ def test_a_normal_picture_stays_up_to_six_seconds(tmp_path, dur, ok):
     assert (not f) if ok else any('scene picture p00.1.0' in x and '6.10 s' in x for x in f), f
 
 
-@pytest.mark.parametrize('last,tail,ok', [(11.0, 5, True), (11.0, 0, False), (12.5, 5, False)])
+@pytest.mark.parametrize('last,tail,ok', [(11.0, 5, True), (11.0, 0, False), (12.5, 5, False), (25.0, 20, True), (32.0, 30, False)])      # an end screen is 20 s at most (v6tools_review1 S10)
 def test_the_silent_end_for_the_end_screen_does_not_count_as_a_long_picture(tmp_path, last, tail, ok):
     """Lesson 232 (28 Dec 2026): `end: tail_s` in SCENES.yaml is silence after the last word; only the picture's time before it is judged."""
     v, work = video(tmp_path, [[picture(4), picture(4), picture(last)]])

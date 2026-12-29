@@ -72,7 +72,7 @@ def silent_end(video):
     """Seconds the last picture holds after the last word for YouTube's end screen (SCENES.yaml `end: tail_s`; lesson 232): not judged as a long picture."""
     import yaml
     d = yaml.safe_load((pathlib.Path(video) / scene_plan.FILE).read_text())
-    return float(((d.get('end') if isinstance(d, dict) else None) or {}).get('tail_s') or 0)
+    return min(float(((d.get('end') if isinstance(d, dict) else None) or {}).get('tail_s') or 0), 20.0)      # YouTube's end screen lasts at most 20 s (build_scenes refuses more)
 
 
 def stretches(items):
