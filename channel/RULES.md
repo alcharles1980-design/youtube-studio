@@ -262,10 +262,10 @@ Spec: `docs/QUALITY_SYSTEM.md`; dated 21 Dec 2026; every line below is append-on
 - **R21d One heavy job, disk floor, temp caps** (21 Dec 2026, PILOT_LESSONS 223): Heavy jobs overlapped on one small machine and one test held 2.9 GB of temp files. R21d: one heavy job at a time under a shared lock with a 6 GB floor; every test file has a capped temp folder (`pipeline/render/engine/heavylock.py`, `scripts/tempcap.py`; check: `tests/test_heavy_lock.py`).
 - **R21e One id allocator** (21 Dec 2026, PILOT_LESSONS 224): parallel branches minted the same ids. R21e: claim rule, lesson and INBOX ids with `python3 scripts/ids.py claim`; ship refuses a duplicate, unclaimed or foreign id (check: `tests/test_ids.py`).
 
-## R27 A company story is told through its founder: own words, milestones, failures and successes (Albert, 28 Dec 2026; a standing rule for company stories)
+## R27 A company story is told through its founder: own words, milestones, successes and key points (Albert, 28 Dec 2026; a standing rule for company stories)
 - Albert, 28 Dec 2026 23:23 ET, on SpaceX v5: "That storytelling element is missing." (all his words: `memory/CORRECTIONS.md`). The NVIDIA film, with its founder quotes, is the example he named. Numbers R22 to R26 were left free: older reviews and tests use them for findings.
 - **The founder speaks.** Short quotes, spoken and on screen, each with its date and setting, placed at the turning point they belong to. Ours, proposed: at least four, spread over the film, one in the first two minutes.
-- **The turning points are told as scenes:** what was at stake, what went wrong, what was decided, what came of it. A company told only in figures and filings is not finished.
+- **The turning points are told as scenes** (ours, with the failures too)**:** what was at stake, what went wrong, what was decided, what came of it. A company told only in figures and filings is not finished.
 - **Never invented (R6, R20y):** the exact words from a dated source we hold; no rebuilt dialogue, no quote sites. If the founder left no usable words, the outline says so and who speaks instead.
 - Where it is made and checked: the quotes are ledger rows (source-researcher); the outline names each turning point and its quote (story-editor); the script cold review and the viewer test ask whether the founder's story is told (no check yet).
 

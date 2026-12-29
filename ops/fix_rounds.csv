@@ -106,3 +106,4 @@ date,area,event,real,findings,source,sha
 2026-12-28,pictures,review,0,,docs/reviews/v5late_review.md,bd43a9dc021945775f7abfb7140e89ef577e40ae5443c9966aca9ac4c71ca944
 2026-12-28,review-gates,review,3,L1;L2;L3,docs/reviews/lessons_review.md,de393218ba133b2b3ff0aa08aad7002ac4320cf78e0f4583404c84c5d6e04f23
 2026-12-28,review-learning,review,0,,docs/reviews/lessons_review2.md,d3db42775829374e9339edd309aff232a2f5311941d1f12f8a3473c09c4b6827
+2026-12-28,review-learning,review,2,T1;T2,docs/reviews/notes_review.md,47fe80c14478e5575e1443c48193ca1417ddbf3391baddbbd71321af3e209302
