@@ -49,7 +49,7 @@ claims:
   quote: On March 25, the Falcon 1 vehicle, developed and operated by Space Exploration Technologies Corporation (SpaceX), failed approximately 30 seconds into its initial launch attempt from Kwajalein Atoll in the Pacific Ocean.
   retrieved: '2026-12-17'
   saved: research/sources/faa-2q2006-quarterly-report.txt
-  note: Date row and a number (30 seconds). Local date may be 24 March; say "March 2006". The cause line is in the same paragraph ("thought to have been caused by a fuel leak").
+  note: 'Date row and a number (30 seconds). Local date may be 24 March; say "March 2006". The cause line is in the same paragraph ("thought to have been caused by a fuel leak"). Fact review of draft 6b, 28 Dec 2026: the US date is 24 March and the island date (the FAA''s) is 25 March.'
 - id: c04
   fact: Second Falcon 1 launch, March 2007 (FAA dates it 20 March), reached about 300 km but the second stage had a roll control problem and did not reach orbit.
   says: ["A second try, in March 2007, climbed to about 300 kilometres but still missed orbit"]
@@ -374,7 +374,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c29
   fact: Connectivity (Starlink) revenue 2025 11.387bn, up 49.8%; operating income 4.423bn, up 120.4%.
-  says: ["Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025", "After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars", "by 2025, on our reading of the figures, it had become a satellite-internet business that builds its own rockets"]
+  says: ["could now help pay for the rest of SpaceX", "Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025", "After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars", "by 2025, on our reading of the figures, it had become a satellite-internet business that builds its own rockets"]
   used_in: [script]
   value: 11387000000
   unit: USD
@@ -2677,7 +2677,7 @@ claims:
 # ---------------------------------------------------------------- 21. Founder quotes and milestones for v6 (28 Dec 2026; Albert: "no quotes by Elon Musk"). Nothing spoken yet: says is empty until the script exists
 - id: c207
   fact: Musk on what a fourth failed Falcon 1 launch would have meant for SpaceX.
-  says: ["Another failure, he told the American network CBS six years later, \"would have been absolutely game over\""]
+  says: ["Another failure, he told the American network CBS in 2014, \"would have been absolutely game over\""]
   used_in: [script]
   as_of: '2014-03-30'
   source: CBS News, 60 Minutes, "Fast Cars and Rocket Ships" (Scott Pelley), aired 30 Mar 2014, the programme's own script
@@ -2725,7 +2725,7 @@ claims:
   note: 'v6 founder quote, rank 4; fits p8, after the first failure. Full sentence: "SpaceX is in this for the long haul and, come hell or high water, we are going to make this work." The same statement gives the fuel leak and fire. Spaceflight Now names it as "a statement posted this morning on his brother''s blog". Added 28 Dec 2026.'
 - id: c211
   fact: Musk in January 2015, asked about listing SpaceX.
-  says: ["In that same Seattle talk of 2015, Musk had also said, \"We won't take SpaceX public for quite a long time\", and not before regular flights to Mars"]
+  says: ["In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public \"for quite a long time\", and not before regular flights to Mars"]
   used_in: [script]
   as_of: '2015-01-16'
   source: GeekWire, transcript of Elon Musk's talk in Seattle on 16 Jan 2015, made from an audience member's video
@@ -2734,7 +2734,7 @@ claims:
   quote: We won’t take SpaceX public for quite a long time.
   retrieved: '2026-12-28'
   saved: research/sources/geekwire-2015-01-musk-seattle-transcript-excerpt.txt
-  note: 'v6 founder quote, rank 5; fits p35, the share sale. He went on: "when we''re doing regular flights to Mars, that might be a good time to go public. But not before then". The sale came in June 2026 with no flight to Mars. A change of plan over 11 years: say it plainly, no accusing word (R5). GeekWire''s transcript of an audience video. Pair with the next row. Added 28 Dec 2026.'
+  note: 'v6 founder quote, rank 5; fits p35, the share sale. He went on: "when we''re doing regular flights to Mars, that might be a good time to go public. But not before then". The sale came in June 2026 with no flight to Mars. A change of plan over 11 years: say it plainly, no accusing word (R5). GeekWire''s transcript of an audience video. Pair with the next row. Added 28 Dec 2026. SpaceNews prints "I think we won''t take SpaceX public for quite a long time": quote only "for quite a long time".'
 - id: c212
   fact: Musk at the opening-bell event on the first trading day, 12 June 2026.
   says: []
@@ -2977,7 +2977,7 @@ claims:
   quote: Musk estimates he has invested about $100 million of his own money into the development of the Falcon 1 rocket.
   retrieved: '2026-12-28'
   saved: research/sources/spaceflightnow-2008-09-28-falcon1-flight4-excerpt.txt
-  note: 'v6 milestone v5 leaves out. Fits p7. Press only, his estimate; The Christian Science Monitor (15 Oct 2008) also gives $100 million of his own money. Earlier notes (c123) said no primary amount: still true, so say "by his own estimate". Added 28 Dec 2026.'
+  note: 'v6 milestone v5 leaves out. Fits p7. Press only, his estimate; The Christian Science Monitor (15 Oct 2008) also gives $100 million of his own money. Earlier notes (c123) said no primary amount: still true, so say "by his own estimate". Added 28 Dec 2026. Fact review of draft 6b, 28 Dec 2026: Space.com, on the same news conference, gives about $100 million as the cost of developing and testing the rocket; so always "by his own estimate".'
 - id: c231
   fact: 'LOST CARGO, 28 June 2015: a Falcon 9 carrying NASA supplies broke up about two minutes after lift-off, six months before the first landing.'
   says: ["after losing a cargo flight for NASA"]

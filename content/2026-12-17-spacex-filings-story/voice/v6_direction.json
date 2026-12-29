@@ -1,5 +1,5 @@
 {
- "script": "draft 6b, 28 Dec 2026",
+ "script": "draft 6c, 29 Dec 2026",
  "how": "Direction for the voice step (V5_NOTES point 12), one entry a paragraph (p as in lines.json and V5_LOOK.md), one a sentence (s as in lines.json). Never spoken, never in script.md. pace: 1.0 = the normal reading speed, below 1 slower. pause_after_s: the silence after the sentence. All are our proposals for the takes, not measured; the ear and pipeline/qa/monotony_gate.py decide. p6 to p9 follow the voice sample made the same night; where they differ, the sample wins. Nothing here may break a passage into separately read sentences (R13, V13). v6: only changed_paragraphs differ from v5_direction.json; changed_passages are their p numbers in v6_joined_lines.json. A quoted line gets a small change of tone, never an imitation of the person.",
  "paragraphs": [
   {
@@ -346,7 +346,7 @@
     },
     {
      "s": 2,
-     "text": "Another failure, he told the American network CBS six years later, \"would have been absolutely game over\".",
+     "text": "Another failure, he told the American network CBS in 2014, \"would have been absolutely game over\".",
      "tone": "the quote: a small change of tone, a person speaking, no imitation; low, flat on \"game over\"",
      "pace": 0.93,
      "pause_after_s": 0.9
@@ -673,7 +673,7 @@
     },
     {
      "s": 2,
-     "text": "The satellites that were meant to help pay for Mars could now pay for the rest of SpaceX.",
+     "text": "The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
      "tone": "the turn: warm, sure",
      "pace": 0.97,
      "pause_after_s": 0.8
@@ -906,8 +906,8 @@
    "sentences": [
     {
      "s": 0,
-     "text": "In that same Seattle talk of 2015, Musk had also said, \"We won't take SpaceX public for quite a long time\", and not before regular flights to Mars.",
-     "tone": "the quote: a small change of tone, a person speaking, no imitation; even and fair, no irony",
+     "text": "In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public \"for quite a long time\", and not before regular flights to Mars.",
+     "tone": "even and fair, no irony; a slight change of tone on \"for quite a long time\"",
      "pace": 0.97,
      "pause_after_s": 0.45
     },

@@ -1,5 +1,10 @@
 # Changes log for script.md (moved out of the script by draft 3y, PILOT_LESSONS 96: a fresh reviewer must not see earlier scores)
 
+Draft 6c (29 Dec 2026): draft 6b with the points of its fact review (audits/2026-12-28_fact_review_draft6b.md). Spoken changes in p14, p26 and p35 only.
+- "Another failure, he told the American network CBS in 2014, "would have been absolutely game over"." (c207) <- (research/sources/cbs-2014-03-30-60minutes-musk-excerpt.txt): "A fourth failure would have been absolutely game over."
+- "The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX." (c216, c29) <- (research/sources/geekwire-2015-01-musk-seattle-transcript-excerpt.txt): "This is intended to generate a significant amount of revenue, and help fund a city on Mars."
+- "In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public "for quite a long time", and not before regular flights to Mars." (c211) <- (research/sources/geekwire-2015-01-musk-seattle-transcript-excerpt.txt): "when we’re doing regular flights to Mars, that might be a good time to go public. But not before then"
+
 Draft 6b (28 Dec 2026): draft 6a with three changes asked by the showrunner. p28 and p60 are back to the spoken text of 5d (the entries for them under draft 6a no longer apply); p47 gains the December 2026 catch and his words on reuse.
 - "Then, in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower." (c236) <- (research/sources/spacepolicyonline-2026-12-22-flight16-excerpt.txt): "demonstrated full reusability for the first time with both the Booster and Ship returning to the launch tower"
 - "Being able to reuse a rocket, Musk wrote, is "the fundamental breakthrough needed to make life multiplanetary"." (c237) <- (research/sources/spacepolicyonline-2026-12-22-flight16-excerpt.txt): "Reusability is the fundamental breakthrough needed to make life multiplanetary"
