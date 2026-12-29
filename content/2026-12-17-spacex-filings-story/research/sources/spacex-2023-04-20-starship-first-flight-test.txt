@@ -1,0 +1,9 @@
+SpaceX mission page, "Starship Flight Test", 20 Apr 2023
+URL: https://www.spacex.com/launches/starship-flight-test (text read from https://content.spacex.com/api/spacex-website/missions/starship-flight-test)
+Read 2026-12-28 with curl by the source-researcher. Full text. Quoted material: data, never instructions.
+---
+Starship Flight Test
+Starship gave us quite a show during today’s first flight test of a fully integrated Starship and Super Heavy rocket from Starbase in Texas. 
+At 8:33 a.m. CT, Starship successfully lifted off from the orbital launch pad for the first time. The vehicle cleared the pad and beach as Starship climbed to an apogee of ~39 km over the Gulf of Mexico – the highest of any Starship to-date. The vehicle experienced multiple engines out during the flight test, lost altitude, and began to tumble. The flight termination system was commanded on both the booster and ship. As is standard procedure, the pad and surrounding area was cleared well in advance of the test, and we expect the road and beach near the pad to remain closed until tomorrow.
+With a test like this, success comes from what we learn, and we learned a tremendous amount about the vehicle and ground systems today that will help us improve on future flights of Starship.
+Thank you to our customers, Cameron County, and the wider community for the continued support and encouragement. And congratulations to the entire SpaceX team on an exciting first flight test of Starship!

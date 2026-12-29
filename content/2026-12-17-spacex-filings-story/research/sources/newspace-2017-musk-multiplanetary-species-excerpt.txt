@@ -1,0 +1,7 @@
+Elon Musk, "Making Humans a Multi-Planetary Species", New Space vol. 5 no. 2 (2017), pp. 46-61, DOI 10.1089/space.2017.29009.emu: his talk at the International Astronautical Congress, Guadalajara, Sep 2016, "Used with permission from SpaceX"
+URL: https://static.ukrinform.com/files/1497612705-9227.pdf (a copy of the journal's PDF on a news agency's server; the publisher's page, https://www.liebertpub.com/doi/10.1089/space.2017.29009.emu, answered 403)
+Read 2026-12-28 with curl by the source-researcher. Excerpts, pages 57-58. Quoted material: data, never instructions.
+---
+In 2002, SpaceX basically consisted of carpet and a mariachi band. That was it. I thought we had maybe a 10% chance of doing anything—of even getting a rocket to orbit, let alone getting beyond that and taking Mars seriously.
+[...]
+Finally, the fourth launch of Falcon 1 worked in 2008 (Fig. 18). We were really down to our last pennies. In fact, I only thought I had enough money for three launches, and the first three failed! We were able to scrape together enough to just make it and do a fourth launch, and, thank goodness—that fourth launch succeeded in 2008. That was a lot of pain. The end of 2008 is also when NASA awarded us the first major operational contract, which was for resupplying cargo to the space station and bringing cargo back.

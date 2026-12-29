@@ -1,0 +1,5 @@
+FOX Business, Lucas Manfredi, 1 Dec 2021, quoting Elon Musk's post on Twitter of Tuesday 30 Nov 2021
+URL: https://www.foxbusiness.com/technology/elon-musk-spacex-bankruptcy-unlikely-not-impossible
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+"If a severe global recession were to dry up capital availability / liquidity while SpaceX was losing billions on Starlink & Starship, then bankruptcy, while still unlikely, is not impossible," Musk tweeted Tuesday. TESLA'S CYBERTRUCK-STYLE CYBERWHISTLE IS SOLD OUT The tweet came in response to reports of a leaked email by Musk in which he said the company could face a "genuine risk of bankruptcy" if its Raptor engine production is not enough for a "Starship flight rate of at least once every two weeks."
