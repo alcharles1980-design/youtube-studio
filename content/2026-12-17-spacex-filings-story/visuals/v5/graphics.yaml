@@ -3,15 +3,14 @@
 # bars item: [label, value, shown, colour]; line item: [when, what, state on|ok|x|""]; sum item: [big, small, colour]
 p05.1.1: {mode: share, title: "SALES, JULY TO SEPTEMBER 2026", share: 0.121, big: "1 in 8", sub: "dollars from rockets, about", col: yellow}
 p05.2.0: {mode: share, title: "SALES, JULY TO SEPTEMBER 2026", share: 0.36, big: "36%", sub: "Starlink", col: cyan, "on": "a third"}
-p06.1.0: {mode: line, title: "THE FIRST YEARS", items: [["March 2002", "incorporated", "on"], ["March 2006", "first launch", ""], ["August 2006", "NASA agreement", ""]]}
 p07.2.0: {mode: line, title: "PRIVATE MONEY FIRST", items: [["March 2002", "incorporated", ""], ["August 2002", "raising money privately", "on"], ["August 2006", "NASA agreement", ""]]}
-p08.1.1: {mode: line, title: "FALCON 1", items: [["March 2006", "first flight failed", x]]}
+p08.1.0: {mode: line, title: "FALCON 1", items: [["March 2006", "first flight failed", x]]}
 p09.1.1: {mode: sum, title: "18 AUGUST 2006", items: [["NASA", "agreement", cyan], ["&#8594;", "", yellow], ["$278m", "to SpaceX, in steps", yellow]]}
 p13.1.2: {mode: line, title: "FALCON 1", items: [["March 2006", "failed", x], ["March 2007", "about 300 km, no orbit", x], ["August 2008", "failed", x]]}
-p14.1.0: {mode: line, title: "FALCON 1", items: [["2006", "failed", x], ["2007", "failed", x], ["2008", "failed", x], ["28 Sept 2008", "orbit", ok]]}
-p20.1.0: {mode: line, title: "SPACEX, STEP BY STEP", items: [["2008", "Falcon 1 in orbit", ""], ["2012", "Dragon at the station", ""], ["December 2015", "first stage landed", "on"]]}
+p14.2.1: {mode: line, title: "FALCON 1", items: [["2006", "failed", x], ["2007", "failed", x], ["2008", "failed", x], ["28 Sept 2008", "orbit", ok]]}
+p20.1.3: {mode: line, title: "SPACEX, STEP BY STEP", items: [["2008", "Falcon 1 in orbit", ""], ["2012", "Dragon at the station", ""], ["December 2015", "first stage landed", "on"]]}
 p21.2.1: {mode: sum, items: [["34", "reflights, one booster", yellow]], w: 520}
-p22.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", "on"], ["2020", "service on", ""]]}
+p22.2.0: {mode: line, title: "STARLINK", items: [["2019", "first satellites", "on"], ["2020", "service on", ""]]}
 p23.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", ""], ["2020", "service on", ""], ["By 2022", "largest in low orbit, SpaceX says", "on"]]}
 p27.1.1: {mode: share, title: "SENT TO ORBIT, SPACEX SAYS", share: 0.8, big: "80%+", sub: "of all weight sent to orbit, 2025", col: cyan}
 p28.2.1: {mode: bars, title: "2025", items: [["Starship research", 3.0, "$3bn", orange], ["All rocket sales", 4.1, "$4.1bn", cyan]]}
@@ -33,7 +32,6 @@ points:
   v5_p00_06: [0.5, 0.4]
   v6_p02_01: [0.74, 0.36]
   nasa_ksc_20190302_ph_awg05_0009: [0.643, 0.15]
-  v6_p06_01: [0.52, 0.45]
   v5_p08_01: [0.47, 0.58]
   v5_p10_02: [0.29, 0.45]
   nasa_iss059e051334: [0.535, 0.575]

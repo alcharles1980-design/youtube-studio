@@ -109,6 +109,14 @@ EARLY = 0.3                                                             # second
 def word_at(sh, phrase):
     """Video-clock time the phrase is said, looked for from just before the picture's own first word; None when not found."""
     return find(sh['p'], phrase, max(0, sh['k'] - 3))[0] if phrase else None
+QUOTE_HOLD = 1.3                                                        # seconds a quotation stays after its last word begins
+def quote_times(sh):
+    """Video-clock start of every word of the picture's quotation, as the voice says it; [] when the words are not found."""
+    quote = sh['pic']['text']['words'].strip('"')
+    t, k = find(sh['p'], quote, max(0, sh['k'] - 3))
+    ix = IDX[sh['p']]
+    if t is None or k + len(quote.split()) > len(ix): return []
+    return [tm[i][0] if i in tm else t for i in ix[k:k + len(quote.split())]]
 def need(sh):
     pic, key = sh['pic'], f"{sh['sc']['scene']}.{sh['pi']}"
     if full(pic):
@@ -120,6 +128,9 @@ def need(sh):
         # wait for the words only as far as the plan leaves room before the next picture: pushing it would take it off its own words
         sh['base'] = max(MIN, lead(sh) + build + hold(kind) + 0.03)
         return max(sh['base'], min(late + hold(kind) + 0.03, sh['room'] + WAIT))
+    if pic['text'].get('who'):          # a spoken quotation: its picture stays until the last quoted word has been said, and a little longer
+        times = quote_times(sh)
+        return max(MIN, times[-1] - sh['t'] + QUOTE_HOLD) if times else MIN
     a = 0
     g = GRAPH.get(key)
     if g: a = panel_anim(g['mode'], len(g.get('items', [1])))
@@ -384,6 +395,12 @@ for j, i in enumerate(use):
     scr = GRAPH.get('screens', {}).get(stem)
     if scr and not isfull: shot['screen'] = [dict({k_: (esc(v_) if k_ in ('t', 's') else v_) for k_, v_ in d.items() if k_ != 'key'}, **({'mask': screen_mask(picfile(pic['file']), d['box'])} if d.get('key') else {})) for d in scr]
     el = text_el(s, pic)
+    if pic['text'].get('who'):
+        tx, times = pic['text'], quote_times(s)
+        if not times: sys.exit(f'V5 BUILD FAIL: {key} shows a quotation whose words are not spoken in its paragraph: {tx["words"]}')
+        start = t + min(lead(s), 0.3)
+        el = dict(k='say', design=tx.get('design', 'lower'), side='right' if 'right' in tx['place'] else 'left', who=esc(tx['who']), when=esc(tx['when']), where=esc(tx['where']),
+                  words=[[esc(w), round(max(0.0, at_ - T0 - start - EARLY), 3)] for w, at_ in zip(tx['words'].strip('"').split(), times)], quote_start=round(start, 3))
     if isfull:      # the plan's words are the graphic's takeaway line, under the graphic
         n_ = len(pic['text']['words'])
         el = dict(k='tag', t=esc(pic['text']['words']), size=58 if n_ <= 48 else 48, c='yellow' if pic['text']['type'] in ('figure', 'sum', 'date') else 'cyan', center=True, y=912, w=1700)
@@ -397,6 +414,7 @@ for j, i in enumerate(use):
     at, _ = find(s['p'], pic['text']['arrives_on'], max(0, s['k'] - 3))
     at = (at - T0 - 0.05) if at is not None else t + 0.4
     el['t0'] = round(min(max(at, t + 0.3), max(t + 0.3, end - 1.6)), 3); el['t1'] = round(end - 0.02, 3)
+    if el['k'] == 'say': el['t0'] = el.pop('quote_start')              # the card with name, date and setting is up at once; the words light as they are said
     if has_kick and el.get('y', 999) < 300: el['y'] += 60
     point = None if isfull or side else GRAPH.get('points', {}).get(stem)
     px = py = None
