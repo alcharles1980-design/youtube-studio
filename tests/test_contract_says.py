@@ -50,6 +50,20 @@ def test_every_spoken_row_is_named_in_sources():
         assert [l for l, _ in got(SCRIPT.replace('<- c2', ''), date='2026-12-17')] == ['WARN'] and not got(SCRIPT.replace('<- c1', '').replace('<- c2', ''))
 
 
+def test_a_render_needs_a_scrap_report_of_this_voice():      # V18; INBOX i617, i628, i629
+    import hashlib
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import contract_check as cc
+    assert "'Sentences sha: '" in (ROOT / 'pipeline/voice/scrap_check.py').read_text() and 'check_monotony(v, add); check_scraps(v, add)' in (ROOT / 'pipeline/qa/contract_check.py').read_text()
+    with tempfile.TemporaryDirectory() as d:
+        def got(name='2026-12-30-x', report=None, words='[1]'):
+            v = pathlib.Path(d) / name; (v / 'audits').mkdir(parents=True, exist_ok=True); (v / 'voice').mkdir(exist_ok=True); (v / 'voice/sentences.json').write_text(words)
+            for f in (v / 'audits').glob('*'): f.unlink()
+            if report: (v / 'audits/2026-12-30_v_scrap_check.md').write_text(report)
+            out = []; cc.check_scraps(v, lambda l, m: out.append(l)); return out
+        sha = hashlib.sha256(b'[1]').hexdigest()[:16]; good = f'SCRAP CHECK: PASS: 0 scraps\nSentences sha: {sha} (sentences.json)\n'
+        assert got(report=good) == ['PASS'] and got(report=good, words='[2]') == ['FAIL'] == got() == got(report=good.replace('PASS', 'FAIL')) == got(report='SCRAP CHECK: PASS: 0\n') and got('2026-12-17-x') == ['WARN']
+
+
 if __name__ == '__main__':
     for k, f in sorted(globals().items()):
         if k.startswith('test_'): f(); print('ok', k)

@@ -1017,6 +1017,18 @@ def check_listen_body(v, add):
         else: add('PASS', f'LISTEN-BODY: {f.name} is saved and stamped with the current body timings' + (f'; {len(done)} FORM? line(s) answered by ear in audits/ ({", ".join(done)})' if done else ''))
 
 
+def check_scraps(v, add):
+    """SCRAPS (V18; 29 Dec 2026, INBOX i617, i628, i629): a scrap of voice reached Albert in a film whose listen-back had passed. A render needs a saved scrap report that
+    says PASS and is of the voice timings the film plays. FAIL for videos dated 2026-12-30 or later, WARN before."""
+    now = {hashlib.sha256(f.read_bytes()).hexdigest()[:16] for f in (v / 'voice/sentences.json', v / 'voice/body_sentences.json') if f.exists()}
+    if not now: return
+    reps = [(f.name, f.read_text(errors='ignore')) for f in sorted((v / 'audits').glob('*scrap_check*.md'))] if (v / 'audits').exists() else []
+    cur = [(n, t) for n, t in reps if any(f'Sentences sha: {h}' in t for h in now)]; lvl = 'FAIL' if v.name[:10] >= '2026-12-30' else 'WARN'
+    if cur and re.search(r'^SCRAP CHECK: PASS', cur[-1][1], re.M): add('PASS', f'SCRAPS: {cur[-1][0]} is of the current voice timings and found no scrap or cut word (V18)'); return
+    why = f'{cur[-1][0]} found scraps or cut words' if cur else f'{len(reps)} report(s) in audits/, none of the voice timings as they are now' if reps else 'no report in audits/'
+    add(lvl, f'SCRAPS: {why}: python3 pipeline/voice/scrap_check.py NARRATION.wav content/{v.name}/voice/sentences.json --out content/{v.name}/audits/<date>_scrap_check.md (V18)')
+
+
 def check_monotony(v, add):
     """MONOTONY (Albert, 22 Dec 2026 22:49 ET: "The tonality is too monotonous"): after the listen-back the body is measured again and its
     saved report checked. Not measured = FAIL; flat = WARN (a report, not a pass line). All judging: pipeline/qa/monotony_gate.py check_saved."""
@@ -1322,7 +1334,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_claim_words(v, spoken, add); check_sources_rows(v, spoken, raw, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add); check_r14(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_scene_film(v, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_scene_film(v, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_scraps(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

@@ -27,6 +27,19 @@ def test_the_pairs_are_the_ones_of_the_ab_test():
     l = lines('How SpaceX Made $19.6 Billion', "MUSK'S PROFIT ENGINE", ab_test=ab); assert len(l) == 2 and 'AI BILL' in l[0] and l[0].startswith('WARN') and l[1].startswith('PASS'), l
 
 
+def test_photo_credits_are_those_of_the_photographs_in_the_film():      # INBOX i635, i637
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import package_check as P
+    pic = lambda n, **k: dict(dict(file=f'visuals/archive/{n}.jpg', credit='Photo: NASA, 2019', layout='photo'), **k)
+    with tempfile.TemporaryDirectory() as d:
+        v = pathlib.Path(d); (v / 'visuals').mkdir(); assert P.photo_lines(v, '') == []
+        (v / 'visuals/SCENES.yaml').write_text(json.dumps(dict(scenes=[dict(scene='p01.1', pictures=[pic('a'), pic('b', layout='chart'), dict(file='visuals/backgrounds/c.jpg', credit='ILLUSTRATION')])])))
+        (v / 'visuals/sources.yaml').write_text(json.dumps(dict(items=[dict(id='a', credit_line='Image: NASA / Ann Lee'), dict(id='b', credit_line='Image: NASA / Bo'), dict(id='z', credit_line='Image: NASA / Zed')])))
+        got = lambda desc: [m for l, m in P.photo_lines(v, desc) if l == 'WARN' and 'no "Photo:" mark' not in m]
+        good = 'Image: NASA / Ann Lee \u00b7 Image: NASA / Bo'; assert not got(good) and P.photo_lines(v, good)[0][0] == 'PASS'
+        assert ['NASA / Zed' in m for m in got(good + ' \u00b7 Image: NASA / Zed')] == [True] and 'image nasa bo' in got('Image: NASA / Ann Lee')[0]
+        assert any('1 photographs carry no' in m and 'p01.1.1' in m for _, m in P.photo_lines(v, good))
+
+
 def test_a_long_paragraph_is_listed():
     for n, want in ((121, 1), (120, 0)):
         with tempfile.TemporaryDirectory() as d:
