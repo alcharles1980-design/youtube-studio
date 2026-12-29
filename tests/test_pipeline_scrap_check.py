@@ -136,6 +136,14 @@ def main():
         want('wrong words are a finding', kinds(got), ['wrong-words'])
     finally: C.emissions = real
 
+    # v6tools_review1 S3: a soft first consonant (under the island level, known only to the aligner) is not cut with the scrap; same at the tail
+    a = scrapped(); a[int(.54 * SR):int(.68 * SR)] += hiss(.14, .001)
+    y, h, t = C.trim(a, SR, .54, 2.23)
+    if not (h and h <= int((.54 - .03) * SR) + 1): fails.append(f'trim cut a soft first consonant: head cut at {h / SR:.3f} s, first word at 0.54')
+    a = cat(clean()[:int(1.75 * SR)], q(.06), voice(.12, fall=.001), q(.1)); last = 1.80      # the last word ends softly at 1.80, just before a stray sound at 1.81
+    y, h, t = C.trim(a, SR, .21, last)
+    if not (t and len(a) - t >= int((last + .03) * SR) - 1): fails.append(f'trim cut a soft last sound: tail cut at {(len(a) - t) / SR:.3f} s, last word ends {last}')
+
     print('\n'.join(fails) if fails else 'scrap check tests: all good')
     return 1 if fails else 0
 

@@ -76,11 +76,11 @@ def trim(a, sr, first, last):
     if heads:
         junk = max(f['t1'] for f in heads)
         onset = min([i * .005 for i, _ in I if i * .005 >= junk - 1e-6], default=first)
-        h = int(max(junk + .005, onset - .03) * sr)
+        h = int(min(max(junk + .005, onset - .03), max(first - .03, 0)) * sr)      # never past the aligner's first word: a soft consonant
     if tails:
         junk = min(f['t0'] for f in tails)
         before = max([j * .005 for _, j in I if j * .005 <= junk + 1e-6], default=last)
-        end = int(max(before + .005, junk - .03) * sr)
+        end = min(int(max(before + .005, junk - .03, last + .03) * sr), len(a))
     y = a[h:end].copy(); f = min(int(.008 * sr), len(y))
     ramp = np.linspace(0, 1, f, dtype=y.dtype)
     if h: y[:f] *= ramp
