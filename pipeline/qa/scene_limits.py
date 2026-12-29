@@ -4,7 +4,8 @@ Albert, 28 Dec 2026 19:52 ET, for scene videos only: at least 3 different pictur
 a normal picture stays up to 6 seconds, and a chart that is still building up to 12; no limit on the number of full-screen pictures.
 It stands in for the card-engine UNIQUE / COUNT / LAYOUT / layout run and share findings (unique_images.run calls it); every other video never
 reaches this module. A GRAPHIC is a full-frame chart, map, timeline, sum, list or document, or a chart drawn over a picture: it may stay up to 12 s
-when a new part appears at least every 6 s. Everything else is a scene picture: 6 s.
+when a new part is drawn at least every 6 s (our number). Only drawn content is a new part (a figure, bar, line, row, pin, term of a sum or list): never a
+title, headline, label, panel or caption. Everything else, and any page with nothing drawn on it, is a scene picture: 6 s.
 Times are those of the built page (the film as filmed). Without one they are estimated from the narration, which proves nothing about build-up:
 at="plan" (the gate before filming) then WARNs on every timed finding, at="film" FAILs as not measured."""
 import pathlib, sys
@@ -23,16 +24,17 @@ def limits(t=None): return (t or ip.targets())['scene_video']
 
 
 def parts_of(el, t0):
-    """-> the seconds at which something new is on screen because of this element (t0: the second the element's page starts on the video clock)."""
+    """-> the seconds at which something new is DRAWN by this element (t0: the second the element's page starts on the video clock): a figure, bar, line,
+    row, pin, or term of a sum or list. A title, headline, label, tag, caption or source line, and a frame or panel with nothing in it, give none."""
     k = el.get('k')
-    if k in ('bgm', 'src') or 't0' not in el: return []      # a new framing of the same picture and a source line are not new parts
-    a = t0 + float(el['t0']); out = [a]
-    if k == 'gshare' and el.get('d') is not None: out.append(a + float(el['d']))
-    if k in ROWS:
-        name, at, need = ROWS[k]
-        out += [a + float(r[at]) for r in el.get(name) or [] if len(r) > at and (need is None or r[need[0]] == need[1])]
-    if k == 'panel': out += [a + n * PANEL_STEP.get(el.get('mode'), 0) for n in range(1, len(el.get('items') or []))]
-    return out
+    if k not in DRAWN or 't0' not in el: return []
+    a = t0 + float(el['t0'])
+    if k == 'gshare': return [a] + ([a + float(el['d'])] if el.get('d') is not None else [])
+    if k == 'panel':
+        if el.get('mode') == 'share': return [a] if el.get('share') is not None or el.get('big') else []
+        return [a + n * PANEL_STEP.get(el.get('mode'), 0) for n in range(len(el.get('items') or []))]
+    name, at, need = ROWS[k]
+    return [a + float(r[at]) for r in el.get(name) or [] if len(r) > at and (need is None or r[need[0]] == need[1])]
 
 
 def measure(video, work=None):
@@ -48,12 +50,14 @@ def measure(video, work=None):
     items = []
     for n, (sc, i, pic, panel) in enumerate(pics):
         key = f'{sc.get("scene")}.{i}'; full = pic.get('layout') not in (None, 'photo'); g = pic.get('graphic') or {}
-        it = {'id': key, 'p': sc.get('paragraph'), 'file': str(pic.get('file')), 'full': full, 'graphic': full or bool((panel or {}).get('panel')), 'parts': [], 't0': None, 'end': None}
+        it = {'id': key, 'p': sc.get('paragraph'), 'file': str(pic.get('file')), 'full': full, 'graphic': (full and bool(g)) or bool((panel or {}).get('panel')), 'parts': [], 't0': None, 'end': None}
         it['ident'] = ('graphic', pic.get('layout'), g.get('title') or key) if full else ('picture', it['file'])
         if built:
             T0, b = beats[key]; it['t0'] = T0 + float(b['t0']); it['end'] = it['t0'] + float(b['dur'])
-            it['graphic'] = full or any(el.get('k') in DRAWN for el in b.get('add', []))
             it['parts'] = [t for el in b.get('add', []) for t in parts_of(el, T0)]
+            # what is on the page decides, not the layout's name: with nothing drawn it is a normal picture (and counted for reuse as one)
+            it['graphic'] = bool(it['parts']); it['full'] = full and it['graphic']
+            if full and not it['graphic']: it['ident'] = ('picture', it['file'])
         elif how == 'estimated':
             it['t0'] = steps[n]['t0']; it['end'] = it['t0'] + steps[n]['dur']
         items.append(it)

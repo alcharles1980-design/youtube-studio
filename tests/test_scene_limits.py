@@ -34,9 +34,10 @@ def video(tmp, paragraphs, spec=BUILDER, builder="open(video / 'visuals/SCENES.y
             add = [{'k': 'bgm', 'img': file, 't0': t}]
             if x['chart'] is not None:
                 if x['panel']:      # a panel's own bars land together; anything later is another element of the page
-                    add.append({'k': 'panel', 'mode': 'bars', 't0': t, 'items': [['a', 1, '1', 'cyan']]}); add += [{'k': 'tag', 't': 'word', 't0': t + d} for d in x['chart']]
+                    add += [{'k': 'panel', 'mode': 'bars', 't0': t + d, 'items': [['a', 1, '1', 'cyan']]} for d in x['chart']]
                 else: add.append({'k': 'gchart', 't0': t, 'items': [['a', 1, '1', 'cyan', d] for d in x['chart']]})
                 if x['layout']: row.update(layout=x['layout'], graphic={'title': f'chart {n}', 'bars': []})
+            elif x['layout']: row['layout'] = x['layout']      # a layout name with nothing to draw
             if x['tag']: add.append({'k': 'tag', 't': 'word', 't0': t + 3.0})
             rows.append(row); beats.append({'t0': t, 'dur': x['dur'], 'id': f'p{p:02d}.1.{i}', 'add': add}); t += x['dur']
         scenes.append({'paragraph': p, 'scene': f'p{p:02d}.1', 'headline': 'word', 'source_line': '', 'pictures': rows})
@@ -118,10 +119,35 @@ def test_a_text_tag_does_not_make_a_photo_a_chart(tmp_path):
     assert any('scene picture p00.1.0' in x for x in f), f
 
 
+@pytest.mark.parametrize('label', ['tag', 'head', 'qcard', 'gchart'])      # gchart: a second graphic frame that holds no bar
+def test_a_label_or_an_empty_frame_is_not_a_new_part(tmp_path, label):
+    v, work = video(tmp_path, [[picture(11.9, chart=[1.0]), picture(4), picture(4)]])
+    add(work, {'k': label, 't': 'word', 't0': 6.0, 'items': []})
+    f, _, _ = unique_images.run(v, work=work)
+    assert any('graphic p00.1.0' in x and 'stops building' in x for x in f), f
+    assert pace_probe.excused(v, work)[:1] != ['--excuse']
+
+
+def add(work, *elements):
+    """put more elements on the first picture of the built page."""
+    page = work / 'page.html'; beats = json.loads(page.read_text().split('const BEATS=')[1].split(';</script>')[0]); beats[0]['add'] += elements
+    page.write_text('<script>const BEATS=' + json.dumps(beats) + ';</script>')
+
+
+@pytest.mark.parametrize('what', ['empty panel', 'unknown layout'])
+def test_a_photo_with_nothing_drawn_over_it_is_a_normal_picture(tmp_path, what):
+    first = picture(11.9, layout='wide' if what == 'unknown layout' else None)
+    v, work = video(tmp_path, [[first, picture(4), picture(4)]])
+    if what == 'empty panel': add(work, {'k': 'panel', 'mode': 'bars', 't0': 0.2, 'items': []}, {'k': 'tag', 't': 'word', 't0': 6.0})
+    f, _, _ = unique_images.run(v, work=work)
+    assert any('scene picture p00.1.0' in x and '11.90 s' in x for x in f), f
+    assert pace_probe.excused(v, work) == ['--pictures', '11.90-15.90,15.90-19.90', '--planned', '11.90,15.90']
+
+
 def test_a_payer_already_shown_is_not_a_new_part():
     import scene_limits
     el = {'k': 'gwho', 't0': 1.0, 'items': [['a', '', 'c', 'lit', 5.0], ['b', '', 'c', 'new', 7.0]]}
-    assert scene_limits.parts_of(el, 10.0) == [11.0, 18.0]
+    assert scene_limits.parts_of(el, 10.0) == [18.0]      # the frame itself and the payer already lit are not new
 
 
 def test_without_a_built_page_the_film_fails_and_the_plan_gate_warns(tmp_path):
