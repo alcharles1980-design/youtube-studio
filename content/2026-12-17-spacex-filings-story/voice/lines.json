@@ -75,9 +75,33 @@
 "p": 6,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
-"vis": "Chapter card 1, PAID STEP BY STEP; the prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, CORPORATE INFORMATION) from the start, with the card DELAWARE, INCORPORATED, 14 MARCH 2002 on it; then, on the same page, kin SPACE EXPLORATION TECHNOLOGIES, the name card ELON MUSK, FOUNDER, and the stamp INCORPORATED 14 MARCH 2002; no drawn person (R6). Source: SpaceX 424B4 (11 Jun 2026), Corporate Information.",
-"text": "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder.",
-"say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+"vis": "Chapter card 1, PAID STEP BY STEP; then a scene: a small drawn greenhouse with green plants on a red Mars plain, tag HIS FIRST IDEA: A GREENHOUSE ON MARS; then a snowy Russian yard with old missiles on their transporters, tag RUSSIA, 2001 AND EARLY 2002: TRYING TO BUY OLD MISSILES, small print BY HIS OWN ACCOUNT, CBS NEWS, JULY 2019 (c228); then the prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, CORPORATE INFORMATION) with the card DELAWARE, INCORPORATED, 14 MARCH 2002 and the name card ELON MUSK, FOUNDER; last, an empty Senate hearing room with one microphone on a table, his words written across the scene, \"TURN A LARGE FORTUNE INTO A SMALL ONE\", ELON MUSK, US SENATE HEARING, 5 MAY 2004 (c218). No drawn or photographed likeness of him (R6); scenes, never a card on white. Source: CBS News, 21 Jul 2019; SpaceX 424B4 (11 Jun 2026), Corporate Information; US Senate, S. Hrg. 108-1001.",
+"text": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars.",
+"say": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+},
+{
+"p": 6,
+"s": 1,
+"sec": "Chapter 1: Paid step by step",
+"vis": "Chapter card 1, PAID STEP BY STEP; then a scene: a small drawn greenhouse with green plants on a red Mars plain, tag HIS FIRST IDEA: A GREENHOUSE ON MARS; then a snowy Russian yard with old missiles on their transporters, tag RUSSIA, 2001 AND EARLY 2002: TRYING TO BUY OLD MISSILES, small print BY HIS OWN ACCOUNT, CBS NEWS, JULY 2019 (c228); then the prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, CORPORATE INFORMATION) with the card DELAWARE, INCORPORATED, 14 MARCH 2002 and the name card ELON MUSK, FOUNDER; last, an empty Senate hearing room with one microphone on a table, his words written across the scene, \"TURN A LARGE FORTUNE INTO A SMALL ONE\", ELON MUSK, US SENATE HEARING, 5 MAY 2004 (c218). No drawn or photographed likeness of him (R6); scenes, never a card on white. Source: CBS News, 21 Jul 2019; SpaceX 424B4 (11 Jun 2026), Corporate Information; US Senate, S. Hrg. 108-1001.",
+"text": "American rockets cost too much, he later said, and he went to Russia to try to buy old missiles.",
+"say": "American rockets cost too much, he later said, and he went to Russia to try to buy old missiles."
+},
+{
+"p": 6,
+"s": 2,
+"sec": "Chapter 1: Paid step by step",
+"vis": "Chapter card 1, PAID STEP BY STEP; then a scene: a small drawn greenhouse with green plants on a red Mars plain, tag HIS FIRST IDEA: A GREENHOUSE ON MARS; then a snowy Russian yard with old missiles on their transporters, tag RUSSIA, 2001 AND EARLY 2002: TRYING TO BUY OLD MISSILES, small print BY HIS OWN ACCOUNT, CBS NEWS, JULY 2019 (c228); then the prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, CORPORATE INFORMATION) with the card DELAWARE, INCORPORATED, 14 MARCH 2002 and the name card ELON MUSK, FOUNDER; last, an empty Senate hearing room with one microphone on a table, his words written across the scene, \"TURN A LARGE FORTUNE INTO A SMALL ONE\", ELON MUSK, US SENATE HEARING, 5 MAY 2004 (c218). No drawn or photographed likeness of him (R6); scenes, never a card on white. Source: CBS News, 21 Jul 2019; SpaceX 424B4 (11 Jun 2026), Corporate Information; US Senate, S. Hrg. 108-1001.",
+"text": "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+"say": "So on the fourteenth of March two thousand two, he founded his own rocket company, Space Exploration Technologies, or SpaceX."
+},
+{
+"p": 6,
+"s": 3,
+"sec": "Chapter 1: Paid step by step",
+"vis": "Chapter card 1, PAID STEP BY STEP; then a scene: a small drawn greenhouse with green plants on a red Mars plain, tag HIS FIRST IDEA: A GREENHOUSE ON MARS; then a snowy Russian yard with old missiles on their transporters, tag RUSSIA, 2001 AND EARLY 2002: TRYING TO BUY OLD MISSILES, small print BY HIS OWN ACCOUNT, CBS NEWS, JULY 2019 (c228); then the prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, CORPORATE INFORMATION) with the card DELAWARE, INCORPORATED, 14 MARCH 2002 and the name card ELON MUSK, FOUNDER; last, an empty Senate hearing room with one microphone on a table, his words written across the scene, \"TURN A LARGE FORTUNE INTO A SMALL ONE\", ELON MUSK, US SENATE HEARING, 5 MAY 2004 (c218). No drawn or photographed likeness of him (R6); scenes, never a card on white. Source: CBS News, 21 Jul 2019; SpaceX 424B4 (11 Jun 2026), Corporate Information; US Senate, S. Hrg. 108-1001.",
+"text": "Two years later, he told the US Senate that some of his friends thought the real goal was to \"turn a large fortune into a small one\".",
+"say": "Two years later, he told the U.S. Senate that some of his friends thought the real goal was to turn a large fortune into a small one."
 },
 {
 "p": 7,
@@ -99,7 +123,7 @@
 "p": 8,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
-"vis": "The atoll again, redrawn: a white rocket lifting off it on a plume of fire; tag FALCON 1, ATTEMPT 1 in red and a red cross; kin FAA: \"THOUGHT TO HAVE BEEN CAUSED BY A FUEL LEAK\" (the report's words); date card FAILED: MARCH 2006; small print under FAA: LICENSES US LAUNCHES. Source: FAA, 2Q 2006 launch report.",
+"vis": "The atoll again: a white rocket lifting off it on a plume of fire; tag FALCON 1, ATTEMPT 1 in red and a red cross; kin FAA: \"THOUGHT TO HAVE BEEN CAUSED BY A FUEL LEAK\" (the report's words); date card FAILED: MARCH 2006; small print under FAA: LICENSES US LAUNCHES; then the scene turns to the next morning, grey light over the lagoon, rocket debris at the waterline; his words written across it, \"COME HELL OR HIGH WATER, WE ARE GOING TO MAKE THIS WORK\", ELON MUSK, STATEMENT THE MORNING AFTER, 25 MARCH 2006 (c210). No drawn person (R6). Source: FAA, 2Q 2006 launch report; Musk's statement on Kimbal Musk's blog, 25 Mar 2006.",
 "text": "Its first rocket was Falcon 1, the one that failed in March 2006.",
 "say": "Its first rocket was Falcon one, the one that failed in March two thousand six."
 },
@@ -107,9 +131,17 @@
 "p": 8,
 "s": 1,
 "sec": "Chapter 1: Paid step by step",
-"vis": "The atoll again, redrawn: a white rocket lifting off it on a plume of fire; tag FALCON 1, ATTEMPT 1 in red and a red cross; kin FAA: \"THOUGHT TO HAVE BEEN CAUSED BY A FUEL LEAK\" (the report's words); date card FAILED: MARCH 2006; small print under FAA: LICENSES US LAUNCHES. Source: FAA, 2Q 2006 launch report.",
-"text": "The FAA thought that first failure had been caused by a fuel leak.",
-"say": "The FAA thought that first failure had been caused by a fuel leak."
+"vis": "The atoll again: a white rocket lifting off it on a plume of fire; tag FALCON 1, ATTEMPT 1 in red and a red cross; kin FAA: \"THOUGHT TO HAVE BEEN CAUSED BY A FUEL LEAK\" (the report's words); date card FAILED: MARCH 2006; small print under FAA: LICENSES US LAUNCHES; then the scene turns to the next morning, grey light over the lagoon, rocket debris at the waterline; his words written across it, \"COME HELL OR HIGH WATER, WE ARE GOING TO MAKE THIS WORK\", ELON MUSK, STATEMENT THE MORNING AFTER, 25 MARCH 2006 (c210). No drawn person (R6). Source: FAA, 2Q 2006 launch report; Musk's statement on Kimbal Musk's blog, 25 Mar 2006.",
+"text": "The FAA thought a fuel leak had caused it.",
+"say": "The FAA thought a fuel leak had caused it."
+},
+{
+"p": 8,
+"s": 2,
+"sec": "Chapter 1: Paid step by step",
+"vis": "The atoll again: a white rocket lifting off it on a plume of fire; tag FALCON 1, ATTEMPT 1 in red and a red cross; kin FAA: \"THOUGHT TO HAVE BEEN CAUSED BY A FUEL LEAK\" (the report's words); date card FAILED: MARCH 2006; small print under FAA: LICENSES US LAUNCHES; then the scene turns to the next morning, grey light over the lagoon, rocket debris at the waterline; his words written across it, \"COME HELL OR HIGH WATER, WE ARE GOING TO MAKE THIS WORK\", ELON MUSK, STATEMENT THE MORNING AFTER, 25 MARCH 2006 (c210). No drawn person (R6). Source: FAA, 2Q 2006 launch report; Musk's statement on Kimbal Musk's blog, 25 Mar 2006.",
+"text": "The morning after, Musk's statement said that \"come hell or high water, we are going to make this work\".",
+"say": "The morning after, Musk's statement said that come hell or high water, we are going to make this work."
 },
 {
 "p": 9,
@@ -179,7 +211,7 @@
 "p": 13,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
-"vis": "A drawn rocket high above the curve of the Earth; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT; then, with the second half of the sentence, the AUGUST 2008: ATTEMPT 3 drawing (two stages apart over the sea, stamp NO ORBIT) replaces it. Source: FAA, 2Q 2007 launch report.",
+"vis": "A drawn rocket high above the curve of the Earth; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT; then the AUGUST 2008: ATTEMPT 3 drawing, the lower stage running into the upper one over the sea, stamp NO ORBIT, tag FAA: THE STAGES COLLIDED; then a night scene, an almost empty rocket workshop with the next rocket on its stand and one screen lit, his words across it, \"I WILL NEVER GIVE UP AND I MEAN NEVER\", ELON MUSK, NOTE TO STAFF, 2 AUGUST 2008 (c209); small tag NEW INVESTMENT TAKEN IN JUST BEFORE (c229). No drawn person (R6). Source: FAA, 2Q 2007 launch report; FAA 2008 Year in Review; Musk's note to staff, 2 Aug 2008; WIRED, 5 Aug 2008.",
 "text": "Meanwhile the rockets kept failing.",
 "say": "Meanwhile the rockets kept failing."
 },
@@ -187,7 +219,7 @@
 "p": 13,
 "s": 1,
 "sec": "Chapter 1: Paid step by step",
-"vis": "A drawn rocket high above the curve of the Earth; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT; then, with the second half of the sentence, the AUGUST 2008: ATTEMPT 3 drawing (two stages apart over the sea, stamp NO ORBIT) replaces it. Source: FAA, 2Q 2007 launch report.",
+"vis": "A drawn rocket high above the curve of the Earth; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT; then the AUGUST 2008: ATTEMPT 3 drawing, the lower stage running into the upper one over the sea, stamp NO ORBIT, tag FAA: THE STAGES COLLIDED; then a night scene, an almost empty rocket workshop with the next rocket on its stand and one screen lit, his words across it, \"I WILL NEVER GIVE UP AND I MEAN NEVER\", ELON MUSK, NOTE TO STAFF, 2 AUGUST 2008 (c209); small tag NEW INVESTMENT TAKEN IN JUST BEFORE (c229). No drawn person (R6). Source: FAA, 2Q 2007 launch report; FAA 2008 Year in Review; Musk's note to staff, 2 Aug 2008; WIRED, 5 Aug 2008.",
 "text": "A second try, in March 2007, climbed to about 300 kilometres but still missed orbit.",
 "say": "A second try, in March two thousand seven, climbed to about three hundred kilometres but still missed orbit."
 },
@@ -195,15 +227,23 @@
 "p": 13,
 "s": 2,
 "sec": "Chapter 1: Paid step by step",
-"vis": "A drawn rocket high above the curve of the Earth; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT; then, with the second half of the sentence, the AUGUST 2008: ATTEMPT 3 drawing (two stages apart over the sea, stamp NO ORBIT) replaces it. Source: FAA, 2Q 2007 launch report.",
+"vis": "A drawn rocket high above the curve of the Earth; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT; then the AUGUST 2008: ATTEMPT 3 drawing, the lower stage running into the upper one over the sea, stamp NO ORBIT, tag FAA: THE STAGES COLLIDED; then a night scene, an almost empty rocket workshop with the next rocket on its stand and one screen lit, his words across it, \"I WILL NEVER GIVE UP AND I MEAN NEVER\", ELON MUSK, NOTE TO STAFF, 2 AUGUST 2008 (c209); small tag NEW INVESTMENT TAKEN IN JUST BEFORE (c229). No drawn person (R6). Source: FAA, 2Q 2007 launch report; FAA 2008 Year in Review; Musk's note to staff, 2 Aug 2008; WIRED, 5 Aug 2008.",
 "text": "A third, in August 2008, failed too.",
 "say": "A third, in August two thousand eight, failed too."
+},
+{
+"p": 13,
+"s": 3,
+"sec": "Chapter 1: Paid step by step",
+"vis": "A drawn rocket high above the curve of the Earth; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT; then the AUGUST 2008: ATTEMPT 3 drawing, the lower stage running into the upper one over the sea, stamp NO ORBIT, tag FAA: THE STAGES COLLIDED; then a night scene, an almost empty rocket workshop with the next rocket on its stand and one screen lit, his words across it, \"I WILL NEVER GIVE UP AND I MEAN NEVER\", ELON MUSK, NOTE TO STAFF, 2 AUGUST 2008 (c209); small tag NEW INVESTMENT TAKEN IN JUST BEFORE (c229). No drawn person (R6). Source: FAA, 2Q 2007 launch report; FAA 2008 Year in Review; Musk's note to staff, 2 Aug 2008; WIRED, 5 Aug 2008.",
+"text": "Musk wrote to his staff that same day, \"For my part, I will never give up and I mean never\".",
+"say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never."
 },
 {
 "p": 14,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
-"vis": "Tag FALCON 1: FOUR TRIES; the four-tries chart as a cover, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), then ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; stamp AT THE FOURTH TRY. Source: NASA SP-2014-617; FAA 2008 Year in Review.",
+"vis": "Tag FALCON 1: FOUR TRIES; the four-tries chart as a cover, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), ATTEMPT 4 still blank; then a scene, Falcon 1 waiting on the atoll's pad at dusk; tag MUSK'S OWN MONEY IN FALCON 1: ABOUT $100 MILLION, BY HIS OWN ESTIMATE, SEPTEMBER 2008 (c230); his words across the scene, \"A FOURTH FAILURE WOULD HAVE BEEN ABSOLUTELY GAME OVER\", ELON MUSK, LOOKING BACK, CBS 60 MINUTES, 30 MARCH 2014 (c207); then the launch, and ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; stamp AT THE FOURTH TRY. The quote card always carries its 2014 date: it is his later telling (his note of 2 Aug 2008 said the money was there). No drawn person (R6). Source: NASA SP-2014-617; FAA 2008 Year in Review; CBS News, 30 Mar 2014; Spaceflight Now, 28 Sep 2008.",
 "text": "Then came the fourth try.",
 "say": "Then came the fourth try."
 },
@@ -211,9 +251,33 @@
 "p": 14,
 "s": 1,
 "sec": "Chapter 1: Paid step by step",
-"vis": "Tag FALCON 1: FOUR TRIES; the four-tries chart as a cover, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), then ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; stamp AT THE FOURTH TRY. Source: NASA SP-2014-617; FAA 2008 Year in Review.",
-"text": "On 28 September 2008, Falcon 1 reached orbit.",
-"say": "On the twenty-eighth of September two thousand eight, Falcon one reached orbit."
+"vis": "Tag FALCON 1: FOUR TRIES; the four-tries chart as a cover, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), ATTEMPT 4 still blank; then a scene, Falcon 1 waiting on the atoll's pad at dusk; tag MUSK'S OWN MONEY IN FALCON 1: ABOUT $100 MILLION, BY HIS OWN ESTIMATE, SEPTEMBER 2008 (c230); his words across the scene, \"A FOURTH FAILURE WOULD HAVE BEEN ABSOLUTELY GAME OVER\", ELON MUSK, LOOKING BACK, CBS 60 MINUTES, 30 MARCH 2014 (c207); then the launch, and ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; stamp AT THE FOURTH TRY. The quote card always carries its 2014 date: it is his later telling (his note of 2 Aug 2008 said the money was there). No drawn person (R6). Source: NASA SP-2014-617; FAA 2008 Year in Review; CBS News, 30 Mar 2014; Spaceflight Now, 28 Sep 2008.",
+"text": "By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1.",
+"say": "By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one."
+},
+{
+"p": 14,
+"s": 2,
+"sec": "Chapter 1: Paid step by step",
+"vis": "Tag FALCON 1: FOUR TRIES; the four-tries chart as a cover, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), ATTEMPT 4 still blank; then a scene, Falcon 1 waiting on the atoll's pad at dusk; tag MUSK'S OWN MONEY IN FALCON 1: ABOUT $100 MILLION, BY HIS OWN ESTIMATE, SEPTEMBER 2008 (c230); his words across the scene, \"A FOURTH FAILURE WOULD HAVE BEEN ABSOLUTELY GAME OVER\", ELON MUSK, LOOKING BACK, CBS 60 MINUTES, 30 MARCH 2014 (c207); then the launch, and ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; stamp AT THE FOURTH TRY. The quote card always carries its 2014 date: it is his later telling (his note of 2 Aug 2008 said the money was there). No drawn person (R6). Source: NASA SP-2014-617; FAA 2008 Year in Review; CBS News, 30 Mar 2014; Spaceflight Now, 28 Sep 2008.",
+"text": "Another failure, he told the American network CBS in 2014, \"would have been absolutely game over\".",
+"say": "Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over."
+},
+{
+"p": 14,
+"s": 3,
+"sec": "Chapter 1: Paid step by step",
+"vis": "Tag FALCON 1: FOUR TRIES; the four-tries chart as a cover, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), ATTEMPT 4 still blank; then a scene, Falcon 1 waiting on the atoll's pad at dusk; tag MUSK'S OWN MONEY IN FALCON 1: ABOUT $100 MILLION, BY HIS OWN ESTIMATE, SEPTEMBER 2008 (c230); his words across the scene, \"A FOURTH FAILURE WOULD HAVE BEEN ABSOLUTELY GAME OVER\", ELON MUSK, LOOKING BACK, CBS 60 MINUTES, 30 MARCH 2014 (c207); then the launch, and ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; stamp AT THE FOURTH TRY. The quote card always carries its 2014 date: it is his later telling (his note of 2 Aug 2008 said the money was there). No drawn person (R6). Source: NASA SP-2014-617; FAA 2008 Year in Review; CBS News, 30 Mar 2014; Spaceflight Now, 28 Sep 2008.",
+"text": "This time, it worked.",
+"say": "This time, it worked."
+},
+{
+"p": 14,
+"s": 4,
+"sec": "Chapter 1: Paid step by step",
+"vis": "Tag FALCON 1: FOUR TRIES; the four-tries chart as a cover, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), ATTEMPT 4 still blank; then a scene, Falcon 1 waiting on the atoll's pad at dusk; tag MUSK'S OWN MONEY IN FALCON 1: ABOUT $100 MILLION, BY HIS OWN ESTIMATE, SEPTEMBER 2008 (c230); his words across the scene, \"A FOURTH FAILURE WOULD HAVE BEEN ABSOLUTELY GAME OVER\", ELON MUSK, LOOKING BACK, CBS 60 MINUTES, 30 MARCH 2014 (c207); then the launch, and ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; stamp AT THE FOURTH TRY. The quote card always carries its 2014 date: it is his later telling (his note of 2 Aug 2008 said the money was there). No drawn person (R6). Source: NASA SP-2014-617; FAA 2008 Year in Review; CBS News, 30 Mar 2014; Spaceflight Now, 28 Sep 2008.",
+"text": "Musk said he felt much more relief than joy when, on 28 September 2008, Falcon 1 reached orbit.",
+"say": "Musk said he felt much more relief than joy when, on the twenty-eighth of September two thousand eight, Falcon one reached orbit."
 },
 {
 "p": 15,
@@ -243,9 +307,25 @@
 "p": 17,
 "s": 0,
 "sec": "Chapter 2: A customer, then a rocket that comes back",
-"vis": "Card CARGO TO THE SPACE STATION, 23 DEC 2008: $1.6 BILLION, over a drawn Dragon capsule; kin A NASA CONTRACT; tag DRAGON CAPSULE: 12 FLIGHTS; stamp CARGO FLIGHTS ON DRAGON. Source: NASA SP-2014-617, chapter 6.",
+"vis": "Card CARGO TO THE SPACE STATION, 23 DEC 2008: $1.6 BILLION, over a drawn Dragon capsule; kin A NASA CONTRACT; tag DRAGON CAPSULE: 12 FLIGHTS; stamp CARGO FLIGHTS ON DRAGON; then a scene, an office at night in Christmas week, a phone off its hook on the desk, a rocket model beside it; his words across it, \"I COULDN'T EVEN HOLD THE PHONE, I JUST BLURTED OUT, 'I LOVE YOU GUYS.'\", ELON MUSK, CBS 60 MINUTES, 30 MARCH 2014 (c208). NASA's $1.6 billion only: his own \"$1.5 billion\" is never shown. No drawn person (R6). Source: NASA SP-2014-617, chapter 6; CBS News, 30 Mar 2014.",
 "text": "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.",
 "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule."
+},
+{
+"p": 17,
+"s": 1,
+"sec": "Chapter 2: A customer, then a rocket that comes back",
+"vis": "Card CARGO TO THE SPACE STATION, 23 DEC 2008: $1.6 BILLION, over a drawn Dragon capsule; kin A NASA CONTRACT; tag DRAGON CAPSULE: 12 FLIGHTS; stamp CARGO FLIGHTS ON DRAGON; then a scene, an office at night in Christmas week, a phone off its hook on the desk, a rocket model beside it; his words across it, \"I COULDN'T EVEN HOLD THE PHONE, I JUST BLURTED OUT, 'I LOVE YOU GUYS.'\", ELON MUSK, CBS 60 MINUTES, 30 MARCH 2014 (c208). NASA's $1.6 billion only: his own \"$1.5 billion\" is never shown. No drawn person (R6). Source: NASA SP-2014-617, chapter 6; CBS News, 30 Mar 2014.",
+"text": "Musk later told CBS that when NASA called with the news, he \"couldn't even hold the phone\".",
+"say": "Musk later told CBS that when NASA called with the news, he couldn't even hold the phone."
+},
+{
+"p": 17,
+"s": 2,
+"sec": "Chapter 2: A customer, then a rocket that comes back",
+"vis": "Card CARGO TO THE SPACE STATION, 23 DEC 2008: $1.6 BILLION, over a drawn Dragon capsule; kin A NASA CONTRACT; tag DRAGON CAPSULE: 12 FLIGHTS; stamp CARGO FLIGHTS ON DRAGON; then a scene, an office at night in Christmas week, a phone off its hook on the desk, a rocket model beside it; his words across it, \"I COULDN'T EVEN HOLD THE PHONE, I JUST BLURTED OUT, 'I LOVE YOU GUYS.'\", ELON MUSK, CBS 60 MINUTES, 30 MARCH 2014 (c208). NASA's $1.6 billion only: his own \"$1.5 billion\" is never shown. No drawn person (R6). Source: NASA SP-2014-617, chapter 6; CBS News, 30 Mar 2014.",
+"text": "He just blurted out, \"I love you guys\".",
+"say": "He just blurted out, I love you guys."
 },
 {
 "p": 18,
@@ -283,17 +363,41 @@
 "p": 20,
 "s": 0,
 "sec": "Chapter 2: A customer, then a rocket that comes back",
-"vis": "Kin A DIFFERENT KIND OF SUCCESS; a booster drawn landing upright on a pad, legs out; tag LANDED UPRIGHT, DECEMBER 2015; SpaceX's own words on a quote card, \"what many deemed impossible\". Source: SpaceX 424B4, Prospectus Summary.",
-"text": "In December 2015, SpaceX did something it says many had deemed impossible.",
-"say": "In December twenty fifteen, SpaceX did something it says many had deemed impossible."
+"vis": "First a scene, a Falcon 9 breaking up high over the sea; tag JUNE 2015: CARGO FLIGHT LOST, ABOUT 2 MINUTES AFTER LIFT-OFF; stamp STATION DELIVERIES STOPPED (the cost is not drawn, c231); then kin A DIFFERENT KIND OF SUCCESS; a booster landing upright on a pad at night, legs out; tag LANDED UPRIGHT, DECEMBER 2015; SpaceX's own words on a quote card, \"what many deemed impossible\"; then smoke clearing around the standing booster, his words across it, \"THOUGHT AT FIRST THAT IT HAD EXPLODED\", ELON MUSK, TO REPORTERS, DECEMBER 2015 (c213). No drawn person (R6). Source: NASA Office of Inspector General, IG-16-025; SpaceX 424B4, Prospectus Summary; Spaceflight Now, 22 Dec 2015.",
+"text": "In December 2015, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible.",
+"say": "In December twenty fifteen, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible."
 },
 {
 "p": 20,
 "s": 1,
 "sec": "Chapter 2: A customer, then a rocket that comes back",
-"vis": "Kin A DIFFERENT KIND OF SUCCESS; a booster drawn landing upright on a pad, legs out; tag LANDED UPRIGHT, DECEMBER 2015; SpaceX's own words on a quote card, \"what many deemed impossible\". Source: SpaceX 424B4, Prospectus Summary.",
+"vis": "First a scene, a Falcon 9 breaking up high over the sea; tag JUNE 2015: CARGO FLIGHT LOST, ABOUT 2 MINUTES AFTER LIFT-OFF; stamp STATION DELIVERIES STOPPED (the cost is not drawn, c231); then kin A DIFFERENT KIND OF SUCCESS; a booster landing upright on a pad at night, legs out; tag LANDED UPRIGHT, DECEMBER 2015; SpaceX's own words on a quote card, \"what many deemed impossible\"; then smoke clearing around the standing booster, his words across it, \"THOUGHT AT FIRST THAT IT HAD EXPLODED\", ELON MUSK, TO REPORTERS, DECEMBER 2015 (c213). No drawn person (R6). Source: NASA Office of Inspector General, IG-16-025; SpaceX 424B4, Prospectus Summary; Spaceflight Now, 22 Dec 2015.",
 "text": "It launched a rocket to space and landed its first stage back on Earth.",
 "say": "It launched a rocket to space and landed its first stage back on Earth."
+},
+{
+"p": 20,
+"s": 2,
+"sec": "Chapter 2: A customer, then a rocket that comes back",
+"vis": "First a scene, a Falcon 9 breaking up high over the sea; tag JUNE 2015: CARGO FLIGHT LOST, ABOUT 2 MINUTES AFTER LIFT-OFF; stamp STATION DELIVERIES STOPPED (the cost is not drawn, c231); then kin A DIFFERENT KIND OF SUCCESS; a booster landing upright on a pad at night, legs out; tag LANDED UPRIGHT, DECEMBER 2015; SpaceX's own words on a quote card, \"what many deemed impossible\"; then smoke clearing around the standing booster, his words across it, \"THOUGHT AT FIRST THAT IT HAD EXPLODED\", ELON MUSK, TO REPORTERS, DECEMBER 2015 (c213). No drawn person (R6). Source: NASA Office of Inspector General, IG-16-025; SpaceX 424B4, Prospectus Summary; Spaceflight Now, 22 Dec 2015.",
+"text": "Musk had run outside to watch.",
+"say": "Musk had run outside to watch."
+},
+{
+"p": 20,
+"s": 3,
+"sec": "Chapter 2: A customer, then a rocket that comes back",
+"vis": "First a scene, a Falcon 9 breaking up high over the sea; tag JUNE 2015: CARGO FLIGHT LOST, ABOUT 2 MINUTES AFTER LIFT-OFF; stamp STATION DELIVERIES STOPPED (the cost is not drawn, c231); then kin A DIFFERENT KIND OF SUCCESS; a booster landing upright on a pad at night, legs out; tag LANDED UPRIGHT, DECEMBER 2015; SpaceX's own words on a quote card, \"what many deemed impossible\"; then smoke clearing around the standing booster, his words across it, \"THOUGHT AT FIRST THAT IT HAD EXPLODED\", ELON MUSK, TO REPORTERS, DECEMBER 2015 (c213). No drawn person (R6). Source: NASA Office of Inspector General, IG-16-025; SpaceX 424B4, Prospectus Summary; Spaceflight Now, 22 Dec 2015.",
+"text": "He told reporters he had \"thought at first that it had exploded\".",
+"say": "He told reporters he had thought at first that it had exploded."
+},
+{
+"p": 20,
+"s": 4,
+"sec": "Chapter 2: A customer, then a rocket that comes back",
+"vis": "First a scene, a Falcon 9 breaking up high over the sea; tag JUNE 2015: CARGO FLIGHT LOST, ABOUT 2 MINUTES AFTER LIFT-OFF; stamp STATION DELIVERIES STOPPED (the cost is not drawn, c231); then kin A DIFFERENT KIND OF SUCCESS; a booster landing upright on a pad at night, legs out; tag LANDED UPRIGHT, DECEMBER 2015; SpaceX's own words on a quote card, \"what many deemed impossible\"; then smoke clearing around the standing booster, his words across it, \"THOUGHT AT FIRST THAT IT HAD EXPLODED\", ELON MUSK, TO REPORTERS, DECEMBER 2015 (c213). No drawn person (R6). Source: NASA Office of Inspector General, IG-16-025; SpaceX 424B4, Prospectus Summary; Spaceflight Now, 22 Dec 2015.",
+"text": "But the bang was a sonic boom, and the rocket was still standing.",
+"say": "But the bang was a sonic boom, and the rocket was still standing."
 },
 {
 "p": 21,
@@ -323,7 +427,7 @@
 "p": 22,
 "s": 0,
 "sec": "Chapter 3: The dish pays",
-"vis": "Chapter card 3, THE DISH PAYS; a stack of flat satellites spills from a rocket fairing; kin WHAT DOES IT CARRY?; tag FIRST STARLINK LAUNCH, 2019; stamp BEAMS INTERNET DOWN. Source: SpaceX 424B4 (11 Jun 2026).",
+"vis": "Chapter card 3, THE DISH PAYS; a stack of flat satellites spills from a rocket fairing; kin WHAT DOES IT CARRY?; then a scene, a dark hall in Seattle seen from the back row, a lit stage with a drawn ring of satellites round the Earth on its screen, his words across it, \"HELP FUND A CITY ON MARS\", ELON MUSK, SEATTLE, 16 JANUARY 2015 (c216), small print HIS AIM, NOT A RESULT; no drawn person (R6); then the launch; tag FIRST STARLINK LAUNCH, 2019; stamp BEAMS INTERNET DOWN. Source: GeekWire transcript, Jan 2015; SpaceX 424B4 (11 Jun 2026).",
 "text": "A rocket that can fly that often still needs something to carry.",
 "say": "A rocket that can fly that often still needs something to carry."
 },
@@ -331,7 +435,15 @@
 "p": 22,
 "s": 1,
 "sec": "Chapter 3: The dish pays",
-"vis": "Chapter card 3, THE DISH PAYS; a stack of flat satellites spills from a rocket fairing; kin WHAT DOES IT CARRY?; tag FIRST STARLINK LAUNCH, 2019; stamp BEAMS INTERNET DOWN. Source: SpaceX 424B4 (11 Jun 2026).",
+"vis": "Chapter card 3, THE DISH PAYS; a stack of flat satellites spills from a rocket fairing; kin WHAT DOES IT CARRY?; then a scene, a dark hall in Seattle seen from the back row, a lit stage with a drawn ring of satellites round the Earth on its screen, his words across it, \"HELP FUND A CITY ON MARS\", ELON MUSK, SEATTLE, 16 JANUARY 2015 (c216), small print HIS AIM, NOT A RESULT; no drawn person (R6); then the launch; tag FIRST STARLINK LAUNCH, 2019; stamp BEAMS INTERNET DOWN. Source: GeekWire transcript, Jan 2015; SpaceX 424B4 (11 Jun 2026).",
+"text": "Back in January 2015, Musk had told an audience in Seattle that internet satellites could \"help fund a city on Mars\".",
+"say": "Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars."
+},
+{
+"p": 22,
+"s": 2,
+"sec": "Chapter 3: The dish pays",
+"vis": "Chapter card 3, THE DISH PAYS; a stack of flat satellites spills from a rocket fairing; kin WHAT DOES IT CARRY?; then a scene, a dark hall in Seattle seen from the back row, a lit stage with a drawn ring of satellites round the Earth on its screen, his words across it, \"HELP FUND A CITY ON MARS\", ELON MUSK, SEATTLE, 16 JANUARY 2015 (c216), small print HIS AIM, NOT A RESULT; no drawn person (R6); then the launch; tag FIRST STARLINK LAUNCH, 2019; stamp BEAMS INTERNET DOWN. Source: GeekWire transcript, Jan 2015; SpaceX 424B4 (11 Jun 2026).",
 "text": "Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
 "say": "Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space."
 },
@@ -395,7 +507,7 @@
 "p": 26,
 "s": 0,
 "sec": "Chapter 3: The dish pays",
-"vis": "STARLINK OPERATING PROFIT bars, $0.47B, $2.0B, $4.4B; stamps FASTER THAN SALES and STARLINK SALES 2.9x, OUR ARITHMETIC; card STARLINK, 2025: MADE $4.4 BILLION; then ROCKETS 2025, $4.1B, ALL OF ITS SALES, on the same scale; stamp MORE THAN ALL ROCKET SALES; MEANS line on screen: \"MEANS: STARLINK CAN PAY FOR THE REST\"; small print under the profit bar: PROFIT = SALES MINUS RUNNING COSTS (c174). Source: SpaceX 424B4; our sum.",
+"vis": "STARLINK OPERATING PROFIT bars, $0.47B, $2.0B, $4.4B; stamps FASTER THAN SALES and STARLINK SALES 2.9x, OUR ARITHMETIC; card STARLINK, 2025: MADE $4.4 BILLION; then ROCKETS 2025, $4.1B, ALL OF ITS SALES, on the same scale; stamp MORE THAN ALL ROCKET SALES; with the last sentence, the ring of satellites from the Seattle hall of p22 behind the three blocks; MEANS line on screen: \"MEANS: STARLINK CAN HELP PAY FOR THE REST\"; small print under the profit bar: PROFIT = SALES MINUS RUNNING COSTS (c174). Source: SpaceX 424B4; our sum.",
 "text": "After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars.",
 "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars."
 },
@@ -403,7 +515,7 @@
 "p": 26,
 "s": 1,
 "sec": "Chapter 3: The dish pays",
-"vis": "STARLINK OPERATING PROFIT bars, $0.47B, $2.0B, $4.4B; stamps FASTER THAN SALES and STARLINK SALES 2.9x, OUR ARITHMETIC; card STARLINK, 2025: MADE $4.4 BILLION; then ROCKETS 2025, $4.1B, ALL OF ITS SALES, on the same scale; stamp MORE THAN ALL ROCKET SALES; MEANS line on screen: \"MEANS: STARLINK CAN PAY FOR THE REST\"; small print under the profit bar: PROFIT = SALES MINUS RUNNING COSTS (c174). Source: SpaceX 424B4; our sum.",
+"vis": "STARLINK OPERATING PROFIT bars, $0.47B, $2.0B, $4.4B; stamps FASTER THAN SALES and STARLINK SALES 2.9x, OUR ARITHMETIC; card STARLINK, 2025: MADE $4.4 BILLION; then ROCKETS 2025, $4.1B, ALL OF ITS SALES, on the same scale; stamp MORE THAN ALL ROCKET SALES; with the last sentence, the ring of satellites from the Seattle hall of p22 behind the three blocks; MEANS line on screen: \"MEANS: STARLINK CAN HELP PAY FOR THE REST\"; small print under the profit bar: PROFIT = SALES MINUS RUNNING COSTS (c174). Source: SpaceX 424B4; our sum.",
 "text": "That profit alone was more than the rocket business brought in from all of its sales that year.",
 "say": "That profit alone was more than the rocket business brought in from all of its sales that year."
 },
@@ -411,9 +523,9 @@
 "p": 26,
 "s": 2,
 "sec": "Chapter 3: The dish pays",
-"vis": "STARLINK OPERATING PROFIT bars, $0.47B, $2.0B, $4.4B; stamps FASTER THAN SALES and STARLINK SALES 2.9x, OUR ARITHMETIC; card STARLINK, 2025: MADE $4.4 BILLION; then ROCKETS 2025, $4.1B, ALL OF ITS SALES, on the same scale; stamp MORE THAN ALL ROCKET SALES; MEANS line on screen: \"MEANS: STARLINK CAN PAY FOR THE REST\"; small print under the profit bar: PROFIT = SALES MINUS RUNNING COSTS (c174). Source: SpaceX 424B4; our sum.",
-"text": "Here was the part of SpaceX that could pay for the rest.",
-"say": "Here was the part of SpaceX that could pay for the rest."
+"vis": "STARLINK OPERATING PROFIT bars, $0.47B, $2.0B, $4.4B; stamps FASTER THAN SALES and STARLINK SALES 2.9x, OUR ARITHMETIC; card STARLINK, 2025: MADE $4.4 BILLION; then ROCKETS 2025, $4.1B, ALL OF ITS SALES, on the same scale; stamp MORE THAN ALL ROCKET SALES; with the last sentence, the ring of satellites from the Seattle hall of p22 behind the three blocks; MEANS line on screen: \"MEANS: STARLINK CAN HELP PAY FOR THE REST\"; small print under the profit bar: PROFIT = SALES MINUS RUNNING COSTS (c174). Source: SpaceX 424B4; our sum.",
+"text": "The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
+"say": "The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX."
 },
 {
 "p": 27,
@@ -427,7 +539,7 @@
 "p": 28,
 "s": 0,
 "sec": "Chapter 3: The dish pays",
-"vis": "ROCKET SALES bars, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET; MEANS line on screen: \"MEANS: MONEY SPENT BEFORE ANY REVENUE\"; beside the research bar, the rocket business's 2025 SALES $4.1B to the same scale, tag ABOUT 74% OF ROCKET SALES, OUR ARITHMETIC; MEANS line: \"MEANS: SPENT BEFORE IT EARNED\". Source: SpaceX 424B4.",
+"vis": "ROCKET SALES bars, 2023-25, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET; MEANS line on screen: \"MEANS: MONEY SPENT BEFORE ANY REVENUE\"; beside the research bar, the rocket business's 2025 SALES $4.1B to the same scale, tag ABOUT 74% OF ROCKET SALES, OUR ARITHMETIC; MEANS line: \"MEANS: SPENT BEFORE IT EARNED\". Source: SpaceX 424B4.",
 "text": "Yet the rocket business itself, launches and work on government space programmes, grew slowly.",
 "say": "Yet the rocket business itself, launches and work on government space programmes, grew slowly."
 },
@@ -435,7 +547,7 @@
 "p": 28,
 "s": 1,
 "sec": "Chapter 3: The dish pays",
-"vis": "ROCKET SALES bars, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET; MEANS line on screen: \"MEANS: MONEY SPENT BEFORE ANY REVENUE\"; beside the research bar, the rocket business's 2025 SALES $4.1B to the same scale, tag ABOUT 74% OF ROCKET SALES, OUR ARITHMETIC; MEANS line: \"MEANS: SPENT BEFORE IT EARNED\". Source: SpaceX 424B4.",
+"vis": "ROCKET SALES bars, 2023-25, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET; MEANS line on screen: \"MEANS: MONEY SPENT BEFORE ANY REVENUE\"; beside the research bar, the rocket business's 2025 SALES $4.1B to the same scale, tag ABOUT 74% OF ROCKET SALES, OUR ARITHMETIC; MEANS line: \"MEANS: SPENT BEFORE IT EARNED\". Source: SpaceX 424B4.",
 "text": "Starship was the expensive part.",
 "say": "Starship was the expensive part."
 },
@@ -443,7 +555,7 @@
 "p": 28,
 "s": 2,
 "sec": "Chapter 3: The dish pays",
-"vis": "ROCKET SALES bars, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET; MEANS line on screen: \"MEANS: MONEY SPENT BEFORE ANY REVENUE\"; beside the research bar, the rocket business's 2025 SALES $4.1B to the same scale, tag ABOUT 74% OF ROCKET SALES, OUR ARITHMETIC; MEANS line: \"MEANS: SPENT BEFORE IT EARNED\". Source: SpaceX 424B4.",
+"vis": "ROCKET SALES bars, 2023-25, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET; MEANS line on screen: \"MEANS: MONEY SPENT BEFORE ANY REVENUE\"; beside the research bar, the rocket business's 2025 SALES $4.1B to the same scale, tag ABOUT 74% OF ROCKET SALES, OUR ARITHMETIC; MEANS line: \"MEANS: SPENT BEFORE IT EARNED\". Source: SpaceX 424B4.",
 "text": "Research on this next-generation rocket cost 3 billion dollars in 2025, close to three quarters of what the whole rocket business sold that year.",
 "say": "Research on this next-generation rocket cost three billion dollars in twenty twenty-five, close to three quarters of what the whole rocket business sold that year."
 },
@@ -451,7 +563,7 @@
 "p": 28,
 "s": 3,
 "sec": "Chapter 3: The dish pays",
-"vis": "ROCKET SALES bars, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET; MEANS line on screen: \"MEANS: MONEY SPENT BEFORE ANY REVENUE\"; beside the research bar, the rocket business's 2025 SALES $4.1B to the same scale, tag ABOUT 74% OF ROCKET SALES, OUR ARITHMETIC; MEANS line: \"MEANS: SPENT BEFORE IT EARNED\". Source: SpaceX 424B4.",
+"vis": "ROCKET SALES bars, 2023-25, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET; MEANS line on screen: \"MEANS: MONEY SPENT BEFORE ANY REVENUE\"; beside the research bar, the rocket business's 2025 SALES $4.1B to the same scale, tag ABOUT 74% OF ROCKET SALES, OUR ARITHMETIC; MEANS line: \"MEANS: SPENT BEFORE IT EARNED\". Source: SpaceX 424B4.",
 "text": "It had not yet flown a single mission that brought in revenue.",
 "say": "It had not yet flown a single mission that brought in revenue."
 },
@@ -595,23 +707,39 @@
 "p": 35,
 "s": 0,
 "sec": "Chapter 4: A third business, and a share sale",
-"vis": "A drawn stock-exchange hall; tag SALE CLOSED DAYS AFTER THE PROSPECTUS: $135 A SHARE; then our three-step chart: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM); card CLOSED, 15 JUNE 2026; then RECEIVED AFTER COSTS $85.7B; MEANS line on screen: \"MEANS: FAR MORE CASH THAN THE BUSINESS MAKES\"; a bar of 2025 GROUP SALES $18.7B beside the $85.7B, tag ABOUT 4.6x A YEAR OF SALES (2025), OUR ARITHMETIC; MEANS line: \"MEANS: FAR MORE CASH THAN A YEAR OF SALES\". Source: SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
-"text": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
-"say": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors."
+"vis": "First the Seattle hall of January 2015 again, his words across it, NOT PUBLIC \"FOR QUITE A LONG TIME\", ELON MUSK, SEATTLE, 16 JANUARY 2015 (c211), small print NOT BEFORE REGULAR FLIGHTS TO MARS, HE SAID; no drawn person and no stamp that judges him (R5, R6); then a drawn stock-exchange hall, JUNE 2026; tag SALE CLOSED DAYS AFTER THE PROSPECTUS: $135 A SHARE; then our three-step chart: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM); card CLOSED, 15 JUNE 2026; then RECEIVED AFTER COSTS $85.7B; MEANS line on screen: \"MEANS: FAR MORE CASH THAN THE BUSINESS MAKES\"; a bar of 2025 GROUP SALES $18.7B beside the $85.7B, tag ABOUT 4.6x A YEAR OF SALES (2025), OUR ARITHMETIC; MEANS line: \"MEANS: FAR MORE CASH THAN A YEAR OF SALES\". Source: GeekWire transcript, Jan 2015; SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
+"text": "In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public \"for quite a long time\", and not before regular flights to Mars.",
+"say": "In that same Seattle talk of twenty fifteen, Musk had also said he would not take SpaceX public for quite a long time, and not before regular flights to Mars."
 },
 {
 "p": 35,
 "s": 1,
 "sec": "Chapter 4: A third business, and a share sale",
-"vis": "A drawn stock-exchange hall; tag SALE CLOSED DAYS AFTER THE PROSPECTUS: $135 A SHARE; then our three-step chart: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM); card CLOSED, 15 JUNE 2026; then RECEIVED AFTER COSTS $85.7B; MEANS line on screen: \"MEANS: FAR MORE CASH THAN THE BUSINESS MAKES\"; a bar of 2025 GROUP SALES $18.7B beside the $85.7B, tag ABOUT 4.6x A YEAR OF SALES (2025), OUR ARITHMETIC; MEANS line: \"MEANS: FAR MORE CASH THAN A YEAR OF SALES\". Source: SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
-"text": "When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs.",
-"say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs."
+"vis": "First the Seattle hall of January 2015 again, his words across it, NOT PUBLIC \"FOR QUITE A LONG TIME\", ELON MUSK, SEATTLE, 16 JANUARY 2015 (c211), small print NOT BEFORE REGULAR FLIGHTS TO MARS, HE SAID; no drawn person and no stamp that judges him (R5, R6); then a drawn stock-exchange hall, JUNE 2026; tag SALE CLOSED DAYS AFTER THE PROSPECTUS: $135 A SHARE; then our three-step chart: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM); card CLOSED, 15 JUNE 2026; then RECEIVED AFTER COSTS $85.7B; MEANS line on screen: \"MEANS: FAR MORE CASH THAN THE BUSINESS MAKES\"; a bar of 2025 GROUP SALES $18.7B beside the $85.7B, tag ABOUT 4.6x A YEAR OF SALES (2025), OUR ARITHMETIC; MEANS line: \"MEANS: FAR MORE CASH THAN A YEAR OF SALES\". Source: GeekWire transcript, Jan 2015; SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
+"text": "Eleven years on, the plan had changed.",
+"say": "Eleven years on, the plan had changed."
 },
 {
 "p": 35,
 "s": 2,
 "sec": "Chapter 4: A third business, and a share sale",
-"vis": "A drawn stock-exchange hall; tag SALE CLOSED DAYS AFTER THE PROSPECTUS: $135 A SHARE; then our three-step chart: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM); card CLOSED, 15 JUNE 2026; then RECEIVED AFTER COSTS $85.7B; MEANS line on screen: \"MEANS: FAR MORE CASH THAN THE BUSINESS MAKES\"; a bar of 2025 GROUP SALES $18.7B beside the $85.7B, tag ABOUT 4.6x A YEAR OF SALES (2025), OUR ARITHMETIC; MEANS line: \"MEANS: FAR MORE CASH THAN A YEAR OF SALES\". Source: SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
+"vis": "First the Seattle hall of January 2015 again, his words across it, NOT PUBLIC \"FOR QUITE A LONG TIME\", ELON MUSK, SEATTLE, 16 JANUARY 2015 (c211), small print NOT BEFORE REGULAR FLIGHTS TO MARS, HE SAID; no drawn person and no stamp that judges him (R5, R6); then a drawn stock-exchange hall, JUNE 2026; tag SALE CLOSED DAYS AFTER THE PROSPECTUS: $135 A SHARE; then our three-step chart: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM); card CLOSED, 15 JUNE 2026; then RECEIVED AFTER COSTS $85.7B; MEANS line on screen: \"MEANS: FAR MORE CASH THAN THE BUSINESS MAKES\"; a bar of 2025 GROUP SALES $18.7B beside the $85.7B, tag ABOUT 4.6x A YEAR OF SALES (2025), OUR ARITHMETIC; MEANS line: \"MEANS: FAR MORE CASH THAN A YEAR OF SALES\". Source: GeekWire transcript, Jan 2015; SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
+"text": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+"say": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors."
+},
+{
+"p": 35,
+"s": 3,
+"sec": "Chapter 4: A third business, and a share sale",
+"vis": "First the Seattle hall of January 2015 again, his words across it, NOT PUBLIC \"FOR QUITE A LONG TIME\", ELON MUSK, SEATTLE, 16 JANUARY 2015 (c211), small print NOT BEFORE REGULAR FLIGHTS TO MARS, HE SAID; no drawn person and no stamp that judges him (R5, R6); then a drawn stock-exchange hall, JUNE 2026; tag SALE CLOSED DAYS AFTER THE PROSPECTUS: $135 A SHARE; then our three-step chart: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM); card CLOSED, 15 JUNE 2026; then RECEIVED AFTER COSTS $85.7B; MEANS line on screen: \"MEANS: FAR MORE CASH THAN THE BUSINESS MAKES\"; a bar of 2025 GROUP SALES $18.7B beside the $85.7B, tag ABOUT 4.6x A YEAR OF SALES (2025), OUR ARITHMETIC; MEANS line: \"MEANS: FAR MORE CASH THAN A YEAR OF SALES\". Source: GeekWire transcript, Jan 2015; SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
+"text": "When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs.",
+"say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs."
+},
+{
+"p": 35,
+"s": 4,
+"sec": "Chapter 4: A third business, and a share sale",
+"vis": "First the Seattle hall of January 2015 again, his words across it, NOT PUBLIC \"FOR QUITE A LONG TIME\", ELON MUSK, SEATTLE, 16 JANUARY 2015 (c211), small print NOT BEFORE REGULAR FLIGHTS TO MARS, HE SAID; no drawn person and no stamp that judges him (R5, R6); then a drawn stock-exchange hall, JUNE 2026; tag SALE CLOSED DAYS AFTER THE PROSPECTUS: $135 A SHARE; then our three-step chart: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM); card CLOSED, 15 JUNE 2026; then RECEIVED AFTER COSTS $85.7B; MEANS line on screen: \"MEANS: FAR MORE CASH THAN THE BUSINESS MAKES\"; a bar of 2025 GROUP SALES $18.7B beside the $85.7B, tag ABOUT 4.6x A YEAR OF SALES (2025), OUR ARITHMETIC; MEANS line: \"MEANS: FAR MORE CASH THAN A YEAR OF SALES\". Source: GeekWire transcript, Jan 2015; SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
 "text": "That was about 4.6 years of sales, at its 2025 pace.",
 "say": "That was about four point six years of sales, at its twenty twenty-five pace."
 },
@@ -963,7 +1091,7 @@
 "p": 47,
 "s": 0,
 "sec": "Chapter 6: What SpaceX says it is building",
-"vis": "Kin WHAT IS BEING BUILT: ROCKETS; Starship lifting off; tag STARSHIP: 2025 RESEARCH BILL $3B; stamp FIRST ORBITAL FLIGHT, Q3 2026; tag STARLINK V3 ON BOARD: 26 SATELLITES; quote card \"OUR FIRST REVENUE-GENERATING STARSHIP MISSION\" (the release's exact words); small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE. Source: SpaceX Q3 2026 release; 424B4.",
+"vis": "Kin WHAT IS BEING BUILT: ROCKETS; Starship lifting off; tag STARSHIP: 2025 RESEARCH BILL $3B; stamp FIRST ORBITAL FLIGHT, Q3 2026; tag STARLINK V3 ON BOARD: 26 SATELLITES; quote card \"OUR FIRST REVENUE-GENERATING STARSHIP MISSION\" (the release's exact words); small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE. then, with the December 2026 sentence, two scenes, one after the other, the launch tower at dusk with the booster back in its arms, then the same tower with the ship in them (the catches were about a day apart; never both held at once); tag BOTH HALVES CAUGHT, 21 AND 22 DECEMBER 2026 (c236); small print NEITHER HALF REPORTED AS FLOWN AGAIN BY 28 DEC 2026; his words across the scene, \"THE FUNDAMENTAL BREAKTHROUGH NEEDED TO MAKE LIFE MULTIPLANETARY\", with the label MUSK ON REUSABILITY, POST ON X, 22 DECEMBER 2026 (c237), so it reads as reusing rockets, never as the catch; no drawn person (R6). Source: SpaceX Q3 2026 release; 424B4; SpacePolicyOnline, 22 Dec 2026, with his post in full.",
 "text": "That rocket is still new.",
 "say": "That rocket is still new."
 },
@@ -971,7 +1099,7 @@
 "p": 47,
 "s": 1,
 "sec": "Chapter 6: What SpaceX says it is building",
-"vis": "Kin WHAT IS BEING BUILT: ROCKETS; Starship lifting off; tag STARSHIP: 2025 RESEARCH BILL $3B; stamp FIRST ORBITAL FLIGHT, Q3 2026; tag STARLINK V3 ON BOARD: 26 SATELLITES; quote card \"OUR FIRST REVENUE-GENERATING STARSHIP MISSION\" (the release's exact words); small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE. Source: SpaceX Q3 2026 release; 424B4.",
+"vis": "Kin WHAT IS BEING BUILT: ROCKETS; Starship lifting off; tag STARSHIP: 2025 RESEARCH BILL $3B; stamp FIRST ORBITAL FLIGHT, Q3 2026; tag STARLINK V3 ON BOARD: 26 SATELLITES; quote card \"OUR FIRST REVENUE-GENERATING STARSHIP MISSION\" (the release's exact words); small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE. then, with the December 2026 sentence, two scenes, one after the other, the launch tower at dusk with the booster back in its arms, then the same tower with the ship in them (the catches were about a day apart; never both held at once); tag BOTH HALVES CAUGHT, 21 AND 22 DECEMBER 2026 (c236); small print NEITHER HALF REPORTED AS FLOWN AGAIN BY 28 DEC 2026; his words across the scene, \"THE FUNDAMENTAL BREAKTHROUGH NEEDED TO MAKE LIFE MULTIPLANETARY\", with the label MUSK ON REUSABILITY, POST ON X, 22 DECEMBER 2026 (c237), so it reads as reusing rockets, never as the catch; no drawn person (R6). Source: SpaceX Q3 2026 release; 424B4; SpacePolicyOnline, 22 Dec 2026, with his post in full.",
 "text": "Starship reached orbit for the first time in the third quarter of 2026, carrying 26 Starlink satellites of a new generation.",
 "say": "Starship reached orbit for the first time in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation."
 },
@@ -979,9 +1107,25 @@
 "p": 47,
 "s": 2,
 "sec": "Chapter 6: What SpaceX says it is building",
-"vis": "Kin WHAT IS BEING BUILT: ROCKETS; Starship lifting off; tag STARSHIP: 2025 RESEARCH BILL $3B; stamp FIRST ORBITAL FLIGHT, Q3 2026; tag STARLINK V3 ON BOARD: 26 SATELLITES; quote card \"OUR FIRST REVENUE-GENERATING STARSHIP MISSION\" (the release's exact words); small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE. Source: SpaceX Q3 2026 release; 424B4.",
+"vis": "Kin WHAT IS BEING BUILT: ROCKETS; Starship lifting off; tag STARSHIP: 2025 RESEARCH BILL $3B; stamp FIRST ORBITAL FLIGHT, Q3 2026; tag STARLINK V3 ON BOARD: 26 SATELLITES; quote card \"OUR FIRST REVENUE-GENERATING STARSHIP MISSION\" (the release's exact words); small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE. then, with the December 2026 sentence, two scenes, one after the other, the launch tower at dusk with the booster back in its arms, then the same tower with the ship in them (the catches were about a day apart; never both held at once); tag BOTH HALVES CAUGHT, 21 AND 22 DECEMBER 2026 (c236); small print NEITHER HALF REPORTED AS FLOWN AGAIN BY 28 DEC 2026; his words across the scene, \"THE FUNDAMENTAL BREAKTHROUGH NEEDED TO MAKE LIFE MULTIPLANETARY\", with the label MUSK ON REUSABILITY, POST ON X, 22 DECEMBER 2026 (c237), so it reads as reusing rockets, never as the catch; no drawn person (R6). Source: SpaceX Q3 2026 release; 424B4; SpacePolicyOnline, 22 Dec 2026, with his post in full.",
 "text": "SpaceX says it was also Starship's first mission to bring in revenue.",
 "say": "SpaceX says it was also Starship's first mission to bring in revenue."
+},
+{
+"p": 47,
+"s": 3,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "Kin WHAT IS BEING BUILT: ROCKETS; Starship lifting off; tag STARSHIP: 2025 RESEARCH BILL $3B; stamp FIRST ORBITAL FLIGHT, Q3 2026; tag STARLINK V3 ON BOARD: 26 SATELLITES; quote card \"OUR FIRST REVENUE-GENERATING STARSHIP MISSION\" (the release's exact words); small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE. then, with the December 2026 sentence, two scenes, one after the other, the launch tower at dusk with the booster back in its arms, then the same tower with the ship in them (the catches were about a day apart; never both held at once); tag BOTH HALVES CAUGHT, 21 AND 22 DECEMBER 2026 (c236); small print NEITHER HALF REPORTED AS FLOWN AGAIN BY 28 DEC 2026; his words across the scene, \"THE FUNDAMENTAL BREAKTHROUGH NEEDED TO MAKE LIFE MULTIPLANETARY\", with the label MUSK ON REUSABILITY, POST ON X, 22 DECEMBER 2026 (c237), so it reads as reusing rockets, never as the catch; no drawn person (R6). Source: SpaceX Q3 2026 release; 424B4; SpacePolicyOnline, 22 Dec 2026, with his post in full.",
+"text": "Then, in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower.",
+"say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower."
+},
+{
+"p": 47,
+"s": 4,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "Kin WHAT IS BEING BUILT: ROCKETS; Starship lifting off; tag STARSHIP: 2025 RESEARCH BILL $3B; stamp FIRST ORBITAL FLIGHT, Q3 2026; tag STARLINK V3 ON BOARD: 26 SATELLITES; quote card \"OUR FIRST REVENUE-GENERATING STARSHIP MISSION\" (the release's exact words); small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE. then, with the December 2026 sentence, two scenes, one after the other, the launch tower at dusk with the booster back in its arms, then the same tower with the ship in them (the catches were about a day apart; never both held at once); tag BOTH HALVES CAUGHT, 21 AND 22 DECEMBER 2026 (c236); small print NEITHER HALF REPORTED AS FLOWN AGAIN BY 28 DEC 2026; his words across the scene, \"THE FUNDAMENTAL BREAKTHROUGH NEEDED TO MAKE LIFE MULTIPLANETARY\", with the label MUSK ON REUSABILITY, POST ON X, 22 DECEMBER 2026 (c237), so it reads as reusing rockets, never as the catch; no drawn person (R6). Source: SpaceX Q3 2026 release; 424B4; SpacePolicyOnline, 22 Dec 2026, with his post in full.",
+"text": "Being able to reuse a rocket, Musk wrote, is \"the fundamental breakthrough needed to make life multiplanetary\".",
+"say": "Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary."
 },
 {
 "p": 48,

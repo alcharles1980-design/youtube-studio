@@ -18,7 +18,7 @@ claims:
 # ---------------------------------------------------------------- 1. The beginning (2002-2008)
 - id: c01
   fact: SpaceX was founded and incorporated as Space Exploration Technologies Corp., a Delaware corporation, on 14 March 2002 (moved to Texas on 14 Feb 2024).
-  says: ["the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder", "story starts on 14 March 2002"]
+  says: ["on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or SpaceX"]
   used_in: [script]
   as_of: '2002-03-14'
   source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Prospectus Summary, Corporate Information
@@ -40,7 +40,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c03
   fact: First Falcon 1 launch failed about 30 seconds into flight, from Kwajalein Atoll, March 2006 (FAA dates it 25 March; a fuel leak and fire).
-  says: ["Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off", "The FAA thought that first failure had been caused by a fuel leak", "Its first rocket was Falcon 1, the one that failed in March 2006", "the FAA, the US launch regulator"]
+  says: ["Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off", "The FAA thought a fuel leak had caused it", "Its first rocket was Falcon 1, the one that failed in March 2006", "the FAA, the US launch regulator"]
   used_in: [script]
   as_of: '2006-03-25'
   source: US Federal Aviation Administration, Office of Commercial Space Transportation, Second Quarter 2006 Quarterly Launch Report
@@ -49,7 +49,7 @@ claims:
   quote: On March 25, the Falcon 1 vehicle, developed and operated by Space Exploration Technologies Corporation (SpaceX), failed approximately 30 seconds into its initial launch attempt from Kwajalein Atoll in the Pacific Ocean.
   retrieved: '2026-12-17'
   saved: research/sources/faa-2q2006-quarterly-report.txt
-  note: Date row and a number (30 seconds). Local date may be 24 March; say "March 2006". The cause line is in the same paragraph ("thought to have been caused by a fuel leak").
+  note: 'Date row and a number (30 seconds). Say "March 2006". The cause line is in the same paragraph ("thought to have been caused by a fuel leak"). Fact review of draft 6b, 28 Dec 2026: the US date is 24 March and the island date (the FAA''s) is 25 March.'
 - id: c04
   fact: Second Falcon 1 launch, March 2007 (FAA dates it 20 March), reached about 300 km but the second stage had a roll control problem and did not reach orbit.
   says: ["A second try, in March 2007, climbed to about 300 kilometres but still missed orbit"]
@@ -78,7 +78,7 @@ claims:
   note: US date 2 Aug 2008 in many accounts; FAA table "03-Aug-08 Falcon 1 Jumpstart, et al. LEO Failure". Say "August 2008".
 - id: c06
   fact: After three failed attempts, Falcon 1 reached orbit on its fourth launch, 28 September 2008, from Kwajalein in the Marshall Islands.
-  says: ["On 28 September 2008, Falcon 1 reached orbit", "Its first rocket was Falcon 1"]
+  says: ["on 28 September 2008, Falcon 1 reached orbit"]
   used_in: [script]
   as_of: '2008-09-28'
   source: NASA, "Commercial Orbital Transportation Services - A New Era in Spaceflight", NASA/SP-2014-617 (2014), chapter 5
@@ -198,7 +198,7 @@ claims:
   saved: research/sources/nasa-sp-2014-617-cots.txt
 - id: c16
   fact: In December 2015 SpaceX first landed a rocket launched to space back on Earth; by 2017 it was routinely reusing Falcon 9 first stages; by 31 Mar 2026 one first stage had flown 34 times.
-  says: ["As of March 2026, one had been reflown 34 times", "In December 2015, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth", "By 2017, SpaceX was routinely reusing Falcon 9's first stage"]
+  says: ["As of March 2026, one had been reflown 34 times", "In December 2015, six months after", "SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth", "By 2017, SpaceX was routinely reusing Falcon 9's first stage"]
   used_in: [script]
   value: 34
   unit: flights of one booster
@@ -374,7 +374,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c29
   fact: Connectivity (Starlink) revenue 2025 11.387bn, up 49.8%; operating income 4.423bn, up 120.4%.
-  says: ["Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025", "After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars", "by 2025, on our reading of the figures, it had become a satellite-internet business that builds its own rockets"]
+  says: ["could now help pay for the rest of SpaceX", "Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025", "After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars", "by 2025, on our reading of the figures, it had become a satellite-internet business that builds its own rockets"]
   used_in: [script]
   value: 11387000000
   unit: USD
@@ -2674,3 +2674,399 @@ claims:
   as_of: '2026-09-30'
   stale_after: '2027-01-15'
   note: Screen figure only, nothing spoken; drawn as a minus sign beside $4.5bn ("minus $4.5bn"). The same arithmetic already stands inside c66. Added 28 Dec 2026 (render gate, CARD-SOURCES on p40.2.0).
+# ---------------------------------------------------------------- 21. Founder quotes and milestones for v6 (28 Dec 2026; Albert: "no quotes by Elon Musk"). Nothing spoken yet: says is empty until the script exists
+- id: c207
+  fact: Musk on what a fourth failed Falcon 1 launch would have meant for SpaceX.
+  says: ["Another failure, he told the American network CBS in 2014, \"would have been absolutely game over\""]
+  used_in: [script]
+  as_of: '2014-03-30'
+  source: CBS News, 60 Minutes, "Fast Cars and Rocket Ships" (Scott Pelley), aired 30 Mar 2014, the programme's own script
+  url: https://www.cbsnews.com/news/tesla-and-spacex-elon-musks-industrial-empire/
+  kind: primary
+  quote: A fourth failure would have been absolutely game over.
+  retrieved: '2026-12-28'
+  saved: research/sources/cbs-2014-03-30-60minutes-musk-excerpt.txt
+  note: 'v6 founder quote, rank 1; fits p14, before the fourth try. Hindsight: six years later. His note of 2 Aug 2008 (c209, same saved file) said the reverse, "more than sufficient funding on hand". Say "he later said"; never state it as a fact of ours. The line before it: "We were running on fumes at that point we had virtually no money." Added 28 Dec 2026.'
+- id: c208
+  fact: Musk on the call in Christmas week 2008 when NASA told SpaceX it had won the cargo contract.
+  says: ["Musk later told CBS that when NASA called with the news, he \"couldn't even hold the phone\". He just blurted out, \"I love you guys\""]
+  used_in: [script]
+  as_of: '2014-03-30'
+  source: CBS News, 60 Minutes, "Fast Cars and Rocket Ships" (Scott Pelley), aired 30 Mar 2014, the programme's own script
+  url: https://www.cbsnews.com/news/tesla-and-spacex-elon-musks-industrial-empire/
+  kind: primary
+  quote: I couldn't even hold the phone, I just blurted out, "I love you guys."
+  retrieved: '2026-12-28'
+  saved: research/sources/cbs-2014-03-30-60minutes-musk-excerpt.txt
+  note: v6 founder quote, rank 2; fits p17, the NASA contract. In the same breath he says "$1.5 billion"; NASA's figure is $1.6 billion (c13). Use the words, not his number. The contract is dated 23 Dec 2008. Told in 2014. Added 28 Dec 2026.
+- id: c209
+  fact: Musk to his staff on the day the third Falcon 1 failed.
+  says: ["Musk wrote to his staff that same day, \"For my part, I will never give up and I mean never\""]
+  used_in: [script]
+  as_of: '2008-08-02'
+  source: Elon Musk, note to SpaceX staff after Falcon 1 flight 3, 2 Aug 2008, forwarded in full to the AMSAT-BB mailing list
+  url: https://mail.amsat.org/archives/pipermail/amsat-bb/2008-August/012994.html
+  kind: secondary
+  quote: For my part, I will never give up and I mean never.
+  retrieved: '2026-12-28'
+  saved: research/sources/amsat-2008-08-02-musk-flight3-statement.txt
+  note: 'v6 founder quote, rank 3; fits p13, after the third failure. Press-grade copy: a list member forwarded the note; Spaceflight Now quotes the same words as spoken to staff at headquarters that night (https://spaceflightnow.com/falcon/003/index.html). Our script dates the failure "August 2008": the day was 2 Aug in the US, 3 Aug UTC. Added 28 Dec 2026.'
+- id: c210
+  fact: Musk the morning after the first Falcon 1 was lost.
+  says: ["The morning after, Musk's statement said that \"come hell or high water, we are going to make this work\""]
+  used_in: [script]
+  as_of: '2006-03-25'
+  source: Elon Musk, statement on the first Falcon 1 launch, 25 Mar 2006, posted in full on his brother Kimbal Musk's blog, Kwajalein Atoll and Rockets
+  url: https://kwajrockets.blogspot.com/2006/03/post-launch-analysis.html
+  kind: primary
+  quote: come hell or high water, we are going to make this work
+  retrieved: '2026-12-28'
+  saved: research/sources/kwajrockets-2006-03-25-musk-flight1-statement.txt
+  note: 'v6 founder quote, rank 4; fits p8, after the first failure. Full sentence: "SpaceX is in this for the long haul and, come hell or high water, we are going to make this work." The same statement gives the fuel leak and fire. Spaceflight Now names it as "a statement posted this morning on his brother''s blog". Added 28 Dec 2026.'
+- id: c211
+  fact: Musk in January 2015, asked about listing SpaceX.
+  says: ["In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public \"for quite a long time\", and not before regular flights to Mars"]
+  used_in: [script]
+  as_of: '2015-01-16'
+  source: GeekWire, transcript of Elon Musk's talk in Seattle on 16 Jan 2015, made from an audience member's video
+  url: https://www.geekwire.com/2015/elon-musk-plans-get-mars-via-seattle-spacex-founder-said-private-event/
+  kind: secondary
+  quote: We won’t take SpaceX public for quite a long time.
+  retrieved: '2026-12-28'
+  saved: research/sources/geekwire-2015-01-musk-seattle-transcript-excerpt.txt
+  note: 'v6 founder quote, rank 5; fits p35, the share sale. He went on: "when we''re doing regular flights to Mars, that might be a good time to go public. But not before then". The sale came in June 2026 with no flight to Mars. A change of plan over 11 years: say it plainly, no accusing word (R5). GeekWire''s transcript of an audience video. Pair with the next row. Added 28 Dec 2026. SpaceNews (https://spacenews.com/?p=40224, read 29 Dec 2026) prints "I think we won''t take SpaceX public for quite a long time": quote only "for quite a long time".'
+- id: c212
+  fact: Musk at the opening-bell event on the first trading day, 12 June 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-12'
+  source: Deseret News, 12 Jun 2026, quoting Elon Musk at the opening-bell event at Starbase, Texas
+  url: https://www.deseret.com/business/2026/06/12/spacex-ipo-elon-musk-stock-market-debut-nasdaq-exchange-xai-tesla-star-trek-science-fiction-future/
+  kind: secondary
+  quote: a little company that started in a warehouse in El Segundo is now going public
+  retrieved: '2026-12-28'
+  saved: research/sources/deseret-2026-06-12-musk-ipo-remarks-excerpt.txt
+  note: 'v6 founder quote, rank 6; fits p35, the share sale. Full sentence: "It is certainly hard to believe that a little company that started in a warehouse in El Segundo is now going public with the largest IPO ever". Press report of his words. "largest IPO ever" is his claim and has no row of ours: leave it out. Added 28 Dec 2026.'
+- id: c213
+  fact: Musk on watching the first booster landing, December 2015.
+  says: ["Musk had run outside to watch", "He told reporters he had \"thought at first that it had exploded\"", "the bang was a sonic boom, and the rocket was still standing"]
+  used_in: [script]
+  as_of: '2015-12-22'
+  source: Spaceflight Now, "Q&A with Elon Musk after SpaceX's first rocket landing", transcript of his call with reporters, 22 Dec 2015
+  url: https://spaceflightnow.com/2015/12/22/qa-with-elon-musk-after-spacexs-first-rocket-landing/
+  kind: primary
+  quote: I actually thought at first that it had exploded
+  retrieved: '2026-12-28'
+  saved: research/sources/spaceflightnow-2015-12-22-musk-landing-qa-excerpt.txt
+  note: 'v6 founder quote, rank 7; fits p20, the first landing. He had run outside; the sonic boom reached him as the rocket touched down. Back inside he saw it standing: "I can’t quite believe it." The landing was the night of 21 Dec 2015 in Florida. Added 28 Dec 2026.'
+- id: c214
+  fact: Musk on paying for the start of SpaceX himself.
+  says: []
+  used_in:
+  - outline
+  as_of: '2019-07-21'
+  source: CBS News, Sunday Morning, extended transcript of Jeffrey Kluger's interview with Elon Musk, 21 Jul 2019
+  url: https://www.cbsnews.com/news/extended-transcript-spacex-ceo-elon-musk-on-putting-boots-on-the-moon-and-mars/
+  kind: primary
+  quote: So I actually just funded the whole company in the beginning myself.
+  retrieved: '2026-12-28'
+  saved: research/sources/cbs-2019-07-21-musk-extended-transcript-excerpt.txt
+  note: 'v6 founder quote, rank 8; fits p7, private money. He says why: he would not take other people''s money, "because I thought it would fail". Supports c123, c202, c203 in his own words; gives no amount. Added 28 Dec 2026.'
+- id: c215
+  fact: Musk after the fourth Falcon 1 reached orbit, 28 September 2008.
+  says: ["Musk said he felt much more relief than joy when, on 28 September 2008, Falcon 1 reached orbit"]
+  used_in: [script]
+  as_of: '2008-09-28'
+  source: Spaceflight Now, Stephen Clark, "Sweet success at last for Falcon 1 rocket", 28 Sep 2008 (report of his news conference)
+  url: https://spaceflightnow.com/falcon/004/index.html
+  kind: secondary
+  quote: It's great to have this giant monkey off my back
+  retrieved: '2026-12-28'
+  saved: research/sources/spaceflightnow-2008-09-28-falcon1-flight4-excerpt.txt
+  note: 'v6 founder quote, rank 9; fits p14 or p15, orbit reached. Followed by "The emotion I feel is much more relief than elation." Press report of his news conference; Space.com quotes the same sentence. "Best day of my life" was also reported that night but in two different wordings: not used. Added 28 Dec 2026.'
+- id: c216
+  fact: Musk on the purpose of the satellite internet plan, January 2015, four years before the first launch.
+  says: ["Back in January 2015, Musk had told an audience in Seattle that internet satellites could \"help fund a city on Mars\"", "The satellites that were meant to help pay for Mars"]
+  used_in: [script]
+  as_of: '2015-01-16'
+  source: GeekWire, transcript of Elon Musk's talk in Seattle on 16 Jan 2015, made from an audience member's video
+  url: https://www.geekwire.com/2015/elon-musk-plans-get-mars-via-seattle-spacex-founder-said-private-event/
+  kind: secondary
+  quote: This is intended to generate a significant amount of revenue, and help fund a city on Mars.
+  retrieved: '2026-12-28'
+  saved: research/sources/geekwire-2015-01-musk-seattle-transcript-excerpt.txt
+  note: 'v6 founder quote, rank 10; fits p24 or p26, what Starlink is for. The satellites were announced in Seattle that evening. Our figures show where it got to: Starlink made $4.4bn in 2025 (c29). Aim, not outcome: nothing has flown to Mars. Added 28 Dec 2026.'
+- id: c217
+  fact: Musk in his own paper on the money left before the fourth Falcon 1.
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-09-27'
+  source: Elon Musk, "Making Humans a Multi-Planetary Species", New Space vol. 5 no. 2 (2017), pages 57-58, DOI 10.1089/space.2017.29009.emu (his Sep 2016 talk)
+  url: https://static.ukrinform.com/files/1497612705-9227.pdf
+  kind: primary
+  quote: We were really down to our last pennies.
+  retrieved: '2026-12-28'
+  saved: research/sources/newspace-2017-musk-multiplanetary-species-excerpt.txt
+  note: 'v6 founder quote, rank 11; fits p14, before the fourth try. Next sentences: he had thought he had money for three launches, "and the first three failed!" Strongest document for the near-failure (his own published paper, used with SpaceX''s permission). Read from a copy of the journal PDF; the publisher''s page answered 403. Hindsight: six years later. His note of 2 Aug 2008 (c209, same saved file) said the reverse, "more than sufficient funding on hand". Say "he later said"; never state it as a fact of ours. Added 28 Dec 2026.'
+- id: c218
+  fact: Musk to the Senate, 5 May 2004, on why he set up SpaceX.
+  says: ["Two years later, he told the US Senate that some of his friends thought the real goal was to \"turn a large fortune into a small one\""]
+  used_in: [script]
+  as_of: '2004-05-05'
+  source: US Senate Commerce Committee, hearing Space Shuttle and the Future of Space Launch Vehicles, 5 May 2004, S. Hrg. 108-1001, statement of Elon Musk
+  url: https://www.govinfo.gov/content/pkg/CHRG-108shrg20624/html/CHRG-108shrg20624.htm
+  kind: primary
+  quote: some of my friends still think the real goal was turn a large fortune into a small one
+  retrieved: '2026-12-28'
+  saved: research/sources/senate-hearing-2004-05-05-musk-excerpt.txt
+  note: 'v6 founder quote, rank 12; fits p6, the founding. The record prints "was turn" (no "to"): keep it exact on a card, or have the voice introduce it. The serious half: "to improve the cost and reliability of access to space". Before any launch. Added 28 Dec 2026.'
+- id: c219
+  fact: Musk's update on the day SpaceX bought xAI, 2 February 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-02-02'
+  source: SpaceX, "xAI joins SpaceX to Accelerate Humanity's Future", update signed by Elon Musk, 2 Feb 2026
+  url: https://www.spacex.com/updates#xai-joins-spacex
+  kind: primary
+  quote: not just the next chapter, but the next book
+  retrieved: '2026-12-28'
+  saved: research/sources/spacex-2026-02-02-xai-joins-spacex.txt
+  note: 'v6 founder quote, rank 13; fits p31, buying xAI. Full: "This marks not just the next chapter, but the next book in SpaceX and xAI''s mission". Signed "Elon". Both companies were his: he is praising his own deal (c198). Added 28 Dec 2026.'
+- id: c220
+  fact: Musk, 30 November 2021, on SpaceX losing billions on Starlink and Starship if a severe recession dried up money.
+  says: []
+  used_in:
+  - outline
+  as_of: '2021-11-30'
+  source: FOX Business, 1 Dec 2021, quoting Elon Musk's post on Twitter of 30 Nov 2021
+  url: https://www.foxbusiness.com/technology/elon-musk-spacex-bankruptcy-unlikely-not-impossible
+  kind: secondary
+  quote: bankruptcy, while still unlikely, is not impossible
+  retrieved: '2026-12-28'
+  saved: research/sources/foxbusiness-2021-12-01-musk-bankruptcy-post-excerpt.txt
+  note: 'v6 founder quote, rank 14; fits p28, Starship''s cost. Keep the condition: "If a severe global recession were to dry up capital availability / liquidity while SpaceX was losing billions on Starlink & Starship". Never cut to "SpaceX nearly went bankrupt". The post itself could not be opened (X blocked). Added 28 Dec 2026.'
+- id: c221
+  fact: Musk on 22 December 2026, after both stages of Starship Flight 16 were caught.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-22'
+  source: SpacePolicyOnline.com, "Starship Demonstrates Full Reusability on Flight 16", 22 Dec 2026, with Elon Musk's X post embedded in full
+  url: https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/
+  kind: secondary
+  quote: the first time in history that an orbital rocket has been recovered in its entirety
+  retrieved: '2026-12-28'
+  saved: research/sources/spacepolicyonline-2026-12-22-flight16-excerpt.txt
+  note: 'v6 founder quote, rank 15; fits p47, Starship. Six days before v5 was finished and not in it: p47 stops at the first orbit. His post, embedded in full by the site; the site and AP report the double catch themselves. Added 28 Dec 2026.'
+- id: c222
+  fact: Musk after Dragon's first station delivery, 2012, as quoted in NASA's own history.
+  says: []
+  used_in:
+  - outline
+  as_of: '2012-06-13'
+  source: NASA, NASA/SP-2014-617 (2014), chapter 5, quoting Musk after Dragon's 2012 station flight (its note 268)
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: We could not have started SpaceX, nor could we have reached this point without the help of NASA.
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: 'v6 founder quote, rank 16; fits p19 or p57, NASA''s part. Date is the year and the visit: the book ties it to the time after the C2+ mission (May 2012), pictured with the NASA Administrator on 13 Jun 2012. Say "in 2012". Note: SpaceX started in 2002, NASA''s agreement came in 2006 (c123, c202): "could not have started" is his thanks, not our finding. Added 28 Dec 2026.'
+- id: c223
+  fact: Musk to reporters after the second Falcon 1 missed orbit, March 2007.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-03-20'
+  source: Spaceflight Now, "SpaceX founder Elon Musk briefs media following launch", partial transcript, 20 Mar 2007
+  url: https://spaceflightnow.com/falcon/f2/070320briefingquotes.html
+  kind: primary
+  quote: This was a pretty nerve-wracking day, to say the least
+  retrieved: '2026-12-28'
+  saved: research/sources/spaceflightnow-2007-03-20-musk-briefing-excerpt.txt
+  note: v6 founder quote, rank 17; fits p13, after the second failure. He also called it "a very good day for SpaceX" and a success as a test; the FAA records that it did not reach orbit (c04). Added 28 Dec 2026.
+- id: c224
+  fact: The line by Musk that opens the prospectus summary.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-11'
+  source: SpaceX final prospectus (424B4), filed 12 Jun 2026; opening of the Prospectus Summary and of Business, signed "-Elon Musk"
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: You want to wake up in the morning and think the future is going to be great
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: v6 founder quote, rank 18; fits p30, the prospectus. There is NO founder's letter in the final prospectus; this three-sentence epigraph (saved lines 592-595, again at 7463-7466) is the only passage signed by him. Added 28 Dec 2026.
+- id: c225
+  fact: Musk on 20 April 2023, the day the first full Starship was destroyed in flight.
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-04-20'
+  source: Space.com, 21 Apr 2023, quoting Elon Musk's post on Twitter of 20 Apr 2023
+  url: https://www.space.com/spacex-starship-flight-test-whats-next
+  kind: secondary
+  quote: Learned a lot for next test launch in a few months
+  retrieved: '2026-12-28'
+  saved: research/sources/space-2023-04-musk-starship-post-excerpt.txt
+  note: 'v6 founder quote, rank 19; fits p28 or p47, Starship''s first flight. SpaceX''s own page: engines out, lost altitude, tumbled, destroyed by command (c233). Added 28 Dec 2026.'
+- id: c226
+  fact: Musk opening the Q3 2026 results call, 20 October 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-20'
+  source: SpaceX, Edited Transcript, Third Quarter 2026 Webcast, 20 Oct 2026
+  url: https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Third-Quarter-2026-Webcast-Transcript.pdf
+  kind: primary
+  quote: Starship made it to orbit for the first time
+  retrieved: '2026-12-28'
+  saved: research/sources/spacex-2026-10-20-q3-webcast-transcript.txt
+  note: 'v6 founder quote, rank 20; fits p47, Starship reaches orbit. SpaceX''s own edited transcript. Flat as drama; use it only if a dated voice is needed beside c-rows on Flight 14. In the same answer: "If we don''t succeed on Flight 15, we''ll get there." Added 28 Dec 2026.'
+- id: c227
+  fact: Musk on rockets, Q2 2026 results call, 4 August 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-04'
+  source: SpaceX, Edited Transcript, Second Quarter 2026 Webcast, 4 Aug 2026
+  url: https://s21.q4cdn.com/184289198/files/doc_financials/2026/q2/SpaceX-Q2-2026-Earnings_Transcript-FINAL.pdf
+  kind: primary
+  quote: they desperately want to blow themselves into tiny pieces
+  retrieved: '2026-12-28'
+  saved: research/sources/spacex-2026-08-04-q2-webcast-transcript.txt
+  note: v6 founder quote, rank 21; fits p1 or p13, why rockets fail. SpaceX's own edited transcript. He was comparing rockets with data centres and speaking of rivals' failures too. Added 28 Dec 2026.
+- id: c228
+  fact: 'MARS OASIS AND THE RUSSIAN MISSILES, 2001 to early 2002: Musk first wanted to land a small greenhouse on Mars and went to Russia to buy old missiles as rockets; the price was why he turned to building his own.'
+  says: ["SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars", "American rockets cost too much, he later said, and he went to Russia to try to buy old missiles"]
+  used_in: [script]
+  as_of: '2002-03-14'
+  source: CBS News, Sunday Morning, extended transcript of Jeffrey Kluger's interview with Elon Musk, 21 Jul 2019
+  url: https://www.cbsnews.com/news/extended-transcript-spacex-ceo-elon-musk-on-putting-boots-on-the-moon-and-mars/
+  kind: primary
+  quote: So in 2001 and early 2002 I went to Russia to try to buy some decommissioned ICBMs
+  retrieved: '2026-12-28'
+  saved: research/sources/cbs-2019-07-21-musk-extended-transcript-excerpt.txt
+  note: v6 milestone v5 leaves out. Fits p6, before the founding. His own account, 2019. "ICBMs" = long-range missiles. The same story is in The Christian Science Monitor, 15 Oct 2008. Added 28 Dec 2026.
+- id: c229
+  fact: 'OUTSIDE MONEY JUST BEFORE THE THIRD FAILURE, 2008: SpaceX took an investment from Founders Fund in case flight three went wrong.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2008-08-05'
+  source: WIRED, Carl Hoffman, interview with Elon Musk, 5 Aug 2008
+  url: https://www.wired.com/2008/08/musk-qa/
+  kind: primary
+  quote: we took an investment from the Founder's Fund
+  retrieved: '2026-12-28'
+  saved: research/sources/wired-2008-08-05-musk-interview-excerpt.txt
+  note: 'v6 milestone v5 leaves out. Fits p12 to p13. Musk: "in case something didn''t go right on flight three. Which turned out to be true." WIRED calls it the first outside investment, but NASA''s book has private rounds earlier (c123): do not say "first". Shows why "last pennies" (c217) is his later telling. Added 28 Dec 2026.'
+- id: c230
+  fact: 'MUSK''S OWN MONEY IN FALCON 1: about $100 million, by his own estimate, September 2008.'
+  says: ["By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1"]
+  used_in: [script, scene p14.1]
+  value: 100000000
+  unit: USD
+  as_of: '2008-09-28'
+  source: Spaceflight Now, Stephen Clark, "Sweet success at last for Falcon 1 rocket", 28 Sep 2008 (report of his news conference)
+  url: https://spaceflightnow.com/falcon/004/index.html
+  kind: secondary
+  quote: Musk estimates he has invested about $100 million of his own money into the development of the Falcon 1 rocket.
+  retrieved: '2026-12-28'
+  saved: research/sources/spaceflightnow-2008-09-28-falcon1-flight4-excerpt.txt
+  note: 'v6 milestone v5 leaves out. Fits p7. Press only, his estimate; The Christian Science Monitor (15 Oct 2008) also gives $100 million of his own money. Earlier notes (c123) said no primary amount: still true, so say "by his own estimate". Added 28 Dec 2026. Fact review of draft 6b, 28 Dec 2026: Space.com, on the same news conference, gives about $100 million as the cost of developing and testing the rocket; so always "by his own estimate".'
+- id: c231
+  fact: 'LOST CARGO, 28 June 2015: a Falcon 9 carrying NASA supplies broke up about two minutes after lift-off, six months before the first landing.'
+  says: ["after losing a cargo flight for NASA"]
+  used_in: [script]
+  value: 118000000
+  unit: USD
+  as_of: '2015-06-28'
+  source: NASA Office of Inspector General, IG-16-025, 28 Jun 2016
+  url: https://oig.nasa.gov/wp-content/uploads/2024/02/IG-16-025.pdf
+  kind: primary
+  quote: failed, destroying $118 million of NASA cargo
+  retrieved: '2026-12-28'
+  saved: research/sources/nasa-oig-ig-16-025-excerpt.txt
+  note: 'v6 milestone v5 leaves out. Fits between p19 and p20: makes the December 2015 landing a comeback. NASA calls the flight SPX-7. Not the same $118m as NASA''s added COTS money (c11): do not put both in one passage. Added 28 Dec 2026.'
+- id: c232
+  fact: 'PAD EXPLOSION, 1 September 2016: a Falcon 9 and its customer''s satellite were destroyed on the launch pad before a test firing.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-09-01'
+  source: SpaceX, "AMOS-6 Static Fire", update first dated 1 Sep 2016
+  url: https://www.spacex.com/updates#amos6
+  kind: primary
+  quote: resulting in the loss of the vehicle and payload
+  retrieved: '2026-12-28'
+  saved: research/sources/spacex-2016-09-amos6-update.txt
+  note: v6 milestone v5 leaves out. Fits p21, between the first landing and routine reuse by 2017. Added 28 Dec 2026.
+- id: c233
+  fact: 'FIRST FULL STARSHIP FLIGHT, 20 April 2023: it lifted off, lost engines, tumbled and was destroyed by command.'
+  says: []
+  used_in: [outline]
+  as_of: '2023-04-20'
+  source: SpaceX, mission page "Starship Flight Test", 20 Apr 2023
+  url: https://www.spacex.com/launches/starship-flight-test
+  kind: primary
+  quote: The vehicle experienced multiple engines out during the flight test, lost altitude, and began to tumble.
+  retrieved: '2026-12-28'
+  saved: research/sources/spacex-2023-04-20-starship-first-flight-test.txt
+  note: 'v6 milestone v5 leaves out. Fits p28 or p47. Next sentence: "The flight termination system was commanded on both the booster and ship." Pair with the 20 Apr 2023 quote row. Added 28 Dec 2026.'
+- id: c234
+  fact: 'THE FAA''S ANSWER: 63 corrective actions after that first Starship flight.'
+  says: []
+  used_in:
+  - outline
+  value: 63
+  unit: corrective actions
+  as_of: '2023-09-08'
+  source: US FAA, "FAA Closes SpaceX Starship Mishap Investigation", 8 Sep 2023
+  url: https://www.faa.gov/newsroom/faa-closes-spacex-starship-mishap-investigation
+  kind: primary
+  quote: 63 corrective actions SpaceX must take to prevent mishap reoccurrence
+  retrieved: '2026-12-28'
+  saved: research/sources/faa-2023-09-08-starship-mishap-closed.txt
+  note: v6 milestone v5 leaves out. Fits p28 or p47. Added 28 Dec 2026.
+- id: c235
+  fact: 'FIRST STARSHIP CAUGHT, 14 November 2026: Flight 15''s upper stage came back from orbit and was caught by the launch tower; its booster was lost in the Gulf.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-14'
+  source: SpacePolicyOnline.com, "SpaceX Catches a Starship", 14 Nov 2026
+  url: https://spacepolicyonline.com/news/spacex-catches-a-starship/
+  kind: secondary
+  quote: “caught” back at the launch tower after orbiting Earth 14 times
+  retrieved: '2026-12-28'
+  saved: research/sources/spacepolicyonline-2026-11-14-flight15-excerpt.txt
+  note: v6 milestone v5 leaves out. Fits after p47. The booster's loss is in the site's Flight 16 report of 21 Dec 2026. Added 28 Dec 2026.
+- id: c236
+  fact: 'BOTH STAGES CAUGHT, 21 and 22 December 2026: Flight 16 was the first time a whole orbital rocket was recovered.'
+  says: ["in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower"]
+  used_in: [script]
+  as_of: '2026-12-22'
+  source: SpacePolicyOnline.com, "Starship Demonstrates Full Reusability on Flight 16", 22 Dec 2026, with Elon Musk's X post embedded in full
+  url: https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/
+  kind: secondary
+  quote: demonstrated full reusability for the first time with both the Booster and Ship returning to the launch tower
+  retrieved: '2026-12-28'
+  saved: research/sources/spacepolicyonline-2026-12-22-flight16-excerpt.txt
+  note: 'v6 milestone v5 leaves out. Fits after p47, which is true but stops at September 2026. Recovered is not reflown: we found no report of either stage flying again by 28 Dec 2026. AP reports the same (abc7chicago.com, 22 Dec 2026). Re-check before upload. Added 28 Dec 2026.'
+  stale_after: '2027-01-15'
+- id: c237
+  fact: Musk on 22 December 2026, on reusing rockets, the day the second half of Starship Flight 16 was caught.
+  says: ["Being able to reuse a rocket, Musk wrote, is \"the fundamental breakthrough needed to make life multiplanetary\""]
+  used_in: [script]
+  as_of: '2026-12-22'
+  source: SpacePolicyOnline.com, "Starship Demonstrates Full Reusability on Flight 16", 22 Dec 2026, with Elon Musk's X post embedded in full
+  url: https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/
+  kind: secondary
+  quote: Reusability is the fundamental breakthrough needed to make life multiplanetary
+  retrieved: '2026-12-28'
+  saved: research/sources/spacepolicyonline-2026-12-22-flight16-excerpt.txt
+  note: 'v6 founder quote, p47 (draft 6b). He calls REUSABILITY the breakthrough, not the catch. Neither half reported as flown again by 28 Dec 2026 (c236). Secondary source accepted here by the showrunner, 28 Dec 2026. Row added by the scriptwriter at the showrunner''s request.'

@@ -1,0 +1,110 @@
+WARN  CLAIMS: c209 rests on a secondary source (Elon Musk, note to SpaceX staff after Falcon 1 fli): find the primary one
+WARN  CLAIMS: c211 rests on a secondary source (GeekWire, transcript of Elon Musk's talk in Seattl): find the primary one
+WARN  CLAIMS: c212 rests on a secondary source (Deseret News, 12 Jun 2026, quoting Elon Musk at th): find the primary one
+WARN  CLAIMS: c215 rests on a secondary source (Spaceflight Now, Stephen Clark, "Sweet success at ): find the primary one
+WARN  CLAIMS: c216 rests on a secondary source (GeekWire, transcript of Elon Musk's talk in Seattl): find the primary one
+WARN  CLAIMS: c220 rests on a secondary source (FOX Business, 1 Dec 2021, quoting Elon Musk's post): find the primary one
+WARN  CLAIMS: c221 rests on a secondary source (SpacePolicyOnline.com, "Starship Demonstrates Full): find the primary one
+WARN  CLAIMS: c225 rests on a secondary source (Space.com, 21 Apr 2023, quoting Elon Musk's post o): find the primary one
+WARN  CLAIMS: c230 rests on a secondary source (Spaceflight Now, Stephen Clark, "Sweet success at ): find the primary one
+WARN  CLAIMS: c235 rests on a secondary source (SpacePolicyOnline.com, "SpaceX Catches a Starship"): find the primary one
+WARN  CLAIMS: c236 rests on a secondary source (SpacePolicyOnline.com, "Starship Demonstrates Full): find the primary one
+WARN  CLAIMS: c237 rests on a secondary source (SpacePolicyOnline.com, "Starship Demonstrates Full): find the primary one
+PASS  CLAIMS: c62 worked out again: 8.625e+10 (stated 8.625e+10)
+PASS  CLAIMS: c63 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c64 worked out again: 0.3601 (stated 0.3601)
+PASS  CLAIMS: c65 worked out again: 0.5187 (stated 0.5187)
+PASS  CLAIMS: c66 worked out again: 7.05e+08 (stated 7.05e+08)
+PASS  CLAIMS: c67 worked out again: 0.6098 (stated 0.6098)
+PASS  CLAIMS: c68 worked out again: 2.943 (stated 2.943)
+PASS  CLAIMS: c69 worked out again: 1.798 (stated 1.798)
+PASS  CLAIMS: c72 worked out again: 0.8393 (stated 0.8393)
+PASS  CLAIMS: c73 worked out again: 2.175 (stated 2.175)
+PASS  CLAIMS: c76 worked out again: 9.631e+09 (stated 9.631e+09)
+PASS  CLAIMS: c77 worked out again: -9.962e+09 (stated -9.962e+09)
+PASS  CLAIMS: c82 worked out again: -1.015e+10 (stated -1.0154e+10)
+PASS  CLAIMS: c85 worked out again: 2.219 (stated 2.219)
+PASS  CLAIMS: c112 worked out again: 0.3408 (stated 0.3408)
+PASS  CLAIMS: c113 worked out again: 0.3493 (stated 0.3493)
+PASS  CLAIMS: c114 worked out again: 0.3324 (stated 0.3324)
+PASS  CLAIMS: c115 worked out again: 0.9748 (stated 0.9748)
+PASS  CLAIMS: c116 worked out again: 0.02167 (stated 0.0217)
+PASS  CLAIMS: c117 worked out again: 0.5683 (stated 0.5683)
+PASS  CLAIMS: c118 worked out again: 3.802 (stated 3.802)
+PASS  CLAIMS: c119 worked out again: 3.472 (stated 3.472)
+PASS  CLAIMS: c120 worked out again: 0.08105 (stated 0.0811)
+PASS  CLAIMS: c121 worked out again: 6.355e+09 (stated 6.355e+09)
+PASS  CLAIMS: c122 worked out again: 9.962e+09 (stated 9.962e+09)
+PASS  CLAIMS: c125 worked out again: 0.5341 (stated 0.5341)
+PASS  CLAIMS: c157 worked out again: 4.32 (stated 4.3196)
+PASS  CLAIMS: c158 worked out again: 29.4 (stated 29.4)
+PASS  CLAIMS: c159 worked out again: 90.89 (stated 90.9)
+PASS  CLAIMS: c162 worked out again: 72.35 (stated 72.4)
+PASS  CLAIMS: c165 worked out again: 34.5 (stated 34.5)
+PASS  CLAIMS: c166 worked out again: 0.7352 (stated 0.7352)
+PASS  CLAIMS: c167 worked out again: 4.588 (stated 4.588)
+PASS  CLAIMS: c168 worked out again: 0.496 (stated 0.496)
+PASS  CLAIMS: c169 worked out again: 1.989 (stated 1.989)
+PASS  CLAIMS: c173 worked out again: 2.833 (stated 2.833)
+PASS  CLAIMS: c174 worked out again: 1.5e+10 (stated 1.5e+10)
+PASS  CLAIMS: c180 worked out again: 8.986e+10 (stated 8.9855e+10)
+PASS  CLAIMS: c181 worked out again: 1e+11 (stated 1.00009e+11)
+PASS  CLAIMS: c182 worked out again: 17.7 (stated 17.7)
+PASS  CLAIMS: c187 worked out again: 65.5 (stated 65.5)
+PASS  CLAIMS: c189 worked out again: 4.937e+09 (stated 4.937e+09)
+PASS  CLAIMS: c194 worked out again: 2.614 (stated 2.614)
+PASS  CLAIMS: c195 worked out again: 0.7497 (stated 0.7498)
+PASS  CLAIMS: c199 worked out again: 0.1212 (stated 0.1212)
+PASS  CLAIMS: c206 worked out again: -4.506e+09 (stated -4.506e+09)
+WARN  CLAIMS: 9 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     eleven: "In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public "for quite a l"
+WARN     three: "Earlier, we asked which of the three pays for the others. We added up what each business made or los"
+WARN     two: "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricit"
+WARN     two: "The filings leave two big questions open. Who is that one customer? How will the share-sale money be"
+WARN     three: "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will s"
+PASS  QUOTES: 14 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 102 of 102 spoken numbers are in the ledger (scope: all); 237 rows, 179 on primary sources
+WARN  QUOTE-GROUND (advisory for this video): 7 finding(s), first: quotation in scene p20.1 quote card is not word for word in any saved source: "SpaceX: "many deemed impossible" (python3 pipeline/qa/quote_ground.py content/2026-12-17-spacex-filings-story)
+PASS  XBRL-MATCH: 0 row(s) equal to the saved XBRL facts; 103 filing or source number(s) with no XBRL behind them (not checked here); 0 XBRL file(s) saved
+PASS  EVIDENCE: 191 claim row(s) have their evidence file on disk with the recorded sha256
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 46 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 191 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 30 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half."
+WARN     American: "Another failure, he told the American network CBS in 2014, "would have been absolutely gam"
+WARN     CBS: "Another failure, he told the American network CBS in 2014, "would have been absolutely gam"
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "It launched a rocket to space and landed its first stage back on Earth."
+WARN     Elon: "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+WARN     Exploration: "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or"
+WARN     FAA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Falcon: "Its first rocket was Falcon 1, the one that failed in March 2006."
+WARN     Global: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Intel: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Louisiana: "Thousands of flights a year would leave from a new spaceport in Louisiana, with the first "
+WARN     Management: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Mars: "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+WARN     Moon: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Musk: "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+WARN     NASA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     Russia: "American rockets cost too much, he later said, and he went to Russia to try to buy old mis"
+WARN     SEC: "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money p"
+WARN     Seattle: "Back in January 2015, Musk had told an audience in Seattle that internet satellites could "
+WARN     Senate: "Two years later, he told the US Senate that some of his friends thought the real goal was "
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job ha"
+WARN     Space: "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or"
+WARN     Starshield: "There's even a secure version, Starshield, for US national security."
+WARN     Starship: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Technologies: "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or"
+WARN     Terafab: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Tesla: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Texas: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+PASS  FIX-QUOTES: reviewed script = commit 48a26c05; no changed sentence
+WARN  SCREEN-CHANGED: 2026-12-29_fact_review_draft6c_r3.md: Screen sha 1cff4ae87c5a is not the screens now (8234e78d683b): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob a7dbab45f85a1beb5406563ccb0e0a7102263432)
+
+0 FAIL, 16 WARN  (stage: script)

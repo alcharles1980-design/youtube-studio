@@ -101,6 +101,15 @@ def test_a_normal_picture_stays_up_to_six_seconds(tmp_path, dur, ok):
     assert (not f) if ok else any('scene picture p00.1.0' in x and '6.10 s' in x for x in f), f
 
 
+@pytest.mark.parametrize('last,tail,ok', [(11.0, 5, True), (11.0, 0, False), (12.5, 5, False), (25.0, 20, True), (32.0, 30, False)])      # an end screen is 20 s at most (v6tools_review1 S10)
+def test_the_silent_end_for_the_end_screen_does_not_count_as_a_long_picture(tmp_path, last, tail, ok):
+    """Lesson 232 (28 Dec 2026): `end: tail_s` in SCENES.yaml is silence after the last word; only the picture's time before it is judged."""
+    v, work = video(tmp_path, [[picture(4), picture(4), picture(last)]])
+    f = v / 'visuals/SCENES.yaml'; f.write_text(json.dumps({'end': {'tail_s': tail, 'line': 'made with AI'}, **json.loads(f.read_text())}))
+    fails, _, _ = unique_images.run(v, work=work)
+    assert (not fails) if ok else any('scene picture p00.1.2' in x for x in fails), fails
+
+
 @pytest.mark.parametrize('dur,ok', [(12.0, True), (12.1, False)])
 @pytest.mark.parametrize('panel', [False, True])
 def test_a_building_chart_stays_up_to_twelve_seconds(tmp_path, dur, ok, panel):

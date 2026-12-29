@@ -38,4 +38,4 @@ Every video ends with: "Educational only. Not investment advice."
 ## Added 28 Dec 2026 (Albert)
 - V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (no check)
 - His words: "too monotonous and monotone. We need varied pitch, pace, and tonality" (27 Dec); "some kind of distant sounding voice", "like someone's taking a breath before speaking" (28 Dec 00:46 ET); "Much better i prefer 5 voice A raw take.mp3" (01:04 ET).
-- V18 -> no scrap of voice at the start or at a join (no check)
+- V18 -> no scrap of voice at the start or at a join (test_pipeline_scrap_check)

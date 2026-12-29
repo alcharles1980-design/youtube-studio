@@ -1,0 +1,7 @@
+WIRED, Carl Hoffman, "Now 0-for-3, SpaceX's Elon Musk Vows to Make Orbit", interview, 5 Aug 2008
+URL: https://www.wired.com/2008/08/musk-qa/
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+Wired.com: But you're about to formally announce SpaceX's first outside investment? Musk: Yes, we took an investment from the Founder's Fund, a fund run by a bunch of guys I used to work with at PayPal. They've been interested in SpaceX for a long time and I knew that, and thought it might be smart to take an investment from them to increase our war chest in case something didn't go right on flight three. Which turned out to be true.
+[...]
+Wired.com: At the end of the day you're still zero for three; you have so far failed to put a rocket into orbit. Musk: We haven't gotten into orbit, true, but we've made considerable progress. If it's an all-or-nothing proposition then we've failed. But it's not all or nothing. We must get to orbit eventually, and we will. It might take us one, two or three more tries, but we will. We will make it work.

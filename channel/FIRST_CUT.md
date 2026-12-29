@@ -92,7 +92,7 @@ R18a -> 4-5 different images a paragraph, none twice, new background every 6 s (
 R18c -> changed 28 Dec 2026: no parallax or constant camera move (RULES)
 P28, P29, P30 -> relevant pictures, once each, tied text: RULES R1 (no check)
 V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (no check)
-V18, P31, P32, R27 -> clean joins, whole objects, one end label, the founder speaks (no check)
+V18, P31, P32, R27 -> clean joins, whole objects, one end label, the founder speaks (test_pipeline_scrap_check)
 R18d -> 6+ layout types rotated, none over 20% of screen time (layout_variety)
 R18b -> real subjects get licensed archive pictures with a sources row (archive_sources)
 R18e -> size every card to its words so nothing overlaps (text_fit)

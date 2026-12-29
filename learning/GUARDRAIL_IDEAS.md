@@ -46,3 +46,4 @@
 - [ ] 2026-12-27 · grid tool refuses results when the unchanged copy is red -> evals/INBOX.md i575 _(ops/cloud-gate-core, unknown)_
 - [ ] 2026-12-28 · measure echo, fade and breath in every voice sample -> evals/INBOX.md i589 _(video/spacex-v5-script, unknown)_
 - [ ] 2026-12-28 · package_check warns when one half of an A/B pair has a dollar figure and the other names one business -> evals/INBOX.md i604 _(video/spacex-v5-build, unknown)_
+- [ ] 2026-12-29 · scene_check lists every AI picture whose text is a date and whose source line names an outlet or agency, and asks for Facts: at its start -> evals/INBOX.md i636 _(video/spacex-v6-merge, unknown)_

@@ -72,6 +72,21 @@ def pace_verdict(opening, code, out):
                   f"{pm['changes_per_minute']} a minute, longest gap {pm['longest_gap_s']} s. Albert sets the band; not a failure.")
 
 
+def scene_pace(folder, video, probe=None):
+    """A film made from visuals/SCENES.yaml is judged by the limits Albert accepted on 28 Dec 2026, as the render judges it (pace_probe.finished_pace), with the built page
+    beside the film. -> (bad line or None, note or None), or None for every other film. Not measurable is a bad line, never a pass."""
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import scene_plan
+    if not scene_plan.filmed(folder): return None
+    if probe is None: import pace_probe as probe
+    try:
+        hook_s = float(sum(json.loads((folder / 'voice/hook_durs.json').read_text())['durs']))
+        end = max(float(r['t0']) + float(r['dur']) for r in json.loads((folder / 'voice/sentences.json').read_text())) + 0.3
+    except (OSError, ValueError, KeyError) as e: return f'PACE: not measured (the voice timings cannot be read: {type(e).__name__})', None
+    fail, text = probe.finished_pace(video, hook_s, end, folder, video.parent); print(text)
+    if fail is None: return f'PACE: not measured on this scene film: {text[-200:]}', None
+    return ('PACE: FAIL under the limits Albert accepted for scene films (28 Dec 2026); see above' if fail else None), None
+
+
 def media_check(folder, video, offline):
     """The same bytes must be listed in media.json and be on Hugging Face (video 2 had NOTHING there). -> (bad lines, notes)."""
     try: hf_folder = voice_check.media_folder(folder / 'media.json')
@@ -193,9 +208,12 @@ def main():
             if m.startswith('LEDGER-CHANGED') and l != 'PASS': notes.append(m[:300])
     # 4. pace
     if video.is_file():
-        code, out = run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', video] + (['--opening'] if opening else []))
-        print(out.strip())
-        pb, pn = pace_verdict(opening, code, out)
+        scene = None if opening else scene_pace(folder, video)
+        if scene: pb, pn = scene
+        else:
+            code, out = run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', video] + (['--opening'] if opening else []))
+            print(out.strip())
+            pb, pn = pace_verdict(opening, code, out)
         if pb: bad.append(pb)
         if pn: notes.append(pn)
         # 5. loudness

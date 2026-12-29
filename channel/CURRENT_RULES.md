@@ -199,7 +199,7 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - **P29** Camera motion in place ... -> Each picture shows ... [no check] -> SF:P29 +2
 - **P30** Pictures flashing by with ... -> Scenes of one ... [no check] -> SF:P30 +3
 - **P31** A bent, cut or ... -> Every made picture ... [no check] -> SF:P31 +3
-- **P32** A label repeated on ... -> No ILLUSTRATION label ... [no check] -> SF:P32 +3
+- **P32** A label repeated on ... -> No ILLUSTRATION label ... [scene_plan] -> SF:P32 +3
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
 - **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [contract_check] -> PL:PL97 +1
 - **PL98** Pictures r9 and r10: MEANS stamps and ... [overlay_overlap] -> PL:PL98 +1
@@ -257,7 +257,7 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - **V15** The whole narration is ... -> A tone, pace ... [no check] -> RU:[R13 Punchy, but] +4
 - **V16** A distant voice, as ... -> Albert preferred the ... [no check] -> SF:V16 +1
 - **V17** A breath or mouth ... -> Every pause of ... [no check] -> SF:V17
-- **V18** A scrap of voice ... -> Every take's first ... [no check] -> SF:V18 +4
+- **V18** A scrap of voice ... -> Every take's first ... [test_pipeline_scrap_check] -> SF:V18 +4
 - **PL28** False number flags ("a hundred" for 100 ... [no check] -> PL:PL28
 - **PL69** Albert, 14 Dec: "You're making a lot ... [test_lessons_inbox] -> PL:PL69
 - **PL72** A notes-only fix to script.md (header, a ... [no check] -> PL:PL72 +1

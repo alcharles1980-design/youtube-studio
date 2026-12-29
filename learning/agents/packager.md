@@ -3,3 +3,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i262 PL155 -> Realistic AI scenes without the altered-content label -> no check yet
 - i604 NEW -> package_check warns when one half of an A/B pair has a dollar figure and... -> no check yet
 - i611 NEW -> NEW: publish_prep.py should read `ai_disclosure` and print the realistic-pictures wording, without "copies no real... -> no check yet
+- i637 NEW -> NEW: package_check.py should fail when the photo credits in the description differ from the... -> no check yet

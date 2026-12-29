@@ -86,7 +86,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] P28, P29 -> each picture shows its phrase, once, archive first (pictures review) (no check)
 - [ ] P30 -> scene plan before any build, headline and tied text, soft transitions (no check)
 - [ ] P31 -> every made picture with a hand, paper, tool or vehicle looked at full size (no check)
-- [ ] P32 -> no ILLUSTRATION label on pictures; the last picture carries one line and holds 8 s (no check)
+- [ ] P32 -> no ILLUSTRATION label on pictures; the last picture carries one line and holds 8 s (scene_plan)
 - [ ] P28-P30 -> Albert sees about one minute of a NEW look before the whole video is built (no check)
 - [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
 - [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
@@ -120,7 +120,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 
 ## 7. Voice (gate 8)
 - [ ] V15, V16, V17 -> varied pitch, pace and tone; close and clear, no processing of the take; no breath before a word (measured, then his ear)
-- [ ] V18 -> no scrap of voice at the start or at any join; measured on the sound, not the transcript (no check)
+- [ ] V18 -> no scrap of voice at the start or at any join; measured on the sound, not the transcript (test_pipeline_scrap_check)
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
 - [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
 - [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)

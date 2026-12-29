@@ -202,6 +202,7 @@ GEOMETRY = ('x', 'y', 'w', 'h', 'r', 'box', 't0', 't1', 'size', 'vsize', 'lsize'
 # the places in a row of items/parts/pins/lines that are a number to scale, a delay, a colour or a state: (element kind or panel mode, list) -> indexes
 ROW_DATA = {('gchart', 'items'): (1, 3, 4), ('gline', 'items'): (2, 3), ('gsum', 'items'): (2, 3, 5), ('gsplit', 'parts'): (0, 2, 3),
             ('grings', 'items'): (0, 3, 4), ('gwho', 'items'): (2, 3, 4, 5), ('glist', 'items'): (2,), ('gmap', 'pins'): (0, 1, 4, 5, 6), ('gdoc', 'lines'): (1,),
+            ('say', 'words'): (1,),      # a founder's quote drawn word by word: [word, start in seconds]
             ('bars', 'items'): (1, 3, 4), ('line', 'items'): (2,), ('sum', 'items'): (2,)}
 
 
@@ -281,10 +282,12 @@ def page_faults(video, notes=None):
     pages = built_pages(video)
     if not pages: return ['no built page to compare with visuals/SCENES.yaml (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round> builds it)'], 0
     beats = {str(b.get('id')): b for _, bs, _ in pages for b in bs}
-    takeaway, rows = _takeaway(video), _source_rows(video); no_line, no_credit, split_bars = [], [], []
+    takeaway, rows = _takeaway(video), _source_rows(video); no_line, no_credit, split_bars, unlabelled = [], [], [], []
     splits = _graphics_file(video).get('split') or {}
+    import yaml
+    end = str(((yaml.safe_load((pathlib.Path(video) / FILE).read_text()) or {}).get('end') or {}).get('line') or '')      # the line on the last picture
     # the plan's files: the scene file, the builder's graphics file, and the section names of the narration (the chapter kicker)
-    held = _tokens(scenes(video)) | _tokens(_graphics_file(video)) | _tokens([r.get('sec') for r in lines(video)])
+    held = _tokens(scenes(video)) | _tokens(end) | _tokens(_graphics_file(video)) | _tokens([r.get('sec') for r in lines(video)])
     per = {}
     for sc, i, pic, extra in pictures(video): per.setdefault(str(sc.get('scene')), []).append((f'{sc.get("scene")}.{i}', sc, pic, extra))
     fails, missing, ids = [], [], set()
@@ -315,11 +318,17 @@ def page_faults(video, notes=None):
             if full and absent and credit.startswith('Photo: NASA'):
                 if 'NASA' in str((rows.get(stem) or {}).get('credit_line') or ''): no_credit.append(key)
                 else: fails.append(f'{key}: no on-screen credit on this full-frame graphic (blurred photo), so {stem} needs its NASA credit_line in visuals/sources.yaml for the description, and has none')
+            elif credit == 'ILLUSTRATION' and absent: unlabelled.append(key)      # P32 (Albert, 28 Dec 2026): not on each picture; one line at the end says it for all
             else: want |= _tokens(credit)
             lost = want - here - _tokens(str(sc.get('headline') or ''))
             if n == 0: lost |= _tokens(str(sc.get('headline') or '')) - whole
             if n == len(items) - 1: lost |= _tokens(str(sc.get('source_line') or '')) - here
             if lost: fails.append(f'{key}: words of the plan that the built page does not show: {", ".join(sorted(lost)[:6])}')
+    if unlabelled:
+        last = max((b for _, bs, m in pages if m.get('mode') != 'hook' for b in bs), key=lambda b: float(b.get('t0') or 0), default={})
+        if 'illustration' not in _tokens(end) | {t.rstrip('s') for t in _tokens(end)} or _tokens(end) - _tokens(last.get('add')):
+            fails.append(f'{len(unlabelled)} made pictures carry no ILLUSTRATION credit and the last picture draws no line that says so (SCENES.yaml `end: line`; P32)')
+        elif notes is not None: notes.append(f'{len(unlabelled)} made pictures without a label: the line at the end says it for all (P32)')
     if missing: fails.insert(0, f'{len(missing)} of {len(ids)} pictures of the plan are on no built page, e.g. {", ".join(missing[:5])}')
     for key, b in beats.items():
         alien = _tokens([drawn_texts(el) for el in b.get('add', [])]) - held

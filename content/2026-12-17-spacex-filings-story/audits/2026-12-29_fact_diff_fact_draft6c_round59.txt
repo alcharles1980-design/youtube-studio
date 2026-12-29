@@ -1,0 +1,42 @@
+(compared with the script as the previous review (content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_review_draft6b.md) saw it)
+# Fact diff: /home/claude/youtube-studio-spacex-v6/content/2026-12-17-spacex-filings-story/audits/_launch/old_script_7c1ab5de26.md -> /home/claude/youtube-studio-spacex-v6/content/2026-12-17-spacex-filings-story/script.md
+
+1 fact mentions gone, 2 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **quote** `We won't take SpaceX public for quite a long time`: In that same Seattle talk of 2015, Musk had also said, "We won't take SpaceX public for quite a long time", and not before regular flights to Mars.
+
+## New (in the new version, not the old)
+- **number** `2014`: Another failure, he told the American network CBS in 2014, "would have been absolutely game over".
+- **quote** `for quite a long time`: In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public "for quite a long time", and not before regular flights to Mars.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "American rockets cost too much, he later said, and he went to Russia to try to buy old missiles." <- c228 (CBS News, Sunday Morning, extended transcript of Jeffrey Kluger's interview with Elon Mu
+- added:   - "American rockets cost too much, he later said, and he went to Russia to try to buy old missiles." <- c228 (CBS News, Sunday Morning, extended transcript of Jeffrey Kluger's interview with Elon Mu
+- added:   - "Another failure, he told the American network CBS in 2014, "would have been absolutely game over"." <- c207 (CBS News, 60 Minutes, "Fast Cars and Rocket Ships" (Scott Pelley), aired 30 Mar 2014, 
+- removed:   - "Another failure, he told the American network CBS six years later, "would have been absolutely game over"." <- c207 (CBS News, 60 Minutes, "Fast Cars and Rocket Ships" (Scott Pelley), aired 30 Ma
+- removed:   - "But the bang was a sonic boom, and the rocket was still standing." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's first rocket landing", transcript of h: "I actually thought at firs
+- added:   - "But the bang was a sonic boom, and the rocket was still standing." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's first rocket landing", transcript of h: "I actually thought at firs
+- added:   - "In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public "for quite a long time", and not before regular flights to Mars." <- c211 (GeekWire, transcript of Elon Musk'
+- removed:   - "In that same Seattle talk of 2015, Musk had also said, "We won't take SpaceX public for quite a long time", and not before regular flights to Mars." <- c211 (GeekWire, transcript of Elon Musk's t
+- removed:   - "Musk had run outside to watch." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's first rocket landing", transcript of h: "I actually thought at first that it had exploded")
+- added:   - "Musk had run outside to watch." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's first rocket landing", transcript of h: "I actually thought at first that it had exploded"); also in r
+- removed:   - "Musk said he felt much more relief than joy when, on 28 September 2008, Falcon 1 reached orbit." <- c06 (NASA, "Commercial Orbital Transportation Services - A New Era in Spaceflight", NASA/SP-201
+- added:   - "Musk said he felt much more relief than joy when, on 28 September 2008, Falcon 1 reached orbit." <- c06 (NASA, "Commercial Orbital Transportation Services - A New Era in Spaceflight", NASA/SP-201
+- removed:   - "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars." <- c228 (CBS News, Sunday Morning, extended transcript of Jeffrey Kluger's interview with Elon Musk: "So in 2001 an
+- added:   - "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars." <- c228 (CBS News, Sunday Morning, extended transcript of Jeffrey Kluger's interview with Elon Musk: "So in 2001 an
+- added:   - "The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX." <- c29 (SpaceX 424B4, Prospectus Summary: "generated revenue of $11,387 million, income from operat
+- removed:   - "The satellites that were meant to help pay for Mars could now pay for the rest of SpaceX." <- c216 (GeekWire, transcript of Elon Musk's talk in Seattle on 16 Jan 2015, made from an audience : "Th
+- removed:   - "Then, in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower." <- c236 (SpacePolicyOnline.com, "Starship Demonstrates Full Reusability on Flight 16", 2
+- added:   - "Then, in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower." <- c236 (SpacePolicyOnline.com, "Starship Demonstrates Full Reusability on Flight 16", 2
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "Musk had run outside to watch." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's fi`
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "He told reporters he had "thought at first that it had exploded"." <- c213 (Spaceflight Now, "Q`
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "But the bang was a sonic boom, and the rocket was still standing." <- c213 (Spaceflight Now, "Q`
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

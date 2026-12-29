@@ -1,0 +1,5 @@
+Deseret News, Art Raymond, "SpaceX rocks public market debut", 12 Jun 2026, quoting Elon Musk at the opening-bell event at Starbase, Texas
+URL: https://www.deseret.com/business/2026/06/12/spacex-ipo-elon-musk-stock-market-debut-nasdaq-exchange-xai-tesla-star-trek-science-fiction-future/
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+Musk joined SpaceX employees in Texas for a remote ceremonial ringing of the opening bell at the Nasdaq Exchange as company president and chief operating officer Gwynne Shotwell rang the actual bell in New York marking the start of trading Friday morning. “It is certainly hard to believe that a little company that started in a warehouse in El Segundo is now going public with the largest IPO ever,” Musk said. Musk said he had little faith in the business prospects of SpaceX in its early days. He said he told people at the time that the company was likely to fail and gave it “less than a 10% chance of succeeding at all.”

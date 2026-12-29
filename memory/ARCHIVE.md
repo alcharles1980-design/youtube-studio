@@ -273,3 +273,9 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-23 · after any merge of main, check memory/MEMORY.md for dated lines also in ARCHIVE.md or listed twice (merge=union); a check for this belongs in check_repo _(ops/cloud-tail, claude-opus-5-5)_
 - 2026-12-23 · ops/fix_rounds.csv is not merge=union, so every merge of main that brings a review row conflicts there; rebuild it as main's rows then the branch's _(ops/memory-union, claude-opus-5-5)_
 - 2026-12-23 · a test suite at push time on a small shared machine multiplies with every parallel builder: gates belong on GitHub, not on the workspace _(ops/failure-ladder, claude-sonnet-5-6)_
+- 2026-12-23 · before launching parallel builders, name every shared resource they contend for and fix it first (docs/PARALLEL_PREFLIGHT.md) _(ops/failure-ladder, claude-sonnet-5-6)_
+- 2026-12-23 · a move-it-to-the-cloud plan lists EVERY step with where it runs and a written reason for each one left local, so nothing is missed until the owner asks _(ops/failure-ladder, claude-sonnet-5-6)_
+- 2026-12-23 · the old plan capped builders at three instead of removing the cause: remove the cause _(ops/failure-ladder, claude-sonnet-5-6)_
+- 2026-12-23 · check a claim against the code before telling builders (the main chat said GitHub tests every push; it tests only open change requests) _(ops/failure-ladder, claude-sonnet-5-6)_
+- 2026-12-23 · never write a bare rule id in a test comment: rules.py attaches the file to that rule _(ops/failure-ladder, claude-sonnet-5-6)_
+- 2026-12-23 · A bare rule id in a test comment (a review name followed by the id of a content flaw) made scripts/rules.py attach the test to that rule: stale rules view, GitHub red. Name findings in words in tests. _(ops/ci-apt-cache, unknown)_

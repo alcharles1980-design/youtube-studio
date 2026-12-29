@@ -18,7 +18,12 @@ norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 lines = json.load(open(video / 'voice/lines.json'))
 W = json.load(open(video / 'voice/narration_words.json')); W = W['words'] if isinstance(W, dict) else W
-SCENES = yaml.safe_load(open(video / 'visuals/SCENES.yaml'))['scenes']
+DOC = yaml.safe_load(open(video / 'visuals/SCENES.yaml'))
+SCENES = DOC['scenes']
+# the end of the video (SCENES.yaml `end:`): the last picture holds tail_s seconds after the last word for YouTube's end screen,
+# clear of every overlay but one quiet line. 0 (the default) = no tail. The render pads the sound with silence by itself.
+ENDING = DOC.get('end') or {}
+ILLUSTRATION_LABEL = False      # Albert, 28 Dec 2026: no ILLUSTRATION chip on the pictures; the credit stays in SCENES.yaml
 GRAPH = yaml.safe_load(open(HERE / 'graphics.yaml'))
 with wave.open(str(video / 'voice/hook_mix.wav')) as w: HOOK_END = w.getnframes() / w.getframerate()
 with wave.open(str(video / 'voice/body.wav')) as w: END = HOOK_END + w.getnframes() / w.getframerate()
@@ -104,6 +109,15 @@ EARLY = 0.3                                                             # second
 def word_at(sh, phrase):
     """Video-clock time the phrase is said, looked for from just before the picture's own first word; None when not found."""
     return find(sh['p'], phrase, max(0, sh['k'] - 3))[0] if phrase else None
+QUOTE_AFTER = 1.7        # seconds from the start of a quotation's last word to the next picture (at least 1.2 s after the word ends)
+QUOTE_HOLD = 1.3                                                        # seconds a quotation stays after its last word begins
+def quote_times(sh):
+    """Video-clock start of every word of the picture's quotation, as the voice says it; [] when the words are not found."""
+    quote = sh['pic']['text']['words'].strip('"')
+    t, k = find(sh['p'], quote, max(0, sh['k'] - 3))
+    ix = IDX[sh['p']]
+    if t is None or k + len(quote.split()) > len(ix): return []
+    return [tm[i][0] if i in tm else t for i in ix[k:k + len(quote.split())]]
 def need(sh):
     pic, key = sh['pic'], f"{sh['sc']['scene']}.{sh['pi']}"
     if full(pic):
@@ -115,6 +129,9 @@ def need(sh):
         # wait for the words only as far as the plan leaves room before the next picture: pushing it would take it off its own words
         sh['base'] = max(MIN, lead(sh) + build + hold(kind) + 0.03)
         return max(sh['base'], min(late + hold(kind) + 0.03, sh['room'] + WAIT))
+    if pic['text'].get('who'):          # a spoken quotation: its picture stays until the last quoted word has been said, and a little longer
+        times = quote_times(sh)
+        return max(MIN, times[-1] - sh['t'] + QUOTE_HOLD) if times else MIN
     a = 0
     g = GRAPH.get(key)
     if g: a = panel_anim(g['mode'], len(g.get('items', [1])))
@@ -176,11 +193,26 @@ for _ in range(900):                       # wait for every word, then take back
         near = (before or after) if shots[j]['t'] >= ideal[j] - 0.05 else (after or before)
         if near: M[near[0]] -= min(0.25, extra(near[0])); cut = True
     if not cut: break
+for i, x in enumerate(shots):              # a quotation stands whole after its last word: the next picture (and any it crowds) starts later
+    times = quote_times(x) if x['pic']['text'].get('who') else []
+    if not times or i + 1 >= len(shots): continue
+    t_, j, moved = times[-1] + QUOTE_AFTER, i + 1, {}
+    while j < len(shots) and shots[j]['t'] < t_ - 0.001:        # each crowded picture keeps the length it needs (M: a chart stays whole)
+        moved[j] = t_; t_, j = t_ + M[j], j + 1
+    if t_ <= END + 0.001:
+        for k, at_ in moved.items(): shots[k]['t'] = at_
 ends = lambda i: shots[i + 1]['t'] if i + 1 < len(shots) else END
 for i, x in enumerate(shots): x['end'] = ends(i)
 
 lo, hi, T0 = {'body': (4, 61, HOOK_END), 'hook': (0, 3, 0.0), 'all': (0, 61, 0.0)}[mode]
 TOTAL = (HOOK_END if mode == 'hook' else END) - T0
+TAIL = 0.0 if mode == 'hook' else float(ENDING.get('tail_s') or 0)
+if TAIL < 0 or TAIL > 20: sys.exit(f'V5 BUILD FAIL: end.tail_s is {TAIL:g}; it must be 0 to 20 seconds')       # YouTube's end screen lasts at most 20 s
+VOICE_TOTAL = TOTAL
+LINGER = 1.5                    # the last words on screen stay this long into the tail, so the closing question can be read
+if TAIL:
+    if full(shots[-1]['pic']): sys.exit('V5 BUILD FAIL: end.tail_s is set but the last picture is a full-frame graphic; the end screen needs a photo')
+    TOTAL += TAIL; shots[-1]['end'] += TAIL
 use = [i for i, s in enumerate(shots) if lo <= s['p'] <= hi]
 
 # ---------- 3. elements ----------
@@ -372,6 +404,12 @@ for j, i in enumerate(use):
     scr = GRAPH.get('screens', {}).get(stem)
     if scr and not isfull: shot['screen'] = [dict({k_: (esc(v_) if k_ in ('t', 's') else v_) for k_, v_ in d.items() if k_ != 'key'}, **({'mask': screen_mask(picfile(pic['file']), d['box'])} if d.get('key') else {})) for d in scr]
     el = text_el(s, pic)
+    if pic['text'].get('who'):
+        tx, times = pic['text'], quote_times(s)
+        if not times: sys.exit(f'V5 BUILD FAIL: {key} shows a quotation whose words are not spoken in its paragraph: {tx["words"]}')
+        start = t + min(lead(s), 0.3)
+        el = dict(k='say', design=tx.get('design', 'lower'), side='right' if 'right' in tx['place'] else 'left', who=esc(tx['who']), when=esc(tx['when']), where=esc(tx['where']),
+                  words=[[esc(w), round(max(0.0, at_ - T0 - start - EARLY), 3)] for w, at_ in zip(tx['words'].strip('"').split(), times)], quote_start=round(start, 3))
     if isfull:      # the plan's words are the graphic's takeaway line, under the graphic
         n_ = len(pic['text']['words'])
         el = dict(k='tag', t=esc(pic['text']['words']), size=58 if n_ <= 48 else 48, c='yellow' if pic['text']['type'] in ('figure', 'sum', 'date') else 'cyan', center=True, y=912, w=1700)
@@ -385,6 +423,7 @@ for j, i in enumerate(use):
     at, _ = find(s['p'], pic['text']['arrives_on'], max(0, s['k'] - 3))
     at = (at - T0 - 0.05) if at is not None else t + 0.4
     el['t0'] = round(min(max(at, t + 0.3), max(t + 0.3, end - 1.6)), 3); el['t1'] = round(end - 0.02, 3)
+    if el['k'] == 'say': el['t0'] = el.pop('quote_start')              # the card with name, date and setting is up at once; the words light as they are said
     if has_kick and el.get('y', 999) < 300: el['y'] += 60
     point = None if isfull or side else GRAPH.get('points', {}).get(stem)
     px = py = None
@@ -423,17 +462,25 @@ for j, i in enumerate(use):
         else: hold_panel(ge)
         add.append(ge)
     if not pic.get('credit'): sys.exit(f'V5 BUILD FAIL: {key} has no credit')
-    if not (isfull and pic['credit'].startswith('Photo: NASA')): add.append(dict(k='src', cr=1, t=esc(pic['credit']), top=True, t0=round(t + 0.2, 3), t1=round(end - 0.02, 3)))
+    hidden = pic['credit'] == 'ILLUSTRATION' and not ILLUSTRATION_LABEL
+    if not (hidden or (isfull and pic['credit'].startswith('Photo: NASA'))): add.append(dict(k='src', cr=1, t=esc(pic['credit']), top=True, t0=round(t + 0.2, 3), t1=round(end - 0.02, 3)))
     bottom_right = pic['text']['place'] in ('bottom right', 'lower band, full width')
     if sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
         add.append(dict(k='src', t=esc(sc['source_line']), left=bottom_right, t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
+    said = min(end, VOICE_TOTAL)               # where the speech over this picture stops (the last picture runs on through the tail)
     # a long picture gets a second framing, pushed in on the thing it is about
-    if end - t > 5.5 and not isfull and not side:
-        mid = t + (end - t) * 0.55
+    if said - t > 5.5 and not isfull and not side:
+        mid = t + (said - t) * 0.55
         two = dict(shot, t0=round(mid, 3), tr='dis', z=1.18)
         if px is not None: two['fx'], two['fy'] = round(px / 19.2, 1), round(py / 10.8, 1)
         add.insert(1, two)
     BEATS.append(dict(t0=round(t, 3), dur=round(end - t, 3), para=paras_in.index(s['p']), add=add, id=key))
+
+if TAIL:          # every overlay leaves just after the last word, then the frame is clear for the end screen but for one quiet line
+    gone = VOICE_TOTAL + LINGER
+    for o in (o for b in BEATS for o in b['add']):
+        if o.get('t1', 0) > gone: o['t1'] = round(gone, 3)
+    if ENDING.get('line'): BEATS[-1]['add'].append(dict(k='src', left=True, size=30, t=esc(ENDING['line']), t0=round(gone, 3), t1=round(TOTAL + 1.0, 3)))    # past the end: no fade-out on the last frame
 
 if UNSPOKEN: sys.exit('V5 BUILD FAIL: a label whose own noun is not spoken while its picture shows: ' + '; '.join(UNSPOKEN))
 bare = title_only(BUILDUP)
