@@ -1259,7 +1259,7 @@ scenes:
   source_line: CBS 60 Minutes, 30 Mar 2014.
   pictures:
   - file: visuals/backgrounds/v6_p17_desk.jpg
-    from_words: called with
+    from_words: when NASA called
     seconds: 6.9
     text:
       type: quote
@@ -1459,31 +1459,20 @@ scenes:
   dur: 10.0
   source_line: SpaceX 424B4 (11 Jun 2026), Prospectus Summary; NASA OIG IG-16-025.
   pictures:
-  - file: visuals/archive/nasa_ksc_20240928_ph_kls03_0150.jpg
+  - file: visuals/archive/nasa_ksc_2012_2943.jpg
     from_words: SpaceX did
-    seconds: 3.9
+    seconds: 5.5
     text:
       type: quote
       words: 'SpaceX: "many deemed impossible"'
       arrives_on: deemed impossible
       at_about_s: 302.8
       place: bottom left
-    credit: 'Photo: NASA, a later Falcon 9 landing, September 2024'
-    layout: photo
-  - file: visuals/archive/nasa_ksc_2012_2943.jpg
-    from_words: It launched
-    seconds: 2.6
-    text:
-      type: date
-      words: Into space
-      arrives_on: to space
-      at_about_s: 306.7
-      place: right third
     credit: 'Photo: NASA, a Falcon 9 launch in May 2012'
     layout: photo
   - file: visuals/archive/nasa_ksc_20240928_ph_kls03_0159.jpg
     from_words: and landed its
-    seconds: 3.5
+    seconds: 4.5
     text:
       type: label
       words: First stage landing
@@ -1808,7 +1797,7 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5t_p24b.jpg
     from_words: Besides homes, it
-    seconds: 1.8
+    seconds: 2.7
     text:
       type: label
       words: Homes
@@ -1817,26 +1806,12 @@ scenes:
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v5s_p24_01.jpg
-    from_words: to airlines, shipping
-    seconds: 1.8
-    text:
-      type: label
-      words: Airlines
-      arrives_on: airlines
-      at_about_s: 383.0
-      place: bottom left
-      arrow_to_xy:
-      - 0.45
-      - 0.43
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/backgrounds/v5_p24_05.jpg
     from_words: shipping firms, other
-    seconds: 2.5
+    seconds: 3.3
     text:
       type: label
-      words: Shipping firms, businesses, governments
+      words: Airlines, shipping, businesses, governments
       arrives_on: shipping firms
       at_about_s: 386.3
       place: top right
@@ -2272,7 +2247,7 @@ scenes:
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p31_04.jpg
-    from_words: an artificial intelligence
+    from_words: SpaceX had bought
     seconds: 2.6
     text:
       type: label
@@ -2356,18 +2331,29 @@ scenes:
   pictures:
   - file: visuals/archive/nasa_nhq202212160007.jpg
     from_words: On that count,
-    seconds: 6.5
+    seconds: 2.6
+    text:
+      type: key phrase
+      words: By our arithmetic
+      arrives_on: our arithmetic
+      at_about_s: 504.0
+      place: bottom left
+    credit: 'Photo: NASA, December 2022'
+    layout: photo
+  - file: visuals/backgrounds/v5p_p33_01.jpg
+    from_words: SpaceX's sales grew
+    seconds: 4.3
     text:
       type: figure
       words: About 34 percent a year, our arithmetic
       arrives_on: 34 percent
       at_about_s: 504.0
       place: bottom left
-    credit: 'Photo: NASA, December 2022'
+    credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p08_03.jpg
     from_words: You might take
-    seconds: 2.9
+    seconds: 2.5
     text:
       type: key phrase
       words: A healthy company?
@@ -2387,23 +2373,12 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5q_p33_c03.jpg
     from_words: But in 2025,
-    seconds: 1.6
+    seconds: 4.2
     text:
       type: date
       words: '2025: costs above sales'
       arrives_on: '2025'
       at_about_s: 509.7
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
-  - file: visuals/backgrounds/v5_p16_03.jpg
-    from_words: business cost more
-    seconds: 2.6
-    text:
-      type: key phrase
-      words: Running the business
-      arrives_on: running
-      at_about_s: 510.9
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -2948,7 +2923,7 @@ scenes:
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p37_07.jpg
-    from_words: cash and the
+    from_words: most of it
     seconds: 2.6
     text:
       type: label
@@ -3837,7 +3812,7 @@ scenes:
   pictures:
   - file: visuals/archive/nasa_art002e009282.jpg
     from_words: One of the
-    seconds: 2.5
+    seconds: 4.3
     text:
       type: label
       words: Cargo to the Moon
@@ -3848,17 +3823,6 @@ scenes:
       - 0.5
       - 0.45
     credit: 'Photo: NASA, April 2026'
-    layout: photo
-  - file: visuals/archive/nasa_acd25_0156_026.jpg
-    from_words: on the Moon
-    seconds: 1.8
-    text:
-      type: name
-      words: Starship (model)
-      arrives_on: Starship
-      at_about_s: 782.8
-      place: bottom left
-    credit: 'Photo: NASA, July 2025, wind-tunnel model'
     layout: photo
   link_to_next: the rocket for it
 - paragraph: 47
@@ -3911,20 +3875,9 @@ scenes:
   dur: 4.7
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026).
   pictures:
-  - file: visuals/backgrounds/v5w_p47h.jpg
-    from_words: SpaceX says it
-    seconds: 2.4
-    text:
-      type: key phrase
-      words: New generation of Starlink satellites
-      arrives_on: also
-      at_about_s: 794.2
-      place: bottom right
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/archive/nasa_acd25_0156_012.jpg
     from_words: first mission to
-    seconds: 2.4
+    seconds: 4.7
     text:
       type: key phrase
       words: 'SpaceX: first mission to bring in revenue'

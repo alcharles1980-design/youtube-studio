@@ -7,7 +7,7 @@ p08.1.0: {mode: line, title: "FALCON 1", items: [["March 2006", "first flight fa
 p09.1.1: {mode: sum, title: "18 AUGUST 2006", items: [["NASA", "agreement", cyan], ["&#8594;", "", yellow], ["$278m", "to SpaceX, in steps", yellow]]}
 p13.1.2: {mode: line, title: "FALCON 1", items: [["March 2006", "failed", x], ["March 2007", "about 300 km, no orbit", x], ["August 2008", "failed", x]]}
 p14.2.0: {mode: line, title: "FALCON 1", items: [["2006", "failed", x], ["2007", "failed", x], ["2008", "failed", x], ["28 Sept 2008", "orbit", ok]]}
-p20.1.2: {mode: line, title: "SPACEX, STEP BY STEP", items: [["2008", "Falcon 1 in orbit", ""], ["2012", "Dragon at the station", ""], ["December 2015", "first stage landed", "on"]]}
+p20.1.1: {mode: line, title: "SPACEX, STEP BY STEP", items: [["2008", "Falcon 1 in orbit", ""], ["2012", "Dragon at the station", ""], ["December 2015", "first stage landed", "on"]]}
 p21.2.1: {mode: sum, items: [["34", "reflights, one booster", yellow]], w: 520}
 p22.2.0: {mode: line, title: "STARLINK", items: [["2019", "first satellites", "on"], ["2020", "service on", ""]]}
 p23.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", ""], ["2020", "service on", ""], ["By 2022", "largest in low orbit, SpaceX says", "on"]]}
@@ -15,7 +15,7 @@ p27.1.1: {mode: share, title: "SENT TO ORBIT, SPACEX SAYS", share: 0.8, big: "80
 p28.2.1: {mode: bars, title: "2025", items: [["Starship research", 3.0, "$3bn", orange], ["All rocket sales", 4.1, "$4.1bn", cyan]]}
 p29.2.1: {mode: bars, title: "2025, FROM OPERATIONS", items: [["Starlink", 4.4, "+$4.4bn", lime], ["Rockets", -0.657, "-$657m", red]]}
 p31.1.0: {mode: line, items: [["2 February 2026", "SpaceX buys xAI", "on"], ["June 2026", "prospectus", ""]]}
-p33.1.0: {mode: bars, title: "SALES A YEAR", items: [["2023", 10.4, "$10.4bn", cyan], ["2024", 14.0, "$14.0bn", cyan], ["2025", 18.7, "$18.7bn", yellow]], 'on': by our arithmetic, ons: [arithmetic, "SpaceX's", grew]}
+p33.1.1: {mode: bars, title: "SALES A YEAR", items: [["2023", 10.4, "$10.4bn", cyan], ["2024", 14.0, "$14.0bn", cyan], ["2025", 18.7, "$18.7bn", yellow]], 'on': by our arithmetic, ons: [arithmetic, "SpaceX's", grew]}
 p37.3.1: {mode: bars, title: "THE PILE, END OF JUNE 2026", items: [["Cash", 93.5, "$93.5bn", yellow], ["Lent to governments", 6.5, "$6.5bn", cyan]]}
 p39.3.1: {mode: sum, items: [["$1.25bn", "a month", white], ["&#215; 12", "months", white], ["= $15bn", "a year, if it runs", yellow]]}
 p46.2.2: {mode: share, title: "THE BACKLOG, SPACEX EXPECTS", share: 0.667, big: "2/3", sub: "about, as sales within a year", col: yellow}
