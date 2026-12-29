@@ -131,12 +131,34 @@ def test_reports_of_an_older_commit_are_not_placed():
     assert not list(v.glob('audits/*_listen_body.md')) and 'listen_body: NOT RUN' in next(v.glob('audits/*_listen_cloud.md')).read_text()
 
 
+def test_listing_the_film_or_changing_a_gate_does_not_refuse_the_reports():
+    d = tmp(); v = film(d / 'r'); head = committed(d / 'r'); m = json.loads((v / 'media.json').read_text())
+    m['files']['renders/full.mp4'] = {'sha256': 'f' * 64}; (v / 'media.json').write_text(json.dumps(m)); (v / 'status.md').write_text('x')
+    assert cloud_checks.changed_since(d / 'r', head, v) is None
+    m['files']['voice/v6/final/body.wav'] = {'sha256': 'f' * 64}; (v / 'media.json').write_text(json.dumps(m))
+    assert 'media.json' in cloud_checks.changed_since(d / 'r', head, v)
+
+
 def test_only_the_newest_jobs_reports_are_placed():
     import types
     got = []; old = cloud_checks.place_listen; cloud_checks.place_listen = lambda res, folder: got.append(res['tag'])
     try: cloud_checks.listen_report('s', 'c', {'c': types.SimpleNamespace(jobs=[types.SimpleNamespace(res=dict(tag=t)) for t in ('older', 'newer')])})
     finally: cloud_checks.place_listen = old
     assert got == ['newer'], got
+
+
+def test_a_narration_that_must_be_fetched_is_the_recorded_cut_not_the_plain_old_file():
+    """29 Dec 2026: with no sound on the disk, the MONOTONY stage fetched the hub's plain voice/body.wav (969 s, an older cut) for a v6 film of 992 s"""
+    import types, voice_check
+    d = tmp(); v = film(d / 'r'); (v / 'voice/body.wav').unlink(); asked = []
+    def get(repo, path, **kw):
+        asked.append(path); f = d / 'dl.wav'; f.write_bytes(b'body.wav' if '/v6/' in path else b'old'); return str(f)
+    fake = types.ModuleType('huggingface_hub'); fake.hf_hub_download = get; old = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    try: voice_check.pick_narration(v, d / 'work', 'body')
+    finally:
+        if old: sys.modules['huggingface_hub'] = old
+        else: sys.modules.pop('huggingface_hub', None)
+    assert asked == ['x/voice/v6/final/body.wav'], asked
 
 
 def test_the_command_expects_every_check():

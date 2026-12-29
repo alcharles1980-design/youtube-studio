@@ -78,8 +78,15 @@ def pick_narration(video, work=None, part='hook', download=True):
     m = json.load(open(mj)); folder = media_folder(mj)
     try: from huggingface_hub import hf_hub_download     # needed only to fetch a narration that is not on disk
     except ImportError: raise SystemExit('VOICE CHECK: the narration is not on disk and huggingface_hub is not installed (pip install huggingface_hub) to fetch it')
-    for n in names:
-        try: return pathlib.Path(hf_hub_download(m['repo_id'], folder + 'voice/' + n, repo_type='dataset', local_dir=(work or video) / 'hf'))
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'imagery'))
+    import media_sync
+    files = m.get('files') or {}
+    for n in names:      # the newest RECORDED cut (voice/v<N>/final/<n>, checked by its sha256): the hub's plain voice/<n> may be an older one (29 Dec 2026, v6)
+        key = media_sync.newest_voice(files, n); want = (files.get(key) or {}).get('sha256') if isinstance(files.get(key), dict) else None
+        try:
+            got = pathlib.Path(hf_hub_download(m['repo_id'], folder + key, repo_type='dataset', local_dir=(work or video) / 'hf'))
+            if want and sha256(got) != want: raise SystemExit(f'VOICE CHECK: {key} on the hub is not the file media.json records')
+            return got
         except Exception as e:
             last = e
     raise SystemExit(f'VOICE CHECK: no {part} narration on disk or on Hugging Face ({type(last).__name__}): run the voice step or fetch it')

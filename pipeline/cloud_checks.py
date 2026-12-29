@@ -729,12 +729,18 @@ def place_listen(res, folder, root=None):
     return placed
 
 
+LISTEN_CODE = ('pipeline/qa/listen_all.py', 'pipeline/qa/listen_check.py', 'pipeline/qa/quote_join_check.py', 'pipeline/qa/monotony_gate.py', 'pipeline/qa/monotony.json',
+               'pipeline/voice/scrap_check.py', 'pipeline/voice/spoken_forms.py', 'pipeline/voice/known_names.txt', 'pipeline/voice/directed.py', '.claude/skills/capital-unwrapped-brand/scripts/say.py')
+
+
 def changed_since(root, commit, video):
-    """-> why the reports of this commit are not of this checkout, else None: the narration's files or the programs that judge them differ now"""
+    """-> why the reports of this commit are not of this checkout, else None: the narration's files (media.json by its voice rows) or the programs that judge them differ now"""
     rel = video.relative_to(root).as_posix()
-    r = packs.git(root, 'diff', '--name-only', commit, '--', f'{rel}/voice', f'{rel}/media.json', 'pipeline/qa', 'pipeline/voice')
+    r = packs.git(root, 'diff', '--name-only', commit, '--', f'{rel}/voice', *LISTEN_CODE)
     if r.returncode: return f'this checkout cannot compare itself with commit {commit[:12]}'
     names = r.stdout.split()
+    was = packs.git(root, 'show', f'{commit}:{rel}/media.json'); mj = video / 'media.json'
+    if packs.voice_rows(was.stdout if was.returncode == 0 else None) != packs.voice_rows(mj.read_text() if mj.is_file() else None): names.append(f'{rel}/media.json (its voice rows)')
     return f'commit {commit[:12]} was judged and {len(names)} file(s) differ now, e.g. {names[0]}' if names else None
 
 
