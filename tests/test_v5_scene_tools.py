@@ -177,6 +177,18 @@ with tempfile.TemporaryDirectory() as tmp:
                        ('a picture missing', lambda B: B.pop()), ('a picture too many', lambda B: B.append(dict(B[0], id='p09.9.0'))), ('no credit', lambda B: B[0]['add'].pop(3))):
         build(b, edit); got = film(b)
         check(f'v5: a built page with {what} fails', any(l == 'FAIL' and m.startswith('SCENE-PAGE') for l, m in got), got)
+    plain = (b / 'visuals/SCENES.yaml').read_text()      # P32 (Albert, 28 Dec 2026): no ILLUSTRATION label on each picture, one line on the last one
+    def unlabel(B):
+        for x in B: x['add'] = [o for o in x['add'] if o.get('t') != 'ILLUSTRATION']
+    def with_line(B): unlabel(B); B[-1]['add'].append({'k': 'src', 't': 'Most pictures are illustrations made with AI.'})
+    build(b, unlabel); got = film(b)
+    check('v6: no label on the pictures and no line at the end fails', any(l == 'FAIL' and 'no line that says so' in m for l, m in got), got)
+    (b / 'visuals/SCENES.yaml').write_text('end: {tail_s: 8, line: "Most pictures are illustrations made with AI."}\n' + plain)
+    build(b, unlabel); got = film(b)
+    check('v6: a line in the plan that the last picture does not draw fails', any(l == 'FAIL' and 'no line that says so' in m for l, m in got), got)
+    build(b, with_line); got = film(b)
+    check('v6: no label on the pictures and the line drawn at the end passes', not any(l == 'FAIL' and m.startswith('SCENE-PAGE') for l, m in got), got)
+    (b / 'visuals/SCENES.yaml').write_text(plain)
     build(b); (b / 'visuals/spec.py').write_text('SPEC = []\n'); got = film(b)
     check('v5: a stub scene file beside a film built from spec.py fails', any(l == 'FAIL' and 'names no BUILDER' in m for l, m in got), got)
     (b / 'visuals/SCENES.yaml').write_text((b / 'visuals/SCENES.yaml').read_text().replace('words: "Today"', 'words: "TBD"'))
