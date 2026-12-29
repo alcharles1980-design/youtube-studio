@@ -51,6 +51,8 @@ else:
         try: reg.for_(*bad); fails.append(f'for{bad} did not refuse')
         except KeyError: pass
     ok(reg.find('PL110')[0]['id'] == 'PL110', 'find by exact id')
+    for engine in ('python', None): ok([c[0] for c in kb.past_problems(ROOT, 'hugging face credit ran out', engine=engine)][0] == 'P102', f'find names the problem that happened before ({engine})')
+    ok(kb.past_problems(ROOT / 'nowhere', 'credit') == [], 'no register, no rows')
     cases = json.loads((ROOT / kb.EVAL).read_text())
     ok(len(cases) >= 20, f'only {len(cases)} retrieval cases')
     ok(len(json.loads((ROOT / 'rules/retrieval_heldout.json').read_text())) >= 10, 'the held-out set of review 1 is missing cases')
