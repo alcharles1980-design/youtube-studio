@@ -182,6 +182,7 @@ def main(argv=None):
     mm = lambda t: f'{int(t // 60)}:{t % 60:05.2f}'
     lines = [f'SCRAP CHECK: {"FAIL" if found else "PASS"}: {len(found)} scraps or cut words in {len({r["passage"] for r in S})} takes of {pathlib.Path(a.audio).name}']
     lines += [f'Stamp: sound {pathlib.Path(a.audio).name} sha256 {hashlib.sha256(pathlib.Path(a.audio).read_bytes()).hexdigest()}']
+    lines.append('Sentences sha: ' + hashlib.sha256(pathlib.Path(a.sentences).read_bytes()).hexdigest()[:16] + f' ({pathlib.Path(a.sentences).name})')      # contract_check SCRAPS: the report is of the timings the film plays
     lines += [f'  {mm(f["film"])}  passage {f["passage"]:03d}  {f["kind"]:12s} {f["t1"] - f["t0"]:.2f} s, peak {f["peak"]} dB' for f in found]
     print('\n'.join(lines))
     if a.out: pathlib.Path(a.out).write_text('\n'.join(lines) + '\n')

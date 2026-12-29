@@ -114,6 +114,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-29 · A source line with an outlet's name beside a realistic AI picture reads as a photo credit: begin it with Facts: _(video/spacex-v6-merge, unknown)_
 - 2026-12-29 · GitHub red after 21 minutes on a test nobody touched: run the money tests with a full month in a copy before a ship near the budget _(video/spacex-v6-merge, unknown)_
 - 2026-12-29 · a fix made from a reviewer's small note was itself wrong: a hyphen with spaces is a sum, not a range _(ops/rounds-per-change, unknown)_
+- 2026-12-29 · a new check is tried against the real builder's page first: the film's own end line would have failed every new film _(ops/coach-dec29b, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

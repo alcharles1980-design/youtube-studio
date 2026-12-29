@@ -1,6 +1,6 @@
 """contract_check.py: a proposed says file is tried without touching the ledger (--says, INBOX i079), and every spoken ledger row is named in Sources (SOURCES-ROWS, i204, i590).
 Run: python3 tests/test_contract_says.py"""
-import json, pathlib, subprocess, sys, tempfile
+import json, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPT = '## Hook\n[n] It sold 14.6 billion dollars of things. Sales grew by 50 percent.\n\n## Sources\n- "It sold 14.6 billion dollars of things." <- c1\n- "Sales grew by 50 percent." <- c2\n'
 
@@ -48,6 +48,27 @@ def test_every_spoken_row_is_named_in_sources():
         assert [l for l, _ in got(SCRIPT.replace('<- c1', '<- c0-c2').replace('<- c2', '<- c1 to c3'))] == ['PASS'], 'a range names the rows inside it (C2)'
         minus = got(SCRIPT.replace('<- c1', '<- c1 (ours: c0 - c3)').replace('<- c2', '<- c0 (ours: c0 - c3)')); assert [l for l, _ in minus] == ['FAIL'] and 'c2 is spoken' in minus[0][1], ('a sum is no range (D1)', minus)
         assert [l for l, _ in got(SCRIPT.replace('<- c2', ''), date='2026-12-17')] == ['WARN'] and not got(SCRIPT.replace('<- c1', '').replace('<- c2', ''))
+
+
+def test_a_render_needs_a_scrap_report_of_this_voice():      # V18; INBOX i617, i628, i629
+    import hashlib
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import contract_check as cc
+    assert "'Sentences sha: '" in (ROOT / 'pipeline/voice/scrap_check.py').read_text() and 'check_monotony(v, add); check_scraps(v, add)' in (ROOT / 'pipeline/qa/contract_check.py').read_text()
+    A, B = dict(p=0, text='the opening', dur=1.0), dict(p=4, text='the body', dur=2.0); sha = lambda rows: hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:16]
+    say = lambda rows, word='PASS': f'SCRAP CHECK: {word}: 0 scraps\nSentences sha: {sha(rows)} (x.json)\n'
+    with tempfile.TemporaryDirectory() as d:
+        def got(*reports, name='2026-12-30-x', film=[A, B], opening=None, body=None):
+            v = pathlib.Path(d) / name; shutil.rmtree(v, ignore_errors=True); (v / 'audits').mkdir(parents=True); (v / 'voice').mkdir()
+            for f, r in (('sentences', film), ('hook_sentences', opening), ('body_sentences', body)):
+                if r is not None: (v / f'voice/{f}.json').write_text(json.dumps(r))
+            for n, t in enumerate(reports): (v / f'audits/2026-12-30_v{n}_scrap_check.md').write_text(t)
+            out = []; cc.check_scraps(v, lambda l, m: out.append(l)); return out
+        assert got(say([A, B])) == ['PASS'] and got(say([A])) == ['FAIL'] == got() == got(say([A, B], 'FAIL')) == got('SCRAP CHECK: PASS: 0\n') == got(say([A, B]), say([A, B], 'FAIL')) and got(name='2026-12-17-x') == ['WARN'] and got(film=None) == []
+        # review F4: the opening, where he heard the scraps, is part of the film
+        parts = dict(opening=[A], body=[B])
+        assert got(say([B]), **parts) == ['FAIL'] and got(say([A, B]), **parts) == ['PASS'] and got(say([B]), film=None, body=[B]) == ['FAIL'] == got(say([B]), film=[B], body=[B])
+        assert got(say([A]), say([B]), film=None, **parts) == ['PASS'] and got(say([A]), say([B], 'FAIL'), film=None, **parts) == ['FAIL']
+        new = [dict(B, dur=2.5)]; assert got(say([A, B]), opening=[A], body=new) == ['FAIL'], 'the joined file is older than the body: a report of it is not of this voice'
 
 
 if __name__ == '__main__':

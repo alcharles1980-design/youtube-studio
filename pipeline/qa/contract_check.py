@@ -632,6 +632,7 @@ def check_scene_film(v, add):
         if len(faults) > 6: add('FAIL', f'SCENE-PAGE: and {len(faults) - 6} more pictures differ between the built page and visuals/SCENES.yaml')
         if not faults: add('PASS', f'SCENE-PAGE: the built page shows the {n} pictures of the scene file with their words' + ''.join(f'; {x}' for x in notes))
     except Exception as e: add('FAIL', f'SCENES: visuals/SCENES.yaml cannot be checked: {type(e).__name__}: {str(e)[:150]}'.replace('\n', ' '))
+    import scene_facts; scene_facts.check(v, add)      # 29 Dec 2026: figures and sums against the ledger, Facts:, the plan against the voice
 
 
 def check_pictures(v, spoken, raw, add):
@@ -1017,6 +1018,31 @@ def check_listen_body(v, add):
         else: add('PASS', f'LISTEN-BODY: {f.name} is saved and stamped with the current body timings' + (f'; {len(done)} FORM? line(s) answered by ear in audits/ ({", ".join(done)})' if done else ''))
 
 
+def check_scraps(v, add):
+    """SCRAPS (V18; 29 Dec 2026, INBOX i617, i628, i629): a scrap of voice reached Albert in a film whose listen-back had passed. A render needs a saved scrap report that
+    says PASS and is of the voice timings the film plays. FAIL for videos dated 2026-12-30 or later, WARN before."""
+    voice = {n: v / 'voice' / f for n, f in (('film', 'sentences.json'), ('opening', 'hook_sentences.json'), ('body', 'body_sentences.json'))}
+    have = {n: f for n, f in voice.items() if f.exists()}
+    if not have: return
+    lvl = 'FAIL' if v.name[:10] >= '2026-12-30' else 'WARN'
+    def rows(n):
+        try: return [(r.get('text'), r.get('dur'), r.get('p')) for r in json.loads(have[n].read_text())]
+        except (KeyError, ValueError, AttributeError, TypeError): return []
+    # the opening is where he heard them: a report of the body alone is not a report of the film (review F4), and neither is one of an older joined file
+    film = rows('film'); parts = rows('opening') + rows('body')
+    whole = bool(film) and film[0][2] in (0, None) and (not (rows('opening') and rows('body')) or [r[:2] for r in film] == [r[:2] for r in parts])
+    need = ['film'] if whole else ['opening', 'body']
+    reps = [(f.name, f.read_text(errors='ignore')) for f in sorted((v / 'audits').glob('*scrap_check*.md'))] if (v / 'audits').exists() else []
+    good, bad, none = [], [], []
+    for n in need:
+        sha = hashlib.sha256(have[n].read_bytes()).hexdigest()[:16] if n in have else None
+        cur = [(r, t) for r, t in reps if sha and f'Sentences sha: {sha}' in t]
+        (none if not cur else good if re.search(r'^SCRAP CHECK: PASS', cur[-1][1], re.M) else bad).append(cur[-1][0] if cur else n)
+    if not bad and not none: add('PASS', f'SCRAPS: {", ".join(good)}: the voice of the whole film as it is timed now, with no scrap or cut word (V18)'); return
+    why = f'{", ".join(bad)} found scraps or cut words' if bad else f'no report of the {" and the ".join(none)} as it is timed now ({len(reps)} report(s) in audits/)'
+    add(lvl, f'SCRAPS: {why}: python3 pipeline/voice/scrap_check.py NARRATION.wav content/{v.name}/voice/sentences.json --out content/{v.name}/audits/<date>_scrap_check.md (V18)')
+
+
 def check_monotony(v, add):
     """MONOTONY (Albert, 22 Dec 2026 22:49 ET: "The tonality is too monotonous"): after the listen-back the body is measured again and its
     saved report checked. Not measured = FAIL; flat = WARN (a report, not a pass line). All judging: pipeline/qa/monotony_gate.py check_saved."""
@@ -1322,7 +1348,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_claim_words(v, spoken, add); check_sources_rows(v, spoken, raw, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add); check_r14(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_scene_film(v, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_scene_film(v, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_scraps(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]
