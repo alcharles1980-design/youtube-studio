@@ -49,7 +49,7 @@ claims:
   quote: On March 25, the Falcon 1 vehicle, developed and operated by Space Exploration Technologies Corporation (SpaceX), failed approximately 30 seconds into its initial launch attempt from Kwajalein Atoll in the Pacific Ocean.
   retrieved: '2026-12-17'
   saved: research/sources/faa-2q2006-quarterly-report.txt
-  note: 'Date row and a number (30 seconds). Local date may be 24 March; say "March 2006". The cause line is in the same paragraph ("thought to have been caused by a fuel leak"). Fact review of draft 6b, 28 Dec 2026: the US date is 24 March and the island date (the FAA''s) is 25 March.'
+  note: 'Date row and a number (30 seconds). Say "March 2006". The cause line is in the same paragraph ("thought to have been caused by a fuel leak"). Fact review of draft 6b, 28 Dec 2026: the US date is 24 March and the island date (the FAA''s) is 25 March.'
 - id: c04
   fact: Second Falcon 1 launch, March 2007 (FAA dates it 20 March), reached about 300 km but the second stage had a roll control problem and did not reach orbit.
   says: ["A second try, in March 2007, climbed to about 300 kilometres but still missed orbit"]
@@ -2734,7 +2734,7 @@ claims:
   quote: We won’t take SpaceX public for quite a long time.
   retrieved: '2026-12-28'
   saved: research/sources/geekwire-2015-01-musk-seattle-transcript-excerpt.txt
-  note: 'v6 founder quote, rank 5; fits p35, the share sale. He went on: "when we''re doing regular flights to Mars, that might be a good time to go public. But not before then". The sale came in June 2026 with no flight to Mars. A change of plan over 11 years: say it plainly, no accusing word (R5). GeekWire''s transcript of an audience video. Pair with the next row. Added 28 Dec 2026. SpaceNews prints "I think we won''t take SpaceX public for quite a long time": quote only "for quite a long time".'
+  note: 'v6 founder quote, rank 5; fits p35, the share sale. He went on: "when we''re doing regular flights to Mars, that might be a good time to go public. But not before then". The sale came in June 2026 with no flight to Mars. A change of plan over 11 years: say it plainly, no accusing word (R5). GeekWire''s transcript of an audience video. Pair with the next row. Added 28 Dec 2026. SpaceNews (https://spacenews.com/?p=40224, read 29 Dec 2026) prints "I think we won''t take SpaceX public for quite a long time": quote only "for quite a long time".'
 - id: c212
   fact: Musk at the opening-bell event on the first trading day, 12 June 2026.
   says: []
@@ -2967,7 +2967,7 @@ claims:
 - id: c230
   fact: 'MUSK''S OWN MONEY IN FALCON 1: about $100 million, by his own estimate, September 2008.'
   says: ["By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1"]
-  used_in: [script]
+  used_in: [script, scene p14.1]
   value: 100000000
   unit: USD
   as_of: '2008-09-28'
