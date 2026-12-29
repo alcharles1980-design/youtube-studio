@@ -1,0 +1,218 @@
+PASS  CLAIMS: c62 worked out again: 8.625e+10 (stated 8.625e+10)
+PASS  CLAIMS: c63 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c64 worked out again: 0.3601 (stated 0.3601)
+PASS  CLAIMS: c65 worked out again: 0.5187 (stated 0.5187)
+PASS  CLAIMS: c66 worked out again: 7.05e+08 (stated 7.05e+08)
+PASS  CLAIMS: c67 worked out again: 0.6098 (stated 0.6098)
+PASS  CLAIMS: c68 worked out again: 2.943 (stated 2.943)
+PASS  CLAIMS: c69 worked out again: 1.798 (stated 1.798)
+PASS  CLAIMS: c72 worked out again: 0.8393 (stated 0.8393)
+PASS  CLAIMS: c73 worked out again: 2.175 (stated 2.175)
+PASS  CLAIMS: c76 worked out again: 9.631e+09 (stated 9.631e+09)
+PASS  CLAIMS: c77 worked out again: -9.962e+09 (stated -9.962e+09)
+PASS  CLAIMS: c82 worked out again: -1.015e+10 (stated -1.0154e+10)
+PASS  CLAIMS: c85 worked out again: 2.219 (stated 2.219)
+PASS  CLAIMS: c112 worked out again: 0.3408 (stated 0.3408)
+PASS  CLAIMS: c113 worked out again: 0.3493 (stated 0.3493)
+PASS  CLAIMS: c114 worked out again: 0.3324 (stated 0.3324)
+PASS  CLAIMS: c115 worked out again: 0.9748 (stated 0.9748)
+PASS  CLAIMS: c116 worked out again: 0.02167 (stated 0.0217)
+PASS  CLAIMS: c117 worked out again: 0.5683 (stated 0.5683)
+PASS  CLAIMS: c118 worked out again: 3.802 (stated 3.802)
+PASS  CLAIMS: c119 worked out again: 3.472 (stated 3.472)
+PASS  CLAIMS: c120 worked out again: 0.08105 (stated 0.0811)
+PASS  CLAIMS: c121 worked out again: 6.355e+09 (stated 6.355e+09)
+PASS  CLAIMS: c122 worked out again: 9.962e+09 (stated 9.962e+09)
+PASS  CLAIMS: c125 worked out again: 0.5341 (stated 0.5341)
+PASS  CLAIMS: c157 worked out again: 4.32 (stated 4.3196)
+PASS  CLAIMS: c158 worked out again: 29.4 (stated 29.4)
+PASS  CLAIMS: c159 worked out again: 90.89 (stated 90.9)
+PASS  CLAIMS: c162 worked out again: 72.35 (stated 72.4)
+PASS  CLAIMS: c165 worked out again: 34.5 (stated 34.5)
+PASS  CLAIMS: c166 worked out again: 0.7352 (stated 0.7352)
+PASS  CLAIMS: c167 worked out again: 4.588 (stated 4.588)
+PASS  CLAIMS: c168 worked out again: 0.496 (stated 0.496)
+PASS  CLAIMS: c169 worked out again: 1.989 (stated 1.989)
+PASS  CLAIMS: c173 worked out again: 2.833 (stated 2.833)
+PASS  CLAIMS: c174 worked out again: 1.5e+10 (stated 1.5e+10)
+PASS  CLAIMS: c180 worked out again: 8.986e+10 (stated 8.9855e+10)
+PASS  CLAIMS: c181 worked out again: 1e+11 (stated 1.00009e+11)
+PASS  CLAIMS: c182 worked out again: 17.7 (stated 17.7)
+PASS  CLAIMS: c187 worked out again: 65.5 (stated 65.5)
+PASS  CLAIMS: c189 worked out again: 4.937e+09 (stated 4.937e+09)
+PASS  CLAIMS: c194 worked out again: 2.614 (stated 2.614)
+PASS  CLAIMS: c195 worked out again: 0.7497 (stated 0.7498)
+PASS  CLAIMS: c199 worked out again: 0.1212 (stated 0.1212)
+PASS  CLAIMS: c206 worked out again: -4.506e+09 (stated -4.506e+09)
+WARN  CLAIMS: 8 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     three: "Earlier, we asked which of the three pays for the others. We added up what each business made or los"
+WARN     two: "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricit"
+WARN     two: "The filings leave two big questions open. Who is that one customer? How will the share-sale money be"
+WARN     three: "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will s"
+PASS  QUOTES: 4 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 96 of 96 spoken numbers are in the ledger (scope: all); 206 rows, 160 on primary sources
+WARN  QUOTE-GROUND (advisory for this video): 7 finding(s), first: quotation in scene p20.1 quote card is not word for word in any saved source: "SpaceX: "many deemed impossible" (python3 pipeline/qa/quote_ground.py content/2026-12-17-spacex-filings-story)
+PASS  XBRL-MATCH: 0 row(s) equal to the saved XBRL facts; 100 filing or source number(s) with no XBRL behind them (not checked here); 0 XBRL file(s) saved
+WARN  EVIDENCE (advisory for this video): 23 finding(s), first: research/sources/apollo-2026-02-25-10k-excerpt.txt has no recorded sha256 (1 row(s), first c171): --stamp it when the so (python3 pipeline/qa/evidence_check.py content/2026-12-17-spacex-filings-story)
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 46 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 160 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 24 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half."
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "It launched a rocket to space and landed its first stage back on Earth."
+WARN     Elon: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     Exploration: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     FAA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Falcon: "Its first rocket was Falcon 1, the one that failed in March 2006."
+WARN     Global: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Intel: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Louisiana: "Thousands of flights a year would leave from a new spaceport in Louisiana, with the first "
+WARN     Management: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Moon: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Musk: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     NASA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     SEC: "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money p"
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job ha"
+WARN     Space: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     Starshield: "There's even a secure version, Starshield, for US national security."
+WARN     Starship: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Technologies: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     Terafab: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Tesla: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Texas: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+PASS  FIX-QUOTES: reviewed script = commit 82e9f59f; no changed sentence
+FAIL  SCREEN-CHANGED: 2026-12-28_fact_review_draft5d_r5.md: Screen sha 93062ae469eb is not the screens now (52c818f275fe): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob 69965f0e1cdbecbd717812407db5dea8823c4113)
+PASS  LINES: voice/lines.json says what script.md says (175 lines)
+PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (175 lines read)
+PASS  GATE-4: 10 scored cold rounds, past the limit of 7: Albert accepted the work as it stands (2026-12-28: "Yes, I accept the V5 script." on the rounds box)
+PASS  ROUNDS-VIEWER: 10 scored viewer rounds, past the limit of 7: Albert accepted the work as it stands (2026-12-28: "Yes, I accept the V5 script." on the rounds box)
+PASS  GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert's word in the form **Albert (D Mon YYYY):** "his words"
+PASS  SCORECARD: 2026-12-28_scorecard_draft5c.md is a current pass (score 87, fact integrity PASS)
+PASS  VALUE_REVIEW: 2026-12-19_value_review_draft3x.md read an earlier draft, but Albert accepted the fixed draft past the round limit (his recorded word, on or after this review)
+PASS  NUMBERS: every number the hook page draws is in the script, its Sources or the ledger (0 text(s) read)
+PASS  PICTURES: every one of the 62 paragraphs has a scene with pictures
+PASS  NUMBERS: every number the scene file and the built page put on screen is in the script, its Sources or the ledger (2149 texts read, 1180 of them from the page and its graphics file)
+PASS  DOCPAGE: all 8 lines on the document pages are in a saved source
+PASS  SCENES: the scene file passes scene_check.py plan
+PASS  SCENE-PAGE: the built page shows the 247 pictures of the scene file with their words; 27 takeaway lines left out by the builder's takeaway() rule; 1 sums drawn as one split bar (graphics.yaml split); 12 full-frame graphics with no on-screen NASA credit (blurred photo): their credit lines are in visuals/sources.yaml and belong in the package description
+WARN  NOTE-SCREEN: not measured: it reads spec.py, and this film is built from visuals/SCENES.yaml
+PASS  INFO-CHECK: every picture of the scene file has words to read
+PASS  SCRIPT-ACCEPTED: Albert accepted the script (2026-12-28, his recorded yes on the gate-4 rounds box)
+FAIL  VARIETY RUN: full-bleed photo runs 4 pictures in a row (pictures 1 to 4; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 4 pictures in a row (pictures 8 to 11; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 5 pictures in a row (pictures 13 to 17; the most allowed is 2)
+FAIL  VARIETY RUN: chart runs 3 pictures in a row (pictures 18 to 20; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 8 pictures in a row (pictures 34 to 41; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 4 pictures in a row (pictures 43 to 46; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 5 pictures in a row (pictures 53 to 57; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 5 pictures in a row (pictures 59 to 63; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 4 pictures in a row (pictures 65 to 68; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 6 pictures in a row (pictures 71 to 76; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 5 pictures in a row (pictures 85 to 89; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 3 pictures in a row (pictures 91 to 93; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 3 pictures in a row (pictures 97 to 99; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 5 pictures in a row (pictures 101 to 105; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 3 pictures in a row (pictures 111 to 113; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 3 pictures in a row (pictures 116 to 118; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 4 pictures in a row (pictures 131 to 134; the most allowed is 2)
+FAIL  VARIETY RUN: chart runs 4 pictures in a row (pictures 141 to 144; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 7 pictures in a row (pictures 145 to 151; the most allowed is 2)
+FAIL  VARIETY RUN: chart runs 3 pictures in a row (pictures 152 to 154; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 7 pictures in a row (pictures 155 to 161; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 3 pictures in a row (pictures 163 to 165; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 5 pictures in a row (pictures 169 to 173; the most allowed is 2)
+FAIL  VARIETY RUN: chart runs 3 pictures in a row (pictures 174 to 176; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 4 pictures in a row (pictures 177 to 180; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 8 pictures in a row (pictures 183 to 190; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 5 pictures in a row (pictures 192 to 196; the most allowed is 2)
+FAIL  VARIETY RUN: full-bleed photo runs 4 pictures in a row (pictures 223 to 226; the most allowed is 2)
+FAIL  VARIETY SHARE: layout full-bleed photo carries 64% of the 247 pictures (the most allowed is 25%)
+FAIL  VARIETY MOTION: visuals/SCENES.yaml has no camera field, so the share of one camera move was NOT measured (only Albert may drop this rule)
+FAIL  SCENE-UNMEASURED: chart completeness (CHART-COMPLETE), text over text (CARD-OVERLAP), event pictures in the right place (SCENE-EVENTS), stamps over other boxes (OVERLAP) and drawn frames at the edge (BORDER) read spec.py, not visuals/SCENES.yaml, so nothing was measured (only Albert may drop them)
+PASS  CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row's document; no digit in a picture id
+FAIL  FRAME hook/11.52s: bare 25%, cards 1 ; a card at (1152,608) is 100% empty (over 40%)
+FAIL  FRAME body/92.88s: bare 46%, cards 0 ; 46% of the frame is bare background (over 45%)
+FAIL  FRAME body/98.02s: bare 23%, cards 1 ; a card at (352,512) is 100% empty (over 40%)
+FAIL  FRAME body/159.21s: bare 34%, cards 1 ; 34% bare background (over 30%); a card at (1344,704) is 47% empty (over 40%)
+FAIL  FRAME body/171.06s: bare 86%, cards 0 ; 86% of the frame is bare background (over 45%)
+FAIL  FRAME body/191.32s: bare 67%, cards 0 ; 67% of the frame is bare background (over 45%)
+FAIL  FRAME: and 15 more stills over the limit: pictures_v5_rev4/frame_fill.txt
+FAIL  UNIQUE: no new background from 130.5 s to 137.3 s (6.8 s; the most allowed is 6.0 s)
+FAIL  UNIQUE: no new background from 299.8 s to 310.6 s (10.8 s; the most allowed is 6.0 s)
+FAIL  UNIQUE: no new background from 390.9 s to 400.1 s (9.2 s; the most allowed is 6.0 s)
+FAIL  UNIQUE: no new background from 400.1 s to 407.3 s (7.2 s; the most allowed is 6.0 s)
+FAIL  UNIQUE: no new background from 414.9 s to 423.2 s (8.3 s; the most allowed is 6.0 s)
+FAIL  UNIQUE: no new background from 428.8 s to 435.9 s (7.1 s; the most allowed is 6.0 s)
+FAIL  UNIQUE: and 65 more: python3 pipeline/qa/unique_images.py content/2026-12-17-spacex-filings-story
+PASS  ARCHIVE: 73 archive item(s), 69 file(s), 6 chapter(s) with a real subject
+FAIL  MOTION: a region of the picture holds still 2.2 s at 2.2 s (the most allowed is 2 s)
+FAIL  MOTION: a region of the picture holds still 2.2 s at 6.2 s (the most allowed is 2 s)
+FAIL  MOTION: a region of the picture holds still 2.2 s at 11.2 s (the most allowed is 2 s)
+FAIL  MOTION: a region of the picture holds still 2.2 s at 13.8 s (the most allowed is 2 s)
+FAIL  MOTION: a region of the picture holds still 2.2 s at 17.8 s (the most allowed is 2 s)
+FAIL  MOTION: a region of the picture holds still 2.2 s at 21.6 s (the most allowed is 2 s)
+FAIL  MOTION: and 2 more: python3 pipeline/qa/motion_check.py content/2026-12-17-spacex-filings-story
+FAIL  LAYOUT: paragraph 30 has the layout "list", which is not in the named list ['card', 'chart', 'map', 'timeline', 'document-zoom', 'split-screen', 'photo-wall', 'quote', 'full-bleed photo', 'clip'] and has no alias
+FAIL  LAYOUT: paragraph 50 has the layout "list", which is not in the named list ['card', 'chart', 'map', 'timeline', 'document-zoom', 'split-screen', 'photo-wall', 'quote', 'full-bleed photo', 'clip'] and has no alias
+FAIL  LAYOUT: paragraph 52 has the layout "list", which is not in the named list ['card', 'chart', 'map', 'timeline', 'document-zoom', 'split-screen', 'photo-wall', 'quote', 'full-bleed photo', 'clip'] and has no alias
+FAIL  LAYOUT: full-bleed photo fills 53% of the screen time (the most allowed is 20%)
+FAIL  LAYOUT: chart fills 34% of the screen time (the most allowed is 20%)
+FAIL  LAYOUT: full-bleed photo runs 4 in a row (paragraphs 0 to 0; the most allowed is 2)
+FAIL  LAYOUT: and 27 more: python3 pipeline/qa/layout_variety.py content/2026-12-17-spacex-filings-story
+FAIL  TEXTFIT: paragraph 9, step 0: "?" overlaps "NASA"
+FAIL  TEXTFIT: paragraph 9, step 0: "?" overlaps "deal of August 2006"
+FAIL  TEXTFIT: paragraph 24, step 5: "T-Mobile" overlaps "Starlink"
+FAIL  TEXTFIT: paragraph 35, step 1: "?" overlaps "Share buyers"
+FAIL  TEXTFIT: paragraph 35, step 1: "?" overlaps "June 2026"
+FAIL  TEXTFIT: paragraph 57, step 4: "?" overlaps "Bond buyers"
+FAIL  TEXTFIT: and 1 more: python3 pipeline/qa/text_fit.py content/2026-12-17-spacex-filings-story
+PASS  CLIPS: 0 clip(s) (the most allowed is 10)
+PASS  SPEND: 161 costs row(s), $11.94 of $16; 57 job(s)
+PASS  DISCLOSURE: needed (178 AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT)
+PASS  NEARCOPY: 247 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
+PASS  SCENES: 247 pictures, 155 scene types (biggest 8%), 0 same-scene pair(s) within 30 s
+FAIL  SHOTS: wide photo runs 3 pictures in a row (v5_p6a_street at 31.0 s to nasa_ksc_20190302_ph_awg05_0009 at 38.4 s; the most allowed is 2)
+FAIL  SHOTS: wide photo runs 6 pictures in a row (nasa_ksc_20180206_ph_kls02_0042 at 49.5 s to v5_p6b_coast at 66.3 s; the most allowed is 2)
+FAIL  SHOTS: close photo runs 3 pictures in a row (v5_p08_01 at 97.5 s to nasa_iss052e000436 at 105.2 s; the most allowed is 2)
+FAIL  SHOTS: wide photo runs 4 pictures in a row (nasa_ksc_2012_2517 at 110.0 s to nasa_ksc_2012_5661 at 117.9 s; the most allowed is 2)
+FAIL  SHOTS: wide photo runs 7 pictures in a row (nasa_ksc_2012_5665 at 216.1 s to nasa_ksc_20240928_ph_kls03_0150 at 234.9 s; the most allowed is 2)
+FAIL  SHOTS: wide photo runs 3 pictures in a row (nasa_ksc_20190725_ph_kls01_0125 at 241.4 s to nasa_ksc_20230521_ph_jbs01_0076 at 249.0 s; the most allowed is 2)
+FAIL  SHOTS: and 29 more: python3 pipeline/qa/shot_kind.py content/2026-12-17-spacex-filings-story
+FAIL  PACE (pictures_v5_rev4): PACE FAIL (body, the page as filmed, 31.8 changes a minute, longest still stretch 10.8 s): 23 stretches over 5 s; worst: 10.8 s from 715.2 s, 10.6 s from 591.8 s, 10.2 s from 885.4 s, 10.0 s from 262.
+PASS  MEDIA-LISTED: 247 media file(s) loaded, 0 not listed or missing
+PASS  TIMINGS: voice/sentences.json matches the lines (175 sentences)
+PASS  LISTEN-BODY: 2026-12-28_listen_body.md is saved and stamped with the current body timings
+WARN  LISTEN-BODY: 2026-12-28_listen_close.md: 4 date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or answer each by ear in audits/<date>_listen_close_answers.yaml (t0, heard, reason): 8:08.7 FORM? name: Anthropic; 11:23.2 FORM? name: SpaceX; 13:06.2 FORM? date: the 20th of October; 13:15.6 FORM? date: the 7th of December
+WARN  MONOTONY: flat stretches at 12:52.8-13:10.5 (video time); 6 limit(s) missed, provisional, ours, 24 Dec 2026, not a rule: 2026-12-28_monotony_body.md
+WARN  HOLDS: the plan holds one picture 10.6 s inside a chapter (5:00.0-5:10.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 10.4 s inside a chapter (11:55.7-12:06.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.4 s inside a chapter (14:45.1-14:54.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.1 s inside a chapter (6:31.0-6:40.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.9 s inside a chapter (9:10.0-9:18.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.5 s inside a chapter (8:20.0-8:28.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.4 s inside a chapter (10:29.9-10:38.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.1 s inside a chapter (6:55.1-7:03.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.5 s inside a chapter (12:53.9-13:01.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.0 s inside a chapter (7:08.9-7:15.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.5 s inside a chapter (12:44.8-12:51.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.0 s inside a chapter (11:26.7-11:32.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.7 s inside a chapter (13:05.1-13:10.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.7 s inside a chapter (14:04.7-14:10.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (9:02.0-9:07.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (6:06.4-6:11.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (10:05.2-10:10.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (12:33.3-12:38.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (2:10.6-2:15.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (14:14.0-14:19.1): add a step or a `frac` reveal on the last line (P20)
+WARN  OCR-PICTURES: could not run ocr_check.py (RuntimeError: no English dictionary: apt-get install wamerican)
+WARN  PICTURE-NOTE: 1 finding(s), first: 1 more pictures are doubtful against their note, for the art-director (e.g. v5u_p41) (python3 pipeline/qa/note_match.py content/2026-12-17-spacex-filings-story)
+WARN  LEGIBILITY: 1 finding(s), first: 9 texts are too small for a phone (smallest 11 px at 720p): "Starlink" 11 px, "Chapter 1: Paid step by step" 19 px, "Chapter 2: A customer, then a rocket tha" 19 px, "Chapter 3: The dish pays" 19 px (python3 pipeline/qa/legibility.py content/2026-12-17-spacex-filings-story)
+FAIL  PICTURES-REVIEW: 2026-12-28_pictures_review_draft5d.md is stale: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
+PASS  ROUNDS-PICTURES: 14 scored pictures rounds, past the limit of 7: a no of his allowed them (2026-12-28: "Yes to the V5 picture limits, yes run one more pic" on the rounds box)
+
+76 FAIL, 30 WARN  (stage: render)
