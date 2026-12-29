@@ -3007,8 +3007,8 @@ claims:
   note: v6 milestone v5 leaves out. Fits p21, between the first landing and routine reuse by 2017. Added 28 Dec 2026.
 - id: c233
   fact: 'FIRST FULL STARSHIP FLIGHT, 20 April 2023: it lifted off, lost engines, tumbled and was destroyed by command.'
-  says: ["On its first full flight, in April 2023, it tumbled and had to be destroyed"]
-  used_in: [script]
+  says: []
+  used_in: [outline]
   as_of: '2023-04-20'
   source: SpaceX, mission page "Starship Flight Test", 20 Apr 2023
   url: https://www.spacex.com/launches/starship-flight-test
@@ -3047,9 +3047,8 @@ claims:
   note: v6 milestone v5 leaves out. Fits after p47. The booster's loss is in the site's Flight 16 report of 21 Dec 2026. Added 28 Dec 2026.
 - id: c236
   fact: 'BOTH STAGES CAUGHT, 21 and 22 December 2026: Flight 16 was the first time a whole orbital rocket was recovered.'
-  says: []
-  used_in:
-  - outline
+  says: ["in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower"]
+  used_in: [script]
   as_of: '2026-12-22'
   source: SpacePolicyOnline.com, "Starship Demonstrates Full Reusability on Flight 16", 22 Dec 2026, with Elon Musk's X post embedded in full
   url: https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/
@@ -3059,3 +3058,15 @@ claims:
   saved: research/sources/spacepolicyonline-2026-12-22-flight16-excerpt.txt
   note: 'v6 milestone v5 leaves out. Fits after p47, which is true but stops at September 2026. Recovered is not reflown: we found no report of either stage flying again by 28 Dec 2026. AP reports the same (abc7chicago.com, 22 Dec 2026). Re-check before upload. Added 28 Dec 2026.'
   stale_after: '2027-01-15'
+- id: c237
+  fact: Musk on 22 December 2026, on reusing rockets, the day the second half of Starship Flight 16 was caught.
+  says: ["Being able to reuse a rocket, Musk wrote, is \"the fundamental breakthrough needed to make life multiplanetary\""]
+  used_in: [script]
+  as_of: '2026-12-22'
+  source: SpacePolicyOnline.com, "Starship Demonstrates Full Reusability on Flight 16", 22 Dec 2026, with Elon Musk's X post embedded in full
+  url: https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/
+  kind: secondary
+  quote: Reusability is the fundamental breakthrough needed to make life multiplanetary
+  retrieved: '2026-12-28'
+  saved: research/sources/spacepolicyonline-2026-12-22-flight16-excerpt.txt
+  note: 'v6 founder quote, p47 (draft 6b). He calls REUSABILITY the breakthrough, not the catch. Neither half reported as flown again by 28 Dec 2026 (c236). Secondary source accepted here by the showrunner, 28 Dec 2026. Row added by the scriptwriter at the showrunner''s request.'

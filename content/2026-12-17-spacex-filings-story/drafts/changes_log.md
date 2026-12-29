@@ -1,5 +1,9 @@
 # Changes log for script.md (moved out of the script by draft 3y, PILOT_LESSONS 96: a fresh reviewer must not see earlier scores)
 
+Draft 6b (28 Dec 2026): draft 6a with three changes asked by the showrunner. p28 and p60 are back to the spoken text of 5d (the entries for them under draft 6a no longer apply); p47 gains the December 2026 catch and his words on reuse.
+- "Then, in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower." (c236) <- (research/sources/spacepolicyonline-2026-12-22-flight16-excerpt.txt): "demonstrated full reusability for the first time with both the Booster and Ship returning to the launch tower"
+- "Being able to reuse a rocket, Musk wrote, is "the fundamental breakthrough needed to make life multiplanetary"." (c237) <- (research/sources/spacepolicyonline-2026-12-22-flight16-excerpt.txt): "Reusability is the fundamental breakthrough needed to make life multiplanetary"
+
 Draft 6a (28 Dec 2026): draft 5d plus the founder's story (V6_NOTES point 2). Changed paragraphs: p6, p8, p13, p14, p17, p20, p22, p26, p28, p35, p60; old and new text side by side in research/2026-12-29_v6_changes.md.
 
 Every spoken sentence that is new or changed since draft 5d, the last fact-checked script, with the source line it rests on (PILOT_LESSONS 100):

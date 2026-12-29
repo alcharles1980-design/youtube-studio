@@ -1,0 +1,1883 @@
+{
+ "script": "draft 6b, 28 Dec 2026",
+ "how": "Direction for the voice step (V5_NOTES point 12), one entry a paragraph (p as in lines.json and V5_LOOK.md), one a sentence (s as in lines.json). Never spoken, never in script.md. pace: 1.0 = the normal reading speed, below 1 slower. pause_after_s: the silence after the sentence. All are our proposals for the takes, not measured; the ear and pipeline/qa/monotony_gate.py decide. p6 to p9 follow the voice sample made the same night; where they differ, the sample wins. Nothing here may break a passage into separately read sentences (R13, V13). v6: only changed_paragraphs differ from v5_direction.json; changed_passages are their p numbers in v6_joined_lines.json. A quoted line gets a small change of tone, never an imitation of the person.",
+ "paragraphs": [
+  {
+   "p": 0,
+   "section": "Hook",
+   "tone": "urgent, wide-eyed at the size of the number",
+   "pace": "quick",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.",
+     "tone": "drive in, lift on the number",
+     "pace": 1.03,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "That was more than its 14.6 billion dollars of sales, so some of the money had to come from somewhere else.",
+     "tone": "level, then a dip on \"somewhere else\"",
+     "pace": 0.98,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "section": "Hook",
+   "tone": "quiet, looking back; the fire low over the sea",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.",
+     "tone": "hushed",
+     "pace": 0.94,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "section": "Hook",
+   "tone": "confident, opening the files",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us follow the money.",
+     "tone": "steady, clear",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "section": "Hook",
+   "tone": "curious, a real question",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
+     "tone": "rising to the end, open",
+     "pace": 0.97,
+     "pause_after_s": 1.0
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "section": "Promise",
+   "tone": "bright, laying out the pieces",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.",
+     "tone": "lift on \"newest of all\"",
+     "pace": 1.03,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "section": "Promise",
+   "tone": "building surprise",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Of the sales in those three months, the rockets brought in about one dollar in every eight.",
+     "tone": "matter of fact",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Starlink brought in more than a third and the AI business about half.",
+     "tone": "quicker",
+     "pace": 1.04,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "The newest of the three businesses was already the biggest seller, and that raises another question: which of the three pays for the others?",
+     "tone": "lean in; the question rises",
+     "pace": 0.96,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "warm storyteller, amused at the end",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars.",
+     "tone": "curious, a smile on \"greenhouse\"",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "American rockets cost too much, he later said, and he went to Russia to try to buy old missiles.",
+     "tone": "matter of fact, moving on",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+     "tone": "warm, settled: the start of it all",
+     "pace": 0.97,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 3,
+     "text": "Two years later, he told the US Senate that some of his friends thought the real goal was to \"turn a large fortune into a small one\".",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; dry, amused on \"a small one\"",
+     "pace": 0.96,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 7,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "curious, then brisk",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Before any NASA money, there was private money, some of it Musk's own.",
+     "tone": "a secret about to come out",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public.",
+     "tone": "brisk and factual",
+     "pace": 1.035,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 8,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "serious, then steady resolve",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Its first rocket was Falcon 1, the one that failed in March 2006.",
+     "tone": "serious",
+     "pace": 0.96,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "The FAA thought a fuel leak had caused it.",
+     "tone": "quiet",
+     "pace": 0.93,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 2,
+     "text": "The morning after, Musk's statement said that \"come hell or high water, we are going to make this work\".",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; firm, not loud, weight on \"going to make this work\"",
+     "pace": 0.95,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 9,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "energy: NASA arrives",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars.",
+     "tone": "the turn, brighter",
+     "pace": 1.02,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "This was meant to help SpaceX develop a commercial way of carrying cargo into orbit.",
+     "tone": "plain",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "From then on, NASA's money would help pay for SpaceX's next rockets.",
+     "tone": "confident",
+     "pace": 0.97,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 10,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "clear, explaining",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "NASA paid as each agreed milestone was completed, and some of them were proof that SpaceX could raise its own part of the cost.",
+     "tone": "even, a small stress on \"raise its own part\"",
+     "pace": 1.0,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 11,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "knowing, a detail most people miss",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much.",
+     "tone": "lower on \"over half\"",
+     "pace": 0.97,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 12,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "human, tired, close to the microphone",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Raising it was hard.",
+     "tone": "short and low",
+     "pace": 0.92,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 1,
+     "text": "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves.",
+     "tone": "sympathetic",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "In her words, \"I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it\".",
+     "tone": "the quote: softer, a person speaking",
+     "pace": 0.93,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 13,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "worry growing, then stubborn",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Meanwhile the rockets kept failing.",
+     "tone": "flat, heavy",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "A second try, in March 2007, climbed to about 300 kilometres but still missed orbit.",
+     "tone": "quicker",
+     "pace": 1.03,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "A third, in August 2008, failed too.",
+     "tone": "low, defeated",
+     "pace": 0.92,
+     "pause_after_s": 0.7
+    },
+    {
+     "s": 3,
+     "text": "Musk wrote to his staff that same day, \"For my part, I will never give up and I mean never\".",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; quiet and stubborn, a touch of weight on the last \"never\"",
+     "pace": 0.93,
+     "pause_after_s": 1.0
+    }
+   ]
+  },
+  {
+   "p": 14,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "hope held back, then released",
+   "pace": "slow to quick",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Then came the fourth try.",
+     "tone": "almost a whisper, then wait",
+     "pace": 0.92,
+     "pause_after_s": 0.8
+    },
+    {
+     "s": 1,
+     "text": "By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1.",
+     "tone": "plain, the stakes laid out",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Another failure, he told the American network CBS six years later, \"would have been absolutely game over\".",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; low, flat on \"game over\"",
+     "pace": 0.93,
+     "pause_after_s": 0.9
+    },
+    {
+     "s": 3,
+     "text": "This time, it worked.",
+     "tone": "bright, short",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 4,
+     "text": "Musk said he felt much more relief than joy when, on 28 September 2008, Falcon 1 reached orbit.",
+     "tone": "lifted, breathing out; proud on \"reached orbit\"",
+     "pace": 1.0,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 15,
+   "section": "Chapter 1: Paid step by step",
+   "tone": "proud, measured",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "According to the FAA, it was the first successful orbital flight of a privately developed and operated liquid-fuelled rocket.",
+     "tone": "steady, a little grand",
+     "pace": 0.97,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 16,
+   "section": "Chapter 2: A customer, then a rocket that comes back",
+   "tone": "dry humour",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Reaching orbit once doesn't pay anyone's wages, though.",
+     "tone": "a smile in the voice",
+     "pace": 0.98,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Regular work does, and only a few months later, NASA offered some.",
+     "tone": "picking up",
+     "pace": 1.02,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 17,
+   "section": "Chapter 2: A customer, then a rocket that comes back",
+   "tone": "impressed, then moved",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.",
+     "tone": "lift on \"1.6 billion\"",
+     "pace": 1.0,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 1,
+     "text": "Musk later told CBS that when NASA called with the news, he \"couldn't even hold the phone\".",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; softer, a little overwhelmed",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "He just blurted out, \"I love you guys\".",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; warm, light, a smile",
+     "pace": 0.98,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 18,
+   "section": "Chapter 2: A customer, then a rocket that comes back",
+   "tone": "brisk, practical",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Unlike the milestone payments, this new money was for deliveries, so it depended on flying again and again.",
+     "tone": "quick and clear",
+     "pace": 1.04,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "As long as the rockets worked, that meant steady income.",
+     "tone": "settled",
+     "pace": 0.98,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 19,
+   "section": "Chapter 2: A customer, then a rocket that comes back",
+   "tone": "forward motion",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The milestone money helped pay for the Falcon 9 rocket and the Dragon capsule, and within a few years both were flying.",
+     "tone": "moving",
+     "pace": 1.03,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Dragon, by SpaceX's count, was the first commercial spacecraft to deliver cargo to the space station and bring cargo back.",
+     "tone": "proud on \"first\"",
+     "pace": 0.98,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 20,
+   "section": "Chapter 2: A customer, then a rocket that comes back",
+   "tone": "tension, then wonder",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In December 2015, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible.",
+     "tone": "grave on the lost flight, then lifting",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "It launched a rocket to space and landed its first stage back on Earth.",
+     "tone": "proud, clear",
+     "pace": 1.03,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 2,
+     "text": "Musk had run outside to watch.",
+     "tone": "leaning in",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 3,
+     "text": "He told reporters he had \"thought at first that it had exploded\".",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; startled, quick",
+     "pace": 1.0,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 4,
+     "text": "But the bang was a sonic boom, and the rocket was still standing.",
+     "tone": "relief, slower on \"still standing\"",
+     "pace": 0.95,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 21,
+   "section": "Chapter 2: A customer, then a rocket that comes back",
+   "tone": "bright, amused at the count",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "A rocket that lands can be used again.",
+     "tone": "simple",
+     "pace": 0.97,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "By 2017, SpaceX was routinely reusing Falcon 9's first stage, which it says brought the cost of reaching space down sharply.",
+     "tone": "moving",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "As of March 2026, one had been reflown 34 times.",
+     "tone": "smile on \"34 times\"",
+     "pace": 0.98,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 22,
+   "section": "Chapter 3: The dish pays",
+   "tone": "curious",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "A rocket that can fly that often still needs something to carry.",
+     "tone": "curious, a setup",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Back in January 2015, Musk had told an audience in Seattle that internet satellites could \"help fund a city on Mars\".",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; half dreaming on \"a city on Mars\"",
+     "pace": 0.96,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 2,
+     "text": "Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+     "tone": "picking up speed, lively",
+     "pace": 1.03,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 23,
+   "section": "Chapter 3: The dish pays",
+   "tone": "growing scale",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Service for customers was switched on in 2020.",
+     "tone": "plain",
+     "pace": 1.02,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Within three years of that first satellite launch, SpaceX says, it had the largest group of satellites of its kind in low orbit.",
+     "tone": "wide, impressed",
+     "pace": 0.98,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 24,
+   "section": "Chapter 3: The dish pays",
+   "tone": "energetic list, then a quieter aside",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Starlink went on to win millions of subscribers.",
+     "tone": "upbeat",
+     "pace": 1.03,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "A launch is paid for once, but a subscription brings money in every month.",
+     "tone": "explaining, slower",
+     "pace": 0.97,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.",
+     "tone": "quick, lively list",
+     "pace": 1.07,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 3,
+     "text": "There's even a secure version, Starshield, for US national security.",
+     "tone": "lower, aside",
+     "pace": 0.99,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 25,
+   "section": "Chapter 3: The dish pays",
+   "tone": "impressed, climbing with the numbers",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025.",
+     "tone": "climbing",
+     "pace": 1.0,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 26,
+   "section": "Chapter 3: The dish pays",
+   "tone": "building to the turn",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars.",
+     "tone": "build to the number",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "That profit alone was more than the rocket business brought in from all of its sales that year.",
+     "tone": "surprised",
+     "pace": 1.02,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "The satellites that were meant to help pay for Mars could now pay for the rest of SpaceX.",
+     "tone": "the turn: warm, sure",
+     "pace": 0.97,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 27,
+   "section": "Chapter 3: The dish pays",
+   "tone": "brisk, matter of fact",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year.",
+     "tone": "quick",
+     "pace": 1.04,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 28,
+   "section": "Chapter 3: The dish pays",
+   "tone": "doubt creeping in",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Yet the rocket business itself, launches and work on government space programmes, grew slowly.",
+     "tone": "\"yet\" leans down",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Starship was the expensive part.",
+     "tone": "short, a raised eyebrow",
+     "pace": 0.95,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Research on this next-generation rocket cost 3 billion dollars in 2025, close to three quarters of what the whole rocket business sold that year.",
+     "tone": "heavier on the cost",
+     "pace": 1.01,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 3,
+     "text": "It had not yet flown a single mission that brought in revenue.",
+     "tone": "quiet, puzzled",
+     "pace": 0.95,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 29,
+   "section": "Chapter 3: The dish pays",
+   "tone": "the flip of the story",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "It's easy to think of SpaceX as a rocket company.",
+     "tone": "light, everyday",
+     "pace": 1.02,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 1,
+     "text": "But by 2025, on our reading of the figures, it had become a satellite-internet business that builds its own rockets.",
+     "tone": "slow, revealing",
+     "pace": 0.93,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 2,
+     "text": "Of those two, the rockets were the part losing money.",
+     "tone": "low, dry",
+     "pace": 0.95,
+     "pause_after_s": 1.0
+    }
+   ]
+  },
+  {
+   "p": 30,
+   "section": "Chapter 4: A third business, and a share sale",
+   "tone": "new chapter, alert",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Then, in June 2026, SpaceX published its prospectus, the document a company files before selling shares to the public.",
+     "tone": "crisp",
+     "pace": 1.03,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Inside it was the third business, AI.",
+     "tone": "lower, pointed",
+     "pace": 0.95,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 31,
+   "section": "Chapter 4: A third business, and a share sale",
+   "tone": "storytelling, a step back in time",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Months earlier, on 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.",
+     "tone": "easy",
+     "pace": 1.0,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 32,
+   "section": "Chapter 4: A third business, and a share sale",
+   "tone": "conspiratorial, then a rule to remember",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it.",
+     "tone": "pointing at the man",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "From here on, every figure for SpaceX as a whole includes them.",
+     "tone": "firm",
+     "pace": 0.99,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 33,
+   "section": "Chapter 4: A third business, and a share sale",
+   "tone": "from rising to sobering",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "On that count, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025.",
+     "tone": "upbeat",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "You might take that for a healthy company.",
+     "tone": "light, friendly",
+     "pace": 1.02,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 2,
+     "text": "But in 2025, running the business cost more than it brought in.",
+     "tone": "the turn, lower",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Add interest on its debt, tax and the rest, and its costs came to about 4.9 billion dollars more than everything it earned.",
+     "tone": "slower on the number",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Accountants call that a net loss.",
+     "tone": "kind, dry",
+     "pace": 0.96,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 34,
+   "section": "Chapter 4: A third business, and a share sale",
+   "tone": "investigator",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Most of the trouble was the AI business.",
+     "tone": "pointing",
+     "pace": 0.97,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Ads on X brought in sales that year, and so did subscriptions, data deals and access to its Grok AI models.",
+     "tone": "quick",
+     "pace": 1.07,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Still, it lost 6.4 billion dollars on its operations.",
+     "tone": "serious on the loss",
+     "pace": 0.94,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Starlink's whole profit couldn't cover that.",
+     "tone": "flat, final",
+     "pace": 0.93,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 35,
+   "section": "Chapter 4: A third business, and a share sale",
+   "tone": "a promise remembered, then excitement",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In that same Seattle talk of 2015, Musk had also said, \"We won't take SpaceX public for quite a long time\", and not before regular flights to Mars.",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; even and fair, no irony",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "Eleven years on, the plan had changed.",
+     "tone": "plain, a small turn",
+     "pace": 0.95,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 2,
+     "text": "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors.",
+     "tone": "excited",
+     "pace": 1.05,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 3,
+     "text": "When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs.",
+     "tone": "build to the number",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "That was about 4.6 years of sales, at its 2025 pace.",
+     "tone": "amazed",
+     "pace": 0.95,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 36,
+   "section": "Chapter 4: A third business, and a share sale",
+   "tone": "checking the small print",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Growth is what the prospectus said the money was for.",
+     "tone": "light",
+     "pace": 1.02,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "First on its list was AI computing, then launch and satellites.",
+     "tone": "stress on \"first\"",
+     "pace": 1.0,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 37,
+   "section": "Chapter 5: The third quarter of 2026",
+   "tone": "raised eyebrow, then steady, then two open questions",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow.",
+     "tone": "quicker, amused",
+     "pace": 1.05,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Investors bought 25 billion dollars of its bonds, which means they lend it money now and get it back later, with interest.",
+     "tone": "slow, simple",
+     "pace": 0.97,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Some of that cleared an older debt, a stop-gap called a bridge loan.",
+     "tone": "brisk",
+     "pace": 1.05,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "By the end of June 2026, SpaceX had a pile of about 100 billion dollars, most of it cash and the rest lent to governments.",
+     "tone": "weight on the number",
+     "pace": 0.96,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 4,
+     "text": "Where is that pile going?",
+     "tone": "rising, curious",
+     "pace": 0.96,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 5,
+     "text": "Can the business pay its own way yet?",
+     "tone": "rising, doubtful",
+     "pace": 0.96,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 38,
+   "section": "Chapter 5: The third quarter of 2026",
+   "tone": "rolling up sleeves",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Start with the money coming in.",
+     "tone": "inviting",
+     "pace": 1.02,
+     "pause_after_s": 0.25
+    },
+    {
+     "s": 1,
+     "text": "Sales in the third quarter of 2026 were about 2.6 times what they had been a year earlier.",
+     "tone": "climbing",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "About 75 percent of that jump came from AI.",
+     "tone": "lean in, slower",
+     "pace": 0.95,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 39,
+   "section": "Chapter 5: The third quarter of 2026",
+   "tone": "brisk explainer",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "SpaceX gives three main reasons for that.",
+     "tone": "clear",
+     "pace": 1.03,
+     "pause_after_s": 0.25
+    },
+    {
+     "s": 1,
+     "text": "It had started renting out its computing power, to customers such as the AI firm Anthropic.",
+     "tone": "quick",
+     "pace": 1.05,
+     "pause_after_s": 0.25
+    },
+    {
+     "s": 2,
+     "text": "More people were using Grok.",
+     "tone": "quicker, short",
+     "pace": 1.06,
+     "pause_after_s": 0.25
+    },
+    {
+     "s": 3,
+     "text": "Cursor helped too, an AI coding company it bought in August 2026.",
+     "tone": "quick",
+     "pace": 1.05,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Anthropic alone agreed to pay 1.25 billion dollars a month.",
+     "tone": "weigh the number",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "Over a full year, that would be about 15 billion, though after the first three months, either side may walk away.",
+     "tone": "a shrug on \"walk away\"",
+     "pace": 1.0,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 40,
+   "section": "Chapter 5: The third quarter of 2026",
+   "tone": "adding up on the table",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Earlier, we asked which of the three pays for the others.",
+     "tone": "a callback, warmer",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "We added up what each business made or lost from its day-to-day running over the first nine months of 2026.",
+     "tone": "methodical",
+     "pace": 1.02,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of 705 million dollars, before interest and tax.",
+     "tone": "build, then settle on \"small\"",
+     "pace": 0.97,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 3,
+     "text": "Only Starlink was paying its own running costs.",
+     "tone": "low, certain",
+     "pace": 0.92,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 41,
+   "section": "Chapter 5: The third quarter of 2026",
+   "tone": "correcting the picture",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Profit leaves something out, though, because SpaceX was also spending heavily on building.",
+     "tone": "lean in",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites.",
+     "tone": "patient list",
+     "pace": 1.02,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 42,
+   "section": "Chapter 5: The third quarter of 2026",
+   "tone": "serious; the key sum of the chapter",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In the third quarter alone, SpaceX spent 19.6 billion dollars on building.",
+     "tone": "heavy, familiar number",
+     "pace": 0.97,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "That's the number we started with.",
+     "tone": "short, a nod back",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "After paying its running costs, its operations brought in 9.6 billion dollars of cash, far more than its profit.",
+     "tone": "lighter, surprised",
+     "pace": 1.02,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front.",
+     "tone": "quick aside",
+     "pace": 1.06,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Even so, by our arithmetic, SpaceX was about 10 billion dollars short.",
+     "tone": "slow, the gap",
+     "pace": 0.92,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 43,
+   "section": "Chapter 5: The third quarter of 2026",
+   "tone": "quiet concern",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "All the while, the pile was shrinking.",
+     "tone": "low, short",
+     "pace": 0.94,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months.",
+     "tone": "even; a small stress on \"together\"",
+     "pace": 1.0,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 44,
+   "section": "Chapter 5: The third quarter of 2026",
+   "tone": "sharp comparison",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Now set that building against what each business sells.",
+     "tone": "inviting",
+     "pace": 1.03,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for AI.",
+     "tone": "slow on \"2 dollars and 18 cents\", then wait",
+     "pace": 0.92,
+     "pause_after_s": 0.7
+    },
+    {
+     "s": 2,
+     "text": "For the rockets it was about 91 cents, and for Starlink only about 29 cents.",
+     "tone": "quick, thrown away",
+     "pace": 1.08,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "AI took most of the building money.",
+     "tone": "flat, certain",
+     "pace": 0.94,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 45,
+   "section": "Chapter 6: What SpaceX says it is building",
+   "tone": "raising the stakes",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "And it wasn't a one-off.",
+     "tone": "grave, short",
+     "pace": 0.94,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "In the first nine months of 2026, sales almost doubled from a year earlier, to 27.1 billion dollars.",
+     "tone": "quick climb",
+     "pace": 1.04,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Spending on building more than tripled.",
+     "tone": "harder",
+     "pace": 0.98,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 3,
+     "text": "The gap was getting wider.",
+     "tone": "low, slow",
+     "pace": 0.92,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 46,
+   "section": "Chapter 6: What SpaceX says it is building",
+   "tone": "relief, some good news",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "But there is work lined up, which SpaceX calls its backlog.",
+     "tone": "brighter",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Customers have signed up for it, and sometimes already paid, but it isn't done yet.",
+     "tone": "simple",
+     "pace": 1.02,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "At the end of 2025, that came to 28.4 billion dollars.",
+     "tone": "low start",
+     "pace": 1.0,
+     "pause_after_s": 0.25
+    },
+    {
+     "s": 3,
+     "text": "Nine months later, it was 63 billion, and SpaceX expects about two thirds of it to count as sales within a year.",
+     "tone": "climbing",
+     "pace": 1.02,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "One of the new orders is to land cargo on the Moon with Starship.",
+     "tone": "a smile on \"the Moon\"",
+     "pace": 0.97,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 47,
+   "section": "Chapter 6: What SpaceX says it is building",
+   "tone": "lift-off, wonder",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "That rocket is still new.",
+     "tone": "quiet setup",
+     "pace": 0.98,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Starship reached orbit for the first time in the third quarter of 2026, carrying 26 Starlink satellites of a new generation.",
+     "tone": "excited",
+     "pace": 1.05,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "SpaceX says it was also Starship's first mission to bring in revenue.",
+     "tone": "proud, measured",
+     "pace": 1.0,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 3,
+     "text": "Then, in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower.",
+     "tone": "excited, then a beat after \"launch tower\"",
+     "pace": 1.03,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 4,
+     "text": "Being able to reuse a rocket, Musk wrote, is \"the fundamental breakthrough needed to make life multiplanetary\".",
+     "tone": "the quote: a small change of tone, a person speaking, no imitation; thoughtful, slower",
+     "pace": 0.95,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 48,
+   "section": "Chapter 6: What SpaceX says it is building",
+   "tone": "looking ahead",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Huge plans are riding on it.",
+     "tone": "wide, imagining",
+     "pace": 0.96,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for 2029.",
+     "tone": "big, open",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them.",
+     "tone": "quick",
+     "pace": 1.05,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 49,
+   "section": "Chapter 6: What SpaceX says it is building",
+   "tone": "scale building step by step, then doubt, then far out",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The biggest bill, though, is for AI.",
+     "tone": "heavy",
+     "pace": 0.95,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Think of data centres full of chips, measured by the electricity they can draw.",
+     "tone": "teacher",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "SpaceX's computing capacity nearly tripled in a year, to 1.7 gigawatts by September 2026.",
+     "tone": "surprised",
+     "pace": 1.03,
+     "pause_after_s": 0.55
+    },
+    {
+     "s": 3,
+     "text": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment.",
+     "tone": "careful with the names",
+     "pace": 1.02,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 4,
+     "text": "SpaceX will rent it over about five years, rather than pay for it all at once.",
+     "tone": "practical, lighter",
+     "pace": 1.05,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 5,
+     "text": "Two other plans are less certain.",
+     "tone": "doubtful, slower",
+     "pace": 0.94,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 6,
+     "text": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars.",
+     "tone": "plain, moving",
+     "pace": 1.04,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 7,
+     "text": "Musk called it \"the most epic chip-building effort\", but SpaceX's own prospectus had warned that it might not succeed.",
+     "tone": "Musk's words with relish, then a dry step down",
+     "pace": 0.99,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 8,
+     "text": "The other is to put AI computers in orbit.",
+     "tone": "dreamy",
+     "pace": 0.95,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 9,
+     "text": "In SpaceX's words, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
+     "tone": "the quote: formal, slower",
+     "pace": 0.96,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 50,
+   "section": "Chapter 7: Good news, then what could go wrong",
+   "tone": "sunny; a real lift after the heavy chapter",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "There is good news in the same filings, too.",
+     "tone": "smile",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Starlink's operating profit in the third quarter was about double a year earlier.",
+     "tone": "bright",
+     "pace": 1.03,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
+     "tone": "pleased, slower on \"first time\"",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "The biggest spender had, for one quarter, covered its own running costs.",
+     "tone": "balanced",
+     "pace": 0.98,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 51,
+   "section": "Chapter 7: Good news, then what could go wrong",
+   "tone": "the mood drops",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The filings also set out what could go wrong.",
+     "tone": "lower, slower",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "A single customer of the AI business accounted for 34.5 percent of SpaceX's sales in that same quarter.",
+     "tone": "serious",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "The filing doesn't name it, so any name would be a guess.",
+     "tone": "level, honest",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "But if that one customer left, about a third of the company's sales would go with it.",
+     "tone": "quiet warning",
+     "pace": 0.93,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 52,
+   "section": "Chapter 7: Good news, then what could go wrong",
+   "tone": "even, factual, no judgement",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Musk himself is on that list too.",
+     "tone": "short, pointed",
+     "pace": 0.96,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Once the shares were sold, the prospectus said, he would control about 82 percent of the shareholder votes, enough to decide them on his own.",
+     "tone": "measured",
+     "pace": 1.01,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Elsewhere, SpaceX names its dependence on him as a risk.",
+     "tone": "neutral",
+     "pace": 1.02,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 53,
+   "section": "Chapter 7: Good news, then what could go wrong",
+   "tone": "honest, light concern",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Not every number is going up, either.",
+     "tone": "plain",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Launches fell to 35 in the third quarter of 2026, from 44 a year earlier.",
+     "tone": "falling",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "Starlink kept adding consumer subscribers, but each one paid less on average than a year before.",
+     "tone": "even",
+     "pace": 1.04,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 54,
+   "section": "Chapter 7: Good news, then what could go wrong",
+   "tone": "gossip, then the news",
+   "pace": "brisk",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs.",
+     "tone": "intrigued",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Word came on 20 October 2026, when SpaceX said its board had set up a special committee to look at combining the two.",
+     "tone": "alert",
+     "pace": 1.05,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 55,
+   "section": "Chapter 7: Good news, then what could go wrong",
+   "tone": "let down, plain",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Nothing came of it.",
+     "tone": "short, flat, after a beat",
+     "pace": 0.92,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 1,
+     "text": "On 7 December 2026, SpaceX said the two sides were \"unable to reach agreement on price and other terms\".",
+     "tone": "formal on the quote",
+     "pace": 0.99,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "It would carry on as a separate company.",
+     "tone": "level",
+     "pace": 1.0,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 56,
+   "section": "Chapter 7: Good news, then what could go wrong",
+   "tone": "open, curious; the pauses do the work",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The filings leave two big questions open.",
+     "tone": "quiet",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Who is that one customer?",
+     "tone": "real question",
+     "pace": 0.95,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 2,
+     "text": "How will the share-sale money be split between AI, launch and satellites?",
+     "tone": "real question, rising",
+     "pace": 0.98,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 57,
+   "section": "Payoff",
+   "tone": "the answer; warm, gathering pace, then sober",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So who has paid for SpaceX?",
+     "tone": "the big question, slow",
+     "pace": 0.92,
+     "pause_after_s": 0.7
+    },
+    {
+     "s": 1,
+     "text": "First it was its founder and private investors.",
+     "tone": "warm",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "Next came NASA, milestone by milestone and later delivery by delivery.",
+     "tone": "stepping",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 3,
+     "text": "After that came the millions of people paying for Starlink.",
+     "tone": "fuller",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 4,
+     "text": "Since June 2026, the new money has come from the buyers of its shares and its bonds.",
+     "tone": "fuller still",
+     "pace": 1.02,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 5,
+     "text": "Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces.",
+     "tone": "drop",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "On our reading of the figures, that new money is paying the difference.",
+     "tone": "quiet, certain",
+     "pace": 0.94,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 58,
+   "section": "Payoff",
+   "tone": "forward-looking",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Three things are still to come.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking.",
+     "tone": "clear",
+     "pace": 1.04,
+     "pause_after_s": 0.4
+    }
+   ]
+  },
+  {
+   "p": 59,
+   "section": "Payoff",
+   "tone": "a date to remember, then a dry aside",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end.",
+     "tone": "weight on the date",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "After that, he is free to sell some of them, though that money would go to him, not to SpaceX.",
+     "tone": "light; dip on \"not to SpaceX\"",
+     "pace": 1.0,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 60,
+   "section": "Payoff",
+   "tone": "last clue, then the closing line",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "During 2027, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones.",
+     "tone": "even",
+     "pace": 1.03,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "One will be paid for mostly in new SpaceX shares rather than cash.",
+     "tone": "plain",
+     "pace": 1.0,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 2,
+     "text": "Once again, its shares would be paying for the next step.",
+     "tone": "slow, closing",
+     "pace": 0.92,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 61,
+   "section": "Close",
+   "tone": "friendly, direct",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings.",
+     "tone": "honest",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "This video is for education only, not investment advice.",
+     "tone": "plain and clear",
+     "pace": 1.0,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 2,
+     "text": "Who do you think will pay for SpaceX's next step?",
+     "tone": "warm, a real question left open",
+     "pace": 0.95,
+     "pause_after_s": 0
+    }
+   ]
+  }
+ ],
+ "changed_paragraphs": [
+  6,
+  8,
+  13,
+  14,
+  17,
+  20,
+  22,
+  26,
+  35,
+  47
+ ],
+ "changed_passages": [
+  6,
+  7,
+  9,
+  15,
+  16,
+  17,
+  18,
+  21,
+  24,
+  25,
+  27,
+  32,
+  44,
+  45,
+  64,
+  65
+ ]
+}
