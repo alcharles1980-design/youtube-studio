@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/lessons-dec31)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "Lessons due by 31 Dec worked off, new checks where one was missing",
+  "current_task": "lessons due by 31 Dec worked off",
   "project": "youtube-studio",
   "branch": "ops/lessons-dec31",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "bash scripts/ship.sh --resume",
+  "next_step": "nothing left on this branch once it is merged; go on with video/spacex-v6",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",
