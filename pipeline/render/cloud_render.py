@@ -643,6 +643,7 @@ def _continue_launch(api, work, rec, launch=True, timeout=None):
         worst = round(sum(rec['timeouts'][j['k']] / 60 * rec['price'] for j in todo_jobs) * ATTEMPTS, 4)
         share = rec['estimate'] / len(rec['jobs'])      # one ESTIMATE row a job; a launched job's row stays in the month, a NOT_NEEDED job's was replaced by its $0 ACTUAL: only the jobs launched now come out (review 2 row 4)
         ok, lines = guard(share * len(todo_jobs), worst, len(todo_jobs), rec.get('tooling', False), spend_now=-share * len(todo_jobs), video=rec.get('video_dir') or ROOT / 'content' / rec['video']); print('\n'.join(lines))
+        if ok: ok, line = paidjob.credit_left(api, share * len(todo_jobs)); print(line)
         if not ok: print(f'nothing was launched; run {tag} stays as it is: abandon it or fix the cause'); return 2
     print(f"continuing the launch of run {tag} (a crash left it half launched); jobs that already exist are adopted"); launch_jobs(api, work, rec)
     if all(j['terminal'] and j['fetched'] for j in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'nothing-to-film'; rec['closed_at'] = now_utc(); save_run(work, rec); return 0
@@ -669,6 +670,7 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
     worst = round(sum(t / 60 * price for t in tos) * ATTEMPTS, 4)
     print(f'{len(film)} chunks over {len(jobs)} job(s); basis {basis}')
     ok, lines = guard(est, worst, len(jobs), tooling, video=video); print('\n'.join(lines))
+    if ok: ok, line = paidjob.credit_left(api, est); print(line)      # the account's own balance, before any record, row or upload
     if not ok: return 2
     import jobids; tag = jobids.new_tag(video.name[11:] or video.name, 'film')
     if rec:      # the closed record goes to the history

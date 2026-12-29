@@ -123,6 +123,16 @@ def test_intent_and_estimate_rows_before_launch_and_job_shape():
     assert 'hf download' not in C.JOB_PY and "huggingface_hub import" in C.JOB_PY
     tags = {u[0].split('/')[1] for u in api.uploads}; assert len(tags) == 1
 
+def test_an_empty_account_refuses_the_film_before_any_record_row_or_upload():
+    import paidjob
+    ROWS.clear(); w, v = make_page(); api = FakeApi()
+    with Patched((paidjob, 'account_usd', lambda a: 0.001)): rc = _start(w, v, api)
+    assert rc == 2 and not api.launched and not api.uploads and not ROWS and not C.load_run(w), 'an empty account launched, uploaded or wrote something'
+    rc = _start(w, v, api, n=2); rec = _rec(w); assert rc == 3
+    rec['phase'] = 'launching'; rec['jobs'][1]['job_id'] = None; rec['jobs'][1]['launching'] = None; api.launched.pop(); C.save_run(w, rec); n = len(api.launched)      # half launched, then the credit ran out
+    with Patched((paidjob, 'account_usd', lambda a: 0.0)): rc = C.start(api, v, w, 2, 'cpu-upgrade')
+    assert rc == 2 and len(api.launched) == n and C.is_open(C.load_run(w)), 'a half launched run waits for funds, it is not lost'
+
 def test_no_second_start_while_a_record_is_open_and_wait_never_launches():
     w, v = make_page(); api = FakeApi('RUNNING'); _start(w, v, api); n = len(api.launched); est = len(ROWS)
     for _ in range(5):

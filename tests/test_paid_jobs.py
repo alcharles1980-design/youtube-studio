@@ -1,7 +1,7 @@
 """Every paid Hugging Face job (pictures, depth, voice, video clips) goes through pipeline/paidjob.py: one run record a job, launched once, adopted not relaunched, the money guard and an
 ESTIMATE row before the launch, an off switch, a $0 close on a refused job, an ACTUAL row after. FAKE HUB ONLY: each launcher runs as its real command line in a scratch copy of the repo, with a
 stand-in `huggingface_hub` package first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent. Run: python3 tests/test_paid_jobs.py"""
-import atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile, types
+import contextlib, atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ.setdefault('YS_HEAVY_LOCK', tempfile.mkdtemp(prefix='ys_heavy_') + '/heavy.lock')      # fake launches never take the machine's real heavy lock
 
@@ -27,6 +27,7 @@ def _job(j):
     st = 'CANCELED' if j['canceled'] else _stage()
     return types.SimpleNamespace(id=j['id'], labels=j['labels'], status=types.SimpleNamespace(stage=st), durations=types.SimpleNamespace(running_secs=j['secs']), started_at=None, finished_at=None, created_at=None)
 class HfApi:
+    if os.environ.get('FAKE_ENDPOINT'): endpoint = os.environ['FAKE_ENDPOINT']      # a real little server: the balance is read over HTTP as in life
     def create_repo(self, *a, **k): pass
     def upload_file(self, *, path_or_fileobj, path_in_repo, **k):
         if os.environ.get('FAKE_UPLOAD_FAILS'): raise OSError('upload failed')
@@ -330,6 +331,40 @@ def test_an_auth_or_credit_refusal_costs_nothing():
     for code in ('401', '402', '403'):
         R = Repo(); rc, out = R.wan(FAKE_AUTH=code); expect(rc != 0 and R.spent() == 0 and [r for r in R.rows() if 'NEVER_LAUNCHED' in r['what']], f'{code}: {R.rows()} {out[-300:]}')
         expect(('NO CREDIT' in out) is (code == '402'), f'{code}: an empty balance must be said in plain words, and nothing else may be called one: {out[-300:]}')
+
+
+@contextlib.contextmanager
+def balance_server(body, status=200):
+    """the hub's credits page. Yields (its address, the requests it got)"""
+    import http.server, threading
+    seen = []
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append((self.path, self.headers.get('Authorization'))); self.send_response(status); self.end_headers(); self.wfile.write(body if isinstance(body, bytes) else json.dumps(body).encode())
+        def log_message(self, *a): pass
+    s = http.server.HTTPServer(('127.0.0.1', 0), H); threading.Thread(target=s.serve_forever, daemon=True).start()
+    try: yield f'http://127.0.0.1:{s.server_port}', seen
+    finally: s.shutdown(); s.server_close()
+
+
+def test_the_accounts_own_balance_is_looked_at_before_a_launch():
+    money = lambda v: {'billingMode': 'prepaid', 'balanceUsd': v}
+    for k in LAUNCHERS:      # nothing left: refused before a row, an upload or a job
+        with balance_server(money(0)) as (url, seen):
+            R = Repo(); rc, out = getattr(R, k)(FAKE_ENDPOINT=url)
+            expect(rc != 0 and 'NO CREDIT' in out and not R.jobs() and not R.rows() and not R.uploads(), f'{k}: an empty account must refuse before anything is written: rc {rc} {R.rows()} {out[-300:]}')
+            expect(seen and seen[0] == ('/api/settings/billing/credits', 'Bearer fake-token') and 'fake-token' not in out, f'{k}: the balance is asked for once, and the token is never printed: {seen} {out[-200:]}')
+    with balance_server(money(4.0)) as (url, _): R = Repo(); rc, out = R.voice(FAKE_ENDPOINT=url); expect(len(R.jobs()) == 1 and 'CREDIT: $4.00' in out and 'LOW' in out, f'a low balance launches and says so: {out[-300:]}')
+    with balance_server(money(52.57)) as (url, _): R = Repo(); rc, out = R.voice(FAKE_ENDPOINT=url); expect(len(R.jobs()) == 1 and 'CREDIT: $52.57' in out and 'LOW' not in out, f'plenty left: {out[-300:]}')
+    for what, body, status in (('an error page', b'<html>', 500), ('no JSON', b'<html>', 200), ('a list', [], 200), ('no figure', money(None), 200), ('a word', money('12'), 200), ('billed afterwards', {'billingMode': 'postpaid', 'balanceUsd': 0}, 200)):
+        with balance_server(body, status) as (url, _):
+            R = Repo(); rc, out = R.voice(FAKE_ENDPOINT=url); expect(len(R.jobs()) == 1 and 'could not be read' in out, f'{what}: a balance that cannot be read stops nothing and is said: rc {rc} {out[-300:]}')
+
+
+def test_balance_command():
+    for v, want in ((52.57, 0), (4.0, 1), (0, 1)):
+        with balance_server({'billingMode': 'prepaid', 'balanceUsd': v}) as (url, _): R = Repo(); rc, out = R.pj('balance', FAKE_ENDPOINT=url); expect(rc == want and f'${v:.2f}' in out, f'{v}: rc {rc} {out[-200:]}')
+    R = Repo(); rc, out = R.pj('balance'); expect(rc == 1 and 'could not be read' in out, f'unreadable: rc {rc} {out[-200:]}')
 
 
 def test_fetch_without_a_record_names_the_video_or_refuses():
