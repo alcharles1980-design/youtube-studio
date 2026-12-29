@@ -229,6 +229,12 @@ for s_ in sents:
 for s1, s2 in zip(sents, sents[1:]):
     h = same_fact_across(s1, s2)
     if h: print(f"  [F29] {(s1[h[0][0]:] + ' ' + s2[:h[1][1]])!r} across two sentences: {s1[:70]} | {s2[:70]}")
+# R16 (Albert, 19 Dec 2026): a money figure is followed by a plain sentence on what it means. No script can judge the meaning, so this lists the paragraphs that END on one.
+_MONEY = re.compile(r"\$\s?\d|\b\d[\d,.]*\s*(?:(?:hundred|thousand|million|billion|trillion)\s+)?dollars?\b", re.I)
+print("\nMONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)")
+for l in lines:
+    last = [x for x in re.split(r"(?<=[.?!])\s+", l) if x][-1:]
+    if last and _MONEY.search(last[0]): print("   … " + last[0][:160])
 print("\nKNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)")
 import os
 _kw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_wrong.tsv")
@@ -237,3 +243,26 @@ for row in open(_kw):
     pat, fid, why = (row.rstrip("\n").split("\t") + ["", ""])[:3]
     for s_ in sents:
         if re.search(pat, s_, re.I): print(f"  [{fid}] {why}: {s_[:120]}")
+# the words the viewer READS (i164, 19 Dec 2026): the same list over the scene file and the picture plan's own text, printed in this list so every reader of it sees them
+import ast, pathlib
+_vis = pathlib.Path(sys.argv[1]).resolve().parent / "visuals"
+def _screen_words(f):
+    if f.suffix == ".py":
+        try: tree = ast.parse(f.read_text())
+        except SyntaxError: return []
+        return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    import yaml
+    out = []
+    def walk(x, k=""):
+        if isinstance(x, dict): [walk(v, a) for a, v in x.items()]
+        elif isinstance(x, list): [walk(v, k) for v in x]
+        elif isinstance(x, str) and k in ("headline", "words", "source_line", "credit"): out.append(x)
+    try: walk(yaml.safe_load(f.read_text()) or {})
+    except yaml.YAMLError as e: print(f"  [UNREAD] {f.name} cannot be read ({type(e).__name__}): its screen words were not checked")
+    return out
+for f in ([_vis / "SCENES.yaml"] if (_vis / "SCENES.yaml").exists() else [_vis / n for n in ("spec.py", "hook_page.py", "panels.py", "charts.py")]):
+    for t in (_screen_words(f) if f.exists() else []):
+        for row in open(_kw):
+            if row.startswith("#") or not row.strip(): continue
+            pat, fid, why = (row.rstrip("\n").split("\t") + ["", ""])[:3]
+            if re.search(pat, t, re.I): print(f"  [{fid}] on screen, {f.name}: {why}: {t[:120]}")

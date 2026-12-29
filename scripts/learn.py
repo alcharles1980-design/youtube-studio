@@ -280,6 +280,8 @@ mem_lines = _one_record_safe(mem_lines)
 if mem_lines: append_under(MEMORY, "Learnings (auto)", mem_lines, mem_keys, fuzzy=True)
 for part in (H_EXACT, H_OURS, H_NOT):
     got = [(l, w) for p_, l, w in corr_lines if p_ == part]
+    filed = {norm(l) for l in CORRECTIONS.read_text().splitlines()} if CORRECTIONS.exists() else set()      # a retro digested twice files its line once (i505)
+    got = [(l, w) for l, w in got if norm(l) not in filed]
     if got: append_under(CORRECTIONS, part, [l for l, _ in got], [w for _, w in got])
 for skill, lines in skill_lessons.items():
     target = SKILLS / skill / "LEARNINGS.md" if (SKILLS / skill / "SKILL.md").exists() else L / "external-skills" / f"{skill}.md"

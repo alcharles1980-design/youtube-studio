@@ -75,6 +75,12 @@ def split_flaw(text, known):
     if m.group(1) != "NEW" and m.group(1) not in known: die(f"--correction: {m.group(1)!r} is not a flaw id in channel/SCRIPT_FLAWS.md or PILOT_LESSONS.md; use NEW if none fits")
     return m.group(1), m.group(2).strip()
 
+ANSWER = re.compile(r"(?i)\W*(yes|no|ok|okay|sure|not now|go ahead|build it now|do it|yes is the answer|yes,? you can\b(?!.*\b(?:but|not|only|instead|should|except)\b)[^.?!]*)\W*(\(recommended\)\W*)?")
+
+def is_answer(text):
+    """'Yes', 'Not now (Recommended)', 'yes, you can work on that': six such answers were filed as corrections on 23 Dec 2026 and sat in the coach's inbox with nothing to check."""
+    return bool(ANSWER.fullmatch(text.strip()))
+
 def parse_skill(s):
     parts = s.split(":", 3)
     if len(parts) > 1 and parts[1] not in RESULTS: die(f'--skill {s!r}: the result must be one of {"|".join(RESULTS)} (name:ok | name:fail:"lesson":"fix" | name:deviated:"lesson")')
@@ -137,6 +143,7 @@ def main():
         if c not in flaws:
             sp = split_flaw(c, known)
             if sp: flaws[sp[1]] = sp[0]; r["corrections"][r["corrections"].index(c)] = sp[1]; srcs[sp[1]] = srcs.pop(c, srcs.get(sp[1])); c = sp[1]
+        if is_answer(c): die(f"correction {c[:50]!r} is an answer to a question, not a correction: it holds no lesson. Write it in memory/DECISIONS.md with the question it answers (an approval: scripts/approve.py record)")
         if c not in flaws: die(f"correction {c[:50]!r} has no flaw id: give it as \"<ID>: words\" or in correction_flaws (an id, or NEW)")
         if c not in srcs: die(f"correction {c[:50]!r} has no source: give correction_sources (who said it)")
     r["correction_flaws"], r["correction_sources"] = flaws, srcs

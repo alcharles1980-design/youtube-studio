@@ -25,4 +25,8 @@ with tempfile.TemporaryDirectory() as d:
     msg = same(f); checked += 1
     if msg: fails.append(f'throw-away script with [..] in the words: {msg}')
     if '[sic]' not in versions.spoken_text(f): fails.append('a [..] inside the spoken words was dropped from spoken_text')
+    # i149 / i156: a picture note with no words after it has no sentence, so its paragraph breaks the film's builder: refused where the lines are made
+    for text, want in (('## Hook\n[a box] It rose.\n[only a picture]\n\n## Chapter 1\n[b] It fell.\n', 1), ('## Hook\n[a box] It rose.\n\n## Sources\n[x]\n', 0)):
+        f.write_text(text); r = subprocess.run([sys.executable, str(ROOT / 'pipeline/voice/prep_lines.py'), str(f), str(f) + '.json'], capture_output=True, text=True, timeout=120)
+        if r.returncode != want or (want and ('line 3' not in r.stderr or 'no spoken words' not in r.stderr)): fails.append(f'prep_lines on {text[:50]!r}: exit {r.returncode}, wanted {want}: {r.stderr[-200:]}')
 print('\n'.join(fails) if fails else f'spoken_text test: all good ({checked} scripts)'); sys.exit(1 if fails else 0)

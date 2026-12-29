@@ -59,7 +59,14 @@ try:
                        (('--task', 't', '--outcome', 'success', '--correction', 'P26: too slow', '--correction-from', 'albert', '--source', 'nocolon'), 'albert with a bad --source')):
         r = run('scripts/retro.py', *args); err = (r.stderr + r.stdout).strip()
         ok(r.returncode == 2 and 'Traceback' not in err and len(err.splitlines()) == 1, f'retro {what}: one plain line, rc 2 (got rc {r.returncode}: {err[:120]})')
+    # i463-i470 (28 Dec 2026): six bare answers of 23 Dec were filed as corrections and waited in the coach's inbox with nothing to check
+    say = lambda words: run('scripts/retro.py', '--task', 't', '--outcome', 'success', '--correction', 'NEW: ' + words, '--correction-from', 'x')
+    for words in ('Yes (Recommended)', 'Build it now', 'Not now (Recommended)', 'yes, you can work on that provision for the first version.', 'Yes...', 'YES is the answer'):
+        r = say(words); ok(r.returncode == 2 and 'not a correction' in r.stderr + r.stdout, f'an answer is refused as a correction: {words}: {r.stdout}{r.stderr}')
     ok(not list((S / 'learning/retros').glob('*.jsonl')), 'a refused retro writes nothing')
+    for words in ('too slow', 'No, the chart is wrong', 'Yes but the labels are too small', 'yes, you can keep it but not the red border'):
+        r = say(words); ok(r.returncode == 0, f'a short correction is still taken: {words}: {r.stderr[-150:]}')
+    for f in (S / 'learning/retros').glob('*.jsonl'): f.unlink()
 
     # ---- 3. Albert's exact words: only with a source that quotes them (R16)
     r = run('scripts/retro.py', '--task', 'a', '--outcome', 'partial', '--correction', 'NEW: The labels are far too small on a phone and the chart is hard to read.',
@@ -85,6 +92,9 @@ try:
     ok('use blue buttons' not in p1 and 'use blue buttons' in p2, 'a retro cannot witness itself (learning/ is barred as a source)')
     ok('shorten the title' not in p1 and 'shorten the title' in p2 and 'not a place where his words are recorded' in p2, 'a reviewer prompt as the source is filed in our words, never as his exact words (G5): ' + p2[-300:])
     ok('use green headers' in p3 and 'use green headers' not in p1 + p2, 'a correction from an outside AI is filed Not from Albert')
+    # i505: the same retro digested twice (processed.txt set back after a merge) files its line once
+    before = corr(); pro = S / 'learning/processed.txt'; ids = pro.read_text(); inbox = (S / 'evals/INBOX.md').read_text(); pro.write_text(''); run('scripts/learn.py')
+    ok(ids and corr() == before, f'a second digest wrote {len(corr().splitlines()) - len(before.splitlines())} correction line(s) again'); pro.write_text(ids); (S / 'evals/INBOX.md').write_text(inbox)
     ok('make it red' in p3 and 'make it red' not in p1 + p2, 'an imported retro is filed Not from Albert even if it says albert')
     r = run('scripts/learn.py', '--verify-corrections'); ok(r.returncode == 0 and '0 problem' in r.stdout, 'verify-corrections passes on honest lines: ' + r.stdout[-150:])
     t = corr(); (S / 'memory/CORRECTIONS.md').write_text(t.replace('far too small on a phone', 'much too small on a phone'))

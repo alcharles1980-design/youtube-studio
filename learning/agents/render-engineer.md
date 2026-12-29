@@ -5,8 +5,8 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i256 PL119 -> Disk filled by files already on Hugging Face -> no check yet
 - i315 NEW -> Seven review rounds on the cloud orchestrator each found a new double charge; patching... -> no check yet
 - i400 NEW -> A full test run once wrote 600 MB per 30 s of temp files... -> no check yet
-- i413 NEW -> NEW: motion_check's pixel pass cannot tell a camera move over flat colour from a... -> no check yet
-- i416 NEW -> but failed on the GitHub runner: test_card_overlap read system font paths and test_r18_imagery_tools imported... -> no check yet
-- i456 NEW -> Tests run slices of render_video.py source: before moving code, grep the tests for the... -> no check yet
-- i457 NEW -> x264 copies of the same master differ by a few pixels between the local... -> no check yet
-- ... and 74 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- i495 NEW -> GitHub's secret scan runs gitleaks' default rule generic-api-key, which the local hooks do not... -> no check yet
+- i032 PL70 -> check: test:tests/test_pipeline_render_guard.py
+- i033 PL71, P20 -> check: test:tests/test_pipeline_plan_holds.py
+- i253 PL116 -> check: test:tests/test_speedup_preview.py
+- ... and 55 more caught by a check: `evals/INBOX.md`

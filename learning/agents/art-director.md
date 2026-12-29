@@ -2,11 +2,11 @@
 Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's findings, then open rows, then rows a check now catches. Each line: id -> what is still missing -> its check; the wording is in the record (`channel/ONE_RECORD.md`).
 - Albert 2026-12-14 P22, PL60 -> opening v1: bar runs off the screen, not to scale, no purpose -> caught by: chart_complete.py
 - Albert 2026-12-14 P27, PL64 -> opening v3: at 7-11 s the animation too fast to process; logo request recorded... -> caught by: chart_complete.py, opening_check.py, pace_check.py
-- i003 P27 -> pace_check --motion: frame-difference ceiling inside a scene for P27 -> no check yet
 - i026 NEW -> art-director: declare every on-screen number in NUMBER_HOLDS; an undeclared number picture still passes the... -> no check yet
 - i061 PL60, P22 -> idea: seam_stills or a frame check fails a chart whose bar leaves the frame... -> no check yet
 - i068 PL67, P24 -> words only; idea: the picture plan names the approved reference drawing for every likeness... -> no check yet
 - i127 NEW -> NEW: hook_page templates should compute NUMBER_HOLDS from the shot table, so a re-timed voice... -> no check yet
 - i174 NEW -> NEW: charts.py `save` could keep a backup of a hand-cleaned background so an inpaint... -> no check yet
-- i184 PL85 -> plan_holds passed a hold the seam check caught: a tag drawn under a full-frame... -> no check yet
-- ... and 31 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- i198 P8 -> no check sees it. Evidence: pack stills early_01 and early_04 of WORK/pictures_v2a_old. -> no check yet
+- i208 NEW -> NEW: `slowscan` check, now written as /tmp/slowscan.py: flag any sentence over 7 s with... -> no check yet
+- ... and 28 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
