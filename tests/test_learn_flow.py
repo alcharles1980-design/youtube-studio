@@ -162,6 +162,14 @@ try:
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'test:tests/test_learn_flow.py', '--failed-without', 'removed the feature, the test went red'); ok(r.returncode == 0, 'close accepts a real test with the proof line: ' + r.stderr[-120:])
     r = run('scripts/evals.py', 'inbox', 'drop', 'i001', '--reason', 'x'); ok(r.returncode != 0, 'drop needs the reason and who decided')
     r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 2 open, 0 overdue, 0 due in 3 days', 'a closed row is no longer open or overdue: ' + r.stdout.strip())
+    # lessons_review L3: two rows closed as duplicates of a row that did not hold their lesson had no way back but a hand edit
+    keep = inbox.read_text(); later = (clock.today() + datetime.timedelta(days=9)).isoformat(); row = lambda: next(l for l in inbox.read_text().splitlines() if l.startswith('| i001 '))
+    run('scripts/evals.py', 'inbox', 'dup', 'i001', '--of', 'i002'); ok('| duplicate: i002 |' in row(), 'i001 is a duplicate first')
+    for bad_args in (('--due', later, '--by', 'coach'), ('--due', clock.today().isoformat(), '--why', 'a real reason', '--by', 'coach'), ('--due', 'soon', '--why', 'a real reason', '--by', 'coach'), ('--due', later, '--why', 'a real reason')):
+        r = run('scripts/evals.py', 'inbox', 'move', 'i001', *bad_args); ok(r.returncode == 1 and '| duplicate: i002 |' in row(), f'move refuses {bad_args}: {r.returncode}')
+    r = run('scripts/evals.py', 'inbox', 'move', 'i001', '--due', later, '--why', 'its lesson is not in that row', '--by', 'coach')
+    ok(r.returncode == 0 and f'| open | {later} |' in row() and 'coach: its lesson is not in that row (due was ' in row() and 'reopened, it was duplicate: i002)' in row(), 'move opens it again and says what it was: ' + row() + r.stderr[-200:])
+    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.startswith('inbox: 3 open, 0 overdue'), 'and it counts as open: ' + r.stdout); inbox.write_text(keep)
     inbox.write_text(inbox.read_text().replace('test:tests/test_learn_flow.py (failed', 'test:tests/gone.py (failed'))
     r = run('scripts/evals.py', 'inbox'); ok('PROBLEM' in r.stdout and 'i001' in r.stdout, 'a check row whose id does not exist is reported as a problem')
     run('scripts/learn.py'); ok('inbox: i001' in queue_urgent(), 'and it is Urgent in the queue')
