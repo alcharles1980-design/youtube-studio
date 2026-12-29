@@ -1917,14 +1917,14 @@ images:
     h: 1088
     people: true
     edit: crop of the candidate
-  v6_p14_storm:
-    p: 14
-    note: a dark stormy ocean with rain beneath heavy clouds and a distant tiny island with one small launch tower and a red light, dusk.
-    w: 1920
-    h: 1088
-    edit: crop of the candidate
   v6_p14_stage:
     p: 14
     note: a small plain rocket upper stage drifting in orbit above the bright blue Earth with white clouds and a golden sunrise on the horizon.
     w: 1920
     h: 1088
+  v6_p14_mount:
+    p: 14
+    note: an empty concrete launch pad with a steel mount and lightning mast under a heavy grey dawn sky by the sea.
+    w: 1920
+    h: 1088
+    edit: v5r_p12_04 (made for this video, not used before) graded to night, one lamp drawn on the mast

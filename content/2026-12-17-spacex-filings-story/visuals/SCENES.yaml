@@ -650,7 +650,7 @@ scenes:
     text:
       type: date
       words: 'March 2006: first flight failed'
-      arrives_on: March 2006
+      arrives_on: that failed
       place: bottom left
       at_about_s: 111.0
     credit: ILLUSTRATION
@@ -1025,7 +1025,7 @@ scenes:
     text:
       type: figure
       words: 'March 2007: about 300 kilometres'
-      arrives_on: 300 kilometres
+      arrives_on: March 2007
       place: bottom left
       at_about_s: 189.3
     credit: ILLUSTRATION
@@ -1036,7 +1036,7 @@ scenes:
     text:
       type: date
       words: 'August 2008: third try failed'
-      arrives_on: August 2008
+      arrives_on: A third
       place: top right
       at_about_s: 194.3
     credit: ILLUSTRATION
@@ -1119,8 +1119,8 @@ scenes:
       at_about_s: 216.2
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v6_p14_storm.jpg
-    from_words: would have been
+  - file: visuals/backgrounds/v6_p14_mount.jpg
+    from_words: CBS in
     seconds: 2.7
     text:
       type: quote
@@ -1144,7 +1144,7 @@ scenes:
   source_line: NASA SP-2014-617 (2014); Spaceflight Now (28 Sep 2008).
   pictures:
   - file: visuals/backgrounds/v6_p14_lift.jpg
-    from_words: This time
+    from_words: it worked
     seconds: 2.6
     text:
       type: key phrase
@@ -1492,7 +1492,7 @@ scenes:
     text:
       type: date
       words: 'June 2015: a NASA cargo flight lost'
-      arrives_on: losing a cargo
+      arrives_on: six months
       place: bottom left
       at_about_s: 298.2
     credit: ILLUSTRATION
@@ -2641,7 +2641,7 @@ scenes:
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p35_tomars.jpg
-    from_words: and not before
+    from_words: regular flights
     seconds: 3.1
     text:
       type: key phrase

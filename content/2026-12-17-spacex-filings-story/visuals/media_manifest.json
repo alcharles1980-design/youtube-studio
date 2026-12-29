@@ -8354,6 +8354,13 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/backgrounds/v6_p14_mount.jpg",
+   "sha256": "d44b8571ab0a668f7b774b3756ab577da89d8d64d217be0ff92f414ce110291c",
+   "size": 185750,
+   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v6_p14_mount.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/backgrounds/v6_p14_orbit.jpg",
    "sha256": "e48bcab361aef4a5c0bb5109e79c3a11a9e9ef72bc3648905b8bd49c18aae406",
    "size": 270792,
@@ -8386,13 +8393,6 @@
    "sha256": "0927dd51722065285f47861cca713f0ca8b1d2203e839e7fc2f5bced7b8d7807",
    "size": 323070,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v6_p14_stage.jpg",
-   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
-  },
-  {
-   "path": "visuals/backgrounds/v6_p14_storm.jpg",
-   "sha256": "58081083cbc5fda33c96b4a80fc46c15a207ef71b4e82497b7db22136ca42679",
-   "size": 314348,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/backgrounds/v6_p14_storm.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
@@ -14546,13 +14546,6 @@
    "sha256": "c1db40504407b846bb870fdd07fd490125e2aad37ac1204416410b927dbf9edd",
    "size": 62052,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/depth/v6_p14_stage.png",
-   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
-  },
-  {
-   "path": "visuals/depth/v6_p14_storm.png",
-   "sha256": "f0197e8effd683b73a66b792ffc3f80517832f2457926f200920bc52e1dc2096",
-   "size": 12702,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/depth/v6_p14_storm.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {

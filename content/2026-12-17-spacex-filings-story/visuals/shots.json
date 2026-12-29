@@ -775,14 +775,6 @@
   "kind": "photo",
   "tone": "cool"
  },
- "v6_p14_storm": {
-  "setting": "dark island under a storm shelf",
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool"
- },
  "v6_p14_stage": {
   "setting": "stage falling away above clouds",
   "framing": "medium",
@@ -814,5 +806,13 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm"
+ },
+ "v6_p14_mount": {
+  "setting": "empty round pad at night under one lamp",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
  }
 }
