@@ -1,10 +1,11 @@
-"""scripts/fix_rounds.py, review.py save code, approve.py record --thaw (rule Q4, PILOT_LESSONS 220): runs the real scripts in a scratch repo. After 2 failed fix rounds a patch to that area is refused
+"""scripts/fix_rounds.py, review.py save code, approve.py record --thaw (rule Q4, PILOT_LESSONS 220): runs the real scripts in a scratch repo. After 5 failed fix rounds of one change a patch to that area is refused
 until Albert's recorded word or a reviewed redesign; reviews are logged only by review.py; other areas go on. Mutation check: each guard removed from a copy must make a scenario fail.
 Run: python3 tests/test_fix_rounds.py"""
 import pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ('scripts/fix_rounds.py', 'scripts/review.py', 'scripts/approve.py', 'scripts/clock.py', 'scripts/engine.py', 'pipeline/qa/versions.py')
 SCRIPT = (ROOT / 'scripts/fix_rounds.py').read_text()
+LIMIT = 5
 HEAD = 'date,area,event,real,findings,source,sha\n'
 
 
@@ -29,7 +30,7 @@ class Repo:
         p = s.d / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(msg); s.g('add', '-A'); s.g('commit', '-qm', msg)
     def check(s, base=None): return s.fr('check', '--base', base or s.base)
     def freeze(s):
-        for k in (1, 2, 3): rc, out = s.save(report((k, 'REAL'))); assert rc == 0, out
+        for k in range(1, LIMIT + 2): rc, out = s.save(report((k, 'REAL'))); assert rc == 0, out
         s.g('add', '-A'); s.g('commit', '-qm', 'reviews'); s.base2 = s.g('rev-parse', 'HEAD')
     def close(s): shutil.rmtree(s.d, ignore_errors=True)
 
@@ -42,7 +43,8 @@ def rounds(script):
         assert first.split(',')[3] == '1' and fid.endswith('#1'), 'a header cell that starts with REAL is not a finding: ' + first
         r.commit('a/x', f'fix one\n\nFixes: {fid}'); rc, out = r.check(); assert rc == 0, 'the first fix passes: ' + out
         assert r.save(report((2, '**REAL**')))[0] == 0; rc, out = r.check(); assert rc == 0, 'one failed fix round does not freeze: ' + out
-        assert r.save(report((3, 'REAL (merge step)')))[0] == 0; r.commit('a/x', 'fix two'); rc, out = r.check(); assert rc == 1 and 'FROZEN' in out, 'two failed fix rounds freeze: ' + out
+        for k in range(3, LIMIT + 1): assert r.save(report((k, 'REAL')))[0] == 0; rc, out = r.check(); assert rc == 0, f'{k - 1} failed rounds do not freeze: ' + out
+        assert r.save(report((LIMIT + 1, 'REAL (merge step)')))[0] == 0; r.commit('a/x', 'fix two'); rc, out = r.check(); assert rc == 1 and 'FROZEN' in out, 'five failed fix rounds freeze: ' + out
         r.save(report(extra='\nREAL findings: 0\n')); rc, out = r.check(); assert rc == 1, 'a clean review never thaws a frozen area: ' + out
         r.commit('b/y', 'x\n\nFixes: NEVER-LOGGED'); assert 'NEVER-LOGGED' in r.check()[1], 'an unlogged finding is refused'
         assert r.save(report(area='nope', extra='REAL findings: 1\n'))[0] != 0 and r.save('Area: beta\nall fine\n')[0] != 0, 'unknown area and uncountable report refused'
@@ -203,6 +205,26 @@ def test_legacy_bare_list_is_closed():
     tree = ast.parse(SCRIPT); node = next(n for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'LEGACY_BARE')
     got = {(a.value, b.value) for a, b in (e.elts for e in node.value.args[0].elts)}
     assert len(got) == 9 and all(len(c) == 40 for c, _ in got), 'LEGACY_BARE is the closed list of nine full-sha commits made before rule I7: ' + repr(got)
+
+
+def counts_this_change_only(script):
+    """Albert, 23 Dec 2026 22:09 ET: failed rounds are counted per change. The failures of a merged change are on main; the next change starts at 0."""
+    r = Repo(script)
+    try:
+        r.freeze(); assert 'FROZEN' in r.fr('status')[1]
+        r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'work'); r.g('switch', '-q', '-c', 'next'); base = r.g('rev-parse', 'HEAD')
+        out = r.fr('status')[1]; assert 'alpha: 0 of 5' in out and 'FROZEN' not in out, 'the failures of another change count here: ' + out
+        r.commit('a/x', 'new work'); rc, out = r.check(base); assert rc == 0, out
+        assert r.save(report((9, 'REAL')))[0] == 0 and r.save(report((10, 'REAL')))[0] == 0; assert 'alpha: 1 of 5' in r.fr('status')[1]
+        r.g('branch', '-q', '-m', 'main', 'trunk'); assert 'FROZEN' in r.fr('status')[1], 'with no main to ask, every row counts'
+    finally: r.close()
+
+
+def test_failed_rounds_are_counted_per_change():
+    counts_this_change_only(SCRIPT)
+    try: counts_this_change_only(SCRIPT.replace('            if tuple(r.values()) in left: left.remove(tuple(r.values()))\n            else: out.append(r)', '            out.append(r)'))
+    except AssertionError: return
+    raise AssertionError('mutation survived: rows of other changes counted')
 
 
 def test_frozen_area_rules(): frozen_rules(SCRIPT)
