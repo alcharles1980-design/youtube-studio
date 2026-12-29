@@ -166,7 +166,7 @@ def test_a_scene_file_beside_another_film_keeps_the_old_rules(tmp_path, how):
 
 def test_pace_excuses_only_building_graphics(tmp_path):
     v, work = video(tmp_path, [[picture(4), picture(10, chart=[0.2, 4.0, 8.0]), picture(9, chart=[0.2]), picture(4)]])
-    assert pace_probe.excused(v, work) == ['--excuse', '4.00-14.00']
+    assert pace_probe.excused(v, work) == ['--excuse', '4.00-14.00', '--pictures', '0.00-4.00,23.00-27.00', '--planned', '4.00,14.00,23.00']
     assert pace_probe.excused(v, tmp_path / 'nothing') == []
     (v / 'visuals/spec.py').write_text('SPEC = []\n')
     assert pace_probe.excused(v, work) == []
@@ -190,6 +190,112 @@ def test_pace_check_on_a_still_film(tmp_path):
     if plain.returncode == 3: pytest.skip('the heavy lock is held')
     assert 'SLOW: 10.0 s' in plain.stdout and 'SLOW: 10.0 s' in short.stdout, (plain.stdout, short.stdout)
     assert 'SLOW' not in inside.stdout and 'allowed inside building graphics' in inside.stdout, inside.stdout
+
+
+def still_film(path, *parts):
+    """a 5 fps film of still pictures: (PIL image, seconds)."""
+    frames = b''.join(np.asarray(img.resize((320, 180))).tobytes() * int(sec * 5) for img, sec in parts)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '320x180', '-r', '5', '-i', '-', '-pix_fmt', 'yuv420p', str(path)], input=frames, check=True)
+
+
+def pace(film, *a):
+    r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/pace_check.py'), str(film), *a], capture_output=True, text=True)
+    if r.returncode == 3: pytest.skip('the heavy lock is held')
+    assert r.returncode in (0, 1) and 'PACE:' in r.stdout, r.stdout + r.stderr
+    return r.stdout
+
+
+@pytest.mark.skipif(not shutil.which('ffmpeg'), reason='no ffmpeg')
+def test_a_planned_picture_change_counts_only_when_the_frames_differ(tmp_path):
+    dark, light = Image.new('RGB', (320, 180), (20, 30, 60)), Image.new('RGB', (320, 180), (90, 110, 140))
+    near = Image.new('RGB', (320, 180), (24, 34, 66))      # a cut between two near-identical frames
+    fifth = dark.copy(); fifth.paste((255, 255, 255), (0, 0, 64, 180))      # a fifth of the frame: under the 25% every change needs
+    for name, second, counted in (('cut', light, True), ('near', near, False), ('small', fifth, False)):
+        still_film(tmp_path / f'{name}.mp4', (dark, 4), (second, 4))
+        out = pace(tmp_path / f'{name}.mp4', '--planned', '4.00')
+        assert ('SLOW: 8.0 s' not in out) == counted, (name, out)
+
+
+@pytest.mark.skipif(not shutil.which('ffmpeg'), reason='no ffmpeg')
+def test_one_normal_picture_may_stay_six_seconds_but_two_may_not(tmp_path):
+    still_film(tmp_path / 'a.mp4', (Image.new('RGB', (320, 180), (20, 30, 60)), 6))
+    assert 'SLOW' not in (out := pace(tmp_path / 'a.mp4', '--pictures', '0.00-6.00')) and 'allowed on one normal picture' in out, out
+    assert 'SLOW: 6.0 s' in pace(tmp_path / 'a.mp4'), 'without the plan the 5 s limit stays'
+    assert 'SLOW: 6.0 s' in pace(tmp_path / 'a.mp4', '--pictures', '0.00-3.00,3.00-6.00')
+    still_film(tmp_path / 'b.mp4', (Image.new('RGB', (320, 180), (20, 30, 60)), 8))
+    assert 'SLOW: 8.0 s' in pace(tmp_path / 'b.mp4', '--pictures', '0.00-8.00')
+
+
+# ---------- the drawing checks (scene_drawn.py) ----------
+def drawn(tmp, elements, graphic={'bars': [{}, {}]}, texts=(), measured=True, bgm=()):
+    """one scene picture with a full-frame chart (elements: the page elements drawn on it) and the pack's text measurement."""
+    import hashlib, scene_drawn
+    v, _ = video(tmp, [[picture(8.0, chart=[0.2, 1.0])]])
+    f = v / 'visuals/SCENES.yaml'; d = json.loads(f.read_text()); d['scenes'][0]['pictures'][0]['graphic'] = graphic; f.write_text(json.dumps(d))
+    pack = tmp / 'WORK/pictures_t'; work = tmp / 'WORK/pictures_t_work'
+    pack.mkdir(exist_ok=True); work.mkdir(exist_ok=True); (pack / 'frame_fill.txt').write_text(f'video: {v.name}\n')
+    beat = {'t0': 0, 'dur': 8.0, 'id': 'p00.1.0', 'add': [{'k': 'bgm', 'img': 'pic1', 't0': 0}, *elements, *bgm]}
+    (work / 'page.html').write_text('<script>const BEATS=' + json.dumps([beat]) + ';</script>'); (work / 'meta.json').write_text('{"T0": 0.0}')
+    if measured:
+        (pack / 'textfit.json').write_text(json.dumps({'video': v.name, 'page_sha': hashlib.sha256((work / 'page.html').read_bytes()).hexdigest()[:16],
+                                                       'steps': [{'p': 0, 'j': 0, 't': 4.0, 'boxes': [{'text': t, 'box': b, 'slide': False} for t, b in texts]}]}))
+    return {label: f for label, f, _, _ in scene_drawn.run(v)}, v
+
+
+def chart(*delays, **kw):
+    return dict(k='gchart', t0=0.3, t1=7.9, title='SALES', box=[140, 215, 1640, 700], items=[['a', 1, '1', 'cyan', d] for d in delays], **kw)
+
+
+def test_a_good_graphic_passes_the_three_drawing_checks(tmp_path):
+    got, _ = drawn(tmp_path, [chart(0.2, 1.0)])
+    assert not any(got.values()), got
+
+
+@pytest.mark.parametrize('element,why', [(chart(0.2), 'draws 1 of the 2 parts'), (chart(0.2, 7.2), 'not whole 0.3 s before'), (None, 'draws none')])
+def test_a_chart_that_is_not_complete_fails(tmp_path, element, why):
+    got, _ = drawn(tmp_path, [element] if element else [])
+    assert any(why in x for x in got['CHART-COMPLETE']), got
+
+
+@pytest.mark.parametrize('first,ok', [(1.0, True), (1.1, False)])
+def test_a_graphic_frame_shows_a_figure_within_one_second(tmp_path, first, ok):
+    got, _ = drawn(tmp_path, [chart(first, 3.0), {'k': 'tag', 't': 'a label does not count', 't0': 0.2}])
+    assert (not got['GRAPHIC-EMPTY']) if ok else any('shows no figure or line for 1.10 s' in x for x in got['GRAPHIC-EMPTY']), got
+
+
+@pytest.mark.parametrize('extra,texts,why', [
+    ([], [], None),
+    ([{'k': 'panel', 'mode': 'bars', 't0': 1, 't1': 7, 'x': 1500, 'y': 200, 'w': 600, 'h': 300, 'items': []}], [], 'past the frame edge'),
+    ([{'k': 'panel', 'mode': 'bars', 't0': 1, 't1': 7, 'x': 100, 'y': 800, 'w': 600, 'h': 200, 'items': []}], [], 'cross while both are on screen'),
+    ([{'k': 'panel', 'mode': 'bars', 't0': 1, 't1': 7, 'x': 1200, 'y': 920, 'w': 600, 'h': 150, 'title': 'SALES', 'items': []}], [('Our reading', [1100, 940, 1400, 990])], 'crosses the panel'),
+    ([{'k': 'panel', 'mode': 'bars', 't0': 1, 't1': 7, 'x': 1200, 'y': 920, 'w': 600, 'h': 150, 'title': 'SALES', 'items': []}], [('SALES', [1300, 940, 1400, 990])], None)])
+def test_drawn_boxes_and_texts_do_not_cross(tmp_path, extra, texts, why):
+    got, _ = drawn(tmp_path, [chart(0.2, 1.0), *extra], texts=texts)
+    bad = [x for x in got['CARD-OVERLAP'] if why is None or why in x]
+    assert (not bad) if why is None else bad, got
+
+
+def test_text_never_measured_is_not_a_pass(tmp_path):
+    got, _ = drawn(tmp_path, [chart(0.2, 1.0)], measured=False)
+    assert any('never measured' in x for x in got['CARD-OVERLAP']), got
+
+
+@pytest.mark.parametrize('bgm,why', [([], None), ([{'k': 'bgm', 'img': 'pic1', 't0': 4, 'z': 1.18}], None), ([{'k': 'bgm', 'img': 'pic1', 't0': 4, 'z': 1.6}], 'pushes in'),
+                                     ([{'k': 'bgm', 'img': 'pic1', 't0': 4, 'depth': 'd'}], 'depth or parallax'), ([{'k': 'bgm', 'img': 'other', 't0': 0.4}], 'flashing')])
+def test_scene_motion_is_gentle_with_no_3d_and_no_flashing(tmp_path, bgm, why):
+    _, v = drawn(tmp_path, [chart(0.2, 1.0)], bgm=bgm)
+    fails = variety_check.run(v)[0]
+    assert (not fails) if why is None else any(why in x for x in fails), fails
+
+
+def test_the_render_stage_runs_the_drawing_checks(tmp_path, monkeypatch):
+    import contract_check
+    _, v = drawn(tmp_path, [chart(2.0, 3.0)])
+    out = []; contract_check.check_frame_variety(v, lambda level, m: out.append((level, m)))
+    assert any(level == 'FAIL' and m.startswith('GRAPHIC-EMPTY') for level, m in out), out
+    assert any(level == 'PASS' and m.startswith('CHART-COMPLETE') for level, m in out), out
+    left = [m for level, m in out if m.startswith('SCENE-UNMEASURED')]
+    assert len(left) == 1 and 'SCENE-EVENTS' in left[0] and 'CHART-COMPLETE' not in left[0] and not any('MOTION' in m for level, m in out if level == 'FAIL'), out
 
 
 if __name__ == '__main__': sys.exit(pytest.main([__file__, '-q']))

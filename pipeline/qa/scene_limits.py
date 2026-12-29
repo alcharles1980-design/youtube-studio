@@ -86,6 +86,17 @@ def building(video, work=None):
     return [(s['t0'], s['end']) for s in stretches(items) if s['graphic'] and s['dur'] <= c['graphic_max_s'] + EPS and s['wait'] <= c['new_part_max_s'] + EPS]
 
 
+def pace_spans(video, work=None):
+    """-> (building graphics, normal scene pictures within their limit, seconds at which the plan changes picture), all on the video clock and all from the
+    built page, else three empty lists. PACE reads them (pace_probe.excused); Albert, 28 Dec 2026 19:52 ET: "a normal picture stays up to 6 seconds"."""
+    if not scene_plan.filmed(video): return [], [], []
+    items, how = measure(video, work)
+    if how != 'built': return [], [], []
+    c = limits()
+    normal = [(s['t0'], s['end']) for s in stretches(items) if not s['graphic'] and s['dur'] <= c['picture_max_s'] + EPS]
+    return building(video, work), normal, [it['t0'] for it in items[1:]]
+
+
 def near_pairs(video, files):
     """-> (near-copy pairs of scene picture files, files that could not be fingerprinted), with near_copy.py's fingerprints and limits."""
     T = ip.targets(); c = T['r19']['near_copy']; cache = ip.ROOT / T['r19']['scene']['cache_dir']; hashes, missing = {}, []

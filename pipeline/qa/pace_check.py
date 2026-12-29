@@ -104,6 +104,12 @@ def excused(gap_from, gap_s, spans, most):
     "a chart that is still building up to 12")."""
     return gap_s <= most + 1e-6 and any(a - EXCUSE_TOL <= gap_from and gap_from + gap_s <= b + EXCUSE_TOL for a, b in spans)
 
+def planned_changes(path, start, dur, times, seen):
+    """-> the changes to add: a picture change of the plan that the scene score missed (a cross-fade) and at which the frames before (0.4 s) and after
+    (0.6 s) really differ, by the same measure every change must pass: MIN_MOVE of the pixels moved by more than MOVE_PX grey levels."""
+    times = [t for t in times if 0 < t < dur and not any(abs(t - x) <= EXCUSE_TOL for x in seen)]
+    return [t for t, share in zip(times, move_shares(path, start, dur, times)) if share >= MIN_MOVE] if times else []
+
 def length(path):
     r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True, timeout=120)
     if r.returncode != 0 or not r.stdout.strip(): sys.exit(f'PACE: ffprobe could not read {path}: {r.stderr.strip()[:150]}')
@@ -128,24 +134,34 @@ def main():
     ap.add_argument('--scenes', action='store_true', help='print every full scene (start, end, length) and exit')
     ap.add_argument('--fast-fail', action='store_true', help='P27: a too-fast stretch fails the check (default: WARN only)')
     ap.add_argument('--excuse', default='', help='A-B,C-D: graphics that keep building (s from --start); a still stretch wholly inside one may last up to 12 s')
+    ap.add_argument('--pictures', default='', help='A-B,C-D: normal scene pictures (s from --start); a still stretch wholly inside ONE may last as long as that picture may (6 s plus the cross-fade tolerance)')
+    ap.add_argument('--planned', default='', help='T,T: where the scene plan changes picture (s from --start); counted when the frames really differ')
     a = ap.parse_args()
     if a.scenes:
         for i, (x0, x1, ln) in enumerate(scenes(a.video, a.start, a.dur), 1): print(f'scene {i:3d}: {x0:7.2f} - {x1:7.2f} s  ({ln:5.2f} s)')
         return
     dur = a.dur or (length(a.video) - a.start)
     t = scene_times(a.video, a.start, dur, min_move=0 if a.all_changes else None)
+    added = planned_changes(a.video, a.start, dur, [float(x) for x in a.planned.split(',') if x], t)
+    t = sorted(t + added)
     edges = [0] + t + [dur]
     gaps = [(edges[i], edges[i + 1] - edges[i]) for i in range(len(edges) - 1)]
     rate = len(t) / dur * 60
     t_ = TARGETS['opening' if a.opening else 'body']; need, gap_max = t_['min_changes_per_minute'], t_['max_gap_s']
-    spans = [tuple(map(float, x.split('-'))) for x in a.excuse.split(',') if x]
-    most = json.load(open(pathlib.Path(__file__).resolve().parents[2] / 'channel/imagery_targets.json'))['scene_video']['graphic_max_s'] if spans else 0
-    kept = [(s, g) for s, g in gaps if not (g > gap_max and excused(s, g, spans, most))]
-    inside = [(s, g) for s, g in gaps if (s, g) not in kept]
+    pairs = lambda x: [tuple(map(float, y.split('-'))) for y in x.split(',') if y]
+    spans, held = pairs(a.excuse), pairs(a.pictures)
+    scene = json.load(open(pathlib.Path(__file__).resolve().parents[2] / 'channel/imagery_targets.json'))['scene_video'] if spans or held else {}
+    over = [(s, g) for s, g in gaps if g > gap_max]
+    inside = [(s, g) for s, g in over if excused(s, g, spans, scene.get('graphic_max_s', 0))]
+    # Albert, 28 Dec 2026 19:52 ET, scene videos: "a normal picture stays up to 6 seconds". Two pictures or more in one still stretch keep the normal limit.
+    normal = [(s, g) for s, g in over if (s, g) not in inside and excused(s, g, held, scene.get('picture_max_s', 0) + EXCUSE_TOL)]
+    kept = [x for x in gaps if x not in inside and x not in normal]
     long = [(round(a.start + s, 1), round(g, 1)) for s, g in kept if g > gap_max]
     print(f'{len(t)} visible changes in {dur:.1f} s = {rate:.1f} a minute (target {need}+; a change counts when {MIN_MOVE:.0%}+ of the pixels move)' if not a.all_changes else f'{len(t)} visible changes (ALL, no movement filter) in {dur:.1f} s = {rate:.1f} a minute (target {need}+)')
     print(f'longest stretch without a change: {max((g for _, g in kept), default=0):.1f} s (target <= {gap_max:g} s)')
-    if inside: print(f'  allowed inside building graphics (up to {most:g} s): {len(inside)} stretch(es), longest {max(g for _, g in inside):.1f} s, from ' + ', '.join(f'{a.start + s:.1f}' for s, _ in inside) + ' s')
+    if inside: print(f'  allowed inside building graphics (up to {scene["graphic_max_s"]:g} s): {len(inside)} stretch(es), longest {max(g for _, g in inside):.1f} s, from ' + ', '.join(f'{a.start + s:.1f}' for s, _ in inside) + ' s')
+    if normal: print(f'  allowed on one normal picture (up to {scene["picture_max_s"]:g} s): {len(normal)} stretch(es), longest {max(g for _, g in normal):.1f} s, from ' + ', '.join(f'{a.start + s:.1f}' for s, _ in normal) + ' s')
+    if added: print(f'  {len(added)} picture change(s) of the scene plan counted that the scene score missed, at ' + ', '.join(f'{a.start + x:.1f}' for x in added) + ' s')
     for s, g in long: print(f'  SLOW: {g} s from {s} s')
     # one-minute windows for long videos
     if dur > 90:

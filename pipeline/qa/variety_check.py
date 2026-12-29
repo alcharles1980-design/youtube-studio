@@ -166,9 +166,12 @@ def run_scenes(v):
         i = j + 1
     if n >= MIN_ENTRIES and not own:
         fails += [f'SHARE: layout {k} carries {c / n:.0%} of the {n} pictures (the most allowed is {MAX_SHARE:.0%})' for k, c in count.items() if c / n > MAX_SHARE]
-    fails.append('MOTION: visuals/SCENES.yaml has no camera field, so the share of one camera move was NOT measured (only Albert may drop this rule)')
+    if own:      # R18c as changed on 28 Dec 2026, read from the built page (scene_drawn.py): the scene file has no camera field to share out
+        import scene_drawn
+        fails += scene_drawn.motion(v)[0]
+    else: fails.append('MOTION: visuals/SCENES.yaml has no camera field, so the share of one camera move was NOT measured (only Albert may drop this rule)')
     lines = ['VARIETY layout share of pictures: ' + ', '.join(f'{k} {c / n:.0%}' for k, c in sorted(count.items(), key=lambda x: -x[1]))] + ['FAIL VARIETY ' + x for x in fails]
-    return fails, lines + [f'VARIETY: FAIL: {len(fails)} problems in {n} pictures']
+    return fails, lines + [f'VARIETY: {"FAIL" if fails else "PASS"}: {len(fails)} problems in {n} pictures']
 
 
 def main(a):

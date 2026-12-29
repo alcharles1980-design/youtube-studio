@@ -31,16 +31,23 @@ def keep_probe(work, out):
     return out / 'probe_5fps.mp4'
 
 def excused(video_dir, work=None, start=None):
-    """-> pace_check's --excuse argument for a scene video: the graphics that keep building, on the measured file's clock. start: the second of the
-    video where that clock starts (default: the body page's own start). Any doubt -> [] (every stretch keeps the normal limit)."""
+    """-> pace_check's arguments for a scene video, on the measured file's clock: --excuse (graphics that keep building), --pictures (normal scene pictures
+    within their 6 s) and --planned (where the plan changes picture). start: the second of the video where that clock starts (default: the body page's
+    own start). Not a scene video, or any doubt -> [] (every stretch keeps the normal limit and only what the measure sees counts)."""
     try:
         sys.path.insert(0, str(HERE)); import scene_plan, scene_limits
-        spans = scene_limits.building(video_dir, work)
-        if not spans: return []
+        graphics, pictures, changes = scene_limits.pace_spans(video_dir, work)
+        if not (graphics or pictures or changes): return []
         if start is None: start = next(float(m['T0']) for f, _, m in scene_plan.built_pages(video_dir, work) if f.name == 'page.html')
-        return ['--excuse', ','.join(f'{max(0.0, a - start):.2f}-{b - start:.2f}' for a, b in spans if b > start)]
+        spans = lambda x: ','.join(f'{max(0.0, a - start):.2f}-{b - start:.2f}' for a, b in x if b > start)
+        out = []
+        if spans(graphics): out += ['--excuse', spans(graphics)]
+        if spans(pictures): out += ['--pictures', spans(pictures)]
+        moved = ','.join(f'{t - start:.2f}' for t in changes if t > start)
+        if moved: out += ['--planned', moved]
+        return out
     except Exception as e:
-        print(f'PACE: the building graphics could not be read ({type(e).__name__}: {str(e)[:80]}): every stretch keeps the normal limit'); return []
+        print(f'PACE: the scene plan could not be read ({type(e).__name__}: {str(e)[:80]}): every stretch keeps the normal limit'); return []
 
 def finished_pace(video, hook_s=0.0, end=None, video_dir=None, work=None):
     """pace_check on a finished render, body only. end = narration end in body time (the engine's end card after it holds by design)."""
