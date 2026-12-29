@@ -123,6 +123,22 @@ def test_intent_and_estimate_rows_before_launch_and_job_shape():
     assert 'hf download' not in C.JOB_PY and "huggingface_hub import" in C.JOB_PY
     tags = {u[0].split('/')[1] for u in api.uploads}; assert len(tags) == 1
 
+def test_an_empty_account_refuses_the_film_before_any_record_row_or_upload():
+    import paidjob
+    ROWS.clear(); w, v = make_page(); api = FakeApi()
+    with Patched((paidjob, 'account_usd', lambda a: 0.001)): rc = _start(w, v, api)
+    assert rc == 2 and not api.launched and not api.uploads and not ROWS and not C.load_run(w), 'an empty account launched, uploaded or wrote something'
+    api = FakeApi('RUNNING'); rc = _start(w, v, api, n=3); assert rc == 3 and len(api.launched) == 3
+    rec = _rec(w); rec['phase'] = 'launching'      # a crash: job 1 is out but its id was never saved; job 2 was never made
+    rec['jobs'][1].update(job_id=None, launching=1.0); rec['jobs'][2].update(job_id=None, launching=None); api.launched.pop(); C.save_run(w, rec)
+    with Patched((paidjob, 'account_usd', lambda a: 0.0)):
+        try: C.start(api, v, w, 3, 'cpu-upgrade'); raise AssertionError('job 2 needs credit')
+        except C.LaunchRefused as e: assert 'NO CREDIT' in str(e) and 'do not abandon' in str(e), e
+    rec = _rec(w); assert rec['jobs'][1]['job_id'] and not rec['jobs'][2]['job_id'] and rec['state'] == 'open' and len(api.launched) == 2, 'the job that is out is taken in, the run waits for funds'
+    rec['jobs'][2].update(terminal=True, fetched=True, actual_written=True); rec['jobs'][1].update(job_id=None, launching=1.0); rec['phase'] = 'launching'; C.save_run(w, rec)
+    with Patched((paidjob, 'account_usd', lambda a: 0.0)): rc = C.start(api, v, w, 3, 'cpu-upgrade')
+    assert rc == 3 and _rec(w)['jobs'][1]['job_id'] and len(api.launched) == 2, 'nothing left to create: an empty account blocks nothing'
+
 def test_no_second_start_while_a_record_is_open_and_wait_never_launches():
     w, v = make_page(); api = FakeApi('RUNNING'); _start(w, v, api); n = len(api.launched); est = len(ROWS)
     for _ in range(5):

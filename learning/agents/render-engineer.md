@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i646 NEW -> code that catches a refused download, logs it and goes on lets an old... -> no check yet
 - i647 NEW -> run bash scripts/ship.sh --preflight-fast before asking for the review: a missing line in tests/optional_imports.txt... -> no check yet
 - i648 NEW -> a test that scans all code is in no changed file's name: the chooser... -> no check yet
+- i649 NEW -> any request that carries a token: refuse redirects; any new refusal before a launch... -> no check yet
 - i032 PL70 -> check: test:tests/test_pipeline_render_guard.py
 - i033 PL71, P20 -> check: test:tests/test_pipeline_plan_holds.py
-- i253 PL116 -> check: test:tests/test_speedup_preview.py
-- ... and 57 more caught by a check: `evals/INBOX.md`
+- ... and 58 more caught by a check: `evals/INBOX.md`

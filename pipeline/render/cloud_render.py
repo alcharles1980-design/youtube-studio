@@ -572,11 +572,15 @@ def launch_jobs(api, work, rec):
     """THE ONLY PLACE A JOB IS CREATED. For each job: adopt the one that carries the run's label (ys_run) and its k, else upload and create it. A 'launching' mark that finds no job stops everything: a job may exist that the list does not show yet, so a human looks (status) and abandons if none."""
     from huggingface_hub import get_token
     have = {j.labels.get('k'): j for j in api.list_jobs(labels={'ys_run': rec['tag']})}
+    for k, job in enumerate(rec['jobs']):      # what is already out is taken in first: neither the off switch nor an empty account may leave a running, paid job without its id
+        if not job.get('job_id') and not job['terminal'] and str(k) in have: job['job_id'] = have[str(k)].id; job['stage'] = stage_of(have[str(k)]); save_run(work, rec); print(f'job {k}: adopted {job["job_id"]}')
     need = [k for k, job in enumerate(rec['jobs']) if not (job.get('job_id') or job['terminal'] or job.get('launching') or str(k) in have)]
+    if need and not paidjob.off_reason():
+        ok, line = paidjob.credit_left(api, rec['estimate'] * len(need) / len(rec['jobs'])); print(line)      # only the jobs that will really be created
+        if not ok: raise LaunchRefused(f"{line} Run {rec['tag']} stays open and nothing of it is lost: do not abandon it; after the top-up run the same command again and it goes on.")
     if need and not paidjob.off_reason(): ensure_uploaded(api, work, rec, need)      # every bundle first, side by side; then the jobs are created one by one
     for k, job in enumerate(rec['jobs']):
         if job.get('job_id') or job['terminal']: continue      # a job that was never needed is not launched
-        if str(k) in have: job['job_id'] = have[str(k)].id; job['stage'] = stage_of(have[str(k)]); save_run(work, rec); print(f'job {k}: adopted {job["job_id"]}'); continue
         if paidjob.off_reason(): raise LaunchRefused(f"{paidjob.off_reason()}; job {k} of run {rec['tag']} was not uploaded or launched")
         if job.get('launching'): raise LaunchPending(f"job {k} of run {rec['tag']} was being launched and no job with its label is listed: it may exist. Look: python3 pipeline/render/cloud_render.py status --work {work}; if none exists: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
         job['launching'] = time.time(); save_run(work, rec)      # BEFORE run_job
@@ -669,6 +673,7 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
     worst = round(sum(t / 60 * price for t in tos) * ATTEMPTS, 4)
     print(f'{len(film)} chunks over {len(jobs)} job(s); basis {basis}')
     ok, lines = guard(est, worst, len(jobs), tooling, video=video); print('\n'.join(lines))
+    if ok: ok, line = paidjob.credit_left(api, est); print(line)      # the account's own balance, before any record, row or upload
     if not ok: return 2
     import jobids; tag = jobids.new_tag(video.name[11:] or video.name, 'film')
     if rec:      # the closed record goes to the history
