@@ -485,7 +485,7 @@ scenes:
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p06_mics.jpg
-    from_words: that some
+    from_words: real goal
     seconds: 7.7
     text:
       type: quote
@@ -1259,7 +1259,7 @@ scenes:
   source_line: CBS 60 Minutes, 30 Mar 2014.
   pictures:
   - file: visuals/backgrounds/v6_p17_desk.jpg
-    from_words: Musk later
+    from_words: called with
     seconds: 6.9
     text:
       type: quote
