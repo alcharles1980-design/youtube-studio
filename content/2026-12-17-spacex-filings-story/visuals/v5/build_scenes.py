@@ -18,7 +18,12 @@ norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 lines = json.load(open(video / 'voice/lines.json'))
 W = json.load(open(video / 'voice/narration_words.json')); W = W['words'] if isinstance(W, dict) else W
-SCENES = yaml.safe_load(open(video / 'visuals/SCENES.yaml'))['scenes']
+DOC = yaml.safe_load(open(video / 'visuals/SCENES.yaml'))
+SCENES = DOC['scenes']
+# the end of the video (SCENES.yaml `end:`): the last picture holds tail_s seconds after the last word for YouTube's end screen,
+# clear of every overlay but one quiet line. 0 (the default) = no tail. The render pads the sound with silence by itself.
+ENDING = DOC.get('end') or {}
+ILLUSTRATION_LABEL = False      # Albert, 28 Dec 2026: no ILLUSTRATION chip on the pictures; the credit stays in SCENES.yaml
 GRAPH = yaml.safe_load(open(HERE / 'graphics.yaml'))
 with wave.open(str(video / 'voice/hook_mix.wav')) as w: HOOK_END = w.getnframes() / w.getframerate()
 with wave.open(str(video / 'voice/body.wav')) as w: END = HOOK_END + w.getnframes() / w.getframerate()
@@ -181,6 +186,13 @@ for i, x in enumerate(shots): x['end'] = ends(i)
 
 lo, hi, T0 = {'body': (4, 61, HOOK_END), 'hook': (0, 3, 0.0), 'all': (0, 61, 0.0)}[mode]
 TOTAL = (HOOK_END if mode == 'hook' else END) - T0
+TAIL = 0.0 if mode == 'hook' else float(ENDING.get('tail_s') or 0)
+if TAIL < 0 or TAIL > 20: sys.exit(f'V5 BUILD FAIL: end.tail_s is {TAIL:g}; it must be 0 to 20 seconds')       # YouTube's end screen lasts at most 20 s
+VOICE_TOTAL = TOTAL
+LINGER = 1.5                    # the last words on screen stay this long into the tail, so the closing question can be read
+if TAIL:
+    if full(shots[-1]['pic']): sys.exit('V5 BUILD FAIL: end.tail_s is set but the last picture is a full-frame graphic; the end screen needs a photo')
+    TOTAL += TAIL; shots[-1]['end'] += TAIL
 use = [i for i, s in enumerate(shots) if lo <= s['p'] <= hi]
 
 # ---------- 3. elements ----------
@@ -423,17 +435,25 @@ for j, i in enumerate(use):
         else: hold_panel(ge)
         add.append(ge)
     if not pic.get('credit'): sys.exit(f'V5 BUILD FAIL: {key} has no credit')
-    if not (isfull and pic['credit'].startswith('Photo: NASA')): add.append(dict(k='src', cr=1, t=esc(pic['credit']), top=True, t0=round(t + 0.2, 3), t1=round(end - 0.02, 3)))
+    hidden = pic['credit'] == 'ILLUSTRATION' and not ILLUSTRATION_LABEL
+    if not (hidden or (isfull and pic['credit'].startswith('Photo: NASA'))): add.append(dict(k='src', cr=1, t=esc(pic['credit']), top=True, t0=round(t + 0.2, 3), t1=round(end - 0.02, 3)))
     bottom_right = pic['text']['place'] in ('bottom right', 'lower band, full width')
     if sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
         add.append(dict(k='src', t=esc(sc['source_line']), left=bottom_right, t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
+    said = min(end, VOICE_TOTAL)               # where the speech over this picture stops (the last picture runs on through the tail)
     # a long picture gets a second framing, pushed in on the thing it is about
-    if end - t > 5.5 and not isfull and not side:
-        mid = t + (end - t) * 0.55
+    if said - t > 5.5 and not isfull and not side:
+        mid = t + (said - t) * 0.55
         two = dict(shot, t0=round(mid, 3), tr='dis', z=1.18)
         if px is not None: two['fx'], two['fy'] = round(px / 19.2, 1), round(py / 10.8, 1)
         add.insert(1, two)
     BEATS.append(dict(t0=round(t, 3), dur=round(end - t, 3), para=paras_in.index(s['p']), add=add, id=key))
+
+if TAIL:          # every overlay leaves just after the last word, then the frame is clear for the end screen but for one quiet line
+    gone = VOICE_TOTAL + LINGER
+    for o in (o for b in BEATS for o in b['add']):
+        if o.get('t1', 0) > gone: o['t1'] = round(gone, 3)
+    if ENDING.get('line'): BEATS[-1]['add'].append(dict(k='src', left=True, size=30, t=esc(ENDING['line']), t0=round(gone, 3), t1=round(TOTAL + 1.0, 3)))    # past the end: no fade-out on the last frame
 
 if UNSPOKEN: sys.exit('V5 BUILD FAIL: a label whose own noun is not spoken while its picture shows: ' + '; '.join(UNSPOKEN))
 bare = title_only(BUILDUP)

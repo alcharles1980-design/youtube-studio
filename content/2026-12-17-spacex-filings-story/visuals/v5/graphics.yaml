@@ -31,9 +31,9 @@ points:
   v5s_p24_01: [0.65, 0.47]
   v5_p00_04: [0.42, 0.36]
   v5_p00_06: [0.5, 0.4]
-  v5_p02_02: [0.57, 0.42]
+  v6_p02_01: [0.74, 0.36]
   nasa_ksc_20190302_ph_awg05_0009: [0.643, 0.15]
-  v5q_p06_c02: [0.42, 0.46]
+  v6_p06_01: [0.52, 0.45]
   v5_p08_01: [0.47, 0.58]
   v5_p10_02: [0.29, 0.45]
   nasa_iss059e051334: [0.535, 0.575]
@@ -51,7 +51,7 @@ points:
   nasa_ksc_20250916_ph_kls01_0122: [0.5, 0.48]
   v5_p37_03: [0.35, 0.55]
   v5p_p37_07: [0.5, 0.43]
-  v5_p39_01: [0.36, 0.52]
+  v6_p39_01: [0.45, 0.34]
   v5p_p41_02: [0.66, 0.45]
   nasa_ksc_20210113_ph_jbs01_0201: [0.423, 0.49]
   v5p_p42_02: [0.58, 0.45]
@@ -64,6 +64,7 @@ points:
   v5_p60_02: [0.46, 0.4]
 # Placing changed after looking at the stills (text or chart was over the subject), by file name: text = a place name, panel = [x, y], shift = picture moved down (px).
 layout:
+  v6_p05_01: {panel: [70, 240]}
   v5_p39_02: {box: [70, 800, 900]}
   nasa_ksc_20240625_ph_kaa01_0003: {panel: [70, 330]}
   nasa_acd25_0156_012: {text: bottom right}
@@ -91,7 +92,7 @@ views:
 screens:
   v5t_p24c: [{box: [890, 236, 260, 560], rot: -34, kind: signal, t: "T-Mobile", s: "Starlink", bg: none}]
   v5t_p60: [{box: [1084, 250, 250, 550], rot: -37, kind: signal, t: "Starlink", bg: none}]
-  v5r_p42_04: [{box: [980, 300, 800, 300], size: 230, kind: plate, t: "$19.6bn", bg: "rgba(6,10,24,.86)"}]
+  v6_p42_01: [{box: [980, 300, 800, 300], size: 230, kind: plate, t: "$19.6bn", bg: "rgba(6,10,24,.86)"}]
   v5r_p39_05: [{box: [225, 318, 690, 525], kind: blur}, {box: [936, 318, 975, 640], kind: blur}]
 
 
