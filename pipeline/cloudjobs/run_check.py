@@ -5,7 +5,7 @@ private dataset. Before its first test step every job uploads began/<tag>. Its l
 It exits 0 whenever the result was handed back (pass or fail is IN it). The token is taken out of the environment before any
 repo code runs; only the media fetch and the upload get it. Every network step of the setup has a time limit and 3 tries (net); after the last one the job ends with no verdict.
 Env: SPEC (json), HF_TOKEN (secret)."""
-import base64, gzip, hashlib, json, os, pathlib, platform, random, re, shutil, signal, subprocess, sys, time
+import base64, gzip, hashlib, json, os, pathlib, platform, random, re, shutil, signal, subprocess, sys, tarfile, time
 
 # suite and tests copy the GitHub runner (ubuntu-latest = ubuntu-26.04, image 20261214.36): what it has preinstalled, and nothing that validate.yml installs for itself.
 RUNNER_APT = ['git', 'curl', 'wget', 'ca-certificates', 'sudo', 'python3-venv', 'python3-pip', 'gh', 'unzip', 'zip', 'xz-utils', 'file', 'rsync', 'procps', 'psmisc', 'tzdata', 'openssh-client', 'fontconfig', 'fonts-dejavu-core']
@@ -39,6 +39,16 @@ with tarfile.open(where + '/' + name) as t:
 CLIP_REPO, CLIP_REV = 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523'
 CLIP_FILES = ['onnx/vision_model_quantized.onnx', 'onnx/text_model_quantized.onnx', 'tokenizer.json']
 CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']
+# The same-scene check (pipeline/qa/scene_similarity.py, R19c): without embeddings it looks at nothing. DINOv2 small is in channel/models_allowed.yaml (Apache-2.0).
+SCENES_REPO, SCENES_REV = 'facebook/dinov2-small', 'ed25f3a31f01632728cabb09d1542f84ab7b0056'
+SCENES_FILES = ['config.json', 'preprocessor_config.json', 'model.safetensors']
+# installed in ONE pip command with CLIP_PIP, so these cannot move the note-match runtime (transformers 5.18 pulled tokenizers 0.23 over the pin); 5.12 takes 0.22.1 and needs torchvision
+SCENES_PIP = ['torch==2.14.1+cpu', 'torchvision==0.29.1+cpu', 'transformers==5.12.0', '--extra-index-url', 'https://download.pytorch.org/whl/cpu']
+# every verdict line a pictures pack owes map.md's header: one that is absent did not run
+PACK_LINES = ('PACE', 'INFO', 'FRAME', 'VARIETY', 'UNIQUE', 'ARCHIVE', 'MOTION', 'LAYOUT', 'TEXTFIT', 'COUNT', 'NEARCOPY', 'SCENES', 'SHOTS', 'OCR', 'NOTEMATCH', 'LEGIBILITY')
+NOTE_SCREEN_SKIP = 'note_screen NOT RUN: a scene film is built from visuals/SCENES.yaml, and this check reads the picture notes against visuals/spec.py, which is not that film'
+# the caches of the model checks go back with the pack: the gates on the workstation read them there (each file is named by the sha of what was read)
+CACHES = (('ocr_pictures', '*.json'), ('note_match', '*.json'), ('r19_embeddings', '*.npy'))
 LOG_MODES = ('suite', 'shard', 'tests', 'repeat')      # their result comes back in the job log, not through the dataset
 LOG_LINE = 980      # characters of the result on one log line
 PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(sys.argv[1], f, revision=sys.argv[2]) for f in sys.argv[3:]]'
@@ -187,8 +197,57 @@ def repo_failures(out):
 
 
 def map_failures(text):
-    """the verdict lines at the head of a pictures pack's map.md ('PACE FAIL ...', 'INFO FAIL ...'), and any check that could not run (it must never pass quietly)"""
-    return [l[:300] for l in text.split('\n')[:30] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
+    """the verdict lines at the head of a pictures pack's map.md ('PACE FAIL ...', 'INFO NOT RUN ...'), and any check that could not run (it must never pass quietly)"""
+    return [l[:300] for l in text.split('\n')[:40] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|NOT RUN\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
+
+
+def absent_lines(text):
+    """-> a NOT RUN line for every pack check map.md says nothing about (a pack that stopped early, or a check that returned without a word)"""
+    return [f'{n} NOT RUN (map.md has no verdict line for it)' for n in PACK_LINES if not re.search(rf'(?m)^{n} (PASS|WARN|FAIL|NOT RUN|N/A)\b', text)]
+
+
+def cpus():
+    """the CPUs this job may use: os.cpu_count() is the host's (64 on a cpu-upgrade with 8)"""
+    n = len(os.sched_getaffinity(0))
+    try:
+        quota, period = pathlib.Path('/sys/fs/cgroup/cpu.max').read_text().split()
+        if quota != 'max': n = min(n, -(-int(quota) // int(period)))
+    except (OSError, ValueError): pass
+    return max(1, n)
+
+
+def scenes_setup(run, repo, video, env):
+    """embeddings for the same-scene check, only for a commit that pins the model this job fetches. A failed install, fetch or embed is a setup failure: no verdict, never a red"""
+    f = repo / 'pipeline/qa/scene_similarity.py'
+    if not f.exists() or SCENES_REV not in f.read_text(): return
+    net(run, 'pip: same-scene model libraries', [sys.executable, '-m', 'pip', 'install', '-q', *SCENES_PIP, *CLIP_PIP], 'pip')
+    net(run, 'same-scene model download', [sys.executable, '-c', PRELOAD, SCENES_REPO, SCENES_REV, *SCENES_FILES], 'fetch')
+    rc, out = run.sh(['python3', 'pipeline/qa/scene_similarity.py', video, '--embed', '--quiet'], cwd=repo, limit=900, env=dict(env, OMP_NUM_THREADS=str(cpus())))
+    if rc not in (0, 1) or 'Traceback (most recent call last)' in out: raise RuntimeError('setup step failed: the pictures could not be embedded for the same-scene check')      # 1 is its own FAIL verdict, which the pack states
+
+
+def warm_caches(run, repo, video, env):
+    """the picture reading (OCR) and the note match side by side before the pack, which then reads their caches. No verdict here: the pack and the steps after it judge"""
+    procs = []
+    for t in ('ocr_check', 'note_match'):
+        if (repo / f'pipeline/qa/{t}.py').exists(): procs.append((t, subprocess.Popen(['python3', f'pipeline/qa/{t}.py', video], cwd=repo, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT, start_new_session=True)))
+    for t, p in procs:
+        try: p.wait(timeout=max(1, min(1200, run.deadline - time.time())))
+        except subprocess.TimeoutExpired: os.killpg(p.pid, signal.SIGKILL); p.wait(); run.say(f'{t} warm-up stopped')
+
+
+def pack_back(repo, packdir, work):
+    """the pack goes to work/pack (what is uploaded), with the built pages and the probe film the gates read (pack/pages/) and the model checks' caches (pack/cache.tar.gz: one file, not thousands)"""
+    out = work / 'pack'
+    if packdir.is_dir(): shutil.copytree(packdir, out, dirs_exist_ok=True)
+    for n in ('page.html', 'hook.html', 'meta.json', 'hook_meta.json', 'probe_5fps.mp4', 'probe_5fps.page_sha'):
+        f = packdir.with_name(packdir.name + '_work') / n
+        if f.is_file(): (out / 'pages').mkdir(parents=True, exist_ok=True); shutil.copy(f, out / 'pages' / n)
+    out.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(out / 'cache.tar.gz', 'w:gz') as tar:
+        for name, pattern in CACHES:
+            for f in sorted((repo / '.cache' / name).glob(pattern)):
+                if not f.name.endswith(('.tmp', '.tmp.npy')): tar.add(f, f'{name}/{f.name}')
 
 
 def run_file(run, repo, name, f, limit):
@@ -298,25 +357,38 @@ def clip_setup(run, repo):
     net(run, 'model download', [sys.executable, '-c', PRELOAD, CLIP_REPO, CLIP_REV, *CLIP_FILES], 'fetch')
 
 
-def run_pictures(run, repo, spec, token, work, missing):
-    video = f"content/{spec['video']}"
+def run_pictures(run, repo, spec, token, work, res):
+    video = f"content/{spec['video']}"; missing = res['missing']; scene = bool(spec.get('scene_film'))
+    t = [time.time()]
+    def lap(name): res['timings'].append([name, round(time.time() - t[0])]); run.say(f'--- {name}: {res["timings"][-1][1]} s'); t[0] = time.time()
     clip_setup(run, repo)
     net(run, 'media fetch', ['python3', 'pipeline/imagery/media_sync.py', 'fetch', video], 'media', cwd=repo, env=dict(run.env, HF_TOKEN=token))
-    offline = dict(run.env, HF_HUB_OFFLINE='1')      # everything the checks need is here now
-    out = work / 'pack'
-    run.step('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', video, str(out), '--work', str(work / 'pack_work')], repo, env=offline)
-    m = out / 'map.md'; bad = map_failures(m.read_text()) if m.exists() else []
+    # a scene film's page is built from the narration itself (word times, lengths): without it the pack has no page
+    if scene: net(run, 'narration fetch', ['python3', 'pipeline/imagery/media_sync.py', 'narration', video], 'media', cwd=repo, env=dict(run.env, HF_TOKEN=token))
+    lap('media fetch')
+    # YS_RENDER_PYTHON: the job installs playwright into its own python; without this the engine looks for ~/.venvs/render and films nothing
+    offline = dict(run.env, HF_HUB_OFFLINE='1', YS_RENDER_PYTHON=sys.executable, YS_OCR_WORKERS=str(cpus()), OMP_THREAD_LIMIT='1',      # everything the checks need is here now
+                   YS_FILM_WORKERS=str(max(1, min(4, cpus() // 2))))      # the probe film: a browser and an encoder each
+    scenes_setup(run, repo, video, dict(offline, OMP_THREAD_LIMIT=str(cpus()))); lap('same-scene embeddings')
+    warm_caches(run, repo, video, offline); lap('OCR and note match, side by side')
+    # inside WORK/ under the gates' own name pattern, so the pack's checks find their built page as they do on the workstation (near copies, same scene, shot kinds)
+    packdir = repo / 'WORK' / f"pictures_cloud_{spec['video']}"
+    run.step('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', video, str(packdir), '--work', str(packdir) + '_work'], repo, env=offline); lap('pictures pack')
+    m = packdir / 'map.md'; text = m.read_text() if m.exists() else ''
+    bad = absent_lines(text) + map_failures(text); s = run.steps[-1]
     if bad:
-        s = run.steps[-1]; s.update(ok=False, failing=s['failing'] + bad)
+        s.update(ok=False, failing=s['failing'] + bad)
         if not s.get('none'): run.say(f'YS-RED {run.tag} ' + json.dumps([s['name'], s['rc'], bad[-5:]]))
     def absent(tool):      # a named check that is missing: a step that did not pass, and no red
         missing.append(f'pipeline/qa/{tool}.py')
         run.steps.append(dict(name=tool, rc=1, ok=False, seconds=0, failing=[], none=f'pipeline/qa/{tool}.py is not in this commit'))
     for tool in ('note_screen', 'ocr_check', 'note_match'):
+        if tool == 'note_screen' and scene: res['skipped'].append(NOTE_SCREEN_SKIP); run.say(NOTE_SCREEN_SKIP); continue
         if not (repo / f'pipeline/qa/{tool}.py').exists(): absent(tool); continue
-        extra = [] if tool == 'note_screen' else ['--out', str(out)]
+        extra = [] if tool == 'note_screen' else ['--out', str(work / 'pack')]
         run.step(tool, ['python3', f'pipeline/qa/{tool}.py', video, *extra], repo, limit=1200, env=offline)
     if not (repo / 'pipeline/qa/legibility.py').exists(): absent('legibility')      # it needs the built page, so it runs inside the pack (map.md)
+    pack_back(repo, packdir, work); lap('the other checks and the results')
 
 
 def versions(run):
@@ -331,7 +403,7 @@ def main():
     spec = json.loads(os.environ.pop('SPEC')); work = pathlib.Path(spec.get('work', '/w')); work.mkdir(parents=True, exist_ok=True); repo = work / 'repo'
     run = Run(work, t0 + spec['timeout'] - 180, dict(os.environ))      # 3 minutes are kept for the upload: a slow check still reports
     run.tag = spec['tag']
-    res = dict(tag=spec['tag'], key=spec['key'], commit=spec['commit'], check=spec['check'], image=spec['image'], error=None, missing=[])
+    res = dict(tag=spec['tag'], key=spec['key'], commit=spec['commit'], check=spec['check'], image=spec['image'], error=None, missing=[], skipped=[], timings=[])
     run.mark = lambda: put(spec, token, [(f"began/{spec['tag']}", b'began')], f"{spec['tag']} begins")
     try:
         if spec['mode'] == 'pictures':
@@ -348,7 +420,7 @@ def main():
         if spec['mode'] == 'pictures':
             reqs = [a for f in ('requirements-tests.txt', 'requirements-render.txt') if (repo / f).exists() for a in ('-r', f)]
             net(run, 'pip: requirements', [sys.executable, '-m', 'pip', 'install', '-q', *reqs, *PIP], 'pip', cwd=repo)
-            run_pictures(run, repo, spec, token, work, res['missing'])
+            run_pictures(run, repo, spec, token, work, res)
         else:
             as_runner(run, spec, work)
             if spec['mode'] == 'suite': run_suite(run, repo, spec, work)

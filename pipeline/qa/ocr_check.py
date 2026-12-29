@@ -13,7 +13,7 @@ mostly grass, coin edges or girders: with it, SpaceX went from 37 flagged pictur
 FAIL for videos dated 2026-12-23 or later, else WARN. A reviewed false alarm goes in visuals/picture_checks_ok.yaml (pic_common.py).
 Limits (measured on SpaceX): about 3 flags in 10 are not lettering, so look at the crop; a word only one pass can read is missed; lettering under about 14 px high, curved, heavily tilted or drawn in outline is not found; a misread letter may show (HAREK reads WAREK).
 contract_check reads the cache only (.cache/ocr_pictures/<sha256>.json); a picture never read is reported, never passed."""
-import csv, difflib, io, json, os, pathlib, re, shutil, subprocess, sys
+import csv, difflib, io, json, os, pathlib, re, shutil, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pic_common as pc
@@ -171,7 +171,7 @@ def spots_of(path, read=False):
         except ValueError: pass
     if not read: return None
     s = read_spots(path); CACHE.mkdir(parents=True, exist_ok=True)
-    t = f.with_suffix('.tmp'); t.write_text(json.dumps(s)); os.replace(t, f)
+    t = f.with_suffix(f'.{os.getpid()}-{threading.get_ident()}.tmp'); t.write_text(json.dumps(s)); os.replace(t, f)      # two equal pictures read at once must not share a temp file
     return s
 
 
@@ -180,7 +180,7 @@ def findings(video, read=False):
     pics = pc.pictures(video); entries = pc.notes(video); ok = pc.exceptions(video, 'ocr')
     if read:
         if not shutil.which('tesseract'): raise RuntimeError('tesseract is not installed: apt-get install tesseract-ocr')
-        with ThreadPoolExecutor(2) as ex: list(ex.map(lambda p: spots_of(p, True), pics.values()))
+        with ThreadPoolExecutor(int(os.environ.get('YS_OCR_WORKERS') or 2)) as ex: list(ex.map(lambda p: spots_of(p, True), pics.values()))
     out, unread = {}, []
     dictionary = words_of_dictionary() if pics else set()
     for i, p in pics.items():

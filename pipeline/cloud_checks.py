@@ -12,7 +12,7 @@ The engine that decides what a job's end means is here, once, for this tool and 
 Exit: 0 passed, 1 a red (for good: only a new commit), 2 no verdict, 3 still running: run the SAME command again (it polls; nothing is bought twice).
 One run record, the ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 The jobs bought at once, with those of theirs still out, cost under $0.50 at worst. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, base64, collections, contextlib, glob, gzip, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time, types
+import argparse, base64, collections, contextlib, glob, gzip, hashlib, json, pathlib, re, shutil, subprocess, sys, tarfile, tempfile, time, types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
@@ -145,7 +145,14 @@ def plan(mode, targets, sha):
     name = pathlib.PurePosixPath(targets[0]).name
     if not re.fullmatch(r'[\w.-]+', name) or not has(f'content/{name}/visuals/media_manifest.json'):
         raise NoVerdict(f'content/{name}/visuals/media_manifest.json is not in commit {sha[:12]}: the job could not fetch the pictures')
-    return f'pictures-{name}', name, {'video': name}
+    return f'pictures-{name}', name, dict({'video': name}, **({'scene_film': True} if scene_film(sha, name) else {}))
+
+
+def scene_film(sha, name):
+    """scene_plan.filmed, read at the commit: visuals/SCENES.yaml is there and spec.py's BUILDER reads it"""
+    def show(p): r = git('show', f'{sha}:content/{name}/{p}'); return r.stdout if r.returncode == 0 else ''
+    b = re.search(r"(?m)^BUILDER\s*=\s*['\"]([^'\"]+)['\"]", show('visuals/spec.py'))
+    return bool(show('visuals/SCENES.yaml')) and bool(b) and 'SCENES.yaml' in show(b[1])
 
 
 def files_at(sha):
@@ -610,6 +617,56 @@ def buy(api, sha, branch, url, source, slot, obs, price_h, gate, prebuilt=None):
     return []
 
 
+# ---------- a collected pictures pack goes where contract_check reads packs ----------
+def place_caches(tar):
+    """the readings of the job's model checks into .cache/. Only the three folders and plain file names: the archive is a job's output, not trusted to name a path"""
+    with tarfile.open(tar) as t:
+        for m in t:
+            if not (m.isfile() and re.fullmatch(r'(ocr_pictures|note_match|r19_embeddings)/[0-9a-f]+(\.v\d+)?\.(json|npy)', m.name)): continue
+            dst = ROOT / '.cache' / m.name; dst.parent.mkdir(parents=True, exist_ok=True)
+            tmp = dst.with_name(f'.tmp-{dst.name}'); tmp.write_bytes(t.extractfile(m).read()); tmp.replace(dst)
+
+
+def place_pack(res, folder):
+    """what a pictures job sent back (folder = WORK/cloud_checks/checks/<commit>/<check>) -> the pack's folder under WORK/, or None.
+    The model checks' readings go to .cache/ (each file is named by the sha of what was read, so a part of a run is as good as a whole one). The pack goes to
+    WORK/pictures_cloud_<video>_<commit>/ and its built pages to ..._work/, the two names contract_check and scene_plan read, only when the pack FINISHED (timings.txt is the last
+    file it writes) and every file came down. Built under other names and renamed; the marker (cloud_pack.json) is written inside before the rename. Twice changes nothing."""
+    folder = pathlib.Path(folder); pack = folder / 'pack'; name = res['check'].removeprefix('pictures-')
+    missing = [f for f in res.get('pack') or [] if not (folder / f).is_file()]
+    if 'pack/cache.tar.gz' in (res.get('pack') or []) and 'pack/cache.tar.gz' not in missing: place_caches(pack / 'cache.tar.gz')
+    if res.get('error') or missing or not (pack / 'timings.txt').is_file():
+        print('  pictures pack NOT placed: the run did not finish it (' + (res.get('error') or (f'{len(missing)} file(s) missing' if missing else 'the pack stopped early')) + '); the gates keep reading what they read before'); return None
+    out = ROOT / 'WORK' / f"pictures_cloud_{name}_{res['commit'][:8]}"; work = out.with_name(out.name + '_work')
+    mark = dict(commit=res['commit'], tag=res.get('tag'), video=name)
+    try:
+        if json.loads((out / 'cloud_pack.json').read_text()) == mark: print(f'  pictures pack: {out}'); return out
+    except (OSError, ValueError): pass
+    tmp, tmpw = out.with_name('.tmp-' + out.name), work.with_name('.tmp-' + work.name)
+    for d in (tmp, tmpw): shutil.rmtree(d, ignore_errors=True)
+    shutil.copytree(pack, tmp, ignore=shutil.ignore_patterns('cache.tar.gz', 'pages'), copy_function=shutil.copy)      # shutil.copy: the files are newest now, as a pack just built
+    if (pack / 'pages').is_dir(): shutil.copytree(pack / 'pages', tmpw, copy_function=shutil.copy)
+    (tmp / 'cloud_pack.json').write_text(json.dumps(mark))
+    for d in (out, work): shutil.rmtree(d, ignore_errors=True)
+    if tmpw.is_dir(): tmpw.rename(work)      # the pages first: the pack is found by its frame_fill.txt, so it appears last
+    tmp.rename(out)
+    print(f'  pictures pack: {out}')
+    return out
+
+
+def pictures_report(sha, check, seen):
+    """the newest finished job's pack placed, what it did not run said, and where its minutes went"""
+    for j in seen[check].jobs:
+        if not j.res: continue
+        folder = ROOT / 'WORK/cloud_checks/checks' / sha / check
+        for line in j.res.get('skipped') or []: print('  ' + line)
+        print(f"  job {j.tag}: {j.res.get('seconds', 0):.0f} s in the job: " + ', '.join(f'{n} {s} s' for n, s in j.res.get('timings') or []))
+        t = folder / 'pack/timings.txt'
+        if t.is_file(): print('  pack steps: ' + '; '.join(' '.join(l.split()) for l in t.read_text().splitlines()))
+        try: place_pack(j.res, folder)
+        except Exception as e: print(f'  pictures pack NOT placed ({why_of(e)}); run the same command again')
+
+
 # ---------- what a person sees and does next ----------
 def next_step(obs):
     """-> one line for a slot that is not GREEN"""
@@ -716,7 +773,9 @@ def slots_of(o, sha, source):
         if o.targets: raise NoVerdict('suite takes no target')
         return shard_slots(sha, source, o.shards, timeout=o.timeout, flavor=o.flavor)
     check, video, part = plan(o.mode, o.targets, sha)
-    if o.mode == 'pictures': return [make_slot(sha, source, check, o.mode, part, part, PICTURE_STEPS, timeout=o.timeout, video=video, flavor=o.flavor, image=IMAGE)]
+    if o.mode == 'pictures':      # a scene film owes no note_screen (the job says so): it is not expected, so it is neither passed nor missed
+        steps = [s for s in PICTURE_STEPS if not (part.get('scene_film') and s == 'note_screen')]
+        return [make_slot(sha, source, check, o.mode, part, part, steps, timeout=o.timeout, video=video, flavor=o.flavor, image=IMAGE)]
     setup, cmds, _ = ci_plan(sha)
     spec = dict(part, user='runner', setup=setup, **({'steps': cmds} if o.mode == 'suite' else {}))
     return [make_slot(sha, source, check, o.mode, spec, spec, suite_steps(cmds) if o.mode == 'suite' else part['files'], timeout=o.timeout, video=video, flavor=o.flavor)]
@@ -743,6 +802,7 @@ def run(api, o, reds):
         for s in every:
             for line in slot_lines(sha, s, seen[s['check']]): print(line)
         for line in red_lines(reds) + notes + faults: print('  ' + line)
+        if o.mode == 'pictures' and code != 3: pictures_report(sha, slots[0]['check'], seen)
         if faults: print('  the test files do not add up: fix the cause in a new commit; this commit gets no verdict')
         folder = ROOT / 'WORK/cloud_checks/checks' / sha
         print(f"{'STILL RUNNING' if code == 3 else o.mode.upper() + ' ' + STATE[code]}: commit {sha[:12]}; {cost_text(seen)}; files: {folder}")

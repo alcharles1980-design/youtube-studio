@@ -3,12 +3,13 @@
 
   python3 pipeline/imagery/media_sync.py push  content/<folder>     upload every picture of the manifest's kinds that is not on Hugging Face yet and (re)write visuals/media_manifest.json
   python3 pipeline/imagery/media_sync.py fetch content/<folder>     download every manifest file missing (or with a wrong sha256) into its local folder; build.py and pictures_pack call this first
+  python3 pipeline/imagery/media_sync.py narration content/<folder> download voice/hook_mix.wav and body.wav (the newest version media.json records, sha256 checked)
   python3 pipeline/imagery/media_sync.py check content/<folder>     exit 1 when a manifest file is missing locally and not fetchable
 
 What is synced: files named by visuals/image_notes.yaml (visuals/backgrounds/<id>.jpg), visuals/depth/*.png, visuals/archive/*.jpg and every other file the video loads (pipeline/qa/media_listed.py). Store: private dataset Greattests/youtube-studio-media, path
 videos/<folder name>/visuals/<kind>/<file>. The manifest (small, committed) lists path, sha256, size, hf_path and a `source` pointer (visuals/sources.yaml for archive items; visuals/jobs.yaml + image_notes.yaml for GPU images and depth maps).
 The local folders are git-ignored (the video's .gitignore): never `git add` a picture. The token is read by huggingface_hub and never printed."""
-import hashlib, json, pathlib, sys
+import hashlib, json, pathlib, re, sys
 REPO = 'Greattests/youtube-studio-media'
 
 
@@ -62,18 +63,44 @@ def push(video):
     manifest_path(video).write_text(json.dumps(m, indent=1) + '\n'); return len(ops), len(m['files'])
 
 
+FETCH_AT_ONCE = 8      # downloads at once (29 Dec 2026: 2,093 pictures one after another took most of a cloud job's set-up)
+
+
 def fetch(video, quiet=True):
-    video = pathlib.Path(video).resolve(); m = load(video); got = 0
-    for r in m['files']:
-        f = video / r['path']
-        if f.exists() and sha(f) == r['sha256']: continue
+    video = pathlib.Path(video).resolve(); m = load(video)
+    want = [r for r in m['files'] if not ((video / r['path']).exists() and sha(video / r['path']) == r['sha256'])]
+
+    def one(r):
         from huggingface_hub import hf_hub_download
         import shutil
+        f = video / r['path']
         p = hf_hub_download(m.get('repo', REPO), r['hf_path'], repo_type='dataset'); f.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, f)
         if sha(f) != r['sha256']: raise SystemExit(f'media_sync: {r["path"]} downloaded with a wrong sha256')
-        got += 1
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(FETCH_AT_ONCE) as ex: list(ex.map(one, want))
+    got = len(want)
     if got or not quiet: print(f'media_sync: {got} file(s) fetched, {len(m["files"])} in the manifest')
     return got
+
+
+def narration(video, names=('hook_mix.wav', 'body.wav')):
+    """the voice files a scene video's page is built from, into voice/: the newest version media.json records (voice/v<N>/final/<name>, else voice/<name>), checked against
+    its recorded sha256 (the hub's plain voice/<name> may be an older cut), and against the timing files by voice_check. -> the media.json keys used"""
+    import os, shutil
+    from huggingface_hub import hf_hub_download
+    video = pathlib.Path(video).resolve(); m = json.loads((video / 'media.json').read_text()); files = m.get('files') or {}; used = []
+    for n in names:
+        versions = sorted((int(g[1]), k) for k in files if (g := re.fullmatch(rf'voice/v(\d+)/final/{re.escape(n)}', k)))
+        key = versions[-1][1] if versions else f'voice/{n}'
+        want = files.get(key, {}).get('sha256') if isinstance(files.get(key), dict) else None
+        if not want: raise SystemExit(f'media_sync: media.json records no sha256 for {key}: the narration cannot be fetched and told apart from an older cut')
+        f = video / 'voice' / n
+        if not (f.exists() and sha(f) == want):
+            p = hf_hub_download(m['repo_id'], m['folder'] + key, repo_type='dataset')
+            if sha(p) != want: raise SystemExit(f'media_sync: {key} on the hub is not the file media.json records')
+            f.parent.mkdir(parents=True, exist_ok=True); t = f.with_name(f.name + '.tmp'); shutil.copy(p, t); os.replace(t, f)
+        used.append(key); print(f'media_sync: voice/{n} = {key}')
+    return used
 
 
 def check(video):
@@ -84,7 +111,8 @@ def check(video):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if len(a) != 2 or a[0] not in ('push', 'fetch', 'check'): sys.exit(__doc__)
+    if len(a) != 2 or a[0] not in ('push', 'fetch', 'check', 'narration'): sys.exit(__doc__)
     if a[0] == 'push': print('uploaded %d new file(s); manifest lists %d' % push(a[1]))
     elif a[0] == 'fetch': fetch(a[1], False)
+    elif a[0] == 'narration': narration(a[1])
     else: sys.exit(check(a[1]))
