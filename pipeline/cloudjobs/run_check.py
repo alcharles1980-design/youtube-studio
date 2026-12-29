@@ -198,7 +198,7 @@ def repo_failures(out):
 
 def map_failures(text):
     """the verdict lines at the head of a pictures pack's map.md ('PACE FAIL ...', 'INFO NOT RUN ...'), and any check that could not run (it must never pass quietly)"""
-    return [l[:300] for l in text.split('\n')[:40] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|NOT RUN\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
+    return [l[:300] for l in text.split('\n')[:30] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|NOT RUN\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
 
 
 def absent_lines(text):
@@ -224,6 +224,38 @@ def scenes_setup(run, repo, video, env):
     net(run, 'same-scene model download', [sys.executable, '-c', PRELOAD, SCENES_REPO, SCENES_REV, *SCENES_FILES], 'fetch')
     rc, out = run.sh(['python3', 'pipeline/qa/scene_similarity.py', video, '--embed', '--quiet'], cwd=repo, limit=900, env=dict(env, OMP_NUM_THREADS=str(cpus())))
     if rc not in (0, 1) or 'Traceback (most recent call last)' in out: raise RuntimeError('setup step failed: the pictures could not be embedded for the same-scene check')      # 1 is its own FAIL verdict, which the pack states
+
+
+def ocr_prefix(repo):
+    """the dataset folder of the OCR readings, by the reader's version and tesseract's (either changes what is read); None when it cannot be told"""
+    f = repo / 'pipeline/qa/ocr_check.py'; v = re.search(r'(?m)^VERSION = (\d+)', f.read_text()) if f.exists() else None
+    if not v or not shutil.which('tesseract'): return None
+    out = subprocess.run(['tesseract', '--version'], capture_output=True, text=True); t = re.match(r'tesseract (\S+)', out.stdout or out.stderr)
+    return f'cache/ocr_pictures/v{v.group(1)}-tesseract-{t.group(1)}' if t else None
+
+
+def ocr_cache_fetch(run, repo, spec, token, work):
+    """the readings of earlier jobs (each named by its picture's sha) into .cache/, so only new or changed pictures are read (all of SpaceX: 8 minutes on 8 CPUs).
+    A cache: any trouble here just means reading again. -> the names fetched"""
+    prefix = ocr_prefix(repo)
+    if not prefix or not spec.get('dataset'): return set()
+    cache = repo / '.cache/ocr_pictures'; cache.mkdir(parents=True, exist_ok=True)
+    try:
+        from huggingface_hub import snapshot_download
+        snapshot_download(spec['dataset'], repo_type='dataset', local_dir=str(work / 'hubcache'), allow_patterns=[prefix + '/*'], token=token)
+        for f in (work / 'hubcache' / prefix).glob('*.json'): shutil.copy(f, cache / f.name)
+    except Exception as e: run.say(f'OCR cache not fetched ({type(e).__name__}): every picture is read again')
+    got = {f.name for f in cache.glob('*.json')}; run.say(f'OCR cache: {len(got)} readings fetched from {prefix}')
+    return got
+
+
+def ocr_cache_keep(repo, work, had):
+    """the new readings, set aside for the upload to add to the dataset's folder"""
+    prefix = ocr_prefix(repo); new = [f for f in (repo / '.cache/ocr_pictures').glob('*.json') if f.name not in had]
+    if not prefix or not new: return
+    (work / 'cache_new').mkdir(exist_ok=True)
+    for f in new: shutil.copy(f, work / 'cache_new' / f.name)
+    (work / 'cache_prefix.txt').write_text(prefix)
 
 
 def warm_caches(run, repo, video, env):
@@ -357,8 +389,9 @@ def clip_setup(run, repo):
     net(run, 'model download', [sys.executable, '-c', PRELOAD, CLIP_REPO, CLIP_REV, *CLIP_FILES], 'fetch')
 
 
-def run_pictures(run, repo, spec, token, work, res):
-    video = f"content/{spec['video']}"; missing = res['missing']; scene = bool(spec.get('scene_film'))
+def run_pictures(run, repo, spec, token, work, missing, res=None):
+    res = {} if res is None else res; res.setdefault('skipped', []); res.setdefault('timings', [])
+    video = f"content/{spec['video']}"; scene = bool(spec.get('scene_film'))
     t = [time.time()]
     def lap(name): res['timings'].append([name, round(time.time() - t[0])]); run.say(f'--- {name}: {res["timings"][-1][1]} s'); t[0] = time.time()
     clip_setup(run, repo)
@@ -370,6 +403,7 @@ def run_pictures(run, repo, spec, token, work, res):
     offline = dict(run.env, HF_HUB_OFFLINE='1', YS_RENDER_PYTHON=sys.executable, YS_OCR_WORKERS=str(cpus()), OMP_THREAD_LIMIT='1',      # everything the checks need is here now
                    YS_FILM_WORKERS=str(max(1, min(4, cpus() // 2))))      # the probe film: a browser and an encoder each
     scenes_setup(run, repo, video, dict(offline, OMP_THREAD_LIMIT=str(cpus()))); lap('same-scene embeddings')
+    had = ocr_cache_fetch(run, repo, spec, token, work)
     warm_caches(run, repo, video, offline); lap('OCR and note match, side by side')
     # inside WORK/ under the gates' own name pattern, so the pack's checks find their built page as they do on the workstation (near copies, same scene, shot kinds)
     packdir = repo / 'WORK' / f"pictures_cloud_{spec['video']}"
@@ -388,6 +422,7 @@ def run_pictures(run, repo, spec, token, work, res):
         extra = [] if tool == 'note_screen' else ['--out', str(work / 'pack')]
         run.step(tool, ['python3', f'pipeline/qa/{tool}.py', video, *extra], repo, limit=1200, env=offline)
     if not (repo / 'pipeline/qa/legibility.py').exists(): absent('legibility')      # it needs the built page, so it runs inside the pack (map.md)
+    ocr_cache_keep(repo, work, had)
     pack_back(repo, packdir, work); lap('the other checks and the results')
 
 
@@ -420,7 +455,7 @@ def main():
         if spec['mode'] == 'pictures':
             reqs = [a for f in ('requirements-tests.txt', 'requirements-render.txt') if (repo / f).exists() for a in ('-r', f)]
             net(run, 'pip: requirements', [sys.executable, '-m', 'pip', 'install', '-q', *reqs, *PIP], 'pip', cwd=repo)
-            run_pictures(run, repo, spec, token, work, res)
+            run_pictures(run, repo, spec, token, work, res['missing'], res)
         else:
             as_runner(run, spec, work)
             if spec['mode'] == 'suite': run_suite(run, repo, spec, work)
@@ -474,6 +509,8 @@ def upload(spec, work, token):
     if spec.get('mode') in LOG_MODES: return
     files = [(f"runs/{spec['tag']}.json", str(work / 'result.json')), (f"runs/{spec['tag']}.log.txt", str(work / 'log.txt')), (f"{spec['dir']}/log.txt", str(work / 'log.txt'))]
     files += [(f"{spec['dir']}/{p.relative_to(work).as_posix()}", str(p)) for p in sorted((work / 'pack').rglob('*')) if p.is_file()]
+    kept = work / 'cache_prefix.txt'
+    if kept.exists(): files += [(f'{kept.read_text()}/{f.name}', str(f)) for f in sorted((work / 'cache_new').glob('*.json'))]
     put(spec, token, files, f"{spec['dir']}: {spec['tag']}")
 
 

@@ -150,9 +150,10 @@ def plan(mode, targets, sha):
 
 def scene_film(sha, name):
     """scene_plan.filmed, read at the commit: visuals/SCENES.yaml is there and spec.py's BUILDER reads it"""
+    if git('cat-file', '-e', f'{sha}:content/{name}/visuals/SCENES.yaml').returncode: return False
     def show(p): r = git('show', f'{sha}:content/{name}/{p}'); return r.stdout if r.returncode == 0 else ''
     b = re.search(r"(?m)^BUILDER\s*=\s*['\"]([^'\"]+)['\"]", show('visuals/spec.py'))
-    return bool(show('visuals/SCENES.yaml')) and bool(b) and 'SCENES.yaml' in show(b[1])
+    return bool(b) and 'SCENES.yaml' in show(b[1])
 
 
 def files_at(sha):

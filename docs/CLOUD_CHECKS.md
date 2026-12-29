@@ -6,7 +6,7 @@ Albert, 22 Dec 2026: cloud first. The workspace (2 cores) restarts often and kil
 ```
 python3 pipeline/cloud_checks.py suite                          the steps CI runs, split into jobs side by side as CI splits them (--shards 1 = one job)
 python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py    some test files
-python3 pipeline/cloud_checks.py pictures content/<folder>      media fetch, pictures pack, note / OCR / legibility checks
+python3 pipeline/cloud_checks.py pictures content/<folder>      media fetch, pictures pack, note / OCR / legibility checks (below, "Picture checks")
   --commit REF (default HEAD)   --wait S (default 480)   --again   --accept-lost TAG "why"   --timeout S   --flavor F (default cpu-upgrade)
 ```
 Exit codes: **0** passed · **1** a red (for good: only a new commit) · **2** no verdict · **3** still running: run the same command again. `--again` buys another job only for a BROKEN one.
@@ -63,7 +63,11 @@ Setting a job up (apt, node, pip) took a median 109 s on every call. Measured 24
 - `pictures` is not a CI step: image `mcr.microsoft.com/playwright/python:v1.66.1-noble`, `ffmpeg jq tesseract-ocr wamerican`, `requirements-tests.txt`, `requirements-render.txt`, Playwright 1.66.1.
 - `ocr_check.py`, `note_match.py` and `legibility.py`: one that the commit lacks is a failed step with no red (the run cannot PASS). Legibility needs the built page, so it runs inside the pictures pack and shows in `map.md`.
 - CLIP ViT-B/32 ONNX (MIT; Albert, 22 Dec 2026: "Yes - can we build it into cloud?"), revision `6b7c5237`, is fetched while the job is set up; the checks then run with `HF_HUB_OFFLINE=1`. A commit whose `note_match.py` pins another revision gets no download and no verdict.
-- A `map.md` line that says FAIL, "could not run" or `X: skipped` (a check that crashed) fails the run.
+- A `map.md` line that says FAIL, NOT RUN, "could not run" or `X: skipped` (a check that crashed) fails the run, and so does a verdict line that is missing altogether (29 Dec 2026).
+- **A scene film** (visuals/SCENES.yaml is what spec.py's BUILDER films): the job also fetches the narration (`media_sync.py narration`: the newest `voice/v<N>/final/` files media.json records, sha256 checked), and `note_screen` is NOT RUN (it reads spec.py, which is not that film). Its INFO line is judged from the scene file.
+- Same-scene embeddings (DINOv2 small, pinned) are made in the job before the pack. OCR readings are kept in the dataset (`cache/ocr_pictures/`), so a later job reads only new or changed pictures.
+- **Where the results land:** the pack in `WORK/pictures_cloud_<video>_<commit>/`, its built pages and probe film in `..._work/`, the OCR, note-match and embedding readings in `.cache/`: what `contract_check` reads. Only a pack that finished is placed; a red one is placed too (its FAIL lines are what the gate should see).
+- Run of SpaceX v6, 29 Dec 2026, no OCR cache: 17.1 min, $0.0086 (media 63 s, embeddings 46 s, OCR and note match 492 s, pack 388 s).
 
 ## Money and safety
 - Records, launch-once, adopt after a crash, ESTIMATE and ACTUAL rows, the money guard and the off switch (`ops/engine.json` `paid_jobs`, `YS_PAID_JOBS=off`) are `pipeline/paidjob.py`'s. `paidjob.py status | reconcile | abandon TAG` work on these runs.

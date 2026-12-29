@@ -113,6 +113,26 @@ def test_the_host_expects_no_note_screen_of_a_scene_film():
     assert steps['2026-12-25-o']['steps'] == cloud_checks.PICTURE_STEPS and 'scene_film' not in steps['2026-12-25-o']['spec'], steps
 
 
+def test_ocr_readings_are_kept_between_jobs():
+    m = base.runner(); d = tmp(); repo = d / 'repo'; work = d / 'w'; work.mkdir(); (repo / 'pipeline/qa').mkdir(parents=True); (repo / 'pipeline/qa/ocr_check.py').write_text('VERSION = 7\n')
+    hub = d / 'hub'; prefix = 'cache/ocr_pictures/v7-tesseract-5.3.4'; (hub / prefix).mkdir(parents=True); (hub / prefix / 'aa.v7.json').write_text('[]')
+    fake = types.ModuleType('huggingface_hub'); sent = []
+    fake.snapshot_download = lambda repo_id, local_dir=None, **k: shutil.copytree(hub, local_dir, dirs_exist_ok=True)
+    old = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    undo = [patched(m.shutil, 'which', lambda n: '/usr/bin/' + n), patched(m.subprocess, 'run', lambda *a, **k: types.SimpleNamespace(stdout='tesseract 5.3.4\n', stderr='')), patched(m, 'put', lambda spec, token, files, msg: sent.extend(p for p, _ in files))]
+    try:
+        run = m.Run(work, 2e9, {}); spec = dict(dataset='d', dir='checks/c/p', tag='t', mode='pictures')
+        had = m.ocr_cache_fetch(run, repo, spec, 'tok', work)
+        assert had == {'aa.v7.json'}, had
+        (repo / '.cache/ocr_pictures/bb.v7.json').write_text('[]')      # read by this job
+        m.ocr_cache_keep(repo, work, had); m.upload(spec, work, 'tok')
+        assert [p for p in sent if p.startswith('cache/')] == [f'{prefix}/bb.v7.json'], sent
+    finally:
+        for u in undo: u()
+        if old: sys.modules['huggingface_hub'] = old
+        else: sys.modules.pop('huggingface_hub', None)
+
+
 def got_pack(d, name, finished=True, files=(), commit='a' * 40, tag='t1', error=None):
     """what a collected run leaves: the result dict and the folder it came down into"""
     f = d / 'got' / tag; p = f / 'pack'; (p / 'pages').mkdir(parents=True)
