@@ -5,6 +5,7 @@ The engine that decides what a job's end means is here, once, for this tool and 
   python3 pipeline/cloud_checks.py suite                         everything CI runs, split into jobs side by side as CI splits it (--shards: default CI's count + 1; 1 = one job)
   python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py   those test files
   python3 pipeline/cloud_checks.py pictures content/<folder>     media fetch, pictures pack, note / OCR / legibility checks
+  python3 pipeline/cloud_checks.py listen content/<folder>       every sound check of the finished narration (pipeline/qa/listen_all.py); reports into audits/
   --accept-lost TAG "why" (may be given several times): a run that is UNPROVEN (may have been red) is taken as lost; with --again it is then run again
   options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (a new job for each BROKEN one)  --timeout S  --flavor F
            --no-image (install in the job, do not use the prebuilt image; which image is used is read from ci/image.lock on origin's main)
@@ -12,13 +13,15 @@ The engine that decides what a job's end means is here, once, for this tool and 
 Exit: 0 passed, 1 a red (for good: only a new commit), 2 no verdict, 3 still running: run the SAME command again (it polls; nothing is bought twice).
 One run record, the ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 The jobs bought at once, with those of theirs still out, cost under $0.50 at worst. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, base64, collections, contextlib, glob, gzip, hashlib, json, pathlib, re, shutil, subprocess, sys, tarfile, tempfile, time, types
+import argparse, base64, collections, contextlib, glob, gzip, hashlib, json, pathlib, re, shutil, subprocess, sys, tarfile, tempfile, time, types, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
 import paidjob, spend_guard
 import ci_image      # the prebuilt image of the suite and tests jobs
 import ci_shards      # CI's own split and its own "every file ran in exactly one shard" verdict (one shard logic)
+sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+import listen_all      # the sound checks of the `listen` mode
 
 DATASET = 'Greattests/youtube-studio-media'
 IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'      # pictures
@@ -36,9 +39,9 @@ BOOT = ('command -v python3 >/dev/null || for n in 1 2 3; do echo "network step 
 KIND = spend_guard.TEST_KIND      # 'check': the one kind of job the money guard lets book under REPO_VIDEO
 REPO_VIDEO = spend_guard.TEST_LINE      # 'repo-checks': the name the run record and cost rows use for a check that belongs to no video; the money guard gives that name its own line
 JOB_CAP_USD = 0.50
-TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600, 'repeat': 3600}      # repeat: the cloud gate's job (pipeline/cloud_gate.py)
+TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600, 'listen': 3600, 'repeat': 3600}      # repeat: the cloud gate's job (pipeline/cloud_gate.py)
 MAX_JOBS = 4      # jobs of one slot
-EXPECTED_MIN = {'suite': 60, 'shard': 18, 'tests': 4, 'pictures': 20, 'repeat': 8}      # only for the estimate on the ESTIMATE row
+EXPECTED_MIN = {'suite': 60, 'shard': 18, 'tests': 4, 'pictures': 20, 'listen': 20, 'repeat': 8}      # only for the estimate on the ESTIMATE row
 POLL = 15
 
 
@@ -141,8 +144,12 @@ def plan(mode, targets, sha):
         bad = [f for f in files if not re.fullmatch(r'tests/test_\w+\.py', f) or not has(f)]      # any other file in tests/ holds no test: its run would be a red
         if bad: raise NoVerdict(f'not a test file of commit {sha[:12]}: {", ".join(bad)}')
         return 'tests-' + hashlib.sha256('\n'.join(files).encode()).hexdigest()[:8], REPO_VIDEO, {'files': files}
-    if len(targets) != 1: raise NoVerdict('pictures takes one content/<folder>')
+    if len(targets) != 1: raise NoVerdict(f'{mode} takes one content/<folder>')
     name = pathlib.PurePosixPath(targets[0]).name
+    if mode == 'listen':
+        if not re.fullmatch(r'[\w.-]+', name) or not has(f'content/{name}/media.json'):
+            raise NoVerdict(f'content/{name}/media.json is not in commit {sha[:12]}: the job could not fetch the sound')
+        return f'listen-{name}', name, {'video': name}
     if not re.fullmatch(r'[\w.-]+', name) or not has(f'content/{name}/visuals/media_manifest.json'):
         raise NoVerdict(f'content/{name}/visuals/media_manifest.json is not in commit {sha[:12]}: the job could not fetch the pictures')
     return f'pictures-{name}', name, dict({'video': name}, **({'scene_film': True} if scene_film(sha, name) else {}))
@@ -607,7 +614,7 @@ def buy(api, sha, branch, url, source, slot, obs, price_h, gate, prebuilt=None):
     if prebuilt: spec.update(image=prebuilt[0], image_inputs=prebuilt[1])      # the job checks the image's own hash against this before it skips an install
     def create(tag, labels):
         return api.run_job(image=spec['image'], command=['bash', '-c', slot['boot'], source], flavor=slot['flavor'], env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token},
-                           timeout=slot['timeout'], labels=dict(labels, **({'ys_commit': sha} if slot['mode'] != 'pictures' else {}), **({'ys_gate': sha} if gate else {})))
+                           timeout=slot['timeout'], labels=dict(labels, **({'ys_commit': sha} if slot['mode'] not in ('pictures', 'listen') else {}), **({'ys_gate': sha} if gate else {})))
     with paidjob.locked():      # held until start() returns: of two machines' processes only one buys
         known, faults = jobs_known(api, slot)
         if faults or set(known) != {j.tag for j in obs.jobs}: return [f"{slot['check']}: not bought: {faults[0] if faults else 'its jobs changed since they were read'}"]
@@ -666,6 +673,57 @@ def pictures_report(sha, check, seen):
         if t.is_file(): print('  pack steps: ' + '; '.join(' '.join(l.split()) for l in t.read_text().splitlines()))
         try: place_pack(j.res, folder)
         except Exception as e: print(f'  pictures pack NOT placed ({why_of(e)}); run the same command again')
+
+
+# ---------- collected sound reports go where voice_check, contract_check and the voice-producer read them ----------
+def place_listen(res, folder, root=None):
+    """what a listen job sent back (folder = WORK/cloud_checks/checks/<commit>/<check>) -> the files placed in content/<video>/audits/. A report is placed only when its check
+    ran AND it names the sha256 this checkout's media.json records for that sound. Nothing is written over: a different report of the same name gets <date>b_, c_ ...
+    (they sort after the older one, so the newest is the one read). <date>_listen_cloud.md says every check, NOT RUN ones too."""
+    root = pathlib.Path(root or ROOT); folder = pathlib.Path(folder) / 'pack/listen'; video = root / 'content' / res['check'].removeprefix('listen-')
+    try: rows = json.loads((folder / 'status.json').read_text())
+    except (OSError, ValueError):
+        print('  no sound report placed: the job sent no status.json' + (f" ({res['error']})" if res.get('error') else '')); return []
+    audits = video / 'audits'; audits.mkdir(exist_ok=True); date = datetime.date.today().isoformat(); placed = []; lines = []
+
+    def put(name, data):
+        """-> the path: the newest file of this name when it holds the same bytes, else a new one"""
+        d, rest = name[:10], name[10:]
+        for tail_ in ('', 'b', 'c', 'd', 'e', 'f', 'g', 'h'):
+            f = audits / f'{d}{tail_}{rest}'
+            if not f.exists():
+                t = f.with_name('.tmp-' + f.name); t.write_bytes(data); t.replace(f); return f
+            if f.read_bytes() == data: return f
+        raise NoVerdict(f'eight different reports named {name} already: move one')
+
+    for r in rows:
+        state, why, got = r['state'], r['why'], None
+        if state != 'NOT RUN':
+            src = folder / pathlib.PurePosixPath(r['report']).name
+            want = listen_all.recorded(video, r['sound'])[1]
+            if want != r['sha']: why, state = 'media.json here records another sound', 'NOT RUN'
+            elif not src.is_file() or r['sha'] not in src.read_text(): why, state = 'its report did not come down, or does not name the sound', 'NOT RUN'
+            else:
+                got = put(src.name, src.read_bytes()); placed.append(got)
+                extra = src.with_suffix('.json')
+                if extra.is_file(): put(got.with_suffix('.json').name, extra.read_bytes()) if got.name != src.name else put(extra.name, extra.read_bytes())
+        lines.append(f"- {r['name']}: {state} ({r['seconds']:.0f} s): voice/{r['sound']} sha256 {r['sha']}: " + (f'{got.name}: ' if got else '') + why)
+    missing = [n for n in listen_all.NAMES if n not in {r['name'] for r in rows}]
+    lines += [f'- {n}: NOT RUN: the job did not report it' for n in missing]
+    text = '\n'.join([f"# Sound checks in the cloud: commit {res['commit'][:12]}, run {res.get('tag')}, {res.get('seconds', 0) / 60:.1f} job minutes",
+                      'DONE = it ran and its report is saved (read its flags); FOUND = it ran and found faults; NOT RUN = nothing was checked, never a pass.', '', *lines]) + '\n'
+    placed.append(put(f'{date}_listen_cloud.md', text.encode()))
+    for l in lines: print('  ' + l)
+    print(f'  reports: {audits}')
+    return placed
+
+
+def listen_report(sha, check, seen):
+    for j in seen[check].jobs:
+        if not j.res: continue
+        try: place_listen(j.res, ROOT / 'WORK/cloud_checks/checks' / sha / check)
+        except Exception as e: print(f'  sound reports NOT placed ({why_of(e)}); run the same command again')
+        return
 
 
 # ---------- what a person sees and does next ----------
@@ -777,6 +835,8 @@ def slots_of(o, sha, source):
     if o.mode == 'pictures':      # a scene film owes no note_screen (the job says so): it is not expected, so it is neither passed nor missed
         steps = [s for s in PICTURE_STEPS if not (part.get('scene_film') and s == 'note_screen')]
         return [make_slot(sha, source, check, o.mode, part, part, steps, timeout=o.timeout, video=video, flavor=o.flavor, image=IMAGE)]
+    if o.mode == 'listen':      # the date is the reports' name, never part of the key: a run of yesterday's commit is read, not bought again
+        return [make_slot(sha, source, check, o.mode, dict(part, date=datetime.date.today().isoformat()), part, list(listen_all.NAMES), timeout=o.timeout, video=video, flavor=o.flavor, image=IMAGE)]
     setup, cmds, _ = ci_plan(sha)
     spec = dict(part, user='runner', setup=setup, **({'steps': cmds} if o.mode == 'suite' else {}))
     return [make_slot(sha, source, check, o.mode, spec, spec, suite_steps(cmds) if o.mode == 'suite' else part['files'], timeout=o.timeout, video=video, flavor=o.flavor)]
@@ -804,6 +864,7 @@ def run(api, o, reds):
             for line in slot_lines(sha, s, seen[s['check']]): print(line)
         for line in red_lines(reds) + notes + faults: print('  ' + line)
         if o.mode == 'pictures' and code != 3: pictures_report(sha, slots[0]['check'], seen)
+        if o.mode == 'listen' and code != 3: listen_report(sha, slots[0]['check'], seen)
         if faults: print('  the test files do not add up: fix the cause in a new commit; this commit gets no verdict')
         folder = ROOT / 'WORK/cloud_checks/checks' / sha
         print(f"{'STILL RUNNING' if code == 3 else o.mode.upper() + ' ' + STATE[code]}: commit {sha[:12]}; {cost_text(seen)}; files: {folder}")
@@ -814,7 +875,7 @@ def run(api, o, reds):
 
 def main(argv, api=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
+    a.add_argument('mode', choices=('suite', 'tests', 'pictures', 'listen')); a.add_argument('targets', nargs='*')
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
     a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
     a.add_argument('--accept-lost', nargs=2, metavar=('TAG', 'WHY'), action='append')

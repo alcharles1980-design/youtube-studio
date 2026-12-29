@@ -83,6 +83,12 @@ def fetch(video, quiet=True):
     return got
 
 
+def newest_voice(files, name):
+    """the media.json key of the newest recorded cut of a voice file: voice/v<N>/final/<name> with the highest N, else voice/<name>"""
+    versions = sorted((int(g[1]), k) for k in files if (g := re.fullmatch(rf'voice/v(\d+)/final/{re.escape(name)}', k)))
+    return versions[-1][1] if versions else f'voice/{name}'
+
+
 def narration(video, names=('hook_mix.wav', 'body.wav')):
     """the voice files a scene video's page is built from, into voice/: the newest version media.json records (voice/v<N>/final/<name>, else voice/<name>), checked against
     its recorded sha256 (the hub's plain voice/<name> may be an older cut), and against the timing files by voice_check. -> the media.json keys used"""
@@ -90,8 +96,7 @@ def narration(video, names=('hook_mix.wav', 'body.wav')):
     from huggingface_hub import hf_hub_download
     video = pathlib.Path(video).resolve(); m = json.loads((video / 'media.json').read_text()); files = m.get('files') or {}; used = []
     for n in names:
-        versions = sorted((int(g[1]), k) for k in files if (g := re.fullmatch(rf'voice/v(\d+)/final/{re.escape(n)}', k)))
-        key = versions[-1][1] if versions else f'voice/{n}'
+        key = newest_voice(files, n)
         want = files.get(key, {}).get('sha256') if isinstance(files.get(key), dict) else None
         if not want: raise SystemExit(f'media_sync: media.json records no sha256 for {key}: the narration cannot be fetched and told apart from an older cut')
         f = video / 'voice' / n
@@ -111,8 +116,8 @@ def check(video):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if len(a) != 2 or a[0] not in ('push', 'fetch', 'check', 'narration'): sys.exit(__doc__)
+    if len(a) < 2 or a[0] not in ('push', 'fetch', 'check', 'narration') or (len(a) > 2 and a[0] != 'narration'): sys.exit(__doc__)
     if a[0] == 'push': print('uploaded %d new file(s); manifest lists %d' % push(a[1]))
     elif a[0] == 'fetch': fetch(a[1], False)
-    elif a[0] == 'narration': narration(a[1])
+    elif a[0] == 'narration': narration(a[1], *([a[2:]] if a[2:] else []))
     else: sys.exit(check(a[1]))

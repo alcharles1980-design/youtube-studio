@@ -5,6 +5,7 @@ private dataset. Before its first test step every job uploads began/<tag>. Its l
 It exits 0 whenever the result was handed back (pass or fail is IN it). The token is taken out of the environment before any
 repo code runs; only the media fetch and the upload get it. Every network step of the setup has a time limit and 3 tries (net); after the last one the job ends with no verdict.
 Env: SPEC (json), HF_TOKEN (secret)."""
+import concurrent.futures, threading
 import base64, gzip, hashlib, json, os, pathlib, platform, random, re, shutil, signal, subprocess, sys, tarfile, time
 
 # suite and tests copy the GitHub runner (ubuntu-latest = ubuntu-26.04, image 20261214.36): what it has preinstalled, and nothing that validate.yml installs for itself.
@@ -45,6 +46,11 @@ SCENES_FILES = ['config.json', 'preprocessor_config.json', 'model.safetensors']
 # installed in ONE pip command with CLIP_PIP, so these cannot move the note-match runtime (transformers 5.18 pulled tokenizers 0.23 over the pin); 5.12 takes 0.22.1 and needs torchvision
 SCENES_PIP = ['torch==2.14.1+cpu', 'torchvision==0.29.1+cpu', 'transformers==5.12.0', '--extra-index-url', 'https://download.pytorch.org/whl/cpu']
 # every verdict line a pictures pack owes map.md's header: one that is absent did not run
+# the sound checks (mode listen): the versions the workstation heard v6 with
+LISTEN_PIP = ['faster-whisper==1.2.1', 'ctranslate2==4.9.5', 'librosa==0.11.0', 'onnxruntime==1.23.2', 'huggingface_hub']
+LISTEN_PRELOAD = ('import librosa; from faster_whisper.utils import download_model; [download_model(m) for m in ("small.en", "medium.en")]; '
+                  'from huggingface_hub import hf_hub_download as g; [g("Xenova/wav2vec2-base-960h", f) for f in ("vocab.json", "onnx/model.onnx")]')
+LISTEN_SIDE = 3      # checks running side by side on the 8 cores
 PACK_LINES = ('PACE', 'INFO', 'FRAME', 'VARIETY', 'UNIQUE', 'ARCHIVE', 'MOTION', 'LAYOUT', 'TEXTFIT', 'COUNT', 'NEARCOPY', 'SCENES', 'SHOTS', 'OCR', 'NOTEMATCH', 'LEGIBILITY')
 NOTE_SCREEN_SKIP = 'note_screen NOT RUN: a scene film is built from visuals/SCENES.yaml, and this check reads the picture notes against visuals/spec.py, which is not that film'
 # the caches of the model checks go back with the pack: the gates on the workstation read them there (each file is named by the sha of what was read)
@@ -125,7 +131,7 @@ class Run:
         shown = cmd if isinstance(cmd, str) else ' '.join(cmd)
         self.say(f'$ {shown}')
         left = max(1, self.deadline - time.time()); limit = min(limit or left, left)
-        out = self.log.name + '.step'
+        out = f'{self.log.name}.{threading.get_ident()}.step'      # steps may run side by side (listen)
         with open(out, 'w') as fh:
             p = subprocess.Popen(cmd, shell=isinstance(cmd, str), cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, env=env or self.env, start_new_session=True,
                                  **(dict(user=user, group=user, extra_groups=[]) if user else {}))
@@ -426,6 +432,41 @@ def run_pictures(run, repo, spec, token, work, missing, res=None):
     pack_back(repo, packdir, work); lap('the other checks and the results')
 
 
+def run_listen(run, repo, spec, token, work, res=None):
+    """every sound check of the narration (pipeline/qa/listen_all.py), side by side. A step is ok only when its report names the sound; a check that did not run is `none`
+    (no verdict, never a red, never a pass); only scrap_check's own FAIL is a red. The reports and status.json go back in pack/listen/."""
+    res = {} if res is None else res; res.setdefault('skipped', []); res.setdefault('timings', [])
+    t = [time.time()]
+    def lap(name): res['timings'].append([name, round(time.time() - t[0])]); run.say(f'--- {name}: {res["timings"][-1][1]} s'); t[0] = time.time()
+    video = f"content/{spec['video']}"; out = work / 'pack/listen'; out.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(repo / 'pipeline/qa'))
+    import listen_all
+    todo = listen_all.plan(str(repo / video), str(out), spec.get('date'))
+    net(run, 'listen models', [sys.executable, '-c', LISTEN_PRELOAD], 'media', env=dict(run.env, HF_TOKEN=token)); lap('models')
+    for sound in sorted({c['sound'] for c in todo if c['sha']}):
+        try: net(run, f'sound: {sound}', ['python3', 'pipeline/imagery/media_sync.py', 'narration', video, sound], 'media', cwd=repo, env=dict(run.env, HF_TOKEN=token))
+        except RuntimeError as e: run.say(f'{sound}: {e}')
+    lap('sound fetch')
+    if run.mark: run.mark(); run.mark = None
+    env = dict(run.env, HF_HUB_OFFLINE='1', OMP_NUM_THREADS=str(max(2, cpus() // LISTEN_SIDE)))
+    def one(c):
+        t0 = time.time(); rc, text, heard = None, '', None
+        f = repo / video / 'voice' / c['sound']
+        if c['why_not']: state, why = 'NOT RUN', c['why_not']
+        else:
+            if f.is_file(): heard = hashlib.sha256(f.read_bytes()).hexdigest()
+            if heard == c['sha']: rc, text = run.sh(c['cmd'], cwd=repo, env=env, limit=1500)
+            state, why = listen_all.judge(c, rc, heard)
+        step = dict(name=c['name'], rc=rc, ok=state == 'DONE', seconds=round(time.time() - t0, 1), failing=[] if state == 'DONE' else (tail(text)[-8:] if text else []) + [f'{state}: {why}'])
+        if state == 'NOT RUN': step['none'] = 'NOT RUN: ' + why; res['skipped'].append(f"{c['name']} NOT RUN: {why}")
+        if state == 'FOUND': run.say(f'YS-RED {run.tag} ' + json.dumps([c['name'], rc, [why]]))
+        report = pathlib.Path(c['report']).name
+        return step, dict(name=c['name'], state=state, why=why, sound=c['sound'], key=c['key'], sha=c['sha'], report=report if state != 'NOT RUN' else None, seconds=step['seconds'])
+    with concurrent.futures.ThreadPoolExecutor(LISTEN_SIDE) as pool: done = list(pool.map(one, todo))
+    run.steps += [s for s, _ in done]
+    (out / 'status.json').write_text(json.dumps([r for _, r in done], indent=1)); lap('the checks, side by side')
+
+
 def versions(run):
     v = dict(python=platform.python_version(), machine=platform.machine(), cpus=os.cpu_count(), kernel=platform.release())
     for name, cmd in (('ffmpeg', 'ffmpeg -version | head -1'), ('node', 'node --version'), ('apt', 'dpkg-query -W ' + ' '.join(sorted({*APT, *RUNNER_APT}))), ('pip', 'python3 -m pip freeze')):
@@ -443,6 +484,8 @@ def main():
     try:
         if spec['mode'] == 'pictures':
             net(run, 'apt: picture programs', 'apt-get update -qq && apt-get install -y -qq ' + ' '.join(APT) + ' >/dev/null', 'apt', clean=lambda: run.sh('dpkg --configure -a', limit=120))
+        elif spec['mode'] == 'listen':
+            net(run, 'apt: sound programs', 'apt-get update -qq && apt-get install -y -qq git ffmpeg >/dev/null', 'apt', clean=lambda: run.sh('dpkg --configure -a', limit=120))
         else:
             spec['prebuilt'] = prebuilt(spec)
             if spec.get('image_inputs'): run.say("prebuilt image: nothing to install" if spec['prebuilt'] else "NOTE: this image was not built from this commit's inputs: installing as usual")
@@ -456,6 +499,9 @@ def main():
             reqs = [a for f in ('requirements-tests.txt', 'requirements-render.txt') if (repo / f).exists() for a in ('-r', f)]
             net(run, 'pip: requirements', [sys.executable, '-m', 'pip', 'install', '-q', *reqs, *PIP], 'pip', cwd=repo)
             run_pictures(run, repo, spec, token, work, res['missing'], res)
+        elif spec['mode'] == 'listen':
+            net(run, 'pip: requirements', [sys.executable, '-m', 'pip', 'install', '-q', '-r', 'requirements-tests.txt', *LISTEN_PIP], 'pip', cwd=repo)
+            run_listen(run, repo, spec, token, work, res)
         else:
             as_runner(run, spec, work)
             if spec['mode'] == 'suite': run_suite(run, repo, spec, work)

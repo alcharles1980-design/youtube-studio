@@ -184,9 +184,10 @@ import spoken_forms
 CLOSE_MODEL = 'medium.en'
 
 
-def stamp(sj, model, mode):
+def stamp(sj, model, mode, wav=None):
     """The report's first line under the title: which timings it was run on (by content, never by file time), the model, the mode."""
-    return f"Stamp: sentences {os.path.basename(sj)} sha256 {hashlib.sha256(open(sj, 'rb').read()).hexdigest()[:16]}; model {model}; mode {mode}"
+    heard = f"; sound {os.path.basename(wav)} sha256 {hashlib.sha256(open(wav, 'rb').read()).hexdigest()}" if wav else ''      # 29 Dec 2026: the sound judged, by content
+    return f"Stamp: sentences {os.path.basename(sj)} sha256 {hashlib.sha256(open(sj, 'rb').read()).hexdigest()[:16]}; model {model}; mode {mode}{heard}"
 
 
 def read_stamp(text):
@@ -235,7 +236,7 @@ def close_main(wav, sj, out=None):
         rep.append(dict(t0=round(r['t0'], 2), sim=round(difflib.SequenceMatcher(None, words(r['text']), words(heard)).ratio(), 3),
                         flags=('FORM? ' + '; '.join(miss)) if miss else '', text=r['text'], heard=heard))
     bad = [x for x in rep if x['flags']]
-    lines = [f"# Close listen ({CLOSE_MODEL}): {len(bad)} of {len(tg)} date / name sentences not heard in their spoken form\n", stamp(sj, CLOSE_MODEL, 'close'), '']
+    lines = [f"# Close listen ({CLOSE_MODEL}): {len(bad)} of {len(tg)} date / name sentences not heard in their spoken form\n", stamp(sj, CLOSE_MODEL, 'close', wav), '']
     for x in sorted(rep, key=lambda x: (not x['flags'], x['t0'])):
         lines.append(f"- {int(x['t0'] // 60)}:{x['t0'] % 60:04.1f} {x['flags'] or 'OK'}\n  - script: {x['text']}\n  - heard:  {x['heard']}")
     txt = '\n'.join(lines); print(txt)
@@ -286,7 +287,7 @@ def main(wav, sj, out=None):
         if sim < 0.85 or flags:
             rep.append((0.0 if bad_num else sim, ' '.join(f'{f}' for f in flags) + (' | ' if flags else '') + r['text'], heard.strip(), r['t0']))
     nf = len(close_targets(rows))
-    lines = [f"# Listen-back check: {len(rep)} of {len(rows)} sentences to listen to (worst first)\n", stamp(sj, 'small.en', 'full'),
+    lines = [f"# Listen-back check: {len(rep)} of {len(rows)} sentences to listen to (worst first)\n", stamp(sj, 'small.en', 'full', wav),
              f"{nf} sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).", '']
     def rank(x):   # wrong words and numbers first, then rising statements and unclear words, then the rest
         sim, t, h, t0 = x

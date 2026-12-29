@@ -13,7 +13,7 @@ them is a scrap.
 find() lists, trim() cuts (only what stands apart from the words; 8 ms fade at the cut; nothing else in the sound changes), check() runs find()
 on every take of a finished narration. A CLIPPED word (the sound starts or stops at full level) cannot be trimmed away: take another take.
 It does not judge sounds in the MIDDLE of a take (breaths between phrases, the releases of t, k and s)."""
-import json, pathlib, re, sys
+import hashlib, json, pathlib, re, sys
 import numpy as np
 
 THR = -45          # dB under the take's loud level: below this is silence
@@ -181,6 +181,7 @@ def main(argv=None):
     found = check(x, sr, S)
     mm = lambda t: f'{int(t // 60)}:{t % 60:05.2f}'
     lines = [f'SCRAP CHECK: {"FAIL" if found else "PASS"}: {len(found)} scraps or cut words in {len({r["passage"] for r in S})} takes of {pathlib.Path(a.audio).name}']
+    lines += [f'Stamp: sound {pathlib.Path(a.audio).name} sha256 {hashlib.sha256(pathlib.Path(a.audio).read_bytes()).hexdigest()}']
     lines += [f'  {mm(f["film"])}  passage {f["passage"]:03d}  {f["kind"]:12s} {f["t1"] - f["t0"]:.2f} s, peak {f["peak"]} dB' for f in found]
     print('\n'.join(lines))
     if a.out: pathlib.Path(a.out).write_text('\n'.join(lines) + '\n')

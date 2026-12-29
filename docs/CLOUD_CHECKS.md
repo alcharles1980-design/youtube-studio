@@ -7,6 +7,7 @@ Albert, 22 Dec 2026: cloud first. The workspace (2 cores) restarts often and kil
 python3 pipeline/cloud_checks.py suite                          the steps CI runs, split into jobs side by side as CI splits them (--shards 1 = one job)
 python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py    some test files
 python3 pipeline/cloud_checks.py pictures content/<folder>      media fetch, pictures pack, note / OCR / legibility checks (below, "Picture checks")
+python3 pipeline/cloud_checks.py listen content/<folder>      every sound check of the finished directed narration (below, "Sound checks")
   --commit REF (default HEAD)   --wait S (default 480)   --again   --accept-lost TAG "why"   --timeout S   --flavor F (default cpu-upgrade)
 ```
 Exit codes: **0** passed · **1** a red (for good: only a new commit) · **2** no verdict · **3** still running: run the same command again. `--again` buys another job only for a BROKEN one.
@@ -92,3 +93,6 @@ Setting a job up (apt, node, pip) took a median 109 s on every call. Measured 24
 - The ESTIMATE and ACTUAL rows change `sessions/costs.csv` (tracked): run `python3 scripts/engine.py board --write` (the board shows the month's spend) and commit both, or the next repo check fails on a stale board.
 - Python in the job is the image's (suite and tests 3.14 as CI, pictures 3.12), not the workspace's 3.13. Python packages are not version-pinned beyond the requirements files.
 - `scripts/ship.sh` does not use this yet.
+
+## Sound checks (`listen`, 29 Dec 2026)
+One job runs the list in `pipeline/qa/listen_all.py` (listen-back full and close for body and hook, scrap check, every quote and join, monotony), three side by side, and the command puts the reports in `content/<folder>/audits/`, where `contract_check` reads them. Push the commit first. The sound is the newest cut `media.json` records, by sha256, and every report names that sha256. `<date>_listen_cloud.md` lists every check as DONE (read its flags), FOUND (scrap check failed) or NOT RUN (never a pass; `--again` buys another job once the cause is fixed). A report is never written over. It does not answer FORM? lines: a person re-hears those (`audits/<date>_listen_close_answers.yaml`).
