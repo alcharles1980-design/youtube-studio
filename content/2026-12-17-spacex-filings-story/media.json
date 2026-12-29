@@ -264,6 +264,11 @@
       "what": "v6 pick folder: wav/NNN.wav = the take used for passage NNN (87, untrimmed), takes.json",
       "files": 87
     },
+    "previews/full-v6-phone-720p.mp4": {
+      "what": "SpaceX v6, phone copy, 29 Dec 2026",
+      "sha256": "2d430a788a379b7ffceeb87d33bfd592c5f31332708e576357095ffd61f31a8e",
+      "size": 62240831
+    },
     "renders/full-v6-upload-1080p.mp4": {
       "what": "SpaceX v6, 1080p upload copy, 17:17, 29 Dec 2026 (not approved, not uploaded to YouTube)",
       "sha256": "7c302bdd23b5f7fb95fa90e4e75151a0c42f4f23e1c446b14e94b41a8887cbb8",
