@@ -1,4 +1,4 @@
-"""scripts/review.py launch: the reviewer's frozen copy carries nothing of earlier rounds (PILOT_LESSONS 96; INBOX i027, i087, i107, i119). A scratch repo, the real command.
+"""scripts/review.py launch: the reviewer's frozen copy carries nothing of earlier rounds (INBOX i027, i087, i107, i119). A scratch repo, the real command.
 Run: python3 tests/test_review_frozen_clean.py"""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))

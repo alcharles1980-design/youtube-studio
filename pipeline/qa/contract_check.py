@@ -259,7 +259,7 @@ def check_claim_words(v, spoken, add):
 
 
 def check_sources_rows(v, spoken, raw, add):
-    """29 Dec 2026 (PILOT_LESSONS 95; INBOX i204, i590): a Sources section that names ledger ids names EVERY row the script speaks, on the line that quotes its words.
+    """29 Dec 2026 (INBOX i204, i590): a Sources section that names ledger ids names EVERY row the script speaks, on the line that quotes its words.
     A section that names no ids (the first pilot) is not judged; FAIL for videos dated 2026-12-21 or later, WARN before (quote_ground.strict)."""
     import quote_ground
     part = raw.split('\n## Sources', 1)[-1].split('\n## Changes')[0] if '\n## Sources' in raw else ''

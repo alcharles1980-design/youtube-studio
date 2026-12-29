@@ -341,7 +341,7 @@ def precheck_gate(kind, folder, args):
 
 
 def clean_frozen(kind, frozen):
-    """29 Dec 2026 (PILOT_LESSONS 96; INBOX i027, i087, i107, i119): a fresh reviewer never sees what earlier rounds found. The frozen script.md loses its "## Changes" log (and, for the
+    """29 Dec 2026 (INBOX i027, i087, i107, i119): a fresh reviewer never sees what earlier rounds found. The frozen script.md loses its "## Changes" log (and, for the
     viewer test, "## Sources"); a cold or viewer reviewer's copy also has no audits/, drafts/ or handoff/. The file in the repo is untouched."""
     import shutil
     f = pathlib.Path(frozen) / 'script.md'; t = f.read_text() if f.is_file() else ''

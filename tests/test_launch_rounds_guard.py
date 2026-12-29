@@ -13,6 +13,8 @@ page = """# status
 ## 4b. Opening
 - [x] Albert approved the opening **Albert (18 Dec 2026):** "yes"
 """
+# Albert, 18 Dec 2026 20:12 ET: "Change the rule you can do 7 rounds without my go ahead automatically" (channel/RULES.md; INBOX i116, before it 5: i091). Only a later word of his moves it.
+expect(engine.round_limit() == 7, f'the scored review rounds that run without asking him are {engine.round_limit()}, not the 7 he set')
 with tempfile.TemporaryDirectory() as d:
     v = pathlib.Path(d) / '2099-01-01-test'; v.mkdir(); sp = v / 'status.md'; sp.write_text(page)
     real = engine.gate_decision

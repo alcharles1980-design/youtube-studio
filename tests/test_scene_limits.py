@@ -347,6 +347,13 @@ def test_a_chart_that_is_not_complete_fails(tmp_path, element, why):
     assert any(why in x for x in got['CHART-COMPLETE']), got
 
 
+@pytest.mark.parametrize('last,warned', [(4.0, False), (6.0, True)])
+def test_a_number_graphic_whole_for_under_2_5_seconds_is_a_warning(tmp_path, last, warned):      # P27, INBOX i614
+    import scene_drawn
+    _, v = drawn(tmp_path, [chart(0.2, last)]); w = [x for label, _, warns, _ in scene_drawn.run(v) for x in warns]
+    assert any('whole for only 1.05 s' in x for x in w) is warned, w
+
+
 @pytest.mark.parametrize('first,ok', [(1.0, True), (1.1, False)])
 def test_a_graphic_frame_shows_a_figure_within_one_second(tmp_path, first, ok):
     got, _ = drawn(tmp_path, [chart(first, 3.0), {'k': 'tag', 't': 'a label does not count', 't0': 0.2}])
