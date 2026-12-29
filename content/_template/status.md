@@ -86,7 +86,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] P28, P29 -> each picture shows its phrase, once, archive first (pictures review) (no check)
 - [ ] P30 -> scene plan before any build, headline and tied text, soft transitions (no check)
 - [ ] P31 -> every made picture with a hand, paper, tool or vehicle looked at full size (no check)
-- [ ] P32 -> no ILLUSTRATION label on the drawn page (the credit stays in the data); the last picture carries one line and holds 8 s (no check)
+- [ ] P32 -> no ILLUSTRATION label on pictures; the last picture carries one line and holds 8 s (no check)
 - [ ] P28-P30 -> Albert sees about one minute of a NEW look before the whole video is built (no check)
 - [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
 - [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
