@@ -20,4 +20,10 @@ with tempfile.TemporaryDirectory(dir=None) as d:
     if q.returncode != 1: fails.append('--fast-fail did not fail')
     w = run('--opening', '--min-hold', '0.1')
     if any('FAST' in l for l in w.stdout.splitlines()): fails.append('--min-hold 0.1 still flagged a 0.2 s cadence')
+    # i003: movement INSIDE one scene (no cut): a panel over the left 45% of a still picture changes five times a second for 4 s
+    s = pathlib.Path(d) / 'scene.mp4'
+    pan = lambda k, b: f"if(lt(X,72),mod(floor(min(T,4)/0.2)*{k}+{b},256),128)"
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=gray:s=160x90:r=25:d=12', '-vf', f"geq=r='{pan(97, 0)}':g='{pan(53, 80)}':b='{pan(29, 0)}'", str(s)], check=True, timeout=120)
+    r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/pace_check.py'), str(s), '--opening', '--fast-fail'], capture_output=True, text=True, timeout=120)
+    if 'WARN FAST' not in r.stdout or r.returncode != 1: fails.append(f'a too-fast animation inside one scene was not flagged: {r.returncode} {r.stdout[-300:]}')
 print('\n'.join(fails) if fails else 'pace P27 tests: all good'); sys.exit(1 if fails else 0)

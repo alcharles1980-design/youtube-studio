@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scraps of voice at the head or tail of a take, and words cut off (28 Dec 2026).
+"""Scraps of voice at the head or tail of a take, and words cut off (28 Dec 2026; rule V18).
 
 Albert, on v5: "at the very start of the video it starts off with like sounds of text a voice being cut off or spoken word being cut off, and
 then starts", and the same between sentences. The voice engine leaves a scrap of voice (or a breath) in the first 0.02 to 0.45 s of some takes,

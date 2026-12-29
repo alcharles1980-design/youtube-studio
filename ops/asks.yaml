@@ -1079,10 +1079,10 @@
   stop: "status-behind-the-work"
 
 - id: "spacex-v5-pictures"
-  ask: "Watch SpaceX v5 (phone copy sent 28 Dec 2026 22:06 ET, 15:37). Do you accept its pictures as you saw them? The last pictures review found 2 real faults; both are fixed, and nobody has reviewed the fixes since. Some automatic checks still fail because they were built for the old drawn style."
+  ask: "Watch SpaceX v6 (phone copy sent 29 Dec 2026 about 04:07 ET, 17:17). Do you accept the film and its pictures as you saw them, or what should change? Does the story now feel like the NVIDIA one? Some automatic checks still fail because they were built for the old drawn style; your eye decides."
   raised: "2026-12-28"
   why: "The review rounds are used up and the older checks cannot read this kind of film, so your eye decides (channel/QUALITY_STANDARD.md, gate 7)."
-  unblocks: "Closes the picture boxes of V5, then its upload files can be finished."
+  unblocks: "Closes the picture boxes of v6, then its upload files can be finished."
   status: "open"
   blocks: "first-upload"
   default: "(ours) Yes: the pictures stand, with your notes fixed in one more render. No: tell us which pictures, and we run one more review round."

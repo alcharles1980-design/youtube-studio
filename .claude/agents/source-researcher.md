@@ -38,3 +38,4 @@ PL219 -> every claim row has its saved file with a recorded sha256 (evidence_che
 
 **Documentary imagery (added 20 Dec 2026, Albert 16:10 ET; schemas: `channel/SOURCES_YAML.md`):**
 R18b -> a sources.yaml row and allowed licence for every archive item (archive_sources)
+- R27 -> the founder's own words, exact and dated, as ledger rows (no check)

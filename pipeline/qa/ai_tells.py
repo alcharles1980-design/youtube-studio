@@ -229,6 +229,12 @@ for s_ in sents:
 for s1, s2 in zip(sents, sents[1:]):
     h = same_fact_across(s1, s2)
     if h: print(f"  [F29] {(s1[h[0][0]:] + ' ' + s2[:h[1][1]])!r} across two sentences: {s1[:70]} | {s2[:70]}")
+# R16 (Albert, 19 Dec 2026): a money figure is followed by a plain sentence on what it means. No script can judge the meaning, so this lists the paragraphs that END on one.
+_MONEY = re.compile(r"\$\s?\d|\b\d[\d,.]*\s*(?:(?:hundred|thousand|million|billion|trillion)\s+)?dollars?\b", re.I)
+print("\nMONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)")
+for l in lines:
+    last = [x for x in re.split(r"(?<=[.?!])\s+", l) if x][-1:]
+    if last and _MONEY.search(last[0]): print("   … " + last[0][:160])
 print("\nKNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)")
 import os
 _kw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_wrong.tsv")
@@ -237,3 +243,32 @@ for row in open(_kw):
     pat, fid, why = (row.rstrip("\n").split("\t") + ["", ""])[:3]
     for s_ in sents:
         if re.search(pat, s_, re.I): print(f"  [{fid}] {why}: {s_[:120]}")
+# the words the viewer READS (i164, 19 Dec 2026): the same list over the scene file and the picture plan's own text, printed in this list so every reader of it sees them
+import ast, html, pathlib
+_vis = pathlib.Path(sys.argv[1]).resolve().parent / "visuals"
+# Every text of the scene file and of its graphics file counts as drawn, a key nobody has thought of too, except these (checked against the v5 film builder: a "note" IS drawn):
+_NOT_DRAWN = set("""paragraph scene spoken t0 dur link_to_next file from_words seconds type arrives_on at_about_s place arrow_to_xy layout number_style real_subjects
+    mode kind on ons view state claim claims colour colours col lat lon box rot bg key mask value max share w h x y size""".split())
+def _drawn(x):
+    if isinstance(x, dict): return [t for k, v in x.items() if k not in _NOT_DRAWN for t in _drawn(v)]
+    if isinstance(x, list):
+        # a document or a card may run one sentence over several lines: they are read joined as well
+        run = [str(v["text"]) for v in x if isinstance(v, dict) and isinstance(v.get("text"), (str, int, float))]
+        return [t for v in x for t in _drawn(v)] + ([" ".join(run)] if len(run) > 1 else [])
+    return [] if x is None or isinstance(x, bool) else [" ".join(html.unescape(re.sub(r"</?[a-zA-Z][^>]*>", " ", str(x))).split())]
+def _screen_words(f):
+    if f.suffix == ".py":
+        try: tree = ast.parse(f.read_text())
+        except SyntaxError: return []
+        return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    import yaml
+    try: d = yaml.safe_load(f.read_text()) or {}
+    except yaml.YAMLError as e: print(f"  [UNREAD] {f.name} cannot be read ({type(e).__name__}): its screen words were not checked"); return []
+    if f.name == "graphics.yaml" and isinstance(d, dict): d = {k: v for k, v in d.items() if k not in ("points", "layout", "views")}      # where things stand, no words
+    return _drawn(d)
+for f in ([_vis / "SCENES.yaml", _vis / "v5/graphics.yaml"] if (_vis / "SCENES.yaml").exists() else [_vis / n for n in ("spec.py", "hook_page.py", "panels.py", "charts.py")]):
+    for t in (_screen_words(f) if f.exists() else []):
+        for row in open(_kw):
+            if row.startswith("#") or not row.strip(): continue
+            pat, fid, why = (row.rstrip("\n").split("\t") + ["", ""])[:3]
+            if re.search(pat, t, re.I): print(f"  [{fid}] on screen, {f.name}: {why}: {t[:120]}")

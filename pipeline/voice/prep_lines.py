@@ -75,6 +75,9 @@ def main(argv):
     if len(args) != 2: sys.exit(__doc__)
     load_pron(pron or pathlib.Path(args[0]).resolve().parent / 'voice/pronounce.json')
     rows = prep(open(args[0]).read())
+    # a [picture note] with no words after it gives its paragraph no sentence, and the film's builder then breaks (i149, 19 Dec 2026)
+    mute = [n for n, l in enumerate(open(args[0]).read().split('\n## Changes')[0].split('\n## Sources')[0].splitlines(), 1) if rows and re.fullmatch(r'\[[^\]]*\]\s*', l)]
+    if mute: sys.exit(f'PREP LINES: line {", ".join(map(str, mute))} of {args[0]} is a picture note with no spoken words after it: move the note into a neighbouring paragraph')
     if not rows: sys.exit(f'PREP LINES: no spoken paragraphs found in {args[0]} (a paragraph is a line that starts [box] under a ## section): check the script')
     json.dump(rows, open(args[1], 'w'), indent=0); print(len(rows), 'sentences')
 if __name__ == '__main__': main(sys.argv[1:])

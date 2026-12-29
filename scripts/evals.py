@@ -23,6 +23,7 @@ usage:
   python3 scripts/evals.py inbox close iNNN --check golden:SET/CASE|test:tests/FILE.py --failed-without "how you showed it fails without the fix"
   python3 scripts/evals.py inbox dup iNNN --of iMMM
   python3 scripts/evals.py inbox drop iNNN --reason "..." --by WHO
+  python3 scripts/evals.py inbox move iNNN --due YYYY-MM-DD --why "..." --by WHO     a later date for an open row, or a row closed wrongly opened again; the old date and status stay in "seen"
   python3 scripts/evals.py lessons [--write|--check]   (--check fails when evals/LESSONS_INDEX.md differs from a fresh build; it never writes)
   python3 scripts/evals.py cards [--write|--check]     one lesson card per agent (learning/agents/<agent>.md, at most 12 lines, no clock time);
                                                  --check fails when a committed card differs from a fresh build, or when an open INBOX row's agent
@@ -633,10 +634,10 @@ def inbox(count_only=False):
 
 
 def inbox_cmd(a):
-    """inbox close|dup|drop ... ; anything else is the listing."""
+    """inbox close|dup|drop|move ... ; anything else is the listing."""
     def opt(name):
         return a[a.index(name) + 1] if name in a and a.index(name) + 1 < len(a) else None
-    if len(a) < 2 or a[0] not in ('close', 'dup', 'drop'): return inbox('--count' in a)
+    if len(a) < 2 or a[0] not in ('close', 'dup', 'drop', 'move'): return inbox('--count' in a)
     rid = a[1]
     if not re.fullmatch(r'i\d+', rid) or not any(r['id'] == rid for r in _inbox_rows()): sys.exit(f'evals: no inbox row {rid!r}')
     if a[0] == 'close':
@@ -648,6 +649,15 @@ def inbox_cmd(a):
         of = opt('--of')
         if not of or of == rid or not any(r['id'] == of for r in _inbox_rows()): sys.exit('evals: --of must name another existing row')
         inbox_edit(rid, f'duplicate: {of}')
+    elif a[0] == 'move':
+        due, why, by = opt('--due') or '', (opt('--why') or '').strip(), (opt('--by') or '').strip()
+        try: later = datetime.date.fromisoformat(due) > clock.today()
+        except ValueError: later = False
+        if not later or len(why) < 10 or not by: sys.exit('evals: a move needs --due YYYY-MM-DD (a day after today), --why "..." and --by WHO')
+        pre, rows = _inbox_split(); r = next(r for r in rows if r['id'] == rid)
+        was = '' if status_kind(r['status']) == 'open' else f"; reopened, it was {re.split(r' [(]|: ', r['status'], maxsplit=1)[0] if status_kind(r['status']) != 'duplicate' else r['status']}"
+        r['seen'] = (r['seen'] + '; ' if r['seen'] else '') + f"moved {clock.today().day} {clock.today():%b %Y}: {by}: {why} (due was {r['due']}{was})"
+        r['due'], r['status'] = due, 'open'; _inbox_write(pre, rows)
     else:
         why, by = opt('--reason'), opt('--by')
         if not why or not by: sys.exit('evals: dropping a row needs --reason "..." and --by WHO')
@@ -829,7 +839,7 @@ def main(a):
     if a[0] == 'lessons': return lessons('--write' in a, '--check' in a)
     if a[0] == 'log': return log(a[1:])
     if a[0] == 'scorecard': return scorecard_by_video() if '--by-video' in a else scorecard()
-    if a[0] == 'inbox': return inbox_cmd(a[1:]) if len(a) > 1 and a[1] in ('close', 'dup', 'drop') else inbox('--count' in a)
+    if a[0] == 'inbox': return inbox_cmd(a[1:]) if len(a) > 1 and a[1] in ('close', 'dup', 'drop', 'move') else inbox('--count' in a)
     if a[0] == 'cards': return cards('--write' in a, '--check' in a)
     print(f'evals: unknown command {a[0]!r}. Commands: run, lessons, log, scorecard, inbox, cards (python3 scripts/evals.py --help)', file=sys.stderr); return 1
 

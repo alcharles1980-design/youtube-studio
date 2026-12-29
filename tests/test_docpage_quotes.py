@@ -27,6 +27,17 @@ def test_ellipsis_parts_each_checked():
     assert not fails('We were founded and incorporated as Space Exploration Technologies Corp. ... were unable to reach agreement on price')
     assert fails('We were founded and incorporated as Space Exploration Technologies Corp. ... something the filing never said at all')
 
+def test_the_check_itself_fails_the_card():
+    """i227 (28 Dec 2026): with the FAIL line of check() switched off every test above still passed; they read segments() only."""
+    real = dq.sources_text, dq.doc_cards
+    try:
+        dq.sources_text = lambda v: dq.norm(SRC)
+        for quote, want in (('We were founded and incorporated as Space Exploration Technologies Corp.', 'PASS'), ('SpaceX filed its first notice of a private share sale in August 2002.', 'FAIL')):
+            dq.doc_cards = lambda v: [('panel sec', 'SPACEX 424B4 PROSPECTUS', quote)]
+            assert [s for s, _ in dq.check('x')] == [want], (quote, dq.check('x'))
+        dq.sources_text = lambda v: ''; assert dq.check('x')[0][0] == 'FAIL'
+    finally: dq.sources_text, dq.doc_cards = real
+
 if __name__ == '__main__':
     for k, f in sorted(globals().items()):
         if k.startswith('test_'): f(); print('ok', k)

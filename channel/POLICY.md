@@ -218,3 +218,8 @@ of cases; never as a rule for the future or as something the viewer should do (`
 ## Rights register (added 14 Dec 2026, setup review; the sections above stay as written)
 `channel/RIGHTS.md` is the asset-rights register: one row for each kind of asset (voice, picture models, fonts, music, logos, our name, drawn likenesses, quotes, public data, vendors' data, third-party skills), what the repo records, where the evidence is and what is missing, the look-ups of 14 Dec 2026 (`research/licences/2026-12-14_lookups.md`, what each page said on the day it was read) and one question for Albert per gap. It is not legal advice.
 Dated corrections to the sections above (15 Dec 2026 ET): (1) four places still say "no logos" (the compliance prompt, two agent files, the safety check's message); section E above, an official wordmark on Albert's request recorded in that video's logos `SOURCES.md`, is the rule. (2) The upload sheet's line that the voice "copies no real person" is unproven; it rests on where the reference voice came from (`channel/RIGHTS.md`, "The voice statement"; ours, awaiting Albert). Boxes for platform rules are in `content/_template/status.md` sections 10 and 12.
+
+## Dated line, 28 Dec 2026 (Albert, 23:23 ET): the on-screen label
+P32 -> no label on the pictures, one line at the end (scene_plan)
+
+What does not change: YouTube's altered-content question is answered **Yes** whenever realistic AI pictures are used, the description says it, and real people are only painted portraits with their credit. YouTube's own rule asks for the upload answer, not for a label on each picture (section 3 above).

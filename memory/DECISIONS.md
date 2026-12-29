@@ -204,3 +204,6 @@
 - 2026-12-28 19:52 ET: Albert: "Yes to the V5 picture limits, yes run one more picture review, and close 173." It answers these limits, put to him in the same words at 13:02, 17:10, 17:50 and 19:50 ET, for V5-style videos only: at least 3 different pictures a paragraph on average and no scene picture used twice; a normal picture stays up to 6 seconds and a chart that is still building up to 12; no limit on the number of full-screen pictures. Every other check and every older video stays as it was. The old 20 Dec limits (UNIQUE, LAYOUT, VARIETY) stay for videos made with the card engine.
 ## Albert, 28 Dec 2026 19:55 ET: never idle while an answer of his is awaited (standing rule)
 - 2026-12-28 19:55 ET: Albert: "Make a rule to continue working always when awaiting answers set that in stone you let me down"
+
+## Albert, 28 Dec 2026 23:23 and 23:31 ET: SpaceX v5 is "very good"; v6 fixes the joins, tells the founder's story, drops the repeated label
+- 28 Dec 2026: v5's look, pace, text and voice stay the reference. New: V18 (no scrap of voice), P31 (whole objects), P32 (one illustration line at the end), R27 (the founder's own words and turning points in every company story). Lessons 228 to 232. His words: memory/CORRECTIONS.md.

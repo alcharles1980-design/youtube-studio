@@ -134,3 +134,4 @@ Tests: `tests/test_pipeline_close_listen.py`, `tests/test_pipeline_retake.py`, `
 - `--new-only --takes-dir DIR` skips every passage that a take in DIR or a job file already holds (by its words).
 - `--quotes` (on `prepare`) voices a passage the direction marks as a quote a little calmer; without it nothing changes. v6's quote takes were made this way.
 - `launch` and `fetch` refuse a job file prepared under another `--name`; job files that record no name need `--from-job` for any name but v5.
+V18 -> no scrap of voice at a take's ends; measure the sound before joining (test_pipeline_scrap_check)

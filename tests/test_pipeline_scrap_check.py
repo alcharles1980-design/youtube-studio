@@ -1,6 +1,7 @@
 """pipeline/voice/scrap_check.py on made signals (28 Dec 2026). Albert, on v5: "at the very start of the video it starts off with like sounds
 of text a voice being cut off or spoken word being cut off, and then starts" (the engine leaves a scrap of voice in the first 0.02 to 0.45 s
 of some takes, and takes were joined whole). No speech model is needed here: the first and last word times are given, as the aligner gives them."""
+# rule V18 (channel/SCRIPT_FLAWS.md): no scrap of voice before a first word or at a join
 import pathlib, sys
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent
