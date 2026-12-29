@@ -67,7 +67,7 @@ def main(v, length=None):
         if not t or not w: continue
         mt, mw = (set(re.findall(r'[$€£]\s?\d[\d,.]*', x)) for x in (t, w))
         lone = 'title' if mt - mw else 'thumbnail' if mw - mt else ''
-        add('WARN' if lone else 'PASS', f'{k} read as one line: "{w}" + "{t}"' + (f'. Only the {lone} has the money figure: would a viewer take it for the amount of what the other half names?' if lone else ''))
+        add('WARN' if lone else 'PASS', f'{k} read as one line: "{w}" + "{t}"' + (f'. The money figure of the {lone} is not in the other half: would a viewer take it for the amount of what the other half names?' if lone else ''))
     if m.get('title_b'):
         tb = lint(m['title_b'], '')
         if tb: add('PASS' if tb.get('score', 0) >= 85 else 'WARN', f"title B score {tb.get('score')}/100")

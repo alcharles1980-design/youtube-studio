@@ -14,7 +14,7 @@ def lines(title, thumb, **m):
 
 def test_a_money_figure_on_one_half_only_is_a_warning():
     for t, w, want in (('How SpaceX Made $19.6 Billion', "MUSK'S AI BILL", 'title'), ('Who Pays for SpaceX?', "MUSK'S / $176 BILLION", 'thumbnail'), ('How It Made $19 Billion', "MUSK'S $16 BILLION", 'title')):
-        l = lines(t, w)[0]; assert l.startswith('WARN') and f'Only the {want} has' in l, l
+        l = lines(t, w)[0]; assert l.startswith('WARN') and f'figure of the {want} is not' in l, l
 
 
 def test_a_pair_with_no_figure_or_the_same_one_passes():

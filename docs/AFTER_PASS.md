@@ -11,8 +11,7 @@ It checks everything first (nothing is written if a check refuses), then: saves 
 pushes, and prints `READY TO SHIP <branch> <commit>`. It never ships or merges. Stopped or killed? Run the same command again.
 Exit 0 ready, 1 refused or failed, 2 a check could not run, 3 only the recording is left (for the main chat).
 
-The push runs whatever pre-push hook this clone uses. With the old hook (the full local test) that is 15 to 40 minutes;
-the script waits up to 45.
+The push runs the pre-push hook: static checks, one to two minutes.
 
 ## What the report needs
 - First line `Area: <area>` from `ops/fix_areas.yaml` (or pass `--area`).
@@ -25,11 +24,9 @@ the script waits up to 45.
 If main added lines to an append-only file (cost rows, the review log) that the branch lacks, the push hook would refuse the
 record commits. The script says so before writing anything: `git merge origin/main`, then run it again.
 
-## Proof of green
-It refuses without one of the two proofs, for HEAD (before its own commits) or for the reviewed commit: a passed Hugging Face
-suite (`WORK/cloud_checks/checks/<sha>/suite/result.json`) on the same tree, or on an ancestor after which only record and generated
-files changed (the list in `scripts/green.py`, the same as `reviewable.sh`), or a green GitHub `validate-agent-team` run on the
-commit. The rule is `scripts/green.py` (`python3 scripts/green.py <sha>`).
+## The tests
+This command does not ask whether the tests passed (29 Dec 2026: the proof it wanted, one Hugging Face suite file, is no longer written by
+anything, so it would have refused every review). `ship.sh` merges only when GitHub's run of the exact commit is green.
 
 ## Who can run it
 `agents.py reviewed` decides who may record a review, and a builder may not record its own.

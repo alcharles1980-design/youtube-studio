@@ -9,10 +9,10 @@ import argparse, fcntl, fnmatch, json, os, pathlib, re, shlex, signal, subproces
 ROOT = pathlib.Path(__file__).resolve().parent.parent      # the work copy that is worked on; --work-copy changes it
 CALLER = ROOT      # the folder agents.py is asked from: who may record a review depends on it
 sys.dont_write_bytecode = True
-NEEDS = ('agents.py', 'review.py', 'fix_rounds.py', 'retro.py', 'learn.py', 'evals.py', 'handoff_check.py', 'fingerprint.sh', 'ship.sh', 'green.py')
+NEEDS = ('agents.py', 'review.py', 'fix_rounds.py', 'retro.py', 'learn.py', 'evals.py', 'handoff_check.py', 'fingerprint.sh', 'ship.sh')
 SLOT = os.environ.get('AFTER_PASS_SLOT', '/home/claude/slot.sh')      # the shared local queue; absent or empty = run plainly
 ASK = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '120'))            # seconds origin may take to say where a branch is
-PUSH = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '2700'))          # a push runs the repo's pre-push hook: up to 40 minutes with the old one
+PUSH = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '2700'))          # a push runs the repo's pre-push hook (static checks, one to two minutes)
 LOG = 'ops/fix_rounds.csv'
 # what learn.py and the generators may write: anything else they changed is not committed
 WRITTEN = ('sessions/*', 'learning/*', 'memory/MEMORY.md', 'memory/ARCHIVE.md', 'memory/CORRECTIONS.md', 'evals/*', 'content/BOARD.md',
@@ -142,20 +142,6 @@ def check_agents(report, branch, commit, ask_who):
     words = ' | '.join((err or out).strip().splitlines()[-4:])[:700]
     if rc == 1 and 'own work' in words: return False
     raise Stop('scripts/agents.py would not accept this review: ' + words, 1 if rc == 1 else 2)
-
-
-def check_green(rev, sha):
-    """Tests passed on the reviewed commit, or on HEAD as it was before this script added its own commits (scripts/green.py)."""
-    import green
-    base = next((c for c in git('rev-list', '--max-count=20', 'HEAD').split() if f'After-pass: {sha[:12]}' not in git('log', '-1', '--format=%B', c)), 'HEAD')
-    said = []
-    for c in dict.fromkeys([git('rev-parse', base), rev]):
-        ok, why = green.proof(c, ROOT)
-        if ok: print(f'  2 {why}'); return
-        said.append((ok, why))
-    unknown = any(ok is None for ok, _ in said)
-    raise Stop(('cannot tell whether the tests passed: ' if unknown else 'no proof that the tests passed: ') + '; '.join(w for _, w in said)
-               + f'. Run: python3 pipeline/cloud_checks.py suite --commit {git("rev-parse", base)}', 2 if unknown else 1)
 
 
 def check_main_lines():
@@ -290,9 +276,10 @@ def step_retro(branch, a, sha, gens, resumed):
     mark('check', sha)      # from here a changed record page (say a fixed session note) is committed, never put back
 
 
-def finish(branch, left):
+def finish(branch, left, report, rev):
     out = run(queued(sys.executable, 'scripts/handoff_check.py', '--before-push'), 'handoff_check.py')
     if out[0]: raise Stop('the hand-off check failed; nothing was pushed: ' + ' | '.join(l.strip() for l in (out[1] + out[2]).splitlines() if 'FAIL' in l or 'Error' in l)[:900])
+    check_agents(report, branch, rev, False)      # again, now that learn.py and the generators have written: ship asks the same question
     head = git('rev-parse', 'HEAD')
     if remote_head(branch) != head: must(['git', 'push', '-q', 'origin', f'HEAD:refs/heads/{branch}'], 'git push', PUSH)
     if remote_head(branch) != head or dirty(): raise Stop(f'after the push, origin/{branch} is not at a clean HEAD {head[:8]}: not ready')
@@ -300,7 +287,7 @@ def finish(branch, left):
     if left:
         print(f'NOT READY YET: {branch} {head}. All done except recording the review: that would be a review of your own work.\nThe main chat runs:\n  {left}')
         return 3
-    line = f'READY TO SHIP {branch} {head}'
+    line = f'READY TO SHIP {branch} {head}'      # the tests are not judged here: ship.sh merges only when GitHub's run of this commit is green
     queue = pathlib.Path(git('rev-parse', '--git-common-dir'))
     queue = (ROOT / queue if not queue.is_absolute() else queue) / 'ready_to_ship'
     fd = os.open(queue, os.O_RDWR | os.O_CREAT, 0o644)
@@ -381,7 +368,6 @@ def main(argv):
         raise Stop(f'{rel} already holds another report: give this one its own name')
     rev = reviewed_commit(report, a.commit)
     can_record = check_agents(report, branch, rev, not recorded(branch, rev, sha))
-    check_green(rev, sha)
     saved = not files and dest.is_file() and any(r['event'] == 'review' and r['sha'] == sha for r in fix_rounds.rows())
     if not (saved and retro_done(branch, a)):      # something will be committed and pushed here
         check_main_lines()
@@ -396,7 +382,7 @@ def main(argv):
     step_save(report, area, sha, dest, a.change if takes_change else '')
     if can_record: step_record(branch, dest, rev, sha)
     step_retro(branch, a, sha, gens, resumed)
-    return finish(branch, '' if can_record else main_chat_command(a, dest, rev))
+    return finish(branch, '' if can_record else main_chat_command(a, dest, rev), dest, rev)
 
 
 if __name__ == '__main__':

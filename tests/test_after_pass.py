@@ -50,16 +50,10 @@ class Box:
         self.sha = self.g('rev-parse', 'HEAD')
         put(self.td / 'gh', '#!/bin/sh\ncat "$(dirname "$0")/gh.json"\n'); (self.td / 'gh').chmod(0o755)
         put(self.td / 'gh.json', '{"workflow_runs": []}')
-        self.green()
 
-    def green(self, sha=None, **result):
-        sha = sha or self.g('rev-parse', 'HEAD')
-        put(self.work / 'WORK/cloud_checks/checks' / sha / 'suite/result.json', json.dumps({'ok': True, 'faults': [], 'check': 'suite', **result}))
-
-    def push_change(self, rel, text, green=True):
+    def push_change(self, rel, text):
         put(self.work / rel, text); self.save('change ' + rel); self.g('push', '-q', 'origin', 'feat/x')
         self.sha = self.g('rev-parse', 'HEAD')
-        if green: self.green()
 
     def g(self, *a, cwd=None):
         r = sh(cwd or self.work, 'git', *a); assert r.returncode == 0, (a, r.stderr); return r.stdout.strip()
@@ -295,52 +289,12 @@ def test_work_copy_must_be_of_this_clone(b):
     refused(b, go(b.work, b.td), 'not a work copy')
 
 
-def test_proof_of_green(b):
-    shutil.rmtree(b.work / 'WORK')
-    refused(b, lambda: b.run(), 'no proof that the tests passed')
-    b.green(ok=False); refused(b, lambda: b.run(), 'no proof')
-    b.green(faults=['shard 4 missing']); refused(b, lambda: b.run(), 'no proof')
-    b.green(check='tests'); refused(b, lambda: b.run(), 'no proof')
-    put(b.work / 'WORK/cloud_checks/checks' / b.sha / 'suite/result.json', 'half'); refused(b, lambda: b.run(), 'no proof')
-    shutil.rmtree(b.work / 'WORK'); b.green(b.g('rev-parse', 'main')); refused(b, lambda: b.run(), 'no proof')      # another tree
-    run = {'name': 'validate-agent-team', 'status': 'completed', 'conclusion': 'failure', 'id': 7, 'created_at': '2'}
-    put(b.td / 'gh.json', json.dumps({'workflow_runs': [run, {**run, 'conclusion': 'success', 'created_at': '1'}]}))
-    refused(b, lambda: b.run(), 'no proof')      # the newest run is red
-    put(b.td / 'gh.json', 'not json'); refused(b, lambda: b.run(), 'cannot tell', code=2)
-    refused(b, lambda: b.run(GH='/bin/false'), 'cannot tell', code=2)
-    refused(b, lambda: b.run(GH=str(b.td / 'no-such-gh')), 'cannot tell', code=2)
-    put(b.td / 'gh.json', json.dumps({'workflow_runs': [{**run, 'conclusion': 'success'}]}))
-    ready(b, b.run())
-
-
-def test_record_files_after_the_suite_keep_the_proof(b):
-    tested = b.sha
-    b.push_change('sessions/costs.csv', 'a cost row\n', green=False)
-    b.push_change('docs/reviews/note.md', 'x\n', green=False)
-    g = lambda: sh(b.work, sys.executable, 'scripts/green.py', env=b.env())
-    assert g().returncode == 0 and tested[:8] in g().stdout, g().stdout
-    ready(b, b.run())
-
-
-def test_code_after_the_suite_loses_the_proof(b):
-    g = lambda: sh(b.work, sys.executable, 'scripts/green.py', env=b.env())
-    b.push_change('sessions/costs.csv', 'a cost row\n', green=False)
-    b.push_change('code.py', 'a = 3\n', green=False)
-    assert g().returncode == 1, g().stdout
-    refused(b, lambda: b.run(), 'no proof')
-    b.g('mv', 'code.py', 'sessions/code.py'); b.save('moved'); assert g().returncode == 1, g().stdout      # code moved into a record folder is still a change
-
-
-def test_a_suite_on_a_sibling_commit_is_no_proof(b):
-    shutil.rmtree(b.work / 'WORK')
-    b.push_change('sessions/a.md', 'a\n')                              # tested, then dropped from the branch
-    b.g('reset', '-q', '--hard', 'HEAD~1'); put(b.work / 'sessions/b.md', 'b\n'); b.save('sibling')
-    assert sh(b.work, sys.executable, 'scripts/green.py', env=b.env()).returncode == 1
-
-
-def test_green_command(b):
-    g = lambda *a: sh(b.work, sys.executable, 'scripts/green.py', *a, env=b.env())
-    assert g().returncode == 0 and g('main').returncode == 1 and g('nonsense').returncode == 2
+def test_a_generated_page_that_ship_would_refuse_is_not_ready(b):
+    """29 Dec 2026, review finding F2: learn.py may write .claude/skills/BACKLOG.md, which agents.py does not count as a record; ship refused what this had called ready"""
+    put(b.work / 'scripts/gen.py', 'import pathlib\np = pathlib.Path(".claude/skills/BACKLOG.md"); p.parent.mkdir(parents=True, exist_ok=True); p.write_text("x\\n")\n')
+    b.save('a generator'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    r = b.run(); out = r.stdout + r.stderr
+    assert r.returncode == 1 and 'code changed after the reviewed commit' in out and 'BACKLOG.md' in out and 'READY TO SHIP' not in out, out
 
 
 def test_change_id(b):
@@ -465,7 +419,7 @@ def test_killed_while_the_learning_pages_were_being_written(b):
                     'if not once.exists():\n    once.touch()\n    pathlib.Path("memory").mkdir(exist_ok=True); pathlib.Path("memory/MEMORY.md").write_text("HALF")\n'
                     f'    os.system({b.kill_line()!r})\n    sys.exit(1)\n'
                     'sys.path.insert(0, "scripts"); runpy.run_path("scripts/learn_real.py", run_name="__main__")\n')
-    b.save('learn that dies'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD'); b.green()
+    b.save('learn that dies'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
     killed(b, b.run(None, '--gotcha', 'two processors only'))
     assert b.retros() == 1 and (b.work / 'memory/MEMORY.md').read_text() == 'HALF'
     ready(b, b.run(None, '--gotcha', 'two processors only'))

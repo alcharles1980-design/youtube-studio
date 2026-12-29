@@ -23,6 +23,7 @@ WHOLE_TREE = ('test_append_only.py', 'test_c9_clean_tree.py', 'test_check_tracke
 # so every change gets them and the output says which they are
 OUTSIDE = ('test_append_only.py', 'test_c9_clean_tree.py', 'test_cold_start_fixes.py', 'test_final_fixes_pages.py', 'test_fresh_clone.py', 'test_pm.py')
 FIRST_SECONDS = 20
+UNKNOWN = 5      # seconds counted for a test file nobody has measured, when judging whether one job can hold them all
 # what name search cannot see: (changed path pattern, the tests that run it, is that enough to call the file mapped?)
 HAND = (
     (r'\.github/workflows/', ('test_ci_shards.py', 'test_ci_timeouts.py', 'test_machinery_workflows.py', 'test_cloud_checks.py'), True),
@@ -200,7 +201,7 @@ def main(argv):
         left = [t for t in out if (secs[t] or 0) > FIRST_SECONDS]
         out = [t for t in out if t not in left]
         print(f'affected: --first is NOT the list: {len(left)} slower files are left out: {" ".join(left) or "none"}', file=sys.stderr)
-    if not first and (len(out) > total / 2 or known > 900):
+    if not first and (len(out) > total / 2 or known + UNKNOWN * sum(v is None for v in secs.values()) > 900):
         print(f'affected: too many for one job (it stops at 1200 s): python3 pipeline/cloud_checks.py suite --commit {head}', file=sys.stderr)
     else:
         print(f'affected: python3 pipeline/cloud_checks.py tests $(python3 scripts/affected.py {"--first " if first else ""}{base} {head}) --commit {head}', file=sys.stderr)
