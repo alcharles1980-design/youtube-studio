@@ -632,6 +632,7 @@ def check_scene_film(v, add):
         if len(faults) > 6: add('FAIL', f'SCENE-PAGE: and {len(faults) - 6} more pictures differ between the built page and visuals/SCENES.yaml')
         if not faults: add('PASS', f'SCENE-PAGE: the built page shows the {n} pictures of the scene file with their words' + ''.join(f'; {x}' for x in notes))
     except Exception as e: add('FAIL', f'SCENES: visuals/SCENES.yaml cannot be checked: {type(e).__name__}: {str(e)[:150]}'.replace('\n', ' '))
+    import scene_facts; scene_facts.check(v, add)      # 29 Dec 2026: figures and sums against the ledger, Facts:, the plan against the voice
 
 
 def check_pictures(v, spoken, raw, add):
