@@ -4,6 +4,9 @@ Albert, 19 Dec 2026 18:01 ET: "We need to always summarize when explaining finan
 important - explained / Make this a standing rule for all videos" (channel/RULES.md R16). 22 Dec 2026 22:49 ET: "we must
 make sure that when we do present numbers, we also explain what they mean in literal terms" (memory/CORRECTIONS.md).
 
+ADVICE, NOT A GATE (29 Dec 2026): no other check runs it. On the SpaceX v6 script it lists 28 of 41 numbers, many of them fine to the ear (a contract's size, a
+launch count); the writer reads the list and explains the ones a listener would stop at (R16 stands).
+
 usage: python3 pipeline/qa/number_meaning.py content/<folder> [--script FILE] [--json] [--judge FILE]
 exit 0 = no FAIL; 1 = a number with no meaning (or a bad numbers.yaml row); 2 = the check could not run (never read as a pass).
 Strict (FAIL) for videos dated STRICT_FROM or later, and for a folder with no date; older published videos get WARN lines only.
@@ -18,7 +21,7 @@ money or unit. A rare unit or term (gigawatt, basis point, bond, securities) is 
 
 The pattern cannot judge sense ("That is more than any pizza." has a marker and a comparator). So a pass is never final:
 every number that passed, on a pattern or on the writer's row, is printed as a JUDGE line with its sentences, and --judge FILE
-writes that list (scripts/precheck.py does) for the cold reviewer, who must judge each (pipeline/qa/cold_review_prompt.md).
+writes that list for whoever judges them.
 Known limits, all listed for the reviewer: a marker about something else in the same clause or anywhere in the next sentence;
 "for every dollar" counts for every figure of its sentence; "in 2000 homes" is read as a year.
 

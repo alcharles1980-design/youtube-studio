@@ -6,7 +6,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/voice'))
 import number_meaning as N
-import precheck, prep_lines
+import prep_lines
 from safety_check import read_script
 
 FIX = ROOT / 'tests/fixtures/number_meaning'
@@ -177,20 +177,6 @@ def test_every_figure_is_either_failed_or_listed_to_be_judged(tmp_path, name):
     assert all('reviewer must judge | ' in m for l, m in found if l == 'JUDGE')
 
 
-def test_the_gate_writes_the_list_and_the_reviewer_is_told_to_judge_all_of_it(tmp_path, monkeypatch):
-    monkeypatch.setenv('YS_PRECHECK_DIR', str(tmp_path / 'stamps'))
-    v = video(tmp_path, 'It raised 9 billion dollars.\nThat is more than any pizza.')
-    assert gate_row(v)[0] == 'PASS'                                   # hollow: the pattern cannot tell
-    f = tmp_path / 'stamps' / f'{NEW}.numbers_to_judge.txt'
-    import versions
-    t = f.read_text()
-    assert f'Script sha: {versions.sha(v / "script.md")}' in t and 'Lines: 1' in t and '"9 billion dollars" passed on the pattern' in t and 'any pizza' in t
-    (v / 'script.md').write_text('## Hook\nno picture note\n')
-    assert gate_row(v)[0] == 'FAIL' and not f.exists()                 # no list of an earlier script stays behind
-    p = (ROOT / 'pipeline/qa/cold_review_prompt.md').read_text()
-    for word in ('numbers_to_judge.txt', 'Judge EVERY numbered line', 'Numbers judged: N of N', 'MISSING INPUTS', 'declared or accepted'): assert word in p, word
-
-
 @pytest.mark.parametrize('body', [
     'It raised 9 billion dollars, and its rival is twice what it was.',
     'It raised 9 billion dollars while the other firm doubled.',
@@ -265,26 +251,11 @@ def test_no_script_no_folder_and_a_damaged_ledger_exit_2(tmp_path):
     assert N.main([str(v)]) == 2
 
 
-# ---------- the gate before any review ----------
-def gate_row(v):
-    name, fn, ok, why = next(r for r in precheck.checks(v, 'script') if r[0] == 'number_meaning')
-    assert ok
-    return fn(v, {})
-
-
-def test_precheck_refuses_a_bare_number_and_a_missing_checker(tmp_path, monkeypatch):
-    bad = video(tmp_path, 'It raised 9 billion dollars.')
-    s, d = gate_row(bad); assert s == 'FAIL' and '9 billion dollars' in d, d
-    good = video(tmp_path, 'It raised 9 billion dollars, twice what it sold.', name='2026-12-31-fixture')
-    assert gate_row(good)[0] == 'PASS'
-    monkeypatch.setattr(precheck, 'QA', tmp_path / 'no-tools-here')
-    assert gate_row(good)[0] == 'FAIL'
-    assert 'number_meaning' in [r[0] for r in precheck.checks(bad, 'pictures')]
-
-
-def test_the_reviewer_is_told_to_read_the_answers():
-    t = (ROOT / 'pipeline/qa/cold_review_prompt.md').read_text()
-    assert 'numbers.yaml' in t and 'number_meaning.py' in t
+def test_it_is_advice_and_the_writer_and_the_reviewer_are_told_of_it():
+    """29 Dec 2026: on the SpaceX v6 script 28 of 41 numbers have no marker; as a gate it would have forced a sentence after each. A list, not a gate."""
+    for page in ('pipeline/qa/cold_review_prompt.md', '.claude/agents/scriptwriter.md'):
+        t = (ROOT / page).read_text(); assert 'number_meaning.py' in t and 'advice' in t, page
+    assert 'number_meaning' not in (ROOT / 'scripts/precheck.py').read_text()
 
 
 if __name__ == '__main__':
