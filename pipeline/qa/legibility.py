@@ -219,11 +219,12 @@ def mmss(t): return f'{int(t // 60)}:{int(t % 60):02d}'
 
 def newest(video, work_dir=None):
     wd = pathlib.Path(work_dir) if work_dir else pc.ROOT / 'WORK'
-    for f in sorted(wd.glob('pictures_*/legibility.json'), key=lambda f: f.stat().st_mtime, reverse=True):
-        try: d = json.loads(f.read_text())
-        except ValueError: continue
-        if d.get('video') == pc.name_of(video): return f, d
-    return None, None
+    import packs
+    def read(f):
+        try: return json.loads(f.read_text())
+        except ValueError: return {}
+    f = packs.newest(wd, 'legibility.json', video, lambda f: read(f).get('video') == pc.name_of(video))
+    return (f, read(f)) if f else (None, None)
 
 
 def judge(video, d):

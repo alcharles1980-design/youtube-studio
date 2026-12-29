@@ -770,7 +770,8 @@ def check_r18(v, add, stage='render'):
         if strict:
             for f in fails[:6]: add('FAIL', f[:230])
             if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
-            if not fails: add('PASS', info[:200])
+            if not fails and mod == 'motion_check' and not kw['probe']: add('WARN', f'{info[:90]}: the film was NOT measured (no current pictures pack of this video); only the plan was read')      # cloudpics_review2:F6
+            elif not fails: add('PASS', info[:200])
         else: found += fails
     if not strict and found: add('WARN', f'R18 (advisory: this video is not under the strict rule): {len(found)} finding(s) from the imagery checks, e.g. {found[0][:150]} (python3 scripts/precheck.py content/{v.name} --stage render)')
 
@@ -795,7 +796,8 @@ def check_r19(v, add, stage='render'):
         if strict:
             for f in fails[:6]: add('FAIL', f[:230])
             if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
-            if not fails: add('PASS', info[:200])
+            if not fails and mod == 'motion_check' and not kw['probe']: add('WARN', f'{info[:90]}: the film was NOT measured (no current pictures pack of this video); only the plan was read')      # cloudpics_review2:F6
+            elif not fails: add('PASS', info[:200])
         else: found += fails
     if not strict and found: add('WARN', f'R19 (advisory: this video is not under the strict rule; SpaceX v4 and older videos): {len(found)} finding(s) from the picture-variety checks, e.g. {found[0][:150]} (python3 scripts/precheck.py content/{v.name} --stage render)')
 
@@ -852,9 +854,9 @@ def check_fix_quotes(v, add):
 
 def newest_pack(v):
     """-> the newest pictures pack folder of THIS video (WORK/pictures_*/frame_fill.txt whose first line is 'video: <name>'), or None."""
-    packs = sorted(WORK_DIR.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
-    mine = next((f for f in packs if f.read_text().split('\n', 1)[0] == f'video: {v.name}'), None)
-    return mine.parent if mine else None
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import packs
+    f = packs.newest(WORK_DIR, 'frame_fill.txt', v, lambda f: f.read_text().split('\n', 1)[0] == f'video: {v.name}')
+    return f.parent if f else None
 
 
 def check_media_listed(v, add):
@@ -948,8 +950,7 @@ def check_frame_variety(v, add):
             if not fails: add('PASS', 'SCENE-EVENTS: every event scene sits only where the spoken words name that event')
         except Exception as e: add('WARN', f'SCENE-EVENTS: could not run scene_events.py ({type(e).__name__}: {str(e)[:80]})')
     if (here / 'frame_fill.py').exists():
-        packs = sorted(WORK_DIR.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
-        mine = next((f for f in packs if f.read_text().split('\n', 1)[0] == f'video: {v.name}'), None)
+        pk = newest_pack(v); mine = pk / 'frame_fill.txt' if pk else None
         if not mine: add('FAIL' if r17_video(v) else 'WARN', 'FRAME: no pictures pack with a frame_fill.txt for this video yet (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)'); return
         rows = mine.read_text().splitlines()[1:]; bad = [r for r in rows if r.startswith('FAIL FRAME-FILL ')]
         for r in bad[:6]: add('FAIL', 'FRAME ' + r.replace('FAIL FRAME-FILL ', '', 1)[:200])

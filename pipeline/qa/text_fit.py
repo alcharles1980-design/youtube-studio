@@ -73,11 +73,12 @@ def measure(video, page, out):
 
 def newest_measure(video, work_dir=None):
     wd = pathlib.Path(work_dir) if work_dir else ip.ROOT / 'WORK'; name = pathlib.Path(video).resolve().name
-    for f in sorted(wd.glob('pictures_*/textfit.json'), key=lambda f: f.stat().st_mtime, reverse=True):
-        try: d = json.loads(f.read_text())
-        except ValueError: continue
-        if d.get('video') == name: return f, d
-    return None, None
+    import packs
+    def read(f):
+        try: return json.loads(f.read_text())
+        except ValueError: return {}
+    f = packs.newest(wd, 'textfit.json', video, lambda f: read(f).get('video') == name)
+    return (f, read(f)) if f else (None, None)
 
 
 def run(video, work_dir=None):

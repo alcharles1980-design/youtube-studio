@@ -122,3 +122,12 @@ date,area,event,real,findings,source,sha
 2026-12-29,review-learning,review,0,,docs/reviews/coach_review3.md,6e2e579e0f5dcf30742599ed68d93b0a76d1f24319746497b00adbb7a7b86ff3
 2026-12-29,review-learning,review,4,F1;F2;F3;F4,docs/reviews/coach2_review1.md,211f3548ff2f5ac8482888260002a708158dfd6afa47c1ab00e40aa44a0f64d8
 2026-12-29,review-learning,review,0,,docs/reviews/coach2_review2.md,e22668ea2a69326b9d97a86e875592fcb77ed4d8a6dbfe3c0169fdbb5dc7117a
+2026-12-29,pictures,review,2,F1;F2,docs/reviews/cloudpics_review1.md,0d1d38ecf098119f4c1197747cb68bb4d8340dbed47a1230ec84fdd09ed7421d
+2026-12-29,pictures,review,1,F5,docs/reviews/cloudpics_review2.md,4c98dc33816c4de52d23b803c05a6d30b19483d7f8ea6ce260dbf4c371c16cc8
+2026-12-29,pictures,review,0,,docs/reviews/cloudpics_review3.md,32965de6597aa3eb9323afc7ff8c66f2478c6dd4f73adbdc6696ee513da20c36
+2026-12-29,voice,review,1,L1,docs/reviews/listen_review1.md,7ba6a1805d1666f60d2d8952d137d0ee02941383c4175fa6d60fa60bdd710ebd
+2026-12-29,voice,review,0,,docs/reviews/listen_review2.md,327a3868c13acdf3c5f0a5894ff848835387a95d2040bd58b5c709c6604f72e2
+2026-12-29,voice,review,0,,docs/reviews/listen_review3.md,66061c1da3dd14357da04da37fea801d34d3c4966c58bd65d7d22db303347828
+2026-12-29,voice,review,1,L9,docs/reviews/listen_review4.md,cdf7112b859c9f95488e841cd3b239d732ce76a130d10a5eb75be2a096239994
+2026-12-29,voice,review,1,L14,docs/reviews/listen_review5.md,53595189b6a7d5ef44cbe358fa77f71137295235ac0fd56fa092d269784f2d5d
+2026-12-29,voice,review,0,,docs/reviews/listen_review6.md,8a5e22469514b831fd2b36c692e43d22fb01550cb7b9227505f9815ffea2e7d6

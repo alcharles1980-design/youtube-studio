@@ -18,7 +18,7 @@ Steps (each an existing tool):
   3. render_video.py COPY WORK --stills     4. stills_prep.py sheets COPY WORK OUT (map.md says which timings)
   5. the hook every 0.5 s (shoot.py) on sheets of 12     6. seam_stills.py WORK OUT/seams; break_N.jpg copies
   7. the check copy is removed (--keep-copy keeps it), and the launch line is printed"""
-import json, pathlib, shutil, subprocess, sys
+import json, pathlib, shutil, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/voice')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
 from stills_prep import recorded
@@ -72,15 +72,24 @@ def make_copy(p):
     import scene_plan; scene_plan.copy_film(video, copy)      # a scene video's builder and narration: without them the copy is judged as another film and builds no page
     for f in ('status.md', 'media.json'): assert not (copy / f).exists(), f'{f} in a check copy'
 
-_STEPS = {'work': None, 'n': 0}
+_STEPS = {'work': None, 'n': 0, 'times': []}
+
+def took(name, t0):
+    """each step's seconds, printed; written to OUT/timings.txt as the LAST thing the pack does (cloud_checks.place_pack reads it as 'the pack finished')"""
+    _STEPS['times'].append(f'{time.time() - t0:8.1f} s  {name}'); print('  took', _STEPS['times'][-1].strip(), flush=True)
+
+def timed(fn, *a, **k):
+    t0 = time.time(); r = fn(*a, **k); took(fn.__name__, t0); return r
 
 def run(args, log=None):
     print('>', ' '.join(map(str, args))[:200], flush=True)
     if _STEPS['work']:      # PROGRESS.json for every pack step (PILOT_LESSONS 212): status_now.py reads it, never the process list alone
         sys.path.insert(0, str(ROOT / 'scripts')); import progress; _STEPS['n'] += 1; progress.write(_STEPS['work'], 'pack', _STEPS['n'] - 1, 9, f"step {_STEPS['n']} (of about 9, an estimate): " + ' '.join(map(str, args))[-70:])
+    t0 = time.time()
     if log:
         with open(log, 'w') as fh: r = subprocess.run(list(map(str, args)), stdout=fh, stderr=subprocess.STDOUT)
     else: r = subprocess.run(list(map(str, args)))
+    took(pathlib.Path(str(args[1])).name, t0)
     if r.returncode: sys.exit(f'PICTURES PACK: step failed (exit {r.returncode}): {" ".join(map(str, args))[:200]}' + (f'; log {log}' if log else ''))
 
 def hook_sheets(work, out):
@@ -129,6 +138,13 @@ def info_into_map(video, out):
     next to the pace verdict: a blank document page or a screen with nothing to read is found BEFORE the full render. FAIL on the line if any."""
     m = pathlib.Path(out) / 'map.md'
     if not m.exists(): return None
+    import scene_plan
+    if scene_plan.filmed(video):      # info_check.py reads spec.py, which this film is not built from: judge the scene file, as contract_check does
+        import contract_check
+        got = []; contract_check.check_info(pathlib.Path(video), lambda level, text: got.append((level, text)))
+        fails = [t for level, t in got if level == 'FAIL']
+        head = f'INFO FAIL: {fails[0][:200]}' if fails else 'INFO PASS (scene file: every picture of the scene file has words to read)'
+        t = m.read_text().split('\n'); t.insert(2, head); m.write_text('\n'.join(t)); print(head); return not fails
     r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/info_check.py', video, '--quiet'], capture_output=True, text=True)
     lines = [l for l in r.stdout.splitlines() if l.startswith(('FAIL', 'WARN'))]
     fails = [l for l in lines if l.startswith('FAIL')]
@@ -170,24 +186,28 @@ def r18_into_map(video, work, out, real=None):
     if not m.exists() or not (ROOT / 'pipeline/qa/unique_images.py').exists(): return None
     import imagery_plan, unique_images, archive_sources, motion_check, layout_variety, text_fit
     video = pathlib.Path(video); real = pathlib.Path(real or video); strict = imagery_plan.r18_video(real); name = real.name
-    probe = pathlib.Path(work) / 'probe_5fps.mp4'; page = pathlib.Path(work) / 'page.html'; res = {}
+    probe = pathlib.Path(work) / 'probe_5fps.mp4'; page = pathlib.Path(work) / 'page.html'; res = {}; skipped = {}
+    if not probe.exists(): skipped['MOTION'] = 'no probe film, so only the plan was read'
     try:
         if page.exists(): text_fit.measure(video, page, pathlib.Path(out) / 'textfit.json'); tj = json.loads((pathlib.Path(out) / 'textfit.json').read_text()); tj['video'] = name; (pathlib.Path(out) / 'textfit.json').write_text(json.dumps(tj))
-    except Exception as e: print(f'  TEXTFIT: measurement failed ({type(e).__name__}: {str(e)[:80]})')
+        else: skipped['TEXTFIT'] = 'no built page (work/page.html) to measure'
+    except Exception as e: skipped['TEXTFIT'] = f'the measurement failed: {type(e).__name__}: {str(e)[:100]}'
     def tf(v):
         f = pathlib.Path(out) / 'textfit.json'
         return text_fit.analyse(json.loads(f.read_text())['steps']) if f.exists() else (['TEXTFIT: no built page (work/page.html) to measure'], [], 'TEXTFIT: no measurement')
     for label, fn in (('UNIQUE', lambda v: unique_images.run(v, work=work)), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
         try: f, w, i = fn(video)
-        except Exception as e: f, w, i = [], [f'{label}: could not run ({type(e).__name__}: {str(e)[:80]})'], f'{label}: skipped'
+        except Exception as e: f, w, i = [], [], ''; skipped[label] = f'could not run: {type(e).__name__}: {str(e)[:100]}'
+        if label == 'MOTION' and any('could not read' in x for x in f): skipped[label] = next(x for x in f if 'could not read' in x)[:150]
         res[label] = (f, i)
     lines = []
     for label, (f, i) in res.items():
+        if label in skipped: lines.append(f'{label} NOT RUN ({skipped[label]})'); continue
         verdict = 'FAIL' if f and strict else 'WARN' if f else 'PASS'
         lines.append(f'{label} {verdict} ({len(f)} finding(s); R18 {"strict" if strict else "advisory"}): ' + (f[0][:150] if f else i[:150]) + (f'  Fix BEFORE the full render (art-director; python3 pipeline/qa/{ {"UNIQUE": "unique_images", "ARCHIVE": "archive_sources", "MOTION": "motion_check", "LAYOUT": "layout_variety", "TEXTFIT": "text_fit"}[label] }.py content/<folder>).' if f and strict else ''))
     t = m.read_text().split('\n')
     for k, l in enumerate(lines): t.insert(5 + k, l); print(l)
-    m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
+    m.write_text('\n'.join(t)); return not any(l.split()[1] in ('FAIL', 'NOT') for l in lines)
 
 def r19_into_map(video, out, real=None):
     """(20 Dec 2026, R19) the picture-variety checks as COUNT / NEARCOPY / SCENES / SHOTS lines in map.md's header, right after the R18 lines (TEXTFIT). Strict (FAIL) for R19 videos, advisory otherwise
@@ -205,12 +225,18 @@ def r19_into_map(video, out, real=None):
     lines = []
     for label, mod, fn in (('COUNT', 'unique_images', count), ('NEARCOPY', 'near_copy', near_copy.run), ('SCENES', 'scene_similarity', scene_similarity.run), ('SHOTS', 'shot_kind', shot_kind.run)):
         try: f, w, i = fn(video)
-        except Exception as e: f, w, i = [], [f'{label}: could not run ({type(e).__name__}: {str(e)[:80]})'], f'{label}: skipped'
+        except Exception as e: lines.append(f'{label} NOT RUN (could not run: {type(e).__name__}: {str(e)[:100]})'); continue
+        part = next((x for x in f if 'have no embedding yet' in x or 'not on this disk' in x), None)      # pictures the check never looked at
+        if part: lines.append(f'{label} NOT RUN ({part.split(": ", 1)[-1][:200]})'); continue
         verdict = 'FAIL' if f and strict else 'WARN' if f else 'PASS'
         lines.append(f'{label} {verdict} ({len(f)} finding(s); R19 {"strict" if strict else "advisory"}): ' + (f[0][:150] if f else i[:150]) + (f'  Fix BEFORE the full render (art-director; python3 pipeline/qa/{mod}.py content/<folder>).' if f and strict else ''))
     t = m.read_text().split('\n'); at = next((k + 1 for k, l in enumerate(t[:20]) if l.startswith('TEXTFIT')), 5)
     for k, l in enumerate(lines): t.insert(at + k, l); print(l)
-    m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
+    m.write_text('\n'.join(t)); return not any(l.split()[1] in ('FAIL', 'NOT') for l in lines)
+
+
+# what the three picture checks say when they did not look: the whole line then reads NOT RUN
+NOT_LOOKED = ('could not run', 'never read', 'not on this machine', 'not compared', 'have no picture on this machine', 'no built page', 'holds no screens')
 
 
 def picture_checks_into_map(video, work, out, real=None, real_timings=False):
@@ -235,10 +261,12 @@ def picture_checks_into_map(video, work, out, real=None, real_timings=False):
         found = [t for s, t in res if s != 'PASS']
         verdict = 'FAIL' if any(s == 'FAIL' for s, _ in res) else 'WARN' if found else 'PASS'
         first = (found or [t for _, t in res] or ['nothing to check'])[0]
+        unseen = next((t for t in found if any(x in t for x in NOT_LOOKED)), None)
+        if unseen: lines.append(f'{label} NOT RUN ({unseen.split(": ", 1)[-1][:220]})'); continue
         lines.append(f'{label} {verdict} ({len(found)} finding(s), full list {report}): {first.split(": ", 1)[-1][:170]}')
     t = m.read_text().split('\n'); at = next((k + 1 for k, l in enumerate(t[:30]) if l.startswith('SHOTS')), 5)
     for k, l in enumerate(lines): t.insert(at + k, l); print(l)
-    m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
+    m.write_text('\n'.join(t)); return not any(l.split()[1] in ('FAIL', 'NOT') for l in lines)
 
 
 def guard_accepted(video, allow=None):
@@ -269,6 +297,9 @@ def main(a):
              else 'word-count ESTIMATES (no body voice yet)' + ('; the hook keeps its recorded timings' if p['hook_real'] else '')))
     print(f"check copy {p['copy']}; work {work}; out {out}")
     if '--plan' in flags: return p
+    import voice_check      # cloudpics_review1:F2, here and in the cloud job: a narration that does not belong to the timing files films a wrong film
+    wrong = voice_check.length_faults(p['video'])
+    if wrong: sys.exit('PICTURES PACK: nothing was filmed: the voice on this disk does not belong to the timing files.\n' + '\n'.join(wrong))
     guard_accepted(p['video'], allow)               # PILOT_LESSONS 97: pictures start only on a script Albert accepted (exit 2)
     heavylock.acquire(f"pictures_pack {p['video'].name}")      # Q12: one heavy job on the machine at a time
     diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders
@@ -302,15 +333,19 @@ def main(a):
     ts = [str(round(x * 0.5, 2)) for x in range(1, int(hd / 0.5) + 1)]
     run([sys.executable, ROOT / 'pipeline/render/engine/shoot.py', work / 'hook.html', work / 'hook05', '--stills', *ts], log=work / 'hook05.log')
     print(hook_sheets(work, out), 'hook stills every 0.5 s')
-    run([sys.executable, ROOT / 'pipeline/qa/seam_stills.py', work, out / 'seams', f"--video={p['copy']}"], log=out / 'seams.log')
+    # the probe is filmed here, once (in YS_FILM_WORKERS processes); seam_stills and the pace check read it (before 29 Dec 2026 each filmed its own)
+    import pace_probe
+    if (work / 'page.html').exists(): timed(pace_probe.fresh_probe, work)
+    run([sys.executable, ROOT / 'pipeline/qa/seam_stills.py', work, out / 'seams', f"--video={p['copy']}", '--reuse-probe'], log=out / 'seams.log')
     for f in sorted((out / 'seams').glob('seam_*.jpg')): shutil.copy(f, out / f"break_{f.stem[5:]}.jpg")
-    pace_into_map(work, out, p['copy'])
-    info_into_map(p['copy'], out)
-    frame_into_map(p['copy'], work, out)
-    variety_into_map(p['copy'], out, work)
-    r18_into_map(p['copy'], work, out, p['video'])
-    r19_into_map(p['copy'], out, p['video'])
-    picture_checks_into_map(p['copy'], work, out, p['video'], real_timings=p['timings'] == 'recorded' and not est_notes)
+    timed(pace_into_map, work, out, p['copy'])
+    timed(info_into_map, p['copy'], out)
+    timed(frame_into_map, p['copy'], work, out)
+    timed(variety_into_map, p['copy'], out, work)
+    timed(r18_into_map, p['copy'], work, out, p['video'])
+    timed(r19_into_map, p['copy'], out, p['video'])
+    timed(picture_checks_into_map, p['copy'], work, out, p['video'], real_timings=p['timings'] == 'recorded' and not est_notes)
+    (out / 'timings.txt').write_text('\n'.join(_STEPS['times']) + '\n')
     if '--keep-copy' not in flags: shutil.rmtree(p['copy'])
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')

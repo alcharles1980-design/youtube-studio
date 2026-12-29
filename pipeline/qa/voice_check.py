@@ -78,8 +78,15 @@ def pick_narration(video, work=None, part='hook', download=True):
     m = json.load(open(mj)); folder = media_folder(mj)
     try: from huggingface_hub import hf_hub_download     # needed only to fetch a narration that is not on disk
     except ImportError: raise SystemExit('VOICE CHECK: the narration is not on disk and huggingface_hub is not installed (pip install huggingface_hub) to fetch it')
-    for n in names:
-        try: return pathlib.Path(hf_hub_download(m['repo_id'], folder + 'voice/' + n, repo_type='dataset', local_dir=(work or video) / 'hf'))
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'imagery'))
+    import media_sync
+    files = m.get('files') or {}
+    for n in names:      # the newest RECORDED cut (voice/v<N>/final/<n>, checked by its sha256): the hub's plain voice/<n> may be an older one (29 Dec 2026, v6)
+        key = media_sync.newest_voice(files, n); want = (files.get(key) or {}).get('sha256') if isinstance(files.get(key), dict) else None
+        try:
+            got = pathlib.Path(hf_hub_download(m['repo_id'], folder + key, repo_type='dataset', local_dir=(work or video) / 'hf'))
+            if want and sha256(got) != want: raise SystemExit(f'VOICE CHECK: {key} on the hub is not the file media.json records')
+            return got
         except Exception as e:
             last = e
     raise SystemExit(f'VOICE CHECK: no {part} narration on disk or on Hugging Face ({type(last).__name__}): run the voice step or fetch it')
@@ -156,6 +163,19 @@ def stale_line(video, part, rows):
     n, m, first = r
     if n == 0: return True, f'PASS {part} voice matches the current script ({m} lines, by text and by spoken form where the voiced rows record it)'
     return False, f'FAIL {part}: stale voice: {n} of {m} lines changed since voicing; first: ' + ' | '.join(first) + ': voice the part again (the narration and its timing file were made from an older script)'
+
+
+def length_faults(video, work=None):
+    """-> FAIL lines where a narration on this disk and its timing file differ in length (cloudpics_review1:F2: a voice that does not belong to the timings films a wrong
+    film). No script comparison: a pack of a rewritten script over the old voice is a legitimate preview. A part with no sound or no timing file is not judged here."""
+    video = pathlib.Path(video); out = []
+    for part in ('hook', 'body'):
+        wav = pick_narration(video, work, part, download=False); tim = video / f'voice/{part}_sentences.json'
+        if wav is None or not tim.exists(): continue
+        if part == 'hook': ok, line = compare_hook('hook', wav_seconds(wav), sentences_end(tim), video, out)
+        else: ok, line = compare('body', wav_seconds(wav), sentences_end(tim))
+        if not ok: out.append(line)
+    return [l for l in out if l.startswith('FAIL')]
 
 
 def check(video, work=None, stage='opening', hook=None, body=None):

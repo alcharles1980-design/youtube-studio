@@ -347,21 +347,22 @@ def test_the_pictures_commands_limits_and_the_record_of_a_missing_tool():
     m = runner(); d = tmp('ys_told_'); work = d / 'w'; (work / 'pack').mkdir(parents=True); (d / 'pipeline/qa').mkdir(parents=True); (d / 'pipeline/qa/ocr_check.py').write_text('')
     m.clip_setup = lambda *a: None; musts, steps, said = [], [], []
     class Run:
-        env, tag = dict(A='1'), 't9'
+        env, tag, deadline = dict(A='1'), 't9', 2e9
         def __init__(self): self.steps = []
         def must(self, cmd, **kv): musts.append((cmd, kv)); return ''
         def say(self, t): said.append(t)
         def step(self, name, cmd, cwd, **kv):
             steps.append((name, cmd, cwd, kv)); self.steps.append(dict(name=name, rc=2, ok=True, failing=['f']))
-            if name == 'pictures_pack': (work / 'pack/map.md').write_text('PACE FAIL too slow\n')
+            if name == 'pictures_pack': o = pathlib.Path(cmd[3]); o.mkdir(parents=True); (o / 'map.md').write_text('PACE FAIL too slow\n')
     run = Run(); missing = []; m.run_pictures(run, d, dict(video='v'), 'tok', work, missing)
     expect(musts == [(['python3', 'pipeline/imagery/media_sync.py', 'fetch', 'content/v'], dict(cwd=d, env=dict(A='1', HF_TOKEN='tok'), limit=900))], f'{musts}')
-    off = dict(A='1', HF_HUB_OFFLINE='1')
-    expect(steps == [('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', 'content/v', str(work / 'pack'), '--work', str(work / 'pack_work')], d, dict(env=off)),
+    c = str(m.cpus()); pdir = str(d / 'WORK/pictures_cloud_v')      # the pack is made under the name the gates read
+    off = dict(A='1', HF_HUB_OFFLINE='1', YS_RENDER_PYTHON=sys.executable, YS_OCR_WORKERS=c, OMP_THREAD_LIMIT='1', YS_FILM_WORKERS=str(max(1, min(4, m.cpus() // 2))))
+    expect(steps == [('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', 'content/v', pdir, '--work', pdir + '_work'], d, dict(env=off)),
                      ('ocr_check', ['python3', 'pipeline/qa/ocr_check.py', 'content/v', '--out', str(work / 'pack')], d, dict(limit=1200, env=off))], f'{steps}')
     gone = [s for s in run.steps if s['name'] == 'note_screen']
     expect(gone == [dict(name='note_screen', rc=1, ok=False, seconds=0, failing=[], none='pipeline/qa/note_screen.py is not in this commit')], f'{gone}')
-    red = [l for l in said if l.startswith('YS-RED t9 ')]; expect(len(red) == 1 and json.loads(red[0][len('YS-RED t9 '):]) == ['pictures_pack', 2, ['PACE FAIL too slow']], f'{red}')
+    red = [l for l in said if l.startswith('YS-RED t9 ')]; expect(len(red) == 1 and json.loads(red[0][len('YS-RED t9 '):])[:2] == ['pictures_pack', 2] and json.loads(red[0][len('YS-RED t9 '):])[2][-1] == 'PACE FAIL too slow', f'{red}')
 
 
 def test_what_the_upload_is_told():

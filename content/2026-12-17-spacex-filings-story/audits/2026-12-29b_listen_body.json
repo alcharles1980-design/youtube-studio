@@ -1,0 +1,282 @@
+[
+ {
+  "t0": 325.71,
+  "sim": 0.727,
+  "flags": "UNCLEAR? Star",
+  "text": "There's even a secure version, Starshield, for US national security.",
+  "heard": "There's  even  a  secure  version,  Star  Shield,  for  U .S.  national  security."
+ },
+ {
+  "t0": 513.86,
+  "sim": 0.938,
+  "flags": "RUSHED END? \"borrow.\" 0.26s ENDS RISING? pitch +23%",
+  "text": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow.",
+  "heard": "11  days  after  the  share  sale  closed,  SpaceX  was  back  for  more,  this  time  to  borrow."
+ },
+ {
+  "t0": 880.12,
+  "sim": 0.943,
+  "flags": "ENDS RISING? pitch +23%",
+  "text": "Word came on 20 October 2026, when SpaceX said its board had set up a special committee to look at combining the two.",
+  "heard": "Word  came  on  the  20th  of  October,  2026,  when  SpaceX  said  its  board  had  set  up  a  special  committee  to  look  at  combining  the  two."
+ },
+ {
+  "t0": 196.54,
+  "sim": 0.947,
+  "flags": "UNCLEAR? 2008,",
+  "text": "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.",
+  "heard": "On  the  23rd  of  December  2008,  NASA  gave  SpaceX  a  contract  worth  $1 .6  billion  for  12  cargo  flights  to  the  space  station  using  Dragon,  the  company's  capsule."
+ },
+ {
+  "t0": 612.12,
+  "sim": 0.957,
+  "flags": "RUSHED END? \"satellites.\" 0.46s",
+  "text": "By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites.",
+  "heard": "By  building,  we  mean  things  that  last  for  years  like  data  centers  full  of  AI  computers,  rockets  and  launch  sites,  and  Starlink  satellites."
+ },
+ {
+  "t0": 557.76,
+  "sim": 0.97,
+  "flags": "ENDS RISING? pitch +7%",
+  "text": "It had started renting out its computing power, to customers such as the AI firm Anthropic.",
+  "heard": "that.  It  had  started  renting  out  its  computing  power  to  customers  such  as  the  AI  firm,  Anthropic."
+ },
+ {
+  "t0": 316.27,
+  "sim": 0.978,
+  "flags": "UNCLEAR? There's",
+  "text": "Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.",
+  "heard": "Besides  homes,  it  sells  to  airlines,  shipping  firms,  other  businesses  and  governments  and  reaches  ordinary  phones  through  carriers  such  as  T -Mobile.  There's"
+ },
+ {
+  "t0": 280.07,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +11%",
+  "text": "A rocket that can fly that often still needs something to carry.",
+  "heard": "a  rocket  that  can  fly  that  often  still  needs  something  to  carry."
+ },
+ {
+  "t0": 311.5,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +9%",
+  "text": "A launch is paid for once, but a subscription brings money in every month.",
+  "heard": "A  launch  is  paid  for  once,  but  a  subscription  brings  money  in  every  month."
+ },
+ {
+  "t0": 432.11,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +15%",
+  "text": "On that count, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025.",
+  "heard": "On  that  count,  by  our  arithmetic,  SpaceX's  sales  grew  by  about  34 %  a  year  from  2023  to  2025."
+ },
+ {
+  "t0": 741.32,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +12%",
+  "text": "Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for 2029.",
+  "heard": "Thousands  of  flights  a  year  would  leave  from  a  new  spaceport  in  Louisiana,  with  the  first  launch  targeted  for  2029."
+ },
+ {
+  "t0": 0.0,
+  "sim": 1.0,
+  "flags": "UNCLEAR? runs, internet",
+  "text": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.",
+  "heard": "SpaceX  today  runs  three  businesses,  its  rockets,  the  Starlink  internet  service  and,  newest  of  all,  artificial  intelligence."
+ },
+ {
+  "t0": 53.31,
+  "sim": 1.0,
+  "flags": "UNCLEAR? private RUSHED END? \"own.\" 0.10s",
+  "text": "Before any NASA money, there was private money, some of it Musk's own.",
+  "heard": "Before  any  NASA  money,  there  was  private  money,  some  of  it  Musk's  own."
+ },
+ {
+  "t0": 57.87,
+  "sim": 1.0,
+  "flags": "UNCLEAR? markets",
+  "text": "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public.",
+  "heard": "In  August  2002,  SpaceX  told  the  SEC,  the  US  markets  regulator,  that  it  was  raising  money  privately  from  investors  rather  than  the  public."
+ },
+ {
+  "t0": 75.5,
+  "sim": 1.0,
+  "flags": "UNCLEAR? come",
+  "text": "The morning after, Musk's statement said that \"come hell or high water, we are going to make this work\".",
+  "heard": "The  morning  after,  Musk's  statement  said  that,  come  hell  or  high  water,  we  are  going  to  make  this  work."
+ },
+ {
+  "t0": 96.14,
+  "sim": 1.0,
+  "flags": "UNCLEAR? next",
+  "text": "From then on, NASA's money would help pay for SpaceX's next rockets.",
+  "heard": "From  then  on,  NASA's  money  would  help  pay  for  SpaceX's  next  rockets."
+ },
+ {
+  "t0": 163.97,
+  "sim": 1.0,
+  "flags": "UNCLEAR? would, absolutely",
+  "text": "Another failure, he told the American network CBS in 2014, \"would have been absolutely game over\".",
+  "heard": "another  failure  he  told  the  American  network  CBS  in  2014  would  have  been  absolutely  game  over."
+ },
+ {
+  "t0": 266.96,
+  "sim": 1.0,
+  "flags": "UNCLEAR? brought",
+  "text": "By 2017, SpaceX was routinely reusing Falcon 9's first stage, which it says brought the cost of reaching space down sharply.",
+  "heard": "By  2017,  SpaceX  was  routinely  reusing  Falcon  9's  first  stage,  which  it  says  brought  the  cost  of  reaching  space  down  sharply."
+ },
+ {
+  "t0": 283.83,
+  "sim": 1.0,
+  "flags": "UNCLEAR? internet",
+  "text": "Back in January 2015, Musk had told an audience in Seattle that internet satellites could \"help fund a city on Mars\".",
+  "heard": "Back  in  January  2015,  Musk  had  told  an  audience  in  Seattle  that  internet  satellites  could  help  fund  a  city  on  Mars."
+ },
+ {
+  "t0": 290.94,
+  "sim": 1.0,
+  "flags": "UNCLEAR? beam",
+  "text": "Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+  "heard": "Starting  in  2019,  SpaceX  launched  cargo  of  its  own,  the  first  Starlink  satellites  which  beam  internet  down  from  space."
+ },
+ {
+  "t0": 664.61,
+  "sim": 1.0,
+  "flags": "UNCLEAR? rockets,",
+  "text": "For the rockets it was about 91 cents, and for Starlink only about 29 cents.",
+  "heard": "For  the  rockets,  it  was  about  91  cents,  and  for  Starlink,  only  about  29  cents."
+ },
+ {
+  "t0": 783.98,
+  "sim": 1.0,
+  "flags": "UNCLEAR? whose",
+  "text": "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars.",
+  "heard": "One  is  Terafab,  a  chip  project  with  Tesla  and  Intel,  whose  first  phase  Texas  put  at  more  than  $16 .8  billion."
+ },
+ {
+  "t0": 971.59,
+  "sim": 1.0,
+  "flags": "UNCLEAR? rather",
+  "text": "One will be paid for mostly in new SpaceX shares rather than cash.",
+  "heard": "One  will  be  paid  for  mostly  in  new  SpaceX  shares  rather  than  cash."
+ },
+ {
+  "t0": 979.28,
+  "sim": 1.0,
+  "flags": "UNCLEAR? Most",
+  "text": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings.",
+  "heard": "Every  figure  here  comes  from  a  dated  source  shown  on  screen.  Most  of  them  SpaceX's  own  filings."
+ },
+ {
+  "t0": 31.89,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"missiles.\" 0.36s",
+  "text": "American rockets cost too much, he later said, and he went to Russia to try to buy old missiles.",
+  "heard": "American  rockets  cost  too  much,  he  later  said,  and  he  went  to  Russia  to  try  to  buy  old  missiles."
+ },
+ {
+  "t0": 378.89,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"revenue.\" 0.40s",
+  "text": "It had not yet flown a single mission that brought in revenue.",
+  "heard": "It  had  not  yet  flown  a  single  mission  that  brought  in  revenue."
+ },
+ {
+  "t0": 457.9,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"business.\" 0.38s",
+  "text": "Most of the trouble was the AI business.",
+  "heard": "Most  of  the  trouble  was  the  AI  business."
+ },
+ {
+  "t0": 467.37,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"operations.\" 0.50s",
+  "text": "Still, it lost 6.4 billion dollars on its operations.",
+  "heard": "Still,  it  lost  $6 .4  billion  on  its  operations."
+ },
+ {
+  "t0": 508.94,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"satellites.\" 0.44s",
+  "text": "First on its list was AI computing, then launch and satellites.",
+  "heard": "First  on  its  list  was  AI  computing,  then  launch  and  satellites."
+ },
+ {
+  "t0": 530.94,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"governments.\" 0.28s",
+  "text": "By the end of June 2026, SpaceX had a pile of about 100 billion dollars, most of it cash and the rest lent to governments.",
+  "heard": "By  the  end  of  June  2026,  SpaceX  had  a  pile  of  about  $100  billion.  Most  of  it  cash,  and  the  rest  lent  to  governments."
+ },
+ {
+  "t0": 581.67,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"others.\" 0.24s",
+  "text": "Earlier, we asked which of the three pays for the others.",
+  "heard": "Earlier,  we  asked  which  of  the  three  pays  for  the  others."
+ },
+ {
+  "t0": 669.58,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"money.\" 0.26s",
+  "text": "AI took most of the building money.",
+  "heard": "AI  took  most  of  the  building  money."
+ },
+ {
+  "t0": 714.29,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"generation.\" 0.50s",
+  "text": "Starship reached orbit for the first time in the third quarter of 2026, carrying 26 Starlink satellites of a new generation.",
+  "heard": "Starship  reached  orbit  for  the  first  time  in  the  third  quarter  of  2026,  carrying  26  Starlink  satellites  of  a  new  generation."
+ },
+ {
+  "t0": 721.33,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"revenue.\" 0.30s",
+  "text": "SpaceX says it was also Starship's first mission to bring in revenue.",
+  "heard": "SpaceX  says  it  was  also  Starship's  first  mission  to  bring  in  revenue."
+ },
+ {
+  "t0": 767.89,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"equipment.\" 0.36s",
+  "text": "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment.",
+  "heard": "An  investment  vehicle  linked  to  the  firm  Apollo  Global  Management  has  agreed  to  buy  up  to  about  $51 .3  billion  of  AI  equipment."
+ },
+ {
+  "t0": 816.75,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"published.\" 0.40s",
+  "text": "And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
+  "heard": "and  in  that  quarter  on  its  own,  the  AI  business  made  an  operating  profit  for  the  first  time  in  the  figures  SpaceX  has  published."
+ },
+ {
+  "t0": 897.68,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"company.\" 0.40s",
+  "text": "It would carry on as a separate company.",
+  "heard": "It  would  carry  on  as  a  separate  company."
+ },
+ {
+  "t0": 914.5,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"delivery.\" 0.44s",
+  "text": "Next came NASA, milestone by milestone and later delivery by delivery.",
+  "heard": "Next  came  NASA,  milestone  by  milestone,  and  later  delivery  by  delivery."
+ },
+ {
+  "t0": 936.18,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"difference.\" 0.40s",
+  "text": "On our reading of the figures, that new money is paying the difference.",
+  "heard": "On  our  reading  of  the  figures,  that  new  money  is  paying  the  difference."
+ },
+ {
+  "t0": 958.05,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"SpaceX.\" 0.24s",
+  "text": "After that, he is free to sell some of them, though that money would go to him, not to SpaceX.",
+  "heard": "After  that,  he  is  free  to  sell  some  of  them,  though  that  money  would  go  to  him,  not  to  SpaceX."
+ }
+]
