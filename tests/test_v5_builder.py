@@ -23,6 +23,36 @@ with tempfile.TemporaryDirectory() as d:
         (video / 'visuals/SCENES.yaml').write_text(yaml.safe_dump(dict(scenes=[dict(paragraph=0, scene='x.1', headline='One', source_line='', pictures=[pic])])))
         r = run(V5 / 'build_scenes.py', video, pathlib.Path(d) / 'w2', '--hook')
         assert r.returncode != 0 and 'V5 BUILD FAIL' in r.stderr and 'SCENES: FAIL' in r.stdout and 'nowhere' in r.stdout, r.stdout + r.stderr
+if V5.exists():      # the end screen tail (Albert, 28 Dec): SCENES.yaml `end:`, default 0
+    import wave, yaml
+    from PIL import Image
+    with tempfile.TemporaryDirectory() as d:
+        video = pathlib.Path(d) / 'content/v'; (video / 'visuals/backgrounds').mkdir(parents=True); (video / 'voice').mkdir(); (pathlib.Path(d) / 'pipeline').symlink_to(ROOT / 'pipeline')
+        for n, mode_ in (('a', 'linear'), ('b', 'radial')):      # two pictures that are not blank and not each other
+            (Image.linear_gradient('L') if mode_ == 'linear' else Image.radial_gradient('L')).resize((1920, 1080)).convert('RGB').save(video / f'visuals/backgrounds/{n}.jpg')
+        (video / 'voice/lines.json').write_text(json.dumps([dict(p=0, s=0, sec='Hook', text='One line.'), dict(p=1, s=0, sec='Close', text='The end.')]))
+        (video / 'voice/narration_words.json').write_text(json.dumps(dict(words=[['One', 0.0, 0.5, 0], ['line.', 0.5, 1.0, 0], ['The', 4.0, 4.5, 1], ['end.', 4.5, 5.0, 1]])))
+        for n, sec in (('hook_mix.wav', 4), ('body.wav', 6)):
+            with wave.open(str(video / 'voice' / n), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(bytes(16000 * sec))
+        def scene(p, name, t0, dur, said, word):
+            pic = dict(file=f'visuals/backgrounds/{name[0]}.jpg', from_words=said, seconds=dur, credit='ILLUSTRATION', text=dict(type='key phrase', words=word, arrives_on=word, place='bottom left'))
+            return dict(paragraph=p, scene=name, headline='Head', spoken=said, t0=t0, dur=dur, source_line='', pictures=[pic])
+        def page(end, mode):
+            doc = dict(scenes=[scene(0, 'a.1', 0, 4, 'One line.', 'line'), scene(1, 'b.1', 4, 6, 'The end.', 'end')], **({'end': end} if end else {}))
+            (video / 'visuals/SCENES.yaml').write_text(yaml.safe_dump(doc))
+            work = pathlib.Path(d) / f'w_{mode}_{bool(end)}'; r = run(V5 / 'build_scenes.py', video, work, mode)
+            return r, None if r.returncode else json.load(open(work / ('hook_meta.json' if mode == '--hook' else 'meta.json')))
+        r, plain = page(None, '--all'); assert plain, r.stdout + r.stderr
+        r, tail = page(dict(tail_s=8, line='Made with AI.'), '--all'); assert tail, r.stdout + r.stderr
+        adds = lambda m: [o for b in m['beats'] for o in b['add']]
+        assert plain['TOTAL'] == 10 and tail['TOTAL'] == 18, (plain['TOTAL'], tail['TOTAL'])
+        assert not any(o['k'] == 'src' for o in adds(plain)), 'the ILLUSTRATION label is drawn'
+        line = [o for o in adds(tail) if o.get('t') == 'Made with AI.']
+        assert len(line) == 1 and line[0]['t1'] > tail['TOTAL'] and line[0]['t0'] == 11.5, line
+        assert all(o.get('t1', 0) <= 11.5 for o in adds(tail) if o is not line[0]), 'an overlay runs into the end screen'
+        assert tail['beats'][-1]['t0'] + tail['beats'][-1]['dur'] == 18 and all(o['t0'] < 10 for o in tail['beats'][-1]['add'] if o['k'] == 'bgm'), 'the picture changes in the tail'
+        r, hook = page(dict(tail_s=8), '--hook'); assert hook and hook['TOTAL'] == 4, r.stdout + r.stderr
+        r, _ = page(dict(tail_s=60), '--all'); assert r.returncode != 0 and 'end.tail_s' in r.stderr, r.stderr
 if V5.exists():      # the three build stops of the draft 5d pictures review
     sys.path.insert(0, str(V5)); import stops
     assert stops.kicker('Chapter 3: The dish pays') and not any(stops.kicker(x) for x in ('Promise', 'Payoff', 'Close', 'Hook', None))

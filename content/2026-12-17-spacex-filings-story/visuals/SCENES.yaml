@@ -5,6 +5,9 @@
 # credit = small caption on every picture (photo and month, ILLUSTRATION or PAINTED PORTRAIT). Fact check applied (SCREEN_FACTS.md); this file is now edited directly, not regenerated.
 # REVISION 3. layout: photo | chart | timeline | map | sum | quote | split | document. Not photo = FULL-FRAME graphic from `graphic:` over this picture's file, blurred and darkened; it replaces any graphics.yaml entry and the small tag
 # (text.words stays as the graphic's takeaway line, drawn large where it does not collide). Parts arrive on their `on` words. graphic.kind who_paid: six payer slots, state lit (already shown) | new (arrives now) | empty (a dim ? box).
+end:
+  tail_s: 8
+  line: Some pictures in this video are illustrations made with AI.
 scenes:
 - paragraph: 0
   scene: p00.1
@@ -181,7 +184,7 @@ scenes:
   dur: 7.1
   source_line: null
   pictures:
-  - file: visuals/backgrounds/v5_p02_02.jpg
+  - file: visuals/backgrounds/v6_p02_01.jpg
     from_words: Its own filings,
     seconds: 2.0
     text:
@@ -293,7 +296,7 @@ scenes:
       - 0.4
     credit: 'Photo: NASA, March 2019'
     layout: photo
-  - file: visuals/backgrounds/v5t_p04.jpg
+  - file: visuals/backgrounds/v6_p04_01.jpg
     from_words: the Starlink internet
     seconds: 2.5
     text:
@@ -355,7 +358,7 @@ scenes:
   dur: 4.7
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
-  - file: visuals/backgrounds/v5t_p05.jpg
+  - file: visuals/backgrounds/v6_p05_01.jpg
     from_words: Starlink brought in
     seconds: 2.6
     text:
@@ -444,7 +447,7 @@ scenes:
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v5q_p06_c02.jpg
+  - file: visuals/backgrounds/v6_p06_01.jpg
     from_words: the day Space
     seconds: 2.9
     text:
@@ -2419,7 +2422,7 @@ scenes:
       - text: general corporate purposes
         claim: c39
         'on': satellites
-  - file: visuals/backgrounds/v5r_p29_03.jpg
+  - file: visuals/backgrounds/v6_p36_01.jpg
     from_words: was for. First
     seconds: 2.1
     text:
@@ -2742,7 +2745,7 @@ scenes:
         text: Cursor, bought August 2026
         claim: c140, c192
         'on': reasons
-  - file: visuals/backgrounds/v5_p39_01.jpg
+  - file: visuals/backgrounds/v6_p39_01.jpg
     from_words: It had started
     seconds: 3.3
     text:
@@ -2966,7 +2969,7 @@ scenes:
   dur: 6.4
   source_line: SpaceX 10-Q Q3 2026 (MD&A, cash flows); 424B4 (11 Jun 2026), Risk Factors; Q3 2026 release; our sum.
   pictures:
-  - file: visuals/backgrounds/v5_p41_02.jpg
+  - file: visuals/backgrounds/v6_p41_01.jpg
     from_words: Profit leaves something
     seconds: 6.3
     text:
@@ -3045,7 +3048,7 @@ scenes:
       place: top right
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v5r_p42_04.jpg
+  - file: visuals/backgrounds/v6_p42_01.jpg
     from_words: That's the number
     seconds: 2.3
     text:
