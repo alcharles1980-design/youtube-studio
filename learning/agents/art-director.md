@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i174 NEW -> NEW: charts.py `save` could keep a backup of a hand-cleaned background so an inpaint... -> no check yet
 - i198 P8 -> no check sees it. Evidence: pack stills early_01 and early_04 of WORK/pictures_v2a_old. -> no check yet
 - i208 NEW -> NEW: `slowscan` check, now written as /tmp/slowscan.py: flag any sentence over 7 s with... -> no check yet
-- ... and 39 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 40 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
