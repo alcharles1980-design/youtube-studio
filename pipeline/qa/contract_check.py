@@ -263,7 +263,10 @@ def check_sources_rows(v, spoken, raw, add):
     A section that names no ids (the first pilot) is not judged; FAIL for videos dated 2026-12-21 or later, WARN before (quote_ground.strict)."""
     import quote_ground
     part = raw.split('\n## Sources', 1)[-1].split('\n## Changes')[0] if '\n## Sources' in raw else ''
-    ids = lambda t: set(re.findall(r'\bc\d+\b', t))
+    def ids(t):      # "c34-c50" and "c34 to c50" name every row between them too
+        out = set(re.findall(r'\bc\d+\b', t))
+        for x, y in re.findall(r'\bc(\d+)\s*(?:-|\u2013|to)\s*c(\d+)\b', t): out |= {f'c{k:0{len(x)}d}' for k in range(int(x), min(int(y), int(x) + 500) + 1)}
+        return out
     if not ids(part): return
     paras = [norm(t) for _, _, t in spoken]; lines = [(norm(l), ids(l)) for l in part.splitlines() if l.strip()]; bad = []; n = 0
     for c in quote_ground.rows_of(v):
@@ -1337,7 +1340,8 @@ def with_says(folder, says, new_rows, stage, as_json):
     with tempfile.TemporaryDirectory() as d:
         c = pathlib.Path(d) / v.name; c.mkdir()
         for f in v.iterdir():
-            if f.name != 'claims.yaml': (c / f.name).symlink_to(f)      # read only: contract_check writes nothing
+            if f.name == 'research' and f.is_dir(): shutil.copytree(f, c / f.name)      # copied: quote_ground takes no saved file outside the video folder (about 3 MB)
+            elif f.name != 'claims.yaml': (c / f.name).symlink_to(f)      # read only: contract_check writes nothing
         doc = yaml.safe_load((v / 'claims.yaml').read_text()) if (v / 'claims.yaml').exists() else {'scope': 'all'}
         rows = doc['claims'] = (doc.get('claims') or []) + [dict(r) for r in new_rows]; have = {str(r.get('id')) for r in rows}
         if set(says) - have: sys.exit(f'contract_check: --says names rows the ledger does not have: {", ".join(sorted(set(says) - have))}')

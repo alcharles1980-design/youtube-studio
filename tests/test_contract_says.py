@@ -28,6 +28,16 @@ def test_a_proposed_says_is_tried_and_the_ledger_stays():
             p.write_text(bad); c, e, _ = run(d, SCRIPT, old, '--says', str(p)); assert not c and 'contract_check: --says' in e and 'Traceback' not in e, (bad, e)
 
 
+def test_a_saved_source_is_still_found_in_the_scratch_copy():
+    """29 Dec 2026, review finding C1: research/ was linked, quote_ground takes no file outside the video folder, so every row with a saved source failed on a new video"""
+    with tempfile.TemporaryDirectory() as d:
+        r = dict(row('c1', ['sold 14.6 billion dollars'], 14600000000), quote='sold 14.6 billion dollars of things', saved='research/sources/a.txt'); two = row('c2', ['grew by 50 percent'], 50)
+        f = pathlib.Path(d) / '2026-12-29-x/research/sources/a.txt'; f.parent.mkdir(parents=True); f.write_text('In the year it sold 14.6 billion dollars of things.')
+        p = pathlib.Path(d) / 'says.yaml'; p.write_text(json.dumps(dict(says=dict(c1=['sold 14.6 billion dollars']))))
+        own = lambda lines: sorted(m for l, m in lines if l == 'FAIL')
+        a, _, _ = run(d, SCRIPT, [r, two]); b, e, _ = run(d, SCRIPT, [r, two], '--says', str(p)); assert b and own(a) == own(b), (own(a), own(b), e)
+
+
 def test_every_spoken_row_is_named_in_sources():
     rows = [row('c1', ['sold 14.6 billion dollars'], 14600000000), row('c2', ['grew by 50 percent'], 50)]
     got = lambda script, **k: [(l, m) for l, m in run(d, script, rows, **k)[0] if m.startswith('SOURCES-ROWS')]
@@ -35,6 +45,7 @@ def test_every_spoken_row_is_named_in_sources():
         assert [l for l, _ in got(SCRIPT)] == ['PASS']
         gone = got(SCRIPT.replace('<- c2', '<- narration')); assert [l for l, _ in gone] == ['FAIL'] and 'c2 is spoken' in gone[0][1], gone
         swapped = got(SCRIPT.replace('<- c1', '<- c2')+ '- c1 stands here alone\n'); assert [l for l, _ in swapped] == ['FAIL'] and 'does not name its row c1' in swapped[0][1], swapped
+        assert [l for l, _ in got(SCRIPT.replace('<- c1', '<- c0-c2').replace('<- c2', '<- c1 to c3'))] == ['PASS'], 'a range names the rows inside it (C2)'
         assert [l for l, _ in got(SCRIPT.replace('<- c2', ''), date='2026-12-17')] == ['WARN'] and not got(SCRIPT.replace('<- c1', '').replace('<- c2', ''))
 
 
