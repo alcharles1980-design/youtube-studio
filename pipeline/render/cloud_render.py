@@ -568,12 +568,18 @@ def ensure_uploaded(api, work, rec, ks):
     save_run(work, rec); print('\n'.join(sizes + [f'bundles sent in {_clock() - t0:.0f} s']), flush=True)
 
 
+def take_in(api, work, rec):
+    """The jobs of this run that are already out get their ids in the record. Launches and uploads nothing, so it comes before every refusal (off switch, money guard, empty account): a running, paid job is never left without its id. -> {k: job}"""
+    have = {j.labels.get('k'): j for j in api.list_jobs(labels={'ys_run': rec['tag']})}
+    for k, job in enumerate(rec['jobs']):
+        if not job.get('job_id') and not job['terminal'] and str(k) in have: job['job_id'] = have[str(k)].id; job['stage'] = stage_of(have[str(k)]); save_run(work, rec); print(f'job {k}: adopted {job["job_id"]}')
+    return have
+
+
 def launch_jobs(api, work, rec):
     """THE ONLY PLACE A JOB IS CREATED. For each job: adopt the one that carries the run's label (ys_run) and its k, else upload and create it. A 'launching' mark that finds no job stops everything: a job may exist that the list does not show yet, so a human looks (status) and abandons if none."""
     from huggingface_hub import get_token
-    have = {j.labels.get('k'): j for j in api.list_jobs(labels={'ys_run': rec['tag']})}
-    for k, job in enumerate(rec['jobs']):      # what is already out is taken in first: neither the off switch nor an empty account may leave a running, paid job without its id
-        if not job.get('job_id') and not job['terminal'] and str(k) in have: job['job_id'] = have[str(k)].id; job['stage'] = stage_of(have[str(k)]); save_run(work, rec); print(f'job {k}: adopted {job["job_id"]}')
+    have = take_in(api, work, rec)
     need = [k for k, job in enumerate(rec['jobs']) if not (job.get('job_id') or job['terminal'] or job.get('launching') or str(k) in have)]
     if need and not paidjob.off_reason():
         ok, line = paidjob.credit_left(api, rec['estimate'] * len(need) / len(rec['jobs'])); print(line)      # only the jobs that will really be created
@@ -626,6 +632,7 @@ def _continue_launch(api, work, rec, launch=True, timeout=None):
     if not launch:
         print(f"run {tag} was left half launched by a crash; a call that only waits never launches. Call run (it re-checks the cache and the budget first) or abandon it: python3 pipeline/render/cloud_render.py abandon --run {tag} --work {work}"); return 1
     _write_estimates(work, rec)
+    take_in(api, work, rec)
     import chunks; plan = chunks.chunk_plan(pathlib.Path(work) / 'page.html')
     for job in rec['jobs']:
         if job.get('job_id') or job.get('launching') or job['terminal']: continue      # only a job that never began launching can change
@@ -647,7 +654,7 @@ def _continue_launch(api, work, rec, launch=True, timeout=None):
         worst = round(sum(rec['timeouts'][j['k']] / 60 * rec['price'] for j in todo_jobs) * ATTEMPTS, 4)
         share = rec['estimate'] / len(rec['jobs'])      # one ESTIMATE row a job; a launched job's row stays in the month, a NOT_NEEDED job's was replaced by its $0 ACTUAL: only the jobs launched now come out (review 2 row 4)
         ok, lines = guard(share * len(todo_jobs), worst, len(todo_jobs), rec.get('tooling', False), spend_now=-share * len(todo_jobs), video=rec.get('video_dir') or ROOT / 'content' / rec['video']); print('\n'.join(lines))
-        if not ok: print(f'nothing was launched; run {tag} stays as it is: abandon it or fix the cause'); return 2
+        if not ok: print(f'nothing was launched; run {tag} stays as it is: fix the cause and run the same command again. Jobs of it that are out were taken in: abandon only to give those up'); return 2
     print(f"continuing the launch of run {tag} (a crash left it half launched); jobs that already exist are adopted"); launch_jobs(api, work, rec)
     if all(j['terminal'] and j['fetched'] for j in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'nothing-to-film'; rec['closed_at'] = now_utc(); save_run(work, rec); return 0
     return 3
@@ -656,8 +663,14 @@ def _continue_launch(api, work, rec, launch=True, timeout=None):
 def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, paras=None, launch=True):
     """create the record and launch every job. Only when there is no open record, except that a record still in its 'launching' phase (a crash in the middle of this same start) is continued.
     -> 3 launched, 0 nothing to film, 1 every missing chunk has failed twice, 2 refused"""
-    if launch and paidjob.off_reason(): print(f'REFUSED: {paidjob.off_reason()}; nothing was written, uploaded or launched'); return 2      # before any ESTIMATE row
-    api = throttled(api); video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); rec = load_run(work)
+    api = throttled(api); video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve()
+    if launch and paidjob.off_reason():      # before any ESTIMATE row
+        rec = load_run(work)
+        if is_open(rec) and rec.get('phase') == 'launching':
+            try: take_in(api, work, rec)
+            except Exception as e: print(f'the hub could not be asked which jobs are out ({type(e).__name__}); look: python3 pipeline/render/cloud_render.py status --work {work}')
+        print(f'REFUSED: {paidjob.off_reason()}; nothing was uploaded or launched'); return 2
+    rec = load_run(work)
     if is_open(rec):
         if rec.get('phase') != 'launching': print(f"REFUSED: run {rec['tag']} is still open: wait / fetch / status, or abandon it (python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}); nothing was launched"); return 2
         return _continue_launch(api, work, rec, launch, timeout)

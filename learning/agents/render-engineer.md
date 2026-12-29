@@ -7,6 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i647 NEW -> run bash scripts/ship.sh --preflight-fast before asking for the review: a missing line in tests/optional_imports.txt... -> no check yet
 - i648 NEW -> a test that scans all code is in no changed file's name: the chooser... -> no check yet
 - i649 NEW -> any request that carries a token: refuse redirects; any new refusal before a launch... -> no check yet
+- i650 NEW -> state.py fill should name the work in the next step, not the generic engine... -> no check yet
 - i032 PL70 -> check: test:tests/test_pipeline_render_guard.py
-- i033 PL71, P20 -> check: test:tests/test_pipeline_plan_holds.py
-- ... and 58 more caught by a check: `evals/INBOX.md`
+- ... and 59 more caught by a check: `evals/INBOX.md`

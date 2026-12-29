@@ -528,3 +528,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i647 | 2026-12-29 | retro a2790378e906 (gotcha) | render-engineer | run bash scripts/ship.sh --preflight-fast before asking for the review: a missing line in tests/optional_imports.txt cost a round after the pass | NEW | near i560 | open | 2027-01-05 |
 | i648 | 2026-12-29 | retro 96bca358a28b (gotcha) | render-engineer | a test that scans all code is in no changed file's name: the chooser must list it, and a test now keeps that list whole | NEW |  | open | 2027-01-05 |
 | i649 | 2026-12-29 | retro 341c27c1f39b (gotcha) | render-engineer | any request that carries a token: refuse redirects; any new refusal before a launch: take in the jobs already out first | NEW |  | open | 2027-01-05 |
+| i650 | 2026-12-29 | retro 3ed96c2e6b01 (gotcha) | render-engineer | state.py fill should name the work in the next step, not the generic engine command | NEW |  | open | 2027-01-05 |

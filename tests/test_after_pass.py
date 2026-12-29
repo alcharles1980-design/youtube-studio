@@ -438,6 +438,12 @@ def test_hand_off_check_fails_then_passes(b):
     assert 'fixed by hand' in b.g('show', 'HEAD:sessions/active/feat-x.md')
 
 
+def test_an_empty_session_page_is_filled_before_the_hand_off_check(b):
+    b.push_change('scripts/state.py', 'import pathlib, sys\nif sys.argv[1] == "fill": p = pathlib.Path("sessions/active/feat-x.md"); p.parent.mkdir(parents=True, exist_ok=True); p.write_text(sys.argv[2] + "\\n")\n')
+    ready(b, b.run())
+    assert b.g('show', 'HEAD:sessions/active/feat-x.md') == f'--task={TASK}'
+
+
 def test_push_refused_then_allowed(b):
     b.hook('pre-receive', 'echo no; exit 1\n', b.bare / 'hooks')
     r = b.run()
