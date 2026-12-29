@@ -17,10 +17,14 @@ import pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEST = re.compile(r'tests/test_[^/]+\.py')
 # judge the repo as a whole (every page, record, tracked file or a copy of all of it), so no changed file's name appears in them
-# (29 Dec 2026: the scans of all code, test_machinery_deps and test_clock_use, were not in this list: a reviewed change went red on GitHub twice in one hour)
-WHOLE_TREE = ('test_agents_paths.py', 'test_append_only.py', 'test_c9_clean_tree.py', 'test_check_tracked_only.py', 'test_clock_use.py', 'test_fresh_clone.py',
-              'test_heavy_lock.py', 'test_heavy_wiring.py', 'test_machinery_deps.py', 'test_machinery_secrets.py', 'test_no_bare_review_tags.py', 'test_one_record.py',
-              'test_render_fg.py', 'test_rules_view.py', 'test_shellcheck.py', 'test_spend_one_source.py', 'test_test_budget.py')
+# (29 Dec 2026: the scans of all code, test_machinery_deps and test_clock_use, were not in this list: a reviewed change went red twice in one hour.
+# tests/test_affected.py now fails when a test that lists a folder of the repo is in neither list nor excused there by name)
+WHOLE_TREE = ('test_agents_paths.py', 'test_agents_tools.py', 'test_agents_untrusted.py', 'test_append_only.py', 'test_c9_clean_tree.py',
+              'test_card_ownership.py', 'test_check_tracked_only.py', 'test_clock_use.py', 'test_docs_order.py', 'test_docs_quotes.py',
+              'test_fresh_clone.py', 'test_heavy_lock.py', 'test_heavy_wiring.py', 'test_machinery_deps.py', 'test_machinery_secrets.py',
+              'test_no_bare_review_tags.py', 'test_no_external_fonts.py', 'test_one_record.py', 'test_pipeline_pilot.py', 'test_pipeline_spoken_dates.py',
+              'test_pre_albert_evidence.py', 'test_render_fg.py', 'test_review_structure.py', 'test_rules_kb.py', 'test_rules_view.py', 'test_shellcheck.py',
+              'test_spend_one_source.py', 'test_spoken_text.py', 'test_state_slug.py', 'test_test_budget.py')
 # read the world outside the change (GitHub's branch list, origin/main, today's date, the real report): no changed file predicts their red,
 # so every change gets them and the output says which they are
 OUTSIDE = ('test_append_only.py', 'test_c9_clean_tree.py', 'test_cold_start_fixes.py', 'test_final_fixes_pages.py', 'test_fresh_clone.py', 'test_pm.py')
@@ -28,7 +32,7 @@ FIRST_SECONDS = 20
 UNKNOWN = 5      # seconds counted for a test file nobody has measured, when judging whether one job can hold them all
 # what name search cannot see: (changed path pattern, the tests that run it, is that enough to call the file mapped?)
 HAND = (
-    (r'\.github/workflows/', ('test_ci_shards.py', 'test_ci_timeouts.py', 'test_machinery_workflows.py', 'test_cloud_checks.py'), True),
+    (r'\.github/workflows/', ('test_ci_shards.py', 'test_ci_timeouts.py', 'test_machinery_workflows.py', 'test_cloud_checks.py', 'test_ci_image.py'), True),
     (r'\.githooks/|\.claude/hooks/', ('test_machinery_ship.py', 'test_machinery_install.py', 'test_machinery_secrets.py'), True),
     # a shell script of scripts/ that no test names is still unknown: these run a few of them, not any
     (r'scripts/[^/]+\.sh$', ('test_machinery_ship.py', 'test_machinery_install.py', 'test_machinery_secrets.py'), False),

@@ -1,6 +1,6 @@
 """scripts/affected.py: which test files a change exercises. Run: python3 tests/test_affected.py
 Every case is a scratch git repo holding a copy of the script, so the run reads a real commit. It errs towards more tests."""
-import pathlib, shutil, subprocess, sys, tempfile
+import pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -124,6 +124,14 @@ check('damaged recorded durations: --first leaves nothing out', c == 0 and 'test
 named = set(affected.WHOLE_TREE) | set(affected.OUTSIDE) | {t for _, tests, _ in affected.HAND for t in tests}
 gone = sorted(t for t in named if not (ROOT / 'tests' / t).is_file())
 check('every test named in the three hand lists exists', not gone, gone)
+# a test that LISTS a folder of this repo judges files it never names: it must be in a list, or excused here with the reason (29 Dec 2026: nine such scans were in no list)
+SCANS = re.compile(r"""\b(?:ROOT|REPO|HERE|R)\b[^\n;]{0,60}\.(?:r?glob|iterdir)\(|glob\.i?glob\((?:os\.path\.join\()?(?:str\()?(?:ROOT|root|REPO)\b|'ls-files'""")
+EXCUSED = {'test_affected.py': 'this file', 'test_cloud_checks.py': 'its own scratch repo', 'test_machinery_ship.py': 'its own scratch repo',
+           'test_money_messages.py': 'only the names of the top folders', 'test_push_fast.py': 'the words of a program it breaks on purpose', 'test_stall.py': 'its own scratch repo', 'test_topic_yes.py': 'its own scratch repo'}
+scans = {f.name for f in (ROOT / 'tests').glob('test_*.py') if SCANS.search(f.read_text())}
+loose = sorted(scans - named - set(EXCUSED))
+check('every test that lists a folder of the repo is in a hand list or excused by name', not loose, loose)
+check('the scan finds the known ones, and no excuse is out of date', {'test_clock_use.py', 'test_machinery_deps.py', 'test_no_external_fonts.py', 'test_docs_quotes.py'} <= scans and not set(EXCUSED) - scans, (sorted(set(EXCUSED) - scans), sorted(scans)))
 gone = sorted(h for h in affected.HUBS if h != 'scripts/affected.py' and not (ROOT / h).is_file())
 check('every hub named exists', not gone, gone)
 
