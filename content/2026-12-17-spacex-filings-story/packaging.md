@@ -19,9 +19,9 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 ## 2. Title candidates (title.py, 28 Dec 2026, scored alone)
 | # | Candidate | Score | Notes |
 |---|---|---|---|
-| B | SpaceX Spent $19.6 Billion in 3 Months. Who Pays? | 98 (100 with its thumbnail) | c71, spoken in the first sentence. "Spent" is money spent on building, not every cost. The film ends by answering "who pays" (p57) |
+| B | Who Really Pays for Elon Musk's SpaceX? | 94 | the film's main question, answered at the end (p57). Chosen 28 Dec 2026 after the compliance review; no number, so nothing can be read onto the thumbnail |
 | A | How SpaceX Makes Money in 2026 | 100 | the search phrase; answered in chapters 3 to 5 |
-| spare 1 | Who Really Pays for Elon Musk's SpaceX? | 94 | the film's main question; no number |
+| spare 1 | SpaceX Spent $19.6 Billion in 3 Months. Who Pays? | 98 | c71. Not beside "MUSK'S AI BILL": the pair read as a $19.6 billion AI bill; AI was $16.4 billion of it (84%, c70 to c72) |
 | spare 2 | SpaceX: 3 Failed Launches to a $63 Billion Backlog | 94 | c03 to c05, c83; both ends of the story |
 | spare 3 | SpaceX Builds $2.18 of AI for Every $1 of AI Sales | 94 | c73, our arithmetic, one quarter only, so it dates fastest |
 | not used | The SpaceX IPO Explained Like You're 5 | 100 | see below |

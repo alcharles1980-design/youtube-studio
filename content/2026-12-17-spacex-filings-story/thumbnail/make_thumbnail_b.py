@@ -1,4 +1,4 @@
-"""Thumbnail B, the test, for title B ("SpaceX Spent $19.6 Billion in 3 Months. Who Pays?"): the painted Musk (v5_musk4, approved style, used in p52.1)
+"""Thumbnail B, the test, for title B ("Who Really Pays for Elon Musk's SpaceX?"): the painted Musk (v5_musk4, approved style, used in p52.1)
 against rows of data-centre racks (v5r_p05_03, used in p05.2). Words: MUSK'S AI BILL. True to the film: "The biggest bill, though, is for AI"
 (p49) and "AI took most of the building money" (p44). usage: SPACEX_V5_PICS=<backgrounds> python3 make_thumbnail_b.py"""
 from thumb_common import *

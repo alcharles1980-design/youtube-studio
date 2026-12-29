@@ -2,7 +2,7 @@
 
 Draft of 28 Dec 2026 for v5 (script draft 5d). Pair 1 leads because Albert said "I like masks profit engine" (28 Dec 2026 03:35 ET); that is a preference, not an approval. The first full cut was made and sent to him on 28 Dec 2026 (22:06 ET).
 
-File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 15:37, 384 MB, final check 28 Dec 2026: 0 faults)
+File: renders/full-v5-upload-1080p.mp4 on Hugging Face (media.json; sha256 starts b67b0126d81f) (1920x1080, 30 fps, 15:37, 384 MB, final check 28 Dec 2026: 0 faults)
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
 Altered or synthetic content label (YouTube Studio): **Yes**. Tick YouTube's "altered or synthetic content" box: this video has realistic AI-generated scenes or clips.
 Why: Yes: the film shows many realistic AI-made scenes of places and events (for example smoke rising from a Pacific atoll after a rocket failure) that are not real footage, and AI-made painted portraits of real people (Elon Musk, Gwynne Shotwell); the narrator is a synthetic voice. channel/POLICY.md 'AI labels' (disclosure when altered or synthetic content looks realistic) and RULES R18i. The paintings and the voice alone might not need it; the realistic scenes do, and in doubt we disclose.
@@ -12,14 +12,14 @@ Category: Education. Audience: not made for kids. Paid promotion: none.
 - Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE), after his words above. His approval of the package is still to come.
 - If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
 - Chapter times: checked 28 Dec 2026 against the voice timings of the finished film; all nine are within a second.
-- Dated facts read again on upload day against their sources: 75 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results). After new results, "in 2026" in title A and "3 months" in title B must be looked at again.
+- Dated facts read again on upload day against their sources: 75 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results). After new results, "in 2026" in title A must be looked at again.
 - Voice statement: "The narration is a synthetic (AI-made) voice." Do not write "copies no real person" until Albert has answered `channel/RIGHTS.md` question 1.
 - Rights rows: rows 17 and 18 of `channel/RIGHTS.md` (painted portraits of living people; the picture model Z-Image-Turbo) are proposals of 28 Dec 2026, awaiting Albert.
 
 ## Title
 A: How SpaceX Makes Money in 2026
-B (for the title test): SpaceX Spent $19.6 Billion in 3 Months. Who Pays?
-Spares: Who Really Pays for Elon Musk's SpaceX? | SpaceX: 3 Failed Launches to a $63 Billion Backlog | SpaceX Builds $2.18 of AI for Every $1 of AI Sales
+B (for the title test): Who Really Pays for Elon Musk's SpaceX?
+Spares: SpaceX: 3 Failed Launches to a $63 Billion Backlog | SpaceX Builds $2.18 of AI for Every $1 of AI Sales
 
 ## Description (copy everything between the lines)
 ---
@@ -52,6 +52,8 @@ Sources
 - Louisiana Economic Development, August 2026 (the planned spaceport)
 - Apollo Global Management annual report (what the firm is)
 
+SpaceX also reported net income of $4.4 billion for the third quarter of 2026, helped by interest, other income and a tax benefit; the video uses operating profit to compare the three businesses.
+
 Our own arithmetic, from the filings' figures: the shares of sales, growth rates, the gap between cash coming in and building, and building per dollar of sales. Where we give our reading, the video says so.
 
 Photo and map credits
@@ -80,7 +82,7 @@ spacex, elon musk, starlink, how does spacex make money, how spacex makes money,
 ## A/B test plan (YouTube Studio > the video > Title or Thumbnail > A/B Testing; desktop; Advanced features needed)
 Test "Title and thumbnail" with these pairs (metadata.json `ab_test`). Start when the video goes public; log the result in packaging.md.
 - Pair 1, the lead, goes up first: title A + thumbnail A "MUSK'S PROFIT ENGINE". The search: how it earns, with the dish as the answer.
-- Pair 2, the test: title B + thumbnail B "MUSK'S AI BILL". The surprise: how much, and what for.
+- Pair 2, the test: title B + thumbnail B "MUSK'S AI BILL". The question the film answers, beside its biggest bill. (28 Dec 2026: the "$19.6 billion" title was dropped from this pair: beside "MUSK'S AI BILL" it read as a $19.6 billion AI bill; AI was $16.4 billion of it.)
 
 ## Upload-day facts for v5 (written by hand)
 The generated block below was corrected on 28 Dec 2026 and now agrees with this list.
