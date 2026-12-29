@@ -17,6 +17,7 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 **Fetching a page (added 14 Dec 2026, setup review; memory/MEMORY.md, 14 Dec 2026):** WebFetch stalls a sub-agent here, so this card has no WebFetch. Fetch a page with `curl -sL <url>` through the shell (SEC pages: add `-A` with the `sec_user_agent` value in `data/sources.yaml`); WebSearch stays.
 **Before you hand off:** `prevideo.py` ran with no "NO DATA"; top 1-2 rival videos studied and at least 2 of their gaps named; 10 title candidates linted (`title.py`, 85+); the angle says what only we add.
 **Done when:** the approval packet for topic, title A and angle (ENGINE.md section 4) is in your handoff note, ready for the main chat to ask Albert with `python3 scripts/approve.py ask` (corrected 17 Dec 2026: the agent no longer writes "(asked <date>)" itself).
+(24 Dec 2026, ops/topic-yes) When his topic message is on record for the video (`approve.py topic-message`), the topic box is recorded from it with `approve.py record-topic`: no ask, but the packet is still written, and it goes to him for information.
 **Hand off to:** source-researcher (after Albert's yes), with a handoff note in the video's `handoff/` folder (the format is in `channel/TEAM.md`).
 **Checked by:** Albert (approval 1).
 **Your numbers:** share of proposals Albert accepts first time; views of the finished video against our others (scoreboard).

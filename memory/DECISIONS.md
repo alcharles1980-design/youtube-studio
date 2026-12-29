@@ -207,3 +207,5 @@
 
 ## Albert, 28 Dec 2026 23:23 and 23:31 ET: SpaceX v5 is "very good"; v6 fixes the joins, tells the founder's story, drops the repeated label
 - 28 Dec 2026: v5's look, pace, text and voice stay the reference. New: V18 (no scrap of voice), P31 (whole objects), P32 (one illustration line at the end), R27 (the founder's own words and turning points in every company story). Lessons 228 to 232. His words: memory/CORRECTIONS.md.
+- 2026-12-23 21:30 ET (Albert, chat; his words): "yes, you can work on that provision for the first version." (to: should his topic message, a company name plus content type or objective, count as the go-ahead all the way to the first version, with the outline sent to him for information only; recorded per video with scripts/approve.py record)
+- 2026-12-23 23:21 ET (Albert, chat, as passed to the builder by the main chat; his words): "YES is the answer" (to: "When you give a topic, should work run straight through to the first full version without stopping for your approval of the opening?")

@@ -68,6 +68,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 
 ## First 30 seconds: the opening test (RULES R2; done straight after gate 4, before the body pictures and voice: PRODUCTION_PROCESS Phase 2b, status.md section 4b)
 - [ ] `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS, the contact sheet looked at and the piece listened to, BEFORE Albert sees it; his yes on the opening comes before any body work
+  (Dated line, 24 Dec 2026 ET, ops/topic-yes: for a video with his topic message on record, that yes is the message, recorded by `approve.py record-topic`; he is sent the opening for information. `channel/ENGINE.md` section 4.)
 - [ ] Not too fast either: a picture carrying a number or comparison holds ~2.5 s+ (P27, Albert 14 Dec 2026)
   (P27 -> a picture with a number or comparison holds about 2.5 s or more (opening_check); our reading, not his number)
 - [ ] `pipeline/qa/pace_check.py opening-test.mp4 --opening` PASS: 25+ visible changes a minute, no 4 s stretch without one; a fast montage that captivates (P26, Albert 14 Dec 2026)
