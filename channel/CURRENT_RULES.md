@@ -25,7 +25,7 @@ Rules: 372. Left out on purpose: 11. Could not place: 8.
 - **R8** Clean structure and ending -> RU:R8 +1
 - **R14** Every company story covers how it makes ... -> RU:R14 +3
 - **R27** A company story is told through its ... -> RU:R27 +2
-- **PL93** A period word drifted: chapter 5 said ... [ai_tells] -> PL:PL93 +1
+- **PL93** A period word drifted: chapter 5 said ... [no check] -> PL:PL93 +1
 - Long videos 12-16 minutes (or the blueprint's range) ... (later: this page says 12-16, channel/CONTENT_GUIDE.md says 11-17; no ...) -> CL:[Body]
 - Every box in the structure checklist at the ... -> CL:[Structure]
 

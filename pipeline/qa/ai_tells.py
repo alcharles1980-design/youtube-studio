@@ -92,8 +92,8 @@ print(f"  distinct first words: {len(set(firsts)) / max(1, len(firsts)):.2f}  [f
 long_p = [(len(p.split()), p) for p in paras if len(p.split()) > 120]      # 28 Dec 2026: a paragraph of 169 words stopped the reviewer (INBOX i581)
 print(f"  spoken paragraphs over 120 words: {len(long_p)}  [flag: split it, or give the listener a rest]")
 for n_, p_ in long_p: print(f"    {n_} words: {p_[:80]}")
-# 29 Dec 2026 (INBOX i082, i193, i202; PILOT_LESSONS 93): two lists to read by ear, per section, never a verdict
-print("\nPERIOD SWITCH (the period changes between figures of one section: is each one named? PL93)")
+# 29 Dec 2026 (INBOX i082, i193, i202): two lists to read by ear, per section, never a verdict
+print("\nPERIOD SWITCH (the period changes between figures of one section: is each one named?)")
 PERIOD = [("a quarter", r"\b(quarter|three months)\b(?!\s+of\s+the\s+way)"), ("nine months", r"\b(nine months|first three quarters)\b"), ("a year", r"\b(full year|whole year|all of 20\d\d|in the year to)\b")]
 sections = [[x for l in sec_.splitlines() if l.startswith("[") for x in re.split(r"(?<=[.?!])\s+", re.sub(r"\[[^\]]*\]", "", l).strip()) if x] for sec_ in re.split(r"(?m)^## ", _body)]
 for ss in sections:
