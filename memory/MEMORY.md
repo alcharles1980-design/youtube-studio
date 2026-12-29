@@ -115,6 +115,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-28 · Judge a title and its thumbnail as one sentence: a dollar figure beside a different subject misleads (P104). _(video/spacex-v5-build, unknown)_
 - 2026-12-28 · A transcript can hide a stray sound: the word times put the first word on it. Listen-back must measure the sound itself, not only the words. _(ops/lessons-dec31, unknown)_
 - 2026-12-28 · Only the reviewer turns FIX FIRST into PASS: save the report as given, then ask for a second look. _(ops/lessons-dec31, unknown)_
+- 2026-12-29 · A new PILOT_LESSONS row needs its row in evals/INBOX.md (ids.py claim INBOX); run tests/test_lessons_inbox.py before the push. _(ops/lessons-dec31, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
