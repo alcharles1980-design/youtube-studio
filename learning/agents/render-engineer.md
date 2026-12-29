@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i315 NEW -> Seven review rounds on the cloud orchestrator each found a new double charge; patching... -> no check yet
 - i400 NEW -> A full test run once wrote 600 MB per 30 s of temp files... -> no check yet
 - i495 NEW -> GitHub's secret scan runs gitleaks' default rule generic-api-key, which the local hooks do not... -> no check yet
-- i612 NEW -> NEW: an art-director plan should give each full-frame graphic the seconds its parts need... -> no check yet
 - i621 PL232 -> No room for the end screen: a check that a film holds its last... -> no check yet
 - i032 PL70 -> check: test:tests/test_pipeline_render_guard.py
-- ... and 57 more caught by a check: `evals/INBOX.md`
+- i033 PL71, P20 -> check: test:tests/test_pipeline_plan_holds.py
+- ... and 56 more caught by a check: `evals/INBOX.md`

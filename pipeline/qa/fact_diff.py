@@ -78,7 +78,7 @@ def index(lines):
 
 
 def sources(md):
-    s = md.split('\n## Sources', 1)
+    s = md.split('\n## Changes')[0].split('\n## Sources', 1)      # a change log quotes old words on purpose (INBOX i105)
     return [l for l in s[1].splitlines() if l.strip()] if len(s) > 1 else []
 
 
@@ -202,6 +202,7 @@ def selftest():
     if [f for f, _ in ok('- Hook: said as "It sold less than it ever had" (c1)\n')] != ['It sold less than it ever had']: bad.append('a said-as quote the script does not say was not flagged')
     if not ok('- Hook: now "Huang spoke for the whole company" (c1)\n'): bad.append('"now" intro not flagged')
     if ok('- Hook: the 10-K says "which it sold less than it ever had before" (c1)\n'): bad.append('a filing quote with no spoken intro was flagged')
+    if ok('- Hook: narration\n\n## Changes\n- said as "It sold less than it ever had"\n'): bad.append('an old wording in the change log was flagged as a stale Sources note')
     if ok('- Hook: said as "It sold" (c1)\n'): bad.append('a fragment under 4 words was flagged')
     if ok('- Hook: said as "It sold more ... Huang spoke for the company" (c1)\n'): bad.append('an ellipsis fragment with both pieces spoken was flagged')
     if ok('- Hook: said as "It sold more than it ever had before" and not "sold nothing at all today" (c1)\n'): bad.append('a later quote with no intro was flagged')

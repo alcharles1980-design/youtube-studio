@@ -13,7 +13,7 @@ Pictures are made with Z-Image-Turbo (Apache-2.0) on a100-large in N parallel jo
 with their depth maps (Depth Anything V2 Small, Apache-2.0) in visuals/depth/<id>.png (same job; see depth_motion.py). It appends the model, licence and cost to visuals/jobs.yaml and sessions/costs.csv
 (an ESTIMATE row before each job, the ACTUAL row after). Refuses above the run limit ($3, imagery_targets.json spend.max_run_usd) by worst case.
 Launch, run record, money guard and off switch: pipeline/paidjob.py."""
-import contextlib, hashlib, json, pathlib, shutil, sys
+import contextlib, hashlib, json, pathlib, re, shutil, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.path.insert(0, str(ROOT / 'pipeline'))
 import imagery_plan as ip
@@ -28,6 +28,7 @@ GUARD = " No people. Nothing drawn with lettering or numbers. Rockets, if any: s
 # A video from v5 on brings its own style (Albert, 27 Dec 2026: realistic, not cartoony): visuals/imagery.json {"version": "v5", "style": "...", "portrait_style": "..."}.
 LETTERING = " No text, no letters, no words, no signs, no logos."      # asked for in every own-style prompt, whatever the style string says
 NOBODY = " No people."
+ROCKETS = " Rockets, if any: smooth plain cylinders, no windows, no fins unless stated."      # own style: only for a note that asks for a rocket (PROBLEMS P82, INBOX i606: naming rockets drew them)
 
 
 def style_of(video):
@@ -59,7 +60,8 @@ def prompt(it, own=None):
     portrait = it.get('portrait') is True
     if portrait and 'portrait_style' not in own: raise SystemExit('REFUSED: a picture note says portrait: true and visuals/imagery.json has no portrait_style. Nothing was launched.')
     people = portrait or it.get('people') is True
-    return f"{own['portrait_style' if portrait else 'style']} {it['note'].strip()}{LETTERING}{'' if people else NOBODY}{GUARD.replace(NOBODY, '')}"
+    guard = GUARD.replace(NOBODY, '') if re.search(r'\b(rocket|booster|launcher|falcon|starship)', it['note'], re.I) else GUARD.replace(NOBODY, '').replace(ROCKETS, '')
+    return f"{own['portrait_style' if portrait else 'style']} {it['note'].strip()}{LETTERING}{'' if people else NOBODY}{guard}"
 
 
 def seed(i): return int(hashlib.md5(i.encode()).hexdigest()[:6], 16)

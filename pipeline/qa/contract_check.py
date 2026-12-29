@@ -249,6 +249,37 @@ def check_claims(v, spoken, add, stage='script'):
 FIRST_CLAIM = re.compile(r"\b(for the first time|first full year|the first (?:year|quarter|time)|a record|record (?:high|low|year|sales|revenue)|never before|the largest|the biggest|all[- ]time high)\b", re.I)
 
 
+def check_claim_words(v, spoken, add):
+    """29 Dec 2026: a dropped limit, sales called cash, a sum told as its parts, a span counted from another year (claim_words.py). WARN: a list to read."""
+    import claim_words, quote_ground
+    try: got = claim_words.look(quote_ground.rows_of(v), [t for _, _, t in spoken])
+    except Exception as e: add('WARN', f'CLAIM-WORDS could not run: {type(e).__name__}: {str(e)[:100]}'); return
+    if got: add('WARN', f'CLAIM-WORDS: {len(got)} spoken claim(s) to read beside their row (a fine one gets scope_ok: "<why>" in its row):')
+    for l in got[:20]: add('WARN', '   ' + l)
+
+
+def check_sources_rows(v, spoken, raw, add):
+    """29 Dec 2026 (INBOX i204, i590): a Sources section that names ledger ids names EVERY row the script speaks, on the line that quotes its words.
+    A section that names no ids (the first pilot) is not judged; FAIL for videos dated 2026-12-21 or later, WARN before (quote_ground.strict)."""
+    import quote_ground
+    part = raw.split('\n## Sources', 1)[-1].split('\n## Changes')[0] if '\n## Sources' in raw else ''
+    def ids(t):      # "c34-c50" and "c34 to c50" name every row between them too; "c71 - c76" is one of our own sums, not a range
+        out = set(re.findall(r'\bc\d+\b', t))
+        for x, y in re.findall(r'\bc(\d+)(?:-|\u2013|\s+to\s+)c(\d+)\b', t): out |= {f'c{k:0{len(x)}d}' for k in range(int(x), min(int(y), int(x) + 500) + 1)}
+        return out
+    if not ids(part): return
+    paras = [norm(t) for _, _, t in spoken]; lines = [(norm(l), ids(l)) for l in part.splitlines() if l.strip()]; bad = []; n = 0
+    for c in quote_ground.rows_of(v):
+        for s in c.get('says') or []:
+            w = norm(str(s)); cid = str(c.get('id'))
+            if not w or not any(w in p for p in paras): continue
+            n += 1; there = [i for t, i in lines if w in t]
+            if cid not in ids(part): bad.append(f'{cid} is spoken ("{str(s)[:60]}") and named nowhere in Sources')
+            elif there and not any(cid in i for i in there): bad.append(f'the Sources line that quotes "{str(s)[:60]}" does not name its row {cid}')
+    for b in dict.fromkeys(bad): add('FAIL' if quote_ground.strict(v) else 'WARN', f'SOURCES-ROWS: {b}')
+    if n and not bad: add('PASS', f'SOURCES-ROWS: every ledger row the script speaks ({n} phrases) is named in its Sources section')
+
+
 def check_first_claims(v, spoken, add, stage):
     """N20 (video 2, 14 Dec 2026; INBOX i001): a "first / record / largest / never" sentence is true at ONE level the company reports (a full year) and can be false at
     another (one quarter was already ahead in 2020). A ledger row that backs such a sentence records the finer level that contradicts it in `first_contradicted_at:`
@@ -1287,7 +1318,7 @@ def main(folder, stage='render', as_json=False):
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add); check_r14(v, add)
+        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_claim_words(v, spoken, add); check_sources_rows(v, spoken, raw, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add); check_r14(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
         if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_scene_film(v, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
@@ -1302,13 +1333,37 @@ def main(folder, stage='render', as_json=False):
     return fails
 
 
+def with_says(folder, says, new_rows, stage, as_json):
+    """29 Dec 2026 (INBOX i079): the checks on a scratch copy whose ledger holds the scriptwriter's proposed says, so nobody edits claims.yaml to find out. -> the FAIL count."""
+    import shutil, tempfile, yaml
+    v = pathlib.Path(folder).resolve()
+    with tempfile.TemporaryDirectory() as d:
+        c = pathlib.Path(d) / v.name; c.mkdir()
+        for f in v.iterdir():
+            if f.name == 'research' and f.is_dir(): shutil.copytree(f, c / f.name)      # copied: quote_ground takes no saved file outside the video folder (about 3 MB)
+            elif f.name != 'claims.yaml': (c / f.name).symlink_to(f)      # read only: contract_check writes nothing
+        doc = yaml.safe_load((v / 'claims.yaml').read_text()) if (v / 'claims.yaml').exists() else {'scope': 'all'}
+        rows = doc['claims'] = (doc.get('claims') or []) + [dict(r) for r in new_rows]; have = {str(r.get('id')) for r in rows}
+        if set(says) - have: sys.exit(f'contract_check: --says names rows the ledger does not have: {", ".join(sorted(set(says) - have))}')
+        for r in rows: r.update({'says': says[str(r.get('id'))], 'used_in': ['script' if says[str(r.get('id'))] else 'outline']} if str(r.get('id')) in says else {})
+        (c / 'claims.yaml').write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True))
+        print(f'(proposed says for {len(says)} row(s); claims.yaml is unchanged)', file=sys.stderr)
+        return main(c, stage, as_json)
+
+
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(description='Contract checks between stages (see the top of this file).', epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('folder'); ap.add_argument('--stage', choices=['script', 'voice', 'render', 'upload'], default='render'); ap.add_argument('--json', action='store_true'); ap.add_argument('--lines', default='', help='check THIS lines file instead of voice/lines.json (the file about to be voiced)')
+    ap.add_argument('--says', default='', help='try a PROPOSED says file (says: {c01: [words], ...}, optional new_rows: [...]) on a scratch copy; claims.yaml is not touched')
     o = ap.parse_args()
     if o.lines:
         if not pathlib.Path(o.lines).is_file(): sys.exit(f'contract_check: --lines {o.lines} is not a file')
         LINES_FILE = o.lines
+    if o.says:
+        import yaml
+        try: d = yaml.safe_load(pathlib.Path(o.says).read_text()); got = d['says'] if isinstance(d, dict) and 'says' in d else d; assert isinstance(got, dict) and all(isinstance(x, list) for x in got.values())
+        except (OSError, yaml.YAMLError, AssertionError, UnicodeDecodeError) as e: sys.exit(f'contract_check: --says {o.says} is not a list of "cNN: [words]" ({type(e).__name__})')
+        sys.exit(1 if with_says(o.folder, got, d.get('new_rows') or [], o.stage, o.json) else 0)
     if not (pathlib.Path(o.folder) / 'script.md').exists(): sys.exit(f'contract_check: no script.md in {o.folder}')
     sys.exit(1 if main(o.folder, o.stage, o.json) else 0)

@@ -61,6 +61,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 ## Opening test, render and the cut Albert sees (gates 9-10d)
 - [ ] 45-second opening test (`render_video.py VIDEO WORK --opening`); Albert approves.
   (Correction, 14 Dec 2026 (setup review): this opening test is not here in time. It runs straight after gate 4, before the lines, pictures and voice of the body above; see the stage order at the top of this page. Its checks: `python3 scripts/pre_albert.py content/<folder> --opening <file>`, then Albert's yes recorded with `scripts/approve.py record` (usage at the top of `content/_template/status.md`).)
+  (Dated line, 24 Dec 2026 ET, ops/topic-yes: for a video with his topic message on record, his yes on the opening is that message, recorded by `approve.py record-topic` after the opening's checks and fresh review; he is sent the opening for information and body work does not wait for a reply. See `channel/ENGINE.md` section 4.)
 - [ ] `render_video.py VIDEO WORK --chunks` (the final-file check runs at the end).
 - [ ] `final_check.py`: 0 CRITICAL, 0 HIGH. Its holds should match the seam check's; if one is new, find out why.
 - [ ] `qa_report.py` with the final check and both listen-backs: 0 CRITICAL, 0 HIGH. Answer every MEDIUM in `status.md`.

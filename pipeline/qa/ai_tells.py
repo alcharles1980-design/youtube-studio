@@ -89,6 +89,9 @@ print(f"  longest flat run (neighbours within 3 words): {best}  [flag >= 5]")
 print(f"  spoken sentences over 25 words: {sum(l > 25 for l in L)}  [ear rule: one breath; keep few]")
 firsts = [s.split()[0].lower().strip('",') for s in sents if s.split()]
 print(f"  distinct first words: {len(set(firsts)) / max(1, len(firsts)):.2f}  [flag < 0.6 when > 15 sentences]")
+long_p = [(len(p.split()), p) for p in paras if len(p.split()) > 120]      # 28 Dec 2026: a paragraph of 169 words stopped the reviewer (INBOX i581)
+print(f"  spoken paragraphs over 120 words: {len(long_p)}  [flag: split it, or give the listener a rest]")
+for n_, p_ in long_p: print(f"    {n_} words: {p_[:80]}")
 print("\nSELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)")
 qa = []   # a question answered by the narrator in the same paragraph (13 Dec: the 5-word limit missed long answers)
 for p_ in paras:

@@ -90,6 +90,12 @@ def refused(e):
     return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 401, 402, 403, 422, 429)      # 429: turned away by the rate limit
 
 
+def no_credit(e):
+    """'' or the plain words for HTTP 402: the prepaid balance of the Hugging Face account is used up (28 Dec 2026: a gate said only UNPROVEN, an hour before a film; problem P102)"""
+    if getattr(getattr(e, 'response', None), 'status_code', 0) != 402: return ''
+    return ' NO CREDIT: the Hugging Face balance is used up. Every cloud job is refused until Albert adds funds (huggingface.co, Billing): ask him now, trying again does not help.'
+
+
 def off_reason():
     """None when paid jobs may be launched, else why not. Fails closed: only "paid_jobs": "on" in ops/engine.json switches them on; the environment can only switch them off."""
     env = os.environ.get('YS_PAID_JOBS', '')
@@ -411,7 +417,7 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         try: j = create(tag, {'ys_run': tag, 'ys_key': key, 'video': video[:50], 'stage': kind})
         except Exception as e:
             if not refused(e): print(f'the reply to the launch was lost ({type(e).__name__}): run the same command again, it adopts the job if one was made'); raise      # the mark stays
-            never_launched(rec, 'the hub refused the job at creation'); raise Stop(f'the hub refused to create the job ({type(e).__name__}: {str(e)[:200]}); no job exists and $0 was charged.')
+            never_launched(rec, 'the hub refused the job at creation'); raise Stop(f'the hub refused to create the job ({type(e).__name__}: {str(e)[:200]}); no job exists and $0 was charged.' + no_credit(e))
         rec.update(job_id=j.id, stage='SCHEDULING', launching=None); save(rec)
         return dict(rec, adopted=False)
 

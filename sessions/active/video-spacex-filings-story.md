@@ -16,7 +16,7 @@ Status: blocked
 - [not asked yet; raised 28 Dec 2026] (spacex-v5-pictures) Watch SpaceX v6 (phone copy sent 29 Dec 2026 about 04:07 ET, 17:17). Do you accept the film and its pictures as you saw them, or what should change? Does the story now feel like the NVIDIA one? Some automatic checks still fail because they were built for the old drawn style; your eye decides. Also say yes or no to the two younger paintings of Musk (at 1:17 and 3:18) and to the rights notes for painted portraits and for the picture maker (channel/RIGHTS.md rows 17 and 18). -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]
-- (+87 more: ops/asks.yaml)
+- (+89 more: ops/asks.yaml)
 
 ## STOP brakes (python3 scripts/engine.py check)
 - 2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (media.json previews/full-v5-phone-720p.mp4 (a full render); media.json previews/full-v6-phone-720p.mp4 (a full render)) but th...

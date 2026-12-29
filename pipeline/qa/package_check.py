@@ -61,6 +61,13 @@ def main(v, length=None):
         nwords = len(words.split())
         if not 2 <= nwords <= 4: bad = bad | {f'{nwords} words (2-4)'}
         add('FAIL' if bad else 'PASS', f'thumbnail {label} "{words}" shown with {paired.replace("_", " ")} "{ptitle}": ' + (', '.join(sorted(bad)) if bad else 'no repeat beyond the name, 2-4 words'))
+    # what each A/B pair says when read as one line: on 28 Dec 2026 "$19.6 billion" in a title beside MUSK'S AI BILL read as the AI bill, which was $16.4 billion (P104)
+    for k, pp in pairs.items():
+        t = m.get(pp['title'], ''); w = m.get(pp['thumbnail'] + '_text', '').replace(' / ', ' ').replace('|', ' ')
+        if not t or not w: continue
+        mt, mw = (set(re.findall(r'[$€£]\s?\d[\d,.]*', x)) for x in (t, w))
+        lone = 'title' if mt - mw else 'thumbnail' if mw - mt else ''
+        add('WARN' if lone else 'PASS', f'{k} read as one line: "{w}" + "{t}"' + (f'. The money figure of the {lone} is not in the other half: would a viewer take it for the amount of what the other half names?' if lone else ''))
     if m.get('title_b'):
         tb = lint(m['title_b'], '')
         if tb: add('PASS' if tb.get('score', 0) >= 85 else 'WARN', f"title B score {tb.get('score')}/100")
