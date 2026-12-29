@@ -345,7 +345,7 @@ scenes:
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5r_p05_03.jpg
-    from_words: Starlink brought in
+    from_words: 'more than a third'
     seconds: 4.7
     text:
       type: small chart
@@ -510,10 +510,10 @@ scenes:
   pictures:
   - file: visuals/backgrounds/v5p_p07_20.jpg
     from_words: Before any NASA
-    seconds: 2.2
+    seconds: 4.6
     text:
       type: key phrase
-      words: Private money, before NASA
+      words: 'Private money, some of it Musk''s own'
       arrives_on: private money
       at_about_s: 98.8
       place: lower band, full width
@@ -545,26 +545,6 @@ scenes:
       - name: '?'
         when: ''
         state: empty
-  - file: visuals/backgrounds/v5p_p07_03.jpg
-    from_words: private money, some
-    seconds: 2.4
-    text:
-      type: key phrase
-      words: Some of it Musk's own
-      arrives_on: Musk's own
-      at_about_s: 100.5
-      place: left third
-    credit: ILLUSTRATION
-    layout: document
-    graphic:
-      title: Rep. Dana Rohrabacher, US Congress hearing, 24 July 2003
-      lines:
-      - text: '"Mr. Musk has invested considerable amounts'
-        claim: c202
-        'on': some of it Musk's own
-      - text: of his money into a space venture."
-        claim: c202
-        'on': Musk's own
   link_to_next: 'from the money raised to the rocket it paid for: cut to the atoll'
 - paragraph: 7
   scene: p07.2
@@ -712,7 +692,7 @@ scenes:
         when: ''
         state: empty
   - file: visuals/archive/nasa_iss052e000436.jpg
-    from_words: with SpaceX worth
+    from_words: 'worth 278'
     seconds: 2.7
     text:
       type: figure
@@ -1062,7 +1042,7 @@ scenes:
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p14_portrait.jpg
-    from_words: By his own
+    from_words: 'Musk had put'
     seconds: 6.9
     text:
       type: figure
@@ -1274,7 +1254,7 @@ scenes:
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p17_office.jpg
-    from_words: He just
+    from_words: '"I love you'
     seconds: 3.5
     text:
       type: quote
@@ -1298,7 +1278,7 @@ scenes:
   source_line: NASA SP-2014-617 (2014), chapters 5 and 6.
   pictures:
   - file: visuals/archive/nasa_iss068e025336.jpg
-    from_words: Unlike the milestone
+    from_words: 'milestone payments,'
     seconds: 4.6
     text:
       type: key phrase
@@ -1651,7 +1631,7 @@ scenes:
   source_line: SpaceX 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/backgrounds/v5w_p22a.jpg
-    from_words: Starting in 2019,
+    from_words: '2019, SpaceX'
     seconds: 5.0
     text:
       type: date
@@ -2340,7 +2320,7 @@ scenes:
       place: bottom left
     credit: 'Photo: NASA, December 2022'
     layout: photo
-  - file: visuals/backgrounds/v5p_p33_01.jpg
+  - file: visuals/backgrounds/v6_p05_01.jpg
     from_words: SpaceX's sales grew
     seconds: 4.3
     text:
@@ -2901,7 +2881,7 @@ scenes:
   source_line: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.
   pictures:
   - file: visuals/backgrounds/v5_p51_01.jpg
-    from_words: Some of that
+    from_words: 'that cleared'
     seconds: 4.5
     text:
       type: label
@@ -3059,7 +3039,7 @@ scenes:
         claim: c140, c192
         'on': reasons
   - file: visuals/backgrounds/v6_p39_01.jpg
-    from_words: It had started
+    from_words: 'had started'
     seconds: 3.3
     text:
       type: label
@@ -3073,7 +3053,7 @@ scenes:
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p39_04.jpg
-    from_words: to customers such
+    from_words: 'customers such'
     seconds: 3.0
     text:
       type: name
@@ -4575,7 +4555,7 @@ scenes:
         'on': '35'
         colour: orange
   - file: visuals/archive/nasa_ksc_2012_2939.jpg
-    from_words: quarter of 2026,
+    from_words: '2026, from'
     seconds: 2.6
     text:
       type: figure
