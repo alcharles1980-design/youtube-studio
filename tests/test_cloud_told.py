@@ -176,6 +176,14 @@ def test_the_pictures_come_down_from_a_dataset():
     code, out = W.run(cc, 'pictures', 'content/2026-01-01-case'); expect(set(got) == {('Greattests/youtube-studio-media', 'dataset')} and code == 0, f'{code} {got} {out}')
 
 
+def test_an_older_picture_is_never_left_as_this_runs():
+    """INBOX i544 (28 Dec 2026): when the hub cannot be asked, the library's snapshot_download answers with the local folder as it is; the folder is emptied first, so nothing old can stand in"""
+    h = W.reset(); W.run(cc, 'pictures', 'content/2026-01-01-case'); j = h.jobs[0]; d = f"checks/{W.sha}/{j['spec']['check']}"; h.files[f'{d}/pack/a.md'] = b'new'
+    h.finish(j, change=lambda r: r.update(pack=['pack/a.md'])); old = cc.ROOT / 'WORK/cloud_checks' / d / 'pack/a.md'; old.parent.mkdir(parents=True, exist_ok=True); old.write_text('old')
+    m = sys.modules['huggingface_hub']; m.snapshot_download = lambda repo, local_dir=None, **k: local_dir
+    W.run(cc, 'pictures', 'content/2026-01-01-case'); expect(not old.exists(), 'a picture of an older run is still in the folder, as if this run had sent it')
+
+
 # ---------- the lists ----------
 def test_the_steps_a_pictures_check_must_report():
     for gone in ('pictures_pack', 'note_screen', 'ocr_check', 'note_match'):

@@ -121,7 +121,7 @@ def test_another_job_s_first_look_is_not_picked_up():
 
 
 def test_an_old_local_copy_is_not_accepted_when_the_hub_cannot_be_asked():
-    L = Looks(); old = L.work / 'first_look/.dl/tail/K'; old.mkdir(parents=True); shutil.copy(L.f / 'first.json', old / 'first.json')
+    L = Looks(); old = L.work / 'first_look/.dl/tail/K'; old.mkdir(parents=True); [shutil.copy(f, old / f.name) for f in L.f.iterdir() if f.is_file()]      # a whole older first look: with first.json alone this passed with the guard off (INBOX i514)
 
     def keeps_the_old_one(repo, path, repo_type=None, local_dir=None):
         d = pathlib.Path(local_dir) / path

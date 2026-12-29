@@ -122,3 +122,4 @@ Albert watched full video v2 and had no more notes (17 Dec 2026, 02:18 ET); thes
 - **Albert's note times are video times** (PILOT_LESSONS 81): `voice/sentences.json` body rows start again at 0 (voice time, about the hook's
   length behind the video). `python3 pipeline/qa/at_time.py content/<video> 2:46 3:03` names the sentence playing at each video time.
 Tests: `tests/test_pipeline_close_listen.py`, `tests/test_pipeline_retake.py`, `tests/test_pipeline_at_time.py`.
+V18 -> no scrap of voice at a take's ends; measure the sound before joining (no check)

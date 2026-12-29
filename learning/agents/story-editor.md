@@ -3,3 +3,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i073 NEW -> but here none existed, and nothing flagged it before this stage. Evidence: `brief.md` and... -> no check yet
 - i074 NEW -> but no growth thread a viewer could follow. -> no check yet
 - i076 F1 -> NEW. The card's "Before you hand off" could add "every chapter time = its... -> no check yet
+- i619 PL230 -> The founder does not speak: a check that a company story has dated founder... -> no check yet

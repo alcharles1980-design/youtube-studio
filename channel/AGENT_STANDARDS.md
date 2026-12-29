@@ -42,6 +42,7 @@ Other pages point here and say nothing of their own. A page that puts the openin
 
 ## 3. Albert's corrections that keep coming back (newest first)
 - P29, P30 -> relevant, punchy pictures with tied text: see RULES R1 (no check)
+- V18, P31, P32, R27 -> clean joins, whole objects, one end label, the founder speaks (no check)
 - 17 Dec 2026, full video v2 (chat, 02:18 ET): his words are in PILOT_LESSONS 78 -> PL78-81 (contract_check, test_pipeline_close_listen, test_pipeline_retake)
 - 17 Dec 2026, full video v1 (chat, 00:38 ET): his nine notes in full: `memory/CORRECTIONS.md` -> V14, PL76, PL77 (contract_check)
 - 14 Dec 2026, opening v3: his words in `memory/CORRECTIONS.md` and `channel/SCRIPT_FLAWS.md` -> P27 (opening_check)

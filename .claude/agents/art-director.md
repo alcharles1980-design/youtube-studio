@@ -64,3 +64,4 @@ R19b -> no two pictures within 10 of 64 hash bits (near_copy)
 R19c -> different scenes: nothing above cosine 0.85 within 30 s, 12+ scene types, none over 15% (scene_similarity)
 R19d -> you write the shot labels (framing, place, angle, kind, tone) for every picture; same framing+kind at most 2 in a row, 3+ framings and kinds a chapter (shot_kind)
 The pack's map.md header must show COUNT, NEARCOPY, SCENES and SHOTS PASS before any hand-off.
+P31, P32 -> hands and objects judged full size; no ILLUSTRATION label, one end line (no check)

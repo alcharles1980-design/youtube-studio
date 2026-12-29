@@ -85,4 +85,12 @@ r = ff.analyse(white_panel(2)); lvl, why = ff.verdict(r); big = [p for p in r['p
 expect(lvl == 'FAIL' and big and big[0][4] >= ff.FAIL_PANEL_BARE and any('paper panel' in w for w in why), f'half-empty white panel: {lvl} {why} {r["panels"]}')
 r = ff.analyse(white_panel(10)); lvl, why = ff.verdict(r)
 expect(not any('paper panel' in w for w in why), f'full white panel must not be flagged: {why} {r["panels"]}')
+# i236: a body still after the narration ends shows the end card: not judged here; the same bare frame a second earlier, or in the hook, is
+import json, tempfile
+with tempfile.TemporaryDirectory() as d:
+    v = pathlib.Path(d) / 'v'; pk = pathlib.Path(d) / 'pack'; (v / 'voice').mkdir(parents=True)
+    (v / 'voice/sentences.json').write_text(json.dumps([dict(t0=0, dur=9.0)]))
+    for part in ('hook', 'body'): (pk / 'stills' / part).mkdir(parents=True)
+    grid_page(dark=True)[0].save(pk / 'stills/body/still_12.0.jpg'); grid_page(dark=True)[0].save(pk / 'stills/body/still_8.0.jpg'); grid_page(dark=True)[0].save(pk / 'stills/hook/still_12.0.jpg')
+    nf, nw, n, out = ff.run(v, pk); expect((nf, n) == (2, 2), f'the end card alone is left out: {nf} FAIL of {n} stills: {out}')
 print('\n'.join(fails) if fails else 'frame_fill test: all good'); sys.exit(1 if fails else 0)
