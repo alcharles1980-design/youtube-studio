@@ -155,7 +155,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 113 -> scenes and families counted: generic <=25%, one scene <=3x (variety_check)
 - [ ] PILOT_LESSONS 114 -> no scene before its year, no plan shown as done (scene_events)
 - [ ] PILOT_LESSONS 115 -> the pack copy holds every visuals data file (test_pack_copy)
-- [ ] R16 -> every financial number followed by what it means and why it matters (no check)
+- [ ] R16 -> every financial number followed by what it means and why it matters (ai_tells lists it, the reader judges)
 - [ ] R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (frame_fill)
 - [ ] M19 -> every chapter opens with a line bridging from the last (final_check); P20, P21 -> clean cut at each seam, last second ends on something new (contract_check)
 - [ ] F26, M16, M17 -> lists read aloud joined; one name per company; actions given to who does them (no check)
