@@ -396,6 +396,7 @@ for j, i in enumerate(use):
         add.append(head)
     has_kick = any(kicker(SEC[x['p']]) for x in shots if x['sc'] is sc and x['chapter'])
     lay = GRAPH.get('layout', {}).get(stem, {})
+    if lay.get('tr'): shot['tr'] = lay['tr']
     if lay.get('text'): pic = dict(pic, text=dict(pic['text'], place=lay['text']))
     if lay.get('shift'):
         for x_ in [shot]: x_['pad'] = 1; x_['ty'] = lay['shift']
@@ -483,7 +484,7 @@ if TAIL:          # every overlay leaves just after the last word, then the fram
     gone = VOICE_TOTAL + LINGER
     for o in (o for b in BEATS for o in b['add']):
         if o.get('t1', 0) > gone: o['t1'] = round(gone, 3)
-    if ENDING.get('line'): BEATS[-1]['add'].append(dict(k='src', left=True, size=30, t=esc(ENDING['line']), t0=round(gone, 3), t1=round(TOTAL + 1.0, 3)))    # past the end: no fade-out on the last frame
+    if ENDING.get('line'): BEATS[-1]['add'].append(dict(k='src', left=True, size=36, t=esc(ENDING['line']), t0=round(gone, 3), t1=round(TOTAL + 1.0, 3)))    # past the end: no fade-out on the last frame
 
 if UNSPOKEN: sys.exit('V5 BUILD FAIL: a label whose own noun is not spoken while its picture shows: ' + '; '.join(UNSPOKEN))
 bare = title_only(BUILDUP)
