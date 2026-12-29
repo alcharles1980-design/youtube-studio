@@ -113,6 +113,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-29 · run bash scripts/ship.sh --preflight-fast before asking for the review: a missing line in tests/optional_imports.txt cost a round after the pass _(ops/listen-cloud-dec29, unknown)_
 - 2026-12-29 · a test that scans all code is in no changed file's name: the chooser must list it, and a test now keeps that list whole _(ops/listen-cloud-dec29, unknown)_
 - 2026-12-29 · any request that carries a token: refuse redirects; any new refusal before a launch: take in the jobs already out first _(ops/balance-dec29, unknown)_
+- 2026-12-29 · state.py fill should name the work in the next step, not the generic engine command _(ops/followups-dec29, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
