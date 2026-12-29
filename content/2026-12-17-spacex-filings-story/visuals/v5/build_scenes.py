@@ -223,7 +223,7 @@ def text_el(shot, pic):
     return dict(k='tag', t=esc(words), size=size, c=col, **e)
 
 def graphic(spec, place, has_kick):
-    g = dict(spec); g.pop('on', None)
+    g = dict(spec); g.pop('on', None); g.pop('ons', None)
     mode_ = g['mode']
     size = {'bars': (680, 430), 'share': (740, 340), 'line': (1240, 250), 'sum': (820, 230)}[mode_]
     w, h = g.pop('w', size[0]), g.pop('h', size[1])
@@ -416,7 +416,12 @@ for j, i in enumerate(use):
         if g.get('on'): gat, _ = find(s['p'], g['on'], max(0, s['k'] - 3))
         gat = (gat - T0) if gat is not None else t + 0.5
         ge['t0'] = round(max(gat, t + 0.3), 3); ge['t1'] = round(end - 0.02, 3)
-        hold_panel(ge); add.append(ge)
+        if g.get('ons'):                                                  # bars that come one by one, each with its word
+            ds = [round(max(0.0, word_at(s, w) - T0 - EARLY - ge['t0']), 3) for w in g['ons']]
+            ge['items'] = [list(it) + [d] for it, d in zip(ge['items'], ds)]
+            WHOLE.append((key, ge['mode'], round(end - ge['t0'] - ds[-1] - 0.5, 2), HOLD))
+        else: hold_panel(ge)
+        add.append(ge)
     if not pic.get('credit'): sys.exit(f'V5 BUILD FAIL: {key} has no credit')
     if not (isfull and pic['credit'].startswith('Photo: NASA')): add.append(dict(k='src', cr=1, t=esc(pic['credit']), top=True, t0=round(t + 0.2, 3), t1=round(end - 0.02, 3)))
     bottom_right = pic['text']['place'] in ('bottom right', 'lower band, full width')

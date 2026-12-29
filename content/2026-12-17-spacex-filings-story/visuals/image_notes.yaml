@@ -1663,3 +1663,64 @@ images:
     note: "at night above the glowing city lights of Earth: a flat rectangular dark grey metal slab as thin as a tabletop, with only ONE long narrow blue solar array attached to its right edge and stretching far out to the right like a long flag, the left edge completely bare, lit by warm sunrise light."
     w: 1920
     h: 1088
+  v5w_p40a:
+    p: 40
+    note: one single satellite with a small gold foil box body and two straight flat blue solar panel wings, alone against deep black space, the curved bright blue edge of the Earth across the bottom of the frame, crisp sunlight.
+    w: 1920
+    h: 1088
+  v5w_p08b:
+    p: 8
+    note: aerial view of a tiny flat tropical coral island with a small concrete launch pad and one small slim plain white rocket standing upright on it, palm trees, turquoise reef and dark blue ocean, bright morning light.
+    w: 1920
+    h: 1088
+  v5w_p49a:
+    p: 49
+    note: a very long wide data hall seen from a high walkway, many parallel rows of tall black server racks with small green and white lights reaching to the far wall, bright clean overhead cable trays.
+    w: 1920
+    h: 1088
+  v5w_p13a:
+    p: 13
+    note: close view of only the top of a small slim plain white rocket climbing, its pointed nose cone aimed up to the upper right, the body leaving the frame at the lower left, high above the curved blue Earth, black sky above.
+    w: 1920
+    h: 1088
+  v5w_p14a:
+    p: 14
+    note: one small slim plain white rocket with a pointed nose climbing steeply into the sky, a long bright orange flame from its single engine at the bottom, thin white smoke trail below, deep blue sky fading to black, curved Earth horizon.
+    w: 1920
+    h: 1088
+  v5w_p22a:
+    p: 22
+    note: inside a bright clean room, a neat tall stack of many thin flat dark grey rectangular panels strapped together, sitting on top of a round metal rocket upper stage adapter, one technician in a white suit and hood seen from behind beside it.
+    w: 1920
+    h: 1088
+    people: true
+  v5w_p23a:
+    p: 23
+    note: wide view in orbit of many identical small satellites spread out into the distance, each a flat rectangular dark grey metal slab as thin as a tabletop, with only ONE long narrow blue solar array attached to its right edge and stretching far out to the right like a long flag, the left edge completely bare, the blue curved Earth below, black sky.
+    w: 1920
+    h: 1088
+  v5w_p37a:
+    p: 37
+    note: a tidy wooden office desk seen from above with a fountain pen, a pair of reading glasses, a cup of black coffee and a closed dark leather folder, warm window light.
+    w: 1920
+    h: 1088
+  v5w_p07b:
+    p: 7
+    note: "close view of a tall heavy wooden door standing slightly ajar, warm golden light coming from the private room behind it, a polished brass handle, a red velvet rope on a brass post in front."
+    w: 1920
+    h: 1088
+  v5w_p49d:
+    p: 49
+    note: "long rows of new black computer servers stacked on wooden pallets and wrapped in clear plastic film inside a huge bright warehouse, seen at an angle, a blue pallet jack in the foreground."
+    w: 1920
+    h: 1088
+  v5w_p47f:
+    p: 47
+    note: "looking straight down from orbit: one satellite made of a small boxy silver body with a flat dark grey slate panel on its left side and one long blue solar array on its right side, seen from directly above, a brown and orange desert with river lines filling the whole frame behind it, no sky."
+    w: 1920
+    h: 1088
+  v5w_p47h:
+    p: 47
+    note: "close low-angle view from below in orbit of one satellite made of a small boxy silver body with a flat dark grey slate panel on its left side and one long blue solar array on its right side, against deep black space with many stars, only a thin sliver of the Earth in one corner."
+    w: 1920
+    h: 1088

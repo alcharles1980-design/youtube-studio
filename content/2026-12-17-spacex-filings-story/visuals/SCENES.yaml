@@ -195,7 +195,7 @@ scenes:
       - 0.55
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/archive/nasa_ksc_20230720_ph_kls01_0275.jpg
+  - file: visuals/archive/nasa_jsc2002e23113.jpg
     from_words: from NASA and
     seconds: 2.7
     text:
@@ -204,7 +204,7 @@ scenes:
       arrives_on: FAA
       at_about_s: 25.7
       place: bottom right
-    credit: 'Photo: NASA, July 2023'
+    credit: 'Photo: NASA, June 2002'
     layout: photo
   - file: visuals/backgrounds/v5t_p02.jpg
     from_words: regulator, let us
@@ -555,7 +555,7 @@ scenes:
       place: top right
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v5p_p07_01.jpg
+  - file: visuals/backgrounds/v5w_p07b.jpg
     from_words: that it was
     seconds: 5.3
     text:
@@ -578,12 +578,12 @@ scenes:
   dur: 8.8
   source_line: FAA, 2Q 2006 launch report.
   pictures:
-  - file: visuals/backgrounds/v5p_p08_20.jpg
+  - file: visuals/backgrounds/v5w_p08b.jpg
     from_words: Its first rocket
     seconds: 2.5
     text:
       type: label
-      words: Falcon 1
+      words: 'Falcon 1 flew from Kwajalein Atoll'
       arrives_on: Falcon 1
       at_about_s: 91.0
       place: bottom right
@@ -680,7 +680,7 @@ scenes:
   dur: 5.8
   source_line: NASA SP-2014-617 (2014), chapters 3 and 5.
   pictures:
-  - file: visuals/archive/nasa_ksc_2012_2517.jpg
+  - file: visuals/archive/nasa_iss061e093054.jpg
     from_words: This was meant
     seconds: 3.6
     text:
@@ -689,7 +689,7 @@ scenes:
       arrives_on: commercial
       at_about_s: 107.6
       place: right third
-    credit: 'Photo: NASA, April 2012'
+    credit: 'Photo: NASA, December 2019'
     layout: photo
   - file: visuals/archive/nasa_iss067e266393.jpg
     from_words: way of carrying
@@ -921,7 +921,7 @@ scenes:
   dur: 10.5
   source_line: FAA reports, 2006, 2007 and 2008.
   pictures:
-  - file: visuals/backgrounds/v5_p13_02.jpg
+  - file: visuals/backgrounds/v5w_p13a.jpg
     from_words: Meanwhile the rockets
     seconds: 5.5
     text:
@@ -963,7 +963,7 @@ scenes:
   dur: 4.7
   source_line: NASA SP-2014-617 (2014); FAA 2008 Year in Review.
   pictures:
-  - file: visuals/backgrounds/v5_p15_02.jpg
+  - file: visuals/backgrounds/v5w_p14a.jpg
     from_words: Then came the
     seconds: 2.8
     text:
@@ -1025,7 +1025,7 @@ scenes:
   dur: 8.1
   source_line: NASA SP-2014-617 (2014), chapter 6.
   pictures:
-  - file: visuals/archive/nasa_ksc_2012_2509.jpg
+  - file: visuals/archive/nasa_ksc_20190309_ph_ilw01_0179.jpg
     from_words: Reaching orbit once
     seconds: 5.0
     text:
@@ -1034,7 +1034,7 @@ scenes:
       arrives_on: Regular work
       at_about_s: 184.9
       place: top right
-    credit: 'Photo: NASA, April 2012'
+    credit: 'Photo: NASA, March 2019'
     layout: photo
   - file: visuals/archive/nasa_ksc_2009_5726.jpg
     from_words: and only a
@@ -1211,7 +1211,7 @@ scenes:
   dur: 8.4
   source_line: NASA SP-2014-617 (2014); SpaceX 424B4 (11 Jun 2026).
   pictures:
-  - file: visuals/archive/nasa_iss065e155930.jpg
+  - file: visuals/archive/nasa_iss059e043274.jpg
     from_words: Dragon, by SpaceX's
     seconds: 3.5
     text:
@@ -1220,7 +1220,7 @@ scenes:
       arrives_on: first commercial spacecraft
       at_about_s: 221.3
       place: top right
-    credit: 'Photo: NASA, July 2021'
+    credit: 'Photo: NASA, May 2019'
     layout: photo
   - file: visuals/archive/nasa_iss059e043268.jpg
     from_words: spacecraft to deliver
@@ -1377,7 +1377,7 @@ scenes:
       place: bottom left
     credit: 'Photo: NASA, an earlier Falcon 9 launch, April 2018'
     layout: photo
-  - file: visuals/backgrounds/v5t_p47a.jpg
+  - file: visuals/backgrounds/v5w_p22a.jpg
     from_words: Starting in 2019,
     seconds: 5.7
     text:
@@ -1433,7 +1433,7 @@ scenes:
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/backgrounds/v5_p22_01.jpg
+  - file: visuals/backgrounds/v5w_p23a.jpg
     from_words: it had the
     seconds: 4.3
     text:
@@ -1622,7 +1622,7 @@ scenes:
         value: 11.4
         shown: $11.4bn
         claim: c29
-        'on': '11.4'
+        'on': '2023'
         colour: yellow
   link_to_next: sales to what was left as profit
 - paragraph: 26
@@ -2167,7 +2167,7 @@ scenes:
     seconds: 2.7
     text:
       type: label
-      words: The AI business
+      words: 'Chips for the AI business'
       arrives_on: AI business
       at_about_s: 424.4
       place: bottom right
@@ -2453,7 +2453,7 @@ scenes:
   dur: 9.3
   source_line: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.
   pictures:
-  - file: visuals/backgrounds/v5_p35_04.jpg
+  - file: visuals/backgrounds/v5w_p37a.jpg
     from_words: Eleven days after
     seconds: 2.8
     text:
@@ -2463,7 +2463,20 @@ scenes:
       at_about_s: 463.6
       place: bottom right
     credit: ILLUSTRATION
-    layout: photo
+    layout: timeline
+    graphic:
+      title: AFTER THE SHARE SALE
+      points:
+      - when: 15 June
+        what: sale closes
+        claim: c37
+        'on': share sale
+        state: 'on'
+      - when: 26 June
+        what: bonds sold
+        claim: c45
+        'on': back for more
+        state: empty
   - file: visuals/backgrounds/v5p_p37_01.jpg
     from_words: SpaceX was back
     seconds: 3.1
@@ -2926,19 +2939,19 @@ scenes:
       - big: -$4.5bn
         small: rockets and AI together, our sum
         claim: c60, c61
-        'on': losses
+        'on': rockets and AI
         colour: red
       - big: $705m
         small: operating profit
         claim: c66
-        'on': put together
+        'on': 705 million
         colour: yellow
-  - file: visuals/backgrounds/v5u_p47.jpg
+  - file: visuals/backgrounds/v5w_p40a.jpg
     from_words: Only Starlink was
     seconds: 3.3
     text:
       type: key phrase
-      words: Paying its own running costs
+      words: 'Only Starlink paid its own running costs'
       arrives_on: running costs
       at_about_s: 555.0
       place: bottom left
@@ -3261,7 +3274,7 @@ scenes:
     seconds: 2.5
     text:
       type: figure
-      words: 'Rockets: about 91 cents per $1 sold'
+      words: 'Rockets: about 91 cents built per $1 of sales'
       arrives_on: 91 cents
       at_about_s: 624.5
       place: top right
@@ -3272,7 +3285,7 @@ scenes:
     seconds: 2.5
     text:
       type: figure
-      words: 'Starlink: about 29 cents per $1 sold'
+      words: 'Starlink: about 29 cents built per $1 of sales'
       arrives_on: 29 cents
       at_about_s: 627.1
       place: bottom right
@@ -3338,13 +3351,13 @@ scenes:
         value: 13.7
         shown: $13.7bn
         claim: c99
-        'on': year earlier
+        'on': first nine months
         colour: cyan
       - label: '2026'
         value: 27.1
         shown: $27.1bn
         claim: c98
-        'on': 27.1 billion
+        'on': almost doubled
         colour: yellow
   - file: visuals/backgrounds/v5p_p45_02.jpg
     from_words: Spending on building
@@ -3387,7 +3400,7 @@ scenes:
     seconds: 4.0
     text:
       type: name
-      words: Backlog
+      words: 'SpaceX calls it backlog'
       arrives_on: backlog
       at_about_s: 646.1
       place: top right
@@ -3404,7 +3417,7 @@ scenes:
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
-  - file: visuals/archive/nasa_ksc_20250118_ph_anv01_0083.jpg
+  - file: visuals/archive/nasa_ksc_20240523_ph_ilw01_0285.jpg
     from_words: already paid, but
     seconds: 2.3
     text:
@@ -3413,7 +3426,7 @@ scenes:
       arrives_on: done yet
       at_about_s: 651.6
       place: left third
-    credit: 'Photo: NASA, January 2025'
+    credit: 'Photo: NASA, May 2024'
     layout: photo
   link_to_next: how big it grew
 - paragraph: 46
@@ -3537,7 +3550,7 @@ scenes:
       place: bottom left
     credit: 'Photo: NASA, November 2024'
     layout: photo
-  - file: visuals/backgrounds/v5t_p47b.jpg
+  - file: visuals/backgrounds/v5w_p47f.jpg
     from_words: carrying 26 Starlink
     seconds: 3.7
     text:
@@ -3557,7 +3570,7 @@ scenes:
   dur: 4.7
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026).
   pictures:
-  - file: visuals/backgrounds/v5u_p22.jpg
+  - file: visuals/backgrounds/v5w_p47h.jpg
     from_words: SpaceX says it
     seconds: 2.4
     text:
@@ -3593,7 +3606,7 @@ scenes:
     seconds: 3.8
     text:
       type: key phrase
-      words: 'Planned: thousands of flights a year'
+      words: 'Louisiana plan: thousands of flights a year'
       arrives_on: Thousands of flights
       at_about_s: 684.4
       place: top right
@@ -3709,7 +3722,7 @@ scenes:
   dur: 6.1
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
-  - file: visuals/backgrounds/v5_p49_01.jpg
+  - file: visuals/backgrounds/v5w_p49a.jpg
     from_words: SpaceX's computing capacity
     seconds: 3.4
     text:
@@ -3740,12 +3753,12 @@ scenes:
   dur: 14.4
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
-  - file: visuals/backgrounds/v5p_p49_01.jpg
+  - file: visuals/backgrounds/v5w_p49d.jpg
     from_words: An investment vehicle
     seconds: 4.7
     text:
       type: name
-      words: Investment vehicle linked to Apollo
+      words: 'Equipment buyer: linked to Apollo'
       arrives_on: Apollo
       at_about_s: 715.8
       place: top right
@@ -4004,7 +4017,7 @@ scenes:
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p51_02.jpg
-    from_words: A single customer
+    from_words: of the AI
     seconds: 7.0
     text:
       type: figure
@@ -4048,7 +4061,7 @@ scenes:
       lines:
       - text: '"Customer B"'
         claim: c152
-        'on': name it
+        'on': The filing
       - text: Not named
         claim: c152
         'on': guess
@@ -4619,7 +4632,7 @@ scenes:
       - n: ''
         text: Is the pile still shrinking?
         claim: c82
-        'on': pile is still shrinking
+        'on': announced
   link_to_next: 'the second: the lock-up'
 - paragraph: 59
   scene: p59.1
@@ -4748,10 +4761,10 @@ scenes:
         claim: c142
         'on': One will
         colour: yellow
-      - big: Mostly new shares
-        small: not cash
+      - big: Paid with new shares
+        small: mostly, not cash
         claim: c142
-        'on': new SpaceX shares
+        'on': rather than cash
         colour: yellow
   link_to_next: where every figure comes from
 - paragraph: 61
@@ -4781,7 +4794,7 @@ scenes:
         'on': dated source
       - n: 2
         text: Education only, not investment advice
-        'on': not investment advice
+        'on': This video
   - file: visuals/backgrounds/v5_p61_02.jpg
     from_words: Who do you
     seconds: 3.2

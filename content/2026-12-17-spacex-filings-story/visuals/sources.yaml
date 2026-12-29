@@ -13,6 +13,7 @@ items:
     feature). Must be captioned as 2018, a Falcon Heavy, not a 2026 launch
   file_url: http://images-assets.nasa.gov/image/KSC-20180206-PH_KLS02_0042/KSC-20180206-PH_KLS02_0042~large.jpg
   date_created: '2018-02-06'
+  words: rockets brought in about one dollar in every eight.
 - id: nasa_ksc_2010_5801
   url: https://images.nasa.gov/details/KSC-2010-5801
   title: KSC-2010-5801
@@ -27,6 +28,7 @@ items:
     no logos. Caption as the December 2010 demo flight
   file_url: http://images-assets.nasa.gov/image/KSC-2010-5801/KSC-2010-5801~large.jpg
   date_created: '2010-12-08'
+  words: From then on, NASA's money would help
 - id: nasa_iss047e050792
   url: https://images.nasa.gov/details/iss047e050792
   title: SPX-8 Dragon Approach and Retreat Monitoring
@@ -40,6 +42,7 @@ items:
     10 Apr 2016, about to be grappled; no people; caption as a 2016 cargo flight
   file_url: http://images-assets.nasa.gov/image/iss047e050792/iss047e050792~large.jpg
   date_created: '2016-04-10'
+  words: worth 1.6 billion dollars for 12 cargo flights
 - id: nasa_iss028e007274
   url: https://images.nasa.gov/details/iss028e007274
   title: Earth Observation
@@ -53,6 +56,7 @@ items:
     is not a near copy of iss072e159172
   file_url: http://images-assets.nasa.gov/image/iss028e007274/iss028e007274~large.jpg
   date_created: '2011-06-11'
+  words: According to the FAA, it was the first successful orbital flight
 - id: nasa_iss062e082060
   url: https://images.nasa.gov/details/iss062e082060
   title: iss062e082060
@@ -65,6 +69,7 @@ items:
   looked: Night lights of Seoul from the station, 2020
   file_url: http://images-assets.nasa.gov/image/iss062e082060/iss062e082060~large.jpg
   date_created: '2020-03-05'
+  words: After that came the millions of people paying for Starlink.
 - id: nasa_iss070e062746
   url: https://images.nasa.gov/details/iss070e062746
   title: iss070e062746
@@ -77,6 +82,7 @@ items:
   looked: City lights of North America with airglow, 2024
   file_url: http://images-assets.nasa.gov/image/iss070e062746/iss070e062746~large.jpg
   date_created: '2024-01-10'
+  words: of what the world sent to orbit that year.
 - id: nasa_ksc_20230314_ph_kno07_0013
   url: https://images.nasa.gov/details/KSC-20230314-PH-KNO07_0013
   title: NASA/SpaceX CRS-27 Liftoff
@@ -90,6 +96,7 @@ items:
     no logo visible
   file_url: http://images-assets.nasa.gov/image/KSC-20230314-PH-KNO07_0013/KSC-20230314-PH-KNO07_0013~large.jpg
   date_created: '2023-03-14'
+  words: all that building now costs more than the cash the business itself produces.
 - id: v5g_p08_map
   url: https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2
   title: Natural Earth 1:50m land and 1:10m reefs and islands, drawn by visuals/v5/maps.py
@@ -148,6 +155,7 @@ items:
     painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ20260829_admin_0003/NHQ20260829_admin_0003~large.jpg
   date_created: '2026-08-29'
+  words: In the three months to September 2026,
 - id: nasa_nhq202608300017
   url: https://images.nasa.gov/details/NHQ202608300017
   title: Nancy Grace Roman Space Telescope Launch
@@ -162,6 +170,7 @@ items:
     painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202608300017/NHQ202608300017~large.jpg
   date_created: '2026-08-30'
+  words: Of the sales in those three months, the
 - id: nasa_iss052e000436
   url: https://images.nasa.gov/details/iss052e000436
   title: SpaceX-11 Dragon capture for docking
@@ -176,6 +185,7 @@ items:
     on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss052e000436/iss052e000436~large.jpg
   date_created: '2017-06-05'
+  words: with SpaceX worth 278 million dollars.
 - id: nasa_iss059e051334
   url: https://images.nasa.gov/details/iss059e051334
   title: iss059e051334
@@ -189,6 +199,7 @@ items:
     as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss059e051334/iss059e051334~large.jpg
   date_created: '2019-05-06'
+  words: to the space station, using Dragon, the company's capsule.
 - id: nasa_iss074e0723944
   url: https://images.nasa.gov/details/iss074e0723944
   title: A SpaceX Dragon cargo spacecraft departs from the International Space Station
@@ -203,6 +214,7 @@ items:
     any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss074e0723944/iss074e0723944~large.jpg
   date_created: '2026-06-16'
+  words: We added up what each business made or lost from its day-to-day running over the first nine months of 2026.
 - id: nasa_ksc_20180402_ph_awg07_0013
   url: https://images.nasa.gov/details/KSC-20180402-PH_AWG07_0013
   title: SpaceX CRS-14 Liftoff
@@ -217,6 +229,7 @@ items:
     vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20180402-PH_AWG07_0013/KSC-20180402-PH_AWG07_0013~large.jpg
   date_created: '2018-04-02'
+  words: so it depended on flying again and again.
 - id: nasa_iss056e075963
   url: https://images.nasa.gov/details/iss056e075963
   title: iss056e075963
@@ -230,6 +243,7 @@ items:
     as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss056e075963/iss056e075963~large.jpg
   date_created: '2018-07-03'
+  words: As long as the rockets worked, that meant steady income.
 - id: nasa_iss059e043268
   url: https://images.nasa.gov/details/iss059e043268
   title: iss059e043268
@@ -243,6 +257,7 @@ items:
     as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss059e043268/iss059e043268~large.jpg
   date_created: '2019-05-06'
+  words: spacecraft to deliver cargo to the
 - id: nasa_ksc_20190725_ph_csh01_0021
   url: https://images.nasa.gov/details/KSC-20190725-PH_CSH01_0021
   title: Live Coverage of SpaceX CRS-18 Launch to the International Space
@@ -257,6 +272,7 @@ items:
     lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20190725-PH_CSH01_0021/KSC-20190725-PH_CSH01_0021~large.jpg
   date_created: '2019-07-25'
+  words: That profit alone was more than the rocket business
 - id: nasa_ksc_20190725_ph_kls01_0125
   url: https://images.nasa.gov/details/KSC-20190725-PH_KLS01_0125
   title: Live Coverage of SpaceX CRS-18 Launch to the International Space
@@ -271,6 +287,7 @@ items:
     lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20190725-PH_KLS01_0125/KSC-20190725-PH_KLS01_0125~large.jpg
   date_created: '2019-07-25'
+  words: A rocket that lands can be used again.
 - id: nasa_ksc_20240928_ph_kls03_0159
   url: https://images.nasa.gov/details/KSC-20240928-PH-KLS03_0159
   title: NASA's SpaceX Crew-9 Liftoff
@@ -285,6 +302,7 @@ items:
     real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20240928-PH-KLS03_0159/KSC-20240928-PH-KLS03_0159~large.jpg
   date_created: '2024-09-28'
+  words: and landed its first stage back on Earth.
 - id: nasa_ksc_20230521_ph_jbs01_0076
   url: https://images.nasa.gov/details/KSC-20230521-PH-JBS01_0076
   title: Axiom-2 Launch Show & Liftoff
@@ -299,6 +317,7 @@ items:
     real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20230521-PH-JBS01_0076/KSC-20230521-PH-JBS01_0076~large.jpg
   date_created: '2023-05-21'
+  words: which it says brought the cost of reaching space down sharply.
 - id: nasa_ksc_20190309_ph_ilw01_0019
   url: https://images.nasa.gov/details/KSC-20190309-PH_ILW01_0019
   title: SpaceX Demo-1 Crew Dragon Capsule Returns to Port Canaveral
@@ -313,6 +332,7 @@ items:
     lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20190309-PH_ILW01_0019/KSC-20190309-PH_ILW01_0019~large.jpg
   date_created: '2019-03-09'
+  words: Next came NASA, milestone by milestone and later delivery by delivery.
 - id: nasa_ksc_20210502_ph_jbp01_0001
   url: https://images.nasa.gov/details/KSC-20210502-PH-JBP01_0001
   title: SpaceX Crew-1 Splashdown Drone Imagery
@@ -327,6 +347,7 @@ items:
     on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20210502-PH-JBP01_0001/KSC-20210502-PH-JBP01_0001~large.jpg
   date_created: '2021-05-02'
+  words: space station and bring cargo back.
 - id: nasa_nhq202608300023
   url: https://images.nasa.gov/details/NHQ202608300023
   title: Nancy Grace Roman Space Telescope Launch
@@ -341,6 +362,7 @@ items:
     painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202608300023/NHQ202608300023~large.jpg
   date_created: '2026-08-30'
+  words: Not every number is going up, either. Launches fell to 35 in the third
 - id: nasa_ksc_20250115_ph_fmx01_0004
   url: https://images.nasa.gov/details/KSC-20250115-PH-FMX01_0004
   title: NASA's CLPS Firefly Blue Ghost Mission 1 Launch
@@ -355,6 +377,7 @@ items:
     what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20250115-PH-FMX01_0004/KSC-20250115-PH-FMX01_0004~large.jpg
   date_created: '2025-01-15'
+  words: It's easy to think of SpaceX as a rocket company.
 - id: nasa_ksc_20201206_ph_kls01_0004
   url: https://images.nasa.gov/details/KSC-20201206-PH-KLS01_0004
   title: 'SpaceX CRS-21 Live Launch Coverage '
@@ -369,6 +392,7 @@ items:
     on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20201206-PH-KLS01_0004/KSC-20201206-PH-KLS01_0004~large.jpg
   date_created: '2020-12-06'
+  words: And it wasn't a one-off. In the first nine months of 2026, sales almost doubled from a year earlier, to 27.1 billion dollars.
 - id: nasa_iss074e0719682
   url: https://images.nasa.gov/details/iss074e0719682
   title: A SpaceX Dragon cargo spacecraft backs away from the International Space
@@ -384,6 +408,7 @@ items:
     no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss074e0719682/iss074e0719682~large.jpg
   date_created: '2026-06-16'
+  words: SpaceX expects about two thirds of it to count as sales within a year.
 - id: nasa_iss072e220043
   url: https://images.nasa.gov/details/iss072e220043
   title: The launch of the SpaceX Starship 6 rocket seen from the space station
@@ -398,6 +423,7 @@ items:
     any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss072e220043/iss072e220043~large.jpg
   date_created: '2024-11-19'
+  words: for the first time in the third quarter of 2026,
 - id: nasa_ksc_20200515_ph_kls01_0122
   url: https://images.nasa.gov/details/KSC-20200515-PH-KLS01_0122
   title: SpaceX Demo-2 Crew Dragon Arrival at Pad 39A
@@ -412,6 +438,7 @@ items:
     painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20200515-PH-KLS01_0122/KSC-20200515-PH-KLS01_0122~large.jpg
   date_created: '2020-05-15'
+  words: Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months.
 - id: nasa_iss072e005655
   url: https://images.nasa.gov/details/iss072e005655
   title: The SpaceX Dragon Freedom approaches the International Space Station
@@ -426,6 +453,7 @@ items:
     lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss072e005655/iss072e005655~large.jpg
   date_created: '2024-09-29'
+  words: The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?
 - id: nasa_iss072e004110
   url: https://images.nasa.gov/details/iss072e004110
   title: The SpaceX Dragon Freedom approaches the International Space Station
@@ -440,6 +468,7 @@ items:
     lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/iss072e004110/iss072e004110~large.jpg
   date_created: '2024-09-29'
+  words: On our reading of the figures, that new money is paying the difference.
 - id: nasa_nhq202212160007
   url: https://images.nasa.gov/details/NHQ202212160007
   title: SWOT Launch
@@ -453,6 +482,7 @@ items:
     as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202212160007/NHQ202212160007~large.jpg
   date_created: '2022-12-16'
+  words: On that count, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025.
 - id: nasa_nhq202112090012
   url: https://images.nasa.gov/details/NHQ202112090012
   title: IXPE Launch
@@ -466,6 +496,7 @@ items:
     as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202112090012/NHQ202112090012~large.jpg
   date_created: '2021-12-09'
+  words: Where is that pile going? Can the business pay its own way yet?
 - id: nasa_nhq202212160005
   url: https://images.nasa.gov/details/NHQ202212160005
   title: SWOT Launch
@@ -479,6 +510,7 @@ items:
     as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ202212160005/NHQ202212160005~large.jpg
   date_created: '2022-12-16'
+  words: After that, he is free to sell some of them, though that money would go to him, not to SpaceX.
 - id: nasa_ksc_20190302_ph_awg05_0009
   url: https://images.nasa.gov/details/KSC-20190302-PH_AWG05_0009
   title: SpaceX Demo-1 Liftoff
@@ -493,6 +525,7 @@ items:
     vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20190302-PH_AWG05_0009/KSC-20190302-PH_AWG05_0009~large.jpg
   date_created: '2019-03-02'
+  words: SpaceX today runs three businesses, its rockets,
 - id: nasa_nhq201805220018
   url: https://images.nasa.gov/details/NHQ201805220018
   title: GRACE-FO Launch
@@ -506,6 +539,7 @@ items:
     as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ201805220018/NHQ201805220018~large.jpg
   date_created: '2018-05-22'
+  words: A launch is paid for once, but a subscription
 - id: nasa_nhq20260213_admin_0009
   url: https://images.nasa.gov/details/NHQ20260213_admin_0009
   title: Falcon 9 Landing Following NASA’s SpaceX Crew-12 Launch
@@ -520,6 +554,7 @@ items:
     is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/NHQ20260213_admin_0009/NHQ20260213_admin_0009~large.jpg
   date_created: '2026-02-13'
+  words: For the rockets it was about 91 cents,
 - id: nasa_ksc_20250118_ph_anv01_0083
   url: https://images.nasa.gov/details/KSC-20250118-PH-ANV01_0083
   title: PUNCH Satellites Arrival at Astrotech, VSFB
@@ -547,6 +582,7 @@ items:
     subject as titled, no portrait; any lettering is what is painted on the real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20250916-PH-KLS01_0122/KSC-20250916-PH-KLS01_0122~large.jpg
   date_created: '2025-09-16'
+  words: computing, then launch and satellites.
 - id: nasa_ksc_20250226_ph_kwc01_0001
   url: https://images.nasa.gov/details/KSC-20250226-PH-KWC01_0001
   title: SpaceX CLPS IM-2 Liftoff
@@ -561,6 +597,7 @@ items:
     real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20250226-PH-KWC01_0001/KSC-20250226-PH-KWC01_0001~large.jpg
   date_created: '2025-02-26'
+  words: It would carry on as a separate company.
 - id: nasa_ksc_20240625_ph_kaa01_0003
   url: https://images.nasa.gov/details/KSC-20240625-PH-KAA01_0003
   title: NASA's SpaceX GOES-U Liftoff
@@ -575,6 +612,7 @@ items:
     real vehicle'
   file_url: http://images-assets.nasa.gov/image/KSC-20240625-PH-KAA01_0003/KSC-20240625-PH-KAA01_0003~large.jpg
   date_created: '2024-06-25'
+  words: As of March 2026, one had been reflown 34 times.
 - id: nasa_ksc_20211002_ph_dnq01_0044
   url: https://images.nasa.gov/details/KSC-20211002-PH-DNQ01_0044
   title: DART Spacecraft Arrival
@@ -588,6 +626,7 @@ items:
     on the contact sheet: no portrait'
   file_url: http://images-assets.nasa.gov/image/KSC-20211002-PH-DNQ01_0044/KSC-20211002-PH-DNQ01_0044~large.jpg
   date_created: '2021-10-02'
+  words: But there is work lined up, which SpaceX calls its backlog.
 - id: nasa_ksc_2012_5656
   url: https://images.nasa.gov/details/KSC-2012-5656
   title: KSC-2012-5656
@@ -601,6 +640,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5656/KSC-2012-5656~large.jpg
   date_created: '2012-10-02'
+  words: SpaceX spent 19.6 billion dollars
 - id: nasa_ksc_20230720_ph_kls01_0275
   url: https://images.nasa.gov/details/KSC-20230720-PH-KLS01_0275
   title: Artemis II Launch Simulation
@@ -628,6 +668,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5661/KSC-2012-5661~large.jpg
   date_created: '2012-10-02'
+  words: pay for SpaceX's next rockets.
 - id: nasa_ksc_2012_5654
   url: https://images.nasa.gov/details/KSC-2012-5654
   title: KSC-2012-5654
@@ -641,6 +682,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5654/KSC-2012-5654~large.jpg
   date_created: '2012-10-02'
+  words: and some of them were proof that SpaceX could raise its own part of the cost.
 - id: nasa_ksc_2009_5726
   url: https://images.nasa.gov/details/KSC-2009-5726
   title: KSC-2009-5726
@@ -654,6 +696,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2009-5726/KSC-2009-5726~large.jpg
   date_created: '2009-10-23'
+  words: and only a few months later, NASA offered some.
 - id: nasa_ksc_2012_5665
   url: https://images.nasa.gov/details/KSC-2012-5665
   title: KSC-2012-5665
@@ -667,6 +710,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5665/KSC-2012-5665~large.jpg
   date_created: '2012-10-02'
+  words: The milestone money helped pay for the Falcon 9 rocket
 - id: nasa_ksc_2012_5657
   url: https://images.nasa.gov/details/KSC-2012-5657
   title: KSC-2012-5657
@@ -680,6 +724,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5657/KSC-2012-5657~large.jpg
   date_created: '2012-10-02'
+  words: and the Dragon capsule, and within a few years both were flying.
 - id: nasa_ksc_2012_2939
   url: https://images.nasa.gov/details/KSC-2012-2939
   title: KSC-2012-2939
@@ -693,6 +738,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-2939/KSC-2012-2939~large.jpg
   date_created: '2012-05-22'
+  words: quarter of 2026, from 44 a year earlier.
 - id: nasa_iss065e155930
   url: https://images.nasa.gov/details/iss065e155930
   title: iss065e155930
@@ -719,6 +765,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-2943/KSC-2012-2943~large.jpg
   date_created: '2012-05-22'
+  words: In December 2015, SpaceX did something
 - id: nasa_ksc_20240928_ph_kls03_0150
   url: https://images.nasa.gov/details/KSC-20240928-PH-KLS03_0150
   title: NASA's SpaceX Crew-9 Liftoff
@@ -733,6 +780,7 @@ items:
     thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20240928-PH-KLS03_0150/KSC-20240928-PH-KLS03_0150~large.jpg
   date_created: '2024-09-28'
+  words: it says many had deemed impossible. It launched a rocket to space
 - id: nasa_nhq202212130019
   url: https://images.nasa.gov/details/NHQ202212130019
   title: SWOT Rollout
@@ -746,6 +794,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/NHQ202212130019/NHQ202212130019~large.jpg
   date_created: '2022-12-13'
+  words: By 2017, SpaceX was routinely reusing Falcon 9's first stage,
 - id: nasa_ksc_20180418_ph_awg01_0015
   url: https://images.nasa.gov/details/KSC-20180418-PH_AWG01_0015
   title: SpaceX TESS Liftoff
@@ -759,6 +808,7 @@ items:
     no portrait; any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20180418-PH_AWG01_0015/KSC-20180418-PH_AWG01_0015~large.jpg
   date_created: '2018-04-18'
+  words: A rocket that can fly that often still needs something to carry.
 - id: nasa_ksc_20180402_ph_awg05_0022
   url: https://images.nasa.gov/details/KSC-20180402-PH_AWG05_0022
   title: SpaceX CRS-14 Liftoff
@@ -772,6 +822,7 @@ items:
     no portrait; any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20180402-PH_AWG05_0022/KSC-20180402-PH_AWG05_0022~large.jpg
   date_created: '2018-04-02'
+  words: brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest.
 - id: nasa_nhq202212130022
   url: https://images.nasa.gov/details/NHQ202212130022
   title: SWOT Rollout
@@ -785,6 +836,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/NHQ202212130022/NHQ202212130022~large.jpg
   date_created: '2022-12-13'
+  words: Yet the rocket business itself, launches and work on government space programmes,
 - id: nasa_acd25_0156_021
   url: https://images.nasa.gov/details/ACD25-0156-021
   title: NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames
@@ -799,6 +851,7 @@ items:
     signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/ACD25-0156-021/ACD25-0156-021~large.jpg
   date_created: '2025-07-31'
+  words: mission that brought in revenue.
 - id: nasa_ksc_2012_2935
   url: https://images.nasa.gov/details/KSC-2012-2935
   title: KSC-2012-2935
@@ -812,6 +865,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2012-2935/KSC-2012-2935~large.jpg
   date_created: '2012-05-22'
+  words: two, the rockets were the part losing money.
 - id: nasa_ksc_20210113_ph_jbs01_0201
   url: https://images.nasa.gov/details/KSC-20210113-PH-JBS01_0201
   title: Helicopter Photos and Aerials for CPD & SI
@@ -826,6 +880,7 @@ items:
     on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20210113-PH-JBS01_0201/KSC-20210113-PH-JBS01_0201~large.jpg
   date_created: '2021-01-13'
+  words: full of AI computers, rockets and launch
 - id: nasa_art002e009282
   url: https://images.nasa.gov/details/art002e009282
   title: Shadows Across Vavilov Crater
@@ -840,6 +895,7 @@ items:
     thing'
   file_url: http://images-assets.nasa.gov/image/art002e009282/art002e009282~large.jpg
   date_created: '2026-04-06'
+  words: One of the new orders is to land cargo
 - id: nasa_acd25_0156_026
   url: https://images.nasa.gov/details/ACD25-0156-026
   title: NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames
@@ -854,6 +910,7 @@ items:
     signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/ACD25-0156-026/ACD25-0156-026~large.jpg
   date_created: '2025-07-31'
+  words: on the Moon with Starship.
 - id: nasa_acd25_0156_012
   url: https://images.nasa.gov/details/ACD25-0156-012
   title: NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames
@@ -868,6 +925,7 @@ items:
     signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/ACD25-0156-012/ACD25-0156-012~large.jpg
   date_created: '2025-07-31'
+  words: first mission to bring in revenue.
 - id: nasa_iss068e025336
   url: https://images.nasa.gov/details/iss068e025336
   title: iss068e025336
@@ -881,6 +939,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/iss068e025336/iss068e025336~large.jpg
   date_created: '2022-11-27'
+  words: Unlike the milestone payments, this new money was for deliveries,
 - id: nasa_nhq202204070002
   url: https://images.nasa.gov/details/NHQ202204070002
   title: Axiom Mission 1 (Ax-1) Preflight
@@ -895,6 +954,7 @@ items:
     thing'
   file_url: http://images-assets.nasa.gov/image/NHQ202204070002/NHQ202204070002~large.jpg
   date_created: '2022-04-07'
+  words: that builds its own rockets. Of those
 - id: nasa_ksc_2012_2517
   url: https://images.nasa.gov/details/KSC-2012-2517
   title: KSC-2012-2517
@@ -922,6 +982,7 @@ items:
     on the real thing'
   file_url: http://images-assets.nasa.gov/image/iss067e266393/iss067e266393~large.jpg
   date_created: '2022-08-14'
+  words: way of carrying cargo into orbit.
 - id: nasa_ksc_2012_2509
   url: https://images.nasa.gov/details/KSC-2012-2509
   title: KSC-2012-2509
@@ -948,6 +1009,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-2011-3304/KSC-2011-3304~large.jpg
   date_created: '2011-04-27'
+  words: was about 10 billion dollars short.
 - id: nasa_nhq202212130018
   url: https://images.nasa.gov/details/NHQ202212130018
   title: SWOT Rollout
@@ -961,6 +1023,7 @@ items:
     any lettering is what is painted or signed on the real thing'
   file_url: http://images-assets.nasa.gov/image/NHQ202212130018/NHQ202212130018~large.jpg
   date_created: '2022-12-13'
+  words: At the end of 2025, that came to 28.4 billion dollars.
 - id: nasa_ksc_20230626_ph_fmx01_0087
   url: https://images.nasa.gov/details/KSC-20230626-PH-FMX01_0087
   title: Psyche Prelaunch Spacecraft Processing
@@ -975,3 +1038,76 @@ items:
     the real thing'
   file_url: http://images-assets.nasa.gov/image/KSC-20230626-PH-FMX01_0087/KSC-20230626-PH-FMX01_0087~large.jpg
   date_created: '2023-06-26'
+  words: Nine months later, it was 63 billion, and
+- id: nasa_jsc2002e23113
+  url: https://images.nasa.gov/details/jsc2002e23113
+  title: Mission Control Center White Flight Control Room views during launch of STS-111
+  author: Robert Markowitz
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Robert Markowitz'
+  date_fetched: '2026-12-28'
+  chapter: '2'
+  kind: photo
+  looked: 'Mission Control Center White Flight Control Room views during launch of STS-111;
+    looked on the contact sheet: the subject as titled, no portrait; any lettering is what is
+    painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/jsc2002e23113/jsc2002e23113~large.jpg
+  date_created: '2002-06-05'
+  words: from NASA and from the FAA, the US launch
+- id: nasa_iss061e093054
+  url: https://images.nasa.gov/details/iss061e093054
+  title: iss061e093054
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: '56'
+  kind: photo
+  looked: 'iss061e093054; looked on the contact sheet: the subject as titled, no portrait; any
+    lettering is what is painted or signed on the real thing'
+  file_url: http://images-assets.nasa.gov/image/iss061e093054/iss061e093054~large.jpg
+  date_created: '2019-12-20'
+  words: This was meant to help SpaceX develop a commercial
+- id: nasa_ksc_20190309_ph_ilw01_0179
+  url: https://images.nasa.gov/details/KSC-20190309-PH_ILW01_0179
+  title: SpaceX Demo-1 Crew Dragon Capsule Returns to Port Canaveral
+  author: NASA/Isaac Watson
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Isaac Watson'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 5: The third quarter of 2026'
+  kind: photo
+  looked: 'SpaceX Demo-1 Crew Dragon Capsule Returns to Port Canaveral; looked on the contact
+    sheet: SpaceX hardware or the subject as titled, no portrait; any lettering is what is painted
+    on the real vehicle'
+  file_url: http://images-assets.nasa.gov/image/KSC-20190309-PH_ILW01_0179/KSC-20190309-PH_ILW01_0179~large.jpg
+  date_created: '2019-03-10'
+  words: Reaching orbit once doesn't pay anyone's wages, though. Regular work does,
+- id: nasa_iss059e043274
+  url: https://images.nasa.gov/details/iss059e043274
+  title: iss059e043274
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 2: A customer, then a rocket that comes back'
+  kind: photo
+  looked: Dragon cargo craft held by the station robotic arm, station modules and the Earth
+    limb; no people. NASA caption dated 6 May 2019
+  file_url: http://images-assets.nasa.gov/image/iss059e043274/iss059e043274~large.jpg
+  date_created: '2019-05-06'
+  words: Dragon, by SpaceX's count, was the first commercial
+- id: nasa_ksc_20240523_ph_ilw01_0285
+  url: https://images.nasa.gov/details/KSC-20240523-PH-ILW01_0285
+  title: Europa Clipper Arrives in Florida
+  author: NASA/Isaac Watson
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Isaac Watson'
+  date_fetched: '2026-12-28'
+  chapter: 'Chapter 3: The dish pays'
+  kind: photo
+  looked: 'Europa Clipper Arrives in Florida; looked on the contact sheet: SpaceX hardware or
+    the subject as titled, no portrait; any lettering is what is painted on the real vehicle'
+  file_url: http://images-assets.nasa.gov/image/KSC-20240523-PH-ILW01_0285/KSC-20240523-PH-ILW01_0285~large.jpg
+  date_created: '2024-05-23'
+  words: already paid, but it isn't done yet.
