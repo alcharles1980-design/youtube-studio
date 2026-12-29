@@ -53,7 +53,7 @@ def main():
     a = cat(q(.02), hiss(.1), q(.04), voice(.6), q(.1))
     want('first word opens with S then a closure', kinds(C.find(a, SR, .08, .72)), [])
     # a final stop release after a closure is part of the last word
-    a = cat(q(.2), voice(.7), q(.08), hiss(.05, .03), q(.1))
+    a = cat(q(.2), voice(.7), q(.08), hiss(.05, .03) * np.exp(-np.arange(int(.05 * SR)) / (.012 * SR)).astype(np.float32), q(.1))     # a release dies away
     want('final stop release', kinds(C.find(a, SR, .21, .88)), [])
 
     # tail: a stray sound long after the last word; a sound that stops dead at its height; a take cut at full level
@@ -87,12 +87,17 @@ def main():
     want('scrap at a join', [(x['kind'], x['passage']) for x in f], [('head', 1)])
     if f and not start <= f[0]['film'] < start + .1: fails.append(f'join scrap: film time {f[0]["film"]}, take starts {start}')
 
+    # sentences.json as directed.py writes it: the body's times start again at 0
+    rows = [dict(passage=0, t0=0.0, dur=len(one) / SR + .3, say='one'), dict(passage=1, t0=0.0, dur=len(two) / SR, say='two')]
+    want('body times from 0', [round(x['film'] - start, 1) for x in C.check(both, SR, rows, lambda seg, sr, say: spans[say])], [0.0])
+
     # the join itself: directed.join_raw trims before it joins, and the rows and words move with the audio
     import soundfile as sf, tempfile
     with tempfile.TemporaryDirectory() as d:
         takes = []
         for n, a in enumerate((scrapped(), scrapped())):
-            p = f'{d}/{n}.wav'; sf.write(p, a, SR, subtype='FLOAT')
+            p = f'{d}/{n}.wav'; a = cat(a, q(.2)); a = a + (1e-5 * np.random.default_rng(n).standard_normal(len(a))).astype(np.float32)     # the engine's own floor
+            sf.write(p, a, SR, subtype='FLOAT')
             takes.append((f'00{n}_00', dict(path=p, row=n, cuts=[], lead=.02, tail=.1, words=[['two', .69, 1.2], ['end', 1.6, 2.23]])))
 
         class D:
@@ -109,7 +114,7 @@ def main():
         if not .15 <= words[0][1] <= .3: fails.append(f'the film starts {words[0][1]} s before its first word, expected about 0.2')
         first_two = words[2][1] - words[1][2]
         if not .4 <= first_two <= .65: fails.append(f'pause at the join {first_two:.2f} s, expected 0.5')
-        if len(both) / sr > 4.3: fails.append(f'the scraps were not cut: {len(both) / sr:.2f} s')
+        if len(both) / sr > 4.6: fails.append(f'the scraps were not cut: {len(both) / sr:.2f} s')
 
     print('\n'.join(fails) if fails else 'scrap check tests: all good')
     return 1 if fails else 0

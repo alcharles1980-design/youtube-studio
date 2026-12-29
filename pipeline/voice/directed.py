@@ -5,6 +5,8 @@
        reads voice/lines.json, voice/v5_direction.json, voice/v5_settings.json; writes voice/v5_joined_lines.json (every passage in order,
        the file contract_check reads) and voice/directed_<V>_job1..N.json (each passage with full_row and its takes). Prints the worst case.
   python3 pipeline/voice/directed.py launch content/<video> --version A|B [--timeout 1500] [--go]      all jobs at once (dry run without --go)
+  New passages added to a voiced narration: prepare ... --new-only --takes-dir DIR, then launch / fetch with --from-job N (the number prepare printed),
+  then assemble on the same DIR: old and new takes are matched to passages by their words.
   python3 pipeline/voice/directed.py fetch content/<video> --version A|B --into DIR                  (after the jobs: takes, cost, the job's words.json)
   python3 pipeline/voice/directed.py assemble content/<video> --version A|B --takes-dir DIR [--out DIR] [--force passage=take,...]
        analyses the takes (DIR/j*/wav/PPP_TT.wav; cached in DIR/analysis.json), picks, and writes hook.wav, body.wav, the sentence files,
@@ -47,18 +49,43 @@ def takes_for(row, st, version, n):
     return out
 
 
+def by_words(res, J):
+    """Takes are found by their WORDS: a new paragraph renumbers every passage after it. Takes whose passage is gone are dropped."""
+    at = {tuple(words(r['say'])): k for k, r in enumerate(J)}; rows = {}; out = {}
+    for key, t in res.items():
+        f = pathlib.Path(t['path']); jd = f.parents[1]
+        if jd not in rows: rows[jd] = load(jd / 'rows.json')
+        k = at.get(tuple(words(rows[jd][int(f.stem.split('_')[0])]['say'])))
+        if k is not None: out[key] = dict(t, row=k)
+    return out
+
+
+def number(f): return int(f.stem.rsplit('job', 1)[1])
+
+
 def prepare(a):
     v = vdir(a.video); lines = load(v / 'lines.json'); st = load(v / 'v5_settings.json')
     J = passages(lines)
     (v / 'v5_joined_lines.json').write_text(json.dumps(J, indent=1, ensure_ascii=False))
+    todo, first = list(enumerate(J)), 1
+    if a.new_only:                       # only what no take in --takes-dir says; new job numbers, so nothing already voiced is touched
+        if not a.takes_dir: raise SystemExit('DIRECTED: --new-only needs --takes-dir (where the takes already voiced are)')
+        have = {tuple(words(r['say'])) for f in pathlib.Path(a.takes_dir).glob('j*/rows.json') for r in load(f)}
+        todo = [(k, r) for k, r in todo if tuple(words(r['say'])) not in have]
+        if not todo: raise SystemExit('DIRECTED: every passage already has takes; nothing to voice')
+        first = max([number(f) for f in jobfiles(v, a.version)] or [0]) + 1
+        a.jobs = min(a.jobs, len(todo))
     jobs = [[] for _ in range(a.jobs)]; load_ = [0] * a.jobs
-    for k, r in sorted(enumerate(J), key=lambda x: -len(x[1]['say'])):     # longest first onto the least loaded job
+    for k, r in sorted(todo, key=lambda x: -len(x[1]['say'])):     # longest first onto the least loaded job
         j = load_.index(min(load_)); jobs[j].append(k); load_[j] += len(r['say'])
     for j, ks in enumerate(jobs):
         rows = [dict(J[k], full_row=k, takes=takes_for(J[k], st, a.version, a.takes)) for k in sorted(ks)]
-        jobfile(v, a.version, j + 1).write_text(json.dumps(rows, indent=1, ensure_ascii=False))
+        if a.new_only:                  # a seed in the take: its key gets the job number and cannot hide an earlier take
+            for r in rows:
+                for n, t in enumerate(r['takes']): t['seed'] = 2000 + 1000 * n
+        jobfile(v, a.version, first + j).write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     total = sum(load_) * a.takes
-    print(f'{len(lines)} sentences, {len(J)} passages, {len(J) * a.takes} takes, {a.jobs} jobs; characters a job {min(load_) * a.takes}-{max(load_) * a.takes} of {total}')
+    print(f'{len(lines)} sentences, {len(J)} passages, {len(todo)} to voice, {len(todo) * a.takes} takes, jobs {first}-{first + a.jobs - 1}; characters a job {min(load_) * a.takes}-{max(load_) * a.takes} of {total}')
 
 
 def jobfile(v, ver, j): return v / f'directed_{ver}_job{j}.json'     # beside lines.json: launch_job reads the video from the file's folder
@@ -69,13 +96,14 @@ def prefix(a, j): return f'spxv5{a.version.lower()}{j}'
 
 
 def launch(a):
-    v = vdir(a.video); files = jobfiles(v, a.version)
+    v = vdir(a.video); files = [f for f in jobfiles(v, a.version) if number(f) >= a.from_job]
     n = len(files)
     print(f'{n} jobs x timeout {a.timeout} s x ${PRICE_H}/h: worst case ${n * a.timeout / 3600 * PRICE_H:.2f}')
     p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), a.video, '--stage', 'voice', '--lines', str(v / 'v5_joined_lines.json')], capture_output=True, text=True, cwd=ROOT)
     print('contract_check on v5_joined_lines.json:', p.stdout.strip().splitlines()[-1])
     if p.returncode: raise SystemExit(p.stdout)
-    for j, f in enumerate(files, 1):
+    for f in files:
+        j = number(f)
         cmd = [sys.executable, str(HERE / 'launch_job.py'), prefix(a, j), str(f), '--timeout', str(a.timeout), '--round-jobs', str(n),
                '--what', f'{pathlib.Path(a.video).name} v5 narration {a.version} job {j}/{n}'] + (['--go'] if a.go else [])
         r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
@@ -88,12 +116,12 @@ def fetch(a):
     import shutil
     sys.path.insert(0, str(HERE)); import launch_job as L, paidjob
     H = L.hf(); api = H.HfApi(); v = vdir(a.video)
-    n = len(jobfiles(v, a.version))
+    numbers = [number(f) for f in jobfiles(v, a.version) if number(f) >= a.from_job]
     ids = {}                                   # job number -> the newest job id with this prefix (read from the hub's own job list)
     for job in sorted(api.list_jobs(), key=lambda x: x.created_at):
         m = re.fullmatch(rf'{prefix(a, "")}(\d+)', (job.environment or {}).get('VOICE_PREFIX', ''))
         if m: ids[int(m.group(1))] = job.id
-    for j in range(1, n + 1):
+    for j in numbers:
         d = pathlib.Path(a.into) / f'j{j}'
         if j in ids: L.fetch(ids[j], prefix(a, j), into=d)
         else:
@@ -155,6 +183,10 @@ def analyse(takes_dir, J, lines, only=None):
             segs, _ = model.transcribe(y, language='en', word_timestamps=True, beam_size=3, condition_on_previous_text=False)
             W = [[w.word, w.start, w.end, w.probability] for s in segs for w in s.words]
         r = one(f, y, W, [lines[i]['say'] for i in J[full]['idx']], np, sf, G, L)
+        import scrap_check as C
+        a_, sr_ = sf.read(f, dtype='float32')
+        heard = C.find(a_, sr_, *C.align(a_, sr_, ' '.join(lines[i]['say'] for i in J[full]['idx'])))
+        r['scraps'] = [x['kind'] for x in heard]
         r.setdefault('path', str(f)); r.update(row=full, take=t, ver=row['takes'][t]['ver'], path=str(f))
         res[key] = r
         cache = d / job / 'analysis.json'
@@ -244,6 +276,8 @@ class Direction:
 def cost(t, J, D, ver, ref):
     c = 40 * (1 - t['acc']) + 3 * max(0, 0.55 - t['minp']) + 0.35 * max(0, t['spk'] - 2) + 2 * max(0, t['extra'] - 0.6)
     if t['ver'] != ver: c += 0.8 if ver == 'A' else 3.0
+    k_ = t.get('scraps', [])      # a take with no scrap is preferred (a scrap is cut off before joining); a CUT word cannot be repaired
+    c += 1.0 * sum(x in ('head', 'tail') for x in k_) + 8.0 * sum(x.startswith('clipped') for x in k_)
     if D.raw:        # nothing can be repaired afterwards: distant takes (V16) and loud breaths (V17) are refused by choice
         c += 4.0 * max(0, 8.4 - t['clarity']) + sum(max(0, b[1] + 30) / 3 for b in t['loud_breaths']) + 0.15 * max(0, abs(t['level'] - D.level) - 1.5)
     k = 1.0 if ver == 'A' else 1.7
@@ -447,8 +481,9 @@ def master(items, sr, D, out, name):
 
 # ---------------- the raw chain (the default) ----------------
 # Albert, 28 Dec 2026: "Much better i prefer 5 voice A raw take.mp3". The takes are joined whole, as the engine made them.
-# LEFT OUT on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level.
-# The only change to the sound: one constant gain for the whole narration (and a limiter that touches single peaks only).
+# A scrap of voice or a breath standing apart at a take's head or tail is cut off before joining (scrap_check.py, 8 ms fade): Albert heard it as
+# speech cut off. LEFT OUT on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level.
+# The only other change to the sound: one constant gain for the whole narration (and a limiter that touches single peaks only).
 def room(takes, sr, sec):
     """`sec` seconds of the engine's own quiet (its quietest 0.1 s, forwards and backwards), never digital zeros."""
     import numpy as np
@@ -473,19 +508,43 @@ def gap_after(n, chosen, J, D):
     return round(max(0.0, want - cur['tail'] - nxt['lead']), 3)
 
 
-def join_raw(chosen, J, D, gaps=None, words=None):
-    """-> (audio, sr, one row a sentence: t0, dur, take), in the engine's own level."""
+def clean_takes(chosen, J, D, align=None):
+    """Every take without the engine's scraps of voice at its head or tail (scrap_check.py); lead, tail, cuts and word times move with it.
+    Nothing else in the sound changes. -> (chosen, audio, sr, [(passage, s cut at the head, s cut at the tail)])."""
     import numpy as np, soundfile as sf
-    takes = [sf.read(t['path'], dtype='float32') for _, t in chosen]; sr = takes[0][1]; takes = [a for a, _ in takes]
+    sys.path.insert(0, str(HERE)); import scrap_check as C
+    out, audio, cuts, sr = [], [], [], None
+    for key, tk in chosen:
+        a, sr = sf.read(tk['path'], dtype='float32')
+        first, last = (align or C.align)(a, sr, ' '.join(D.lines[i]['say'] for i in J[tk['row']]['idx']))
+        a, h, t = C.trim(a, sr, first, last)
+        if h or t:
+            e, _ = envelope(a, sr); dh = h / sr; on = max(0.0, first - dh)
+            tk = dict(tk, cuts=[round(c - dh, 3) for c in tk['cuts']],
+                      lead=round(float(np.argmax(e > -42) * .005), 3), tail=round(float(np.argmax(e[::-1] > -42) * .005), 3),
+                      words=[[w[0], min(max(w[1] - dh, on), len(a) / sr), min(max(w[2] - dh, on), len(a) / sr), *w[3:]] for w in tk['words']])
+            cuts.append((tk['row'], round(dh, 3), round(t / sr, 3)))
+        out.append((key, tk)); audio.append(a)
+    return out, audio, sr, cuts
+
+
+def join_raw(chosen, J, D, gaps=None, words=None, align=None, cut=None):
+    """-> (audio, sr, one row a sentence: t0, dur, take), in the engine's own level. Scraps of voice are cut before joining (listed in `cut`)."""
+    import numpy as np
+    chosen, takes, sr, cuts = clean_takes(chosen, J, D, align)
+    if cut is not None: cut.extend(cuts)
     parts, rows, t = [], [], 0.0
+    if cuts and cuts[0][0] == chosen[0][1]['row'] and cuts[0][1] and chosen[0][1]['lead'] < .2:     # the film does not open on the first sample of a word
+        parts.append(room(takes, sr, .2 - chosen[0][1]['lead'])); t = len(parts[0]) / sr
     for n, ((key, tk), a) in enumerate(zip(chosen, takes)):
         g = gaps[n] if gaps is not None else gap_after(n, chosen, J, D)
         parts += [a, room(takes, sr, g)]
         idx = J[tk['row']]['idx']; edges = [0.0] + tk['cuts'] + [len(a) / sr + g]
         for q, i in enumerate(idx):
             r = D.lines[i]
-            rows.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], say=r['say'], t0=round(t + edges[q], 3),
-                             dur=round(edges[q + 1] - edges[q], 3), take=key, passage=tk['row']))
+            t0, t1 = 0.0 if n == 0 and q == 0 else t + edges[q], t + edges[q + 1]
+            rows.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], say=r['say'], t0=round(t0, 3),
+                             dur=round(t1 - t0, 3), take=key, passage=tk['row']))
         for w in tk['words']:
             if words is not None and w[1] is not None: words.append([w[0].strip(), round(t + w[1], 3), round(t + w[2], 3), tk['row']])
         t += len(a) / sr + len(parts[-1]) / sr
@@ -507,8 +566,9 @@ def one_gain(raw, sr, wav, gain=None):
 def assemble_raw(a, v, D, J, chosen, out):
     import numpy as np, soundfile as sf
     hook_n = sum(1 for r in D.lines if r['p'] < 4)
-    W = []
-    both, sr, rows = join_raw(chosen, J, D, words=W)
+    W, cut_off = [], []
+    both, sr, rows = join_raw(chosen, J, D, words=W, cut=cut_off)
+    (out / 'scraps_cut.json').write_text(json.dumps([dict(passage=p, head_s=h, tail_s=t) for p, h, t in cut_off]))
     (out / 'narration_words.json').write_text(json.dumps({'note': 'video time (hook first); [word as heard, start s, end s, passage]', 'words': W}, ensure_ascii=False))
     first_body = next(r for r in rows if r['p'] >= 4); cut = first_body['t0']
     g, over = one_gain(both, sr, out / 'narration.wav')
@@ -527,7 +587,7 @@ def assemble(a):
     for d in sorted(td.glob('j*')):
         f = jobfile(v, a.version, d.name[1:])
         if not (d / 'rows.json').exists(): (d / 'rows.json').write_text(f.read_text())
-    res = analyse(td, J, D.lines)
+    res = by_words(analyse(td, J, D.lines), J)
     force = {int(k): t for k, t in (x.split('=') for x in a.force.split(',') if x)}
     chosen = pick(res, J, D, a.version, force)
     hook_n = sum(1 for r in D.lines if r['p'] < 4)
@@ -549,6 +609,7 @@ def assemble(a):
 def main(argv):
     p = argparse.ArgumentParser(description='directed narration'); p.add_argument('step', choices=['prepare', 'launch', 'fetch', 'assemble']); p.add_argument('video')
     p.add_argument('--version', choices=['A', 'B'], required=True); p.add_argument('--takes', type=int, default=6); p.add_argument('--jobs', type=int, default=8)
+    p.add_argument('--new-only', action='store_true'); p.add_argument('--from-job', type=int, default=1)
     p.add_argument('--timeout', type=int, default=1500); p.add_argument('--go', action='store_true'); p.add_argument('--into', default='')
     p.add_argument('--takes-dir', default=''); p.add_argument('--out', default=''); p.add_argument('--force', default='')
     a = p.parse_args(argv)
