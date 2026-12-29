@@ -393,13 +393,18 @@ FAMILY = 'build a faceless YouTube channel business'      # the family objective
 
 
 def fill(task, branch=None):
-    """Fill only what is still empty in this branch's session file (after_pass.sh, 29 Dec 2026: a fresh branch stopped there three merges running). What a hand wrote is never replaced."""
-    f = facts(branch); body, kv = hand_notes(SESSIONS / (slug(f['branch']) + '.md'))
-    video = video_of_branch(f)      # a video branch derives its objective and task
-    objective = None if video or kv.get('objective') else FAMILY
-    task = '' if video or kv.get('current task') else ' '.join(task.split())
-    m = re.search(r'(?m)^Next step:[ \t]*(.*)$', body or '')
-    step = None if (m and m.group(1).strip() and not re.search(r'<[^>\n]+>', m.group(1))) or (video and not m) else 'python3 scripts/engine.py next'
+    """Fill only what is still empty in this branch's session file (after_pass.sh, 29 Dec 2026: a fresh branch stopped there three merges running). Empty = no line, a blank one, or one that is nothing but a <placeholder>;
+    anything else was written by a hand and is never replaced (follow_review1 K1)."""
+    f = facts(branch); body, _ = hand_notes(SESSIONS / (slug(f['branch']) + '.md'))
+    def empty(key):
+        m = re.search(rf'(?m)^{key}:[ \t]*(.*)$', body or '')
+        default = re.search(rf'(?m)^{key}:[ \t]*(.*)$', NOTES_DEFAULT).group(1).strip()
+        return not m or m.group(1).strip() in ('', default) or bool(re.fullmatch(r'<[^<>\n]*>', m.group(1).strip()))
+    video = video_of_branch(f)      # a video branch derives its objective, task and next step
+    task = ' '.join(task.split()) if not video and empty('Current task') else ''
+    objective = FAMILY if not video and empty('Objective') else None
+    # the step names this work (K2): a newcomer who reads only this line knows what is in hand
+    step = "see whether this branch's change is on main yet (bash scripts/ship.sh merges it once GitHub is green), then python3 scripts/engine.py next" if not video and empty('Next step') else None
     if not (objective or task or step): print('state: the session file has its objective, task and next step'); return 0
     return set_objective(objective, task, branch, step)
 

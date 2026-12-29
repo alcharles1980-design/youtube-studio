@@ -73,9 +73,12 @@ try:
     # fill (after_pass.sh, 29 Dec 2026): only what is empty; the hand-off check's own reading of the page then passes
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'scripts'))
     r = fx.state(d, 'fill', '--task', 'a <task> of  this branch'); page = next(p for p in (d / 'sessions/active').glob('*.md') if 'faceless YouTube' in p.read_text()); notes = page.read_text().split('## Notes (hand-kept', 1)[1]
-    if r.returncode or 'Current task: a <task> of this branch' not in notes or 'Next step: python3 scripts/engine.py next' not in notes: fails.append('fill did not fill an empty session page: ' + (r.stdout + r.stderr)[-200:] + notes[:300])
+    if r.returncode or 'Current task: a <task> of this branch' not in notes or "Next step: see whether this branch's change is on main yet" not in notes: fails.append('fill did not fill an empty session page: ' + (r.stdout + r.stderr)[-200:] + notes[:300])
     if fx.state(d, 'check').returncode: fails.append('check fails after fill')
     fx.state(d, 'next', 'bash scripts/by_hand.sh'); before = page.read_text(); r = fx.state(d, 'fill', '--task', 'another task')
+    page.write_text(re.sub(r'(?m)^Next step: bash.*$', 'Next step: bash scripts/ship.sh "<title>" after his OK', re.sub(r'(?m)^Current task: a .*$', 'Current task: <90 s cut> check', page.read_text()))); kept = page.read_text().split('## Notes (hand-kept', 1)[1]; fx.state(d, 'fill', '--task', 'another task')
+    if page.read_text().split('## Notes (hand-kept', 1)[1] != kept: fails.append('fill replaced a hand-written line that only contains a <...>')
+    page.write_text(before)
     if r.returncode or page.read_text() != before: fails.append('fill replaced what a hand had written')
     r = fx.state(d, 'objective', 'TEST ONLY not Albert: scratch objective', '--task', 'scratch task')
     if r.returncode: fails.append('objective command failed: ' + (r.stdout + r.stderr)[-300:])
