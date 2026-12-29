@@ -63,3 +63,30 @@ Order, so YouTube's waiting time starts first: (1) account, 2-step, recovery; (2
 - **What triggers the 48-hour, 7-day and 28-day checks:** nothing does while `ops/SCHEDULES.md` has them off; `scripts/scoreboard.py add` only logs numbers and sets no reminder. Proposal (ask `upload-reminders`): when the video id is logged, three one-off reminders are set (48 hours, 7 days, 28 days), each telling the analyst agent to ask Albert for the numbers.
 - **Upload-day re-read:** the pilot's ledger has no re-check dates, so on upload day the "two things to watch" figures are read again by hand against their sources, and the result is written in `status.md`.
 - **After upload (same day):** audience still "not made for kids"; captions track live; playlist; end screen from 16:35 in the pilot; the video id in `status.md`; `channel_created: true` in `ops/engine.json`; the contact email into `data/sources.yaml` (Albert, 14 Dec 2026: "Will be posted on the account." Our reading: the channel account's contact email).
+
+## 8. The short list for the first upload (29 Dec 2026; ours, proposed, awaiting Albert; it replaces no line above)
+The open questions were sorted again, for the SpaceX video as the first upload (ask `launch-first-video`). The pilot's and NVIDIA's own questions, and four about our workspace, moved to "later" in `ops/asks.yaml`; none was answered for him.
+
+**Only Albert can do or answer these (8):**
+1. Watch SpaceX v6: accept it, or say what changes; the two younger paintings of Musk; the rights notes, RIGHTS rows 17 and 18 (ask `spacex-v5-pictures`).
+2. Yes to its title, both thumbnails and description.
+3. SpaceX first? (ask `launch-first-video`)
+4. Create the channel, verify it by phone, ask for Advanced features the same day (ask `create-channel`). Without the phone step a video over 15 minutes and our own thumbnail cannot go up.
+5. Replace the two keys that were pasted in chat (ask `rotate-two-keys`).
+6. Which country's rules on promoting financial products apply to him, and does he publish as himself or as a company (ask `financial-promotion-check`)?
+7. The day and time, the publishing rhythm after it, and phone or computer (asks `cadence`, `upload-device`). The title and thumbnail test can only be started on a computer.
+8. The contact email of the channel, which also goes in our requests to the SEC (ask `sec-email`).
+
+**One yes covers these safe settings (ask `launch-safe-settings`):**
+- Not made for kids; Education; English; doubtful comments held for review; three playlists; automatic dubbing off.
+- A second Google account of his as a second owner.
+- We search the trade mark registers for the name before it is claimed.
+- YouTube's AI question is answered Yes whenever a video has realistic AI pictures or painted real people.
+- The voice is described only as "a synthetic, AI-made voice"; we never say it copies no real person. We look up its licences and origin; if they stay unclear, we test a voice with a clean record and bring him the result.
+- The connected YouTube tools ask every time before they upload, change, publish or reply.
+- No YouTube sign-in key is kept where an agent can read it.
+- The channel's chats are opened on this project alone.
+- On launch day the channel is connected to the read-only analytics tools; three reminders ask for the numbers (48 hours, 7 days, 28 days).
+- Without YouTube's title and thumbnail test we publish with pair 1 and start the test later.
+- After the first video, the next topics follow the launch order without a question each time.
+

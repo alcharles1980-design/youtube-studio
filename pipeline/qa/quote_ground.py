@@ -37,7 +37,7 @@ def untag(t):
 
 def norm(t):
     t = re.sub(r'\.{3,}', ' ', unicodedata.normalize('NFKC', str(t)).replace('|', ' '))      # NFKC: a PDF's "ﬁve" is "five"
-    return re.sub(r'\$ (?=\d)', '$', docpage_quotes.norm(t))
+    return re.sub(r'(?<=[a-z]-) (?=[a-z])', '', re.sub(r'\$ (?=\d)', '$', docpage_quotes.norm(t)))      # "high-<line end>speed" in a saved filing is "high-speed" (INBOX i112)
 
 
 def read_source(f):
@@ -127,7 +127,7 @@ def screen_quotes(video):
     if scene_plan.has(v):      # the film's quotations are in the scene file
         try:
             for where, text in scene_plan.screen_texts(v): got += [(f'scene {where}', q) for q in quoted_in(untag(text))]
-            got += [(f'scene {sc.get("scene")} quote card', str(pic['text']['words']).strip('"\u201c\u201d\u2018\u2019')) for sc, _, pic, _ in scene_plan.pictures(v) if (pic.get('text') or {}).get('type') == 'quote']
+            got += [(f'scene {sc.get("scene")} quote card', re.sub(r'^[^"\u201c]{1,40}: (?=["\u201c])', '', str(pic['text']['words'])).strip('"\u201c\u201d\u2018\u2019')) for sc, _, pic, _ in scene_plan.pictures(v) if (pic.get('text') or {}).get('type') == 'quote']
         except Exception as e: unread.append(f'visuals/SCENES.yaml: {type(e).__name__}: {str(e)[:80]}')
         return list(dict.fromkeys(got)), unread
     if spec_f.exists():

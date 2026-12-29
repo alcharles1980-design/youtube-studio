@@ -26,7 +26,7 @@ for d in ('..', 'engine', '../imagery', '../qa', '../../scripts'): sys.path.inse
 import paidjob      # shared with every paid job: row writer, atomic write, job stages, "the hub refused", the off switch
 import heavylock      # Q12: one heavy job on this machine at a time
 from paidjob import TERMINAL, branch_of, cost_row, git, now_utc, running_minutes, stage_of
-from paidjob import atomic as _atomic, inspect_stage as _inspect_stage, refused as _refused
+from paidjob import atomic as _atomic, inspect_stage as _inspect_stage, refused as _refused, no_credit
 FPS = 30
 IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'
 REPO = 'Greattests/youtube-studio-media'
@@ -590,7 +590,7 @@ def launch_jobs(api, work, rec):
             job['problems'] = [f'the hub refused to create job {k}: {str(e)[:200]}']
             cost_row(f"{rec['tag']}_{k} ACTUAL (NEVER_LAUNCHED, $0: the hub refused the job at creation) [{rec['video']}]", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
             if not any(x.get('job_id') for x in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'refused'; rec['closed_at'] = now_utc()
-            save_run(work, rec); raise LaunchRefused(f"the hub refused to create job {k} of run {rec['tag']} ({type(e).__name__}); no job exists and $0 was charged. {str(e)[:300]}")
+            save_run(work, rec); raise LaunchRefused(f"the hub refused to create job {k} of run {rec['tag']} ({type(e).__name__}); no job exists and $0 was charged. {str(e)[:300]}" + no_credit(e))
         job['job_id'] = j.id; job['stage'] = 'SCHEDULING'; job['launched_at'] = now_utc(); save_run(work, rec); print(f"launched {k} {j.id} (timeout {rec['timeouts'][k]} s)", flush=True)
     rec['phase'] = 'running'; save_run(work, rec)
 

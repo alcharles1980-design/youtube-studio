@@ -68,10 +68,11 @@ def lines(video):
     return json.loads(f.read_text()) if f.exists() else []
 
 
-def times(video, arrivals=None):
-    """-> ([start s of each picture], end s, [notes]); arrivals (a list) is filled with the second each picture's text lands. Starts are None when the narration words or lines are missing."""
+def times(video, arrivals=None, asked=None):
+    """-> ([start s of each picture], end s, [notes]); arrivals (a list) is filled with the second each picture's text lands. Starts are None when the narration words or lines are missing.
+    asked (a list): judge the plan against the voice, never a built page, and fill it with the second each picture's own words ask for, before short pictures push the next ones on."""
     v = pathlib.Path(video); pics = pictures(v); wf = v / 'voice/narration_words.json'; rows = lines(v)
-    built = built_beats(v)
+    built = built_beats(v) if asked is None else None
     if built:      # the film as built is the truth about its own times
         got = [built[f'{sc.get("scene")}.{i}'] for sc, i, _, _ in pics]
         if arrivals is not None: arrivals.extend([None] * len(pics))
@@ -117,6 +118,7 @@ def times(video, arrivals=None):
     end = max(float(w[2]) for w in W)
     if (v / 'voice/hook_mix.wav').exists() and (v / 'voice/body.wav').exists(): end = secs('hook_mix.wav') + secs('body.wav')
     if starts:
+        if asked is not None: asked.extend(starts)
         starts[0] = 0.0
         for n in range(1, len(starts)): starts[n] = max(starts[n], starts[n - 1] + MIN_SHOT_S)
         for n in range(len(starts) - 1, 0, -1): starts[n] = min(starts[n], (starts[n + 1] if n + 1 < len(starts) else end) - MIN_SHOT_S)

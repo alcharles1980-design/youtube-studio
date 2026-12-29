@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 368. Left out on purpose: 13. Could not place: 8.
+Rules: 372. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -125,11 +125,11 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - **PL184** spend_check summed both the ESTIMATE and the ... [spend_check] -> PL:PL184 +1
 - **PL217** Nothing checked that a quote was really ... [contract_check] -> PL:PL217 +1
 - **PL218** A hand-typed filing number was never compared ... [test_xbrl_match] -> PL:PL218 +1
+- Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]
 - Worked example with real numbers, or two people ... -> CL:[Body]
-- Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
 
 ## 4. Script cold review (gate 4)
@@ -150,13 +150,15 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - "Change the rule you can do 7 rounds ... -> RU:[R11 Every script]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
-(key `opening`; 6 rules)
+(key `opening`; 8 rules)
 - **R2** Hook: a huge number made concrete, then ... -> RU:R2 +1
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [chart_complete] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
 - **PL220** Review and patch loops: the cloud path ... [fix_rounds] -> PL:PL220 +1
 - Added 22 Dec 2026, docs/QUALITY_SYSTEM.md Q12; applies when ... -> EN:[Faster production: parallel]
+- 30 ET ("yes, you can work on that ... -> PP:[]
+- for a video with his topic message on ... -> PP:[Phase 2b. Hook]
 
 ## 5. Lines (gate 5)
 (key `lines`; 1 rules)
@@ -199,7 +201,7 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - **P29** Camera motion in place ... -> Each picture shows ... [no check] -> SF:P29 +2
 - **P30** Pictures flashing by with ... -> Scenes of one ... [no check] -> SF:P30 +3
 - **P31** A bent, cut or ... -> Every made picture ... [no check] -> SF:P31 +3
-- **P32** A label repeated on ... -> No ILLUSTRATION label ... [scene_plan] -> SF:P32 +3
+- **P32** A label repeated on ... -> No ILLUSTRATION label ... [scene_facts] -> SF:P32 +3
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
 - **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [contract_check] -> PL:PL97 +1
 - **PL98** Pictures r9 and r10: MEANS stamps and ... [overlay_overlap] -> PL:PL98 +1
@@ -257,7 +259,7 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - **V15** The whole narration is ... -> A tone, pace ... [no check] -> RU:[R13 Punchy, but] +4
 - **V16** A distant voice, as ... -> Albert preferred the ... [no check] -> SF:V16 +1
 - **V17** A breath or mouth ... -> Every pause of ... [no check] -> SF:V17
-- **V18** A scrap of voice ... -> Every take's first ... [test_pipeline_scrap_check] -> SF:V18 +4
+- **V18** A scrap of voice ... -> Every take's first ... [contract_check] -> SF:V18 +4
 - **PL28** False number flags ("a hundred" for 100 ... [no check] -> PL:PL28
 - **PL69** Albert, 14 Dec: "You're making a lot ... [test_lessons_inbox] -> PL:PL69
 - **PL72** A notes-only fix to script.md (header, a ... [no check] -> PL:PL72 +1
@@ -268,7 +270,7 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 ## 8. Opening test (gate 9)
 (key `opening-test`; 7 rules)
 - **P26** An opening that looks ... -> Build the opening ... [pre_albert] -> SF:P26 +3
-- python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4 PASS, the contact ... -> CL:[First 30 seconds]
+- python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4 PASS, the contact ... (later: for a video with his topic message on ...) -> CL:[First 30 seconds]
 - Opens on a big number made concrete by ... -> CL:[First 30 seconds]
 - Says why it matters to the viewer's own ... -> CL:[First 30 seconds]
 - Says what the video will answer ("three reasons" -> CL:[First 30 seconds]
@@ -367,7 +369,7 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 49 rules)
+(key `every`; 51 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -398,6 +400,7 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - No investment advice, ever: explain, never tell people ... -> CL:[Channel]
 - One written form, for every box of his ... -> CL:[Albert's word on]
 - these are the gating approvals. His other yeses ... -> EN:[Albert's five approvals]
+- 30 ET ("yes, you can work on that ... -> EN:[Albert's five approvals]
 - Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
 - Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
 - the Claude Code hooks, publish_guard.py included, did not ... -> EN:[The brakes (the]
@@ -406,6 +409,7 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - "Okay, switch on the overnight engine and increase ... -> EN:[Running without anyone]
 - Hand-over of the SpaceX video to the engine. ... -> EN:[Running without anyone]
 - the unattended pass is PAUSED from 22 Dec ... -> EN:[Running without anyone]
+- for a video with his topic message on ... -> EN:[Working while Albert]
 - voice-producer (hook lines and hook voice), art-director (visuals/hook_page.py) ... -> EN:[Working while Albert]
 - Added 17 Dec 2026, orchestration and project management) ... -> EN:[Working while Albert]
 - Added 17 Dec 2026, structure review; corrects the ... -> EN:[Working while Albert]
@@ -424,20 +428,18 @@ Rules: 368. Left out on purpose: 13. Could not place: 8.
 - superseded: PILOT_LESSONS 208 -> cloud path hardening (cloud tests; the ... -> CL:[Production machinery, R20] (replaced by R20z)
 - superseded: PILOT_LESSONS 209 -> path switch, local by default (test_render_path_switch) -> CL:[Production machinery, R20] (replaced by R20z)
 - superseded: PILOT_LESSONS 214 -> the cloud path is off unless ... -> CL:[Production machinery, R20] (replaced by R20z)
-- not in force: (Dated line, 23 Dec 2026 ET; Albert, 23 Dec ... -> EN:[Albert's five approvals]
 - not in force: listen_check.py marked 40 of 114 body sentences "to listen ... -> PL:PL75
 - superseded: No way to choose where chunks are filmed; cloud ... -> PL:PL209 (replaced by R20z)
 - superseded: Six review rounds each found another way the cloud ... -> PL:PL214 (replaced by R20z)
 - superseded: The cloud path was rewritten as one run record ... -> PL:PL215 (replaced by R20z)
-- not in force: (Dated line, 23 Dec 2026 ET; Albert, 23 Dec ... -> PP:[]
 - superseded: (Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ... -> RU:[R11 Every script] (replaced by RULES.md:113 ("This replaces the 5 above"))
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 
 ## Could not place
 Dated or rule lines the script could not give a stage (heuristic parsing); read them on their pages.
-- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:206 (Documentary imagery, R18 (added 20 Dec ...)
-- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:207 (Documentary imagery, R18 (added 20 Dec ...)
-- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:212 (Documentary imagery, R18 (added 20 Dec ...)
+- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:207 (Documentary imagery, R18 (added 20 Dec ...)
+- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:208 (Documentary imagery, R18 (added 20 Dec ...)
+- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:213 (Documentary imagery, R18 (added 20 Dec ...)
 - Text overlapped other text or ran out of its card; it reached a review each time -> PILOT_LESSONS.md:249 (Video 3 (SpaceX), Albert's watch of ...)
 - AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:250 (Video 3 (SpaceX), Albert's watch of ...)
 - Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:251 (Video 3 (SpaceX), Albert's watch of ...)

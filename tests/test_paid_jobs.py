@@ -329,6 +329,7 @@ def test_a_failed_download_never_sends_the_pictures_again():
 def test_an_auth_or_credit_refusal_costs_nothing():
     for code in ('401', '402', '403'):
         R = Repo(); rc, out = R.wan(FAKE_AUTH=code); expect(rc != 0 and R.spent() == 0 and [r for r in R.rows() if 'NEVER_LAUNCHED' in r['what']], f'{code}: {R.rows()} {out[-300:]}')
+        expect(('NO CREDIT' in out) is (code == '402'), f'{code}: an empty balance must be said in plain words, and nothing else may be called one: {out[-300:]}')
 
 
 def test_fetch_without_a_record_names_the_video_or_refuses():

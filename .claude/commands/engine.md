@@ -11,6 +11,7 @@ Follow `channel/ENGINE.md`. (Header and must-do list added 14 Dec 2026, setup re
    - ASK: send Albert the approval packet (ENGINE.md section 4) or the question it prints, one question at a time with
      `python3 scripts/approve.py ask content/<folder> --box "<text of ONE box of his>" --question "<the one question>"` (it adds
      "(asked <date>)" to his box), and move to another video. Never tick or write his box by hand; his answer is written with `approve.py record`.
+   - RECORD (the step starts "RECORD:" or names `record-topic`; 24 Dec 2026, ops/topic-yes): his topic message already is his yes to the topic box or the opening approval. Run `python3 scripts/approve.py record-topic content/<folder> --box topic|opening` as printed; do not ask him. When a video is started from his message, first run `python3 scripts/approve.py topic-message content/<folder> --words "<his message, exactly>" --date "<D Mon YYYY he sent it>" --source "<where and when he sent it>"`.
    - START (only when `start_without_asking` is true): claim the branch, run the start command, then the research gate.
 3. Finish: `python3 scripts/engine.py board --write`, session file, STATE.md (`python3 scripts/state.py write`), retro, merge (through `bash scripts/ship.sh "<title>"`), and one phone-sized message:
    what moved, what is waiting on Albert (one line each), what was spent.

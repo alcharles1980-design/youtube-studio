@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Two failed fix rounds, then redesign (docs/QUALITY_SYSTEM.md Q4; PILOT_LESSONS 220, 21 Dec 2026).
+"""Five failed fix rounds on one change, then redesign (docs/QUALITY_SYSTEM.md Q4; PILOT_LESSONS 220, 21 Dec 2026; per change since 29 Dec 2026).
 
   python3 scripts/review.py save code REPORT [--area A]     THE ONLY way a review reaches the log (area from its "Area:" line, REAL rows counted, ids from its table); there is no hand logging
-  python3 scripts/fix_rounds.py status                      rounds and freezes per area
+  python3 scripts/fix_rounds.py status                      rounds and freezes of this change, per area
   python3 scripts/fix_rounds.py spec-sha A | redesign A     hash of docs/redesign/A.md | thaw A with the reviewed spec (the review saved with review.py save code)
   python3 scripts/fix_rounds.py thaw A                      thaw A on Albert's recorded word (python3 scripts/approve.py record --thaw A ...)
   python3 scripts/fix_rounds.py msg FILE                    (.githooks/commit-msg) refuse a "Fixes:" trailer that names no saved finding
   python3 scripts/fix_rounds.py check --base REF            (ship.sh) exit 1 when this branch patches a frozen area, narrows its paths, fixes an unlogged finding, or the log was edited
 
-A failed fix round = a review that still finds REAL after an earlier REAL one in the same area since its last redesign. After 2 of them the area is frozen; other areas go on."""
+A failed fix round = a review that still finds REAL after an earlier REAL one of the SAME CHANGE in the same area since its last redesign. After LIMIT of them the area is
+frozen for that change; other areas and other changes go on (Albert, 23 Dec 2026 22:09 ET: "failed review rounds should be per change instead, and take that up to 4 or 5").
+A change = the rows this branch added to the log since it left main."""
 import csv, fnmatch, hashlib, io, pathlib, re, subprocess, sys
 import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -17,7 +19,7 @@ import clock      # Albert's day
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOG, AREAS, REDESIGN, REVIEWS = 'ops/fix_rounds.csv', 'ops/fix_areas.yaml', 'docs/redesign', 'docs/reviews'
 COLS = ['date', 'area', 'event', 'real', 'findings', 'source', 'sha']
-LIMIT = 2      # failed fix rounds
+LIMIT = 5      # failed fix rounds of one change (Albert, 23 Dec 2026: "4 or 5")
 
 
 class Bad(Exception): pass      # anything that cannot be decided refuses
@@ -48,6 +50,21 @@ def parse(text):
 def rows():
     try: return parse((ROOT / LOG).read_text())
     except OSError as e: raise Bad(f'{LOG} cannot be read: {e}')
+
+
+def own_rows(rs):
+    """-> the rows of this change: those the branch added since it left main. No main to ask = every row counts (the strict side)."""
+    for ref in ('origin/main', 'main'):
+        base = subprocess.run(['git', 'merge-base', 'HEAD', ref], cwd=ROOT, capture_output=True, text=True)
+        if base.returncode: continue
+        old = subprocess.run(['git', 'show', f'{base.stdout.strip()}:{LOG}'], cwd=ROOT, capture_output=True, text=True)
+        if old.returncode: return rs
+        left = [tuple(r.values()) for r in parse(old.stdout)]; out = []
+        for r in rs:
+            if tuple(r.values()) in left: left.remove(tuple(r.values()))
+            else: out.append(r)
+        return out
+    return rs
 
 
 def failed_rounds(rs, area):
@@ -143,11 +160,11 @@ def record_review(report, area=''):
     if any(r['event'] == 'review' and r['area'] == area and r['sha'] == sha for r in rows()): raise Bad('this report is already logged for this area')
     dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(src.read_bytes())
     append(date=clock.today().isoformat(), area=area, event='review', real=str(real), findings=';'.join(ids), source=f'{REVIEWS}/{src.name}', sha=sha)
-    n = failed_rounds(rows(), area)
+    n = failed_rounds(own_rows(rows()), area)
     other = [f'{qualified(i, src)} ({l})' for i, l in findings_of(src).items() if i not in ids]
     if ids: print(f'name the REAL rows in a "Fixes:" trailer as: {", ".join(qualified(i, src) for i in ids)}')
     if other: print(f'also in this report, a "Fixes:" trailer may name them (not counted towards a freeze): {", ".join(other)}')
-    print(f'logged: {area}, {real} REAL, ids {", ".join(ids) or "-"}; failed fix rounds {n} of {LIMIT}' + (f'. FROZEN: no more patches to {area}; write {REDESIGN}/{area}.md (see {REDESIGN}/README.md)' if n >= LIMIT else ''))
+    print(f'logged: {area}, {real} REAL, ids {", ".join(ids) or "-"}; failed fix rounds of this change {n} of {LIMIT}' + (f'. FROZEN: no more patches to {area}; write {REDESIGN}/{area}.md (see {REDESIGN}/README.md)' if n >= LIMIT else ''))
     return dest
 
 
@@ -241,7 +258,7 @@ def check(base):
             bad.append(f'the redesign row for {r["area"]} has no matching approval: {redesign_problem(r["area"], r["sha"], rs[:k])}')
         elif r['event'] == 'thaw' and r['sha'] not in albert_words(r['area']): bad.append(f'the thaw row for {r["area"]} has no recorded word of Albert\'s behind it')
     logged = noted      # every row of every saved report, named with its report
-    cold = [a for a in ar if frozen(rs, a)] + [a for a in {r['area'] for r in rs} - set(ar) if frozen(rs, a)]
+    mine = own_rows(rs); cold = [a for a in ar if frozen(mine, a)] + [a for a in {r['area'] for r in mine} - set(ar) if frozen(mine, a)]
     was_areas = subprocess.run(['git', 'show', f'{base}:{AREAS}'], cwd=ROOT, capture_output=True, text=True)
     if was_areas.returncode == 0:
         for a, globs in (yaml.safe_load(was_areas.stdout) or {}).items():
@@ -271,7 +288,7 @@ def main(argv):
     try:
         if cmd == 'log': raise Bad('there is no hand logging: a review reaches the log only through python3 scripts/review.py save code <report> [--area A]')
         elif cmd == 'status':
-            rs = rows()
+            rs = own_rows(rows())
             for a in areas(): print(f'{a}: {failed_rounds(rs, a)} of {LIMIT} failed fix rounds' + ('  FROZEN' if frozen(rs, a) else ''))
         elif cmd == 'spec-sha' and len(argv) == 2: print(spec_sha(argv[1]))
         elif cmd == 'redesign' and len(argv) == 2: redesign(argv[1])

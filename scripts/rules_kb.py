@@ -389,6 +389,13 @@ class Registry:
         return hits[:k]
 
 
+def past_problems(root, query, k=3, engine=None):
+    """-> the rows of learning/PROBLEMS.md nearest to the words: has this gone wrong before, and what was done? (29 Dec 2026; the search read rules only)"""
+    f = pathlib.Path(root) / 'learning/PROBLEMS.md'
+    rows = [[c.strip() for c in l.strip().strip('|').split(' | ')] for l in f.read_text().splitlines() if re.match(r'\| P\d+ ', l)] if f.is_file() else []
+    return [rows[n] for n in search([(r[0], ' '.join(r[2:5])) for r in rows], query, engine)[:k]] if rows else []
+
+
 def action_of(u, words=26):
     """One line saying what to do."""
     if u.kind == 'flaw':
@@ -633,6 +640,7 @@ def main(argv, root=ROOT):
                 flag = f' [{x["status"].upper()}, not in force: {x["why_out"]}]' if dead else ''
                 whole = dead or x['scope'] == 'reference'      # the note that kills or limits a line sits at its end: never clip it
                 print(f"{x['id']}{flag}{note_of(x)}  {x['text'] if whole else x['action']}\n    {x['status']}; approved: {x['approved_by']} | check: {', '.join(x['checks'][:3])} | {x['source'][0]}")
+            for c in past_problems(root, ' '.join(argv)): print(f'PAST PROBLEM {c[0]} ({c[1]}): {rules.clip(c[2], 34)}\n    fix: {rules.clip(c[4], 34) if len(c) > 4 else "none written"}')
             return 0
         if cmd == 'show':
             x = reg.get(argv[0]) if argv else None

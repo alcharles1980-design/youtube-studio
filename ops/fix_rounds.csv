@@ -114,3 +114,11 @@ date,area,event,real,findings,source,sha
 2026-12-29,review-gates,review,0,,docs/reviews/v6late_review3.md,7333875a3a6a1580f831150b84132731a6ba715586ad2a98690ecd1680702069
 2026-12-29,review-gates,review,0,,docs/reviews/v6late_review4.md,98cec6332f120fdd3353a08d8f3d77e7489e146a7c2c93e56974bda998e35ad2
 2026-12-29,review-gates,review,0,,docs/reviews/v6late_review5.md,073cfc3fe15eba5401b556a0a74e17dc23282ebf2c8b0e9feb4e95b68861d479
+2026-12-29,review-gates,review,0,,docs/reviews/parked_tools_review2.md,b735801a91067ca12a855a743ea6568dbc5ca5a9a9ce7c8cb3158eeab25cfb51
+2026-12-29,review-gates,review,0,,docs/reviews/rounds_topic_review1.md,0660ab862ee355650baf8a752c45f4f6f555a5e11192b222fb2fda1c473ad59e
+2026-12-29,review-learning,review,1,C1,docs/reviews/coach_review1.md,1dc144ae8c112adcb860331ff9e173d57a453884dc13c9826fb2868dc171365e
+2026-12-29,review-learning,review,1,D1,docs/reviews/coach_review2.md,01068cdc8a92aa60dc75f246ecb06e1a596001fcb905b92a647c215202734563
+2026-12-29,review-gates,review,0,,docs/reviews/parked_tools_review3.md,7823e8812fea23e1040425279cc4617a91d97d03d590e7efd07df2dec2d7039f
+2026-12-29,review-learning,review,0,,docs/reviews/coach_review3.md,6e2e579e0f5dcf30742599ed68d93b0a76d1f24319746497b00adbb7a7b86ff3
+2026-12-29,review-learning,review,4,F1;F2;F3;F4,docs/reviews/coach2_review1.md,211f3548ff2f5ac8482888260002a708158dfd6afa47c1ab00e40aa44a0f64d8
+2026-12-29,review-learning,review,0,,docs/reviews/coach2_review2.md,e22668ea2a69326b9d97a86e875592fcb77ed4d8a6dbfe3c0169fdbb5dc7117a

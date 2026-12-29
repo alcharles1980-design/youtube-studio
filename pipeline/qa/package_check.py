@@ -7,6 +7,7 @@ import json, re, subprocess, sys, pathlib
 from PIL import Image
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / 'pipeline/qa'))
 TITLE_PY = REPO / '.claude/skills/yt-package/title.py'
 SUBJECT_TAGS = {'#Investing', '#Business', '#Finance', '#Economy', '#Stocks'}
 FIXED = ['Not investment advice', 'synthetic voice']
@@ -21,6 +22,27 @@ def lint(title, thumb):
     try: d = json.loads(r.stdout)
     except json.JSONDecodeError: return None
     return d[0] if isinstance(d, list) else d
+
+
+def photo_lines(v, desc):
+    """29 Dec 2026 (INBOX i635, i637): a scene film's photographs against the package. A photo credit in the description that belongs to no photo of the film (v6 credited a
+    photographer whose picture was gone), a shown photo whose credit is missing, and the photos that carry no "Photo:" mark on screen, so the description's sentence is written from the list."""
+    import scene_plan
+    if not scene_plan.has(v): return []
+    rows = scene_plan._source_rows(v); stem = lambda f: pathlib.PurePosixPath(str(f)).stem
+    pics = [(f'{sc.get("scene")}.{i}', str(p.get('file')), p.get('layout') in (None, 'photo') and str(p.get('credit') or '').startswith('Photo:')) for sc, i, p, _ in scene_plan.pictures(v)]
+    pics += [(f'small picture "{k}"', str(row[0]), False) for k, row in (scene_plan._graphics_file(v).get('payer_pictures') or {}).items()]
+    photos = [(k, f, m) for k, f, m in pics if 'visuals/archive/' in f]; out = []; flat = lambda t: re.sub(r'\W+', ' ', str(t)).strip().lower()
+    held = {flat((rows.get(stem(f)) or {}).get('credit_line')) for _, f, _ in photos} - {''}
+    named = [c.strip() for c in re.findall(r'Image: [^\u00b7\n]+', desc)]
+    extra = [c for c in named if not any(flat(c).startswith(h) or h.startswith(flat(c)) for h in held if len(h.split()) > 1)]
+    gone = [h for h in held if h not in flat(desc)]
+    for c in extra: out.append(('WARN', f'photo credit "{c}" in the description belongs to no photograph the film shows'))
+    for h in gone: out.append(('WARN', f'a photograph in the film has the credit "{h}", which the description does not give'))
+    if photos and not extra and not gone: out.append(('PASS', f'photo credits: the description names the credits of the {len(photos)} photographs the film shows'))
+    bare = [k for k, _, m in photos if not m]
+    if bare: out.append(('WARN', f'{len(bare)} photographs carry no "Photo:" mark on screen: {", ".join(bare[:12])}. What the description says about photographs must hold for these too'))
+    return out
 
 
 def main(v, length=None):
@@ -61,6 +83,13 @@ def main(v, length=None):
         nwords = len(words.split())
         if not 2 <= nwords <= 4: bad = bad | {f'{nwords} words (2-4)'}
         add('FAIL' if bad else 'PASS', f'thumbnail {label} "{words}" shown with {paired.replace("_", " ")} "{ptitle}": ' + (', '.join(sorted(bad)) if bad else 'no repeat beyond the name, 2-4 words'))
+    # what each A/B pair says when read as one line: on 28 Dec 2026 "$19.6 billion" in a title beside MUSK'S AI BILL read as the AI bill, which was $16.4 billion (P104)
+    for k, pp in pairs.items():
+        t = m.get(pp['title'], ''); w = m.get(pp['thumbnail'] + '_text', '').replace(' / ', ' ').replace('|', ' ')
+        if not t or not w: continue
+        mt, mw = (set(re.findall(r'[$€£]\s?\d[\d,.]*', x)) for x in (t, w))
+        lone = 'title' if mt - mw else 'thumbnail' if mw - mt else ''
+        add('WARN' if lone else 'PASS', f'{k} read as one line: "{w}" + "{t}"' + (f'. The money figure of the {lone} is not in the other half: would a viewer take it for the amount of what the other half names?' if lone else ''))
     if m.get('title_b'):
         tb = lint(m['title_b'], '')
         if tb: add('PASS' if tb.get('score', 0) >= 85 else 'WARN', f"title B score {tb.get('score')}/100")
@@ -72,6 +101,8 @@ def main(v, length=None):
     for f in FIXED: add('PASS' if f.lower() in desc.lower() else 'FAIL', f'description has "{f}"')
     if len(desc) > 5000: add('FAIL', f'description {len(desc)} characters (max 5000)')
     if 'Sources' not in desc: add('FAIL', 'description has no Sources section')
+    try: out += photo_lines(v, desc)
+    except Exception as e: add('WARN', f'the photographs of the scene file could not be read ({type(e).__name__}: {str(e)[:80]})')
     # searches (from UPLOAD.md "The three searches")
     s3 = re.findall(r'^\d\.\s*"([^"]+)"', up, re.M)
     if len(s3) < 3: add('WARN', 'UPLOAD.md lists fewer than 3 searches the video should win')

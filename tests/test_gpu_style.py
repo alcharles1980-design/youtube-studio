@@ -41,6 +41,12 @@ def test_v5_takes_its_style_and_people_only_where_the_note_says():
         assert all('no words, no signs, no logos' in p and 'Nothing drawn with lettering' in p for p in got.values()), got
 
 
+def test_only_a_note_that_asks_for_a_rocket_names_one():
+    own = {'style': PHOTO, 'portrait_style': PAINT}      # INBOX i606: the fixed sentence put rockets in server racks and orchards
+    assert 'ocket' not in g.prompt({'note': 'A row of server racks.'}, own) and g.GUARD.endswith(g.ROCKETS)
+    for n in ('A rocket on its pad.', 'Two Falcon boosters landing.'): assert g.prompt({'note': n}, own).endswith(g.ROCKETS), n
+
+
 def test_a_style_that_cannot_be_trusted_launches_nothing():
     bad = ['{', '[]', {'version': 'v5'}, {'version': 'v5', 'style': ''}, {'version': 'v5', 'style': 3}, {'version': 'v4', 'style': PHOTO}, {'style': PHOTO}, {'version': 'v5 draft'}, {'version': 'v5.1.2', 'style': PHOTO},
            {'version': 'v5', 'style': PHOTO, 'portrait_style': ' '}, {'version': 'v5', 'style': PHOTO}]      # the last: the notes have a portrait and no portrait_style

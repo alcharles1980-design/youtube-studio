@@ -4,9 +4,9 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - Albert 2026-12-17 V14, PL76 -> full video v1: 8 dates said as a bare number before the month -> caught by: contract_check.py, listen_check.py, rules.py
 - Albert 2026-12-17 PL77, PL79 -> full video v1: an incomplete word near 10:00; the body listen-back was not saved... -> caught by: contract_check.py, listen_check.py, test_pipeline_close_listen.py
 - i036 PL75, V12 -> no rule says what happens next. Proposal, ours, not in force: re-voice or re-pick... -> no check yet
-- i044 PL80 -> Not built: a rule line in the README and checklist only; idea: retake_passages.py swap... -> no check yet
 - i057 PL56 -> but no test names the lesson: a test that a fresh copy without the... -> no check yet
-- i109 NEW -> NEW: launch_job.py --hook-only cannot take a joined-hook file, so joined hooks need dummy rows... -> no check yet
-- i128 NEW -> NEW: add launch_job.py `--hook-joined` so joined hooks need no dummy rows; evidence: this run's... -> no check yet
-- i141 NEW -> NEW: a tool that builds body_joined_lines.json from lines.json; evidence: the 63-passage file here. -> no check yet
-- ... and 14 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- i598 PL225 -> Flat, distant narration with breaths before words: a measured voice gate with limits set... -> no check yet
+- i607 NEW -> NEW: drop aecho and the added noise from assemble.py and assemble_joined.py for new videos... -> no check yet
+- i609 NEW -> NEW: the launch guard should print what it counts, evidence: my log said $5.89... -> no check yet
+- i034 PL73 -> check: test:tests/test_pipeline_voice_tools.py
+- ... and 5 more caught by a check: `evals/INBOX.md`

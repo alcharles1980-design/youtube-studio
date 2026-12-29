@@ -25,6 +25,21 @@ def test_a_paragraph_that_ends_on_a_money_figure_is_listed():
     assert len(out) == 1 and '215.9' in out[0], out
 
 
+def test_a_changed_period_and_a_repeated_figure_are_listed():      # INBOX i082, i193, i202
+    out = run('[n] In nine months it lost 4 billion dollars. In the third quarter it made 431 million dollars.\n[n] That 431 million dollars is new.\n\n## Chapter 2\n[n] In the quarter it sold 431 million dollars of chips.')
+    part = lambda head: [l for l in out.split(head, 1)[1].split('\n\n')[0].splitlines()[1:] if l.strip()]
+    assert len(part('PERIOD SWITCH')) == 1 and 'nine months -> a quarter' in part('PERIOD SWITCH')[0], part('PERIOD SWITCH')
+    assert len(part('SAME FIGURE AGAIN')) == 1 and '431 million' in part('SAME FIGURE AGAIN')[0], part('SAME FIGURE AGAIN')
+
+
+def test_only_the_spoken_words_are_counted():      # INBOX i014: a header note and the Sources list bent the rhythm numbers
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / 'script.md'; said = '## Hook\n[n] It was a good year for them. Then it was not.\n'; first = []
+        for t in (said, '# Title\n[draft 5] A long header note that nobody says aloud, at all. Ultimately.\n\n' + said + '\n## Sources\n[c1] A source line. Ultimately.\n\n## Changes\n[r1] Old words here.\n'):
+            f.write_text(t); first.append(subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/ai_tells.py'), str(f)], capture_output=True, text=True, timeout=120).stdout.split('TRIPLETS')[0])
+        assert first[0].startswith('sentences 2,') and first[0] == first[1], first
+
+
 def test_known_wrong_words_on_screen_are_in_the_same_list():
     scene = "scenes:\n- headline: %s\n  spoken: x\n  pictures:\n  - text: {words: '%s'}\n"
     for name, files in (('headline', dict(SCENES_yaml=scene % (WRONG, 'a'))), ('text on a picture', dict(SCENES_yaml=scene % ('a', WRONG))), ('old plan', dict(spec_py=f"SPEC = [{{'t': '{WRONG}'}}]"))):
