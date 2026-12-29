@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/render'))
 import layout_variety, pace_probe, plan_gate, scene_plan, unique_images, variety_check
 
 BUILDER = "BUILDER = 'visuals/v5/build_scenes.py'\nSPEC = []\n"
@@ -193,7 +193,7 @@ def test_a_scene_file_beside_another_film_keeps_the_old_rules(tmp_path, how):
 def test_pace_excuses_only_building_graphics(tmp_path):
     v, work = video(tmp_path, [[picture(4), picture(10, chart=[0.2, 4.0, 8.0]), picture(9, chart=[0.2]), picture(4)]])
     assert pace_probe.excused(v, work) == ['--excuse', '4.00-14.00', '--pictures', '0.00-4.00,23.00-27.00', '--planned', '4.00,14.00,23.00']
-    assert pace_probe.excused(v, tmp_path / 'nothing') == []
+    with pytest.raises(pace_probe.NotJudged): pace_probe.excused(v, tmp_path / 'nothing')
     (v / 'visuals/spec.py').write_text('SPEC = []\n')
     assert pace_probe.excused(v, work) == []
 
@@ -250,6 +250,39 @@ def test_one_normal_picture_may_stay_six_seconds_but_two_may_not(tmp_path):
     assert 'SLOW: 6.0 s' in pace(tmp_path / 'a.mp4', '--pictures', '0.00-3.00,3.00-6.00')
     still_film(tmp_path / 'b.mp4', (Image.new('RGB', (320, 180), (20, 30, 60)), 8))
     assert 'SLOW: 8.0 s' in pace(tmp_path / 'b.mp4', '--pictures', '0.00-8.00')
+
+
+# ---------- the cloud tail job gets what the limits need ----------
+def tail_inputs(tmp, monkeypatch, **kw):
+    """-> (video, work, gather()) with the chunks and films stubbed: what is sent as text, and the key."""
+    import cloud_tail, chunks
+    v, work = video(tmp, [[picture(4), picture(10, chart=[0.2, 4.0, 8.0]), picture(4)]], **kw)
+    (v / 'visuals/v5/graphics.yaml').write_text('{}\n'); (work / 'chunks').mkdir(); (work / 'hook_v.mp4').write_bytes(b'h'); (tmp / 'n.wav').write_bytes(b'w')
+    monkeypatch.setattr(chunks, 'chunk_plan', lambda *a, **k: []); monkeypatch.setattr(cloud_tail, 'pack_voice', lambda w, f: w)
+    return v, work, lambda: cloud_tail.gather(v, work, tmp / 'n.wav', tmp / 'n.wav', 'HEAD')[0]
+
+
+def test_the_tail_job_can_judge_pace_from_what_it_is_sent(tmp_path, monkeypatch):
+    import cloud_tail
+    v, work, gather = tail_inputs(tmp_path, monkeypatch)
+    spec = gather(); job = tmp_path / 'job' / v.name
+    cloud_tail.unpack(spec, job, tmp_path / 'job/work')
+    want = pace_probe.excused(v, work)
+    assert '--excuse' in want and pace_probe.excused(job, tmp_path / 'job/work') == want
+    for f in (work / 'meta.json', v / 'visuals/v5/graphics.yaml', v / 'visuals/SCENES.yaml'):
+        before = gather()['key']; f.write_text(f.read_text() + ' \n')
+        assert gather()['key'] != before, f
+    assert "'pyyaml'" in (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text()      # the job reads SCENES.yaml
+
+
+@pytest.mark.parametrize('gone', ['meta.json', 'visuals/v5/build_scenes.py'])
+def test_a_scene_video_missing_an_input_is_never_judged_without_it(tmp_path, monkeypatch, gone):
+    import cloud_tail
+    v, work, gather = tail_inputs(tmp_path, monkeypatch)
+    (work / gone if gone == 'meta.json' else v / gone).unlink()
+    with pytest.raises(cloud_tail.NotReady, match='could not judge this scene video'): gather()
+    failed, text = pace_probe.finished_pace(tmp_path / 'no.mp4', 0.0, None, v, work)
+    assert failed is None and text.startswith('PACE: NOT RUN: '), text
 
 
 # ---------- the drawing checks (scene_drawn.py) ----------

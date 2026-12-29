@@ -59,7 +59,7 @@ def finish(video, work, hook_wav, body_wav, draft=False, py=sys.executable, prog
     import pace_probe
     step('pace')
     _fail, _txt = pace_probe.finished_pace(work / 'phone-720p.mp4', hook_s, _end, video, work); print(_txt)
-    if _fail is None: print('PACE NOT RUN on the finished render (heavy lock or disk floor): do not deliver until `pace_probe.py finished` has run.'); rc = rc or 3
+    if _fail is None: print('PACE NOT RUN on the finished render (the reason is above; else heavy lock or disk floor): do not deliver until `pace_probe.py finished` has run.'); rc = rc or 3
     if _fail: print('PACE FAIL on the finished render (PILOT_LESSONS 163): still stretches over the limit, see above; do not deliver. Fix visuals/, film the paragraph with shoot.py --probe 6 --range, check with pace_check, render again.'); rc = rc or 1
     sys.stdout.flush()
     first(rc)      # the first version is complete: the upload copy changes no check

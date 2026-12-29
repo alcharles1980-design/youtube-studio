@@ -111,7 +111,9 @@ def pace_into_map(work, out, video=None):
     pace_probe.keep_probe(work, out)                                                   # kept beside the pack so a later difference can be diffed
     # (20 Dec 2026) judge only up to the end of the narration: after it comes the engine's end card, which holds by design (final_check skips it too).
     end = (narration_end(pathlib.Path(video)) if video else None) or narration_end(pathlib.Path(work))
-    excuse = pace_probe.excused(video, work) if video else []
+    try: excuse = pace_probe.excused(video, work) if video else []
+    except pace_probe.NotJudged as e:
+        t = m.read_text().split('\n'); t.insert(1, f'PACE NOT RUN: {e}; nothing was measured'); m.write_text('\n'.join(t)); print(t[1]); return dict(fail=None, slow='', head=str(e))
     r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe] + (['--dur', f'{end:.2f}'] if end else []) + excuse, capture_output=True, text=True)
     res = pace_check.summarise(r.stdout, r.returncode)
     t = m.read_text().split('\n')
