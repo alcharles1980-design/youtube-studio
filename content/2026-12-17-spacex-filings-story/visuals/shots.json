@@ -510,5 +510,309 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool"
+ },
+ "v6_p06_green": {
+  "setting": "glass greenhouse on red ground",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p06_engine": {
+  "setting": "rocket engine against a blue wall",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p06_missiles": {
+  "setting": "long old missile on a transporter at a snowy hangar",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p06_portrait": {
+  "setting": "painted founder, young, green ground",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "illustration",
+  "tone": "cool"
+ },
+ "v6_p06_senate": {
+  "setting": "curved committee bench",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p08_fail": {
+  "setting": "atoll with black smoke",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p08_fuel": {
+  "setting": "leaking fuel line flange",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p08_debris": {
+  "setting": "scorched engine section on a surf beach",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p08_dawn": {
+  "setting": "palm trunk and dawn sea",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p13_storm": {
+  "setting": "storm over an island",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p13_alt": {
+  "setting": "rocket stage above the blue limb",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p13_letter": {
+  "setting": "man writing under a desk lamp",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p14_pad": {
+  "setting": "island launch pad at violet dusk",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p14_portrait": {
+  "setting": "painted founder, 2008, red ground",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "illustration",
+  "tone": "warm"
+ },
+ "v6_p14_room": {
+  "setting": "dark empty control desks",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p14_lift": {
+  "setting": "lift off from a palm beach",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p14_orbit": {
+  "setting": "rocket upright over earth on black",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p17_phone": {
+  "setting": "telephone by a snowy window",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p17_office": {
+  "setting": "office desks after a party",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p20_breakup": {
+  "setting": "thin trail and white puff high in a blue sky",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p20_land": {
+  "setting": "landed booster between two floodlight masts",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p20_smoke": {
+  "setting": "standing stage in drifting smoke",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p22_hall": {
+  "setting": "seated audience and blank screen",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p26_mars": {
+  "setting": "satellites over earth with mars",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p35_stage": {
+  "setting": "empty lectern before a red curtain",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p35_tomars": {
+  "setting": "mars through a cabin porthole",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p35_exchange": {
+  "setting": "columned exchange at pink dusk",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p47_booster": {
+  "setting": "tower arms holding a booster at sunset",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p47_ship": {
+  "setting": "tower arms holding a ship at blue hour",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p47_mars": {
+  "setting": "lone mast and domes on mars",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p22_city": {
+  "setting": "domes on a red plain at midday",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p06_mics": {
+  "setting": "empty witness chair and microphones",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p13_night": {
+  "setting": "man at a laptop by a night window",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p14_storm": {
+  "setting": "dark island under a storm shelf",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p14_stage": {
+  "setting": "stage falling away above clouds",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5q_p52_c01": {
+  "setting": "bank trading room with blue screens",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v6_p20_watch": {
+  "setting": "silhouettes watching a light on a night horizon",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v6_p26_payers": {
+  "setting": "white cottages with flat antennas on a green hill",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
  }
 }
