@@ -88,7 +88,9 @@ def prepare(a):
     todo, first = list(enumerate(J)), 1
     if a.new_only:                       # only what no take in --takes-dir says; new job numbers, so nothing already voiced is touched
         if not a.takes_dir: raise SystemExit('DIRECTED: --new-only needs --takes-dir (where the takes already voiced are)')
-        have = {tuple(words(r['say'])) for f in pathlib.Path(a.takes_dir).glob('j*/rows.json') for r in load(f)}
+        td = pathlib.Path(a.takes_dir); known = list(td.glob('j*/rows.json'))
+        if not known and not list(td.glob('j*/wav/*.wav')): raise SystemExit(f'DIRECTED: {td} holds no take; check --takes-dir')
+        have = {tuple(words(r['say'])) for f in known + jobfiles(v, a.version) for r in load(f)}      # fetch may not have written rows.json yet: the job files count too
         todo = [(k, r) for k, r in todo if tuple(words(r['say'])) not in have]
         if not todo: raise SystemExit('DIRECTED: every passage already has takes; nothing to voice')
         first = max([number(f) for f in jobfiles(v, a.version)] or [0]) + 1
@@ -145,6 +147,7 @@ def fetch(a):
         else:
             tar = H.hf_hub_download(L.REPO, f'{prefix(a, j)}/wav.tar', repo_type='dataset'); L.unpack(tar, d)
             print(f'job {j}: takes fetched; no job id found in costs.csv: run launch_job.py --fetch for its cost')
+        d.mkdir(parents=True, exist_ok=True); shutil.copy(jobfile(v, a.version, j), d / 'rows.json')      # what these takes say
         try: shutil.copy(H.hf_hub_download(L.REPO, f'{prefix(a, j)}/words.json', repo_type='dataset'), d / 'words.json')
         except Exception: print(f'job {j}: no words.json (the takes will be transcribed here)')
 

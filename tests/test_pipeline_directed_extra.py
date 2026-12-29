@@ -6,6 +6,20 @@ sys.path[:0] = [str(ROOT / 'pipeline/voice')]
 import directed as X
 
 
+def refused(argv):
+    try: X.main(argv)
+    except SystemExit as e: return str(e)
+    return ''
+
+
+def setup(d):
+    v = d / 'video/voice'; v.mkdir(parents=True)
+    lines = [dict(p=p, s=0, sec='S', vis='', text=t, say=t) for p, t in enumerate(['Old first line.', 'A brand new story line.', 'Old second line.'])]
+    (v / 'lines.json').write_text(json.dumps(lines))
+    (v / 'v5_settings.json').write_text(json.dumps({'categories': {'warm': {'A': [.6, .36], 'B': [.8, .3], 'level': 0}}, 'paragraphs': {'0': 'warm', '1': 'warm', '2': 'warm'}}))
+    return v, lines
+
+
 def main():
     fails = []
     with tempfile.TemporaryDirectory() as d:
@@ -37,6 +51,17 @@ def main():
         if not (v / 'v6_joined_lines.json').exists(): fails.append('--name v6: joined lines not written under v6')
         q = json.loads((v / 'directed_A_job2.json').read_text())[0]['takes'][0]
         if not (q['exag'] < .6 and q['cfg'] < .36): fails.append(f'a quote passage has no change of tone: {q}')
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d); v, lines = setup(d)
+        # v6tools_review1 S4: fetch writes no rows.json; what the job files already hold is voiced, and a takes folder with nothing is refused
+        td = d / 'takes'; (td / 'j1/wav').mkdir(parents=True)
+        args = ['prepare', str(d / 'video'), '--version', 'A', '--takes', '2', '--jobs', '1', '--new-only', '--takes-dir']
+        (d / 'empty').mkdir()
+        if not refused(args + [str(d / 'empty')]): fails.append('S4: an empty takes folder was accepted: every passage would be voiced again')
+        (td / 'j1/wav/000_00.wav').write_bytes(b'x')
+        (v / 'directed_A_job1.json').write_text(json.dumps([dict(say=l['say'], full_row=k, takes=[{}]) for k, l in enumerate(lines) if k != 1]))
+        X.main(args + [str(td)])
+        if not refused(args + [str(td)]): fails.append(f'S4: the same words were prepared twice: {[f.name for f in X.jobfiles(v, "A")]}')
     print('\n'.join(fails) if fails else 'directed extra-passage tests: all good')
     return 1 if fails else 0
 
