@@ -95,3 +95,4 @@ date,area,event,real,findings,source,sha
 2026-12-28,cloud-render,review,1,G1,docs/reviews/first-look_review2.md,c70494730b418fbf49fca64d3d1610cf5122a727f95c2fbcd7077eb4dbd09325
 2026-12-28,cloud-render,review,0,,docs/reviews/first-look_review3.md,763991dc18ddd23c33b661d9908a3cd8f380a9c59ea44df6eb3472eb6c57c50b
 2026-12-28,review-gates,review,3,L1;L2;L3,docs/reviews/lessons_review.md,de393218ba133b2b3ff0aa08aad7002ac4320cf78e0f4583404c84c5d6e04f23
+2026-12-28,review-learning,review,0,,docs/reviews/lessons_review2.md,d3db42775829374e9339edd309aff232a2f5311941d1f12f8a3473c09c4b6827
