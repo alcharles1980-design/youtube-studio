@@ -1,7 +1,7 @@
 """Two lists of pipeline/qa/ai_tells.py. Run: python3 tests/test_ai_tells_lists.py
 i196 (R16, Albert, 19 Dec 2026: every financial number is followed by its summary): a paragraph that ENDS on a money figure is listed, one that goes on is not.
 i164: a wording on the known-wrong list is found on screen too (the scene file, or the old picture plan), and the callers that read the list then fail."""
-import pathlib, subprocess, sys, tempfile
+import json, pathlib, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts')); import precheck
 WRONG = 'It cost them nothing'      # a pattern of known_wrong.tsv
@@ -10,7 +10,8 @@ WRONG = 'It cost them nothing'      # a pattern of known_wrong.tsv
 def run(script='[n] It was a good year for them.', **visuals):
     with tempfile.TemporaryDirectory() as d:
         v = pathlib.Path(d); (v / 'visuals').mkdir(); (v / 'script.md').write_text('## Hook\n' + script + '\n')
-        for name, text in visuals.items(): (v / 'visuals' / name.replace('_', '.')).write_text(text)
+        (v / 'visuals/v5').mkdir()
+        for name, text in visuals.items(): (v / 'visuals' / dict(graphics='v5/graphics.yaml').get(name, name.replace('_', '.'))).write_text(text)
         r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/ai_tells.py'), str(v / 'script.md')], capture_output=True, text=True, timeout=120)
         assert r.returncode == 0, r.stderr
         return r.stdout
@@ -30,6 +31,30 @@ def test_known_wrong_words_on_screen_are_in_the_same_list():
         out = run(**files); assert 'on screen, ' in out and not precheck.ai_tells_ok(out), (name, out[-300:])
     clean = run(SCENES_yaml=scene % ('a', 'b'), spec_py=f"SPEC = ['{WRONG}']"); assert precheck.ai_tells_ok(clean), 'a scene video is judged by its scene file, not by the plan of another film: ' + clean[-300:]
     broken = run(SCENES_yaml='scenes: [a: b: c'); assert '[UNREAD]' in broken and not precheck.ai_tells_ok(broken), broken[-300:]
+
+
+def test_every_kind_of_text_a_scene_film_draws_is_read():
+    """lessons_review L2: only headline, words, source line and credit were read. The fields are the ones of the SpaceX v5 plan and its builder (build_scenes.py); the last two are keys nobody uses yet."""
+    pic = lambda **g: json.dumps({'scenes': [{'scene': 's1', 'headline': 'a', 'spoken': 'a', 'pictures': [dict({'file': 'a.jpg', 'layout': 'chart', 'text': {'words': 'a'}}, **g)]}]})
+    graph = lambda **g: dict(SCENES_yaml=pic(graphic=g))
+    side = lambda d: dict(SCENES_yaml=pic(), graphics=json.dumps(d))
+    drawn = {
+        'credit': dict(SCENES_yaml=pic(credit=WRONG)), 'source line': dict(SCENES_yaml=json.dumps({'scenes': [{'headline': 'a', 'source_line': WRONG}]})),
+        'chart title': graph(title=WRONG), 'bar label': graph(bars=[dict(label=WRONG, value=1)]), 'shown value': graph(bars=[dict(label='a', shown=WRONG)]),
+        'card, big': graph(terms=[dict(big=WRONG)]), 'card, small': graph(terms=[dict(big='a', small=WRONG)]), 'ring label': graph(rings=[dict(label=WRONG, share=.5)]),
+        'document line': graph(lines=[dict(text=WRONG)]), 'document, one sentence on two lines': graph(lines=[dict(text='It cost them'), dict(text='nothing')]),
+        'list text': graph(list=[dict(n=1, text=WRONG)]), 'timeline, when': graph(points=[dict(when=WRONG)]), 'timeline, what': graph(points=[dict(when='a', what=WRONG)]),
+        'map name': graph(places=[dict(name=WRONG, lat=1)]), 'map note': graph(places=[dict(name='a', note=WRONG)]), 'payer name': graph(payers=[dict(name=WRONG)]),
+        'payer, when': graph(payers=[dict(name='a', when=WRONG)]), 'document heading (note)': graph(note=WRONG), 'marked up': graph(title='It <b>cost</b> them&#32;nothing'),
+        'panel title': side({'p1.0': dict(mode='bars', title=WRONG)}), 'panel item': side({'p1.0': dict(mode='bars', items=[['a', 1, WRONG, 'cyan']])}),
+        'panel, big': side({'p1.0': dict(mode='share', big=WRONG)}), 'panel, sub': side({'p1.0': dict(mode='share', sub=WRONG)}),
+        'screen in a picture': side({'screens': {'pic': [dict(kind='plate', t=WRONG)]}}), 'screen, second line': side({'screens': {'pic': [dict(t='a', s=WRONG)]}}),
+        'split bar label': side({'split': {'Some': dict(total='a', total_label=WRONG)}}), 'payer caption': side({'payer_pictures': {'NASA': ['a.jpg', WRONG]}}),
+        'a new key': graph(footnote=WRONG), 'a new list': graph(callouts=[[WRONG]])}
+    missed = [k for k, files in drawn.items() if precheck.ai_tells_ok(run(**files))]; assert not missed, f'drawn and not read: {missed}'
+    unseen = {'spoken cue': graph(bars=[dict(label='a', on=WRONG)]), 'map view': graph(view=WRONG), 'link to the next scene': dict(SCENES_yaml=json.dumps({'scenes': [{'headline': 'a', 'link_to_next': WRONG}]})),
+              'placing': side({'layout': {'pic': dict(text=WRONG)}})}
+    wrong = [k for k, files in unseen.items() if not precheck.ai_tells_ok(run(**files))]; assert not wrong, f'never on screen and flagged: {wrong}'
 
 
 if __name__ == '__main__':
