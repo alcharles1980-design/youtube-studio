@@ -1,0 +1,503 @@
+[
+ {
+  "p": 1,
+  "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+  "idx": [
+   2
+  ],
+  "text": "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.",
+  "sec": "Hook",
+  "para": 1,
+  "full_row": 1,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off."
+   }
+  ]
+ },
+ {
+  "p": 8,
+  "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+  "idx": [
+   12,
+   13
+  ],
+  "text": "Its first rocket was Falcon 1, the one that failed in March 2006. The FAA thought that first failure had been caused by a fuel leak.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 8,
+  "full_row": 8,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   }
+  ]
+ },
+ {
+  "p": 12,
+  "say": "Raising it was hard. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves.",
+  "idx": [
+   19,
+   20
+  ],
+  "text": "Raising it was hard. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 12,
+  "full_row": 12,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Raising it was hard. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Raising it was hard. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Raising it was hard. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Raising it was hard. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Raising it was hard. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Raising it was hard. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves."
+   }
+  ]
+ },
+ {
+  "p": 25,
+  "say": "Starlink went on to win millions of subscribers. A launch is paid for once, but a subscription brings money in every month. Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.",
+  "idx": [
+   44,
+   45,
+   46
+  ],
+  "text": "Starlink went on to win millions of subscribers. A launch is paid for once, but a subscription brings money in every month. Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 24,
+  "full_row": 25,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Starlink went on to win millions of subscribers. A launch is paid for once, but a subscription brings money in every month. Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Starlink went on to win millions of subscribers. A launch is paid for once, but a subscription brings money in every month. Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Starlink went on to win millions of subscribers. A launch is paid for once, but a subscription brings money in every month. Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Starlink went on to win millions of subscribers. A launch is paid for once, but a subscription brings money in every month. Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Starlink went on to win millions of subscribers. A launch is paid for once, but a subscription brings money in every month. Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Starlink went on to win millions of subscribers. A launch is paid for once, but a subscription brings money in every month. Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile."
+   }
+  ]
+ },
+ {
+  "p": 26,
+  "say": "There's even a secure version, Starshield, for U.S. national security.",
+  "idx": [
+   47
+  ],
+  "text": "There's even a secure version, Starshield, for US national security.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 24,
+  "full_row": 26,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There's even a secure version, Starshield, for U.S. national security."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There's even a secure version, Starshield, for U.S. national security."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There's even a secure version, Starshield, for U.S. national security."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There's even a secure version, Starshield, for U.S. national security."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There's even a secure version, Starshield, for U.S. national security."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There's even a secure version, Starshield, for U.S. national security."
+   }
+  ]
+ },
+ {
+  "p": 27,
+  "say": "Sales almost tripled in two years, from three point nine billion dollars in twenty twenty-three to eleven point four billion in twenty twenty-five.",
+  "idx": [
+   48
+  ],
+  "text": "Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 25,
+  "full_row": 27,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Sales almost tripled in two years, from three point nine billion dollars in twenty twenty-three to eleven point four billion in twenty twenty-five."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Sales almost tripled in two years, from three point nine billion dollars in twenty twenty-three to eleven point four billion in twenty twenty-five."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Sales almost tripled in two years, from three point nine billion dollars in twenty twenty-three to eleven point four billion in twenty twenty-five."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Sales almost tripled in two years, from three point nine billion dollars in twenty twenty-three to eleven point four billion in twenty twenty-five."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Sales almost tripled in two years, from three point nine billion dollars in twenty twenty-three to eleven point four billion in twenty twenty-five."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Sales almost tripled in two years, from three point nine billion dollars in twenty twenty-three to eleven point four billion in twenty twenty-five."
+   }
+  ]
+ },
+ {
+  "p": 35,
+  "say": "Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them.",
+  "idx": [
+   63,
+   64
+  ],
+  "text": "Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them.",
+  "sec": "Chapter 4: A third business, and a share sale",
+  "para": 32,
+  "full_row": 35,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them."
+   }
+  ]
+ },
+ {
+  "p": 65,
+  "say": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
+  "idx": [
+   136,
+   137,
+   138
+  ],
+  "text": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 50,
+  "full_row": 65,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published."
+   }
+  ]
+ },
+ {
+  "p": 67,
+  "say": "The filings also set out what could go wrong. A single customer of the AI business accounted for thirty-four point five percent of SpaceX's sales in that same quarter. The filing doesn't name it, so any name would be a guess.",
+  "idx": [
+   140,
+   141,
+   142
+  ],
+  "text": "The filings also set out what could go wrong. A single customer of the AI business accounted for 34.5 percent of SpaceX's sales in that same quarter. The filing doesn't name it, so any name would be a guess.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 51,
+  "full_row": 67,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The filings also set out what could go wrong. A single customer of the AI business accounted for thirty-four point five percent of SpaceX's sales in that same quarter. The filing doesn't name it, so any name would be a guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The filings also set out what could go wrong. A single customer of the AI business accounted for thirty-four point five percent of SpaceX's sales in that same quarter. The filing doesn't name it, so any name would be a guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The filings also set out what could go wrong. A single customer of the AI business accounted for thirty-four point five percent of SpaceX's sales in that same quarter. The filing doesn't name it, so any name would be a guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The filings also set out what could go wrong. A single customer of the AI business accounted for thirty-four point five percent of SpaceX's sales in that same quarter. The filing doesn't name it, so any name would be a guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The filings also set out what could go wrong. A single customer of the AI business accounted for thirty-four point five percent of SpaceX's sales in that same quarter. The filing doesn't name it, so any name would be a guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The filings also set out what could go wrong. A single customer of the AI business accounted for thirty-four point five percent of SpaceX's sales in that same quarter. The filing doesn't name it, so any name would be a guess."
+   }
+  ]
+ },
+ {
+  "p": 79,
+  "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step.",
+  "idx": [
+   169,
+   170,
+   171
+  ],
+  "text": "During 2027, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step.",
+  "sec": "Payoff",
+  "para": 60,
+  "full_row": 79,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step."
+   }
+  ]
+ }
+]

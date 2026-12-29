@@ -1,0 +1,86 @@
+== shot_kind
+SHOTS: 325 of 325 pictures labelled, 11 chapter(s), 8 framing+kind combinations
+SHOT_KIND: PASS (0 FAIL, 0 WARN; R19 strict)
+== layout_variety
+LAYOUT: 8 types; share map 15%, document-zoom 15%, chart 15%, quote 15%, full-bleed photo 15%, timeline 14%
+LAYOUT_VARIETY: PASS (0 FAIL, 0 WARN; R18 strict)
+== unique_images
+FAIL COUNT: 5.2 different images a paragraph on average (R19a: FAIL under 8; the target is 16)
+FAIL COUNT: paragraph 1 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 2 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 3 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 5 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 6 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 8 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 9 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 10 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 11 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 12 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 13 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 14 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 15 has 3 different images (R19a: none under 6)
+FAIL COUNT: paragraph 16 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 18 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 20 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 22 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 23 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 25 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 26 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 27 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 29 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 30 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 31 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 32 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 36 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 38 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 41 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 43 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 44 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 45 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 47 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 50 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 51 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 52 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 54 has 5 different images (R19a: none under 6)
+FAIL COUNT: paragraph 55 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 56 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 58 has 3 different images (R19a: none under 6)
+FAIL COUNT: paragraph 59 has 4 different images (R19a: none under 6)
+FAIL COUNT: paragraph 60 has 5 different images (R19a: none under 6)
+WARN UNIQUE: 5.2 distinct images a paragraph on average (WARN under 8)
+UNIQUE: 325 images, 62 paragraphs, 5.2 distinct a paragraph, longest stretch without a new background 4.8 s
+UNIQUE_IMAGES: FAIL (42 FAIL, 1 WARN; R18 strict)
+== near_copy
+FAIL NEARCOPY: 40 of 325 pictures are not on this disk so they were not fingerprinted (e.g. v5g_p00_chart, v5g_p01_map, v5g_p04_chart); fetch them from visuals/media_manifest.json first
+NEARCOPY: 285 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
+NEAR_COPY: FAIL (1 FAIL, 0 WARN; R19 strict)
+== archive_sources
+WARN ARCHIVE: no package description yet, so the credit line of nasa_2010_11_24_maf_aerials_city_8x10 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_ksc_20180206_ph_kls02_0042 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss073e0735314 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_ksc_2010_5801 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss047e050792 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss067e014471 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_ksc_2012_5707 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_ksc_20171215_ph_kls01_0093 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_ksc_2011_5103 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_0700860 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss023e057948 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss028e007274 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss052e004998 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss072e159172 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss069e032998 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss062e082060 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss070e062746 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss059e104771 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss065e027390 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss070e129384 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss063e025381 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_ksc_20230314_ph_kno07_0013 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss067e302248 was not checked in it
+WARN ARCHIVE: no package description yet, so the credit line of nasa_iss023e058455 was not checked in it
+ARCHIVE: 24 archive item(s), 23 file(s), 0 chapter(s) with a real subject
+ARCHIVE_SOURCES: PASS (0 FAIL, 24 WARN; R18 strict)
+== spend_check
+SPEND: 97 costs row(s), $8.45 of $11; 39 job(s)
+SPEND_CHECK: PASS (0 FAIL, 0 WARN; R18 strict)

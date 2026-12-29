@@ -40,6 +40,7 @@ PILOT_LESSONS 119 -> low on disk: `python3 scripts/media_prune.py clean` (dry ru
 
 **Documentary imagery, R18 (added 20 Dec 2026, Albert 16:10 ET; numbers: `channel/imagery_targets.json`; schemas: `channel/SOURCES_YAML.md`):**
 R18c -> motion: the frame-difference pass on the pack's probe film shows no region still over 2 s (motion_check --probe)
+P28, P29 -> relevant pictures, tied text, no parallax: RULES R1 (no check)
 R18e -> text fits: the pack's textfit.json shows every text box inside its container and clear of other text; a FAIL names the paragraph, the step and both texts (text_fit)
 R18h -> a cloud render (Hugging Face CPU Jobs, split by chunk, cpu-upgrade) is accepted only when its final_check equals a local render's; record it in visuals/jobs.yaml and sessions/costs.csv (spend_check)
 

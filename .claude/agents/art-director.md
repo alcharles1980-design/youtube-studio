@@ -51,6 +51,8 @@ PILOT_LESSONS 98 -> no overlay over text, edges, Analyst or charts (overlay_over
 R18a -> no scene image twice, a new background at least every 6 s, 4+ distinct images a paragraph (unique_images)
 R18b -> archive pictures only with a sources.yaml row and an allowed licence; the source-researcher writes the rows, you place the pictures (archive_sources)
 R18c -> every background moves: parallax, a camera move or moving elements; no region still over 2 s (motion_check)
+P28, P29 -> relevant pictures, tied text, no parallax: RULES R1 (no check)
+P28 -> run `shot_kind.py` and `near_copy.py` before the pictures review (no check)
 R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in a row (layout_variety)
 R18f -> at most 10 AI clips, only on scenes tagged key_moment (clips_check); R18g -> models only from channel/models_allowed.yaml, every job in sessions/costs.csv (spend_check)
 R18i -> realistic AI scenes or clips: set ai_disclosure and the UPLOAD.md altered-content line (ai_disclosure)

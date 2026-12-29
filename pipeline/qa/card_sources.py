@@ -158,10 +158,47 @@ def entries_using(video):
 def check_ids(video, names_):
     return [f'IDS: "{n}" has a digit in its id (PILOT_LESSONS 102): rename it without digits (words only)' for n in sorted(names_) if re.search(r'\d', n)]
 
+def run_scenes(v):
+    """visuals/SCENES.yaml: every figure a scene puts on screen (headline, picture text, panel) has a claims row, and the scene's source_line names
+    that row's document (or says it is our own sum): the card rule, measured where this film writes its words."""
+    import yaml, scene_plan
+    cf = v / 'claims.yaml'
+    if not cf.exists(): return ['CARD-SOURCES: no claims.yaml, so no figure on screen has a row'], []
+    rows = (yaml.safe_load(cf.read_text()) or {}).get('claims') or []
+    fails, warns = [], []; judged = 0; on = {}
+    for sc_, i, p, extra in scene_plan.pictures(v): on.setdefault(str(sc_.get('scene')), []).extend(scene_plan.shown_text(p, extra))
+    for sc in scene_plan.scenes(v):
+        sid = str(sc.get('scene')); line = str(sc.get('source_line') or '')
+        texts = [str(sc.get('headline') or '')] + on.get(sid, [])
+        figs = []
+        for t in texts:
+            for f in figures(t):
+                if f not in figs: figs.append(f)
+        mine = owned('scene ' + sid, '', rows)
+        for fig in figs:
+            judged += 1
+            cand = rows_for(fig, rows)
+            if not cand: fails.append(f'{sid}: the figure {fig[0]} has no claims.yaml row'); continue
+            cand = [r for r in cand if r.get('id') in mine] or cand
+            if OWN.search(line) and any(r.get('kind') == 'own' for r in cand): continue
+            tagsets = [doc_tags(r.get('source')) for r in cand if r.get('kind') != 'own' and r.get('source')]
+            if any(r.get('kind') == 'own' for r in cand) and all(r.get('kind') == 'own' or not r.get('source') for r in cand):
+                fails.append(f'{sid}: {fig[0]} is our own sum (rows {", ".join(r["id"] for r in cand[:3])}) but the source line "{line[:70]}" does not say "our arithmetic"/"our sums"/"our reading"'); continue
+            if not tagsets: continue
+            if any(tags and names(line, tags) for tags in tagsets): continue
+            if not any(tagsets): warns.append(f'{sid}: the source of rows {", ".join(r["id"] for r in cand[:3])} names no document we know; not judged'); continue
+            want = sorted({t[0] for tags in tagsets for t in tags})
+            fails.append(f'{sid}: {fig[0]} comes from row {", ".join(r["id"] for r in cand[:3])} ({want}), but the source line "{line[:70] or "none"}" names none of them')
+    lines = ['FAIL CARD-SOURCES ' + x for x in fails] + ['WARN CARD-SOURCES ' + x for x in warns]
+    return fails, lines + [f'CARD-SOURCES: {judged} figure(s) on screen judged in the scene file']
+
+
 def run(video, quiet=False):
     """-> (fails, lines). A video with no claims.yaml or no panels.py / charts.py has nothing to read: ([], [])."""
     import yaml
     v = pathlib.Path(video); cf = v / 'claims.yaml'
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+    if scene_plan.has(v): return run_scenes(v)
     if not cf.exists() or not ((v / 'visuals/panels.py').exists() or (v / 'visuals/charts.py').exists()): return [], []
     rows = (yaml.safe_load(cf.read_text()) or {}).get('claims') or []
     P, C, use = panels(v), charts(v), entries_using(v); fails, warns, lines = [], [], []; judged = 0

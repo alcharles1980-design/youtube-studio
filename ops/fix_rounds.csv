@@ -94,5 +94,15 @@ date,area,event,real,findings,source,sha
 2026-12-28,cloud-render,review,1,F1,docs/reviews/first-look_review.md,f8c4364ef92a177d7e5b2ba61e5fffa393493c7a295503ef78c537af6414115a
 2026-12-28,cloud-render,review,1,G1,docs/reviews/first-look_review2.md,c70494730b418fbf49fca64d3d1610cf5122a727f95c2fbcd7077eb4dbd09325
 2026-12-28,cloud-render,review,0,,docs/reviews/first-look_review3.md,763991dc18ddd23c33b661d9908a3cd8f380a9c59ea44df6eb3472eb6c57c50b
+2026-12-28,pictures,review,2,F1;F2,docs/reviews/v5tools_review1.md,3945f3614afce16356becc788cd51afaa4565e8c03fbefddbfcc0436bf7cf0d9
+2026-12-28,pictures,review,2,v5scenecheck_review1#1;v5scenecheck_review1#2,docs/reviews/v5scenecheck_review1.md,f67bb7b33403be0d9397d4baf8a42dd8e6de4beda1b9e5efd6adc91ba2cdedc1
+2026-12-28,pictures,review,3,v5scenecheck_review2#1;v5scenecheck_review2#2;v5scenecheck_review2#3,docs/reviews/v5scenecheck_review2.md,19d797d7a406957ca407adb33414b420cd2ae32ccbe64010f4f6b82309ee6fad
+2026-12-28,pictures,thaw,,,memory/APPROVALS.md,62ad67544c0df3f3ec4b5fbdf04f6a5f7ef60aeb2125709a21a5345174441f55
+2026-12-28,pictures,review,0,,docs/reviews/v5tools_review2.md,614126c94165e233c801e080bc022a58908a85492bae8571470e21ec22bcd58c
+2026-12-28,pictures,review,0,,docs/reviews/v5scenecheck_review3.md,3a7fe0c2331e46f77e58d2f14cc30df0e5b839e570a20861adc54dba507bbf5d
+2026-12-28,review-gates,review,0,,docs/reviews/v5branch_review.md,cc167804569583a635ed3d6ff5def5e21ad5db142c9f36558f4fae98b9b4af8a
+2026-12-28,pictures,review,4,R1;R2;R3;R4,docs/reviews/v5limits_review.md,5015324b80c8459bb9832624dff353c0755c8a2b76434a41e35b0cef79c14966
+2026-12-28,pictures,review,0,,docs/reviews/v5limits_review2.md,546ecba259cee5fba5ed355214388c39f96d32eb94c5bf9813b635c77ee92a36
+2026-12-28,pictures,review,0,,docs/reviews/v5late_review.md,bd43a9dc021945775f7abfb7140e89ef577e40ae5443c9966aca9ac4c71ca944
 2026-12-28,review-gates,review,3,L1;L2;L3,docs/reviews/lessons_review.md,de393218ba133b2b3ff0aa08aad7002ac4320cf78e0f4583404c84c5d6e04f23
 2026-12-28,review-learning,review,0,,docs/reviews/lessons_review2.md,d3db42775829374e9339edd309aff232a2f5311941d1f12f8a3473c09c4b6827

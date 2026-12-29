@@ -1,0 +1,18 @@
+PASS  title 30 characters (about 60 show in desktop search)
+PASS  thumbnail A: 1280x720, 1161 KB (needs 1280x720, under 2 MB)
+PASS  thumbnail A "MUSK'S PROFIT ENGINE" shown with title "How SpaceX Makes Money in 2026": no repeat beyond the name, 2-4 words
+PASS  thumbnail B: 1280x720, 1257 KB (needs 1280x720, under 2 MB)
+PASS  thumbnail B "MUSK'S AI BILL" shown with title b "SpaceX Spent $19.6 Billion in 3 Months. Who Pays?": no repeat beyond the name, 2-4 words
+PASS  title B score 98/100
+PASS  title score 100/100 (title.py; aim 85+)
+PASS  description opening: 299 characters before "...more"
+PASS  description has "Not investment advice"
+PASS  description has "synthetic voice"
+PASS  search "how does spacex make money": 4/4 key words in the title or first two lines
+PASS  search "spacex ipo explained": 2/2 key words in the title or first two lines
+PASS  search "starlink profit": 2/2 key words in the title or first two lines
+PASS  hashtags: 3 (#ElonMusk #SpaceX #Business); rule: exactly 3, on the last line
+PASS  tags: 14, 188 characters (rule: 8-15, under 500)
+PASS  chapters: 9, first 0:00, ascending and 10 s+ apart, last inside 15:40
+
+0 FAIL, 0 WARN

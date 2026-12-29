@@ -79,14 +79,24 @@ def spoken_sha(path):
 SCREEN_ALL_FROM = '2026-12-17'      # videos from here: every visuals/*.py counts (older folders keep the two-file sha, so their saved reviews do not change state)
 
 
+def scene_screen_files(folder):
+    """The ONE list of what a scene-file film is drawn from, besides visuals/*.py: visuals/SCENES.yaml and every file under visuals/v5/ (graphics.yaml, the page
+    template, the builder and what it reads). [] for a video without visuals/SCENES.yaml, so its sha and records stay as they were. -> video-relative paths."""
+    folder = pathlib.Path(folder); v5 = folder / 'visuals/v5'
+    if not (folder / 'visuals/SCENES.yaml').is_file(): return []
+    more = sorted(str(p.relative_to(folder)) for p in v5.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc') if v5.is_dir() else []
+    return ['visuals/SCENES.yaml'] + more
+
+
 def screen_sha(folder):
     """Sha of the files that put things on screen, 12 hex; 'none' when there are none: visuals/spec.py and hook_page.py, and for videos from SCREEN_ALL_FROM every other visuals/*.py
     too (21 Dec 2026: SpaceX v4 keeps card text in r18_body.py, trial_ch6.py, panels.py and charts.py; an edit there never made a fact review stale)."""
     folder = pathlib.Path(folder).resolve(); f = folder / 'visuals'; m = re.match(r'(\d{4}-\d{2}-\d{2})-', folder.name)
     parts = [(f / n).read_bytes() if (f / n).is_file() else None for n in ('spec.py', 'hook_page.py')]
     more = sorted(p for p in f.glob('*.py') if p.name not in ('spec.py', 'hook_page.py')) if m and m.group(1) >= SCREEN_ALL_FROM else []
-    if all(x is None for x in parts) and not more: return 'none'
-    blob = b'\0'.join([x or b'' for x in parts] + [p.name.encode() + b'\0' + p.read_bytes() for p in more])
+    scene = scene_screen_files(folder)
+    if all(x is None for x in parts) and not more and not scene: return 'none'
+    blob = b'\0'.join([x or b'' for x in parts] + [p.name.encode() + b'\0' + p.read_bytes() for p in more] + [n.encode() + b'\0' + (folder / n).read_bytes() for n in scene])
     return hashlib.sha256(blob).hexdigest()[:12]
 
 
@@ -116,7 +126,7 @@ def stamp_lines(folder):
 
 def stamps(folder):
     f = pathlib.Path(folder)
-    return {n: sha(f / n) for n in TRACKED}
+    return {n: sha(f / n) for n in TRACKED + scene_screen_files(f)}
 
 
 def git_env():
@@ -217,7 +227,7 @@ def review_status(folder, key='fact_review'):
     day = (re.match(r'\d{4}-\d{2}-\d{2}', f.name) or [''])[0]
     if k in screen_kinds and state == 'current' and screen_stamp not in (None, 'none') and screen_stamp != screen_now \
             and not same(screen_stamp, screen_now):
-        state = 'stalescreen'; snote = f'Screen sha {screen_stamp} is not the screens now ({screen_now}): a screen file (visuals/*.py) changed after this review read them'
+        state = 'stalescreen'; snote = f'Screen sha {screen_stamp} is not the screens now ({screen_now}): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them'
     elif k in screen_kinds and state == 'current' and screen_stamp == 'none' and screen_now != 'none':
         # R24 (15 Dec 2026): "none" means "no screen file existed when the review read the video". Once screens exist, that review never read them.
         state = 'stalescreen'; snote = f'Screen sha is "none" (no screen file existed when this review read the video), but visuals/ holds screens now ({screen_now}): a review that has not read them is stale'

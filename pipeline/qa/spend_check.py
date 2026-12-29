@@ -59,7 +59,8 @@ def counted(rows):
     return _spend.counted(rows)
 
 
-def analyse(jobs, rows, status_text='', t=None, allowed=None):
+def analyse(jobs, rows, status_text='', t=None, allowed=None, own=None):
+    """own: this video's own figure from scripts/engine.py video_budget() (or None): the total may reach it. It never excuses a run over max_run_usd."""
     T = t or ip.targets(); s = T['spend']; c = T['cloud']; allowed = allowed if allowed is not None else clips_check.models(); fails = []
     for j in jobs:
         nm = j.get('id') or '(no id)'
@@ -75,9 +76,10 @@ def analyse(jobs, rows, status_text='', t=None, allowed=None):
     for r in rows:
         if money(r) > s['max_run_usd'] and 'albert' not in r.get('approved_by', '').lower() and not word:
             fails.append(f'SPEND: a run cost ${money(r):.2f} ("{r.get("what", "")[:50]}"), over the ${s["max_run_usd"]:g} a run, with no word of Albert recorded')
-    if total > s['max_video_usd'] and not word: fails.append(f'SPEND: this video has cost ${total:.2f}, over ${s["max_video_usd"]:g}, with no word of Albert recorded in status.md')
-    elif word and total > max(cap, s['max_video_usd']): fails.append(f'SPEND: this video has cost ${total:.2f}, over the ${cap:g} his recorded word allows')
-    return fails, [], f'SPEND: {len(rows)} costs row(s), ${total:.2f} of ${max(cap or 0, s["max_video_usd"]):g}; {len(jobs)} job(s)'
+    lim = max(cap or 0, s['max_video_usd'], own or 0)
+    if total > lim and not word and not own: fails.append(f'SPEND: this video has cost ${total:.2f}, over ${lim:g}, with no word of Albert recorded in status.md')
+    elif total > lim: fails.append(f'SPEND: this video has cost ${total:.2f}, over the ${lim:g} his recorded word allows')
+    return fails, [], f'SPEND: {len(rows)} costs row(s), ${total:.2f} of ${lim:g}; {len(jobs)} job(s)'
 
 
 def run(video, costs=None):
@@ -85,7 +87,9 @@ def run(video, costs=None):
     cf = pathlib.Path(costs) if costs else ip.ROOT / s['costs_csv']
     rows = list(csv.DictReader(cf.open())) if cf.exists() else []
     d = ip.load_yaml(v / 'visuals/jobs.yaml') or {}; st = (v / 'status.md').read_text() if (v / 'status.md').exists() else ''
-    return analyse(d.get('jobs') or [], video_rows(rows, v.name), st)
+    sys.path.insert(0, str(ip.ROOT / 'scripts')); import engine
+    cap, _, own = engine.video_budget(v, s['max_video_usd'])
+    return analyse(d.get('jobs') or [], video_rows(rows, v.name), st, own=cap if own else None)
 
 
 if __name__ == '__main__':

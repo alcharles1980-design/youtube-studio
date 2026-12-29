@@ -1,0 +1,503 @@
+[
+ {
+  "p": 3,
+  "say": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
+  "idx": [
+   4
+  ],
+  "text": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
+  "sec": "Hook",
+  "para": 3,
+  "full_row": 3,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?"
+   }
+  ]
+ },
+ {
+  "p": 9,
+  "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets.",
+  "idx": [
+   14,
+   15,
+   16
+  ],
+  "text": "Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 9,
+  "full_row": 9,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   }
+  ]
+ },
+ {
+  "p": 18,
+  "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
+  "idx": [
+   30
+  ],
+  "text": "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.",
+  "sec": "Chapter 2: A customer, then a rocket that comes back",
+  "para": 17,
+  "full_row": 18,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule."
+   }
+  ]
+ },
+ {
+  "p": 23,
+  "say": "A rocket that can fly that often still needs something to carry. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+  "idx": [
+   40,
+   41
+  ],
+  "text": "A rocket that can fly that often still needs something to carry. Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 22,
+  "full_row": 23,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "A rocket that can fly that often still needs something to carry. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "A rocket that can fly that often still needs something to carry. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "A rocket that can fly that often still needs something to carry. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "A rocket that can fly that often still needs something to carry. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "A rocket that can fly that often still needs something to carry. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "A rocket that can fly that often still needs something to carry. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space."
+   }
+  ]
+ },
+ {
+  "p": 28,
+  "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest.",
+  "idx": [
+   49,
+   50,
+   51
+  ],
+  "text": "After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 26,
+  "full_row": 28,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. Here was the part of SpaceX that could pay for the rest."
+   }
+  ]
+ },
+ {
+  "p": 29,
+  "say": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year.",
+  "idx": [
+   52
+  ],
+  "text": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 27,
+  "full_row": 29,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year."
+   }
+  ]
+ },
+ {
+  "p": 52,
+  "say": "All the while, the pile was shrinking. Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months.",
+  "idx": [
+   105,
+   106
+  ],
+  "text": "All the while, the pile was shrinking. Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 43,
+  "full_row": 52,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "All the while, the pile was shrinking. Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "All the while, the pile was shrinking. Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "All the while, the pile was shrinking. Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "All the while, the pile was shrinking. Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "All the while, the pile was shrinking. Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "All the while, the pile was shrinking. Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months."
+   }
+  ]
+ },
+ {
+  "p": 61,
+  "say": "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricity they can draw. SpaceX's computing capacity nearly tripled in a year, to one point seven gigawatts by September twenty twenty-six.",
+  "idx": [
+   126,
+   127,
+   128
+  ],
+  "text": "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricity they can draw. SpaceX's computing capacity nearly tripled in a year, to 1.7 gigawatts by September 2026.",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 49,
+  "full_row": 61,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricity they can draw. SpaceX's computing capacity nearly tripled in a year, to one point seven gigawatts by September twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricity they can draw. SpaceX's computing capacity nearly tripled in a year, to one point seven gigawatts by September twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricity they can draw. SpaceX's computing capacity nearly tripled in a year, to one point seven gigawatts by September twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricity they can draw. SpaceX's computing capacity nearly tripled in a year, to one point seven gigawatts by September twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricity they can draw. SpaceX's computing capacity nearly tripled in a year, to one point seven gigawatts by September twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricity they can draw. SpaceX's computing capacity nearly tripled in a year, to one point seven gigawatts by September twenty twenty-six."
+   }
+  ]
+ },
+ {
+  "p": 71,
+  "say": "And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs. Word came on the twentieth of October twenty twenty-six, when SpaceX said its board had set up a special committee to look at combining the two.",
+  "idx": [
+   150,
+   151
+  ],
+  "text": "And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs. Word came on 20 October 2026, when SpaceX said its board had set up a special committee to look at combining the two.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 54,
+  "full_row": 71,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs. Word came on the twentieth of October twenty twenty-six, when SpaceX said its board had set up a special committee to look at combining the two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs. Word came on the twentieth of October twenty twenty-six, when SpaceX said its board had set up a special committee to look at combining the two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs. Word came on the twentieth of October twenty twenty-six, when SpaceX said its board had set up a special committee to look at combining the two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs. Word came on the twentieth of October twenty twenty-six, when SpaceX said its board had set up a special committee to look at combining the two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs. Word came on the twentieth of October twenty twenty-six, when SpaceX said its board had set up a special committee to look at combining the two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs. Word came on the twentieth of October twenty twenty-six, when SpaceX said its board had set up a special committee to look at combining the two."
+   }
+  ]
+ },
+ {
+  "p": 74,
+  "say": "So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery.",
+  "idx": [
+   158,
+   159,
+   160
+  ],
+  "text": "So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery.",
+  "sec": "Payoff",
+  "para": 57,
+  "full_row": 74,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery."
+   }
+  ]
+ }
+]

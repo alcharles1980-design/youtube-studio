@@ -8,6 +8,7 @@
 
 Input: visuals/image_notes.yaml: `images: {id: {p: paragraph, note: "what the picture shows", w, h, kind?}}` = the script's picture notes, one per unique picture.
 The prompt of each is the HOUSE STYLE (the same words as visuals/background_prompts.py STYLE: storybook editorial illustration, ink outlines, flat warm watercolour, no lettering) + the note.
+From v5 a video sets its own (style_of): visuals/imagery.json "version": "v5" with "style" (and "portrait_style" for notes marked portrait: true); `people: true` on a note allows people in it.
 Pictures are made with Z-Image-Turbo (Apache-2.0) on a100-large in N parallel jobs (never L4: long waits) and land in visuals/backgrounds/<id>.jpg (id = the file name = the name the spec uses),
 with their depth maps (Depth Anything V2 Small, Apache-2.0) in visuals/depth/<id>.png (same job; see depth_motion.py). It appends the model, licence and cost to visuals/jobs.yaml and sessions/costs.csv
 (an ESTIMATE row before each job, the ACTUAL row after). Refuses above the run limit ($3, imagery_targets.json spend.max_run_usd) by worst case.
@@ -24,7 +25,41 @@ STYLE = ("Storybook editorial illustration, ink outlines with flat warm watercol
 GUARD = " No people. Nothing drawn with lettering or numbers. Rockets, if any: smooth plain cylinders, no windows, no fins unless stated."
 
 
-def prompt(it): return STYLE + it['note'].strip() + GUARD
+# A video from v5 on brings its own style (Albert, 27 Dec 2026: realistic, not cartoony): visuals/imagery.json {"version": "v5", "style": "...", "portrait_style": "..."}.
+LETTERING = " No text, no letters, no words, no signs, no logos."      # asked for in every own-style prompt, whatever the style string says
+NOBODY = " No people."
+
+
+def style_of(video):
+    """-> None (the house style, as always: no visuals/imagery.json, or one that is neither v5 nor names a style), or {'style':, 'portrait_style':}. A file that cannot be read,
+    a style on a video that is not v5 or later, or a v5 video with no style is a named refusal before anything is launched: a guess would buy pictures in the wrong style."""
+    f = pathlib.Path(video) / 'visuals/imagery.json'
+    if not f.exists(): return None
+    no = lambda why: SystemExit(f'REFUSED: {f} {why}. Nothing was launched.')
+    try: d = json.loads(f.read_text())
+    except (OSError, ValueError, RecursionError) as e: raise no(f'cannot be read ({type(e).__name__})')
+    if not isinstance(d, dict): raise no('is not an object')
+    kind = ip.version_kind(d.get('version'))
+    if kind == 'unknown': raise no(f'has version {str(d.get("version"))[:30]!r}, not a known form (write v5 or v5.1)')
+    if kind != 'v5':
+        if 'style' in d or 'portrait_style' in d: raise no(f'sets a style but its version is {d.get("version")!r}, not v5 or later')
+        return None
+    out = {}
+    for k in ('style', 'portrait_style'):
+        if k not in d and k == 'portrait_style': continue
+        if not isinstance(d.get(k), str) or not d[k].strip(): raise no(f'says version {d["version"]} and its "{k}" is missing or not a text')
+        out[k] = d[k].strip()
+    return out
+
+
+def prompt(it, own=None):
+    """the house style, or the video's own (`own` = style_of()). Own style: a picture shows people only when its image_notes.yaml entry says `people: true` or `portrait: true`
+    (a portrait takes portrait_style); the lettering ban stays in every case."""
+    if own is None: return STYLE + it['note'].strip() + GUARD
+    portrait = it.get('portrait') is True
+    if portrait and 'portrait_style' not in own: raise SystemExit('REFUSED: a picture note says portrait: true and visuals/imagery.json has no portrait_style. Nothing was launched.')
+    people = portrait or it.get('people') is True
+    return f"{own['portrait_style' if portrait else 'style']} {it['note'].strip()}{LETTERING}{'' if people else NOBODY}{GUARD.replace(NOBODY, '')}"
 
 
 def seed(i): return int(hashlib.md5(i.encode()).hexdigest()[:6], 16)
@@ -39,7 +74,8 @@ def todo(video, rng, made=False):
     """the pictures to make (made=True: every noted picture, whether or not its file is there)"""
     d = ip.load_yaml(pathlib.Path(video) / 'visuals/image_notes.yaml') or {}
     bg = pathlib.Path(video) / 'visuals/backgrounds'
-    return [dict(id=i, prompt=prompt(v), w=v.get('w', 1344), h=v.get('h', 768), seed=seed(i)) for i, v in d.get('images', {}).items()
+    own = style_of(video)
+    return [dict(id=i, prompt=prompt(v, own), w=v.get('w', 1344), h=v.get('h', 768), seed=seed(i)) for i, v in d.get('images', {}).items()
             if rng[0] <= v.get('p', 0) <= rng[1] and (made or not (bg / f'{i}.jpg').exists())]
 
 

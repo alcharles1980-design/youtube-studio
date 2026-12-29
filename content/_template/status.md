@@ -82,6 +82,9 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: dates read "the twenty-second of January" in voice/lines.json `say`; `python3 pipeline/qa/contract_check.py content/<folder> --stage voice` DATES PASS.)
 
 ## 6. Pictures (gates 6-7b)
+- [ ] P28, P29 -> each picture shows its phrase, once, archive first (pictures review) (no check)
+- [ ] P30 -> scene plan before any build, headline and tied text, soft transitions (no check)
+- [ ] P28-P30 -> Albert sees about one minute of a NEW look before the whole video is built (no check)
 - [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
 - [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
 - [ ] spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s
@@ -113,6 +116,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **showrunner** PILOT_LESSONS 183 -> R19 scope checked: strict only from 2026-12-21 and SpaceX v5 (test_r19_count)
 
 ## 7. Voice (gate 8)
+- [ ] V15, V16, V17 -> varied pitch, pace and tone; close and clear, no processing of the take; no breath before a word (measured, then his ear)
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
 - [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
 - [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)

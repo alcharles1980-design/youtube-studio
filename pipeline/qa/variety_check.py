@@ -118,9 +118,11 @@ def transition_analyse(spec):
 
 def spec_hook(m): return m.get('HOOK_PARAGRAPHS', 0)
 
-def run(video):
+def run(video, at='film', work=None):
     """-> (fails, lines). A video with no spec.py has nothing to read: no lines, no FAIL."""
     v = pathlib.Path(video); f = v / 'visuals/spec.py'
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+    if scene_plan.has(v): return run_scenes(v, at, work)
     if not f.exists(): return [], []
     m = runpy.run_path(str(f)); spec = m.get('SPEC') or m.get('S') or []
     bgd = v / 'visuals/backgrounds'
@@ -149,6 +151,32 @@ def run(video):
     lines += ['FAIL VARIETY ' + x for x in fails]
     lines.append(f'VARIETY: {"FAIL" if fails else "PASS"}: {len(fails)} problems in {n} entries (a layout over {MAX_RUN} in a row, or over {MAX_SHARE:.0%} of the video, fails; generic scenes over {MAX_NEUTRAL:.0%} of steps or one scene over {MAX_SCENE_USES} entries fails; R17, PILOT_LESSONS 109, 113)')
     return fails, lines
+
+def run_scenes(v, at='film', work=None):
+    """A video built from visuals/SCENES.yaml: one entry per picture; the two layout limits apply only when the film is NOT filmed from it (scene_plan.filmed). The scene file has no camera field, so the motion
+    share has no equal there: it is a FAIL that says so, never a silent pass."""
+    import scene_plan
+    kinds = [x['type'] for x in scene_plan.plan(v)['layouts']]; n = len(kinds)
+    count = {k: kinds.count(k) for k in dict.fromkeys(kinds)}; fails = []; i = 0
+    pending = []
+    own = scene_plan.filmed(v)      # the limits Albert accepted on 28 Dec 2026: no limit on full-screen pictures for a video filmed from the scene file
+    while i < n and not own:
+        j = i
+        while j + 1 < n and kinds[j + 1] == kinds[i]: j += 1
+        if j - i + 1 > MAX_RUN: fails.append(f'RUN: {kinds[i]} runs {j - i + 1} pictures in a row (pictures {i + 1} to {j + 1}; the most allowed is {MAX_RUN})')
+        i = j + 1
+    if n >= MIN_ENTRIES and not own:
+        fails += [f'SHARE: layout {k} carries {c / n:.0%} of the {n} pictures (the most allowed is {MAX_SHARE:.0%})' for k, c in count.items() if c / n > MAX_SHARE]
+    if own:      # R18c as changed on 28 Dec 2026, read from the built page (scene_drawn.py): the scene file has no camera field to share out
+        import scene_drawn
+        # the gate before filming: without a page built by this very run (WORK/page.html) there is nothing to read yet; an older pack's page is not this film
+        if at == 'plan' and not (work and (pathlib.Path(work) / 'page.html').is_file()):
+            pending = ['VARIETY MOTION: not measured at this gate (no built page yet): it is measured on the built page by the pictures pack and by contract_check']
+        else: fails += scene_drawn.motion(v, work)[0]
+    else: fails.append('MOTION: visuals/SCENES.yaml has no camera field, so the share of one camera move was NOT measured (only Albert may drop this rule)')
+    lines = ['VARIETY layout share of pictures: ' + ', '.join(f'{k} {c / n:.0%}' for k, c in sorted(count.items(), key=lambda x: -x[1]))] + ['FAIL VARIETY ' + x for x in fails]
+    return fails, pending + lines + [f'VARIETY: {"FAIL" if fails else "PASS"}: {len(fails)} problems in {n} pictures' + (', movement not yet measured' if pending else '')]
+
 
 def main(a):
     pos = [x for x in a if not x.startswith('--')]

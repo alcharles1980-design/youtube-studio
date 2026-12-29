@@ -103,7 +103,8 @@ def input_record(video_dir, mode, narration=None):
     video folder (hook_mix.wav or hook.wav, body.wav). A fresh clone has new modification times, so freshness is judged on content: render_video.py writes
     this record beside the video; scripts/pre_albert.py compares it with the files as they are now."""
     v = pathlib.Path(video_dir)
-    out = {n: sha256(v / n) for n in RECORD_FILES[mode] if (v / n).exists()}
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import versions
+    out = {n: sha256(v / n) for n in RECORD_FILES[mode] + versions.scene_screen_files(v) if (v / n).exists()}
     for part in ('hook', 'body') if mode == 'render' else ('hook',):
         p = (narration or {}).get(part) or pick_narration(v, None, part, download=False)
         if p and pathlib.Path(p).is_file() and v.resolve() in pathlib.Path(p).resolve().parents: out[str(pathlib.Path(p).resolve().relative_to(v.resolve()))] = sha256(p)

@@ -1,0 +1,4699 @@
+{
+  "kind": "pictures",
+  "key": "pictures_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "5d",
+  "round": 15,
+  "scored_rounds_before": 14,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_pictures_review_draft5d_r2.md",
+  "prompt": "pipeline/qa/visual_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "art-director",
+  "section": "6. Pictures",
+  "stamp": [
+    "Script sha: 2f8a3a0bb954",
+    "Claims sha: 5049c0cf0ffa",
+    "Revision: 2719b352",
+    "Claims blob: 69965f0e1cdbecbd717812407db5dea8823c4113",
+    "Spoken sha: 506539708c38",
+    "Screen sha: 52c818f275fe",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-28_pictures_5d/content/2026-12-17-spacex-filings-story",
+  "script_sha": "2f8a3a0bb954",
+  "script_blob": "756c5f1bb91930beab22b5fd448f53b38b37b0f4",
+  "tools": {
+    "contract_render": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_contract_check_render_pictures_draft5d_round15.txt"
+  },
+  "attach": [
+    "/home/claude/v5_handoff/review/map.tsv",
+    "/home/claude/v5_handoff/review/hook_00.jpg",
+    "/home/claude/v5_handoff/review/hook_01.jpg",
+    "/home/claude/v5_handoff/review/hook_02.jpg",
+    "/home/claude/v5_handoff/review/hook_03.jpg",
+    "/home/claude/v5_handoff/review/break_00.jpg",
+    "/home/claude/v5_handoff/review/break_01.jpg",
+    "/home/claude/v5_handoff/review/sheet_00.jpg",
+    "/home/claude/v5_handoff/review/sheet_01.jpg",
+    "/home/claude/v5_handoff/review/sheet_02.jpg",
+    "/home/claude/v5_handoff/review/sheet_03.jpg",
+    "/home/claude/v5_handoff/review/sheet_04.jpg",
+    "/home/claude/v5_handoff/review/sheet_05.jpg",
+    "/home/claude/v5_handoff/review/sheet_06.jpg",
+    "/home/claude/v5_handoff/review/sheet_07.jpg",
+    "/home/claude/v5_handoff/review/sheet_08.jpg",
+    "/home/claude/v5_handoff/review/sheet_09.jpg",
+    "/home/claude/v5_handoff/review/sheet_10.jpg",
+    "/home/claude/v5_handoff/look/build_up.jpg"
+  ],
+  "cut": null,
+  "head": "2719b352148d4ef1c2d4b935fd0d3356f5a7a8f1",
+  "precheck": "SKIPPED by --skip-precheck: The 5 failing picture checks are the 20 Dec card-engine limits Albert replaced for V5-style videos on 28 Dec 2026 19:52 ET (being built on ops/v5-limits); text_fit and frame_fill findings go to the reviewer to judge",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_contract_check_render_pictures_draft5d_round15.txt": [
+      "??",
+      "efcea72c997fe6cc"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_acd25_0156_012.jpg": [
+      195280,
+      1798442772409299355
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_acd25_0156_021.jpg": [
+      208586,
+      1798442772412321586
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_acd25_0156_026.jpg": [
+      207029,
+      1798442772415378720
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_art002e009282.jpg": [
+      543279,
+      1798442772421234330
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss028e007274.jpg": [
+      187047,
+      1798441442223004014
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss047e050792.jpg": [
+      446122,
+      1798441442224713176
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss052e000436.jpg": [
+      646092,
+      1798441442224898273
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss056e075963.jpg": [
+      232319,
+      1798441442225580240
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss059e043268.jpg": [
+      249183,
+      1798441442225674743
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss059e051334.jpg": [
+      435322,
+      1798441442225980236
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss062e082060.jpg": [
+      415635,
+      1798441442226649107
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss065e155930.jpg": [
+      334579,
+      1798442772461291533
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss067e266393.jpg": [
+      408860,
+      1798445168514342205
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss068e025336.jpg": [
+      61080,
+      1798442772471357565
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss070e062746.jpg": [
+      793924,
+      1798441442230653857
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss072e004110.jpg": [
+      351213,
+      1798441442232363293
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss072e005655.jpg": [
+      286755,
+      1798441442232492085
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss072e220043.jpg": [
+      330076,
+      1798441442232877271
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss074e0719682.jpg": [
+      261764,
+      1798441442233542625
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss074e0723944.jpg": [
+      111538,
+      1798441442233621569
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2009_5726.jpg": [
+      376507,
+      1798442772495172268
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2010_5801.jpg": [
+      194831,
+      1798441442234814295
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2011_3304.jpg": [
+      519687,
+      1798445168550550215
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2509.jpg": [
+      225504,
+      1798445168553859289
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2517.jpg": [
+      556854,
+      1798445168559787178
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2935.jpg": [
+      173554,
+      1798442772509439343
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2939.jpg": [
+      292594,
+      1798442772512590369
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2943.jpg": [
+      189522,
+      1798442772515661303
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5654.jpg": [
+      449613,
+      1798442772519214729
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5656.jpg": [
+      427760,
+      1798442772522381942
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5657.jpg": [
+      379957,
+      1798442772525407103
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5661.jpg": [
+      395766,
+      1798442772540118269
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5665.jpg": [
+      356607,
+      1798442772543214715
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20180206_ph_kls02_0042.jpg": [
+      288370,
+      1798441442236151448
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20180402_ph_awg05_0022.jpg": [
+      321587,
+      1798442772562184932
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20180402_ph_awg07_0013.jpg": [
+      443875,
+      1798441442236366949
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20180418_ph_awg01_0015.jpg": [
+      250060,
+      1798442772567646702
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20190302_ph_awg05_0009.jpg": [
+      189576,
+      1798441442236585630
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20190309_ph_ilw01_0019.jpg": [
+      507675,
+      1798441442236697515
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20190725_ph_csh01_0021.jpg": [
+      168517,
+      1798441442236947460
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20190725_ph_kls01_0125.jpg": [
+      240620,
+      1798441442236995294
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20200515_ph_kls01_0122.jpg": [
+      394433,
+      1798441442237059128
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20201206_ph_kls01_0004.jpg": [
+      284350,
+      1798441442237333022
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20210113_ph_jbs01_0201.jpg": [
+      406258,
+      1798442772583749288
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20210502_ph_jbp01_0001.jpg": [
+      192027,
+      1798441442237409638
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20211002_ph_dnq01_0044.jpg": [
+      405571,
+      1798441442237466487
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20230314_ph_kno07_0013.jpg": [
+      120473,
+      1798441442237967082
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20230521_ph_jbs01_0076.jpg": [
+      246207,
+      1798441442238058422
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20230626_ph_fmx01_0087.jpg": [
+      443475,
+      1798445168614599601
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20230720_ph_kls01_0275.jpg": [
+      682914,
+      1798442772605890163
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20240625_ph_kaa01_0003.jpg": [
+      117550,
+      1798441442238429155
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20240928_ph_kls03_0150.jpg": [
+      53208,
+      1798442772614776961
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20240928_ph_kls03_0159.jpg": [
+      129371,
+      1798441442238469900
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20250115_ph_fmx01_0004.jpg": [
+      110060,
+      1798441442238549812
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20250118_ph_anv01_0083.jpg": [
+      468770,
+      1798441442238587383
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20250226_ph_kwc01_0001.jpg": [
+      221861,
+      1798441442238707040
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20250916_ph_kls01_0122.jpg": [
+      560137,
+      1798441442238773504
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq201805220018.jpg": [
+      299463,
+      1798441442238997675
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202112090012.jpg": [
+      231729,
+      1798441442239077977
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202204070002.jpg": [
+      328207,
+      1798442772627685431
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202212130018.jpg": [
+      511326,
+      1798445168645793235
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202212130019.jpg": [
+      548932,
+      1798442772630587511
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202212130022.jpg": [
+      275766,
+      1798442772633682432
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202212160005.jpg": [
+      235994,
+      1798441442239139183
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202212160007.jpg": [
+      169237,
+      1798441442239206402
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq20260213_admin_0009.jpg": [
+      102893,
+      1798441442239257700
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq20260829_admin_0003.jpg": [
+      368805,
+      1798441442239295430
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202608300017.jpg": [
+      298212,
+      1798441442239391878
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202608300023.jpg": [
+      160664,
+      1798441442239470026
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ai_lab_screens.jpg": [
+      329384,
+      1798443575056748813
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/airliner_clouds.jpg": [
+      258995,
+      1798443575060154124
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/archive_shelves.jpg": [
+      425865,
+      1798443575063432345
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/atoll_rocket_dusk_v4.jpg": [
+      245448,
+      1798443575066687021
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/balance_scale.jpg": [
+      296198,
+      1798443575069663926
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/bell_podium.jpg": [
+      423962,
+      1798443575072712382
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/blueprints_desk.jpg": [
+      305239,
+      1798443575076056678
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/boardroom_empty.jpg": [
+      306397,
+      1798443575079194671
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/bond_certificates.jpg": [
+      289047,
+      1798443575082207248
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/booster_landing.jpg": [
+      235576,
+      1798443575085221371
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/broken_bridge_gap.jpg": [
+      333367,
+      1798443575088294795
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/calendar_desk.jpg": [
+      267061,
+      1798443575091346884
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/car_factory.jpg": [
+      406628,
+      1798443575094605728
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cash_stacks.jpg": [
+      282735,
+      1798443575097732314
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/catch_tower.jpg": [
+      211436,
+      1798443575100924561
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/chip_wafers.jpg": [
+      302765,
+      1798443575103948031
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_aifirst_0.jpg": [
+      977562,
+      1798443575106992491
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_aifirst_2.jpg": [
+      942341,
+      1798443575110546460
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_airtwo_0.jpg": [
+      1001081,
+      1798443575113993053
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_airtwo_4.jpg": [
+      995093,
+      1798443575117435492
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_alone_0.jpg": [
+      918636,
+      1798443575121115567
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_alone_2.jpg": [
+      904949,
+      1798443575124347390
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_appol_0.jpg": [
+      1047953,
+      1798443575127716032
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_appol_1.jpg": [
+      972722,
+      1798443575131133446
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_appol_4.jpg": [
+      1030286,
+      1798443575134628806
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_appol_5.jpg": [
+      976066,
+      1798443575138304125
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_attempts_1.jpg": [
+      515972,
+      1798443575142133355
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_attempts_3.jpg": [
+      499342,
+      1798443575145415107
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_backlog_14.jpg": [
+      627982,
+      1798443575148816213
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_backlog_4.jpg": [
+      620471,
+      1798443575152170282
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_backlog_def_0.jpg": [
+      700917,
+      1798443575155358417
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_backlog_def_2.jpg": [
+      693736,
+      1798443575158699878
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_build_def_0.jpg": [
+      1017409,
+      1798443575162054122
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_build_def_2.jpg": [
+      977298,
+      1798443575165596326
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_build_def_6.jpg": [
+      1058824,
+      1798443575169065237
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_build_def_8.jpg": [
+      940626,
+      1798443575172688417
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_compute_1.jpg": [
+      522359,
+      1798443575176172376
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_compute_5.jpg": [
+      525513,
+      1798443575179359436
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_edu_0.jpg": [
+      891355,
+      1798443575182657584
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_edu_2.jpg": [
+      884950,
+      1798443575186122938
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_flight_2.jpg": [
+      927194,
+      1798443575189419385
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_flight_8.jpg": [
+      927960,
+      1798443575192738932
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_fonea_2.jpg": [
+      953559,
+      1798443575195992213
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_fonea_8.jpg": [
+      960191,
+      1798443575199248742
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_founded_0.jpg": [
+      785036,
+      1798443575202629344
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_founded_1.jpg": [
+      771902,
+      1798443575206060890
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_founded_2.jpg": [
+      776532,
+      1798443575209369304
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_founders_0.jpg": [
+      1026782,
+      1798443575212975070
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_founders_4.jpg": [
+      992750,
+      1798443575216535607
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_gap_0.jpg": [
+      522797,
+      1798443575219923996
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_gap_6.jpg": [
+      519694,
+      1798443575223020975
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_good_1.jpg": [
+      546063,
+      1798443575226401564
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_good_7.jpg": [
+      576885,
+      1798443575229510650
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_group_sales_1.jpg": [
+      575626,
+      1798443575232727871
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_group_sales_5.jpg": [
+      572494,
+      1798443575235875187
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_gw_0.jpg": [
+      1046332,
+      1798443575239062995
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_gw_1.jpg": [
+      968687,
+      1798443575242634011
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_gw_4.jpg": [
+      1049276,
+      1798443575246218670
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_gw_5.jpg": [
+      981083,
+      1798443575249874854
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_hardest_0.jpg": [
+      1008208,
+      1798443575253385093
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_hardest_2.jpg": [
+      1009938,
+      1798443575257173400
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lease_2.jpg": [
+      945574,
+      1798443575260690489
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lease_5.jpg": [
+      939967,
+      1798443575264096612
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lockup_0.jpg": [
+      1000406,
+      1798443575267576116
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lockup_4.jpg": [
+      1003344,
+      1798443575271365063
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lthirtyfive_1.jpg": [
+      948917,
+      1798443575274910926
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lthirtyfive_3.jpg": [
+      942384,
+      1798443575278280952
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_nine_1.jpg": [
+      514162,
+      1798443575281485191
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_nine_9.jpg": [
+      554414,
+      1798443575284481635
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_onethird_0.jpg": [
+      889327,
+      1798443575287672720
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_onethird_2.jpg": [
+      882372,
+      1798443575291015967
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_onlystar_0.jpg": [
+      872852,
+      1798443575294403916
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_onlystar_2.jpg": [
+      887758,
+      1798443575297627028
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_opsnine_1.jpg": [
+      570899,
+      1798443575301017030
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_opsnine_5.jpg": [
+      568630,
+      1798443575304045110
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_orbit_plan_0.jpg": [
+      1084109,
+      1798443575307152231
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_orbit_plan_2.jpg": [
+      1087972,
+      1798443575310610927
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_perdollar_2.jpg": [
+      539421,
+      1798443575313975694
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_perdollar_5.jpg": [
+      568342,
+      1798443575316942361
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_pile_1.jpg": [
+      1003514,
+      1798443575320005560
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_pile_2.jpg": [
+      927750,
+      1798443575323300793
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_pile_7.jpg": [
+      978365,
+      1798443575326613662
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_pile_8.jpg": [
+      943550,
+      1798443575329953057
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_regd_0.jpg": [
+      998418,
+      1798443575333322945
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_regd_2.jpg": [
+      997573,
+      1798443575337081385
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reuse_1.jpg": [
+      606067,
+      1798443575340844657
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reuse_3.jpg": [
+      609318,
+      1798443575344153415
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reuse_5.jpg": [
+      609033,
+      1798443575347844496
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_revsub_0.jpg": [
+      620504,
+      1798443575351200510
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_revsub_3.jpg": [
+      624399,
+      1798443575354727854
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_rocket_sales_1.jpg": [
+      588736,
+      1798443575358109987
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_rocket_sales_5.jpg": [
+      583077,
+      1798443575361134860
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_salesthree_0.jpg": [
+      1053085,
+      1798443575364181743
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_salesthree_3.jpg": [
+      899440,
+      1798443575367544559
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_salesthree_7.jpg": [
+      881422,
+      1798443575371164786
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_salesthree_8.jpg": [
+      1021016,
+      1798443575374424954
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_salestwo_0.jpg": [
+      864044,
+      1798443575377988254
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_salestwo_1.jpg": [
+      825198,
+      1798443575381187880
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sec_0.jpg": [
+      933137,
+      1798443575384440206
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sec_2.jpg": [
+      927912,
+      1798443575387903542
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_shotq_0.jpg": [
+      807692,
+      1798443575391354970
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_shotq_1.jpg": [
+      821496,
+      1798443575394658486
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starlink_profit_1.jpg": [
+      585705,
+      1798443575397868214
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starlink_profit_3.jpg": [
+      578113,
+      1798443575401164847
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starlink_profit_5.jpg": [
+      599565,
+      1798443575404317428
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starlink_sales_2.jpg": [
+      566024,
+      1798443575407786671
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starlink_sales_5.jpg": [
+      584941,
+      1798443575411039807
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starshield_0.jpg": [
+      1033611,
+      1798443575414362825
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starshield_2.jpg": [
+      1051480,
+      1798443575417798499
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starship_0.jpg": [
+      974571,
+      1798443575421229188
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starship_1.jpg": [
+      900449,
+      1798443575424602329
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starship_3.jpg": [
+      908951,
+      1798443575427967281
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starship_4.jpg": [
+      968626,
+      1798443575431774972
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starship_5.jpg": [
+      899065,
+      1798443575435238707
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_1.jpg": [
+      919720,
+      1798443575438983807
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_10.jpg": [
+      845354,
+      1798443575442378621
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_11.jpg": [
+      780169,
+      1798443575445692657
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_2.jpg": [
+      849422,
+      1798443575449297746
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_3.jpg": [
+      786309,
+      1798443575452640371
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_6.jpg": [
+      853043,
+      1798443575455876144
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_9.jpg": [
+      918600,
+      1798443575459216453
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_terafab_0.jpg": [
+      1023122,
+      1798443575462680456
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_terafab_1.jpg": [
+      945205,
+      1798443575466069023
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_terafab_4.jpg": [
+      1019247,
+      1798443575469789650
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_terafab_5.jpg": [
+      959083,
+      1798443575473344735
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_q_2.jpg": [
+      932486,
+      1798443575476830861
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_q_8.jpg": [
+      938178,
+      1798443575480241542
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_reasons_0.jpg": [
+      1012577,
+      1798443575483818053
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_reasons_1.jpg": [
+      1004373,
+      1798443575487297110
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_reasons_2.jpg": [
+      959135,
+      1798443575490818115
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_reasons_6.jpg": [
+      1032182,
+      1798443575494102280
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_reasons_7.jpg": [
+      982352,
+      1798443575497594057
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_reasons_8.jpg": [
+      977540,
+      1798443575500967664
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_timesfoursix_0.jpg": [
+      1017186,
+      1798443575504515663
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_timesfoursix_2.jpg": [
+      953132,
+      1798443575508445667
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_two_veh_2.jpg": [
+      833537,
+      1798443575511938834
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_two_veh_8.jpg": [
+      939698,
+      1798443575515411595
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_twotwentyfive_1.jpg": [
+      570281,
+      1798443575518790872
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_twotwentyfive_5.jpg": [
+      516226,
+      1798443575521983908
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tx_0.jpg": [
+      1017305,
+      1798443575525016209
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tx_2.jpg": [
+      1004228,
+      1798443575528522338
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_vote_pie_0.jpg": [
+      512962,
+      1798443575531892613
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_vote_pie_2.jpg": [
+      514220,
+      1798443575535213367
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_vthree_0.jpg": [
+      992423,
+      1798443575538492095
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_vthree_1.jpg": [
+      948614,
+      1798443575541826558
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_vthree_4.jpg": [
+      953502,
+      1798443575545115455
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_vthree_5.jpg": [
+      933407,
+      1798443575548372189
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_watchthree_0.jpg": [
+      987779,
+      1798443575551761795
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_watchthree_6.jpg": [
+      1000283,
+      1798443575555091566
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_whopays_0.jpg": [
+      1017576,
+      1798443575558475214
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_whopays_1.jpg": [
+      971275,
+      1798443575562087531
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_words_1.jpg": [
+      531783,
+      1798443575565589713
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_words_3.jpg": [
+      542070,
+      1798443575568690374
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/data_centre_hall.jpg": [
+      354183,
+      1798443575571792067
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/datacentre_build.jpg": [
+      422347,
+      1798443575574781437
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/datacentre_dusk.jpg": [
+      337362,
+      1798443575577764018
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/deal_table.jpg": [
+      249421,
+      1798443575580748933
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/dish_roof_close.jpg": [
+      255538,
+      1798443575583661566
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/dish_rooftops_v2.jpg": [
+      319358,
+      1798443575586500054
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/dragon_a.jpg": [
+      110634,
+      1798443575589247081
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/dragon_b.jpg": [
+      110120,
+      1798443575592023196
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/dragon_capsule_orbit.jpg": [
+      348999,
+      1798443575594843514
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/dragon_docked.jpg": [
+      317289,
+      1798443575597828843
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/early_workshop.jpg": [
+      383999,
+      1798443575600803907
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/earth_night_lights.jpg": [
+      315801,
+      1798443575603836421
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/exchange_hall.jpg": [
+      321916,
+      1798443575606867585
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/falcon1_atoll.jpg": [
+      247854,
+      1798443575609799235
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/falcon1_lonely_pad.jpg": [
+      270610,
+      1798443575613171432
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/falcon9_pad_day_v2.jpg": [
+      206817,
+      1798443575616409264
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/field_camp_dish.jpg": [
+      275351,
+      1798443575619389013
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/filings_desk.jpg": [
+      335158,
+      1798443575622450884
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/gpu_racks.jpg": [
+      430732,
+      1798443575625499846
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ground_station_dishes.jpg": [
+      361276,
+      1798443575628546680
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hkatoll.jpg": [
+      361591,
+      1798443575631400742
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hkdocs.jpg": [
+      246490,
+      1798443575634485806
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hkopen.jpg": [
+      364836,
+      1798443575637226956
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hkpaid.jpg": [
+      253291,
+      1798443575640173173
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hkquarter.jpg": [
+      358898,
+      1798443575643085266
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hkquestion.jpg": [
+      329653,
+      1798443575646086244
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hkrecords.jpg": [
+      359161,
+      1798443575649017764
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hkspent.jpg": [
+      190711,
+      1798443575651994145
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hksteps.jpg": [
+      284373,
+      1798443575655038553
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hktaken.jpg": [
+      258271,
+      1798443575657973636
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hkthirty.jpg": [
+      325203,
+      1798443575660970470
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/hourglass_coins.jpg": [
+      302522,
+      1798443575664074476
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/incorporation_desk.jpg": [
+      268670,
+      1798443575667036498
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/investors_table.jpg": [
+      330146,
+      1798443575670042500
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/launch_control.jpg": [
+      306470,
+      1798443575673008233
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/launch_night.jpg": [
+      294689,
+      1798443575676076285
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ledger_stack.jpg": [
+      313362,
+      1798443575679121588
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/louisiana_coast.jpg": [
+      269276,
+      1798443575682203940
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/louisiana_marsh_stakes.jpg": [
+      270196,
+      1798443575685235816
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/louisiana_site.jpg": [
+      343053,
+      1798443575688297692
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/milestone_path.jpg": [
+      242307,
+      1798443575691295263
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/mission_control.jpg": [
+      317392,
+      1798443575694338956
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/nasa_signing.jpg": [
+      293163,
+      1798443575697307894
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/nasa_table.jpg": [
+      242718,
+      1798443575700226133
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/open_book_desk.jpg": [
+      267444,
+      1798443575703136937
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/orbit_satellite_v2.jpg": [
+      295035,
+      1798443575705983164
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p10a.jpg": [
+      347425,
+      1798443575709253331
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p10b.jpg": [
+      243482,
+      1798443575712226268
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p10c.jpg": [
+      286949,
+      1798443575715104717
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p11a.jpg": [
+      292733,
+      1798443575718014578
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p11b.jpg": [
+      243087,
+      1798443575721112351
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p11c.jpg": [
+      181480,
+      1798443575724033399
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p12a.jpg": [
+      193620,
+      1798443575726910802
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p12b.jpg": [
+      344076,
+      1798443575729831227
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p12c.jpg": [
+      329474,
+      1798443575732861656
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p12d.jpg": [
+      225159,
+      1798443575735983339
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p12e.jpg": [
+      234932,
+      1798443575738945464
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p12f.jpg": [
+      312630,
+      1798443575741887227
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p13a.jpg": [
+      252856,
+      1798443575744910541
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p13b.jpg": [
+      395961,
+      1798443575747963424
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p13c.jpg": [
+      279550,
+      1798443575751132427
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p13d.jpg": [
+      294717,
+      1798443575754160447
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p14a.jpg": [
+      351062,
+      1798443575757071831
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p14b.jpg": [
+      289000,
+      1798443575760054777
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p15a.jpg": [
+      232084,
+      1798443575763019334
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p15b.jpg": [
+      210017,
+      1798443575765858018
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p15c.jpg": [
+      301349,
+      1798443575768800424
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p16a.jpg": [
+      240216,
+      1798443575771898020
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p16b.jpg": [
+      278830,
+      1798443575774814155
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p17a.jpg": [
+      200674,
+      1798443575777740205
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p17b.jpg": [
+      311064,
+      1798443575780617790
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p17c.jpg": [
+      366449,
+      1798443575783548415
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p18a.jpg": [
+      323236,
+      1798443575786585003
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p18b.jpg": [
+      196118,
+      1798443575789597931
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p18c.jpg": [
+      386616,
+      1798443575792440724
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p18d.jpg": [
+      341116,
+      1798443575795501373
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p18z.jpg": [
+      209011,
+      1798443575798438076
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p19a.jpg": [
+      320844,
+      1798443575801589727
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p20a.jpg": [
+      229838,
+      1798443575804509088
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p20b.jpg": [
+      419694,
+      1798443575807437453
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p20z.jpg": [
+      330419,
+      1798443575810354578
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p21a.jpg": [
+      213013,
+      1798443575813295349
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p21b.jpg": [
+      314735,
+      1798443575816199757
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p21c.jpg": [
+      298452,
+      1798443575819214425
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p21y1.jpg": [
+      285930,
+      1798443575822293172
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p22a.jpg": [
+      219812,
+      1798443575825192527
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p22b.jpg": [
+      387668,
+      1798443575828085577
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p22c.jpg": [
+      275087,
+      1798443575831129518
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p23a.jpg": [
+      376769,
+      1798443575834083876
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p23b.jpg": [
+      378686,
+      1798443575837100969
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p23y0.jpg": [
+      338679,
+      1798443575840119474
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24a.jpg": [
+      352205,
+      1798443575843355784
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24b.jpg": [
+      290079,
+      1798443575846306469
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24c.jpg": [
+      234524,
+      1798443575849328000
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24d.jpg": [
+      238882,
+      1798443575852423114
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24e.jpg": [
+      246938,
+      1798443575855393029
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24f.jpg": [
+      288141,
+      1798443575858322584
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24g.jpg": [
+      215922,
+      1798443575861207236
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24h.jpg": [
+      174219,
+      1798443575864365860
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24i.jpg": [
+      247980,
+      1798443575867204299
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24j.jpg": [
+      293241,
+      1798443575870054625
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p24y2.jpg": [
+      237221,
+      1798443575872947875
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p25a.jpg": [
+      203578,
+      1798443575875975200
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p25b.jpg": [
+      230670,
+      1798443575878971948
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p25c.jpg": [
+      309073,
+      1798443575882001301
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p26a.jpg": [
+      226447,
+      1798443575885167060
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p26b.jpg": [
+      258784,
+      1798443575889094442
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p26c.jpg": [
+      211313,
+      1798443575892352536
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p26d.jpg": [
+      244728,
+      1798443575895337693
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p26e.jpg": [
+      275757,
+      1798443575898376431
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p27a.jpg": [
+      343286,
+      1798443575901420999
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p27b.jpg": [
+      311100,
+      1798443575904450252
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p27z.jpg": [
+      270439,
+      1798443575907420617
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p28a.jpg": [
+      266978,
+      1798443575910304612
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p28b.jpg": [
+      234217,
+      1798443575913199713
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p28c.jpg": [
+      240900,
+      1798443575916111677
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p28d.jpg": [
+      255866,
+      1798443575919380032
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p28e.jpg": [
+      279731,
+      1798443575922542660
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p28y2.jpg": [
+      280713,
+      1798443575925614060
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p29a.jpg": [
+      241306,
+      1798443575928648723
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p29b.jpg": [
+      235155,
+      1798443575931658169
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p29c.jpg": [
+      285008,
+      1798443575934646137
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p29d.jpg": [
+      199302,
+      1798443575937676442
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p29e.jpg": [
+      194734,
+      1798443575940739447
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p29z.jpg": [
+      156472,
+      1798443575943663125
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p30a.jpg": [
+      217828,
+      1798443575946716219
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p30b.jpg": [
+      224429,
+      1798443575949697062
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p30c.jpg": [
+      310301,
+      1798443575952640676
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p31a.jpg": [
+      196460,
+      1798443575955874108
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p31b.jpg": [
+      310660,
+      1798443575958808842
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p31y0.jpg": [
+      250778,
+      1798443575961838955
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p32a.jpg": [
+      223378,
+      1798443575964754000
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p32b.jpg": [
+      339553,
+      1798443575967744847
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p32c.jpg": [
+      290225,
+      1798443575970937170
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p32y1.jpg": [
+      236512,
+      1798443575973967234
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p33a.jpg": [
+      259604,
+      1798443575976942120
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p33b.jpg": [
+      261835,
+      1798443575979972652
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p33c.jpg": [
+      223659,
+      1798443575982918569
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p33d.jpg": [
+      341085,
+      1798443575985841639
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p33e.jpg": [
+      304280,
+      1798443575988943143
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34a.jpg": [
+      325679,
+      1798443575991912945
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34b.jpg": [
+      215397,
+      1798443575994944482
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34c.jpg": [
+      250341,
+      1798443575997961262
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34d.jpg": [
+      297622,
+      1798443576000957191
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34e.jpg": [
+      267991,
+      1798443576003959292
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34f.jpg": [
+      451432,
+      1798443576007082058
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34g.jpg": [
+      245146,
+      1798443576010207231
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34h.jpg": [
+      349654,
+      1798443576013074302
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34i.jpg": [
+      347389,
+      1798443576014277511
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34j.jpg": [
+      216891,
+      1798443576024630399
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34k.jpg": [
+      396575,
+      1798443576027682649
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34l.jpg": [
+      363229,
+      1798443576030773857
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34m.jpg": [
+      349839,
+      1798443576033783063
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p34y3.jpg": [
+      331680,
+      1798443576036813581
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p35a.jpg": [
+      344855,
+      1798443576039809245
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p35b.jpg": [
+      289029,
+      1798443576042838987
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p35c.jpg": [
+      290555,
+      1798443576046333088
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p35d.jpg": [
+      555814,
+      1798443576049362668
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p35e.jpg": [
+      340655,
+      1798443576052488213
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p35f.jpg": [
+      308637,
+      1798443576055469629
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p35g.jpg": [
+      279194,
+      1798443576058481635
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p35h.jpg": [
+      319541,
+      1798443576061364933
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p36a.jpg": [
+      328946,
+      1798443576064312338
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p36b.jpg": [
+      265095,
+      1798443576067277978
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p36y1.jpg": [
+      306191,
+      1798443576070171383
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37a.jpg": [
+      191753,
+      1798443576073098311
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37b.jpg": [
+      184573,
+      1798443576076061685
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37c.jpg": [
+      269725,
+      1798443576078922239
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37d.jpg": [
+      380662,
+      1798443576081822252
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37e.jpg": [
+      251826,
+      1798443576084900844
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37f.jpg": [
+      275245,
+      1798443576087959432
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37g.jpg": [
+      356385,
+      1798443576090982760
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37h.jpg": [
+      339827,
+      1798443576094230180
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37i.jpg": [
+      222734,
+      1798443576097238638
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37j.jpg": [
+      191963,
+      1798443576100066884
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37k.jpg": [
+      286597,
+      1798443576102962963
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p37y2.jpg": [
+      466053,
+      1798443576105988804
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p38a.jpg": [
+      248878,
+      1798443576109114412
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p38b.jpg": [
+      157449,
+      1798443576112168264
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p38c.jpg": [
+      308535,
+      1798443576115223713
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p38d.jpg": [
+      182713,
+      1798443576118292773
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p38e.jpg": [
+      289115,
+      1798443576121151825
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39a.jpg": [
+      279827,
+      1798443576124129959
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39b.jpg": [
+      246445,
+      1798443576127185380
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39c.jpg": [
+      237559,
+      1798443576130423888
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39d.jpg": [
+      186528,
+      1798443576133486384
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39e.jpg": [
+      253065,
+      1798443576136401941
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39f.jpg": [
+      287424,
+      1798443576139517037
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39g.jpg": [
+      199994,
+      1798443576142444679
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39h.jpg": [
+      235632,
+      1798443576145453348
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39i.jpg": [
+      281888,
+      1798443576148326927
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39j.jpg": [
+      280864,
+      1798443576151293025
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39y1.jpg": [
+      287494,
+      1798443576154285048
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39y4.jpg": [
+      327421,
+      1798443576157334892
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p39y5.jpg": [
+      351122,
+      1798443576160282044
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p40a.jpg": [
+      162164,
+      1798443576163370210
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p40b.jpg": [
+      236408,
+      1798443576166231694
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p40c.jpg": [
+      305947,
+      1798443576169191263
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p40d.jpg": [
+      261741,
+      1798443576172293695
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p40e.jpg": [
+      249656,
+      1798443576175308909
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p40f.jpg": [
+      322715,
+      1798443576178485869
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p40y2.jpg": [
+      288790,
+      1798443576181669033
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41a.jpg": [
+      155376,
+      1798443576184798107
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41b.jpg": [
+      483634,
+      1798443576187786466
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41c.jpg": [
+      217256,
+      1798443576191067651
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41d.jpg": [
+      219150,
+      1798443576194127244
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41e.jpg": [
+      346154,
+      1798443576196989954
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41f.jpg": [
+      331025,
+      1798443576200142863
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41g.jpg": [
+      264275,
+      1798443576203158476
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41h.jpg": [
+      194055,
+      1798443576206125398
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41i.jpg": [
+      388242,
+      1798443576209087867
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p41y0.jpg": [
+      213324,
+      1798443576212431086
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p42a.jpg": [
+      244443,
+      1798443576215434269
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p42b.jpg": [
+      345499,
+      1798443576218426762
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p42c.jpg": [
+      259957,
+      1798443576221393031
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p42d.jpg": [
+      317918,
+      1798443576224483094
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p42e.jpg": [
+      298466,
+      1798443576227616257
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p42f.jpg": [
+      284767,
+      1798443576230834335
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p42y1.jpg": [
+      238841,
+      1798443576233925166
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p42y2.jpg": [
+      324753,
+      1798443576236989703
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p42y3.jpg": [
+      293054,
+      1798443576240143608
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p43a.jpg": [
+      256011,
+      1798443576243305208
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p43b.jpg": [
+      267860,
+      1798443576246498454
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p43c.jpg": [
+      218282,
+      1798443576249688415
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p43d.jpg": [
+      265492,
+      1798443576252544742
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p44a.jpg": [
+      301879,
+      1798443576255503524
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p44b.jpg": [
+      299822,
+      1798443576258546220
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p44c.jpg": [
+      324945,
+      1798443576261483543
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p44d.jpg": [
+      343893,
+      1798443576264573678
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p44e.jpg": [
+      305956,
+      1798443576267564574
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p44f.jpg": [
+      177590,
+      1798443576270543514
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p44g.jpg": [
+      180557,
+      1798443576273374264
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p44h.jpg": [
+      393261,
+      1798443576276568640
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p44i.jpg": [
+      194855,
+      1798443576279802969
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p45a.jpg": [
+      223551,
+      1798443576282762825
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p45b.jpg": [
+      260853,
+      1798443576285762845
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p45c.jpg": [
+      409097,
+      1798443576288640959
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p45d.jpg": [
+      334105,
+      1798443576291672764
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p45l.jpg": [
+      266309,
+      1798443576294617041
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p45r.jpg": [
+      329006,
+      1798443576297514008
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p45x2.jpg": [
+      404352,
+      1798443576300663467
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46a.jpg": [
+      285135,
+      1798443576303802542
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46b.jpg": [
+      238939,
+      1798443576306733863
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46c.jpg": [
+      355962,
+      1798443576309701414
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46d.jpg": [
+      260202,
+      1798443576312767356
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46e.jpg": [
+      194111,
+      1798443576315659777
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46f.jpg": [
+      352382,
+      1798443576318603076
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46g.jpg": [
+      263415,
+      1798443576321678539
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46w1.jpg": [
+      178675,
+      1798443576324563309
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46w2.jpg": [
+      180096,
+      1798443576327501309
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46w3.jpg": [
+      103007,
+      1798443576330400541
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46w4.jpg": [
+      105924,
+      1798443576333108575
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46w5.jpg": [
+      128543,
+      1798443576335891242
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46w6.jpg": [
+      89012,
+      1798443576338660787
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p46x5.jpg": [
+      374883,
+      1798443576341440570
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p47a.jpg": [
+      209501,
+      1798443576344390318
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p47b.jpg": [
+      390087,
+      1798443576347329705
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p47c.jpg": [
+      251230,
+      1798443576350366571
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p47d.jpg": [
+      342913,
+      1798443576353188752
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p47e.jpg": [
+      221427,
+      1798443576356247507
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p48a.jpg": [
+      216482,
+      1798443576360074673
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p48b.jpg": [
+      285002,
+      1798443576364409676
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p48c.jpg": [
+      289716,
+      1798443576367536709
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p48d.jpg": [
+      332928,
+      1798443576370612716
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p48e.jpg": [
+      371975,
+      1798443576373651885
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p48map.jpg": [
+      241078,
+      1798443576376716420
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p48x1.jpg": [
+      318176,
+      1798443576379663551
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49a.jpg": [
+      363527,
+      1798443576382692535
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49b.jpg": [
+      297118,
+      1798443576385816146
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49c.jpg": [
+      347526,
+      1798443576388840854
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49d.jpg": [
+      403317,
+      1798443576391988145
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49doc.jpg": [
+      207870,
+      1798443576395807354
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49e.jpg": [
+      347584,
+      1798443576399189604
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49f.jpg": [
+      397744,
+      1798443576402136055
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49g.jpg": [
+      233649,
+      1798443576405311076
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49h.jpg": [
+      342117,
+      1798443576408240946
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49h2.jpg": [
+      287279,
+      1798443576411470148
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49i.jpg": [
+      289853,
+      1798443576414515690
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49j.jpg": [
+      307171,
+      1798443576417530232
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49k.jpg": [
+      310494,
+      1798443576420453042
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49k2.jpg": [
+      320643,
+      1798443576423533884
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49l.jpg": [
+      345599,
+      1798443576426466605
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49m.jpg": [
+      346019,
+      1798443576429511085
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49m2.jpg": [
+      243725,
+      1798443576432792689
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49n.jpg": [
+      235769,
+      1798443576435834625
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p49n2.jpg": [
+      186523,
+      1798443576438789065
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p4a.jpg": [
+      256082,
+      1798443576441724458
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p4b.jpg": [
+      248682,
+      1798443576444767215
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p4c.jpg": [
+      322866,
+      1798443576447909639
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p50a.jpg": [
+      236275,
+      1798443576450882397
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p50b.jpg": [
+      331130,
+      1798443576453823205
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p50c.jpg": [
+      324356,
+      1798443576456939519
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p50c2.jpg": [
+      310001,
+      1798443576460006533
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p50d.jpg": [
+      352553,
+      1798443576463111924
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p50e.jpg": [
+      401432,
+      1798443576466287805
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p51a.jpg": [
+      367222,
+      1798443576469388800
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p51b.jpg": [
+      223912,
+      1798443576472491498
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p51c.jpg": [
+      329114,
+      1798443576475622045
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p51d.jpg": [
+      370516,
+      1798443576478699042
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p51e.jpg": [
+      251814,
+      1798443576481627009
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p51f.jpg": [
+      339893,
+      1798443576484533148
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p52a.jpg": [
+      385153,
+      1798443576487659860
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p52b.jpg": [
+      185173,
+      1798443576490771349
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p52c.jpg": [
+      318923,
+      1798443576493709854
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p52d.jpg": [
+      323547,
+      1798443576496832012
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p53b1.jpg": [
+      359493,
+      1798443576499845019
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p53b2.jpg": [
+      273798,
+      1798443576503011754
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p53b3.jpg": [
+      208418,
+      1798443576505971204
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p53b4.jpg": [
+      219483,
+      1798443576508846716
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p53c.jpg": [
+      248999,
+      1798443576511913795
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p53d.jpg": [
+      264721,
+      1798443576514983200
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p54a.jpg": [
+      236124,
+      1798443576518195428
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p54b.jpg": [
+      188712,
+      1798443576521085584
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p54c.jpg": [
+      254756,
+      1798443576524023547
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p54d.jpg": [
+      228000,
+      1798443576527027946
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p55a.jpg": [
+      295991,
+      1798443576530011190
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p55b.jpg": [
+      274949,
+      1798443576532986804
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p55c.jpg": [
+      381917,
+      1798443576535911094
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p56a.jpg": [
+      218413,
+      1798443576539000782
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p56b.jpg": [
+      198577,
+      1798443576541954759
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p56c.jpg": [
+      154640,
+      1798443576544729928
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p56d.jpg": [
+      255754,
+      1798443576547599145
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p56e.jpg": [
+      408201,
+      1798443576550494196
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57a.jpg": [
+      218595,
+      1798443576553480953
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57b.jpg": [
+      205627,
+      1798443576556388807
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57c.jpg": [
+      231627,
+      1798443576559323822
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57d.jpg": [
+      263082,
+      1798443576562191213
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57e.jpg": [
+      342731,
+      1798443576565050222
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57f.jpg": [
+      182729,
+      1798443576568012020
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57g.jpg": [
+      300555,
+      1798443576570906524
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57h.jpg": [
+      216111,
+      1798443576574000490
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57i.jpg": [
+      350207,
+      1798443576576855964
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57j.jpg": [
+      271876,
+      1798443576579865025
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57k.jpg": [
+      280293,
+      1798443576583054246
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p57y4.jpg": [
+      336779,
+      1798443576586053683
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p58a.jpg": [
+      232133,
+      1798443576589035523
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p58b.jpg": [
+      144264,
+      1798443576592037393
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p58c.jpg": [
+      280751,
+      1798443576594865975
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p59a.jpg": [
+      226056,
+      1798443576597815598
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p59b.jpg": [
+      172374,
+      1798443576600711512
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p59c.jpg": [
+      304197,
+      1798443576603611373
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p59y0.jpg": [
+      266460,
+      1798443576606675353
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p5a.jpg": [
+      242582,
+      1798443576609827888
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p5b.jpg": [
+      258399,
+      1798443576612729742
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p5c.jpg": [
+      399694,
+      1798443576615645554
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p5d.jpg": [
+      283101,
+      1798443576618855485
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p5y0.jpg": [
+      257954,
+      1798443576621764761
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p60a.jpg": [
+      200376,
+      1798443576624808944
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p60b.jpg": [
+      314776,
+      1798443576627642017
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p60c.jpg": [
+      200331,
+      1798443576630597343
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p60d.jpg": [
+      240085,
+      1798443576633454915
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p60y0.jpg": [
+      219254,
+      1798443576636288671
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p61a.jpg": [
+      412595,
+      1798443576639188675
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p61b.jpg": [
+      146771,
+      1798443576642301854
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p61c.jpg": [
+      238366,
+      1798443576645080618
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p61y0.jpg": [
+      387148,
+      1798443576647998909
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p6a.jpg": [
+      347322,
+      1798443576651052141
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p6b.jpg": [
+      200127,
+      1798443576654085526
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p6c.jpg": [
+      368346,
+      1798443576656915486
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p7a.jpg": [
+      231949,
+      1798443576659918834
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p7b.jpg": [
+      263855,
+      1798443576662877868
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p7c.jpg": [
+      258528,
+      1798443576665743090
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p7y1.jpg": [
+      265579,
+      1798443576668750850
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p8a.jpg": [
+      303586,
+      1798443576671749130
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p8b.jpg": [
+      268894,
+      1798443576674830986
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p8y0.jpg": [
+      306612,
+      1798443576677775891
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p9a.jpg": [
+      223604,
+      1798443576680700229
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p9b.jpg": [
+      239494,
+      1798443576683696348
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p9c.jpg": [
+      195420,
+      1798443576686963273
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p9d.jpg": [
+      226611,
+      1798443576689971812
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p9e.jpg": [
+      318496,
+      1798443576692859198
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/p9y1.jpg": [
+      285759,
+      1798443576695749606
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/padlocked_certificates.jpg": [
+      265922,
+      1798443576698723807
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/payslip_desk.jpg": [
+      229284,
+      1798443576701656945
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/phone_in_sky.jpg": [
+      283066,
+      1798443576704451828
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/phone_valley.jpg": [
+      266412,
+      1798443576707436080
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/power_pylons.jpg": [
+      316567,
+      1798443576710429697
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/prospectus_page.jpg": [
+      316125,
+      1798443576713394207
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/radio_tower_field.jpg": [
+      263107,
+      1798443576716363181
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/regulator_filing.jpg": [
+      291613,
+      1798443576719294010
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/remote_home_dish.jpg": [
+      292474,
+      1798443576722239301
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/risk_page.jpg": [
+      287949,
+      1798443576725242488
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/rocket_engines.jpg": [
+      419605,
+      1798443576728184980
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/rocket_factory_floor.jpg": [
+      404892,
+      1798443576731458476
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/rocket_high_sky_v2.jpg": [
+      275264,
+      1798443576734632303
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/rocket_night_hangar.jpg": [
+      347478,
+      1798443576737554757
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/satellite_factory.jpg": [
+      470610,
+      1798443576740608382
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/satellites_deploy.jpg": [
+      330920,
+      1798443576743862765
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/sea_debris_dark_v2.jpg": [
+      269136,
+      1798443576746969412
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/sky_satellites.jpg": [
+      391974,
+      1798443576749971047
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/solar_field_power.jpg": [
+      346711,
+      1798443576752956532
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/spaceport_coast.jpg": [
+      266261,
+      1798443576755958562
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/spacex_pad_dawn.jpg": [
+      219979,
+      1798443576758928042
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/stages_separate_v2.jpg": [
+      249419,
+      1798443576761815923
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/starbase_aerial.jpg": [
+      327093,
+      1798443576764723313
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/starlink_stack.jpg": [
+      371865,
+      1798443576767813277
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/starship_pad.jpg": [
+      200958,
+      1798443576770854898
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/station_earth.jpg": [
+      371050,
+      1798443576773754193
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/stepping_stones.jpg": [
+      226318,
+      1798443576776927854
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/stock_exchange_floor.jpg": [
+      438407,
+      1798443576779906675
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/storm_over_pad.jpg": [
+      349861,
+      1798443576783185886
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/sunrise_earth.jpg": [
+      227525,
+      1798443576786643217
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/terafab_survey_site.jpg": [
+      288176,
+      1798443576789725111
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/tesla_factory.jpg": [
+      426088,
+      1798443576792822533
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/texas_fab_site.jpg": [
+      296271,
+      1798443576796518906
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/trading_floor_bonds.jpg": [
+      333736,
+      1798443576799651718
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/two_towers_bridge.jpg": [
+      309953,
+      1798443576802795569
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_musk2.jpg": [
+      486164,
+      1798441441990515642
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_musk3.jpg": [
+      440919,
+      1798441441991168605
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_musk4.jpg": [
+      517897,
+      1798441441991780579
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_musk5.jpg": [
+      476449,
+      1798441441992323301
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_musk6.jpg": [
+      504614,
+      1798441441992903510
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_musk7.jpg": [
+      446674,
+      1798445167812882480
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p00_01.jpg": [
+      875136,
+      1798441441993608980
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p00_02.jpg": [
+      514777,
+      1798441441994504303
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p00_03.jpg": [
+      340626,
+      1798441441995108241
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p00_04.jpg": [
+      743024,
+      1798441441995630354
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p00_05.jpg": [
+      365783,
+      1798441441996390001
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p00_06.jpg": [
+      419420,
+      1798441441996935354
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p01_03.jpg": [
+      961177,
+      1798441441997584981
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p01_04.jpg": [
+      564163,
+      1798441441998425060
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p02_01.jpg": [
+      428396,
+      1798441441999287146
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p02_02.jpg": [
+      377822,
+      1798441442000033125
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p02_03.jpg": [
+      517303,
+      1798441442000632870
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p02_04.jpg": [
+      465988,
+      1798441442001402834
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p03_01.jpg": [
+      386613,
+      1798441442002243392
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p03_02.jpg": [
+      321362,
+      1798441442003013019
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p03_03.jpg": [
+      586448,
+      1798441442003676026
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p03_04.jpg": [
+      282543,
+      1798441442004594273
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p04_01.jpg": [
+      293968,
+      1798441442005840041
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p04_02.jpg": [
+      199807,
+      1798441442006396454
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p04_03.jpg": [
+      569473,
+      1798441442006724560
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p04_04.jpg": [
+      440166,
+      1798441442007374633
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p05_01.jpg": [
+      681630,
+      1798441442008299034
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p05_02.jpg": [
+      695769,
+      1798441442009515647
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p05_03.jpg": [
+      594913,
+      1798441442010716058
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p05_04.jpg": [
+      534407,
+      1798441442011605769
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p07_03.jpg": [
+      380028,
+      1798441442012528459
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p07_04.jpg": [
+      431517,
+      1798441442013369964
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p07_05.jpg": [
+      405031,
+      1798441818381825517
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p08_01.jpg": [
+      470497,
+      1798441818401688163
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p08_02.jpg": [
+      788529,
+      1798441442015247162
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p08_03.jpg": [
+      300580,
+      1798441818403434987
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p08_04.jpg": [
+      663834,
+      1798441818399861456
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p09_04.jpg": [
+      648922,
+      1798441818408326427
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p09_05.jpg": [
+      715241,
+      1798441818410027947
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p10_01.jpg": [
+      1054798,
+      1798441442018956807
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p10_02.jpg": [
+      681268,
+      1798441442020507865
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p10_03.jpg": [
+      492673,
+      1798441442021354573
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p10_04.jpg": [
+      688020,
+      1798441442022283459
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p11_01.jpg": [
+      441269,
+      1798441442023377944
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p11_02.jpg": [
+      819114,
+      1798441442024327739
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p11_03.jpg": [
+      351528,
+      1798441442025478565
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p11_04.jpg": [
+      413421,
+      1798441442026096492
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p12_02.jpg": [
+      386600,
+      1798441442026778379
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p12_03.jpg": [
+      276569,
+      1798441442027401368
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p12_04.jpg": [
+      371576,
+      1798441442028065402
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p12_05.jpg": [
+      600576,
+      1798441442028768553
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p13_02.jpg": [
+      287908,
+      1798441442029479729
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p13_03.jpg": [
+      296515,
+      1798441442029933411
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p13_04.jpg": [
+      1013702,
+      1798441442030642442
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p14_01.jpg": [
+      278642,
+      1798441442032005483
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p14_02.jpg": [
+      474315,
+      1798441442032724290
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p14_03.jpg": [
+      379119,
+      1798441442033433366
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p14_04.jpg": [
+      228576,
+      1798441442034042101
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p15_02.jpg": [
+      280688,
+      1798441442034324707
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p15_03.jpg": [
+      776040,
+      1798441442035001228
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p16_01.jpg": [
+      400130,
+      1798441442035976928
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p16_02.jpg": [
+      352815,
+      1798441442036495916
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p16_03.jpg": [
+      657936,
+      1798441442037038641
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p16_04.jpg": [
+      458605,
+      1798441442037875202
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p17_02.jpg": [
+      624080,
+      1798441442038844264
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p17_03.jpg": [
+      386320,
+      1798441442039862357
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p17_04.jpg": [
+      403695,
+      1798441442040575006
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p18_01.jpg": [
+      750460,
+      1798441442041637315
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p18_02.jpg": [
+      420370,
+      1798441442042829118
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p18_03.jpg": [
+      582211,
+      1798441442043726697
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p19_03.jpg": [
+      500093,
+      1798441442045016244
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p19_04.jpg": [
+      722692,
+      1798441442046067105
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p19_05.jpg": [
+      625630,
+      1798441442047032573
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p19_06.jpg": [
+      911381,
+      1798441442048010692
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p20_01.jpg": [
+      310505,
+      1798441442049375938
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p20_02.jpg": [
+      504458,
+      1798441442050110041
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p20_03.jpg": [
+      363097,
+      1798441442050955841
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p20_04.jpg": [
+      656110,
+      1798441442051721396
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p21_02.jpg": [
+      609060,
+      1798441442052855062
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p21_03.jpg": [
+      426314,
+      1798441442053711915
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p21_04.jpg": [
+      393265,
+      1798441442054519613
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p21_05.jpg": [
+      554901,
+      1798441442055350681
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p22_01.jpg": [
+      481089,
+      1798441442056141466
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p22_02.jpg": [
+      913481,
+      1798441442056752534
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p22_03.jpg": [
+      362955,
+      1798441442057608923
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p22_04.jpg": [
+      642727,
+      1798441442058125406
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p23_03.jpg": [
+      368496,
+      1798441442058660575
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p23_04.jpg": [
+      657921,
+      1798441442059302210
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p23_05.jpg": [
+      326355,
+      1798441442060124572
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p24_03.jpg": [
+      386574,
+      1798441442060607674
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p24_04.jpg": [
+      243681,
+      1798441442061099787
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p24_05.jpg": [
+      413501,
+      1798441442061492194
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p24_06.jpg": [
+      467168,
+      1798441442062114565
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p24_07.jpg": [
+      456680,
+      1798441442062646654
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p24_08.jpg": [
+      443731,
+      1798441442063160909
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p25_01.jpg": [
+      732501,
+      1798441442063949329
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p25_02.jpg": [
+      458061,
+      1798441442065048943
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p25_03.jpg": [
+      1286555,
+      1798441442066219096
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p25_04.jpg": [
+      1183192,
+      1798441442068000014
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p26_01.jpg": [
+      758175,
+      1798441442069575510
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p26_02.jpg": [
+      478332,
+      1798441442070759958
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p26_03.jpg": [
+      439400,
+      1798441442071513190
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p26_04.jpg": [
+      710397,
+      1798441442072404739
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p27_03.jpg": [
+      465912,
+      1798441442073473193
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p28_01.jpg": [
+      263579,
+      1798441442074595959
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p28_02.jpg": [
+      464605,
+      1798441442075346195
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p28_03.jpg": [
+      683786,
+      1798441442075925199
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p28_04.jpg": [
+      518603,
+      1798441442076667296
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p28_05.jpg": [
+      469802,
+      1798441442077392832
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p29_01.jpg": [
+      654603,
+      1798441442078139904
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p29_02.jpg": [
+      646432,
+      1798441442079368489
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p29_03.jpg": [
+      279767,
+      1798441442080454725
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p29_04.jpg": [
+      926055,
+      1798441442081206504
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p30_01.jpg": [
+      299104,
+      1798441442082230602
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p30_02.jpg": [
+      300384,
+      1798441442082633197
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p30_03.jpg": [
+      301940,
+      1798441442083504229
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p30_04.jpg": [
+      413726,
+      1798441442084259731
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p31_01.jpg": [
+      922179,
+      1798441442085190131
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p31_02.jpg": [
+      670729,
+      1798441442086399148
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p31_03.jpg": [
+      817646,
+      1798441442087804294
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p31_04.jpg": [
+      1030855,
+      1798441442089136723
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p32_01.jpg": [
+      656640,
+      1798441442090809116
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p32_02.jpg": [
+      682228,
+      1798441442091989539
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p32_03.jpg": [
+      642015,
+      1798441442093190285
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p32_04.jpg": [
+      921681,
+      1798441442094313612
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p33_01.jpg": [
+      619876,
+      1798441442095993877
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p33_02.jpg": [
+      416994,
+      1798441442096918397
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p33_03.jpg": [
+      800297,
+      1798441442097711702
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p33_04.jpg": [
+      499976,
+      1798441442098934602
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p33_05.jpg": [
+      359526,
+      1798441442099635081
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p34_01.jpg": [
+      493915,
+      1798441442100179137
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p34_02.jpg": [
+      313109,
+      1798441442100647839
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p34_03.jpg": [
+      363965,
+      1798441442101001703
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p34_04.jpg": [
+      486890,
+      1798441442101572308
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p34_05.jpg": [
+      439737,
+      1798441442102287803
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p35_01.jpg": [
+      728645,
+      1798441442102782810
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p35_02.jpg": [
+      725586,
+      1798441442103471543
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p35_03.jpg": [
+      842013,
+      1798441442104210957
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p35_04.jpg": [
+      394303,
+      1798441442105057937
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p35_05.jpg": [
+      555572,
+      1798441442105777419
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p36_01.jpg": [
+      489921,
+      1798441442106742608
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p36_02.jpg": [
+      333938,
+      1798441442107625681
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p36_03.jpg": [
+      439615,
+      1798441442108525215
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p36_04.jpg": [
+      475661,
+      1798441442109422280
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p37_01.jpg": [
+      1005293,
+      1798441442110368122
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p37_02.jpg": [
+      746393,
+      1798441442111493155
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p37_03.jpg": [
+      277586,
+      1798441442112619197
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p37_04.jpg": [
+      586561,
+      1798441442113200268
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p37_05.jpg": [
+      573119,
+      1798441442114203857
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p38_01.jpg": [
+      691388,
+      1798441442115045727
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p38_02.jpg": [
+      417404,
+      1798441442115856447
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p38_03.jpg": [
+      354112,
+      1798441442116587049
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p38_04.jpg": [
+      337127,
+      1798441442117076970
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p39_01.jpg": [
+      460198,
+      1798441442117593204
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p39_02.jpg": [
+      330486,
+      1798441442118074601
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p39_03.jpg": [
+      664921,
+      1798441442118551467
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p39_04.jpg": [
+      423535,
+      1798441442119172737
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p39_05.jpg": [
+      684616,
+      1798441442119861972
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p39_06.jpg": [
+      485303,
+      1798441442121208674
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p40_01.jpg": [
+      458068,
+      1798441442122031156
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p40_02.jpg": [
+      801606,
+      1798441442122749969
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p40_03.jpg": [
+      361760,
+      1798441442124022851
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p40_04.jpg": [
+      936926,
+      1798441442124863179
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p40_05.jpg": [
+      649326,
+      1798441442126453204
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p41_01.jpg": [
+      1263093,
+      1798441442127500087
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p41_02.jpg": [
+      785825,
+      1798441442128586991
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p41_03.jpg": [
+      398358,
+      1798441442129223687
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p41_04.jpg": [
+      430959,
+      1798441442129703291
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p41_05.jpg": [
+      373575,
+      1798441442130171299
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p42_01.jpg": [
+      627485,
+      1798441442130732367
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p42_02.jpg": [
+      273084,
+      1798441442131753311
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p42_03.jpg": [
+      406766,
+      1798441442132436331
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p42_04.jpg": [
+      656117,
+      1798441442133235648
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p42_05.jpg": [
+      723962,
+      1798441442134472132
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p43_01.jpg": [
+      372108,
+      1798441442135414648
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p43_02.jpg": [
+      473689,
+      1798441442136027455
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p43_03.jpg": [
+      711702,
+      1798441442136914673
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p43_04.jpg": [
+      1166987,
+      1798441442138133416
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p44_01.jpg": [
+      698957,
+      1798441442140000084
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p44_02.jpg": [
+      875452,
+      1798441442141108688
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p44_03.jpg": [
+      427179,
+      1798441442142323457
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p44_04.jpg": [
+      1061691,
+      1798441442143191051
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p45_01.jpg": [
+      684489,
+      1798441442144860037
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p45_02.jpg": [
+      364327,
+      1798441442145818689
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p45_03.jpg": [
+      912620,
+      1798441442146817799
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p45_04.jpg": [
+      642477,
+      1798441442148244783
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p46_01.jpg": [
+      335061,
+      1798441442149262528
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p46_02.jpg": [
+      338661,
+      1798441442149774253
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p46_03.jpg": [
+      563969,
+      1798441442150397151
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p46_04.jpg": [
+      659371,
+      1798441442151354509
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p46_05.jpg": [
+      707201,
+      1798441442152381810
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p47_01.jpg": [
+      442878,
+      1798441442153222590
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p47_02.jpg": [
+      745142,
+      1798441442153980630
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p47_03.jpg": [
+      269584,
+      1798441442154754436
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p47_04.jpg": [
+      664258,
+      1798441442155292390
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p48_03.jpg": [
+      482800,
+      1798441442156004592
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p48_04.jpg": [
+      851208,
+      1798441442156765768
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p48_05.jpg": [
+      537769,
+      1798441442158041027
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p48_06.jpg": [
+      510885,
+      1798441442158779742
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_01.jpg": [
+      452936,
+      1798441442159327769
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_02.jpg": [
+      356960,
+      1798441442159840074
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_03.jpg": [
+      530710,
+      1798441442160395922
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_04.jpg": [
+      538571,
+      1798441442161081707
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_05.jpg": [
+      612266,
+      1798441442161604810
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_06.jpg": [
+      423118,
+      1798441442162189625
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_08.jpg": [
+      543433,
+      1798441442162689316
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_09.jpg": [
+      397959,
+      1798441442163201915
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_10.jpg": [
+      509651,
+      1798441442163644606
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_11.jpg": [
+      466584,
+      1798441442164367681
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p49_12.jpg": [
+      394586,
+      1798441442165161742
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p50_01.jpg": [
+      566565,
+      1798441442165820094
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p50_02.jpg": [
+      420149,
+      1798441442166777254
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p50_03.jpg": [
+      509308,
+      1798441442167436571
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p50_04.jpg": [
+      309716,
+      1798441442168366925
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p51_01.jpg": [
+      399363,
+      1798441442169062838
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p51_02.jpg": [
+      693399,
+      1798441442169925961
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p51_04.jpg": [
+      582628,
+      1798441442171067801
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p52_02.jpg": [
+      442225,
+      1798441442172140845
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p52_03.jpg": [
+      741985,
+      1798441442173022208
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p52_04.jpg": [
+      274856,
+      1798441442174136655
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p53_01.jpg": [
+      345230,
+      1798441442174815557
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p53_02.jpg": [
+      380412,
+      1798441442175423549
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p53_03.jpg": [
+      978362,
+      1798441442176255081
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p53_04.jpg": [
+      317937,
+      1798441442177682092
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p53_05.jpg": [
+      337598,
+      1798441442178229346
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p54_01.jpg": [
+      454068,
+      1798441442178746466
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p54_02.jpg": [
+      463316,
+      1798441442179199527
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p54_03.jpg": [
+      384309,
+      1798441442179699273
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p54_04.jpg": [
+      307763,
+      1798441442180183338
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p55_01.jpg": [
+      723391,
+      1798441442180814268
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p55_02.jpg": [
+      500474,
+      1798441442181875627
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p55_03.jpg": [
+      391740,
+      1798441442182648717
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p55_04.jpg": [
+      543449,
+      1798441442183553546
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p56_01.jpg": [
+      416730,
+      1798441442184473028
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p56_02.jpg": [
+      584035,
+      1798441442185261847
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p56_03.jpg": [
+      1295742,
+      1798441442186366384
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p56_04.jpg": [
+      517942,
+      1798441442188200575
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p57_01.jpg": [
+      559241,
+      1798441442188920890
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p57_02.jpg": [
+      329168,
+      1798441442189738668
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p57_06.jpg": [
+      237399,
+      1798441442190365498
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p57_07.jpg": [
+      510944,
+      1798441442190962789
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p58_01.jpg": [
+      327160,
+      1798441442191937423
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p58_02.jpg": [
+      577279,
+      1798441442192699346
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p59_02.jpg": [
+      558972,
+      1798441442193725230
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p59_03.jpg": [
+      894050,
+      1798441442194568521
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p59_04.jpg": [
+      1039225,
+      1798441442195890264
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p60_01.jpg": [
+      453020,
+      1798441442197144395
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p60_02.jpg": [
+      368725,
+      1798441442197580646
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p60_03.jpg": [
+      665448,
+      1798441442198080766
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p60_04.jpg": [
+      238098,
+      1798441442198677333
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p61_01.jpg": [
+      364473,
+      1798441442199037276
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p61_02.jpg": [
+      265410,
+      1798441442199488407
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p61_04.jpg": [
+      433585,
+      1798441442199919661
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p6a_street.jpg": [
+      525263,
+      1798441818349477922
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p6b_coast.jpg": [
+      832070,
+      1798441818327341381
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p6c_engine.jpg": [
+      420822,
+      1798441818351274820
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p6d_polish.jpg": [
+      394266,
+      1798441818322905580
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p6e_musk_painting.jpg": [
+      456781,
+      1798441818347693100
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p7a_vault.jpg": [
+      494285,
+      1798441818379623150
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p7c_handshake.jpg": [
+      392615,
+      1798441818352899043
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p7e_sec_building.jpg": [
+      712773,
+      1798441442267658623
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p8a_launch.jpg": [
+      391470,
+      1798441442271293586
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p8b_leak.jpg": [
+      430010,
+      1798441442274416313
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p8c_pad.jpg": [
+      750880,
+      1798441442277746807
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p9b_clean_room.jpg": [
+      385432,
+      1798441818405061730
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_p9c_test_stand.jpg": [
+      433803,
+      1798441818406697838
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_shotwell.jpg": [
+      503830,
+      1798441442206668561
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_shotwell_b.jpg": [
+      514070,
+      1798441442207522428
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_shotwell_c.jpg": [
+      506552,
+      1798441442208400793
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5_shotwell_r5.jpg": [
+      512539,
+      1798441442209022114
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5g_p08_map.jpg": [
+      266227,
+      1798441901294217618
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5g_p27_map.jpg": [
+      130270,
+      1798441901532949109
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5g_p48_map.jpg": [
+      206115,
+      1798441902006217643
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5g_p60_map.jpg": [
+      164363,
+      1798441901777742067
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p00_01.jpg": [
+      392147,
+      1798442771766420522
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p00_02.jpg": [
+      348048,
+      1798442771779144367
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p01_20.jpg": [
+      1108555,
+      1798445168156825542
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p01_21.jpg": [
+      688987,
+      1798445168160630265
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p02_01.jpg": [
+      333923,
+      1798442771787121719
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p05_01.jpg": [
+      490314,
+      1798443577182759320
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p05_02.jpg": [
+      387514,
+      1798442771795186171
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p06_01.jpg": [
+      245007,
+      1798442771800527095
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p07_01.jpg": [
+      332506,
+      1798443577189178360
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p07_02.jpg": [
+      290168,
+      1798443577192422928
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p07_03.jpg": [
+      367411,
+      1798442771806041370
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p07_04.jpg": [
+      455097,
+      1798442771808658573
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p07_20.jpg": [
+      316082,
+      1798445168171468711
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p08_01.jpg": [
+      641766,
+      1798442771811299217
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p08_20.jpg": [
+      971846,
+      1798445168174597774
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p08_21.jpg": [
+      541286,
+      1798445168178014532
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p09_01.jpg": [
+      758163,
+      1798442908391766350
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p09_02.jpg": [
+      365777,
+      1798442771814045848
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p11_01.jpg": [
+      239213,
+      1798442771816594685
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p11_02.jpg": [
+      295806,
+      1798442771819174210
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p12_01.jpg": [
+      497785,
+      1798443577205433404
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p12_02.jpg": [
+      327240,
+      1798442771821675831
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p12_03.jpg": [
+      429705,
+      1798442771824317033
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p13_01.jpg": [
+      761505,
+      1798442771826875093
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p15_01.jpg": [
+      436084,
+      1798443577212853818
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p15_20.jpg": [
+      463801,
+      1798445168189815010
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p19_01.jpg": [
+      504375,
+      1798443577216393638
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p19_02.jpg": [
+      311542,
+      1798442771832118999
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p24_01.jpg": [
+      329319,
+      1798442771834643361
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p24_02.jpg": [
+      416994,
+      1798443577222445962
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p24_03.jpg": [
+      458513,
+      1798442771837204353
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p24_04.jpg": [
+      523879,
+      1798442771839901230
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p25_01.jpg": [
+      1046525,
+      1798442771842635487
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p26_01.jpg": [
+      347430,
+      1798443577229654792
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p27_01.jpg": [
+      518979,
+      1798442771845349857
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p28_01.jpg": [
+      423308,
+      1798442771847935211
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p32_01.jpg": [
+      289555,
+      1798442771850610196
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p33_01.jpg": [
+      428379,
+      1798443577236598560
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p33_02.jpg": [
+      319522,
+      1798442771853124468
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p33_03.jpg": [
+      318961,
+      1798442771857337299
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p33_04.jpg": [
+      407430,
+      1798442771859986324
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p33_05.jpg": [
+      451054,
+      1798443577243653710
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p34_01.jpg": [
+      525257,
+      1798442771862583455
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p34_02.jpg": [
+      879161,
+      1798442771865300231
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p35_01.jpg": [
+      416885,
+      1798442771868142355
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p35_02.jpg": [
+      543532,
+      1798443577250610887
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p36_01.jpg": [
+      797723,
+      1798442771870687410
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p37_01.jpg": [
+      385839,
+      1798442771873385765
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p37_02.jpg": [
+      330057,
+      1798442771876143857
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p37_03.jpg": [
+      286294,
+      1798443577257619635
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p37_04.jpg": [
+      270009,
+      1798442771878654099
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p37_05.jpg": [
+      993599,
+      1798442771881184847
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p37_06.jpg": [
+      444575,
+      1798442771883982678
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p37_07.jpg": [
+      745867,
+      1798443577264381614
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p39_01.jpg": [
+      288881,
+      1798443577268012205
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p39_02.jpg": [
+      261569,
+      1798442771889063829
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p39_03.jpg": [
+      350969,
+      1798442771891616610
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p40_01.jpg": [
+      658919,
+      1798443577270277556
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p40_02.jpg": [
+      410332,
+      1798442771895031179
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p41_01.jpg": [
+      368922,
+      1798442771897645467
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p41_02.jpg": [
+      706116,
+      1798442771900308101
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p41_03.jpg": [
+      483383,
+      1798443577281176038
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p42_01.jpg": [
+      350211,
+      1798442771903030046
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p42_02.jpg": [
+      525635,
+      1798442771905616247
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p42_03.jpg": [
+      363436,
+      1798442771911228002
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p43_01.jpg": [
+      1024780,
+      1798443577288462428
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p43_02.jpg": [
+      368999,
+      1798443577292168835
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p44_01.jpg": [
+      407743,
+      1798442771919037744
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p45_01.jpg": [
+      494757,
+      1798442771921689718
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p45_02.jpg": [
+      1135378,
+      1798443577298289050
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p46_01.jpg": [
+      358183,
+      1798442771924384975
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p46_02.jpg": [
+      278835,
+      1798442771926950314
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p47_01.jpg": [
+      583026,
+      1798442771929462867
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p48_01.jpg": [
+      572645,
+      1798443577306144372
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p48_02.jpg": [
+      439991,
+      1798443577309626334
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p49_01.jpg": [
+      376250,
+      1798442771934959007
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p49_02.jpg": [
+      367438,
+      1798442771937507829
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p49_03.jpg": [
+      564519,
+      1798443577315643511
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p49_04.jpg": [
+      522776,
+      1798442771940463179
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p49_05.jpg": [
+      516888,
+      1798442771943163617
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p50_01.jpg": [
+      770417,
+      1798442771945681828
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p50_02.jpg": [
+      636252,
+      1798443577322970225
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p51_01.jpg": [
+      490257,
+      1798442771948424969
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p51_02.jpg": [
+      602488,
+      1798443577327800679
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p51_03.jpg": [
+      403334,
+      1798442771953572365
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p52_01.jpg": [
+      326880,
+      1798443577332371800
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p52_02.jpg": [
+      318354,
+      1798443577335825341
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p53_01.jpg": [
+      392093,
+      1798442771958698481
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p53_02.jpg": [
+      336533,
+      1798442771961310078
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p54_01.jpg": [
+      412005,
+      1798443577341723731
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p54_02.jpg": [
+      327640,
+      1798442771964068725
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p55_01.jpg": [
+      260145,
+      1798442771966707992
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p56_01.jpg": [
+      576220,
+      1798442771969249937
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p57_01.jpg": [
+      244327,
+      1798443577349076600
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p57_02.jpg": [
+      392547,
+      1798442771971820897
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p57_03.jpg": [
+      408909,
+      1798442771974448839
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p57_04.jpg": [
+      713262,
+      1798442771977108716
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p57_05.jpg": [
+      292541,
+      1798443577356386354
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p57_06.jpg": [
+      688168,
+      1798442771979698484
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p58_01.jpg": [
+      389559,
+      1798442771982419772
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p59_01.jpg": [
+      340313,
+      1798442771984925301
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p59_02.jpg": [
+      320236,
+      1798443577366142793
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p60_01.jpg": [
+      507629,
+      1798442771987462475
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p60_02.jpg": [
+      275299,
+      1798442771990263162
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5p_p61_01.jpg": [
+      424161,
+      1798442771993167707
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p01_c01.jpg": [
+      561012,
+      1798445168278304527
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p02_c02.jpg": [
+      313005,
+      1798445168281522200
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p06_c02.jpg": [
+      494256,
+      1798445168284557880
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p09_c01.jpg": [
+      336068,
+      1798445168287770813
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p12_c01.jpg": [
+      414294,
+      1798445168290784208
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p25_c01.jpg": [
+      368360,
+      1798445168293993882
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p26_c01.jpg": [
+      307515,
+      1798445168297208363
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p28_c01.jpg": [
+      369533,
+      1798445168300019802
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p28_c02.jpg": [
+      401790,
+      1798445168303133456
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p28_c03.jpg": [
+      430685,
+      1798445168306153915
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p31_c02.jpg": [
+      633540,
+      1798445168309082891
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p31_c03.jpg": [
+      377065,
+      1798445168312232995
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p33_c03.jpg": [
+      730932,
+      1798445168315162854
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p33_c05.jpg": [
+      319951,
+      1798445168318364345
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p34_c02.jpg": [
+      333260,
+      1798445168321491422
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p35_c05.jpg": [
+      227064,
+      1798445168324446363
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p36_c01.jpg": [
+      292425,
+      1798445168327419823
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p38_c03.jpg": [
+      742928,
+      1798445168330325029
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p39_c05.jpg": [
+      548728,
+      1798445168333419990
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p39_c06.jpg": [
+      791114,
+      1798445168336274862
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p39_c07.jpg": [
+      752215,
+      1798445168339637169
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p40_c05.jpg": [
+      433857,
+      1798445168342914653
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p41_c01.jpg": [
+      548459,
+      1798445168345845161
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p45_c04.jpg": [
+      645360,
+      1798445168348813356
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p49_c06.jpg": [
+      329915,
+      1798445168351892248
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p49_c09.jpg": [
+      463264,
+      1798445168354795167
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p49_c10.jpg": [
+      597200,
+      1798445168357833056
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p49_c11.jpg": [
+      500736,
+      1798445168360818322
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p51_c01.jpg": [
+      366558,
+      1798445168363728177
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p51_c02.jpg": [
+      694651,
+      1798445168366519806
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p51_c03.jpg": [
+      551203,
+      1798445168369424126
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p52_c01.jpg": [
+      488279,
+      1798445168372461017
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p52_c02.jpg": [
+      434333,
+      1798445168375326269
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p52_c03.jpg": [
+      265650,
+      1798445168378281742
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p54_c01.jpg": [
+      439183,
+      1798445168380962027
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p54_c02.jpg": [
+      527049,
+      1798445168383879639
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p55_c02.jpg": [
+      618150,
+      1798445168386790574
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p57_c04.jpg": [
+      748060,
+      1798445168389611205
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p57_c05.jpg": [
+      310097,
+      1798445168392528571
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p59_c03.jpg": [
+      759160,
+      1798445168395304685
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5q_p59_c04.jpg": [
+      329119,
+      1798445168398197580
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p03_03.jpg": [
+      1138941,
+      1798441442209154736
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p05_01.jpg": [
+      246128,
+      1798441442209478829
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p05_03.jpg": [
+      710040,
+      1798441442209548458
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p07_03.jpg": [
+      403843,
+      1798441442209886402
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p07_04.jpg": [
+      379246,
+      1798441818417047509
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p11_01.jpg": [
+      395005,
+      1798441442210455181
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p11_02.jpg": [
+      457117,
+      1798441442210700950
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p12_02.jpg": [
+      468140,
+      1798441442210863561
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p12_03.jpg": [
+      507342,
+      1798441442211112617
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p12_04.jpg": [
+      380396,
+      1798441442211357902
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p12_05.jpg": [
+      346073,
+      1798441442211459171
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p16_04.jpg": [
+      352309,
+      1798441442211546964
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p25_01.jpg": [
+      377717,
+      1798441442211637242
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p25_03.jpg": [
+      1118951,
+      1798441442211863316
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p26_02.jpg": [
+      446365,
+      1798441442212172836
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p26_04.jpg": [
+      570235,
+      1798441442212286163
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p29_02.jpg": [
+      418702,
+      1798441442212484510
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p29_03.jpg": [
+      356200,
+      1798441442212913323
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p30_03.jpg": [
+      669728,
+      1798441442213009651
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p30_04.jpg": [
+      484706,
+      1798441442213172048
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p31_02.jpg": [
+      707506,
+      1798441442213353350
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p31_03.jpg": [
+      347991,
+      1798441442213522286
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p31_04.jpg": [
+      475286,
+      1798441442213611023
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p32_01.jpg": [
+      429832,
+      1798441442213726688
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p32_02.jpg": [
+      732652,
+      1798441442213973198
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p33_03.jpg": [
+      603120,
+      1798441442214154353
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p36_01.jpg": [
+      613183,
+      1798441442214345669
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p37_04.jpg": [
+      766765,
+      1798441442214500824
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p37_05.jpg": [
+      400155,
+      1798441442214909184
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p38_02.jpg": [
+      426419,
+      1798441442215237398
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p38_04.jpg": [
+      631631,
+      1798441442215351618
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p39_05.jpg": [
+      384788,
+      1798441442215594195
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p40_03.jpg": [
+      335264,
+      1798441442215701484
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p40_04.jpg": [
+      600840,
+      1798441442215820740
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p42_01.jpg": [
+      858965,
+      1798441442215982351
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p42_02.jpg": [
+      596501,
+      1798441442216257937
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p42_04.jpg": [
+      432795,
+      1798441442216408767
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p43_02.jpg": [
+      608707,
+      1798441442216526669
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p44_01.jpg": [
+      542745,
+      1798441442216735245
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p44_03.jpg": [
+      264605,
+      1798441442216953678
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p45_02.jpg": [
+      816480,
+      1798441442217031438
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p45_03.jpg": [
+      668016,
+      1798441442217292230
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p48_04.jpg": [
+      437073,
+      1798441442217481959
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p50_01.jpg": [
+      713013,
+      1798441442217695572
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p51_01.jpg": [
+      785839,
+      1798441442217955401
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p51_02.jpg": [
+      662664,
+      1798441442218174125
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p53_03.jpg": [
+      458636,
+      1798441442218406793
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p55_02.jpg": [
+      674566,
+      1798441442218537411
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5r_p56_01.jpg": [
+      770512,
+      1798441442218773071
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5s_p24_01.jpg": [
+      284806,
+      1798446273182161446
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5s_p24_02.jpg": [
+      548153,
+      1798446273181948717
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5s_p54_01.jpg": [
+      340460,
+      1798446273181705243
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5s_p60_01.jpg": [
+      394308,
+      1798446273182287254
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p02.jpg": [
+      404359,
+      1798447771554581425
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p04.jpg": [
+      363163,
+      1798447793133615769
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p05.jpg": [
+      553423,
+      1798447771555477536
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p12.jpg": [
+      289771,
+      1798447793134227674
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p22.jpg": [
+      497578,
+      1798447771554884602
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p23.jpg": [
+      322957,
+      1798447793133878424
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p24a.jpg": [
+      992853,
+      1798447771554258417
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p24b.jpg": [
+      447038,
+      1798447793132948443
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p24c.jpg": [
+      505576,
+      1798447771553821203
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p24d.jpg": [
+      453730,
+      1798447793133452059
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p25.jpg": [
+      690981,
+      1798447793133210020
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p26a.jpg": [
+      364587,
+      1798447771555062784
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p26b.jpg": [
+      445461,
+      1798447793134368077
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p34.jpg": [
+      290792,
+      1798447771554748722
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p39.jpg": [
+      284745,
+      1798447793134066811
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p41.jpg": [
+      339095,
+      1798447771553670846
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p47a.jpg": [
+      497929,
+      1798447793134536703
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p47b.jpg": [
+      630409,
+      1798447771555253371
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p53.jpg": [
+      303972,
+      1798447793133758875
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5t_p60.jpg": [
+      390270,
+      1798447771554080082
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5u_p22.jpg": [
+      383077,
+      1798448021176888964
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5u_p41.jpg": [
+      318766,
+      1798448021177047632
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/v5u_p47.jpg": [
+      735752,
+      1798448021176523765
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/vault_door.jpg": [
+      280636,
+      1798443577441564712
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/world_map_arcs.jpg": [
+      229560,
+      1798443577445235744
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5s_p24_01.png": [
+      70411,
+      1798446273182654105
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5s_p24_02.png": [
+      111511,
+      1798446273182722757
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5s_p54_01.png": [
+      126398,
+      1798446273182950908
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5s_p60_01.png": [
+      171612,
+      1798446273182801438
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p02.png": [
+      102663,
+      1798447771555898856
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p04.png": [
+      99008,
+      1798447793135381116
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p05.png": [
+      191794,
+      1798447771556219385
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p12.png": [
+      160482,
+      1798447793134784955
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p22.png": [
+      106169,
+      1798447771556454294
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p23.png": [
+      160938,
+      1798447793135020884
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p24a.png": [
+      247171,
+      1798447771555963448
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p24b.png": [
+      116231,
+      1798447793134951168
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p24c.png": [
+      169766,
+      1798447771556305665
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p24d.png": [
+      140348,
+      1798447793135102780
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p25.png": [
+      127131,
+      1798447793135837265
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p26a.png": [
+      67693,
+      1798447771555841979
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p26b.png": [
+      91068,
+      1798447793135228419
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p34.png": [
+      152956,
+      1798447771556608196
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p39.png": [
+      142642,
+      1798447793135305935
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p41.png": [
+      201285,
+      1798447771556081060
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p47a.png": [
+      138958,
+      1798447793135738966
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p47b.png": [
+      93960,
+      1798447771556388389
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p53.png": [
+      123957,
+      1798447793134879909
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5t_p60.png": [
+      227019,
+      1798447771556518164
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5u_p22.png": [
+      75474,
+      1798448021177508316
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5u_p41.png": [
+      139324,
+      1798448021177572727
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/depth/v5u_p47.png": [
+      154985,
+      1798448021177412861
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/body.wav": [
+      86222466,
+      1798445411938343168
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook.wav": [
+      3685038,
+      1798445411944753723
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook_mix.wav": [
+      7369998,
+      1798445411948802377
+    ]
+  },
+  "launched": "2026-12-28 19:59 ET",
+  "state": "saved",
+  "albert_word": "2026-12-28 Yes to the V5 picture limits, yes run one more picture review, and close 173.",
+  "frames": [],
+  "saved": "2026-12-28 20:02 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 2,
+  "report_sha256": "d4adf27062eab2c55f41ae9e03a7163b813ed46a8de84d3044989c6ac2b1954a"
+}

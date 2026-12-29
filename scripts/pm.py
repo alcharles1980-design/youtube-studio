@@ -296,7 +296,8 @@ def render_report(d):
     L.append(f"\nSPEND (the brakes themselves are the engine's: see RISKS)\n- {d['month']}: ${d['month_spent']:.2f} of ${d['month_budget']}")
     spent = [v for v in d['videos'] if v['spent']]
     if len(spent) > CAP['spend']: spent.sort(key=lambda v: -v['spent'])      # cut: the largest are the ones shown
-    L += capped([f"- {v['folder'][11:]}: ${v['spent']:.2f} of ${d['video_budget']}" for v in spent], 'spend', 'videos with spend: sessions/costs.csv')
+    cap = lambda v: engine.video_budget(v['folder'], d['video_budget'], d.get('settings') or {})[0]      # the one answer to what a video may cost
+    L += capped([f"- {v['folder'][11:]}: ${v['spent']:.2f} of ${cap(v):g}" for v in spent], 'spend', 'videos with spend: sessions/costs.csv')
     L.append("\nBRANCHES not merged into main (origin)")
     L += capped(branch_lines(d), 'branches', 'unmerged branches: `python3 scripts/pm.py branches`')
     if d['branches_note']: L.append('- ' + d['branches_note'])

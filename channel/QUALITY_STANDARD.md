@@ -60,6 +60,8 @@ The detail lives in these files; this page is the map and the order:
     source, at least one sum of our own shown step by step, and three things the viewer can explain afterwards, proved
     by a fresh viewer test. No voice job starts without them.
 
+**Added 28 Dec 2026 (Albert):** pictures: R1, P28, P29, P30 (RULES). Voice: V15, V16, V17.
+
 ## 2. The order of work (gates: never skip one, never reorder)
 
 **Added 14 Dec 2026 (Albert asked for a process that does the work efficiently; process audit row 1,

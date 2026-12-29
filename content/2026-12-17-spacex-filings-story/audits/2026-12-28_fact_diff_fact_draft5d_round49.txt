@@ -1,0 +1,51 @@
+(compared with the script as the previous review (content/2026-12-17-spacex-filings-story/audits/2026-12-28_scorecard_draft5c.md) saw it)
+# Fact diff: /home/claude/youtube-studio-v5-script/content/2026-12-17-spacex-filings-story/audits/_launch/old_script_b8cd05d575.md -> /home/claude/youtube-studio-v5-script/content/2026-12-17-spacex-filings-story/script.md
+
+2 fact mentions gone, 3 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **name** `AI`: Starlink brought in more than a third and the AI business about half.
+- **name** `Musk`: Before any NASA money, there was private money, some of it Musk's own.
+
+## New (in the new version, not the old)
+- **name** `Terafab`: One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars.
+- **name** `Texas`: One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars.
+- **absolute** `all`: So who has paid for SpaceX at each step since its first days, and what is it building with all that money?
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added:   - "AI took most of the building money." <- c72 (ours: c70 / c71, = 0.8393)
+- added:   - "All the while, the pile was shrinking." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment, and SpaceX will rent it over about five years." <- c50 (Space
+- added:   - "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment." <- c50 (SpaceX Form 8-K filed 4 Dec 2026 (accession 00016282
+- added:   - "But there is work lined up, which SpaceX calls its backlog." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Days after publishing that prospectus, SpaceX had sold a slice of itself to outside investors." <- c37 (SpaceX Form 8-K filed 15 Jun 2026 (accession 0001628280-26-043288), Item 8.01: "On June 15,
+- added:   - "Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors." <- c37 (SpaceX Form 8-K filed 15 Jun 2026 (accession 0001628280-26-043288), Item 8.01: "On June 15, 202
+- removed:   - "Further off, SpaceX wants to put AI computers in orbit." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Huge plans are riding on it, though." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Huge plans are riding on it." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "In SpaceX's words, "We expect to begin deploying our orbital AI compute satellites as early as 2028"." <- c90 (SpaceX 424B4, Prospectus Summary: "We expect to begin deploying our orbital AI compu
+- removed:   - "In its own words, "We expect to begin deploying our orbital AI compute satellites as early as 2028"." <- c90 (SpaceX 424B4, Prospectus Summary: "We expect to begin deploying our orbital AI comput
+- added:   - "Musk called it "the most epic chip-building effort", but SpaceX's own prospectus had warned that it might not succeed." <- c190 (SpaceX 424B4, Risk Factors: "Terafab may not be successful"); c197
+- removed:   - "Not all of the next machines will be paid for up front." <- c163 (SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03: "Before each tranche of Equipment is acquired, the 
+- added:   - "On our reading of the figures, that new money is paying the difference." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "On our reading of the figures, the share sale's cash is paying the difference." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "On our reading, AI is where most of the pile is going." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars." <- c92 (Office of the Texas Governor, "Governor Abbott Announces SpaceX Expans
+- added:   - "SpaceX will rent it over about five years, rather than pay for it all at once." <- c50 (SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03: "the Lessor will acquire and 
+- removed:   - "SpaceX's own prospectus had warned that it might not succeed." <- c190 (SpaceX 424B4, Risk Factors: "Terafab may not be successful")
+- removed:   - "Terafab is a chip project with Tesla and Intel." <- c148 (Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, ac: "The addition of Terafab, a chip manufacturin
+- removed:   - "Texas put its first phase at more than 16.8 billion dollars, and Musk called it "the most epic chip-building effort"." <- c92 (Office of the Texas Governor, "Governor Abbott Announces SpaceX Expa
+- added:   - "That was more than its 14.6 billion dollars of sales, so some of the money had to come from somewhere else." <- c51 (SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Third Quarter Fina
+- removed:   - "That was more than the 14.6 billion dollars its customers paid it, so the difference had to come from somewhere else." <- c51 (SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Third Qu
+- added:   - "The other is to put AI computers in orbit." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "The pile, as we read it, covered the difference." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "There is work lined up, though, which SpaceX calls its backlog." <- narration or our reading, with no figure, date, name or quote of its own
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

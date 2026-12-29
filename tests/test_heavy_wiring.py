@@ -7,6 +7,7 @@ LIGHT = {'.claude/skills/capital-unwrapped-brand/scripts/voice.py': 'audio only:
          'pipeline/cloudjobs/run_check.py': 'runs only inside the Hugging Face job container, never on this machine',
          'pipeline/qa/listen_check.py': 'audio only',
          'pipeline/qa/seam_stills.py': 'single frames',
+         'pipeline/qa/sound_check.py': 'audio only: decodes one narration file to samples',
          'pipeline/render/engine/fingerprint.py': 'ffmpeg -version'}
 CALL = re.compile(r"""['"]ffmpeg['"]\s*[,\]]""")
 LOCK = re.compile(r'heavylock\.(acquire|held)\(')
@@ -34,6 +35,8 @@ def test_the_whole_video_tools_refuse_while_the_lock_is_held():
         for f in ('pipeline/qa/review_pack.py', 'pipeline/qa/motion_check.py', 'scripts/export_video.py', 'pipeline/qa/pace_check.py', 'pipeline/qa/opening_check.py', 'scripts/preview.py'):
             r = subprocess.run([sys.executable, str(ROOT / f), *(['video'] if f == 'scripts/export_video.py' else []), str(d / 'no-such-input'), str(d)], capture_output=True, text=True, env=env, timeout=90, cwd=d)
             assert r.returncode != 0 and 'another heavy job is running' in r.stdout + r.stderr, f'{f} did not refuse: ' + (r.stdout + r.stderr)[-300:]
+        r = subprocess.run([sys.executable, str(ROOT / 'pipeline/voice/directed.py'), 'assemble', str(d / 'no-such-input'), '--version', 'A', '--takes-dir', str(d)], capture_output=True, text=True, env=env, timeout=90, cwd=d)
+        assert r.returncode != 0 and 'another heavy job is running' in r.stdout + r.stderr, 'directed.py assemble did not refuse: ' + (r.stdout + r.stderr)[-300:]
     finally: p.kill(); p.wait(); shutil.rmtree(d, ignore_errors=True)
 
 

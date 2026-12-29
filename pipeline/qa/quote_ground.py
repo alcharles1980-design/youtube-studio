@@ -123,6 +123,13 @@ def screen_quotes(video):
     v = pathlib.Path(video); got, unread = [], []
     vis = v / 'visuals'
     spec_f, panels_f = vis / 'spec.py', vis / 'panels.py'
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+    if scene_plan.has(v):      # the film's quotations are in the scene file
+        try:
+            for where, text in scene_plan.screen_texts(v): got += [(f'scene {where}', q) for q in quoted_in(untag(text))]
+            got += [(f'scene {sc.get("scene")} quote card', str(pic['text']['words']).strip('"\u201c\u201d\u2018\u2019')) for sc, _, pic, _ in scene_plan.pictures(v) if (pic.get('text') or {}).get('type') == 'quote']
+        except Exception as e: unread.append(f'visuals/SCENES.yaml: {type(e).__name__}: {str(e)[:80]}')
+        return list(dict.fromkeys(got)), unread
     if spec_f.exists():
         sys.path.insert(0, str(vis))
         try:

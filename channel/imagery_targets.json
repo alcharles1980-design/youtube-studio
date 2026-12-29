@@ -7,6 +7,13 @@
    "2026-12-17-spacex-filings-story"
   ]
  },
+ "scene_video": {
+  "note": "Only videos filmed from visuals/SCENES.yaml (pipeline/qa/scene_limits.py). Albert, 28 Dec 2026 19:52 ET: 'Yes to the V5 picture limits, yes run one more picture review, and close 173.' The limits put to him and accepted: at least 3 different pictures a paragraph on average and no scene picture used twice; a normal picture stays up to 6 seconds and a chart that is still building up to 12; no limit on the number of full-screen pictures. For those videos they stand in for unique.max_gap_s, the per-paragraph counts of unique and r19.count, layout.* and the layout run and share of variety_check. PACE: a still stretch inside ONE normal picture may last picture_max_s (plus the cross-fade tolerance), our reading of the accepted picture limit. Our numbers, not his: new_part_max_s (6 s), the 0.6 s cross-fade tolerance (pace_check.py), the 25% of pixels a change needs (pace_targets.json) and the 1.0 s of GRAPHIC-EMPTY (scene_drawn.py). Every other check and every other video: unchanged.",
+  "per_paragraph_avg_min": 3.0,
+  "picture_max_s": 6.0,
+  "graphic_max_s": 12.0,
+  "new_part_max_s": 6.0
+ },
  "unique": {
   "max_uses_per_image": 1,
   "exempt_images": [
@@ -40,7 +47,8 @@
    "insignia"
   ],
   "min_items_per_real_subject_chapter": 1,
-  "real_subjects": [
+  "real_people": ["Musk", "Shotwell"],
+    "real_subjects": [
    "rocket",
    "dragon",
    "starship",
@@ -226,6 +234,7 @@
    "calibration": "NOT CALIBRATED on real pictures yet (20 Dec 2026): 0.85 is the starting value from the brief, 0.6 the type-cluster cut. Calibrate on SpaceX v4's pictures with the real model (python3 pipeline/qa/scene_similarity.py content/<folder> --embed) and record here the cosine of pairs Albert calls 'the same scene' versus 'different'.",
    "note": "R19c: DINOv2-small embeddings (CLS token, L2-normalised), cached by image sha256 in cache_dir (untracked). Pairs shown within same_scene_window_s must stay under same_scene_max_cosine; the pictures cluster greedily (time order, centroid cosine >= type_threshold) into scene types: at least min_types, none over max_type_share."
   },
+  "v5": {"number_styles": ["T", "C", "B", "P", "U", "M", "L", "S", "O", "G"], "min_number_styles": 6, "max_office_passages": 2, "office_words": ["office", "boardroom", "board room", "meeting room", "conference"], "note": "shot_kind.py, only for videos whose visuals/imagery.json says v5 or later (Albert, 27 Dec 2026). number_styles, as in the SpaceX V5_LOOK.md: T big type over picture, C rolling counter, B animated chart, P to-scale object stacks, U unit grid, M map, L timeline ribbon, S split screen, O label on the object, G gauge or level."},
   "shot": {
    "framing": [
     "wide",

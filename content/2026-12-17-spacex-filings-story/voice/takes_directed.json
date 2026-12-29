@@ -1,0 +1,931 @@
+[
+ {
+  "passage": 0,
+  "take": "000_00",
+  "acc": 1.0,
+  "clarity": 9.2,
+  "breaths": [
+   [
+    0.34,
+    -28
+   ],
+   [
+    9.45,
+    -29
+   ],
+   [
+    13.02,
+    -27
+   ]
+  ],
+  "level": -16.14
+ },
+ {
+  "passage": 1,
+  "take": "001_03",
+  "acc": 1.0,
+  "clarity": 7.9,
+  "breaths": [],
+  "level": -17.75
+ },
+ {
+  "passage": 2,
+  "take": "002_04",
+  "acc": 1.0,
+  "clarity": 8.86,
+  "breaths": [],
+  "level": -16.42
+ },
+ {
+  "passage": 3,
+  "take": "003_03",
+  "acc": 1.0,
+  "clarity": 8.86,
+  "breaths": [],
+  "level": -16.99
+ },
+ {
+  "passage": 4,
+  "take": "004_01",
+  "acc": 1.0,
+  "clarity": 8.69,
+  "breaths": [],
+  "level": -15.9
+ },
+ {
+  "passage": 5,
+  "take": "005_05",
+  "acc": 1.0,
+  "clarity": 9.02,
+  "breaths": [],
+  "level": -16.07
+ },
+ {
+  "passage": 6,
+  "take": "006_01",
+  "acc": 1.0,
+  "clarity": 8.37,
+  "breaths": [],
+  "level": -17.38
+ },
+ {
+  "passage": 7,
+  "take": "007_01",
+  "acc": 1.0,
+  "clarity": 8.74,
+  "breaths": [
+   [
+    1.6,
+    -29
+   ],
+   [
+    6.24,
+    -27
+   ],
+   [
+    9.58,
+    -23
+   ],
+   [
+    13.68,
+    -27
+   ]
+  ],
+  "level": -16.07
+ },
+ {
+  "passage": 8,
+  "take": "008_03r9",
+  "acc": 1.0,
+  "clarity": 9.11,
+  "breaths": [
+   [
+    9.38,
+    -24
+   ]
+  ],
+  "level": -16.94
+ },
+ {
+  "passage": 9,
+  "take": "009_05",
+  "acc": 1.0,
+  "clarity": 9.5,
+  "breaths": [
+   [
+    0.03,
+    -28
+   ],
+   [
+    2.29,
+    -25
+   ],
+   [
+    8.59,
+    -28
+   ],
+   [
+    11.62,
+    -26
+   ],
+   [
+    17.66,
+    -28
+   ]
+  ],
+  "level": -15.89
+ },
+ {
+  "passage": 10,
+  "take": "010_00",
+  "acc": 1.0,
+  "clarity": 8.76,
+  "breaths": [],
+  "level": -16.85
+ },
+ {
+  "passage": 11,
+  "take": "011_00",
+  "acc": 1.0,
+  "clarity": 8.51,
+  "breaths": [],
+  "level": -16.88
+ },
+ {
+  "passage": 12,
+  "take": "012_04",
+  "acc": 1.0,
+  "clarity": 8.47,
+  "breaths": [],
+  "level": -16.54
+ },
+ {
+  "passage": 13,
+  "take": "013_03",
+  "acc": 1.0,
+  "clarity": 9.07,
+  "breaths": [],
+  "level": -17.45
+ },
+ {
+  "passage": 14,
+  "take": "014_01",
+  "acc": 1.0,
+  "clarity": 8.8,
+  "breaths": [
+   [
+    0.03,
+    -25
+   ]
+  ],
+  "level": -16.59
+ },
+ {
+  "passage": 15,
+  "take": "015_02",
+  "acc": 1.0,
+  "clarity": 8.47,
+  "breaths": [],
+  "level": -16.52
+ },
+ {
+  "passage": 16,
+  "take": "016_03",
+  "acc": 1.0,
+  "clarity": 8.49,
+  "breaths": [],
+  "level": -17.61
+ },
+ {
+  "passage": 17,
+  "take": "017_02",
+  "acc": 1.0,
+  "clarity": 8.67,
+  "breaths": [],
+  "level": -16.92
+ },
+ {
+  "passage": 18,
+  "take": "018_01r9",
+  "acc": 1.0,
+  "clarity": 8.58,
+  "breaths": [
+   [
+    4.83,
+    -29
+   ],
+   [
+    7.28,
+    -28
+   ]
+  ],
+  "level": -16.45
+ },
+ {
+  "passage": 19,
+  "take": "019_04",
+  "acc": 1.0,
+  "clarity": 9.0,
+  "breaths": [],
+  "level": -16.18
+ },
+ {
+  "passage": 20,
+  "take": "020_03",
+  "acc": 1.0,
+  "clarity": 8.32,
+  "breaths": [
+   [
+    14.34,
+    -27
+   ]
+  ],
+  "level": -17.03
+ },
+ {
+  "passage": 21,
+  "take": "021_03",
+  "acc": 1.0,
+  "clarity": 9.62,
+  "breaths": [],
+  "level": -17.08
+ },
+ {
+  "passage": 22,
+  "take": "022_03",
+  "acc": 1.0,
+  "clarity": 9.03,
+  "breaths": [
+   [
+    3.94,
+    -29
+   ],
+   [
+    7.5,
+    -28
+   ],
+   [
+    8.35,
+    -29
+   ]
+  ],
+  "level": -15.36
+ },
+ {
+  "passage": 23,
+  "take": "023_01",
+  "acc": 1.0,
+  "clarity": 9.25,
+  "breaths": [
+   [
+    6.86,
+    -29
+   ]
+  ],
+  "level": -16.61
+ },
+ {
+  "passage": 24,
+  "take": "024_04",
+  "acc": 1.0,
+  "clarity": 9.02,
+  "breaths": [],
+  "level": -16.52
+ },
+ {
+  "passage": 25,
+  "take": "025_03",
+  "acc": 1.0,
+  "clarity": 9.2,
+  "breaths": [
+   [
+    4.64,
+    -28
+   ]
+  ],
+  "level": -16.23
+ },
+ {
+  "passage": 26,
+  "take": "026_03",
+  "acc": 1.0,
+  "clarity": 8.52,
+  "breaths": [],
+  "level": -15.91
+ },
+ {
+  "passage": 27,
+  "take": "027_05",
+  "acc": 0.98,
+  "clarity": 9.93,
+  "breaths": [],
+  "level": -16.47
+ },
+ {
+  "passage": 28,
+  "take": "028_04",
+  "acc": 1.0,
+  "clarity": 9.37,
+  "breaths": [],
+  "level": -16.12
+ },
+ {
+  "passage": 29,
+  "take": "029_03",
+  "acc": 1.0,
+  "clarity": 8.11,
+  "breaths": [],
+  "level": -17.8
+ },
+ {
+  "passage": 30,
+  "take": "030_02",
+  "acc": 1.0,
+  "clarity": 8.84,
+  "breaths": [],
+  "level": -17.06
+ },
+ {
+  "passage": 31,
+  "take": "031_05",
+  "acc": 1.0,
+  "clarity": 9.67,
+  "breaths": [],
+  "level": -17.32
+ },
+ {
+  "passage": 32,
+  "take": "032_05",
+  "acc": 1.0,
+  "clarity": 9.48,
+  "breaths": [
+   [
+    6.89,
+    -29
+   ],
+   [
+    12.38,
+    -29
+   ]
+  ],
+  "level": -15.94
+ },
+ {
+  "passage": 33,
+  "take": "033_03",
+  "acc": 1.0,
+  "clarity": 8.91,
+  "breaths": [
+   [
+    8.48,
+    -26
+   ],
+   [
+    8.71,
+    -27
+   ]
+  ],
+  "level": -17.04
+ },
+ {
+  "passage": 34,
+  "take": "034_03",
+  "acc": 1.0,
+  "clarity": 8.26,
+  "breaths": [
+   [
+    8.73,
+    -26
+   ]
+  ],
+  "level": -17.13
+ },
+ {
+  "passage": 35,
+  "take": "035_01",
+  "acc": 1.0,
+  "clarity": 8.22,
+  "breaths": [],
+  "level": -16.65
+ },
+ {
+  "passage": 36,
+  "take": "036_00r9",
+  "acc": 1.0,
+  "clarity": 9.1,
+  "breaths": [],
+  "level": -16.96
+ },
+ {
+  "passage": 37,
+  "take": "037_03",
+  "acc": 1.0,
+  "clarity": 8.63,
+  "breaths": [],
+  "level": -16.78
+ },
+ {
+  "passage": 38,
+  "take": "038_02",
+  "acc": 1.0,
+  "clarity": 8.52,
+  "breaths": [],
+  "level": -15.61
+ },
+ {
+  "passage": 39,
+  "take": "039_05",
+  "acc": 1.0,
+  "clarity": 9.04,
+  "breaths": [],
+  "level": -16.19
+ },
+ {
+  "passage": 40,
+  "take": "040_01",
+  "acc": 1.0,
+  "clarity": 8.21,
+  "breaths": [
+   [
+    8.33,
+    -29
+   ],
+   [
+    16.29,
+    -27
+   ]
+  ],
+  "level": -16.41
+ },
+ {
+  "passage": 41,
+  "take": "041_02",
+  "acc": 1.0,
+  "clarity": 8.68,
+  "breaths": [],
+  "level": -17.14
+ },
+ {
+  "passage": 42,
+  "take": "042_00",
+  "acc": 1.0,
+  "clarity": 8.96,
+  "breaths": [
+   [
+    0.23,
+    -27
+   ],
+   [
+    9.42,
+    -29
+   ],
+   [
+    13.54,
+    -27
+   ]
+  ],
+  "level": -15.65
+ },
+ {
+  "passage": 43,
+  "take": "043_00",
+  "acc": 1.0,
+  "clarity": 8.9,
+  "breaths": [],
+  "level": -16.64
+ },
+ {
+  "passage": 44,
+  "take": "044_04",
+  "acc": 1.0,
+  "clarity": 8.5,
+  "breaths": [],
+  "level": -17.31
+ },
+ {
+  "passage": 45,
+  "take": "045_01r9",
+  "acc": 1.0,
+  "clarity": 8.85,
+  "breaths": [
+   [
+    8.13,
+    -22
+   ]
+  ],
+  "level": -17.17
+ },
+ {
+  "passage": 46,
+  "take": "046_00",
+  "acc": 0.99,
+  "clarity": 9.07,
+  "breaths": [
+   [
+    9.52,
+    -26
+   ]
+  ],
+  "level": -16.75
+ },
+ {
+  "passage": 47,
+  "take": "047_05",
+  "acc": 1.0,
+  "clarity": 8.73,
+  "breaths": [
+   [
+    3.58,
+    -28
+   ]
+  ],
+  "level": -16.64
+ },
+ {
+  "passage": 48,
+  "take": "048_00",
+  "acc": 1.0,
+  "clarity": 8.6,
+  "breaths": [
+   [
+    4.55,
+    -28
+   ],
+   [
+    9.01,
+    -28
+   ]
+  ],
+  "level": -16.44
+ },
+ {
+  "passage": 49,
+  "take": "049_00",
+  "acc": 1.0,
+  "clarity": 8.18,
+  "breaths": [],
+  "level": -17.15
+ },
+ {
+  "passage": 50,
+  "take": "050_04",
+  "acc": 1.0,
+  "clarity": 9.02,
+  "breaths": [],
+  "level": -16.15
+ },
+ {
+  "passage": 51,
+  "take": "051_04",
+  "acc": 1.0,
+  "clarity": 8.44,
+  "breaths": [
+   [
+    8.72,
+    -26
+   ]
+  ],
+  "level": -17.12
+ },
+ {
+  "passage": 52,
+  "take": "052_01",
+  "acc": 1.0,
+  "clarity": 8.41,
+  "breaths": [],
+  "level": -17.2
+ },
+ {
+  "passage": 53,
+  "take": "053_05",
+  "acc": 0.907,
+  "clarity": 8.3,
+  "breaths": [
+   [
+    9.95,
+    -28
+   ]
+  ],
+  "level": -16.16
+ },
+ {
+  "passage": 54,
+  "take": "054_01",
+  "acc": 1.0,
+  "clarity": 8.55,
+  "breaths": [],
+  "level": -17.34
+ },
+ {
+  "passage": 55,
+  "take": "055_02",
+  "acc": 1.0,
+  "clarity": 9.52,
+  "breaths": [],
+  "level": -16.68
+ },
+ {
+  "passage": 56,
+  "take": "056_04",
+  "acc": 1.0,
+  "clarity": 7.59,
+  "breaths": [],
+  "level": -15.92
+ },
+ {
+  "passage": 57,
+  "take": "057_05",
+  "acc": 1.0,
+  "clarity": 8.18,
+  "breaths": [
+   [
+    1.54,
+    -28
+   ],
+   [
+    3.77,
+    -26
+   ]
+  ],
+  "level": -15.74
+ },
+ {
+  "passage": 58,
+  "take": "058_00",
+  "acc": 1.0,
+  "clarity": 9.44,
+  "breaths": [],
+  "level": -16.3
+ },
+ {
+  "passage": 59,
+  "take": "059_03",
+  "acc": 1.0,
+  "clarity": 8.94,
+  "breaths": [],
+  "level": -16.24
+ },
+ {
+  "passage": 60,
+  "take": "060_05",
+  "acc": 1.0,
+  "clarity": 8.94,
+  "breaths": [
+   [
+    0.17,
+    -27
+   ],
+   [
+    6.61,
+    -25
+   ]
+  ],
+  "level": -16.6
+ },
+ {
+  "passage": 61,
+  "take": "061_04",
+  "acc": 1.0,
+  "clarity": 8.31,
+  "breaths": [],
+  "level": -17.68
+ },
+ {
+  "passage": 62,
+  "take": "062_00",
+  "acc": 1.0,
+  "clarity": 8.82,
+  "breaths": [
+   [
+    3.88,
+    -29
+   ],
+   [
+    5.04,
+    -24
+   ]
+  ],
+  "level": -16.37
+ },
+ {
+  "passage": 63,
+  "take": "063_00r9",
+  "acc": 1.0,
+  "clarity": 8.12,
+  "breaths": [
+   [
+    11.02,
+    -23
+   ]
+  ],
+  "level": -16.93
+ },
+ {
+  "passage": 64,
+  "take": "064_04",
+  "acc": 1.0,
+  "clarity": 9.33,
+  "breaths": [],
+  "level": -17.16
+ },
+ {
+  "passage": 65,
+  "take": "065_05",
+  "acc": 1.0,
+  "clarity": 9.21,
+  "breaths": [
+   [
+    13.35,
+    -26
+   ]
+  ],
+  "level": -15.69
+ },
+ {
+  "passage": 66,
+  "take": "066_00",
+  "acc": 1.0,
+  "clarity": 9.05,
+  "breaths": [],
+  "level": -16.74
+ },
+ {
+  "passage": 67,
+  "take": "067_01",
+  "acc": 1.0,
+  "clarity": 8.43,
+  "breaths": [
+   [
+    9.86,
+    -26
+   ]
+  ],
+  "level": -17.18
+ },
+ {
+  "passage": 68,
+  "take": "068_02",
+  "acc": 1.0,
+  "clarity": 7.73,
+  "breaths": [],
+  "level": -16.85
+ },
+ {
+  "passage": 69,
+  "take": "069_01r9",
+  "acc": 1.0,
+  "clarity": 7.88,
+  "breaths": [
+   [
+    2.22,
+    -29
+   ],
+   [
+    7.56,
+    -27
+   ],
+   [
+    12.89,
+    -23
+   ]
+  ],
+  "level": -17.15
+ },
+ {
+  "passage": 70,
+  "take": "070_00",
+  "acc": 1.0,
+  "clarity": 9.06,
+  "breaths": [
+   [
+    6.14,
+    -29
+   ]
+  ],
+  "level": -16.67
+ },
+ {
+  "passage": 71,
+  "take": "071_01",
+  "acc": 1.0,
+  "clarity": 8.79,
+  "breaths": [],
+  "level": -16.88
+ },
+ {
+  "passage": 72,
+  "take": "072_00",
+  "acc": 1.0,
+  "clarity": 8.98,
+  "breaths": [],
+  "level": -17.85
+ },
+ {
+  "passage": 73,
+  "take": "073_00",
+  "acc": 1.0,
+  "clarity": 9.13,
+  "breaths": [],
+  "level": -16.76
+ },
+ {
+  "passage": 74,
+  "take": "074_05",
+  "acc": 1.0,
+  "clarity": 8.9,
+  "breaths": [],
+  "level": -16.74
+ },
+ {
+  "passage": 75,
+  "take": "075_01",
+  "acc": 1.0,
+  "clarity": 9.03,
+  "breaths": [
+   [
+    3.08,
+    -27
+   ],
+   [
+    8.88,
+    -25
+   ]
+  ],
+  "level": -16.1
+ },
+ {
+  "passage": 76,
+  "take": "076_01",
+  "acc": 1.0,
+  "clarity": 9.36,
+  "breaths": [],
+  "level": -17.58
+ },
+ {
+  "passage": 77,
+  "take": "077_03",
+  "acc": 1.0,
+  "clarity": 8.95,
+  "breaths": [
+   [
+    2.48,
+    -27
+   ],
+   [
+    4.92,
+    -28
+   ],
+   [
+    6.64,
+    -27
+   ]
+  ],
+  "level": -16.7
+ },
+ {
+  "passage": 78,
+  "take": "078_00",
+  "acc": 1.0,
+  "clarity": 8.95,
+  "breaths": [],
+  "level": -17.03
+ },
+ {
+  "passage": 79,
+  "take": "079_02",
+  "acc": 1.0,
+  "clarity": 9.16,
+  "breaths": [
+   [
+    4.21,
+    -28
+   ],
+   [
+    7.62,
+    -28
+   ],
+   [
+    12.46,
+    -29
+   ]
+  ],
+  "level": -16.8
+ },
+ {
+  "passage": 80,
+  "take": "080_02",
+  "acc": 1.0,
+  "clarity": 8.6,
+  "breaths": [
+   [
+    5.75,
+    -27
+   ],
+   [
+    12.21,
+    -28
+   ]
+  ],
+  "level": -17.55
+ }
+]

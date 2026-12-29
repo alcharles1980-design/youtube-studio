@@ -31,16 +31,18 @@
 - [ ] 2026-12-19 · contract_check: a NOTE-SCREEN diff (screen strings missing from the paragraph's note, note items never drawn), as the pictures reviewer suggested -> evals/INBOX.md i162 _(video/spacex-filings-story, claude-opus-5-5)_
 - [x] 2026-12-19 · border_check.py in contract_check --stage render and the art-director's stage checks -> evals/INBOX.md i181 _(video/spacex-filings-story, unknown)_ (done: i181 check)
 - [x] 2026-12-19 · contract_check check_cold_viewer honours Albert's accept via versions.round_check -> evals/INBOX.md i182 _(video/spacex-filings-story, unknown)_ (done: i182 check)
-- [ ] 2026-12-19 · plan_holds could skip items drawn under an active cover (tags before cards) -> evals/INBOX.md i185 _(video/spacex-filings-story, unknown)_
+- [x] 2026-12-19 · plan_holds could skip items drawn under an active cover (tags before cards) -> evals/INBOX.md i185 _(video/spacex-filings-story, unknown)_ (done: i185 duplicate)
 - [ ] 2026-12-21 · pre-commit media check should skip paths whose blob equals origin/main's (merge commits) -> evals/INBOX.md i281 _(structure-study-A, claude-opus-5-5)_
 - [ ] 2026-12-21 · tests/test_structure_reliability.py: every round on record recomputes from its coders' files, pooled = sum, agree --write appends only -> evals/INBOX.md i284 _(structure-study-A, claude-opus-5-5)_
 - [ ] 2026-12-22 · a nightly faked-clock run (+1, +7 days) of pm.py check and the date-driven tests, so a coming date break is seen a week early -> evals/INBOX.md i417 _(ops/main-date-break, unknown)_
 - [x] 2026-12-22 · Never put 'bash scripts/ship.sh --help' in a command: a ship script that ignores the flag would ship (auto mode blocked it) -> evals/INBOX.md i442 _(ops/picture-checks, claude-sonnet-5-6)_ (done: i442 check)
-- [ ] 2026-12-23 · rules.py should read rule ids from tests only in an explicit form, not any bare id in a comment -> evals/INBOX.md i468 _(ops/ci-apt-cache, unknown)_
-- [ ] 2026-12-23 · coach: agents.py review_problem should count docs/redesign/<area>.review.md as a record page, so saving a redesign approval does not undo the recorded code review -> evals/INBOX.md i473 _(ops/picture-cache, unknown)_
-- [ ] 2026-12-24 · Before recording an owner's yes about deletion or approvals, quote his words and write no wider scope than they say -> evals/INBOX.md i482 _(ops/failure-ladder, unknown)_
+- [x] 2026-12-23 · rules.py should read rule ids from tests only in an explicit form, not any bare id in a comment -> evals/INBOX.md i468 _(ops/ci-apt-cache, unknown)_ (done: i468 dropped)
+- [x] 2026-12-23 · coach: agents.py review_problem should count docs/redesign/<area>.review.md as a record page, so saving a redesign approval does not undo the recorded code review -> evals/INBOX.md i473 _(ops/picture-cache, unknown)_ (done: i473 dropped)
+- [x] 2026-12-24 · Before recording an owner's yes about deletion or approvals, quote his words and write no wider scope than they say -> evals/INBOX.md i482 _(ops/failure-ladder, unknown)_ (done: i482 check)
 - [ ] 2026-12-25 · Before any counted review: generate the guard table from the diff, never by hand -> evals/INBOX.md i556 _(ops/test-budget, unknown)_
 - [ ] 2026-12-25 · Run ship.sh --preflight-fast at hand-off time, before the counted review starts -> evals/INBOX.md i560 _(ops/test-budget, unknown)_
 - [ ] 2026-12-25 · Run ship.sh --preflight-fast at hand-off time, before the counted review starts -> evals/INBOX.md i560 _(ops/test-budget, unknown)_
 - [ ] 2026-12-25 · Before changing a check file, grep every test and tool that reads it and run them -> evals/INBOX.md i565 _(ops/test-budget, unknown)_
 - [ ] 2026-12-27 · grid tool refuses results when the unchanged copy is red -> evals/INBOX.md i575 _(ops/cloud-gate-core, unknown)_
+- [ ] 2026-12-28 · measure echo, fade and breath in every voice sample -> evals/INBOX.md i589 _(video/spacex-v5-script, unknown)_
+- [ ] 2026-12-28 · package_check warns when one half of an A/B pair has a dollar figure and the other names one business -> evals/INBOX.md i604 _(video/spacex-v5-build, unknown)_

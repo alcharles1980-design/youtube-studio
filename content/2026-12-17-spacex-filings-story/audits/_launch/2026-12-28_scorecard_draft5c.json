@@ -1,0 +1,59 @@
+{
+  "kind": "cold",
+  "key": "scorecard",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "5c",
+  "round": 10,
+  "scored_rounds_before": 9,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_scorecard_draft5c.md",
+  "prompt": "pipeline/qa/cold_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: d08eee9097fa",
+    "Claims sha: ec073bf1ee64",
+    "Revision: 54d9b2bc",
+    "Claims blob: a52372f991b7d35d0bda710f3479617936c22048",
+    "Spoken sha: b8d567f12781",
+    "Screen sha: 994e245f526d",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-28_cold_5c/content/2026-12-17-spacex-filings-story",
+  "script_sha": "d08eee9097fa",
+  "script_blob": "b8cd05d575c4737d1ccf6cb3b4d659da5bbe7222",
+  "tools": {
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_ai_tells_cold_draft5c_round10.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_diff_cold_draft5c_round10.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "54d9b2bcb156590db772878bc7f427a175a89ca9",
+  "precheck": "precheck script PASS at 7272fd64 (2026-12-28 00:21 ET)",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_ai_tells_cold_draft5c_round10.txt": [
+      "??",
+      "da2b16b534eeb2ee"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_diff_cold_draft5c_round10.txt": [
+      "??",
+      "d80829d5e1912c22"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/_launch/old_script_d01a601390.md": [
+      "??",
+      "559b1b4f47864cf6"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-28 00:21 ET",
+  "state": "saved",
+  "albert_word": "2026-12-28 Yes one more review",
+  "frames": [],
+  "saved": "2026-12-28 00:23 ET",
+  "verdict": "PASS",
+  "score": "87",
+  "real": 1,
+  "report_sha256": "8d02612ffb967b4203d048e64ba0b1636168c36da2135eea2d80fbacca560428"
+}
