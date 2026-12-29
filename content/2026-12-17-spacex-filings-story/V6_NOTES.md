@@ -10,3 +10,11 @@
 4. The "ILLUSTRATION" label comes off every picture. One line at the end says the film has illustrative images. Photo credits (NASA) stay.
 5. The last picture holds about 8 s longer for YouTube's end screen, and carries the line of point 4.
 6. From the safety review: if chapter 7 is voiced again, say the Q3 2026 net income of $4.4 billion (c58).
+
+## For the next version (from the v6 reviews, 29 Dec 2026; ours, waiting for Albert's own notes on v6)
+- Source lines on AI pictures begin "Facts:" (safety review: a news outlet's name beside a realistic made picture reads as a photo credit; 4:42, 12:48, 15:22).
+- Two new Starship catch pictures at about 12:44 (they show two towers and the wrong time of day).
+- 13:54: an empty site for Terafab, not a steel frame going up (the plant is only planned).
+- p15.1: put back the FAA's words "developed and operated"; p40.1: the Rockets and AI bars cite rows c60 and c61.
+- 3:09 to 3:24: his August 2008 note also said "more than sufficient funding on hand"; say it, or keep the 2014 quote clearly dated as now.
+- Show Albert the two younger Musk paintings (1:17 and 3:18): no record that he has seen them before the film.
