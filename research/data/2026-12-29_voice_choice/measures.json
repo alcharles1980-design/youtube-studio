@@ -1,0 +1,348 @@
+{
+ "target": -16.9,
+ "voices": {
+  "1": {
+   "takes": [
+    {
+     "q": 0,
+     "seed": 1000,
+     "acc": 1.0,
+     "diff": [],
+     "clar": 9.15,
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "breaths": [],
+     "text": "In the three months to September 2026, SpaceX spent $19.6 billion building data centers, rockets, and satellites. That was more than its $14.6 billion of sales. So some of the money had to come from somewhere else.",
+     "fall": null,
+     "dur": 17.96,
+     "passage": 0
+    },
+    {
+     "q": 0,
+     "seed": 1300,
+     "acc": 1.0,
+     "diff": [],
+     "clar": 8.39,
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "breaths": [],
+     "text": "Back in March 2006, on a Pacific Atoll, its first rocket had failed about 30 seconds after liftoff.",
+     "fall": null,
+     "dur": 8.84,
+     "passage": 1
+    },
+    {
+     "q": 2,
+     "seed": 4000,
+     "acc": 1.0,
+     "diff": [],
+     "clar": 9.53,
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "breaths": [],
+     "text": "Musk wrote to his staff that same day, For my part, I will never give up, and I mean never.",
+     "fall": null,
+     "dur": 6.88,
+     "passage": 16
+    }
+   ],
+   "gain": 4.5,
+   "at_limiter": 0.00421,
+   "name": "1_calm_american_man",
+   "sec": 34.3,
+   "lufs": -17.2,
+   "hz": 117.2,
+   "var": 2.87,
+   "clar": 8.97,
+   "fade": 40,
+   "floor": -88.9,
+   "snr": 78.2,
+   "breaths": [
+    [
+     2.75,
+     -38
+    ],
+    [
+     5.79,
+     -38
+    ]
+   ],
+   "acc": 1.0,
+   "diff": [],
+   "text": "In the three months to September 2026, SpaceX spent $19.6 billion building data centers, rockets, and satellites. That was more than its $14.6 billion of sales, so some of the money had to come from somewhere else. Back in March 2006, on a Pacific Atoll, its first rocket had failed about 30 seconds after liftoff. Musk wrote to his staff that same day, for my part, I will never give up and I mean never.",
+   "scrap": "SCRAP CHECK: PASS: 0 scraps or cut words in 3 takes of 1.wav\nSentences sha: eeaf8ca4b1afddae (1.json)",
+   "sha": "7d576f3c1b2615a74adf6819cfe6fcca75f4f6669e973f1f82cf1807a8fdb232",
+   "ref": {
+    "hz": 105.1,
+    "clar": 10.85,
+    "fade": 60
+   }
+  },
+  "2": {
+   "takes": [
+    {
+     "q": 2,
+     "seed": 1200,
+     "acc": 1.0,
+     "diff": [],
+     "clar": 13.32,
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "breaths": [
+      [
+       6.94,
+       -23
+      ]
+     ],
+     "text": "In the three months to September 2026, SpaceX spent $19.6 billion building data centers, rockets, and satellites. That was more than its $14.6 billion of sales, so some of the money had to come from somewhere else.",
+     "fall": null,
+     "dur": 17.16,
+     "passage": 0
+    },
+    {
+     "q": 1,
+     "seed": 1000,
+     "acc": 1.0,
+     "diff": [],
+     "clar": 11.18,
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "breaths": [],
+     "text": "Back in March 2006, on a Pacific Atoll, its first rocket had failed about 30 seconds after liftoff.",
+     "fall": 0.023,
+     "dur": 8.2,
+     "passage": 1
+    },
+    {
+     "q": 2,
+     "seed": 4000,
+     "acc": 1.0,
+     "diff": [],
+     "clar": 13.42,
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "breaths": [],
+     "text": "Musk wrote to his staff that same day, For my part, I will never give up, and I mean never.",
+     "fall": 0.087,
+     "dur": 7.0,
+     "passage": 16
+    }
+   ],
+   "gain": 1.4,
+   "at_limiter": 0.0005,
+   "name": "2_lively_american_man",
+   "sec": 33.0,
+   "lufs": -17.2,
+   "hz": 148.1,
+   "var": 3.7,
+   "clar": 12.9,
+   "fade": 35,
+   "floor": -120.0,
+   "snr": 109.1,
+   "breaths": [
+    [
+     9.6,
+     -37
+    ]
+   ],
+   "acc": 1.0,
+   "diff": [],
+   "text": "In the three months to September 2026, SpaceX spent $19.6 billion building data centers, rockets and satellites. That was more than its $14.6 billion of sales, so some of the money had to come from somewhere else. Back in March 2006, on a Pacific Atoll, its first rocket had failed about 30 seconds after liftoff. Musk wrote to his staff that same day, For my part, I will never give up, and I mean never.",
+   "scrap": "SCRAP CHECK: PASS: 0 scraps or cut words in 3 takes of 2.wav\nSentences sha: 56d86e143311b4c2 (2.json)",
+   "sha": "d893472cde0209598de91d014ba83b0679d97ab3a7dfe1ba5e8ca1893c3932dc",
+   "ref": {
+    "hz": 127.5,
+    "clar": 11.7,
+    "fade": 30
+   }
+  },
+  "3": {
+   "takes": [
+    {
+     "q": 0,
+     "seed": 1000,
+     "acc": 1.0,
+     "diff": [],
+     "clar": 8.86,
+     "cut": [
+      0.385,
+      0.0
+     ],
+     "breaths": [],
+     "text": "In the three months to September 2026, SpaceX spent $19.6 billion building data centers, rockets and satellites. That was more than its $14.6 billion of sales, so some of the money had to come from somewhere else.",
+     "fall": null,
+     "dur": 14.935,
+     "passage": 0
+    },
+    {
+     "q": 0,
+     "seed": 1300,
+     "acc": 1.0,
+     "diff": [],
+     "clar": 7.4,
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "breaths": [],
+     "text": "Back in March 2006, on a Pacific Atoll, its first rocket had failed about 30 seconds after liftoff.",
+     "fall": null,
+     "dur": 7.92,
+     "passage": 1
+    },
+    {
+     "q": 2,
+     "seed": 4000,
+     "acc": 1.0,
+     "diff": [],
+     "clar": 8.78,
+     "cut": [
+      0.0,
+      0.0
+     ],
+     "breaths": [],
+     "text": "Musk wrote to his staff that same day, For my part, I will never give up, and I mean never.",
+     "fall": -0.344,
+     "dur": 6.72,
+     "passage": 16
+    }
+   ],
+   "gain": 7.5,
+   "at_limiter": 0.00427,
+   "name": "3_british_man",
+   "sec": 30.6,
+   "lufs": -17.2,
+   "hz": 108.9,
+   "var": 3.84,
+   "clar": 8.88,
+   "fade": 35,
+   "floor": -75.2,
+   "snr": 64.4,
+   "breaths": [],
+   "acc": 1.0,
+   "diff": [],
+   "text": "In the three months to September 2026, SpaceX spent $19.6 billion building data centers, rockets, and satellites. That was more than its $14.6 billion of sales, so some of the money had to come from somewhere else. Back in March 2006 on a Pacific Atoll, its first rocket had failed about 30 seconds after liftoff. Musk wrote to his staff that same day, For my part, I will never give up, and I mean never.",
+   "scrap": "SCRAP CHECK: PASS: 0 scraps or cut words in 3 takes of 3.wav\nSentences sha: e3c400400fe52987 (3.json)",
+   "sha": "7579349425d3926bd44d1de7ec67182ee2839dc890619d3ac685d13d6dcee156",
+   "ref": {
+    "hz": 103.3,
+    "clar": 9.33,
+    "fade": 65
+   }
+  },
+  "0": {
+   "name": "0_today",
+   "sec": 28.9,
+   "lufs": -17.1,
+   "hz": 138.6,
+   "var": 4.05,
+   "clar": 8.64,
+   "fade": 40,
+   "floor": -120.0,
+   "snr": 108.6,
+   "breaths": [
+    [
+     2.77,
+     -31
+    ],
+    [
+     7.25,
+     -29
+    ],
+    [
+     8.96,
+     -28
+    ],
+    [
+     18.68,
+     -34
+    ],
+    [
+     27.34,
+     -28
+    ]
+   ],
+   "acc": 1.0,
+   "diff": [],
+   "text": "In the three months to September 2026, SpaceX spent $19.6 billion building data centers, rockets, and satellites. That was more than its $14.6 billion of sales, so some of the money had to come from somewhere else. Back in March 2006, on a Pacific Atoll, its first rocket had failed about 30 seconds after liftoff. Musk wrote to his staff that same day, For my part, I will never give up and I mean never.",
+   "scrap": "SCRAP CHECK: PASS: 0 scraps or cut words in 3 takes of 0.wav\nSentences sha: e30b00ea4898a47c (0.json)",
+   "sha": "f64aabd7de595e7f85271cf6ba4cc89c026217efc425602d5df7cbe5a276ed03",
+   "ref": {
+    "hz": 139.9,
+    "clar": 9.88,
+    "fade": 60
+   }
+  }
+ },
+ "control": [
+  {
+   "q": 0,
+   "seed": 1000,
+   "acc": 1.0,
+   "diff": [],
+   "clar": 8.97,
+   "cut": [
+    0.655,
+    0.0
+   ],
+   "breaths": [
+    [
+     8.79,
+     -29
+    ],
+    [
+     12.37,
+     -27
+    ]
+   ],
+   "text": "In the 3 months to September 2026, SpaceX spent $19.6 billion building data centers, rockets, and satellites. That was more than its $14.6 billion of sales, so some of the money had to come from somewhere else.",
+   "fall": -0.075,
+   "dur": 14.705,
+   "passage": 0
+  },
+  {
+   "q": 0,
+   "seed": 1300,
+   "acc": 1.0,
+   "diff": [],
+   "clar": 7.9,
+   "cut": [
+    0.0,
+    0.0
+   ],
+   "breaths": [],
+   "text": "Back in March 2006, on a Pacific Atoll, its first rocket had failed about 30 seconds after liftoff.",
+   "fall": 0.003,
+   "dur": 7.24,
+   "passage": 1
+  },
+  {
+   "q": 0,
+   "seed": 2000,
+   "acc": 1.0,
+   "diff": [],
+   "clar": 8.4,
+   "cut": [
+    0.0,
+    0.0
+   ],
+   "breaths": [],
+   "text": "Musk wrote to his staff that same day, For my part, I will never give up, and I mean never.",
+   "fall": -0.137,
+   "dur": 5.52,
+   "passage": 16
+  }
+ ]
+}
