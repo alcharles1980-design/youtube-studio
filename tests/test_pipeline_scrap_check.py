@@ -116,6 +116,12 @@ def main():
         if not .4 <= first_two <= .65: fails.append(f'pause at the join {first_two:.2f} s, expected 0.5')
         if len(both) / sr > 4.6: fails.append(f'the scraps were not cut: {len(both) / sr:.2f} s')
 
+    # v6tools_review1 S1: a check that measured nothing is not a pass
+    al = lambda a, sr, say: (.21, 1.75)
+    for name, S in (('no sentences', []), ('a passage with no words', [dict(passage=0, t0=0.0, dur=1.9, say=' ... ')])):
+        try: C.check(clean(), SR, S, aligner=al); fails.append(f'{name}: passed having measured nothing')
+        except SystemExit: pass
+
     print('\n'.join(fails) if fails else 'scrap check tests: all good')
     return 1 if fails else 0
 

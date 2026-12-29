@@ -149,8 +149,10 @@ def check(a, sr, sentences, aligner=align):
         end = base + r['t0'] + r.get('dur', 0)
         if not starts or starts[-1][0] != r['passage']: starts.append([r['passage'], base + r['t0'], [r['say']]])
         else: starts[-1][2].append(r['say'])
+    if not starts: raise SystemExit('SCRAP CHECK: FAIL: no sentences, so nothing was measured')
     out = []
     for n, (passage, t0, says) in enumerate(starts):
+        if not spoken(' '.join(says)): raise SystemExit(f'SCRAP CHECK: FAIL: passage {passage} has no words, so its take cannot be measured')
         t1 = starts[n + 1][1] if n + 1 < len(starts) else len(a) / sr
         seg = a[int(round(t0 * sr)):int(round(t1 * sr))]
         first, last = aligner(seg, sr, ' '.join(says))
