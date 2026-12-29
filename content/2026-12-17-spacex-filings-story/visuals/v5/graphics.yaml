@@ -2,7 +2,6 @@
 # and claims.yaml (checked by v5/check_words.py: every number here must be in one of them). NOT yet read by the fact check.
 # bars item: [label, value, shown, colour]; line item: [when, what, state on|ok|x|""]; sum item: [big, small, colour]
 p05.1.1: {mode: share, title: "SALES, JULY TO SEPTEMBER 2026", share: 0.121, big: "1 in 8", sub: "dollars from rockets, about", col: yellow}
-p05.2.0: {mode: share, title: "SALES, JULY TO SEPTEMBER 2026", share: 0.36, big: "36%", sub: "Starlink", col: cyan, "on": "a third"}
 p07.2.0: {mode: line, title: "PRIVATE MONEY FIRST", items: [["March 2002", "incorporated", ""], ["August 2002", "raising money privately", "on"], ["August 2006", "NASA agreement", ""]]}
 p08.1.0: {mode: line, title: "FALCON 1", items: [["March 2006", "first flight failed", x]]}
 p09.1.1: {mode: sum, title: "18 AUGUST 2006", items: [["NASA", "agreement", cyan], ["&#8594;", "", yellow], ["$278m", "to SpaceX, in steps", yellow]]}

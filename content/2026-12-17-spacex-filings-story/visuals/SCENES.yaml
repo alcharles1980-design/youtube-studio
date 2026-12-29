@@ -344,20 +344,9 @@ scenes:
   dur: 4.7
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
-  - file: visuals/backgrounds/v6_p05_01.jpg
-    from_words: Starlink brought in
-    seconds: 2.6
-    text:
-      type: figure
-      words: 'Starlink: more than a third'
-      arrives_on: a third
-      at_about_s: 53.2
-      place: top right
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/backgrounds/v5r_p05_03.jpg
-    from_words: and the AI
-    seconds: 2.1
+    from_words: Starlink brought in
+    seconds: 4.7
     text:
       type: small chart
       words: 'AI: about half'
@@ -391,20 +380,9 @@ scenes:
   dur: 9.7
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
-  - file: visuals/backgrounds/v5r_p31_02.jpg
-    from_words: The newest of
-    seconds: 4.7
-    text:
-      type: key phrase
-      words: 'AI: the biggest seller, Q3 2026'
-      arrives_on: biggest seller
-      at_about_s: 59.4
-      place: bottom left
-    credit: ILLUSTRATION
-    layout: photo
   - file: visuals/backgrounds/v5p_p05_02.jpg
     from_words: and that raises
-    seconds: 5.0
+    seconds: 9.7
     text:
       type: key phrase
       words: Which of the three pays for the others?
