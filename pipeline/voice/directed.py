@@ -7,6 +7,7 @@
   python3 pipeline/voice/directed.py launch content/<video> --version A|B [--timeout 1500] [--go]      all jobs at once (dry run without --go)
   New passages added to a voiced narration: prepare ... --new-only --takes-dir DIR, then launch / fetch with --from-job N (the number prepare printed),
   then assemble on the same DIR: old and new takes are matched to passages by their words.
+  --name v6 reads v6_direction.json (and v6_settings.json if present) and writes v6_joined_lines.json; a passage with a quote is voiced a little calmer.
   python3 pipeline/voice/directed.py fetch content/<video> --version A|B --into DIR                  (after the jobs: takes, cost, the job's words.json)
   python3 pipeline/voice/directed.py assemble content/<video> --version A|B --takes-dir DIR [--out DIR] [--force passage=take,...]
        analyses the takes (DIR/j*/wav/PPP_TT.wav; cached in DIR/analysis.json), picks, and writes hook.wav, body.wav, the sentence files,
@@ -37,9 +38,26 @@ def passages(lines):
     return out
 
 
-def takes_for(row, st, version, n):
+QUOTE = (-0.08, -0.04)      # a passage holding someone's quoted words: a little calmer and more deliberate; the voice never imitates anyone
+
+
+def settings(v, name):
+    f = v / f'{name}_settings.json'
+    return load(f if f.exists() else v / 'v5_settings.json')
+
+
+def quoted(v, name, lines):
+    """The lines.json rows the direction marks as a quote."""
+    f = v / f'{name}_direction.json'
+    if not f.exists(): return set()
+    flat = {p['p']: p['sentences'] for p in load(f)['paragraphs']}
+    return {i for i, r in enumerate(lines) if flat[r['p']][r['s']].get('tone', '').startswith('the quote')}
+
+
+def takes_for(row, st, version, n, quote=False):
     cat = st['categories'][st['paragraphs'][str(row['para'])]]
     ex, cfg = cat[version]
+    if quote: ex, cfg = round(ex + QUOTE[0], 2), round(cfg + QUOTE[1], 2)
     var = st.get('variants', {}).get(str(row['para']))
     out = []
     for k in range(n):
@@ -64,9 +82,9 @@ def number(f): return int(f.stem.rsplit('job', 1)[1])
 
 
 def prepare(a):
-    v = vdir(a.video); lines = load(v / 'lines.json'); st = load(v / 'v5_settings.json')
+    v = vdir(a.video); lines = load(v / 'lines.json'); st = settings(v, a.name); Q = quoted(v, a.name, lines)
     J = passages(lines)
-    (v / 'v5_joined_lines.json').write_text(json.dumps(J, indent=1, ensure_ascii=False))
+    (v / f'{a.name}_joined_lines.json').write_text(json.dumps(J, indent=1, ensure_ascii=False))
     todo, first = list(enumerate(J)), 1
     if a.new_only:                       # only what no take in --takes-dir says; new job numbers, so nothing already voiced is touched
         if not a.takes_dir: raise SystemExit('DIRECTED: --new-only needs --takes-dir (where the takes already voiced are)')
@@ -79,7 +97,7 @@ def prepare(a):
     for k, r in sorted(todo, key=lambda x: -len(x[1]['say'])):     # longest first onto the least loaded job
         j = load_.index(min(load_)); jobs[j].append(k); load_[j] += len(r['say'])
     for j, ks in enumerate(jobs):
-        rows = [dict(J[k], full_row=k, takes=takes_for(J[k], st, a.version, a.takes)) for k in sorted(ks)]
+        rows = [dict(J[k], full_row=k, takes=takes_for(J[k], st, a.version, a.takes, bool(Q & set(J[k]['idx'])))) for k in sorted(ks)]
         if a.new_only:                  # a seed in the take: its key gets the job number and cannot hide an earlier take
             for r in rows:
                 for n, t in enumerate(r['takes']): t['seed'] = 2000 + 1000 * n
@@ -92,20 +110,20 @@ def jobfile(v, ver, j): return v / f'directed_{ver}_job{j}.json'     # beside li
 def jobfiles(v, ver): return sorted(v.glob(f'directed_{ver}_job*.json'), key=lambda f: int(f.stem.rsplit('job', 1)[1]))
 
 
-def prefix(a, j): return f'spxv5{a.version.lower()}{j}'
+def prefix(a, j): return f'spx{a.name}{a.version.lower()}{j}'
 
 
 def launch(a):
     v = vdir(a.video); files = [f for f in jobfiles(v, a.version) if number(f) >= a.from_job]
     n = len(files)
     print(f'{n} jobs x timeout {a.timeout} s x ${PRICE_H}/h: worst case ${n * a.timeout / 3600 * PRICE_H:.2f}')
-    p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), a.video, '--stage', 'voice', '--lines', str(v / 'v5_joined_lines.json')], capture_output=True, text=True, cwd=ROOT)
-    print('contract_check on v5_joined_lines.json:', p.stdout.strip().splitlines()[-1])
+    p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), a.video, '--stage', 'voice', '--lines', str(v / f'{a.name}_joined_lines.json')], capture_output=True, text=True, cwd=ROOT)
+    print(f'contract_check on {a.name}_joined_lines.json:', p.stdout.strip().splitlines()[-1])
     if p.returncode: raise SystemExit(p.stdout)
     for f in files:
         j = number(f)
         cmd = [sys.executable, str(HERE / 'launch_job.py'), prefix(a, j), str(f), '--timeout', str(a.timeout), '--round-jobs', str(n),
-               '--what', f'{pathlib.Path(a.video).name} v5 narration {a.version} job {j}/{n}'] + (['--go'] if a.go else [])
+               '--what', f'{pathlib.Path(a.video).name} {a.name} narration {a.version} job {j}/{n}'] + (['--go'] if a.go else [])
         r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
         tail = [l for l in (r.stdout + r.stderr).splitlines() if re.match(r'(job |MONEY|REFUSED|STAGE|WILL|CONTRACT|dry run|\d+ lines)', l)]
         print(f'job {j}:', ' | '.join(tail) if a.go else ' | '.join(tail[:4]))
@@ -254,15 +272,15 @@ def one(path, y, W, sents, np, sf, G, L):
 
 # ---------------- picking ----------------
 class Direction:
-    def __init__(self, v):
-        self.lines = load(v / 'lines.json'); self.st = load(v / 'v5_settings.json')
+    def __init__(self, v, name='v5'):
+        self.lines = load(v / 'lines.json'); self.st = settings(v, name)
         self.raw = self.st.get('chain', 'raw') == 'raw'; self.level = 0.0
-        D = load(v / 'v5_direction.json')
+        D = load(v / f'{name}_direction.json')
         self.s = {}
         flat = {p['p']: p['sentences'] for p in D['paragraphs']}
         for i, r in enumerate(self.lines): self.s[i] = flat[r['p']][r['s']]
         for i, r in enumerate(self.lines):
-            if words(self.s[i]['text']) != words(r['text']): raise SystemExit(f'DIRECTED: v5_direction.json and lines.json differ at row {i}')
+            if words(self.s[i]['text']) != words(r['text']): raise SystemExit(f'DIRECTED: {name}_direction.json and lines.json differ at row {i}')
 
     def cat(self, i): return self.st['categories'][self.st['paragraphs'][str(self.lines[i]['p'])]]
 
@@ -582,7 +600,7 @@ def assemble_raw(a, v, D, J, chosen, out):
 
 def assemble(a):
     sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import heavylock; heavylock.acquire('directed assemble')      # Q12: a speech model and every take
-    v = vdir(a.video); D = Direction(v); J = load(v / 'v5_joined_lines.json')
+    v = vdir(a.video); D = Direction(v, a.name); J = load(v / f'{a.name}_joined_lines.json')
     td = pathlib.Path(a.takes_dir); out = pathlib.Path(a.out or td / 'out'); out.mkdir(parents=True, exist_ok=True)
     for d in sorted(td.glob('j*')):
         f = jobfile(v, a.version, d.name[1:])
@@ -609,7 +627,7 @@ def assemble(a):
 def main(argv):
     p = argparse.ArgumentParser(description='directed narration'); p.add_argument('step', choices=['prepare', 'launch', 'fetch', 'assemble']); p.add_argument('video')
     p.add_argument('--version', choices=['A', 'B'], required=True); p.add_argument('--takes', type=int, default=6); p.add_argument('--jobs', type=int, default=8)
-    p.add_argument('--new-only', action='store_true'); p.add_argument('--from-job', type=int, default=1)
+    p.add_argument('--name', default='v5'); p.add_argument('--new-only', action='store_true'); p.add_argument('--from-job', type=int, default=1)
     p.add_argument('--timeout', type=int, default=1500); p.add_argument('--go', action='store_true'); p.add_argument('--into', default='')
     p.add_argument('--takes-dir', default=''); p.add_argument('--out', default=''); p.add_argument('--force', default='')
     a = p.parse_args(argv)

@@ -122,3 +122,10 @@ Albert watched full video v2 and had no more notes (17 Dec 2026, 02:18 ET); thes
 - **Albert's note times are video times** (PILOT_LESSONS 81): `voice/sentences.json` body rows start again at 0 (voice time, about the hook's
   length behind the video). `python3 pipeline/qa/at_time.py content/<video> 2:46 3:03` names the sentence playing at each video time.
 Tests: `tests/test_pipeline_close_listen.py`, `tests/test_pipeline_retake.py`, `tests/test_pipeline_at_time.py`.
+
+## Scraps of voice at the joins (added 29 Dec 2026, Albert on SpaceX v5: "like sounds of text a voice being cut off or spoken word being cut off, and then starts")
+- The engine leaves a scrap of voice or a breath in the first 0.02 to 0.45 s of some takes (25 places in 81 takes of v5). A transcript counts it as a word, so listen-back passes it.
+- `directed.py assemble` cuts it before joining (`scrap_check.py`: forced alignment of the known words; only what stands apart from them, 8 ms fade).
+- Every finished narration: `python3 pipeline/voice/scrap_check.py NARRATION.wav sentences.json --out audits/<date>_scrap_check.md` must PASS. A CLIPPED word cannot be trimmed: take another take.
+- Not judged by it: sounds in the middle of a take (breaths between phrases). Tests: `tests/test_pipeline_scrap_check.py`, `tests/test_pipeline_directed_extra.py`.
+

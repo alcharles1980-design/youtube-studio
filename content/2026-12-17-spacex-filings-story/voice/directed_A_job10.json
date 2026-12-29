@@ -1,0 +1,229 @@
+[
+ {
+  "p": 9,
+  "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+  "idx": [
+   15,
+   16,
+   17
+  ],
+  "text": "Its first rocket was Falcon 1, the one that failed in March 2006. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that \"come hell or high water, we are going to make this work\".",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 8,
+  "full_row": 9,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 21,
+  "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule. Musk later told CBS that when NASA called with the news, he couldn't even hold the phone. He just blurted out, I love you guys.",
+  "idx": [
+   38,
+   39,
+   40
+  ],
+  "text": "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule. Musk later told CBS that when NASA called with the news, he \"couldn't even hold the phone\". He just blurted out, \"I love you guys\".",
+  "sec": "Chapter 2: A customer, then a rocket that comes back",
+  "para": 17,
+  "full_row": 21,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule. Musk later told CBS that when NASA called with the news, he couldn't even hold the phone. He just blurted out, I love you guys.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule. Musk later told CBS that when NASA called with the news, he couldn't even hold the phone. He just blurted out, I love you guys.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule. Musk later told CBS that when NASA called with the news, he couldn't even hold the phone. He just blurted out, I love you guys.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule. Musk later told CBS that when NASA called with the news, he couldn't even hold the phone. He just blurted out, I love you guys.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule. Musk later told CBS that when NASA called with the news, he couldn't even hold the phone. He just blurted out, I love you guys.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule. Musk later told CBS that when NASA called with the news, he couldn't even hold the phone. He just blurted out, I love you guys.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 24,
+  "say": "In December twenty fifteen, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth. Musk had run outside to watch.",
+  "idx": [
+   45,
+   46,
+   47
+  ],
+  "text": "In December 2015, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth. Musk had run outside to watch.",
+  "sec": "Chapter 2: A customer, then a rocket that comes back",
+  "para": 20,
+  "full_row": 24,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth. Musk had run outside to watch.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth. Musk had run outside to watch.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth. Musk had run outside to watch.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth. Musk had run outside to watch.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth. Musk had run outside to watch.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December twenty fifteen, six months after losing a cargo flight for NASA, SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth. Musk had run outside to watch.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 45,
+  "say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace.",
+  "idx": [
+   91,
+   92
+  ],
+  "text": "When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs. That was about 4.6 years of sales, at its 2025 pace.",
+  "sec": "Chapter 4: A third business, and a share sale",
+  "para": 35,
+  "full_row": 45,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs. That was about four point six years of sales, at its twenty twenty-five pace.",
+    "seed": 7000
+   }
+  ]
+ }
+]

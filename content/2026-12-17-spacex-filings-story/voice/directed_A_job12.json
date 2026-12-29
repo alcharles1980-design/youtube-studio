@@ -1,0 +1,283 @@
+[
+ {
+  "p": 6,
+  "say": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars. American rockets cost too much, he later said, and he went to Russia to try to buy old missiles. So on the fourteenth of March two thousand two, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+  "idx": [
+   9,
+   10,
+   11
+  ],
+  "text": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars. American rockets cost too much, he later said, and he went to Russia to try to buy old missiles. So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 6,
+  "full_row": 6,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars. American rockets cost too much, he later said, and he went to Russia to try to buy old missiles. So on the fourteenth of March two thousand two, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars. American rockets cost too much, he later said, and he went to Russia to try to buy old missiles. So on the fourteenth of March two thousand two, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars. American rockets cost too much, he later said, and he went to Russia to try to buy old missiles. So on the fourteenth of March two thousand two, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars. American rockets cost too much, he later said, and he went to Russia to try to buy old missiles. So on the fourteenth of March two thousand two, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars. American rockets cost too much, he later said, and he went to Russia to try to buy old missiles. So on the fourteenth of March two thousand two, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars. American rockets cost too much, he later said, and he went to Russia to try to buy old missiles. So on the fourteenth of March two thousand two, he founded his own rocket company, Space Exploration Technologies, or SpaceX.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 16,
+  "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never.",
+  "idx": [
+   29
+  ],
+  "text": "Musk wrote to his staff that same day, \"For my part, I will never give up and I mean never\".",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 13,
+  "full_row": 16,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 18,
+  "say": "This time, it worked. Musk said he felt much more relief than joy when, on the twenty-eighth of September two thousand eight, Falcon one reached orbit.",
+  "idx": [
+   33,
+   34
+  ],
+  "text": "This time, it worked. Musk said he felt much more relief than joy when, on 28 September 2008, Falcon 1 reached orbit.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 14,
+  "full_row": 18,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This time, it worked. Musk said he felt much more relief than joy when, on the twenty-eighth of September two thousand eight, Falcon one reached orbit.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This time, it worked. Musk said he felt much more relief than joy when, on the twenty-eighth of September two thousand eight, Falcon one reached orbit.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This time, it worked. Musk said he felt much more relief than joy when, on the twenty-eighth of September two thousand eight, Falcon one reached orbit.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This time, it worked. Musk said he felt much more relief than joy when, on the twenty-eighth of September two thousand eight, Falcon one reached orbit.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This time, it worked. Musk said he felt much more relief than joy when, on the twenty-eighth of September two thousand eight, Falcon one reached orbit.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This time, it worked. Musk said he felt much more relief than joy when, on the twenty-eighth of September two thousand eight, Falcon one reached orbit.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 32,
+  "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
+  "idx": [
+   63,
+   64,
+   65
+  ],
+  "text": "After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 26,
+  "full_row": 32,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "After paying its own running costs that year, Starlink was left with a profit of four point four billion dollars. That profit alone was more than the rocket business brought in from all of its sales that year. The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.",
+    "seed": 7000
+   }
+  ]
+ },
+ {
+  "p": 65,
+  "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+  "idx": [
+   139,
+   140
+  ],
+  "text": "Then, in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is \"the fundamental breakthrough needed to make life multiplanetary\".",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 47,
+  "full_row": 65,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+    "seed": 7000
+   }
+  ]
+ }
+]

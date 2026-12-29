@@ -30,6 +30,13 @@ def main():
         res = {f'{k:03d}_00': dict(row=k, path=str(td / f'j1/wav/{k:03d}_00.wav')) for k in (0, 1)}
         got = {k: t['row'] for k, t in X.by_words(res, J).items()}
         if got != {'000_00': 0, '001_00': 2}: fails.append(f'old takes moved to {got}, expected the second line at passage 2')
+        # v6: its own file names (--name), and a passage that holds a quote is voiced with a small change of setting
+        (v / 'v6_direction.json').write_text(json.dumps({'paragraphs': [{'p': p, 'sentences': [{'s': 0, 'text': l['text'], 'tone': 'the quote: firm' if p == 1 else 'flat', 'pace': 1, 'pause_after_s': .4}]} for p, l in enumerate(lines)]}))
+        (v / 'directed_A_job2.json').unlink()
+        X.main(['prepare', str(d / 'video'), '--version', 'A', '--name', 'v6', '--takes', '2', '--jobs', '1', '--new-only', '--takes-dir', str(td)])
+        if not (v / 'v6_joined_lines.json').exists(): fails.append('--name v6: joined lines not written under v6')
+        q = json.loads((v / 'directed_A_job2.json').read_text())[0]['takes'][0]
+        if not (q['exag'] < .6 and q['cfg'] < .36): fails.append(f'a quote passage has no change of tone: {q}')
     print('\n'.join(fails) if fails else 'directed extra-passage tests: all good')
     return 1 if fails else 0
 

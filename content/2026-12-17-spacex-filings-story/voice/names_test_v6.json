@@ -1,0 +1,117 @@
+[
+ {
+  "p": 9,
+  "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+  "idx": [
+   15,
+   16,
+   17
+  ],
+  "text": "Its first rocket was Falcon 1, the one that failed in March 2006. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that \"come hell or high water, we are going to make this work\".",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 8,
+  "full_row": 9,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+    "seed": 500
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that come hell or high water, we are going to make this work.",
+    "seed": 501
+   }
+  ]
+ },
+ {
+  "p": 17,
+  "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+  "idx": [
+   30,
+   31,
+   32
+  ],
+  "text": "Then came the fourth try. By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1. Another failure, he told the American network CBS in 2014, \"would have been absolutely game over\".",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 14,
+  "full_row": 17,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+    "seed": 500
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Then came the fourth try. By his own estimate, Musk had put about a hundred million dollars of his own into Falcon one. Another failure, he told the American network CBS in twenty fourteen, would have been absolutely game over.",
+    "seed": 501
+   }
+  ]
+ },
+ {
+  "p": 27,
+  "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+  "idx": [
+   53,
+   54,
+   55
+  ],
+  "text": "A rocket that can fly that often still needs something to carry. Back in January 2015, Musk had told an audience in Seattle that internet satellites could \"help fund a city on Mars\". Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 22,
+  "full_row": 27,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+    "seed": 500
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "A rocket that can fly that often still needs something to carry. Back in January twenty fifteen, Musk had told an audience in Seattle that internet satellites could help fund a city on Mars. Starting in twenty nineteen, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.",
+    "seed": 501
+   }
+  ]
+ },
+ {
+  "p": 65,
+  "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+  "idx": [
+   139,
+   140
+  ],
+  "text": "Then, in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is \"the fundamental breakthrough needed to make life multiplanetary\".",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 47,
+  "full_row": 65,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+    "seed": 500
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "Then, in December twenty twenty-six, SpaceX launched a Starship and caught both halves of it back at the launch tower. Being able to reuse a rocket, Musk wrote, is the fundamental breakthrough needed to make life multiplanetary.",
+    "seed": 501
+   }
+  ]
+ }
+]
