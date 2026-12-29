@@ -69,6 +69,12 @@ with tempfile.TemporaryDirectory() as tmp:
     check('v5: it never says drawn, non-realistic or copies no real person', not any(x in facts for x in ('drawn', 'non-realistic', 'copies no real person')), facts)
     check('v5: the sheet\'s own Yes line passes the No test', not ai_disclosure.NO.search(facts.lower()) if hasattr(ai_disclosure, 'NO') else False)
 
+    flagged = {'contains_synthetic_media': True}
+    check('v5: the synthetic-media flag alone never says AI video clips are used', safe(lambda: publish_prep.clips_shown(v, flagged, [{'file': 'a.jpg'}])) is False)
+    check('v5: a clip among the scene pictures is said', safe(lambda: publish_prep.clips_shown(v, {}, [{'file': 'a.mp4'}])) is True)
+    check('v5: an older video keeps the flag', safe(lambda: publish_prep.clips_shown(v, flagged, None)) is True)
+    check('v5: a scene film ends with its last word, with no 4 s tail', safe(lambda: publish_prep.film_length([(0, 936.4, '', 1)], [])) == 936.52 and safe(lambda: publish_prep.film_length([(0, 936.4, '', 1)], None)) == 940.52)
+
     out = []; add = lambda l, m: out.append((l, m))
     cc.check_pictures(v, [('', '', 'Alpha rockets fly high today.'), ('', '', 'Beta dishes sell very well indeed.')], '$9bn 10-Q Q3 2026 12', add)
     check('v5: the numbers on screen are read from the scene file (spec.py\'s 77 is another film\'s; &#215; is not 215)', ('PASS' in [l for l, m in out if m.startswith('NUMBERS')]) and not any('77' in m or '215' in m for l, m in out), out)

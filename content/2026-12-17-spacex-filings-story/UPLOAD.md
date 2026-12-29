@@ -1,8 +1,8 @@
 # Upload package: How SpaceX Makes Money in 2026
 
-Draft of 28 Dec 2026 for v5 (script draft 5d). Pair 1 leads because Albert said "I like masks profit engine" (28 Dec 2026 03:35 ET); that is a preference, not an approval. There is no film yet.
+Draft of 28 Dec 2026 for v5 (script draft 5d). Pair 1 leads because Albert said "I like masks profit engine" (28 Dec 2026 03:35 ET); that is a preference, not an approval. The first full cut was made and sent to him on 28 Dec 2026 (22:06 ET).
 
-File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, expected 15:40); the v5 file does not exist yet
+File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 15:37, 384 MB, final check 28 Dec 2026: 0 faults)
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
 Altered or synthetic content label (YouTube Studio): **Yes**. Tick YouTube's "altered or synthetic content" box: this video has realistic AI-generated scenes or clips.
 Why: Yes: the film shows many realistic AI-made scenes of places and events (for example smoke rising from a Pacific atoll after a rocket failure) that are not real footage, and AI-made painted portraits of real people (Elon Musk, Gwynne Shotwell); the narrator is a synthetic voice. channel/POLICY.md 'AI labels' (disclosure when altered or synthetic content looks realistic) and RULES R18i. The paintings and the voice alone might not need it; the realistic scenes do, and in doubt we disclose.
@@ -11,7 +11,7 @@ Category: Education. Audience: not made for kids. Paid promotion: none.
 ## Before upload
 - Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE), after his words above. His approval of the package is still to come.
 - If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
-- Chapter times: check after the render (WORK/chapters.json), here and in metadata.json.
+- Chapter times: checked 28 Dec 2026 against the voice timings of the finished film; all nine are within a second.
 - Dated facts read again on upload day against their sources: 75 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results). After new results, "in 2026" in title A and "3 months" in title B must be looked at again.
 - Voice statement: "The narration is a synthetic (AI-made) voice." Do not write "copies no real person" until Albert has answered `channel/RIGHTS.md` question 1.
 - Rights rows: rows 17 and 18 of `channel/RIGHTS.md` (painted portraits of living people; the picture model Z-Image-Turbo) are proposals of 28 Dec 2026, awaiting Albert.
@@ -83,18 +83,24 @@ Test "Title and thumbnail" with these pairs (metadata.json `ab_test`). Start whe
 - Pair 2, the test: title B + thumbnail B "MUSK'S AI BILL". The surprise: how much, and what for.
 
 ## Upload-day facts for v5 (written by hand)
-**Use this list, not the generated block below.** `publish_prep.py` prints that the pictures are "drawn (non-realistic)" and that the voice "copies no real person"; the first is false for v5 and the second is not allowed yet (RIGHTS question 1).
-- **Captions:** upload `captions.srt` (254 captions, made from the final v5 narration). Check against the film after the render.
+The generated block below was corrected on 28 Dec 2026 and now agrees with this list.
+- **Captions:** upload `captions.srt` (254 captions, made from the final v5 narration). The last caption ends at 15:36.5, the end of the film.
 - **YouTube's AI question:** Yes, for the reason above. No AI music. No AI video clips; the realistic pictures are still pictures.
 - **Audience:** "No, it's not made for kids". Look again after the upload.
 - **Playlist:** Company Stories.
-- **End screen (end-card note):** the last spoken passage starts at 15:23 and the film should end near 15:40, so an end screen from 15:23 gives about 17 seconds (YouTube allows 5 to 20; our aim is 15 to 20). The final picture plan draws no end card: 15:23 shows a two-line list, then the closing question from about 15:33. Place the end screen where it does not cover them, or start it at about 15:33 (about 7 seconds). Subscribe, plus one video set to "Best for viewer": the film names no next video, so nothing is promised.
-- **Ad breaks** (only once the channel is in the Partner Programme): chapter starts 3:05, 7:50 and 12:34 (the tool's own spacing). Check after the render.
+- **End screen (end-card note):** the last spoken passage starts at 15:23 and the film ends at 15:36.5, so an end screen from 15:23 gives about 13 seconds (YouTube allows 5 to 20; our aim is 15 to 20). The final picture plan draws no end card: 15:23 shows a two-line list, then the closing question from about 15:33. The question is on screen for only about 3 seconds, too short for an end screen (at least 5). For the next render: hold the last picture about 8 seconds longer, with room for the end screen. If this cut is uploaded as it is, start the end screen at 15:24, in the empty right side. Subscribe, plus one video set to "Best for viewer": the film names no next video, so nothing is promised.
+- **Ad breaks** (only once the channel is in the Partner Programme): chapter starts 3:05, 7:50 and 12:34 (the tool's own spacing). 
 
 <!-- publish_prep:start (generated by pipeline/publish/publish_prep.py: do not edit between the markers) -->
 ## Upload-day extras
-Run `python3 pipeline/publish/publish_prep.py content/<folder>` after the voice step: it writes `captions.srt` and fills this
-block (captions, audience, the facts for YouTube's AI question, playlist, end screen, ad breaks, after-publishing checks).
+Made from the voice timings and `metadata.json` (video length 15:36).
+- **Captions:** upload `captions.srt` from this folder (Subtitles > Add language > English > Upload file > With timing). 254 captions.
+- **Audience:** "No, it's not made for kids". Look again after the upload: if it says "Set to made for kids" by YouTube, appeal (channel/POLICY.md, 13 Dec 2026 re-check).
+- **YouTube's AI question:** answer **Yes** (altered or synthetic content). The film shows: 171 realistic AI-made still pictures of places, objects and events that are not real footage (credited ILLUSTRATION); 7 AI-made painted portraits of real people (credited PAINTED PORTRAIT); 69 real photographs; the narration is a synthetic (AI-made) voice; no AI video clips; no AI music.
+- **Playlist:** Company Stories.
+- **End screen:** visuals/SCENES.yaml does not say when an end card is drawn: watch the last 20 s of the film and start the end screen where it appears (YouTube allows 5-20 s).
+- **Ad breaks** (only once the channel is in the Partner Programme): manual breaks at these chapter starts: 3:05, 7:50, 12:34. Never before the first chapter ends (channel/RULES.md R8).
+- **After publishing:** the video id into `status.md`; pin the comment; start the A/B test; two days later `python3 scripts/scoreboard.py add 2026-12-17-spacex-filings-story 48h views=... impressions=... ctr=... avd=m:ss apv=... hours=... subs=...`.
 <!-- publish_prep:end -->
 
 ## Pinned comment

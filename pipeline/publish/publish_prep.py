@@ -107,6 +107,17 @@ def ai_facts(pics, clips):
     return f'- **YouTube\'s AI question:** {head} The film shows: ' + '; '.join(f for f in facts if f) + '.'
 
 
+def clips_shown(v, m, pics):
+    """Does the film show AI video clips? A scene file names every picture, so its own files answer; the flag means 'synthetic', not 'clips'."""
+    if pics is None: return bool((v / 'clips').exists() or m.get('contains_synthetic_media'))
+    return any(str(p.get('file') or '').lower().endswith(('.mp4', '.webm', '.mov')) for p in pics)
+
+
+def film_length(rows, pics):
+    """Seconds of the film: a scene film ends with its last word, an older one holds its last picture END_TAIL seconds more."""
+    return round(max(b for _, b, _, _ in rows) + 0.12 + (END_TAIL if pics is None else 0), 2)
+
+
 def end_card_seconds(v, rows=None):
     """Seconds the end card is on screen: from the step that draws it to the end of the video. None if the spec has no end card."""
     if scene_pictures(v) is not None or not (v / 'visuals/spec.py').exists(): return None      # spec.py is not the film of a scene-file video
@@ -139,11 +150,11 @@ def ad_breaks(chapters, length):
 def block(v):
     rows, hook_s = timings(v)
     m = json.load(open(v / 'metadata.json')) if (v / 'metadata.json').exists() else {}
-    length = max(b for _, b, _, _ in rows) + 0.12 + END_TAIL
     _, n = captions(rows)
     pics = scene_pictures(v)
+    length = film_length(rows, pics)
     ec = end_card_seconds(v, rows)
-    clips = (v / 'clips').exists() or m.get('contains_synthetic_media')
+    clips = clips_shown(v, m, pics)
     L = [START, '## Upload-day extras', f'Made from the voice timings and `metadata.json` (video length {clock(length)}).',
          f'- **Captions:** upload `captions.srt` from this folder (Subtitles > Add language > English > Upload file > With timing). {n} captions.',
          '- **Audience:** "No, it\'s not made for kids". Look again after the upload: if it says "Set to made for kids" by YouTube, appeal (channel/POLICY.md, 13 Dec 2026 re-check).',
