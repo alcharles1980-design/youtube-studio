@@ -7,6 +7,9 @@
 5. **Definition of done met:** yes for the listed timing faults on the check's clock; not every picture on the built clock.
 6. **Suggestion:** NEW: SCENE-VOICE should read the built page's times when there is one for the video folder.
 
+**Third round (29 Dec): the standing gate points.** archive_sources 61 FAIL to PASS: 64 unused archive files removed locally and from media_manifest.json, 3 unused rows removed (copies on Hugging Face stay). shot_kind 38 FAIL to 18: labels corrected in visuals/shots.json (60 full-screen graphics now chart, map or document, which is what is on screen; 13 framings corrected from the stills). Left: 8 runs of wide or medium photos whose order follows the words; Promise, chapters 3 and 5 and the Close have only two kinds or framings; 5 v5 lines (3 office passages, 12 neighbour cuts, number_style not written for built scenes). Early pictures (p35.3.1, p37.4.0, p38.1.0, p51.1.1, p51.2.0, p57.2.0, 1.0 to 1.8 s) left: the builder pulls them forward to hold later charts whole, and only dropping content moved them. SCENES.yaml unchanged in this round.
+**Correction to the second round:** its "12 late to 0" was reached mostly by moving the start words later inside the same sentence; the pictures themselves hardly moved (under 0.5 s, except p07.2.0 and p18.1.0). Each still appears before the key word it shows (arrives_on).
+
 ## Times per picture from the builder (v7 plan, recorded voice; seconds on the video clock)
 
 | id | words | starts | off | holds |

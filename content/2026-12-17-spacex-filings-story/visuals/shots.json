@@ -4,7 +4,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "map",
   "tone": "cool"
  },
  "v5t_p02": {
@@ -44,7 +44,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5_p13_02": {
@@ -124,7 +124,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool"
  },
  "v5t_p26a": {
@@ -153,7 +153,7 @@
  },
  "v5q_p28_c02": {
   "setting": "coast road with a transporter",
-  "framing": "wide",
+  "framing": "medium",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
@@ -180,7 +180,7 @@
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5q_p33_c03": {
@@ -204,7 +204,7 @@
   "framing": "close",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5q_p34_c02": {
@@ -212,7 +212,7 @@
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool"
  },
  "v5q_p35_c05": {
@@ -220,7 +220,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5_p30_03": {
@@ -228,7 +228,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool"
  },
  "v6_p36_01": {
@@ -252,12 +252,12 @@
   "framing": "close",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5_p51_01": {
   "setting": "orange suspension bridge",
-  "framing": "wide",
+  "framing": "medium",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
@@ -268,7 +268,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool"
  },
  "v5q_p38_c03": {
@@ -276,7 +276,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5_p36_01": {
@@ -284,7 +284,7 @@
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5_p46_03": {
@@ -308,7 +308,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5u_p47": {
@@ -332,7 +332,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5_p40_01": {
@@ -420,7 +420,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5q_p51_c01": {
@@ -436,7 +436,7 @@
   "framing": "close",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm"
  },
  "v5q_p52_c02": {
@@ -444,7 +444,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm"
  },
  "v5q_p52_c03": {
@@ -492,7 +492,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool"
  },
  "nasa_nhq202212130018": {
@@ -508,12 +508,12 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool"
  },
  "v6_p06_green": {
   "setting": "glass greenhouse on red ground",
-  "framing": "wide",
+  "framing": "medium",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
@@ -838,5 +838,413 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm"
+ },
+ "nasa_acd25_0156_021": {
+  "setting": "NASA, SpaceX Advance Wind Tunnel Tests at NASA Ames 2025-07-31 d25_0156_021",
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "nasa_iss067e266393": {
+  "setting": "iss067e266393 - Unloading SpaceX CRS-25 cargo 2022-08-14 ss067e266393",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "nasa_iss072e004110": {
+  "setting": "The SpaceX Dragon Freedom approaches the International Space 2024-09-29 ss072e004110",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "nasa_iss072e005655": {
+  "setting": "The SpaceX Dragon Freedom approaches the International Space 2024-09-29 ss072e005655",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "nasa_iss074e0723944": {
+  "setting": "A SpaceX Dragon cargo spacecraft departs from the Internatio 2026-06-16 s074e0723944",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "nasa_ksc_2011_3304": {
+  "setting": "KSC-2011-3304 2011-04-27 sc_2011_3304",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "nasa_ksc_2012_2943": {
+  "setting": "KSC-2012-2943 2012-05-22 sc_2012_2943",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "nasa_ksc_2012_5665": {
+  "setting": "KSC-2012-5665 2012-10-02 sc_2012_5665",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "map",
+  "tone": "cool"
+ },
+ "nasa_ksc_20180402_ph_awg05_0022": {
+  "setting": "SpaceX CRS-14 Liftoff 2018-04-02 h_awg05_0022",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "nasa_ksc_20200515_ph_kls01_0122": {
+  "setting": "SpaceX Demo-2 Crew Dragon Arrival at Pad 39A 2020-05-15 h_kls01_0122",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "nasa_ksc_20201206_ph_kls01_0004": {
+  "setting": "SpaceX CRS-21 Live Launch Coverage  2020-12-06 h_kls01_0004",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "nasa_ksc_20230521_ph_jbs01_0076": {
+  "setting": "Axiom-2 Launch Show & Liftoff 2023-05-21 h_jbs01_0076",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "nasa_ksc_20240523_ph_ilw01_0285": {
+  "setting": "Europa Clipper Arrives in Florida 2024-05-23 h_ilw01_0285",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "nasa_nhq202112090012": {
+  "setting": "IXPE Launch 2021-12-09 202112090012",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "nasa_nhq202212130019": {
+  "setting": "SWOT Rollout 2022-12-13 202212130019",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "nasa_nhq202212160005": {
+  "setting": "SWOT Launch 2022-12-16 202212160005",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "nasa_nhq202608300023": {
+  "setting": "Nancy Grace Roman Space Telescope Launch 2026-08-30 202608300023",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5_p00_01": {
+  "setting": "seen from a high gantry, endless rows of black server racks with electric blue lights and ",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5_p30_01": {
+  "setting": "a huge printing press with cyan and yellow rollers spinning, sheets blurred.",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5_p35_02": {
+  "setting": "a morning crowd on a lower Manhattan street with confetti in the air, seen from behind.",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5_p48_03": {
+  "setting": "a Louisiana coastal marsh with brown pelicans flying under a pink sky.",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "map",
+  "tone": "warm"
+ },
+ "v5_p49_05": {
+  "setting": "plain unbranded forklifts moving tall wrapped server racks in a blue lit loading bay.",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5_p52_02": {
+  "setting": "a wooden tray of mostly red ballot marbles with a few white ones, crimson cloth.",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5_p6a_street": {
+  "setting": "El Segundo 2002 industrial street",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5p_p00_02": {
+  "setting": "close view of two hands passing a thick plain folder across a bright wooden table, warm li",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p06_01": {
+  "setting": "close view of a hand signing the last page of a blank legal document with a fountain pen, ",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p07_20": {
+  "setting": "close view of several pairs of hands passing blank share certificates with gold borders ac",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p11_01": {
+  "setting": "close view of a hand adding a new page to a thick blank contract bound with a clip, bright",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p24_03": {
+  "setting": "a white flat satellite dish on the roof of a plain government style stone building with a ",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5p_p33_02": {
+  "setting": "close view of a hand stamping a loan agreement with blank lines, red ink pad beside it.",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p35_01": {
+  "setting": "close view of a neat stack of freshly printed blank booklets on a trolley, morning light.",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5p_p37_02": {
+  "setting": "close view of several hands each placing a blank sealed bid envelope into a wooden box.",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p39_03": {
+  "setting": "two people seen from behind walking away from each other down a long bright corridor.",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm"
+ },
+ "v5p_p40_01": {
+  "setting": "rows of power hungry computer cabinets with red warning lamps glowing in a dim hall.",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5p_p45_02": {
+  "setting": "a giant excavation pit with concrete foundations and many trucks, seen from above.",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p49_03": {
+  "setting": "flat Texas scrubland with survey stakes and one crane at sunset, a road running to the hor",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "map",
+  "tone": "warm"
+ },
+ "v5p_p50_01": {
+  "setting": "a yurt on a green mountain plateau with a flat white satellite dish beside it, horses graz",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p51_02": {
+  "setting": "a data hall aisle where the cabinets on the left side are switched off and completely dark",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5p_p57_01": {
+  "setting": "a founder seen from behind standing alone in an empty new workshop with a rocket drawing i",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p57_03": {
+  "setting": "a remote cabin in deep snow with a lit window and a flat white dish on the roof at blue du",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5p_p57_05": {
+  "setting": "close view of two hands holding a plain cream certificate with a thin gold border and a sm",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5p_p60_01": {
+  "setting": "a flat satellite with a broad antenna panel above the night side of the earth, city lights",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5p_p61_01": {
+  "setting": "close view of a neat stack of thick filings with coloured tabs under a warm lamp.",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5r_p05_03": {
+  "setting": "high view over a vast server hall with glowing blue and magenta aisles.",
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5r_p42_02": {
+  "setting": "a crane lowering a giant transformer beside a new computing hall, noon sun.",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5r_p50_01": {
+  "setting": "wide view of glowing green lit server rows in a dark hall.",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool"
+ },
+ "v5r_p51_02": {
+  "setting": "close view of a single locked mesh cage of server racks glowing amber.",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "v5w_p22a": {
+  "setting": "tall stack of flat satellites in a clean room",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5w_p37a": {
+  "setting": "blurred desk with papers in warm light",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm"
+ },
+ "nasa_nhq20260829_admin_0003": {
+  "setting": "Nancy Grace Roman Space Telescope Preflight 2026-08-29 9_admin_0003",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
+ },
+ "v5_p61_02": {
+  "setting": "a child on a parent's shoulders pointing at the bright morning sky.",
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool"
  }
 }

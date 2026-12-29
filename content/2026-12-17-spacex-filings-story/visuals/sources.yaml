@@ -627,20 +627,6 @@ items:
   file_url: http://images-assets.nasa.gov/image/KSC-2012-5656/KSC-2012-5656~large.jpg
   date_created: '2012-10-02'
   words: SpaceX spent 19.6 billion dollars
-- id: nasa_ksc_20230720_ph_kls01_0275
-  url: https://images.nasa.gov/details/KSC-20230720-PH-KLS01_0275
-  title: Artemis II Launch Simulation
-  author: NASA/Kim Shiflett
-  licence: NASA public domain
-  credit_line: 'Image: NASA / Kim Shiflett'
-  date_fetched: '2026-12-28'
-  chapter: Hook
-  kind: photo
-  looked: 'Artemis II Launch Simulation; looked on the contact sheet: the subject
-    as titled, no portrait; any lettering is what is painted or signed on the real
-    thing'
-  file_url: http://images-assets.nasa.gov/image/KSC-20230720-PH-KLS01_0275/KSC-20230720-PH-KLS01_0275~large.jpg
-  date_created: '2023-07-20'
 - id: nasa_ksc_2012_5661
   url: https://images.nasa.gov/details/KSC-2012-5661
   title: KSC-2012-5661
@@ -725,19 +711,6 @@ items:
   file_url: http://images-assets.nasa.gov/image/KSC-2012-2939/KSC-2012-2939~large.jpg
   date_created: '2012-05-22'
   words: quarter of 2026, from 44 a year earlier.
-- id: nasa_iss065e155930
-  url: https://images.nasa.gov/details/iss065e155930
-  title: iss065e155930
-  author: JSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / JSC'
-  date_fetched: '2026-12-28'
-  chapter: 'Chapter 2: A customer, then a rocket that comes back'
-  kind: photo
-  looked: 'iss065e155930; looked on the contact sheet: the subject as titled, no portrait;
-    any lettering is what is painted or signed on the real thing'
-  file_url: http://images-assets.nasa.gov/image/iss065e155930/iss065e155930~large.jpg
-  date_created: '2021-07-06'
 - id: nasa_ksc_2012_2943
   url: https://images.nasa.gov/details/KSC-2012-2943
   title: KSC-2012-2943
@@ -911,19 +884,6 @@ items:
   file_url: http://images-assets.nasa.gov/image/NHQ202204070002/NHQ202204070002~large.jpg
   date_created: '2022-04-07'
   words: that builds its own rockets. Of those
-- id: nasa_ksc_2012_2517
-  url: https://images.nasa.gov/details/KSC-2012-2517
-  title: KSC-2012-2517
-  author: KSC
-  licence: NASA public domain
-  credit_line: 'Image: NASA / KSC'
-  date_fetched: '2026-12-28'
-  chapter: 'Chapter 1: Paid step by step'
-  kind: photo
-  looked: 'KSC-2012-2517; looked on the contact sheet: the subject as titled, no portrait;
-    any lettering is what is painted or signed on the real thing'
-  file_url: http://images-assets.nasa.gov/image/KSC-2012-2517/KSC-2012-2517~large.jpg
-  date_created: '2012-04-04'
 - id: nasa_iss067e266393
   url: https://images.nasa.gov/details/iss067e266393
   title: iss067e266393 - Unloading SpaceX CRS-25 cargo

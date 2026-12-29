@@ -3,13 +3,6 @@
  "note": "pictures live on Hugging Face, not in git; `python3 pipeline/imagery/media_sync.py fetch content/<folder>` restores them",
  "files": [
   {
-   "path": "visuals/archive/nasa_2010_11_24_maf_aerials_city_8x10.jpg",
-   "sha256": "12cec3f7544d379b86908e6fb6c9d057ce71d4850211b9a3d4cec5a8741423f5",
-   "size": 835602,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_2010_11_24_maf_aerials_city_8x10.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_acd25_0156_012.jpg",
    "sha256": "8978ad9eff0daa1dfd3f577b10fab1135725fe9728d9eadc8b3b783f7513073c",
    "size": 195280,
@@ -24,20 +17,6 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_acd25_0156_026.jpg",
-   "sha256": "46126fd78912bf5272f54eac497898db74df1abf4b4e93f3eecf8bb31a58ce48",
-   "size": 207029,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_acd25_0156_026.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_afrc2025_0036_21.jpg",
-   "sha256": "4fa31efc2c94927766af780c948d399be562705dafd0ed0c5595024570569f2f",
-   "size": 112788,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_afrc2025_0036_21.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_art002e009282.jpg",
    "sha256": "353285e90ee4e22be8a187a314e67290bdc74213565533f1a050e9244242679b",
    "size": 543279,
@@ -45,87 +24,10 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_gsfc_20240207_pace_002325.jpg",
-   "sha256": "6593acc26805600d68a68e28282774b53ac2f754e7aac86ecdeda0aa168ff57a",
-   "size": 200765,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_gsfc_20240207_pace_002325.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss023e057948.jpg",
-   "sha256": "3bd22d4edede5f7cde21d4b418419dd55cbdd444682641aee106d3ef58044a80",
-   "size": 147118,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss023e057948.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss023e058455.jpg",
-   "sha256": "b4e999e554f0a15d9e917fb9cd96091e30339b6be635cb747d85ca671cd95abb",
-   "size": 506035,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss023e058455.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_iss028e007274.jpg",
    "sha256": "be685486994bb62341a2f649daf78c90e61b87700224d5ec73213b86f28b5d77",
    "size": 187047,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss028e007274.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss035e008056.jpg",
-   "sha256": "0319a904a178835a62052a9ab64683cf0c1e230f41f4958ce605cf05cac27280",
-   "size": 757750,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss035e008056.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss040e090540.jpg",
-   "sha256": "226537ce46847dc46cc613765edd0d2c3fa6770e8c5734b6a5fdb7b5bcdf2312",
-   "size": 368953,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss040e090540.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss040e091231.jpg",
-   "sha256": "15eca184642097549e0eeb4148d412429707f5108774dd496b1067e9c7d872fb",
-   "size": 256129,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss040e091231.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss040e093914.jpg",
-   "sha256": "f5a12c3f116adf17c877ccc8b8e51e326861fefcb32be18c5d57780e80fb9fdc",
-   "size": 441237,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss040e093914.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss040e117941.jpg",
-   "sha256": "ea68f3e4862940fd59b2487dedd3d6cdaf359214634e83eea65b8a951024bf68",
-   "size": 222492,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss040e117941.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss042e037793.jpg",
-   "sha256": "dfd67851a5833d13868307abbf039614bc9ada4c37682e74260da0970f0c2114",
-   "size": 450682,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss042e037793.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss045e107821.jpg",
-   "sha256": "56da59f55eaad09086a53b67bd81e4a16de4ce14a16337c0de8b50d952ba96fd",
-   "size": 360741,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss045e107821.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss046e021993.jpg",
-   "sha256": "d7c608db3d515f2268e3685a3eb2c9ab6e4941622c6f1dae6f3bea1e614e7e15",
-   "size": 437097,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss046e021993.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -140,20 +42,6 @@
    "sha256": "3c7c95ab9924e5bc43586d25db65dedce96bfed20e8e5e596c1de17be1af96a2",
    "size": 646092,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss052e000436.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss052e004998.jpg",
-   "sha256": "38eefccbaf5089c7bdc3c9a78e05a8a331275263ac3175c7807645e797a7052d",
-   "size": 403263,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss052e004998.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss053e239527.jpg",
-   "sha256": "36b5dd6a7e68eae312db0d69f5412fd57eefb134a3189406f510d83c3ea6a3c3",
-   "size": 793176,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss053e239527.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -178,24 +66,10 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_iss059e043282.jpg",
-   "sha256": "f0983e17038d828b68c50f4e08a9cb47f781f39d2b0faef99bb21282af846804",
-   "size": 486052,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss059e043282.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_iss059e051334.jpg",
    "sha256": "066c847f648e594da6b56c1698d565d71d96edd8cd77fd00f2ae7fa11aa2c7e8",
    "size": 435322,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss059e051334.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss059e104771.jpg",
-   "sha256": "c9731b156bd25df0f466da2fffac945026aa05cfc9c9a20a4ceb47eb98524093",
-   "size": 231841,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss059e104771.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -213,59 +87,10 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_iss063e025381.jpg",
-   "sha256": "93ad00a4d0afb7294be07e928efa8c9e54c49236032ca4bdac1295a0bcdb5e1d",
-   "size": 285778,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss063e025381.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss065e027390.jpg",
-   "sha256": "b0b17d1afff3045d9e2f08e5068afbeba62a6a100dabd7ad5b1045b9262306e7",
-   "size": 307066,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss065e027390.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss065e155930.jpg",
-   "sha256": "9ea628d10de260da01750e8f5c04cd58c2269e60ef75ed6b035da191d206d17e",
-   "size": 334579,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss065e155930.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss066e146457.jpg",
-   "sha256": "2381c9be982d4ae21271268285cde599a5ea8c788511e77d665d5c9eb2154de0",
-   "size": 674577,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss066e146457.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss067e014471.jpg",
-   "sha256": "cba579495892c9f8caa94a1356318c7bcf1d15c8c9aae8dee214745b5acdb307",
-   "size": 356745,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss067e014471.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_iss067e266393.jpg",
    "sha256": "7eb840bb6ffcf24c0e6d118afd6f3a7851124b6c1b3d81a1ed1261a0d7183142",
    "size": 408860,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss067e266393.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss067e302248.jpg",
-   "sha256": "cb3f8027d973a44a1bcb775e669b9499a47424c684252197a85463ce8269ad43",
-   "size": 385000,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss067e302248.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss068e025141.jpg",
-   "sha256": "1dbb294b0cc0daedac87d908bc4260c593147245365572ccf4681d166c6bb502",
-   "size": 278581,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss068e025141.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -276,31 +101,10 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_iss069e032998.jpg",
-   "sha256": "cfbfb60fc5ed5b86306883d373aa34260c52ea9d437c070e2ec596aa36ba58ce",
-   "size": 720519,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss069e032998.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss070e026402.jpg",
-   "sha256": "98a272ea5b6f783d87cd3a1148ca36aa837ce8096b8099e4380f6913c524c816",
-   "size": 469700,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss070e026402.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_iss070e062746.jpg",
    "sha256": "792221288a37240eef013a56cfc7da2986fc51d56bbf5212282a82b1f1bb57b3",
    "size": 793924,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss070e062746.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss070e129384.jpg",
-   "sha256": "300e365e359f115174061000c691d3018e1d096735916d56061c54f91e04ebde",
-   "size": 345893,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss070e129384.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -318,45 +122,10 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_iss072e159172.jpg",
-   "sha256": "5dfcee5079524d16062364af608992b50db047b4ec0b0272c385aacaaabc242c",
-   "size": 267888,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss072e159172.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_iss072e220043.jpg",
    "sha256": "a39c25e6c164aa90d0fe88da2ecd382267b5d3096cc0e049fea2cdd30f4649c6",
    "size": 330076,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss072e220043.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss073e0000706.jpg",
-   "sha256": "d3351f269e9064e642bdaa52a0efd55be8f18b6eea50feb5d661fac6f0f55798",
-   "size": 118474,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss073e0000706.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss073e0071511.jpg",
-   "sha256": "1a7b32f266f52cb8f01def6bff8ffb89caad344fbff26d1adf1228c4c90133eb",
-   "size": 489880,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss073e0071511.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss073e0685684.jpg",
-   "sha256": "19dd7ca92bf47e7857f4298635838d8108106d80785b9bd93104edfcd5661e99",
-   "size": 587408,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss073e0685684.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss073e0735314.jpg",
-   "sha256": "c4f10828aba29942859827c5cd2f55d6bedbf42d4d1283b962046ae32779f8c2",
-   "size": 398504,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss073e0735314.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -374,20 +143,6 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_iss075e0226575.jpg",
-   "sha256": "f41fcc13e90c44200f8eb56417464d0620607f05a2c76f88a172b150150f74b4",
-   "size": 132586,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_iss075e0226575.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_jsc2001e25454.jpg",
-   "sha256": "f9aa84a43c8b5b7f75d3c79da49fd9438b32d576437c4abcf679acda57b49380",
-   "size": 512915,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_jsc2001e25454.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_jsc2002e23113.jpg",
    "sha256": "668cef2d13861bd6f8b6e0a4b50cffbe81664096ef847f2fb22052062bf301e6",
    "size": 421300,
@@ -399,20 +154,6 @@
    "sha256": "c7ed66527605aa5671db2792c070c215ef92c38f73bd3fd23b2c9f2a53edce47",
    "size": 376507,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2009_5726.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2010_5768.jpg",
-   "sha256": "0acf7278513ed9bc29ef826c1e31ba8a299ffe4fa54a6124cb609080f8613873",
-   "size": 245847,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2010_5768.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2010_5770.jpg",
-   "sha256": "1c0e432eb20de327a42a87ec84ae8eceebd975334b05f81806ac8ab3e744d97f",
-   "size": 310120,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2010_5770.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -430,45 +171,10 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_ksc_2011_5103.jpg",
-   "sha256": "ef2e1bb1c3549c197cb04869372f748d1655d07197797e259b4bf50dcbde804a",
-   "size": 443856,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2011_5103.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_ksc_2012_2509.jpg",
    "sha256": "aa6d63da9234e17a6e6831194db6a5270190b205386129b8872b04b610f03a04",
    "size": 225504,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2509.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2012_2515.jpg",
-   "sha256": "3fc9c9fe0b8f130c5806beafe0ceb8a412c55834d21ced8c5150138830ea1e87",
-   "size": 468997,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2515.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2012_2517.jpg",
-   "sha256": "4f46ec52d463d03df67c132acbd9bee5d4126ebe6ee5c49299922f5104d18181",
-   "size": 556854,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2517.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2012_2911.jpg",
-   "sha256": "c1860d12dda19191dad9b61427b5467bc2031c89cbefd8f54242d8fc9631dfa2",
-   "size": 114614,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2911.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2012_2923.jpg",
-   "sha256": "881d4b19d84952dd52a8a26ed0880cd1d4c4c86cb2f8779153589b850103c83e",
-   "size": 208686,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_2923.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -514,20 +220,6 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_ksc_2012_5658.jpg",
-   "sha256": "945bd959818baa777c1e97fbaec7b57555e747615ff7070dcb151ac66a75351a",
-   "size": 394874,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5658.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2012_5660.jpg",
-   "sha256": "07e11f6bf3d089a7fd50eb0c912ece1aa5c8d95fb5d7dc85cf6e1ab4ac5f5b08",
-   "size": 323557,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5660.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_ksc_2012_5661.jpg",
    "sha256": "6fabacd662551c08cb7623251219cb3279e112f021848e047070106ea3ecaf14",
    "size": 395766,
@@ -539,34 +231,6 @@
    "sha256": "0c4b75d8bf881072266e6792b835ece779770596345b69500a9309aa573ba22b",
    "size": 356607,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5665.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2012_5669.jpg",
-   "sha256": "1b4d0c1fa78030f4348fd029b4ac3c1588171d2e92e989bcf99a7fa8a53baa93",
-   "size": 444080,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5669.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2012_5670.jpg",
-   "sha256": "f2c9f945932311e2fabfb5a07c415bd3631f1abc6c972c0f3fe71571fa0eeb0e",
-   "size": 355799,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5670.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_2012_5707.jpg",
-   "sha256": "cc55dff548ef9fbbb33b567da717515c5c237e1849ac228b0b28f64cf12645a7",
-   "size": 266980,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_2012_5707.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_20171215_ph_kls01_0093.jpg",
-   "sha256": "21db9d3cb5d93f3612d20134182412e0dfa2e75f32d57f38ccda6349d445f9cc",
-   "size": 82716,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20171215_ph_kls01_0093.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -591,13 +255,6 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_ksc_20180418_ph_awg01_0011.jpg",
-   "sha256": "bb3685c4d231b564ef2bbfc420204b311635b159d04e6848b4508ea1a1c0ac9c",
-   "size": 236055,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20180418_ph_awg01_0011.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_ksc_20180418_ph_awg01_0015.jpg",
    "sha256": "edeffd7bfde1fed1cbff074b389a54de7275ea5e12515bddbd50d87747534a16",
    "size": 250060,
@@ -609,13 +266,6 @@
    "sha256": "fdbcd50ca0510e04fa811321e9e02120dafeac373e7c6bbdaa6b4391d2ea220f",
    "size": 189576,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20190302_ph_awg05_0009.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_20190302_ph_kls01_0028.jpg",
-   "sha256": "102b42961d85f9493ea163a38ee0a9f6fbb50c02fef23799cc6acdebd3c102f5",
-   "size": 281504,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20190302_ph_kls01_0028.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -654,13 +304,6 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_ksc_20201103_ph_rnb02_0014.jpg",
-   "sha256": "bb80c9a5a4c51348e33b18dc55f7279f44825056d6a51f8845d705d23049bf98",
-   "size": 491614,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20201103_ph_rnb02_0014.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_ksc_20201206_ph_kls01_0004.jpg",
    "sha256": "e384e1b7d7795777bae6d96e58a9a08729435a469dcd5c1089b47596f95f6019",
    "size": 284350,
@@ -672,13 +315,6 @@
    "sha256": "521cf6f8a76f8a611aa7a86ba88c623fe008d02e440c325ff3693ba343d69cd4",
    "size": 406258,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20210113_ph_jbs01_0201.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_20210114_ilw02_0035.jpg",
-   "sha256": "7e32335c4c8193f2742074b1b1a48ca3098de8866427f54da80059e870e63351",
-   "size": 379162,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20210114_ilw02_0035.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -696,27 +332,6 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_ksc_20211002_ph_dnq01_0127.jpg",
-   "sha256": "048a9cc838e8f8dcd9cb4d0411545ca32e517ed8fea5c4f4e35726fadfeb1ab8",
-   "size": 394478,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20211002_ph_dnq01_0127.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_20211116_ph_egw01_0001.jpg",
-   "sha256": "9e5edcfa4f14ed7720a3134a62354cf54c60f800a21753472075ba1dcc7aa192",
-   "size": 547589,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20211116_ph_egw01_0001.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_20220421_ph_kls01_0042.jpg",
-   "sha256": "9a9a8d5b9e230d8fcfccf81a8a62939243111b3698f5d7dc2e816c2f3b9e660a",
-   "size": 355707,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20220421_ph_kls01_0042.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_ksc_20230314_ph_kno07_0013.jpg",
    "sha256": "387caa6830feaab3ce58270e6b349bf2086346376c4e50d6c0ce65343fceeb76",
    "size": 120473,
@@ -731,31 +346,10 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_ksc_20230605_ph_fmx01_0206.jpg",
-   "sha256": "43a2ed48caa91947de2fe59c86707f0a5f1efa0455477df0c9983b61658821aa",
-   "size": 250072,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20230605_ph_fmx01_0206.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_ksc_20230626_ph_fmx01_0087.jpg",
    "sha256": "bd7ce771ddb7914f62a4bc0965a7f0e8b65ce6e38e934301b3bb17fc05cd03aa",
    "size": 443475,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20230626_ph_fmx01_0087.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_20230720_ph_kls01_0275.jpg",
-   "sha256": "616b7eb607254f03f282568c31ede9f1038485010116d33d3c55804f61f48222",
-   "size": 682914,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20230720_ph_kls01_0275.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_20240130_ph_kls01_0111.jpg",
-   "sha256": "8f9fb9d82deca06c407931e08e661d8ac8e32f34c7fddbc7e4eec08df63c80c6",
-   "size": 124448,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20240130_ph_kls01_0111.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -773,13 +367,6 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_ksc_20240928_ph_kls03_0150.jpg",
-   "sha256": "acc8e2e6850b211641b9440c8f6318a1fd046f2b80465b88d240614cfa509845",
-   "size": 53208,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20240928_ph_kls03_0150.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_ksc_20240928_ph_kls03_0159.jpg",
    "sha256": "88b8ede0c961cac2d3487a379ba0029bb5714b6df74c3fce02678e35d6404c8c",
    "size": 129371,
@@ -791,13 +378,6 @@
    "sha256": "631af8cec130513a1cbd29abd5b53d2176993ab673a545119aaaf9804cbb376d",
    "size": 110060,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20250115_ph_fmx01_0004.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_ksc_20250118_ph_anv01_0083.jpg",
-   "sha256": "22c2dd67cefe97e451acf5d5a48c88f90e80437afb3bc2657447814f516d79cb",
-   "size": 468770,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_ksc_20250118_ph_anv01_0083.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -829,38 +409,10 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_nhq202112090016.jpg",
-   "sha256": "01f9c9a7b4ffe4acc1bb5fc1492790a195ef7c99d32af7c8c1949709f6826f88",
-   "size": 207351,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202112090016.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_nhq202204060007.jpg",
-   "sha256": "15595a42137c4a89d519b779b15a6e65f923d96fcb3a843aa5b1b46e89d4867d",
-   "size": 276815,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202204060007.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_nhq202204070002.jpg",
    "sha256": "c5696c002ffc15d0326e24e5cc21783ca30749961f6978c970c31e45b2d3bc76",
    "size": 328207,
    "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202204070002.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_nhq202204070003.jpg",
-   "sha256": "b6de89aa1f5fafd4eadd28df44dd234e0b1b573b26677753280d1ba06c4faa1a",
-   "size": 244775,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202204070003.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_nhq202204080003.jpg",
-   "sha256": "2e85095768c34cc2ddaa642c6651a23a947cca743b46c7e214f58d772cac07f0",
-   "size": 183237,
-   "hf_path": "videos/2026-12-17-spacex-filings-story/visuals/archive/nasa_nhq202204080003.jpg",
    "source": "visuals/sources.yaml"
   },
   {
