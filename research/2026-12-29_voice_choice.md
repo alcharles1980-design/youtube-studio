@@ -11,7 +11,7 @@ I did not hear any of them. Everything below is measured by program. "American" 
 | 2_lively_american_man.mp3 | voice-donations/Lake.wav (286b7b2f), US 0.79 | 148 Hz | the clearest and closest sounding by measure; lively; no echo measured | higher than today, so less "documentary" in pitch; one soft breath-like sound |
 | 3_british_man.mp3 | voice-donations/Sp46.wav (a02373ac), England 0.71 | 109 Hz | deepest; as much pitch movement as today; no standing-alone breath found | the middle passage is a little less clear than the others (7.4, our limit is 8.3); quietest donor recording, so turned up the most |
 
-Checks: each file transcribed again, every word there; scrap check PASS on all four; no echo measured (fade 35-40 ms, limit 80). Takes: 3 of each passage per donor; I picked by words, clarity, breaths and a falling sentence end. Today's voice in v6 was picked from 6 or more, so the donors have had less choosing.
+Checks: each file transcribed again, every word there; scrap check PASS on all four; no echo measured (fade 35-40 ms, limit 80). Takes: 3 of each passage per donor; I picked by words, clarity and breaths; a falling sentence end counted only for voices 1 and 3 (voice 2 has no figure for it). The takes not picked were not saved in the data, so the choice cannot be re-made from it. Voice 1 also has two very faint breath-like sounds (-38 dB). Today's voice in v6 was picked from 6 or more, so the donors have had less choosing.
 
 ## What a video would say about the voice
 - Keep today's voice: "The narration is a synthetic (AI-made) voice." We could not add "it copies no real person": that is unproven.

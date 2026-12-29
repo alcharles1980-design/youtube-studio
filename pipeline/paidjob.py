@@ -14,7 +14,7 @@ One record per job (<git common dir>/ys_paid_runs/<tag>.json, shared by all work
   - MONEY: pipeline/spend_guard.py on the worst case (price x timeout): the run limit, the video budget, the month budget (sessions/costs.csv through pipeline/qa/spend.py),
     or a recorded approval. Jobs that have no ACTUAL row yet are counted at their worst case. An ESTIMATE row is written before anything is uploaded.
     Every row of a record goes to the sessions/costs.csv of the worktree that launched it (skipped, with a message, when that worktree is gone).
-  - CREDIT: the account's own balance is looked at before every launch (credit_left): less than this launch's estimate is a refusal, before anything is uploaded; low is said out loud.
+  - CREDIT: the account's own balance is looked at before every launch (credit_left): less than this launch's estimate is a refusal, before any row or job (the cloud tail has put its files up by then); low is said out loud.
     A balance that cannot be read stops nothing: the hub's own refusal (NO CREDIT) still stands behind it.
   - a launch that never made a job (the hub refused it, or the upload failed) is closed with a $0 ACTUAL row. A finished job gets its ACTUAL row once."""
 import contextlib, csv, datetime, hashlib, json, os, pathlib, subprocess, sys, time
@@ -99,33 +99,44 @@ def no_credit(e):
     return ' NO CREDIT: the Hugging Face balance is used up. Every cloud job is refused until Albert adds funds (huggingface.co, Billing): ask him now, trying again does not help.'
 
 
-LOW_CREDIT = 10.0      # dollars left on the account at which every launch says so: about two films with their checks
+LOW_CREDIT = 10.0      # dollars left on the account, after this launch and the jobs already out, under which every launch says so: about two films with their checks
+LOOK_LIMIT = 20.0      # seconds the look at the balance may take in all: it happens inside the paid-job lock
 
 
 def account_usd(api):
-    """the prepaid balance of the Hugging Face account in dollars, or None when it cannot be read (a stand-in hub in a test, no network, another answer than expected). Never raises, never prints the token."""
-    import urllib.request
+    """the prepaid balance of the Hugging Face account in dollars, or None when it cannot be read (a stand-in hub in a test, no network, a slow or another answer than expected). Never raises, never prints the token,
+    and never follows a redirect: the request carries the token, and a redirect would hand it to whatever host it names."""
+    import threading, urllib.request
     base = getattr(api, 'endpoint', None)
     if not isinstance(base, str) or not base.startswith(('https://', 'http://127.0.0.1:')): return None
-    try:
-        token = getattr(api, 'token', None)
-        if not isinstance(token, str) or not token:
-            from huggingface_hub import get_token
-            token = get_token()
-        if not token: return None
-        q = urllib.request.Request(base.rstrip('/') + '/api/settings/billing/credits', headers={'Authorization': 'Bearer ' + token})
-        with urllib.request.urlopen(q, timeout=15) as f: d = json.loads(f.read(100_000))
-        v = d.get('balanceUsd') if isinstance(d, dict) and d.get('billingMode') == 'prepaid' else None      # an account billed afterwards has no balance to run out of
-        return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and -10 ** 6 < v < 10 ** 6 else None
-    except Exception: return None
+    class Stay(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k): return None      # urllib then raises the 30x as an error: "could not be read"
+    got = []
+    def look():
+        try:
+            token = getattr(api, 'token', None)
+            if not isinstance(token, str) or not token:
+                from huggingface_hub import get_token
+                token = get_token()
+            if not token: return
+            q = urllib.request.Request(base.rstrip('/') + '/api/settings/billing/credits', headers={'Authorization': 'Bearer ' + token})
+            with urllib.request.build_opener(Stay).open(q, timeout=15) as f: d = json.loads(f.read(100_000))
+            v = d.get('balanceUsd') if isinstance(d, dict) and d.get('billingMode') == 'prepaid' else None      # an account billed afterwards has no balance to run out of
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and -10 ** 6 < v < 10 ** 6: got.append(float(v))
+        except Exception: pass
+    t = threading.Thread(target=look, daemon=True); t.start(); t.join(LOOK_LIMIT)
+    return got[0] if got else None
 
 
-def credit_left(api, est):
-    """-> (ok, line) before a launch that is expected to cost `est` dollars (P102, 28 Dec 2026: the credit ran out an hour before a film and 15 jobs were cancelled at once)"""
+def credit_left(api, est, out=0.0):
+    """-> (ok, line) before a launch that is expected to cost `est` dollars, with `out` dollars expected of jobs already running (P102, 28 Dec 2026: the credit ran out an hour before a film and 15 jobs were cancelled at once).
+    Refused: nothing left, or less than this launch's own estimate. The jobs already out only count for the warning."""
     left = account_usd(api)
     if left is None: return True, 'CREDIT: the balance of the Hugging Face account could not be read; the hub refuses the job itself if there is none'
-    if left <= 0 or left < est: return False, f'REFUSED: NO CREDIT: ${left:.2f} is left on the Hugging Face account and this launch is expected to cost ${est:.2f}. Ask Albert to add funds (huggingface.co, Billing); trying again does not help.'
-    return True, f'CREDIT: ${left:.2f} left on the Hugging Face account' + (f'. LOW (under ${LOW_CREDIT:g}): ask Albert to add funds now, before the next film' if left - est < LOW_CREDIT else '')
+    if left <= 0 or left < est:
+        need = f' and this launch is expected to cost ${max(est, 0.01):.2f}' if est > 0 else ''
+        return False, f'REFUSED: NO CREDIT: ${left:.2f} is left on the Hugging Face account{need}. Ask Albert to add funds (huggingface.co, Billing); trying again before that does not help.'
+    return True, f'CREDIT: ${left:.2f} left on the Hugging Face account' + (f'. LOW (under ${LOW_CREDIT:g} once this launch and the jobs already out are paid): ask Albert to add funds now, before the next film' if left - est - out < LOW_CREDIT else '')
 
 
 def off_reason():
@@ -439,8 +450,8 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         line = money(worst) if money else guard(worst, video, approval, kind=kind)
         if not isinstance(line, str) or not line.strip(): raise Stop(f'REFUSED: the money rule of this launch answered {str(line)[:40]!r}, not its line of figures: without it nothing says the launch was judged. Nothing was uploaded or launched.')
         print('MONEY: ' + line)
-        good, left = credit_left(api, rec['est'])
-        if not good: raise Stop(left + '\nNothing was uploaded or launched.')
+        good, left = credit_left(api, rec['est'], out=sum(r['est'] for r in records() if r['state'] == 'open' and not r.get('actual_written')))
+        if not good: raise Stop(left + '\nNo job was launched and no cost was booked.')      # not "nothing was uploaded": the cloud tail puts its files up first
         print(left)
         rec['tag'] = tag = jobids.new_tag(video[11:] or video, kind); save(rec)      # the intent BEFORE any row, upload or launch
         _row(rec, 'ESTIMATE', f'{what}; {flavor}, timeout {int(timeout)} s, worst ${worst:.2f}', est=rec['est'])

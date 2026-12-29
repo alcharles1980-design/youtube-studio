@@ -22,7 +22,7 @@ Publishing them is likely worth more than remaking them.
 
 | | 1. BlackRock (pick) | 2. Berkshire after Buffett | 3. Larry Ellison / Oracle (fresh idea) |
 |---|---|---|---|
-| Why | proven views, rich founder letters, slow to go stale | follows our Buffett video, which promises it | strongest recent demand of the three |
+| Why | proven views, rich founder letters, slow to go stale | follows our Buffett video, which promises it | most recent searches with a 500K+ video (9); BlackRock leads on the top video and on beating its channel |
 | Angle | "It is not his money." Fink's own dated letters; how a small fee on $15.5tn becomes revenue | Buffett is gone: what changed in 2026, who holds the votes, what is still unknown | one founder, one very large bet on AI, read from Oracle's filings |
 | Title A | BlackRock: How Larry Fink Got $15 Trillion to Manage (94) | Berkshire After Buffett: What Changed in 2026? (98) | Larry Ellison's $638 Billion AI Bet, Explained (94) |
 | Title B | Whose Money Is BlackRock's $15 Trillion? (100) | Warren Buffett Is Gone. Who Runs Berkshire in 2027? (98) | How Oracle Got $638 Billion of Orders to Fill (94) |
@@ -121,7 +121,7 @@ Move Madoff back one place. Then the full gate runs: the wider rival study, 10 l
 10. https://www.youtube.com/watch?v=5rJxSPsXRVs (transcript via NexLev)
 11. https://www.oracle.com/ae/news/announcement/q2fy27-earnings-release-2026-12-14/
 12. NexLev YouTube search, "Bernie Madoff explained", past year.
-13. https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentialLy-for-ipo/ (seen as a search result; also
+13. https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentially-for-ipo/ (seen as a search result; also
     Musk v. Altman: https://news.bloomberglaw.com/litigation/musk-v-altman-fight-heads-to-appeal-with-core-claims-untested)
 14. This repo: `python3 scripts/state.py show`; `memory/DECISIONS.md` (28 Dec); `content/*/claims.yaml`, `script.md`, `status.md`.
 15. https://www.deeplearning.ai/the-batch/anthropic-opens-its-books/ (6 Nov 2026)

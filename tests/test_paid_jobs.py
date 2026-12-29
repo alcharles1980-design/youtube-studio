@@ -361,6 +361,34 @@ def test_the_accounts_own_balance_is_looked_at_before_a_launch():
             R = Repo(); rc, out = R.voice(FAKE_ENDPOINT=url); expect(len(R.jobs()) == 1 and 'could not be read' in out, f'{what}: a balance that cannot be read stops nothing and is said: rc {rc} {out[-300:]}')
 
 
+def test_the_balance_rule_itself_and_its_request():
+    import http.server, threading, time
+    sys.path.insert(0, str(ROOT / 'pipeline')); import paidjob
+    was = paidjob.account_usd
+    try:
+        for left, est, out, ok, low in ((2.00, 2.01, 0, False, False), (2.01, 2.01, 0, True, True), (0, 0, 0, False, False), (11.0, 0.5, 0, True, False), (10.4, 0.5, 0, True, True), (11.0, 0.5, 0.6, True, True), (9.99, 0, 0, True, True), (10.0, 0, 0, True, False)):
+            paidjob.account_usd = lambda api: left
+            got, line = paidjob.credit_left(None, est, out); expect(got is ok and ('LOW' in line) is low, f'left {left}, estimate {est}, out {out}: {got} {line}')
+        expect('expected to cost' not in paidjob.credit_left(None, 0)[1], 'no launch, no cost is named')
+    finally: paidjob.account_usd = was
+    with balance_server({'billingMode': 'prepaid', 'balanceUsd': 77}) as (other, seen):      # a redirect must not carry the token to another host
+        class Away(http.server.BaseHTTPRequestHandler):
+            def do_GET(self): self.send_response(302); self.send_header('Location', other + self.path); self.end_headers()
+            def log_message(self, *a): pass
+        class Drip(Away):
+            def do_GET(self):
+                self.send_response(200); self.end_headers()
+                try:
+                    for _ in range(40): self.wfile.write(b' '); self.wfile.flush(); time.sleep(0.1)
+                except OSError: pass
+        for H in (Away, Drip):
+            s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=s.serve_forever, daemon=True).start()
+            limit, paidjob.LOOK_LIMIT = paidjob.LOOK_LIMIT, 1.0; t0 = time.time()
+            try: v = paidjob.account_usd(types.SimpleNamespace(endpoint=f'http://127.0.0.1:{s.server_port}', token='dummy'))
+            finally: paidjob.LOOK_LIMIT = limit; s.shutdown()
+            expect(v is None and not seen and time.time() - t0 < 3, f'{H.__name__}: {v}, the other host got {seen}, {time.time() - t0:.1f} s')
+
+
 def test_balance_command():
     for v, want in ((52.57, 0), (4.0, 1), (0, 1)):
         with balance_server({'billingMode': 'prepaid', 'balanceUsd': v}) as (url, _): R = Repo(); rc, out = R.pj('balance', FAKE_ENDPOINT=url); expect(rc == want and f'${v:.2f}' in out, f'{v}: rc {rc} {out[-200:]}')

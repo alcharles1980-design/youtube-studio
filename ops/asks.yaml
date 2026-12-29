@@ -361,7 +361,7 @@
   unblocks: "No re-voicing of the back catalogue."
   status: "open"
   blocks: "first-upload"
-  default: "(ours) Listen to the four samples and choose by ear. A change means voicing SpaceX again before upload, and the line that we copied no real person’s voice may not be used."
+  default: "(ours) Listen to the four samples and choose by ear. A change means voicing SpaceX again before upload, and the line that we copied no real person’s voice may not be used. A donated voice has two open points: the use policy its terms name could not be found, and a donor may withdraw."
   source: "research/2026-12-29_voice_choice.md; research/process/2026-12-14_setup_review/10_rights_policy.md"
 
 - id: "pilot-omaha-picture"
