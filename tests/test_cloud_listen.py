@@ -161,6 +161,80 @@ def test_a_narration_that_must_be_fetched_is_the_recorded_cut_not_the_plain_old_
     assert asked == ['x/voice/v6/final/body.wav'], asked
 
 
+def test_a_sound_whose_fetch_was_refused_is_not_listened_to():
+    """listen_review1:L1: media_sync refused (another cut's timing files), the wav was already in voice/, and all 7 checks ran on it and passed"""
+    m = base.runner(); d = tmp(); repo = d / 'repo'; film(repo); work = d / 'w'; work.mkdir(); run = m.Run(work, __import__('time').time() + 600, {}); run.tag = 't'; run.mark = None; ran = []
+    def must(cmd, **kv):
+        if 'media_sync.py' in ' '.join(cmd): raise RuntimeError('refused')
+        return ''
+    def sh(cmd, **kv): ran.append(cmd); return 0, ''
+    run.sh = sh; run.must = must; saved = list(sys.path)
+    try: m.run_listen(run, repo, dict(video='x'), 'tok', work)
+    finally: sys.path[:] = saved
+    assert not ran and all(s.get('none') and not s['ok'] for s in run.steps) and len(run.steps) == 7, (ran, run.steps)
+
+
+def test_a_refused_narration_leaves_no_new_sound_behind():
+    """listen_review1:L1, the same kind in media_sync: every refusal comes before the first file is written"""
+    import types
+    d = tmp(); v = film(d / 'r'); (v / 'voice/body.wav').unlink(); (v / 'voice/sentences.json').write_text('new timings')
+    m = json.loads((v / 'media.json').read_text()); m['files']['voice/v6/final/sentences.json'] = {'sha256': sha(b'old timings')}; (v / 'media.json').write_text(json.dumps(m))
+    def get(repo, path, **kw): f = d / 'dl'; f.write_bytes(b'body.wav'); return str(f)
+    fake = types.ModuleType('huggingface_hub'); fake.hf_hub_download = get; old = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    try:
+        try: media_sync.narration(v, ('body.wav',)); raise AssertionError('not refused')
+        except SystemExit as e: assert 'sentences.json' in str(e), e
+        assert not (v / 'voice/body.wav').exists()
+        fake.hf_hub_download = lambda repo, path, **kw: (d / 'bad').write_bytes(b'bad') and str(d / 'bad')
+        (v / 'visuals').mkdir(exist_ok=True); (v / 'visuals/media_manifest.json').write_text(json.dumps(dict(repo='d', files=[dict(path='visuals/p.jpg', hf_path='p', sha256=sha(b'good'))])))
+        try: media_sync.fetch(v); raise AssertionError('not refused')
+        except SystemExit: pass
+        assert not (v / 'visuals/p.jpg').exists(), 'a wrong picture was left in place'
+    finally:
+        if old: sys.modules['huggingface_hub'] = old
+        else: sys.modules.pop('huggingface_hub', None)
+
+
+def test_the_summary_says_each_checks_own_result():
+    """listen_review1:L2"""
+    d = tmp(); c = dict(name='monotony', sound='body.wav', sha='a' * 64, report=str(d / 'r.md'))
+    (d / 'r.md').write_text('Stamp: wav=' + 'a' * 64 + '\nResult: FLAT\n'); assert 'FLAT' in listen_all.judge(c, 1, 'a' * 64)[1]
+    (d / 'r.md').write_text('# Quotes and joins (medium.en)\nStamp: sound x sha256 ' + 'a' * 64 + '\n## quotes: 0 of 11 under 1.00\n1:00.0 1.00\n## joins: 5 of 86 under 1.00\n')
+    why = listen_all.judge(dict(c, name='quotes_joins'), 0, 'a' * 64)[1]
+    assert '5 of 86 under 1.00' in why and '0 of 11' in why, why
+
+
+def test_a_run_whose_reports_were_not_placed_is_no_pass():
+    """listen_review1:L3, and the same for a pictures pack"""
+    import types
+    d = tmp(); v = film(d / 'r'); head = committed(d / 'r'); folder = d / 'job'; rep = folder / 'pack/listen'; rep.mkdir(parents=True)
+    for n in listen_all.NAMES: (rep / f'2026-12-29_{n}.md').write_text('x ' + sha(b'body.wav'))
+    rows = [dict(name=n, state='DONE', report=f'2026-12-29_{n}.md') for n in listen_all.NAMES]
+    assert cloud_checks.place_listen(sent(folder, v, rows, head), folder, root=d / 'r') == []
+    assert cloud_checks.place_listen(sent(folder, v, rows[:3], head), folder, root=d / 'r'), 'a check the job did not report'
+    (v / 'voice/body_sentences.json').write_text('[1]')
+    assert len(cloud_checks.place_listen(sent(folder, v, rows, head), folder, root=d / 'r')) == 7
+    seen = {'c': types.SimpleNamespace(jobs=[])}
+    assert cloud_checks.listen_report('s', 'c', seen) is False and cloud_checks.pictures_report('s', 'c', seen) is False
+    unfinished = types.SimpleNamespace(tag='t', res=dict(tag='t', check='pictures-x', commit=head, pack=['pack/timings.txt']))
+    assert cloud_checks.pictures_report('s', 'c', {'c': types.SimpleNamespace(jobs=[unfinished])}) is False, 'a pack that was not placed'
+    src = (ROOT / 'pipeline/cloud_checks.py').read_text()
+    assert 'if not placed and code == 0: code = 2' in src
+
+
+def test_an_earlier_jobs_files_are_not_left_under_a_later_jobs_tag():
+    """listen_review1:L4"""
+    import types
+    d = tmp(); folder = d / 'WORK/cloud_checks/checks/s/c/pack'; folder.mkdir(parents=True); (folder / 'old').write_text('x')
+    old = cloud_checks.ROOT, cloud_checks.download, cloud_checks.keep_reds
+    cloud_checks.ROOT = d; cloud_checks.keep_reds = lambda *a: None
+    try:
+        j = types.SimpleNamespace(tag='t2', rec=None, hubjob=None, job_id=None, res=dict(pack=[]), printed=['log'], reds=[], notes=[], hub='ended')
+        cloud_checks.book(None, dict(check='c'), 's', j)
+    finally: cloud_checks.ROOT, cloud_checks.download, cloud_checks.keep_reds = old
+    assert not folder.exists(), j.notes
+
+
 def test_the_command_expects_every_check():
     src = (ROOT / 'pipeline/cloud_checks.py').read_text()
     assert "list(listen_all.NAMES)" in src and "'listen'" in src

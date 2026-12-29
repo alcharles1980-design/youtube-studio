@@ -472,9 +472,9 @@ def book(api, slot, sha, j):
             if j.printed: (base / d / 'log.txt').write_text('\n'.join(j.printed) + '\n')      # the job's log is the only copy
             else: shutil.copyfile(download(f'runs/{j.tag}.log.txt'), base / d / 'log.txt')
             want = [glob.escape(f'{d}/{f}') for f in j.res.get('pack') or []]      # only this run's files, never what an earlier run left in the folder
+            shutil.rmtree(base / d / 'pack', ignore_errors=True)      # also when this job sent none: an earlier job's files must not be read under this tag (listen_review1:L4)
             if want:
                 from huggingface_hub import snapshot_download
-                shutil.rmtree(base / d / 'pack', ignore_errors=True)
                 snapshot_download(DATASET, repo_type='dataset', local_dir=str(base), allow_patterns=want)
         except Exception as e: j.notes.append(f'the log or the pictures did not come down ({why_of(e)})')
 
@@ -671,7 +671,7 @@ def place_pack(res, folder):
 
 
 def pictures_report(sha, check, seen):
-    """the newest finished job's pack placed, what it did not run said, and where its minutes went"""
+    """the newest finished job's pack placed, what it did not run said, and where its minutes went. -> True only when the gates will read that pack"""
     for j in reversed(seen[check].jobs):      # the newest that reported: the one download folder holds ITS files (the last booked), never an older job's
         if not j.res: continue
         folder = ROOT / 'WORK/cloud_checks/checks' / sha / check
@@ -679,21 +679,26 @@ def pictures_report(sha, check, seen):
         print(f"  job {j.tag}: {j.res.get('seconds', 0):.0f} s in the job: " + ', '.join(f'{n} {s} s' for n, s in j.res.get('timings') or []))
         t = folder / 'pack/timings.txt'
         if t.is_file(): print('  pack steps: ' + '; '.join(' '.join(l.split()) for l in t.read_text().splitlines()))
-        try: place_pack(j.res, folder)
+        try:
+            out = place_pack(j.res, folder)
+            if 'pack/timings.txt' not in (j.res.get('pack') or []): return True      # the job never finished a pack (its last file): its own steps are the whole verdict
+            return bool(out) and not packs.stale(out, ROOT / 'content' / j.res['check'].removeprefix('pictures-'))
         except Exception as e: print(f'  pictures pack NOT placed ({why_of(e)}); run the same command again')
-        return
+        return False
+    return False
 
 
 # ---------- collected sound reports go where voice_check, contract_check and the voice-producer read them ----------
 def place_listen(res, folder, root=None):
-    """what a listen job sent back (folder = WORK/cloud_checks/checks/<commit>/<check>) -> the files placed in content/<video>/audits/. A report is placed only when its check
+    """what a listen job sent back (folder = WORK/cloud_checks/checks/<commit>/<check>) -> the names of the checks with NO report placed in content/<video>/audits/ (empty =
+    all there). A report is placed only when its check
     ran AND it names the sha256 this checkout's media.json records for that sound. Nothing is written over: a different report of the same name gets <date>b_, c_ ...
     (they sort after the older one, so the newest is the one read). <date>_listen_cloud.md says every check, NOT RUN ones too."""
     root = pathlib.Path(root or ROOT); folder = pathlib.Path(folder) / 'pack/listen'; video = root / 'content' / res['check'].removeprefix('listen-')
     try: rows = json.loads((folder / 'status.json').read_text())
     except (OSError, ValueError):
-        print('  no sound report placed: the job sent no status.json' + (f" ({res['error']})" if res.get('error') else '')); return []
-    audits = video / 'audits'; audits.mkdir(exist_ok=True); date = datetime.date.today().isoformat(); placed = []; lines = []
+        print('  no sound report placed: the job sent no status.json' + (f" ({res['error']})" if res.get('error') else '')); return list(listen_all.NAMES)
+    audits = video / 'audits'; audits.mkdir(exist_ok=True); date = datetime.date.today().isoformat(); unplaced = []; lines = []
 
     def put(name, data):
         """-> the path: the newest file of this name when it holds the same bytes, else a new one"""
@@ -715,18 +720,19 @@ def place_listen(res, folder, root=None):
             if want != r['sha']: why, state = 'media.json here records another sound', 'NOT RUN'
             elif not src.is_file() or r['sha'] not in src.read_text(): why, state = 'its report did not come down, or does not name the sound', 'NOT RUN'
             else:
-                got = put(src.name, src.read_bytes()); placed.append(got)
+                got = put(src.name, src.read_bytes())
                 extra = src.with_suffix('.json')
                 if extra.is_file(): put(got.with_suffix('.json').name, extra.read_bytes()) if got.name != src.name else put(extra.name, extra.read_bytes())
+        if got is None: unplaced.append(r['name'])
         lines.append(f"- {r['name']}: {state} ({r['seconds']:.0f} s): voice/{r['sound']} sha256 {r['sha']}: " + (f'{got.name}: ' if got else '') + why)
     missing = [n for n in listen_all.NAMES if n not in {r['name'] for r in rows}]
     lines += [f'- {n}: NOT RUN: the job did not report it' for n in missing]
     text = '\n'.join([f"# Sound checks in the cloud: commit {res['commit'][:12]}, run {res.get('tag')}, {res.get('seconds', 0) / 60:.1f} job minutes",
                       'DONE = it ran and its report is saved (read its flags); FOUND = it ran and found faults; NOT RUN = nothing was checked, never a pass.', '', *lines]) + '\n'
-    placed.append(put(f'{date}_listen_cloud.md', text.encode()))
+    put(f'{date}_listen_cloud.md', text.encode())
     for l in lines: print('  ' + l)
     print(f'  reports: {audits}')
-    return placed
+    return unplaced + missing
 
 
 LISTEN_CODE = ('pipeline/qa/listen_all.py', 'pipeline/qa/listen_check.py', 'pipeline/qa/quote_join_check.py', 'pipeline/qa/monotony_gate.py', 'pipeline/qa/monotony.json',
@@ -745,11 +751,13 @@ def changed_since(root, commit, video):
 
 
 def listen_report(sha, check, seen):
+    """-> True only when every check's report is in audits/"""
     for j in reversed(seen[check].jobs):      # the newest that reported: the download folder holds its files
         if not j.res: continue
-        try: place_listen(j.res, ROOT / 'WORK/cloud_checks/checks' / sha / check)
+        try: return not place_listen(j.res, ROOT / 'WORK/cloud_checks/checks' / sha / check)
         except Exception as e: print(f'  sound reports NOT placed ({why_of(e)}); run the same command again')
-        return
+        return False
+    return False
 
 
 # ---------- what a person sees and does next ----------
@@ -889,8 +897,9 @@ def run(api, o, reds):
         for s in every:
             for line in slot_lines(sha, s, seen[s['check']]): print(line)
         for line in red_lines(reds) + notes + faults: print('  ' + line)
-        if o.mode == 'pictures' and code != 3: pictures_report(sha, slots[0]['check'], seen)
-        if o.mode == 'listen' and code != 3: listen_report(sha, slots[0]['check'], seen)
+        if o.mode in ('pictures', 'listen') and code != 3:      # listen_review1:L3: a command that placed nothing usable does not end in a pass
+            placed = (pictures_report if o.mode == 'pictures' else listen_report)(sha, slots[0]['check'], seen)
+            if not placed and code == 0: code = 2; print('  no usable ' + ('pictures pack' if o.mode == 'pictures' else 'set of sound reports') + ' was placed: not a pass')
         if faults: print('  the test files do not add up: fix the cause in a new commit; this commit gets no verdict')
         folder = ROOT / 'WORK/cloud_checks/checks' / sha
         print(f"{'STILL RUNNING' if code == 3 else o.mode.upper() + ' ' + STATE[code]}: commit {sha[:12]}; {cost_text(seen)}; files: {folder}")

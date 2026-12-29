@@ -74,7 +74,16 @@ def judge(c, rc, heard_sha=None):
     if c['name'] == 'scrap_check' and rc == 1:
         if not text.startswith('SCRAP CHECK: FAIL'): return 'NOT RUN', 'the program ended with exit 1 and no verdict'
         return 'FOUND', text.split('\n')[0]
-    return 'DONE', next((l for l in text.split('\n') if l.strip()), '')[:200]
+    return 'DONE', result_of(c['name'], text)
+
+
+def result_of(name, text):
+    """the check's own result in one line, for the summary (listen_review1:L2): FLAT or VARIED, how many are under 1.00 or flagged"""
+    lines = [l.strip() for l in text.split('\n') if l.strip()]
+    if name == 'monotony': pick = [l for l in lines if l.startswith('Result:')]
+    elif name == 'quotes_joins': pick = [l.lstrip('# ') for l in lines if l.startswith('## ')]
+    else: pick = lines[:1]
+    return ('; '.join(pick) or 'no result line in the report: read it').lstrip('# ')[:200]
 
 
 if __name__ == '__main__':

@@ -74,8 +74,9 @@ def fetch(video, quiet=True):
         from huggingface_hub import hf_hub_download
         import shutil
         f = video / r['path']
-        p = hf_hub_download(m.get('repo', REPO), r['hf_path'], repo_type='dataset'); f.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, f)
-        if sha(f) != r['sha256']: raise SystemExit(f'media_sync: {r["path"]} downloaded with a wrong sha256')
+        p = hf_hub_download(m.get('repo', REPO), r['hf_path'], repo_type='dataset')
+        if sha(p) != r['sha256']: raise SystemExit(f'media_sync: {r["path"]} downloaded with a wrong sha256')      # refused before it is put in place
+        f.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, f)
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(FETCH_AT_ONCE) as ex: list(ex.map(one, want))
     got = len(want)
@@ -94,17 +95,12 @@ def narration(video, names=('hook_mix.wav', 'body.wav')):
     its recorded sha256 (the hub's plain voice/<name> may be an older cut), and against the timing files by voice_check. -> the media.json keys used"""
     import os, shutil
     from huggingface_hub import hf_hub_download
-    video = pathlib.Path(video).resolve(); m = json.loads((video / 'media.json').read_text()); files = m.get('files') or {}; used = []
-    for n in names:
+    video = pathlib.Path(video).resolve(); m = json.loads((video / 'media.json').read_text()); files = m.get('files') or {}; used = []; put = []
+    for n in names:      # every refusal comes before the first file is written (listen_review1:L1): a refused sound left in voice/ is taken for a good one
         key = newest_voice(files, n)
         want = files.get(key, {}).get('sha256') if isinstance(files.get(key), dict) else None
         if not want: raise SystemExit(f'media_sync: media.json records no sha256 for {key}: the narration cannot be fetched and told apart from an older cut')
-        f = video / 'voice' / n
-        if not (f.exists() and sha(f) == want):
-            p = hf_hub_download(m['repo_id'], m['folder'] + key, repo_type='dataset')
-            if sha(p) != want: raise SystemExit(f'media_sync: {key} on the hub is not the file media.json records')
-            f.parent.mkdir(parents=True, exist_ok=True); t = f.with_name(f.name + '.tmp'); shutil.copy(p, t); os.replace(t, f)
-        used.append(key); print(f'media_sync: voice/{n} = {key}')
+        used.append(key); put.append((n, key, want))
     cuts = {re.match(r'voice/(v\d+/)?', k)[1] for k in used if k.endswith('.wav')}
     if len(cuts) > 1: raise SystemExit(f'media_sync: the newest recorded files are of different cuts ({", ".join(used)}): record the whole narration of one version in media.json')
     for cut in cuts - {None}:      # cloudpics_review1:F2: the timing files here must be the ones recorded with that cut
@@ -112,6 +108,16 @@ def narration(video, names=('hook_mix.wav', 'body.wav')):
             want = (files.get(f'voice/{cut}final/{t}') or {}).get('sha256'); f = video / 'voice' / t
             if want and f.exists() and sha(f) != want:
                 raise SystemExit(f'media_sync: voice/{t} here is not the one recorded with voice/{cut}final: media.json lists another voice than the timing files are of')
+    got = []
+    for n, key, want in put:
+        f = video / 'voice' / n
+        if not (f.exists() and sha(f) == want):
+            p = hf_hub_download(m['repo_id'], m['folder'] + key, repo_type='dataset')
+            if sha(p) != want: raise SystemExit(f'media_sync: {key} on the hub is not the file media.json records')
+            got.append((p, f))
+    for p, f in got:
+        f.parent.mkdir(parents=True, exist_ok=True); t = f.with_name(f.name + '.tmp'); shutil.copy(p, t); os.replace(t, f)
+    for n, key, _ in put: print(f'media_sync: voice/{n} = {key}')
     return used
 
 

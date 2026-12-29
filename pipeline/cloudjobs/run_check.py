@@ -443,9 +443,10 @@ def run_listen(run, repo, spec, token, work, res=None):
     import listen_all
     todo = listen_all.plan(str(repo / video), str(out), spec.get('date'))
     net(run, 'listen models', [sys.executable, '-c', LISTEN_PRELOAD], 'media', env=dict(run.env, HF_TOKEN=token)); lap('models')
+    refused = {}      # listen_review1:L1: a refused sound may already be on the disk with the right sha256; its checks still do not run
     for sound in sorted({c['sound'] for c in todo if c['sha']}):
         try: net(run, f'sound: {sound}', ['python3', 'pipeline/imagery/media_sync.py', 'narration', video, sound], 'media', cwd=repo, env=dict(run.env, HF_TOKEN=token))
-        except RuntimeError as e: run.say(f'{sound}: {e}')
+        except RuntimeError as e: refused[sound] = f'voice/{sound} could not be fetched, or was refused: {e}'[:300]; run.say(refused[sound])
     lap('sound fetch')
     if run.mark: run.mark(); run.mark = None
     env = dict(run.env, HF_HUB_OFFLINE='1', OMP_NUM_THREADS=str(max(2, cpus() // LISTEN_SIDE)))
@@ -453,6 +454,7 @@ def run_listen(run, repo, spec, token, work, res=None):
         t0 = time.time(); rc, text, heard = None, '', None
         f = repo / video / 'voice' / c['sound']
         if c['why_not']: state, why = 'NOT RUN', c['why_not']
+        elif c['sound'] in refused: state, why = 'NOT RUN', refused[c['sound']]
         else:
             if f.is_file(): heard = hashlib.sha256(f.read_bytes()).hexdigest()
             if heard == c['sha']: rc, text = run.sh(c['cmd'], cwd=repo, env=env, limit=1500)
