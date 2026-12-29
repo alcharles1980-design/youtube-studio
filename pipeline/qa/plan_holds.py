@@ -54,9 +54,9 @@ def changes(spec, rows, hook_p):
     return sorted(ev), chap, end
 
 
-def holds(spec, rows, hook_p, hook_s=0.0):
-    """-> list of dict(level, t0, t1, span, into_chapter) in video time (hook_s added), worst first."""
-    ev, chap, end = changes(spec, rows, hook_p)
+def holds(spec, rows, hook_p, hook_s=0.0, found=None):
+    """-> list of dict(level, t0, t1, span, into_chapter) in video time (hook_s added), worst first. found: (changes, chapter breaks, end) already worked out."""
+    ev, chap, end = found or changes(spec, rows, hook_p)
     out = []
     for a, b in zip(ev, ev[1:] + [end]):
         if b > end - END_SKIP: continue
@@ -70,6 +70,10 @@ def holds(spec, rows, hook_p, hook_s=0.0):
 def from_folder(v):
     """-> (holds, note). note is None when the files are there; else why nothing was checked."""
     v = pathlib.Path(v)
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+    if scene_plan.has(v):
+        ev = scene_plan.events(v)
+        return ([], 'no narration times for visuals/SCENES.yaml yet') if ev[2] is None else (holds([], [], 0, 0.0, ev), None)
     if not (v / 'visuals/spec.py').exists() or not (v / 'voice/sentences.json').exists(): return [], 'no visuals/spec.py or voice/sentences.json yet'
     try: sp = runpy.run_path(str(v / 'visuals/spec.py'))
     except Exception as e: return [], f'visuals/spec.py does not load ({type(e).__name__}: {str(e)[:80]})'

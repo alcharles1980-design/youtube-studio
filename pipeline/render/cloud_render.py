@@ -343,26 +343,10 @@ def whole_setting(key, default, top=4 * 3600):
     return int(v)
 
 
-_CAP = re.compile(r'on this video, up to \$(\d+(?:\.\d+)?)')
-
-
 def video_cap(video, base):
-    """-> (the video's budget in $, where it comes from): ops/engine.json video_budget_usd, or a higher figure Albert approved: a TICKED box of the video's status.md that says
-    "... on this video, up to $X" with his words and date, and the same words and date marked yes in memory/APPROVALS.md, in a row that approve.row_problem holds for (as
-    spend_guard checks). The date may not be older than the video (the date its folder name starts with)."""
-    import approve, spend_guard
-    cap, why = base, 'ops/engine.json video_budget_usd'
-    f = pathlib.Path(video) / 'status.md'
-    name = pathlib.Path(video).name; rows = [r for r in approve.ledger_rows() if r['video'] == name and r['yn'] == 'yes'] if f.exists() else []
-    try: born = datetime.date.fromisoformat(name[:10])
-    except ValueError: rows = []      # no date to compare with: no higher figure
-    rows = [r for r in rows if (spend_guard._row_date(r['date']) or datetime.date.min) >= born and approve.row_problem(r) is None]
-    for line in (f.read_text().splitlines() if f.exists() else []):
-        m = _CAP.search(line)
-        if not (m and line.lstrip().startswith('- [x]') and float(m.group(1)) > cap): continue
-        if any(not w.group(4) and any(r['date'] == f'{w.group(1)} {w.group(2)} {w.group(3)}' and approve.norm(r['words']) == approve.norm(w.group(5)) and m.group(1) in _CAP.findall(r['box']) for r in rows) for w in approve.FORM.finditer(line)):
-            cap, why = float(m.group(1)), 'the approval recorded on status.md'
-    return cap, why
+    """-> (the video's budget in $, where it comes from): scripts/engine.py video_budget(), the ONE answer every money guard uses."""
+    import engine
+    return engine.video_budget(video, base)[:2]
 
 
 def video_guard(video, worst, spend_now=0.0):

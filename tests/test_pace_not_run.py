@@ -28,7 +28,7 @@ def test_render_video_does_not_pass_a_pace_check_that_did_not_run():
         def __init__(s, v): s.v = v
         def finished_pace(s, *x): return s.v, 'x'
     for answer, want in ((None, 3), (True, 1), (False, 0)):
-        g = dict(pace_probe=Probe(answer), work=pathlib.Path('/w'), hook_s=0.0, _end=None, rc=0); exec(textwrap.dedent(src[a:b]), g)
+        g = dict(pace_probe=Probe(answer), video=pathlib.Path('/v'), work=pathlib.Path('/w'), hook_s=0.0, _end=None, rc=0); exec(textwrap.dedent(src[a:b]), g)
         assert g['rc'] == want, f'finished_pace answered {answer}: render exit {g["rc"]}'
 
 

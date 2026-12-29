@@ -1,0 +1,209 @@
+{
+ "note": "v5 look sample, paragraphs 6-9, 27 Dec 2026. Images are not in git. p8a and p8c had small rocket fins painted out locally (fix.py).",
+ "model": "Z-Image-Turbo",
+ "play_order": [
+  "p6a_street",
+  "p6b_coast",
+  "p6e_musk_painting",
+  "p6c_engine",
+  "p6d_polish",
+  "p7a_vault",
+  "p7c_handshake",
+  "p7e_sec_building",
+  "p8a_launch",
+  "p8b_leak",
+  "p8c_pad",
+  "p9a_iss_nasa2006",
+  "p9b_clean_room",
+  "p9c_test_stand"
+ ],
+ "jobs": [
+  "spacexfiling-image-20261228T041437-e14603",
+  "spacexfiling-image-20261228T042739-b32c41",
+  "spacexfiling-image-20261228T043211-ad0e2f"
+ ],
+ "pictures": [
+  {
+   "name": "p6a_street",
+   "candidate": "s01_street_c1",
+   "seed": 7646451,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Wide ground-level view of a quiet Southern California industrial street in 2002 early morning, low red-brick and white warehouses with open roller doors, tall palm trees, deep blue sky, warm sunlight, an older pickup truck parked, no people. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "wide",
+    "place": "outside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "warm"
+   }
+  },
+  {
+   "name": "p6b_coast",
+   "candidate": "s05_coast_c2",
+   "seed": 5164822,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. High aerial view of the Los Angeles coast near El Segundo, turquoise Pacific, sand beach, a grid of flat industrial roofs, an airport runway far off, clear bright morning. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "wide",
+    "place": "outside",
+    "angle": "aerial",
+    "kind": "photo",
+    "tone": "cool"
+   }
+  },
+  {
+   "name": "p6e_musk_painting",
+   "candidate": "s02_musk_c1",
+   "seed": 12557598,
+   "prompt": "A realistic oil painting portrait, visibly a painting with confident brushstrokes and canvas texture, bright vivid colours, 16:9. Portrait of a very young Elon Musk in the year 2002, only 30 years old: youthful smooth slim face, no wrinkles, shorter flat dark brown hair with a slightly receding hairline, clean shaven, pale blue open-collar shirt, head and shoulders on the right third, loose teal and tangerine painted background. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "medium",
+    "place": "inside",
+    "angle": "ground",
+    "kind": "illustration",
+    "tone": "warm"
+   }
+  },
+  {
+   "name": "p6c_engine",
+   "candidate": "s03_engine_c2",
+   "seed": 5942933,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Wide interior of a bright mostly empty machine hall with skylights. In the middle, one single liquid-fuel rocket engine hangs upright in a yellow steel stand: a single bell-shaped nozzle pointing down at the bottom, a compact cluster of copper pipes, pumps and valves on top. Red tool chests, shafts of sunlight, no people. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "wide",
+    "place": "inside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "cool"
+   }
+  },
+  {
+   "name": "p6d_polish",
+   "candidate": "s04_polish_c1",
+   "seed": 6952809,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Close-up of one hand in a blue glove wiping the curved rim of a shining copper rocket engine nozzle with a white cloth, only one hand in the picture, warm side light, shallow focus. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "close",
+    "place": "inside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "warm"
+   }
+  },
+  {
+   "name": "p7a_vault",
+   "candidate": "s06_vault_c1",
+   "seed": 14673934,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Close view of a huge round bank vault door of polished brass and steel standing half open, gears and spokes, a shaft of golden light from inside, deep teal wall. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "close",
+    "place": "inside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "warm"
+   }
+  },
+  {
+   "name": "p7c_handshake",
+   "candidate": "s07_hands2_c3",
+   "seed": 11968192,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Close-up of a firm handshake between two adults, one in a navy jacket and one in a rolled-sleeve work shirt, in front of a huge open hangar door at golden hour, orange sky. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "medium",
+    "place": "outside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "warm"
+   }
+  },
+  {
+   "name": "p7e_sec_building",
+   "candidate": "s08_federal_c1",
+   "seed": 3695855,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Low wide view of a neoclassical stone federal building in Washington DC with tall columns, American flags, vivid blue sky, summer green trees, blank stone with no inscription. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "wide",
+    "place": "outside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "cool"
+   }
+  },
+  {
+   "name": "p8a_launch",
+   "candidate": "s13_smoke_c1",
+   "seed": 13648500,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Telephoto photograph at violet dusk across a Pacific lagoon: a thin plain white pencil-shaped rocket just lifting off, its entire lower third swallowed in a huge billowing orange-lit smoke cloud, only the smooth straight upper body and pointed nose visible, palm silhouettes. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "wide",
+    "place": "outside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "warm"
+   }
+  },
+  {
+   "name": "p8b_leak",
+   "candidate": "s14_leak_c1",
+   "seed": 10425940,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Macro close-up of a weathered aluminium fuel pipe fitting and nut on a rocket engine with salt corrosion, one bright drop of kerosene about to fall, teal and amber light. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "close",
+    "place": "inside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "cool"
+   }
+  },
+  {
+   "name": "p8c_pad",
+   "candidate": "s12_wall_c2",
+   "seed": 3587323,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Low ground-level telephoto photograph: the upper three quarters of a single thin plain white cylindrical rocket rising behind a high concrete blast wall that completely hides its bottom, one steel mast beside it, palm fronds in the foreground, deep blue tropical sky, noon. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "medium",
+    "place": "outside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "cool"
+   }
+  },
+  {
+   "name": "p9a_iss_nasa2006",
+   "candidate": "archive nasa_0700860",
+   "seed": null,
+   "prompt": null,
+   "shot": {
+    "framing": "wide",
+    "place": "outside",
+    "angle": "aerial",
+    "kind": "photo",
+    "tone": "cool"
+   }
+  },
+  {
+   "name": "p9b_clean_room",
+   "candidate": "s15_cargo_c2",
+   "seed": 8625963,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. Interior of a gleaming white spacecraft clean room, two technicians in white hooded suits and blue gloves strapping soft white cargo bags into a metal rack, vivid blue floor. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "medium",
+    "place": "inside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "cool"
+   }
+  },
+  {
+   "name": "p9c_test_stand",
+   "candidate": "s16_teststand_c1",
+   "seed": 6367097,
+   "prompt": "Ultra realistic documentary photograph, shot on a full-frame camera, natural detail and texture, bright vivid saturated colours, strong contrast, sharp, 16:9. A rocket engine test firing on a tall steel stand in Texas prairie at sunset, long bright flame into a flame trench, huge pink steam clouds, golden grass. No text, no lettering, no signs, no logos, no watermark.",
+   "shot": {
+    "framing": "wide",
+    "place": "outside",
+    "angle": "ground",
+    "kind": "photo",
+    "tone": "warm"
+   }
+  }
+ ]
+}

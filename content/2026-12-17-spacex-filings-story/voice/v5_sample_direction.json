@@ -1,0 +1,114 @@
+{
+ "9": {
+  "tone": "warm storyteller, the opening of a story",
+  "pace": 0.97,
+  "db": 0.0,
+  "A": [
+   0.6,
+   0.35
+  ],
+  "B": [
+   0.75,
+   0.3
+  ],
+  "text": "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+ },
+ "10": {
+  "tone": "curious, a secret about to come out",
+  "pace": 0.98,
+  "db": 0.0,
+  "A": [
+   0.75,
+   0.35
+  ],
+  "B": [
+   0.95,
+   0.28
+  ],
+  "text": "Before any NASA money, there was private money, some of it Musk's own."
+ },
+ "11": {
+  "tone": "brisk and factual",
+  "pace": 1.035,
+  "db": -0.8,
+  "A": [
+   0.5,
+   0.5
+  ],
+  "B": [
+   0.45,
+   0.55
+  ],
+  "text": "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public."
+ },
+ "12": {
+  "tone": "serious, the rocket that failed",
+  "pace": 0.96,
+  "db": -0.5,
+  "A": [
+   0.5,
+   0.4
+  ],
+  "B": [
+   0.55,
+   0.3
+  ],
+  "text": "Its first rocket was Falcon 1, the one that failed in March 2006."
+ },
+ "13": {
+  "tone": "grave and quiet",
+  "pace": 0.93,
+  "db": -2.0,
+  "A": [
+   0.4,
+   0.45
+  ],
+  "B": [
+   0.3,
+   0.4
+  ],
+  "text": "The FAA thought that first failure had been caused by a fuel leak."
+ },
+ "14": {
+  "tone": "energetic, the turn: NASA arrives",
+  "pace": 1.02,
+  "db": 1.5,
+  "A": [
+   0.8,
+   0.32
+  ],
+  "B": [
+   1.05,
+   0.28
+  ],
+  "text": "Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars."
+ },
+ "15": {
+  "tone": "explaining, warm and easy",
+  "pace": 1.02,
+  "db": -0.5,
+  "A": [
+   0.55,
+   0.45
+  ],
+  "B": [
+   0.65,
+   0.4
+  ],
+  "text": "This was meant to help SpaceX develop a commercial way of carrying cargo into orbit."
+ },
+ "16": {
+  "tone": "confident, the pay-off",
+  "pace": 0.97,
+  "db": 0.8,
+  "A": [
+   0.7,
+   0.35
+  ],
+  "B": [
+   0.9,
+   0.3
+  ],
+  "text": "From then on, NASA's money would help pay for SpaceX's next rockets."
+ }
+}

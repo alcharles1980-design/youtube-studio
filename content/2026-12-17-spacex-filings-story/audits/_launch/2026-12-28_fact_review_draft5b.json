@@ -1,0 +1,69 @@
+{
+  "kind": "fact",
+  "key": "fact_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "5b",
+  "round": 48,
+  "scored_rounds_before": 47,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_review_draft5b.md",
+  "prompt": "pipeline/qa/fact_review_prompt.md",
+  "agent": "fact-checker",
+  "log_agent": "fact-checker",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 559b1b4f4786",
+    "Claims sha: 7017f57cb31b",
+    "Revision: 251fa135",
+    "Claims blob: 8225346397d3b5daf6caf283292b272b332b0858",
+    "Spoken sha: 6f4ff72b8aca",
+    "Screen sha: 994e245f526d",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-28_fact_5b/content/2026-12-17-spacex-filings-story",
+  "script_sha": "559b1b4f4786",
+  "script_blob": "d01a601390a5bf20f14f39cec73933e3322dbf28",
+  "tools": {
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_ai_tells_fact_draft5b_round48.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_diff_fact_draft5b_round48.txt",
+    "contract_script": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_contract_check_fact_draft5b_round48.txt",
+    "facts_check": "content/2026-12-17-spacex-filings-story/audits/2026-12-28_facts_check_fact_draft5b_round48.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "251fa1352c63ef9899a1325035cce9fe2dab9812",
+  "precheck": "precheck script PASS at 43294e0c (2026-12-28 00:10 ET)",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_ai_tells_fact_draft5b_round48.txt": [
+      "??",
+      "63f588085a6eb802"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_contract_check_fact_draft5b_round48.txt": [
+      "??",
+      "1f36daa57625f0f6"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_fact_diff_fact_draft5b_round48.txt": [
+      "??",
+      "fa65b010ced41dc6"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-28_facts_check_fact_draft5b_round48.txt": [
+      "??",
+      "38a6a24588d7e05a"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/_launch/old_script_92c2e109f6.md": [
+      "??",
+      "f5277baf93622a11"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-28 00:10 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-28 00:14 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "b088d043750426795436a4193c2d9998ae5c922c92c1beac6f9d18debb03d536"
+}

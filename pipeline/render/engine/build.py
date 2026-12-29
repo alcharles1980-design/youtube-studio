@@ -12,6 +12,8 @@ video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).res
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'voice')); from hookcount import hook_count
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'qa')); import legacy_exceptions
 _spec = runpy.run_path(str(video / 'visuals/spec.py')); SPEC = _spec['SPEC']
+if _spec.get('BUILDER'):      # a video with its own page (spec.py BUILDER, a path inside the video folder) builds its body there
+    import subprocess; sys.exit(subprocess.call([sys.executable, str(video / _spec['BUILDER']), str(video), str(work)]))
 rows = json.load(open(video / 'voice/sentences.json'))
 # The hook count comes from the video's own files and must agree everywhere (review 05 #1): never a default of the pilot's 9.
 HOOK_P = hook_count(video, rows=rows)

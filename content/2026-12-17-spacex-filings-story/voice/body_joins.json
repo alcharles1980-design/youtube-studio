@@ -1,1108 +1,852 @@
 [
  {
   "sentence": 1,
-  "speech_s": 7.835,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 7.835
+  "boundary_t": 8.735,
+  "how": "raw takes joined"
  },
  {
   "sentence": 2,
-  "speech_s": 4.96,
-  "gap_after": 0.355,
-  "how": "own pause 0.355 s -> 0.355 s",
-  "boundary_t": 13.395
+  "boundary_t": 14.675,
+  "how": "raw takes joined"
  },
  {
   "sentence": 3,
-  "speech_s": 3.46,
-  "gap_after": 0.5,
-  "how": "own pause 0.6 s -> 0.500 s",
-  "boundary_t": 17.21
+  "boundary_t": 18.715,
+  "how": "raw takes joined"
  },
  {
   "sentence": 4,
-  "speech_s": 7.16,
-  "gap_after": 1.5,
-  "how": "passages joined, gap by meaning 1.5",
-  "boundary_t": 24.87
+  "boundary_t": 26.925,
+  "how": "raw takes joined"
  },
  {
   "sentence": 5,
-  "speech_s": 10.082,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 36.452
+  "boundary_t": 38.755,
+  "how": "raw takes joined"
  },
  {
   "sentence": 6,
-  "speech_s": 4.03,
-  "gap_after": 0.3,
-  "how": "own pause 0.13 s -> 0.300 s",
-  "boundary_t": 41.082
+  "boundary_t": 43.315,
+  "how": "raw takes joined"
  },
  {
   "sentence": 7,
-  "speech_s": 8.643,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 50.025
+  "boundary_t": 52.835,
+  "how": "raw takes joined"
  },
  {
   "sentence": 8,
-  "speech_s": 4.635,
-  "gap_after": 0.3,
-  "how": "own pause 0.13 s -> 0.300 s",
-  "boundary_t": 55.26
+  "boundary_t": 58.115,
+  "how": "raw takes joined"
  },
  {
   "sentence": 9,
-  "speech_s": 3.629,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 59.189
+  "boundary_t": 63.07,
+  "how": "raw takes joined"
  },
  {
   "sentence": 10,
-  "speech_s": 7.765,
-  "gap_after": 0.3,
-  "how": "own pause 0.285 s -> 0.300 s",
-  "boundary_t": 67.554
+  "boundary_t": 71.97,
+  "how": "raw takes joined"
  },
  {
   "sentence": 11,
-  "speech_s": 4.4,
-  "gap_after": 0.3,
-  "how": "own pause 0.3 s -> 0.300 s",
-  "boundary_t": 72.254
+  "boundary_t": 77.45,
+  "how": "raw takes joined"
  },
  {
   "sentence": 12,
-  "speech_s": 4.198,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 76.752
+  "boundary_t": 82.555,
+  "how": "raw takes joined"
  },
  {
   "sentence": 13,
-  "speech_s": 7.246,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 84.598
+  "boundary_t": 89.92,
+  "how": "raw takes joined"
  },
  {
   "sentence": 14,
-  "speech_s": 8.698,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 93.896
+  "boundary_t": 99.21,
+  "how": "raw takes joined"
  },
  {
   "sentence": 15,
-  "speech_s": 1.18,
-  "gap_after": 0.33,
-  "how": "own pause 0.33 s -> 0.330 s",
-  "boundary_t": 95.676
+  "boundary_t": 101.23,
+  "how": "raw takes joined"
  },
  {
   "sentence": 16,
-  "speech_s": 10.345,
-  "gap_after": 0.3,
-  "how": "own pause 0.26 s -> 0.300 s",
-  "boundary_t": 106.351
+  "boundary_t": 112.29,
+  "how": "raw takes joined"
  },
  {
   "sentence": 17,
-  "speech_s": 6.553,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 113.204
+  "boundary_t": 120.15,
+  "how": "raw takes joined"
  },
  {
   "sentence": 18,
-  "speech_s": 2.035,
-  "gap_after": 0.3,
-  "how": "own pause 0.295 s -> 0.300 s",
-  "boundary_t": 115.839
+  "boundary_t": 122.55,
+  "how": "raw takes joined"
  },
  {
   "sentence": 19,
-  "speech_s": 9.789,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 125.928
+  "boundary_t": 128.77,
+  "how": "raw takes joined"
  },
  {
   "sentence": 20,
-  "speech_s": 5.428,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 131.955
+  "boundary_t": 132.25,
+  "how": "raw takes joined"
  },
  {
   "sentence": 21,
-  "speech_s": 8.279,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 140.834
+  "boundary_t": 134.13,
+  "how": "raw takes joined"
  },
  {
   "sentence": 22,
-  "speech_s": 2.92,
-  "gap_after": 0.3,
-  "how": "own pause 0.19 s -> 0.300 s",
-  "boundary_t": 145.104
+  "boundary_t": 138.68,
+  "how": "raw takes joined"
  },
  {
   "sentence": 23,
-  "speech_s": 3.692,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 149.096
+  "boundary_t": 147.56,
+  "how": "raw takes joined"
  },
  {
   "sentence": 24,
-  "speech_s": 10.418,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 160.114
+  "boundary_t": 150.94,
+  "how": "raw takes joined"
  },
  {
   "sentence": 25,
-  "speech_s": 6.27,
-  "gap_after": 0.3,
-  "how": "own pause 0.2 s -> 0.300 s",
-  "boundary_t": 166.984
+  "boundary_t": 155.245,
+  "how": "raw takes joined"
  },
  {
   "sentence": 26,
-  "speech_s": 3.449,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 170.733
+  "boundary_t": 167.74,
+  "how": "raw takes joined"
  },
  {
   "sentence": 27,
-  "speech_s": 7.28,
-  "gap_after": 0.3,
-  "how": "own pause 0.295 s -> 0.300 s",
-  "boundary_t": 178.613
+  "boundary_t": 174.72,
+  "how": "raw takes joined"
  },
  {
   "sentence": 28,
-  "speech_s": 7.193,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 186.106
+  "boundary_t": 178.18,
+  "how": "raw takes joined"
  },
  {
   "sentence": 29,
-  "speech_s": 6.801,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 193.507
+  "boundary_t": 185.42,
+  "how": "raw takes joined"
  },
  {
   "sentence": 30,
-  "speech_s": 7.965,
-  "gap_after": 0.3,
-  "how": "own pause 0.125 s -> 0.300 s",
-  "boundary_t": 202.072
+  "boundary_t": 193.05,
+  "how": "raw takes joined"
  },
  {
   "sentence": 31,
-  "speech_s": 3.844,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 206.216
+  "boundary_t": 198.63,
+  "how": "raw takes joined"
  },
  {
   "sentence": 32,
-  "speech_s": 3.31,
-  "gap_after": 0.3,
-  "how": "own pause 0.19 s -> 0.300 s",
-  "boundary_t": 210.876
+  "boundary_t": 203.22,
+  "how": "raw takes joined"
  },
  {
   "sentence": 33,
-  "speech_s": 7.265,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 218.441
+  "boundary_t": 206.06,
+  "how": "raw takes joined"
  },
  {
   "sentence": 34,
-  "speech_s": 8.533,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 227.574
+  "boundary_t": 214.28,
+  "how": "raw takes joined"
  },
  {
   "sentence": 35,
-  "speech_s": 8.0,
-  "gap_after": 0.3,
-  "how": "own pause 0.275 s -> 0.300 s",
-  "boundary_t": 236.174
+  "boundary_t": 219.385,
+  "how": "raw takes joined"
  },
  {
   "sentence": 36,
-  "speech_s": 8.11,
-  "gap_after": 0.3,
-  "how": "own pause 0.275 s -> 0.300 s",
-  "boundary_t": 244.584
+  "boundary_t": 223.065,
+  "how": "raw takes joined"
  },
  {
   "sentence": 37,
-  "speech_s": 4.218,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 249.102
+  "boundary_t": 230.43,
+  "how": "raw takes joined"
  },
  {
   "sentence": 38,
-  "speech_s": 11.425,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 261.127
+  "boundary_t": 233.59,
+  "how": "raw takes joined"
  },
  {
   "sentence": 39,
-  "speech_s": 7.41,
-  "gap_after": 0.3,
-  "how": "own pause 0.165 s -> 0.300 s",
-  "boundary_t": 269.137
+  "boundary_t": 240.225,
+  "how": "raw takes joined"
  },
  {
   "sentence": 40,
-  "speech_s": 4.93,
-  "gap_after": 0.34,
-  "how": "own pause 0.34 s -> 0.340 s",
-  "boundary_t": 274.367
+  "boundary_t": 243.325,
+  "how": "raw takes joined"
  },
  {
   "sentence": 41,
-  "speech_s": 2.846,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 277.553
+  "boundary_t": 248.105,
+  "how": "raw takes joined"
  },
  {
   "sentence": 42,
-  "speech_s": 5.093,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 283.246
+  "boundary_t": 257.545,
+  "how": "raw takes joined"
  },
  {
   "sentence": 43,
-  "speech_s": 3.96,
-  "gap_after": 0.34,
-  "how": "own pause 0.34 s -> 0.340 s",
-  "boundary_t": 287.806
+  "boundary_t": 261.905,
+  "how": "raw takes joined"
  },
  {
   "sentence": 44,
-  "speech_s": 9.63,
-  "gap_after": 0.3,
-  "how": "own pause 0.215 s -> 0.300 s",
-  "boundary_t": 297.776
+  "boundary_t": 272.185,
+  "how": "raw takes joined"
  },
  {
   "sentence": 45,
-  "speech_s": 3.99,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 302.067
+  "boundary_t": 278.425,
+  "how": "raw takes joined"
  },
  {
   "sentence": 46,
-  "speech_s": 7.205,
-  "gap_after": 0.3,
-  "how": "own pause 0.08 s -> 0.300 s",
-  "boundary_t": 309.872
+  "boundary_t": 283.465,
+  "how": "raw takes joined"
  },
  {
   "sentence": 47,
-  "speech_s": 2.941,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 313.112
+  "boundary_t": 286.425,
+  "how": "raw takes joined"
  },
  {
   "sentence": 48,
-  "speech_s": 8.25,
-  "gap_after": 0.3,
-  "how": "own pause 0.155 s -> 0.300 s",
-  "boundary_t": 322.712
+  "boundary_t": 292.33,
+  "how": "raw takes joined"
  },
  {
   "sentence": 49,
-  "speech_s": 1.819,
-  "gap_after": 0.75,
-  "how": "passages joined, gap by meaning 0.75",
-  "boundary_t": 324.832
+  "boundary_t": 298.43,
+  "how": "raw takes joined"
  },
  {
   "sentence": 50,
-  "speech_s": 8.939,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 334.521
+  "boundary_t": 300.11,
+  "how": "raw takes joined"
  },
  {
   "sentence": 51,
-  "speech_s": 8.435,
-  "gap_after": 0.3,
-  "how": "own pause 0.25 s -> 0.300 s",
-  "boundary_t": 343.556
+  "boundary_t": 308.09,
+  "how": "raw takes joined"
  },
  {
   "sentence": 52,
-  "speech_s": 3.839,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 347.695
+  "boundary_t": 312.395,
+  "how": "raw takes joined"
  },
  {
   "sentence": 53,
-  "speech_s": 8.125,
-  "gap_after": 0.3,
-  "how": "own pause 0.165 s -> 0.300 s",
-  "boundary_t": 356.42
+  "boundary_t": 316.175,
+  "how": "raw takes joined"
  },
  {
   "sentence": 54,
-  "speech_s": 5.5,
-  "gap_after": 0.5,
-  "how": "own pause 0.515 s -> 0.500 s",
-  "boundary_t": 362.22
+  "boundary_t": 323.755,
+  "how": "raw takes joined"
  },
  {
   "sentence": 55,
-  "speech_s": 2.647,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 365.367
+  "boundary_t": 328.245,
+  "how": "raw takes joined"
  },
  {
   "sentence": 56,
-  "speech_s": 2.67,
-  "gap_after": 0.47,
-  "how": "own pause 0.47 s -> 0.470 s",
-  "boundary_t": 368.637
+  "boundary_t": 337.205,
+  "how": "raw takes joined"
  },
  {
   "sentence": 57,
-  "speech_s": 7.945,
-  "gap_after": 0.3,
-  "how": "own pause 0.2 s -> 0.300 s",
-  "boundary_t": 377.052
+  "boundary_t": 340.47,
+  "how": "raw takes joined"
  },
  {
   "sentence": 58,
-  "speech_s": 6.68,
-  "gap_after": 0.375,
-  "how": "own pause 0.375 s -> 0.375 s",
-  "boundary_t": 384.032
+  "boundary_t": 350.13,
+  "how": "raw takes joined"
  },
  {
   "sentence": 59,
-  "speech_s": 4.203,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 388.61
+  "boundary_t": 357.89,
+  "how": "raw takes joined"
  },
  {
   "sentence": 60,
-  "speech_s": 8.225,
-  "gap_after": 0.355,
-  "how": "own pause 0.355 s -> 0.355 s",
-  "boundary_t": 397.435
+  "boundary_t": 361.995,
+  "how": "raw takes joined"
  },
  {
   "sentence": 61,
-  "speech_s": 8.3,
-  "gap_after": 0.3,
-  "how": "own pause 0.1 s -> 0.300 s",
-  "boundary_t": 406.09
+  "boundary_t": 369.995,
+  "how": "raw takes joined"
  },
  {
   "sentence": 62,
-  "speech_s": 7.427,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 413.817
+  "boundary_t": 372.435,
+  "how": "raw takes joined"
  },
  {
   "sentence": 63,
-  "speech_s": 3.42,
-  "gap_after": 0.44,
-  "how": "own pause 0.44 s -> 0.440 s",
-  "boundary_t": 417.837
+  "boundary_t": 376.355,
+  "how": "raw takes joined"
  },
  {
   "sentence": 64,
-  "speech_s": 3.99,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 422.268
+  "boundary_t": 385.175,
+  "how": "raw takes joined"
  },
  {
   "sentence": 65,
-  "speech_s": 8.16,
-  "gap_after": 0.445,
-  "how": "own pause 0.445 s -> 0.445 s",
-  "boundary_t": 431.778
+  "boundary_t": 387.795,
+  "how": "raw takes joined"
  },
  {
   "sentence": 66,
-  "speech_s": 5.61,
-  "gap_after": 0.305,
-  "how": "own pause 0.305 s -> 0.305 s",
-  "boundary_t": 437.833
+  "boundary_t": 390.895,
+  "how": "raw takes joined"
  },
  {
   "sentence": 67,
-  "speech_s": 4.661,
-  "gap_after": 0.3,
-  "how": "passages joined, gap by meaning 0.3",
-  "boundary_t": 442.799
+  "boundary_t": 397.455,
+  "how": "raw takes joined"
  },
  {
   "sentence": 68,
-  "speech_s": 10.185,
-  "gap_after": 0.405,
-  "how": "own pause 0.405 s -> 0.405 s",
-  "boundary_t": 453.284
+  "boundary_t": 402.435,
+  "how": "raw takes joined"
  },
  {
   "sentence": 69,
-  "speech_s": 2.995,
-  "gap_after": 0.3,
-  "how": "own pause 0.195 s -> 0.300 s",
-  "boundary_t": 456.684
+  "boundary_t": 405.325,
+  "how": "raw takes joined"
  },
  {
   "sentence": 70,
-  "speech_s": 5.69,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 462.674
+  "boundary_t": 410.745,
+  "how": "raw takes joined"
  },
  {
   "sentence": 71,
-  "speech_s": 1.465,
-  "gap_after": 0.345,
-  "how": "own pause 0.345 s -> 0.345 s",
-  "boundary_t": 464.739
+  "boundary_t": 419.065,
+  "how": "raw takes joined"
  },
  {
   "sentence": 72,
-  "speech_s": 6.345,
-  "gap_after": 0.3,
-  "how": "own pause 0.27 s -> 0.300 s",
-  "boundary_t": 471.429
+  "boundary_t": 423.925,
+  "how": "raw takes joined"
  },
  {
   "sentence": 73,
-  "speech_s": 6.519,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 478.248
+  "boundary_t": 426.985,
+  "how": "raw takes joined"
  },
  {
   "sentence": 74,
-  "speech_s": 3.33,
-  "gap_after": 0.3,
-  "how": "own pause 0.125 s -> 0.300 s",
-  "boundary_t": 482.178
+  "boundary_t": 431.73,
+  "how": "raw takes joined"
  },
  {
   "sentence": 75,
-  "speech_s": 5.25,
-  "gap_after": 0.3,
-  "how": "own pause 0.18 s -> 0.300 s",
-  "boundary_t": 487.728
+  "boundary_t": 437.79,
+  "how": "raw takes joined"
  },
  {
   "sentence": 76,
-  "speech_s": 5.685,
-  "gap_after": 0.385,
-  "how": "own pause 0.385 s -> 0.385 s",
-  "boundary_t": 493.713
+  "boundary_t": 445.45,
+  "how": "raw takes joined"
  },
  {
   "sentence": 77,
-  "speech_s": 6.725,
-  "gap_after": 0.3,
-  "how": "own pause 0.095 s -> 0.300 s",
-  "boundary_t": 500.823
+  "boundary_t": 449.27,
+  "how": "raw takes joined"
  },
  {
   "sentence": 78,
-  "speech_s": 4.33,
-  "gap_after": 0.3,
-  "how": "own pause 0.265 s -> 0.300 s",
-  "boundary_t": 505.453
+  "boundary_t": 458.07,
+  "how": "raw takes joined"
  },
  {
   "sentence": 79,
-  "speech_s": 4.442,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 510.196
+  "boundary_t": 460.05,
+  "how": "raw takes joined"
  },
  {
   "sentence": 80,
-  "speech_s": 7.095,
-  "gap_after": 0.375,
-  "how": "own pause 0.375 s -> 0.375 s",
-  "boundary_t": 517.891
+  "boundary_t": 462.535,
+  "how": "raw takes joined"
  },
  {
   "sentence": 81,
-  "speech_s": 9.83,
-  "gap_after": 0.3,
-  "how": "own pause 0.095 s -> 0.300 s",
-  "boundary_t": 528.096
+  "boundary_t": 464.675,
+  "how": "raw takes joined"
  },
  {
   "sentence": 82,
-  "speech_s": 4.051,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 532.446
+  "boundary_t": 470.635,
+  "how": "raw takes joined"
  },
  {
   "sentence": 83,
-  "speech_s": 4.795,
-  "gap_after": 0.345,
-  "how": "own pause 0.345 s -> 0.345 s",
-  "boundary_t": 537.841
+  "boundary_t": 473.51,
+  "how": "raw takes joined"
  },
  {
   "sentence": 84,
-  "speech_s": 8.645,
-  "gap_after": 0.3,
-  "how": "own pause 0.265 s -> 0.300 s",
-  "boundary_t": 546.831
+  "boundary_t": 476.09,
+  "how": "raw takes joined"
  },
  {
   "sentence": 85,
-  "speech_s": 2.115,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 549.246
+  "boundary_t": 481.79,
+  "how": "raw takes joined"
  },
  {
   "sentence": 86,
-  "speech_s": 7.235,
-  "gap_after": 0.305,
-  "how": "own pause 0.305 s -> 0.305 s",
-  "boundary_t": 557.081
+  "boundary_t": 483.51,
+  "how": "raw takes joined"
  },
  {
   "sentence": 87,
-  "speech_s": 5.385,
-  "gap_after": 0.3,
-  "how": "own pause 0.14 s -> 0.300 s",
-  "boundary_t": 562.771
+  "boundary_t": 488.67,
+  "how": "raw takes joined"
  },
  {
   "sentence": 88,
-  "speech_s": 5.02,
-  "gap_after": 0.3,
-  "how": "own pause 0.0 s -> 0.300 s",
-  "boundary_t": 568.091
+  "boundary_t": 493.45,
+  "how": "raw takes joined"
  },
  {
   "sentence": 89,
-  "speech_s": 4.415,
-  "gap_after": 0.39,
-  "how": "own pause 0.39 s -> 0.390 s",
-  "boundary_t": 572.806
+  "boundary_t": 500.0,
+  "how": "raw takes joined"
  },
  {
   "sentence": 90,
-  "speech_s": 3.241,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 576.437
+  "boundary_t": 503.8,
+  "how": "raw takes joined"
  },
  {
   "sentence": 91,
-  "speech_s": 2.45,
-  "gap_after": 0.3,
-  "how": "own pause 0.13 s -> 0.300 s",
-  "boundary_t": 579.487
+  "boundary_t": 511.21,
+  "how": "raw takes joined"
  },
  {
   "sentence": 92,
-  "speech_s": 5.525,
-  "gap_after": 0.345,
-  "how": "own pause 0.345 s -> 0.345 s",
-  "boundary_t": 585.312
+  "boundary_t": 522.33,
+  "how": "raw takes joined"
  },
  {
   "sentence": 93,
-  "speech_s": 3.379,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 589.036
+  "boundary_t": 525.745,
+  "how": "raw takes joined"
  },
  {
   "sentence": 94,
-  "speech_s": 3.38,
-  "gap_after": 0.3,
-  "how": "own pause 0.175 s -> 0.300 s",
-  "boundary_t": 593.016
+  "boundary_t": 530.645,
+  "how": "raw takes joined"
  },
  {
   "sentence": 95,
-  "speech_s": 7.195,
-  "gap_after": 0.3,
-  "how": "own pause 0.205 s -> 0.300 s",
-  "boundary_t": 600.511
+  "boundary_t": 538.345,
+  "how": "raw takes joined"
  },
  {
   "sentence": 96,
-  "speech_s": 6.635,
-  "gap_after": 0.3,
-  "how": "own pause 0.12 s -> 0.300 s",
-  "boundary_t": 607.446
+  "boundary_t": 543.865,
+  "how": "raw takes joined"
  },
  {
   "sentence": 97,
-  "speech_s": 4.561,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 612.306
+  "boundary_t": 545.825,
+  "how": "raw takes joined"
  },
  {
   "sentence": 98,
-  "speech_s": 2.735,
-  "gap_after": 0.3,
-  "how": "own pause 0.3 s -> 0.300 s",
-  "boundary_t": 616.391
+  "boundary_t": 552.27,
+  "how": "raw takes joined"
  },
  {
   "sentence": 99,
-  "speech_s": 11.04,
-  "gap_after": 0.3,
-  "how": "own pause 0.22 s -> 0.300 s",
-  "boundary_t": 627.731
+  "boundary_t": 558.87,
+  "how": "raw takes joined"
  },
  {
   "sentence": 100,
-  "speech_s": 5.394,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 633.426
+  "boundary_t": 564.13,
+  "how": "raw takes joined"
  },
  {
   "sentence": 101,
-  "speech_s": 4.34,
-  "gap_after": 0.3,
-  "how": "own pause 0.17 s -> 0.300 s",
-  "boundary_t": 638.366
+  "boundary_t": 566.63,
+  "how": "raw takes joined"
  },
  {
   "sentence": 102,
-  "speech_s": 6.215,
-  "gap_after": 0.3,
-  "how": "own pause 0.13 s -> 0.300 s",
-  "boundary_t": 644.881
+  "boundary_t": 573.175,
+  "how": "raw takes joined"
  },
  {
   "sentence": 103,
-  "speech_s": 7.38,
-  "gap_after": 0.3,
-  "how": "own pause 0.225 s -> 0.300 s",
-  "boundary_t": 652.561
+  "boundary_t": 576.795,
+  "how": "raw takes joined"
  },
  {
   "sentence": 104,
-  "speech_s": 4.955,
-  "gap_after": 0.3,
-  "how": "own pause 0.265 s -> 0.300 s",
-  "boundary_t": 657.816
+  "boundary_t": 583.315,
+  "how": "raw takes joined"
  },
  {
   "sentence": 105,
-  "speech_s": 2.62,
-  "gap_after": 0.3,
-  "how": "own pause 0.11 s -> 0.300 s",
-  "boundary_t": 660.736
+  "boundary_t": 588.28,
+  "how": "raw takes joined"
  },
  {
   "sentence": 106,
-  "speech_s": 4.999,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 666.034
+  "boundary_t": 591.14,
+  "how": "raw takes joined"
  },
  {
   "sentence": 107,
-  "speech_s": 5.845,
-  "gap_after": 0.44,
-  "how": "own pause 0.44 s -> 0.440 s",
-  "boundary_t": 672.479
+  "boundary_t": 592.88,
+  "how": "raw takes joined"
  },
  {
   "sentence": 108,
-  "speech_s": 7.0,
-  "gap_after": 0.31,
-  "how": "own pause 0.31 s -> 0.310 s",
-  "boundary_t": 679.919
+  "boundary_t": 601.46,
+  "how": "raw takes joined"
  },
  {
   "sentence": 109,
-  "speech_s": 4.02,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 684.249
+  "boundary_t": 604.105,
+  "how": "raw takes joined"
  },
  {
   "sentence": 110,
-  "speech_s": 8.765,
-  "gap_after": 0.34,
-  "how": "own pause 0.34 s -> 0.340 s",
-  "boundary_t": 693.614
+  "boundary_t": 606.45,
+  "how": "raw takes joined"
  },
  {
   "sentence": 111,
-  "speech_s": 5.445,
-  "gap_after": 0.3,
-  "how": "own pause 0.24 s -> 0.300 s",
-  "boundary_t": 699.399
+  "boundary_t": 610.53,
+  "how": "raw takes joined"
  },
  {
   "sentence": 112,
-  "speech_s": 5.188,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 704.887
+  "boundary_t": 615.25,
+  "how": "raw takes joined"
  },
  {
   "sentence": 113,
-  "speech_s": 5.04,
-  "gap_after": 0.3,
-  "how": "own pause 0.235 s -> 0.300 s",
-  "boundary_t": 710.527
+  "boundary_t": 620.09,
+  "how": "raw takes joined"
  },
  {
   "sentence": 114,
-  "speech_s": 8.41,
-  "gap_after": 0.325,
-  "how": "own pause 0.325 s -> 0.325 s",
-  "boundary_t": 719.237
+  "boundary_t": 627.63,
+  "how": "raw takes joined"
  },
  {
   "sentence": 115,
-  "speech_s": 3.115,
-  "gap_after": 0.3,
-  "how": "own pause 0.29 s -> 0.300 s",
-  "boundary_t": 722.677
+  "boundary_t": 631.405,
+  "how": "raw takes joined"
  },
  {
   "sentence": 116,
-  "speech_s": 10.025,
-  "gap_after": 0.3,
-  "how": "own pause 0.255 s -> 0.300 s",
-  "boundary_t": 733.002
+  "boundary_t": 633.465,
+  "how": "raw takes joined"
  },
  {
   "sentence": 117,
-  "speech_s": 3.125,
-  "gap_after": 0.3,
-  "how": "own pause 0.15 s -> 0.300 s",
-  "boundary_t": 736.427
+  "boundary_t": 640.505,
+  "how": "raw takes joined"
  },
  {
   "sentence": 118,
-  "speech_s": 5.922,
-  "gap_after": 0.3,
-  "how": "passages joined, gap by meaning 0.3",
-  "boundary_t": 742.648
+  "boundary_t": 644.545,
+  "how": "raw takes joined"
  },
  {
   "sentence": 119,
-  "speech_s": 4.905,
-  "gap_after": 0.3,
-  "how": "own pause 0.245 s -> 0.300 s",
-  "boundary_t": 747.853
+  "boundary_t": 647.245,
+  "how": "raw takes joined"
  },
  {
   "sentence": 120,
-  "speech_s": 8.24,
-  "gap_after": 0.3,
-  "how": "own pause 0.28 s -> 0.300 s",
-  "boundary_t": 756.393
+  "boundary_t": 654.425,
+  "how": "raw takes joined"
  },
  {
   "sentence": 121,
-  "speech_s": 4.17,
-  "gap_after": 0.3,
-  "how": "own pause 0.13 s -> 0.300 s",
-  "boundary_t": 760.863
+  "boundary_t": 659.965,
+  "how": "raw takes joined"
  },
  {
   "sentence": 122,
-  "speech_s": 6.12,
-  "gap_after": 0.3,
-  "how": "own pause 0.07 s -> 0.300 s",
-  "boundary_t": 767.283
+  "boundary_t": 662.645,
+  "how": "raw takes joined"
  },
  {
   "sentence": 123,
-  "speech_s": 5.121,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 772.704
+  "boundary_t": 666.865,
+  "how": "raw takes joined"
  },
  {
   "sentence": 124,
-  "speech_s": 2.325,
-  "gap_after": 0.3,
-  "how": "own pause 0.24 s -> 0.300 s",
-  "boundary_t": 776.379
+  "boundary_t": 673.82,
+  "how": "raw takes joined"
  },
  {
   "sentence": 125,
-  "speech_s": 4.275,
-  "gap_after": 0.3,
-  "how": "own pause 0.1 s -> 0.300 s",
-  "boundary_t": 780.954
+  "boundary_t": 683.22,
+  "how": "raw takes joined"
  },
  {
   "sentence": 126,
-  "speech_s": 6.455,
-  "gap_after": 0.3,
-  "how": "own pause 0.105 s -> 0.300 s",
-  "boundary_t": 787.709
+  "boundary_t": 687.98,
+  "how": "raw takes joined"
  },
  {
   "sentence": 127,
-  "speech_s": 6.375,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 794.385
+  "boundary_t": 689.905,
+  "how": "raw takes joined"
  },
  {
   "sentence": 128,
-  "speech_s": 2.125,
-  "gap_after": 0.42,
-  "how": "own pause 0.42 s -> 0.420 s",
-  "boundary_t": 797.11
+  "boundary_t": 698.185,
+  "how": "raw takes joined"
  },
  {
   "sentence": 129,
-  "speech_s": 7.535,
-  "gap_after": 0.3,
-  "how": "own pause 0.19 s -> 0.300 s",
-  "boundary_t": 805.065
+  "boundary_t": 705.125,
+  "how": "raw takes joined"
  },
  {
   "sentence": 130,
-  "speech_s": 4.624,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 809.988
+  "boundary_t": 707.705,
+  "how": "raw takes joined"
  },
  {
   "sentence": 131,
-  "speech_s": 10.675,
-  "gap_after": 0.315,
-  "how": "own pause 0.315 s -> 0.315 s",
-  "boundary_t": 821.263
+  "boundary_t": 715.72,
+  "how": "raw takes joined"
  },
  {
   "sentence": 132,
-  "speech_s": 3.747,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 825.325
+  "boundary_t": 718.44,
+  "how": "raw takes joined"
  },
  {
   "sentence": 133,
-  "speech_s": 2.915,
-  "gap_after": 0.3,
-  "how": "own pause 0.16 s -> 0.300 s",
-  "boundary_t": 828.84
+  "boundary_t": 722.68,
+  "how": "raw takes joined"
  },
  {
   "sentence": 134,
-  "speech_s": 7.64,
-  "gap_after": 0.3,
-  "how": "own pause 0.21 s -> 0.300 s",
-  "boundary_t": 836.78
+  "boundary_t": 729.485,
+  "how": "raw takes joined"
  },
  {
   "sentence": 135,
-  "speech_s": 5.855,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 842.935
+  "boundary_t": 734.12,
+  "how": "raw takes joined"
  },
  {
   "sentence": 136,
-  "speech_s": 9.525,
-  "gap_after": 0.3,
-  "how": "own pause 0.0 s -> 0.300 s",
-  "boundary_t": 853.06
+  "boundary_t": 737.0,
+  "how": "raw takes joined"
  },
  {
   "sentence": 137,
-  "speech_s": 2.944,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 856.305
+  "boundary_t": 743.94,
+  "how": "raw takes joined"
  },
  {
   "sentence": 138,
-  "speech_s": 7.67,
-  "gap_after": 0.3,
-  "how": "own pause 0.2 s -> 0.300 s",
-  "boundary_t": 864.575
+  "boundary_t": 747.225,
+  "how": "raw takes joined"
  },
  {
   "sentence": 139,
-  "speech_s": 3.099,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 867.974
+  "boundary_t": 752.69,
+  "how": "raw takes joined"
  },
  {
   "sentence": 140,
-  "speech_s": 2.01,
-  "gap_after": 0.3,
-  "how": "own pause 0.18 s -> 0.300 s",
-  "boundary_t": 870.584
+  "boundary_t": 755.15,
+  "how": "raw takes joined"
  },
  {
   "sentence": 141,
-  "speech_s": 6.45,
-  "gap_after": 0.3,
-  "how": "own pause 0.245 s -> 0.300 s",
-  "boundary_t": 877.334
+  "boundary_t": 762.35,
+  "how": "raw takes joined"
  },
  {
   "sentence": 142,
-  "speech_s": 5.113,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 882.747
+  "boundary_t": 765.905,
+  "how": "raw takes joined"
  },
  {
   "sentence": 143,
-  "speech_s": 2.04,
-  "gap_after": 0.3,
-  "how": "own pause 0.24 s -> 0.300 s",
-  "boundary_t": 886.137
+  "boundary_t": 768.385,
+  "how": "raw takes joined"
  },
  {
   "sentence": 144,
-  "speech_s": 7.075,
-  "gap_after": 0.3,
-  "how": "own pause 0.11 s -> 0.300 s",
-  "boundary_t": 893.512
+  "boundary_t": 774.325,
+  "how": "raw takes joined"
  },
  {
   "sentence": 145,
-  "speech_s": 2.915,
-  "gap_after": 0.3,
-  "how": "own pause 0.3 s -> 0.300 s",
-  "boundary_t": 896.727
+  "boundary_t": 780.065,
+  "how": "raw takes joined"
  },
  {
   "sentence": 146,
-  "speech_s": 7.285,
-  "gap_after": 0.3,
-  "how": "own pause 0.215 s -> 0.300 s",
-  "boundary_t": 904.312
+  "boundary_t": 786.205,
+  "how": "raw takes joined"
  },
  {
   "sentence": 147,
-  "speech_s": 4.19,
-  "gap_after": 0.3,
-  "how": "own pause 0.225 s -> 0.300 s",
-  "boundary_t": 908.802
+  "boundary_t": 793.69,
+  "how": "raw takes joined"
  },
  {
   "sentence": 148,
-  "speech_s": 8.172,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 917.274
+  "boundary_t": 795.59,
+  "how": "raw takes joined"
  },
  {
   "sentence": 149,
-  "speech_s": 2.375,
-  "gap_after": 0.355,
-  "how": "own pause 0.355 s -> 0.355 s",
-  "boundary_t": 920.249
+  "boundary_t": 803.77,
+  "how": "raw takes joined"
  },
  {
   "sentence": 150,
-  "speech_s": 5.932,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 926.536
+  "boundary_t": 806.35,
+  "how": "raw takes joined"
  },
  {
   "sentence": 151,
-  "speech_s": 8.58,
-  "gap_after": 0.3,
-  "how": "own pause 0.215 s -> 0.300 s",
-  "boundary_t": 935.716
+  "boundary_t": 808.67,
+  "how": "raw takes joined"
  },
  {
   "sentence": 152,
-  "speech_s": 2.408,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 938.424
+  "boundary_t": 810.31,
+  "how": "raw takes joined"
  },
  {
   "sentence": 153,
-  "speech_s": 9.05,
-  "gap_after": 0.3,
-  "how": "own pause 0.235 s -> 0.300 s",
-  "boundary_t": 948.074
+  "boundary_t": 815.755,
+  "how": "raw takes joined"
  },
  {
   "sentence": 154,
-  "speech_s": 3.855,
-  "gap_after": 0.3,
-  "how": "own pause 0.15 s -> 0.300 s",
-  "boundary_t": 952.229
+  "boundary_t": 817.875,
+  "how": "raw takes joined"
  },
  {
   "sentence": 155,
-  "speech_s": 2.79,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 955.319
+  "boundary_t": 820.595,
+  "how": "raw takes joined"
  },
  {
   "sentence": 156,
-  "speech_s": 5.37,
-  "gap_after": 0.3,
-  "how": "own pause 0.085 s -> 0.300 s",
-  "boundary_t": 962.039
+  "boundary_t": 825.955,
+  "how": "raw takes joined"
  },
  {
   "sentence": 157,
-  "speech_s": 3.175,
-  "gap_after": 0.3,
-  "how": "own pause 0.085 s -> 0.300 s",
-  "boundary_t": 965.514
+  "boundary_t": 829.415,
+  "how": "raw takes joined"
  },
  {
   "sentence": 158,
-  "speech_s": 2.585,
-  "gap_after": 0.75,
-  "how": "end",
-  "boundary_t": 968.4
+  "boundary_t": 835.075,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 159,
+  "boundary_t": 842.275,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 160,
+  "boundary_t": 846.695,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 161,
+  "boundary_t": 849.575,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 162,
+  "boundary_t": 855.985,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 163,
+  "boundary_t": 864.145,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 164,
+  "boundary_t": 869.835,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 165,
+  "boundary_t": 877.675,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 166,
+  "boundary_t": 881.655,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 167,
+  "boundary_t": 885.41,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 168,
+  "boundary_t": 891.43,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 169,
+  "boundary_t": 895.29,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 170,
+  "boundary_t": 898.15,
+  "how": "raw takes joined"
  }
 ]

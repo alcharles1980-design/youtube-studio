@@ -57,7 +57,7 @@ def test_scope_dates_and_spacex_version(tmp_path):
     (sp / 'visuals').mkdir(); (sp / 'visuals/imagery.json').write_text(json.dumps({'version': 'v4'})); assert not ip.r19_video(sp)
     (sp / 'visuals/imagery.json').write_text(json.dumps({'version': 'v5'})); assert ip.r19_video(sp) and ip.r18_video(sp)
     o = mk('2026-12-18-optin'); (o / 'status.md').write_text('R19: strict\n'); assert ip.r19_video(o)
-    assert not ip.r19_video(ROOT / 'content/2026-12-17-spacex-filings-story')                   # the SpaceX v4 content in this repo
+    assert ip.r19_video(ROOT / 'content/2026-12-17-spacex-filings-story')                       # the SpaceX content in this repo records version v5: strict
 
 if __name__ == "__main__":
     # check_repo runs test files as scripts: run every test_ function, giving tmp_path a fresh folder (20 Dec 2026).

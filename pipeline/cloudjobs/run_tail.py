@@ -38,7 +38,7 @@ def put(f, name):
     retry(name, lambda: api.upload_file(path_or_fileobj=str(f), path_in_repo=f'tail/{KEY}/{name}', repo_id=REPO, repo_type='dataset'))
 
 
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'numpy', 'pillow', 'huggingface_hub'], check=True, stdout=subprocess.DEVNULL)
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'numpy', 'pillow', 'pyyaml', 'huggingface_hub'], check=True, stdout=subprocess.DEVNULL)
 from huggingface_hub import HfApi, hf_hub_download
 api = HfApi()
 spec = json.load(open(retry('spec', lambda: hf_hub_download(REPO, f'tail/{KEY}/spec.json', repo_type='dataset', local_dir=str(W / 'dl')))))

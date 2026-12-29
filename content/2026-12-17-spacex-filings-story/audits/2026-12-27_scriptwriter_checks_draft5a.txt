@@ -1,0 +1,304 @@
+Checks by the scriptwriter, script draft 5a, 27 Dec 2026
+== contract
+WARN  CLAIMS: 12 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN  QUOTE-GROUND (advisory for this video): 9 finding(s), first: quotation in spec.py paragraph 8 quote card is not word for word in any saved source: "THOUGHT TO BE A FUEL LEAK" (python3 pipeline/qa/quote_ground.py content/2026-12-17-spacex-filings-story)
+WARN  EVIDENCE (advisory for this video): 21 finding(s), first: research/sources/apollo-2026-02-25-10k-excerpt.txt has no recorded sha256 (1 row(s), first c171): --stamp it when the so (python3 pipeline/qa/evidence_check.py content/2026-12-17-spacex-filings-story)
+WARN  NAMES: 23 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN  REVIEWED-VERSION: 2026-12-21_fact_review_draft4_r18.md read script f5277baf9362, but the script now is b3c55b375d11: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+WARN  LEDGER-CHANGED: 49 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob 84113694cb7e152617daca2dc9685b151807bc58): the fact-checker re-opens c05, c06, c10, c16, c18, c26, c29, c34, c35, c38, c39, c45, c47, c50, c51, c57, c66, c68, c76, c82, c83, c84, c87, c89, c91, c92, c94, c97, c121, c122, c132, c145, c147, c148, c150, c151, c155, c156, c158, c162, c163, c170, c
+0 FAIL, 6 WARN  (stage: script)
+== note_screen
+NOTE-SCREEN: 0 FAIL, 42 WARN (58 body paragraphs read)
+== say
+     2026, | ...for Starlink. Since June 2026, the new money has come f... -> for Starlink. Since June twenty twenty-six, the new money has come f
+        12 | ...is still shrinking.  On 12 June 2027, the lock-up o... -> is still shrinking.  On 12 June twenty twenty-seven, the lock-up o
+     2027, | ...l shrinking.  On 12 June 2027, the lock-up on Musk's ow... -> l shrinking.  On 12 June twenty twenty-seven, the lock-up on Musk's ow
+     2027, | ...ome of them.  And during 2027, SpaceX plans to close tw... -> ome of them.  And during twenty twenty-seven, SpaceX plans to close tw
+== quote_ground
+WARN  QUOTE-GROUND: c04 value 300 is not written in its own quote: "On March 20, Space Exploration Technologies (SpaceX) conducted the second launch"
+WARN  QUOTE-GROUND: c16 value 34 is not written in its own quote: "In December 2015, we achieved what many deemed impossible: landing a rocket laun"
+WARN  QUOTE-GROUND: c46 value 18,000,000,000 is not written in its own quote: "$6.0 billion aggregate principal amount of its 5.650% Senior Notes due 2033 (the"
+WARN  QUOTE-GROUND: c97 value 35 is not written in its own quote: "Grew our customer launch pipeline, including signing three additional NASA ISS C"
+WARN  QUOTE-GROUND: c141 value 1,250,000,000 is not written in its own quote: "in May 2026, we entered into Cloud Services Agreements with Anthropic PBC (“Anth"
+QUOTE-GROUND: 0 FAIL, 9 WARN
+== tells
+sentences 175, words 2609, mean 14.9, sd 5.9, short(<=5) 8, long(>=25) 8
+questions: 9
+
+PHRASE HITS
+
+TRIPLETS
+    dollars building data centres, rockets and satellites.
+   Its own filings, with records from NASA and from the FAA,
+    new money was for deliveries, so it depended on flying again and again.
+   shipping firms, other businesses and governments,
+   With interest on its debt, tax and the rest added,
+   and so did subscriptions, data deals and access to its Grok AI models.
+    came first in its list, then launch and satellites.
+    government space programmes, from Starlink, and from ads on X and AI services.
+    profit of 705 million dollars, before interest and tax.
+    centres full of AI computers, rockets and launch sites, and Starlink satellites.
+   Next came NASA, milestone by milestone and later delivery by delivery.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   That was about 4.6 times what SpaceX as a whole sold in 2025. | As for the money, the prospectus said it would fund the company's growth. | AI computing came first in its list, then launch and satellites.
+   As for the money, the prospectus said it would fund the company's growth. | AI computing came first in its list, then launch and satellites. | Eleven days after the share sale closed, SpaceX also took on new debt.
+   It sold bonds, which means investors lend it money now and get it back later, with interest. | That money paid off an earlier debt in full, a stop-gap called a bridge loan. | By the end of June 2026, SpaceX had a pile of
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['raising']: NASA later added more to the deal, but in the end SpaceX put...
+  ['flying']: Unlike the milestone payments, this new money was for delive...
+  ['dragon']: The milestone money helped pay for the Falcon 9 rocket and t...
+  ['stage']: It launched a rocket to space and landed its first stage bac...
+  ['anthropic']: It had started renting computing power to other companies, s...
+  ['cents']: For every dollar of AI sales that quarter, SpaceX spent abou...
+  ['already', 'backlog']: There is work already lined up, though, which SpaceX calls i...
+  ['means']: For Starlink, building means more of those new satellites an...
+  ['gigawatts']: For AI, building means data centres full of chips, counted i...
+  ['computing']: Computing capacity nearly tripled in the year to September 2...
+  ['terafab']: Then there is Terafab, a plan to make chips with Tesla and I...
+  ['operating']: Starlink's operating profit in the third quarter was about d...
+  ['customer']: One customer of the AI business, unnamed in the filing, acco...
+  ["company's"]: If that one customer left, about a third of the company's sa...
+  ['tesla']: Then, on 20 October 2026, SpaceX said its board had set up a...
+  ['whether']: Three things will show whether that can last....
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.40  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 5  [flag >= 5]
+  spoken sentences over 25 words: 8  [ear rule: one breath; keep few]
+  distinct first words: 0.60  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors.
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 51 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  4 (1.5 per 1k words): , keeping, , using, , shipping, , running
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spacex spent billion dollars; was more than the; so who has paid; who has paid for; has paid for spacex; and the ai business; which of the three; of the three pays; the three pays for; three pays for the; pays for the others; pay for spacex's next; to the space station; paying its own running; its own running costs
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars.
+  Sales in the third quarter of 2026, July to September, were far higher than a year earlier, and the AI business grew fastest.
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+== fix_quotes
+NOTE FIX-QUOTES reviewed script = commit 5cddbff6
+FIX-QUOTES: PASS: 83 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+== fact_diff (against draft 3za)
+# Fact diff: git:5f3a5a56:content/2026-12-17-spacex-filings-story/script.md -> content/2026-12-17-spacex-filings-story/script.md
+
+12 fact mentions gone, 11 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `2025`: Its sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025, so Starlink was no longer a side project.
+- **name** `AI` x3: Starlink brought in more than a third and the AI business about half.
+- **name** `Apollo-linked`: For its AI computers, an Apollo-linked investor is buying the equipment.
+- **name** `Starlink` x4: SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.
+- **name** `Texas`: In August 2026, Texas announced its first phase, a project of more than 16.8 billion dollars, so the chip plan had become real.
+- **absolute** `every`: Of the sales in those three months, the rockets brought in about one dollar in every eight.
+- **absolute** `only`: Only on the fourth try, on 28 September 2008, did Falcon 1 reach orbit.
+
+## New (in the new version, not the old)
+- **number** `2026` x2: In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.
+- **number** `4.9 billion`: With interest on its debt, tax and the rest added, all its costs came to about 4.9 billion dollars more than everything it earned.
+- **date** `August 2026`: More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August 2026.
+- **name** `Only Starlink`: Only Starlink was paying its own running costs.
+- **name** `SpaceX` x2: In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.
+- **name** `Terafab`: Then there is Terafab, a plan to make chips with Tesla and Intel.
+- **name** `While Starlink`: While Starlink kept adding consumer subscribers, each one paid less on average than a year before.
+- **absolute** `all`: So who has paid for SpaceX at each step since its first days, and what is it building with all that money?
+- **absolute** `first`: Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added:   - "A launch is paid for once, but a subscription brings money in every month." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "A new spaceport is planned in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029." <- c91 (SpaceX Q3 2026 results release, Space Business Highlights: "Ann
+- removed:   - "A rocket that lands can be used again, and by 2017, SpaceX says, it was routinely reusing Falcon 9's first stage." <- c16 (SpaceX 424B4, Prospectus Summary, Our Unparalleled Launch Capabilities: 
+- added:   - "A rocket that lands can be used again." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "A second try, in March 2007, climbed to about 300 kilometres but still missed orbit, and a third, in August 2008, failed too." <- c04 (US FAA, Office of Commercial Space Transportation, Second Qu
+- added:   - "A second try, in March 2007, climbed to about 300 kilometres but still missed orbit." <- c04 (US FAA, Office of Commercial Space Transportation, Second Quarter 2007 Quarterly Launch Re: "On March
+- added:   - "A third, in August 2008, failed too." <- c05 (US FAA, Commercial Space Transportation 2008 Year in Review (Jan 2009), SpaceX section and: "nominal until an error in stage separation timing caused
+- added:   - "AI, far more than the other two, is where the pile is going." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "About 93.5 billion of that was cash or close to it, and the rest, about 6.5 billion, was money it had lent to governments." <- c78 (SpaceX Form 10-Q for the quarter to 30 Jun 2026, Condensed Cons
+- removed:   - "About 93.5 billion of that was cash or close to it, and the rest, about 6.5 billion, was short-term securities, money it had lent to governments." <- c78 (SpaceX Form 10-Q for the quarter to 30 J
+- added:   - "Accountants call that a net loss." <- c188 (SpaceX 424B4, MD&A, 2025 vs 2024 table: "Net income (loss) ................................................ |  $(4,937)")
+- added:   - "Advertising on X brought in sales that year, and so did subscriptions, data deals and access to its Grok AI models." <- c132 (Space Exploration Technologies Corp., final prospectus (Form 424B4), 
+- added:   - "After paying its running costs, its operations brought in 9.6 billion dollars of cash." <- c76 (ours: c74 - c75, = 9631000000)
+- removed:   - "Afterwards it will lease that equipment to SpaceX." <- c50 (SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03: "the Lessor will acquire and lease to the Company certain
+- removed:   - "All of it went into a rocket that had not yet flown a mission that brought in revenue." <- c87 (SpaceX Q3 2026 results release, Space Business Highlights: "Completed Starship Flight 14, our first
+- added:   - "All three will show who pays for SpaceX next." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Already, the pile built up by the share sale was shrinking." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Already, the pile was shrinking." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Altogether, by the end of June 2026, it had about 100 billion dollars." <- c156 (SpaceX Q2 2026 results release (Ex. 99.1 to 8-K of 4 Aug 2026, accession 0001628280-26-052: "We ended the second q
+- removed:   - "Among its new orders in the third quarter was a contract to land cargo on the Moon with Starship." <- c150 (SpaceX Q3 2026 results release (Ex. 99.1 to 8-K of 20 Oct 2026), Space Business Highlig
+- added:   - "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX." <- c50 (SpaceX Form 8-K fil
+- added:   - "And how will the share-sale money be split between AI, launch and satellites?" <- c39 (SpaceX 424B4, Use of Proceeds: "We intend to use the net proceeds from this offering to fund our growth stra
+- removed:   - "And while Starlink kept adding consumer subscribers, each one paid less on average than a year before." <- c86 (SpaceX Q3 2026 results release, Connectivity Segment Operating and Financial Data: 
+- removed:   - "Backlog means work customers have signed up for, and sometimes already paid for, that it has not yet done." <- c83 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, Notes (Backlog): "Backlog tota
+- added:   - "But building now costs more than the cash the business itself produces." <- c122 (ours: c71 - c76, = 9962000000)
+- added:   - "But by 2025, on our reading of the figures, it had become a satellite-internet business that builds its own rockets." <- c29 (SpaceX 424B4, Prospectus Summary: "generated revenue of $11,387 milli
+- removed:   - "But on 7 December 2026, SpaceX said the two sides were "unable to reach agreement on price and other terms"." <- c49 (SpaceX Form 8-K filed 7 Dec 2026 (accession 0001628280-26-077534), Item 8.01:
+- added:   - "By 2017, SpaceX says, it was routinely reusing Falcon 9's first stage, which brought the cost of reaching space down sharply." <- c16 (SpaceX 424B4, Prospectus Summary, Our Unparalleled Launch Ca
+- removed:   - "By 2025, on our reading of the figures, SpaceX had become a satellite-internet business that builds its own rockets." <- c29 (SpaceX 424B4, Prospectus Summary: "generated revenue of $11,387 milli
+- removed:   - "By our arithmetic, building ran about 10 billion dollars ahead of that cash." <- c122 (ours: c71 - c76, = 9962000000)
+- added:   - "By our arithmetic, building ran about 10 billion dollars ahead of that." <- c122 (ours: c71 - c76, = 9962000000)
+- added:   - "By the end of June 2026, SpaceX had a pile of about 100 billion dollars." <- c156 (SpaceX Q2 2026 results release (Ex. 99.1 to 8-K of 4 Aug 2026, accession 0001628280-26-052: "We ended the second
+- added:   - "Can the business pay its own way yet?" <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Cash is not the same as profit, partly because it counts money some customers paid up front." <- c151 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-2: 
+- added:   - "Cash isn't the same as profit, partly because it counts money some customers paid up front." <- c151 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-2: "
+- added:   - "Computing capacity nearly tripled in the year to September 2026, from 0.6 gigawatts to 1.7 gigawatts." <- c94 (SpaceX Q3 2026 results release, SI Business Highlights: "Expanded nameplate compute 
+- added:   - "Customers have signed up for it, and sometimes already paid for it, but it is not yet done." <- c83 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, Notes (Backlog): "Backlog totaled $62,959 mil
+- removed:   - "Days after publishing that prospectus, SpaceX sold shares to the public, handing part of the company to outside investors in return for their cash." <- c37 (SpaceX Form 8-K filed 15 Jun 2026 (acc
+- added:   - "Days after publishing that prospectus, SpaceX sold shares to the public." <- c37 (SpaceX Form 8-K filed 15 Jun 2026 (accession 0001628280-26-043288), Item 8.01: "On June 15, 2026, the Company com
+- added:   - "During those same three months, SpaceX's cash and the money it had lent to governments fell by about as much." <- c82 (ours: (c80 + c81) - (c78 + c79), = -10154000000); c155 (SpaceX Form 10-Q for
+- removed:   - "During those same three months, its cash and the money it had lent to governments fell by about as much." <- c82 (ours: (c80 + c81) - (c78 + c79), = -10154000000); c155 (SpaceX Form 10-Q for the 
+- removed:   - "Each Starship launch, SpaceX expects, will carry up to 60 of those satellites." <- c89 (SpaceX 424B4, Prospectus Summary (Starlink Consumer Broadband): "We expect that a single Starship launch wi
+- removed:   - "Each of those will show who is paying for SpaceX next." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Earlier, we asked which of the three pays for the others." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Either way, the business could not yet cover its building on its own." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Either way, the business could not yet pay for its own building." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Eleven days after the share sale closed, SpaceX also sold bonds, borrowing from investors who will be paid back later, with interest." <- c45 (SpaceX Form 8-K filed 26 Jun 2026 (accession 0001628
+- added:   - "Eleven days after the share sale closed, SpaceX also took on new debt." <- c45 (SpaceX Form 8-K filed 26 Jun 2026 (accession 0001628280-26-045763), Item 8.01: "the Company issued $7.0 billion agg
+- added:   - "Even so, in 2025, running the business cost more than it brought in." <- c26 (SpaceX 424B4, MD&A, 2025 vs 2024 table: "Income (loss) from operations (2,589) 466"); c193 (SpaceX 424B4, MD&A, 2025 
+- removed:   - "Even so, in the last of those years, SpaceX as a whole lost money on its operations." <- c26 (SpaceX 424B4, MD&A, 2025 vs 2024 table: "Income (loss) from operations (2,589) 466")
+- removed:   - "Everything that follows tracks that pile of money: where it is going, and whether the business can pay its own way yet." <- narration or our reading, with no figure, date, name or quote of its ow
+- removed:   - "First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery." <- c10 (NASA/SP-2014-617 (2014), chapter 5, Milestones: "In August of 2006 NASA 
+- added:   - "First it was its founder and private investors." <- c123 (NASA, NASA/SP-2014-617 (2014), chapter 5, Financial Milestones: "In addition to his own resources, Musk was able to turn to his network o
+- removed:   - "For Starlink, the same sum comes to about 29 cents for every dollar of its sales, and for the rockets about 91 cents." <- c158 (ours: c160 / c53 * 100, = 29.4); c159 (ours: c161 / c52 * 100, = 90
+- added:   - "For Starlink, the same sum comes to about 29 cents, and for the rockets about 91 cents." <- c158 (ours: c160 / c53 * 100, = 29.4); c159 (ours: c161 / c52 * 100, = 90.9)
+- removed:   - "For its AI computers, an Apollo-linked investor is buying the equipment." <- c147 (SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03: "entered into a binding commitment
+- removed:   - "For the rockets, the filings point to Starship, the rocket whose research cost so much in 2025." <- c34 (SpaceX 424B4, Prospectus Summary: "our Space segment funded $930 million and $3,004 millio
+- added:   - "For the rockets, the filings point to Starship." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Going forward, it would carry on as a separate company." <- c49 (SpaceX Form 8-K filed 7 Dec 2026 (accession 0001628280-26-077534), Item 8.01: "Following discussions, the parties were unable to r
+- removed:   - "Growing sales were not the same as making money." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "In 2019, SpaceX began launching cargo of its own, the first Starlink satellites, which beam internet down from space." <- c18 (SpaceX 424B4, Prospectus Summary: "Within three years of our first s
+- removed:   - "In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket, close to three quarters of what the whole rocket business sold that year." <- c34 (SpaceX 424B4, Prospectu
+- removed:   - "In August 2026, Texas announced its first phase, a project of more than 16.8 billion dollars, so the chip plan had become real." <- c92 (Office of the Texas Governor, "Governor Abbott Announces S
+- added:   - "In December 2015, SpaceX achieved something that many, it says, had deemed impossible." <- c16 (SpaceX 424B4, Prospectus Summary, Our Unparalleled Launch Capabilities: "In December 2015, we achie
+- removed:   - "In December 2015, SpaceX launched a rocket to space and landed its first stage back on Earth." <- c16 (SpaceX 424B4, Prospectus Summary, Our Unparalleled Launch Capabilities: "In December 2015, w
+- added:   - "Inside was a third business." <- c35 (SpaceX 424B4, Notes to the financial statements, Note 1 Nature of Business: "On February 2, 2026, the Company completed its acquisition of X.AI Holdings Corp
+- removed:   - "It also runs a secure version, Starshield, for US national security." <- c145 (Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, ac: "For our government cust
+- added:   - "It launched a rocket to space and landed its first stage back on Earth." <- c16 (SpaceX 424B4, Prospectus Summary, Our Unparalleled Launch Capabilities: "In December 2015, we achieved what many d
+- removed:   - "It showed a third business." <- c35 (SpaceX 424B4, Notes to the financial statements, Note 1 Nature of Business: "On February 2, 2026, the Company completed its acquisition of X.AI Holdings Corp.
+- added:   - "It sold bonds, which means investors lend it money now and get it back later, with interest." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year." <- c45 (SpaceX Form 8-K filed 26 Jun 2026 (accession 0001628280-26-045763), Item 8.01: "the Com
+- added:   - "It would carry on as a separate company." <- c49 (SpaceX Form 8-K filed 7 Dec 2026 (accession 0001628280-26-077534), Item 8.01: "Following discussions, the parties were unable to reach agreement 
+- added:   - "It's easy to think of SpaceX as a rocket company." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Its filings list both among its main sources of cash." <- c170 (SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026 (accession 0001628280-26: "short-term marketable securities of $6
+- added:   - "Its first orbital flight, in the third quarter of 2026, carried 26 Starlink satellites of a new generation." <- c87 (SpaceX Q3 2026 results release, Space Business Highlights: "Completed Starship
+- removed:   - "Its operations brought in 9.6 billion dollars of cash, after paying its running costs." <- c76 (ours: c74 - c75, = 9631000000)
+- removed:   - "Its sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025, so Starlink was no longer a side project." <- c29 (SpaceX 424B4, Prospectus Summary: "generated re
+- added:   - "Launches fell to 35 in the third quarter of 2026, from 44 a year earlier." <- c97 (SpaceX Q3 2026 results release, Space Business Highlights: "Grew our customer launch pipeline, including signing
+- added:   - "Months earlier, on 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X." <- c35 (SpaceX 424B4, Notes to the financial statements, Note 
+- added:   - "More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August 2026." <- c47 (SpaceX Form 8-K filed 14 Aug 2026 (accession 0001628280-26-056945), Item 2.01: "
+- removed:   - "More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August." <- c47 (SpaceX Form 8-K filed 14 Aug 2026 (accession 0001628280-26-056945), Item 2.01: "conve
+- removed:   - "Much of the coming year's sales is already signed." <- c162 (ours: c83 * 0.67 / (c51 * 4) * 100, = 72.4)
+- added:   - "Next came NASA, milestone by milestone and later delivery by delivery." <- c10 (NASA/SP-2014-617 (2014), chapter 5, Milestones: "In August of 2006 NASA awarded SpaceX its COTS Space Act Agreement
+- added:   - "No deal came of it." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Nor do they say how the share-sale money will be split between AI, launch and satellites." <- c39 (SpaceX 424B4, Use of Proceeds: "We intend to use the net proceeds from this offering to fund our
+- added:   - "Of everything SpaceX is building, AI takes by far the most money." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "On 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X." <- c35 (SpaceX 424B4, Notes to the financial statements, Note 1 Nature of Busi
+- added:   - "On 28 September 2008, Falcon 1 reached orbit." <- c06 (NASA, "Commercial Orbital Transportation Services - A New Era in Spaceflight", NASA/SP-201: "After three failed attempts to reach orbit, the
+- added:   - "On 7 December 2026, SpaceX said the two sides were "unable to reach agreement on price and other terms"." <- c49 (SpaceX Form 8-K filed 7 Dec 2026 (accession 0001628280-26-077534), Item 8.01: "Fo
+- added:   - "On our reading of the figures, the share sale's cash is paying the difference." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "One new order was a contract to land cargo on the Moon with Starship." <- c150 (SpaceX Q3 2026 results release (Ex. 99.1 to 8-K of 20 Oct 2026), Space Business Highlights: "Grew our customer laun
+- added:   - "Only Starlink was paying its own running costs." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Only on the fourth try, on 28 September 2008, did Falcon 1 reach orbit." <- c06 (NASA, "Commercial Orbital Transportation Services - A New Era in Spaceflight", NASA/SP-201: "After three failed at
+- added:   - "Outside investors put in cash, and got part of the company in return." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Over the first nine months of 2026, we added up what each business made or lost from its day-to-day running." <- c66 (ours: c59 + c60 + c61, = 705000000)
+- removed:   - "Overall, that business lost 6.4 billion dollars on its operations, more than Starlink's whole profit." <- c121 (ours: -1 * c31, = 6355000000)
+- removed:   - "Part of what SpaceX builds for AI, it rents straight out to other companies." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Rent on it runs over about five years, interest included, so less comes out of the cash pile straight away." <- c50 (SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03: 
+- added:   - "Rent, interest included, runs over about five years, so less comes out of the cash pile straight away." <- c50 (SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03: "the 
+- added:   - "Research on Starship, its next-generation rocket, cost it 3 billion dollars in 2025, close to three quarters of what the whole rocket business sold that year." <- c34 (SpaceX 424B4, Prospectus Su
+- removed:   - "Rockets, satellites and computers are where the money is going, and AI takes by far the most." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025." <- c29 (SpaceX 424B4, Prospectus Summary: "generated revenue of $11,387 million, income from operatio
+- added:   - "Sales in the third quarter of 2026, July to September, were far higher than a year earlier, and the AI business grew fastest." <- c51 (SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), 
+- removed:   - "Sales in the third quarter, July to September, were far higher than a year earlier, and the AI business grew fastest." <- c51 (SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Third Qu
+- removed:   - "Separately, SpaceX has a plan, called Terafab, to make chips with Tesla and Intel." <- c148 (Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, ac: "The addit
+- added:   - "Separately, it runs a secure version, Starshield, for US national security." <- c145 (Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, ac: "For our governme
+- removed:   - "Service for customers was switched on in 2020, and within three years SpaceX says it had the largest group of satellites of its kind in low orbit." <- c18 (SpaceX 424B4, Prospectus Summary: "With
+- added:   - "Service for customers was switched on in 2020." <- c18 (SpaceX 424B4, Prospectus Summary: "Within three years of our first satellite launch in 2019, we solved the technical and production challen
+- added:   - "Since June 2026, the new money has come from the buyers of its shares and its bonds." <- c38 (SpaceX Q3 2026 results release (Exhibit 99.1 to 8-K of 20 Oct 2026), Consolidated Statemen: "Proceeds
+- removed:   - "Since June 2026, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds." <- c38 (SpaceX Q3 2026 results release (Exhibit 99.1 to 8-K of 2
+- removed:   - "Since then, an investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI computing equipment." <- c50 (SpaceX Form 8-K filed 4 Dec 20
+- removed:   - "So Starlink was the only one of the three paying its running costs." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "So the AI business, far more than the rockets or Starlink, is where the pile is going." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "So the business that pays for the others was still growing, and the biggest spender had, for one quarter, covered its own running costs." <- c57 (SpaceX Q3 2026 results release, Third Quarter Fin
+- added:   - "Some of what comes next will be rented." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "SpaceX also has sales already lined up, which it calls its backlog." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "SpaceX also plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029." <- c91 (SpaceX Q3 2026 results release, Space Business Highlight
+- removed:   - "SpaceX began launching cargo of its own in 2019, the first Starlink satellites, which beam internet down from space." <- c18 (SpaceX 424B4, Prospectus Summary: "Within three years of our first sa
+- added:   - "SpaceX expects a single Starship launch to be able to carry up to 60 of those satellites." <- c89 (SpaceX 424B4, Prospectus Summary (Starlink Consumer Broadband): "We expect that a single Starshi
+- removed:   - "SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025." <- c97 (SpaceX Q3 2026 results release, Space Business Highlights: "Grew our customer launch pipel
+- removed:   - "SpaceX reported 1.7 gigawatts of computing capacity by the end of September 2026, up from 0.6 gigawatts a year earlier." <- c94 (SpaceX Q3 2026 results release, SI Business Highlights: "Expanded 
+- removed:   - "Spending on building grew much faster, and the gap between them was getting wider, not closing." <- c119 (ours: c106 / c107, = 3.472)
+- added:   - "Spending on building grew much faster, and the gap between them was getting wider." <- c119 (ours: c106 / c107, = 3.472)
+- added:   - "Starlink was no longer a side project." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Starlink went on to win millions of subscribers, and unlike a launch, which is paid for once, a subscription brings money in every month." <- c21 (SpaceX 424B4, Business (Starlink Consumer Broadb
+- added:   - "Starlink went on to win millions of subscribers." <- c21 (SpaceX 424B4, Business (Starlink Consumer Broadband): "we had approximately 10.3 million Starlink Subscribers, up approximately 105% from
+- added:   - "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of 705 million dollars, before interest and tax." <- c66 (ours: c59 + c60 + c6
+- removed:   - "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of 705 million dollars." <- c66 (ours: c59 + c60 + c61, = 705000000)
+- added:   - "Starship had not yet flown a single mission that brought in revenue." <- c87 (SpaceX Q3 2026 results release, Space Business Highlights: "Completed Starship Flight 14, our first orbital Starship 
+- removed:   - "Starship made its first orbital flight in the third quarter of 2026, carrying 26 Starlink satellites of a new generation." <- c87 (SpaceX Q3 2026 results release, Space Business Highlights: "Comp
+- added:   - "Texas announced its first phase in August 2026, a project of more than 16.8 billion dollars, but SpaceX's own prospectus had warned that Terafab might not succeed." <- c92 (Office of the Texas Go
+- added:   - "That money paid off an earlier debt in full, a stop-gap called a bridge loan." <- c45 (SpaceX Form 8-K filed 26 Jun 2026 (accession 0001628280-26-045763), Item 8.01: "the Company issued $7.0 bill
+- removed:   - "That was about 4.6 times what SpaceX as a whole sold in 2025, money it could now spend on growing." <- c167 (ours: c38 / c24, = 4.588)
+- added:   - "That was about 4.6 times what SpaceX as a whole sold in 2025." <- c167 (ours: c38 / c24, = 4.588)
+- removed:   - "That year, its sales came from advertising on X, and from subscriptions, data deals and access to its Grok AI models." <- c132 (Space Exploration Technologies Corp., final prospectus (Form 424B4)
+- added:   - "The backlog grew from 28.4 billion dollars at the end of 2025 to 63 billion nine months later." <- c83 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, Notes (Backlog): "Backlog totaled $62,959 
+- added:   - "The business that pays for the others was still growing, and the biggest spender had, for one quarter, covered its own running costs." <- c57 (SpaceX Q3 2026 results release, Third Quarter Financ
+- added:   - "The filings also set out what could go wrong." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Then came the fourth try." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Then there is Terafab, a plan to make chips with Tesla and Intel." <- c148 (Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, ac: "The addition of Terafab, a
+- added:   - "There is work already lined up, though, which SpaceX calls its backlog." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "They also set out what could go wrong." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "They don't say who that one customer is, or which terms, beyond price, the two sides could not agree on." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "This backlog grew from 28.4 billion dollars at the end of 2025 to 63 billion nine months later." <- c83 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, Notes (Backlog): "Backlog totaled $62,959
+- added:   - "We added up what each business made or lost from its day-to-day running over the first nine months of 2026." <- c66 (ours: c59 + c60 + c61, = 705000000)
+- added:   - "Where is that pile going?" <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Which terms, beyond price, could the two sides not agree on?" <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "While Starlink kept adding consumer subscribers, each one paid less on average than a year before." <- c86 (SpaceX Q3 2026 results release, Connectivity Segment Operating and Financial Data: "As 
+- added:   - "Who is that one customer?" <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference." <- c122 (ours: c71 - c76, = 99
+- added:   - "With interest on its debt, tax and the rest added, all its costs came to about 4.9 billion dollars more than everything it earned." <- c188 (SpaceX 424B4, MD&A, 2025 vs 2024 table: "Net income (l
+- removed:   - "Within a year, its computing power had nearly tripled." <- c173 (ours: c94 / 0.6, = 2.833)
+- added:   - "Within three years of that first satellite launch, SpaceX says, it had the largest group of satellites of its kind in low orbit." <- c18 (SpaceX 424B4, Prospectus Summary: "Within three years of 
+- added:   - "Yet it lost 6.4 billion dollars on its operations, more than Starlink's whole profit." <- c121 (ours: -1 * c31, = 6355000000)
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

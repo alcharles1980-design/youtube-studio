@@ -97,6 +97,7 @@ def panel_masks(video, pl, probe_start=0.0, page=(1920, 1080), probe_w=160, meas
 
 def run(video, probe=None, plan=None, probe_start=0.0, measure_video=None):
     t = ip.targets()['motion']; pl = plan or ip.plan(video)
+    probe_start = probe_start or pl.get('page_t0', 0.0)      # the probe film is the body page's; a scene-file plan is on the video clock
     fails, n = plan_pass(pl['steps']); warns = []; info = f'MOTION: {n} paragraph(s) read'
     if probe:
         fps = t['sample_fps']

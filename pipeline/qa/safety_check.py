@@ -292,7 +292,8 @@ def main(folder, as_json=False):
         import publish_prep
         if (v / 'voice/hook_durs.json').exists() and (v / 'voice/sentences.json').exists():
             ec = publish_prep.end_card_seconds(v)
-            if ec is None: add('WARN', 'no end card in visuals/spec.py: nowhere for YouTube\'s end screen (channel/GROWTH.md "The last 20 seconds")')
+            if ec is None and publish_prep.scene_pictures(v) is not None: add('WARN', 'end card not measured: visuals/SCENES.yaml does not say when one is drawn; watch the last 20 s of the film')
+            elif ec is None: add('WARN', 'no end card in visuals/spec.py: nowhere for YouTube\'s end screen (channel/GROWTH.md "The last 20 seconds")')
             else: add('PASS' if ec >= 15 else 'WARN', f'end card on screen {ec:.1f} s (YouTube\'s end screen uses the last 5-20 s; our aim of 15-20 s is proposed, not yet a rule: channel/GROWTH.md section 4)'
                       + (': too short to hold an end screen at all' if ec < 5 else ''))
     except Exception as e:

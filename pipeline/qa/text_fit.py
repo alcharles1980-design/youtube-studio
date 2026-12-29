@@ -60,10 +60,11 @@ def measure(video, page, out):
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1920, 'height': 1080}); pg.goto(pathlib.Path(page).resolve().as_uri())
         pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(800); pg.evaluate('Promise.all(window._pre||[])')
+        off = pl.get('page_t0', 0.0)      # a scene-file plan is on the video clock; its body page starts after the hook (whose own page is not measured here)
         for s in pl['steps']:
-            if s.get('t0') is None: continue
+            if s.get('t0') is None or s['t0'] < off - 0.01: continue
             for fr in T['step_sample_points']:
-                tm = round(s['t0'] + s['dur'] * fr, 2); pg.evaluate(f'render({tm})')
+                tm = round(s['t0'] + s['dur'] * fr, 2); pg.evaluate(f'render({round(tm - off, 2)})')
                 steps.append({'p': s['p'], 'j': s['j'], 't': tm, 'boxes': pg.evaluate(JS, T['text_tags'])})
         b.close()
     pathlib.Path(out).write_text(json.dumps({'video': pathlib.Path(video).name, 'page_sha': hashlib.sha256(pathlib.Path(page).read_bytes()).hexdigest()[:16], 'steps': steps}))

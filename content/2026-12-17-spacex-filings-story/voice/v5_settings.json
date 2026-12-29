@@ -1,0 +1,186 @@
+{
+ "note": "Voice settings per category, and each paragraph's category (read from v5_direction.json's tone). A = livelier, B = stronger. [exaggeration, cfg_weight]; level = pitch level target in semitones for picking takes (B x1.7). p6-9 are the settings of the sample Albert heard. Ours, not measured beyond the sample.",
+ "categories": {
+  "warm": {
+   "A": [
+    0.6,
+    0.36
+   ],
+   "B": [
+    0.82,
+    0.3
+   ],
+   "level": 0.0
+  },
+  "curious": {
+   "A": [
+    0.7,
+    0.38
+   ],
+   "B": [
+    0.9,
+    0.3
+   ],
+   "level": 1.5
+  },
+  "grave": {
+   "A": [
+    0.45,
+    0.4
+   ],
+   "B": [
+    0.35,
+    0.3
+   ],
+   "level": -2.0
+  },
+  "energy": {
+   "A": [
+    0.75,
+    0.33
+   ],
+   "B": [
+    1.02,
+    0.28
+   ],
+   "level": 2.2
+  },
+  "brisk": {
+   "A": [
+    0.55,
+    0.45
+   ],
+   "B": [
+    0.65,
+    0.38
+   ],
+   "level": 0.3
+  }
+ },
+ "paragraphs": {
+  "0": "energy",
+  "1": "grave",
+  "2": "warm",
+  "3": "curious",
+  "4": "energy",
+  "5": "curious",
+  "6": "warm",
+  "7": "curious",
+  "8": "grave",
+  "9": "energy",
+  "10": "brisk",
+  "11": "curious",
+  "12": "grave",
+  "13": "grave",
+  "14": "curious",
+  "15": "warm",
+  "16": "warm",
+  "17": "energy",
+  "18": "brisk",
+  "19": "brisk",
+  "20": "energy",
+  "21": "energy",
+  "22": "curious",
+  "23": "energy",
+  "24": "energy",
+  "25": "energy",
+  "26": "curious",
+  "27": "brisk",
+  "28": "grave",
+  "29": "curious",
+  "30": "brisk",
+  "31": "warm",
+  "32": "curious",
+  "33": "grave",
+  "34": "curious",
+  "35": "energy",
+  "36": "brisk",
+  "37": "curious",
+  "38": "brisk",
+  "39": "brisk",
+  "40": "brisk",
+  "41": "warm",
+  "42": "grave",
+  "43": "grave",
+  "44": "curious",
+  "45": "curious",
+  "46": "energy",
+  "47": "energy",
+  "48": "warm",
+  "49": "warm",
+  "50": "energy",
+  "51": "grave",
+  "52": "brisk",
+  "53": "grave",
+  "54": "curious",
+  "55": "grave",
+  "56": "curious",
+  "57": "warm",
+  "58": "warm",
+  "59": "warm",
+  "60": "curious",
+  "61": "warm"
+ },
+ "reveal_within": {
+  "6": [
+   [
+    "2002",
+    null
+   ],
+   [
+    "with",
+    null
+   ]
+  ],
+  "7": [
+   [
+    "money",
+    "some"
+   ]
+  ],
+  "8": [
+   [
+    "1",
+    "the"
+   ]
+  ],
+  "9": [
+   [
+    "worth",
+    null
+   ],
+   [
+    "on",
+    null
+   ]
+  ]
+ },
+ "variants": {
+  "6": [
+   "two thousand two, the day",
+   "two thousand two... the day"
+  ],
+  "7": [
+   "private money, some",
+   "private money... some"
+  ],
+  "8": [
+   "Falcon one, the one",
+   "Falcon one... the one"
+  ],
+  "9": [
+   "worth two",
+   "worth... two"
+  ]
+ },
+ "calmer": {
+  "B": {
+   "p9s0": {
+    "pitch_st": -1.0,
+    "level_db": 1.4
+   }
+  }
+ },
+ "chain": "raw",
+ "chain_note": "Albert, 28 Dec 2026 01:04 ET: 'Much better i prefer 5 voice A raw take.mp3'. Raw = the engine's takes joined, one constant gain. Left out on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level."
+}

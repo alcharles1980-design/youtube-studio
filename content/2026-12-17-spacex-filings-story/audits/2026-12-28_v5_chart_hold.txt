@@ -1,0 +1,90 @@
+How long each chart or graphic is whole on screen (seconds). Charts need 2.5; map 1.1, who-has-paid 1.5, document and list 1.6 (they stay on; the rest of the picture is the word).
+Last column, per part: seconds after (+) or before (-) its word is spoken; "-" = the part has no word of its own.
+rebuild: python3 visuals/v5/build_scenes.py VIDEO WORK --all (WORK/meta.json "whole")
+picture | kind | picture starts (video s) | picture length | whole for | needs | seconds before or after its word
+p00.3.0 | gchart | 10.1 | 3.62 | 2.50 | 2.5 | more than +0.42; 14.6 billion -0.79
+p00.3.1 | gsplit | 13.7 | 3.39 | 2.54 | 2.5 | of the money +0.60; somewhere else -0.30
+p01.1.0 | gmap | 17.1 | 3.86 | 2.76 | 1.1 | Pacific atoll -0.30
+p03.1.0 | gwho | 31.0 | 3.54 | 2.84 | 1.5 | -
+p05.1.1 | share | 49.5 | 3.87 | 2.52 | 2.5 | -
+p05.2.0 | share | 53.4 | 3.87 | 2.52 | 2.5 | -
+p05.2.1 | grings | 57.3 | 4.03 | 2.73 | 2.5 | a third +3.30; about half +1.62
+p06.1.0 | line | 66.3 | 4.07 | 2.52 | 2.5 | -
+p07.1.0 | gwho | 76.4 | 2.66 | 1.50 | 1.5 | private money -2.15; private money -2.15
+p07.1.1 | gdoc | 79.0 | 2.96 | 1.60 | 1.6 | some of it Musk's own -0.65; Musk's own -1.11
+p07.2.0 | line | 82.0 | 4.54 | 2.94 | 2.5 | -
+p08.1.1 | line | 93.6 | 3.88 | 2.52 | 2.5 | -
+p09.1.0 | gwho | 101.0 | 4.20 | 1.50 | 1.5 | NASA signed -0.98
+p09.1.1 | sum | 105.2 | 4.80 | 3.25 | 2.5 | -
+p11.1.1 | gchart | 130.5 | 6.83 | 3.57 | 2.5 | over half -0.30; the total -0.30
+p13.1.2 | line | 166.6 | 3.72 | 2.52 | 2.5 | -
+p14.1.0 | line | 170.3 | 4.02 | 2.52 | 2.5 | -
+p17.1.0 | gsum | 193.1 | 5.18 | 2.50 | 2.5 | NASA gave -1.17; 1.6 billion -4.41
+p19.1.0 | gmap | 216.1 | 3.52 | 1.10 | 1.1 | Falcon 9 -0.54
+p20.1.0 | line | 231.2 | 3.72 | 2.52 | 2.5 | -
+p21.2.1 | sum | 252.5 | 5.07 | 4.11 | 2.5 | -
+p22.1.1 | line | 261.3 | 4.74 | 3.34 | 2.5 | -
+p23.1.1 | line | 271.4 | 3.72 | 2.52 | 2.5 | -
+p24.1.2 | gwho | 283.0 | 2.54 | 1.50 | 1.5 | every month -1.71
+p25.1.0 | gchart | 300.0 | 10.28 | 4.48 | 2.5 | 3.9 billion -0.30; 2023 -0.30
+p26.2.1 | gchart | 319.4 | 5.20 | 3.36 | 2.5 | that year -0.30; that year -0.30
+p27.1.1 | share | 327.3 | 3.87 | 2.52 | 2.5 | -
+p28.2.1 | bars | 342.5 | 3.50 | 2.52 | 2.5 | -
+p29.2.1 | bars | 362.4 | 3.57 | 2.52 | 2.5 | -
+p30.1.0 | glist | 365.9 | 5.65 | 4.60 | 1.6 | prospectus -1.01
+p31.1.0 | line | 378.6 | 4.77 | 3.37 | 2.5 | -
+p32.1.1 | gsum | 390.9 | 9.20 | 2.85 | 2.5 | rewrote -0.18; xAI and X -0.30; every figure -0.30
+p33.1.0 | bars | 400.1 | 7.21 | 3.26 | 2.5 | -
+p33.3.0 | gsum | 414.9 | 8.30 | 2.65 | 2.5 | interest +0.04; tax and the rest -0.30; 4.9 billion -0.30
+p34.1.1 | glist | 428.8 | 7.13 | 1.60 | 1.6 | Ads on X -0.17; subscriptions -0.30; data deals -0.30; Grok -0.49
+p34.2.1 | gchart | 439.3 | 3.58 | 2.50 | 2.5 | Starlink's -1.04; cover -2.62
+p35.1.0 | gline | 442.8 | 3.38 | 2.50 | 2.5 | prospectus -1.55; 15 June 2026 -7.59
+p35.1.1 | gwho | 446.2 | 3.72 | 1.84 | 1.5 | outside investors -0.30
+p35.2.1 | gchart | 456.2 | 5.36 | 2.50 | 2.5 | about 4.6 -0.30; 2025 pace -1.95
+p36.1.0 | gdoc | 461.6 | 3.23 | 1.60 | 1.6 | AI computing -4.19; launch -5.65; satellites -6.27; satellites -6.27
+p37.1.0 | gline | 469.8 | 3.73 | 2.50 | 2.5 | share sale -1.06; back for more -3.00
+p37.1.2 | gwho | 476.1 | 2.58 | 1.61 | 1.5 | 25 billion -0.30
+p37.2.1 | gline | 481.2 | 3.38 | 2.50 | 2.5 | lend it money +1.01; with interest -1.06
+p37.3.1 | bars | 487.4 | 4.97 | 3.59 | 2.5 | -
+p37.4.0 | glist | 494.9 | 4.89 | 1.60 | 1.6 | going -0.30; own way -1.62
+p38.1.0 | gchart | 499.8 | 8.66 | 2.50 | 2.5 | year earlier -2.65; 2.6 times -1.37
+p38.1.1 | gshare | 508.4 | 3.83 | 2.50 | 2.5 | 75 percent -0.41
+p39.1.0 | glist | 512.3 | 3.20 | 1.87 | 1.6 | three main reasons -0.30; main reasons -0.30; reasons -0.30
+p39.3.1 | sum | 531.4 | 3.67 | 2.52 | 2.5 | -
+p40.1.0 | glist | 537.7 | 4.21 | 1.60 | 1.6 | we asked -0.30; of the three -0.30; pays for the others -0.71
+p40.1.1 | gchart | 541.9 | 7.91 | 2.50 | 2.5 | added up -0.16; made or lost -0.30; nine months -0.70
+p40.2.0 | gsum | 549.8 | 10.73 | 4.10 | 2.5 | Starlink's profit +0.52; rockets and AI -0.30; 705 million -0.30
+p42.2.0 | gsum | 584.0 | 6.95 | 2.50 | 2.5 | 9.6 billion -0.30; profit -2.01
+p42.4.1 | gsum | 599.0 | 3.58 | 2.50 | 2.5 | SpaceX was about -0.30; about 10 -0.52; short -1.44
+p43.1.1 | gchart | 605.1 | 6.96 | 2.50 | 2.5 | in just -0.97; three months -1.43
+p44.2.2 | gchart | 626.1 | 3.78 | 2.93 | 2.5 | AI took -0.22; AI took -0.22; AI took -0.22
+p45.1.0 | gchart | 629.9 | 9.79 | 5.26 | 2.5 | first nine months -0.30; almost doubled -0.30
+p45.1.1 | gchart | 639.7 | 4.87 | 2.65 | 2.5 | building -0.30; tripled -0.30
+p46.2.1 | gchart | 657.6 | 3.80 | 2.50 | 2.5 | Nine months later -0.30; 63 billion -1.63
+p46.2.2 | share | 661.4 | 3.87 | 2.52 | 2.5 | -
+p48.1.1 | gmap | 686.7 | 6.02 | 3.81 | 1.1 | Louisiana -0.30
+p49.2.1 | bars | 708.0 | 3.92 | 2.54 | 2.5 | -
+p49.3.1 | gsum | 715.6 | 10.46 | 2.64 | 2.5 | 51.3 billion -0.30; rent it -0.30; five years -0.30
+p49.4.1 | gmap | 731.8 | 4.72 | 1.25 | 1.1 | 16.8 billion -0.30
+p50.1.0 | gchart | 753.4 | 7.30 | 2.50 | 2.5 | a year earlier -2.34; double -1.98
+p50.1.1 | gsum | 760.7 | 4.38 | 3.33 | 2.5 | operating profit -1.86
+p50.2.0 | glist | 765.0 | 6.96 | 2.40 | 1.6 | first time +0.21; one quarter -0.30
+p51.1.1 | gshare | 774.5 | 6.68 | 4.98 | 2.5 | 34.5 percent -2.05
+p51.2.0 | gdoc | 781.2 | 3.67 | 1.60 | 1.6 | The filing -0.30; guess -2.38
+p51.2.1 | gshare | 784.9 | 5.84 | 4.14 | 2.5 | a third -0.77
+p52.1.1 | glist | 793.2 | 2.52 | 1.60 | 1.6 | shares were sold -0.30; prospectus -1.16
+p52.2.0 | gshare | 795.7 | 3.83 | 2.50 | 2.5 | 82 percent -0.50
+p53.1.0 | gchart | 804.6 | 5.08 | 2.50 | 2.5 | Launches fell -0.30; 35 -1.03
+p53.2.1 | gchart | 814.7 | 3.72 | 2.50 | 2.5 | a year before -1.76; paid less -0.42
+p55.1.0 | line | 831.8 | 4.90 | 3.50 | 2.5 | -
+p56.1.0 | glist | 844.5 | 9.05 | 3.85 | 1.6 | customer -0.30; money be split -0.30
+p57.1.0 | gwho | 853.5 | 5.53 | 1.50 | 1.5 | founder -0.30; private investors -0.64
+p57.2.0 | line | 866.5 | 4.02 | 2.52 | 2.5 | -
+p57.2.1 | gwho | 870.5 | 3.34 | 1.50 | 1.5 | its shares -0.30; bonds -0.61
+p57.3.2 | gsum | 880.2 | 4.92 | 2.50 | 2.5 | new money -0.53; paying -1.33; difference -1.73
+p58.1.0 | glist | 885.1 | 9.04 | 2.91 | 1.6 | not yet announced -0.30; announced -0.30
+p59.1.0 | line | 894.1 | 4.66 | 3.26 | 2.5 | -
+p59.1.2 | gsum | 902.1 | 6.07 | 2.50 | 2.5 | free to sell -0.30; go to him -0.30; not to SpaceX -1.22
+p60.2.0 | gsum | 915.9 | 7.70 | 4.89 | 2.5 | One will +0.05; rather than cash -0.30
+p61.1.0 | glist | 923.5 | 9.96 | 3.70 | 1.6 | dated source -0.30; This video -0.30
+85 rows; charts 60, shortest whole 2.50 s

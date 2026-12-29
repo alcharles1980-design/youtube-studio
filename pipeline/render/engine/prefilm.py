@@ -66,6 +66,7 @@ def make_copy(video, copy):
     for f in (video / 'voice').glob('*.json'): shutil.copy(f, copy / 'voice' / f.name)
     for f in (video / 'visuals').glob('*.py'): shutil.copy(f, copy / 'visuals' / f.name)
     (copy / 'visuals/backgrounds').symlink_to(video / 'visuals/backgrounds')
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import scene_plan; scene_plan.copy_film(video, copy)
 
 
 def start(video, work):

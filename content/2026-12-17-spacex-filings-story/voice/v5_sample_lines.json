@@ -1,0 +1,638 @@
+[
+ {
+  "p": 2,
+  "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder.",
+  "idx": [
+   9
+  ],
+  "text": "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 6,
+  "full_row": 2,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.35,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   },
+   {
+    "ver": "B",
+    "exag": 0.82,
+    "cfg": 0.3,
+    "say": "SpaceX's story starts on the fourteenth of March two thousand two... the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder."
+   }
+  ],
+  "tone": "warm storyteller, the opening of a story"
+ },
+ {
+  "p": 3,
+  "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public.",
+  "idx": [
+   10,
+   11
+  ],
+  "text": "Before any NASA money, there was private money, some of it Musk's own. In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 7,
+  "full_row": 3,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money, some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   },
+   {
+    "ver": "B",
+    "exag": 0.9,
+    "cfg": 0.3,
+    "say": "Before any NASA money, there was private money... some of it Musk's own. In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public."
+   }
+  ],
+  "tone": "curious, a secret coming out; then brisk fact"
+ },
+ {
+  "p": 4,
+  "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak.",
+  "idx": [
+   12,
+   13
+  ],
+  "text": "Its first rocket was Falcon 1, the one that failed in March 2006. The FAA thought that first failure had been caused by a fuel leak.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 8,
+  "full_row": 4,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one, the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   },
+   {
+    "ver": "B",
+    "exag": 0.35,
+    "cfg": 0.3,
+    "say": "Its first rocket was Falcon one... the one that failed in March two thousand six. The FAA thought that first failure had been caused by a fuel leak."
+   }
+  ],
+  "tone": "serious and quieter: the rocket that failed"
+ },
+ {
+  "p": 5,
+  "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets.",
+  "idx": [
+   14,
+   15,
+   16
+  ],
+  "text": "Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets.",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 9,
+  "full_row": 5,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on, NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   },
+   {
+    "ver": "B",
+    "exag": 1.02,
+    "cfg": 0.28,
+    "say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth... two hundred and seventy-eight million dollars. This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. From then on... NASA's money would help pay for SpaceX's next rockets."
+   }
+  ],
+  "tone": "energetic turn (NASA arrives), ending confident"
+ }
+]

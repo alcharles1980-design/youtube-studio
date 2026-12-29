@@ -1,0 +1,121 @@
+# Explaining graphics over the pictures, keyed by "scene.picture" of SCENES.yaml. Labels are the fact-checker's (GRAPHIC_FACTS.md, 28 Dec). Figures and words come from the script
+# and claims.yaml (checked by v5/check_words.py: every number here must be in one of them). NOT yet read by the fact check.
+# bars item: [label, value, shown, colour]; line item: [when, what, state on|ok|x|""]; sum item: [big, small, colour]
+p05.1.1: {mode: share, title: "SALES, JULY TO SEPTEMBER 2026", share: 0.121, big: "1 in 8", sub: "dollars from rockets, about", col: yellow}
+p05.2.0: {mode: share, title: "SALES, JULY TO SEPTEMBER 2026", share: 0.36, big: "36%", sub: "Starlink", col: cyan, "on": "a third"}
+p06.1.0: {mode: line, title: "THE FIRST YEARS", items: [["March 2002", "incorporated", "on"], ["March 2006", "first launch", ""], ["August 2006", "NASA agreement", ""]]}
+p07.2.0: {mode: line, title: "PRIVATE MONEY FIRST", items: [["March 2002", "incorporated", ""], ["August 2002", "raising money privately", "on"], ["August 2006", "NASA agreement", ""]]}
+p08.1.1: {mode: line, title: "FALCON 1", items: [["March 2006", "first flight failed", x]]}
+p09.1.1: {mode: sum, title: "18 AUGUST 2006", items: [["NASA", "agreement", cyan], ["&#8594;", "", yellow], ["$278m", "to SpaceX, in steps", yellow]]}
+p13.1.2: {mode: line, title: "FALCON 1", items: [["March 2006", "failed", x], ["March 2007", "about 300 km, no orbit", x], ["August 2008", "failed", x]]}
+p14.1.0: {mode: line, title: "FALCON 1", items: [["2006", "failed", x], ["2007", "failed", x], ["2008", "failed", x], ["28 Sept 2008", "orbit", ok]]}
+p20.1.0: {mode: line, title: "SPACEX, STEP BY STEP", items: [["2008", "Falcon 1 in orbit", ""], ["2012", "Dragon at the station", ""], ["December 2015", "first stage landed", "on"]]}
+p21.2.1: {mode: sum, items: [["34", "reflights, one booster", yellow]], w: 520}
+p22.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", "on"], ["2020", "service on", ""]]}
+p23.1.1: {mode: line, title: "STARLINK", items: [["2019", "first satellites", ""], ["2020", "service on", ""], ["By 2022", "largest in low orbit, SpaceX says", "on"]]}
+p27.1.1: {mode: share, title: "SENT TO ORBIT, SPACEX SAYS", share: 0.8, big: "80%+", sub: "of all weight sent to orbit, 2025", col: cyan}
+p28.2.1: {mode: bars, title: "2025", items: [["Starship research", 3.0, "$3bn", orange], ["All rocket sales", 4.1, "$4.1bn", cyan]]}
+p29.2.1: {mode: bars, title: "2025, FROM OPERATIONS", items: [["Starlink", 4.4, "+$4.4bn", lime], ["Rockets", -0.657, "-$657m", red]]}
+p31.1.0: {mode: line, items: [["2 February 2026", "SpaceX buys xAI", "on"], ["June 2026", "prospectus", ""]]}
+p33.1.0: {mode: bars, title: "SALES A YEAR", items: [["2023", 10.4, "$10.4bn", cyan], ["2024", 14.0, "$14.0bn", cyan], ["2025", 18.7, "$18.7bn", yellow]], 'on': by our arithmetic, ons: [arithmetic, "SpaceX's", grew]}
+p37.3.1: {mode: bars, title: "THE PILE, END OF JUNE 2026", items: [["Cash", 93.5, "$93.5bn", yellow], ["Lent to governments", 6.5, "$6.5bn", cyan]]}
+p39.3.1: {mode: sum, items: [["$1.25bn", "a month", white], ["&#215; 12", "months", white], ["= $15bn", "a year, if it runs", yellow]]}
+p46.2.2: {mode: share, title: "THE BACKLOG, SPACEX EXPECTS", share: 0.667, big: "2/3", sub: "about, as sales within a year", col: yellow}
+p49.2.1: {mode: bars, title: "COMPUTING CAPACITY", items: [["Sept 2025", 0.6, "0.6 GW", cyan], ["Sept 2026", 1.7, "1.7 GW", yellow]]}
+p55.1.0: {mode: line, title: "SPACEX AND TESLA", items: [["20 October 2026", "committee announced", ""], ["7 December 2026", "no agreement", x]]}
+p57.2.0: {mode: line, title: "WHO HAS PAID", items: [["2002", "founder, investors", ""], ["2006", "NASA", ""], ["2020", "Starlink users", ""], ["2026", "shares and bonds", "on"]], w: 1500}
+p59.1.0: {mode: line, items: [["June 2026", "SpaceX sells shares", ""], ["12 June 2027", "Musk's lock-up ends", "on"]]}
+# Pointers: drawn ONLY for a picture listed here, keyed by the picture's file name, so a swapped picture never keeps a stale pointer. The point is
+# [x, y] as fractions of the frame, chosen by looking at the picture. Left out on purpose (nothing for the words to touch): investors, crowds, a committee, a founder.
+points:
+  v5s_p24_01: [0.65, 0.47]
+  v5_p00_04: [0.42, 0.36]
+  v5_p00_06: [0.5, 0.4]
+  v5_p02_02: [0.57, 0.42]
+  nasa_ksc_20190302_ph_awg05_0009: [0.643, 0.15]
+  v5q_p06_c02: [0.42, 0.46]
+  v5_p08_01: [0.47, 0.58]
+  v5_p10_02: [0.29, 0.45]
+  nasa_iss059e051334: [0.535, 0.575]
+  nasa_ksc_2012_5665: [0.505, 0.38]
+  nasa_ksc_2012_5657: [0.18, 0.36]
+  nasa_ksc_20210502_ph_jbp01_0001: [0.727, 0.47]
+  nasa_ksc_20240928_ph_kls03_0159: [0.503, 0.42]
+  nasa_nhq202212130019: [0.34, 0.2]
+  v5_p22_03: [0.43, 0.54]
+  v5p_p27_01: [0.5, 0.36]
+  nasa_acd25_0156_021: [0.24, 0.35]
+  v5_p30_02: [0.47, 0.4]
+  v5r_p31_04: [0.42, 0.46]
+  v5_p34_05: [0.52, 0.55]
+  nasa_ksc_20250916_ph_kls01_0122: [0.5, 0.48]
+  v5_p37_03: [0.35, 0.55]
+  v5p_p37_07: [0.5, 0.43]
+  v5_p39_01: [0.36, 0.52]
+  v5p_p41_02: [0.66, 0.45]
+  nasa_ksc_20210113_ph_jbs01_0201: [0.423, 0.49]
+  v5p_p42_02: [0.58, 0.45]
+  nasa_art002e009282: [0.47, 0.47]
+  v5_p48_06: [0.52, 0.38]
+  v5_p49_08: [0.55, 0.45]
+  v5p_p57_05: [0.45, 0.4]
+  v5_p59_02: [0.56, 0.64]
+  v5_p60_01: [0.575, 0.3]
+  v5_p60_02: [0.46, 0.4]
+# Placing changed after looking at the stills (text or chart was over the subject), by file name: text = a place name, panel = [x, y], shift = picture moved down (px).
+layout:
+  v5_p39_02: {box: [70, 800, 900]}
+  nasa_ksc_20240625_ph_kaa01_0003: {panel: [70, 330]}
+  nasa_acd25_0156_012: {text: bottom right}
+  v5_p16_01: {text: bottom left}
+  nasa_ksc_2012_2509: {text: bottom right}
+  nasa_ksc_20230626_ph_fmx01_0087: {panel: [70, 290]}
+  v5_musk5: {shift: 110}
+  v5_p48_03: {panel: [60, 800, 720]}
+  v5_p58_01: {text: bottom left}
+  v5_p36_01: {text: bottom right}
+  v5t_p47a: {panel: [1050, 770, 800]}
+  v5w_p22a: {panel: [1050, 770, 800]}
+  v5_p23_03: {panel: [210, 300, 1500]}
+  nasa_iss074e0723944: {bright: 0.24}
+
+# map views, world units of worldmap.py: [centre x, centre y, scale]; sides = where a pin's name sits (r, l, c)
+views:
+  p01.1.0: {from: [900, 860, 0.8], to: [555, 1019, 13], zoom_s: 1.0}
+  p19.1.0: {from: [555, 1019, 3], to: [1672, 830, 0.66], zoom_s: 1.5, sides: {"Cape Canaveral, Florida": l}}
+  p48.1.1: {from: [1672, 830, 0.66], to: [2640, 620, 3.6], zoom_s: 1.8, sides: {"Louisiana": c, "Kwajalein Atoll": r}}
+  p49.4.1: {from: [2560, 590, 2.0], to: [2480, 590, 4.2], zoom_s: 1.2, sides: {"Grimes County, Texas": c}}
+
+# screens and pages built over a picture (frame pixels, the picture as shown full frame). key: true = drawn only where the plain screen colour is,
+# so fingers stay in front. Words on a screen come from the script.
+screens:
+  v5t_p24c: [{box: [890, 236, 260, 560], rot: -34, kind: signal, t: "T-Mobile", s: "Starlink", bg: none}]
+  v5t_p60: [{box: [1084, 250, 250, 550], rot: -37, kind: signal, t: "Starlink", bg: none}]
+  v5r_p42_04: [{box: [980, 300, 800, 300], size: 230, kind: plate, t: "$19.6bn", bg: "rgba(6,10,24,.86)"}]
+  v5r_p39_05: [{box: [225, 318, 690, 525], kind: blur}, {box: [936, 318, 975, 640], kind: blur}]
+
+
+# revision 4. The signs of a sum, by its first term (the plan's "ops" wins when it gives one); ' ' = no sign before that term.
+ops:
+  "NASA": ["", "="]
+  "$2.6bn": ["", "+", "="]
+  "+$5.2bn": ["", "&minus;", "="]
+  "$19.6bn": ["", "&minus;", "="]
+  "Cash from the business": ["", "+", "="]
+  "Musk's shares": ["", "&rarr;", " "]
+  "Airwaves": ["", ""]
+  "SpaceX": ["", "+", "="]
+  "Up to about $51.3bn": ["", "&rarr;", " "]
+  "$9.6bn": ["", "&gt;"]
+# one bar that splits, by the first term: the whole is c71, the lower part cash from operations c76, the rest c77
+split:
+  "Some": {total: "$19.6bn", total_label: "spent on building", parts: [0.49, 0.51], colours: [cyan, orange], suffix: ["", " ?"]}
+
+# a small picture in each payer card (pictures the film already uses)
+payer_pictures:
+  "Founder": [visuals/backgrounds/v5_p6e_musk_painting.jpg, "PAINTED PORTRAIT"]
+  "Private investors": [visuals/backgrounds/v5p_p07_01.jpg, ""]
+  "NASA": [visuals/archive/nasa_iss047e050792.jpg, ""]
+  "Starlink subscribers": [visuals/backgrounds/v5t_p24b.jpg, ""]
+  "Share buyers": [visuals/backgrounds/v5_p35_02.jpg, ""]
+  "Bond buyers": [visuals/backgrounds/v5p_p37_02.jpg, ""]

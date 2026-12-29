@@ -34,6 +34,11 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
 - Narrator: **Chatterbox "voice D"** shaped on our Kokoro am_fenrir clip (Albert, 12 Dec 2026), at the R13 settings
   (13 Dec 2026): four takes a line picked as one performance (pipeline/voice/README.md). Kokoro am_fenrir 0.9 = free fallback only.
 
+## Look and flow since SpaceX v5 (Albert, 27-28 Dec 2026; wins over the older lines on this page where they differ)
+- P28, P29, P30 -> relevant pictures, once each, tied text: RULES R1 (no check)
+- No white boxes for numbers, no 3D depth effect, no constant camera move; numbers shown in many ways.
+- V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (no check)
+
 ## Pilot look (Dec 2026 pilots): SUPERSEDED, look C is final. Do not use the dark palette or music below; only the Shorts layout numbers (1080x1920, caption box near y 1650) still apply
 
 ## Palette (dark explainer look)

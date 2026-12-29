@@ -69,6 +69,7 @@ def make_copy(p):
         if f.is_file() and f.suffix.lower() in ('.py', '.json', '.yaml', '.yml', '.txt', '.csv'): shutil.copy(f, copy / 'visuals' / f.name)
     (copy / 'visuals/backgrounds').symlink_to(video / 'visuals/backgrounds')
     if (video / 'visuals/archive').exists(): (copy / 'visuals/archive').symlink_to(video / 'visuals/archive')      # PILOT_LESSONS 207: archive pictures are real pictures too; the copy used to miss them
+    import scene_plan; scene_plan.copy_film(video, copy)      # a scene video's builder and narration: without them the copy is judged as another film and builds no page
     for f in ('status.md', 'media.json'): assert not (copy / f).exists(), f'{f} in a check copy'
 
 _STEPS = {'work': None, 'n': 0}
@@ -111,7 +112,10 @@ def pace_into_map(work, out, video=None):
     pace_probe.keep_probe(work, out)                                                   # kept beside the pack so a later difference can be diffed
     # (20 Dec 2026) judge only up to the end of the narration: after it comes the engine's end card, which holds by design (final_check skips it too).
     end = (narration_end(pathlib.Path(video)) if video else None) or narration_end(pathlib.Path(work))
-    r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe] + (['--dur', f'{end:.2f}'] if end else []), capture_output=True, text=True)
+    try: excuse = pace_probe.excused(video, work) if video else []
+    except pace_probe.NotJudged as e:
+        t = m.read_text().split('\n'); t.insert(1, f'PACE NOT RUN: {e}; nothing was measured'); m.write_text('\n'.join(t)); print(t[1]); return dict(fail=None, slow='', head=str(e))
+    r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe] + (['--dur', f'{end:.2f}'] if end else []) + excuse, capture_output=True, text=True)
     res = pace_check.summarise(r.stdout, r.returncode)
     t = m.read_text().split('\n')
     if res['fail'] is None:
@@ -149,13 +153,13 @@ def frame_into_map(video, work, out):
             f'FRAME PASS ({n} stills, no frame over 45% bare, no card over 40% empty; {nw} WARN)')
     t = m.read_text().split('\n'); t.insert(3, head); m.write_text('\n'.join(t)); print(head); return not nf
 
-def variety_into_map(video, out):
+def variety_into_map(video, out, work=None):
     """(20 Dec 2026, R17) the variety check (pipeline/qa/variety_check.py) on the picture plan, as a VARIETY line in map.md's header."""
     m = pathlib.Path(out) / 'map.md'
     if not m.exists() or not (ROOT / 'pipeline/qa/variety_check.py').exists() or not (pathlib.Path(video) / 'visuals/spec.py').exists(): return None
     import variety_check
-    fails, lines = variety_check.run(video)
-    head = (f'VARIETY FAIL ({len(fails)} problems: ' + ' | '.join(l.split('VARIETY', 2)[-1].strip()[:80] for l in lines if l.startswith('FAIL'))[:300] + '; python3 pipeline/qa/variety_check.py content/<folder>)') if fails else 'VARIETY PASS (no layout over twice in a row, none over a quarter of the video)'
+    fails, lines = variety_check.run(video, work=work)
+    head = (f'VARIETY FAIL ({len(fails)} problems: ' + ' | '.join(l.split('VARIETY', 2)[-1].strip()[:80] for l in lines if l.startswith('FAIL'))[:300] + '; python3 pipeline/qa/variety_check.py content/<folder>)') if fails else 'VARIETY PASS (' + lines[-1][:120] + ')'
     t = m.read_text().split('\n'); t.insert(4, head); m.write_text('\n'.join(t)); print(head); return not fails
 
 def r18_into_map(video, work, out, real=None):
@@ -173,7 +177,7 @@ def r18_into_map(video, work, out, real=None):
     def tf(v):
         f = pathlib.Path(out) / 'textfit.json'
         return text_fit.analyse(json.loads(f.read_text())['steps']) if f.exists() else (['TEXTFIT: no built page (work/page.html) to measure'], [], 'TEXTFIT: no measurement')
-    for label, fn in (('UNIQUE', unique_images.run), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
+    for label, fn in (('UNIQUE', lambda v: unique_images.run(v, work=work)), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
         try: f, w, i = fn(video)
         except Exception as e: f, w, i = [], [f'{label}: could not run ({type(e).__name__}: {str(e)[:80]})'], f'{label}: skipped'
         res[label] = (f, i)
@@ -193,6 +197,8 @@ def r19_into_map(video, out, real=None):
     import imagery_plan, unique_images, near_copy, scene_similarity, shot_kind
     video = pathlib.Path(video); real = pathlib.Path(real or video); strict = imagery_plan.r19_video(real); T = imagery_plan.targets()
     def count(v):
+        import scene_plan
+        if scene_plan.filmed(real): return [], [], 'COUNT: replaced for a scene video by UNIQUE (at least 3 pictures a paragraph on average; the limits Albert accepted, 28 Dec 2026)'
         pl = imagery_plan.plan(v); f, w, i = unique_images.analyse(pl['steps'], r19=True)
         f = [x for x in f if x.startswith('COUNT')]; n = len({p['name'] for p in imagery_plan.picture_list(pl['steps'])})
         return f, w, f'COUNT: {n} different pictures, {i.split(" distinct a paragraph")[0].split(", ")[-1]} distinct a paragraph (R19a: 8 a paragraph at least, 6 for every paragraph, target {T["r19"]["count"]["target"]:g})'
@@ -301,7 +307,7 @@ def main(a):
     pace_into_map(work, out, p['copy'])
     info_into_map(p['copy'], out)
     frame_into_map(p['copy'], work, out)
-    variety_into_map(p['copy'], out)
+    variety_into_map(p['copy'], out, work)
     r18_into_map(p['copy'], work, out, p['video'])
     r19_into_map(p['copy'], out, p['video'])
     picture_checks_into_map(p['copy'], work, out, p['video'], real_timings=p['timings'] == 'recorded' and not est_notes)

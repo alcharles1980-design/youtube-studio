@@ -114,25 +114,27 @@ def has(v, rel): return (pathlib.Path(v) / rel).exists()
 def checks(v, stage):
     """-> [(name, fn, applicable?, why not)] for the stage."""
     spec, claims = has(v, 'visuals/spec.py'), has(v, 'claims.yaml')
+    scene = has(v, 'visuals/SCENES.yaml')      # the film is built from it: a check that reads only spec.py would judge another film
+    drawn, note = spec and not scene, 'reads spec.py; this film is built from visuals/SCENES.yaml (contract render says SCENE-UNMEASURED)' if scene else 'no visuals/spec.py yet'
     rows = [('ai_tells', tool('ai_tells', 'ai_tells.py', lambda v_, c: [v_ / 'script.md'], ai_tells_ok), True, ''),
             ('fix_quotes', tool('fix_quotes', 'fix_quotes.py', lambda v_, c: [v_]), True, ''),
             ('contract script', contract('script'), True, ''),
             *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), claims, 'no claims.yaml yet') for n in ('quote_ground', 'xbrl_match', 'evidence_check')]]      # PILOT_LESSONS 217-219
     if stage == 'script': return rows
     env_vis = lambda v_, c: [v_]
-    rows += [('scene_events', tool('scene_events', 'scene_events.py', env_vis), spec, 'no visuals/spec.py yet'),
-             ('card_sources', tool('card_sources', 'card_sources.py', env_vis), spec and claims, 'no spec or claims'),
-             ('overlay_overlap', tool('overlay_overlap', 'overlay_overlap.py', env_vis), spec, 'no visuals/spec.py yet'),
+    rows += [('scene_events', tool('scene_events', 'scene_events.py', env_vis), drawn, note),
+             ('card_sources', tool('card_sources', 'card_sources.py', env_vis), (spec or scene) and claims, 'no spec or claims'),
+             ('overlay_overlap', tool('overlay_overlap', 'overlay_overlap.py', env_vis), drawn, note),
              ('docpage_quotes', tool('docpage_quotes', 'docpage_quotes.py', env_vis, lambda o: not re.search(r'^FAIL', o, re.M) and 'Traceback' not in o), has(v, 'visuals/panels.py') and (pathlib.Path(v) / 'research/sources').is_dir(), 'no visuals/panels.py or research/sources'),
-             ('variety_check', tool('variety_check', 'variety_check.py', env_vis), spec, 'no visuals/spec.py yet'),
-             *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), spec or has(v, 'visuals/imagery_plan.json'), 'no picture plan yet')       # R18 (20 Dec 2026): strict for R18 videos, advisory for older ones
+             ('variety_check', tool('variety_check', 'variety_check.py', env_vis), spec or scene, 'no visuals/spec.py yet'),
+             *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), spec or scene or has(v, 'visuals/imagery_plan.json'), 'no picture plan yet')       # R18 (20 Dec 2026): strict for R18 videos, advisory for older ones
                for n in ('unique_images', 'archive_sources', 'motion_check', 'layout_variety', 'text_fit', 'clips_check', 'spend_check', 'ai_disclosure',
                          'near_copy', 'scene_similarity', 'shot_kind')],     # the last three: R19 (20 Dec 2026), strict for videos from 2026-12-21 and SpaceX v5+
-             ('info_check', tool('info_check', 'info_check.py', lambda v_, c: [v_, '--quiet']), spec, 'no visuals/spec.py yet'),
-             ('plan_holds', tool('plan_holds', 'plan_holds.py', env_vis), spec and has(v, 'voice/sentences.json'), 'no spec or body timings yet'),
-             ('media_listed', tool('media_listed', 'media_listed.py', env_vis), spec, 'no visuals/spec.py yet'),
-             ('frame_fill', frame_fill, spec, 'no visuals/spec.py yet'),
-             ('contract render', contract('render', SET_ASIDE if stage == 'pictures' else ()), spec, 'no visuals/spec.py yet')]
+             ('info_check', tool('info_check', 'info_check.py', lambda v_, c: [v_, '--quiet']), drawn, note),
+             ('plan_holds', tool('plan_holds', 'plan_holds.py', env_vis), (spec and has(v, 'voice/sentences.json')) or scene, 'no spec or body timings yet'),
+             ('media_listed', tool('media_listed', 'media_listed.py', env_vis), spec or scene, 'no visuals/spec.py yet'),
+             ('frame_fill', frame_fill, spec or scene, 'no visuals/spec.py yet'),
+             ('contract render', contract('render', SET_ASIDE if stage == 'pictures' else ()), spec or scene, 'no visuals/spec.py yet')]
     return rows
 
 

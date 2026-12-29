@@ -49,7 +49,10 @@ def test_r19_checks_use_the_r19_scope_not_r18():
         imagery_plan.r19_video = lambda v: True
         ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('NEARCOPY', bad)]); assert not ok and 'FAIL' in lines[0], lines
     finally: imagery_plan.r18_video, imagery_plan.r19_video = old
-    assert imagery_plan.r19_video('content/2026-12-17-spacex-filings-story') is False
+    # the SpaceX folder: R19 is not strict for version 4 and strict from version 5 on (channel/RULES.md R19); read from a copy, so the film's own version does not decide this test
+    for version, strict in (('v4', False), ('v5', True)):
+        d = pathlib.Path(tempfile.mkdtemp()) / '2026-12-17-spacex-filings-story'; (d / 'visuals').mkdir(parents=True); (d / 'visuals/imagery.json').write_text(f'{{"version": "{version}"}}')
+        assert imagery_plan.r19_video(d) is strict, version
 
 def test_image_path_finds_archive_pictures():
     d = pathlib.Path(tempfile.mkdtemp()); (d / 'visuals/archive').mkdir(parents=True); (d / 'visuals/archive/nasa1.jpg').write_bytes(b'x')

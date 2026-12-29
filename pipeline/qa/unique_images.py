@@ -9,6 +9,7 @@
 R19a COUNT (Albert, 20 Dec 2026 21:42 ET; numbers: imagery_targets.json "r19"."count"), strict for R19 videos (imagery_plan.r19_video):
   FAIL  fewer than 8 different images a paragraph on average, or any paragraph under 6;  WARN  an average under the target of 16
   FAIL  the front picture changes sooner than min_front_hold_s (2.5 s) after the last change (more pictures must come through multi-image layouts, never faster cutting)
+A video filmed from visuals/SCENES.yaml is judged by scene_limits.py instead (limits Albert accepted, 28 Dec 2026 19:52 ET).
 Reads the video's imagery plan (imagery_plan.py). Without step times the gap rule is skipped with a WARN. Strict (FAIL) for R18 videos; advisory for older ones."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -62,7 +63,11 @@ def analyse(steps, t=None, r19=False):
     return fails, warns, f'UNIQUE: {len(uses)} images, {len(per)} paragraphs, {avg:.1f} distinct a paragraph, longest stretch without a new background {longest:.1f} s'
 
 
-def run(video, plan=None):
+def run(video, plan=None, at='film', work=None):
+    import scene_plan
+    if plan is None and scene_plan.filmed(video):      # a video filmed from visuals/SCENES.yaml has its own limits (accepted 28 Dec 2026)
+        import scene_limits
+        return scene_limits.run(video, at, work)
     pl = plan or ip.plan(video); f, w, i = analyse(pl['steps'], r19=ip.r19_video(video))
     return f, w + [f'UNIQUE: {n}' for n in pl['notes']], i
 

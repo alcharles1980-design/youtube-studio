@@ -1,0 +1,504 @@
+[
+ {
+  "p": 0,
+  "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else.",
+  "idx": [
+   0,
+   1
+  ],
+  "text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites. That was more than its 14.6 billion dollars of sales, so some of the money had to come from somewhere else.",
+  "sec": "Hook",
+  "para": 0,
+  "full_row": 0,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else."
+   }
+  ]
+ },
+ {
+  "p": 31,
+  "say": "It had not yet flown a single mission that brought in revenue.",
+  "idx": [
+   56
+  ],
+  "text": "It had not yet flown a single mission that brought in revenue.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 28,
+  "full_row": 31,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It had not yet flown a single mission that brought in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It had not yet flown a single mission that brought in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It had not yet flown a single mission that brought in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It had not yet flown a single mission that brought in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It had not yet flown a single mission that brought in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It had not yet flown a single mission that brought in revenue."
+   }
+  ]
+ },
+ {
+  "p": 32,
+  "say": "It's easy to think of SpaceX as a rocket company. But by twenty twenty-five, on our reading of the figures, it had become a satellite-internet business that builds its own rockets. Of those two, the rockets were the part losing money.",
+  "idx": [
+   57,
+   58,
+   59
+  ],
+  "text": "It's easy to think of SpaceX as a rocket company. But by 2025, on our reading of the figures, it had become a satellite-internet business that builds its own rockets. Of those two, the rockets were the part losing money.",
+  "sec": "Chapter 3: The dish pays",
+  "para": 29,
+  "full_row": 32,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It's easy to think of SpaceX as a rocket company. But by twenty twenty-five, on our reading of the figures, it had become a satellite-internet business that builds its own rockets. Of those two, the rockets were the part losing money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It's easy to think of SpaceX as a rocket company. But by twenty twenty-five, on our reading of the figures, it had become a satellite-internet business that builds its own rockets. Of those two, the rockets were the part losing money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It's easy to think of SpaceX as a rocket company. But by twenty twenty-five, on our reading of the figures, it had become a satellite-internet business that builds its own rockets. Of those two, the rockets were the part losing money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It's easy to think of SpaceX as a rocket company. But by twenty twenty-five, on our reading of the figures, it had become a satellite-internet business that builds its own rockets. Of those two, the rockets were the part losing money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It's easy to think of SpaceX as a rocket company. But by twenty twenty-five, on our reading of the figures, it had become a satellite-internet business that builds its own rockets. Of those two, the rockets were the part losing money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It's easy to think of SpaceX as a rocket company. But by twenty twenty-five, on our reading of the figures, it had become a satellite-internet business that builds its own rockets. Of those two, the rockets were the part losing money."
+   }
+  ]
+ },
+ {
+  "p": 34,
+  "say": "Months earlier, on the second of February twenty twenty-six, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.",
+  "idx": [
+   62
+  ],
+  "text": "Months earlier, on 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.",
+  "sec": "Chapter 4: A third business, and a share sale",
+  "para": 31,
+  "full_row": 34,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Months earlier, on the second of February twenty twenty-six, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Months earlier, on the second of February twenty twenty-six, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Months earlier, on the second of February twenty twenty-six, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Months earlier, on the second of February twenty twenty-six, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Months earlier, on the second of February twenty twenty-six, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Months earlier, on the second of February twenty twenty-six, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X."
+   }
+  ]
+ },
+ {
+  "p": 42,
+  "say": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow. Investors bought twenty-five billion dollars of its bonds, which means they lend it money now and get it back later, with interest. Some of that cleared an older debt, a stop-gap called a bridge loan.",
+  "idx": [
+   79,
+   80,
+   81
+  ],
+  "text": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow. Investors bought 25 billion dollars of its bonds, which means they lend it money now and get it back later, with interest. Some of that cleared an older debt, a stop-gap called a bridge loan.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 37,
+  "full_row": 42,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow. Investors bought twenty-five billion dollars of its bonds, which means they lend it money now and get it back later, with interest. Some of that cleared an older debt, a stop-gap called a bridge loan."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow. Investors bought twenty-five billion dollars of its bonds, which means they lend it money now and get it back later, with interest. Some of that cleared an older debt, a stop-gap called a bridge loan."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow. Investors bought twenty-five billion dollars of its bonds, which means they lend it money now and get it back later, with interest. Some of that cleared an older debt, a stop-gap called a bridge loan."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow. Investors bought twenty-five billion dollars of its bonds, which means they lend it money now and get it back later, with interest. Some of that cleared an older debt, a stop-gap called a bridge loan."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow. Investors bought twenty-five billion dollars of its bonds, which means they lend it money now and get it back later, with interest. Some of that cleared an older debt, a stop-gap called a bridge loan."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Eleven days after the share sale closed, SpaceX was back for more, this time to borrow. Investors bought twenty-five billion dollars of its bonds, which means they lend it money now and get it back later, with interest. Some of that cleared an older debt, a stop-gap called a bridge loan."
+   }
+  ]
+ },
+ {
+  "p": 44,
+  "say": "Start with the money coming in. Sales in the third quarter of twenty twenty-six were about two point six times what they had been a year earlier. About seventy-five percent of that jump came from AI.",
+  "idx": [
+   85,
+   86,
+   87
+  ],
+  "text": "Start with the money coming in. Sales in the third quarter of 2026 were about 2.6 times what they had been a year earlier. About 75 percent of that jump came from AI.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 38,
+  "full_row": 44,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Start with the money coming in. Sales in the third quarter of twenty twenty-six were about two point six times what they had been a year earlier. About seventy-five percent of that jump came from AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Start with the money coming in. Sales in the third quarter of twenty twenty-six were about two point six times what they had been a year earlier. About seventy-five percent of that jump came from AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Start with the money coming in. Sales in the third quarter of twenty twenty-six were about two point six times what they had been a year earlier. About seventy-five percent of that jump came from AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Start with the money coming in. Sales in the third quarter of twenty twenty-six were about two point six times what they had been a year earlier. About seventy-five percent of that jump came from AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Start with the money coming in. Sales in the third quarter of twenty twenty-six were about two point six times what they had been a year earlier. About seventy-five percent of that jump came from AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Start with the money coming in. Sales in the third quarter of twenty twenty-six were about two point six times what they had been a year earlier. About seventy-five percent of that jump came from AI."
+   }
+  ]
+ },
+ {
+  "p": 59,
+  "say": "That rocket is still new. Starship reached orbit for the first time in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation. SpaceX says it was also Starship's first mission to bring in revenue.",
+  "idx": [
+   120,
+   121,
+   122
+  ],
+  "text": "That rocket is still new. Starship reached orbit for the first time in the third quarter of 2026, carrying 26 Starlink satellites of a new generation. SpaceX says it was also Starship's first mission to bring in revenue.",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 47,
+  "full_row": 59,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That rocket is still new. Starship reached orbit for the first time in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation. SpaceX says it was also Starship's first mission to bring in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That rocket is still new. Starship reached orbit for the first time in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation. SpaceX says it was also Starship's first mission to bring in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That rocket is still new. Starship reached orbit for the first time in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation. SpaceX says it was also Starship's first mission to bring in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That rocket is still new. Starship reached orbit for the first time in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation. SpaceX says it was also Starship's first mission to bring in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That rocket is still new. Starship reached orbit for the first time in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation. SpaceX says it was also Starship's first mission to bring in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That rocket is still new. Starship reached orbit for the first time in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation. SpaceX says it was also Starship's first mission to bring in revenue."
+   }
+  ]
+ },
+ {
+  "p": 64,
+  "say": "In SpaceX's words, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight.",
+  "idx": [
+   135
+  ],
+  "text": "In SpaceX's words, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
+  "sec": "Chapter 6: What SpaceX says it is building",
+  "para": 49,
+  "full_row": 64,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In SpaceX's words, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In SpaceX's words, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In SpaceX's words, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In SpaceX's words, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In SpaceX's words, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In SpaceX's words, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight."
+   }
+  ]
+ },
+ {
+  "p": 72,
+  "say": "Nothing came of it. On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. It would carry on as a separate company.",
+  "idx": [
+   152,
+   153,
+   154
+  ],
+  "text": "Nothing came of it. On 7 December 2026, SpaceX said the two sides were \"unable to reach agreement on price and other terms\". It would carry on as a separate company.",
+  "sec": "Chapter 7: Good news, then what could go wrong",
+  "para": 55,
+  "full_row": 72,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Nothing came of it. On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. It would carry on as a separate company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Nothing came of it. On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. It would carry on as a separate company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Nothing came of it. On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. It would carry on as a separate company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Nothing came of it. On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. It would carry on as a separate company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Nothing came of it. On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. It would carry on as a separate company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Nothing came of it. On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. It would carry on as a separate company."
+   }
+  ]
+ },
+ {
+  "p": 77,
+  "say": "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking.",
+  "idx": [
+   165,
+   166
+  ],
+  "text": "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking.",
+  "sec": "Payoff",
+  "para": 58,
+  "full_row": 77,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking."
+   }
+  ]
+ }
+]
