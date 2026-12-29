@@ -206,6 +206,45 @@ def test_a_cloud_pack_is_not_read_after_its_inputs_change_and_nothing_older_take
         for u in undo: u()
 
 
+def test_listing_the_film_and_other_steps_before_the_send_leave_the_pack_read():
+    """cloudpics_review2:F5: the pre-send check lists the film in media.json; that made the film's own pack unread. And every other normal step between the pack and the send"""
+    d = tmp(); name = '2026-12-25-t'; v = d / 'content' / name; v.mkdir(parents=True)
+    def put(rel, text): f = d / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text)
+    media = lambda **files: json.dumps(dict(repo_id='r', folder='f/', files={k: dict(sha256=x) for k, x in files.items()}))
+    for r in packs.PACK_ROOTS: put(r, "run('seam_stills.py')\n" if r.endswith('pictures_pack.py') else '')
+    put('pipeline/qa/seam_stills.py', 'import build\n'); put('pipeline/render/engine/build.py', ''); put('pipeline/qa/pre_albert.py', ''); put('pipeline/render/cloud_render.py', '')
+    put(f'content/{name}/media.json', media(**{'voice/v6/final/body.wav': 'a'}))
+    for n in ('status.md', 'captions.srt', 'UPLOAD.md'): put(f'content/{name}/{n}', 'before')
+    put('sessions/costs.csv', 'a\n'); put('content/BOARD.md', 'b\n')
+    film_repo(d, name); base.git(d, 'add', '-A'); base.git(d, 'commit', '-qm', 'all'); head = base.git(d, 'rev-parse', 'HEAD')
+    mark = d / 'WORK/p'; mark.mkdir(parents=True); (mark / 'cloud_pack.json').write_text(json.dumps(dict(commit=head)))
+    assert packs.stale(mark, v) is None, packs.stale(mark, v)
+    put(f'content/{name}/media.json', media(**{'voice/v6/final/body.wav': 'a', 'renders/full.mp4': 'b'}))
+    for n in ('status.md', 'captions.srt', 'UPLOAD.md'): put(f'content/{name}/{n}', 'after')
+    put('sessions/costs.csv', 'a\nb\n'); put('content/BOARD.md', 'c\n'); put('pipeline/qa/pre_albert.py', '# changed\n'); put('pipeline/render/cloud_render.py', '# changed\n')
+    put('pipeline/qa/a_new_gate.py', ''); put('pipeline/qa/cold_review_prompt.md', 'x'); put('pipeline/voice/known_names.txt', 'x')
+    assert packs.stale(mark, v) is None, packs.stale(mark, v)
+    put(f'content/{name}/media.json', media(**{'voice/v6/final/body.wav': 'NEW'}))
+    assert 'media.json' in packs.stale(mark, v)
+    put(f'content/{name}/media.json', media(**{'voice/v6/final/body.wav': 'a'})); put('pipeline/render/engine/build.py', '# changed\n')
+    assert 'build.py' in packs.stale(mark, v), 'a program the pack runs'
+    real = {pathlib.PurePosixPath(f).name for f in packs.pack_code(ROOT, ROOT / 'content/2026-12-17-spacex-filings-story')}
+    assert {'build.py', 'shoot.py', 'seam_stills.py', 'pace_check.py', 'motion_check.py', 'text_fit.py', 'legibility.py', 'scene_similarity.py', 'ocr_check.py', 'prep_lines.py'} <= real, real
+    assert not {'pre_albert.py', 'cloud_render.py', 'scrap_check.py', 'directed.py', 'sound_check.py', 'listen_check.py'} & real, real
+
+
+def test_motion_is_no_pass_without_a_probe_film():
+    """cloudpics_review2:F6"""
+    import motion_check
+    d = tmp(); v = d / '2026-12-25-t'; (v / 'visuals').mkdir(parents=True); (v / 'visuals/spec.py').write_text('SPEC = []\n'); got = []
+    undo = [patched(contract_check, 'r18_video', lambda v: True), patched(contract_check, 'newest_pack', lambda v: None), patched(contract_check, 'R18_CHECKS', [('MOTION', 'motion_check')]),
+            patched(motion_check, 'run', lambda v, **k: ([], [], 'MOTION: 3 paragraph(s) read'))]
+    try: contract_check.check_r18(v, lambda s, m: got.append((s, m)))
+    finally:
+        for u in undo: u()
+    assert [s for s, _ in got] == ['WARN'] and 'NOT measured' in got[0][1], got
+
+
 def test_only_the_newest_job_of_a_commit_is_placed():
     """cloudpics_review1:F3"""
     placed = []
