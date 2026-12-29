@@ -1,0 +1,5 @@
+Space.com, "What's next for SpaceX's Starship after its historic flight test?", 21 Apr 2023, quoting Elon Musk's post on Twitter of 20 Apr 2023
+URL: https://www.space.com/spacex-starship-flight-test-whats-next
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+"Congrats @SpaceX team on an exciting test launch of Starship! Learned a lot for next test launch in a few months," company founder and CEO Elon Musk said via Twitter yesterday , shortly after the test flight's explosive conclusion.

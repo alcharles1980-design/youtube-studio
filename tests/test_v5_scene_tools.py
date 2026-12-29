@@ -17,6 +17,11 @@ def safe(fn):
     except BaseException as e: return f'{type(e).__name__}: {e}'
 
 
+def scene_words(el):
+    import scene_plan
+    return scene_plan.drawn_texts(el)
+
+
 def pic(name, words, credit, on, text, typ='label'):
     return f'  - file: visuals/backgrounds/{name}.jpg\n    from_words: "{words}"\n    seconds: 2.0\n    credit: "{credit}"\n    text: {{type: {typ}, words: "{text}", arrives_on: "{on}", at_about_s: 1.0, place: bottom left}}\n'
 
@@ -69,11 +74,23 @@ with tempfile.TemporaryDirectory() as tmp:
     check('v5: it never says drawn, non-realistic or copies no real person', not any(x in facts for x in ('drawn', 'non-realistic', 'copies no real person')), facts)
     check('v5: the sheet\'s own Yes line passes the No test', not ai_disclosure.NO.search(facts.lower()) if hasattr(ai_disclosure, 'NO') else False)
 
+    said = safe(lambda: scene_words({'k': 'say', 'words': [['the', 0.0], ['4.4', 0.017], ['billion', 1.337]], 't0': 3.0}))
+    check('v6: a quote drawn word by word gives its words and no start time', said == ['the', '4.4', 'billion'], said)
     flagged = {'contains_synthetic_media': True}
     check('v5: the synthetic-media flag alone never says AI video clips are used', safe(lambda: publish_prep.clips_shown(v, flagged, [{'file': 'a.jpg'}])) is False)
     check('v5: a clip among the scene pictures is said', safe(lambda: publish_prep.clips_shown(v, {}, [{'file': 'a.mp4'}])) is True)
     check('v5: an older video keeps the flag', safe(lambda: publish_prep.clips_shown(v, flagged, None)) is True)
     check('v5: a scene film ends with its last word, with no 4 s tail', safe(lambda: publish_prep.film_length([(0, 936.4, '', 1)], [])) == 936.52 and safe(lambda: publish_prep.film_length([(0, 936.4, '', 1)], None)) == 940.52)
+
+    check('v6: no quiet ending in the scene file, none said', safe(lambda: publish_prep.ending(v)) == (0.0, ''), safe(lambda: publish_prep.ending(v)))
+    q = video(tmp, '2026-12-30-quiet-end'); sf = q / 'visuals/SCENES.yaml'; sf.write_text('end:\n  tail_s: 8\n  line: Most pictures are made with AI.\n' + sf.read_text())
+    check('v6: the quiet ending is read, counted in the length and given as room for the end screen', safe(lambda: publish_prep.ending(q)) == (8.0, 'Most pictures are made with AI.')
+          and safe(lambda: publish_prep.film_length([(0, 936.4, '', 1)], [], 8.0)) == 944.52 and safe(lambda: publish_prep.end_card_seconds(q)) == 8.0, safe(lambda: publish_prep.ending(q)))
+    g = q / 'visuals/v5/graphics.yaml'; g.write_text(g.read_text() + 'payer_pictures:\n  A: [visuals/backgrounds/face.jpg, "PAINTED PORTRAIT"]\n  B: [visuals/backgrounds/one.jpg, ""]\n  C: [visuals/backgrounds/new.jpg, ""]\n')
+    extra = safe(lambda: publish_prep.small_pictures(q, publish_prep.scene_pictures(q)))
+    check('v6: a small picture inside a chart is counted once, and only when the scene file does not list it', [x['credit'] for x in extra] == ['PAINTED PORTRAIT', 'ILLUSTRATION'], extra)
+    lined = safe(lambda: publish_prep.ai_facts(publish_prep.scene_pictures(q), False, 'Most pictures are made with AI.'))
+    check('v6: a film with one line at the end is not said to label its pictures', 'credited ILLUSTRATION' not in lined and 'one line at the end' in lined and '**Yes**' in lined, lined)
 
     out = []; add = lambda l, m: out.append((l, m))
     cc.check_pictures(v, [('', '', 'Alpha rockets fly high today.'), ('', '', 'Beta dishes sell very well indeed.')], '$9bn 10-Q Q3 2026 12', add)
@@ -170,6 +187,18 @@ with tempfile.TemporaryDirectory() as tmp:
                        ('a picture missing', lambda B: B.pop()), ('a picture too many', lambda B: B.append(dict(B[0], id='p09.9.0'))), ('no credit', lambda B: B[0]['add'].pop(3))):
         build(b, edit); got = film(b)
         check(f'v5: a built page with {what} fails', any(l == 'FAIL' and m.startswith('SCENE-PAGE') for l, m in got), got)
+    plain = (b / 'visuals/SCENES.yaml').read_text()      # P32 (Albert, 28 Dec 2026): no ILLUSTRATION label on each picture, one line on the last one
+    def unlabel(B):
+        for x in B: x['add'] = [o for o in x['add'] if o.get('t') != 'ILLUSTRATION']
+    def with_line(B): unlabel(B); B[-1]['add'].append({'k': 'src', 't': 'Most pictures are illustrations made with AI.'})
+    build(b, unlabel); got = film(b)
+    check('v6: no label on the pictures and no line at the end fails', any(l == 'FAIL' and 'no line that says so' in m for l, m in got), got)
+    (b / 'visuals/SCENES.yaml').write_text('end: {tail_s: 8, line: "Most pictures are illustrations made with AI."}\n' + plain)
+    build(b, unlabel); got = film(b)
+    check('v6: a line in the plan that the last picture does not draw fails', any(l == 'FAIL' and 'no line that says so' in m for l, m in got), got)
+    build(b, with_line); got = film(b)
+    check('v6: no label on the pictures and the line drawn at the end passes', not any(l == 'FAIL' and m.startswith('SCENE-PAGE') for l, m in got), got)
+    (b / 'visuals/SCENES.yaml').write_text(plain)
     build(b); (b / 'visuals/spec.py').write_text('SPEC = []\n'); got = film(b)
     check('v5: a stub scene file beside a film built from spec.py fails', any(l == 'FAIL' and 'names no BUILDER' in m for l, m in got), got)
     (b / 'visuals/SCENES.yaml').write_text((b / 'visuals/SCENES.yaml').read_text().replace('words: "Today"', 'words: "TBD"'))

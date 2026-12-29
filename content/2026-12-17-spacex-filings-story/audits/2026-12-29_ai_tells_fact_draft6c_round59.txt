@@ -1,0 +1,86 @@
+sentences 193, words 2794, mean 14.5, sd 6.2, short(<=5) 12, long(>=25) 8
+questions: 8
+
+PHRASE HITS
+
+TRIPLETS
+    dollars building data centres, rockets and satellites.
+   Its own filings, with records from NASA and from the FAA,
+    new money was for deliveries, so it depended on flying again and again.
+   shipping firms, other businesses and governments,
+   Add interest on its debt, tax and the rest, and its costs came to about 4.
+   and so did subscriptions, data deals and access to its Grok AI models.
+    on its list was AI computing, then launch and satellites.
+    of about 100 billion dollars, most of it cash and the rest lent to governments.
+    profit of 705 million dollars, before interest and tax.
+    centres full of AI computers, rockets and launch sites, and Starlink satellites.
+    of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for AI.
+   One is Terafab, a chip project with Tesla and Intel,
+   Next came NASA, milestone by milestone and later delivery by delivery.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   The milestone money helped pay for the Falcon 9 rocket and the Dragon capsule, and within a few years both were flying. | Dragon, by SpaceX's count, was the first commercial spacecraft to deliver cargo to the space stati
+   Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025. | After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars. | That profit alone was
+   After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars. | That profit alone was more than the rocket business brought in from all of its sales that year. | The satellites tha
+   That profit alone was more than the rocket business brought in from all of its sales that year. | The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX. | Counting by weight, Space
+   That was about 4.6 years of sales, at its 2025 pace. | Growth is what the prospectus said the money was for. | First on its list was AI computing, then launch and satellites.
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+   Not every number is going up, either. Launches fell to 35 in the third quarter of 2026, from 44 a year earlier.
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['raising']: NASA later added more to the deal, but in the end SpaceX put...
+  ['flying']: Unlike the milestone payments, this new money was for delive...
+  ['dragon']: The milestone money helped pay for the Falcon 9 rocket and t...
+  ['internet']: Back in January 2015, Musk had told an audience in Seattle t...
+  ['while']: Profit also takes off the wear on equipment bought earlier, ...
+  ['cents']: For every dollar of AI sales that quarter, SpaceX spent abou...
+  ['starship']: One of the new orders is to land cargo on the Moon with Star...
+  ['starship']: Starship reached orbit for the first time in the third quart...
+  ['operating']: Starlink's operating profit in the third quarter was about d...
+  ['customer']: A single customer of the AI business accounted for 34.5 perc...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.42  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 6  [flag >= 5]
+  spoken sentences over 25 words: 6  [ear rule: one breath; keep few]
+  distinct first words: 0.55  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors.
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 52 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  5 (1.8 per 1k words): , keeping, , using, , shipping, , running, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spacex spent billion dollars; so who has paid; who has paid for; has paid for spacex; which of the three; of the three pays; the three pays for; three pays for the; pays for the others; pay for spacex's next; to the space station; paying its own running; its own running costs; on our reading of; our reading of the
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars.
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)

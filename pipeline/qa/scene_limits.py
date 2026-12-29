@@ -64,7 +64,15 @@ def measure(video, work=None, pages=True):
         items.append(it)
     for a, b in zip(items, items[1:]):      # a picture is on screen until the next one starts
         if a['t0'] is not None: a['end'] = b['t0']
+    if built and items: items[-1]['end'] = max(items[-1]['t0'], items[-1]['end'] - silent_end(v))
     return items, how
+
+
+def silent_end(video):
+    """Seconds the last picture holds after the last word for YouTube's end screen (SCENES.yaml `end: tail_s`; lesson 232): not judged as a long picture."""
+    import yaml
+    d = yaml.safe_load((pathlib.Path(video) / scene_plan.FILE).read_text())
+    return min(float(((d.get('end') if isinstance(d, dict) else None) or {}).get('tail_s') or 0), 20.0)      # YouTube's end screen lasts at most 20 s (build_scenes refuses more)
 
 
 def stretches(items):

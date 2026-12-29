@@ -1,0 +1,26 @@
+SCRAP CHECK: FAIL: 25 scraps or cut words in 81 takes of narration.wav
+  0:00.01  passage 000  head         0.30 s, peak -4 dB
+  0:00.34  passage 000  head         0.07 s, peak -25 dB
+  0:23.51  passage 002  head         0.15 s, peak -30 dB
+  0:30.79  passage 003  head         0.10 s, peak -17 dB
+  0:47.14  passage 005  head         0.28 s, peak -16 dB
+  0:47.67  passage 005  head         0.16 s, peak -23 dB
+  1:41.48  passage 009  head         0.12 s, peak -25 dB
+  2:00.50  passage 009  tail         0.08 s, peak -37 dB
+  2:38.56  passage 014  head         0.08 s, peak -23 dB
+  3:26.15  passage 019  head         0.14 s, peak -15 dB
+  4:01.63  passage 022  head         0.18 s, peak -12 dB
+  4:17.79  passage 023  head         0.06 s, peak -15 dB
+  4:17.88  passage 023  head         0.14 s, peak -28 dB
+  5:50.80  passage 032  head         0.26 s, peak -15 dB
+  6:06.65  passage 033  head         0.04 s, peak -30 dB
+  7:06.20  passage 038  head         0.04 s, peak -30 dB
+  7:20.56  passage 038  tail         0.02 s, peak -30 dB
+  7:23.01  passage 039  tail         0.09 s, peak -28 dB
+  7:50.31  passage 042  head         0.02 s, peak -25 dB
+  7:50.35  passage 042  head         0.22 s, peak -22 dB
+  9:24.15  passage 049  head         0.08 s, peak -20 dB
+  10:11.77  passage 053  head         0.13 s, peak -31 dB
+  10:42.60  passage 056  head         0.17 s, peak -35 dB
+  11:23.09  passage 060  head         0.23 s, peak -25 dB
+  13:11.10  passage 069  head         0.10 s, peak -28 dB

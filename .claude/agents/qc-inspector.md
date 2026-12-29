@@ -37,4 +37,4 @@ R19 -> find near-copies, the same scene twice within 30 s, fewer than 8 differen
 
 P28, P29, P30 -> check the render for headline, tied text, right object, flow (no check)
 V15, V16, V17 -> flat, distant or breaths: report times for his ear (no check)
-V18, P31, P32 -> listen at every join, look at hands and objects, no repeated label (no check)
+V18, P31, P32 -> listen at every join, look at hands and objects, no repeated label (test_pipeline_scrap_check)

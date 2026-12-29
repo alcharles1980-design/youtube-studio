@@ -1,0 +1,9 @@
+SpacePolicyOnline.com, Marcia Smith, "Starship Demonstrates Full Reusability on Flight 16", 22 Dec 2026, with Elon Musk's X post of 22 Dec 2026 embedded in full
+URL: https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/ (his post: https://x.com/elonmusk, 22 Dec 2026; X would not open here)
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+SpaceX’s 16th Starship flight demonstrated full reusability for the first time with both the Booster and Ship returning to the launch tower at Starbase, TX. Segments of other rockets, including NASA’s Space Shuttle, could be reused, but Starship is the first orbital-class vehicle where all of it can be launched multiple times.
+[...]
+All went well and Ship returned to the launch tower about 2:46 pm ET (1:46 pm Central) where it was caught by the Mechazilla arms, or “chopsticks.”
+[...]
+Today marks the first time in history that an orbital rocket has been recovered in its entirety!! Both ship and booster are in good shape and will be reflown. Reusability is the fundamental breakthrough needed to make life multiplanetary, as it is, for practical purposes, impossible to do so with expendable rockets. Congratulations to the incredible SpaceX team! Best rocket engineers ever. ✨ Ad Astra ✨ — Elon Musk (@elonmusk) December 22, 2026

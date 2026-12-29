@@ -1,0 +1,5 @@
+NASA Office of Inspector General, IG-16-025, "NASA's Response to SpaceX's June 2015 Launch Failure", 28 Jun 2016
+URL: https://oig.nasa.gov/wp-content/uploads/2024/02/IG-16-025.pdf
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+On June 28, 2015, just 2 minutes after liftoff, Space Exploration Technologies Corporation’s (SpaceX) seventh cargo resupply mission (SPX-7) to the International Space Station (ISS or Station) failed, destroying $118 million of NASA cargo, including an International Docking Adapter (Adapter) the Agency planned to use when it begins flying astronauts to the Station on commercial vehicles. In the aftermath of the failure, SpaceX suspended resupply missions pending completion of an investigation into its cause, relicensing of its launch vehicle by the Federal Aviation Administration (FAA), and acceptance by NASA of the company’s corrective actions.

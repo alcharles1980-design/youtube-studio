@@ -220,6 +220,6 @@ of cases; never as a rule for the future or as something the viewer should do (`
 Dated corrections to the sections above (15 Dec 2026 ET): (1) four places still say "no logos" (the compliance prompt, two agent files, the safety check's message); section E above, an official wordmark on Albert's request recorded in that video's logos `SOURCES.md`, is the rule. (2) The upload sheet's line that the voice "copies no real person" is unproven; it rests on where the reference voice came from (`channel/RIGHTS.md`, "The voice statement"; ours, awaiting Albert). Boxes for platform rules are in `content/_template/status.md` sections 10 and 12.
 
 ## Dated line, 28 Dec 2026 (Albert, 23:23 ET): the on-screen label
-P32 -> no label on the pictures, one line at the end (no check)
+P32 -> no label on the pictures, one line at the end (scene_plan)
 
 What does not change: YouTube's altered-content question is answered **Yes** whenever realistic AI pictures are used, the description says it, and real people are only painted portraits with their credit. YouTube's own rule asks for the upload answer, not for a label on each picture (section 3 above).

@@ -1,6 +1,6 @@
-# Packaging worksheet: SpaceX v5 (process: channel/PACKAGING.md)
+# Packaging worksheet: SpaceX v6 (process: channel/PACKAGING.md)
 
-Draft of 28 Dec 2026 (packager). Nothing here is approved by Albert yet.
+Draft of 28 Dec 2026 for v5, brought up to date for v6 on 29 Dec 2026 (packager). Nothing here is approved by Albert yet.
 
 **Albert's preference, 28 Dec 2026 03:35 ET (voice-to-text), on the two thumbnails:** "I like masks profit engine". Read as MUSK'S PROFIT ENGINE. So that pair is now A, the lead, and MUSK'S AI BILL is B, the test. He saw them with the letters the other way round ("V5 thumbnail B.png" was PROFIT ENGINE). This is not an approval of the title, the thumbnails or the description.
 
@@ -40,15 +40,16 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 | B, the test | MUSK'S / AI BILL | title B, no repeat | painted Musk v5_musk4 (p52.1), data-centre racks v5r_p05_03 (p05.2) | thumbnail/thumbnail-b.png |
 | A, the lead | MUSK'S / PROFIT ENGINE | title A, no repeat | painted Musk v5_musk5 (p54.1), satellite dish v5_p04_02 (no longer in the film, see below) | thumbnail/thumbnail.png |
 - True to the film: B, "The biggest bill, though, is for AI" (p49) and "AI took most of the building money" (p44). A, "Only Starlink was paying its own running costs" (p40, nine months of 2026).
+- **Checked again for v6 (29 Dec 2026):** both pairs still hold. The lines above are spoken unchanged, at 10:41 ("Only Starlink was paying its own running costs"), 11:47 and 13:11. Title B's question is asked at 0:30 and answered at 15:47. "Really" promises no secret the film does not have: the answer is founder, investors, NASA, Starlink's customers, then the buyers of shares and bonds. The founder's story is new and neither pair promises it: that under-promises, it does not mislead.
 - No dollar figure beside Musk's name: the money is SpaceX's.
 - **Rule clash, his later words followed:** PACKAGING section 2, RULES R6 and the status.md box ask for a drawn caricature, the cartoon Analyst and the white layout with a yellow bar. V5_NOTES.md (21, 23 and 27 Dec) asks for realistic, not cartoon, no repeated white, yellow and red card, and approved the painted Musk style. So: paintings, realistic pictures, no Analyst, no card, no logo of anyone's, ours included.
 - The lead was polished after he saw it: a larger headline and a slightly smaller dish; same words, portrait and colours. The version he saw: thumbnail/seen/profit_engine_seen_by_albert_2026-12-28.png.
-- **Lead thumbnail and the film:** this exact dish picture is no longer in the film. The film shows Starlink's dish as a flat white panel (p04.1) and has a similar round white dish at p34.2. The dish stands for satellite internet; Albert liked the picture, so it was not changed. His call.
+- **Lead thumbnail and the film:** this exact dish picture is no longer in the film. The film shows Starlink's dish as a flat white panel (p04.1) and has a similar round white dish at 1:02 (p05). The dish stands for satellite internet; Albert liked the picture, so it was not changed. His call.
 - Made locally with Pillow and OpenCV, $0. Rebuild: SPACEX_V5_PICS=<backgrounds folder> python3 thumbnail/make_thumbnail.py (and _b).
 - Checked at 320 px: [x] words readable [x] Musk recognisable [x] nothing that matters under the timestamp [x] no lettering in the pictures
 
 ## 4. Description, tags, hashtags, chapters: metadata.json and UPLOAD.md
-- Chapters are drafts from the final narration's word times: check after the render.
+- Chapters are final for v6: from the voice timings, checked on frames of the finished film (29 Dec 2026).
 
 ## 5. A/B test log (YouTube Studio > Content > the video > Title or Thumbnail > A/B Testing)
 | Started | Test (titles / thumbnails / pairs) | Options | Ended | Result (Winner / Performed Same / Inconclusive) | Watch-time shares |

@@ -224,6 +224,55 @@
       "what": "v5 thumbnail B (MUSK'S AI BILL), not approved",
       "sha256": "112481c61264b51b82babecb90cc4f4c5e6fecf37764a5fe2db8971ebf103cb1",
       "size": 1288180
+    },
+    "voice/v6/final/body.wav": {
+      "what": "SpaceX v6 narration (draft 6c, 17:09, raw takes, scraps cut at the joins); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "00e40d62608a42152edf2941b8824ee35f5152c98ffe83cbb5fbe1f1e5eec082",
+      "size": 95222954
+    },
+    "voice/v6/final/hook.wav": {
+      "what": "SpaceX v6 narration (draft 6c, 17:09, raw takes, scraps cut at the joins); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "b74254f86dde4fa02e18ab6758084180ffb04a5757a96900c80805632185a4e9",
+      "size": 3605838
+    },
+    "voice/v6/final/hook_mix.wav": {
+      "what": "SpaceX v6 narration (draft 6c, 17:09, raw takes, scraps cut at the joins); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "7b40c058b3df32bef6c2722a7bfed876e289978bd5f396070caa936ea18eb8c3",
+      "size": 7211598
+    },
+    "voice/v6/final/narration.wav": {
+      "what": "SpaceX v6 narration (draft 6c, 17:09, raw takes, scraps cut at the joins); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "92944ee62cdf9c1ffff2de04d1105d447d11fba8a3b6d39827cd390ba4b45f92",
+      "size": 98828714
+    },
+    "voice/v6/final/narration_words.json": {
+      "what": "SpaceX v6 narration (draft 6c, 17:09, raw takes, scraps cut at the joins); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "c2a404b6ba0cd2f483e550035e7ef3bb5b82d4acf408473220ebe35e31b59b76",
+      "size": 88133
+    },
+    "voice/v6/final/sentences.json": {
+      "what": "SpaceX v6 narration (draft 6c, 17:09, raw takes, scraps cut at the joins); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "1a5c1317876cd989ed13e24cd7c2d76fdeb4b0c6ad698c3df0f7fdcb044101ae",
+      "size": 181344
+    },
+    "voice/v6/final/takes_directed.json": {
+      "what": "SpaceX v6 narration (draft 6c, 17:09, raw takes, scraps cut at the joins); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "528a05e3e06f4561907da1d697bdf55a0d4a53e5ea7ad6ae8e7c4033088cfa3c",
+      "size": 11888
+    },
+    "voice/picks/v6_full/": {
+      "what": "v6 pick folder: wav/NNN.wav = the take used for passage NNN (87, untrimmed), takes.json",
+      "files": 87
+    },
+    "previews/full-v6-phone-720p.mp4": {
+      "what": "SpaceX v6, phone copy, 29 Dec 2026",
+      "sha256": "2d430a788a379b7ffceeb87d33bfd592c5f31332708e576357095ffd61f31a8e",
+      "size": 62240831
+    },
+    "renders/full-v6-upload-1080p.mp4": {
+      "what": "SpaceX v6, 1080p upload copy, 17:17, 29 Dec 2026 (not approved, not uploaded to YouTube)",
+      "sha256": "7c302bdd23b5f7fb95fa90e4e75151a0c42f4f23e1c446b14e94b41a8887cbb8",
+      "size": 384283509
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."

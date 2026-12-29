@@ -1,0 +1,134 @@
+# Listen-back check: 43 of 188 sentences to listen to (worst first)
+
+Stamp: sentences body_sentences.json sha256 d97230c1895da90d; model small.en; mode full
+79 sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).
+
+- 11:04.6 (0.00)
+  - script: NUMBER? UNCLEAR? rockets, | For the rockets it was about 91 cents, and for Starlink only about 29 cents.
+  - heard:  For  the  rockets,  it  was  about  $0 .91,  and  for  Starlink,  only  about  $0 .29.
+- 5:25.7 (0.73)
+  - script: UNCLEAR? Star, Shield, | There's even a secure version, Starshield, for US national security.
+  - heard:  There's  even  a  secure  version,  Star  Shield,  for  U .S.  national  security.
+- 15:49.9 (0.89)
+  - script: UNCLEAR? comes | On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end.
+  - heard:  On  the  12th  of  June,  2027,  the  lockup  on  Musk's  own  shares,  the  agreement  that  has  kept  them  from  being  sold,  comes  to  an  end.
+- 10:25.3 (0.92)
+  - script: UNCLEAR? After | That's the number we started with.
+  - heard:  That's  the  number  we  started  with.  After
+- 6:38.5 (0.93)
+  - script: UNCLEAR? accompanied | Then, in June 2026, SpaceX published its prospectus, the document a company files before selling shares to the public.
+  - heard:  Then,  in  June  2026,  SpaceX  published  its  prospectus.  The  document  accompanied  files  before  selling  shares  to  the  public.
+- 8:33.9 (0.94)
+  - script: RUSHED END? "borrow." 0.26s ENDS RISING? pitch +23% | Eleven days after the share sale closed, SpaceX was back for more, this time to borrow.
+  - heard:  11  days  after  the  share  sale  closed,  SpaceX  was  back  for  more,  this  time  to  borrow.
+- 14:40.1 (0.94)
+  - script: ENDS RISING? pitch +23% | Word came on 20 October 2026, when SpaceX said its board had set up a special committee to look at combining the two.
+  - heard:  Word  came  on  the  20th  of  October,  2026,  when  SpaceX  said  its  board  had  set  up  a  special  committee  to  look  at  combining  the  two.
+- 3:16.5 (0.95)
+  - script: UNCLEAR? 2008, | On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.
+  - heard:  On  the  23rd  of  December  2008,  NASA  gave  SpaceX  a  contract  worth  $1 .6  billion  for  12  cargo  flights  to  the  space  station  using  Dragon,  the  company's  capsule.
+- 2:59.9 (0.95)
+  - script: UNCLEAR? liquid | According to the FAA, it was the first successful orbital flight of a privately developed and operated liquid-fuelled rocket.
+  - heard:  According  to  the  FAA,  it  was  the  first  successful  orbital  flight  of  a  privately  developed  and  operated  liquid -fueled  rocket.
+- 4:50.9 (0.95)
+  - script: UNCLEAR? beamed, internet | Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.
+  - heard:  Starting  in  2019,  SpaceX  launched  cargo  of  its  own,  the  first  Starlink  satellites  which  beamed  internet  down  from  space.
+- 10:12.1 (0.96)
+  - script: UNCLEAR? like RUSHED END? "satellites." 0.46s | By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites.
+  - heard:  By  building,  we  mean  things  that  last  for  years  like  data  centers  full  of  AI  computers,  rockets  and  launch  sites,  and  Starlink  satellites.
+- 9:17.8 (0.97)
+  - script: ENDS RISING? pitch +7% | It had started renting out its computing power, to customers such as the AI firm Anthropic.
+  - heard:  that.  It  had  started  renting  out  its  computing  power  to  customers  such  as  the  AI  firm,  Anthropic.
+- 5:16.3 (0.98)
+  - script: UNCLEAR? There's | Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.
+  - heard:  Besides  homes,  it  sells  to  airlines,  shipping  firms,  other  businesses  and  governments,  and  reaches  ordinary  phones  through  carriers  such  as  T -Mobile.  There's
+- 4:40.1 (1.00)
+  - script: ENDS RISING? pitch +11% | A rocket that can fly that often still needs something to carry.
+  - heard:  A  rocket  that  can  fly  that  often  still  needs  something  to  carry.
+- 5:11.5 (1.00)
+  - script: ENDS RISING? pitch +9% | A launch is paid for once, but a subscription brings money in every month.
+  - heard:  A  launch  is  paid  for  once,  but  a  subscription  brings  money  in  every  month.
+- 7:12.1 (1.00)
+  - script: ENDS RISING? pitch +15% | On that count, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025.
+  - heard:  On  that  count,  by  our  arithmetic,  SpaceX's  sales  grew  by  about  34 %  a  year  from  2023  to  2025.
+- 12:21.3 (1.00)
+  - script: ENDS RISING? pitch +12% | Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for 2029.
+  - heard:  Thousands  of  flights  a  year  would  leave  from  a  new  spaceport  in  Louisiana,  with  the  first  launch  targeted  for  2029.
+- 0:00.0 (1.00)
+  - script: UNCLEAR? runs, Internet, Service,, artificial | SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.
+  - heard:  SpaceX  today  runs  three  businesses,  its  rockets,  the  Starlink  Internet  Service,  and,  newest  of  all,  artificial  intelligence.
+- 0:53.3 (1.00)
+  - script: UNCLEAR? private RUSHED END? "own." 0.10s | Before any NASA money, there was private money, some of it Musk's own.
+  - heard:  Before  any  NASA  money,  there  was  private  money,  some  of  it  Musk's  own.
+- 1:15.5 (1.00)
+  - script: UNCLEAR? come | The morning after, Musk's statement said that "come hell or high water, we are going to make this work".
+  - heard:  The  morning  after,  Musk's  statement  said  that,  come  hell  or  high  water,  we  are  going  to  make  this  work.
+- 2:44.0 (1.00)
+  - script: UNCLEAR? absolutely | Another failure, he told the American network CBS in 2014, "would have been absolutely game over".
+  - heard:  another  failure  he  told  the  American  network  CBS  in  2014  would  have  been  absolutely  game  over.
+- 4:27.0 (1.00)
+  - script: UNCLEAR? brought | By 2017, SpaceX was routinely reusing Falcon 9's first stage, which it says brought the cost of reaching space down sharply.
+  - heard:  By  2017,  SpaceX  was  routinely  reusing  Falcon  9's  first  stage,  which  it  says  brought  the  cost  of  reaching  space  down  sharply.
+- 4:43.8 (1.00)
+  - script: UNCLEAR? internet | Back in January 2015, Musk had told an audience in Seattle that internet satellites could "help fund a city on Mars".
+  - heard:  Back  in  January  2015,  Musk  had  told  an  audience  in  Seattle  that  internet  satellites  could  help  fund  a  city  on  Mars.
+- 11:14.2 (1.00)
+  - script: UNCLEAR? billion. | In the first nine months of 2026, sales almost doubled from a year earlier, to 27.1 billion dollars.
+  - heard:  In  the  first  nine  months  of  2026,  sales  almost  doubled  from  a  year  earlier  to  $27 .1  billion.
+- 13:04.0 (1.00)
+  - script: UNCLEAR? whose | One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars.
+  - heard:  One  is  Terafab,  a  chip  project  with  Tesla  and  Intel,  whose  first  phase  Texas  put  at  more  than  $16 .8  billion.
+- 14:16.3 (1.00)
+  - script: UNCLEAR? dependence | Elsewhere, SpaceX names its dependence on him as a risk.
+  - heard:  Elsewhere,  SpaceX  names  its  dependence  on  him  as  a  risk.
+- 0:31.9 (1.00)
+  - script: RUSHED END? "missiles." 0.36s | American rockets cost too much, he later said, and he went to Russia to try to buy old missiles.
+  - heard:  American  rockets  cost  too  much,  he  later  said,  and  he  went  to  Russia  to  try  to  buy  old  missiles.
+- 6:18.9 (1.00)
+  - script: RUSHED END? "revenue." 0.38s | It had not yet flown a single mission that brought in revenue.
+  - heard:  It  had  not  yet  flown  a  single  mission  that  brought  in  revenue.
+- 7:37.9 (1.00)
+  - script: RUSHED END? "business." 0.38s | Most of the trouble was the AI business.
+  - heard:  Most  of  the  trouble  was  the  AI  business.
+- 7:47.4 (1.00)
+  - script: RUSHED END? "operations." 0.50s | Still, it lost 6.4 billion dollars on its operations.
+  - heard:  Still,  it  lost  $6 .4  billion  on  its  operations.
+- 8:28.9 (1.00)
+  - script: RUSHED END? "satellites." 0.46s | First on its list was AI computing, then launch and satellites.
+  - heard:  First  on  its  list  was  AI  computing,  then  launch  and  satellites.
+- 8:50.9 (1.00)
+  - script: RUSHED END? "governments." 0.28s | By the end of June 2026, SpaceX had a pile of about 100 billion dollars, most of it cash and the rest lent to governments.
+  - heard:  By  the  end  of  June  2026,  SpaceX  had  a  pile  of  about  $100  billion.  Most  of  it  cash,  and  the  rest  lent  to  governments.
+- 9:41.7 (1.00)
+  - script: RUSHED END? "others." 0.24s | Earlier, we asked which of the three pays for the others.
+  - heard:  Earlier,  we  asked  which  of  the  three  pays  for  the  others.
+- 11:09.6 (1.00)
+  - script: RUSHED END? "money." 0.26s | AI took most of the building money.
+  - heard:  AI  took  most  of  the  building  money.
+- 11:54.3 (1.00)
+  - script: RUSHED END? "generation." 0.50s | Starship reached orbit for the first time in the third quarter of 2026, carrying 26 Starlink satellites of a new generation.
+  - heard:  Starship  reached  orbit  for  the  first  time  in  the  third  quarter  of  2026,  carrying  26  Starlink  satellites  of  a  new  generation.
+- 12:01.3 (1.00)
+  - script: RUSHED END? "revenue." 0.28s | SpaceX says it was also Starship's first mission to bring in revenue.
+  - heard:  SpaceX  says  it  was  also  Starship's  first  mission  to  bring  in  revenue.
+- 12:47.9 (1.00)
+  - script: RUSHED END? "equipment." 0.38s | An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment.
+  - heard:  An  investment  vehicle  linked  to  the  firm  Apollo  Global  Management  has  agreed  to  buy  up  to  about  $51 .3  billion  of  AI  equipment.
+- 13:29.8 (1.00)
+  - script: RUSHED END? "too." 0.12s | There is good news in the same filings, too.
+  - heard:  There  is  good  news  in  the  same  filings,  too.
+- 13:36.8 (1.00)
+  - script: RUSHED END? "published." 0.40s | And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.
+  - heard:  and  in  that  quarter  on  its  own,  the  AI  business  made  an  operating  profit  for  the  first  time  in  the  figures  SpaceX  has  published.
+- 14:57.7 (1.00)
+  - script: RUSHED END? "company." 0.38s | It would carry on as a separate company.
+  - heard:  It  would  carry  on  as  a  separate  company.
+- 15:14.5 (1.00)
+  - script: RUSHED END? "delivery." 0.46s | Next came NASA, milestone by milestone and later delivery by delivery.
+  - heard:  Next  came  NASA,  milestone  by  milestone,  and  later  delivery  by  delivery.
+- 15:36.2 (1.00)
+  - script: RUSHED END? "difference." 0.40s | On our reading of the figures, that new money is paying the difference.
+  - heard:  On  our  reading  of  the  figures,  that  new  money  is  paying  the  difference.
+- 15:58.1 (1.00)
+  - script: RUSHED END? "SpaceX." 0.24s | After that, he is free to sell some of them, though that money would go to him, not to SpaceX.
+  - heard:  After  that,  he  is  free  to  sell  some  of  them,  though  that  money  would  go  to  him,  not  to  SpaceX.

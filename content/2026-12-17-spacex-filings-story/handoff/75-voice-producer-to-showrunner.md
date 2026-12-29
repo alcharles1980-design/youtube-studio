@@ -1,0 +1,8 @@
+# Handoff: voice-producer to showrunner (29 Dec 2026)
+
+1. **Done:** scraps of voice found and cut at the joins (`pipeline/voice/scrap_check.py`, `directed.py`, 2 tests, README section); repaired v5 narration and REPAIR.md in /home/claude/v6_voice/; v6 job files for the 14 new passages (`voice/directed_A_job10-12.json`, `names_test_v6.json`). `voice/` timings NOT replaced; no voice job launched.
+2. **Checks run:** scrap_check on the v5 film FAIL (25), on the repaired v5 PASS (0); test_pipeline_scrap_check, test_pipeline_directed_extra, test_sound_check, test_machinery_deps pass; `launch_job.py spxv6names` dry run: contract_check --stage voice 1 FAIL, REVIEWED-VERSION (the newest fact review is of draft 6b; script is 6c).
+3. **Open doubts:** nobody has listened by ear; breaths inside passages (not at joins) are left as the engine made them; the repaired v5's full listen-back ran (41 of 170 body sentences flagged "listen"), its body close listen was stopped by a time limit.
+4. **For the next stage:** get a fact review of draft 6c into audits/ (merge it into video/spacex-v6-voice), then: names test `python3 pipeline/voice/launch_job.py spxv6names content/2026-12-17-spacex-filings-story/voice/names_test_v6.json --timeout 600 --go`, then the commands in /home/claude/v6_voice/REPAIR.md (about $0.22 spent, under the $0.60 approved).
+5. **Definition of done met:** no; the v6 film is not voiced: blocked by the fact-review check, which this agent may not skip or run itself.
+6. **Suggestion:** NEW: every finished narration must pass `scrap_check.py` (add to the voice row of AGENT_STANDARDS, a V-row in SCRIPT_FLAWS and contract_check --stage render); evidence: 25 places in 81 takes of v5 passed listen-back.

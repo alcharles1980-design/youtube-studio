@@ -18,6 +18,7 @@ PINS = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())
 F._FF[:] = [PINS['ffmpeg_version'] + ' (stubbed by the test)']; F._X264[:] = [PINS['x264']]
 
 ROWS = []
+import spend; spend.spend = lambda **k: 0.0      # never our real month: near the $40 budget the real log refused these fake launches and turned every change red (29 Dec 2026)
 VT = [0.0]; SLEPT = []      # a virtual clock: nothing in a test really sleeps, and the sleeps are counted
 class Http404(Exception):      # what the hub raises for a job it no longer has: decided by the status code, never by the words
     response = types.SimpleNamespace(status_code=404)
@@ -233,8 +234,10 @@ def test_lock_atomic_and_fsync():
     assert len(calls) >= 3 and not list(w.glob('.cloud_run.json.*.tmp'))
 
 def test_guard_holds_run_limit_on_the_estimate_and_tooling_cap():
+    import spend as sp
     ok, lines = C.guard(3.5, 4.0, 2); assert not ok and 'REFUSED' in lines[1], lines
-    ok, lines = C.guard(0.5, 9.0, 2); assert ok and 'worst case $9.0000' in lines[0]
+    ok, lines = C.guard(0.5, 9.0, 2); assert ok and 'worst case $9.0000' in lines[0], lines
+    with Patched((sp, 'spend', lambda **k: 32.0)): ok, lines = C.guard(0.5, 9.0, 2); assert not ok and 'month budget' in ' '.join(lines), lines
     import tooling_spend, spend as sp; old = tooling_spend.total; tooling_spend.total = lambda *a, **k: 9.9
     try: ok, lines = C.guard(0.1, 0.5, 1, tooling=True); assert not ok and 'cap' in ' '.join(lines)
     finally: tooling_spend.total = old

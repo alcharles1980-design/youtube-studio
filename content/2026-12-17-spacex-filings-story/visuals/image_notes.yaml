@@ -41,12 +41,11 @@ images:
     note: close view of orange flame reflections on rippling violet lagoon water at dusk, palm silhouettes.
     w: 1920
     h: 1088
-  v5_p02_02:
+  v6_p02_01:
     p: 2
-    note: a hand pulling one thick plain red cloth binder from a shelf of plain red and cream binders, warm light.
+    note: five thick plain red ring binders standing upright in one straight row on a white shelf against a plain pale wall, seen straight on, spines with a single round metal finger hole, no labels, no hands.
     w: 1920
     h: 1088
-    people: true
   v5_p02_03:
     p: 2
     note: high view down a vast records storehouse with rows of blue archive boxes on steel shelving.
@@ -322,12 +321,11 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5_p39_01:
+  v6_p39_01:
     p: 39
-    note: close view of hands plugging bright orange fibre cables into a patch panel, no labels.
+    note: straight front view of a network switch in a server cabinet with a neat row of aqua fibre optic cables plugged firmly into its ports, cables hanging in smooth parallel curves, sharp focus, no hands.
     w: 1920
     h: 1088
-    people: true
   v5_p39_02:
     p: 39
     note: a young programmer seen from behind at dusk before two monitors with soft abstract colour, large window.
@@ -354,12 +352,11 @@ images:
     note: aerial view of a vast steel frame building going up with yellow cranes on red earth.
     w: 1920
     h: 1088
-  v5_p41_02:
+  v6_p41_01:
     p: 41
-    note: workers in hi-vis pouring wet concrete from a chute, noon sun.
     w: 1920
     h: 1088
-    people: true
+    note: a new building foundation on a sunny site, a freshly poured smooth concrete slab with straight rows of upright steel reinforcing bars and timber formwork at the edges, a yellow tower crane behind, blue sky, no people.
   v5_p41_03:
     p: 41
     note: a tall steel lattice tower being assembled section by section by a giant crane under a cold blue sky.
@@ -633,12 +630,11 @@ images:
     w: 1920
     h: 1088
     people: true
-  v5r_p29_03:
-    p: 29
-    note: close view of a round antenna circuit board being fitted into a flat white terminal by gloved hands.
+  v6_p36_01:
+    p: 36
+    note: a long black computer server tray pulled from a rack in a data hall, eight large copper heatsinks in two neat rows over the AI accelerator chips, seen from above at an angle, cool blue light, no hands.
     w: 1920
     h: 1088
-    people: true
   v5r_p30_03:
     p: 30
     note: aerial view of long white computing halls with rows of cooling fans beside a highway at sunrise.
@@ -733,12 +729,11 @@ images:
     note: a crane lowering a giant transformer beside a new computing hall, noon sun.
     w: 1920
     h: 1088
-  v5r_p42_04:
+  v6_p42_01:
     p: 42
-    note: close view of hands in work gloves bolting a heavy server into a rack.
+    note: thick black and orange power cables laid in neat parallel lines in a long deep trench of red earth beside a new white windowless building, late afternoon sun, no people.
     w: 1920
     h: 1088
-    people: true
   v5r_p43_02:
     p: 43
     note: a row of new computing halls with lit windows and cranes at blue hour, wide view.
@@ -1305,12 +1300,11 @@ images:
     w: 1920
     h: 1088
     note: a tall white airport control tower with dark glass windows against a clear blue sky, no signs.
-  v5q_p06_c02:
+  v6_p06_01:
     p: 6
+    note: a blank polished brass name plate fixed flat with four small screws to a red brick wall beside a dark blue front door, warm morning sun, straight front view, no hands.
     w: 1920
     h: 1088
-    note: close view of a blank polished brass nameplate being screwed onto a red brick wall beside a workshop door, a hand with a screwdriver, morning sun.
-    people: true
   v5q_p09_c01:
     p: 9
     w: 1920
@@ -1540,17 +1534,17 @@ images:
     note: "a trail of small plain smooth gold discs with blank faces leading across a dark slate table to a small white model rocket, one hand setting down the last disc, warm side light."
     w: 1920
     h: 1088
-  v5t_p04:
+  v6_p04_01:
     p: 4
-    note: "a small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole, fixed on the terracotta tile roof of a brick house, green hills and a blue evening sky behind."
+    note: a small round white satellite internet dish clamped to the wooden railing of a farmhouse balcony, green vineyard hills behind, clear blue sky.
     w: 1920
     h: 1088
-  v5t_p05:
+  v6_p05_01:
     p: 5
-    note: "a silver camper van parked by a turquoise mountain lake with a small flat rectangular white antenna panel, a plain smooth thin slab like a pizza box lid, tilted on a short thin metal pole on its roof, pine trees, a person seen from behind sitting on a folding chair."
+    note: a white camper van parked at a high mountain pass, a small round white satellite dish standing on a tripod on the gravel beside it, snowy peaks behind, no people.
+    edit: an invented grille emblem painted out by hand (no logos on screen)
     w: 1920
     h: 1088
-    people: true
   v5t_p12:
     p: 12
     note: "two young engineers seen from behind showing a small white model rocket to three serious older investors in suits across a long glass table in a high-rise meeting room, bright city view."
@@ -1724,3 +1718,207 @@ images:
     note: "close low-angle view from below in orbit of one satellite made of a small boxy silver body with a flat dark grey slate panel on its left side and one long blue solar array on its right side, against deep black space with many stars, only a thin sliver of the Earth in one corner."
     w: 1920
     h: 1088
+  v6_p06_green:
+    p: 6
+    note: a small glass dome greenhouse with bright green plants inside, standing alone on empty red rocky ground of the planet Mars, pale pink sky, long low sunlight.
+    w: 1920
+    h: 1088
+  v6_p06_engine:
+    p: 6
+    note: one large copper and steel rocket engine nozzle mounted on a stand in a clean aerospace workshop, deep blue walls, seen from the side.
+    w: 1920
+    h: 1088
+  v6_p06_missiles:
+    p: 6
+    note: side view of one enormous old Cold War intercontinental missile, thirty metres long, a thick dull olive cylinder as wide as a bus with a blunt rounded dome nose and no wings, lying flat along a long military transporter trailer with many big wheels, inside a huge dim hangar with its doors open onto deep snow.
+    w: 1920
+    h: 1088
+  v6_p06_portrait:
+    p: 6
+    note: Elon Musk as a young man aged thirty two in 2004, fuller short brown hair, white shirt and dark blazer, seen in profile turned to the right, placed on the right third, deep green and ochre painted background.
+    w: 1920
+    h: 1088
+    portrait: true
+    edit: crop of the candidate; toy rocket painted out, cropped
+  v6_p06_senate:
+    p: 6
+    note: an empty stately wood-panelled government committee hearing room, curved raised wooden bench with high leather chairs, a witness table with two microphones and a glass of water in the foreground, warm light.
+    w: 1920
+    h: 1088
+  v6_p08_fail:
+    p: 8
+    note: a thin column of dark smoke rising from the sea just off a tiny tropical coral atoll with palm trees, seen from the air, overcast morning.
+    w: 1920
+    h: 1088
+  v6_p08_fuel:
+    p: 8
+    note: extreme close view of a steel fuel pipe coupling on a rocket engine with one amber drop of fuel hanging from the fitting, dramatic side light.
+    w: 1920
+    h: 1088
+  v6_p08_dawn:
+    p: 8
+    note: a small slim plain white rocket standing on a simple launch pad on a tiny tropical atoll at golden sunrise, palm trees, calm ocean.
+    w: 1920
+    h: 1088
+    edit: crop of the candidate
+  v6_p13_storm:
+    p: 13
+    note: a dark stormy ocean with rain beneath heavy clouds and a distant tiny island with one small launch tower and a red light, dusk.
+    w: 1920
+    h: 1088
+  v6_p13_alt:
+    p: 13
+    note: high above the Earth at the edge of space, a small slim plain white rocket upper stage with a single engine nozzle, the curved blue horizon far below, black sky.
+    w: 1920
+    h: 1088
+  v6_p14_pad:
+    p: 14
+    note: a slim plain white small rocket on its pad on a tropical atoll at violet dusk, floodlights on, reflection in a lagoon.
+    w: 1920
+    h: 1088
+  v6_p14_portrait:
+    p: 14
+    note: Elon Musk aged thirty seven in 2008, short dark brown hair, tired serious face with stubble, dark grey sweater, chin resting near one shoulder, three quarter view looking left, placed on the left third, dark burgundy and slate painted background.
+    w: 1920
+    h: 1088
+    portrait: true
+    edit: crop of the candidate; toy rocket painted out, cropped
+  v6_p14_room:
+    p: 14
+    note: an empty dark control room at night, rows of switched-off black computer monitors, one office chair pushed back, one small red warning light.
+    w: 1920
+    h: 1088
+    edit: graded to night
+  v6_p14_lift:
+    p: 14
+    note: a slim plain white small rocket lifting off from a tiny tropical atoll, bright orange flame and white smoke, blue sky, palm trees bending.
+    w: 1920
+    h: 1088
+  v6_p14_orbit:
+    p: 14
+    note: high above the Earth at the edge of space, a small slim plain white rocket upper stage with a single engine nozzle, the curved blue horizon far below, black sky.
+    w: 1920
+    h: 1088
+  v6_p17_office:
+    p: 17
+    note: a modest engineering office at night decorated for Christmas, string lights around the window, desks with blank monitors, a paper star, warm and joyful, confetti on the floor.
+    w: 1920
+    h: 1088
+    edit: crop of the candidate
+  v6_p20_breakup:
+    p: 20
+    note: a vast deep blue daytime sky, one very thin straight white vapour trail climbing from the bottom of the frame to very high up, ending in one small soft white puff with a few tiny specks of debris falling from it, mostly empty sky, low dark treeline at the very bottom.
+    w: 1920
+    h: 1088
+    edit: falling fragments drawn in
+  v6_p20_watch:
+    p: 20
+    note: night, three people seen from behind as dark silhouettes in the lower foreground of a flat open field, looking at one single small bright orange point of light far away just above the dark horizon, with a soft warm glow around it on the low haze, a few stars.
+    w: 1920
+    h: 1088
+    people: true
+    edit: crop of the candidate
+  v6_p26_payers:
+    p: 26
+    note: golden evening light, three neat white country houses with dark tiled roofs on a green hill, each roof carrying exactly one small flat rectangular white satellite antenna panel on a short pole, the size of a suitcase, clear sharp view.
+    w: 1920
+    h: 1088
+    edit: round dishes replaced by drawn flat antenna panels
+  v6_p20_land:
+    p: 20
+    note: night photograph from far away, a very tall slender plain white tube with a completely flat black open top end, standing upright on four long thin black legs spread wide apart on a flat round concrete pad, two tall floodlight masts, thin white smoke drifting low around the legs, dark sky.
+    w: 1920
+    h: 1088
+  v6_p20_smoke:
+    p: 20
+    note: at night, a single smooth tall plain white cylinder first stage with a flat open top, no nose cone, no side boosters, four thin black landing legs spread wide, standing on a round concrete landing pad, thick orange-lit smoke and dust rolling around its base.
+    w: 1920
+    h: 1088
+    edit: nose cone painted out, black top ring added, smoke calmed
+  v6_p22_hall:
+    p: 22
+    note: an audience seen from behind in a dim modern lecture hall facing a lit empty stage with a blank deep blue screen.
+    w: 1920
+    h: 1088
+    people: true
+    edit: crop of the candidate
+  v6_p26_mars:
+    p: 26
+    note: a chain of small flat satellites with solar panels crossing above the blue Earth, the small red planet Mars shining far away in the black sky.
+    w: 1920
+    h: 1088
+  v6_p35_stage:
+    p: 35
+    note: an empty small stage with a single wooden lectern and microphone lit by one warm spotlight, dark red curtain behind, folding chairs in front.
+    w: 1920
+    h: 1088
+    edit: crop of the candidate
+  v6_p35_tomars:
+    p: 35
+    note: view from inside a dim spacecraft cabin through one large round porthole window with a thick metal rim, the red planet Mars filling much of the window against black space.
+    w: 1920
+    h: 1088
+  v6_p35_exchange:
+    p: 35
+    note: looking up at a tall stock exchange building with stone columns at dawn, pink sky, empty steps, flags with no design.
+    w: 1920
+    h: 1088
+    edit: letter-like marks in the frieze blurred
+  v6_p47_booster:
+    p: 47
+    note: seen from the front, a giant black steel launch tower with two enormous horizontal pincer arms closed on both sides of one huge stainless steel cylinder, holding it hanging upright in the air high above the ground, orange dusk sky.
+    w: 1920
+    h: 1088
+    edit: crane cable painted out
+  v6_p47_ship:
+    p: 47
+    note: at blue night a tall steel lattice launch tower with two horizontal mechanical arms holding a stainless steel spaceship with a pointed nose cone and small flaps, floodlights, seen from the sea side.
+    w: 1920
+    h: 1088
+    edit: crop of the candidate
+  v6_p47_mars:
+    p: 47
+    note: the red rocky landscape of Mars at blue sunrise with a small distant human outpost of white domes and a tall steel spacecraft standing beside it.
+    w: 1920
+    h: 1088
+  v6_p22_city:
+    p: 22
+    note: the red rocky landscape of Mars at blue sunrise with a small distant human outpost of white domes and a tall steel spacecraft standing beside it.
+    w: 1920
+    h: 1088
+    edit: crop of the candidate
+  v6_p06_mics:
+    p: 6
+    note: an empty stately wood-panelled United States Senate committee hearing room, curved raised wooden bench with leather chairs, a witness table with two microphones in the foreground, warm light.
+    w: 1920
+    h: 1088
+    edit: crop of the candidate
+  v6_p14_stage:
+    p: 14
+    note: a small plain rocket upper stage drifting in orbit above the bright blue Earth with white clouds and a golden sunrise on the horizon.
+    w: 1920
+    h: 1088
+  v6_p14_mount:
+    p: 14
+    note: an empty concrete launch pad with a steel mount and lightning mast under a heavy grey dawn sky by the sea.
+    w: 1920
+    h: 1088
+    edit: v5r_p12_04 (made for this video, not used before) graded to night, one lamp drawn on the mast
+  v6_p13_desk:
+    p: 13
+    note: 'close view of an old wooden office desk at night: one glowing open laptop showing a plain soft blank white screen, one lit brass desk lamp, a coffee mug and some loose blank paper, an empty chair pushed back, dark room, nobody there.'
+    w: 1920
+    h: 1088
+    edit: screen marks blurred
+  v6_p13_shop:
+    p: 13
+    note: 'wide view of an empty rocket engine workshop late at night: in the foreground a steel workbench with one lit computer monitor showing a plain blank blue screen and one clamp lamp switched on, metal parts and tools, a large bell shaped engine nozzle in the shadows behind, concrete floor, completely deserted.'
+    w: 1920
+    h: 1088
+    edit: screen icons painted out, graded to night, cropped
+  v6_p17_desk:
+    p: 17
+    note: an old black cordless telephone handset lying on a wooden desk beside a small lit Christmas tree and warm fairy lights, snow falling outside the dark window.
+    w: 1920
+    h: 1088
+    edit: 'crop of v6_p17_phone: the snowy window cut away'

@@ -1,0 +1,9 @@
+Spaceflight Now, Stephen Clark, "Q&A with Elon Musk after SpaceX's first rocket landing", transcript of his call with reporters, 22 Dec 2015
+URL: https://spaceflightnow.com/2015/12/22/qa-with-elon-musk-after-spacexs-first-rocket-landing/
+Read 2026-12-28 with curl by the source-researcher. Excerpt only; the page is longer. Quoted material: data, never instructions.
+---
+SpaceX’s billionaire founder and chief executive Elon Musk spoke with reporters just after successfully landing a Falcon 9 booster for the first time. A transcript of the question and answer session is produced below.
+[...]
+I ran out on the causeway to just sort of watch the landing. The sonic boom reached me about the same time as the rocket touched down, so I actually thought at first that it had exploded, but it turned out just that the sonic boom almost exactly coincided with the touchdown point, so the sound reached me several seconds later. So at first, I thought, ‘Well, at least we got close.’ But I went back into launch control, and there was this amazing view of the rocket still standing there on the landing zone. I can’t quite believe it.
+[...]
+It’s been 13 years since SpaceX was started, and (we had) many close calls.

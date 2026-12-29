@@ -442,7 +442,7 @@ def load_content():
     add('opdef', 'flow', [1, 2, 3], title='STARLINK, 2025: SALES AND PROFIT', sub="SpaceX 424B4; profit from running it = operating profit",
         items=[('SALES', '$11.4B', 'WHAT CUSTOMERS PAID', W), ('MINUS', 'COSTS OF RUNNING IT', '', Y), ('OPERATING PROFIT', '$4.4B', 'WHAT WAS LEFT', W)])
     add('payrest', 'cols', [1], title='THE PART THAT PAYS', sub='Our reading of the figures',
-        items=[('STARLINK, 2025', 'THE PART OF SPACEX THAT COULD PAY FOR THE REST', 'ITS PROFIT WAS MORE THAN ALL ROCKET SALES', Y)], means='STARLINK CAN PAY FOR THE REST')
+        items=[('STARLINK, 2025', 'THE PART OF SPACEX THAT COULD HELP PAY FOR THE REST', 'ITS PROFIT WAS MORE THAN ALL ROCKET SALES', Y)], means='STARLINK CAN HELP PAY FOR THE REST')
     add('starship', 'tiles', [1, 2], title='THE NEXT-GENERATION ROCKET', sub="SpaceX 424B4, rocket business, 2025",
         items=[('NAME', 'STARSHIP', 'SPACEX\'S NEXT-GENERATION ROCKET', W), ('RESEARCH SPENT, 2025', '$3 BILLION', 'ON A ROCKET THAT HAD NOT YET FLOWN A REVENUE MISSION', Y)], means='MONEY SPENT BEFORE ANY REVENUE')
     add('notsame', 'cols', [1, 2], title='SALES AGAINST MONEY MADE', sub="SpaceX 424B4, the group, 2025; our arithmetic",
