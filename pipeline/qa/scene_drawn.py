@@ -16,7 +16,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import scene_plan, scene_limits
 from chart_complete import MIN_S, HOLD_S
 
-EMPTY_MAX_S, FLASH_S, ZOOM_MAX = 1.0, 1.0, 1.25
+EMPTY_MAX_S, FLASH_S, ZOOM_MAX = 1.0, 1.0, 1.25      # our numbers
 GROW = {'gchart': 0.55, 'gshare': 1.0, 'grings': 1.0, 'gline': 0.35, 'gsum': 0.35, 'gsplit': 0.35, 'glist': 0.35, 'gwho': 0.4, 'gdoc': 0.7, 'gmap': 0.4}      # build_scenes.py GROW
 PLAN_PARTS = ('payers', 'places', 'bars', 'rings', 'points', 'terms', 'list', 'lines')
 DEPTH = ('depth', 'far', 'near', 'layers', 'parallax')

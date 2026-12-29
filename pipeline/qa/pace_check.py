@@ -100,8 +100,8 @@ def fast_runs(t, hold=0.8, span=3.0):
 EXCUSE_TOL = 0.6      # s: a cross-fade into or out of a graphic is seen up to this much outside it (ours, a judgement; the picture changes at 5 fps over 0.45 s)
 
 def excused(gap_from, gap_s, spans, most):
-    """True when this still stretch lies wholly inside one graphic that keeps building and is no longer than `most` (a scene video; Albert, 28 Dec 2026:
-    "a chart that is still building up to 12")."""
+    """True when this still stretch lies wholly inside one graphic that keeps building and is no longer than `most` (a scene video: the limit put
+    to Albert and accepted, 28 Dec 2026)."""
     return gap_s <= most + 1e-6 and any(a - EXCUSE_TOL <= gap_from and gap_from + gap_s <= b + EXCUSE_TOL for a, b in spans)
 
 def planned_changes(path, start, dur, times, seen):
@@ -153,7 +153,7 @@ def main():
     scene = json.load(open(pathlib.Path(__file__).resolve().parents[2] / 'channel/imagery_targets.json'))['scene_video'] if spans or held else {}
     over = [(s, g) for s, g in gaps if g > gap_max]
     inside = [(s, g) for s, g in over if excused(s, g, spans, scene.get('graphic_max_s', 0))]
-    # Albert, 28 Dec 2026 19:52 ET, scene videos: "a normal picture stays up to 6 seconds". Two pictures or more in one still stretch keep the normal limit.
+    # scene videos: the accepted limit of 6 s on a normal picture (the text put to Albert, 28 Dec 2026); EXCUSE_TOL is ours. Two pictures or more in one still stretch keep the normal limit.
     normal = [(s, g) for s, g in over if (s, g) not in inside and excused(s, g, held, scene.get('picture_max_s', 0) + EXCUSE_TOL)]
     kept = [x for x in gaps if x not in inside and x not in normal]
     long = [(round(a.start + s, 1), round(g, 1)) for s, g in kept if g > gap_max]

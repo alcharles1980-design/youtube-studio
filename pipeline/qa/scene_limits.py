@@ -1,6 +1,7 @@
 """The picture limits of a scene video (one filmed from visuals/SCENES.yaml; numbers: channel/imagery_targets.json "scene_video").
 
-Albert, 28 Dec 2026 19:52 ET, for scene videos only: at least 3 different pictures a paragraph on average, and no scene picture used twice;
+Albert, 28 Dec 2026 19:52 ET, all he wrote: "Yes to the V5 picture limits, yes run one more picture review, and close 173." The limits are the
+text put to him and accepted, for scene videos only: at least 3 different pictures a paragraph on average, and no scene picture used twice;
 a normal picture stays up to 6 seconds, and a chart that is still building up to 12; no limit on the number of full-screen pictures.
 It stands in for the card-engine UNIQUE / COUNT / LAYOUT / layout run and share findings (unique_images.run calls it); every other video never
 reaches this module. A GRAPHIC is a full-frame chart, map, timeline, sum, list or document, or a chart drawn over a picture: it may stay up to 12 s
@@ -92,7 +93,7 @@ def building(video, work=None):
 
 def pace_spans(video, work=None):
     """-> (building graphics, normal scene pictures within their limit, seconds at which the plan changes picture), all on the video clock and all from the
-    built page, else three empty lists. PACE reads them (pace_probe.excused); Albert, 28 Dec 2026 19:52 ET: "a normal picture stays up to 6 seconds"."""
+    built page, else three empty lists. PACE reads them (pace_probe.excused): a still stretch may be as long as the accepted limit on the picture."""
     if not scene_plan.filmed(video): return [], [], []
     items, how = measure(video, work)
     if how != 'built': return [], [], []

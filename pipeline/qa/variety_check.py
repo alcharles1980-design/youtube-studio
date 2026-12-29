@@ -159,7 +159,7 @@ def run_scenes(v, at='film', work=None):
     kinds = [x['type'] for x in scene_plan.plan(v)['layouts']]; n = len(kinds)
     count = {k: kinds.count(k) for k in dict.fromkeys(kinds)}; fails = []; i = 0
     pending = []
-    own = scene_plan.filmed(v)      # Albert, 28 Dec 2026: no limit on full-screen pictures for a video filmed from the scene file
+    own = scene_plan.filmed(v)      # the limits Albert accepted on 28 Dec 2026: no limit on full-screen pictures for a video filmed from the scene file
     while i < n and not own:
         j = i
         while j + 1 < n and kinds[j + 1] == kinds[i]: j += 1

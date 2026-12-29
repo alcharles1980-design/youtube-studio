@@ -198,7 +198,7 @@ def r19_into_map(video, out, real=None):
     video = pathlib.Path(video); real = pathlib.Path(real or video); strict = imagery_plan.r19_video(real); T = imagery_plan.targets()
     def count(v):
         import scene_plan
-        if scene_plan.filmed(real): return [], [], 'COUNT: replaced for a scene video by UNIQUE (at least 3 pictures a paragraph on average; Albert, 28 Dec 2026)'
+        if scene_plan.filmed(real): return [], [], 'COUNT: replaced for a scene video by UNIQUE (at least 3 pictures a paragraph on average; the limits Albert accepted, 28 Dec 2026)'
         pl = imagery_plan.plan(v); f, w, i = unique_images.analyse(pl['steps'], r19=True)
         f = [x for x in f if x.startswith('COUNT')]; n = len({p['name'] for p in imagery_plan.picture_list(pl['steps'])})
         return f, w, f'COUNT: {n} different pictures, {i.split(" distinct a paragraph")[0].split(", ")[-1]} distinct a paragraph (R19a: 8 a paragraph at least, 6 for every paragraph, target {T["r19"]["count"]["target"]:g})'

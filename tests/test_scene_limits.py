@@ -1,4 +1,4 @@
-"""The picture limits of a scene video (Albert, 28 Dec 2026 19:52 ET; pipeline/qa/scene_limits.py): every limit in both directions, on small fixtures
+"""The picture limits of a scene video (put to Albert and accepted, 28 Dec 2026 19:52 ET; pipeline/qa/scene_limits.py): every limit in both directions, on small fixtures
 with a hand-written built page. No browser. One test runs pace_check on a 10 s still film (ffmpeg)."""
 import json, pathlib, shutil, subprocess, sys
 import numpy as np
@@ -386,6 +386,15 @@ def test_the_render_stage_runs_the_drawing_checks(tmp_path, monkeypatch):
     assert any(level == 'PASS' and m.startswith('CHART-COMPLETE') for level, m in out), out
     left = [m for level, m in out if m.startswith('SCENE-UNMEASURED')]
     assert len(left) == 1 and 'SCENE-EVENTS' in left[0] and 'CHART-COMPLETE' not in left[0] and not any('MOTION' in m for level, m in out if level == 'FAIL'), out
+
+
+def test_the_limits_are_quoted_as_what_he_wrote_and_our_numbers_are_marked():
+    files = ['pipeline/qa/scene_limits.py', 'pipeline/qa/pace_check.py', 'channel/imagery_targets.json', 'channel/RULES.md']
+    for n in files:
+        text = (ROOT / n).read_text().replace('\n    ', ' ')
+        for never in ('he said yes to', '"a normal picture stays', "'a normal picture stays", '"a chart that is still building'): assert never not in text, (n, never)
+    note = json.loads((ROOT / 'channel/imagery_targets.json').read_text())['scene_video']['note']
+    assert 'Yes to the V5 picture limits, yes run one more picture review, and close 173.' in note and 'put to him and accepted' in note and 'Our numbers, not his: new_part_max_s' in note
 
 
 if __name__ == '__main__': sys.exit(pytest.main([__file__, '-q']))
