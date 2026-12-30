@@ -50,7 +50,7 @@ def main(a):
                 for i, x in enumerate(s['pics']):
                     if True in x: x['on'] = x.pop(True)      # YAML 1.1 reads a bare `on:` as True
                     span = text[pos[n]:pos[n + 1]].strip(); n += 1
-                    pid = f'an_p{p:02d}_{n:02d}'; secs = round(max(1.5, len(span.split()) / WPS), 2); where = f'{s["id"]}.{i} {pid}'
+                    pid = x.get('id') or f'an_p{p:02d}_{n:02d}'; secs = round(max(1.5, len(span.split()) / WPS), 2); where = f'{s["id"]}.{i} {pid}'
                     if norm(x['on']) not in norm(span): fails.append(f'{where}: "on" words {x["on"]!r} are not in what the picture covers: {span!r}')
                     g = x.get('g'); limit = 12 if g else 6
                     if secs > limit: warns.append(f'{where}: about {secs:.1f} s, over {limit}')
@@ -93,6 +93,8 @@ def main(a):
                 sc = dict(paragraph=p, scene=s['id'], headline=s['headline'], spoken=' '.join(spoken), t0=t0, dur=dur, pictures=pics)
                 if s.get('src'): sc['source_line'] = s['src']
                 scenes.append(sc); count[d['chapter']] = count.get(d['chapter'], 0) + len(pics)
+    ids = [c[0] for c in combo]
+    for i in sorted({i for i in ids if ids.count(i) > 1}): fails.append(f'id used twice: {i}')
     for (a1, f1, k1), (b1, f2, k2), (c1, f3, k3) in zip(combo, combo[1:], combo[2:]):
         if (f1, k1) == (f2, k2) == (f3, k3): fails.append(f'{a1} to {c1}: three in a row {f1} {k1}')
     for s, w in settings.items():
@@ -112,6 +114,6 @@ def main(a):
         dump = lambda o: gen + yaml.safe_dump(o, sort_keys=False, allow_unicode=True, width=200)
         (HERE / 'SCENES.yaml').write_text(dump(dict(end=dict(tail_s=8, line=END), scenes=scenes)))
         (HERE / 'image_notes.yaml').write_text(dump(dict(images=notes)))
-        (HERE / 'shots.json').write_text(json.dumps(dict(shots=shots), indent=1))
+        (HERE / 'shots.json').write_text(json.dumps(shots, indent=1))      # flat: shot_kind.labels_of reads {picture: labels}
     return 0
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

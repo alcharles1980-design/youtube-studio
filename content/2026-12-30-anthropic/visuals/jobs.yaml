@@ -1,0 +1,8 @@
+jobs:
+- id: anthropic-image-20261230T091358-51d746
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.14
+  actual_usd: 0.1375
+  note: 16 pictures, job 6b34cb58d7c8c7969f529edf, COMPLETED

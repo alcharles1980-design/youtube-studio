@@ -2,13 +2,13 @@
 images:
   an_p00_01:
     p: 0
-    note: a small corner shop with a deep green painted front, warm lit window and brass door handle on a clean city street at dusk, seen from across the road.
+    note: a small corner shop with a deep bottle green painted front, warm lit window and brass door handle on a clean city street at dusk, seen from across the road.
     w: 1920
     h: 1088
     setting: shop street front
   an_p00_02:
     p: 0
-    note: a tall heap of bright gold coins spilling across a dark green wooden shop counter, warm side light.
+    note: a tall heap of plain smooth gold coins on a deep bottle green wooden counter, seen straight from above, only dark green wood around them, warm side light.
     w: 1920
     h: 1088
     setting: coins on the counter
@@ -20,25 +20,26 @@ images:
     setting: shop window at summer's end
   an_p00_04:
     p: 0
-    note: an open brass till drawer full of gold coins seen straight from above, deep green counter around it.
+    note: an open brass till drawer full of gold coins seen straight from above, deep deep bottle green counter around it.
     w: 1920
     h: 1088
     setting: till drawer
   an_p00_05:
     p: 0
-    note: a long empty dark green shop counter against a plain deep blue wall, soft evening light.
+    note: a long empty dark deep bottle green shop counter against a plain deep blue wall, soft evening light.
     w: 1920
     h: 1088
     setting: bars over dark counter
   an_p01_01:
     p: 1
-    note: a plain cream paper till receipt, completely blank, curling up out of a brass till roll holder, close, warm lamp.
+    note: a narrow strip of thin cream till receipt tape, completely blank, curling up out of a small brass till roll holder on a deep bottle deep bottle green counter, very close, warm lamp.
     w: 1920
     h: 1088
     setting: receipt roll at the till
   an_p01_02:
     p: 1
-    note: a very long completely blank cream paper ribbon rolling off a shop counter, across a tiled floor and out through an open doorway, seen from high up.
+    note: a very long narrow strip of thin cream till receipt tape, completely blank, running off a deep bottle deep bottle green shop counter with brass fittings, looping across a warm terracotta tiled
+      floor and out of the open shop door, seen from high up, rich warm lamp light.
     w: 1920
     h: 1088
     setting: receipt across the shop floor
@@ -56,7 +57,8 @@ images:
     setting: coin slot in the side door
   an_p02_02:
     p: 2
-    note: 'inside a dim empty corner shop at night, three separate doors each with a line of warm light under it: a glazed front door, a narrow side door and a heavy back door.'
+    note: 'inside a small corner shop at night, walls and doors painted deep bottle green with brass handles, warm wooden floorboards, three separate doors side by side each with a line of golden light
+      under it: a glazed front door, a narrow plain side door and a wide heavy back door with iron hinges.'
     w: 1920
     h: 1088
     setting: three doors inside the shop
@@ -80,7 +82,8 @@ images:
     setting: cabinets soft focus
   an_p03_04:
     p: 3
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark sweater, head and shoulders, three quarter view looking right, on the left half, deep press-red painted background.
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark sweater, head and shoulders, three quarter view looking right, placed right of centre with plain open background
+      on the left, deep press-red painted background.
     w: 1920
     h: 1088
     setting: portrait on red ground
@@ -149,19 +152,20 @@ images:
     setting: headphones on the table
   an_p05_03:
     p: 5
-    note: a busy loading yard in morning sun, several white trucks backed up with tall wrapped crates being lowered on tail lifts, the right half open sky.
+    note: a busy loading yard in morning sun seen from high up, plain white trailers backed up with tall wrapped crates being lowered on lifts, the right half open sky.
     w: 1920
     h: 1088
     setting: loading yard with trucks
   an_p06_01:
     p: 6
-    note: 'a deep green corner shop seen from a first floor window: the front entrance on one street, a side door in an alley and a loading door at the back, morning light.'
+    note: 'a deep deep bottle green corner shop seen from a first floor window: the front entrance on one street, a side door in an alley and a loading door at the back, morning light.'
     w: 1920
     h: 1088
     setting: shop roof and side alley, high view
   an_p06_02:
     p: 6
-    note: three customers seen from behind walking in through the open glazed front door of a warm lit green shop.
+    note: three customers in plain coats seen from behind walking in through the open glazed front door of a small corner shop painted deep bottle green with brass handles, warm light inside, the windows
+      holding only plain pottery.
     w: 1920
     h: 1088
     setting: front door with customers
@@ -174,25 +178,25 @@ images:
     setting: two bowls of coins
   an_p06_04:
     p: 6
-    note: a narrow brick alley with a half open green side door and warm light spilling onto the cobbles, a black car waiting at the far end.
+    note: a narrow brick alley with a half open deep bottle green side door with a brass handle, warm light spilling onto the cobbles, the far end of the alley empty in soft evening shadow.
     w: 1920
     h: 1088
     setting: side door alley
   an_p06_05:
     p: 6
-    note: the back loading door of a shop at blue hour, two plain delivery vans waiting with their rear doors open.
+    note: the wide back loading door of a shop painted deep bottle green standing open at blue hour, tall stacks of plain wooden crates waiting on hand carts in the yard.
     w: 1920
     h: 1088
     setting: back loading door
   an_p06_06:
     p: 6
-    note: an ornate old brass shop till on a green counter, close, warm lamp light on the metal keys without markings.
+    note: an ornate old brass shop till on a deep bottle green counter, close, warm lamp light on the metal keys without markings, against a plain deep bottle green wall.
     w: 1920
     h: 1088
     setting: brass till
   an_p06_07:
     p: 6
-    note: a long blank cream paper receipt draped in loops from a tall wooden shelf behind a shop counter.
+    note: a long blank narrow strip of cream till receipt tape draped in loops from a tall wooden shelf behind a shop counter.
     w: 1920
     h: 1088
     setting: receipt draped over shelves
@@ -202,12 +206,6 @@ images:
     w: 1920
     h: 1088
     setting: nearly empty coin jar
-  an_p07_02:
-    p: 7
-    note: the inside of a shop after closing, chairs stacked and one lamp over the counter, the rest in blue shadow.
-    w: 1920
-    h: 1088
-    setting: shop closing for the night
   an_p07_03:
     p: 7
     note: a tall wooden library wall packed with old cloth bound books with plain blank spines, a rolling ladder, warm light.
@@ -258,7 +256,8 @@ images:
     setting: rain on the shop street
   an_p08_04:
     p: 8
-    note: a long queue of people seen from behind stretching along a sunny pavement and round a corner toward a small shop.
+    note: a single file of people in plain solid coloured coats, bare heads, seen from behind, standing one behind another along a plain brick wall up to the open door of a small deep bottle deep bottle
+      green corner shop, sunny pavement.
     w: 1920
     h: 1088
     setting: queue round the block
@@ -275,15 +274,9 @@ images:
     w: 1920
     h: 1088
     setting: four empty jars
-  an_p09_02:
-    p: 9
-    note: a shelf of tall old account books with blank spines behind a shop counter, cool morning light.
-    w: 1920
-    h: 1088
-    setting: shop ledger shelf
   an_p09_03:
     p: 9
-    note: one large gold coin standing on edge on a green counter, very close, soft warm light.
+    note: one large gold coin standing on edge on a deep bottle green counter, very close, soft warm light, plain dark soft background.
     w: 1920
     h: 1088
     setting: a single coin
@@ -340,7 +333,7 @@ images:
     setting: research lab benches of hardware
   an_p10_05:
     p: 10
-    note: two engineers seen from behind fitting a new unit into a tall open computer cabinet, warm work light.
+    note: one technician in a plain dark sweater seen from behind at a distance, standing in front of a tall open computer cabinet in a tidy data hall, arms hidden in front of the body, warm work light.
     w: 1920
     h: 1088
     setting: engineers at a cabinet
@@ -378,7 +371,7 @@ images:
     setting: redacted page
   an_p12_01:
     p: 12
-    note: a phone lying on a cafe counter beside a fresh cup of coffee and a few coins, morning light.
+    note: a phone lying on a cafe counter beside a fresh cup of coffee and a few coins, morning light, seen straight from above, plain wooden counter around them.
     w: 1920
     h: 1088
     setting: cafe counter payment
@@ -399,19 +392,13 @@ images:
     note: a single small lit doorway in a long dark brick wall at night, footprints in light frost leading to it.
     w: 1920
     h: 1088
-    setting: lit window of a tiny office door at night
+    setting: small lit doorway in a brick wall at night
   an_p13_02:
     p: 13
     note: a wood panelled government hearing room seen from behind an empty witness table with one microphone, a raised curved bench with empty leather chairs ahead.
     w: 1920
     h: 1088
     setting: Senate hearing room
-  an_p13_03:
-    p: 13
-    note: the raised curved wooden bench of a hearing room with a row of small microphones and empty high leather chairs, side view.
-    w: 1920
-    h: 1088
-    setting: senators' bench
   an_p13_04:
     p: 13
     note: one witness microphone and a glass of water on a green cloth table, close, the right half soft wood panelling.
@@ -426,7 +413,7 @@ images:
     setting: hearing room from the gallery
   an_p14_01:
     p: 14
-    note: a long empty marble corridor with tall wooden doors and brass lamps, cool light.
+    note: a long empty marble corridor with tall wooden doors and brass lamps, cool light, polished stone floor, warm wood and brass.
     w: 1920
     h: 1088
     setting: Senate marble corridor
@@ -438,7 +425,7 @@ images:
     setting: newspaper stand
   an_p14_03:
     p: 14
-    note: one tall stack and one very low stack of gold coins on a green counter against a plain dark wall.
+    note: one tall stack and one very low stack of gold coins on a deep bottle green counter against a plain dark wall.
     w: 1920
     h: 1088
     setting: two coin stacks
@@ -448,12 +435,6 @@ images:
     w: 1920
     h: 1088
     setting: nameplate and pen at the witness table
-  an_p14_05:
-    p: 14
-    note: a hearing room wall with a flag in a stand and a tall window throwing a hard stripe of light, nobody there.
-    w: 1920
-    h: 1088
-    setting: hearing room clock and flag
   an_p14_06:
     p: 14
     note: tall arched windows of a government building from inside, warm afternoon light across an empty floor, the right half plain shadow.
@@ -480,7 +461,8 @@ images:
     setting: string under the back door
   an_p15_01:
     p: 15
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain shirt, front view, looking thoughtful, on the left half, deep bottle green painted background.
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain shirt, front view, looking thoughtful, placed right of centre with plain open background on the left, deep bottle
+      green painted background.
     w: 1920
     h: 1088
     setting: portrait on green ground
@@ -489,7 +471,7 @@ images:
     hard_why: painted likeness, must match the other portraits
   an_p15_02:
     p: 15
-    note: an emptied wooden desk with one cardboard box of belongings in a quiet office at winter dusk, coat gone from its hook.
+    note: an emptied wooden desk with one cardboard box of belongings in a quiet office at winter dusk, coat gone from its hook, wood panelled walls and a tall sash window.
     w: 1920
     h: 1088
     setting: 'office 1 of 2: emptied desk at dusk'
@@ -524,15 +506,9 @@ images:
     w: 1920
     h: 1088
     setting: stacked boards
-  an_p15_09:
-    p: 15
-    note: a closed leather cheque book with a fountain pen and a few gold coins on a walnut desk, seen from above.
-    w: 1920
-    h: 1088
-    setting: cheque book and coins
   an_p16_01:
     p: 16
-    note: a very large blank cheque with an ornate empty border lying on a green shop counter, a pen beside it.
+    note: a very large blank cheque with an ornate empty border lying on a deep bottle green shop counter, a pen beside it.
     w: 1920
     h: 1088
     setting: large blank cheque on the counter
@@ -548,12 +524,6 @@ images:
     w: 1920
     h: 1088
     setting: gavel in a courtroom
-  an_p16_05:
-    p: 16
-    note: a deserted open floor of dark computer monitors and pushed back chairs, blinds half down, grey light.
-    w: 1920
-    h: 1088
-    setting: abandoned trading desks
   an_p16_06:
     p: 16
     note: a small auctioneer's hammer beside a blank cream price tag on a string on a green cloth, warm light.
@@ -591,12 +561,6 @@ images:
     w: 1920
     h: 1088
     setting: fork in a road
-  an_p17_05:
-    p: 17
-    note: a wooden signpost with two completely blank arms at a fork in a hill path, golden evening light on the uphill arm.
-    w: 1920
-    h: 1088
-    setting: blank signposts at the fork
   an_p17_06:
     p: 17
     note: a narrow path climbing along a high mountain ridge above cloud, the right half open deep blue sky.
@@ -609,12 +573,6 @@ images:
     w: 1920
     h: 1088
     setting: row of blank cheques
-  an_p17_08:
-    p: 17
-    note: three plain black cars pulled up in a row beside a green side door on a wet night street, headlights on.
-    w: 1920
-    h: 1088
-    setting: black cars at night
   an_p18_01:
     p: 18
     note: a narrow green side door in a brick alley with the long shadow of one visitor falling across the stone step, low evening sun, nobody in view.
@@ -623,7 +581,8 @@ images:
     setting: shop side door with a long shadow on the step
   an_p18_02:
     p: 18
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, front view with eyes lowered in thought, on the left half, deep ochre painted background.
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, front view with eyes lowered in thought, placed right of centre with plain open background
+      on the left, deep ochre painted background.
     w: 1920
     h: 1088
     setting: portrait on ochre ground
@@ -662,7 +621,7 @@ images:
     setting: scales with a feather and a stone
   an_p18_08:
     p: 18
-    note: a dark empty office at night, one open laptop facing away on a long desk throwing a soft blue glow on the chair, the right half dark wall.
+    note: a dark empty office at night, one open laptop facing away on a long desk throwing a soft blue glow on the chair, the right half dark wall, walnut desk, bookshelves in shadow.
     w: 1920
     h: 1088
     setting: 'office 2 of 2: a laptop''s blank glow in a dark office'
@@ -674,7 +633,7 @@ images:
     setting: Doha waterfront skyline
   an_p19_02:
     p: 19
-    note: two completely blank polished brass plates screwed one above the other on a deep green painted door, very close, warm side light.
+    note: two completely blank polished brass plates screwed one above the other on a deep bottle green painted door, very close, warm side light.
     w: 1920
     h: 1088
     setting: two blank brass doorplates on the green door
@@ -705,7 +664,7 @@ images:
     people: true
   an_p20_03:
     p: 20
-    note: a wire shopping basket full of small plain white boxes on a green wooden shop counter, warm lamp light.
+    note: a wire shopping basket full of small plain white boxes on a green wooden shop counter, warm lamp light, against a plain deep bottle green wall.
     w: 1920
     h: 1088
     setting: counter with a basket of plain boxes
@@ -735,7 +694,7 @@ images:
     setting: tally notches carved in a beam
   an_p20_08:
     p: 20
-    note: a plain white lorry at a loading bay with its rear open, tall wrapped computer cabinets waiting on the ramp, bright morning.
+    note: the open rear of a plain white trailer at a loading bay, tall wrapped computer cabinets waiting on the ramp, bright morning.
     w: 1920
     h: 1088
     setting: lorry of new cabinets at a loading bay
@@ -759,7 +718,7 @@ images:
     setting: ledger cabinet with a lantern
   an_p22_01:
     p: 22
-    note: a small toll booth with a striped barrier in the middle of a long stone bridge on an overcast morning, one car waiting.
+    note: a small toll booth with a raised striped barrier in the middle of a long stone bridge on an overcast morning, the road empty.
     w: 1920
     h: 1088
     setting: toll booth on a bridge
@@ -814,7 +773,7 @@ images:
     setting: blank bound prospectus on a lectern
   an_p23_03:
     p: 23
-    note: a dim hall with three tall gilt mirrors angled side by side, each reflecting the same single lit green door.
+    note: a dim hall with three tall gilt mirrors angled side by side, each reflecting the same single lit green door, old panelled walls and a parquet floor.
     w: 1920
     h: 1088
     setting: hall of three mirrors
@@ -838,7 +797,8 @@ images:
     setting: blank slate by the back door at night
   an_p24_01:
     p: 24
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, three quarter view looking left, on the left half, slate blue painted background.
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, three quarter view looking left, placed right of centre with plain open background
+      on the left, slate blue painted background.
     w: 1920
     h: 1088
     setting: portrait on slate blue ground
@@ -847,13 +807,13 @@ images:
     hard_why: painted likeness, must match the other portraits
   an_p24_02:
     p: 24
-    note: a bare dark conference stage with two empty armchairs facing each other in a warm spotlight, seen from the back of the empty hall.
+    note: a bare dark conference stage with two empty armchairs facing each other in a warm spotlight, seen from the back of the empty hall, deep red curtain behind and wooden stage boards.
     w: 1920
     h: 1088
-    setting: bare conference stage with two chairs
+    setting: bare stage with two chairs
   an_p24_03:
     p: 24
-    note: a round car dashboard dial with a completely blank face, its needle deep in the red zone, very close, the right half dark leather.
+    note: a round brass pressure gauge with a completely blank face, its needle deep in a red zone, very close, the right half dark leather.
     w: 1920
     h: 1088
     setting: car dial in the red zone
@@ -890,7 +850,7 @@ images:
     setting: blank calendar pages on a path
   an_p25_04:
     p: 25
-    note: a long queue of people in coats seen from behind waiting outside a small lit bakery with bare shelves at dawn.
+    note: a long queue of people in coats seen from behind waiting outside a small lit bakery with bare shelves at dawn, plain coats and bare heads.
     w: 1920
     h: 1088
     setting: queue outside a bakery at dawn
@@ -931,12 +891,6 @@ images:
     w: 1920
     h: 1088
     setting: two piles of files on a warehouse floor
-  an_p26_06:
-    p: 26
-    note: a home garage crammed to the roof with sealed brown moving boxes, more stacked out onto the drive at dusk.
-    w: 1920
-    h: 1088
-    setting: garage filled with moving boxes
   an_p27_01:
     p: 27
     note: seven different fountain pens laid evenly side by side on cream linen, seen from above, soft window light.
@@ -958,13 +912,13 @@ images:
     people: true
   an_p28_01:
     p: 28
-    note: an immensely long completely blank cream paper receipt running the whole length of a polished refectory table in a tall stone hall.
+    note: an immensely long completely blank narrow strip of cream till receipt tape running the whole length of a polished refectory table in a tall stone hall.
     w: 1920
     h: 1088
     setting: receipt along a refectory table
   an_p28_02:
     p: 28
-    note: a long blank cream paper ribbon cascading down a wide curving stone staircase, seen from the top, warm light.
+    note: a long blank narrow strip of cream till receipt tape cascading down a wide curving stone staircase, seen from the top, warm light.
     w: 1920
     h: 1088
     setting: receipt down a stone staircase
@@ -982,7 +936,7 @@ images:
     setting: rocket on a distant pad at dusk
   an_p28_05:
     p: 28
-    note: a long blank cream paper ribbon stretching along an empty railway station platform into the distance, cool morning.
+    note: a long blank narrow strip of cream till receipt tape stretching along an empty railway station platform into the distance, cool morning.
     w: 1920
     h: 1088
     setting: receipt along a station platform
@@ -1004,12 +958,6 @@ images:
     w: 1920
     h: 1088
     setting: wooden ruler on a workshop bench
-  an_p29_02:
-    p: 29
-    note: a long straight country road with blank stone distance posts fading away into blue haze.
-    w: 1920
-    h: 1088
-    setting: road with posts fading into haze
   an_p29_03:
     p: 29
     note: open steel tailor's scissors about to cut a red ribbon near one end on a dark cloth, very close, warm light.
@@ -1066,20 +1014,20 @@ images:
     setting: half-built rope bridge
   an_p31_04:
     p: 31
-    note: a tiny brass shop till almost buried under a huge heap of completely blank cream paper ribbon on a green counter.
+    note: a tiny brass shop till almost buried under a huge heap of completely blank narrow strip of cream till receipt tape on a deep bottle green counter.
     w: 1920
     h: 1088
     setting: small till dwarfed by a heap of ribbon
   an_p32_01:
     p: 32
-    note: a crowd seen from behind in winter coats waiting at a narrow deep green side door in a brick alley, cold November morning light.
+    note: a crowd seen from behind in winter coats waiting at a narrow deep bottle green side door in a brick alley, cold November morning light, plain coats and bare heads.
     w: 1920
     h: 1088
     setting: crowd at a green door in cold November light
     people: true
   an_p32_02:
     p: 32
-    note: a very thick bound book with a completely blank dark blue cover lying on a green shop counter in a puff of dust, seen from above, hard cool light.
+    note: a very thick bound book with a completely blank dark blue cover lying on a deep bottle green shop counter in a puff of dust, seen from above, hard cool light.
     w: 1920
     h: 1088
     setting: prospectus bound book thudding onto the counter
@@ -1127,16 +1075,10 @@ images:
     setting: two chairs by a tall bank window
   an_p33_03:
     p: 33
-    note: a brass bell on a small wooden podium in a tall dim hall, one shaft of light, the right half deep shadow.
+    note: a brass bell on a small wooden podium in a tall dim hall, one shaft of light, the right half deep shadow, panelled walls and a parquet floor.
     w: 1920
     h: 1088
     setting: bell on a podium
-  an_p33_04:
-    p: 33
-    note: aerial view of a great container harbour with rows of tall cranes at first light, golden water.
-    w: 1920
-    h: 1088
-    setting: harbour of cranes at first light
   an_p34_01:
     p: 34
     note: a broken paper coin roll spilling into several separate small stacks on a green cloth, warm side light.
@@ -1187,7 +1129,7 @@ images:
     setting: seven equal plain envelopes on green cloth
   an_p34_09:
     p: 34
-    note: seven identical old brass keys hanging in a row from hooks on a deep green wall, warm light.
+    note: seven identical old brass keys hanging in a row from hooks on a deep bottle green wall, warm light.
     w: 1920
     h: 1088
     setting: seven identical keys in a row
@@ -1235,7 +1177,7 @@ images:
     setting: a till drawer overflowing with coins, side view
   an_p37_01:
     p: 37
-    note: a large empty meeting hall with rows of folded chairs stacked and one lit stage, cool light.
+    note: a large empty meeting hall with rows of folded chairs stacked and one lit stage, cool light, tall windows and a polished wooden floor.
     w: 1920
     h: 1088
     setting: empty shareholders' hall with folded chairs
@@ -1253,7 +1195,7 @@ images:
     setting: ship's wheel on a bridge at sea
   an_p37_04:
     p: 37
-    note: the glazed front door of a green shop seen from inside, shapes of passers-by walking past in warm evening light.
+    note: the glazed front door of a deep bottle green shop seen from inside, shapes of passers-by walking past in warm evening light.
     w: 1920
     h: 1088
     setting: front door of the shop seen from inside, people outside
@@ -1266,7 +1208,8 @@ images:
     setting: security gate with barrier at night
   an_p38_03:
     p: 38
-    note: a very long empty government corridor at night with two chairs facing each other under one ceiling lamp.
+    note: a long government corridor at night with wood panelled and marble walls, brass lamps glowing along both sides, a polished stone floor reflecting them, two wooden armchairs facing each other under
+      one hanging lamp.
     w: 1920
     h: 1088
     setting: long government corridor at night with two chairs facing
@@ -1284,7 +1227,8 @@ images:
     setting: two red lines painted on a concrete floor
   an_p38_06:
     p: 38
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark sweater, three quarter view looking left, serious, on the left half, charcoal grey painted background.
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark sweater, three quarter view looking left, serious, placed right of centre with plain open background on the
+      left, charcoal grey painted background.
     w: 1920
     h: 1088
     setting: portrait on charcoal ground
@@ -1311,7 +1255,7 @@ images:
     setting: brass door handle of an appeals chamber
   an_p39_03:
     p: 39
-    note: a dim operations room with rows of dark switched off desks and chairs, one row of light, the right half in shadow.
+    note: a dim operations room with rows of dark switched off desks and chairs, one row of light, the right half in shadow, walnut desks, brass amber lamps.
     w: 1920
     h: 1088
     setting: empty command room
@@ -1335,7 +1279,7 @@ images:
     setting: two gavels on separate blocks
   an_p40_01:
     p: 40
-    note: a television studio with two empty armchairs under one large warm lamp, dark surrounds.
+    note: a television studio with two empty armchairs under one large warm lamp, dark surrounds, wooden floor and deep blue curtains.
     w: 1920
     h: 1088
     setting: television studio lamp and two armchairs
@@ -1399,12 +1343,6 @@ images:
     w: 1920
     h: 1088
     setting: sheet music on a stand with blank staves
-  an_p42_02:
-    p: 42
-    note: a long shelf of court folders with blank coloured tabs in a registry room, cool strip light.
-    w: 1920
-    h: 1088
-    setting: court registry shelf of folders
   an_p42_03:
     p: 42
     note: a row of street mailboxes crammed with blank envelopes on a sunny suburban road.
@@ -1462,7 +1400,7 @@ images:
     people: true
   an_p44_01:
     p: 44
-    note: a bright quiet office building lobby with a reception desk and security gates, nobody there.
+    note: a bright quiet office building lobby with a reception desk and security gates, nobody there, warm stone floor, timber walls and green plants.
     w: 1920
     h: 1088
     setting: regulator's lobby
@@ -1487,7 +1425,7 @@ images:
     setting: many different coins
   an_p45_01:
     p: 45
-    note: a green corner shop front at night with shutters half down and one window going dark, wet pavement.
+    note: a deep bottle green corner shop front at night with shutters half down and one window going dark, wet pavement.
     w: 1920
     h: 1088
     setting: shop front shuttered at night, lights going out
@@ -1518,7 +1456,7 @@ images:
     setting: power station still running at night
   an_p45_06:
     p: 45
-    note: a dim shop interior with the front door half open letting in gold light, a long blank cream paper ribbon lying on the floor.
+    note: a dim shop interior with the front door half open letting in gold light, a long blank narrow strip of cream till receipt tape lying on the floor.
     w: 1920
     h: 1088
     setting: shop front door half open, ribbon on the floor
@@ -1530,7 +1468,8 @@ images:
     setting: US Capitol at dusk in winter
   an_p46_02:
     p: 46
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders in profile turned slightly forward, on the left half, deep plum painted background.
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders in profile turned slightly forward, placed right of centre with plain open background
+      on the left, deep plum painted background.
     w: 1920
     h: 1088
     setting: portrait on plum ground
@@ -1575,13 +1514,13 @@ images:
     setting: coin divided into wedges on a chopping board
   an_p48_02:
     p: 48
-    note: a large night workshop full of open prototype computer racks under work lamps, nobody there.
+    note: a large night workshop full of open prototype computer racks under work lamps, nobody there, brick walls and timber benches.
     w: 1920
     h: 1088
     setting: drafting room of hardware prototypes
   an_p48_03:
     p: 48
-    note: a market trader seen from behind weighing out fruit at a colourful stall with a customer waiting.
+    note: a colourful fruit stall with a brass weighing scale heaped with oranges, a trader and one waiting customer seen from behind at a distance.
     w: 1920
     h: 1088
     setting: a market seller handing over goods at a stall
@@ -1594,7 +1533,7 @@ images:
     setting: piggy bank on a shelf
   an_p48_05:
     p: 48
-    note: a small closed tin box beside an enormous loose heap of blank cream paper ribbon on a dark floor.
+    note: a small closed tin box beside an enormous loose heap of blank narrow strip of cream till receipt tape on a dark floor.
     w: 1920
     h: 1088
     setting: long ribbon beside a tin box
@@ -1604,12 +1543,6 @@ images:
     w: 1920
     h: 1088
     setting: seven small pouches
-  an_p48_07:
-    p: 48
-    note: a bundle of blank cream slips closed with a red wax seal beside a few coins, very close.
-    w: 1920
-    h: 1088
-    setting: wax sealed share bundle
   an_p49_01:
     p: 49
     note: a wooden jetty running out into thick grey fog over still water.
@@ -1654,13 +1587,13 @@ images:
     setting: a lamp switched on in an accounts window at night
   an_p51_01:
     p: 51
-    note: a deep green corner shop with lights on and door open on a clean street at sunrise.
+    note: a deep deep bottle green corner shop with lights on and door open on a clean street at sunrise.
     w: 1920
     h: 1088
     setting: the green shop at sunrise, open
   an_p51_02:
     p: 51
-    note: a green shop counter with one gold coin and a long blank cream receipt curling over its edge, morning light, the upper right calm.
+    note: a deep bottle green shop counter with one gold coin and a long blank narrow cream till receipt tape curling over its edge, morning light, the upper right calm.
     w: 1920
     h: 1088
     setting: shop counter with one coin and a long blank receipt

@@ -23,3 +23,12 @@ Look: SpaceX v6/v7 (Albert: excellent). Realistic vivid photography; not cartoon
 **Forbidden.** Logos, marks, lettering in pictures; press or web photos; drawn frames; 3D render look; a likeness other than Dario's; hands as the subject; a metaphor loosely tied to the words; a setting used before; a third office or boardroom (both used: ch2 desk, ch3 laptop); more than one rocket (ch4, SpaceX line) or one hourglass; any claim that the maker is independent of Anthropic.
 
 **Prompts.** Write what IS seen: subject, count, place, light, view. Worked on SpaceX: "seen from behind", "drone view of ... at golden sunset", "very close", "blank plain spines", "no hands". Failed: a sentence about rockets in every prompt (drew rockets everywhere; name a thing only if wanted); asking for pages, screens or signs (fake lettering: say "completely blank"); hands holding papers or tools (bent); bare metaphors (rejected as off-subject); repeats of server racks, hourglasses, paper stacks, hands on circuit boards, satellites.
+
+**Lessons from the 16-picture sample (30 Dec 2026; follow them in every prompt).**
+- Interiors: name the materials, colours and light (panelled wood, marble, brass, lamps). A bare "empty corridor" or "room" comes back as a flat yellow 3D render.
+- The shop: say "deep bottle green" and "brass" in EVERY shop prompt, or the doors come back teal, yellow or white.
+- Receipt: "a narrow strip of thin cream till receipt tape"; "paper ribbon" drew a giant paper roll.
+- Object close-ups on a counter: nothing behind them but plain wood or wall (a market or shop setting drew a lettered sign).
+- No cars, vans or lorry cabs (badges and number plates); plain trailers or hand carts. Shop windows hold plain pottery only, no cards. People: plain coats, bare heads.
+- Hands: hide them behind the body or keep the person distant; never two people working on one object.
+- Portraits come back right of centre whatever is asked: say so, and put the text on the left (at: L). Check the corners for signature-like marks.
