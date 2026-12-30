@@ -91,7 +91,7 @@ PILOT_LESSONS 108 -> full renders only via scripts/render_fg.sh, in the foregrou
 ## Added 20 Dec 2026 (Albert 16:10 ET: imagery rules, PILOT_LESSONS 150-156)
 R18a -> 4-5 different images a paragraph, none twice, new background every 6 s (unique_images)
 R18c -> changed 28 Dec 2026: no parallax or constant camera move (RULES)
-P28, P29, P30 -> relevant pictures, once each, tied text: RULES R1 (no check)
+P28, P29, P30 -> relevant pictures, once each, tied text: RULES R1 (contract_check, shot_kind)
 V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (no check)
 V18, P31, P32, R27 -> clean joins, whole objects, one end label, the founder speaks (test_pipeline_scrap_check)
 R18d -> 6+ layout types rotated, none over 20% of screen time (layout_variety)

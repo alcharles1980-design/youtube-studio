@@ -112,7 +112,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
   (V13 -> passages read in one go is our trial, not his rule yet (join_check); his words: handoff/10-sweep-to-scriptwriter.md)
   (Added 19 Dec 2026: Albert made joined passages the STANDARD, "It should be perfectly seamless" (RULES R13, dated line); the trial wording above is history.)
 - [ ] Every chart to scale, inside the frame with headroom, making the voice's comparison (P22); no card clipped at an edge
-- [ ] P28 -> each image and setting once, numbers shown many ways: `shot_kind.py`, `near_copy.py` (no check)
+- [ ] P28 -> each image and setting once, numbers shown many ways: `shot_kind.py`, `near_copy.py` (contract_check, shot_kind)
   (29 Dec 2026, scene films: P28 still binds; only rotation, chapter variety and missing shot labels of `shot_kind.py` advise.)
 - [ ] P29 -> every picture shows what that phrase names; no loosely related metaphor; motion never stands in for it (added 28 Dec 2026)
 - [ ] P30 -> headline stays, text tied to every picture, soft transitions, NVIDIA v2 reference (no check)
