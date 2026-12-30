@@ -1,21 +1,22 @@
 # Upload package: How SpaceX Makes Money in 2026
 
-Draft of 29 Dec 2026 for v6 (script draft 6c). Nothing here is approved, and nothing is on YouTube. Pair 1 leads because Albert said "I like masks profit engine" (28 Dec 2026 03:35 ET); that is a preference, not an approval. Titles and thumbnails are the same as for v5; v6 still keeps their promise (packaging.md section 3).
+Package for film v7 (script draft 6d), 29 Dec 2026. v7 is v6 with one correction in three passages (the Anthropic agreement and the unnamed customer); IT IS NOT RENDERED YET. Titles and thumbnails A and B are approved by Albert (29 Dec 2026, 19:03 and 19:11 ET). The description is not. Nothing is on YouTube.
 
-File: renders/full-v6-upload-1080p.mp4 on Hugging Face, in videos/2026-12-17-spacex-filings-story/ (length 17:17); 1920x1080, 30 fps, 384,283,509 bytes (384 MB); final check 29 Dec 2026: 0 faults
-sha256: 7c302bdd23b5f7fb95fa90e4e75151a0c42f4f23e1c446b14e94b41a8887cbb8 (media.json holds the same). Do not upload full-v5: it is the older film.
+File: **TO FILL AFTER THE v7 RENDER**: file name, size, final check result (expected length 17:24); 1920x1080, 30 fps. The voice ends at 17:16.7 and the last picture holds 8 s. Do not upload full-v6 or full-v5: v6 has the older Anthropic terms.
+sha256: **TO FILL AFTER THE v7 RENDER** (the same in media.json)
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
 Altered or synthetic content label (YouTube Studio): **Yes**. Tick YouTube's "altered or synthetic content" box: this video has realistic AI-generated scenes or clips.
 Why: Yes: the film shows many realistic AI-made scenes of places and events (for example smoke rising from a Pacific atoll after a rocket failure) that are not real footage, and AI-made painted portraits of real people (Elon Musk, Gwynne Shotwell); the narrator is a synthetic voice. channel/POLICY.md 'AI labels' (disclosure when altered or synthetic content looks realistic) and RULES R18i. The paintings and the voice alone might not need it; the realistic scenes do, and in doubt we disclose.
 Category: Education. Audience: not made for kids. Paid promotion: none.
 
 ## Before upload
-- Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE), after his words above. Titles A and B and thumbnails A and B: approved by Albert on 29 Dec 2026 (19:03 and 19:11 ET, memory/DECISIONS.md). The description still needs his yes, and he has not yet watched v6 to the end.
+- Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE). Titles A and B and thumbnails A and B: approved by Albert on 29 Dec 2026 (19:03 and 19:11 ET, memory/DECISIONS.md). **The description still needs his yes**, including its new line "This video is made with Claude, an AI made by Anthropic". He has not yet watched v6 to the end.
 - If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
-- Chapter times: from the v6 voice timings (29 Dec 2026); all eight after 0:00 also checked against frames of the phone copy: each chapter title is on screen within a second of its time.
-- Dated facts read again on upload day against their sources: 76 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results). After new results, "in 2026" in title A must be looked at again.
+- Chapter times: all nine from the v7 voice timings (29 Dec 2026). **TO CHECK AFTER THE v7 RENDER:** each chapter title on screen at its time.
+- Dated facts read again on upload day against their sources: 75 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results) and 4 carry 2027-01-29 (the Anthropic agreement). After new results, "in 2026" in title A must be looked at again.
+- The Anthropic wording, in any reply or comment too: about $3.1 billion a month **once all the computing power is delivered**; either side may cancel **from early 2027 on 90 days' notice**; that the unnamed customer is Anthropic is **a Bloomberg report citing one unnamed person**, not a fact from a filing.
 - Voice statement: "The narration is a synthetic (AI-made) voice." Do not write "copies no real person" until Albert has answered `channel/RIGHTS.md` question 1.
-- The v7 film is to be 17:24 (from the voice timings; not rendered yet). Our pages give 12-16 minutes (saved decision) or 11-17: Albert has not settled it.
+- Length: 17:24 expected. Our pages give 12-16 minutes (saved decision) or 11-17: Albert has not settled it.
 - Rights rows: rows 17 and 18 of `channel/RIGHTS.md` (painted portraits of living people; the picture model Z-Image-Turbo) are proposals of 28 Dec 2026, awaiting Albert.
 
 ## Title
@@ -26,9 +27,11 @@ Spares: SpaceX: 3 Failed Launches to a $63 Billion Backlog | SpaceX Builds $2.18
 ## Description (copy everything between the lines)
 ---
 How does SpaceX make money, and who has paid for what it builds? Rockets, Starlink and AI, explained from its own filings, NASA and FAA records, and Elon Musk's own words.
-From three failed Falcon 1 launches to Starlink's profit and the June 2026 SpaceX IPO, this follows the money behind Elon Musk's company, step by step.
+From three failed Falcon 1 launches to Starlink's profit and the June 2026 SpaceX IPO, this follows the money behind Elon Musk's company.
 
 The founder's story, in his own dated words: a greenhouse for Mars, three failed rockets ("I will never give up and I mean never"), about $100 million of his own money by his own estimate, and a fourth launch whose failure, he said in 2014, "would have been absolutely game over". Then the turning points: the NASA contract of December 2008, the first landing in December 2015, Starlink, the share sale, and the Starship flight of December 2026 whose two halves were both caught at the launch tower.
+
+This video is made with Claude, an AI made by Anthropic. Anthropic buys computing power from SpaceX and is part of this story.
 
 Chapters
 0:00 Who pays for SpaceX?
@@ -43,33 +46,35 @@ Chapters
 
 Sources
 - SpaceX prospectus (Form 424B4), June 2026
-- SpaceX quarterly reports (Form 10-Q) for the quarters to 30 June and 30 September 2026
+- SpaceX quarterly reports (Form 10-Q) to 30 June and 30 September 2026
 - SpaceX results releases, 4 August and 20 October 2026
-- SpaceX current reports (Form 8-K), June to December 2026, including the one of 7 December on the end of the Tesla talks
+- SpaceX current reports (Form 8-K), June to December 2026 (7 December: the Tesla talks end)
+- Anthropic prospectus (Form 424B4), 18 November 2026, page 180: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+- Bloomberg, 29 October 2026, a report citing one unnamed person (read via Investing.com): https://www.bloomberg.com/news/articles/2026-10-29/spacex-s-largest-revenue-source-is-a-finite-deal-with-anthropic
 - SEC EDGAR filing list for SpaceX (private share-sale notices from 2002)
-- NASA, "Commercial Orbital Transportation Services: A New Era in Spaceflight" (SP-2014-617)
-- US Federal Aviation Administration launch reports, 2006 to 2008
-- US Congress, joint House and Senate hearing, July 2003 (Musk investing his own money in a space venture)
-- US Senate Commerce Committee hearing, 5 May 2004 (S. Hrg. 108-1001), statement of Elon Musk
+- NASA, "Commercial Orbital Transportation Services" history (SP-2014-617)
+- US FAA launch reports, 2006 to 2008
+- US Congress, joint hearing, July 2003
+- US Senate Commerce Committee hearing, 5 May 2004 (S. Hrg. 108-1001), Elon Musk
 - Elon Musk, statement after the first Falcon 1 launch, 25 March 2006 (on Kimbal Musk's blog)
-- Elon Musk, note to SpaceX staff, 2 August 2008 (as forwarded to the AMSAT-BB mailing list)
-- CBS News: 60 Minutes, 30 March 2014, and Sunday Morning, extended interview transcript, 21 July 2019
-- GeekWire, transcript of Musk's Seattle talk of 16 January 2015
-- Spaceflight Now, 28 September 2008 and 22 December 2015 (Musk speaking to reporters)
+- Elon Musk, note to SpaceX staff, 2 August 2008 (AMSAT-BB list)
+- CBS News: 60 Minutes, 30 March 2014, and Sunday Morning, 21 July 2019
+- GeekWire, Musk's Seattle talk, 16 January 2015
+- Spaceflight Now, 28 September 2008 and 22 December 2015
 - NASA Office of Inspector General, report IG-16-025, June 2016 (the cargo flight lost in 2015)
-- SpacePolicyOnline, 22 December 2026 (Starship Flight 16, with Musk's post)
-- Office of the Texas Governor, August 2026 (the Terafab chip project)
-- Louisiana Economic Development, August 2026 (the planned spaceport)
-- Apollo Global Management annual report (what the firm is)
+- SpacePolicyOnline, 22 December 2026 (Starship Flight 16)
+- Office of the Texas Governor, August 2026 (Terafab chip project)
+- Louisiana Economic Development, August 2026 (planned spaceport)
+- Apollo Global Management annual report
 
 The video gives the net loss for 2025 ($4.9 billion). For the third quarter of 2026 SpaceX reported net income of $4.4 billion, helped by interest income, other income and a tax benefit. The video compares the three businesses by operating profit, which is before those items.
 
 Our own arithmetic: the shares of sales, growth rates, the gap between cash coming in and building, and building per dollar of sales. Where we give our reading, the video says so.
 
 Photo and map credits
-Image: NASA · Image: NASA / Ben Smegelsky · Image: NASA / Bill Ingalls · Image: NASA / Brandon Torres · Image: NASA / Cory Huston · Image: NASA / Don Pettit · Image: NASA / Frank Michaux · Image: NASA / Isaac Watson · Image: NASA / JSC · Image: NASA / Jack Fischer · Image: NASA / Jamie Peer · Image: NASA / Joel Kowsky · Image: NASA / John Kraus · Image: NASA / KSC · Image: NASA / Keegan Barber · Image: NASA / Kenneth W. Culberson · Image: NASA / Kenny Allen · Image: NASA / Kevin Davis and Kevin O'Connell · Image: NASA / Kim Shiflett · Image: NASA / Robert Markowitz · Image: NASA / Tim Kopra · Image: NASA / Tony Gray · Image: NASA / Tony Gray; Tim Powers; Tim Terry · Image: NASA / USSF 30th Space Wing/Danile Quinajon · Map: Natural Earth
+Image: NASA / Ben Smegelsky · Image: NASA / Bill Ingalls · Image: NASA / Brandon Torres · Image: NASA / Cory Huston · Image: NASA / Don Pettit · Image: NASA / Frank Michaux · Image: NASA / Isaac Watson · Image: NASA / JSC · Image: NASA / Jack Fischer · Image: NASA / Jamie Peer · Image: NASA / Joel Kowsky · Image: NASA / John Kraus · Image: NASA / KSC · Image: NASA / Keegan Barber · Image: NASA / Kenneth W. Culberson · Image: NASA / Kenny Allen · Image: NASA / Kevin Davis and Kevin O'Connell · Image: NASA / Kim Shiflett · Image: NASA / Robert Markowitz · Image: NASA / Tim Kopra · Image: NASA / Tony Gray; Tim Powers; Tim Terry · Image: NASA / USSF 30th Space Wing/Danile Quinajon · Map: Natural Earth
 
-SpaceX, NASA and the other organisations named here have not endorsed this video.
+No organisation named here has endorsed this video.
 
 Educational only. Not investment advice.
 Narrated with a synthetic voice and illustrated with AI tools. Research, script, illustration direction and editing by Capital Unwrapped.
@@ -94,9 +99,9 @@ Test "Title and thumbnail" with these pairs (metadata.json `ab_test`). Start whe
 - Pair 1, the lead, goes up first: title A + thumbnail A "MUSK'S PROFIT ENGINE". The search: how it earns, with the dish as the answer.
 - Pair 2, the test: title B + thumbnail B "MUSK'S AI BILL". The question the film answers, beside its biggest bill. (28 Dec 2026: the "$19.6 billion" title was dropped from this pair: beside "MUSK'S AI BILL" it read as a $19.6 billion AI bill; AI was $16.4 billion of it.)
 
-## Upload-day facts for v6 (written by hand; the generated block below holds the rest)
+## Upload-day facts for v7 (written by hand; the generated block below holds the rest)
 - **End screen:** start it at 17:16 (v7 timings), when the last word ends. The last picture (a boy pointing at an empty sky) then holds for 8 seconds, to 17:24. Put both elements in the empty sky on the right. Keep the bottom left clear: from 17:18 it carries the line "Most pictures in this video are illustrations made with AI." The closing question stays on screen until 17:18, bottom left. The film names no next video, so nothing is promised.
-- **AI pictures:** v6 has no label on each illustration (Albert, 28 Dec 2026). That one line says it, and the description says more: which real, dated events are shown with AI pictures, and that the small source lines name the facts, not the picture. The nine painted portraits (eight of Musk, one a small picture in the "Who has paid" chart; one of Shotwell) carry a small PAINTED PORTRAIT label. NASA photographs carry their credit, except blurred chart backgrounds and the small NASA picture in that chart.
+- **AI pictures:** the film has no label on each illustration (Albert, 28 Dec 2026). That one line says it, and the description says more: which real, dated events are shown with AI pictures, and that the small source lines name the facts, not the picture. The nine painted portraits (eight of Musk, one a small picture in the "Who has paid" chart; one of Shotwell) carry a small PAINTED PORTRAIT label. NASA photographs carry their credit, except blurred chart backgrounds and the small NASA picture in that chart.
 
 <!-- publish_prep:start (generated by pipeline/publish/publish_prep.py: do not edit between the markers) -->
 ## Upload-day extras

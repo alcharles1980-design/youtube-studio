@@ -1,6 +1,6 @@
-# Packaging worksheet: SpaceX v6 (process: channel/PACKAGING.md)
+# Packaging worksheet: SpaceX v7 (process: channel/PACKAGING.md)
 
-Draft of 28 Dec 2026 for v5, brought up to date for v6 on 29 Dec 2026 (packager). Nothing here is approved by Albert yet.
+Draft of 28 Dec 2026 for v5, brought up to date for v6 and then v7 on 29 Dec 2026 (packager). Titles and thumbnails A and B are approved by Albert (29 Dec 2026, 19:03 and 19:11 ET, memory/DECISIONS.md); the description is not.
 
 **Albert's preference, 28 Dec 2026 03:35 ET (voice-to-text), on the two thumbnails:** "I like masks profit engine". Read as MUSK'S PROFIT ENGINE. So that pair is now A, the lead, and MUSK'S AI BILL is B, the test. He saw them with the letters the other way round ("V5 thumbnail B.png" was PROFIT ENGINE). This is not an approval of the title, the thumbnails or the description.
 
@@ -31,8 +31,8 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 | not used | Elon Musk's SpaceX Is $10 Billion Short. Who Pays? | 98 | misleads: the gap is one quarter's, with about $90 billion still in hand |
 
 **"The SpaceX IPO Explained Like You're 5" is not Albert's choice for this film.** It is row 31 of the topics list he retitled on 13 Dec 2026, copied in as the working title. On 17 Dec he changed the angle to the company story from its own filings, and on 18 Dec 01:21 ET he said "The title can be decided later." It no longer fits: the share sale is part of one chapter of seven, and "Like You're 5" is flagged by the safety check for a children's audience.
-- **Title A (Albert approved, date):** not yet
-- **Title B:** not yet
+- **Title A (Albert approved, date):** How SpaceX Makes Money in 2026 (29 Dec 2026, 19:03 ET)
+- **Title B:** Who Really Pays for Elon Musk's SpaceX? (29 Dec 2026, 19:11 ET)
 
 ## 3. Thumbnails
 | | Words | Shown with / lint | Picture | File |
@@ -41,6 +41,7 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 | A, the lead | MUSK'S / PROFIT ENGINE | title A, no repeat | painted Musk v5_musk5 (p54.1), satellite dish v5_p04_02 (no longer in the film, see below) | thumbnail/thumbnail.png |
 - True to the film: B, "The biggest bill, though, is for AI" (p49) and "AI took most of the building money" (p44). A, "Only Starlink was paying its own running costs" (p40, nine months of 2026).
 - **Checked again for v6 (29 Dec 2026):** both pairs still hold. The lines above are spoken unchanged, at 10:41 ("Only Starlink was paying its own running costs"), 11:47 and 13:11. Title B's question is asked at 0:30 and answered at 15:47. "Really" promises no secret the film does not have: the answer is founder, investors, NASA, Starlink's customers, then the buyers of shares and bonds. The founder's story is new and neither pair promises it: that under-promises, it does not mislead.
+- **Checked again for v7 (29 Dec 2026):** the three changed passages (p39, p51, p56) touch neither pair. The same lines are spoken at 10:43, 11:49 and 13:13; title B's question is asked at 0:30 and answered from 15:54.
 - No dollar figure beside Musk's name: the money is SpaceX's.
 - **Rule clash, his later words followed:** PACKAGING section 2, RULES R6 and the status.md box ask for a drawn caricature, the cartoon Analyst and the white layout with a yellow bar. V5_NOTES.md (21, 23 and 27 Dec) asks for realistic, not cartoon, no repeated white, yellow and red card, and approved the painted Musk style. So: paintings, realistic pictures, no Analyst, no card, no logo of anyone's, ours included.
 - The lead was polished after he saw it: a larger headline and a slightly smaller dish; same words, portrait and colours. The version he saw: thumbnail/seen/profit_engine_seen_by_albert_2026-12-28.png.
@@ -49,7 +50,8 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 - Checked at 320 px: [x] words readable [x] Musk recognisable [x] nothing that matters under the timestamp [x] no lettering in the pictures
 
 ## 4. Description, tags, hashtags, chapters: metadata.json and UPLOAD.md
-- Chapters are final for v6: from the voice timings, checked on frames of the finished film (29 Dec 2026).
+- v7: chapters and captions from the v7 voice timings; frames to be checked after the render.
+- v7 description: Anthropic's prospectus and the Bloomberg report added to Sources, and the Claude disclosure above the chapters. To stay under 5,000 characters, some notes in brackets were cut from Sources, and two photo credits that repeat another entry.
 
 ## 5. A/B test log (YouTube Studio > Content > the video > Title or Thumbnail > A/B Testing)
 | Started | Test (titles / thumbnails / pairs) | Options | Ended | Result (Winner / Performed Same / Inconclusive) | Watch-time shares |
