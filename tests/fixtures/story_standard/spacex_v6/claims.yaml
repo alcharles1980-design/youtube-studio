@@ -1,0 +1,51 @@
+# the rows that hold a spoken quote; "speaker" added by us on the lead person's rows
+claims:
+- id: c08
+  quote: I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it
+  as_of: '2014-01-01'
+- id: c49
+  quote: Following discussions, the parties were unable to reach agreement on price and other terms. Accordingly, the special committee has determined to discontinue its evaluation of a potential combination with Tesla, and the board of directors has dissolved the special committee.
+  as_of: '2026-12-07'
+- id: c90
+  quote: We expect to begin deploying our orbital AI compute satellites as early as 2028.
+  as_of: '2028-01-01'
+- id: c197
+  speaker: Elon Musk
+  quote: the most epic chip-building effort
+  as_of: '2026-08-06'
+- id: c207
+  speaker: Elon Musk
+  quote: A fourth failure would have been absolutely game over.
+  as_of: '2014-03-30'
+- id: c208
+  speaker: Elon Musk
+  quote: I couldn't even hold the phone, I just blurted out, "I love you guys."
+  as_of: '2014-03-30'
+- id: c209
+  speaker: Elon Musk
+  quote: For my part, I will never give up and I mean never.
+  as_of: '2008-08-02'
+- id: c210
+  speaker: Elon Musk
+  quote: come hell or high water, we are going to make this work
+  as_of: '2006-03-25'
+- id: c211
+  speaker: Elon Musk
+  quote: We won’t take SpaceX public for quite a long time.
+  as_of: '2015-01-16'
+- id: c213
+  speaker: Elon Musk
+  quote: I actually thought at first that it had exploded
+  as_of: '2015-12-22'
+- id: c216
+  speaker: Elon Musk
+  quote: This is intended to generate a significant amount of revenue, and help fund a city on Mars.
+  as_of: '2015-01-16'
+- id: c218
+  speaker: Elon Musk
+  quote: some of my friends still think the real goal was turn a large fortune into a small one
+  as_of: '2004-05-05'
+- id: c237
+  speaker: Elon Musk
+  quote: Reusability is the fundamental breakthrough needed to make life multiplanetary
+  as_of: '2026-12-22'

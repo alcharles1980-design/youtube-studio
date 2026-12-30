@@ -29,7 +29,7 @@ finds goes into SCRIPT_FLAWS (and RULES or the checklists if needed) in the same
 
 (Correction, 15 Dec 2026: the list of gates above puts the opening test after the voice. The order is `channel/AGENT_STANDARDS.md` section 2a, the one source: the opening test comes straight after the script cold review, before lines, pictures and voice. [stage-order: 4 > 4b > 5 > 6 > 7 > 9])
 
-**The benchmark (Albert, 13 Dec 2026): the Buffett pilot v6.** `channel/BENCHMARK.md` gives its numbers (17.5 visual
+**The benchmark (Albert, 13 Dec 2026): the Buffett pilot v6** for numbers; SpaceX v6 for story and quotes (29 Dec 2026). `channel/BENCHMARK.md` gives its numbers (17.5 visual
 changes a minute, 0 holds into a chapter, 0 number misreads, -16 LUFS, QA report 0 CRITICAL / 0 HIGH...) and where it
 is still not the ceiling (scorecard 80, hook question at 37 s). A new video's **first cut** must meet or beat it.
 `channel/FIRST_CUT.md` is the playbook for passing every gate first time: bridge lines and last-line pictures planned in
@@ -172,3 +172,6 @@ The order that worked (11-12 Dec 2026), each step a pick by the owner from optio
 7. Build the kit with code (so thumbnails are one command), save to the repo, then lock it in a skill like this.
 To start one: copy `scripts/`, change the colours, fonts and `analyst()` drawing (or write a new character
 function with the same `(expr, s, **look)` signature), and keep the numbered-face list.
+
+## Chart and number designs on screen (added 29 Dec 2026)
+Use the ready-made v6 designs, filled from claims rows, never typed figures: in a scene film write `graphic: {design: number, id: c51, label: Sales, on: ...}` on the picture in `content/<folder>/visuals/SCENES.yaml`; the builder and every scene check fill it from the row (`pipeline/render/graphics/graphics.py` (number, compare, share, timeline, ranked, flow, quote; `places:` only rounds). Picture versions and picking: the art-director card.

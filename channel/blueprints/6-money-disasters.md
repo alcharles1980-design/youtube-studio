@@ -9,6 +9,8 @@ Backstory Scribbles "How Floyd Mayweather Lost $1 Billion, Explained Like You're
 channel), "The Uncle Nearest Scandal Explained Like You're 5" (568K in 4 days); ColdFusion "Enron - The Biggest Fraud
 in History" (8.8M).
 
+R27 -> told through the lead person or the people it happened to: `channel/STORY_STANDARD.md` (contract_check, test_story_standard) (type C is not judged by the check)
+
 **Version:** 1 (14 Dec 2026: the first numbered version; the beats below are as written on 12-13 Dec).
 
 ## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)

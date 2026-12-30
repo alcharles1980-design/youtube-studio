@@ -141,6 +141,9 @@ def check(video, panel_names=None):
 
 def main(argv):
     if not argv: sys.exit(__doc__)
+    import scene_seams
+    said = scene_seams.not_judged(argv[0], 'OVERLAY-OVERLAP')
+    if said: print(said); return 3      # 3 = not checked
     res = check(argv[0])
     if '--json' in argv: print(json.dumps(res, indent=1))
     else:

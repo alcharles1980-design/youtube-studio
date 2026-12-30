@@ -49,6 +49,7 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 2c | Our own data and the value plan (14 Dec 2026) | source-researcher, scout | `python3 pipeline/facts/facts.py ... --out content/<folder>` (what may be shown: `data/SOURCES.md`); `brief.md`: type and blueprint, three "After watching" lines, our own data, our own analysis (`channel/VALUE.md`) | `research/data/` with manifests; `brief.md` | `facts.py check` passes; `contract_check.py --stage script` shows no VALUE or SOURCES warning left by the end of the script stage |
 | 3 | Packaging plan | Claude, **Albert approves** | PACKAGING.md sections 1-2: rival titles logged, 10 title candidates linted, titles A and B, thumbnail words with the name on both | `packaging.md`, `brief.md` | **Albert approves the topic, title A and the angle** |
 | 4 | Story outline | Claude | `outline.md`: question by 0:30, chapters that turn, each chapter's bridge line and its last-line picture, the other side, planted ending; fresh-agent read | `outline.md` | a fresh agent can name the question and each chapter's turn |
+| 4a | R27 -> lead, turning points, quotes in outline (contract_check) | Claude | `channel/STORY_STANDARD.md` | `outline.md`, `metadata.json` "lead" | |
 
 ## Phase 2. Script (gates 2-4)
 | # | Step | Who | Do | Output | Done when |
@@ -91,6 +92,8 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | 11 | Seam and hold check | Claude | `python3 pipeline/qa/seam_stills.py WORK` | `WORK/seams/` | 0 HIGH; every seam sheet looked at |
 (Added 19 Dec 2026: rows 10-11 in one command, `python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_review_rN`: the check copy, the recorded timings once the body is voiced (estimates before), stills, map, the hook every 0.5 s, the chapter breaks and the seam sheets; it prints the `review.py launch pictures` line.)
 (Added 29 Dec 2026, scene films, after the voice is joined: `bash scripts/after_voice.sh content/<folder>` runs the free gates, then the cloud listen and pictures jobs together, and ends with one table and the next command.)
+
+(Added 29 Dec 2026, step 8b for the first order, changed 30 Dec: order only after the scene plan places each picture under its words. `python3 pipeline/imagery/gpu_images.py plan content/<folder>` gives advice before any money; on a new video `run ... --sample 16` first, look, then `run`. One version a picture by default; `--versions 2|3` for the hard ones, then `pipeline/imagery/picks.py sheet|confirm`. Charts and number cards come from ledger rows, named in `content/<folder>/visuals/SCENES.yaml` (`pipeline/render/graphics/graphics.py`). The pack's SCENES line also names a setting used twice anywhere in the film, as advice: `docs/PICTURE_FIT.md`.)
 
 (Added 20 Dec 2026: step 8b, before row 10.)
 PL150 -> step 8b: GPU image batch, archive pull, depth/motion pass, before the pack (unique_images)

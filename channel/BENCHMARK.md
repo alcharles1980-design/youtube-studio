@@ -1,4 +1,6 @@
-# The benchmark video: Buffett pilot v6 (Albert, 13 Dec 2026: "really good... make this the benchmark")
+# The benchmark videos: Buffett pilot v6 (numbers) and SpaceX v6 (story, quotes)
+
+Albert, 13 Dec 2026, on the pilot: "really good... make this the benchmark". 29 Dec 2026, on SpaceX v6: see the dated section at the end.
 
 Every new video is measured against this one. Its first cut must be **at least this good**, not reach it after six
 versions. How to get there first time: `channel/FIRST_CUT.md`. Every mistake made on the way from v1 to v6, and what
@@ -73,5 +75,16 @@ passes (P27 in `channel/SCRIPT_FLAWS.md`). The opening-pace row above is now mea
 - Text and flow: the NVIDIA video v2 (Albert: "much better"); in the minute 2:00 to 3:00 nearly every scene has a headline and building text, and one hard cut (measured 28 Dec 2026).
 - Look, SpaceX v5: P29, P30 -> scenes, headline, tied text, each picture once (no check)
 - Look, SpaceX v5: P28 -> no setting or picture style comes back (contract_check, shot_kind)
-- Voice, SpaceX v5 "raw take A": V15, V16, V17 -> varied, close, unprocessed, a minute heard first (no check)
+- Voice, SpaceX v5 "raw take A": V15, V16, V17 -> varied, close, unprocessed, a minute heard first (first_chapter)
 - SpaceX v5, first full cut (Albert, 28 Dec 2026 23:23 ET: "Overall, the video is very good."; "everything else is very good"): the reference for look, pace, text and voice until a later film beats it
+
+## Added 29 Dec 2026: SpaceX v6 is the benchmark for story, quotes, pictures and text on screen
+Albert, 29 Dec 2026: "the story telling approach made all the difference and so did the quotes".
+Which film each row is measured against (the split is ours):
+
+| What | Film | Note |
+|---|---|---|
+| Story and quotes | SpaceX v6 | `channel/STORY_STANDARD.md`; replaces the "Story" line under "What good looks like" where they differ |
+| Pictures and text on screen | SpaceX v6 (`content/2026-12-17-spacex-filings-story/`) | replaces the pilot's "Pictures" line and the NVIDIA "Text and flow" line above |
+| Words and voice | as above (R10, R13; Albert, 28 Dec 2026 on v5) | unchanged |
+| The numbers in the table "The numbers to meet or beat" | the pilot v6 | stay as the floor wherever they are stricter than v6 |

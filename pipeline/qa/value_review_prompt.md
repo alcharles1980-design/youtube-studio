@@ -27,6 +27,8 @@ Answer, in this order:
 5. Heading `## Could not use or check`. Any statement that sounds like advice about my own money, and any figure given with no
    date or source in the spoken words or the picture notes.
 
+Also under `## What I would tell a friend` (R27; `channel/STORY_STANDARD.md`): would you retell this as a story about a person, and which moment? Under `## Still fuzzy`, say if the story was figures with no person in it, or a quote whose speaker, date or setting you could not follow. Either makes the verdict `Viewer test: FIX FIRST`.
+
 End with the heading `## Table` and a table, then one line:
 | Promise | Taught? (yes / partly / no) | The line that taught it |
 **Viewer test: PASS** only if all three are "yes", item 2 names at least one thing, and item 5 lists no advice.

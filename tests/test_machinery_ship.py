@@ -533,7 +533,8 @@ t.cleanup()
 # the pre-push guard, through the REAL .githooks/pre-push and the REAL scripts/step_done.sh
 def guard(work):
     (work / '.githooks').mkdir(exist_ok=True)
-    shutil.copy(ROOT / '.githooks/pre-push', work / '.githooks/pre-push'); (work / '.githooks/pre-push').chmod(0o755)
+    for n in ('pre-push', 'scan_push.py', 'secret_patterns.py', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)   # the hook scans the commits it sends (P45)
+    (work / '.githooks/pre-push').chmod(0o755)
     shutil.copy(ROOT / 'scripts/step_done.sh', work / 'scripts/step_done.sh')
     for n in ('state.py', 'learn.py', 'pm.py'): (work / 'scripts' / n).write_text('')
     # the hook refuses a commit it cannot check, so the pushed commit holds a repo test (a stand-in that passes)

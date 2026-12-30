@@ -18,7 +18,7 @@ EPS = 0.001
 ROWS = {'gchart': ('items', 4, None), 'gline': ('items', 3, None), 'gsum': ('items', 3, None), 'gsplit': ('parts', 3, None), 'grings': ('items', 4, None),
         'gwho': ('items', 4, (3, 'new')), 'glist': ('items', 2, None), 'gdoc': ('lines', 1, None), 'gmap': ('pins', 6, (4, 1))}
 PANEL_STEP = {'bars': 0.18, 'line': 0.3, 'sum': 0.3}      # a panel's parts arrive one after another (build_scenes.py panel_anim)
-DRAWN = tuple(ROWS) + ('gshare', 'panel')
+DRAWN = tuple(ROWS) + ('gshare', 'gquote', 'panel')
 
 
 def limits(t=None): return (t or ip.targets())['scene_video']
@@ -30,6 +30,7 @@ def parts_of(el, t0):
     k = el.get('k')
     if k not in DRAWN or 't0' not in el: return []
     a = t0 + float(el['t0'])
+    if k == 'gquote': return [a]
     if k == 'gshare': return [a] + ([a + float(el['d'])] if el.get('d') is not None else [])
     if k == 'panel':
         if el.get('mode') == 'share': return [a] if el.get('share') is not None or el.get('big') else []

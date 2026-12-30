@@ -8,6 +8,7 @@ Each picture the plan uses (not the plain 'paper' page) is embedded with DINOv2 
   FAIL  fewer than min_types (12) scene types, or one type over max_type_share (15%) of the pictures. Types: pictures taken in time order join the first type whose centroid
         cosine is at least type_threshold (0.6), else start a new one (greedy, deterministic)
   FAIL  (strict) pictures with no embedding yet
+  WARN  ADVICE (29 Dec 2026, docs/PICTURE_FIT.md): two pictures ANYWHERE in the film above film_advise_cosine (0.8): one setting used twice. Never a FAIL.
 Embeddings are cached by image sha256 in cache_dir (untracked). THE REAL MODEL RUNS ONLY FROM THIS COMMAND LINE WITH --embed (CPU is enough: about 0.1 s a picture; it can also run in the GPU batch job and
 write the same cache). contract_check, precheck and the pictures pack only READ the cache, and tests inject fake vectors: nothing here downloads a model unless --embed is typed.
 --embeddings FILE.json  {"<picture name>": [floats]} injects vectors (a test, or the GPU job's output).  Calibration: see "calibration" in the targets file (not yet calibrated on real pictures)."""
@@ -52,6 +53,15 @@ def analyse(pics, emb, t=None):
     close.sort(key=lambda x: -x[0])
     for s, a, b in close[:8]:
         fails.append(f'SCENES: {a["name"]} (shown at {ip.when(a)}) and {b["name"]} (shown at {ip.when(b)}) look like the same scene (cosine {s:.2f}; the most allowed within {c["same_scene_window_s"]:g} s is {c["same_scene_max_cosine"]:g})')
+    anywhere = c.get('film_advise_cosine'); repeats = ''
+    if anywhere:
+        named = {frozenset((a['name'], b['name'])) for _, a, b in close}
+        again = {}
+        for i in range(len(have)):
+            for j in range(i + 1, len(have)):
+                two = tuple(sorted((have[i]['name'], have[j]['name'])))      # one line a pair, however often it is shown
+                if S[i, j] > anywhere and two[0] != two[1] and frozenset(two) not in named: again[two] = float(S[i, j])
+        if again: repeats = f', {len(again)} pair(s) anywhere look alike (advice)'; warns.append(f'SCENES: advice: {len(again)} pair(s) anywhere in the film look like one setting used twice (cosine over {anywhere:g}; look, keep or redraw one): ' + ', '.join(f'{a} + {b} {s:.2f}' for (a, b), s in sorted(again.items(), key=lambda x: (-x[1], x[0]))[:12]))
     if len(close) > 8: fails.append(f'SCENES: and {len(close) - 8} more same-scene pairs (python3 pipeline/qa/scene_similarity.py content/<folder>)')
     label, counts = scene_types(list(V), c['type_threshold']); n = len(have)
     if len(counts) < c['min_types']: fails.append(f'SCENES: {len(counts)} scene types in {n} pictures; at least {c["min_types"]} are needed (type = cosine {c["type_threshold"]:g} or more to the type centre)')
@@ -60,7 +70,7 @@ def analyse(pics, emb, t=None):
             ex = [have[i]['name'] for i, l in enumerate(label) if l == k][:3]
             fails.append(f'SCENES: one scene type fills {cnt / n:.0%} of the pictures ({cnt} of {n}, e.g. {", ".join(ex)}; the most allowed is {c["max_type_share"]:.0%})')
     top = max(counts) / n
-    return fails, warns, f'SCENES: {n} pictures, {len(counts)} scene types (biggest {top:.0%}), {len(close)} same-scene pair(s) within {c["same_scene_window_s"]:g} s'
+    return fails, warns, f'SCENES: {n} pictures, {len(counts)} scene types (biggest {top:.0%}), {len(close)} same-scene pair(s) within {c["same_scene_window_s"]:g} s{repeats}'
 
 
 # ------------------------------------------------------------ embeddings and their cache

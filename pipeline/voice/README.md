@@ -61,8 +61,12 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
   one part in a million. So the pin changes nothing about the voice.
 - Environment switches, for a test only: `CHATTERBOX_VERSION`, `CHATTERBOX_REV`, `CHATTERBOX_WEIGHTS` (a repo that
   holds the five files; this is how our own copy would be used).
-- **Not done, Albert's call:** keeping our own copy of the five files (3.2 GB) in a private Hugging Face model repo,
-  so the voice survives if the public files are withdrawn. **Also his call:** a blind test of a successor voice
+- **Our own copy, made 29 Dec 2026** (Albert, 21:33 ET: "Yes"): private model repo `Greattests/voice-engine-chatterbox-copy`, revision `ffe8d751a260`:
+  the five files (3.19 GB; each one's size and sha256 equal to the original at the pinned revision), the package 0.1.7 (wheel and source), its
+  MIT LICENSE and the original README. The engine's own README now says it itself: retired since August 2026, no longer maintained (read 29 Dec 2026).
+  Jobs still load the public files. If those go: `CHATTERBOX_WEIGHTS=Greattests/voice-engine-chatterbox-copy CHATTERBOX_REV=<revision>` (the job needs our token).
+  Not yet proven: a real voice job from the copy (about $0.01; do it with the next voice job). Torch and the smaller libraries are not in the copy.
+  **Also his call:** a blind test of a successor voice
   (candidates named in the research: Qwen3-TTS and VoxCPM2, both reported as Apache 2.0; not tried by us). Either
   changes the channel's voice only through a blind test and his yes (QUALITY_STANDARD section 5).
 
@@ -135,3 +139,19 @@ Tests: `tests/test_pipeline_close_listen.py`, `tests/test_pipeline_retake.py`, `
 - `--quotes` (on `prepare`) voices a passage the direction marks as a quote a little calmer; without it nothing changes. v6's quote takes were made this way.
 - `launch` and `fetch` refuse a job file prepared under another `--name`; job files that record no name need `--from-job` for any name but v5.
 V18 -> no scrap of voice at a take's ends; measure the sound before joining (test_pipeline_scrap_check)
+
+## The first-chapter check: advice on a new voice (added 30 Dec 2026; P71, P89, PILOT_LESSONS 225)
+**Advice only: nothing is held.** The limits rest on very few recordings. The switch `block` in `pipeline/qa/first_chapter.json` is off; turn it
+on only when at least two more recordings have been judged by Albert and he says yes.
+- **Directed narration:** `directed.py prepare` gives hook to chapter 1 their own jobs, numbered first. `launch --first-only`, `fetch --first-only`,
+  then `python3 pipeline/voice/directed.py assemble content/<video> --version A --name <v> --takes-dir DIR --first-chapter`: it joins the raw takes,
+  writes `DIR/out/chapter.wav` (his sample to hear), prints the table and records `content/<video>/voice/first_chapter.json`. Then `launch` for the rest.
+- **Plain takes:** `launch_job.py ... --only N` (N = the lines through chapter 1), assemble them, then
+  `python3 pipeline/qa/first_chapter.py check content/<video> CHAPTER.wav CHAPTER_sentences.json` (a directed video also needs `--name` and `--version`).
+- **The advice** "it sounds flatter / more distant than the voice he accepted: listen before voicing the rest" means: listen, and let him hear it.
+  Flatter = two of: pitch movement between sentences under 0.78 st, pace variation under 0.08, loudness variation under 0.27 dB. More distant =
+  clarity under 8.4 dB. Breaths, long pauses, pitch inside a sentence, pitch spread and echo time are shown and never decide.
+  Limits and the recordings behind them: `pipeline/qa/first_chapter.json`. His ear decides.
+- `launch` leaves a chapter 1 job out only when that very job file was voiced and fetched under this name (the run record on this machine).
+  After a changed setting or line, fetch into a NEW takes folder: takes are matched by their words, so an old take could be picked.
+Tests: `tests/test_first_chapter.py`.

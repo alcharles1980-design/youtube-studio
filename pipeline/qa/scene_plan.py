@@ -29,7 +29,7 @@ def scenes(video):
 
 
 # the plan's picture "layout" -> (the named layout it is, the number style it draws)
-FULL = {'chart': ('chart', 'B'), 'sum': ('chart', None), 'timeline': ('timeline', 'L'), 'map': ('map', 'M'), 'document': ('document-zoom', None)}
+FULL = {'chart': ('chart', 'B'), 'sum': ('chart', None), 'timeline': ('timeline', 'L'), 'map': ('map', 'M'), 'document': ('document-zoom', None), 'quote': ('quote', None)}
 NOT_DRAWN = ('mode', 'on', 'ons', 'col', 'colour', 'w', 'h', 'x', 'y', 'share', 'value', 'max', 'claim', 'claims', 'state', 'lat', 'lon', 'kind', 'view', 'box', 'rot', 'bg', 'key', 'mask')
 
 
@@ -460,7 +460,7 @@ def plan(video):
         t0 = None if t0 is None else round(t0, 3)
         name = pathlib.PurePosixPath(str(pic.get('file'))).stem; text = pic.get('text') or {}
         lay, style = PANEL.get(((panel or {}).get('panel') or {}).get('mode'), (None, None))
-        if pic.get('layout') not in (None, 'photo'): lay, style = FULL.get(pic.get('layout'), (f'?{pic.get("layout")}', None))
+        if pic.get('layout') not in (None, 'photo'): lay, style = FULL.get('chart' if pic.get('ledger') == 'ranked' else pic.get('layout'), (f'?{pic.get("layout")}', None))
         if not lay: lay = 'quote' if text.get('type') == 'quote' else 'chart' if text.get('type') == 'small chart' and ' / ' in str(text.get('words')) else 'full-bleed photo'
         number = any(re.search(r'\d', s) for s in shown_text(pic, panel))
         steps.append({'p': p, 'j': j, 't0': t0, 'dur': dur, 'chapter': sec.get(p), 'images': [name], 'motion': 'camera', 'static_ok': False,

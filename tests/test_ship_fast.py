@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as t:
 # pre-push: the ship's own push runs nothing again; anyone else's push runs the static checks; no push runs the hook self-tests (GitHub does)
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work = td / 'w'; (work / 'scripts').mkdir(parents=True); (work / '.githooks').mkdir(); (work / 'tests').mkdir()
-    shutil.copy(ROOT / '.githooks/pre-push', work / '.githooks/pre-push')
+    for n in ('pre-push', 'scan_push.py', 'secret_patterns.py', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)   # the hook scans the commits it sends (P45)
     (work / 'scripts/repo_ci.sh').write_text(f'echo "$@" >> {td}/suite\n'); (work / 'tests/test_hooks.sh').write_text(f'echo x >> {td}/selftests\n')
     (work / '.agent-team.yaml').write_text('test: true\n')
     e = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_TEAM_'))}; e['GIT_CONFIG_GLOBAL'] = '/dev/null'

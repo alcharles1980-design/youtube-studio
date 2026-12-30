@@ -9,6 +9,9 @@
 #   value      the number, written out in full (176000000000, not 176B); leave out for a date or a quote
 #   unit       USD, percent, people ...
 #   as_of      the date the number is true for (YYYY-MM-DD)
+#   said_on    for a quote card: when the words were said or filed (YYYY, YYYY-MM or YYYY-MM-DD)
+#   happened_on  for a timeline point: when the event happened (same forms). `as_of` is never drawn as either.
+#   screen_unit  for a "percent ..." unit drawn by a ledger graphic: the words after the % ("" when the label says them)
 #   source     the document: who published it, its title, its date, the page or section
 #   url        where it was read
 #   kind       primary (the company, court, regulator or person's own document) | secondary (press, a book: find the
@@ -16,6 +19,9 @@
 #              explain, such as "borrow 100 dollars at 5 percent": no source; the script must say it is an example)
 #   quote      the source's own words, short and exact, so the fact checker can find them again. Any words the script
 #              puts in quotation marks MUST be inside some row's quote (a person is never given words the source lacks)
+#   speaker    who said the words in "quote" (their name), on every row the script quotes a person from. STORY (contract_check, R27)
+#              counts a quote as the lead person's only when this names metadata.json "lead" (the full name: a relative may share the
+#              surname); such a row also needs as_of, which for a quote is the day the words were said
 #   retrieved  the day the source was read (YYYY-MM-DD)
 #   saved      where our copy is kept: research/data/<file>.csv for a pull (`pipeline/facts/facts.py`), research/sources/
 #              for a page. A sourced row needs a saved copy that exists, OR its url and the exact quote: otherwise

@@ -127,7 +127,7 @@ check('every test named in the three hand lists exists', not gone, gone)
 # a test that LISTS a folder of this repo judges files it never names: it must be in a list, or excused here with the reason (29 Dec 2026: nine such scans were in no list)
 SCANS = re.compile(r"""\b(?:ROOT|REPO|HERE|R)\b[^\n;]{0,60}\.(?:r?glob|iterdir)\(|glob\.i?glob\((?:os\.path\.join\()?(?:str\()?(?:ROOT|root|REPO)\b|'ls-files'""")
 EXCUSED = {'test_affected.py': 'this file', 'test_cloud_checks.py': 'its own scratch repo', 'test_machinery_ship.py': 'its own scratch repo',
-           'test_money_messages.py': 'only the names of the top folders', 'test_push_fast.py': 'the words of a program it breaks on purpose', 'test_stall.py': 'its own scratch repo', 'test_topic_yes.py': 'its own scratch repo'}
+           'test_money_messages.py': 'only the names of the top folders', 'test_push_fast.py': 'the words of a program it breaks on purpose', 'test_stall.py': 'its own scratch repo', 'test_topic_yes.py': 'its own scratch repo', 'test_picture_versions.py': 'its own scratch repo'}
 scans = {f.name for f in (ROOT / 'tests').glob('test_*.py') if SCANS.search(f.read_text())}
 loose = sorted(scans - named - set(EXCUSED))
 check('every test that lists a folder of the repo is in a hand list or excused by name', not loose, loose)

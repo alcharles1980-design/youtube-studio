@@ -10,7 +10,7 @@ Before ANY work on a video, Short, thumbnail, title, description or post, read *
 notes go back into the repo the same day.
 **Every agent, every run, reads `channel/AGENT_STANDARDS.md` first** (Albert, 14 Dec 2026: the stage checks, the benchmark
 numbers and his corrections in one card).
-**The benchmark is the Buffett pilot v6** (`channel/BENCHMARK.md`): a new video's first cut must meet or beat it. Read
+**The benchmark** (`channel/BENCHMARK.md`): SpaceX v6 for story, quotes, pictures and text on screen (`channel/STORY_STANDARD.md`, Albert 29 Dec 2026 on story and quotes; pictures and screen text ours), the Buffett pilot v6 for the numbers where stricter. A first cut must meet or beat it. Read
 `channel/FIRST_CUT.md` (how to pass every gate first time) and `channel/PILOT_LESSONS.md` (every mistake from v1 to v6
 and what now stops it) before starting a new video.
 **The whole process on one page**: `channel/PRODUCTION_PROCESS.md` (idea to published video and back, who does what).

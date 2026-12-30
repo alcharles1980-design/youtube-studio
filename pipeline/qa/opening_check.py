@@ -97,6 +97,10 @@ def check_holds(video, video_dir):
     sys.path.insert(0, str(HERE)); import pace_check
     ev = pace_check.scene_events(video, 0, max(h[1] for h in holds) + 1)
     nts = []; probs = hold_problems(holds, ev, notes=nts)
+    import scene_plan
+    if scene_plan.filmed(video_dir):      # the times are typed by hand: nothing compares them with the pictures of the scene film
+        nts.append('scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; '
+                   'whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).')
     return (not probs), ([f'NUMBER HOLDS: {len(holds)} declared, ' + ('all hold 2.5 s+ with no undeclared scene change inside: PASS' if not probs else f'{len(probs)} problem(s): FAIL')] + [f'  {x}' for x in probs] + [f'  NOTE {x}' for x in nts])
 
 

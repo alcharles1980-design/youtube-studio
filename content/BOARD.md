@@ -35,7 +35,6 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (upload-reminders) After each upload, may we set three one-off reminders (48 hours, 7 days, 28 days) that ask you for the numbers? [blocks: first-upload]
 - [not asked yet; raised 29 Dec 2026] (launch-first-video) Shall the SpaceX video be the channel’s first upload? Buffett and NVIDIA would follow, remade in its style. [blocks: first-upload]
 - [not asked yet; raised 29 Dec 2026] (launch-safe-settings) One yes for all the safe settings of the launch, listed in channel/LAUNCH.md section 8? Or name the ones you want otherwise. [blocks: first-upload]
-- [not asked yet; raised 12 Dec 2026] (voice-weights-copy) Keep our own private copy of the voice’s five weight files (3.2 GB) and test a successor voice blind? [blocks: later]
 - [asked 13 Dec 2026] (pilot-thumbnail-a) Pilot thumbnail A: use “BUFFETT’S BORROWED / $176 BILLION” instead of “BUFFETT’S SECRET / $176 BILLION”? (video `2026-12-12-buffett-real-engine`) [blocks: later]
 - [not asked yet; raised 13 Dec 2026] (audit-pilot-v6) Audit the pilot v6 against the new standard (every fact sourced, four reviewers)? [blocks: later]
 - [not asked yet; raised 13 Dec 2026] (end-card-hold) Hold the end card for 15 to 20 seconds: yes? [blocks: later]
@@ -128,6 +127,6 @@ To prepare and send to him next (not asked yet):
 ## Brakes and settings (`ops/engine.json`)
 - Videos in production (an open box before the package stage): **2** of 2 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
-- Spend logged for 2026-12: **$33.05** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
+- Spend logged for 2026-12: **$33.25** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
 - Last policy re-check: 2026-12-13 (every 60 days). Last demand scan: 2026-12-13 (every 31 days).
