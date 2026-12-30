@@ -3097,46 +3097,46 @@ scenes:
   link_to_next: what Anthropic agreed to pay
 - paragraph: 39
   scene: p39.3
-  headline: Anthropic agreed to pay $1.25bn monthly
-  spoken: Anthropic alone agreed to pay 1.25 billion dollars a month. Over a full year, that would be about 15 billion, though after the first three months, either side may walk away.
+  headline: 'Anthropic: agreed price at full delivery'
+  spoken: By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered. From early 2027, either side may cancel on 90 days' notice.
   t0: 637.0
   dur: 11.6
-  source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026), Business; 10-Q Q3 2026; 8-K 14 Aug 2026.
+  source_line: Anthropic 424B4 (18 Nov 2026), p. 180.
   pictures:
   - file: visuals/backgrounds/v5_p39_02.jpg
-    from_words: Anthropic alone agreed
-    seconds: 4.1
+    from_words: By November 2026
+    seconds: 3.2
     text:
-      type: figure
-      words: 'Anthropic deal: $1.25bn a month'
-      arrives_on: 1.25 billion
-      at_about_s: 639.1
+      type: date
+      words: Agreed by November 2026
+      arrives_on: November 2026
+      at_about_s: 637.4
       place: left third
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5q_p39_c06.jpg
-    from_words: Over a full
-    seconds: 3.2
+    from_words: about 3.1 billion
+    seconds: 4.4
     text:
-      type: sum
-      words: 'If it runs: $15bn a year'
-      arrives_on: 15 billion
-      at_about_s: 643.5
+      type: figure
+      words: About $3.1bn a month, once all is delivered
+      arrives_on: 3.1 billion
+      at_about_s: 640.4
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p39_03.jpg
-    from_words: though after the
-    seconds: 4.3
+    from_words: From early 2027
+    seconds: 4.0
     text:
       type: key phrase
-      words: After three months, either side may leave on 90 days' notice
-      arrives_on: walk away
-      at_about_s: 647.9
+      words: "From early 2027, either side may cancel: 90 days' notice"
+      arrives_on: cancel
+      at_about_s: 646.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
-  link_to_next: 'either side may leave: which business pays?'
+  link_to_next: 'either side may cancel: which business pays?'
 - paragraph: 40
   scene: p40.1
   headline: Who pays for others?
@@ -4380,18 +4380,18 @@ scenes:
 - paragraph: 51
   scene: p51.2
   headline: And if it left?
-  spoken: The filing doesn't name it, so any name would be a guess. But if that one customer left, about a third of the company's sales would go with it.
+  spoken: The filing doesn't name it. In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic. But if that one customer left, about a third of the company's sales would go with it.
   t0: 917.9
   dur: 9.2
-  source_line: SpaceX 10-Q Q3 2026, Concentration of risk.
+  source_line: SpaceX 10-Q Q3 2026, Concentration of risk; Bloomberg, 29 Oct 2026, as reported by Investing.com.
   pictures:
   - file: visuals/backgrounds/v5_p56_02.jpg
     from_words: The filing doesn't
-    seconds: 3.6
+    seconds: 2.6
     text:
       type: key phrase
-      words: Any name would be a guess
-      arrives_on: guess
+      words: Not named in the filing
+      arrives_on: name it
       at_about_s: 919.2
       place: left third
     credit: ILLUSTRATION
@@ -4404,16 +4404,28 @@ scenes:
         'on': The filing
       - text: Not named
         claim: c152
-        'on': guess
+        'on': name it
       note: 'Not named: our words'
+  - file: visuals/backgrounds/v5q_p51_c03.jpg
+    from_words: In October 2026
+    seconds: 3.6
+    text:
+      type: key phrase
+      words: 'Bloomberg report, 29 October 2026: it was Anthropic'
+      small: From one anonymous source
+      arrives_on: Bloomberg
+      at_about_s: 921.4
+      place: bottom left
+    credit: ILLUSTRATION
+    layout: photo
   - file: visuals/backgrounds/v5p_p51_02.jpg
     from_words: But if that
-    seconds: 5.6
+    seconds: 3.0
     text:
       type: sum
       words: About a third of sales would go
       arrives_on: a third
-      at_about_s: 924.0
+      at_about_s: 925.0
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -4719,7 +4731,7 @@ scenes:
 - paragraph: 56
   scene: p56.1
   headline: Two open questions
-  spoken: The filings leave two big questions open. Who is that one customer? How will the share-sale money be split between AI, launch and satellites?
+  spoken: The filings leave two big questions open. Will SpaceX itself name that one customer? How will the share-sale money be split between AI, launch and satellites?
   t0: 982.1
   dur: 9.6
   source_line: SpaceX 10-Q Q3 2026; 424B4 (11 Jun 2026).
@@ -4739,7 +4751,7 @@ scenes:
       title: TWO BIG OPEN QUESTIONS
       list:
       - n: 1
-        text: Who is that one customer?
+        text: Will SpaceX name that customer?
         claim: c152
         'on': customer
       - n: 2

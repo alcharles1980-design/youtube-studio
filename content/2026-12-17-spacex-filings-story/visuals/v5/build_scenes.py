@@ -253,6 +253,7 @@ def text_el(shot, pic):
         return dict(k='qcard', t=esc(words), size=min(size, 56), **e)
     if typ in ('figure', 'date', 'sum'): size += 6
     col = {'figure': 'yellow', 'sum': 'yellow', 'date': 'orange', 'name': 'lime', 'label': 'cyan', 'key phrase': 'cyan'}.get(typ, 'cyan')
+    if tx.get('small'): e['s2'] = esc(tx['small'])          # one line of small print under the words (a report's source)
     return dict(k='tag', t=esc(words), size=size, c=col, **e)
 
 def graphic(spec, place, has_kick):
