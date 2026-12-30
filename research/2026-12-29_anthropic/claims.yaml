@@ -811,6 +811,7 @@ claims:
   quote: remit such amounts to us, net of applicable platform and other fees
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: 'not a deal: how the billing works, no single partner or price'
   note: This supports reading "channel partners" as the cloud shops. The filing never says the two are the same.
 # ---------------------------------------------------------------- 3. Money out: one quarter (Q3 2026) and nine months
 - id: c58
@@ -1259,7 +1260,7 @@ claims:
   quote: Total non-cancelable contractual commitments | $ 54,559
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
-  counterparty: 'not a deal: a year-end total'
+  counterparty: 'not a deal: a year-end total of many contracts'
   note: A narrower measure than 900.9bn (fixed deals over one year, no leases not yet begun). Do not divide one by the other.
 - id: c87
   fact: 'Microsoft: at least 47.2 billion dollars, November 2026 to June 2033, used or not.'
@@ -1537,13 +1538,13 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 180
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: the August 2026 agreement is currently terminable by either party
+  quote: approximately $34.9 billion of the aggregate commitment ... the August 2026 agreement is currently terminable by either party
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
   counterparty: Lambda, Inc.
   counterparty_checked: '2026-12-29 none files: private company; a full-text EDGAR search of 2026 found only Anthropic''s papers naming it'
-  note: The 34.9bn figure is two sentences earlier. The company says it does not intend to end it.
+  note: The company says it does not intend to end it.
 - id: c103
   fact: 'November 2025: Anthropic promised Microsoft 30 billion dollars.'
   says: []
@@ -2316,6 +2317,7 @@ claims:
   quote: Amazon doesn’t need to prop them up anymore. The revenue is all coming from other customers.
   retrieved: '2026-12-29'
   saved: research/sources/techcrunch-2026-11-19-circular-financing-excerpt.txt
+  counterparty: 'not a deal: an analyst gives his opinion'
   note: 'SECOND-HAND. The strongest counter to "it is only a circle": give it room.'
 - id: c155
   fact: 'Authors'' case (Bartz): settled for 1.5 billion dollars, approved July 2026.'
@@ -2440,7 +2442,7 @@ claims:
   source: OPB / NPR, "States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks", 16 Dec 2026
   url: https://www.opb.org/article/2026/12/16/states-sue-openai-meta-anthropic-and-chinese-ai-firms-over-safety/
   kind: secondary
-  quote: The lawsuit filed in federal court on Wednesday by Rhode Island, Kentucky, New Mexico, and New Hampshire
+  quote: nine leading U.S. and Chinese artificial intelligence companies ... The lawsuit filed in federal court on Wednesday by Rhode Island, Kentucky, New Mexico, and New Hampshire
   retrieved: '2026-12-29'
   saved: research/sources/opb-2026-12-16-states-lawsuit-excerpt.txt
   stale_after: '2027-01-05'

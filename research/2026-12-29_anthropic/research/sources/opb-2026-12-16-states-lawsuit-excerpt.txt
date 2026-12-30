@@ -3,5 +3,6 @@ URL: https://www.opb.org/article/2026/12/16/states-sue-openai-meta-anthropic-and
 READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
 
 EXCERPT (only the lines the ledger rests on):
+A bipartisan group of state attorneys general is suing nine leading U.S. and Chinese artificial intelligence companies, alleging that they are developing increasingly powerful technologies that pose serious risks, including to biological security and critical infrastructure such as banking. The lawsuit argues that these technologies are advancing beyond the companies’ ability to understand, control or ensure safe deployment.
 The lawsuit filed in federal court on Wednesday by Rhode Island, Kentucky, New Mexico, and New Hampshire, names U.S. AI giants Anthropic, Google, OpenAI, Meta, and SpaceX and Chinese AI companies Alibaba, DeepSeek, Moonshot AI, and Z.ai.
 “Defendants’ desires to ‘win’ the frontier AI race—and their willingness to forgo safety measures that might slow their speed—all but guarantee they will continue to build increasingly dangerous AI unless required to stop,” the complaint says. “This Court should not—and cannot—wait until catastrophic damage occurs before acting to stop Defendants from imperiling the safety of our residents.”
