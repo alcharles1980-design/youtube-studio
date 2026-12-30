@@ -1,0 +1,220 @@
+WARN  CLAIMS: c22 rests on a secondary source (WIRED (Kylie Robison), "Leaked Memo: Anthropic CEO): find the primary one
+WARN  CLAIMS: c23 rests on a secondary source (WIRED (Kylie Robison), "Leaked Memo: Anthropic CEO): find the primary one
+WARN  CLAIMS: c34 rests on a secondary source (Deccan Herald, "Anthropic's CEO says it could grow): find the primary one
+WARN  CLAIMS: c36 rests on a secondary source (JPMorgan event, 13 Nov 2026, Jamie Dimon's intervi): find the primary one
+WARN  CLAIMS: c37 rests on a secondary source (Dealroom, report of Jamie Dimon's livestreamed int): find the primary one
+WARN  CLAIMS: c40 rests on a secondary source (TechCrunch (Sarah Perez), "At Nasdaq opening bell,): find the primary one
+WARN  CLAIMS: c41 rests on a secondary source (Stocktwits, report of Dario Amodei's CNBC intervie): find the primary one
+WARN  CLAIMS: c80 rests on a secondary source (Reuters analysis of the confidential filing, as ca): find the primary one
+WARN  CLAIMS: c142 rests on a secondary source (SpaceX, Q2 2026 results webcast, 4 Aug 2026, trans): find the primary one
+WARN  CLAIMS: c151 rests on a secondary source (The Next Web, report of the New Constructs researc): find the primary one
+WARN  CLAIMS: c152 rests on a secondary source (TechCrunch (Rebecca Bellan), "Anthropic's IPO puts): find the primary one
+WARN  CLAIMS: c153 rests on a secondary source (TechCrunch (Rebecca Bellan), "Anthropic's IPO puts): find the primary one
+WARN  CLAIMS: c154 rests on a secondary source (TechCrunch (Rebecca Bellan), "Anthropic's IPO puts): find the primary one
+WARN  CLAIMS: c163 rests on a secondary source (OPB / NPR, "States sue OpenAI, Meta, Anthropic and): find the primary one
+WARN  CLAIMS: c164 rests on a secondary source (OPB / NPR, "States sue OpenAI, Meta, Anthropic and): find the primary one
+WARN  CLAIMS: c200 rests on a secondary source (Al Jazeera, "Sam Bankman-Fried loses appeal to ove): find the primary one
+WARN  CLAIMS: c203 rests on a secondary source (The Block (Zack Abrams), "FTX offloads remaining A): find the primary one
+WARN  CLAIMS: c204 rests on a secondary source (The Block (Zack Abrams), "FTX offloads remaining A): find the primary one
+WARN  CLAIMS: c205 rests on a secondary source (Investing.com, "Anthropic accounts for over a thir): find the primary one
+WARN  CLAIMS: c221 rests on a secondary source (Bloomberg Government, "States Sue AI Giants Over '): find the primary one
+WARN  CLAIMS: c222 rests on a secondary source (Law360 (Jared Foretek), "Feds Urge DC Circ. To Den): find the primary one
+WARN  CLAIMS: c252 rests on a secondary source (WIRED (Kylie Robison), "Leaked Memo: Anthropic CEO): find the primary one
+WARN  CLAIMS: c253 rests on a secondary source (OPB / NPR, "Former employees say OpenAI and Anthro): find the primary one
+WARN  CLAIMS: c254 rests on a secondary source (OPB / NPR, "Former employees say OpenAI and Anthro): find the primary one
+WARN  CLAIMS: c267 rests on a secondary source (WIRED (Kylie Robison), "Leaked Memo: Anthropic CEO): find the primary one
+WARN  CLAIMS: c293 rests on a secondary source (JPMorgan event, 13 Nov 2026, Jamie Dimon's intervi): find the primary one
+WARN  CLAIMS: c294 rests on a secondary source (JPMorgan event, 13 Nov 2026, Jamie Dimon's intervi): find the primary one
+WARN  CLAIMS: c295 rests on a secondary source (JPMorgan event, 13 Nov 2026, Jamie Dimon's intervi): find the primary one
+WARN  CLAIMS: c296 rests on a secondary source (JPMorgan event, 13 Nov 2026, Jamie Dimon's intervi): find the primary one
+WARN  CLAIMS: c297 rests on a secondary source (Stocktwits, report of Dario Amodei's CNBC intervie): find the primary one
+WARN  CLAIMS: c313 rests on a secondary source (Dealroom, report of Jamie Dimon's livestreamed int): find the primary one
+WARN  CLAIMS: c314 rests on a secondary source (JPMorgan event, 13 Nov 2026, Jamie Dimon's intervi): find the primary one
+WARN  CLAIMS: c325 rests on a secondary source (TechCrunch (Sarah Perez), "At Nasdaq opening bell,): find the primary one
+WARN  CLAIMS: c336 rests on a secondary source (TechCrunch (Rebecca Bellan), "Anthropic's IPO puts): find the primary one
+PASS  CLAIMS: c168 worked out again: 58.17 (stated 58.2)
+PASS  CLAIMS: c169 worked out again: 21.16 (stated 21.2)
+PASS  CLAIMS: c170 worked out again: 13.92 (stated 13.9)
+PASS  CLAIMS: c171 worked out again: 10.09 (stated 10.1)
+PASS  CLAIMS: c172 worked out again: 103.3 (stated 103.3)
+PASS  CLAIMS: c173 worked out again: 32.82 (stated 32.8)
+PASS  CLAIMS: c174 worked out again: 35.02 (stated 35)
+PASS  CLAIMS: c175 worked out again: 15.82 (stated 15.8)
+PASS  CLAIMS: c176 worked out again: 20.67 (stated 20.7)
+PASS  CLAIMS: c177 worked out again: 7.147e+11 (stated 7.147e+11)
+PASS  CLAIMS: c178 worked out again: 2.785e+11 (stated 2.785e+11)
+PASS  CLAIMS: c179 worked out again: 30.91 (stated 30.9)
+PASS  CLAIMS: c180 worked out again: 1.042 (stated 1.04)
+PASS  CLAIMS: c181 worked out again: 90.66 (stated 90.7)
+PASS  CLAIMS: c182 worked out again: 1.963e+09 (stated 1.96284e+09)
+PASS  CLAIMS: c183 worked out again: 2.365e+07 (stated 2.36486e+07)
+PASS  CLAIMS: c184 worked out again: 2.804e+08 (stated 2.80405e+08)
+PASS  CLAIMS: c185 worked out again: 1.337e+10 (stated 1.33666e+10)
+PASS  CLAIMS: c186 worked out again: 14.49 (stated 14.5)
+PASS  CLAIMS: c187 worked out again: 23.36 (stated 23.4)
+PASS  CLAIMS: c188 worked out again: 13.28 (stated 13.3)
+PASS  CLAIMS: c189 worked out again: 1.775 (stated 1.77)
+PASS  CLAIMS: c190 worked out again: 1.8e+10 (stated 1.8e+10)
+PASS  CLAIMS: c191 worked out again: 2.387e+11 (stated 2.387e+11)
+PASS  CLAIMS: c192 worked out again: 13.26 (stated 13.3)
+PASS  CLAIMS: c193 worked out again: 6.111 (stated 6.1)
+PASS  CLAIMS: c194 worked out again: 5.028e+09 (stated 5.02838e+09)
+PASS  CLAIMS: c195 worked out again: 6.554e+09 (stated 6.55409e+09)
+PASS  CLAIMS: c196 worked out again: 8.16e+09 (stated 8.16e+09)
+PASS  CLAIMS: c197 worked out again: 1.051e+12 (stated 1.0509e+12)
+PASS  CLAIMS: c224 worked out again: 50.08 (stated 50.1)
+PASS  CLAIMS: c225 worked out again: 4.493e+11 (stated 4.493e+11)
+PASS  CLAIMS: c255 worked out again: 25.58 (stated 25.6)
+PASS  CLAIMS: c256 worked out again: 74.42 (stated 74.4)
+PASS  CLAIMS: c257 worked out again: 6.782e+10 (stated 6.7824e+10)
+PASS  CLAIMS: c258 worked out again: 2.876e+09 (stated 2.876e+09)
+PASS  CLAIMS: c259 worked out again: 27.15 (stated 27.2)
+PASS  CLAIMS: c260 worked out again: 3.46 (stated 3.46)
+PASS  CLAIMS: c261 worked out again: 96.03 (stated 96)
+PASS  CLAIMS: c274 worked out again: 1.819e+09 (stated 1.819e+09)
+PASS  CLAIMS: c275 worked out again: 64.74 (stated 64.7)
+PASS  CLAIMS: c284 worked out again: 1.04e+11 (stated 1.04039e+11)
+PASS  CLAIMS: c285 worked out again: 8.06e+09 (stated 8.06e+09)
+PASS  CLAIMS: c308 worked out again: 9.009e+11 (stated 9.009e+11)
+PASS  CLAIMS: c309 worked out again: 50.69 (stated 50.7)
+PASS  CLAIMS: c324 worked out again: 8.988 (stated 8.99)
+PASS  CLAIMS: c343 worked out again: 4.27e+08 (stated 4.27e+08)
+PASS  CLAIMS: c346 worked out again: 21 (stated 21)
+PASS  CLAIMS: c347 worked out again: 36 (stated 36)
+WARN  CLAIMS: 8 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     two: "Following the money turns up two awkward facts. In the first nine months of 2026, by our sum, most o"
+WARN     two: "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the secon"
+WARN     two: "One very powerful user, the US military, has already ordered Claude out. The military had been using"
+WARN     two: "The government had its reasons too. A dispute over those limits, as a court later put it, had left t"
+WARN     six: "He also says Anthropic and six of its suppliers "are essentially passing the same money back and for"
+WARN     two: "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI."
+WARN     half: "Amodei half answered that in the Senate in July 2023, when he said Google's investment "came with a "
+WARN     two: "Two things are still unknown. One is whether the customers will keep paying. The other is how much t"
+PASS  QUOTES: 32 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 103 of 103 spoken numbers are in the ledger (scope: all); 347 rows, 264 on primary sources
+WARN  QUOTE-GROUND: 2 finding(s), first: c199 value 7 is not written in its own quote: "Bankman-Fried was previously found guilty on two counts of wire fraud, tw (python3 pipeline/qa/quote_ground.py content/2026-12-30-anthropic)
+PASS  XBRL-MATCH: 0 row(s) equal to the saved XBRL facts; 139 filing or source number(s) with no XBRL behind them (not checked here); 0 XBRL file(s) saved
+PASS  EVIDENCE: 298 claim row(s) have their evidence file on disk with the recorded sha256
+WARN  CLAIM-WORDS: 2 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
+WARN     SCREEN: c6e (row c158, c163, c165) "Its own prospectus: models have misbehaved": the voice says "some" ("publishers, by Reddit, and by some of its own subscribers over how their p"), the screen does not
+WARN     SCREEN: c6f (row c149) "What critics call "circular"": the voice says "some" ("For some critics, the deeper problem is the circ"), the screen does not
+WARN  COUNTERPARTY: 66 exception(s), each to be read by the fact-checker:
+WARN     c05: closed 2021-05-28
+WARN     c10: closed 2022-04-29
+WARN     c57: not a deal: how the billing works, no single partner or price
+WARN     c63: not a deal: one quarter's cost line, no supplier named
+WARN     c64: not a deal: a nine-month cost line, no supplier named
+WARN     c76: not a deal: a cost line, partners not named
+WARN     c78: not a deal: a cost line, partners not named
+WARN     c79: not a deal: the filing's reason for a cost trend
+WARN     c81: not a deal: the total of many commitments, each main one has its own row
+WARN     c83: not a deal: a part of the total, contracts not listed
+WARN     c86: not a deal: a year-end total of many contracts
+WARN     c101: Lambda, Inc., none files: private company; a full-text EDGAR search of 2026 found only Anthropic's papers naming it
+WARN     c109: closed 2026-11-20
+WARN     c110: closed 2026-11-20
+WARN     c111: closed 2026-11-20
+WARN     c115: closed 2026-11-20
+WARN     c116: closed 2026-11-20
+WARN     c118: closed 2026-04-30
+WARN     c126: closed 2026-11-20
+WARN     c143: closed 2025-12-02
+WARN     c144: closed 2026-05-18
+WARN     c154: not a deal: an analyst gives his opinion
+WARN     c155: closed 2026-07-31
+WARN     c201: closed 2024-03-22
+WARN     c202: closed 2024-03-22
+WARN     c203: closed 2024-06-01
+WARN     c204: closed 2024-06-01
+WARN     c206: not a deal: a total of many leases, lessors not listed
+WARN     c207: not a deal: the terms of many leases taken together
+WARN     c208: not a deal: a note on many leases taken together
+WARN     c210: not a deal: a year-end total of many leases
+WARN     c211: not a deal: a total of several new contracts
+WARN     c212: not a deal: an accounting letter about all the clouds
+WARN     c213: not a deal: an accounting letter about all the clouds
+WARN     c214: not a deal: how the billing works, no single partner or price
+WARN     c215: not a deal: an accounting letter about a cost line
+WARN     c216: not a deal: an accounting letter about several clouds
+WARN     c217: not a deal: an accounting letter, the cloud is not named
+WARN     c226: closed 2025-06-30
+WARN     c227: closed 2025-06-30
+WARN     c228: closed 2025-06-30
+WARN     c240: not a deal: a total over all earlier share sales
+WARN     c250: closed 2025-09-02
+WARN     c251: closed 2026-02-12
+WARN     c262: not a deal: how the Pentagon came to use Claude, no price or contract named
+WARN     c265: closed 2026-04-30
+WARN     c280: not a deal: a programme open to many firms, none named here
+WARN     c283: not a deal: a bank credit line, the lenders are not named here
+WARN     c290: not a deal: a notice about what a letter leaves out
+WARN     c291: not a deal: an accounting letter, the cloud is not named
+WARN     c298: not a deal: a general habit, no supplier or price
+WARN     c305: not a deal: a table total of many contracts
+WARN     c306: not a deal: a total of many short contracts
+WARN     c307: not a deal: a total of several short contracts
+WARN     c310: not a deal: who runs the company, in the accounts
+WARN     c315: not a deal: a definition of a cash flow line
+WARN     c316: closed 2026-11-20
+WARN     c318: not a deal: a total of equipment purchases, no seller named
+WARN     c319: not a deal: a description of many leases taken together
+WARN     c320: not a deal: a note on dependence, no price or partner named
+WARN     c322: not a deal: a legal note on lawsuits
+WARN     c323: not a deal: a legal note on lawsuits
+WARN     c332: not a deal: a statement about all cloud agreements together
+WARN     c333: not a deal: a statement about all cloud supply contracts together
+WARN     c334: not a deal: a funding condition, the deal itself is in c116
+WARN     c337: not a deal: a funding condition, the deal itself is in c282
+PASS  COUNTERPARTY: 20 deal row(s), each with a current look at the other party's filings
+PASS  SOURCES-ROWS: every ledger row the script speaks (188 phrases) is named in its Sources section
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 49 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 298 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+PASS  STORY: 15 quote moments of Dario Amodei, first at word 151, longest stretch 391 words of 2966
+WARN  NAMES: 47 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the t"
+WARN     All: "Amodei wrote in January 2026, "All of Anthropic's co-founders have pledged to donate 80% o"
+WARN     American: "The week he met Hegseth, Amodei told the American network CBS that the "impact of this des"
+WARN     Amodei: "And its chief executive, Dario Amodei, has sold shares of his own three times."
+WARN     Bankman-Fried: "One big funding round, 580 million dollars in April 2022, came from investors led by Sam B"
+WARN     Block: "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had pai"
+WARN     Brookhart: "And the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to "
+WARN     CBS: "The week he met Hegseth, Amodei told the American network CBS that the "impact of this des"
+WARN     California: "A California court ruled largely in its favour, and the government has appealed."
+WARN     Claude: "Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the t"
+WARN     Daniela: "He had left the AI company OpenAI, where he helped lead the research, in December 2020, an"
+WARN     Dario: "And its chief executive, Dario Amodei, has sold shares of his own three times."
+WARN     DealBook: "On stage at the DealBook Summit in December 2025, he said some players in AI "pull the ris"
+WARN     Dimon: "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now."
+WARN     Dwarkesh: "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026."
+WARN     East: "Amodei wrote to his staff in July 2025 about taking it from the Middle East."
+WARN     Emirati: "MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another"
+WARN     FTX: "One big funding round, 580 million dollars in April 2022, came from investors led by Sam B"
+WARN     Gil: "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other comp"
+WARN     Google: "Amodei was under oath, on 25 July 2023, when a senator asked him about Google."
+WARN     Hawley: "Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amo"
+WARN     Hegseth: "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026."
+WARN     I'm: ""This is a real downside and I'm not thrilled about it," he wrote."
+WARN     JPMorgan: "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now."
+WARN     Jamie: "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now."
+WARN     Joey: "And the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to "
+WARN     Josh: "Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amo"
+WARN     Luria: "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other comp"
+WARN     MGX: "MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another"
+WARN     Matt: "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are "effectively"
+WARN     Middle: "Amodei wrote to his staff in July 2025 about taking it from the Middle East."
+WARN     Nasdaq: "Six days later, its shares began trading on the Nasdaq."
+WARN     OpenAI: "He had left the AI company OpenAI, where he helped lead the research, in December 2020, an"
+WARN     Pete: "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026."
+WARN     Podcast: "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026."
+WARN     Qatar: "About six weeks later, Anthropic listed Qatar's state investment fund among its investors."
+WARN     Reddit: "Some of its own subscribers are suing it, as are music publishers, Reddit and four US stat"
+WARN     SEC: "As for who got that money, Anthropic told the SEC, the US markets regulator, that most of "
+WARN     Sam: "One big funding round, 580 million dollars in April 2022, came from investors led by Sam B"
+WARN     Scherer: "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are "effectively"
+PASS  FIX-QUOTES: 8 changed sentence(s) since the reviewed script, each with a quoted source line found in research/sources
+PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
+WARN  REVIEWED-VERSION: 2026-12-30_fact_review_draft7.md read script 7af190a048b1, but the script now is 3e2247d3aa64: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+WARN  LEDGER-CHANGED: 15 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob d11e00009acba341d21045284bf51f2dd79981aa): the fact-checker re-opens c52, c54, c88, c115, c116, c199, c241, c256, c284, c289, c298, c344, c345, c346, c347
+
+0 FAIL, 41 WARN  (stage: script)

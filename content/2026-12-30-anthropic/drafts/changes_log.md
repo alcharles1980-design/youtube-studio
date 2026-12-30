@@ -170,3 +170,10 @@ Every spoken sentence that is new or changed since draft 7, with the source line
 - "The five biggest customers brought in about a quarter of all sales in the first nine months of 2026." <- c52 (research/sources/anthropic-2026-11-19-424b4.txt): "our top five customers represented approximately 25% of our revenue for the nine months ended September 30, 2026"
 - "By the company's own estimate, 5 to 7 percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them." <- c54 (research/sources/anthropic-2026-11-19-424b4.txt): "revenue from such customers represented approximately 5% to 7% of our revenue for the nine months ended September 30, 2026"
 - "For every dollar of sales in the first nine months of 2026, the biggest cost was computers, and most of that computing wasn't for serving customers." <- c71 (research/sources/anthropic-2026-11-19-424b4.txt): "Compute and infrastructure | 433 | 2,522 | 7,326 | 4,381 | 18,808"; c230 (research/sources/anthropic-2026-11-19-424b4.txt): "Cost of revenue (1) | $ 26 | $ 752 | $ 2,773 | $ 1,796 | $ 4,812"
+
+## Draft 9, 30 Dec 2026
+One spoken line and three cards, after the fact review of draft 8 (1 REAL). Nothing else spoken.
+- The 8-K of 25 November 2026 only lists the seven buyers. The prospectus does not call Micron or TSMC a supplier or partner, so the seven are "companies", with three named that Anthropic pays (c88, c87, c94).
+
+The spoken sentence that is new since draft 8, with the source line it rests on (PILOT_LESSONS 100):
+- "The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them." <- c115 (research/sources/anthropic-2026-11-25-8k-closing.txt): "to Advanced Micro Devices, Inc., Broadcom Inc., Google LLC, Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd."

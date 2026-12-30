@@ -117,7 +117,7 @@ Whenever the jars show: COSTS AS BOOKED, NOT ALL CASH.
 - **Bridge in:** "From the side door. In November 2026 it was opened to everyone."
 - **Turn:** a loss of 104 billion that was mostly paper -> real cash: most stayed in the company, some went to its founders.
 - **Scene 1, what a buyer read first.** SAY together, never apart: a net loss of 104 billion dollars in nine months (c67); about nine tenths of it a change in the paper value of notes and similar, because the company was judged to be worth more (c68, c181). In human terms, back to Amazon's shadow on the wall: notes held by investors had become worth far more, and the accounts book that rise as Anthropic's loss. And in the same months, 6.6 billion of day-to-day cash came IN (c70).
-- **Scene 2, Nasdaq, 19 November 2026** (c108). It wanted cash for the receipt: listing "goes back to these compute bets", he had told JPMorgan's Jamie Dimon, by Dealroom's report (c36, press; the listing itself carries the scene). CARD: RAISED IN ALL, ABOUT $119.5B (c109); about $26B of it from seven suppliers and partners (c115); banks' fee $550M (c113).
+- **Scene 2, Nasdaq, 19 November 2026** (c108). It wanted cash for the receipt: listing "goes back to these compute bets", he had told JPMorgan's Jamie Dimon, by Dealroom's report (c36, press; the listing itself carries the scene). CARD: RAISED IN ALL, ABOUT $119.5B (c109); about $26B of it in a private sale to seven companies, Google, Microsoft and Broadcom among them (c115); banks' fee $550M (c113).
 - **Scene 3, the founders' three sales, in date order, plain words.**
   1. June 2025: **the company itself** was the buyer. He and his sister Daniela (c229), president and chair of the board (c266), both sold (c226, c227). It paid above fair value: about 1.15 million dollars extra to each (CARD, c228). How much each sold is not given.
   2. April 2026: staff and holders sold to outside buyers; both sold again (c118, c265). Again, their part is not given.
@@ -203,11 +203,11 @@ Longest gap about 390 words (chapter 4's receipt). The joint letter (c38, c39) i
 | Future plan | New fields, from health care to robots; more sales staff and countries, closer cloud ties; buying or investing in other firms | no sizes, 18 Nov 2026 | c277, c278, c279 | left out of the voice: aims with no money figure; one card in ch 4 beside "Anthropic Direct" if there is room |
 | Investment in | Amazon | 18.0bn | c190 | ch 3, spoken |
 | Investment in | Amazon, still to come as computers are delivered | up to 15.0bn, none drawn by 30 Sep 2026 | c282 | left out of the voice: not yet paid in, and ch 3 counts only what was; card at most |
-| Investment in | AMD, as its chips are delivered | up to 5.0bn; 2.5bn of it used in Nov 2026 | c281 | left out of the voice: inside the seven partners' card in ch 5 |
+| Investment in | AMD, as its chips are delivered | up to 5.0bn; 2.5bn of it used in Nov 2026 | c281 | left out of the voice: inside the private sale's card in ch 5 |
 | Investment in | Google | 10bn of the private sale; up to 10bn more on conditions | c115, c116 | ch 5, card |
 | Investment in | Microsoft, NVIDIA; the same page has Anthropic's 30bn promise to Microsoft | up to 5bn, up to 10bn, Nov 2025 | c103, c104 | ch 4, card before scene 1 |
 | Investment in | Qatar's fund; MGX | amounts not given | c250, c251 | ch 3, spoken |
-| Investment in | Seven partners' private purchase | 26.0bn, Nov 2026 | c115 | ch 5, card |
+| Investment in | Private sale to seven companies | 26.0bn, Nov 2026 | c115 | ch 5, card |
 | Investment by it (bought) | Bun; Stainless | 171m, Dec 2025; 306m, May 2026 | c143, c144 | ch 1, one card: too small to speak |
 | Partnership (venture) | AI services firm with private equity firms | no size | c145 | same card |
 | Partnership (programme) | Claude Partner Network: training outside firms to use its AI | 100m set aside for 2026 | c280 | left out: too small to change who gets the money |
