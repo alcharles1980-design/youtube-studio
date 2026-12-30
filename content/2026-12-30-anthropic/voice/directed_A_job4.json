@@ -242,85 +242,6 @@
   ]
  },
  {
-  "p": 52,
-  "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper.",
-  "idx": [
-   124
-  ],
-  "text": "Its prospectus showed a loss of 104 billion in the first nine months of 2026, but about nine tenths of that was only a change in value on paper.",
-  "sec": "Chapter 5: Listing day",
-  "para": 33,
-  "full_row": 52,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper."
-   }
-  ]
- },
- {
-  "p": 61,
-  "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
-  "idx": [
-   142,
-   143
-  ],
-  "text": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
-  "sec": "Chapter 5: Listing day",
-  "para": 37,
-  "full_row": 61,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   }
-  ]
- },
- {
   "p": 62,
   "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
   "idx": [
@@ -358,6 +279,85 @@
     "exag": 0.75,
     "cfg": 0.33,
     "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six."
+   }
+  ]
+ },
+ {
+  "p": 69,
+  "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses.",
+  "idx": [
+   160
+  ],
+  "text": "Yet the company's prospectus still warned in November 2026 that it \"may experience material revenue losses\".",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 40,
+  "full_row": 69,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   }
+  ]
+ },
+ {
+  "p": 73,
+  "say": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven.",
+  "idx": [
+   167,
+   168
+  ],
+  "text": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four US states. Anthropic disputes the claims, and they remain unproven.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 42,
+  "full_row": 73,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
    }
   ]
  },

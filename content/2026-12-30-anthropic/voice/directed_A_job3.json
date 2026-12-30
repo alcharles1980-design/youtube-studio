@@ -41,6 +41,84 @@
   ]
  },
  {
+  "p": 26,
+  "say": "You just accept the trade offs. But who could write cheques big enough?",
+  "idx": [
+   58
+  ],
+  "text": "You just accept the trade offs.\" But who could write cheques big enough?",
+  "sec": "Chapter 2: Under oath",
+  "para": 17,
+  "full_row": 26,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   }
+  ]
+ },
+ {
+  "p": 29,
+  "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on.",
+  "idx": [
+   65
+  ],
+  "text": "\"Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.\"",
+  "sec": "Chapter 3: Who is at the door",
+  "para": 18,
+  "full_row": 29,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   }
+  ]
+ },
+ {
   "p": 31,
   "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
   "idx": [
@@ -82,80 +160,42 @@
   ]
  },
  {
-  "p": 35,
-  "say": "Either way, it's gone before Anthropic pays for a single computer.",
+  "p": 37,
+  "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?",
   "idx": [
-   81
+   85,
+   86
   ],
-  "text": "Either way, it's gone before Anthropic pays for a single computer.",
+  "text": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?",
   "sec": "Chapter 3: Who is at the door",
-  "para": 22,
-  "full_row": 35,
+  "para": 23,
+  "full_row": 37,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?"
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?"
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?"
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
-   }
-  ]
- },
- {
-  "p": 46,
-  "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions.",
-  "idx": [
-   109
-  ],
-  "text": "About half of the 900 billion isn't expected to be spent until after 2030, and about a fifth can still be ended or depends on conditions.",
-  "sec": "Chapter 4: The bet",
-  "para": 29,
-  "full_row": 46,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?"
    }
   ]
  },
@@ -283,45 +323,6 @@
   ]
  },
  {
-  "p": 69,
-  "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses.",
-  "idx": [
-   160
-  ],
-  "text": "Yet the company's prospectus still warned in November 2026 that it \"may experience material revenue losses\".",
-  "sec": "Chapter 6: What if the customers leave?",
-  "para": 40,
-  "full_row": 69,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
-   }
-  ]
- },
- {
   "p": 70,
   "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop.",
   "idx": [
@@ -441,42 +442,41 @@
   ]
  },
  {
-  "p": 79,
-  "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
+  "p": 87,
+  "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
   "idx": [
-   179,
-   180
+   195
   ],
-  "text": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
-  "sec": "Chapter 6: What if the customers leave?",
-  "para": 45,
-  "full_row": 79,
+  "text": "Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
+  "sec": "Close",
+  "para": 50,
+  "full_row": 87,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
    }
   ]
  }

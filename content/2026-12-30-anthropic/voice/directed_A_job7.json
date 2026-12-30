@@ -123,6 +123,46 @@
   ]
  },
  {
+  "p": 48,
+  "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
+  "idx": [
+   113,
+   114
+  ],
+  "text": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
+  "sec": "Chapter 4: The bet",
+  "para": 30,
+  "full_row": 48,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   }
+  ]
+ },
+ {
   "p": 53,
   "say": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss. After its day-to-day bills, it was left with six point six billion dollars of real cash over the same months.",
   "idx": [
@@ -325,6 +365,45 @@
   ]
  },
  {
+  "p": 67,
+  "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again.",
+  "idx": [
+   157
+  ],
+  "text": "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 39,
+  "full_row": 67,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
+   }
+  ]
+ },
+ {
   "p": 68,
   "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next.",
   "idx": [
@@ -365,121 +444,42 @@
   ]
  },
  {
-  "p": 73,
-  "say": "Some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven.",
+  "p": 79,
+  "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
   "idx": [
-   167,
-   168
+   179,
+   180
   ],
-  "text": "Some of its own subscribers are suing it, as are music publishers, Reddit and four US states. Anthropic disputes the claims, and they remain unproven.",
+  "text": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
   "sec": "Chapter 6: What if the customers leave?",
-  "para": 42,
-  "full_row": 73,
+  "para": 45,
+  "full_row": 79,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
-   }
-  ]
- },
- {
-  "p": 77,
-  "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
-  "idx": [
-   175
-  ],
-  "text": "And the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
-  "sec": "Chapter 6: What if the customers leave?",
-  "para": 44,
-  "full_row": 77,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
-   }
-  ]
- },
- {
-  "p": 81,
-  "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers.",
-  "idx": [
-   184,
-   185
-  ],
-  "text": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers.",
-  "sec": "Payoff",
-  "para": 47,
-  "full_row": 81,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
    }
   ]
  }

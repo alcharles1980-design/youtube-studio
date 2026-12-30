@@ -81,47 +81,6 @@
   ]
  },
  {
-  "p": 40,
-  "say": "If he orders too many, the bills arrive without them. In February twenty twenty-six he put it this way. If you're off by a couple years, that can be ruinous.",
-  "idx": [
-   93,
-   94,
-   95
-  ],
-  "text": "If he orders too many, the bills arrive without them. In February 2026 he put it this way. \"If you're off by a couple years, that can be ruinous.\"",
-  "sec": "Chapter 4: The bet",
-  "para": 25,
-  "full_row": 40,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "If he orders too many, the bills arrive without them. In February twenty twenty-six he put it this way. If you're off by a couple years, that can be ruinous."
-   },
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "If he orders too many, the bills arrive without them. In February twenty twenty-six he put it this way. If you're off by a couple years, that can be ruinous."
-   },
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "If he orders too many, the bills arrive without them. In February twenty twenty-six he put it this way. If you're off by a couple years, that can be ruinous."
-   },
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "If he orders too many, the bills arrive without them. In February twenty twenty-six he put it this way. If you're off by a couple years, that can be ruinous."
-   }
-  ]
- },
- {
   "p": 41,
   "say": "In twenty twenty-six, those decisions turned into contracts. Sales were climbing every quarter, and Anthropic couldn't meet the demand. It signed lease after lease, mostly for computing.",
   "idx": [
@@ -204,6 +163,84 @@
   ]
  },
  {
+  "p": 52,
+  "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper.",
+  "idx": [
+   124
+  ],
+  "text": "Its prospectus showed a loss of 104 billion in the first nine months of 2026, but about nine tenths of that was only a change in value on paper.",
+  "sec": "Chapter 5: Listing day",
+  "para": 33,
+  "full_row": 52,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper."
+   }
+  ]
+ },
+ {
+  "p": 56,
+  "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together.",
+  "idx": [
+   133
+  ],
+  "text": "Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.",
+  "sec": "Chapter 5: Listing day",
+  "para": 34,
+  "full_row": 56,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+   }
+  ]
+ },
+ {
   "p": 57,
   "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
   "idx": [
@@ -239,6 +276,45 @@
     "exag": 0.52,
     "cfg": 0.32,
     "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+   }
+  ]
+ },
+ {
+  "p": 59,
+  "say": "So on our reading, much of the investors' money was still in the till.",
+  "idx": [
+   138
+  ],
+  "text": "So on our reading, much of the investors' money was still in the till.",
+  "sec": "Chapter 5: Listing day",
+  "para": 36,
+  "full_row": 59,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So on our reading, much of the investors' money was still in the till."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So on our reading, much of the investors' money was still in the till."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So on our reading, much of the investors' money was still in the till."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So on our reading, much of the investors' money was still in the till."
    }
   ]
  },
@@ -365,15 +441,16 @@
   ]
  },
  {
-  "p": 83,
-  "say": "And some of the new shareholders' money went to founders, for shares they sold.",
+  "p": 81,
+  "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers.",
   "idx": [
-   188
+   184,
+   185
   ],
-  "text": "And some of the new shareholders' money went to founders, for shares they sold.",
+  "text": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers.",
   "sec": "Payoff",
-  "para": 48,
-  "full_row": 83,
+  "para": 47,
+  "full_row": 81,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -381,105 +458,25 @@
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "And some of the new shareholders' money went to founders, for shares they sold."
+    "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "And some of the new shareholders' money went to founders, for shares they sold."
+    "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "And some of the new shareholders' money went to founders, for shares they sold."
+    "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "And some of the new shareholders' money went to founders, for shares they sold."
-   }
-  ]
- },
- {
-  "p": 84,
-  "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
-  "idx": [
-   189,
-   190,
-   191
-  ],
-  "text": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
-  "sec": "Payoff",
-  "para": 49,
-  "full_row": 84,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   }
-  ]
- },
- {
-  "p": 85,
-  "say": "Anthropic says what it has promised the biggest of them, not what it has paid them.",
-  "idx": [
-   192
-  ],
-  "text": "Anthropic says what it has promised the biggest of them, not what it has paid them.",
-  "sec": "Payoff",
-  "para": 49,
-  "full_row": 85,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
+    "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers."
    }
   ]
  }

@@ -1315,7 +1315,7 @@
 "p": 42,
 "s": 0,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); SUBSCRIBERS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
+"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); HOW IT SELLS SUBSCRIPTIONS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
 "text": "Claude's own behaviour is another risk.",
 "say": "Claude's own behaviour is another risk."
 },
@@ -1323,7 +1323,7 @@
 "p": 42,
 "s": 1,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); SUBSCRIBERS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
+"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); HOW IT SELLS SUBSCRIPTIONS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
 "text": "The prospectus says its models have misbehaved in the past, including by \"taking harmful actions that no user or third party directed\".",
 "say": "The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed."
 },
@@ -1331,7 +1331,7 @@
 "p": 42,
 "s": 2,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); SUBSCRIBERS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
+"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); HOW IT SELLS SUBSCRIPTIONS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
 "text": "Then there are the courts.",
 "say": "Then there are the courts."
 },
@@ -1339,15 +1339,15 @@
 "p": 42,
 "s": 3,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); SUBSCRIBERS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
-"text": "Some of its own subscribers are suing it, as are music publishers, Reddit and four US states.",
-"say": "Some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states."
+"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); HOW IT SELLS SUBSCRIPTIONS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
+"text": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four US states.",
+"say": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four U.S. states."
 },
 {
 "p": 42,
 "s": 4,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); SUBSCRIBERS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
+"vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); HOW IT SELLS SUBSCRIPTIONS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
 "text": "Anthropic disputes the claims, and they remain unproven.",
 "say": "Anthropic disputes the claims, and they remain unproven."
 },
