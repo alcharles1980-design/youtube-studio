@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory() as d:
 
     def alive(pid):
         try: return pathlib.Path(f'/proc/{pid}/stat').read_text().split(') ')[1][0] != 'Z'
-        except FileNotFoundError: return False
+        except (FileNotFoundError, ProcessLookupError): return False      # it may end between the open and the read (cloud, 29 Dec 2026)
 
     def gone(pid, secs=8):
         end = time.time() + secs

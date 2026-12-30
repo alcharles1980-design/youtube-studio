@@ -1,0 +1,107 @@
+{
+ "Titorium": {
+  "dur": 10.0,
+  "sr": 24000,
+  "hz": 105.1,
+  "var": 2.41,
+  "snr": 74.2,
+  "floor": -90.5,
+  "clip": 0,
+  "clar": 10.85,
+  "fade": 60,
+  "peak": -2.3,
+  "warm": 12.3,
+  "hi": 9465,
+  "lang": "en",
+  "lp": 0.98,
+  "text": "out to be very good, but things are not what they seem. They often represent a distinct set of concerns.",
+  "logp": -0.163,
+  "prob": 0.973,
+  "wps": 2.16,
+  "pause": 1.28,
+  "accent": [
+   [
+    "us",
+    0.6
+   ],
+   [
+    "canada",
+    0.4
+   ],
+   [
+    "hongkong",
+    0.39
+   ]
+  ]
+ },
+ "Lake": {
+  "dur": 10.0,
+  "sr": 48000,
+  "hz": 127.5,
+  "var": 4.32,
+  "snr": 62.1,
+  "floor": -77.3,
+  "clip": 0,
+  "clar": 11.7,
+  "fade": 30,
+  "peak": -2.1,
+  "warm": 14.6,
+  "hi": 7493,
+  "lang": "en",
+  "lp": 1.0,
+  "text": "This retreat is designed to guide you back to the essence of your being, to the core of your soul, and to the heart of your connections with you.",
+  "logp": -0.21,
+  "prob": 0.926,
+  "wps": 2.91,
+  "pause": 0.64,
+  "accent": [
+   [
+    "us",
+    0.79
+   ],
+   [
+    "african",
+    0.36
+   ],
+   [
+    "newzealand",
+    0.29
+   ]
+  ]
+ },
+ "Sp46": {
+  "dur": 10.0,
+  "sr": 24000,
+  "hz": 103.3,
+  "var": 4.12,
+  "snr": 54.3,
+  "floor": -75.0,
+  "clip": 0,
+  "clar": 9.33,
+  "fade": 65,
+  "peak": -3.3,
+  "warm": 11.3,
+  "hi": 11134,
+  "lang": "en",
+  "lp": 0.99,
+  "text": "morning. The family was well off and practiced mercantile activity. His father was a farmer and his mother was a housewife. How good is that?",
+  "logp": -0.285,
+  "prob": 0.878,
+  "wps": 2.68,
+  "pause": 0.8,
+  "accent": [
+   [
+    "england",
+    0.71
+   ],
+   [
+    "wales",
+    0.33
+   ],
+   [
+    "ireland",
+    0.23
+   ]
+  ]
+ }
+}

@@ -90,6 +90,7 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | 10 | Picture review | Claude, then a fresh agent | `stills_prep.py` (on a zz- copy) and `render_video.py --stills`; `visual_review_prompt.md` | `audits/` | every REAL finding fixed and re-shot |
 | 11 | Seam and hold check | Claude | `python3 pipeline/qa/seam_stills.py WORK` | `WORK/seams/` | 0 HIGH; every seam sheet looked at |
 (Added 19 Dec 2026: rows 10-11 in one command, `python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_review_rN`: the check copy, the recorded timings once the body is voiced (estimates before), stills, map, the hook every 0.5 s, the chapter breaks and the seam sheets; it prints the `review.py launch pictures` line.)
+(Added 29 Dec 2026, scene films, after the voice is joined: `bash scripts/after_voice.sh content/<folder>` runs the free gates, then the cloud listen and pictures jobs together, and ends with one table and the next command.)
 
 (Added 20 Dec 2026: step 8b, before row 10.)
 PL150 -> step 8b: GPU image batch, archive pull, depth/motion pass, before the pack (unique_images)

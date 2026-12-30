@@ -35,7 +35,8 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
   (13 Dec 2026): four takes a line picked as one performance (pipeline/voice/README.md). Kokoro am_fenrir 0.9 = free fallback only.
 
 ## Look and flow since SpaceX v5 (Albert, 27-28 Dec 2026; wins over the older lines on this page where they differ)
-- P28, P29, P30 -> relevant pictures, once each, tied text: RULES R1 (no check)
+- P29, P30 -> relevant pictures, once each, tied text: RULES R1 (no check)
+- P28 -> no setting or picture style comes back (contract_check, shot_kind)
 - No white boxes for numbers, no 3D depth effect, no constant camera move; numbers shown in many ways.
 - V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (no check)
 - V18, P31, P32, R27 -> clean joins, whole objects, one end label, the founder speaks (test_pipeline_scrap_check)

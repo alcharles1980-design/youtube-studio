@@ -70,11 +70,31 @@ try:
     if r.returncode == 0 or 'python3 scripts/state.py objective "<objective>" --task "<task>"' not in r.stdout: fails.append('a branch with no objective did not fail check with the exact command: ' + r.stdout[-300:])
     hook = subprocess.run(['bash', '.claude/hooks/stop.sh'], cwd=str(d), input='{}', capture_output=True, text=True, timeout=90, env=dict(fx.ENV, CLAUDE_PROJECT_DIR=str(d)))
     if hook.returncode != 2 or 'objective' not in (hook.stdout + hook.stderr): fails.append(f'the Stop hook did not refuse a missing objective: rc {hook.returncode} {hook.stderr[-200:]}')
+    # fill (after_pass.sh, 29 Dec 2026): only what is empty; the hand-off check's own reading of the page then passes
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'scripts'))
+    r = fx.state(d, 'fill', '--task', 'a <task> of  this branch'); page = next(p for p in (d / 'sessions/active').glob('*.md') if 'faceless YouTube' in p.read_text()); notes = page.read_text().split('## Notes (hand-kept', 1)[1]
+    if r.returncode or 'Current task: a <task> of this branch' not in notes or "Next step: see whether this branch's change is on main yet" not in notes: fails.append('fill did not fill an empty session page: ' + (r.stdout + r.stderr)[-200:] + notes[:300])
+    if fx.state(d, 'check').returncode: fails.append('check fails after fill')
+    fx.state(d, 'next', 'bash scripts/by_hand.sh'); before = page.read_text(); r = fx.state(d, 'fill', '--task', 'another task')
+    page.write_text(re.sub(r'(?m)^Next step: bash.*$', 'Next step: bash scripts/ship.sh "<title>" after his OK', re.sub(r'(?m)^Current task: a .*$', 'Current task: <90 s cut> check', page.read_text()))); kept = page.read_text().split('## Notes (hand-kept', 1)[1]; fx.state(d, 'fill', '--task', 'another task')
+    if page.read_text().split('## Notes (hand-kept', 1)[1] != kept: fails.append('fill replaced a hand-written line that only contains a <...>')
+    page.write_text(re.sub(r'(?m)^Objective:.*$', 'Objective: TEST ONLY a hand wrote this', re.sub(r'(?m)^Next step: .*$', 'Next step:', before))); fx.state(d, 'fill', '--task', 'another task')
+    if 'Objective: TEST ONLY a hand wrote this' not in page.read_text(): fails.append('fill replaced a hand-written objective')
+    page.write_text(before)
+    if r.returncode or page.read_text() != before: fails.append('fill replaced what a hand had written')
     r = fx.state(d, 'objective', 'TEST ONLY not Albert: scratch objective', '--task', 'scratch task')
     if r.returncode: fails.append('objective command failed: ' + (r.stdout + r.stderr)[-300:])
     if fx.state(d, 'check').returncode: fails.append('check fails after the objective command (state.json stale?)')
     js = json.loads((d / 'sessions/active/fix2-obj.state.json').read_text())
     if 'scratch objective' not in json.dumps(js): fails.append('state.json does not carry the new objective')
+finally:
+    fx.cleanup(d)
+# fill on a video branch writes nothing: its objective, task and next step come from the video
+d = fx.make_repo('video/x')
+try:
+    fx.run(['git', 'checkout', '-q', '-b', 'video/' + fx.SECOND[11:]], d); fx.state(d, 'write')
+    was = {p.name: p.read_text() for p in (d / 'sessions/active').glob('*.md')}; r = fx.state(d, 'fill', '--task', 'must not be written')
+    if r.returncode or {p.name: p.read_text() for p in (d / 'sessions/active').glob('*.md')} != was: fails.append('fill wrote on a video branch: ' + (r.stdout + r.stderr)[-200:])
 finally:
     fx.cleanup(d)
 fx.report('state generated test', fails)

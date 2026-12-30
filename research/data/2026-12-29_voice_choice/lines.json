@@ -1,0 +1,96 @@
+[
+ {
+  "p": 0,
+  "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else.",
+  "idx": [
+   0,
+   1
+  ],
+  "text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites. That was more than its 14.6 billion dollars of sales, so some of the money had to come from somewhere else.",
+  "sec": "Hook",
+  "para": 0,
+  "full_row": 0,
+  "takes": [
+   {
+    "exag": 0.75,
+    "cfg": 0.33,
+    "seed": 1000,
+    "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else."
+   },
+   {
+    "exag": 0.75,
+    "cfg": 0.33,
+    "seed": 1100,
+    "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else."
+   },
+   {
+    "exag": 0.75,
+    "cfg": 0.33,
+    "seed": 1200,
+    "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than its fourteen point six billion dollars of sales, so some of the money had to come from somewhere else."
+   }
+  ]
+ },
+ {
+  "p": 1,
+  "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+  "idx": [
+   2
+  ],
+  "text": "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.",
+  "sec": "Hook",
+  "para": 1,
+  "full_row": 1,
+  "takes": [
+   {
+    "exag": 0.45,
+    "cfg": 0.4,
+    "seed": 1300,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off."
+   },
+   {
+    "exag": 0.45,
+    "cfg": 0.4,
+    "seed": 1000,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off."
+   },
+   {
+    "exag": 0.45,
+    "cfg": 0.4,
+    "seed": 1100,
+    "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off."
+   }
+  ]
+ },
+ {
+  "p": 16,
+  "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never.",
+  "idx": [
+   29
+  ],
+  "text": "Musk wrote to his staff that same day, \"For my part, I will never give up and I mean never\".",
+  "sec": "Chapter 1: Paid step by step",
+  "para": 13,
+  "full_row": 16,
+  "takes": [
+   {
+    "exag": 0.37,
+    "cfg": 0.36,
+    "seed": 2000,
+    "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never."
+   },
+   {
+    "exag": 0.37,
+    "cfg": 0.36,
+    "seed": 3000,
+    "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never."
+   },
+   {
+    "exag": 0.37,
+    "cfg": 0.36,
+    "seed": 4000,
+    "say": "Musk wrote to his staff that same day, For my part, I will never give up and I mean never."
+   }
+  ]
+ }
+]

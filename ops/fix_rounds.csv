@@ -131,3 +131,15 @@ date,area,event,real,findings,source,sha
 2026-12-29,voice,review,1,L9,docs/reviews/listen_review4.md,cdf7112b859c9f95488e841cd3b239d732ce76a130d10a5eb75be2a096239994
 2026-12-29,voice,review,1,L14,docs/reviews/listen_review5.md,53595189b6a7d5ef44cbe358fa77f71137295235ac0fd56fa092d269784f2d5d
 2026-12-29,voice,review,0,,docs/reviews/listen_review6.md,8a5e22469514b831fd2b36c692e43d22fb01550cb7b9227505f9815ffea2e7d6
+2026-12-29,money,review,2,H1;H2,docs/reviews/balance_review1.md,d45d3f9ad5fe0f663ffdda9e1aadfad3821050f8bd923c240e3ccb9fb497ce49
+2026-12-29,money,review,0,,docs/reviews/balance_review2.md,97a5d6c0c0940dd78d4409a92bb2ca4e83a7f35c97b28b5503c728918d0cbf9b
+2026-12-29,money,review,0,,docs/reviews/balance_review3.md,0339170f12718177b6c253285ba3892e324ba914eb7bb653b4dcde5d7a422bf9
+2026-12-29,money,review,0,,docs/reviews/follow_review1.md,3dd3c2f1e504fe9d0e2db36c659ad61a6068f9046dae791b6d2562403b4eeabc
+2026-12-29,pictures,review,1,A1,docs/reviews/scene_review1.md,2ce00bf3e134faa4f16176eb1b471af6a7a34e2ad6034fc93e0582a43306f620
+2026-12-29,pictures,review,0,,docs/reviews/scene_review2.md,8d3144c11c260a4bee29a415a37003c20f467211b872855cce83536a3a0c92c6
+2026-12-29,pictures,review,0,,docs/reviews/scene_review3.md,056770814537f36f57b1abb523c180672c5fff5f0f585dad2951b586292ff51a
+2026-12-29,money,review,4,B1;B2;B3;B4,docs/reviews/one_review1.md,2eb47c95edfb9f558cebaf033be254e701662c574ef9dad5bf54c046603e154f
+2026-12-29,money,review,1,B1,docs/reviews/one_review2.md,a71ba0c8a4bb3611c7b5126c6d55521ee47f6111d58f21e3af56f601df2ea675
+2026-12-29,money,review,3,B1;C1;C2,docs/reviews/one_review3.md,b8f3a52d103d02402caaf2b5403bc4ba60d8c0767552755896b08207c8472f71
+2026-12-29,money,review,1,D1,docs/reviews/one_review4.md,d046a49a65e892583d9b95d8b93a0d23a6300354c78315a3abbcd11ed8a25b85
+2026-12-29,money,review,0,,docs/reviews/one_review5.md,e7e5ac77e0c8f87301456d144767d4c026354cfcf17ffe25d0ce70275f3b7412
