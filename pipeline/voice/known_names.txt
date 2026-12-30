@@ -9,6 +9,7 @@ Alpha
 America
 AQR
 Berkshire
+Bloomberg
 BNSF
 Buffett
 Byrne
