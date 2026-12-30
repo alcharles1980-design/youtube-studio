@@ -213,3 +213,4 @@
 
 ## Albert, 29 Dec 2026 19:03 ET: still areas, bare background and shot rotation only advise on scene films
 - 2026-12-29 19:03 ET: He was asked: "Three picture checks (still areas, bare background, similar shots in a row): v7 still fails them, mostly because they misread this film style. May I stop using them on films like this?" Albert, 29 Dec 2026 19:03 ET: "4. Ok". Films like this = filmed from visuals/SCENES.yaml (`scene_plan.filmed`). MOTION (`motion_check.py`), FRAME (`frame_fill.py`) and SHOTS (`shot_kind.py`) are still run and shown as one NOTE line with the count; they do not block, and "not measured" only advises too. Decided in one place (`scene_plan.advisory`). Every other check (including no 3D, no flashing) and every other video: unchanged.
+- 2026-12-29 (Albert, 21:33 ET: "Yes"): a private copy of the voice engine's files is kept on our Hugging Face storage (`pipeline/voice/README.md`); made and compared the same hour.
