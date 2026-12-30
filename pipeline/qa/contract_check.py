@@ -822,8 +822,13 @@ def check_r19(v, add, stage='render'):
             else: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: {why}')
             continue
         if note:
-            if info in ('SHOTS: not judged', 'SHOTS: nothing to read'): add_note(add, label, None, (fails or warns or [info])[0][:150])
-            elif fails: add_note(add, label, len(fails), fails[0][:150])
+            import shot_kind
+            must, rest = shot_kind.split(fails)      # P28 blocks, said first; only the rest advises
+            for f in must[:6]: add('FAIL', f'{label}: {f}'[:230])
+            if len(must) > 6: add('FAIL', f'{label}: and {len(must) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
+            if rest: add_note(add, label, len(rest), rest[0][:150])
+            elif must: pass
+            elif info in shot_kind.NOT_JUDGED: add_note(add, label, None, (warns or [info])[0][:150])
             else: add('PASS', info[:200])
             continue
         if strict:

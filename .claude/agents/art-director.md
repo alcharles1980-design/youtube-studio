@@ -64,4 +64,5 @@ R19b -> no two pictures within 10 of 64 hash bits (near_copy)
 R19c -> different scenes: nothing above cosine 0.85 within 30 s, 12+ scene types, none over 15% (scene_similarity)
 R19d -> you write the shot labels (framing, place, angle, kind, tone) for every picture; same framing+kind at most 2 in a row, 3+ framings and kinds a chapter (shot_kind)
 The pack's map.md header must show COUNT, NEARCOPY, SCENES and SHOTS PASS before any hand-off.
+**Scene films (29 Dec 2026, Albert: "4. Ok" to stopping still areas, bare background and similar shots in a row on films like this):** MOTION, FRAME and SHOTS rotation, chapter variety and labels may read NOTE and do not block. Everything else binds: P28 (`v5:` SHOTS findings), no 3D, no flashing, UNIQUE, NEARCOPY, SCENES, PACE. The pictures review may still call a bare background REAL.
 P31, P32 -> hands and objects judged full size; no ILLUSTRATION label, one end line (scene_plan)

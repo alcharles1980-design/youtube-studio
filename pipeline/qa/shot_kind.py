@@ -21,6 +21,20 @@ import imagery_plan as ip
 FIELDS = ('framing', 'place', 'angle', 'kind', 'tone')
 
 
+class P28(str):
+    """a finding of the v5 rules (P28, Albert 27 Dec 2026: no setting or style comes back). It blocks on every film: the 29 Dec 2026 advice covers only
+    rotation, variety per chapter and missing labels (scene_plan.advisory)."""
+    blocks = True
+
+
+def split(fails):
+    """-> (the findings that block even where SHOTS advises, the rest)"""
+    return [f for f in fails if getattr(f, 'blocks', False)], [f for f in fails if not getattr(f, 'blocks', False)]
+
+
+NOT_JUDGED = ('SHOTS: not judged', 'SHOTS: nothing to read')
+
+
 def analyse(pics, labels, t=None):
     """pics: [{'name','chapter',...}] in the order shown; labels: {name: {framing, place, angle, kind, tone}}. -> (fails, warns, info)."""
     T = t or ip.targets(); c = T['r19']['shot']; fails, warns = [], []
@@ -124,10 +138,10 @@ def run(video, plan=None):
     v5, why = v5_of(video)
     try:
         pl = plan or ip.plan(video); pics = ip.picture_list(pl['steps']); labels = labels_of(video, pl['steps']); f, w, i = analyse(pics, labels)
-        if v5: f = f + ([why] if why else v5_checks(pl['steps'], labels, ip.targets(), whole=not ip.PARA_RANGE, layouts=pl['layouts']))
+        if v5: f = f + [P28(x) for x in ([why] if why else v5_checks(pl['steps'], labels, ip.targets(), whole=not ip.PARA_RANGE, layouts=pl['layouts']))]
     except Exception as e:
         if not v5: raise
-        return [why or f'v5: the picture checks could not run ({type(e).__name__}: {str(e)[:100]})'], [], 'SHOTS: not judged'      # a FAIL, never an exception: contract_check turns that into a warning
+        return [P28(why or f'v5: the picture checks could not run ({type(e).__name__}: {str(e)[:100]})')], [], 'SHOTS: not judged'      # a FAIL, never an exception: contract_check turns that into a warning
     first = min((s['p'] for s in pl['steps'] if isinstance(s.get('p'), int)), default=0)
     if v5 and first and pl.get('source') == 'derived from visuals/spec.py':      # said, never silent: the hook is drawn by its own page, not by spec.py
         w = w + [f'v5: paragraphs 0-{first - 1} (the hook) are not in the plan read from spec.py: their pictures, settings and numbers were NOT checked; look at them by hand']

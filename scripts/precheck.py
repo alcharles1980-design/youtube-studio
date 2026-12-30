@@ -115,6 +115,7 @@ def advises(label, fn):
     def f(v, ctx):
         sys.path.insert(0, str(QA)); import scene_plan
         if not scene_plan.advisory(v, label): return fn(v, ctx)
+        if label == 'SHOTS': return shots(v)
         ctx = dict(ctx, out=[])
         try: s, d = fn(v, ctx)
         except Exception as e: s, d = 'FAIL', f'{type(e).__name__}: {str(e)[:150]}'
@@ -125,6 +126,17 @@ def advises(label, fn):
         measured = bool(found) and 'could not read' not in out
         return 'NOTE', scene_plan.advisory_text(len(found) if measured else None, found[0][:120] if found else d[:120])
     return f
+
+
+def shots(v):
+    """SHOTS on a scene film, read from the check's own findings (not its printed text): P28 fails and is said first; the rest is a NOTE."""
+    import scene_plan, shot_kind
+    try: fails, warns, info = shot_kind.run(v)
+    except Exception as e: return 'NOTE', scene_plan.advisory_text(None, f'could not run: {type(e).__name__}: {str(e)[:100]}')
+    must, rest = shot_kind.split(fails)
+    if must: return 'FAIL', f'{must[0][:140]} (+{len(must) - 1} more that block' + (f'; {len(rest)} NOTE)' if rest else ')')
+    if rest or info in shot_kind.NOT_JUDGED: return 'NOTE', scene_plan.advisory_text(len(rest) if rest else None, (rest or warns or [info])[0][:120])
+    return 'PASS', info
 
 
 def has(v, rel): return (pathlib.Path(v) / rel).exists()

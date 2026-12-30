@@ -113,6 +113,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
   (Added 19 Dec 2026: Albert made joined passages the STANDARD, "It should be perfectly seamless" (RULES R13, dated line); the trial wording above is history.)
 - [ ] Every chart to scale, inside the frame with headroom, making the voice's comparison (P22); no card clipped at an edge
 - [ ] P28 -> each image and setting once, numbers shown many ways: `shot_kind.py`, `near_copy.py` (no check)
+  (29 Dec 2026, scene films: P28 still binds; only rotation, chapter variety and missing shot labels of `shot_kind.py` advise.)
 - [ ] P29 -> every picture shows what that phrase names; no loosely related metaphor; motion never stands in for it (added 28 Dec 2026)
 - [ ] P30 -> headline stays, text tied to every picture, soft transitions, NVIDIA v2 reference (no check)
 - [ ] P31 -> hands, papers, tools and vehicles whole and unbent, each looked at full size (no check)
@@ -168,6 +169,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 115 -> the pack copy holds every visuals data file (test_pack_copy)
 - [ ] R16 -> every financial number followed by what it means and why it matters (ai_tells lists it, the reader judges)
 - [ ] R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (frame_fill)
+  (29 Dec 2026, scene films: the frame_fill and still-area (motion_check) findings advise only; the pictures review may still call a bare background REAL when a viewer would.)
 - [ ] M19 -> every chapter opens with a line bridging from the last (final_check); P20, P21 -> clean cut at each seam, last second ends on something new (contract_check)
 - [ ] F26, M16, M17 -> lists read aloud joined; one name per company; actions given to who does them (no check)
 - [ ] No music until Albert picks a licensed track (QUALITY_STANDARD section 1, item 8); then quiet under the voice

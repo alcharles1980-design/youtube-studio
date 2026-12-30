@@ -168,8 +168,8 @@ def frame_into_map(video, work, out):
         if not note: raise
         nf, nw, n, lines, why = 0, 0, 0, [], f'could not run: {type(e).__name__}: {str(e)[:100]}'
     if not n and not note: return None
-    if not n: why = why or 'no stills to read'; lines = [f'NOT MEASURED FRAME-FILL: {why}']      # still written: the pack is found by this file
-    (pathlib.Path(out) / 'frame_fill.txt').write_text(f'video: {pathlib.Path(video).name.removeprefix("zz-").removesuffix("-pics")}\n' + '\n'.join(lines) + '\n')
+    if not n: why = why or 'no stills to read'      # no frame_fill.txt: a pack that measured nothing is not the newest pack
+    else: (pathlib.Path(out) / 'frame_fill.txt').write_text(f'video: {pathlib.Path(video).name.removeprefix("zz-").removesuffix("-pics")}\n' + '\n'.join(lines) + '\n')
     head = (f'FRAME FAIL ({nf} of {n} stills have over 45% bare background or a card over 40% empty; {nw} more WARN: python3 pipeline/qa/frame_fill.py content/<folder> <pack>; '
             f'full list {pathlib.Path(out).name}/frame_fill.txt). Fill every frame with a picture (R17; art-director).') if nf else (
             f'FRAME PASS ({n} stills, no frame over 45% bare, no card over 40% empty; {nw} WARN)')
@@ -240,8 +240,13 @@ def r19_into_map(video, out, real=None):
         except Exception as e:
             why = f'could not run: {type(e).__name__}: {str(e)[:100]}'
             lines.append(f'{label} NOTE ({scene_plan.advisory_text(None, why)})' if note else f'{label} NOT RUN ({why})'); continue
-        if note and (f or i in ('SHOTS: not judged', 'SHOTS: nothing to read')):
-            lines.append(f'{label} NOTE (' + scene_plan.advisory_text(None if i in ('SHOTS: not judged', 'SHOTS: nothing to read') else len(f), (f or w or [i])[0][:150]) + ')'); continue
+        if note:
+            must, rest = shot_kind.split(f)      # P28 blocks, said first; only the rest advises
+            if must:
+                lines.append(f'{label} FAIL ({len(must)} finding(s) that block, P28): {must[0][:150]}' + (f'  Also NOTE: {len(rest)} finding(s), {scene_plan.ADVISORY_WHY}.' if rest else '')
+                             + f'  Fix BEFORE the full render (art-director; python3 pipeline/qa/{mod}.py content/<folder>).'); continue
+            if rest or i in shot_kind.NOT_JUDGED:
+                lines.append(f'{label} NOTE (' + scene_plan.advisory_text(len(rest) if rest else None, (rest or w or [i])[0][:150]) + ')'); continue
         part = next((x for x in f if 'have no embedding yet' in x or 'not on this disk' in x), None)      # pictures the check never looked at
         if part: lines.append(f'{label} NOT RUN ({part.split(": ", 1)[-1][:200]})'); continue
         verdict = 'FAIL' if f and strict else 'WARN' if f else 'PASS'
