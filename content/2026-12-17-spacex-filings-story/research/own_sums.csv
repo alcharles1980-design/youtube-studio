@@ -39,6 +39,13 @@ c174,c141 * 12,1.5e+10,15000000000,OK,"OURS - Anthropic's 1.25bn dollars a month
 c180,c80 + c81,8.9855e+10,89855000000,OK,OURS - cash and cash equivalents plus marketable securities at 30 Sep 2026 = 51.294bn + 38.561bn = 89.855bn.
 c181,c78 + c79,1.00009e+11,100009000000,OK,OURS - cash and cash equivalents plus marketable securities at 30 Jun 2026 = 93.522bn + 6.487bn = 100.009bn.
 c182,100 - c40,17.7,17.7,OK,"OURS - holders other than Musk had about 17.7% of the votes after the share sale (100 - 82.3, c40)."
+c187,100 - c152,65.5,65.5,OK,"OURS - all sales other than the one unnamed AI-business customer (Customer B) were 65.5% of SpaceX's consolidated revenue in the three months to 30 Sep 2026 (100 - 34.5, c152)."
+c189,-1 * c188,4.937e+09,4937000000,OK,"Group net loss in 2025, as a size (4.937bn dollars); the loss itself is c188."
+c194,c51 / 5576000000,2.61388,2.614,OK,"OURS - SpaceX sold about 2.6 times as much in Q3 2026 as in Q3 2025 (14,575 / 5,576)."
+c195,(c54 - 813000000) / (c51 - 5576000000),0.74975,0.7498,OK,"OURS - about 75% of the rise in quarterly sales from Q3 2025 to Q3 2026 came from the AI (SI) segment: (7,560 - 813) / (14,575 - 5,576)."
+c199,c52 / c51,0.121235,0.1212,OK,"OURS - the rockets' (Space) share of Q3 2026 revenue = 1,767 / 14,575 = 12.1%, about one dollar in every eight."
+c206,c60 + c61,-4.506e+09,-4506000000,OK,"OURS - rockets and AI together lost 4.506bn on operations in the nine months to 30 September 2026 (1.211 + 3.295), shown on screen as -$4.5bn."
+c241,c238 * 12,3.72e+10,37200000000,OK,"OURS - 3.1bn dollars a month (c238) x 12 = 37.2bn a year, once all the capacity is delivered and if the agreements run."
 side,Space share of Q3 2026 revenue (1767/14575),0.121235,,ours,"inputs quoted in claims rows c51-c86, c32, c33"
 side,"Starlink capex per $ of revenue, Q3 2026 (1543/5248)",0.294017,,ours,"inputs quoted in claims rows c51-c86, c32, c33"
 side,"Rockets capex per $ of revenue, Q3 2026 (1606/1767)",0.908885,,ours,"inputs quoted in claims rows c51-c86, c32, c33"

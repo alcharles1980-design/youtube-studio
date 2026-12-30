@@ -1,5 +1,7 @@
 # sha256 of the saved evidence files (pipeline/qa/evidence_check.py --stamp)
 d73cef94f13691dd20cd6de356b3f6c9b248b0e276639f7f5aebbd9990bc0792  research/sources/amsat-2008-08-02-musk-flight3-statement.txt
+6b0861cd3f96f09d4399c535ac7a5be76baa9b1b5778ab812823b01f08fbf363  research/sources/anthropic-2026-11-19-424b4-spacex-excerpt.txt
+07dc4cc7c03774ddddab91afe490928ba4d30aaef00a7c3c88347309be1a1f74  research/sources/anthropic-2026-drafts-spacex-passages-excerpt.txt
 14ca94e108938f26b1c198fda3ade12afb3a14ec3e5afd6acd5585a46d0058e0  research/sources/apollo-2026-02-25-10k-excerpt.txt
 877d7b3967bb39bb4d43d8539ef14ebd541c2799ab291209e77b198dfe731c7f  research/sources/cbs-2014-03-30-60minutes-musk-excerpt.txt
 777756dd6c3a23801fb8fe3a6e2a64996234f91bb6258b94e31ca24d8636096b  research/sources/cbs-2019-07-21-musk-extended-transcript-excerpt.txt
@@ -11,6 +13,7 @@ a55d8aedfa581014fcff7dc204d1c60d1c314735bed05a1fd7a7c93b304c2e2a  research/sourc
 fc78544a0f0ff92d7e99f492c1cf8b7f4a175e63738fb7510ee1e76455818978  research/sources/foxbusiness-2021-12-01-musk-bankruptcy-post-excerpt.txt
 22e7a2ed5239ec55d5a10b974ef9694cc701d2ba7cbfafa84dc96227a376b80c  research/sources/geekwire-2015-01-musk-seattle-transcript-excerpt.txt
 f08571bf606f2e7db85ca51b807767d62f5992785346a00e4120751f897768e5  research/sources/house-senate-hearing-2003-07-24-excerpt.txt
+8c29ec67b72dee5554140f097751aa406e80c29df7f716eb0808ae40aede91d9  research/sources/investing-2026-10-29-customer-b-report-excerpt.txt
 aaa5bc45e2ffebabc33e0c23776deb2cd4b9f3c7be032a7e1fc53c18b6812b42  research/sources/kwajrockets-2006-03-25-musk-flight1-statement.txt
 e22b4006d82372cedcc73fe286c1028c0a9d298aca53450c847c92c5b38db73d  research/sources/louisiana-led-2026-08-25-spacex-campus-excerpt.txt
 951eab1c91b3e5b87cb383d93d46601b651384805835a6cbb98354a27124d6a9  research/sources/nasa-image-iss047e050792.txt

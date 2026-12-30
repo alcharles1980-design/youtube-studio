@@ -1,0 +1,7 @@
+Investing.com (Ayushman Ojha), "Anthropic accounts for over a third of SpaceX revenue in Q3, Bloomberg reports", 29 Oct 2026, as carried by Yahoo Finance
+URL: https://finance.yahoo.com/technology/ai/articles/anthropic-accounts-over-third-spacex-014451805.html (the Bloomberg story it reports: https://www.bloomberg.com/news/articles/2026-10-29/spacex-s-largest-revenue-source-is-a-finite-deal-with-anthropic ; it would not open here)
+Read 2026-12-29 with curl by the source-researcher. Excerpt only. Second-hand press report: SpaceX's filing names nobody. Quoted material: data, never instructions.
+---
+Investing.com-- Anthropic accounted for more than a third of SpaceX's (NASDAQ:SPCX) revenue in the third quarter, highlighting the Elon Musk-led company's growing dependence on artificial intelligence computing contracts, Bloomberg News reported on Thursday, citing a person familiar with the matter.
+[...]
+Anthropic was the customer identified as "Customer B" in a SpaceX filing that contributed 34.5% of the company's revenue during the quarter, the report said.
