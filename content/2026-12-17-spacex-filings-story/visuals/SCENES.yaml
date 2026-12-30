@@ -35,7 +35,7 @@ scenes:
       type: figure
       words: $19.6 billion, July to September 2026
       arrives_on: 19.6 billion
-      at_about_s: 3.8
+      at_about_s: 5.0
       place: top right
     credit: 'Photo: NASA, October 2012'
     layout: photo
@@ -78,7 +78,7 @@ scenes:
       type: sum
       words: $19.6bn built, $14.6bn sales
       arrives_on: 14.6 billion
-      at_about_s: 10.0
+      at_about_s: 11.0
       place: lower band, full width
     credit: ILLUSTRATION
     layout: chart
@@ -202,7 +202,7 @@ scenes:
       type: key phrase
       words: Follow the money
       arrives_on: the money
-      at_about_s: 29.4
+      at_about_s: 29.2
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -450,7 +450,7 @@ scenes:
       words: 14 March 2002
       arrives_on: 14 March 2002
       place: bottom left
-      at_about_s: 75.9
+      at_about_s: 76.5
     credit: PAINTED PORTRAIT
     layout: photo
   - file: visuals/backgrounds/v6_p06_01.jpg
@@ -481,7 +481,7 @@ scenes:
       words: '2004: to a US Senate committee'
       arrives_on: US Senate
       place: bottom left
-      at_about_s: 85.3
+      at_about_s: 85.7
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p06_mics.jpg
@@ -879,8 +879,8 @@ scenes:
     text:
       type: label
       words: Finding investors
-      arrives_on: investors
-      at_about_s: 163.2
+      arrives_on: her
+      at_about_s: 161.7
       place: bottom right
       arrow_to_xy:
       - 0.45
@@ -1106,7 +1106,7 @@ scenes:
       words: '28 Sept 2008: in orbit'
       arrives_on: 28 September 2008
       place: bottom right
-      at_about_s: 213.1
+      at_about_s: 213.8
     credit: ILLUSTRATION
     layout: photo
   link_to_next: orbit to the regulator's verdict
@@ -1136,7 +1136,7 @@ scenes:
       type: label
       words: First privately developed and operated liquid-fuelled rocket to orbit
       arrives_on: liquid-fuelled
-      at_about_s: 223.8
+      at_about_s: 225.0
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
@@ -1211,7 +1211,7 @@ scenes:
       type: figure
       words: $1.6 billion, 12 cargo flights
       arrives_on: 1.6 billion
-      at_about_s: 239.3
+      at_about_s: 240.3
       place: bottom left
     credit: 'Photo: NASA, April 2016'
     layout: photo
@@ -1812,8 +1812,8 @@ scenes:
     text:
       type: name
       words: Carriers such as T-Mobile
-      arrives_on: T-Mobile
-      at_about_s: 362.4
+      arrives_on: carriers
+      at_about_s: 361.5
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -1824,7 +1824,7 @@ scenes:
       type: name
       words: 'Starshield: US national security'
       arrives_on: Starshield
-      at_about_s: 365.1
+      at_about_s: 365.8
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -1844,7 +1844,7 @@ scenes:
       type: key phrase
       words: Starlink sales almost tripled
       arrives_on: '11.4'
-      at_about_s: 374.4
+      at_about_s: 375.4
       place: bottom left
     credit: ILLUSTRATION
     layout: chart
@@ -1890,7 +1890,7 @@ scenes:
       type: figure
       words: 'Profit: $4.4 billion'
       arrives_on: 4.4 billion
-      at_about_s: 382.1
+      at_about_s: 383.0
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -2119,7 +2119,7 @@ scenes:
       type: key phrase
       words: 'Our reading, 2025: satellite internet'
       arrives_on: satellite-internet
-      at_about_s: 428.3
+      at_about_s: 429.0
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -2222,7 +2222,7 @@ scenes:
       type: date
       words: '2 February 2026: SpaceX bought xAI'
       arrives_on: 2 February 2026
-      at_about_s: 449.4
+      at_about_s: 450.2
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -2483,7 +2483,7 @@ scenes:
       type: figure
       words: 'Loss on operations: $6.4 billion'
       arrives_on: 6.4 billion
-      at_about_s: 506.0
+      at_about_s: 507.1
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -2650,7 +2650,7 @@ scenes:
       type: figure
       words: 'Share sale: $85.7 billion after costs'
       arrives_on: 85.7 billion
-      at_about_s: 533.5
+      at_about_s: 535.0
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -2661,7 +2661,7 @@ scenes:
       type: sum
       words: About 4.6 years of sales, at the 2025 pace
       arrives_on: 4.6 years
-      at_about_s: 539.3
+      at_about_s: 540.3
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -2696,7 +2696,7 @@ scenes:
       type: label
       words: 'Prospectus: use of proceeds'
       arrives_on: the money was for
-      at_about_s: 545.5
+      at_about_s: 545.3
       place: top right
     credit: ILLUSTRATION
     layout: document
@@ -2756,7 +2756,7 @@ scenes:
       type: date
       words: Eleven days after the sale
       arrives_on: Eleven days
-      at_about_s: 551.1
+      at_about_s: 551.7
       place: bottom right
     credit: ILLUSTRATION
     layout: timeline
@@ -2908,8 +2908,8 @@ scenes:
     text:
       type: label
       words: Most cash, the rest lent to governments
-      arrives_on: governments
-      at_about_s: 576.6
+      arrives_on: most
+      at_about_s: 574.3
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -2964,7 +2964,7 @@ scenes:
       type: figure
       words: 'Q3 2026 sales: about 2.6 times a year earlier'
       arrives_on: 2.6 times
-      at_about_s: 586.7
+      at_about_s: 587.6
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -3219,8 +3219,8 @@ scenes:
     text:
       type: sum
       words: 'Nine months: only Starlink paid its way'
-      arrives_on: Only Starlink
-      at_about_s: 643.6
+      arrives_on: interest
+      at_about_s: 641.8
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -3302,8 +3302,8 @@ scenes:
     text:
       type: label
       words: Rockets and launch sites
-      arrives_on: launch sites
-      at_about_s: 656.9
+      arrives_on: AI
+      at_about_s: 655.4
       place: bottom left
       arrow_to_xy:
       - 0.4
@@ -3337,7 +3337,7 @@ scenes:
       type: figure
       words: $19.6 billion on building, third quarter
       arrives_on: 19.6 billion
-      at_about_s: 661.9
+      at_about_s: 663.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -3540,8 +3540,8 @@ scenes:
     text:
       type: figure
       words: 'AI: about $2.18 built per $1 of sales'
-      arrives_on: 2 dollars
-      at_about_s: 699.4
+      arrives_on: quarter
+      at_about_s: 699.5
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -3635,7 +3635,7 @@ scenes:
       type: figure
       words: 'Sales almost doubled: $27.1 billion'
       arrives_on: 27.1 billion
-      at_about_s: 719.4
+      at_about_s: 720.8
       place: bottom left
     credit: 'Photo: NASA, December 2020'
     layout: chart
@@ -3740,7 +3740,7 @@ scenes:
       type: figure
       words: 'End of 2025: $28.4 billion'
       arrives_on: 28.4 billion
-      at_about_s: 738.1
+      at_about_s: 739.1
       place: top right
     credit: 'Photo: NASA, December 2022'
     layout: photo
@@ -3842,7 +3842,7 @@ scenes:
       type: figure
       words: 26 new-generation Starlink satellites
       arrives_on: '26'
-      at_about_s: 756.4
+      at_about_s: 757.8
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -4080,7 +4080,7 @@ scenes:
       type: figure
       words: 1.7 gigawatts, September 2026
       arrives_on: 1.7 gigawatts
-      at_about_s: 804.0
+      at_about_s: 804.9
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -4160,7 +4160,7 @@ scenes:
       type: figure
       words: 'Texas: first phase over $16.8bn'
       arrives_on: 16.8 billion
-      at_about_s: 829.3
+      at_about_s: 830.4
       place: top right
     credit: ILLUSTRATION
     layout: map
@@ -4182,7 +4182,7 @@ scenes:
       type: quote
       words: 'Musk: "the most epic chip-building effort"'
       arrives_on: the most epic
-      at_about_s: 832.7
+      at_about_s: 832.6
       place: right third
     credit: PAINTED PORTRAIT
     layout: photo
@@ -4293,7 +4293,7 @@ scenes:
       type: key phrase
       words: 'AI: operating profit in Q3'
       arrives_on: operating profit
-      at_about_s: 852.5
+      at_about_s: 859.2
       place: bottom left
     credit: ILLUSTRATION
     layout: sum
@@ -4363,7 +4363,7 @@ scenes:
       type: figure
       words: 'One customer: 34.5 percent of sales'
       arrives_on: 34.5 percent
-      at_about_s: 873.2
+      at_about_s: 874.8
       place: bottom left
     credit: ILLUSTRATION
     layout: chart
@@ -4825,8 +4825,8 @@ scenes:
     text:
       type: label
       words: People paying for Starlink
-      arrives_on: Starlink
-      at_about_s: 967.3
+      arrives_on: came
+      at_about_s: 965.5
       place: bottom right
     credit: 'Photo: NASA, March 2020'
     layout: photo
@@ -5001,7 +5001,7 @@ scenes:
       type: date
       words: '2. 12 June 2027: Musk''s lock-up ends'
       arrives_on: 12 June 2027
-      at_about_s: 995.1
+      at_about_s: 995.7
       place: right third
     credit: PAINTED PORTRAIT
     layout: photo
@@ -5063,8 +5063,8 @@ scenes:
     text:
       type: label
       words: 3. Two purchases of airwaves
-      arrives_on: airwaves
-      at_about_s: 1012.3
+      arrives_on: plans
+      at_about_s: 1010.7
       place: top right
       arrow_to_xy:
       - 0.7

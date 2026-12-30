@@ -6,3 +6,5 @@
 4. **For the next stage:** fact review of the screens and a pictures review (rebuild the pack), then the render. Check chapter times against frames after it.
 5. **Definition of done met:** no: the two reviews are due.
 6. **Suggestion:** NEW: scene_check could fail a picture that is cut before a name its card shows has been spoken.
+
+Correction, 30 Dec 2026: line 2's "265 texts within 0.1 s" was wrong: the retime script matched words inside other words ("26" in "2026") and earlier repeats. 37 `at_about_s` and 8 `arrives_on` now follow the builder's own word matching; the built film is identical. scene_check --words now shows 25 time WARNs (its matching has the same weakness). Nine chart build cues (p17.1, p33.1, p35.2, p36.1, p37.2) name words said outside their picture, left as they are. Screen sha is now ac182feb0e1a, so the screen fact review needs a changed-lines confirmation.
