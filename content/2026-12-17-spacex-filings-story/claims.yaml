@@ -1874,7 +1874,7 @@ claims:
   note: 'The Q3 release and the Q3 10-Q do not name the cloud customers. The counterparty named in a filing is Anthropic (c141, prospectus, May 2026). Saying "Anthropic among them" joins the two filings: true (the Anthropic agreements ramped from May-June 2026 and run to May 2029) but the Q3 documents do not say which agreements were "new" in Q3 - say "renting computing power to other AI companies, such as Anthropic", not "Anthropic drove the growth". 29 Dec 2026: "customers such as the AI firm Anthropic" still holds (c238).'
 - id: c141
   fact: In May 2026 SpaceX (through xAI) signed Cloud Services Agreements with Anthropic PBC giving it compute capacity at COLOSSUS and COLOSSUS II; Anthropic agreed to pay 1.25bn dollars a month through May 2029 (reduced fee during the May-June 2026 ramp); after the first three months either side may end the agreements on 90 days' notice.
-  says: ["the AI firm Anthropic", "Anthropic alone agreed to pay 1.25 billion dollars a month"]
+  says: ["the AI firm Anthropic"]
   used_in: [script]
   value: 1250000000
   unit: USD a month
@@ -1886,7 +1886,8 @@ claims:
   retrieved: '2026-12-18'
   saved: research/sources/spacex-2026-06-12-424b4.txt
   stale_after: '2026-12-29'
-  note: 'Same passage (424B4 lines 1185-1190): "Pursuant to these agreements, the customer has agreed to pay us $1.25 billion per month through May 2029, with capacity ramping in May and June 2026 at a reduced fee. After the initial three-month period, the agreements may be terminated by either party upon 90 days’ notice." Financial statements note (line 19197): "On May 3, 2026, the Company entered into a cloud services agreement with Anthropic PBC". Say it plainly and neutrally, with the notice term beside the money: the 1.25bn a month is not guaranteed to May 2029. Do not multiply it out to a contract total (the filing gives none and either side can end it). Disclosure for the fact-checker: this row was written by an Anthropic model; the wording is the filing''s own. OVERTAKEN, 29 Dec 2026: true as SpaceX''s June 2026 account of the May agreements; not the deal as it stands now. Anthropic''s final prospectus (filed 19 Nov 2026) gives about 3.1bn a month at full capacity (c238) and no way out before January and March 2027 (c240). Speak it only with its May date, never in the present tense. stale_after moved from 2027-01-15 to 2026-12-29 so the upload check stops until the film''s passage changes.'
+  rechecked: '2026-12-29'
+  note: 'Same passage (424B4 lines 1185-1190): "Pursuant to these agreements, the customer has agreed to pay us $1.25 billion per month through May 2029, with capacity ramping in May and June 2026 at a reduced fee. After the initial three-month period, the agreements may be terminated by either party upon 90 days’ notice." Financial statements note (line 19197): "On May 3, 2026, the Company entered into a cloud services agreement with Anthropic PBC". Say it plainly and neutrally, with the notice term beside the money: the 1.25bn a month is not guaranteed to May 2029. Do not multiply it out to a contract total (the filing gives none and either side can end it). Disclosure for the fact-checker: this row was written by an Anthropic model; the wording is the filing''s own. OVERTAKEN, 29 Dec 2026: true as SpaceX''s June 2026 account of the May agreements; not the deal as it stands now. Anthropic''s final prospectus (filed 19 Nov 2026) gives about 3.1bn a month at full capacity (c238) and no way out before January and March 2027 (c240). Speak it only with its May date, never in the present tense. stale_after moved from 2027-01-15 to 2026-12-29 so the upload check stops until the film''s passage changes. Draft 6d (29 Dec 2026): the 1.25bn is no longer spoken; the row stays for the May 2026 terms and the name.'
 - id: c142
   fact: EchoStar spectrum purchase (AWS-4, H-Block and AWS-3 licences for Starlink) - total price about 19.6bn dollars, about 11.1bn of it in SpaceX shares (about 261.8m Class A shares at a fixed 42.40 dollars) and up to 8.5bn by paying off EchoStar debt. Agreed 7 Sep 2025, amended 5 Nov 2025; FCC approved 12 May 2026; licences held in a trust since 22 May 2026.
   says: ["One will be paid for mostly in new SpaceX shares rather than cash"]
@@ -2030,7 +2031,7 @@ claims:
   retrieved: '2026-12-19'
   saved: research/sources/spacex-2026-10-22-10q-q3.txt
   stale_after: '2027-01-15'
-  note: 'The table after "Consolidated revenue from significant customers is as follows:" (saved file lines 585-586, "Concentration of risk"), columns three months 2026, three months 2025, nine months 2026, nine months 2025 (lines 590-591); the Customer B row is line 593 (34.5% and 24.2% for 2026; "*" for both 2025 periods, the footnote on line 595), the segment sentence line 596. "SI" is the AI segment renamed: "the Super Intelligence (“SI”) segment (formerly known as the AI segment)" (Note 1, line 503), hence "of the AI business". Customer A, all three segments, line 592: 16.6% of the quarter, 23.9% a year earlier, 17.3% and 21.6% for the nine months. The filing does NOT name either customer: never name or guess one (N13), and never tie Customer B to a customer named elsewhere (for example in c141). "that quarter" in the script is the third quarter of 2026 (chapter 7, line 72). Replaces 2025''s 20.9% (c23) in the voice; c23 keeps its row, unspoken. stale_after: the 2026 annual report will give a newer figure. Row proposed by the scriptwriter (drafts/claims_proposed_draft3r.yaml); quote re-read against the saved file by the source-researcher, 19 Dec 2026. 29 Dec 2026: still unnamed in SpaceX''s filings and in Anthropic''s prospectus, but Bloomberg reported on 29 Oct 2026, citing one unnamed person, that it is Anthropic (c245, second-hand). "Any name would be a guess" is therefore no longer a safe line; the showrunner decides the wording.'
+  note: 'The table after "Consolidated revenue from significant customers is as follows:" (saved file lines 585-586, "Concentration of risk"), columns three months 2026, three months 2025, nine months 2026, nine months 2025 (lines 590-591); the Customer B row is line 593 (34.5% and 24.2% for 2026; "*" for both 2025 periods, the footnote on line 595), the segment sentence line 596. "SI" is the AI segment renamed: "the Super Intelligence (“SI”) segment (formerly known as the AI segment)" (Note 1, line 503), hence "of the AI business". Customer A, all three segments, line 592: 16.6% of the quarter, 23.9% a year earlier, 17.3% and 21.6% for the nine months. The filing does NOT name either customer: never name or guess one (N13), and never tie Customer B to a customer named elsewhere (for example in c141). "that quarter" in the script is the third quarter of 2026 (chapter 7, line 72). Replaces 2025''s 20.9% (c23) in the voice; c23 keeps its row, unspoken. stale_after: the 2026 annual report will give a newer figure. Row proposed by the scriptwriter (drafts/claims_proposed_draft3r.yaml); quote re-read against the saved file by the source-researcher, 19 Dec 2026. 29 Dec 2026: still unnamed in SpaceX''s filings and in Anthropic''s prospectus, but Bloomberg reported on 29 Oct 2026, citing one unnamed person, that it is Anthropic (c245, second-hand). "Any name would be a guess" is therefore no longer a safe line; the showrunner decides the wording. Draft 6d: the "guess" line is gone; p51 now gives Bloomberg''s report (c245) beside this row.'
 # ---------------------------------------------------------------- 16. Rows for script draft 3v (19 Dec 2026): what "building" and "investments" mean, the pile as a spoken figure (drafts/ch5_6_plan_3v.md, NEW-1 to NEW-5)
 # says is [] until draft 3v is in script.md (a "says" not in the script fails the check); the planned words are in says_planned: move them into says, word for word as the script has them, when 3v lands.
 - id: c153
@@ -2256,9 +2257,10 @@ claims:
   unit: fraction
   as_of: '2026-09-30'
   stale_after: '2026-12-29'
+  rechecked: '2026-12-29'
   says: []
   used_in: [outline]
-  note: 'Arithmetic: 3 x 1,250 / 7,560 = 0.496 ("about half"). The fee as agreed (c141); the filings do not say what Anthropic actually paid in Q3, and the SI segment''s Q3 cloud customers are not named (c140 note). Q3 falls after the May-June ramp at a reduced fee. Do not use, 29 Dec 2026: a July 2026 agreement was added before the quarter ended (c243), so 1.25bn a month may not be the fee for that quarter; no filing gives the amount paid.'
+  note: 'Arithmetic: 3 x 1,250 / 7,560 = 0.496 ("about half"). The fee as agreed (c141); the filings do not say what Anthropic actually paid in Q3, and the SI segment''s Q3 cloud customers are not named (c140 note). Q3 falls after the May-June ramp at a reduced fee. Do not use, 29 Dec 2026: a July 2026 agreement was added before the quarter ended (c243), so 1.25bn a month may not be the fee for that quarter; no filing gives the amount paid. Read again 29 Dec 2026; still unspoken.'
 - id: c169
   fact: OURS - Starlink (Connectivity) operating income Q3 2026 2,367m against Q3 2025 1,190m (c56 quote) = about 2.0 times.
   kind: own
@@ -2306,10 +2308,10 @@ claims:
   unit: USD
   as_of: '2026-09-30'
   stale_after: '2026-12-29'
-  says: ["Over a full year, that would be about 15 billion, though after the first three months, either side may walk away"]
-  used_in:
-  - script
-  note: 'Arithmetic: 1.25bn x 12 = 15bn a year, the agreed fee, said as conditional ("if it ran its full course"); either side may end it after the first three months on 90 days'' notice (c141). Not a contract total; Anthropic is never tied to the unnamed Customer B (c152). OVERTAKEN, 29 Dec 2026: a year at the May 2026 fee only. At the fee now agreed the sum is c241 (about 37bn), and "after the first three months, either side may walk away" no longer describes the agreements (c240).'
+  rechecked: '2026-12-29'
+  says: []
+  used_in: [outline]
+  note: 'Arithmetic: 1.25bn x 12 = 15bn a year, the agreed fee, said as conditional ("if it ran its full course"); either side may end it after the first three months on 90 days'' notice (c141). Not a contract total; Anthropic is never tied to the unnamed Customer B (c152). OVERTAKEN, 29 Dec 2026: a year at the May 2026 fee only. At the fee now agreed the sum is c241 (about 37bn), and "after the first three months, either side may walk away" no longer describes the agreements (c240). Draft 6d (29 Dec 2026): no longer spoken.'
 - id: c175
   fact: Musk is also Chief Executive Officer of Tesla (since Oct 2008); Tesla makes electric vehicles and energy storage (424B4).
   source: 'SpaceX 424B4, 11 Jun 2026: Management (Directors and Executive Officers) and Certain Relationships (Transactions with Tesla)'
@@ -3074,8 +3076,8 @@ claims:
 # Disclosure: written by Claude, made by Anthropic, which is the other party to these agreements. A fact-checker should re-read the saved passages.
 - id: c238
   fact: 'Under several agreements signed and amended between May and October 2026, Anthropic agreed to pay SpaceX''s AI unit (SpaceX.AI LLC, formerly X.AI LLC) about 3.1bn dollars a month in total once all the capacity is delivered, which Anthropic expected in December 2026; fees differ while capacity ramps up.'
-  says: []
-  used_in: [outline]
+  says: ["By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered"]
+  used_in: [script]
   value: 3100000000
   unit: USD a month
   as_of: '2026-11-18'
@@ -3086,7 +3088,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4-spacex-excerpt.txt
   stale_after: '2027-01-29'
-  note: 'Same passage: "with different fees during capacity ramping periods". The filing does not say how much is delivered or paid now, and no filing found by 29 Dec 2026 confirms full delivery: say "at full capacity" or "once all the capacity is delivered", never "pays 3.1bn a month". The first public filing with these terms is the S-1 of 26 Oct 2026. SpaceX''s filings since June name neither Anthropic nor this fee. Overtakes c141.'
+  note: 'Same passage: "with different fees during capacity ramping periods". The filing does not say how much is delivered or paid now, and no filing found by 29 Dec 2026 confirms full delivery: say "at full capacity" or "once all the capacity is delivered", never "pays 3.1bn a month". The first public filing with these terms is the S-1 of 26 Oct 2026. SpaceX''s filings since June name neither Anthropic nor this fee. Overtakes c141. Spoken in draft 6d, p39. The figure is the total over several agreements; the spoken line does not say "in total", and its sense is the filing''s. "computing power" is our plain word for "capacity".'
 - id: c239
   fact: 'The most Anthropic agreed to spend under those agreements is 120.5bn dollars, over terms that run into 2029.'
   says: []
@@ -3104,8 +3106,8 @@ claims:
   note: '"Up to": either side can end each agreement (c240), so it is a ceiling, not a sum owed.'
 - id: c240
   fact: 'The agreements cannot be cancelled during first periods that end in January 2027 and March 2027; after that, either side may cancel each one on 90 days'' written notice. Date row, no value.'
-  says: []
-  used_in: [outline]
+  says: ["From early 2027, either side may cancel on 90 days' notice"]
+  used_in: [script]
   as_of: '2026-11-18'
   source: 'Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 180, Infrastructure Service Arrangements'
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
@@ -3114,7 +3116,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4-spacex-excerpt.txt
   stale_after: '2027-01-29'
-  note: 'On 29 Dec 2026 neither first period had ended. The filing does not say which agreement ends in which month, nor whether notice may be given before a first period ends: say "from early 2027". It replaces the three-month term in c141.'
+  note: 'On 29 Dec 2026 neither first period had ended. The filing does not say which agreement ends in which month, nor whether notice may be given before a first period ends: say "from early 2027". It replaces the three-month term in c141. Spoken in draft 6d, p39: "early 2027" covers both months.'
 - id: c241
   fact: 'OURS - 3.1bn dollars a month (c238) x 12 = 37.2bn a year, once all the capacity is delivered and if the agreements run.'
   says: []
@@ -3169,8 +3171,8 @@ claims:
   note: 'Saved file line 1539. The 10-Q never names Anthropic. No SpaceX 8-K from June to 29 Dec 2026 is about these agreements (EDGAR list read 29 Dec 2026; the newest is 7 Dec 2026).'
 - id: c245
   fact: 'PRESS REPORT, not a filing: on 29 October 2026 Bloomberg, citing a person familiar with the matter, reported that SpaceX''s unnamed Customer B (c152) is Anthropic.'
-  says: []
-  used_in: [outline]
+  says: ["In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic"]
+  used_in: [script]
   as_of: '2026-10-29'
   source: 'Investing.com, "Anthropic accounts for over a third of SpaceX revenue in Q3, Bloomberg reports", 29 Oct 2026 (carried by Yahoo Finance)'
   url: https://finance.yahoo.com/technology/ai/articles/anthropic-accounts-over-third-spacex-014451805.html
@@ -3179,4 +3181,4 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/investing-2026-10-29-customer-b-report-excerpt.txt
   stale_after: '2027-01-15'
-  note: 'Second-hand: Bloomberg''s page would not open here; read in Investing.com''s report of it. The Next Web''s report of the same day adds that Anthropic declined to comment and SpaceX did not respond. Neither company''s filings make the link. Never state it as fact; if spoken, say who reported it and on what basis.'
+  note: 'The Next Web''s report of the same day adds that Anthropic declined to comment and SpaceX did not respond. Neither company''s filings make the link. Never state it as fact; if spoken, say who reported it and on what basis. Spoken in draft 6d, p51, as a report with its thin source said aloud. THIN: one unnamed person; no document. READ SECOND-HAND in Investing.com and The Next Web (both 29 Oct 2026, both saved); a second try at Bloomberg''s page on 29 Dec 2026 met a robot check, and copies listed on Bloomberg Law and Bloomberg Government were not opened. No other outlet''s own reporting was found: those read all repeat Bloomberg.'

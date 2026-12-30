@@ -5,3 +5,9 @@ Read 2026-12-29 with curl by the source-researcher. Excerpt only. Second-hand pr
 Investing.com-- Anthropic accounted for more than a third of SpaceX's (NASDAQ:SPCX) revenue in the third quarter, highlighting the Elon Musk-led company's growing dependence on artificial intelligence computing contracts, Bloomberg News reported on Thursday, citing a person familiar with the matter.
 [...]
 Anthropic was the customer identified as "Customer B" in a SpaceX filing that contributed 34.5% of the company's revenue during the quarter, the report said.
+
+--- Second report of the same Bloomberg story: The Next Web (Ana-Maria Stanciuc), "Anthropic is SpaceX's biggest customer, bringing in a third of revenue", 29 Oct 2026
+URL: https://thenextweb.com/news/anthropic-spacex-largest-customer-customer-b (read 2026-12-29 with curl)
+Anthropic is SpaceX’s largest customer, accounting for more than a third of its revenue in the third quarter, Bloomberg reported on Thursday, citing a person familiar with the matter.
+[...]
+Anthropic declined to comment, and SpaceX did not respond, Bloomberg said.
