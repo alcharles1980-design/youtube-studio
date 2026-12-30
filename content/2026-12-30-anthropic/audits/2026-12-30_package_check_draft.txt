@@ -1,0 +1,22 @@
+package_check.py, draft package, 30 Dec 2026
+PASS  title 38 characters (about 60 show in desktop search)
+PASS  thumbnail A: 1280x720, 1137 KB (needs 1280x720, under 2 MB)
+PASS  thumbnail A "AMODEI: WHO KEEPS IT?" shown with title "Where Does Anthropic's $17 Billion Go?": no repeat beyond the name, 2-4 words
+PASS  thumbnail B: 1280x720, 1188 KB (needs 1280x720, under 2 MB)
+PASS  thumbnail B "AMODEI: CAN CLAUDE PAY?" shown with title b "Anthropic's $900 Billion Bet, Explained": no repeat beyond the name, 2-4 words
+WARN  pair_1 read as one line: "AMODEI: WHO KEEPS IT?" + "Where Does Anthropic's $17 Billion Go?". The money figure of the title is not in the other half: would a viewer take it for the amount of what the other half names?
+WARN  pair_2 read as one line: "AMODEI: CAN CLAUDE PAY?" + "Anthropic's $900 Billion Bet, Explained". The money figure of the title is not in the other half: would a viewer take it for the amount of what the other half names?
+PASS  title B score 100/100
+PASS  title score 100/100 (title.py; aim 85+)
+PASS  description opening: 288 characters before "...more"
+PASS  description has "Not investment advice"
+PASS  description has "synthetic voice"
+PASS  photo credits: the description names the credits of the 7 photographs the film shows
+PASS  search "how does anthropic make money": 4/4 key words in the title or first two lines
+PASS  search "anthropic ipo explained": 2/2 key words in the title or first two lines
+PASS  search "anthropic explained": 2/2 key words in the title or first two lines
+PASS  hashtags: 3 (#DarioAmodei #Anthropic #Business); rule: exactly 3, on the last line
+PASS  tags: 13, 223 characters (rule: 8-15, under 500)
+FAIL  chapters: 0, first -, ascending and 10 s+ apart
+
+1 FAIL, 2 WARN

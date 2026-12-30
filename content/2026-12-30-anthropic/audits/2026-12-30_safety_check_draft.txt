@@ -1,0 +1,23 @@
+safety_check.py, draft package, 30 Dec 2026
+PASS  no advice wording in the narration or the package
+PASS  the narrator speaks as the channel, never as a human expert ("I am an analyst", "in my experience")
+PASS  the narration ends with the education-only, not-investment-advice line
+PASS  description has "not investment advice"
+PASS  description has "synthetic voice"
+PASS  description says the pictures are made with AI tools (YouTube shows labels for non-realistic AI content in the description)
+PASS  the script carries the channel's own analysis ("our arithmetic", "in our view")
+PASS  brief.md says what this video adds that others do not ("Original angle")
+WARN  ACCUSATION-WEAK: a softer legal or trouble word (resigned, settled, fired, bankrupt ...): read it against the record: ""There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.""
+WARN  ACCUSATION-WEAK: a softer legal or trouble word (resigned, settled, fired, bankrupt ...): read it against the record: "That included 1.5 billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of "
+WARN  ACCUSATION-WEAK: a softer legal or trouble word (resigned, settled, fired, bankrupt ...): read it against the record: "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported."
+WARN  4 sentence(s) carry accusation-type words (investigation, lawsuit, violation, resigned, fined ...): each is checked below against the ledger; the compliance review reads every one (RULES R5, POLICY)
+FAIL  ACCUSATION-NOT-SENSITIVE: "The company disputes any wrongdoing." rests on c155; no row says `sensitive: true`, so the re-check dates and the compliance list never see it
+FAIL  ACCUSATION-NO-ATTRIBUTION: "The company disputes any wrongdoing." says it in the channel's own voice, with no "the filing says" / "NVIDIA's report says" in the sentence or its chapter
+FAIL  ACCUSATION-NOT-SENSITIVE: "Amodei was under oath, on 25 July 2023, when a senator asked him about Google." rests on c13; no row says `sensitive: true`, so the re-check dates and the compliance list never see it
+FAIL  ACCUSATION-NOT-SENSITIVE: "He was later convicted of fraud and sentenced to 25 years in prison." rests on c198, c199; no row says `sensitive: true`, so the re-check dates and the compliance list never see it
+FAIL  ACCUSATION-NOT-SENSITIVE: "Some of its own subscribers are suing it, as are music publishers, Reddit and four US states." rests on c157, c159, c163; no row says `sensitive: true`, so the re-check dates and the compliance list never see it
+WARN  political words in the narration (conservative): both sides stated fairly (RULES R5); politics is one of YouTube's sensitive topics
+PASS  metadata.json made_for_kids is false
+WARN  captions.srt missing: run python3 pipeline/publish/publish_prep.py content/<folder> (after the voice step)
+
+5 FAIL, 6 WARN  (answer every WARN in status.md; then the fresh-agent compliance review)

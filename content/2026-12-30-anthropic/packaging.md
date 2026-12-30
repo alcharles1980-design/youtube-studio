@@ -1,6 +1,6 @@
 # Packaging worksheet: Where Does Anthropic's $17 Billion Go?   (process: channel/PACKAGING.md)
 
-Gate 1 part filled 30 Dec 2026 (scout). Images, description, tags, hashtags and chapters are gate 11.
+Gate 1 part filled 30 Dec 2026 (scout). Gate 11 drafts made the same day, before the film (packager): thumbnails, description, tags, hashtags, chapter names, pinned comment.
 **Albert, 29 Dec 2026 21:19 ET:** "Yes for Anthropic", to title A, title B, the angle and a painted portrait of Dario Amodei. The thumbnail words below are NOT approved by him.
 **Albert, 30 Dec 2026 03:28 ET:** "Remove it": the line saying the video is made with an AI from the company it covers is left out of the film and the description.
 
@@ -51,22 +51,24 @@ The three searches to win (our picks, no keyword volume bought): 1. how does ant
 
 Dropped from 29 Dec: "BOLD BUT SANE?" (beside his name it can read as asking whether he is sane, and the phrase is from a letter signed by seven) and "WHO GETS PAID?" (The Money Timeline's phrase).
 
-| | Words | Shown with | Hero / scene | Face | File |
-|---|---|---|---|---|---|
-| A (layout 6) | AMODEI: / WHO KEEPS IT? | title A | painted portrait of Dario Amodei, head and shoulders, plainly a painting; a dollar on a shop counter | Analyst, puzzled | thumbnail/thumbnail.png |
-| B (drawn scene) | AMODEI: / CAN CLAUDE PAY? | title B | the same painted Amodei beside (not holding) a very long till receipt running out of frame | Analyst small in a corner | thumbnail/thumbnail-b.png |
+| | Words | Shown with | Picture (both already in the film) | File |
+|---|---|---|---|---|
+| A | AMODEI: / WHO KEEPS IT? | title A | painted Dario Amodei an_p03_04, beside an open till of gold an_p00_04 | thumbnail/thumbnail.png |
+| B | AMODEI: / CAN CLAUDE PAY? | title B | painted Dario Amodei an_p18_02, eyes lowered; a long blank receipt down a staircase an_p28_02 | thumbnail/thumbnail-b.png |
 
-Both: no company or Claude logo, no dollar figure in the picture, no photo.
-- B scene prompt used: (gate 11)
-- Checked at phone size (320 px): [ ] words readable [ ] hero recognisable [ ] nothing under the timestamp [ ] no fake lettering
+Drafts made 30 Dec 2026 (packager), $0, no new picture. No logo of anyone's, no dollar figure in the picture, no photo of a person; he touches neither the gold nor the receipt.
+- **True to the film:** A: "who ends up with it?" (hook) is answered in the payoff, the companies that own the computers. B: whether the customers will keep paying is chapters 4 to 6, and the payoff says it is still unknown.
+- **Look:** the painted style of the SpaceX pair Albert approved on 29 Dec 2026, not layout 6 with the cartoon Analyst (PACKAGING section 2, STYLE.md): his later words won there, and we follow the same reading here.
+- **Doubt on A:** his face beside gold and "who keeps it?" can read as "he keeps it". Alternative words, not made: A "AMODEI: FOLLOW THE MONEY", B "AMODEI: RUINOUS IF WRONG?" ("ruinous" is his own word, c29). Both lint 100 with their titles.
+- Checked at 168 and 180 px high: [x] words readable [x] face clear [x] nothing that matters under the timestamp [x] no lettering in the pictures
 
 ## 4. Description, tags, hashtags, chapters
-- First two lines (carry the three searches): (gate 11)
+- Description draft: metadata.json and UPLOAD.md. First two lines carry the three searches.
 - Fixed lines: "Educational only. Not investment advice." and the standard synthetic-voice and AI-illustration line. No line about which AI or company made the video (Albert, 30 Dec 2026 03:28 ET: "Remove it"), and nothing claiming or suggesting independence from Anthropic.
-- Tags (8-15): (gate 11)
-- Hashtags (exactly 3): (gate 11)
-- Chapters: from WORK/chapters.json
-- Pinned comment: (gate 11)
+- Tags: 13, in metadata.json
+- Hashtags: #DarioAmodei #Anthropic #Business
+- Chapters: eight names proposed (metadata.json `chapters_planned`); times wait for the film
+- Pinned comment: If you had been the senator in that room in July 2023, what would you have asked Dario Amodei next?
 
 ## 5. A/B test log
 | Started | Test | Options | Ended | Result | Watch-time shares |
