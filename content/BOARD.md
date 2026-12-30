@@ -8,7 +8,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
 | [How SpaceX Makes Money in 2026](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status be... | HELD by a STOP: nobody works on it | 73 / 42 / 5 |
-| [Where Does Anthropic's $17 Billion Go?](2026-12-30-anthropic/) | 0. Start | Branch `video/anthropic` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session star... | showrunner | 10 / 148 / 1 |
+| [Where Does Anthropic's $17 Billion Go?](2026-12-30-anthropic/) | 2. Story outline (gate 1b) | outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending) | story-editor | 12 / 146 / 1 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -102,6 +102,9 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]
 - Which topic starts next? The launch order says #16: How Bernie Madoff Stole $65 Billion, Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
+
+## Ticked from your topic messages (tell us if one is not yours)
+- 2026-12-30-anthropic: "Albert said yes to the topic, title A and the angle" ticked 29 Dec 2026 from your topic message "Yes for Anthropic" (chat, 29 Dec 2026 21:19 ET, item 2, answering the topic, the angle and titles A and B; he first named Anthropic at 19:03 ET)
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
