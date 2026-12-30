@@ -28,6 +28,10 @@ EXTRA = {
     'In that same Seattle talk of 2015': {'also': ('geekwire-2015-01-musk-seattle-transcript-excerpt.txt', 'when we\u2019re doing regular flights to Mars, that might be a good time to go public. But not before then')},
     'All the while, the pile was shrinking': {'rows': ['c82']},
     'Then, in December 2026, SpaceX launched a Starship': {'also': ('spacepolicyonline-2026-12-22-flight16-excerpt.txt', 'it was caught by the Mechazilla arms')},
+    'By November 2026, Anthropic had agreed it would pay': {'rows': ['c238']},
+    'From early 2027, either side may cancel': {'rows': ['c240']},
+    'In October 2026, Bloomberg, citing one anonymous source': {'rows': ['c245']},
+    'Will SpaceX itself name that one customer?': {'rows': ['c152']},
     'On our reading of the figures, that new money': {'note': "our reading of c38 (share sale proceeds), c45 (bonds), c122 (building less the business's own cash, = {c122}) and c82 (the pile's fall, = {c82}); no filing traces the cash"},
 }
 byid = {r['id']: r for r in rows}

@@ -1,0 +1,87 @@
+Scriptwriter checks, draft 6d, 29 Dec 2026
+== paragraph and sentence diff against 6c
+62 62
+39 note changed True spoken changed True
+51 note changed True spoken changed True
+56 note changed True spoken changed True
+193 194 2794 2804
+---  1
++++  1
+@@ -109,2 +109,2 @@ 4
+-Anthropic alone agreed to pay 1.25 billion dollars a month. 10
+-Over a full year, that would be about 15 billion, though after the first three months, either side may walk away. 21
++By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered. 22
++From early 2027, either side may cancel on 90 days' notice. 11
+@@ -161 +161,2 @@ 4
+-The filing doesn't name it, so any name would be a guess. 12
++The filing doesn't name it. 5
++In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic. 13
+@@ -175 +176 @@ 4
+-Who is that one customer? 5
++Will SpaceX itself name that one customer? 7
+== precheck, real folder
+PRECHECK 2026-12-17-spacex-filings-story, stage script
+  PASS  ai_tells          KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+  PASS  fix_quotes        FIX-QUOTES: PASS: 5 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+  FAIL  contract script   8 FAIL: CLAIMS: c141 says "Anthropic alone agreed to pay 1.25 billion dollars a month" but no spoken paragraph of the script doe || CLAIMS: c174 says   (30 s)
+  PASS  quote_ground      QUOTE-GROUND: 0 FAIL, 5 WARN  (26 s)
+  PASS  xbrl_match        XBRL-MATCH: 0 FAIL, 0 WARN
+  PASS  evidence_check    EVIDENCE-CHECK: 0 FAIL, 0 WARN
+FAIL: 1 FAIL of 6 checks in 31 s
+== contract_check FAIL lines, real folder
+FAIL  CLAIMS: c141 says "Anthropic alone agreed to pay 1.25 billion dollars a month" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c174 says "Over a full year, that would be about 15 billion, though after the first three months, either side may walk away" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: "2026" has no row in the ledger: "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as"
+FAIL  CLAIMS: "3.1 billion" has no row in the ledger: "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as"
+FAIL  CLAIMS: "2027" has no row in the ledger: "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as"
+FAIL  CLAIMS: "90" has no row in the ledger: "SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as"
+FAIL  CLAIMS: "2026" has no row in the ledger: "The filings also set out what could go wrong. A single customer of the AI business accounted for 34.5 percent "
+FAIL  CLAIMS: 100 of 105 spoken numbers are in the ledger (scope: all); 245 rows, 185 on primary sources
+8 FAIL, 19 WARN  (stage: script)
+== contract_check on a copy with drafts/says_proposed_draft6d.yaml applied: 0 FAIL, 19 WARN; 105 of 105 spoken numbers in the ledger
+== note_screen FAIL lines
+FAIL  NOTE-SCREEN: p25 (Chapter 3: The dish pays): 3x is on screen ("Starlink: almost 3x") but is in neither the note nor the spoken words
+FAIL  NOTE-SCREEN: p33 (Chapter 4: A third business,): 25 is on screen ("SpaceX sales: about +34% a year, 2023-25") but is in neither the note nor the spoken words
+FAIL  NOTE-SCREEN: p39 (Chapter 5: The third quarter): $1.25bn is on screen ("Anthropic agreed to pay $1.25bn monthly") but is in neither the note nor the spoken words
+FAIL  NOTE-SCREEN: p39 (Chapter 5: The third quarter): $15bn is on screen ("If it runs: $15bn a year") but is in neither the note nor the spoken words
+NOTE-SCREEN: 4 FAIL, 109 WARN (58 body paragraphs read)
+== ai_tells exit 0; say.py --check exit 0
+== fact_diff
+# Fact diff: /tmp/o.md -> content/2026-12-17-spacex-filings-story/script.md
+
+3 fact mentions gone, 14 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `1.25 billion`: Anthropic alone agreed to pay 1.25 billion dollars a month.
+- **number** `15 billion`: Over a full year, that would be about 15 billion, though after the first three months, either side may walk away.
+- **absolute** `first`: Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.
+
+## New (in the new version, not the old)
+- **number** `2026` x2: In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.
+- **number** `2027`: From early 2027, either side may cancel on 90 days' notice.
+- **number** `3.1 billion`: By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered.
+- **number** `90`: From early 2027, either side may cancel on 90 days' notice.
+- **date** `November 2026`: By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered.
+- **date** `October 2026`: In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic.
+- **name** `Anthropic` x2: It had started renting out its computing power, to customers such as the AI firm Anthropic.
+- **name** `Bloomberg`: In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic.
+- **name** `November`: By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered.
+- **name** `October`: In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic.
+- **name** `Will SpaceX`: Will SpaceX itself name that one customer?
+- **absolute** `all`: So who has paid for SpaceX at each step since its first days, and what is it building with all that money?
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "Anthropic alone agreed to pay 1.25 billion dollars a month." <- c141 (Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, ac: "in May 2026, we entered into Clo
+- added:   - "By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered." <- c238 (Anthropic, PBC, final prospectus (Form 424B4), dated 18
+- added:   - "From early 2027, either side may cancel on 90 days' notice." <- c240 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "periods ending in January 2027 a
+- added:   - "In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic." <- c245 (Investing.com, "Anthropic accounts for over a third of SpaceX revenue in Q3, Bloomberg rep: "Ant
+- removed:   - "Over a full year, that would be about 15 billion, though after the first three months, either side may walk away." <- c174 (ours: c141 * 12, = 15000000000)
+- removed:   - "The filing doesn't name it, so any name would be a guess." <- c152 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-2: "Customer B 34.5 % * 24.2 % * _____
+Traceback (most recent call last):
+  File "/home/claude/youtube-studio-spacex-v7/pipeline/qa/fact_diff.py", line 229, in <module>
+    sys.exit(main(a[0], a[1], scr))
+             ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/claude/youtube-studio-spacex-v7/pipeline/qa/fact_diff.py", line 193, in main
+    print('\n'.join(rep))
+    ~~~~~^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

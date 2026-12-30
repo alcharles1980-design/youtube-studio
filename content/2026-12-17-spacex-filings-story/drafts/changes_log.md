@@ -1,5 +1,12 @@
 # Changes log for script.md (moved out of the script by draft 3y, PILOT_LESSONS 96: a fresh reviewer must not see earlier scores)
 
+Draft 6d (29 Dec 2026): draft 6c with the Anthropic terms and the reported name of the unnamed customer brought up to date (handoff 82). Spoken changes in p39, p51 and p56 only.
+- "By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered." (c238) <- Anthropic 424B4, 18 Nov 2026 (research/sources/anthropic-2026-11-19-424b4-spacex-excerpt.txt): "consisting of approximately $3.1 billion in the aggregate per month once all capacity has been delivered, which we expect in December 2026"
+- "From early 2027, either side may cancel on 90 days' notice." (c240) <- the same page (research/sources/anthropic-2026-11-19-424b4-spacex-excerpt.txt): "Following initial non-cancelable periods ending in January 2027 and March 2027 under the respective agreements, each agreement may be cancelled by either party upon 90 days’ advance written notice"
+- "The filing doesn't name it." (c152) <- SpaceX 10-Q Q3 2026 (research/sources/spacex-2026-10-22-10q-q3.txt): "Revenue from Customer A relates to all three segments and revenue from Customer B relates to the SI segment"
+- "In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic." (c245, new; a report, read second-hand) <- Investing.com, 29 Oct 2026 (research/sources/investing-2026-10-29-customer-b-report-excerpt.txt): "Bloomberg News reported on Thursday, citing a person familiar with the matter"
+- "Will SpaceX itself name that one customer?" (c152) <- SpaceX 10-Q Q3 2026 (research/sources/spacex-2026-10-22-10q-q3.txt): "Revenue from Customer A relates to all three segments and revenue from Customer B relates to the SI segment"
+
 Draft 6c (29 Dec 2026): draft 6b with the points of its fact review (audits/2026-12-28_fact_review_draft6b.md). Spoken changes in p14, p26 and p35 only.
 - "Another failure, he told the American network CBS in 2014, "would have been absolutely game over"." (c207) <- (research/sources/cbs-2014-03-30-60minutes-musk-excerpt.txt): "A fourth failure would have been absolutely game over."
 - "The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX." (c216, c29) <- (research/sources/geekwire-2015-01-musk-seattle-transcript-excerpt.txt): "This is intended to generate a significant amount of revenue, and help fund a city on Mars."

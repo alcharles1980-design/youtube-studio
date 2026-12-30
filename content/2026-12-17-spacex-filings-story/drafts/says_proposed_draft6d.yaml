@@ -1,0 +1,10 @@
+# Proposed "says" for claims.yaml, script draft 6d (29 Dec 2026), from the scriptwriter. NOT applied: the source-researcher applies them (drafts/apply_says.py).
+# Each list REPLACES the row's says. An empty list = no longer spoken: set used_in back to [outline] (apply_says.py writes [script]; correct c174 by hand).
+# c152 keeps its two lists as they are ("The filing doesn't name it" is still spoken).
+# c241 (37bn a year, ours) and c239 (120.5bn) stay unspoken: used_in [outline].
+says:
+  c141: ["the AI firm Anthropic"]
+  c174: []
+  c238: ["By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered"]
+  c240: ["From early 2027, either side may cancel on 90 days' notice"]
+  c245: ["In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic"]
