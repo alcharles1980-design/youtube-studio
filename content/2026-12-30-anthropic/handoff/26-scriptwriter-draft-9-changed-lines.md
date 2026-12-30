@@ -25,7 +25,7 @@ The next sentence is unchanged. "Companies that Anthropic pays" rests on those t
 
 | Line | Label | Covered by |
 |---|---|---|
-| 19, 63 | two cloud companies; its two main computer suppliers | c216, unnamed in the letter |
+| 19, 62 | two cloud companies; its two main computer suppliers | c216, unnamed in the letter |
 | 26 | investors led by Sam Bankman-Fried | c11 |
 | 32 | Google and Microsoft also sell Claude and bill the customer | c57, c212 |
 | 35 | investors, customers, distribution partners, competitors: Amazon, Google, Microsoft | c136; "waiting to be paid": c87, c88, c89 |
@@ -33,9 +33,9 @@ The next sentence is unchanged. "Companies that Anthropic pays" rests on those t
 | 49 | **seven suppliers and partners** | **not covered for all: fixed** |
 | 49 | investors such as Amazon held notes | rows name Amazon only. The prospectus shows Google's last notes converted in January 2026, inside the nine months, so the plural holds. Kept: "Amazon held notes" alone would put the whole loss on Amazon. Quote added to Sources |
 | 59 | five biggest customers; many of the top ones | c52, c53 |
-| 61 | subscribers, music publishers, Reddit, four states; all disputed | c157, c158, c159, c163; c221, c322, c323 |
-| 63 | Anthropic and six of its suppliers | Scherer's own label. He names the six in the saved page, but c220's quote starts later. Quote added to Sources |
-| 64 | Amazon and Google | c153 |
+| 60 | subscribers, music publishers, Reddit, four states; all disputed | c157, c158, c159, c163; c221, c322, c323 |
+| 62 | Anthropic and six of its suppliers | Scherer's own label. He names the six in the saved page, but c220's quote starts later. Quote added to Sources |
+| 63 | Amazon and Google | c153 |
 | 67, 69 | the companies that own the computers; the biggest of them | our reading, c81; c320 |
 
 5. **Definition of done met:** yes, except the ledger.
