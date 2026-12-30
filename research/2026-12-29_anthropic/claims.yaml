@@ -3024,7 +3024,7 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
 - id: c210
-  fact: A year earlier such leases were 50.2 billion dollars.
+  fact: Nine months earlier, at the end of 2025, such leases were 50.2 billion dollars.
   says: []
   used_in:
   - outline
@@ -3367,7 +3367,7 @@ claims:
   quote: compute and infrastructure costs associated with providing free access to the Company’s intelligence service
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
-  note: So they are in neither of the two lines above. Amount NOT given.
+  note: So they are in neither of the two lines above. The PROSPECTUS gives no amount; the company told the SEC about 1 percent of all computer costs in 2025 (section 13).
 - id: c235
   fact: 'Money raised from investors, nine months of 2026: 110.735 billion dollars.'
   says: []
@@ -3678,7 +3678,7 @@ claims:
   kind: own
   calc: 100 - c230 / c71 * 100
   stale_after: '2027-01-20'
-  note: 'Includes computers for free users (c234), amount not given: do NOT say all of it was research.'
+  note: 'Includes computers for free users (c234): about 1 percent in 2025, no figure for 2026 (section 13). Do NOT say all of it was research.'
 - id: c257
   fact: 'Last quarter''s sales times four: about 67.8 billion dollars a year.'
   says: []
@@ -3828,3 +3828,97 @@ claims:
   quote: We have historically operated in a compute-constrained environment in which demand for compute has exceeded the supply available to us.
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
+# ---------------------------------------------------------------- 13. Added 30 Dec 2026 for outline version 4: computers for free users (ids continue, none moved)
+- id: c269
+  fact: 'Selling and marketing by function, nine months of 2026: 6.619 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 6619000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-41
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Sales and marketing (3) | 76 | 163 | 911 | 530 | 6,619
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: 'Wider than the 5.529bn "sales, marketing, and partnerships" line: it also holds staff and free users'' computers.'
+- id: c270
+  fact: 'What is in that line: partner fees, marketing, staff, computers for free users, overhead.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-41
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Sales and marketing expenses primarily consist of channel partner costs, marketing and advertising, personnel-related costs, compute and infrastructure costs associated with providing free access to the Company’s intelligence service, and allocated overhead costs.
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+- id: c271
+  fact: 'General costs: no computers are listed there.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-41
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: General and administrative expenses primarily consist of the Company’s donation matching obligation, personnel-related costs, facility costs, allocated overhead costs, legal fees, and non-income-based taxes.
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: '"Primarily consist" and "allocated overhead" do not PROMISE that there are none.'
+- id: c272
+  fact: Free users took about 1 percent of all computer costs in 2025, the company told the SEC.
+  says: []
+  used_in:
+  - outline
+  value: 1
+  unit: percent
+  as_of: '2025-12-31'
+  source: Anthropic, PBC, response letter to SEC staff (DRSLTR), 10 Jul 2026, accession 0001628279-26-000862
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000862/filename1.htm
+  kind: primary
+  quote: the compute and infrastructure cost of serving free users was approximately 1% of the Company's total compute and infrastructure cost for the year ended December 31, 2025
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-07-10-letter-to-sec-excerpt.txt
+  note: 'THE ANSWER to the gap, for 2025. No figure for 2026 was found in the prospectus or the later letters: say "in 2025". Unaudited, the company''s own statement.'
+- id: c273
+  fact: The SEC suggested printing the split of computer costs; the company declined.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-07-10'
+  source: Anthropic, PBC, response letter to SEC staff (DRSLTR), 10 Jul 2026, accession 0001628279-26-000862
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000862/filename1.htm
+  kind: primary
+  quote: separately disclosing the amount of compute by workload would not enhance that understanding
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-07-10-letter-to-sec-excerpt.txt
+  note: 'Its reason: one shared pool of computers, used where needed. Give the reason with the fact.'
+- id: c274
+  fact: 'Computers for free users, nine months of 2026: at most about 1.8 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 1819000000
+  unit: USD (at most)
+  as_of: '2026-09-30'
+  kind: own
+  calc: c269 - c76
+  stale_after: '2027-01-20'
+  note: 'A true upper limit up to rounding: c76 is only the RISE in fees, so the fees were at least that. Rounding (4.75bn) could lift it to about 1.87bn. The rest is also staff and marketing, so the real figure is much lower.'
+- id: c275
+  fact: At least about 65 of every 100 computer dollars went on building models, research and its own use.
+  says: []
+  used_in:
+  - outline
+  value: 64.7
+  unit: percent (at least)
+  as_of: '2026-09-30'
+  kind: own
+  calc: (c71 - c230 - c274) / c71 * 100
+  stale_after: '2027-01-20'
+  note: 'PASSES, with ONE ASSUMPTION to state on screen: no computers sit in general costs or overhead (the filing lists none, but does not rule it out). Rounding of the fee rise could make it 64.5. OUR SUM: the company declined to print a split (c273). If free users were still about 1 percent, it would be near 73: do not say that, 2026 is not given.'
