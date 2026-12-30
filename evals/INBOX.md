@@ -540,3 +540,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i683 | 2026-12-30 | retro 50245a87e45d (gotcha) | render-engineer | Two finished changes can break each other only once joined: review the join, not only the parts | NEW | near i661 | open | 2027-01-06 |
 | i686 | 2026-12-30 | retro 4919c5331b95 (gotcha) | render-engineer | document.fonts.ready does not mean the fonts are loaded: a browser loads one only when a text first uses it | NEW |  | open | 2027-01-06 |
 | i687 | 2026-12-30 | retro dcebb3aa5455 (gotcha) | coach | To stop a false claim, store the truth beside it; do not guess honesty from words | NEW |  | open | 2027-01-06 |
+| i688 | 2026-12-30 | retro dd9f79cef588 (gotcha) | coach | A fault found late was usually there early: sweep for its kind over the whole script at the first find | NEW |  | open | 2027-01-06 |

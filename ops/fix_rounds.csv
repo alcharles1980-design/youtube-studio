@@ -163,3 +163,5 @@ date,area,event,real,findings,source,sha
 2026-12-30,local-render,review,0,,docs/reviews/fonts_review2.md,e59e659aac23c456cfa3dfad5639dcd81082e2d1721f3dbb2169e9a2b1dd5958
 2026-12-30,review-gates,review,1,finding 1,docs/reviews/skip_review1.md,167e4bb589ef68d85eaad6fbf0d41fae347b268dca4e05fa3bcf917f26ea875b
 2026-12-30,review-gates,review,0,,docs/reviews/skip_review2.md,6a4dd0a506bcfec45f16de30d55e1adfdacff08f9d4c2ea058cd8401584522a8
+2026-12-30,review-learning,review,4,finding-1;finding-2;finding-3;finding-4,docs/reviews/sweep_review1.md,52a5803c9c8ce35bca31b7e2c37257cb31a1b9180ca653eb0da618759941da8d
+2026-12-30,review-learning,review,0,,docs/reviews/sweep_review2.md,80fa378dbbf616f32060f44a55b1986851c98f164b8499fed29356e763caf4bb

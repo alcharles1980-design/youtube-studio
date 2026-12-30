@@ -3,7 +3,7 @@
 
   python3 pipeline/qa/card_sweep.py content/<folder> [--all]     reads visuals/SCENES.yaml and claims.yaml; --all also lists every on-screen text
 
-Advice and preparation: no check or gate calls it. FAIL (exit 1) only where the machine is sure; WARN is a question for a reader; exit 2: the plan cannot be read.
+Advice and preparation: no check or gate calls it. FAIL (exit 1) only where the machine is sure; WARN is a question for a reader; exit 2: the plan or the ledger cannot be read, or holds nothing.
   PERIOD     FAIL  the card names months ("July to September") and its sentence names other months ("first nine months"); WARN when either says "fiscal"
   FRAGMENT   FAIL  a headline or card ending on "the", "and"... ("Series A" is whole); WARN ending on "of" or "to"
   QUOTE      FAIL  a quote card whose words are not one unbroken part of any ledger quote or of the spoken words; WARN only a row it does not cite has them
@@ -41,7 +41,8 @@ def norm(s):
 
 def months(text):
     """every stretch of months the text names, as (first month, last month)."""
-    t = str(text).lower(); found = set()
+    # lower-case "may" and "march" are verbs, not months
+    t = re.sub(r'\b(may|march)\b', '_', str(text)).lower(); found = set()
     for a, b in re.findall(rf'\b{M}(?: 20\d\d)? (?:to|and|-|through) {M}', t): found.add((MONTH[a[:3]], MONTH[b[:3]]))
     for n, end in re.findall(rf'\b(three|six|nine) months (?:to|ended|ending)(?: \d+)? {M}', t): found.add(((MONTH[end[:3]] - COUNT[n]) % 12 + 1, MONTH[end[:3]]))      # three months to January start in November
     for n in re.findall(r'\bfirst (three|six|nine) months\b', t): found.add((1, COUNT[n]))
@@ -93,6 +94,8 @@ def sweep(video):
         d = yaml.safe_load((video / 'claims.yaml').read_text())
         rows = {str(r['id']): r for r in (d.get('claims') if isinstance(d, dict) else d) or []}
     except (OSError, yaml.YAMLError, KeyError, TypeError) as e: raise ValueError(f'claims.yaml cannot be read ({type(e).__name__})')
+    if not rows: raise ValueError('claims.yaml has no rows')
+    if not any(sc.get('pictures') for sc in scenes): raise ValueError('visuals/SCENES.yaml has no pictures')
     out, texts, figures = [], [], []
     add = lambda *a: out.append(a) if a not in out else None
 
@@ -124,7 +127,7 @@ def sweep(video):
             cited = [rows[str(r)] for r in p.get('rows') or [] if str(r) in rows]
             if (t.get('who') or t.get('type') == 'quote') and words:
                 parts = quote_parts(words)
-                inside = lambda hay: any(all(x in norm(h) for x in parts) for h in hay)
+                inside = lambda hay: any(all(f' {x} ' in f' {norm(h)} ' for x in parts) for h in hay)      # whole words
                 if not inside([r.get('quote') or '' for r in cited]):
                     if inside([r.get('quote') or '' for r in rows.values()] + [sc.get('spoken') or '']):
                         # a plan whose pictures name no rows cannot be held to "a cited row"
@@ -163,6 +166,10 @@ def main(argv):
         for where, s in texts: print(f'TEXT  {where:14} {s}')
     for level, rule, where, msg in sorted(found, key=lambda x: x[0]): print(f'{level:5} {rule:9} {where:14} {msg}')
     fails = sum(f[0] == 'FAIL' for f in found)
+    v = pathlib.Path(args[0])
+    d = yaml.safe_load((v / 'claims.yaml').read_text())
+    pictures = sum(len(sc.get('pictures') or []) for sc in scene_check.load_scenes(v / 'visuals/SCENES.yaml')[0])
+    print(f'card_sweep: read {pictures} picture(s) and {len(d.get("claims") if isinstance(d, dict) else d)} ledger row(s)')
     print(f'card_sweep: {len(texts)} on-screen texts, {fails} FAIL, {len(found) - fails} WARN')
     return 1 if fails else 0
 
