@@ -35,7 +35,7 @@ class Box:
     def __init__(self, *scripts):
         self.td = pathlib.Path(tempfile.mkdtemp(prefix='sf-')); self.w = self.td / 'work'; (self.w / 'scripts').mkdir(parents=True)
         subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', str(self.td / 'o.git')], check=True)
-        for f in scripts: shutil.copy(ROOT / f, self.w / f)
+        for f in scripts: (self.w / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / f, self.w / f)
         (self.td / 'gh.py').write_text(STUB)
         self.g('init', '-q', '-b', 'main'); self.g('config', 'core.hooksPath', '/dev/null'); self.put('a.txt', '1'); self.save('base')
         self.g('remote', 'add', 'origin', str(self.td / 'o.git')); self.g('push', '-q', 'origin', 'main'); self.g('switch', '-q', '-c', 'feat/x'); self.put('a.txt', '2'); self.save('change')
@@ -96,10 +96,40 @@ b.done()
 # 4 the head commit is marked to skip CI
 for mark in ('[skip ci]', '[CI SKIP]', '[no ci]', '[skip actions]', '[actions skip]', 'x\n\n\nskip-checks: true'):
     b = ship_box(); b.g('commit', '-q', '--allow-empty', '-m', f'records {mark}')
-    for args in (('title',), ('--preflight-fast',)):
+    for args in (('--resume',), ('--preflight-fast',)):
         r = b.ship(*args)
         check(f'{mark!r} on the head: refused at once ({args[0]}), with the fix, nothing asked of GitHub', r.returncode == 1 and 'no run' in r.all and 'one more commit' in r.all and not r.calls, r.all)
     b.done()
+# 30 Dec 2026 (P116): a real ship and --prepare add the plain commit themselves, on top; nothing older is changed
+for args in (('title',), ('--prepare',)):
+    b = ship_box(); b.g('commit', '-q', '--allow-empty', '-m', 'records [skip ci]'); old = b.g('rev-parse', 'HEAD')
+    r = b.ship(*args)
+    check(f'a marked head ({args[0]}): one plain commit is added on top, the marked one is untouched',
+          b.g('rev-parse', 'HEAD~1') == old and b.g('log', '-1', '--format=%B') == 'run the checks' and b.g('diff', old, 'HEAD') == '' and 'added one more commit' in r.all, r.all)
+    if args[0] == 'title': check('and the ship goes on to push the plain commit', b.g('ls-remote', 'origin', 'refs/heads/feat/x').split()[0] == b.g('rev-parse', 'HEAD'), r.all)
+    b.done()
+b = ship_box(); r = b.ship('--prepare'); head = b.g('rev-parse', 'HEAD')
+check('--prepare adds nothing to a plain head', r.returncode == 0 and b.g('log', '-1', '--format=%s') == 'change', r.all); b.done()
+
+# 30 Dec 2026 (P115-P117): the review record, the log order and the stale board refuse first, before any slow step, each with its command
+def slow(b): b.put('scripts/failfirst.py', f'open({str(b.td / "slow")!r}, "w")\n')
+def first(b, r, needle, cmd): check(f'{needle}: refused before the slow checks, with the command', r.returncode == 1 and needle in r.all and cmd in r.all
+                                    and not (b.td / 'slow').exists() and 'disk ok' not in r.all and 'pushing' not in r.all, r.all)
+b = Box('scripts/ship.sh', 'scripts/ship_state.jq', 'scripts/agents.py'); slow(b); b.save('slow'); head = b.g('rev-parse', 'HEAD'); r = b.ship('title')
+first(b, r, 'no fresh review is recorded', 'agents.py reviewed feat/x')
+check('and nothing was committed', b.g('rev-parse', 'HEAD') == head); b.done()
+b = Box('scripts/ship.sh', 'scripts/ship_state.jq', 'tests/test_append_only.py', 'scripts/retro.py', 'scripts/clock.py')
+b.g('switch', '-q', 'main'); b.put('sessions/costs.csv', 'h\n'); b.save('log'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x'); b.g('merge', '-q', '--no-edit', 'main')
+b.put('sessions/costs.csv', 'mine\nh\n'); slow(b); b.save('row in the wrong place')
+first(b, b.ship('title'), 'log order', "put main's rows first")
+r = b.ship('--preflight-fast'); check('the preflight lists the log order too', r.returncode == 1 and 'log order' in r.all, r.all)
+b.g('switch', '-q', 'main'); b.put('sessions/costs.csv', 'h\nmain\n'); b.save('main row'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+b.put('sessions/costs.csv', 'h\nmine\n'); b.save('order mended')
+r = b.ship('--preflight-fast'); check('a branch merely behind main, its own rows at the end, is not refused for log order', 'log order:' not in r.all, r.all[-1500:]); b.done()
+b = ship_box(); b.put('scripts/engine.py', 'import sys; sys.exit(1)\n'); b.put('content/BOARD.md', 'old\n'); slow(b); b.save('stale board')
+first(b, b.ship('title'), 'content/BOARD.md is stale', 'engine.py board --write')
+r = b.ship('--preflight-fast'); check('the preflight says it first as well', r.returncode == 1 and r.all.index('content/BOARD.md is stale') < r.all.index('FAST CHECKS FAILED'), r.all); b.done()
+
 b = ship_box(); b.g('commit', '-q', '--allow-empty', '-m', 'records [skip ci]'); b.g('commit', '-q', '--allow-empty', '-m', 'run the checks')
 r = b.ship('--preflight-fast'); check('a mark below the head is no matter', r.returncode == 0, r.all)
 r = b.ship('a title [skip ci]'); check('a title with a mark is refused: it goes into main\'s merge commit', r.returncode == 1 and 'title' in r.all and not r.calls, r.all)

@@ -71,6 +71,8 @@ where it was (step 14, Phase 5). No step number changes.
 
 (Dated line, 24 Dec 2026 ET, ops/topic-yes: for a video with his topic message on record, his yes on the opening is that message, recorded by `approve.py record-topic` after the opening's checks and fresh review; he is sent the opening for information and body work does not wait for a reply. See `channel/ENGINE.md` section 4.)
 
+(Added 30 Dec 2026, P117: the pictures pack and the listen-back named in the steps below run in the cloud, on the pushed commit, and the main chat runs them: `python3 pipeline/cloud_checks.py pictures content/<folder>`, `python3 pipeline/cloud_checks.py listen content/<folder>`. An agent does not run them on this machine: a local run holds the heavy lock the film needs.)
+
 Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
 Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening test: `scripts/pre_albert.py --opening` already refuses an opening until a viewer test of the current script has passed (added 14 Dec 2026, setup review). Step 7c is listed under Phase 3 below only because it was added there; its place in time is before step 8 (hook only).
 
