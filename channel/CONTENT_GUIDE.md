@@ -156,6 +156,7 @@ verify" until sourced in the script.
 | 33 | Berkshire After Buffett, Explained Like You're 5 | A |
 | 34 | The ENTIRE History of Apple in 15 Minutes | A |
 | 35 | How Reddit Beat Wall Street: GameStop Explained Like You're 5 | C |
+| 36 | How Anthropic Makes Money (and Spends It) (working title; Albert's pick, 29 Dec 2026) | A |
 Also retitled 13 Dec because they moved into the launch 10: #11 "How Jensen Huang Turned $40,000 Into NVIDIA" and
 #16 "How Bernie Madoff Stole $65 Billion, Explained Like You're 5". All 16 new titles pass
 `.claude/skills/yt-package/title.py` (scores 94-100). Other rows keep their titles until each comes up (Albert).
