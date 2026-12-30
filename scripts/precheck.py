@@ -8,6 +8,7 @@ usage: python3 scripts/precheck.py content/<folder> [--stage script|pictures|ren
                     contract_check --stage render (the PICTURES-REVIEW / ROUNDS-PICTURES / LISTEN-BODY lines are what the later reviews and voice produce, so they are shown but do not count here)
            render   the pictures checks + the whole of contract_check --stage render (nothing set aside)
   Checks run two at a time and take about 2 minutes or less. Exit 0 = every row PASS (or SKIP: not applicable, said why); 1 = any FAIL.
+Every run over committed files also keeps its result, PASS or FAIL, in <video>.<stage>.last.json there (P118).
 On PASS it writes a small UNTRACKED stamp (WORK/precheck/<video>.<stage>.json, git-ignored; contract C9: no tracked file is written): the stage, the commit and a hash of the video's tracked
 files (audits/, handoff/, status.md and media.json left out, since reviews and notes change them). `scripts/review.py launch` refuses without a stamp that matches the video as committed now
 (script stage for cold / fact / viewer; pictures stage for pictures / opening; none for compliance); `--skip-precheck "<reason, 15+ characters>"` goes ahead and is logged in the launch record."""
@@ -40,6 +41,25 @@ def video_hash(folder):
 
 
 def stamp_path(folder, stage): return STAMP_DIR() / f'{pathlib.Path(folder).name}.{stage}.json'
+
+
+def last_path(folder, stage): return STAMP_DIR() / f'{pathlib.Path(folder).name}.{stage}.last.json'
+
+
+def last_result(folder, kind):
+    """(P118) the newest precheck RESULT, PASS or FAIL, of the video as committed now, at the stage this review needs or a later one; None when none is on record."""
+    need = KIND_STAGE.get(kind); h = video_hash(folder); found = []
+    for st in RANK:
+        if need is None or not h or RANK[st] < RANK[need]: continue
+        try: s = json.loads(last_path(folder, st).read_text())
+        except (OSError, ValueError): continue
+        if s.get('hash') == h: found.append(s)
+    return max(found, key=lambda s: s.get('ts', 0), default=None)
+
+
+def describe(s):
+    if not s: return 'no precheck of this version on record'
+    return f"{s['stage']} {s['result']}, {s['fails']} FAIL of {s['total']} checks at {s['head'][:8]} ({s['when']})"
 
 
 def stamp_ok(folder, kind):
@@ -201,15 +221,19 @@ def main(a):
         print(f'PRECHECK {v.name}, stage {stage}')
         for n, s, d, secs in rows: print(f'  {s:4}  {n:17} {d[:150]}' + (f'  ({secs:.0f} s)' if secs >= 1 else ''))
         print(f'{"FAIL" if fails else "PASS"}: {len(fails)} FAIL of {len(rows)} checks in {time.time() - t0:.0f} s')
+    h = video_hash(v)
+    dirty = [l for l in git('status', '--porcelain', '-uall', '--', str(v)).stdout.splitlines() if not l[3:].startswith(tuple(f'{v.relative_to(ROOT)}/{e}' for e in EXCLUDE))]
+    if h and not dirty:      # every result is kept, a FAIL too (P118): review.py launch stores it beside a skip reason. A run over uncommitted files is not a check of this version
+        import datetime; sys.path.insert(0, str(ROOT / 'scripts')); import clock
+        rec = dict(video=v.name, stage=stage, result='FAIL' if fails else 'PASS', hash=h, head=git('rev-parse', 'HEAD').stdout.strip(), when=clock.stamp())
+        f = last_path(v, stage); f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(dict(rec, fails=len(fails), total=len(rows), ts=time.time()), indent=1))
     if not fails:
-        h = video_hash(v)
-        dirty = [l for l in git('status', '--porcelain', '-uall', '--', str(v)).stdout.splitlines() if not l[3:].startswith(tuple(f'{v.relative_to(ROOT)}/{e}' for e in EXCLUDE))]
         if not h: print('(no stamp: this folder is not committed in git yet, so there is nothing to match a review launch against)')
         elif dirty: print(f'(no stamp: {len(dirty)} uncommitted change(s) in the video folder, e.g. {dirty[0][3:]}: commit them, then run again, so the stamp covers exactly what was checked)')
         else:
-            f = stamp_path(v, stage); f.parent.mkdir(parents=True, exist_ok=True)
-            import datetime; sys.path.insert(0, str(ROOT / 'scripts')); import clock
-            f.write_text(json.dumps(dict(video=v.name, stage=stage, result='PASS', hash=h, head=git('rev-parse', 'HEAD').stdout.strip(), when=clock.stamp()), indent=1))
+            f = stamp_path(v, stage)
+            f.write_text(json.dumps(rec, indent=1))
             print(f'stamp: {f.relative_to(ROOT) if f.is_relative_to(ROOT) else f} (untracked)')
     return 1 if fails else 0
 

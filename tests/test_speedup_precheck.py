@@ -51,5 +51,30 @@ def test_table_runs_and_writes_no_tracked_file():
     finally:
         import shutil; shutil.rmtree(S.tmp, ignore_errors=True)
 
+def test_skip_reason_is_held_to_the_real_result():
+    """P118: the last precheck's real result is stored beside a skip reason, and a reason claiming a pass is refused when that result is not a PASS."""
+    from review_fixture import Scratch
+    S = Scratch()
+    try:
+        env = dict(os.environ, YS_PRECHECK_DIR=str(S.tmp / 'stamps')); env.pop('YS_TEST_NO_PRECHECK', None)
+        def run(script, *a): return subprocess.run([sys.executable, f'scripts/{script}', *a], cwd=S.S, capture_output=True, text=True, env=env)
+        def skip(reason, *more): return run('review.py', 'launch', 'cold', 'content/x', '--draft', '1', '--skip-precheck', reason, *more)
+        claims = ('the precheck just ran 0 FAIL today', 'precheck passed, going ahead', 'the precheck is a PASS here', 'all clean, checked by hand', 'the checks are green now')
+        for c in claims:
+            r = skip(c); assert r.returncode == 2 and 'no precheck of this version on record' in r.stderr, (c, r.stdout[-300:] + r.stderr[-300:])
+        assert not (S.S / 'evals/gate_log.csv').read_text().count('LAUNCHED')
+        r = run('precheck.py', 'content/x', '--stage', 'script'); assert r.returncode == 1, r.stdout + r.stderr      # the scratch video fails some checks
+        r = skip(claims[0]); assert r.returncode == 2 and 'script FAIL' in r.stderr and 'FAIL of' in r.stderr, r.stderr[-300:]
+        r = skip('the precheck did not pass; the reviewer is wanted anyway'); assert r.returncode == 0, r.stderr[-400:]
+        row = (S.S / 'evals/gate_log.csv').read_text().strip().splitlines()[-1]; rec = S.rec('cold')['precheck']
+        head = subprocess.run(['git', 'log', '--format=%h', '--abbrev=8', '-2'], cwd=S.S, capture_output=True, text=True).stdout.split()[1]
+        for text in (row, rec): assert 'last precheck: script FAIL' in text and head in text and 'wanted anyway' in text, text
+        # a PASS on record for this exact version lets a reason say so
+        code = "import sys, json; sys.path.insert(0, 'scripts'); import precheck, pathlib; v = pathlib.Path('content/x').resolve(); precheck.last_path(v, 'script').write_text(json.dumps(dict(stage='script', result='PASS', fails=0, total=6, hash=precheck.video_hash(v), head='abc', when='t', ts=9e9)))"
+        assert subprocess.run([sys.executable, '-c', code], cwd=S.S, env=env).returncode == 0
+        r = skip(claims[0], '--relaunch'); assert r.returncode == 0 and 'script PASS, 0 FAIL of 6' in r.stdout, r.stderr[-400:]
+    finally:
+        import shutil; shutil.rmtree(S.tmp, ignore_errors=True)
+
 if __name__ == '__main__':
     import pytest; sys.exit(pytest.main([__file__, '-q']))
