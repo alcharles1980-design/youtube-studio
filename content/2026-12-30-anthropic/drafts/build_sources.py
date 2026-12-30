@@ -69,7 +69,7 @@ EXTRA = {
     "Claude's own behaviour is": {'rows': ['c165']},
     'After its day-to-day bills': {'rows': ['c315']},
     'Anthropic signed lease after': {'rows': ['c206', 'c211']},
-    'Of the whole AI sector': {'rows': ['c220']},
+    'Of Anthropic and its biggest suppliers': {'rows': ['c220']},
     "Anthropic's letter to the regulator": {'rows': ['c216', 'c217']},
     'On 13 November 2026, Jamie Dimon': {'rows': ['c314']},
     'In Washington, an appeals court': {'rows': ['c222']},

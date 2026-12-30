@@ -1,24 +1,26 @@
-Script draft 5, checks run by the scriptwriter, 30 Dec 2026, on a scratch copy with drafts/says_proposed_draft5.yaml applied (claims.yaml itself unchanged by this agent). fix_quotes was run on the real folder.
-11e462560e13079f3bfcff53065041d2c347c0338b4eef3a444c17e1a6e865cc  content/2026-12-30-anthropic/script.md
-== fix_quotes (real folder)
+Script draft 5 (second pass: lines 44 and 62), checks run by the scriptwriter, 30 Dec 2026, on the real folder and ledger.
+68e79f2f34c27ce2e6b20d9996c57bef42d63df729b7bba3394b56941abe1340  content/2026-12-30-anthropic/script.md
+c87f236253c2cec5fac5c8727e91dfeccf9a64e934ba89634e0f6740bff10ea2  content/2026-12-30-anthropic/claims.yaml
+== fix_quotes
 NOTE FIX-QUOTES reviewed script = commit 98fccd53
-FIX-QUOTES: PASS: 23 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+FIX-QUOTES: PASS: 25 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
 == claim_words
 WARN  CLAIM-WORDS SCREEN: c6e (row c158, c163, c165) "Its own prospectus: models have misbehaved": the voice says "some" ("publishers, by Reddit, and by some of its own subscribers over how their p"), the screen does not
 WARN  CLAIM-WORDS SCREEN: c6f (row c149) "What critics call "circular"": the voice says "some" ("For some critics, the deeper problem is the circ"), the screen does not
 CLAIM-WORDS: 2 to read
 == story_check
-lead Dario Amodei: 16 quote moments at words [151, 189, 307, 585, 636, 720, 837, 912, 1266, 1305, 1355, 1692, 1916, 2149, 2275, 2615] of 2863; longest stretch 354; undated quotes 0
+lead Dario Amodei: 16 quote moments at words [151, 189, 307, 585, 636, 720, 837, 912, 1266, 1305, 1355, 1693, 1917, 2150, 2276, 2616] of 2864; longest stretch 354; undated quotes 0
+PASS  STORY: 16 quote moments of Dario Amodei, first at word 151, longest stretch 354 words of 2864
 == precheck --stage script
-PRECHECK zz-anth, stage script
+PRECHECK 2026-12-30-anthropic, stage script
   PASS  ai_tells          KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)  (2 s)
-  PASS  fix_quotes        FIX-QUOTES: PASS: 0 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
-  PASS  contract script   0 FAIL  (118 s)
-  PASS  quote_ground      QUOTE-GROUND: 0 FAIL, 2 WARN  (100 s)
+  PASS  fix_quotes        FIX-QUOTES: PASS: 25 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)  (11 s)
+  PASS  contract script   0 FAIL  (84 s)
+  PASS  quote_ground      QUOTE-GROUND: 0 FAIL, 2 WARN  (66 s)
   PASS  xbrl_match        XBRL-MATCH: 0 FAIL, 0 WARN
-  PASS  evidence_check    EVIDENCE-CHECK: 0 FAIL, 0 WARN  (2 s)
-PASS: 0 FAIL of 6 checks in 118 s
-stamp: WORK/precheck/zz-anth.script.json (untracked)
+  PASS  evidence_check    EVIDENCE-CHECK: 0 FAIL, 0 WARN  (1 s)
+PASS: 0 FAIL of 6 checks in 85 s
+(no stamp: 4 uncommitted change(s) in the video folder, e.g. content/2026-12-30-anthropic/drafts/build_sources.py: commit them, then run again, so the stamp covers exactly what was checked)
 == say.py --check
          1 | ...Video version v1 (in preparation), writte... -> Video version v1 (in preparation), writte
          4 | ...ten from outline version 4. One paragraph per line:... -> ten from outline version 4. One paragraph per line:
@@ -145,7 +147,6 @@ stamp: WORK/precheck/zz-anth.script.json (untracked)
          5 | ...company's own estimate, 5 to 7 percent of sales ca... -> company's own estimate, 5 to 7 percent of sales ca
          7 | ...any's own estimate, 5 to 7 percent of sales came fr... -> any's own estimate, 5 to 7 percent of sales came fr
         US | ...lishers, Reddit and four US states. Anthropic disput... -> lishers, Reddit and four US states. Anthropic disput
-        AI | ...come due".  Of the whole AI sector, Scherer says tha... -> come due.  Of the whole AI sector, Scherer says tha
      2026, | ...he other way. Up to June 2026, its two main computer su... -> he other way. Up to June twenty twenty-six, its two main computer su
         AI | ...ched to other companies' AI. Anthropic, he said, wou... -> ched to other companies' AI. Anthropic, he said, wou
      2023, | ...at in the Senate in July 2023, when he said Google's in... -> at in the Senate in July twenty twenty-three, when he said Google's in
@@ -156,7 +157,7 @@ stamp: WORK/precheck/zz-anth.script.json (untracked)
       2026 | ...results for the whole of 2026 are coming too, on a day... -> results for the whole of twenty twenty-six are coming too, on a day
      2023, | .... In that Senate room in 2023, the string on Google's m... -> . In that Senate room in twenty twenty-three, the string on Google's m
 == ai_tells
-sentences 184, words 2863, mean 15.6, sd 7.1, short(<=5) 8, long(>=25) 20
+sentences 184, words 2864, mean 15.6, sd 7.1, short(<=5) 8, long(>=25) 20
 questions: 9
 
 PHRASE HITS
@@ -210,6 +211,7 @@ UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are igno
   ['court']: Anthropic went to court under two different laws....
   ['court', 'ruled']: A California court ruled largely in its favour, and the gove...
   ['scherer']: The critic Matt Scherer looks at who is left with the bill....
+  ['suppliers']: Of Anthropic and its biggest suppliers, Scherer says that th...
   ['another']: Up to June 2026, its two main computer suppliers bought too ...
   ['analyst']: And the analyst Joey Brookhart told the news site TechCrunch...
 
@@ -225,7 +227,7 @@ PERIOD SWITCH (the period changes between figures of one section: is each one na
   a quarter -> nine months: For every dollar Anthropic sold that quarter, by our sum, it had costs | But over the first nine months of 2026, by our sum, no more than about a quarter of the co
   a quarter -> nine months: Sales were climbing every quarter, and Anthropic couldn't meet the dem | Nine months later, they came to about 451 billion, about nine times as much, and about hal
   nine months -> a quarter: Nine months later, they came to about 451 billion, about nine times as | Suppose Anthropic sells the 17 billion we started with every quarter for a year.
-  a quarter -> a year: Suppose Anthropic sells the 17 billion we started with every quarter f | So at that pace, a whole year of sales is already promised before anyone's salary is paid.
+  a quarter -> a year: Suppose Anthropic sells the 17 billion we started with every quarter f | So at that pace, about a whole year of sales is already promised before anyone's salary is
 
 SAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why it returns)
 
@@ -268,13 +270,14 @@ KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
 == fact_diff, draft 4 to 5
 # Fact diff: content/2026-12-30-anthropic/drafts/script_draft4.md -> content/2026-12-30-anthropic/script.md
 
-6 fact mentions gone, 8 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+7 fact mentions gone, 9 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
 
 ## Gone (in the old version, not the new)
 - **number** `19`: On 19 November 2026, its shares began trading on the Nasdaq.
 - **number** `30`: Amazon's own books valued that investment at about 239 billion on 30 September 2026.
 - **date** `November 2026`: All seven founders signed a letter inside the prospectus, dated 18 November 2026.
 - **quote** `to decide now, literally now`: Amodei had "to decide now, literally now", he told the DealBook audience, how much compute to buy.
+- **name** `AI`: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
 - **name** `Claude`: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
 - **name** `November`: All seven founders signed a letter inside the prospectus, dated 18 November 2026.
 
@@ -287,6 +290,7 @@ KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
 - **name** `Amodei`: The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.
 - **name** `Anthropic`: So when money goes into Anthropic, who ends up with it?
 - **name** `December`: He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.
+- **name** `Of Anthropic`: Of Anthropic and its biggest suppliers, Scherer says that they "are essentially passing the same money back and forth".
 
 ## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
 - added:   - ""I have to decide now, literally now."" <- c326 (New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin's interview with Dario Amod: "So, I have to decide now, literally now, ... how much
@@ -318,7 +322,7 @@ KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
 - removed:   - "It comes from the side door, which Anthropic opened to everyone in November 2026." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock
 - added:   - "It comes from the side door, which Anthropic was about to open to everyone." <- narration or our reading, with no figure, date, name or quote of its own
 - removed:   - "Let's split up that 17 billion." <- c48 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Revenue | $ 376 | $ 787 | $ 1,382 | $ 2,040 | $ 4,731 | $ 11,
-- added:   - "Of the whole AI sector, Scherer says that the companies "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generativ
+- added:   - "Of Anthropic and its biggest suppliers, Scherer says that they "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Ge
 - removed:   - "Of the whole AI sector, Scherer says that the companies "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generativ
 - added:   - "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock beg
 - removed:   - "On 19 November 2026, its shares began trading on the Nasdaq." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock began trading on the
@@ -327,6 +331,8 @@ KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
 - removed:   - "Sales were 4.7 billion dollars that quarter and 11.6 billion the next." <- c286 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Revenue | $ 376 | $ 7
 - removed:   - "Six days before its shares began trading, Jamie Dimon, the head of JPMorgan, asked Amodei why now." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Cla
 - added:   - "Six days later, its shares began trading on the Nasdaq." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock began trading on the Nasd
+- removed:   - "So at that pace, a whole year of sales is already promised before anyone's salary is paid." <- c257 (ours: c48 * 4, = 67824000000)
+- added:   - "So at that pace, about a whole year of sales is already promised before anyone's salary is paid." <- c257 (ours: c48 * 4, = 67824000000)
 - added:   - "So that's where a customer's dollar goes in 2026." <- c289 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Revenue | $ 376 | $ 787 | $ 1,382 | $ 2,04
 - removed:   - "So who was paying then?" <- narration or our reading, with no figure, date, name or quote of its own
 - added:   - "That makes about 68 billion." <- c257 (ours: c48 * 4, = 67824000000)
