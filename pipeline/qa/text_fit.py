@@ -54,12 +54,12 @@ def analyse(steps, t=None, page=(1920, 1080)):
 
 def measure(video, page, out):
     """Browser pass: writes OUT (json). Times: the plan's step spans (page time = the body timeline)."""
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock; heavylock.acquire('text_fit')      # Q12
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock, pagefonts; heavylock.acquire('text_fit')      # Q12
     from playwright.sync_api import sync_playwright
     T = ip.targets()['textfit']; pl = ip.plan(video); steps = []
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1920, 'height': 1080}); pg.goto(pathlib.Path(page).resolve().as_uri())
-        pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(800); pg.evaluate('Promise.all(window._pre||[])')
+        pagefonts.load(pg, page); pg.wait_for_timeout(800); pg.evaluate('Promise.all(window._pre||[])')
         off = pl.get('page_t0', 0.0)      # a scene-file plan is on the video clock; its body page starts after the hook (whose own page is not measured here)
         for s in pl['steps']:
             if s.get('t0') is None or s['t0'] < off - 0.01: continue
