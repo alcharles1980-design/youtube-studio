@@ -5054,17 +5054,17 @@ scenes:
   headline: Buying airwaves for phones
   spoken: During 2027, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones.
   t0: 1008.5
-  dur: 7.7
+  dur: 8.4
   source_line: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.
   pictures:
   - file: visuals/backgrounds/v5_p60_01.jpg
     from_words: During 2027, SpaceX
-    seconds: 3.6
+    seconds: 3.9
     text:
       type: label
       words: 3. Two purchases of airwaves
       arrives_on: plans
-      at_about_s: 1010.7
+      at_about_s: 1011.0
       place: top right
       arrow_to_xy:
       - 0.7
@@ -5073,12 +5073,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5_p60_02.jpg
     from_words: airwaves, the radio
-    seconds: 4.1
+    seconds: 4.5
     text:
       type: label
       words: Radio frequencies to reach ordinary phones
       arrives_on: ordinary phones
-      at_about_s: 1015.1
+      at_about_s: 1015.8
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -5090,18 +5090,18 @@ scenes:
   scene: p60.2
   headline: SpaceX shares would pay again
   spoken: One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.
-  t0: 1016.2
-  dur: 7.6
+  t0: 1016.9
+  dur: 7.9
   source_line: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.
   pictures:
   - file: visuals/backgrounds/v5p_p60_01.jpg
     from_words: One will be
-    seconds: 7.6
+    seconds: 7.9
     text:
       type: key phrase
       words: Its shares would pay again
       arrives_on: next step
-      at_about_s: 1022.7
+      at_about_s: 1023.6
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -5123,8 +5123,8 @@ scenes:
   scene: p61.1
   headline: Sources and our question
   spoken: Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings. This video is for education only, not investment advice. Who do you think will pay for SpaceX's next step?
-  t0: 1023.8
-  dur: 12.6
+  t0: 1024.8
+  dur: 12.9
   source_line: ''
   pictures:
   - file: visuals/backgrounds/v5p_p61_01.jpg
@@ -5134,7 +5134,7 @@ scenes:
       type: key phrase
       words: 'Every figure: a dated source'
       arrives_on: dated source
-      at_about_s: 1025.9
+      at_about_s: 1026.9
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -5149,12 +5149,12 @@ scenes:
         'on': This video
   - file: visuals/backgrounds/v5_p61_02.jpg
     from_words: Who do you
-    seconds: 2.7
+    seconds: 3.0
     text:
       type: key phrase
       words: Who will pay for SpaceX's next step?
       arrives_on: next step
-      at_about_s: 1035.6
+      at_about_s: 1036.7
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
