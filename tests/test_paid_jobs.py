@@ -400,6 +400,13 @@ def test_the_voice_job_uses_our_engine_copy_only_when_told():
     R = Repo(); rc, out = R.voice('--from-copy'); expect(len(R.jobs()) == 1 and R.jobs()[0]['env'].get('CHATTERBOX_FROM_COPY') == '1', f'--from-copy did not reach the job: rc {rc} {out[-300:]}')
 
 
+def test_turning_the_engine_copy_on_or_off_never_buys_the_same_voice_twice():
+    """join2_review1, C1: the switch was part of the launch-once key."""
+    for first, second in (((), ('--from-copy',)), (('--from-copy',), ())):
+        R = Repo(); R.voice(*first); rc, out = R.voice(*second); expect(len(R.jobs()) == 1, f'{first} then {second}: {len(R.jobs())} jobs, rc {rc} {out[-300:]}')
+        R = Repo(); R.voice(*first); forget(R); rc, out = R.voice(*second); expect(len(R.jobs()) == 1, f'record lost, {first} then {second}: {len(R.jobs())} jobs, rc {rc} {out[-300:]}')
+
+
 def test_fetch_without_a_record_names_the_video_or_refuses():
     R = Repo(); R.voice(); forget(R); jid = R.jobs()[0]['id']
     R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes')

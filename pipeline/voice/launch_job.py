@@ -253,6 +253,7 @@ def job_env(prefix, ref_sha, exag='0.65', cfg='0.35', seeds='', only=0):
 def job_key(video, prefix, lines, env=None):
     """The run record's key of a voice job: the video, the settings, the lines file and the job program, byte for byte."""
     env = env or job_env(prefix, sha256(HERE / 'fenrir_ref.wav'))
+    env = {k: v for k, v in env.items() if k != 'CHATTERBOX_FROM_COPY'}      # where the engine is installed from is not another voice: turning --from-copy on or off never buys a take twice
     return paidjob.key_of('voice', video, env, sha256(lines), sha256(HERE / 'job_full.py'))
 
 
