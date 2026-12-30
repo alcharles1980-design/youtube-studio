@@ -162,3 +162,4 @@ date,area,event,real,findings,source,sha
 2026-12-30,local-render,review,0,,docs/reviews/fonts_review1.md,9a4bc06faf8175f0a9b6e088a7c71a0b241ee55b11fbcd524d8004f965dccc70
 2026-12-30,local-render,review,0,,docs/reviews/fonts_review2.md,e59e659aac23c456cfa3dfad5639dcd81082e2d1721f3dbb2169e9a2b1dd5958
 2026-12-30,review-gates,review,1,finding 1,docs/reviews/skip_review1.md,167e4bb589ef68d85eaad6fbf0d41fae347b268dca4e05fa3bcf917f26ea875b
+2026-12-30,review-gates,review,0,,docs/reviews/skip_review2.md,6a4dd0a506bcfec45f16de30d55e1adfdacff08f9d4c2ea058cd8401584522a8
