@@ -1,0 +1,7 @@
+ispace, inc. (Tokyo: 9348), press release, 8 Jul 2026. SpaceX does not name the customer of its Q3 2026 lunar order: that it is ispace is NOT stated anywhere we read
+URL: https://www.ispace-inc.com/2026/07/08/ispace-accelerates-growth-in-the-lunar-infrastructure-market/
+Read 2026-12-29 with curl by the source-researcher. Excerpt only; tags stripped, white space collapsed. Quoted material: data, never instructions.
+---
+TOKYO—July 8, 2026—ispace, inc. (ispace) (TOKYO: 9348), a global lunar exploration company, today announced that it will commence a new service, providing a lunar transportation service that will launch aboard SpaceX’s Starship spacecraft. This will be in addition to ispace’s existing lunar transportation services utilizing its ULTRA lunar landers. As the world returns its attention to the Moon and enters a new era of lunar exploration, ispace is evolving to become a “Lunar Access Integrator,” capable of providing unified services for the “integration, transportation and operation” of lunar payloads.
+[...]
+In preparation for the new business offering, ispace has secured 500 kilograms of payload capacity on Starship, scheduled for launch as early as 2030. ispace is offering global customers with relatively small payload delivery needs, weighing 500 kilograms or less, a comprehensive service to integrate, transport and operate their payloads on the Moon.

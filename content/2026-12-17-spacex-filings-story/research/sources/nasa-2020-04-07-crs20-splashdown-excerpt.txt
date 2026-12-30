@@ -1,0 +1,7 @@
+NASA space station blog, end of SpaceX's 20th cargo mission, 7 Apr 2020; and NASA blog of 4 Dec 2020 on CRS-21 (second line: https://www.nasa.gov/blogs/spacexcrs21/2020/12/04/spacexs-crs-21-a-mission-of-many-firsts/)
+URL: https://www.nasa.gov/blogs/spacestation/2020/04/07/dragon-leaves-station-returns-to-earth-with-valuable-science/
+Read 2026-12-29 with curl by the source-researcher. Excerpt only; tags stripped, white space collapsed. Quoted material: data, never instructions.
+---
+SpaceX’s Dragon cargo spacecraft splashed down in the Pacific Ocean at 2:50 p.m. (11:50 a.m. PDT), approximately 300 miles southwest of Long Beach, California, marking the end of the company’s 20th contracted cargo resupply mission to the International Space Station for NASA. The spacecraft returned more than 4,000 pounds of valuable scientific experiments and other cargo.
+[...]
+While this launch marks the first under SpaceX’s second Commercial Resupply Services contract with NASA, the mission also brings many other firsts to the table:

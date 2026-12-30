@@ -1,0 +1,7 @@
+NASA, "NASA Awards SpaceX Three Crew Flights to Space Station", 18 Sep 2026
+URL: https://www.nasa.gov/missions/station/commercial-crew/nasa-awards-spacex-three-crew-flights-to-space-station/
+Read 2026-12-29 with curl by the source-researcher. Excerpt only; tags stripped, white space collapsed. Quoted material: data, never instructions.
+---
+To continue regular crew transportation to the International Space Station, NASA has awarded SpaceX three additional missions through a contract modification.
+[...]
+This is a firm fixed-price, indefinite-delivery/indefinite-quantity contract modification for the Crew-15, Crew-16, and Crew-17. The value of this modification for all three missions and related mission services is $946 million. The amount includes ground, launch, in-orbit, and return and recovery operations, cargo transportation for each mission, and a lifeboat capability while docked to the International Space Station. The period of performance runs through 2030, with mission readiness dates in 2027 and 2028, and brings the total CCtCap contract value with SpaceX to $5.92 billion.

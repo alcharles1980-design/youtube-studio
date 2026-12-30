@@ -1,0 +1,5 @@
+T-Mobile US, Inc., Form 10-K for the year to 31 Dec 2025, filed 11 Feb 2026, CIK 0001283699, accession 0001283699-26-000010. T-Satellite is named here; neither SpaceX nor Starlink is named in the file
+URL: https://www.sec.gov/Archives/edgar/data/1283699/000128369926000010/tmus-20251231.htm
+Read 2026-12-29 with curl by the source-researcher. Excerpt only; tags stripped, white space collapsed. Quoted material: data, never instructions.
+---
+• Higher third-party costs primarily due to higher subscribers and the launch of T-Satellite; and

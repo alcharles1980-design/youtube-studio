@@ -1,0 +1,7 @@
+T-Mobile, its own T-Satellite service page
+URL: https://www.t-mobile.com/coverage/satellite-phone-service
+Read 2026-12-29 with curl by the source-researcher. Excerpt only; tags stripped, white space collapsed. Quoted material: data, never instructions.
+---
+T-Satellite is the largest mobile + satellite network that keeps you connected where it wasn’t possible before. It activates automatically so you can use apps, text, voice chat, share locations, and more.
+[...]
+T-Satellite currently covers the Continental U.S. including Puerto Rico, Hawaii, parts of southern Alaska, and a growing number of countries abroad. We are collaborating with our global roaming partners and SpaceX to offer satellite services to our customers in even more places when traveling abroad or in international waters in the future. Check out our coverage map to see where coverage is available.
