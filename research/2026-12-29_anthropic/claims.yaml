@@ -3463,7 +3463,7 @@ claims:
   counterparty: 'not a deal: a total over all earlier share sales'
   note: For shares bought from the company, before the listing.
 - id: c241
-  fact: The company says its money covers at least the next 12 months.
+  fact: The company says its cash, its sales and its credit line together cover at least the next 12 months.
   says: []
   used_in:
   - outline
@@ -3471,11 +3471,11 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 170
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: will be sufficient to support working capital, operating and finance lease payments, and capital expenditure requirements for at least the next 12 months
+  quote: together with cash generated from sales and amounts available under our A&R Credit Facility, will be sufficient to support working capital, operating and finance lease payments, and capital expenditure requirements for at least the next 12 months
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
-  note: The fair reply to the 70.7bn due.
+  note: 'The fair reply to the 70.7bn due. FACT CORRECTED 30 Dec: it counts future sales and borrowing too, not only money in hand.'
 - id: c242
   fact: Selling costs fell from 22 to 14 percent of sales between the first and third quarters of 2026.
   says: []
@@ -3737,3 +3737,94 @@ claims:
   calc: c238 / c240 * 100
   stale_after: '2027-01-20'
   note: 'A comparison of two totals, not a trace of the same dollars: customers'' money is mixed in, and money lent on notes not yet turned into shares is outside the 137.3bn.'
+# ---------------------------------------------------------------- 12. Added 30 Dec 2026 for outline version 2 (ids continue, none moved)
+- id: c262
+  fact: The Pentagon used Claude from 2024, through contractors.
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-12-31'
+  source: US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War, No. 26-1049, opinion of 25 Sep 2026 (Katsas; Henderson dissenting)
+  url: https://media.cadc.uscourts.gov/opinions/docs/2026/09/26-1049-2194984.pdf
+  kind: primary
+  quote: In 2024, the Department and the intelligence community began using standard, commercially available models of Claude in their classified systems, working through contractors with access to Claude.
+  retrieved: '2026-12-30'
+  saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  counterparty: 'not a deal: how the Pentagon came to use Claude, no price or contract named'
+  note: 'Printed opinion page 8. The year only. Say "user", not "customer". What was paid: not found.'
+- id: c263
+  fact: Pete Hegseth was Secretary of War when the quarrel came to a head.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-09'
+  source: US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War, No. 26-1049, opinion of 25 Sep 2026 (Katsas; Henderson dissenting)
+  url: https://media.cadc.uscourts.gov/opinions/docs/2026/09/26-1049-2194984.pdf
+  kind: primary
+  quote: On January 9, Secretary of War Pete Hegseth set forth a comprehensive “Artificial Intelligence Strategy for the Department.”
+  retrieved: '2026-12-30'
+  saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  note: The court gives him this title in January 2026; the case caption, 25 September 2026, still names him in that office. So it holds on 24 February 2026.
+- id: c264
+  fact: On 6 March 2026 the Pentagon ordered Claude removed within 180 days.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-06'
+  source: US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War, No. 26-1049, opinion of 25 Sep 2026 (Katsas; Henderson dissenting)
+  url: https://media.cadc.uscourts.gov/opinions/docs/2026/09/26-1049-2194984.pdf
+  kind: primary
+  quote: ordering the removal of Anthropic products from the Department’s systems “as soon as practical,” and in any event within 180 days
+  retrieved: '2026-12-30'
+  saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+- id: c265
+  fact: Dario and Daniela Amodei both sold in April 2026 too.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-04-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 293
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Dario Amodei and Daniela Amodei, who are both executive officers and members of our board of directors, Krishna Rao, one of our executive officers, and Holden Karnofsky, the spouse of Daniela Amodei, sold shares of our Class A common stock in the tender offer
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: closed 2026-04-30
+  note: 'How many each sold is not given. Buyers: a group of shareholders.'
+- id: c266
+  fact: 'Daniela Amodei''s present post: president, and chair of the board.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 257
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Daniela Amodei has served as our President and a member of our board of directors since co-founding Anthropic in January 2021. Ms. Amodei also currently serves as the Chairperson of our board of directors.
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+- id: c267
+  fact: The word "dictators" in the staff note, as WIRED reports it.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-07-20'
+  source: 'WIRED (Kylie Robison), "Leaked Memo: Anthropic CEO Says the Company Will Pursue Gulf State Investments After All", 21 Jul 2025'
+  url: https://www.wired.com/story/anthropic-dario-amodei-gulf-state-leaked-memo/
+  kind: secondary
+  quote: accepting money from Middle East leaders would likely enrich “dictators.”
+  retrieved: '2026-12-29'
+  saved: research/sources/wired-2025-07-21-amodei-memo-excerpt.txt
+  note: 'SECOND-HAND: only the one word is his; the rest is WIRED''s summary. WIRED says "Middle East leaders", not "Gulf rulers".'
+- id: c268
+  fact: Demand for computers has been larger than its supply.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 147
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: We have historically operated in a compute-constrained environment in which demand for compute has exceeded the supply available to us.
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
