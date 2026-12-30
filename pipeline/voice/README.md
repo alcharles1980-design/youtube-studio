@@ -1,4 +1,6 @@
 # Channel voice (from 12 Dec 2026): Chatterbox "voice D"
+
+**The listen-back runs in the cloud (30 Dec 2026, P117):** the main chat runs `python3 pipeline/cloud_checks.py listen content/<folder>` on the pushed commit and the reports come back into `audits/`. Wherever this page says `listen_check.py`, that is meant; do not run it on this machine (a local run holds the heavy lock the film needs).
 Chosen by Albert after a blind-ish comparison (research/voice-test/2026-12-12-naturalness): Chatterbox (Resemble AI,
 MIT licence, commercial use OK), conditioned on our own Kokoro am_fenrir clip (`fenrir_ref.wav`, 12 s: **this clip is the channel's voice**; it is kept in git at `pipeline/voice/fenrir_ref.wav` since 13 Dec 2026, with copies on Hugging Face in `Greattests/cu-tts-test` and `Greattests/youtube-studio-media` under `brand/voice/`). Settings since 13 Dec 2026:
 exaggeration 0.65, cfg_weight 0.35 (the job's defaults; 0.45 / 0.4 were the v1-v4 settings). Kokoro (Fenrir 0.9) = free CPU fallback.

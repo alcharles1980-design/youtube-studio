@@ -20,18 +20,23 @@ Albert, 25 Dec 2026 14:29 ET: "I go with your recommendation" (`memory/DECISIONS
 - A push runs the static checks only (`.githooks/pre-push`: lints and the secret scan of the pushed commit). Whatever the hook cannot do refuses the push.
 - No test runs because of a push for: a branch with no change request; a head commit marked `[skip ci]`; a change request that conflicts with main.
 - Everything is still tested before a merge: GitHub's required check `test`.
+- **Before asking for a review, bring main in:** `bash scripts/merge_main.sh` (30 Dec 2026).
 - **Before asking for a review, run the cloud suite on the pushed commit:** `python3 pipeline/cloud_checks.py suite --commit <pushed sha>`. A hand-off carries its PASS line.
 
 ## Merging main into a branch (28 Dec 2026)
 `bash scripts/merge_main.sh` (commit your work first). It fetches main, merges it, puts main's rows BEFORE the branch's in the logs
 (cost, gate and review-round rows, decisions, archive, inbox, approvals), takes main's copy of generated pages both sides changed, and commits
 with every hook on. A code conflict, a rewritten log row or a refusing hook (say a missing lease): the merge is undone and it says why.
-Then `bash scripts/ship.sh --prepare`. The merge changes the work, so the retro is written after it. A review is still judged as before:
+It then rebuilds the generated pages (`ship.sh --prepare`) and, after a review, says whether a new look is needed (30 Dec 2026).
+The merge changes the work, so the retro is written after it. A review is still judged as before:
 if both sides added rows to `ops/fix_rounds.csv` or `memory/DECISIONS.md`, the branch needs a new one.
 
 ## Refused at once (28 Dec 2026)
 - A head commit, or a title, carrying a skip mark (`[skip ci]`, `[ci skip]`, `[no ci]`, `[skip actions]`, `[actions skip]`, `skip-checks: true`):
-  GitHub would start no run. Add one more commit without it (`git commit --allow-empty -m "run the checks"`).
+  GitHub would start no run. A real ship, `--prepare` and `after_pass.sh` add one plain commit on top themselves (30 Dec 2026); `--preflight`
+  and `--resume` write nothing, so they refuse and give the command (`git commit --allow-empty -m "run the checks"`). No older commit is changed.
+- (30 Dec 2026) A missing or old review record, log rows out of order (main's first, new rows at the end) and a stale `content/BOARD.md` stop
+  a real ship within seconds, each with its command, before the slow checks. Nothing is skipped: every check below still runs.
 - `git fetch origin main` fails twice: nothing is judged against an old main.
 - `--resume` with a "merged" record while this folder's commit is not in main: the record is of other work, nothing is called SHIPPED.
 - A `Fixes:` trailer that is a bare id or names no saved finding is refused at commit time (`.githooks/commit-msg`): save the report first.

@@ -34,8 +34,25 @@ def check_showrunner(t, engine):
     if re.search(r'schedule your own (next )?wake-?up with', t) or re.search(r'schedule your own (next )?wake-?up with', engine): f.append('a card or the /engine command tells a session to schedule its own wake-up (G9)')
     if 'each tied to its command' in t: f.append('showrunner: header still says "each tied to its command" for all eight items')
     return f
-def main():
+# 30 Dec 2026 (P117): an agent ran the pictures check here while the cloud does it, and the film waited for the lock. A card or page that names the
+# pack or the listen-back program names the cloud command BEFORE it, and says the main chat runs it.
+PAGES = ('channel/PRODUCTION_PROCESS.md', 'channel/ENGINE.md', 'channel/FIRST_CUT.md', 'pipeline/voice/README.md', 'pipeline/qa/README.md',
+         '.claude/skills/capital-unwrapped-brand/SKILL.md')
+def check_cloud_first(name, t):
     f = []
+    for tool, mode in (('pictures_pack.py', 'pictures'), ('listen_check.py', 'listen')):
+        at = t.find(tool)
+        if at < 0: continue
+        cloud = t.find(f'cloud_checks.py {mode} content/')
+        if not 0 <= cloud < at: f.append(f'{name}: names {tool} before (or without) `cloud_checks.py {mode} content/<folder>`')
+        elif 'main chat runs' not in t[:max(at, cloud + 400)]: f.append(f'{name}: names the cloud {mode} command without saying the main chat runs it')
+    return f
+def main():
+    assert check_cloud_first('x', 'run `pictures_pack.py`') and check_cloud_first('x', 'pictures_pack.py then cloud_checks.py pictures content/f, the main chat runs it')
+    assert check_cloud_first('x', 'cloud_checks.py listen content/f; listen_check.py') and not check_cloud_first('x', 'the main chat runs cloud_checks.py listen content/f; listen_check.py')
+    f = []
+    for p in sorted((ROOT / '.claude/agents').glob('*.md')): f += check_cloud_first(p.stem, p.read_text())
+    for n in PAGES: f += check_cloud_first(n, (ROOT / n).read_text())
     f += check_showrunner(card('showrunner'), (ROOT / '.claude/commands/engine.md').read_text())
     for n in CONTENT:
         if not any(f'learning/agents/{n}.md' in l and 'if it exists' in l for l in card(n).splitlines()): f.append(f'{n}: no lesson-card line (learning/agents/{n}.md ... if it exists)')

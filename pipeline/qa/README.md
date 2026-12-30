@@ -1,5 +1,7 @@
 # pipeline/qa: what each check does (tools round, 14 Dec 2026, process audit `research/process/2026-12-14_process_audit.md`)
 
+**First, the cloud (30 Dec 2026, P117):** the main chat runs `python3 pipeline/cloud_checks.py pictures content/<folder>` on the pushed commit; do not run the pack on this machine (a local run holds the heavy lock the film needs). This holds wherever this page names the pack.
+
 Only the tools changed or added in the tools round are described here; each file's docstring has the rest.
 Tests: `python3 tests/check_repo.py` runs all of them (golden cases in `evals/golden/`, `tests/test_*.py`).
 
