@@ -2191,7 +2191,7 @@
 "text": "After that, he is free to sell some of them, though that money would go to him, not to SpaceX.",
 "say": "After that, he is free to sell some of them, though that money would go to him, not to SpaceX.",
 "t0": 965.295,
-"dur": 5.69,
+"dur": 5.645,
 "take": "078_00",
 "passage": 84
 },
@@ -2202,9 +2202,9 @@
 "vis": "A radio tower in a field (drawn); card AIRWAVES = RADIO FREQUENCIES TO REACH PHONES; then two cards: FIRST HALF OF 2027: AIRWAVES DEAL FOR STARLINK MOBILE, EXPECTED TO CLOSE (c95), and BY 30 NOV 2027 (SPACEX'S ASSUMPTION): ECHOSTAR AIRWAVES PURCHASE, tags ECHOSTAR DEBT PAID OFF: UP TO $8.5B and IN SPACEX SHARES: ABOUT $11.1B (c142, c143; no total on the card: its $19.6B would echo the hook's different $19.6B, M9); then the card SHARES PAY AGAIN. Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.",
 "text": "During 2027, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones.",
 "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones.",
-"t0": 970.985,
-"dur": 7.84,
-"take": "079_02",
+"t0": 970.94,
+"dur": 8.57,
+"take": "085_00r14",
 "passage": 85
 },
 {
@@ -2212,11 +2212,11 @@
 "s": 1,
 "sec": "Payoff",
 "vis": "A radio tower in a field (drawn); card AIRWAVES = RADIO FREQUENCIES TO REACH PHONES; then two cards: FIRST HALF OF 2027: AIRWAVES DEAL FOR STARLINK MOBILE, EXPECTED TO CLOSE (c95), and BY 30 NOV 2027 (SPACEX'S ASSUMPTION): ECHOSTAR AIRWAVES PURCHASE, tags ECHOSTAR DEBT PAID OFF: UP TO $8.5B and IN SPACEX SHARES: ABOUT $11.1B (c142, c143; no total on the card: its $19.6B would echo the hook's different $19.6B, M9); then the card SHARES PAY AGAIN. Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.",
-"text": "One will be paid for mostly in new SpaceX shares rather than cash.",
-"say": "One will be paid for mostly in new SpaceX shares rather than cash.",
-"t0": 978.825,
-"dur": 3.98,
-"take": "079_02",
+"text": "One will be paid for partly in new SpaceX shares, not only cash.",
+"say": "One will be paid for partly in new SpaceX shares, not only cash.",
+"t0": 979.51,
+"dur": 4.14,
+"take": "085_00r14",
 "passage": 85
 },
 {
@@ -2226,9 +2226,9 @@
 "vis": "A radio tower in a field (drawn); card AIRWAVES = RADIO FREQUENCIES TO REACH PHONES; then two cards: FIRST HALF OF 2027: AIRWAVES DEAL FOR STARLINK MOBILE, EXPECTED TO CLOSE (c95), and BY 30 NOV 2027 (SPACEX'S ASSUMPTION): ECHOSTAR AIRWAVES PURCHASE, tags ECHOSTAR DEBT PAID OFF: UP TO $8.5B and IN SPACEX SHARES: ABOUT $11.1B (c142, c143; no total on the card: its $19.6B would echo the hook's different $19.6B, M9); then the card SHARES PAY AGAIN. Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.",
 "text": "Once again, its shares would be paying for the next step.",
 "say": "Once again, its shares would be paying for the next step.",
-"t0": 982.805,
-"dur": 3.72,
-"take": "079_02",
+"t0": 983.65,
+"dur": 3.885,
+"take": "085_00r14",
 "passage": 85
 },
 {
@@ -2238,7 +2238,7 @@
 "vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the education-only card, then the end card with the card YOUR TURN: WHO PAYS FOR SPACEX'S NEXT STEP? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
 "text": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings.",
 "say": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings.",
-"t0": 986.525,
+"t0": 987.535,
 "dur": 6.02,
 "take": "080_00",
 "passage": 86
@@ -2250,7 +2250,7 @@
 "vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the education-only card, then the end card with the card YOUR TURN: WHO PAYS FOR SPACEX'S NEXT STEP? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
 "text": "This video is for education only, not investment advice.",
 "say": "This video is for education only, not investment advice.",
-"t0": 992.545,
+"t0": 993.555,
 "dur": 3.86,
 "take": "080_00",
 "passage": 86
@@ -2262,7 +2262,7 @@
 "vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the education-only card, then the end card with the card YOUR TURN: WHO PAYS FOR SPACEX'S NEXT STEP? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
 "text": "Who do you think will pay for SpaceX's next step?",
 "say": "Who do you think will pay for SpaceX's next step?",
-"t0": 996.405,
+"t0": 997.415,
 "dur": 2.74,
 "take": "080_00",
 "passage": 86

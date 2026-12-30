@@ -14,3 +14,8 @@
    **Showrunner:** push, then `python3 pipeline/cloud_checks.py listen content/2026-12-17-spacex-filings-story --commit <sha> --wait 2400` (about 1 cent), save and answer its flags.
 5. **Definition of done met:** no: the listen-back is due.
 6. **Suggestion:** NEW: a `directed.py` step that replaces named passages (hand-built joined file, v6's gain and room tone kept so the rest stays identical); done by a throwaway script today (/home/claude/v7_voice/asm2.py).
+
+## Update, 30 Dec 2026: draft 6e, p60 re-voiced (the times above p60 stand)
+- Take 085_00r14 (chosen over the picker's 085_05r14, which ran "cash" into "Once again" with 0.1 s; this one has 0.28 s). New length 17:17.7 (+1.01 s on the first v7).
+- p60 starts 16:48.50 (was 16:48.55). "One will be paid" 16:57.1, "partly" 16:58.2, "not only cash" 17:00.1, "Once again" 17:01.2. p61 starts 17:05.10 (+1.01); end 17:17.7.
+- `captions.srt` is rebuilt from the v7 voice (288 captions). scrap_check PASS (`audits/2026-12-30_v7_scrap_check.md`), voice_check PASS. Monotony report `audits/2026-12-30_v7_monotony_body.md`: 2 flat stretches, a report only. Cloud listen-back launched after the push, result still to be read (/tmp/v7_listen2.log).

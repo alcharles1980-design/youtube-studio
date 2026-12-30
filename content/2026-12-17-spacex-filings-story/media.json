@@ -275,39 +275,39 @@
       "size": 384283509
     },
     "voice/v7/final/body.wav": {
-      "what": "SpaceX v7 narration (draft 6d, 17:16.7, raw takes; v6 except passages 51, 73, 79); copy to voice/ (WORK for narration.wav) to use it",
-      "sha256": "e66066d0445902fc6ca23a55d4b44daea2ff7587d3caf00c76dcb518a2dbc938",
-      "size": 95917994
+      "what": "SpaceX v7 narration (draft 6e, 17:17.7, raw takes; v6 except passages 51, 73, 79, 85); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "895c3f1906ec80ff9cee96685826cdc78ccd6eeb37cb7b46fd258703663ffc8c",
+      "size": 96014954
     },
     "voice/v7/final/hook.wav": {
-      "what": "SpaceX v7 narration (draft 6d, 17:16.7, raw takes; v6 except passages 51, 73, 79); copy to voice/ (WORK for narration.wav) to use it",
+      "what": "SpaceX v7 narration (draft 6e, 17:17.7, raw takes; v6 except passages 51, 73, 79, 85); copy to voice/ (WORK for narration.wav) to use it",
       "sha256": "b74254f86dde4fa02e18ab6758084180ffb04a5757a96900c80805632185a4e9",
       "size": 3605838
     },
     "voice/v7/final/hook_mix.wav": {
-      "what": "SpaceX v7 narration (draft 6d, 17:16.7, raw takes; v6 except passages 51, 73, 79); copy to voice/ (WORK for narration.wav) to use it",
+      "what": "SpaceX v7 narration (draft 6e, 17:17.7, raw takes; v6 except passages 51, 73, 79, 85); copy to voice/ (WORK for narration.wav) to use it",
       "sha256": "7b40c058b3df32bef6c2722a7bfed876e289978bd5f396070caa936ea18eb8c3",
       "size": 7211598
     },
     "voice/v7/final/narration.wav": {
-      "what": "SpaceX v7 narration (draft 6d, 17:16.7, raw takes; v6 except passages 51, 73, 79); copy to voice/ (WORK for narration.wav) to use it",
-      "sha256": "793fa4302e3b103b2f58622c257e352d23a6063b9fba7564d116bcfdff1c9dbc",
-      "size": 99523754
+      "what": "SpaceX v7 narration (draft 6e, 17:17.7, raw takes; v6 except passages 51, 73, 79, 85); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "9926c4527f58105dc9706b752ea653d52f1bff8482f6e0b94519f1a311c5b019",
+      "size": 99620714
     },
     "voice/v7/final/narration_words.json": {
-      "what": "SpaceX v7 narration (draft 6d, 17:16.7, raw takes; v6 except passages 51, 73, 79); copy to voice/ (WORK for narration.wav) to use it",
-      "sha256": "692ff010b1e9e8f50a0c67ed9a5aafaf0d4c29ec3c56841bd609e1156bd94261",
-      "size": 88693
+      "what": "SpaceX v7 narration (draft 6e, 17:17.7, raw takes; v6 except passages 51, 73, 79, 85); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "470b8db26512f527235ae78569f5c6fbc3fe510a5d24a354b60f27dbb37f10c9",
+      "size": 88601
     },
     "voice/v7/final/sentences.json": {
-      "what": "SpaceX v7 narration (draft 6d, 17:16.7, raw takes; v6 except passages 51, 73, 79); copy to voice/ (WORK for narration.wav) to use it",
-      "sha256": "66212379aa5fee2aaa6a79a12b6380b32a9d40c9e370b70e8fc0fa8dd54db0ff",
-      "size": 182940
+      "what": "SpaceX v7 narration (draft 6e, 17:17.7, raw takes; v6 except passages 51, 73, 79, 85); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "d8e5f0514dcd9cf5523812d19e7bbe5d9b219e354b23f1cbe63c142cc5b07b67",
+      "size": 182944
     },
     "voice/v7/final/takes_directed.json": {
-      "what": "SpaceX v7 narration (draft 6d, 17:16.7, raw takes; v6 except passages 51, 73, 79); copy to voice/ (WORK for narration.wav) to use it",
-      "sha256": "b14209c223726cdf5d2b3e3eb678598294ea0a4b00334f8450bc3beca8e94127",
-      "size": 11980
+      "what": "SpaceX v7 narration (draft 6e, 17:17.7, raw takes; v6 except passages 51, 73, 79, 85); copy to voice/ (WORK for narration.wav) to use it",
+      "sha256": "fe9d64e48a5f6c6344382856cfe61b81354c871e34a545697f7a5c7f45ffe40f",
+      "size": 11899
     },
     "voice/picks/v7_full/": {
       "what": "v7 pick folder: wav/NNN.wav = the take used for passage NNN (87, untrimmed), takes.json",
