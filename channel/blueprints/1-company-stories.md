@@ -1,5 +1,7 @@
 # Blueprint 1: Company stories (pillar A, a main pillar since 13 Dec 2026; the heading said "about 20% of videos" under the old mix)
 
+R27 -> told through the founder: `channel/STORY_STANDARD.md` (contract_check, test_story_standard)
+
 **Version:** 1 (14 Dec 2026: the first numbered version; the beats below are as written on 12-13 Dec).
 
 ## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)

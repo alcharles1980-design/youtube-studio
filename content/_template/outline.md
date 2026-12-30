@@ -39,6 +39,15 @@ Use the codebook's words (`research/structure/codebook.yaml`). Copy these into `
 - Climax: the biggest answer; the main question closes:
 - Fair counterpoint (rule R5): who disagrees and why:
 
+## The person the story is told through (RULES R27; channel/STORY_STANDARD.md)
+- Lead person (copy to `metadata.json` "lead"):
+| Turning point (chapter) | At stake | What went wrong | What was decided | What came of it | Their quote (claims row) and its date and setting |
+|---|---|---|---|---|---|
+| | | | | | |
+- How the opening and the ending use the person:
+- Only if they left no usable words, write these two lines in place of the quotes (start of line, no brackets):
+  `No usable words: <why>` and `Speaks instead: <who>`
+
 ## Money, plans and deals (rule R14, Albert 18 Dec 2026; fill from claims.yaml, one line each)
 | Kind | Item (as the filings name it) | Latest size and date | claims row | Where it is told (chapter, spoken or card) or why it is left out |
 |---|---|---|---|---|
@@ -52,6 +61,7 @@ Use the codebook's words (`research/structure/codebook.yaml`). Copy these into `
 - No recap, no moral, no "the future looks bright". The education-only line.
 
 ## Checks before writing
+- [ ] R27 -> the story is told through the person (`channel/STORY_STANDARD.md`) (contract_check, test_story_standard)
 - [ ] Every chapter turns; nothing new for 20+ seconds is cut
 - [ ] Every chapter has a bridge line in and a last line that can carry a new picture (channel/FIRST_CUT.md)
 - [ ] Each fact has a primary source and date (its row in claims.yaml; script.md Sources)

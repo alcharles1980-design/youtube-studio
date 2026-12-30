@@ -251,6 +251,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 230 -> founder quotes and turning points told (no check)
 - [ ] PILOT_LESSONS 231 -> one illustration line, at the end (no check)
 - [ ] PILOT_LESSONS 232 -> last picture holds 8 s for the end screen (no check)
+- [ ] R27 -> the story is told through the person, `channel/STORY_STANDARD.md` (contract_check, test_story_standard)
 - [ ] PILOT_LESSONS 160 -> no headline text clipped by or over its own box or kicker (text_fit)
 - [ ] PILOT_LESSONS 161 -> every new picture loaded before its first frame is filmed (preload in page_tmpl; tests/test_r18_imagery_tools.py)
 - [ ] PILOT_LESSONS 162 -> a parallax far plate has no black holes behind a near object (tests/test_r18_imagery_tools.py)

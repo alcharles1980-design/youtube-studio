@@ -1,0 +1,15 @@
+# the rows that hold a spoken quote; "speaker" added by us on the lead person's rows
+claims:
+- id: c08
+  quote: I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it
+  as_of: '2014-01-01'
+- id: c49
+  quote: Following discussions, the parties were unable to reach agreement on price and other terms. Accordingly, the special committee has determined to discontinue its evaluation of a potential combination with Tesla, and the board of directors has dissolved the special committee.
+  as_of: '2026-12-07'
+- id: c90
+  quote: We expect to begin deploying our orbital AI compute satellites as early as 2028.
+  as_of: '2028-01-01'
+- id: c197
+  speaker: Elon Musk
+  quote: the most epic chip-building effort
+  as_of: '2026-08-06'

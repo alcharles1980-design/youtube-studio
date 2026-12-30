@@ -213,3 +213,7 @@
 
 ## Albert, 29 Dec 2026 19:03 ET: still areas, bare background and shot rotation only advise on scene films
 - 2026-12-29 19:03 ET: He was asked: "Three picture checks (still areas, bare background, similar shots in a row): v7 still fails them, mostly because they misread this film style. May I stop using them on films like this?" Albert, 29 Dec 2026 19:03 ET: "4. Ok". Films like this = filmed from visuals/SCENES.yaml (`scene_plan.filmed`). MOTION (`motion_check.py`), FRAME (`frame_fill.py`) and SHOTS (`shot_kind.py`) are still run and shown as one NOTE line with the count; they do not block, and "not measured" only advises too. Decided in one place (`scene_plan.advisory`). Every other check (including no 3D, no flashing) and every other video: unchanged.
+
+## 2026-12-29: the story standard is SpaceX v6 (Albert's decision, 21:19 ET)
+- Albert: "1. V6 is excellent the story telling approach made all the difference and so did the quotes / We need to set this as our new standard and approach / Lock this into our rules".
+- Held by RULES R27 (dated line), `channel/STORY_STANDARD.md` and `contract_check.py` STORY. The limits (6 quote paragraphs, one within 320 words, no 900 words without, dated rows), the reading for other video types and the benchmark split are ours.

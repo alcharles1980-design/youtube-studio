@@ -16,6 +16,7 @@ template and the agent files it touches.
   visible picture changes a minute, 25+ in the opening; 0 holds into a chapter; -16 LUFS; 0 number misreads; 0 known-wrong
   wordings; Albert's notes on the first cut: aim for none.
 - How to match it first time: `channel/FIRST_CUT.md`; every past mistake: `channel/PILOT_LESSONS.md`.
+- R27 -> tell it through the person; SpaceX v6 is the model (contract_check)
 
 ## 2. Every stage: what you must check before you hand off
 | Stage (agent) | Read first | Checks that must pass |
