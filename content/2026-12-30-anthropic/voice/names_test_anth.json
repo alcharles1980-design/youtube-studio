@@ -2,18 +2,20 @@
  {
   "p": 0,
   "idx": [
+   4,
+   5,
    6
   ],
   "full_row": 3,
-  "say": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
-  "text": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "say": "Following the money turns up two awkward facts. In the first nine months of twenty twenty-six, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "text": "Following the money turns up two awkward facts. In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
   "sec": "Hook",
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Following the money turns up two awkward facts. In the first nine months of twenty twenty-six, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
     "seed": 2000
    }
   ]
@@ -21,18 +23,19 @@
  {
   "p": 1,
   "idx": [
-   6
+   7,
+   8
   ],
-  "full_row": 3,
-  "say": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
-  "text": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "full_row": 4,
+  "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+  "text": "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only 800 billion.",
   "sec": "Hook",
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "And its chief executive, Dario Ah-mo-day, has sold shares of his own three times.",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
     "seed": 2001
    }
   ]
@@ -40,18 +43,19 @@
  {
   "p": 2,
   "idx": [
-   47
+   35,
+   36
   ],
-  "full_row": 21,
-  "say": "He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela.",
-  "text": "He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.",
-  "sec": "Chapter 2: Under oath",
+  "full_row": 16,
+  "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
+  "text": "As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
+  "sec": "Chapter 1: What the dollar buys",
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela.",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
     "seed": 2002
    }
   ]
@@ -59,19 +63,20 @@
  {
   "p": 3,
   "idx": [
-   64,
-   65
+   43,
+   44,
+   45
   ],
-  "full_row": 29,
-  "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six.",
-  "text": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026.",
-  "sec": "Chapter 3: Who is at the door",
+  "full_row": 19,
+  "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else.",
+  "text": "Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else.",
+  "sec": "Chapter 2: Under oath",
   "takes": [
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six.",
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else.",
     "seed": 2003
    }
   ]
@@ -79,18 +84,20 @@
  {
   "p": 4,
   "idx": [
-   104
+   48,
+   49,
+   50
   ],
-  "full_row": 43,
-  "say": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
-  "text": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
-  "sec": "Chapter 4: The bet",
+  "full_row": 21,
+  "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe.",
+  "text": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March 2022, on making AI much bigger, and safe.",
+  "sec": "Chapter 2: Under oath",
   "takes": [
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
+    "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe.",
     "seed": 2004
    }
   ]
@@ -98,18 +105,19 @@
  {
   "p": 5,
   "idx": [
-   141
+   52,
+   53
   ],
-  "full_row": 60,
-  "say": "Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
-  "text": "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.",
-  "sec": "Chapter 6: What if the customers leave?",
+  "full_row": 23,
+  "say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to twenty-five years in prison.",
+  "text": "One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to 25 years in prison.",
+  "sec": "Chapter 2: Under oath",
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to twenty-five years in prison.",
     "seed": 2005
    }
   ]
@@ -117,18 +125,18 @@
  {
   "p": 6,
   "idx": [
-   115
+   54
   ],
-  "full_row": 48,
-  "say": "On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now.",
-  "text": "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now.",
-  "sec": "Chapter 5: Listing day",
+  "full_row": 24,
+  "say": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
+  "text": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
+  "sec": "Chapter 2: Under oath",
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now.",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
     "seed": 2006
    }
   ]
@@ -136,18 +144,20 @@
  {
   "p": 7,
   "idx": [
-   168
+   59,
+   60,
+   61
   ],
-  "full_row": 73,
-  "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
-  "text": "And the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
-  "sec": "Chapter 6: What if the customers leave?",
+  "full_row": 27,
+  "say": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July twenty twenty-five about taking it from the Middle East.",
+  "text": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July 2025 about taking it from the Middle East.",
+  "sec": "Chapter 3: Who is at the door",
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July twenty twenty-five about taking it from the Middle East.",
     "seed": 2007
    }
   ]
@@ -155,18 +165,20 @@
  {
   "p": 8,
   "idx": [
-   50
+   62,
+   63,
+   64
   ],
-  "full_row": 23,
-  "say": "One big cheque, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX.",
-  "text": "One big cheque, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX.",
-  "sec": "Chapter 2: Under oath",
+  "full_row": 28,
+  "say": "Wired magazine got hold of the note, which we haven't seen in full. By its account, he granted that this would probably enrich dictators, his own word. This is a real downside and I'm not thrilled about it, he wrote.",
+  "text": "WIRED magazine got hold of the note, which we haven't seen in full. By its account, he granted that this would probably enrich \"dictators\", his own word. \"This is a real downside and I'm not thrilled about it,\" he wrote.",
+  "sec": "Chapter 3: Who is at the door",
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
+    "exag": 0.37,
     "cfg": 0.36,
-    "say": "One big cheque, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX.",
+    "say": "Wired magazine got hold of the note, which we haven't seen in full. By its account, he granted that this would probably enrich dictators, his own word. This is a real downside and I'm not thrilled about it, he wrote.",
     "seed": 2008
    }
   ]
@@ -174,18 +186,20 @@
  {
   "p": 9,
   "idx": [
-   169
+   66,
+   67,
+   68
   ],
-  "full_row": 74,
-  "say": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI.",
-  "text": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI.",
-  "sec": "Chapter 6: What if the customers leave?",
+  "full_row": 30,
+  "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money.",
+  "text": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026. Amodei had named the downside, and the company had taken the money.",
+  "sec": "Chapter 3: Who is at the door",
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI.",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money.",
     "seed": 2009
    }
   ]
@@ -193,19 +207,247 @@
  {
   "p": 10,
   "idx": [
-   7
+   87,
+   88,
+   89
   ],
-  "full_row": 4,
-  "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six.",
-  "text": "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.",
-  "sec": "Hook",
+  "full_row": 38,
+  "say": "It comes down to a bet, and to hear Amodei tell it, he's the careful one. On stage at the DealBook Summit in December twenty twenty-five, he said some players in AI pull the risk dial too far. About himself he said, I try to plan in a conservative way, so I plan for the lower side of it.",
+  "text": "It comes down to a bet, and to hear Amodei tell it, he's the careful one. On stage at the DealBook Summit in December 2025, he said some players in AI \"pull the risk dial too far\". About himself he said, \"I try to plan in a conservative way, so I plan for the lower side of it.\"",
+  "sec": "Chapter 4: The bet",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "It comes down to a bet, and to hear Amodei tell it, he's the careful one. On stage at the DealBook Summit in December twenty twenty-five, he said some players in AI pull the risk dial too far. About himself he said, I try to plan in a conservative way, so I plan for the lower side of it.",
+    "seed": 2010
+   }
+  ]
+ },
+ {
+  "p": 11,
+  "idx": [
+   101,
+   102,
+   103
+  ],
+  "full_row": 43,
+  "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane.",
+  "text": "All seven founders signed a letter inside the prospectus, dated 18 November 2026. Some investments, they wrote, \"may seem irresponsibly large at first glance\". Their aim was to be \"bold but sane\".",
+  "sec": "Chapter 4: The bet",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane.",
+    "seed": 2011
+   }
+  ]
+ },
+ {
+  "p": 12,
+  "idx": [
+   107,
+   108
+  ],
+  "full_row": 45,
+  "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
+  "text": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
+  "sec": "Chapter 4: The bet",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
+    "seed": 2012
+   }
+  ]
+ },
+ {
+  "p": 13,
+  "idx": [
+   118,
+   119,
+   120
+  ],
+  "full_row": 50,
+  "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have.",
+  "text": "It comes from the side door, which Anthropic was about to open to everyone. On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now. The biggest reason, he said, \"goes back to these compute bets\", and he added that \"the more cash we have on hand, the more buffer we have\".",
+  "sec": "Chapter 5: Listing day",
   "takes": [
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six.",
-    "seed": 2010
+    "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have.",
+    "seed": 2013
+   }
+  ]
+ },
+ {
+  "p": 14,
+  "idx": [
+   121,
+   122,
+   123
+  ],
+  "full_row": 51,
+  "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays.",
+  "text": "Six days later, its shares began trading on the Nasdaq. The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays.",
+  "sec": "Chapter 5: Listing day",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays.",
+    "seed": 2014
+   }
+  ]
+ },
+ {
+  "p": 15,
+  "idx": [
+   144,
+   145,
+   146
+  ],
+  "full_row": 62,
+  "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
+  "text": "One very powerful user, the US military, has already ordered Claude out. The military had been using Claude since 2024, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
+    "seed": 2015
+   }
+  ]
+ },
+ {
+  "p": 16,
+  "idx": [
+   154,
+   155,
+   156
+  ],
+  "full_row": 66,
+  "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
+  "text": "In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
+    "seed": 2016
+   }
+  ]
+ },
+ {
+  "p": 17,
+  "idx": [
+   158,
+   159
+  ],
+  "full_row": 68,
+  "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next.",
+  "text": "The week he met Hegseth, Amodei told the American network CBS that the \"impact of this designation is fairly small\". Sales more than doubled after that, from 4.7 billion dollars that quarter to 11.6 billion the next.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next.",
+    "seed": 2017
+   }
+  ]
+ },
+ {
+  "p": 18,
+  "idx": [
+   167,
+   168
+  ],
+  "full_row": 73,
+  "say": "Some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven.",
+  "text": "Some of its own subscribers are suing it, as are music publishers, Reddit and four US states. Anthropic disputes the claims, and they remain unproven.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven.",
+    "seed": 2018
+   }
+  ]
+ },
+ {
+  "p": 19,
+  "idx": [
+   175
+  ],
+  "full_row": 77,
+  "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
+  "text": "And the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
+  "sec": "Chapter 6: What if the customers leave?",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
+    "seed": 2019
+   }
+  ]
+ },
+ {
+  "p": 20,
+  "idx": [
+   176,
+   177,
+   178
+  ],
+  "full_row": 78,
+  "say": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI. Anthropic, he said, would be worth nothing. But for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models.",
+  "text": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI. Anthropic, he said, would be \"worth nothing\". But \"for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models\".",
+  "sec": "Chapter 6: What if the customers leave?",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI. Anthropic, he said, would be worth nothing. But for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models.",
+    "seed": 2020
+   }
+  ]
+ },
+ {
+  "p": 21,
+  "idx": [
+   4,
+   5,
+   6
+  ],
+  "full_row": 3,
+  "say": "Following the money turns up two awkward facts. In the first nine months of twenty twenty-six, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "text": "Following the money turns up two awkward facts. In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "sec": "Hook",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Following the money turns up two awkward facts. In the first nine months of twenty twenty-six, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Ah-mo-day, has sold shares of his own three times.",
+    "seed": 2021
    }
   ]
  }

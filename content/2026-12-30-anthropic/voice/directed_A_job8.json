@@ -1,14 +1,57 @@
 [
  {
-  "p": 20,
-  "say": "So its money came in at the side door with a string tied to it, leading to the back.",
+  "p": 18,
+  "say": "One answer came out in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic.",
   "idx": [
+   40,
+   41,
+   42
+  ],
+  "text": "One answer came out in the US Senate. Amodei was under oath, on 25 July 2023, when a senator asked him about Google. \"They don't control any board seats,\" he said, \"but yes, Google is an investor in Anthropic.\"",
+  "sec": "Chapter 2: Under oath",
+  "para": 13,
+  "full_row": 18,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One answer came out in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One answer came out in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One answer came out in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One answer came out in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   }
+  ]
+ },
+ {
+  "p": 19,
+  "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else.",
+  "idx": [
+   43,
+   44,
    45
   ],
-  "text": "So its money came in at the side door with a string tied to it, leading to the back.",
+  "text": "Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else.",
   "sec": "Chapter 2: Under oath",
   "para": 14,
-  "full_row": 20,
+  "full_row": 19,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -16,118 +59,81 @@
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "So its money came in at the side door with a string tied to it, leading to the back."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So its money came in at the side door with a string tied to it, leading to the back."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
    }
   ]
  },
  {
-  "p": 21,
-  "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe.",
+  "p": 23,
+  "say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to twenty-five years in prison.",
   "idx": [
-   46,
-   47,
-   48
+   52,
+   53
   ],
-  "text": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March 2022, on making AI much bigger, and safe.",
+  "text": "One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to 25 years in prison.",
   "sec": "Chapter 2: Under oath",
-  "para": 15,
-  "full_row": 21,
+  "para": 16,
+  "full_row": 23,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to twenty-five years in prison."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to twenty-five years in prison."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to twenty-five years in prison."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to twenty-five years in prison."
    }
   ]
  },
  {
-  "p": 25,
+  "p": 26,
   "say": "You just accept the trade offs. But who could write cheques big enough?",
   "idx": [
-   56
+   58
   ],
   "text": "You just accept the trade offs.\" But who could write cheques big enough?",
   "sec": "Chapter 2: Under oath",
   "para": 17,
-  "full_row": 25,
+  "full_row": 26,
   "name": "anth1",
   "new_only": false,
   "takes": [
-   {
-    "ver": "A",
-    "exag": 0.62,
-    "cfg": 0.34,
-    "say": "You just accept the trade offs. But who could write cheques big enough?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.62,
-    "cfg": 0.34,
-    "say": "You just accept the trade offs. But who could write cheques big enough?"
-   },
    {
     "ver": "A",
     "exag": 0.62,
@@ -155,30 +161,18 @@
   ]
  },
  {
-  "p": 28,
+  "p": 29,
   "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on.",
   "idx": [
-   63
+   65
   ],
   "text": "\"Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.\"",
   "sec": "Chapter 3: Who is at the door",
   "para": 18,
-  "full_row": 28,
+  "full_row": 29,
   "name": "anth1",
   "new_only": false,
   "takes": [
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
-   },
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
-   },
    {
     "ver": "A",
     "exag": 0.37,
@@ -206,332 +200,218 @@
   ]
  },
  {
-  "p": 38,
-  "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them.",
+  "p": 34,
+  "say": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew. By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of twenty twenty-six, roughly double the year before. Some may have gone to other partners.",
   "idx": [
-   88,
-   89,
-   90
+   78,
+   79,
+   80
   ],
-  "text": "But the computers have to be bought a year or more ahead. \"If you're off by a couple years,\" he said in February 2026, \"that can be ruinous.\" If he orders too few, customers go without. If he orders too many, the bills arrive without them.",
+  "text": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew. By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of 2026, roughly double the year before. Some may have gone to other partners.",
+  "sec": "Chapter 3: Who is at the door",
+  "para": 22,
+  "full_row": 34,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew. By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of twenty twenty-six, roughly double the year before. Some may have gone to other partners."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew. By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of twenty twenty-six, roughly double the year before. Some may have gone to other partners."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew. By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of twenty twenty-six, roughly double the year before. Some may have gone to other partners."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew. By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of twenty twenty-six, roughly double the year before. Some may have gone to other partners."
+   }
+  ]
+ },
+ {
+  "p": 37,
+  "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?",
+  "idx": [
+   85,
+   86
+  ],
+  "text": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?",
+  "sec": "Chapter 3: Who is at the door",
+  "para": 23,
+  "full_row": 37,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?"
+   }
+  ]
+ },
+ {
+  "p": 45,
+  "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
+  "idx": [
+   107,
+   108
+  ],
+  "text": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
   "sec": "Chapter 4: The bet",
-  "para": 25,
-  "full_row": 38,
+  "para": 28,
+  "full_row": 45,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
    },
    {
     "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
    },
    {
     "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
    },
    {
     "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
    }
   ]
  },
  {
-  "p": 47,
-  "say": "The company says its cash, its sales and its credit line together are enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?",
+  "p": 58,
+  "say": "The company's own till was already well filled before the listing. At the end of September twenty twenty-six, it had about a hundred and thirty-two billion dollars on hand. That's nearly as much as its investors had paid in, although some of it came from customers and loans.",
   "idx": [
-   111,
-   112,
-   113
+   135,
+   136,
+   137
   ],
-  "text": "The company says its cash, its sales and its credit line together are enough for at least the next 12 months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?",
-  "sec": "Chapter 4: The bet",
-  "para": 31,
-  "full_row": 47,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The company says its cash, its sales and its credit line together are enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The company says its cash, its sales and its credit line together are enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The company says its cash, its sales and its credit line together are enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The company says its cash, its sales and its credit line together are enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The company says its cash, its sales and its credit line together are enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The company says its cash, its sales and its credit line together are enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?"
-   }
-  ]
- },
- {
-  "p": 55,
-  "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
-  "idx": [
-   129
-  ],
-  "text": "Amodei wrote in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\" The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
+  "text": "The company's own till was already well filled before the listing. At the end of September 2026, it had about 132 billion dollars on hand. That's nearly as much as its investors had paid in, although some of it came from customers and loans.",
   "sec": "Chapter 5: Listing day",
-  "para": 35,
-  "full_row": 55,
+  "para": 36,
+  "full_row": 58,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.52,
-    "cfg": 0.32,
-    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The company's own till was already well filled before the listing. At the end of September twenty twenty-six, it had about a hundred and thirty-two billion dollars on hand. That's nearly as much as its investors had paid in, although some of it came from customers and loans."
    },
    {
     "ver": "A",
-    "exag": 0.52,
-    "cfg": 0.32,
-    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The company's own till was already well filled before the listing. At the end of September twenty twenty-six, it had about a hundred and thirty-two billion dollars on hand. That's nearly as much as its investors had paid in, although some of it came from customers and loans."
    },
    {
     "ver": "A",
-    "exag": 0.52,
-    "cfg": 0.32,
-    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The company's own till was already well filled before the listing. At the end of September twenty twenty-six, it had about a hundred and thirty-two billion dollars on hand. That's nearly as much as its investors had paid in, although some of it came from customers and loans."
    },
    {
     "ver": "A",
-    "exag": 0.52,
-    "cfg": 0.32,
-    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
-   },
-   {
-    "ver": "A",
-    "exag": 0.52,
-    "cfg": 0.32,
-    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
-   },
-   {
-    "ver": "A",
-    "exag": 0.52,
-    "cfg": 0.32,
-    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The company's own till was already well filled before the listing. At the end of September twenty twenty-six, it had about a hundred and thirty-two billion dollars on hand. That's nearly as much as its investors had paid in, although some of it came from customers and loans."
    }
   ]
  },
  {
-  "p": 63,
-  "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk.",
+  "p": 75,
+  "say": "He also says Anthropic and six of its suppliers are essentially passing the same money back and forth. Anthropic's letter to the regulator covers one part of that, the clouds as customers.",
   "idx": [
-   146,
-   147,
-   148
+   171,
+   172
   ],
-  "text": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure \"whether Claude would perform as needed and intended\". The department named Anthropic a supply-chain risk.",
+  "text": "He also says Anthropic and six of its suppliers \"are essentially passing the same money back and forth\". Anthropic's letter to the regulator covers one part of that, the clouds as customers.",
   "sec": "Chapter 6: What if the customers leave?",
-  "para": 39,
-  "full_row": 63,
+  "para": 44,
+  "full_row": 75,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "He also says Anthropic and six of its suppliers are essentially passing the same money back and forth. Anthropic's letter to the regulator covers one part of that, the clouds as customers."
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "He also says Anthropic and six of its suppliers are essentially passing the same money back and forth. Anthropic's letter to the regulator covers one part of that, the clouds as customers."
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "He also says Anthropic and six of its suppliers are essentially passing the same money back and forth. Anthropic's letter to the regulator covers one part of that, the clouds as customers."
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "He also says Anthropic and six of its suppliers are essentially passing the same money back and forth. Anthropic's letter to the regulator covers one part of that, the clouds as customers."
    }
   ]
  },
  {
-  "p": 76,
-  "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion.",
-  "idx": [
-   174,
-   175,
-   176
-  ],
-  "text": "Amodei half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\". It was reported to be 300 million dollars then. Google has put in far more since, and has been promised at least about 121 billion.",
-  "sec": "Payoff",
-  "para": 46,
-  "full_row": 76,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
-   }
-  ]
- },
- {
-  "p": 79,
-  "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
-  "idx": [
-   182,
-   183,
-   184
-  ],
-  "text": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
-  "sec": "Payoff",
-  "para": 49,
-  "full_row": 79,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
-   }
-  ]
- },
- {
-  "p": 81,
-  "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
+  "p": 82,
+  "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised.",
   "idx": [
    186,
    187
   ],
-  "text": "By the end of March 2027, the fixed periods of its SpaceX deals will be over, and either side can then walk away on 90 days' notice. Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
-  "sec": "Close",
-  "para": 50,
-  "full_row": 81,
+  "text": "For every dollar of sales in the first nine months of 2026, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised.",
+  "sec": "Payoff",
+  "para": 48,
+  "full_row": 82,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -539,37 +419,64 @@
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
+   }
+  ]
+ },
+ {
+  "p": 87,
+  "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
+  "idx": [
+   195
+  ],
+  "text": "Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
+  "sec": "Close",
+  "para": 50,
+  "full_row": 87,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+    "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
    },
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+    "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
    }
   ]
  }

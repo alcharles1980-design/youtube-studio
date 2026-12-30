@@ -1,31 +1,19 @@
 [
  {
-  "p": 26,
+  "p": 27,
   "say": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July twenty twenty-five about taking it from the Middle East.",
   "idx": [
-   57,
-   58,
-   59
+   59,
+   60,
+   61
   ],
   "text": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July 2025 about taking it from the Middle East.",
   "sec": "Chapter 3: Who is at the door",
   "para": 18,
-  "full_row": 26,
+  "full_row": 27,
   "name": "anth1",
   "new_only": false,
   "takes": [
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July twenty twenty-five about taking it from the Middle East."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July twenty twenty-five about taking it from the Middle East."
-   },
    {
     "ver": "A",
     "exag": 0.45,
@@ -53,174 +41,218 @@
   ]
  },
  {
-  "p": 34,
-  "say": "Either way, it's gone before Anthropic pays for a single computer.",
+  "p": 30,
+  "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money.",
   "idx": [
-   79
+   66,
+   67,
+   68
   ],
-  "text": "Either way, it's gone before Anthropic pays for a single computer.",
+  "text": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026. Amodei had named the downside, and the company had taken the money.",
   "sec": "Chapter 3: Who is at the door",
-  "para": 22,
-  "full_row": 34,
+  "para": 19,
+  "full_row": 30,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
    }
   ]
  },
  {
-  "p": 45,
-  "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion.",
+  "p": 36,
+  "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors.",
   "idx": [
-   106,
-   107,
-   108
+   82,
+   83,
+   84
   ],
-  "text": "The first bills are already falling due, about 71 billion dollars of them in the 12 months from 30 September 2026. Suppose Anthropic sells the 17 billion we started with every quarter for a year. That makes about 68 billion.",
-  "sec": "Chapter 4: The bet",
-  "para": 30,
-  "full_row": 45,
+  "text": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft \"simultaneously serve as our investors, customers, distribution partners, and competitors\".",
+  "sec": "Chapter 3: Who is at the door",
+  "para": 23,
+  "full_row": 36,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
+   }
+  ]
+ },
+ {
+  "p": 42,
+  "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt.",
+  "idx": [
+   99,
+   100
+  ],
+  "text": "The ones that hadn't started yet came to about 50 billion dollars at the end of 2025. Nine months later, they came to about 451 billion, about nine times as much, and about half of everything on the receipt.",
+  "sec": "Chapter 4: The bet",
+  "para": 26,
+  "full_row": 42,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
+   }
+  ]
+ },
+ {
+  "p": 43,
+  "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane.",
+  "idx": [
+   101,
+   102,
+   103
+  ],
+  "text": "All seven founders signed a letter inside the prospectus, dated 18 November 2026. Some investments, they wrote, \"may seem irresponsibly large at first glance\". Their aim was to be \"bold but sane\".",
+  "sec": "Chapter 4: The bet",
+  "para": 27,
+  "full_row": 43,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane."
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane."
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane."
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane."
    }
   ]
  },
  {
   "p": 48,
-  "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have.",
+  "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
   "idx": [
-   114,
-   115,
-   116
+   113,
+   114
   ],
-  "text": "It comes from the side door, which Anthropic was about to open to everyone. On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now. The biggest reason, he said, \"goes back to these compute bets\", and he added that \"the more cash we have on hand, the more buffer we have\".",
-  "sec": "Chapter 5: Listing day",
-  "para": 32,
+  "text": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
+  "sec": "Chapter 4: The bet",
+  "para": 30,
   "full_row": 48,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
    }
   ]
  },
  {
-  "p": 53,
-  "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, this time to a group of shareholders. How much each sold those two times isn't given.",
+  "p": 56,
+  "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together.",
   "idx": [
-   125,
-   126,
-   127
+   133
   ],
-  "text": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April 2026, this time to a group of shareholders. How much each sold those two times isn't given.",
+  "text": "Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.",
   "sec": "Chapter 5: Listing day",
   "para": 34,
-  "full_row": 53,
+  "full_row": 56,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -228,52 +260,79 @@
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, this time to a group of shareholders. How much each sold those two times isn't given."
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, this time to a group of shareholders. How much each sold those two times isn't given."
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, this time to a group of shareholders. How much each sold those two times isn't given."
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, this time to a group of shareholders. How much each sold those two times isn't given."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, this time to a group of shareholders. How much each sold those two times isn't given."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, this time to a group of shareholders. How much each sold those two times isn't given."
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
    }
   ]
  },
  {
-  "p": 60,
-  "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
+  "p": 59,
+  "say": "So on our reading, much of the investors' money was still in the till.",
   "idx": [
-   139,
-   140,
-   141
+   138
   ],
-  "text": "One very powerful user, the US military, has already ordered Claude out. The military had been using Claude since 2024, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.",
+  "text": "So on our reading, much of the investors' money was still in the till.",
+  "sec": "Chapter 5: Listing day",
+  "para": 36,
+  "full_row": 59,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So on our reading, much of the investors' money was still in the till."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So on our reading, much of the investors' money was still in the till."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So on our reading, much of the investors' money was still in the till."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So on our reading, much of the investors' money was still in the till."
+   }
+  ]
+ },
+ {
+  "p": 63,
+  "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
+  "idx": [
+   147,
+   148,
+   149
+  ],
+  "text": "Hegseth praised Claude and then gave him three days to accept that the military could put it to \"all lawful uses\". Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 38,
-  "full_row": 60,
+  "full_row": 63,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -281,52 +340,38 @@
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six."
+    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six."
+    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six."
+    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six."
+    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
    }
   ]
  },
  {
-  "p": 64,
-  "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
+  "p": 67,
+  "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again.",
   "idx": [
-   149,
-   150,
-   151
+   157
   ],
-  "text": "In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
+  "text": "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 39,
-  "full_row": 64,
+  "full_row": 67,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -334,244 +379,107 @@
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
    }
   ]
  },
  {
-  "p": 66,
-  "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next.",
+  "p": 72,
+  "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. Then there are the courts.",
   "idx": [
-   153,
-   154
+   164,
+   165,
+   166
   ],
-  "text": "The week he met Hegseth, Amodei told the American network CBS that the \"impact of this designation is fairly small\". Sales more than doubled after that, from 4.7 billion dollars that quarter to 11.6 billion the next.",
+  "text": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by \"taking harmful actions that no user or third party directed\". Then there are the courts.",
   "sec": "Chapter 6: What if the customers leave?",
-  "para": 40,
-  "full_row": 66,
+  "para": 42,
+  "full_row": 72,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. Then there are the courts."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. Then there are the courts."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. Then there are the courts."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next."
-   }
-  ]
- },
- {
-  "p": 73,
-  "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
-  "idx": [
-   168
-  ],
-  "text": "And the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
-  "sec": "Chapter 6: What if the customers leave?",
-  "para": 44,
-  "full_row": 73,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. Then there are the courts."
    }
   ]
  },
  {
   "p": 80,
-  "say": "Anthropic says what it has promised the biggest of them, not what it has paid them.",
+  "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion.",
   "idx": [
-   185
+   181,
+   182,
+   183
   ],
-  "text": "Anthropic says what it has promised the biggest of them, not what it has paid them.",
+  "text": "Amodei half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\". It was reported to be 300 million dollars then. Google has put in far more since, and has been promised at least about 121 billion.",
   "sec": "Payoff",
-  "para": 49,
+  "para": 46,
   "full_row": 80,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
    },
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
-   }
-  ]
- },
- {
-  "p": 82,
-  "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?",
-  "idx": [
-   188,
-   189,
-   190
-  ],
-  "text": "This video is for education only, not investment advice. In that Senate room in 2023, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?",
-  "sec": "Close",
-  "para": 51,
-  "full_row": 82,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
    }
   ]
  }

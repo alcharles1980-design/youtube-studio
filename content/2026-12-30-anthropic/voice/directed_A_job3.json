@@ -1,82 +1,138 @@
 [
  {
-  "p": 35,
-  "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors.",
+  "p": 25,
+  "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way.",
   "idx": [
-   80,
-   81,
-   82
+   55,
+   56,
+   57
   ],
-  "text": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft \"simultaneously serve as our investors, customers, distribution partners, and competitors\".",
+  "text": "Two weeks after the Senate hearing, in August 2023, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, \"you just find a way.",
+  "sec": "Chapter 2: Under oath",
+  "para": 17,
+  "full_row": 25,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
+   }
+  ]
+ },
+ {
+  "p": 31,
+  "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
+  "idx": [
+   69,
+   70,
+   71
+  ],
+  "text": "Let's follow Amazon round the shop. At the side door, it had put in 18 billion dollars by September 2026. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
   "sec": "Chapter 3: Who is at the door",
-  "para": 23,
+  "para": 20,
+  "full_row": 31,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+   }
+  ]
+ },
+ {
+  "p": 35,
+  "say": "Either way, it's gone before Anthropic pays for a single computer.",
+  "idx": [
+   81
+  ],
+  "text": "Either way, it's gone before Anthropic pays for a single computer.",
+  "sec": "Chapter 3: Who is at the door",
+  "para": 22,
   "full_row": 35,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Either way, it's gone before Anthropic pays for a single computer."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Either way, it's gone before Anthropic pays for a single computer."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Either way, it's gone before Anthropic pays for a single computer."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Either way, it's gone before Anthropic pays for a single computer."
    }
   ]
  },
  {
-  "p": 44,
+  "p": 46,
   "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions.",
   "idx": [
-   105
+   109
   ],
   "text": "About half of the 900 billion isn't expected to be spent until after 2030, and about a fifth can still be ended or depends on conditions.",
   "sec": "Chapter 4: The bet",
   "para": 29,
-  "full_row": 44,
+  "full_row": 46,
   "name": "anth1",
   "new_only": false,
   "takes": [
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions."
-   },
    {
     "ver": "A",
     "exag": 0.55,
@@ -104,16 +160,58 @@
   ]
  },
  {
-  "p": 49,
-  "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it from seven of Anthropic's own suppliers and partners.",
+  "p": 47,
+  "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion.",
   "idx": [
-   117,
-   118
+   110,
+   111,
+   112
   ],
-  "text": "Six days later, its shares began trading on the Nasdaq. The sale raised about 119.5 billion dollars, about 26 billion of it from seven of Anthropic's own suppliers and partners.",
+  "text": "The first bills are already falling due, about 71 billion dollars of them in the 12 months from 30 September 2026. Suppose Anthropic sells the 17 billion we started with every quarter for a year. That makes about 68 billion.",
+  "sec": "Chapter 4: The bet",
+  "para": 30,
+  "full_row": 47,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   }
+  ]
+ },
+ {
+  "p": 51,
+  "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays.",
+  "idx": [
+   121,
+   122,
+   123
+  ],
+  "text": "Six days later, its shares began trading on the Nasdaq. The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays.",
   "sec": "Chapter 5: Listing day",
   "para": 33,
-  "full_row": 49,
+  "full_row": 51,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -121,100 +219,37 @@
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it from seven of Anthropic's own suppliers and partners."
+    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it from seven of Anthropic's own suppliers and partners."
+    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it from seven of Anthropic's own suppliers and partners."
+    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it from seven of Anthropic's own suppliers and partners."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it from seven of Anthropic's own suppliers and partners."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it from seven of Anthropic's own suppliers and partners."
-   }
-  ]
- },
- {
-  "p": 52,
-  "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold.",
-  "idx": [
-   122,
-   123,
-   124
-  ],
-  "text": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold.",
-  "sec": "Chapter 5: Listing day",
-  "para": 34,
-  "full_row": 52,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
+    "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays."
    }
   ]
  },
  {
   "p": 54,
-  "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together.",
+  "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold.",
   "idx": [
-   128
+   127,
+   128,
+   129
   ],
-  "text": "Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.",
+  "text": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold.",
   "sec": "Chapter 5: Listing day",
   "para": 34,
   "full_row": 54,
@@ -225,314 +260,117 @@
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   }
-  ]
- },
- {
-  "p": 59,
-  "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
-  "idx": [
-   137,
-   138
-  ],
-  "text": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
-  "sec": "Chapter 5: Listing day",
-  "para": 37,
-  "full_row": 59,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
-   }
-  ]
- },
- {
-  "p": 61,
-  "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
-  "idx": [
-   142,
-   143,
-   144
-  ],
-  "text": "Hegseth praised Claude and then gave him three days to accept that the military could put it to \"all lawful uses\". Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
-  "sec": "Chapter 6: What if the customers leave?",
-  "para": 38,
-  "full_row": 61,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
-   }
-  ]
- },
- {
-  "p": 68,
-  "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
-  "idx": [
-   156,
-   157,
-   158
-  ],
-  "text": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, 5 to 7 percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
-  "sec": "Chapter 6: What if the customers leave?",
-  "para": 41,
-  "full_row": 68,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them."
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
    }
   ]
  },
  {
   "p": 69,
-  "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. And some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states.",
+  "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses.",
   "idx": [
-   159,
-   160,
-   161
+   160
   ],
-  "text": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by \"taking harmful actions that no user or third party directed\". And some of its own subscribers are suing it, as are music publishers, Reddit and four US states.",
+  "text": "Yet the company's prospectus still warned in November 2026 that it \"may experience material revenue losses\".",
   "sec": "Chapter 6: What if the customers leave?",
-  "para": 42,
+  "para": 40,
   "full_row": 69,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. And some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. And some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. And some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. And some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. And some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. And some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
    }
   ]
  },
  {
   "p": 70,
-  "say": "Anthropic disputes the claims, and they remain unproven.",
+  "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop.",
   "idx": [
+   161,
    162
   ],
-  "text": "Anthropic disputes the claims, and they remain unproven.",
+  "text": "The five biggest customers brought in about a quarter of all sales in the first nine months of 2026. Many of the top ones can cut back whenever they like, and some can stop.",
   "sec": "Chapter 6: What if the customers leave?",
-  "para": 42,
+  "para": 41,
   "full_row": 70,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Anthropic disputes the claims, and they remain unproven."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Anthropic disputes the claims, and they remain unproven."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Anthropic disputes the claims, and they remain unproven."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
    },
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Anthropic disputes the claims, and they remain unproven."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Anthropic disputes the claims, and they remain unproven."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Anthropic disputes the claims, and they remain unproven."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
    }
   ]
  },
  {
-  "p": 72,
-  "say": "Of Anthropic and its biggest suppliers, Scherer says that they are essentially passing the same money back and forth. Anthropic's letter to the regulator points the other way. Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer.",
+  "p": 71,
+  "say": "By the company's own estimate, five to seven percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
   "idx": [
-   165,
-   166,
-   167
+   163
   ],
-  "text": "Of Anthropic and its biggest suppliers, Scherer says that they \"are essentially passing the same money back and forth\". Anthropic's letter to the regulator points the other way. Up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer.",
+  "text": "By the company's own estimate, 5 to 7 percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
   "sec": "Chapter 6: What if the customers leave?",
-  "para": 44,
-  "full_row": 72,
+  "para": 41,
+  "full_row": 71,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -540,37 +378,105 @@
     "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
-    "say": "Of Anthropic and its biggest suppliers, Scherer says that they are essentially passing the same money back and forth. Anthropic's letter to the regulator points the other way. Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer."
+    "say": "By the company's own estimate, five to seven percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them."
    },
    {
     "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
-    "say": "Of Anthropic and its biggest suppliers, Scherer says that they are essentially passing the same money back and forth. Anthropic's letter to the regulator points the other way. Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer."
+    "say": "By the company's own estimate, five to seven percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them."
    },
    {
     "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
-    "say": "Of Anthropic and its biggest suppliers, Scherer says that they are essentially passing the same money back and forth. Anthropic's letter to the regulator points the other way. Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer."
+    "say": "By the company's own estimate, five to seven percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them."
    },
    {
     "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
-    "say": "Of Anthropic and its biggest suppliers, Scherer says that they are essentially passing the same money back and forth. Anthropic's letter to the regulator points the other way. Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer."
+    "say": "By the company's own estimate, five to seven percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them."
+   }
+  ]
+ },
+ {
+  "p": 76,
+  "say": "Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers.",
+  "idx": [
+   173,
+   174
+  ],
+  "text": "Up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 44,
+  "full_row": 76,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers."
    },
    {
     "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
-    "say": "Of Anthropic and its biggest suppliers, Scherer says that they are essentially passing the same money back and forth. Anthropic's letter to the regulator points the other way. Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer."
+    "say": "Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers."
    },
    {
     "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
-    "say": "Of Anthropic and its biggest suppliers, Scherer says that they are essentially passing the same money back and forth. Anthropic's letter to the regulator points the other way. Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer."
+    "say": "Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers."
+   }
+  ]
+ },
+ {
+  "p": 79,
+  "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
+  "idx": [
+   179,
+   180
+  ],
+  "text": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 45,
+  "full_row": 79,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
    }
   ]
  }
