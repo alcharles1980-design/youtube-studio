@@ -615,3 +615,1052 @@ images:
     w: 1920
     h: 1088
     setting: black cars at night
+  an_p18_01:
+    p: 18
+    note: a narrow green side door in a brick alley with the long shadow of one visitor falling across the stone step, low evening sun, nobody in view.
+    w: 1920
+    h: 1088
+    setting: shop side door with a long shadow on the step
+  an_p18_02:
+    p: 18
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, front view with eyes lowered in thought, on the left half, deep ochre painted background.
+    w: 1920
+    h: 1088
+    setting: portrait on ochre ground
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
+  an_p18_03:
+    p: 18
+    note: aerial view of a straight highway crossing pale desert sand towards a cluster of glass towers beside the sea at pink dawn.
+    w: 1920
+    h: 1088
+    setting: desert highway to glass towers, Gulf dawn
+  an_p18_04:
+    p: 18
+    note: a plain cream envelope torn open along its top, completely blank, lying on a dark felt mat under one cool lamp, seen from above.
+    w: 1920
+    h: 1088
+    setting: torn envelope on a dark mat
+  an_p18_05:
+    p: 18
+    note: one heavy plain gold coin lying on deep black velvet, a single hard warm light, very close.
+    w: 1920
+    h: 1088
+    setting: one coin on black velvet
+  an_p18_06:
+    p: 18
+    note: a dark kitchen late at night, a half closed laptop on a wooden table seen from behind its lid, a mug beside it, one warm lamp, the right half deep shadow.
+    w: 1920
+    h: 1088
+    setting: late-night kitchen with a laptop lid
+  an_p18_07:
+    p: 18
+    note: an old brass balance with a white feather in one pan and a heavy grey stone in the other, plain dark blue wall, the right half empty.
+    w: 1920
+    h: 1088
+    setting: scales with a feather and a stone
+  an_p18_08:
+    p: 18
+    note: a dark empty office at night, one open laptop facing away on a long desk throwing a soft blue glow on the chair, the right half dark wall.
+    w: 1920
+    h: 1088
+    setting: 'office 2 of 2: a laptop''s blank glow in a dark office'
+  an_p19_01:
+    p: 19
+    note: the Doha waterfront skyline of glass towers across calm turquoise water with a wooden dhow boat, late golden sun.
+    w: 1920
+    h: 1088
+    setting: Doha waterfront skyline
+  an_p19_02:
+    p: 19
+    note: two completely blank polished brass plates screwed one above the other on a deep green painted door, very close, warm side light.
+    w: 1920
+    h: 1088
+    setting: two blank brass doorplates on the green door
+  an_p19_03:
+    p: 19
+    note: the Abu Dhabi corniche at noon, palm trees and white promenade beside bright blue sea with tall towers behind.
+    w: 1920
+    h: 1088
+    setting: Abu Dhabi corniche at noon
+  an_p19_04:
+    p: 19
+    note: the long shadows of two standing visitors facing each other across a pale marble floor in low sunlight, only the shadows, nobody in view.
+    w: 1920
+    h: 1088
+    setting: handshake shadows on a marble floor
+  an_p20_01:
+    p: 20
+    note: a huge parcel depot seen from high up, long curving conveyor belts carrying hundreds of plain brown boxes, warm daylight from roof windows.
+    w: 1920
+    h: 1088
+    setting: parcel depot conveyor
+  an_p20_02:
+    p: 20
+    note: one tall person seen from behind carrying a large plain brown parcel towards a narrow green side door in a sunny brick alley.
+    w: 1920
+    h: 1088
+    setting: tall figure with a parcel at the side door
+    people: true
+  an_p20_03:
+    p: 20
+    note: a wire shopping basket full of small plain white boxes on a green wooden shop counter, warm lamp light.
+    w: 1920
+    h: 1088
+    setting: counter with a basket of plain boxes
+  an_p20_04:
+    p: 20
+    note: a small card payment terminal with a completely blank dark screen on a counter, a few gold coins beside it, very close, cool light.
+    w: 1920
+    h: 1088
+    setting: card terminal with blank screen
+  an_p20_05:
+    p: 20
+    note: three matching wooden street carts with red, blue and yellow canvas roofs standing side by side on a sunny cobbled square, loaded with plain crates.
+    w: 1920
+    h: 1088
+    setting: three wooden fruit carts side by side
+  an_p20_06:
+    p: 20
+    note: a heavy wooden back door of a shop standing open at blue hour, tall wooden crates packed with rolled blank cream documents stacked right up to the step.
+    w: 1920
+    h: 1088
+    setting: back door with crates of contracts
+  an_p20_07:
+    p: 20
+    note: an old oak beam with a row of deep hand carved tally notches, very close, warm raking light.
+    w: 1920
+    h: 1088
+    setting: tally notches carved in a beam
+  an_p20_08:
+    p: 20
+    note: a plain white lorry at a loading bay with its rear open, tall wrapped computer cabinets waiting on the ramp, bright morning.
+    w: 1920
+    h: 1088
+    setting: lorry of new cabinets at a loading bay
+  an_p21_01:
+    p: 21
+    note: one small gold coin standing on a table, its round shadow thrown enormous across a warm cream plaster wall by a low lamp.
+    w: 1920
+    h: 1088
+    setting: coin casting a huge shadow on a plaster wall
+  an_p21_02:
+    p: 21
+    note: a fleet of folded blank white paper boats floating on a perfectly still grey pond at misty dawn.
+    w: 1920
+    h: 1088
+    setting: paper boat fleet on still water
+  an_p21_03:
+    p: 21
+    note: a tall old wooden filing cabinet with blank brass label holders, a lit brass lantern on top, deep shadow around.
+    w: 1920
+    h: 1088
+    setting: ledger cabinet with a lantern
+  an_p22_01:
+    p: 22
+    note: a small toll booth with a striped barrier in the middle of a long stone bridge on an overcast morning, one car waiting.
+    w: 1920
+    h: 1088
+    setting: toll booth on a bridge
+  an_p22_02:
+    p: 22
+    note: a wooden coin sorting tray with gold coins in rows and one third of them pushed apart into a separate compartment, seen from above.
+    w: 1920
+    h: 1088
+    setting: coin sorting tray
+  an_p22_03:
+    p: 22
+    note: a round crusty loaf on a wooden shop counter with one large wedge cut and pulled slightly away, a bread knife lying beside it, warm morning light.
+    w: 1920
+    h: 1088
+    setting: a slice taken from a round loaf
+  an_p22_04:
+    p: 22
+    note: a clear glass measuring jug without markings, one third full of golden honey, on a sunlit counter.
+    w: 1920
+    h: 1088
+    setting: measuring jug a third full
+  an_p22_05:
+    p: 22
+    note: rows of full burlap grain sacks inside an old mill with one sack set apart in a shaft of sunlight.
+    w: 1920
+    h: 1088
+    setting: grain sacks at a mill, one set aside
+  an_p22_06:
+    p: 22
+    note: a brass stand crowded with identical dark umbrellas by a rain streaked shop window, cool light.
+    w: 1920
+    h: 1088
+    setting: umbrella stand of identical umbrellas
+  an_p22_07:
+    p: 22
+    note: a white lighthouse on a rocky headland at dusk with a small locked iron box beside its red door.
+    w: 1920
+    h: 1088
+    setting: lighthouse with a box at its door
+  an_p23_01:
+    p: 23
+    note: a glass and brass revolving door of a tall building with three blurred figures seen from behind going round, warm evening reflections.
+    w: 1920
+    h: 1088
+    setting: revolving door of a tall building
+    people: true
+  an_p23_02:
+    p: 23
+    note: a thick bound book with a completely blank dark blue cover resting on a wooden lectern under one spotlight, very close.
+    w: 1920
+    h: 1088
+    setting: blank bound prospectus on a lectern
+  an_p23_03:
+    p: 23
+    note: a dim hall with three tall gilt mirrors angled side by side, each reflecting the same single lit green door.
+    w: 1920
+    h: 1088
+    setting: hall of three mirrors
+  an_p23_04:
+    p: 23
+    note: a wooden wall rack with three brass pegs, three identical long camel coats hanging from them, warm lamp, the right half plain wall.
+    w: 1920
+    h: 1088
+    setting: one coat on three pegs
+  an_p23_05:
+    p: 23
+    note: a wooden chess board seen from above with black and white pieces standing together on the same side, warm window light.
+    w: 1920
+    h: 1088
+    setting: chess board with mixed colours on one side
+  an_p23_06:
+    p: 23
+    note: a large completely blank black slate board leaning beside a lit back door in a wet yard at night, a stick of chalk on a barrel.
+    w: 1920
+    h: 1088
+    setting: blank slate by the back door at night
+  an_p24_01:
+    p: 24
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, three quarter view looking left, on the left half, slate blue painted background.
+    w: 1920
+    h: 1088
+    setting: portrait on slate blue ground
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
+  an_p24_02:
+    p: 24
+    note: a bare dark conference stage with two empty armchairs facing each other in a warm spotlight, seen from the back of the empty hall.
+    w: 1920
+    h: 1088
+    setting: bare conference stage with two chairs
+  an_p24_03:
+    p: 24
+    note: a round car dashboard dial with a completely blank face, its needle deep in the red zone, very close, the right half dark leather.
+    w: 1920
+    h: 1088
+    setting: car dial in the red zone
+  an_p24_04:
+    p: 24
+    note: a mountaineer seen from behind with a coiled rope over one shoulder at the foot of a sharp snow ridge in cold morning light, the right half open sky.
+    w: 1920
+    h: 1088
+    setting: mountaineer roping up before a ridge
+    people: true
+  an_p24_05:
+    p: 24
+    note: a small sailboat with its sails reefed short on a grey green sea under a dark heavy sky, the right half open cloud.
+    w: 1920
+    h: 1088
+    setting: sailboat with sails reefed
+  an_p25_01:
+    p: 25
+    note: aerial view of a half built computing hall, bare steel frame and cranes in a muddy field, low orange sun.
+    w: 1920
+    h: 1088
+    setting: half-built data hall in a muddy field
+  an_p25_02:
+    p: 25
+    note: rows of newly planted young fruit trees with pale blossom stretching to the hills on a clear spring morning.
+    w: 1920
+    h: 1088
+    setting: young orchard in rows
+  an_p25_03:
+    p: 25
+    note: torn off blank white calendar leaves with no print tumbling along a windy park path under grey sky, the right half bare trees.
+    w: 1920
+    h: 1088
+    setting: blank calendar pages on a path
+  an_p25_04:
+    p: 25
+    note: a long queue of people in coats seen from behind waiting outside a small lit bakery with bare shelves at dawn.
+    w: 1920
+    h: 1088
+    setting: queue outside a bakery at dawn
+    people: true
+  an_p25_05:
+    p: 25
+    note: a large restaurant with many tables fully laid with white cloths and glasses, every chair empty, cold evening light.
+    w: 1920
+    h: 1088
+    setting: empty tables laid for a crowd
+  an_p26_01:
+    p: 26
+    note: a tall yellow tower crane against towering dark storm clouds with a band of bright sky at the horizon.
+    w: 1920
+    h: 1088
+    setting: tower crane against storm clouds
+  an_p26_02:
+    p: 26
+    note: aerial view of a very long freight train of coloured shipping containers crossing a golden plain.
+    w: 1920
+    h: 1088
+    setting: container train across a plain
+  an_p26_03:
+    p: 26
+    note: a black fountain pen with a gold nib resting on a completely blank cream sheet under a brass desk lamp, seen from above, very close.
+    w: 1920
+    h: 1088
+    setting: fountain pen on a blank contract
+  an_p26_04:
+    p: 26
+    note: a basement records room with green metal cabinets, one long drawer pulled open and crammed with blank folders, warm hanging bulb.
+    w: 1920
+    h: 1088
+    setting: records room with a filing drawer open
+  an_p26_05:
+    p: 26
+    note: a bright warehouse floor with one low pile of blank white files beside a pile about nine times as tall, side view.
+    w: 1920
+    h: 1088
+    setting: two piles of files on a warehouse floor
+  an_p26_06:
+    p: 26
+    note: a home garage crammed to the roof with sealed brown moving boxes, more stacked out onto the drive at dusk.
+    w: 1920
+    h: 1088
+    setting: garage filled with moving boxes
+  an_p27_01:
+    p: 27
+    note: seven different fountain pens laid evenly side by side on cream linen, seen from above, soft window light.
+    w: 1920
+    h: 1088
+    setting: seven pens in a row on linen
+  an_p27_02:
+    p: 27
+    note: a tall high diving board above a perfectly still turquoise outdoor pool, nobody there, the right half open blue sky.
+    w: 1920
+    h: 1088
+    setting: high diving board over a still pool
+  an_p27_03:
+    p: 27
+    note: a tightrope walker seen from behind high above a wide safety net in a warm lit circus tent, the right half soft canvas.
+    w: 1920
+    h: 1088
+    setting: tightrope above a safety net
+    people: true
+  an_p28_01:
+    p: 28
+    note: an immensely long completely blank cream paper receipt running the whole length of a polished refectory table in a tall stone hall.
+    w: 1920
+    h: 1088
+    setting: receipt along a refectory table
+  an_p28_02:
+    p: 28
+    note: a long blank cream paper ribbon cascading down a wide curving stone staircase, seen from the top, warm light.
+    w: 1920
+    h: 1088
+    setting: receipt down a stone staircase
+  an_p28_03:
+    p: 28
+    note: aerial view of a huge cargo ship stacked with coloured containers being unloaded at a sunny quay.
+    w: 1920
+    h: 1088
+    setting: container ship at a quay
+  an_p28_04:
+    p: 28
+    note: one white rocket standing on a distant launch pad across flat marshland at violet dusk, floodlit, still on the ground.
+    w: 1920
+    h: 1088
+    setting: rocket on a distant pad at dusk
+  an_p28_05:
+    p: 28
+    note: a long blank cream paper ribbon stretching along an empty railway station platform into the distance, cool morning.
+    w: 1920
+    h: 1088
+    setting: receipt along a station platform
+  an_p28_06:
+    p: 28
+    note: an empty green park bench with a folded completely blank newspaper and a takeaway coffee on it, autumn leaves, morning sun.
+    w: 1920
+    h: 1088
+    setting: park bench with a folded blank newspaper
+  an_p28_07:
+    p: 28
+    note: a line of tall electricity pylons marching across dark fields to the horizon under a heavy evening sky, the right half open cloud.
+    w: 1920
+    h: 1088
+    setting: pylons marching to the horizon
+  an_p29_01:
+    p: 29
+    note: a long wooden folding ruler without numbers laid across a carpenter's workshop bench, its second half lit by a band of sun, seen from above.
+    w: 1920
+    h: 1088
+    setting: wooden ruler on a workshop bench
+  an_p29_02:
+    p: 29
+    note: a long straight country road with blank stone distance posts fading away into blue haze.
+    w: 1920
+    h: 1088
+    setting: road with posts fading into haze
+  an_p29_03:
+    p: 29
+    note: open steel tailor's scissors about to cut a red ribbon near one end on a dark cloth, very close, warm light.
+    w: 1920
+    h: 1088
+    setting: tailor's scissors at a ribbon
+  an_p30_01:
+    p: 30
+    note: twelve plain blank cream envelopes pegged in one row on a washing line across a sunny garden.
+    w: 1920
+    h: 1088
+    setting: twelve blank envelopes pinned on a line
+  an_p30_02:
+    p: 30
+    note: two tall round steel water tanks of almost the same height side by side against a clear blue sky.
+    w: 1920
+    h: 1088
+    setting: two tall water tanks side by side
+  an_p30_03:
+    p: 30
+    note: tall wooden shelves filled from floor to ceiling with sealed brown parcels with blank labels, warm light down a narrow aisle.
+    w: 1920
+    h: 1088
+    setting: shelves full of sealed parcels
+  an_p30_04:
+    p: 30
+    note: rows of small brown blank pay packets laid out on a scratched steel factory table, seen from above, morning light.
+    w: 1920
+    h: 1088
+    setting: pay envelopes on a factory table
+  an_p30_05:
+    p: 30
+    note: one brass hourglass with most of its sand still in the top bulb on a sunny windowsill, very close.
+    w: 1920
+    h: 1088
+    setting: hourglass on a windowsill
+  an_p31_01:
+    p: 31
+    note: aerial view of three blue reservoirs side by side held back by stone dams among green hills, bright day.
+    w: 1920
+    h: 1088
+    setting: three reservoirs behind a dam
+  an_p31_02:
+    p: 31
+    note: a huge neat stack of split firewood filling the whole side wall of a small stone cottage in light first snow.
+    w: 1920
+    h: 1088
+    setting: winter firewood stacked by a cottage
+  an_p31_03:
+    p: 31
+    note: a rope bridge built only halfway across a misty gorge, the far half just two bare ropes.
+    w: 1920
+    h: 1088
+    setting: half-built rope bridge
+  an_p31_04:
+    p: 31
+    note: a tiny brass shop till almost buried under a huge heap of completely blank cream paper ribbon on a green counter.
+    w: 1920
+    h: 1088
+    setting: small till dwarfed by a heap of ribbon
+  an_p32_01:
+    p: 32
+    note: a crowd seen from behind in winter coats waiting at a narrow deep green side door in a brick alley, cold November morning light.
+    w: 1920
+    h: 1088
+    setting: crowd at a green door in cold November light
+    people: true
+  an_p32_02:
+    p: 32
+    note: a very thick bound book with a completely blank dark blue cover lying on a green shop counter in a puff of dust, seen from above, hard cool light.
+    w: 1920
+    h: 1088
+    setting: prospectus bound book thudding onto the counter
+  an_p32_03:
+    p: 32
+    note: a huge pale balloon filling a tall barn over a very small wicker basket, soft window light.
+    w: 1920
+    h: 1088
+    setting: a balloon much bigger than its basket
+  an_p32_04:
+    p: 32
+    note: a thick bundle of cream paper slips with plain borders tied with green ribbon in an open wooden tray, warm lamp.
+    w: 1920
+    h: 1088
+    setting: thick bundle of blank notes turned into blank share slips
+  an_p32_05:
+    p: 32
+    note: a long evening shadow of a single large round stone disc stretching across a paved courtyard, seen from high up.
+    w: 1920
+    h: 1088
+    setting: wall shadow of one coin from the other side
+  an_p32_06:
+    p: 32
+    note: a small wooden seesaw on a dark table with a tall blank account book at each end, one high and one low.
+    w: 1920
+    h: 1088
+    setting: two ledgers on a seesaw
+  an_p32_07:
+    p: 32
+    note: gold coins streaming down through a large brass funnel into a tin box, very close, warm light.
+    w: 1920
+    h: 1088
+    setting: funnel of coins
+  an_p33_01:
+    p: 33
+    note: a wide city square at cold dawn with tall glass frontages and large glowing blank colour panels, a few walkers far off.
+    w: 1920
+    h: 1088
+    setting: Times Square frontage at dawn
+  an_p33_02:
+    p: 33
+    note: two empty leather armchairs angled toward each other by a tall window high above a city, afternoon sun.
+    w: 1920
+    h: 1088
+    setting: two chairs by a tall bank window
+  an_p33_03:
+    p: 33
+    note: a brass bell on a small wooden podium in a tall dim hall, one shaft of light, the right half deep shadow.
+    w: 1920
+    h: 1088
+    setting: bell on a podium
+  an_p33_04:
+    p: 33
+    note: aerial view of a great container harbour with rows of tall cranes at first light, golden water.
+    w: 1920
+    h: 1088
+    setting: harbour of cranes at first light
+  an_p34_01:
+    p: 34
+    note: a broken paper coin roll spilling into several separate small stacks on a green cloth, warm side light.
+    w: 1920
+    h: 1088
+    setting: coin roll broken open into seven stacks
+  an_p34_02:
+    p: 34
+    note: a plain wooden pegboard with rows of empty holes and exactly three red pegs, close.
+    w: 1920
+    h: 1088
+    setting: calendar pegboard with three red pegs
+  an_p34_03:
+    p: 34
+    note: a sunny front porch in summer with one plain brown parcel left by the door, flower pots, seen from the path.
+    w: 1920
+    h: 1088
+    setting: front porch with a parcel left
+  an_p34_04:
+    p: 34
+    note: two different winter coats side by side on a wooden coat stand in a quiet hall, cool window light.
+    w: 1920
+    h: 1088
+    setting: a brother's and sister's two coats on a stand
+  an_p34_05:
+    p: 34
+    note: a shallow wooden tray holding two neat piles of blank cream slips with plain borders and a few gold coins on top, from above.
+    w: 1920
+    h: 1088
+    setting: share slips in a wooden tray
+  an_p34_06:
+    p: 34
+    note: an open iron garden gate under blossoming trees on a bright April day, a path leading through.
+    w: 1920
+    h: 1088
+    setting: spring garden gate
+  an_p34_07:
+    p: 34
+    note: two closed plain grey boxes on a high shelf in a dim store room, one slant of light.
+    w: 1920
+    h: 1088
+    setting: lidded boxes on a high shelf
+  an_p34_08:
+    p: 34
+    note: seven identical plain cream envelopes in an even row on green cloth, seen from straight above.
+    w: 1920
+    h: 1088
+    setting: seven equal plain envelopes on green cloth
+  an_p34_09:
+    p: 34
+    note: seven identical old brass keys hanging in a row from hooks on a deep green wall, warm light.
+    w: 1920
+    h: 1088
+    setting: seven identical keys in a row
+  an_p35_01:
+    p: 35
+    note: a writing desk by a frosty window in January with a stack of completely blank paper, a pen and a steaming mug.
+    w: 1920
+    h: 1088
+    setting: handwritten essay page as blurred strokes with no words
+  an_p35_02:
+    p: 35
+    note: a wide quiet snowfield at blue hour with a single line of footprints, the right half open deep blue sky.
+    w: 1920
+    h: 1088
+    setting: snowfield at blue hour
+  an_p35_03:
+    p: 35
+    note: a gift box with its red ribbon untied and trailing on a wooden table, the right half soft shadow.
+    w: 1920
+    h: 1088
+    setting: a gift box with its ribbon untied
+  an_p36_01:
+    p: 36
+    note: a row of tall grain silos full at harvest time with golden fields around them, late sun.
+    w: 1920
+    h: 1088
+    setting: granary silos at harvest
+  an_p36_02:
+    p: 36
+    note: a massive round steel vault door standing half open with warm light inside.
+    w: 1920
+    h: 1088
+    setting: giant bank vault door ajar
+  an_p36_03:
+    p: 36
+    note: a canal lock filling with rushing water between high stone walls, clear morning.
+    w: 1920
+    h: 1088
+    setting: a filling lock on a canal
+  an_p36_04:
+    p: 36
+    note: a brass till drawer seen from the side brim full of gold coins, very close, warm light.
+    w: 1920
+    h: 1088
+    setting: a till drawer overflowing with coins, side view
+  an_p37_01:
+    p: 37
+    note: a large empty meeting hall with rows of folded chairs stacked and one lit stage, cool light.
+    w: 1920
+    h: 1088
+    setting: empty shareholders' hall with folded chairs
+  an_p37_02:
+    p: 37
+    note: a polished wooden ballot box with one single gold disc resting on its lid, close, warm spotlight.
+    w: 1920
+    h: 1088
+    setting: ballot box with one gold token on top
+  an_p37_03:
+    p: 37
+    note: a ship's wooden steering wheel on an empty bridge with grey sea and sky beyond the windows.
+    w: 1920
+    h: 1088
+    setting: ship's wheel on a bridge at sea
+  an_p37_04:
+    p: 37
+    note: the glazed front door of a green shop seen from inside, shapes of passers-by walking past in warm evening light.
+    w: 1920
+    h: 1088
+    setting: front door of the shop seen from inside, people outside
+    people: true
+  an_p38_02:
+    p: 38
+    note: a guarded security gate with a lowered striped barrier under floodlights at night, empty road.
+    w: 1920
+    h: 1088
+    setting: security gate with barrier at night
+  an_p38_03:
+    p: 38
+    note: a very long empty government corridor at night with two chairs facing each other under one ceiling lamp.
+    w: 1920
+    h: 1088
+    setting: long government corridor at night with two chairs facing
+  an_p38_04:
+    p: 38
+    note: a tear-off day calendar block with completely blank pages on a grey wall, three loose pages curling below it.
+    w: 1920
+    h: 1088
+    setting: three tear-off blank day cards on a wall
+  an_p38_05:
+    p: 38
+    note: two bold parallel red lines painted across a bare concrete hangar floor, seen from high up.
+    w: 1920
+    h: 1088
+    setting: two red lines painted on a concrete floor
+  an_p38_06:
+    p: 38
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark sweater, three quarter view looking left, serious, on the left half, charcoal grey painted background.
+    w: 1920
+    h: 1088
+    setting: portrait on charcoal ground
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
+  an_p38_07:
+    p: 38
+    note: a closed dark leather briefing folder tied with a red ribbon on a long bare table, one lamp, the right half deep shadow.
+    w: 1920
+    h: 1088
+    setting: a closed briefing folder with a red ribbon
+  an_p39_01:
+    p: 39
+    note: a carved stone eagle high on a government building facade against a clear cold sky, close.
+    w: 1920
+    h: 1088
+    setting: government building stone eagle detail
+  an_p39_02:
+    p: 39
+    note: tall closed oak courtroom doors with large brass handles, warm side light.
+    w: 1920
+    h: 1088
+    setting: brass door handle of an appeals chamber
+  an_p39_03:
+    p: 39
+    note: a dim operations room with rows of dark switched off desks and chairs, one row of light, the right half in shadow.
+    w: 1920
+    h: 1088
+    setting: empty command room
+  an_p39_04:
+    p: 39
+    note: a heavy steel chain with one link painted bright red, close, on a loading dock in hard sun.
+    w: 1920
+    h: 1088
+    setting: chain with a tagged link
+  an_p39_05:
+    p: 39
+    note: a tall computer cabinet with one unit pulled out leaving a dark gap, loose cables hanging, cold light.
+    w: 1920
+    h: 1088
+    setting: an empty computer rack slot
+  an_p39_06:
+    p: 39
+    note: two wooden gavels each on its own block at opposite ends of a polished table, seen from above.
+    w: 1920
+    h: 1088
+    setting: two gavels on separate blocks
+  an_p40_01:
+    p: 40
+    note: a television studio with two empty armchairs under one large warm lamp, dark surrounds.
+    w: 1920
+    h: 1088
+    setting: television studio lamp and two armchairs
+  an_p40_02:
+    p: 40
+    note: a large television camera lens seen close from the side with a soft red tally glow, the right half dark.
+    w: 1920
+    h: 1088
+    setting: studio camera lens
+  an_p40_03:
+    p: 40
+    note: several kites strung one above another climbing into a bright windy sky over a beach.
+    w: 1920
+    h: 1088
+    setting: a rising line of kites
+  an_p40_04:
+    p: 40
+    note: a white lighthouse on a headland with a thick bank of fog rolling in from the sea.
+    w: 1920
+    h: 1088
+    setting: a lighthouse with fog coming in
+  an_p40_05:
+    p: 40
+    note: a red warning flag snapping on a pole on an empty grey beach, the right half open sky.
+    w: 1920
+    h: 1088
+    setting: warning flag on an empty beach
+  an_p41_01:
+    p: 41
+    note: a single revolving steel turnstile standing still at an empty stadium gate, long shadows.
+    w: 1920
+    h: 1088
+    setting: revolving turnstile with no queue
+  an_p41_02:
+    p: 41
+    note: five large different suitcases standing in a row just inside the glazed door of a shop, warm light.
+    w: 1920
+    h: 1088
+    setting: five large suitcases at a shop door
+  an_p41_03:
+    p: 41
+    note: a red velvet rope unhooked and hanging from a brass post on a pavement, close, evening.
+    w: 1920
+    h: 1088
+    setting: a rope barrier unhooked
+  an_p41_04:
+    p: 41
+    note: a thick book with a blank cover closed by a small brass padlock on a dark reading table.
+    w: 1920
+    h: 1088
+    setting: a rule book closed with a padlock
+  an_p41_05:
+    p: 41
+    note: a gap cut in a wire fence at the back of a floodlit storage yard at night.
+    w: 1920
+    h: 1088
+    setting: torn chain fence at a yard
+  an_p42_01:
+    p: 42
+    note: a music stand with a sheet of empty five line staves beside a violin in a quiet rehearsal room, warm light.
+    w: 1920
+    h: 1088
+    setting: sheet music on a stand with blank staves
+  an_p42_02:
+    p: 42
+    note: a long shelf of court folders with blank coloured tabs in a registry room, cool strip light.
+    w: 1920
+    h: 1088
+    setting: court registry shelf of folders
+  an_p42_03:
+    p: 42
+    note: a row of street mailboxes crammed with blank envelopes on a sunny suburban road.
+    w: 1920
+    h: 1088
+    setting: a row of mailboxes stuffed
+  an_p42_04:
+    p: 42
+    note: four tall flagpoles with plain coloured flags in a hard wind before a grey stone statehouse.
+    w: 1920
+    h: 1088
+    setting: four flagpoles in wind
+  an_p42_05:
+    p: 42
+    note: an empty wooden jury box with two rows of chairs seen from above, warm window light.
+    w: 1920
+    h: 1088
+    setting: empty jury box
+  an_p42_06:
+    p: 42
+    note: an industrial robot arm stopped in mid air over a work bench in a dim workshop, one amber lamp.
+    w: 1920
+    h: 1088
+    setting: a robot arm stopped mid-air in a workshop
+  an_p42_07:
+    p: 42
+    note: a chess board in a dark room with several pieces knocked over, one lamp at the left, the right half black.
+    w: 1920
+    h: 1088
+    setting: toppled chess pieces
+  an_p43_01:
+    p: 43
+    note: a large road roundabout seen from straight above with cars circling, green centre, clear day.
+    w: 1920
+    h: 1088
+    setting: roundabout seen from straight above
+  an_p43_02:
+    p: 43
+    note: a big wooden water wheel turning beside a stone mill, spray catching the sun.
+    w: 1920
+    h: 1088
+    setting: water wheel turning a mill
+  an_p43_03:
+    p: 43
+    note: two full cloth shopping bags left alone on a tram seat, afternoon sun through the window.
+    w: 1920
+    h: 1088
+    setting: shopping bags left on a tram seat
+  an_p43_04:
+    p: 43
+    note: an older person seen from behind sitting on a garden bench on the left, autumn leaves, the right half open soft garden.
+    w: 1920
+    h: 1088
+    setting: a retiree on a garden bench with an envelope, from behind
+    people: true
+  an_p44_01:
+    p: 44
+    note: a bright quiet office building lobby with a reception desk and security gates, nobody there.
+    w: 1920
+    h: 1088
+    setting: regulator's lobby
+  an_p44_02:
+    p: 44
+    note: two small metal buckets beside one very large copper tank in a barn, the right half plain timber wall.
+    w: 1920
+    h: 1088
+    setting: two small buckets beside one very large tank
+  an_p44_03:
+    p: 44
+    note: a busy sunny street market full of many different shoppers seen from behind.
+    w: 1920
+    h: 1088
+    setting: a market crowd of many different customers
+    people: true
+  an_p44_04:
+    p: 44
+    note: many different coins of several metals and sizes spread over the left of a wooden table, seen from above, the right half bare wood.
+    w: 1920
+    h: 1088
+    setting: many different coins
+  an_p45_01:
+    p: 45
+    note: a green corner shop front at night with shutters half down and one window going dark, wet pavement.
+    w: 1920
+    h: 1088
+    setting: shop front shuttered at night, lights going out
+  an_p45_02:
+    p: 45
+    note: a single unlit bare light bulb hanging on the left of a dark room, faint blue window light.
+    w: 1920
+    h: 1088
+    setting: one burnt-out lamp
+  an_p45_03:
+    p: 45
+    note: a brightly lit huge computing hall standing behind a row of dark closed shops at night, seen from above.
+    w: 1920
+    h: 1088
+    setting: lit computer hall behind a dark street
+  an_p45_04:
+    p: 45
+    note: a plain moving van being loaded with new fittings outside an open shop unit in morning light.
+    w: 1920
+    h: 1088
+    setting: moving van loading for another tenant
+    people: true
+  an_p45_05:
+    p: 45
+    note: a power station with white steam and many lights still running at night beside a river.
+    w: 1920
+    h: 1088
+    setting: power station still running at night
+  an_p45_06:
+    p: 45
+    note: a dim shop interior with the front door half open letting in gold light, a long blank cream paper ribbon lying on the floor.
+    w: 1920
+    h: 1088
+    setting: shop front door half open, ribbon on the floor
+  an_p46_01:
+    p: 46
+    note: the white dome of the US Capitol at winter dusk seen across a bare lawn, lights just on.
+    w: 1920
+    h: 1088
+    setting: US Capitol at dusk in winter
+  an_p46_02:
+    p: 46
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders in profile turned slightly forward, on the left half, deep plum painted background.
+    w: 1920
+    h: 1088
+    setting: portrait on plum ground
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
+  an_p46_03:
+    p: 46
+    note: one small coin beside one large plain gold bar on black slate, close.
+    w: 1920
+    h: 1088
+    setting: a small coin beside a large gold bar
+  an_p46_04:
+    p: 46
+    note: a very thick mooring rope coiled tight around an iron bollard on a sunny quay, close.
+    w: 1920
+    h: 1088
+    setting: thick ship's rope on a quay bollard
+  an_p46_05:
+    p: 46
+    note: a heavy iron chain looped through the two handles of dark double doors.
+    w: 1920
+    h: 1088
+    setting: iron chain through two door handles
+  an_p47_01:
+    p: 47
+    note: aerial view of many small streams running together into one great lake at sunrise.
+    w: 1920
+    h: 1088
+    setting: river splitting into a great lake seen from high up
+  an_p47_02:
+    p: 47
+    note: a vast computing campus seen from the air at night, long halls lit brilliant white to the horizon.
+    w: 1920
+    h: 1088
+    setting: vast computing campus at night lit white
+  an_p48_01:
+    p: 48
+    note: a large round golden pie-like disc cut into unequal wedges on a wooden chopping board, one wedge much bigger, from above.
+    w: 1920
+    h: 1088
+    setting: coin divided into wedges on a chopping board
+  an_p48_02:
+    p: 48
+    note: a large night workshop full of open prototype computer racks under work lamps, nobody there.
+    w: 1920
+    h: 1088
+    setting: drafting room of hardware prototypes
+  an_p48_03:
+    p: 48
+    note: a market trader seen from behind weighing out fruit at a colourful stall with a customer waiting.
+    w: 1920
+    h: 1088
+    setting: a market seller handing over goods at a stall
+    people: true
+  an_p48_04:
+    p: 48
+    note: a plump ceramic piggy bank on a wooden shelf in a sunbeam, close.
+    w: 1920
+    h: 1088
+    setting: piggy bank on a shelf
+  an_p48_05:
+    p: 48
+    note: a small closed tin box beside an enormous loose heap of blank cream paper ribbon on a dark floor.
+    w: 1920
+    h: 1088
+    setting: long ribbon beside a tin box
+  an_p48_06:
+    p: 48
+    note: seven identical small leather drawstring pouches in an arc on a green table, from above.
+    w: 1920
+    h: 1088
+    setting: seven small pouches
+  an_p48_07:
+    p: 48
+    note: a bundle of blank cream slips closed with a red wax seal beside a few coins, very close.
+    w: 1920
+    h: 1088
+    setting: wax sealed share bundle
+  an_p49_01:
+    p: 49
+    note: a wooden jetty running out into thick grey fog over still water.
+    w: 1920
+    h: 1088
+    setting: a fog-bound jetty
+  an_p49_02:
+    p: 49
+    note: two wooden crates of different sizes each hidden under a canvas cloth in a warehouse.
+    w: 1920
+    h: 1088
+    setting: two covered crates
+  an_p49_03:
+    p: 49
+    note: a blank sheet with three thick solid black ink bars seen at a low angle under a green desk lamp.
+    w: 1920
+    h: 1088
+    setting: black bars on a page under a desk lamp, low angle
+  an_p50_01:
+    p: 50
+    note: a bank of snowdrops in bright end of winter sun beside a country lane.
+    w: 1920
+    h: 1088
+    setting: snowdrops at end of winter
+  an_p50_02:
+    p: 50
+    note: a calm sea horizon at sunrise with one red buoy.
+    w: 1920
+    h: 1088
+    setting: open sea horizon with a buoy
+  an_p50_03:
+    p: 50
+    note: a brass letterbox in a dark green door with one sealed blank envelope half through it, close.
+    w: 1920
+    h: 1088
+    setting: letterbox with a sealed envelope
+  an_p50_04:
+    p: 50
+    note: one lit upper window with a desk lamp in a dark stone building at night, seen from the street.
+    w: 1920
+    h: 1088
+    setting: a lamp switched on in an accounts window at night
+  an_p51_01:
+    p: 51
+    note: a deep green corner shop with lights on and door open on a clean street at sunrise.
+    w: 1920
+    h: 1088
+    setting: the green shop at sunrise, open
+  an_p51_02:
+    p: 51
+    note: a green shop counter with one gold coin and a long blank cream receipt curling over its edge, morning light, the upper right calm.
+    w: 1920
+    h: 1088
+    setting: shop counter with one coin and a long blank receipt
