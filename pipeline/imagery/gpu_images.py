@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """gpu_images.py: unique pictures for a video, batch-made on a Hugging Face GPU (R18a, R18g; Albert, 20 Dec 2026).
 
-  python3 pipeline/imagery/gpu_images.py plan  content/<folder> [--paras 45-53] [--jobs 2]       prompts, counts, worst and expected cost; launches nothing
+  python3 pipeline/imagery/gpu_images.py plan  content/<folder> [--paras 45-53] [--jobs N]       prompts, counts, jobs, worst and expected cost; launches nothing
   python3 pipeline/imagery/gpu_images.py run   content/<folder> [--paras 45-53] [--jobs 2] [--flavor a100-large] [--timeout 1200] [--wait 2400] [--approval "box words"] [--again]
         run again after a crash, or while a job is still running (exit 3): it adopts the jobs that are out and never sends their pictures twice.
   python3 pipeline/imagery/gpu_images.py fetch content/<folder> TAG[,TAG...]                    (when a run was interrupted)
 
+VERSIONS (29 Dec 2026): a HARD picture (people, hands, machines, crowds: HARD_WORDS; the art-director overrides with `hard: true|false` and `hard_why: "..."` on the note) is
+ordered 3 times with different seeds into visuals/versions/<id>__vN.jpg, never into backgrounds/: pipeline/imagery/picks.py makes the sheets and places the confirmed one.
+`--versions 1` turns it off. An id in visuals/picks.yaml is never ordered again. With hard pictures and no --jobs/--timeout the split is chosen here (split()).
 Input: visuals/image_notes.yaml: `images: {id: {p: paragraph, note: "what the picture shows", w, h, kind?}}` = the script's picture notes, one per unique picture.
 The prompt of each is the HOUSE STYLE (the same words as visuals/background_prompts.py STYLE: storybook editorial illustration, ink outlines, flat warm watercolour, no lettering) + the note.
 From v5 a video sets its own (style_of): visuals/imagery.json "version": "v5" with "style" (and "portrait_style" for notes marked portrait: true); `people: true` on a note allows people in it.
@@ -67,18 +70,69 @@ def prompt(it, own=None):
 def seed(i): return int(hashlib.md5(i.encode()).hexdigest()[:6], 16)
 
 
+VERSIONS = 3      # of a hard picture
+HARD_WORDS = re.compile(r'\b(people|person|man|men|woman|women|child|children|family|worker|engineer|technician|crew|team|founder|staff|astronaut|pilot|driver|investor|customer|crowd|audience|queue|'
+                        r'hand|finger|face|portrait|machine|machinery|engine|robot|crane|excavator|vehicle|car|truck|van|tractor|turbine|gears?|assembly line|production line)s?\b', re.I)
+NOT_THERE = re.compile(r'\b(no|without) (any )?(people|persons?|hands?|crowds?|faces?|machines?|vehicles?|cars?)\b', re.I)      # "no people" is not a picture of people
+
+
+def hard_of(i, it):
+    """-> (True|False, why). The rule reads the note; `hard:` on the note overrides it, and only with a reason (hard_why)"""
+    if 'hard' in it:
+        why = str(it.get('hard_why') or '').strip()
+        if not isinstance(it['hard'], bool) or len(why) < 10: raise SystemExit(f'REFUSED: visuals/image_notes.yaml {i}: `hard:` must be true or false with `hard_why:` saying why (10 characters or more). Nothing was launched.')
+        return it['hard'], f'art-director: {why}'
+    if it.get('people') is True or it.get('portrait') is True: return True, 'the note allows people'
+    m = HARD_WORDS.search(NOT_THERE.sub(' ', it['note']))
+    return (True, f'the note names "{m[0].lower()}"') if m else (False, 'no person, hand, machine or crowd named')
+
+
+def version_of(item):
+    """'<id>__v2' -> ('<id>', 2); any other name -> (name, 0)"""
+    m = re.fullmatch(r'(.+)__v([1-9])', item)
+    return (m[1], int(m[2])) if m else (item, 0)
+
+
+def picks(video):
+    """-> {id: the confirmed pick} of visuals/picks.yaml"""
+    return (ip.load_yaml(pathlib.Path(video) / 'visuals/picks.yaml') or {}).get('picks') or {}
+
+
+def file_of(video, item):
+    """where the picture made for `item` lands: a version is a candidate, kept out of the folder the film reads"""
+    return pathlib.Path(video) / ('visuals/versions' if version_of(item)[1] else 'visuals/backgrounds') / f'{item}.jpg'
+
+
+def split(n, flavor, cap):
+    """-> (jobs, timeout seconds) for n images: about 60 a job (at most 6 side by side) with a timeout 1.4 x the expected time (the slowest job seen was 1.25 x; a job that
+    times out keeps nothing); fewer jobs while the worst case of all is over the run limit"""
+    for jobs in range(max(1, min(6, -(-n // 60))), 0, -1):
+        timeout = max(900, int(-(-minutes(n / jobs) * 60 * 1.4 // 60)) * 60)
+        if hj.worst_cost(flavor, timeout) * jobs <= cap: break
+    return jobs, timeout
+
+
+def minutes(k): return 1.7 + 0.1 * k      # one job of k pictures with depth: fitted to the 64 a100-large jobs of SpaceX (1,547 pictures, visuals/jobs.yaml, 29 Dec 2026)
+
+
 def paras(a):
     s = a.split('-') if a else None
     return (int(s[0]), int(s[-1])) if s else (0, 10 ** 6)
 
 
-def todo(video, rng, made=False):
-    """the pictures to make (made=True: every noted picture, whether or not its file is there)"""
+def todo(video, rng, made=False, versions=VERSIONS):
+    """the pictures to order: one entry per image, a hard picture `versions` of them (made=True: every entry that could ever have been asked, whether or not its file is there)"""
     d = ip.load_yaml(pathlib.Path(video) / 'visuals/image_notes.yaml') or {}
-    bg = pathlib.Path(video) / 'visuals/backgrounds'
-    own = style_of(video)
-    return [dict(id=i, prompt=prompt(v, own), w=v.get('w', 1344), h=v.get('h', 768), seed=seed(i)) for i, v in d.get('images', {}).items()
-            if rng[0] <= v.get('p', 0) <= rng[1] and (made or not (bg / f'{i}.jpg').exists())]
+    own = style_of(video); picked = picks(video); out = []
+    for i, v in d.get('images', {}).items():
+        if not rng[0] <= v.get('p', 0) <= rng[1]: continue
+        if not made and (i in picked or file_of(video, i).exists()): continue
+        one = dict(id=i, prompt=prompt(v, own), w=v.get('w', 1344), h=v.get('h', 768), seed=seed(i))
+        many = [dict(one, id=f'{i}__v{k}', seed=seed(i if k == 1 else f'{i}__v{k}')) for k in range(1, (VERSIONS if made else versions) + 1)]
+        if made: out += [one, *many]
+        elif versions > 1 and hard_of(i, v)[0]: out += [x for x in many if not file_of(video, x['id']).exists()]
+        else: out.append(one)
+    return out
 
 
 def jobs_yaml_add(video, row):
@@ -121,10 +175,10 @@ def usable(video, kind, rec):
 def take(video, tag, only=None, overwrite=True):
     """download one job's results into the video's folders (only: these names; overwrite=False: a file that is there is kept) -> number of files the job made"""
     out = hj.fetch(tag, ROOT / 'WORK' / f'gpu_{tag}'); n = 0
-    for sub, ext, dest in (('img', 'jpg', video / 'visuals/backgrounds'), ('depth', 'png', video / 'visuals/depth')):
-        dest.mkdir(parents=True, exist_ok=True)
+    for sub, ext, home in (('img', 'jpg', 'backgrounds'), ('depth', 'png', 'depth')):
         for f in (out / sub).glob(f'*.{ext}'):
             n += 1
+            dest = video / 'visuals' / (('versions' if sub == 'img' else 'versions/depth') if version_of(f.stem)[1] else home); dest.mkdir(parents=True, exist_ok=True)
             if only is not None and f.stem not in only: print(f'not taken: {f.name} of {tag} was made for an older note or picture'); continue
             if not overwrite and (dest / f.name).exists(): print(f'kept the existing {dest.name}/{f.name} (delete it to take the one made by {tag})'); continue
             shutil.copy(f, dest / f.name)
@@ -154,7 +208,8 @@ def collect(video, rec, kind, model, limit):
 
 
 def missing(video, kind, item):
-    return not (video / ('visuals/backgrounds' if kind == 'image' else 'visuals/depth') / (f'{item}.jpg' if kind == 'image' else f'{pathlib.Path(item).stem}.png')).exists()
+    if kind == 'image': return version_of(item)[0] not in picks(video) and not file_of(video, item).exists()
+    return not (video / 'visuals/depth' / f'{pathlib.Path(item).stem}.png').exists()
 
 
 def pending(video, kind, again=False):
@@ -192,6 +247,8 @@ def main(a):
     if len(a) < 2 or a[0] not in ('plan', 'run', 'fetch'): sys.exit(__doc__)
     flag = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     video = pathlib.Path(a[1]).resolve(); rng = paras(flag('--paras')); n = int(flag('--jobs', 2)); flavor = flag('--flavor', 'a100-large'); timeout = int(flag('--timeout', 1200))
+    versions = int(flag('--versions', VERSIONS))
+    if not 1 <= versions <= VERSIONS: sys.exit(f'REFUSED: --versions is 1 to {VERSIONS}. Nothing was launched.')
     model = 'Z-Image-Turbo'
     if a[0] == 'fetch':
         for tag in filter(None, a[2].split(',')):
@@ -204,19 +261,25 @@ def main(a):
         if a[0] == 'run':
             runs = pending(video, 'image', '--again' in a)
             if '--again' not in a:
-                wanted = {it['id']: it for it in todo(video, rng) if not any(it['id'] in usable(video, 'image', r) for r in runs)}
+                wanted = {it['id']: it for it in todo(video, rng, versions=versions) if not any(it['id'] in usable(video, 'image', r) for r in runs)}
                 if wanted: runs += adopt_unrecorded(video, 'image', lambda spec: [s['id'] for s in spec.get('images', []) if wanted.get(s['id']) == s], flavor, price_h(flavor), timeout, 0.0)
             for r in runs:
                 if r['state'] != 'open' or r['stage'] in paidjob.TERMINAL: results.append(collect(video, r, 'image', model, 0))      # finished while nobody waited: take it before deciding what is missing
                 else: out_now.append(r); print(f"adopted: run {r['tag']} is already out with {len(r['items'])} pictures (job {r['job_id']}, {r['stage']})")
         covered = {i for r in paidjob.records('image', video.name) if r['state'] == 'open' for i in r['items']}      # includes a finished run whose download failed: never sent again
-        items = [it for it in todo(video, rng) if it['id'] not in covered]; cap = run_cap(); n = max(1, min(n, len(items)))
-        worst = hj.worst_cost(flavor, timeout) * n if items else 0.0; est = round(n * (6 + len(items) / n * 0.1) * hj.PRICE_PER_MIN[flavor], 2) if items else 0.0
-        print(f'{len(items)} pictures to make, {n} job(s) on {flavor}: expected about ${est}, worst case ${worst} (timeout {timeout}s each; run limit ${cap:g})')
+        items = [it for it in todo(video, rng, versions=versions) if it['id'] not in covered]; cap = run_cap()
+        hard = {version_of(it['id'])[0] for it in items if version_of(it['id'])[1]}
+        if hard and '--jobs' not in a and '--timeout' not in a: n, timeout = split(len(items), flavor, cap)
+        n = max(1, min(n, len(items)))
+        worst = hj.worst_cost(flavor, timeout) * n if items else 0.0; est = round(n * minutes(len(items) / n) * hj.PRICE_PER_MIN[flavor], 2) if items else 0.0
+        pictures = len({version_of(it['id'])[0] for it in items})
+        print(f'{pictures} pictures ({len(hard)} hard, {versions} versions each): {len(items)} images to make, {n} job(s) on {flavor}: expected about ${est}, worst case ${worst} (timeout {timeout}s each; run limit ${cap:g})')
         if a[0] == 'plan':
+            notes = (ip.load_yaml(video / 'visuals/image_notes.yaml') or {}).get('images', {})
+            for i in sorted(hard): print(f'  hard: {i} ({hard_of(i, notes[i])[1]})')
             for it in items[:3]: print(' ', it['id'], '|', it['prompt'][:140])
             return 0
-        if worst > cap: sys.exit(f'REFUSED: worst case ${worst} is over the ${cap:g} run limit; lower --jobs or --timeout')
+        if worst > cap: sys.exit(f'REFUSED: worst case ${worst} is over the ${cap:g} run limit; lower --jobs or --timeout' + ('; with hard pictures also: --versions 2, or ask Albert before ordering more than the limit' if hard else ''))
         if not items and not out_now and not results: print('nothing to make'); return 0
         if items:
             with hj.launch_lock(f'pictures {video.name}'):      # Q12: taken before any record or money row
@@ -228,6 +291,7 @@ def main(a):
                                         approved_by='agent within the $3 run limit (Albert 19 Dec 2026)', prepare=lambda tag: hj.upload(tag, spec), create=lambda tag, labels: hj.create(tag, labels, flavor, timeout), sigs={c['id']: paidjob.key_of(c) for c in ch})
                     out_now.append(rec); print('job out', rec['tag'], rec['job_id'])
     results += [collect(video, r, 'image', model, int(flag('--wait', 2400))) for r in out_now]
+    if versions > 1 and any((video / 'visuals/versions').glob('*.jpg')): print(f'next: python3 pipeline/imagery/picks.py sheet content/{video.name}')
     return 3 if None in results else 1 if False in results else 0
 
 

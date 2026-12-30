@@ -85,6 +85,7 @@ def check_plan(scenes, video):
         for p in pics:
             f = text_of(p.get('file')); name = pathlib.PurePosixPath(f).name or '(no file)'
             if not f: say('a picture names no file')
+            elif f.startswith('visuals/versions/'): say(f'{name}: a candidate version that was not picked ({f}): python3 pipeline/imagery/picks.py confirm places it in visuals/backgrounds')
             elif PLACEHOLDER.search(f): say(f'{name}: a placeholder or not-yet-cleared picture ({f})')
             elif not (video / f).is_file(): say(f'{name}: picture file is missing ({f})')
             else:
