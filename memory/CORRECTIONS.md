@@ -60,6 +60,9 @@ way a new line reaches part 1.
 - 2026-12-28 · v5 sample 4: text on every picture, flow, smooth transitions (chat, 02:51 ET) · flaw P30 · "These are just images changing there isn't enough text on the screen and it doesnt flow i dont need just pictures flashing I need relevance and smooth transitions a professional documentary style explained video that's engaging" · source: memory/DECISIONS.md line 201
 - 2026-12-28 · v5 sample 4: text on every picture, flow, smooth transitions (chat, 02:51 ET) · flaw P30, second quote · "The images are good but they need to have links to whats being said and we need text on them" · source: memory/DECISIONS.md line 202
 
+## Albert, 29 Dec 2026 21:19 ET: SpaceX v6 is excellent; story telling through quotes is the standard
+- 2026-12-29 21:19 ET: Albert, after watching SpaceX v6 to the end: "1. V6 is excellent the story telling approach made all the difference and so did the quotes / We need to set this as our new standard and approach / Lock this into our rules"
+
 ## What Albert said, in our words (his exact words were not saved)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-13 · Albert: narration sounded robotic (stacked statements, headline fragments); wants natural flowing speech and a known-flaws list for reviewers _(review-flaws, unknown)_

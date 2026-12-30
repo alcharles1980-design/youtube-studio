@@ -32,3 +32,5 @@ R18 -> look for repeats, still backgrounds, overlapping text, missing credits (u
 
 **Visibly different pictures (added 20 Dec 2026, Albert 21:42 ET; `channel/RULES.md` R19):**
 R19 -> look for pictures that are the same scene in a new style, near-copies, and a long run of one framing or kind (near_copy, scene_similarity, shot_kind)
+
+- R27 -> ask: is the story told through the person, and would you retell it? Judge against `channel/STORY_STANDARD.md` (contract_check, test_story_standard)

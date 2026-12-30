@@ -1,5 +1,7 @@
 # Blueprint 2: Founders and investors (pillar B, a main pillar since 13 Dec 2026; first written as "Famous investor stories, about 20% of videos")
 
+R27 -> told through the investor or founder: `channel/STORY_STANDARD.md` (contract_check, test_story_standard)
+
 **Version:** 1 (14 Dec 2026: the first numbered version; the beats below are as written on 12-13 Dec).
 
 ## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)

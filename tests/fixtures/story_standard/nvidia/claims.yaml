@@ -1,0 +1,73 @@
+# the rows that hold a spoken quote; "speaker" added by us on the lead person's rows
+claims:
+- id: c04
+  speaker: Jensen Huang
+  quote: “It had all the coffee you could drink and no one could chase you out,” Huang told Valade.
+  as_of: '2023-09-26'
+- id: c05
+  speaker: Jensen Huang
+  quote: Huang got his first job at Denny’s in Portland when he was 15. “I was a dishwasher, I was a busboy, I waited tables,” Huang said.
+  as_of: '2023-09-26'
+- id: c19
+  speaker: Jensen Huang
+  quote: The first involved a key early contract the company won to help Sega build a gaming console. Rapid changes in the industry forced NVIDIA to give up the contract in a near-death brush with bankruptcy, which Sega’s leadership helped avert. “Confronting our mistake and, with humility, asking for help saved NVIDIA,” he said.
+  as_of: '2023-05-27'
+- id: c20
+  speaker: Jensen Huang
+  quote: “At NVIDIA, I experienced failures — great big ones. All humiliating and embarrassing. Many nearly doomed us.”
+  as_of: '2023-05-27'
+- id: c25
+  quote: The world's first GPU, GeForce 256 was the first to incorporate hardware transform and lighting engines along with four-pixel per clock rendering pipelines in a single chip.
+  as_of: '1999-08-31'
+- id: c32
+  speaker: Jensen Huang
+  quote: “We suffered many years of poor performance. Our shareholders were skeptical of CUDA and preferred we improve profitability.”
+  as_of: '2023-05-27'
+- id: c168
+  quote: if customers develop their own internal solution
+  as_of: '2026-01-25'
+- id: c173
+  quote: With our introduction of CUDA in 2006, we opened the parallel processing capabilities of our GPU to a broad range of compute-intensive applications, paving the way for the emergence of modern AI.
+  as_of: '2026-01-25'
+- id: c174
+  quote: In 2012, the AlexNet neural network, trained on NVIDIA GPUs, won the ImageNet computer image recognition competition, marking the “Big Bang” moment of AI.
+  as_of: '2026-01-25'
+- id: c177
+  quote: our results can be improved simply by waiting for faster GPUs and bigger datasets to become available.
+  as_of: '2012-12-31'
+- id: c215
+  speaker: Jensen Huang
+  quote: “The computer industry is going through two simultaneous transitions — accelerated computing and generative AI,” said Jensen Huang, founder and CEO of NVIDIA.
+  as_of: '2023-05-24'
+- id: c221
+  speaker: Jensen Huang
+  quote: The race is on to adopt generative AI,” he said.
+  as_of: '2023-08-23'
+- id: c231
+  quote: NVIDIA today unveiled the NVIDIA® DGX-1™ , the world's first deep learning supercomputer to meet the unlimited computing demands of artificial intelligence.
+  as_of: '2016-04-05'
+- id: c232
+  speaker: Jensen Huang
+  quote: '"Artificial intelligence is the most far-reaching technological advancement in our lifetime," said Jen-Hsun Huang, CEO and co-founder of NVIDIA.'
+  as_of: '2016-04-05'
+- id: c234
+  speaker: Jensen Huang
+  quote: “The emergence of AI and data science, as well as billions of simultaneous computer users, is fueling skyrocketing demand on the world’s datacenters,” said Jensen Huang, founder and CEO of NVIDIA.
+  as_of: '2019-03-11'
+- id: c236
+  speaker: Jensen Huang
+  quote: '"AI is at an inflection point, setting up for broad adoption reaching into every industry,” said Jensen Huang, founder and CEO of NVIDIA. “From startups to major enterprises, we are seeing accelerated interest in the versatility and capabilities of generative AI.'
+  as_of: '2023-02-22'
+- id: c240
+  quote: The parties agreed to terminate because of significant regulatory challenges preventing the completion of the transaction. We recorded an acquisition termination cost of $1.35 billion in fiscal year 2023 reflecting the write-off of the prepayment provided at signing.
+  as_of: '2023-01-29'
+- id: c251
+  quote: The parties agreed to terminate the Purchase Agreement because of significant regulatory challenges preventing the consummation of the transaction. In accordance with the terms of the Purchase Agreement, the Sellers will retain the $1.25 billion prepaid by the Company, and the Company will retain its 20-year Arm license.
+  as_of: '2022-02-08'
+- id: c257
+  speaker: Jensen Huang
+  quote: “I was a dishwasher, I was a busboy, I waited tables,” Huang said. “No one can carry more coffee cups than I can.”
+  as_of: '2023-09-26'
+- id: c265
+  quote: The parties agreed to terminate the Purchase Agreement because of significant regulatory challenges preventing the consummation of the transaction.
+  as_of: '2022-02-08'

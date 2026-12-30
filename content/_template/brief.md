@@ -3,6 +3,7 @@
 - **Type and blueprint:** <A company story | B founder or investor | C money disaster | M markets explained | E economy news> · `channel/blueprints/<file>`, version <n> (its Evidence block read: what is proven, what is a guess)
 - **Format:** Long (16:9, 11-17 min unless the blueprint says otherwise) | Short (9:16, 30-60 s; blocked until the 9:16 tool exists, QUALITY_STANDARD section 3)
 - **The one question it answers:**
+- **The person the story is told through** (RULES R27; `channel/STORY_STANDARD.md`; copy to `metadata.json` "lead"), and where their dated words can be had:
 - **Viewer:** (from channel/voice.md)
 
 **After watching, the viewer can explain:** (three questions a viewer would really ask; channel/VALUE.md)

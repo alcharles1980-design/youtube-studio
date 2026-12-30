@@ -49,6 +49,7 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 2c | Our own data and the value plan (14 Dec 2026) | source-researcher, scout | `python3 pipeline/facts/facts.py ... --out content/<folder>` (what may be shown: `data/SOURCES.md`); `brief.md`: type and blueprint, three "After watching" lines, our own data, our own analysis (`channel/VALUE.md`) | `research/data/` with manifests; `brief.md` | `facts.py check` passes; `contract_check.py --stage script` shows no VALUE or SOURCES warning left by the end of the script stage |
 | 3 | Packaging plan | Claude, **Albert approves** | PACKAGING.md sections 1-2: rival titles logged, 10 title candidates linted, titles A and B, thumbnail words with the name on both | `packaging.md`, `brief.md` | **Albert approves the topic, title A and the angle** |
 | 4 | Story outline | Claude | `outline.md`: question by 0:30, chapters that turn, each chapter's bridge line and its last-line picture, the other side, planted ending; fresh-agent read | `outline.md` | a fresh agent can name the question and each chapter's turn |
+| 4a | R27 -> lead, turning points, quotes in outline (contract_check) | Claude | `channel/STORY_STANDARD.md` | `outline.md`, `metadata.json` "lead" | |
 
 ## Phase 2. Script (gates 2-4)
 | # | Step | Who | Do | Output | Done when |

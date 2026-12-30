@@ -32,6 +32,8 @@ and matches the Sources. Do not check facts on the web.
 If you believe a fact is wrong, name the Sources line and say why; the author re-checks the source before changing
 anything (a reviewer can be wrong: the pilot's first round failed a figure that the source showed was right).
 
+**The story (R27; Albert, 29 Dec 2026; `channel/STORY_STANDARD.md`).** For a company or person story, answer in two lines under Findings: is the story told through the person (their dated words at the turning points; what was at stake, what went wrong, what was decided, what came of it)? Would you retell it to a friend, and which moment? A "no" to either is a REAL finding. For other types ask the same of the lead person or the people it happened to.
+
 **Numbers (R16).** `python3 pipeline/qa/number_meaning.py content/<video>` lists spoken numbers with no plain meaning beside them: advice only. Report the ones a listener would stop at, not every line of it.
 
 Do not edit any file except your report. Put your findings under the heading `## Findings`, ranked worst first and numbered 1., 2., 3. ...; end that section with the line `Findings: N` (N = how many numbered findings). For each one give:

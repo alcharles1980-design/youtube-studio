@@ -34,11 +34,12 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Our own data pulled and kept (`python3 pipeline/facts/facts.py ... --out content/<folder>`; `facts.py check content/<folder>` passes); `data/SOURCES.md` says it may be shown
 - [ ] Claims ledger started (`claims.yaml`, on trial; source-researcher): a row for every number, date and quote the outline will use, each with a dated source, primary wherever one exists (channel/TEAM.md section 3)
 - [ ] **source-researcher** R14 -> cover all revenue lines, future plans, investments and partnerships (RULES)
-- [ ] **source-researcher** R27 -> ledger rows for the founder's own dated words and the turning points (no check)
+- [ ] **source-researcher** R27 -> ledger rows for the lead's own dated words (`speaker:`) and the turning points (contract_check, test_story_standard)
 
 ## 2. Story outline (gate 1b)
 - [ ] outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending)
 - [ ] **story-editor** R14 -> cover all revenue lines, future plans, investments and partnerships (RULES)
+- [ ] **story-editor** R27 -> outline table filled: lead, turning points, the quote at each; `metadata.json` "lead" (contract_check, test_story_standard)
 - [ ] Structure choices recorded in outline.md and in `metadata.json` (`structure`): the codebook's words, the blueprint version, one planned change
 - [ ] A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written
 
@@ -60,6 +61,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
   (Dated line, 15 Dec 2026 ET: this runs inside gate 4, before the opening test; `pre_albert.py --opening` needs it.)
 - [ ] **cold-reviewer** R14 -> cover all revenue lines, future plans, investments and partnerships (RULES)
+- [ ] **cold-reviewer** R27 -> the story is told through the person and you would retell it (contract_check, test_story_standard)
 - [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
   (PILOT_LESSONS 72 -> no notes-only edit to script.md before the full render (no check))
   (Held by a check: `pre_albert.py` refuses reviews with a stale script sha; no box needed.)
@@ -170,7 +172,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] QA report (`pipeline/qa/qa_report.py content/<folder>/audits/<date>_qa_report_<v> ...`): no CRITICAL or HIGH; every MEDIUM answered; sent to Albert with the video
 - [ ] (on trial) Review pack made (`python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`) and sent with the cut: the riskiest moments in about three minutes, an addition to the full watch below, never in its place
 - [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace 15+, loudness), then stills looked at and the cut listened to, BEFORE it is sent to Albert
-- [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6, or the reason here
+- [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6 (numbers) and SpaceX v6 (story, quotes), or the reason here
 - [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
   (PILOT_LESSONS 81 -> his note times are VIDEO times: map them with at_time.py (at_time))
 - [ ] **showrunner** PILOT_LESSONS 81 -> his note times mapped with at_time.py, map saved in audits/ with his notes (at_time); no check reads it, so it is a box
