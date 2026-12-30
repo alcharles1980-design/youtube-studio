@@ -41,7 +41,7 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 | A, the lead | MUSK'S / PROFIT ENGINE | title A, no repeat | painted Musk v5_musk5 (p54.1), satellite dish v5_p04_02 (no longer in the film, see below) | thumbnail/thumbnail.png |
 - True to the film: B, "The biggest bill, though, is for AI" (p49) and "AI took most of the building money" (p44). A, "Only Starlink was paying its own running costs" (p40, nine months of 2026).
 - **Checked again for v6 (29 Dec 2026):** both pairs still hold. The lines above are spoken unchanged, at 10:41 ("Only Starlink was paying its own running costs"), 11:47 and 13:11. Title B's question is asked at 0:30 and answered at 15:47. "Really" promises no secret the film does not have: the answer is founder, investors, NASA, Starlink's customers, then the buyers of shares and bonds. The founder's story is new and neither pair promises it: that under-promises, it does not mislead.
-- **Checked again for v7 (29 Dec 2026):** the three changed passages (p39, p51, p56) touch neither pair. The same lines are spoken at 10:43, 11:49 and 13:13; title B's question is asked at 0:30 and answered from 15:54.
+- **Checked again for v7 (29 Dec 2026):** the three changed passages (p39, p51, p56) touch neither pair. The same lines are spoken at 10:43, 11:49 and 13:13; title B's question is asked at 0:30 and answered from 15:54. Draft 6e (30 Dec 2026) changes p60 only: neither pair is touched.
 - No dollar figure beside Musk's name: the money is SpaceX's.
 - **Rule clash, his later words followed:** PACKAGING section 2, RULES R6 and the status.md box ask for a drawn caricature, the cartoon Analyst and the white layout with a yellow bar. V5_NOTES.md (21, 23 and 27 Dec) asks for realistic, not cartoon, no repeated white, yellow and red card, and approved the painted Musk style. So: paintings, realistic pictures, no Analyst, no card, no logo of anyone's, ours included.
 - The lead was polished after he saw it: a larger headline and a slightly smaller dish; same words, portrait and colours. The version he saw: thumbnail/seen/profit_engine_seen_by_albert_2026-12-28.png.
@@ -51,7 +51,7 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 
 ## 4. Description, tags, hashtags, chapters: metadata.json and UPLOAD.md
 - v7: chapters and captions from the v7 voice timings; frames to be checked after the render.
-- v7 description: Anthropic's prospectus and the Bloomberg report added to Sources, and the Claude disclosure above the chapters. To stay under 5,000 characters, some notes in brackets were cut from Sources, and two photo credits that repeat another entry.
+- v7 description: Anthropic's prospectus and the Bloomberg report added to Sources, and the Claude disclosure above the chapters. To stay under 5,000 characters, some notes in brackets were cut from Sources, and two photo credits that repeat another entry. 30 Dec: EchoStar's 10-Q added; no source cut, only wording shortened.
 
 ## 5. A/B test log (YouTube Studio > Content > the video > Title or Thumbnail > A/B Testing)
 | Started | Test (titles / thumbnails / pairs) | Options | Ended | Result (Winner / Performed Same / Inconclusive) | Watch-time shares |

@@ -6,3 +6,6 @@
 4. **For the next stage:** after the render fill in "File:" and "sha256:" in UPLOAD.md, check the length and the chapter times against frames. A new safety review is needed: the v6 one read another description.
 5. **Definition of done met:** no: the film is not rendered and Albert has not approved the description.
 6. **Suggestion:** NEW: package_check could fail when a video's ledger names Anthropic and the description lacks the "made with Claude" line.
+
+## Update, 30 Dec 2026 (draft 6e)
+UPLOAD.md names both corrections; EchoStar 10-Q (3 Nov 2026) in Sources, no source cut; nine chapter times unchanged against the new timings; captions current; both checks 0 FAIL 1 WARN (audits/2026-12-30_packager_*_v7.txt, same warnings). Still open: render fields, a new safety review, Albert's yes to the description.

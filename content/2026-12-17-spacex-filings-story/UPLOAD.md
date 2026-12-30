@@ -1,8 +1,8 @@
 # Upload package: How SpaceX Makes Money in 2026
 
-Package for film v7 (script draft 6d), 29 Dec 2026. v7 is v6 with one correction in three passages (the Anthropic agreement and the unnamed customer); IT IS NOT RENDERED YET. Titles and thumbnails A and B are approved by Albert (29 Dec 2026, 19:03 and 19:11 ET). The description is not. Nothing is on YouTube.
+Package for film v7 (script draft 6e), 30 Dec 2026. v7 is v6 with two corrections: the Anthropic agreement and the unnamed customer (p39, p51, p56), and EchoStar's airwaves, paid for partly, not mostly, in new SpaceX shares (p60). THE FILM IS BEING MADE, NOT FINISHED. Titles and thumbnails A and B are approved by Albert (29 Dec 2026, 19:03 and 19:11 ET). The description is not. Nothing is on YouTube.
 
-File: **TO FILL AFTER THE v7 RENDER**: file name, size, final check result (expected length 17:25); 1920x1080, 30 fps. The voice ends at 17:17.7 and the last picture holds 8 s. Do not upload full-v6 or full-v5: v6 has the older Anthropic terms.
+File: **TO FILL AFTER THE v7 RENDER**: file name, size, final check result (expected length 17:25); 1920x1080, 30 fps. The voice ends at 17:17.7 and the last picture holds 8 s. Do not upload full-v6 or full-v5: v6 has the older Anthropic terms and says "mostly" for the EchoStar shares.
 sha256: **TO FILL AFTER THE v7 RENDER** (the same in media.json)
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
 Altered or synthetic content label (YouTube Studio): **Yes**. Tick YouTube's "altered or synthetic content" box: this video has realistic AI-generated scenes or clips.
@@ -12,7 +12,7 @@ Category: Education. Audience: not made for kids. Paid promotion: none.
 ## Before upload
 - Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE). Titles A and B and thumbnails A and B: approved by Albert on 29 Dec 2026 (19:03 and 19:11 ET, memory/DECISIONS.md). **The description still needs his yes**, including its new line "This video is made with Claude, an AI made by Anthropic". He has not yet watched v6 to the end.
 - If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
-- Chapter times: all nine from the v7 voice timings (29 Dec 2026). **TO CHECK AFTER THE v7 RENDER:** each chapter title on screen at its time.
+- Chapter times: all nine from the v7 voice timings (draft 6e, 30 Dec 2026). **TO CHECK AFTER THE v7 RENDER:** each chapter title on screen at its time.
 - Dated facts read again on upload day against their sources: 75 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results) and 4 carry 2027-01-29 (the Anthropic agreement). After new results, "in 2026" in title A must be looked at again.
 - The Anthropic wording, in any reply or comment too: about $3.1 billion a month **once all the computing power is delivered**; either side may cancel **from early 2027 on 90 days' notice**; that the unnamed customer is Anthropic is **a Bloomberg report citing one unnamed person**, not a fact from a filing.
 - Voice statement: "The narration is a synthetic (AI-made) voice." Do not write "copies no real person" until Albert has answered `channel/RIGHTS.md` question 1.
@@ -48,20 +48,21 @@ Sources
 - SpaceX prospectus (Form 424B4), June 2026
 - SpaceX quarterly reports (Form 10-Q) to 30 June and 30 September 2026
 - SpaceX results releases, 4 August and 20 October 2026
-- SpaceX current reports (Form 8-K), June to December 2026 (7 December: the Tesla talks end)
+- SpaceX current reports (Form 8-K), June to December 2026 (7 December: Tesla talks end)
 - Anthropic prospectus (Form 424B4), 18 November 2026, page 180: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
 - Bloomberg, 29 October 2026, a report citing one unnamed person (read via Investing.com): https://www.bloomberg.com/news/articles/2026-10-29/spacex-s-largest-revenue-source-is-a-finite-deal-with-anthropic
-- SEC EDGAR filing list for SpaceX (private share-sale notices from 2002)
+- EchoStar quarterly report (10-Q), 3 November 2026
+- SEC filing list for SpaceX (private share-sale notices from 2002)
 - NASA, "Commercial Orbital Transportation Services" history (SP-2014-617)
 - US FAA launch reports, 2006 to 2008
 - US Congress, joint hearing, July 2003
 - US Senate Commerce Committee hearing, 5 May 2004 (S. Hrg. 108-1001), Elon Musk
-- Elon Musk, statement after the first Falcon 1 launch, 25 March 2006 (on Kimbal Musk's blog)
+- Elon Musk, statement after the first Falcon 1 launch, 25 March 2006 (Kimbal Musk's blog)
 - Elon Musk, note to SpaceX staff, 2 August 2008 (AMSAT-BB list)
 - CBS News: 60 Minutes, 30 March 2014, and Sunday Morning, 21 July 2019
 - GeekWire, Musk's Seattle talk, 16 January 2015
 - Spaceflight Now, 28 September 2008 and 22 December 2015
-- NASA Office of Inspector General, report IG-16-025, June 2016 (the cargo flight lost in 2015)
+- NASA Inspector General report IG-16-025, June 2016 (cargo flight lost in 2015)
 - SpacePolicyOnline, 22 December 2026 (Starship Flight 16)
 - Office of the Texas Governor, August 2026 (Terafab chip project)
 - Louisiana Economic Development, August 2026 (planned spaceport)
@@ -69,9 +70,9 @@ Sources
 
 The video gives the net loss for 2025 ($4.9 billion). For the third quarter of 2026 SpaceX reported net income of $4.4 billion, helped by interest income, other income and a tax benefit. The video compares the three businesses by operating profit, which is before those items.
 
-Our own arithmetic: the shares of sales, growth rates, the gap between cash coming in and building, and building per dollar of sales. Where we give our reading, the video says so.
+Our own arithmetic: shares of sales, growth rates, the gap between cash coming in and building, and building per dollar of sales. Where we give our reading, the video says so.
 
-Photo and map credits
+Credits
 Image: NASA / Ben Smegelsky · Image: NASA / Bill Ingalls · Image: NASA / Brandon Torres · Image: NASA / Cory Huston · Image: NASA / Don Pettit · Image: NASA / Frank Michaux · Image: NASA / Isaac Watson · Image: NASA / JSC · Image: NASA / Jack Fischer · Image: NASA / Jamie Peer · Image: NASA / Joel Kowsky · Image: NASA / John Kraus · Image: NASA / KSC · Image: NASA / Keegan Barber · Image: NASA / Kenneth W. Culberson · Image: NASA / Kenny Allen · Image: NASA / Kevin Davis and Kevin O'Connell · Image: NASA / Kim Shiflett · Image: NASA / Robert Markowitz · Image: NASA / Tim Kopra · Image: NASA / Tony Gray; Tim Powers; Tim Terry · Image: NASA / USSF 30th Space Wing/Danile Quinajon · Map: Natural Earth
 
 No organisation named here has endorsed this video.
