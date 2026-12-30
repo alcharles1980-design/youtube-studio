@@ -427,3 +427,19 @@ MONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does th
    … Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.
 
 KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+
+== Re-run after one sentence of p33 was made clearer (it now says why Anthropic was selling shares); this is the committed script
+56df6f60c7d4f16507294b77f0281a33323f6a1faad8e539074db2ae68b9639b  content/2026-12-30-anthropic/script.md
+PRECHECK zz-anth, stage script
+  PASS  ai_tells          KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)  (2 s)
+  PASS  fix_quotes        FIX-QUOTES: PASS: 0 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+  PASS  contract script   0 FAIL  (147 s)
+  PASS  quote_ground      QUOTE-GROUND: 0 FAIL, 6 WARN  (128 s)
+  PASS  xbrl_match        XBRL-MATCH: 0 FAIL, 0 WARN  (2 s)
+  PASS  evidence_check    EVIDENCE-CHECK: 0 FAIL, 0 WARN  (3 s)
+PASS: 0 FAIL of 6 checks in 147 s
+stamp: WORK/precheck/zz-anth.script.json (untracked)
+lead Dario Amodei: 16 quote moments at words [148, 186, 304, 588, 639, 723, 840, 915, 1252, 1296, 1347, 1778, 1882, 2103, 2214, 2519] of 2754; longest stretch 431; undated quotes 0
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)

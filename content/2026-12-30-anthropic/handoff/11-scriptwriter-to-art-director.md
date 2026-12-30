@@ -24,7 +24,7 @@
 | 28 | Not slices of a total. Spoken: Google's figure, Broadcom's rent and its loan to pay that rent (new card: up to 42bn, nothing drawn, c96, c97), SpaceX with no figure. SpaceX card: share inside the 900.9 not stated. Lambda: 34.9bn can already be ended (c102). "Commitments, not debt" is no longer spoken |
 | 30 | Same two bars; the first sentence now holds "The first bills are close" |
 | 32 | New first beat: RAISED IN ALL about 119.5bn, about 26bn from seven suppliers and partners (c109, c115). The loss after it. NO 146.2bn and no "same rise, seen from Anthropic's side": the two companies' books do not match (c301) |
-| 33 | No raised-in-all card (moved to 32); starts "Amodei had explained why to Jamie Dimon" |
+| 33 | No raised-in-all card (moved to 32); starts "Amodei had told Jamie Dimon" |
 | 34 | "Over a million" and "almost 2 billion" are spoken; the exact figures stay on the cards |
 | 36 | Only 132bn is spoken; 137 and 245 are on screen |
 | 37 | Votes ON MOST MATTERS; the share price as sole source of gain (c300) |

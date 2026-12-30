@@ -1,6 +1,6 @@
 # Fact diff: content/2026-12-30-anthropic/drafts/script_draft2.md -> content/2026-12-30-anthropic/script.md
 
-51 fact mentions gone, 12 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+50 fact mentions gone, 12 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
 
 ## Gone (in the old version, not the new)
 - **number** `1 percent`: As for free users, in 2025 they took only about 1 percent of the bill, and there's no newer figure.
@@ -25,7 +25,7 @@
 - **name** `AI` x3: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
 - **name** `Amazon` x2: Now follow one big investor, Amazon, round the shop.
 - **name** `Amodei` x3: In February 2026, on the Dwarkesh Podcast, Amodei described how it could all sink him.
-- **name** `Anthropic` x7: So when money goes into Anthropic, who ends up with it?
+- **name** `Anthropic` x6: So when money goes into Anthropic, who ends up with it?
 - **name** `Broadcom`: Rent on equipment from Broadcom comes to about 161 billion, and SpaceX, the rocket company, could get up to about 120 billion for computing.
 - **name** `December`: In December 2020, he left the AI company OpenAI, where he had helped lead the research, and a month later he and his sister Daniela helped found Anthropic.
 - **name** `Dwarkesh`: Back in August 2023, two weeks after the Senate hearing, an earlier Dwarkesh interview with him came out.
@@ -60,8 +60,8 @@
 - added:   - "All seven founders signed a letter inside the prospectus, dated 18 November 2026." <- c38 (Founder letter signed by all seven co-founders, inside the final prospectus (424B4 of 19 N: "forward inv
 - added:   - "Amazon could, and it started investing that same year." <- c132 (Amazon.com, Inc., Form 10-Q for the quarter to 30 Sep 2026, filed 30 Oct 2026, accession 0: "From Q3 2023 to Q4 2025, we invested 
 - added:   - "Amazon's own books valued that investment at about 239 billion on 30 September 2026." <- c191 (ours: c134 + c135, = 238700000000)
-- added:   - "Amodei had explained why to Jamie Dimon, the head of JPMorgan, six days before trading began." <- c36 (Dealroom, report of Jamie Dimon's livestreamed interview with Dario Amodei at JPMorgan, 13: 
 - added:   - "Amodei had said, and by the company's own accounts, he and his sister Daniela are the two who decide where its money goes." <- c310 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 20
+- added:   - "Amodei had told Jamie Dimon, the head of JPMorgan, why Anthropic was selling shares, six days before trading began." <- c36 (Dealroom, report of Jamie Dimon's livestreamed interview with Dario Am
 - added:   - "Amodei had written in January 2026, "All of Anthropic's co-founders have pledged to donate 80% of our wealth."" <- c26 (Dario Amodei, essay "The Adolescence of Technology", January 2026, his own 
 - added:   - "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026." <- c247 (US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War: "On February 24, Amodei m
 - added:   - "Amodei was under oath, on 25 July 2023, when a senator asked him about Google." <- c13 (US Senate Judiciary subcommittee, "Oversight of A.I.: Principles for Regulation", 25 Jul 2: "They don't con
