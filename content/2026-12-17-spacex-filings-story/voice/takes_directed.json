@@ -2,7 +2,7 @@
  {
   "passage": 0,
   "take": "000_00",
-  "acc": 1.0,
+  "acc": 0.93,
   "clarity": 9.2,
   "breaths": [
    [
@@ -31,7 +31,7 @@
  {
   "passage": 2,
   "take": "002_04",
-  "acc": 1.0,
+  "acc": 0.923,
   "clarity": 8.86,
   "breaths": [],
   "level": -16.42
@@ -63,7 +63,7 @@
  {
   "passage": 6,
   "take": "006_03r12",
-  "acc": 1.0,
+  "acc": 0.98,
   "clarity": 9.02,
   "breaths": [
    [
@@ -80,7 +80,7 @@
  {
   "passage": 7,
   "take": "007_00r11",
-  "acc": 1.0,
+  "acc": 0.945,
   "clarity": 8.9,
   "breaths": [],
   "level": -17.66
@@ -88,7 +88,7 @@
  {
   "passage": 8,
   "take": "007_01",
-  "acc": 1.0,
+  "acc": 0.961,
   "clarity": 8.74,
   "breaths": [
    [
@@ -130,7 +130,7 @@
  {
   "passage": 10,
   "take": "009_05",
-  "acc": 1.0,
+  "acc": 0.957,
   "clarity": 9.5,
   "breaths": [
    [
@@ -212,7 +212,7 @@
  {
   "passage": 17,
   "take": "017_02r11",
-  "acc": 1.0,
+  "acc": 0.975,
   "clarity": 9.81,
   "breaths": [
    [
@@ -225,7 +225,7 @@
  {
   "passage": 18,
   "take": "018_03r12",
-  "acc": 1.0,
+  "acc": 0.923,
   "clarity": 8.78,
   "breaths": [
    [
@@ -258,7 +258,7 @@
  {
   "passage": 21,
   "take": "021_00r10",
-  "acc": 1.0,
+  "acc": 0.938,
   "clarity": 8.48,
   "breaths": [
    [
@@ -372,7 +372,7 @@
  {
   "passage": 30,
   "take": "026_03",
-  "acc": 1.0,
+  "acc": 0.727,
   "clarity": 8.52,
   "breaths": [],
   "level": -15.91
@@ -380,7 +380,7 @@
  {
   "passage": 31,
   "take": "027_05",
-  "acc": 0.98,
+  "acc": 0.898,
   "clarity": 9.93,
   "breaths": [],
   "level": -16.47
@@ -388,7 +388,7 @@
  {
   "passage": 32,
   "take": "032_00r12",
-  "acc": 1.0,
+  "acc": 0.973,
   "clarity": 8.59,
   "breaths": [
    [
@@ -409,7 +409,7 @@
  {
   "passage": 34,
   "take": "030_02",
-  "acc": 1.0,
+  "acc": 0.978,
   "clarity": 8.84,
   "breaths": [],
   "level": -17.06
@@ -459,7 +459,7 @@
  {
   "passage": 38,
   "take": "034_03",
-  "acc": 1.0,
+  "acc": 0.917,
   "clarity": 8.26,
   "breaths": [
    [
@@ -488,7 +488,7 @@
  {
   "passage": 41,
   "take": "037_03",
-  "acc": 1.0,
+  "acc": 0.982,
   "clarity": 8.63,
   "breaths": [],
   "level": -16.78
@@ -496,7 +496,7 @@
  {
   "passage": 42,
   "take": "038_02",
-  "acc": 1.0,
+  "acc": 0.96,
   "clarity": 8.52,
   "breaths": [],
   "level": -15.61
@@ -529,7 +529,7 @@
  {
   "passage": 45,
   "take": "045_04r10",
-  "acc": 1.0,
+  "acc": 0.923,
   "clarity": 9.69,
   "breaths": [
    [
@@ -550,7 +550,7 @@
  {
   "passage": 47,
   "take": "042_00",
-  "acc": 1.0,
+  "acc": 0.98,
   "clarity": 8.96,
   "breaths": [
    [
@@ -571,7 +571,7 @@
  {
   "passage": 48,
   "take": "043_00",
-  "acc": 1.0,
+  "acc": 0.949,
   "clarity": 8.9,
   "breaths": [],
   "level": -16.64
@@ -579,7 +579,7 @@
  {
   "passage": 49,
   "take": "044_04",
-  "acc": 1.0,
+  "acc": 0.987,
   "clarity": 8.5,
   "breaths": [],
   "level": -17.31
@@ -599,16 +599,24 @@
  },
  {
   "passage": 51,
-  "take": "046_00",
-  "acc": 0.99,
-  "clarity": 9.07,
+  "take": "051_04r13",
+  "acc": 0.971,
+  "clarity": 9.25,
   "breaths": [
    [
-    9.52,
+    1.39,
+    -28
+   ],
+   [
+    11.26,
+    -28
+   ],
+   [
+    13.47,
     -26
    ]
   ],
-  "level": -16.75
+  "level": -16.61
  },
  {
   "passage": 52,
@@ -626,7 +634,7 @@
  {
   "passage": 53,
   "take": "048_00",
-  "acc": 1.0,
+  "acc": 0.972,
   "clarity": 8.6,
   "breaths": [
    [
@@ -651,7 +659,7 @@
  {
   "passage": 55,
   "take": "050_04",
-  "acc": 1.0,
+  "acc": 0.925,
   "clarity": 9.02,
   "breaths": [],
   "level": -16.15
@@ -659,7 +667,7 @@
  {
   "passage": 56,
   "take": "051_04",
-  "acc": 1.0,
+  "acc": 0.968,
   "clarity": 8.44,
   "breaths": [
    [
@@ -680,7 +688,7 @@
  {
   "passage": 58,
   "take": "053_05",
-  "acc": 0.907,
+  "acc": 0.988,
   "clarity": 8.3,
   "breaths": [
    [
@@ -701,7 +709,7 @@
  {
   "passage": 60,
   "take": "055_02",
-  "acc": 1.0,
+  "acc": 0.955,
   "clarity": 9.52,
   "breaths": [],
   "level": -16.68
@@ -717,7 +725,7 @@
  {
   "passage": 62,
   "take": "057_05",
-  "acc": 1.0,
+  "acc": 0.963,
   "clarity": 8.18,
   "breaths": [
    [
@@ -780,7 +788,7 @@
  {
   "passage": 67,
   "take": "061_04",
-  "acc": 1.0,
+  "acc": 0.987,
   "clarity": 8.31,
   "breaths": [],
   "level": -17.68
@@ -788,7 +796,7 @@
  {
   "passage": 68,
   "take": "062_00",
-  "acc": 1.0,
+  "acc": 0.968,
   "clarity": 8.82,
   "breaths": [
    [
@@ -805,7 +813,7 @@
  {
   "passage": 69,
   "take": "063_00r9",
-  "acc": 1.0,
+  "acc": 0.97,
   "clarity": 8.12,
   "breaths": [
    [
@@ -846,16 +854,11 @@
  },
  {
   "passage": 73,
-  "take": "067_01",
-  "acc": 1.0,
-  "clarity": 8.43,
-  "breaths": [
-   [
-    9.86,
-    -26
-   ]
-  ],
-  "level": -17.18
+  "take": "073_01r13",
+  "acc": 0.99,
+  "clarity": 8.67,
+  "breaths": [],
+  "level": -17.03
  },
  {
   "passage": 74,
@@ -917,11 +920,11 @@
  },
  {
   "passage": 79,
-  "take": "073_00",
+  "take": "079_01r13",
   "acc": 1.0,
-  "clarity": 9.13,
+  "clarity": 8.89,
   "breaths": [],
-  "level": -16.76
+  "level": -16.81
  },
  {
   "passage": 80,
@@ -980,7 +983,7 @@
  {
   "passage": 84,
   "take": "078_00",
-  "acc": 1.0,
+  "acc": 0.957,
   "clarity": 8.95,
   "breaths": [],
   "level": -17.03
