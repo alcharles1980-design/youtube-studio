@@ -1,0 +1,4 @@
+# Proposed "says", script draft 10 (30 Dec 2026), from the scriptwriter: only the row whose spoken words changed. NOT applied.
+# The sentence now names where the company says so (safety_check ACCUSATION-NO-ATTRIBUTION). The fact, value and quote do not change.
+says:
+  c155: ["1.5 billion to settle with authors", "In its prospectus, the company says it disputes any wrongdoing"]

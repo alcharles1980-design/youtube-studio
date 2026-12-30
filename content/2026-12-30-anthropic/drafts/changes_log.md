@@ -177,3 +177,9 @@ One spoken line and three cards, after the fact review of draft 8 (1 REAL). Noth
 
 The spoken sentence that is new since draft 8, with the source line it rests on (PILOT_LESSONS 100):
 - "The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them." <- c115 (research/sources/anthropic-2026-11-25-8k-closing.txt): "to Advanced Micro Devices, Inc., Broadcom Inc., Google LLC, Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd."
+
+## Draft 10, 30 Dec 2026
+One spoken sentence, after safety_check (ACCUSATION-NO-ATTRIBUTION). Nothing else spoken, no card.
+
+The spoken sentence that is new since draft 9, with the source line it rests on (PILOT_LESSONS 100):
+- "In its prospectus, the company says it disputes any wrongdoing." <- c155 (research/sources/anthropic-2026-11-19-424b4.txt): "Though we dispute any allegation of wrongdoing"
