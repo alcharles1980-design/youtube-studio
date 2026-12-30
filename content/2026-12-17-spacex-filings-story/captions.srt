@@ -787,584 +787,592 @@ to customers such as
 the AI firm Anthropic.
 
 165
-00:10:01,020 --> 00:10:02,740
+00:10:01,020 --> 00:10:02,845
 More people were using Grok.
 
 166
-00:10:02,740 --> 00:10:07,900
+00:10:02,845 --> 00:10:07,895
 Cursor helped too, an AI coding
 company it bought in August 2026.
 
 167
-00:10:07,900 --> 00:10:12,680
-Anthropic alone agreed to pay
-1.25 billion dollars a month.
+00:10:07,895 --> 00:10:11,879
+By November 2026, Anthropic had
+agreed it would pay about 3.1
 
 168
-00:10:12,680 --> 00:10:15,546
-Over a full year, that
-would be about 15 billion,
+00:10:11,879 --> 00:10:16,255
+billion dollars a month once all
+the computing power was delivered.
 
 169
-00:10:15,546 --> 00:10:19,230
-though after the first three
-months, either side may walk away.
+00:10:16,255 --> 00:10:21,150
+From early 2027, either side
+may cancel on 90 days' notice.
 
 170
-00:10:19,230 --> 00:10:23,030
+00:10:21,150 --> 00:10:24,950
 Earlier, we asked which of the
 three pays for the others.
 
 171
-00:10:23,030 --> 00:10:26,665
+00:10:24,950 --> 00:10:28,585
 We added up what each business
 made or lost from its
 
 172
-00:10:26,665 --> 00:10:30,440
+00:10:28,585 --> 00:10:32,360
 day-to-day running over the
 first nine months of 2026.
 
 173
-00:10:30,440 --> 00:10:35,864
+00:10:32,360 --> 00:10:37,784
 Starlink's profit was bigger than the
 losses of the rockets and AI put together,
 
 174
-00:10:35,864 --> 00:10:41,560
+00:10:37,784 --> 00:10:43,480
 which left a small operating profit of 705
 million dollars, before interest and tax.
 
 175
-00:10:41,560 --> 00:10:44,970
+00:10:43,480 --> 00:10:46,890
 Only Starlink was paying
 its own running costs.
 
 176
-00:10:44,970 --> 00:10:46,877
+00:10:46,890 --> 00:10:48,797
 Profit leaves something out, though,
 
 177
-00:10:46,877 --> 00:10:49,685
+00:10:48,797 --> 00:10:51,605
 because SpaceX was also
 spending heavily on building.
 
 178
-00:10:49,685 --> 00:10:53,647
+00:10:51,605 --> 00:10:55,567
 By building, we mean things that last
 for years, like data centres full
 
 179
-00:10:53,647 --> 00:10:57,385
+00:10:55,567 --> 00:10:59,305
 of AI computers, rockets and launch
 sites, and Starlink satellites.
 
 180
-00:10:57,385 --> 00:11:02,905
+00:10:59,305 --> 00:11:04,825
 In the third quarter alone, SpaceX
 spent 19.6 billion dollars on building.
 
 181
-00:11:02,905 --> 00:11:04,865
+00:11:04,825 --> 00:11:06,785
 That's the number we started with.
 
 182
-00:11:04,865 --> 00:11:08,175
+00:11:06,785 --> 00:11:10,095
 After paying its running costs,
 its operations brought in
 
 183
-00:11:08,175 --> 00:11:11,310
+00:11:10,095 --> 00:11:13,230
 9.6 billion dollars of cash,
 far more than its profit.
 
 184
-00:11:11,310 --> 00:11:14,726
+00:11:13,230 --> 00:11:16,646
 Profit also takes off the wear
 on equipment bought earlier,
 
 185
-00:11:14,726 --> 00:11:17,910
+00:11:16,646 --> 00:11:19,830
 while cash includes money
 some customers paid up front.
 
 186
-00:11:17,910 --> 00:11:23,170
+00:11:19,830 --> 00:11:25,090
 Even so, by our arithmetic, SpaceX
 was about 10 billion dollars short.
 
 187
-00:11:23,170 --> 00:11:25,670
+00:11:25,090 --> 00:11:27,590
 All the while, the pile was shrinking.
 
 188
-00:11:25,670 --> 00:11:28,938
+00:11:27,590 --> 00:11:30,858
 Together, SpaceX's cash and
 the money it had lent to
 
 189
-00:11:28,938 --> 00:11:32,395
+00:11:30,858 --> 00:11:34,315
 governments fell by about as
 much in just three months.
 
 190
-00:11:32,395 --> 00:11:35,650
+00:11:34,315 --> 00:11:37,570
 Now set that building against
 what each business sells.
 
 191
-00:11:35,650 --> 00:11:38,388
+00:11:37,570 --> 00:11:40,308
 For every dollar of AI sales that quarter,
 
 192
-00:11:38,388 --> 00:11:42,170
+00:11:40,308 --> 00:11:44,090
 SpaceX spent about 2 dollars
 and 18 cents building for AI.
 
 193
-00:11:42,170 --> 00:11:47,135
+00:11:44,090 --> 00:11:49,055
 For the rockets it was about 91 cents,
 and for Starlink only about 29 cents.
 
 194
-00:11:47,135 --> 00:11:49,995
+00:11:49,055 --> 00:11:51,915
 AI took most of the building money.
 
 195
-00:11:49,995 --> 00:11:51,735
+00:11:51,915 --> 00:11:53,655
 And it wasn't a one-off.
 
 196
-00:11:51,735 --> 00:11:55,722
+00:11:53,655 --> 00:11:57,642
 In the first nine months
 of 2026, sales almost
 
 197
-00:11:55,722 --> 00:12:00,315
+00:11:57,642 --> 00:12:02,235
 doubled from a year earlier,
 to 27.1 billion dollars.
 
 198
-00:12:00,315 --> 00:12:03,045
+00:12:02,235 --> 00:12:04,965
 Spending on building more than tripled.
 
 199
-00:12:03,045 --> 00:12:04,835
+00:12:04,965 --> 00:12:06,755
 The gap was getting wider.
 
 200
-00:12:04,835 --> 00:12:08,915
+00:12:06,755 --> 00:12:10,835
 But there is work lined up,
 which SpaceX calls its backlog.
 
 201
-00:12:08,915 --> 00:12:13,635
+00:12:10,835 --> 00:12:15,555
 Customers have signed up for it, and sometimes
 already paid, but it isn't done yet.
 
 202
-00:12:13,635 --> 00:12:18,475
+00:12:15,555 --> 00:12:20,395
 At the end of 2025, that came
 to 28.4 billion dollars.
 
 203
-00:12:18,475 --> 00:12:22,279
+00:12:20,395 --> 00:12:24,199
 Nine months later, it was 63
 billion, and SpaceX expects
 
 204
-00:12:22,279 --> 00:12:26,015
+00:12:24,199 --> 00:12:27,935
 about two thirds of it to
 count as sales within a year.
 
 205
-00:12:26,015 --> 00:12:29,790
+00:12:27,935 --> 00:12:31,710
 One of the new orders is to land
 cargo on the Moon with Starship.
 
 206
-00:12:29,790 --> 00:12:31,850
+00:12:31,710 --> 00:12:33,770
 That rocket is still new.
 
 207
-00:12:31,850 --> 00:12:35,914
+00:12:33,770 --> 00:12:37,834
 Starship reached orbit for the first
 time in the third quarter of 2026,
 
 208
-00:12:35,914 --> 00:12:38,890
+00:12:37,834 --> 00:12:40,810
 carrying 26 Starlink satellites
 of a new generation.
 
 209
-00:12:38,890 --> 00:12:42,855
+00:12:40,810 --> 00:12:44,775
 SpaceX says it was also Starship's
 first mission to bring in revenue.
 
 210
-00:12:42,855 --> 00:12:46,307
+00:12:44,775 --> 00:12:48,227
 Then, in December 2026,
 SpaceX launched a Starship
 
 211
-00:12:46,307 --> 00:12:50,035
+00:12:48,227 --> 00:12:51,955
 and caught both halves of it
 back at the launch tower.
 
 212
-00:12:50,035 --> 00:12:53,659
+00:12:51,955 --> 00:12:55,579
 Being able to reuse a rocket,
 Musk wrote, is "the fundamental
 
 213
-00:12:53,659 --> 00:12:56,570
+00:12:55,579 --> 00:12:58,490
 breakthrough needed to
 make life multiplanetary".
 
 214
-00:12:56,570 --> 00:12:58,880
+00:12:58,490 --> 00:13:00,800
 Huge plans are riding on it.
 
 215
-00:12:58,880 --> 00:13:02,659
+00:13:00,800 --> 00:13:04,579
 Thousands of flights a year
 would leave from a new spaceport
 
 216
-00:13:02,659 --> 00:13:06,060
+00:13:04,579 --> 00:13:07,980
 in Louisiana, with the first
 launch targeted for 2029.
 
 217
-00:13:06,060 --> 00:13:08,541
+00:13:07,980 --> 00:13:10,461
 Starlink, meanwhile,
 gets more of those new
 
 218
-00:13:08,541 --> 00:13:11,600
+00:13:10,461 --> 00:13:13,520
 satellites and the ground
 stations that talk to them.
 
 219
-00:13:11,600 --> 00:13:14,280
+00:13:13,520 --> 00:13:16,200
 The biggest bill, though, is for AI.
 
 220
-00:13:14,280 --> 00:13:18,500
+00:13:16,200 --> 00:13:20,420
 Think of data centres full of chips,
 measured by the electricity they can draw.
 
 221
-00:13:18,500 --> 00:13:22,689
+00:13:20,420 --> 00:13:24,609
 SpaceX's computing capacity
 nearly tripled in a year,
 
 222
-00:13:22,689 --> 00:13:25,455
+00:13:24,609 --> 00:13:27,375
 to 1.7 gigawatts by September 2026.
 
 223
-00:13:25,455 --> 00:13:30,084
+00:13:27,375 --> 00:13:32,004
 An investment vehicle linked to
 the firm Apollo Global Management
 
 224
-00:13:30,084 --> 00:13:34,855
+00:13:32,004 --> 00:13:36,775
 has agreed to buy up to about 51.3
 billion dollars of AI equipment.
 
 225
-00:13:34,855 --> 00:13:39,615
+00:13:36,775 --> 00:13:41,535
 SpaceX will rent it over about five years,
 rather than pay for it all at once.
 
 226
-00:13:39,615 --> 00:13:41,540
+00:13:41,535 --> 00:13:43,460
 Two other plans are less certain.
 
 227
-00:13:41,540 --> 00:13:45,317
+00:13:43,460 --> 00:13:47,237
 One is Terafab, a chip
 project with Tesla and Intel,
 
 228
-00:13:45,317 --> 00:13:49,820
+00:13:47,237 --> 00:13:51,740
 whose first phase Texas put at
 more than 16.8 billion dollars.
 
 229
-00:13:49,820 --> 00:13:52,904
+00:13:51,740 --> 00:13:54,824
 Musk called it "the most
 epic chip-building effort",
 
 230
-00:13:52,904 --> 00:13:56,760
+00:13:54,824 --> 00:13:58,680
 but SpaceX's own prospectus had
 warned that it might not succeed.
 
 231
-00:13:56,760 --> 00:13:59,340
+00:13:58,680 --> 00:14:01,260
 The other is to put AI computers in orbit.
 
 232
-00:13:59,340 --> 00:14:03,187
+00:14:01,260 --> 00:14:05,107
 In SpaceX's words, "We
 expect to begin deploying
 
 233
-00:14:03,187 --> 00:14:07,355
+00:14:05,107 --> 00:14:09,275
 our orbital AI compute
 satellites as early as 2028".
 
 234
-00:14:07,355 --> 00:14:10,075
+00:14:09,275 --> 00:14:11,995
 There is good news in
 the same filings, too.
 
 235
-00:14:10,075 --> 00:14:14,315
+00:14:11,995 --> 00:14:16,235
 Starlink's operating profit in the third
 quarter was about double a year earlier.
 
 236
-00:14:14,315 --> 00:14:17,798
+00:14:16,235 --> 00:14:19,718
 And in that quarter on its own,
 the AI business made an operating
 
 237
-00:14:17,798 --> 00:14:21,120
+00:14:19,718 --> 00:14:23,040
 profit for the first time in the
 figures SpaceX has published.
 
 238
-00:14:21,120 --> 00:14:25,755
+00:14:23,040 --> 00:14:27,665
 The biggest spender had, for one
 quarter, covered its own running costs.
 
 239
-00:14:25,755 --> 00:14:28,635
+00:14:27,665 --> 00:14:30,485
 The filings also set out
 what could go wrong.
 
 240
-00:14:28,635 --> 00:14:32,037
+00:14:30,485 --> 00:14:33,838
 A single customer of the
 AI business accounted for
 
 241
-00:14:32,037 --> 00:14:35,575
+00:14:33,838 --> 00:14:37,325
 34.5 percent of SpaceX's
 sales in that same quarter.
 
 242
-00:14:35,575 --> 00:14:38,860
-The filing doesn't name it,
-so any name would be a guess.
+00:14:37,325 --> 00:14:39,185
+The filing doesn't name it.
 
 243
-00:14:38,860 --> 00:14:40,808
-But if that one customer left,
+00:14:39,185 --> 00:14:42,951
+In October 2026, Bloomberg,
+citing one anonymous source,
 
 244
-00:14:40,808 --> 00:14:44,315
+00:14:42,951 --> 00:14:45,035
+reported that it was Anthropic.
+
+245
+00:14:45,035 --> 00:14:46,983
+But if that one customer left,
+
+246
+00:14:46,983 --> 00:14:50,490
 about a third of the company's
 sales would go with it.
 
-245
-00:14:44,315 --> 00:14:46,620
+247
+00:14:50,490 --> 00:14:52,795
 Musk himself is on that list too.
 
-246
-00:14:46,620 --> 00:14:50,220
+248
+00:14:52,795 --> 00:14:56,395
 Once the shares were sold, the
 prospectus said, he would control about
 
-247
-00:14:50,220 --> 00:14:53,820
+249
+00:14:56,395 --> 00:14:59,995
 82 percent of the shareholder votes,
 enough to decide them on his own.
 
-248
-00:14:53,820 --> 00:14:57,375
+250
+00:14:59,995 --> 00:15:03,550
 Elsewhere, SpaceX names its
 dependence on him as a risk.
 
-249
-00:14:57,375 --> 00:14:59,855
+251
+00:15:03,550 --> 00:15:06,030
 Not every number is going up, either.
 
-250
-00:14:59,855 --> 00:15:05,795
+252
+00:15:06,030 --> 00:15:11,970
 Launches fell to 35 in the third quarter
 of 2026, from 44 a year earlier.
 
-251
-00:15:05,795 --> 00:15:08,333
+253
+00:15:11,970 --> 00:15:14,508
 Starlink kept adding consumer subscribers,
 
-252
-00:15:08,333 --> 00:15:11,535
+254
+00:15:14,508 --> 00:15:17,710
 but each one paid less on
 average than a year before.
 
-253
-00:15:11,535 --> 00:15:15,294
+255
+00:15:17,710 --> 00:15:21,469
 And for a few weeks, SpaceX
 might have joined up with Tesla,
 
-254
-00:15:15,294 --> 00:15:17,675
+256
+00:15:21,469 --> 00:15:23,850
 the electric-car maker Musk also runs.
 
-255
-00:15:17,675 --> 00:15:21,288
+257
+00:15:23,850 --> 00:15:27,463
 Word came on 20 October 2026,
 when SpaceX said its board
 
-256
-00:15:21,288 --> 00:15:25,160
+258
+00:15:27,463 --> 00:15:31,335
 had set up a special committee
 to look at combining the two.
 
-257
-00:15:25,160 --> 00:15:27,060
+259
+00:15:31,335 --> 00:15:33,235
 Nothing came of it.
 
-258
-00:15:27,060 --> 00:15:31,031
+260
+00:15:33,235 --> 00:15:37,206
 On 7 December 2026, SpaceX
 said the two sides were
 
-259
-00:15:31,031 --> 00:15:35,240
+261
+00:15:37,206 --> 00:15:41,415
 "unable to reach agreement
 on price and other terms".
 
-260
-00:15:35,240 --> 00:15:37,820
+262
+00:15:41,415 --> 00:15:43,860
 It would carry on as a separate company.
 
-261
-00:15:37,820 --> 00:15:40,140
+263
+00:15:43,860 --> 00:15:46,280
 The filings leave two big questions open.
 
-262
-00:15:40,140 --> 00:15:41,780
-Who is that one customer?
+264
+00:15:46,280 --> 00:15:49,220
+Will SpaceX itself name that one customer?
 
-263
-00:15:41,780 --> 00:15:47,225
+265
+00:15:49,220 --> 00:15:54,465
 How will the share-sale money be split
 between AI, launch and satellites?
 
-264
-00:15:47,225 --> 00:15:49,345
+266
+00:15:54,465 --> 00:15:56,585
 So who has paid for SpaceX?
 
-265
-00:15:49,345 --> 00:15:52,065
+267
+00:15:56,585 --> 00:15:59,305
 First it was its founder
 and private investors.
 
-266
-00:15:52,065 --> 00:15:57,425
+268
+00:15:59,305 --> 00:16:04,665
 Next came NASA, milestone by milestone
 and later delivery by delivery.
 
-267
-00:15:57,425 --> 00:16:00,885
+269
+00:16:04,665 --> 00:16:08,125
 After that came the millions
 of people paying for Starlink.
 
-268
-00:16:00,885 --> 00:16:06,545
+270
+00:16:08,125 --> 00:16:13,785
 Since June 2026, the new money has come from
 the buyers of its shares and its bonds.
 
-269
-00:16:06,545 --> 00:16:10,206
+271
+00:16:13,785 --> 00:16:17,446
 Most of what it is building is
 for AI, and all that building
 
-270
-00:16:10,206 --> 00:16:13,745
+272
+00:16:17,446 --> 00:16:20,985
 now costs more than the cash
 the business itself produces.
 
-271
-00:16:13,745 --> 00:16:18,165
+273
+00:16:20,985 --> 00:16:25,405
 On our reading of the figures, that
 new money is paying the difference.
 
-272
-00:16:18,165 --> 00:16:21,045
+274
+00:16:25,405 --> 00:16:28,285
 Three things are still to come.
 
-273
-00:16:21,045 --> 00:16:24,699
+275
+00:16:28,285 --> 00:16:31,939
 SpaceX's next quarterly results,
 on a date not yet announced,
 
-274
-00:16:24,699 --> 00:16:27,455
+276
+00:16:31,939 --> 00:16:34,695
 will show whether the
 pile is still shrinking.
 
-275
-00:16:27,455 --> 00:16:30,972
+277
+00:16:34,695 --> 00:16:38,212
 On 12 June 2027, the lock-up
 on Musk's own shares,
 
-276
-00:16:30,972 --> 00:16:35,615
+278
+00:16:38,212 --> 00:16:42,855
 the agreement that has kept them
 from being sold, comes to an end.
 
-277
-00:16:35,615 --> 00:16:38,307
+279
+00:16:42,855 --> 00:16:45,547
 After that, he is free
 to sell some of them,
 
-278
-00:16:38,307 --> 00:16:41,305
+280
+00:16:45,547 --> 00:16:48,545
 though that money would
 go to him, not to SpaceX.
 
-279
-00:16:41,305 --> 00:16:45,196
+281
+00:16:48,545 --> 00:16:52,436
 During 2027, SpaceX also plans to
 close two purchases of airwaves,
 
-280
-00:16:45,196 --> 00:16:49,145
+282
+00:16:52,436 --> 00:16:56,385
 the radio frequencies its satellites
 need to reach ordinary phones.
 
-281
-00:16:49,145 --> 00:16:53,125
+283
+00:16:56,385 --> 00:17:00,365
 One will be paid for mostly in new
 SpaceX shares rather than cash.
 
-282
-00:16:53,125 --> 00:16:56,845
+284
+00:17:00,365 --> 00:17:04,085
 Once again, its shares would
 be paying for the next step.
 
-283
-00:16:56,845 --> 00:17:00,688
+285
+00:17:04,085 --> 00:17:07,928
 Every figure here comes from a
 dated source shown on screen,
 
-284
-00:17:00,688 --> 00:17:02,865
+286
+00:17:07,928 --> 00:17:10,105
 most of them SpaceX's own filings.
 
-285
-00:17:02,865 --> 00:17:06,725
+287
+00:17:10,105 --> 00:17:13,965
 This video is for education
 only, not investment advice.
 
-286
-00:17:06,725 --> 00:17:09,465
+288
+00:17:13,965 --> 00:17:16,705
 Who do you think will pay
 for SpaceX's next step?
