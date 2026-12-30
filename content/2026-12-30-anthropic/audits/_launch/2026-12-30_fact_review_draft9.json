@@ -1,0 +1,182 @@
+{
+  "kind": "fact",
+  "key": "fact_review",
+  "video": "2026-12-30-anthropic",
+  "draft": "9",
+  "round": 7,
+  "scored_rounds_before": 6,
+  "report": "content/2026-12-30-anthropic/audits/2026-12-30_fact_review_draft9.md",
+  "prompt": "pipeline/qa/fact_review_prompt.md",
+  "agent": "fact-checker",
+  "log_agent": "fact-checker",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 4dc1a64ff56d",
+    "Claims sha: 83a26cda6fba",
+    "Revision: 08031759",
+    "Claims blob: 0581ed3e38a875ed80c17d641a4259645a893ce6",
+    "Spoken sha: aa3597224b4b",
+    "Screen sha: 7cd75fa53645",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-anthropic_2026-12-30_fact_9/content/2026-12-30-anthropic",
+  "script_sha": "4dc1a64ff56d",
+  "script_blob": "8210d09cb619e68d4db8987c1ae4ce7b5a7e5d68",
+  "tools": {
+    "ai_tells": "content/2026-12-30-anthropic/audits/2026-12-30_ai_tells_fact_draft9_round7.txt",
+    "fact_diff": "content/2026-12-30-anthropic/audits/2026-12-30_fact_diff_fact_draft9_round7.txt",
+    "contract_script": "content/2026-12-30-anthropic/audits/2026-12-30_contract_check_fact_draft9_round7.txt",
+    "facts_check": "content/2026-12-30-anthropic/audits/2026-12-30_facts_check_fact_draft9_round7.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "080317591bdcccff2798d0225df997b6417a413b",
+  "precheck": "precheck script PASS at 497c37af (2026-12-30 07:36 ET)",
+  "tree": {
+    "content/2026-12-30-anthropic/audits/2026-12-30_ai_tells_fact_draft9_round7.txt": [
+      "??",
+      "d1dce40c5b513f13"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-30_contract_check_fact_draft9_round7.txt": [
+      "??",
+      "17fb46f4ac6d855b"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-30_fact_diff_fact_draft9_round7.txt": [
+      "??",
+      "cc08e8dbfbcd3eda"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-30_facts_check_fact_draft9_round7.txt": [
+      "??",
+      "a1ae7ea2d2db2b2c"
+    ],
+    "content/2026-12-30-anthropic/audits/_launch/old_script_44d54f082f.md": [
+      "??",
+      "3e2247d3aa640e29"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p00_01.jpg": [
+      485156,
+      1798622306320328361
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p01_02.jpg": [
+      354713,
+      1798622929418411639
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p02_02.jpg": [
+      379851,
+      1798622929422990116
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p03_02.jpg": [
+      522790,
+      1798622306322337009
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p03_04.jpg": [
+      475573,
+      1798622306322594404
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p04_01.jpg": [
+      444398,
+      1798622306322138191
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_02.jpg": [
+      451101,
+      1798622929418558644
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_04.jpg": [
+      937057,
+      1798622929418720996
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p10_05.jpg": [
+      580251,
+      1798622929419099998
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p11_04.jpg": [
+      313822,
+      1798622306320833650
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p15_01.jpg": [
+      531538,
+      1798622306321459426
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p17_06.jpg": [
+      660114,
+      1798622306320539195
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_01.jpg": [
+      653195,
+      1798622306321694897
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_03.jpg": [
+      542283,
+      1798622929423727783
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p00_01.png": [
+      119048,
+      1798622306336008707
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p01_02.png": [
+      170837,
+      1798622929424113025
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p02_02.png": [
+      80387,
+      1798622929424581753
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p03_02.png": [
+      64658,
+      1798622306335866987
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p03_04.png": [
+      173222,
+      1798622306336772809
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p04_01.png": [
+      154128,
+      1798622306337108364
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_02.png": [
+      148174,
+      1798622929424496122
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_04.png": [
+      98247,
+      1798622929424207767
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p10_05.png": [
+      137882,
+      1798622929424646632
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p11_04.png": [
+      62436,
+      1798622306336449749
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p15_01.png": [
+      175776,
+      1798622306336084469
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p17_06.png": [
+      136983,
+      1798622306336966379
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_01.png": [
+      153386,
+      1798622306336618329
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_03.png": [
+      130854,
+      1798622929424276345
+    ]
+  },
+  "launched": "2026-12-30 07:36 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-30 07:54 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "1fd3fc8f63861efd313f1f2a4d2878608021edef69e561f5c423da95cdf2795a"
+}
