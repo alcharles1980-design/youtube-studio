@@ -79,7 +79,7 @@
  {
   "p": 4,
   "idx": [
-   102
+   104
   ],
   "full_row": 43,
   "say": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
@@ -98,9 +98,9 @@
  {
   "p": 5,
   "idx": [
-   138
+   141
   ],
-  "full_row": 59,
+  "full_row": 60,
   "say": "Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
   "text": "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.",
   "sec": "Chapter 6: What if the customers leave?",
@@ -117,19 +117,18 @@
  {
   "p": 6,
   "idx": [
-   118,
-   119
+   115
   ],
-  "full_row": 51,
-  "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported.",
-  "text": "Amodei had told Jamie Dimon, the head of JPMorgan, why Anthropic was selling shares, six days before trading began. The biggest reason \"goes back to these compute bets\", the news site Dealroom reported.",
+  "full_row": 48,
+  "say": "On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now.",
+  "text": "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now.",
   "sec": "Chapter 5: Listing day",
   "takes": [
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported.",
+    "say": "On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now.",
     "seed": 2006
    }
   ]
@@ -137,18 +136,18 @@
  {
   "p": 7,
   "idx": [
-   162
+   168
   ],
-  "full_row": 70,
-  "say": "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
-  "text": "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
+  "full_row": 73,
+  "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
+  "text": "And the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
   "sec": "Chapter 6: What if the customers leave?",
   "takes": [
    {
     "ver": "A",
     "exag": 0.6,
     "cfg": 0.36,
-    "say": "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
+    "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
     "seed": 2007
    }
   ]
@@ -175,9 +174,9 @@
  {
   "p": 9,
   "idx": [
-   163
+   169
   ],
-  "full_row": 71,
+  "full_row": 74,
   "say": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI.",
   "text": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI.",
   "sec": "Chapter 6: What if the customers leave?",

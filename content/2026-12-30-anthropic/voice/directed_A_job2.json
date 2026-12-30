@@ -207,55 +207,55 @@
   ]
  },
  {
-  "p": 7,
-  "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
+  "p": 11,
+  "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons.",
   "idx": [
-   13,
-   14,
-   15
+   22,
+   23,
+   24
   ],
-  "text": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
+  "text": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of 2026. The next quarter, it slipped back into a loss, for two main reasons.",
   "sec": "Chapter 1: What the dollar buys",
-  "para": 6,
-  "full_row": 7,
+  "para": 8,
+  "full_row": 11,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons."
    }
   ]
  },
@@ -417,13 +417,13 @@
  },
  {
   "p": 17,
-  "say": "The customer pays for today's Claude, then, while most of the computers are busy with something else. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. So who was paying then?",
+  "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?",
   "idx": [
    36,
    37,
    38
   ],
-  "text": "The customer pays for today's Claude, then, while most of the computers are busy with something else. But in the whole of 2023, Anthropic sold only 41 million dollars of AI. So who was paying then?",
+  "text": "So that's where a customer's dollar goes in 2026. But in the whole of 2023, Anthropic sold only 41 million dollars of AI. Who was paying for the computers back then?",
   "sec": "Chapter 1: What the dollar buys",
   "para": 12,
   "full_row": 17,
@@ -434,37 +434,37 @@
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "The customer pays for today's Claude, then, while most of the computers are busy with something else. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. So who was paying then?"
+    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
    },
    {
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "The customer pays for today's Claude, then, while most of the computers are busy with something else. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. So who was paying then?"
+    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
    },
    {
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "The customer pays for today's Claude, then, while most of the computers are busy with something else. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. So who was paying then?"
+    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
    },
    {
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "The customer pays for today's Claude, then, while most of the computers are busy with something else. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. So who was paying then?"
+    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
    },
    {
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "The customer pays for today's Claude, then, while most of the computers are busy with something else. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. So who was paying then?"
+    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
    },
    {
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "The customer pays for today's Claude, then, while most of the computers are busy with something else. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. So who was paying then?"
+    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
    }
   ]
  }

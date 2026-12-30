@@ -44,8 +44,8 @@
 "s": 1,
 "sec": "Hook",
 "vis": "Two cards slam down in turn: card 1, THE COMPUTER BILL, JANUARY TO SEPTEMBER 2026: MOST OF IT DID NOT SERVE PAYING CUSTOMERS, stamp OUR SUM (c256); card 2, DARIO AMODEI, CHIEF EXECUTIVE: SOLD SHARES IN JUNE 2025, APRIL 2026, NOVEMBER 2026 (c227, c265, c112). Source: Anthropic 424B4; our sum.",
-"text": "In the first nine months of 2026, most of its computer bill did not go on serving the customers who pay.",
-"say": "In the first nine months of twenty twenty-six, most of its computer bill did not go on serving the customers who pay."
+"text": "In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay.",
+"say": "In the first nine months of twenty twenty-six, by our sum, most of its computer bill did not go on serving the customers who pay."
 },
 {
 "p": 3,
@@ -212,8 +212,8 @@
 "s": 0,
 "sec": "Chapter 1: What the dollar buys",
 "vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT 103c OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
-"text": "Let's split up that 17 billion.",
-"say": "Let's split up that seventeen billion."
+"text": "Here's how that 17 billion splits up.",
+"say": "Here's how that seventeen billion splits up."
 },
 {
 "p": 9,
@@ -292,8 +292,8 @@
 "s": 0,
 "sec": "Chapter 1: What the dollar buys",
 "vis": "The thick layer of the computer jar glows; the front counter dims; kin TODAY'S CLAUDE / MODELS, RESEARCH, ITS OWN USE; then a step back in time, our chart SALES BY YEAR: 2023 $41M, 2024 $386M, 2025 $4.6B, JANUARY TO SEPTEMBER 2026 $33.2B (c43 to c46), the 2023 bar lit, almost too small to see. Source: Anthropic 424B4.",
-"text": "The customer pays for today's Claude, then, while most of the computers are busy with something else.",
-"say": "The customer pays for today's Claude, then, while most of the computers are busy with something else."
+"text": "So that's where a customer's dollar goes in 2026.",
+"say": "So that's where a customer's dollar goes in twenty twenty-six."
 },
 {
 "p": 12,
@@ -308,16 +308,16 @@
 "s": 2,
 "sec": "Chapter 1: What the dollar buys",
 "vis": "The thick layer of the computer jar glows; the front counter dims; kin TODAY'S CLAUDE / MODELS, RESEARCH, ITS OWN USE; then a step back in time, our chart SALES BY YEAR: 2023 $41M, 2024 $386M, 2025 $4.6B, JANUARY TO SEPTEMBER 2026 $33.2B (c43 to c46), the 2023 bar lit, almost too small to see. Source: Anthropic 424B4.",
-"text": "So who was paying then?",
-"say": "So who was paying then?"
+"text": "Who was paying for the computers back then?",
+"say": "Who was paying for the computers back then?"
 },
 {
 "p": 13,
 "s": 0,
 "sec": "Chapter 2: Under oath",
 "vis": "Chapter card 2, UNDER OATH; then a Senate hearing room seen from behind the witness table, one microphone, no drawn likeness; tag US SENATE, 25 JULY 2023; his words across the scene, \"THEY DON'T CONTROL ANY BOARD SEATS, BUT YES, GOOGLE IS AN INVESTOR IN ANTHROPIC.\" (c13). Source: US Senate, S. Hrg. 118-108.",
-"text": "One of its backers came up in the US Senate.",
-"say": "One of its backers came up in the U.S. Senate."
+"text": "One answer came out in the US Senate.",
+"say": "One answer came out in the U.S. Senate."
 },
 {
 "p": 13,
@@ -588,40 +588,56 @@
 "s": 0,
 "sec": "Chapter 3: Who is at the door",
 "vis": "The figure stands still and opens its own account book; a small coin on the counter, PAID IN: $18B, casts a shadow that fills the wall, ON ITS BOOKS, 30 SEPTEMBER 2026: ABOUT $239B (c191); stamp ON PAPER, NOT CASH; tag ABOUT 13 TIMES, OUR SUM (c192); small print ESTIMATE MADE BEFORE THE LISTING; MEANS line: \"MEANS: THE BIGGEST GAIN SO FAR IS ON PAPER\". Source: Amazon 10-Q, 30 Oct 2026; our sums.",
-"text": "Amazon's own books valued that investment at about 239 billion on 30 September 2026.",
-"say": "Amazon's own books valued that investment at about two hundred and thirty-nine billion on the thirtieth of September twenty twenty-six."
+"text": "On paper, Amazon has done very well.",
+"say": "On paper, Amazon has done very well."
 },
 {
 "p": 21,
 "s": 1,
 "sec": "Chapter 3: Who is at the door",
 "vis": "The figure stands still and opens its own account book; a small coin on the counter, PAID IN: $18B, casts a shadow that fills the wall, ON ITS BOOKS, 30 SEPTEMBER 2026: ABOUT $239B (c191); stamp ON PAPER, NOT CASH; tag ABOUT 13 TIMES, OUR SUM (c192); small print ESTIMATE MADE BEFORE THE LISTING; MEANS line: \"MEANS: THE BIGGEST GAIN SO FAR IS ON PAPER\". Source: Amazon 10-Q, 30 Oct 2026; our sums.",
-"text": "That's roughly 13 times what it paid, although it's an estimate on paper, not cash.",
-"say": "That's roughly thirteen times what it paid, although it's an estimate on paper, not cash."
+"text": "At the end of September 2026, its own books valued that investment at about 239 billion, roughly 13 times what it paid.",
+"say": "At the end of September twenty twenty-six, its own books valued that investment at about two hundred and thirty-nine billion, roughly thirteen times what it paid."
+},
+{
+"p": 21,
+"s": 2,
+"sec": "Chapter 3: Who is at the door",
+"vis": "The figure stands still and opens its own account book; a small coin on the counter, PAID IN: $18B, casts a shadow that fills the wall, ON ITS BOOKS, 30 SEPTEMBER 2026: ABOUT $239B (c191); stamp ON PAPER, NOT CASH; tag ABOUT 13 TIMES, OUR SUM (c192); small print ESTIMATE MADE BEFORE THE LISTING; MEANS line: \"MEANS: THE BIGGEST GAIN SO FAR IS ON PAPER\". Source: Amazon 10-Q, 30 Oct 2026; our sums.",
+"text": "But that's an estimate, not cash.",
+"say": "But that's an estimate, not cash."
 },
 {
 "p": 22,
 "s": 0,
 "sec": "Chapter 3: Who is at the door",
-"vis": "The dollar again, now on the cloud store's counter, the store's hand taking a slice; the sum worked on screen in three steps: $33.2B SALES x 44% THROUGH CLOUD STORES (c46, c55); RISE IN PARTNER FEES $4.8B, UP TO $5.1B WITH LAST YEAR'S (c76, c77); = 33 TO 35 CENTS OF EACH DOLLAR (c173, c174), 2025: ABOUT 16 (c175), REUTERS FOUND THE SAME FOR 2025 (c80); stamp OUR SUM; small print THIS IS INSIDE THE 14 CENTS FOR SELLING, NOT ON TOP; small print OTHER PARTNERS MAY BE IN THE TOTAL (c212, c213); small print NO REASON GIVEN FOR THE RISE; small print SELLING COSTS FELL AS A SHARE OF SALES DURING 2026, SO THE LATEST CUT MAY BE LOWER (c242). Source: Anthropic 424B4; letter to the SEC; our sums.",
-"text": "Anthropic doesn't publish the stores' fee, so we set the rise in its fees to partners against the sales that went through those stores.",
-"say": "Anthropic doesn't publish the stores' fee, so we set the rise in its fees to partners against the sales that went through those stores."
+"vis": "The dollar again, now on the cloud store's counter, the store's hand taking a slice; the sum worked on screen in three steps: $33.2B SALES x 44% THROUGH CLOUD STORES (c46, c55); RISE IN PARTNER FEES $4.8B, UP TO $5.1B WITH LAST YEAR'S (c76, c77); = 33 TO 35 CENTS OF EACH DOLLAR SOLD THERE (c173, c174), 2025: ABOUT 16 (c175), REUTERS FOUND THE SAME FOR 2025 (c80); stamp OUR SUM; small print THIS IS INSIDE THE 14 CENTS FOR SELLING, NOT ON TOP; small print OTHER PARTNERS MAY BE IN THE TOTAL (c212, c213); small print NO REASON GIVEN FOR THE RISE; small print SELLING COSTS FELL AS A SHARE OF SALES DURING 2026, SO THE LATEST CUT MAY BE LOWER (c242). Source: Anthropic 424B4; letter to the SEC; our sums.",
+"text": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew.",
+"say": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew."
 },
 {
 "p": 22,
 "s": 1,
 "sec": "Chapter 3: Who is at the door",
-"vis": "The dollar again, now on the cloud store's counter, the store's hand taking a slice; the sum worked on screen in three steps: $33.2B SALES x 44% THROUGH CLOUD STORES (c46, c55); RISE IN PARTNER FEES $4.8B, UP TO $5.1B WITH LAST YEAR'S (c76, c77); = 33 TO 35 CENTS OF EACH DOLLAR (c173, c174), 2025: ABOUT 16 (c175), REUTERS FOUND THE SAME FOR 2025 (c80); stamp OUR SUM; small print THIS IS INSIDE THE 14 CENTS FOR SELLING, NOT ON TOP; small print OTHER PARTNERS MAY BE IN THE TOTAL (c212, c213); small print NO REASON GIVEN FOR THE RISE; small print SELLING COSTS FELL AS A SHARE OF SALES DURING 2026, SO THE LATEST CUT MAY BE LOWER (c242). Source: Anthropic 424B4; letter to the SEC; our sums.",
-"text": "By our sum, they kept about a third of each dollar sold there in the first nine months of 2026, roughly double the year before.",
-"say": "By our sum, they kept about a third of each dollar sold there in the first nine months of twenty twenty-six, roughly double the year before."
+"vis": "The dollar again, now on the cloud store's counter, the store's hand taking a slice; the sum worked on screen in three steps: $33.2B SALES x 44% THROUGH CLOUD STORES (c46, c55); RISE IN PARTNER FEES $4.8B, UP TO $5.1B WITH LAST YEAR'S (c76, c77); = 33 TO 35 CENTS OF EACH DOLLAR SOLD THERE (c173, c174), 2025: ABOUT 16 (c175), REUTERS FOUND THE SAME FOR 2025 (c80); stamp OUR SUM; small print THIS IS INSIDE THE 14 CENTS FOR SELLING, NOT ON TOP; small print OTHER PARTNERS MAY BE IN THE TOTAL (c212, c213); small print NO REASON GIVEN FOR THE RISE; small print SELLING COSTS FELL AS A SHARE OF SALES DURING 2026, SO THE LATEST CUT MAY BE LOWER (c242). Source: Anthropic 424B4; letter to the SEC; our sums.",
+"text": "By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of 2026, roughly double the year before.",
+"say": "By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of twenty twenty-six, roughly double the year before."
 },
 {
 "p": 22,
 "s": 2,
 "sec": "Chapter 3: Who is at the door",
-"vis": "The dollar again, now on the cloud store's counter, the store's hand taking a slice; the sum worked on screen in three steps: $33.2B SALES x 44% THROUGH CLOUD STORES (c46, c55); RISE IN PARTNER FEES $4.8B, UP TO $5.1B WITH LAST YEAR'S (c76, c77); = 33 TO 35 CENTS OF EACH DOLLAR (c173, c174), 2025: ABOUT 16 (c175), REUTERS FOUND THE SAME FOR 2025 (c80); stamp OUR SUM; small print THIS IS INSIDE THE 14 CENTS FOR SELLING, NOT ON TOP; small print OTHER PARTNERS MAY BE IN THE TOTAL (c212, c213); small print NO REASON GIVEN FOR THE RISE; small print SELLING COSTS FELL AS A SHARE OF SALES DURING 2026, SO THE LATEST CUT MAY BE LOWER (c242). Source: Anthropic 424B4; letter to the SEC; our sums.",
-"text": "The total may include other partners, so the clouds' own share could be lower.",
-"say": "The total may include other partners, so the clouds' own share could be lower."
+"vis": "The dollar again, now on the cloud store's counter, the store's hand taking a slice; the sum worked on screen in three steps: $33.2B SALES x 44% THROUGH CLOUD STORES (c46, c55); RISE IN PARTNER FEES $4.8B, UP TO $5.1B WITH LAST YEAR'S (c76, c77); = 33 TO 35 CENTS OF EACH DOLLAR SOLD THERE (c173, c174), 2025: ABOUT 16 (c175), REUTERS FOUND THE SAME FOR 2025 (c80); stamp OUR SUM; small print THIS IS INSIDE THE 14 CENTS FOR SELLING, NOT ON TOP; small print OTHER PARTNERS MAY BE IN THE TOTAL (c212, c213); small print NO REASON GIVEN FOR THE RISE; small print SELLING COSTS FELL AS A SHARE OF SALES DURING 2026, SO THE LATEST CUT MAY BE LOWER (c242). Source: Anthropic 424B4; letter to the SEC; our sums.",
+"text": "Some may have gone to other partners.",
+"say": "Some may have gone to other partners."
+},
+{
+"p": 22,
+"s": 3,
+"sec": "Chapter 3: Who is at the door",
+"vis": "The dollar again, now on the cloud store's counter, the store's hand taking a slice; the sum worked on screen in three steps: $33.2B SALES x 44% THROUGH CLOUD STORES (c46, c55); RISE IN PARTNER FEES $4.8B, UP TO $5.1B WITH LAST YEAR'S (c76, c77); = 33 TO 35 CENTS OF EACH DOLLAR SOLD THERE (c173, c174), 2025: ABOUT 16 (c175), REUTERS FOUND THE SAME FOR 2025 (c80); stamp OUR SUM; small print THIS IS INSIDE THE 14 CENTS FOR SELLING, NOT ON TOP; small print OTHER PARTNERS MAY BE IN THE TOTAL (c212, c213); small print NO REASON GIVEN FOR THE RISE; small print SELLING COSTS FELL AS A SHARE OF SALES DURING 2026, SO THE LATEST CUT MAY BE LOWER (c242). Source: Anthropic 424B4; letter to the SEC; our sums.",
+"text": "Either way, it's gone before Anthropic pays for a single computer.",
+"say": "Either way, it's gone before Anthropic pays for a single computer."
 },
 {
 "p": 23,
@@ -660,22 +676,22 @@
 "s": 4,
 "sec": "Chapter 3: Who is at the door",
 "vis": "All three doors at once; the same three faces, badges AMAZON, GOOGLE, MICROSOFT, turn round at every one; the prospectus page with its line highlighted, \"SIMULTANEOUSLY SERVE AS OUR INVESTORS, CUSTOMERS, DISTRIBUTION PARTNERS, AND COMPETITORS\" (c136); four badges land on one figure, INVESTOR, SHOP, SUPPLIER, RIVAL. Source: Anthropic 424B4, 18 Nov 2026.",
-"text": "How much have they been promised?",
-"say": "How much have they been promised?"
+"text": "So how did the promises get this big?",
+"say": "So how did the promises get this big?"
 },
 {
 "p": 24,
 "s": 0,
 "sec": "Chapter 4: The bet",
-"vis": "Chapter card 4, THE BET; a bare stage, two chairs, a spotlight, no drawn likeness; tag DEALBOOK SUMMIT, 3 DECEMBER 2025, WITH ANDREW ROSS SORKIN; \"PULL THE RISK DIAL TOO FAR\" (c24), small print HE DID NOT SAY WHICH RIVALS; then \"I TRY TO PLAN IN A CONSERVATIVE WAY, SO I PLAN FOR THE LOWER SIDE OF IT.\" (c25); small card NOV 2025: MICROSOFT INVESTS UP TO $5B, NVIDIA UP TO $10B, ANTHROPIC PROMISES MICROSOFT $30B, ONE PAGE, ONE DAY (c103, c104). To be confirmed by ear on the recording before the voice. Source: The Singju Post, transcript of the DealBook interview; Microsoft, 18 Nov 2025.",
-"text": "To hear Amodei tell it, he's the careful one.",
-"say": "To hear Amodei tell it, he's the careful one."
+"vis": "Chapter card 4, THE BET; a bare stage, two chairs, a spotlight, no drawn likeness; tag DEALBOOK SUMMIT, 3 DECEMBER 2025, WITH ANDREW ROSS SORKIN; \"PULL THE RISK DIAL TOO FAR\" (c24), small print HE DID NOT SAY WHICH RIVALS; then \"I TRY TO PLAN IN A CONSERVATIVE WAY, SO I PLAN FOR THE LOWER SIDE OF IT.\" (c25); small card NOV 2025: MICROSOFT INVESTS UP TO $5B, NVIDIA UP TO $10B, ANTHROPIC PROMISES MICROSOFT $30B, ONE PAGE, ONE DAY (c103, c104). Source: The New York Times, recording of the DealBook interview, 3 Dec 2025; Microsoft, 18 Nov 2025.",
+"text": "It comes down to a bet, and to hear Amodei tell it, he's the careful one.",
+"say": "It comes down to a bet, and to hear Amodei tell it, he's the careful one."
 },
 {
 "p": 24,
 "s": 1,
 "sec": "Chapter 4: The bet",
-"vis": "Chapter card 4, THE BET; a bare stage, two chairs, a spotlight, no drawn likeness; tag DEALBOOK SUMMIT, 3 DECEMBER 2025, WITH ANDREW ROSS SORKIN; \"PULL THE RISK DIAL TOO FAR\" (c24), small print HE DID NOT SAY WHICH RIVALS; then \"I TRY TO PLAN IN A CONSERVATIVE WAY, SO I PLAN FOR THE LOWER SIDE OF IT.\" (c25); small card NOV 2025: MICROSOFT INVESTS UP TO $5B, NVIDIA UP TO $10B, ANTHROPIC PROMISES MICROSOFT $30B, ONE PAGE, ONE DAY (c103, c104). To be confirmed by ear on the recording before the voice. Source: The Singju Post, transcript of the DealBook interview; Microsoft, 18 Nov 2025.",
+"vis": "Chapter card 4, THE BET; a bare stage, two chairs, a spotlight, no drawn likeness; tag DEALBOOK SUMMIT, 3 DECEMBER 2025, WITH ANDREW ROSS SORKIN; \"PULL THE RISK DIAL TOO FAR\" (c24), small print HE DID NOT SAY WHICH RIVALS; then \"I TRY TO PLAN IN A CONSERVATIVE WAY, SO I PLAN FOR THE LOWER SIDE OF IT.\" (c25); small card NOV 2025: MICROSOFT INVESTS UP TO $5B, NVIDIA UP TO $10B, ANTHROPIC PROMISES MICROSOFT $30B, ONE PAGE, ONE DAY (c103, c104). Source: The New York Times, recording of the DealBook interview, 3 Dec 2025; Microsoft, 18 Nov 2025.",
 "text": "On stage at the DealBook Summit in December 2025, he said some players in AI \"pull the risk dial too far\".",
 "say": "On stage at the DealBook Summit in December twenty twenty-five, he said some players in AI pull the risk dial too far."
 },
@@ -683,7 +699,7 @@
 "p": 24,
 "s": 2,
 "sec": "Chapter 4: The bet",
-"vis": "Chapter card 4, THE BET; a bare stage, two chairs, a spotlight, no drawn likeness; tag DEALBOOK SUMMIT, 3 DECEMBER 2025, WITH ANDREW ROSS SORKIN; \"PULL THE RISK DIAL TOO FAR\" (c24), small print HE DID NOT SAY WHICH RIVALS; then \"I TRY TO PLAN IN A CONSERVATIVE WAY, SO I PLAN FOR THE LOWER SIDE OF IT.\" (c25); small card NOV 2025: MICROSOFT INVESTS UP TO $5B, NVIDIA UP TO $10B, ANTHROPIC PROMISES MICROSOFT $30B, ONE PAGE, ONE DAY (c103, c104). To be confirmed by ear on the recording before the voice. Source: The Singju Post, transcript of the DealBook interview; Microsoft, 18 Nov 2025.",
+"vis": "Chapter card 4, THE BET; a bare stage, two chairs, a spotlight, no drawn likeness; tag DEALBOOK SUMMIT, 3 DECEMBER 2025, WITH ANDREW ROSS SORKIN; \"PULL THE RISK DIAL TOO FAR\" (c24), small print HE DID NOT SAY WHICH RIVALS; then \"I TRY TO PLAN IN A CONSERVATIVE WAY, SO I PLAN FOR THE LOWER SIDE OF IT.\" (c25); small card NOV 2025: MICROSOFT INVESTS UP TO $5B, NVIDIA UP TO $10B, ANTHROPIC PROMISES MICROSOFT $30B, ONE PAGE, ONE DAY (c103, c104). Source: The New York Times, recording of the DealBook interview, 3 Dec 2025; Microsoft, 18 Nov 2025.",
 "text": "About himself he said, \"I try to plan in a conservative way, so I plan for the lower side of it.\"",
 "say": "About himself he said, I try to plan in a conservative way, so I plan for the lower side of it."
 },
@@ -692,8 +708,8 @@
 "s": 0,
 "sec": "Chapter 4: The bet",
 "vis": "The February studio returns; a drawn data centre half built in a field, a calendar with months tearing off, small print IT BUYS 12 TO 18 MONTHS AHEAD, THE PROSPECTUS SAYS (c298); \"IF YOU'RE OFF BY A COUPLE YEARS, THAT CAN BE RUINOUS\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c29); then a balance, TOO FEW: CUSTOMERS GO WITHOUT / TOO MANY: THE BILLS COME WITHOUT THEM. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
-"text": "It's still a bet, though, because the computers have to be bought a year or more ahead.",
-"say": "It's still a bet, though, because the computers have to be bought a year or more ahead."
+"text": "But the computers have to be bought a year or more ahead.",
+"say": "But the computers have to be bought a year or more ahead."
 },
 {
 "p": 25,
@@ -715,55 +731,55 @@
 "p": 26,
 "s": 0,
 "sec": "Chapter 4: The bet",
-"vis": "His words first, \"WE HAVE TO DECIDE HOW MUCH COMPUTE TO BUY.\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c292); card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
-"text": "The choice became real in 2026.",
-"say": "The choice became real in twenty twenty-six."
+"vis": "His words first, \"I HAVE TO DECIDE NOW, LITERALLY NOW\", DARIO AMODEI, DEALBOOK SUMMIT, 3 DECEMBER 2025; card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT 9 TIMES AS MUCH, OUR SUM, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
+"text": "Back in December 2025, Amodei told the DealBook audience about choosing how much compute to buy.",
+"say": "Back in December twenty twenty-five, Amodei told the DealBook audience about choosing how much compute to buy."
 },
 {
 "p": 26,
 "s": 1,
 "sec": "Chapter 4: The bet",
-"vis": "His words first, \"WE HAVE TO DECIDE HOW MUCH COMPUTE TO BUY.\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c292); card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
-"text": "Sales were climbing every quarter, and Anthropic couldn't meet the demand.",
-"say": "Sales were climbing every quarter, and Anthropic couldn't meet the demand."
+"vis": "His words first, \"I HAVE TO DECIDE NOW, LITERALLY NOW\", DARIO AMODEI, DEALBOOK SUMMIT, 3 DECEMBER 2025; card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT 9 TIMES AS MUCH, OUR SUM, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
+"text": "\"I have to decide now, literally now.\" The choice became real in 2026.",
+"say": "I have to decide now, literally now. The choice became real in twenty twenty-six."
 },
 {
 "p": 26,
 "s": 2,
 "sec": "Chapter 4: The bet",
-"vis": "His words first, \"WE HAVE TO DECIDE HOW MUCH COMPUTE TO BUY.\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c292); card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
-"text": "\"We have to decide how much compute to buy,\" Amodei had said, and by the company's own accounts, he and his sister Daniela are the two who decide where its money goes.",
-"say": "We have to decide how much compute to buy, Amodei had said, and by the company's own accounts, he and his sister Daniela are the two who decide where its money goes."
+"vis": "His words first, \"I HAVE TO DECIDE NOW, LITERALLY NOW\", DARIO AMODEI, DEALBOOK SUMMIT, 3 DECEMBER 2025; card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT 9 TIMES AS MUCH, OUR SUM, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
+"text": "Sales were climbing every quarter, and Anthropic couldn't meet the demand.",
+"say": "Sales were climbing every quarter, and Anthropic couldn't meet the demand."
 },
 {
 "p": 26,
 "s": 3,
 "sec": "Chapter 4: The bet",
-"vis": "His words first, \"WE HAVE TO DECIDE HOW MUCH COMPUTE TO BUY.\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c292); card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
-"text": "Anthropic signed.",
-"say": "Anthropic signed."
+"vis": "His words first, \"I HAVE TO DECIDE NOW, LITERALLY NOW\", DARIO AMODEI, DEALBOOK SUMMIT, 3 DECEMBER 2025; card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT 9 TIMES AS MUCH, OUR SUM, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
+"text": "Anthropic signed lease after lease, mostly for computing.",
+"say": "Anthropic signed lease after lease, mostly for computing."
 },
 {
 "p": 26,
 "s": 4,
 "sec": "Chapter 4: The bet",
-"vis": "His words first, \"WE HAVE TO DECIDE HOW MUCH COMPUTE TO BUY.\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c292); card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
-"text": "Its leases that hadn't started yet came to about 50 billion dollars at the end of 2025.",
-"say": "Its leases that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five."
+"vis": "His words first, \"I HAVE TO DECIDE NOW, LITERALLY NOW\", DARIO AMODEI, DEALBOOK SUMMIT, 3 DECEMBER 2025; card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT 9 TIMES AS MUCH, OUR SUM, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
+"text": "The ones that hadn't started yet came to about 50 billion dollars at the end of 2025.",
+"say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five."
 },
 {
 "p": 26,
 "s": 5,
 "sec": "Chapter 4: The bet",
-"vis": "His words first, \"WE HAVE TO DECIDE HOW MUCH COMPUTE TO BUY.\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c292); card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
-"text": "Nine months later, they came to about 451 billion, about half of the 900 billion on the receipt.",
-"say": "Nine months later, they came to about four hundred and fifty-one billion, about half of the nine hundred billion on the receipt."
+"vis": "His words first, \"I HAVE TO DECIDE NOW, LITERALLY NOW\", DARIO AMODEI, DEALBOOK SUMMIT, 3 DECEMBER 2025; card WHO DECIDES WHERE THE MONEY GOES, IN THE ACCOUNTS: THE CHIEF EXECUTIVE AND THE PRESIDENT (c310, c219, c266); then a desk under one lamp, a pen, a pile of contracts that grows page by page (no person signing: no row says who held the pen); first LEASES SIGNED, NOT YET STARTED, END OF 2025: $50B (c210), then 30 SEPTEMBER 2026: $451B (c206), the two piles to scale, tag ABOUT 9 TIMES AS MUCH, OUR SUM, tag ABOUT HALF OF THE $900.9B (c224, c308); pages fall in date order, GOOGLE, FROM APRIL 2026 (c88), AMAZON, FROM MAY 2026 (c89), ABOUT $105.7B MORE, OCTOBER TO MID NOVEMBER 2026 (c211); behind the desk the queue at the front door grows, SALES BY QUARTER $4.7B, $11.6B, $17.0B; MEANS line: \"MEANS: THE BET GREW WHILE THE CUSTOMERS QUEUED\". Source: Anthropic 424B4.",
+"text": "Nine months later, they came to about 451 billion, about nine times as much, and about half of everything on the receipt.",
+"say": "Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
 },
 {
 "p": 27,
 "s": 0,
 "sec": "Chapter 4: The bet",
-"vis": "The founders' letter inside the prospectus, seven signatures at the foot; \"MAY SEEM IRRESPONSIBLY LARGE AT FIRST GLANCE\" (c38), then \"BOLD BUT SANE\" (c39); label LETTER FROM ALL SEVEN FOUNDERS, 18 NOVEMBER 2026, never Amodei alone. Source: Anthropic 424B4, founders' letter.",
+"vis": "The founders' letter inside the prospectus, seven signatures at the foot; \"MAY SEEM IRRESPONSIBLY LARGE AT FIRST GLANCE\" (c38), then \"BOLD BUT SANE\" (c39); label LETTER FROM ALL SEVEN FOUNDERS, IN THE PROSPECTUS OF 18 NOVEMBER 2026, never Amodei alone. Source: Anthropic 424B4, founders' letter.",
 "text": "All seven founders signed a letter inside the prospectus, dated 18 November 2026.",
 "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six."
 },
@@ -771,7 +787,7 @@
 "p": 27,
 "s": 1,
 "sec": "Chapter 4: The bet",
-"vis": "The founders' letter inside the prospectus, seven signatures at the foot; \"MAY SEEM IRRESPONSIBLY LARGE AT FIRST GLANCE\" (c38), then \"BOLD BUT SANE\" (c39); label LETTER FROM ALL SEVEN FOUNDERS, 18 NOVEMBER 2026, never Amodei alone. Source: Anthropic 424B4, founders' letter.",
+"vis": "The founders' letter inside the prospectus, seven signatures at the foot; \"MAY SEEM IRRESPONSIBLY LARGE AT FIRST GLANCE\" (c38), then \"BOLD BUT SANE\" (c39); label LETTER FROM ALL SEVEN FOUNDERS, IN THE PROSPECTUS OF 18 NOVEMBER 2026, never Amodei alone. Source: Anthropic 424B4, founders' letter.",
 "text": "Some investments, they wrote, \"may seem irresponsibly large at first glance\".",
 "say": "Some investments, they wrote, may seem irresponsibly large at first glance."
 },
@@ -779,7 +795,7 @@
 "p": 27,
 "s": 2,
 "sec": "Chapter 4: The bet",
-"vis": "The founders' letter inside the prospectus, seven signatures at the foot; \"MAY SEEM IRRESPONSIBLY LARGE AT FIRST GLANCE\" (c38), then \"BOLD BUT SANE\" (c39); label LETTER FROM ALL SEVEN FOUNDERS, 18 NOVEMBER 2026, never Amodei alone. Source: Anthropic 424B4, founders' letter.",
+"vis": "The founders' letter inside the prospectus, seven signatures at the foot; \"MAY SEEM IRRESPONSIBLY LARGE AT FIRST GLANCE\" (c38), then \"BOLD BUT SANE\" (c39); label LETTER FROM ALL SEVEN FOUNDERS, IN THE PROSPECTUS OF 18 NOVEMBER 2026, never Amodei alone. Source: Anthropic 424B4, founders' letter.",
 "text": "Their aim was to be \"bold but sane\".",
 "say": "Their aim was to be bold but sane."
 },
@@ -787,7 +803,7 @@
 "p": 28,
 "s": 0,
 "sec": "Chapter 4: The bet",
-"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); BROADCOM: ABOUT $161B OF RENT (c94), card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, IT SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, ABOUT $582 BILLION HE COUNTS AS NOT CANCELLABLE; SPACEX IS NOT IN IT; the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
+"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); EQUIPMENT LEASED FROM BROADCOM: ABOUT $161B OF RENT (c94), small print BROADCOM HAS PASSED PART OF THESE LEASES TO FINANCING FIRMS, card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, ITS DRAFT PROSPECTUS OF 12 NOVEMBER 2026 SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, AT LEAST $582 BILLION THAT HE COUNTS AS NOT CANCELLABLE (c311); the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
 "text": "So let's read the receipt.",
 "say": "So let's read the receipt."
 },
@@ -795,7 +811,7 @@
 "p": 28,
 "s": 1,
 "sec": "Chapter 4: The bet",
-"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); BROADCOM: ABOUT $161B OF RENT (c94), card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, IT SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, ABOUT $582 BILLION HE COUNTS AS NOT CANCELLABLE; SPACEX IS NOT IN IT; the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
+"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); EQUIPMENT LEASED FROM BROADCOM: ABOUT $161B OF RENT (c94), small print BROADCOM HAS PASSED PART OF THESE LEASES TO FINANCING FIRMS, card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, ITS DRAFT PROSPECTUS OF 12 NOVEMBER 2026 SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, AT LEAST $582 BILLION THAT HE COUNTS AS NOT CANCELLABLE (c311); the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
 "text": "Google is promised at least about 121 billion.",
 "say": "Google is promised at least about a hundred and twenty-one billion."
 },
@@ -803,15 +819,15 @@
 "p": 28,
 "s": 2,
 "sec": "Chapter 4: The bet",
-"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); BROADCOM: ABOUT $161B OF RENT (c94), card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, IT SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, ABOUT $582 BILLION HE COUNTS AS NOT CANCELLABLE; SPACEX IS NOT IN IT; the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
-"text": "Broadcom gets rent on equipment, and has even agreed to lend Anthropic money to pay that rent.",
-"say": "Broadcom gets rent on equipment, and has even agreed to lend Anthropic money to pay that rent."
+"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); EQUIPMENT LEASED FROM BROADCOM: ABOUT $161B OF RENT (c94), small print BROADCOM HAS PASSED PART OF THESE LEASES TO FINANCING FIRMS, card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, ITS DRAFT PROSPECTUS OF 12 NOVEMBER 2026 SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, AT LEAST $582 BILLION THAT HE COUNTS AS NOT CANCELLABLE (c311); the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
+"text": "Broadcom leases Anthropic equipment, and has even agreed to lend it money to pay the rent.",
+"say": "Broadcom leases Anthropic equipment, and has even agreed to lend it money to pay the rent."
 },
 {
 "p": 28,
 "s": 3,
 "sec": "Chapter 4: The bet",
-"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); BROADCOM: ABOUT $161B OF RENT (c94), card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, IT SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, ABOUT $582 BILLION HE COUNTS AS NOT CANCELLABLE; SPACEX IS NOT IN IT; the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
+"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); EQUIPMENT LEASED FROM BROADCOM: ABOUT $161B OF RENT (c94), small print BROADCOM HAS PASSED PART OF THESE LEASES TO FINANCING FIRMS, card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, ITS DRAFT PROSPECTUS OF 12 NOVEMBER 2026 SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, AT LEAST $582 BILLION THAT HE COUNTS AS NOT CANCELLABLE (c311); the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
 "text": "SpaceX, the rocket company, gets paid for computing too.",
 "say": "SpaceX, the rocket company, gets paid for computing too."
 },
@@ -819,7 +835,7 @@
 "p": 28,
 "s": 4,
 "sec": "Chapter 4: The bet",
-"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); BROADCOM: ABOUT $161B OF RENT (c94), card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, IT SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, ABOUT $582 BILLION HE COUNTS AS NOT CANCELLABLE; SPACEX IS NOT IN IT; the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
+"vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); EQUIPMENT LEASED FROM BROADCOM: ABOUT $161B OF RENT (c94), small print BROADCOM HAS PASSED PART OF THESE LEASES TO FINANCING FIRMS, card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY TO PAY THAT RENT, NOTHING DRAWN (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, ITS DRAFT PROSPECTUS OF 12 NOVEMBER 2026 SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); AMD: OVER $20B EXPECTED, ALSO OUTSIDE (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, AT LEAST $582 BILLION THAT HE COUNTS AS NOT CANCELLABLE (c311); the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
 "text": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
 "say": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
 },
@@ -835,15 +851,15 @@
 "p": 30,
 "s": 0,
 "sec": "Chapter 4: The bet",
-"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: A WHOLE YEAR OF SALES IS ALREADY PROMISED\". Source: Anthropic 424B4; our sum.",
-"text": "The first bills are close, with about 71 billion dollars due in the 12 months from 30 September 2026.",
-"say": "The first bills are close, with about seventy-one billion dollars due in the twelve months from the thirtieth of September twenty twenty-six."
+"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: ABOUT A WHOLE YEAR OF SALES IS ALREADY PROMISED\"; small print ABOUT $4.2B OF THE $71B IS CONDITIONAL OR CAN BE ENDED (c84). Source: Anthropic 424B4; our sum.",
+"text": "The first bills are already falling due, about 71 billion dollars of them in the 12 months from 30 September 2026.",
+"say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six."
 },
 {
 "p": 30,
 "s": 1,
 "sec": "Chapter 4: The bet",
-"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: A WHOLE YEAR OF SALES IS ALREADY PROMISED\". Source: Anthropic 424B4; our sum.",
+"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: ABOUT A WHOLE YEAR OF SALES IS ALREADY PROMISED\"; small print ABOUT $4.2B OF THE $71B IS CONDITIONAL OR CAN BE ENDED (c84). Source: Anthropic 424B4; our sum.",
 "text": "Suppose Anthropic sells the 17 billion we started with every quarter for a year.",
 "say": "Suppose Anthropic sells the seventeen billion we started with every quarter for a year."
 },
@@ -851,23 +867,23 @@
 "p": 30,
 "s": 2,
 "sec": "Chapter 4: The bet",
-"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: A WHOLE YEAR OF SALES IS ALREADY PROMISED\". Source: Anthropic 424B4; our sum.",
-"text": "By our sum, that makes about 68 billion.",
-"say": "By our sum, that makes about sixty-eight billion."
+"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: ABOUT A WHOLE YEAR OF SALES IS ALREADY PROMISED\"; small print ABOUT $4.2B OF THE $71B IS CONDITIONAL OR CAN BE ENDED (c84). Source: Anthropic 424B4; our sum.",
+"text": "That makes about 68 billion.",
+"say": "That makes about sixty-eight billion."
 },
 {
 "p": 30,
 "s": 3,
 "sec": "Chapter 4: The bet",
-"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: A WHOLE YEAR OF SALES IS ALREADY PROMISED\". Source: Anthropic 424B4; our sum.",
-"text": "So at that pace, a whole year of sales is already promised before anyone's salary is paid.",
-"say": "So at that pace, a whole year of sales is already promised before anyone's salary is paid."
+"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: ABOUT A WHOLE YEAR OF SALES IS ALREADY PROMISED\"; small print ABOUT $4.2B OF THE $71B IS CONDITIONAL OR CAN BE ENDED (c84). Source: Anthropic 424B4; our sum.",
+"text": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid.",
+"say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid."
 },
 {
 "p": 30,
 "s": 4,
 "sec": "Chapter 4: The bet",
-"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: A WHOLE YEAR OF SALES IS ALREADY PROMISED\". Source: Anthropic 424B4; our sum.",
+"vis": "Two bars side by side, to scale, drawn slowly: DUE IN THE 12 MONTHS FROM 30 SEPTEMBER 2026: ABOUT $71B (c84); A YEAR OF SALES AT THE LATEST QUARTER'S PACE: $17B x 4 = ABOUT $68B (c257); stamp OUR SUM; stamp A PACE, NOT A FORECAST; MEANS line: \"MEANS: ABOUT A WHOLE YEAR OF SALES IS ALREADY PROMISED\"; small print ABOUT $4.2B OF THE $71B IS CONDITIONAL OR CAN BE ENDED (c84). Source: Anthropic 424B4; our sum.",
 "text": "It's a pace, not a forecast, and sales have been growing.",
 "say": "It's a pace, not a forecast, and sales have been growing."
 },
@@ -899,65 +915,65 @@
 "p": 32,
 "s": 0,
 "sec": "Chapter 5: Listing day",
-"vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH FROM DAY-TO-DAY BUSINESS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 424B4; our sum.",
-"text": "It comes from the side door.",
-"say": "It comes from the side door."
+"vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag NOVEMBER 2026; then a quiet boardroom, two chairs, no drawn likeness; name card JAMIE DIMON, HEAD OF JPMORGAN, small print JPMORGAN: ONE OF THE BANKS SELLING THE SHARES; tag JPMORGAN EVENT, 13 NOVEMBER 2026; \"GOES BACK TO THESE COMPUTE BETS\" (c36), then \"THE MORE CASH WE HAVE ON HAND, THE MORE BUFFER WE HAVE\", DARIO AMODEI (c313); small print BUFFER = A CUSHION; the till with a thick cushion of notes under it. Source: JPMorgan event, 13 Nov 2026, recording.",
+"text": "It comes from the side door, which Anthropic was about to open to everyone.",
+"say": "It comes from the side door, which Anthropic was about to open to everyone."
 },
 {
 "p": 32,
 "s": 1,
 "sec": "Chapter 5: Listing day",
-"vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH FROM DAY-TO-DAY BUSINESS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 424B4; our sum.",
-"text": "Anthropic opened it to everyone in November 2026, and the sale raised about 119.5 billion dollars, about 26 billion of it from seven of its own suppliers and partners.",
-"say": "Anthropic opened it to everyone in November twenty twenty-six, and the sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it from seven of its own suppliers and partners."
+"vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag NOVEMBER 2026; then a quiet boardroom, two chairs, no drawn likeness; name card JAMIE DIMON, HEAD OF JPMORGAN, small print JPMORGAN: ONE OF THE BANKS SELLING THE SHARES; tag JPMORGAN EVENT, 13 NOVEMBER 2026; \"GOES BACK TO THESE COMPUTE BETS\" (c36), then \"THE MORE CASH WE HAVE ON HAND, THE MORE BUFFER WE HAVE\", DARIO AMODEI (c313); small print BUFFER = A CUSHION; the till with a thick cushion of notes under it. Source: JPMorgan event, 13 Nov 2026, recording.",
+"text": "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now.",
+"say": "On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now."
 },
 {
 "p": 32,
 "s": 2,
 "sec": "Chapter 5: Listing day",
-"vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH FROM DAY-TO-DAY BUSINESS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 424B4; our sum.",
-"text": "Its prospectus showed a loss of 104 billion in nine months, but about nine tenths of that was only a change in value on paper.",
-"say": "Its prospectus showed a loss of a hundred and four billion in nine months, but about nine tenths of that was only a change in value on paper."
-},
-{
-"p": 32,
-"s": 3,
-"sec": "Chapter 5: Listing day",
-"vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH FROM DAY-TO-DAY BUSINESS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 424B4; our sum.",
-"text": "Investors such as Amazon held notes that could be turned into shares.",
-"say": "Investors such as Amazon held notes that could be turned into shares."
-},
-{
-"p": 32,
-"s": 4,
-"sec": "Chapter 5: Listing day",
-"vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH FROM DAY-TO-DAY BUSINESS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 424B4; our sum.",
-"text": "As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss.",
-"say": "As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss."
-},
-{
-"p": 32,
-"s": 5,
-"sec": "Chapter 5: Listing day",
-"vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH FROM DAY-TO-DAY BUSINESS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 424B4; our sum.",
-"text": "Its day-to-day business brought in 6.6 billion dollars of real cash.",
-"say": "Its day-to-day business brought in six point six billion dollars of real cash."
+"vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag NOVEMBER 2026; then a quiet boardroom, two chairs, no drawn likeness; name card JAMIE DIMON, HEAD OF JPMORGAN, small print JPMORGAN: ONE OF THE BANKS SELLING THE SHARES; tag JPMORGAN EVENT, 13 NOVEMBER 2026; \"GOES BACK TO THESE COMPUTE BETS\" (c36), then \"THE MORE CASH WE HAVE ON HAND, THE MORE BUFFER WE HAVE\", DARIO AMODEI (c313); small print BUFFER = A CUSHION; the till with a thick cushion of notes under it. Source: JPMorgan event, 13 Nov 2026, recording.",
+"text": "The biggest reason, he said, \"goes back to these compute bets\", and he added that \"the more cash we have on hand, the more buffer we have\".",
+"say": "The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have."
 },
 {
 "p": 33,
 "s": 0,
 "sec": "Chapter 5: Listing day",
-"vis": "The Nasdaq front on a cold morning, ticker lights, no price shown beside any later price; tag 19 NOVEMBER 2026 (c108); \"GOES BACK TO THESE COMPUTE BETS\", DARIO AMODEI TO JAMIE DIMON OF JPMORGAN, 13 NOVEMBER 2026, AS REPORTED BY DEALROOM (c36); small print JPMORGAN: ONE OF THE BANKS SELLING THE SHARES; small card BANKS' FEE $550M (c113). To be confirmed by ear on the recording. Source: Anthropic, 8-K, 25 Nov 2026; Dealroom, 13 Nov 2026.",
-"text": "Amodei had told Jamie Dimon, the head of JPMorgan, why Anthropic was selling shares, six days before trading began.",
-"say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began."
+"vis": "The Nasdaq front on a cold morning, ticker lights, no price shown beside any later price; tag 19 NOVEMBER 2026 (c108); tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); small card BANKS' FEE $550M (c113); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH LEFT AFTER DAY-TO-DAY BILLS, SAME NINE MONTHS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 8-K, 25 Nov 2026; 424B4; our sum.",
+"text": "Six days later, its shares began trading on the Nasdaq.",
+"say": "Six days later, its shares began trading on the Nasdaq."
 },
 {
 "p": 33,
 "s": 1,
 "sec": "Chapter 5: Listing day",
-"vis": "The Nasdaq front on a cold morning, ticker lights, no price shown beside any later price; tag 19 NOVEMBER 2026 (c108); \"GOES BACK TO THESE COMPUTE BETS\", DARIO AMODEI TO JAMIE DIMON OF JPMORGAN, 13 NOVEMBER 2026, AS REPORTED BY DEALROOM (c36); small print JPMORGAN: ONE OF THE BANKS SELLING THE SHARES; small card BANKS' FEE $550M (c113). To be confirmed by ear on the recording. Source: Anthropic, 8-K, 25 Nov 2026; Dealroom, 13 Nov 2026.",
-"text": "The biggest reason \"goes back to these compute bets\", the news site Dealroom reported.",
-"say": "The biggest reason goes back to these compute bets, the news site Dealroom reported."
+"vis": "The Nasdaq front on a cold morning, ticker lights, no price shown beside any later price; tag 19 NOVEMBER 2026 (c108); tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); small card BANKS' FEE $550M (c113); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH LEFT AFTER DAY-TO-DAY BILLS, SAME NINE MONTHS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 8-K, 25 Nov 2026; 424B4; our sum.",
+"text": "The sale raised about 119.5 billion dollars, about 26 billion of it from seven of Anthropic's own suppliers and partners.",
+"say": "The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it from seven of Anthropic's own suppliers and partners."
+},
+{
+"p": 33,
+"s": 2,
+"sec": "Chapter 5: Listing day",
+"vis": "The Nasdaq front on a cold morning, ticker lights, no price shown beside any later price; tag 19 NOVEMBER 2026 (c108); tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); small card BANKS' FEE $550M (c113); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH LEFT AFTER DAY-TO-DAY BILLS, SAME NINE MONTHS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 8-K, 25 Nov 2026; 424B4; our sum.",
+"text": "Its prospectus showed a loss of 104 billion in nine months, but about nine tenths of that was only a change in value on paper.",
+"say": "Its prospectus showed a loss of a hundred and four billion in nine months, but about nine tenths of that was only a change in value on paper."
+},
+{
+"p": 33,
+"s": 3,
+"sec": "Chapter 5: Listing day",
+"vis": "The Nasdaq front on a cold morning, ticker lights, no price shown beside any later price; tag 19 NOVEMBER 2026 (c108); tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); small card BANKS' FEE $550M (c113); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH LEFT AFTER DAY-TO-DAY BILLS, SAME NINE MONTHS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 8-K, 25 Nov 2026; 424B4; our sum.",
+"text": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss.",
+"say": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss."
+},
+{
+"p": 33,
+"s": 4,
+"sec": "Chapter 5: Listing day",
+"vis": "The Nasdaq front on a cold morning, ticker lights, no price shown beside any later price; tag 19 NOVEMBER 2026 (c108); tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B FROM SEVEN SUPPLIERS AND PARTNERS (c115); small card BANKS' FEE $550M (c113); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH LEFT AFTER DAY-TO-DAY BILLS, SAME NINE MONTHS: +$6.6B (c70); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 8-K, 25 Nov 2026; 424B4; our sum.",
+"text": "After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months.",
+"say": "After its day-to-day bills, it was left with six point six billion dollars of real cash over the same months."
 },
 {
 "p": 34,
@@ -996,8 +1012,8 @@
 "s": 4,
 "sec": "Chapter 5: Listing day",
 "vis": "Three dated cards in a row, the same size: 1, JUNE 2025: THE COMPANY BUYS SHARES BACK, BOTH AMODEIS SELL (c226, c227), $1,153,087 ABOVE FAIR VALUE TO EACH (c228); 2, APRIL 2026: OUTSIDE BUYERS, BOTH SELL AGAIN (c118, c265); 3, NOVEMBER 2026: seven equal envelopes leave the shop, ABOUT $1.96B IN ALL (c182, c183), ABOUT $280M EACH, BEFORE FEE AND TAX (c184); small print FIRST TWO SALES: HOW MUCH EACH SOLD IS NOT GIVEN; name cards DARIO AMODEI, CHIEF EXECUTIVE and DANIELA AMODEI, PRESIDENT AND CHAIR OF THE BOARD (c266). Source: Anthropic 424B4; 8-K, 25 Nov 2026; our sums.",
-"text": "They sold again in April 2026, to outside buyers.",
-"say": "They sold again in April twenty twenty-six, to outside buyers."
+"text": "They sold again in April 2026, this time to a group of shareholders.",
+"say": "They sold again in April twenty twenty-six, this time to a group of shareholders."
 },
 {
 "p": 34,
@@ -1020,20 +1036,28 @@
 "s": 0,
 "sec": "Chapter 5: Listing day",
 "vis": "A handwritten essay page; \"ALL OF ANTHROPIC'S CO-FOUNDERS HAVE PLEDGED TO DONATE 80% OF OUR WEALTH\", DARIO AMODEI, HIS OWN ESSAY, JANUARY 2026 (c26); in the same frame, the same size, THE PROSPECTUS: \"VOLUNTARY, REVOCABLE\" (c131), COVERS THEIR ANTHROPIC SHARES; small card COMPANY'S OWN PUBLIC BENEFIT FUND: 5% OF SHARES, THE COMPANY STILL CONTROLS IT (c130). Source: Dario Amodei, \"The Adolescence of Technology\", Jan 2026; Anthropic 424B4.",
-"text": "Amodei had written in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\" The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
-"say": "Amodei had written in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+"text": "Amodei wrote in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\" The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
+"say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
 },
 {
 "p": 36,
 "s": 0,
 "sec": "Chapter 5: Listing day",
 "vis": "The till, opened: PAID IN BY INVESTORS BEFORE THE LISTING: ABOUT $137B (c240) beside ON HAND, 30 SEPTEMBER 2026: ABOUT $132B, SOME OF IT FROM CUSTOMERS AND FROM NOTES (c238, c261 note); stamp TWO TOTALS, NOT THE SAME DOLLARS (c261); then the till fills: ABOUT $245B, THE FILING'S ESTIMATE, AS IF LISTED ON 30 SEPTEMBER (c239), small print NOT TODAY'S BALANCE; MEANS line: \"MEANS: MUCH OF IT WAS STILL WAITING TO BE SPENT\". Source: Anthropic 424B4.",
-"text": "Even before the listing, at the end of September 2026, the company had about 132 billion dollars on hand.",
-"say": "Even before the listing, at the end of September twenty twenty-six, the company had about a hundred and thirty-two billion dollars on hand."
+"text": "The company's own till was already well filled before the listing.",
+"say": "The company's own till was already well filled before the listing."
 },
 {
 "p": 36,
 "s": 1,
+"sec": "Chapter 5: Listing day",
+"vis": "The till, opened: PAID IN BY INVESTORS BEFORE THE LISTING: ABOUT $137B (c240) beside ON HAND, 30 SEPTEMBER 2026: ABOUT $132B, SOME OF IT FROM CUSTOMERS AND FROM NOTES (c238, c261 note); stamp TWO TOTALS, NOT THE SAME DOLLARS (c261); then the till fills: ABOUT $245B, THE FILING'S ESTIMATE, AS IF LISTED ON 30 SEPTEMBER (c239), small print NOT TODAY'S BALANCE; MEANS line: \"MEANS: MUCH OF IT WAS STILL WAITING TO BE SPENT\". Source: Anthropic 424B4.",
+"text": "At the end of September 2026, it had about 132 billion dollars on hand.",
+"say": "At the end of September twenty twenty-six, it had about a hundred and thirty-two billion dollars on hand."
+},
+{
+"p": 36,
+"s": 2,
 "sec": "Chapter 5: Listing day",
 "vis": "The till, opened: PAID IN BY INVESTORS BEFORE THE LISTING: ABOUT $137B (c240) beside ON HAND, 30 SEPTEMBER 2026: ABOUT $132B, SOME OF IT FROM CUSTOMERS AND FROM NOTES (c238, c261 note); stamp TWO TOTALS, NOT THE SAME DOLLARS (c261); then the till fills: ABOUT $245B, THE FILING'S ESTIMATE, AS IF LISTED ON 30 SEPTEMBER (c239), small print NOT TODAY'S BALANCE; MEANS line: \"MEANS: MUCH OF IT WAS STILL WAITING TO BE SPENT\". Source: Anthropic 424B4.",
 "text": "That's nearly as much as its investors had paid in, although some of it came from customers and loans.",
@@ -1041,7 +1065,7 @@
 },
 {
 "p": 36,
-"s": 2,
+"s": 3,
 "sec": "Chapter 5: Listing day",
 "vis": "The till, opened: PAID IN BY INVESTORS BEFORE THE LISTING: ABOUT $137B (c240) beside ON HAND, 30 SEPTEMBER 2026: ABOUT $132B, SOME OF IT FROM CUSTOMERS AND FROM NOTES (c238, c261 note); stamp TWO TOTALS, NOT THE SAME DOLLARS (c261); then the till fills: ABOUT $245B, THE FILING'S ESTIMATE, AS IF LISTED ON 30 SEPTEMBER (c239), small print NOT TODAY'S BALANCE; MEANS line: \"MEANS: MUCH OF IT WAS STILL WAITING TO BE SPENT\". Source: Anthropic 424B4.",
 "text": "So on our reading, much of the investors' money was still in the till.",
@@ -1100,8 +1124,8 @@
 "s": 1,
 "sec": "Chapter 6: What if the customers leave?",
 "vis": "Chapter card 6, WHAT IF THE CUSTOMERS LEAVE?; a long corridor in a government building at night, two chairs facing each other, no drawn likeness; tag 24 FEBRUARY 2026; name card PETE HEGSETH, SECRETARY OF WAR (c263); the court record's page with \"ALL LAWFUL USES\" highlighted (c247); small print CLAUDE USED BY THE US MILITARY SINCE 2024, THROUGH CONTRACTORS (c262); two red lines on the floor, NO MASS SURVEILLANCE AT HOME / NO FULLY AUTONOMOUS WEAPONS (c245); then \"WE CANNOT IN GOOD CONSCIENCE ACCEDE TO THEIR REQUEST\", DARIO AMODEI, 26 FEBRUARY 2026 (c32). Source: US Court of Appeals, D.C. Circuit, opinion of 25 Sep 2026; Anthropic, 26 Feb 2026.",
-"text": "It had been using it since 2024, through its contractors.",
-"say": "It had been using it since twenty twenty-four, through its contractors."
+"text": "The military had been using Claude since 2024, through its contractors.",
+"say": "The military had been using Claude since twenty twenty-four, through its contractors."
 },
 {
 "p": 38,
@@ -1116,8 +1140,8 @@
 "s": 3,
 "sec": "Chapter 6: What if the customers leave?",
 "vis": "Chapter card 6, WHAT IF THE CUSTOMERS LEAVE?; a long corridor in a government building at night, two chairs facing each other, no drawn likeness; tag 24 FEBRUARY 2026; name card PETE HEGSETH, SECRETARY OF WAR (c263); the court record's page with \"ALL LAWFUL USES\" highlighted (c247); small print CLAUDE USED BY THE US MILITARY SINCE 2024, THROUGH CONTRACTORS (c262); two red lines on the floor, NO MASS SURVEILLANCE AT HOME / NO FULLY AUTONOMOUS WEAPONS (c245); then \"WE CANNOT IN GOOD CONSCIENCE ACCEDE TO THEIR REQUEST\", DARIO AMODEI, 26 FEBRUARY 2026 (c32). Source: US Court of Appeals, D.C. Circuit, opinion of 25 Sep 2026; Anthropic, 26 Feb 2026.",
-"text": "Hegseth praised Claude and then gave him three days to accept \"all lawful uses\" of it.",
-"say": "Hegseth praised Claude and then gave him three days to accept all lawful uses of it."
+"text": "Hegseth praised Claude and then gave him three days to accept that the military could put it to \"all lawful uses\".",
+"say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses."
 },
 {
 "p": 38,
@@ -1147,7 +1171,7 @@
 "p": 39,
 "s": 0,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; small print GOVERNMENT HAS APPEALED AN EARLIER CALIFORNIA ORDER (c160 note); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
+"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); CONTRACTORS: NOT IN THEIR WORK FOR THE DEPARTMENT; then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; card CALIFORNIA: GOVERNMENT HAS APPEALED THE FINAL JUDGMENT (c160); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
 "text": "The government had its reasons too.",
 "say": "The government had its reasons too."
 },
@@ -1155,7 +1179,7 @@
 "p": 39,
 "s": 1,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; small print GOVERNMENT HAS APPEALED AN EARLIER CALIFORNIA ORDER (c160 note); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
+"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); CONTRACTORS: NOT IN THEIR WORK FOR THE DEPARTMENT; then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; card CALIFORNIA: GOVERNMENT HAS APPEALED THE FINAL JUDGMENT (c160); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
 "text": "A dispute over those limits, as a court later put it, had left the department unsure \"whether Claude would perform as needed and intended\".",
 "say": "A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended."
 },
@@ -1163,49 +1187,57 @@
 "p": 39,
 "s": 2,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; small print GOVERNMENT HAS APPEALED AN EARLIER CALIFORNIA ORDER (c160 note); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
-"text": "It named Anthropic a supply-chain risk, and in March 2026 it ordered Claude off its systems within 180 days.",
-"say": "It named Anthropic a supply-chain risk, and in March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days."
+"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); CONTRACTORS: NOT IN THEIR WORK FOR THE DEPARTMENT; then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; card CALIFORNIA: GOVERNMENT HAS APPEALED THE FINAL JUDGMENT (c160); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
+"text": "The department named Anthropic a supply-chain risk.",
+"say": "The department named Anthropic a supply-chain risk."
 },
 {
 "p": 39,
 "s": 3,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; small print GOVERNMENT HAS APPEALED AN EARLIER CALIFORNIA ORDER (c160 note); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
-"text": "Anthropic went to court under two different laws.",
-"say": "Anthropic went to court under two different laws."
+"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); CONTRACTORS: NOT IN THEIR WORK FOR THE DEPARTMENT; then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; card CALIFORNIA: GOVERNMENT HAS APPEALED THE FINAL JUDGMENT (c160); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
+"text": "In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors from using Anthropic's products in their work for it.",
+"say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it."
 },
 {
 "p": 39,
 "s": 4,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; small print GOVERNMENT HAS APPEALED AN EARLIER CALIFORNIA ORDER (c160 note); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
-"text": "A California court ruled largely in its favour.",
-"say": "A California court ruled largely in its favour."
+"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); CONTRACTORS: NOT IN THEIR WORK FOR THE DEPARTMENT; then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; card CALIFORNIA: GOVERNMENT HAS APPEALED THE FINAL JUDGMENT (c160); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
+"text": "Anthropic went to court under two different laws.",
+"say": "Anthropic went to court under two different laws."
 },
 {
 "p": 39,
 "s": 5,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; small print GOVERNMENT HAS APPEALED AN EARLIER CALIFORNIA ORDER (c160 note); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
-"text": "In Washington, an appeals court ruled 2 to 1 against it, and Anthropic has asked it to hear the case again.",
-"say": "In Washington, an appeals court ruled two to one against it, and Anthropic has asked it to hear the case again."
+"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); CONTRACTORS: NOT IN THEIR WORK FOR THE DEPARTMENT; then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; card CALIFORNIA: GOVERNMENT HAS APPEALED THE FINAL JUDGMENT (c160); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
+"text": "A California court ruled largely in its favour, and the government has appealed.",
+"say": "A California court ruled largely in its favour, and the government has appealed."
+},
+{
+"p": 39,
+"s": 6,
+"sec": "Chapter 6: What if the customers leave?",
+"vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp NAMED A SUPPLY-CHAIN RISK (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); CONTRACTORS: NOT IN THEIR WORK FOR THE DEPARTMENT; then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; card CALIFORNIA: GOVERNMENT HAS APPEALED THE FINAL JUDGMENT (c160); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
+"text": "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.",
+"say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
 },
 {
 "p": 40,
 "s": 0,
 "sec": "Chapter 6: What if the customers leave?",
 "vis": "A television studio, one lamp; \"IMPACT OF THIS DESIGNATION IS FAIRLY SMALL\", DARIO AMODEI, CBS NEWS, PUBLISHED 28 FEBRUARY 2026 (c33); then two bars, SALES, JANUARY TO MARCH 2026: $4.7B, APRIL TO JUNE 2026: $11.6B (c47); then, the same size, the filing's words \"MAY EXPERIENCE MATERIAL REVENUE LOSSES\", 18 NOVEMBER 2026 (c218). No comment from us. Source: CBS News transcript; Anthropic 424B4.",
-"text": "Back in the week of that meeting, Amodei had told the American network CBS that the \"impact of this designation is fairly small\".",
-"say": "Back in the week of that meeting, Amodei had told the American network CBS that the impact of this designation is fairly small."
+"text": "The week he met Hegseth, Amodei told the American network CBS that the \"impact of this designation is fairly small\".",
+"say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small."
 },
 {
 "p": 40,
 "s": 1,
 "sec": "Chapter 6: What if the customers leave?",
 "vis": "A television studio, one lamp; \"IMPACT OF THIS DESIGNATION IS FAIRLY SMALL\", DARIO AMODEI, CBS NEWS, PUBLISHED 28 FEBRUARY 2026 (c33); then two bars, SALES, JANUARY TO MARCH 2026: $4.7B, APRIL TO JUNE 2026: $11.6B (c47); then, the same size, the filing's words \"MAY EXPERIENCE MATERIAL REVENUE LOSSES\", 18 NOVEMBER 2026 (c218). No comment from us. Source: CBS News transcript; Anthropic 424B4.",
-"text": "Sales were 4.7 billion dollars that quarter and 11.6 billion the next.",
-"say": "Sales were four point seven billion dollars that quarter and eleven point six billion the next."
+"text": "Sales more than doubled after that, from 4.7 billion dollars that quarter to 11.6 billion the next.",
+"say": "Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next."
 },
 {
 "p": 40,
@@ -1219,7 +1251,7 @@
 "p": 41,
 "s": 0,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "Five large figures in the queue at the front door, TOP FIVE CUSTOMERS: ABOUT 25% OF SALES (c52); door sign MANY CAN CUT BACK, SOME CAN STOP (c53); then card CUSTOMERS BREAKING ITS RULES: ABOUT 5% TO 7% OF SALES, ITS OWN ESTIMATE (c54); tag JANUARY TO SEPTEMBER 2026; MEANS line: \"MEANS: A FEW CUSTOMERS MATTER A LOT\". Source: Anthropic 424B4.",
+"vis": "Five large figures in the queue at the front door, TOP FIVE CUSTOMERS: ABOUT 25% OF SALES (c52); door sign MANY CAN CUT BACK, SOME CAN STOP (c53); then card CUSTOMERS BREAKING ITS RULES: ABOUT 5% TO 7% OF SALES, ITS OWN ESTIMATE (c54), EXPECTED TO SHRINK, EFFECT ON SALES \"UNCERTAIN\"; tag JANUARY TO SEPTEMBER 2026; MEANS line: \"MEANS: A FEW CUSTOMERS MATTER A LOT\". Source: Anthropic 424B4.",
 "text": "The five biggest customers bring in about a quarter of all sales.",
 "say": "The five biggest customers bring in about a quarter of all sales."
 },
@@ -1227,7 +1259,7 @@
 "p": 41,
 "s": 1,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "Five large figures in the queue at the front door, TOP FIVE CUSTOMERS: ABOUT 25% OF SALES (c52); door sign MANY CAN CUT BACK, SOME CAN STOP (c53); then card CUSTOMERS BREAKING ITS RULES: ABOUT 5% TO 7% OF SALES, ITS OWN ESTIMATE (c54); tag JANUARY TO SEPTEMBER 2026; MEANS line: \"MEANS: A FEW CUSTOMERS MATTER A LOT\". Source: Anthropic 424B4.",
+"vis": "Five large figures in the queue at the front door, TOP FIVE CUSTOMERS: ABOUT 25% OF SALES (c52); door sign MANY CAN CUT BACK, SOME CAN STOP (c53); then card CUSTOMERS BREAKING ITS RULES: ABOUT 5% TO 7% OF SALES, ITS OWN ESTIMATE (c54), EXPECTED TO SHRINK, EFFECT ON SALES \"UNCERTAIN\"; tag JANUARY TO SEPTEMBER 2026; MEANS line: \"MEANS: A FEW CUSTOMERS MATTER A LOT\". Source: Anthropic 424B4.",
 "text": "Many of the top ones can cut back whenever they like, and some can stop.",
 "say": "Many of the top ones can cut back whenever they like, and some can stop."
 },
@@ -1235,17 +1267,17 @@
 "p": 41,
 "s": 2,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "Five large figures in the queue at the front door, TOP FIVE CUSTOMERS: ABOUT 25% OF SALES (c52); door sign MANY CAN CUT BACK, SOME CAN STOP (c53); then card CUSTOMERS BREAKING ITS RULES: ABOUT 5% TO 7% OF SALES, ITS OWN ESTIMATE (c54); tag JANUARY TO SEPTEMBER 2026; MEANS line: \"MEANS: A FEW CUSTOMERS MATTER A LOT\". Source: Anthropic 424B4.",
-"text": "By the company's own estimate, 5 to 7 percent of sales came from customers who were breaking its rules.",
-"say": "By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules."
+"vis": "Five large figures in the queue at the front door, TOP FIVE CUSTOMERS: ABOUT 25% OF SALES (c52); door sign MANY CAN CUT BACK, SOME CAN STOP (c53); then card CUSTOMERS BREAKING ITS RULES: ABOUT 5% TO 7% OF SALES, ITS OWN ESTIMATE (c54), EXPECTED TO SHRINK, EFFECT ON SALES \"UNCERTAIN\"; tag JANUARY TO SEPTEMBER 2026; MEANS line: \"MEANS: A FEW CUSTOMERS MATTER A LOT\". Source: Anthropic 424B4.",
+"text": "By the company's own estimate, 5 to 7 percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
+"say": "By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them."
 },
 {
 "p": 42,
 "s": 0,
 "sec": "Chapter 6: What if the customers leave?",
 "vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); SUBSCRIBERS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
-"text": "Claude itself could drive them away.",
-"say": "Claude itself could drive them away."
+"text": "Claude's own behaviour is another risk.",
+"say": "Claude's own behaviour is another risk."
 },
 {
 "p": 42,
@@ -1260,8 +1292,8 @@
 "s": 2,
 "sec": "Chapter 6: What if the customers leave?",
 "vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); SUBSCRIBERS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
-"text": "There are lawsuits too, from music publishers, Reddit, four US states and some of its own subscribers.",
-"say": "There are lawsuits too, from music publishers, Reddit, four U.S. states and some of its own subscribers."
+"text": "And some of its own subscribers are suing it, as are music publishers, Reddit and four US states.",
+"say": "And some of its own subscribers are suing it, as are music publishers, Reddit and four U.S. states."
 },
 {
 "p": 42,
@@ -1275,7 +1307,7 @@
 "p": 43,
 "s": 0,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "Scherer's words full screen, \"WORKERS, RETAIL INVESTORS, AND RETIREES WILL INCREASINGLY BE LEFT HOLDING THE BAG WHEN ANTHROPIC'S BILLS COME DUE\", MATT SCHERER, 2 NOVEMBER 2026, BEFORE THE LISTING (c149); small print RETAIL INVESTORS = ORDINARY PEOPLE WHO BUY SHARES; then a small card, HIS VIEW OF THE WHOLE AI SECTOR, 3 DECEMBER 2026: \"ESSENTIALLY PASSING THE SAME MONEY BACK AND FORTH\" (c220). Source: Tech Policy Press, 2 Nov 2026; Roosevelt Institute, 3 Dec 2026.",
+"vis": "Scherer's words full screen, \"WORKERS, RETAIL INVESTORS, AND RETIREES WILL INCREASINGLY BE LEFT HOLDING THE BAG WHEN ANTHROPIC'S BILLS COME DUE\", MATT SCHERER, 2 NOVEMBER 2026, BEFORE THE LISTING (c149); small print RETAIL INVESTORS = ORDINARY PEOPLE WHO BUY SHARES. Source: Tech Policy Press, 2 Nov 2026.",
 "text": "The critic Matt Scherer looks at who is left with the bill.",
 "say": "The critic Matt Scherer looks at who is left with the bill."
 },
@@ -1283,7 +1315,7 @@
 "p": 43,
 "s": 1,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "Scherer's words full screen, \"WORKERS, RETAIL INVESTORS, AND RETIREES WILL INCREASINGLY BE LEFT HOLDING THE BAG WHEN ANTHROPIC'S BILLS COME DUE\", MATT SCHERER, 2 NOVEMBER 2026, BEFORE THE LISTING (c149); small print RETAIL INVESTORS = ORDINARY PEOPLE WHO BUY SHARES; then a small card, HIS VIEW OF THE WHOLE AI SECTOR, 3 DECEMBER 2026: \"ESSENTIALLY PASSING THE SAME MONEY BACK AND FORTH\" (c220). Source: Tech Policy Press, 2 Nov 2026; Roosevelt Institute, 3 Dec 2026.",
+"vis": "Scherer's words full screen, \"WORKERS, RETAIL INVESTORS, AND RETIREES WILL INCREASINGLY BE LEFT HOLDING THE BAG WHEN ANTHROPIC'S BILLS COME DUE\", MATT SCHERER, 2 NOVEMBER 2026, BEFORE THE LISTING (c149); small print RETAIL INVESTORS = ORDINARY PEOPLE WHO BUY SHARES. Source: Tech Policy Press, 2 Nov 2026.",
 "text": "Before the listing, he wrote that if Anthropic went public, \"workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due\".",
 "say": "Before the listing, he wrote that if Anthropic went public, workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due."
 },
@@ -1291,17 +1323,33 @@
 "p": 44,
 "s": 0,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "The other side, the same size: the letter to the regulator, dated 10 AUGUST 2026, before Scherer wrote, \"IMMATERIAL REVENUE\" highlighted (c216), small print TO JUNE 2026, THE COMPANY'S OWN STATEMENT; card ONE OTHER CLOUD, NOT NAMED: A MEANINGFUL CUSTOMER (c217), SOLD IT LITTLE COMPUTING (c291); then \"AMAZON DOESN'T NEED TO PROP THEM UP ANYMORE. THE REVENUE IS ALL COMING FROM OTHER CUSTOMERS.\", JOEY BROOKHART, SEMIANALYSIS, TO TECHCRUNCH, 19 NOVEMBER 2026 (c154); label \"ALL\" IS HIS WORD. Source: Anthropic, letter to the SEC, 10 Aug 2026; TechCrunch.",
-"text": "Anthropic had told the regulator that, up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer.",
-"say": "Anthropic had told the regulator that, up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer."
+"vis": "His words first: his full sentence, the spoken part lit, \"THEY ARE ESSENTIALLY PASSING THE SAME MONEY BACK AND FORTH TO HELP MASK THE DETERIORATING STATE OF THEIR FINANCES\", MATT SCHERER, 3 DECEMBER 2026 (c220), label HIS VIEW OF ANTHROPIC AND ITS BIGGEST SUPPLIERS; then The other side, the same size: the letter to the regulator, dated 10 AUGUST 2026, before Scherer wrote, \"IMMATERIAL REVENUE\" highlighted (c216), small print TO JUNE 2026, THE COMPANY'S OWN STATEMENT; card ONE OTHER CLOUD, NOT NAMED: A MEANINGFUL CUSTOMER (c217), SOLD IT LITTLE COMPUTING (c291); then \"AMAZON DOESN'T NEED TO PROP THEM UP ANYMORE. THE REVENUE IS ALL COMING FROM OTHER CUSTOMERS.\", JOEY BROOKHART, SEMIANALYSIS, TO TECHCRUNCH, 19 NOVEMBER 2026 (c154); label \"ALL\" IS HIS WORD. Source: Roosevelt Institute, 3 Dec 2026; Anthropic, letter to the SEC, 10 Aug 2026; TechCrunch.",
+"text": "Of Anthropic and its biggest suppliers, Scherer says that they \"are essentially passing the same money back and forth\".",
+"say": "Of Anthropic and its biggest suppliers, Scherer says that they are essentially passing the same money back and forth."
 },
 {
 "p": 44,
 "s": 1,
 "sec": "Chapter 6: What if the customers leave?",
-"vis": "The other side, the same size: the letter to the regulator, dated 10 AUGUST 2026, before Scherer wrote, \"IMMATERIAL REVENUE\" highlighted (c216), small print TO JUNE 2026, THE COMPANY'S OWN STATEMENT; card ONE OTHER CLOUD, NOT NAMED: A MEANINGFUL CUSTOMER (c217), SOLD IT LITTLE COMPUTING (c291); then \"AMAZON DOESN'T NEED TO PROP THEM UP ANYMORE. THE REVENUE IS ALL COMING FROM OTHER CUSTOMERS.\", JOEY BROOKHART, SEMIANALYSIS, TO TECHCRUNCH, 19 NOVEMBER 2026 (c154); label \"ALL\" IS HIS WORD. Source: Anthropic, letter to the SEC, 10 Aug 2026; TechCrunch.",
-"text": "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
-"say": "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
+"vis": "His words first: his full sentence, the spoken part lit, \"THEY ARE ESSENTIALLY PASSING THE SAME MONEY BACK AND FORTH TO HELP MASK THE DETERIORATING STATE OF THEIR FINANCES\", MATT SCHERER, 3 DECEMBER 2026 (c220), label HIS VIEW OF ANTHROPIC AND ITS BIGGEST SUPPLIERS; then The other side, the same size: the letter to the regulator, dated 10 AUGUST 2026, before Scherer wrote, \"IMMATERIAL REVENUE\" highlighted (c216), small print TO JUNE 2026, THE COMPANY'S OWN STATEMENT; card ONE OTHER CLOUD, NOT NAMED: A MEANINGFUL CUSTOMER (c217), SOLD IT LITTLE COMPUTING (c291); then \"AMAZON DOESN'T NEED TO PROP THEM UP ANYMORE. THE REVENUE IS ALL COMING FROM OTHER CUSTOMERS.\", JOEY BROOKHART, SEMIANALYSIS, TO TECHCRUNCH, 19 NOVEMBER 2026 (c154); label \"ALL\" IS HIS WORD. Source: Roosevelt Institute, 3 Dec 2026; Anthropic, letter to the SEC, 10 Aug 2026; TechCrunch.",
+"text": "Anthropic's letter to the regulator points the other way.",
+"say": "Anthropic's letter to the regulator points the other way."
+},
+{
+"p": 44,
+"s": 2,
+"sec": "Chapter 6: What if the customers leave?",
+"vis": "His words first: his full sentence, the spoken part lit, \"THEY ARE ESSENTIALLY PASSING THE SAME MONEY BACK AND FORTH TO HELP MASK THE DETERIORATING STATE OF THEIR FINANCES\", MATT SCHERER, 3 DECEMBER 2026 (c220), label HIS VIEW OF ANTHROPIC AND ITS BIGGEST SUPPLIERS; then The other side, the same size: the letter to the regulator, dated 10 AUGUST 2026, before Scherer wrote, \"IMMATERIAL REVENUE\" highlighted (c216), small print TO JUNE 2026, THE COMPANY'S OWN STATEMENT; card ONE OTHER CLOUD, NOT NAMED: A MEANINGFUL CUSTOMER (c217), SOLD IT LITTLE COMPUTING (c291); then \"AMAZON DOESN'T NEED TO PROP THEM UP ANYMORE. THE REVENUE IS ALL COMING FROM OTHER CUSTOMERS.\", JOEY BROOKHART, SEMIANALYSIS, TO TECHCRUNCH, 19 NOVEMBER 2026 (c154); label \"ALL\" IS HIS WORD. Source: Roosevelt Institute, 3 Dec 2026; Anthropic, letter to the SEC, 10 Aug 2026; TechCrunch.",
+"text": "Up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer.",
+"say": "Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer."
+},
+{
+"p": 44,
+"s": 3,
+"sec": "Chapter 6: What if the customers leave?",
+"vis": "His words first: his full sentence, the spoken part lit, \"THEY ARE ESSENTIALLY PASSING THE SAME MONEY BACK AND FORTH TO HELP MASK THE DETERIORATING STATE OF THEIR FINANCES\", MATT SCHERER, 3 DECEMBER 2026 (c220), label HIS VIEW OF ANTHROPIC AND ITS BIGGEST SUPPLIERS; then The other side, the same size: the letter to the regulator, dated 10 AUGUST 2026, before Scherer wrote, \"IMMATERIAL REVENUE\" highlighted (c216), small print TO JUNE 2026, THE COMPANY'S OWN STATEMENT; card ONE OTHER CLOUD, NOT NAMED: A MEANINGFUL CUSTOMER (c217), SOLD IT LITTLE COMPUTING (c291); then \"AMAZON DOESN'T NEED TO PROP THEM UP ANYMORE. THE REVENUE IS ALL COMING FROM OTHER CUSTOMERS.\", JOEY BROOKHART, SEMIANALYSIS, TO TECHCRUNCH, 19 NOVEMBER 2026 (c154); label \"ALL\" IS HIS WORD. Source: Roosevelt Institute, 3 Dec 2026; Anthropic, letter to the SEC, 10 Aug 2026; TechCrunch.",
+"text": "And the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
+"say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore."
 },
 {
 "p": 45,
@@ -1348,8 +1396,8 @@
 "s": 0,
 "sec": "Payoff",
 "vis": "The Senate room of July 2023 returns, empty now; \"CAME WITH A COMMITMENT TO SPEND ON THE CLOUD\", DARIO AMODEI, 25 JULY 2023 (c14); card 2023, REPORTED: GOOGLE PUT IN $300M (c15); then GOOGLE HAS PUT IN FAR MORE SINCE: $10B IN NOVEMBER 2026 ALONE (c116), UP TO $10B MORE ON CONDITIONS; then PROMISED TO GOOGLE: AT LEAST $121B (c88); the string from the side door to the back door is now a thick rope. Source: US Senate, S. Hrg. 118-108; Anthropic 424B4; 8-K, 25 Nov 2026.",
-"text": "Amodei had half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\".",
-"say": "Amodei had half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud."
+"text": "Amodei half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\".",
+"say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud."
 },
 {
 "p": 46,
@@ -1396,8 +1444,8 @@
 "s": 1,
 "sec": "Payoff",
 "vis": "Two dollars side by side on the counter. Left, A CUSTOMER'S DOLLAR: COMPUTERS 58c (c168), MOST OF THEM NOT SERVING CUSTOMERS (c256), small card A CLOUD STORE TAKES ITS SLICE FIRST; right, AN INVESTOR'S DOLLAR: MUCH OF IT STILL IN THE TILL, THE TILL COVERS A BIT OVER A QUARTER OF THE RECEIPT (c259, OUR SUM ON THE FILING'S ESTIMATE); a thin slice to SEVEN FOUNDERS, FOR SHARES THEY SOLD (c182); final picture, a full till beside a receipt far longer than it. Source: Anthropic 424B4; our sums.",
-"text": "Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised.",
-"say": "Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised."
+"text": "An investor's dollar goes into a till that, even after the listing, covered only a bit over a quarter of what's been promised.",
+"say": "An investor's dollar goes into a till that, even after the listing, covered only a bit over a quarter of what's been promised."
 },
 {
 "p": 48,
@@ -1411,23 +1459,39 @@
 "p": 49,
 "s": 0,
 "sec": "Payoff",
-"vis": "The receipt runs out of the frame; two lines of it are left empty, never blacked out; kin STILL UNKNOWN: WILL THE CUSTOMERS KEEP PAYING? / HOW DOES THE MONEY SPLIT? THE COMPANY DOESN'T PUBLISH IT (c216, c290). Source: Anthropic, letter to the SEC, 10 Aug 2026.",
-"text": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets.",
-"say": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets."
+"vis": "The receipt runs out of the frame; two lines of it are left empty, never blacked out; kin STILL UNKNOWN: WILL THE CUSTOMERS KEEP PAYING? / WHAT HAS EACH COMPANY BEEN PAID SO FAR? NOT PUBLISHED (c216, c290). Source: Anthropic, letter to the SEC, 10 Aug 2026.",
+"text": "Two things are still unknown.",
+"say": "Two things are still unknown."
 },
 {
 "p": 49,
 "s": 1,
 "sec": "Payoff",
-"vis": "The receipt runs out of the frame; two lines of it are left empty, never blacked out; kin STILL UNKNOWN: WILL THE CUSTOMERS KEEP PAYING? / HOW DOES THE MONEY SPLIT? THE COMPANY DOESN'T PUBLISH IT (c216, c290). Source: Anthropic, letter to the SEC, 10 Aug 2026.",
-"text": "Anthropic doesn't say.",
-"say": "Anthropic doesn't say."
+"vis": "The receipt runs out of the frame; two lines of it are left empty, never blacked out; kin STILL UNKNOWN: WILL THE CUSTOMERS KEEP PAYING? / WHAT HAS EACH COMPANY BEEN PAID SO FAR? NOT PUBLISHED (c216, c290). Source: Anthropic, letter to the SEC, 10 Aug 2026.",
+"text": "One is whether the customers will keep paying.",
+"say": "One is whether the customers will keep paying."
+},
+{
+"p": 49,
+"s": 2,
+"sec": "Payoff",
+"vis": "The receipt runs out of the frame; two lines of it are left empty, never blacked out; kin STILL UNKNOWN: WILL THE CUSTOMERS KEEP PAYING? / WHAT HAS EACH COMPANY BEEN PAID SO FAR? NOT PUBLISHED (c216, c290). Source: Anthropic, letter to the SEC, 10 Aug 2026.",
+"text": "The other is how much those companies have been paid so far.",
+"say": "The other is how much those companies have been paid so far."
+},
+{
+"p": 49,
+"s": 3,
+"sec": "Payoff",
+"vis": "The receipt runs out of the frame; two lines of it are left empty, never blacked out; kin STILL UNKNOWN: WILL THE CUSTOMERS KEEP PAYING? / WHAT HAS EACH COMPANY BEEN PAID SO FAR? NOT PUBLISHED (c216, c290). Source: Anthropic, letter to the SEC, 10 Aug 2026.",
+"text": "Anthropic says what it has promised the biggest of them, not what it has paid them.",
+"say": "Anthropic says what it has promised the biggest of them, not what it has paid them."
 },
 {
 "p": 50,
 "s": 0,
 "sec": "Close",
-"vis": "A blank wall-calendar page; card 1, BY THE END OF MARCH 2027: FIXED PERIODS OF THE SPACEX DEALS OVER (JANUARY AND MARCH 2027), 90 DAYS' NOTICE FROM EITHER SIDE (c92); card 2, FIRST FULL-YEAR RESULTS: DATE NOT YET ANNOUNCED (c223), WITH ABOUT $8.2B OF SHARE PAY BOOKED IN ONE GO, THE FILING'S FIGURE AS IF LISTED ON 30 SEPTEMBER (c74); MEANS line: \"MEANS: WATCH THE RECEIPT AND THE SALES\". Source: Anthropic 424B4.",
+"vis": "A blank wall-calendar page; card 1, BY THE END OF MARCH 2027: FIXED PERIODS OF THE SPACEX DEALS OVER (JANUARY AND MARCH 2027), 90 DAYS' NOTICE FROM EITHER SIDE (c92); card 2, FULL-YEAR 2026 RESULTS: DATE NOT YET ANNOUNCED (c223), WITH ABOUT $8.2B OF SHARE PAY BOOKED IN ONE GO, THE FILING'S FIGURE AS IF LISTED ON 30 SEPTEMBER (c74); MEANS line: \"MEANS: WATCH THE RECEIPT AND THE SALES\". Source: Anthropic 424B4.",
 "text": "By the end of March 2027, the fixed periods of its SpaceX deals will be over, and either side can then walk away on 90 days' notice.",
 "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice."
 },
@@ -1435,9 +1499,9 @@
 "p": 50,
 "s": 1,
 "sec": "Close",
-"vis": "A blank wall-calendar page; card 1, BY THE END OF MARCH 2027: FIXED PERIODS OF THE SPACEX DEALS OVER (JANUARY AND MARCH 2027), 90 DAYS' NOTICE FROM EITHER SIDE (c92); card 2, FIRST FULL-YEAR RESULTS: DATE NOT YET ANNOUNCED (c223), WITH ABOUT $8.2B OF SHARE PAY BOOKED IN ONE GO, THE FILING'S FIGURE AS IF LISTED ON 30 SEPTEMBER (c74); MEANS line: \"MEANS: WATCH THE RECEIPT AND THE SALES\". Source: Anthropic 424B4.",
-"text": "Anthropic's first full-year results are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
-"say": "Anthropic's first full-year results are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+"vis": "A blank wall-calendar page; card 1, BY THE END OF MARCH 2027: FIXED PERIODS OF THE SPACEX DEALS OVER (JANUARY AND MARCH 2027), 90 DAYS' NOTICE FROM EITHER SIDE (c92); card 2, FULL-YEAR 2026 RESULTS: DATE NOT YET ANNOUNCED (c223), WITH ABOUT $8.2B OF SHARE PAY BOOKED IN ONE GO, THE FILING'S FIGURE AS IF LISTED ON 30 SEPTEMBER (c74); MEANS line: \"MEANS: WATCH THE RECEIPT AND THE SALES\". Source: Anthropic 424B4.",
+"text": "Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
+"say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
 },
 {
 "p": 51,

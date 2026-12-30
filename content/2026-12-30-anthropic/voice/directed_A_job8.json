@@ -1,5 +1,56 @@
 [
  {
+  "p": 20,
+  "say": "So its money came in at the side door with a string tied to it, leading to the back.",
+  "idx": [
+   45
+  ],
+  "text": "So its money came in at the side door with a string tied to it, leading to the back.",
+  "sec": "Chapter 2: Under oath",
+  "para": 14,
+  "full_row": 20,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So its money came in at the side door with a string tied to it, leading to the back."
+   }
+  ]
+ },
+ {
   "p": 21,
   "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe.",
   "idx": [
@@ -53,211 +104,157 @@
   ]
  },
  {
-  "p": 30,
-  "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
+  "p": 25,
+  "say": "You just accept the trade offs. But who could write cheques big enough?",
   "idx": [
-   67,
-   68,
-   69
+   56
   ],
-  "text": "Let's follow Amazon round the shop. At the side door, it had put in 18 billion dollars by September 2026. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
-  "sec": "Chapter 3: Who is at the door",
-  "para": 20,
-  "full_row": 30,
+  "text": "You just accept the trade offs.\" But who could write cheques big enough?",
+  "sec": "Chapter 2: Under oath",
+  "para": 17,
+  "full_row": 25,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
    },
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
    },
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
    },
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
    },
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
    },
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest."
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
    }
   ]
  },
  {
-  "p": 34,
-  "say": "The total may include other partners, so the clouds' own share could be lower.",
+  "p": 28,
+  "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on.",
   "idx": [
-   77
+   63
   ],
-  "text": "The total may include other partners, so the clouds' own share could be lower.",
+  "text": "\"Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.\"",
   "sec": "Chapter 3: Who is at the door",
-  "para": 22,
-  "full_row": 34,
+  "para": 18,
+  "full_row": 28,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The total may include other partners, so the clouds' own share could be lower."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The total may include other partners, so the clouds' own share could be lower."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The total may include other partners, so the clouds' own share could be lower."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The total may include other partners, so the clouds' own share could be lower."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The total may include other partners, so the clouds' own share could be lower."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The total may include other partners, so the clouds' own share could be lower."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
    }
   ]
  },
  {
-  "p": 35,
-  "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors.",
+  "p": 38,
+  "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them.",
   "idx": [
-   78,
-   79,
-   80
+   88,
+   89,
+   90
   ],
-  "text": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft \"simultaneously serve as our investors, customers, distribution partners, and competitors\".",
-  "sec": "Chapter 3: Who is at the door",
-  "para": 23,
-  "full_row": 35,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
-   }
-  ]
- },
- {
-  "p": 43,
-  "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
-  "idx": [
-   101,
-   102
-  ],
-  "text": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
+  "text": "But the computers have to be bought a year or more ahead. \"If you're off by a couple years,\" he said in February 2026, \"that can be ruinous.\" If he orders too few, customers go without. If he orders too many, the bills arrive without them.",
   "sec": "Chapter 4: The bet",
-  "para": 28,
-  "full_row": 43,
+  "para": 25,
+  "full_row": 38,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "But the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
    }
   ]
  },
@@ -265,9 +262,9 @@
   "p": 47,
   "say": "The company says its cash, its sales and its credit line together are enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?",
   "idx": [
-   109,
-   110,
-   111
+   111,
+   112,
+   113
   ],
   "text": "The company says its cash, its sales and its credit line together are enough for at least the next 12 months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?",
   "sec": "Chapter 4: The bet",
@@ -315,169 +312,12 @@
   ]
  },
  {
-  "p": 49,
-  "say": "Its prospectus showed a loss of a hundred and four billion in nine months, but about nine tenths of that was only a change in value on paper. Investors such as Amazon held notes that could be turned into shares. As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss.",
-  "idx": [
-   114,
-   115,
-   116
-  ],
-  "text": "Its prospectus showed a loss of 104 billion in nine months, but about nine tenths of that was only a change in value on paper. Investors such as Amazon held notes that could be turned into shares. As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss.",
-  "sec": "Chapter 5: Listing day",
-  "para": 32,
-  "full_row": 49,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in nine months, but about nine tenths of that was only a change in value on paper. Investors such as Amazon held notes that could be turned into shares. As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in nine months, but about nine tenths of that was only a change in value on paper. Investors such as Amazon held notes that could be turned into shares. As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in nine months, but about nine tenths of that was only a change in value on paper. Investors such as Amazon held notes that could be turned into shares. As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in nine months, but about nine tenths of that was only a change in value on paper. Investors such as Amazon held notes that could be turned into shares. As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in nine months, but about nine tenths of that was only a change in value on paper. Investors such as Amazon held notes that could be turned into shares. As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Its prospectus showed a loss of a hundred and four billion in nine months, but about nine tenths of that was only a change in value on paper. Investors such as Amazon held notes that could be turned into shares. As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss."
-   }
-  ]
- },
- {
-  "p": 53,
-  "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, to outside buyers. How much each sold those two times isn't given.",
-  "idx": [
-   123,
-   124,
-   125
-  ],
-  "text": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April 2026, to outside buyers. How much each sold those two times isn't given.",
-  "sec": "Chapter 5: Listing day",
-  "para": 34,
-  "full_row": 53,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, to outside buyers. How much each sold those two times isn't given."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, to outside buyers. How much each sold those two times isn't given."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, to outside buyers. How much each sold those two times isn't given."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, to outside buyers. How much each sold those two times isn't given."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, to outside buyers. How much each sold those two times isn't given."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, to outside buyers. How much each sold those two times isn't given."
-   }
-  ]
- },
- {
-  "p": 54,
-  "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together.",
-  "idx": [
-   126
-  ],
-  "text": "Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.",
-  "sec": "Chapter 5: Listing day",
-  "para": 34,
-  "full_row": 54,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   }
-  ]
- },
- {
   "p": 55,
-  "say": "Amodei had written in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
+  "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
   "idx": [
-   127
+   129
   ],
-  "text": "Amodei had written in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\" The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
+  "text": "Amodei wrote in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\" The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
   "sec": "Chapter 5: Listing day",
   "para": 35,
   "full_row": 55,
@@ -488,37 +328,248 @@
     "ver": "A",
     "exag": 0.52,
     "cfg": 0.32,
-    "say": "Amodei had written in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
    },
    {
     "ver": "A",
     "exag": 0.52,
     "cfg": 0.32,
-    "say": "Amodei had written in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
    },
    {
     "ver": "A",
     "exag": 0.52,
     "cfg": 0.32,
-    "say": "Amodei had written in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
    },
    {
     "ver": "A",
     "exag": 0.52,
     "cfg": 0.32,
-    "say": "Amodei had written in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
    },
    {
     "ver": "A",
     "exag": 0.52,
     "cfg": 0.32,
-    "say": "Amodei had written in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
    },
    {
     "ver": "A",
     "exag": 0.52,
     "cfg": 0.32,
-    "say": "Amodei had written in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+    "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
+   }
+  ]
+ },
+ {
+  "p": 63,
+  "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk.",
+  "idx": [
+   146,
+   147,
+   148
+  ],
+  "text": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure \"whether Claude would perform as needed and intended\". The department named Anthropic a supply-chain risk.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 39,
+  "full_row": 63,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. The department named Anthropic a supply-chain risk."
+   }
+  ]
+ },
+ {
+  "p": 76,
+  "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion.",
+  "idx": [
+   174,
+   175,
+   176
+  ],
+  "text": "Amodei half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\". It was reported to be 300 million dollars then. Google has put in far more since, and has been promised at least about 121 billion.",
+  "sec": "Payoff",
+  "para": 46,
+  "full_row": 76,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   }
+  ]
+ },
+ {
+  "p": 79,
+  "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
+  "idx": [
+   182,
+   183,
+   184
+  ],
+  "text": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
+  "sec": "Payoff",
+  "para": 49,
+  "full_row": 79,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   }
+  ]
+ },
+ {
+  "p": 81,
+  "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
+  "idx": [
+   186,
+   187
+  ],
+  "text": "By the end of March 2027, the fixed periods of its SpaceX deals will be over, and either side can then walk away on 90 days' notice. Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
+  "sec": "Close",
+  "para": 50,
+  "full_row": 81,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "By the end of March twenty twenty-seven, the fixed periods of its SpaceX deals will be over, and either side can then walk away on ninety days' notice. Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises."
    }
   ]
  }

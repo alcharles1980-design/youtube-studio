@@ -90,8 +90,8 @@
   "29": "brisk",
   "30": "curious",
   "31": "curious",
-  "32": "energy",
-  "33": "warm",
+  "32": "warm",
+  "33": "energy",
   "34": "grave",
   "35": "warm",
   "36": "warm",
@@ -114,10 +114,9 @@
  "chain": "raw",
  "chain_note": "Albert, 28 Dec 2026 01:04 ET: 'Much better i prefer 5 voice A raw take.mp3'. Raw = the engine's takes joined, one constant gain. Left out on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level.",
  "next_steps": [
-  "Name anth1 (never v5/v6/v7: SpaceX job prefixes). V=content/2026-12-30-anthropic. The guard refuses every voice job while gate 4 has open boxes.",
-  "Wording changed: prep_lines.py, put the same words into anth1_direction.json, then directed.py prepare $V --version A --name anth1 --takes 6 --jobs 8 --quotes.",
-  "1) launch_job.py spxanthnames $V/voice/names_test_anth.json --timeout 300 --round-jobs 1 --go (about $0.02); hear its words.json and a medium.en pass; fix names in pronounce.json.",
-  "2) directed.py launch $V --version A --name anth1 --first-only --go; fetch --first-only --into DIR; assemble --takes-dir DIR --first-chapter.",
-  "3) directed.py launch $V --version A --name anth1 --go (480 takes, about $0.90, worst $1.33), then fetch, assemble, scrap_check, hook_mix, push_voice.py, listen-back (handoff 14)."
+  "Draft 5. V=content/2026-12-30-anthropic. Name anth1 (never v5/v6/v7: SpaceX job prefixes). No job before the fact review of draft 5 is PASS and status.md gate 4 has no open box; the guard refuses otherwise.",
+  "1) names test: python3 pipeline/voice/launch_job.py spxanthnames $V/voice/names_test_anth.json --timeout 300 --round-jobs 1 --go ; hear words.json and a medium.en pass; fix names in voice/pronounce.json, rebuild (prep_lines, directed.py prepare ... --takes 6 --jobs 8 --quotes).",
+  "2) chapter 1: python3 pipeline/voice/directed.py launch $V --version A --name anth1 --first-only --timeout 1500 --go ; fetch $V --version A --name anth1 --first-only --into WORK/anth_takes ; assemble $V --version A --name anth1 --takes-dir WORK/anth_takes --first-chapter",
+  "3) the rest: python3 pipeline/voice/directed.py launch $V --version A --name anth1 --timeout 1500 --go ; fetch ... --into WORK/anth_takes ; assemble $V --version A --name anth1 --takes-dir WORK/anth_takes --out $V/voice ; scrap_check ; cp voice/hook.wav voice/hook_mix.wav ; visuals/v5/push_voice.py ; listen-back (handoff 14)."
  ]
 }
