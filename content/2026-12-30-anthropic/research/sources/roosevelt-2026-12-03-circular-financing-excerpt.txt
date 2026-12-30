@@ -2,5 +2,10 @@ SOURCE: Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generativ
 URL: https://rooseveltinstitute.org/blog/policy-experts-discuss-anthropic-and-the-generative-ai-economys-financing-web/
 READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
 
-EXCERPT (only the lines the ledger rests on):
+EXCERPT (whole paragraphs; the page puts the speaker's name before each answer):
+Matthew U. Scherer, fellow at the Open Markets Institute and Good Life Resident on AI at Roosevelt
+
+Anthropic generated about 48 percent of its first-half 2026 revenue through cloud marketplace sales from Amazon, Google, and Microsoft. Those firms are also its investors, compute suppliers, and competitors, and now Nvidia and Alphabet will purchase nonvoting shares as well. Does the web of mutual dependence among Anthropic, the cloud giants and chip designers like Nvidia reflect dangerous concentration, and what effects does the circular nature of the sector have on our economy?
+Matt Scherer: It definitely reflects dangerous concentration. Anthropic is the world’s 12th most valuable company. Six of the eleven companies ahead of it (Alphabet, Amazon, Broadcom, Microsoft, Nvidia, and SpaceX) are Anthropic suppliers. Most of them are also major Anthropic investors, customers, and competitors.
 It all seems very strange until you realize the circularity is the only thing keeping the ecosystem upright. They all are betting that generative AI will be incredibly lucrative someday. But right now it is not, and they are essentially passing the same money back and forth to help mask the deteriorating state of their finances.
+It’s a problem because those seven companies have a combined market capitalization of roughly $20 trillion, which means they account for more than a quarter of the value of the entire US stock market and nearly $4 trillion in combined debt if you include obligations stashed off their balance sheets. Those numbers go up even more if you count other companies that are part of the incestuous web, such as AMD, Meta, and Oracle.
