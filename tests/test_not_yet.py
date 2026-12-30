@@ -129,6 +129,23 @@ def test_topic_ticks_taken_back_are_not_listed_and_the_rounds_box_is_not_accepte
     assert rec(r, BOX, 'Yes accept').returncode == 0 and gate(r)[0] is True, ('a yes after the no counts again', gate(r))
 
 
+def test_the_same_refusal_on_two_boxes_of_one_day_is_two_refusals():
+    """review 4, D1: "1. No 2. No". The second no was taken for a repeat of the first, so the spend yes stayed in force in the ledger."""
+    for x in (('--no',), ('--not-yet',), ('--no', '--again'), ('--not-yet', '--again')):
+        r = repo(); assert rec(r, SPEND, 'Yes spend it').returncode == 0 and ask(r, MONEY) is None
+        for b in ('picks the thumbnail', SPEND): p = rec(r, b, 'No not that', *x); assert p.returncode == 0 and 'added to memory' in p.stdout, (x, b, p.stdout + p.stderr)
+        assert ('answered not yet' if x[0] == '--not-yet' else 'marked no') in (ask(r, MONEY) or 'MONEY MAY GO'), (x, ask(r, MONEY))
+        rows = (r / 'memory/APPROVALS.md').read_text().count('"No not that"'); assert rows == 2, (x, rows)
+        p = rec(r, SPEND, 'No not that', *x); assert (r / 'memory/APPROVALS.md').read_text().count('"No not that"') == 2, ('the same answer on the same box is still one row', x, p.stdout + p.stderr)
+
+
+def test_a_no_that_did_not_reach_the_ledger_is_never_reported_as_done():
+    r = repo(); assert rec(r, SPEND, 'Yes spend it').returncode == 0
+    code = f'import sys; sys.path[:0] = ["scripts", "pipeline"]; import approve; approve.ledger_add = lambda *a, **k: False; approve.record(["content/x", "--box", {SPEND!r}, "--words", "No not that", "--source", "TEST ONLY scratch, not Albert", "--no"])'
+    p = subprocess.run([sys.executable, '-c', code], cwd=r, capture_output=True, text=True, timeout=60)
+    assert p.returncode == 2 and 'did not reach the ledger' in p.stderr and 'recorded on' not in p.stdout, (p.returncode, p.stdout, p.stderr[-300:])
+
+
 def test_not_yet_is_no_answer_to_an_ask_and_not_also_a_no():
     r = repo()
     for x in (('--not-yet', '--no'), ('--not-yet', '--ask', 'some-ask')):
