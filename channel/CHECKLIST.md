@@ -91,7 +91,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] qa_report.py: one report in audits/ with no open CRITICAL or HIGH; it goes to Albert with the video
 - [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS, then stills looked at and the cut listened to, BEFORE it is sent to Albert
   (Added 17 Dec 2026, agent audit: it is sent only by the showrunner through `python3 scripts/deliver.py content/<folder> --file F --name full-vN-...`, which uploads it, lists it in media.json, runs pre_albert and refuses on a FAIL. The main chat ticks each status box from the stage's handoff note as the work happens.)
-- [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6, or the reason written in status.md
+- [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6 (numbers) or SpaceX v6 (story, quotes), or the reason written in status.md
 
 ## Body
 - [ ] Delivers points in the order promised, each with one picture or chart

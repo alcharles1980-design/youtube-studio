@@ -12,7 +12,7 @@ template and the agent files it touches.
 ## 1. The standard and the benchmark
 - Minimum standard: `channel/QUALITY_STANDARD.md` (gates in order). Rules: `channel/RULES.md` R1-R13. Known flaws:
   `channel/SCRIPT_FLAWS.md` (A spoken style, B meaning, C facts, D voice, E pictures). Checklist: `channel/CHECKLIST.md`.
-- Benchmark: `channel/BENCHMARK.md` (pilot v6). Meet or beat: 85+ script score with facts PASS on the final draft; 15+
+- Benchmark: `channel/BENCHMARK.md` (pilot v6 for numbers; SpaceX v6 for story, quotes, and, ours, pictures and screen text). Meet or beat: 85+ script score with facts PASS on the final draft; 15+
   visible picture changes a minute, 25+ in the opening; 0 holds into a chapter; -16 LUFS; 0 number misreads; 0 known-wrong
   wordings; Albert's notes on the first cut: aim for none.
 - How to match it first time: `channel/FIRST_CUT.md`; every past mistake: `channel/PILOT_LESSONS.md`.

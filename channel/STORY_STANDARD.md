@@ -3,7 +3,7 @@
 Albert, 29 Dec 2026: "the story telling approach made all the difference and so did the quotes".
 All his words: `memory/CORRECTIONS.md`.
 
-**The model film:** SpaceX v6 (`content/2026-12-17-spacex-filings-story/script.md`, draft 6c). Paragraph numbers below are its own. Everything below is ours, read off that film; only the words quoted above are Albert's.
+**The model film:** SpaceX v6 (`content/2026-12-17-spacex-filings-story/script.md`, draft 6c, commit 48a26c05). Paragraph numbers below are that draft's. Everything below is ours, read off that film; only the words quoted above are Albert's.
 
 ## Who
 - A company or person story: its founder or lead person (`metadata.json` "lead").
@@ -18,6 +18,7 @@ All his words: `memory/CORRECTIONS.md`.
    The first quote comes at 1:28. The ending answers the opening question and starts with the founder.
    Keep both; a quote sooner is welcome, within the opening rules.
 6. **On screen:** the words written across a drawn scene of that moment.
+   v6 does this for every Musk quote but one: p49 shows "Musk:" on a painted portrait, no date or setting. Do not copy that one.
    Name, setting and date under them; not a card on white.
    No likeness invented for the moment. A look-back keeps its later date on screen.
 7. **Never invented:** exact words from a dated source we hold.

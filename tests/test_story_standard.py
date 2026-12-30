@@ -82,9 +82,73 @@ def test_who_is_judged():
         assert story(video(d, 'markets', kind='C', **kw)) == []
         for n, k in (('person', 'B'), ('company', 'A')):
             assert 'FAIL' in levels(story(video(d, n, kind=k, **kw))), n
-        assert any('structure.type' in m for _, m in story(video(d, 'notype', kind='', **kw)))
-        assert any('"lead" is empty' in m for _, m in story(video(d, 'nolead', lead='', **kw)))
+        assert any(l == 'FAIL' and 'structure.type is missing' in m for l, m in story(video(d, 'notype', kind='', **kw)))
+        assert any(l == 'FAIL' and '"lead" is empty' in m for l, m in story(video(d, 'nolead', lead='', **kw)))
         assert 'FAIL' in levels(story(video(d, 'voice', **kw), 'voice'))
+
+
+def test_the_types_are_the_codebooks_and_an_unknown_one_fails():
+    import yaml
+    types = yaml.safe_load((ROOT / 'research/structure/codebook.yaml').read_text())['types']
+    assert {'A', 'B', 'C', 'M', 'E'} <= set(types)
+    with tempfile.TemporaryDirectory() as d:
+        for k in types:
+            got = story(video(d, f't{k}', kind=k, fixture='spacex_v5'))
+            assert (levels(got) == ['FAIL']) if k in ('A', 'B') else (got == []), (k, got)
+        for n, bad in enumerate(('Company', 'company story', 'D', 'A/B', 'm')):
+            for stage in ('script', 'render'):
+                got = story(video(d, f'bad{n}{stage}', kind=bad, fixture='spacex_v5'), stage)
+                assert levels(got) == ['FAIL'] and f"'{bad}'" in got[0][1] and 'codebook.yaml' in got[0][1], (bad, got)
+
+
+def counted(d, name, lead, speaker, fact=''):
+    """six quote paragraphs, every row's speaker the same; -> True when they count as the lead's."""
+    v = made(d, name, SIX, 2500, speaker=speaker)
+    (v / 'metadata.json').write_text(json.dumps(dict(lead=lead, structure=dict(type='A'))))
+    if fact:
+        rows = json.loads((v / 'claims.yaml').read_text())['claims'] + [dict(id='c2', fact=fact)]
+        (v / 'claims.yaml').write_text(json.dumps(dict(claims=rows)))
+    return levels(story(v)) == ['PASS']
+
+
+def test_the_whole_name_must_match():
+    sister = 'Daniela Amodei is the president of the company.'
+    with tempfile.TemporaryDirectory() as d:
+        no = [('Dario Amodei', 'Daniela Amodei'), ('Elon Musk', 'Kimbal Musk'), ('Elon Musk', 'Elon Reeve'), ('J. Morgan', 'P. Morgan')]
+        for n, (lead, who) in enumerate(no): assert not counted(d, f'no{n}', lead, who), (lead, who)
+        yes = [('Elon Musk', 'Elon Musk'), ('Elon Musk', 'Elon R. Musk'), ('Elon Musk', 'Elon Reeve Musk'), ('Elon Musk', 'Musk'), ('Musk', 'Elon Musk'),
+               ('Dr. Dario Amodei', 'Dario Amodei, CEO of Anthropic'), ('Warren Buffett Jr.', 'Warren Buffett'), ('Guido van Rossum', 'van Rossum'),
+               ('Guido van Rossum', 'Guido van Rossum')]
+        for n, (lead, who) in enumerate(yes): assert counted(d, f'yes{n}', lead, who), (lead, who)
+        for n, (lead, who) in enumerate((('Dario Amodei', 'Amodei'), ('Amodei', 'Dario Amodei'))):
+            assert counted(d, f'alone{n}', lead, who, 'CEO Dario Amodei and the Amodei family, as Dr Amodei said. Then the IPO Amodei filed.'), (lead, who)
+        assert not counted(d, 'amb0', 'Dario Amodei', 'Amodei', sister)
+        assert not counted(d, 'amb1', 'Amodei', 'Daniela Amodei', 'Dario Amodei is the chief executive.')
+        assert counted(d, 'full', 'Dario Amodei', 'Dario Amodei', sister)
+        v = made(d, 'mix', SIX, 2500, speaker='Dario Amodei')
+        (v / 'metadata.json').write_text(json.dumps(dict(lead='Dario Amodei', structure=dict(type='A'))))
+        (v / 'claims.yaml').write_text(json.dumps(dict(claims=[dict(id='c1', quote=QUOTE, speaker='Amodei', as_of='2020-01-02'), dict(id='c2', fact=sister)])))
+        assert any(l == 'FAIL' and 'full name' in m and 'Daniela' in m for l, m in story(v))
+
+
+def test_short_quotes_curly_marks_and_the_place_in_the_paragraph():
+    rows = [dict(id='c1', quote=f'{QUOTE}. Never say.', speaker='Ann Lee', as_of='2020-01-02')]
+    with tempfile.TemporaryDirectory() as d:
+        for n, (a, b) in enumerate((('\u201c', '\u201d'), ('\u2018', '\u2019'))):
+            text = '## Film\n' + f'[n] {"word " * 320}{a}{QUOTE}{b}\n' + ''.join(f'[n] {"word " * 390}{a}{QUOTE}{b}\n' for _ in range(5))
+            assert levels(story(video(d, f'c{n}', lead='Ann Lee', script=text, rows=rows))) == ['PASS'], n
+        text = '## Film\n' + ''.join(f'[n] {"word " * 321}"{QUOTE}" {"word " * 70}\n' for _ in range(6))
+        assert any('first two minutes' in m for _, m in story(video(d, 'mid', lead='Ann Lee', script=text, rows=rows))), 'the place is where the quote starts, not the paragraph'
+        got = story(video(d, 'two', lead='Ann Lee', script='## Film\n' + '[n] "Never say"\n' * 6, rows=rows))
+        assert any('0 spoken quote(s)' in m for _, m in got), got
+
+
+def test_the_benchmark_pages_name_the_story_film():
+    pages = ['channel/QUALITY_STANDARD.md', 'channel/AGENT_STANDARDS.md', 'channel/BENCHMARK.md', 'content/_template/README.md', 'content/_template/status.md',
+             'content/README.md', 'projects/youtube-studio/RUNBOOK.md', '.claude/skills/capital-unwrapped-brand/SKILL.md']
+    for p in pages:
+        named = [l for l in (ROOT / p).read_text().splitlines() if 'pilot' in l.lower() and ('benchmark' in l.lower() or 'bar is' in l.lower())]
+        assert named and 'SpaceX v6' in named[0], (p, named[:1])
 
 
 if __name__ == '__main__':

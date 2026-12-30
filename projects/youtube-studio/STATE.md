@@ -50,7 +50,7 @@ The block above is GENERATED (`python3 scripts/state.py write`); the rest of thi
 - **The one-page process map: channel/PRODUCTION_PROCESS.md** (phases 0-7, idea to published and back). Packaging: channel/PACKAGING.md.
 - **channel/QUALITY_STANDARD.md** first, then RULES.md (R1-R13), SCRIPT_FLAWS.md (every flaw found so far),
   CHECKLIST.md and the video's status.md. Gates in order; cold reviews of the script and of the pictures are mandatory.
-- **Benchmark: the Buffett pilot v6** (channel/BENCHMARK.md; Albert 13 Dec 2026: "really good... make this the benchmark").
+- **Benchmark: the Buffett pilot v6 for numbers, SpaceX v6 for story and quotes** (Albert, 29 Dec 2026) (channel/BENCHMARK.md; Albert 13 Dec 2026: "really good... make this the benchmark").
   channel/FIRST_CUT.md = how to match it on a first cut; channel/PILOT_LESSONS.md = all 58 mistakes from v1 to v6 and the 13 Dec system review and their guards.
 - Checks: before render `pipeline/qa/seam_stills.py` (gate 7b); after render `final_check.py` (runs inside the render) and
   `qa_report.py`. `gemini_review.py` is optional and on trial (it failed its v5 test). New versions: `render_video.py --chunks`.

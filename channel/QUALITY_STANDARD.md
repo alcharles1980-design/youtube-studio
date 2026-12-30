@@ -7,7 +7,7 @@ Do not skip it quietly.
 
 **The one-page map of every step, idea to published video and back:** `channel/PRODUCTION_PROCESS.md`.
 **Packaging** (title, thumbnails A/B, description, tags, hashtags, chapters) follows `channel/PACKAGING.md`.
-**The benchmark is the Buffett pilot v6** (Albert, 13 Dec 2026): `channel/BENCHMARK.md` gives its numbers, and a new
+**The benchmark is the Buffett pilot v6** (Albert, 13 Dec 2026; for story and quotes SpaceX v6, 29 Dec 2026): `channel/BENCHMARK.md` gives its numbers, and a new
 video's first cut must meet or beat them. `channel/FIRST_CUT.md` says how to pass every gate first time.
 `channel/PILOT_LESSONS.md` lists every mistake from v1 to v6 and the guard that now stops it.
 **Running the gates continuously with agents:** `channel/ENGINE.md` (`python3 scripts/engine.py board`). **Targets, and

@@ -1,4 +1,6 @@
-# The benchmark video: Buffett pilot v6 (Albert, 13 Dec 2026: "really good... make this the benchmark")
+# The benchmark videos: Buffett pilot v6 (numbers) and SpaceX v6 (story, quotes)
+
+Albert, 13 Dec 2026, on the pilot: "really good... make this the benchmark". 29 Dec 2026, on SpaceX v6: see the dated section at the end.
 
 Every new video is measured against this one. Its first cut must be **at least this good**, not reach it after six
 versions. How to get there first time: `channel/FIRST_CUT.md`. Every mistake made on the way from v1 to v6, and what
