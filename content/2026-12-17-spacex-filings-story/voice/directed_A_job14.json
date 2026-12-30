@@ -1,0 +1,61 @@
+[
+ {
+  "p": 85,
+  "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.",
+  "idx": [
+   188,
+   189,
+   190
+  ],
+  "text": "During 2027, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.",
+  "sec": "Payoff",
+  "para": 60,
+  "full_row": 85,
+  "name": "v7",
+  "new_only": true,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.",
+    "seed": 2000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.",
+    "seed": 3000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.",
+    "seed": 4000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.",
+    "seed": 5000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.",
+    "seed": 6000
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "During twenty twenty-seven, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.",
+    "seed": 7000
+   }
+  ]
+ }
+]

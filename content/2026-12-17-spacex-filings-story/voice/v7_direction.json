@@ -1813,8 +1813,8 @@
     },
     {
      "s": 1,
-     "text": "One will be paid for mostly in new SpaceX shares rather than cash.",
-     "tone": "plain",
+     "text": "One will be paid for partly in new SpaceX shares, not only cash.",
+     "tone": "plain; lean lightly on partly",
      "pace": 1.0,
      "pause_after_s": 0.5
     },
