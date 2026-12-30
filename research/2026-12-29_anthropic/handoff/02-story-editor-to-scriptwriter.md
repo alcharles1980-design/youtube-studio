@@ -1,8 +1,8 @@
-# Handoff: story-editor to scriptwriter (30 Dec 2026)
+# Handoff: story-editor to scriptwriter (30 Dec 2026, outline version 2)
 
-1. **Done:** `outline.md`: opening, 6 chapters as scenes, payoff, close; quote map; R14 table; weak places; missing rows.
-2. **Checks run:** by reading only: rows and quotes were taken from `claims.yaml`. NOT run: `rules.py`, `story_check.py`, `contract_check.py` (this agent had no shell). NOT done: the fresh outline read.
-3. **Open doubts:** channel partners = the cloud shops (c173); six quotes are press reports only; word positions are estimates; chapter 5 speaks more than three figures.
-4. **For the next stage:** first get the rows in outline section 9 (Bankman-Fried's outcome and the Bloomberg report block sentences). Never part c28 from "supposed case", c67 from c68 and c70, or c26 from c131. c38 and c39 are a joint letter.
-5. **Definition of done met:** no: the fresh outline read is still to do, by a reader who is not an Anthropic model if possible.
-6. **Suggestion:** NEW. When the ledger names a person whose later conviction is widely known, the source-researcher should add the court row at the same time.
+1. **Done:** `outline.md` rewritten after the fresh read: opening with the unflattering answers, 6 chapters as scenes, a payoff with two answers, quote map, R14 table, every finding answered (section 10), feel-or-ask list (section 11).
+2. **Checks run:** by reading only: rows and quotes were taken from `claims.yaml` (261 rows). NOT run: `rules.py`, `story_check.py`, `contract_check.py` (this agent had no shell).
+3. **Open doubts:** the cloud shops' cut rests on fees that may not all be the clouds'; three recordings need a person's ear (c24 with c25, c34, c36); three rival films were not read; word positions are estimates.
+4. **For the next stage:** get the rows in outline section 9, items 3 and 4. Never part c28 from "supposed case", c67 from c68 and c70, c26 from c131, c33 from c218, or c84 from c241. c38 and c39 are a joint letter.
+5. **Definition of done met:** no: a second fresh read of this version is still to do, by a non-Anthropic model if possible.
+6. **Suggestion:** NEW. The outline template should ask "which unflattering facts are only on cards?" before the fresh read.
