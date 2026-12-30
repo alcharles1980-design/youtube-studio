@@ -6,7 +6,7 @@ prop = yaml.safe_load(open(sys.argv[1])); text = open(sys.argv[2]).read(); doc =
 rows = {c['id']: c for c in doc['claims']}
 for cid, s in (prop.get('says') or {}).items():
     if cid not in rows: sys.exit(f'no row {cid}')
-    rows[cid]['says'] = s; rows[cid]['used_in'] = ['script']
+    rows[cid]['says'] = s; rows[cid]['used_in'] = ['script' if s else 'outline']
 for r in prop.get('new_rows') or []:
     if r['id'] in rows: sys.exit(f"{r['id']} is taken: renumber the new rows")
     doc['claims'].append(r)

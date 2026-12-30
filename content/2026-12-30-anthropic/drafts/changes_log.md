@@ -18,3 +18,14 @@ After the source-researcher's note (`handoff/07`). No figure changed; no ledger 
 - Luria speaks of Amazon and Google, so "those two", "on his view", not "the owners of the computers" (c153).
 **Back in the voice:** one line of Brookhart's, after the company's letter (approved in the outline; it answers the critic).
 **Out or on a card, for length:** "gives no reason for the rise", the gloss on retail investors, "that money was theirs", small joins.
+
+## Draft 3, 30 Dec 2026
+After the cold review (77), the viewer test and the early fact read of draft 2, and the researcher's note (`handoff/10`). Every REAL finding is taken, four of them in another way than proposed:
+- **Cold 4 (nobody in the decision):** Amodei is in it by his own primary words, "We have to decide how much compute to buy" (c292), and by the accounts, which name him and his sister as the two who decide on money (c310). "Buy on the low side" (c293) is not used: press only, not yet checked by ear.
+- **Cold 5 (figures):** thinned, not down to three. Chapter 4 speaks 50 and 451, 900, 121, 71, 17 and 68; chapter 5 speaks 119.5 and 26, 104, 6.6, 2, 80 percent and 132. Gone from the voice: 161, 120, 1.3, 1.15, 1.96, 137, 245, 65 in 100, 1 percent, 10.
+- **Cold 10 (last line):** ends on the string from the Senate and asks what the viewer would have asked him. The reviewer's own line, about which end to hold, came too near advice.
+- **Fact 9 (the circle):** Scherer's quote stands alone, about the bill; his words on the whole sector are on a card.
+
+**Added to the voice:** 119.5 billion raised and 26 from suppliers and partners; Broadcom's loan to pay its own rent; the pirated copies; both reasons for the third-quarter loss; one cloud that is a real customer; the request for another hearing.
+**Openings on a date:** about 25 in draft 2, 7 now.
+**Not proposed as REAL, taken anyway:** 22, 23, 25 of the cold review; 13, 19, 20 and 25 of the fact read. Left: 12 and 22 of the fact read (on cards), 16 (Albert's and the outline's sentence, said as our reading), 18 and 23 (length).
