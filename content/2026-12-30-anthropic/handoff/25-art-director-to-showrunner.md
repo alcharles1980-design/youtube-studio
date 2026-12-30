@@ -1,0 +1,8 @@
+# Handoff: art-director to showrunner (30 Dec 2026, every picture looked at, draft 8)
+
+1. **Done:** all 281 looked at. 24 to make again (`visuals/redo.yaml`, with reasons and the command); 257 good, 23 pictures repaired free by `visuals/retouch.py` (counts, lettering, near-copies; two of them, p22_04 and p24_03, are also on the redo list). Two unused pictures now placed (p10_05 new sentence in p33, p11_04 in p44): 283 in the plan. Draft 8 words and the draft 7 and 8 cards are on screen. Fixed a grey placeholder-bars bug in `v5/page2.html` and an overlap in the hook's 26% ring.
+2. **Checks run:** join, scene_check, note_screen, shot_kind, layout_variety, near_copy, quote_ground, spend_check, ai_disclosure: 0 FAIL. On a throwaway copy with a stand-in voice: scene_facts, plan_holds, info_check 0 FAIL; text_fit on the built page 0. OCR: one false alarm, noted in `visuals/picture_checks_ok.yaml` (judged without the dictionary file, which this machine lacks).
+3. **Open doubts:** still FAIL: archive_sources (no sources.yaml: R18b asks one archive item a chapter; source-researcher); unique_images timing and SCENE-PAGE need the pictures pack; scene_similarity not run (no torch here); voice/lines.json is draft 5; MEDIA-LISTED until the retouched files are pushed. `media_manifest.json` is untracked, not mine to have written.
+4. **For the next stage:** run the commands at the head of `visuals/redo.yaml` (expected $0.17, worst $0.63), look at the 24, then voice and the pictures pack and a fresh review.
+5. **Definition of done met:** no: 24 pictures not re-made, no fresh review.
+6. **Suggestion:** NEW: an image check for counts against the words (seven, five, four), which only eyes caught.

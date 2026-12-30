@@ -1359,6 +1359,14 @@
   "tone": "warm",
   "setting": "seven crates on a dock"
  },
+ "an_p10_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "technician at an open server cabinet"
+ },
  "an_p32_02": {
   "framing": "close",
   "place": "inside",
@@ -1966,6 +1974,14 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "one crate in a shaft of light"
+ },
+ "an_p11_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a page with black bars"
  },
  "an_p44_12": {
   "framing": "close",
