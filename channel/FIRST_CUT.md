@@ -53,6 +53,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 
 ## Voice (gate 8): no take Albert would catch
 - [ ] Four takes a line at R13; `pick_takes.py` over all of them; hook gaps by meaning; at most 4% speed-up.
+(30 Dec 2026, P117: the listen-back runs in the cloud; the main chat runs `python3 pipeline/cloud_checks.py listen content/<folder>`, not this machine.)
 - [ ] `listen_check.py` on hook and body: **0 NUMBER?**; listen to every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT?
       line, and swap the take where it sounds wrong (V11, V12). Fewer flags than the benchmark's 49.
 - [ ] Then run `seam_stills.py` again on pages built from the real timings, if it last ran on estimates.

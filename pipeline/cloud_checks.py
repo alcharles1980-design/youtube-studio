@@ -32,6 +32,11 @@ CI_RUNNERS = ('ubuntu-latest', 'ubuntu-26.04')
 CI_USES = ('actions/checkout', 'gitleaks/gitleaks-action', 'actions/upload-artifact')
 # CI's cache of apt's .deb files: the job here has no GitHub cache and installs as usual. Skipped ONLY in exactly this form (any other path, or another
 # command writing a step output, is refused): a cache restored elsewhere could change what the tests read
+# 30 Dec 2026: CI's job "reuse" only lets MAIN's run stand on the change request's run of the same tree; a cloud run always runs everything. Accepted
+# ONLY in exactly these forms: that job's one command, this `if` on a job it may leave out, and the gate job writing down the tree it judged.
+REUSE_RUN = 'python3 scripts/ci_reuse.py'
+REUSE_IF = "${{ !cancelled() && (github.event_name != 'push' || needs.reuse.outputs.reused != 'yes') }}"
+TREE_RUN = 'git rev-parse "HEAD^{tree}" > "$RUNNER_TEMP/tested-tree" && echo "tree=$(cat "$RUNNER_TEMP/tested-tree")" >> "$GITHUB_OUTPUT"'
 APT_CACHE_PATH = '~/.cache/ys-apt'
 APT_CACHE_ID = 'echo "id=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"'
 BOOT = ('command -v python3 >/dev/null || for n in 1 2 3; do echo "network step apt: python3: try $n of 3, limit 120 s"; '      # the same limit and retries as run_check.net, for the one step before it can run
@@ -84,12 +89,17 @@ def ci_plan(sha):
     cmds = []; sharded = None
     for name, job in wf['jobs'].items():
         steps = job.get('steps') or []
+        if name == 'reuse':
+            odd = [s for s in steps if not (str(s.get('uses', '')).startswith('actions/checkout@') or str(s.get('run', '')).strip() == REUSE_RUN)]
+            if odd: no(f'job reuse also does {str(odd[0].get("run") or odd[0].get("uses"))[:60]!r}')
+            continue
         if any(str(s.get('uses', '')).startswith('actions/download-artifact@') for s in steps):      # the gate job: it judges what the other jobs did (merge() does that here)
-            more = [s['run'] for s in steps if 'run' in s and 'needs.*.result' not in str(s.get('env')) and not re.fullmatch(r'python3 scripts/ci_shards\.py verify[^\n;&|]*', s['run'].strip())]
+            more = [s['run'] for s in steps if 'run' in s and 'needs.*.result' not in str(s.get('env')) and s['run'].strip() != TREE_RUN and not re.fullmatch(r'python3 scripts/ci_shards\.py verify[^\n;&|]*', s['run'].strip())]
             if more: no(f'job {name} gathers the artifacts and also runs {more[0][:60]!r}')
             continue
         if job.get('runs-on') not in CI_RUNNERS: no(f'job {name} runs on {job.get("runs-on")!r} (the job here is {CI_IMAGE})')
         extra = set(job) - {'runs-on', 'steps', 'strategy', 'permissions', 'name', 'timeout-minutes', 'env', 'needs'}
+        if job.get('if') == REUSE_IF: extra.discard('if')
         if extra: no(f'job {name} has {", ".join(sorted(extra))}')
         env_ok(job.get('env'), f'job {name}')
         for s in steps:

@@ -191,7 +191,7 @@ def move_later_paragraphs(w, by=1.0):
     for p in paras[1:]: p['t0'] += by
     for b in beats: b['t0'] += by
     total = float(re.search(r'TOTAL=([\d.]+)', t).group(1))
-    f.write_text('x const BEATS=%s, PARAS=%s, FACE={}, LOGO=""; window.TOTAL=%s; z' % (json.dumps(beats), json.dumps(paras), total + by))
+    f.write_text('x const BEATS=%s, PARAS=%s, FACE={}, LOGO=""; window.TOTAL=%s; z function scene(pi,t){}' % (json.dumps(beats), json.dumps(paras), total + by))
 
 
 def half_launched(w, v, api, **kw):

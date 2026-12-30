@@ -29,9 +29,11 @@
 # a signal). The record AUTO=1 (<git common dir>/ship-state-<branch>) makes .githooks/pre-push refuse any other push to the branch while it is,
 # or may still be, on (a run killed outright cannot switch it off). Before step 3 a real ship also moves FINISHED sessions that are
 # already on main to sessions/archive/ (one commit; the archive-session job no longer pushes to main).
-# TIME: the sharded run on GitHub takes about 8 minutes (up to 15), then main's run the same again, so allow 45 minutes. Run it in the
-# background. If it is cut off, every stop prints the command that carries on: --resume.
-# Refused at once (28 Dec 2026): a head commit, or a title, that carries GitHub's skip mark (it would get no run). A failed fetch of origin main
+# TIME: the sharded run on GitHub takes about 15 to 20 minutes; main's run about 1 when it can reuse it (docs/SHIPPING.md), else the same
+# again, so allow 45 minutes. Run it in the background. If it is cut off, every stop prints the command that carries on: --resume.
+# Quick refusals (30 Dec 2026): the review record and the log order before anything is written, the stale board after the pages are rebuilt; each
+# names its command. A head commit with GitHub's skip mark gets one plain commit on top (a real ship and --prepare); --resume and --preflight
+# refuse it, and a title with the mark is refused (28 Dec 2026: it would get no run). A failed fetch of origin main
 # stops the ship after one retry (nothing is judged against an old main). --resume believes a "merged" record only when this head is in main.
 # State for --resume is kept inside .git/ (untracked). Last line: "SHIPPED: PR N merged, main green at <sha>" or the reason (exit 1).
 # One ship at a time and a fresh review first (21 Dec 2026; scripts/agents.py, docs/AGENTS_PARALLEL.md): a real ship and --resume take the repo-wide
@@ -186,6 +188,44 @@ prepare() {  # rebuild them and commit ONLY what the generators changed; the cal
   else echo "ship: prepare: the generated pages are current"; fi
   [ -z "$(git status --porcelain --untracked-files=no)" ] || die "prepare changed tracked files that are not generated pages; nothing more was done: $(git status --porcelain --untracked-files=no | tr '\n' ' ')"
 }
+plain_head() {  # (30 Dec 2026, P116) GitHub starts no run for a head that carries the skip mark: add one plain commit ON TOP (nothing older is touched)
+  skip_marked "$(git log -1 --format=%B HEAD)" || return 0
+  same_head
+  git commit -q --allow-empty -m "run the checks" || die "the head commit carries a skip-CI mark and the plain commit could not be made:  git commit --allow-empty -m \"run the checks\""
+  HEAD0=$(git rev-parse HEAD)
+  echo "ship: the head commit carried a skip-CI mark: added one more commit without the mark ($HEAD0)"
+}
+# --- the quick refusals (30 Dec 2026, P115-P117): seconds, before anything that takes minutes, each with its command. Every check below still runs. ---
+q_stale_page() {  # content/BOARD.md shows the month's spend, so a cost row makes it stale
+  [ -f scripts/engine.py ] && [ -f content/BOARD.md ] || return 0
+  local out
+  out=$(python3 -B scripts/engine.py board --check 2>&1) || Q+=("content/BOARD.md is stale or could not be checked ($(tail -n 2 <<<"$out" | tr '\n' ' ' | cut -c1-200)). Run:  python3 scripts/engine.py board --write   then commit content/BOARD.md")
+}
+q_log_order() {  # tests/test_append_only.py against the main commit this branch holds: main's rows first, new rows only at the end
+  [ -f tests/test_append_only.py ] || return 0
+  local out base rc=0 cmd="bash scripts/merge_main.sh"
+  base=$(git merge-base HEAD origin/main 2>/dev/null) || return 0
+  out=$(python3 -B -c 'import sys; sys.path.insert(0, "tests")
+try:
+    import test_append_only as t; t.REF = sys.argv[1]; p = t.check()
+except BaseException as e: print(f"{type(e).__name__}: {e}"); sys.exit(2)
+print(" | ".join(p)); sys.exit(3 if p else 0)' "$base" 2>&1) || rc=$?
+  [ $rc != 0 ] || return 0
+  [ $rc = 3 ] || { Q+=("the log order check could not run ($(tail -n 2 <<<"$out" | tr '\n' ' ' | cut -c1-200)). See:  python3 tests/test_append_only.py"); return 0; }
+  ! git merge-base --is-ancestor origin/main HEAD 2>/dev/null || cmd="git diff origin/main -- <the file named>   then put main's rows first by hand and commit"
+  Q+=("log order: $(tail -n 3 <<<"$out" | tr '\n' ' ' | cut -c1-500)  Run:  $cmd")
+}
+q_review() {
+  [ -f scripts/agents.py ] && [ $NOREVIEW_SET = 0 ] || return 0      # --no-review-check is judged, and logged, once, below
+  local out
+  out=$(python3 scripts/agents.py ship-review "$BRANCH" 2>&1) || Q+=("$out   (bring main in BEFORE the review: bash scripts/merge_main.sh)")
+}
+q_stop() {
+  [ ${#Q[@]} -gt 0 ] || return 0
+  echo "FAST CHECKS FAILED: ${#Q[@]} failure(s); nothing was pushed:" >&2
+  local i=0 f; for f in "${Q[@]}"; do i=$((i + 1)); echo "  $i. $f" >&2; done
+  exit 1
+}
 prepare_dry() {  # --preflight: say what a real ship would rebuild, using each generator's own check (writes nothing)
   local stale=() before=() out p
   has_generators || return 0
@@ -205,6 +245,7 @@ prepare_dry() {  # --preflight: say what a real ship would rebuild, using each g
 if [ $PREP = 1 ]; then
   [ -z "$(git status --porcelain --untracked-files=no)" ] || die "uncommitted changes to tracked files. Commit them first: the generated pages are built from committed work (git status)."
   prepare
+  plain_head
   exit 0
 fi
 if [ $PREFLIGHT = 0 ]; then
@@ -232,11 +273,16 @@ if [ $RESUME = 1 ] && [ -n "$(state_get MSHA)" ] && [ "$(state_get PHASE)" = mer
   if git merge-base --is-ancestor "$HEAD0" refs/remotes/origin/main 2>/dev/null; then MERGED_RESUME=1
   else loud "the record says PR $(state_get PR) was merged ($(state_get MSHA)), but this folder's commit $HEAD0 is NOT in main: that record is of other work"; fi
 fi
-[ $MERGED_RESUME = 1 ] || ! skip_marked "$(git log -1 --format=%B "$HEAD0")" || die "the head commit $HEAD0 carries a skip-CI mark, so GitHub starts no run for it and the ship would wait for nothing. Add one more commit without the mark:  git commit --allow-empty -m \"run the checks\"  then ship again."
+# A real ship adds the plain commit itself, further down (plain_head); --resume and --preflight write nothing, so they refuse.
+[ $MERGED_RESUME = 1 ] || { [ $RESUME = 0 ] && [ $PREFLIGHT = 0 ]; } || ! skip_marked "$(git log -1 --format=%B "$HEAD0")" || die "the head commit $HEAD0 carries a skip-CI mark, so GitHub starts no run for it and the ship would wait for nothing. Add one more commit without the mark:  git commit --allow-empty -m \"run the checks\"  then ship again."
 if [ $PREFLIGHT = 0 ] && [ $MERGED_RESUME = 0 ] && [ -f scripts/agents.py ]; then
   python3 scripts/agents.py ship-acquire "$BRANCH" $$ || die "no turn in the ship queue (above). Nothing was run."
   LOCKED=1
 elif [ $PREFLIGHT = 0 ] && [ ! -f scripts/agents.py ]; then echo "ship: scripts/agents.py is not in this copy: NO ship lock and NO review check"; fi
+
+# The review record and the log order first: nothing has been written yet (the stale page is asked after the pages are rebuilt, below).
+Q=()
+if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$FETCH_WHY" ]; then q_review; q_log_order; q_stop; fi
 
 # Finished sessions that are already on main move to sessions/archive/ with this ship (22 Dec 2026: the bot that pushed this to main itself
 # would be refused by branch protection). Never this branch's own session, never main's; only a session whose copy on main says it is done.
@@ -259,8 +305,12 @@ if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$FETCH_WHY" ] && [ -d sessions
   fi
 fi
 
-if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; fi
-[ $PREFLIGHT = 0 ] || prepare_dry
+if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; plain_head; q_stale_page; q_stop; fi
+if [ $PREFLIGHT = 1 ]; then      # said at once, and counted with everything else at the end
+  q_stale_page; [ -n "$FETCH_WHY" ] || q_log_order
+  for q in "${Q[@]}"; do FAILS+=("$q"); echo "ship: PREFLIGHT FAIL: $q" >&2; done
+  prepare_dry
+fi
 
 [ -z "$FETCH_WHY" ] || soft "$FETCH_WHY"
 BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)
@@ -279,6 +329,7 @@ changed_checks() {
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs
+  git diff --quiet "$BASE" HEAD -- scripts/ci_reuse.py 2>/dev/null || out="$out scripts/ci_reuse.py"      # it decides whether main's run tests at all
   local old new
   yml_lines() { awk '/^(test|ci_setup):/{p=1;print;next} /^[^ \t#]/{p=0} p'; }
   old=$(git show "$BASE:.agent-team.yaml" 2>/dev/null | yml_lines); new=$( [ -f .agent-team.yaml ] && yml_lines < .agent-team.yaml )

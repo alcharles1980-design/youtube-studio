@@ -125,5 +125,27 @@ check('after a killed run (SIGKILL) the next one says it is half a merge, not "c
 check('also when git had not written MERGE_HEAD', r.returncode != 0 and 'interrupted' in r.stderr and 'commit them first' not in r.stderr, r.stderr)
 way_back(b, r); r = b.merge(); check('and after the printed commands the merge goes through', r.returncode == 0 and b.read('new.py') == 'n\n', r.stdout + r.stderr); b.done()
 
+# 30 Dec 2026 (P115): the generated pages are rebuilt, and a merge after a review says a new look is needed
+def review(b, commit):
+    b.put('.git/agents/report.md', 'x')
+    rec = {'feat/x': {'report': str(b.w / '.git/agents/report.md'), 'sha256': __import__('hashlib').sha256(b'x').hexdigest(), 'commit': commit}}
+    b.put('.git/agents/reviews.json', __import__('json').dumps(rec))
+def shipstub(b, body):
+    b.put('scripts/ship.sh', body); b.save('ship stub')
+
+b = Box(BASE); shipstub(b, 'echo "$@" >> .git/prepared\n'); b.put('code.py', 'a = 1\nmine = 1\n\n\n\n\n\n'); b.save('mine'); review(b, b.head())
+b.on_main(lambda: b.put('other.py', 'o = 1\n')); r = b.merge()
+check('the merge rebuilds the generated pages through ship.sh --prepare', r.returncode == 0 and b.read('.git/prepared') == '--prepare\n', r.stdout + r.stderr)
+check("main's own new code needs no new look, and it says so", 'no new look needed' in r.stdout and 'NEW LOOK IS NEEDED' not in r.stdout, r.stdout); b.done()
+b = Box({**BASE, 'code.py': 'a = 1\n\n\n\n\nz = 1\n'}); b.put('code.py', 'a = 2\n\n\n\n\nz = 1\n'); b.save('mine'); review(b, b.head())
+b.on_main(lambda: b.put('code.py', 'a = 1\n\n\n\n\nz = 2\n')); r = b.merge()
+check('main changed a reviewed file: it says a new look is needed and names it', r.returncode == 0 and 'A NEW LOOK IS NEEDED' in r.stdout and 'code.py' in r.stdout, r.stdout + r.stderr); b.done()
+b = small(); b.put('docs/reviews/r1.md', 'Verdict: PASS\n'); b.save('saved review'); r = b.merge()
+check('a review saved but not recorded: it warns', r.returncode == 0 and 'A NEW LOOK WILL BE NEEDED' in r.stdout, r.stdout + r.stderr); b.done()
+b = small(); r = b.merge(); check('no review yet: nothing is said about a new look', r.returncode == 0 and 'NEW LOOK' not in r.stdout, r.stdout + r.stderr); b.done()
+b = small(); shipstub(b, 'echo prepare broke >&2; exit 1\n'); head0 = b.head(); r = b.merge()
+check('pages that cannot be rebuilt are a loud failure with the command; main stays merged', r.returncode == 1 and 'NOT rebuilt' in r.stderr and 'ship.sh --prepare' in r.stderr
+      and 'prepare broke' in r.stderr and b.head() != head0, r.stdout + r.stderr); b.done()
+
 print(f'{len(fails)} failure(s)' if fails else 'all merge_main tests passed')
 sys.exit(1 if fails else 0)
