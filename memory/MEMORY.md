@@ -117,6 +117,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-30 · Several reviewed changes ready at once: join them on one branch and ship once _(ops/join-dec30, unknown)_
 - 2026-12-30 · A reused test result must be tied to the identical tree and to main's own copy of the reuse code _(ops/fewer-tests-dec30, unknown)_
 - 2026-12-30 · document.fonts.ready does not mean the fonts are loaded: a browser loads one only when a text first uses it _(ops/fonts-first, unknown)_
+- 2026-12-30 · To stop a false claim, store the truth beside it; do not guess honesty from words _(ops/skip-truth, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
