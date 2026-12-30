@@ -1,0 +1,12 @@
+# Proposed "says", script draft 8 (30 Dec 2026), from the scriptwriter: only the rows whose spoken words changed. NOT applied.
+# No new row asked for. c52 and the payoff line keep the period in c289 (a period row with no value): contract_check reads "2026" as the figure otherwise.
+says:
+  c52: ["The five biggest customers brought in about a quarter of all sales"]
+  c54: ["5 to 7 percent of sales in those nine months came from customers who were breaking its rules"]
+  c88: ["Google is promised at least about 121 billion by July 2033", "has been promised at least about 121 billion"]
+  c115: ["about 26 billion of it from seven of Anthropic's own suppliers and partners", "some of the new money came from companies that Anthropic pays"]
+  c241: ["The company said in November 2026 that its cash, its sales and its credit line together were enough for at least the next 12 months"]
+  c256: ["most of its computer bill did not go on serving the customers who pay", "most of that computing wasn't for serving customers"]
+  c284: ["Its prospectus showed a loss of 104 billion in the first nine months of 2026"]
+  c298: ["the computers typically have to be bought a year or more ahead"]
+  c289: ["In the first nine months of 2026, by our sum, most of its computer bill", "over the first nine months of 2026", "in the first nine months of 2026, roughly double the year before", "in the second quarter of 2026", "In 2026, those decisions turned into contracts. Sales were climbing every quarter", "So that's where a customer's dollar goes in 2026", "about a quarter of all sales in the first nine months of 2026", "For every dollar of sales in the first nine months of 2026, the biggest cost was computers"]
