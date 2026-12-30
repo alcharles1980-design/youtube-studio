@@ -1,0 +1,577 @@
+[
+ {
+  "p": 25,
+  "say": "You just accept the trade offs. But who could write cheques big enough?",
+  "idx": [
+   56
+  ],
+  "text": "You just accept the trade offs.\" But who could write cheques big enough?",
+  "sec": "Chapter 2: Under oath",
+  "para": 17,
+  "full_row": 25,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "You just accept the trade offs. But who could write cheques big enough?"
+   }
+  ]
+ },
+ {
+  "p": 28,
+  "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on.",
+  "idx": [
+   63
+  ],
+  "text": "\"Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.\"",
+  "sec": "Chapter 3: Who is at the door",
+  "para": 18,
+  "full_row": 28,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on."
+   }
+  ]
+ },
+ {
+  "p": 29,
+  "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money.",
+  "idx": [
+   64,
+   65,
+   66
+  ],
+  "text": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026. Amodei had named the downside, and the company had taken the money.",
+  "sec": "Chapter 3: Who is at the door",
+  "para": 19,
+  "full_row": 29,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
+   }
+  ]
+ },
+ {
+  "p": 38,
+  "say": "It's still a bet, though, because the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them.",
+  "idx": [
+   86,
+   87,
+   88
+  ],
+  "text": "It's still a bet, though, because the computers have to be bought a year or more ahead. \"If you're off by a couple years,\" he said in February 2026, \"that can be ruinous.\" If he orders too few, customers go without. If he orders too many, the bills arrive without them.",
+  "sec": "Chapter 4: The bet",
+  "para": 25,
+  "full_row": 38,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "It's still a bet, though, because the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "It's still a bet, though, because the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "It's still a bet, though, because the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "It's still a bet, though, because the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "It's still a bet, though, because the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "It's still a bet, though, because the computers have to be bought a year or more ahead. If you're off by a couple years, he said in February twenty twenty-six, that can be ruinous. If he orders too few, customers go without. If he orders too many, the bills arrive without them."
+   }
+  ]
+ },
+ {
+  "p": 46,
+  "say": "So at that pace, a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
+  "idx": [
+   107,
+   108
+  ],
+  "text": "So at that pace, a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
+  "sec": "Chapter 4: The bet",
+  "para": 30,
+  "full_row": 46,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So at that pace, a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing."
+   }
+  ]
+ },
+ {
+  "p": 57,
+  "say": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon.",
+  "idx": [
+   131,
+   132,
+   133
+  ],
+  "text": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon.",
+  "sec": "Chapter 5: Listing day",
+  "para": 37,
+  "full_row": 57,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon."
+   }
+  ]
+ },
+ {
+  "p": 60,
+  "say": "Hegseth praised Claude and then gave him three days to accept all lawful uses of it. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
+  "idx": [
+   139,
+   140,
+   141
+  ],
+  "text": "Hegseth praised Claude and then gave him three days to accept \"all lawful uses\" of it. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 38,
+  "full_row": 60,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Hegseth praised Claude and then gave him three days to accept all lawful uses of it. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Hegseth praised Claude and then gave him three days to accept all lawful uses of it. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Hegseth praised Claude and then gave him three days to accept all lawful uses of it. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Hegseth praised Claude and then gave him three days to accept all lawful uses of it. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Hegseth praised Claude and then gave him three days to accept all lawful uses of it. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Hegseth praised Claude and then gave him three days to accept all lawful uses of it. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later."
+   }
+  ]
+ },
+ {
+  "p": 64,
+  "say": "Back in the week of that meeting, Amodei had told the American network CBS that the impact of this designation is fairly small. Sales were four point seven billion dollars that quarter and eleven point six billion the next.",
+  "idx": [
+   149,
+   150
+  ],
+  "text": "Back in the week of that meeting, Amodei had told the American network CBS that the \"impact of this designation is fairly small\". Sales were 4.7 billion dollars that quarter and 11.6 billion the next.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 40,
+  "full_row": 64,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Back in the week of that meeting, Amodei had told the American network CBS that the impact of this designation is fairly small. Sales were four point seven billion dollars that quarter and eleven point six billion the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Back in the week of that meeting, Amodei had told the American network CBS that the impact of this designation is fairly small. Sales were four point seven billion dollars that quarter and eleven point six billion the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Back in the week of that meeting, Amodei had told the American network CBS that the impact of this designation is fairly small. Sales were four point seven billion dollars that quarter and eleven point six billion the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Back in the week of that meeting, Amodei had told the American network CBS that the impact of this designation is fairly small. Sales were four point seven billion dollars that quarter and eleven point six billion the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Back in the week of that meeting, Amodei had told the American network CBS that the impact of this designation is fairly small. Sales were four point seven billion dollars that quarter and eleven point six billion the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Back in the week of that meeting, Amodei had told the American network CBS that the impact of this designation is fairly small. Sales were four point seven billion dollars that quarter and eleven point six billion the next."
+   }
+  ]
+ },
+ {
+  "p": 66,
+  "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules.",
+  "idx": [
+   152,
+   153,
+   154
+  ],
+  "text": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, 5 to 7 percent of sales came from customers who were breaking its rules.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 41,
+  "full_row": 66,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers bring in about a quarter of all sales. Many of the top ones can cut back whenever they like, and some can stop. By the company's own estimate, five to seven percent of sales came from customers who were breaking its rules."
+   }
+  ]
+ },
+ {
+  "p": 68,
+  "say": "Anthropic disputes the claims, and they remain unproven.",
+  "idx": [
+   158
+  ],
+  "text": "Anthropic disputes the claims, and they remain unproven.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 42,
+  "full_row": 68,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Anthropic disputes the claims, and they remain unproven."
+   }
+  ]
+ },
+ {
+  "p": 73,
+  "say": "Amodei had half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion.",
+  "idx": [
+   168,
+   169,
+   170
+  ],
+  "text": "Amodei had half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\". It was reported to be 300 million dollars then. Google has put in far more since, and has been promised at least about 121 billion.",
+  "sec": "Payoff",
+  "para": 46,
+  "full_row": 73,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion."
+   }
+  ]
+ }
+]

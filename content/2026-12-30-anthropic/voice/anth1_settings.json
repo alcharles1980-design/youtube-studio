@@ -1,0 +1,123 @@
+{
+ "note": "Voice settings per category, copied from the SpaceX settings Albert accepted (v5-v7); paragraph categories are this video's. Raw takes joined, one gain.",
+ "categories": {
+  "warm": {
+   "A": [
+    0.6,
+    0.36
+   ],
+   "B": [
+    0.82,
+    0.3
+   ],
+   "level": 0.0
+  },
+  "curious": {
+   "A": [
+    0.7,
+    0.38
+   ],
+   "B": [
+    0.9,
+    0.3
+   ],
+   "level": 1.5
+  },
+  "grave": {
+   "A": [
+    0.45,
+    0.4
+   ],
+   "B": [
+    0.35,
+    0.3
+   ],
+   "level": -2.0
+  },
+  "energy": {
+   "A": [
+    0.75,
+    0.33
+   ],
+   "B": [
+    1.02,
+    0.28
+   ],
+   "level": 2.2
+  },
+  "brisk": {
+   "A": [
+    0.55,
+    0.45
+   ],
+   "B": [
+    0.65,
+    0.38
+   ],
+   "level": 0.3
+  }
+ },
+ "paragraphs": {
+  "0": "energy",
+  "1": "grave",
+  "2": "curious",
+  "3": "curious",
+  "4": "grave",
+  "5": "warm",
+  "6": "warm",
+  "7": "grave",
+  "8": "brisk",
+  "9": "energy",
+  "10": "curious",
+  "11": "brisk",
+  "12": "curious",
+  "13": "grave",
+  "14": "warm",
+  "15": "warm",
+  "16": "grave",
+  "17": "curious",
+  "18": "grave",
+  "19": "grave",
+  "20": "energy",
+  "21": "curious",
+  "22": "brisk",
+  "23": "warm",
+  "24": "warm",
+  "25": "grave",
+  "26": "energy",
+  "27": "warm",
+  "28": "brisk",
+  "29": "brisk",
+  "30": "curious",
+  "31": "curious",
+  "32": "energy",
+  "33": "warm",
+  "34": "grave",
+  "35": "warm",
+  "36": "warm",
+  "37": "curious",
+  "38": "energy",
+  "39": "grave",
+  "40": "brisk",
+  "41": "brisk",
+  "42": "grave",
+  "43": "grave",
+  "44": "brisk",
+  "45": "curious",
+  "46": "warm",
+  "47": "warm",
+  "48": "warm",
+  "49": "curious",
+  "50": "warm",
+  "51": "curious"
+ },
+ "chain": "raw",
+ "chain_note": "Albert, 28 Dec 2026 01:04 ET: 'Much better i prefer 5 voice A raw take.mp3'. Raw = the engine's takes joined, one constant gain. Left out on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level.",
+ "next_steps": [
+  "Name anth1 (never v5/v6/v7: SpaceX job prefixes). V=content/2026-12-30-anthropic. The guard refuses every voice job while gate 4 has open boxes.",
+  "Wording changed: prep_lines.py, put the same words into anth1_direction.json, then directed.py prepare $V --version A --name anth1 --takes 6 --jobs 8 --quotes.",
+  "1) launch_job.py spxanthnames $V/voice/names_test_anth.json --timeout 300 --round-jobs 1 --go (about $0.02); hear its words.json and a medium.en pass; fix names in pronounce.json.",
+  "2) directed.py launch $V --version A --name anth1 --first-only --go; fetch --first-only --into DIR; assemble --takes-dir DIR --first-chapter.",
+  "3) directed.py launch $V --version A --name anth1 --go (480 takes, about $0.90, worst $1.33), then fetch, assemble, scrap_check, hook_mix, push_voice.py, listen-back (handoff 14)."
+ ]
+}

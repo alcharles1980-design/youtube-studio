@@ -1,0 +1,1701 @@
+{
+ "paragraphs": [
+  {
+   "p": 0,
+   "section": "Hook",
+   "tone": "cold open, a number that lands",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.",
+     "tone": "land the figure",
+     "pace": 0.98,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 1,
+     "text": "That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.",
+     "tone": "the turn: not profit",
+     "pace": 1.0,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "section": "Hook",
+   "tone": "the other side of the number",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI.",
+     "tone": "weigh the figure",
+     "pace": 0.95,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "section": "Hook",
+   "tone": "the question of the film",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So when money goes into Anthropic, who ends up with it?",
+     "tone": "real question",
+     "pace": 0.95,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "section": "Hook",
+   "tone": "two awkward facts, lean in",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Following the money turns up two awkward facts.",
+     "tone": "quietly, a promise to the listener",
+     "pace": 0.98,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 1,
+     "text": "In the first nine months of 2026, most of its computer bill did not go on serving the customers who pay.",
+     "tone": "plain",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
+     "tone": "plain, then stop",
+     "pace": 0.96,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "section": "Hook",
+   "tone": "a story: his own nightmare",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.",
+     "tone": "storytelling",
+     "pace": 0.98,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only 800 billion.",
+     "tone": "suppose, walk through it",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "\"There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation",
+     "pace": 0.93,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "section": "Hook",
+   "tone": "and yet",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "That was why he wouldn't buy that much.",
+     "tone": "release",
+     "pace": 1.02,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "But in the same interview he said, \"We're buying a lot.",
+     "tone": "set up the quote",
+     "pace": 1.0,
+     "pause_after_s": 0.2
+    },
+    {
+     "s": 2,
+     "text": "We're buying a hell of a lot.\"",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation, with a little lift",
+     "pace": 0.96,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "section": "Chapter 1: What the dollar buys",
+   "tone": "storytelling: picture a shop",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Picture Anthropic as a shop.",
+     "tone": "invite",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "Customers come in at the front door, paying by use or by subscription, and investors come in at the side.",
+     "tone": "easy",
+     "pace": 1.02,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "At the back door are the people it has to pay.",
+     "tone": "easy",
+     "pace": 1.02,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 3,
+     "text": "Inside, there's a till for the cash and a long receipt for everything it has promised.",
+     "tone": "a little wry",
+     "pace": 1.0,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 7,
+   "section": "Chapter 1: What the dollar buys",
+   "tone": "a loss, stated evenly",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "This shop lost 8.1 billion dollars running the business in 2025, more than everything it sold.",
+     "tone": "plain figure",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That included 1.5 billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books.",
+     "tone": "even, no judgement",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "The company disputes any wrongdoing.",
+     "tone": "neutral",
+     "pace": 1.02,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 3,
+     "text": "For the next year, Amodei gave a condition, not a promise.",
+     "tone": "set up the quote",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 4,
+     "text": "\"We could be profitable in 2026 if the revenue grows fast enough.\"",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation",
+     "pace": 0.93,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 8,
+   "section": "Chapter 1: What the dollar buys",
+   "tone": "the quarters",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Revenue just means sales, and they did grow fast.",
+     "tone": "brighter",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 1,
+     "text": "Day-to-day running even made a profit in the second quarter of 2026.",
+     "tone": "up",
+     "pace": 1.02,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 2,
+     "text": "The next quarter, it slipped back into a loss, for two main reasons.",
+     "tone": "then down",
+     "pace": 0.96,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 3,
+     "text": "About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity.",
+     "tone": "two reasons, clear",
+     "pace": 1.0,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 9,
+   "section": "Chapter 1: What the dollar buys",
+   "tone": "splitting the dollar",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Let's split up that 17 billion.",
+     "tone": "let us do it",
+     "pace": 1.02,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "For every dollar Anthropic sold that quarter, by our sum, it had costs of about 103 cents.",
+     "tone": "the sum",
+     "pace": 0.96,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Computers took 58 of them, more than everything else put together.",
+     "tone": "the big one",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Selling took about 14, including fees to partners, staff about 10, and everything else about 21.",
+     "tone": "list, quick",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 4,
+     "text": "Not all of that was cash, though.",
+     "tone": "aside",
+     "pace": 1.0,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 10,
+   "section": "Chapter 1: What the dollar buys",
+   "tone": "you might think",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "You might think those computers are busy answering customers.",
+     "tone": "tease",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "But over the first nine months of 2026, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay.",
+     "tone": "the reveal",
+     "pace": 0.94,
+     "pause_after_s": 0.8
+    },
+    {
+     "s": 2,
+     "text": "Most of the rest went on building models, on research and on the company's own use.",
+     "tone": "plain",
+     "pace": 1.0,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 11,
+   "section": "Chapter 1: What the dollar buys",
+   "tone": "who got it",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online.",
+     "tone": "clear explainer",
+     "pace": 1.04,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "The letter doesn't name them.",
+     "tone": "dry, short",
+     "pace": 0.95,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 12,
+   "section": "Chapter 1: What the dollar buys",
+   "tone": "so who was paying",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The customer pays for today's Claude, then, while most of the computers are busy with something else.",
+     "tone": "sum up",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "But in the whole of 2023, Anthropic sold only 41 million dollars of AI.",
+     "tone": "a small number, let it sit",
+     "pace": 0.95,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 2,
+     "text": "So who was paying then?",
+     "tone": "real question",
+     "pace": 0.95,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 13,
+   "section": "Chapter 2: Under oath",
+   "tone": "under oath: a scene",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "One of its backers came up in the US Senate.",
+     "tone": "new scene, set it",
+     "pace": 0.96,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "Amodei was under oath, on 25 July 2023, when a senator asked him about Google.",
+     "tone": "storytelling",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"They don't control any board seats,\" he said, \"but yes, Google is an investor in Anthropic.\"",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation",
+     "pace": 0.94,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 14,
+   "section": "Chapter 2: Under oath",
+   "tone": "the string on the money",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Senator Josh Hawley said the press had put that investment at 300 million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right.",
+     "tone": "explain",
+     "pace": 1.02,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Then he told them something else.",
+     "tone": "tease",
+     "pace": 0.96,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "\"This investment came with a commitment to spend on the cloud.\" Google rents out cloud computers.",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 3,
+     "text": "So its money came in at the side door with a string tied to it, leading to the back.",
+     "tone": "the image, slowly",
+     "pace": 0.94,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 15,
+   "section": "Chapter 2: Under oath",
+   "tone": "back to the start: the story of the founder",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Why did he need money like that?",
+     "tone": "real question",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.",
+     "tone": "storytelling",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "They were betting, he explained in March 2022, on making AI much bigger, and safe.",
+     "tone": "explain",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "\"It would be great to have an organization like top to bottom was just focused on this bet.\" But bigger AI needs more computers, which cost money.",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation, then turn to the cost",
+     "pace": 0.95,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 16,
+   "section": "Chapter 2: Under oath",
+   "tone": "the big cheque and what followed",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "One big cheque, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX.",
+     "tone": "storytelling",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "He was later convicted of fraud and sentenced to 25 years in prison.",
+     "tone": "flat fact, no drama",
+     "pace": 0.95,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 2,
+     "text": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
+     "tone": "plain",
+     "pace": 1.0,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 17,
+   "section": "Chapter 2: Under oath",
+   "tone": "the choice",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Two weeks after the Senate hearing, in August 2023, an interview with him came out on the Dwarkesh Podcast.",
+     "tone": "scene",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "If staying in front cost too much, Amodei said, one choice was to stop trying.",
+     "tone": "set up",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "He leaned towards the other, \"you just find a way.",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation",
+     "pace": 0.96,
+     "pause_after_s": 0.2
+    },
+    {
+     "s": 3,
+     "text": "You just accept the trade offs.\" But who could write cheques big enough?",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation; then a real question",
+     "pace": 0.95,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 18,
+   "section": "Chapter 3: Who is at the door",
+   "tone": "the harder money",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Amazon could, and it started investing that same year.",
+     "tone": "brisk turn",
+     "pace": 1.04,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Other money was harder to accept.",
+     "tone": "lower",
+     "pace": 0.96,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "Amodei wrote to his staff in July 2025 about taking it from the Middle East.",
+     "tone": "storytelling",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 3,
+     "text": "WIRED magazine got hold of the note, which we haven't seen in full.",
+     "tone": "honest aside",
+     "pace": 1.02,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 4,
+     "text": "By its account, he granted that this would probably enrich \"dictators\", his own word.",
+     "tone": "careful",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "\"This is a real downside and I'm not thrilled about it,\" he wrote.",
+     "tone": "the quote: said as written words by the same narrator, a touch slower, no imitation",
+     "pace": 0.94,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 6,
+     "text": "\"Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.\"",
+     "tone": "the quote: said as written words by the same narrator, a touch slower, no imitation",
+     "pace": 0.93,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 19,
+   "section": "Chapter 3: Who is at the door",
+   "tone": "what happened next",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors.",
+     "tone": "plain fact",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026.",
+     "tone": "plain",
+     "pace": 1.02,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "Amodei had named the downside, and the company had taken the money.",
+     "tone": "quiet close of the thought",
+     "pace": 0.93,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 20,
+   "section": "Chapter 3: Who is at the door",
+   "tone": "follow Amazon round the shop",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Let's follow Amazon round the shop.",
+     "tone": "come on, follow",
+     "pace": 1.02,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "At the side door, it had put in 18 billion dollars by September 2026.",
+     "tone": "clear",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
+     "tone": "explain",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 3,
+     "text": "So do Google and Microsoft.",
+     "tone": "short aside",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 4,
+     "text": "And at the back door, Anthropic has promised to spend at least 110 billion dollars with it over ten years.",
+     "tone": "the back door, weigh it",
+     "pace": 0.96,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "That's about six times what Amazon put in, although Amazon has to supply the computing.",
+     "tone": "the sting",
+     "pace": 0.98,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 21,
+   "section": "Chapter 3: Who is at the door",
+   "tone": "the value on paper",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Amazon's own books valued that investment at about 239 billion on 30 September 2026.",
+     "tone": "wonder at it",
+     "pace": 0.96,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That's roughly 13 times what it paid, although it's an estimate on paper, not cash.",
+     "tone": "then the caution",
+     "pace": 1.0,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 22,
+   "section": "Chapter 3: Who is at the door",
+   "tone": "our sum on the stores",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Anthropic doesn't publish the stores' fee, so we set the rise in its fees to partners against the sales that went through those stores.",
+     "tone": "explain our method",
+     "pace": 1.04,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "By our sum, they kept about a third of each dollar sold there in the first nine months of 2026, roughly double the year before.",
+     "tone": "the finding",
+     "pace": 0.96,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 2,
+     "text": "The total may include other partners, so the clouds' own share could be lower.",
+     "tone": "careful caveat",
+     "pace": 1.02,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 23,
+   "section": "Chapter 3: Who is at the door",
+   "tone": "same faces at every door",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So the same faces are at every door.",
+     "tone": "the point",
+     "pace": 0.96,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "Anthropic says so itself in its prospectus, the document a company publishes before selling its shares.",
+     "tone": "explain",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "It writes that Amazon, Google and Microsoft \"simultaneously serve as our investors, customers, distribution partners, and competitors\".",
+     "tone": "quoting the document evenly",
+     "pace": 0.97,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 3,
+     "text": "The ones who bring money in are also waiting to be paid.",
+     "tone": "turn",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "How much have they been promised?",
+     "tone": "real question",
+     "pace": 0.95,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 24,
+   "section": "Chapter 4: The bet",
+   "tone": "the careful one, in his telling",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "To hear Amodei tell it, he's the careful one.",
+     "tone": "a little wry",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "On stage at the DealBook Summit in December 2025, he said some players in AI \"pull the risk dial too far\".",
+     "tone": "scene, then the phrase",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "About himself he said, \"I try to plan in a conservative way, so I plan for the lower side of it.\"",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation",
+     "pace": 0.95,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 25,
+   "section": "Chapter 4: The bet",
+   "tone": "the bet",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "It's still a bet, though, because the computers have to be bought a year or more ahead.",
+     "tone": "still a bet",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"If you're off by a couple years,\" he said in February 2026, \"that can be ruinous.\" If he orders too few, customers go without.",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation; then explain",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "If he orders too many, the bills arrive without them.",
+     "tone": "the other side",
+     "pace": 0.97,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 26,
+   "section": "Chapter 4: The bet",
+   "tone": "the story speeds up",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The choice became real in 2026.",
+     "tone": "here it comes",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Sales were climbing every quarter, and Anthropic couldn't meet the demand.",
+     "tone": "pace up",
+     "pace": 1.05,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "\"We have to decide how much compute to buy,\" Amodei had said, and by the company's own accounts, he and his sister Daniela are the two who decide where its money goes.",
+     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation; then plain",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 3,
+     "text": "Anthropic signed.",
+     "tone": "two words, let them land",
+     "pace": 0.9,
+     "pause_after_s": 0.7
+    },
+    {
+     "s": 4,
+     "text": "Its leases that hadn't started yet came to about 50 billion dollars at the end of 2025.",
+     "tone": "before",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 5,
+     "text": "Nine months later, they came to about 451 billion, about half of the 900 billion on the receipt.",
+     "tone": "after, the jump",
+     "pace": 0.94,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 27,
+   "section": "Chapter 4: The bet",
+   "tone": "the founders letter",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "All seven founders signed a letter inside the prospectus, dated 18 November 2026.",
+     "tone": "scene",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Some investments, they wrote, \"may seem irresponsibly large at first glance\".",
+     "tone": "the quote: said as written words by the same narrator, a touch slower, no imitation",
+     "pace": 0.95,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Their aim was to be \"bold but sane\".",
+     "tone": "the phrase, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 28,
+   "section": "Chapter 4: The bet",
+   "tone": "reading the receipt",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So let's read the receipt.",
+     "tone": "invite",
+     "pace": 0.98,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Google is promised at least about 121 billion.",
+     "tone": "item",
+     "pace": 1.02,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "Broadcom gets rent on equipment, and has even agreed to lend Anthropic money to pay that rent.",
+     "tone": "item, a little odd",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 3,
+     "text": "SpaceX, the rocket company, gets paid for computing too.",
+     "tone": "item",
+     "pace": 1.02,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 4,
+     "text": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
+     "tone": "the critic, fairly, not as our verdict",
+     "pace": 0.97,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 29,
+   "section": "Chapter 4: The bet",
+   "tone": "when it falls due",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "About half of the 900 billion isn't expected to be spent until after 2030, and about a fifth can still be ended or depends on conditions.",
+     "tone": "clear",
+     "pace": 1.0,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 30,
+   "section": "Chapter 4: The bet",
+   "tone": "do the sum together",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The first bills are close, with about 71 billion dollars due in the 12 months from 30 September 2026.",
+     "tone": "close bills",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "Suppose Anthropic sells the 17 billion we started with every quarter for a year.",
+     "tone": "suppose",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "By our sum, that makes about 68 billion.",
+     "tone": "the sum",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "So at that pace, a whole year of sales is already promised before anyone's salary is paid.",
+     "tone": "the point, slow",
+     "pace": 0.93,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 4,
+     "text": "It's a pace, not a forecast, and sales have been growing.",
+     "tone": "caveat",
+     "pace": 1.02,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 31,
+   "section": "Chapter 4: The bet",
+   "tone": "where does the rest come from",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The company says its cash, its sales and its credit line together are enough for at least the next 12 months.",
+     "tone": "their case, fairly",
+     "pace": 1.02,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "But part of that is sales it hasn't made yet, which is the same bet again.",
+     "tone": "but",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "If customers can't cover it alone, where does the rest come from?",
+     "tone": "real question",
+     "pace": 0.94,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 32,
+   "section": "Chapter 5: Listing day",
+   "tone": "listing day",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "It comes from the side door.",
+     "tone": "answer",
+     "pace": 0.96,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Anthropic opened it to everyone in November 2026, and the sale raised about 119.5 billion dollars, about 26 billion of it from seven of its own suppliers and partners.",
+     "tone": "big figures, clear",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Its prospectus showed a loss of 104 billion in nine months, but about nine tenths of that was only a change in value on paper.",
+     "tone": "loss, then the catch",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Investors such as Amazon held notes that could be turned into shares.",
+     "tone": "explain simply",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 4,
+     "text": "As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss.",
+     "tone": "explain simply",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 5,
+     "text": "Its day-to-day business brought in 6.6 billion dollars of real cash.",
+     "tone": "the relief",
+     "pace": 0.97,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 33,
+   "section": "Chapter 5: Listing day",
+   "tone": "why sell shares",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Amodei had told Jamie Dimon, the head of JPMorgan, why Anthropic was selling shares, six days before trading began.",
+     "tone": "scene",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The biggest reason \"goes back to these compute bets\", the news site Dealroom reported.",
+     "tone": "reported, evenly",
+     "pace": 0.98,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 34,
+   "section": "Chapter 5: Listing day",
+   "tone": "the founders sales: plain facts, no accusation",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Not all the money from share sales goes to the company, though.",
+     "tone": "turn",
+     "pace": 0.98,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Three times, founders have sold shares of their own.",
+     "tone": "count",
+     "pace": 0.96,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold.",
+     "tone": "fact",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 3,
+     "text": "It paid each of them over a million dollars more than their shares' fair value.",
+     "tone": "fact",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 4,
+     "text": "They sold again in April 2026, to outside buyers.",
+     "tone": "fact",
+     "pace": 1.02,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 5,
+     "text": "How much each sold those two times isn't given.",
+     "tone": "honest gap",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 6,
+     "text": "Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.",
+     "tone": "then the sum, level",
+     "pace": 0.96,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 35,
+   "section": "Chapter 5: Listing day",
+   "tone": "the pledge",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Amodei had written in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\" The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
+     "tone": "the quote: said as written words by the same narrator, a touch slower, no imitation; then plainly: they can take it back",
+     "pace": 0.97,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 36,
+   "section": "Chapter 5: Listing day",
+   "tone": "the till",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Even before the listing, at the end of September 2026, the company had about 132 billion dollars on hand.",
+     "tone": "figure",
+     "pace": 0.98,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "That's nearly as much as its investors had paid in, although some of it came from customers and loans.",
+     "tone": "compare",
+     "pace": 1.02,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "So on our reading, much of the investors' money was still in the till.",
+     "tone": "our reading",
+     "pace": 0.97,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 37,
+   "section": "Chapter 5: Listing day",
+   "tone": "who decides",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The new owners don't get the last word on spending it.",
+     "tone": "turn",
+     "pace": 0.98,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "One special share, held by the founders, carries just over half the votes on most matters.",
+     "tone": "explain",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon.",
+     "tone": "explain",
+     "pace": 1.02,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 3,
+     "text": "So they gain only if the share price rises, and in our view that rests on the customers.",
+     "tone": "our view",
+     "pace": 0.98,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 4,
+     "text": "What happens if they leave?",
+     "tone": "real question",
+     "pace": 0.93,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 38,
+   "section": "Chapter 6: What if the customers leave?",
+   "tone": "the showdown, told as a story",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "One very powerful user, the US military, has already ordered Claude out.",
+     "tone": "open the scene",
+     "pace": 0.96,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 1,
+     "text": "It had been using it since 2024, through its contractors.",
+     "tone": "background",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.",
+     "tone": "storytelling",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 3,
+     "text": "Hegseth praised Claude and then gave him three days to accept \"all lawful uses\" of it.",
+     "tone": "the demand",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 4,
+     "text": "Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons.",
+     "tone": "the two limits, clear",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 5,
+     "text": "His answer came two days later.",
+     "tone": "hold it",
+     "pace": 0.95,
+     "pause_after_s": 0.5
+    },
+    {
+     "s": 6,
+     "text": "\"We cannot in good conscience accede to their request.\"",
+     "tone": "the quote: said as written words by the same narrator, a touch slower, no imitation; quiet and firm",
+     "pace": 0.9,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 39,
+   "section": "Chapter 6: What if the customers leave?",
+   "tone": "the governments side, fairly",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The government had its reasons too.",
+     "tone": "fair",
+     "pace": 0.98,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "A dispute over those limits, as a court later put it, had left the department unsure \"whether Claude would perform as needed and intended\".",
+     "tone": "the courts words, even",
+     "pace": 0.98,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "It named Anthropic a supply-chain risk, and in March 2026 it ordered Claude off its systems within 180 days.",
+     "tone": "fact",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 3,
+     "text": "Anthropic went to court under two different laws.",
+     "tone": "brisk",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 4,
+     "text": "A California court ruled largely in its favour.",
+     "tone": "one court",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 5,
+     "text": "In Washington, an appeals court ruled 2 to 1 against it, and Anthropic has asked it to hear the case again.",
+     "tone": "the other",
+     "pace": 0.98,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 40,
+   "section": "Chapter 6: What if the customers leave?",
+   "tone": "did it hurt",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Back in the week of that meeting, Amodei had told the American network CBS that the \"impact of this designation is fairly small\".",
+     "tone": "his claim, evenly",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Sales were 4.7 billion dollars that quarter and 11.6 billion the next.",
+     "tone": "the numbers",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Yet the company's prospectus still warned in November 2026 that it \"may experience material revenue losses\".",
+     "tone": "yet",
+     "pace": 0.96,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 41,
+   "section": "Chapter 6: What if the customers leave?",
+   "tone": "who can walk",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The five biggest customers bring in about a quarter of all sales.",
+     "tone": "fact",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Many of the top ones can cut back whenever they like, and some can stop.",
+     "tone": "fact",
+     "pace": 1.02,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "By the company's own estimate, 5 to 7 percent of sales came from customers who were breaking its rules.",
+     "tone": "estimate",
+     "pace": 0.98,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 42,
+   "section": "Chapter 6: What if the customers leave?",
+   "tone": "what could drive them away",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Claude itself could drive them away.",
+     "tone": "quiet warning",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The prospectus says its models have misbehaved in the past, including by \"taking harmful actions that no user or third party directed\".",
+     "tone": "the documents words, even",
+     "pace": 0.98,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "There are lawsuits too, from music publishers, Reddit, four US states and some of its own subscribers.",
+     "tone": "list",
+     "pace": 1.04,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 3,
+     "text": "Anthropic disputes the claims, and they remain unproven.",
+     "tone": "fair",
+     "pace": 1.0,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 43,
+   "section": "Chapter 6: What if the customers leave?",
+   "tone": "who is left with the bill",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The critic Matt Scherer looks at who is left with the bill.",
+     "tone": "set up",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Before the listing, he wrote that if Anthropic went public, \"workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due\".",
+     "tone": "the quote: said as written words by the same narrator, a touch slower, no imitation",
+     "pace": 0.95,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 44,
+   "section": "Chapter 6: What if the customers leave?",
+   "tone": "an analyst",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Anthropic had told the regulator that, up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer.",
+     "tone": "careful",
+     "pace": 1.02,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
+     "tone": "his words, lightly",
+     "pace": 1.0,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 45,
+   "section": "Chapter 6: What if the customers leave?",
+   "tone": "worth nothing",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI.",
+     "tone": "suppose",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Anthropic, he said, would be \"worth nothing\".",
+     "tone": "let it land",
+     "pace": 0.94,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 2,
+     "text": "But \"for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models\".",
+     "tone": "the quote: said as written words by the same narrator, a touch slower, no imitation",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 3,
+     "text": "On his view, the shop could close and those two would serve somebody else.",
+     "tone": "plainly",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 4,
+     "text": "So who does end up with the money?",
+     "tone": "the question again",
+     "pace": 0.93,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 46,
+   "section": "Payoff",
+   "tone": "payoff: back to the Senate",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Amodei had half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\".",
+     "tone": "remembering; then his words",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "It was reported to be 300 million dollars then.",
+     "tone": "then",
+     "pace": 1.0,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 2,
+     "text": "Google has put in far more since, and has been promised at least about 121 billion.",
+     "tone": "now",
+     "pace": 0.98,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 47,
+   "section": "Payoff",
+   "tone": "our reading",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Here is our reading.",
+     "tone": "our own voice, settle",
+     "pace": 0.93,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "Whoever puts the money in, most of it is on its way to the companies that own the computers.",
+     "tone": "the answer, slowly",
+     "pace": 0.92,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 48,
+   "section": "Payoff",
+   "tone": "why",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "For every dollar of sales, the biggest cost is computers, and most of that computing isn't for serving customers.",
+     "tone": "explain",
+     "pace": 1.0,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised.",
+     "tone": "the key sum",
+     "pace": 0.96,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 2,
+     "text": "And some of the new shareholders' money went to founders, for shares they sold.",
+     "tone": "level",
+     "pace": 0.98,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 49,
+   "section": "Payoff",
+   "tone": "what nobody knows",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets.",
+     "tone": "open question",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Anthropic doesn't say.",
+     "tone": "short, flat",
+     "pace": 0.93,
+     "pause_after_s": 0.9
+    }
+   ]
+  },
+  {
+   "p": 50,
+   "section": "Close",
+   "tone": "what to watch",
+   "pace": "medium",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "By the end of March 2027, the fixed periods of its SpaceX deals will be over, and either side can then walk away on 90 days' notice.",
+     "tone": "date, clear",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "Anthropic's first full-year results are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
+     "tone": "look ahead",
+     "pace": 1.0,
+     "pause_after_s": 0.7
+    }
+   ]
+  },
+  {
+   "p": 51,
+   "section": "Close",
+   "tone": "close",
+   "pace": "slow",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "This video is for education only, not investment advice.",
+     "tone": "plain",
+     "pace": 1.02,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "In that Senate room in 2023, the string on Google's money led to the back door, and it still does.",
+     "tone": "the image returns",
+     "pace": 0.93,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 2,
+     "text": "If you'd been the senator, what would you have asked Amodei next?",
+     "tone": "a real question to the listener, warm",
+     "pace": 0.95,
+     "pause_after_s": 0.8
+    }
+   ]
+  }
+ ]
+}

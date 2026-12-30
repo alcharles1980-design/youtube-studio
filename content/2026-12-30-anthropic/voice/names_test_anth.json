@@ -1,0 +1,213 @@
+[
+ {
+  "p": 0,
+  "idx": [
+   6
+  ],
+  "full_row": 3,
+  "say": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "text": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "sec": "Hook",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
+    "seed": 2000
+   }
+  ]
+ },
+ {
+  "p": 1,
+  "idx": [
+   6
+  ],
+  "full_row": 3,
+  "say": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "text": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "sec": "Hook",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And its chief executive, Dario Ah-mo-day, has sold shares of his own three times.",
+    "seed": 2001
+   }
+  ]
+ },
+ {
+  "p": 2,
+  "idx": [
+   47
+  ],
+  "full_row": 21,
+  "say": "He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela.",
+  "text": "He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.",
+  "sec": "Chapter 2: Under oath",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela.",
+    "seed": 2002
+   }
+  ]
+ },
+ {
+  "p": 3,
+  "idx": [
+   64,
+   65
+  ],
+  "full_row": 29,
+  "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six.",
+  "text": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026.",
+  "sec": "Chapter 3: Who is at the door",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six.",
+    "seed": 2003
+   }
+  ]
+ },
+ {
+  "p": 4,
+  "idx": [
+   102
+  ],
+  "full_row": 43,
+  "say": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
+  "text": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
+  "sec": "Chapter 4: The bet",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
+    "seed": 2004
+   }
+  ]
+ },
+ {
+  "p": 5,
+  "idx": [
+   138
+  ],
+  "full_row": 59,
+  "say": "Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
+  "text": "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
+    "seed": 2005
+   }
+  ]
+ },
+ {
+  "p": 6,
+  "idx": [
+   118,
+   119
+  ],
+  "full_row": 51,
+  "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported.",
+  "text": "Amodei had told Jamie Dimon, the head of JPMorgan, why Anthropic was selling shares, six days before trading began. The biggest reason \"goes back to these compute bets\", the news site Dealroom reported.",
+  "sec": "Chapter 5: Listing day",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported.",
+    "seed": 2006
+   }
+  ]
+ },
+ {
+  "p": 7,
+  "idx": [
+   162
+  ],
+  "full_row": 70,
+  "say": "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
+  "text": "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
+  "sec": "Chapter 6: What if the customers leave?",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
+    "seed": 2007
+   }
+  ]
+ },
+ {
+  "p": 8,
+  "idx": [
+   50
+  ],
+  "full_row": 23,
+  "say": "One big cheque, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX.",
+  "text": "One big cheque, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX.",
+  "sec": "Chapter 2: Under oath",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One big cheque, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX.",
+    "seed": 2008
+   }
+  ]
+ },
+ {
+  "p": 9,
+  "idx": [
+   163
+  ],
+  "full_row": 71,
+  "say": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI.",
+  "text": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI.",
+    "seed": 2009
+   }
+  ]
+ },
+ {
+  "p": 10,
+  "idx": [
+   7
+  ],
+  "full_row": 4,
+  "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six.",
+  "text": "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.",
+  "sec": "Hook",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six.",
+    "seed": 2010
+   }
+  ]
+ }
+]

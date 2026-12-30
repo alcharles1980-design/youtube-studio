@@ -1,0 +1,577 @@
+[
+ {
+  "p": 18,
+  "say": "One of its backers came up in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic.",
+  "idx": [
+   39,
+   40,
+   41
+  ],
+  "text": "One of its backers came up in the US Senate. Amodei was under oath, on 25 July 2023, when a senator asked him about Google. \"They don't control any board seats,\" he said, \"but yes, Google is an investor in Anthropic.\"",
+  "sec": "Chapter 2: Under oath",
+  "para": 13,
+  "full_row": 18,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One of its backers came up in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One of its backers came up in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One of its backers came up in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One of its backers came up in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One of its backers came up in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "One of its backers came up in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic."
+   }
+  ]
+ },
+ {
+  "p": 19,
+  "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right. Then he told them something else. This investment came with a commitment to spend on the cloud. Google rents out cloud computers.",
+  "idx": [
+   42,
+   43,
+   44
+  ],
+  "text": "Senator Josh Hawley said the press had put that investment at 300 million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right. Then he told them something else. \"This investment came with a commitment to spend on the cloud.\" Google rents out cloud computers.",
+  "sec": "Chapter 2: Under oath",
+  "para": 14,
+  "full_row": 19,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right. Then he told them something else. This investment came with a commitment to spend on the cloud. Google rents out cloud computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right. Then he told them something else. This investment came with a commitment to spend on the cloud. Google rents out cloud computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right. Then he told them something else. This investment came with a commitment to spend on the cloud. Google rents out cloud computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right. Then he told them something else. This investment came with a commitment to spend on the cloud. Google rents out cloud computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right. Then he told them something else. This investment came with a commitment to spend on the cloud. Google rents out cloud computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right. Then he told them something else. This investment came with a commitment to spend on the cloud. Google rents out cloud computers."
+   }
+  ]
+ },
+ {
+  "p": 51,
+  "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported.",
+  "idx": [
+   118,
+   119
+  ],
+  "text": "Amodei had told Jamie Dimon, the head of JPMorgan, why Anthropic was selling shares, six days before trading began. The biggest reason \"goes back to these compute bets\", the news site Dealroom reported.",
+  "sec": "Chapter 5: Listing day",
+  "para": 33,
+  "full_row": 51,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Amodei had told Jamie Dimon, the head of J.P. Morgan, why Anthropic was selling shares, six days before trading began. The biggest reason goes back to these compute bets, the news site Dealroom reported."
+   }
+  ]
+ },
+ {
+  "p": 52,
+  "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold.",
+  "idx": [
+   120,
+   121,
+   122
+  ],
+  "text": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold.",
+  "sec": "Chapter 5: Listing day",
+  "para": 34,
+  "full_row": 52,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
+   }
+  ]
+ },
+ {
+  "p": 58,
+  "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
+  "idx": [
+   134,
+   135
+  ],
+  "text": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
+  "sec": "Chapter 5: Listing day",
+  "para": 37,
+  "full_row": 58,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?"
+   }
+  ]
+ },
+ {
+  "p": 61,
+  "say": "We cannot in good conscience accede to their request.",
+  "idx": [
+   142
+  ],
+  "text": "\"We cannot in good conscience accede to their request.\"",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 38,
+  "full_row": 61,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "We cannot in good conscience accede to their request."
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "We cannot in good conscience accede to their request."
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "We cannot in good conscience accede to their request."
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "We cannot in good conscience accede to their request."
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "We cannot in good conscience accede to their request."
+   },
+   {
+    "ver": "A",
+    "exag": 0.67,
+    "cfg": 0.29,
+    "say": "We cannot in good conscience accede to their request."
+   }
+  ]
+ },
+ {
+  "p": 62,
+  "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. It named Anthropic a supply-chain risk, and in March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days.",
+  "idx": [
+   143,
+   144,
+   145
+  ],
+  "text": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure \"whether Claude would perform as needed and intended\". It named Anthropic a supply-chain risk, and in March 2026 it ordered Claude off its systems within 180 days.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 39,
+  "full_row": 62,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. It named Anthropic a supply-chain risk, and in March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. It named Anthropic a supply-chain risk, and in March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. It named Anthropic a supply-chain risk, and in March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. It named Anthropic a supply-chain risk, and in March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. It named Anthropic a supply-chain risk, and in March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. It named Anthropic a supply-chain risk, and in March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days."
+   }
+  ]
+ },
+ {
+  "p": 75,
+  "say": "For every dollar of sales, the biggest cost is computers, and most of that computing isn't for serving customers. Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised.",
+  "idx": [
+   173,
+   174
+  ],
+  "text": "For every dollar of sales, the biggest cost is computers, and most of that computing isn't for serving customers. Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised.",
+  "sec": "Payoff",
+  "para": 48,
+  "full_row": 75,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales, the biggest cost is computers, and most of that computing isn't for serving customers. Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales, the biggest cost is computers, and most of that computing isn't for serving customers. Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales, the biggest cost is computers, and most of that computing isn't for serving customers. Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales, the biggest cost is computers, and most of that computing isn't for serving customers. Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales, the biggest cost is computers, and most of that computing isn't for serving customers. Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales, the biggest cost is computers, and most of that computing isn't for serving customers. Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised."
+   }
+  ]
+ },
+ {
+  "p": 76,
+  "say": "And some of the new shareholders' money went to founders, for shares they sold.",
+  "idx": [
+   175
+  ],
+  "text": "And some of the new shareholders' money went to founders, for shares they sold.",
+  "sec": "Payoff",
+  "para": 48,
+  "full_row": 76,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And some of the new shareholders' money went to founders, for shares they sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And some of the new shareholders' money went to founders, for shares they sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And some of the new shareholders' money went to founders, for shares they sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And some of the new shareholders' money went to founders, for shares they sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And some of the new shareholders' money went to founders, for shares they sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And some of the new shareholders' money went to founders, for shares they sold."
+   }
+  ]
+ },
+ {
+  "p": 77,
+  "say": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets. Anthropic doesn't say.",
+  "idx": [
+   176,
+   177
+  ],
+  "text": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets. Anthropic doesn't say.",
+  "sec": "Payoff",
+  "para": 49,
+  "full_row": 77,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets. Anthropic doesn't say."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets. Anthropic doesn't say."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets. Anthropic doesn't say."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets. Anthropic doesn't say."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets. Anthropic doesn't say."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets. Anthropic doesn't say."
+   }
+  ]
+ },
+ {
+  "p": 79,
+  "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?",
+  "idx": [
+   180,
+   181,
+   182
+  ],
+  "text": "This video is for education only, not investment advice. In that Senate room in 2023, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?",
+  "sec": "Close",
+  "para": 51,
+  "full_row": 79,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door, and it still does. If you'd been the senator, what would you have asked Amodei next?"
+   }
+  ]
+ }
+]
