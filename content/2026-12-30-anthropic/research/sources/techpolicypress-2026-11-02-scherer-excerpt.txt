@@ -1,7 +1,9 @@
 SOURCE: Matt Scherer, "The SEC Should Block Anthropic's IPO to Protect the Public", Tech Policy Press, 2 Nov 2026
 URL: https://www.techpolicy.press/the-sec-should-block-anthropics-ipo-to-protect-the-public/
 READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
-
-EXCERPT (only the lines the ledger rests on):
+EXCERPT (whole paragraphs, in the article's order; [...] marks a gap):
 Anthropic will have to reverse that trend and sustain extraordinary revenue growth to meet its vast obligations. But the financial pressures that are squeezing Anthropic — and, indeed, the AI industry as a whole — will make it exceptionally hard for the leading model developer to do so. If the company goes public, workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic’s bills come due.
+The financial mountain that Anthropic must climb is unprecedented for a company making its stock market debut. While Anthropic has an impressive $96 billion in cash reserves, its amended registration statement reveals at least $582 billion in non-cancelable spending commitments to just five companies (Amazon, AMD, Broadcom, Google, and Microsoft) to gain access to the vast computational power required to train and run Anthropic’s generative AI models.
 Even though they do not appear on Anthropic’s balance sheet, those obligations are effectively debts in a legal and practical sense: they are payments that Anthropic is contractually required to make in the future, regardless of whether the company can afford to do so.
+Moreover, it is not clear how much of the remaining $300 billion or so of the $895 billion in contractual commitments will ultimately land on Anthropic’s balance sheet. With the company continuing to negotiate further massive infrastructure and compute contracts, Anthropic may well end the year with a trillion dollars or more in contractual commitments.
+[...]

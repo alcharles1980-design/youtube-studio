@@ -1,15 +1,53 @@
 SOURCE: US Senate Judiciary subcommittee, "Oversight of A.I.: Principles for Regulation", 25 Jul 2023, S. Hrg. 118-108, official transcript (govinfo CHRG-118shrg53503)
 URL: https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/html/CHRG-118shrg53503.htm
 READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
-
-EXCERPT (only the lines the ledger rests on):
+EXCERPT (the oath, then the whole exchange, unbroken and in order):
+to ask you to stand and take an oath.
+[Witnesses are sworn in.]
+[...]
+Senator Hawley. Let's start, if we could, by talking about
+who controls this technology currently and who's developing it.
+Mr. Amodei, if I could just start with you, just help me
+understand some of the structure of your company, of Anthropic.
+Google owns a significant stake in your company, doesn't it?
 Mr. Amodei. Yes. Google was an investor in Anthropic. They
 don't control any board seats, but yes, Google is an investor
 in Anthropic.
+Senator Hawley. Give us a sense of--what are we talking
+about? What kind of stake are we talking about?
+Mr. Amodei. I don't remember exactly, couldn't give it to
+you exactly. I suspect it's low double digits but would need to
+follow up on this.
 Senator Hawley. Well, the press has reported it at $300
 million in investment, with at least a 10 percent stake in the
 company. Does that sound broadly correct?
-these models, you need to purchase chips. And, you know, this
-investment came with a commitment to spend on the cloud. And
+Mr. Amodei. That sounds broadly correct.
+Senator Hawley. That's a pretty big stake. Let's talk about
+OpenAI, where you used to work. Right?
+Mr. Amodei. Yes.
+Senator Hawley. OpenAI, it's been reported, has a very
+significant chunk of funding that comes from another massive
+technology company, Microsoft. It's been reported in the press
+that this was one of the reasons that you left the company, you
+were concerned about this. You can speak to that, if you want
+to. I don't want to put words in your mouth. But the stake that
+I believe Microsoft is reported to have in OpenAI approaches 49
+percent. So, it's not controlling, but it's awfully, awfully
+close.
+Tell me this. When Google's stake in your company occurred,
+the Financial Times broke the story on this but reported that
+the transaction wasn't publicized when it actually happened.
+Why was that, do you know?
+Mr. Amodei. I couldn't speak to the--yes, I couldn't speak
+to the decisions made by Google here. I do want to make one
 point, which is our relationship with Google at the present
 time--it's primarily focused on hardware. So, in order to train
+these models, you need to purchase chips. And, you know, this
+investment came with a commitment to spend on the cloud. And
+our relationship with Google has been primarily focused on
+hardware, hasn't primarily been, you know, commercial or
+involved with governance.
+Senator Hawley. So, there's no plans to integrate your
+Claude, your equivalent of ChatGPT--there's no plans to
+integrate that with Google Search, for example?
+Mr. Amodei. That's not occurring at the present time.
