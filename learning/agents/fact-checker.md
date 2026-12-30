@@ -8,5 +8,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i593 NEW -> have check_words.py list every headline beside each label it stays over, and flag "biggest"... -> no check yet
 - i615 N13 -> have contract_check warn when a changed sentence says one business "can pay for" or... -> no check yet
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
-- i001 N20 -> check: golden:contract_check/n20a
-- ... and 20 more caught by a check: `evals/INBOX.md`
+- i666 NEW -> have contract_check fail when a card's number appears only in a row's note, and... -> no check yet
+- ... and 21 more caught by a check: `evals/INBOX.md`

@@ -25,25 +25,19 @@ EXTRA = {
     'He had left the AI company': {'rows': ['c219', 'c266', 'c229']},
     'He leaned towards the other': {'rows': ['c243']},
     "Anthropic doesn't publish the stores' fee": {'rows': ['c76', 'c55', 'c212', 'c215']},
-    'By our sum, they kept about a third': {'rows': ['c174']},
-    'The total may include other partners': {'rows': ['c213']},
     'So do Google and Microsoft': {'rows': ['c57', 'c212']},
     'Google rents out cloud computers': {'rows': ['c88']},
     'Investors such as Amazon held notes': {'rows': ['c132', 'c135', 'c68']},
-    'As Anthropic was judged to be worth more': {'rows': ['c68', 'c135']},
     "It's a pace, not a forecast": {'rows': ['c47', 'c48']},
     'So on our reading, much of': {'note': "our reading of c240 (paid in by investors, = {c240}) and c238 (on hand, = {c238}): two totals, not a trace of the same dollars (c261)"},
     'Google has put in far more since': {'rows': ['c115']},
     'Whoever puts the money in': {'note': "our reading of c168 (computers, {c168} cents of each dollar of sales) and c81 (promises, nearly all for computers, = {c81})"},
-    "Much of an investor's dollar": {'rows': ['c238', 'c239']},
     'Revenue just means sales': {'rows': ['c43', 'c44', 'c45', 'c48']},
     'At the back door are the people': {'rows': ['c81']},
     "The letter doesn't name them": {'rows': ['c216']},
-    'One of its backers came up': {'rows': ['c13']},
     'WIRED magazine got hold': {'rows': ['c22']},
     'Sales were climbing every quarter': {'rows': ['c289', 'c268']},
     'Anthropic went to court under two': {'rows': ['c160', 'c161']},
-    'Anthropic signed.': {'rows': ['c206', 'c211']},
     'Another analyst, Gil Luria': {'rows': ['c152']},
     'And some of the new shareholders': {'rows': ['c182', 'c183']},
     '"If you\'re off by a couple': {'rows': ['c29']},
@@ -64,15 +58,29 @@ EXTRA = {
     'For every dollar of sales': {'rows': ['c168', 'c256']},
     'Two things are still unknown': {'rows': ['c216', 'c290']},
     'Not all of that was cash': {'rows': ['c62']},
-    'Its day-to-day business': {'rows': ['c70']},
     'Three times, founders': {'rows': ['c227', 'c265', 'c112']},
-    'Claude itself could drive': {'rows': ['c165']},
     'The government had its reasons': {'rows': ['c248']},
     'But who could write': {'rows': ['c132']},
-    'The biggest reason': {'rows': ['c36']},
     'Their aim was': {'rows': ['c39']},
     'But part of that is': {'rows': ['c241']},
     'But bigger AI needs': {'rows': ['c08']},
+    'One answer came out': {'rows': ['c13']},
+    "An investor's dollar": {'rows': ['c238', 'c239', 'c259']},
+    'By our sum, about a third of each': {'rows': ['c173', 'c174', 'c175']},
+    'Some may have gone to other': {'rows': ['c213']},
+    "Claude's own behaviour": {'rows': ['c165']},
+    'After its day-to-day bills': {'rows': ['c315']},
+    'Anthropic signed lease after': {'rows': ['c206', 'c211']},
+    'Of the whole AI sector': {'rows': ['c220']},
+    "Anthropic's letter to the regulator": {'rows': ['c216', 'c217']},
+    'Six days before its shares': {'rows': ['c314']},
+    'In Washington, an appeals court': {'rows': ['c222']},
+    'About half of its computer bill': {'rows': ['c63', 'c309']},
+    'About half of the 900 billion': {'rows': ['c225', 'c209', 'c85']},
+    'Anthropic disputes the claims': {'rows': ['c322', 'c323']},
+    'The other is how much those': {'rows': ['c320']},
+    'The company disputes any': {'rows': ['c155']},
+    'Senator Josh Hawley said': {'rows': ['c312']},
     'One critic, Matt Scherer': {'rows': ['c150']},
 }
 byid = {r['id']: r for r in rows}
@@ -114,7 +122,7 @@ for block in re.split(r'\n(?=## )', text):
                 continue
             hit = []
             for r, ph in says:
-                if ph.lower() in s.lower() or (len(ph) > 25 and s.lower().rstrip('."') in ph.lower()):
+                if ph.lower() in s.lower() or (len(ph) > 25 and len(s) > 12 and s.lower().rstrip('."') in ph.lower()):
                     if r['id'] not in [h['id'] for h in hit]:
                         hit.append(r)
             x = {}
