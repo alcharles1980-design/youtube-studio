@@ -66,6 +66,9 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
                     A warning while the script is being written; a failure before a voice job or a render
           SOURCES   every sourced row can be checked again: a saved copy that exists, or the link and the exact words
   upload  FRESH     on upload day: no row is past its stale_after date (a figure that a new report has since replaced)
+  every stage:
+          COUNTERPARTY (29 Dec 2026) a row about a deal between two parties names the other party and when its own filings were read (counterparty:,
+                    counterparty_checked:). WARN; FAIL at upload
 
 What it cannot decide: an amount written in words ("half of his savings", "five dollars") is listed as a WARN to be read,
 never a FAIL, because the check cannot tell a figure from a turn of phrase. What it cannot see at all: a claim made
@@ -254,8 +257,55 @@ def check_claim_words(v, spoken, add):
     import claim_words, quote_ground
     try: got = claim_words.look(quote_ground.rows_of(v), [t for _, _, t in spoken])
     except Exception as e: add('WARN', f'CLAIM-WORDS could not run: {type(e).__name__}: {str(e)[:100]}'); return
-    if got: add('WARN', f'CLAIM-WORDS: {len(got)} spoken claim(s) to read beside their row (a fine one gets scope_ok: "<why>" in its row):')
+    if got: add('WARN', f'CLAIM-WORDS: {len(got)} claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):')
     for l in got[:20]: add('WARN', '   ' + l)
+    if len(got) > 20: add('WARN', f'   ... and {len(got) - 20} more: python3 pipeline/qa/claim_words.py content/{v.name}')
+
+
+# 29 Dec 2026: the SpaceX film quoted May terms of a deal from SpaceX's own prospectus; the other party's later prospectus had new ones
+DEAL = re.compile(r'\b(contracts?(?!ed)|agreements?|leases?|lessor|suppliers?|(?:licen[sc]e )?purchase(?! consideration)|one customer|the customer)\b', re.I)
+NOT_A_PARTY = set('SpaceX SpaceXAI Starlink Starship Falcon Dragon AI SI US OUR READING Space Mobile Musk Total The In On By As All One Under Act Agreement Agreements '
+                  'January February March April May June July August September October November December Jan Feb Mar Apr Jun Jul Aug Sep Oct Nov Dec Christmas'.split())
+CHECKED = re.compile(r'^(\d{4}-\d\d-\d\d)\b.*?(\d{10}-\d\d-\d{6}|none files)')
+CHECK_DAYS = 30      # how old a look at the other party's filings may be
+
+
+def deal_row(c):
+    """is this ledger row about a deal between two parties (a deal word, and another party named)? A guess from its "fact"."""
+    fact = str(c.get('fact'))
+    if c.get('kind') in ('own', 'example') or not DEAL.search(fact): return False
+    named = [m for m in re.findall(r'(?<![.!?] )(?<!^)\b[A-Z][A-Za-z\-]*[A-Za-z]\b', fact) if m not in NOT_A_PARTY]
+    return bool(named) or bool(re.search(r'\bone customer\b|\bparties\b', fact, re.I))
+
+
+def check_counterparty(v, add, stage):
+    """A deal row names the other party (`counterparty:`) and when its filings were last read (`counterparty_checked: <date> <accession | none files>`).
+    `counterparty: "not a deal: <why>"` answers a wrong guess. WARN before upload, FAIL at upload."""
+    f = v / 'claims.yaml'
+    if not f.exists(): return
+    import yaml
+    try: rows = [c for c in ((yaml.safe_load(f.read_text()) or {}).get('claims') or []) if isinstance(c, dict)]
+    except (yaml.YAMLError, AttributeError): return      # CLAIMS says it
+    sys.path.insert(0, str(REPO / 'scripts')); import clock
+    today = clock.today(); bad = []; n = 0
+    for c in rows:
+        party = str(c.get('counterparty') or '').strip()
+        if party.lower().startswith('not a deal:') and len(party) >= 21: continue
+        if not (party or deal_row(c)): continue
+        n += 1; said = f'{c.get("id")} "{str(c.get("fact"))[:80]}"'
+        m = CHECKED.match(str(c.get('counterparty_checked') or '').strip())
+        if not party or not m: bad.append(f'{said}: needs counterparty: and counterparty_checked: "<YYYY-MM-DD> <accession, or none files>" (or counterparty: "not a deal: <why>")'); continue
+        try:
+            day = datetime.date.fromisoformat(m.group(1))
+            due = datetime.date.fromisoformat(str(c['stale_after'])) if c.get('stale_after') else None
+        except ValueError: bad.append(f'{said}: counterparty_checked or stale_after is not a date'); continue
+        if day > today: bad.append(f'{said}: counterparty_checked {day} is a day that has not come yet')
+        elif (due and due <= today and day < due) or (today - day).days > CHECK_DAYS:
+            bad.append(f"{said}: {party}'s filings were last read on {day}, past the row's stale date or {CHECK_DAYS} days: read them again")
+    lvl = 'FAIL' if stage == 'upload' else 'WARN'
+    if bad and lvl == 'WARN': add('WARN', f'COUNTERPARTY: {len(bad)} deal row(s) with no current look at the other party\'s own filings (FAIL at upload):')
+    for b in bad: add(lvl, f'   {b}' if lvl == 'WARN' else f'COUNTERPARTY: {b}')
+    if n and not bad: add('PASS', f'COUNTERPARTY: {n} deal row(s), each with a current look at the other party\'s filings')
 
 
 def check_sources_rows(v, spoken, raw, add):
@@ -1392,7 +1442,7 @@ def main(folder, stage='render', as_json=False):
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_claim_words(v, spoken, add); check_sources_rows(v, spoken, raw, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add); check_r14(v, add)
+        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_claim_words(v, spoken, add); check_counterparty(v, add, stage); check_sources_rows(v, spoken, raw, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add); check_r14(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
         if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_scene_film(v, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_scraps(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
