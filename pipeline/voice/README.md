@@ -145,7 +145,7 @@ V18 -> no scrap of voice at a take's ends; measure the sound before joining (tes
 on only when at least two more recordings have been judged by Albert and he says yes.
 - **Directed narration:** `directed.py prepare` gives hook to chapter 1 their own jobs, numbered first. `launch --first-only`, `fetch --first-only`,
   then `python3 pipeline/voice/directed.py assemble content/<video> --version A --name <v> --takes-dir DIR --first-chapter`: it joins the raw takes,
-  writes `DIR/out/chapter.wav` (his sample to hear), prints the table and records `voice/first_chapter.json`. Then `launch` for the rest.
+  writes `DIR/out/chapter.wav` (his sample to hear), prints the table and records `content/<video>/voice/first_chapter.json`. Then `launch` for the rest.
 - **Plain takes:** `launch_job.py ... --only N` (N = the lines through chapter 1), assemble them, then
   `python3 pipeline/qa/first_chapter.py check content/<video> CHAPTER.wav CHAPTER_sentences.json` (a directed video also needs `--name` and `--version`).
 - **The advice** "it sounds flatter / more distant than the voice he accepted: listen before voicing the rest" means: listen, and let him hear it.
