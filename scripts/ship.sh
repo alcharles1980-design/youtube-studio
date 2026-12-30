@@ -279,6 +279,7 @@ changed_checks() {
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs
+  git diff --quiet "$BASE" HEAD -- scripts/ci_reuse.py 2>/dev/null || out="$out scripts/ci_reuse.py"      # it decides whether main's run tests at all
   local old new
   yml_lines() { awk '/^(test|ci_setup):/{p=1;print;next} /^[^ \t#]/{p=0} p'; }
   old=$(git show "$BASE:.agent-team.yaml" 2>/dev/null | yml_lines); new=$( [ -f .agent-team.yaml ] && yml_lines < .agent-team.yaml )
