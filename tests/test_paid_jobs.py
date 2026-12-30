@@ -395,6 +395,11 @@ def test_balance_command():
     R = Repo(); rc, out = R.pj('balance'); expect(rc == 1 and 'could not be read' in out, f'unreadable: rc {rc} {out[-200:]}')
 
 
+def test_the_voice_job_uses_our_engine_copy_only_when_told():
+    R = Repo(); rc, out = R.voice(); expect(len(R.jobs()) == 1 and 'CHATTERBOX_FROM_COPY' not in R.jobs()[0]['env'], f'the copy must be off by default: rc {rc} {out[-300:]}')
+    R = Repo(); rc, out = R.voice('--from-copy'); expect(len(R.jobs()) == 1 and R.jobs()[0]['env'].get('CHATTERBOX_FROM_COPY') == '1', f'--from-copy did not reach the job: rc {rc} {out[-300:]}')
+
+
 def test_fetch_without_a_record_names_the_video_or_refuses():
     R = Repo(); R.voice(); forget(R); jid = R.jobs()[0]['id']
     R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes')

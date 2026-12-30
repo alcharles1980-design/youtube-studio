@@ -14,10 +14,20 @@ def safe_upload(upload, what, tries=3, wait=10, log=lambda m: print(m, flush=Tru
 # The voice engine is PINNED (13 Dec 2026): Resemble AI archived Chatterbox in 2026 and no longer maintains it, so nothing may
 # change under us. 0.1.7 (released 26 Mar 2026) and the weights revision below are what made the pilot's approved voice.
 # Change either only through a blind test and Albert's yes (QUALITY_STANDARD section 5; pipeline/voice/README.md "The pin").
-CB_VERSION=os.environ.get('CHATTERBOX_VERSION','0.1.7')
-CB_REPO=os.environ.get('CHATTERBOX_WEIGHTS','ResembleAI/chatterbox')   # or our own copy of the five files, once one exists
-CB_REV=os.environ.get('CHATTERBOX_REV','5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18')
-subprocess.run([sys.executable,'-m','pip','install','-q',f'chatterbox-tts=={CB_VERSION}','huggingface_hub'],check=True)
+def engine_source(env):
+    """-> (version, weights repo, weights revision, pip commands). CHATTERBOX_FROM_COPY=1 (launch_job.py --from-copy; off by default; 30 Dec 2026):
+    the engine, the maker's watermark package (resemble-perth) and the weights come from our private copy, not from PyPI or the maker's model repo.
+    Every other package still comes from PyPI."""
+    version=env.get('CHATTERBOX_VERSION','0.1.7')
+    copy,rev='Greattests/voice-engine-chatterbox-copy','1625f89ea19608d2234b02c1c5a32efb063077f1'
+    if env.get('CHATTERBOX_FROM_COPY')!='1':
+        return (version,env.get('CHATTERBOX_WEIGHTS','ResembleAI/chatterbox'),env.get('CHATTERBOX_REV','5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18'),
+                [[sys.executable,'-m','pip','install','-q',f'chatterbox-tts=={version}','huggingface_hub']])
+    wheels=[f'package/chatterbox_tts-{version}-py3-none-any.whl','package/resemble_perth-1.0.1-py3-none-any.whl']
+    return (version,copy,rev,[['hf','download',copy,*wheels,'--revision',rev,'--local-dir','copy_engine'],   # a subprocess: pip may replace huggingface_hub
+                              [sys.executable,'-m','pip','install','-q',*['copy_engine/'+w for w in wheels],'huggingface_hub']])
+CB_VERSION,CB_REPO,CB_REV,CB_INSTALL=engine_source(os.environ)
+for c in CB_INSTALL: subprocess.run(c,check=True)
 # The log of every job now ends this block with `pip freeze`: read the exact versions of a SUCCESSFUL job there and pin the rest of this
 # install line to them (huggingface_hub is the one not fixed by chatterbox-tts; no earlier log recorded versions, pip ran with -q).
 print(subprocess.run([sys.executable,'-m','pip','freeze'],capture_output=True,text=True).stdout,flush=True)

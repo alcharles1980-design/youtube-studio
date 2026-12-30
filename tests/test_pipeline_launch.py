@@ -149,4 +149,14 @@ if fn:
     inside = {id(c) for lam in ast.walk(tree) if isinstance(lam, ast.Lambda) for c in ast.walk(lam)}
     uses = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and getattr(n.func, 'id', '') == 'upload_file' and id(n) not in inside]
     expect(not uses, 'job_full.py still calls upload_file outside safe_upload (a transient error would kill the paid job)')
+# ---- 15. the engine comes from PyPI and the maker's weights unless the job is told to use our copy (launch_job.py --from-copy)
+es = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'engine_source']
+expect(bool(es), 'job_full.py has no engine_source()')
+if es:
+    ns = {'sys': sys}; exec(compile(ast.Module(es, []), 'job_full', 'exec'), ns)
+    ver, repo, rev, cmds = ns['engine_source']({}); said = ' '.join(x for c in cmds for x in c)
+    expect(repo == 'ResembleAI/chatterbox' and rev.startswith('5bb1f6ee58e5') and len(cmds) == 1 and 'chatterbox-tts==0.1.7' in said and 'copy' not in said, f'the default must stay PyPI and the pinned weights: {repo} {rev} {cmds}')
+    ver, repo, rev, cmds = ns['engine_source']({'CHATTERBOX_FROM_COPY': '1'}); said = ' '.join(x for c in cmds for x in c)
+    expect(repo == 'Greattests/voice-engine-chatterbox-copy' and len(rev) == 40 and 'chatterbox-tts==' not in said and 'copy_engine/package/chatterbox_tts-0.1.7-py3-none-any.whl' in cmds[-1]
+           and 'copy_engine/package/resemble_perth-1.0.1-py3-none-any.whl' in cmds[-1] and cmds[0][:2] == ['hf', 'download'] and rev in cmds[0], f'--from-copy must install engine and perth from the copy at one full revision: {cmds}')
 print('\n'.join(fails) if fails else 'launch tests: all good'); sys.exit(1 if fails else 0)
