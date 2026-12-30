@@ -299,7 +299,7 @@ O.gdoc=(o,a)=>{const [x,y,w,h]=o.box,p=E(a/0.45),dw=Math.min(1520,w),dx=x+(w-dw)
 /* ---------- draw: every picture and element carries its own start and end on the page's clock ---------- */
 const ALLI=BEATS.flatMap(b=>b.add);
 const SHOTS=ALLI.filter(o=>o.k==='bgm'||o.k==='scene').sort((a,b)=>a.t0-b.t0);
-const ELS=ALLI.filter(o=>o.k!=='bgm'&&o.k!=='scene').sort((a,b)=>(b.k==='gmap')-(a.k==='gmap'));
+const ELS=ALLI.filter(o=>o.k!=='bgm'&&o.k!=='scene').sort((a,b)=>(b.k==='gmap')-(a.k==='gmap')||(a.k==='head')-(b.k==='head'));      // a headline is drawn over a quotation's dark wash, never under it
 function fit(root){for(const el of root.querySelectorAll('[data-fit]')){let n=0;let fs=parseFloat(el.style.fontSize)||0;
   while(n<40&&fs>24&&(el.scrollWidth>el.clientWidth+1||el.getBoundingClientRect().right>1890||el.getBoundingClientRect().bottom>1050)){fs*=0.94;el.style.fontSize=fs+'px';n++}}
   for(const d of root.querySelectorAll('[data-doc]'))fitDoc(d)}

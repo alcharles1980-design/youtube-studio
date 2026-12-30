@@ -6,7 +6,7 @@ items:
   title: Congressional Research Service R48646, Data Centers and Their Energy Consumption, PDF page 1
   author: Congressional Research Service
   licence: US government public domain
-  credit_line: 'Photo: Congressional Research Service, R48646'
+  credit_line: 'Photo: page only, Congressional Research Service, R48646'
   date_fetched: '2026-12-30'
   chapter: Hook
   kind: document
@@ -15,7 +15,7 @@ items:
   title: US Senate hearing S. Hrg. 118-108, Oversight of A.I., 25 July 2023, PDF page 1
   author: US Senate Committee on the Judiciary
   licence: US government public domain
-  credit_line: 'Photo: US Senate, S. Hrg. 118-108'
+  credit_line: 'Photo: page only, US Senate, S. Hrg. 118-108'
   date_fetched: '2026-12-30'
   chapter: 2
   kind: document
@@ -24,7 +24,7 @@ items:
   title: US Senate hearing S. Hrg. 118-108, Oversight of A.I., 25 July 2023, PDF page 18
   author: US Senate Committee on the Judiciary
   licence: US government public domain
-  credit_line: 'Photo: US Senate, S. Hrg. 118-108'
+  credit_line: 'Photo: page only, US Senate, S. Hrg. 118-108'
   date_fetched: '2026-12-30'
   chapter: 2
   kind: document
@@ -33,7 +33,7 @@ items:
   title: Congressional Research Service IF12899, Data Centers and Cloud Computing, PDF page 1
   author: Congressional Research Service
   licence: US government public domain
-  credit_line: 'Photo: Congressional Research Service, IF12899'
+  credit_line: 'Photo: page only, Congressional Research Service, IF12899'
   date_fetched: '2026-12-30'
   chapter: 3
   kind: document
@@ -42,7 +42,7 @@ items:
   title: Congressional Research Service R48646, Data Centers and Their Energy Consumption, PDF page 8
   author: Congressional Research Service
   licence: US government public domain
-  credit_line: 'Photo: Congressional Research Service, R48646'
+  credit_line: 'Photo: page only, Congressional Research Service, R48646'
   date_fetched: '2026-12-30'
   chapter: 4
   kind: document
@@ -51,7 +51,7 @@ items:
   title: US Senate hearing S. Hrg. 118-108, Oversight of A.I., 25 July 2023, PDF page 18
   author: US Senate Committee on the Judiciary
   licence: US government public domain
-  credit_line: 'Photo: US Senate, S. Hrg. 118-108'
+  credit_line: 'Photo: page only, US Senate, S. Hrg. 118-108'
   date_fetched: '2026-12-30'
   chapter: Payoff
   kind: document
@@ -60,7 +60,7 @@ items:
   title: US Senate hearing S. Hrg. 118-108, Oversight of A.I., 25 July 2023, PDF page 3
   author: US Senate Committee on the Judiciary
   licence: US government public domain
-  credit_line: 'Photo: US Senate, S. Hrg. 118-108'
+  credit_line: 'Photo: page only, US Senate, S. Hrg. 118-108'
   date_fetched: '2026-12-30'
   chapter: Close
   kind: document

@@ -263,7 +263,7 @@ images:
     setting: four empty jars
   an_p09_03:
     p: 9
-    note: one large completely smooth plain polished gold disc standing on edge on a deep bottle green counter, very close, soft warm light, plain dark soft background.
+    note: one large gold coin with a dollar sign struck in it standing on edge on a deep bottle green counter.
     w: 1920
     h: 1088
     setting: a single coin
@@ -559,7 +559,7 @@ images:
     setting: torn envelope on a dark mat
   an_p18_05:
     p: 18
-    note: one heavy completely smooth plain polished gold disc lying on deep black velvet, a single hard warm light, very close.
+    note: seven plain gold coins lying together on black velvet, seen from above.
     w: 1920
     h: 1088
     setting: one coin on black velvet
@@ -571,16 +571,16 @@ images:
     setting: late-night kitchen with a laptop lid
   an_p18_07:
     p: 18
-    note: an old brass balance with a white feather in one pan and a heavy grey stone in the other, plain dark blue wall, the right half empty.
+    note: an old brass balance with a white feather on a grey stone in one pan and a second stone in the other, plain blue wall, the left half empty.
     w: 1920
     h: 1088
     setting: scales with a feather and a stone
-  an_p18_08:
+  an_p35_01:
     p: 18
-    note: a dark empty office at night, one open laptop facing away on a long desk throwing a soft blue glow on the chair, the right half dark wall, walnut desk, bookshelves in shadow.
+    note: a writing desk by a frosty window in January with a stack of completely blank paper, a pen and a steaming mug.
     w: 1920
     h: 1088
-    setting: 'office 2 of 2: a laptop''s blank glow in a dark office'
+    setting: handwritten essay page as blurred strokes with no words
   an_p19_01:
     p: 19
     note: the Doha waterfront skyline of glass towers across calm turquoise water with a wooden dhow boat, late golden sun.
@@ -736,7 +736,7 @@ images:
     setting: chess board with mixed colours on one side
   an_p23_06:
     p: 23
-    note: a large completely blank black slate board leaning beside a lit back door in a wet yard at night, a stick of chalk on a barrel.
+    note: a black slate leaning beside a lit back door, chalk boxes drawn on it in stacks that climb higher and higher, a stick of chalk on the step.
     w: 1920
     h: 1088
     setting: blank slate by the back door at night
@@ -770,7 +770,7 @@ images:
     setting: car dial in the red zone
   an_p24_04:
     p: 24
-    note: a mountaineer seen from behind with a coiled rope over one shoulder at the foot of a sharp snow ridge in cold morning light, the right half open sky.
+    note: a mountaineer seen from behind with a coiled rope at the foot of a sharp snow ridge in cold morning light, the left half open sky.
     w: 1920
     h: 1088
     setting: mountaineer roping up before a ridge
@@ -839,7 +839,7 @@ images:
     setting: two piles of files on a warehouse floor
   an_p26_08:
     p: 26
-    note: a narrow strip of thin white paper, completely blank, cut cleanly into two equal lengths lying side by side on a deep bottle green counter, seen from straight above.
+    note: two equal lengths of receipt with plain item lines lying side by side on a deep bottle green counter, one of them marked in yellow.
     w: 1920
     h: 1088
     setting: half painted plank
@@ -888,13 +888,13 @@ images:
     setting: open cash box and rent key
   an_p28_04:
     p: 28
-    note: one white rocket standing on a distant launch pad across flat marshland at violet dusk, floodlit, still on the ground.
+    note: a tall empty launch tower across flat marshland at violet dusk, a low shed beside it.
     w: 1920
     h: 1088
     setting: rocket on a distant pad at dusk
   an_p28_06:
     p: 28
-    note: a man in a plain grey coat seen from behind sitting at a park bench table writing in a notebook, autumn leaves, morning light.
+    note: a park table with a closed notebook on it and a wooden bench rail in front, autumn leaves behind, nobody there.
     w: 1920
     h: 1088
     setting: park bench with a folded blank newspaper
@@ -1010,7 +1010,7 @@ images:
     setting: a full reservoir behind a dam
   an_p33_01:
     p: 33
-    note: a wide city square at cold dawn with tall glass frontages and large glowing blank colour panels, a few walkers far off.
+    note: a wide city square at cold dawn with tall glass frontages and large dark screens with rows of small ticker lights, a few walkers far off.
     w: 1920
     h: 1088
     setting: Times Square frontage at dawn
@@ -1112,7 +1112,7 @@ images:
     setting: lidded boxes on a high shelf
   an_p34_08:
     p: 34
-    note: seven identical plain cream envelopes in an even row on green cloth, seen from straight above.
+    note: seven identical plain cream envelopes in two rows on green cloth, seen from straight above.
     w: 1920
     h: 1088
     setting: seven equal plain envelopes on green cloth
@@ -1122,12 +1122,12 @@ images:
     w: 1920
     h: 1088
     setting: seven identical keys in a row
-  an_p35_01:
+  an_p18_08:
     p: 35
-    note: a writing desk by a frosty window in January with a stack of completely blank paper, a pen and a steaming mug.
+    note: a dark empty office at night, one open laptop facing away on a long desk throwing a soft blue glow on the chair, the right half dark wall, walnut desk, bookshelves in shadow.
     w: 1920
     h: 1088
-    setting: handwritten essay page as blurred strokes with no words
+    setting: 'office 2 of 2: a laptop''s blank glow in a dark office'
   an_p35_02:
     p: 35
     note: a wide quiet snowfield at blue hour with a single line of footprints, the right half open deep blue sky.
@@ -1219,12 +1219,12 @@ images:
     w: 1920
     h: 1088
     setting: the Pentagon from the air (archive)
-  an_p38_02:
+  an_p39_11:
     p: 38
-    note: a guarded security gate with a lowered striped barrier under floodlights at night, empty road.
+    note: long wooden work benches with stools pushed under them, seen close.
     w: 1920
     h: 1088
-    setting: security gate with barrier at night
+    setting: empty workbenches in an engineering hall
   an_p38_03:
     p: 38
     note: a long government corridor at night with dark wood panelling and pale grey marble walls, small brass wall lamps giving soft neutral white light, calm muted colours, a polished stone floor, two
@@ -1234,7 +1234,7 @@ images:
     setting: long government corridor at night with two chairs facing
   an_p38_04:
     p: 38
-    note: a tear-off day calendar block with completely blank pages on a grey wall, three loose pages curling below it.
+    note: a desk calendar page on a grey wall with three days ringed in red.
     w: 1920
     h: 1088
     setting: three tear-off blank day cards on a wall
@@ -1292,12 +1292,12 @@ images:
     w: 1920
     h: 1088
     setting: an empty computer rack slot
-  an_p39_11:
+  an_p38_02:
     p: 39
-    note: a long row of empty wooden workbenches with stools pushed under them in a plain engineering hall, cool window light.
+    note: a guarded security gate with a lowered striped barrier under floodlights at night, empty road.
     w: 1920
     h: 1088
-    setting: empty workbenches in an engineering hall
+    setting: security gate with barrier at night
   an_p39_06:
     p: 39
     note: two wooden gavels each on its own block at opposite ends of a polished table, seen from above.
@@ -1445,11 +1445,10 @@ images:
     setting: water wheel turning a mill
   an_p43_04:
     p: 43
-    note: an older person seen from behind sitting on a garden bench on the left, autumn leaves, the right half open soft garden.
+    note: a garden lawn covered in fallen autumn leaves, seen close, nobody there.
     w: 1920
     h: 1088
     setting: a retiree on a garden bench with an envelope, from behind
-    people: true
   an_p43_09:
     p: 43
     note: a large plain station clock with simple black hands and no numerals on a stone wall, late afternoon shadow.
@@ -1652,7 +1651,7 @@ images:
     setting: two covered crates
   an_p49_03:
     p: 49
-    note: a sheet of plain cream paper with two long empty ruled lines and nothing written, under a green desk lamp, seen at a low angle.
+    note: a sheet of cream paper with ruled lines, a few short dark bars written on its left, the rest left empty, under a green desk lamp.
     w: 1920
     h: 1088
     setting: two empty ruled lines
@@ -1664,7 +1663,7 @@ images:
     setting: two ledgers, one shut
   an_p50_05:
     p: 50
-    note: the large metal bell of one rocket engine standing on a steel stand in a bright clean hangar, very close, cool daylight.
+    note: one rocket engine bell on a steel stand before a plain corrugated hangar wall.
     w: 1920
     h: 1088
     setting: rocket engine bell in a hangar

@@ -759,13 +759,13 @@
   "tone": "cool",
   "setting": "scales with a feather and a stone"
  },
- "an_p18_08": {
-  "framing": "wide",
+ "an_p35_01": {
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "office 2 of 2: a laptop's blank glow in a dark office"
+  "setting": "handwritten essay page as blurred strokes with no words"
  },
  "an_p19_01": {
   "framing": "wide",
@@ -1487,13 +1487,13 @@
   "tone": "warm",
   "setting": "seven identical keys in a row"
  },
- "an_p35_01": {
-  "framing": "medium",
+ "an_p18_08": {
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "handwritten essay page as blurred strokes with no words"
+  "setting": "office 2 of 2: a laptop's blank glow in a dark office"
  },
  "an_p35_02": {
   "framing": "wide",
@@ -1615,13 +1615,13 @@
   "tone": "warm",
   "setting": "the Pentagon from the air (archive)"
  },
- "an_p38_02": {
+ "an_p39_11": {
   "framing": "medium",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "security gate with barrier at night"
+  "setting": "empty workbenches in an engineering hall"
  },
  "an_p38_03": {
   "framing": "wide",
@@ -1711,13 +1711,13 @@
   "tone": "cool",
   "setting": "an empty computer rack slot"
  },
- "an_p39_11": {
-  "framing": "wide",
-  "place": "inside",
+ "an_p38_02": {
+  "framing": "medium",
+  "place": "outside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "empty workbenches in an engineering hall"
+  "setting": "security gate with barrier at night"
  },
  "an_p39_06": {
   "framing": "close",

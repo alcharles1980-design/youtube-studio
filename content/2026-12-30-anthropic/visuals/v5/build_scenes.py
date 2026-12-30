@@ -505,8 +505,10 @@ for j, i in enumerate(use):
 
 if TAIL:          # every overlay leaves just after the last word, then the frame is clear for the end screen but for one quiet line
     gone = VOICE_TOTAL + LINGER
+    ask = [o for o in BEATS[-1]['add'] if o['k'] == 'tag']       # the closing question stays for the end screen's whole time (left third, clear of its boxes)
     for o in (o for b in BEATS for o in b['add']):
-        if o.get('t1', 0) > gone: o['t1'] = round(gone, 3)
+        if o in ask: o['t1'] = round(TOTAL + 1.0, 3)
+        elif o.get('t1', 0) > gone: o['t1'] = round(gone, 3)
     if ENDING.get('line'): BEATS[-1]['add'].append(dict(k='src', left=True, size=36, t=esc(ENDING['line']), t0=round(gone, 3), t1=round(TOTAL + 1.0, 3)))    # past the end: no fade-out on the last frame
 
 if UNSPOKEN: sys.exit('V5 BUILD FAIL: a label whose own noun is not spoken while its picture shows: ' + '; '.join(UNSPOKEN))

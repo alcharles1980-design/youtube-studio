@@ -12,13 +12,13 @@ PDF = dict(A=('https://www.congress.gov/crs_external_products/R/PDF/R48646/R4864
            F=('https://www.congress.gov/crs_external_products/IF/PDF/IF12899/IF12899.4.pdf', '7ce0b45c2021'))
 # picture: (file, page, crop in PDF points, marked boxes in points)
 PICS = {
-    'doc_p01_title': ('A', 1, (60, 162, 548, 292), []),
+    'doc_p01_title': ('A', 1, (70, 181, 534, 206), [(72, 185, 202, 203)]),            # the report's title line only, large
     'doc_p13_cover': ('C', 1, (150, 90, 468, 405), [(270, 388, 340, 399)]),
-    'doc_p13_seats': ('C', 18, (140, 139, 470, 184), [(146, 153, 465, 163), (146, 163, 183, 173)]),
-    'doc_p20_cloud': ('F', 1, (30, 151, 300, 271), [(73, 234, 291, 245), (36, 245, 286, 256), (36, 257, 291, 268)]),
-    'doc_p25_centre': ('A', 8, (84, 170, 522, 264), [(90, 199, 509, 212), (90, 212, 325, 224)]),
+    'doc_p13_seats': ('C', 18, (140, 139, 470, 184), [(441, 143, 466, 153), (146, 153, 465, 163), (146, 163, 183, 173)]),
+    'doc_p20_cloud': ('F', 1, (72.6, 234.6, 293, 246), [(73, 234, 291, 245)]),              # the spoken phrase only, large
+    'doc_p25_centre': ('A', 8, (270, 199, 458, 213), [(309, 200, 454, 212)]),            # three words and their neighbour, large
     'doc_p46_300m': ('C', 18, (140, 223, 470, 263.5), [(157, 223, 465, 233), (146, 233, 465, 243), (156, 253, 353, 263)]),
-    'doc_p51_contents': ('C', 3, (140, 200, 475, 392), [(147, 343, 444, 352), (254, 241, 358, 250)]),
+    'doc_p51_contents': ('C', 3, (140, 200, 475, 382.6), [(147, 343, 444, 352), (254, 241, 358, 250)]),
 }
 # each page lies on the made picture it replaced under the same words, dimmed, so the seven do not read as one repeated picture
 GROUND = {'doc_p01_title': 'an_p01_03', 'doc_p13_cover': 'an_p13_01', 'doc_p13_seats': 'an_p13_04', 'doc_p20_cloud': 'an_p20_03',
@@ -46,7 +46,7 @@ def main(folder):
                 hi = Image.new('RGB', im.size, 'white'); d = ImageDraw.Draw(hi)
                 for x0, y0, x1, y1 in marks: d.rectangle([(x0 - crop[0]) * s - 4, (y0 - crop[1]) * s, (x1 - crop[0]) * s + 4, (y1 - crop[1]) * s], fill=(255, 222, 70))
                 im = ImageChops.multiply(im, hi)
-            sheet = Image.new('RGB', (im.width + 2 * pad, max(im.height + 2 * pad, 520)), 'white')
+            sheet = Image.new('RGB', (im.width + 2 * pad, max(im.height + 2 * pad, 300)), 'white')
             sheet.paste(im, (pad, (sheet.height - im.height) // 2))
             under = Image.open(HERE / 'backgrounds' / f'{GROUND[name]}.jpg').convert('RGB').resize((W, H)).filter(ImageFilter.GaussianBlur(3))
             out = Image.fromarray((np.asarray(under, np.float32) * LIGHT).astype(np.uint8))
