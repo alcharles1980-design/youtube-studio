@@ -1,0 +1,12 @@
+Script draft 4, checks run by the scriptwriter, 30 Dec 2026, on a scratch copy with drafts/says_proposed_draft4b.yaml applied (claims.yaml itself unchanged by this agent). fix_quotes was run on the real folder.
+e606a4e2e14be6811356ed51d13d621203c9ec62b8c4fef0d21aadb44e3dbbb8  content/2026-12-30-anthropic/script.md
+== fix_quotes (real folder)
+NOTE FIX-QUOTES reviewed script = commit 10a1aabb
+FIX-QUOTES: PASS: 40 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+== claim_words
+WARN  CLAIM-WORDS SCREEN: c6e (row c158, c159, c163) "Its own prospectus: models have misbehaved": the voice says "some" ("publishers, by Reddit, and by some of its own subscribers over how their p"), the screen does not
+WARN  CLAIM-WORDS SCREEN: c6f (row c149) "What critics call "circular"": the voice says "some" ("For some critics, the deeper problem is the circ"), the screen does not
+CLAIM-WORDS: 2 to read
+== story_check
+lead Dario Amodei: 16 quote moments at words [151, 189, 307, 589, 640, 724, 841, 916, 1264, 1303, 1339, 1691, 1912, 2134, 2248, 2584] of 2830; longest stretch 352; undated quotes 0
+== precheck --stage script
