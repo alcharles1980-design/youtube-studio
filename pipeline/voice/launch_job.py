@@ -242,6 +242,27 @@ def fetch(job_id, prefix, price=PRICE_H, into=None, H=None, costs_path=None, vid
     return actual, None
 
 
+def job_env(prefix, ref_sha, exag='0.65', cfg='0.35', seeds='', only=0):
+    env = {'VOICE_REPO': REPO, 'VOICE_PREFIX': prefix, 'EXAG': exag, 'CFG': cfg, 'REF_SHA256': ref_sha}
+    if seeds: env['SEEDS'] = seeds
+    if only: env['ONLY'] = str(only)
+    return env
+
+
+def job_key(video, prefix, lines, env=None):
+    """The run record's key of a voice job: the video, the settings, the lines file and the job program, byte for byte."""
+    env = env or job_env(prefix, sha256(HERE / 'fenrir_ref.wav'))
+    return paidjob.key_of('voice', video, env, sha256(lines), sha256(HERE / 'job_full.py'))
+
+
+def voiced_already(video, prefix, lines):
+    """True only when the newest job under this prefix is exactly this one and its takes were fetched. Anything unsure: False (launch as usual)."""
+    try:
+        same = [r for r in paidjob.records('voice') if r.get('items') == [prefix]]
+        return bool(same) and same[-1]['key'] == job_key(video, prefix, lines) and same[-1].get('fetched') is True
+    except (OSError, KeyError, paidjob.Stop): return False
+
+
 def main(argv):
     a = argparse.ArgumentParser(description='voice job launcher'); a.add_argument('prefix', nargs='?'); a.add_argument('lines', nargs='?'); a.add_argument('--seeds', default='')
     a.add_argument('--only', type=int, default=0); a.add_argument('--timeout', type=int, default=5400); a.add_argument('--go', action='store_true')
@@ -294,16 +315,14 @@ def main(argv):
     if not REF.exists():            # an old clone without it: fetch the copy the jobs use
         import shutil; shutil.copyfile(hf_hub_download(REPO, 'fenrir_ref.wav', repo_type='dataset'), REF)
     ref_sha = sha256(REF)
-    env = {'VOICE_REPO': REPO, 'VOICE_PREFIX': o.prefix, 'EXAG': o.exag, 'CFG': o.cfg, 'REF_SHA256': ref_sha}
-    if o.seeds: env['SEEDS'] = o.seeds
-    if o.only: env['ONLY'] = str(o.only)
+    env = job_env(o.prefix, ref_sha, o.exag, o.cfg, o.seeds, o.only)
     cmd = ['bash', '-c', f'pip install -q huggingface_hub && hf download {REPO} {o.prefix}/job_full.py --repo-type dataset --local-dir /work && cd /work && python {o.prefix}/job_full.py']
 
     def prepare(tag):
         for src, dst in [(o.lines, f'{o.prefix}/lines.json'), (str(HERE / 'job_full.py'), f'{o.prefix}/job_full.py'), (str(REF), f'{o.prefix}/fenrir_ref.wav')]:
             api.upload_file(path_or_fileobj=src, path_in_repo=dst, repo_id=REPO, repo_type='dataset', commit_message=f'{o.prefix} voice job input')
 
-    key = paidjob.key_of('voice', video_dir.name, env, sha256(o.lines), sha256(HERE / 'job_full.py'))
+    key = job_key(video_dir.name, o.prefix, o.lines, env)
     rec = paidjob.start(api, kind='voice', video=video_dir.name, key=key, items=[o.prefix], flavor=FLAVOR, price_h=PRICE_H, timeout=o.timeout, est=round(c['est'], 2),
                         what=f"{o.what or 'voice job'} {video_dir.name} {o.prefix}, {n} lines x {takes} take, worst case round ${c['worst_round']:.2f}", approval=o.approval, again=o.again, block_done=True,
                         approved_by=('recorded approval: ' + o.approval) if o.approval else f'Claude (round worst case under ${LIMIT:g} and inside the budgets)',

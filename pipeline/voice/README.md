@@ -148,4 +148,6 @@ on only when at least two more recordings have been judged by Albert and he says
   Flatter = two of: pitch movement between sentences under 0.78 st, pace variation under 0.08, loudness variation under 0.27 dB. More distant =
   clarity under 8.4 dB. Breaths, long pauses, pitch inside a sentence, pitch spread and echo time are shown and never decide.
   Limits and the recordings behind them: `pipeline/qa/first_chapter.json`. His ear decides.
+- `launch` leaves a chapter 1 job out only when that very job file was voiced and fetched under this name (the run record on this machine).
+  After a changed setting or line, fetch into a NEW takes folder: takes are matched by their words, so an old take could be picked.
 Tests: `tests/test_first_chapter.py`.

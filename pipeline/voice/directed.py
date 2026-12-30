@@ -159,15 +159,14 @@ def launch(a):
         if not files: raise SystemExit(F.hold(load(held[0]), v.parent))
         print(f'STOPS AFTER CHAPTER 1: launching job(s) {[number(f) for f in files]}; job(s) {[number(f) for f in held]} wait. Then: fetch, '
               f'assemble --first-chapter (it checks the voice), and this launch command again.')
-    else:                                             # the chapter jobs of a checked voice already gave their takes: never voiced twice
-        checked = [f for f in files if not F.beyond(load(f)) and not all(r.get('new_only') for r in load(f))]
-        rec = F.read_record(v.parent)
+    else:
         note = None if a.first_only else next(filter(None, (F.concern(load(f), v.parent) for f in files)), None)
         if note: print(note)
-        checked = [f for f in checked if rec and all(F.said([r['say']]) in rec.get('said', '') for r in load(f) if not str(r.get('sec', '')).lower().startswith(('hook', 'promise')))]
-        if checked and len(checked) < len(files) and rec.get('voice') == F.key_of_rows(load(checked[0]), v.parent):
-            files = [f for f in files if f not in checked]
-            print(f'chapter 1 job(s) {[number(f) for f in checked]} are voiced already (first-chapter check on record): not launched again')
+        import launch_job as L                         # flat_review1:F1: left out only when this very job was voiced and fetched under this name
+        done = [f for f in files if not F.beyond(load(f)) and L.voiced_already(v.parent.name, prefix(a, number(f)), f)]
+        if done and len(done) < len(files):
+            files = [f for f in files if f not in done]
+            print(f'chapter 1 job(s) {[number(f) for f in done]} are voiced and fetched already (run record of the same job file): not launched again')
     print(f'{len(files)} of {n} jobs x timeout {a.timeout} s x ${PRICE_H}/h: worst case ${len(files) * a.timeout / 3600 * PRICE_H:.2f}')
     p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), a.video, '--stage', 'voice', '--lines', str(v / f'{a.name}_joined_lines.json')], capture_output=True, text=True, cwd=ROOT)
     print(f'contract_check on {a.name}_joined_lines.json:', p.stdout.strip().splitlines()[-1])
@@ -201,7 +200,10 @@ def fetch(a):
         else:
             tar = H.hf_hub_download(L.REPO, f'{prefix(a, j)}/wav.tar', repo_type='dataset'); L.unpack(tar, d)
             print(f'job {j}: takes fetched; no job id found in costs.csv: run launch_job.py --fetch for its cost')
-        d.mkdir(parents=True, exist_ok=True); shutil.copy(jobfile(v, a.version, j), d / 'rows.json')      # what these takes say
+        d.mkdir(parents=True, exist_ok=True)
+        if (d / 'rows.json').exists() and (d / 'rows.json').read_bytes() != jobfile(v, a.version, j).read_bytes():
+            (d / 'analysis.json').unlink(missing_ok=True)      # another job under this number: the cached measures are of the old takes
+        shutil.copy(jobfile(v, a.version, j), d / 'rows.json')      # what these takes say
         try: shutil.copy(H.hf_hub_download(L.REPO, f'{prefix(a, j)}/words.json', repo_type='dataset'), d / 'words.json')
         except Exception: print(f'job {j}: no words.json (the takes will be transcribed here)')
 

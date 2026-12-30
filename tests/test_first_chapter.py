@@ -5,7 +5,7 @@ import json, pathlib, sys, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / 'pipeline/voice')]
 import numpy as np, soundfile as sf
-import first_chapter as F, directed as X, launch_job as L
+import first_chapter as F, directed as X, launch_job as L, paidjob
 
 SR = 24000
 fails = []
@@ -132,6 +132,12 @@ def video(d):
 
 
 def voice_step(d):
+    (d / 'runs').mkdir(); keep_dir, paidjob.state_dir = paidjob.state_dir, lambda: d / 'runs'
+    try: _voice_step(d)
+    finally: paidjob.state_dir = keep_dir
+
+
+def _voice_step(d):
     film, v, lines = video(d)
     X.main(['prepare', str(film), '--version', 'A', '--takes', '1', '--jobs', '4'])
     jobs = [json.loads(f.read_text()) for f in X.jobfiles(v, 'A')]
@@ -146,13 +152,11 @@ def voice_step(d):
     try:
         X.main(go); expect(voiced() == first, f'before the check, jobs {voiced()} were launched, not only {first}')
         key = F.key_of(film, 'v5', 'A')
-        F.write_record(film, dict(voice=key, result=F.OUTSIDE, why=['flatter'], continued=None, said=F.said(l['say'] for l in lines[:4])))
+        F.write_record(film, dict(voice=key, result=F.OUTSIDE, why=['flatter'], continued=None))
         ran.clear(); X.main(go); expect(voiced() == first, f'a stopped voice launched {voiced()}')
         F.carry_on(film, 'He heard it and said carry on')
+        bought(film, [f for f in X.jobfiles(v, 'A') if not F.beyond(json.loads(f.read_text()))])
         ran.clear(); X.main(go); expect(voiced() == rest, f'after continue, {voiced()} launched, not the rest {rest}')
-        rec = F.read_record(film); F.write_record(film, dict(rec, said=' other words '))
-        ran.clear(); X.main(go); expect(voiced() == first + rest, f'chapter 1 words changed since the check, yet only {voiced()} launched')
-        F.write_record(film, rec)
         (v / 'v5_settings.json').write_text((v / 'v5_settings.json').read_text().replace('0.6', '0.9'))
         ran.clear(); X.main(go); expect(voiced() == first, f'other settings are another voice, yet {voiced()} launched')
     finally: X.subprocess.run = real
@@ -216,8 +220,81 @@ def assemble_step(d):
     expect(not (d / 'takes/out/body.wav').exists() and (d / 'takes/out/chapter.wav').exists(), 'the sample step made more than the sample')
 
 
+def bought(film, files, name='v5'):
+    """The run records of these job files as really voiced and fetched under --name (what paidjob keeps)."""
+    for f in files:
+        j = int(f.stem.rsplit('job', 1)[1]); prefix = f'spx{name}a{j}'
+        key = L.job_key(film.name, prefix, f) if hasattr(L, 'job_key') else 'none'
+        n = len(list(paidjob.state_dir().glob('*.json')))
+        paidjob.save(dict(tag=f't{n}', kind='voice', video=film.name, key=key, items=[prefix], state='closed', stage='COMPLETED', fetched=True, actual_written=True, worst=0, est=0, created=f'2027-01-01T00:00:{n:02d}Z'))
+
+
+def skip_only_what_was_voiced(d):
+    """flat_review1:F1: chapter 1 jobs are left out only when the very same job file was voiced and fetched under this name."""
+    film, v, lines = video(d)
+    (d / 'runs').mkdir(); keep_dir, paidjob.state_dir = paidjob.state_dir, lambda: d / 'runs'
+    ran = []
+    class R: returncode, stdout, stderr = 0, 'job ok', ''
+    real, X.subprocess.run = X.subprocess.run, lambda cmd, **k: ran.append(cmd) or R()
+    def launched(*extra):
+        ran.clear(); X.main(['launch', str(film), '--version', 'A', '--go', *extra])
+        return [int(pathlib.Path(c[3]).stem.rsplit('job', 1)[1]) for c in ran if 'launch_job.py' in str(c[1])]
+    st = json.loads((v / 'v5_settings.json').read_text()); st['categories']['lively'] = {'A': [.9, .3], 'B': [1, .3], 'level': 0}
+    (v / 'v5_settings.json').write_text(json.dumps(st))
+    prep = lambda *a: X.main(['prepare', str(film), '--version', 'A', '--takes', '1', '--jobs', '4', *a])
+    def checked():      # a first-chapter record of this voice and these words, as `assemble --first-chapter` leaves it
+        F.write_record(film, dict(voice=F.key_of(film, 'v5', 'A'), result=F.OUTSIDE, why=['flatter'], continued=None))
+    try:
+        prep(); first = [f for f in X.jobfiles(v, 'A') if not F.beyond(json.loads(f.read_text()))]
+        checked()
+        expect(launched() == [1, 2, 3, 4], 'a check on record, nothing bought: a chapter job was left out')
+        bought(film, first)
+        expect(launched() == [3, 4], 'the honest skip: chapter jobs voiced and fetched were launched again')
+        expect(launched('--first-only') == [1, 2], 'nothing left to launch is reported as success instead of going to the launcher, as main does')
+        bought(film, X.jobfiles(v, 'A'))
+        expect(launched() == [3, 4], 'jobs past chapter 1 are never left out, voiced or not')
+        for r in (d / 'runs').glob('*.json'): r.write_text(r.read_text().replace('"fetched": true', '"fetched": false'))
+        expect(launched() == [1, 2, 3, 4], 'takes never fetched, yet the job was left out')
+        st['paragraphs'].update({'2': 'lively', '3': 'lively'}); (v / 'v5_settings.json').write_text(json.dumps(st)); prep()
+        moved = {int(f.stem.rsplit('job', 1)[1]) for f in X.jobfiles(v, 'A') if any(r['para'] in (2, 3) for r in json.loads(f.read_text()))}
+        expect(moved <= set(launched()), 'chapter 1 moved to a livelier category: the new takes are not voiced')
+        changed = [f for f in X.jobfiles(v, 'A') if not F.beyond(json.loads(f.read_text()))]
+        bought(film, changed); checked()
+        lines[0].update(text='A new hook.', say='A new hook.'); (v / 'lines.json').write_text(json.dumps(lines))
+        D = json.loads((v / 'v5_direction.json').read_text()); D['paragraphs'][0]['sentences'][0]['text'] = 'A new hook.'; (v / 'v5_direction.json').write_text(json.dumps(D))
+        prep()
+        hook = [int(f.stem.rsplit('job', 1)[1]) for f in X.jobfiles(v, 'A') if 'A new hook.' in f.read_text()]
+        expect(hook[0] in launched(), 'a rewritten hook is never voiced')
+        bought(film, [f for f in X.jobfiles(v, 'A') if not F.beyond(json.loads(f.read_text()))]); checked()
+        prep('--name', 'v7')
+        (v / 'v7_direction.json').write_text((v / 'v5_direction.json').read_text())
+        expect(launched('--name', 'v7') == [1, 2, 3, 4], 'another --name: its chapter 1 has no takes, yet it was left out')
+        prep(); bought(film, [f for f in X.jobfiles(v, 'A') if not F.beyond(json.loads(f.read_text()))])
+        paidjob.save(dict(tag='later', kind='voice', video='other', key='x', items=['spxv5a1'], state='closed', stage='COMPLETED', fetched=True, actual_written=True, worst=0, est=0, created='2027-02-01T00:00:00Z'))
+        expect(1 in launched(), 'a later job under the same prefix wrote over the takes, yet the job was left out')
+    finally: X.subprocess.run = real; paidjob.state_dir = keep_dir
+
+
+def changed_job_drops_cached_measures(d):
+    """A job fetched again with other words or settings must be measured again, not read from the cache of the old takes."""
+    film, v, lines = video(d)
+    X.main(['prepare', str(film), '--version', 'A', '--takes', '1', '--jobs', '4'])
+    old = d / 'takes/j1'; old.mkdir(parents=True); (old / 'rows.json').write_text('[]'); (old / 'analysis.json').write_text('{}')
+    H = types.SimpleNamespace(HfApi=lambda: types.SimpleNamespace(list_jobs=lambda: []), hf_hub_download=lambda repo, f, **k: str(v / 'lines.json'))
+    keep = L.hf, L.unpack
+    L.hf, L.unpack = lambda: H, lambda *a: 0
+    try:
+        go = ['fetch', str(film), '--version', 'A', '--into', str(d / 'takes')]
+        X.main(go); expect(not (old / 'analysis.json').exists(), 'measures of the old takes were kept')
+        (old / 'analysis.json').write_text('{}'); X.main(go); expect((old / 'analysis.json').exists(), 'the cache of unchanged takes was dropped')
+    finally: L.hf, L.unpack = keep
+
+
 def main():
     judged_recordings()
+    expect(F.beyond([dict(sec='Chapter 10: Ten')]) and not F.beyond([dict(sec='Chapter 1: One')]), 'chapter 10 counts as chapter 1')
+    for f in (skip_only_what_was_voiced, changed_job_drops_cached_measures):
+        with tempfile.TemporaryDirectory() as d: f(pathlib.Path(d))
     with tempfile.TemporaryDirectory() as d: advice_only(pathlib.Path(d))
     for f in (measured_sound, voice_step, assemble_step):      # the switch turned on: it must still hold
         with tempfile.TemporaryDirectory() as d:

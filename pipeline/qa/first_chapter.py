@@ -35,11 +35,6 @@ def first_chapter(rows):
     return [r for r, s in zip(rows, secs) if first is None or s == first]
 
 
-def said(lines):
-    """The words of these lines, plain, to tell later whether a job's passages are the ones that were measured."""
-    return ' ' + ' '.join(w for t in lines for w in re.findall(r"[a-z0-9']+", str(t).lower())) + ' '
-
-
 def breaths_before_words(a, sr):
     """-> times (s) of a breath or mouth noise standing in a pause, loud enough to hear, with a word right after it (V17)."""
     from directed import islands, is_breath
@@ -84,8 +79,7 @@ def measure(wav, sentences):
     metrics = {'clarity_db': clarity, 'fade_ms': fade, 'breaths_before_words_per_min': round(len(breaths) / (len(a) / S.SR / 60), 2),
                'pitch_within_st': round(float(np.median(inside)), 2), 'pitch_level_sd_st': m['pitch_level_sd_st'], 'pitch_step_median_st': m['pitch_step_median_st'],
                'rate_cv': m['rate_cv'], 'loudness_sd_db': m['loudness_sd_db'], 'long_pause_share': m['long_pause_share']}
-    return metrics, {'sentences': len(part), 'seconds': round(len(a) / S.SR, 1), 'breaths_at_s': [round(t + t0, 2) for t in breaths],
-                     'said': said(r.get('say') or r.get('text') for r in part)}
+    return metrics, {'sentences': len(part), 'seconds': round(len(a) / S.SR, 1), 'breaths_at_s': [round(t + t0, 2) for t in breaths]}
 
 
 def load_config(path=None):
@@ -123,12 +117,13 @@ def voice_key(settings, ref=None):
 
 
 def key_of(video, name=None, version=None, exag='0.65', cfg='0.35'):
-    """The voice of a video's job: a directed narration (name v5 / v6, version A / B) reads its settings file; else the two job settings."""
+    """The voice of a video's job: a directed narration (name v5 / v6, version A / B) reads its whole settings file; else the two job settings.
+    Any change to it (categories, a paragraph's category, variants) or another name is another voice, to be checked again."""
     if not name: return voice_key([float(exag), float(cfg)])
     v = pathlib.Path(video) / 'voice'
     f = v / f'{name}_settings.json'
     st = json.loads((f if f.exists() else v / 'v5_settings.json').read_text())
-    return voice_key([st.get('categories'), st.get('chain', 'raw'), version])
+    return voice_key([st, name, version])
 
 
 def key_of_rows(rows, video, exag='0.65', cfg='0.35'):
@@ -180,7 +175,7 @@ def beyond(rows):
     for r in rows:
         s = str(r.get('sec', '')).lower()
         if s in ('payoff', 'close'): return True
-        if s.startswith('chapter') and not s.startswith('chapter 1'): return True
+        if s.startswith('chapter') and not re.match(r'chapter 1\b', s): return True
     return False
 
 
