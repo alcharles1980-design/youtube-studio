@@ -78,7 +78,7 @@ with tempfile.TemporaryDirectory() as t:
     refused('df prints no number', push(good, shim('df', '', 'echo nonsense; exit 0')), 'could not be read (df)')
     r = push(good, shim('df', '', r'printf "h\nfs 900000 1 61440 1%% /tmp\n"; exit 0'))
     check('refused: under the disk floor, in plain words with the two figures', r.returncode != 0 and '60 MB free' in r.stderr and '500 MB' in r.stderr and calls() == '', (r.returncode, r.stderr))
-    refused('python3 is missing', push(good, shim('python3', '', 'exit 127')), 'the repo test (on a clean copy')
+    refused('python3 is missing', push(good, shim('python3', '', 'exit 127')), 'the secret scan of the commits being sent could not run')
     for name, sha in broken.items(): refused(name, push(sha), 'the repo test (on a clean copy')
     (work / '.agent-team.yaml').unlink(); r = push(bad); g('checkout', '-q', '.agent-team.yaml')
     refused('a red commit pushed from a folder that has lost its .agent-team.yaml', r, 'the repo test (on a clean copy')

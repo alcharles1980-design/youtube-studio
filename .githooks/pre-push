@@ -81,13 +81,32 @@ repo_test_on() {  # repo_test_on <sha>: returns the checks' own status; anything
   ( cd "$D/clean" && unset $VARS && bash scripts/repo_ci.sh --test --static ) >>"$LOG" 2>&1; local rc=$?
   git worktree remove --force "$D/clean" >/dev/null 2>&1; rm -rf "$D"; return $rc
 }
+# SECRET SCAN (P45, 29 Dec 2026): every line ADDED by EVERY commit being sent, not only the tip: a key added and removed again in the same push
+# still goes out to this public repo. It runs for every ref, the ship's tested commit and an allowed main push included. .githooks/scan_push.py.
+TIPS=(); HAVE=()
+for line in "${REFS[@]}"; do
+  split_ref "$line"
+  case "$remote_sha" in *[!0]*) HAVE+=(--have "$remote_sha") ;; esac      # what the remote holds now (all zeros: a new ref)
+  case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
+  git cat-file -e "$local_sha^{commit}" 2>/dev/null || refuse "$local_sha is not a commit this clone can read, so it cannot be checked"
+  TIPS+=(--tip "$local_sha")
+done
+if [ "${#TIPS[@]}" -gt 0 ]; then
+  SCAN="$(dirname "${BASH_SOURCE[0]}")/scan_push.py"
+  [ -f "$SCAN" ] || refuse "$SCAN is missing, so the commits cannot be scanned for secrets"
+  python3 -B "$SCAN" --remote "${1:-}" "${TIPS[@]}" "${HAVE[@]}" >&2
+  case $? in
+    0) ;;
+    1) refuse "a secret-shaped string is in the commits being sent (list above). Removing it in a NEW commit is not enough: rewrite those commits, and rotate the key if it is real" ;;
+    *) refuse "the secret scan of the commits being sent could not run (see above)" ;;
+  esac
+fi
 TESTED=""
 for line in "${REFS[@]}"; do
   split_ref "$line"
   case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
   case " $TESTED " in *" $local_sha "*) continue ;; esac
   TESTED="$TESTED $local_sha"
-  git cat-file -e "$local_sha^{commit}" 2>/dev/null || refuse "$local_sha is not a commit this clone can read, so it cannot be checked"
   if [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
     echo "pre-push: !!! repo test SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge !!!" >&2; continue
   fi
