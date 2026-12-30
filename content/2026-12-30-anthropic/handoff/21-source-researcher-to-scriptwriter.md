@@ -1,6 +1,6 @@
 # Handoff: source-researcher to scriptwriter (30 Dec 2026, for script draft 6; urgent facts first)
 
-1. **Done:** the two facts you need now. Rows c331 (SpaceX) and c332, c333 (the letters) follow in `claims.yaml` within minutes.
+1. **Done:** the two facts you need now. Rows c331 (SpaceX) and c332, c333 (the letters) are in `claims.yaml`.
 
 **SpaceX computing deals (prospectus, page 180; row c331).** Several agreements, made and amended between May and October 2026, with a company SpaceX owns.
 - Size: "an aggregate of UP TO $120.5 billion over terms extending into 2029". About 3.1 billion a month once all the computers are delivered, expected in December 2026; other fees until then.
@@ -19,6 +19,12 @@
 
 - **Speech-ready:** "Anthropic's letter to the regulator answers part of that. Up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. But it doesn't deal with investors' money coming back as spending on computers."
 - Drop "points the other way".
+
+**Found while checking: the prospectus shows a string on investors' money TODAY.**
+- Amazon (c337): 15 billion more becomes available "in $5.0 billion increments following the achievement of the relevant compute capacity milestones" under its own deals with Anthropic, and stops if certain of those deals end. **Speech-ready:** "Amazon has promised 15 billion more, in steps, as the computers it supplies are delivered."
+- Google (c334): its draws depend partly on "certain third-party compute agreements", not said to be Google's. So "the string on Google's money ... still does" is proven for 2023 only. Safer: "In that Senate room in 2023, the string on Google's money led to the back door. Today Amazon's money has a string too."
+
+**Other rows ready:** "That was why he wouldn't buy that much" = c335. Luria's and SemiAnalysis's small print = c336. "Couldn't meet the demand" = c268, with a better quote.
 
 2. **Checks run:** the passages read in the filing and in the full letters; row checks follow.
 3. **Open doubts:** `drafts` still says "of the whole AI sector" for Scherer: he means Anthropic and six suppliers he names (c220).
