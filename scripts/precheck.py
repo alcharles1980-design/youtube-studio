@@ -2,6 +2,7 @@
 """One pre-review command: every automatic check, one PASS / FAIL table (20 Dec 2026, Albert's speed-up plan item 2; PILOT_LESSONS 118).
 
 usage: python3 scripts/precheck.py content/<folder> [--stage script|pictures|render] [--serial] [--json]
+  A NOTE row does not fail: still areas, bare background and shot rotation only advise on scene films (Albert, 29 Dec 2026).
   --stage  script   (default when no pictures exist) ai_tells (known-wrong wording, R10 fragments), fix_quotes, contract_check --stage script, quote_ground, xbrl_match, evidence_check
            pictures the script checks + scene_events, card_sources, overlay_overlap, docpage_quotes, media_listed, variety_check, R18 imagery checks (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check, ai_disclosure), info_check, plan_holds, frame_fill (the newest pictures pack's stills),
                     contract_check --stage render (the PICTURES-REVIEW / ROUNDS-PICTURES / LISTEN-BODY lines are what the later reviews and voice produce, so they are shown but do not count here)
@@ -75,6 +76,7 @@ def tool(name, script, args_fn, ok_if=None):
         if r is None: return 'FAIL', why
         if 'Traceback' in r.stderr: return 'FAIL', 'crashed: ' + last(r.stderr)
         out = r.stdout + r.stderr; ok = ok_if(out) if ok_if else r.returncode == 0
+        ctx.get('out', []).append(out)
         bad = [l for l in out.splitlines() if l.startswith('FAIL')]
         return ('PASS' if ok else 'FAIL'), (bad[0][:180] + (f' (+{len(bad) - 1} more)' if len(bad) > 1 else '') if bad and not ok else last(out))
     return f
@@ -108,6 +110,35 @@ def frame_fill(v, ctx):
     return tool('', 'frame_fill.py', lambda v_, c: [v_, pack, '--quiet'])(v, ctx)
 
 
+def advises(label, fn):
+    """MOTION / FRAME / SHOTS on a scene film (scene_plan.advisory; Albert, 29 Dec 2026): findings or no measurement give NOTE, which does not fail the run."""
+    def f(v, ctx):
+        sys.path.insert(0, str(QA)); import scene_plan
+        if not scene_plan.advisory(v, label): return fn(v, ctx)
+        if label == 'SHOTS': return shots(v)
+        ctx = dict(ctx, out=[])
+        try: s, d = fn(v, ctx)
+        except Exception as e: s, d = 'FAIL', f'{type(e).__name__}: {str(e)[:150]}'
+        out = ''.join(ctx['out'])
+        found = [l for l in out.splitlines() if l.startswith('FAIL FRAME-FILL ' if label == 'FRAME' else 'FAIL ') or '(advisory, ' in l]
+        unread = 'no probe film' in out or 'could not read' in out or 'no pictures in the plan' in out
+        if s == 'PASS' and not found and not unread: return s, d
+        measured = bool(found) and 'could not read' not in out
+        return 'NOTE', scene_plan.advisory_text(len(found) if measured else None, found[0][:120] if found else d[:120])
+    return f
+
+
+def shots(v):
+    """SHOTS on a scene film, read from the check's own findings (not its printed text): P28 fails and is said first; the rest is a NOTE."""
+    import scene_plan, shot_kind
+    try: fails, warns, info = shot_kind.run(v)
+    except Exception as e: return 'NOTE', scene_plan.advisory_text(None, f'could not run: {type(e).__name__}: {str(e)[:100]}')
+    must, rest = shot_kind.split(fails)
+    if must: return 'FAIL', f'{must[0][:140]} (+{len(must) - 1} more that block' + (f'; {len(rest)} NOTE)' if rest else ')')
+    if rest or info in shot_kind.NOT_JUDGED: return 'NOTE', scene_plan.advisory_text(len(rest) if rest else None, (rest or warns or [info])[0][:120])
+    return 'PASS', info
+
+
 def has(v, rel): return (pathlib.Path(v) / rel).exists()
 
 
@@ -135,7 +166,8 @@ def checks(v, stage):
              ('media_listed', tool('media_listed', 'media_listed.py', env_vis), spec or scene, 'no visuals/spec.py yet'),
              ('frame_fill', frame_fill, spec or scene, 'no visuals/spec.py yet'),
              ('contract render', contract('render', SET_ASIDE if stage == 'pictures' else ()), spec or scene, 'no visuals/spec.py yet')]
-    return rows
+    labels = {'motion_check': 'MOTION', 'frame_fill': 'FRAME', 'shot_kind': 'SHOTS'}
+    return [(n, advises(labels[n], fn) if n in labels else fn, ok, why) for n, fn, ok, why in rows]
 
 
 def run(folder, stage, serial=False):
