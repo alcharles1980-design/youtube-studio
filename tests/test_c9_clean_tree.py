@@ -2,12 +2,14 @@
 Run: python3 tests/test_c9_clean_tree.py   (about 3 to 4 minutes on 2 processors; it does not run the test files, tests/check_repo.py checks the tree after each of them)
 Builds a scratch git repo from the tracked files of this one (as they are now), then runs every command those three run, and after EACH one
 `git status --short` must be empty. The commands run side by side (30 Dec 2026: one after the other they passed the 900 s limit on GitHub), one copy of
-the scratch repo per worker, put back to the base commit before each job; ship.sh and then check_repo.py stay one job, so the lints see what ship committed:  session.sh end, state.py check, engine.py check / board --check, evals.py run / cards --check / lessons --check,
+the scratch repo per worker, put back to the base commit before each job; ship.sh and then check_repo.py stay one job, so the lints see what ship committed. A command also
+fails if it leaves an ignored file or a file under .git that scripts/c9_traces.py does not list, so no command can depend on an earlier one unseen:  session.sh end, state.py check, engine.py check / board --check, evals.py run / cards --check / lessons --check,
 learn.py --check-urgent --dry-run and --verify-corrections, approve.py check, skill_lint.py, adapter.py check, scripts/ship.sh (up to its push), and tests/check_repo.py --no-tests.
 `learn.py` WITHOUT --dry-run writes tracked files (skill LEARNINGS.md, memory/MEMORY.md): it is run only by the session-start and session-end HOOKS, never by a check; this test fails if
 session.sh or ship.sh ever call it without --dry-run / --check-urgent. A command that session.sh or ship.sh call and this test does not list FAILS the test (add it)."""
 import concurrent.futures, os, pathlib, queue, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts')); import c9_traces
 fails = []
 
 # 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
@@ -34,14 +36,19 @@ try:
     (d / 'learning/retros').mkdir(parents=True, exist_ok=True); (d / 'learning/retros/c9test.jsonl').write_text('{"task": "c9 scratch", "outcome": "success"}\n')
     g('add', '-A'); g('commit', '-qm', 'retro', '--no-verify')
     base = g('rev-parse', 'HEAD').stdout.strip(); assert base, 'the scratch repo has no commit'
+    tracked = lambda repo: set(g('ls-files', '-z', repo=repo).stdout.split('\0')) - {''}      # as of now: ship.sh commits pages
     def run(repo, label, *cmd, extra=None):
         e = dict(env, CLAUDE_PROJECT_DIR=str(repo)); e.update(extra or {})
+        before = c9_traces.snapshot(repo, tracked(repo))
         r = subprocess.run(list(cmd), cwd=repo, capture_output=True, text=True, env=e, timeout=900)
         st = g('status', '--short', repo=repo)
         assert st.returncode == 0, f'git status failed after {label}: {st.stderr}'
         st = st.stdout.strip()
         print(('ok   ' if not st else 'FAIL ') + f'{label} (exit {r.returncode}) leaves no tracked or new file changed', flush=True)
         if st: fails.append(f'{label} left files changed:\n' + st[:600]); g('checkout', '-q', '--', '.', repo=repo); g('clean', '-fdq', repo=repo)
+        # a command that leaves anything the next one could read makes the answer depend on the order, which is not fixed here
+        left = c9_traces.new_traces(label, before, c9_traces.snapshot(repo, tracked(repo)))
+        if left: print(f'FAIL {label} leaves a trace the next command could read'); fails.append(f'{label} left an unlisted trace (scripts/c9_traces.py): ' + ', '.join(left[:8]))
     py = sys.executable
     jobs = []      # each job is a list of commands run in order in one copy
     def job(*cmd, **kw): jobs.append([(cmd, kw)])
