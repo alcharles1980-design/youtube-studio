@@ -207,3 +207,6 @@
 
 ## Albert, 28 Dec 2026 23:23 and 23:31 ET: SpaceX v5 is "very good"; v6 fixes the joins, tells the founder's story, drops the repeated label
 - 28 Dec 2026: v5's look, pace, text and voice stay the reference. New: V18 (no scrap of voice), P31 (whole objects), P32 (one illustration line at the end), R27 (the founder's own words and turning points in every company story). Lessons 228 to 232. His words: memory/CORRECTIONS.md.
+
+## Albert, 29 Dec 2026 19:03 ET: still areas, bare background and shot rotation only advise on scene films
+- 2026-12-29 19:03 ET: He was asked: "Three picture checks (still areas, bare background, similar shots in a row): v7 still fails them, mostly because they misread this film style. May I stop using them on films like this?" Albert, 29 Dec 2026 19:03 ET: "4. Ok". Films like this = filmed from visuals/SCENES.yaml (`scene_plan.filmed`). MOTION (`motion_check.py`), FRAME (`frame_fill.py`) and SHOTS (`shot_kind.py`) are still run and shown as one NOTE line with the count; they do not block, and "not measured" only advises too. Decided in one place (`scene_plan.advisory`). Every other check (including no 3D, no flashing) and every other video: unchanged.

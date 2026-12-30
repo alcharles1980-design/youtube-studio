@@ -51,6 +51,8 @@ LISTEN_PIP = ['faster-whisper==1.2.1', 'ctranslate2==4.9.5', 'librosa==0.11.0', 
 LISTEN_PRELOAD = ('import librosa; from faster_whisper.utils import download_model; [download_model(m) for m in ("small.en", "medium.en")]; '
                   'from huggingface_hub import hf_hub_download as g; [g("Xenova/wav2vec2-base-960h", f) for f in ("vocab.json", "onnx/model.onnx")]')
 LISTEN_SIDE = 3      # checks running side by side on the 8 cores
+# the pack writes '<NAME> NOTE (...)' only where scene_plan.advisory says these three advise (Albert, 29 Dec 2026): never a red, whatever the line goes on to say
+ADVISES = r'^(MOTION|FRAME|SHOTS) NOTE\b'
 PACK_LINES = ('PACE', 'INFO', 'FRAME', 'VARIETY', 'UNIQUE', 'ARCHIVE', 'MOTION', 'LAYOUT', 'TEXTFIT', 'COUNT', 'NEARCOPY', 'SCENES', 'SHOTS', 'OCR', 'NOTEMATCH', 'LEGIBILITY')
 NOTE_SCREEN_SKIP = 'note_screen NOT RUN: a scene film is built from visuals/SCENES.yaml, and this check reads the picture notes against visuals/spec.py, which is not that film'
 # the caches of the model checks go back with the pack: the gates on the workstation read them there (each file is named by the sha of what was read)
@@ -204,12 +206,13 @@ def repo_failures(out):
 
 def map_failures(text):
     """the verdict lines at the head of a pictures pack's map.md ('PACE FAIL ...', 'INFO NOT RUN ...'), and any check that could not run (it must never pass quietly)"""
-    return [l[:300] for l in text.split('\n')[:30] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|NOT RUN\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
+    return [l[:300] for l in text.split('\n')[:30] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|NOT RUN\b|.*could not run|.*\b\1: skipped\b)', l)      # a check that crashed reads "X PASS (...): X: skipped"
+            and not re.match(ADVISES, l)]
 
 
 def absent_lines(text):
     """-> a NOT RUN line for every pack check map.md says nothing about (a pack that stopped early, or a check that returned without a word)"""
-    return [f'{n} NOT RUN (map.md has no verdict line for it)' for n in PACK_LINES if not re.search(rf'(?m)^{n} (PASS|WARN|FAIL|NOT RUN|N/A)\b', text)]
+    return [f'{n} NOT RUN (map.md has no verdict line for it)' for n in PACK_LINES if not re.search(rf'(?m)^{n} (PASS|WARN|NOTE|FAIL|NOT RUN|N/A)\b', text)]
 
 
 def cpus():
