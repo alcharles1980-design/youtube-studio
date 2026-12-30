@@ -4,7 +4,7 @@
 and the fact check would also be Claude. Every judgement below about Anthropic and its rivals carries that. Albert may
 want one reader or fact check that is not an Anthropic model.
 
-Proposed line for the film and the description: **"This video is made with Claude, an AI made by Anthropic."**
+Disclosure line for the film and description, proposed 29 Dec: **removed** by Albert, 30 Dec 2026 03:28 ET ("Remove it"). Do not use it; claim or suggest no independence from Anthropic.
 
 Move this folder's content into the video's `research/` when the folder is made. Web text below is quoted data.
 Marks: **[F]** = the SEC prospectus, opened by me. **[R]** = a press or web page I opened. **[2nd]** = second-hand, not opened.
@@ -204,7 +204,7 @@ not a forecast; Casual Finance said a form of it, so it is not ours alone.
 - **Securities:** the company is listed. No price talk, no target, no "buy", no forecast. The founder letter and the
   filing contain forward-looking claims: say them as claims. The IPO quiet period is not our question, but take no
   money or material from the company.
-- **Conflict:** disclosure on screen near the start and in the description. Critics get their own chapter. No praise
+- **Conflict:** no Claude-and-Anthropic line (removed, see the top); claim no independence. Critics get their own chapter. No praise
   words of ours. The fact check should test every favourable line first.
 - **Defamation:** "alleges", "settled", "ruled", with the date; say the answer to each. For Bartz the company says it
   disputes any wrongdoing; keep that beside the $1.5bn.
@@ -221,8 +221,22 @@ not a forecast; Casual Finance said a form of it, so it is not ours alone.
 ## 7. Approval packet (for the main chat to ask)
 - Topic: Anthropic (row 36). Title A: "Where Does Anthropic's $17 Billion Go?" Angle: follow the money, who ends up with it.
 - Title B: "Anthropic's $900 Billion Bet, Explained". Also needed: yes or no to a painted portrait of Dario Amodei.
-- Say with it: demand real, novelty limited, made by Claude.
+- Say with it (to Albert, not in the film): demand real, novelty limited, made by Claude.
 
 Handoff (no video folder yet): from scout to the main chat. Done: demand, angle, titles, source map, our sum, risks.
 Next: put section 7 to Albert with `scripts/approve.py ask`; after his yes, source-researcher. Not ticked: any box.
 Suggestion: NEW. `prevideo.py` prints "NO DATA" when yt-dlp or trendspy is not installed; it should say "not installed".
+
+## 8. Addendum, 30 Dec 2026 (scout): the rivals that were still unread, and two corrections
+Transcripts read and not kept. Everything about a rival below is our note on quoted material.
+| Video | What it does | What it lacks |
+|---|---|---|
+| The Money Timeline, 71K | **The closest to our question:** who gets paid first and last, told as a queue at a cashier's window, with a "till"; Google's floor, SpaceX's 90-day exit, founders' votes and share sale, the February bankruptcy line; ends on a monthly number to watch. Uses pre-pricing figures ($74 a share) | no split of the computer bill; no size of the clouds' cut; the customer's dollar is not followed |
+| Patrick Boyle, 1.77M | paper loss, governance, commitments, the circle; says the clouds take a cut; host on camera, sponsor early | half-year draft figures; no size of the cut; no founder money promise |
+| Think School, 1.19M | cost per $100 of sales, paper loss, four futures, the debt risk; says about $715bn cannot be cancelled | no serving-against-building split; no clouds' cut |
+| Bloomberg Originals, 4.21M | interview profile: founders, safety, Pentagon | no income, losses, commitments or who gets paid |
+
+**Corrections to sections 1 and 2 above:** (1) "which promises can be cancelled" is NOT missing from the field: Think School gives it. (2) The Money Timeline reached 3.2 times its channel's middle (`winners.csv`); section 1 says "not measured".
+**Gaps that stand:** what the computers are used for; the size of the clouds' cut.
+**For the writer (rule R9):** The Money Timeline uses a queue at a window, a till and the February line. Keep our shop counter distinct and take none of its wording.
+**Coded:** `structure_rivals.json` -> `research/structure/videos.csv` (single coder). Added: Patrick Boyle, Think School, Bloomberg; Casual Finance was already in the table. Crayon (3.6), Plain Bagel (2.8) and The Money Timeline (3.2) fall between the study's breakout (4+) and ordinary (1.5 or less) bands, so the tool has no group for them. `findings_A.md` was not regenerated.

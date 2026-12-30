@@ -1,34 +1,34 @@
 {
-  "title": "How Anthropic Makes Money (and Spends It)",
-  "title_b": "",
+  "title": "Where Does Anthropic's $17 Billion Go?",
+  "title_b": "Anthropic's $900 Billion Bet, Explained",
   "topic_id": 36,
   "pillar": "A",
   "structure": {
-    "type": "",
-    "blueprint": "",
-    "blueprint_version": null,
-    "hook_type": "",
-    "order": "",
-    "chapters": null,
-    "twist_pct": null,
-    "ending_type": "",
-    "title_formula": "",
-    "minutes": null,
-    "planned_change": "",
-    "why": ""
+    "type": "A",
+    "blueprint": "1-company-stories.md",
+    "blueprint_version": 1,
+    "hook_type": "big_number",
+    "order": "now_then_back",
+    "chapters": 6,
+    "twist_pct": 51,
+    "ending_type": "answer_callback",
+    "title_formula": "A: question with a sourced figure; B: [Name]'s [figure] Bet, Explained",
+    "minutes": 16.3,
+    "planned_change": "The first spoken sentence carries the big number, by 0:03.",
+    "why": "The 21 Dec 2026 comparison: the big-number hook is its one lead (grade D)."
   },
-  "thumbnail_text": "",
-  "thumbnail_b_text": "",
-  "lead": "",
-  "name_in_thumbnails": "",
+  "thumbnail_text": "AMODEI: / WHO KEEPS IT?",
+  "thumbnail_b_text": "AMODEI: / CAN CLAUDE PAY?",
+  "lead": "Dario Amodei",
+  "name_in_thumbnails": "AMODEI",
   "ab_test": {
     "pair_1": {
       "title": "title",
-      "thumbnail": "thumbnail_b"
+      "thumbnail": "thumbnail"
     },
     "pair_2": {
       "title": "title_b",
-      "thumbnail": "thumbnail"
+      "thumbnail": "thumbnail_b"
     }
   },
   "description": "",
