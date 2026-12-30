@@ -143,3 +143,4 @@ date,area,event,real,findings,source,sha
 2026-12-29,money,review,3,B1;C1;C2,docs/reviews/one_review3.md,b8f3a52d103d02402caaf2b5403bc4ba60d8c0767552755896b08207c8472f71
 2026-12-29,money,review,1,D1,docs/reviews/one_review4.md,d046a49a65e892583d9b95d8b93a0d23a6300354c78315a3abbcd11ed8a25b85
 2026-12-29,review-gates,review,2,S1;S2,docs/reviews/story_review1.md,fd4aad8327b886a08c44f2cc05644fb1ea14d0d883af4fb7fe51d4815cea1ece
+2026-12-29,money,review,0,,docs/reviews/one_review5.md,e7e5ac77e0c8f87301456d144767d4c026354cfcf17ffe25d0ce70275f3b7412

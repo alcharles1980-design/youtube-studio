@@ -530,3 +530,5 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i649 | 2026-12-29 | retro 341c27c1f39b (gotcha) | render-engineer | any request that carries a token: refuse redirects; any new refusal before a launch: take in the jobs already out first | NEW |  | open | 2027-01-05 |
 | i650 | 2026-12-29 | retro 3ed96c2e6b01 (gotcha) | render-engineer | state.py fill should name the work in the next step, not the generic engine command | NEW |  | open | 2027-01-05 |
 | i651 | 2026-12-29 | retro ddd0cf64418d (gotcha) | render-engineer | before switching a check off, list every finding it can make: shot_kind also held Albert's rule against going back to the same settings | NEW |  | open | 2027-01-05 |
+| i653 | 2026-12-29 | retro 2b27fb4868f7 (gotcha) | render-engineer | A repeat check that ignores the box drops a second refusal: compare every field that gives an answer its meaning | NEW |  | open | 2027-01-05 |
+| i654 | 2026-12-29 | retro 2b27fb4868f7 (gotcha) | render-engineer | A test that lists a repo folder must be in a hand list or name its files: run test_affected after touching a test | NEW |  | open | 2027-01-05 |
