@@ -426,7 +426,7 @@ claims:
 - id: c29
   fact: 'February 2026: the timing risk.'
   says:
-  - By February 2026 he was blunter
+  - In February 2026 he put it this way
   - If you're off by a couple years, that can be ruinous.
   used_in:
   - script
@@ -3673,7 +3673,7 @@ claims:
 - id: c246
   fact: 'The step: the Pentagon named the company a supply-chain risk.'
   says:
-  - The department named Anthropic a supply-chain risk
+  - Hegseth directed it in February 2026 to name Anthropic a supply-chain risk
   used_in:
   - script
   as_of: '2026-02-27'
@@ -3683,7 +3683,7 @@ claims:
   quote: designate us as a “supply-chain risk to national security”
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
-  note: Letters followed on 4 March 2026.
+  note: 'The sentence before these words, same page: "the Secretary of War directed the Department of War to". So he directed it in February; letters followed on 4 March 2026.'
 - id: c247
   fact: '24 February 2026: Amodei met Secretary Hegseth, who gave him three days.'
   says:
@@ -4925,7 +4925,7 @@ claims:
   fact: 'What the August letter covers: clouds as customers, at market prices.'
   says:
   - Anthropic's letter to the regulator covers one part of that, the clouds as customers
-  - The letter doesn't deal with investors' money coming back as spending on computers
+  - The part of the letter we can read doesn't deal with investors' money coming back as spending on computers
   used_in:
   - script
   as_of: '2026-08-10'

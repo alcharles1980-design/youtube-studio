@@ -28,3 +28,5 @@
 4. **For the next stage:** put your changed phrases in `drafts/says_proposed_draft7.yaml`; no new row is needed from you.
 5. **Definition of done met:** for these facts, yes.
 6. **Suggestion:** NEW. A line taking one timing item out of the cash figure should need the sum of all of them (c343).
+
+**Draft 7 (added after its commit 874d930d):** all three `says` applied (c29, c246, c333), none refused; each read against its row. The cards on lines 48, 49, 57 and 69 agree with c338 to c342. `contract_check.py --stage script` on the real folder: 0 FAIL, 41 WARN. The fact-checker re-opens c29, c246, c333 and c338 to c343.
