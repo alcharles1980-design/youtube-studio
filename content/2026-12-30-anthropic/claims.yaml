@@ -21,7 +21,7 @@ claims:
   quote: Our frontier intelligence, Claude,
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
-  note: The quote proves that Claude is Anthropic's product. That this film is made with Claude is our own production fact. NOT USED IN THIS FILM: Albert, 30 Dec 2026, 03:28 ET, "Remove it" (memory/DECISIONS.md). Nothing may claim independence from Anthropic. The row stays so that ids do not move.
+  note: 'The quote proves that Claude is Anthropic''s product. That this film is made with Claude is our own production fact. NOT USED IN THIS FILM: Albert, 30 Dec 2026, 03:28 ET, "Remove it" (memory/DECISIONS.md). Nothing may claim independence from Anthropic. The row stays so that ids do not move.'
 # ---------------------------------------------------------------- 1. The founder, in dated words (each row: who, when, who published it)
 - id: c02
   fact: On 29 December 2020 OpenAI announced that its head of research, Dario Amodei, was leaving after nearly five years.
