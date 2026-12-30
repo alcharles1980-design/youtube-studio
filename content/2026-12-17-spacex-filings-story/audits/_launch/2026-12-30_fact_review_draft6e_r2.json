@@ -4839,7 +4839,12 @@
     ]
   },
   "launched": "2026-12-30 01:22 ET",
-  "state": "launched",
+  "state": "saved",
   "albert_word": null,
-  "frames": []
+  "frames": [],
+  "saved": "2026-12-30 01:30 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "115b7c02271c668d7bbbcc498197274886c6e4a90ca3809b436c651cf451e7d8"
 }
