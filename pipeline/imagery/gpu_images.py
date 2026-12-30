@@ -129,9 +129,10 @@ def todo(video, rng, made=False, versions=VERSIONS):
         if not made and (i in picked or file_of(video, i).exists()): continue
         one = dict(id=i, prompt=prompt(v, own), w=v.get('w', 1344), h=v.get('h', 768), seed=seed(i))
         many = [dict(one, id=f'{i}__v{k}', seed=seed(i if k == 1 else f'{i}__v{k}')) for k in range(1, (VERSIONS if made else versions) + 1)]
-        if made: out += [one, *many]
-        elif versions > 1 and hard_of(i, v)[0]: out += [x for x in many if not file_of(video, x['id']).exists()]
-        else: out.append(one)
+        if made: out += [one, *many]; continue
+        have = any(file_of(video, x['id']).exists() for x in many)      # candidates are waiting for a pick: never the plain picture beside them (--versions 1, or the note no longer hard)
+        if versions > 1 and hard_of(i, v)[0]: out += [x for x in many[:versions] if not file_of(video, x['id']).exists()]
+        elif not have: out.append(one)
     return out
 
 
@@ -267,7 +268,8 @@ def main(a):
                 if r['state'] != 'open' or r['stage'] in paidjob.TERMINAL: results.append(collect(video, r, 'image', model, 0))      # finished while nobody waited: take it before deciding what is missing
                 else: out_now.append(r); print(f"adopted: run {r['tag']} is already out with {len(r['items'])} pictures (job {r['job_id']}, {r['stage']})")
         covered = {i for r in paidjob.records('image', video.name) if r['state'] == 'open' for i in r['items']}      # includes a finished run whose download failed: never sent again
-        items = [it for it in todo(video, rng, versions=versions) if it['id'] not in covered]
+        out_already = {version_of(i)[0] for i in covered}      # a run that holds any version of a picture, or the picture itself, holds the picture
+        items = [it for it in todo(video, rng, versions=versions) if version_of(it['id'])[0] not in out_already]
         hard = {version_of(it['id'])[0] for it in items if version_of(it['id'])[1]}
         if hard and '--jobs' not in a and '--timeout' not in a: n, timeout = split(len(items), flavor, run_cap())
         cap = run_cap(); n = max(1, min(n, len(items)))

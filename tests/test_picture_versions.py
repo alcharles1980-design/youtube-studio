@@ -55,6 +55,16 @@ def test_a_running_order_is_adopted_not_sent_again():
     P.forget(R); rc, out = order(R); assert len(R.jobs()) == 1, f'a lost record sent the versions again: {out}'
 
 
+def test_candidates_or_an_open_run_never_lead_to_a_second_order():
+    R = repo(); order(R); n = len(R.jobs())
+    rc, out = order(R, '--versions', '1'); assert len(R.jobs()) == n, f'--versions 1 ordered a picture whose candidates wait for a pick: {out}'
+    (R.v / 'visuals/image_notes.yaml').write_text(NOTES.replace('two technicians walking between racks', 'an empty aisle between racks'))
+    rc, out = order(R); assert len(R.jobs()) == n, f'a note no longer hard was ordered beside its candidates: {out}'
+    R = repo(); R.stage('RUNNING'); order(R)
+    (R.v / 'visuals/image_notes.yaml').write_text(NOTES.replace('two technicians walking between racks', 'an empty aisle between racks'))
+    rc, out = order(R); assert len(R.jobs()) == 1, f'the versions are out and the plain picture was sent too: {out}'
+
+
 def test_a_large_order_is_split_under_the_run_limit():
     notes = 'images:\n' + ''.join(f'  h{i}: {{p: 1, note: "a worker {i}"}}\n' for i in range(100)) + ''.join(f'  e{i}: {{p: 1, note: "a hill {i}"}}\n' for i in range(100))
     R = repo(notes); R.stage('RUNNING'); rc, out = order(R)
