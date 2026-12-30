@@ -1,5 +1,9 @@
 # Changes log for script.md (moved out of the script by draft 3y, PILOT_LESSONS 96: a fresh reviewer must not see earlier scores)
 
+Draft 6e (30 Dec 2026), one sentence, p60; nothing else spoken changed:
+- "One will be paid for partly in new SpaceX shares, not only cash." (c142) <- EchoStar 10-Q, filed 3 Nov 2026, accession 0001104659-26-121675 (research/sources/echostar-2026-11-03-10q-q3-spacex-excerpt.txt): "if we elect not to pay such excess amount, the Equity Amount will be reduced dollar-for-dollar"
+- It replaces "paid for mostly in new SpaceX shares rather than cash" (draft 6d): the share part is "up to" 11 billion dollars and can shrink. The p60.2 screen card "mostly, not cash" is now "partly, not only cash", on the spoken words "not only cash".
+
 Draft 6d (29 Dec 2026): draft 6c with the Anthropic terms and the reported name of the unnamed customer brought up to date (handoff 82). Spoken changes in p39, p51 and p56 only.
 - "By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered." (c238) <- Anthropic 424B4, 18 Nov 2026 (research/sources/anthropic-2026-11-19-424b4-spacex-excerpt.txt): "consisting of approximately $3.1 billion in the aggregate per month once all capacity has been delivered, which we expect in December 2026"
 - "From early 2027, either side may cancel on 90 days' notice." (c240) <- the same page (research/sources/anthropic-2026-11-19-424b4-spacex-excerpt.txt): "Following initial non-cancelable periods ending in January 2027 and March 2027 under the respective agreements, each agreement may be cancelled by either party upon 90 days’ advance written notice"

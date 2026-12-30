@@ -1908,7 +1908,7 @@ claims:
   counterparty_checked: '2026-12-29 0001628280-26-074944 (Anthropic final prospectus, p. 180; its only later SEC filing with news, the 8-K of 25 Nov 2026, was opened and says nothing on SpaceX). Newer terms replace these: c238 and c240. For May 2026 Anthropic''s draft of 13 Jul 2026 agrees (c242). The film takes only the name from this row.'
 - id: c142
   fact: EchoStar spectrum purchase (AWS-4, H-Block and AWS-3 licences for Starlink) - total price about 19.6bn dollars, about 11.1bn of it in SpaceX shares (about 261.8m Class A shares at a fixed 42.40 dollars) and up to 8.5bn by paying off EchoStar debt. Agreed 7 Sep 2025, amended 5 Nov 2025; FCC approved 12 May 2026; licences held in a trust since 22 May 2026.
-  says: ["One will be paid for mostly in new SpaceX shares rather than cash"]
+  says: ["One will be paid for partly in new SpaceX shares, not only cash"]
   used_in: [script]
   value: 19600000000
   unit: USD
@@ -1921,6 +1921,8 @@ claims:
   saved: research/sources/spacex-2026-10-22-10q-q3.txt
   stale_after: '2027-01-15'
   note: "Same 10-Q (Notes, Spectrum Transactions): \"On September 7, 2025, the Company entered into a License Purchase Agreement ... with Spectrum Business Trust 2025-1, a Nevada Business Trust (“Trust”) and EchoStar Corporation\"; \"The Spectrum Transaction was approved by the Federal Communications Commission (“FCC”) on May 12, 2026, and the Spectrum Transfer Closing occurred on May 22, 2026.\" Payments to the trust so far: 856m at 30 Sep 2026. Never speak \"19.6 billion\" next to the hook's capital-spending 19.6bn (c71): a different number with the same digits (story-editor audit). Closing date: c143. Draft 3x \"EchoStar, another holder of airwaves licences\": the 424B4 (saved line 2125) says SpaceX agreed \"with EchoStar to purchase its AWS-4 and H-block spectrum licenses\", so EchoStar held them. Our plain words."
+  counterparty: 'EchoStar Corporation'
+  counterparty_checked: '2026-12-29 0001104659-26-121675 (EchoStar 10-Q, filed 3 Nov 2026, Note 1; research/sources/echostar-2026-11-03-10q-q3-spacex-excerpt.txt). Agrees on the deal and the 261.8 million shares at $42.40; it rounds the total to "approximately $20 billion". Differs on certainty: "up to" $11 billion in shares, reduced "dollar-for-dollar" if the payoff of its notes passes $8.5 billion and it elects not to pay the excess; those notes were $9.821 billion at 30 Sep 2026. So the script says "partly", never "mostly" (draft 6e).'
 - id: c143
   fact: SpaceX assumes the EchoStar spectrum purchase closes on 30 Nov 2027 (and in no case later than 30 Nov 2028, when it may owe 827m dollars more). A planning assumption in the filing, not a promise. Date row, no value.
   says: ["During 2027, SpaceX also plans to close two purchases of airwaves"]

@@ -1,0 +1,83 @@
+Scriptwriter checks, draft 6e, 30 Dec 2026
+== fact_diff
+# Fact diff: /tmp/old.md -> content/2026-12-17-spacex-filings-story/script.md
+
+0 fact mentions gone, 1 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **absolute** `only`: Regular work does, and only a few months later, NASA offered some.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "One will be paid for mostly in new SpaceX shares rather than cash." <- c142 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-2: "The total consideration f
+- added:   - "One will be paid for partly in new SpaceX shares, not only cash." <- c142 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-2: "The total consideration for
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "Musk had run outside to watch." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's fi`
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "He told reporters he had "thought at first that it had exploded"." <- c213 (Spaceflight Now, "Q`
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "But the bang was a sonic boom, and the rocket was still standing." <- c213 (Spaceflight Now, "Q`
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
+exit 1
+== say --check
+     2026, | ...ame of it. On 7 December 2026, SpaceX said the two side... -> ame of it. On 7 December twenty twenty-six, SpaceX said the two side
+        AI | ...e money be split between AI, launch and satellites?... -> e money be split between AI, launch and satellites?
+      NASA | ...ate investors. Next came NASA, milestone by milestone... -> ate investors. Next came NASA, milestone by milestone
+     2026, | ...for Starlink. Since June 2026, the new money has come f... -> for Starlink. Since June twenty twenty-six, the new money has come f
+        AI | ...at it is building is for AI, and all that building n... -> at it is building is for AI, and all that building n
+        12 | ...is still shrinking.  On 12 June 2027, the lock-up o... -> is still shrinking.  On 12 June twenty twenty-seven, the lock-up o
+     2027, | ...l shrinking.  On 12 June 2027, the lock-up on Musk's ow... -> l shrinking.  On 12 June twenty twenty-seven, the lock-up on Musk's ow
+     2027, | ..., not to SpaceX.  During 2027, SpaceX also plans to clo... -> , not to SpaceX.  During twenty twenty-seven, SpaceX also plans to clo
+== ai_tells
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+--
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+MONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)
+--
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+== note_screen
+WARN  NOTE-SCREEN: p57 (Payoff): $25B is in the note but not on screen (note: "A staircase of four steps lights in turn, under the kin SO W...")
+WARN  NOTE-SCREEN: p57 (Payoff): 84 is in the note but not on screen (note: "A staircase of four steps lights in turn, under the kin SO W...")
+WARN  NOTE-SCREEN: p57 (Payoff): $19.6B is in the note but not on screen (note: "A staircase of four steps lights in turn, under the kin SO W...")
+WARN  NOTE-SCREEN: p57 (Payoff): $9.6B is in the note but not on screen (note: "A staircase of four steps lights in turn, under the kin SO W...")
+WARN  NOTE-SCREEN: p57 (Payoff): $10B is in the note but not on screen (note: "A staircase of four steps lights in turn, under the kin SO W...")
+WARN  NOTE-SCREEN: p60 (Payoff): $8.5B is in the note but not on screen (note: "A radio tower in a field (drawn); card AIRWAVES = RADIO FREQ...")
+WARN  NOTE-SCREEN: p60 (Payoff): $11.1B is in the note but not on screen (note: "A radio tower in a field (drawn); card AIRWAVES = RADIO FREQ...")
+NOTE-SCREEN: 2 FAIL, 108 WARN (58 body paragraphs read)
+== precheck
+PRECHECK 2026-12-17-spacex-filings-story, stage script
+  PASS  ai_tells          KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)  (2 s)
+  FAIL  fix_quotes        FAIL FIX-QUOTES "One will be paid for partly in new SpaceX shares, not only cash.": the entry names no file under research/sources/ that exists
+  FAIL  contract script   1 FAIL: FIX-QUOTES: "One will be paid for partly in new SpaceX shares, not only cash.": the entry names no file under research/s  (46 s)
+  PASS  quote_ground      QUOTE-GROUND: 0 FAIL, 5 WARN  (35 s)
+  PASS  xbrl_match        XBRL-MATCH: 0 FAIL, 0 WARN  (1 s)
+  PASS  evidence_check    EVIDENCE-CHECK: 0 FAIL, 0 WARN  (2 s)
+FAIL: 2 FAIL of 6 checks in 46 s
+== precheck again, after the changes log entry named its source file
+PRECHECK 2026-12-17-spacex-filings-story, stage script
+  PASS  ai_tells          KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)  (2 s)
+  PASS  fix_quotes        FIX-QUOTES: PASS: 1 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+  PASS  contract script   0 FAIL  (61 s)
+  PASS  quote_ground      QUOTE-GROUND: 0 FAIL, 5 WARN  (48 s)
+  PASS  xbrl_match        XBRL-MATCH: 0 FAIL, 0 WARN  (1 s)
+  PASS  evidence_check    EVIDENCE-CHECK: 0 FAIL, 0 WARN  (2 s)
+PASS: 0 FAIL of 6 checks in 61 s
+(no stamp: 6 uncommitted change(s) in the video folder, e.g. content/2026-12-17-spacex-filings-story/claims.yaml: commit them, then run again, so the stamp covers exactly what was checked)
+== contract_check --stage upload, COUNTERPARTY and p60 lines
+WARN     SCREEN: p60.2 (row c142) "Paid with new shares": the voice says "partly" ("One will be paid for partly in new SpaceX shares, not only cash. On"), the screen does not
+WARN  COUNTERPARTY: 16 exception(s), each to be read by the fact-checker:
+FAIL  COUNTERPARTY: c123 "NASA's own history says Musk used his own resources and led private funding roun": "not a deal" is refused: its fact reads as a deal: end the reason with "reviewed by <name>, <YYYY-MM-DD>"
+FAIL  COUNTERPARTY: c202 "By 24 July 2003, before any NASA agreement, Musk had put considerable amounts of": "not a deal" is refused: its fact reads as a deal: end the reason with "reviewed by <name>, <YYYY-MM-DD>"
+FAIL  COUNTERPARTY: c129 "SpaceX filed notices of private (Regulation D) share sales with the SEC from Aug": "not a deal" is refused: its fact reads as a deal: end the reason with "reviewed by <name>, <YYYY-MM-DD>"
+WARN  LEDGER-CHANGED: 1 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob b871d32ffb5ce29ec8308428b5c5ccc16fe75a00): the fact-checker re-opens c142
+WARN  FRESH: checked against today = 2026-12-30 (Albert's date). Rows with a re-check date (85; S = sensitive): c141 due 2026-12-29, rechecked 2026-12-29; c168 due 2026-12-29, rechecked 2026-12-29; c174 due 2026-12-29, rechecked 2026-12-29; c100 due 2027-01-15, rechecked -; c102 due 2027-01-15, rechecked -; c104 due 2027-01-15, rechecked -; c106 due 2027-01-15, rechecked -; c115 due 2027-01-15, rechecked -; c116 due 2027-01-15, rechecked -; c117 due 2027-01-15, rechecked -; c118 due 2027-01-15, rechecked -; c119 due 2027-01-15, rechecked -; c122 due 2027-01-15, rechecked -; c131 due 2027-01-15, rechecked -; c133 due 2027-01-15, rechecked -; c134 due 2027-01-15, rechecked -; c135 due 2027-01-15, rechecked -; c136 due 2027-01-15, rechecked -; c137 due 2027-01-15, rechecked -; c138 due 2027-01-15, rechecked -; c139 due 2027-01-15, rechecked -; c140 due 2027-01-15, rechecked -; c142 due 2027-01-15, rechecked -; c150 due 2027-01-15, rechecked -; c151 due 2027-01-15, rechecked -; c152 due 2027-01-15, rechecked -; c153 due 2027-01-15, rechecked -; c155 due 2027-01-15, rechecked -; c157 due 2027-01-15, rechecked -; c158 due 2027-01-15, rechecked -; c159 due 2027-01-15, rechecked -; c160 due 2027-01-15, rechecked -; c161 due 2027-01-15, rechecked -; c162 due 2027-01-15, rechecked -; c165 due 2027-01-15, rechecked -; c166 due 2027-01-15, rechecked -; c167 due 2027-01-15, rechecked -; c169 due 2027-01-15, rechecked -; c173 due 2027-01-15, rechecked -; c180 due 2027-01-15, rechecked - ... and 45 more. A matter still open after publishing is read again at 30, 60 and 90 days (status.md "Re-read after publishing" box).

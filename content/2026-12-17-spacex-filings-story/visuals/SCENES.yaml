@@ -5089,7 +5089,7 @@ scenes:
 - paragraph: 60
   scene: p60.2
   headline: SpaceX shares would pay again
-  spoken: One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step.
+  spoken: One will be paid for partly in new SpaceX shares, not only cash. Once again, its shares would be paying for the next step.
   t0: 1016.2
   dur: 7.6
   source_line: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.
@@ -5114,9 +5114,9 @@ scenes:
         'on': One will
         colour: yellow
       - big: Paid with new shares
-        small: mostly, not cash
+        small: partly, not only cash
         claim: c142
-        'on': rather than cash
+        'on': not only cash
         colour: yellow
   link_to_next: where every figure comes from
 - paragraph: 61
