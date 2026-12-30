@@ -50,7 +50,7 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 - Checked at 320 px: [x] words readable [x] Musk recognisable [x] nothing that matters under the timestamp [x] no lettering in the pictures
 
 ## 4. Description, tags, hashtags, chapters: metadata.json and UPLOAD.md
-- v7: chapters and captions from the v7 voice timings; frames to be checked after the render.
+- v7: chapters and captions from the v7 voice timings; checked on frames of the finished film (30 Dec 2026).
 - v7 description: Anthropic's prospectus and the Bloomberg report added to Sources, and the Claude disclosure above the chapters. To stay under 5,000 characters, some notes in brackets were cut from Sources, and two photo credits that repeat another entry. 30 Dec: EchoStar's 10-Q added; no source cut, only wording shortened.
 
 ## 5. A/B test log (YouTube Studio > Content > the video > Title or Thumbnail > A/B Testing)

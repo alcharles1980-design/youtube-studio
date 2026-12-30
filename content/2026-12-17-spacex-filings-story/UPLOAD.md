@@ -1,9 +1,9 @@
 # Upload package: How SpaceX Makes Money in 2026
 
-Package for film v7 (script draft 6e), 30 Dec 2026. v7 is v6 with two corrections: the Anthropic agreement and the unnamed customer (p39, p51, p56), and EchoStar's airwaves, paid for partly, not mostly, in new SpaceX shares (p60). THE FILM IS BEING MADE, NOT FINISHED. Titles and thumbnails A and B are approved by Albert (29 Dec 2026, 19:03 and 19:11 ET). The description is not. Nothing is on YouTube.
+Package for film v7 (script draft 6e), 30 Dec 2026. v7 is v6 with two corrections: the Anthropic agreement and the unnamed customer (p39, p51, p56), and EchoStar's airwaves, paid for partly, not mostly, in new SpaceX shares (p60). The film is finished (30 Dec 2026). Titles and thumbnails A and B are approved by Albert (29 Dec 2026, 19:03 and 19:11 ET). The description is not. Nothing is on YouTube.
 
-File: **TO FILL AFTER THE v7 RENDER**: file name, size, final check result (expected length 17:25); 1920x1080, 30 fps. The voice ends at 17:17.7 and the last picture holds 8 s. Do not upload full-v6 or full-v5: v6 has the older Anthropic terms and says "mostly" for the EchoStar shares.
-sha256: **TO FILL AFTER THE v7 RENDER** (the same in media.json)
+File: renders/full-v7-upload-1080p.mp4 on Hugging Face, in videos/2026-12-17-spacex-filings-story/ (length 17:25); exactly 17:25.67; 1920x1080, 30 fps, 384,329,680 bytes (384 MB); final check 30 Dec 2026: 0 critical, 0 high, 0 medium, 1 low (a 5.0 s hold at 15:44). The voice ends at 17:17.7 and the last picture holds 8 s. Do not upload full-v6 or full-v5: v6 has the older Anthropic terms and says "mostly" for the EchoStar shares.
+sha256: d233e7c907a59a33ea3d2798ae4d964ef2efd0080eaf8ff7bcd41427401620a1 (media.json holds the same)
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
 Altered or synthetic content label (YouTube Studio): **Yes**. Tick YouTube's "altered or synthetic content" box: this video has realistic AI-generated scenes or clips.
 Why: Yes: the film shows many realistic AI-made scenes of places and events (for example smoke rising from a Pacific atoll after a rocket failure) that are not real footage, and AI-made painted portraits of real people (Elon Musk, Gwynne Shotwell); the narrator is a synthetic voice. channel/POLICY.md 'AI labels' (disclosure when altered or synthetic content looks realistic) and RULES R18i. The paintings and the voice alone might not need it; the realistic scenes do, and in doubt we disclose.
@@ -12,7 +12,7 @@ Category: Education. Audience: not made for kids. Paid promotion: none.
 ## Before upload
 - Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE). Titles A and B and thumbnails A and B: approved by Albert on 29 Dec 2026 (19:03 and 19:11 ET, memory/DECISIONS.md). **The description still needs his yes**, including its new line "This video is made with Claude, an AI made by Anthropic". He has not yet watched v6 to the end.
 - If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
-- Chapter times: all nine from the v7 voice timings (draft 6e, 30 Dec 2026). **TO CHECK AFTER THE v7 RENDER:** each chapter title on screen at its time.
+- Chapter times: all nine from the v7 voice timings, and looked at on the finished film (30 Dec 2026): 1.2 s after each time, the picture of that chapter is on screen, with its chapter title for the seven numbered chapters.
 - Dated facts read again on upload day against their sources: 75 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results) and 4 carry 2027-01-29 (the Anthropic agreement). After new results, "in 2026" in title A must be looked at again.
 - The Anthropic wording, in any reply or comment too: about $3.1 billion a month **once all the computing power is delivered**; either side may cancel **from early 2027 on 90 days' notice**; that the unnamed customer is Anthropic is **a Bloomberg report citing one unnamed person**, not a fact from a filing.
 - Voice statement: "The narration is a synthetic (AI-made) voice." Do not write "copies no real person" until Albert has answered `channel/RIGHTS.md` question 1.

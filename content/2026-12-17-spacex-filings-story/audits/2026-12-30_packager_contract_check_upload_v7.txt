@@ -1,0 +1,229 @@
+WARN  CLAIMS: c209 rests on a secondary source (Elon Musk, note to SpaceX staff after Falcon 1 fli): find the primary one
+WARN  CLAIMS: c211 rests on a secondary source (GeekWire, transcript of Elon Musk's talk in Seattl): find the primary one
+WARN  CLAIMS: c212 rests on a secondary source (Deseret News, 12 Jun 2026, quoting Elon Musk at th): find the primary one
+WARN  CLAIMS: c215 rests on a secondary source (Spaceflight Now, Stephen Clark, "Sweet success at ): find the primary one
+WARN  CLAIMS: c216 rests on a secondary source (GeekWire, transcript of Elon Musk's talk in Seattl): find the primary one
+WARN  CLAIMS: c220 rests on a secondary source (FOX Business, 1 Dec 2021, quoting Elon Musk's post): find the primary one
+WARN  CLAIMS: c221 rests on a secondary source (SpacePolicyOnline.com, "Starship Demonstrates Full): find the primary one
+WARN  CLAIMS: c225 rests on a secondary source (Space.com, 21 Apr 2023, quoting Elon Musk's post o): find the primary one
+WARN  CLAIMS: c230 rests on a secondary source (Spaceflight Now, Stephen Clark, "Sweet success at ): find the primary one
+WARN  CLAIMS: c235 rests on a secondary source (SpacePolicyOnline.com, "SpaceX Catches a Starship"): find the primary one
+WARN  CLAIMS: c236 rests on a secondary source (SpacePolicyOnline.com, "Starship Demonstrates Full): find the primary one
+WARN  CLAIMS: c237 rests on a secondary source (SpacePolicyOnline.com, "Starship Demonstrates Full): find the primary one
+WARN  CLAIMS: c245 rests on a secondary source (Investing.com, "Anthropic accounts for over a thir): find the primary one
+PASS  CLAIMS: c62 worked out again: 8.625e+10 (stated 8.625e+10)
+PASS  CLAIMS: c63 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c64 worked out again: 0.3601 (stated 0.3601)
+PASS  CLAIMS: c65 worked out again: 0.5187 (stated 0.5187)
+PASS  CLAIMS: c66 worked out again: 7.05e+08 (stated 7.05e+08)
+PASS  CLAIMS: c67 worked out again: 0.6098 (stated 0.6098)
+PASS  CLAIMS: c68 worked out again: 2.943 (stated 2.943)
+PASS  CLAIMS: c69 worked out again: 1.798 (stated 1.798)
+PASS  CLAIMS: c72 worked out again: 0.8393 (stated 0.8393)
+PASS  CLAIMS: c73 worked out again: 2.175 (stated 2.175)
+PASS  CLAIMS: c76 worked out again: 9.631e+09 (stated 9.631e+09)
+PASS  CLAIMS: c77 worked out again: -9.962e+09 (stated -9.962e+09)
+PASS  CLAIMS: c82 worked out again: -1.015e+10 (stated -1.0154e+10)
+PASS  CLAIMS: c85 worked out again: 2.219 (stated 2.219)
+PASS  CLAIMS: c112 worked out again: 0.3408 (stated 0.3408)
+PASS  CLAIMS: c113 worked out again: 0.3493 (stated 0.3493)
+PASS  CLAIMS: c114 worked out again: 0.3324 (stated 0.3324)
+PASS  CLAIMS: c115 worked out again: 0.9748 (stated 0.9748)
+PASS  CLAIMS: c116 worked out again: 0.02167 (stated 0.0217)
+PASS  CLAIMS: c117 worked out again: 0.5683 (stated 0.5683)
+PASS  CLAIMS: c118 worked out again: 3.802 (stated 3.802)
+PASS  CLAIMS: c119 worked out again: 3.472 (stated 3.472)
+PASS  CLAIMS: c120 worked out again: 0.08105 (stated 0.0811)
+PASS  CLAIMS: c121 worked out again: 6.355e+09 (stated 6.355e+09)
+PASS  CLAIMS: c122 worked out again: 9.962e+09 (stated 9.962e+09)
+PASS  CLAIMS: c125 worked out again: 0.5341 (stated 0.5341)
+PASS  CLAIMS: c157 worked out again: 4.32 (stated 4.3196)
+PASS  CLAIMS: c158 worked out again: 29.4 (stated 29.4)
+PASS  CLAIMS: c159 worked out again: 90.89 (stated 90.9)
+PASS  CLAIMS: c162 worked out again: 72.35 (stated 72.4)
+PASS  CLAIMS: c165 worked out again: 34.5 (stated 34.5)
+PASS  CLAIMS: c166 worked out again: 0.7352 (stated 0.7352)
+PASS  CLAIMS: c167 worked out again: 4.588 (stated 4.588)
+PASS  CLAIMS: c168 worked out again: 0.496 (stated 0.496)
+PASS  CLAIMS: c169 worked out again: 1.989 (stated 1.989)
+PASS  CLAIMS: c173 worked out again: 2.833 (stated 2.833)
+PASS  CLAIMS: c174 worked out again: 1.5e+10 (stated 1.5e+10)
+PASS  CLAIMS: c180 worked out again: 8.986e+10 (stated 8.9855e+10)
+PASS  CLAIMS: c181 worked out again: 1e+11 (stated 1.00009e+11)
+PASS  CLAIMS: c182 worked out again: 17.7 (stated 17.7)
+PASS  CLAIMS: c187 worked out again: 65.5 (stated 65.5)
+PASS  CLAIMS: c189 worked out again: 4.937e+09 (stated 4.937e+09)
+PASS  CLAIMS: c194 worked out again: 2.614 (stated 2.614)
+PASS  CLAIMS: c195 worked out again: 0.7497 (stated 0.7498)
+PASS  CLAIMS: c199 worked out again: 0.1212 (stated 0.1212)
+PASS  CLAIMS: c206 worked out again: -4.506e+09 (stated -4.506e+09)
+PASS  CLAIMS: c241 worked out again: 3.72e+10 (stated 3.72e+10)
+WARN  CLAIMS: 9 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     eleven: "In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public "for quite a l"
+WARN     three: "Earlier, we asked which of the three pays for the others. We added up what each business made or los"
+WARN     two: "The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricit"
+WARN     two: "The filings leave two big questions open. Will SpaceX itself name that one customer? How will the sh"
+WARN     three: "Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will s"
+PASS  QUOTES: 14 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 105 of 105 spoken numbers are in the ledger (scope: all); 245 rows, 185 on primary sources
+WARN  QUOTE-GROUND (advisory for this video): 5 finding(s), first: c04 value 300 is not written in its own quote: "On March 20, Space Exploration Technologies (SpaceX) conducted the secon (python3 pipeline/qa/quote_ground.py content/2026-12-17-spacex-filings-story)
+PASS  XBRL-MATCH: 0 row(s) equal to the saved XBRL facts; 107 filing or source number(s) with no XBRL behind them (not checked here); 0 XBRL file(s) saved
+PASS  EVIDENCE: 198 claim row(s) have their evidence file on disk with the recorded sha256
+WARN  CLAIM-WORDS: 11 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
+WARN     SCREEN: p50.1 (row c56, c169) "Starlink profit: about double a year earlier": the voice says "operating" ("same filings, too. Starlink's operating profit in the third quarter was about d"), the screen does not
+WARN     SCREEN: p60.2 (row c142) "Paid with new shares": the voice says "partly" ("One will be paid for partly in new SpaceX shares, not only cash. On"), the screen does not
+WARN     SCOPE: c03 "Its first rocket was Falcon 1, the one that failed in March 2006": its source says "approximately", the paragraph does not
+WARN     SCOPE: c39 "Growth is what the prospectus said the money was for": its source says "intend", the paragraph does not
+WARN     SCOPE: c39 "First on its list was AI computing, then launch and satellites": its source says "intend", the paragraph does not
+WARN     SPAN: c83 "SpaceX expects about two thirds of it to count as sales within a year": "within a year" follows 2025; the source counts from a date it does not give here
+WARN     CASH: c83 "Customers have signed up for it, and sometimes already paid, but it is": "paid" is spoken, the row is revenue (sales), not cash
+WARN     SCOPE: c95 "During 2027, SpaceX also plans to close two purchases of airwaves": its source says "up to", the paragraph does not
+WARN     CASH: c131 "each one paid less on average than a year before": "paid" is spoken, the row is revenue (sales), not cash
+WARN     CASH: c204 "each one paid less on average than a year before": "paid" is spoken, the row is revenue (sales), not cash
+WARN     SCOPE: c154 "By building, we mean things that last for years, like data centres ful": its source says "expect", the paragraph does not
+WARN  COUNTERPARTY: 16 exception(s), each to be read by the fact-checker:
+WARN     c09: closed 2012-05-31: SpaceX's last COTS mission (C2+) splashed down that day, and NASA says SpaceX "completed its milestones for the COTS partnership with its C2+ mission". The source is the other party's own account (NASA SP-2014-617, re-read 2026-12-29): agrees.
+WARN     c10: closed 2012-05-31: SpaceX's last COTS mission (C2+) splashed down that day, and NASA says SpaceX "completed its milestones for the COTS partnership with its C2+ mission". The source is the other party's own account (NASA SP-2014-617, re-read 2026-12-29): agrees.
+WARN     c12: closed 2020-04-07: 20th and last flight under the first cargo contract (NASA, research/sources/nasa-2020-04-07-crs20-splashdown-excerpt.txt; the 21st was the first under the second contract). The source is NASA's own history: agrees.
+WARN     c13: closed 2020-04-07: 20th and last flight under the first cargo contract (NASA, research/sources/nasa-2020-04-07-crs20-splashdown-excerpt.txt; the 21st was the first under the second contract). NASA's history and its Inspector General (IG-18-016, p. 1: initially valued at $1.6 billion) agree; later orders raised the flights from 12 to 20, so the row holds as of 2008.
+WARN     c23: not a deal: a share of sales from one customer the filing does not name, so there is no named party to read
+WARN     c47: closed 2026-08-14: Cursor's own blog of that day says it "has officially been acquired by SpaceX" (research/sources/cursor-2026-08-14-joining-spacex-excerpt.txt). Agrees on the date; it gives no price. Anysphere is private: EDGAR full-text search on 2026-12-29 found no filing of its own.
+WARN     c95: Grain Management, LLC (seller), none files: Grain is a private firm. Its own release of 8 Oct 2026 agrees on the date, the band and "nationwide" (research/sources/grain-2026-10-08-spacex-800mhz-release-excerpt.txt); it gives no 14 MHz and no closing date. T-Mobile, which sold Grain the licences and shares in its gains, confirms the 8 Oct 2026 sale in its 10-Q (0001283699-26-000129). The FCC order DA 26-653 of 1 Jul 2026 puts Grain's holding at 4.85 to 14 MHz. The 2027 closing rests on SpaceX alone.
+WARN     c123: not a deal: how Musk raised money to go ahead, told by NASA itself, with no terms and no investor named
+WARN     c202: not a deal: a congressman's remark about Musk putting in his own money, with no terms or other party
+WARN     c129: not a deal: entries in the SEC's index of notices; the buyers are not online, so no party can be read
+WARN     c132: not a deal: a description of what the AI segment sells, to consumers and businesses at large
+WARN     c150: NASA (crew missions); the Moon cargo customer is not named, none files: NASA is a government agency. Its notice of 18 Sep 2026 agrees on three crew missions and gives $946 million (research/sources/nasa-2026-09-18-spacex-crew-15-17-excerpt.txt). The Moon order could not be matched: SpaceX names no customer. ispace (foreign, Tokyo-listed) said on 8 Jul 2026 it had secured 500 kg on Starship to the Moon, as early as 2030 (research/sources/ispace-2026-07-08-starship-capacity-excerpt.txt); that it is the same order is not stated. The Space Force side of the 18 missions was not read.
+WARN     c152: not a deal: a share of sales from one customer the filing does not name. Anthropic's prospectus (0001628280-26-074944, read 2026-12-29) does not say it is that customer
+WARN     c171: not a deal: Apollo's description of itself, from its own 10-K
+WARN     c192: closed 2026-08-14: Cursor's own blog of that day agrees (research/sources/cursor-2026-08-14-joining-spacex-excerpt.txt)
+WARN     c208: closed 2020-04-07: 20th and last flight under the first cargo contract (NASA, research/sources/nasa-2020-04-07-crs20-splashdown-excerpt.txt; the 21st was the first under the second contract). The quote is Musk's; NASA's own figure for the contract is in c13.
+FAIL  COUNTERPARTY: c123 "NASA's own history says Musk used his own resources and led private funding roun": "not a deal" is refused: its fact reads as a deal: end the reason with "reviewed by <name>, <YYYY-MM-DD>"
+FAIL  COUNTERPARTY: c202 "By 24 July 2003, before any NASA agreement, Musk had put considerable amounts of": "not a deal" is refused: its fact reads as a deal: end the reason with "reviewed by <name>, <YYYY-MM-DD>"
+FAIL  COUNTERPARTY: c129 "SpaceX filed notices of private (Regulation D) share sales with the SEC from Aug": "not a deal" is refused: its fact reads as a deal: end the reason with "reviewed by <name>, <YYYY-MM-DD>"
+PASS  SOURCES-ROWS: every ledger row the script speaks (194 phrases) is named in its Sources section
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 47 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 198 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 30 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half."
+WARN     American: "Another failure, he told the American network CBS in 2014, "would have been absolutely gam"
+WARN     CBS: "Another failure, he told the American network CBS in 2014, "would have been absolutely gam"
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "It launched a rocket to space and landed its first stage back on Earth."
+WARN     Elon: "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+WARN     Exploration: "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or"
+WARN     FAA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Falcon: "Its first rocket was Falcon 1, the one that failed in March 2006."
+WARN     Global: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Intel: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Louisiana: "Thousands of flights a year would leave from a new spaceport in Louisiana, with the first "
+WARN     Management: "An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to "
+WARN     Mars: "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+WARN     Moon: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Musk: "SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars."
+WARN     NASA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     Russia: "American rockets cost too much, he later said, and he went to Russia to try to buy old mis"
+WARN     SEC: "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money p"
+WARN     Seattle: "Back in January 2015, Musk had told an audience in Seattle that internet satellites could "
+WARN     Senate: "Two years later, he told the US Senate that some of his friends thought the real goal was "
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job ha"
+WARN     Space: "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or"
+WARN     Starshield: "There's even a secure version, Starshield, for US national security."
+WARN     Starship: "One of the new orders is to land cargo on the Moon with Starship."
+WARN     Technologies: "So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or"
+WARN     Terafab: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Tesla: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+WARN     Texas: "One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more t"
+PASS  FIX-QUOTES: reviewed script = commit ac1e6ed0; no changed sentence
+PASS  REVIEWED-VERSION: 2026-12-30_fact_review_draft6e_r2.md read the script (65a067100d46) and ledger (3f0aa75c36a0) as they are now and says PASS
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob a4e5965672d7c2c41ff6dc5b2cef4ff2e0db6117)
+PASS  LINES: voice/lines.json says what script.md says (194 lines)
+PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (194 lines read)
+PASS  GATE-4: 10 scored cold rounds, past the limit of 7: Albert accepted the work as it stands (2026-12-28: "Yes, I accept the V5 script." on the rounds box)
+PASS  ROUNDS-VIEWER: 10 scored viewer rounds, past the limit of 7: Albert accepted the work as it stands (2026-12-28: "Yes, I accept the V5 script." on the rounds box)
+PASS  GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert's word in the form **Albert (D Mon YYYY):** "his words"
+PASS  SCORECARD: 2026-12-28_scorecard_draft5c.md is a current pass (score 87, fact integrity PASS)
+PASS  VALUE_REVIEW: 2026-12-19_value_review_draft3x.md read an earlier draft, but Albert accepted the fixed draft past the round limit (his recorded word, on or after this review)
+PASS  NUMBERS: every number the hook page draws is in the script, its Sources or the ledger (0 text(s) read)
+PASS  PICTURES: every one of the 62 paragraphs has a scene with pictures
+PASS  NUMBERS: every number the scene file and the built page put on screen is in the script, its Sources or the ledger (2144 texts read, 1149 of them from the page and its graphics file)
+PASS  DOCPAGE: all 6 lines on the document pages are in a saved source
+PASS  SCENES: the scene file passes scene_check.py plan
+PASS  SCENE-PAGE: the built page shows the 267 pictures of the scene file with their words; 192 made pictures without a label: the line at the end says it for all (P32); 29 takeaway lines left out by the builder's takeaway() rule; 1 sums drawn as one split bar (graphics.yaml split); 12 full-frame graphics with no on-screen NASA credit (blurred photo): their credit lines are in visuals/sources.yaml and belong in the package description
+WARN  SCENE-VALUES: p26.2.1: "$4.4bn" is not the value of its row c29 (11,387,000,000) but another figure in the row's words: is it the right one?
+WARN  SCENE-VALUES: p34.2.1: "+$4.4bn" is not the value of its row c29 (11,387,000,000) but another figure in the row's words: is it the right one?
+WARN  SCENE-VALUES: p38.1.0: "$5.6bn" is not the value of its row c51 (14,575,000,000) but another figure in the row's words: is it the right one?
+WARN  SCENE-VALUES: p53.1.0: "44" is not the value of its row c97 (35) but another figure in the row's words: is it the right one?
+PASS  SCENE-VALUES: 62 drawn figures agree with their ledger rows, signs too; charts to scale, sums worked out
+PASS  SCENE-FACTS: 60 source lines over made pictures start "Facts:"
+PASS  SCENE-VOICE: 267 pictures timed on the voice as it is now
+WARN  NOTE-SCREEN: not measured: it reads spec.py, and this film is built from visuals/SCENES.yaml
+PASS  INFO-CHECK: every picture of the scene file has words to read
+PASS  SCRIPT-ACCEPTED: Albert accepted the script (2026-12-28, his recorded yes on the gate-4 rounds box)
+PASS  VARIETY: scene video: no layout limit; movement gentle (R18c)
+WARN  16 finding(s), first: CHART-COMPLETE: p01.1.0 is whole for only 2.43 s (a number picture needs 2.5 s)
+PASS  CHART-COMPLETE: 81 graphics, each whole with all its parts before it leaves
+PASS  GRAPHIC-EMPTY: 77 graphic frames, longest wait for a first figure or line 0.83 s
+PASS  CARD-OVERLAP: 77 drawn boxes inside the frame, none crossing another or a text (508 measured steps)
+FAIL  SCENE-UNMEASURED: event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at, so nothing was measured (only Albert may drop it)
+PASS  CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row's document; no digit in a picture id
+WARN  NOTE FRAME: 17 finding(s), not binding for scene films, Albert 29 Dec 2026: hook/11.27s: bare 25%, cards 1 ; a card at (1152,608) is 100% empty (over 40%) (pictures_cloud_2026-12-17-spacex-filings-story_363099a5/frame_fill.txt)
+PASS  UNIQUE: 4.27 different pictures a paragraph, 208 scene pictures; longest scene picture 5.86 s, longest graphic 10.73 s; timed on the built page
+PASS  ARCHIVE: 72 archive item(s), 68 file(s), 6 chapter(s) with a real subject
+WARN  NOTE MOTION: 8 finding(s), not binding for scene films, Albert 29 Dec 2026: MOTION: a region of the picture holds still 2.2 s at 2.2 s (the most allowed is 2 s)
+PASS  LAYOUT: not applied to a scene video (the limits Albert accepted, 28 Dec 2026: no limit on full-screen pictures); UNIQUE holds its limits
+PASS  TEXTFIT: 508 step(s) measured, 2337 text boxes (pictures_cloud_2026-12-17-spacex-filings-story_363099a5)
+PASS  CLIPS: 0 clip(s) (the most allowed is 10)
+PASS  SPEND: 211 costs row(s), $14.21 of $16; 69 job(s)
+PASS  DISCLOSURE: needed (200 AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT)
+PASS  NEARCOPY: 267 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
+PASS  SCENES: 267 pictures, 163 scene types (biggest 8%), 0 same-scene pair(s) within 30 s
+FAIL  SHOTS: v5: 3 office or boardroom passages (P12, P17, P54); at most 2
+FAIL  SHOTS: v5: neighbouring passages must differ in framing or light at the cut: 12, e.g. P3 to P4 (v5r_p03_03, nasa_ksc_20190302_ph_awg05_0009: wide, warm); P4 to P5 (v5_p04_03, nasa_nhq202608300017: medium, cool); P15 to P16 (v5p_p1
+FAIL  SHOTS: v5: number steps with no number_style of T|C|B|P|U|M|L|S|O|G: 73, e.g. P0 step 0 (None); P0 step 1 (None); P1 step 1 (None); P4 step 0 (None)
+FAIL  SHOTS: v5: two neighbouring number steps in one style: 9, e.g. P5 step 1 and P5 step 2 (B); P7 step 1 and P8 step 0 (L); P26 step 3 and P27 step 1 (B); P37 step 6 and P38 step 0 (B)
+FAIL  SHOTS: v5: 3 number style(s) used; at least 6 are needed
+WARN  NOTE SHOTS: 13 finding(s), not binding for scene films, Albert 29 Dec 2026: SHOTS: wide photo runs 3 pictures in a row (nasa_iss059e043268 at 274.6 s to v6_p20_breakup at 279.7 s; the most allowed is 2)
+PASS  PACE (pictures_cloud_2026-12-17-spacex-filings-story_363099a5): PACE PASS (body, the page as filmed, 30.9 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
+PASS  MEDIA-LISTED: 267 media file(s) loaded, 0 not listed or missing
+PASS  TIMINGS: voice/sentences.json matches the lines (194 sentences)
+PASS  LISTEN-BODY: 2026-12-30_listen_body.md is saved and stamped with the current body timings
+WARN  LISTEN-BODY: 2026-12-30_listen_close.md: 3 date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or answer each by ear in audits/<date>_listen_close_answers.yaml (t0, heard, reason): 8:12.1 FORM? date: the 15th of June; name: SpaceX; 14:46.3 FORM? date: the 20th of October; 14:55.7 FORM? date: the 7th of December
+WARN  MONOTONY: flat stretches at 3:49.8-4:21.1, 16:28.4-16:56.9 (video time); 6 limit(s) missed, provisional, ours, 24 Dec 2026, not a rule: 2026-12-30_v7_monotony_body.md
+PASS  SCRAPS: 2026-12-30_v7_scrap_check.md: the voice of the whole film as it is timed now, with no scrap or cut word (V18)
+WARN  HOLDS: the plan holds one picture 10.4 s inside a chapter (13:30.9-13:41.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 10.1 s inside a chapter (6:07.6-6:17.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.3 s inside a chapter (7:40.2-7:49.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.9 s inside a chapter (10:32.8-10:41.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.8 s inside a chapter (16:25.6-16:34.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.5 s inside a chapter (9:40.7-9:49.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.1 s inside a chapter (8:03.7-8:11.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.7 s inside a chapter (11:52.6-12:00.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.0 s inside a chapter (8:17.9-8:25.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.0 s inside a chapter (14:20.4-14:27.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.0 s inside a chapter (15:43.8-15:50.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.4 s inside a chapter (14:30.6-14:37.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.0 s inside a chapter (8:47.0-8:53.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.0 s inside a chapter (13:01.8-13:07.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.0 s inside a chapter (16:42.6-16:48.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (10:24.8-10:30.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (14:08.8-14:14.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (15:03.6-15:09.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.3 s inside a chapter (7:15.8-7:21.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (11:27.7-11:32.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (15:54.2-15:59.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (2:28.3-2:33.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (3:23.7-3:28.8): add a step or a `frac` reveal on the last line (P20)
+WARN  OCR-PICTURES: could not run ocr_check.py (RuntimeError: no English dictionary: apt-get install wamerican)
+WARN  PICTURE-NOTE: 1 finding(s), first: 3 more pictures are doubtful against their note, for the art-director (e.g. v6_p20_land, v7_p47_booster, v5u_p41) (python3 pipeline/qa/note_match.py content/2026-12-17-spacex-filings-story)
+WARN  LEGIBILITY: 1 finding(s), first: 1 screens have no text of 32 px or more (first at 16:48 body time, "no headline: Most pictures in this video are illustrations m") (python3 pipeline/qa/legibility.py content/2026-12-17-spacex-filings-story)
+FAIL  PICTURES-REVIEW: 2026-12-28_pictures_review_draft5d_r2.md is stale: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
+PASS  ROUNDS-PICTURES: 15 scored pictures rounds, past the limit of 7: Albert accepted the work as it stands (2026-12-29: "V6 is excellent the story telling approach made al" on the rounds box)
+WARN  FRESH: checked against today = 2026-12-30 (Albert's date). Rows with a re-check date (85; S = sensitive): c141 due 2026-12-29, rechecked 2026-12-29; c168 due 2026-12-29, rechecked 2026-12-29; c174 due 2026-12-29, rechecked 2026-12-29; c100 due 2027-01-15, rechecked -; c102 due 2027-01-15, rechecked -; c104 due 2027-01-15, rechecked -; c106 due 2027-01-15, rechecked -; c115 due 2027-01-15, rechecked -; c116 due 2027-01-15, rechecked -; c117 due 2027-01-15, rechecked -; c118 due 2027-01-15, rechecked -; c119 due 2027-01-15, rechecked -; c122 due 2027-01-15, rechecked -; c131 due 2027-01-15, rechecked -; c133 due 2027-01-15, rechecked -; c134 due 2027-01-15, rechecked -; c135 due 2027-01-15, rechecked -; c136 due 2027-01-15, rechecked -; c137 due 2027-01-15, rechecked -; c138 due 2027-01-15, rechecked -; c139 due 2027-01-15, rechecked -; c140 due 2027-01-15, rechecked -; c142 due 2027-01-15, rechecked -; c150 due 2027-01-15, rechecked -; c151 due 2027-01-15, rechecked -; c152 due 2027-01-15, rechecked -; c153 due 2027-01-15, rechecked -; c155 due 2027-01-15, rechecked -; c157 due 2027-01-15, rechecked -; c158 due 2027-01-15, rechecked -; c159 due 2027-01-15, rechecked -; c160 due 2027-01-15, rechecked -; c161 due 2027-01-15, rechecked -; c162 due 2027-01-15, rechecked -; c165 due 2027-01-15, rechecked -; c166 due 2027-01-15, rechecked -; c167 due 2027-01-15, rechecked -; c169 due 2027-01-15, rechecked -; c173 due 2027-01-15, rechecked -; c180 due 2027-01-15, rechecked - ... and 45 more. A matter still open after publishing is read again at 30, 60 and 90 days (status.md "Re-read after publishing" box).
+PASS  FRESH: no row is past its re-check date (85 row(s) carry one)
+
+10 FAIL, 56 WARN  (stage: upload)

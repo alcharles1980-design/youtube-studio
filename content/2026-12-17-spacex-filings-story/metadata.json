@@ -85,7 +85,7 @@
       "title": "So who has paid for SpaceX?"
     }
   ],
-  "chapters_status": "for v7: all nine equal the first sentence of their chapter in voice/hook_sentences.json and body_sentences.json (plus the 37.56 s hook), recomputed by the packager 30 Dec 2026 (draft 6e); TO CHECK against frames after the v7 render",
+  "chapters_status": "for v7: all nine equal the first sentence of their chapter in voice/hook_sentences.json and body_sentences.json (plus the 37.56 s hook), recomputed by the packager 30 Dec 2026 (draft 6e); checked on frames of the finished v7 film, 30 Dec 2026",
   "category_id": "27",
   "made_for_kids": false,
   "contains_synthetic_media": true,

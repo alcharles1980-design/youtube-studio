@@ -9,3 +9,12 @@
 
 ## Update, 30 Dec 2026 (draft 6e)
 UPLOAD.md names both corrections; EchoStar 10-Q (3 Nov 2026) in Sources, no source cut; nine chapter times unchanged against the new timings; captions current; both checks 0 FAIL 1 WARN (audits/2026-12-30_packager_*_v7.txt, same warnings). Still open: render fields, a new safety review, Albert's yes to the description.
+
+## Update, 30 Dec 2026 (the finished film)
+File name, size, sha256, length (17:25.67) and chapter frames filled in; the ending seen on frames (AI line from 17:19). media.json has the v7 upload and phone copies; both were copied inside the private store from tail/fa0f04468a5c6198/ to renders/ and previews/ so the rows point at the video's own folder; the master is still only under tail/: do not clear that folder.
+contract_check --stage upload: 10 FAIL (audits/2026-12-30_packager_contract_check_upload_v7.txt), none in the package files:
+- COUNTERPARTY 3 (c123, c202, c129): "not a deal" needs "reviewed by <name>, <date>": fact-checker.
+- PICTURES-REVIEW 1: stale, a fresh pictures review: showrunner launches it.
+- SHOTS 5: the shot-plan part still blocks, while the shot-rotation part only advises since Albert's "4. Ok" (29 Dec); whether his yes covers this part: showrunner, or art-director fixes the labels.
+- SCENE-UNMEASURED 1 (SCENE-EVENTS): the check says only Albert may drop it; or the art-director adds the field.
+Still open: a new safety review, Albert's yes to the description.
