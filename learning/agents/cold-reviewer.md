@@ -8,5 +8,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i591 NEW -> have build_scenes.py fail when a chart is fully drawn for under 2.5 s, when... -> no check yet
 - i662 NEW -> but its c-numbers are missing from that chapter of script.md. -> no check yet
 - i663 NEW -> have contract_check.py fail a Sources line marked "narration" that states a checkable fact, and... -> no check yet
-- i002 NEW -> check: test:tests/test_review_flow.py
-- ... and 12 more caught by a check: `evals/INBOX.md`
+- i664 NEW -> have the script check list every "our sum" stamp whose spoken line never says... -> no check yet
+- ... and 14 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
