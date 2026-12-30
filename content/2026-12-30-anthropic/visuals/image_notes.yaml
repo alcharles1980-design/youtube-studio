@@ -403,18 +403,18 @@ images:
     w: 1920
     h: 1088
     setting: newspaper stand
-  an_p14_03:
-    p: 14
-    note: one tall stack and one very low stack of completely smooth plain polished gold discs on a deep bottle green counter against a plain dark wall.
-    w: 1920
-    h: 1088
-    setting: two coin stacks
   an_p14_04:
     p: 14
     note: a blank brass nameplate and a capped pen on the edge of a polished witness table, very close.
     w: 1920
     h: 1088
     setting: nameplate and pen at the witness table
+  an_p14_03:
+    p: 14
+    note: one tall stack and one very low stack of completely smooth plain polished gold discs on a deep bottle green counter against a plain dark wall.
+    w: 1920
+    h: 1088
+    setting: two coin stacks
   an_p14_06:
     p: 14
     note: tall arched windows of a government building from inside, warm afternoon light across an empty floor, the right half plain shadow.
@@ -638,13 +638,13 @@ images:
     people: true
   an_p20_03:
     p: 20
-    note: a wire shopping basket full of small plain white boxes on a green wooden shop counter, warm lamp light, against a plain deep bottle green wall.
+    note: a wire shopping basket full of small plain white boxes on a long pale steel checkout counter of a large bright warehouse store, tall plain shelves behind, cool daylight.
     w: 1920
     h: 1088
     setting: counter with a basket of plain boxes
   an_p20_04:
     p: 20
-    note: a small card payment terminal with a completely blank dark screen on a counter, a few completely smooth plain polished gold discs beside it, very close, cool light.
+    note: a small card payment terminal with a completely blank dark screen on a pale steel store counter, a few completely smooth plain polished gold discs beside it, very close, cool light.
     w: 1920
     h: 1088
     setting: card terminal with blank screen
@@ -810,12 +810,12 @@ images:
     w: 1920
     h: 1088
     setting: young orchard in rows
-  an_p25_03:
+  an_p26_06:
     p: 25
-    note: torn off blank white calendar leaves with no print tumbling along a windy park path under grey sky, the right half bare trees.
+    note: a long empty walnut order desk with a large closed leather ledger and a brass desk bell, warm lamp light, the right half soft wood panelling.
     w: 1920
     h: 1088
-    setting: blank calendar pages on a path
+    setting: order desk with a closed ledger
   an_p25_04:
     p: 25
     note: a long queue of people in coats seen from behind waiting outside a small lit bakery with bare shelves at dawn, plain coats and bare heads.
@@ -829,24 +829,18 @@ images:
     w: 1920
     h: 1088
     setting: empty tables laid for a crowd
-  an_p26_11:
-    p: 26
-    note: rows of empty deep red auditorium seats seen close from the side of a stage, warm house lights.
+  an_p25_03:
+    p: 25
+    note: torn off blank white calendar leaves with no print tumbling along a windy park path under grey sky, the right half bare trees.
     w: 1920
     h: 1088
-    setting: empty auditorium seats
+    setting: blank calendar pages on a path
   an_p26_09:
     p: 26
     note: two identical old brass keys on one iron ring lying on a deep bottle green cloth, very close, warm light.
     w: 1920
     h: 1088
     setting: two brass keys on one ring
-  an_p26_06:
-    p: 26
-    note: a long empty walnut order desk with a large closed leather ledger and a brass desk bell, warm lamp light, the right half soft wood panelling.
-    w: 1920
-    h: 1088
-    setting: order desk with a closed ledger
   an_p26_02:
     p: 26
     note: aerial view of a very long freight train of coloured shipping containers crossing a golden plain.
@@ -855,10 +849,11 @@ images:
     setting: container train across a plain
   an_p26_03:
     p: 26
-    note: a black fountain pen with a gold nib resting on a completely blank cream sheet under a brass desk lamp, seen from above, very close.
+    note: a long walnut desk seen from above, a tall pile of blank cream contracts with a fountain pen on the left, and far to the right across a wide bare gap a second separate small pile of blank blue
+      folders, brass desk lamp.
     w: 1920
     h: 1088
-    setting: fountain pen on a blank contract
+    setting: two piles of contracts set well apart on a desk
   an_p26_04:
     p: 26
     note: a basement records room with green metal cabinets, one long drawer pulled open and crammed with blank folders, warm hanging bulb.
@@ -871,12 +866,6 @@ images:
     w: 1920
     h: 1088
     setting: two piles of files on a warehouse floor
-  an_p26_10:
-    p: 26
-    note: one plain wooden crate on a warehouse floor beside a tall tower of nine identical crates, side view, clear light.
-    w: 1920
-    h: 1088
-    setting: one crate beside a stack of nine
   an_p26_08:
     p: 26
     note: one long wooden plank on a workshop bench, exactly half of it painted deep bottle green, seen from above.
@@ -1012,10 +1001,11 @@ images:
     setting: a single brass spinning top
   an_p31_04:
     p: 31
-    note: a tiny brass shop till almost buried under a huge heap of completely blank narrow strip of cream till receipt tape on a deep bottle green counter.
+    note: a small open brass shop till with coins inside on a long deep bottle green counter, right beside it the first short length of a narrow strip of thin cream till receipt tape lying flat, completely
+      blank, the tape running on along the counter and out of the picture, warm lamp.
     w: 1920
     h: 1088
-    setting: small till dwarfed by a heap of ribbon
+    setting: till beside the first metre of the receipt
   an_p32_01:
     p: 32
     note: a crowd seen from behind in winter coats waiting at a narrow deep bottle green side door in a brick alley, cold November morning light, plain coats and bare heads.
@@ -1457,6 +1447,13 @@ images:
     w: 1920
     h: 1088
     setting: empty jury box
+  an_p43_10:
+    p: 43
+    note: an empty corner shop after closing, deep bottle green walls and brass fittings, chairs stacked, a tall pile of bound blank cream contracts still sitting on the counter, cool blue dusk through
+      the window.
+    w: 1920
+    h: 1088
+    setting: empty shop after closing with contracts left on the counter
   an_p43_03:
     p: 43
     note: two full cloth shopping bags left alone on a tram seat seen from across the aisle, afternoon sun through the window.
@@ -1518,6 +1515,13 @@ images:
     w: 1920
     h: 1088
     setting: one crate in a shaft of light
+  an_p44_12:
+    p: 44
+    note: a dark walnut desk seen from above, one folded completely blank cream letter lying on the left, and well apart on the right a small stack of smooth blank-faced gold discs resting on a green computer
+      circuit board, warm lamp.
+    w: 1920
+    h: 1088
+    setting: a letter apart from coins on a circuit board
   an_p44_03:
     p: 44
     note: a busy sunny street market full of many different shoppers seen from behind.
@@ -1640,16 +1644,17 @@ images:
     setting: drafting room of hardware prototypes
   an_p48_04:
     p: 48
-    note: a plump ceramic piggy bank on a wooden shelf in a sunbeam, close.
+    note: a single smooth blank-faced gold disc falling into the open drawer of an old ornate brass shop till on a deep bottle green counter, very close, warm side light.
     w: 1920
     h: 1088
-    setting: piggy bank on a shelf
+    setting: coin dropping into an open shop till
   an_p48_05:
     p: 48
-    note: a small closed tin box beside an enormous loose heap of blank narrow strip of cream till receipt tape on a dark floor.
+    note: a small open brass till full of smooth blank-faced gold discs on a dark wooden floor, beside it a narrow strip of thin cream till receipt tape, completely blank, stretching in long loops far away
+      into the depth of a wide hall, seen from above.
     w: 1920
     h: 1088
-    setting: long ribbon beside a tin box
+    setting: open till beside a very long receipt on the floor
   an_p48_06:
     p: 48
     note: seven identical small leather drawstring pouches in an arc on a green table, from above.
@@ -1680,6 +1685,12 @@ images:
     w: 1920
     h: 1088
     setting: two ledgers, one shut
+  an_p50_05:
+    p: 50
+    note: the large metal bell of one rocket engine standing on a steel stand in a bright clean hangar, very close, cool daylight.
+    w: 1920
+    h: 1088
+    setting: rocket engine bell in a hangar
   an_p50_01:
     p: 50
     note: a bank of snowdrops in bright end of winter sun beside a country lane.
@@ -1716,12 +1727,6 @@ images:
     w: 1920
     h: 1088
     setting: red string to the back door
-  an_p51_04:
-    p: 51
-    note: a taut red string disappearing under a heavy deep bottle green wooden door, very close at ground level on wet cobbles.
-    w: 1920
-    h: 1088
-    setting: red string under a door
   an_p51_03:
     p: 51
     note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, front view looking straight out as if waiting for a question, placed right of centre

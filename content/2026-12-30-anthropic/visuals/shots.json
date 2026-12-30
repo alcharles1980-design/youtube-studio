@@ -519,14 +519,6 @@
   "tone": "warm",
   "setting": "newspaper stand"
  },
- "an_p14_03": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "two coin stacks"
- },
  "an_p14_04": {
   "framing": "close",
   "place": "inside",
@@ -534,6 +526,14 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "nameplate and pen at the witness table"
+ },
+ "an_p14_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "two coin stacks"
  },
  "an_p14_06": {
   "framing": "wide",
@@ -1039,13 +1039,13 @@
   "tone": "warm",
   "setting": "young orchard in rows"
  },
- "an_p25_03": {
+ "an_p26_06": {
   "framing": "medium",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "blank calendar pages on a path"
+  "tone": "warm",
+  "setting": "order desk with a closed ledger"
  },
  "an_p25_04": {
   "framing": "medium",
@@ -1063,13 +1063,13 @@
   "tone": "cool",
   "setting": "empty tables laid for a crowd"
  },
- "an_p26_11": {
+ "an_p25_03": {
   "framing": "medium",
-  "place": "inside",
+  "place": "outside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "empty auditorium seats"
+  "tone": "cool",
+  "setting": "blank calendar pages on a path"
  },
  "an_p26_09": {
   "framing": "close",
@@ -1078,14 +1078,6 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "two brass keys on one ring"
- },
- "an_p26_06": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "order desk with a closed ledger"
  },
  "an_p26_02": {
   "framing": "wide",
@@ -1101,7 +1093,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "fountain pen on a blank contract"
+  "setting": "two piles of contracts set well apart on a desk"
  },
  "an_p26_04": {
   "framing": "medium",
@@ -1118,14 +1110,6 @@
   "kind": "chart",
   "tone": "warm",
   "setting": "two piles of files on a warehouse floor"
- },
- "an_p26_10": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "one crate beside a stack of nine"
  },
  "an_p26_08": {
   "framing": "close",
@@ -1309,7 +1293,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "small till dwarfed by a heap of ribbon"
+  "setting": "till beside the first metre of the receipt"
  },
  "an_p32_01": {
   "framing": "medium",
@@ -1895,6 +1879,14 @@
   "tone": "warm",
   "setting": "empty jury box"
  },
+ "an_p43_10": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty shop after closing with contracts left on the counter"
+ },
  "an_p43_03": {
   "framing": "medium",
   "place": "outside",
@@ -1974,6 +1966,14 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "one crate in a shaft of light"
+ },
+ "an_p44_12": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a letter apart from coins on a circuit board"
  },
  "an_p44_03": {
   "framing": "wide",
@@ -2133,7 +2133,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "piggy bank on a shelf"
+  "setting": "coin dropping into an open shop till"
  },
  "an_p48_05": {
   "framing": "wide",
@@ -2141,7 +2141,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "long ribbon beside a tin box"
+  "setting": "open till beside a very long receipt on the floor"
  },
  "an_p48_06": {
   "framing": "medium",
@@ -2182,6 +2182,14 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "two ledgers, one shut"
+ },
+ "an_p50_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "rocket engine bell in a hangar"
  },
  "an_p50_01": {
   "framing": "wide",
@@ -2230,14 +2238,6 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "red string to the back door"
- },
- "an_p51_04": {
-  "framing": "close",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "red string under a door"
  },
  "an_p51_03": {
   "framing": "close",
