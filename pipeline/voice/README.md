@@ -135,3 +135,18 @@ Tests: `tests/test_pipeline_close_listen.py`, `tests/test_pipeline_retake.py`, `
 - `--quotes` (on `prepare`) voices a passage the direction marks as a quote a little calmer; without it nothing changes. v6's quote takes were made this way.
 - `launch` and `fetch` refuse a job file prepared under another `--name`; job files that record no name need `--from-job` for any name but v5.
 V18 -> no scrap of voice at a take's ends; measure the sound before joining (test_pipeline_scrap_check)
+
+## The first-chapter check: a new voice stops after chapter 1 (added 29 Dec 2026; P71, P89, PILOT_LESSONS 225)
+- **Directed narration:** `directed.py prepare` gives hook to chapter 1 their own jobs, numbered first. `launch` sends only those. Then `fetch`, then
+  `python3 pipeline/voice/directed.py assemble content/<video> --version A --name <v> --takes-dir DIR --first-chapter`: it joins the raw takes, writes
+  `DIR/out/chapter.wav` (his sample to hear), measures it and records `voice/first_chapter.json`. Run `launch` again for the rest.
+- **Plain takes:** `launch_job.py ... --only N` (N = the lines through chapter 1), assemble them, then
+  `python3 pipeline/qa/first_chapter.py check content/<video> CHAPTER.wav CHAPTER_sentences.json` (a directed video also needs `--name` and `--version`).
+- **A stop** (exit 1, or 2 when it could not be measured) holds the rest. To carry on, one command, the reason recorded:
+  `python3 pipeline/qa/first_chapter.py continue content/<video> --reason "<his words, or what you checked>"`.
+- **Stops on:** flatter (two of: pitch movement between sentences under 0.78 st, pace variation under 0.08, loudness variation under 0.27 dB) or more
+  distant (clarity under 8.4 dB). **Advises only:** breaths before words, long pauses, pitch inside a sentence, pitch spread, echo time.
+  Limits and the recordings behind them: `pipeline/qa/first_chapter.json`. They are ours, from very few recordings; his ear decides.
+- A check counts for the voice it measured (section settings and reference clip). Not held: passages added with `--new-only`, a plain retake on a video
+  that already has a body voice. A directed retake of an already voiced video needs a check on record: run `check` on its body audio once.
+Tests: `tests/test_first_chapter.py`.

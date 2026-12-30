@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 373. Left out on purpose: 11. Could not place: 8.
+Rules: 374. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -241,7 +241,7 @@ Rules: 373. Left out on purpose: 11. Could not place: 8.
 - step 8b, before row 10. -> PP:[Phase 3. Pictures]
 
 ## 7. Voice (gate 8)
-(key `voice`; 25 rules)
+(key `voice`; 26 rules)
 - **R13** Punchy, but it must flow (Albert, 13 ... (later: Albert made joined passages the STANDARD, "It should ...) -> RU:R13 +5
 - **V1** Years read as plain ... -> say.py (done) [no check] -> SF:V1 +1
 - **V2** Names and abbreviations misread -> PRON list in ... [test_r18_clips_check] -> SF:V2
@@ -257,9 +257,9 @@ Rules: 373. Left out on purpose: 11. Could not place: 8.
 - **V12** A last word squeezed ... -> listen_check.py now flags ... [no check] -> SF:V12 +1
 - **V13** A sentence-by-sentence read: every ... -> Voice whole passages ... (later: his words are recorded in content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md, not in ...) [join_check] -> RU:[R1 Pace: the] +4
 - **V14** A date said as ... -> A date is ... [contract_check] -> SF:V14 +6
-- **V15** The whole narration is ... -> A tone, pace ... [no check] -> RU:[R13 Punchy, but] +4
+- **V15** The whole narration is ... -> A tone, pace ... [first_chapter] -> RU:[R13 Punchy, but] +4
 - **V16** A distant voice, as ... -> Albert preferred the ... [no check] -> SF:V16 +1
-- **V17** A breath or mouth ... -> Every pause of ... [no check] -> SF:V17
+- **V17** A breath or mouth ... -> Every pause of ... [first_chapter] -> SF:V17
 - **V18** A scrap of voice ... -> Every take's first ... [contract_check] -> SF:V18 +4
 - **PL28** False number flags ("a hundred" for 100 ... [no check] -> PL:PL28
 - **PL69** Albert, 14 Dec: "You're making a lot ... [test_lessons_inbox] -> PL:PL69
@@ -267,6 +267,7 @@ Rules: 373. Left out on purpose: 11. Could not place: 8.
 - **PL73** Voice tools failed on the first real ... [test_pipeline_voice_tools] -> PL:PL73 +1
 - **PL79** The body listen-back of 16 Dec 2026 ... [contract_check] -> PL:PL79 +1
 - No music until Albert picks a licensed track ... -> CL:[Look and sound]
+- "too monotonous", "some kind of distant sounding voice" ... -> RU:[R13 Punchy, but]
 
 ## 8. Opening test (gate 9)
 (key `opening-test`; 7 rules)
@@ -438,11 +439,11 @@ Rules: 373. Left out on purpose: 11. Could not place: 8.
 
 ## Could not place
 Dated or rule lines the script could not give a stage (heuristic parsing); read them on their pages.
-- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:209 (Documentary imagery, R18 (added 20 Dec ...)
-- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:210 (Documentary imagery, R18 (added 20 Dec ...)
-- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:215 (Documentary imagery, R18 (added 20 Dec ...)
+- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:210 (Documentary imagery, R18 (added 20 Dec ...)
+- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:211 (Documentary imagery, R18 (added 20 Dec ...)
+- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:216 (Documentary imagery, R18 (added 20 Dec ...)
 - Text overlapped other text or ran out of its card; it reached a review each time -> PILOT_LESSONS.md:249 (Video 3 (SpaceX), Albert's watch of ...)
 - AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:250 (Video 3 (SpaceX), Albert's watch of ...)
 - Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:251 (Video 3 (SpaceX), Albert's watch of ...)
 - Four full ships of about 25 minutes each stopped at the very end on a missing ... -> PILOT_LESSONS.md:255 (Video 3 (SpaceX), Albert's watch of ...)
-- Quality system: stop error loops (Albert, 21 Dec 2026; a standing rule for all work in ... -> RULES.md:260 (R21 Quality system: stop error loops ...)
+- Quality system: stop error loops (Albert, 21 Dec 2026; a standing rule for all work in ... -> RULES.md:261 (R21 Quality system: stop error loops ...)

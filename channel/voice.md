@@ -36,6 +36,7 @@ Never on camera. Visuals: animated charts, counters, kinetic text, simple 2D ill
 Every video ends with: "Educational only. Not investment advice."
 
 ## Added 28 Dec 2026 (Albert)
-- V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (no check)
+- V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (first_chapter)
+- V15, V16, V17 -> chapter 1 of a new voice is measured before the rest is made (`pipeline/qa/first_chapter.py`; test_first_chapter)
 - His words: "too monotonous and monotone. We need varied pitch, pace, and tonality" (27 Dec); "some kind of distant sounding voice", "like someone's taking a breath before speaking" (28 Dec 00:46 ET); "Much better i prefer 5 voice A raw take.mp3" (01:04 ET).
 - V18 -> no scrap of voice at the start or at a join (test_pipeline_scrap_check)
