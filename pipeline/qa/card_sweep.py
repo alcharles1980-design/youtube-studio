@@ -4,10 +4,10 @@
   python3 pipeline/qa/card_sweep.py content/<folder> [--all]     reads visuals/SCENES.yaml and claims.yaml; --all also lists every on-screen text
 
 Advice and preparation: no check or gate calls it. FAIL (exit 1) only where the machine is sure; WARN is a question for a reader; exit 2: the plan cannot be read.
-  PERIOD     FAIL  the card names months ("July to September") and its sentence names other months ("first nine months")
-  FRAGMENT   FAIL  a headline or card ending on "the", "and", "of"... ; WARN ending on "to"
+  PERIOD     FAIL  the card names months ("July to September") and its sentence names other months ("first nine months"); WARN when either says "fiscal"
+  FRAGMENT   FAIL  a headline or card ending on "the", "and"... ("Series A" is whole); WARN ending on "of" or "to"
   QUOTE      FAIL  a quote card whose words are not one unbroken part of any ledger quote or of the spoken words; WARN only a row it does not cite has them
-  TWOFORMS   FAIL  two forms of one money figure on one screen ($901BN and $900 billion); WARN on two screens
+  TWOFORMS   WARN  money figures close enough to be one figure rounded two ways ($901BN and $900 billion), on one screen or two
   WALL       WARN  more words than can be read in the picture's time
   ABSENT     WARN  "not given / not named / unknown / blacked out": open the source and check it is really absent
 It cannot judge meaning. A clean list is not a fact read (pipeline/qa/early_card_read_prompt.md)."""
@@ -20,7 +20,8 @@ MONTH = dict(jan=1, feb=2, mar=3, apr=4, may=5, jun=6, jul=7, aug=8, sep=9, oct=
 M = r'(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b'
 COUNT = dict(three=3, six=6, nine=9)
 ORDINAL = dict(first=1, second=2, third=3, fourth=4)
-CUT = re.compile(r'\b(a|an|the|and|or|of|its|their|our|than|because)$', re.I)
+CUT = re.compile(r'\b(a|an|the|and|or|its|their|our|than|because)$', re.I)
+LETTERED = re.compile(r'\b(series|class|grade|plan|type|tier) a$', re.I)      # "Series A" is a name, not a cut
 ABSENT = re.compile(r'\b(not (?:been )?(?:given|published|named|known|stated|disclosed|said|shown)|unnamed|unknown|undisclosed|withheld|blacked[- ]out|redacted|nobody knows|no one knows)\b', re.I)
 MONEY = re.compile(r'\$\s?(\d[\d,]*(?:\.\d+)?)(?:\s?(trillion|billion|million|tn|bn|m)\b)?', re.I)
 SCALE = {'trillion': 1e12, 'tn': 1e12, 'billion': 1e9, 'bn': 1e9, 'million': 1e6, 'm': 1e6, None: 1}
@@ -42,7 +43,7 @@ def months(text):
     """every stretch of months the text names, as (first month, last month)."""
     t = str(text).lower(); found = set()
     for a, b in re.findall(rf'\b{M}(?: 20\d\d)? (?:to|and|-|through) {M}', t): found.add((MONTH[a[:3]], MONTH[b[:3]]))
-    for n, end in re.findall(rf'\b(three|six|nine) months (?:to|ended|ending)(?: \d+)? {M}', t): found.add((MONTH[end[:3]] - COUNT[n] + 1, MONTH[end[:3]]))
+    for n, end in re.findall(rf'\b(three|six|nine) months (?:to|ended|ending)(?: \d+)? {M}', t): found.add(((MONTH[end[:3]] - COUNT[n]) % 12 + 1, MONTH[end[:3]]))      # three months to January start in November
     for n in re.findall(r'\bfirst (three|six|nine) months\b', t): found.add((1, COUNT[n]))
     for q in re.findall(r'\b(first|second|third|fourth) quarter\b', t): found.add((3 * ORDINAL[q] - 2, 3 * ORDINAL[q]))
     return found
@@ -97,8 +98,8 @@ def sweep(video):
 
     def fragment(where, s):
         bare = re.sub(r'[\s.,:;…"”’\']+$', '', str(s))
-        if CUT.search(bare): add('FAIL', 'FRAGMENT', where, f'ends on "{bare.split()[-1]}": {s}')
-        elif re.search(r'\bto$', bare, re.I): add('WARN', 'FRAGMENT', where, f'ends on "to", cut off? {s}')
+        if CUT.search(bare) and not LETTERED.search(bare): add('FAIL', 'FRAGMENT', where, f'ends on "{bare.split()[-1]}": {s}')
+        elif re.search(r'\b(to|of)$', bare, re.I): add('WARN', 'FRAGMENT', where, f'ends on "{bare.split()[-1]}", cut off? {s}')
 
     for sc in scenes:
         name = str(sc.get('scene', '')); head = str(sc.get('headline', '')); source = str(sc.get('source_line', ''))
@@ -114,9 +115,11 @@ def sweep(video):
             for m in ABSENT.finditer(blob): add('WARN', 'ABSENT', pid, f'"{m[0]}": {words}')
 
             said = sentences_of(sc.get('spoken'), p.get('words'))
-            mine, theirs = months(' · '.join([words] + drawn(p.get('graphic') or {}))), months(said)
+            shows = ' · '.join([words] + drawn(p.get('graphic') or {}))
+            mine, theirs = months(shows), months(said)
             if mine and theirs and not mine & theirs:
-                add('FAIL', 'PERIOD', pid, f'the card says months {sorted(mine)}, the sentence says {sorted(theirs)}: {words} / {said}')
+                # a fiscal quarter or year need not start in January: the machine is not sure then
+                add('WARN' if 'fiscal' in (shows + said).lower() else 'FAIL', 'PERIOD', pid, f'the card says months {sorted(mine)}, the sentence says {sorted(theirs)}: {words} / {said}')
 
             cited = [rows[str(r)] for r in p.get('rows') or [] if str(r) in rows]
             if (t.get('who') or t.get('type') == 'quote') and words:
@@ -137,7 +140,7 @@ def sweep(video):
             figures += [(v, f, pid) for v, f in here]
             for v, f in here:
                 for w, g in here:
-                    if w < v <= w * (1 + SAME): add('FAIL', 'TWOFORMS', pid, f'{g} and {f} on one screen: {words}')
+                    if w < v <= w * (1 + SAME): add('WARN', 'TWOFORMS', pid, f'{g} and {f} on one screen: {words}')
 
     seen = {}
     for v, f, pid in figures: seen.setdefault(v, {}).setdefault(f, pid)

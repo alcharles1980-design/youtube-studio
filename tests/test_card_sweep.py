@@ -33,7 +33,7 @@ expect(none(run('July to September 2026', 'For the nine months to September it l
                 span='In the three months to September it made money.'), 'PERIOD'), 'PERIOD: only the sentence the card shows under')
 
 expect(has(run('It adds up to the', 'x'), 'FAIL', 'FRAGMENT'), 'FRAGMENT: ends on "the"')
-expect(has(run('Sales', head='The cost of'), 'FAIL', 'FRAGMENT'), 'FRAGMENT: a headline')
+expect(has(run('Sales', head='The cost of the'), 'FAIL', 'FRAGMENT'), 'FRAGMENT: a headline')
 expect(has(run('One user was ordered to'), 'WARN', 'FRAGMENT'), 'FRAGMENT: ends on "to"')
 expect(none(run('Gone before a computer is paid for'), 'FRAGMENT'), 'FRAGMENT: "paid for" is whole')
 
@@ -44,7 +44,17 @@ expect(has(run('"Another speaker said this"', who='A', rows=['c1']), 'WARN', 'QU
 expect(none(run('"Another speaker said this"', who='A'), 'QUOTE'), 'QUOTE: a picture that cites no row is not held to one')
 expect(has(run('"never said"', type='quote'), 'FAIL', 'QUOTE'), 'QUOTE: a quote card with no name')
 
-expect(has(run('About $900 billion promised', small='$901bn'), 'FAIL', 'TWOFORMS'), 'TWOFORMS: one screen')
+for words, small in (('About $900 billion promised', '$901bn'), ('Opened at $420', 'closed at $421.50'), ('$200bn from one, $199.5bn from the other', '')):
+    got = run(words, small=small)
+    expect(has(got, 'WARN', 'TWOFORMS') and not has(got, 'FAIL', 'TWOFORMS'), f'TWOFORMS: one screen is a question, not sure: {words} {small}: {got}')
+for words in ('The first round: Series A', 'Berkshire, Class A'):
+    expect(none(run(words), 'FRAGMENT'), f'FRAGMENT: a lettered name is whole: {words}')
+got = run('x', head='What a dollar of sales is made of')
+expect(has(got, 'WARN', 'FRAGMENT') and not has(got, 'FAIL', 'FRAGMENT'), f'FRAGMENT: "made of" may be whole: {got}')
+expect(none(run('November to January', 'In the three months to January it lost.'), 'PERIOD'), 'PERIOD: three months that wrap the year')
+expect(has(run('July to September', 'In the three months to January it lost.'), 'FAIL', 'PERIOD'), 'PERIOD: other months than a wrapped stretch')
+got = run('August to October 2026', 'In the fiscal third quarter it lost.')
+expect(has(got, 'WARN', 'PERIOD') and not has(got, 'FAIL', 'PERIOD'), f'PERIOD: a fiscal quarter is a question: {got}')
 expect(none(run('$121bn to one, $120bn to the other'), 'TWOFORMS'), 'TWOFORMS: two different figures')
 expect(none(run('$900 billion', small='$900bn'), 'TWOFORMS'), 'TWOFORMS: billion and bn are one form')
 two = [{'file': 'visuals/backgrounds/a.jpg', 'seconds': 3, 'text': {'words': '$901bn'}}, {'file': 'visuals/backgrounds/b.jpg', 'seconds': 3, 'text': {'words': '$900bn'}}]

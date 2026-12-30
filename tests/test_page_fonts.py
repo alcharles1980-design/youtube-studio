@@ -11,12 +11,19 @@ for f in ('pipeline/render/engine/shoot.py', 'pipeline/qa/text_fit.py', 'pipelin
     s = (ROOT / f).read_text()
     if 'pagefonts.load' not in s or 'document.fonts.ready' in s: fails.append(f'{f}: does not load the page fonts through pagefonts')
 
-try:
-    from playwright.sync_api import sync_playwright
-    if pathlib.Path('/opt/pw-browsers').is_dir(): os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/opt/pw-browsers')
-    with sync_playwright() as p: p.chromium.launch().close()
-except Exception as e:
-    print(f'NOT RUN: no browser here ({str(e).splitlines()[0]}): only the call sites were checked')
+def no_browser():
+    """-> why no browser can start here, or '' """
+    try:
+        from playwright.sync_api import sync_playwright
+        if pathlib.Path('/opt/pw-browsers').is_dir(): os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/opt/pw-browsers')
+        with sync_playwright() as p: p.chromium.launch().close()
+    except Exception as e: return str(e).splitlines()[0]
+    return ''
+
+
+why = no_browser()
+if why:
+    print(f'NOT RUN: no browser here ({why}): only the call sites were checked')
     for x in fails: print('FAIL:', x)
     sys.exit(1 if fails else 0)
 
@@ -46,6 +53,12 @@ if not (r.returncode and 'FONT FAIL' in r.stderr and 'AntonT' in r.stderr and 'T
 try: docfit.overfull(d / 'bad.html', [('doc', 0.0)]); fails.append('docfit measured a page whose font is missing')
 except SystemExit as e:
     if 'FONT FAIL' not in str(e): fails.append(f'docfit: {e}')
+
+# no fonts/fonts.css at all: no face is declared, so none "fails to load"; the run must still stop
+bare = pathlib.Path(tmp.name) / 'bare'; bare.mkdir()
+(bare / 'page.html').write_text('<!doctype html><link href="fonts/fonts.css" rel="stylesheet"><div style="font-family:Inter">x</div><script>window.TOTAL=1; function render(t){}</script>')
+r = shoot(bare / 'page.html')
+if not (r.returncode and 'FONT FAIL' in r.stderr and 'fonts.css' in r.stderr and 'Traceback' not in r.stderr): fails.append(f'shoot.py filmed a page whose fonts.css is missing (exit {r.returncode}): {r.stderr[-200:]}')
 
 for x in fails: print('FAIL:', x)
 print(f'{len(fails)} failure(s)' if fails else 'ok: page fonts are loaded before the first frame')

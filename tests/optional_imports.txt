@@ -16,3 +16,4 @@ faster_whisper pipeline/voice/directed.py imported inside analyse(), only for a 
 onnxruntime pipeline/voice/scrap_check.py only the aligner uses it; the test gives the word times itself
 faster_whisper pipeline/qa/quote_join_check.py imported inside the function that loads the speech model; tests stub it or never call it (29 Dec 2026)
 playwright tests/test_scene_shared.py imported inside the browser helpers, which return early when playwright is not installed, as in CI (30 Dec 2026)
+playwright tests/test_page_fonts.py imported inside no_browser(), which returns the reason when playwright is not installed, as in CI: the test then checks the call sites only and says NOT RUN (30 Dec 2026)
