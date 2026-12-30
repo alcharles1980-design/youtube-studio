@@ -78,13 +78,14 @@ Rounds 7, 9, 10, 11: 0 REAL.
 ## The sweep, measured (30 Dec 2026, script and ledger exactly as each fact review saw them)
 | Run | Lines to read | Lines that point at a REAL finding | The rest |
 |---|---|---|---|
-| Anthropic draft 3 (188 sentences) | 13 | 6 | 7 noise or safe-but-noted ("subscribers") |
-| Anthropic draft 6 (202) | 12 | 3 (all 3 spoken fact REALs it held) | 9 |
-| Anthropic draft 9 (203) | 8 | 0 (its 2 REALs were pictures) | 8 |
-| SpaceX v7, passed film (194) | 5 | 0 (no REAL in it) | 5 |
+| Anthropic draft 3 (188 sentences) | 14 | 6 | 8 noise or safe-but-noted ("subscribers") |
+| Anthropic draft 6 (202) | 13 | 3 (all 3 spoken fact REALs it held) | 10 |
+| Anthropic draft 9 (203) | 9 | 0 (its 2 REALs were pictures) | 9 |
+| SpaceX v7, passed film (194) | 6 | 0 (no REAL in it) | 6 |
 
 - Fact REALs: 6 of 11 pointed at (appeal, Broadcom and one card missed; 2 were pictures). Cold REALs: 2 of 43.
 - **The rules were tuned on these same drafts, so this flatters them. The first honest figure is the next video's.**
 - Dropped as mostly noise: "only", "biggest", "founders", "all/every/whole" beside "about", a label on a sentence with no row, a quote cut before words that turn nothing,
   and a second printing of `claim_words.py`'s lines.
+- Numbers re-measured after review sweep_review1 (any company's possessive; "may" and "march" no months; card money matched with its unit against quote, fact or dollar value; a full stop no longer parts a row from its sentence).
 - No rule is sure enough to FAIL. It cannot see omission, order, meaning, story, ear or pictures (`card_sweep.py` reads picture text).

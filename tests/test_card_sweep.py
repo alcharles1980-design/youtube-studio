@@ -60,7 +60,7 @@ expect(none(run('$900 billion', small='$900bn'), 'TWOFORMS'), 'TWOFORMS: billion
 two = [{'file': 'visuals/backgrounds/a.jpg', 'seconds': 3, 'text': {'words': '$901bn'}}, {'file': 'visuals/backgrounds/b.jpg', 'seconds': 3, 'text': {'words': '$900bn'}}]
 with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d); (d / 'visuals').mkdir()
-    (d / 'visuals/SCENES.yaml').write_text(yaml.safe_dump({'scenes': [dict(scene='s1', headline='H', pictures=two)]})); (d / 'claims.yaml').write_text('claims: []\n')
+    (d / 'visuals/SCENES.yaml').write_text(yaml.safe_dump({'scenes': [dict(scene='s1', headline='H', pictures=two)]})); (d / 'claims.yaml').write_text('claims: [{id: c9}]\n')
     got = card_sweep.sweep(d)[0]
     expect([(a, b) for a, b, _, _ in got] == [('WARN', 'TWOFORMS')], f'TWOFORMS across screens: {got}')
 
@@ -79,9 +79,23 @@ with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d); (d / 'visuals').mkdir()
     cli = lambda: subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/card_sweep.py'), str(d)], capture_output=True, text=True)
     r = cli(); expect(r.returncode == 2 and 'NOT READ' in r.stdout, f'no plan: {r.returncode} {r.stdout}')
-    (d / 'claims.yaml').write_text('claims: []\n')
+    (d / 'claims.yaml').write_text('claims: [{id: c9}]\n')
     for words, code in (('Fine', 0), ('Ends on the', 1)):
         (d / 'visuals/SCENES.yaml').write_text(yaml.safe_dump({'scenes': [dict(scene='s1', headline='H', pictures=[dict(file='a.jpg', seconds=3, text={'words': words})])]}))
         r = cli(); expect(r.returncode == code, f'{words}: exit {r.returncode} {r.stdout}{r.stderr}')
+
+# the kinds of sweep_review1, here too: nothing read is never a pass, "may" is a verb, a quote is matched in whole words
+expect(none(run('It may to June change', 'In the three months to September it made money.'), 'PERIOD'), 'PERIOD: the verb "may" is no month')
+expect(has(run('May to June', 'In the three months to September it made money.'), 'FAIL', 'PERIOD'), 'PERIOD: the month May still counts')
+expect(has(run('"not, under any plan, sell the comp"', who='A', rows=['c1']), 'FAIL', 'QUOTE'), 'QUOTE: half a word is not the word')
+with tempfile.TemporaryDirectory() as d:
+    d = pathlib.Path(d); (d / 'visuals').mkdir()
+    cli = lambda: subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/card_sweep.py'), str(d)], capture_output=True, text=True)
+    scene = yaml.safe_dump({'scenes': [dict(scene='s1', headline='H', pictures=[dict(file='a.jpg', seconds=3, text={'words': 'Fine'})])]})
+    for what, plan, claims in (('no scenes', 'scenes: []\n', 'claims: [{id: c1}]\n'), ('no rows', scene, 'claims: []\n'), ('no pictures', 'scenes: [{scene: s1}]\n', 'claims: [{id: c1}]\n')):
+        (d / 'visuals/SCENES.yaml').write_text(plan); (d / 'claims.yaml').write_text(claims)
+        r = cli(); expect(r.returncode == 2 and 'NOT READ' in r.stdout, f'{what}: exit {r.returncode} {r.stdout}{r.stderr}')
+    (d / 'visuals/SCENES.yaml').write_text(scene); (d / 'claims.yaml').write_text('claims: [{id: c1}]\n')
+    r = cli(); expect(r.returncode == 0 and 'read 1 picture(s) and 1 ledger row(s)' in r.stdout, f'what was read: {r.returncode} {r.stdout}')
 
 print('\n'.join(fails) or 'test_card_sweep: all passed'); sys.exit(1 if fails else 0)
