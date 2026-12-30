@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i649 NEW -> any request that carries a token: refuse redirects; any new refusal before a launch... -> no check yet
 - i650 NEW -> state.py fill should name the work in the next step, not the generic engine... -> no check yet
 - i651 NEW -> before switching a check off, list every finding it can make: shot_kind also held... -> no check yet
-- ... and 60 more caught by a check: `evals/INBOX.md`
+- ... and 62 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

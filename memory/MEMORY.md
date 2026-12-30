@@ -115,6 +115,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-29 · any request that carries a token: refuse redirects; any new refusal before a launch: take in the jobs already out first _(ops/balance-dec29, unknown)_
 - 2026-12-29 · state.py fill should name the work in the next step, not the generic engine command _(ops/followups-dec29, unknown)_
 - 2026-12-29 · before switching a check off, list every finding it can make: shot_kind also held Albert's rule against going back to the same settings _(ops/scene-checks-dec29, unknown)_
+- 2026-12-29 · A repeat check that ignores the box drops a second refusal: compare every field that gives an answer its meaning _(ops/one-command-dec29, unknown)_
+- 2026-12-29 · A test that lists a repo folder must be in a hand list or name its files: run test_affected after touching a test _(ops/one-command-dec29, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

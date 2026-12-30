@@ -1,0 +1,438 @@
+{
+ "title": "SpaceX v6 (upload copy)",
+ "inputs": {
+  "file check": "2026-12-29_final_check_full_v6.json",
+  "listen-back": [
+   "2026-12-29b_listen_hook.json",
+   "2026-12-29b_listen_body.json"
+  ]
+ },
+ "counts": {
+  "CRITICAL": 0,
+  "HIGH": 0,
+  "MEDIUM": 42,
+  "LOW": 0
+ },
+ "items": [
+  {
+   "sev": "MEDIUM",
+   "t0": 0.0,
+   "t1": 0.0,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 0.95",
+   "what": "RUSHED END? \"satellites.\" 0.50s: script \"In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.\" / heard \"In  the  three  months  to  September  2026,  SpaceX  spent  $19 .6  billion  building  data  centers,  rockets,  and  satellites.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 23.0,
+   "t1": 23.0,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 0.93",
+   "what": "RUSHED END? \"money.\" 0.24s: script \"Its own filings, with records from NASA and from the FAA, the US launch regulator, let us follow the money.\" / heard \"Its  own  filings,  with  records  from  NASA  and  from  the  FAA,  the  U .S.  launch  regulator,  let  us  follow  the  money.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 37.5,
+   "t1": 37.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? runs, internet: script \"SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.\" / heard \"SpaceX  today  runs  three  businesses,  its  rockets,  the  Starlink  internet  service  and,  newest  of  all,  artificial  intelligence.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 69.4,
+   "t1": 69.4,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"missiles.\" 0.36s: script \"American rockets cost too much, he later said, and he went to Russia to try to buy old missiles.\" / heard \"American  rockets  cost  too  much,  he  later  said,  and  he  went  to  Russia  to  try  to  buy  old  missiles.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 90.8,
+   "t1": 90.8,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? private RUSHED END? \"own.\" 0.10s: script \"Before any NASA money, there was private money, some of it Musk's own.\" / heard \"Before  any  NASA  money,  there  was  private  money,  some  of  it  Musk's  own.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 95.4,
+   "t1": 95.4,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? markets: script \"In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public.\" / heard \"In  August  2002,  SpaceX  told  the  SEC,  the  US  markets  regulator,  that  it  was  raising  money  privately  from  investors  rather  than  the  public.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 113.0,
+   "t1": 113.0,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? come: script \"The morning after, Musk's statement said that \"come hell or high water, we are going to make this work\".\" / heard \"The  morning  after,  Musk's  statement  said  that,  come  hell  or  high  water,  we  are  going  to  make  this  work.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 133.7,
+   "t1": 133.7,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? next: script \"From then on, NASA's money would help pay for SpaceX's next rockets.\" / heard \"From  then  on,  NASA's  money  would  help  pay  for  SpaceX's  next  rockets.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 201.5,
+   "t1": 201.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? would, absolutely: script \"Another failure, he told the American network CBS in 2014, \"would have been absolutely game over\".\" / heard \"another  failure  he  told  the  American  network  CBS  in  2014  would  have  been  absolutely  game  over.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 234.1,
+   "t1": 234.1,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.95",
+   "what": "UNCLEAR? 2008,: script \"On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.\" / heard \"On  the  23rd  of  December  2008,  NASA  gave  SpaceX  a  contract  worth  $1 .6  billion  for  12  cargo  flights  to  the  space  station  using  Dragon,  the  company's  capsule.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 304.5,
+   "t1": 304.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? brought: script \"By 2017, SpaceX was routinely reusing Falcon 9's first stage, which it says brought the cost of reaching space down sharply.\" / heard \"By  2017,  SpaceX  was  routinely  reusing  Falcon  9's  first  stage,  which  it  says  brought  the  cost  of  reaching  space  down  sharply.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 317.6,
+   "t1": 317.6,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +11%: script \"A rocket that can fly that often still needs something to carry.\" / heard \"a  rocket  that  can  fly  that  often  still  needs  something  to  carry.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 321.4,
+   "t1": 321.4,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? internet: script \"Back in January 2015, Musk had told an audience in Seattle that internet satellites could \"help fund a city on Mars\".\" / heard \"Back  in  January  2015,  Musk  had  told  an  audience  in  Seattle  that  internet  satellites  could  help  fund  a  city  on  Mars.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 328.5,
+   "t1": 328.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? beam: script \"Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.\" / heard \"Starting  in  2019,  SpaceX  launched  cargo  of  its  own,  the  first  Starlink  satellites  which  beam  internet  down  from  space.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 349.0,
+   "t1": 349.0,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +9%: script \"A launch is paid for once, but a subscription brings money in every month.\" / heard \"A  launch  is  paid  for  once,  but  a  subscription  brings  money  in  every  month.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 353.8,
+   "t1": 353.8,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.98",
+   "what": "UNCLEAR? There's: script \"Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.\" / heard \"Besides  homes,  it  sells  to  airlines,  shipping  firms,  other  businesses  and  governments  and  reaches  ordinary  phones  through  carriers  such  as  T -Mobile.  There's\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 363.2,
+   "t1": 363.2,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.73",
+   "what": "UNCLEAR? Star: script \"There's even a secure version, Starshield, for US national security.\" / heard \"There's  even  a  secure  version,  Star  Shield,  for  U .S.  national  security.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 416.4,
+   "t1": 416.4,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"revenue.\" 0.40s: script \"It had not yet flown a single mission that brought in revenue.\" / heard \"It  had  not  yet  flown  a  single  mission  that  brought  in  revenue.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 469.6,
+   "t1": 469.6,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +15%: script \"On that count, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025.\" / heard \"On  that  count,  by  our  arithmetic,  SpaceX's  sales  grew  by  about  34 %  a  year  from  2023  to  2025.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 495.4,
+   "t1": 495.4,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"business.\" 0.38s: script \"Most of the trouble was the AI business.\" / heard \"Most  of  the  trouble  was  the  AI  business.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 504.9,
+   "t1": 504.9,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"operations.\" 0.50s: script \"Still, it lost 6.4 billion dollars on its operations.\" / heard \"Still,  it  lost  $6 .4  billion  on  its  operations.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 546.5,
+   "t1": 546.5,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"satellites.\" 0.44s: script \"First on its list was AI computing, then launch and satellites.\" / heard \"First  on  its  list  was  AI  computing,  then  launch  and  satellites.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 551.4,
+   "t1": 551.4,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 0.94",
+   "what": "RUSHED END? \"borrow.\" 0.26s ENDS RISING? pitch +23%: script \"Eleven days after the share sale closed, SpaceX was back for more, this time to borrow.\" / heard \"11  days  after  the  share  sale  closed,  SpaceX  was  back  for  more,  this  time  to  borrow.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 568.5,
+   "t1": 568.5,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"governments.\" 0.28s: script \"By the end of June 2026, SpaceX had a pile of about 100 billion dollars, most of it cash and the rest lent to governments.\" / heard \"By  the  end  of  June  2026,  SpaceX  had  a  pile  of  about  $100  billion.  Most  of  it  cash,  and  the  rest  lent  to  governments.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 595.3,
+   "t1": 595.3,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 0.97",
+   "what": "ENDS RISING? pitch +7%: script \"It had started renting out its computing power, to customers such as the AI firm Anthropic.\" / heard \"that.  It  had  started  renting  out  its  computing  power  to  customers  such  as  the  AI  firm,  Anthropic.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 619.2,
+   "t1": 619.2,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"others.\" 0.24s: script \"Earlier, we asked which of the three pays for the others.\" / heard \"Earlier,  we  asked  which  of  the  three  pays  for  the  others.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 649.6,
+   "t1": 649.6,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 0.96",
+   "what": "RUSHED END? \"satellites.\" 0.46s: script \"By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites.\" / heard \"By  building,  we  mean  things  that  last  for  years  like  data  centers  full  of  AI  computers,  rockets  and  launch  sites,  and  Starlink  satellites.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 702.1,
+   "t1": 702.1,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? rockets,: script \"For the rockets it was about 91 cents, and for Starlink only about 29 cents.\" / heard \"For  the  rockets,  it  was  about  91  cents,  and  for  Starlink,  only  about  29  cents.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 707.1,
+   "t1": 707.1,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"money.\" 0.26s: script \"AI took most of the building money.\" / heard \"AI  took  most  of  the  building  money.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 751.8,
+   "t1": 751.8,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"generation.\" 0.50s: script \"Starship reached orbit for the first time in the third quarter of 2026, carrying 26 Starlink satellites of a new generation.\" / heard \"Starship  reached  orbit  for  the  first  time  in  the  third  quarter  of  2026,  carrying  26  Starlink  satellites  of  a  new  generation.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 758.9,
+   "t1": 758.9,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"revenue.\" 0.30s: script \"SpaceX says it was also Starship's first mission to bring in revenue.\" / heard \"SpaceX  says  it  was  also  Starship's  first  mission  to  bring  in  revenue.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 778.9,
+   "t1": 778.9,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +12%: script \"Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for 2029.\" / heard \"Thousands  of  flights  a  year  would  leave  from  a  new  spaceport  in  Louisiana,  with  the  first  launch  targeted  for  2029.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 805.4,
+   "t1": 805.4,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"equipment.\" 0.36s: script \"An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment.\" / heard \"An  investment  vehicle  linked  to  the  firm  Apollo  Global  Management  has  agreed  to  buy  up  to  about  $51 .3  billion  of  AI  equipment.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 821.5,
+   "t1": 821.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? whose: script \"One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars.\" / heard \"One  is  Terafab,  a  chip  project  with  Tesla  and  Intel,  whose  first  phase  Texas  put  at  more  than  $16 .8  billion.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 854.3,
+   "t1": 854.3,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"published.\" 0.40s: script \"And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.\" / heard \"and  in  that  quarter  on  its  own,  the  AI  business  made  an  operating  profit  for  the  first  time  in  the  figures  SpaceX  has  published.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 917.6,
+   "t1": 917.6,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 0.94",
+   "what": "ENDS RISING? pitch +23%: script \"Word came on 20 October 2026, when SpaceX said its board had set up a special committee to look at combining the two.\" / heard \"Word  came  on  the  20th  of  October,  2026,  when  SpaceX  said  its  board  had  set  up  a  special  committee  to  look  at  combining  the  two.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 935.2,
+   "t1": 935.2,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"company.\" 0.40s: script \"It would carry on as a separate company.\" / heard \"It  would  carry  on  as  a  separate  company.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 952.0,
+   "t1": 952.0,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"delivery.\" 0.44s: script \"Next came NASA, milestone by milestone and later delivery by delivery.\" / heard \"Next  came  NASA,  milestone  by  milestone,  and  later  delivery  by  delivery.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 973.7,
+   "t1": 973.7,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"difference.\" 0.40s: script \"On our reading of the figures, that new money is paying the difference.\" / heard \"On  our  reading  of  the  figures,  that  new  money  is  paying  the  difference.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 995.6,
+   "t1": 995.6,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"SpaceX.\" 0.24s: script \"After that, he is free to sell some of them, though that money would go to him, not to SpaceX.\" / heard \"After  that,  he  is  free  to  sell  some  of  them,  though  that  money  would  go  to  him,  not  to  SpaceX.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 1009.1,
+   "t1": 1009.1,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? rather: script \"One will be paid for mostly in new SpaceX shares rather than cash.\" / heard \"One  will  be  paid  for  mostly  in  new  SpaceX  shares  rather  than  cash.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 1016.8,
+   "t1": 1016.8,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? Most: script \"Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings.\" / heard \"Every  figure  here  comes  from  a  dated  source  shown  on  screen.  Most  of  them  SpaceX's  own  filings.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  }
+ ]
+}

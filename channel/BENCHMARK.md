@@ -71,6 +71,7 @@ passes (P27 in `channel/SCRIPT_FLAWS.md`). The opening-pace row above is now mea
 
 ## Added 28 Dec 2026: what the next first cut is also measured against
 - Text and flow: the NVIDIA video v2 (Albert: "much better"); in the minute 2:00 to 3:00 nearly every scene has a headline and building text, and one hard cut (measured 28 Dec 2026).
-- Look, SpaceX v5: P28, P29, P30 -> scenes, headline, tied text, each picture once (contract_check, shot_kind)
+- Look, SpaceX v5: P29, P30 -> scenes, headline, tied text, each picture once (no check)
+- Look, SpaceX v5: P28 -> no setting or picture style comes back (contract_check, shot_kind)
 - Voice, SpaceX v5 "raw take A": V15, V16, V17 -> varied, close, unprocessed, a minute heard first (no check)
 - SpaceX v5, first full cut (Albert, 28 Dec 2026 23:23 ET: "Overall, the video is very good."; "everything else is very good"): the reference for look, pace, text and voice until a later film beats it
