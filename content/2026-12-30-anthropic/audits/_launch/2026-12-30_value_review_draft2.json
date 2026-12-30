@@ -1,0 +1,57 @@
+{
+  "kind": "viewer",
+  "key": "value_review",
+  "video": "2026-12-30-anthropic",
+  "draft": "2",
+  "round": 1,
+  "scored_rounds_before": 0,
+  "report": "content/2026-12-30-anthropic/audits/2026-12-30_value_review_draft2.md",
+  "prompt": "pipeline/qa/value_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Viewer test",
+  "stamp": [
+    "Script sha: 66b85a841945",
+    "Claims sha: d08f30d9189c",
+    "Revision: 3dc98460",
+    "Claims blob: 718511f888874005188abf97a5f4675d470e93fc",
+    "Spoken sha: 00f3a4b6447b",
+    "Screen sha: 6384e6222e89",
+    "Scope: full",
+    "Brief sha: 55cd0d375ca7"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-anthropic_2026-12-30_viewer_2/content/2026-12-30-anthropic",
+  "script_sha": "66b85a841945",
+  "script_blob": "c733cd52b252a58504892efded991dc0da037cd3",
+  "tools": {},
+  "attach": [],
+  "cut": null,
+  "head": "3dc98460a5e23b12d40dc631c020aeb7a912dcc4",
+  "precheck": "precheck script PASS at 6ee03147 (2026-12-30 03:59 ET)",
+  "tree": {
+    "content/2026-12-30-anthropic/audits/2026-12-30_ai_tells_cold_draft2_round1.txt": [
+      "??",
+      "7887e79230fb142b"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-30_fact_diff_cold_draft2_round1.txt": [
+      "??",
+      "28d6f64bd31f377e"
+    ],
+    "content/2026-12-30-anthropic/audits/_launch/2026-12-30_scorecard_draft2.json": [
+      "??",
+      "a34a56341a5e4f4a"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-30 03:59 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-30 04:08 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 0,
+  "report_sha256": "cd1565bb6ee8afe7c8d39036d424d8c515565b96f84afb638605579563bf4d5d"
+}
