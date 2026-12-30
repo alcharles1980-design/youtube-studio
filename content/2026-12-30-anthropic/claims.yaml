@@ -26,7 +26,7 @@ claims:
 - id: c02
   fact: On 29 December 2020 OpenAI announced that its head of research, Dario Amodei, was leaving after nearly five years.
   says:
-  - In December 2020, he left the AI company OpenAI, where he had helped lead the research
+  - He had left the AI company OpenAI, where he helped lead the research, in December 2020
   used_in:
   - script
   as_of: '2020-12-29'
@@ -53,7 +53,7 @@ claims:
 - id: c04
   fact: Anthropic was founded in January 2021 (date row).
   says:
-  - a month later he and his sister Daniela helped found Anthropic
+  - helped found Anthropic a month later with his sister Daniela
   used_in:
   - script
   as_of: '2021-01-31'
@@ -139,7 +139,7 @@ claims:
 - id: c10
   fact: 'Second money: 580 million dollars, announced 29 April 2022.'
   says:
-  - In April 2022 came 580 million dollars
+  - 580 million dollars in April 2022
   used_in:
   - script
   value: 580000000
@@ -182,7 +182,7 @@ claims:
 - id: c13
   fact: Under oath in the US Senate, 25 July 2023, Amodei on Google's stake.
   says:
-  - On 25 July 2023, Amodei was under oath when a senator asked him about Google
+  - Amodei was under oath, on 25 July 2023, when a senator asked him about Google
   - They don't control any board seats
   - but yes, Google is an investor in Anthropic
   used_in:
@@ -201,6 +201,7 @@ claims:
   says:
   - This investment came with a commitment to spend on the cloud
   - in the Senate in July 2023, when he said Google's investment "came with a commitment to spend on the cloud"
+  - In that Senate room in 2023
   used_in:
   - script
   as_of: '2023-07-25'
@@ -246,7 +247,7 @@ claims:
 - id: c17
   fact: The second choice he gave.
   says:
-  - Back in August 2023, two weeks after the Senate hearing, an earlier Dwarkesh interview with him came out
+  - Two weeks after the Senate hearing, in August 2023, an interview with him came out on the Dwarkesh Podcast
   - you just find a way. You just accept the trade offs.
   used_in:
   - script
@@ -316,7 +317,7 @@ claims:
 - id: c22
   fact: A private staff note of July 2025 on taking Gulf money.
   says:
-  - In July 2025, Amodei wrote to his staff about taking money from the Middle East
+  - Amodei wrote to his staff in July 2025 about taking it from the Middle East
   - Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.
   used_in:
   - script
@@ -347,7 +348,7 @@ claims:
 - id: c24
   fact: Amodei, 3 December 2025, on rivals who bet too big.
   says:
-  - he said some players in AI "pull the risk dial too far", without saying which
+  - he said some players in AI "pull the risk dial too far"
   used_in:
   - script
   as_of: '2025-12-03'
@@ -362,7 +363,7 @@ claims:
 - id: c25
   fact: The same day, on his own planning.
   says:
-  - On 3 December 2025, on stage at the DealBook Summit
+  - On stage at the DealBook Summit in December 2025
   - I try to plan in a conservative way, so I plan for the lower side of it.
   used_in:
   - script
@@ -378,7 +379,7 @@ claims:
 - id: c26
   fact: 'Amodei, January 2026: the founders will give away most of their wealth.'
   says:
-  - Back in January 2026, Amodei had written, "All of Anthropic's co-founders have pledged to donate 80% of our wealth."
+  - Amodei had written in January 2026, "All of Anthropic's co-founders have pledged to donate 80% of our wealth."
   used_in:
   - script
   as_of: '2026-01-31'
@@ -407,7 +408,7 @@ claims:
 - id: c28
   fact: 'February 2026: the bankruptcy line. A SUPPOSED case.'
   says:
-  - In February 2026, on the Dwarkesh Podcast
+  - Amodei told the Dwarkesh Podcast in February 2026
   - a trillion dollars a year of compute
   - sales came to only 800 billion
   - There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.
@@ -455,7 +456,7 @@ claims:
 - id: c31
   fact: 'February 2026: when it might make money.'
   says:
-  - On that February 2026 podcast, Amodei gave a condition
+  - Amodei gave a condition, not a promise
   - We could be profitable in 2026 if the revenue grows fast enough.
   used_in:
   - script
@@ -487,7 +488,7 @@ claims:
 - id: c33
   fact: '28 February 2026: on the effect on the business.'
   says:
-  - Amodei told the American network CBS that the "impact of this designation is fairly small"
+  - Back in the week of that meeting, Amodei had told the American network CBS that the "impact of this designation is fairly small"
   used_in:
   - script
   as_of: '2026-02-28'
@@ -529,7 +530,7 @@ claims:
 - id: c36
   fact: '13 November 2026: why list now, to the head of JPMorgan (one of the banks selling the shares).'
   says:
-  - Six days before its shares began trading on 19 November 2026, Amodei told Jamie Dimon, the head of JPMorgan, why Anthropic was selling shares now
+  - Amodei had told Jamie Dimon, the head of JPMorgan, why Anthropic was selling shares, six days before trading began
   - goes back to these compute bets
   used_in:
   - script
@@ -559,7 +560,8 @@ claims:
 - id: c38
   fact: The founders' letter in the prospectus, 18 November 2026, signed by all seven.
   says:
-  - On 18 November 2026, in a letter inside the prospectus, all seven founders said they'd often make investments that "may seem irresponsibly large at first glance"
+  - All seven founders signed a letter inside the prospectus, dated 18 November 2026
+  - may seem irresponsibly large at first glance
   used_in:
   - script
   as_of: '2026-11-18'
@@ -633,7 +635,7 @@ claims:
 - id: c43
   fact: 'Sales in 2023: 41 million dollars.'
   says:
-  - Back in 2023, though, Anthropic sold only 41 million dollars of AI in the whole year
+  - in the whole of 2023, Anthropic sold only 41 million dollars of AI
   used_in:
   - script
   value: 41000000
@@ -711,7 +713,7 @@ claims:
   says:
   - sold 17 billion dollars of it in the three months to September 2026
   - Let's split up that 17 billion
-  - Now take the 17 billion we started with
+  - Suppose Anthropic sells the 17 billion we started with every quarter for a year
   used_in:
   - script
   value: 16956000000
@@ -775,7 +777,7 @@ claims:
 - id: c52
   fact: The five biggest customers were about a quarter of sales.
   says:
-  - The five biggest bring in about a quarter of all sales
+  - The five biggest customers bring in about a quarter of all sales
   used_in:
   - script
   value: 25
@@ -791,7 +793,7 @@ claims:
 - id: c53
   fact: Many of the biggest customers can cut back at any time, and some can stop altogether.
   says:
-  - many of the top ones can cut back or stop whenever they like
+  - Many of the top ones can cut back whenever they like, and some can stop
   used_in:
   - script
   as_of: '2026-09-30'
@@ -927,9 +929,10 @@ claims:
   stale_after: '2027-01-20'
 - id: c62
   fact: 'About 2.0 billion dollars of that quarter''s cost was not cash: matching staff gifts of shares.'
-  says: []
+  says:
+  - it booked 2 billion dollars, not in cash, to match its staff's gifts to charity
   used_in:
-  - outline
+  - script
   value: 2000000000
   unit: USD
   as_of: '2026-09-30'
@@ -943,10 +946,9 @@ claims:
   note: 'One of the filing''s TWO main reasons for the Q3 loss: always with c63.'
 - id: c63
   fact: 'Computers rented on short terms, Q3 2026: 5.0 billion dollars, dearer than long deals.'
-  says:
-  - some of what it rented came on short deals at higher prices
+  says: []
   used_in:
-  - script
+  - outline
   value: 5000000000
   unit: USD
   as_of: '2026-09-30'
@@ -993,7 +995,7 @@ claims:
 - id: c66
   fact: 'Q3 2026: an operating loss of 567 million dollars.'
   says:
-  - The next quarter, on higher sales, it slipped back into a loss
+  - The next quarter, it slipped back into a loss
   used_in:
   - script
   value: -567000000
@@ -1227,8 +1229,8 @@ claims:
   fact: 'Total promised spending: about 900.9 billion dollars.'
   says:
   - It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI
-  - Of those 900 billion dollars
-  - The accounts call these commitments, not debt
+  - About half of the 900 billion isn't expected
+  - 900 billion on the receipt
   used_in:
   - script
   value: 900900000000
@@ -1278,7 +1280,7 @@ claims:
 - id: c84
   fact: 'Due in the 12 months from 30 September 2026: about 70.7 billion dollars.'
   says:
-  - In the 12 months from 30 September 2026, about 71 billion dollars of it is due
+  - about 71 billion dollars due in the 12 months from 30 September 2026
   used_in:
   - script
   value: 70700000000
@@ -1343,8 +1345,8 @@ claims:
 - id: c88
   fact: 'Google: at least about 121.3 billion dollars, April 2026 to July 2033, used or not.'
   says:
-  - at least about 121 billion is promised to Google
-  - Anthropic has now promised to spend at least about 121 billion with Google
+  - Google is promised at least about 121 billion
+  - has been promised at least about 121 billion
   used_in:
   - script
   value: 121300000000
@@ -1363,7 +1365,7 @@ claims:
 - id: c89
   fact: 'Amazon: at least 110 billion dollars, May 2026 to April 2036, used or not.'
   says:
-  - Anthropic has promised to spend at least 110 billion dollars with Amazon over ten years
+  - Anthropic has promised to spend at least 110 billion dollars with it over ten years
   used_in:
   - script
   value: 110000000000
@@ -1400,7 +1402,7 @@ claims:
 - id: c91
   fact: 'SpaceX: up to 120.5 billion dollars into 2029, about 3.1 billion a month once complete.'
   says:
-  - SpaceX, the rocket company, could get up to about 120 billion for computing
+  - SpaceX, the rocket company, gets paid for computing too
   used_in:
   - script
   value: 120500000000
@@ -1456,10 +1458,9 @@ claims:
   note: 'Out of date as a total: Anthropic''s later filing gives about 3.1bn a month across several agreements.'
 - id: c94
   fact: 'Broadcom: five-year equipment leases, about 161.2 billion dollars of rent.'
-  says:
-  - Rent on equipment from Broadcom comes to about 161 billion
+  says: []
   used_in:
-  - script
+  - outline
   value: 161200000000
   unit: USD
   as_of: '2026-11-18'
@@ -1493,9 +1494,10 @@ claims:
   note: 'Anthropic''s filing says that in October 2026 Broadcom assigned part of its lease to a new financing entity. Same month, same structure. Neither filing ties the two: say "a customer it does not name", or say the match is ours.'
 - id: c96
   fact: Broadcom will lend up to 42 billion dollars, only to pay the rent on Broadcom's own machines.
-  says: []
+  says:
+  - Broadcom gets rent on equipment, and has even agreed to lend Anthropic money to pay that rent
   used_in:
-  - outline
+  - script
   as_of: '2026-11-18'
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 174
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
@@ -1694,8 +1696,8 @@ claims:
 - id: c108
   fact: Trading began on Nasdaq on 19 November 2026 (date row).
   says:
-  - its shares began trading on 19 November 2026
-  - in November 2026 that door was opened to everyone
+  - six days before trading began
+  - Anthropic opened it to everyone in November 2026
   used_in:
   - script
   as_of: '2026-11-19'
@@ -1707,9 +1709,10 @@ claims:
   saved: research/sources/anthropic-2026-11-20-ipo-close-excerpt.txt
 - id: c109
   fact: 'Raised in all: about 119.5 billion dollars, including the sellers'' part.'
-  says: []
+  says:
+  - the sale raised about 119.5 billion dollars
   used_in:
-  - outline
+  - script
   value: 119500000000
   unit: USD
   as_of: '2026-11-20'
@@ -1755,7 +1758,7 @@ claims:
   fact: Dario Amodei sold 3,378,378 shares in the listing.
   says:
   - has sold shares of his own three times
-  - Three times, founders have been among the sellers
+  - Three times, founders have sold shares of their own
   used_in:
   - script
   value: 3378378
@@ -1800,9 +1803,10 @@ claims:
   note: 'Planned use: the filing does not show it as paid.'
 - id: c115
   fact: Seven suppliers and partners bought about 26.0 billion dollars of shares privately.
-  says: []
+  says:
+  - about 26 billion of it from seven of its own suppliers and partners
   used_in:
-  - outline
+  - script
   value: 26000000000
   unit: USD
   as_of: '2026-11-20'
@@ -1817,7 +1821,7 @@ claims:
 - id: c116
   fact: Google's part cut its remaining funding promise from 20 to 10 billion dollars.
   says:
-  - 10 billion of it in November 2026 alone
+  - Google has put in far more since
   used_in:
   - script
   value: 10000000000
@@ -1989,7 +1993,7 @@ claims:
 - id: c127
   fact: The founders' one special share carries 50.1 percent of the votes and no money.
   says:
-  - One special share, held by the founders, carries just over half the votes
+  - One special share, held by the founders, carries just over half the votes on most matters
   used_in:
   - script
   value: 50.1
@@ -2017,7 +2021,7 @@ claims:
 - id: c129
   fact: 'No dividends expected: shareholders get none of the money for now.'
   says:
-  - buyers have been told not to expect a dividend, a cash payout to shareholders, any time soon
+  - Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon
   used_in:
   - script
   as_of: '2026-11-18'
@@ -2057,9 +2061,10 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
 - id: c132
   fact: Amazon put 8.0 billion dollars into notes from 2023 to 2025.
-  says: []
+  says:
+  - it started investing that same year
   used_in:
-  - outline
+  - script
   value: 8000000000
   unit: USD
   as_of: '2025-12-31'
@@ -2387,9 +2392,10 @@ claims:
   note: 'SECOND-HAND. Fits the angle: it is his opinion, not a fact.'
 - id: c154
   fact: 'The other side: Joey Brookhart of SemiAnalysis says customers, not suppliers, now bring the money.'
-  says: []
+  says:
+  - the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to prop them up anymore"
   used_in:
-  - outline
+  - script
   as_of: '2026-11-19'
   source: TechCrunch (Rebecca Bellan), "Anthropic's IPO puts AI's circular financing boom to the test", 19 Nov 2026
   url: https://techcrunch.com/2026/11/19/anthropics-ipo-puts-ais-circular-financing-boom-to-the-test/
@@ -2403,7 +2409,8 @@ claims:
 - id: c155
   fact: 'Authors'' case (Bartz): settled for 1.5 billion dollars, approved July 2026.'
   says:
-  - That included 1.5 billion to settle with authors who sued over the use of their books to train its AI, although the company disputes any wrongdoing
+  - 1.5 billion to settle with authors
+  - The company disputes any wrongdoing
   used_in:
   - script
   value: 1500000000
@@ -2433,7 +2440,7 @@ claims:
 - id: c157
   fact: 'Music publishers'' first case: argued 21 October 2026, no ruling in the filing.'
   says:
-  - It's also being sued, by music publishers
+  - There are lawsuits too, from music publishers
   used_in:
   - script
   as_of: '2026-10-21'
@@ -2448,7 +2455,7 @@ claims:
 - id: c158
   fact: Reddit's case, narrowed in September 2026.
   says:
-  - by Reddit
+  - Reddit
   used_in:
   - script
   as_of: '2026-09-30'
@@ -2463,7 +2470,7 @@ claims:
 - id: c159
   fact: Customers' class actions over how subscriptions were sold.
   says:
-  - by some of its own subscribers over how their plans were sold
+  - some of its own subscribers
   used_in:
   - script
   as_of: '2026-11-18'
@@ -2521,7 +2528,7 @@ claims:
 - id: c163
   fact: Four states sued nine AI companies, 16 December 2026.
   says:
-  - states sued nine AI companies, Anthropic among them
+  - four US states
   used_in:
   - script
   value: 9
@@ -2627,7 +2634,7 @@ claims:
 - id: c171
   fact: Staff took about 10 cents.
   says:
-  - staff took about 10
+  - staff about 10
   used_in:
   - script
   value: 10.1
@@ -2653,7 +2660,7 @@ claims:
 - id: c173
   fact: 'The clouds'' cut in 2026: about a third of each dollar sold through them.'
   says:
-  - the stores kept about a third of each dollar
+  - they kept about a third of each dollar sold there
   used_in:
   - script
   value: 32.8
@@ -2759,7 +2766,7 @@ claims:
 - id: c182
   fact: The seven founders sold about 1.96 billion dollars of shares.
   says:
-  - worth about 1.96 billion dollars together
+  - worth almost 2 billion dollars together
   used_in:
   - script
   value: 1962837618
@@ -2863,7 +2870,7 @@ claims:
 - id: c191
   fact: Its books valued that at 238.7 billion dollars.
   says:
-  - on 30 September 2026, that investment was valued at about 239 billion
+  - Amazon's own books valued that investment at about 239 billion on 30 September 2026
   used_in:
   - script
   value: 238700000000
@@ -2875,7 +2882,7 @@ claims:
 - id: c192
   fact: About 13 times what it paid, on paper.
   says:
-  - it's roughly 13 times what Amazon paid
+  - That's roughly 13 times what it paid
   used_in:
   - script
   value: 13.3
@@ -2887,7 +2894,7 @@ claims:
 - id: c193
   fact: Anthropic has promised Amazon about 6 times what Amazon put in.
   says:
-  - That's about six times what it put in
+  - That's about six times what Amazon put in
   used_in:
   - script
   value: 6.1
@@ -3042,7 +3049,7 @@ claims:
 - id: c204
   fact: In all, about 1.3 billion dollars for a stake that had cost 500 million.
   says:
-  - its estate sold the Anthropic shares for about 1.3 billion dollars, The Block reported, more than double what FTX had paid
+  - its Anthropic shares were sold for more than double what it had paid, The Block reported
   used_in:
   - script
   value: 1300000000
@@ -3135,7 +3142,7 @@ claims:
 - id: c210
   fact: Nine months earlier, at the end of 2025, such leases were 50.2 billion dollars.
   says:
-  - At the end of 2025, the leases it had signed but not yet started came to about 50 billion dollars
+  - Its leases that hadn't started yet came to about 50 billion dollars at the end of 2025
   used_in:
   - script
   value: 50200000000
@@ -3236,9 +3243,10 @@ claims:
   note: 'AGAINST the "circle" story: say it, always with c217. CORRECTED 30 Dec 2026: the two clouds are not named in the letter; no name is blacked out (c290).'
 - id: c217
   fact: One cloud was a real customer, and sold it little computing.
-  says: []
+  says:
+  - another cloud company was a meaningful customer
   used_in:
-  - outline
+  - script
   as_of: '2026-06-30'
   source: Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 0001628279-26-000994
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000994/filename1.htm
@@ -3251,7 +3259,7 @@ claims:
 - id: c218
   fact: 'The filing on the Pentagon''s step: it may cost real sales.'
   says:
-  - Yet in November 2026 the company's prospectus still warned that it "may experience material revenue losses"
+  - Yet the company's prospectus still warned in November 2026 that it "may experience material revenue losses"
   used_in:
   - script
   as_of: '2026-11-18'
@@ -3293,8 +3301,7 @@ claims:
 - id: c221
   fact: Anthropic's answer to the four states.
   says:
-  - In December 2026 four US states sued
-  - It disputes the claims
+  - Anthropic disputes the claims
   used_in:
   - script
   as_of: '2026-12-16'
@@ -3309,9 +3316,10 @@ claims:
   note: SECOND-HAND. Always beside the states' claim.
 - id: c222
   fact: The government opposed a second hearing in Washington, 18 November 2026.
-  says: []
+  says:
+  - Anthropic has asked it to hear the case again
   used_in:
-  - outline
+  - script
   as_of: '2026-11-18'
   source: Law360 (Jared Foretek), "Feds Urge DC Circ. To Deny Anthropic Risk Suit Rehearing Bid", 18 Nov 2026 (opening paragraph; rest is paid)
   url: https://www.law360.com/cybersecurity-privacy/articles/2551994
@@ -3324,7 +3332,7 @@ claims:
 - id: c223
   fact: The first annual results have no date in the filing; share sales open two trading days after them.
   says:
-  - Anthropic's first full-year results, on a day it hasn't announced yet
+  - Anthropic's first full-year results are coming too, on a day not yet announced
   used_in:
   - script
   as_of: '2026-11-18'
@@ -3338,9 +3346,10 @@ claims:
   note: 'No company announcement of the date found by 30 Dec 2026: check weekly. NO ORDER against March 2027 (c92): the results may come before or after. Never "then".'
 - id: c224
   fact: Leases not yet begun are about half of all the promises.
-  says: []
+  says:
+  - about half of the
   used_in:
-  - outline
+  - script
   value: 50.1
   unit: percent
   as_of: '2026-11-18'
@@ -3379,7 +3388,7 @@ claims:
 - id: c227
   fact: Dario and Daniela Amodei both sold to the company in June 2025.
   says:
-  - In June 2025, Anthropic itself was the buyer, and Amodei and his sister Daniela, its president, both sold
+  - Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold
   - How much each sold those two times isn't given
   used_in:
   - script
@@ -3395,7 +3404,7 @@ claims:
 - id: c228
   fact: 'The company paid them above fair value: 1,153,087 dollars more to each.'
   says:
-  - It paid each of them about 1.15 million dollars more than their shares' fair value
+  - It paid each of them over a million dollars more than their shares' fair value
   used_in:
   - script
   value: 1153087
@@ -3538,7 +3547,7 @@ claims:
 - id: c238
   fact: 'Who still holds the investors'' money: the company. 131.845 billion dollars in cash and short-term investments at 30 September.'
   says:
-  - At the end of September 2026 the company had about 132 billion on hand
+  - at the end of September 2026, the company had about 132 billion dollars on hand
   used_in:
   - script
   value: 131845000000
@@ -3554,10 +3563,9 @@ claims:
   note: Some of it came from customers.
 - id: c239
   fact: After the listing it would have held about 244.6 billion dollars.
-  says:
-  - The listing would lift that to about 245 billion, by the prospectus's own estimate
+  says: []
   used_in:
-  - script
+  - outline
   value: 244600000000
   unit: USD
   as_of: '2026-09-30'
@@ -3572,7 +3580,7 @@ claims:
 - id: c240
   fact: All earlier investors together had paid the company about 137.3 billion dollars.
   says:
-  - Before the listing, investors had paid in about 137 billion dollars
+  - That's nearly as much as its investors had paid in
   used_in:
   - script
   value: 137288814817
@@ -3676,7 +3684,7 @@ claims:
 - id: c247
   fact: '24 February 2026: Amodei met Secretary Hegseth, who gave him three days.'
   says:
-  - On 24 February 2026, Amodei met the Secretary of War, Pete Hegseth, who praised Claude and then gave him three days to accept "all lawful uses" of it
+  - Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026. Hegseth praised Claude and then gave him three days to accept "all lawful uses" of it
   used_in:
   - script
   as_of: '2026-02-24'
@@ -3732,7 +3740,7 @@ claims:
 - id: c251
   fact: And MGX co-led the February 2026 round, with Qatar in again.
   says:
-  - In February 2026 another round was co-led by MGX
+  - was among the leaders of another round in February 2026
   used_in:
   - script
   as_of: '2026-02-12'
@@ -3791,7 +3799,7 @@ claims:
 - id: c255
   fact: At most about 26 cents of each computer dollar went on serving paying customers.
   says:
-  - at most about one computer dollar in four went on serving the ones who pay
+  - no more than about a quarter of the computer bill went on serving the ones who pay
   used_in:
   - script
   value: 25.6
@@ -3805,7 +3813,7 @@ claims:
   fact: 'So at least about 74 cents went elsewhere: mostly building models, research and its own use.'
   says:
   - most of its computer bill did not go on serving the customers who pay
-  - most of that isn't for serving customers
+  - most of that computing isn't for serving customers
   used_in:
   - script
   value: 74.4
@@ -3880,7 +3888,7 @@ claims:
 - id: c262
   fact: The Pentagon used Claude from 2024, through contractors.
   says:
-  - The US military had been using Claude since 2024, through its contractors
+  - It had been using it since 2024, through its contractors
   used_in:
   - script
   as_of: '2024-12-31'
@@ -3921,7 +3929,7 @@ claims:
 - id: c265
   fact: Dario and Daniela Amodei both sold in April 2026 too.
   says:
-  - In April 2026 they both sold again, to outside buyers
+  - They sold again in April 2026, to outside buyers
   used_in:
   - script
   as_of: '2026-04-30'
@@ -3936,7 +3944,7 @@ claims:
 - id: c266
   fact: 'Daniela Amodei''s present post: president, and chair of the board.'
   says:
-  - his sister Daniela, its president
+  - his sister, its president
   used_in:
   - script
   as_of: '2026-11-18'
@@ -3963,7 +3971,7 @@ claims:
 - id: c268
   fact: Demand for computers has been larger than its supply.
   says:
-  - Customers wanted more computing than Anthropic had
+  - Anthropic couldn't meet the demand
   used_in:
   - script
   as_of: '2026-11-18'
@@ -4017,10 +4025,9 @@ claims:
   note: '"Primarily consist" and "allocated overhead" do not PROMISE that there are none.'
 - id: c272
   fact: Free users took about 1 percent of all computer costs in 2025, the company told the SEC.
-  says:
-  - in 2025 they took only about 1 percent of the bill
+  says: []
   used_in:
-  - script
+  - outline
   value: 1
   unit: percent
   as_of: '2025-12-31'
@@ -4059,7 +4066,7 @@ claims:
 - id: c275
   fact: At least about 65 of every 100 computer dollars went on building models, research and its own use.
   says:
-  - 65 in every 100 went on building models, on research and on the company's own use
+  - Most of the rest went on building models, on research and on the company's own use
   used_in:
   - script
   value: 64.7
@@ -4196,7 +4203,7 @@ claims:
 - id: c284
   fact: Size of the nine-month net loss, as a positive number (the voice says "a loss of 104 billion").
   says:
-  - Anthropic's prospectus showed a loss of 104 billion dollars in nine months
+  - Its prospectus showed a loss of 104 billion in nine months
   used_in:
   - script
   value: 104039000000
@@ -4251,7 +4258,7 @@ claims:
   fact: Yearly sales columns 2023, 2024 and 2025 (row for the years only).
   says:
   - it's more than it sold in 2023, 2024 and 2025 put together
-  - In 2025, this shop
+  - running the business in 2025
   used_in:
   - script
   as_of: '2025-12-31'
@@ -4265,10 +4272,10 @@ claims:
   fact: 'Quarterly columns Q1 2025 to Q3 2026: sales rose every quarter (row for the period names only).'
   says:
   - In the first nine months of 2026, most of its computer bill
-  - over the first nine months of 2026, we worked out
-  - In the first nine months of 2026, by our sum, the stores kept
+  - over the first nine months of 2026
+  - in the first nine months of 2026, roughly double the year before
   - In the second quarter of 2026
-  - In 2026 the choice became real. Sales were climbing every quarter
+  - The choice became real in 2026. Sales were climbing every quarter
   used_in:
   - script
   as_of: '2026-09-30'
@@ -4282,9 +4289,11 @@ claims:
 # ---------------------------------------------------------------- 16. Added 30 Dec 2026 for script draft 3 (reviews of draft 2)
 - id: c290
   fact: 'What is blacked out in the public letter: figures, plus one whole sentence. The two clouds are simply NOT NAMED.'
-  says: []
+  says:
+  - The letter doesn't name them
+  - Anthropic doesn't say
   used_in:
-  - outline
+  - script
   as_of: '2026-08-10'
   source: Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 0001628279-26-000994
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000994/filename1.htm
@@ -4310,9 +4319,10 @@ claims:
   note: Goes with c217. Say both when c216 is said.
 - id: c292
   fact: 'February 2026, his own words on the decision: "We have to decide how much compute to buy."'
-  says: []
+  says:
+  - We have to decide how much compute to buy
   used_in:
-  - outline
+  - script
   as_of: '2026-02-13'
   source: Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript
   url: https://www.dwarkesh.com/p/dario-amodei-2
@@ -4394,9 +4404,10 @@ claims:
   note: PRESS-ONLY (Stocktwits on CNBC). TO BE CHECKED BY EAR. A fair reply to put beside the 71 against 68.
 - id: c298
   fact: 'The company itself says how far ahead it buys: 12 to 18 months.'
-  says: []
+  says:
+  - the computers have to be bought a year or more ahead
   used_in:
-  - outline
+  - script
   as_of: '2026-09-30'
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 167
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
@@ -4421,9 +4432,10 @@ claims:
   note: 'Fairness row for c14: it is the point he was making.'
 - id: c300
   fact: With no dividend, a shareholder gains only if the share price rises, the prospectus says.
-  says: []
+  says:
+  - they gain only if the share price rises
   used_in:
-  - outline
+  - script
   as_of: '2026-11-18'
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 124
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
@@ -4450,9 +4462,10 @@ claims:
   note: 'Amazon books its part at 146.2bn (c135): two estimates that do not match. So never "what Amazon gains, Anthropic loses" one for one.'
 - id: c302
   fact: A federal judge wrote that Anthropic had downloaded over seven million pirated copies of books.
-  says: []
+  says:
+  - a judge wrote that it had downloaded over seven million pirated copies of books
   used_in:
-  - outline
+  - script
   value: 7000000
   unit: copies (over)
   as_of: '2025-06-23'
@@ -4551,9 +4564,10 @@ claims:
   note: 'So the 451 billion of leases (c206) is INSIDE the 900. The filing does NOT say where the SpaceX deals (120.5) sit or how much of them is counted: never draw them as a slice.'
 - id: c309
   fact: Short deals were about half of the Q3 2026 computer bill.
-  says: []
+  says:
+  - About half of its computer bill came on short deals at higher prices
   used_in:
-  - outline
+  - script
   value: 50.7
   unit: percent
   as_of: '2026-09-30'
@@ -4563,9 +4577,10 @@ claims:
 # ---------------------------------------------------------------- 16b. Who decides on the spending
 - id: c310
   fact: 'The two people who decide where the company''s money goes: Dario Amodei and Daniela Amodei.'
-  says: []
+  says:
+  - he and his sister Daniela are the two who decide where its money goes
   used_in:
-  - outline
+  - script
   as_of: '2026-09-30'
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-63
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
