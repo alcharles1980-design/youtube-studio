@@ -15,3 +15,4 @@ kokoro_onnx .claude/skills/capital-unwrapped-brand/scripts/voice.py a skill scri
 faster_whisper pipeline/voice/directed.py imported inside analyse(), only for a take with no words.json; no test calls analyse (test_sound_check uses the envelope helpers only) (28 Dec 2026)
 onnxruntime pipeline/voice/scrap_check.py only the aligner uses it; the test gives the word times itself
 faster_whisper pipeline/qa/quote_join_check.py imported inside the function that loads the speech model; tests stub it or never call it (29 Dec 2026)
+playwright tests/test_scene_shared.py imported inside the browser helpers, which return early when playwright is not installed, as in CI (30 Dec 2026)
