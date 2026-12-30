@@ -426,7 +426,8 @@ claims:
 - id: c29
   fact: 'February 2026: the timing risk.'
   says:
-  - If you're off by a couple years," he said in February 2026, "that can be ruinous.
+  - By February 2026 he was blunter
+  - If you're off by a couple years, that can be ruinous.
   used_in:
   - script
   as_of: '2026-02-13'
@@ -1496,7 +1497,7 @@ claims:
 - id: c96
   fact: Broadcom will lend up to 42 billion dollars, only to pay the rent under the 2026 lease.
   says:
-  - Broadcom leases Anthropic equipment, and has even agreed to lend it money to pay the rent
+  - Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent
   used_in:
   - script
   as_of: '2026-11-18'
@@ -2471,7 +2472,7 @@ claims:
 - id: c159
   fact: Customers' class actions over how subscriptions were sold.
   says:
-  - some of its own subscribers are suing it
+  - Some of its own subscribers are suing it
   used_in:
   - script
   as_of: '2026-11-18'
@@ -2623,7 +2624,7 @@ claims:
 - id: c170
   fact: Selling and partner fees took about 14 cents.
   says:
-  - Selling took about 14, including fees to partners
+  - Selling took about 14, and that includes fees to partners
   used_in:
   - script
   value: 13.9
@@ -2635,7 +2636,7 @@ claims:
 - id: c171
   fact: Staff took about 10 cents.
   says:
-  - staff about 10
+  - Staff took about 10
   used_in:
   - script
   value: 10.1
@@ -3854,7 +3855,7 @@ claims:
 - id: c259
   fact: The money it would hold after the listing covers about 27 percent of all the promises.
   says:
-  - covered only a bit over a quarter of what's been promised
+  - even counting the listing money, covered only a bit over a quarter of what's been promised
   used_in:
   - script
   value: 27.2
@@ -4278,7 +4279,7 @@ claims:
   - over the first nine months of 2026
   - in the first nine months of 2026, roughly double the year before
   - in the second quarter of 2026
-  - The choice became real in 2026. Sales were climbing every quarter
+  - In 2026, those decisions turned into contracts. Sales were climbing every quarter
   - So that's where a customer's dollar goes in 2026
   used_in:
   - script
@@ -4611,9 +4612,10 @@ claims:
   note: HIS count, from an earlier draft of the prospectus, not ours and not the company's. Always with his name. SpaceX is not in it.
 - id: c312
   fact: Amodei's reply on the 300 million, and his own guess of the stake.
-  says: []
+  says:
+  - Amodei agreed that sounded broadly right
   used_in:
-  - outline
+  - script
   as_of: '2023-07-25'
   source: 'US Senate Judiciary subcommittee, "Oversight of A.I.: Principles for Regulation", 25 Jul 2023, S. Hrg. 118-108, official transcript (govinfo CHRG-118shrg53503)'
   url: https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/html/CHRG-118shrg53503.htm
@@ -4718,7 +4720,7 @@ claims:
 - id: c319
   fact: The leases not yet started are "primarily" for computers and what they need, not all.
   says:
-  - Anthropic signed lease after lease, mostly for computing
+  - It signed lease after lease, mostly for computing
   used_in:
   - script
   as_of: '2026-09-30'
@@ -4817,8 +4819,7 @@ claims:
 - id: c326
   fact: 'December 2025: computers have to be ordered now for customers who may come later.'
   says:
-  - Back in December 2025, Amodei told the DealBook audience about choosing how much compute to buy
-  - I have to decide now, literally now.
+  - '"I have to decide now, literally now," he told the same audience'
   used_in:
   - script
   as_of: '2025-12-03'
@@ -4889,9 +4890,10 @@ claims:
   note: Wider than the memo of 6 March (row before). The filing counts it among the actions the California court largely ruled against. Do not present it as in force, and do not mix the two scopes. The filing dates it "February 2026"; the day is c246's.
 - id: c331
   fact: 'SpaceX computing deals, whole passage: up to 120.5 billion dollars over terms into 2029; either side can leave after early 2027.'
-  says: []
+  says:
+  - SpaceX's computing deals could be worth up to about 120 billion dollars, running into 2029
   used_in:
-  - outline
+  - script
   value: 120500000000
   unit: USD (up to)
   as_of: '2026-11-18'
@@ -4921,9 +4923,11 @@ claims:
   note: 'The company''s own statement, answer to comment 24. It covers what happens if a cloud SELLS its shares. It does not say whether the investment was made because of the computer spending, or the reverse; for 2023 his own words say there was a commitment (c14). The other direction exists in the prospectus: new Amazon money does depend on the computer deals (c337).'
 - id: c333
   fact: 'What the August letter covers: clouds as customers, at market prices.'
-  says: []
+  says:
+  - Anthropic's letter to the regulator covers one part of that, the clouds as customers
+  - The letter doesn't deal with investors' money coming back as spending on computers
   used_in:
-  - outline
+  - script
   as_of: '2026-08-10'
   source: Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 0001628279-26-000994
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000994/filename1.htm
@@ -4949,9 +4953,10 @@ claims:
   note: 'SCOPE: "third-party" agreements, not said to be Google''s own. So it supports that Google''s money is tied to computer deals, NOT that it must be spent at Google. For "it still does": Google puts money in (c115, c316) and is promised at least 121.3bn (c88); a condition joining the two today is not shown.'
 - id: c335
   fact: 'February 2026: the refusal itself.'
-  says: []
+  says:
+  - That was why he wouldn't buy that much
   used_in:
-  - outline
+  - script
   as_of: '2026-02-13'
   source: Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript
   url: https://www.dwarkesh.com/p/dario-amodei-2

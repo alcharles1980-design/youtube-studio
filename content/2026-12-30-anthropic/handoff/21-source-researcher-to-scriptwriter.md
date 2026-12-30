@@ -31,3 +31,5 @@
 4. **For the next stage:** April 2026 buyers are "a syndicate of stockholders": say "a group of shareholders", never "outside buyers" (card 2, line 50).
 5. **Definition of done met:** for these two facts, yes.
 6. **Suggestion:** none.
+
+**Draft 6 (added after its commit):** all `says` applied, none refused; Sources match. `contract_check.py --stage script`: 1 FAIL, in your `drafts/changes_log.md`, line 134: the quoted source line may not be the spoken sentence itself. Put this longer source line there instead: "with the way you buy these data centers, if you’re off by a couple years, that can be ruinous". I did not edit your file.
