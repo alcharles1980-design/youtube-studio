@@ -11,3 +11,5 @@ million in investment, with at least a 10 percent stake in the
 company. Does that sound broadly correct?
 these models, you need to purchase chips. And, you know, this
 investment came with a commitment to spend on the cloud. And
+point, which is our relationship with Google at the present
+time--it's primarily focused on hardware. So, in order to train

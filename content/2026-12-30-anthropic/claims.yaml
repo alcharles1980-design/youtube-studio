@@ -211,7 +211,7 @@ claims:
   quote: this investment came with a commitment to spend on the cloud
   retrieved: '2026-12-29'
   saved: research/sources/senate-2023-07-25-hearing-118-108-excerpt.txt
-  note: THE key early quote for the angle. The full sentence begins "And, you know, this".
+  note: THE key early quote for the angle. The full sentence begins "And, you know, this". He was arguing that the tie was about hardware, not control (c299).
 - id: c15
   fact: Senator Josh Hawley, 2023, on how big the stake was.
   says:
@@ -705,7 +705,7 @@ claims:
   quote: Revenue | $ 376 | $ 787 | $ 1,382 | $ 2,040 | $ 4,731 | $ 11,555 | $ 16,956
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
-  note: Seven quarters, Q1 2025 to Q3 2026, in millions.
+  note: Seven quarters, Q1 2025 to Q3 2026, in millions. For the 2026 bars use c286, c287 and c48, not this row.
 - id: c48
   fact: 'Sales in the third quarter of 2026: 16.956 billion dollars (title A).'
   says:
@@ -789,7 +789,7 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
 - id: c53
-  fact: Many big customers can stop at any time.
+  fact: Many of the biggest customers can cut back at any time, and some can stop altogether.
   says:
   - many of the top ones can cut back or stop whenever they like
   used_in:
@@ -940,6 +940,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
+  note: 'One of the filing''s TWO main reasons for the Q3 loss: always with c63.'
 - id: c63
   fact: 'Computers rented on short terms, Q3 2026: 5.0 billion dollars, dearer than long deals.'
   says:
@@ -957,6 +958,7 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
   counterparty: 'not a deal: one quarter''s cost line, no supplier named'
+  note: 'One of the filing''s TWO main reasons for the Q3 loss: always with c62. About half of that quarter''s computer bill (c309).'
 - id: c64
   fact: 'Computers rented on short terms, nine months of 2026: 6.5 billion dollars.'
   says: []
@@ -1036,7 +1038,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
-  note: Not cash. It grew because the company's estimated value rose.
+  note: 'Not cash. It grew because the company''s estimated value rose. The filing''s cause: the notes'' value rose because the company was judged to be worth more. The one-for-one link to Amazon''s gain is ours and does not match the books.'
 - id: c69
   fact: 'Operating loss in 2025: 8.060 billion dollars.'
   says: []
@@ -1413,7 +1415,7 @@ claims:
   stale_after: '2027-01-20'
   counterparty: Space Exploration Technologies Corp.
   counterparty_checked: 2026-12-29 0001628280-26-066880
-  note: SpaceX's 10-Q describes cloud rental income but does not name Anthropic.
+  note: 'SpaceX''s 10-Q describes cloud rental income but does not name Anthropic. The filing does not say how much of this is inside the 900.9 (c308): never "of those 900 billion".'
 - id: c92
   fact: Either side can end the SpaceX deals on 90 days' notice after early 2027.
   says:
@@ -1718,7 +1720,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-25-8k-closing.txt
   counterparty: closed 2026-11-20
-  note: 'Scout''s open point settled: the extra 147m shares WERE sold in full.'
+  note: 'READY FOR SPEECH: "about 119.5 billion dollars was raised in all". It includes about 1.96bn that went to the seven founders (c182) and the 26bn private sale (c115); before the banks'' fee. So "raised in all", not "the company got".'
 - id: c110
   fact: 'Shares sold by the company: 1,103,351,354.'
   says: []
@@ -1807,11 +1809,11 @@ claims:
   source: Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-075973
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm
   kind: primary
-  quote: The aggregate proceeds from the Concurrent Private Placement were approximately $26.0 billion.
+  quote: private placement of an aggregate of 313,253,007 shares of its Class N common stock, par value $0.00001 per share (the “Class N Common Stock”), to Advanced Micro Devices, Inc., Broadcom Inc., Google LLC, Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd. ... The aggregate proceeds from the Concurrent Private Placement were approximately $26.0 billion.
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-25-8k-closing.txt
   counterparty: closed 2026-11-20
-  note: AMD, Broadcom, Google, Micron, Microsoft, NVIDIA, TSMC. Split NOT given, except Google 10.0bn and AMD 2.5bn (prospectus pages on their agreements).
+  note: 'AMD, Broadcom, Google, Micron, Microsoft, NVIDIA, TSMC. Split NOT given, except Google 10.0bn and AMD 2.5bn (prospectus pages on their agreements). READY FOR SPEECH: "about 26 billion of it came from seven of its own suppliers and partners".'
 - id: c116
   fact: Google's part cut its remaining funding promise from 20 to 10 billion dollars.
   says:
@@ -1999,7 +2001,7 @@ claims:
   quote: The Class F Common Stock is entitled to an aggregate number of votes that equals 50.1% of the total voting power
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-25-8k-closing.txt
-  note: They paid 7 dollars for it (same 8-K). It does not vote for the trust's directors.
+  note: 'They paid 7 dollars for it (same 8-K). It does not vote for the trust''s directors. Not for electing the trust''s directors, who are most of the board: say "on most matters".'
 - id: c128
   fact: A trust with no money stake chooses most of the board.
   says: []
@@ -2117,6 +2119,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/amazon-2026-10-30-10q.txt
   stale_after: '2027-01-28'
+  note: Anthropic's own books put ALL its notes at 130.5bn (c301).
 - id: c136
   fact: 'Anthropic''s own words: Amazon, Google and Microsoft are investors, customers, sellers and rivals at once.'
   says:
@@ -2322,7 +2325,7 @@ claims:
   quote: workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic’s bills come due
   retrieved: '2026-12-29'
   saved: research/sources/techpolicypress-2026-11-02-scherer-excerpt.txt
-  note: The sentence begins "If the company goes public".
+  note: 'The sentence begins "If the company goes public". In his article this follows the bills and the margins, not the circle. c149, c150 and c220 are ONE critic: say "one critic".'
 - id: c150
   fact: 'The same article: promises that cannot be cancelled are like debts.'
   says:
@@ -2396,7 +2399,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/techcrunch-2026-11-19-circular-financing-excerpt.txt
   counterparty: 'not a deal: an analyst gives his opinion'
-  note: 'SECOND-HAND. The strongest counter to "it is only a circle": give it room. The company''s own letter to the SEC backs part of it (section 10).'
+  note: 'SECOND-HAND. The strongest counter to "it is only a circle": give it room. The company''s own letter to the SEC backs part of it (section 10). He says it straight after "Amazon doesn''t need to prop them up anymore": keep it to Amazon, not to the two unnamed suppliers.'
 - id: c155
   fact: 'Authors'' case (Bartz): settled for 1.5 billion dollars, approved July 2026.'
   says:
@@ -2413,7 +2416,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: closed 2026-07-31
-  note: 'Status word: SETTLED. The company disputes wrongdoing. Court docket not opened: filing''s account only.'
+  note: 'Status word: SETTLED. The company disputes wrongdoing. Court docket not opened: filing''s account only. The court''s order of June 2025 is now read: c302 to c304. The case that settled was about PIRATED copies, not about training: never "sued over training" alone.'
 - id: c156
   fact: Some authors and publishers refused that deal and sue on their own.
   says: []
@@ -3220,7 +3223,6 @@ claims:
   says:
   - most of its computing, up to June 2026, came from two cloud companies
   - up to June 2026, its two main computer suppliers bought too little from it to matter
-  - In the company's public letter to the regulator, those numbers are blacked out too
   used_in:
   - script
   as_of: '2026-06-30'
@@ -3231,7 +3233,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-08-10-letter-to-sec-excerpt.txt
   counterparty: 'not a deal: an accounting letter about several clouds'
-  note: 'AGAINST the "circle" story: say it. The names and percentages are blacked out.'
+  note: 'AGAINST the "circle" story: say it, always with c217. CORRECTED 30 Dec 2026: the two clouds are not named in the letter; no name is blacked out (c290).'
 - id: c217
   fact: One cloud was a real customer, and sold it little computing.
   says: []
@@ -3245,7 +3247,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-08-10-letter-to-sec-excerpt.txt
   counterparty: 'not a deal: an accounting letter, the cloud is not named'
-  note: 'Amount blacked out, cloud not named: do not guess. The split of computer cost by supplier is NOT disclosed.'
+  note: 'The cloud is not named: do not guess. Its sales figure is blacked out. It sold Anthropic next to no computing (c291). The split of the computer bill by supplier is not disclosed.'
 - id: c218
   fact: 'The filing on the Pentagon''s step: it may cost real sales.'
   says:
@@ -3333,7 +3335,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
-  note: 'No company announcement of the date found by 30 Dec 2026: check weekly.'
+  note: 'No company announcement of the date found by 30 Dec 2026: check weekly. NO ORDER against March 2027 (c92): the results may come before or after. Never "then".'
 - id: c224
   fact: Leases not yet begun are about half of all the promises.
   says: []
@@ -3741,7 +3743,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-02-12-series-g-excerpt.txt
   counterparty: closed 2026-02-12
-  note: 'MGX is named again in the May 2026 round. Amounts not given. The company''s own pages: they do not mention the note.'
+  note: 'MGX is named again in the May 2026 round. Amounts not given. The company''s own pages: they do not mention the note. The round was LED by GIC and Coatue; MGX was one of five co-leaders.'
 - id: c252
   fact: MGX is an investment firm owned by the Emirati state.
   says:
@@ -3812,7 +3814,7 @@ claims:
   kind: own
   calc: 100 - c230 / c71 * 100
   stale_after: '2027-01-20'
-  note: 'Includes computers for free users (c234): about 1 percent in 2025, no figure for 2026 (section 13). Do NOT say all of it was research.'
+  note: 'Includes computers for free users (c234): about 1 percent in 2025, no figure for 2026 (section 13). Do NOT say all of it was research. Never "for what comes next": no source splits building models from research and own use.'
 - id: c257
   fact: 'Last quarter''s sales times four: about 67.8 billion dollars a year.'
   says:
@@ -4066,7 +4068,7 @@ claims:
   kind: own
   calc: (c71 - c230 - c274) / c71 * 100
   stale_after: '2027-01-20'
-  note: 'PASSES, with ONE ASSUMPTION to state on screen: no computers sit in general costs or overhead (the filing lists none, but does not rule it out). Rounding of the fee rise could make it 64.5. OUR SUM: the company declined to print a split (c273). If free users were still about 1 percent, it would be near 73: do not say that, 2026 is not given. SAY "at least ABOUT 65": the sum gives 64.7.'
+  note: 'PASSES, with ONE ASSUMPTION to state on screen: no computers sit in general costs or overhead (the filing lists none, but does not rule it out). Rounding of the fee rise could make it 64.5. OUR SUM: the company declined to print a split (c273). If free users were still about 1 percent, it would be near 73: do not say that, 2026 is not given. SAY "at least ABOUT 65": the sum gives 64.7. Includes the company''s own use of Claude today: never "for what comes next".'
 # ---------------------------------------------------------------- 14. Added 30 Dec 2026 to complete rule R14: every revenue line, plan and deal the filing names
 - id: c276
   fact: 'Sales billed outside the United States, nine months of 2026: 9.772 billion dollars.'
@@ -4277,3 +4279,300 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
+# ---------------------------------------------------------------- 16. Added 30 Dec 2026 for script draft 3 (reviews of draft 2)
+- id: c290
+  fact: 'What is blacked out in the public letter: figures, plus one whole sentence. The two clouds are simply NOT NAMED.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-10'
+  source: Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 0001628279-26-000994
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000994/filename1.htm
+  kind: primary
+  quote: OMITTED INFORMATION HAS BEEN REPLACED IN THIS LETTER AS FILED VIA EDGAR WITH A PLACEHOLDER IDENTIFIED BY THE MARK “[****].”
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-08-10-letter-to-sec-excerpt.txt
+  note: 'Read in the whole letter, 30 Dec 2026. The blanks here are: sales to the third cloud, computing bought from it, and each cloud''s share of SALES. The split of the computer bill between the two main suppliers is not given at all, not blacked out. One sentence is wholly withheld: nobody can say what it holds. Say: "The letter doesn''t name them, and some of its figures are blacked out." Bars over figures only.'
+  counterparty: 'not a deal: a notice about what a letter leaves out'
+- id: c291
+  fact: The one cloud that was a real customer sold it next to no computing.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-30'
+  source: Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 0001628279-26-000994
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000994/filename1.htm
+  kind: primary
+  quote: the Company has purchased an insignificant amount of compute from such CSP
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-08-10-letter-to-sec-excerpt.txt
+  counterparty: 'not a deal: an accounting letter, the cloud is not named'
+  note: Goes with c217. Say both when c216 is said.
+- id: c292
+  fact: 'February 2026, his own words on the decision: "We have to decide how much compute to buy."'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-02-13'
+  source: Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript
+  url: https://www.dwarkesh.com/p/dario-amodei-2
+  kind: primary
+  speaker: Dario Amodei
+  quote: We have to decide how much compute to buy. It takes a year or two to actually build out the data centers, to reserve the data center.
+  retrieved: '2026-12-30'
+  saved: research/sources/dwarkesh-2026-02-13-amodei-excerpt.txt
+  note: 'PRIMARY. The best row for putting him in the room: "we". It does not say that he signed.'
+- id: c293
+  fact: 'November 2026: his rule for buying computers.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-13'
+  source: Dealroom, report of Jamie Dimon's livestreamed interview with Dario Amodei at JPMorgan, 13 Nov 2026
+  url: https://dealroom.co/news/talk-mNIYbP3LRpM-amodei-tells-dimon-anthropic-is-going-public-for-a-compute-cash-buffer-a/
+  kind: secondary
+  speaker: Dario Amodei
+  quote: buy on the low side
+  retrieved: '2026-12-30'
+  saved: research/sources/dealroom-2026-11-13-amodei-dimon-excerpt.txt
+  note: 'PRESS-ONLY (Dealroom). TO BE CHECKED BY EAR on JPMorgan''s recording before the voice. "The firm''s approach, he said": the firm''s, in his mouth. Set beside 451 billion of leases (c206), no verdict.'
+- id: c294
+  fact: 'November 2026: computers have to be bought a year or two ahead.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-13'
+  source: Dealroom, report of Jamie Dimon's livestreamed interview with Dario Amodei at JPMorgan, 13 Nov 2026
+  url: https://dealroom.co/news/talk-mNIYbP3LRpM-amodei-tells-dimon-anthropic-is-going-public-for-a-compute-cash-buffer-a/
+  kind: secondary
+  speaker: Dario Amodei
+  quote: a year or two years ahead of time
+  retrieved: '2026-12-30'
+  saved: research/sources/dealroom-2026-11-13-amodei-dimon-excerpt.txt
+  note: 'PRESS-ONLY (Dealroom). TO BE CHECKED BY EAR on JPMorgan''s recording before the voice. Primary support: c292 and c298 (12 to 18 months).'
+- id: c295
+  fact: 'November 2026: the same rule in full.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-13'
+  source: Dealroom, report of Jamie Dimon's livestreamed interview with Dario Amodei at JPMorgan, 13 Nov 2026
+  url: https://dealroom.co/news/talk-mNIYbP3LRpM-amodei-tells-dimon-anthropic-is-going-public-for-a-compute-cash-buffer-a/
+  kind: secondary
+  speaker: Dario Amodei
+  quote: buy relatively little compute for relatively low cost ahead of time
+  retrieved: '2026-12-30'
+  saved: research/sources/dealroom-2026-11-13-amodei-dimon-excerpt.txt
+  note: PRESS-ONLY (Dealroom). TO BE CHECKED BY EAR on JPMorgan's recording before the voice.
+- id: c296
+  fact: 'November 2026: what he likens it to.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-13'
+  source: Dealroom, report of Jamie Dimon's livestreamed interview with Dario Amodei at JPMorgan, 13 Nov 2026
+  url: https://dealroom.co/news/talk-mNIYbP3LRpM-amodei-tells-dimon-anthropic-is-going-public-for-a-compute-cash-buffer-a/
+  kind: secondary
+  speaker: Dario Amodei
+  quote: You can think of it a little bit like we're buying an insurance policy.
+  retrieved: '2026-12-30'
+  saved: research/sources/dealroom-2026-11-13-amodei-dimon-excerpt.txt
+  note: PRESS-ONLY (Dealroom). TO BE CHECKED BY EAR on JPMorgan's recording before the voice.
+- id: c297
+  fact: '19 November 2026: his defence of the 900 billion.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-19'
+  source: Stocktwits, report of Dario Amodei's CNBC interview with Andrew Ross Sorkin, 19 Nov 2026
+  url: https://stocktwits.com/news-articles/markets/equity/dario-amodei-says-anthropic-hopes-to-achieve-investment-grade-rating-use-debt-financing-in-future/cNbihacR901
+  kind: secondary
+  speaker: Dario Amodei
+  quote: If you look at the amount of cash we have on the balance sheet and the amount of revenue that we're already making per year, suddenly those commitments don't seem so large
+  retrieved: '2026-12-30'
+  saved: research/sources/stocktwits-2026-11-19-amodei-cnbc-excerpt.txt
+  note: PRESS-ONLY (Stocktwits on CNBC). TO BE CHECKED BY EAR. A fair reply to put beside the 71 against 68.
+- id: c298
+  fact: 'The company itself says how far ahead it buys: 12 to 18 months.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 167
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: we typically procure compute 12 to 18 months in advance of availability
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: 'not a deal: a general habit, no supplier or price'
+- id: c299
+  fact: 'Senate 2023: he said the Google tie was mainly about hardware, not control.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-07-25'
+  source: 'US Senate Judiciary subcommittee, "Oversight of A.I.: Principles for Regulation", 25 Jul 2023, S. Hrg. 118-108, official transcript (govinfo CHRG-118shrg53503)'
+  url: https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/html/CHRG-118shrg53503.htm
+  kind: primary
+  speaker: Dario Amodei
+  quote: it's primarily focused on hardware
+  retrieved: '2026-12-30'
+  saved: research/sources/senate-2023-07-25-hearing-118-108-excerpt.txt
+  note: 'Fairness row for c14: it is the point he was making.'
+- id: c300
+  fact: With no dividend, a shareholder gains only if the share price rises, the prospectus says.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 124
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: capital appreciation, if any, will be your sole source of gain
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: So never "any payoff has to come from the customers". No price talk beyond this.
+- id: c301
+  fact: All its notes stood at 130.5 billion dollars in Anthropic's own books.
+  says: []
+  used_in:
+  - outline
+  value: 130502000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-6
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Convertible notes payable | 14,116 | 41,677 | 130,502
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: 'Amazon books its part at 146.2bn (c135): two estimates that do not match. So never "what Amazon gains, Anthropic loses" one for one.'
+- id: c302
+  fact: A federal judge wrote that Anthropic had downloaded over seven million pirated copies of books.
+  says: []
+  used_in:
+  - outline
+  value: 7000000
+  unit: copies (over)
+  as_of: '2025-06-23'
+  source: US District Court, N.D. California, Bartz et al. v. Anthropic PBC, No. C 24-05417 WHA, Order on Fair Use (Judge Alsup), 23 Jun 2025, Document 231
+  url: https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709.231.0_4.pdf
+  kind: primary
+  quote: Anthropic downloaded over seven million pirated copies of books, paid nothing, and kept these pirated copies in its library
+  retrieved: '2026-12-30'
+  saved: research/sources/ndcal-2025-06-23-bartz-v-anthropic-order-on-fair-use.txt
+  note: The court's own order. At that stage the judge took the authors' version of these facts; there was no trial, because the case settled. Say "a judge wrote" or "a judge's order said", not "was found liable".
+- id: c303
+  fact: The same judge held that training on the books was fair use.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-06-23'
+  source: US District Court, N.D. California, Bartz et al. v. Anthropic PBC, No. C 24-05417 WHA, Order on Fair Use (Judge Alsup), 23 Jun 2025, Document 231
+  url: https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709.231.0_4.pdf
+  kind: primary
+  quote: This order grants summary judgment for Anthropic that the training use was a fair use.
+  retrieved: '2026-12-30'
+  saved: research/sources/ndcal-2025-06-23-bartz-v-anthropic-order-on-fair-use.txt
+  note: Give both halves.
+- id: c304
+  fact: 'What was left for trial, and then settled: the pirated copies.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-06-23'
+  source: US District Court, N.D. California, Bartz et al. v. Anthropic PBC, No. C 24-05417 WHA, Order on Fair Use (Judge Alsup), 23 Jun 2025, Document 231
+  url: https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709.231.0_4.pdf
+  kind: primary
+  quote: We will have a trial on the pirated copies used to create Anthropic’s central library and the resulting damages
+  retrieved: '2026-12-30'
+  saved: research/sources/ndcal-2025-06-23-bartz-v-anthropic-order-on-fair-use.txt
+- id: c305
+  fact: 'Part of the 900.9 billion: fixed deals and leases already running, 320.0 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 319993000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 178
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Total (4)(5) | $ 319,993
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: a table total of many contracts'
+  note: Only deals that cannot be cancelled and run over a year.
+- id: c306
+  fact: 'Part of it: short deals, 17.4 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 17400000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 179
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: such contracts were approximately $17.4 billion as of September 30, 2026
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: a total of many short contracts'
+- id: c307
+  fact: 'Part of it: short deals signed after September, 6.6 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 6600000000
+  unit: USD
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 179
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: contracts are approximately $6.6 billion
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: a total of several short contracts'
+- id: c308
+  fact: The five parts add up to the 900.9 billion.
+  says: []
+  used_in:
+  - outline
+  value: 900900000000
+  unit: USD
+  as_of: '2026-11-18'
+  kind: own
+  calc: c305 + c306 + c206 + c211 + c307
+  stale_after: '2027-01-20'
+  note: 'So the 451 billion of leases (c206) is INSIDE the 900. The filing does NOT say where the SpaceX deals (120.5) sit or how much of them is counted: never draw them as a slice.'
+- id: c309
+  fact: Short deals were about half of the Q3 2026 computer bill.
+  says: []
+  used_in:
+  - outline
+  value: 50.7
+  unit: percent
+  as_of: '2026-09-30'
+  kind: own
+  calc: c63 / c58 * 100
+  stale_after: '2027-01-20'
+# ---------------------------------------------------------------- 16b. Who decides on the spending
+- id: c310
+  fact: 'The two people who decide where the company''s money goes: Dario Amodei and Daniela Amodei.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-63
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: chief operating decision maker (“CODM”) is the leadership team consisting of the Company’s Chief Executive Officer and President
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: who runs the company, in the accounts'
+  note: PRIMARY. The filing adds that they use the figures for "making operating decisions ... and allocating resources". With c219 and c266 for the names. Lets the film say "Amodei and his sister are the ones who decide where its money goes", not that he signed a given deal.

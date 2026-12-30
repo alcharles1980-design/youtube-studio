@@ -4,3 +4,4 @@ READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
 
 EXCERPT (only the lines the ledger rests on):
 Addressing the speculation that Anthropic could reduce its use of SpaceX's compute infrastructure when existing contracts come up for renewal and shift to other providers, Dario Amodei said it was difficult to predict future decisions. “We're finding that compute to be high quality,” he said, adding, “We're enjoying working with SpaceX.”
+"If you look at the amount of cash we have on the balance sheet and the amount of revenue that we're already making per year, suddenly those commitments don't seem so large," he said.
