@@ -10,6 +10,7 @@ Albert, 21 Dec 2026 23:58 ET: "ensure that we set up the use of parallel agents 
 3. While agents are live, your own commits and ships say who you are: `AGENT_ID=<your id> git commit ...`, `AGENT_ID=<your id> bash scripts/ship.sh "<title>"`. Use the id `lead` printed, whatever folder you are in.
 4. A report: `agents.py report ID FILE`. A status line may cite only what `agents.py evidence` prints, and it is "reported, not verified" until you have checked it.
 5. When an agent ends: `agents.py done ID`. When you end: `agents.py done <your id>`. It frees only your own lease. An agent is closed by itself, whoever started it, or the lead; anyone else needs `--force "why"` (logged), and a sub-agent can close only itself. While a builder is open, its folder's chat id is not a chat: it cannot lead, review, ship or commit.
+6. Stop only a process you started, by its process number. Never `pkill` or `killall` by name: it reaches every other agent's work (P119, 30 Dec 2026).
 
 ## A sub-agent
 Commit only in your own worktree, only inside your leased paths (`agents.py lease ID PATH` to take more). Record pages (session files, retros, BOARD, STATE, the lessons index and cards, CURRENT_RULES, saved reviews in `docs/reviews/`, and lines added at the end of `ops/fix_rounds.csv`) are always allowed. Refused? Stop and report; do not rename yourself. Never ship, never `lead`, never register others. Long job: `agents.py heartbeat ID` at least every 30 minutes.
