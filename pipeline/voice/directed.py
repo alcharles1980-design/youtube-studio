@@ -11,7 +11,8 @@
   python3 pipeline/voice/directed.py fetch content/<video> --version A|B --into DIR                  (after the jobs: takes, cost, the job's words.json)
   python3 pipeline/voice/directed.py assemble content/<video> --version A|B --takes-dir DIR [--out DIR] [--force passage=take,...]
        with --first-chapter: only the hook to chapter 1, checked by pipeline/qa/first_chapter.py (flatter / more distant / breathier).
-       A full narration STOPS after chapter 1: prepare gives it jobs of its own, launch holds the others until that check.
+       For a new voice: prepare gives chapter 1 jobs of its own; launch --first-only and fetch --first-only take just those, to check and hear
+       before the rest. Advice only: without --first-only every job is launched.
        analyses the takes (DIR/j*/wav/PPP_TT.wav; cached in DIR/analysis.json), picks, and writes hook.wav, body.wav, the sentence files,
        sentences.json, body_joins.json, body_passages.json, takes_directed.json into OUT (default DIR/out).
 A passage is a paragraph, or a run of its sentences (at most 3 / 330 characters: a longer text is cut short by the engine). One passage is one
@@ -147,7 +148,12 @@ def chosen_jobs(a, v):
 def launch(a):
     v = vdir(a.video); files = chosen_jobs(a, v)
     n = len(files)                                    # the whole round: the money is counted for all of it, in one wave or two
-    F = fc(); held = [f for f in files if F.hold(load(f), v.parent)]
+    F = fc()
+    if a.first_only:                                   # voluntary: the hook-to-chapter-1 jobs alone, to check and hear before the rest
+        files = [f for f in files if not F.beyond(load(f))]
+        if not files: raise SystemExit('DIRECTED: --first-only: no job holds only the hook to chapter 1 (run prepare again)')
+        print(f'chapter 1 only: job(s) {[number(f) for f in files]}. Then: fetch --first-only, assemble --first-chapter, listen, and launch again.')
+    held = [f for f in files if F.hold(load(f), v.parent)]
     if held:
         files = [f for f in files if f not in held]
         if not files: raise SystemExit(F.hold(load(held[0]), v.parent))
@@ -156,6 +162,8 @@ def launch(a):
     else:                                             # the chapter jobs of a checked voice already gave their takes: never voiced twice
         checked = [f for f in files if not F.beyond(load(f)) and not all(r.get('new_only') for r in load(f))]
         rec = F.read_record(v.parent)
+        note = None if a.first_only else next(filter(None, (F.concern(load(f), v.parent) for f in files)), None)
+        if note: print(note)
         checked = [f for f in checked if rec and all(F.said([r['say']]) in rec.get('said', '') for r in load(f) if not str(r.get('sec', '')).lower().startswith(('hook', 'promise')))]
         if checked and len(checked) < len(files) and rec.get('voice') == F.key_of_rows(load(checked[0]), v.parent):
             files = [f for f in files if f not in checked]
@@ -179,6 +187,7 @@ def fetch(a):
     sys.path.insert(0, str(HERE)); import launch_job as L, paidjob
     H = L.hf(); api = H.HfApi(); v = vdir(a.video)
     files = chosen_jobs(a, v)
+    if a.first_only: files = [f for f in files if not fc().beyond(load(f))]      # the others were not launched: nothing of theirs is fetched
     held = [number(f) for f in files if fc().hold(load(f), v.parent)]      # not launched: an older video's takes may sit under the same prefix
     if held: print(f'job(s) {held} are held until the first-chapter check: not fetched')
     numbers = [number(f) for f in files if number(f) not in held]
@@ -689,6 +698,7 @@ def main(argv):
     p.add_argument('--name', default='v5'); p.add_argument('--new-only', action='store_true'); p.add_argument('--quotes', action='store_true', help='voice passages the direction marks as a quote a little calmer'); p.add_argument('--from-job', type=int, default=1)
     p.add_argument('--timeout', type=int, default=1500); p.add_argument('--go', action='store_true'); p.add_argument('--into', default='')
     p.add_argument('--takes-dir', default=''); p.add_argument('--out', default=''); p.add_argument('--force', default='')
+    p.add_argument('--first-only', action='store_true', help='launch / fetch only the hook-to-chapter-1 jobs (advised for a new voice)')
     p.add_argument('--first-chapter', action='store_true', help='assemble only hook to chapter 1 and run the first-chapter voice check on it')
     a = p.parse_args(argv)
     {'prepare': prepare, 'launch': launch, 'fetch': fetch, 'assemble': assemble}[a.step](a)

@@ -3,14 +3,17 @@
 (P71, P89, PILOT_LESSONS 225; Albert, 27-28 Dec 2026: "too monotonous", "some kind of distant sounding voice", "like someone's taking a breath
 before speaking"; 29 Dec: the present voice stays.) It reads the audio only and changes none of it. His ear decides.
 
-  python3 pipeline/qa/first_chapter.py check content/<video> WAV SENTENCES.json     measures chapter 1, records the result, prints it
-  python3 pipeline/qa/first_chapter.py continue content/<video> --reason "why"      one command to carry on after a stop; the reason is recorded
-  python3 pipeline/qa/first_chapter.py show WAV SENTENCES.json                      the numbers only, records nothing
-Exit of check: 0 not clearly outside; 1 clearly outside (the rest of the voice is held); 2 could not measure (held too: not a pass).
+ADVICE ONLY: the limits rest on very few recordings, so nothing is held, not even a chapter that could not be measured. The switch
+"block" in first_chapter.json (off) would hold the rest of a new voice; turn it on only when at least two more recordings have been judged
+by Albert and he says yes.
 
-The voice step holds the rest of a new full narration on this (pipeline/voice/launch_job.py, directed.py). The record is
-content/<video>/voice/first_chapter.json and is tied to the VOICE (section settings and reference clip): another setting or clip is measured again.
-The limits and the recordings they rest on are in first_chapter.json beside this file. Only a measure marked "blocks" there can hold anything.
+  python3 pipeline/qa/first_chapter.py check content/<video> WAV SENTENCES.json     measures chapter 1, records the result, prints it
+  python3 pipeline/qa/first_chapter.py continue content/<video> --reason "why"      records why the voice went on (needed only when block is on)
+  python3 pipeline/qa/first_chapter.py show WAV SENTENCES.json                      the numbers only, records nothing
+Exit of check: 0 always while advice only. With block on: 1 clearly outside, 2 could not measure.
+
+The record is content/<video>/voice/first_chapter.json and is tied to the VOICE (section settings and reference clip).
+The limits and the recordings they rest on are in first_chapter.json beside this file.
 Built on monotony_gate.py (pitch, pace, loudness, pauses), sound_check.py (clarity, fade, breaths). One CPU, no model, a few seconds."""
 import argparse, datetime, hashlib, json, os, pathlib, re, sys, tempfile
 
@@ -86,6 +89,7 @@ def measure(wav, sentences):
 
 
 def load_config(path=None):
+    """-> the settings; raises when no measure is marked as deciding."""
     c = json.loads(pathlib.Path(path or CONFIG).read_text())
     if not any(x.get('blocks') for x in c['measures'].values()): raise ValueError('first_chapter.json marks no measure as blocking')
     return c
@@ -102,9 +106,9 @@ def judge(metrics, cfg):
         v, lim = metrics[name], x.get('limit')      # a metric that is missing raises: never a pass
         past = lim is not None and (v < lim if x['worse'] == 'lower' else v > lim)
         if past and x.get('blocks') and x['group'] in stop:
-            held.append(name); word = f'STOPS  {x["outside"]}: '
-        elif past and x.get('blocks'): word = f'note   {x["outside"]} (alone it does not stop): '
-        elif past: word = f'note   {x["outside"]} (advice only, never stops): '
+            held.append(name); word = f'{"STOPS" if cfg.get("block") is True else "WARN "}  {x["outside"]}: '
+        elif past and x.get('blocks'): word = f'note   {x["outside"]} (not enough on its own): '
+        elif past: word = f'note   {x["outside"]} (this measure never decides): '
         else: word = 'ok     ' if x.get('blocks') else 'shown  '
         limit = '' if lim is None else f' ({"not under" if x["worse"] == "lower" else "not over"} {lim})'
         lines.append(f'{word}{x["label"]}: {v}{limit}; accepted voice {x["accepted"]}')
@@ -147,16 +151,22 @@ def cont_cmd(video):
     return f'python3 pipeline/qa/first_chapter.py continue content/{pathlib.Path(video).name} --reason "<why: his words, or what you checked>"'
 
 
+def blocking(config=None):
+    """The switch: only an explicit true in first_chapter.json holds anything. Off, or unreadable, means advice only."""
+    try: return load_config(config).get('block') is True
+    except Exception: return False
+
+
 def cleared(video, key):
-    """-> (True, note) when the rest of this voice may be made, else (False, why and what to do)."""
+    """-> (True, note) when this voice's first chapter was checked and passed (or a reason was recorded), else (False, what is wrong)."""
     rec = read_record(video)
     how = f'python3 pipeline/qa/first_chapter.py check content/{pathlib.Path(video).name} CHAPTER.wav CHAPTER_sentences.json'
-    if not rec: return False, f'the first chapter of this voice has not been checked: voice chapter 1 first, then {how}'
+    if not rec: return False, f'the first chapter of this voice has not been checked: voice chapter 1 first, listen, and run {how}'
     if rec.get('voice') != key: return False, f'the saved first-chapter check is of another voice (settings or reference clip changed): check this one: {how}'
     if rec.get('result') == INSIDE: return True, 'first chapter checked: not clearly outside the accepted voice'
     c = rec.get('continued') or {}
     if str(c.get('reason', '')).strip(): return True, f'first chapter {rec.get("result")}, carried on with a recorded reason: {c["reason"]}'
-    return False, f'the first chapter is {rec.get("result")}: {"; ".join(rec.get("why") or [])}. Nothing more is voiced. His ear decides; to carry on: {cont_cmd(video)}'
+    return False, f'the first chapter is {rec.get("result")}: {"; ".join(rec.get("why") or [])}. Listen before voicing the rest; his ear decides'
 
 
 def through_chapter_1(secs):
@@ -174,9 +184,9 @@ def beyond(rows):
     return False
 
 
-def hold(rows, video, exag='0.65', cfg='0.35'):
-    """For a voice job: -> a refusal when these rows are part of a NEW full narration past chapter 1 and the voice is not cleared, else None.
-    Not held: the hook / promise / chapter 1 (the sample itself), passages added to a voiced narration (new_only), lines with no chapter at all,
+def concern(rows, video, exag='0.65', cfg='0.35'):
+    """For a voice job: -> what to say when these rows are part of a NEW full narration past chapter 1 and the voice is not cleared, else None.
+    Silent for: the hook / promise / chapter 1 (the sample itself), passages added to a voiced narration (new_only), lines with no chapter at all,
     and retakes of the plain flow (the video already has a full body voice)."""
     if not rows or not beyond(rows) or all(r.get('new_only') for r in rows): return None
     if not rows[0].get('takes') and (pathlib.Path(video) / 'voice/body_sentences.json').exists(): return None
@@ -185,25 +195,34 @@ def hold(rows, video, exag='0.65', cfg='0.35'):
     return None if ok else 'FIRST CHAPTER: ' + why
 
 
+def hold(rows, video, exag='0.65', cfg='0.35'):
+    """-> a refusal, only while the block switch is on; else None."""
+    why = concern(rows, video, exag, cfg) if blocking() else None
+    return f'{why}. Nothing more is voiced; to carry on: {cont_cmd(video)}' if why else None
+
+
 def check(video, wav, sentences, key, config=None):
-    """Measure, judge, record. -> (exit code, text)."""
+    """Measure, judge, record. -> (exit code, text). The exit code is 0 unless the block switch is on."""
+    groups, block = [], False
     try:
-        cfg = load_config(config)
+        cfg = load_config(config); block = cfg.get('block') is True
         metrics, extra = measure(wav, sentences)
         held, lines = judge(metrics, cfg)
         result, why = (OUTSIDE if held else INSIDE), [cfg['measures'][n]['outside'] for n in held]
+        groups = [g for g in cfg['groups'] if any(cfg['measures'][n]['group'] == g for n in held)]
         lines.append('How sure: ' + cfg['sure'])
-    except Exception as e:      # no measurement is never a pass
+    except Exception as e:      # no measurement is never reported as a pass
         metrics, extra, lines, result, why = {}, {}, [], UNMEASURED, [f'{type(e).__name__}: {e}']
-    write_record(video, dict(voice=key, result=result, why=why, metrics=metrics, **extra,
+    write_record(video, dict(voice=key, result=result, why=why, blocking=block, metrics=metrics, **extra,
                              when=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), continued=None))
-    head = {INSIDE: 'FIRST CHAPTER: not clearly flatter, more distant or breathier than the voice he accepted. The rest may be voiced.',
-            OUTSIDE: f'FIRST CHAPTER: STOP. It is {" and ".join(why)} than the voice he accepted. The rest is held; his ear decides.',
-            UNMEASURED: f'FIRST CHAPTER: COULD NOT MEASURE (not a pass): {"; ".join(why)}. The rest is held.'}[result]
+    then = 'The rest is held until a reason is recorded.' if block else 'Advice only: nothing is held.'
+    head = {INSIDE: 'FIRST CHAPTER: not clearly flatter, more distant or breathier than the voice he accepted.',
+            OUTSIDE: f'FIRST CHAPTER: it sounds {" and ".join(groups)} than the voice he accepted: listen before voicing the rest. {then}',
+            UNMEASURED: f'FIRST CHAPTER: COULD NOT MEASURE (not a pass): {"; ".join(why)}. Listen before voicing the rest. {then}'}[result]
     text = [head] + lines
     if extra.get('breaths_at_s'): text.append('breaths before words at (s): ' + ', '.join(map(str, extra['breaths_at_s'][:12])))
-    if result != INSIDE: text.append('to carry on: ' + cont_cmd(video))
-    return {INSIDE: 0, OUTSIDE: 1, UNMEASURED: 2}[result], '\n'.join(text)
+    if block and result != INSIDE: text.append('to carry on: ' + cont_cmd(video))
+    return ({INSIDE: 0, OUTSIDE: 1, UNMEASURED: 2}[result] if block else 0), '\n'.join(text)
 
 
 def carry_on(video, reason):
@@ -212,7 +231,7 @@ def carry_on(video, reason):
     if len(reason.strip()) < 10: raise SystemExit('FIRST CHAPTER: give a real reason (his words, or what was checked)')
     rec['continued'] = dict(reason=reason.strip(), when=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'))
     write_record(video, rec)
-    return f'FIRST CHAPTER: recorded. The rest of this voice may be made: {reason.strip()}'
+    return f'FIRST CHAPTER: reason recorded: {reason.strip()}'
 
 
 def main(argv=None):

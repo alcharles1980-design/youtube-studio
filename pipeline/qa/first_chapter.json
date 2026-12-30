@@ -1,5 +1,7 @@
 {
- "status": "ours, 29 Dec 2026, from very few recordings: not Albert's rule. His ear decides; a stop is carried on with one command and a recorded reason.",
+ "status": "ADVICE ONLY (ours, 30 Dec 2026): these limits come from very few recordings, so they are not proof and nothing is held. His ear decides.",
+ "block": false,
+ "turn_block_on_only_when": "at least two more recordings have been judged by Albert (and are added to 'measured' below) AND he says yes to blocking. Then set block to true.",
  "basis": "Chapter 1 of each full narration and the five samples he heard (27-28 Dec 2026), measured by this tool. Refused: SpaceX v4 (chapter 1, and its sample '1 old voice v4') as monotonous; samples A ('2') and B ('3') as distant; B also for breaths. Accepted: '5 voice A raw take', SpaceX v5 and v6, and the older NVIDIA and Buffett narrations. '4 voice A clean and close' was not chosen and is not counted either way. Each limit sits midway between the nearest refused and accepted value.",
  "sure": "Low. Flatter rests on ONE refused narration; more distant on two samples of one take set, both slowed by software; breaths on one sample. The limits fit these recordings by construction and have not been tried on a voice outside them.",
  "measured": {

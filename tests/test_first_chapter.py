@@ -1,5 +1,6 @@
-"""The first-chapter voice check (pipeline/qa/first_chapter.py; P71, P89): a new full voice stops after chapter 1 when it is clearly flatter or
-more distant than the voice Albert accepted. The limits are tried on the numbers of the recordings he judged, the measuring on made sound."""
+"""The first-chapter voice check (pipeline/qa/first_chapter.py; P71, P89): chapter 1 of a new voice is measured and the advice says when it sounds
+flatter or more distant than the voice Albert accepted. Advice only: nothing is held unless the switch is on. The limits are tried on the numbers
+of the recordings he judged, the measuring on made sound."""
 import json, pathlib, sys, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / 'pipeline/voice')]
@@ -8,6 +9,47 @@ import first_chapter as F, directed as X, launch_job as L
 
 SR = 24000
 fails = []
+SHIPPED = F.CONFIG
+
+
+def switch(d, on):
+    """Point the check at a copy of the shipped settings with the block switch on or off."""
+    p = d / f'cfg_{on}.json'; p.write_text(json.dumps(dict(json.loads(SHIPPED.read_text()), block=on))); F.CONFIG = p
+
+
+def advice_only(d):
+    """As shipped: loud advice, recorded, nothing held, not even what could not be measured or a retake on a voiced video."""
+    cfg = json.loads(SHIPPED.read_text())
+    expect(cfg['block'] is False and 'two more recordings' in cfg['turn_block_on_only_when'] and 'yes' in cfg['turn_block_on_only_when'], 'the switch is on, or its condition is gone')
+    v = d / 'video'; (v / 'voice').mkdir(parents=True)
+    code, text = F.check(v, *speech(d, 'flat', lively=False), 'k1')
+    expect(code == 0 and 'it sounds flatter than the voice he accepted: listen before voicing the rest' in text and 'nothing is held' in text and 'WARN ' in text and 'STOPS' not in text, f'flat advice: {text}')
+    expect(F.read_record(v)['result'] == F.OUTSIDE, 'the outcome is not recorded')
+    code, text = F.check(v, *speech(d, 'far', noise=.7), 'k1')
+    expect(code == 0 and 'more distant' in text, f'distant advice: {text}')
+    code, text = F.check(v, *speech(d, 'short', secs=('Chapter 1: One',) * 3), 'k1')
+    expect(code == 0 and 'COULD NOT MEASURE' in text and F.read_record(v)['result'] == F.UNMEASURED, f'unmeasured advice: {text}')
+    film, fv, lines = video(d)
+    expect(F.hold(lines, film) is None and F.concern(lines, film), 'advice only, yet held or silent')
+    X.main(['prepare', str(film), '--version', 'A', '--takes', '1', '--jobs', '4'])
+    jobs = [json.loads(f.read_text()) for f in X.jobfiles(fv, 'A')]
+    first = [n + 1 for n, j in enumerate(jobs) if not F.beyond(j)]
+    ran = []
+    class R: returncode, stdout, stderr = 0, 'job ok', ''
+    real, X.subprocess.run = X.subprocess.run, lambda cmd, **k: ran.append(cmd) or R()
+    voiced = lambda: [int(pathlib.Path(c[3]).stem.rsplit('job', 1)[1]) for c in ran if 'launch_job.py' in str(c[1])]
+    try:
+        X.main(['launch', str(film), '--version', 'A', '--go']); expect(voiced() == [1, 2, 3, 4], f'advice only, yet only {voiced()} launched')
+        ran.clear(); X.main(['launch', str(film), '--version', 'A', '--go', '--first-only']); expect(voiced() == first, f'--first-only launched {voiced()}')
+    finally: X.subprocess.run = real
+    got = []
+    H = types.SimpleNamespace(HfApi=lambda: types.SimpleNamespace(list_jobs=lambda: []), hf_hub_download=lambda repo, f, **k: got.append(f) or str(fv / 'lines.json'))
+    keep = L.hf, L.unpack
+    L.hf, L.unpack = lambda: H, lambda *a: 0
+    try:
+        X.main(['fetch', str(film), '--version', 'A', '--into', str(d / 'takes'), '--first-only'])
+        expect([f for f in got if f.endswith('wav.tar')] == [f'spxv5a{j}/wav.tar' for j in first], f'--first-only fetched {got}')
+    finally: L.hf, L.unpack = keep
 
 
 def expect(ok, why):
@@ -23,7 +65,7 @@ def judged_recordings():
     for n, v in M['accepted'].items(): expect(F.judge(dict(flat(v), clarity_db=v[3]), cfg)[0] == [], f'accepted {n} is stopped')
     for n, v in M['refused_distant'].items(): expect(F.judge(dict(base, clarity_db=v), cfg)[0] == ['clarity_db'], f'refused {n} is not stopped as distant')
     held, lines = F.judge(dict(base, rate_cv=0.05), cfg)
-    expect(held == [] and any('alone it does not stop' in l for l in lines), 'one flat measure alone stopped the voice')
+    expect(held == [] and any('not enough on its own' in l for l in lines), 'one flat measure alone decided')
     weak = dict(base, breaths_before_words_per_min=9, long_pause_share=0, fade_ms=900, pitch_within_st=0, pitch_level_sd_st=0)
     expect(F.judge(weak, cfg)[0] == [], 'a measure that does not separate accepted from refused stopped the voice')
     try: F.judge({k: v for k, v in base.items() if k != 'clarity_db'}, cfg); fails.append('a missing number passed')
@@ -176,8 +218,12 @@ def assemble_step(d):
 
 def main():
     judged_recordings()
-    for f in (measured_sound, voice_step, assemble_step):
-        with tempfile.TemporaryDirectory() as d: f(pathlib.Path(d))
+    with tempfile.TemporaryDirectory() as d: advice_only(pathlib.Path(d))
+    for f in (measured_sound, voice_step, assemble_step):      # the switch turned on: it must still hold
+        with tempfile.TemporaryDirectory() as d:
+            switch(pathlib.Path(d), True)
+            try: f(pathlib.Path(d))
+            finally: F.CONFIG = SHIPPED
     print('\n'.join('FAIL ' + f for f in fails) if fails else 'first chapter voice check tests: all good')
     return 1 if fails else 0
 

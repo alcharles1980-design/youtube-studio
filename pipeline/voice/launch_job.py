@@ -283,8 +283,9 @@ def main(argv):
     for l in cfail[:8]: print('  ' + l[:240])
     if crc and o.go: sys.exit('REFUSED: contract_check.py --stage voice has a FAIL, so nothing was uploaded and no job was started. Fix the lines or the script (python3 pipeline/qa/contract_check.py ' + str(video_dir) + ' --stage voice), then launch again.')
     sys.path.insert(0, str(ROOT / 'pipeline/qa')); import first_chapter
-    held = first_chapter.hold(rows[:n], video_dir, o.exag, o.cfg)      # a new full voice stops after chapter 1 until it is checked (P71, P89)
-    if held: print(held)
+    held = first_chapter.hold(rows[:n], video_dir, o.exag, o.cfg)      # None unless the block switch is on (first_chapter.json, off)
+    note = held or first_chapter.concern(rows[:n], video_dir, o.exag, o.cfg)      # advice about a new full voice (P71, P89)
+    if note: print(note)
     if held and o.go: sys.exit('REFUSED: the rest of a new voice waits for its first-chapter check, so nothing was uploaded and no job was started.')
     if not o.go: print('dry run: add --go to upload and launch' + ('' if not crc else ' (--go would be REFUSED: the contract check above fails)') + (f' ({paidjob.off_reason()})' if paidjob.off_reason() else '')); return
     sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import heavylock; heavylock.acquire(f'HF voice job {o.prefix}')      # Q12

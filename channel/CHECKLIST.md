@@ -123,7 +123,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] V15 -> not flat: `monotony_gate.py` read section by section, his ear decides (no check)
 - [ ] V16, V17 -> unprocessed take, measure with `sound_check.py`, fix a fault by retake (first_chapter)
 - [ ] V15-V17 -> Albert hears about one minute of a NEW voice or setting before the full narration is made (added 28 Dec 2026) (first_chapter)
-- [ ] V15, V16, P89 -> chapter 1 of a new voice checked by `first_chapter.py` before the rest is voiced; a stop is carried on only with a recorded reason (test_first_chapter)
+- [ ] V15, V16, P89 -> chapter 1 of a new voice checked by `first_chapter.py` before the rest is voiced (advice, holds nothing); flatter or more distant: listen first (test_first_chapter)
 - [ ] V18 -> no scrap of voice before a first word or at a join, measured on the sound (test_pipeline_scrap_check)
 - [ ] PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop)
 - [ ] PILOT_LESSONS 73 -> joined body voice: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools)
