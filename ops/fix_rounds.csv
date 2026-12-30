@@ -165,3 +165,4 @@ date,area,event,real,findings,source,sha
 2026-12-30,review-gates,review,0,,docs/reviews/skip_review2.md,6a4dd0a506bcfec45f16de30d55e1adfdacff08f9d4c2ea058cd8401584522a8
 2026-12-30,review-learning,review,4,finding-1;finding-2;finding-3;finding-4,docs/reviews/sweep_review1.md,52a5803c9c8ce35bca31b7e2c37257cb31a1b9180ca653eb0da618759941da8d
 2026-12-30,review-learning,review,0,,docs/reviews/sweep_review2.md,80fa378dbbf616f32060f44a55b1986851c98f164b8499fed29356e763caf4bb
+2026-12-30,review-learning,review,1,finding-1,docs/reviews/coach_dec30_review1.md,90e315feda03e666e26b3fccf46327be5aeaded91fd4c441f4cc20ad013c50d9
