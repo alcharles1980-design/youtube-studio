@@ -532,3 +532,5 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i651 | 2026-12-29 | retro ddd0cf64418d (gotcha) | render-engineer | before switching a check off, list every finding it can make: shot_kind also held Albert's rule against going back to the same settings | NEW |  | open | 2027-01-05 |
 | i653 | 2026-12-29 | retro 2b27fb4868f7 (gotcha) | render-engineer | A repeat check that ignores the box drops a second refusal: compare every field that gives an answer its meaning | NEW |  | open | 2027-01-05 |
 | i654 | 2026-12-29 | retro 2b27fb4868f7 (gotcha) | render-engineer | A test that lists a repo folder must be in a hand list or name its files: run test_affected after touching a test | NEW |  | open | 2027-01-05 |
+| i656 | 2026-12-30 | retro 7736adc9afd2 (gotcha) | coach | Matching a person by surname alone counts relatives as the founder: compare the whole name | NEW |  | open | 2027-01-06 |
+| i657 | 2026-12-30 | retro 7736adc9afd2 (gotcha) | coach | A second hand-written list of video types blocked a type the codebook allows: read the one list | NEW |  | open | 2027-01-06 |
