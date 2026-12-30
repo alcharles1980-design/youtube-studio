@@ -44,16 +44,9 @@ images:
     w: 1920
     h: 1088
     setting: receipt across the shop floor
-  an_p01_03:
-    p: 1
-    note: aerial view of huge white computing hall buildings with rows of cooling fans in open farmland at golden sunset.
-    w: 1920
-    h: 1088
-    setting: data hall campus, aerial
   an_p02_01:
     p: 2
-    note: very close view of one of thick solid brass tokens with plain blank faces, a raised rim and chunky edges standing on edge half inside the narrow slot of a polished brass plate set in a deep bottle
-      green wooden door, warm side light.
+    note: very close view of one thick brass token with a plain blank face standing on edge on a brass ledge against a deep bottle green wooden door, warm side light.
     w: 1920
     h: 1088
     setting: coin slot in the side door
@@ -368,24 +361,12 @@ images:
     w: 1920
     h: 1088
     setting: small lit doorway in a brick wall at night
-  an_p13_01:
-    p: 13
-    note: the US Capitol in summer.
-    w: 1920
-    h: 1088
-    setting: US Capitol (archive)
   an_p13_02:
     p: 13
     note: a wood panelled government hearing room seen from behind an empty witness table with one microphone, a raised curved bench with empty leather chairs ahead.
     w: 1920
     h: 1088
     setting: Senate hearing room
-  an_p13_04:
-    p: 13
-    note: one witness microphone and a glass of water on a green cloth table, close, the right half soft wood panelling.
-    w: 1920
-    h: 1088
-    setting: witness microphone
   an_p13_05:
     p: 13
     note: a government hearing room seen from a high gallery, the single witness chair empty in a patch of light.
@@ -637,12 +618,6 @@ images:
     h: 1088
     setting: tall figure with a parcel at the side door
     people: true
-  an_p20_03:
-    p: 20
-    note: a wire shopping basket full of small plain white boxes on a long pale steel checkout counter of a large bright warehouse store, tall plain shelves behind, cool daylight.
-    w: 1920
-    h: 1088
-    setting: counter with a basket of plain boxes
   an_p20_04:
     p: 20
     note: a small grey card payment machine with a dark blank screen on a white shop counter with a short row of thick solid brass tokens with plain blank faces, a raised rim and chunky edges beside it,
@@ -806,12 +781,6 @@ images:
     w: 1920
     h: 1088
     setting: sailboat with sails reefed
-  an_p25_02:
-    p: 25
-    note: rows of newly planted young fruit trees with pale blossom stretching to the hills on a clear spring morning.
-    w: 1920
-    h: 1088
-    setting: young orchard in rows
   an_p26_06:
     p: 25
     note: a long empty walnut order desk with a large closed leather ledger and a brass desk bell, warm lamp light, the right half soft wood panelling.
@@ -833,10 +802,10 @@ images:
     setting: empty tables laid for a crowd
   an_p25_03:
     p: 25
-    note: a single tall sand timer lying tipped on its side on an empty stone bench in a bare winter park, grey sky.
+    note: a single tall sand timer running on an empty stone bench in a bare winter park, grey sky.
     w: 1920
     h: 1088
-    setting: blank calendar pages on a path
+    setting: sand timer on a park bench
   an_p26_09:
     p: 26
     note: two identical old brass keys on one iron ring lying on a deep bottle green cloth, very close, warm light.
@@ -1083,7 +1052,7 @@ images:
     setting: thick bundle of blank notes turned into blank share slips
   an_p32_05:
     p: 33
-    note: a small young tree beside the very same kind of tree grown tall and full, standing in one row in a sunny field, seen from the side.
+    note: a young tree standing beside two of the same kind grown tall and full in a sunny field, seen from the side.
     w: 1920
     h: 1088
     setting: wall shadow of one coin from the other side
@@ -1608,12 +1577,6 @@ images:
     portrait: true
     hard: true
     hard_why: painted likeness, must match the other portraits
-  an_p46_03:
-    p: 46
-    note: a short stack of plain unmarked gold bars with smooth blank tops on a dark slate slab, warm side light.
-    w: 1920
-    h: 1088
-    setting: a small coin beside a large gold bar
   an_p46_04:
     p: 46
     note: a very thick mooring rope coiled tight around an iron bollard on a sunny quay, close.
@@ -1735,12 +1698,6 @@ images:
     w: 1920
     h: 1088
     setting: the green shop at sunrise, open
-  an_p51_02:
-    p: 51
-    note: a taut red string running along a brick alley from a narrow deep bottle green side door to a heavy wooden back door at dusk.
-    w: 1920
-    h: 1088
-    setting: red string to the back door
   an_p51_03:
     p: 51
     note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, front view looking straight out as if waiting for a question, placed right of centre

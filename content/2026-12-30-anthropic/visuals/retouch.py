@@ -133,6 +133,81 @@ def plain_robots(im):
 def plain_bib(im):
     return marks(im, [(1172, 396, 1312, 462), (1122, 420, 1204, 478)], lambda p, g, m: (g < 140) | (np.abs(p[..., 0].astype(int) - p[..., 2].astype(int)) < 12) & (g < 190), grow=5, radius=5)
 
+# ---- repairs of the 24 pictures made again (30 Dec 2026, second look) ----
+def blank_faces(discs):                  # coins: the head and the digits go; the face becomes the coin's own plain shading (rim kept)
+    def fn(im):
+        out = im.astype(np.float32).copy(); gy, gx = np.mgrid[0:H, 0:W].astype(np.float32)
+        for i, (cx, cy, rx, ry, above) in enumerate(discs):
+            m = ((gx - cx) / rx) ** 2 + ((gy - cy) / ry) ** 2 <= 1
+            for ax, ay, ar in above: m &= (gx - ax) ** 2 + (gy - ay) ** 2 > ar * ar
+            X, Y = (gx - cx) / rx, (gy - cy) / ry
+            T = np.stack([np.ones_like(X), X, Y, X * X, Y * Y, X * Y], axis=-1)
+            keep = m.copy()
+            for _ in range(4):
+                coef = np.linalg.lstsq(T[keep][::7], out[keep][::7], rcond=None)[0]; fit = T @ coef
+                err = np.abs(out - fit).sum(axis=2); keep = m & (err <= np.percentile(err[m], 65))
+            grain = out - cv2.GaussianBlur(out, (0, 0), 3)
+            soft_grain = cv2.GaussianBlur(np.clip(grain, -9, 9), (0, 0), 1.0)
+            noise = cv2.GaussianBlur(RNG.normal(0, 9, (H, W)).astype(np.float32), (0, 0), 1.4)[..., None]
+            fill = fit + noise + 0 * soft_grain
+            a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 3)[..., None] * m[..., None]
+            out = out * (1 - a) + fill * a
+        return np.clip(out, 0, 255).astype(np.uint8)
+    return fn
+
+def soften(poly, sigma):                 # garbled print (banknote numbers, a newspaper's top fold) goes out of focus
+    def fn(im):
+        m = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(m, [np.array(poly, np.int32)], 255)
+        a = cv2.GaussianBlur(m, (0, 0), 8).astype(np.float32)[..., None] / 255
+        return np.clip(im * (1 - a) + cv2.GaussianBlur(im, (0, 0), sigma) * a, 0, 255).astype(np.uint8)
+    return fn
+
+def two_lengths(im):                     # one strip where the voice says half: cut it into two equal lengths
+    out = im.astype(np.float32).copy(); x0, x1, y0, y1 = 906, 990, 325, 775
+    t = np.linspace(0, 1, y1 - y0, dtype=np.float32)[:, None, None]
+    top = out[y0 - 10:y0, x0:x1].mean(axis=0, keepdims=True); bot = out[y1:y1 + 10, x0:x1].mean(axis=0, keepdims=True)
+    fill = top * (1 - t) + bot * t
+    p = im[100:260, 300:620].astype(np.float32); g = p - cv2.GaussianBlur(p, (0, 0), 3)
+    fill += np.tile(g, (4, 1, 1))[:y1 - y0, :x1 - x0]
+    out[y0:y1, x0:x1] = fill
+    for k in range(14):                  # a little shadow beside the left length's new edge, as on its other edges
+        out[352:752, x0 + k] *= 1 - 0.28 * (1 - k / 14)
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+def one_sand_timer(im):                  # two sand timers, one lying: the lying one is painted out with the ground beside it
+    out = im.copy(); x0, x1, y0, y1 = 520, 924, 590, 884
+    xx, yy = np.meshgrid(np.arange(x0, x1, dtype=np.float32), np.arange(y0, y1, dtype=np.float32))
+    xs = 2 * x0 - xx                                           # mirrored, and shifted down the slope of the seat so its edge stays one straight line
+    src = cv2.remap(im, xs, yy + 0.0507 * (xx - xs), cv2.INTER_LINEAR)
+    m = np.zeros((y1 - y0, x1 - x0), np.float32); m[8:-4, 12:] = 1
+    m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]
+    out[y0:y1, x0:x1] = (src * m + out[y0:y1, x0:x1] * (1 - m)).astype(np.uint8)
+    axis, d, y0, y1 = 1038, 150, 560, 806                      # the standing glass is symmetric: its clear right half is mirrored over the left
+    a = np.ones((y1 - y0, d), np.float32); a[:6] = 0; a[-6:] = 0; a[:, :8] = 0
+    a = cv2.GaussianBlur(a, (0, 0), 3)[..., None]
+    mirror = cv2.flip(out[y0:y1, axis:axis + d], 1)
+    out[y0:y1, axis - d:axis] = (mirror * a + out[y0:y1, axis - d:axis] * (1 - a)).astype(np.uint8)
+    return out
+
+def plain_bars(im):                      # garbled stamps on the bars: each is filled with the plain shading of its own top face (a curve fitted to the face)
+    faces = [([(712, 190), (915, 66), (1495, 352), (1312, 492)], [(895, 140, 1078, 262), (1175, 288, 1362, 412)]),
+             ([(578, 396), (756, 286), (1224, 546), (1054, 656)], [(730, 350, 900, 466), (940, 472, 1112, 588)]),
+             ([(230, 492), (668, 236), (690, 300), (470, 590)], [(410, 420, 545, 520)]),
+             ([(975, 850), (1335, 722), (1405, 750), (1060, 932)], [(1110, 818, 1232, 898)])]
+    out = im.astype(np.float32).copy(); gy, gx = np.mgrid[0:H, 0:W].astype(np.float32); X, Y = gx / W, gy / H
+    T = np.stack([np.ones_like(X), X, Y, X * X, Y * Y, X * Y], axis=-1)
+    for poly, boxes in faces:
+        face = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(face, [np.array(poly, np.int32)], 255)
+        holes = np.zeros_like(face)
+        for x0, y0, x1, y1 in boxes: holes[y0:y1, x0:x1] = 255
+        keep = (face > 0) & (holes == 0)
+        coef = np.linalg.lstsq(T[keep][::5], out[keep][::5], rcond=None)[0]; fit = T @ coef
+        fit += cv2.GaussianBlur(RNG.normal(0, 5, (H, W)).astype(np.float32), (0, 0), 1.0)[..., None]
+        hole = cv2.bitwise_and(holes, cv2.erode(face, np.ones((3, 3), np.uint8)))
+        a = (cv2.GaussianBlur(hole, (0, 0), 6).astype(np.float32) / 255 * (face > 0))[..., None]
+        out = out * (1 - a) + fit * a
+    return np.clip(out, 0, 255).astype(np.uint8)
+
 EDITS = {
     'p06_03': ('e1d38538a823ea1e', lambda im: crop(im, (0, 0, 1795, 1018))),          # a red sign with lettering at the bottom edge
     'p09_05': ('a41027ca678adf7a', lambda im: crop(im, (62, 70, 1858, 1088))),        # shop signs with lettering at the top edge
@@ -151,12 +226,18 @@ EDITS = {
     'p31_04': ('cdc8ec3063308172', lambda im: crop(im, (0, 0, 1064, 603))),   # the voice says receipt; the roll read as masking tape
     'p16_01': ('6c965b464acf69ee', blank_cheque),
     'p17_07': ('ecb3c677a4c37498', blank_cheques),
-    'p24_03': ('05df93f3ebe2ea35', plain_gauge),
     'p29_01': ('a08f3c404e66849e', plain_ruler),
-    'p22_04': ('250ef50b65fae1f3', plain_beaker),
     'p40_02': ('37c91ae2b1192111', plain_lens),
     'p42_06': ('406387f2f1ee326a', plain_robots),
     'p17_03': ('3e517371ec044b43', plain_bib),
+    'p02_01': ('af5583d9de22301e', blank_faces([(1097, 545, 250, 250, [])])),
+    'p03_05': ('44e3a9b4b30f3c41', blank_faces([(463, 579, 224, 224, [(912, 560, 272), (1406, 564, 272)]), (912, 562, 224, 224, [(1406, 564, 272)]), (1406, 564, 228, 228, [])])),
+    'p48_04': ('82d7d35f0a81a174', blank_faces([(985, 647, 92, 56, [])])),
+    'p06_06': ('e56fadb4bae8f728', soften([(590, 650), (1330, 450), (1650, 640), (880, 940)], 6)),
+    'p14_02': ('1bda531ea0f285cc', soften([(540, 80), (1180, 80), (1180, 215), (540, 215)], 5)),
+    'p26_08': ('63317879de6373ab', two_lengths),
+    'p25_03': ('b12e7cb66d7032ea', one_sand_timer),
+    'p46_03': ('e4d35fc99cacc84d', plain_bars),
 }
 
 def main(only):

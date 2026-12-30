@@ -8,6 +8,7 @@ HERE = pathlib.Path(__file__).resolve().parent; VIDEO = HERE.parent; WPS = 2.7
 SH = dict(framing=dict(w='wide', m='medium', c='close'), place=dict(i='inside', o='outside'), angle=dict(a='aerial', g='ground'),
           kind=dict(p='photo', i='illustration', m='map', d='document', c='chart'), tone=dict(w='warm', c='cool'))
 AT = dict(TL='top left, under the headline', TR='top right', BL='bottom left', BR='bottom right', R='right third', L='left third', LB='lower band, full width')
+CREDITS = {str(i['id']): i['credit_line'] for i in yaml.safe_load((HERE / 'sources.yaml').read_text())['items']}
 END = 'Most pictures in this video are illustrations made with AI.'
 def paragraphs(path):
     out = []
@@ -96,7 +97,7 @@ def main(a):
                     if x.get('small'): text_el['small'] = x['small']      # the exact quotation in small print, where the voice does not say it
                     pic = dict(file=file, from_words=x['f'], words=span, seconds=secs, text=text_el, layout='photo')
                     if x.get('rows'): pic['rows'] = x['rows']
-                    if arch: pic.update(credit='Photo: (source to be filled from sources.yaml)', archive_wanted=arch)
+                    if arch: pic.update(credit=CREDITS.get(pid, 'Photo: (source to be filled from sources.yaml)'), archive_wanted=arch)
                     else:
                         pic['credit'] = 'PAINTED PORTRAIT' if x.get('portrait') else 'ILLUSTRATION'
                         note = dict(p=p, note=x['s'] + '.', w=1920, h=1088, setting=x['set'])

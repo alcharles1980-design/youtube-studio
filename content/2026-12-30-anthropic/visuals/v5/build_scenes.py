@@ -365,7 +365,7 @@ def full_el(shot, pic, key, t, end):
     elif kind == 'list':
         e.update(k='glist', items=[[esc(str(x['n'])), esc(x['text']), delays[id(x)]] for x in ps], mark=esc(g.get('unknown', '')))
     elif kind == 'document':
-        e.update(k='gdoc', box=[120, 232, 1680, B - 232 - 6], kick=esc(g.get('note', '')), tight=int(k > 2), size=92 if k < 3 else 74, msize=66 if k < 3 else 56, rows=3 if k < 3 else 0, lines=[[esc(x['text']), delays[id(x)]] for x in ps])
+        e.update(k='gdoc', box=[120, 232, 1680, B - 232 - 6], kick=esc(g.get('note', '')), tight=int(len(ps) > 2), size=92 if len(ps) < 3 else 74, msize=66 if len(ps) < 3 else 56, rows=3 if len(ps) < 3 else 0, lines=[[esc(x['text']), delays[id(x)]] for x in ps])
     elif kind == 'map':
         v = VIEWS.get(key)
         if not v: sys.exit(f'V5 BUILD FAIL: {key} is a map with no view in graphics.yaml')

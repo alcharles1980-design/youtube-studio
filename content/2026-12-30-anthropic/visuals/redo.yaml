@@ -1,32 +1,5 @@
-# Pictures to make again (art-director, 30 Dec 2026), with why. Each new prompt is already the picture's note (parts/ -> image_notes.yaml). NOT ORDERED.
-# 24 images, one version each: expected about $0.17, worst $0.63 (gpu_images.py plan). From the repo root:
-#   F=content/2026-12-30-anthropic
-#   for i in $(python3 -c "import yaml;print(*yaml.safe_load(open('$F/visuals/redo.yaml'))['redo'])"); do rm -f $F/visuals/backgrounds/$i.jpg $F/visuals/depth/$i.png; done
-#   YS_HEAVY_WAIT=570 python3 pipeline/imagery/gpu_images.py run $F --jobs 1 --timeout 900 --wait 2400 --versions 1
-#   python3 $F/visuals/retouch.py && python3 pipeline/imagery/media_sync.py push $F
-# then look at the 24 new pictures and run near_copy.py. Until the push, `media_sync.py fetch` brings back the unrepaired originals: run retouch.py again after any fetch.
-redo:
-  an_p01_01: a roll of clear tape, not a till receipt (hook)
-  an_p02_01: a gold CD hung on a rail, not money going in (hook)
-  an_p03_05: coins carry crowned heads and lettering (hook)
-  an_p06_06: a rack of door keys, not a till
-  an_p06_07: tape ribbons hung on a shelf, not a receipt
-  an_p09_07: wax seals stamped with a letter and lettering
-  an_p11_01: gibberish carved on a building shown as the SEC
-  an_p14_02: newspaper with garbled headlines
-  an_p14_07: cooling towers, not cloud computers
-  an_p20_04: gold CDs beside the card machine
-  an_p24_09: two plain blocks, not dice
-  an_p25_03: a cartoon calendar pasted on a photo, garbled
-  an_p26_08: a bare green plank; says nothing about half of the receipt
-  an_p28_06: newspaper with a garbled headline
-  an_p32_05: a concrete lid; the growing shadow was not drawn
-  an_p32_07: gold CDs in a funnel
-  an_p32_08: gold CDs pouring down a channel
-  an_p38_01: an invented building presented as the Pentagon
-  an_p45_04: a van with shelves says nothing about other models
-  an_p45_05: cooling towers, off the words
-  an_p46_03: a gold bar with garbled lettering
-  an_p48_04: a gold CD in the till drawer
-  an_p22_04: the glass is well over half full where the words say a third
-  an_p24_03: the needle sits at zero where the words say the dial is pulled too far
+# Pictures to make again (art-director). NONE: the 24 ordered on 30 Dec 2026 are made, synced and looked at; nothing is on order.
+#   Repaired free by visuals/retouch.py (second look, 30 Dec): p02_01, p03_05, p48_04 (heads and digits off the coins), p06_06 (banknote numbers out of focus),
+#   p14_02 (garbled print out of focus), p25_03 (second sand timer painted out), p26_08 (strip cut in two, as the words say half), p46_03 (stamps off the bars).
+#   Weak but kept: p24_09 (both dice show the same faces), p45_05 (the data hall reads as racks stood outdoors), p32_05 (three trees where two were asked).
+redo: {}

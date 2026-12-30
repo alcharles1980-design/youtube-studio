@@ -55,13 +55,13 @@
   "tone": "warm",
   "setting": "receipt across the shop floor"
  },
- "an_p01_03": {
+ "doc_p01_title": {
   "framing": "wide",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "photo",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
   "tone": "warm",
-  "setting": "data hall campus, aerial"
+  "setting": "Congressional report on data centres (document)"
  },
  "an_p02_01": {
   "framing": "close",
@@ -471,13 +471,13 @@
   "tone": "cool",
   "setting": "small lit doorway in a brick wall at night"
  },
- "an_p13_01": {
+ "doc_p13_cover": {
   "framing": "wide",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
-  "setting": "US Capitol (archive)"
+  "setting": "Senate hearing record, cover"
  },
  "an_p13_02": {
   "framing": "wide",
@@ -487,13 +487,13 @@
   "tone": "warm",
   "setting": "Senate hearing room"
  },
- "an_p13_04": {
+ "doc_p13_seats": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
-  "setting": "witness microphone"
+  "setting": "Senate hearing record, board seats"
  },
  "an_p13_05": {
   "framing": "medium",
@@ -815,13 +815,13 @@
   "tone": "warm",
   "setting": "tall figure with a parcel at the side door"
  },
- "an_p20_03": {
+ "doc_p20_cloud": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
-  "setting": "counter with a basket of plain boxes"
+  "setting": "Congressional note on cloud computing"
  },
  "an_p20_04": {
   "framing": "close",
@@ -1031,13 +1031,13 @@
   "tone": "cool",
   "setting": "sailboat with sails reefed"
  },
- "an_p25_02": {
-  "framing": "wide",
-  "place": "outside",
+ "doc_p25_centre": {
+  "framing": "close",
+  "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
-  "setting": "young orchard in rows"
+  "setting": "Congressional report on data centre equipment"
  },
  "an_p26_06": {
   "framing": "medium",
@@ -1069,7 +1069,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "blank calendar pages on a path"
+  "setting": "sand timer on a park bench"
  },
  "an_p26_09": {
   "framing": "close",
@@ -2079,13 +2079,13 @@
   "tone": "warm",
   "setting": "portrait on plum ground"
  },
- "an_p46_03": {
+ "doc_p46_300m": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
-  "setting": "a small coin beside a large gold bar"
+  "setting": "Senate hearing record, 300 million"
  },
  "an_p46_04": {
   "framing": "close",
@@ -2247,13 +2247,13 @@
   "tone": "warm",
   "setting": "the green shop at sunrise, open"
  },
- "an_p51_02": {
+ "doc_p51_contents": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
-  "setting": "red string to the back door"
+  "setting": "Senate hearing record, contents"
  },
  "an_p51_03": {
   "framing": "close",
