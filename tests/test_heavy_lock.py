@@ -6,6 +6,12 @@ ENGINE = ROOT / 'pipeline/render/engine'
 LOCK_SRC = (ENGINE / 'heavylock.py').read_text(); CAP_SRC = (ROOT / 'scripts/tempcap.py').read_text()
 
 
+def pstate(pid):
+    """the process's state letter, or 'gone' (it may end between the look and the read: cloud, 29 Dec 2026)"""
+    try: return pathlib.Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[0]
+    except OSError: return 'gone'
+
+
 def clean_env(**kw): return {**{k: v for k, v in os.environ.items() if not k.startswith('YS_HEAVY')}, **kw}
 
 
@@ -64,7 +70,7 @@ def cap_checks(m):
     for how in ('', ', stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL'):      # a leftover child, holding the output or not
         code = f'import subprocess,sys; p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"]{how}); print(p.pid, flush=True)'
         rc, out, peak = m['run']([sys.executable, '-c', code], 20, 50, poll=0.2, grace=1.0); pid = int(out.split()[0])
-        time.sleep(0.3); left = pathlib.Path(f'/proc/{pid}/stat'); state = left.read_text().rsplit(')', 1)[1].split()[0] if left.exists() else 'gone'
+        time.sleep(0.3); state = pstate(pid)
         if state not in ('gone', 'Z'): os.kill(pid, signal.SIGKILL)
         assert rc == 'left' and state in ('gone', 'Z'), f'a leftover process is caught and stopped: rc={rc} {state}'
 
