@@ -49,7 +49,7 @@ Whenever the jars show: COSTS AS BOOKED, NOT ALL CASH.
 | 0:00-0:10 | SAY: in the three months to September 2026, Anthropic sold 17 billion dollars of AI (c48). CARD: ONE QUARTER'S SALES, NOT PROFIT. Beside it, small, all of 2025: $4.6B (c45) | where did it go? |
 | 0:10-0:20 | SAY: it has also promised to spend about 900 billion (c81). The receipt runs off the counter | who is owed all that? |
 | 0:20-0:30 | **The question, out loud.** No other money figure is spoken before it | the main question |
-| 0:30-0:40 | **DISCLOSURE, spoken and full screen for the whole line: "This video is made with Claude, an AI made by Anthropic."** (c01). So every figure shows its source, and the critics get their say | can I trust this? |
+| 0:30-0:40 | SAY: every figure shows its source, and the critics get their say. (The line on which AI made this film, c01, is taken out. Albert, 30 Dec 2026 03:28 ET: "Remove it"; `memory/DECISIONS.md`. Not spoken, not shown, not in the description. Nothing may claim or suggest we are independent of Anthropic.) | can I trust this? |
 | 0:40-0:52 | **TWO UNFLATTERING ANSWERS, SAY, plainly:** most of its computer bill did not go on serving paying customers (c256). Its chief executive has sold shares three times (c227, c265, c112). The 12-month number is NOT given here: it is saved for ch 4 | how is that possible? |
 | 0:52-1:30 | **First quote, about word 165.** Dwarkesh Podcast, 13 February 2026. SAY FIRST: a supposed case, a trillion dollars of computers a year and sales that fall short. "there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute" (c28). SAY AFTER, one clause: that was his reason for holding back. **Then, same interview: "We're buying a lot. We're buying a hell of a lot." (c30).** Stop there. No comfort from us | so how much is a hell of a lot? |
 
@@ -153,7 +153,7 @@ Whenever the jars show: COSTS AS BOOKED, NOT ALL CASH.
 
 ### Close (15:55 to 16:20, about 55 words)
 - **Two dated things:** by the end of March 2027 the fixed periods of both SpaceX deals are over (c92). And its first full-year results, no date yet (c223), will carry about 8.2 billion of share pay in one go (CARD, c74: the filing's figure as if listed on 30 September).
-- Education only, not investment advice. On screen again: MADE WITH CLAUDE, AN AI MADE BY ANTHROPIC (c01).
+- Education only, not investment advice. (The line on which AI made this film is out here too: Albert, 30 Dec 2026 03:28 ET, "Remove it". The AI-picture and synthetic-voice notes stay.)
 - **Comment question:** "Who do you think ends up with the money?"
 
 ## 7. Checks on the story
@@ -176,26 +176,47 @@ Whenever the jars show: COSTS AS BOOKED, NOT ALL CASH.
 Longest gap about 390 words (chapter 4's receipt). The joint letter (c38, c39) is not counted.
 **Time steps the voice must say:** ch 2 goes back from 2023 to 2020, and looks ahead to 2024 for FTX; ch 5 goes back to June 2025 and January 2026; ch 6 goes back to February 2026.
 
-## 8. Money, plans and deals (rule R14)
+## The person the story is told through (RULES R27; a summary of the scenes above, nothing new)
+- Lead person (`metadata.json` "lead"): Dario Amodei.
+
+| Turning point (chapter) | At stake | What went wrong | What was decided | What came of it | Their quote (row), date and setting |
+|---|---|---|---|---|---|
+| A profit, if (1) | an 8.1bn operating loss in 2025 | costs passed sales again in Q3 2026 | no decision told | a profit in Q2, a loss in Q3 | c31, 13 Feb 2026, Dwarkesh Podcast |
+| Google's money (2) | the lab's independence | the money came with a condition | to take it | a promise to spend at Google, now at least 121bn | c13, c14, 25 Jul 2023, US Senate, under oath |
+| Leaving OpenAI (2) | a company built on one bet | not told: OpenAI's side has no row | to leave and start his own | Anthropic, January 2021 | c09, 4 Mar 2022, podcast, a look back |
+| Staying in front (2) | being among the leaders | it could cost too much | not said: he leaned to finding a way | bigger rounds | c17, published 8 Aug 2023, Dwarkesh Podcast |
+| Middle East money (3) | the money, against his own objection | "not thrilled about it" | to pursue it, by WIRED's account | Qatar's fund in, six weeks later | c22, c23, Jul 2025, staff note obtained by WIRED (press) |
+| The bet (4) | too few computers, or too many | demand larger than supply | the company signs | leases 50bn to 451bn in nine months | c25, 3 Dec 2025, DealBook Summit; c29, 13 Feb 2026 |
+| Listing (5) | cash for the promises | a 104bn loss, mostly paper | to sell shares to the public | a fuller till; founders sold 1.96bn | c36, 13 Nov 2026, JPMorgan (press); c26, Jan 2026, his essay |
+| The Pentagon (6) | a powerful user | it demanded "all lawful uses" | to refuse | Claude ordered out; two courts, two laws | c32, 26 Feb 2026, statement; c33, 28 Feb 2026, CBS |
+
+## Money, plans and deals
+(Section 8, rule R14. The heading must stay exactly as it is: `contract_check.py` looks for it.)
+
 | Kind | Item | Size and date | Row | Where told, or why left out |
 |---|---|---|---|---|
 | Revenue line | Paying by use; subscriptions | 26.3bn; 6.9bn, Jan-Sep 2026 | c49, c50 | ch 1, card; voice names both |
-| Revenue route | Cloud shops | about 44 percent of sales | c55 | ch 3, card |
-| Revenue by place | United States | 23.5bn, Jan-Sep 2026 | c51 | left out: does not change who gets the money |
-| Plan | Its own machines, "Anthropic Direct"; more deals to come | 18 Nov 2026 | c146, c147 | ch 4, card, as the company's plan |
-| Plan | Share pay still to be booked | 8.2bn, then 24.1bn | c74, c75 | close, 8.2 only |
+| Revenue line (route) | Cloud shops | about 44 percent of sales | c55 | ch 3, card |
+| Revenue line (by place) | United States; outside it | 23.5bn; 9.8bn, Jan-Sep 2026 | c51, c276 | left out: does not change who gets the money |
+| Future plan | Its own machines, "Anthropic Direct"; more deals to come | 18 Nov 2026 | c146, c147 | ch 4, card, as the company's plan |
+| Future plan | Share pay still to be booked | 8.2bn, then 24.1bn | c74, c75 | close, 8.2 only |
+| Future plan | New fields, from health care to robots; more sales staff and countries, closer cloud ties; buying or investing in other firms | no sizes, 18 Nov 2026 | c277, c278, c279 | left out of the voice: aims with no money figure; one card in ch 4 beside "Anthropic Direct" if there is room |
 | Investment in | Amazon | 18.0bn | c190 | ch 3, spoken |
+| Investment in | Amazon, still to come as computers are delivered | up to 15.0bn, none drawn by 30 Sep 2026 | c282 | left out of the voice: not yet paid in, and ch 3 counts only what was; card at most |
+| Investment in | AMD, as its chips are delivered | up to 5.0bn; 2.5bn of it used in Nov 2026 | c281 | left out of the voice: inside the seven partners' card in ch 5 |
 | Investment in | Google | 10bn of the private sale; up to 10bn more on conditions | c115, c116 | ch 5, card |
 | Investment in | Microsoft, NVIDIA; the same page has Anthropic's 30bn promise to Microsoft | up to 5bn, up to 10bn, Nov 2025 | c103, c104 | ch 4, card before scene 1 |
 | Investment in | Qatar's fund; MGX | amounts not given | c250, c251 | ch 3, spoken |
 | Investment in | Seven partners' private purchase | 26.0bn, Nov 2026 | c115 | ch 5, card |
-| Bought | Bun; Stainless | 171m, Dec 2025; 306m, May 2026 | c143, c144 | ch 1, one card: too small to speak |
-| Venture | AI services firm with private equity firms | no size | c145 | same card |
-| Contract | Amazon, Google, Microsoft | at least 110.0, 121.3, 47.2bn | c89, c88, c87 | ch 3 and payoff spoken; ch 4 card |
-| Lease and loan | Broadcom | 161.2bn rent; 42bn credit line only for that rent, none drawn | c94, c96, c97 | ch 4, rent spoken, credit line on a card |
-| Contract | SpaceX | up to 120.5bn into 2029 | c91, c92 | ch 4, spoken; close |
-| Contract | Nscale (no binding financing yet, it says); Lambda | up to 44.6bn; 41.3bn | c99, c100, c101, c102 | ch 4, card |
-| Contract | AMD | over 20bn expected, outside the 900.9 | c98 | ch 4, card; never added to the 150 |
+| Investment by it (bought) | Bun; Stainless | 171m, Dec 2025; 306m, May 2026 | c143, c144 | ch 1, one card: too small to speak |
+| Partnership (venture) | AI services firm with private equity firms | no size | c145 | same card |
+| Partnership (programme) | Claude Partner Network: training outside firms to use its AI | 100m set aside for 2026 | c280 | left out: too small to change who gets the money |
+| Partnership (bank credit) | Bank credit line | 14.8bn still open, 30 Sep 2026 | c283 | ch 4, named in the fair reply (c241), size not spoken |
+| Partnership (contract) | Amazon, Google, Microsoft | at least 110.0, 121.3, 47.2bn | c89, c88, c87 | ch 3 and payoff spoken; ch 4 card |
+| Partnership (lease and loan) | Broadcom | 161.2bn rent; 42bn credit line only for that rent, none drawn | c94, c96, c97 | ch 4, rent spoken, credit line on a card |
+| Partnership (contract) | SpaceX | up to 120.5bn into 2029 | c91, c92 | ch 4, spoken; close |
+| Partnership (contract) | Nscale (no binding financing yet, it says); Lambda | up to 44.6bn; 41.3bn | c99, c100, c101, c102 | ch 4, card |
+| Partnership (contract) | AMD | over 20bn expected, outside the 900.9 | c98 | ch 4, card; never added to the 150 |
 | Own fund | Public benefit fund | 5 percent of shares | c130 | ch 5, card: the company still controls it |
 
 **Left out on purpose:** c205, c138, c194 (SpaceX's unnamed customer: one unnamed person; a guess on screen would be ours); c40 (a speech line nothing here tests); c35 (his warning about a race: a good line with no test beside it); c37 (press fragment; the letter does its job); c41 (press-only, adds nothing); c27 (needs a long fairness note for a side point); c03, c07 (nobody is in trouble); c21 (OpenAI's side is still only in a note); c95, c105, c117 (do not name Anthropic); c34 (press-only, and "that" means 80-times growth, which needs a long gloss); c217 (room in ch 6); c148, c151 (two critics heard properly beat five); c220's exact words (they accuse the whole sector of masking its finances: only the idea of a circle is used); c253, c254 (declaration not read: no accusing sentence until it is); c164 (the complaint was not read); c118's size, c119, c114 (cards only if there is room).
@@ -272,7 +293,7 @@ Smaller points: four jars spoken, one podcast quote, "Unfortunately" kept, the S
 ## 11. What each chapter must make the viewer feel or ask
 | Part | Feel | Ask |
 |---|---|---|
-| Opening | surprise that an AI made by this company says this about it | who does get the money? |
+| Opening | surprise at how much goes in and how plainly the hard answers are said | who does get the money? |
 | 1 What the dollar buys | "I thought I was paying for answers" | who paid for all that building? |
 | 2 Under oath | the small chill of a condition in a friendly deal | what else came with strings? |
 | 3 Who is at the door | unease, then a grin: them again | if they are on every side, who is Anthropic working for? |
@@ -286,7 +307,7 @@ Smaller points: four jars spoken, one podcast quote, "Unfortunately" kept, the S
 - [x] Each figure and quote has its row
 - [x] After-watching lines, own data, own sums and the R14 table placed
 - [x] Rows asked for after version 2 are in the ledger (c262 to c268)
-- [ ] Structure choices copied to `metadata.json` (no video folder yet)
+- [x] Structure choices are in `metadata.json` (its key for the main turn is `twist_pct`, 51; the values agree)
 - [x] Two fresh reads done and answered (both by Claude)
 - [ ] The [GAP] in chapter 1 filled or closed
 - [ ] A read by a non-Anthropic model, at the latest on the script
