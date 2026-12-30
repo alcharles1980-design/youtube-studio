@@ -53,6 +53,8 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   voice+  GATE-4    status.md section 4 (script cold review) has boxes and each is [x], [~] with a reason, or carries Albert's quoted words and
                     a date: no spend before gate 4 closes (FAIL when the section or its boxes are missing)
   every stage:
+          STORY     (R27, videos from 2026-12-29, structure type A or B) FAIL: too few spoken quotes of the lead person, none early, a long stretch without one, or a spoken
+                    quote with no dated row; WARN when outline.md says no usable words exist and who speaks instead (pipeline/qa/story_check.py)
           REVIEWED-VERSION  the newest audits/*fact_review*.md carries "Script sha:" and "Claims sha:" of the script and ledger as they are now,
                     stamped at launch, and "Fact integrity: PASS" (WARN at script, FAIL from voice)
           LEDGER-CHANGED    claims rows whose says/quote changed since the ledger the reviewer was given ("Claims blob:"; an old review: its
@@ -1002,6 +1004,15 @@ def check_r14(v, add):
     else: add('PASS', 'R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told')
 
 
+def check_story(v, spoken, add):
+    """STORY (R27; Albert, 29 Dec 2026): a company or person story dated from 29 Dec 2026 is told through its lead person's dated, spoken words (story_check.py)."""
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import story_check
+        from safety_check import ledger_rows
+        story_check.check(v, spoken, ledger_rows(v), add)
+    except Exception as e: add('FAIL', f'STORY: could not run ({type(e).__name__}: {str(e)[:100]})')
+
+
 def check_fix_quotes(v, add):
     """FIX-QUOTES (PILOT_LESSONS 100): each sentence changed since the script the latest fact review read has a changes_log.md entry that quotes its source line, found in research/sources."""
     if not r17_video(v) or not (here := pathlib.Path(__file__).resolve().parent / 'fix_quotes.py').exists(): return
@@ -1516,7 +1527,7 @@ def main(folder, stage='render', as_json=False):
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_claim_words(v, spoken, add); check_counterparty(v, add, stage); check_sources_rows(v, spoken, raw, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add); check_r14(v, add)
+        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_claim_words(v, spoken, add); check_counterparty(v, add, stage); check_sources_rows(v, spoken, raw, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_story(v, spoken, add); check_names(v, spoken, add); check_fix_quotes(v, add); check_r14(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
         if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_scene_film(v, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_scraps(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))

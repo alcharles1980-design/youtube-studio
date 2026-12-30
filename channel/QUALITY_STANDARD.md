@@ -7,7 +7,7 @@ Do not skip it quietly.
 
 **The one-page map of every step, idea to published video and back:** `channel/PRODUCTION_PROCESS.md`.
 **Packaging** (title, thumbnails A/B, description, tags, hashtags, chapters) follows `channel/PACKAGING.md`.
-**The benchmark is the Buffett pilot v6** (Albert, 13 Dec 2026): `channel/BENCHMARK.md` gives its numbers, and a new
+**The benchmark is the Buffett pilot v6** (Albert, 13 Dec 2026; for story and quotes SpaceX v6, 29 Dec 2026): `channel/BENCHMARK.md` gives its numbers, and a new
 video's first cut must meet or beat them. `channel/FIRST_CUT.md` says how to pass every gate first time.
 `channel/PILOT_LESSONS.md` lists every mistake from v1 to v6 and the guard that now stops it.
 **Running the gates continuously with agents:** `channel/ENGINE.md` (`python3 scripts/engine.py board`). **Targets, and
@@ -62,6 +62,9 @@ The detail lives in these files; this page is the map and the order:
 
 **Added 28 Dec 2026 (Albert):** pictures: R1, P28, P29, P30 (RULES). Voice: V15, V16, V17.
 **Added 28 Dec 2026, 23:23 ET (Albert, on SpaceX v5):** V18, P31, P32, R27 (RULES).
+**Added 29 Dec 2026 (Albert, on SpaceX v6):**
+R27 -> tell it through the person, `channel/STORY_STANDARD.md` (contract_check)
+Benchmark film SpaceX v6: story and quotes (his words); pictures and screen text (ours) (`channel/BENCHMARK.md`).
 
 ## 2. The order of work (gates: never skip one, never reorder)
 

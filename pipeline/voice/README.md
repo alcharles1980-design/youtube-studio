@@ -61,8 +61,12 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
   one part in a million. So the pin changes nothing about the voice.
 - Environment switches, for a test only: `CHATTERBOX_VERSION`, `CHATTERBOX_REV`, `CHATTERBOX_WEIGHTS` (a repo that
   holds the five files; this is how our own copy would be used).
-- **Not done, Albert's call:** keeping our own copy of the five files (3.2 GB) in a private Hugging Face model repo,
-  so the voice survives if the public files are withdrawn. **Also his call:** a blind test of a successor voice
+- **Our own copy, made 29 Dec 2026** (Albert, 21:33 ET: "Yes"): private model repo `Greattests/voice-engine-chatterbox-copy`, revision `ffe8d751a260`:
+  the five files (3.19 GB; each one's size and sha256 equal to the original at the pinned revision), the package 0.1.7 (wheel and source), its
+  MIT LICENSE and the original README. The engine's own README now says it itself: retired since August 2026, no longer maintained (read 29 Dec 2026).
+  Jobs still load the public files. If those go: `CHATTERBOX_WEIGHTS=Greattests/voice-engine-chatterbox-copy CHATTERBOX_REV=<revision>` (the job needs our token).
+  Not yet proven: a real voice job from the copy (about $0.01; do it with the next voice job). Torch and the smaller libraries are not in the copy.
+  **Also his call:** a blind test of a successor voice
   (candidates named in the research: Qwen3-TTS and VoxCPM2, both reported as Apache 2.0; not tried by us). Either
   changes the channel's voice only through a blind test and his yes (QUALITY_STANDARD section 5).
 
