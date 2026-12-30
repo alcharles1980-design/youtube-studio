@@ -183,3 +183,9 @@ One spoken sentence, after safety_check (ACCUSATION-NO-ATTRIBUTION). Nothing els
 
 The spoken sentence that is new since draft 9, with the source line it rests on (PILOT_LESSONS 100):
 - "In its prospectus, the company says it disputes any wrongdoing." <- c155 (research/sources/anthropic-2026-11-19-424b4.txt): "Though we dispute any allegation of wrongdoing"
+
+## Draft 11, 30 Dec 2026
+One spoken sentence and its card: the prospectus does not say who brings the class actions over subscriptions. Nothing else spoken.
+
+The spoken sentence that is new since draft 10, with the source lines it rests on (PILOT_LESSONS 100):
+- "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four US states." <- c159 (research/sources/anthropic-2026-11-19-424b4.txt): "it markets and sells subscription plans for Claude through false, misleading, and deceptive advertising practices"; c163 (research/sources/opb-2026-12-16-states-lawsuit-excerpt.txt): "Rhode Island, Kentucky, New Mexico, and New Hampshire"
