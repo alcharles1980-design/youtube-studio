@@ -47,8 +47,10 @@ What each video must do with these: `channel/VALUE.md`.
 4. A new source gets a row here and in `data/sources.yaml` before its first use (`/new-feed`, `/new-integration`).
 5. A deal between two parties is read on both sides (29 Dec 2026: the SpaceX film gave May terms from SpaceX's own
    prospectus; Anthropic's later prospectus of 26 Oct 2026 had new ones). Its row has `counterparty:` and
-   `counterparty_checked: "<YYYY-MM-DD> <accession, or none files>"`, at most 30 days old and never past `stale_after`;
-   a row that is no deal says `counterparty: "not a deal: <why>"` (contract_check COUNTERPARTY: WARN, FAIL at upload).
+   `counterparty_checked: "<YYYY-MM-DD> <accession>"` (or `none files: <private, foreign or state body>`), at most 30 days old
+   and never past `stale_after`. A finished deal says `counterparty: closed <date>`; a row that is no deal says `counterparty:
+   "not a deal: <four words or more>"`, with `reviewed by <name>, <date>` where the fact reads as a deal (contract_check
+   COUNTERPARTY: WARN, FAIL at upload for videos dated or fact-reviewed from 29 Dec 2026).
 
 ## Read on 14 Dec 2026
 - SEC reuse and automated access: https://www.sec.gov/about/webmaster-frequently-asked-questions (10 requests a second at most; a contact in the User-Agent)

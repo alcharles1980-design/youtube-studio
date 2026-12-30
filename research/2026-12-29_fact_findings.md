@@ -21,7 +21,7 @@ kinds is counted once, so read each count as good to within a few.
 |---|---|---|
 | SCREEN (dropped limit) | 4 lines: 2 are review findings (p06.3, p22.1); 2 no review reported (p50.1, p60.2), true drops by the builder's reading | the same 2 (p50.1, p60.2) |
 | PEOPLE (one made person beside a named speaker) | 1 line, the review finding p13.2 | none |
-| COUNTERPARTY (deal row guess) | | 27 rows; about 4 are not deals (c123, c129, c171, c202) |
+| COUNTERPARTY (deal row guess, after review: verb forms, spoken or shown rows only) | | 29 rows; about 5 are not deals (c123, c129, c132, c171, c202). NVIDIA 12 rows, 2 to 4 not deals (c178, c254; c18 and c84 are customer shares); Buffett none |
 
 The limits "about" and "could" were tried and left out: nearly every line was a rounded figure or a kept "help". A screen "first / biggest /
 already" check was tried and dropped: it caught none of the findings (p05.3 is word for word what the voice says).

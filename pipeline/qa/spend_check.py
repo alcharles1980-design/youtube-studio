@@ -40,11 +40,13 @@ def albert_spend_cap(status_text):
     """-> the highest dollar amount his recorded spend word allows (from his words, or from the spend box his word sits on), or None.
     20 Dec 2026: a word with an amount is a cap, not a blank cheque (SpaceX: "up to $8.50")."""
     caps = []
+    sys.path.insert(0, str(ip.ROOT / 'scripts')); import engine
     for line in (status_text or '').splitlines():
-        m = re.search(r'\*\*Albert \(\d{1,2} \w+ \d{4}\):\*\*\s*["\u201c][^"\u201d]+["\u201d]', line)
+        m = re.search(r'\*\*Albert \(\d{1,2} \w+ \d{4}\):\*\*\s*["\u201c][^"\u201d]+["\u201d]', engine.standing_yes(line))      # a later no / not yet takes the word back
         if not m: continue
+        label = line.split('**Albert (')[0]
         own = re.findall(r'\$\s*(\d+(?:\.\d+)?)', m.group(0))
-        box = re.findall(r'\$\s*(\d+(?:\.\d+)?)', line[:m.start()]) if re.search(r'(?i)\bspend\b', line[:m.start()]) else []
+        box = re.findall(r'\$\s*(\d+(?:\.\d+)?)', label) if re.search(r'(?i)\bspend\b', label) else []
         if own or box: caps.append(max(float(x) for x in (own or box)))
     return max(caps) if caps else None
 
