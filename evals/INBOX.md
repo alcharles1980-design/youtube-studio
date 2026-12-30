@@ -535,5 +535,6 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i656 | 2026-12-30 | retro 7736adc9afd2 (gotcha) | coach | Matching a person by surname alone counts relatives as the founder: compare the whole name | NEW |  | open | 2027-01-06 |
 | i657 | 2026-12-30 | retro 7736adc9afd2 (gotcha) | coach | A second hand-written list of video types blocked a type the codebook allows: read the one list | NEW |  | open | 2027-01-06 |
 | i660 | 2026-12-30 | retro 1727922fcb0f (gotcha) | art-director | Measure a proposed check on judged material before building on it: the picture-to-words check was no better than chance | NEW |  | open | 2027-01-06 |
-| i661 | 2026-12-30 | retro 1727922fcb0f (gotcha) | art-director | Several reviewed changes ready at once: join them on one branch and ship once | NEW |  | open | 2027-01-06 |
+| i661 | 2026-12-30 | retro 1727922fcb0f (gotcha) | art-director | Several reviewed changes ready at once: join them on one branch and ship once | NEW | seen +1, near i683 | open | 2027-01-06 |
 | i678 | 2026-12-30 | retro e5b250724c0d (gotcha) | render-engineer | A reused test result must be tied to the identical tree and to main's own copy of the reuse code | NEW |  | open | 2027-01-06 |
+| i683 | 2026-12-30 | retro 50245a87e45d (gotcha) | render-engineer | Two finished changes can break each other only once joined: review the join, not only the parts | NEW | near i661 | open | 2027-01-06 |
