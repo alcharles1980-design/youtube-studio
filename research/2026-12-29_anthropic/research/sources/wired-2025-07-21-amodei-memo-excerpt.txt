@@ -4,3 +4,4 @@ READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
 
 EXCERPT (only the lines the ledger rests on):
 Weighing the pros and cons, Amodei acknowledged in his note that accepting money from Middle East leaders would likely enrich “dictators.” “This is a real downside and I'm not thrilled about it,” he wrote. “Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.”
+The message comes as AI companies race to secure the massive amounts of capital required to train and develop frontier AI models. In January, OpenAI announced a $500 billion data center project called Stargate with financial backing from MGX, a state-owned Emirati investment firm. Four months later, the company announced it was planning to build a data center in Abu Dhabi, as part of a push to help foreign governments “build sovereign AI capability in coordination with the US.”

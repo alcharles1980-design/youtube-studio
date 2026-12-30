@@ -228,7 +228,7 @@ claims:
   quote: if it costs too much to stay on the frontier, then we shouldn't do it
   retrieved: '2026-12-29'
   saved: research/sources/dwarkesh-2023-08-08-amodei-excerpt.txt
-  note: He set this out as the FIRST of several choices, not as his plan; the second was to "just find a way" and accept the trade-offs. Say so, or it misleads.
+  note: 'He set this out as the FIRST of several choices, not as his plan; the second was to "just find a way" and accept the trade-offs. Say so, or it misleads. He leaned away from stopping: see the two rows on this answer in section 11.'
 - id: c17
   fact: The second choice he gave.
   says: []
@@ -1792,7 +1792,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: closed 2026-04-30
-  note: Dario and Daniela Amodei were among the sellers; how many shares each sold is not given. The money came from buyers, not the company.
+  note: 'Dario and Daniela Amodei were among the sellers; how many shares each sold is not given. The money came from buyers, not the company. NOT THE FIRST TIME: in June 2025 the company itself bought shares and both sold (section 11). Never write that the founders "took their cash once".'
 - id: c119
   fact: 'Dario Amodei''s pay for 2025: 17,958,298 dollars, mostly shares and options.'
   says: []
@@ -3241,3 +3241,499 @@ claims:
   kind: own
   calc: c81 - c85
   stale_after: '2027-01-20'
+# ---------------------------------------------------------------- 11. Added 30 Dec 2026 after the fresh read of the outline (ids continue, none moved)
+- id: c226
+  fact: 'June 2025: the company itself bought back shares for 156.7 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 156716898
+  unit: USD
+  as_of: '2025-06-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 293
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: An aggregate of 27,942,000 shares of our Class A common stock were tendered in total pursuant to the tender offer for an aggregate purchase price of $156,716,898
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: closed 2025-06-30
+  note: All sellers together. The company's money, unlike April 2026 (buyers' money) and the listing (buyers' money).
+- id: c227
+  fact: Dario and Daniela Amodei both sold to the company in June 2025.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-06-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 293
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Dario Amodei and Daniela Amodei, who are both executive officers and members of our board of directors, sold shares of our Class A common stock in the tender offer. An aggregate of 27,942,000
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: closed 2025-06-30
+  note: 'How many shares each sold is NOT given. So there are three sales on record: June 2025, April 2026, November 2026.'
+- id: c228
+  fact: 'The company paid them above fair value: 1,153,087 dollars more to each.'
+  says: []
+  used_in:
+  - outline
+  value: 1153087
+  unit: USD
+  as_of: '2025-06-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 280
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: $1,153,087, representing the spread between the aggregate purchase price and the fair market value of shares repurchased from Dr. Amodei in our June 2025 tender offer
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: closed 2025-06-30
+  note: Counted in their 2025 pay, inside "other". The same sum is given for Ms. Amodei. It is the EXTRA, not what they were paid in all.
+- id: c229
+  fact: Dario and Daniela Amodei are brother and sister.
+  says: []
+  used_in:
+  - outline
+  as_of: '2021-05-28'
+  source: Anthropic, "Anthropic raises $124 million to build more reliable, general AI systems", 28 May 2021
+  url: https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems
+  kind: primary
+  quote: The company is led by siblings Dario Amodei (CEO) and Daniela Amodei (President).
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2021-05-28-series-a-excerpt.txt
+- id: c230
+  fact: 'Cost of serving customers, nine months of 2026: 4.812 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 4812000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-41
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Cost of revenue (1) | $ 26 | $ 752 | $ 2,773 | $ 1,796 | $ 4,812
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+- id: c231
+  fact: 'Research and building models, nine months of 2026: 19.240 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 19240000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-41
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Research and development (2) | 422 | 2,275 | 6,338 | 3,594 | 19,240
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: Includes staff and software, not only computers.
+- id: c232
+  fact: Nearly all the cost of serving customers is computers.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-41
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Substantially all of cost of revenue consists of compute and infrastructure costs associated with customer-serving workloads.
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+- id: c233
+  fact: Research cost is mainly computers for building models, research and its own use, plus staff.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-41
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Research and development expenses primarily consist of compute and infrastructure costs associated with model development, research, and internal usage workloads, personnel-related costs
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+- id: c234
+  fact: Computers for free users are counted under selling costs.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-41
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: compute and infrastructure costs associated with providing free access to the Company’s intelligence service
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: So they are in neither of the two lines above. Amount NOT given.
+- id: c235
+  fact: 'Money raised from investors, nine months of 2026: 110.735 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 110735000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 177
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Financing activities | 2,320 | 7,248 | 19,960 | 18,508 | 110,735
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+- id: c236
+  fact: 'Money put into investments and equipment, nine months of 2026: 36.546 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 36546000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 177
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Investing activities | (2) | (22) | (3,077) | (2,007) | (36,546)
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: In 2025 this line was mainly short-term investments such as US government debt, plus equipment. Do not call it "spent".
+- id: c237
+  fact: 'Short-term investments: 36.3 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 36300000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 144
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: $36.3 billion of short-term investments
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+- id: c238
+  fact: 'Who still holds the investors'' money: the company. 131.845 billion dollars in cash and short-term investments at 30 September.'
+  says: []
+  used_in:
+  - outline
+  value: 131845000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 29
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Cash, cash equivalents, and short-term investments | $ 131,845 | $ 131,845 | $ 232,351
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: Some of it came from customers.
+- id: c239
+  fact: After the listing it would have held about 244.6 billion dollars.
+  says: []
+  used_in:
+  - outline
+  value: 244600000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 132
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: would be $244.6 billion
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: The filing's own estimate, as if the listing had happened on 30 September with every extra share sold, which is what happened. After the staff-share tax. Not a December balance.
+- id: c240
+  fact: All earlier investors together had paid the company about 137.3 billion dollars.
+  says: []
+  used_in:
+  - outline
+  value: 137288814817
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 136
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Existing stockholders | 11,950,037,913 | 90.4 | % | $ 137,288,814,817
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: 'not a deal: a total over all earlier share sales'
+  note: For shares bought from the company, before the listing.
+- id: c241
+  fact: The company says its money covers at least the next 12 months.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 170
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: will be sufficient to support working capital, operating and finance lease payments, and capital expenditure requirements for at least the next 12 months
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: The fair reply to the 70.7bn due.
+- id: c242
+  fact: Selling costs fell from 22 to 14 percent of sales between the first and third quarters of 2026.
+  says: []
+  used_in:
+  - outline
+  value: 14
+  unit: percent
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 167
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Sales, marketing, and partnerships expenses as a percentage of revenue decreased from 22% for the three months ended March 31, 2026 to 14% for the three months ended September 30, 2026
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: 'Reason given: less sold through partners, and changed terms. That explains this FALL. No reason is given anywhere for the clouds'' cut being higher than in 2025. "About a third" is a nine-month average.'
+- id: c243
+  fact: 'August 2023: he doubted that stopping was worth much.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-08-08'
+  source: Dwarkesh Podcast, interview with Dario Amodei, 8 Aug 2023, publisher transcript
+  url: https://www.dwarkesh.com/p/dario-amodei
+  kind: primary
+  speaker: Dario Amodei
+  quote: I'm skeptical that the value is all that high
+  retrieved: '2026-12-29'
+  saved: research/sources/dwarkesh-2023-08-08-amodei-excerpt.txt
+  note: 'On choice one: working with less advanced models.'
+- id: c244
+  fact: 'August 2023: he leaned to going on.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-08-08'
+  source: Dwarkesh Podcast, interview with Dario Amodei, 8 Aug 2023, publisher transcript
+  url: https://www.dwarkesh.com/p/dario-amodei
+  kind: primary
+  speaker: Dario Amodei
+  quote: the trade offs are more positive than they appear
+  retrieved: '2026-12-29'
+  saved: research/sources/dwarkesh-2023-08-08-amodei-excerpt.txt
+  note: 'On choice two. His third point: government or joint decisions not to grow so fast "may end up being the right thing to do".'
+- id: c245
+  fact: 'What the quarrel was: he would not allow mass surveillance at home or fully autonomous weapons.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-02-28'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 77
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: our technology should not be used for mass domestic surveillance or fully autonomous weapons
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+- id: c246
+  fact: 'The step: the Pentagon named the company a supply-chain risk.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-02-27'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 77
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: designate us as a “supply-chain risk to national security”
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: Letters followed on 4 March 2026.
+- id: c247
+  fact: '24 February 2026: Amodei met Secretary Hegseth, who gave him three days.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-02-24'
+  source: US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War, No. 26-1049, opinion of 25 Sep 2026 (Katsas; Henderson dissenting)
+  url: https://media.cadc.uscourts.gov/opinions/docs/2026/09/26-1049-2194984.pdf
+  kind: primary
+  quote: On February 24, Amodei met with Secretary Hegseth to discuss the standoff. The Secretary praised Claude’s capabilities but demanded that Anthropic accede to an “all lawful uses” contractual term by February 27.
+  retrieved: '2026-12-30'
+  saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  note: A scene from a court record. Printed opinion page 10.
+- id: c248
+  fact: 'The government''s reason, as the court put it: Claude might not do what the military needed.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-25'
+  source: US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War, No. 26-1049, opinion of 25 Sep 2026 (Katsas; Henderson dissenting)
+  url: https://media.cadc.uscourts.gov/opinions/docs/2026/09/26-1049-2194984.pdf
+  kind: primary
+  quote: leaving the Department uncertain whether Claude would perform as needed and intended
+  retrieved: '2026-12-30'
+  saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  note: The court accepted this 2 to 1. One judge dissented. The California court ruled largely the other way.
+- id: c249
+  fact: 'The appeals court: the ban was about a contract term, not his views.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-25'
+  source: US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War, No. 26-1049, opinion of 25 Sep 2026 (Katsas; Henderson dissenting)
+  url: https://media.cadc.uscourts.gov/opinions/docs/2026/09/26-1049-2194984.pdf
+  kind: primary
+  quote: based on the company’s refusal to assent to a contract term that the Department deemed essential
+  retrieved: '2026-12-30'
+  saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  stale_after: '2027-01-05'
+- id: c250
+  fact: 'The Gulf: Qatar''s state fund bought in, September 2025.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-02'
+  source: Anthropic, Series F announcement, 2 Sep 2025
+  url: https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation
+  kind: primary
+  quote: Qatar Investment Authority
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2025-09-02-series-f-excerpt.txt
+  counterparty: closed 2025-09-02
+  note: FOUND. Named among "significant investors" six weeks after the staff note on Gulf money. Amount not given.
+- id: c251
+  fact: And MGX co-led the February 2026 round, with Qatar in again.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-02-12'
+  source: Anthropic, Series G announcement, 12 Feb 2026
+  url: https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation
+  kind: primary
+  quote: The round was co-led by D. E. Shaw Ventures, Dragoneer, Founders Fund, ICONIQ, and MGX.
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-02-12-series-g-excerpt.txt
+  counterparty: closed 2026-02-12
+  note: 'MGX is named again in the May 2026 round. Amounts not given. The company''s own pages: they do not mention the note.'
+- id: c252
+  fact: MGX is an investment firm owned by the Emirati state.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-07-21'
+  source: 'WIRED (Kylie Robison), "Leaked Memo: Anthropic CEO Says the Company Will Pursue Gulf State Investments After All", 21 Jul 2025'
+  url: https://www.wired.com/story/anthropic-dario-amodei-gulf-state-leaked-memo/
+  kind: secondary
+  quote: MGX, a state-owned Emirati investment firm
+  retrieved: '2026-12-29'
+  saved: research/sources/wired-2025-07-21-amodei-memo-excerpt.txt
+  note: SECONDARY (WIRED).
+- id: c253
+  fact: A former Anthropic safety researcher's sworn statement in the states' case, as NPR reports it.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-19'
+  source: OPB / NPR, "Former employees say OpenAI and Anthropic prioritized winning over safety", 19 Dec 2026
+  url: https://www.opb.org/article/2026/12/19/former-employees-allege-ai-labs-set-safety-aside-to-win/
+  kind: secondary
+  speaker: Mrinank Sharma
+  quote: If a safety commitment can be rewritten days before it takes effect, without reasons and accountability, it does not function as a commitment
+  retrieved: '2026-12-30'
+  saved: research/sources/opb-2026-12-19-former-employees-excerpt.txt
+  stale_after: '2027-01-05'
+  note: 'SECOND-HAND. ALLEGED. The declaration and complaint were NOT opened: a published copy of the complaint refused us twice (429). Not used in an accusing sentence until read. Company''s answer: next row.'
+- id: c254
+  fact: The company's answer to it.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-19'
+  source: OPB / NPR, "Former employees say OpenAI and Anthropic prioritized winning over safety", 19 Dec 2026
+  url: https://www.opb.org/article/2026/12/19/former-employees-allege-ai-labs-set-safety-aside-to-win/
+  kind: secondary
+  speaker: Anthropic spokesperson
+  quote: said “safety is central” to how it builds AI
+  retrieved: '2026-12-30'
+  saved: research/sources/opb-2026-12-19-former-employees-excerpt.txt
+  stale_after: '2027-01-05'
+  note: SECOND-HAND. It also said it disagrees with the lawsuit's claims.
+- id: c255
+  fact: At most about 26 cents of each computer dollar went on serving paying customers.
+  says: []
+  used_in:
+  - outline
+  value: 25.6
+  unit: percent (at most)
+  as_of: '2026-09-30'
+  kind: own
+  calc: c230 / c71 * 100
+  stale_after: '2027-01-20'
+  note: 'ASSUMES the whole cost of serving customers was computers ("substantially all" was): so the true share is a little lower. The filing prints no such split.'
+- id: c256
+  fact: 'So at least about 74 cents went elsewhere: mostly building models, research and its own use.'
+  says: []
+  used_in:
+  - outline
+  value: 74.4
+  unit: percent (at least)
+  as_of: '2026-09-30'
+  kind: own
+  calc: 100 - c230 / c71 * 100
+  stale_after: '2027-01-20'
+  note: 'Includes computers for free users (c234), amount not given: do NOT say all of it was research.'
+- id: c257
+  fact: 'Last quarter''s sales times four: about 67.8 billion dollars a year.'
+  says: []
+  used_in:
+  - outline
+  value: 67824000000
+  unit: USD a year
+  as_of: '2026-09-30'
+  kind: own
+  calc: c48 * 4
+  stale_after: '2027-01-20'
+  note: A pace, not a forecast.
+- id: c258
+  fact: 'Due in 12 months, over that pace: about 2.9 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 2876000000
+  unit: USD
+  as_of: '2026-09-30'
+  kind: own
+  calc: c84 - c48 * 4
+  stale_after: '2027-01-20'
+  note: Promised spending against all sales, before staff and everything else. Sales are growing. Set the cash beside it (c239, c241).
+- id: c259
+  fact: The money it would hold after the listing covers about 27 percent of all the promises.
+  says: []
+  used_in:
+  - outline
+  value: 27.2
+  unit: percent
+  as_of: '2026-09-30'
+  kind: own
+  calc: c239 / c81 * 100
+  stale_after: '2027-01-20'
+- id: c260
+  fact: And about three and a half times what is due in 12 months.
+  says: []
+  used_in:
+  - outline
+  value: 3.46
+  unit: times
+  as_of: '2026-09-30'
+  kind: own
+  calc: c239 / c84
+  stale_after: '2027-01-20'
+- id: c261
+  fact: At 30 September it held about 96 dollars for each 100 its investors had ever paid in.
+  says: []
+  used_in:
+  - outline
+  value: 96.0
+  unit: percent
+  as_of: '2026-09-30'
+  kind: own
+  calc: c238 / c240 * 100
+  stale_after: '2027-01-20'
+  note: 'A comparison of two totals, not a trace of the same dollars: customers'' money is mixed in, and money lent on notes not yet turned into shares is outside the 137.3bn.'

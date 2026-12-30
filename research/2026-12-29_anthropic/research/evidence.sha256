@@ -5,8 +5,10 @@ cd53536ca854e182f59305a4dcd803102ded6c298fb03913ddd2a87e2cd34e8b  research/sourc
 4351c748197d64f7a89692ec68ee8e2e8de22b41e8717f2bff42758fe878df32  research/sources/amodei-2024-10-machines-of-loving-grace-excerpt.txt
 dcde47420dcbc0e4a2f90be7575a08da526eed56762a067b914dac3e875a8c09  research/sources/amodei-2026-01-adolescence-of-technology-excerpt.txt
 bcfa8267b377f3fad0dd78c052a3b8e8f94a9e6b9ead819e661204a969590a13  research/sources/amodei-2026-09-we-must-pace-the-frontier-excerpt.txt
-6a35360df385c00872c45b366a8859768220ccc7104ff7afebe0a3bc69bd6686  research/sources/anthropic-2021-05-28-series-a-excerpt.txt
+91bda7eb190b33b728cb0016d3bd62176c4f7a9e862a1c8f4836c50fc1cdeafd  research/sources/anthropic-2021-05-28-series-a-excerpt.txt
 f785d7f8dd829900e878819c674c9c972eee820c67d8f991fc8f0a414081dd5c  research/sources/anthropic-2022-04-29-series-b-excerpt.txt
+d91c65fbe6b8c2a7dcc73069ca79cefa35d4baaca49b045794e5e17117e626c8  research/sources/anthropic-2025-09-02-series-f-excerpt.txt
+e72ce4d076d50c4a153771140273474525c2eb3838a83321b0ec089547d0d27e  research/sources/anthropic-2026-02-12-series-g-excerpt.txt
 516803a08f30b6011114cc2073309e35663087216d559e6806c0c75cb89ad978  research/sources/anthropic-2026-02-26-department-of-war-excerpt.txt
 93a8dceeaf3db9fa44df102cd9aecc0f50e834d095c85125ef8044ee53ccbfe4  research/sources/anthropic-2026-07-10-letter-to-sec-excerpt.txt
 e0c94a8afdae031f5f191cdbd77dcbb0eaf0d7d3cccc3e3e6b1ad80d77903940  research/sources/anthropic-2026-08-10-letter-to-sec-excerpt.txt
@@ -16,6 +18,7 @@ ddd0fee9b5ce777c0bd301f706696dad428847ce3dca13d7ce9352edbadd8b02  research/sourc
 f02ac8b4752c2b584bfbc3b142899d40ae44d796ad2a03ef42b97b24e38cda0a  research/sources/anthropic-2026-11-25-8k-closing.txt
 fa5386eda2bd0e2dc02bfee30bca7ec55ef723044b1a9b632e293776c2b11728  research/sources/bloomberggov-2026-12-16-states-lawsuit-excerpt.txt
 025bc22d372c6cb52d359e25a4c13b57e8df1269f23543511ad37f5dc3937cc6  research/sources/broadcom-2026-10-27-8k.txt
+98cbb45d3c27a3f144437f56baaf1cbc67c7488784858c79cf103bcfc2751763  research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
 c910914bbbd94d4c8c5e7623d359518b1ae3594dbb5cbafafc44488e831e58f4  research/sources/cbs-2026-02-28-amodei-transcript-excerpt.txt
 56b1b95f1e7d784900bac0d02bbd70362fba3932b9ad0335edb94eedb7eb33d0  research/sources/cfr-2025-03-10-amodei-excerpt.txt
 7885ab46d76008fa02f3f6c35abf3fc7f26e1d9949628b2719deeac0b6f6e131  research/sources/dealroom-2026-11-13-amodei-dimon-excerpt.txt
@@ -33,6 +36,7 @@ be7ee4c26c0738f0e678b60c84caebae2140008880b02855b87f5a537e48537d  research/sourc
 3949c54164b26531cdf65fbb93c1c34054203716fb240a48b72265cd0d006206  research/sources/nscale-2026-11-12-s1a-anthropic-excerpt.txt
 5bd9da92aa4e223c949adbfa154b6d36865d3492e073ee74c8f213e478d8c7e7  research/sources/nvidia-2026-12-09-10q.txt
 a7fe6a964ddfdd4bcea1c691807c00e195a5bd8a59a08059cd7bf3b25056f6b0  research/sources/opb-2026-12-16-states-lawsuit-excerpt.txt
+6395817d8120b61c7e5a0b0523e73c60b009e0d60e23298209790cd9863ba0c3  research/sources/opb-2026-12-19-former-employees-excerpt.txt
 b9d41e6ede13024ab49f2177c806b7e3422c2087d059ad184cd3bd79418a5422  research/sources/openai-2020-12-29-organizational-update-excerpt.txt
 0412e9a1ee5a5fa3de1fca8585cd17010d73475d2ff018c4895a0276777f8a11  research/sources/reuters-khaleejtimes-2026-09-30-anthropic-prospectus-excerpt.txt
 e2ea59196ea335fd1c310bfb7deb7a1ea868d50098e3644faaf9773ca2b2f42b  research/sources/roosevelt-2026-12-03-circular-financing-excerpt.txt
@@ -47,4 +51,4 @@ fb6124495066240111724ed2b17a35a3e969e7167c72a3865d1bad4f3b50186e  research/sourc
 685473478376a2bda804c8973cc9d878138ac53105a0f0d5993f305374a6d67f  research/sources/techpolicypress-2026-11-02-scherer-excerpt.txt
 6980f20f4b66e3d4a775cc2d2009f0d87612a94a2fc8a125f88b55fdcc119f3a  research/sources/theblock-2024-06-01-ftx-anthropic-second-sale-excerpt.txt
 d53d17e7888f9584e0267d770da00901ad0feee67a4cf23f73a381d35f7ea47b  research/sources/tnw-2026-new-constructs-excerpt.txt
-4d5a52a0ebe206367a81a382ed65a41c441d488bedecedd42f756a03749b9c9b  research/sources/wired-2025-07-21-amodei-memo-excerpt.txt
+c81281efec67d6b36cc61a3ddafb48a246584007fa6bceb41faba24d51e5de1f  research/sources/wired-2025-07-21-amodei-memo-excerpt.txt

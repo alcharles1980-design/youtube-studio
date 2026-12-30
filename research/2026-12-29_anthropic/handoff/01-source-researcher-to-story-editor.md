@@ -8,3 +8,5 @@
 6. **Suggestion:** NEW. `contract_check` COUNTERPARTY accepts "none files: private" without proof: Nscale looked private and had a public S-1. It should ask for the search used (company_tickers.json).
 
 **Added 30 Dec 2026 (second pass; replaces the counts above):** 225 rows (170 primary, 23 secondary, 32 own), 49 sources. New rows c198 to c225, no id moved. Channel partners: settled by the company's letters to the SEC (c212, c213), except that it never says "only" the clouds. Wording changed: c24, c25 (transcript), c40 ("nor"). Press-only still: c34, c36, c37, c41. Not found: any court ruling since 18 Nov, the results date. Not disclosed: computer cost by supplier.
+
+**Added 30 Dec 2026 (third pass, after the fresh read; replaces the counts above):** 261 rows (196 primary, 26 secondary, 39 own). New rows c226 to c261, no id moved; notes changed on c16 and c118. All nine rows asked for in `outline_read.md` part F are in, except that the former safety researcher's declaration is only second-hand: the published complaint refused us twice (429). The government's reasons come from the appeals court's own opinion.
