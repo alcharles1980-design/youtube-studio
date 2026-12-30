@@ -134,6 +134,34 @@ def test_a_document_needs_a_browser():
         r = subprocess.run([sys.executable, str(SCENE / 'build_page.py'), str(video), str(pathlib.Path(d) / 'work')], capture_output=True, text=True, env=dict(os.environ, PYTHONPATH=str(pathlib.Path(d) / 'no')))
         assert r.returncode != 0 and 'has to be measured in a browser' in r.stderr, r.stdout[-2000:] + r.stderr[-2000:]
 
+def test_push_voice_records_only_a_narration_that_passes():
+    """upload stubbed. Refused: a stale hook_mix.wav beside a new hook.wav, bytes that are no wav, another video's folder, a version not above the recorded one"""
+    with tempfile.TemporaryDirectory() as d:
+        video = made_up(d); d = pathlib.Path(d); v = video / 'voice'; log = d / 'uploaded'
+        (d / 'stub/huggingface_hub').mkdir(parents=True)
+        (d / 'stub/huggingface_hub/__init__.py').write_text(f'class CommitOperationAdd:\n    def __init__(s, **k): s.k = k\nclass HfApi:\n    def create_commit(s, repo, ops, **k):\n        open({str(log)!r}, "a").write(" ".join(o.k["path_in_repo"] for o in ops) + "\\n")\n')
+        (video / 'script.md').write_text('# Tiny\n\nDraft.\n\n## Hook\n\n[pic] Apples cost money.\n\n## Chapter 1: Pears\n\n[pic] Pears cost more.\n\n## Sources\n')
+        for part, p, text in (('hook', 0, 'Apples cost money.'), ('body', 1, 'Pears cost more.')):
+            (v / f'{part}_sentences.json').write_text(json.dumps([dict(p=p, text=text, t0=0, dur=4)]))
+        (v / 'sentences.json').write_text('[]'); (v / 'hook_durs.json').write_text('{"durs": [4]}')
+        def media(folder=f'videos/{video.name}/', files={}): (video / 'media.json').write_text(json.dumps(dict(repo_id='x/y', folder=folder, files=files)))
+        def push(*a): return subprocess.run([sys.executable, str(SCENE / 'push_voice.py'), str(video), *a], capture_output=True, text=True, env=dict(os.environ, PYTHONPATH=str(d / 'stub')))
+        def refused(words, *a):
+            before = (video / 'media.json').read_text(); r = push(*a)
+            assert r.returncode != 0 and words in r.stderr and 'Traceback' not in r.stderr and not log.exists() and (video / 'media.json').read_text() == before, (words, r.returncode, r.stderr[-1500:])
+        good = (v / 'hook_mix.wav').read_bytes()
+        media('videos/2099-01-01-other/'); refused(f'videos/{video.name}/')
+        media(files={'voice/v3/final/body.wav': {}}); refused('not above v3', 'v2'); refused('not above v3', 'v3'); refused('not above v3')
+        media()
+        with wave.open(str(v / 'hook_mix.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(bytes(152000))
+        (v / 'hook.wav').write_bytes(good); refused('FAIL hook: narration 9.50 s')
+        (v / 'hook_mix.wav').write_bytes(b'not a sound'); refused('could not read')
+        (v / 'hook_mix.wav').write_bytes(good); r = push(); assert r.returncode == 0, r.stdout + r.stderr
+        files = json.loads((video / 'media.json').read_text())['files']
+        assert sorted(files) == ['voice/body.wav', 'voice/hook_mix.wav'] and files['voice/body.wav']['size'] == (v / 'body.wav').stat().st_size and log.read_text().count(f'videos/{video.name}/') == 2
+        r = push('v2'); assert r.returncode == 0, r.stdout + r.stderr
+        assert 'voice/v2/final/narration_words.json' in json.loads((video / 'media.json').read_text())['files']
+
 # The page's renderers are plain functions that return HTML: run them in node, the page's few browser objects stubbed.
 HARNESS = r'''
 const fs = require('fs'); const [page, calls] = process.argv.slice(2);
@@ -173,5 +201,5 @@ def test_the_three_renderer_faults():
 
 if __name__ == '__main__':
     test_tiny_video_builds_and_a_missing_setting_is_named(); test_new_video_keeps_a_file_somebody_wrote(); test_the_three_renderer_faults()
-    test_a_document_is_measured(); test_a_document_needs_a_browser()
+    test_a_document_is_measured(); test_a_document_needs_a_browser(); test_push_voice_records_only_a_narration_that_passes()
     print('test_scene_shared: OK')
