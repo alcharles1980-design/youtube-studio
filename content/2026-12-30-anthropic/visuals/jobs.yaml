@@ -48,3 +48,10 @@ jobs:
   est_usd: 0.17
   actual_usd: 0.1842
   note: 24 pictures, job 6b34f6aad7c8c7969f52e1f2, COMPLETED
+- id: anthropic-image-20261230T133649-8f6e7d
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.08
+  actual_usd: 0.0679
+  note: 1 pictures, job 6b350911d7c8c7969f530456, COMPLETED

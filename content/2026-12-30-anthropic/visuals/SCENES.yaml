@@ -2089,9 +2089,9 @@ scenes:
     shot:
       framing: close
       place: inside
-      angle: ground
+      angle: aerial
       kind: photo
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/an_p17_03.jpg
     from_words: If staying in front
     words: If staying in front cost too much, Amodei said,

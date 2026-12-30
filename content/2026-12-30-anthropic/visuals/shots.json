@@ -666,10 +666,10 @@
  "an_p17_02": {
   "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "tape reels"
+  "tone": "cool",
+  "setting": "podcast microphone on a daylight desk"
  },
  "an_p17_03": {
   "framing": "medium",
