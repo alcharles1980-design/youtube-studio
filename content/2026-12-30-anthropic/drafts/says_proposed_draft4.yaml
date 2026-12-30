@@ -1,0 +1,48 @@
+# Proposed "says" for claims.yaml, script draft 4 (30 Dec 2026), from the scriptwriter. NOT applied: the source-researcher applies them
+# (python3 drafts/apply_says.py PROPOSED CLAIMS OUT). Each list REPLACES the row's says. One new row is asked for, c325 (below).
+says:
+  c26: ["Amodei wrote in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\""]
+  c33: ["The week he met Hegseth, Amodei told the American network CBS that the \"impact of this designation is fairly small\""]
+  c36: ["goes back to these compute bets"]
+  c54: ["5 to 7 percent of sales came from customers who were breaking its rules"]
+  c70: ["After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months"]
+  c81: ["It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI", "About half of the 900 billion isn't expected"]
+  c84: ["about 71 billion dollars of them in the 12 months from 30 September 2026"]
+  c108: ["Six days before its shares began trading", "On 19 November 2026", "Anthropic opened to everyone in November 2026"]
+  c115: ["about 26 billion of it from seven of Anthropic's own suppliers and partners"]
+  c246: ["The department named Anthropic a supply-chain risk"]
+  c259: ["covers only a bit over a quarter of what's been promised"]
+  c160: ["A California court ruled largely in its favour, and the government has appealed"]
+  c161: ["In Washington, an appeals court ruled 2 to 1 against Anthropic"]
+  c173: ["about a third of each dollar sold through those stores went on fees"]
+  c210: ["The ones that hadn't started yet came to about 50 billion dollars at the end of 2025"]
+  c216: ["most of its computing, up to June 2026, came from two cloud companies", "Up to June 2026, its two main computer suppliers bought too little from it to matter"]
+  c220: ["are essentially passing the same money back and forth"]
+  c222: ["which has asked for the case to be heard again"]
+  c223: ["Anthropic's results for the whole of 2026 are coming too, on a day not yet announced"]
+  c224: ["about half of everything on the receipt"]
+  c238: ["at the end of September 2026, the company had about 132 billion dollars on hand"]
+  c262: ["The military had been using Claude since 2024, through its contractors"]
+  c289: ["In the first nine months of 2026, by our sum, most of its computer bill", "over the first nine months of 2026", "in the first nine months of 2026, roughly double the year before", "In the second quarter of 2026", "The choice became real in 2026. Sales were climbing every quarter"]
+  c290: ["The letter doesn't name them"]
+  c310: ["the prospectus names him and his sister Daniela as the two who decide where the money goes"]
+  c313: ["the more cash we have on hand, the more buffer we have"]
+  c314: ["Jamie Dimon, the head of JPMorgan, asked Amodei why now"]
+  c319: ["Anthropic signed lease after lease, mostly for computing"]
+  c320: ["Anthropic says what it has promised each of them, not what it has paid"]
+  c321: ["a share it expects to shrink as it catches them"]
+  c324: ["about nine times as much"]
+new_rows:
+- id: c325
+  fact: '19 November 2026, at the Nasdaq opening bell: what the day did for the company, in his words.'
+  used_in: [script]
+  says: ["Today puts the company in a stronger financial position."]
+  as_of: '2026-11-19'
+  source: TechCrunch (Sarah Perez), "At Nasdaq opening bell, Anthropic CEO recommits to pacing AI development", 19 Nov 2026, printing the full text of the speech
+  url: https://techcrunch.com/2026/11/19/at-nasdaq-opening-bell-anthropic-ceo-recommits-to-pacing-AI-development
+  kind: secondary
+  speaker: Dario Amodei
+  quote: Today puts the company in a stronger financial position, and in doing so, only strengthens our resolve to do the right thing.
+  retrieved: '2026-12-30'
+  saved: research/sources/techcrunch-2026-11-19-nasdaq-speech-full-text-excerpt.txt
+  note: SECOND-HAND, the speech as TechCrunch printed it. TO BE CHECKED BY EAR on Nasdaq's recording (FgAtTAgBT2Q) before the voice, with c40.
