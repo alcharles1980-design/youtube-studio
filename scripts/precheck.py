@@ -58,7 +58,7 @@ def last_result(folder, kind):
 
 
 def describe(s):
-    if not s: return 'no precheck of this version on record'
+    if not s: return 'none on record for this version'
     return f"{s['stage']} {s['result']}, {s['fails']} FAIL of {s['total']} checks at {s['head'][:8]} ({s['when']})"
 
 

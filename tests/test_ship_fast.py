@@ -96,6 +96,13 @@ with tempfile.TemporaryDirectory() as td:
         check(f'a {d}/ change runs the page tests and reports the failure', r.returncode == 1 and 'tests/test_lessons_inbox.py' in r.stderr and 'lesson 999' in r.stderr, r.stdout[-300:] + r.stderr[-400:])
         g('rm', '-q', f'{d}/p.md'); g('commit', '-qm', 'back')
 
+# skip_review1: a change to learning/PROBLEMS.md alone runs the test that reads it
+with tempfile.TemporaryDirectory() as td:
+    td = pathlib.Path(td); work, g = setup(td); (work / 'tests').mkdir()
+    (work / 'tests/test_problem_register.py').write_text("import sys; print('row P999 is broken'); sys.exit(1)\n"); (work / 'learning/retros/t.jsonl').write_text('{"task": "x", "outcome": "success"}\n')
+    (work / 'learning/PROBLEMS.md').write_text('| P999 |\n'); g('add', '-A'); g('commit', '-qm', 'register row'); r = ship(work, td / 'ran')
+    check('a change of learning/PROBLEMS.md alone runs its test', r.returncode == 1 and 'row P999 is broken' in r.stderr, r.stdout[-300:] + r.stderr[-400:])
+
 # INBOX i442: --help prints the help and ships nothing (the script stops there, before any step runs)
 with tempfile.TemporaryDirectory() as td:
     td = pathlib.Path(td); work, g = setup(td); marker = td / 'ran'; before = g('ls-remote', 'origin').stdout

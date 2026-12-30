@@ -315,7 +315,7 @@ def log_launch(kind, k, folder, draft, rnd, report, pre=''):
     (Deleting commits by rewriting history is deliberate and out of scope: see pipeline/qa/README.md.)"""
     f = ROOT / 'evals/gate_log.csv'; before = f.read_text() if f.exists() else ''
     rec = dict(video=folder.name, section=k['label'], log_agent=k['log_agent'], kind=kind, draft=draft, agent=k['agent'])
-    append_gate_row(rec, rnd, '', 'LAUNCHED', 0, '', f'launched {kind} review round {rnd} of draft {draft} (counted as a round whether or not it is saved)' + (f'; precheck: {pre[:400]}' if pre else ''), report)
+    append_gate_row(rec, rnd, '', 'LAUNCHED', 0, '', f'launched {kind} review round {rnd} of draft {draft} (counted as a round whether or not it is saved)' + (f'; precheck: {pre}' if pre else ''), report)
     add = versions.git('add', 'evals/gate_log.csv', cwd=ROOT)
     msg = f'review launch: {kind} round {rnd} for {folder.name}\n\nCo-Authored-By: Claude <noreply@anthropic.com>'
     # The tool's own commit carries the repo's standard name for tool commits, so it works on a machine with no git name set
@@ -326,15 +326,10 @@ def log_launch(kind, k, folder, draft, rnd, report, pre=''):
         die('the launch record could not be committed, so nothing is launched: ' + (cm.stderr or cm.stdout).strip()[:200])
 
 
-# (P118, 30 Dec 2026) a skip reason that claims the precheck went well is compared with the real result
-PASS_CLAIM = re.compile(r'\b(?:0|zero|no)[\s-]+fail\w*|\bfail\w*\s*[:=]\s*0\b|\bpass(?:ed|es|ing)?\b|\bclean(?:ly)?\b|\bgreen\b', re.I)
-NOT_PASSED = re.compile(r"(?:\b(?:not|never|no|without|cannot)\b|n't)\s+(?:yet\s+)?(?:pass(?:ed|es|ing)?|clean(?:ly)?|green)\b", re.I)      # "did not pass" claims nothing
-
-
 def precheck_gate(kind, folder, args):
     """(20 Dec 2026, PILOT_LESSONS 118) a review is not launched until scripts/precheck.py has a PASS for the video as committed now: the automatic checks are run first, so a fresh reviewer's
-    round is never spent on what a script finds in two minutes. --skip-precheck "<reason, 15+ characters>" goes ahead; the reason is printed and written into the gate_log row and the launch record,
-    beside the real result of the last precheck of this version; a reason that claims a pass when that result is not a PASS is refused (P118).
+    round is never spent on what a script finds in two minutes. --skip-precheck "<reason, 15+ characters>" goes ahead; What is printed and written into the gate_log row
+    and the launch record is the REAL last precheck result of this version first, then the reason as written, marked "Reason given" (P118). The words of a reason are never judged.
     -> the text recorded in the launch record."""
     if os.environ.get('YS_TEST_NO_PRECHECK'): return 'skipped (test environment)'
     import precheck
@@ -344,10 +339,8 @@ def precheck_gate(kind, folder, args):
     if skip is None: die(why + '\nOr, to go ahead without it: --skip-precheck "<reason, 15+ characters>" (logged in the launch record and gate_log.csv).')
     if len(skip.strip()) < 15 or skip.strip().startswith('-'): die('--skip-precheck needs a reason in words, 15+ characters')
     last = precheck.last_result(folder, kind); truth = precheck.describe(last)
-    claim = PASS_CLAIM.search(NOT_PASSED.sub('', skip))
-    if claim and not (last and last['result'] == 'PASS'):
-        die(f'--skip-precheck refused: the reason says "{claim.group(0)}", but the last precheck of this exact version says: {truth}. Run python3 scripts/precheck.py content/{folder.name} --stage {precheck.KIND_STAGE[kind]} and wait for its result, or give a reason that states it truly.')
-    return f'SKIPPED by --skip-precheck (last precheck: {truth}): {skip.strip()}'
+    head = 'last precheck' if last and last['result'] == 'PASS' else 'LAST PRECHECK IS NOT A PASS'
+    return f'SKIPPED by --skip-precheck ({head}: {truth}). Reason given: {skip.strip()}'
 
 
 def clean_frozen(kind, frozen):
