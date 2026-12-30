@@ -31,7 +31,7 @@ The table of cases: `tests/test_agents_merge_lease.py`.
 A wake inside the chat's own session uses that chat's id. Any other job takes `agents.py lead <its-own-name>` first; exit 3 means someone else leads, so it only reports. It runs `done <name>` at the end. A lead stops a second orchestrator and other named actors' ships; with no agents live it blocks nobody's ordinary commit or ship.
 
 ## Shipping
-- Before asking for a review, the builder runs the cloud suite on the pushed commit (`docs/SHIPPING.md`, "At a push, and before a review").
+- Before asking for a review, the builder runs `python3 scripts/ready_for_review.py` (it ends "READY FOR REVIEW ...") and the cloud suite on the pushed commit (`docs/SHIPPING.md`, "At a push, and before a review").
 - A fresh reviewer (not the builder, not started by the builder) writes a report that names the commit and has the exact line `Verdict: PASS`, with nothing else on it. A report that also says FIX FIRST anywhere, or `REAL findings:` above 0, is refused. Record it: `AGENT_ID=<your id> python3 scripts/agents.py reviewed BRANCH REPORT COMMIT`.
 - `ship.sh` refuses when code changed after that commit. Record pages and main merged in do not count; DECISIONS, APPROVALS, schema files and video status pages do. A commit made while it is checking stops it before the push. `--no-review-check "why, in words"` goes into the log and the pull request.
 - One ship lock for all worktrees. A ship cut off with its pull request open keeps its turn 90 minutes: `bash scripts/ship.sh --resume`.

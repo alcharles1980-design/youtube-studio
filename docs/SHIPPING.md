@@ -21,6 +21,9 @@ Albert, 25 Dec 2026 14:29 ET: "I go with your recommendation" (`memory/DECISIONS
 - No test runs because of a push for: a branch with no change request; a head commit marked `[skip ci]`; a change request that conflicts with main.
 - Everything is still tested before a merge: GitHub's required check `test`.
 - **Before asking for a review, bring main in:** `bash scripts/merge_main.sh` (30 Dec 2026).
+- **Then the quick checks:** commit, push, `python3 scripts/ready_for_review.py` (`--checks-changed "why"` when the branch changes the checks). It runs
+  `ship.sh --preflight-fast` on the pushed commit, without asking for the retro, and ends "READY FOR REVIEW <branch> <commit>": that line goes into
+  the review request (30 Dec 2026). `after_pass.sh` notes a review made without it, and goes on.
 - **Before asking for a review, run the cloud suite on the pushed commit:** `python3 pipeline/cloud_checks.py suite --commit <pushed sha>`. A hand-off carries its PASS line.
 
 ## Merging main into a branch (28 Dec 2026)

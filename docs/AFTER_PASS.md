@@ -34,6 +34,9 @@ ship do the same); no older commit is changed.
 This command does not ask whether the tests passed (29 Dec 2026: the proof it wanted, one Hugging Face suite file, is no longer written by
 anything, so it would have refused every review). `ship.sh` merges only when GitHub's run of the exact commit is green.
 
+It notes (in its output and in the commit that saves the review) whether `python3 scripts/ready_for_review.py` had said READY of the reviewed
+commit. A no stops nothing: the review stands.
+
 ## Who can run it
 `agents.py reviewed` decides who may record a review, and a builder may not record its own.
 - **The builder** runs it in its own work copy: everything is done except the recording. It exits 3 and prints the exact

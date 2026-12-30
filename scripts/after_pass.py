@@ -212,7 +212,16 @@ def commit(files, message, sha):
     must(['git', '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', msg, '--', *files], 'git commit (its hooks included)')
 
 
-def step_save(report, area, sha, dest, change):
+def ready_line(rev):
+    """Were the quick checks clean on the reviewed commit BEFORE the review? (30 Dec 2026, INBOX i647) A note only: whatever goes wrong here stops nothing."""
+    try:
+        import ready_for_review
+        if ready_for_review.was_ready(rev, ROOT): return 'Quick checks before the review: yes'
+    except Exception: pass
+    return 'Quick checks before the review: NOT on record'
+
+
+def step_save(report, area, sha, dest, change, ready=''):
     import fix_rounds
     rel = str(dest.relative_to(ROOT))
     log = ROOT / LOG
@@ -225,7 +234,7 @@ def step_save(report, area, sha, dest, change):
         if dest.is_file() and dest.read_bytes() != report.read_bytes(): dest.unlink()      # our own half-written copy
         cmd = [sys.executable, 'scripts/review.py', 'save', 'code', str(report), '--area', area] + (['--change', change] if change else [])
         print(must(cmd, 'review.py save code').rstrip())
-    commit([f for f in dirty() if f in (rel, LOG)], f'{area}: review PASS saved and logged', sha)
+    commit([f for f in dirty() if f in (rel, LOG)], f'{area}: review PASS saved and logged' + (f'\n\n{ready}' if ready else ''), sha)
 
 
 def step_record(branch, saved, rev, sha):
@@ -391,7 +400,9 @@ def main(argv):
         print(f'dry run: every check passed ({branch}, reviewed {rev[:8]}, area {area}). A real run saves the review, {who}, files the retro, runs {len(gens)} generators, pushes and queues. Nothing was written.')
         return 0
     print(f'after_pass: {branch}, reviewed {rev[:8]}, area {area}: checks passed')
-    step_save(report, area, sha, dest, a.change if takes_change else '')
+    ready = ready_line(rev)
+    if ready.endswith('NOT on record'): print(f'  note: {ready} for {rev[:8]}. This review stands; next time run  python3 scripts/ready_for_review.py  before asking for one')
+    step_save(report, area, sha, dest, a.change if takes_change else '', ready)
     if can_record: step_record(branch, dest, rev, sha)
     step_retro(branch, a, sha, gens, resumed)
     return finish(branch, '' if can_record else main_chat_command(a, dest, rev), dest, rev, sha)
