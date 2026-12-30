@@ -2,9 +2,10 @@ import asyncio, subprocess, sys
 FPS=30
 async def main(stills=None):
     from playwright.async_api import async_playwright      # here, not at the top: a locked-out run refuses without needing a browser
+    import pagefonts      # from ../engine, on the path below
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1920,'height':1080})
-        await pg.goto('file:///home/claude/render30/hook.html'); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(1500)
+        await pg.goto('file:///home/claude/render30/hook.html'); await pagefonts.load_async(pg, 'hook.html'); await pg.wait_for_timeout(1500)
         total=await pg.evaluate('TOTAL')
         if stills:
             for t in stills:

@@ -140,6 +140,16 @@ def test_a_second_run_changes_nothing(b):
     assert b.g('rev-parse', 'HEAD') == head and (b.common() / 'agents/reviews.json').read_text() == record
 
 
+def test_a_marked_head_gets_one_plain_commit_on_top(b):
+    ready(b, b.run())
+    b.g('commit', '-q', '--allow-empty', '-m', 'cost row [CI Skip]'); b.g('push', '-q', 'origin', 'feat/x'); old = b.g('rev-parse', 'HEAD')
+    r = b.run(); assert r.returncode == 0, r.stdout + r.stderr
+    head = b.g('rev-parse', 'HEAD')
+    assert b.g('rev-parse', 'HEAD~1') == old and '[CI' not in b.g('log', '-1', '--format=%B') and b.g('diff', old, head) == '', b.g('log', '-3', '--format=%B')
+    assert b.g('ls-remote', 'origin', 'refs/heads/feat/x').split()[0] == head and b.queue()[-1] == f'READY TO SHIP feat/x {head}', b.queue()
+    ready_again = b.run(); assert ready_again.returncode == 0 and b.g('rev-parse', 'HEAD') == head, ready_again.stdout + ready_again.stderr
+
+
 def test_dry_run_writes_nothing(b):
     before = b.state()
     r = b.run(None, '--dry-run')

@@ -4,11 +4,12 @@ A frame may be reused only when every input that makes it is byte-identical. Bef
 visuals/backgrounds and named every other picture by NAME only: an archive picture read as 'missing', a depth layer, a face, the logo, noise.png, a font
 or shoot.py could change and nothing re-filmed. The key of a paragraph now covers:
   - KEY_VERSION and the page template without its data (page_tmpl.html code, as before);
-  - the paragraph's own entry and beats and the previous paragraph's (times in frames relative to the start; chunks.py builds that part);
+  - what the page draws in the paragraph's frames (times in frames relative to the start; chunks.py builds that part, P113);
+  - files the page's code or styles name;
   - the BYTES of every picture file the page loads for paragraphs i-1 and i, read from the built page's own bg/ folder (the upscaled jpg and the
     _mid / _near depth layers; archive pictures too): `beat_images()` mirrors page_tmpl.html's own loading;
   - the FACE and LOGO data (they sit inside the data block that the template hash cuts out);
-  - noise.png, the bundled font files, shoot.py (encode settings, preload code) and the engine's render_env.json;
+  - noise.png, the bundled font files, shoot.py and pagefonts.py (encode settings, preload code, font loading) and the engine's render_env.json;
   - draft mode.
 A named picture that is not there raises FileNotFoundError: nothing hashes as 'missing'. The memo is keyed by (path, size, mtime_ns), never by path alone, and holds no file written in the last 2 s."""
 import hashlib, json, os, pathlib, re, sys, time
@@ -18,6 +19,7 @@ ROOT = HERE.parents[2]
 _MEMO = {}
 FILE_EXT = r'(?:jpe?g|webp|png|svg|gif|avif|mp4|webm|woff2?|ttf|otf)'      # every file type a page can load from bg/ (review 8 row B: the NVIDIA wordmark is an svg)
 RAW_IMG = re.compile(r'bg/([\w\-]+(?:\.[\w\-]+)*?\.' + FILE_EXT + r')\b')      # a superset of build.py's r'bg/(\w+)\.jpg'
+DATA_URI = re.compile(r'data:[\w/+.\-]+;base64,[A-Za-z0-9+/=]+')      # a picture held inside the page: its base64 may spell 'bg/' by chance and names no file
 
 
 def file_hash(p):
@@ -58,11 +60,13 @@ def picture_dir(page, bgdir=None):
     return d if d.is_dir() else pathlib.Path(bgdir) if bgdir else d
 
 
-def pictures(page, bgdir, beats, paras, i):
-    """-> [(name, hash)] for paragraphs i-1 and i, read from the built page's bg/ (else bgdir)."""
-    d = picture_dir(page, bgdir); names = set(beat_images(beats, paras, i)) | (set(beat_images(beats, paras, i - 1)) if i else set())
+def pictures(page, bgdir, beats, paras, i, names=None, blobs=None):
+    """-> [(name, hash)] for paragraphs i-1 and i (or the `names` the caller found drawn, with `blobs`, the JSON of the drawn objects), read from the built page's bg/ (else bgdir)."""
+    d = picture_dir(page, bgdir)
+    if names is None: names = set(beat_images(beats, paras, i)) | (set(beat_images(beats, paras, i - 1)) if i else set())
     out = []
-    if builds_paths_in_js(beats, paras, i, names): out += [('bg-folder/' + n, h) for n, h in folder_hashes(d)]      # review 9 K: a path built in JS cannot be parsed: key the whole folder (re-filming is cheap, a stale frame is not)
+    built = builds_paths_in_js(beats, paras, i, names) if blobs is None else any(map(unnamed_bg, blobs))
+    if built: out += [('bg-folder/' + n, h) for n, h in folder_hashes(d)]      # review 9 K: a path built in JS cannot be parsed: key the whole folder (re-filming is cheap, a stale frame is not)
     for n in sorted(names):
         f = d / n
         if not f.exists() and bgdir and (pathlib.Path(bgdir) / n).exists(): f = pathlib.Path(bgdir) / n
@@ -71,12 +75,16 @@ def pictures(page, bgdir, beats, paras, i):
     return out
 
 
+def unnamed_bg(blob):
+    """True when the text loads something from bg/ that no file name in it accounts for (inline data: pictures left out)."""
+    blob = DATA_URI.sub('', blob); return blob.count('bg/') > len(RAW_IMG.findall(blob))
+
+
 def builds_paths_in_js(beats, paras, i, names):
     """True when paragraph i-1 or i may load a picture the parse did not name: a 'bg/' in its beats that no parsed name accounts for (a template literal `bg/${x}.jpg`, 'bg/'+x),
     (`names`, the parsed names, is not used)."""
     for j in ([i - 1] if i else []) + [i]:
-        blob = json.dumps([b for b in beats if b.get('para') == j])
-        if blob.count('bg/') > len(RAW_IMG.findall(blob)): return True
+        if unnamed_bg(json.dumps([b for b in beats if b.get('para') == j])): return True
     return False
 
 
@@ -181,7 +189,10 @@ def globals_fingerprint(page):
     page = pathlib.Path(page); g = {}
     noise = page.parent / 'noise.png'; g['noise'] = file_hash(noise) if noise.exists() else ''
     fd = fonts_dir(page); g['fonts'] = sorted((f.name, file_hash(f)) for f in fd.glob('*') if f.is_file()) if fd.is_dir() else []
-    g['shoot'] = file_hash(HERE / 'shoot.py')
+    g['shoot'] = file_hash(HERE / 'shoot.py'); g['pagefonts'] = file_hash(HERE / 'pagefonts.py')
+    # a file the page's own code or styles name (the data block left out): by content, not by name (P113)
+    code = re.sub(r'const BEATS=.*?window\.TOTAL=[\d.]+;', '', page.read_text(), flags=re.S); bg = picture_dir(page)
+    g['code_files'] = [(n, file_hash(bg / n) if (bg / n).is_file() else 'absent') for n in sorted(set(RAW_IMG.findall(code)))]
     env = HERE / 'render_env.json'; g['env'] = file_hash(env) if env.exists() else ''
     g['face_logo'] = data_parts(page.read_text()); g['render_env'] = env_actual(); g['encoder'] = encoder_key()
     return g
@@ -206,7 +217,7 @@ def work_inputs(work):
 
 def inputs_digest(work, draft='', py=None):
     """-> hex digest of work_inputs, shoot.py, render_env.json, the actual playwright / Chromium of the python that films (py), the ffmpeg version and draft mode."""
-    g = dict(inputs=work_inputs(work), shoot=file_hash(HERE / 'shoot.py'), env=file_hash(HERE / 'render_env.json') if (HERE / 'render_env.json').exists() else '',
+    g = dict(inputs=work_inputs(work), shoot=file_hash(HERE / 'shoot.py'), pagefonts=file_hash(HERE / 'pagefonts.py'), env=file_hash(HERE / 'render_env.json') if (HERE / 'render_env.json').exists() else '',
              render_env=env_actual(py), encoder=encoder_key(), draft=draft)
     return hashlib.sha256(json.dumps(g, sort_keys=True).encode()).hexdigest()
 

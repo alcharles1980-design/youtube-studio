@@ -84,6 +84,7 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   A rewrite that fixes one finding can bring back an old flaw (N16): re-read SCRIPT_FLAWS' Wrong examples, and add the
   wrong wording of every new flaw to `pipeline/qa/known_wrong.tsv`. Reviewers can be wrong: re-check the source before
   changing a fact. After edits, rebuild voice/lines.json and check the on-screen words (spec.py, hook_page.py).
+- **Where the listen-back runs (30 Dec 2026):** the main chat runs `python3 pipeline/cloud_checks.py listen content/<folder>` on the pushed commit, never this machine (a local run holds the heavy lock the film needs); `listen_check.py` below means its reports in `audits/`.
 - **Voice it punchy but flowing (rule R13, from 13 Dec 2026).** Chatterbox at exaggeration 0.65, cfg 0.35, four takes
   of every line; `pipeline/voice/pick_takes.py` picks the takes together (Whisper accuracy incl. numbers, small pitch
   jumps between lines, statements ending falling); hook gaps by meaning (`voice/hook_gaps.json`: ~0.18 s when the

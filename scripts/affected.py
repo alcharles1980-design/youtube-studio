@@ -32,7 +32,9 @@ FIRST_SECONDS = 20
 UNKNOWN = 5      # seconds counted for a test file nobody has measured, when judging whether one job can hold them all
 # what name search cannot see: (changed path pattern, the tests that run it, is that enough to call the file mapped?)
 HAND = (
-    (r'\.github/workflows/', ('test_ci_shards.py', 'test_ci_timeouts.py', 'test_machinery_workflows.py', 'test_cloud_checks.py', 'test_ci_image.py'), True),
+    # the cards and pages that test_agents_cards reads (it lists .claude/agents)
+    (r'\.claude/agents/|\.claude/skills/capital-unwrapped-brand/|channel/(PRODUCTION_PROCESS|ENGINE|FIRST_CUT)\.md$|pipeline/(voice|qa)/README\.md$', ('test_agents_cards.py',), False),
+    (r'\.github/workflows/', ('test_ci_shards.py', 'test_ci_timeouts.py', 'test_machinery_workflows.py', 'test_cloud_checks.py', 'test_ci_image.py', 'test_ci_reuse.py'), True),
     (r'\.githooks/|\.claude/hooks/', ('test_machinery_ship.py', 'test_machinery_install.py', 'test_machinery_secrets.py', 'test_push_secrets.py',
                                 'test_push_fast.py', 'test_ship_fast.py'), True),
     # a shell script of scripts/ that no test names is still unknown: these run a few of them, not any

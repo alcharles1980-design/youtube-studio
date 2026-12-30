@@ -9,7 +9,7 @@ import argparse, fcntl, fnmatch, json, os, pathlib, re, shlex, signal, subproces
 ROOT = pathlib.Path(__file__).resolve().parent.parent      # the work copy that is worked on; --work-copy changes it
 CALLER = ROOT      # the folder agents.py is asked from: who may record a review depends on it
 sys.dont_write_bytecode = True
-NEEDS = ('agents.py', 'review.py', 'fix_rounds.py', 'retro.py', 'learn.py', 'evals.py', 'handoff_check.py', 'fingerprint.sh', 'ship.sh')
+NEEDS = ('agents.py', 'review.py', 'fix_rounds.py', 'retro.py', 'learn.py', 'evals.py', 'handoff_check.py', 'fingerprint.sh', 'ship.sh', 'stall.py')
 SLOT = os.environ.get('AFTER_PASS_SLOT', '/home/claude/slot.sh')      # the shared local queue; absent or empty = run plainly
 ASK = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '120'))            # seconds origin may take to say where a branch is
 PUSH = int(os.environ.get('AFTER_PASS_NET_TIMEOUT', '2700'))          # a push runs the repo's pre-push hook (static checks, one to two minutes)
@@ -150,7 +150,7 @@ def check_main_lines():
     git('fetch', '-q', 'origin', 'main', timeout=ASK)
     code = 'import sys; sys.path.insert(0, "tests"); import test_append_only as t; p = t.check(); print(" | ".join(p)); sys.exit(1 if p else 0)'
     rc, out, err = run([sys.executable, '-c', code], 'the append-only check (tests/test_append_only.py)')
-    if rc == 1 and out.strip(): raise Stop('the push would be refused; merge main into this branch first (git merge origin/main), then run again: ' + out.strip()[:400])
+    if rc == 1 and out.strip(): raise Stop('the push would be refused; merge main into this branch first (bash scripts/merge_main.sh), then run again: ' + out.strip()[:400])
     if rc: raise Stop('the append-only check could not run: ' + (err or out).strip()[-300:], 2)
 
 
@@ -278,7 +278,17 @@ def step_retro(branch, a, sha, gens, resumed):
     mark('check', sha)      # from here a changed record page (say a fixed session note) is committed, never put back
 
 
-def finish(branch, left, report, rev):
+def marked():
+    """True when the head commit carries the mark that makes GitHub start no run (one list: scripts/stall.py, the same words as ship.sh's)."""
+    import stall
+    return bool(re.search(stall.SKIP_CI.pattern, git('log', '-1', '--format=%B'), re.I))      # any case, as ship.sh reads it
+
+
+def finish(branch, left, report, rev, sha):
+    if marked():      # P116: a ship refuses such a head. One plain commit ON TOP; nothing older is touched
+        must(['git', '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '--allow-empty', '-m',
+              f'run the checks\n\nAfter-pass: {sha[:12]}\nCo-Authored-By: Claude <noreply@anthropic.com>'], 'git commit of the plain commit (its hooks included)')
+        print('  the head commit carried the skip-tests mark: added one plain commit')
     out = run(queued(sys.executable, 'scripts/handoff_check.py', '--before-push'), 'handoff_check.py')
     if out[0]: raise Stop('the hand-off check failed; nothing was pushed: ' + ' | '.join(l.strip() for l in (out[1] + out[2]).splitlines() if 'FAIL' in l or 'Error' in l)[:900])
     check_agents(report, branch, rev, False)      # again, now that learn.py and the generators have written: ship asks the same question
@@ -371,7 +381,7 @@ def main(argv):
     rev = reviewed_commit(report, a.commit)
     can_record = check_agents(report, branch, rev, not recorded(branch, rev, sha))
     saved = not files and dest.is_file() and any(r['event'] == 'review' and r['sha'] == sha for r in fix_rounds.rows())
-    if not (saved and retro_done(branch, a)):      # something will be committed and pushed here
+    if marked() or not (saved and retro_done(branch, a)):      # something will be committed and pushed here
         check_main_lines()
         must([sys.executable, 'scripts/agents.py', 'hook-commit'], 'the commit check (agents.py hook-commit): you cannot commit in this work copy (let its builder run this first, or take the lead)')
     gens = generators()
@@ -384,7 +394,7 @@ def main(argv):
     step_save(report, area, sha, dest, a.change if takes_change else '')
     if can_record: step_record(branch, dest, rev, sha)
     step_retro(branch, a, sha, gens, resumed)
-    return finish(branch, '' if can_record else main_chat_command(a, dest, rev), dest, rev)
+    return finish(branch, '' if can_record else main_chat_command(a, dest, rev), dest, rev, sha)
 
 
 if __name__ == '__main__':

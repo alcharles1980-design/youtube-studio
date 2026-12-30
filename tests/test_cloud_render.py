@@ -36,7 +36,7 @@ def make_page(n_paras=4):
     names = {f'p{i}.jpg' for i in range(n_paras)} | {'deep.jpg', 'deep_far.jpg', 'deep_mid.webp', 'deep_near.webp'}
     for n in names: (w / 'bg' / n).write_bytes(b'x' + n.encode())
     (w / 'noise.png').write_bytes(b'n')
-    (w / 'page.html').write_text('x const BEATS=%s, PARAS=%s, FACE={}, LOGO=""; window.TOTAL=%s; z' % (json.dumps(beats), json.dumps(paras), float(n_paras)))
+    (w / 'page.html').write_text('x const BEATS=%s, PARAS=%s, FACE={}, LOGO=""; window.TOTAL=%s; z function scene(pi,t){}' % (json.dumps(beats), json.dumps(paras), float(n_paras)))
     v = w / 'content/2026-12-21-fixture'; v.mkdir(parents=True); return w, v
 
 def mp4(path, frames):

@@ -71,6 +71,8 @@ where it was (step 14, Phase 5). No step number changes.
 
 (Dated line, 24 Dec 2026 ET, ops/topic-yes: for a video with his topic message on record, his yes on the opening is that message, recorded by `approve.py record-topic` after the opening's checks and fresh review; he is sent the opening for information and body work does not wait for a reply. See `channel/ENGINE.md` section 4.)
 
+(Added 30 Dec 2026, P117: the pictures pack and the listen-back named in the steps below run in the cloud, on the pushed commit, and the main chat runs them: `python3 pipeline/cloud_checks.py pictures content/<folder>`, `python3 pipeline/cloud_checks.py listen content/<folder>`. An agent does not run them on this machine: a local run holds the heavy lock the film needs.)
+
 Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
 Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening test: `scripts/pre_albert.py --opening` already refuses an opening until a viewer test of the current script has passed (added 14 Dec 2026, setup review). Step 7c is listed under Phase 3 below only because it was added there; its place in time is before step 8 (hook only).
 
@@ -94,10 +96,17 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 (Added 29 Dec 2026, scene films, after the voice is joined: `bash scripts/after_voice.sh content/<folder>` runs the free gates, then the cloud listen and pictures jobs together, and ends with one table and the next command.)
 
 (Added 29 Dec 2026, step 8b for the first order, changed 30 Dec: order only after the scene plan places each picture under its words. `python3 pipeline/imagery/gpu_images.py plan content/<folder>` gives advice before any money; on a new video `run ... --sample 16` first, look, then `run`. One version a picture by default; `--versions 2|3` for the hard ones, then `pipeline/imagery/picks.py sheet|confirm`. Charts and number cards come from ledger rows, named in `content/<folder>/visuals/SCENES.yaml` (`pipeline/render/graphics/graphics.py`). The pack's SCENES line also names a setting used twice anywhere in the film, as advice: `docs/PICTURE_FIT.md`.)
+(Added 30 Dec 2026) A scene film copies no builder code from an earlier video: `python3 pipeline/render/scene/new_video.py content/<folder> ...` makes the start and `build_page.py content/<folder> WORK/<name>` builds the pages from plan and voice; all commands in order: last entry of `pipeline/render/engine/README.md`.
 
 (Added 20 Dec 2026: step 8b, before row 10.)
 PL150 -> step 8b: GPU image batch, archive pull, depth/motion pass, before the pack (unique_images)
 Detail: art-director batch-generates images on Hugging Face (models from `channel/models_allowed.yaml`, jobs logged in `sessions/costs.csv` and `content/<folder>/visuals/jobs.yaml`); source-researcher pulls archive candidates (`scripts/archive_fetch.py`, a stub) into `content/<folder>/visuals/sources.yaml`; schemas in `channel/SOURCES_YAML.md`.
+
+### Before the voice: the two early reads (scene films; added 30 Dec 2026; advice, no gate)
+After the script passes and before the voice is made, when a mended card still costs no film time:
+1. **Card read** (as soon as `content/<folder>/visuals/SCENES.yaml` is joined): `python3 pipeline/qa/card_sweep.py content/<folder> --all`, then a fresh fact-checker with `pipeline/qa/early_card_read_prompt.md`.
+2. **Early look** (once the pictures exist): `python3 pipeline/qa/early_look.py content/<folder> WORK/early_look`, then a fresh agent with `pipeline/qa/early_look_prompt.md`.
+On the Anthropic video (30 Dec) the card read found 39 real faults and the early look 22; the sweep alone found 6 of them, so the readers are the step.
 
 ## Phase 4. Voice and opening (gates 8-9)
 | # | Step | Who | Do | Output | Done when |

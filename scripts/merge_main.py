@@ -4,9 +4,10 @@
 git fetches origin/main and merges it (never committing by itself), then: every line file BOTH sides changed gets main's lines first, then the
 branch's (git's own union puts the branch's first, which the append-only check refuses); a generated page both sides changed takes main's copy (this
 branch's own session page stays its own; STATE.md's hand text is merged under main's Now block). Then one ordinary `git commit`, so every hook runs.
-A conflict in anything else, a line the branch removed or rewrote in a line file main also changed, a refusing hook or a stop signal: `git merge
+Then the generated pages are rebuilt (ship.sh --prepare), and if this branch was
+already reviewed it says whether a new look is needed: run it BEFORE the review. A conflict in anything else, a line the branch removed or rewrote in a line file main also changed, a refusing hook or a stop signal: `git merge
 --abort`, and the folder is then LOOKED at: if it is not as it was, it says so (NOT UNDONE) with the commands that put it back. A signal never
-kills a running git (it would leave index.lock): the child is waited for, then the merge is undone. After a SIGKILL the next run says so. The generated pages are rebuilt by the next ship (or: bash scripts/ship.sh --prepare)."""
+kills a running git (it would leave index.lock): the child is waited for, then the merge is undone. After a SIGKILL the next run says so."""
 import fnmatch, json, os, pathlib, shlex, signal, subprocess, sys, tempfile, time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -146,6 +147,28 @@ def interrupted(mark):
     mark.unlink()
 
 
+def rebuild():
+    """The generated pages, by ship.sh's own prepare step (one list of generators). -> '' or why they were not rebuilt."""
+    if not os.path.isfile('scripts/ship.sh'): return ''
+    try: r = subprocess.run(['bash', 'scripts/ship.sh', '--prepare'], capture_output=True, text=True, errors='replace', timeout=600)
+    except (OSError, subprocess.TimeoutExpired) as e: return str(e)[:600]
+    if r.returncode: return (r.stdout + r.stderr).strip()[-900:]
+    print(r.stdout.strip())
+    return ''
+
+
+def new_look(branch, base, head0):
+    """Says whether a review of this branch still holds after the merge. agents.py's own question; nothing is recorded or changed."""
+    try:
+        if agents.read_json(agents.reviews_path(), {}).get(branch):
+            why = agents.review_problem(branch)
+            print(f'merge_main: !!! A NEW LOOK IS NEEDED !!! {why}' if why else 'merge_main: the recorded review still covers the code: no new look needed')
+        elif names('diff', '--name-only', '--no-renames', '--diff-filter=A', base, head0, '--', 'docs/reviews'):
+            print('merge_main: !!! A NEW LOOK WILL BE NEEDED if main changed anything the review saved on this branch judged: it is saved but not recorded '
+                  '(bring main in BEFORE the review)')
+    except (agents.Refused, Stop, OSError) as e: print(f'merge_main: !!! whether the review still holds could NOT be checked, so ask for a new look: {e}')
+
+
 def merge():
     os.chdir(git('rev-parse', '--show-toplevel'))
     branch = git('branch', '--show-current')
@@ -164,8 +187,8 @@ def merge():
     if run('merge-base', '--is-ancestor', main, 'HEAD').returncode == 0: return print(f'merge_main: {branch} already holds origin/main: nothing to merge')
     bases = git('merge-base', '--all', 'HEAD', main).split()
     if len(bases) != 1: raise Stop(f'{branch} and origin/main have {len(bases)} merge bases: merge by hand, main\'s rows before yours in every log')
-    before = sorted(untracked())
-    mark.write_text(json.dumps(dict(head=git('rev-parse', 'HEAD'), untracked=before)))
+    before, head0 = sorted(untracked()), git('rev-parse', 'HEAD')
+    mark.write_text(json.dumps(dict(head=head0, untracked=before)))
     done, why, bad = False, '', ''
     try:
         r = run('merge', '-q', '--no-commit', '--no-ff', main)
@@ -185,7 +208,10 @@ def merge():
             if not why: print(bad, file=sys.stderr)      # an error nobody expected goes on up, after this
     if not done: raise Stop(why + '\n' + (bad or 'The merge was undone: nothing is changed.'))
     mark.unlink(missing_ok=True)
-    print(f'merge_main: done, {git("rev-parse", "--short", "HEAD")}. Next: bash scripts/ship.sh --prepare  (rebuilds the generated pages)')
+    print(f'merge_main: done, main is merged ({git("rev-parse", "--short", "HEAD")})')
+    why = rebuild()
+    new_look(branch, bases[0], head0)
+    if why: raise Stop(f'main IS merged and committed, but the generated pages were NOT rebuilt. Fix this, then run  bash scripts/ship.sh --prepare :\n{why}')
 
 
 if __name__ == '__main__':
