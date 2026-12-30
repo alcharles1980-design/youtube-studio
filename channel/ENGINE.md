@@ -1,5 +1,7 @@
 # The production engine: how agents run the channel when Albert says "run the engine"
 
+**First, the cloud (added 30 Dec 2026, P117):** the main chat runs `python3 pipeline/cloud_checks.py pictures content/<folder>` (and `python3 pipeline/cloud_checks.py listen content/<folder>` for the sound) on the pushed commit; no agent runs the pack or the listen-back on this machine (a local run holds the heavy lock the film needs). This holds wherever this page names the pack.
+
 Albert, 13 Dec 2026 (system review): one structure, start to end, that an AI agent or several can work through to make
 in-demand, high-quality videos, automating as much as possible, and keep running when told to. This page is that
 structure. It **changes no gate and no rule**: the steps are `channel/PRODUCTION_PROCESS.md`, the bar is

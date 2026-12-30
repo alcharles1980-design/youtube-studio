@@ -10,7 +10,7 @@ No fixed paths: everything comes from the video folder (see `content/_template/R
 | `build.py` | body page from `visuals/spec.py` + `voice/sentences.json` (one beat per sentence, a second change inside sentences over 4.6 s) |
 | `page_tmpl.html` | the scene library: backgrounds with camera moves, cards, stamps, headline strip, quotes, name cards, Analyst faces, bars, pies, timeline, float chart, chapter band, end card |
 | `shoot.py` | films any page that defines `render(t)` and `TOTAL` at 30 fps (`--part i n` to split, `--stills` for checks) |
-| `chunks.py` | partial re-render (`--chunks`): the body filmed one paragraph at a time; a paragraph whose entry, beats (times relative to its start), the paragraph before it, its backgrounds and the page template are unchanged is reused from `WORK/chunks/` |
+| `chunks.py` | partial re-render (`--chunks`): the body filmed one paragraph at a time; a paragraph is reused from `WORK/chunks/` when everything its frames draw is unchanged (times relative to its start), the files they load and the page's code. What goes into the key: "Partial re-render" below |
 | `paths.py` | repo-relative paths; upscales backgrounds to 2112 px and makes the paper-grain texture |
 
 Each video keeps its own hook as `visuals/hook_page.py` (hand-made scenes), filmed by the same `shoot.py`.
@@ -28,6 +28,17 @@ filmed fresh, joined, give the same 28,452 frames as the full render (PSNR 44.7 
 same). The cut seeks half a frame early (at exactly a/30 s the cut started one frame late). The paper grain moves with the
 video clock, so a reused paragraph's grain differs from a fresh one's: not visible. Any change to `page_tmpl.html` re-films
 everything.
+
+**What a part's key holds (30 Dec 2026, P113; `chunks.chunk_plan`).** Scene pages (`page2.html`): every picture and element
+drawn in the part's frames, the picture before its first one while the transition runs (framing, shift, screen text, start),
+the start of the picture after each (it sets the camera's speed) and each picture's number mod 4 (`paint()` takes the zoom
+and drift direction from it, so ONE ADDED OR REMOVED PICTURE RE-FILMS EVERY LATER PART). `page_tmpl.html` pages: the part's
+own entry and beats, and of the paragraph before: its length and its last documentary picture's framing (the whole scene at a
+chapter start). Both: the bytes of the pictures and of files the page code names, noise, fonts, `shoot.py`, Playwright,
+Chromium, encoder, draft mode. A scene page is read this way only while its draw rule (from `const ALLI=` to `</script>`)
+is one listed in `chunks.SCENE_DRAW`; after editing that section, teach `scene_drawn()` anything new it reads and add the
+hash (`tests/test_chunks_key.py` says so). Any other page is keyed whole: every change re-films all of it. The first render
+after this change films every part once (new key version).
 
 **Scene kinds that draw words or numbers take them from the spec (13 Dec 2026)**; `build.py` stops and lists any missing field.
 A later step of the same kind may leave them out (carried forward). Fields:
