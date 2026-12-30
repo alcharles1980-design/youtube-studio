@@ -267,10 +267,10 @@ def main(a):
                 if r['state'] != 'open' or r['stage'] in paidjob.TERMINAL: results.append(collect(video, r, 'image', model, 0))      # finished while nobody waited: take it before deciding what is missing
                 else: out_now.append(r); print(f"adopted: run {r['tag']} is already out with {len(r['items'])} pictures (job {r['job_id']}, {r['stage']})")
         covered = {i for r in paidjob.records('image', video.name) if r['state'] == 'open' for i in r['items']}      # includes a finished run whose download failed: never sent again
-        items = [it for it in todo(video, rng, versions=versions) if it['id'] not in covered]; cap = run_cap()
+        items = [it for it in todo(video, rng, versions=versions) if it['id'] not in covered]
         hard = {version_of(it['id'])[0] for it in items if version_of(it['id'])[1]}
-        if hard and '--jobs' not in a and '--timeout' not in a: n, timeout = split(len(items), flavor, cap)
-        n = max(1, min(n, len(items)))
+        if hard and '--jobs' not in a and '--timeout' not in a: n, timeout = split(len(items), flavor, run_cap())
+        cap = run_cap(); n = max(1, min(n, len(items)))
         worst = hj.worst_cost(flavor, timeout) * n if items else 0.0; est = round(n * minutes(len(items) / n) * hj.PRICE_PER_MIN[flavor], 2) if items else 0.0
         pictures = len({version_of(it['id'])[0] for it in items})
         print(f'{pictures} pictures ({len(hard)} hard, {versions} versions each): {len(items)} images to make, {n} job(s) on {flavor}: expected about ${est}, worst case ${worst} (timeout {timeout}s each; run limit ${cap:g})')

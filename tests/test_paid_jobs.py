@@ -88,7 +88,7 @@ class Repo:
         self.engine(); self.hub = self.d / 'hub'; self.hub.mkdir(); fake = self.d / 'fake/huggingface_hub'; fake.mkdir(parents=True); (fake / '__init__.py').write_text(FAKE)
         v = self.v = r / 'content' / NAME; (v / 'voice').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(parents=True); (v / 'visuals/archive').mkdir()
         (v / 'status.md').write_text(STATUS); (v / 'voice/lines.json').write_text(json.dumps([dict(p=i, s=0, sec='Hook', say=f'Line {i}.') for i in range(3)]))
-        (v / 'visuals/image_notes.yaml').write_text('images:\n  p1a: {p: 1, note: "a crane"}\n  p1b: {p: 1, note: "a barge"}\n'); (v / 'visuals/archive/old.jpg').write_bytes(b'x')
+        (v / 'visuals/image_notes.yaml').write_text('images:\n  p1a: {p: 1, note: "a lighthouse"}\n  p1b: {p: 1, note: "a barge"}\n'); (v / 'visuals/archive/old.jpg').write_bytes(b'x')
 
     def engine(self, **kw):
         d = dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, paid_jobs='on'); d.update(kw)
@@ -426,7 +426,7 @@ def test_a_closed_record_without_its_actual_can_be_booked():
         expect(len([x for x in R.rows() if 'ACTUAL' in x['what']]) == 1 and abs(R.spent() - 0.42) < 0.011, f'{how} did not book a closed record with no ACTUAL: {R.rows()} {out[-300:]}')
 
 
-NEW_NOTE = 'images:\n  p1a: {p: 1, note: "a NEW crane"}\n  p1b: {p: 1, note: "a barge"}\n'
+NEW_NOTE = 'images:\n  p1a: {p: 1, note: "a NEW lighthouse"}\n  p1b: {p: 1, note: "a barge"}\n'
 
 
 def test_pictures_made_elsewhere_are_taken_only_while_their_note_is_unchanged():
@@ -440,7 +440,7 @@ def test_pictures_made_elsewhere_are_taken_only_while_their_note_is_unchanged():
             rc, out = run()
             expect(len(R.jobs()) == 2, f'{state} {again}: the revised picture was not made anew ({len(R.jobs())} jobs): {out[-500:]}')
             spec = json.loads(R.uploads()['jobs/%s/in/%s.json' % ((R.jobs()[-1]['labels']['ys_run'],) * 2)])
-            expect('p1a' in [s['id'] for s in spec['images']] and 'NEW' in [s for s in spec['images'] if s['id'] == 'p1a'][0]['prompt'], f'{state}: job 2 was not asked for the new crane: {spec}')
+            expect('p1a' in [s['id'] for s in spec['images']] and 'NEW' in [s for s in spec['images'] if s['id'] == 'p1a'][0]['prompt'], f'{state}: job 2 was not asked for the new lighthouse: {spec}')
             if not again and state == 'fetched in A': expect([s['id'] for s in spec['images']] == ['p1a'], f'the unchanged picture was paid for again: {[s["id"] for s in spec["images"]]}')
 
 
