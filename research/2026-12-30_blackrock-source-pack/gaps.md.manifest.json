@@ -1,0 +1,16 @@
+{
+  "output": "research/2026-12-30_blackrock-source-pack/gaps.md",
+  "sha256": "70dcae784f544e7ba4694f675e689603a6f29ecf66115b9d4a2e9509c4bfa3ab",
+  "created_utc": "2026-12-30T21:14:30+00:00",
+  "commit": "eb295d50",
+  "branch": "research/next-video",
+  "dirty": true,
+  "command": "scripts/manifest.py research/2026-12-30_blackrock-source-pack/gaps.md --model claude-opus-5-6 --notes web reading only, 59 public web calls, no paid tools; sources in sources.csv",
+  "feeds": [],
+  "rows_fetched": {},
+  "params": {},
+  "experiment": "",
+  "cost_per_share_round_trip": 0.005,
+  "produced_by": "claude-opus-5-6",
+  "notes": "web reading only, 59 public web calls, no paid tools; sources in sources.csv"
+}
