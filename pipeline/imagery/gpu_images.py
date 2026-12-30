@@ -6,9 +6,11 @@
         run again after a crash, or while a job is still running (exit 3): it adopts the jobs that are out and never sends their pictures twice.
   python3 pipeline/imagery/gpu_images.py fetch content/<folder> TAG[,TAG...]                    (when a run was interrupted)
 
-VERSIONS (29 Dec 2026): a HARD picture (people, hands, machines, crowds: HARD_WORDS; the art-director overrides with `hard: true|false` and `hard_why: "..."` on the note) is
-ordered 3 times with different seeds into visuals/versions/<id>__vN.jpg, never into backgrounds/: pipeline/imagery/picks.py makes the sheets and places the confirmed one.
-`--versions 1` turns it off. An id in visuals/picks.yaml is never ordered again. With hard pictures and no --jobs/--timeout the split is chosen here (split()).
+VERSIONS (29 Dec 2026; the default is ONE since 30 Dec: of 737 SpaceX v5/v6 images not used, about 60 were re-made for a visible fault). `--versions 2` or `3` orders that many seeds of each
+HARD picture (people, hands, machines, crowds: HARD_WORDS; the art-director overrides with `hard: true|false` and `hard_why: "..."` on the note) into visuals/versions/<id>__vN.jpg,
+never into backgrounds/: pipeline/imagery/picks.py makes the sheets and places the confirmed one. An id in visuals/picks.yaml is never ordered again.
+BEFORE THE MONEY (30 Dec 2026; advice, never a block): pictures no scene of visuals/SCENES.yaml shows under spoken words are named, and a video with no picture yet is told to
+order `--sample 16` first (the real command, spread over the plan) and look. With no --jobs/--timeout the split is chosen here (split()).
 Input: visuals/image_notes.yaml: `images: {id: {p: paragraph, note: "what the picture shows", w, h, kind?}}` = the script's picture notes, one per unique picture.
 The prompt of each is the HOUSE STYLE (the same words as visuals/background_prompts.py STYLE: storybook editorial illustration, ink outlines, flat warm watercolour, no lettering) + the note.
 From v5 a video sets its own (style_of): visuals/imagery.json "version": "v5" with "style" (and "portrait_style" for notes marked portrait: true); `people: true` on a note allows people in it.
@@ -70,7 +72,8 @@ def prompt(it, own=None):
 def seed(i): return int(hashlib.md5(i.encode()).hexdigest()[:6], 16)
 
 
-VERSIONS = 3      # of a hard picture
+VERSIONS = 3      # the most of a hard picture
+DEFAULT_VERSIONS = 1
 HARD_WORDS = re.compile(r'\b(people|person|man|men|woman|women|child|children|family|worker|engineer|technician|crew|team|founder|staff|astronaut|pilot|driver|investor|customer|crowd|audience|queue|'
                         r'hand|finger|face|portrait|machine|machinery|engine|robot|crane|excavator|vehicle|car|truck|van|tractor|turbine|gears?|assembly line|production line)s?\b', re.I)
 NOT_THERE = re.compile(r'\b(no|without) (any )?(people|persons?|hands?|crowds?|faces?|machines?|vehicles?|cars?)\b', re.I)      # "no people" is not a picture of people
@@ -115,12 +118,29 @@ def split(n, flavor, cap):
 def minutes(k): return 1.7 + 0.1 * k      # one job of k pictures with depth: fitted to the 64 a100-large jobs of SpaceX (1,547 pictures, visuals/jobs.yaml, 29 Dec 2026)
 
 
+def advice(video, items):
+    """-> lines said before the money is spent; none blocks. Both come from where SpaceX v5/v6's unused images went: plans rebuilt before a picture was ever shown under its
+    words, and a fault of the prompt itself (every prompt named rockets) that a first look at a few would have caught."""
+    if not items: return []
+    video = pathlib.Path(video); out = []; f = video / 'visuals/SCENES.yaml'
+    ids = sorted({version_of(it['id'])[0] for it in items})
+    if not f.exists(): out.append(f'ADVICE plan: no visuals/SCENES.yaml yet, so none of these {len(ids)} pictures has been placed under its spoken words. Write the scene plan first, then order.')
+    else:
+        placed = {re.sub(r'__v\d+$', '', x) for x in re.findall(r'visuals/(?:backgrounds|versions)/([A-Za-z0-9_.-]+?)\.(?:jpg|png)', f.read_text())}
+        lone = [i for i in ids if i not in placed]
+        if lone: out.append(f'ADVICE plan: {len(lone)} of {len(ids)} pictures are in no scene of visuals/SCENES.yaml ({", ".join(lone[:6])}{" ..." if len(lone) > 6 else ""}): place each under its words, or drop its note, before ordering.')
+    notes = (ip.load_yaml(video / 'visuals/image_notes.yaml') or {}).get('images', {})
+    if len(ids) > 16 and not picks(video) and not any(file_of(video, x).exists() for i in notes for x in [i, *(f'{i}__v{k}' for k in range(1, VERSIONS + 1))]):
+        out.append('ADVICE first order: no picture of this video exists yet. Order `run content/<folder> --sample 16` first, look at all of them, then run without --sample for the rest.')
+    return out
+
+
 def paras(a):
     s = a.split('-') if a else None
     return (int(s[0]), int(s[-1])) if s else (0, 10 ** 6)
 
 
-def todo(video, rng, made=False, versions=VERSIONS):
+def todo(video, rng, made=False, versions=DEFAULT_VERSIONS):
     """the pictures to order: one entry per image, a hard picture `versions` of them (made=True: every entry that could ever have been asked, whether or not its file is there)"""
     d = ip.load_yaml(pathlib.Path(video) / 'visuals/image_notes.yaml') or {}
     own = style_of(video); picked = picks(video); out = []
@@ -248,7 +268,7 @@ def main(a):
     if len(a) < 2 or a[0] not in ('plan', 'run', 'fetch'): sys.exit(__doc__)
     flag = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     video = pathlib.Path(a[1]).resolve(); rng = paras(flag('--paras')); n = int(flag('--jobs', 2)); flavor = flag('--flavor', 'a100-large'); timeout = int(flag('--timeout', 1200))
-    versions = int(flag('--versions', VERSIONS))
+    versions = int(flag('--versions', DEFAULT_VERSIONS))
     if not 1 <= versions <= VERSIONS: sys.exit(f'REFUSED: --versions is 1 to {VERSIONS}. Nothing was launched.')
     model = 'Z-Image-Turbo'
     if a[0] == 'fetch':
@@ -270,12 +290,18 @@ def main(a):
         covered = {i for r in paidjob.records('image', video.name) if r['state'] == 'open' for i in r['items']}      # includes a finished run whose download failed: never sent again
         out_already = {version_of(i)[0] for i in covered}      # a run that holds any version of a picture, or the picture itself, holds the picture
         items = [it for it in todo(video, rng, versions=versions) if version_of(it['id'])[0] not in out_already]
+        said = advice(video, items)
+        if '--sample' in a and items:
+            k = int(flag('--sample', 16))
+            if k < 1: sys.exit('REFUSED: --sample takes a number of images, 1 or more. Nothing was launched.')
+            items = items[::max(1, -(-len(items) // k))]
         hard = {version_of(it['id'])[0] for it in items if version_of(it['id'])[1]}
-        if hard and '--jobs' not in a and '--timeout' not in a: n, timeout = split(len(items), flavor, run_cap())
+        if items and '--jobs' not in a and '--timeout' not in a: n, timeout = split(len(items), flavor, run_cap())
         cap = run_cap(); n = max(1, min(n, len(items)))
         worst = hj.worst_cost(flavor, timeout) * n if items else 0.0; est = round(n * minutes(len(items) / n) * hj.PRICE_PER_MIN[flavor], 2) if items else 0.0
         pictures = len({version_of(it['id'])[0] for it in items})
-        print(f'{pictures} pictures ({len(hard)} hard, {versions} versions each): {len(items)} images to make, {n} job(s) on {flavor}: expected about ${est}, worst case ${worst} (timeout {timeout}s each; run limit ${cap:g})')
+        for line in said: print(line)
+        print(f'{pictures} pictures ({len(hard)} hard{f", {versions} versions each" if versions > 1 else ", one version each"}): {len(items)} images to make, {n} job(s) on {flavor}: expected about ${est}, worst case ${worst} (timeout {timeout}s each; run limit ${cap:g})')
         if a[0] == 'plan':
             notes = (ip.load_yaml(video / 'visuals/image_notes.yaml') or {}).get('images', {})
             for i in sorted(hard): print(f'  hard: {i} ({hard_of(i, notes[i])[1]})')

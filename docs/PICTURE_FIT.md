@@ -29,3 +29,24 @@ No detector was tried: fewer than ten pictures are recorded as rejected for a be
 ## Which pictures are hard
 The rule (`gpu_images.hard_of`) marks 44% of the v6 pictures. They were NOT dropped more often than the rest (hard 58 dropped to 88 used; other 67 to 113), so the history does not show
 that hard pictures fail more. Three versions of them is a choice to have something to pick from, not a measured fix.
+
+## Why SpaceX v5/v6 pictures were not used (30 Dec 2026)
+
+938 pictures were made (28 to 29 Dec), about 201 of them are in the v6 film, 737 are not. Sources: `visuals/jobs.yaml`, the git history of `image_notes.yaml` and `SCENES.yaml`, the two
+round scripts and set-aside files of the art-director, the two pictures reviews, Albert's notes. A count by cause is partly reconstructed; the last column says how sure.
+
+| Cause | Images | Will it repeat? | How sure |
+|---|---|---|---|
+| Every prompt named rockets, so rockets were drawn into unrelated scenes (fixed, PROBLEMS P82) | about 178 | that fault no; another prompt fault can | high: 118 of 129 looked at |
+| Plan rebuilt before the picture was ever placed in a scene (his notes on pace and text) | about 200 | only if pictures are ordered before the plan | medium-high |
+| Extra candidates and re-rolls not chosen | about 161 | yes, by choice | low to medium |
+| Wrong subject for the words (reviews, filler metaphors) | about 65 | yes | medium |
+| Removed after a review round: same setting, wrong subject, or a graphic took its place | about 41 | partly | medium-low |
+| Re-made for another visible fault | about 52 | yes | medium |
+| Script, timing or screen-fact changes after ordering | about 22 | yes | medium |
+| Distorted, found later | about 8 | yes | medium |
+| Not accounted for | about 10 | | |
+
+What is built against it (advice, never a block): the plan lines of `gpu_images.py` (pictures no scene places; a first `--sample 16` on a new video). Tried on the plan text and not
+built: "the note shares no word with what is said" catches 60 of 65 wrong-subject pictures and also flags 153 of 201 used ones; "the note asks for a page or screen" catches 10 of 65
+and flags 34 of 201. No cheap text check for wrong subject was found: that stays with the person reading the plan.

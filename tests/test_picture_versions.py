@@ -18,7 +18,7 @@ def repo(notes=NOTES):
 def specs(R): return [s for k, v in sorted(R.uploads().items()) if k.endswith('.json') and '/in/' in k for s in json.loads(v)['images']]
 
 
-def order(R, *a): return R.run('pipeline/imagery/gpu_images.py', 'run', R.v, '--wait', '0', *a)
+def order(R, *a): return R.run('pipeline/imagery/gpu_images.py', 'run', R.v, '--wait', '0', *a, *([] if '--versions' in a else ['--versions', '3']))
 
 
 def test_the_rule_and_the_override_with_a_reason():
@@ -31,7 +31,7 @@ def test_the_rule_and_the_override_with_a_reason():
 
 
 def test_plan_says_count_jobs_and_cost_and_launches_nothing():
-    R = repo(); rc, out = R.run('pipeline/imagery/gpu_images.py', 'plan', R.v)
+    R = repo(); rc, out = R.run('pipeline/imagery/gpu_images.py', 'plan', R.v, '--versions', '3')
     assert rc == 0 and '4 pictures (2 hard, 3 versions each): 8 images to make, 1 job(s)' in out and 'expected about $' in out and 'hard: h1' in out and 'hard: o1' in out and 'hard: o2' not in out, out
     assert not R.jobs() and not R.uploads()
 
@@ -106,6 +106,24 @@ def test_a_scene_that_names_a_candidate_fails():
     pic = dict(file='visuals/versions/h1__v1.jpg', seconds=2.0, credit='ILLUSTRATION', text=dict(words='x', arrives_on='a'))
     fails = scene_check.check_plan([dict(scene='p1', headline='h', t0=0, dur=2.0, spoken='a b', pictures=[pic])], R.v)
     assert any('not picked' in f for f in fails), fails
+
+
+def test_one_version_is_the_default():
+    R = repo(); rc, out = R.run('pipeline/imagery/gpu_images.py', 'run', R.v, '--wait', '0')
+    assert rc == 0 and '4 pictures (0 hard, one version each): 4 images to make' in out and sorted(s['id'] for s in specs(R)) == ['e1', 'h1', 'o1', 'o2'], out
+    assert not list((R.v / 'visuals').glob('versions/*.jpg'))
+
+
+def test_plan_advice_names_pictures_no_scene_places_and_asks_for_a_first_look():
+    many = 'images:\n' + ''.join(f'  b{n:02d}: {{p: 1, note: "a calm sea number {n}"}}\n' for n in range(30))
+    R = repo(many); plan = lambda: R.run('pipeline/imagery/gpu_images.py', 'plan', R.v)
+    rc, out = plan(); assert rc == 0 and 'no visuals/SCENES.yaml yet' in out and 'none of these 30' in out and '--sample 16' in out, out
+    (R.v / 'visuals/SCENES.yaml').write_text(''.join(f'- file: visuals/backgrounds/b{n:02d}.jpg\n' for n in range(29)))
+    rc, out = plan(); assert rc == 0 and '1 of 30 pictures are in no scene' in out and '(b29)' in out, out
+    rc, out = order(R, '--versions', '1', '--sample', '16'); sent = [s['id'] for s in specs(R)]
+    assert rc == 0 and len(sent) == 15 and sent[0] == 'b00' and 'b28' in sent, (out, sent)       # spread over the plan, not the first 16
+    rc, out = plan(); assert 'ADVICE first order' not in out and '15 images to make' in out, out      # looked at: the rest is what is left
+    R = repo(many); rc, out = order(R, '--sample', '0'); assert rc == 1 and 'REFUSED' in out and not R.jobs(), out
 
 
 if __name__ == '__main__':

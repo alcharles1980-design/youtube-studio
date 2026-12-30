@@ -238,7 +238,7 @@ Rules: 374. Left out on purpose: 11. Could not place: 8.
 - Every number is right, dated and sourced; every ... -> CL:[Body]
 - rows 10-11 in one command, python3 pipeline/qa/pictures_pack.py content/<folder> ... -> PP:[Phase 3. Pictures]
 - bash scripts/after_voice.sh content/<folder> runs the free gates, then ... -> PP:[Phase 3. Pictures]
-- python3 pipeline/imagery/gpu_images.py plan|run content/<folder> orders three versions of ... -> PP:[Phase 3. Pictures]
+- order only after the scene plan places each ... -> PP:[Phase 3. Pictures]
 - step 8b, before row 10. -> PP:[Phase 3. Pictures]
 
 ## 7. Voice (gate 8)
