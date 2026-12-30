@@ -41,11 +41,13 @@ def finish(video, work, hook_wav, body_wav, draft=False, py=sys.executable, prog
         '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart'], [master], frames=frames)
     prog('phone copy done; final_check running', 3)
     qa = QA / 'final_check.py'
-    import chunks   # chapter starts in video time, from this render's own pages (the hook comes first)
+    import scene_seams      # chapter starts in video time, from this render's own pages (the hook comes first)
     hook_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', work / 'hook_v.mp4'], capture_output=True, text=True).stdout)
-    json.dump([round(hook_s, 2)] + [round(hook_s + q['t0'], 2) for q in chunks.page_data(work / 'page.html')[1] if q.get('chapter')], open(work / 'chapters.json', 'w'))
+    starts, scene = scene_seams.film_chapters(work / 'page.html', hook_s)
+    json.dump(starts, open(work / 'chapters.json', 'w'))
+    if scene and len(starts) == 1: print('SEAMS: chapter breaks NOT JUDGED: this scene film\'s page shows no chapter opening, so no hold into a chapter can be found (not a pass).')
     step('final_check')
-    rc = subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json']).returncode
+    rc = subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json', *(['--advice-after-first'] if scene else [])]).returncode
     step('number holds')
     rc_holds = subprocess.run([py, QA / 'opening_check.py', work / 'master-1080p.mp4', '--holds-only', '--video-dir', video]).returncode   # P27: declared number holds in the hook
     if rc_holds == 3: print('NUMBER HOLDS NOT RUN on the finished render (heavy lock or disk floor): do not deliver until `opening_check.py --holds-only` has run.')

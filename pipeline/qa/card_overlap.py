@@ -97,6 +97,9 @@ def run(video, quiet=False):
 def main(a):
     pos = [x for x in a if not x.startswith('--')]
     if len(pos) != 1: sys.exit(__doc__)
+    import scene_seams
+    said = scene_seams.not_judged(pos[0], 'CARD-OVERLAP')
+    if said: print(said); sys.exit(3)      # 3 = not checked
     fails, lines = run(pos[0], '--quiet' in a); print('\n'.join(lines)); sys.exit(1 if fails else 0)
 
 if __name__ == '__main__': main(sys.argv[1:])
