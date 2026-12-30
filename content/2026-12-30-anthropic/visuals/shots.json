@@ -1,0 +1,836 @@
+{
+ "shots": {
+  "an_p00_01": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "shop street front"
+  },
+  "an_p00_02": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm",
+   "setting": "coins on the counter"
+  },
+  "an_p00_03": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "shop window at summer's end"
+  },
+  "an_p00_04": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "till drawer"
+  },
+  "an_p00_05": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool",
+   "setting": "bars over dark counter"
+  },
+  "an_p01_01": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "receipt roll at the till"
+  },
+  "an_p01_02": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "chart",
+   "tone": "warm",
+   "setting": "receipt across the shop floor"
+  },
+  "an_p01_03": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "data hall campus, aerial"
+  },
+  "an_p02_01": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "coin slot in the side door"
+  },
+  "an_p02_02": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "three doors inside the shop"
+  },
+  "an_p03_01": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "two sealed envelopes"
+  },
+  "an_p03_02": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "server hall aisle"
+  },
+  "an_p03_03": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool",
+   "setting": "cabinets soft focus"
+  },
+  "an_p03_04": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm",
+   "setting": "portrait on red ground"
+  },
+  "an_p03_05": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "three tokens leaving a box"
+  },
+  "an_p04_01": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "night podcast studio"
+  },
+  "an_p04_02": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "night podcast studio, one microphone"
+  },
+  "an_p04_03": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "vast building site of slabs"
+  },
+  "an_p04_04": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "chip on a bench"
+  },
+  "an_p04_05": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool",
+   "setting": "balance scales"
+  },
+  "an_p04_06": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "night podcast studio, from the door"
+  },
+  "an_p04_07": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "empty chair by the night window"
+  },
+  "an_p05_01": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "half-filled hardware shelves"
+  },
+  "an_p05_02": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "headphones on the table"
+  },
+  "an_p05_03": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "loading yard with trucks"
+  },
+  "an_p06_01": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "shop roof and side alley, high view"
+  },
+  "an_p06_02": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "front door with customers"
+  },
+  "an_p06_03": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "chart",
+   "tone": "warm",
+   "setting": "two bowls of coins"
+  },
+  "an_p06_04": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "side door alley"
+  },
+  "an_p06_05": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "back loading door"
+  },
+  "an_p06_06": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "brass till"
+  },
+  "an_p06_07": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "receipt draped over shelves"
+  },
+  "an_p07_01": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool",
+   "setting": "nearly empty coin jar"
+  },
+  "an_p07_02": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "shop closing for the night"
+  },
+  "an_p07_03": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "library shelves of books"
+  },
+  "an_p07_04": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "open books and a pen"
+  },
+  "an_p07_05": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "author's cottage window"
+  },
+  "an_p07_06": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "lit booth from the corridor"
+  },
+  "an_p07_07": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "sunrise over a city"
+  },
+  "an_p08_01": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm",
+   "setting": "steps up a hillside"
+  },
+  "an_p08_02": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "coins stacked in sunlight"
+  },
+  "an_p08_03": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "rain on the shop street"
+  },
+  "an_p08_04": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "queue round the block"
+  },
+  "an_p08_05": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "rented cooling containers"
+  },
+  "an_p09_01": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "four empty jars"
+  },
+  "an_p09_02": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "shop ledger shelf"
+  },
+  "an_p09_03": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "a single coin"
+  },
+  "an_p09_04": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm",
+   "setting": "four filling jars"
+  },
+  "an_p09_05": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "market stalls"
+  },
+  "an_p09_06": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "staff arriving at a doorway"
+  },
+  "an_p09_07": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "blank paper certificates"
+  },
+  "an_p10_01": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "person asking a phone on a tram"
+  },
+  "an_p10_02": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "data hall roof, night"
+  },
+  "an_p10_03": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "cool",
+   "setting": "cable bundle close"
+  },
+  "an_p10_04": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "research lab benches of hardware"
+  },
+  "an_p10_05": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "engineers at a cabinet"
+  },
+  "an_p10_06": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "library table with laptops"
+  },
+  "an_p10_07": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "empty public square"
+  },
+  "an_p11_01": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "Washington federal avenue (archive)"
+  },
+  "an_p11_02": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "two identical halls"
+  },
+  "an_p11_03": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "key in a cabinet door"
+  },
+  "an_p11_04": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "document",
+   "tone": "cool",
+   "setting": "redacted page"
+  },
+  "an_p12_01": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "cafe counter payment"
+  },
+  "an_p12_02": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "crane over a new hall"
+  },
+  "an_p12_03": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm",
+   "setting": "one small coin on a long counter"
+  },
+  "an_p12_04": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "lit window of a tiny office door at night"
+  },
+  "an_p13_01": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "US Capitol (archive)"
+  },
+  "an_p13_02": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "Senate hearing room"
+  },
+  "an_p13_03": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "senators' bench"
+  },
+  "an_p13_04": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "witness microphone"
+  },
+  "an_p13_05": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "hearing room from the gallery"
+  },
+  "an_p14_01": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "Senate marble corridor"
+  },
+  "an_p14_02": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "newspaper stand"
+  },
+  "an_p14_03": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm",
+   "setting": "two coin stacks"
+  },
+  "an_p14_04": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "nameplate and pen at the witness table"
+  },
+  "an_p14_05": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "hearing room clock and flag"
+  },
+  "an_p14_06": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "tall hearing room window"
+  },
+  "an_p14_07": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "server farm by a river"
+  },
+  "an_p14_08": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "parcel of notes at the side door"
+  },
+  "an_p14_09": {
+   "framing": "close",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "string under the back door"
+  },
+  "an_p15_01": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "illustration",
+   "tone": "warm",
+   "setting": "portrait on green ground"
+  },
+  "an_p15_02": {
+   "framing": "wide",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "office 1 of 2: emptied desk at dusk"
+  },
+  "an_p15_03": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "research notebook"
+  },
+  "an_p15_04": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "San Francisco street, winter morning (archive)"
+  },
+  "an_p15_05": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "seven chairs round a kitchen table"
+  },
+  "an_p15_06": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "open road at sunrise"
+  },
+  "an_p15_07": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "lone climber on a path"
+  },
+  "an_p15_08": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "stacked boards"
+  },
+  "an_p15_09": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "cheque book and coins"
+  },
+  "an_p16_01": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm",
+   "setting": "large blank cheque on the counter"
+  },
+  "an_p16_02": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "Caribbean waterfront"
+  },
+  "an_p16_03": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "gavel in a courtroom"
+  },
+  "an_p16_04": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "New York federal courthouse (archive)"
+  },
+  "an_p16_05": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "abandoned trading desks"
+  },
+  "an_p16_06": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "auction hammer and tag"
+  },
+  "an_p16_07": {
+   "framing": "medium",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "chart",
+   "tone": "warm",
+   "setting": "two jars, one twice as full"
+  },
+  "an_p17_01": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "summer park path"
+  },
+  "an_p17_02": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "tape reels"
+  },
+  "an_p17_03": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "cyclists climbing"
+  },
+  "an_p17_04": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "fork in a road"
+  },
+  "an_p17_05": {
+   "framing": "medium",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "blank signposts at the fork"
+  },
+  "an_p17_06": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "mountain ridge path"
+  },
+  "an_p17_07": {
+   "framing": "close",
+   "place": "inside",
+   "angle": "aerial",
+   "kind": "photo",
+   "tone": "warm",
+   "setting": "row of blank cheques"
+  },
+  "an_p17_08": {
+   "framing": "wide",
+   "place": "outside",
+   "angle": "ground",
+   "kind": "photo",
+   "tone": "cool",
+   "setting": "black cars at night"
+  }
+ }
+}
