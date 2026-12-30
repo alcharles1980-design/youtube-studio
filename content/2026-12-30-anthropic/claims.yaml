@@ -4729,7 +4729,7 @@ claims:
 - id: c320
   fact: Before 2026 nearly all its computing came from three cloud companies.
   says:
-  - Anthropic says what it has promised each of them, not what it has paid
+  - Anthropic says what it has promised the biggest of them, not what it has paid them.
   used_in:
   - script
   as_of: '2025-12-31'
