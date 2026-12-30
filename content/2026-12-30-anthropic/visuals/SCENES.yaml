@@ -6027,7 +6027,7 @@ scenes:
     seconds: 2.96
     text:
       type: label
-      words: Some figures and one sentence are blacked out
+      words: In the letter, some figures and one sentence are blacked out
       arrives_on: we can read
       place: bottom left
       at_about_s: 961.61

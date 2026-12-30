@@ -469,6 +469,8 @@ for j, i in enumerate(use):
     if isfull:
         ge, whole = full_el(s, pic, key, t, end); add.insert(1, ge)
         if has_kick and ge.get('box'): x_, y_, w_, h_ = ge['box']; ge['box'] = [x_, y_ + 36, w_, h_ - 36]      # air under a two-storey headline
+        if ge['k'] == 'gchart' and sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1 and any(len(str(i_[0])) > 32 for i_ in ge['items']):
+            ge['box'] = [*ge['box'][:3], ge['box'][3] - 60]                    # a bar label on two lines stays above the source line
         WHOLE.append((key, ge['k'], round(end - whole, 2), hold(parts(pic)[0])))
     g = None if isfull else GRAPH.get(key)
     if g:
@@ -494,6 +496,8 @@ for j, i in enumerate(use):
         # over a made picture a news outlet's name reads as a photo credit: "Facts: " says what the line is (safety review of v6)
         cited = ('Facts: ' if pic['credit'].startswith(MADE) and not sc['source_line'].startswith('Facts:') else '') + sc['source_line']
         add.append(dict(k='src', t=esc(cited), left=bottom_right, t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
+    if isfull and pic['text'].get('small'):     # a full-frame graphic has no card to hold the plan's small print: it gets its own line, in the free bottom corner
+        add.append(dict(k='src', size=36, t=esc(pic['text']['small']), left=not (sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1 and bottom_right), t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
     said = min(end, VOICE_TOTAL)               # where the speech over this picture stops (the last picture runs on through the tail)
     # a long picture gets a second framing, pushed in on the thing it is about
     if said - t > 5.5 and not isfull and not side:
