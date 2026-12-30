@@ -208,41 +208,21 @@ def plain_bars(im):                      # garbled stamps on the bars: each is f
         out = out * (1 - a) + fit * a
     return np.clip(out, 0, 255).astype(np.uint8)
 
-def one_headphones(im):                  # a second, one-cup headphone beside the whole pair: it goes, with both cables; a flat slope fitted to bare desk, plus its grain, fill the place
-    m = np.zeros(im.shape[:2], np.uint8)
-    cv2.fillPoly(m, [np.array([(1098, 660), (1108, 605), (1150, 572), (1228, 542), (1252, 527), (1345, 518), (1455, 537), (1548, 588), (1598, 645), (1600, 705), (1565, 795),
-                               (1525, 812), (1475, 868), (1395, 902), (1310, 895), (1250, 878), (1205, 845), (1190, 775), (1115, 722)], np.int32)], 255)
-    cv2.polylines(m, [np.array([(1046, 602), (1090, 573), (1150, 535), (1200, 524), (1255, 530), (1285, 545)], np.int32)], False, 255, 22)
-    cv2.polylines(m, [np.array([(636, 868), (690, 888), (740, 912), (820, 940), (900, 957), (1000, 964), (1080, 950), (1140, 920), (1200, 878), (1265, 828)], np.int32)], False, 255, 36)
-    cv2.fillPoly(m, [np.array([(1120, 730), (1190, 780), (1215, 860), (1300, 915), (1420, 915), (1520, 855), (1590, 750), (1600, 700), (1450, 750), (1250, 760)], np.int32)], 255)   # its shadow
-    m = cv2.dilate(m, np.ones((21, 21), np.uint8))
-    gy, gx = np.mgrid[0:H, 0:W].astype(np.float32); T = np.stack([np.ones_like(gx), gx / W, gy / H], axis=-1)
-    clean = np.zeros(m.shape, bool)                                                  # bare, unshadowed desk picked by eye
-    for x0, y0, x1, y1 in ((1110, 400, 1320, 480), (1630, 640, 1760, 760), (1650, 800, 1900, 900), (1350, 960, 1700, 1060), (1100, 990, 1300, 1060), (500, 990, 800, 1070)):
-        clean[y0:y1, x0:x1] = True
-    base = T @ np.linalg.lstsq(T[clean][::7], im[clean][::7].astype(np.float32), rcond=None)[0]
-    # the slope alone leaves a flat patch: the difference at the hole's rim is spread smoothly across it (white and dark things give no sample)
-    hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV).astype(int)
-    q = lambda v: cv2.resize(v, (W // 8, H // 8), interpolation=cv2.INTER_AREA)
-    ok = ((m == 0) & (hsv[..., 1] > 40) & (hsv[..., 2] > 150)).astype(np.float32)
-    w8 = q(ok); r8 = q((im - base).astype(np.float32) * ok[..., None]) / np.maximum(w8, 1e-3)[..., None]
-    known = w8 > 0.9; r = np.where(known[..., None], r8, 0).astype(np.float32)
-    for _ in range(1500): r = np.where(known[..., None], r8, cv2.blur(r, (3, 3)))
-    base = base + cv2.GaussianBlur(cv2.resize(r, (W, H), interpolation=cv2.INTER_CUBIC), (0, 0), 6)
-    big = RNG.normal(0, 1, (H + 200, W + 200)).astype(np.float32)              # wood grain: noise drawn out along the desk's grain
-    big = cv2.GaussianBlur(big, (0, 0), sigmaX=11, sigmaY=0.9); big *= 2.6 / big.std()
-    turn = cv2.getRotationMatrix2D((W / 2, H / 2), -9, 1); fine = RNG.normal(0, 2.0, (H, W)).astype(np.float32)
-    grain = (cv2.warpAffine(big, turn, (W, H), borderMode=cv2.BORDER_REFLECT) + fine)[..., None]
-    fill = base + grain
-    off = (gy <= 348 + 0.406 * (gx - 1070))[..., None]                        # beyond the desk's far edge (a bit of cable): plain inpaint
-    fill = np.where(off, cv2.inpaint(im, m, 7, cv2.INPAINT_TELEA).astype(np.float32), fill)
-    a = np.maximum(cv2.GaussianBlur(m, (0, 0), 12).astype(np.float32) / 255, (cv2.erode(m, np.ones((13, 13), np.uint8)) > 0).astype(np.float32))[..., None]
-    keep = np.zeros(im.shape[:2], np.uint8); cv2.rectangle(keep, (884, 100), (1044, 690), 255, -1); cv2.ellipse(keep, (968, 809), (176, 118), 0, 0, 360, 255, -1)
-    a = a * (1 - cv2.GaussianBlur(keep, (0, 0), 1).astype(np.float32)[..., None] / 255)     # the microphone and its base stay untouched
-    return np.clip(im * (1 - a) + fill * a, 0, 255).astype(np.uint8)
+def no_bars(im):                         # two black bars on the page read as blacked-out names, and the clouds are only not named (c290): a plain page
+    out = im.astype(np.float32).copy(); y0, y1, x0, x1 = 622, 798, 308, 1599
+    top = cv2.GaussianBlur(out[y0 - 8:y0, x0:x1].mean(axis=0, keepdims=True), (31, 1), 0)
+    bot = cv2.GaussianBlur(out[y1:y1 + 8, x0:x1].mean(axis=0, keepdims=True), (31, 1), 0)
+    t = np.linspace(0, 1, y1 - y0, dtype=np.float32)[:, None, None]
+    p = im[300:480, 500:1400].astype(np.float32); g = p - cv2.GaussianBlur(p, (0, 0), 3)
+    out[y0:y1, x0:x1] = top * (1 - t) + bot * t + np.tile(g, (1, 2, 1))[:y1 - y0, :x1 - x0]
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+def no_maker(im):                        # a maker's name on the earcup: invented lettering, painted out
+    return marks(im, [(634, 784, 672, 838)], lambda p, g, m: g < m - 14, grow=5, radius=4)
 
 EDITS = {
-    'p17_02': ('b849b261b37f6d49', one_headphones),
+    'p17_02': ('2291fd317d9c9b96', no_maker),
+    'p11_03': ('97c9d239eff12384', no_bars),
     'p06_03': ('e1d38538a823ea1e', lambda im: crop(im, (0, 0, 1795, 1018))),          # a red sign with lettering at the bottom edge
     'p09_05': ('a41027ca678adf7a', lambda im: crop(im, (62, 70, 1858, 1088))),        # shop signs with lettering at the top edge
     'p42_04': ('d708ff3945a68d35', lambda im: crop(im, (0, 62, 1452, 885))),          # five flags where the voice says four states

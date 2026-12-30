@@ -2625,7 +2625,7 @@ scenes:
       angle: ground
       kind: chart
       tone: warm
-  source_line: 'Facts: Amazon 10-Q, 30 Oct 2026; Anthropic prospectus, 18 Nov 2026.'
+  source_line: 'Facts: Amazon 10-Q, 30 Oct 2026; Anthropic prospectus, 18 Nov 2026; letter to SEC staff, 10 Jul 2026.'
 - paragraph: 21
   scene: c3d
   headline: Worth far more, on paper
@@ -2800,12 +2800,14 @@ scenes:
       arrives_on: a third of each dollar
       place: top right
       at_about_s: 422.97
+      small: Latest quarter may be lower
       number_style: G
     layout: chart
     rows:
     - c173
     - c174
     - c170
+    - c242
     credit: ILLUSTRATION
     graphic:
       title: PARTNER FEES, JAN TO SEP 2026 (OUR SUM)
@@ -2853,12 +2855,14 @@ scenes:
       arrives_on: double
       place: lower band, full width
       at_about_s: 430.75
+      small: Latest quarter may be lower
       number_style: B
     layout: chart
     rows:
     - c175
     - c173
     - c80
+    - c242
     credit: ILLUSTRATION
     graphic:
       title: PARTNER FEES PER STORE DOLLAR (OUR SUM)
@@ -3185,7 +3189,7 @@ scenes:
     seconds: 4.81
     text:
       type: figure
-      words: It typically buys 12 to 18 months ahead
+      words: 'Anthropic''s prospectus: it typically buys 12 to 18 months ahead'
       arrives_on: year or more
       place: right third
       at_about_s: 486.27
@@ -3754,7 +3758,7 @@ scenes:
       arrives_on: ended
       place: top right
       at_about_s: 572.04
-      small: 'Which contracts: not stated'
+      small: 'Which contracts: no full list'
     layout: photo
     rows:
     - c176
@@ -4369,7 +4373,7 @@ scenes:
       angle: aerial
       kind: chart
       tone: warm
-  source_line: 'Facts: Anthropic prospectus, 18 Nov 2026; 8-K, 25 Nov 2026; Amazon 10-Q, 30 Oct 2026; our sum.'
+  source_line: 'Facts: Anthropic prospectus, 18 Nov 2026; 8-K, 25 Nov 2026; Amazon 10-Q, 30 Oct 2026; letter to SEC staff, 10 Jul 2026; our sum.'
 - paragraph: 34
   scene: c5c
   headline: Founders sold too
@@ -4510,13 +4514,14 @@ scenes:
     seconds: 3.33
     text:
       type: key phrase
-      words: 'Amounts for those two sales: not given'
+      words: 'How much each sold those two times: not given'
       arrives_on: isn't given
       place: top right
       at_about_s: 715.32
     layout: photo
     rows:
     - c227
+    - c265
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -4750,14 +4755,13 @@ scenes:
     seconds: 3.33
     text:
       type: figure
-      words: 'As if listed 30 Sep 2026: about $245bn (filing''s estimate)'
+      words: '$132bn: some from customers and loans'
       arrives_on: customers and loans
       place: top right
       at_about_s: 749.56
       number_style: T
     layout: photo
     rows:
-    - c239
     - c238
     credit: ILLUSTRATION
     shot:
@@ -4776,10 +4780,12 @@ scenes:
       arrives_on: still in the till
       place: bottom left
       at_about_s: 754.72
+      small: 'As if listed 30 Sep 2026: about $245bn (filing''s estimate)'
     layout: photo
     rows:
     - c238
     - c240
+    - c239
     credit: ILLUSTRATION
     shot:
       framing: close
@@ -5110,7 +5116,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: D.C. Circuit opinion, 25 Sep 2026; Anthropic statement, 26 Feb 2026.'
+  source_line: 'Facts: D.C. Circuit opinion, 25 Sep 2026; Anthropic statement, 26 Feb 2026; Anthropic prospectus, 18 Nov 2026.'
 - paragraph: 39
   scene: c6b
   headline: Two courts, two rulings
@@ -5702,7 +5708,7 @@ scenes:
     seconds: 5.56
     text:
       type: label
-      words: 'Subscribers, music publishers, Reddit: alleged'
+      words: 'Subscription sales, music publishers, Reddit: alleged'
       arrives_on: subscribers
       place: bottom left
       at_about_s: 911.73
@@ -5780,7 +5786,8 @@ scenes:
       at_about_s: 922.51
     layout: photo
     rows:
-    - c149
+    - c83
+    - c176
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -6020,13 +6027,12 @@ scenes:
     seconds: 2.96
     text:
       type: label
-      words: Only part of the letter can be read
+      words: Some figures and one sentence are blacked out
       arrives_on: we can read
       place: bottom left
       at_about_s: 961.61
     layout: photo
     rows:
-    - c216
     - c290
     credit: ILLUSTRATION
     shot:
@@ -6041,13 +6047,13 @@ scenes:
     seconds: 4.07
     text:
       type: label
-      words: 'Not in the part we can read: investors'' money coming back'
+      words: 'Not in the part we can read: investors'' money coming back as computer spending'
       arrives_on: coming back
       place: top right
       at_about_s: 964.52
     layout: photo
     rows:
-    - c216
+    - c333
     credit: ILLUSTRATION
     shot:
       framing: close

@@ -339,10 +339,10 @@ images:
     setting: two identical halls
   an_p11_03:
     p: 11
-    note: a blank white sheet of paper on a dark walnut desk with two thick solid black ink bars painted across its middle, seen from above.
+    note: a blank white sheet of paper on a dark walnut desk, seen from above.
     w: 1920
     h: 1088
-    setting: redacted page
+    setting: plain page on a desk
   an_p12_01:
     p: 12
     note: a phone lying on a cafe counter beside a fresh cup of coffee and a few coins, morning light, seen straight from above, plain wooden counter around them.
@@ -500,7 +500,8 @@ images:
     setting: summer park path
   an_p17_02:
     p: 17
-    note: a modern silver studio microphone on a short round desk stand beside a pair of cream white headphones with a coiled cable on a pale oak desk, seen close from above, bright cool window daylight.
+    note: a modern silver studio microphone on a short round desk stand with one single pair of cream white over-ear headphones lying beside it on an otherwise empty pale oak desk, seen close from above,
+      bright cool window daylight.
     w: 1920
     h: 1088
     setting: podcast microphone on a daylight desk
