@@ -567,10 +567,10 @@ claims:
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/coverart7c.jpg
   kind: primary
   speaker: Dario Amodei and six co-founders
-  quote: forward investments (especially in compute) that may seem irresponsibly large at first glance
+  quote: forward investments (especially in compute) that may seem irresponsibly large at first glance ... Dario Amodei Daniela Amodei ... Tom Brown Jack Clark ... Jared Kaplan Sam McCandlish ... Chris Olah
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-18-founder-letter-ocr.txt
-  note: 'A joint letter: never "Amodei wrote". Page image coverart7c.jpg, read by eye. Sentence start: "Anthropic will often make". The letter carries no date of its own that we can read: 18 November is the prospectus''s date. Say "in the prospectus dated 18 November 2026".'
+  note: 'A joint letter: never "Amodei wrote". Page image coverart7c.jpg, read by eye. Sentence start: "Anthropic will often make". The letter carries no date of its own that we can read: 18 November is the prospectus''s date. Say "in the prospectus dated 18 November 2026". The seven printed names at the end of the letter are in the quote.'
 - id: c39
   fact: 'The same letter: the promise.'
   says:
@@ -858,7 +858,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 62
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: remit such amounts to us, net of applicable platform and other fees
+  quote: revenue generated from sales to customers through CSP marketplaces ... These platforms bill end customers, collect payments on our behalf, and remit such amounts to us, net of applicable platform and other fees
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: 'not a deal: how the billing works, no single partner or price'
@@ -1194,7 +1194,7 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: 'not a deal: a cost line, partners not named'
 - id: c79
-  fact: The filing says the terms changed and the clouds' part of sales fell in 2026.
+  fact: The filing says the terms changed and channel partners' part of sales fell in 2026.
   says: []
   used_in:
   - outline
@@ -1798,9 +1798,9 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   note: 'Planned use: the filing does not show it as paid.'
 - id: c115
-  fact: Seven suppliers and partners bought about 26.0 billion dollars of shares privately.
+  fact: Seven companies (AMD, Broadcom, Google, Micron, Microsoft, NVIDIA and TSMC) bought about 26.0 billion dollars of shares in a private sale.
   says:
-  - about 26 billion of it from seven of Anthropic's own suppliers and partners
+  - about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them
   - some of the new money came from companies that Anthropic pays
   used_in:
   - script
@@ -1814,7 +1814,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-25-8k-closing.txt
   counterparty: closed 2026-11-20
-  note: 'AMD, Broadcom, Google, Micron, Microsoft, NVIDIA, TSMC. THE SPLIT IS GIVEN (corrected 30 Dec 2026, prospectus summary): Google 10.0, NVIDIA 10.0, AMD 2.5, Broadcom 1.0, Micron 1.0, Microsoft 1.0, TSMC 0.5 billion. READY FOR SPEECH: "about 26 billion of it came from seven of its own suppliers and partners". ANTHROPIC PAYS (prospectus): Google (c88), Microsoft (c87) and Broadcom, rent (c94). NOT SHOWN as paid directly: AMD (c98, through manufacturers or service companies), NVIDIA, Micron, TSMC. So "some of the new money came from companies that Anthropic pays" holds; never "all seven".'
+  note: 'AMD, Broadcom, Google, Micron, Microsoft, NVIDIA, TSMC. THE SPLIT IS GIVEN (corrected 30 Dec 2026, prospectus summary): Google 10.0, NVIDIA 10.0, AMD 2.5, Broadcom 1.0, Micron 1.0, Microsoft 1.0, TSMC 0.5 billion. READY FOR SPEECH: "about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them". CORRECTED 30 Dec 2026: the 8-K only lists the buyers; never "suppliers and partners" for all seven (nothing we read calls Micron or TSMC a supplier or partner of Anthropic). ANTHROPIC PAYS (prospectus): Google (c88), Microsoft (c87) and Broadcom, rent (c94). NOT SHOWN as paid directly: AMD (c98, through manufacturers or service companies), NVIDIA, Micron, TSMC. So "some of the new money came from companies that Anthropic pays" holds; never "all seven".'
 - id: c116
   fact: Google bought 10 billion dollars of shares at the listing, which cut its remaining funding promise from 20 to 10 billion dollars.
   says:
@@ -1908,7 +1908,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 23
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: will hold 1,936,452,353 and 1,774,959,745 shares of our Class N common stock, respectively
+  quote: Amazon.com, Inc. (together with its affiliates, “Amazon”) and Google LLC will hold 1,936,452,353 and 1,774,959,745 shares of our Class N common stock, respectively
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
@@ -1924,7 +1924,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 23
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: will hold 1,936,452,353 and 1,774,959,745 shares of our Class N common stock, respectively
+  quote: Amazon.com, Inc. (together with its affiliates, “Amazon”) and Google LLC will hold 1,936,452,353 and 1,774,959,745 shares of our Class N common stock, respectively
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
@@ -1983,7 +1983,7 @@ claims:
   source: Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-075973
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm
   kind: primary
-  quote: option to purchase from the Company an additional 147,000,000 shares of Class A Common Stock
+  quote: includes the exercise in full by the underwriters of their option to purchase from the Company an additional 147,000,000 shares of Class A Common Stock
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-25-8k-closing.txt
   counterparty: closed 2026-11-20
@@ -1999,10 +1999,10 @@ claims:
   source: Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-075973
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm
   kind: primary
-  quote: The Class F Common Stock is entitled to an aggregate number of votes that equals 50.1% of the total voting power
+  quote: Anthropic Founders, LLC (the “Founder LLC”) ... one share of its Class F common stock, par value $0.00001 per share (the “Class F Common Stock”), to the Founder LLC ... The Class F Common Stock is entitled to an aggregate number of votes that equals 50.1% of the total voting power
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-25-8k-closing.txt
-  note: 'They paid 7 dollars for it (same 8-K). It does not vote for the trust''s directors. Not for electing the trust''s directors, who are most of the board: say "on most matters".'
+  note: 'They paid 7 dollars for it (same 8-K). It does not vote for the trust''s directors. Not for electing the trust''s directors, who are most of the board: say "on most matters". Holder: Anthropic Founders, LLC. The prospectus says its only first members are Dario and Daniela Amodei and "our five other co-founders".'
 - id: c128
   fact: A trust with no money stake chooses most of the board.
   says: []
@@ -2053,7 +2053,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 124
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: These commitments are voluntary, revocable expressions of each co-founder’s philanthropic intent and do not constitute legally binding obligations.
+  quote: our co-founders have each pledged to dedicate 80% of their personal equity in Anthropic to philanthropic causes. These commitments are voluntary, revocable expressions of each co-founder’s philanthropic intent and do not constitute legally binding obligations.
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
 - id: c132
@@ -2132,7 +2132,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 79
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: which simultaneously serve as our investors, customers, distribution partners, and competitors
+  quote: whether with Amazon, Google, or Microsoft, which simultaneously serve as our investors, customers, distribution partners, and competitors
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
 - id: c137
@@ -2385,7 +2385,7 @@ claims:
   saved: research/sources/techcrunch-2026-11-19-circular-financing-excerpt.txt
   note: 'SECOND-HAND. Fits the angle: it is his opinion, not a fact.'
 - id: c154
-  fact: 'The other side: Joey Brookhart of SemiAnalysis says customers, not suppliers, now bring the money.'
+  fact: 'The other side: Joey Brookhart of SemiAnalysis says Amazon no longer needs to support it, because other customers bring the sales.'
   says:
   - the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to prop them up anymore"
   used_in:
@@ -2441,7 +2441,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-62
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: motions for summary judgment and the court held a hearing on October 21, 2026
+  quote: copyrighted lyrics controlled by the publishers ... motions for summary judgment and the court held a hearing on October 21, 2026
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-05'
@@ -2462,7 +2462,7 @@ claims:
   stale_after: '2027-01-05'
   note: 'Status: ALLEGED, disputed.'
 - id: c159
-  fact: Customers' class actions over how subscriptions were sold.
+  fact: Class actions over how subscriptions were sold.
   says:
   - Some of its own subscribers are suing it
   used_in:
@@ -2475,7 +2475,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
-  note: 'Status: ALLEGED, early stage, disputed.'
+  note: 'Status: ALLEGED, early stage, disputed. WHO SUES: the filing says "putative class action complaints" and does not call the plaintiffs subscribers; that they are is our reading of a class action about subscription plans.'
 - id: c160
   fact: 'Pentagon case, California, 27 August 2026: largely for Anthropic.'
   says:
@@ -3287,7 +3287,7 @@ claims:
   url: https://rooseveltinstitute.org/blog/policy-experts-discuss-anthropic-and-the-generative-ai-economys-financing-web/
   kind: primary
   speaker: Matthew U. Scherer
-  quote: It all seems very strange until you realize the circularity is the only thing keeping the ecosystem upright. They all are betting that generative AI will be incredibly lucrative someday. But right now it is not, and they are essentially passing the same money back and forth to help mask the deteriorating state of their finances.
+  quote: Six of the eleven companies ahead of it (Alphabet, Amazon, Broadcom, Microsoft, Nvidia, and SpaceX) are Anthropic suppliers. ... It all seems very strange until you realize the circularity is the only thing keeping the ecosystem upright. They all are betting that generative AI will be incredibly lucrative someday. But right now it is not, and they are essentially passing the same money back and forth to help mask the deteriorating state of their finances.
   retrieved: '2026-12-30'
   saved: research/sources/roosevelt-2026-12-03-circular-financing-excerpt.txt
   note: 'SPEAKER CONFIRMED 30 Dec 2026: the page prints "Matt Scherer:" before this answer; the saved copy now holds the question, his name and the whole answer. WHO "THEY" ARE (corrected): he has just named Anthropic and six bigger companies that supply it (Alphabet, Amazon, Broadcom, Microsoft, Nvidia, SpaceX), and next says "those seven companies". So Anthropic IS among them: "of the whole AI sector" is too wide and too soft. Say "Of Anthropic and its biggest suppliers". His opinion. The ending, "to help mask the deteriorating state of their finances", is the harder half: speak it or show it. Set beside the analysts who disagree and the letter to the SEC.'
@@ -3405,7 +3405,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 280
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: $1,153,087, representing the spread between the aggregate purchase price and the fair market value of shares repurchased from Dr. Amodei in our June 2025 tender offer
+  quote: $1,153,087, representing the spread between the aggregate purchase price and the fair market value of shares repurchased from Dr. Amodei in our June 2025 tender offer ... $1,153,087, representing the spread between the aggregate purchase price and the fair market value of shares repurchased from Ms. Amodei in our June 2025 tender offer
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: closed 2025-06-30
@@ -3730,7 +3730,7 @@ claims:
   counterparty: closed 2025-09-02
   note: FOUND. Named among "significant investors" six weeks after the staff note on Gulf money. Amount not given.
 - id: c251
-  fact: And MGX co-led the February 2026 round, with Qatar in again.
+  fact: And MGX co-led the February 2026 round.
   says:
   - was among the leaders of another round in February 2026
   used_in:
@@ -3743,7 +3743,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-02-12-series-g-excerpt.txt
   counterparty: closed 2026-02-12
-  note: 'MGX is named again in the May 2026 round. Amounts not given. The company''s own pages: they do not mention the note. The round was LED by GIC and Coatue; MGX was one of five co-leaders.'
+  note: 'MGX is named again in the May 2026 round. Amounts not given. The company''s own pages: they do not mention the note. The round was LED by GIC and Coatue; MGX was one of five co-leaders. CORRECTED 30 Dec 2026: "with Qatar in again" taken out, the saved page does not show it.'
 - id: c252
   fact: MGX is an investment firm owned by the Emirati state.
   says:
@@ -4663,7 +4663,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 20
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: NVIDIA Corporation (“NVIDIA”) will purchase 120,481,927 shares of our Class N common stock for approximately $10.0 billion , Advanced Micro Devices, Inc. (“AMD”) will purchase 30,120,481 shares of our Class N common stock for approximately $2.5 billion
+  quote: Google LLC will purchase 120,481,927 shares of our Class N common stock for approximately $10.0 billion , NVIDIA Corporation (“NVIDIA”) will purchase 120,481,927 shares of our Class N common stock for approximately $10.0 billion , Advanced Micro Devices, Inc. (“AMD”) will purchase 30,120,481 shares of our Class N common stock for approximately $2.5 billion , Broadcom Inc. (“Broadcom”) will purchase 12,048,192 shares of our Class N common stock for approximately $1.0 billion , Micron Technology, Inc. (“Micron”) will purchase 12,048,192 shares of our Class N common stock for approximately $1.0 billion , Microsoft Corporation (“Microsoft”) will purchase 12,048,192 shares of our Class N common stock for approximately $1.0 billion , and TSMC Partners, Ltd. (“TSMC”) will purchase 6,024,096 shares of our Class N common stock for approximately $500 million
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: closed 2026-11-20
@@ -4747,7 +4747,7 @@ claims:
   stale_after: '2027-01-20'
   note: It adds that the effect on sales and growth is "uncertain".
 - id: c322
-  fact: It disputes the music publishers' and the subscribers' cases too.
+  fact: It disputes the music publishers' case and the class actions over subscriptions too.
   says: []
   used_in:
   - outline
@@ -4755,7 +4755,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-62
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: generally in the early stages. The Company disputes the allegations of wrongdoing and intends to defend itself vigorously in these actions
+  quote: copyrighted lyrics controlled by the publishers ... The Company disputes the allegations of wrongdoing and intends to defend itself vigorously in this matter ... putative class action complaints alleging that it markets and sells subscription plans for Claude ... generally in the early stages. The Company disputes the allegations of wrongdoing and intends to defend itself vigorously in these actions
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: 'not a deal: a legal note on lawsuits'
@@ -4769,7 +4769,7 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-62
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: The Company disputes the allegations of wrongdoing and intends to defend itself vigorously in this matter. Between January and October 2026, several complaints were filed against the Company
+  quote: Reddit’s breach of contract, interference with contract, and unfair competition claims. The Company disputes the allegations of wrongdoing and intends to defend itself vigorously in this matter. Between January and October 2026, several complaints were filed against the Company
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: 'not a deal: a legal note on lawsuits'
@@ -5116,3 +5116,35 @@ claims:
   kind: own
   calc: 100 - c345
   note: Our sum. The share fell during 2026 (c346).
+- id: c348
+  fact: 'Paid ahead for leased equipment in the first nine months of 2026: 2.0 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 1955000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-13
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Prepayments for leased assets and equipment | — | — | (54) | (51) | (1,955)
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: 'Shown with c318 under the 6.6 billion (c70): neither has been taken off it.'
+  counterparty: 'not a deal: a total of prepayments, no seller named'
+- id: c349
+  fact: Each of the seven founders sold 3,378,378 shares in the listing.
+  says: []
+  used_in:
+  - outline
+  value: 3378378
+  unit: shares
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 299
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Dario Amodei (1) †† | 240,637,980 | 3.6 % | — | — | — | — | 3.6 % | 3,378,378 ... Daniela Amodei (3) †† | 241,408,940 | 3.6 % | — | — | — | — | 3.6 % | 3,378,378 ... Tom Brown (12)†† | 244,173,040 | 3.7 % | — | — | — | — | 3.7 % | 3,378,378 ... Jack Clark (13)†† | 242,271,840 | 3.7 % | — | — | — | — | 3.7 % | 3,378,378 ... Jared Kaplan (14)†† | 242,351,170 | 3.7 % | — | — | — | — | 3.7 % | 3,378,378 ... Sam McCandlish (15)†† | 243,383,850 | 3.7 % | — | — | — | — | 3.7 % | 3,378,378 ... Christopher Olah (16)†† | 242,882,420 | 3.7 % | — | — | — | — | 3.7 % | 3,378,378
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: Names all seven for c182, c183 and c184, whose sums rest on c112.
