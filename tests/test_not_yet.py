@@ -109,7 +109,7 @@ def test_the_last_answer_on_the_ledger_is_told_apart_and_labels_need_not_be_lett
 
 def test_the_page_readers_drop_a_yes_a_no_took_back():
     r = repo(); (r / 'pipeline/qa').mkdir()
-    for f in (ROOT / 'pipeline/qa').glob('*.py'): shutil.copy(f, r / 'pipeline/qa' / f.name)
+    for f in ('spend_check.py', 'imagery_plan.py', 'clips_check.py', 'spend.py'): shutil.copy(ROOT / 'pipeline/qa' / f, r / 'pipeline/qa' / f)
     cap = lambda l: ask(r, f'sys.path.insert(0, "pipeline/qa"); import spend_check; print(json.dumps(spend_check.albert_spend_cap({l!r})))')
     head = '- [ ] **Albert** approves spend up to $9 on this video '
     yes, no, nyet = '**Albert (29 Dec 2026):** "yes spend up to $9"', '**Albert (29 Dec 2026, no):** "no"', '**Albert (29 Dec 2026, not yet):** "later"'
