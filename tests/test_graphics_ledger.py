@@ -201,6 +201,14 @@ def test_the_drawn_words_are_read_against_value_sign_and_unit():
     refused(dict(design='compare', bars=[dict(id='a', label='x', prefix='Over'), dict(id='b', label='y')]), 'does not read')
 
 
+def test_a_hedge_in_the_row_that_the_screen_drops_is_warned():      # pictures review 2, Q2
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import ledger_drawn as L
+    rows = dict(c=r('c', 22000, 'employees', fact='Over 22,000 employees'), d=r('d', 60, 'satellites', fact='a plan of up to 60 satellites'), e=r('e', 60, 'satellites', fact='up to 600 planned; 60 flew'))
+    said = lambda i, small='staff': L.hedges(rows, dict(terms=[dict(claim=i, big=f'{rows[i]["value"]:,} x', small=small)]), 'number')
+    assert 'over' in said('c')[0] and 'up to' in said('d')[0] and not said('e')
+    assert not said('c', 'over this many staff')
+
+
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_') and callable(f): f(); print('ok', n)

@@ -126,6 +126,25 @@ def test_the_picture_itself_says_what_is_bought_whatever_the_option():      # pi
             assert len(R.jobs()) == 1 or int(then) > int(first), out
 
 
+def test_any_waiting_version_stops_the_plain_picture_after_any_order_of_options():      # pictures review 2, Q1
+    import itertools
+    R = repo(); d = R.v / 'visuals/versions'; d.mkdir(exist_ok=True)
+    for have in (c for n in (1, 2, 3) for c in itertools.combinations((1, 2, 3), n)):      # every state a sample or a cut-off order can leave, then every option
+        for f in d.glob('*.jpg'): f.unlink()
+        for i in ('h1', 'e1', 'o1', 'o2'):
+            for k in have: (d / f'{i}__v{k}.jpg').write_bytes(b'x')
+        for versions in (1, 2, 3):
+            ids = [x['id'] for x in g.todo(R.v, (0, 99), versions=versions)]
+            assert not [x for x in ids if '__v' not in x], f'versions {have} wait, --versions {versions} orders the plain picture too: {ids}'
+            assert not [x for x in ids if (d / f'{x}.jpg').exists()], (have, versions, ids)
+    many = 'images:\n' + ''.join(f'  h{n}: {{p: 1, note: "two technicians at bench {n}"}}\n' for n in range(6))
+    for first in (('--versions', '3', '--sample', '4'), ('--versions', '2', '--sample', '5')):      # the real command: the sample strides over the versions
+        for then in (('--versions', '1'), ('--versions', '1', '--sample', '3')):
+            R = repo(many); order(R, *first); got = {s['id'].split('__')[0] for s in specs(R)}; assert got
+            rc, out = order(R, *then); sent = [s['id'] for s in specs(R)]
+            assert rc == 0 and not [i for i in sent if '__v' not in i and i in got], f'{first} then {then}: {sent}'
+
+
 def test_plan_advice_names_pictures_no_scene_places_and_asks_for_a_first_look():
     many = 'images:\n' + ''.join(f'  b{n:02d}: {{p: 1, note: "a calm sea number {n}"}}\n' for n in range(30))
     R = repo(many); plan = lambda: R.run('pipeline/imagery/gpu_images.py', 'plan', R.v)

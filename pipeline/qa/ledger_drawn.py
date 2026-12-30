@@ -56,6 +56,25 @@ def faults(rows, design, claims, drawn):
     return out
 
 
+HEDGES = r'(over|about|up to|at least|nearly|more than)'
+
+
+def hedges(rows, graphic, design):
+    """-> [warnings]: the row says "over", "up to" ... right before this figure and neither the figure nor its label does (pictures review 2, Q2; advice, never a block)"""
+    if design in ('quote', 'timeline'): return []
+    key, field = dict(number=('terms', 'big'), flow=('terms', 'big'), compare=('bars', 'shown'), share=('rings', 'shown'), ranked=('list', 'text'))[design]
+    out = []
+    for x in graphic.get(key) or []:
+        r = rows.get(str(x.get('claim'))) or {}; drawn = str(x.get(field) or ''); n = re.search(r'\d[\d,]*(?:\.\d+)?', drawn.split(': ')[-1])
+        if not n: continue
+        n = n[0].replace(',', '')
+        said = ' '.join(str(r.get(k) or '') for k in ('fact', 'quote')) + ' ' + ' '.join(map(str, r.get('says') or []))
+        m = re.search(rf'\b{HEDGES}\s+(?:US\s?)?\$?{re.escape(n)}(?!\.?\d)', re.sub(r'(?<=\d),(?=\d)', '', said), re.I)
+        screen = ' '.join(str(x.get(k) or '') for k in (field, 'label', 'small', 'what')).lower()
+        if m and m[1].lower() not in screen: out.append(f'"{drawn}": row {x.get("claim")} says "{m[1].lower()}" before {n} and the screen does not; put it in the label (or `about: true`)')
+    return out
+
+
 def planned(graphic, design):
     """(claims, drawn words) of a scene file's finished ledger graphic"""
     if design == 'quote': return [graphic.get('claim')], [graphic.get('by')]

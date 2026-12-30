@@ -150,7 +150,7 @@ def todo(video, rng, made=False, versions=DEFAULT_VERSIONS):
         one = dict(id=i, prompt=prompt(v, own), w=v.get('w', 1344), h=v.get('h', 768), seed=seed(i))
         many = [dict(one, id=f'{i}__v{k}', seed=seed(i if k == 1 else f'{i}__v{k}')) for k in range(1, (VERSIONS if made else versions) + 1)]
         if made: out += [one, *many]; continue
-        have = any(file_of(video, x['id']).exists() for x in many)      # candidates are waiting for a pick: never the plain picture beside them (--versions 1, or the note no longer hard)
+        have = any(file_of(video, f'{i}__v{k}').exists() for k in range(1, VERSIONS + 1))      # candidates of ANY number wait for a pick (a sample may hold only v3): never the plain picture beside them
         if versions > 1 and hard_of(i, v)[0]: out += [x for x in many[:versions] if not file_of(video, x['id']).exists()]
         elif not have: out.append(one)
     return out
