@@ -46,13 +46,13 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written
 
 ## 3. Script (gates 2-3)
-- [ ] Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2)
-- [ ] Fairness on contested claims: the source's own counterpoint and any author conflict of interest disclosed (rule R5)
-- [ ] Channel's own view present ("our arithmetic", "our view"; YouTube inauthentic-content policy); no advice; ends "Educational only. Not investment advice."
-- [ ] `python pipeline/qa/ai_tells.py content/2026-12-30-anthropic/script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG lists empty; rhythm varied
-- [ ] Every number, date, name and quote has its Sources line (document, date, figure or exact words; N15); VERIFY items resolved
-- [ ] Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked (one storyteller whose sentences lean on each other: F12, V13; one fact once per line: F29)
-- [ ] `python3 pipeline/qa/contract_check.py content/2026-12-30-anthropic --stage script` (on trial): 0 FAIL **with `scope: all` in claims.yaml** (every spoken number has a row; each row's value agrees with its words; our own arithmetic worked out again; quotations are the source's words); every warning read: amounts written in words, new names
+- [x] Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2) - scriptwriter, 30 Dec 2026: draft 1 from outline version 4; 17 billion in the first sentence, the question at about word 65 (about 0:25)
+- [ ] Fairness on contested claims: the source's own counterpoint and any author conflict of interest disclosed (rule R5) - NOT ticked. scriptwriter, 30 Dec 2026: the critics, lawsuits, losses and the three founder sales are spoken, each with its answer. The conflict of interest is NOT disclosed in the film: Albert, 30 Dec 2026, 03:28 ET, about the line "This video is made with Claude, an AI made by Anthropic": "Remove it". His exception to R5 for this film only. Nothing in the script or its picture notes says or suggests that the maker has no link to Anthropic; the AI-illustration and synthetic-voice notes stay
+- [x] Channel's own view present ("our arithmetic", "our view"; YouTube inauthentic-content policy); no advice; ends "Educational only. Not investment advice." - scriptwriter, 30 Dec 2026: "by our sum", "we worked out", "our reading"; no advice; closes "for education only, not investment advice"
+- [x] `python pipeline/qa/ai_tells.py content/2026-12-30-anthropic/script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG lists empty; rhythm varied - scriptwriter, 30 Dec 2026: all must-be-empty lists empty; variation 0.48; 2 short self-answered questions left on purpose (audits/2026-12-30_script_draft1_checks.txt)
+- [x] Every number, date, name and quote has its Sources line (document, date, figure or exact words; N15); VERIFY items resolved - scriptwriter, 30 Dec 2026: Sources built by drafts/build_sources.py from the ledger and the proposed says; press-only lines named to their outlet in the voice
+- [x] Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked (one storyteller whose sentences lean on each other: F12, V13; one fact once per line: F29) - scriptwriter, 30 Dec 2026: one full read (by eye, no voice) and one pass over A, B and C; fixed: "it" and "he" with two readings, a fee with nothing to point back to, sales said as money received
+- [~] `python3 pipeline/qa/contract_check.py content/2026-12-30-anthropic --stage script` (on trial): 0 FAIL **with `scope: all` in claims.yaml** (every spoken number has a row; each row's value agrees with its words; our own arithmetic worked out again; quotations are the source's words); every warning read: amounts written in words, new names - scriptwriter, 30 Dec 2026: 0 FAIL on a copy with drafts/says_proposed_draft1.yaml applied. On this folder it FAILS until the source-researcher applies that file: this agent may not change claims.yaml
 
 ## 4. Script cold review (gate 4)
 - [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here)
@@ -189,9 +189,9 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **scriptwriter** PILOT_LESSONS 90 -> every number with its context, in plain words (no check)
 - [ ] **art-director** PILOT_LESSONS 91 -> picture pace at the NVIDIA bar, checked on the pack (test_pace_invariant)
 - [ ] **showrunner** PILOT_LESSONS 92 -> nothing written into a video folder while its review runs (no check)
-- [ ] **scriptwriter** PILOT_LESSONS 93 -> every figure names its period when chapters share a business (no check)
+- [x] **scriptwriter** PILOT_LESSONS 93 -> every figure names its period when chapters share a business (no check) - scriptwriter, 30 Dec 2026: each figure names its quarter, year or nine months
 - [ ] **scriptwriter** PILOT_LESSONS 94 -> every plain-word gloss has a ledger row and source (no check)
-- [ ] **scriptwriter** PILOT_LESSONS 95 -> the Sources section is rebuilt with every draft (no check)
+- [x] **scriptwriter** PILOT_LESSONS 95 -> the Sources section is rebuilt with every draft (no check) - scriptwriter, 30 Dec 2026: rebuilt with draft 1
 - [ ] **scriptwriter** PILOT_LESSONS 96 -> no earlier verdict in what a fresh reviewer reads (no check)
 - [ ] **showrunner** PILOT_LESSONS 97 -> pictures start only on a script Albert accepted (test_script_accepted)
 - [ ] **showrunner** PILOT_LESSONS 98 -> no overlay over text, edges, Analyst or charts (overlay_overlap)
@@ -212,7 +212,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **art-director** PILOT_LESSONS 113 -> scenes and families counted: generic <=25%, one scene <=3x (variety_check)
 - [ ] **art-director** PILOT_LESSONS 114 -> no scene before its year, no plan shown as done (scene_events)
 - [ ] **showrunner** PILOT_LESSONS 115 -> the pack copy holds every visuals data file (test_pack_copy)
-- [ ] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (ai_tells lists it, the reader judges)
+- [x] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (ai_tells lists it, the reader judges) - scriptwriter, 30 Dec 2026: the money figures carry a plain meaning in the voice or a MEANS line in the note; number_meaning.py still lists some by pattern, for the reader to judge
 - [ ] **art-director** R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (frame_fill)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
