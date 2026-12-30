@@ -16,7 +16,7 @@ def video(tmp, imagery=None, notes=NOTES):
     return v
 
 
-def prompts(v): return {i['id']: i['prompt'] for i in g.todo(v, (0, 99))}
+def prompts(v): return {i['id']: i['prompt'] for i in g.todo(v, (0, 99), versions=1)}      # versions of a hard picture: tests/test_picture_versions.py
 
 
 def refused(v):

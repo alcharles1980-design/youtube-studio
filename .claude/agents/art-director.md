@@ -68,3 +68,9 @@ R19d -> you write the shot labels (framing, place, angle, kind, tone) for every 
 The pack's map.md header must show COUNT, NEARCOPY, SCENES and SHOTS PASS before any hand-off.
 R17, R18c, R19d -> scene films: MOTION, FRAME, SHOTS rotation only advise; all else blocks (contract_check)
 P31, P32 -> hands and objects judged full size; no ILLUSTRATION label, one end line (scene_plan)
+
+**The first picture order, and ledger graphics (added 29 Dec 2026):**
+- Order only after the scene plan places each picture under its spoken words. Read `gpu_images.py plan content/<folder>`: its ADVICE lines name pictures no scene shows, and on a video with no picture yet ask for `run content/<folder> --sample 16` first; look at all 16 (anything drawn that the note did not ask for is a prompt fault: fix it before the rest).
+- One version is the default. `--versions 2` or `3` adds seeds for the hard pictures only (people, hands, machines, crowds; override on the note with `hard: true|false`, `hard_why: "..."`); then `python3 pipeline/imagery/picks.py sheet content/<folder>`, look, `picks.py confirm content/<folder> ID=N ...`, `picks.py left` must say 0, commit `content/<folder>/visuals/picks.yaml`. The sheets suggest nothing: no score was found that tells a good picture from a bad one (`docs/PICTURE_FIT.md`).
+- A number, comparison, share, timeline, list, money flow or quote on screen comes from `pipeline/render/graphics/graphics.py` by claims row id, not typed by hand: in `content/<folder>/visuals/SCENES.yaml`, `graphic: {design: compare, bars: [{id: c71, label: ...}, {id: c51, label: ...}]}`; a row holds ONE figure as its `value`, so a second figure needs its own row. A quote needs `said_on` on its row, a timeline point `happened_on`; a refusal names the field: add it from the source, never from `as_of` or memory.
+- The SCENES line's "pair(s) anywhere look alike" is advice: look at each pair, keep it or redraw one.

@@ -146,3 +146,9 @@ date,area,event,real,findings,source,sha
 2026-12-29,review-gates,review,2,S1;S2,docs/reviews/story_review1.md,fd4aad8327b886a08c44f2cc05644fb1ea14d0d883af4fb7fe51d4815cea1ece
 2026-12-30,review-gates,review,0,,docs/reviews/story_review2.md,fac37ee7faad9ab547cad5ad95140a59196d7bf4c09ce26c9d9fe52f41421633
 2026-12-30,review-gates,review,0,,docs/reviews/story_review3.md,0a1534840add3e62b0d779a1cec0c6bd7c2a6ac72b31719f7edf6765732a7d27
+2026-12-30,pictures,review,3,P1;P2;P3,docs/reviews/pic_review1.md,2611ebb976b5e4b4b40453aa37a978fde98300a0f90a5087026b4b7d5076e44e
+2026-12-30,voice,review,1,F1,docs/reviews/flat_review1.md,a4b12b81dda19ec594197414a76619dfbedb37c41e5958712049ea78aa53aaab
+2026-12-30,pictures,review,1,Q1,docs/reviews/pic_review2.md,e711ce8a7f19d99fc7b31b7a2c6e9de32dd38fbf288d13f3e42c54e168be72a9
+2026-12-30,voice,review,0,,docs/reviews/flat_review2.md,3d9a52ce75fca23fb97035a6d35345c5e830ec81e9baae2511cdfbdc50b72761
+2026-12-30,ship-checks,review,0,,docs/reviews/seam_review1.md,1036d54135e8185ef1fd11dc8528a2bfd68fd17c8a466b329d77a35e91293f0a
+2026-12-30,pictures,review,0,,docs/reviews/join_review1.md,a02de0a662a7510cb033eb629d017d46133df9c7397e5bf2e3f3e9146a568bec

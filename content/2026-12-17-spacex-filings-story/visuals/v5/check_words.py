@@ -7,7 +7,8 @@ from stops import takeaway                    # the box under a full-frame graph
 
 video, work = (pathlib.Path(a).resolve() for a in sys.argv[1:3])
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-scenes = yaml.safe_load(open(video / 'visuals/SCENES.yaml'))['scenes']
+sys.path.insert(0, str(video.parents[1] / 'pipeline/render/graphics')); import graphics
+scenes = graphics.expand(yaml.safe_load(open(video / 'visuals/SCENES.yaml'))['scenes'], video)      # a ledger graphic, filled as the builder draws it
 graph = yaml.safe_load(open(video / 'visuals/v5/graphics.yaml'))
 lines = json.load(open(video / 'voice/lines.json'))
 sec = {r['p']: r['sec'] for r in lines}

@@ -19,7 +19,8 @@ esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;'
 lines = json.load(open(video / 'voice/lines.json'))
 W = json.load(open(video / 'voice/narration_words.json')); W = W['words'] if isinstance(W, dict) else W
 DOC = yaml.safe_load(open(video / 'visuals/SCENES.yaml'))
-SCENES = DOC['scenes']
+sys.path.insert(0, str(REPO / 'pipeline/render/graphics')); import graphics, ledger_drawn
+SCENES = graphics.expand(DOC['scenes'], video)      # `graphic: {design: ..., id: ...}` is filled from claims.yaml (pipeline/render/graphics/graphics.py)
 # the end of the video (SCENES.yaml `end:`): the last picture holds tail_s seconds after the last word for YouTube's end screen,
 # clear of every overlay but one quiet line. 0 (the default) = no tail. The render pads the sound with silence by itself.
 ENDING = DOC.get('end') or {}
@@ -70,9 +71,9 @@ for si, sc in enumerate(SCENES):
 shots[0]['t'] = 0.0
 # ---------- 2. balance: every picture long enough; a chart or graphic holds whole for HOLD s ----------
 LEAD, STEP, MIN = 0.1, 0.2, 2.52                                     # seconds (stops.HOLD: a chart whole on screen); element after picture; between parts; shortest picture
-SOFT = {'map': 1.1, 'who': 1.5, 'document': 1.6, 'list': 1.6}        # not charts: whole for at least this long (the graphic stays on; the word decides when it builds)
+SOFT = {'map': 1.1, 'who': 1.5, 'document': 1.6, 'list': 1.6, 'quote': 1.6}        # not charts: whole for at least this long (the graphic stays on; the word decides when it builds)
 hold = lambda kind: SOFT.get(kind, HOLD)
-GROW = {'chart': 0.55, 'ring': 1.0, 'timeline': 0.35, 'sum': 0.35, 'list': 0.35, 'who': 0.4, 'document': 0.7, 'map': 0.4}
+GROW = {'chart': 0.55, 'ring': 1.0, 'timeline': 0.35, 'sum': 0.35, 'list': 0.35, 'who': 0.4, 'document': 0.7, 'map': 0.4, 'quote': 1.5}
 def full(pic): return pic.get('layout', 'photo') not in (None, 'photo')
 def parts(pic):
     """(kind, [the parts that arrive on a word]) of a full-frame graphic."""
@@ -85,6 +86,7 @@ def parts(pic):
     if 'terms' in g: return 'sum', g['terms']
     if 'list' in g: return 'list', g['list']
     if 'lines' in g: return 'document', g['lines']
+    if 'quote' in g: return 'quote', [g]
     sys.exit(f'V5 BUILD FAIL: unknown graphic ({lay}): {g}')
 def screen_mask(path, box):
     """Where a picture's plain screen is (the colour at the middle of the box), as a full-frame alpha mask in a data URI."""
@@ -315,7 +317,10 @@ def full_el(shot, pic, key, t, end):
     elif kind == 'ring':
         x = g['rings'][0]; e.update(k='gshare', share=x['share'], big=esc(x['shown']), sub=esc(x['label']), col=x.get('colour', 'yellow'), d=delays[id(x)])
     elif kind == 'timeline':
-        e.update(k='gline', items=[[esc(x['when']), esc(x['what']), 'on' if x.get('state') == 'on' else '', delays[id(x)]] for x in ps])
+        lit = ('on', 'ok', 'x') if pic.get('ledger') else ('on',)
+        e.update(k='gline', items=[[esc(x['when']), esc(x['what']), x.get('state') if x.get('state') in lit else '', delays[id(x)]] for x in ps])
+    elif kind == 'quote':
+        e.update(k='gquote', q=esc(g['quote']), by=esc(g['by']))
     elif kind == 'sum' and ps[0]['big'] in SPLIT:
         sp = SPLIT[ps[0]['big']]
         e.update(k='gsplit', total=esc(sp['total']), total_label=esc(sp['total_label']),
@@ -324,12 +329,14 @@ def full_el(shot, pic, key, t, end):
         ops = g.get('ops') or GRAPH.get('ops', {}).get(ps[0]['big'])
         if len(ps) > 1 and (not ops or len(ops) != len(ps)): sys.exit(f'V5 BUILD FAIL: {key} is a sum with no signs (+, -, =) between its terms: add them to graphics.yaml ops')
         ops = ops or ['']
-        big = lambda x, i: re.sub(r'^[+-]', '', x['big']) if i and ops[i] else (x['big'][1:] if x['big'].startswith('+') else x['big'])
+        minus = ('&minus;', '-', '\u2212')                 # a minus figure loses its own minus only where a minus sign is drawn before it: a loss is never drawn as a gain
+        big = lambda x, i: re.sub(r'^[+-]' if ops[i] in minus else r'^\+', '', x['big']) if i and ops[i] else (x['big'][1:] if x['big'].startswith('+') else x['big'])
         def amount(t):
             m = re.search(r'\$(\d+(?:\.\d+)?)\s?(bn|m|billion|million)', t)
             return None if not m else float(m.group(1)) / (1000 if m.group(2) in ('m', 'million') else 1)
         am = [amount(x['big']) for x in ps]; top = max([v for v in am if v], default=0); blocks, run = [None] * len(ps), 0.0
-        if sum(v is not None for v in am) > 1:
+        loss = any(x['big'].startswith('-') and ops[i] not in minus for i, x in enumerate(ps))
+        if sum(v is not None for v in am) > 1 and not loss:
             for i, v in enumerate(am):
                 if v is None: continue
                 sign = ops[i]
@@ -337,6 +344,7 @@ def full_el(shot, pic, key, t, end):
                 elif sign == '+': blocks[i] = [run / top, v / top]; run += v
                 elif sign == '=' and '&minus;' in ops: blocks[i] = [0.0, v / top]                  # what is left
                 else: blocks[i] = [0.0, v / top]; run = v if i == 0 else run
+                if run < -1e-9: blocks = [None] * len(ps); break      # below zero there is no part of the whole to draw, and a bar there covers the figures
         e.update(k='gsum', items=[[esc(big(x, i)), esc(x['small']), x.get('colour', 'white'), delays[id(x)], ops[i], blocks[i]] for i, x in enumerate(ps)])
     elif kind == 'list':
         e.update(k='glist', items=[[esc(str(x['n'])), esc(x['text']), delays[id(x)]] for x in ps], mark=esc(g.get('unknown', '')))
@@ -474,6 +482,9 @@ for j, i in enumerate(use):
         two = dict(shot, t0=round(mid, 3), tr='dis', z=1.18)
         if px is not None: two['fx'], two['fy'] = round(px / 19.2, 1), round(py / 10.8, 1)
         add.insert(1, two)
+    if pic.get('ledger'):      # what the page draws is read back against the rows: value, sign, unit, date
+        wrong = ledger_drawn.built(ledger_drawn.rows_of(video), pic['ledger'], pic['graphic'], add)
+        if wrong: sys.exit(f'V5 BUILD FAIL: {key} does not draw what its claims.yaml rows hold: ' + '; '.join(wrong))
     BEATS.append(dict(t0=round(t, 3), dur=round(end - t, 3), para=paras_in.index(s['p']), add=add, id=key))
 
 if TAIL:          # every overlay leaves just after the last word, then the frame is clear for the end screen but for one quiet line

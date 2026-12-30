@@ -9,6 +9,9 @@
 #   value      the number, written out in full (176000000000, not 176B); leave out for a date or a quote
 #   unit       USD, percent, people ...
 #   as_of      the date the number is true for (YYYY-MM-DD)
+#   said_on    for a quote card: when the words were said or filed (YYYY, YYYY-MM or YYYY-MM-DD)
+#   happened_on  for a timeline point: when the event happened (same forms). `as_of` is never drawn as either.
+#   screen_unit  for a "percent ..." unit drawn by a ledger graphic: the words after the % ("" when the label says them)
 #   source     the document: who published it, its title, its date, the page or section
 #   url        where it was read
 #   kind       primary (the company, court, regulator or person's own document) | secondary (press, a book: find the

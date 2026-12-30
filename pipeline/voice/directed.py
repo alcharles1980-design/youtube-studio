@@ -10,6 +10,9 @@
   --name v6 reads v6_direction.json (and v6_settings.json if present) and writes v6_joined_lines.json; a passage with a quote is voiced a little calmer.
   python3 pipeline/voice/directed.py fetch content/<video> --version A|B --into DIR                  (after the jobs: takes, cost, the job's words.json)
   python3 pipeline/voice/directed.py assemble content/<video> --version A|B --takes-dir DIR [--out DIR] [--force passage=take,...]
+       with --first-chapter: only the hook to chapter 1, checked by pipeline/qa/first_chapter.py (flatter / more distant / breathier).
+       For a new voice: prepare gives chapter 1 jobs of its own; launch --first-only and fetch --first-only take just those, to check and hear
+       before the rest. Advice only: without --first-only every job is launched.
        analyses the takes (DIR/j*/wav/PPP_TT.wav; cached in DIR/analysis.json), picks, and writes hook.wav, body.wav, the sentence files,
        sentences.json, body_joins.json, body_passages.json, takes_directed.json into OUT (default DIR/out).
 A passage is a paragraph, or a run of its sentences (at most 3 / 330 characters: a longer text is cut short by the engine). One passage is one
@@ -81,6 +84,12 @@ def by_words(res, J):
 def number(f): return int(f.stem.rsplit('job', 1)[1])
 
 
+def fc():
+    """pipeline/qa/first_chapter.py: the first-chapter voice check."""
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import first_chapter
+    return first_chapter
+
+
 def prepare(a):
     v = vdir(a.video); lines = load(v / 'lines.json'); st = settings(v, a.name); Q = quoted(v, a.name, lines) if a.quotes else set()
     J = passages(lines)
@@ -95,9 +104,19 @@ def prepare(a):
         if not todo: raise SystemExit('DIRECTED: every passage already has takes; nothing to voice')
         first = max([number(f) for f in jobfiles(v, a.version)] or [0]) + 1
         a.jobs = min(a.jobs, len(todo))
-    jobs = [[] for _ in range(a.jobs)]; load_ = [0] * a.jobs
-    for k, r in sorted(todo, key=lambda x: -len(x[1]['say'])):     # longest first onto the least loaded job
-        j = load_.index(min(load_)); jobs[j].append(k); load_[j] += len(r['say'])
+    # a full narration: the hook, promise and chapter 1 get jobs of their own, numbered first, so they can be voiced and checked before the rest
+    cut = len(todo) if a.new_only else fc().through_chapter_1([r['sec'] for _, r in todo])
+    groups = [todo] if cut >= len(todo) else [todo[:cut], todo[cut:]]
+    if len(groups) == 2:
+        a.jobs = max(a.jobs, 2)
+        size = [sum(len(r['say']) for _, r in g) for g in groups]
+        n1 = min(a.jobs - 1, max(1, round(a.jobs * size[0] / sum(size)))); counts = [n1, a.jobs - n1]
+    else: counts = [a.jobs]
+    jobs, load_ = [], []
+    for g, n in zip(groups, counts):
+        base = len(jobs); jobs += [[] for _ in range(n)]; load_ += [0] * n
+        for k, r in sorted(g, key=lambda x: -len(x[1]['say'])):     # longest first onto the least loaded job
+            j = load_.index(min(load_[base:]), base); jobs[j].append(k); load_[j] += len(r['say'])
     for j, ks in enumerate(jobs):
         rows = [dict(J[k], full_row=k, name=a.name, new_only=a.new_only, takes=takes_for(J[k], st, a.version, a.takes, bool(Q & set(J[k]['idx'])))) for k in sorted(ks)]
         if a.new_only:                  # a seed in the take: its key gets the job number and cannot hide an earlier take
@@ -128,8 +147,27 @@ def chosen_jobs(a, v):
 
 def launch(a):
     v = vdir(a.video); files = chosen_jobs(a, v)
-    n = len(files)
-    print(f'{n} jobs x timeout {a.timeout} s x ${PRICE_H}/h: worst case ${n * a.timeout / 3600 * PRICE_H:.2f}')
+    n = len(files)                                    # the whole round: the money is counted for all of it, in one wave or two
+    F = fc()
+    if a.first_only:                                   # voluntary: the hook-to-chapter-1 jobs alone, to check and hear before the rest
+        files = [f for f in files if not F.beyond(load(f))]
+        if not files: raise SystemExit('DIRECTED: --first-only: no job holds only the hook to chapter 1 (run prepare again)')
+        print(f'chapter 1 only: job(s) {[number(f) for f in files]}. Then: fetch --first-only, assemble --first-chapter, listen, and launch again.')
+    held = [f for f in files if F.hold(load(f), v.parent)]
+    if held:
+        files = [f for f in files if f not in held]
+        if not files: raise SystemExit(F.hold(load(held[0]), v.parent))
+        print(f'STOPS AFTER CHAPTER 1: launching job(s) {[number(f) for f in files]}; job(s) {[number(f) for f in held]} wait. Then: fetch, '
+              f'assemble --first-chapter (it checks the voice), and this launch command again.')
+    else:
+        note = None if a.first_only else next(filter(None, (F.concern(load(f), v.parent) for f in files)), None)
+        if note: print(note)
+        import launch_job as L                         # flat_review1:F1: left out only when this very job was voiced and fetched under this name
+        done = [f for f in files if not F.beyond(load(f)) and L.voiced_already(v.parent.name, prefix(a, number(f)), f)]
+        if done and len(done) < len(files):
+            files = [f for f in files if f not in done]
+            print(f'chapter 1 job(s) {[number(f) for f in done]} are voiced and fetched already (run record of the same job file): not launched again')
+    print(f'{len(files)} of {n} jobs x timeout {a.timeout} s x ${PRICE_H}/h: worst case ${len(files) * a.timeout / 3600 * PRICE_H:.2f}')
     p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), a.video, '--stage', 'voice', '--lines', str(v / f'{a.name}_joined_lines.json')], capture_output=True, text=True, cwd=ROOT)
     print(f'contract_check on {a.name}_joined_lines.json:', p.stdout.strip().splitlines()[-1])
     if p.returncode: raise SystemExit(p.stdout)
@@ -147,7 +185,11 @@ def fetch(a):
     import shutil
     sys.path.insert(0, str(HERE)); import launch_job as L, paidjob
     H = L.hf(); api = H.HfApi(); v = vdir(a.video)
-    numbers = [number(f) for f in chosen_jobs(a, v)]
+    files = chosen_jobs(a, v)
+    if a.first_only: files = [f for f in files if not fc().beyond(load(f))]      # the others were not launched: nothing of theirs is fetched
+    held = [number(f) for f in files if fc().hold(load(f), v.parent)]      # not launched: an older video's takes may sit under the same prefix
+    if held: print(f'job(s) {held} are held until the first-chapter check: not fetched')
+    numbers = [number(f) for f in files if number(f) not in held]
     ids = {}                                   # job number -> the newest job id with this prefix (read from the hub's own job list)
     for job in sorted(api.list_jobs(), key=lambda x: x.created_at):
         m = re.fullmatch(rf'{prefix(a, "")}(\d+)', (job.environment or {}).get('VOICE_PREFIX', ''))
@@ -158,7 +200,10 @@ def fetch(a):
         else:
             tar = H.hf_hub_download(L.REPO, f'{prefix(a, j)}/wav.tar', repo_type='dataset'); L.unpack(tar, d)
             print(f'job {j}: takes fetched; no job id found in costs.csv: run launch_job.py --fetch for its cost')
-        d.mkdir(parents=True, exist_ok=True); shutil.copy(jobfile(v, a.version, j), d / 'rows.json')      # what these takes say
+        d.mkdir(parents=True, exist_ok=True)
+        if (d / 'rows.json').exists() and (d / 'rows.json').read_bytes() != jobfile(v, a.version, j).read_bytes():
+            (d / 'analysis.json').unlink(missing_ok=True)      # another job under this number: the cached measures are of the old takes
+        shutil.copy(jobfile(v, a.version, j), d / 'rows.json')      # what these takes say
         try: shutil.copy(H.hf_hub_download(L.REPO, f'{prefix(a, j)}/words.json', repo_type='dataset'), d / 'words.json')
         except Exception: print(f'job {j}: no words.json (the takes will be transcribed here)')
 
@@ -619,12 +664,20 @@ def assemble(a):
     sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import heavylock; heavylock.acquire('directed assemble')      # Q12: a speech model and every take
     v = vdir(a.video); D = Direction(v, a.name); J = load(v / f'{a.name}_joined_lines.json')
     td = pathlib.Path(a.takes_dir); out = pathlib.Path(a.out or td / 'out'); out.mkdir(parents=True, exist_ok=True)
+    if a.first_chapter: J = J[:fc().through_chapter_1([r['sec'] for r in J])]
     for d in sorted(td.glob('j*')):
         f = jobfile(v, a.version, d.name[1:])
         if not (d / 'rows.json').exists(): (d / 'rows.json').write_text(f.read_text())
     res = by_words(analyse(td, J, D.lines), J)
     force = {int(k): t for k, t in (x.split('=') for x in a.force.split(',') if x)}
     chosen = pick(res, J, D, a.version, force)
+    if a.first_chapter:                              # the sample: joined raw, one gain, then measured; nothing else is made
+        audio, sr, rows = join_raw(chosen, J, D)
+        one_gain(audio, sr, out / 'chapter.wav'); (out / 'chapter_sentences.json').write_text(json.dumps(rows, indent=0, ensure_ascii=False))
+        code, text = fc().check(v.parent, out / 'chapter.wav', out / 'chapter_sentences.json', fc().key_of(v.parent, a.name, a.version))
+        print(text); print(f"his sample to hear: {out / 'chapter.wav'}")
+        if code: raise SystemExit(code)
+        return
     hook_n = sum(1 for r in D.lines if r['p'] < 4)
     if D.raw: hook, body = assemble_raw(a, v, D, J, chosen, out)
     else:
@@ -647,6 +700,8 @@ def main(argv):
     p.add_argument('--name', default='v5'); p.add_argument('--new-only', action='store_true'); p.add_argument('--quotes', action='store_true', help='voice passages the direction marks as a quote a little calmer'); p.add_argument('--from-job', type=int, default=1)
     p.add_argument('--timeout', type=int, default=1500); p.add_argument('--go', action='store_true'); p.add_argument('--into', default='')
     p.add_argument('--takes-dir', default=''); p.add_argument('--out', default=''); p.add_argument('--force', default='')
+    p.add_argument('--first-only', action='store_true', help='launch / fetch only the hook-to-chapter-1 jobs (advised for a new voice)')
+    p.add_argument('--first-chapter', action='store_true', help='assemble only hook to chapter 1 and run the first-chapter voice check on it')
     a = p.parse_args(argv)
     {'prepare': prepare, 'launch': launch, 'fetch': fetch, 'assemble': assemble}[a.step](a)
 

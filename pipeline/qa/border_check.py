@@ -199,6 +199,9 @@ def run(folder):
 def main(argv):
     if len(argv) < 1: print(__doc__); return 2
     folder = argv[0]
+    import scene_seams
+    said = scene_seams.not_judged(folder, 'BORDER')
+    if said: print(said); return 3      # 3 = not checked
     fails, notes, n = run(folder)
     if '--json' in argv: print(json.dumps(dict(fails=fails, notes=notes, checked=n), indent=1))
     else:

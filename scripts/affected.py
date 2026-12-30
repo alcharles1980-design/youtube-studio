@@ -33,7 +33,8 @@ UNKNOWN = 5      # seconds counted for a test file nobody has measured, when jud
 # what name search cannot see: (changed path pattern, the tests that run it, is that enough to call the file mapped?)
 HAND = (
     (r'\.github/workflows/', ('test_ci_shards.py', 'test_ci_timeouts.py', 'test_machinery_workflows.py', 'test_cloud_checks.py', 'test_ci_image.py'), True),
-    (r'\.githooks/|\.claude/hooks/', ('test_machinery_ship.py', 'test_machinery_install.py', 'test_machinery_secrets.py'), True),
+    (r'\.githooks/|\.claude/hooks/', ('test_machinery_ship.py', 'test_machinery_install.py', 'test_machinery_secrets.py', 'test_push_secrets.py',
+                                'test_push_fast.py', 'test_ship_fast.py'), True),
     # a shell script of scripts/ that no test names is still unknown: these run a few of them, not any
     (r'scripts/[^/]+\.sh$', ('test_machinery_ship.py', 'test_machinery_install.py', 'test_machinery_secrets.py'), False),
 )

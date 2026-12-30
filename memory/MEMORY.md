@@ -113,6 +113,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-29 · A test that lists a repo folder must be in a hand list or name its files: run test_affected after touching a test _(ops/one-command-dec29, unknown)_
 - 2026-12-30 · Matching a person by surname alone counts relatives as the founder: compare the whole name _(ops/story-standard-dec29, unknown)_
 - 2026-12-30 · A second hand-written list of video types blocked a type the codebook allows: read the one list _(ops/story-standard-dec29, unknown)_
+- 2026-12-30 · Measure a proposed check on judged material before building on it: the picture-to-words check was no better than chance _(ops/join-dec30, unknown)_
+- 2026-12-30 · Several reviewed changes ready at once: join them on one branch and ship once _(ops/join-dec30, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

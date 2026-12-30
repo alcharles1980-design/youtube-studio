@@ -11,6 +11,7 @@ in the file itself, not in the script:
   - LOUDNESS (integrated LUFS, true peak) and CLIPPING (astats)
   - FORMAT: duration, size, frame rate, audio/video length mismatch, audio sample rate
 usage: python pipeline/qa/final_check.py VIDEO.mp4 [OUT_PREFIX] [--expect-fps 30] [--expect-size 1920x1080] [--meta metadata.json]
+  --advice-after-first  only the first --chapters time (the hook's end) can make a HIGH; a hold into a later one is MEDIUM advice (a scene film)
   --meta  the video's metadata.json: its chapter times raise a hold that runs into a chapter start to HIGH
   --chapters WORK/chapters.json (seconds; render_video.py writes it from the page): wins over --meta, which can be stale
 Writes OUT_PREFIX.json and OUT_PREFIX.md (default: next to the video). Exit 1 when anything CRITICAL or HIGH is found.
@@ -46,7 +47,7 @@ def overlap(a0, a1, spans):
     return sum(max(0.0, min(a1, b1) - max(a0, b0)) for b0, b1 in spans)
 
 
-def run(video, expect_fps=30.0, expect_size='1920x1080', chapters=()):
+def run(video, expect_fps=30.0, expect_size='1920x1080', chapters=(), advice=()):
     info = probe(video)
     v = next(s for s in info['streams'] if s['codec_type'] == 'video')
     a = next((s for s in info['streams'] if s['codec_type'] == 'audio'), None)
@@ -92,7 +93,10 @@ def run(video, expect_fps=30.0, expect_size='1920x1080', chapters=()):
         if talk / span < VOICE_SHARE: continue
         seam = next((c for c in chapters if -1.0 <= c - x1 <= HOLD_SEAM), None)
         frz = overlap(x0, x1, freezes) >= 3.0
-        if seam is not None:
+        if seam is not None and seam in advice:      # a scene film's chapter break (scene_seams.py): told, never blocking
+            add('MEDIUM', 'HELD PICTURE INTO CHAPTER', x0, x1, f'nothing new on screen for {span:.1f} s, then the chapter at {mmss(seam)} starts (advice on a scene film: it blocks nothing)',
+                'add a picture, or a part that arrives on a later word, in visuals/SCENES.yaml')
+        elif seam is not None:
             add('HIGH', 'HELD PICTURE INTO CHAPTER', x0, x1, f'nothing new on screen for {span:.1f} s, then the chapter at {mmss(seam)} starts',
                 'end the chapter on a new picture or a closing card that lands on the last words, then a clean cut (P20, P21, M19)')
         else:
@@ -152,6 +156,6 @@ if __name__ == '__main__':
     chapters = [to_s(c['time']) for c in json.load(open(opt('--meta', '')))['chapters']][1:] if '--meta' in args else []
     if '--chapters' in args: chapters = json.load(open(opt('--chapters', '')))   # seconds, from the render itself (preferred)
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock; heavylock.acquire('final_check')      # Q12
-    res = run(str(video), float(opt('--expect-fps', 30)), opt('--expect-size', '1920x1080'), chapters)
+    res = run(str(video), float(opt('--expect-fps', 30)), opt('--expect-size', '1920x1080'), chapters, advice=chapters[1:] if '--advice-after-first' in args else ())
     out.with_suffix('.json').write_text(json.dumps(res, indent=1)); out.with_suffix('.md').write_text(markdown(res))
     print(markdown(res)); sys.exit(1 if res['counts']['CRITICAL'] + res['counts']['HIGH'] else 0)
