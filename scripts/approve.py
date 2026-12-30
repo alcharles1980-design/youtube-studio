@@ -104,18 +104,25 @@ def ledger_add(date, video, box, words, source, yn='yes', again=False):
     """Append one row (never edits an old one). -> False when the same date, video, words, answer and source are already there (one row per approval;
     with again=True (record --again, 19 Dec 2026) the source also has to match, so a same-day repeat of a short answer gets its own row)."""
     # a row taken from his topic message belongs to its own box: it never swallows a later `record` of the same words
-    if any((again or not r['source'].startswith("Albert's topic message, ")) and r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn and (not again or norm(r.get('source', source)) == norm(source)) for r in ledger_rows()): return False
+    had = ledger_rows(); new = dict(video=video, box=cell(box)[:140])
+    if any((again or not r['source'].startswith("Albert's topic message, ")) and r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn and (not again or norm(r.get('source', source)) == norm(source))
+           and not any(x['yn'] != yn and same_box(x, new) for x in had[i + 1:]) for i, r in enumerate(had)): return False      # another answer since: the same words are a new one
     t = LEDGER.read_text() if LEDGER.exists() else HEAD
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     LEDGER.write_text(t.rstrip('\n') + '\n' + f'| {date} | {cell(video)} | {cell(box)[:140]} | "{cell(words)}" | {yn} | {cell(source)} |\n')
     return True
 
 
+def same_box(a, b):
+    """do two ledger rows answer the same box of the same video? The label is our own and cut short, so what was written on the box after it (an answer, "(asked ...)", a note) is left out."""
+    x, y = (re.split(r' Albert \(| +\(asked| +\(his topic message| +\[rounds when recorded', r['box'])[0].strip() for r in (a, b))
+    return a['video'] == b['video'] and (x == y or x.startswith(y + ' ') or y.startswith(x + ' '))
+
+
 def in_force(rows):
-    """the rows without the yes rows that a later "not yet" on the same video and box took back: what a tool that reads only the ledger may act on"""
-    label = lambda r: re.split(r' Albert \(| \[rounds when recorded', r['box'])[0].rstrip()      # rows written before 29 Dec 2026 can carry an answer inside the label
-    same = lambda y, x: y['video'] == x['video'] and (label(y) == label(x) or label(y).startswith(label(x) + ' '))
-    return [r for i, r in enumerate(rows) if not (r['yn'] == 'yes' and any(x['yn'] == 'not-yet' and same(r, x) for x in rows[i + 1:]))]
+    """the rows without the yes rows that a LATER row (by place in the ledger, not by date) on the same video and box took back with a "no" or a "not yet": what a tool that
+    reads only the ledger may act on. A yes written after that counts again."""
+    return [r for i, r in enumerate(rows) if not (r['yn'] == 'yes' and any(x['yn'] in ('no', 'not-yet') and same_box(r, x) for x in rows[i + 1:]))]
 
 
 def folder_of(arg):
@@ -180,7 +187,9 @@ def record(a):
         print('Do that work first, or record with --overtakes (they are then marked "[~] overtaken by Albert\'s word <date>", never ticked). Nothing was changed.', file=sys.stderr); sys.exit(2)
     form = f'**Albert ({d}{SUFFIX[yn]}):** "{words}"'
     # --again (19 Dec 2026, PILOT_LESSONS 103): he can give the same short answer ("Yes") to two different questions on one day; the ledger row's source tells them apart.
-    if not opt.get('again') and any(norm(words) == norm(x.group(5)) and e.YN[x.group(4)] == yn for x in FORM.finditer(b.group(4))): die('that word is already on this box (if he really said it again, to a new question, add --again)')
+    said = list(FORM.finditer(b.group(4)))
+    cut = max((i for i, x in enumerate(said) if e.YN[x.group(4)] != yn), default=-1)      # his words since the last different answer: an earlier one was taken back
+    if not opt.get('again') and any(norm(words) == norm(x.group(5)) for x in said[cut + 1:]): die('that word is already on this box (if he really said it again, to a new question, add --again)')
     text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4))                                    # the question is answered
     mark = ' ' if no and b.group(2) in 'xX' else 'x' if not no and b.group(2) == ' ' else b.group(2)      # a no or a not yet after his yes: the box is open again
     lines[n] = f'{b.group(1)}{mark}{b.group(3)}{text.rstrip()} {form}'
@@ -462,7 +471,7 @@ def settled(e, folder, want, text):
 def topic_boxes_recorded():
     """One line per box ticked from a topic message, for the report he sees: a false record is visible to him."""
     return [f"{r['video']}: \"{r['box'].split(' (date')[0]}\" ticked {r['date']} from your topic message \"{r['words']}\" ({r['source'][len(TOPIC_SOURCE):].split('; standing decisions')[0]})"
-            for r in ledger_rows() if r['yn'] == 'yes' and r['source'].startswith(TOPIC_SOURCE)]
+            for r in in_force(ledger_rows()) if r['yn'] == 'yes' and r['source'].startswith(TOPIC_SOURCE)]
 
 
 def topic_record(folder):
