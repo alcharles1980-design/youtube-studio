@@ -32,3 +32,7 @@ Look: SpaceX v6/v7 (Albert: excellent). Realistic vivid photography; not cartoon
 - No cars, vans or lorry cabs (badges and number plates); plain trailers or hand carts. Shop windows hold plain pottery only, no cards. People: plain coats, bare heads.
 - Hands: hide them behind the body or keep the person distant; never two people working on one object.
 - Portraits come back right of centre whatever is asked: say so, and put the text on the left (at: L). Check the corners for signature-like marks.
+- One painted Dario in the whole film: the same description and brushwork every time; compare each new portrait with an_p03_04 and an_p15_01 before it is used.
+- Night interiors: ask for soft neutral lamp light and calm colours; "brass lamps glowing" turned a corridor strong yellow.
+- Coins: "smooth blank-faced gold coins"; plain "gold coins" came back with heads and pseudo-lettering even when "smooth" was asked beside them.
+- Queues: ask for the view from the back of the line, one behind another; "seen from behind along a wall" drew men side by side facing the bricks. Shop doors: "clear glass with nothing on it", or a paper notice with fake text appears.
