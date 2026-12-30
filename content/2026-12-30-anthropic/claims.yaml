@@ -119,7 +119,7 @@ claims:
   quote: a year ago, we were all working at OpenAI and trying to make this focused bet on basically scaling plus safety
   retrieved: '2026-12-29'
   saved: research/sources/fli-2022-03-04-amodei-excerpt.txt
-  note: The sentence goes on. A look back of about one year.
+  note: The sentence goes on. A look back of about one year. Speaker checked 30 Dec 2026 in the publisher's transcript, "Dario Amodei:"; the label is now in the saved file.
 - id: c09
   fact: 'Amodei in March 2022: the wish for a company built only for that bet.'
   says:
@@ -1343,7 +1343,7 @@ claims:
   stale_after: '2027-01-20'
   counterparty: Microsoft Corporation
   counterparty_checked: 2026-12-29 0001193125-26-436133
-  note: 'Not cancellable except for Microsoft''s uncured breach or some undelivered parts. Microsoft''s 10-Q: Anthropic not stated.'
+  note: 'First signed November 2025, amended February to November 2026: never "a new contract of 2026". Not cancellable except for Microsoft''s uncured breach or some undelivered parts. Microsoft''s 10-Q: Anthropic not stated.'
 - id: c88
   fact: 'Google: at least about 121.3 billion dollars, April 2026 to July 2033, used or not.'
   says:
@@ -1363,7 +1363,7 @@ claims:
   stale_after: '2027-01-20'
   counterparty: Google LLC (Alphabet Inc.)
   counterparty_checked: 2026-12-29 0001652044-26-000084
-  note: 'Not cancellable except for Google''s uncured breach. A page break splits the quote. Alphabet''s 10-Q: Anthropic not stated.'
+  note: 'Signed March 2026, amended May to October 2026. Not cancellable except for Google''s uncured breach. A page break splits the quote. Alphabet''s 10-Q: Anthropic not stated.'
 - id: c89
   fact: 'Amazon: at least 110 billion dollars, May 2026 to April 2036, used or not.'
   says:
@@ -1382,7 +1382,7 @@ claims:
   stale_after: '2027-01-20'
   counterparty: Amazon.com, Inc.
   counterparty_checked: 2026-12-29 0001018724-26-000040
-  note: 'If it buys less it pays the difference. Amazon''s side: next row.'
+  note: 'Signed April 2026. If it buys less it pays the difference. Amazon''s side: next row.'
 - id: c90
   fact: 'Amazon''s own words for the same deal: more than 100 billion dollars over ten years.'
   says: []
@@ -4699,7 +4699,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
-  note: Money customers paid ahead added another 1.7bn; money customers still owed took cash away. So 6.6bn is real cash, but not a sign that costs are covered for good.
+  note: 'Payables, accrued costs AND other liabilities, not only bills. NEVER "4.4 of the 6.6 billion is bills not yet paid": money customers still owed took away 7.1bn (c342), and all five timing items together added only 0.4bn (c343).'
 - id: c318
   fact: 'Equipment it bought with cash in the same nine months: 0.9 billion dollars.'
   says: []
@@ -4994,3 +4994,85 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: 'not a deal: a funding condition, the deal itself is in c282'
   note: The clearest link in the filing between an investor's money and its computers TODAY. It ends if certain Amazon deals end. It does not say the money must be spent at Amazon. SAY "Amazon has promised 15 billion more, in steps, as computers it supplies are delivered".
+- id: c338
+  fact: "The company's own warning: it expects to use significant cash for the foreseeable future."
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 170
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: "we expect these investments to result in significant net cash used in operating and investing activities for the foreseeable future"
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: "Show beside the 6.6 billion (c70). An expectation about running and investing together, not a loss of cash already made."
+- id: c339
+  fact: "Pentagon case, California: the court called the government's actions retaliation for speech."
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-27'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 77
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: "The court ruled that the Challenged Actions were retaliatory acts meant to punish us for speech protected under the First Amendment to the United States Constitution"
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: "The company's account of the ruling; the opinion itself is not saved. Appealed (c160). Never without c340: the Washington court rejected this claim."
+- id: c340
+  fact: "Pentagon case, Washington: the appeals court rejected the retaliation claim."
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-25'
+  source: US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War, No. 26-1049, opinion of 25 Sep 2026 (Katsas; Henderson dissenting)
+  url: https://media.cadc.uscourts.gov/opinions/docs/2026/09/26-1049-2194984.pdf
+  kind: primary
+  quote: "we can discern no causal connection between the two"
+  retrieved: '2026-12-30'
+  saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  note: "Printed opinion page 41, majority, 2 to 1. It found Claude was removed because Anthropic refused a contract term, not because of its advocacy. Rehearing asked (c222). Show with c339."
+- id: c341
+  fact: "JPMorgan is one of the banks selling the shares."
+  says: []
+  used_in:
+  - outline
+  value: 98000000
+  unit: shares
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 329
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: "J.P. Morgan Securities LLC | 98,000,000"
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: "Underwriter table: 98 million of 980 million shares. Bookrunner; the two lead banks are Goldman Sachs and Morgan Stanley."
+- id: c342
+  fact: "The other timing items in the cash figure, nine months of 2026: money customers still owed took away 7.076 billion dollars."
+  says: []
+  used_in:
+  - outline
+  value: -7076000000
+  unit: USD
+  stale_after: '2027-01-20'
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-13
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: "Accounts receivable, net | (10) | (90) | (834) | (500) | (7,076)"
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: "The largest timing item, and it goes the other way from c317. Same table: prepaid +1,435, leases -11, paid ahead +1,702."
+- id: c343
+  fact: "All five timing items together added only about 0.4 billion dollars of the 6.6 billion."
+  says: []
+  used_in:
+  - outline
+  value: 427000000
+  unit: USD
+  as_of: '2026-09-30'
+  kind: own
+  calc: c342 + c317 + 1435000000 - 11000000 + 1702000000
+  stale_after: '2027-01-20'
+  note: "Our sum of the five lines under 'Changes in operating assets and liabilities', page F-13 (the three typed figures: prepaid, leases, paid ahead). So c317 may not be taken out of the 6.6 billion on its own."
