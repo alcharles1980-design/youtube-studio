@@ -2,7 +2,7 @@
 
 `NN_name.yaml`, one a chapter. Join: `python3 content/2026-12-30-anthropic/visuals/join_scenes.py` -> `../SCENES.yaml`, `../image_notes.yaml`, `../shots.json` (generated; never edit). Read `../STYLE_SHEET.md` first.
 
-- All nine parts are written in full (`scenes:`), 265 pictures (the 278 were cut to 265 on 30 Dec; prompts follow the sample lessons at the end of STYLE_SHEET.md). Edit a part, never the generated files. Seven `arch:` photos: `../../handoff/09-art-director-to-source-researcher.md`.
+- All nine parts are written in full (`scenes:`), 281 pictures on script draft 3 (splits keep every photo at 6 s or less; prompts follow the sample lessons at the end of STYLE_SHEET.md). The seven archive photos are ordered as made until sources.yaml has rows. Edit a part, never the generated files. Seven `arch:` photos: `../../handoff/09-art-director-to-source-researcher.md`.
 - One picture: `{f: first words it covers, on: word the text lands on, t: screen text, k: label|key phrase|figure|date|name|quote|sum, at: TL|TR|BL|BR|R|L|LB, rows: [ledger ids], sh: "framing place angle kind tone", set: setting name (once in the film), s: what is seen, people: true, portrait: true, q: {who, when, where}, arch: archive search words, g: graphic}`.
 - sh letters: w/m/c, i/o, a/g, p/i/m/d/c (photo, illustration, map, document, chart), w/c. Same framing+kind at most 2 in a row.
 - Spoken words and times are cut from script.md by the join; paragraph numbers count from 0 (hook 0-5). Times are estimates at 2.7 words a second.

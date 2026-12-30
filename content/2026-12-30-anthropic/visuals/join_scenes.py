@@ -3,6 +3,7 @@
   python3 content/2026-12-30-anthropic/visuals/join_scenes.py [--script drafts/script_draft2.md] [--check]
 Times are ESTIMATES from the word count (WPS); the builder re-times from the voice. Spoken words are cut from the script, never typed."""
 import json, pathlib, re, sys, yaml
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / 'pipeline/qa')); import scene_plan
 HERE = pathlib.Path(__file__).resolve().parent; VIDEO = HERE.parent; WPS = 2.7
 SH = dict(framing=dict(w='wide', m='medium', c='close'), place=dict(i='inside', o='outside'), angle=dict(a='aerial', g='ground'),
           kind=dict(p='photo', i='illustration', m='map', d='document', c='chart'), tone=dict(w='warm', c='cool'))
@@ -20,6 +21,24 @@ def paragraphs(path):
     return out
 def norm(s): return ' '.join(re.sub(r'[^a-z0-9$ ]', '', s.lower().replace('-', ' ')).split())
 def nums(s): return {n.replace(',', '') for n in re.findall(r'\d[\d,]*(?:\.\d+)?', str(s))}
+def number_styles(scenes):
+    """number_style (channel/imagery_targets.json r19.v5) on every picture that shows a number, named after what is DRAWN (build_scenes passes it to page2.html's O.tag):
+    a graphic keeps its own (bars B, gauge G, one big figure T); words over a picture are drawn as T big type, C rolling digits, L words on a timeline ribbon or O a small label,
+    chosen so that two number pictures in a row differ."""
+    steps = []
+    for x in (x for sc in scenes for x in sc['pictures']):
+        if not any(re.search(r'\d', str(w)) for w in scene_plan.shown_text(x, None)): continue
+        g, t = x.get('graphic'), x['text']; d = (g or {}).get('design')
+        if g: fixed = 'G' if 'rings' in g or d == 'share' else 'B' if 'bars' in g or d == 'compare' or len(g.get('terms', [])) > 1 else 'T'
+        elif t['type'] == 'quote': fixed = 'T'
+        else: fixed = None
+        ways = {'date': 'LO', 'figure': 'CT', 'sum': 'CT'}.get(t['type'], 'OT') + 'TOCL'
+        steps.append((x, fixed, ways))
+    last = None
+    for n, (x, fixed, ways) in enumerate(steps):
+        nxt = steps[n + 1][1] if n + 1 < len(steps) else None
+        style = fixed or next(w for w in ways if w not in (last, nxt))
+        x['text']['number_style'] = last = style
 def main(a):
     script = VIDEO / (a[a.index('--script') + 1] if '--script' in a else 'script.md'); P = paragraphs(script)
     rows = {str(r['id']): r for r in yaml.safe_load((VIDEO / 'claims.yaml').read_text())['claims']}
@@ -74,6 +93,7 @@ def main(a):
                     text_el = dict(type=x['k'], words=x['t'], arrives_on=x['on'], place=AT[x['at']],
                                    at_about_s=round(t0 + sum(q['seconds'] for q in pics) + max(0, norm(span).find(norm(x['on']))) / max(1, len(norm(span))) * secs, 2))
                     if x.get('q'): text_el.update(x['q']); text_el['design'] = 'side'
+                    if x.get('small'): text_el['small'] = x['small']      # the exact quotation in small print, where the voice does not say it
                     pic = dict(file=file, from_words=x['f'], words=span, seconds=secs, text=text_el, layout='photo')
                     if x.get('rows'): pic['rows'] = x['rows']
                     if arch: pic.update(credit='Photo: (source to be filled from sources.yaml)', archive_wanted=arch)
@@ -106,6 +126,7 @@ def main(a):
     out = {}
     for c, o in outline: out[c] = out.get(c, 0) + o['n']
     planned = sum(count.values()) + sum(out.values())
+    number_styles(scenes)
     arch = sum(1 for s in scenes for q in s['pictures'] if q.get('archive_wanted')); gr = sum(1 for s in scenes for q in s['pictures'] if q.get('graphic'))
     print(f'written in full: {count} = {sum(count.values())} (new pictures {len(notes)}, of them graphic backdrops {gr}; archive {arch}); outlined: {out} = {sum(out.values())}; total {planned}; script {script.name}')
     if fails: return 1

@@ -183,14 +183,6 @@
   "tone": "cool",
   "setting": "half-filled hardware shelves"
  },
- "an_p05_02": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "aerial",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "headphones on the table"
- },
  "an_p05_03": {
   "framing": "wide",
   "place": "outside",
@@ -327,14 +319,6 @@
   "tone": "cool",
   "setting": "rain on the shop street"
  },
- "an_p08_04": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "queue round the block"
- },
  "an_p08_05": {
   "framing": "medium",
   "place": "outside",
@@ -342,6 +326,22 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "rented cooling containers"
+ },
+ "an_p08_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "donation box"
+ },
+ "an_p08_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "wrapped parcel with a ribbon"
  },
  "an_p09_01": {
   "framing": "wide",
@@ -423,14 +423,6 @@
   "tone": "cool",
   "setting": "research lab benches of hardware"
  },
- "an_p10_05": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "engineers at a cabinet"
- },
  "an_p10_06": {
   "framing": "close",
   "place": "inside",
@@ -438,14 +430,6 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "library table with laptops"
- },
- "an_p10_07": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "empty public square"
  },
  "an_p11_01": {
   "framing": "wide",
@@ -663,14 +647,6 @@
   "tone": "warm",
   "setting": "lone climber on a path"
  },
- "an_p15_08": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "stacked boards"
- },
  "an_p16_01": {
   "framing": "close",
   "place": "inside",
@@ -767,7 +743,15 @@
   "tone": "warm",
   "setting": "row of blank cheques"
  },
- "an_p18_01": {
+ "an_p18_09": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "brick warehouse campus at morning"
+ },
+ "an_p18_10": {
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
@@ -782,14 +766,6 @@
   "kind": "illustration",
   "tone": "warm",
   "setting": "portrait on ochre ground"
- },
- "an_p18_03": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "desert highway to glass towers, Gulf dawn"
  },
  "an_p18_04": {
   "framing": "close",
@@ -847,13 +823,13 @@
   "tone": "warm",
   "setting": "two blank brass doorplates on the green door"
  },
- "an_p19_03": {
+ "an_p19_09": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "Abu Dhabi corniche at noon"
+  "setting": "stone pillars at dusk"
  },
  "an_p19_04": {
   "framing": "medium",
@@ -919,14 +895,6 @@
   "tone": "warm",
   "setting": "tally notches carved in a beam"
  },
- "an_p20_08": {
-  "framing": "medium",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "lorry of new cabinets at a loading bay"
- },
  "an_p21_01": {
   "framing": "wide",
   "place": "inside",
@@ -935,14 +903,6 @@
   "tone": "warm",
   "setting": "coin casting a huge shadow on a plaster wall"
  },
- "an_p21_02": {
-  "framing": "medium",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "paper boat fleet on still water"
- },
  "an_p21_03": {
   "framing": "medium",
   "place": "inside",
@@ -950,6 +910,14 @@
   "kind": "chart",
   "tone": "warm",
   "setting": "ledger cabinet with a lantern"
+ },
+ "an_p21_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "paper boat fleet on still water"
  },
  "an_p22_01": {
   "framing": "wide",
@@ -967,13 +935,13 @@
   "tone": "warm",
   "setting": "coin sorting tray"
  },
- "an_p22_03": {
-  "framing": "close",
+ "an_p22_08": {
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a slice taken from a round loaf"
+  "setting": "shelf of plain white boxes"
  },
  "an_p22_04": {
   "framing": "close",
@@ -982,6 +950,14 @@
   "kind": "chart",
   "tone": "warm",
   "setting": "measuring jug a third full"
+ },
+ "an_p22_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a slice taken from a round loaf"
  },
  "an_p22_05": {
   "framing": "wide",
@@ -999,14 +975,6 @@
   "tone": "cool",
   "setting": "umbrella stand of identical umbrellas"
  },
- "an_p22_07": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "lighthouse with a box at its door"
- },
  "an_p23_01": {
   "framing": "medium",
   "place": "outside",
@@ -1022,6 +990,14 @@
   "kind": "document",
   "tone": "cool",
   "setting": "blank bound prospectus on a lectern"
+ },
+ "an_p23_07": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a fountain pen beside a bound booklet"
  },
  "an_p23_03": {
   "framing": "wide",
@@ -1151,6 +1127,30 @@
   "tone": "warm",
   "setting": "container train across a plain"
  },
+ "an_p26_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "order desk with a closed ledger"
+ },
+ "an_p26_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two lamps on a wide desk"
+ },
+ "an_p26_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two brass keys on one ring"
+ },
  "an_p26_03": {
   "framing": "close",
   "place": "inside",
@@ -1175,12 +1175,20 @@
   "tone": "warm",
   "setting": "two piles of files on a warehouse floor"
  },
- "an_p27_01": {
+ "an_p26_08": {
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
+  "setting": "half painted plank"
+ },
+ "an_p27_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
   "setting": "seven pens in a row on linen"
  },
  "an_p27_02": {
@@ -1223,6 +1231,14 @@
   "tone": "warm",
   "setting": "container ship at a quay"
  },
+ "an_p28_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "open cash box and rent key"
+ },
  "an_p28_04": {
   "framing": "wide",
   "place": "outside",
@@ -1230,14 +1246,6 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "rocket on a distant pad at dusk"
- },
- "an_p28_05": {
-  "framing": "medium",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "receipt along a station platform"
  },
  "an_p28_06": {
   "framing": "medium",
@@ -1335,6 +1343,14 @@
   "tone": "cool",
   "setting": "half-built rope bridge"
  },
+ "an_p31_07": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a single brass spinning top"
+ },
  "an_p31_04": {
   "framing": "close",
   "place": "inside",
@@ -1351,11 +1367,27 @@
   "tone": "cool",
   "setting": "crowd at a green door in cold November light"
  },
+ "an_p32_08": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "coin spillway"
+ },
+ "an_p32_09": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "seven crates on a dock"
+ },
  "an_p32_02": {
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
   "setting": "prospectus bound book thudding onto the counter"
  },
@@ -1399,14 +1431,6 @@
   "tone": "warm",
   "setting": "funnel of coins"
  },
- "an_p33_01": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "Times Square frontage at dawn"
- },
  "an_p33_02": {
   "framing": "medium",
   "place": "inside",
@@ -1414,6 +1438,14 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "two chairs by a tall bank window"
+ },
+ "an_p33_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "Times Square frontage at dawn"
  },
  "an_p33_03": {
   "framing": "wide",
@@ -1519,6 +1551,22 @@
   "tone": "warm",
   "setting": "a gift box with its ribbon untied"
  },
+ "an_p35_09": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "glove reclaiming a box lid"
+ },
+ "an_p36_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "giant bank vault door ajar"
+ },
  "an_p36_01": {
   "framing": "wide",
   "place": "outside",
@@ -1526,14 +1574,6 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "granary silos at harvest"
- },
- "an_p36_02": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "giant bank vault door ajar"
  },
  "an_p36_03": {
   "framing": "wide",
@@ -1567,6 +1607,14 @@
   "tone": "warm",
   "setting": "ballot box with one gold token on top"
  },
+ "an_p37_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a heavy brass weight on a cushion"
+ },
  "an_p37_03": {
   "framing": "wide",
   "place": "outside",
@@ -1574,6 +1622,22 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "ship's wheel on a bridge at sea"
+ },
+ "an_p37_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "empty brass coin tray"
+ },
+ "an_p37_05": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "ladder against a green wall"
  },
  "an_p37_04": {
   "framing": "medium",
@@ -1615,6 +1679,14 @@
   "tone": "cool",
   "setting": "three tear-off blank day cards on a wall"
  },
+ "an_p38_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a wax sealed blank order"
+ },
  "an_p38_05": {
   "framing": "wide",
   "place": "inside",
@@ -1622,6 +1694,14 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "two red lines painted on a concrete floor"
+ },
+ "an_p38_09": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a grounded drone under a cloth"
  },
  "an_p38_06": {
   "framing": "medium",
@@ -1703,6 +1783,14 @@
   "tone": "cool",
   "setting": "federal courthouse, Washington (archive)"
  },
+ "an_p39_09": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty appeals bench"
+ },
  "an_p40_01": {
   "framing": "wide",
   "place": "inside",
@@ -1743,14 +1831,6 @@
   "tone": "cool",
   "setting": "warning flag on an empty beach"
  },
- "an_p41_01": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "revolving turnstile with no queue"
- },
  "an_p41_02": {
   "framing": "medium",
   "place": "inside",
@@ -1783,38 +1863,6 @@
   "tone": "cool",
   "setting": "torn chain fence at a yard"
  },
- "an_p42_01": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "sheet music on a stand with blank staves"
- },
- "an_p42_03": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "a row of mailboxes stuffed"
- },
- "an_p42_04": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "four flagpoles in wind"
- },
- "an_p42_05": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "aerial",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "empty jury box"
- },
  "an_p42_06": {
   "framing": "medium",
   "place": "inside",
@@ -1822,6 +1870,14 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "a robot arm stopped mid-air in a workshop"
+ },
+ "an_p42_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a cracked cup on a workbench"
  },
  "an_p42_07": {
   "framing": "wide",
@@ -1831,13 +1887,45 @@
   "tone": "cool",
   "setting": "toppled chess pieces"
  },
- "an_p43_01": {
+ "an_p42_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "sheet music on a stand with blank staves"
+ },
+ "an_p42_04": {
   "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "four flagpoles in wind"
+ },
+ "an_p42_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a row of mailboxes stuffed"
+ },
+ "an_p42_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "empty jury box"
+ },
+ "an_p43_03": {
+  "framing": "medium",
   "place": "outside",
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "roundabout seen from straight above"
+  "setting": "shopping bags left on a tram seat"
  },
  "an_p43_02": {
   "framing": "medium",
@@ -1847,14 +1935,6 @@
   "tone": "warm",
   "setting": "water wheel turning a mill"
  },
- "an_p43_03": {
-  "framing": "close",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "shopping bags left on a tram seat"
- },
  "an_p43_04": {
   "framing": "wide",
   "place": "outside",
@@ -1862,6 +1942,14 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "a retiree on a garden bench with an envelope, from behind"
+ },
+ "an_p43_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "wall clock near the hour"
  },
  "an_p44_01": {
   "framing": "wide",
@@ -1878,6 +1966,22 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "two small buckets beside one very large tank"
+ },
+ "an_p44_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one drop into an empty tank"
+ },
+ "an_p44_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one crate in a shaft of light"
  },
  "an_p44_03": {
   "framing": "wide",
@@ -1902,6 +2006,14 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "shop front shuttered at night, lights going out"
+ },
+ "an_p45_09": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "dominoes on a long table"
  },
  "an_p45_02": {
   "framing": "close",
@@ -1991,6 +2103,14 @@
   "tone": "warm",
   "setting": "river splitting into a great lake seen from high up"
  },
+ "an_p47_03": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a river delta from above"
+ },
  "an_p47_02": {
   "framing": "wide",
   "place": "outside",
@@ -2014,14 +2134,6 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "drafting room of hardware prototypes"
- },
- "an_p48_03": {
-  "framing": "medium",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "a market seller handing over goods at a stall"
  },
  "an_p48_04": {
   "framing": "close",
@@ -2069,7 +2181,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "black bars on a page under a desk lamp, low angle"
+  "setting": "two empty ruled lines"
  },
  "an_p50_01": {
   "framing": "wide",
@@ -2091,9 +2203,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
-  "setting": "letterbox with a sealed envelope"
+  "setting": "sealed envelope on a desk"
  },
  "an_p50_04": {
   "framing": "wide",
@@ -2117,6 +2229,22 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "shop counter with one coin and a long blank receipt"
+  "setting": "red string to the back door"
+ },
+ "an_p51_04": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "red string under a door"
+ },
+ "an_p51_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "illustration",
+  "tone": "warm",
+  "setting": "last portrait, waiting for a question"
  }
 }

@@ -36,3 +36,4 @@ Look: SpaceX v6/v7 (Albert: excellent). Realistic vivid photography; not cartoon
 - Night interiors: ask for soft neutral lamp light and calm colours; "brass lamps glowing" turned a corridor strong yellow.
 - Coins: "smooth blank-faced gold coins"; plain "gold coins" came back with heads and pseudo-lettering even when "smooth" was asked beside them.
 - Queues: ask for the view from the back of the line, one behind another; "seen from behind along a wall" drew men side by side facing the bricks. Shop doors: "clear glass with nothing on it", or a paper notice with fake text appears.
+- Number pictures: number_style is set by join_scenes.py from what is drawn (graphic: bars, gauge or big figure; words: big card, rolling digits, timeline bar, small label); page2.html O.tag draws the last three differently.
