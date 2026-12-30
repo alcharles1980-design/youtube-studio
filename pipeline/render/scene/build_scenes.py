@@ -367,7 +367,7 @@ def full_el(shot, pic, key, t, end):
     elif kind == 'list':
         e.update(k='glist', items=[[esc(str(x['n'])), esc(x['text']), delays[id(x)]] for x in ps], mark=esc(g.get('unknown', '')))
     elif kind == 'document':
-        e.update(k='gdoc', box=[120, 232, 1680, B - 232 - 6], kick=esc(g.get('note', '')), tight=int(k > 2), size=92 if k < 3 else 74, msize=66 if k < 3 else 56, rows=3 if k < 3 else 0, lines=[[esc(x['text']), delays[id(x)]] for x in ps])
+        e.update(k='gdoc', box=[120, 232, 1680, B - 232 - 6], kick=esc(g.get('note', '')), tight=int(len(ps) > 2), size=92 if len(ps) < 3 else 74, msize=66 if len(ps) < 3 else 56, rows=3 if len(ps) < 3 else 0, lines=[[esc(x['text']), delays[id(x)]] for x in ps])
     elif kind == 'map':
         v = VIEWS.get(key)
         if not v: sys.exit(f'SCENE BUILD FAIL: {key} is a map with no view in graphics.yaml')
@@ -526,6 +526,14 @@ html = (open(HERE / 'page2.html').read().replace('__BEATS__', json.dumps(BEATS))
         .replace('__MAP__', MAPFILE.read_text() if MAPFILE else '{}').replace('__FACES__', '{}').replace('__LOGO__', '""').replace('__TOTAL__', str(round(TOTAL, 3))))
 out = work / ('hook.html' if mode == 'hook' else 'page.html'); out.write_text(html)
 import glyphs; glyphs.check_file(out)
+docs = [(b['id'], round((o['t0'] + o['t1']) / 2, 3)) for b in BEATS for o in b['add'] if o['k'] == 'gdoc']      # the sizes above are a start: the page fits them to the frame
+if docs:
+    import docfit
+    bad = None
+    try: bad = docfit.overfull(out, docs)
+    finally:
+        if bad != []: out.unlink()      # a page that was not measured, or has cut lines, is never left to be filmed
+    if bad: sys.exit(f'SCENE BUILD FAIL: a document graphic does not fit its frame even at the smallest readable size: {", ".join(bad)}: fewer or shorter lines')
 json.dump(dict(T0=T0, TOTAL=TOTAL, mode=mode, beats=[{k: b[k] for k in ('t0', 'dur', 'para', 'id', 'add')} for b in BEATS], whole=WHOLE, parts=PARTS), open(work / ('hook_meta.json' if mode == 'hook' else 'meta.json'), 'w'))
 (work / 'build_warnings.txt').write_text('\n'.join(WARN))
 ds = [b['dur'] for b in BEATS]

@@ -78,6 +78,62 @@ def test_new_video_keeps_a_file_somebody_wrote():
         assert r.returncode != 0 and 'visuals/hook_page.py' in r.stderr and 'visuals/spec.py' not in r.stderr, r.stderr
         assert not (video / 'visuals/scene.yaml').exists() and (video / 'visuals/hook_page.py').read_text() == '# mine\n'
 
+def document_video(d, lines):
+    """the made-up video with a document graphic (a note, `lines`) over its body picture, which also opens a chapter (kicker over the headline)"""
+    video = made_up(d); f = video / 'visuals/parts/01.yaml'
+    g = dict(title='What the filing says', note='Form S-1', lines=[dict(text=t, on='Pears') for t in lines])
+    f.write_text(f.read_text().replace('set: room1,', f'set: room1, g: {json.dumps(g)},'))
+    s = video / 'visuals/scene.yaml'; s.write_text(s.read_text().replace('tail_s: 8', 'tail_s: 0'))      # no end screen after a graphic
+    r = run(SCENE / 'join_scenes.py', video); assert r.returncode == 0, r.stdout + r.stderr
+    with wave.open(str(video / 'voice/body.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(bytes(480000))      # 30 s: time for any number of lines
+    return video
+
+def has_browser():
+    try:
+        from playwright.sync_api import sync_playwright
+        if pathlib.Path('/opt/pw-browsers').is_dir(): os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/opt/pw-browsers')
+        with sync_playwright() as p: p.chromium.launch().close()
+        return True
+    except Exception as e:
+        if isinstance(e, ImportError) or "Executable doesn" in str(e): return False
+        raise
+
+def outside_the_frame(work):
+    """film's own page in a browser -> (lines of the document shown, those that end below or beside its frame)"""
+    from playwright.sync_api import sync_playwright
+    meta = json.loads((work / 'meta.json').read_text()); o = next(o for b in meta['beats'] for o in b['add'] if o['k'] == 'gdoc'); t = (o['t0'] + o['t1']) / 2
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport=dict(width=1920, height=1080)); pg.goto((work / 'page.html').as_uri())
+        pg.evaluate(f'render({t})'); pg.evaluate('document.fonts.ready'); pg.evaluate(f'render({t})')
+        got = pg.evaluate("""() => { const L = [...document.querySelectorAll('#fx div')].filter(e => e.style.display === 'table'), d = L[0].parentElement;
+          return [L.length, [...d.children].filter(e => e.textContent.trim() && (e.offsetTop + e.offsetHeight > d.clientHeight || e.offsetLeft + e.offsetWidth > d.clientWidth)).map(e => e.textContent)]; }""")
+        b.close()
+    return got
+
+FOUR = ['Cash left after day-to-day bills from January to September: $6.6 billion', 'Timing inside it: unpaid bills up, money customers still owed down',
+        'Its warning: significant cash will be used for the foreseeable future', 'And the company says it may never make a profit on a yearly basis']
+
+def test_a_document_is_measured():
+    """every line of a document graphic is inside its frame on the built page, or the build stops (the sizes used to come from a leftover loop counter)"""
+    if not has_browser(): print('test_a_document_is_measured: NOT RUN, no browser on this machine (the build itself refuses there: test_a_document_needs_a_browser)'); return
+    with tempfile.TemporaryDirectory() as d:
+        video = document_video(d, FOUR); work = pathlib.Path(d) / 'work'
+        r = run(SCENE / 'build_page.py', video, work); assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
+        n, out = outside_the_frame(work); assert n == 4 and not out, (n, out)
+    with tempfile.TemporaryDirectory() as d:
+        video = document_video(d, [' '.join([t] * 2) for t in FOUR * 3]); work = pathlib.Path(d) / 'work'
+        r = run(SCENE / 'build_page.py', video, work)
+        assert r.returncode != 0 and 'does not fit' in r.stderr and 's1.0' in r.stderr, r.stdout[-2000:] + r.stderr[-2000:]
+        assert not (work / 'page.html').exists()
+
+def test_a_document_needs_a_browser():
+    """a page that cannot be measured is not built"""
+    with tempfile.TemporaryDirectory() as d:
+        video = document_video(d, FOUR[:2]); (pathlib.Path(d) / 'no/playwright').mkdir(parents=True)
+        (pathlib.Path(d) / 'no/playwright/__init__.py').write_text("raise ImportError('none here')\n")
+        r = subprocess.run([sys.executable, str(SCENE / 'build_page.py'), str(video), str(pathlib.Path(d) / 'work')], capture_output=True, text=True, env=dict(os.environ, PYTHONPATH=str(pathlib.Path(d) / 'no')))
+        assert r.returncode != 0 and 'has to be measured in a browser' in r.stderr, r.stdout[-2000:] + r.stderr[-2000:]
+
 # The page's renderers are plain functions that return HTML: run them in node, the page's few browser objects stubbed.
 HARNESS = r'''
 const fs = require('fs'); const [page, calls] = process.argv.slice(2);
@@ -117,4 +173,5 @@ def test_the_three_renderer_faults():
 
 if __name__ == '__main__':
     test_tiny_video_builds_and_a_missing_setting_is_named(); test_new_video_keeps_a_file_somebody_wrote(); test_the_three_renderer_faults()
+    test_a_document_is_measured(); test_a_document_needs_a_browser()
     print('test_scene_shared: OK')
