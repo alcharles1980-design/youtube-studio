@@ -279,6 +279,7 @@ def _graphics_file(video):
 def _takeaway(video):
     """The builder's own rule for leaving out the takeaway line under a full-frame graphic (stops.py beside the BUILDER), else None."""
     f = (pathlib.Path(video) / str(builder(video))).parent / 'stops.py'
+    if not f.is_file() and (pathlib.Path(video) / 'visuals/scene.yaml').is_file(): f = pathlib.Path(__file__).resolve().parents[1] / 'render/scene/stops.py'      # the shared builder's own
     if not f.is_file(): return None
     ns = {'__name__': 'v5_stops'}; exec(compile(f.read_text(), str(f), 'exec'), ns)
     return ns.get('takeaway')
