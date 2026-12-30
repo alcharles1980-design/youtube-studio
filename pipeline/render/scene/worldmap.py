@@ -1,4 +1,5 @@
-"""The growing map of SpaceX v5: land of the Pacific and the southern United States as SVG paths, from Natural Earth (public domain).
+"""The map outline behind a film's map graphics: land and state lines as SVG paths, from Natural Earth (public domain). It covers only the Pacific and the
+southern United States; a film that needs another part of the world keeps its own visuals/v5/worldmap.json.
 usage: python worldmap.py NE_DIR  -> worldmap.json next to this file. World units: X = (lon - 140) * 20, Y = (60 - lat) * 20 (lon < 0 wraps by +360)."""
 import json, pathlib, sys
 NE = pathlib.Path(sys.argv[1])

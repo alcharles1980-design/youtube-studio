@@ -56,6 +56,9 @@ def test_tiny_video_builds_and_a_missing_setting_is_named():
         before = versions.screen_sha(video)
         (video / 'visuals/scene.yaml').write_text((video / 'visuals/scene.yaml').read_text() + '# a change\n')
         assert versions.screen_sha(video) != before
+        r = run(SCENE / 'push_voice.py', video); assert r.returncode != 0 and 'media.json is missing' in r.stderr, r.stderr
+        (video / 'media.json').write_text(json.dumps(dict(repo_id='x/y', folder='videos/<name>/', files={})))
+        r = run(SCENE / 'push_voice.py', video); assert r.returncode != 0 and 'set folder to' in r.stderr, r.stderr
         r = run(SCENE / 'new_video.py', video, '--hook-paragraphs', 1, '--prefix', 'tv', '--hook-title', 'again')
         assert r.returncode != 0 and 'nothing written' in r.stderr
         settings = video / 'visuals/scene.yaml'
