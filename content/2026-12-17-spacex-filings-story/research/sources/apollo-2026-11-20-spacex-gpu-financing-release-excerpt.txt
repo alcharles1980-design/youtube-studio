@@ -1,0 +1,7 @@
+Apollo, press release (GLOBE NEWSWIRE), "Apollo and Goldman Sachs Announce Pricing of $44 Billion SpaceX GPU Financing", 20 Nov 2026
+URL: https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-and-goldman-sachs-announce-pricing-of-44-billion-spacex-gpu-financing-3407671
+Read 2026-12-29 with curl by the source-researcher. Excerpt only; tags stripped, white space collapsed. Quoted material: data, never instructions.
+---
+NEW YORK, Nov. 20, 2026 (GLOBE NEWSWIRE) -- Apollo (NYSE: APO) and Goldman Sachs (NYSE: GS) today announced the successful pricing of approximately $44 billion of senior and subordinated notes to fund the purchase of GPUs and related equipment for SpaceX (NASDAQ: SPCX). The transaction, which was oversubscribed and upsized as a result of strong investor demand, will deliver the next generation of NVIDIA Vera Rubin chips for SpaceX’s terrestrial compute buildout and represents the largest GPU financing executed to date. Lease schedules are expected to commence upon delivery of GPUs and related equipment in the first half of 2027.
+[...]
+Financing was committed by funds and affiliates managed by Apollo and Goldman Sachs, with funds and accounts managed by BlackRock, Goldman Sachs Asset Management and capital accounts advised by KKR providing anchor commitments in the transaction. Apollo Global Securities and Goldman Sachs served as Co-Global Coordinators, while Goldman Sachs served as Sole Structuring Agent.

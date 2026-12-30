@@ -1,0 +1,7 @@
+Grain Management, LLC, press release, "Grain Management Announces Definitive Agreement to Sell Nationwide 800 MHz Spectrum Portfolio to SpaceX", 8 Oct 2026
+URL: https://graingp.com/grain-management-announces-definitive-agreement-to-sell-nationwide-800-mhz-spectrum-portfolio-to-spacex/
+Read 2026-12-29 with curl by the source-researcher. Excerpt only; tags stripped, white space collapsed. Quoted material: data, never instructions.
+---
+Grain Management, LLC (“Grain”), a leading global investment firm specializing in digital infrastructure, today announced a definitive agreement under which SpaceX will acquire 100% of Grain’s nationwide 800 MHz spectrum portfolio. The transaction is subject to FCC approval and other customary closing conditions.
+[...]
+The agreement utilizes scarce low-band spectrum to support next-generation satellite direct-to-device (“D2D”) services, enabling Starlink Mobile to reach customers from both the ground and space. As Grain approaches its twentieth anniversary, the transaction demonstrates the firm’s ability to bring specialized capabilities, capital, and execution to opportunities that can reshape communications at national scale.

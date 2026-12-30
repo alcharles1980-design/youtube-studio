@@ -1,0 +1,5 @@
+Cursor (Anysphere, Inc.), own blog, "Cursor is now a part of SpaceX", 14 Aug 2026
+URL: https://cursor.com/blog/joining-spacex
+Read 2026-12-29 with curl by the source-researcher. Excerpt only; tags stripped, white space collapsed. Quoted material: data, never instructions.
+---
+Cursor has officially been acquired by SpaceX. This completes the acquisition process that started in April, when we announced our partnership with SpaceXAI to accelerate our model training efforts.
