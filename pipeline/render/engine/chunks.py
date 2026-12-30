@@ -1,6 +1,6 @@
 """Partial re-render: film the body one paragraph at a time and reuse every paragraph whose picture has not changed.
-A paragraph's frames depend only on its own entry and beats (times taken relative to its start), the paragraph before it
-(the 0.3 s cross-fade), the backgrounds and faces they use, and the page template. Those make the chunk's key; a chunk
+A paragraph's frames depend only on what the page draws in them (times taken relative to its start; the last picture of the
+paragraph before it, which the cross-fade draws, included), the files they load and the page's code. Those make the chunk's key; a chunk
 with the same key and the same frame count is reused from the cache, so a fix to three lines re-films three or four
 paragraphs (minutes) instead of the whole body (~80 min on 2 CPUs).
 usage (normally called by render_video.py --chunks):
@@ -14,7 +14,12 @@ HERE = pathlib.Path(__file__).resolve().parent
 FPS = 30
 import fingerprint
 sys.path.insert(0, str(HERE)); import media_safe
-KEY_VERSION = 'key-v3-content'
+KEY_VERSION = 'key-v4-drawn'
+# The draw rules a key knows (P113). A page is keyed by what it draws only when its draw rule is one of these; anything else is keyed by the WHOLE
+# page (every change re-films every part: slow, never stale). SCENE_DRAW: sha256[:16] of a scene page's script from `const ALLI=` to </script>
+# (SHOTS, ELS, paint, render). After editing that section of a page2.html: read it, teach scene_drawn() any new thing it draws from, add the new hash.
+SCENE_DRAW = ('73930a834aacc97f',)
+PAGE_GLOBALS = re.compile(r'\b(BEATS|PARAS|SHOTS|ALLI|ELS|TOTAL)\b')
 
 def page_data(page):
     h = pathlib.Path(page).read_text()
@@ -35,31 +40,84 @@ def rel(x, t0):
 
 file_hash = fingerprint.file_hash          # one hash function (fingerprint.py): a missing file raises, nothing hashes as 'missing'
 
+def page_kind(page):
+    """-> 'scene' (a page2.html whose draw rule is known), 'engine' (page_tmpl.html) or 'unknown'."""
+    h = pathlib.Path(page).read_text()
+    if 'const ALLI=' in h:
+        head, tail = h.split('const ALLI=', 1)
+        outside = [l for l in head.split('\n') if PAGE_GLOBALS.search(l) and not l.startswith('const BEATS=')]      # a helper above the draw rule that reads the whole film is not known
+        return 'scene' if not outside and hashlib.sha256(('const ALLI=' + tail.split('</script>')[0]).encode()).hexdigest()[:16] in SCENE_DRAW else 'unknown'
+    return 'engine' if 'function scene(pi,t)' in h else 'unknown'
+
+def scene_drawn(beats, total, t0, a, z):
+    """Everything a scene page draws from its data in frames a..z-1, times relative to the part's start t0 (mirrors page2.html render() and paint()).
+    -> (key data, the drawn objects). A shot: a picture (bgm / scene); the one before the first is drawn while the first one's transition runs."""
+    objs = [o for b in beats for o in b.get('add', [])]
+    shots = sorted((o for o in objs if o.get('k') in ('bgm', 'scene')), key=lambda o: o['t0'])
+    els = sorted((o for o in objs if o.get('k') not in ('bgm', 'scene')), key=lambda o: o.get('k') != 'gmap')      # the page's drawing order (z-order)
+    first_t, last_t = a / FPS, max(a, z - 1) / FPS
+    at = lambda t: max([0] + [i for i, o in enumerate(shots) if t >= o['t0'] - 1e-6])
+    drawn, used = [], []
+    if shots:
+        i0, i1 = at(first_t), at(last_t); s = shots[i0]; tr = s.get('tr') or 'dis'
+        d0 = 0 if tr == 'cut' else 0.45 if tr == 'dis' else 0.6
+        before = i0 > 0 and d0 > 0 and first_t - s['t0'] < d0
+        for i in range(i0 - 1 if before else i0, i1 + 1):
+            o = shots[i]
+            if i < i0: o = {k: v for k, v in o.items() if k != 'tr'}      # the earlier picture is painted; its own way in is not drawn again
+            following = shots[i + 1]['t0'] if i + 1 < len(shots) else total      # paint(): the camera's speed comes from how long the picture stays
+            drawn.append([rel(o, t0), round((following - t0) * FPS), i % 4]); used.append(o)      # i % 4: paint() picks the zoom and drift direction from the picture's number in the film
+    on = [o for o in els if o['t0'] <= last_t and o.get('t1', float('inf')) > first_t]
+    return [drawn, [rel(o, t0) for o in on]], used + on
+
+def scene_pictures(objs):
+    """the bg/ file names a scene page loads to draw these objects"""
+    names = set()
+    for o in objs:
+        for x in (o, o.get('a'), o.get('b')):
+            if isinstance(x, dict) and x.get('img'): names.add(f"{x['img']}.jpg")
+        names.update(m.group(1) for m in fingerprint.RAW_IMG.finditer(json.dumps(o)))
+    return sorted(names)
+
 def chunk_plan(page, bgdir=None):
-    """One key per paragraph (fingerprint.py). The pictures are read from the built page's own bg/ folder; bgdir is only a fallback for a file that is not there."""
-    beats, paras, total, th = page_data(page); glob = fingerprint.globals_fingerprint(page)
+    """One key per paragraph (fingerprint.py): what the paragraph's frames draw, by page_kind(). The pictures are read from the built page's own bg/ folder; bgdir is only a fallback for a file that is not there."""
+    beats, paras, total, th = page_data(page); glob = fingerprint.globals_fingerprint(page); kind = page_kind(page)
+    if kind == 'unknown': print(f'chunks: {pathlib.Path(page).name} has a draw rule the keys do not know: every part is keyed by the whole page (any change re-films all)', file=sys.stderr, flush=True)
+    version = KEY_VERSION + ('+draft720-' + os.environ['YS_DRAFT'] if os.environ.get('YS_DRAFT') else '')
     out = []
     for i, P in enumerate(paras):
         t0, t1 = P['t0'], (paras[i + 1]['t0'] if i + 1 < len(paras) else total)
-        prev = {k: v for k, v in paras[i - 1].items() if k not in ('t0', 't1')} if i else None
-        mine = rel(dict(P, t1=t1), t0)
-        bs = [rel(b, t0) for b in beats if b.get('para') == i]
-        pics = fingerprint.pictures(page, bgdir, beats, paras, i)
-        # the cross-fade draws the previous paragraph too (page_tmpl.html render()): at a chapter start its whole scene (overlays,
-        # rain, drip: those read its beats and its start), elsewhere its background, whose 0.6 s beat pulse reads its last beats.
-        # KEY_VERSION: a cache made under an older formula is never reused (19 Dec 2026).
-        pb = []
-        if i:
-            pt0 = paras[i - 1]['t0']
-            pbeats = [b for b in beats if b.get('para') == i - 1]
-            if P.get('chapter'): pb = [round((pt0 - t0) * FPS), [rel(b, t0) for b in pbeats]]
-            else: pb = [[rel(b, t0) for b in pbeats if b['t0'] > t0 - 0.6 - 1.0 / FPS]]
-        key = hashlib.sha256(json.dumps([KEY_VERSION + ('+draft720' if os.environ.get('YS_DRAFT') else ''), th, mine, prev, pb, bs, pics, glob], sort_keys=True).encode()).hexdigest()[:20]
         # frame f shows time f/FPS: a paragraph owns the frames from the first at or after its start
         a = math.ceil(t0 * FPS - 1e-6)
         z = math.ceil(t1 * FPS - 1e-6) if i + 1 < len(paras) else int(total * FPS)
+        if kind == 'scene':
+            data, objs = scene_drawn(beats, total, t0, a, z)
+            data = [data, round((t1 - t0) * FPS)]
+            pics = fingerprint.pictures(page, bgdir, beats, paras, i, names=scene_pictures(objs), blobs=[json.dumps(o) for o in objs])
+        elif kind == 'engine':
+            data = [rel(dict(P, t1=t1), t0), [rel(b, t0) for b in beats if b.get('para') == i], engine_previous(beats, paras, i, t0)]
+            pics = fingerprint.pictures(page, bgdir, beats, paras, i)
+        else:
+            data = [i, rel(paras, t0), rel(beats, t0), round((total - t0) * FPS)]
+            pics = fingerprint.folder_hashes(fingerprint.picture_dir(page, bgdir))
+        key = hashlib.sha256(json.dumps([version, th, data, pics, glob], sort_keys=True).encode()).hexdigest()[:20]
         out.append(dict(i=i, key=key, a=a, z=z, n=z - a))
     return out
+
+def engine_previous(beats, paras, i, t0):
+    """What page_tmpl.html's 0.3 s cross-fade draws of paragraph i-1 (render()): at a chapter start its whole scene, elsewhere baseHTML: its background
+    (zoom by how far the paragraph has run, and the 0.6 s beat pulse) or its last documentary picture (bgm) with that picture's own framing and start."""
+    if not i: return []
+    Q = paras[i - 1]; mine = [b for b in beats if b.get('para') == i - 1]
+    entry = rel(Q, t0)      # its own start and end too: the background's zoom is (t - t0) / (t1 - t0)
+    if paras[i].get('chapter'): return [entry, [rel(b, t0) for b in mine]]
+    pictures = [b for b in mine for o in b.get('add', []) if o.get('k') == 'bgm']
+    last = []
+    if pictures:
+        b = pictures[-1]; o = [o for o in b['add'] if o.get('k') == 'bgm'][-1]
+        later = next((x['t0'] for x in mine if x['t0'] > b['t0'] + 1e-6 and any(y.get('k') == 'bgm' for y in x.get('add', []))), Q.get('t1', t0))
+        last = [round((b['t0'] - t0) * FPS), rel(o, t0), round((min(Q.get('t1', t0), later) - t0) * FPS)]      # bgmEnd()
+    return [entry, [rel(b, t0) for b in mine if b['t0'] > t0 - 0.6 - 1.0 / FPS], last]
 
 def nframes(f):
     r = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f], capture_output=True, text=True)

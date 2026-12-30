@@ -22,7 +22,13 @@ The push runs the pre-push hook: static checks, one to two minutes.
 
 ## Main first
 If main added lines to an append-only file (cost rows, the review log) that the branch lacks, the push hook would refuse the
-record commits. The script says so before writing anything: `git merge origin/main`, then run it again.
+record commits. The script says so before writing anything: `bash scripts/merge_main.sh`, then run it again.
+
+**Better: run `bash scripts/merge_main.sh` BEFORE the review** (30 Dec 2026). It joins the logs (main's rows first), rebuilds the
+generated pages, and, run after a review, says whether a new look is needed.
+
+If the head commit carries the skip-tests mark, this command adds one plain commit on top (`ship.sh`'s `--prepare` and a real
+ship do the same); no older commit is changed.
 
 ## The tests
 This command does not ask whether the tests passed (29 Dec 2026: the proof it wanted, one Hugging Face suite file, is no longer written by
