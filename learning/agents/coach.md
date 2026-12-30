@@ -2,11 +2,11 @@
 Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's findings, then open rows, then rows a check now catches. Each line: id -> what is still missing -> its check; the wording is in the record (`channel/ONE_RECORD.md`).
 - i028 NEW -> coach: planted-fault cases that test the judges; split the scorecard into escaped-from and missed-by... -> no check yet
 - i077 V4 -> NEW. Give each "tool not proven" voice flaw a golden case in `evals/golden/` with... -> no check yet
+- i688 NEW -> A fault found late was usually there early: sweep for its kind over the... -> no check yet
 - i031 NEW -> check: test:tests/test_brief_rules.py
 - i038 PL69 -> check: test:tests/test_lessons_inbox.py
 - i046 NEW -> check: test:tests/test_shellcheck.py
 - i055 NEW -> check: test:tests/test_card_ownership.py
 - i442 NEW -> check: test:tests/test_ship_fast.py
 - i596 NEW -> check: test:tests/test_merge_main.py
-- i597 NEW -> check: test:tests/test_fix_rounds.py
-- ... and 4 more caught by a check: `evals/INBOX.md`
+- ... and 5 more caught by a check: `evals/INBOX.md`
