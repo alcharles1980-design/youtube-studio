@@ -133,6 +133,18 @@ def test_pass_report_goes_all_the_way(b):
     assert row['agents'] == ['render-engineer'] and row['gotchas'] == ['the box only has two processors'] and row['outcome'] == 'success'
 
 
+def test_a_review_made_without_the_quick_checks_is_noted_and_goes_on(b):
+    """INBOX i647: a note, never a refusal; the same words stay in the commit that saves the review"""
+    body = lambda: b.g('log', '-1', '--format=%B', '--grep=review PASS saved')
+    r = b.run(); ready(b, r); assert 'NOT on record' in r.stdout and 'before the review: NOT on record' in body(), r.stdout
+    c = Box()
+    try:
+        put(c.common() / 'ready_for_review', f'feat/x {c.sha} 2026-12-30T00:00Z\n'); r = c.run(); ready(c, r)
+        assert 'NOT on record' not in r.stdout and 'before the review: yes' in c.g('log', '-1', '--format=%B', '--grep=review PASS saved'), r.stdout
+        d = Box(); (d.common() / 'ready_for_review').mkdir(); ready(d, d.run()); shutil.rmtree(d.td, ignore_errors=True)      # a record that cannot be read stops nothing
+    finally: shutil.rmtree(c.td, ignore_errors=True)
+
+
 def test_a_second_run_changes_nothing(b):
     ready(b, b.run()); head = b.g('rev-parse', 'HEAD')
     record = (b.common() / 'agents/reviews.json').read_text()

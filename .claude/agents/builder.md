@@ -31,3 +31,5 @@ line and say in the report which apply and how you checked.
 8. Fail-first: each fix's test fails on the parent and passes now (behaviour, not just a string anchor).
 9. After merging main: re-run THIS branch's guard tests against main's new files (review 9 lesson).
 10. Scope: diff touches only your leased files; no unrelated reformatting.
+11. Ready for review: commit, push, then `python3 scripts/ready_for_review.py`; hand off only with its last line, "READY FOR REVIEW <branch> <commit>" (INBOX i647: two review rounds were lost to a listing the quick checks find; about five minutes on this machine).
+12. A new check: try it on a real film, page or ledger with known good and bad parts before building on it, and give the false alarms in the hand-off (INBOX i645, i660).

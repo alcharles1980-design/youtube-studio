@@ -85,6 +85,9 @@ def test_code_after_the_review_needs_a_new_one_but_records_do_not(b):
     (b.work / 'learning/retros').mkdir(parents=True); (b.work / 'learning/retros/feat-x.jsonl').write_text('{}\n')
     (b.work / 'sessions').mkdir(); (b.work / 'sessions/s.md').write_text('s\n'); b.save('retro')
     passed_gate(b, b.ship())
+    # another finished branch joined in after the review: the join itself needs a look (INBOX i683)
+    b.g('switch', '-q', '-c', 'feat/y', 'main'); (b.work / 'joined.py').write_text('j = 1\n'); b.save('another change'); b.g('switch', '-q', 'feat/x')
+    was = b.g('rev-parse', 'HEAD'); b.g('merge', '-q', '--no-edit', 'feat/y'); refused(b, b.ship(), 'joined.py'); b.g('reset', '-q', '--hard', was)
     (b.work / 'code.py').write_text('a = 3\n'); b.save('more code')
     refused(b, b.ship(), 'code.py')
 

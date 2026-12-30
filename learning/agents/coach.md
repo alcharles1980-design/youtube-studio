@@ -3,10 +3,10 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i028 NEW -> coach: planted-fault cases that test the judges; split the scorecard into escaped-from and missed-by... -> no check yet
 - i071 NEW -> fingerprint.sh excludes evals/INBOX.md, so an inbox drop/dup made after the retro is not seen... -> no check yet
 - i077 V4 -> NEW. Give each "tool not proven" voice flaw a golden case in `evals/golden/` with... -> no check yet
-- i645 NEW -> a new check is tried against the real builder's page first: the film's own... -> no check yet
-- i656 NEW -> Matching a person by surname alone counts relatives as the founder: compare the whole... -> no check yet
-- i657 NEW -> A second hand-written list of video types blocked a type the codebook allows: read... -> no check yet
-- i687 NEW -> To stop a false claim, store the truth beside it; do not guess honesty... -> no check yet
 - i688 NEW -> A fault found late was usually there early: sweep for its kind over the... -> no check yet
+- i689 NEW -> Stopping processes by name reaches other agents: stop only your own, by number -> no check yet
 - i031 NEW -> check: test:tests/test_brief_rules.py
+- i038 PL69 -> check: test:tests/test_lessons_inbox.py
+- i046 NEW -> check: test:tests/test_shellcheck.py
+- i055 NEW -> check: test:tests/test_card_ownership.py
 - ... and 7 more caught by a check: `evals/INBOX.md`

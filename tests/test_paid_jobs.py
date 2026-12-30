@@ -244,6 +244,8 @@ def test_pictures_are_fetched_after_a_wait_that_ran_out():
 
 
 def test_done_voice_job_and_twice_failed_job_are_not_relaunched():
+    R = Repo(); ref = R.r / 'pipeline/voice/fenrir_ref.wav'; ref.unlink(); rc, out = R.voice()      # INBOX i057: a fresh copy without the channel's voice clip fetches it
+    expect(rc == 0 and ref.read_bytes() == b'ref' and any(k.endswith('/fenrir_ref.wav') for k in R.uploads()), f'the voice clip was not fetched for the job: {rc} {sorted(R.uploads())} {out[-300:]}')
     R = Repo(); R.voice(); rc, out = R.voice(); expect(len(R.jobs()) == 1 and '--fetch' in out, f'a finished, unfetched voice job was paid for twice or its fetch not named: {len(R.jobs())} {out[-400:]}')
     R.run('pipeline/voice/launch_job.py', '--fetch', R.jobs()[0]['id'], 'pfx', '--into', R.d / 'takes')
     rc, out = R.voice(); expect(rc != 0 and len(R.jobs()) == 1 and '--again' in out, f'a fetched voice job was paid for twice: {len(R.jobs())} {out[-400:]}')
@@ -429,6 +431,14 @@ def test_a_job_launched_from_a_removed_worktree_is_still_booked():
         rc, out = R.img() if how == 'run' else R.pj('reconcile')
         rec = records_of(R)[0]; expect(rec['actual_written'] and abs(R.spent() - 0.42) < 0.011, f'{how}: a $0.42 job is in no ledger: written {rec["actual_written"]} ${R.spent()} {out[-400:]}')
         expect(how != 'run' or (R.v / 'visuals/backgrounds/p1a.jpg').exists(), f'the pictures were not fetched: {out[-300:]}')
+
+
+def test_a_refusal_for_money_names_the_jobs_it_counted():
+    """INBOX i609: the launcher's own ledger said $5.89 while the guard refused at $11.31"""
+    R, B = worktrees(); R.stage('RUNNING'); in_b(R, B, 'pipeline/imagery/gpu_images.py', 'run', B / 'content' / NAME, '--jobs', '1', '--wait', '0'); expect(len(R.jobs()) == 1, 'fixture: B launched')
+    tag = records_of(R)[0]['tag']; R.engine(video_budget_usd=0.5, month_budget_usd=0.5); rc, out = R.wan()
+    expect(rc != 0 and len(R.jobs()) == 1 and "Counted beside this copy's ledger, 1 job(s): " + tag in out, f'the open job of the other copy is not named: {rc} {out[-600:]}')
+    R = Repo(); R.engine(video_budget_usd=0.01, month_budget_usd=0.01); rc, out = R.wan(); expect(rc != 0 and 'Counted beside' not in out, f'no open job, none named: {out[-300:]}')
 
 
 def test_a_closed_record_without_its_actual_can_be_booked():

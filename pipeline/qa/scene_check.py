@@ -8,11 +8,13 @@ learning/PROBLEMS.md P83 and P84). Two commands, neither wired into another chec
 plan FAILs on: a picture file that is missing, used twice (same file or same bytes) or a placeholder; a scene with no headline; a picture with no text or no credit;
 `arrives_on` words that are not in the scene's `spoken`; picture seconds that do not add up to the scene's `dur`; scenes that overlap, leave a gap or run out of order;
 an archive picture not credited "Photo: ...", or a made one not credited ILLUSTRATION or PAINTED PORTRAIT.
+plan WARNs when the last picture holds under 5 s after the last word (YouTube's end screen).
 --words WARNs when `at_about_s` is over 0.5 s from the start of the spoken word. Both clocks are video time (the hook first, 0 s): NO offset is applied."""
 import collections, hashlib, json, pathlib, re, subprocess, sys
 
 GAP_S = 0.15        # t0 and dur are written to 0.1 s: two rounded figures may differ by 0.1
 SUM_S = 0.25        # picture seconds are each rounded too
+END_S = 5.0         # YouTube's end screen lasts at least 5 s: plan WARNs when the last picture holds less (INBOX i621)
 LATE_S = 0.5        # at_about_s against the spoken word (--words)
 MADE = ('ILLUSTRATION', 'PAINTED PORTRAIT')
 PLACEHOLDER = re.compile(r'place[ _-]?holder|picture[ _-]?to[ _-]?come|to[ _-]come\.|archive_pending|(^|[/_-])(tbd|todo|dummy|pending)([/_.-]|$)', re.I)
@@ -184,6 +186,13 @@ def film_report(duration, cuts, flash):
     return out
 
 
+def quiet_end(path):
+    """seconds the last picture holds after the last word (the scene file's `end: tail_s`), 0 without one"""
+    import yaml
+    d = yaml.safe_load(pathlib.Path(path).read_text()); d = d.get('end') if isinstance(d, dict) else None
+    return number(d.get('tail_s')) or 0.0 if isinstance(d, dict) else 0.0
+
+
 def main(a):
     flag = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else None
     if len(a) >= 2 and a[0] == 'film':
@@ -195,6 +204,8 @@ def main(a):
     scenes, why = load_scenes(a[1])
     if why: print(f'FAIL: {why}\nSCENES: FAIL'); return 1
     fails = check_plan(scenes, video); warns, info = check_words(scenes, flag('--words')) if '--words' in a else ([], 'WORDS: not asked (--words): no time was checked')
+    hold = quiet_end(a[1])
+    if hold < END_S: warns.append(f"the last picture holds {hold:g} s after the last word: YouTube's end screen needs at least {END_S:g} (end: tail_s: 8 in the scene file; lesson 232)")
     for l in fails: print('FAIL:', l)
     for l in warns: print('WARN:', l)
     print(info)
