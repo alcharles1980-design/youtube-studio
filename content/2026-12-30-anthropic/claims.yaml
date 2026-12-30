@@ -426,7 +426,8 @@ claims:
 - id: c29
   fact: 'February 2026: the timing risk.'
   says:
-  - If you're off by a couple years," he said in February 2026, "that can be ruinous.
+  - By February 2026 he was blunter
+  - If you're off by a couple years, that can be ruinous.
   used_in:
   - script
   as_of: '2026-02-13'
@@ -1494,9 +1495,9 @@ claims:
   counterparty_checked: 2026-12-29 0001628280-26-074944
   note: 'Anthropic''s filing says that in October 2026 Broadcom assigned part of its lease to a new financing entity. Same month, same structure. Neither filing ties the two: say "a customer it does not name", or say the match is ours.'
 - id: c96
-  fact: Broadcom will lend up to 42 billion dollars, only to pay the rent on Broadcom's own machines.
+  fact: Broadcom will lend up to 42 billion dollars, only to pay the rent under the 2026 lease.
   says:
-  - Broadcom leases Anthropic equipment, and has even agreed to lend it money to pay the rent
+  - Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent
   used_in:
   - script
   as_of: '2026-11-18'
@@ -1545,7 +1546,7 @@ claims:
   stale_after: '2027-01-20'
   counterparty: Advanced Micro Devices, Inc.
   counterparty_checked: 2026-12-29 0000002488-26-000191
-  note: 'AMD in turn agreed to buy up to 5.0bn of Anthropic shares. AMD''s 10-Q: Anthropic not stated.'
+  note: 'AMD in turn agreed to buy up to 5.0bn of Anthropic shares. AMD''s 10-Q: Anthropic not stated. By the filing''s wording ("does not specify a fixed dollar commitment") it seems to be INSIDE the 150 to 175bn estimate (c82): never add the two.'
 - id: c99
   fact: 'Nscale: up to about 44.6 billion dollars into 2033.'
   says: []
@@ -1855,7 +1856,7 @@ claims:
   counterparty_checked: 2026-12-29 0001628280-26-074944
   note: Same size and end date as Anthropic's "Google 2026 NPA". Neither names the match.
 - id: c118
-  fact: 'April 2026: staff and holders sold 4.66 billion dollars of shares to outside buyers.'
+  fact: 'April 2026: a group of existing shareholders bought 4.66 billion dollars of shares from other holders.'
   says: []
   used_in:
   - outline
@@ -1865,11 +1866,11 @@ claims:
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 293
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: 179,883,540 shares of our Class A common stock were tendered in total pursuant to the tender offer for an aggregate purchase price of $4,661,437,298
+  quote: a syndicate of stockholders commenced a tender offer to purchase shares of our Class A common stock from certain of our securityholders ... An aggregate of 179,883,540 shares of our Class A common stock were tendered in total pursuant to the tender offer for an aggregate purchase price of $4,661,437,298
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: closed 2026-04-30
-  note: 'Dario and Daniela Amodei were among the sellers; how many shares each sold is not given. The money came from buyers, not the company. NOT THE FIRST TIME: in June 2025 the company itself bought shares and both sold (section 11). Never write that the founders "took their cash once".'
+  note: 'Dario and Daniela Amodei were among the sellers; how many shares each sold is not given. The money came from buyers, not the company. NOT THE FIRST TIME: in June 2025 the company itself bought shares and both sold (section 11). Never write that the founders "took their cash once". CORRECTED 30 Dec 2026: the buyers were "a syndicate of stockholders", never "outside buyers".'
 - id: c119
   fact: 'Dario Amodei''s pay for 2025: 17,958,298 dollars, mostly shares and options.'
   says: []
@@ -2020,7 +2021,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
 - id: c129
-  fact: 'No dividends expected: shareholders get none of the money for now.'
+  fact: No dividends expected in the foreseeable future.
   says:
   - Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon
   used_in:
@@ -2377,7 +2378,7 @@ claims:
   saved: research/sources/techcrunch-2026-11-19-circular-financing-excerpt.txt
   note: SECOND-HAND. He was positive on the company's cash in the same piece.
 - id: c153
-  fact: And why the clouds win either way.
+  fact: And why Amazon and Google run less risk, in his view.
   says:
   - for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models
   used_in:
@@ -2471,7 +2472,7 @@ claims:
 - id: c159
   fact: Customers' class actions over how subscriptions were sold.
   says:
-  - some of its own subscribers are suing it
+  - Some of its own subscribers are suing it
   used_in:
   - script
   as_of: '2026-11-18'
@@ -2623,7 +2624,7 @@ claims:
 - id: c170
   fact: Selling and partner fees took about 14 cents.
   says:
-  - Selling took about 14, including fees to partners
+  - Selling took about 14, and that includes fees to partners
   used_in:
   - script
   value: 13.9
@@ -2635,7 +2636,7 @@ claims:
 - id: c171
   fact: Staff took about 10 cents.
   says:
-  - staff about 10
+  - Staff took about 10
   used_in:
   - script
   value: 10.1
@@ -3501,7 +3502,7 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   note: So they are in neither of the two lines above. The PROSPECTUS gives no amount; the company told the SEC about 1 percent of all computer costs in 2025 (section 13).
 - id: c235
-  fact: 'Money raised from investors, nine months of 2026: 110.735 billion dollars.'
+  fact: 'Cash from all financing, nine months of 2026 (investors, notes and loans, net): 110.735 billion dollars.'
   says: []
   used_in:
   - outline
@@ -3547,7 +3548,7 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
 - id: c238
-  fact: 'Who still holds the investors'' money: the company. 131.845 billion dollars in cash and short-term investments at 30 September.'
+  fact: 'Cash and short-term investments the company held at 30 September: 131.845 billion dollars (from investors, customers and loans).'
   says:
   - At the end of September 2026, it had about 132 billion dollars on hand
   used_in:
@@ -3854,7 +3855,7 @@ claims:
 - id: c259
   fact: The money it would hold after the listing covers about 27 percent of all the promises.
   says:
-  - covered only a bit over a quarter of what's been promised
+  - even counting the listing money, covered only a bit over a quarter of what's been promised
   used_in:
   - script
   value: 27.2
@@ -3971,16 +3972,16 @@ claims:
   saved: research/sources/wired-2025-07-21-amodei-memo-excerpt.txt
   note: 'SECOND-HAND: only the one word is his; the rest is WIRED''s summary. WIRED says "Middle East leaders", not "Gulf rulers".'
 - id: c268
-  fact: Demand for computers has been larger than its supply.
+  fact: Customers have wanted more than its computers could serve.
   says:
   - Anthropic couldn't meet the demand
   used_in:
   - script
   as_of: '2026-11-18'
-  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 147
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 142
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
   kind: primary
-  quote: We have historically operated in a compute-constrained environment in which demand for compute has exceeded the supply available to us.
+  quote: we have consistently operated in a compute-constrained environment where customer demand exceeds available compute
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
 # ---------------------------------------------------------------- 13. Added 30 Dec 2026 for outline version 4: computers for free users (ids continue, none moved)
@@ -4278,7 +4279,7 @@ claims:
   - over the first nine months of 2026
   - in the first nine months of 2026, roughly double the year before
   - in the second quarter of 2026
-  - The choice became real in 2026. Sales were climbing every quarter
+  - In 2026, those decisions turned into contracts. Sales were climbing every quarter
   - So that's where a customer's dollar goes in 2026
   used_in:
   - script
@@ -4447,7 +4448,7 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   note: So never "any payoff has to come from the customers". No price talk beyond this.
 - id: c301
-  fact: All its notes stood at 130.5 billion dollars in Anthropic's own books.
+  fact: All its convertible notes stood at 130.5 billion dollars in Anthropic's own books.
   says: []
   used_in:
   - outline
@@ -4578,7 +4579,7 @@ claims:
   stale_after: '2027-01-20'
 # ---------------------------------------------------------------- 16b. Who decides on the spending
 - id: c310
-  fact: 'The two people who decide where the company''s money goes: Dario Amodei and Daniela Amodei.'
+  fact: 'The accounts name the chief executive and the president as the ones who decide on its resources: Dario and Daniela Amodei.'
   says: []
   used_in:
   - outline
@@ -4611,9 +4612,10 @@ claims:
   note: HIS count, from an earlier draft of the prospectus, not ours and not the company's. Always with his name. SpaceX is not in it.
 - id: c312
   fact: Amodei's reply on the 300 million, and his own guess of the stake.
-  says: []
+  says:
+  - Amodei agreed that sounded broadly right
   used_in:
-  - outline
+  - script
   as_of: '2023-07-25'
   source: 'US Senate Judiciary subcommittee, "Oversight of A.I.: Principles for Regulation", 25 Jul 2023, S. Hrg. 118-108, official transcript (govinfo CHRG-118shrg53503)'
   url: https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/html/CHRG-118shrg53503.htm
@@ -4718,7 +4720,7 @@ claims:
 - id: c319
   fact: The leases not yet started are "primarily" for computers and what they need, not all.
   says:
-  - Anthropic signed lease after lease, mostly for computing
+  - It signed lease after lease, mostly for computing
   used_in:
   - script
   as_of: '2026-09-30'
@@ -4817,8 +4819,7 @@ claims:
 - id: c326
   fact: 'December 2025: computers have to be ordered now for customers who may come later.'
   says:
-  - Back in December 2025, Amodei told the DealBook audience about choosing how much compute to buy
-  - I have to decide now, literally now.
+  - '"I have to decide now, literally now," he told the same audience'
   used_in:
   - script
   as_of: '2025-12-03'
@@ -4875,7 +4876,7 @@ claims:
   saved: research/sources/nyt-2025-12-03-dealbook-recording-captions-excerpt.txt
   note: Inside the saved passage 8:22 to 9:29. Machine-made captions, read and not heard. The pair to c327 (too many).
 - id: c330
-  fact: '27 February 2026: the Secretary''s wider statement, that no military contractor may do any business with Anthropic.'
+  fact: '27 February 2026: the Secretary''s wider statement, that no one doing business with the US military may do any with Anthropic.'
   says: []
   used_in:
   - outline
@@ -4887,3 +4888,109 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   note: Wider than the memo of 6 March (row before). The filing counts it among the actions the California court largely ruled against. Do not present it as in force, and do not mix the two scopes. The filing dates it "February 2026"; the day is c246's.
+- id: c331
+  fact: 'SpaceX computing deals, whole passage: up to 120.5 billion dollars over terms into 2029; either side can leave after early 2027.'
+  says:
+  - SpaceX's computing deals could be worth up to about 120 billion dollars, running into 2029
+  used_in:
+  - script
+  value: 120500000000
+  unit: USD (up to)
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 180
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Between May and October 2026, we entered into and amended several agreements with SpaceX.AI LLC ... we agreed to spend an aggregate of up to $120.5 billion over terms extending into 2029, consisting of approximately $3.1 billion in the aggregate per month once all capacity has been delivered, which we expect in December 2026, with different fees during capacity ramping periods. Following initial non- cancelable periods ending in January 2027 and March 2027 under the respective agreements, each agreement may be cancelled by either party upon 90 days’ advance written notice.
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: Space Exploration Technologies Corp.
+  counterparty_checked: 2026-12-29 0001628280-26-066880
+  note: 'SAY "could get up to about 120 billion dollars", never "is promised". Not given: how much is firm, what has been paid, how much is inside the 900.9bn. The first fixed period ends in JANUARY 2027: re-check before upload.'
+- id: c332
+  fact: 'What the July letter says about clouds that are also investors: the deals do not depend on their keeping the shares.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-07-10'
+  source: Anthropic, PBC, response letter to SEC staff (DRSLTR), 10 Jul 2026, accession 0001628279-26-000862
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000862/filename1.htm
+  kind: primary
+  quote: The Company’s commercial agreements with its CSPs are not conditioned on continued equity ownership by the CSPs and do not contain termination, modification, or other rights triggered by a CSP’s disposition of its shares.
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-07-10-letter-to-sec-excerpt.txt
+  counterparty: 'not a deal: a statement about all cloud agreements together'
+  note: 'The company''s own statement, answer to comment 24. It covers what happens if a cloud SELLS its shares. It does not say whether the investment was made because of the computer spending, or the reverse; for 2023 his own words say there was a commitment (c14). The other direction exists in the prospectus: new Amazon money does depend on the computer deals (c337).'
+- id: c333
+  fact: 'What the August letter covers: clouds as customers, at market prices.'
+  says:
+  - Anthropic's letter to the regulator covers one part of that, the clouds as customers
+  - The letter doesn't deal with investors' money coming back as spending on computers
+  used_in:
+  - script
+  as_of: '2026-08-10'
+  source: Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 0001628279-26-000994
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000994/filename1.htm
+  kind: primary
+  quote: The compute services are acquired under independently negotiated supply contracts at market rates that are not contingent on the revenue earned from the CSP.
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-08-10-letter-to-sec-excerpt.txt
+  counterparty: 'not a deal: a statement about all cloud supply contracts together'
+  note: 'COVERS: money from clouds as customers against money to them for computers, to June 2026. DOES NOT COVER: investment money that comes back as computer spending; chip makers; Broadcom. My search of the letters of July to October 2026 found no answer on that. Say it "answers part of that", never "points the other way".'
+- id: c334
+  fact: 'A present tie between Google''s promised money and computers: draws depend partly on computer deals.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 176
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Requests for note issuances under the Google 2026 NPA can be made through December 31, 2030 and are driven by the achievement of certain conditions under certain third-party compute agreements and specified TTM revenue targets
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: 'not a deal: a funding condition, the deal itself is in c116'
+  note: 'SCOPE: "third-party" agreements, not said to be Google''s own. So it supports that Google''s money is tied to computer deals, NOT that it must be spent at Google. For "it still does": Google puts money in (c115, c316) and is promised at least 121.3bn (c88); a condition joining the two today is not shown.'
+- id: c335
+  fact: 'February 2026: the refusal itself.'
+  says:
+  - That was why he wouldn't buy that much
+  used_in:
+  - script
+  as_of: '2026-02-13'
+  source: Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript
+  url: https://www.dwarkesh.com/p/dario-amodei-2
+  kind: primary
+  speaker: Dario Amodei
+  quote: I can’t buy $1 trillion a year of compute in 2027. If I’m just off by a year in that rate of growth, or if the growth rate is 5x a year instead of 10x a year, then you go bankrupt.
+  retrieved: '2026-12-30'
+  saved: research/sources/dwarkesh-2026-02-13-amodei-excerpt.txt
+  note: The sentences straight after the bankruptcy line (c28). Supports "That was why he wouldn't buy that much."
+- id: c336
+  fact: Luria was positive on the cash.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-19'
+  source: TechCrunch (Rebecca Bellan), "Anthropic's IPO puts AI's circular financing boom to the test", 19 Nov 2026
+  url: https://techcrunch.com/2026/11/19/anthropics-ipo-puts-ais-circular-financing-boom-to-the-test/
+  kind: secondary
+  speaker: Gil Luria
+  quote: “By the time the IPO is done, Anthropic’s going to have more cash on hand than any company has ever had,” Luria told TechCrunch
+  retrieved: '2026-12-30'
+  saved: research/sources/techcrunch-2026-11-19-circular-financing-excerpt.txt
+  note: 'He adds "they''re not burning cash". Fair to show beside "worth nothing" (c152). Same article: Brookhart "leads the Tokenomics team at SemiAnalysis".'
+- id: c337
+  fact: 'A present string on Amazon''s money: 15 billion dollars more comes in steps, as computers are delivered under Amazon''s own deals with Anthropic.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 174
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Note or share issuances under the Amazon 2026 NPA may be made until the earlier of (i) 30 months after this offering and (ii) the termination of certain commercial agreements between us and Amazon. Amounts under the Amazon 2026 NPA will become available to us in $5.0 billion increments following the achievement of the relevant compute capacity milestones pursuant to certain commercial agreements between us and Amazon
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: 'not a deal: a funding condition, the deal itself is in c282'
+  note: The clearest link in the filing between an investor's money and its computers TODAY. It ends if certain Amazon deals end. It does not say the money must be spent at Amazon. SAY "Amazon has promised 15 billion more, in steps, as computers it supplies are delivered".

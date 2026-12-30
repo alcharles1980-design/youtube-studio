@@ -1,0 +1,88 @@
+(compared with the script as the previous review (content/2026-12-30-anthropic/audits/2026-12-30_fact_review_draft4.md) saw it)
+# Fact diff: /home/claude/youtube-studio-anthropic/content/2026-12-30-anthropic/audits/_launch/old_script_ea8bf05724.md -> /home/claude/youtube-studio-anthropic/content/2026-12-30-anthropic/script.md
+
+7 fact mentions gone, 9 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `19`: On 19 November 2026, its shares began trading on the Nasdaq.
+- **number** `30`: Amazon's own books valued that investment at about 239 billion on 30 September 2026.
+- **date** `November 2026`: All seven founders signed a letter inside the prospectus, dated 18 November 2026.
+- **quote** `to decide now, literally now`: Amodei had "to decide now, literally now", he told the DealBook audience, how much compute to buy.
+- **name** `AI`: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
+- **name** `Claude`: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
+- **name** `November`: All seven founders signed a letter inside the prospectus, dated 18 November 2026.
+
+## New (in the new version, not the old)
+- **number** `13`: At the end of September 2026, its own books valued that investment at about 239 billion, roughly 13 times what it paid.
+- **number** `2025`: That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.
+- **date** `December 2025`: On stage at the DealBook Summit in December 2025, he said some players in AI "pull the risk dial too far".
+- **quote** `I have to decide now, literally now.`: "I have to decide now, literally now." The choice became real in 2026.
+- **name** `Amazon`: Let's follow Amazon round the shop.
+- **name** `Amodei`: The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.
+- **name** `Anthropic`: So when money goes into Anthropic, who ends up with it?
+- **name** `December`: He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.
+- **name** `Of Anthropic`: Of Anthropic and its biggest suppliers, Scherer says that they "are essentially passing the same money back and forth".
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added:   - ""I have to decide now, literally now."" <- c326 (New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin's interview with Dario Amod: "So, I have to decide now, literally now, ... how much
+- removed:   - "Amazon's own books valued that investment at about 239 billion on 30 September 2026." <- c191 (ours: c134 + c135, = 238700000000)
+- removed:   - "Amodei had "to decide now, literally now", he told the DealBook audience, how much compute to buy." <- c326 (New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin's interview with Dario 
+- added:   - "An investor's dollar goes into a till that, even after the listing, covered only a bit over a quarter of what's been promised." <- c259 (ours: c239 / c81 * 100, = 27.2); c238 (Anthropic, PBC, fin
+- removed:   - "An investor's dollar goes into a till that, even after the listing, covers only a bit over a quarter of what's been promised." <- c259 (ours: c239 / c81 * 100, = 27.2); c238 (Anthropic, PBC, fina
+- added:   - "And some of its own subscribers are suing it, as are music publishers, Reddit and four US states." <- c157 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, ac
+- added:   - "At the end of September 2026, it had about 132 billion dollars on hand." <- c238 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Cash, cash equivalen
+- added:   - "At the end of September 2026, its own books valued that investment at about 239 billion, roughly 13 times what it paid." <- c191 (ours: c134 + c135, = 238700000000); c192 (ours: (c134 + c135) / (
+- added:   - "Back in December 2025, Amodei told the DealBook audience about choosing how much compute to buy." <- c326 (New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin's interview with Dario Am
+- removed:   - "Broadcom gets rent on equipment, and has even agreed to lend Anthropic money to pay that rent." <- c96 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces:
+- added:   - "Broadcom leases Anthropic equipment, and has even agreed to lend it money to pay the rent." <- c96 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "co
+- added:   - "But that's an estimate, not cash." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "By our sum, that makes about 68 billion." <- c257 (ours: c48 * 4, = 67824000000)
+- removed:   - "Claude's own behaviour could cost it customers too." <- c165 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "including by taking harmful actions that
+- added:   - "Claude's own behaviour is another risk." <- c165 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "including by taking harmful actions that no user or 
+- removed:   - "Even before the listing, at the end of September 2026, the company had about 132 billion dollars on hand." <- c238 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 
+- removed:   - "Hegseth praised Claude and then gave him three days to accept "all lawful uses"" <- c247 (US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War: "On February 
+- added:   - "Hegseth praised Claude and then gave him three days to accept that the military could put it to "all lawful uses"." <- c247 (US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United Stat
+- added:   - "Here's how that 17 billion splits up." <- c48 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Revenue | $ 376 | $ 787 | $ 1,382 | $ 2,040 | $ 4,731 |
+- removed:   - "If he orders too few, customers go without." <- c29 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "if you’re off by a couple years, that can be ruinous
+- added:   - "If he orders too few, customers go without." <- c329 (New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin's interview with Dario Amod: "if I don't buy enough compute, I won't be able t
+- removed:   - "If he orders too many, the bills arrive without them." <- c29 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "if you’re off by a couple years, that can 
+- added:   - "If he orders too many, the bills arrive without them." <- c327 (New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin's interview with Dario Amod: "If I buy too much compute, of course, 
+- added:   - "In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors from using Anthropic's products in their work for it." <- c264 (US Court of Appeals for the D.C. Circui
+- removed:   - "It comes from the side door, which Anthropic opened to everyone in November 2026." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock
+- added:   - "It comes from the side door, which Anthropic was about to open to everyone." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Let's split up that 17 billion." <- c48 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Revenue | $ 376 | $ 787 | $ 1,382 | $ 2,040 | $ 4,731 | $ 11,
+- added:   - "Of Anthropic and its biggest suppliers, Scherer says that they "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Ge
+- removed:   - "Of the whole AI sector, Scherer says that the companies "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generativ
+- added:   - "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock beg
+- removed:   - "On 19 November 2026, its shares began trading on the Nasdaq." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock began trading on the
+- added:   - "On paper, Amazon has done very well." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Sales more than doubled after that, from 4.7 billion dollars that quarter to 11.6 billion the next." <- c286 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, 
+- removed:   - "Sales were 4.7 billion dollars that quarter and 11.6 billion the next." <- c286 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Revenue | $ 376 | $ 7
+- removed:   - "Six days before its shares began trading, Jamie Dimon, the head of JPMorgan, asked Amodei why now." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Cla
+- added:   - "Six days later, its shares began trading on the Nasdaq." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock began trading on the Nasd
+- removed:   - "So at that pace, a whole year of sales is already promised before anyone's salary is paid." <- c257 (ours: c48 * 4, = 67824000000)
+- added:   - "So at that pace, about a whole year of sales is already promised before anyone's salary is paid." <- c257 (ours: c48 * 4, = 67824000000)
+- added:   - "So that's where a customer's dollar goes in 2026." <- c289 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Revenue | $ 376 | $ 787 | $ 1,382 | $ 2,04
+- removed:   - "So who was paying then?" <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "That makes about 68 billion." <- c257 (ours: c48 * 4, = 67824000000)
+- removed:   - "That's roughly 13 times what it paid, although it's an estimate on paper, not cash." <- c192 (ours: (c134 + c135) / (c132 + c133), = 13.3)
+- added:   - "The company's own till was already well filled before the listing." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "The customer pays for today's Claude, then, while most of the computers are busy with something else." <- c255 (ours: c230 / c71 * 100, = 25.6); c275 (ours: (c71 - c230 - c274) / c71 * 100, = 64.
+- removed:   - "The department named Anthropic a supply-chain risk, and in March 2026 it ordered Claude off its systems within 180 days." <- c246 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026
+- added:   - "The department named Anthropic a supply-chain risk." <- c246 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "designate us as a “supply-chain risk to 
+- removed:   - "There are lawsuits too, from music publishers, Reddit, four US states and some of its own subscribers." <- c157 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 202
+- added:   - "They sold again in April 2026, this time to a group of shareholders." <- c265 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Dario Amodei and Daniel
+- removed:   - "They sold again in April 2026, to outside buyers." <- c265 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Dario Amodei and Daniela Amodei, who are b
+- added:   - "Who was paying for the computers back then?" <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "of it." <- narration or our reading, with no figure, date, name or quote of its own
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- SCENES.yaml:c1g.0 "The customer pays for today": holds the deleted words "customer pays for"
+- SCENES.yaml:c3d.1 "An estimate on paper, not cash": holds the deleted words "estimate on paper"
+- SCENES.yaml:c6a.3 "Three days to accept "all lawful uses"": holds the deleted words "accept all lawful"
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
