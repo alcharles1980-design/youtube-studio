@@ -311,6 +311,15 @@ def payer_picture(x):
     return ['data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode(), row[1]]
 PAY = COLOURS['payers']
 def world(pl): return [round(((pl['lon'] % 360) - 140) * 20, 1), round((60 - pl['lat']) * 20, 1)]
+MAP_BOX = (-400, -200, 3600, 1900)      # what worldmap.json beside this file draws, in world units (worldmap.py `world`)
+def on_the_map(key, g, view):
+    """Stop when a pin or a view's centre is outside the shared outline: it would sit on empty sea. A video with its own map is not judged."""
+    if (video / 'visuals/v5/worldmap.json').exists(): return
+    out = [f"{x['name']} (lat {x['lat']}, lon {x['lon']})" for x in g['places'] if not inside_map(world(x))]
+    out += [f'the view "{n}" {view[n][:2]}' for n in ('from', 'to') if not inside_map(view[n])]
+    if out: sys.exit(f'SCENE BUILD FAIL: {key} is outside the shared map: ' + '; '.join(out) + '. It draws only the Pacific and the Americas (35 S to 70 N, from 120 E '
+                     'eastward to 40 W), not Europe, Africa or most of Asia. Give this video its own visuals/v5/worldmap.json (pipeline/render/scene/worldmap.py), or use another graphic.')
+def inside_map(p): return MAP_BOX[0] <= p[0] <= MAP_BOX[2] and MAP_BOX[1] <= p[1] <= MAP_BOX[3]
 def full_el(shot, pic, key, t, end):
     """The full-frame graphic of one picture: element + (seconds after picture start at which it is whole)."""
     g = pic['graphic']; kind, ps = parts(pic); t0 = t + min(lead(shot), 0.3)          # the empty frame is up by 0.4 s, also after a chapter's fade
@@ -371,7 +380,7 @@ def full_el(shot, pic, key, t, end):
     elif kind == 'map':
         v = VIEWS.get(key)
         if not v: sys.exit(f'SCENE BUILD FAIL: {key} is a map with no view in graphics.yaml')
-        sides = v.get('sides', {})
+        sides = v.get('sides', {}); on_the_map(key, g, v)
         e.update(k='gmap', t0=round(t, 3), pins=[world(x) + [esc(x['name']), esc(x.get('note', '')), 1 if x.get('state') == 'new' else 0, sides.get(x['name'], 'r'), delays.get(id(x), 0.1)] for x in g['places']])
         e['from'], e['to'], e['zoom_s'] = v['from'], v['to'], v.get('zoom_s', 1.4)
         e.pop('box'); e['ty'] = 960 if not takeaway(shot['sc']['headline'], pic) else 210

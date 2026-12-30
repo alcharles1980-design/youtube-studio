@@ -79,9 +79,12 @@ def test_new_video_keeps_a_file_somebody_wrote():
         assert not (video / 'visuals/scene.yaml').exists() and (video / 'visuals/hook_page.py').read_text() == '# mine\n'
 
 def document_video(d, lines):
-    """the made-up video with a document graphic (a note, `lines`) over its body picture, which also opens a chapter (kicker over the headline)"""
+    """a document graphic: a note and `lines`"""
+    return graphic_video(d, dict(title='What the filing says', note='Form S-1', lines=[dict(text=t, on='Pears') for t in lines]))
+
+def graphic_video(d, g):
+    """the made-up video with a graphic over its body picture, which also opens a chapter (kicker over the headline)"""
     video = made_up(d); f = video / 'visuals/parts/01.yaml'
-    g = dict(title='What the filing says', note='Form S-1', lines=[dict(text=t, on='Pears') for t in lines])
     f.write_text(f.read_text().replace('set: room1,', f'set: room1, g: {json.dumps(g)},'))
     s = video / 'visuals/scene.yaml'; s.write_text(s.read_text().replace('tail_s: 8', 'tail_s: 0'))      # no end screen after a graphic
     r = run(SCENE / 'join_scenes.py', video); assert r.returncode == 0, r.stdout + r.stderr
@@ -162,6 +165,20 @@ def test_push_voice_records_only_a_narration_that_passes():
         r = push('v2'); assert r.returncode == 0, r.stdout + r.stderr
         assert 'voice/v2/final/narration_words.json' in json.loads((video / 'media.json').read_text())['files']
 
+def test_a_place_outside_the_shared_map_is_refused():
+    """the shared outline covers the Pacific and the Americas: a pin or view elsewhere would sit on empty sea (a video's own worldmap.json is its own business)"""
+    assert 'world = (-400, -200, 3600, 1900)' in (SCENE / 'worldmap.py').read_text() and 'MAP_BOX = (-400, -200, 3600, 1900)' in (SCENE / 'build_scenes.py').read_text()
+    pin = lambda name, lat, lon: dict(title='Where', places=[dict(name=name, lat=lat, lon=lon, state='new', on='Pears')])
+    for place, view, words in ((pin('London', 51.5, -0.1), [2500, 606, 2], 'London'), (pin('Houston', 29.7, -95.4), [4400, 170, 2], 'view'), (pin('Houston', 29.7, -95.4), [2500, 606, 2], None),
+                               (pin('London', 51.5, -0.1), [2500, 606, 2], 'own map')):
+        with tempfile.TemporaryDirectory() as d:
+            video = graphic_video(d, place)
+            (video / 'visuals/v5/graphics.yaml').write_text(f'views: {{s1.0: {{from: [2500, 606, 1], to: {view}}}}}\n')
+            if words == 'own map': (video / 'visuals/v5/worldmap.json').write_text('{"land":"","states":"","reefs":""}'); words = None
+            r = run(SCENE / 'build_page.py', video, pathlib.Path(d) / 'work')
+            if words: assert r.returncode != 0 and 'outside the shared map' in r.stderr and words in r.stderr and 'worldmap.json' in r.stderr and 'Traceback' not in r.stderr, r.stderr[-1500:]
+            else: assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+
 # The page's renderers are plain functions that return HTML: run them in node, the page's few browser objects stubbed.
 HARNESS = r'''
 const fs = require('fs'); const [page, calls] = process.argv.slice(2);
@@ -202,4 +219,5 @@ def test_the_three_renderer_faults():
 if __name__ == '__main__':
     test_tiny_video_builds_and_a_missing_setting_is_named(); test_new_video_keeps_a_file_somebody_wrote(); test_the_three_renderer_faults()
     test_a_document_is_measured(); test_a_document_needs_a_browser(); test_push_voice_records_only_a_narration_that_passes()
+    test_a_place_outside_the_shared_map_is_refused()
     print('test_scene_shared: OK')
