@@ -87,7 +87,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: dates read "the twenty-second of January" in voice/lines.json `say`; `python3 pipeline/qa/contract_check.py content/<folder> --stage voice` DATES PASS.)
 
 ## 6. Pictures (gates 6-7b)
-- [ ] P28, P29 -> each picture shows its phrase, once, archive first (pictures review) (no check)
+- [ ] P28, P29 -> each picture shows its phrase, once, archive first (pictures review, contract_check, shot_kind)
 - [ ] P30 -> scene plan before any build, headline and tied text, soft transitions (no check)
 - [ ] P31 -> every made picture with a hand, paper, tool or vehicle looked at full size (no check)
 - [ ] P32 -> no ILLUSTRATION label on pictures; the last picture carries one line and holds 8 s (scene_plan)

@@ -24,7 +24,7 @@ Find:
    - fake lettering;
    - wrong-era objects or ages;
    - a picture that suggests the wrong person;
-   - empty frames;
+   - empty frames (scene films, 29 Dec 2026: the bare-background check only advises, so call a bare background REAL when a viewer would);
    - frame borders;
    - repeated backgrounds.
 5. Anything hard to read on a phone.

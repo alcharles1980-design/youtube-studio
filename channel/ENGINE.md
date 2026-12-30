@@ -237,7 +237,7 @@ The SpaceX body re-filmed all 58 paragraphs three times in one afternoon (about 
 3. **No pre-film while a review that can change the shared engine is open.** A template change re-films every chunk. Shared-engine fixes land in one batch, then the pre-film or render.
 4. **Picture notes in script.md follow every pictures fix batch** (scriptwriter, note_screen 0 FAIL) before any viewer test or fact review. The viewer test reads notes, not screens.
 5. **A hold fix is proven by the seam measure,** not by plan_holds. A change too small for a 64x36 thumbnail (a stamp, a tag under a cover) does not count.
-6. **Albert's rounds words go on the box of the kind he answered:** viewer on the section-4 rounds box, pictures on the section-6 pictures box. One more round is recorded with --no. Ask per kind, in one message.
+6. **Albert's rounds words go on the box of the kind he answered:** viewer on the section-4 rounds box, pictures on the section-6 pictures box. One more round is recorded with --no. "Not yet" ("I will shortly") is recorded with --not-yet (29 Dec 2026): it takes back an earlier yes on the box and allows no round. Ask per kind, in one message.
 7. **Disk:** render_video.py and pictures_pack.py refuse to start under 6 GB free. Remove your own old renders in /tmp and WORK when a video is delivered.
 8. **Lint before push:** run `python3 tests/check_repo.py --no-tests` (about 2 minutes) before step_done when hand-off notes, cards or rule pages changed. Two pushes failed today on lints after 16-minute test runs.
 

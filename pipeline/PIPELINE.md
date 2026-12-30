@@ -19,6 +19,8 @@ differs, they win. This page lists the tool and the cost of each stage.** Runnin
 | 11 | Upload | YouTube Data API (planned; private until the API audit passes: no longer true since 2 Nov 2026, `channel/POLICY.md` second read, point A; Albert uploads by hand) | video id in `status.md` | free (quota 100 uploads/day) |
 | 12 | Learn | `scripts/scoreboard.py` at 48 hours, 7 and 28 days; /yt-retention and /yt-audit on Studio data after 7 and 28 days; the rules in `channel/GROWTH.md`; retro | `business/scoreboard.csv`, `audits/`, `learning/retros/` | $0 |
 
+**After the voice of a scene film (29 Dec 2026):** `bash scripts/after_voice.sh content/<folder>` (free gates, then the cloud listen and pictures jobs side by side, one table; it never films).
+
 **Between the stages (on trial since 13 Dec 2026; `channel/TEAM.md`):** the claims ledger `claims.yaml` (stage 2, before
 any script), `pipeline/qa/contract_check.py --stage script | voice | render` before a script review, a voice job or a
 render ($0, seconds), a handoff note per stage, and after a render the review pack `pipeline/qa/review_pack.py` (the
