@@ -35,6 +35,7 @@ PL219 -> every claim row has its saved file with a recorded sha256 (evidence_che
 
 **Added 18 Dec 2026 (Albert):**
 - R14 -> a dated ledger row for every revenue line, stated plan, investment and partnership in the filings (RULES)
+**Deals (29 Dec 2026):** a row about a deal between two parties names `counterparty:` and `counterparty_checked:` after you read the other party's own latest filings (data/SOURCES.md rule 5).
 
 **Documentary imagery (added 20 Dec 2026, Albert 16:10 ET; schemas: `channel/SOURCES_YAML.md`):**
 R18b -> a sources.yaml row and allowed licence for every archive item (archive_sources)
