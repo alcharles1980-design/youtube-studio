@@ -114,6 +114,18 @@ def test_one_version_is_the_default():
     assert not list((R.v / 'visuals').glob('versions/*.jpg'))
 
 
+def test_the_picture_itself_says_what_is_bought_whatever_the_option():      # pictures review 1, P3
+    for first, then in (('3', '1'), ('1', '3'), ('2', '3')):
+        for stage in ('RUNNING', 'COMPLETED'):
+            R = repo(); R.stage(stage); order(R, '--versions', first); assert len(R.jobs()) == 1
+            P.forget(R)
+            for f in (R.v / 'visuals').glob('*/*.jpg'): f.unlink()
+            rc, out = order(R, '--versions', then)
+            sent = [(s['prompt'], s['seed']) for s in specs(R)]      # every request of every job: only a version never asked for may be new
+            assert len(sent) == len(set(sent)), f'--versions {first} then {then}, job {stage}: the same picture was sent twice\n{out}'
+            assert len(R.jobs()) == 1 or int(then) > int(first), out
+
+
 def test_plan_advice_names_pictures_no_scene_places_and_asks_for_a_first_look():
     many = 'images:\n' + ''.join(f'  b{n:02d}: {{p: 1, note: "a calm sea number {n}"}}\n' for n in range(30))
     R = repo(many); plan = lambda: R.run('pipeline/imagery/gpu_images.py', 'plan', R.v)

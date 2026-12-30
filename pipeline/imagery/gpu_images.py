@@ -282,8 +282,10 @@ def main(a):
         if a[0] == 'run':
             runs = pending(video, 'image', '--again' in a)
             if '--again' not in a:
-                wanted = {it['id']: it for it in todo(video, rng, versions=versions) if not any(it['id'] in usable(video, 'image', r) for r in runs)}
-                if wanted: runs += adopt_unrecorded(video, 'image', lambda spec: [s['id'] for s in spec.get('images', []) if wanted.get(s['id']) == s], flavor, price_h(flavor), timeout, 0.0)
+                # what is already bought is known by the request itself (words, seed, size), never by this run's --versions: `h1` and `h1__v1` are one picture
+                asked = lambda s: (s.get('prompt'), s.get('seed'), s.get('w'), s.get('h'))
+                wanted = {asked(it) for v in (1, VERSIONS) for it in todo(video, rng, versions=v) if not any(it['id'] in usable(video, 'image', r) for r in runs)}
+                if wanted: runs += adopt_unrecorded(video, 'image', lambda spec: [s['id'] for s in spec.get('images', []) if asked(s) in wanted], flavor, price_h(flavor), timeout, 0.0)
             for r in runs:
                 if r['state'] != 'open' or r['stage'] in paidjob.TERMINAL: results.append(collect(video, r, 'image', model, 0))      # finished while nobody waited: take it before deciding what is missing
                 else: out_now.append(r); print(f"adopted: run {r['tag']} is already out with {len(r['items'])} pictures (job {r['job_id']}, {r['stage']})")
@@ -319,7 +321,7 @@ def main(a):
                                         approved_by='agent within the $3 run limit (Albert 19 Dec 2026)', prepare=lambda tag: hj.upload(tag, spec), create=lambda tag, labels: hj.create(tag, labels, flavor, timeout), sigs={c['id']: paidjob.key_of(c) for c in ch})
                     out_now.append(rec); print('job out', rec['tag'], rec['job_id'])
     results += [collect(video, r, 'image', model, int(flag('--wait', 2400))) for r in out_now]
-    if versions > 1 and any((video / 'visuals/versions').glob('*.jpg')): print(f'next: python3 pipeline/imagery/picks.py sheet content/{video.name}')
+    if any(version_of(f.stem)[0] not in picks(video) for f in (video / 'visuals/versions').glob('*.jpg')): print(f'next: python3 pipeline/imagery/picks.py sheet content/{video.name}')
     return 3 if None in results else 1 if False in results else 0
 
 
