@@ -1,0 +1,174 @@
+Script draft 9, checks run by the scriptwriter, 30 Dec 2026, on a scratch copy with drafts/says_proposed_draft9.yaml applied (claims.yaml itself unchanged by this agent). fix_quotes was run on the real folder.
+4dc1a64ff56d10bf94ad2e6af51bd04f16945b9f7e030c8d9c08643275bd7724  content/2026-12-30-anthropic/script.md
+== fix_quotes (real folder)
+NOTE FIX-QUOTES reviewed script = commit 83de891c
+FIX-QUOTES: PASS: 1 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+== precheck --stage script
+PRECHECK zz-anth9, stage script
+  PASS  ai_tells          KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+  PASS  fix_quotes        FIX-QUOTES: PASS: 0 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+  PASS  contract script   0 FAIL  (25 s)
+  PASS  quote_ground      QUOTE-GROUND: 0 FAIL, 2 WARN  (20 s)
+  PASS  xbrl_match        XBRL-MATCH: 0 FAIL, 0 WARN
+  PASS  evidence_check    EVIDENCE-CHECK: 0 FAIL, 0 WARN
+PASS: 0 FAIL of 6 checks in 25 s
+stamp: WORK/precheck/zz-anth9.script.json (untracked)
+== ai_tells
+sentences 191, words 2971, mean 15.6, sd 7.1, short(<=5) 9, long(>=25) 23
+questions: 9
+
+PHRASE HITS
+
+TRIPLETS
+   That's sales, not profit, and it's more than it sold in 2023,
+    rest went on building models, on research and on the company's own use.
+   he explained in March 2022, on making AI much bigger, and safe.
+   where it bills the customer, keeps a fee and passes on the rest.
+   It's a pace, not a forecast, and sales have been growing.
+   Google, Microsoft and Broadcom among them.
+    was the buyer in June 2025, when Amodei and his sister,
+   Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons.
+   as are music publishers, Reddit and four US states.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   Computers took 58 of them, more than everything else put together. | Selling took about 14, and that includes fees to partners. | Staff took about 10, and everything else about 21.
+   Staff took about 10, and everything else about 21. | Not all of that was cash, though. | You might think those computers are busy answering customers.
+   Amodei wrote to his staff in July 2025 about taking it from the Middle East. | WIRED magazine got hold of the note, which we haven't seen in full. | By its account, he granted that this would probably enrich "dictators",
+   WIRED magazine got hold of the note, which we haven't seen in full. | By its account, he granted that this would probably enrich "dictators", his own word. | "This is a real downside and I'm not thrilled about it," he wr
+   If he orders too few, customers go without. | If he orders too many, the bills arrive without them. | In February 2026 he put it this way.
+   If customers can't cover it alone, where does the rest come from? | It comes from the side door, which Anthropic was about to open to everyone. | On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why n
+   One special share, held by the founders, carries just over half the votes on most matters. | Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon. | So they gain only if the s
+   One very powerful user, the US military, has already ordered Claude out. | The military had been using Claude since 2024, through its contractors. | Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.
+   The part of the letter we can read doesn't deal with investors' money coming back as spending on computers. | And the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to prop them up anymore
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+   Not all of that was cash, though. You might think those computers are busy answering customers.
+   Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own.
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] One critic, Matt Scherer, argues that the promises Anthropic can't cancel are "effectively debts in a legal and practical sense".
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] The week he met Hegseth, Amodei told the American network CBS that the "impact of this designation is fairly small".
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] But "for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models".
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['compute']: Suppose he ordered a trillion dollars a year of compute, mea...
+  ['buying', "we're"]: But in the same interview he said, "We're buying a lot....
+  ['senator']: Amodei was under oath, on 25 July 2023, when a senator asked...
+  ['bigger']: They were betting, he explained in March 2022, on making AI ...
+  ['accept']: You just accept the trade offs." But who could write cheques...
+  ['among', 'state']: "Unfortunately, I think ‘No bad person should ever benefit f...
+  ['round']: MGX, which WIRED describes as owned by the Emirati state, wa...
+  ['partners']: Anthropic doesn't publish the stores' fee, so we worked it o...
+  ['orders', 'without']: If he orders too few, customers go without....
+  ['share']: One special share, held by the founders, carries just over h...
+  ['military']: One very powerful user, the US military, has already ordered...
+  ['military']: The military had been using Claude since 2024, through its c...
+  ['hegseth']: Amodei met the Secretary of War, Pete Hegseth, on 24 Februar...
+  ['court']: Anthropic went to court under two different laws....
+  ['court', 'ruled']: A California court ruled largely in its favour, and the gove...
+  ['remain']: Anthropic disputes the claims, and they remain unproven....
+  ['suppliers']: He also says Anthropic and six of its suppliers "are essenti...
+  ['letter']: Anthropic's letter to the regulator covers one part of that,...
+  ["doesn't"]: The part of the letter we can read doesn't deal with investo...
+  ['analyst']: And the analyst Joey Brookhart told the news site TechCrunch...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.45  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 5  [flag >= 5]
+  spoken sentences over 25 words: 19  [ear rule: one breath; keep few]
+  distinct first words: 0.42  [flag < 0.6 when > 15 sentences]
+  spoken paragraphs over 120 words: 1  [flag: split it, or give the listener a rest]
+    131 words: Six days later, its shares began trading on the Nasdaq. The sale raised about 11
+
+PERIOD SWITCH (the period changes between figures of one section: is each one named?)
+  a quarter -> nine months: Anthropic, the company behind the AI called Claude, sold 17 billion do | In the first nine months of 2026, by our sum, most of its computer bill did not go on serv
+  a quarter -> nine months: For every dollar Anthropic sold that quarter, by our sum, it had costs | But over the first nine months of 2026, by our sum, no more than about a quarter of the co
+  a quarter -> nine months: Sales were climbing every quarter, and Anthropic couldn't meet the dem | Nine months later, they came to about 451 billion, about nine times as much, and about hal
+  nine months -> a quarter: Nine months later, they came to about 451 billion, about nine times as | Suppose Anthropic sells the 17 billion we started with every quarter for a year.
+  a quarter -> a year: Suppose Anthropic sells the 17 billion we started with every quarter f | So at that pace, about a whole year of sales is already promised before anyone's salary is
+  a quarter -> nine months: Sales more than doubled after that, from 4.7 billion dollars that quar | The five biggest customers brought in about a quarter of all sales in the first nine month
+  nine months -> a quarter: For every dollar of sales in the first nine months of 2026, the bigges | An investor's dollar goes into a till that, even counting the listing money, covered only 
+
+SAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why it returns)
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  Why did he need money like that? | He had left the AI company OpenAI, where he helped lead the research, 
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 48 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  4 (1.3 per 1k words): , meaning, , paying, , leading, , running
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  the computers that run; in the first nine; the first nine months; first nine months of; nine months of by; months of by our; of by our sum; of its computer bill; at the back door; about a quarter of; investment came with a; came with a commitment; a commitment to spend; commitment to spend on; spend on the cloud
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+MONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)
+   … About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity.
+   … After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months.
+   … Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+== contract_check --stage script (FAIL and total lines)
+PASS  CLAIMS: c346 worked out again: 21 (stated 21)
+PASS  CLAIMS: c347 worked out again: 36 (stated 36)
+WARN     c115: closed 2026-11-20
+WARN     c348: not a deal: a total of prepayments, no seller named
+WARN  LEDGER-CHANGED: 2 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob c52a5e6ce837893e932b440527baaac87548b877): the fact-checker re-opens c115, c348
+0 FAIL, 41 WARN  (stage: script)
+== say.py --check
+python3: can't open file '/home/claude/youtube-studio-anthropic/pipeline/voice/say.py': [Errno 2] No such file or directory
+
+== fact_diff, draft 8 to 9
+# Fact diff: content/2026-12-30-anthropic/drafts/script_draft8.md -> content/2026-12-30-anthropic/script.md
+
+1 fact mentions gone, 3 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **name** `Anthropic`: So when money goes into Anthropic, who ends up with it?
+
+## New (in the new version, not the old)
+- **name** `Broadcom`: The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them.
+- **name** `Google`: Amodei was under oath, on 25 July 2023, when a senator asked him about Google.
+- **name** `Microsoft`: So do Google and Microsoft.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "He also says Anthropic and six of its suppliers "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generative-AI Eco
+- added:   - "He also says Anthropic and six of its suppliers "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generative-AI Eco
+- removed:   - "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss." <- c132 (Amazon.com, Inc., F
+- added:   - "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss." <- c132 (Amazon.com, Inc., F
+- removed:   - "So even at the listing, some of the new money came from companies that Anthropic pays." <- c115 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "priva
+- added:   - "So even at the listing, some of the new money came from companies that Anthropic pays." <- c115 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "priva
+- removed:   - "The sale raised about 119.5 billion dollars, about 26 billion of it from seven of Anthropic's own suppliers and partners." <- c109 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 202
+- added:   - "The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them." <- c109 (Anthropic, PBC, Form 8-K (closing of
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

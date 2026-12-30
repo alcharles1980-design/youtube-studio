@@ -1,0 +1,23 @@
+# Proposed "says", script draft 9 (30 Dec 2026), from the scriptwriter: only the row whose spoken words changed. NOT applied.
+# c115 also needs its own words corrected by the source-researcher: `fact` ("Seven suppliers and partners bought...") and the note's
+# READY FOR SPEECH line. The 8-K only lists the seven buyers.
+# One new row, c348, for a card (no spoken words): the amount is already in the note of c318, on the same page of the prospectus.
+says:
+  c115: ["about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them", "some of the new money came from companies that Anthropic pays"]
+new_rows:
+  - id: c348
+    fact: "Paid ahead for leased equipment in the first nine months of 2026: 2.0 billion dollars."
+    says: []
+    used_in: [outline]
+    value: 1955000000
+    unit: USD
+    as_of: "2026-09-30"
+    source: "Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-13"
+    url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    kind: primary
+    quote: "Prepayments for leased assets and equipment | — | — | (54) | (51) | (1,955)"
+    retrieved: "2026-12-30"
+    saved: research/sources/anthropic-2026-11-19-424b4.txt
+    stale_after: "2027-01-20"
+    note: "Shown with c318 under the 6.6 billion (c70): neither has been taken off it."
+    counterparty: "not a deal: a total of prepayments, no seller named"
