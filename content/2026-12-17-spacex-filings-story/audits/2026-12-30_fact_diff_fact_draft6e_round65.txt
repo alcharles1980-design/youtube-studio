@@ -1,0 +1,24 @@
+(compared with the script as the previous review (content/2026-12-17-spacex-filings-story/audits/2026-12-29_fact_review_draft6d_r2.md) saw it)
+# Fact diff: /home/claude/youtube-studio-spacex-v7/content/2026-12-17-spacex-filings-story/audits/_launch/old_script_9e22e37a03.md -> /home/claude/youtube-studio-spacex-v7/content/2026-12-17-spacex-filings-story/script.md
+
+0 fact mentions gone, 1 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **absolute** `only`: Regular work does, and only a few months later, NASA offered some.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "One will be paid for mostly in new SpaceX shares rather than cash." <- c142 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-2: "The total consideration f
+- added:   - "One will be paid for partly in new SpaceX shares, not only cash." <- c142 (SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-2: "The total consideration for
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "Musk had run outside to watch." <- c213 (Spaceflight Now, "Q&A with Elon Musk after SpaceX's fi`
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "He told reporters he had "thought at first that it had exploded"." <- c213 (Spaceflight Now, "Q`
+- WARN "Q&A with Elon Musk after SpaceX's first rocket landing": in `  - "But the bang was a sonic boom, and the rocket was still standing." <- c213 (Spaceflight Now, "Q`
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
