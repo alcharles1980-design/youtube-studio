@@ -188,6 +188,9 @@ def split_faults(g, L):
 def values(video):
     """-> (fails, warns, info)."""
     L = Ledger(video); bad, notes = [], []; n = 0
+    import ledger_drawn, scene_plan
+    for sc, i, pic, _ in scene_plan.pictures(video):      # a ledger graphic's finished words, read back against its rows: value, sign, unit, date
+        if pic.get('ledger'): bad += [f'{sc.get("scene")}.{i}: {x}' for x in ledger_drawn.faults(L.rows, pic['ledger'], *ledger_drawn.planned(pic['graphic'], pic['ledger']))]
     for g in graphics(video):
         tell = lambda rows, out=bad: out.extend(f'{g["key"]}: {x}' for x in rows if x)
         for it in g['items']:

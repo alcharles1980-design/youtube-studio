@@ -11,9 +11,9 @@ def r(i, value=None, unit=None, as_of='2026-09-30', **kw):
 
 
 ROWS = {x['id']: x for x in [
-    r('a', 2791000000, 'USD'), r('b', -1211000000, 'USD'), r('c', 3100000000, 'USD a month', as_of='2026-11-18', quote='about $3.1 billion per month once delivered'),
-    r('d', 0.3601, 'fraction', kind='own', source=None), r('e', 80, 'percent', screen_source='Acme prospectus'), r('f', 4, 'times'), r('g', None, None, as_of='2006-03-25'),
-    r('h', 300, 'km', as_of='2008-09-28'), r('i', 12, None), r('j', 5, 'USD', source='x' * 140)]}
+    r('a', 2791000000, 'USD'), r('b', -1211000000, 'USD'), r('c', 3100000000, 'USD a month', as_of='2028-01-31', said_on='2026-11-18', quote='about $3.1 billion per month once delivered'),
+    r('d', 0.3601, 'fraction', kind='own', source=None), r('e', 80, 'percent', screen_source='Acme prospectus'), r('f', 4, 'times'), r('g', None, None, as_of='2026-03-31', happened_on='2006-03'),
+    r('h', 300, 'km', as_of='2026-03-31', happened_on='2008-09-28'), r('i', 12, None), r('j', 5, 'USD', source='x' * 140)]}
 
 
 def refused(spec, word):
@@ -24,7 +24,7 @@ def refused(spec, word):
 
 def test_figure_unit_date_and_source_come_from_the_row():
     assert [G.figure(ROWS[k]) for k in 'abcdefh'] == ['$2.79bn', '-$1.21bn', '$3.1bn a month', '36%', '80%', '4x', '300 km']
-    assert G.date(ROWS['g']) == 'March 2006' and G.date(ROWS['h'], 'day') == '28 September 2008'
+    assert G.date(ROWS['g'], 'happened_on') == 'March 2006' and G.date(ROWS['h'], 'happened_on', 'day') == '28 September 2008'
     o, src = G.build(ROWS, dict(design='number', id='a', label='Operating income'))
     assert o['items'][0][0] == '$2.79bn' and src['t'] == 'Facts: Acme Q3 results release.'
     assert G.build(ROWS, dict(design='share', id='d', label='of sales'))[1]['t'] == 'Facts: our arithmetic.'
@@ -39,8 +39,8 @@ def test_the_seven_designs():
     assert o['items'] == [['March 2006', 'failed', 'x'], ['28 September 2008', 'orbit', 'ok']]
     o = G.build(ROWS, dict(design='ranked', items=[dict(id='b', label='AI'), dict(id='a', label='Group')]))[0]
     assert o['items'] == [['1', 'Group: $2.79bn'], ['2', 'AI: -$1.21bn']]
-    o = G.build(ROWS, dict(design='flow', steps=[dict(id='a', label='Sales'), dict(id='b', label='Spent', sign='-')]))[0]
-    assert [i[0] for i in o['items']] == ['$2.79bn', '-$1.21bn'] and o['items'][1][4] == '&minus;'
+    o = G.build(ROWS, dict(design='flow', steps=[dict(id='a', label='Sales'), dict(id='a', label='Spent', sign='-')]))[0]
+    assert [i[0] for i in o['items']] == ['$2.79bn', '$2.79bn'] and o['items'][1][4] == '&minus;'
     o = G.build(ROWS, dict(design='quote', id='c', by='Acme filing', words='about $3.1 billion per month'))[0]
     assert o['q'] == 'about $3.1 billion per month' and o['by'] == 'Acme filing, November 2026'
 
@@ -102,7 +102,7 @@ def scene_film(d, graphics_by_scene, source_line=''):
 
 SEVEN = [dict(design='number', id='a', label='Income', on='figure'), dict(design='compare', bars=[dict(id='a', label='Rockets'), dict(id='h2', label='AI', places=0)]),
          dict(design='share', id='d', label='of sales', about=True, places=0), dict(design='timeline', points=[dict(id='g', words='failed', state='x'), dict(id='h', words='orbit', state='ok')]),
-         dict(design='ranked', items=[dict(id='b', label='AI'), dict(id='a', label='Group')]), dict(design='flow', steps=[dict(id='a', label='Sales'), dict(id='b', label='Spent', sign='-')]),
+         dict(design='ranked', items=[dict(id='b', label='AI'), dict(id='a', label='Group')]), dict(design='flow', steps=[dict(id='a', label='Sales'), dict(id='b', label='Spent', sign='=')]),
          dict(design='quote', id='c', by='Acme filing')]
 
 
@@ -139,6 +139,66 @@ def test_a_bad_ledger_graphic_fails_the_scene_check_and_names_the_picture():
         assert s is None and 's.0.0' in why and 'not a row' in why, why
         p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/scene_check.py'), 'plan', str(video / 'visuals/SCENES.yaml'), '--video', str(video)], capture_output=True, text=True)
         assert p.returncode == 1 and 'not a row' in p.stdout, p.stdout + p.stderr
+
+
+def test_a_loss_is_drawn_as_a_loss_on_the_built_page():      # pictures review 1, P1
+    ROWS.update(cash=r('cash', 9631000000, 'USD'), spent=r('spent', 19593000000, 'USD'), gap=r('gap', -9962000000, 'USD'), loss=r('loss', -4937000000, 'USD'))
+    flows = [dict(design='flow', steps=[dict(id='cash', label='Cash'), dict(id='spent', label='Spent', sign='-'), dict(id='gap', label='for the quarter', sign='=')]),
+             dict(design='flow', steps=[dict(id='cash', label='Sales'), dict(id='loss', label='Net')])]
+    build = ROOT / 'content/2026-12-17-spacex-filings-story/visuals/v5/build_scenes.py'
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import scene_drawn
+    with tempfile.TemporaryDirectory() as d:
+        video = scene_film(d, flows); work = pathlib.Path(d) / 'work'
+        p = subprocess.run([sys.executable, str(build), str(video), str(work), '--all'], capture_output=True, text=True, timeout=300)
+        assert p.returncode == 0, p.stdout[-1500:] + p.stderr[-1500:]
+        beats = json.loads((work / 'meta.json').read_text())['beats']
+        sums = [[o for o in b['add'] if o['k'] == 'gsum'][0]['items'] for b in beats]
+        assert [i[0] for i in sums[0]] == ['$9.63bn', '$19.6bn', '-$9.96bn'], sums[0]
+        assert [i[0] for i in sums[1]] == ['$9.63bn', '-$4.94bn'], sums[1]
+        assert not any(i[5] for s in sums for i in s), 'a bar is drawn for a sum that goes below zero'
+        pages = [(None, 0.0, beats)]
+        assert not scene_drawn.completeness(video, pages)[0]
+        sums[0][2][0] = '$9.96bn'      # what the page drew before: the scene check reads the DRAWN words, not the plan's
+        fails = scene_drawn.completeness(video, pages)[0]
+        assert any('minus' in f and '$9.96bn' in f for f in fails), fails
+    with tempfile.TemporaryDirectory() as d:      # a builder that strips the minus again cannot film it
+        video = scene_film(d, flows[:1]); broken = pathlib.Path(d) / 'b'; shutil.copytree(build.parent, broken / 'v5')
+        code = (broken / 'v5/build_scenes.py').read_text(); assert "if ops[i] in minus else" in code
+        (broken / 'v5/build_scenes.py').write_text(code.replace("if ops[i] in minus else", "if ops[i] else"))
+        p = subprocess.run([sys.executable, str(broken / 'v5/build_scenes.py'), str(video), str(pathlib.Path(d) / 'w'), '--all'], capture_output=True, text=True, timeout=300)
+        assert p.returncode != 0 and 'does not draw what its claims.yaml rows hold' in p.stderr, p.stdout[-800:] + p.stderr[-800:]
+    refused(dict(design='flow', steps=[dict(id='cash', label='x'), dict(id='loss', label='y', sign='+')]), 'minus figure')
+    refused(dict(design='flow', steps=[dict(id='cash', label='x'), dict(id='loss', label='y', sign='-')]), 'minus figure')
+
+
+def test_a_date_is_the_date_said_or_happened_never_as_of():      # pictures review 1, P2
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import ledger_drawn as L
+    o = G.build(ROWS, dict(design='quote', id='c', by='Acme filing'))[0]
+    assert o['by'] == 'Acme filing, November 2026', o['by']      # as_of is January 2028
+    ROWS.update(q=r('q', None, None, quote='we will', as_of='2028-01-31'), ev=r('ev', None, None, as_of='2026-03-31'), y=r('y', None, None, happened_on='2015'))
+    refused(dict(design='quote', id='q', by='Acme'), 'said_on')
+    refused(dict(design='timeline', points=[dict(id='ev', words='landed'), dict(id='h', words='orbit')]), 'happened_on')
+    refused(dict(design='timeline', points=[dict(id='h', words='z'), dict(id='y', words='x', precision='month')]), 'not held to the month')
+    assert G.build(ROWS, dict(design='timeline', points=[dict(id='h', words='z'), dict(id='y', words='x')]))[0]['items'][1][0] == '2015'
+    assert L.faults(ROWS, 'quote', ['c'], ['Acme, January 2028']) and not L.faults(ROWS, 'quote', ['c'], ['Acme, November 2026'])
+    assert L.faults(ROWS, 'timeline', ['h'], ['March 2026']) and not L.faults(ROWS, 'timeline', ['h'], ['September 2008'])
+
+
+def test_the_drawn_words_are_read_against_value_sign_and_unit():
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import ledger_drawn as L
+    ROWS.update(mm=r('mm', 396000000, 'USD'), half=r('half', 2.175, 'USD capex per USD revenue'), grow=r('grow', 35, 'percent a year'), tiny=r('tiny', 0.0004, 'fraction'),
+                edge=r('edge', 999999999, 'USD'), over=r('over', 22000, 'employees'))
+    for i, good, bad in (('a', '$2.79bn', ['-$2.79bn', '$2.79m', '2.79bn', '$2.9bn', '$2.79bn a month']), ('b', '-$1.21bn', ['$1.21bn']), ('mm', '$396m', ['$396bn']),
+                         ('d', '36%', ['36', '$36', '63%']), ('c', '$3.1bn a month', ['$3.1bn']), ('f', '4x', ['4%'])):
+        assert not L.faults(ROWS, 'number', [i], [good]), (i, good, L.faults(ROWS, 'number', [i], [good]))
+        for x in bad: assert L.faults(ROWS, 'number', [i], [x]), (i, x)
+    assert G.figure(ROWS['half']) == '2.18 USD capex per USD revenue' and G.figure(ROWS['edge']) == '$1bn' and G.figure(ROWS['mm']) == '$396m'
+    refused(dict(design='share', id='grow', label='x'), 'screen_unit')
+    ROWS['grow']['screen_unit'] = 'a year'; assert G.figure(ROWS['grow']) == '35% a year' and not L.faults(ROWS, 'number', ['grow'], ['35% a year']) and L.faults(ROWS, 'number', ['grow'], ['35%'])
+    refused(dict(design='number', id='tiny', label='x'), 'drawn as 0')
+    assert G.build(ROWS, dict(design='number', id='over', label='x', about=True))[0]['items'][0][0] == 'About 22,000 employees'
+    refused(dict(design='number', id='over', label='x', over=True), 'does not read')
+    refused(dict(design='compare', bars=[dict(id='a', label='x', prefix='Over'), dict(id='b', label='y')]), 'does not read')
 
 
 if __name__ == '__main__':

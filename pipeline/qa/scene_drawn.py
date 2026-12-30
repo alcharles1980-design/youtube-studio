@@ -70,7 +70,8 @@ def completeness(video, pages):
         if left < MIN_S - 0.001: fails.append(f'CHART-COMPLETE: {key}: the last part is not whole {MIN_S:g} s before the graphic leaves ({left:+.2f} s)')
         elif left < HOLD_S - 0.05: warns.append(f'CHART-COMPLETE: {key} is whole for only {left:.2f} s (a number picture needs {HOLD_S:g} s)')
     for key in sorted(set(want) - seen): fails.append(f'CHART-COMPLETE: {key}: the scene file gives it a graphic and the built page draws none')
-    return fails, warns, f'CHART-COMPLETE: {n} graphics, each whole with all its parts before it leaves'
+    wrong, _, _ = ledger_figures(video, pages)
+    return fails + wrong, warns, f'CHART-COMPLETE: {n} graphics, each whole with all its parts before it leaves'
 
 
 def empty(video, pages):
@@ -142,6 +143,17 @@ def motion(video, work=None):
 
 
 CHECKS = (('CHART-COMPLETE', completeness), ('GRAPHIC-EMPTY', empty), ('CARD-OVERLAP', boxes))
+
+
+def ledger_figures(video, pages):
+    import ledger_drawn
+    want = {f'{sc.get("scene")}.{i}': pic for sc, i, pic, _ in scene_plan.pictures(video) if pic.get('ledger')}
+    if not want: return [], [], 'LEDGER-DRAWN: no ledger graphic in the scene file'
+    rows = ledger_drawn.rows_of(video); beats = {str(b.get('id')): b for _, _, bs in pages for b in bs}; fails = []
+    for key, pic in want.items():
+        if key not in beats: fails.append(f'LEDGER-DRAWN: {key} is not on the built page'); continue
+        fails += [f'LEDGER-DRAWN: {key}: {x}' for x in ledger_drawn.built(rows, pic['ledger'], pic['graphic'], beats[key].get('add', []))]
+    return fails, [], f'LEDGER-DRAWN: {len(want)} ledger graphics, each drawn as its rows hold'
 
 
 def run(video, work=None):

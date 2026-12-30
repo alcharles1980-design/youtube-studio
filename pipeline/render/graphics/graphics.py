@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""graphics.py: the v6 chart and number designs, each FILLED FROM claims.yaml row ids, so the figure, its unit, its date and its source label cannot be mistyped (29 Dec 2026).
+"""graphics.py: the v6 chart and number designs, each FILLED FROM claims.yaml row ids, so the figure, its unit, its date and its source label are not typed again (29 Dec 2026).
+The row itself can still be wrong, and free words (labels, titles, `by`) are only checked for numbers. pipeline/qa/ledger_drawn.py reads the drawn figures and dates back against the rows.
 
   python3 pipeline/render/graphics/graphics.py check content/<folder> visuals/graphics_ledger.yaml      every entry built or refused, all refusals together
   python3 pipeline/render/graphics/graphics.py build content/<folder> visuals/graphics_ledger.yaml --out DIR    DIR/graphics.json (overlay dicts) + DIR/<key>.html (a still of each)
 
 The yaml: {graphics: {<key>: {design: ..., ...}}}. Designs and their fields (every `id` is a claims.yaml row id):
   number    id, label                                   one large figure
+(places, about: on every figure; a field a design does not read is refused)
   compare   bars: [{id, label}, {id, label}]            two bars to one scale; the two rows must have one unit
   share     id, label                                   a ring; the row is a fraction, share or percent
-  timeline  points: [{id, words, state?, precision?}]   dates from the rows' as_of (precision: day | month (default) | year); state: on | ok | x
+  timeline  points: [{id, words, state?, precision?}]   dates from the rows' happened_on (precision: day | month | year; never finer than the row holds); state: on | ok | x
   ranked    items: [{id, label}] (2 to 6)               largest first, one unit
   flow      steps: [{id, label, sign?}] (2 to 4)        money from step to step; sign: + - = > (an arrow)
-  quote     id, by, words?                              the row's own `quote`; `words` must be a part of it, letter for letter
+  quote     id, by, words?                              the row's own `quote`, dated by the row's `said_on`; `words` must be a part of it, letter for letter
 Common: title?. Free text (title, label, words, by) may hold a number only if a row the graphic cites holds it. The source line is made from the rows: `screen_source` on a
 row if it has one, else the document name at the start of `source`; a row of our own arithmetic says so. graphics.js beside this file draws them (the v6 builder's page
 already holds the same functions, so graphics.json's dicts go straight into its beats)."""
-import datetime, html, json, pathlib, re, sys
+import datetime, decimal, html, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -41,38 +43,60 @@ def row(rows, i):
     return rows[str(i)]
 
 
-def trim(x, places): return f'{x:,.{places}f}'.rstrip('0').rstrip('.') if places else f'{x:,.0f}'
+def trim(x, places):
+    """half away from zero, as said aloud (2.175 -> 2.18), not to even"""
+    q = decimal.Decimal(repr(float(x))).quantize(decimal.Decimal(1).scaleb(-places), rounding=decimal.ROUND_HALF_UP)
+    s = f'{q:,.{places}f}'
+    return s.rstrip('0').rstrip('.') if places else s
 
 
 def figure(r, places=None):
-    """the row's value and unit as the screen writes them; places (0 to 2) only rounds, to match the voice"""
+    """the row's value and unit as the screen writes them; places (0 to 2) only rounds, to match the voice. A unit that says more than the drawn sign can is never dropped."""
     if places is not None and places not in (0, 1, 2): raise Refused(f'places {places!r} is not 0, 1 or 2')
     p = lambda default: default if places is None else places
     v, unit = r.get('value'), str(r.get('unit') or '')
     if isinstance(v, bool) or not isinstance(v, (int, float)): raise Refused(f'row {r["id"]} has no numeric value')
     sign, a = ('-' if v < 0 else ''), abs(v)
+
+    def out(number, tail):
+        if a and not float(number.replace(',', '')): raise Refused(f'row {r["id"]}: {v!r} would be drawn as 0; give more `places` or another row')
+        return sign + tail.format(number)
     money = re.match(r'USD(?![\w])(?!.* per )(.*)$', unit)
+    scaled = ((1e12, 'tn'), (1e9, 'bn'), (1e6, 'm'))
     if money:
-        for size, tag in ((1e12, 'tn'), (1e9, 'bn'), (1e6, 'm')):
-            if a >= size: s = f'${trim(a / size, p(1 if a / size >= 10 else 2))}{tag}'; break
-        else: s = f'${trim(a, 0 if a == int(a) else 2)}'
-        return sign + s + money[1]
-    if unit in ('fraction', 'share'): return f'{sign}{trim(a * 100, p(0 if a >= 0.1 else 1))}%'
-    if unit == 'percent' or unit.startswith('percent '): return f'{sign}{trim(a, p(1))}%'
-    if unit == 'times': return f'{sign}{trim(a, p(1))}x'
+        for k, (size, tag) in enumerate(scaled):
+            if a >= size:
+                number = trim(a / size, p(1 if a / size >= 10 else 2))
+                if k and float(number.replace(',', '')) >= 1000: size, tag = scaled[k - 1]; number = trim(a / size, p(2))
+                return out(number, '${}' + tag + money[1])
+        return out(trim(a, 0 if a == int(a) else 2), '${}' + money[1])
+    if unit in ('fraction', 'share', 'percent') or unit.startswith('percent '):
+        more = r.get('screen_unit')
+        if unit.startswith('percent ') and more is None:
+            raise Refused(f'row {r["id"]}: the unit {unit!r} says more than "%"; add `screen_unit:` to the row with the words to draw after the % ("" when the label says them)')
+        tail = '{}%' + (f' {str(more).strip()}' if str(more or '').strip() else '')
+        if unit in ('fraction', 'share'): return out(trim(a * 100, p(0 if a >= 0.1 else 1)), tail)
+        return out(trim(a, p(1 if round(a, 1) == a else 2)), tail)
+    if unit == 'times': return out(trim(a, p(1)), '{}x')
     if not unit: raise Refused(f'row {r["id"]} has a value and no unit')
-    if a >= 1e9: return f'{sign}{trim(a / 1e9, 2)}bn {unit}'
-    if a >= 1e6: return f'{sign}{trim(a / 1e6, 2)}m {unit}'
-    return f'{sign}{trim(a, 0 if a == int(a) else 2)} {unit}'
+    if a >= 1e9: return out(trim(a / 1e9, p(2)), '{}bn ' + unit)
+    if a >= 1e6: return out(trim(a / 1e6, p(2)), '{}m ' + unit)
+    return out(trim(a, 0 if a == int(a) else 2), '{} ' + unit)
 
 
-def date(r, precision='month'):
-    try: d = datetime.date.fromisoformat(str(r.get('as_of'))[:10])
-    except ValueError: raise Refused(f'row {r["id"]} has no as_of date')
-    if precision == 'year': return str(d.year)
-    if precision == 'month': return f'{MONTHS[d.month - 1]} {d.year}'
-    if precision == 'day': return f'{d.day} {MONTHS[d.month - 1]} {d.year}'
-    raise Refused(f'precision {precision!r} is not day, month or year')
+def date(r, field, precision=None):
+    """the date in the row's `field` (said_on: when the words were said or filed; happened_on: when it happened). `as_of` is the date a NUMBER is true for and is never drawn."""
+    m = re.match(r'(\d{4})(?:-(\d\d)(?:-(\d\d))?)?$', str(r.get(field) or ''))
+    if not m: raise Refused(f'row {r["id"]} has no `{field}:` (YYYY, YYYY-MM or YYYY-MM-DD); add it to the row from its source')
+    y, mo, d = m.groups()
+    try: datetime.date(int(y), int(mo or 1), int(d or 1))
+    except ValueError: raise Refused(f'row {r["id"]}: `{field}` is not a date')
+    precision = precision or ('month' if mo else 'year')
+    if precision not in ('day', 'month', 'year'): raise Refused(f'precision {precision!r} is not day, month or year')
+    if precision == 'day' and not d or precision == 'month' and not mo: raise Refused(f'row {r["id"]}: `{field}` {r[field]} is not held to the {precision}')
+    if precision == 'year': return y
+    if precision == 'month': return f'{MONTHS[int(mo) - 1]} {y}'
+    return f'{int(d)} {MONTHS[int(mo) - 1]} {y}'
 
 
 def source_of(r):
@@ -90,7 +114,7 @@ def free(text, cited, what):
     """free text, refused when it holds a number no cited row holds"""
     s = str(text or '').strip()
     have = set()
-    for r in cited: have |= numbers(' '.join(str(r.get(k) or '') for k in ('fact', 'quote', 'as_of'))) | numbers(' '.join(map(str, r.get('says') or [])))
+    for r in cited: have |= numbers(' '.join(str(r.get(k) or '') for k in ('fact', 'quote', 'as_of', 'said_on', 'happened_on'))) | numbers(' '.join(map(str, r.get('says') or [])))
     bad = sorted(numbers(s) - have)
     if bad: raise Refused(f'{what} {s!r}: the number {", ".join(bad)} is in none of the cited rows ({", ".join(str(r["id"]) for r in cited)})')
     return html.escape(s, quote=False)
@@ -112,36 +136,46 @@ def build(rows, spec, box=None):
     elif d in ('number', 'share', 'quote'): items = []; cited = [row(rows, spec.get('id'))]
     else: raise Refused(f'design {d!r} is not one of number, compare, share, timeline, ranked, flow, quote')
     need = lambda x, k: x.get(k) or _refuse(f'{d}: every entry needs `{k}`')
+    # an entry's field that is not read would be a word ("over", "about") silently lost from the screen
+    part = dict(compare=('label', 'places', 'about'), timeline=('words', 'state', 'precision'), ranked=('label', 'places', 'about'), flow=('label', 'places', 'about', 'sign')).get(d)
+    whole = dict(number=('id', 'label', 'places', 'about'), share=('id', 'label', 'places', 'about'), quote=('id', 'by', 'words'))[d] if part is None else (lists[d][0],)
+    for what, x, known in [('entry', spec, ('design', 'title', 'on', True, *whole))] + [('part', x, ('id', 'on', True, *part)) for x in items]:
+        odd = [str(k) for k in x if k not in known]
+        if odd: raise Refused(f'{d}: the {what} has the field(s) {", ".join(odd)}, which this design does not read')
+    shown = lambda x, r: ('About ' if x.get('about') else '') + figure(r, x.get('places'))
     title = free(spec.get('title'), cited, 'title'); o = dict(box=box, title=title)
-    if d == 'number': o.update(k='gsum', items=[[figure(cited[0], spec.get('places')), free(need(spec, 'label'), cited, 'label'), 'yellow']])
+    if d == 'number': o.update(k='gsum', items=[[shown(spec, cited[0]), free(need(spec, 'label'), cited, 'label'), 'yellow']])
     elif d == 'compare':
         one_unit(cited)
-        o.update(k='gchart', items=[[free(need(x, 'label'), cited, 'label'), r['value'], figure(r, x.get('places')), COLOURS[n]] for n, (x, r) in enumerate(zip(items, cited))])
+        o.update(k='gchart', items=[[free(need(x, 'label'), cited, 'label'), r['value'], shown(x, r), COLOURS[n]] for n, (x, r) in enumerate(zip(items, cited))])
     elif d == 'share':
         r = cited[0]; u = str(r.get('unit') or ''); v = r.get('value')
         part = v if u in ('fraction', 'share') else v / 100 if u.split(' ')[0] == 'percent' and isinstance(v, (int, float)) else None
         if not isinstance(part, (int, float)) or not 0 <= part <= 1: raise Refused(f'share: row {r["id"]} ({v!r} {u!r}) is not a part of a whole')
-        o.update(k='gshare', share=part, big=('About ' if spec.get('about') else '') + figure(r, spec.get('places')), sub=free(need(spec, 'label'), cited, 'label'), col='yellow')
+        o.update(k='gshare', share=part, big=shown(spec, r), sub=free(need(spec, 'label'), cited, 'label'), col='yellow')
     elif d == 'timeline':
-        days = [str(r.get('as_of')) for r in cited]
+        for x, r in zip(items, cited): date(r, 'happened_on', x.get('precision'))      # a missing date is named before any order is judged
+        days = [str(r.get('happened_on')) for r in cited]
         if days != sorted(days): raise Refused('timeline: the points are not in date order (' + ', '.join(days) + ')')
         if any(x.get('state') not in (None, 'on', 'ok', 'x') for x in items): raise Refused('timeline: state is on, ok or x')
-        o.update(k='gline', items=[[date(r, x.get('precision', 'month')), free(need(x, 'words'), cited, 'words'), x.get('state') or ''] for x, r in zip(items, cited)])
+        o.update(k='gline', items=[[date(r, 'happened_on', x.get('precision')), free(need(x, 'words'), cited, 'words'), x.get('state') or ''] for x, r in zip(items, cited)])
     elif d == 'ranked':
         one_unit(cited); order = sorted(zip(items, cited), key=lambda p: (figure(p[1]) and -p[1]['value']))      # figure() first: a row with no number is refused, not a TypeError
-        o.update(k='glist', items=[[str(n), f'{free(need(x, "label"), cited, "label")}: {figure(r, x.get("places"))}'] for n, (x, r) in enumerate(order, 1)])
+        o.update(k='glist', items=[[str(n), f'{free(need(x, "label"), cited, "label")}: {shown(x, r)}'] for n, (x, r) in enumerate(order, 1)])
     elif d == 'flow':
         out = []
         for n, (x, r) in enumerate(zip(items, cited)):
             sign = x.get('sign') or ('>' if n else '')
             if sign and sign not in SIGNS: raise Refused(f'flow: sign {sign!r} is not one of {" ".join(SIGNS)}')
-            out.append([figure(r, x.get('places')), free(need(x, 'label'), cited, 'label'), COLOURS[n], None, SIGNS.get(sign, '')])
+            if sign in ('+', '-') and isinstance(r.get('value'), (int, float)) and r['value'] < 0:
+                raise Refused(f'flow: row {r["id"]} is a minus figure and cannot stand after "{sign}" (a loss would read as its opposite); use "=" or ">"')
+            out.append([shown(x, r), free(need(x, 'label'), cited, 'label'), COLOURS[n], None, SIGNS.get(sign, '')])
         o.update(k='gsum', items=out)
     else:
         r = cited[0]; whole = str(r.get('quote') or '').strip(); words = str(spec.get('words') or whole).strip()
         if not whole or words not in whole: raise Refused(f'quote: row {r["id"]} has no `quote`, or `words` is not a part of it letter for letter')
         by = free(need(spec, 'by'), cited, 'by')
-        o.update(k='gquote', q=html.escape(words, quote=False), by=f'{by}, {date(r)}')
+        o.update(k='gquote', q=html.escape(words, quote=False), by=f'{by}, {date(r, "said_on")}')
     labels = list(dict.fromkeys(source_of(r) for r in cited))
     return [o, dict(k='src', t=html.escape('Facts: ' + '; '.join(labels) + '.', quote=False))]
 
