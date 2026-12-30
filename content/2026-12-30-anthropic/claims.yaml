@@ -5,6 +5,8 @@
 # Quotes are exact; two joined with "..." are two places in one source, never one spoken sentence. Table rows read across.
 # Nine-month and quarterly 2026 figures are UNAUDITED. The years 2023, 2024 and 2025 are audited.
 # stale_after 2027-01-20 is our own guard: no date for Anthropic's first annual results was found. Check on upload day in any case.
+# sensitive: true = a lawsuit, conviction, oath, official accusation or critic's charge (POLICY third read, D). A live matter also has stale_after;
+# a fixed record (the 2023 hearing, a dated article or letter) has none: no later report can replace it.
 # "Not stated" in a counterparty note means we read that party's filing and it does not name Anthropic.
 scope: all
 claims:
@@ -163,6 +165,7 @@ claims:
   quote: The Series B round was led by Sam Bankman-Fried, CEO of FTX.
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2022-04-29-series-b-excerpt.txt
+  sensitive: true
   note: Never name him without his conviction. Court and Justice Department rows are in section 10. The largest buyer of the stake was ATIC Third International; WIRED's "a majority" went to it is true of the first sale only.
 - id: c12
   fact: Amodei on the money from the round FTX's boss led.
@@ -193,6 +196,7 @@ claims:
   quote: They don't control any board seats, but yes, Google is an investor in Anthropic.
   retrieved: '2026-12-29'
   saved: research/sources/senate-2023-07-25-hearing-118-108-excerpt.txt
+  sensitive: true
   note: Senator Hawley had asked about the stake. The record says "[Witnesses are sworn in.]" before the testimony.
 - id: c14
   fact: 'The circle, in his own words, 2023: Google''s investment came with a promise to spend at Google.'
@@ -210,6 +214,7 @@ claims:
   quote: this investment came with a commitment to spend on the cloud
   retrieved: '2026-12-29'
   saved: research/sources/senate-2023-07-25-hearing-118-108-excerpt.txt
+  sensitive: true
   note: THE key early quote for the angle. The full sentence begins "And, you know, this". He was arguing that the tie was about hardware, not control (c299).
 - id: c15
   fact: Senator Josh Hawley, 2023, on how big the stake was.
@@ -226,6 +231,7 @@ claims:
   quote: Well, the press has reported it at $300 million in investment, with at least a 10 percent stake in the company. Does that sound broadly correct?
   retrieved: '2026-12-29'
   saved: research/sources/senate-2023-07-25-hearing-118-108-excerpt.txt
+  sensitive: true
   note: 'Amodei answered: "That sounds broadly correct."'
 - id: c16
   fact: Amodei in August 2023, asked what happens when rivals spend 10 billion dollars on one model.
@@ -311,6 +317,7 @@ claims:
   quote: we didn’t feel that the leadership there was taking these things seriously. And so we decided to go off and do this on our own.
   retrieved: '2026-12-29'
   saved: research/sources/cfr-2025-03-10-amodei-excerpt.txt
+  sensitive: true
   note: His view of OpenAI. OpenAI's own 2020 post said it supported the move and that he "has always shared our goal of responsible AI".
 - id: c22
   fact: A private staff note of July 2025 on taking Gulf money.
@@ -327,6 +334,7 @@ claims:
   quote: Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.
   retrieved: '2026-12-29'
   saved: research/sources/wired-2025-07-21-amodei-memo-excerpt.txt
+  sensitive: true
   note: 'SECOND-HAND: a Slack note obtained by WIRED; the full note was not published and we have not seen it.'
 - id: c23
   fact: The same note on enriching "dictators".
@@ -342,6 +350,7 @@ claims:
   quote: This is a real downside and I'm not thrilled about it
   retrieved: '2026-12-29'
   saved: research/sources/wired-2025-07-21-amodei-memo-excerpt.txt
+  sensitive: true
   note: SECOND-HAND, WIRED.
 - id: c24
   fact: Amodei, 3 December 2025, on rivals who bet too big.
@@ -483,6 +492,7 @@ claims:
   quote: we cannot in good conscience accede to their request
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-02-26-department-of-war-excerpt.txt
+  sensitive: true
   note: 'The company''s own page. The government''s side: rows on the court cases.'
 - id: c33
   fact: '28 February 2026: on the effect on the business.'
@@ -498,6 +508,7 @@ claims:
   quote: impact of this designation is fairly small
   retrieved: '2026-12-30'
   saved: research/sources/cbs-2026-02-28-amodei-transcript-excerpt.txt
+  sensitive: true
   note: 'Test: the filing says the company "may experience material revenue losses" from it. CBS published the transcript at 6:36 on the morning of 28 February: the interview may have been on the 27th. Say "in an interview published the day after".'
 - id: c34
   fact: '6 May 2026: growth had overrun the plan.'
@@ -2324,6 +2335,7 @@ claims:
   quote: workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic’s bills come due
   retrieved: '2026-12-29'
   saved: research/sources/techpolicypress-2026-11-02-scherer-excerpt.txt
+  sensitive: true
   note: 'The sentence begins "If the company goes public". In his article this follows the bills and the margins, not the circle. c149, c150 and c220 are ONE critic: say "one critic".'
 - id: c150
   fact: 'The same article: promises that cannot be cancelled are like debts.'
@@ -2339,6 +2351,7 @@ claims:
   quote: those obligations are effectively debts in a legal and practical sense
   retrieved: '2026-12-29'
   saved: research/sources/techpolicypress-2026-11-02-scherer-excerpt.txt
+  sensitive: true
   note: His argument. In the accounts they are commitments, not debt. He says this of the at least 582 billion he counts as NOT cancellable (c311), not of the whole 900.9 and not of SpaceX. The saved copy now holds both paragraphs.
 - id: c151
   fact: New Constructs, a research firm, October 2026.
@@ -2404,7 +2417,7 @@ claims:
   fact: 'Authors'' case (Bartz): settled for 1.5 billion dollars, approved July 2026.'
   says:
   - 1.5 billion to settle with authors
-  - The company disputes any wrongdoing
+  - In its prospectus, the company says it disputes any wrongdoing
   used_in:
   - script
   value: 1500000000
@@ -2416,6 +2429,8 @@ claims:
   quote: settlement in the amount of $1.5 billion and the interest earned thereon, which was approved by the district court in July 2026 ... Though we dispute any allegation of wrongdoing
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  sensitive: true
   counterparty: closed 2026-07-31
   note: 'Status word: SETTLED. The company disputes wrongdoing. Court docket not opened: filing''s account only. The court''s order of June 2025 is now read: c302 to c304. The case that settled was about PIRATED copies, not about training: never "sued over training" alone. The dispute is on page 250.'
 - id: c156
@@ -2431,6 +2446,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
+  sensitive: true
 - id: c157
   fact: 'Music publishers'' first case: argued 21 October 2026, no ruling in the filing.'
   says:
@@ -2445,6 +2461,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: 'Status: ALLEGED. The company disputes it. No ruling found by a news search on 30 Dec; the docket copy (CourtListener) refused us.'
 - id: c158
   fact: Reddit's case, narrowed in September 2026.
@@ -2460,6 +2477,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: 'Status: ALLEGED, disputed.'
 - id: c159
   fact: Class actions over how subscriptions were sold.
@@ -2475,6 +2493,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
+  sensitive: true
   note: 'Status: ALLEGED, early stage, disputed. WHO SUES: the filing says "putative class action complaints" and does not call the plaintiffs subscribers; that they are is our reading of a class action about subscription plans.'
 - id: c160
   fact: 'Pentagon case, California, 27 August 2026: largely for Anthropic.'
@@ -2490,6 +2509,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: 'CORRECTED 30 Dec 2026: the government has appealed BOTH the injunction and the final judgment (page 251; page 77 gives only the first). Always say "and the government has appealed".'
 - id: c161
   fact: 'Pentagon case, Washington DC, 25 September 2026: 2 to 1 against Anthropic.'
@@ -2505,6 +2525,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: Rehearing asked; the government opposed it on 18 Nov. No decision found by 30 Dec. Say both rulings together.
 - id: c162
   fact: US consumer regulator asked for information, October 2026.
@@ -2519,6 +2540,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
+  sensitive: true
 - id: c163
   fact: Four states sued nine AI companies, 16 December 2026.
   says:
@@ -2535,6 +2557,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/opb-2026-12-16-states-lawsuit-excerpt.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: 'SECONDARY: the Rhode Island, New Mexico, New Hampshire and Kentucky sites refused us (403). The complaint itself was not read: no accusing word before it is.'
 - id: c164
   fact: From the complaint, as NPR quotes it.
@@ -2550,6 +2573,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/opb-2026-12-16-states-lawsuit-excerpt.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: SECOND-HAND. ALLEGED, against all nine, not Anthropic alone.
 - id: c165
   fact: The filing says its models have acted in harmful ways nobody asked for.
@@ -2959,6 +2983,8 @@ claims:
   quote: was sentenced today to 25 years in prison, three years of supervised release, and ordered to pay $11 billion in forfeiture
   retrieved: '2026-12-30'
   saved: research/sources/doj-2024-03-28-bankman-fried-sentenced-ocr-excerpt.txt
+  stale_after: '2027-01-20'
+  sensitive: true
   note: 'Status words: CONVICTED (found guilty by a jury) and SENTENCED. justice.gov answered with a robot check, so this is a print-out of the same release on another site.'
 - id: c199
   fact: He had been found guilty on seven counts, among them wire fraud on FTX's customers.
@@ -2975,6 +3001,8 @@ claims:
   quote: Bankman-Fried was previously found guilty on two counts of wire fraud, two counts of conspiracy to commit wire fraud, one count of conspiracy to commit securities fraud, one count of conspiracy to commit commodities fraud, and one count of conspiracy to commit money laundering
   retrieved: '2026-12-30'
   saved: research/sources/doj-2024-03-28-bankman-fried-sentenced-ocr-excerpt.txt
+  stale_after: '2027-01-20'
+  sensitive: true
   note: 'The release lists 2 + 2 + 1 + 1 + 1 counts and gives no verdict date; the press gives 2 Nov 2023. Do not say Anthropic''s money was stolen money: no document we read traces it.'
 - id: c200
   fact: His appeal failed on 12 June 2026.
@@ -2989,6 +3017,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/aljazeera-2026-06-12-bankman-fried-appeal-excerpt.txt
   stale_after: '2027-01-20'
+  sensitive: true
   note: 'SECONDARY: the court''s site and CourtListener refused us. He could still ask the full court or the Supreme Court: not checked.'
 - id: c201
   fact: FTX's bankrupt estate sold most of its Anthropic shares in March 2024 for 884 million dollars.
@@ -3004,6 +3033,7 @@ claims:
   quote: Total 29,465,891 $884,109,327
   retrieved: '2026-12-30'
   saved: research/sources/ftx-2024-03-22-notice-of-sale-anthropic-shares-excerpt.txt
+  sensitive: true
   counterparty: closed 2024-03-22
   note: A notice of PROPOSED sale filed in court under an approved procedure. That it closed is from the press.
 - id: c202
@@ -3053,6 +3083,7 @@ claims:
   quote: the total haul from FTX's original $500 million investment in the company to about $1.3 billion
   retrieved: '2026-12-30'
   saved: research/sources/theblock-2024-06-01-ftx-anthropic-second-sale-excerpt.txt
+  sensitive: true
   counterparty: closed 2024-06-01
   note: SECONDARY. The proceeds went to the bankruptcy estate, for its creditors, not to him.
 - id: c205
@@ -3262,6 +3293,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
+  sensitive: true
 - id: c219
   fact: 'Amodei''s present post: chief executive and board member since January 2021.'
   says:
@@ -3290,6 +3322,7 @@ claims:
   quote: Six of the eleven companies ahead of it (Alphabet, Amazon, Broadcom, Microsoft, Nvidia, and SpaceX) are Anthropic suppliers. ... It all seems very strange until you realize the circularity is the only thing keeping the ecosystem upright. They all are betting that generative AI will be incredibly lucrative someday. But right now it is not, and they are essentially passing the same money back and forth to help mask the deteriorating state of their finances.
   retrieved: '2026-12-30'
   saved: research/sources/roosevelt-2026-12-03-circular-financing-excerpt.txt
+  sensitive: true
   note: 'SPEAKER CONFIRMED 30 Dec 2026: the page prints "Matt Scherer:" before this answer; the saved copy now holds the question, his name and the whole answer. WHO "THEY" ARE (corrected): he has just named Anthropic and six bigger companies that supply it (Alphabet, Amazon, Broadcom, Microsoft, Nvidia, SpaceX), and next says "those seven companies". So Anthropic IS among them: "of the whole AI sector" is too wide and too soft. Say "Of Anthropic and its biggest suppliers". His opinion. The ending, "to help mask the deteriorating state of their finances", is the harder half: speak it or show it. Set beside the analysts who disagree and the letter to the SEC.'
 - id: c221
   fact: Anthropic's answer to the four states.
@@ -3306,6 +3339,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/bloomberggov-2026-12-16-states-lawsuit-excerpt.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: SECOND-HAND. Always beside the states' claim. For the publishers, Reddit and the subscribers cite c322 and c323.
 - id: c222
   fact: The government opposed a second hearing in Washington, 18 November 2026.
@@ -3321,6 +3355,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/law360-2026-11-18-dc-circuit-rehearing-excerpt.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: SECONDARY. No decision found by 30 Dec 2026.
 - id: c223
   fact: The results for the whole of 2026 have no date in the filing; share sales open two trading days after them.
@@ -3659,6 +3694,7 @@ claims:
   quote: our technology should not be used for mass domestic surveillance or fully autonomous weapons
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
+  sensitive: true
 - id: c246
   fact: 'The step: the Pentagon named the company a supply-chain risk.'
   says:
@@ -3672,6 +3708,8 @@ claims:
   quote: designate us as a “supply-chain risk to national security”
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-05'
+  sensitive: true
   note: 'The sentence before these words, same page: "the Secretary of War directed the Department of War to". So he directed it in February; letters followed on 4 March 2026.'
 - id: c247
   fact: '24 February 2026: Amodei met Secretary Hegseth, who gave him three days.'
@@ -3686,6 +3724,7 @@ claims:
   quote: On February 24, Amodei met with Secretary Hegseth to discuss the standoff. The Secretary praised Claude’s capabilities but demanded that Anthropic accede to an “all lawful uses” contractual term by February 27.
   retrieved: '2026-12-30'
   saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  sensitive: true
   note: A scene from a court record. Printed opinion page 10.
 - id: c248
   fact: 'The government''s reason, as the court put it: Claude might not do what the military needed.'
@@ -3700,6 +3739,8 @@ claims:
   quote: leaving the Department uncertain whether Claude would perform as needed and intended
   retrieved: '2026-12-30'
   saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  stale_after: '2027-01-05'
+  sensitive: true
   note: The court accepted this 2 to 1. One judge dissented. The California court ruled largely the other way.
 - id: c249
   fact: 'The appeals court: the ban was about a contract term, not his views.'
@@ -3714,6 +3755,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
   stale_after: '2027-01-05'
+  sensitive: true
 - id: c250
   fact: 'The Gulf: Qatar''s state fund bought in, September 2025.'
   says:
@@ -3772,6 +3814,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/opb-2026-12-19-former-employees-excerpt.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: 'SECOND-HAND. ALLEGED. The declaration and complaint were NOT opened: a published copy of the complaint refused us twice (429). Not used in an accusing sentence until read. Company''s answer: next row.'
 - id: c254
   fact: The company's answer to it.
@@ -3787,6 +3830,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/opb-2026-12-19-former-employees-excerpt.txt
   stale_after: '2027-01-05'
+  sensitive: true
   note: SECOND-HAND. It also said it disagrees with the lawsuit's claims.
 - id: c255
   fact: At most about 26 cents of each computer dollar went on serving paying customers.
@@ -3903,6 +3947,7 @@ claims:
   quote: On January 9, Secretary of War Pete Hegseth set forth a comprehensive “Artificial Intelligence Strategy for the Department.”
   retrieved: '2026-12-30'
   saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  sensitive: true
   note: The court gives him this title in January 2026; the case caption, 25 September 2026, still names him in that office. So it holds on 24 February 2026.
 - id: c264
   fact: On 6 March 2026 the Pentagon ordered Claude removed within 180 days.
@@ -3917,6 +3962,8 @@ claims:
   quote: ordering the removal of Anthropic products from the Department’s systems “as soon as practical,” and in any event within 180 days
   retrieved: '2026-12-30'
   saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  stale_after: '2027-01-05'
+  sensitive: true
 - id: c265
   fact: Dario and Daniela Amodei both sold in April 2026 too.
   says:
@@ -3958,6 +4005,7 @@ claims:
   quote: accepting money from Middle East leaders would likely enrich “dictators.”
   retrieved: '2026-12-29'
   saved: research/sources/wired-2025-07-21-amodei-memo-excerpt.txt
+  sensitive: true
   note: 'SECOND-HAND: only the one word is his; the rest is WIRED''s summary. WIRED says "Middle East leaders", not "Gulf rulers".'
 - id: c268
   fact: Customers have wanted more than its computers could serve.
@@ -4418,6 +4466,7 @@ claims:
   quote: it's primarily focused on hardware
   retrieved: '2026-12-30'
   saved: research/sources/senate-2023-07-25-hearing-118-108-excerpt.txt
+  sensitive: true
   note: 'Fairness row for c14: it is the point he was making.'
 - id: c300
   fact: With no dividend, a shareholder gains only if the share price rises, the prospectus says.
@@ -4464,6 +4513,8 @@ claims:
   quote: Anthropic downloaded over seven million pirated copies of books, paid nothing, and kept these pirated copies in its library
   retrieved: '2026-12-30'
   saved: research/sources/ndcal-2025-06-23-bartz-v-anthropic-order-on-fair-use.txt
+  stale_after: '2027-01-20'
+  sensitive: true
   note: The court's own order. At that stage the judge took the authors' version of these facts; there was no trial, because the case settled. Say "a judge wrote" or "a judge's order said", not "was found liable".
 - id: c303
   fact: The same judge held that training on the books was fair use.
@@ -4477,6 +4528,8 @@ claims:
   quote: This order grants summary judgment for Anthropic that the training use was a fair use.
   retrieved: '2026-12-30'
   saved: research/sources/ndcal-2025-06-23-bartz-v-anthropic-order-on-fair-use.txt
+  stale_after: '2027-01-20'
+  sensitive: true
   note: Give both halves.
 - id: c304
   fact: 'What was left for trial, and then settled: the pirated copies.'
@@ -4490,6 +4543,8 @@ claims:
   quote: We will have a trial on the pirated copies used to create Anthropic’s central library and the resulting damages
   retrieved: '2026-12-30'
   saved: research/sources/ndcal-2025-06-23-bartz-v-anthropic-order-on-fair-use.txt
+  stale_after: '2027-01-20'
+  sensitive: true
 - id: c305
   fact: 'Part of the 900.9 billion: fixed deals and leases already running, 320.0 billion.'
   says: []
@@ -4593,6 +4648,7 @@ claims:
   quote: at least $582 billion in non-cancelable spending commitments to just five companies (Amazon, AMD, Broadcom, Google, and Microsoft)
   retrieved: '2026-12-30'
   saved: research/sources/techpolicypress-2026-11-02-scherer-excerpt.txt
+  sensitive: true
   note: HIS count, from an earlier draft of the prospectus, not ours and not the company's. Always with his name. SpaceX is not in it.
 - id: c312
   fact: Amodei's reply on the 300 million, and his own guess of the stake.
@@ -4608,6 +4664,7 @@ claims:
   quote: Mr. Amodei. I don't remember exactly, couldn't give it to you exactly. I suspect it's low double digits but would need to follow up on this. Senator Hawley. Well, the press has reported it at $300 million in investment, with at least a 10 percent stake in the company. Does that sound broadly correct? Mr. Amodei. That sounds broadly correct.
   retrieved: '2026-12-30'
   saved: research/sources/senate-2023-07-25-hearing-118-108-excerpt.txt
+  sensitive: true
   note: 'The order in the record: board seats, then this, then a few questions later the cloud commitment. So "later in the same exchange" is exact; "then" is fair.'
 - id: c313
   fact: '13 November 2026: his own explanation of why it lists.'
@@ -4758,6 +4815,8 @@ claims:
   quote: copyrighted lyrics controlled by the publishers ... The Company disputes the allegations of wrongdoing and intends to defend itself vigorously in this matter ... putative class action complaints alleging that it markets and sells subscription plans for Claude ... generally in the early stages. The Company disputes the allegations of wrongdoing and intends to defend itself vigorously in these actions
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-05'
+  sensitive: true
   counterparty: 'not a deal: a legal note on lawsuits'
   note: 'Subscribers. The same words follow the publishers'' and Reddit''s cases (pages F-61, F-62): next row.'
 - id: c323
@@ -4772,6 +4831,8 @@ claims:
   quote: Reddit’s breach of contract, interference with contract, and unfair competition claims. The Company disputes the allegations of wrongdoing and intends to defend itself vigorously in this matter. Between January and October 2026, several complaints were filed against the Company
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-05'
+  sensitive: true
   counterparty: 'not a deal: a legal note on lawsuits'
 - id: c324
   fact: The leases grew ninefold in nine months.
@@ -4843,6 +4904,8 @@ claims:
   quote: The memo further prohibited contractors from using Anthropic products in their work for the Department.
   retrieved: '2026-12-30'
   saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  stale_after: '2027-01-05'
+  sensitive: true
   note: 'Printed opinion page 12, lines 419 to 420 of the saved copy; same memo as c264. SCOPE: only "in their work for the Department". Never "banned from using Claude" without those words. The opinion does not say how many contractors, or what it cost.'
 - id: c329
   fact: 'December 2025: the danger of ordering too few computers.'
@@ -4871,6 +4934,8 @@ claims:
   quote: effective immediately, no contractor, supplier, or partner that does business with the United States military may conduct any commercial activity
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-05'
+  sensitive: true
   note: Wider than the memo of 6 March (row before). The filing counts it among the actions the California court largely ruled against. Do not present it as in force, and do not mix the two scopes. The filing dates it "February 2026"; the day is c246's.
 - id: c331
   fact: 'SpaceX computing deals, whole passage: up to 120.5 billion dollars over terms into 2029; either side can leave after early 2027.'
@@ -5003,6 +5068,8 @@ claims:
   quote: The court ruled that the Challenged Actions were retaliatory acts meant to punish us for speech protected under the First Amendment to the United States Constitution
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-05'
+  sensitive: true
   note: 'The company''s account of the ruling; the opinion itself is not saved. Appealed (c160). Never without c340: the Washington court rejected this claim.'
 - id: c340
   fact: 'Pentagon case, Washington: the appeals court rejected the retaliation claim.'
@@ -5016,6 +5083,8 @@ claims:
   quote: we can discern no causal connection between the two
   retrieved: '2026-12-30'
   saved: research/sources/cadc-2026-09-25-anthropic-v-department-of-war-opinion.txt
+  stale_after: '2027-01-05'
+  sensitive: true
   note: Printed opinion page 41, majority, 2 to 1. It found Claude was removed because Anthropic refused a contract term, not because of its advocacy. Rehearing asked (c222). Show with c339.
 - id: c341
   fact: JPMorgan is one of the banks selling the shares.
