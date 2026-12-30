@@ -1,0 +1,25 @@
+{
+ "status": "ADVICE ONLY (ours, 30 Dec 2026): these limits come from very few recordings, so they are not proof and nothing is held. His ear decides.",
+ "block": false,
+ "turn_block_on_only_when": "at least two more recordings have been judged by Albert (and are added to 'measured' below) AND he says yes to blocking. Then set block to true.",
+ "basis": "Chapter 1 of each full narration and the five samples he heard (27-28 Dec 2026), measured by this tool. Refused: SpaceX v4 (chapter 1, and its sample '1 old voice v4') as monotonous; samples A ('2') and B ('3') as distant; B also for breaths. Accepted: '5 voice A raw take', SpaceX v5 and v6, and the older NVIDIA and Buffett narrations. '4 voice A clean and close' was not chosen and is not counted either way. Each limit sits midway between the nearest refused and accepted value.",
+ "sure": "Low. Flatter rests on ONE refused narration; more distant on two samples of one take set, both slowed by software; breaths on one sample. The limits fit these recordings by construction and have not been tried on a voice outside them.",
+ "measured": {
+  "refused_flat": {"v4 sample": [0.713, 0.048, 0.229], "v4 chapter 1": [0.711, 0.071, 0.221]},
+  "accepted": {"5 raw take": [1.164, 0.096, 0.388, 8.69], "v5": [0.842, 0.093, 0.451, 8.66], "v6": [0.997, 0.091, 0.559, 8.9], "nvidia": [0.842, 0.103, 0.324, 8.8], "buffett": [0.885, 0.126, 0.434, 8.87]},
+  "refused_distant": {"A": 7.68, "B": 8.13},
+  "columns": "pitch_step_median_st, rate_cv, loudness_sd_db, clarity_db"
+ },
+ "groups": {"flatter": 2, "more distant": 1},
+ "measures": {
+  "pitch_step_median_st": {"label": "pitch movement between sentences (semitones)", "group": "flatter", "outside": "flatter in pitch between sentences", "worse": "lower", "limit": 0.78, "blocks": true, "accepted": "0.84 to 1.16, refused 0.71"},
+  "rate_cv": {"label": "pace variation", "group": "flatter", "outside": "more even in pace", "worse": "lower", "limit": 0.08, "blocks": true, "accepted": "0.09 to 0.13, refused 0.05 to 0.07"},
+  "loudness_sd_db": {"label": "loudness variation between sentences (dB)", "group": "flatter", "outside": "more even in loudness", "worse": "lower", "limit": 0.27, "blocks": true, "accepted": "0.32 to 0.56, refused 0.22 to 0.23"},
+  "clarity_db": {"label": "voice clarity, the distance measure (dB)", "group": "more distant", "outside": "more distant", "worse": "lower", "limit": 8.4, "blocks": true, "accepted": "8.66 to 8.9, refused 7.68 to 8.13"},
+  "breaths_before_words_per_min": {"label": "breaths before words, a minute", "group": "breathier", "outside": "breathier", "worse": "higher", "limit": 2.0, "blocks": false, "accepted": "0 to 1.49; B refused at 2.95, but A, not faulted for breaths, 3.24"},
+  "long_pause_share": {"label": "share of pauses of 0.7 s or more", "group": "flatter", "outside": "with fewer real pauses", "worse": "lower", "limit": 0.02, "blocks": false, "accepted": "0.04 to 0.29, refused 0: too thin a gap to stop on"},
+  "pitch_within_st": {"label": "pitch range inside a sentence (semitones)", "group": "flatter", "outside": "flatter inside sentences", "worse": "lower", "limit": null, "blocks": false, "accepted": "9.6 to 10.6, refused 9.5 to 9.7: does not separate"},
+  "pitch_level_sd_st": {"label": "pitch spread between sentences (semitones)", "group": "flatter", "outside": "flatter in pitch", "worse": "lower", "limit": null, "blocks": false, "accepted": "0.79 to 1.36, refused 0.65 to 0.93: does not separate"},
+  "fade_ms": {"label": "echo: time for the voice to die after a phrase (ms)", "group": "more distant", "outside": "more echoing", "worse": "higher", "limit": null, "blocks": false, "accepted": "47 to 60, refused 55 to 57: does not separate"}
+ }
+}

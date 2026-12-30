@@ -38,7 +38,7 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
 - P29, P30 -> relevant pictures, once each, tied text: RULES R1 (no check)
 - P28 -> no setting or picture style comes back (contract_check, shot_kind)
 - No white boxes for numbers, no 3D depth effect, no constant camera move; numbers shown in many ways.
-- V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (no check)
+- V15, V16, V17 -> varied, close, unprocessed voice, no breaths, a minute heard first (first_chapter)
 - V18, P31, P32, R27 -> clean joins, whole objects, one end label, the founder speaks (test_pipeline_scrap_check)
 
 ## Pilot look (Dec 2026 pilots): SUPERSEDED, look C is final. Do not use the dark palette or music below; only the Shorts layout numbers (1080x1920, caption box near y 1650) still apply

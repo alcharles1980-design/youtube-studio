@@ -37,5 +37,5 @@ R19 -> find near-copies, the same scene twice within 30 s, fewer than 8 differen
 
 P29, P30 -> check the render for headline, tied text, right object, flow (no check)
 P28 -> no setting or picture style comes back (contract_check, shot_kind)
-V15, V16, V17 -> flat, distant or breaths: report times for his ear (no check)
+V15, V16, V17 -> flat, distant or breaths: report times for his ear (first_chapter)
 V18, P31, P32 -> listen at every join, look at hands and objects, no repeated label (test_pipeline_scrap_check)

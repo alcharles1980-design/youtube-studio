@@ -139,3 +139,19 @@ Tests: `tests/test_pipeline_close_listen.py`, `tests/test_pipeline_retake.py`, `
 - `--quotes` (on `prepare`) voices a passage the direction marks as a quote a little calmer; without it nothing changes. v6's quote takes were made this way.
 - `launch` and `fetch` refuse a job file prepared under another `--name`; job files that record no name need `--from-job` for any name but v5.
 V18 -> no scrap of voice at a take's ends; measure the sound before joining (test_pipeline_scrap_check)
+
+## The first-chapter check: advice on a new voice (added 30 Dec 2026; P71, P89, PILOT_LESSONS 225)
+**Advice only: nothing is held.** The limits rest on very few recordings. The switch `block` in `pipeline/qa/first_chapter.json` is off; turn it
+on only when at least two more recordings have been judged by Albert and he says yes.
+- **Directed narration:** `directed.py prepare` gives hook to chapter 1 their own jobs, numbered first. `launch --first-only`, `fetch --first-only`,
+  then `python3 pipeline/voice/directed.py assemble content/<video> --version A --name <v> --takes-dir DIR --first-chapter`: it joins the raw takes,
+  writes `DIR/out/chapter.wav` (his sample to hear), prints the table and records `voice/first_chapter.json`. Then `launch` for the rest.
+- **Plain takes:** `launch_job.py ... --only N` (N = the lines through chapter 1), assemble them, then
+  `python3 pipeline/qa/first_chapter.py check content/<video> CHAPTER.wav CHAPTER_sentences.json` (a directed video also needs `--name` and `--version`).
+- **The advice** "it sounds flatter / more distant than the voice he accepted: listen before voicing the rest" means: listen, and let him hear it.
+  Flatter = two of: pitch movement between sentences under 0.78 st, pace variation under 0.08, loudness variation under 0.27 dB. More distant =
+  clarity under 8.4 dB. Breaths, long pauses, pitch inside a sentence, pitch spread and echo time are shown and never decide.
+  Limits and the recordings behind them: `pipeline/qa/first_chapter.json`. His ear decides.
+- `launch` leaves a chapter 1 job out only when that very job file was voiced and fetched under this name (the run record on this machine).
+  After a changed setting or line, fetch into a NEW takes folder: takes are matched by their words, so an old take could be picked.
+Tests: `tests/test_first_chapter.py`.
