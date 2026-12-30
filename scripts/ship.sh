@@ -29,8 +29,8 @@
 # a signal). The record AUTO=1 (<git common dir>/ship-state-<branch>) makes .githooks/pre-push refuse any other push to the branch while it is,
 # or may still be, on (a run killed outright cannot switch it off). Before step 3 a real ship also moves FINISHED sessions that are
 # already on main to sessions/archive/ (one commit; the archive-session job no longer pushes to main).
-# TIME: the sharded run on GitHub takes about 8 minutes (up to 15), then main's run the same again, so allow 45 minutes. Run it in the
-# background. If it is cut off, every stop prints the command that carries on: --resume.
+# TIME: the sharded run on GitHub takes about 15 to 20 minutes; main's run about 1 when it can reuse it (docs/SHIPPING.md), else the same
+# again, so allow 45 minutes. Run it in the background. If it is cut off, every stop prints the command that carries on: --resume.
 # Quick refusals (30 Dec 2026): the review record and the log order before anything is written, the stale board after the pages are rebuilt; each
 # names its command. A head commit with GitHub's skip mark gets one plain commit on top (a real ship and --prepare); --resume and --preflight
 # refuse it, and a title with the mark is refused (28 Dec 2026: it would get no run). A failed fetch of origin main

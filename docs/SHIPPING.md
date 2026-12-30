@@ -53,8 +53,12 @@ Main's run leaves out the hook self-tests and the test shards ONLY when this ver
   run had not (its reds there: a test that hung, and 3 merges made on an already red run, all on 14 Dec, before `ship.sh` waited).
 - The proof (`scripts/ci_reuse.py`, job `reuse`): a merge commit; main's tree equals the branch head's; the newest change-request run of
   `validate.yml` for that head, from this repo, is green; and it saved `tested-tree-<that tree>`, the tree its jobs checked out.
+  Every change request holding that head has base main (another base runs another workflow, which could save any record).
+- Main runs everything anyway when the merge changes a workflow or `ci_reuse.py`, and on the first merge of each UTC day (that renews the shared
+  apt cache from main and runs the date- and history-dependent tests there).
+- A `reuse` job that fails or hangs means "run in full"; it does not turn the run red.
 - Anything else, or any doubt, runs everything. So does "Re-run all jobs" by hand: use it if main should be tested again.
-- Not run again on main: what reads the date, the branch list or the history rather than the files. The next change request runs it.
+- Not run again on main, between those full runs: what reads the date, the branch list or the history rather than the files. The next change request runs it.
 - The cloud suite (`cloud_checks.py`) always runs everything.
 
 ## The sharded check

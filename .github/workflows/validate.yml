@@ -1,4 +1,5 @@
-# Runs on every pull request and every push to main, so every change is checked before and after it reaches main (any LLM, any tool, any person).
+# Runs on every pull request and every push to main, so every change is checked before it reaches main (any LLM, any tool, any person); after a merge
+# main's run tests again only when the job "reuse" cannot show that this very tree already passed (30 Dec 2026).
 # (Albert, 19 Dec 2026 02:16 ET, "Lets do option 1 and 2": no longer on every branch push. A push runs only the static checks on the machine
 # (.githooks/pre-push: lints and secret scan); the test files and hook self-tests run here, before anything merges.
 # scripts/ship.sh waits only for the pull_request run on the branch head and the push run on main's merge commit, so nothing reaches main unchecked.)
@@ -26,14 +27,17 @@ jobs:
   # already passed them in the change request's run. It says "no" on everything else, pull requests included, and on any doubt.
   reuse:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions: { contents: read, actions: read }
+    timeout-minutes: 8
+    continue-on-error: true   # a failure here means "run in full", never a red run; each step has its own limit, so a hang is a failure too
+    permissions: { contents: read, actions: read, pull-requests: read }
     outputs:
       reused: ${{ steps.ask.outputs.reused }}
     steps:
       - uses: actions/checkout@v6
+        timeout-minutes: 3
         with: { fetch-depth: 2 }
       - id: ask
+        timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/ci_reuse.py
@@ -104,12 +108,14 @@ jobs:
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
           REUSED: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.reuse.outputs.reused == 'yes' }}
-          EACH: ${{ needs.reuse.result }} ${{ needs.static.result }} ${{ needs.hooks.result }} ${{ needs.shard.result }}
+          REUSE: ${{ needs.reuse.result }}
+          EACH: ${{ needs.static.result }} ${{ needs.hooks.result }} ${{ needs.shard.result }}
         run: |
           echo "job results: $RESULTS (reused: ${REUSED:-false})"
           [ -n "$RESULTS" ] || exit 1
-          if [ "${REUSED:-false}" = true ]; then [ "$EACH" = "success success skipped skipped" ] || exit 1; exit 0; fi
-          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
+          if [ "${REUSED:-false}" = true ]; then [ "${REUSE:-} $EACH" = "success success skipped skipped" ] || exit 1; exit 0; fi
+          # "reuse" itself is not judged here: when it fails, everything else runs in full and that is what counts
+          for r in ${EACH:-$RESULTS}; do [ "$r" = success ] || exit 1; done
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         if: needs.reuse.outputs.reused != 'yes' || github.event_name != 'push'

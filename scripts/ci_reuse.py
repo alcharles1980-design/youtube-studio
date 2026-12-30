@@ -6,11 +6,16 @@ anything that run had not. "yes" needs ALL of these, anything else (an error inc
   1 a push to main, first attempt ("Re-run all jobs" therefore runs everything);  2 HEAD is GITHUB_SHA, a merge commit of two parents;
   3 HEAD's tree equals the tree of the merged branch head (second parent);
   4 the NEWEST pull_request run of validate.yml for that head, from this repo, completed with success;
-  5 that run saved the artifact tested-tree-<HEAD's tree>: the tree its jobs really checked out (GitHub's trial merge) was this one."""
+  5 that run saved the artifact tested-tree-<HEAD's tree>: the tree its jobs really checked out (GitHub's trial merge) was this one;
+  6 every change request that holds that head has base main (another base runs ITS workflow, which could save any record), one is this merge;
+  7 the merge changes no workflow and not this file against main before it (HEAD^1): a change to the checks is tested on main again;
+  8 main's previous commit is of the same UTC day: the first merge of a day runs everything, which renews the shared apt cache from main
+    (a branch reads only its own caches and main's) and runs the date- and history-dependent tests on main."""
 import json, os, subprocess, sys
 
 WORKFLOW = '.github/workflows/validate.yml'
 NAME = 'tested-tree-'
+CHECKS = ('.github/workflows', 'scripts/ci_reuse.py')
 
 
 class No(Exception):
@@ -18,7 +23,7 @@ class No(Exception):
 
 
 def git(*a):
-    r = subprocess.run(['git', *a], capture_output=True, text=True)
+    r = subprocess.run(['git', *a], capture_output=True, text=True, env={**os.environ, 'TZ': 'UTC0'})
     if r.returncode:
         raise No(f'git {" ".join(a[:2])} failed: {r.stderr.strip()[-200:]}')
     return r.stdout.strip()
@@ -55,6 +60,18 @@ def decide(env):
     tree = git('rev-parse', 'HEAD^{tree}')
     if git('rev-parse', head + '^{tree}') != tree:
         raise No("main's tree differs from the merged branch head")
+    if git('diff', '--name-only', parents[0], 'HEAD', '--', *CHECKS):
+        raise No('this merge changes the workflows or ci_reuse.py')
+    if len({git('log', '-1', '--date=format-local:%Y-%m-%d', '--format=%cd', c) for c in (parents[0], 'HEAD')}) != 1:
+        raise No('the first merge of a UTC day runs everything (shared cache, tests that read the date)')
+    pulls = gh(f'repos/{repo}/commits/{head}/pulls?per_page=100')
+    if not isinstance(pulls, list) or len(pulls) >= 100:
+        raise No('the change requests of the head could not be read whole')
+    odd = [p['number'] for p in pulls if p['base']['ref'] != 'main']
+    if odd:
+        raise No(f'change request {odd[0]} holds this head and its base is not main')
+    if not any(p.get('merge_commit_sha') == sha and p['head']['sha'] == head for p in pulls):
+        raise No('no change request into main was merged as this commit')
     runs = whole(gh(f'repos/{repo}/actions/runs?head_sha={head}&event=pull_request&per_page=100'), 'workflow_runs')
     runs = [r for r in runs if r.get('path') == WORKFLOW]
     if not runs:

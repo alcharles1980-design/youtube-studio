@@ -15,6 +15,7 @@ def git(*a):
 def commit(name):
     (R / name).write_text(name); git('add', '-A'); git('commit', '-qm', name); return git('rev-parse', 'HEAD')
 
+os.environ['GIT_COMMITTER_DATE'] = os.environ['GIT_AUTHOR_DATE'] = '2026-12-30T10:00:00+00:00'
 git('init', '-q', '-b', 'main'); commit('base')
 git('switch', '-qc', 'work'); HEAD = commit('work')
 git('switch', '-q', 'main'); git('merge', '-q', '--no-ff', 'work', '-m', 'merge'); MERGE = git('rev-parse', 'HEAD')
@@ -22,20 +23,32 @@ TREE = git('rev-parse', 'HEAD^{tree}')
 git('switch', '-qc', 'moved', HEAD + '~1'); commit('main-moved'); git('merge', '-q', '--no-ff', 'work', '-m', 'merge'); OTHER = git('rev-parse', 'HEAD')      # main moved: another tree
 git('switch', '-qc', 'direct', MERGE); DIRECT = commit('direct')
 
+def merged(name, path, when='2026-12-30T11:00:00+00:00'):
+    """a branch that changes `path`, merged into a copy of main's base at `when` -> (merge, head)"""
+    git('switch', '-qc', name, HEAD + '~1'); (R / path).parent.mkdir(parents=True, exist_ok=True)
+    git('switch', '-qc', name + '-b'); (R / path).parent.mkdir(parents=True, exist_ok=True); (R / path).write_text(name); git('add', '-A'); git('commit', '-qm', name); head = git('rev-parse', 'HEAD')
+    git('switch', '-q', name)
+    old = os.environ['GIT_COMMITTER_DATE']; os.environ['GIT_COMMITTER_DATE'] = when
+    git('merge', '-q', '--no-ff', name + '-b', '-m', 'merge'); os.environ['GIT_COMMITTER_DATE'] = old
+    return git('rev-parse', 'HEAD'), head
+
 (T / 'gh').write_text('#!/usr/bin/env python3\nimport json, sys\nd = json.load(open(%r))\np = sys.argv[2]\n'
-                      'k = "artifacts" if "/artifacts" in p else "runs"\n'
+                      'k = "artifacts" if "/artifacts" in p else "pulls" if "/pulls" in p else "runs"\n'
                       'if d.get(k) is None: sys.exit("HTTP 500")\nopen(%r, "a").write(p + "\\n")\nprint(json.dumps(d[k]))\n' % (str(T / 'answers.json'), str(T / 'asked')))
 os.chmod(T / 'gh', 0o755)
 
 RUN = {'id': 7, 'path': '.github/workflows/validate.yml', 'event': 'pull_request', 'head_sha': HEAD, 'status': 'completed', 'conclusion': 'success',
        'head_repository': {'full_name': 'o/r'}}
-GOOD = {'runs': {'total_count': 1, 'workflow_runs': [RUN]}, 'artifacts': {'total_count': 1, 'artifacts': [{'name': 'tested-tree-' + TREE, 'expired': False}]}}
+def pull(merge=None, head=None, base='main', number=1):
+    return {'number': number, 'base': {'ref': base}, 'head': {'sha': head or HEAD}, 'merge_commit_sha': merge or MERGE}
+GOOD = {'pulls': [pull()], 'runs': {'total_count': 1, 'workflow_runs': [RUN]}, 'artifacts': {'total_count': 1, 'artifacts': [{'name': 'tested-tree-' + TREE, 'expired': False}]}}
 
 def ask(at=MERGE, answers=GOOD, **env):
     git('checkout', '-qf', at)
     (T / 'answers.json').write_text(json.dumps(answers)); out = T / 'out'; out.write_text('')
     e = {**os.environ, 'PATH': f'{T}:{os.environ["PATH"]}', 'GITHUB_EVENT_NAME': 'push', 'GITHUB_REF': 'refs/heads/main', 'GITHUB_RUN_ATTEMPT': '1',
-         'GITHUB_REPOSITORY': 'o/r', 'GITHUB_SHA': at, 'GITHUB_OUTPUT': str(out), **env}
+         'GITHUB_REPOSITORY': 'o/r', 'GITHUB_SHA': at, 'GITHUB_OUTPUT': str(out),
+         'TZ': 'XXX-13:30', **env}      # a machine whose own day turns between base and merge: the day is read in UTC
     r = subprocess.run([sys.executable, str(ROOT / 'scripts/ci_reuse.py')], cwd=R, env=e, capture_output=True, text=True)
     return r.returncode, out.read_text(), r.stdout + r.stderr
 
@@ -69,6 +82,18 @@ no('an expired record', 'did not record', answers=with_('art', expired=True))
 no('a cut list is not the list', 'more than one page', answers={**GOOD, 'runs': {'total_count': 101, 'workflow_runs': [RUN]}})
 no('GitHub cannot be asked', 'could not be asked', answers={**GOOD, 'runs': None})
 no('the artifacts cannot be asked', 'could not be asked', answers={**GOOD, 'artifacts': None})
+no('the same head is also offered into another branch', 'base is not main', answers={**GOOD, 'pulls': [pull(), pull(base='evil', number=2, merge='0' * 40)]})
+no('no change request was merged as this commit', 'no change request into main', answers={**GOOD, 'pulls': [pull(merge='0' * 40)]})
+no('the change requests cannot be asked', 'could not be asked', answers={**GOOD, 'pulls': None})
+for name_, path_ in (('wf', '.github/workflows/x.yml'), ('code', 'scripts/ci_reuse.py')):
+    m_, h_ = merged(name_, path_)
+    no(f'a merge that changes {path_} is tested on main again', 'changes the workflows', at=m_)
+for name_, when_, want_ in (('nextday', '2026-12-31T00:05:00+00:00', 'no'), ('zone', '2026-12-31T01:00:00+02:00', 'yes')):
+    m_, h_ = merged(name_, name_, when_)
+    a_ = copy.deepcopy(GOOD); a_['pulls'] = [pull(m_, h_)]; a_['runs']['workflow_runs'][0]['head_sha'] = h_
+    a_['artifacts']['artifacts'][0]['name'] = 'tested-tree-' + git('rev-parse', m_ + '^{tree}')
+    if want_ == 'no': no('the first merge of a UTC day runs everything', 'first merge of a UTC day', at=m_, answers=a_)
+    else: yes('the day is read in UTC, not in the committer\'s zone', at=m_, answers=a_)
 no('a surprising answer', 'could not tell', answers={**GOOD, 'runs': {'message': 'Not Found'}})
 
 # the workflow: what "reused" may switch off, and the gate script with it
@@ -80,13 +105,17 @@ check('the secret scan and lints run on every run', 'needs' not in jobs['static'
 gate = jobs['test']['steps'][0]
 check('"reused" at the gate needs a push to main and the script\'s own yes',
       gate['env']['REUSED'] == "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.reuse.outputs.reused == 'yes' }}", gate['env'])
-check('the gate reads each job by name', gate['env']['EACH'] == ' '.join('${{ needs.%s.result }}' % j for j in ('reuse', 'static', 'hooks', 'shard')), gate['env'])
-for results, reused, want in (('success success skipped skipped', 'true', 0), ('success success skipped skipped', 'false', 1),
-                              ('failure success skipped skipped', 'true', 1), ('success failure skipped skipped', 'true', 1),
-                              ('success success skipped failure', 'true', 1), ('success success success success', 'false', 0),
-                              ('failure success success success', 'false', 1), ('success success success cancelled', 'false', 1)):
-    rc = subprocess.run(['bash', '-e', '-c', gate['run']], env={**os.environ, 'RESULTS': results, 'EACH': results, 'REUSED': reused}, capture_output=True).returncode
-    check(f'gate {"green" if not want else "red"}: {results!r} reused={reused}', rc == want, rc)
+check('the gate reads each job it needs by name', gate['env']['REUSE'] == '${{ needs.reuse.result }}' and jobs['test']['needs'] == ['reuse', 'static', 'hooks', 'shard']
+      and gate['env']['EACH'] == ' '.join('${{ needs.%s.result }}' % j for j in ('static', 'hooks', 'shard')), gate['env'])
+check('a failed "reuse" job cannot turn the run red, a hung step included', jobs['reuse'].get('continue-on-error') is True and all(0 < s.get('timeout-minutes', 0) < jobs['reuse']['timeout-minutes'] for s in jobs['reuse']['steps']), jobs['reuse'])
+for reuse, each, reused, want in (('success', 'success skipped skipped', 'true', 0), ('success', 'success skipped skipped', 'false', 1),
+                                  ('failure', 'success skipped skipped', 'true', 1), ('success', 'failure skipped skipped', 'true', 1),
+                                  ('success', 'success skipped failure', 'true', 1), ('success', 'success success success', 'false', 0),
+                                  ('failure', 'success success success', 'false', 0), ('cancelled', 'success success success', 'false', 0),
+                                  ('failure', 'success success failure', 'false', 1), ('success', 'success success cancelled', 'false', 1)):
+    env_ = {**os.environ, 'RESULTS': f'{reuse} {each}', 'REUSE': reuse, 'EACH': each, 'REUSED': reused}
+    rc = subprocess.run(['bash', '-e', '-c', gate['run']], env=env_, capture_output=True).returncode
+    check(f'gate {"green" if not want else "red"}: reuse {reuse}, others {each!r}, reused={reused}', rc == want, rc)
 marks = [s for s in jobs['test']['steps'] if s.get('id') == 'tree' or str((s.get('with') or {}).get('name', '')).startswith('tested-tree-')]
 check('the tree is recorded last, only by a change request, only after success',
       len(marks) == 2 and jobs['test']['steps'][-2:] == marks and all(s.get('if') == "github.event_name == 'pull_request'" for s in marks), marks)
