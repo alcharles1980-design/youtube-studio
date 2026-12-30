@@ -22,7 +22,7 @@ def label_spoken(words, spoken, a, b):
 
 FIRST = 0.7                                                  # seconds after the picture's start at which the first figure or line begins to rise: readable by 1.0
 FIGURES = ('chart', 'ring', 'timeline', 'sum', 'list')       # kinds whose parts are figures or lines
-FRAMED = FIGURES + ('who', 'map', 'document')                # kinds page2.html draws an empty frame for (tests/test_v5_builder.py drives each)
+FRAMED = FIGURES + ('who', 'map', 'document')                # kinds page2.html draws an empty frame for (tests/test_scene_shared.py drives each)
 
 def title_only(graphics):
     """graphics: [(key, kind, frame at, first part at)], seconds after the picture's start -> the lines that fail: nothing but the

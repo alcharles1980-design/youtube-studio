@@ -179,6 +179,18 @@ def test_a_place_outside_the_shared_map_is_refused():
             if words: assert r.returncode != 0 and 'outside the shared map' in r.stderr and words in r.stderr and 'worldmap.json' in r.stderr and 'Traceback' not in r.stderr, r.stderr[-1500:]
             else: assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
 
+def test_the_checks_follow_the_shared_builder():
+    """a shared screen file is part of the screen's sha, scene.yaml is an input of the pace probe, and scene_plan finds the shared builder's takeaway rule"""
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import pace_probe, scene_plan, versions
+    with tempfile.TemporaryDirectory() as d:
+        video = made_up(d); work = pathlib.Path(d) / 'work'
+        r = run(SCENE / 'build_page.py', video, work); assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
+        assert 'visuals/scene.yaml' in pace_probe.scene_inputs(video, work)[0]
+        assert callable(scene_plan._takeaway(video))
+        before, keep = versions.screen_sha(video), versions.SHARED_SCREEN
+        try: versions.SHARED_SCREEN = keep[1:]; assert versions.screen_sha(video) != before
+        finally: versions.SHARED_SCREEN = keep
+
 # The page's renderers are plain functions that return HTML: run them in node, the page's few browser objects stubbed.
 HARNESS = r'''
 const fs = require('fs'); const [page, calls] = process.argv.slice(2);
@@ -219,5 +231,5 @@ def test_the_three_renderer_faults():
 if __name__ == '__main__':
     test_tiny_video_builds_and_a_missing_setting_is_named(); test_new_video_keeps_a_file_somebody_wrote(); test_the_three_renderer_faults()
     test_a_document_is_measured(); test_a_document_needs_a_browser(); test_push_voice_records_only_a_narration_that_passes()
-    test_a_place_outside_the_shared_map_is_refused()
+    test_a_place_outside_the_shared_map_is_refused(); test_the_checks_follow_the_shared_builder()
     print('test_scene_shared: OK')
