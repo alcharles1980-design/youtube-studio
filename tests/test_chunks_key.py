@@ -182,12 +182,12 @@ def scene_film():
             B.append(dict(t0=t, dur=5.0, para=i, add=add, id=f'{i}.{j}'))
     return B, P
 
-def scene_keys(B, P, w, edit=lambda h: h, **files):
+def scene_keys(B, P, w, edit=lambda h: h, page=PAGE2, **files):
     for i in range(len(P)):
         for o in (o for b in B for o in b['add']):
             if o.get('img') and not (w / f"bg/{o['img']}.jpg").exists(): (w / 'bg').mkdir(parents=True, exist_ok=True); (w / f"bg/{o['img']}.jpg").write_bytes(o['img'].encode())
     for n, data in files.items(): (w / f'bg/{n}.jpg').write_bytes(data)
-    h = PAGE2.read_text()
+    h = page.read_text()
     for name, v in (('BEATS', B), ('PARAS', P), ('FACES', {}), ('LOGO', ''), ('MAP', {}), ('TOTAL', 40.0)): h = h.replace(f'__{name}__', json.dumps(v))
     (w / 'page.html').write_text(edit(h)); (w / 'noise.png').write_bytes(b'noise')
     return [c['key'] for c in chunks.chunk_plan(w / 'page.html')]
@@ -202,6 +202,31 @@ def shot(B, i, j=0): return B[i * 2 + j]['add'][0]
 def test_scene_page_of_the_repo_is_known():
     w = pathlib.Path(tempfile.mkdtemp()); B, P = scene_film(); scene_keys(B, P, w)
     assert chunks.page_kind(w / 'page.html') == 'scene', 'page2.html changed its draw rule: teach scene_drawn() and add the hash to SCENE_DRAW'
+
+# --- the shared builder's page (scene_builder_review3 finding 1): an unknown draw rule silently re-films every part of every video made with it ---
+SHARED = pathlib.Path(__file__).resolve().parent.parent / 'pipeline/render/scene/page2.html'
+UNKNOWN_SHARED = ('pipeline/render/scene/page2.html has a draw section chunks.py does not know, so every change re-films every part. Before adding its hash to SCENE_DRAW, read the section '
+                  '(`const ALLI=` to </script>) and every O.* renderer you changed, and check that (1) a frame draws nothing but what scene_drawn() lists: the shot, the one before it during '
+                  'the transition, the elements on screen; no other part\'s data, clock, random number or DOM state left from an earlier frame; (2) every picture it loads is in '
+                  'scene_pictures() (img, a.img, b.img, a literal bg/ name, or inline data); (3) the order it draws in follows only from the data. If not, teach scene_drawn() first.')
+
+def test_shared_scene_page_of_the_repo_is_known():
+    w = pathlib.Path(tempfile.mkdtemp()); B, P = scene_film(); scene_keys(B, P, w, page=SHARED)
+    assert chunks.page_kind(w / 'page.html') == 'scene', UNKNOWN_SHARED
+
+def test_on_the_shared_page_a_change_rekeys_only_its_part_and_true_neighbours():
+    for change, want in ((lambda B: B[7]['add'][1].update(t='late words'), [3]),                # the last element of the film
+                         (lambda B: B[3]['add'][1].update(t='late words'), [1]),                # an element is not drawn next door
+                         (lambda B: B[3]['add'][0].update(z=1.2), [1, 2])):                     # the last picture of part 1 is: part 2 fades from it
+        w = pathlib.Path(tempfile.mkdtemp()); B, P = scene_film(); k0 = scene_keys(B, P, w, page=SHARED); change(B); k1 = scene_keys(B, P, w, page=SHARED)
+        got = [i for i in range(4) if k0[i] != k1[i]]
+        assert got == want, f'{got}, want {want}'
+
+def test_on_the_shared_page_a_change_of_drawing_code_rekeys_everything():
+    for old, new in (('const DOC_MIN=40', 'const DOC_MIN=41'), ('O.head=(o,a)=>', 'O.head=(o,a)=>/* new */'), ('function render(t){', 'function render(t){ /* new */')):
+        assert old in SHARED.read_text(), old
+        w = pathlib.Path(tempfile.mkdtemp()); B, P = scene_film(); k0 = scene_keys(B, P, w, page=SHARED); k1 = scene_keys(B, P, w, page=SHARED, edit=lambda h: h.replace(old, new, 1))
+        assert all(a != b for a, b in zip(k0, k1)), old
 
 def test_engine_page_of_the_repo_is_known():
     assert chunks.page_kind(chunks.HERE / 'page_tmpl.html') == 'engine'

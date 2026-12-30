@@ -157,3 +157,4 @@ date,area,event,real,findings,source,sha
 2026-12-30,ship-checks,review,1,E1,docs/reviews/tests_review1.md,5cee837fade5683a636b47cc01dddb59eab6e7ff904314c00b44ce7fa04aafe3
 2026-12-30,ship-checks,review,0,,docs/reviews/tests_review2.md,a7327d3f1fceb96607835151c638664f83248d966ce69c6c2e9832420dd3432c
 2026-12-30,local-render,review,4,R1;R2;R3;R4,docs/reviews/scene_builder_review1.md,1669e9756eb1e3d99e19be2a2fc325af1d29ee2d2acfa0a587586fd122a58306
+2026-12-30,local-render,review,1,scene_builder_review3#1,docs/reviews/scene_builder_review3.md,b5ddb81dfe39187ea3e5473745716865537e269fb6b735f388279c9d8e186faa
