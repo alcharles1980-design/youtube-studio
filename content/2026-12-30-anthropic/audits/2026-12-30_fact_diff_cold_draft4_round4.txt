@@ -1,0 +1,135 @@
+(compared with the script as the previous review (content/2026-12-30-anthropic/audits/2026-12-30_fact_review_draft3.md) saw it)
+# Fact diff: /home/claude/youtube-studio-anthropic/content/2026-12-30-anthropic/audits/_launch/old_script_e9f97064ad.md -> /home/claude/youtube-studio-anthropic/content/2026-12-30-anthropic/script.md
+
+5 fact mentions gone, 15 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `900 billion`: It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI.
+- **quote** `We have to decide how much compute to buy,`: "We have to decide how much compute to buy," Amodei had said, and by the company's own accounts, he and his sister Daniela are the two who decide where its mone
+- **name** `Daniela`: He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.
+- **name** `Dealroom`: The biggest reason "goes back to these compute bets", the news site Dealroom reported.
+- **absolute** `first`: In the first nine months of 2026, most of its computer bill did not go on serving the customers who pay.
+
+## New (in the new version, not the old)
+- **number** `19`: On 19 November 2026, its shares began trading on the Nasdaq.
+- **number** `2026` x2: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
+- **date** `November 2026`: All seven founders signed a letter inside the prospectus, dated 18 November 2026.
+- **quote** `are essentially passing the same money back and forth`: Of the whole AI sector, Scherer says that the companies "are essentially passing the same money back and forth".
+- **quote** `the more cash we have on hand, the more buffer we have`: The biggest reason, he said, "goes back to these compute bets", and he added that "the more cash we have on hand, the more buffer we have".
+- **quote** `to decide now, literally now`: Amodei had "to decide now, literally now", he told the DealBook audience, how much compute to buy.
+- **name** `AI`: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
+- **name** `Anthropic`: So when money goes into Anthropic, who ends up with it?
+- **name** `Claude`: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
+- **name** `DealBook`: Amodei had "to decide now, literally now", he told the DealBook audience, how much compute to buy.
+- **name** `Hegseth`: The week he met Hegseth, Amodei told the American network CBS that the "impact of this designation is fairly small".
+- **name** `Nasdaq`: On 19 November 2026, its shares began trading on the Nasdaq.
+- **name** `November`: All seven founders signed a letter inside the prospectus, dated 18 November 2026.
+- **name** `Scherer`: Of the whole AI sector, Scherer says that the companies "are essentially passing the same money back and forth".
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - ""We have to decide how much compute to buy,"" <- c292 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "We have to decide how much compute to buy. It take
+- added:   - "A California court ruled largely in its favour, and the government has appealed." <- c160 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "largely gra
+- removed:   - "A California court ruled largely in its favour." <- c160 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "largely granted summary judgment in our favo
+- removed:   - "About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity." <- c62 (Anthropic, PBC, final prospectu
+- added:   - "About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity." <- c62 (Anthropic, PBC, final prospectu
+- removed:   - "About half of the 900 billion isn't expected to be spent until after 2030, and about a fifth can still be ended or depends on conditions." <- c81 (Anthropic, PBC, final prospectus (Form 424B4), d
+- added:   - "About half of the 900 billion isn't expected to be spent until after 2030, and about a fifth can still be ended or depends on conditions." <- c81 (Anthropic, PBC, final prospectus (Form 424B4), d
+- added:   - "About himself he said, "I try to plan in a conservative way, so I plan for the lower side of it."" <- c25 (New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin's interview with Dario Am
+- removed:   - "About himself he said, "I try to plan in a conservative way, so I plan for the lower side of it."" <- c25 (The Singju Post, transcript of Andrew Ross Sorkin's interview with Dario Amodei at the N
+- added:   - "After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months." <- c70 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, a
+- added:   - "Amodei had "to decide now, literally now", he told the DealBook audience, how much compute to buy." <- c326 (New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin's interview with Dario 
+- removed:   - "Amodei had half answered that in the Senate in July 2023, when he said Google's investment "came with a commitment to spend on the cloud"." <- c14 (US Senate Judiciary subcommittee, "Oversight of
+- removed:   - "Amodei had said, and by the company's own accounts, he and his sister Daniela are the two who decide where its money goes." <- c310 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 20
+- removed:   - "Amodei had told Jamie Dimon, the head of JPMorgan, why Anthropic was selling shares, six days before trading began." <- c36 (Dealroom, report of Jamie Dimon's livestreamed interview with Dario Am
+- removed:   - "Amodei had written in January 2026, "All of Anthropic's co-founders have pledged to donate 80% of our wealth."" <- c26 (Dario Amodei, essay "The Adolescence of Technology", January 2026, his own 
+- added:   - "Amodei half answered that in the Senate in July 2023, when he said Google's investment "came with a commitment to spend on the cloud"." <- c14 (US Senate Judiciary subcommittee, "Oversight of A.I
+- added:   - "Amodei wrote in January 2026, "All of Anthropic's co-founders have pledged to donate 80% of our wealth."" <- c26 (Dario Amodei, essay "The Adolescence of Technology", January 2026, his own site: 
+- added:   - "An investor's dollar goes into a till that, even after the listing, covers only a bit over a quarter of what's been promised." <- c259 (ours: c239 / c81 * 100, = 27.2); c238 (Anthropic, PBC, fina
+- removed:   - "And of Anthropic, the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to prop them up anymore"." <- c154 (TechCrunch (Rebecca Bellan), "Anthropic's IPO puts AI's ci
+- added:   - "And the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to prop them up anymore"." <- c154 (TechCrunch (Rebecca Bellan), "Anthropic's IPO puts AI's circular financi
+- removed:   - "Anthropic disputes the claims, and they remain unproven." <- c221 (Bloomberg Government, "States Sue AI Giants Over 'Extinction'-Level Model Impacts", 16 Dec: "We agree with the states that AI ne
+- added:   - "Anthropic disputes the claims, and they remain unproven." <- c221 (Bloomberg Government, "States Sue AI Giants Over 'Extinction'-Level Model Impacts", 16 Dec: "We agree with the states that AI ne
+- removed:   - "Anthropic doesn't publish the stores' fee, so we set the rise in its fees to partners against the sales that went through those stores." <- c76 (Anthropic, PBC, final prospectus (Form 424B4), dat
+- added:   - "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew." <- c76 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 202
+- removed:   - "Anthropic doesn't say." <- c290 (Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 00016: "OMITTED INFORMATION HAS BEEN REPLACED IN THIS LETTER AS FILED VIA EDG
+- removed:   - "Anthropic had told the regulator that, up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer." <- c216 (Anth
+- removed:   - "Anthropic opened it to everyone in November 2026, and the sale raised about 119.5 billion dollars, about 26 billion of it from seven of its own suppliers and partners." <- c108 (Anthropic, "Anthr
+- added:   - "Anthropic says what it has promised the biggest of them, not what it has paid them." <- c320 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Prior to
+- added:   - "Anthropic signed lease after lease, mostly for computing." <- c319 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "had entered into lease agreements 
+- removed:   - "Anthropic signed." <- c206 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "with total estimated future undiscounted lease obligations of approximatel
+- added:   - "Anthropic went to court under two different laws." <- c160 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "largely granted summary judgment in our fa
+- removed:   - "Anthropic went to court under two different laws." <- c160 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "largely granted summary judgment in our fa
+- removed:   - "Anthropic's first full-year results are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises." <- c223 (Anthropic, PBC, final prospectus (Form 424B4), 
+- added:   - "Anthropic's letter to the regulator points the other way." <- c216 (Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 00016: "The Company has purchased the subs
+- added:   - "Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises." <- c223 (Anthropic, PBC, final prospectus (Form 42
+- removed:   - "As Anthropic was judged to be worth more, so were the notes, and it has to book that rise as a loss." <- c68 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, 
+- removed:   - "Back in the week of that meeting, Amodei had told the American network CBS that the "impact of this designation is fairly small"." <- c33 (CBS News, full transcript of the interview with Dario Am
+- added:   - "But the computers have to be bought a year or more ahead." <- c298 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "we typically procure compute 12 to
+- added:   - "By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of 2026, roughly double the year before." <- c173 (ours: c76 / (c55 / 100 * c46) * 100, = 
+- removed:   - "By our sum, they kept about a third of each dollar sold there in the first nine months of 2026, roughly double the year before." <- c173 (ours: c76 / (c55 / 100 * c46) * 100, = 32.8); c175 (ours:
+- added:   - "By the company's own estimate, 5 to 7 percent of sales came from customers who were breaking its rules, a share it expects to shrink as it catches them." <- c54 (Anthropic, PBC, final prospectus 
+- removed:   - "By the company's own estimate, 5 to 7 percent of sales came from customers who were breaking its rules." <- c54 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 202
+- removed:   - "Claude itself could drive them away." <- c165 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "including by taking harmful actions that no user or thi
+- added:   - "Claude's own behaviour could cost it customers too." <- c165 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "including by taking harmful actions that
+- added:   - "Either way, it's gone before Anthropic pays for a single computer." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "How much have they been promised?" <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again." <- c161 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 1
+- removed:   - "In Washington, an appeals court ruled 2 to 1 against it, and Anthropic has asked it to hear the case again." <- c161 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 No
+- added:   - "In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay." <- c256 (ours: 100 - c230 / c71 * 100, = 74.4); c289 (Anthropic, PBC, final p
+- removed:   - "In the first nine months of 2026, most of its computer bill did not go on serving the customers who pay." <- c256 (ours: 100 - c230 / c71 * 100, = 74.4); c289 (Anthropic, PBC, final prospectus (F
+- added:   - "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss." <- c132 (Amazon.com, Inc., F
+- removed:   - "Investors such as Amazon held notes that could be turned into shares." <- c132 (Amazon.com, Inc., Form 10-Q for the quarter to 30 Sep 2026, filed 30 Oct 2026, accession 0: "From Q3 2023 to Q4 202
+- added:   - "It comes down to a bet, and to hear Amodei tell it, he's the careful one." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "It comes from the side door, which Anthropic opened to everyone in November 2026." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock
+- removed:   - "It comes from the side door." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "It had been using it since 2024, through its contractors." <- c262 (US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War: "In 2024, the Department and the in
+- removed:   - "It named Anthropic a supply-chain risk, and in March 2026 it ordered Claude off its systems within 180 days." <- c246 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 N
+- removed:   - "It's still a bet, though, because the computers have to be bought a year or more ahead." <- c298 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "we t
+- removed:   - "Its day-to-day business brought in 6.6 billion dollars of real cash." <- c70 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Net cash provided by ope
+- removed:   - "Its leases that hadn't started yet came to about 50 billion dollars at the end of 2025." <- c210 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "futu
+- removed:   - "Much of an investor's dollar is still in the till, but even after the listing, that till covers only a bit over a quarter of what's been promised." <- c259 (ours: c239 / c81 * 100, = 27.2); c238 
+- removed:   - "Nine months later, they came to about 451 billion, about half of the 900 billion on the receipt." <- c81 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acce
+- added:   - "Nine months later, they came to about 451 billion, about nine times as much, and about half of everything on the receipt." <- c206 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 202
+- added:   - "Of the whole AI sector, Scherer says that the companies "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generativ
+- added:   - "On 19 November 2026, its shares began trading on the Nasdaq." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock began trading on the
+- added:   - "On stage at the DealBook Summit in December 2025, he said some players in AI "pull the risk dial too far"." <- c24 (New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin's interview with
+- removed:   - "On stage at the DealBook Summit in December 2025, he said some players in AI "pull the risk dial too far"." <- c24 (The Singju Post, transcript of Andrew Ross Sorkin's interview with Dario Amodei
+- added:   - "One answer came out in the US Senate." <- c13 (US Senate Judiciary subcommittee, "Oversight of A.I.: Principles for Regulation", 25 Jul 2: "They don't control any board seats, but yes, Google is 
+- added:   - "One is whether the customers will keep paying." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "One of its backers came up in the US Senate." <- c13 (US Senate Judiciary subcommittee, "Oversight of A.I.: Principles for Regulation", 25 Jul 2: "They don't control any board seats, but yes, Goo
+- removed:   - "Senator Josh Hawley said the press had put that investment at 300 million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right." <- c15 (US Senate Jud
+- added:   - "Senator Josh Hawley said the press had put that investment at 300 million dollars, far more than Anthropic would sell that year, and Amodei agreed it sounded broadly right." <- c15 (US Senate Jud
+- added:   - "Six days before its shares began trading, Jamie Dimon, the head of JPMorgan, asked Amodei why now." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Cla
+- added:   - "So how did the promises get this big?" <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Some may have gone to other partners." <- c213 (Anthropic, PBC, response letter to SEC staff (DRSLTR), 10 Jul 2026, accession 0001628279-2: "The CSPs earn channel partner fees for distribution th
+- removed:   - "The biggest reason "goes back to these compute bets", the news site Dealroom reported." <- c36 (Dealroom, report of Jamie Dimon's livestreamed interview with Dario Amodei at JPMorgan, 13: "goes b
+- added:   - "The biggest reason, he said, "goes back to these compute bets", and he added that "the more cash we have on hand, the more buffer we have"." <- c36 (JPMorgan event, 13 Nov 2026, Jamie Dimon's int
+- added:   - "The department named Anthropic a supply-chain risk, and in March 2026 it ordered Claude off its systems within 180 days." <- c246 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026
+- added:   - "The first bills are already falling due, about 71 billion dollars of them in the 12 months from 30 September 2026." <- c84 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed
+- removed:   - "The first bills are close, with about 71 billion dollars due in the 12 months from 30 September 2026." <- c84 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026,
+- added:   - "The military had been using Claude since 2024, through its contractors." <- c262 (US Court of Appeals for the D.C. Circuit, Anthropic PBC v. United States Department of War: "In 2024, the Departm
+- added:   - "The ones that hadn't started yet came to about 50 billion dollars at the end of 2025." <- c210 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "future
+- added:   - "The other is how much those companies have been paid so far." <- c320 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Prior to 2026, the Company obta
+- added:   - "The sale raised about 119.5 billion dollars, about 26 billion of it from seven of Anthropic's own suppliers and partners." <- c109 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 202
+- removed:   - "The total may include other partners, so the clouds' own share could be lower." <- c213 (Anthropic, PBC, response letter to SEC staff (DRSLTR), 10 Jul 2026, accession 0001628279-2: "The CSPs earn
+- added:   - "The week he met Hegseth, Amodei told the American network CBS that the "impact of this designation is fairly small"." <- c33 (CBS News, full transcript of the interview with Dario Amodei (Jo Ling
+- removed:   - "To hear Amodei tell it, he's the careful one." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Two things are still unknown, whether the customers will keep paying, and how much of the computer money each of those companies gets." <- c216 (Anthropic, PBC, second response letter to SEC staf
+- added:   - "Two things are still unknown." <- c216 (Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 00016: "The Company has purchased the substantial majority of its comp
+- added:   - "Up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer." <- c216 (Anthropic, PBC, second response letter to S
+- removed:   - "of it." <- c25 (The Singju Post, transcript of Andrew Ross Sorkin's interview with Dario Amodei at the New: "I try to plan in a conservative way, so I plan for the lower side of it."); c48 (Anthr
+- added:   - "of it." <- narration or our reading, with no figure, date, name or quote of its own
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- SCENES.yaml:c3e.3 "The stores kept about a third": holds the deleted words "kept about a"
+- SCENES.yaml:c3e.6 "The clouds' own share could be lower": holds the deleted words "clouds' own share"
+- SCENES.yaml:c3f.5 "How much have they been promised?": holds the deleted words "how much have"
+- SCENES.yaml:c5a.6 "cash from day-to-day business, Jan to Sep 2026": holds the deleted words "to day business"
+- SCENES.yaml:p4.1 "How is the computer money shared out?": holds the deleted words "the computer money"
+- SCENES.yaml:z1.2 "First full-year results: date not announced": holds the deleted words "first full year"
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

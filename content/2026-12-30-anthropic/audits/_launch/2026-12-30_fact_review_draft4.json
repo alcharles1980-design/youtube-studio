@@ -1,0 +1,194 @@
+{
+  "kind": "fact",
+  "key": "fact_review",
+  "video": "2026-12-30-anthropic",
+  "draft": "4",
+  "round": 2,
+  "scored_rounds_before": 1,
+  "report": "content/2026-12-30-anthropic/audits/2026-12-30_fact_review_draft4.md",
+  "prompt": "pipeline/qa/fact_review_prompt.md",
+  "agent": "fact-checker",
+  "log_agent": "fact-checker",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 59b09d2583ef",
+    "Claims sha: 0983cffc3e02",
+    "Revision: 30bb18cb",
+    "Claims blob: b9ce4e0e45471b97a2cfc771beb8abe84b5994fb",
+    "Spoken sha: 3585d265f8c9",
+    "Screen sha: 7cd75fa53645",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-anthropic_2026-12-30_fact_4/content/2026-12-30-anthropic",
+  "script_sha": "59b09d2583ef",
+  "script_blob": "ea8bf057242fa4a5847303384ebe6148755a5199",
+  "tools": {
+    "ai_tells": "content/2026-12-30-anthropic/audits/2026-12-30_ai_tells_fact_draft4_round2.txt",
+    "fact_diff": "content/2026-12-30-anthropic/audits/2026-12-30_fact_diff_fact_draft4_round2.txt",
+    "contract_script": "content/2026-12-30-anthropic/audits/2026-12-30_contract_check_fact_draft4_round2.txt",
+    "facts_check": "content/2026-12-30-anthropic/audits/2026-12-30_facts_check_fact_draft4_round2.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "30bb18cbd18a1e1fae4c40e1866f916e96249f45",
+  "precheck": "precheck script PASS at df133d01 (2026-12-30 05:08 ET)",
+  "tree": {
+    "content/2026-12-30-anthropic/audits/2026-12-30_ai_tells_cold_draft4_round4.txt": [
+      "??",
+      "5b0404aa2874f4c8"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-30_ai_tells_fact_draft4_round2.txt": [
+      "??",
+      "5b0404aa2874f4c8"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-30_contract_check_fact_draft4_round2.txt": [
+      "??",
+      "3a56789801623dfd"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-30_fact_diff_cold_draft4_round4.txt": [
+      "??",
+      "697a644303ee3de3"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-30_fact_diff_fact_draft4_round2.txt": [
+      "??",
+      "697a644303ee3de3"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-30_facts_check_fact_draft4_round2.txt": [
+      "??",
+      "a1ae7ea2d2db2b2c"
+    ],
+    "content/2026-12-30-anthropic/audits/_launch/2026-12-30_scorecard_draft4.json": [
+      "??",
+      "1ab243bdc9021209"
+    ],
+    "content/2026-12-30-anthropic/audits/_launch/old_script_e9f97064ad.md": [
+      "??",
+      "234881e3d5a4ec97"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p00_01.jpg": [
+      485156,
+      1798622306320328361
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p01_02.jpg": [
+      354713,
+      1798622929418411639
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p02_02.jpg": [
+      379851,
+      1798622929422990116
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p03_02.jpg": [
+      522790,
+      1798622306322337009
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p03_04.jpg": [
+      475573,
+      1798622306322594404
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p04_01.jpg": [
+      444398,
+      1798622306322138191
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_02.jpg": [
+      451101,
+      1798622929418558644
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_04.jpg": [
+      937057,
+      1798622929418720996
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p10_05.jpg": [
+      580251,
+      1798622929419099998
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p11_04.jpg": [
+      313822,
+      1798622306320833650
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p15_01.jpg": [
+      531538,
+      1798622306321459426
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p17_06.jpg": [
+      660114,
+      1798622306320539195
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_01.jpg": [
+      653195,
+      1798622306321694897
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_03.jpg": [
+      542283,
+      1798622929423727783
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p00_01.png": [
+      119048,
+      1798622306336008707
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p01_02.png": [
+      170837,
+      1798622929424113025
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p02_02.png": [
+      80387,
+      1798622929424581753
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p03_02.png": [
+      64658,
+      1798622306335866987
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p03_04.png": [
+      173222,
+      1798622306336772809
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p04_01.png": [
+      154128,
+      1798622306337108364
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_02.png": [
+      148174,
+      1798622929424496122
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_04.png": [
+      98247,
+      1798622929424207767
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p10_05.png": [
+      137882,
+      1798622929424646632
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p11_04.png": [
+      62436,
+      1798622306336449749
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p15_01.png": [
+      175776,
+      1798622306336084469
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p17_06.png": [
+      136983,
+      1798622306336966379
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_01.png": [
+      153386,
+      1798622306336618329
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_03.png": [
+      130854,
+      1798622929424276345
+    ]
+  },
+  "launched": "2026-12-30 05:09 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-30 05:13 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 1,
+  "report_sha256": "ef4119ebc91b95e640ae331e1df6bc96807df64259e95a8a1c70b73b81a26674"
+}
