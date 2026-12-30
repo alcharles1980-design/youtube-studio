@@ -13,3 +13,31 @@ jobs:
   est_usd: 0.1
   actual_usd: 0.0967
   note: 8 pictures, job 6b34cd7762d8b2d468cefae7, COMPLETED
+- id: anthropic-image-20261230T113138-55a45a
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.35
+  actual_usd: 0.4238
+  note: 68 pictures, job 6b34eb9cd7c8c7969f52d05d, COMPLETED
+- id: anthropic-image-20261230T113143-f262f8
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.35
+  actual_usd: 0.4146
+  note: 67 pictures, job 6b34eba062d8b2d468cf249e, COMPLETED
+- id: anthropic-image-20261230T113147-d758cc
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.35
+  actual_usd: 0.4125
+  note: 67 pictures, job 6b34eba462d8b2d468cf24a7, COMPLETED
+- id: anthropic-image-20261230T113151-d786fc
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.35
+  actual_usd: 0.4113
+  note: 67 pictures, job 6b34eba9d7c8c7969f52d072, COMPLETED
