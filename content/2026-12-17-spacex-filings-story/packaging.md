@@ -51,7 +51,7 @@ The three searches: 1. how does spacex make money 2. spacex ipo explained 3. sta
 
 ## 4. Description, tags, hashtags, chapters: metadata.json and UPLOAD.md
 - v7: chapters and captions from the v7 voice timings; checked on frames of the finished film (30 Dec 2026).
-- v7 description: Anthropic's prospectus and the Bloomberg report added to Sources, and the Claude disclosure above the chapters. To stay under 5,000 characters, some notes in brackets were cut from Sources, and two photo credits that repeat another entry. 30 Dec: EchoStar's 10-Q added; no source cut, only wording shortened.
+- v7 description: Anthropic's prospectus and the Bloomberg report added to Sources, and the Claude disclosure above the chapters. To stay under 5,000 characters, some notes in brackets were cut from Sources, and two photo credits that repeat another entry. 30 Dec: EchoStar's 10-Q added; no source cut, only wording shortened. Albert, 30 Dec 2026, 03:23 ET, asked "Is this line OK in the SpaceX description? 'This video is made with Claude, an AI made by Anthropic.'": "2. No need". The line and its companion about Anthropic were taken out; the lines saying the pictures and voice are AI-made, and the altered-content answer Yes, stay (platform rules). The freed space gave the main source names back their full form.
 
 ## 5. A/B test log (YouTube Studio > Content > the video > Title or Thumbnail > A/B Testing)
 | Started | Test (titles / thumbnails / pairs) | Options | Ended | Result (Winner / Performed Same / Inconclusive) | Watch-time shares |

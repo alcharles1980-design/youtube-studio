@@ -18,3 +18,6 @@ contract_check --stage upload: 10 FAIL (audits/2026-12-30_packager_contract_chec
 - SHOTS 5: the shot-plan part still blocks, while the shot-rotation part only advises since Albert's "4. Ok" (29 Dec); whether his yes covers this part: showrunner, or art-director fixes the labels.
 - SCENE-UNMEASURED 1 (SCENE-EVENTS): the check says only Albert may drop it; or the art-director adds the field.
 Still open: a new safety review, Albert's yes to the description.
+
+## Update, 30 Dec 2026 (Albert's answer on the Claude line)
+Albert, 30 Dec 2026, 03:23 ET, asked "Is this line OK in the SpaceX description? 'This video is made with Claude, an AI made by Anthropic.'": "2. No need". The line and its companion about Anthropic were taken out; the lines saying the pictures and voice are AI-made, and the altered-content answer Yes, stay (platform rules). It replaces point 1's disclosure and withdraws the suggestion in line 6. For the compliance review: the description now does not say that the tool behind the script is made by a company in the story.

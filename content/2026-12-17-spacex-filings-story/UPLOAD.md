@@ -10,8 +10,9 @@ Why: Yes: the film shows many realistic AI-made scenes of places and events (for
 Category: Education. Audience: not made for kids. Paid promotion: none.
 
 ## Before upload
-- Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE). Titles A and B and thumbnails A and B: approved by Albert on 29 Dec 2026 (19:03 and 19:11 ET, memory/DECISIONS.md). **The description still needs his yes**, including its new line "This video is made with Claude, an AI made by Anthropic". He has not yet watched v6 to the end.
+- Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE). Titles A and B and thumbnails A and B: approved by Albert on 29 Dec 2026 (19:03 and 19:11 ET, memory/DECISIONS.md). **The description still needs his yes**. He has not yet watched v6 to the end.
 - If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
+- Albert, 30 Dec 2026, 03:23 ET, asked "Is this line OK in the SpaceX description? 'This video is made with Claude, an AI made by Anthropic.'": "2. No need". The line and its companion about Anthropic were taken out; the lines saying the pictures and voice are AI-made, and the altered-content answer Yes, stay (platform rules).
 - Chapter times: all nine from the v7 voice timings, and looked at on the finished film (30 Dec 2026): 1.2 s after each time, the picture of that chapter is on screen, with its chapter title for the seven numbered chapters.
 - Dated facts read again on upload day against their sources: 75 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results) and 4 carry 2027-01-29 (the Anthropic agreement). After new results, "in 2026" in title A must be looked at again.
 - The Anthropic wording, in any reply or comment too: about $3.1 billion a month **once all the computing power is delivered**; either side may cancel **from early 2027 on 90 days' notice**; that the unnamed customer is Anthropic is **a Bloomberg report citing one unnamed person**, not a fact from a filing.
@@ -31,8 +32,6 @@ From three failed Falcon 1 launches to Starlink's profit and the June 2026 Space
 
 The founder's story, in his own dated words: a greenhouse for Mars, three failed rockets ("I will never give up and I mean never"), about $100 million of his own money by his own estimate, and a fourth launch whose failure, he said in 2014, "would have been absolutely game over". Then the turning points: the NASA contract of December 2008, the first landing in December 2015, Starlink, the share sale, and the Starship flight of December 2026 whose two halves were both caught at the launch tower.
 
-This video is made with Claude, an AI made by Anthropic. Anthropic buys computing power from SpaceX and is part of this story.
-
 Chapters
 0:00 Who pays for SpaceX?
 1:03 Elon Musk, NASA and four Falcon 1 launches
@@ -51,18 +50,18 @@ Sources
 - SpaceX current reports (Form 8-K), June to December 2026 (7 December: Tesla talks end)
 - Anthropic prospectus (Form 424B4), 18 November 2026, page 180: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
 - Bloomberg, 29 October 2026, a report citing one unnamed person (read via Investing.com): https://www.bloomberg.com/news/articles/2026-10-29/spacex-s-largest-revenue-source-is-a-finite-deal-with-anthropic
-- EchoStar quarterly report (10-Q), 3 November 2026
-- SEC filing list for SpaceX (private share-sale notices from 2002)
-- NASA, "Commercial Orbital Transportation Services" history (SP-2014-617)
-- US FAA launch reports, 2006 to 2008
-- US Congress, joint hearing, July 2003
-- US Senate Commerce Committee hearing, 5 May 2004 (S. Hrg. 108-1001), Elon Musk
+- EchoStar quarterly report (Form 10-Q), 3 November 2026
+- SEC EDGAR filing list for SpaceX (private share-sale notices from 2002)
+- NASA, "Commercial Orbital Transportation Services: A New Era in Spaceflight" (SP-2014-617)
+- US Federal Aviation Administration launch reports, 2006 to 2008
+- US Congress, joint House and Senate hearing, July 2003
+- US Senate Commerce Committee hearing, 5 May 2004 (S. Hrg. 108-1001), statement of Elon Musk
 - Elon Musk, statement after the first Falcon 1 launch, 25 March 2006 (Kimbal Musk's blog)
-- Elon Musk, note to SpaceX staff, 2 August 2008 (AMSAT-BB list)
+- Elon Musk, note to SpaceX staff, 2 August 2008 (forwarded to the AMSAT-BB mailing list)
 - CBS News: 60 Minutes, 30 March 2014, and Sunday Morning, 21 July 2019
 - GeekWire, Musk's Seattle talk, 16 January 2015
 - Spaceflight Now, 28 September 2008 and 22 December 2015
-- NASA Inspector General report IG-16-025, June 2016 (cargo flight lost in 2015)
+- NASA Office of Inspector General, report IG-16-025, June 2016 (cargo flight lost in 2015)
 - SpacePolicyOnline, 22 December 2026 (Starship Flight 16)
 - Office of the Texas Governor, August 2026 (Terafab chip project)
 - Louisiana Economic Development, August 2026 (planned spaceport)
