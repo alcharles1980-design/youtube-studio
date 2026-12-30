@@ -10,9 +10,10 @@ CHECKED = pathlib.Path(OLD) if OLD else SCENE
 def run(*a): return subprocess.run([sys.executable, *map(str, a)], capture_output=True, text=True)
 
 def made_up(d):
-    """a tiny video in a tiny repo: two paragraphs, the first is the hook"""
+    """a tiny video in a tiny repo: two paragraphs, the first is the hook. The folder starts as `engine.py start` makes it: a copy of content/_template"""
     from PIL import Image
-    d = pathlib.Path(d); (d / 'pipeline').symlink_to(ROOT / 'pipeline'); video = d / 'content/2099-01-01-tiny'; (video / 'voice').mkdir(parents=True)
+    d = pathlib.Path(d); (d / 'pipeline').symlink_to(ROOT / 'pipeline'); video = d / 'content/2099-01-01-tiny'
+    shutil.copytree(ROOT / 'content/_template', video, ignore=shutil.ignore_patterns('__pycache__')); (video / 'voice').mkdir(exist_ok=True)
     r = run(SCENE / 'new_video.py', video, '--hook-paragraphs', 1, '--prefix', 'tv', '--hook-title', 'A start')
     assert r.returncode == 0, r.stdout + r.stderr
     text = ['Apples cost money.', 'Pears cost more.']
@@ -28,7 +29,7 @@ def made_up(d):
         with wave.open(str(video / 'voice' / n), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(bytes(64000))
     r = run(SCENE / 'join_scenes.py', video); assert r.returncode == 0, r.stdout + r.stderr
     import random
-    (video / 'visuals/backgrounds').mkdir()
+    (video / 'visuals/backgrounds').mkdir(exist_ok=True)
     for i in range(2):
         rnd = random.Random(i)
         Image.frombytes('RGB', (32, 18), bytes(rnd.randrange(256) for _ in range(32 * 18 * 3))).resize((1920, 1080)).save(video / f'visuals/backgrounds/tv_p{i:02d}_01.jpg')
@@ -56,7 +57,7 @@ def test_tiny_video_builds_and_a_missing_setting_is_named():
         before = versions.screen_sha(video)
         (video / 'visuals/scene.yaml').write_text((video / 'visuals/scene.yaml').read_text() + '# a change\n')
         assert versions.screen_sha(video) != before
-        r = run(SCENE / 'push_voice.py', video); assert r.returncode != 0 and 'media.json is missing' in r.stderr, r.stderr
+        (video / 'media.json').unlink(); r = run(SCENE / 'push_voice.py', video); assert r.returncode != 0 and 'media.json is missing' in r.stderr, r.stderr
         (video / 'media.json').write_text(json.dumps(dict(repo_id='x/y', folder='videos/<name>/', files={})))
         r = run(SCENE / 'push_voice.py', video); assert r.returncode != 0 and 'set folder to' in r.stderr, r.stderr
         r = run(SCENE / 'new_video.py', video, '--hook-paragraphs', 1, '--prefix', 'tv', '--hook-title', 'again')
@@ -67,6 +68,15 @@ def test_tiny_video_builds_and_a_missing_setting_is_named():
         assert r.returncode != 0 and 'SCENE SETTINGS' in r.stderr and '"hook_title"' in r.stderr and '"colours.payers"' in r.stderr and 'Traceback' not in r.stderr, r.stderr
         settings.unlink(); r = run(SCENE / 'build_page.py', video, work)
         assert r.returncode != 0 and 'scene.yaml is missing' in r.stderr and 'new_video.py' in r.stderr, r.stderr
+
+def test_new_video_keeps_a_file_somebody_wrote():
+    """the template's own spec.py and hook_page.py are replaced; one that differs from the template is somebody's work: nothing is written"""
+    with tempfile.TemporaryDirectory() as d:
+        video = pathlib.Path(d) / 'v'; shutil.copytree(ROOT / 'content/_template/visuals', video / 'visuals')
+        (video / 'visuals/hook_page.py').write_text('# mine\n')
+        r = run(SCENE / 'new_video.py', video, '--hook-paragraphs', 1, '--prefix', 'tv', '--hook-title', 'A')
+        assert r.returncode != 0 and 'visuals/hook_page.py' in r.stderr and 'visuals/spec.py' not in r.stderr, r.stderr
+        assert not (video / 'visuals/scene.yaml').exists() and (video / 'visuals/hook_page.py').read_text() == '# mine\n'
 
 # The page's renderers are plain functions that return HTML: run them in node, the page's few browser objects stubbed.
 HARNESS = r'''
@@ -106,5 +116,5 @@ def test_the_three_renderer_faults():
     assert faults(CHECKED / 'page2.html') == [], faults(CHECKED / 'page2.html')
 
 if __name__ == '__main__':
-    test_tiny_video_builds_and_a_missing_setting_is_named(); test_the_three_renderer_faults()
+    test_tiny_video_builds_and_a_missing_setting_is_named(); test_new_video_keeps_a_file_somebody_wrote(); test_the_three_renderer_faults()
     print('test_scene_shared: OK')

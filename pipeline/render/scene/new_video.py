@@ -1,6 +1,7 @@
 """new_video.py: the empty, valid start of a scene film in a video folder: the settings file and the stubs. No code is copied: the stubs call pipeline/render/scene/.
 usage: python3 pipeline/render/scene/new_video.py content/<folder> --hook-paragraphs N --prefix ab --hook-title "..."
-Then: write visuals/parts/*.yaml, join_scenes.py, voice, build_page.py. Nothing that already exists is overwritten."""
+Then: write visuals/parts/*.yaml, join_scenes.py, voice, build_page.py. A file that is still content/_template's own copy (what
+`engine.py start` puts in the folder) is replaced; any other existing file stops the run with nothing written."""
 import argparse, json, pathlib, re, sys
 
 SETTINGS = '''# What differs from video to video in this scene film (pipeline/render/scene/scene_settings.py names every key).
@@ -58,7 +59,9 @@ def main(argv=None):
     if not re.fullmatch(r'[a-z][a-z0-9]*', a.prefix): sys.exit('NEW VIDEO: --prefix is small letters and digits, e.g. ab')
     files = {'visuals/scene.yaml': SETTINGS.format(prefix=a.prefix, title=json.dumps(a.hook_title)), 'visuals/spec.py': SPEC.format(hook=a.hook_paragraphs),
              'visuals/hook_page.py': HOOK_PAGE, 'visuals/v5/build_scenes.py': SHIM, 'visuals/v5/graphics.yaml': GRAPHICS}
-    there = [n for n in files if (video / n).exists()]
+    template = pathlib.Path(__file__).resolve().parents[3] / 'content/_template'
+    untouched = lambda n: (template / n).is_file() and (video / n).read_bytes() == (template / n).read_bytes()      # engine.py start copied it; nobody wrote it
+    there = [n for n in files if (video / n).exists() and not untouched(n)]
     if there: sys.exit(f'NEW VIDEO: nothing written, these are already there: {", ".join(there)}')
     (video / 'visuals/parts').mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
