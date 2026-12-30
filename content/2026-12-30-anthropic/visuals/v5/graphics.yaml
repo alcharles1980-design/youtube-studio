@@ -1,0 +1,7 @@
+# Panels and placements the builder adds on top of visuals/SCENES.yaml, keyed '<scene>.<picture index>' or by picture name. The charts and numbers
+# themselves are in SCENES.yaml (from visuals/parts/). Add a row only after looking at a still: layout: {<picture>: {text: top right}}.
+views: {}
+# a hand-written `terms` graphic needs the signs between its terms, keyed by the first term's figure
+ops:
+  "$18.8bn": ["", "&rarr;", "="]      # c1e.2: computers, of which serving customers, = at most 26% (our sum)
+  "$1.96bn": ["", "&rarr;"]           # chapter 5: seven founders together -> each

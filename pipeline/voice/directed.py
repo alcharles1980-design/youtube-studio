@@ -337,6 +337,8 @@ class Direction:
     def __init__(self, v, name='v5'):
         self.lines = load(v / 'lines.json'); self.st = settings(v, name)
         self.raw = self.st.get('chain', 'raw') == 'raw'; self.level = 0.0
+        from hookcount import hook_count
+        self.hook = hook_count(v.parent, rows=self.lines)      # the video's own hook (spec.py, the Hook rows), never the SpaceX film's 4
         D = load(v / f'{name}_direction.json')
         self.s = {}
         flat = {p['p']: p['sentences'] for p in D['paragraphs']}
@@ -645,12 +647,12 @@ def one_gain(raw, sr, wav, gain=None):
 
 def assemble_raw(a, v, D, J, chosen, out):
     import numpy as np, soundfile as sf
-    hook_n = sum(1 for r in D.lines if r['p'] < 4)
+    hook_n = sum(1 for r in D.lines if r['p'] < D.hook)
     W, cut_off = [], []
     both, sr, rows = join_raw(chosen, J, D, words=W, cut=cut_off)
     (out / 'scraps_cut.json').write_text(json.dumps([dict(passage=p, head_s=h, tail_s=t) for p, h, t in cut_off]))
     (out / 'narration_words.json').write_text(json.dumps({'note': 'video time (hook first); [word as heard, start s, end s, passage]', 'words': W}, ensure_ascii=False))
-    first_body = next(r for r in rows if r['p'] >= 4); cut = first_body['t0']
+    first_body = next(r for r in rows if r['p'] >= D.hook); cut = first_body['t0']
     g, over = one_gain(both, sr, out / 'narration.wav')
     one_gain(both[:int(cut * sr)], sr, out / 'hook.wav', g); one_gain(both[int(cut * sr):], sr, out / 'body.wav', g)
     hook = rows[:hook_n]; body = [dict(r, t0=round(r['t0'] - cut, 3)) for r in rows[hook_n:]]
@@ -678,7 +680,7 @@ def assemble(a):
         print(text); print(f"his sample to hear: {out / 'chapter.wav'}")
         if code: raise SystemExit(code)
         return
-    hook_n = sum(1 for r in D.lines if r['p'] < 4)
+    hook_n = sum(1 for r in D.lines if r['p'] < D.hook)
     if D.raw: hook, body = assemble_raw(a, v, D, J, chosen, out)
     else:
         sr, items = segments(chosen, J, D, a.version); shape(items, sr, D, a.version)
