@@ -2,6 +2,14 @@
 
 **First, the cloud (30 Dec 2026, P117):** the main chat runs `python3 pipeline/cloud_checks.py pictures content/<folder>` on the pushed commit; do not run the pack on this machine (a local run holds the heavy lock the film needs). This holds wherever this page names the pack.
 
+## Before the voice: the two early reads (scene films, 30 Dec 2026; advice, no check calls them)
+| Command | Then a fresh reader takes | What you get | Test |
+|---|---|---|---|
+| `card_sweep.py content/<folder> [--all]` | `early_card_read_prompt.md` | FAIL: months differing from the sentence, cut-off endings, a quote not in the ledger. WARN: text walls, "not given" claims, figures rounded two ways, ends on "of" or "to", months where "fiscal" is said | `tests/test_card_sweep.py` |
+| `early_look.py content/<folder> OUT` | `early_look_prompt.md` | every picture as one small still, built with a silent stand-in voice (about 75 s for 283 pictures; takes the heavy lock) | `tests/test_early_look.py` |
+
+**What the sweep is worth** (measured 30 Dec 2026). Anthropic before the repair: 2 FAIL (both real) and 19 WARN, of which 9 were real, 1 near and 9 false alarms; of the card read's 39 real faults it caught 3, of the early look's 22 it caught 5 (6 different faults; text walls only 5 of the 11 cards named). After the repair: 0 FAIL, 14 WARN. SpaceX v7, finished: 0 FAIL, 2 WARN. The "not given" list is mostly right cards (1 real of 7): it is a list to check, not a fault list. The quote rule has fired on no real plan yet. Two rules were tried and dropped as mostly false alarms: "first/only/all/never" on a card with no row (0 real; 30 hits on SpaceX) and "our sum" missing (2 real of 5).
+
 Only the tools changed or added in the tools round are described here; each file's docstring has the rest.
 Tests: `python3 tests/check_repo.py` runs all of them (golden cases in `evals/golden/`, `tests/test_*.py`).
 

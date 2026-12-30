@@ -139,11 +139,11 @@ def measure(video, page, out, source=None):
     """browser + drawing code -> OUT/legibility.json. source: the folder whose files the measurement stands for (default: video)."""
     try: from playwright.sync_api import sync_playwright
     except ImportError as e: raise RuntimeError(f'measuring the built page needs playwright: bash scripts/setup_render_env.sh ({e})')
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock; heavylock.acquire('legibility')      # Q12; re-entrant inside pictures_pack (review 9, R9-1)
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock, pagefonts; heavylock.acquire('legibility')      # Q12; re-entrant inside pictures_pack (review 9, R9-1)
     beats, paras = page_data(page); screens = []
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1920, 'height': 1080}); pg.goto(pathlib.Path(page).resolve().as_uri())
-        pg.evaluate('document.fonts.ready')
+        pagefonts.load(pg, page)
         for para, t, dur in sample_times(beats, paras):
             pg.evaluate(f'render({t})')
             pg.evaluate('Promise.all([...document.images].map(i => i.decode().catch(() => 0)))')      # a picture not yet decoded has no size, so runs differed

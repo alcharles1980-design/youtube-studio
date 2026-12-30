@@ -6,6 +6,7 @@ usage: python shoot.py PAGE.html OUT.mp4 [--part i n]      (film part i of n; ru
        python shoot.py PAGE.html OUT.mp4 --probe K           (every K-th frame at 320 px wide, for the pre-render hold map:
                                                             pipeline/qa/seam_stills.py; output plays at 30/K fps)"""
 import asyncio, subprocess, sys, os, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import pagefonts      # every declared font loaded before the first frame; the cloud bundle carries it
 FPS = 30
 X264_THREADS = 2      # PINNED (21 Dec 2026, with X264_PARTITIONS): the same frames came out differently on the 2-vCPU machine and in the cloud job (worst-frame SSIM 0.980-0.985). Two causes, both machine-dependent: ffmpeg's automatic thread count (3 here, 34 in the cloud; x264's output depends on it) and this sandbox's ffmpeg launcher changing the veryfast partitions. Both are now named in the command, so the encode is identical everywhere (cloud parity: every frame bit-identical). 2 is as fast as 3-4 on the 2-vCPU machine (the screenshots are the bottleneck). lookahead-threads is pinned too (x264 would derive it).
 BROWSER_PIN = ['--disable-lcd-text']      # with it the same page gave the same pixels on Intel and on AMD (22 Dec 2026: 9 cross-fade frames of SpaceX chunk 12 differed without it; 13 other raster and font flag sets did not help)
@@ -18,7 +19,7 @@ async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0, draft='')
     from playwright.async_api import async_playwright   # inside main (20 Dec 2026): the argument checks run without a browser library
     async with async_playwright() as p:
         b = await p.chromium.launch(args=BROWSER_PIN); pg = await b.new_page(viewport={'width': 1920, 'height': 1080}, device_scale_factor=(2 / 3 if draft == 'dsf' else 1))   # draft 'dsf': the page lays out at 1920x1080 and the screenshot is 1280x720
-        await pg.goto(pathlib.Path(page).resolve().as_uri()); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(1500)
+        await pg.goto(pathlib.Path(page).resolve().as_uri()); await pagefonts.load_async(pg, page); await pg.wait_for_timeout(1500)
         if stills:
             pathlib.Path(out).mkdir(parents=True, exist_ok=True)
             for t in sorted(stills):       # in time order: each chapter's pictures are loaded once and released when the next chapter starts (PILOT_LESSONS 206)

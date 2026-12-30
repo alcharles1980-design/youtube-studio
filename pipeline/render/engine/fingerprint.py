@@ -9,7 +9,7 @@ or shoot.py could change and nothing re-filmed. The key of a paragraph now cover
   - the BYTES of every picture file the page loads for paragraphs i-1 and i, read from the built page's own bg/ folder (the upscaled jpg and the
     _mid / _near depth layers; archive pictures too): `beat_images()` mirrors page_tmpl.html's own loading;
   - the FACE and LOGO data (they sit inside the data block that the template hash cuts out);
-  - noise.png, the bundled font files, shoot.py (encode settings, preload code) and the engine's render_env.json;
+  - noise.png, the bundled font files, shoot.py and pagefonts.py (encode settings, preload code, font loading) and the engine's render_env.json;
   - draft mode.
 A named picture that is not there raises FileNotFoundError: nothing hashes as 'missing'. The memo is keyed by (path, size, mtime_ns), never by path alone, and holds no file written in the last 2 s."""
 import hashlib, json, os, pathlib, re, sys, time
@@ -189,7 +189,7 @@ def globals_fingerprint(page):
     page = pathlib.Path(page); g = {}
     noise = page.parent / 'noise.png'; g['noise'] = file_hash(noise) if noise.exists() else ''
     fd = fonts_dir(page); g['fonts'] = sorted((f.name, file_hash(f)) for f in fd.glob('*') if f.is_file()) if fd.is_dir() else []
-    g['shoot'] = file_hash(HERE / 'shoot.py')
+    g['shoot'] = file_hash(HERE / 'shoot.py'); g['pagefonts'] = file_hash(HERE / 'pagefonts.py')
     # a file the page's own code or styles name (the data block left out): by content, not by name (P113)
     code = re.sub(r'const BEATS=.*?window\.TOTAL=[\d.]+;', '', page.read_text(), flags=re.S); bg = picture_dir(page)
     g['code_files'] = [(n, file_hash(bg / n) if (bg / n).is_file() else 'absent') for n in sorted(set(RAW_IMG.findall(code)))]
@@ -217,7 +217,7 @@ def work_inputs(work):
 
 def inputs_digest(work, draft='', py=None):
     """-> hex digest of work_inputs, shoot.py, render_env.json, the actual playwright / Chromium of the python that films (py), the ffmpeg version and draft mode."""
-    g = dict(inputs=work_inputs(work), shoot=file_hash(HERE / 'shoot.py'), env=file_hash(HERE / 'render_env.json') if (HERE / 'render_env.json').exists() else '',
+    g = dict(inputs=work_inputs(work), shoot=file_hash(HERE / 'shoot.py'), pagefonts=file_hash(HERE / 'pagefonts.py'), env=file_hash(HERE / 'render_env.json') if (HERE / 'render_env.json').exists() else '',
              render_env=env_actual(py), encoder=encoder_key(), draft=draft)
     return hashlib.sha256(json.dumps(g, sort_keys=True).encode()).hexdigest()
 
