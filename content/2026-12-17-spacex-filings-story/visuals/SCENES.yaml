@@ -1,6 +1,6 @@
 # SpaceX v5 SCENE plan (art-director, 28 Dec 2026 ET, Albert: relevance, text on screen, smooth documentary flow). Replaces the 2-second cut plan.
 # One scene per thought. headline = chip top left for the whole scene. Each picture has ONE text element, arriving on the spoken word; source_line bottom right.
-# Times are letter-share estimates: snap from_words and arrives_on to the voice timings. place/arrow_to_xy (x,y as fractions of the frame) are picked by eye from small stills: check on rendered stills.
+# t0, dur, seconds, at_about_s: from the v7 voice and the built page (29 Dec 2026); the build reads from_words, arrives_on and `on`, not these. place/arrow_to_xy (x,y as fractions of the frame) are picked by eye from small stills: check on rendered stills.
 # Archive pictures that are portrait-shaped need a two-up or a blurred side fill.
 # credit = small caption on every picture (photo and month, ILLUSTRATION or PAINTED PORTRAIT). Fact check applied (SCREEN_FACTS.md); this file is now edited directly, not regenerated.
 # REVISION 3. layout: photo | chart | timeline | map | sum | quote | split | document. Not photo = FULL-FRAME graphic from `graphic:` over this picture's file, blurred and darkened; it replaces any graphics.yaml entry and the small tag
@@ -14,28 +14,28 @@ scenes:
   headline: SpaceX spent $19.6bn on building
   spoken: In the three months to September 2026, SpaceX spent 19.6 billion dollars
   t0: 0.0
-  dur: 5.0
+  dur: 5.4
   source_line: SpaceX Q3 2026 results release, 20 Oct 2026.
   pictures:
   - file: visuals/archive/nasa_nhq20260829_admin_0003.jpg
     from_words: In the three
-    seconds: 2.6
+    seconds: 2.9
     text:
       type: date
       words: Three months to September 2026
       arrives_on: September 2026
-      at_about_s: 1.5
+      at_about_s: 1.3
       place: bottom right
     credit: 'Photo: NASA, August 2026'
     layout: photo
   - file: visuals/archive/nasa_ksc_2012_5656.jpg
     from_words: SpaceX spent 19.6
-    seconds: 2.4
+    seconds: 2.5
     text:
       type: figure
       words: $19.6 billion, July to September 2026
       arrives_on: 19.6 billion
-      at_about_s: 3.6
+      at_about_s: 3.8
       place: top right
     credit: 'Photo: NASA, October 2012'
     layout: photo
@@ -44,7 +44,7 @@ scenes:
   scene: p00.2
   headline: Data centres, rockets, satellites
   spoken: building data centres, rockets and satellites.
-  t0: 5.0
+  t0: 5.4
   dur: 3.3
   source_line: SpaceX Q3 2026 results release, 20 Oct 2026.
   pictures:
@@ -55,7 +55,7 @@ scenes:
       type: label
       words: Data centres
       arrives_on: data centres
-      at_about_s: 5.7
+      at_about_s: 6.5
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -67,8 +67,8 @@ scenes:
   scene: p00.3
   headline: More than its sales
   spoken: That was more than its 14.6 billion dollars of sales, so some of the money had to come from somewhere else.
-  t0: 8.3
-  dur: 7.1
+  t0: 8.7
+  dur: 7.0
   source_line: SpaceX Q3 2026 release; 10-Qs, Q2 and Q3 2026; our sums.
   pictures:
   - file: visuals/backgrounds/v5_p00_01.jpg
@@ -78,7 +78,7 @@ scenes:
       type: sum
       words: $19.6bn built, $14.6bn sales
       arrives_on: 14.6 billion
-      at_about_s: 9.8
+      at_about_s: 10.0
       place: lower band, full width
     credit: ILLUSTRATION
     layout: chart
@@ -99,12 +99,12 @@ scenes:
         colour: cyan
   - file: visuals/backgrounds/v5p_p00_02.jpg
     from_words: some of
-    seconds: 3.6
+    seconds: 3.4
     text:
       type: key phrase
       words: Some had to come from elsewhere
       arrives_on: somewhere else
-      at_about_s: 14.3
+      at_about_s: 14.0
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -124,18 +124,18 @@ scenes:
   scene: p01.1
   headline: A rocket fails in 2006
   spoken: Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.
-  t0: 15.4
-  dur: 6.7
+  t0: 15.7
+  dur: 6.9
   source_line: FAA, 2Q 2006 launch report.
   pictures:
   - file: visuals/backgrounds/v5q_p01_c01.jpg
     from_words: Back in March
-    seconds: 3.5
+    seconds: 4.4
     text:
       type: date
       words: March 2006, a Pacific atoll
       arrives_on: Pacific atoll
-      at_about_s: 17.0
+      at_about_s: 17.6
       place: bottom left
     credit: ILLUSTRATION
     layout: map
@@ -152,12 +152,12 @@ scenes:
       view: Pacific Ocean, then close on the atoll (a low ring of reef)
   - file: visuals/backgrounds/v5p_p01_21.jpg
     from_words: about 30 seconds
-    seconds: 3.2
+    seconds: 2.5
     text:
       type: figure
       words: Failed about 30 seconds after lift-off
       arrives_on: 30 seconds
-      at_about_s: 20.3
+      at_about_s: 20.6
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -166,18 +166,18 @@ scenes:
   scene: p02.1
   headline: We follow the money
   spoken: Its own filings, with records from NASA and from the FAA, the US launch regulator, let us follow the money.
-  t0: 22.1
-  dur: 7.1
+  t0: 22.6
+  dur: 7.5
   source_line: null
   pictures:
   - file: visuals/backgrounds/v6_p02_01.jpg
     from_words: Its own filings,
-    seconds: 2.0
+    seconds: 2.5
     text:
       type: label
       words: Its own filings
       arrives_on: filings
-      at_about_s: 22.6
+      at_about_s: 23.5
       place: top right
       arrow_to_xy:
       - 0.45
@@ -186,23 +186,23 @@ scenes:
     layout: photo
   - file: visuals/archive/nasa_jsc2002e23113.jpg
     from_words: and from the
-    seconds: 2.7
+    seconds: 2.5
     text:
       type: name
       words: Records from NASA and the FAA
       arrives_on: FAA
-      at_about_s: 25.7
+      at_about_s: 26.1
       place: bottom right
     credit: 'Photo: NASA, June 2002'
     layout: photo
   - file: visuals/backgrounds/v5t_p02.jpg
     from_words: regulator, let us
-    seconds: 2.4
+    seconds: 2.5
     text:
       type: key phrase
       words: Follow the money
       arrives_on: the money
-      at_about_s: 28.6
+      at_about_s: 29.4
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -211,18 +211,18 @@ scenes:
   scene: p03.1
   headline: Who has paid for SpaceX?
   spoken: So who has paid for SpaceX at each step since its first days, and what is it building with all that money?
-  t0: 29.2
-  dur: 7.0
+  t0: 30.1
+  dur: 7.5
   source_line: null
   pictures:
   - file: visuals/backgrounds/v5_p6a_street.jpg
     from_words: So who has
-    seconds: 4.1
+    seconds: 3.6
     text:
       type: key phrase
       words: At each step since its first days
       arrives_on: paid for SpaceX
-      at_about_s: 29.9
+      at_about_s: 31.0
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -250,12 +250,12 @@ scenes:
         state: empty
   - file: visuals/backgrounds/v5r_p03_03.jpg
     from_words: and what is
-    seconds: 3.0
+    seconds: 3.9
     text:
       type: key phrase
       words: What is it building?
       arrives_on: building
-      at_about_s: 34.2
+      at_about_s: 34.9
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -264,18 +264,18 @@ scenes:
   scene: p04.1
   headline: Three businesses today
   spoken: SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.
-  t0: 36.3
+  t0: 37.6
   dur: 8.6
   source_line: SpaceX 424B4, 11 Jun 2026; Q3 2026 release.
   pictures:
   - file: visuals/archive/nasa_ksc_20190302_ph_awg05_0009.jpg
     from_words: SpaceX today runs
-    seconds: 3.4
+    seconds: 3.5
     text:
       type: label
       words: 1. Rockets
       arrives_on: rockets
-      at_about_s: 39.1
+      at_about_s: 40.5
       place: bottom right
       arrow_to_xy:
       - 0.5
@@ -284,23 +284,23 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v6_p04_01.jpg
     from_words: the Starlink internet
-    seconds: 2.5
+    seconds: 2.6
     text:
       type: label
       words: 2. Starlink internet service
       arrives_on: Starlink
-      at_about_s: 39.9
+      at_about_s: 41.4
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p04_03.jpg
     from_words: newest of all,
-    seconds: 2.8
+    seconds: 2.5
     text:
       type: label
       words: 3. Artificial intelligence
       arrives_on: artificial intelligence
-      at_about_s: 43.1
+      at_about_s: 44.5
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
@@ -309,29 +309,29 @@ scenes:
   scene: p05.1
   headline: One dollar in eight
   spoken: Of the sales in those three months, the rockets brought in about one dollar in every eight.
-  t0: 44.9
-  dur: 6.2
+  t0: 46.2
+  dur: 6.4
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
   - file: visuals/archive/nasa_nhq202608300017.jpg
     from_words: Of the sales
-    seconds: 2.6
+    seconds: 2.5
     text:
       type: date
       words: Sales, three months to September 2026
       arrives_on: three months
-      at_about_s: 46.4
+      at_about_s: 47.6
       place: bottom left
     credit: 'Photo: NASA, August 2026'
     layout: photo
   - file: visuals/archive/nasa_ksc_20180206_ph_kls02_0042.jpg
     from_words: rockets brought in
-    seconds: 3.6
+    seconds: 3.9
     text:
       type: figure
       words: 'Rockets: about 1 dollar in 8'
       arrives_on: one dollar
-      at_about_s: 49.3
+      at_about_s: 49.6
       place: top right
     credit: 'Photo: NASA, February 2018'
     layout: photo
@@ -340,18 +340,18 @@ scenes:
   scene: p05.2
   headline: Starlink 36%, AI 52%
   spoken: Starlink brought in more than a third and the AI business about half.
-  t0: 51.1
-  dur: 4.7
+  t0: 52.6
+  dur: 6.0
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5r_p05_03.jpg
     from_words: 'more than a third'
-    seconds: 4.7
+    seconds: 6.0
     text:
       type: small chart
       words: 'AI: about half'
       arrives_on: about half
-      at_about_s: 55.1
+      at_about_s: 54.4
       place: bottom right
       share: 0.519
     credit: ILLUSTRATION
@@ -376,18 +376,18 @@ scenes:
   scene: p05.3
   headline: Which one pays?
   spoken: 'The newest of the three businesses was already the biggest seller, and that raises another question: which of the three pays for the others?'
-  t0: 55.9
-  dur: 9.7
+  t0: 58.6
+  dur: 4.7
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5p_p05_02.jpg
     from_words: and that raises
-    seconds: 9.7
+    seconds: 4.7
     text:
       type: key phrase
       words: Which of the three pays for the others?
       arrives_on: which of the three
-      at_about_s: 62.9
+      at_about_s: 60.9
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -396,41 +396,41 @@ scenes:
   scene: p06.1
   headline: A greenhouse on Mars
   spoken: SpaceX's story starts with a greenhouse that Elon Musk wanted to land on Mars. American rockets cost too much, he later said, and he went to Russia to try to buy old missiles.
-  t0: 65.5
-  dur: 13.5
+  t0: 63.3
+  dur: 11.7
   source_line: CBS Sunday Morning, interview with Elon Musk, 21 Jul 2019.
   pictures:
   - file: visuals/backgrounds/v6_p06_green.jpg
     from_words: SpaceX's story
-    seconds: 5.8
+    seconds: 5.9
     text:
       type: key phrase
       words: 'His first idea: a greenhouse on Mars'
       arrives_on: greenhouse
       place: bottom left
-      at_about_s: 65.9
+      at_about_s: 65.8
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p06_engine.jpg
     from_words: American rockets
-    seconds: 3.1
+    seconds: 3.0
     text:
       type: key phrase
       words: 'US rockets: too costly, he said'
       arrives_on: cost too much
       place: top right
-      at_about_s: 71.7
+      at_about_s: 70.4
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p06_missiles.jpg
     from_words: and he went
-    seconds: 4.6
+    seconds: 2.8
     text:
       type: label
       words: 'Russia: old missiles for sale?'
       arrives_on: old missiles
       place: bottom left
-      at_about_s: 74.8
+      at_about_s: 74.2
     credit: ILLUSTRATION
     layout: photo
   link_to_next: 'no rocket he could afford: found a company'
@@ -438,30 +438,30 @@ scenes:
   scene: p06.2
   headline: SpaceX is founded
   spoken: So on 14 March 2002, he founded his own rocket company, Space Exploration Technologies, or SpaceX.
-  t0: 79.0
-  dur: 6.8
+  t0: 75.0
+  dur: 8.2
   source_line: SpaceX 424B4 (11 Jun 2026); NASA SP-2014-617 (2014).
   pictures:
   - file: visuals/backgrounds/v6_p06_portrait.jpg
     from_words: So on 14
-    seconds: 4.2
+    seconds: 4.8
     text:
       type: date
       words: 14 March 2002
       arrives_on: 14 March 2002
       place: bottom left
-      at_about_s: 79.4
+      at_about_s: 75.9
     credit: PAINTED PORTRAIT
     layout: photo
   - file: visuals/backgrounds/v6_p06_01.jpg
     from_words: Space Exploration
-    seconds: 2.6
+    seconds: 3.4
     text:
       type: name
       words: Space Exploration Technologies
       arrives_on: Space Exploration
       place: bottom right
-      at_about_s: 83.6
+      at_about_s: 80.1
     credit: ILLUSTRATION
     layout: photo
   link_to_next: two years on, in the Senate
@@ -469,24 +469,24 @@ scenes:
   scene: p06.3
   headline: What some friends thought
   spoken: Two years later, he told the US Senate that some of his friends thought the real goal was to "turn a large fortune into a small one".
-  t0: 85.8
-  dur: 10.8
+  t0: 83.2
+  dur: 8.3
   source_line: US Senate Commerce Committee hearing, 5 May 2004 (S. Hrg. 108-1001).
   pictures:
   - file: visuals/backgrounds/v6_p06_senate.jpg
     from_words: Two years later
-    seconds: 3.1
+    seconds: 3.6
     text:
       type: date
       words: '2004: to a US Senate committee'
       arrives_on: US Senate
       place: bottom left
-      at_about_s: 86.2
+      at_about_s: 85.3
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p06_mics.jpg
     from_words: real goal
-    seconds: 7.7
+    seconds: 4.7
     text:
       type: quote
       words: '"turn a large fortune into a small one"'
@@ -496,7 +496,7 @@ scenes:
       when: 5 May 2004
       where: To a US Senate committee
       design: lower
-      at_about_s: 89.3
+      at_about_s: 88.1
     credit: ILLUSTRATION
     layout: photo
   link_to_next: the money at stake
@@ -504,18 +504,18 @@ scenes:
   scene: p07.1
   headline: Private money came first
   spoken: Before any NASA money, there was private money, some of it Musk's own.
-  t0: 96.6
-  dur: 4.6
+  t0: 91.5
+  dur: 4.0
   source_line: SEC EDGAR index (2002-2008); NASA SP-2014-617 (2014), chapter 5; US Congress hearing, 24 Jul 2003.
   pictures:
   - file: visuals/backgrounds/v5p_p07_20.jpg
     from_words: Before any NASA
-    seconds: 4.6
+    seconds: 4.0
     text:
       type: key phrase
       words: 'Private money, some of it Musk''s own'
       arrives_on: private money
-      at_about_s: 98.8
+      at_about_s: 93.0
       place: lower band, full width
     credit: ILLUSTRATION
     layout: sum
@@ -550,29 +550,29 @@ scenes:
   scene: p07.2
   headline: Told to the markets regulator
   spoken: In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public.
-  t0: 101.2
-  dur: 9.4
+  t0: 95.5
+  dur: 9.2
   source_line: SEC EDGAR, SpaceX filing index (Regulation D notices, 2002-2008); NASA SP-2014-617 (2014).
   pictures:
   - file: visuals/backgrounds/v5_p02_03.jpg
     from_words: In August 2002,
-    seconds: 4.2
+    seconds: 4.8
     text:
       type: date
       words: 'August 2002: told the SEC'
       arrives_on: SEC
-      at_about_s: 103.3
+      at_about_s: 98.2
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5w_p07b.jpg
     from_words: that it was
-    seconds: 5.3
+    seconds: 4.4
     text:
       type: label
       words: Investors, not the public
       arrives_on: investors
-      at_about_s: 108.2
+      at_about_s: 102.8
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -584,30 +584,30 @@ scenes:
   scene: p08.1
   headline: Falcon 1 fails
   spoken: Its first rocket was Falcon 1, the one that failed in March 2006. The FAA thought a fuel leak had caused it.
-  t0: 110.6
-  dur: 9.3
+  t0: 104.7
+  dur: 8.1
   source_line: FAA, 2Q 2006 launch report.
   pictures:
   - file: visuals/backgrounds/v6_p08_fail.jpg
     from_words: Its first rocket
-    seconds: 5.4
+    seconds: 5.2
     text:
       type: date
       words: 'March 2006: first flight failed'
       arrives_on: that failed
       place: bottom left
-      at_about_s: 111.0
+      at_about_s: 107.6
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p08_fuel.jpg
     from_words: The FAA
-    seconds: 3.9
+    seconds: 2.9
     text:
       type: label
       words: 'FAA thought: a fuel leak'
       arrives_on: fuel leak
       place: top right
-      at_about_s: 116.4
+      at_about_s: 111.2
     credit: ILLUSTRATION
     layout: photo
   link_to_next: what he said the next morning
@@ -615,24 +615,24 @@ scenes:
   scene: p08.2
   headline: The morning after
   spoken: The morning after, Musk's statement said that "come hell or high water, we are going to make this work".
-  t0: 119.9
-  dur: 7.7
+  t0: 112.8
+  dur: 7.2
   source_line: Elon Musk, statement on the first Falcon 1 launch, 25 Mar 2006.
   pictures:
   - file: visuals/backgrounds/v5_p01_04.jpg
     from_words: The morning after
-    seconds: 2.7
+    seconds: 2.6
     text:
       type: key phrase
       words: The morning after
       arrives_on: morning after
       place: bottom left
-      at_about_s: 120.3
+      at_about_s: 113.2
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p08_dawn.jpg
     from_words: come hell
-    seconds: 5.0
+    seconds: 4.6
     text:
       type: quote
       words: '"come hell or high water, we are going to make this work"'
@@ -642,7 +642,7 @@ scenes:
       when: 25 March 2006
       where: His statement after the failure
       design: side
-      at_about_s: 123.0
+      at_about_s: 115.8
     credit: ILLUSTRATION
     layout: photo
   link_to_next: after the failure, NASA signs
@@ -650,18 +650,18 @@ scenes:
   scene: p09.1
   headline: NASA signs with SpaceX
   spoken: Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars.
-  t0: 127.6
-  dur: 6.4
+  t0: 120.0
+  dur: 8.0
   source_line: NASA SP-2014-617 (2014), chapters 3 and 5.
   pictures:
   - file: visuals/backgrounds/v5q_p09_c01.jpg
     from_words: Later that year,
-    seconds: 3.7
+    seconds: 4.4
     text:
       type: date
       words: '18 August 2006: NASA agreement'
       arrives_on: NASA signed
-      at_about_s: 129.6
+      at_about_s: 122.1
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -693,12 +693,12 @@ scenes:
         state: empty
   - file: visuals/archive/nasa_iss052e000436.jpg
     from_words: 'worth 278'
-    seconds: 2.7
+    seconds: 3.6
     text:
       type: figure
       words: $278 million
       arrives_on: 278 million
-      at_about_s: 132.6
+      at_about_s: 124.2
       place: bottom left
     credit: 'Photo: NASA, June 2017'
     layout: photo
@@ -707,29 +707,29 @@ scenes:
   scene: p09.2
   headline: To build a cargo carrier
   spoken: This was meant to help SpaceX develop a commercial way of carrying cargo into orbit.
-  t0: 134.1
-  dur: 5.8
+  t0: 128.0
+  dur: 5.3
   source_line: NASA SP-2014-617 (2014), chapters 3 and 5.
   pictures:
   - file: visuals/archive/nasa_iss061e093054.jpg
     from_words: This was meant
-    seconds: 3.6
+    seconds: 2.6
     text:
       type: label
       words: A commercial way to carry cargo
       arrives_on: commercial
-      at_about_s: 136.8
+      at_about_s: 130.1
       place: right third
     credit: 'Photo: NASA, December 2019'
     layout: photo
   - file: visuals/archive/nasa_iss067e266393.jpg
     from_words: way of carrying
-    seconds: 2.3
+    seconds: 2.7
     text:
       type: key phrase
       words: Cargo into orbit
       arrives_on: cargo into orbit
-      at_about_s: 138.7
+      at_about_s: 131.7
       place: bottom left
     credit: 'Photo: NASA, August 2022'
     layout: photo
@@ -738,8 +738,8 @@ scenes:
   scene: p09.3
   headline: NASA money, next rockets
   spoken: From then on, NASA's money would help pay for SpaceX's next rockets.
-  t0: 139.9
-  dur: 4.5
+  t0: 133.3
+  dur: 5.1
   source_line: NASA SP-2014-617 (2014), chapters 3 and 5.
   pictures:
   - file: visuals/archive/nasa_ksc_2010_5801.jpg
@@ -749,18 +749,18 @@ scenes:
       type: key phrase
       words: NASA's money would help pay
       arrives_on: NASA's money
-      at_about_s: 140.8
+      at_about_s: 134.8
       place: lower band, full width
     credit: 'Photo: NASA, December 2010'
     layout: photo
   - file: visuals/archive/nasa_ksc_2012_5661.jpg
     from_words: pay for SpaceX's
-    seconds: 2.0
+    seconds: 2.6
     text:
       type: label
       words: SpaceX's next rockets
       arrives_on: next rockets
-      at_about_s: 143.5
+      at_about_s: 137.0
       place: left third
     credit: 'Photo: NASA, October 2012'
     layout: photo
@@ -769,18 +769,18 @@ scenes:
   scene: p10.1
   headline: Paid per milestone
   spoken: NASA paid as each agreed milestone was completed, and some of them were proof that SpaceX could raise its own part of the cost.
-  t0: 144.4
-  dur: 8.6
+  t0: 138.4
+  dur: 7.3
   source_line: NASA SP-2014-617 (2014), chapter 5.
   pictures:
   - file: visuals/backgrounds/v5_p10_02.jpg
     from_words: NASA paid as
-    seconds: 3.5
+    seconds: 2.8
     text:
       type: label
       words: Paid per agreed milestone
       arrives_on: milestone
-      at_about_s: 146.1
+      at_about_s: 140.4
       place: bottom right
       arrow_to_xy:
       - 0.3
@@ -789,12 +789,12 @@ scenes:
     layout: photo
   - file: visuals/archive/nasa_ksc_2012_5654.jpg
     from_words: and some of
-    seconds: 5.2
+    seconds: 4.5
     text:
       type: key phrase
       words: Some proved it could raise money
       arrives_on: own part
-      at_about_s: 151.7
+      at_about_s: 144.6
       place: top right
     credit: 'Photo: NASA, October 2012'
     layout: photo
@@ -803,8 +803,8 @@ scenes:
   scene: p11.1
   headline: 'Development: SpaceX paid over half'
   spoken: NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much.
-  t0: 153.1
-  dur: 9.2
+  t0: 145.7
+  dur: 9.3
   source_line: NASA SP-2014-617 (2014), chapters 5 and 6; our sum.
   pictures:
   - file: visuals/backgrounds/v5p_p11_02.jpg
@@ -814,18 +814,18 @@ scenes:
       type: key phrase
       words: NASA later added more
       arrives_on: NASA later
-      at_about_s: 153.1
+      at_about_s: 146.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p11_01.jpg
     from_words: in the end
-    seconds: 6.7
+    seconds: 6.8
     text:
       type: key phrase
       words: Why raising money mattered so much
       arrives_on: mattered
-      at_about_s: 157.2
+      at_about_s: 153.8
       place: bottom right
     credit: ILLUSTRATION
     layout: chart
@@ -849,18 +849,18 @@ scenes:
   scene: p12.1
   headline: Raising it was hard
   spoken: Raising it was hard. Gwynne Shotwell, SpaceX's president,
-  t0: 162.3
-  dur: 3.9
+  t0: 155.0
+  dur: 4.7
   source_line: NASA SP-2014-617 (2014), chapter 5, interview of 15 Jan 2013.
   pictures:
   - file: visuals/backgrounds/v5_shotwell_r5.jpg
     from_words: Raising it was
-    seconds: 3.9
+    seconds: 4.7
     text:
       type: name
       words: Gwynne Shotwell, SpaceX's president
       arrives_on: president
-      at_about_s: 165.4
+      at_about_s: 159.0
       place: bottom right
     credit: PAINTED PORTRAIT
     layout: photo
@@ -869,18 +869,18 @@ scenes:
   scene: p12.2
   headline: Finding investors and customers
   spoken: later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves.
-  t0: 166.2
-  dur: 11.4
+  t0: 159.7
+  dur: 8.6
   source_line: NASA SP-2014-617 (2014), chapter 5, interview of 15 Jan 2013.
   pictures:
   - file: visuals/backgrounds/v5p_p12_02.jpg
     from_words: later told a
-    seconds: 5.5
+    seconds: 3.5
     text:
       type: label
       words: Finding investors
       arrives_on: investors
-      at_about_s: 170.9
+      at_about_s: 163.2
       place: bottom right
       arrow_to_xy:
       - 0.45
@@ -889,12 +889,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5p_p12_03.jpg
     from_words: and persuading customers
-    seconds: 3.0
+    seconds: 2.5
     text:
       type: label
       words: Persuading customers to buy launches
       arrives_on: launches
-      at_about_s: 174.0
+      at_about_s: 165.5
       place: top right
       arrow_to_xy:
       - 0.5
@@ -903,12 +903,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5r_p12_05.jpg
     from_words: before the rockets
-    seconds: 3.0
+    seconds: 2.6
     text:
       type: key phrase
       words: Before the rockets had proved themselves
       arrives_on: proved themselves
-      at_about_s: 176.3
+      at_about_s: 167.0
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -917,29 +917,29 @@ scenes:
   scene: p12.3
   headline: In her words
   spoken: In her words, "I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it".
-  t0: 177.6
-  dur: 8.6
+  t0: 168.3
+  dur: 7.6
   source_line: NASA SP-2014-617 (2014), chapter 5, interview of 15 Jan 2013.
   pictures:
   - file: visuals/backgrounds/v5_p16_01.jpg
     from_words: In her words,
-    seconds: 5.3
+    seconds: 4.7
     text:
       type: quote
       words: '"keeping people paid"'
       arrives_on: keeping people paid
-      at_about_s: 181.4
+      at_about_s: 172.5
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p12_02.jpg
     from_words: while we were
-    seconds: 3.4
+    seconds: 2.9
     text:
       type: quote
       words: '"struggling and getting through it"'
       arrives_on: struggling
-      at_about_s: 183.8
+      at_about_s: 173.8
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -948,41 +948,41 @@ scenes:
   scene: p13.1
   headline: Two more tries fail
   spoken: Meanwhile the rockets kept failing. A second try, in March 2007, climbed to about 300 kilometres but still missed orbit. A third, in August 2008, failed too.
-  t0: 186.3
-  dur: 11.9
+  t0: 175.9
+  dur: 11.2
   source_line: FAA reports, 2006, 2007 and 2008.
   pictures:
   - file: visuals/backgrounds/v6_p13_storm.jpg
     from_words: Meanwhile
-    seconds: 2.6
+    seconds: 2.5
     text:
       type: key phrase
       words: The rockets kept failing
       arrives_on: kept failing
       place: bottom right
-      at_about_s: 186.7
+      at_about_s: 177.2
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p13_alt.jpg
     from_words: A second try
-    seconds: 5.0
+    seconds: 4.8
     text:
       type: figure
       words: 'March 2007: about 300 kilometres'
       arrives_on: March 2007
       place: bottom left
-      at_about_s: 189.3
+      at_about_s: 179.5
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p13_01.jpg
     from_words: missed orbit
-    seconds: 4.3
+    seconds: 3.9
     text:
       type: date
       words: 'August 2008: third try failed'
       arrives_on: A third
       place: top right
-      at_about_s: 194.3
+      at_about_s: 184.7
     credit: ILLUSTRATION
     layout: photo
   link_to_next: his note to the staff that day
@@ -990,24 +990,24 @@ scenes:
   scene: p13.2
   headline: His note to the staff
   spoken: Musk wrote to his staff that same day, "For my part, I will never give up and I mean never".
-  t0: 198.2
-  dur: 8.1
+  t0: 187.1
+  dur: 7.2
   source_line: Elon Musk, note to SpaceX staff, 2 Aug 2008 (AMSAT-BB list).
   pictures:
   - file: visuals/backgrounds/v6_p13_shop.jpg
     from_words: Musk wrote
-    seconds: 3.1
+    seconds: 2.6
     text:
       type: key phrase
       words: That same day, to his staff
       arrives_on: same day
       place: bottom left
-      at_about_s: 198.6
+      at_about_s: 189.4
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p13_desk.jpg
     from_words: For my part
-    seconds: 5.0
+    seconds: 4.6
     text:
       type: quote
       words: '"For my part, I will never give up and I mean never"'
@@ -1017,7 +1017,7 @@ scenes:
       when: 2 August 2008
       where: To SpaceX staff
       design: note
-      at_about_s: 201.7
+      at_about_s: 190.0
     credit: ILLUSTRATION
     layout: photo
   link_to_next: 'up again: the fourth rocket'
@@ -1026,46 +1026,46 @@ scenes:
   headline: The fourth try
   spoken: Then came the fourth try. By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1. Another failure, he told the American network CBS in 2014, "would have been absolutely
     game over".
-  t0: 206.3
-  dur: 16.0
+  t0: 194.3
+  dur: 14.5
   source_line: Spaceflight Now (28 Sep 2008); CBS 60 Minutes (30 Mar 2014).
   pictures:
   - file: visuals/backgrounds/v6_p14_pad.jpg
     from_words: Then came
-    seconds: 2.6
+    seconds: 2.9
     text:
       type: key phrase
       words: The fourth try
       arrives_on: fourth try
       place: top right
-      at_about_s: 206.7
+      at_about_s: 194.8
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p14_portrait.jpg
     from_words: 'Musk had put'
-    seconds: 6.9
+    seconds: 3.9
     text:
       type: figure
       words: 'His own money: about $100 million'
       arrives_on: 100 million
       place: bottom left
-      at_about_s: 209.3
+      at_about_s: 198.2
     credit: PAINTED PORTRAIT
     layout: photo
   - file: visuals/backgrounds/v6_p14_room.jpg
     from_words: Another failure
-    seconds: 3.8
+    seconds: 2.5
     text:
       type: key phrase
       words: What if the fourth failed?
       arrives_on: Another failure
       place: bottom left
-      at_about_s: 216.2
+      at_about_s: 201.6
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p14_mount.jpg
     from_words: CBS in
-    seconds: 2.7
+    seconds: 5.2
     text:
       type: quote
       words: '"would have been absolutely game over"'
@@ -1075,7 +1075,7 @@ scenes:
       when: 30 March 2014
       where: Looking back, on CBS 60 Minutes
       design: big
-      at_about_s: 220.0
+      at_about_s: 205.5
     credit: ILLUSTRATION
     layout: photo
   link_to_next: it works
@@ -1083,30 +1083,30 @@ scenes:
   scene: p14.2
   headline: Falcon 1 reaches orbit
   spoken: This time, it worked. Musk said he felt much more relief than joy when, on 28 September 2008, Falcon 1 reached orbit.
-  t0: 222.3
-  dur: 9.9
+  t0: 208.8
+  dur: 8.4
   source_line: NASA SP-2014-617 (2014); Spaceflight Now (28 Sep 2008).
   pictures:
   - file: visuals/backgrounds/v6_p14_lift.jpg
     from_words: it worked
-    seconds: 6.4
+    seconds: 4.0
     text:
       type: key phrase
       words: This time, it worked
       arrives_on: it worked
       place: bottom left
-      at_about_s: 222.7
+      at_about_s: 208.9
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p14_orbit.jpg
     from_words: on 28 September
-    seconds: 3.5
+    seconds: 4.4
     text:
       type: date
       words: '28 Sept 2008: in orbit'
       arrives_on: 28 September 2008
       place: bottom right
-      at_about_s: 229.1
+      at_about_s: 213.1
     credit: ILLUSTRATION
     layout: photo
   link_to_next: orbit to the regulator's verdict
@@ -1114,29 +1114,29 @@ scenes:
   scene: p15.1
   headline: A first, says FAA
   spoken: According to the FAA, it was the first successful orbital flight of a privately developed and operated liquid-fuelled rocket.
-  t0: 232.2
-  dur: 8.8
+  t0: 217.2
+  dur: 8.9
   source_line: FAA 2008 Year in Review.
   pictures:
   - file: visuals/archive/nasa_iss028e007274.jpg
     from_words: According to the
-    seconds: 4.5
+    seconds: 4.2
     text:
       type: key phrase
       words: First of its kind, says the FAA
       arrives_on: first successful orbital flight
-      at_about_s: 234.4
+      at_about_s: 219.8
       place: bottom left
     credit: 'Photo: NASA, June 2011'
     layout: photo
   - file: visuals/backgrounds/v5p_p15_20.jpg
     from_words: of a privately
-    seconds: 4.3
+    seconds: 4.7
     text:
       type: label
       words: First privately developed and operated liquid-fuelled rocket to orbit
       arrives_on: liquid-fuelled
-      at_about_s: 239.4
+      at_about_s: 223.8
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
@@ -1145,29 +1145,29 @@ scenes:
   scene: p16.1
   headline: Orbit does not pay wages
   spoken: Reaching orbit once doesn't pay anyone's wages, though. Regular work does, and only a few months later, NASA offered some.
-  t0: 241.1
-  dur: 8.1
+  t0: 226.1
+  dur: 7.6
   source_line: NASA SP-2014-617 (2014), chapter 6.
   pictures:
   - file: visuals/archive/nasa_ksc_20190309_ph_ilw01_0179.jpg
     from_words: Reaching orbit once
-    seconds: 5.0
+    seconds: 4.7
     text:
       type: key phrase
       words: Regular work pays wages
       arrives_on: Regular work
-      at_about_s: 244.8
+      at_about_s: 229.9
       place: top right
     credit: 'Photo: NASA, March 2019'
     layout: photo
   - file: visuals/archive/nasa_ksc_2009_5726.jpg
     from_words: and only a
-    seconds: 3.1
+    seconds: 2.9
     text:
       type: key phrase
       words: 'A few months later: NASA'
       arrives_on: NASA offered
-      at_about_s: 247.9
+      at_about_s: 232.7
       place: bottom right
     credit: 'Photo: NASA, October 2009'
     layout: photo
@@ -1176,18 +1176,18 @@ scenes:
   scene: p17.1
   headline: A $1.6bn contract
   spoken: On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.
-  t0: 249.2
-  dur: 10.5
+  t0: 233.7
+  dur: 14.6
   source_line: NASA SP-2014-617 (2014), chapter 6.
   pictures:
   - file: visuals/backgrounds/v5p_p06_01.jpg
     from_words: On 23 December
-    seconds: 3.5
+    seconds: 5.1
     text:
       type: date
       words: 23 December 2008
       arrives_on: NASA gave
-      at_about_s: 249.6
+      at_about_s: 237.1
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -1206,23 +1206,23 @@ scenes:
         colour: yellow
   - file: visuals/archive/nasa_iss047e050792.jpg
     from_words: worth 1.6 billion
-    seconds: 3.1
+    seconds: 3.8
     text:
       type: figure
       words: $1.6 billion, 12 cargo flights
       arrives_on: 1.6 billion
-      at_about_s: 253.1
+      at_about_s: 239.3
       place: bottom left
     credit: 'Photo: NASA, April 2016'
     layout: photo
   - file: visuals/archive/nasa_iss059e051334.jpg
     from_words: to the space
-    seconds: 3.9
+    seconds: 5.7
     text:
       type: label
       words: Dragon capsule
       arrives_on: Dragon
-      at_about_s: 256.2
+      at_about_s: 244.3
       place: bottom right
       arrow_to_xy:
       - 0.5
@@ -1234,13 +1234,13 @@ scenes:
   scene: p17.2
   headline: The call from NASA
   spoken: Musk later told CBS that when NASA called with the news, he "couldn't even hold the phone". He just blurted out, "I love you guys".
-  t0: 259.7
-  dur: 10.4
+  t0: 248.3
+  dur: 7.1
   source_line: CBS 60 Minutes, 30 Mar 2014.
   pictures:
   - file: visuals/backgrounds/v6_p17_desk.jpg
     from_words: when NASA called
-    seconds: 6.9
+    seconds: 4.6
     text:
       type: quote
       words: '"couldn''t even hold the phone"'
@@ -1250,12 +1250,12 @@ scenes:
       when: CBS, 2014
       where: On the call, Christmas week 2008
       design: side
-      at_about_s: 260.1
+      at_about_s: 250.3
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p17_office.jpg
     from_words: '"I love you'
-    seconds: 3.5
+    seconds: 2.5
     text:
       type: quote
       words: '"I love you guys"'
@@ -1265,7 +1265,7 @@ scenes:
       when: CBS, 2014
       where: What he told NASA, he recalled
       design: big
-      at_about_s: 267.0
+      at_about_s: 252.9
     credit: ILLUSTRATION
     layout: photo
   link_to_next: capsule to deliveries
@@ -1273,40 +1273,40 @@ scenes:
   scene: p18.1
   headline: Paid per delivery
   spoken: Unlike the milestone payments, this new money was for deliveries, so it depended on flying again and again. As long as the rockets worked, that meant steady income.
-  t0: 270.1
-  dur: 11.2
+  t0: 255.4
+  dur: 9.0
   source_line: NASA SP-2014-617 (2014), chapters 5 and 6.
   pictures:
   - file: visuals/archive/nasa_iss068e025336.jpg
     from_words: 'milestone payments,'
-    seconds: 4.6
+    seconds: 3.0
     text:
       type: key phrase
       words: '2008: paid per delivery'
       arrives_on: deliveries
-      at_about_s: 273.9
+      at_about_s: 257.6
       place: bottom left
     credit: 'Photo: NASA, November 2022'
     layout: photo
   - file: visuals/archive/nasa_ksc_20180402_ph_awg07_0013.jpg
     from_words: so it depended
-    seconds: 2.8
+    seconds: 2.9
     text:
       type: key phrase
       words: Flying again and again
       arrives_on: again and again
-      at_about_s: 276.4
+      at_about_s: 260.1
       place: top right
     credit: 'Photo: NASA, April 2018'
     layout: photo
   - file: visuals/archive/nasa_iss056e075963.jpg
     from_words: As long as
-    seconds: 3.8
+    seconds: 3.1
     text:
       type: key phrase
       words: Steady income, if the rockets worked
       arrives_on: steady income
-      at_about_s: 280.3
+      at_about_s: 263.5
       place: bottom right
     credit: 'Photo: NASA, July 2018'
     layout: photo
@@ -1315,18 +1315,18 @@ scenes:
   scene: p19.1
   headline: Falcon 9 and Dragon
   spoken: The milestone money helped pay for the Falcon 9 rocket and the Dragon capsule, and within a few years both were flying.
-  t0: 281.3
-  dur: 8.1
+  t0: 264.4
+  dur: 7.6
   source_line: NASA SP-2014-617 (2014); SpaceX 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/archive/nasa_ksc_2012_5665.jpg
     from_words: The milestone money
-    seconds: 3.8
+    seconds: 3.5
     text:
       type: label
       words: Falcon 9 rocket
       arrives_on: Falcon 9
-      at_about_s: 284.0
+      at_about_s: 267.0
       place: right third
       arrow_to_xy:
       - 0.5
@@ -1353,12 +1353,12 @@ scenes:
       view: Pacific to Florida
   - file: visuals/archive/nasa_ksc_2012_5657.jpg
     from_words: and the Dragon
-    seconds: 4.3
+    seconds: 4.1
     text:
       type: label
       words: Dragon capsule
       arrives_on: Dragon capsule
-      at_about_s: 285.6
+      at_about_s: 268.6
       place: bottom left
       arrow_to_xy:
       - 0.3
@@ -1370,18 +1370,18 @@ scenes:
   scene: p19.2
   headline: Cargo there and back
   spoken: Dragon, by SpaceX's count, was the first commercial spacecraft to deliver cargo to the space station and bring cargo back.
-  t0: 289.4
-  dur: 8.4
+  t0: 272.0
+  dur: 7.7
   source_line: NASA SP-2014-617 (2014); SpaceX 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/archive/nasa_iss059e043274.jpg
     from_words: Dragon, by SpaceX's
-    seconds: 3.5
+    seconds: 2.6
     text:
       type: key phrase
       words: 'SpaceX: first commercial cargo there and back'
       arrives_on: first commercial spacecraft
-      at_about_s: 291.7
+      at_about_s: 274.5
       place: top right
     credit: 'Photo: NASA, May 2019'
     layout: photo
@@ -1392,18 +1392,18 @@ scenes:
       type: label
       words: To the space station
       arrives_on: space station
-      at_about_s: 295.4
+      at_about_s: 277.1
       place: bottom right
     credit: 'Photo: NASA, May 2019'
     layout: photo
   - file: visuals/archive/nasa_ksc_20210502_ph_jbp01_0001.jpg
     from_words: space station and
-    seconds: 2.5
+    seconds: 2.6
     text:
       type: label
       words: And back to Earth
       arrives_on: cargo back
-      at_about_s: 297.1
+      at_about_s: 278.5
       place: bottom left
       arrow_to_xy:
       - 0.7
@@ -1415,19 +1415,19 @@ scenes:
   scene: p20.0
   headline: Six months earlier, a loss
   spoken: In December 2015, six months after losing a cargo flight for NASA,
-  t0: 297.8
-  dur: 4.6
+  t0: 279.7
+  dur: 4.7
   source_line: NASA OIG IG-16-025.
   pictures:
   - file: visuals/backgrounds/v6_p20_breakup.jpg
     from_words: In December
-    seconds: 4.6
+    seconds: 4.7
     text:
       type: date
       words: 'June 2015: a NASA cargo flight lost'
       arrives_on: six months
       place: bottom left
-      at_about_s: 298.2
+      at_about_s: 281.8
     credit: ILLUSTRATION
     layout: photo
   link_to_next: what came next
@@ -1435,29 +1435,29 @@ scenes:
   scene: p20.1
   headline: Landed, Dec 2015
   spoken: SpaceX did something it says many had deemed impossible. It launched a rocket to space and landed its first stage back on Earth.
-  t0: 302.4
-  dur: 10.0
+  t0: 284.4
+  dur: 7.6
   source_line: SpaceX 424B4 (11 Jun 2026), Prospectus Summary; NASA OIG IG-16-025.
   pictures:
   - file: visuals/archive/nasa_ksc_2012_2943.jpg
     from_words: SpaceX did
-    seconds: 5.5
+    seconds: 3.9
     text:
       type: quote
       words: 'SpaceX: "many deemed impossible"'
       arrives_on: deemed impossible
-      at_about_s: 302.8
+      at_about_s: 286.6
       place: bottom left
     credit: 'Photo: NASA, a Falcon 9 launch in May 2012'
     layout: photo
   - file: visuals/archive/nasa_ksc_20240928_ph_kls03_0159.jpg
     from_words: and landed its
-    seconds: 4.5
+    seconds: 3.7
     text:
       type: label
       words: First stage landing
       arrives_on: landed
-      at_about_s: 309.3
+      at_about_s: 289.9
       place: top right
       arrow_to_xy:
       - 0.45
@@ -1469,24 +1469,24 @@ scenes:
   scene: p20.2
   headline: He ran outside to watch
   spoken: Musk had run outside to watch. He told reporters he had "thought at first that it had exploded". But the bang was a sonic boom, and the rocket was still standing.
-  t0: 312.4
-  dur: 13.1
+  t0: 292.0
+  dur: 9.9
   source_line: Spaceflight Now, Q&A with Elon Musk, 22 Dec 2015.
   pictures:
   - file: visuals/backgrounds/v6_p20_watch.jpg
     from_words: Musk had
-    seconds: 2.7
+    seconds: 2.5
     text:
       type: key phrase
       words: He ran outside to watch
       arrives_on: run outside
       place: top right
-      at_about_s: 312.8
+      at_about_s: 292.7
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p20_smoke.jpg
     from_words: He told
-    seconds: 5.0
+    seconds: 3.9
     text:
       type: quote
       words: '"thought at first that it had exploded"'
@@ -1496,18 +1496,18 @@ scenes:
       when: December 2015
       where: To reporters, after the landing
       design: side
-      at_about_s: 315.5
+      at_about_s: 295.5
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p20_land.jpg
     from_words: But the bang
-    seconds: 5.4
+    seconds: 3.5
     text:
       type: key phrase
       words: 'A sonic boom: still standing'
       arrives_on: sonic boom
       place: top right
-      at_about_s: 320.5
+      at_about_s: 298.8
     credit: ILLUSTRATION
     layout: photo
   link_to_next: landed rocket to flying it again
@@ -1515,8 +1515,8 @@ scenes:
   scene: p21.1
   headline: Landed, then reused
   spoken: A rocket that lands can be used again. By 2017, SpaceX was routinely reusing Falcon 9's first stage,
-  t0: 325.5
-  dur: 6.7
+  t0: 301.9
+  dur: 7.2
   source_line: SpaceX 424B4 (11 Jun 2026), Prospectus Summary and Business.
   pictures:
   - file: visuals/archive/nasa_ksc_20190725_ph_kls01_0125.jpg
@@ -1526,18 +1526,18 @@ scenes:
       type: key phrase
       words: Lands, then used again
       arrives_on: used again
-      at_about_s: 327.3
+      at_about_s: 303.5
       place: top right
     credit: 'Photo: NASA, July 2019'
     layout: photo
   - file: visuals/archive/nasa_nhq202212130019.jpg
     from_words: By 2017, SpaceX
-    seconds: 4.2
+    seconds: 4.7
     text:
       type: label
       words: Falcon 9's first stage, reused by 2017
       arrives_on: first stage
-      at_about_s: 331.4
+      at_about_s: 308.5
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -1549,29 +1549,29 @@ scenes:
   scene: p21.2
   headline: 'One booster: 34 reflights'
   spoken: which it says brought the cost of reaching space down sharply. As of March 2026, one had been reflown 34 times.
-  t0: 332.2
-  dur: 7.5
+  t0: 309.1
+  dur: 8.3
   source_line: SpaceX 424B4 (11 Jun 2026), Prospectus Summary and Business.
   pictures:
   - file: visuals/archive/nasa_ksc_20230521_ph_jbs01_0076.jpg
     from_words: which it says
-    seconds: 4.3
+    seconds: 3.4
     text:
       type: key phrase
       words: 'SpaceX says: cost down sharply'
       arrives_on: sharply
-      at_about_s: 336.0
+      at_about_s: 312.0
       place: bottom right
     credit: 'Photo: NASA, May 2023'
     layout: photo
   - file: visuals/archive/nasa_ksc_20240625_ph_kaa01_0003.jpg
     from_words: As of March
-    seconds: 3.1
+    seconds: 4.9
     text:
       type: figure
       words: One reflown 34 times by March 2026
       arrives_on: 34 times
-      at_about_s: 339.1
+      at_about_s: 315.7
       place: bottom left
     credit: 'Photo: NASA, another booster landing, June 2024'
     layout: photo
@@ -1580,35 +1580,35 @@ scenes:
   scene: p22.1
   headline: Satellites to help fund Mars
   spoken: A rocket that can fly that often still needs something to carry. Back in January 2015, Musk had told an audience in Seattle that internet satellites could "help fund a city on Mars".
-  t0: 339.7
-  dur: 13.4
+  t0: 317.4
+  dur: 12.2
   source_line: GeekWire, transcript of Musk's Seattle talk, 16 Jan 2015.
   pictures:
   - file: visuals/archive/nasa_ksc_20180418_ph_awg01_0015.jpg
     from_words: A rocket that
-    seconds: 5.0
+    seconds: 3.8
     text:
       type: key phrase
       words: Something to carry
       arrives_on: something to carry
-      at_about_s: 340.1
+      at_about_s: 320.2
       place: bottom left
     credit: 'Photo: NASA, an earlier Falcon 9 launch, April 2018'
     layout: photo
   - file: visuals/backgrounds/v6_p22_hall.jpg
     from_words: Back in January
-    seconds: 4.2
+    seconds: 3.5
     text:
       type: key phrase
       words: Seattle, January 2015
       arrives_on: January 2015
       place: top right
-      at_about_s: 345.1
+      at_about_s: 321.9
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p22_city.jpg
     from_words: that internet
-    seconds: 4.2
+    seconds: 4.9
     text:
       type: quote
       words: '"help fund a city on Mars"'
@@ -1618,7 +1618,7 @@ scenes:
       when: 16 January 2015
       where: A talk in Seattle
       design: side
-      at_about_s: 349.3
+      at_about_s: 326.8
     credit: ILLUSTRATION
     layout: photo
   link_to_next: the first satellites
@@ -1626,29 +1626,29 @@ scenes:
   scene: p22.2
   headline: 'Its own cargo: Starlink'
   spoken: Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.
-  t0: 353.1
-  dur: 7.7
+  t0: 329.6
+  dur: 6.3
   source_line: SpaceX 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/backgrounds/v5w_p22a.jpg
     from_words: '2019, SpaceX'
-    seconds: 5.0
+    seconds: 3.5
     text:
       type: date
       words: '2019: first Starlink satellites'
       arrives_on: first Starlink satellites
-      at_about_s: 353.5
+      at_about_s: 332.2
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p22_03.jpg
     from_words: which beam internet
-    seconds: 2.7
+    seconds: 2.8
     text:
       type: label
       words: Internet from space
       arrives_on: internet
-      at_about_s: 358.5
+      at_about_s: 334.0
       place: bottom right
       arrow_to_xy:
       - 0.5
@@ -1660,40 +1660,40 @@ scenes:
   scene: p23.1
   headline: Largest in low orbit, SpaceX says
   spoken: Service for customers was switched on in 2020. Within three years of that first satellite launch, SpaceX says, it had the largest group of satellites of its kind in low orbit.
-  t0: 360.8
-  dur: 12.0
+  t0: 335.9
+  dur: 9.8
   source_line: SpaceX 424B4 (11 Jun 2026), Business.
   pictures:
   - file: visuals/backgrounds/v5t_p23.jpg
     from_words: Service for customers
-    seconds: 3.2
+    seconds: 2.8
     text:
       type: date
       words: 'Service switched on: 2020'
       arrives_on: '2020'
-      at_about_s: 363.7
+      at_about_s: 338.2
       place: top left, under the headline
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p23_03.jpg
     from_words: Within three years
-    seconds: 4.4
+    seconds: 3.7
     text:
       type: date
       words: Within three years of that first satellite launch
       arrives_on: Within three years
-      at_about_s: 364.1
+      at_about_s: 339.4
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5w_p23a.jpg
     from_words: it had the
-    seconds: 4.3
+    seconds: 3.3
     text:
       type: quote
       words: '"the largest LEO constellation in existence"'
       arrives_on: largest
-      at_about_s: 369.1
+      at_about_s: 343.0
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -1702,40 +1702,40 @@ scenes:
   scene: p24.1
   headline: 'Starlink: millions subscribe'
   spoken: Starlink went on to win millions of subscribers. A launch is paid for once, but a subscription brings money in every month.
-  t0: 372.8
-  dur: 8.4
+  t0: 345.7
+  dur: 8.1
   source_line: SpaceX 424B4 (11 Jun 2026), Business, Connectivity.
   pictures:
   - file: visuals/backgrounds/v5t_p24a.jpg
     from_words: Starlink went on
-    seconds: 3.4
+    seconds: 3.1
     text:
       type: figure
       words: About 10.3 million subscribers, 31 March 2026
       arrives_on: subscribers
-      at_about_s: 375.2
+      at_about_s: 348.1
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_nhq201805220018.jpg
     from_words: A launch is
-    seconds: 3.1
+    seconds: 2.5
     text:
       type: key phrase
       words: 'A launch: paid once'
       arrives_on: once
-      at_about_s: 377.5
+      at_about_s: 350.1
       place: top right
     credit: 'Photo: NASA, May 2018'
     layout: photo
   - file: visuals/backgrounds/v5p_p57_03.jpg
     from_words: brings money in
-    seconds: 1.9
+    seconds: 2.5
     text:
       type: key phrase
       words: 'A subscription: every month'
       arrives_on: every month
-      at_about_s: 380.3
+      at_about_s: 352.7
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -1771,29 +1771,29 @@ scenes:
   scene: p24.2
   headline: Who buys Starlink
   spoken: Besides homes, it sells to airlines, shipping firms, other businesses and governments,
-  t0: 381.2
-  dur: 6.0
+  t0: 353.8
+  dur: 5.4
   source_line: SpaceX 424B4 (11 Jun 2026), Business, Connectivity.
   pictures:
   - file: visuals/backgrounds/v5t_p24b.jpg
     from_words: Besides homes, it
-    seconds: 2.7
+    seconds: 2.5
     text:
       type: label
       words: Homes
       arrives_on: homes
-      at_about_s: 381.8
+      at_about_s: 354.1
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p24_05.jpg
     from_words: shipping firms, other
-    seconds: 3.3
+    seconds: 2.9
     text:
       type: label
       words: Airlines, shipping, businesses, governments
       arrives_on: shipping firms
-      at_about_s: 386.3
+      at_about_s: 356.5
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -1802,29 +1802,29 @@ scenes:
   scene: p24.3
   headline: 'Starlink: phones and security'
   spoken: and reaches ordinary phones through carriers such as T-Mobile. There's even a secure version, Starshield, for US national security.
-  t0: 387.2
-  dur: 9.1
+  t0: 359.2
+  dur: 8.2
   source_line: SpaceX 424B4 (11 Jun 2026), Business, Connectivity.
   pictures:
   - file: visuals/backgrounds/v5t_p24c.jpg
     from_words: and reaches ordinary
-    seconds: 4.4
+    seconds: 3.8
     text:
       type: name
       words: Carriers such as T-Mobile
       arrives_on: T-Mobile
-      at_about_s: 391.0
+      at_about_s: 362.4
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5t_p24d.jpg
     from_words: There's even a
-    seconds: 4.7
+    seconds: 4.4
     text:
       type: name
       words: 'Starshield: US national security'
       arrives_on: Starshield
-      at_about_s: 394.9
+      at_about_s: 365.1
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -1833,18 +1833,18 @@ scenes:
   scene: p25.1
   headline: 'Starlink: almost 3x'
   spoken: Sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025.
-  t0: 396.3
-  dur: 6.1
+  t0: 367.4
+  dur: 10.3
   source_line: SpaceX 424B4 (11 Jun 2026); our sum.
   pictures:
   - file: visuals/backgrounds/v5q_p25_c01.jpg
     from_words: Sales almost tripled
-    seconds: 6.1
+    seconds: 10.3
     text:
       type: key phrase
       words: Starlink sales almost tripled
       arrives_on: '11.4'
-      at_about_s: 401.0
+      at_about_s: 374.4
       place: bottom left
     credit: ILLUSTRATION
     layout: chart
@@ -1868,29 +1868,29 @@ scenes:
   scene: p26.1
   headline: Starlink made $4.4bn in 2025
   spoken: After paying its own running costs that year, Starlink was left with a profit of 4.4 billion dollars.
-  t0: 402.4
-  dur: 6.9
+  t0: 377.7
+  dur: 5.8
   source_line: SpaceX 424B4 (11 Jun 2026); our sum.
   pictures:
   - file: visuals/backgrounds/v5t_p26a.jpg
     from_words: After paying its
-    seconds: 3.1
+    seconds: 2.8
     text:
       type: key phrase
       words: After its own running costs
       arrives_on: running costs
-      at_about_s: 402.8
+      at_about_s: 379.1
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5t_p26b.jpg
     from_words: Starlink was left
-    seconds: 3.7
+    seconds: 3.0
     text:
       type: figure
       words: 'Profit: $4.4 billion'
       arrives_on: 4.4 billion
-      at_about_s: 405.9
+      at_about_s: 382.1
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -1899,29 +1899,29 @@ scenes:
   scene: p26.2
   headline: '2025: Starlink''s profit beat rocket sales'
   spoken: That profit alone was more than the rocket business brought in from all of its sales that year. The satellites that were meant to help pay for Mars could now help pay for the rest of SpaceX.
-  t0: 409.3
-  dur: 15.1
+  t0: 383.5
+  dur: 11.1
   source_line: SpaceX 424B4 (11 Jun 2026); our sum.
   pictures:
   - file: visuals/archive/nasa_ksc_20190725_ph_csh01_0021.jpg
     from_words: That profit alone
-    seconds: 3.5
+    seconds: 2.5
     text:
       type: key phrase
       words: 'Starlink 2025: beat all rocket sales'
       arrives_on: That profit
-      at_about_s: 409.7
+      at_about_s: 384.4
       place: bottom left
     credit: 'Photo: NASA, July 2019'
     layout: photo
   - file: visuals/archive/nasa_ksc_20180402_ph_awg05_0022.jpg
     from_words: brought in from
-    seconds: 3.9
+    seconds: 3.6
     text:
       type: key phrase
       words: More than all rocket sales
       arrives_on: rocket business
-      at_about_s: 413.2
+      at_about_s: 386.5
       place: bottom left
     credit: 'Photo: NASA, April 2018'
     layout: chart
@@ -1942,24 +1942,24 @@ scenes:
         colour: cyan
   - file: visuals/backgrounds/v6_p26_mars.jpg
     from_words: The satellites
-    seconds: 3.8
+    seconds: 2.5
     text:
       type: key phrase
       words: Meant to help pay for Mars
       arrives_on: help pay for Mars
       place: bottom left
-      at_about_s: 417.1
+      at_about_s: 390.7
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p26_payers.jpg
     from_words: could now
-    seconds: 3.9
+    seconds: 2.5
     text:
       type: key phrase
       words: Could help pay for the rest
       arrives_on: help pay for the rest
       place: bottom left
-      at_about_s: 420.9
+      at_about_s: 392.2
     credit: ILLUSTRATION
     layout: photo
   link_to_next: what could help pay for the rest
@@ -1967,18 +1967,18 @@ scenes:
   scene: p27.1
   headline: '2025: over 80%, SpaceX says'
   spoken: Counting by weight, SpaceX says it launched most of what the world sent to orbit that year.
-  t0: 424.4
-  dur: 6.2
+  t0: 394.6
+  dur: 6.5
   source_line: SpaceX 424B4 (11 Jun 2026), Business.
   pictures:
   - file: visuals/backgrounds/v5p_p27_01.jpg
     from_words: Counting by weight,
-    seconds: 3.4
+    seconds: 2.7
     text:
       type: label
       words: By weight, of all sent to orbit
       arrives_on: weight
-      at_about_s: 425.2
+      at_about_s: 395.6
       place: top right
       arrow_to_xy:
       - 0.5
@@ -1987,12 +1987,12 @@ scenes:
     layout: photo
   - file: visuals/archive/nasa_iss070e062746.jpg
     from_words: of what the
-    seconds: 2.8
+    seconds: 3.8
     text:
       type: key phrase
       words: Most sent to orbit, SpaceX says
       arrives_on: sent to orbit
-      at_about_s: 429.0
+      at_about_s: 398.9
       place: bottom right
     credit: 'Photo: NASA, January 2024'
     layout: photo
@@ -2001,29 +2001,29 @@ scenes:
   scene: p28.1
   headline: Rocket sales grew slowly, 2023-25
   spoken: Yet the rocket business itself, launches and work on government space programmes, grew slowly. Starship was the expensive part.
-  t0: 430.6
-  dur: 8.9
+  t0: 401.1
+  dur: 7.2
   source_line: SpaceX 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/archive/nasa_nhq202212130022.jpg
     from_words: Yet the rocket
-    seconds: 5.8
+    seconds: 3.9
     text:
       type: label
       words: Launches and government space programmes
       arrives_on: government
-      at_about_s: 434.2
+      at_about_s: 404.1
       place: top right
     credit: 'Photo: NASA, December 2022'
     layout: photo
   - file: visuals/backgrounds/v5_p28_05.jpg
     from_words: grew slowly. Starship
-    seconds: 3.1
+    seconds: 3.3
     text:
       type: key phrase
       words: 'Starship: the expensive part'
       arrives_on: expensive
-      at_about_s: 438.4
+      at_about_s: 407.3
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -2032,29 +2032,29 @@ scenes:
   scene: p28.2
   headline: 'Starship research: $3bn in 2025'
   spoken: Research on this next-generation rocket cost 3 billion dollars in 2025, close to three quarters of what the whole rocket business sold that year.
-  t0: 439.5
-  dur: 10.1
+  t0: 408.3
+  dur: 7.7
   source_line: SpaceX 424B4 (11 Jun 2026); our sum.
   pictures:
   - file: visuals/backgrounds/v5_p28_03.jpg
     from_words: Research on this
-    seconds: 5.0
+    seconds: 4.2
     text:
       type: figure
       words: $3 billion in 2025
       arrives_on: 3 billion
-      at_about_s: 442.7
+      at_about_s: 410.8
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5q_p28_c01.jpg
     from_words: close to three
-    seconds: 5.1
+    seconds: 3.5
     text:
       type: sum
       words: Close to three quarters of rocket sales that year
       arrives_on: three quarters
-      at_about_s: 445.1
+      at_about_s: 413.5
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -2063,29 +2063,29 @@ scenes:
   scene: p28.3
   headline: 'Starship by 2025: no revenue flight'
   spoken: It had not yet flown a single mission that brought in revenue.
-  t0: 449.6
-  dur: 4.2
+  t0: 416.0
+  dur: 5.0
   source_line: SpaceX 424B4 (11 Jun 2026); SpaceX Q3 2026 release.
   pictures:
   - file: visuals/backgrounds/v5q_p28_c02.jpg
     from_words: It had not
-    seconds: 1.9
+    seconds: 2.5
     text:
       type: key phrase
       words: No revenue flight by end of 2025
       arrives_on: flown
-      at_about_s: 450.5
+      at_about_s: 417.4
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_acd25_0156_021.jpg
     from_words: mission that brought
-    seconds: 2.3
+    seconds: 2.5
     text:
       type: label
       words: Starship (model)
       arrives_on: revenue
-      at_about_s: 453.2
+      at_about_s: 419.7
       place: bottom left
       arrow_to_xy:
       - 0.6
@@ -2097,29 +2097,29 @@ scenes:
   scene: p29.1
   headline: Is it a rocket company?
   spoken: It's easy to think of SpaceX as a rocket company. But by 2025, on our reading of the figures, it had become a satellite-internet business
-  t0: 453.8
-  dur: 9.2
+  t0: 421.0
+  dur: 8.3
   source_line: SpaceX 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/archive/nasa_ksc_20250115_ph_fmx01_0004.jpg
     from_words: It's easy to
-    seconds: 3.2
+    seconds: 2.9
     text:
       type: key phrase
       words: Easy to think so
       arrives_on: rocket company
-      at_about_s: 455.9
+      at_about_s: 422.9
       place: bottom right
     credit: 'Photo: NASA, January 2025'
     layout: photo
   - file: visuals/backgrounds/v5r_p29_02.jpg
     from_words: But by 2025,
-    seconds: 5.9
+    seconds: 5.4
     text:
       type: key phrase
       words: 'Our reading, 2025: satellite internet'
       arrives_on: satellite-internet
-      at_about_s: 460.8
+      at_about_s: 428.3
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -2128,29 +2128,29 @@ scenes:
   scene: p29.2
   headline: '2025: rockets lost money'
   spoken: that builds its own rockets. Of those two, the rockets were the part losing money.
-  t0: 463.0
-  dur: 5.5
+  t0: 429.3
+  dur: 6.2
   source_line: SpaceX 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/archive/nasa_nhq202204070002.jpg
     from_words: that builds its
-    seconds: 2.5
+    seconds: 2.6
     text:
       type: key phrase
       words: Builds its own rockets
       arrives_on: own rockets
-      at_about_s: 464.1
+      at_about_s: 430.4
       place: bottom right
     credit: 'Photo: NASA, April 2022'
     layout: photo
   - file: visuals/archive/nasa_ksc_2012_2935.jpg
     from_words: two, the rockets
-    seconds: 3.0
+    seconds: 3.6
     text:
       type: sum
       words: Starlink +$4.4bn, rockets losing money
       arrives_on: losing money
-      at_about_s: 467.5
+      at_about_s: 434.2
       place: top right
     credit: 'Photo: NASA, May 2012'
     layout: photo
@@ -2159,18 +2159,18 @@ scenes:
   scene: p30.1
   headline: 'June 2026: the prospectus'
   spoken: Then, in June 2026, SpaceX published its prospectus, the document a company files before selling shares to the public. Inside it was the third business, AI.
-  t0: 468.5
-  dur: 10.6
+  t0: 435.5
+  dur: 12.4
   source_line: SpaceX 424B4, 11 Jun 2026.
   pictures:
   - file: visuals/backgrounds/v5_p30_01.jpg
     from_words: Then, in June
-    seconds: 3.6
+    seconds: 5.6
     text:
       type: date
       words: 'June 2026: SpaceX prospectus'
       arrives_on: prospectus
-      at_about_s: 471.2
+      at_about_s: 440.1
       place: bottom left
     credit: ILLUSTRATION
     layout: list
@@ -2183,12 +2183,12 @@ scenes:
         'on': prospectus
   - file: visuals/backgrounds/v5_p30_02.jpg
     from_words: the document a
-    seconds: 4.6
+    seconds: 3.5
     text:
       type: label
       words: Filed before selling shares
       arrives_on: selling shares
-      at_about_s: 474.6
+      at_about_s: 443.1
       place: top right
       arrow_to_xy:
       - 0.45
@@ -2197,12 +2197,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5r_p30_03.jpg
     from_words: Inside it was
-    seconds: 2.5
+    seconds: 3.3
     text:
       type: key phrase
       words: 'The third business: AI'
       arrives_on: third business
-      at_about_s: 477.8
+      at_about_s: 446.1
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -2211,29 +2211,29 @@ scenes:
   scene: p31.1
   headline: SpaceX had bought xAI
   spoken: Months earlier, on 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.
-  t0: 479.1
-  dur: 9.1
+  t0: 447.9
+  dur: 9.6
   source_line: SpaceX 424B4 (11 Jun 2026), Note 1.
   pictures:
   - file: visuals/backgrounds/v5q_p31_c03.jpg
     from_words: Months earlier, on
-    seconds: 3.9
+    seconds: 3.7
     text:
       type: date
       words: '2 February 2026: SpaceX bought xAI'
       arrives_on: 2 February 2026
-      at_about_s: 480.3
+      at_about_s: 449.4
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p31_04.jpg
     from_words: SpaceX had bought
-    seconds: 2.6
+    seconds: 3.2
     text:
       type: label
       words: 'xAI: artificial intelligence'
       arrives_on: artificial intelligence
-      at_about_s: 483.1
+      at_about_s: 453.7
       place: top right
       arrow_to_xy:
       - 0.6
@@ -2242,12 +2242,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5_p34_01.jpg
     from_words: that also owned
-    seconds: 2.5
+    seconds: 2.7
     text:
       type: label
       words: The social network X
       arrives_on: social network
-      at_about_s: 487.0
+      at_about_s: 456.2
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
@@ -2256,29 +2256,29 @@ scenes:
   scene: p32.1
   headline: SpaceX's past figures now include xAI
   spoken: Musk controlled both companies, so SpaceX rewrote its past figures as if xAI and X had always been part of it. From here on, every figure for SpaceX as a whole includes them.
-  t0: 488.1
-  dur: 11.7
+  t0: 457.5
+  dur: 11.9
   source_line: SpaceX 424B4 (11 Jun 2026), Basis of Presentation.
   pictures:
   - file: visuals/backgrounds/v5_musk2.jpg
     from_words: Musk controlled both
-    seconds: 2.5
+    seconds: 2.6
     text:
       type: name
       words: Musk controlled SpaceX and xAI
       arrives_on: both companies
-      at_about_s: 489.3
+      at_about_s: 458.9
       place: left third
     credit: PAINTED PORTRAIT
     layout: photo
   - file: visuals/backgrounds/v5_p32_01.jpg
     from_words: SpaceX rewrote its
-    seconds: 9.2
+    seconds: 9.3
     text:
       type: key phrase
       words: SpaceX totals now include them
       arrives_on: every figure
-      at_about_s: 493.2
+      at_about_s: 466.5
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -2305,29 +2305,29 @@ scenes:
   scene: p33.1
   headline: 'SpaceX sales: about +34% a year, 2023-25'
   spoken: On that count, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025. You might take that for a healthy company.
-  t0: 499.8
-  dur: 9.4
+  t0: 469.4
+  dur: 10.4
   source_line: SpaceX 424B4 (11 Jun 2026); our sums.
   pictures:
   - file: visuals/archive/nasa_nhq202212160007.jpg
     from_words: On that count,
-    seconds: 2.6
+    seconds: 2.7
     text:
       type: key phrase
       words: By our arithmetic
       arrives_on: our arithmetic
-      at_about_s: 504.0
+      at_about_s: 471.0
       place: bottom left
     credit: 'Photo: NASA, December 2022'
     layout: photo
   - file: visuals/backgrounds/v6_p05_01.jpg
     from_words: SpaceX's sales grew
-    seconds: 4.3
+    seconds: 5.2
     text:
       type: figure
       words: About 34 percent a year, our arithmetic
       arrives_on: 34 percent
-      at_about_s: 504.0
+      at_about_s: 473.9
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -2338,7 +2338,7 @@ scenes:
       type: key phrase
       words: A healthy company?
       arrives_on: healthy company
-      at_about_s: 508.1
+      at_about_s: 478.8
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -2347,18 +2347,18 @@ scenes:
   scene: p33.2
   headline: Costs above income in 2025
   spoken: But in 2025, running the business cost more than it brought in.
-  t0: 509.3
-  dur: 4.2
+  t0: 479.8
+  dur: 3.7
   source_line: SpaceX 424B4 (11 Jun 2026); our sums.
   pictures:
   - file: visuals/backgrounds/v5q_p33_c03.jpg
     from_words: But in 2025,
-    seconds: 4.2
+    seconds: 3.7
     text:
       type: date
       words: '2025: costs above sales'
       arrives_on: '2025'
-      at_about_s: 509.7
+      at_about_s: 480.4
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -2367,18 +2367,18 @@ scenes:
   scene: p33.3
   headline: Then interest and tax
   spoken: Add interest on its debt, tax and the rest, and its costs came to about 4.9 billion dollars more than everything it earned. Accountants call that a net loss.
-  t0: 513.5
-  dur: 10.5
+  t0: 483.5
+  dur: 11.8
   source_line: SpaceX 424B4 (11 Jun 2026); our sums.
   pictures:
   - file: visuals/backgrounds/v5p_p33_02.jpg
     from_words: Add interest on
-    seconds: 7.7
+    seconds: 8.3
     text:
       type: label
       words: Interest, tax and the rest
       arrives_on: tax
-      at_about_s: 515.2
+      at_about_s: 486.1
       place: bottom right
       arrow_to_xy:
       - 0.5
@@ -2405,12 +2405,12 @@ scenes:
         colour: yellow
   - file: visuals/backgrounds/v5p_p33_05.jpg
     from_words: earned. Accountants call
-    seconds: 2.8
+    seconds: 3.5
     text:
       type: name
       words: '2025 net loss: about $4.9 billion'
       arrives_on: net loss
-      at_about_s: 523.4
+      at_about_s: 494.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -2419,18 +2419,18 @@ scenes:
   scene: p34.1
   headline: '2025 trouble: mostly AI'
   spoken: Most of the trouble was the AI business. Ads on X brought in sales that year, and so did subscriptions, data deals and access to its Grok AI models.
-  t0: 524.0
-  dur: 9.8
+  t0: 495.3
+  dur: 9.7
   source_line: SpaceX 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/backgrounds/v5_p34_05.jpg
     from_words: Most of the
-    seconds: 2.7
+    seconds: 2.5
     text:
       type: label
       words: 'Chips for the AI business'
       arrives_on: AI business
-      at_about_s: 525.9
+      at_about_s: 496.9
       place: bottom right
       arrow_to_xy:
       - 0.5
@@ -2439,12 +2439,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5t_p34.jpg
     from_words: Ads on X
-    seconds: 7.1
+    seconds: 7.2
     text:
       type: label
       words: Ads on X
       arrives_on: Ads
-      at_about_s: 526.7
+      at_about_s: 498.3
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -2472,29 +2472,29 @@ scenes:
   scene: p34.2
   headline: '2025: AI lost $6.4bn'
   spoken: Still, it lost 6.4 billion dollars on its operations. Starlink's whole profit couldn't cover that.
-  t0: 533.8
-  dur: 6.6
+  t0: 505.0
+  dur: 7.7
   source_line: SpaceX 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/backgrounds/v5p_p34_02.jpg
     from_words: Still, it lost
-    seconds: 3.6
+    seconds: 4.1
     text:
       type: figure
       words: 'Loss on operations: $6.4 billion'
       arrives_on: 6.4 billion
-      at_about_s: 534.8
+      at_about_s: 506.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5q_p34_c02.jpg
     from_words: Starlink's whole profit
-    seconds: 3.1
+    seconds: 3.6
     text:
       type: sum
       words: Starlink +$4.4bn could not cover -$6.4bn
       arrives_on: cover
-      at_about_s: 539.7
+      at_about_s: 511.2
       place: bottom left
     credit: ILLUSTRATION
     layout: chart
@@ -2518,24 +2518,24 @@ scenes:
   scene: p35.1
   headline: Not public, for a long time
   spoken: In that same Seattle talk of 2015, Musk had also said he would not take SpaceX public "for quite a long time", and not before regular flights to Mars. Eleven years on, the plan had changed.
-  t0: 540.4
-  dur: 14.6
+  t0: 512.7
+  dur: 10.9
   source_line: GeekWire, transcript of Musk's Seattle talk, 16 Jan 2015.
   pictures:
   - file: visuals/backgrounds/v6_p35_exchange.jpg
     from_words: In that same
-    seconds: 4.2
+    seconds: 3.2
     text:
       type: key phrase
       words: 'Seattle, 2015: would SpaceX go public?'
       arrives_on: talk of 2015
       place: bottom left
-      at_about_s: 540.8
+      at_about_s: 513.4
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p35_stage.jpg
     from_words: he would not
-    seconds: 4.2
+    seconds: 4.4
     text:
       type: quote
       words: '"for quite a long time"'
@@ -2545,18 +2545,18 @@ scenes:
       when: 16 January 2015
       where: 'Seattle: on taking SpaceX public'
       design: big
-      at_about_s: 545.0
+      at_about_s: 517.8
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p35_tomars.jpg
     from_words: regular flights
-    seconds: 6.2
+    seconds: 3.3
     text:
       type: key phrase
       words: Not before regular flights to Mars
       arrives_on: regular flights
       place: bottom left
-      at_about_s: 549.2
+      at_about_s: 520.1
     credit: ILLUSTRATION
     layout: photo
   link_to_next: the plan changes
@@ -2564,18 +2564,18 @@ scenes:
   scene: p35.2
   headline: A slice goes to investors
   spoken: Days after publishing that prospectus, SpaceX sold a slice of itself to outside investors. When the sale closed on 15 June 2026,
-  t0: 555.0
-  dur: 8.8
+  t0: 523.6
+  dur: 9.4
   source_line: SpaceX 424B4 (11 Jun 2026) cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5p_p35_01.jpg
     from_words: Days after publishing
-    seconds: 2.8
+    seconds: 3.4
     text:
       type: key phrase
       words: Days after the prospectus
       arrives_on: prospectus
-      at_about_s: 555.4
+      at_about_s: 525.6
       place: top right
     credit: ILLUSTRATION
     layout: timeline
@@ -2594,12 +2594,12 @@ scenes:
         state: empty
   - file: visuals/backgrounds/v5_p35_02.jpg
     from_words: SpaceX sold a
-    seconds: 6.1
+    seconds: 6.0
     text:
       type: label
       words: Outside investors
       arrives_on: outside investors
-      at_about_s: 558.2
+      at_about_s: 528.3
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -2639,8 +2639,8 @@ scenes:
   scene: p35.3
   headline: 85.7 billion dollars arrives
   spoken: about 85.7 billion dollars of new cash reached SpaceX after costs. That was about 4.6 years of sales, at its 2025 pace.
-  t0: 563.8
-  dur: 7.9
+  t0: 533.0
+  dur: 9.6
   source_line: SpaceX 424B4 (11 Jun 2026) cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5p_p35_02.jpg
@@ -2650,18 +2650,18 @@ scenes:
       type: figure
       words: 'Share sale: $85.7 billion after costs'
       arrives_on: 85.7 billion
-      at_about_s: 564.2
+      at_about_s: 533.5
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5q_p35_c05.jpg
     from_words: That was about
-    seconds: 3.3
+    seconds: 5.0
     text:
       type: sum
       words: About 4.6 years of sales, at the 2025 pace
       arrives_on: 4.6 years
-      at_about_s: 568.8
+      at_about_s: 539.3
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -2685,18 +2685,18 @@ scenes:
   scene: p36.1
   headline: Money for growth
   spoken: Growth is what the prospectus said the money was for. First on its list was AI computing, then launch and satellites.
-  t0: 571.6
-  dur: 8.0
+  t0: 542.6
+  dur: 8.2
   source_line: SpaceX 424B4 (11 Jun 2026), Use of Proceeds.
   pictures:
   - file: visuals/backgrounds/v5_p30_03.jpg
     from_words: Growth is what
-    seconds: 3.1
+    seconds: 3.2
     text:
       type: label
       words: 'Prospectus: use of proceeds'
       arrives_on: the money was for
-      at_about_s: 574.1
+      at_about_s: 545.5
       place: top right
     credit: ILLUSTRATION
     layout: document
@@ -2717,23 +2717,23 @@ scenes:
         'on': satellites
   - file: visuals/backgrounds/v6_p36_01.jpg
     from_words: was for. First
-    seconds: 2.1
+    seconds: 2.5
     text:
       type: label
       words: 'First: AI computing'
       arrives_on: AI computing
-      at_about_s: 576.7
+      at_about_s: 547.8
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_ksc_20250916_ph_kls01_0122.jpg
     from_words: computing, then launch
-    seconds: 2.7
+    seconds: 2.5
     text:
       type: label
       words: Then launch and satellites
       arrives_on: satellites
-      at_about_s: 578.8
+      at_about_s: 549.9
       place: bottom right
       arrow_to_xy:
       - 0.5
@@ -2745,18 +2745,18 @@ scenes:
   scene: p37.1
   headline: 'Back for more: borrowing'
   spoken: Eleven days after the share sale closed, SpaceX was back for more, this time to borrow. Investors bought 25 billion dollars of its bonds,
-  t0: 579.6
-  dur: 9.3
+  t0: 550.8
+  dur: 8.9
   source_line: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.
   pictures:
   - file: visuals/backgrounds/v5w_p37a.jpg
     from_words: Eleven days after
-    seconds: 2.8
+    seconds: 3.8
     text:
       type: date
       words: Eleven days after the sale
       arrives_on: Eleven days
-      at_about_s: 579.6
+      at_about_s: 551.1
       place: bottom right
     credit: ILLUSTRATION
     layout: timeline
@@ -2775,23 +2775,23 @@ scenes:
         state: empty
   - file: visuals/backgrounds/v5p_p37_01.jpg
     from_words: SpaceX was back
-    seconds: 3.1
+    seconds: 2.5
     text:
       type: key phrase
       words: This time to borrow
       arrives_on: borrow
-      at_about_s: 585.0
+      at_about_s: 556.3
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p37_02.jpg
     from_words: Investors bought 25
-    seconds: 3.5
+    seconds: 2.6
     text:
       type: figure
       words: $25 billion of bonds
       arrives_on: 25 billion
-      at_about_s: 586.7
+      at_about_s: 557.8
       place: bottom left
     credit: ILLUSTRATION
     layout: sum
@@ -2829,18 +2829,18 @@ scenes:
   scene: p37.2
   headline: Lend now, repaid later
   spoken: which means they lend it money now and get it back later, with interest.
-  t0: 588.9
-  dur: 4.8
+  t0: 559.7
+  dur: 5.9
   source_line: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.
   pictures:
   - file: visuals/backgrounds/v5_p37_03.jpg
     from_words: which means they
-    seconds: 2.4
+    seconds: 2.5
     text:
       type: label
       words: 'A bond: lend now'
       arrives_on: lend
-      at_about_s: 590.1
+      at_about_s: 561.3
       place: top right
       arrow_to_xy:
       - 0.5
@@ -2849,12 +2849,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5_p14_03.jpg
     from_words: and get it
-    seconds: 2.5
+    seconds: 3.4
     text:
       type: key phrase
       words: Paid back later, with interest
       arrives_on: interest
-      at_about_s: 593.1
+      at_about_s: 563.8
       place: bottom right
     credit: ILLUSTRATION
     layout: timeline
@@ -2876,40 +2876,40 @@ scenes:
   scene: p37.3
   headline: 'June 2026: about $100bn in hand'
   spoken: Some of that cleared an older debt, a stop-gap called a bridge loan. By the end of June 2026, SpaceX had a pile of about 100 billion dollars, most of it cash and the rest lent to governments.
-  t0: 593.8
-  dur: 12.5
+  t0: 565.6
+  dur: 10.0
   source_line: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.
   pictures:
   - file: visuals/backgrounds/v5_p51_01.jpg
     from_words: 'that cleared'
-    seconds: 4.5
+    seconds: 2.6
     text:
       type: label
       words: Bond money repaid an older loan
       arrives_on: bridge loan
-      at_about_s: 597.4
+      at_about_s: 567.6
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p37_01.jpg
     from_words: By the end
-    seconds: 5.4
+    seconds: 4.9
     text:
       type: figure
       words: About $100 billion, end of June 2026
       arrives_on: 100 billion
-      at_about_s: 601.6
+      at_about_s: 572.4
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p37_07.jpg
     from_words: most of it
-    seconds: 2.6
+    seconds: 2.5
     text:
       type: label
       words: Most cash, the rest lent to governments
       arrives_on: governments
-      at_about_s: 605.4
+      at_about_s: 576.6
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -2921,18 +2921,18 @@ scenes:
   scene: p37.4
   headline: Can it pay its way?
   spoken: Where is that pile going? Can the business pay its own way yet?
-  t0: 606.3
-  dur: 4.2
+  t0: 575.6
+  dur: 4.9
   source_line: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.
   pictures:
   - file: visuals/archive/nasa_nhq202112090012.jpg
     from_words: Where is that
-    seconds: 4.1
+    seconds: 4.9
     text:
       type: key phrase
       words: Can the business pay its way yet?
       arrives_on: own way
-      at_about_s: 609.7
+      at_about_s: 580.3
       place: top right
     credit: 'Photo: NASA, December 2021'
     layout: sum
@@ -2953,18 +2953,18 @@ scenes:
   scene: p38.1
   headline: 'Q3 2026: sales 2.6 times as big'
   spoken: Start with the money coming in. Sales in the third quarter of 2026 were about 2.6 times what they had been a year earlier. About 75 percent of that jump came from AI.
-  t0: 610.5
-  dur: 11.0
+  t0: 580.5
+  dur: 12.5
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5q_p39_c05.jpg
     from_words: Start with the
-    seconds: 8.1
+    seconds: 8.6
     text:
       type: figure
       words: 'Q3 2026 sales: about 2.6 times a year earlier'
       arrives_on: 2.6 times
-      at_about_s: 615.7
+      at_about_s: 586.7
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -2985,12 +2985,12 @@ scenes:
         colour: yellow
   - file: visuals/backgrounds/v5q_p38_c03.jpg
     from_words: About 75 percent
-    seconds: 2.9
+    seconds: 3.9
     text:
       type: figure
       words: 'About 75 percent of the jump: AI'
       arrives_on: 75 percent
-      at_about_s: 619.0
+      at_about_s: 590.0
       place: bottom left
     credit: ILLUSTRATION
     layout: chart
@@ -3008,18 +3008,18 @@ scenes:
   scene: p39.1
   headline: Why AI sales jumped, Q3 2026
   spoken: SpaceX gives three main reasons for that. It had started renting out its computing power, to customers such as the AI firm Anthropic.
-  t0: 621.5
-  dur: 9.2
+  t0: 593.0
+  dur: 8.4
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026), Business; 10-Q Q3 2026; 8-K 14 Aug 2026.
   pictures:
   - file: visuals/backgrounds/v5_p36_01.jpg
     from_words: SpaceX gives three
-    seconds: 2.9
+    seconds: 3.4
     text:
       type: key phrase
       words: Three main reasons
       arrives_on: three main reasons
-      at_about_s: 622.4
+      at_about_s: 593.8
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -3040,12 +3040,12 @@ scenes:
         'on': reasons
   - file: visuals/backgrounds/v6_p39_01.jpg
     from_words: 'had started'
-    seconds: 3.3
+    seconds: 2.5
     text:
       type: label
       words: 1. Renting out computing power
       arrives_on: computing power
-      at_about_s: 626.5
+      at_about_s: 596.9
       place: bottom right
       arrow_to_xy:
       - 0.5
@@ -3054,12 +3054,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5_p39_04.jpg
     from_words: 'customers such'
-    seconds: 3.0
+    seconds: 2.5
     text:
       type: name
       words: Customers such as Anthropic
       arrives_on: Anthropic
-      at_about_s: 629.9
+      at_about_s: 600.3
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -3068,8 +3068,8 @@ scenes:
   scene: p39.2
   headline: Grok and Cursor
   spoken: More people were using Grok. Cursor helped too, an AI coding company it bought in August 2026.
-  t0: 630.6
-  dur: 6.4
+  t0: 601.4
+  dur: 6.3
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026), Business; 10-Q Q3 2026; 8-K 14 Aug 2026.
   pictures:
   - file: visuals/backgrounds/v5_p46_03.jpg
@@ -3079,18 +3079,18 @@ scenes:
       type: label
       words: 2. More people using Grok
       arrives_on: Grok
-      at_about_s: 632.3
+      at_about_s: 602.2
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p39_05.jpg
     from_words: helped too, an
-    seconds: 3.9
+    seconds: 3.8
     text:
       type: name
       words: 3. Cursor, bought August 2026
       arrives_on: August 2026
-      at_about_s: 636.2
+      at_about_s: 606.3
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
@@ -3099,40 +3099,40 @@ scenes:
   scene: p39.3
   headline: 'Anthropic: agreed price at full delivery'
   spoken: By November 2026, Anthropic had agreed it would pay about 3.1 billion dollars a month once all the computing power was delivered. From early 2027, either side may cancel on 90 days' notice.
-  t0: 637.0
-  dur: 11.6
+  t0: 607.7
+  dur: 12.8
   source_line: Anthropic 424B4 (18 Nov 2026), p. 180.
   pictures:
   - file: visuals/backgrounds/v5_p39_02.jpg
     from_words: By November 2026
-    seconds: 3.2
+    seconds: 3.6
     text:
       type: date
       words: Agreed by November 2026
       arrives_on: November 2026
-      at_about_s: 637.4
+      at_about_s: 608.1
       place: left third
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5q_p39_c06.jpg
     from_words: about 3.1 billion
-    seconds: 4.4
+    seconds: 4.8
     text:
       type: figure
       words: About $3.1bn a month, once all is delivered
-      arrives_on: 3.1 billion
-      at_about_s: 640.4
+      arrives_on: about 3.1
+      at_about_s: 611.6
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p39_03.jpg
     from_words: From early 2027
-    seconds: 4.0
+    seconds: 4.4
     text:
       type: key phrase
       words: "From early 2027, either side may cancel: 90 days' notice"
       arrives_on: cancel
-      at_about_s: 646.0
+      at_about_s: 619.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -3141,18 +3141,18 @@ scenes:
   scene: p40.1
   headline: Who pays for others?
   spoken: Earlier, we asked which of the three pays for the others. We added up what each business made or lost from its day-to-day running over the first nine months of 2026.
-  t0: 648.6
-  dur: 11.0
+  t0: 620.5
+  dur: 12.1
   source_line: SpaceX Q3 2026 release; our sum.
   pictures:
   - file: visuals/backgrounds/v5_p05_04.jpg
     from_words: Earlier, we asked
-    seconds: 3.8
+    seconds: 4.2
     text:
       type: key phrase
       words: Which of the three pays for the others?
       arrives_on: pays for the others
-      at_about_s: 651.1
+      at_about_s: 623.4
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -3174,12 +3174,12 @@ scenes:
       unknown: '?'
   - file: visuals/archive/nasa_iss074e0723944.jpg
     from_words: We added up
-    seconds: 7.2
+    seconds: 7.9
     text:
       type: date
       words: First nine months of 2026
       arrives_on: nine months
-      at_about_s: 658.3
+      at_about_s: 630.2
       place: right third
     credit: 'Photo: NASA, June 2026'
     layout: chart
@@ -3209,18 +3209,18 @@ scenes:
   scene: p40.2
   headline: 'Jan to Sept 2026: Starlink carried the rest'
   spoken: Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of 705 million dollars, before interest and tax. Only Starlink was paying its own running costs.
-  t0: 659.6
-  dur: 14.7
+  t0: 632.6
+  dur: 14.1
   source_line: SpaceX Q3 2026 release; our sum.
   pictures:
   - file: visuals/backgrounds/v5p_p40_01.jpg
     from_words: Starlink's profit was
-    seconds: 11.3
+    seconds: 10.7
     text:
       type: sum
       words: 'Nine months: only Starlink paid its way'
       arrives_on: Only Starlink
-      at_about_s: 661.2
+      at_about_s: 643.6
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -3244,12 +3244,12 @@ scenes:
         colour: yellow
   - file: visuals/backgrounds/v5w_p40a.jpg
     from_words: Only Starlink was
-    seconds: 3.3
+    seconds: 3.4
     text:
       type: key phrase
       words: 'Only Starlink paid its own running costs'
       arrives_on: running costs
-      at_about_s: 671.0
+      at_about_s: 645.3
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -3258,18 +3258,18 @@ scenes:
   scene: p41.1
   headline: Profit leaves something out
   spoken: Profit leaves something out, though, because SpaceX was also spending heavily on building.
-  t0: 674.3
-  dur: 6.4
+  t0: 646.7
+  dur: 4.5
   source_line: SpaceX 10-Q Q3 2026 (MD&A, cash flows); 424B4 (11 Jun 2026), Risk Factors; Q3 2026 release; our sum.
   pictures:
   - file: visuals/backgrounds/v6_p41_01.jpg
     from_words: Profit leaves something
-    seconds: 6.3
+    seconds: 4.5
     text:
       type: label
       words: 'Left out so far: building spend'
       arrives_on: building
-      at_about_s: 680.0
+      at_about_s: 650.8
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -3278,18 +3278,18 @@ scenes:
   scene: p41.2
   headline: What it was building
   spoken: By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites.
-  t0: 680.7
-  dur: 9.5
+  t0: 651.2
+  dur: 8.2
   source_line: SpaceX 10-Q Q3 2026 (MD&A, cash flows); 424B4 (11 Jun 2026), Risk Factors; Q3 2026 release; our sum.
   pictures:
   - file: visuals/backgrounds/v5p_p41_02.jpg
     from_words: By building, we
-    seconds: 4.5
+    seconds: 3.2
     text:
       type: label
       words: Data centres full of AI computers
       arrives_on: data centres
-      at_about_s: 684.2
+      at_about_s: 654.2
       place: bottom right
       arrow_to_xy:
       - 0.5
@@ -3298,12 +3298,12 @@ scenes:
     layout: photo
   - file: visuals/archive/nasa_ksc_20210113_ph_jbs01_0201.jpg
     from_words: full of AI
-    seconds: 2.8
+    seconds: 2.5
     text:
       type: label
       words: Rockets and launch sites
       arrives_on: launch sites
-      at_about_s: 687.4
+      at_about_s: 656.9
       place: bottom left
       arrow_to_xy:
       - 0.4
@@ -3312,12 +3312,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5u_p41.jpg
     from_words: sites, and Starlink
-    seconds: 2.2
+    seconds: 2.5
     text:
       type: label
       words: Starlink satellites
       arrives_on: Starlink
-      at_about_s: 688.6
+      at_about_s: 658.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -3326,29 +3326,29 @@ scenes:
   scene: p42.1
   headline: 'Q3 2026: $19.6bn on building'
   spoken: In the third quarter alone, SpaceX spent 19.6 billion dollars on building. That's the number we started with.
-  t0: 690.2
-  dur: 7.4
+  t0: 659.4
+  dur: 7.1
   source_line: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5r_p42_01.jpg
     from_words: In the third
-    seconds: 5.1
+    seconds: 4.6
     text:
       type: figure
       words: $19.6 billion on building, third quarter
       arrives_on: 19.6 billion
-      at_about_s: 693.0
+      at_about_s: 661.9
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v6_p42_01.jpg
     from_words: That's the number
-    seconds: 2.3
+    seconds: 2.5
     text:
       type: key phrase
       words: The number we started with
       arrives_on: started with
-      at_about_s: 696.6
+      at_about_s: 665.7
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -3357,18 +3357,18 @@ scenes:
   scene: p42.2
   headline: 'Q3 2026: $9.6bn cash came in'
   spoken: After paying its running costs, its operations brought in 9.6 billion dollars of cash, far more than its profit.
-  t0: 697.5
-  dur: 7.6
+  t0: 666.5
+  dur: 7.0
   source_line: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5r_p16_04.jpg
     from_words: After paying its
-    seconds: 7.6
+    seconds: 7.0
     text:
       type: figure
       words: Far more than its profit
       arrives_on: far more
-      at_about_s: 701.6
+      at_about_s: 671.7
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -3390,18 +3390,18 @@ scenes:
   scene: p42.3
   headline: 'Q3 2026: why cash beat profit'
   spoken: Profit also takes off the wear on equipment bought earlier, while cash includes money some customers paid up front.
-  t0: 705.2
-  dur: 8.1
+  t0: 673.5
+  dur: 5.5
   source_line: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5p_p42_02.jpg
     from_words: Profit also takes
-    seconds: 4.2
+    seconds: 2.9
     text:
       type: label
       words: Wear on equipment bought earlier
       arrives_on: wear
-      at_about_s: 706.9
+      at_about_s: 674.9
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -3410,12 +3410,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5p_p42_03.jpg
     from_words: while cash includes
-    seconds: 3.9
+    seconds: 2.6
     text:
       type: key phrase
       words: Some customers paid up front
       arrives_on: up front
-      at_about_s: 712.6
+      at_about_s: 678.9
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -3424,29 +3424,29 @@ scenes:
   scene: p42.4
   headline: 'Q3 building gap: about $10bn'
   spoken: Even so, by our arithmetic, SpaceX was about 10 billion dollars short.
-  t0: 713.2
-  dur: 4.7
+  t0: 679.0
+  dur: 6.1
   source_line: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5p_p33_03.jpg
     from_words: Even so, by
-    seconds: 2.3
+    seconds: 2.5
     text:
       type: key phrase
       words: By our arithmetic
       arrives_on: our arithmetic
-      at_about_s: 713.9
+      at_about_s: 680.8
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_ksc_2011_3304.jpg
     from_words: was about 10
-    seconds: 2.5
+    seconds: 3.6
     text:
       type: sum
       words: About $10 billion short
       arrives_on: 10 billion
-      at_about_s: 716.2
+      at_about_s: 683.0
       place: bottom left
     credit: 'Photo: NASA, April 2011'
     layout: sum
@@ -3473,7 +3473,7 @@ scenes:
   scene: p43.1
   headline: The pile shrank in Q3 2026
   spoken: All the while, the pile was shrinking. Together, SpaceX's cash and the money it had lent to governments fell by about as much in just three months.
-  t0: 718.0
+  t0: 685.1
   dur: 9.8
   source_line: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum.
   pictures:
@@ -3484,18 +3484,18 @@ scenes:
       type: key phrase
       words: While SpaceX was building
       arrives_on: shrinking
-      at_about_s: 719.7
+      at_about_s: 686.8
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_ksc_20200515_ph_kls01_0122.jpg
     from_words: Together, SpaceX's cash
-    seconds: 7.2
+    seconds: 7.3
     text:
       type: date
       words: In just three months
       arrives_on: three months
-      at_about_s: 726.9
+      at_about_s: 693.0
       place: left third
     credit: 'Photo: NASA, May 2020'
     layout: chart
@@ -3519,40 +3519,40 @@ scenes:
   scene: p44.1
   headline: 'Q3 2026: AI took most building spend'
   spoken: Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for AI.
-  t0: 727.8
-  dur: 10.8
+  t0: 694.9
+  dur: 8.6
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
   - file: visuals/backgrounds/v5_p40_01.jpg
     from_words: Now set that
-    seconds: 3.9
+    seconds: 2.5
     text:
       type: key phrase
       words: Building against sales
       arrives_on: sells
-      at_about_s: 731.3
+      at_about_s: 696.7
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p44_01.jpg
     from_words: For every dollar
-    seconds: 4.2
+    seconds: 3.6
     text:
       type: figure
       words: 'AI: about $2.18 built per $1 of sales'
       arrives_on: 2 dollars
-      at_about_s: 735.9
+      at_about_s: 699.4
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p30_04.jpg
     from_words: 2 dollars and
-    seconds: 2.6
+    seconds: 2.5
     text:
       type: label
       words: Building for AI
       arrives_on: for AI
-      at_about_s: 738.1
+      at_about_s: 703.0
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -3561,8 +3561,8 @@ scenes:
   scene: p44.2
   headline: 'Rockets and Starlink: less'
   spoken: For the rockets it was about 91 cents, and for Starlink only about 29 cents. AI took most of the building money.
-  t0: 738.6
-  dur: 7.5
+  t0: 703.5
+  dur: 8.8
   source_line: SpaceX Q3 2026 release; our sums.
   pictures:
   - file: visuals/archive/nasa_nhq20260213_admin_0009.jpg
@@ -3572,7 +3572,7 @@ scenes:
       type: figure
       words: 'Rockets: about 91 cents built per $1 of sales'
       arrives_on: 91 cents
-      at_about_s: 740.5
+      at_about_s: 705.2
       place: top right
     credit: 'Photo: NASA, February 2026'
     layout: photo
@@ -3583,18 +3583,18 @@ scenes:
       type: figure
       words: 'Starlink: about 29 cents built per $1 of sales'
       arrives_on: 29 cents
-      at_about_s: 743.1
+      at_about_s: 707.8
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p42_02.jpg
     from_words: AI took most
-    seconds: 2.4
+    seconds: 3.8
     text:
       type: key phrase
       words: AI took most of the building money
       arrives_on: most of the building
-      at_about_s: 744.2
+      at_about_s: 709.9
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -3624,18 +3624,18 @@ scenes:
   scene: p45.1
   headline: Building spend outgrew sales in 2026
   spoken: And it wasn't a one-off. In the first nine months of 2026, sales almost doubled from a year earlier, to 27.1 billion dollars. Spending on building more than tripled. The gap was getting wider.
-  t0: 746.0
-  dur: 12.7
+  t0: 712.3
+  dur: 14.4
   source_line: SpaceX Q3 2026 10-Q and release; our sums.
   pictures:
   - file: visuals/archive/nasa_ksc_20201206_ph_kls01_0004.jpg
     from_words: And it wasn't
-    seconds: 8.1
+    seconds: 9.6
     text:
       type: figure
       words: 'Sales almost doubled: $27.1 billion'
       arrives_on: 27.1 billion
-      at_about_s: 752.7
+      at_about_s: 719.4
       place: bottom left
     credit: 'Photo: NASA, December 2020'
     layout: chart
@@ -3657,12 +3657,12 @@ scenes:
         colour: yellow
   - file: visuals/backgrounds/v5p_p45_02.jpg
     from_words: Spending on building
-    seconds: 4.6
+    seconds: 4.8
     text:
       type: key phrase
       words: Spending on building more than tripled
       arrives_on: tripled
-      at_about_s: 756.4
+      at_about_s: 724.1
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -3687,40 +3687,40 @@ scenes:
   scene: p46.1
   headline: 'Work lined up: backlog'
   spoken: But there is work lined up, which SpaceX calls its backlog. Customers have signed up for it, and sometimes already paid, but it isn't done yet.
-  t0: 758.7
-  dur: 9.5
+  t0: 726.7
+  dur: 8.7
   source_line: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4 (11 Jun 2026); our sums.
   pictures:
   - file: visuals/archive/nasa_ksc_20211002_ph_dnq01_0044.jpg
     from_words: But there is
-    seconds: 4.0
+    seconds: 3.6
     text:
       type: name
       words: 'SpaceX calls it backlog'
       arrives_on: backlog
-      at_about_s: 762.1
+      at_about_s: 729.8
       place: top right
     credit: 'Photo: NASA, October 2021'
     layout: photo
   - file: visuals/backgrounds/v5_p46_01.jpg
     from_words: Customers have signed
-    seconds: 3.2
+    seconds: 2.6
     text:
       type: label
       words: Signed up, sometimes already paid
       arrives_on: signed up
-      at_about_s: 763.8
+      at_about_s: 731.4
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_ksc_20240523_ph_ilw01_0285.jpg
     from_words: already paid, but
-    seconds: 2.3
+    seconds: 2.5
     text:
       type: key phrase
       words: Not done yet
       arrives_on: done yet
-      at_about_s: 767.6
+      at_about_s: 734.5
       place: left third
     credit: 'Photo: NASA, May 2024'
     layout: photo
@@ -3729,29 +3729,29 @@ scenes:
   scene: p46.2
   headline: 'Backlog: $28.4bn to $63bn'
   spoken: At the end of 2025, that came to 28.4 billion dollars. Nine months later, it was 63 billion, and SpaceX expects about two thirds of it to count as sales within a year.
-  t0: 768.2
-  dur: 10.9
+  t0: 735.4
+  dur: 12.3
   source_line: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4 (11 Jun 2026); our sums.
   pictures:
   - file: visuals/archive/nasa_nhq202212130018.jpg
     from_words: At the end
-    seconds: 3.5
+    seconds: 4.5
     text:
       type: figure
       words: 'End of 2025: $28.4 billion'
       arrives_on: 28.4 billion
-      at_about_s: 770.3
+      at_about_s: 738.1
       place: top right
     credit: 'Photo: NASA, December 2022'
     layout: photo
   - file: visuals/archive/nasa_ksc_20230626_ph_fmx01_0087.jpg
     from_words: Nine months later,
-    seconds: 2.7
+    seconds: 3.8
     text:
       type: figure
       words: 'Nine months later: $63 billion'
       arrives_on: 63 billion
-      at_about_s: 773.4
+      at_about_s: 741.9
       place: bottom left
     credit: 'Photo: NASA, June 2023'
     layout: chart
@@ -3772,12 +3772,12 @@ scenes:
         colour: yellow
   - file: visuals/archive/nasa_iss074e0719682.jpg
     from_words: SpaceX expects about
-    seconds: 4.7
+    seconds: 4.0
     text:
       type: sum
       words: About 2/3 expected in a year
       arrives_on: two thirds
-      at_about_s: 775.9
+      at_about_s: 745.1
       place: top right
     credit: 'Photo: NASA, June 2026'
     layout: photo
@@ -3786,18 +3786,18 @@ scenes:
   scene: p46.3
   headline: An order for the Moon
   spoken: One of the new orders is to land cargo on the Moon with Starship.
-  t0: 779.2
-  dur: 4.3
+  t0: 747.7
+  dur: 3.8
   source_line: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4 (11 Jun 2026); our sums.
   pictures:
   - file: visuals/archive/nasa_art002e009282.jpg
     from_words: One of the
-    seconds: 4.3
+    seconds: 3.8
     text:
       type: label
       words: Cargo to the Moon
       arrives_on: Moon
-      at_about_s: 782.1
+      at_about_s: 750.4
       place: bottom right
       arrow_to_xy:
       - 0.5
@@ -3809,40 +3809,40 @@ scenes:
   scene: p47.1
   headline: 'Starship''s first orbit: Q3 2026'
   spoken: That rocket is still new. Starship reached orbit for the first time in the third quarter of 2026, carrying 26 Starlink satellites of a new generation.
-  t0: 783.5
-  dur: 10.3
+  t0: 751.5
+  dur: 10.8
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/backgrounds/v5_p28_01.jpg
     from_words: That rocket is
-    seconds: 4.0
+    seconds: 2.9
     text:
       type: label
       words: Starship is still new
       arrives_on: reached orbit
-      at_about_s: 783.9
+      at_about_s: 754.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_iss072e220043.jpg
     from_words: for the first
-    seconds: 2.6
+    seconds: 3.1
     text:
       type: date
       words: An earlier Starship launch
       arrives_on: first time
-      at_about_s: 787.9
+      at_about_s: 755.0
       place: bottom left
     credit: 'Photo: NASA, November 2024'
     layout: photo
   - file: visuals/backgrounds/v5w_p47f.jpg
     from_words: carrying 26 Starlink
-    seconds: 3.7
+    seconds: 4.8
     text:
       type: figure
       words: 26 new-generation Starlink satellites
       arrives_on: '26'
-      at_about_s: 790.5
+      at_about_s: 756.4
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -3851,18 +3851,18 @@ scenes:
   scene: p47.2
   headline: Starship's first revenue flight
   spoken: SpaceX says it was also Starship's first mission to bring in revenue.
-  t0: 793.8
-  dur: 4.7
+  t0: 762.3
+  dur: 2.5
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/archive/nasa_acd25_0156_012.jpg
     from_words: first mission to
-    seconds: 4.7
+    seconds: 2.5
     text:
       type: key phrase
       words: 'SpaceX: first mission to bring in revenue'
       arrives_on: revenue
-      at_about_s: 796.6
+      at_about_s: 764.1
       place: top right
     credit: 'Photo: NASA, July 2025, wind-tunnel model'
     layout: photo
@@ -3871,30 +3871,30 @@ scenes:
   scene: p47.3
   headline: Both halves caught
   spoken: Then, in December 2026, SpaceX launched a Starship and caught both halves of it back at the launch tower.
-  t0: 798.5
-  dur: 7.7
+  t0: 764.8
+  dur: 6.8
   source_line: SpacePolicyOnline, 22 Dec 2026.
   pictures:
   - file: visuals/backgrounds/v7_p47_booster.jpg
     from_words: Then, in
-    seconds: 3.5
+    seconds: 4.3
     text:
       type: date
       words: 'December 2026: the booster'
       arrives_on: December 2026
       place: bottom left
-      at_about_s: 798.9
+      at_about_s: 765.8
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v7_p47_ship.jpg
     from_words: caught both
-    seconds: 4.2
+    seconds: 2.5
     text:
       type: date
       words: '22 December: the ship'
       arrives_on: both halves
       place: bottom left
-      at_about_s: 802.4
+      at_about_s: 769.6
     credit: ILLUSTRATION
     layout: photo
   link_to_next: why he says it matters
@@ -3902,24 +3902,24 @@ scenes:
   scene: p47.4
   headline: On reusing rockets
   spoken: Being able to reuse a rocket, Musk wrote, is "the fundamental breakthrough needed to make life multiplanetary".
-  t0: 806.2
-  dur: 7.0
+  t0: 771.6
+  dur: 6.8
   source_line: Elon Musk on X, 22 Dec 2026, as printed by SpacePolicyOnline.
   pictures:
   - file: visuals/backgrounds/v6_p47_mars.jpg
     from_words: Being able
-    seconds: 3.1
+    seconds: 2.5
     text:
       type: key phrase
       words: Musk on reusing rockets
       arrives_on: reuse a rocket
       place: bottom left
-      at_about_s: 806.6
+      at_about_s: 772.5
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p23_04.jpg
     from_words: is "the
-    seconds: 3.9
+    seconds: 4.3
     text:
       type: quote
       words: '"the fundamental breakthrough needed to make life multiplanetary"'
@@ -3929,7 +3929,7 @@ scenes:
       when: 22 December 2026
       where: On reusability, in a post on X
       design: note
-      at_about_s: 809.7
+      at_about_s: 774.5
     credit: ILLUSTRATION
     layout: photo
   link_to_next: new satellites on board
@@ -3937,29 +3937,29 @@ scenes:
   scene: p48.1
   headline: 'Planned: a new spaceport'
   spoken: Huge plans are riding on it. Thousands of flights a year would leave from a new spaceport in Louisiana, with the first launch targeted for 2029.
-  t0: 813.3
-  dur: 9.8
+  t0: 778.4
+  dur: 9.5
   source_line: SpaceX Q3 2026 release; Louisiana state release, 25 Aug 2026.
   pictures:
   - file: visuals/backgrounds/v5_p48_04.jpg
     from_words: Huge plans are
-    seconds: 3.8
+    seconds: 3.4
     text:
       type: key phrase
       words: 'Louisiana plan: thousands of flights a year'
       arrives_on: Thousands of flights
-      at_about_s: 815.1
+      at_about_s: 780.9
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p48_03.jpg
     from_words: would leave from
-    seconds: 6.0
+    seconds: 6.1
     text:
       type: name
       words: 'Louisiana: first launch targeted 2029'
       arrives_on: Louisiana
-      at_about_s: 819.6
+      at_about_s: 783.9
       place: top right
     credit: ILLUSTRATION
     layout: map
@@ -3993,29 +3993,29 @@ scenes:
   scene: p48.2
   headline: What Starlink gets
   spoken: Starlink, meanwhile, gets more of those new satellites and the ground stations that talk to them.
-  t0: 823.1
-  dur: 6.7
+  t0: 787.9
+  dur: 5.4
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/backgrounds/v5p_p48_02.jpg
     from_words: Starlink, meanwhile, gets
-    seconds: 3.8
+    seconds: 2.9
     text:
       type: label
       words: More of those new satellites
       arrives_on: satellites
-      at_about_s: 826.1
+      at_about_s: 790.7
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p48_06.jpg
     from_words: and the ground
-    seconds: 2.9
+    seconds: 2.5
     text:
       type: label
       words: Ground stations
       arrives_on: ground stations
-      at_about_s: 827.4
+      at_about_s: 791.6
       place: top right
       arrow_to_xy:
       - 0.5
@@ -4027,29 +4027,29 @@ scenes:
   scene: p49.1
   headline: 'The biggest bill: AI'
   spoken: The biggest bill, though, is for AI. Think of data centres full of chips, measured by the electricity they can draw.
-  t0: 829.8
-  dur: 7.7
+  t0: 793.3
+  dur: 7.0
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
   - file: visuals/backgrounds/v5_p49_06.jpg
     from_words: The biggest bill,
-    seconds: 2.7
+    seconds: 2.8
     text:
       type: key phrase
       words: Data centres full of chips
       arrives_on: for AI
-      at_about_s: 831.7
+      at_about_s: 795.2
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p49_03.jpg
     from_words: of data centres
-    seconds: 5.0
+    seconds: 4.2
     text:
       type: label
       words: 'Data centres: measured in electricity'
       arrives_on: electricity
-      at_about_s: 835.7
+      at_about_s: 798.9
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
@@ -4058,29 +4058,29 @@ scenes:
   scene: p49.2
   headline: SpaceX's AI computing nearly tripled
   spoken: SpaceX's computing capacity nearly tripled in a year, to 1.7 gigawatts by September 2026.
-  t0: 837.5
-  dur: 6.1
+  t0: 800.3
+  dur: 6.8
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
   - file: visuals/backgrounds/v5w_p49a.jpg
     from_words: SpaceX's computing capacity
-    seconds: 3.4
+    seconds: 2.9
     text:
       type: key phrase
       words: Nearly tripled in a year
       arrives_on: nearly tripled
-      at_about_s: 839.6
+      at_about_s: 802.1
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p49_10.jpg
     from_words: year, to 1.7
-    seconds: 2.7
+    seconds: 3.9
     text:
       type: figure
       words: 1.7 gigawatts, September 2026
       arrives_on: 1.7 gigawatts
-      at_about_s: 841.4
+      at_about_s: 804.0
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -4089,29 +4089,29 @@ scenes:
   scene: p49.3
   headline: SpaceX to rent AI equipment
   spoken: An investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI equipment. SpaceX will rent it over about five years, rather than pay for it all at once.
-  t0: 843.6
-  dur: 14.4
+  t0: 807.1
+  dur: 14.2
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
   - file: visuals/backgrounds/v5w_p49d.jpg
     from_words: An investment vehicle
-    seconds: 4.7
+    seconds: 3.7
     text:
       type: name
       words: 'Equipment buyer: linked to Apollo'
       arrives_on: Apollo
-      at_about_s: 846.5
+      at_about_s: 809.6
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p49_05.jpg
     from_words: has agreed to
-    seconds: 9.7
+    seconds: 10.5
     text:
       type: figure
       words: Rent over about five years
       arrives_on: five years
-      at_about_s: 850.3
+      at_about_s: 818.6
       place: bottom left
     credit: ILLUSTRATION
     layout: sum
@@ -4138,29 +4138,29 @@ scenes:
   scene: p49.4
   headline: 'Terafab: a chip project'
   spoken: Two other plans are less certain. One is Terafab, a chip project with Tesla and Intel, whose first phase Texas put at more than 16.8 billion dollars. Musk called it "the most epic chip-building effort",
-  t0: 858.0
-  dur: 13.5
+  t0: 821.3
+  dur: 13.2
   source_line: SpaceX 424B4 (11 Jun 2026); Texas Governor's release, 6 Aug 2026.
   pictures:
   - file: visuals/backgrounds/v5q_p49_c09.jpg
     from_words: Two other plans
-    seconds: 5.8
+    seconds: 5.7
     text:
       type: name
       words: Terafab, with Tesla and Intel
       arrives_on: Terafab
-      at_about_s: 860.8
+      at_about_s: 824.2
       place: bottom right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p49_03.jpg
     from_words: whose first phase
-    seconds: 4.2
+    seconds: 4.7
     text:
       type: figure
       words: 'Texas: first phase over $16.8bn'
       arrives_on: 16.8 billion
-      at_about_s: 866.6
+      at_about_s: 829.3
       place: top right
     credit: ILLUSTRATION
     layout: map
@@ -4177,12 +4177,12 @@ scenes:
       view: Texas
   - file: visuals/backgrounds/v5_musk3.jpg
     from_words: Musk called it
-    seconds: 3.5
+    seconds: 2.8
     text:
       type: quote
       words: 'Musk: "the most epic chip-building effort"'
       arrives_on: the most epic
-      at_about_s: 869.1
+      at_about_s: 832.7
       place: right third
     credit: PAINTED PORTRAIT
     layout: photo
@@ -4191,29 +4191,29 @@ scenes:
   scene: p49.5
   headline: Two less certain plans
   spoken: but SpaceX's own prospectus had warned that it might not succeed. The other is to put AI computers in orbit.
-  t0: 871.5
-  dur: 7.3
+  t0: 834.5
+  dur: 6.5
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
   - file: visuals/backgrounds/v7_terafab.jpg
     from_words: but SpaceX's own
-    seconds: 4.5
+    seconds: 4.0
     text:
       type: key phrase
       words: 'Prospectus: Terafab may not be successful'
       arrives_on: might not succeed
-      at_about_s: 874.7
+      at_about_s: 837.4
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_p49_08.jpg
     from_words: The other is
-    seconds: 2.8
+    seconds: 2.5
     text:
       type: label
       words: AI computers in orbit
       arrives_on: in orbit
-      at_about_s: 878.2
+      at_about_s: 840.3
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -4225,29 +4225,29 @@ scenes:
   scene: p49.6
   headline: 'SpaceX''s plan: AI in orbit'
   spoken: In SpaceX's words, "We expect to begin deploying our orbital AI compute satellites as early as 2028".
-  t0: 878.8
-  dur: 6.8
+  t0: 841.0
+  dur: 7.5
   source_line: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).
   pictures:
   - file: visuals/backgrounds/v5q_p49_c11.jpg
     from_words: In SpaceX's words,
-    seconds: 2.5
+    seconds: 2.6
     text:
       type: quote
       words: '"We expect to begin deploying"'
       arrives_on: We expect
-      at_about_s: 880.0
+      at_about_s: 843.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p49_05.jpg
     from_words: deploying our orbital
-    seconds: 4.3
+    seconds: 4.9
     text:
       type: date
       words: As early as 2028
       arrives_on: '2028'
-      at_about_s: 885.3
+      at_about_s: 847.4
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -4256,18 +4256,18 @@ scenes:
   scene: p50.1
   headline: Good news too
   spoken: There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit
-  t0: 885.6
-  dur: 13.5
+  t0: 848.5
+  dur: 11.7
   source_line: SpaceX Q3 2026 release; 10-Q.
   pictures:
   - file: visuals/backgrounds/v5p_p50_01.jpg
     from_words: There is good
-    seconds: 8.6
+    seconds: 7.3
     text:
       type: figure
       words: 'Starlink profit: about double a year earlier'
       arrives_on: double
-      at_about_s: 892.6
+      at_about_s: 854.8
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -4288,12 +4288,12 @@ scenes:
         colour: lime
   - file: visuals/backgrounds/v5r_p50_01.jpg
     from_words: And in that
-    seconds: 4.9
+    seconds: 4.4
     text:
       type: key phrase
       words: 'AI: operating profit in Q3'
       arrives_on: operating profit
-      at_about_s: 897.8
+      at_about_s: 852.5
       place: bottom left
     credit: ILLUSTRATION
     layout: sum
@@ -4310,18 +4310,18 @@ scenes:
   scene: p50.2
   headline: For one quarter
   spoken: for the first time in the figures SpaceX has published. The biggest spender had, for one quarter, covered its own running costs.
-  t0: 899.1
-  dur: 8.7
+  t0: 860.2
+  dur: 7.2
   source_line: SpaceX Q3 2026 release; 10-Q.
   pictures:
   - file: visuals/backgrounds/v5_p02_01.jpg
     from_words: for the first
-    seconds: 8.7
+    seconds: 7.2
     text:
       type: key phrase
       words: In the figures SpaceX has published
       arrives_on: published
-      at_about_s: 902.1
+      at_about_s: 862.1
       place: bottom left
     credit: ILLUSTRATION
     layout: list
@@ -4341,8 +4341,8 @@ scenes:
   scene: p51.1
   headline: One customer, 34.5 percent
   spoken: The filings also set out what could go wrong. A single customer of the AI business accounted for 34.5 percent of SpaceX's sales in that same quarter.
-  t0: 907.8
-  dur: 10.1
+  t0: 867.4
+  dur: 9.6
   source_line: SpaceX 10-Q Q3 2026, Concentration of risk.
   pictures:
   - file: visuals/backgrounds/v5q_p51_c01.jpg
@@ -4352,18 +4352,18 @@ scenes:
       type: key phrase
       words: What could go wrong
       arrives_on: go wrong
-      at_about_s: 910.3
+      at_about_s: 869.7
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p51_02.jpg
     from_words: of the AI
-    seconds: 7.0
+    seconds: 6.5
     text:
       type: figure
       words: 'One customer: 34.5 percent of sales'
       arrives_on: 34.5 percent
-      at_about_s: 914.4
+      at_about_s: 873.2
       place: bottom left
     credit: ILLUSTRATION
     layout: chart
@@ -4379,20 +4379,20 @@ scenes:
   link_to_next: the filing does not name it
 - paragraph: 51
   scene: p51.2
-  headline: And if it left?
+  headline: If that customer left
   spoken: The filing doesn't name it. In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic. But if that one customer left, about a third of the company's sales would go with it.
-  t0: 917.9
-  dur: 9.2
+  t0: 877.0
+  dur: 12.5
   source_line: SpaceX 10-Q Q3 2026, Concentration of risk; Bloomberg, 29 Oct 2026, as reported by Investing.com.
   pictures:
   - file: visuals/backgrounds/v5_p56_02.jpg
     from_words: The filing doesn't
-    seconds: 2.6
+    seconds: 2.8
     text:
       type: key phrase
       words: Not named in the filing
       arrives_on: name it
-      at_about_s: 919.2
+      at_about_s: 878.4
       place: left third
     credit: ILLUSTRATION
     layout: document
@@ -4408,24 +4408,24 @@ scenes:
       note: 'Not named: our words'
   - file: visuals/backgrounds/v5q_p51_c03.jpg
     from_words: In October 2026
-    seconds: 3.6
+    seconds: 5.0
     text:
       type: key phrase
       words: 'Bloomberg report, 29 October 2026: it was Anthropic'
       small: From one anonymous source
       arrives_on: Bloomberg
-      at_about_s: 921.4
+      at_about_s: 881.1
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p51_02.jpg
     from_words: But if that
-    seconds: 3.0
+    seconds: 4.7
     text:
       type: sum
       words: About a third of sales would go
       arrives_on: a third
-      at_about_s: 925.0
+      at_about_s: 887.4
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -4436,15 +4436,15 @@ scenes:
         shown: About a third
         label: of sales would go with it
         claim: c165
-        'on': a third
+        'on': But if
         colour: yellow
   link_to_next: Musk is on the risk list too
 - paragraph: 52
   scene: p52.1
   headline: 'Depending on Musk: a named risk'
   spoken: Musk himself is on that list too. Once the shares were sold, the prospectus said,
-  t0: 927.1
-  dur: 5.4
+  t0: 889.5
+  dur: 5.0
   source_line: SpaceX 424B4 (11 Jun 2026), cover page and Risk Factors.
   pictures:
   - file: visuals/backgrounds/v5_musk4.jpg
@@ -4454,18 +4454,18 @@ scenes:
       type: name
       words: Musk
       arrives_on: Musk
-      at_about_s: 927.1
+      at_about_s: 890.6
       place: left third
     credit: PAINTED PORTRAIT
     layout: photo
   - file: visuals/backgrounds/v5q_p52_c02.jpg
     from_words: the shares were
-    seconds: 2.9
+    seconds: 2.5
     text:
       type: key phrase
       words: The prospectus
       arrives_on: prospectus
-      at_about_s: 931.4
+      at_about_s: 894.2
       place: top right
     credit: ILLUSTRATION
     layout: list
@@ -4485,18 +4485,18 @@ scenes:
   scene: p52.2
   headline: 'Musk: about 82% of votes'
   spoken: he would control about 82 percent of the shareholder votes, enough to decide them on his own. Elsewhere, SpaceX names its dependence on him as a risk.
-  t0: 932.6
-  dur: 10.2
+  t0: 894.5
+  dur: 8.9
   source_line: SpaceX 424B4 (11 Jun 2026), cover page and Risk Factors.
   pictures:
   - file: visuals/backgrounds/v5_p52_02.jpg
     from_words: he would control
-    seconds: 4.2
+    seconds: 3.9
     text:
       type: figure
       words: About 82 percent of shareholder votes
       arrives_on: 82 percent
-      at_about_s: 934.2
+      at_about_s: 895.8
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -4511,23 +4511,23 @@ scenes:
         colour: yellow
   - file: visuals/backgrounds/v5q_p52_c03.jpg
     from_words: enough to decide
-    seconds: 3.0
+    seconds: 2.5
     text:
       type: key phrase
       words: Enough to decide them on his own
       arrives_on: on his own
-      at_about_s: 938.2
+      at_about_s: 899.1
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p52_02.jpg
     from_words: SpaceX names its
-    seconds: 3.1
+    seconds: 2.5
     text:
       type: key phrase
       words: 'Dependence on him: a named risk'
       arrives_on: dependence
-      at_about_s: 940.9
+      at_about_s: 901.8
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
@@ -4536,18 +4536,18 @@ scenes:
   scene: p53.1
   headline: Not every number is up
   spoken: Not every number is going up, either. Launches fell to 35 in the third quarter of 2026, from 44 a year earlier.
-  t0: 942.7
-  dur: 7.3
+  t0: 903.4
+  dur: 8.1
   source_line: SpaceX Q3 2026 release; 10-Q.
   pictures:
   - file: visuals/archive/nasa_nhq202608300023.jpg
     from_words: Not every number
-    seconds: 4.7
+    seconds: 5.6
     text:
       type: date
       words: Third quarter, 2025 and 2026
       arrives_on: third quarter of 2026
-      at_about_s: 944.5
+      at_about_s: 907.9
       place: left third
     credit: 'Photo: NASA, August 2026'
     layout: chart
@@ -4568,12 +4568,12 @@ scenes:
         colour: orange
   - file: visuals/archive/nasa_ksc_2012_2939.jpg
     from_words: '2026, from'
-    seconds: 2.6
+    seconds: 2.5
     text:
       type: figure
       words: 'Q3 2026 launches: 35, down from 44'
       arrives_on: '44'
-      at_about_s: 948.0
+      at_about_s: 910.1
       place: top right
     credit: 'Photo: NASA, May 2012'
     layout: photo
@@ -4582,29 +4582,29 @@ scenes:
   scene: p53.2
   headline: 'Starlink: more subscribers, each paying less'
   spoken: Starlink kept adding consumer subscribers, but each one paid less on average than a year before.
-  t0: 950.0
-  dur: 6.7
+  t0: 911.5
+  dur: 6.3
   source_line: SpaceX Q3 2026 release; 10-Q.
   pictures:
   - file: visuals/backgrounds/v5t_p53.jpg
     from_words: Starlink kept adding
-    seconds: 3.1
+    seconds: 2.5
     text:
       type: key phrase
       words: More consumer subscribers
       arrives_on: subscribers
-      at_about_s: 952.2
+      at_about_s: 913.5
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p24_03.jpg
     from_words: but each one
-    seconds: 3.6
+    seconds: 3.8
     text:
       type: key phrase
       words: Each paid less on average
       arrives_on: paid less
-      at_about_s: 954.0
+      at_about_s: 915.1
       place: top right
     credit: ILLUSTRATION
     layout: chart
@@ -4628,29 +4628,29 @@ scenes:
   scene: p54.1
   headline: Join up with Tesla?
   spoken: And for a few weeks, SpaceX might have joined up with Tesla, the electric-car maker Musk also runs.
-  t0: 956.7
-  dur: 6.6
+  t0: 917.8
+  dur: 6.0
   source_line: SpaceX 10-Q, Q3 2026, MD&A; 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/backgrounds/v5_p54_01.jpg
     from_words: And for a
-    seconds: 4.0
+    seconds: 3.5
     text:
       type: label
       words: 'Tesla: electric cars'
       arrives_on: Tesla
-      at_about_s: 960.3
+      at_about_s: 920.8
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5_musk5.jpg
     from_words: the electric-car maker
-    seconds: 2.6
+    seconds: 2.5
     text:
       type: name
       words: Musk runs both
       arrives_on: also runs
-      at_about_s: 962.6
+      at_about_s: 922.9
       place: right third
     credit: PAINTED PORTRAIT
     layout: photo
@@ -4659,29 +4659,29 @@ scenes:
   scene: p54.2
   headline: A special committee
   spoken: Word came on 20 October 2026, when SpaceX said its board had set up a special committee to look at combining the two.
-  t0: 963.3
-  dur: 7.9
+  t0: 923.8
+  dur: 7.3
   source_line: SpaceX 10-Q, Q3 2026, MD&A.
   pictures:
   - file: visuals/backgrounds/v5q_p54_c02.jpg
     from_words: Word came on
-    seconds: 3.8
+    seconds: 4.3
     text:
       type: date
       words: Announced 20 October 2026
       arrives_on: 20 October 2026
-      at_about_s: 964.2
+      at_about_s: 924.6
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5s_p54_01.jpg
     from_words: had set up
-    seconds: 4.1
+    seconds: 3.0
     text:
       type: label
       words: Special committee
       arrives_on: special committee
-      at_about_s: 967.9
+      at_about_s: 929.0
       place: top right
     credit: ILLUSTRATION
     layout: photo
@@ -4690,40 +4690,40 @@ scenes:
   scene: p55.1
   headline: Nothing came of it
   spoken: Nothing came of it. On 7 December 2026, SpaceX said the two sides were "unable to reach agreement on price and other terms". It would carry on as a separate company.
-  t0: 971.2
-  dur: 10.9
+  t0: 931.1
+  dur: 12.5
   source_line: SpaceX 8-K, 7 Dec 2026.
   pictures:
   - file: visuals/backgrounds/v5_p54_04.jpg
     from_words: Nothing came of
-    seconds: 2.5
+    seconds: 4.9
     text:
       type: date
       words: 7 December 2026
       arrives_on: 7 December 2026
-      at_about_s: 972.7
+      at_about_s: 933.4
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5r_p55_02.jpg
     from_words: SpaceX said the
-    seconds: 5.7
+    seconds: 5.1
     text:
       type: quote
       words: '"unable to reach agreement on price and other terms"'
       arrives_on: unable
-      at_about_s: 975.9
+      at_about_s: 938.1
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_ksc_20250226_ph_kwc01_0001.jpg
     from_words: It would carry
-    seconds: 2.7
+    seconds: 2.5
     text:
       type: key phrase
       words: A separate company
       arrives_on: separate company
-      at_about_s: 980.9
+      at_about_s: 942.7
       place: left third
     credit: 'Photo: NASA, February 2025'
     layout: photo
@@ -4732,18 +4732,18 @@ scenes:
   scene: p56.1
   headline: Two open questions
   spoken: The filings leave two big questions open. Will SpaceX itself name that one customer? How will the share-sale money be split between AI, launch and satellites?
-  t0: 982.1
-  dur: 9.6
+  t0: 943.6
+  dur: 10.3
   source_line: SpaceX 10-Q Q3 2026; 424B4 (11 Jun 2026).
   pictures:
   - file: visuals/archive/nasa_iss072e005655.jpg
     from_words: The filings leave
-    seconds: 9.6
+    seconds: 10.3
     text:
       type: key phrase
       words: Between AI, launch and satellites
       arrives_on: between AI
-      at_about_s: 988.9
+      at_about_s: 950.9
       place: top right
     credit: 'Photo: NASA, September 2024'
     layout: sum
@@ -4764,18 +4764,18 @@ scenes:
   scene: p57.1
   headline: Founder, investors, then NASA
   spoken: So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery. After that came the millions of people paying for Starlink.
-  t0: 991.7
-  dur: 14.2
+  t0: 953.9
+  dur: 13.0
   source_line: SEC filing index; NASA SP-2014-617 (2014); SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.
   pictures:
   - file: visuals/backgrounds/v5p_p57_01.jpg
     from_words: So who has
-    seconds: 5.1
+    seconds: 5.5
     text:
       type: label
       words: Founder and private investors
       arrives_on: founder
-      at_about_s: 994.6
+      at_about_s: 957.6
       place: top right
       arrow_to_xy:
       - 0.3
@@ -4815,18 +4815,18 @@ scenes:
       type: label
       words: 'NASA: per milestone, per delivery'
       arrives_on: NASA
-      at_about_s: 997.5
+      at_about_s: 960.0
       place: top right
     credit: 'Photo: NASA, March 2019'
     layout: photo
   - file: visuals/archive/nasa_iss062e082060.jpg
     from_words: After that came
-    seconds: 4.2
+    seconds: 2.6
     text:
       type: label
       words: People paying for Starlink
       arrives_on: Starlink
-      at_about_s: 1005.2
+      at_about_s: 967.3
       place: bottom right
     credit: 'Photo: NASA, March 2020'
     layout: photo
@@ -4835,29 +4835,29 @@ scenes:
   scene: p57.2
   headline: Then shares and bonds
   spoken: Since June 2026, the new money has come from the buyers of its shares and its bonds.
-  t0: 1005.9
-  dur: 5.6
+  t0: 966.9
+  dur: 7.3
   source_line: SEC filing index; NASA SP-2014-617 (2014); SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.
   pictures:
   - file: visuals/backgrounds/v5p_p57_04.jpg
     from_words: Since June 2026,
-    seconds: 2.6
+    seconds: 4.0
     text:
       type: date
       words: Since June 2026
       arrives_on: June 2026
-      at_about_s: 1006.3
+      at_about_s: 968.4
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/backgrounds/v5p_p57_05.jpg
     from_words: from the buyers
-    seconds: 3.0
+    seconds: 3.3
     text:
       type: label
       words: Buyers of shares and bonds
       arrives_on: bonds
-      at_about_s: 1011.1
+      at_about_s: 972.9
       place: top right
       arrow_to_xy:
       - 0.5
@@ -4899,40 +4899,40 @@ scenes:
   scene: p57.3
   headline: 'Our reading: new money'
   spoken: Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces. On our reading of the figures, that new money is paying the difference.
-  t0: 1011.5
-  dur: 12.9
+  t0: 974.2
+  dur: 11.2
   source_line: SEC filing index; NASA SP-2014-617 (2014); SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.
   pictures:
   - file: visuals/backgrounds/v5r_p37_04.jpg
     from_words: Most of what
-    seconds: 2.7
+    seconds: 2.5
     text:
       type: key phrase
       words: Most of the building is for AI
       arrives_on: for AI
-      at_about_s: 1013.5
+      at_about_s: 975.3
       place: top right
     credit: ILLUSTRATION
     layout: photo
   - file: visuals/archive/nasa_ksc_20230314_ph_kno07_0013.jpg
     from_words: all that building
-    seconds: 5.3
+    seconds: 3.8
     text:
       type: key phrase
       words: Building costs more than the business's own cash
       arrives_on: costs more
-      at_about_s: 1015.7
+      at_about_s: 977.6
       place: left third
     credit: 'Photo: NASA, March 2023'
     layout: photo
   - file: visuals/archive/nasa_iss072e004110.jpg
     from_words: On our reading
-    seconds: 4.8
+    seconds: 4.9
     text:
       type: key phrase
       words: 'On our reading: new money pays the difference'
       arrives_on: difference
-      at_about_s: 1023.5
+      at_about_s: 984.3
       place: bottom left
     credit: 'Photo: NASA, September 2024'
     layout: sum
@@ -4959,18 +4959,18 @@ scenes:
   scene: p58.1
   headline: Three things to come
   spoken: Three things are still to come. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking.
-  t0: 1024.4
-  dur: 9.5
+  t0: 985.4
+  dur: 9.0
   source_line: SpaceX Q3 2026 release.
   pictures:
   - file: visuals/backgrounds/v5_p58_01.jpg
     from_words: Three things are
-    seconds: 9.5
+    seconds: 9.0
     text:
       type: key phrase
       words: 1. Next quarterly results
       arrives_on: quarterly results
-      at_about_s: 1027.4
+      at_about_s: 989.3
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -4990,29 +4990,29 @@ scenes:
   scene: p59.1
   headline: '12 June 2027: lock-up ends'
   spoken: On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them, though that money would go to him, not to SpaceX.
-  t0: 1033.9
-  dur: 13.6
+  t0: 994.4
+  dur: 14.1
   source_line: SpaceX 424B4 (11 Jun 2026), Shares Eligible for Future Sale.
   pictures:
   - file: visuals/backgrounds/v5_musk6.jpg
     from_words: On 12 June
-    seconds: 3.1
+    seconds: 4.7
     text:
       type: date
       words: '2. 12 June 2027: Musk''s lock-up ends'
       arrives_on: 12 June 2027
-      at_about_s: 1034.0
+      at_about_s: 995.1
       place: right third
     credit: PAINTED PORTRAIT
     layout: photo
   - file: visuals/backgrounds/v5_p59_02.jpg
     from_words: the agreement that
-    seconds: 4.4
+    seconds: 3.4
     text:
       type: label
       words: 'Until then: Musk''s shares kept from sale'
       arrives_on: being sold
-      at_about_s: 1039.6
+      at_about_s: 1000.8
       place: top right
       arrow_to_xy:
       - 0.6
@@ -5026,7 +5026,7 @@ scenes:
       type: key phrase
       words: Money would go to him, not SpaceX
       arrives_on: not to SpaceX
-      at_about_s: 1046.5
+      at_about_s: 1006.9
       place: right third
     credit: 'Photo: NASA, December 2022'
     layout: sum
@@ -5053,18 +5053,18 @@ scenes:
   scene: p60.1
   headline: Buying airwaves for phones
   spoken: During 2027, SpaceX also plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones.
-  t0: 1047.4
-  dur: 9.4
+  t0: 1008.5
+  dur: 7.7
   source_line: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.
   pictures:
   - file: visuals/backgrounds/v5_p60_01.jpg
     from_words: During 2027, SpaceX
-    seconds: 3.9
+    seconds: 3.6
     text:
       type: label
       words: 3. Two purchases of airwaves
       arrives_on: airwaves
-      at_about_s: 1051.3
+      at_about_s: 1012.3
       place: top right
       arrow_to_xy:
       - 0.7
@@ -5073,12 +5073,12 @@ scenes:
     layout: photo
   - file: visuals/backgrounds/v5_p60_02.jpg
     from_words: airwaves, the radio
-    seconds: 5.5
+    seconds: 4.1
     text:
       type: label
       words: Radio frequencies to reach ordinary phones
       arrives_on: ordinary phones
-      at_about_s: 1052.3
+      at_about_s: 1015.1
       place: bottom left
       arrow_to_xy:
       - 0.5
@@ -5090,18 +5090,18 @@ scenes:
   scene: p60.2
   headline: SpaceX shares would pay again
   spoken: One will be paid for mostly in new SpaceX shares rather than cash. Once again, its shares would be paying for the next step.
-  t0: 1056.8
-  dur: 8.3
+  t0: 1016.2
+  dur: 7.6
   source_line: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.
   pictures:
   - file: visuals/backgrounds/v5p_p60_01.jpg
     from_words: One will be
-    seconds: 8.3
+    seconds: 7.6
     text:
       type: key phrase
       words: Its shares would pay again
       arrives_on: next step
-      at_about_s: 1059.6
+      at_about_s: 1022.7
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -5123,18 +5123,18 @@ scenes:
   scene: p61.1
   headline: Sources and our question
   spoken: Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings. This video is for education only, not investment advice. Who do you think will pay for SpaceX's next step?
-  t0: 1065.1
-  dur: 13.6
+  t0: 1023.8
+  dur: 12.6
   source_line: ''
   pictures:
   - file: visuals/backgrounds/v5p_p61_01.jpg
     from_words: Every figure here
-    seconds: 10.3
+    seconds: 9.9
     text:
       type: key phrase
       words: 'Every figure: a dated source'
       arrives_on: dated source
-      at_about_s: 1067.3
+      at_about_s: 1025.9
       place: top right
     credit: ILLUSTRATION
     layout: sum
@@ -5149,12 +5149,12 @@ scenes:
         'on': This video
   - file: visuals/backgrounds/v5_p61_02.jpg
     from_words: Who do you
-    seconds: 3.2
+    seconds: 2.7
     text:
       type: key phrase
       words: Who will pay for SpaceX's next step?
       arrives_on: next step
-      at_about_s: 1078.0
+      at_about_s: 1035.6
       place: bottom left
     credit: ILLUSTRATION
     layout: photo
