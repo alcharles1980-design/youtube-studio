@@ -10,3 +10,261 @@ CLAIM-WORDS: 2 to read
 == story_check
 lead Dario Amodei: 16 quote moments at words [151, 189, 307, 589, 640, 724, 841, 916, 1264, 1303, 1339, 1691, 1912, 2134, 2248, 2584] of 2830; longest stretch 352; undated quotes 0
 == precheck --stage script
+PRECHECK zz-anth, stage script
+  PASS  ai_tells          KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)  (1 s)
+  PASS  fix_quotes        FIX-QUOTES: PASS: 0 changed sentence(s) since the reviewed script, 0 without a quoted source line found in research/sources (PILOT_LESSONS 100)
+  PASS  contract script   0 FAIL  (75 s)
+  PASS  quote_ground      QUOTE-GROUND: 0 FAIL, 2 WARN  (68 s)
+  PASS  xbrl_match        XBRL-MATCH: 0 FAIL, 0 WARN
+  PASS  evidence_check    EVIDENCE-CHECK: 0 FAIL, 0 WARN  (1 s)
+PASS: 0 FAIL of 6 checks in 75 s
+stamp: WORK/precheck/zz-anth.script.json (untracked)
+== say.py --check
+         1 | ...Video version v1 (in preparation), writte... -> Video version v1 (in preparation), writte
+         4 | ...ten from outline version 4. One paragraph per line:... -> ten from outline version 4. One paragraph per line:
+     COSTS | ...ever the four jars show: COSTS AS BOOKED, NOT ALL CASH.... -> ever the four jars show: COSTS AS BOOKED, NOT ALL CASH.
+        AS | ...he four jars show: COSTS AS BOOKED, NOT ALL CASH. No... -> he four jars show: COSTS AS BOOKED, NOT ALL CASH. No
+    BOOKED | ...four jars show: COSTS AS BOOKED, NOT ALL CASH. No drawn... -> four jars show: COSTS AS BOOKED, NOT ALL CASH. No drawn
+       NOT | ...s show: COSTS AS BOOKED, NOT ALL CASH. No drawn or ph... -> s show: COSTS AS BOOKED, NOT ALL CASH. No drawn or ph
+       ALL | ...ow: COSTS AS BOOKED, NOT ALL CASH. No drawn or photog... -> ow: COSTS AS BOOKED, NOT ALL CASH. No drawn or photog
+      CASH | ...COSTS AS BOOKED, NOT ALL CASH. No drawn or photographe... -> COSTS AS BOOKED, NOT ALL CASH. No drawn or photographe
+         6 | ...d as a real photograph (R6). Dates are written "25... -> d as a real photograph (R6). Dates are written 25
+        25 | ...(R6). Dates are written "25 July 2023"; the voice sa... -> (R6). Dates are written 25 July twenty twenty-three; the voice sa
+      2023 | ...tes are written "25 July 2023"; the voice says them as... -> tes are written 25 July twenty twenty-three; the voice says them as
+        14 | ...twenty-fifth of July" (V14). Tone, pace and pauses... -> twenty-fifth of July (V14). Tone, pace and pauses
+        96 | ...n drafts/ (PILOT_LESSONS 96). No screen and no line... -> n drafts/ (PILOT_LESSONS 96). No screen and no line
+        30 | ...is made is out (Albert, 30 Dec 2026, 03:28 ET: "Rem... -> is made is out (Albert, 30 Dec twenty twenty-six, 03:28 ET: Rem
+     2026, | ...e is out (Albert, 30 Dec 2026, 03:28 ET: "Remove it").... -> e is out (Albert, 30 Dec twenty twenty-six, 03:28 ET: Remove it).
+        03 | ...ut (Albert, 30 Dec 2026, 03:28 ET: "Remove it").   A... -> ut (Albert, 30 Dec twenty twenty-six, 03:28 ET: Remove it).   A
+        28 | ...(Albert, 30 Dec 2026, 03:28 ET: "Remove it").   Anth... -> (Albert, 30 Dec twenty twenty-six, 03:28 ET: Remove it).   Anth
+        ET | ...bert, 30 Dec 2026, 03:28 ET: "Remove it").   Anthrop... -> bert, 30 Dec twenty twenty-six, 03:28 ET: Remove it).   Anthrop
+        AI | ..., the company behind the AI called Claude, sold 17 b... -> , the company behind the AI called Claude, sold 17 b
+        17 | ...e AI called Claude, sold 17 billion dollars of it in... -> e AI called Claude, sold 17 billion dollars of it in
+      2026 | ...hree months to September 2026. That's sales, not profi... -> hree months to September twenty twenty-six. That's sales, not profi
+     2023, | ...t's more than it sold in 2023, 2024 and 2025 put togeth... -> t's more than it sold in twenty twenty-three, twenty twenty-four and twenty twenty-five put togeth
+      2024 | ...re than it sold in 2023, 2024 and 2025 put together.... -> re than it sold in twenty twenty-three, twenty twenty-four and twenty twenty-five put together.
+      2025 | ...t sold in 2023, 2024 and 2025 put together.  It has al... -> t sold in twenty twenty-three, twenty twenty-four and twenty twenty-five put together.  It has al
+       900 | ...promised to spend about 900 billion, nearly all of i... -> promised to spend about 900 billion, nearly all of i
+        AI | ...e computers that run its AI.  So when money goes int... -> e computers that run its AI.  So when money goes int
+     2026, | ...the first nine months of 2026, by our sum, most of its... -> the first nine months of twenty twenty-six, by our sum, most of its
+      2026 | ...kesh Podcast in February 2026. Suppose he ordered a tr... -> kesh Podcast in February twenty twenty-six. Suppose he ordered a tr
+        AI | ...g the computers that run AI, and sales came to only... -> g the computers that run AI, and sales came to only
+       800 | ..., and sales came to only 800 billion. "There's no for... -> , and sales came to only 800 billion. There's no for
+       8.1 | ...romised.  This shop lost 8.1 billion dollars running... -> romised.  This shop lost 8.1 billion dollars running
+     2025, | ...running the business in 2025, more than everything it... -> running the business in twenty twenty-five, more than everything it
+       1.5 | ...g it sold. That included 1.5 billion to settle with a... -> g it sold. That included 1.5 billion to settle with a
+      2026 | ...e could be profitable in 2026 if the revenue grows fas... -> e could be profitable in twenty twenty-six if the revenue grows fas
+      2026 | ...in the second quarter of 2026. The next quarter, it sl... -> in the second quarter of twenty twenty-six. The next quarter, it sl
+         2 | ...er prices, and it booked 2 billion dollars, not in... -> er prices, and it booked 2 billion dollars, not in
+        17 | ...ty.  Let's split up that 17 billion. For every dolla... -> ty.  Let's split up that 17 billion. For every dolla
+       103 | ...m, it had costs of about 103 cents. Computers took 58... -> m, it had costs of about 103 cents. Computers took 58
+        58 | ...03 cents. Computers took 58 of them, more than every... -> 03 cents. Computers took 58 of them, more than every
+       14, | ...ther. Selling took about 14, including fees to partne... -> ther. Selling took about 14, including fees to partne
+       10, | ...to partners, staff about 10, and everything else abou... -> to partners, staff about 10, and everything else abou
+        21 | ...nd everything else about 21. Not all of that was cas... -> nd everything else about 21. Not all of that was cas
+     2026, | ...the first nine months of 2026, by our sum, no more than... -> the first nine months of twenty twenty-six, by our sum, no more than
+       SEC | ...oney, Anthropic told the SEC, the US markets regulato... -> oney, Anthropic told the SEC, the US markets regulato
+        US | ...hropic told the SEC, the US markets regulator, that... -> hropic told the SEC, the US markets regulator, that
+     2026, | ...ts computing, up to June 2026, came from two cloud comp... -> ts computing, up to June twenty twenty-six, came from two cloud comp
+     2023, | ...lse. But in the whole of 2023, Anthropic sold only 41 m... -> lse. But in the whole of twenty twenty-three, Anthropic sold only 41 m
+        41 | ...023, Anthropic sold only 41 million dollars of AI. S... -> 023, Anthropic sold only 41 million dollars of AI. S
+        AI | ...ly 41 million dollars of AI. So who was paying then?... -> ly 41 million dollars of AI. So who was paying then?
+        US | ...e answer came out in the US Senate. Amodei was under... -> e answer came out in the US Senate. Amodei was under
+        25 | ...modei was under oath, on 25 July 2023, when a senato... -> modei was under oath, on 25 July twenty twenty-three, when a senato
+     2023, | ...s under oath, on 25 July 2023, when a senator asked him... -> s under oath, on 25 July twenty twenty-three, when a senator asked him
+       300 | ...d put that investment at 300 million dollars, far mor... -> d put that investment at 300 million dollars, far mor
+        AI | ...ke that? He had left the AI company OpenAI, where he... -> ke that? He had left the AI company OpenAI, where he
+     2020, | ...he research, in December 2020, and helped found Anthrop... -> he research, in December twenty twenty, and helped found Anthrop
+     2022, | ...g, he explained in March 2022, on making AI much bigger... -> g, he explained in March twenty twenty-two, on making AI much bigger
+        AI | ...in March 2022, on making AI much bigger, and safe. "... -> in March twenty twenty-two, on making AI much bigger, and safe.
+        AI | ...on this bet." But bigger AI needs more computers, wh... -> on this bet. But bigger AI needs more computers, wh
+       580 | ...money.  One big cheque, 580 million dollars in April... -> money.  One big cheque, 580 million dollars in April
+     2022, | ...million dollars in April 2022, came from investors led... -> million dollars in April twenty twenty-two, came from investors led
+       FTX | ...by Sam Bankman-Fried of FTX. He was later convicted... -> by Sam Bankman-Fried of FTX. He was later convicted
+        25 | ...f fraud and sentenced to 25 years in prison. FTX wen... -> f fraud and sentenced to 25 years in prison. FTX wen
+       FTX | ...d to 25 years in prison. FTX went bankrupt, and its A... -> d to 25 years in prison. FTX went bankrupt, and its A
+     2023, | ...enate hearing, in August 2023, an interview with him ca... -> enate hearing, in August twenty twenty-three, an interview with him ca
+      2025 | ...ote to his staff in July 2025 about taking it from the... -> ote to his staff in July twenty twenty-five about taking it from the
+     WIRED | ...it from the Middle East. WIRED magazine got hold of the... -> it from the Middle East. WIRED magazine got hold of the
+       MGX | ...und among its investors. MGX, which WIRED describes a... -> und among its investors. MGX, which WIRED describes a
+     WIRED | ...ts investors. MGX, which WIRED describes as owned by th... -> ts investors. MGX, which WIRED describes as owned by th
+      2026 | ...nother round in February 2026. Amodei had named the do... -> nother round in February twenty twenty-six. Amodei had named the do
+        18 | ...side door, it had put in 18 billion dollars by Septe... -> side door, it had put in 18 billion dollars by Septe
+      2026 | ...ion dollars by September 2026. It also sells Claude in... -> ion dollars by September twenty twenty-six. It also sells Claude in
+       110 | ...omised to spend at least 110 billion dollars with it... -> omised to spend at least 110 billion dollars with it
+       239 | ...that investment at about 239 billion on 30 September... -> that investment at about 239 billion on 30 September
+        30 | ...at about 239 billion on 30 September 2026. That's r... -> at about 239 billion on 30 September twenty twenty-six. That's r
+      2026 | ...billion on 30 September 2026. That's roughly 13 times... -> billion on 30 September twenty twenty-six. That's roughly 13 times
+        13 | ...ber 2026. That's roughly 13 times what it paid, alth... -> ber twenty twenty-six. That's roughly 13 times what it paid, alth
+     2026, | ...the first nine months of 2026, roughly double the year... -> the first nine months of twenty twenty-six, roughly double the year
+     2025, | ...lBook Summit in December 2025, he said some players in... -> lBook Summit in December twenty twenty-five, he said some players in
+        AI | ...he said some players in AI "pull the risk dial too... -> he said some players in AI pull the risk dial too
+     2026, | ...rs," he said in February 2026, "that can be ruinous." I... -> rs, he said in February twenty twenty-six, that can be ruinous. I
+      2026 | ...he choice became real in 2026. Sales were climbing eve... -> he choice became real in twenty twenty-six. Sales were climbing eve
+        50 | ...tarted yet came to about 50 billion dollars at the e... -> tarted yet came to about 50 billion dollars at the e
+      2025 | ...on dollars at the end of 2025. Nine months later, they... -> on dollars at the end of twenty twenty-five. Nine months later, they
+       451 | ...ater, they came to about 451 billion, about nine time... -> ater, they came to about 451 billion, about nine time
+        18 | ...de the prospectus, dated 18 November 2026. Some inve... -> de the prospectus, dated 18 November twenty twenty-six. Some inve
+      2026 | ...ectus, dated 18 November 2026. Some investments, they... -> ectus, dated 18 November twenty twenty-six. Some investments, they
+       121 | ...promised at least about 121 billion. Broadcom gets r... -> promised at least about 121 billion. Broadcom gets r
+       900 | ...nse".  About half of the 900 billion isn't expected t... -> nse.  About half of the 900 billion isn't expected t
+     2030, | ...to be spent until after 2030, and about a fifth can st... -> to be spent until after twenty thirty, and about a fifth can st
+        71 | ...ready falling due, about 71 billion dollars of them... -> ready falling due, about 71 billion dollars of them
+        12 | ...n dollars of them in the 12 months from 30 September... -> n dollars of them in the 12 months from 30 September
+        30 | ...em in the 12 months from 30 September 2026. Suppose... -> em in the 12 months from 30 September twenty twenty-six. Suppose
+      2026 | ...months from 30 September 2026. Suppose Anthropic sells... -> months from 30 September twenty twenty-six. Suppose Anthropic sells
+        17 | ...pose Anthropic sells the 17 billion we started with... -> pose Anthropic sells the 17 billion we started with
+        68 | ...ur sum, that makes about 68 billion. So at that pace... -> ur sum, that makes about 68 billion. So at that pace
+        12 | ...gh for at least the next 12 months. But part of that... -> gh for at least the next 12 months. But part of that
+      2026 | ...to everyone in November 2026. Six days before its sha... -> to everyone in November twenty twenty-six. Six days before its sha
+        19 | ...ore buffer we have".  On 19 November 2026, its share... -> ore buffer we have.  On 19 November twenty twenty-six, its share
+     2026, | ...e have".  On 19 November 2026, its shares began trading... -> e have.  On 19 November twenty twenty-six, its shares began trading
+     119.5 | ...q. The sale raised about 119.5 billion dollars, about 2... -> q. The sale raised about 119.5 billion dollars, about 2
+        26 | ...5 billion dollars, about 26 billion of it from seven... -> 5 billion dollars, about 26 billion of it from seven
+       104 | ...spectus showed a loss of 104 billion in nine months,... -> spectus showed a loss of 104 billion in nine months,
+       6.6 | ...bills, it was left with 6.6 billion dollars of real... -> bills, it was left with 6.6 billion dollars of real
+     2025, | ...lf was the buyer in June 2025, when Amodei and his sist... -> lf was the buyer in June twenty twenty-five, when Amodei and his sist
+     2026, | ...They sold again in April 2026, to outside buyers. How m... -> They sold again in April twenty twenty-six, to outside buyers. How m
+         2 | ...al amounts, worth almost 2 billion dollars together... -> al amounts, worth almost 2 billion dollars together
+     2026, | ...Amodei wrote in January 2026, "All of Anthropic's co-f... -> Amodei wrote in January twenty twenty-six, All of Anthropic's co-f
+       80% | ...s have pledged to donate 80% of our wealth." The pros... -> s have pledged to donate 80% of our wealth. The pros
+     2026, | ...at the end of September 2026, the company had about 13... -> at the end of September twenty twenty-six, the company had about 13
+       132 | ...6, the company had about 132 billion dollars on hand.... -> 6, the company had about 132 billion dollars on hand.
+        US | ...very powerful user, the US military, has already or... -> very powerful user, the US military, has already or
+     2024, | ...been using Claude since 2024, through its contractors.... -> been using Claude since twenty twenty-four, through its contractors.
+        24 | ...of War, Pete Hegseth, on 24 February 2026. Hegseth p... -> of War, Pete Hegseth, on 24 February twenty twenty-six. Hegseth p
+      2026 | ...Hegseth, on 24 February 2026. Hegseth praised Claude... -> Hegseth, on 24 February twenty twenty-six. Hegseth praised Claude
+      2026 | ...chain risk, and in March 2026 it ordered Claude off it... -> chain risk, and in March twenty twenty-six it ordered Claude off it
+       180 | ...e off its systems within 180 days. Anthropic went to... -> e off its systems within 180 days. Anthropic went to
+         2 | ..., an appeals court ruled 2 to 1 against Anthropic,... -> , an appeals court ruled 2 to 1 against Anthropic,
+         1 | ...appeals court ruled 2 to 1 against Anthropic, which... -> appeals court ruled 2 to 1 against Anthropic, which
+       CBS | ...old the American network CBS that the "impact of this... -> old the American network CBS that the impact of this
+       4.7 | ...airly small". Sales were 4.7 billion dollars that qua... -> airly small. Sales were 4.7 billion dollars that qua
+      11.6 | ...dollars that quarter and 11.6 billion the next. Yet th... -> dollars that quarter and 11.6 billion the next. Yet th
+      2026 | ...still warned in November 2026 that it "may experience... -> still warned in November twenty twenty-six that it may experience
+         5 | ...company's own estimate, 5 to 7 percent of sales ca... -> company's own estimate, 5 to 7 percent of sales ca
+         7 | ...any's own estimate, 5 to 7 percent of sales came fr... -> any's own estimate, 5 to 7 percent of sales came fr
+        US | ...publishers, Reddit, four US states and some of its o... -> publishers, Reddit, four US states and some of its o
+        AI | ...come due".  Of the whole AI sector, Scherer says tha... -> come due.  Of the whole AI sector, Scherer says tha
+     2026, | ...he other way. Up to June 2026, its two main computer su... -> he other way. Up to June twenty twenty-six, its two main computer su
+        AI | ...ched to other companies' AI. Anthropic, he said, wou... -> ched to other companies' AI. Anthropic, he said, wou
+     2023, | ...at in the Senate in July 2023, when he said Google's in... -> at in the Senate in July twenty twenty-three, when he said Google's in
+       300 | ...". It was reported to be 300 million dollars then. Go... -> . It was reported to be 300 million dollars then. Go
+       121 | ...promised at least about 121 billion.  Here is our re... -> promised at least about 121 billion.  Here is our re
+     2027, | ...d.   By the end of March 2027, the fixed periods of its... -> d.   By the end of March twenty twenty-seven, the fixed periods of its
+        90 | ...de can then walk away on 90 days' notice. Anthropic'... -> de can then walk away on 90 days' notice. Anthropic'
+      2026 | ...results for the whole of 2026 are coming too, on a day... -> results for the whole of twenty twenty-six are coming too, on a day
+     2023, | .... In that Senate room in 2023, the string on Google's m... -> . In that Senate room in twenty twenty-three, the string on Google's m
+== ai_tells
+sentences 181, words 2830, mean 15.6, sd 7.1, short(<=5) 8, long(>=25) 19
+questions: 9
+
+PHRASE HITS
+
+TRIPLETS
+   That's sales, not profit, and it's more than it sold in 2023,
+   including fees to partners, staff about 10, and everything else about 21.
+    rest went on building models, on research and on the company's own use.
+   he explained in March 2022, on making AI much bigger, and safe.
+   where it bills the customer, keeps a fee and passes on the rest.
+   It's a pace, not a forecast, and sales have been growing.
+    was the buyer in June 2025, when Amodei and his sister,
+   Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons.
+   Reddit, four US states and some of its own subscribers.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   Amodei wrote to his staff in July 2025 about taking it from the Middle East. | WIRED magazine got hold of the note, which we haven't seen in full. | By its account, he granted that this would probably enrich "dictators",
+   WIRED magazine got hold of the note, which we haven't seen in full. | By its account, he granted that this would probably enrich "dictators", his own word. | "This is a real downside and I'm not thrilled about it," he wr
+   That's about six times what Amazon put in, although Amazon has to supply the computing. | Amazon's own books valued that investment at about 239 billion on 30 September 2026. | That's roughly 13 times what it paid, altho
+   One special share, held by the founders, carries just over half the votes on most matters. | Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon. | So they gain only if the s
+   One very powerful user, the US military, has already ordered Claude out. | The military had been using Claude since 2024, through its contractors. | Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+   Not all of that was cash, though. You might think those computers are busy answering customers.
+   Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own.
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] One critic, Matt Scherer, argues that the promises Anthropic can't cancel are "effectively debts in a legal and practical sense".
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] The week he met Hegseth, Amodei told the American network CBS that the "impact of this designation is fairly small".
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] But "for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models".
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['compute']: Suppose he ordered a trillion dollars a year of compute, mea...
+  ['buying', "we're"]: But in the same interview he said, "We're buying a lot....
+  ['senator']: Amodei was under oath, on 25 July 2023, when a senator asked...
+  ['bigger']: They were betting, he explained in March 2022, on making AI ...
+  ['accept']: You just accept the trade offs." But who could write cheques...
+  ['among', 'state']: "Unfortunately, I think ‘No bad person should ever benefit f...
+  ['round']: MGX, which WIRED describes as owned by the Emirati state, wa...
+  ['although', "that's"]: That's about six times what Amazon put in, although Amazon h...
+  ['roughly']: That's roughly 13 times what it paid, although it's an estim...
+  ['orders', 'without']: "If you're off by a couple years," he said in February 2026,...
+  ['began', 'trading']: Six days before its shares began trading, Jamie Dimon, the h...
+  ['listing']: Then, at the listing, all seven founders sold equal amounts,...
+  ['share']: One special share, held by the founders, carries just over h...
+  ['military']: One very powerful user, the US military, has already ordered...
+  ['hegseth']: Amodei met the Secretary of War, Pete Hegseth, on 24 Februar...
+  ['court', 'department']: A dispute over those limits, as a court later put it, had le...
+  ['court']: Anthropic went to court under two different laws....
+  ['court', 'ruled']: A California court ruled largely in its favour, and the gove...
+  ['scherer']: The critic Matt Scherer looks at who is left with the bill....
+  ['another']: Up to June 2026, its two main computer suppliers bought too ...
+  ['analyst']: And the analyst Joey Brookhart told the news site TechCrunch...
+  ['dollar']: For every dollar of sales, the biggest cost is computers, an...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.45  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 5  [flag >= 5]
+  spoken sentences over 25 words: 18  [ear rule: one breath; keep few]
+  distinct first words: 0.44  [flag < 0.6 when > 15 sentences]
+  spoken paragraphs over 120 words: 0  [flag: split it, or give the listener a rest]
+
+PERIOD SWITCH (the period changes between figures of one section: is each one named?)
+  a quarter -> nine months: Anthropic, the company behind the AI called Claude, sold 17 billion do | In the first nine months of 2026, by our sum, most of its computer bill did not go on serv
+  a quarter -> nine months: For every dollar Anthropic sold that quarter, by our sum, it had costs | But over the first nine months of 2026, by our sum, no more than about a quarter of the co
+  a quarter -> nine months: Sales were climbing every quarter, and Anthropic couldn't meet the dem | Nine months later, they came to about 451 billion, about nine times as much, and about hal
+  nine months -> a quarter: Nine months later, they came to about 451 billion, about nine times as | Suppose Anthropic sells the 17 billion we started with every quarter for a year.
+  a quarter -> a year: Suppose Anthropic sells the 17 billion we started with every quarter f | So at that pace, a whole year of sales is already promised before anyone's salary is paid.
+
+SAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why it returns)
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  Why did he need money like that? | He had left the AI company OpenAI, where he helped lead the research, 
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 48 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  3 (1.1 per 1k words): , meaning, , paying, , leading
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  the computers that run; in the first nine; the first nine months; first nine months of; nine months of by; months of by our; of by our sum; of its computer bill; at the back door; about a quarter of; investment came with a; came with a commitment; a commitment to spend; commitment to spend on; spend on the cloud
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+MONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)
+   … About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity.
+   … After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months.
+   … Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
