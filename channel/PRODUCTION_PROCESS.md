@@ -102,6 +102,12 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 PL150 -> step 8b: GPU image batch, archive pull, depth/motion pass, before the pack (unique_images)
 Detail: art-director batch-generates images on Hugging Face (models from `channel/models_allowed.yaml`, jobs logged in `sessions/costs.csv` and `content/<folder>/visuals/jobs.yaml`); source-researcher pulls archive candidates (`scripts/archive_fetch.py`, a stub) into `content/<folder>/visuals/sources.yaml`; schemas in `channel/SOURCES_YAML.md`.
 
+### Before the voice: the two early reads (scene films; added 30 Dec 2026; advice, no gate)
+After the script passes and before the voice is made, when a mended card still costs no film time:
+1. **Card read** (as soon as `content/<folder>/visuals/SCENES.yaml` is joined): `python3 pipeline/qa/card_sweep.py content/<folder> --all`, then a fresh fact-checker with `pipeline/qa/early_card_read_prompt.md`.
+2. **Early look** (once the pictures exist): `python3 pipeline/qa/early_look.py content/<folder> WORK/early_look`, then a fresh agent with `pipeline/qa/early_look_prompt.md`.
+On the Anthropic video (30 Dec) the card read found 39 real faults and the early look 22; the sweep alone found 6 of them, so the readers are the step.
+
 ## Phase 4. Voice and opening (gates 8-9)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
