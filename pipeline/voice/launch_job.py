@@ -2,6 +2,7 @@
 usage: python pipeline/voice/launch_job.py PREFIX LINES.json [--status PATH] [--hook-only]
        python pipeline/voice/launch_job.py --settle          (fill the actual cost of finished jobs in sessions/costs.csv)
       (full options) PREFIX LINES.json [--seeds 2000,3000,4000] [--only N] [--timeout 5400] [--again]
+                                          [--from-copy]  (engine, watermark package and weights from our private copy; off by default)
                                           [--go] [--approval "<words from the box column of ONE row of memory/APPROVALS.md>"] [--what "<video folder / note>"]
        python pipeline/voice/launch_job.py --fetch JOB_ID PREFIX [--into DIR] [--video content/<folder>]   (after the job: actual cost -> sessions/costs.csv, and the takes
                                           PREFIX/wav.tar or wav_seeds.tar downloaded and unpacked into DIR/wav/; default /tmp/cu_takes/PREFIX)
@@ -270,6 +271,7 @@ def main(argv):
     a.add_argument('--status', default=''); a.add_argument('--hook-only', action='store_true'); a.add_argument('--settle', action='store_true')
     a.add_argument('--approval', default=''); a.add_argument('--what', default=''); a.add_argument('--fetch', default='')
     a.add_argument('--into', default=''); a.add_argument('--again', action='store_true'); a.add_argument('--video', default='')
+    a.add_argument('--from-copy', action='store_true')   # job_full.py: engine, watermark package and weights from our private copy
     o = a.parse_args(argv)
     if o.settle:
         if paidjob.records(): paidjob.reconcile(hf().HfApi())
@@ -316,6 +318,7 @@ def main(argv):
         import shutil; shutil.copyfile(hf_hub_download(REPO, 'fenrir_ref.wav', repo_type='dataset'), REF)
     ref_sha = sha256(REF)
     env = job_env(o.prefix, ref_sha, o.exag, o.cfg, o.seeds, o.only)
+    if o.from_copy: env['CHATTERBOX_FROM_COPY'] = '1'
     cmd = ['bash', '-c', f'pip install -q huggingface_hub && hf download {REPO} {o.prefix}/job_full.py --repo-type dataset --local-dir /work && cd /work && python {o.prefix}/job_full.py']
 
     def prepare(tag):

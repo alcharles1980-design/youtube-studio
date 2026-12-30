@@ -66,8 +66,18 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
 - **Our own copy, made 29 Dec 2026** (Albert, 21:33 ET: "Yes"): private model repo `Greattests/voice-engine-chatterbox-copy`, revision `ffe8d751a260`:
   the five files (3.19 GB; each one's size and sha256 equal to the original at the pinned revision), the package 0.1.7 (wheel and source), its
   MIT LICENSE and the original README. The engine's own README now says it itself: retired since August 2026, no longer maintained (read 29 Dec 2026).
-  Jobs still load the public files. If those go: `CHATTERBOX_WEIGHTS=Greattests/voice-engine-chatterbox-copy CHATTERBOX_REV=<revision>` (the job needs our token).
-  Not yet proven: a real voice job from the copy (about $0.01; do it with the next voice job). Torch and the smaller libraries are not in the copy.
+- **Revision to use: `1625f89ea19608d2234b02c1c5a32efb063077f1`** (30 Dec 2026): the same files plus `resemble-perth` 1.0.1 (the maker's
+  watermark package, wheel 34 MB, sha256 `65e9c37531b1a128a4a56226b75dece4521683cf3611b0b2a5ffe234f00c9342`, and its MIT licence, which allows
+  keeping a copy when the notice stays with it).
+- **The switch: `launch_job.py ... --from-copy`** (off by default; `directed.py launch` does not pass it). The job then installs the engine and
+  perth from the copy and loads the weights from the copy; without it, PyPI and the maker's public weights as before.
+  Proven 30 Dec 2026: a weights-only job and a `--from-copy` job (`6b34b3a4d7c8c7969f527247`) each gave the same take as the original
+  (research/tools/2026-12-30_voice-copy-proof.md, on the video's branch until merged).
+- **Still from PyPI, not in the copy** (versions of the successful job `6b34af17d7c8c7969f526951`). Small packages that could vanish:
+  `s3tokenizer==0.3.0`, `conformer==0.3.2`, `spacy_pkuseg==1.0.2`, `pykakasi==2.3.0`, `pyloudnorm==0.2.0` (no other package from the maker).
+  Ordinary ones, version noted only: `torch==2.6.0+cu124`, `torchaudio==2.6.0+cu124`, `transformers==5.2.0`, `diffusers==0.29.0`,
+  `librosa==0.11.0`, `numpy==1.26.4`, `safetensors==0.5.3`, `gradio==6.8.0`, `omegaconf==2.4.0`, `huggingface_hub==1.33.0`.
+  Only those the engine's own package file fixes are fixed at install; the job image and PyPI are not copied.
   **Also his call:** a blind test of a successor voice
   (candidates named in the research: Qwen3-TTS and VoxCPM2, both reported as Apache 2.0; not tried by us). Either
   changes the channel's voice only through a blind test and his yes (QUALITY_STANDARD section 5).
