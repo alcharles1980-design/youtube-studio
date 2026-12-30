@@ -59,7 +59,9 @@ def load_scenes(path):
     except (OSError, ValueError, yaml.YAMLError) as e: return None, f'{path} cannot be read ({type(e).__name__}: {str(e)[:100]})'
     s = d.get('scenes') if isinstance(d, dict) else None
     if not isinstance(s, list) or not s or not all(isinstance(x, dict) for x in s): return None, f'{path} holds no list of scenes'
-    return s, None
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/graphics')); import graphics      # a ledger graphic reaches every check as its finished words
+    try: return graphics.expand(s, pathlib.Path(path).resolve().parents[1]), None
+    except graphics.Refused as e: return None, f'{path}: {e}' 
 
 
 def check_plan(scenes, video):

@@ -174,4 +174,4 @@ To start one: copy `scripts/`, change the colours, fonts and `analyst()` drawing
 function with the same `(expr, s, **look)` signature), and keep the numbered-face list.
 
 ## Chart and number designs on screen (added 29 Dec 2026)
-Use the ready-made v6 designs, filled from claims rows, never typed figures: `pipeline/render/graphics/graphics.py` (number, compare, share, timeline, ranked, flow, quote). Picture versions and picking: the art-director card.
+Use the ready-made v6 designs, filled from claims rows, never typed figures: in a scene film write `graphic: {design: number, id: c51, label: Sales, on: ...}` on the picture in `visuals/SCENES.yaml`; the builder and every scene check fill it from the row (`pipeline/render/graphics/graphics.py` (number, compare, share, timeline, ranked, flow, quote; `places:` only rounds). Picture versions and picking: the art-director card.

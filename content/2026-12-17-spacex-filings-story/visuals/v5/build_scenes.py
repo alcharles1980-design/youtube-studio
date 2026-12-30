@@ -19,7 +19,8 @@ esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;'
 lines = json.load(open(video / 'voice/lines.json'))
 W = json.load(open(video / 'voice/narration_words.json')); W = W['words'] if isinstance(W, dict) else W
 DOC = yaml.safe_load(open(video / 'visuals/SCENES.yaml'))
-SCENES = DOC['scenes']
+sys.path.insert(0, str(REPO / 'pipeline/render/graphics')); import graphics
+SCENES = graphics.expand(DOC['scenes'], video)      # `graphic: {design: ..., id: ...}` is filled from claims.yaml (pipeline/render/graphics/graphics.py)
 # the end of the video (SCENES.yaml `end:`): the last picture holds tail_s seconds after the last word for YouTube's end screen,
 # clear of every overlay but one quiet line. 0 (the default) = no tail. The render pads the sound with silence by itself.
 ENDING = DOC.get('end') or {}
@@ -70,9 +71,9 @@ for si, sc in enumerate(SCENES):
 shots[0]['t'] = 0.0
 # ---------- 2. balance: every picture long enough; a chart or graphic holds whole for HOLD s ----------
 LEAD, STEP, MIN = 0.1, 0.2, 2.52                                     # seconds (stops.HOLD: a chart whole on screen); element after picture; between parts; shortest picture
-SOFT = {'map': 1.1, 'who': 1.5, 'document': 1.6, 'list': 1.6}        # not charts: whole for at least this long (the graphic stays on; the word decides when it builds)
+SOFT = {'map': 1.1, 'who': 1.5, 'document': 1.6, 'list': 1.6, 'quote': 1.6}        # not charts: whole for at least this long (the graphic stays on; the word decides when it builds)
 hold = lambda kind: SOFT.get(kind, HOLD)
-GROW = {'chart': 0.55, 'ring': 1.0, 'timeline': 0.35, 'sum': 0.35, 'list': 0.35, 'who': 0.4, 'document': 0.7, 'map': 0.4}
+GROW = {'chart': 0.55, 'ring': 1.0, 'timeline': 0.35, 'sum': 0.35, 'list': 0.35, 'who': 0.4, 'document': 0.7, 'map': 0.4, 'quote': 1.5}
 def full(pic): return pic.get('layout', 'photo') not in (None, 'photo')
 def parts(pic):
     """(kind, [the parts that arrive on a word]) of a full-frame graphic."""
@@ -85,6 +86,7 @@ def parts(pic):
     if 'terms' in g: return 'sum', g['terms']
     if 'list' in g: return 'list', g['list']
     if 'lines' in g: return 'document', g['lines']
+    if 'quote' in g: return 'quote', [g]
     sys.exit(f'V5 BUILD FAIL: unknown graphic ({lay}): {g}')
 def screen_mask(path, box):
     """Where a picture's plain screen is (the colour at the middle of the box), as a full-frame alpha mask in a data URI."""
@@ -315,7 +317,10 @@ def full_el(shot, pic, key, t, end):
     elif kind == 'ring':
         x = g['rings'][0]; e.update(k='gshare', share=x['share'], big=esc(x['shown']), sub=esc(x['label']), col=x.get('colour', 'yellow'), d=delays[id(x)])
     elif kind == 'timeline':
-        e.update(k='gline', items=[[esc(x['when']), esc(x['what']), 'on' if x.get('state') == 'on' else '', delays[id(x)]] for x in ps])
+        lit = ('on', 'ok', 'x') if pic.get('ledger') else ('on',)
+        e.update(k='gline', items=[[esc(x['when']), esc(x['what']), x.get('state') if x.get('state') in lit else '', delays[id(x)]] for x in ps])
+    elif kind == 'quote':
+        e.update(k='gquote', q=esc(g['quote']), by=esc(g['by']))
     elif kind == 'sum' and ps[0]['big'] in SPLIT:
         sp = SPLIT[ps[0]['big']]
         e.update(k='gsplit', total=esc(sp['total']), total_label=esc(sp['total_label']),

@@ -17,7 +17,7 @@ import scene_plan, scene_limits
 from chart_complete import MIN_S, HOLD_S
 
 EMPTY_MAX_S, FLASH_S, ZOOM_MAX = 1.0, 1.0, 1.25      # our numbers
-GROW = {'gchart': 0.55, 'gshare': 1.0, 'grings': 1.0, 'gline': 0.35, 'gsum': 0.35, 'gsplit': 0.35, 'glist': 0.35, 'gwho': 0.4, 'gdoc': 0.7, 'gmap': 0.4}      # build_scenes.py GROW
+GROW = {'gchart': 0.55, 'gshare': 1.0, 'grings': 1.0, 'gline': 0.35, 'gsum': 0.35, 'gsplit': 0.35, 'glist': 0.35, 'gwho': 0.4, 'gdoc': 0.7, 'gmap': 0.4, 'gquote': 1.5}      # build_scenes.py GROW
 PLAN_PARTS = ('payers', 'places', 'bars', 'rings', 'points', 'terms', 'list', 'lines')
 DEPTH = ('depth', 'far', 'near', 'layers', 'parallax')
 CSS_3D = re.compile(r'perspective\s*[:(]|rotate[XY]\s*\(|translateZ|translate3d|matrix3d|preserve-3d')
@@ -41,6 +41,7 @@ def rows_of(el):
     """-> (number of parts the element holds, [the seconds after it appears at which each figure or line starts])."""
     k = el['k']
     if k == 'gshare': return 1, [float(el.get('d') or 0.0)]
+    if k == 'gquote': return 1, [0.0]
     if k == 'panel':
         n = len(el.get('items') or []) or 1
         return n, [i * scene_limits.PANEL_STEP.get(el.get('mode'), 0) for i in range(n)]

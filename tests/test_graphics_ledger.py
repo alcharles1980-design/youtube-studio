@@ -1,5 +1,5 @@
 """The ledger graphics (29 Dec 2026): number, unit, date and source label come from a claims.yaml row id and nowhere else; a number typed into free text is refused; the v6 drawing code
-draws what was built (run in node, as the runner has it). pipeline/render/graphics/graphics.py and graphics.js. Run: python3 tests/test_graphics_ledger.py"""
+draws what was built (run in node, as the runner has it); in a scene film SCENES.yaml names a design and row ids, the checks read the finished words and the builder draws them. pipeline/render/graphics/graphics.py and graphics.js. Run: python3 tests/test_graphics_ledger.py"""
 import json, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/render/graphics'))
@@ -77,6 +77,68 @@ def test_the_v6_code_draws_the_figures():
     for want in ('$2.79bn', '-$1.21bn', '36%', 'March 2006', 'Group: $2.79bn', 'Acme Q3 results release'): assert want in text, want
     assert 'rotateY' not in text and 'perspective' not in text      # no 3D depth
     assert '<script>' in G.page(overlays) and '</script><' not in json.dumps(overlays)
+
+
+def scene_film(d, graphics_by_scene, source_line=''):
+    """a scene film on disk: one picture a scene, each with a ledger graphic"""
+    import wave, yaml
+    from PIL import Image
+    video = pathlib.Path(d) / 'content/v'; (video / 'visuals/backgrounds').mkdir(parents=True); (video / 'voice').mkdir()
+    link = pathlib.Path(d) / 'pipeline'; link.symlink_to(ROOT / 'pipeline')
+    (video / 'claims.yaml').write_text(yaml.safe_dump(dict(claims=list(ROWS.values()))))
+    scenes, lines, words = [], [], []
+    for n, g in enumerate(graphics_by_scene):
+        im = Image.effect_mandelbrot((1920, 1080), (-2 + n * 0.2, -1.2, 0.6 + n * 0.1, 1.2), 40).convert('RGB'); im.save(video / f'visuals/backgrounds/p{n}.jpg')
+        said = 'here is the figure now'
+        words += [[w, n * 10 + k * 0.4, n * 10 + k * 0.4 + 0.3, n] for k, w in enumerate(said.split())]; lines.append(dict(p=n, s=0, sec='Hook', text=said))
+        pic = dict(file=f'visuals/backgrounds/p{n}.jpg', from_words='here is', seconds=10, credit='ILLUSTRATION', graphic=g, text=dict(type='key phrase', words='Look', arrives_on='figure', place='bottom left'))
+        scenes.append(dict(paragraph=n, scene=f's.{n}', headline=f'Head {n}', spoken=said, t0=n * 10, dur=10, source_line=source_line, pictures=[pic]))
+    (video / 'visuals/SCENES.yaml').write_text(yaml.safe_dump(dict(scenes=scenes)))
+    (video / 'voice/lines.json').write_text(json.dumps(lines)); (video / 'voice/narration_words.json').write_text(json.dumps(dict(words=words)))
+    for name, sec in (('hook_mix.wav', min(len(scenes), 4) * 10), ('body.wav', max(len(scenes) - 4, 1) * 10)):
+        with wave.open(str(video / 'voice' / name), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(bytes(16000 * sec))
+    return video
+
+
+SEVEN = [dict(design='number', id='a', label='Income', on='figure'), dict(design='compare', bars=[dict(id='a', label='Rockets'), dict(id='h2', label='AI', places=0)]),
+         dict(design='share', id='d', label='of sales', about=True, places=0), dict(design='timeline', points=[dict(id='g', words='failed', state='x'), dict(id='h', words='orbit', state='ok')]),
+         dict(design='ranked', items=[dict(id='b', label='AI'), dict(id='a', label='Group')]), dict(design='flow', steps=[dict(id='a', label='Sales'), dict(id='b', label='Spent', sign='-')]),
+         dict(design='quote', id='c', by='Acme filing')]
+
+
+def test_the_scene_checks_read_the_finished_words_and_the_builder_draws_all_seven():
+    ROWS['h2'] = r('h2', 1234000000, 'USD')
+    build = ROOT / 'content/2026-12-17-spacex-filings-story/visuals/v5/build_scenes.py'
+    assert build.exists()
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import card_sources, scene_plan
+    with tempfile.TemporaryDirectory() as d:
+        video = scene_film(d, SEVEN)
+        text = ' | '.join(t for _, t in scene_plan.screen_texts(video))
+        for want in ('$2.79bn', '$1bn', 'About 36%', 'March 2006', 'Group: $2.79bn', 'per month once delivered', 'Facts: Acme Q3 results release.'): assert want in text, (want, text)
+        assert not card_sources.run(video)[0], card_sources.run(video)[0]      # the fact check of the screen passes on the row's own source line
+        plan = scene_plan.plan(video)['steps']; assert [s['layout'] for s in plan][-3:] == ['chart', 'chart', 'quote'] and not any('?' in s['layout'] for s in plan), plan
+        p = subprocess.run([sys.executable, str(build), str(video), str(pathlib.Path(d) / 'work'), '--all'], capture_output=True, text=True, timeout=300)
+        assert p.returncode == 0, p.stdout[-1500:] + p.stderr[-1500:]
+        beats = json.loads((pathlib.Path(d) / 'work/meta.json').read_text())['beats']
+        drawn = [[o['k'] for o in b['add'] if o['k'].startswith('g')] for b in beats]
+        assert drawn == [['gsum'], ['gchart'], ['gshare'], ['gline'], ['glist'], ['gsum'], ['gquote']], drawn
+        assert [i[2] for i in [o for o in beats[3]['add'] if o['k'] == 'gline'][0]['items']] == ['x', 'ok']
+    with tempfile.TemporaryDirectory() as d:      # a source line typed by hand that names no document of the row: the fact check of the screen catches it
+        keep, ROWS['a'] = ROWS['a'], dict(ROWS['a'], source='SpaceX 424B4, cover page')
+        assert not card_sources.run(scene_film(d + '/right', SEVEN[:1]))[0]
+        video = scene_film(d, SEVEN[:1], source_line='SpaceX Q3 2026 release.'); ROWS['a'] = keep
+        fails, _ = card_sources.run(video)
+        assert fails and '$2.79bn' in fails[0], fails
+
+
+def test_a_bad_ledger_graphic_fails_the_scene_check_and_names_the_picture():
+    import scene_check
+    with tempfile.TemporaryDirectory() as d:
+        video = scene_film(d, [dict(design='number', id='zz', label='x')])
+        s, why = scene_check.load_scenes(video / 'visuals/SCENES.yaml')
+        assert s is None and 's.0.0' in why and 'not a row' in why, why
+        p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/scene_check.py'), 'plan', str(video / 'visuals/SCENES.yaml'), '--video', str(video)], capture_output=True, text=True)
+        assert p.returncode == 1 and 'not a row' in p.stdout, p.stdout + p.stderr
 
 
 if __name__ == '__main__':

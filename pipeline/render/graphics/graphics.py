@@ -44,20 +44,22 @@ def row(rows, i):
 def trim(x, places): return f'{x:,.{places}f}'.rstrip('0').rstrip('.') if places else f'{x:,.0f}'
 
 
-def figure(r):
-    """the row's value and unit as the screen writes them"""
+def figure(r, places=None):
+    """the row's value and unit as the screen writes them; places (0 to 2) only rounds, to match the voice"""
+    if places is not None and places not in (0, 1, 2): raise Refused(f'places {places!r} is not 0, 1 or 2')
+    p = lambda default: default if places is None else places
     v, unit = r.get('value'), str(r.get('unit') or '')
     if isinstance(v, bool) or not isinstance(v, (int, float)): raise Refused(f'row {r["id"]} has no numeric value')
     sign, a = ('-' if v < 0 else ''), abs(v)
     money = re.match(r'USD(?![\w])(?!.* per )(.*)$', unit)
     if money:
         for size, tag in ((1e12, 'tn'), (1e9, 'bn'), (1e6, 'm')):
-            if a >= size: s = f'${trim(a / size, 1 if a / size >= 10 else 2)}{tag}'; break
+            if a >= size: s = f'${trim(a / size, p(1 if a / size >= 10 else 2))}{tag}'; break
         else: s = f'${trim(a, 0 if a == int(a) else 2)}'
         return sign + s + money[1]
-    if unit in ('fraction', 'share'): return f'{sign}{trim(a * 100, 0 if a >= 0.1 else 1)}%'
-    if unit == 'percent' or unit.startswith('percent '): return f'{sign}{trim(a, 1)}%'
-    if unit == 'times': return f'{sign}{trim(a, 1)}x'
+    if unit in ('fraction', 'share'): return f'{sign}{trim(a * 100, p(0 if a >= 0.1 else 1))}%'
+    if unit == 'percent' or unit.startswith('percent '): return f'{sign}{trim(a, p(1))}%'
+    if unit == 'times': return f'{sign}{trim(a, p(1))}x'
     if not unit: raise Refused(f'row {r["id"]} has a value and no unit')
     if a >= 1e9: return f'{sign}{trim(a / 1e9, 2)}bn {unit}'
     if a >= 1e6: return f'{sign}{trim(a / 1e6, 2)}m {unit}'
@@ -111,29 +113,29 @@ def build(rows, spec, box=None):
     else: raise Refused(f'design {d!r} is not one of number, compare, share, timeline, ranked, flow, quote')
     need = lambda x, k: x.get(k) or _refuse(f'{d}: every entry needs `{k}`')
     title = free(spec.get('title'), cited, 'title'); o = dict(box=box, title=title)
-    if d == 'number': o.update(k='gsum', items=[[figure(cited[0]), free(need(spec, 'label'), cited, 'label'), 'yellow']])
+    if d == 'number': o.update(k='gsum', items=[[figure(cited[0], spec.get('places')), free(need(spec, 'label'), cited, 'label'), 'yellow']])
     elif d == 'compare':
         one_unit(cited)
-        o.update(k='gchart', items=[[free(need(x, 'label'), cited, 'label'), r['value'], figure(r), COLOURS[n]] for n, (x, r) in enumerate(zip(items, cited))])
+        o.update(k='gchart', items=[[free(need(x, 'label'), cited, 'label'), r['value'], figure(r, x.get('places')), COLOURS[n]] for n, (x, r) in enumerate(zip(items, cited))])
     elif d == 'share':
         r = cited[0]; u = str(r.get('unit') or ''); v = r.get('value')
         part = v if u in ('fraction', 'share') else v / 100 if u.split(' ')[0] == 'percent' and isinstance(v, (int, float)) else None
         if not isinstance(part, (int, float)) or not 0 <= part <= 1: raise Refused(f'share: row {r["id"]} ({v!r} {u!r}) is not a part of a whole')
-        o.update(k='gshare', share=part, big=figure(r), sub=free(need(spec, 'label'), cited, 'label'), col='yellow')
+        o.update(k='gshare', share=part, big=('About ' if spec.get('about') else '') + figure(r, spec.get('places')), sub=free(need(spec, 'label'), cited, 'label'), col='yellow')
     elif d == 'timeline':
         days = [str(r.get('as_of')) for r in cited]
         if days != sorted(days): raise Refused('timeline: the points are not in date order (' + ', '.join(days) + ')')
         if any(x.get('state') not in (None, 'on', 'ok', 'x') for x in items): raise Refused('timeline: state is on, ok or x')
         o.update(k='gline', items=[[date(r, x.get('precision', 'month')), free(need(x, 'words'), cited, 'words'), x.get('state') or ''] for x, r in zip(items, cited)])
     elif d == 'ranked':
-        one_unit(cited); order = sorted(zip(items, cited), key=lambda p: (figure(p[1]) and -p[1]['value']))
-        o.update(k='glist', items=[[str(n), f'{free(need(x, "label"), cited, "label")}: {figure(r)}'] for n, (x, r) in enumerate(order, 1)])
+        one_unit(cited); order = sorted(zip(items, cited), key=lambda p: (figure(p[1]) and -p[1]['value']))      # figure() first: a row with no number is refused, not a TypeError
+        o.update(k='glist', items=[[str(n), f'{free(need(x, "label"), cited, "label")}: {figure(r, x.get("places"))}'] for n, (x, r) in enumerate(order, 1)])
     elif d == 'flow':
         out = []
         for n, (x, r) in enumerate(zip(items, cited)):
             sign = x.get('sign') or ('>' if n else '')
             if sign and sign not in SIGNS: raise Refused(f'flow: sign {sign!r} is not one of {" ".join(SIGNS)}')
-            out.append([figure(r), free(need(x, 'label'), cited, 'label'), COLOURS[n], None, SIGNS.get(sign, '')])
+            out.append([figure(r, x.get('places')), free(need(x, 'label'), cited, 'label'), COLOURS[n], None, SIGNS.get(sign, '')])
         o.update(k='gsum', items=out)
     else:
         r = cited[0]; whole = str(r.get('quote') or '').strip(); words = str(spec.get('words') or whole).strip()
@@ -145,6 +147,51 @@ def build(rows, spec, box=None):
 
 
 def _refuse(why): raise Refused(why)
+
+
+SCENE_LAYOUT = dict(number='sum', compare='chart', share='chart', timeline='timeline', ranked='list', flow='sum', quote='quote')
+
+
+def scene_graphic(rows, spec):
+    """one ledger entry -> (picture layout, the graphic in the scene file's own form, so the builder and every check read the finished words, the source label)"""
+    o, src = build(rows, spec); d = spec['design']; plain = html.unescape
+    on = lambda x: x.get('on', x.get(True))      # YAML 1.1 reads a bare `on:` key as True
+    def part(x, **kw):
+        kw.update(claim=str(x.get('id')))
+        if on(x): kw['on'] = on(x)
+        return kw
+    g = {'title': plain(o['title'])} if o.get('title') else {}
+    if d == 'number': g['terms'] = [part(spec, big=o['items'][0][0], small=plain(o['items'][0][1]), colour='yellow')]
+    elif d == 'compare': g['bars'] = [part(x, label=plain(i[0]), value=i[1], shown=i[2], colour=i[3]) for x, i in zip(spec['bars'], o['items'])]
+    elif d == 'share': g['rings'] = [part(spec, share=o['share'], shown=o['big'], label=plain(o['sub']), colour='yellow')]
+    elif d == 'timeline': g['points'] = [part(x, when=i[0], what=plain(i[1]), **({'state': i[2]} if i[2] else {})) for x, i in zip(spec['points'], o['items'])]
+    elif d == 'ranked':
+        order = sorted(spec['items'], key=lambda x: -rows[str(x['id'])]['value'])
+        g['list'] = [part(x, n=i[0], text=plain(i[1])) for x, i in zip(order, o['items'])]
+    elif d == 'flow':
+        g['terms'] = [part(x, big=i[0], small=plain(i[1]), colour=i[2]) for x, i in zip(spec['steps'], o['items'])]
+        g['ops'] = [i[4] for i in o['items']]
+    else: g.update(part(spec, quote=plain(o['q']), by=plain(o['by'])))
+    return SCENE_LAYOUT[d], g, plain(src['t'])
+
+
+def expand(scenes, video):
+    """every picture whose `graphic:` names a `design` is replaced, in place, by the finished graphic of its claims.yaml rows; a scene with no source line gets theirs.
+    -> scenes. Raises Refused naming the picture; a file with no `design` is left alone and claims.yaml is not read."""
+    rows = None
+    for s in scenes:
+        labels = []
+        for i, p in enumerate(s.get('pictures') or []):
+            spec = p.get('graphic') if isinstance(p, dict) else None
+            if not isinstance(spec, dict) or 'design' not in spec: continue
+            try:
+                if rows is None: rows = ledger(video)
+                p['layout'], p['graphic'], label = scene_graphic(rows, spec)
+            except Refused as e: raise Refused(f'{s.get("scene")}.{i}: {e}')
+            except (OSError, AttributeError, TypeError, KeyError, ValueError) as e: raise Refused(f'{s.get("scene")}.{i}: the graphic cannot be built ({type(e).__name__}: {str(e)[:100]})')
+            p['ledger'] = spec['design']; labels.append(label[len('Facts: '):].rstrip('.'))
+        if labels and not s.get('source_line'): s['source_line'] = 'Facts: ' + '; '.join(dict.fromkeys(labels)) + '.'
+    return scenes
 
 
 def build_all(video, specs):
