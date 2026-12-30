@@ -1,9 +1,19 @@
-"""Our sum for gate 1 (inputs: Anthropic 424B4, 0001628280-26-074944). Run: python3 own_sums.py
-Assumes the filing's "channel partners" are the cloud marketplaces (our reading, to be fact-checked)."""
-revenue_9m26 = 33.242          # $bn, nine months to 30 Sep 2026
-market_share = (0.435, 0.445)  # "approximately 44%" sold through cloud marketplaces
-fee_rise = (4.75, 4.85)        # "$4.8 billion increase in fees paid to channel partners"
-fees_9m25 = (0.0, 0.322)       # at most all of 9M25 sales, marketing and partnerships ($322m)
-low = (fee_rise[0] + fees_9m25[0]) / (market_share[1] * revenue_9m26)
-high = (fee_rise[1] + fees_9m25[1]) / (market_share[0] * revenue_9m26)
-print(f"fee as a share of marketplace sales: {low:.0%} to {high:.0%}")
+"""OUR OWN sums for the Anthropic video (source-researcher, 30 Dec 2026). Works each kind: own row out again from the rows its calc names,
+compares it with the row's value (tolerance: the row's own, else 2%), writes research/own_sums.csv. Exit 1 if any differs.
+Replaces ../own_sums.py (gate 1). Run: python3 -I research/own_sums.py"""
+import csv, pathlib, re, sys, yaml
+here = pathlib.Path(__file__).resolve().parent.parent
+rows = yaml.safe_load(open(here / 'claims.yaml'))['claims']; val = {c['id']: c['value'] for c in rows if 'value' in c}; by = {c['id']: c for c in rows}
+def ev(e):
+    if not re.fullmatch(r'[c\d\s+\-*/().]+', e): raise ValueError(e)
+    return eval(re.sub(r'\bc\d+\b', lambda m: repr(val[m.group(0)]), e), {'__builtins__': {}})
+out, bad = [], 0
+for c in rows:
+    if c['kind'] != 'own': continue
+    got = ev(c['calc']); ok = abs(got - c['value']) <= c.get('tolerance', .02 * abs(c['value'])); bad += not ok
+    ins = '; '.join(f'{i}={val[i]:.12g} ({by[i]["fact"]})' for i in dict.fromkeys(re.findall(r'\bc\d+\b', c['calc'])))
+    out.append([c['id'], c['calc'], f'{got:.12g}', c['value'], c['unit'], 'OK' if ok else 'DIFFERS', c['fact'], ins])
+with open(here / 'research/own_sums.csv', 'w', newline='') as f:
+    w = csv.writer(f); w.writerow('row calc worked_out ledger_value unit check what inputs'.split()); w.writerows(out)
+for r in out: print(' | '.join(map(str, r[:7])))
+print(f'{len(out)} sums, {bad} differ'); sys.exit(1 if bad else 0)
