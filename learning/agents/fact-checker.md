@@ -3,10 +3,10 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i117 NEW -> have contract_check flag any `says` phrase whose key words appear neither in its row's... -> no check yet
 - i166 NEW -> NEW - have fact_diff use the last fact review's revision as its base and... -> no check yet
 - i234 NEW -> have card_sources.py fail when a figure's only matching rows come from a different period... -> no check yet
-- i410 NEW -> have contract_check parse `used_in` and warn when a flow-list item starts or ends inside... -> no check yet
-- i592 NEW -> have the screen-words check fail when a scene's spoken line starts from a pronoun... -> no check yet
 - i593 NEW -> have check_words.py list every headline beside each label it stays over, and flag "biggest"... -> no check yet
 - i615 N13 -> have contract_check warn when a changed sentence says one business "can pay for" or... -> no check yet
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
 - i666 NEW -> have contract_check fail when a card's number appears only in a row's note, and... -> no check yet
-- ... and 31 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- i668 NEW -> have contract_check warn when a deal row's filing uses "assigned" or "assignee" near that... -> no check yet
+- i671 NEW -> NEW: have contract_check list every superlative in the script's bracketed cards that has no... -> no check yet
+- ... and 30 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

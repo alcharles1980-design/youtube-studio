@@ -14,7 +14,7 @@
 #   ... --fix-red-main "<why>"                     only for the ship that repairs a red main (docs/SHIPPING.md)
 #   bash scripts/ship.sh --preflight               every LOCAL step (retro fingerprint first, then lints, state, retro, session end); collects ALL failures and
 #                                                  lists them at the end; pushes nothing, opens nothing (17 Dec 2026: three rounds of fix-one-fail-one before a ship)
-#   bash scripts/ship.sh --preflight-fast          only the quick steps (disk, retro, state, handoff, lessons, rules, dependencies; under 2 minutes), ALL failures listed
+#   bash scripts/ship.sh --preflight-fast          only the quick steps (disk, retro, state, handoff, lessons, rules, dependencies, the fast page tests when channel/ or evals/ changed; under 2 minutes), ALL failures listed
 #                                                  (20 Dec 2026, PILOT_LESSONS 171-172). A real ship and --preflight run these FIRST and stop before the long check if any fail.
 #
 # Steps (22 Dec 2026, docs/SHIPPING.md): 1 refuse on main, a dirty tree, or a missing jq;  2 list any change to the checks themselves (needs
@@ -603,6 +603,17 @@ fi
 if [ -f tests/test_machinery_deps.py ]; then
   python3 tests/test_machinery_deps.py >/dev/null 2>&1 || soft "the dependency guard failed: python3 tests/test_machinery_deps.py"
 fi
+# (P107, 30 Dec 2026) a change of channel/ or evals/ pages went red on GitHub after 35 minutes: the page tests that take seconds run here
+# (about 19 s together; test_ids is left to ids.py check below, test_rules_kb takes 56 s)
+page_tests() {  # page_tests "<paths>" <test>...: run the tests when the branch changed any of the paths
+  [ -n "$(git diff --name-only "$BASE" HEAD -- $1 2>/dev/null)" ] || return 0
+  local t; shift
+  for t in "$@"; do
+    [ ! -f "tests/$t.py" ] || PTO=$(timeout 90 python3 -B "tests/$t.py" 2>&1) || soft "a page test failed (python3 tests/$t.py): $(echo "$PTO" | grep -v '^ok' | tail -n 4 | tr '\n' ' ' | cut -c1-600)"
+  done
+}
+page_tests "channel evals" test_lessons_inbox test_lessons_sample_ids test_one_record test_rules_view
+page_tests "channel evals learning/PROBLEMS.md learning/LOOP.md AGENTS.md" test_problem_register      # the pages that test reads
 if [ -f tests/check_repo.py ]; then   # 20 Dec 2026: dead doc paths and the other lints failed a long run at its end; --no-tests runs them in about a minute
   CRL=$(python3 tests/check_repo.py --no-tests 2>&1) || soft "the repo lints failed (python3 tests/check_repo.py --no-tests): $(echo "$CRL" | grep -vE '^(ok|tests run|took|  ok)' | grep -v 'NO TEST FILE' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
 fi

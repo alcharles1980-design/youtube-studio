@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 377. Left out on purpose: 11. Could not place: 8.
+Rules: 378. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -30,7 +30,7 @@ Rules: 377. Left out on purpose: 11. Could not place: 8.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 100 rules)
+(key `script`; 101 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -131,6 +131,7 @@ Rules: 377. Left out on purpose: 11. Could not place: 8.
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]
 - Worked example with real numbers, or two people ... -> CL:[Body]
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
+- after the script lands and before the first ... -> PP:[Phase 2. Script]
 
 ## 4. Script cold review (gate 4)
 (key `cold-review`; 14 rules)
@@ -237,11 +238,11 @@ Rules: 377. Left out on purpose: 11. Could not place: 8.
 - Each chapter: bridge line in, a late step ... -> CL:[Before the render]
 - Delivers points in the order promised, each with ... -> CL:[Body]
 - Every number is right, dated and sourced; every ... -> CL:[Body]
+- order only after the scene plan places each ... -> PP:[Phase 3. Pictures]
+- python3 pipeline/render/scene/new_video.py content/<folder> ... makes the start and ... -> PP:[Phase 3. Pictures]
 - step 8b, before row 10. -> PP:[Phase 3. Pictures]
 - rows 10-11 in one command, python3 pipeline/qa/pictures_pack.py content/<folder> ... -> PP:[Phase 3. Pictures]
 - bash scripts/after_voice.sh content/<folder> runs the free gates, then ... -> PP:[Phase 3. Pictures]
-- order only after the scene plan places each ... -> PP:[Phase 3. Pictures]
-- python3 pipeline/render/scene/new_video.py content/<folder> ... makes the start and ... -> PP:[Phase 3. Pictures]
 
 ## 7. Voice (gate 8)
 (key `voice`; 26 rules)

@@ -51,5 +51,29 @@ def test_table_runs_and_writes_no_tracked_file():
     finally:
         import shutil; shutil.rmtree(S.tmp, ignore_errors=True)
 
+def test_skip_stores_the_real_result_before_the_reason():
+    """P118: a skipped launch prints and stores the real last precheck result first, then the reason as written; no wording is refused."""
+    from review_fixture import Scratch
+    S = Scratch()
+    try:
+        env = dict(os.environ, YS_PRECHECK_DIR=str(S.tmp / 'stamps')); env.pop('YS_TEST_NO_PRECHECK', None)
+        def run(script, *a): return subprocess.run([sys.executable, f'scripts/{script}', *a], cwd=S.S, capture_output=True, text=True, env=env)
+        def skip(reason, result):
+            r = run('review.py', 'launch', 'cold', 'content/x', '--draft', '1', '--relaunch', '--skip-precheck', reason); assert r.returncode == 0, (reason, r.stderr[-400:])
+            row = (S.S / 'evals/gate_log.csv').read_text().strip().splitlines()[-1]
+            for text in (r.stdout, row, S.rec('cold')['precheck']):
+                assert result in text and f'Reason given: {reason}' in text and text.index(result) < text.index(reason), text[-600:]
+        none = 'LAST PRECHECK IS NOT A PASS: none on record for this version'
+        skip('the PASS of 05:08 is for the older draft', none)      # skip_review1: true reasons must launch
+        r = run('precheck.py', 'content/x', '--stage', 'script'); assert r.returncode == 1, r.stdout + r.stderr      # the scratch video fails some checks
+        head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=S.S, capture_output=True, text=True).stdout[:8]
+        skip('precheck did not come back clean, one known row, ' + 'long ' * 90 + 'end', 'LAST PRECHECK IS NOT A PASS: script FAIL')
+        assert head in S.rec('cold')['precheck'] and 'FAIL of' in S.rec('cold')['precheck']
+        code = "import sys, json; sys.path.insert(0, 'scripts'); import precheck, pathlib; v = pathlib.Path('content/x').resolve(); precheck.last_path(v, 'script').write_text(json.dumps(dict(stage='script', result='PASS', fails=0, total=6, hash=precheck.video_hash(v), head='abc', when='t', ts=9e9)))"
+        assert subprocess.run([sys.executable, '-c', code], cwd=S.S, env=env).returncode == 0
+        skip('the precheck just ran 0 FAIL today', '(last precheck: script PASS, 0 FAIL of 6')
+    finally:
+        import shutil; shutil.rmtree(S.tmp, ignore_errors=True)
+
 if __name__ == '__main__':
     import pytest; sys.exit(pytest.main([__file__, '-q']))

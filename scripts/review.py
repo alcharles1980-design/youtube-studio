@@ -315,7 +315,7 @@ def log_launch(kind, k, folder, draft, rnd, report, pre=''):
     (Deleting commits by rewriting history is deliberate and out of scope: see pipeline/qa/README.md.)"""
     f = ROOT / 'evals/gate_log.csv'; before = f.read_text() if f.exists() else ''
     rec = dict(video=folder.name, section=k['label'], log_agent=k['log_agent'], kind=kind, draft=draft, agent=k['agent'])
-    append_gate_row(rec, rnd, '', 'LAUNCHED', 0, '', f'launched {kind} review round {rnd} of draft {draft} (counted as a round whether or not it is saved)' + (f'; precheck: {pre[:160]}' if pre else ''), report)
+    append_gate_row(rec, rnd, '', 'LAUNCHED', 0, '', f'launched {kind} review round {rnd} of draft {draft} (counted as a round whether or not it is saved)' + (f'; precheck: {pre}' if pre else ''), report)
     add = versions.git('add', 'evals/gate_log.csv', cwd=ROOT)
     msg = f'review launch: {kind} round {rnd} for {folder.name}\n\nCo-Authored-By: Claude <noreply@anthropic.com>'
     # The tool's own commit carries the repo's standard name for tool commits, so it works on a machine with no git name set
@@ -328,7 +328,8 @@ def log_launch(kind, k, folder, draft, rnd, report, pre=''):
 
 def precheck_gate(kind, folder, args):
     """(20 Dec 2026, PILOT_LESSONS 118) a review is not launched until scripts/precheck.py has a PASS for the video as committed now: the automatic checks are run first, so a fresh reviewer's
-    round is never spent on what a script finds in two minutes. --skip-precheck "<reason, 15+ characters>" goes ahead; the reason is printed and written into the gate_log row and the launch record.
+    round is never spent on what a script finds in two minutes. --skip-precheck "<reason, 15+ characters>" goes ahead; What is printed and written into the gate_log row
+    and the launch record is the REAL last precheck result of this version first, then the reason as written, marked "Reason given" (P118). The words of a reason are never judged.
     -> the text recorded in the launch record."""
     if os.environ.get('YS_TEST_NO_PRECHECK'): return 'skipped (test environment)'
     import precheck
@@ -337,7 +338,9 @@ def precheck_gate(kind, folder, args):
     if ok: return why
     if skip is None: die(why + '\nOr, to go ahead without it: --skip-precheck "<reason, 15+ characters>" (logged in the launch record and gate_log.csv).')
     if len(skip.strip()) < 15 or skip.strip().startswith('-'): die('--skip-precheck needs a reason in words, 15+ characters')
-    return f'SKIPPED by --skip-precheck: {skip.strip()}'
+    last = precheck.last_result(folder, kind); truth = precheck.describe(last)
+    head = 'last precheck' if last and last['result'] == 'PASS' else 'LAST PRECHECK IS NOT A PASS'
+    return f'SKIPPED by --skip-precheck ({head}: {truth}). Reason given: {skip.strip()}'
 
 
 def clean_frozen(kind, frozen):

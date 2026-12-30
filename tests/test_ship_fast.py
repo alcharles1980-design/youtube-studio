@@ -85,6 +85,24 @@ with tempfile.TemporaryDirectory() as td:
     td = pathlib.Path(td); work, g = setup(td); (work / 'tests').mkdir(); (work / 'tests/check_repo.py').write_text("import sys; print('dead doc path docs/none.md'); sys.exit('--no-tests' in sys.argv)\n")
     r = ship(work, td / 'ran'); check('the quick steps run the repo lints', r.returncode != 0 and 'the repo lints failed' in r.stdout + r.stderr and 'docs/none.md' in r.stdout + r.stderr, (r.stdout + r.stderr)[-400:])
 
+# P107: a change under channel/ or evals/ runs the fast page tests in the quick steps; any other change does not
+with tempfile.TemporaryDirectory() as td:
+    td = pathlib.Path(td); work, g = setup(td); (work / 'tests').mkdir(); (work / 'channel').mkdir()
+    (work / 'tests/test_lessons_inbox.py').write_text("import sys; print('lesson 999 has no inbox row'); sys.exit(1)\n"); (work / 'learning/retros/t.jsonl').write_text('{"task": "x", "outcome": "success"}\n')
+    g('add', '-A'); g('commit', '-qm', 'stub page test'); r = ship(work, td / 'ran')
+    check('no channel/ or evals/ change: the page tests are not run', r.returncode == 0, r.stderr[-400:])
+    for d in ('channel', 'evals'):
+        (work / d).mkdir(exist_ok=True); (work / d / 'p.md').write_text('x'); g('add', '-A'); g('commit', '-qm', d); r = ship(work, td / 'ran')
+        check(f'a {d}/ change runs the page tests and reports the failure', r.returncode == 1 and 'tests/test_lessons_inbox.py' in r.stderr and 'lesson 999' in r.stderr, r.stdout[-300:] + r.stderr[-400:])
+        g('rm', '-q', f'{d}/p.md'); g('commit', '-qm', 'back')
+
+# skip_review1: a change to learning/PROBLEMS.md alone runs the test that reads it
+with tempfile.TemporaryDirectory() as td:
+    td = pathlib.Path(td); work, g = setup(td); (work / 'tests').mkdir()
+    (work / 'tests/test_problem_register.py').write_text("import sys; print('row P999 is broken'); sys.exit(1)\n"); (work / 'learning/retros/t.jsonl').write_text('{"task": "x", "outcome": "success"}\n')
+    (work / 'learning/PROBLEMS.md').write_text('| P999 |\n'); g('add', '-A'); g('commit', '-qm', 'register row'); r = ship(work, td / 'ran')
+    check('a change of learning/PROBLEMS.md alone runs its test', r.returncode == 1 and 'row P999 is broken' in r.stderr, r.stdout[-300:] + r.stderr[-400:])
+
 # INBOX i442: --help prints the help and ships nothing (the script stops there, before any step runs)
 with tempfile.TemporaryDirectory() as td:
     td = pathlib.Path(td); work, g = setup(td); marker = td / 'ran'; before = g('ls-remote', 'origin').stdout

@@ -21,7 +21,7 @@ def made_up(d):
     (video / 'claims.yaml').write_text('claims: []\n')
     for i, (word, t) in enumerate(zip(('Apples', 'Pears'), text)):
         (video / f'visuals/parts/{i:02d}.yaml').write_text(f'chapter: C{i}\nparagraphs: [{i}, {i}]\nscenes:\n- p: {i}\n  id: s{i}\n  headline: Fruit {i}\n  src: "Facts: a shop"\n  pics:\n'
-            f'  - {{f: "{word}", on: "{word}", t: "{word}", k: label, at: BL, s: a bowl, set: room{i}, sh: {"w i g p w" if i == 0 else "c o a i c"}}}\n')
+            f'  - {{f: "{word}", on: "{word}", t: "{word}", k: {"figure" if i == 0 else "label"}, at: BL, s: a bowl, set: room{i}, sh: {"w i g p w" if i == 0 else "c o a i c"}}}\n')
     (video / 'voice/lines.json').write_text(json.dumps([dict(p=i, s=0, sec='Hook' if i == 0 else 'Chapter 1: Pears', text=t) for i, t in enumerate(text)]))
     words = [[w, i * 4 + n * 0.4, i * 4 + n * 0.4 + 0.3] for i, t in enumerate(text) for n, w in enumerate(t.split())]
     (video / 'voice/narration_words.json').write_text(json.dumps(dict(words=words)))
@@ -36,7 +36,7 @@ def made_up(d):
     return video
 
 def test_tiny_video_builds_and_a_missing_setting_is_named():
-    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import scene_plan, versions
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import opening_check, scene_plan, versions
     with tempfile.TemporaryDirectory() as d:
         video = made_up(d); work = pathlib.Path(d) / 'work'
         r = run(SCENE / 'build_page.py', video, work)
@@ -50,6 +50,7 @@ def test_tiny_video_builds_and_a_missing_setting_is_named():
         assert scene_plan.filmed(video)
         r = run(video / 'visuals/spec.py'); assert r.returncode == 0, r.stderr
         r = run(SCENE / 'holds.py', video, work); assert r.returncode == 0, r.stdout + r.stderr
+        held = opening_check.read_holds(video / 'visuals/hook_page.py'); assert held and all(a < b for a, b, *_ in held), ('the figure stretches come from the built page (INBOX i127)', held)
         (video / 'voice/sentences.json').write_text(json.dumps([dict(sec='Chapter 1: Pears', t0=0.0)])); (video / 'voice/hook_durs.json').write_text('{"durs": [4]}')
         (video / 'metadata.json').write_text('{}'); r = run(SCENE / 'chapters.py', video); assert r.returncode == 0, r.stderr
         assert json.loads((video / 'metadata.json').read_text())['chapters'] == [dict(time='0:00', title='A start'), dict(time='0:04', title='Pears')]

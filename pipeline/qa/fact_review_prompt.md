@@ -34,6 +34,8 @@ use: do not check facts on the web, and do not rely on what you remember. Read `
 7. A deal between two parties (contract, agreement, purchase, lease, customer, supplier): the Sources must show that the other party's own filings were read
    (the row's `counterparty_checked`). A later filing of theirs with other terms makes the sentence stale: a REAL finding. Read the CLAIM-WORDS SCREEN and PEOPLE
    lines of the contract check beside their scenes.
+   You may run `python3 pipeline/qa/claims_sweep.py content/<folder>` (claim lines beside their rows, from the script and ledger only; do not open the research file it names): a list to read, never a verdict,
+   and not the limit of your review.
 
 Report (markdown; you write it yourself to the path in the brief), with the headings `## Findings`, `## Items` and `## Tool runs`:
 - the stamp block from the brief, then **Fact integrity: PASS** or **Fact integrity: FAIL** (this exact wording; the checks read it). FAIL if any item is UNSOURCED or an OVERCLAIM. THIN items do not

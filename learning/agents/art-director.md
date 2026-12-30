@@ -3,10 +3,10 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - Albert 2026-12-14 P22, PL60 -> opening v1: bar runs off the screen, not to scale, no purpose -> caught by: chart_complete.py, test_scene_facts.py
 - Albert 2026-12-14 P27, PL64 -> opening v3: at 7-11 s the animation too fast to process; logo request recorded... -> caught by: chart_complete.py, opening_check.py, pace_check.py
 - i068 PL67, P24 -> words only; idea: the picture plan names the approved reference drawing for every likeness... -> no check yet
-- i127 NEW -> NEW: hook_page templates should compute NUMBER_HOLDS from the shot table, so a re-timed voice... -> no check yet
-- i599 PL226 -> Pictures off the subject, repeated settings, cartoon look: check that each picture names its... -> no check yet
 - i618 PL229 -> Bent hands and objects: each made picture with a hand, paper, tool or vehicle... -> no check yet
-- i660 NEW -> Measure a proposed check on judged material before building on it: the picture-to-words check... -> no check yet
-- i661 NEW -> Several reviewed changes ready at once: join them on one branch and ship once -> no check yet
 - i003 P27 -> check: test:tests/test_pace_fast.py
-- ... and 28 more caught by a check: `evals/INBOX.md`
+- i026 NEW -> check: test:tests/test_pipeline_holds.py
+- i048 NEW -> check: test:tests/test_r18_text_fit.py
+- i061 PL60, P22 -> check: test:tests/test_scene_facts.py
+- i127 NEW -> check: test:tests/test_scene_shared.py
+- ... and 26 more caught by a check: `evals/INBOX.md`
