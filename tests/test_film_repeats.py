@@ -14,7 +14,8 @@ def advice(warns): return [w for w in warns if 'advice' in w]
 
 
 def test_far_apart_in_time_is_advice_only():
-    fails, warns, _ = ss.analyse(pics(('a', 0), ('c', 100), ('b', 400), ('d', 700), ('a', 900)), EMB)
+    fails, warns, info = ss.analyse(pics(('a', 0), ('c', 100), ('b', 400), ('d', 700), ('a', 900)), EMB)
+    assert '1 pair(s) anywhere look alike (advice)' in info, info      # the info line is what the pack's map.md header shows
     assert not [f for f in fails if 'same scene' in f], fails
     assert len(advice(warns)) == 1 and '1 pair(s)' in advice(warns)[0] and 'a + b 0.83' in advice(warns)[0], warns
 

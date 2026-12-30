@@ -92,6 +92,8 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 (Added 19 Dec 2026: rows 10-11 in one command, `python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_review_rN`: the check copy, the recorded timings once the body is voiced (estimates before), stills, map, the hook every 0.5 s, the chapter breaks and the seam sheets; it prints the `review.py launch pictures` line.)
 (Added 29 Dec 2026, scene films, after the voice is joined: `bash scripts/after_voice.sh content/<folder>` runs the free gates, then the cloud listen and pictures jobs together, and ends with one table and the next command.)
 
+(Added 29 Dec 2026, step 8b for the first order: `python3 pipeline/imagery/gpu_images.py plan|run content/<folder>` orders three versions of each hard picture (people, hands, machines, crowds) and one of the rest; then `pipeline/imagery/picks.py sheet`, the art-director looks, `picks.py confirm ... ID=N`; only confirmed files reach `visuals/backgrounds`. Charts and number cards come from ledger rows: `pipeline/render/graphics/graphics.py`. The pack's SCENES line also names a setting used twice anywhere in the film, as advice: `docs/PICTURE_FIT.md`.)
+
 (Added 20 Dec 2026: step 8b, before row 10.)
 PL150 -> step 8b: GPU image batch, archive pull, depth/motion pass, before the pack (unique_images)
 Detail: art-director batch-generates images on Hugging Face (models from `channel/models_allowed.yaml`, jobs logged in `sessions/costs.csv` and `content/<folder>/visuals/jobs.yaml`); source-researcher pulls archive candidates (`scripts/archive_fetch.py`, a stub) into `content/<folder>/visuals/sources.yaml`; schemas in `channel/SOURCES_YAML.md`.

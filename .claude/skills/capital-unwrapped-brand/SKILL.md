@@ -172,3 +172,6 @@ The order that worked (11-12 Dec 2026), each step a pick by the owner from optio
 7. Build the kit with code (so thumbnails are one command), save to the repo, then lock it in a skill like this.
 To start one: copy `scripts/`, change the colours, fonts and `analyst()` drawing (or write a new character
 function with the same `(expr, s, **look)` signature), and keep the numbered-face list.
+
+## Chart and number designs on screen (added 29 Dec 2026)
+Use the ready-made v6 designs, filled from claims rows, never typed figures: `pipeline/render/graphics/graphics.py` (number, compare, share, timeline, ranked, flow, quote). Picture versions and picking: the art-director card.

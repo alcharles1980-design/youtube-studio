@@ -53,7 +53,7 @@ def analyse(pics, emb, t=None):
     close.sort(key=lambda x: -x[0])
     for s, a, b in close[:8]:
         fails.append(f'SCENES: {a["name"]} (shown at {ip.when(a)}) and {b["name"]} (shown at {ip.when(b)}) look like the same scene (cosine {s:.2f}; the most allowed within {c["same_scene_window_s"]:g} s is {c["same_scene_max_cosine"]:g})')
-    anywhere = c.get('film_advise_cosine')
+    anywhere = c.get('film_advise_cosine'); repeats = ''
     if anywhere:
         named = {frozenset((a['name'], b['name'])) for _, a, b in close}
         again = {}
@@ -61,7 +61,7 @@ def analyse(pics, emb, t=None):
             for j in range(i + 1, len(have)):
                 two = tuple(sorted((have[i]['name'], have[j]['name'])))      # one line a pair, however often it is shown
                 if S[i, j] > anywhere and two[0] != two[1] and frozenset(two) not in named: again[two] = float(S[i, j])
-        if again: warns.append(f'SCENES: advice: {len(again)} pair(s) anywhere in the film look like one setting used twice (cosine over {anywhere:g}; look, keep or redraw one): ' + ', '.join(f'{a} + {b} {s:.2f}' for (a, b), s in sorted(again.items(), key=lambda x: (-x[1], x[0]))[:12]))
+        if again: repeats = f', {len(again)} pair(s) anywhere look alike (advice)'; warns.append(f'SCENES: advice: {len(again)} pair(s) anywhere in the film look like one setting used twice (cosine over {anywhere:g}; look, keep or redraw one): ' + ', '.join(f'{a} + {b} {s:.2f}' for (a, b), s in sorted(again.items(), key=lambda x: (-x[1], x[0]))[:12]))
     if len(close) > 8: fails.append(f'SCENES: and {len(close) - 8} more same-scene pairs (python3 pipeline/qa/scene_similarity.py content/<folder>)')
     label, counts = scene_types(list(V), c['type_threshold']); n = len(have)
     if len(counts) < c['min_types']: fails.append(f'SCENES: {len(counts)} scene types in {n} pictures; at least {c["min_types"]} are needed (type = cosine {c["type_threshold"]:g} or more to the type centre)')
@@ -70,7 +70,7 @@ def analyse(pics, emb, t=None):
             ex = [have[i]['name'] for i, l in enumerate(label) if l == k][:3]
             fails.append(f'SCENES: one scene type fills {cnt / n:.0%} of the pictures ({cnt} of {n}, e.g. {", ".join(ex)}; the most allowed is {c["max_type_share"]:.0%})')
     top = max(counts) / n
-    return fails, warns, f'SCENES: {n} pictures, {len(counts)} scene types (biggest {top:.0%}), {len(close)} same-scene pair(s) within {c["same_scene_window_s"]:g} s'
+    return fails, warns, f'SCENES: {n} pictures, {len(counts)} scene types (biggest {top:.0%}), {len(close)} same-scene pair(s) within {c["same_scene_window_s"]:g} s{repeats}'
 
 
 # ------------------------------------------------------------ embeddings and their cache

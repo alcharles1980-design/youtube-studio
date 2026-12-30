@@ -66,3 +66,9 @@ R19d -> you write the shot labels (framing, place, angle, kind, tone) for every 
 The pack's map.md header must show COUNT, NEARCOPY, SCENES and SHOTS PASS before any hand-off.
 R17, R18c, R19d -> scene films: MOTION, FRAME, SHOTS rotation only advise; all else blocks (contract_check)
 P31, P32 -> hands and objects judged full size; no ILLUSTRATION label, one end line (scene_plan)
+
+**First order with versions, and ledger graphics (added 29 Dec 2026):**
+- Before ordering, read `gpu_images.py plan content/<folder>`: the hard pictures (people, hands, machines, crowds) get three versions. Override on the note only with a reason: `hard: true|false`, `hard_why: "..."`.
+- After `run`: `python3 pipeline/imagery/picks.py sheet content/<folder>`, look at every sheet (hands and faces at full size), `picks.py confirm content/<folder> ID=N ...`; `picks.py left` must say 0; commit `visuals/picks.yaml`. The sheets suggest nothing: no score was found that tells a good picture from a bad one (`docs/PICTURE_FIT.md`).
+- A number, comparison, share, timeline, list, money flow or quote on screen comes from `pipeline/render/graphics/graphics.py` by claims row id, not typed by hand.
+- The SCENES line's "pair(s) anywhere look alike" is advice: look at each pair, keep it or redraw one.
