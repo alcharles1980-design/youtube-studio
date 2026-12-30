@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i127 NEW -> NEW: hook_page templates should compute NUMBER_HOLDS from the shot table, so a re-timed voice... -> no check yet
 - i599 PL226 -> Pictures off the subject, repeated settings, cartoon look: check that each picture names its... -> no check yet
 - i618 PL229 -> Bent hands and objects: each made picture with a hand, paper, tool or vehicle... -> no check yet
+- i660 NEW -> Measure a proposed check on judged material before building on it: the picture-to-words check... -> no check yet
+- i661 NEW -> Several reviewed changes ready at once: join them on one branch and ship once -> no check yet
 - i003 P27 -> check: test:tests/test_pace_fast.py
-- i026 NEW -> check: test:tests/test_pipeline_holds.py
-- i048 NEW -> check: test:tests/test_r18_text_fit.py
-- ... and 26 more caught by a check: `evals/INBOX.md`
+- ... and 28 more caught by a check: `evals/INBOX.md`
