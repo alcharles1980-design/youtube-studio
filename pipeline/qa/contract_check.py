@@ -58,7 +58,7 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           REVIEWED-VERSION  the newest audits/*fact_review*.md carries "Script sha:" and "Claims sha:" of the script and ledger as they are now,
                     stamped at launch, and "Fact integrity: PASS" (WARN at script, FAIL from voice)
           LEDGER-CHANGED    claims rows whose says/quote changed since the ledger the reviewer was given ("Claims blob:"; an old review: its
-                    "Revision:", with a warning) (for the fact-checker to re-open)
+                    "Revision:", with a warning) (for the fact-checker to re-open); LEDGER-NOTES (WARN): rows whose fact/note changed
   every stage:
           VALUE     the video carries what is ours (channel/VALUE.md): three "after watching" lines in brief.md, at least
                     one piece of our own analysis (kind: own: a calc built from sourced rows, or a kept result of our
@@ -183,6 +183,8 @@ def check_claims(v, spoken, add, stage='script'):
         if cid in ids: add('FAIL', f'CLAIMS: id {cid} is used twice')
         ids.add(cid)
         says = c.get('says') or []
+        for u in c['used_in'] if isinstance(c.get('used_in'), list) else []:      # INBOX i410: [screen p19 caption "CARGO CRAFT, 2016"] is read as two items, cut at the comma
+            if isinstance(u, dict) or str(u).count('"') % 2: add('WARN', f'CLAIMS: {cid} used_in was split inside its quotation marks ("{u}"): put the whole item in single quotes'); break
         if not says and not c.get('used_in'): add('FAIL', f'CLAIMS: {cid} has no "says" (the words as they stand in the script); a figure used only in the description or on a thumbnail gives "used_in" instead')
         for s in says:
             if not any(norm(s) in p for p in paras): add('FAIL', f'CLAIMS: {cid} says "{s}" but no spoken paragraph of the script does (the script changed, or the wording differs)')
@@ -213,6 +215,8 @@ def check_claims(v, spoken, add, stage='script'):
                 add('FAIL', f'CLAIMS: {cid} says "{"; ".join(says)[:80]}" but its value is {val:,}: no number in those words is within {tol:.0%} of it')
     for c in claims:
         if c.get('kind') in ('own', 'example') and c.get('calc'):
+            big = [x for x in re.findall(r'(?<![\w.])\d[\d_]*(?:\.\d+)?', str(c['calc'])) if float(x) >= 1000 and not re.fullmatch(r'10+', x.replace('_', '')) and not 1900 <= float(x) <= 2100]
+            if c['kind'] == 'own' and big: add('WARN', f"CLAIMS: {c.get('id')} calc holds a figure typed by hand ({', '.join(big[:3])}): give that figure its own row with its source and name the row (INBOX i197)")
             if str(c.get('id')) in calc_names(c['calc']): add('FAIL', f"CLAIMS: {c.get('id')} calc names its own row: a sum is worked out from OTHER rows of the ledger"); continue
             try:
                 got = calc(str(c['calc']), vals); want = c.get('value')
@@ -1291,6 +1295,8 @@ def check_reviewed(v, add, stage):
         if note: add('WARN', f"LEDGER-CHANGED: could not compare with {base}: {note}")
         elif ids: add('WARN', f"LEDGER-CHANGED: {len(ids)} claims row(s) have a different says/quote (or are new) since {base}: the fact-checker re-opens {', '.join(ids)}")
         else: add('PASS' if s['blob'] else 'WARN', f"LEDGER-CHANGED: no claims row changed its says/quote since {base}" + ('' if s['blob'] else '; compared with the old baseline (no Claims blob line), so edits before the stamp are not seen'))
+        notes = [] if note else [i for i in versions.ledger_changed(v, s['revision'], s['blob'], ('fact', 'note'))[0] if i not in ids]      # INBOX i150
+        if notes: add('WARN', f"LEDGER-NOTES: {len(notes)} more row(s) have a different fact/note since then: the fact-checker reads those fields again: {', '.join(notes)}")
     elif s['file'] is not None: add('WARN', f'LEDGER-CHANGED: {nm} has no "Claims blob:" or "Revision:" line, so changed ledger rows cannot be listed')
 
 

@@ -297,7 +297,9 @@ def guard(worst, video, approval='', skip=(), kind=None):
     mine = sum(extra(r) for r in rs if r['video'] == video and (not test or this_month(r)))
     try: msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + mine, ms + sum(extra(r) for r in rs if this_month(r)), vb, mb), kind=kind)
     except SystemExit as e: raise Stop(f'{e}\nNothing was uploaded or launched.')
-    if msg: raise Stop(msg + '\n' + nums + '\nNothing was uploaded or launched.')
+    if msg:      # INBOX i609: the ledger alone said $5.89 while the guard refused at $11.31
+        jobs = [f"{r['tag']} ({r['video']}) ${extra(r):.2f}" for r in rs if extra(r) > 0 and (this_month(r) or r['video'] == video)]
+        raise Stop(msg + '\n' + nums + (f"\nCounted beside this copy's ledger, {len(jobs)} job(s): " + ', '.join(jobs[:8]) + (' ...' if len(jobs) > 8 else '') if jobs else '') + '\nNothing was uploaded or launched.')
     return nums
 
 

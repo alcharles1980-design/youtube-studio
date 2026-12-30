@@ -48,7 +48,7 @@ if ! git diff --cached --quiet; then
 
 ${trailer}Co-Authored-By: Claude <noreply@anthropic.com>" || { echo "step_done: commit refused (read the hook message above); what this step staged is unstaged again" >&2; undo; exit 1; }
 fi
-git -c push.negotiate=true push -q origin "$branch" 2>&1 | tail -2 || true
-if [ "$(git rev-parse HEAD)" != "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" ]; then echo "step_done: push did not reach origin" >&2; exit 1; fi
+said=$(git -c push.negotiate=true push -q origin "$branch" 2>&1) || true
+if [ "$(git rev-parse HEAD)" != "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" ]; then tail -n 25 <<<"$said" >&2; echo "step_done: push did not reach origin (what git and the hook said is above)" >&2; exit 1; fi      # INBOX i159: two lines hid the reason
 echo "step_done: $branch at $(git rev-parse --short HEAD), pushed; state, session file and agent cards current"
 python3 scripts/pm.py check 2>&1 | tail -1

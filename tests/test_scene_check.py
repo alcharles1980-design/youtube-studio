@@ -30,11 +30,11 @@ def good(video):
 WORDS = [['On', 0.0], ['the', .1], ['14th', .2], ['of', .4], ['March', .5], ['the', 1.5], ['data', 2.0], ['centers', 2.3], ['opened.', 3.0], ['Sales', 4.0], ['grew', 4.4], ['about', 5.0], ['34', 6.0], ['%', 6.3], ['that', 7.0], ['year.', 7.5]]
 
 
-def run(change=None, words=None, extra=()):
+def run(change=None, words=None, extra=(), tail=8):
     with tempfile.TemporaryDirectory() as d:
         v = pathlib.Path(d) / '2099-01-01-t'; scenes = good(v)
         if change: change(scenes, v)
-        f = v / 'visuals/SCENES.yaml'; f.write_text(yaml.safe_dump({'scenes': scenes}))
+        f = v / 'visuals/SCENES.yaml'; f.write_text(yaml.safe_dump({'scenes': scenes, **({'end': {'tail_s': tail}} if tail is not None else {})}))
         a = ['plan', str(f), '--video', str(v)]
         if words is not None:
             w = v / 'words.json'; w.write_text(words if isinstance(words, str) else json.dumps({'words': [[x, t, t + 0.1, 0] for x, t in words]})); a += ['--words', str(w)]
@@ -46,6 +46,12 @@ def run(change=None, words=None, extra=()):
 def test_a_good_plan_passes_and_the_times_agree():
     code, out = run(words=WORDS)
     assert code == 0 and '0 FAIL, 0 WARN' in out and '4 texts timed' in out and 'offset 0.00' in out, out
+
+
+def test_a_film_with_no_room_for_the_end_screen_is_said():
+    """INBOX i621, lesson 232"""
+    for tail, warned in ((None, True), (0, True), (4.5, True), (5, False), (8, False)):
+        code, out = run(tail=tail); assert code == 0 and ("YouTube's end screen" in out) is warned, (tail, out)
 
 
 def pic(s, i=0, j=0): return s[i]['pictures'][j]

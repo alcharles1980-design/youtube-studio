@@ -290,8 +290,8 @@ def git_show(rev, relpath):
     return r.stdout if r.returncode == 0 else None
 
 
-def ledger_changed(folder, rev, blob=None):
-    """-> (ids, note). ids = claims rows whose `says` or `quote` differ from the ledger the reviewer saw, plus rows added since (nobody
+def ledger_changed(folder, rev, blob=None, keys=('says', 'quote')):
+    """-> (ids, note). ids = claims rows whose `says` or `quote` (or the `keys` asked for) differ from the ledger the reviewer saw, plus rows added since (nobody
     reviewed them). The reviewer's ledger is the git blob recorded at launch ("Claims blob:", `git hash-object -w claims.yaml`); with no
     blob (an old review) it is claims.yaml at git revision `rev`, which may already hold edits made before the stamp was written.
     note says why the list could not be made, else ''."""
@@ -311,7 +311,7 @@ def ledger_changed(folder, rev, blob=None):
         a, b = rows(old), rows((folder / 'claims.yaml').read_text())
     except (yaml.YAMLError, AttributeError, OSError) as e: return [], f'claims.yaml does not load: {str(e)[:60]}'
     norm = lambda c, k: [' '.join(str(x).split()) for x in (c.get(k) if isinstance(c.get(k), list) else [c.get(k)] if c.get(k) else [])]
-    ids = [i for i, c in b.items() if i not in a or any(norm(c, k) != norm(a[i], k) for k in ('says', 'quote'))]
+    ids = [i for i, c in b.items() if i not in a or any(norm(c, k) != norm(a[i], k) for k in keys)]
     return ids, ''
 
 
@@ -409,6 +409,8 @@ def selftest():
         (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 180', '', 1)); chk('quote', ledger_changed(v, rev)[0] == ['c01'])
         (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 176', '- {id: c03, says: ["x"], value: 3}\n', 1)); chk('new row', ledger_changed(v, rev)[0] == ['c03'])
         chk('unknown rev', ledger_changed(v, 'deadbeef')[1] != '')
+        (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 176', '', 1).replace('value: 2}', 'value: 2, note: "page 9"}'))
+        chk('note only', ledger_changed(v, rev)[0] == [] and ledger_changed(v, rev, keys=('fact', 'note'))[0] == ['c02'])
         # the baseline is the blob recorded at launch: an edit made BEFORE the launch (uncommitted) is not "changed since the review"
         (v / 'claims.yaml').write_text(rows('180 billion dollars', 'it held 176', '', 1))
         blob = git('hash-object', '-w', str(v / 'claims.yaml')).stdout.strip()

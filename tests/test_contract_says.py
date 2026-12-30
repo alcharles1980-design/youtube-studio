@@ -28,6 +28,27 @@ def test_a_proposed_says_is_tried_and_the_ledger_stays():
             p.write_text(bad); c, e, _ = run(d, SCRIPT, old, '--says', str(p)); assert not c and 'contract_check: --says' in e and 'Traceback' not in e, (bad, e)
 
 
+def test_a_split_used_in_and_a_typed_figure_in_a_sum_are_said():
+    """INBOX i410 (a comma inside a caption cut the item in two) and i197 (a large figure typed into a sum with no row behind it)"""
+    with tempfile.TemporaryDirectory() as d:
+        warns = lambda c1, calc: [m for l, m in run(d, SCRIPT, [dict(row('c1', ['sold 14.6 billion dollars'], 14600000000), **c1), dict(row('c2', ['grew by 50 percent'], 50), kind='own', calc=calc)])[0] if l == 'WARN' and ('used_in was' in m or 'typed by hand' in m)]
+        assert warns({}, 'c1 / 1000000000 * 2026 / 591.6') == []
+        assert warns(dict(used_in=['screen p19 caption "CARGO CRAFT, 2016"']), 'c1 / 292000000') == ["CLAIMS: c2 calc holds a figure typed by hand (292000000): give that figure its own row with its source and name the row (INBOX i197)"]
+        for bad in (['screen p19 caption "CARGO CRAFT', '2016"'], [{'caption "PHOTO': 'HEAVY'}]): got = warns(dict(used_in=bad), 'c1'); assert len(got) == 1 and 'c1 used_in was split' in got[0], got
+
+
+def test_rows_whose_note_changed_since_the_review_are_named():
+    """INBOX i150: a changed fact or note was not listed for the next fact-checker"""
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import contract_check as cc, versions
+    keep = versions.review_status, versions.ledger_changed; got = []
+    versions.review_status = lambda v: dict(file=pathlib.Path('x_fact_review_draft1.md'), state='stale', stamp='a', now='b', blob='c', revision='d', verdict=True, verdict_note='')
+    versions.ledger_changed = lambda v, rev, blob=None, keys=('says', 'quote'): (['c1'] if 'says' in keys else ['c1', 'c2'], '')
+    try: cc.check_reviewed(pathlib.Path('.'), lambda l, m: got.append((l, m)), 'script')
+    finally: versions.review_status, versions.ledger_changed = keep
+    note = [m for l, m in got if l == 'WARN' and m.startswith('LEDGER-NOTES')]
+    assert len(note) == 1 and note[0].endswith(': c2') and any('re-opens c1' in m for _, m in got), got
+
+
 def test_a_saved_source_is_still_found_in_the_scratch_copy():
     """29 Dec 2026, review finding C1: research/ was linked, quote_ground takes no file outside the video folder, so every row with a saved source failed on a new video"""
     with tempfile.TemporaryDirectory() as d:
