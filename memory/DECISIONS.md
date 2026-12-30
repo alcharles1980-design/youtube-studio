@@ -217,3 +217,4 @@
 ## 2026-12-29: the story standard is SpaceX v6 (Albert's decision, 21:19 ET)
 - Albert: "1. V6 is excellent the story telling approach made all the difference and so did the quotes / We need to set this as our new standard and approach / Lock this into our rules".
 - Held by RULES R27 (dated line), `channel/STORY_STANDARD.md` and `contract_check.py` STORY. The limits (6 quote paragraphs, one within 320 words, no 900 words without, dated rows), the reading for other video types and the benchmark split are ours.
+- 2026-12-29 (Albert, 21:33 ET: "Yes"): a private copy of the voice engine's files is kept on our Hugging Face storage (`pipeline/voice/README.md`); made and compared the same hour.
