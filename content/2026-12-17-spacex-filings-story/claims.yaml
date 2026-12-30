@@ -122,6 +122,7 @@ claims:
   quote: On August 18, 2006, SpaceX and RpK signed the first funded Space Act Agreements of the COTS competition.
   retrieved: '2026-12-17'
   saved: research/sources/nasa-sp-2014-617-cots.txt
+  counterparty: 'closed 2012-05-31: SpaceX''s last COTS mission (C2+) splashed down that day, and NASA says SpaceX "completed its milestones for the COTS partnership with its C2+ mission". The source is the other party''s own account (NASA SP-2014-617, re-read 2026-12-29): agrees.'
 - id: c10
   fact: The COTS agreement was worth 278 million dollars, paid in steps as milestones were met.
   says: ["worth 278 million dollars", "NASA paid as each agreed milestone was completed", "Next came NASA, milestone by milestone", "This was meant to help SpaceX develop a commercial way of carrying cargo into orbit"]
@@ -135,6 +136,7 @@ claims:
   quote: In August of 2006 NASA awarded SpaceX its COTS Space Act Agreement worth $278 million, to be paid in increments upon successful milestone completion
   retrieved: '2026-12-17'
   saved: research/sources/nasa-sp-2014-617-cots.txt
+  counterparty: 'closed 2012-05-31: SpaceX''s last COTS mission (C2+) splashed down that day, and NASA says SpaceX "completed its milestones for the COTS partnership with its C2+ mission". The source is the other party''s own account (NASA SP-2014-617, re-read 2026-12-29): agrees.'
 - id: c11
   fact: NASA paid SpaceX 396 million dollars in all under COTS (the 278 million plus 118 million of added funds).
   says: ["NASA later added more to the deal"]
@@ -159,6 +161,7 @@ claims:
   quote: ISS awarded the CRS contract on December 23, 2008— only a few months after the first successful flight of the SpaceX Falcon 1 rocket
   retrieved: '2026-12-17'
   saved: research/sources/nasa-sp-2014-617-cots.txt
+  counterparty: 'closed 2020-04-07: 20th and last flight under the first cargo contract (NASA, research/sources/nasa-2020-04-07-crs20-splashdown-excerpt.txt; the 21st was the first under the second contract). The source is NASA''s own history: agrees.'
 - id: c13
   fact: SpaceX's CRS contract was worth 1.6 billion dollars for 12 cargo flights to the space station with Dragon.
   says: ["a contract worth 1.6 billion dollars for 12 cargo flights to the space station", "this new money was for deliveries, so it depended on flying again and again"]
@@ -173,6 +176,7 @@ claims:
   retrieved: '2026-12-17'
   saved: research/sources/nasa-sp-2014-617-cots.txt
   note: 'Source corrected 19 Dec 2026 (fact review of draft 3s, round 25, finding 3) - the quote is saved file lines 9211-9214, in chapter 8 (which starts at line 9117), not chapter 6. Chapter 6 gives the same contract in its own words, so screen source lines naming chapter 6 stay right - lines 8361-8366, "SpaceX was contracted to deliver the specified quantity of upmass (cargo to ISS) over 12 missions for a total price of $1.6 billion", and the photo caption at lines 8162-8163, "SpaceX was contracted for 12 missions".'
+  counterparty: 'closed 2020-04-07: 20th and last flight under the first cargo contract (NASA, research/sources/nasa-2020-04-07-crs20-splashdown-excerpt.txt; the 21st was the first under the second contract). NASA''s history and its Inspector General (IG-18-016, p. 1: initially valued at $1.6 billion) agree; later orders raised the flights from 12 to 20, so the row holds as of 2008.'
 # ---------------------------------------------------------------- 2. Turning points (2010-2020)
 - id: c14
   fact: First Falcon 9 launch, 4 June 2010, from Cape Canaveral.
@@ -303,6 +307,7 @@ claims:
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-06-12-424b4.txt
   note: The filing does NOT name Customer A. Never say it is NASA or the US government. Not spoken since script draft 3r (19 Dec 2026) - the risks line now gives the newer, larger Q3 2026 figure, Customer B at 34.5% (c152; fact review of draft 3q, round 21, finding 2).
+  counterparty: 'not a deal: a share of sales from one customer the filing does not name, so there is no named party to read'
 # ---------------------------------------------------------------- 4. Money over time (all recast to include xAI and X)
 - id: c24
   fact: Group revenue (recast incl. xAI and X) 2023 10.387bn, 2024 14.015bn, 2025 18.674bn dollars.
@@ -619,6 +624,7 @@ claims:
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-08-14-8k.txt
   note: 'Q3 release: GAAP purchase consideration $42.5bn; $23.4bn of equity awards for later service; Cursor added $608m of revenue to 30 Sep. Say "valued at 60 billion" (implied), not "paid 60 billion in cash". Spoken "a maker of AI coding software" rests on the 424B4 (Business, Collaboration with Cursor; saved research/sources/spacex-2026-06-12-424b4.txt lines 8110-8113): "Cursor develops and operates an AI-native integrated development environment that enables professional software developers and engineering teams to write, edit, review, and refactor code using LLM-powered agents and workflows integrated via its proprietary model harness."'
+  counterparty: 'closed 2026-08-14: Cursor''s own blog of that day says it "has officially been acquired by SpaceX" (research/sources/cursor-2026-08-14-joining-spacex-excerpt.txt). Agrees on the date; it gives no price. Anysphere is private: EDGAR full-text search on 2026-12-29 found no filing of its own.'
 - id: c48
   fact: Board special committee to weigh a combination with Tesla, announced on the 20 Oct 2026 earnings call (10-Q); Tesla's board formed one too.
   says: ["Word came on 20 October 2026, when SpaceX said its board had set up a special committee to look at combining the two"]
@@ -656,6 +662,8 @@ claims:
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-12-04-8k.txt
   note: 'Same 8-K: "an interest component accruing at a weighted-average rate of approximately 8.28% over the term of the Leases"; initial rent 15% (about $7.7bn if all equipment is bought). The 26 Oct 8-K had expected about $40bn of principal: the deal grew. Quote widened 19 Dec 2026 (script draft 3r) to the whole sentence (saved file line 50), so it holds what is spoken - "has agreed to buy ... and lease it to SpaceX" is "the Lessor will acquire and lease to the Company" under the Master Lease signed 1 Dec 2026 (c147). "AI computing equipment" is our plain word for "graphics processing unit pods and related equipment ... for use at data centers": the Q3 10-Q measures the SI (AI) segment''s compute by its GPUs (research/sources/spacex-2026-10-22-10q-q3.txt lines 1483-1484, "In our SI segment, we use nameplate compute as a key business metric" and "the number of GPUs installed in our data centers"; line 159 lists "GPUs" among what the SI compute infrastructure needs). Never "chips" alone (beside Terafab it reads as chip-making) and never "Apollo lent".'
+  counterparty: 'Apollo Global Management, Inc. (manages the lessor)'
+  counterparty_checked: '2026-12-29 0001858681-26-000067 (Apollo 10-Q, filed 5 Nov 2026) and its 8-Ks of 30 Oct to 9 Dec 2026 opened: none names SpaceX. Apollo''s own release of 20 Nov 2026 does (research/sources/apollo-2026-11-20-spacex-gpu-financing-release-excerpt.txt): about $44 billion of notes "to fund the purchase of GPUs and related equipment for SpaceX", leases to start in the first half of 2027. Agrees in kind; it does not give the $51.3 billion or the five years, which rest on SpaceX''s 8-K alone.'
 # ---------------------------------------------------------------- 7. Present day: the third quarter of 2026 (results release 20 Oct 2026 and 10-Q 22 Oct 2026)
 - id: c51
   fact: Q3 2026 revenue 14.575bn dollars, up 161% from 5.576bn a year earlier.
@@ -1238,6 +1246,8 @@ claims:
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
   stale_after: '2027-06-30'
   note: "Draft 3x gloss \"Those are the radio frequencies its satellites need to reach ordinary phones\": the release (saved line 506) says the 800 MHz licences are \"to advance our Starlink Mobile strategy\"; the 424B4 defines spectrum as \"the range of electromagnetic frequencies used for wireless communication\" (line 503), says Starlink Mobile depends \"on access to radio frequency spectrum\" (lines 1131-1132) and is \"cellular connectivity directly to everyday smartphones\" (line 515). Our plain words, never quoted."
+  counterparty: 'Grain Management, LLC (seller)'
+  counterparty_checked: '2026-12-29 none files: Grain is a private firm. Its own release of 8 Oct 2026 agrees on the date, the band and "nationwide" (research/sources/grain-2026-10-08-spacex-800mhz-release-excerpt.txt); it gives no 14 MHz and no closing date. T-Mobile, which sold Grain the licences and shares in its gains, confirms the 8 Oct 2026 sale in its 10-Q (0001283699-26-000129). The FCC order DA 26-653 of 1 Jul 2026 puts Grain''s holding at 4.85 to 14 MHz. The 2027 closing rests on SpaceX alone.'
 - id: c96
   fact: Q2 2026 - cloud services agreements worth 14.1bn of contracted sales; over 6bn of multi-year US government Starshield contracts.
   says: []
@@ -1599,6 +1609,7 @@ claims:
   retrieved: '2026-12-18'
   saved: research/sources/nasa-sp-2014-617-cots.txt
   note: 'No primary source we hold gives the amount of Musk''s own money (the prospectus says nothing on early funding); the year is in c203. Say "his own money and private investors", never a figure.'
+  counterparty: 'not a deal: how Musk raised money to go ahead, told by NASA itself, with no terms and no investor named'
 - id: c202
   fact: 'By 24 July 2003, before any NASA agreement, Musk had put considerable amounts of his own money into "a space venture", said in a joint House and Senate hearing.'
   says: ["some of it Musk's own"]
@@ -1611,6 +1622,7 @@ claims:
   retrieved: '2026-12-28'
   saved: research/sources/house-senate-hearing-2003-07-24-excerpt.txt
   note: The speaker is the subcommittee chairman, not Musk; no amount. Dates Musk's own money before NASA's 18 Aug 2006 agreement (c123 gives no date).
+  counterparty: 'not a deal: a congressman''s remark about Musk putting in his own money, with no terms or other party'
 - id: c203
   fact: Musk founded SpaceX in 2002 with know-how and capital from his earlier company, PayPal. No amount is given.
   says: ["some of it Musk's own"]
@@ -1694,6 +1706,7 @@ claims:
   retrieved: '2026-12-18'
   saved: research/sources/spacex-edgar-regd-filing-list.txt
   note: 'We hold only the notice''s line in the SEC''s index (saved file line 11); the paper itself is not online, so its amount, its buyers and the kind of security are unknown to us, not absent from it. Say "not online", never "no amount" or "no buyer named" (fact reviews of draft 3o, round 20, finding 4, and of 3q, round 21, findings 10 and 11). "Before any NASA money, there was private money" rests on NASA''s own history, that Musk founded SpaceX in 2002 "using his know-how and capital from a previous venture, PayPal" (NASA SP-2014-617, chapter 5; research/sources/nasa-sp-2014-617-cots.txt lines 4979-4983), so private money came with the founding; this notice (19 Aug 2002) is the first Regulation D notice in the index, four years before the first funded agreements of NASA''s COTS competition (18 Aug 2006, c09). c09 says "first" only of the COTS competition: never write "NASA''s first award".'
+  counterparty: 'not a deal: entries in the SEC''s index of notices; the buyers are not online, so no party can be read'
 - id: c130
   fact: A 2009 SEC Form D shows a 60 million dollar private share offering, 15.025 million sold by its filing on 31 Mar 2009 (first sale 18 Mar 2009).
   says: []
@@ -1751,6 +1764,7 @@ claims:
   retrieved: '2026-12-18'
   saved: research/sources/spacex-2026-06-12-424b4.txt
   note: 'Quote checked word for word against the saved text (lines 5386-5388; only line breaks differ). as_of is the prospectus date (as c02), not 2025-12-31 as proposed - the segment was acquired in Feb 2026, so this describes it as filed. Definition in the same file (line 311): the AI segment "includes our AI compute, Grok, and X". No split of sales between advertising and the rest is spoken. Not spoken yet: when draft 3i speaks it, set says to the exact spoken words (proposed: "Its sales come from advertising on X, and from subscriptions, data deals and access to its Grok AI models") and used_in to [script]. Spoken in draft 3j, chapter 4, after "What made the difference was the AI business." ("That year" = 2025). Scope: the prospectus describes the business through 2025 only; by Q3 2026 most growth in AI (now SI) sales came from new cloud services agreements and Cursor (c54; Q3 release: "primarily driven by the activation of new cloud services agreements, the acquisition of Cursor, and increased Grok adoption"), so the sentence stays in the past and tied to 2025.'
+  counterparty: 'not a deal: a description of what the AI segment sells, to consumers and businesses at large'
 # ---------------------------------------------------------------- 12. R14 coverage (added 18 Dec 2026 by the source-researcher from audits/2026-12-18_r14_coverage.md): revenue lines, plans, investments and partnerships
 # Q3 2026 revenue lines are the 10-Q's Note 3 table "Revenue disaggregated by type and segment" (millions of dollars; columns: Q3 2026, Q3 2025, 9M 2026, 9M 2025).
 # The six lines (c133-c136, c138, c139) add up to total revenue 14,575 (c51): 1,130 + 637 + 3,121 + 2,127 + 538 + 7,022.
@@ -1872,6 +1886,8 @@ claims:
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
   stale_after: '2027-01-15'
   note: 'The Q3 release and the Q3 10-Q do not name the cloud customers. The counterparty named in a filing is Anthropic (c141, prospectus, May 2026). Saying "Anthropic among them" joins the two filings: true (the Anthropic agreements ramped from May-June 2026 and run to May 2029) but the Q3 documents do not say which agreements were "new" in Q3 - say "renting computing power to other AI companies, such as Anthropic", not "Anthropic drove the growth". 29 Dec 2026: "customers such as the AI firm Anthropic" still holds (c238).'
+  counterparty: 'Anthropic, PBC (the cloud customer the film names)'
+  counterparty_checked: '2026-12-29 0001628280-26-074944 (Anthropic final prospectus, p. 180; its only later SEC filing with news, the 8-K of 25 Nov 2026, was opened and says nothing on SpaceX). Agrees that it rents computing power from SpaceX''s AI unit. It does not say what drove SpaceX''s sales.'
 - id: c141
   fact: In May 2026 SpaceX (through xAI) signed Cloud Services Agreements with Anthropic PBC giving it compute capacity at COLOSSUS and COLOSSUS II; Anthropic agreed to pay 1.25bn dollars a month through May 2029 (reduced fee during the May-June 2026 ramp); after the first three months either side may end the agreements on 90 days' notice.
   says: ["the AI firm Anthropic"]
@@ -1888,6 +1904,8 @@ claims:
   stale_after: '2026-12-29'
   rechecked: '2026-12-29'
   note: 'Same passage (424B4 lines 1185-1190): "Pursuant to these agreements, the customer has agreed to pay us $1.25 billion per month through May 2029, with capacity ramping in May and June 2026 at a reduced fee. After the initial three-month period, the agreements may be terminated by either party upon 90 days’ notice." Financial statements note (line 19197): "On May 3, 2026, the Company entered into a cloud services agreement with Anthropic PBC". Say it plainly and neutrally, with the notice term beside the money: the 1.25bn a month is not guaranteed to May 2029. Do not multiply it out to a contract total (the filing gives none and either side can end it). Disclosure for the fact-checker: this row was written by an Anthropic model; the wording is the filing''s own. OVERTAKEN, 29 Dec 2026: true as SpaceX''s June 2026 account of the May agreements; not the deal as it stands now. Anthropic''s final prospectus (filed 19 Nov 2026) gives about 3.1bn a month at full capacity (c238) and no way out before January and March 2027 (c240). Speak it only with its May date, never in the present tense. stale_after moved from 2027-01-15 to 2026-12-29 so the upload check stops until the film''s passage changes. Draft 6d (29 Dec 2026): the 1.25bn is no longer spoken; the row stays for the May 2026 terms and the name.'
+  counterparty: 'Anthropic, PBC'
+  counterparty_checked: '2026-12-29 0001628280-26-074944 (Anthropic final prospectus, p. 180; its only later SEC filing with news, the 8-K of 25 Nov 2026, was opened and says nothing on SpaceX). Newer terms replace these: c238 and c240. For May 2026 Anthropic''s draft of 13 Jul 2026 agrees (c242). The film takes only the name from this row.'
 - id: c142
   fact: EchoStar spectrum purchase (AWS-4, H-Block and AWS-3 licences for Starlink) - total price about 19.6bn dollars, about 11.1bn of it in SpaceX shares (about 261.8m Class A shares at a fixed 42.40 dollars) and up to 8.5bn by paying off EchoStar debt. Agreed 7 Sep 2025, amended 5 Nov 2025; FCC approved 12 May 2026; licences held in a trust since 22 May 2026.
   says: ["One will be paid for mostly in new SpaceX shares rather than cash"]
@@ -1916,6 +1934,8 @@ claims:
   saved: research/sources/spacex-2026-10-22-10q-q3.txt
   stale_after: '2027-11-30'
   note: 'Next sentence: "The Company may need to make additional payments totaling $827 million if the Spectrum Acquisition Closing occurs at November 30, 2028." The credit agreement runs "through at least November 30, 2027, but in no event later than November 30, 2028". Say "SpaceX expects it to close by the end of November 2027" or "by its own assumption"; the as_of is the assumed future date.'
+  counterparty: 'EchoStar Corporation'
+  counterparty_checked: '2026-12-29 0001104659-26-121675 (EchoStar 10-Q, filed 3 Nov 2026, Note 1; research/sources/echostar-2026-11-03-10q-q3-spacex-excerpt.txt). Agrees: closing "remains targeted for November 30, 2027", subject to conditions. Its later 8-Ks (3 Nov, 17 Dec 2026) do not mention SpaceX.'
 - id: c144
   fact: Starlink sells to businesses ("Enterprise Solutions") across industries including construction, farming, retail, telecom, hospitality, aviation (airlines), maritime (ships) and land mobility; named customers include United Airlines, Carnival, Maersk and John Deere.
   says: ["Besides homes, it sells to airlines, shipping firms, other businesses and governments"]
@@ -1952,6 +1972,8 @@ claims:
   retrieved: '2026-12-18'
   saved: research/sources/spacex-2026-06-12-424b4.txt
   note: 'Same section: "We have partnerships with approximately 30 MNOs on six continents, covering an area that is home to approximately 1.9 billion people. We charge MNOs either a fixed fee or a per-mobile user fee-based amount, which is typically passed through to the customer via the carrier as an “add-on” feature." Plans (same section, development, no date): "We are developing more comprehensive satellite-to-mobile services, including broadband data and IoT connectivity". Revenue sits in c136 (footnote). MNO = mobile network operator.'
+  counterparty: 'T-Mobile US, Inc. (the carrier the film names)'
+  counterparty_checked: '2026-12-29 0001283699-26-000010 (10-K for 2025, names T-Satellite) and 0001283699-26-000129 (10-Q, 28 Oct 2026): neither names SpaceX as the supplier. T-Mobile''s own service page sells satellite service to phones and names SpaceX as a partner (research/sources/tmobile-2026-12-29-tsatellite-page-excerpt.txt): agrees. The fee terms rest on SpaceX alone. The 10-Q adds a satellite joint venture with AT&T and Verizon (14 Sep 2026). The other 30 or so carriers were not read.'
 - id: c147
   fact: The lessor in the 51.3bn dollar GPU equipment lease of 1 Dec 2026 (c50) is "an entity managed by an affiliate of Apollo Global Management, Inc." (the commitment letter was announced 26 Oct 2026). Value-less; the amount is c50.
   says: ["An investment vehicle linked to the firm Apollo Global Management"]
@@ -1964,6 +1986,8 @@ claims:
   retrieved: '2026-12-18'
   saved: research/sources/spacex-2026-12-04-8k.txt
   note: "Screen wording that matches the filing: \"a fund managed by an Apollo affiliate\" or \"an Apollo-managed entity\". Do not say \"Apollo lent\" or \"Apollo bought the chips\": the lessor buys the equipment and leases it to SpaceX (finance lease). \"Since then\" in the script (draft 3r) follows \"by the end of September 2026\": the commitment letter came on 26 Oct 2026 (same 8-K, \"As previously announced on October 26, 2026\") and the Master Lease on 1 Dec 2026, both after 30 Sep 2026. Draft 3x \"the investment firm Apollo Global Management\": \"investment firm\" is our plain word for Apollo's own description, \"a high-growth, global alternative asset manager and a retirement services provider\" (row c171, Apollo 10-K for 2025). The SpaceX filings themselves only name it. Draft 3y \"an Apollo-linked investor is buying the equipment\": holds - the 8-K of 4 Dec says the Lessor is \"an entity managed by an affiliate of Apollo Global Management, Inc.\" and \"will acquire and lease to the Company\" the equipment (c50); the 26 Oct 8-K says \"an entity managed by Apollo Global Management, Inc.\". \"linked\" keeps that scope (managed by, not Apollo itself); never \"Apollo is buying\"."
+  counterparty: 'Apollo Global Management, Inc. (manages the lessor)'
+  counterparty_checked: '2026-12-29 0001858681-26-000067 (Apollo 10-Q, filed 5 Nov 2026) and its 8-Ks of 30 Oct to 9 Dec 2026 opened: none names SpaceX. Apollo''s own release of 20 Nov 2026 does (research/sources/apollo-2026-11-20-spacex-gpu-financing-release-excerpt.txt): about $44 billion of notes "to fund the purchase of GPUs and related equipment for SpaceX", leases to start in the first half of 2027. Agrees that funds managed by Apollo are behind it, with Goldman Sachs funds and others; it does not name the lessor.'
 - id: c148
   fact: Terafab - SpaceX announced a collaboration with Tesla in March 2026 (a general framework agreed), aiming long term at one terawatt of compute hardware a year; Intel joined in April 2026. Specific projects, timelines and spending are still to be negotiated (not yet determined).
   says: ["Terafab, a chip project with Tesla and Intel"]
@@ -2003,6 +2027,8 @@ claims:
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
   stale_after: '2027-01-15'
   note: 'Full bullet; c97 quotes its first part only (c97 unchanged). The release gives no dollar value for these orders. "Starfall" is not explained in the release: leave it out or explain it from another filing first (draft 3r leaves it out; no other saved source names it). Spoken since draft 3r as an order ("a contract to land a payload on the Moon"), never as a landing; "land a payload on the Moon" is the plain wording of "deliver a payload to the lunar surface". "in the third quarter" reads the bullet as one of the Q3 release''s Space Business Highlights (saved file lines 354-361); the bullet itself gives no signing date.'
+  counterparty: 'NASA (crew missions); the Moon cargo customer is not named'
+  counterparty_checked: '2026-12-29 none files: NASA is a government agency. Its notice of 18 Sep 2026 agrees on three crew missions and gives $946 million (research/sources/nasa-2026-09-18-spacex-crew-15-17-excerpt.txt). The Moon order could not be matched: SpaceX names no customer. ispace (foreign, Tokyo-listed) said on 8 Jul 2026 it had secured 500 kg on Starship to the Moon, as early as 2030 (research/sources/ispace-2026-07-08-starship-capacity-excerpt.txt); that it is the same order is not stated. The Space Force side of the 18 missions was not read.'
 # ---------------------------------------------------------------- 14. Rows for script draft 3q (19 Dec 2026): cash is not profit (viewer test of draft 3p: profit and cash never told apart)
 - id: c151
   fact: What separates SpaceX's cash from operations from its profit - its cash flow statement starts from the net loss, adds back costs that use no cash (depreciation and amortization, share-based pay) and counts the rise in deferred revenue (upfront payments from customers). Nine months to 30 Sep 2026 - net loss 413m, depreciation and amortization +8.934bn, share-based compensation +3.833bn, deferred revenue +4.922bn, operating cash 13.097bn.
@@ -2032,6 +2058,7 @@ claims:
   saved: research/sources/spacex-2026-10-22-10q-q3.txt
   stale_after: '2027-01-15'
   note: 'The table after "Consolidated revenue from significant customers is as follows:" (saved file lines 585-586, "Concentration of risk"), columns three months 2026, three months 2025, nine months 2026, nine months 2025 (lines 590-591); the Customer B row is line 593 (34.5% and 24.2% for 2026; "*" for both 2025 periods, the footnote on line 595), the segment sentence line 596. "SI" is the AI segment renamed: "the Super Intelligence (“SI”) segment (formerly known as the AI segment)" (Note 1, line 503), hence "of the AI business". Customer A, all three segments, line 592: 16.6% of the quarter, 23.9% a year earlier, 17.3% and 21.6% for the nine months. The filing does NOT name either customer: never name or guess one (N13), and never tie Customer B to a customer named elsewhere (for example in c141). "that quarter" in the script is the third quarter of 2026 (chapter 7, line 72). Replaces 2025''s 20.9% (c23) in the voice; c23 keeps its row, unspoken. stale_after: the 2026 annual report will give a newer figure. Row proposed by the scriptwriter (drafts/claims_proposed_draft3r.yaml); quote re-read against the saved file by the source-researcher, 19 Dec 2026. 29 Dec 2026: still unnamed in SpaceX''s filings and in Anthropic''s prospectus, but Bloomberg reported on 29 Oct 2026, citing one unnamed person, that it is Anthropic (c245, second-hand). "Any name would be a guess" is therefore no longer a safe line; the showrunner decides the wording. Draft 6d: the "guess" line is gone; p51 now gives Bloomberg''s report (c245) beside this row.'
+  counterparty: 'not a deal: a share of sales from one customer the filing does not name. Anthropic''s prospectus (0001628280-26-074944, read 2026-12-29) does not say it is that customer'
 # ---------------------------------------------------------------- 16. Rows for script draft 3v (19 Dec 2026): what "building" and "investments" mean, the pile as a spoken figure (drafts/ch5_6_plan_3v.md, NEW-1 to NEW-5)
 # says is [] until draft 3v is in script.md (a "says" not in the script fails the check); the planned words are in says_planned: move them into says, word for word as the script has them, when 3v lands.
 - id: c153
@@ -2176,6 +2203,8 @@ claims:
   retrieved: '2026-12-19'
   saved: research/sources/spacex-2026-12-04-8k.txt
   note: 'OUR READING, not the filing''s words (scriptwriter handoff 44, line 3). Saved file line 51, which also gives "a term of approximately five years" and quarterly rent of one-nineteenth of the financed cost plus interest. Value-less: the amounts are c50 and this quote. The reading compares with paying the whole price on delivery; the lease still costs about 8.28% interest (c50 note) and is a debt-like obligation, so never say it is cheaper.'
+  counterparty: 'Apollo Global Management, Inc. (manages the lessor)'
+  counterparty_checked: '2026-12-29 0001858681-26-000067 (Apollo 10-Q, filed 5 Nov 2026) and its 8-Ks of 30 Oct to 9 Dec 2026 opened: none names SpaceX. Apollo''s own release of 20 Nov 2026 does (research/sources/apollo-2026-11-20-spacex-gpu-financing-release-excerpt.txt): about $44 billion of notes "to fund the purchase of GPUs and related equipment for SpaceX", leases to start in the first half of 2027. Agrees that it is a lease; the 15% first payment rests on SpaceX''s 8-K alone.'
 - id: c164
   fact: OUR READING - with about 82.3% of the votes (c40), Musk alone could decide any vote of the shareholders; the prospectus says he "will have the power to control the outcome of matters requiring shareholder approval".
   says: ["enough to decide them on his own"]
@@ -2211,6 +2240,7 @@ claims:
   retrieved: '2026-12-19'
   saved: research/sources/apollo-2026-02-25-10k-excerpt.txt
   note: 'Value-less. "investment firm" is our plain word for "alternative asset manager". Added by the source-researcher, 19 Dec 2026 (draft 3x).'
+  counterparty: 'not a deal: Apollo''s description of itself, from its own 10-K'
 - id: c172
   fact: Q3 2025 Connectivity (Starlink) operating income, 1.190bn dollars (third column of c56's row).
   says: []
@@ -2552,6 +2582,7 @@ claims:
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-08-14-8k.txt
   note: Value-less date row; the price is c47. Added 27 Dec 2026.
+  counterparty: 'closed 2026-08-14: Cursor''s own blog of that day agrees (research/sources/cursor-2026-08-14-joining-spacex-excerpt.txt)'
 # ---------------------------------------------------------------- 19. Rows for script draft 5b (28 Dec 2026): the first cold review of v5
 - id: c194
   fact: OURS - SpaceX sold about 2.6 times as much in Q3 2026 as in Q3 2025 (14,575 / 5,576).
@@ -2701,6 +2732,7 @@ claims:
   retrieved: '2026-12-28'
   saved: research/sources/cbs-2014-03-30-60minutes-musk-excerpt.txt
   note: v6 founder quote, rank 2; fits p17, the NASA contract. In the same breath he says "$1.5 billion"; NASA's figure is $1.6 billion (c13). Use the words, not his number. The contract is dated 23 Dec 2008. Told in 2014. Added 28 Dec 2026.
+  counterparty: 'closed 2020-04-07: 20th and last flight under the first cargo contract (NASA, research/sources/nasa-2020-04-07-crs20-splashdown-excerpt.txt; the 21st was the first under the second contract). The quote is Musk''s; NASA''s own figure for the contract is in c13.'
 - id: c209
   fact: Musk to his staff on the day the third Falcon 1 failed.
   says: ["Musk wrote to his staff that same day, \"For my part, I will never give up and I mean never\""]
@@ -3089,6 +3121,8 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4-spacex-excerpt.txt
   stale_after: '2027-01-29'
   note: 'Same passage: "with different fees during capacity ramping periods". The filing does not say how much is delivered or paid now, and no filing found by 29 Dec 2026 confirms full delivery: say "at full capacity" or "once all the capacity is delivered", never "pays 3.1bn a month". The first public filing with these terms is the S-1 of 26 Oct 2026. SpaceX''s filings since June name neither Anthropic nor this fee. Overtakes c141. Spoken in draft 6d, p39. The figure is the total over several agreements; the spoken line does not say "in total", and its sense is the filing''s. "computing power" is our plain word for "capacity".'
+  counterparty: 'Anthropic, PBC'
+  counterparty_checked: '2026-12-29 0001628280-26-074944 (Anthropic final prospectus, p. 180; its only later SEC filing with news, the 8-K of 25 Nov 2026, was opened and says nothing on SpaceX). The source is Anthropic''s own. SpaceX''s side was read too: its Q3 10-Q (0001628280-26-066880) and 8-Ks to 7 Dec 2026 give no fee and do not name Anthropic.'
 - id: c239
   fact: 'The most Anthropic agreed to spend under those agreements is 120.5bn dollars, over terms that run into 2029.'
   says: []
@@ -3117,6 +3151,8 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4-spacex-excerpt.txt
   stale_after: '2027-01-29'
   note: 'On 29 Dec 2026 neither first period had ended. The filing does not say which agreement ends in which month, nor whether notice may be given before a first period ends: say "from early 2027". It replaces the three-month term in c141. Spoken in draft 6d, p39: "early 2027" covers both months.'
+  counterparty: 'Anthropic, PBC'
+  counterparty_checked: '2026-12-29 0001628280-26-074944 (Anthropic final prospectus, p. 180; its only later SEC filing with news, the 8-K of 25 Nov 2026, was opened and says nothing on SpaceX). The source is Anthropic''s own. SpaceX''s Q3 10-Q (0001628280-26-066880) agrees on 90 days'' notice by either party and mentions no first period (c244).'
 - id: c241
   fact: 'OURS - 3.1bn dollars a month (c238) x 12 = 37.2bn a year, once all the capacity is delivered and if the agreements run.'
   says: []
@@ -3142,6 +3178,8 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-drafts-spacex-passages-excerpt.txt
   note: 'Matches c141 from the other side. A draft sent in confidence, public since.'
+  counterparty: 'Anthropic, PBC'
+  counterparty_checked: '2026-12-29 0001628279-26-000861 (its draft of 13 Jul 2026, the source) and 0001628280-26-074944 (its final prospectus, which replaces it: c238, c240). SpaceX''s June prospectus agrees with the draft (c141).'
 - id: c243
   fact: 'By 10 August 2026 a July agreement had been added: up to 84.5bn dollars in all, about 2.37bn a month; first periods ended in August 2026 (the May agreements) and January 2027 (the July one). The draft of 9 October 2026 still said so.'
   says: []
@@ -3156,6 +3194,8 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-drafts-spacex-passages-excerpt.txt
   note: 'So the three-month exit of c141 still held for the May agreements in the draft of 9 Oct 2026; the S-1 of 26 Oct 2026 is the first filing with January and March 2027.'
+  counterparty: 'Anthropic, PBC'
+  counterparty_checked: '2026-12-29 0002130357-26-000014 (its draft of 9 Oct 2026, the source) and 0001628280-26-074944 (its final prospectus, which replaces it: c238, c240). SpaceX''s filings give no total.'
 - id: c244
   fact: 'SpaceX''s own Q3 2026 10-Q describes its cloud agreements in general only: typically three years, and either side may end them on 90 days'' notice. It names no customer and no first period.'
   says: []
@@ -3169,6 +3209,8 @@ claims:
   saved: research/sources/spacex-2026-10-22-10q-q3.txt
   stale_after: '2027-01-15'
   note: 'Saved file line 1539. The 10-Q never names Anthropic. No SpaceX 8-K from June to 29 Dec 2026 is about these agreements (EDGAR list read 29 Dec 2026; the newest is 7 Dec 2026).'
+  counterparty: 'Anthropic, PBC (the one cloud customer named in SpaceX''s prospectus)'
+  counterparty_checked: '2026-12-29 0001628280-26-074944 (Anthropic final prospectus, p. 180; its only later SEC filing with news, the 8-K of 25 Nov 2026, was opened and says nothing on SpaceX). It agrees on 90 days'' notice and on terms into 2029, and adds first periods to January and March 2027 that SpaceX''s 10-Q does not mention (c240).'
 - id: c245
   fact: 'PRESS REPORT, not a filing: on 29 October 2026 Bloomberg, citing a person familiar with the matter, reported that SpaceX''s unnamed Customer B (c152) is Anthropic.'
   says: ["In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic"]
