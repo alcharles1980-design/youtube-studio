@@ -4320,10 +4320,9 @@ claims:
   note: Goes with c217. Say both when c216 is said.
 - id: c292
   fact: 'February 2026, his own words on the decision: "We have to decide how much compute to buy."'
-  says:
-  - We have to decide how much compute to buy
+  says: []
   used_in:
-  - script
+  - outline
   as_of: '2026-02-13'
   source: Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript
   url: https://www.dwarkesh.com/p/dario-amodei-2
@@ -4578,10 +4577,9 @@ claims:
 # ---------------------------------------------------------------- 16b. Who decides on the spending
 - id: c310
   fact: 'The two people who decide where the company''s money goes: Dario Amodei and Daniela Amodei.'
-  says:
-  - the prospectus names him and his sister Daniela as the two who decide where the money goes
+  says: []
   used_in:
-  - script
+  - outline
   as_of: '2026-09-30'
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-63
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
@@ -4742,7 +4740,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: 'not a deal: a note on dependence, no price or partner named'
-  note: 'From 2026: "a substantial majority" from "a limited number" of clouds and other suppliers. NO amount paid to any supplier is given in the prospectus or in the two letters (read by search for every supplier''s name, 30 Dec 2026). Speech-ready: "it says what it has promised each of them, not what it has paid each of them so far".'
+  note: 'From 2026: "a substantial majority" from "a limited number" of clouds and other suppliers. NO amount paid to any supplier is given in the prospectus or in the two letters (read by search for every supplier''s name, 30 Dec 2026). CORRECTED 30 Dec 2026: never "each of them" (our earlier wording was too wide). The suppliers it names with a sum come to at most about 646bn of the 900.9bn (c87 to c89, c91, c94, c99, c101), so not every promise has a name. Say "what it has promised the biggest of them, not what it has paid them".'
 - id: c321
   fact: It expects the share of sales from rule-breakers to fall, with an uncertain effect.
   says:
@@ -4801,9 +4799,8 @@ claims:
 - id: c325
   fact: '19 November 2026, at the Nasdaq opening bell: what the day did for the company, in his words.'
   used_in:
-  - script
-  says:
-  - Today puts the company in a stronger financial position.
+  - outline
+  says: []
   as_of: '2026-11-19'
   source: TechCrunch (Sarah Perez), "At Nasdaq opening bell, Anthropic CEO recommits to pacing AI development", 19 Nov 2026, printing the full text of the speech
   url: https://techcrunch.com/2026/11/19/at-nasdaq-opening-bell-anthropic-ceo-recommits-to-pacing-AI-development
@@ -4812,12 +4809,13 @@ claims:
   quote: Today puts the company in a stronger financial position, and in doing so, only strengthens our resolve to do the right thing.
   retrieved: '2026-12-30'
   saved: research/sources/techcrunch-2026-11-19-nasdaq-speech-full-text-excerpt.txt
-  note: SECOND-HAND, the speech as TechCrunch printed it. TO BE CHECKED BY EAR on Nasdaq's recording (FgAtTAgBT2Q) before the voice, with c40.
+  note: SECOND-HAND, the speech as TechCrunch printed it. Not spoken since draft 4. TO BE CHECKED BY EAR on Nasdaq's recording (FgAtTAgBT2Q) if it comes back, with c40.
 - id: c326
   fact: 'December 2025: computers have to be ordered now for customers who may come later.'
-  says: []
+  says:
+  - Amodei had "to decide now, literally now", he told the DealBook audience, how much compute to buy
   used_in:
-  - outline
+  - script
   as_of: '2025-12-03'
   source: 'New York Times DealBook Summit, 3 Dec 2025, Andrew Ross Sorkin''s interview with Dario Amodei: captions of the New York Times'' own recording'
   url: https://www.youtube.com/watch?v=FEj7wAjwQIk
