@@ -145,3 +145,4 @@ date,area,event,real,findings,source,sha
 2026-12-29,money,review,0,,docs/reviews/one_review5.md,e7e5ac77e0c8f87301456d144767d4c026354cfcf17ffe25d0ce70275f3b7412
 2026-12-29,review-gates,review,2,S1;S2,docs/reviews/story_review1.md,fd4aad8327b886a08c44f2cc05644fb1ea14d0d883af4fb7fe51d4815cea1ece
 2026-12-30,review-gates,review,0,,docs/reviews/story_review2.md,fac37ee7faad9ab547cad5ad95140a59196d7bf4c09ce26c9d9fe52f41421633
+2026-12-30,review-gates,review,0,,docs/reviews/story_review3.md,0a1534840add3e62b0d779a1cec0c6bd7c2a6ac72b31719f7edf6765732a7d27
