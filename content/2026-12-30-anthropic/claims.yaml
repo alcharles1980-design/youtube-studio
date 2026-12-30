@@ -2450,7 +2450,7 @@ claims:
 - id: c157
   fact: 'Music publishers'' first case: argued 21 October 2026, no ruling in the filing.'
   says:
-  - as are music publishers
+  - and by music publishers
   used_in:
   - script
   as_of: '2026-10-21'
@@ -2482,7 +2482,7 @@ claims:
 - id: c159
   fact: Class actions over how subscriptions were sold.
   says:
-  - Some of its own subscribers are suing it
+  - being sued over how it sells its subscriptions
   used_in:
   - script
   as_of: '2026-11-18'
@@ -2494,7 +2494,7 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
   sensitive: true
-  note: 'Status: ALLEGED, early stage, disputed. WHO SUES: the filing says "putative class action complaints" and does not call the plaintiffs subscribers; that they are is our reading of a class action about subscription plans.'
+  note: 'Status: ALLEGED, early stage, disputed. The filing says "several putative class action complaints" and does not say who sues: never say subscribers do.'
 - id: c160
   fact: 'Pentagon case, California, 27 August 2026: largely for Anthropic.'
   says:
@@ -3340,7 +3340,7 @@ claims:
   saved: research/sources/bloomberggov-2026-12-16-states-lawsuit-excerpt.txt
   stale_after: '2027-01-05'
   sensitive: true
-  note: SECOND-HAND. Always beside the states' claim. For the publishers, Reddit and the subscribers cite c322 and c323.
+  note: SECOND-HAND. Always beside the states' claim. For the publishers, Reddit and the subscription cases cite c322 and c323.
 - id: c222
   fact: The government opposed a second hearing in Washington, 18 November 2026.
   says:

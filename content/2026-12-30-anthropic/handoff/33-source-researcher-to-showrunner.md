@@ -1,9 +1,9 @@
 # Handoff: source-researcher to showrunner (30 Dec 2026; sensitive rows, draft 10 says, safety_check answers)
 
-1. **Done:** `claims.yaml` only. 52 rows now say `sensitive: true`: the seven named, plus the Senate exchange, FTX and Bankman-Fried, the authors', publishers', Reddit, subscription and four-state cases, the FTC demand, the Pentagon dispute, the "dictators" note, his words on OpenAI's leaders, and Scherer. 15 of them had no re-check date and got one: 5 Jan 2027 for the Pentagon rows, publishers and Reddit; 20 Jan 2027 for the authors' case and the Bankman-Fried conviction. Fixed records (the hearing, dated letters and articles) have none: POLICY third read, B, asks for a date only where a later report can replace the row. Draft 10 `says` applied to c155. No fact, value or quote changed.
-2. **Checks run:** on the real folder, draft 10: `safety_check.py` 0 FAIL, 38 WARN (answers below); `contract_check.py --stage script` 0 FAIL, 41 WARN; `evidence_check.py` 0 FAIL; `quote_ground.py` 0 FAIL, 2 WARN (c199, c302: numbers in words). Primary sources: 266 of 349 rows, 49 more are our own sums.
-3. **Open doubts:** (a) W30: the filing never calls the class-action plaintiffs "subscribers"; that is our reading (c159). (b) W30: the four states' complaint was not read, only NPR's report (c163). (c) W31: c221 covers only the states' case; the other denials are c322 and c323, which have no `says`. The compliance officer should read (a) to (c). (d) I left out c54, c321 and c165 (customers breaking its rules; its models' harmful actions): the company's own disclosures, accusing no named party.
-4. **For the next stage:** the script sha changed (c69ed0b9435e), so the last fact review is out of date. On 5 Jan 2027 the live rows fall due: the upload check fails from then until each is read again and `rechecked` is written; the voice and render stages warn already. The answers below are proposals for status.md, "Answers to MEDIUM and WARN items". They do not replace the compliance review.
+1. **Done:** `claims.yaml` only. 52 rows now say `sensitive: true`: the seven named, plus the Senate exchange, FTX and Bankman-Fried, the authors', publishers', Reddit, subscription and four-state cases, the FTC demand, the Pentagon dispute, the "dictators" note, his words on OpenAI's leaders, and Scherer. 15 of them had no re-check date and got one: 5 Jan 2027 for the Pentagon rows, publishers and Reddit; 20 Jan 2027 for the authors' case and the Bankman-Fried conviction. Fixed records (the hearing, dated letters and articles) have none: POLICY third read, B, asks for a date only where a later report can replace the row. Draft 10 `says` applied to c155, draft 11 `says` to c157 and c159. No fact, value or quote changed.
+2. **Checks run:** on the real folder, draft 11: `safety_check.py` 0 FAIL, 38 WARN (answers below); `contract_check.py --stage script` 0 FAIL, 41 WARN; `evidence_check.py` 0 FAIL; `quote_ground.py` 0 FAIL, 2 WARN (c199, c302: numbers in words). Primary sources: 266 of 349 rows, 49 more are our own sums.
+3. **Open doubts:** (a) CLOSED by draft 11: the script no longer says subscribers are suing (c159). (b) W30: the four states' complaint was not read, only NPR's report (c163). (c) W31: c221 covers only the states' case; the other denials are c322 and c323, which have no `says`. The compliance officer should read (b) and (c). (d) I left out c54, c321 and c165 (customers breaking its rules; its models' harmful actions): the company's own disclosures, accusing no named party.
+4. **For the next stage:** the script changed (drafts 10 and 11), so the last fact review is out of date. On 5 Jan 2027 the live rows fall due: the upload check fails from then until each is read again and `rechecked` is written; the voice and render stages warn already. The answers below are proposals for status.md, "Answers to MEDIUM and WARN items". They do not replace the compliance review.
 
 | No. | WARN (first words) | Proposed answer |
 |---|---|---|
@@ -36,7 +36,7 @@
 | W27 | "In Washington, an appeals court ..." | Accepted. The loss is said straight after the win, with the request for a rehearing (c161, c222). Re-check 5 Jan. |
 | W28 | "The week he met Hegseth ..." | Accepted. His view, from CBS's transcript (c33); the prospectus warning follows it. |
 | W29 | "Yet the company's prospectus ..." | Accepted. Exact words of the filing (c218). |
-| W30 | "Some of its own subscribers ..." | OPEN: doubts (a) and (b). It states only that they are suing, and the denial follows. Compliance decides whether "subscribers" stands. |
+| W30 | "The company is being sued over how it sells ..." (draft 11) | Accepted, with doubt (b). It says what each case is or who sues, as the filing and NPR do (c157, c158, c159, c163), and the denial follows. |
 | W31 | "Anthropic disputes the claims ..." | Accepted, with doubt (c). Denials: c221, c322, c323. Re-check 5 Jan that "unproven" still holds. |
 | W32 | "Before the listing, he wrote ..." | Accepted. Opinion under Scherer's name, with its condition "if Anthropic went public" (c149). |
 | W33 | "He also says Anthropic and six ..." | Accepted. His opinion (c220). The company's letter and another analyst's opposite view follow. |
@@ -46,5 +46,5 @@
 | W37 | political words (conservative) | Accepted. His own word for careful planning (c25), not politics. The Pentagon dispute gives both sides (W23 to W27). |
 | W38 | captions.srt missing | Not due yet: it is made after the voice step. |
 
-5. **Definition of done met:** yes for the ledger. W30 waits on the compliance officer.
+5. **Definition of done met:** yes for the ledger.
 6. **Suggestion:** NEW: `rules.py find "sensitive"` finds no rule on when a sensitive row needs `stale_after`, and `content/_template/claims.yaml` does not describe the `sensitive` field at all. Add one line to the template.
