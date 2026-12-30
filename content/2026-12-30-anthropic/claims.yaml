@@ -1,13 +1,12 @@
-# Claims ledger, PREPARED AS RESEARCH (30 Dec 2026, source-researcher). Not a started video: move this file, research/ and own_sums.py
-# into the video's folder when the engine starts it. Format: content/_template/claims.yaml. Angle (Albert, 29 Dec 2026, 21:19 ET):
-# "When money goes into Anthropic, who ends up with it?"
+# Claims ledger of the Anthropic video (2026-12-30-anthropic; source-researcher). Built 29 and 30 Dec 2026 as research, moved here when the
+# video started. Format: content/_template/claims.yaml. Angle (Albert, 29 Dec 2026, 21:19 ET): "When money goes into Anthropic, who ends up with it?"
 # CONFLICT OF INTEREST: written by Claude, made by Anthropic. A checker that is not an Anthropic model should test the favourable rows first.
-# Every row waits for the outline: says: [] and used_in: [outline]. "fact" is plain words for the story-editor, not script wording.
+# Until the script speaks a row it has says: [] and used_in: [outline]. "fact" is plain words for the story-editor, not script wording.
 # Quotes are exact; two joined with "..." are two places in one source, never one spoken sentence. Table rows read across.
 # Nine-month and quarterly 2026 figures are UNAUDITED. The years 2023, 2024 and 2025 are audited.
 # stale_after 2027-01-20 is our own guard: no date for Anthropic's first annual results was found. Check on upload day in any case.
 # "Not stated" in a counterparty note means we read that party's filing and it does not name Anthropic.
-scope: all   # nothing is spoken yet: every row waits for the outline
+scope: all   # the whole script; says: is filled in when a sentence is written
 claims:
 # ---------------------------------------------------------------- 0. Disclosure
 - id: c01
@@ -22,7 +21,7 @@ claims:
   quote: Our frontier intelligence, Claude,
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
-  note: The quote proves that Claude is Anthropic's product. That this film is made with Claude is our own production fact. Say it near the start and in the description.
+  note: The quote proves that Claude is Anthropic's product. That this film is made with Claude is our own production fact. NOT USED IN THIS FILM: Albert, 30 Dec 2026, 03:28 ET, "Remove it" (memory/DECISIONS.md). Nothing may claim independence from Anthropic. The row stays so that ids do not move.
 # ---------------------------------------------------------------- 1. The founder, in dated words (each row: who, when, who published it)
 - id: c02
   fact: On 29 December 2020 OpenAI announced that its head of research, Dario Amodei, was leaving after nearly five years.
@@ -3922,3 +3921,126 @@ claims:
   calc: (c71 - c230 - c274) / c71 * 100
   stale_after: '2027-01-20'
   note: 'PASSES, with ONE ASSUMPTION to state on screen: no computers sit in general costs or overhead (the filing lists none, but does not rule it out). Rounding of the fee rise could make it 64.5. OUR SUM: the company declined to print a split (c273). If free users were still about 1 percent, it would be near 73: do not say that, 2026 is not given.'
+# ---------------------------------------------------------------- 14. Added 30 Dec 2026 to complete rule R14: every revenue line, plan and deal the filing names
+- id: c276
+  fact: 'Sales billed outside the United States, nine months of 2026: 9.772 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 9772000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-27
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: International | 7 | 123 | 1,223 | 735 | 9,772
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+- id: c277
+  fact: 'Plan: new fields, from health care to robots.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 14
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: We intend to extend frontier intelligence to accelerate novel discoveries, reaching domains from healthcare and life sciences to robotics and physical work
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+- id: c278
+  fact: 'Plan: more sales staff, closer ties to the clouds, more countries.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 14
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: We intend to grow our direct go-to-market and Applied AI teams, deepen cloud distribution partnerships, invest in brand and marketing, and expand our international presence
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+- id: c279
+  fact: 'Plan: it may buy or invest in other firms.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 14
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: We intend to selectively pursue acquisitions, investments, and strategic partnerships
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+- id: c280
+  fact: It set aside 100 million dollars in 2026 to train outside firms to use its AI.
+  says: []
+  used_in:
+  - outline
+  value: 100000000
+  unit: USD
+  as_of: '2026-03-31'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 202
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: in March 2026, we launched the Claude Partner Network, committing an initial $100 million in 2026
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: a programme open to many firms, none named here'
+- id: c281
+  fact: AMD promised to buy up to 5.0 billion dollars of Anthropic shares as its chips are delivered.
+  says: []
+  used_in:
+  - outline
+  value: 5000000000
+  unit: USD
+  as_of: '2026-07-31'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 172
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: AMD has provided a commitment to purchase up to $5.0 billion of our Class N common stock
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: Advanced Micro Devices, Inc.
+  counterparty_checked: 2026-12-29 0000002488-26-000191
+  note: 2.5bn of it was used in the November placement, so up to 2.5bn is left.
+- id: c282
+  fact: Amazon has up to 15.0 billion dollars more to give, as computers are delivered.
+  says: []
+  used_in:
+  - outline
+  value: 15000000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 173
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Amazon | Amazon 2026 NPA | $ 15,000 | $ —
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-28'
+  counterparty: Amazon.com, Inc.
+  counterparty_checked: 2026-12-29 0001018724-26-000040
+  note: Amazon's own 10-Q gives the same 15.0bn left. Nothing drawn by 30 September.
+- id: c283
+  fact: A bank credit line of 14.8 billion dollars was still open.
+  says: []
+  used_in:
+  - outline
+  value: 14800000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 144
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: $14.8 billion of availability under our A&R Credit Facility
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: a bank credit line, the lenders are not named here'
