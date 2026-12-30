@@ -85,19 +85,50 @@ def not_committed(sha, rel):
     return sorted({n for n in names if n and not n.startswith(f'{rel}/audits/') and n != f'{rel}/status.md'})
 
 
-def result_of(mode, name, rc, text):
-    """-> (PASS | FAIL | NOT RUN, note) from a finished cloud_checks call. A red of the OTHER job of the same commit makes this call exit 1 too: this one's own slot decides then."""
-    states = re.findall(rf'(?m)^  {mode}-{re.escape(name)}: ([A-Z]+)', text); own = states[-1] if states else ''
-    if rc == 0: return 'PASS', ''
-    if rc == 1 and own == 'GREEN' and not re.search(rf'(?m)^  RED {mode}-', text): return 'PASS', ''
-    if rc == 1: return 'FAIL', 'see the RED lines above'
-    if rc == 3: return 'NOT RUN', 'still running'
+def own_state(mode, name, text):
+    """the state cloud_checks printed for THIS job's slot ('' when it printed none). Its exit code speaks for the whole commit: a red of the other job makes it 1."""
+    got = re.findall(rf'(?m)^  {mode}-{re.escape(name)}: ([A-Z]+)', text)
+    return got[-1] if got else ''
+
+
+def placed(mode, name, sha):
+    """-> None when what this job owes is really on this disk for commit sha, else what is missing. Asked of the files themselves: cloud_checks lowers only an exit of 0 for it."""
+    v = ROOT / 'content' / name
+    if mode == 'pictures':
+        import packs
+        pack = ROOT / 'WORK' / f'pictures_cloud_{name}_{sha[:8]}'
+        try: commit = json.loads((pack / 'cloud_pack.json').read_text())['commit']
+        except (OSError, ValueError, KeyError, TypeError): return 'no pictures pack of this commit was placed'
+        if commit != sha or not (pack / 'timings.txt').is_file(): return 'no finished pictures pack of this commit was placed'
+        why = packs.stale(pack, v)
+        return f'the gates will not read the pack: {why}' if why else None
+    import listen_all
+    mine = [f.read_text() for f in sorted((v / 'audits').glob('*_listen_cloud.md'))]
+    mine = [t for t in mine if f'commit {sha[:12]},' in t.split('\n', 1)[0]]
+    if not mine: return 'no sound report of this commit is in audits/'
+    missing = []
+    for check in listen_all.NAMES:
+        m = re.search(rf'(?m)^- {check}: DONE \([^)]*\): voice/(\S+) sha256 (\S+): (\S+?\.md): ', mine[-1])
+        report = v / 'audits' / m[3] if m else None
+        if not (m and listen_all.recorded(v, m[1])[1] == m[2] and report.is_file() and m[2] in report.read_text()): missing.append(check)
+    return f"sound report(s) not placed: {', '.join(missing)}" if missing else None
+
+
+def result_of(mode, name, rc, text, sha=''):
+    """-> (PASS | FAIL | NOT RUN | RUNNING, note) from a finished cloud_checks call, by this job's own slot and its own files"""
+    state = own_state(mode, name, text)
+    if state == 'RUNNING' or rc == 3: return 'RUNNING', 'still running'
+    if state == 'RED' or (rc == 1 and re.search(rf'(?m)^  RED {mode}-{re.escape(name)}:', text)): return 'FAIL', 'see the RED lines above'
+    if state == 'GREEN' and rc in (0, 1, 2):
+        missing = placed(mode, name, sha)
+        if not missing: return 'PASS', ''
+        return 'NOT RUN', missing[:220]
     why = [l.strip() for l in text.splitlines() if re.search(r'REFUSED|not bought|NOT placed|next:|no verdict', l)]
     return 'NOT RUN', (why[-1] if why else f'cloud_checks exit {rc}: see the lines above')[:220]
 
 
 def cloud_jobs(rel, sha, total):
-    """both cloud_checks commands side by side -> {row name: (state, note, exit code)}. Each prints into a file of its own, so a kill of this process cuts no launch in half."""
+    """both cloud_checks commands side by side -> {row name: (state, note, still out)}. Each prints into a file of its own, so a kill of this process cuts no launch in half."""
     logs = ROOT / 'WORK/after_voice'; logs.mkdir(parents=True, exist_ok=True); name = pathlib.PurePosixPath(rel).name
     t0 = time.time(); end = t0 + total; live, out = {}, {}
     def start(label, mode):
@@ -116,8 +147,9 @@ def cloud_jobs(rel, sha, total):
             rc = j['p'].poll(); text = show(label, j)
             if rc is None: continue
             del live[label]
-            if rc == 3 and time.time() < end: start(label, j['mode']); continue
-            state, note = result_of(j['mode'], name, rc, text); out[label] = (state, note, rc)
+            state, note = result_of(j['mode'], name, rc, text, sha)
+            if state == 'RUNNING' and time.time() < end: start(label, j['mode']); continue
+            out[label] = ('NOT RUN', note, True) if state == 'RUNNING' else (state, note, False)      # (row, note, still out)
         if live and time.time() - beat >= BEAT:
             beat = time.time()
             print(f"after_voice: {(time.time() - t0) / 60:.0f} min; still out: {', '.join(j['mode'] for j in live.values())}" + ''.join(f"; {l.lower()} {s[0]}" for l, s in out.items()), flush=True)
@@ -145,6 +177,7 @@ def main(argv):
         dirty = not_committed(sha, rel)
     except (cloud_checks.NoVerdict, subprocess.CalledProcessError) as e: print(f'after_voice: {e} Commit and push, then: {again}'); return 2
     if dirty: print(f"after_voice: {len(dirty)} file(s) differ from commit {sha[:12]}, so the jobs would judge another film: {', '.join(dirty[:6])}. Commit and push them, then: {again}"); return 2
+    same = f'bash scripts/after_voice.sh {rel} --commit {sha}'      # the SAME jobs: without --commit a newer commit (even of records only) buys new ones. `again`: after a fix, a new commit
     print(f'after_voice: {rel} at commit {sha[:12]}: the free gates first', flush=True)
     gates = free_gates(v); rows = [r[:3] for r in gates]
     for name, state, note, fails in gates:
@@ -153,17 +186,17 @@ def main(argv):
         if len(fails) > 8: print(f'  and {len(fails) - 8} more')
     bad = [r for r in gates if r[1] != 'PASS']
     if bad:
-        table(rows + [(label, 'NOT RUN', 'not bought: a free gate did not pass') for label, _ in JOBS], f"fix {', '.join(r[0] for r in bad)} (above), commit, push, then: {again}")
+        table(rows + [(label, 'NOT RUN', 'not bought: a free gate did not pass') for label, _ in JOBS], f"fix {', '.join(r[0] for r in bad)} (above), commit, push, then: {again}" if any(r[1] == 'FAIL' for r in bad) else f'fix why the check could not run, then: {same}')
         return 1 if any(r[1] == 'FAIL' for r in bad) else 2
     print('after_voice: the free gates passed; the cloud listen and pictures jobs start together', flush=True)
     got = cloud_jobs(rel, sha, o.wait)
     rows += [(label, got[label][0], got[label][1]) for label, _ in JOBS]
     states = [got[label] for label, _ in JOBS]
     if any(s[0] == 'FAIL' for s in states): code, nxt = 1, f'fix what the RED lines name, commit, push, then: {again}'
-    elif any(s[2] == 3 for s in states): code, nxt = 3, f'run the same command again (it reads the jobs that are out): {again}'
+    elif any(s[2] for s in states): code, nxt = 3, f'run this again (it reads the jobs that are out): {same}'
     elif any(s[0] != 'PASS' for s in states):
-        code, nxt = 2, f"run the same command again: {again}. If a job ended with no verdict, fix its cause and then: " + '; '.join(
-            f'python3 pipeline/cloud_checks.py {mode} {rel} --commit {sha[:12]} --again' for label, mode in JOBS if got[label][0] != 'PASS')
+        code, nxt = 2, f"run this again: {same}. If a job ended with no verdict, fix its cause and then: " + '; '.join(
+            f'python3 pipeline/cloud_checks.py {mode} {rel} --commit {sha} --again' for label, mode in JOBS if got[label][0] != 'PASS')
     else:
         code, nxt = 0, f'bash scripts/render_fg.sh {rel} WORK/{v.name}'
         print(f'Read the sound reports in {rel}/audits/ and the pictures pack before filming; render_video runs its own gate first (reviews, listen-back).')

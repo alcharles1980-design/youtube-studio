@@ -904,6 +904,7 @@ def run(api, o, reds):
         folder = ROOT / 'WORK/cloud_checks/checks' / sha
         print(f"{'STILL RUNNING' if code == 3 else o.mode.upper() + ' ' + STATE[code]}: commit {sha[:12]}; {cost_text(seen)}; files: {folder}")
         if code == 3: print('  Run the same command again (without --again).')
+        if code in (2, 3): print(f'  For these jobs the same command again means with --commit {sha}: without it a newer commit buys new ones.')
     except Exception as e: print(f'the report could not be printed whole ({why_of(e)}); verdict: {STATE[code]}')
     return code
 
@@ -923,7 +924,8 @@ def main(argv, api=None):
             api = HfApi()
         return run(api, o, reds)
     except (Exception, paidjob.Stop) as e:      # never "the check failed" for an error; a red that was seen stays one
-        print(e if isinstance(e, (NoVerdict, paidjob.Stop)) else f'no verdict ({why_of(e)}). Run the same command again: a job that exists is read, not bought again.')
+        now = git('rev-parse', '--verify', f'{o.commit}^{{commit}}').stdout.strip()
+        print(e if isinstance(e, (NoVerdict, paidjob.Stop)) else f'no verdict ({why_of(e)}). Run the same command again: a job that exists is read, not bought again (keep --commit {now or o.commit}: a newer commit buys new jobs).')
         gather(o.commit, reds)
         for line in red_lines(reds): print('  ' + line)
         return 1 if reds else 2

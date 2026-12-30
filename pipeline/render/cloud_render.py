@@ -622,8 +622,8 @@ def _cached(work, c): return (pathlib.Path(work) / 'chunks' / f"{c['key']}.mp4")
 
 def _write_estimates(work, rec):
     if rec.get('est_rows'): return
-    n = len(rec['jobs'])
-    for j in rec['jobs']: cost_row(f"{rec['tag']}_{j['k']} ESTIMATE (cloud render, {len(j['chunks'])} chunks, {rec['flavor']}, timeout {rec['timeouts'][j['k']]} s, worst ${_worst_of(rec, j):.3f}) [{rec['video']}]", est=round(rec['estimate'] / n, 4), branch=rec['branch'], tooling=rec.get('tooling', False))
+    n = len(rec['jobs']); upto = lambda k: round(rec['estimate'] * k / n, 4)      # the rows add up to the estimate that was shown
+    for k, j in enumerate(rec['jobs']): cost_row(f"{rec['tag']}_{j['k']} ESTIMATE (cloud render, {len(j['chunks'])} chunks, {rec['flavor']}, timeout {rec['timeouts'][j['k']]} s, worst ${_worst_of(rec, j):.3f}) [{rec['video']}]", est=round(upto(k + 1) - upto(k), 4), branch=rec['branch'], tooling=rec.get('tooling', False))
     rec['est_rows'] = True; save_run(work, rec)
 
 
@@ -924,7 +924,7 @@ FETCH_GIVE_UP = 6      # consecutive failed downloads of one job before run() st
 
 
 def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=False, wait=True, api=None, keep=None, launch=True):
-    """the one call render_video makes (again and again while it answers 3): no open record -> start; then wait one slice, fetch, close when every job is done.
+    """the one call render_video makes (again and again while it answers 3): no open record -> start; then wait one slice, or until a job ends (its chunks are fetched while the others film), fetch, close when every job is done.
     -> 0 all chunks ok, 1 some chunks are not ok (closed, listed) or the run is open past its timeouts or a call failed (a human looks), 2 refused, 3 still running, 4 another call holds the lock (busy: try again).
     launch=False: a call that only waits. It never starts a run and never continues a half-launched one. Every path that answers 3 has slept (wait_for, or a growing gap when only the download is failing)."""
     api = throttled(api or _api()); work = pathlib.Path(work)

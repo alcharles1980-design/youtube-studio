@@ -4,13 +4,16 @@ Run: python3 tests/test_after_voice.py"""
 import atexit, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
+sys.path.insert(0, str(ROOT / 'scripts'))
 import test_cloud_checks as base
 
 V = 'content/' + base.NAME
 SHA = lambda b: hashlib.sha256(b).hexdigest()
 # the fake hub of test_cloud_checks, taught the listen job: its reports name the sound media.json records
 LISTEN = r'''
-_plain_download, _plain_snapshot = hf_hub_download, snapshot_download
+_plain_download, _plain_snapshot, _plain_job = hf_hub_download, snapshot_download, _job
+def _job(j):
+    got = _plain_job(j); got.status.stage = _word('stage_' + json.loads(j['env']['SPEC'])['mode'], got.status.stage); return got
 def _spec(): return [json.loads(j['env']['SPEC']) for j in _load('jobs.json', [])]
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     top, _, name = path.partition('/'); s = next((s for s in _spec() if s['tag'] == name.split('.')[0]), None)
@@ -22,8 +25,14 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
         res = dict(tag=s['tag'], key=s['key'], commit=s['commit'], check=s['check'], ok=True, reds=0, open=0, error=None, steps=steps, missing=[], seconds=60.0, shard='', durations={},
                    pack=['pack/listen/status.json'] + ['pack/listen/2026-01-01_%s.md' % n for n in listen_all.NAMES])
         out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(json.dumps(res)); return str(out)
-    return _plain_download(repo, path, repo_type=repo_type, local_dir=local_dir, **k)
+    got = _plain_download(repo, path, repo_type=repo_type, local_dir=local_dir, **k)
+    if top == 'runs' and s and s['mode'] == 'pictures' and name.endswith('.json') and _word('pack', 'sent') == 'sent':
+        f = pathlib.Path(got); r = json.loads(f.read_text()); r['pack'] = ['pack/timings.txt']; f.write_text(json.dumps(r))
+    return got
 def snapshot_download(repo, repo_type=None, local_dir=None, allow_patterns=(), **k):
+    if any('pack/timings.txt' in p for p in allow_patterns):
+        f = pathlib.Path(local_dir) / next(p for p in allow_patterns if 'timings' in p); f.parent.mkdir(parents=True, exist_ok=True); f.write_text('stills 1 s'); return
+    if _word('reports', 'sent') != 'sent': return
     if not any('pack/listen/' in p for p in allow_patterns): return _plain_snapshot(repo, repo_type=repo_type, local_dir=local_dir, allow_patterns=allow_patterns, **k)
     import listen_all, hashlib
     d = next(s for s in _spec() if s['mode'] == 'listen')['dir'] + '/pack/listen/'; sha = hashlib.sha256(b'sound').hexdigest(); base = pathlib.Path(local_dir) / d; base.mkdir(parents=True, exist_ok=True)
@@ -36,6 +45,7 @@ import after_voice as av
 rows = [(n, 'PASS', '', []) for n in av.GATES]
 av.free_gates = lambda v: rows
 av.POLL = 0.1
+av.CHILD_WAIT = int(__import__('os').environ.get('CHILD_WAIT', av.CHILD_WAIT))
 sys.exit(av.main(sys.argv[1:]))
 '''
 
@@ -51,9 +61,9 @@ def repo(scene=True):
     return R
 
 
-def run(R, *a, script='drive_av.py'):
+def run(R, *a, script='drive_av.py', **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith(('YS_', 'FAKE_', 'HF_'))}
-    e.update(PYTHONPATH=str(R.d / 'fake'), FAKE_HUB=str(R.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(R.d / 'home'))
+    e.update(PYTHONPATH=str(R.d / 'fake'), FAKE_HUB=str(R.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(R.d / 'home'), **env)
     p = subprocess.run([sys.executable, str(R.r / 'scripts' / script), V, *a], capture_output=True, text=True, timeout=90, cwd=R.r, env=e)
     return p.returncode, p.stdout + p.stderr
 
@@ -86,6 +96,59 @@ def test_a_job_with_no_verdict_is_not_run_and_is_not_bought_again():
     rc, out = run(R); t = table(out)
     assert rc == 2 and t['LISTEN'].startswith('NOT RUN') and t['PICTURES'].startswith('NOT RUN') and '--again' in out and 'render_fg' not in out, (rc, out)
     rc, out = run(R); assert rc == 2 and len(R.jobs()) == 2, (rc, out)
+
+
+def red_on_record(R, mode):
+    """a red written down for the other job of this commit: every cloud_checks call on the commit exits 1"""
+    sha = base.git(R.r, 'rev-parse', 'HEAD'); f = R.r / '.git/ys_gate_runs'; f.mkdir(exist_ok=True)
+    (f / f'{sha}.reds').write_text(json.dumps({f'{mode}-{base.NAME}': [['x', 1, ['why']]]}))
+
+
+def test_a_red_of_one_job_does_not_end_the_wait_for_the_other():
+    import threading
+    R = repo(); R.set('stage_listen', 'RUNNING'); red_on_record(R, 'pictures')
+    t = threading.Timer(8, lambda: R.set('stage_listen', 'COMPLETED')); t.start()      # longer than one child call
+    try: rc, out = run(R, '--wait', '60', CHILD_WAIT='2')
+    finally: t.cancel()
+    t_ = table(out)
+    assert rc == 1 and t_['PICTURES'].startswith('FAIL') and t_['LISTEN'].startswith('PASS') and modes(R) == ['listen'], (rc, t_, out)
+    R = repo(); R.set('stage_listen', 'RUNNING'); red_on_record(R, 'pictures'); rc, out = run(R, '--wait', '0'); t_ = table(out)
+    assert t_['LISTEN'].startswith('NOT RUN') and 'still running' in out and modes(R) == ['listen'], ('out of time: still running, never a FAIL', rc, t_, out)
+
+
+def test_green_beside_a_red_needs_the_reports_really_placed():
+    for word, mine, other in (('reports', 'LISTEN', 'pictures'), ('pack', 'PICTURES', 'listen')):
+        R = repo(); R.set(word, 'none'); red_on_record(R, other); rc, out = run(R); t = table(out)
+        assert t[mine].startswith('NOT RUN') and t[other.upper()].startswith('FAIL') and rc == 1 and 'render_fg' not in out, (word, rc, t, out)
+        R = repo(); R.set(word, 'none'); rc, out = run(R); t = table(out)
+        assert rc == 2 and t[mine].startswith('NOT RUN') and 'render_fg' not in out, (word, rc, t, out)
+
+
+def test_every_line_that_reads_the_same_jobs_names_the_commit():
+    R = repo(); R.set('stage', 'RUNNING'); R.set('result', 'none'); sha = base.git(R.r, 'rev-parse', 'HEAD')
+    rc, out = run(R, '--wait', '0'); nxt = out[out.rfind('NEXT:'):]
+    assert rc == 3 and f'after_voice.sh {V} --commit {sha}' in nxt, nxt
+    cloud = [l for l in out.splitlines() if l.startswith('[') and 'same command again' in l]
+    assert cloud and f'--commit {sha}' in out[out.find('[listen]'):out.rfind('AFTER VOICE')], ('cloud_checks says which commit', cloud, out)
+    (R.r / V / 'audits').mkdir(exist_ok=True); (R.r / V / 'audits/note.md').write_text('a record\n'); base.git(R.r, 'add', '-A'); base.git(R.r, 'commit', '-qm', 'records'); base.git(R.r, 'push', '-q', 'origin', 'main')
+    R.set('stage', 'COMPLETED'); R.set('result', 'pass'); rc, out = run(R, '--commit', sha)
+    assert rc == 0 and len(R.jobs()) == 2, ('the printed command buys nothing', rc, out)
+    R = repo(); R.set('result', 'none'); R.set('stage', 'ERROR'); sha = base.git(R.r, 'rev-parse', 'HEAD'); rc, out = run(R); nxt = out[out.rfind('NEXT:'):]
+    assert rc == 2 and f'after_voice.sh {V} --commit {sha}' in nxt and f'cloud_checks.py listen {V} --commit {sha} --again' in nxt, nxt
+
+
+def test_an_exit_code_of_1_alone_is_never_a_pass():
+    import after_voice as av
+    for state in ('BROKEN', 'UNPROVEN', 'ABSENT', 'PENDING'):
+        got = av.result_of('listen', 'x', 1, f'  listen-x: {state}\n  RED pictures-x: s: why\n')
+        assert got[0] == 'NOT RUN', (state, got)
+    assert av.result_of('listen', 'x', 1, 'no verdict\n')[0] == 'NOT RUN'
+    assert av.result_of('listen', 'x', 1, '  listen-x: RED (t RED)\n')[0] == 'FAIL' and av.result_of('listen', 'x', 1, '  RED listen-x: s: why\n')[0] == 'FAIL'
+
+
+def test_a_file_git_does_not_track_refuses_the_film():
+    R = repo(); (R.r / V / 'visuals/new.png').write_bytes(b'x')
+    rc, out = run(R); assert rc == 2 and not R.jobs() and 'visuals/new.png' in out, (rc, out)
 
 
 def test_a_failing_free_gate_stops_before_anything_is_bought():

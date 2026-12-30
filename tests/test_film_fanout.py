@@ -57,6 +57,21 @@ def test_a_finished_job_is_fetched_while_the_others_still_film():
     assert rc == 3 and len(base.SLEPT) > slept, (rc, said)
 
 
+def test_a_job_that_had_ended_before_the_wait_does_not_cut_it_short():
+    """a finished job whose download failed stays unfetched: without the guard every wait would come straight back and ask the hub in a hot loop"""
+    w, v = make_page(4); api = FakeApi('RUNNING'); quiet(lambda: C.run(v, w, 2, None, 'cpu-upgrade', api=api, wait=False))
+    r = rec_of(w); r['jobs'][0].update(terminal=True, stage='COMPLETED'); C.save_run(w, r); C._CALLS.clear(); slept = len(base.SLEPT)
+    quiet(lambda: C.wait_for(api, w, seconds=30, early=True))
+    assert len(base.SLEPT) > slept, 'it came back without waiting'
+
+
+def test_the_estimate_rows_add_up_to_the_estimate():
+    for n, est in ((8, 0.0212), (8, 0.0004), (3, 0.01), (7, 0.0173)):
+        ROWS.clear(); rec = dict(tag='t', video='v', flavor='cpu-upgrade', branch='b', estimate=est, price=0.0005, timeouts=[1800] * n, jobs=[dict(k=k, chunks=[]) for k in range(n)])
+        C._write_estimates(tempfile.mkdtemp(), rec)
+        assert len(ROWS) == n and abs(sum(x['est'] for x in ROWS) - est) < 1e-9 and min(x['est'] for x in ROWS) >= 0, (n, est, [x['est'] for x in ROWS])
+
+
 def test_the_chunks_of_a_job_are_downloaded_side_by_side():
     import huggingface_hub
     w, v = make_page(6); api = FakeApi('COMPLETED'); quiet(lambda: C.run(v, w, 1, None, 'cpu-upgrade', api=api, wait=False))
