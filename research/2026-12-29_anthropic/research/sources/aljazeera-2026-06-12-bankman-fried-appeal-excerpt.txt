@@ -1,0 +1,6 @@
+SOURCE: Al Jazeera, "Sam Bankman-Fried loses appeal to overturn fraud convictions and prison", 12 Jun 2026
+URL: https://www.aljazeera.com/economy/2026/6/12/sam-bankman-fried-loses-appeal-to-overturn-fraud-convictions-and-prison
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+In a unanimous decision on Friday, a three-judge panel of the Manhattan-based 2nd United States Circuit Court of Appeals said prosecutors’ evidence against Bankman-Fried “was, conservatively stated, robust”.

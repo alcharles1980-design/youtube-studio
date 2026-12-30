@@ -1,0 +1,6 @@
+SOURCE: Law360 (Jared Foretek), "Feds Urge DC Circ. To Deny Anthropic Risk Suit Rehearing Bid", 18 Nov 2026 (opening paragraph; rest is paid)
+URL: https://www.law360.com/cybersecurity-privacy/articles/2551994
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+By Jared Foretek ( November 18, 2026, 10:24 PM EST) -- The Trump administration on Wednesday urged the full D.C. Circuit to reject Anthropic's en banc rehearing bid in the company's challenge to the U.S. Department of Defense designating the company a supply chain risk, saying the case raises no broadly significant legal questions for the circuit to settle....

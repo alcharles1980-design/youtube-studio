@@ -1,0 +1,7 @@
+SOURCE: The Singju Post, transcript of Andrew Ross Sorkin's interview with Dario Amodei at the New York Times DealBook Summit, 3 Dec 2025 (third-party transcript)
+URL: https://singjupost.com/?p=65423
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+So I think there’s genuine uncertainty. There’s genuine dilemma, which we as a company try to manage as responsibly as we can. And then I think there are some players who are “YOLOing,” who pull the risk dial too far. And I’m very concerned.
+If I go in and I’m like this enterprise and that enterprise and this use case and this is our go-to-market motion, if I try and do it bottom up, then maybe it’s 20 or 30 or something like that. So there is what I’ve been calling internally this “cone of uncertainty” where I don’t know if a year from now it’s going to be $20 billion or it’s going to be $50 billion or— it’s very uncertain. I try to plan in a conservative way, so I plan for the lower side of it. But that is very disconcerting.

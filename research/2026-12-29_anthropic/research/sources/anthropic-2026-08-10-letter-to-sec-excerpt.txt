@@ -1,0 +1,7 @@
+SOURCE: Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 0001628279-26-000994
+URL: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000994/filename1.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Revenue from CSPs as customers. The Company has recognized meaningful revenue from only one CSP in its capacity as a customer (immaterial amounts for the years ended December 31, 2023 and 2024, approximately $[****] for the year ended December 31, 2025 and $[****] in the six months ended June 30, 2026), but the Company has purchased an insignificant amount of compute from such CSP
+([****] in the year ended December 31, 2025 and [****]% of total compute for the six months ended June 30, 2026). [****]. The Company has purchased the substantial majority of its compute from two other CSPs, but has recognized immaterial revenue from these CSPs in their capacity as customers ([****]% of total revenue for each of the years ended December 31, 2023 and 2024, [****]% of total revenue for the year ended December 31, 2025, and [****]% of total revenue for the six months ended June 30, 2026). There are no other CSPs from which the Company has generated more than insignificant amounts of revenue for any period up to and including the six months ended June 30, 2026.

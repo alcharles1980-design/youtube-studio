@@ -1,0 +1,7 @@
+SOURCE: In re FTX Trading Ltd., Case No. 22-11068 (JTD), US Bankruptcy Court, District of Delaware, Notice of Proposed Sale of Anthropic Shares, 22 Mar 2024, Doc 10241 and Exhibit 1 (copy hosted by gwern.net)
+URL: https://gwern.net/doc/ai/nn/transformer/gpt/claude/2024-03-22-ftx-noticeofproposedsaleofanthropicshares.pdf
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+    ATIC Third International Investment Company, LLC                       16,664,167           $499,999,999
+Total                                                29,465,891       $884,109,327

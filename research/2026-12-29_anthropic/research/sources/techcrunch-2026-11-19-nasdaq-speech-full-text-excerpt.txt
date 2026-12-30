@@ -1,0 +1,6 @@
+SOURCE: TechCrunch (Sarah Perez), "At Nasdaq opening bell, Anthropic CEO recommits to pacing AI development", 19 Nov 2026, printing the full text of the speech
+URL: https://techcrunch.com/2026/11/19/at-nasdaq-opening-bell-anthropic-ceo-recommits-to-pacing-AI-development
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+And to state it unequivocally, we will pace the training and deployment of AI systems, taking as long as is necessary to have confidence that they are safe and will remain under human control, we will not bend to either business nor political pressure. Today puts the company in a stronger financial position, and in doing so, only strengthens our resolve to do the right thing. If we can show it’s possible to make the right choices on safety and still build an incredibly successful company, others in our industry will be inspired to do the same. We call this a race to the top.

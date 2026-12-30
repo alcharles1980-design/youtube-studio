@@ -1,0 +1,10 @@
+SOURCE: US Department of Justice, press release "Samuel Bankman-Fried Sentenced to 25 Years for His Orchestration of Multiple Fraudulent Schemes", 28 Mar 2024 (our OCR of a print-out hosted by CCH)
+URL: https://business.cch.com/srd/samuel-bankman-fried-sentenced-25-years-his-orchestration-multiple-fraudulent-schemes.pdf
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Samuel Bankman-Fried, also known as SBF, 32, of Stanford, California, was sentenced today
+to 25 years in prison, three years of supervised release, and ordered to pay $11 billion in
+forfeiture for his orchestration of multiple fraudulent schemes. Bankman-Fried, who was the
+more than $1.3 billion. Bankman-Fried was previously found guilty on two counts of wire
+fraud, two counts of conspiracy to commit wire fraud, one count of conspiracy to commit

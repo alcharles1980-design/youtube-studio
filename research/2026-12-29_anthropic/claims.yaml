@@ -148,7 +148,7 @@ claims:
   saved: research/sources/anthropic-2022-04-29-series-b-excerpt.txt
   counterparty: closed 2022-04-29
 - id: c11
-  fact: 'That round was led by Sam Bankman-Fried of FTX (later convicted of fraud: needs its own court row before it is said).'
+  fact: 'That round was led by Sam Bankman-Fried of FTX (later convicted of fraud: see section 10).'
   says: []
   used_in:
   - outline
@@ -159,7 +159,7 @@ claims:
   quote: The Series B round was led by Sam Bankman-Fried, CEO of FTX.
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2022-04-29-series-b-excerpt.txt
-  note: 'Do not add his conviction, the FTX collapse or the resale of the stake without a court record row. WIRED (Jul 2025) says a majority of the shares went to a UAE firm: secondary.'
+  note: Never name him without his conviction. Court and Justice Department rows are in section 10. The largest buyer of the stake was ATIC Third International; WIRED's "a majority" went to it is true of the first sale only.
 - id: c12
   fact: Amodei on the money from the round FTX's boss led.
   says: []
@@ -331,28 +331,28 @@ claims:
   used_in:
   - outline
   as_of: '2025-12-03'
-  source: TechCrunch, "Anthropic CEO weighs in on AI bubble talk and risk-taking among competitors", 4 Dec 2025 (remarks at the New York Times DealBook Summit, 3 Dec 2025)
-  url: https://techcrunch.com/2025/12/04/anthropic-ceo-weighs-in-on-ai-bubble-talk-and-risk-taking-among-competitors/
+  source: The Singju Post, transcript of Andrew Ross Sorkin's interview with Dario Amodei at the New York Times DealBook Summit, 3 Dec 2025 (third-party transcript)
+  url: https://singjupost.com/?p=65423
   kind: secondary
   speaker: Dario Amodei
-  quote: I think there are some players who are ‘YOLO-ing,’ who pull the risk dial too far, and I’m very concerned
-  retrieved: '2026-12-29'
-  saved: research/sources/techcrunch-2025-12-04-dealbook-excerpt.txt
-  note: SECOND-HAND (TechCrunch at the DealBook Summit). TechCrunch added "[a]" elsewhere in the passage. Check against the video before voice.
+  quote: I think there are some players who are “YOLOing,” who pull the risk dial too far. And I’m very concerned.
+  retrieved: '2026-12-30'
+  saved: research/sources/singjupost-2025-12-03-dealbook-transcript-excerpt.txt
+  note: TRANSCRIPT, third-party; TechCrunch prints the same words. The recording is the New York Times DealBook podcast and video; we could not play it.
 - id: c25
   fact: The same day, on his own planning.
   says: []
   used_in:
   - outline
   as_of: '2025-12-03'
-  source: TechCrunch, "Anthropic CEO weighs in on AI bubble talk and risk-taking among competitors", 4 Dec 2025 (remarks at the New York Times DealBook Summit, 3 Dec 2025)
-  url: https://techcrunch.com/2025/12/04/anthropic-ceo-weighs-in-on-ai-bubble-talk-and-risk-taking-among-competitors/
+  source: The Singju Post, transcript of Andrew Ross Sorkin's interview with Dario Amodei at the New York Times DealBook Summit, 3 Dec 2025 (third-party transcript)
+  url: https://singjupost.com/?p=65423
   kind: secondary
   speaker: Dario Amodei
-  quote: I try to plan conservatively. So I plan for the lower side of it
-  retrieved: '2026-12-29'
-  saved: research/sources/techcrunch-2025-12-04-dealbook-excerpt.txt
-  note: SECOND-HAND. Commitments at the end of 2025 were 54.6bn dollars; about 900.9bn less than a year later.
+  quote: I try to plan in a conservative way, so I plan for the lower side of it.
+  retrieved: '2026-12-30'
+  saved: research/sources/singjupost-2025-12-03-dealbook-transcript-excerpt.txt
+  note: 'WORDING CHANGED 30 Dec: TechCrunch had printed "I try to plan conservatively", the transcript has this. Use the transcript; confirm on the recording. Commitments at the end of 2025 were 54.6bn dollars; about 900.9bn less than a year later.'
 - id: c26
   fact: 'Amodei, January 2026: the founders will give away most of their wealth.'
   says: []
@@ -477,7 +477,7 @@ claims:
   quote: I hope that 80-times growth doesn’t continue because that’s just crazy and it’s too hard to handle
   retrieved: '2026-12-30'
   saved: research/sources/deccanherald-2026-05-07-amodei-developer-conference-excerpt.txt
-  note: SECOND-HAND (press report of the developer conference). 80 times was a yearly pace from one quarter.
+  note: 'STAYS PRESS-ONLY. The recording is on Anthropic''s own page (claude.com/code-with-claude, "A conversation with Dario Amodei & Daniela Amodei") but has no transcript there: a person can check it by ear. 80 times was a yearly pace from one quarter.'
 - id: c35
   fact: 'September 2026: business pressure on safety, in his own essay.'
   says: []
@@ -504,7 +504,7 @@ claims:
   quote: goes back to these compute bets
   retrieved: '2026-12-30'
   saved: research/sources/dealroom-2026-11-13-amodei-dimon-excerpt.txt
-  note: SECOND-HAND fragment. The lead-in is the reporter's.
+  note: 'STAYS PRESS-ONLY, a fragment; the lead-in is the reporter''s. JPMorgan''s recording is on YouTube (mNIYbP3LRpM), which refused us: a person can check it by ear.'
 - id: c37
   fact: '13 November 2026: compute buying is the hardest call.'
   says: []
@@ -518,7 +518,7 @@ claims:
   quote: the deepest business dilemma that the company faces
   retrieved: '2026-12-30'
   saved: research/sources/dealroom-2026-11-13-amodei-dimon-excerpt.txt
-  note: SECOND-HAND fragment.
+  note: STAYS PRESS-ONLY, a fragment. Same recording as the row before.
 - id: c38
   fact: The founders' letter in the prospectus, 18 November 2026, signed by all seven.
   says: []
@@ -553,14 +553,14 @@ claims:
   used_in:
   - outline
   as_of: '2026-11-19'
-  source: Business Today, report of Dario Amodei's remarks at the Nasdaq listing of 19 Nov 2026, 20 Nov 2026
-  url: https://businesstoday.in/world/story/dario-amodei-vows-to-resist-business-pressure-on-ai-safety-as-anthropic-hits-1-8-trillion-in-nasdaq-debut-568650-2026-11-20
+  source: TechCrunch (Sarah Perez), "At Nasdaq opening bell, Anthropic CEO recommits to pacing AI development", 19 Nov 2026, printing the full text of the speech
+  url: https://techcrunch.com/2026/11/19/at-nasdaq-opening-bell-anthropic-ceo-recommits-to-pacing-AI-development
   kind: secondary
   speaker: Dario Amodei
-  quote: We will not bend to either business or political pressure.
-  retrieved: '2026-12-29'
-  saved: research/sources/businesstoday-2026-11-20-amodei-listing-remarks-excerpt.txt
-  note: SECOND-HAND (Business Today). No official text of the remarks was found.
+  quote: we will not bend to either business nor political pressure
+  retrieved: '2026-12-30'
+  saved: research/sources/techcrunch-2026-11-19-nasdaq-speech-full-text-excerpt.txt
+  note: 'FULL SPEECH as printed by TechCrunch: "either ... nor". Business Today printed "either ... or". Nasdaq''s own recording is on YouTube (FgAtTAgBT2Q), which refused us: settle that one word by ear.'
 - id: c41
   fact: 19 November 2026, on renting from SpaceX.
   says: []
@@ -574,7 +574,7 @@ claims:
   quote: We're enjoying working with SpaceX.
   retrieved: '2026-12-29'
   saved: research/sources/stocktwits-2026-11-19-amodei-cnbc-excerpt.txt
-  note: SECOND-HAND (report of a CNBC interview).
+  note: STAYS PRESS-ONLY (report of a CNBC interview; no CNBC transcript found).
 # ---------------------------------------------------------------- 2. Money in
 - id: c42
   fact: Sales began in the first quarter of 2023 and reached 17.0 billion dollars in the third quarter of 2026.
@@ -812,7 +812,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   counterparty: 'not a deal: how the billing works, no single partner or price'
-  note: This supports reading "channel partners" as the cloud shops. The filing never says the two are the same.
+  note: 'This supports reading "channel partners" as the cloud shops. The company''s letters to the SEC do: section 10.'
 # ---------------------------------------------------------------- 3. Money out: one quarter (Q3 2026) and nine months
 - id: c58
   fact: 'Computers, Q3 2026: 9.863 billion dollars.'
@@ -1215,7 +1215,7 @@ claims:
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
   counterparty: 'not a deal: a part of the total, contracts not listed'
-  note: 'NOT KNOWN: which contracts are in it. SpaceX (120.5), Lambda''s August deal (34.9) and Nscale (44.6) together are more than 186.2, so at least part of one is outside.'
+  note: 'NOT KNOWN: which contracts are in it. SpaceX (120.5), Lambda''s August deal (34.9) and Nscale (44.6) together are more than 186.2, so at least part of one is outside. The tests also apply to leases (section 10).'
 - id: c84
   fact: 'Due in the 12 months from 30 September 2026: about 70.7 billion dollars.'
   says: []
@@ -2318,7 +2318,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/techcrunch-2026-11-19-circular-financing-excerpt.txt
   counterparty: 'not a deal: an analyst gives his opinion'
-  note: 'SECOND-HAND. The strongest counter to "it is only a circle": give it room.'
+  note: 'SECOND-HAND. The strongest counter to "it is only a circle": give it room. The company''s own letter to the SEC backs part of it (section 10).'
 - id: c155
   fact: 'Authors'' case (Bartz): settled for 1.5 billion dollars, approved July 2026.'
   says: []
@@ -2361,7 +2361,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-05'
-  note: 'Status: ALLEGED. The company disputes it. Ruling since then NOT CHECKED: no docket reached.'
+  note: 'Status: ALLEGED. The company disputes it. No ruling found by a news search on 30 Dec; the docket copy (CourtListener) refused us.'
 - id: c158
   fact: Reddit's case, narrowed in September 2026.
   says: []
@@ -2417,7 +2417,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-05'
-  note: Rehearing asked. Outcome NOT CHECKED. Say both rulings together.
+  note: Rehearing asked; the government opposed it on 18 Nov. No decision found by 30 Dec. Say both rulings together.
 - id: c162
   fact: US consumer regulator asked for information, October 2026.
   says: []
@@ -2567,7 +2567,7 @@ claims:
   kind: own
   calc: c76 / (c55 / 100 * c46) * 100
   stale_after: '2027-01-20'
-  note: 'LOW end: uses only the RISE in fees. With last year''s fees at most c77 the high end is about 35 (range with rounding: 32 to 36). ASSUMES "channel partners" are the cloud shops; if others are in it, the clouds'' cut is lower. Filing states no rate. The rate also fell during 2026 (c79).'
+  note: 'LOW end: uses only the RISE in fees. With last year''s fees at most c77 the high end is about 35 (range with rounding: 32 to 36). NO LONGER A BARE ASSUMPTION: the company told the SEC in writing that it pays each cloud a "channel partner fee" (section 10). It never says that ONLY the clouds are channel partners, so any other partner in the total would lower the cut. No rate is stated. The rate also fell during 2026 (c79).'
 - id: c174
   fact: High end of the same sum.
   says: []
@@ -2840,3 +2840,404 @@ claims:
   calc: c81 + c82
   stale_after: '2027-01-20'
   note: 'High end 1,075.9bn. Mixes a commitment with the company''s own estimate: say so.'
+# ---------------------------------------------------------------- 10. Added 30 Dec 2026 for the outline (ids continue, none moved)
+- id: c198
+  fact: Sam Bankman-Fried was sentenced to 25 years in prison on 28 March 2024.
+  says: []
+  used_in:
+  - outline
+  value: 25
+  unit: years
+  as_of: '2024-03-28'
+  source: US Department of Justice, press release "Samuel Bankman-Fried Sentenced to 25 Years for His Orchestration of Multiple Fraudulent Schemes", 28 Mar 2024 (our OCR of a print-out hosted by CCH)
+  url: https://business.cch.com/srd/samuel-bankman-fried-sentenced-25-years-his-orchestration-multiple-fraudulent-schemes.pdf
+  kind: primary
+  quote: was sentenced today to 25 years in prison, three years of supervised release, and ordered to pay $11 billion in forfeiture
+  retrieved: '2026-12-30'
+  saved: research/sources/doj-2024-03-28-bankman-fried-sentenced-ocr-excerpt.txt
+  note: 'Status words: CONVICTED (found guilty by a jury) and SENTENCED. justice.gov answered with a robot check, so this is a print-out of the same release on another site.'
+- id: c199
+  fact: He had been found guilty on seven counts, among them wire fraud on FTX's customers.
+  says: []
+  used_in:
+  - outline
+  value: 7
+  unit: counts
+  as_of: '2023-11-02'
+  source: US Department of Justice, press release "Samuel Bankman-Fried Sentenced to 25 Years for His Orchestration of Multiple Fraudulent Schemes", 28 Mar 2024 (our OCR of a print-out hosted by CCH)
+  url: https://business.cch.com/srd/samuel-bankman-fried-sentenced-25-years-his-orchestration-multiple-fraudulent-schemes.pdf
+  kind: primary
+  quote: Bankman-Fried was previously found guilty on two counts of wire fraud, two counts of conspiracy to commit wire fraud
+  retrieved: '2026-12-30'
+  saved: research/sources/doj-2024-03-28-bankman-fried-sentenced-ocr-excerpt.txt
+  note: 'The release lists 2 + 2 + 1 + 1 + 1 counts and gives no verdict date; the press gives 2 Nov 2023. Do not say Anthropic''s money was stolen money: no document we read traces it.'
+- id: c200
+  fact: His appeal failed on 12 June 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-12'
+  source: Al Jazeera, "Sam Bankman-Fried loses appeal to overturn fraud convictions and prison", 12 Jun 2026
+  url: https://www.aljazeera.com/economy/2026/6/12/sam-bankman-fried-loses-appeal-to-overturn-fraud-convictions-and-prison
+  kind: secondary
+  quote: In a unanimous decision on Friday, a three-judge panel
+  retrieved: '2026-12-30'
+  saved: research/sources/aljazeera-2026-06-12-bankman-fried-appeal-excerpt.txt
+  stale_after: '2027-01-20'
+  note: 'SECONDARY: the court''s site and CourtListener refused us. He could still ask the full court or the Supreme Court: not checked.'
+- id: c201
+  fact: FTX's bankrupt estate sold most of its Anthropic shares in March 2024 for 884 million dollars.
+  says: []
+  used_in:
+  - outline
+  value: 884109327
+  unit: USD
+  as_of: '2024-03-22'
+  source: In re FTX Trading Ltd., Case No. 22-11068 (JTD), US Bankruptcy Court, District of Delaware, Notice of Proposed Sale of Anthropic Shares, 22 Mar 2024, Doc 10241 and Exhibit 1 (copy hosted by gwern.net)
+  url: https://gwern.net/doc/ai/nn/transformer/gpt/claude/2024-03-22-ftx-noticeofproposedsaleofanthropicshares.pdf
+  kind: primary
+  quote: Total 29,465,891 $884,109,327
+  retrieved: '2026-12-30'
+  saved: research/sources/ftx-2024-03-22-notice-of-sale-anthropic-shares-excerpt.txt
+  counterparty: closed 2024-03-22
+  note: A notice of PROPOSED sale filed in court under an approved procedure. That it closed is from the press.
+- id: c202
+  fact: 'The biggest buyer was ATIC Third International: 500 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 499999999
+  unit: USD
+  as_of: '2024-03-22'
+  source: In re FTX Trading Ltd., Case No. 22-11068 (JTD), US Bankruptcy Court, District of Delaware, Notice of Proposed Sale of Anthropic Shares, 22 Mar 2024, Doc 10241 and Exhibit 1 (copy hosted by gwern.net)
+  url: https://gwern.net/doc/ai/nn/transformer/gpt/claude/2024-03-22-ftx-noticeofproposedsaleofanthropicshares.pdf
+  kind: primary
+  quote: ATIC Third International Investment Company, LLC 16,664,167 $499,999,999
+  retrieved: '2026-12-30'
+  saved: research/sources/ftx-2024-03-22-notice-of-sale-anthropic-shares-excerpt.txt
+  counterparty: closed 2024-03-22
+  note: Court paper gives the name only. WIRED calls it a UAE firm.
+- id: c203
+  fact: The rest, about 15 million shares, went by 1 June 2024 for over 450 million dollars.
+  says: []
+  used_in:
+  - outline
+  value: 450000000
+  unit: USD (over)
+  as_of: '2024-06-01'
+  source: The Block (Zack Abrams), "FTX offloads remaining Anthropic shares", 1 Jun 2024, citing the bankruptcy filings
+  url: https://www.theblock.co/post/298010/ftx-offloads-remaining-anthropic-shares-as-bankruptcy-cost-surpasses-700-million
+  kind: secondary
+  quote: FTX sold the remaining 15 million shares for about $30 each, netting over $450 million in proceeds.
+  retrieved: '2026-12-30'
+  saved: research/sources/theblock-2024-06-01-ftx-anthropic-second-sale-excerpt.txt
+  counterparty: closed 2024-06-01
+  note: SECONDARY. The filing itself was not found. So FTX's estate held none when Anthropic listed.
+- id: c204
+  fact: In all, about 1.3 billion dollars for a stake that had cost 500 million.
+  says: []
+  used_in:
+  - outline
+  value: 1300000000
+  unit: USD
+  as_of: '2024-06-01'
+  source: The Block (Zack Abrams), "FTX offloads remaining Anthropic shares", 1 Jun 2024, citing the bankruptcy filings
+  url: https://www.theblock.co/post/298010/ftx-offloads-remaining-anthropic-shares-as-bankruptcy-cost-surpasses-700-million
+  kind: secondary
+  quote: the total haul from FTX's original $500 million investment in the company to about $1.3 billion
+  retrieved: '2026-12-30'
+  saved: research/sources/theblock-2024-06-01-ftx-anthropic-second-sale-excerpt.txt
+  counterparty: closed 2024-06-01
+  note: SECONDARY. The proceeds went to the bankruptcy estate, for its creditors, not to him.
+- id: c205
+  fact: 'PRESS REPORT of 29 October 2026: Bloomberg, citing one unnamed person, said SpaceX''s "Customer B" is Anthropic.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-29'
+  source: Investing.com, "Anthropic accounts for over a third of SpaceX revenue in Q3, Bloomberg reports", 29 Oct 2026 (carried by Yahoo Finance); saved copy taken from our SpaceX ledger, row c245
+  url: https://finance.yahoo.com/technology/ai/articles/anthropic-accounts-over-third-spacex-014451805.html
+  kind: secondary
+  quote: Anthropic was the customer identified as "Customer B" in a SpaceX filing
+  retrieved: '2026-12-29'
+  saved: research/sources/investing-2026-10-29-customer-b-report-excerpt.txt
+  stale_after: '2027-01-15'
+  note: 'THIN: one unnamed person. Read second-hand; Bloomberg''s page would not open. Anthropic declined to comment, SpaceX did not respond. Same source as c245 in the SpaceX ledger. If spoken, say who reported it and on what basis.'
+- id: c206
+  fact: 'Leases signed but not yet begun: about 451.2 billion dollars, half of all the promises.'
+  says: []
+  used_in:
+  - outline
+  value: 451200000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 179
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: with total estimated future undiscounted lease obligations of approximately $451.2 billion
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: a total of many leases, lessors not listed'
+  note: At 30 September. Included in the 900.9bn.
+- id: c207
+  fact: They start between 2026 and 2028 and run about ten years on average, some up to 20.
+  says: []
+  used_in:
+  - outline
+  value: 10
+  unit: years (average)
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 179
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: lease obligations are expected to commence between 2026 and 2028, with lease terms ranging from less than one year to 20 years, with a weighted-average term of approximately 10 years
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: the terms of many leases taken together'
+- id: c208
+  fact: Some of those leases can also be ended or depend on conditions.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-37
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: some of which are subject to either exercisable termination rights or contingent conditions prior to commencement
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: a note on many leases taken together'
+- id: c209
+  fact: Nearly all of what is not due by 2030 falls between 2031 and 2045.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 8
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: substantially all of the remainder is expected to be incurred between 2031 and 2045
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+- id: c210
+  fact: A year earlier such leases were 50.2 billion dollars.
+  says: []
+  used_in:
+  - outline
+  value: 50200000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-37
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: future undiscounted lease obligations of approximately $50.2 billion and $451.2 billion, respectively
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: 'not a deal: a year-end total of many leases'
+- id: c211
+  fact: 'Promises signed after 30 September, by mid November: about 105.7 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 105700000000
+  unit: USD
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 179
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: aggregate future minimum payment obligations of approximately $105.7 billion
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  counterparty: 'not a deal: a total of several new contracts'
+- id: c212
+  fact: 'What "channel partner" means, from the company itself: the cloud is paid a "channel partner fee".'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-07-10'
+  source: Anthropic, PBC, response letter to SEC staff (DRSLTR), 10 Jul 2026, accession 0001628279-26-000862
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000862/filename1.htm
+  kind: primary
+  quote: the Company pays the CSP a channel partner fee
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-07-10-letter-to-sec-excerpt.txt
+  counterparty: 'not a deal: an accounting letter about all the clouds'
+  note: 'CSP = cloud service provider. The letter names the three shops: Amazon Bedrock, Gemini Enterprise Agent Platform, Microsoft Foundry.'
+- id: c213
+  fact: 'The same letter: the clouds earn those fees for selling through their shops.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-07-10'
+  source: Anthropic, PBC, response letter to SEC staff (DRSLTR), 10 Jul 2026, accession 0001628279-26-000862
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000862/filename1.htm
+  kind: primary
+  quote: The CSPs earn channel partner fees for distribution through their marketplaces
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-07-10-letter-to-sec-excerpt.txt
+  counterparty: 'not a deal: an accounting letter about all the clouds'
+- id: c214
+  fact: The prospectus says the same without the label.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 12
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: paying a fee to each CSP
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  counterparty: 'not a deal: how the billing works, no single partner or price'
+- id: c215
+  fact: The SEC asked for the fee total; the company argued it need not print it.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-07-10'
+  source: Anthropic, PBC, response letter to SEC staff (DRSLTR), 10 Jul 2026, accession 0001628279-26-000862
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000862/filename1.htm
+  kind: primary
+  quote: represented the majority of sales, marketing, and partnerships expense in the year ended December 31, 2025
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-07-10-letter-to-sec-excerpt.txt
+  counterparty: 'not a deal: an accounting letter about a cost line'
+  note: 'That is why the film must work the cut out. 2025: "the majority" of 568m, which fits the Reuters figure of about 351m.'
+- id: c216
+  fact: Its two main computer suppliers brought it only immaterial sales as customers, to June 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-30'
+  source: Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 0001628279-26-000994
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000994/filename1.htm
+  kind: primary
+  quote: The Company has purchased the substantial majority of its compute from two other CSPs, but has recognized immaterial revenue from these CSPs in their capacity as customers
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-08-10-letter-to-sec-excerpt.txt
+  counterparty: 'not a deal: an accounting letter about several clouds'
+  note: 'AGAINST the "circle" story: say it. The names and percentages are blacked out.'
+- id: c217
+  fact: One cloud was a real customer, and sold it little computing.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-30'
+  source: Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 0001628279-26-000994
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162827926000994/filename1.htm
+  kind: primary
+  quote: The Company has recognized meaningful revenue from only one CSP in its capacity as a customer
+  retrieved: '2026-12-30'
+  saved: research/sources/anthropic-2026-08-10-letter-to-sec-excerpt.txt
+  counterparty: 'not a deal: an accounting letter, the cloud is not named'
+  note: 'Amount blacked out, cloud not named: do not guess. The split of computer cost by supplier is NOT disclosed.'
+- id: c218
+  fact: 'The filing on the Pentagon''s step: it may cost real sales.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page F-66
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: The Company may experience material revenue losses or business disruptions attributable to these events.
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+- id: c219
+  fact: 'Amodei''s present post: chief executive and board member since January 2021.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 257
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Dario Amodei has served as our Chief Executive Officer and a member of our board of directors since co- founding Anthropic in January 2021
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: The words break across a line in the filing. He also signed the 8-K of 25 Nov 2026 as Chief Executive Officer.
+- id: c220
+  fact: 'A named critic on the circle: Matthew Scherer, Open Markets Institute, December 2026.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-03'
+  source: Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generative-AI Economy's Financing Web", 3 Dec 2026
+  url: https://rooseveltinstitute.org/blog/policy-experts-discuss-anthropic-and-the-generative-ai-economys-financing-web/
+  kind: primary
+  speaker: Matthew U. Scherer
+  quote: they are essentially passing the same money back and forth to help mask the deteriorating state of their finances
+  retrieved: '2026-12-30'
+  saved: research/sources/roosevelt-2026-12-03-circular-financing-excerpt.txt
+  note: His opinion of the whole sector, not of Anthropic alone. Same person as "Matt Scherer" above. Set it beside the analysts who disagree and the letter to the SEC.
+- id: c221
+  fact: Anthropic's answer to the four states.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-16'
+  source: Bloomberg Government, "States Sue AI Giants Over 'Extinction'-Level Model Impacts", 16 Dec 2026
+  url: https://news.bgov.com/artificial-intelligence/states-sue-ai-companies-over-extinction-level-model-impacts
+  kind: secondary
+  speaker: Anthropic spokesperson
+  quote: We agree with the states that AI needs strong government oversight, and independent evaluation of the most advanced models should be required by law. But we disagree with the claims in this lawsuit
+  retrieved: '2026-12-30'
+  saved: research/sources/bloomberggov-2026-12-16-states-lawsuit-excerpt.txt
+  stale_after: '2027-01-05'
+  note: SECOND-HAND. Always beside the states' claim.
+- id: c222
+  fact: The government opposed a second hearing in Washington, 18 November 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Law360 (Jared Foretek), "Feds Urge DC Circ. To Deny Anthropic Risk Suit Rehearing Bid", 18 Nov 2026 (opening paragraph; rest is paid)
+  url: https://www.law360.com/cybersecurity-privacy/articles/2551994
+  kind: secondary
+  quote: The Trump administration on Wednesday urged the full D.C. Circuit to reject Anthropic's en banc rehearing bid
+  retrieved: '2026-12-30'
+  saved: research/sources/law360-2026-11-18-dc-circuit-rehearing-excerpt.txt
+  stale_after: '2027-01-05'
+  note: SECONDARY. No decision found by 30 Dec 2026.
+- id: c223
+  fact: The first annual results have no date in the filing; share sales open two trading days after them.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 319
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: The second full trading day on Nasdaq immediately following the public release of our annual financial results for the fiscal year ending December 31, 2026
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: 'No company announcement of the date found by 30 Dec 2026: check weekly.'
+- id: c224
+  fact: Leases not yet begun are about half of all the promises.
+  says: []
+  used_in:
+  - outline
+  value: 50.1
+  unit: percent
+  as_of: '2026-11-18'
+  kind: own
+  calc: c206 / c81 * 100
+  stale_after: '2027-01-20'
+- id: c225
+  fact: 'What is left after 2030: about 449.3 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 449300000000
+  unit: USD
+  as_of: '2026-11-18'
+  kind: own
+  calc: c81 - c85
+  stale_after: '2027-01-20'

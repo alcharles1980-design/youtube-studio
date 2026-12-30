@@ -1,0 +1,6 @@
+SOURCE: The Block (Zack Abrams), "FTX offloads remaining Anthropic shares", 1 Jun 2024, citing the bankruptcy filings
+URL: https://www.theblock.co/post/298010/ftx-offloads-remaining-anthropic-shares-as-bankruptcy-cost-surpasses-700-million
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+FTX sold the remaining 15 million shares for about $30 each, netting over $450 million in proceeds. That brings the total haul from FTX's original $500 million investment in the company to about $1.3 billion, for a profit of around $800 million. The price per share for this second sale was the same for the first sale back in March.

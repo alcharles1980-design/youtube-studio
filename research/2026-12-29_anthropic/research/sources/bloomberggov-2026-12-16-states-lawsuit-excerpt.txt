@@ -1,0 +1,6 @@
+SOURCE: Bloomberg Government, "States Sue AI Giants Over 'Extinction'-Level Model Impacts", 16 Dec 2026
+URL: https://news.bgov.com/artificial-intelligence/states-sue-ai-companies-over-extinction-level-model-impacts
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+“We agree with the states that AI needs strong government oversight, and independent evaluation of the most advanced models should be required by law. But we disagree with the claims in this lawsuit,” said an Anthropic spokesperson.

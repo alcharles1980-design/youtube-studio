@@ -1,0 +1,6 @@
+SOURCE: Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generative-AI Economy's Financing Web", 3 Dec 2026
+URL: https://rooseveltinstitute.org/blog/policy-experts-discuss-anthropic-and-the-generative-ai-economys-financing-web/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+It all seems very strange until you realize the circularity is the only thing keeping the ecosystem upright. They all are betting that generative AI will be incredibly lucrative someday. But right now it is not, and they are essentially passing the same money back and forth to help mask the deteriorating state of their finances.

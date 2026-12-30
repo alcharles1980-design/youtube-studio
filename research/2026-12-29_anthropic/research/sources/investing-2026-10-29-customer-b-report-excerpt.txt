@@ -1,0 +1,6 @@
+SOURCE: Investing.com, "Anthropic accounts for over a third of SpaceX revenue in Q3, Bloomberg reports", 29 Oct 2026 (carried by Yahoo Finance); saved copy taken from our SpaceX ledger, row c245
+URL: https://finance.yahoo.com/technology/ai/articles/anthropic-accounts-over-third-spacex-014451805.html
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Anthropic was the customer identified as "Customer B" in a SpaceX filing that contributed 34.5% of the company's revenue during the quarter, the report said.

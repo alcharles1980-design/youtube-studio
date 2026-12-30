@@ -6,3 +6,5 @@
 4. **For the next stage:** the 2026 figures are unaudited. The net loss (c67) never goes out without c68. The bankruptcy quote (c28) was a supposed case. The founders' letter is a joint letter. Dates to re-check: 5 Jan 2027 courts and share sales, 15 to 20 Jan SpaceX and Anthropic, 28 Jan Amazon, 4 Feb Alphabet.
 5. **Definition of done met:** no: there is no outline yet, so rows cover the angle and the scout's sketch.
 6. **Suggestion:** NEW. `contract_check` COUNTERPARTY accepts "none files: private" without proof: Nscale looked private and had a public S-1. It should ask for the search used (company_tickers.json).
+
+**Added 30 Dec 2026 (second pass; replaces the counts above):** 225 rows (170 primary, 23 secondary, 32 own), 49 sources. New rows c198 to c225, no id moved. Channel partners: settled by the company's letters to the SEC (c212, c213), except that it never says "only" the clouds. Wording changed: c24, c25 (transcript), c40 ("nor"). Press-only still: c34, c36, c37, c41. Not found: any court ruling since 18 Nov, the results date. Not disclosed: computer cost by supplier.
