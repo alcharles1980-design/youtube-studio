@@ -103,7 +103,7 @@ Detail: art-director batch-generates images on Hugging Face (models from `channe
 
 ### Before the voice: the two early reads (scene films; added 30 Dec 2026; advice, no gate)
 After the script passes and before the voice is made, when a mended card still costs no film time:
-1. **Card read** (as soon as `visuals/SCENES.yaml` is joined): `python3 pipeline/qa/card_sweep.py content/<folder> --all`, then a fresh fact-checker with `pipeline/qa/early_card_read_prompt.md`.
+1. **Card read** (as soon as `content/<folder>/visuals/SCENES.yaml` is joined): `python3 pipeline/qa/card_sweep.py content/<folder> --all`, then a fresh fact-checker with `pipeline/qa/early_card_read_prompt.md`.
 2. **Early look** (once the pictures exist): `python3 pipeline/qa/early_look.py content/<folder> WORK/early_look`, then a fresh agent with `pipeline/qa/early_look_prompt.md`.
 On the Anthropic video (30 Dec) the card read found 39 real faults and the early look 22; the sweep alone found 6 of them, so the readers are the step.
 
