@@ -66,7 +66,7 @@ def scene_inputs(video_dir, work=None):
     except Exception as e: raise NotJudged(f'the scene plan or the built page could not be read ({type(e).__name__}: {str(e)[:80]})')
     if how != 'built': raise NotJudged('the built page does not hold every picture of visuals/SCENES.yaml (needs page.html, meta.json, hook.html and hook_meta.json of this film)')
     beside = pathlib.PurePosixPath(named).parent / 'graphics.yaml'
-    files = [scene_plan.FILE, 'visuals/spec.py', named] + ([str(beside)] if (v / beside).is_file() else [])
+    files = [scene_plan.FILE, 'visuals/spec.py', named] + ([str(beside)] if (v / beside).is_file() else []) + (['visuals/scene.yaml'] if (v / 'visuals/scene.yaml').is_file() else [])
     built = [n for n in ('page.html', 'meta.json', 'hook.html', 'hook_meta.json') if work and (pathlib.Path(work) / n).is_file()]
     return files, built
 

@@ -85,7 +85,17 @@ def scene_screen_files(folder):
     folder = pathlib.Path(folder); v5 = folder / 'visuals/v5'
     if not (folder / 'visuals/SCENES.yaml').is_file(): return []
     more = sorted(str(p.relative_to(folder)) for p in v5.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc') if v5.is_dir() else []
-    return ['visuals/SCENES.yaml'] + more
+    return ['visuals/SCENES.yaml'] + (['visuals/scene.yaml'] if (folder / 'visuals/scene.yaml').is_file() else []) + more
+
+
+SHARED_SCREEN = ('build_scenes.py', 'page2.html', 'stops.py', 'scene_spec.py', 'worldmap.json')      # pipeline/render/scene/ files that put things on screen
+
+
+def shared_screen_files(folder):
+    """The shared builder's files, for a video that films with it (it has visuals/scene.yaml): a change there makes its reviews stale too. [] for any other video."""
+    if not (pathlib.Path(folder) / 'visuals/scene.yaml').is_file(): return []
+    scene = pathlib.Path(__file__).resolve().parents[1] / 'render/scene'
+    return [scene / n for n in SHARED_SCREEN if (scene / n).is_file()]
 
 
 def screen_sha(folder):
@@ -96,7 +106,8 @@ def screen_sha(folder):
     more = sorted(p for p in f.glob('*.py') if p.name not in ('spec.py', 'hook_page.py')) if m and m.group(1) >= SCREEN_ALL_FROM else []
     scene = scene_screen_files(folder)
     if all(x is None for x in parts) and not more and not scene: return 'none'
-    blob = b'\0'.join([x or b'' for x in parts] + [p.name.encode() + b'\0' + p.read_bytes() for p in more] + [n.encode() + b'\0' + (folder / n).read_bytes() for n in scene])
+    blob = b'\0'.join([x or b'' for x in parts] + [p.name.encode() + b'\0' + p.read_bytes() for p in more] + [n.encode() + b'\0' + (folder / n).read_bytes() for n in scene]
+                      + [p.name.encode() + b'\0' + p.read_bytes() for p in shared_screen_files(folder)])
     return hashlib.sha256(blob).hexdigest()[:12]
 
 

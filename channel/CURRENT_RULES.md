@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 376. Left out on purpose: 11. Could not place: 8.
+Rules: 377. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -166,7 +166,7 @@ Rules: 376. Left out on purpose: 11. Could not place: 8.
 - **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 74 rules)
+(key `pictures`; 75 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -241,6 +241,7 @@ Rules: 376. Left out on purpose: 11. Could not place: 8.
 - rows 10-11 in one command, python3 pipeline/qa/pictures_pack.py content/<folder> ... -> PP:[Phase 3. Pictures]
 - bash scripts/after_voice.sh content/<folder> runs the free gates, then ... -> PP:[Phase 3. Pictures]
 - order only after the scene plan places each ... -> PP:[Phase 3. Pictures]
+- python3 pipeline/render/scene/new_video.py content/<folder> ... makes the start and ... -> PP:[Phase 3. Pictures]
 
 ## 7. Voice (gate 8)
 (key `voice`; 26 rules)

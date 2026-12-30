@@ -18,7 +18,11 @@ KEY_VERSION = 'key-v4-drawn'
 # The draw rules a key knows (P113). A page is keyed by what it draws only when its draw rule is one of these; anything else is keyed by the WHOLE
 # page (every change re-films every part: slow, never stale). SCENE_DRAW: sha256[:16] of a scene page's script from `const ALLI=` to </script>
 # (SHOTS, ELS, paint, render). After editing that section of a page2.html: read it, teach scene_drawn() any new thing it draws from, add the new hash.
-SCENE_DRAW = ('73930a834aacc97f',)
+SCENE_DRAW = ('73930a834aacc97f',      # content/2026-12-17-spacex-filings-story/visuals/v5/page2.html
+              'c7346e848137e72e',      # pipeline/render/scene/page2.html, the shared builder's (fitDoc measures the document's own box only)
+              # content/2026-12-30-anthropic/visuals/v5/page2.html (frozen): the shared page's section but for one comment and headlines sorted last in ELS.
+              # That sort is stable and reads only the element's own kind, so the drawing order still follows from the data scene_drawn() lists.
+              'c4cad6630c20075b')
 PAGE_GLOBALS = re.compile(r'\b(BEATS|PARAS|SHOTS|ALLI|ELS|TOTAL)\b')
 
 def page_data(page):
