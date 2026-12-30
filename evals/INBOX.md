@@ -529,3 +529,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i648 | 2026-12-29 | retro 96bca358a28b (gotcha) | render-engineer | a test that scans all code is in no changed file's name: the chooser must list it, and a test now keeps that list whole | NEW |  | open | 2027-01-05 |
 | i649 | 2026-12-29 | retro 341c27c1f39b (gotcha) | render-engineer | any request that carries a token: refuse redirects; any new refusal before a launch: take in the jobs already out first | NEW |  | open | 2027-01-05 |
 | i650 | 2026-12-29 | retro 3ed96c2e6b01 (gotcha) | render-engineer | state.py fill should name the work in the next step, not the generic engine command | NEW |  | open | 2027-01-05 |
+| i651 | 2026-12-29 | retro ddd0cf64418d (gotcha) | render-engineer | before switching a check off, list every finding it can make: shot_kind also held Albert's rule against going back to the same settings | NEW |  | open | 2027-01-05 |

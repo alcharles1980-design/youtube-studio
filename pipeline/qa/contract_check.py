@@ -752,6 +752,18 @@ def r18_video(v):
     return imagery_plan.r18_video(v)
 
 
+def advisory(v, label):
+    """scene_plan.advisory: MOTION, FRAME and SHOTS only advise on a scene film (Albert, 29 Dec 2026)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scene_plan
+    return scene_plan.advisory(v, label)
+
+
+def add_note(add, label, count, first=''):
+    """the one advisory line of such a check (count None: not measured)."""
+    import scene_plan
+    add('WARN', f'NOTE {label}: {scene_plan.advisory_text(count, first)}'[:300])
+
+
 R18_CHECKS = [('UNIQUE', 'unique_images'), ('ARCHIVE', 'archive_sources'), ('MOTION', 'motion_check'), ('LAYOUT', 'layout_variety'), ('TEXTFIT', 'text_fit'), ('CLIPS', 'clips_check'), ('SPEND', 'spend_check'), ('DISCLOSURE', 'ai_disclosure')]
 def check_r18(v, add, stage='render'):
     """R18 (Albert, 20 Dec 2026): the seven imagery checks, one pipeline/qa file each (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check).
@@ -760,13 +772,24 @@ def check_r18(v, add, stage='render'):
     if not ((v / 'visuals/spec.py').exists() or (v / 'visuals/imagery_plan.json').exists() or (v / 'visuals/SCENES.yaml').exists()): return
     strict = r18_video(v); found = []
     for label, mod in R18_CHECKS:
+        note = advisory(v, label)
         try:
             m = __import__(mod); kw = {'stage': stage} if mod in ('archive_sources', 'ai_disclosure') else {}
             if mod == 'motion_check':
                 pk = newest_pack(v); pr = (pk.parent / (pk.name + '_work') / 'probe_5fps.mp4') if pk else None
                 kw = {'probe': pr if pr and pr.exists() else None}
             fails, warns, info = m.run(v, **kw)
-        except Exception as e: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        except Exception as e:
+            why = f'could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'
+            if note: add_note(add, label, None, why)
+            else: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: {why}')
+            continue
+        if note:
+            if any('could not read' in x for x in fails): add_note(add, label, None, next(x for x in fails if 'could not read' in x)[:150])
+            elif fails: add_note(add, label, len(fails), fails[0][:150])
+            elif not kw['probe']: add_note(add, label, None, 'no current pictures pack of this video, so only the plan was read')
+            else: add('PASS', info[:200])
+            continue
         if strict:
             for f in fails[:6]: add('FAIL', f[:230])
             if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
@@ -791,8 +814,23 @@ def check_r19(v, add, stage='render'):
     if not ((v / 'visuals/spec.py').exists() or (v / 'visuals/imagery_plan.json').exists() or (v / 'visuals/SCENES.yaml').exists()): return
     strict = r19_video(v); found = []
     for label, mod in R19_CHECKS:
+        note = advisory(v, label)
         try: fails, warns, info = __import__(mod).run(v)
-        except Exception as e: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        except Exception as e:
+            why = f'could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'
+            if note: add_note(add, label, None, why)
+            else: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: {why}')
+            continue
+        if note:
+            import shot_kind
+            must, rest = shot_kind.split(fails)      # P28 blocks, said first; only the rest advises
+            for f in must[:6]: add('FAIL', f'{label}: {f}'[:230])
+            if len(must) > 6: add('FAIL', f'{label}: and {len(must) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
+            if rest: add_note(add, label, len(rest), rest[0][:150])
+            elif must: pass
+            elif info in shot_kind.NOT_JUDGED: add_note(add, label, None, (warns or [info])[0][:150])
+            else: add('PASS', info[:200])
+            continue
         if strict:
             for f in fails[:6]: add('FAIL', f[:230])
             if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
@@ -951,8 +989,17 @@ def check_frame_variety(v, add):
         except Exception as e: add('WARN', f'SCENE-EVENTS: could not run scene_events.py ({type(e).__name__}: {str(e)[:80]})')
     if (here / 'frame_fill.py').exists():
         pk = newest_pack(v); mine = pk / 'frame_fill.txt' if pk else None
-        if not mine: add('FAIL' if r17_video(v) else 'WARN', 'FRAME: no pictures pack with a frame_fill.txt for this video yet (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)'); return
+        note = advisory(v, 'FRAME'); none = 'no pictures pack with a frame_fill.txt for this video yet (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)'
+        if not mine:
+            if note: add_note(add, 'FRAME', None, none)
+            else: add('FAIL' if r17_video(v) else 'WARN', f'FRAME: {none}')
+            return
         rows = mine.read_text().splitlines()[1:]; bad = [r for r in rows if r.startswith('FAIL FRAME-FILL ')]
+        if note:
+            if bad: add_note(add, 'FRAME', len(bad), f'{bad[0].replace("FAIL FRAME-FILL ", "", 1)[:120]} ({mine.parent.name}/frame_fill.txt)')
+            elif not any(r.startswith('FRAME-FILL: ') for r in rows): add_note(add, 'FRAME', None, f'{mine.parent.name}/frame_fill.txt holds no measurement')
+            else: add('PASS', f'FRAME: no still over 45% bare or with a card over 40% empty ({mine.parent.name})')
+            return
         for r in bad[:6]: add('FAIL', 'FRAME ' + r.replace('FAIL FRAME-FILL ', '', 1)[:200])
         if len(bad) > 6: add('FAIL', f'FRAME: and {len(bad) - 6} more stills over the limit: {mine.parent.name}/frame_fill.txt')
         if not bad: add('PASS', f'FRAME: no still over 45% bare or with a card over 40% empty ({mine.parent.name})')

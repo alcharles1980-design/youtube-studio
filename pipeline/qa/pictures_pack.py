@@ -161,13 +161,20 @@ def frame_into_map(video, work, out):
     import frame_fill
     # (21 Dec 2026) the pack keeps its own stills: precheck reads the PACK folder (frame_fill.find_stills), and with --work elsewhere it found none
     if (pathlib.Path(work) / 'stills').is_dir(): shutil.copytree(pathlib.Path(work) / 'stills', pathlib.Path(out) / 'stills', dirs_exist_ok=True)
-    nf, nw, n, lines = frame_fill.run(video, pathlib.Path(work))
-    if not n: return None
-    (pathlib.Path(out) / 'frame_fill.txt').write_text(f'video: {pathlib.Path(video).name.removeprefix("zz-").removesuffix("-pics")}\n' + '\n'.join(lines) + '\n')
+    import scene_plan
+    note = scene_plan.advisory(video, 'FRAME'); why = ''
+    try: nf, nw, n, lines = frame_fill.run(video, pathlib.Path(work))
+    except Exception as e:
+        if not note: raise
+        nf, nw, n, lines, why = 0, 0, 0, [], f'could not run: {type(e).__name__}: {str(e)[:100]}'
+    if not n and not note: return None
+    if not n: why = why or 'no stills to read'      # no frame_fill.txt: a pack that measured nothing is not the newest pack
+    else: (pathlib.Path(out) / 'frame_fill.txt').write_text(f'video: {pathlib.Path(video).name.removeprefix("zz-").removesuffix("-pics")}\n' + '\n'.join(lines) + '\n')
     head = (f'FRAME FAIL ({nf} of {n} stills have over 45% bare background or a card over 40% empty; {nw} more WARN: python3 pipeline/qa/frame_fill.py content/<folder> <pack>; '
             f'full list {pathlib.Path(out).name}/frame_fill.txt). Fill every frame with a picture (R17; art-director).') if nf else (
             f'FRAME PASS ({n} stills, no frame over 45% bare, no card over 40% empty; {nw} WARN)')
-    t = m.read_text().split('\n'); t.insert(3, head); m.write_text('\n'.join(t)); print(head); return not nf
+    if note and (nf or not n): head = 'FRAME NOTE (' + scene_plan.advisory_text(nf if n else None, why or f'of {n} stills; full list {pathlib.Path(out).name}/frame_fill.txt') + ')'
+    t = m.read_text().split('\n'); t.insert(3, head); m.write_text('\n'.join(t)); print(head); return note or not nf
 
 def variety_into_map(video, out, work=None):
     """(20 Dec 2026, R17) the variety check (pipeline/qa/variety_check.py) on the picture plan, as a VARIETY line in map.md's header."""
@@ -201,7 +208,10 @@ def r18_into_map(video, work, out, real=None):
         if label == 'MOTION' and any('could not read' in x for x in f): skipped[label] = next(x for x in f if 'could not read' in x)[:150]
         res[label] = (f, i)
     lines = []
+    import scene_plan
     for label, (f, i) in res.items():
+        if scene_plan.advisory(real, label) and (f or label in skipped):
+            lines.append(f'{label} NOTE (' + scene_plan.advisory_text(None if label in skipped else len(f), skipped.get(label) or f[0][:150]) + ')'); continue
         if label in skipped: lines.append(f'{label} NOT RUN ({skipped[label]})'); continue
         verdict = 'FAIL' if f and strict else 'WARN' if f else 'PASS'
         lines.append(f'{label} {verdict} ({len(f)} finding(s); R18 {"strict" if strict else "advisory"}): ' + (f[0][:150] if f else i[:150]) + (f'  Fix BEFORE the full render (art-director; python3 pipeline/qa/{ {"UNIQUE": "unique_images", "ARCHIVE": "archive_sources", "MOTION": "motion_check", "LAYOUT": "layout_variety", "TEXTFIT": "text_fit"}[label] }.py content/<folder>).' if f and strict else ''))
@@ -224,8 +234,19 @@ def r19_into_map(video, out, real=None):
         return f, w, f'COUNT: {n} different pictures, {i.split(" distinct a paragraph")[0].split(", ")[-1]} distinct a paragraph (R19a: 8 a paragraph at least, 6 for every paragraph, target {T["r19"]["count"]["target"]:g})'
     lines = []
     for label, mod, fn in (('COUNT', 'unique_images', count), ('NEARCOPY', 'near_copy', near_copy.run), ('SCENES', 'scene_similarity', scene_similarity.run), ('SHOTS', 'shot_kind', shot_kind.run)):
+        import scene_plan
+        note = scene_plan.advisory(real, label)
         try: f, w, i = fn(video)
-        except Exception as e: lines.append(f'{label} NOT RUN (could not run: {type(e).__name__}: {str(e)[:100]})'); continue
+        except Exception as e:
+            why = f'could not run: {type(e).__name__}: {str(e)[:100]}'
+            lines.append(f'{label} NOTE ({scene_plan.advisory_text(None, why)})' if note else f'{label} NOT RUN ({why})'); continue
+        if note:
+            must, rest = shot_kind.split(f)      # P28 blocks, said first; only the rest advises
+            if must:
+                lines.append(f'{label} FAIL ({len(must)} finding(s) that block, P28): {must[0][:150]}' + (f'  Also NOTE: {len(rest)} finding(s), {scene_plan.ADVISORY_WHY}.' if rest else '')
+                             + f'  Fix BEFORE the full render (art-director; python3 pipeline/qa/{mod}.py content/<folder>).'); continue
+            if rest or i in shot_kind.NOT_JUDGED:
+                lines.append(f'{label} NOTE (' + scene_plan.advisory_text(len(rest) if rest else None, (rest or w or [i])[0][:150]) + ')'); continue
         part = next((x for x in f if 'have no embedding yet' in x or 'not on this disk' in x), None)      # pictures the check never looked at
         if part: lines.append(f'{label} NOT RUN ({part.split(": ", 1)[-1][:200]})'); continue
         verdict = 'FAIL' if f and strict else 'WARN' if f else 'PASS'
