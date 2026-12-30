@@ -1,0 +1,8 @@
+SOURCE: Anthropic, "Anthropic raises Series B to build steerable, interpretable, robust AI systems", 29 Apr 2022
+URL: https://www.anthropic.com/news/anthropic-raises-series-b-to-build-safe-reliable-ai
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Anthropic, an AI safety and research company, has raised $580 million in a Series B. The financing will help Anthropic build large-scale experimental infrastructure to explore and improve the safety properties of computationally intensive AI models.
+“With this fundraise, we’re going to explore the predictable scaling properties of machine learning systems, while closely examining the unpredictable ways in which capabilities and safety issues can emerge at-scale,” said Anthropic co-founder and CEO Dario Amodei. “We’ve made strong initial progress on understanding and steering the behavior of AI systems, and are gradually assembling the pieces needed to make usable, integrated AI systems that benefit society.”
+The Series B follows the company raising $124 million in a Series A round in 2021. The Series B round was led by Sam Bankman-Fried, CEO of FTX. The round also included participation from Caroline Ellison, Jim McClave, Nishad Singh, Jaan Tallinn, and the Center for Emerging Risk Research (CERR).

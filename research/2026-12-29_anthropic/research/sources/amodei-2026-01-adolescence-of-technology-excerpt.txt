@@ -1,0 +1,6 @@
+SOURCE: Dario Amodei, essay "The Adolescence of Technology", January 2026, his own site
+URL: https://darioamodei.com/essay/the-adolescence-of-technology
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Fourth, wealthy individuals have an obligation to help solve this problem. It is sad to me that many wealthy individuals (especially in the tech industry) have recently adopted a cynical and nihilistic attitude that philanthropy is inevitably fraudulent or useless. Both private philanthropy like the Gates Foundation and public programs like PEPFAR have saved tens of millions of lives in the developing world, and helped to create economic opportunity in the developed world. All of Anthropic’s co-founders have pledged to donate 80% of our wealth, and Anthropic’s staff have individually pledged to donate company shares worth billions at current prices—donations that the company has committed to matching.

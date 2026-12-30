@@ -1,0 +1,6 @@
+SOURCE: Reuters analysis of the confidential filing, as carried by Khaleej Times (30 Sep 2026)
+URL: https://www.khaleejtimes.com/business/anthropic-ipo-prospectus-lays-bare-deep-dependence-on-big-tech-partners
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+The company paid roughly $351 million back to the platforms in distribution fees, according to a Reuters analysis, suggesting the cloud providers collected some 16 cents for every dollar of those sales. Anthropic reports channel partner fees within the "sales, marketing, and partnerships" operating expense line item on its financial statements.

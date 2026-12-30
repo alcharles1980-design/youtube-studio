@@ -1,0 +1,6 @@
+SOURCE: Dario Amodei, essay "Machines of Loving Grace", October 2024, his own site
+URL: https://darioamodei.com/essay/machines-of-loving-grace
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+First of all, in the short term I agree with arguments that comparative advantage will continue to keep humans relevant and in fact increase their productivity, and may even in some ways level the playing field between humans. As long as AI is only better at 90% of a given job, the other 10% will cause humans to become highly leveraged, increasing compensation and in fact creating a bunch of new human jobs complementing and amplifying what AI is good at, such that the “10%” expands to continue to employ almost everyone. In fact, even if AI can do 100% of things better than humans, but it remains inefficient or expensive at some tasks, or if the resource inputs to humans and AIs are meaningfully different, then the logic of comparative advantage continues to apply. One area humans are likely to maintain a relative (or even absolute) advantage for a significant time is the physical world. Thus, I think that the human economy may continue to make sense even a little past the point where we reach “a country of geniuses in a datacenter”.

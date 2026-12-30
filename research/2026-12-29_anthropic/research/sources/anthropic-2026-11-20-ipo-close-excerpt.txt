@@ -1,0 +1,6 @@
+SOURCE: Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026
+URL: https://www.anthropic.com/news/ipo-close
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Anthropic’s Class A common stock began trading on the Nasdaq Global Select Market on November 19, 2026 under the symbol “ANT.”

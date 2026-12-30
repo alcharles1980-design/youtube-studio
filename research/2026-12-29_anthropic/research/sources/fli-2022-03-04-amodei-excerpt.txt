@@ -1,0 +1,6 @@
+SOURCE: Future of Life Institute Podcast, "Daniela and Dario Amodei on Anthropic", 4 Mar 2022, publisher transcript
+URL: https://futureoflife.org/podcast/daniela-and-dario-amodei-on-anthropic/
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+And so a year ago, we were all working at OpenAI and trying to make this focused bet on basically scaling plus safety or safety with a lens towards scaling being a big part of the path to AGI. And when we felt we were making this focused bet within a larger organization and it just eventually came to the conclusion that it would be great to have an organization like top to bottom was just focused on this bet and could make all its strategic decisions with this bet in mind. And so that was the thinking and the genesis.

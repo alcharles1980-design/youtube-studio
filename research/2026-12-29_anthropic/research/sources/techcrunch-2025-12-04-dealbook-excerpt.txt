@@ -1,0 +1,7 @@
+SOURCE: TechCrunch, "Anthropic CEO weighs in on AI bubble talk and risk-taking among competitors", 4 Dec 2025 (remarks at the New York Times DealBook Summit, 3 Dec 2025)
+URL: https://techcrunch.com/2025/12/04/anthropic-ceo-weighs-in-on-ai-bubble-talk-and-risk-taking-among-competitors/
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+“There’s [a] genuine dilemma, which we as a company try to manage as responsibly as we can,” Amodei said. “And then I think there are some players who are ‘YOLO-ing,’ who pull the risk dial too far, and I’m very concerned,” he added, using the slang term for “you only live once,” which is often used to justify risk-taking.
+But Amodei said he would be “really dumb” to just assume that the pattern would continue. “I don’t know if a year from now, if it’s going to be 20 billion or if it’s going to be 50…it’s very uncertain. I try to plan conservatively. So I plan for the lower side of it, but that is very disconcerting,” he said.

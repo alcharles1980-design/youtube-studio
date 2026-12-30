@@ -1,0 +1,7 @@
+SOURCE: Dealroom, report of Jamie Dimon's livestreamed interview with Dario Amodei at JPMorgan, 13 Nov 2026
+URL: https://dealroom.co/news/talk-mNIYbP3LRpM-amodei-tells-dimon-anthropic-is-going-public-for-a-compute-cash-buffer-a/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Why now? Dimon asked why Anthropic is listing now, "because there are pluses and minuses," and whether Amodei is "looking forward to it." Amodei said the biggest reason "goes back to these compute bets." He added that "that buffer between the low compute world and the high compute world, just the more cash we have on hand, the more buffer we have between those two things."
+Compute: Dimon cited Anthropic's disclosed "$900 billion of forward commitments for compute and leases and data centers." Amodei called compute "the deepest business dilemma that the company faces," saying revenue "grew by roughly 10x" in both 2024 and 2025 while compute has to be bought "a year or two years ahead of time." The firm's approach, he said, is to "buy on the low side" and "buy relatively little compute for relatively low cost ahead of time," then add more on the spot market if demand is stronger. "You can think of it a little bit like we're buying an insurance policy."

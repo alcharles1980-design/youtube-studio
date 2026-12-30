@@ -1,0 +1,8 @@
+SOURCE: TechCrunch (Rebecca Bellan), "Anthropic's IPO puts AI's circular financing boom to the test", 19 Nov 2026
+URL: https://techcrunch.com/2026/11/19/anthropics-ipo-puts-ais-circular-financing-boom-to-the-test/
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+“The ownership stake is very worthwhile, and those companies no longer need any more support from [suppliers],” Brookhart told TechCrunch. “Amazon doesn’t need to prop them up anymore. The revenue is all coming from other customers.”
+For both analysts, the biggest risk to Anthropic is simply that it will lose the AI race. Right now, the company’s growth is fueled by its status at the frontier of generative AI — but if it’s overtaken by OpenAI, Google DeepMind, or even cheap open-weight models, that could change fast. As Luria put it: “If we’re all using other people’s models, then Anthropic’s not worth a trillion and a half dollars. It’s worth nothing.”
+“For Amazon and Google, the risk isn’t actually that high because in that scenario, we’re using other models,” Luria said. “I’m arguing we’re going to use a lot more AI. I don’t know if it’s all Anthropic’s AI…. That’s still going to come from a data center managed by Amazon, Google, and Microsoft.”

@@ -1,0 +1,6 @@
+SOURCE: Dario Amodei, "We Must Pace the Frontier", September 2026, his own site
+URL: https://darioamodei.com/post/we-must-pace-the-frontier
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+But like many technologies before it, AI brings risks, and because it is such a powerful technology, these risks are serious. I’ve written a lot about them too. They include the risk of losing control of AI systems, misuse of AI for cyberattacks and bioterrorism, and serious economic disruption. A race to the bottom, spurred by commercial incentives, can make these risks more acute.

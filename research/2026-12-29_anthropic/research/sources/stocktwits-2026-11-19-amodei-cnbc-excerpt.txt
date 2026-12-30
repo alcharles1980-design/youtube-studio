@@ -1,0 +1,6 @@
+SOURCE: Stocktwits, report of Dario Amodei's CNBC interview with Andrew Ross Sorkin, 19 Nov 2026
+URL: https://stocktwits.com/news-articles/markets/equity/dario-amodei-says-anthropic-hopes-to-achieve-investment-grade-rating-use-debt-financing-in-future/cNbihacR901
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Addressing the speculation that Anthropic could reduce its use of SpaceX's compute infrastructure when existing contracts come up for renewal and shift to other providers, Dario Amodei said it was difficult to predict future decisions. “We're finding that compute to be high quality,” he said, adding, “We're enjoying working with SpaceX.”

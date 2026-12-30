@@ -1,0 +1,6 @@
+SOURCE: CBS News, full transcript of the interview with Dario Amodei (Jo Ling Kent), published 28 Feb 2026
+URL: https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-full-transcript
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+DARIO AMODEI: Not-- not only survive it. We're gonna be fine. The-- the impact of this designation is fairly small. Now, the nature of the tweet that the secretary put out was designed to create uncertainty, was designed to create a situation where people believed the impact would be much larger, was designed to create fear, uncertainty, and doubt. But we won't let that succeed. We will be fine--

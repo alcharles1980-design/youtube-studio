@@ -1,0 +1,6 @@
+SOURCE: Council on Foreign Relations, CEO Speaker Series with Dario Amodei, 10 Mar 2025, publisher transcript
+URL: https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+And so we really felt like we needed to build this technology in, you know, absolutely the right way. You know, OpenAI, a bit as you’ve alluded to, was founded with some claims about—you know, that they would do exactly this. But for a number of reasons, which I won’t get into in detail, we didn’t feel that the leadership there was taking these things seriously. And so we decided to go off and do this on our own. And the last four years have actually been a kind of, you know, almost a side-by-side experiment of, you know, what happens when you try and do things one way and what happens when you try and do things the other the, and how it has played out.

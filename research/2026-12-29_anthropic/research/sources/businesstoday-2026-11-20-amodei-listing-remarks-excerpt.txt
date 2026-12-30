@@ -1,0 +1,6 @@
+SOURCE: Business Today, report of Dario Amodei's remarks at the Nasdaq listing of 19 Nov 2026, 20 Nov 2026
+URL: https://businesstoday.in/world/story/dario-amodei-vows-to-resist-business-pressure-on-ai-safety-as-anthropic-hits-1-8-trillion-in-nasdaq-debut-568650-2026-11-20
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+"Today puts the company in a stronger financial position, and in doing so only strengthens our resolve to do the right thing," Amodei said in remarks on the listing. "And to state it unequivocally, we will pace the training and deployment of AI systems, taking as long as is necessary to have confidence that they are safe and will remain under human control. We will not bend to either business or political pressure."

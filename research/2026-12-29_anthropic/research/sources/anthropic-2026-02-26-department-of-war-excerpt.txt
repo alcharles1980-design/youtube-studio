@@ -1,0 +1,6 @@
+SOURCE: Statement from Dario Amodei, published by Anthropic, 26 Feb 2026
+URL: https://www.anthropic.com/news/statement-department-of-war
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Regardless, these threats do not change our position: we cannot in good conscience accede to their request.

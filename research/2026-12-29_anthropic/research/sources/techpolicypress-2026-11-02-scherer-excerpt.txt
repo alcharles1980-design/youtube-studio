@@ -1,0 +1,7 @@
+SOURCE: Matt Scherer, "The SEC Should Block Anthropic's IPO to Protect the Public", Tech Policy Press, 2 Nov 2026
+URL: https://www.techpolicy.press/the-sec-should-block-anthropics-ipo-to-protect-the-public/
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Anthropic will have to reverse that trend and sustain extraordinary revenue growth to meet its vast obligations. But the financial pressures that are squeezing Anthropic — and, indeed, the AI industry as a whole — will make it exceptionally hard for the leading model developer to do so. If the company goes public, workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic’s bills come due.
+Even though they do not appear on Anthropic’s balance sheet, those obligations are effectively debts in a legal and practical sense: they are payments that Anthropic is contractually required to make in the future, regardless of whether the company can afford to do so.

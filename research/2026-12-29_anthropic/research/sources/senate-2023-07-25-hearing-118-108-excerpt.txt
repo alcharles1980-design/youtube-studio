@@ -1,0 +1,13 @@
+SOURCE: US Senate Judiciary subcommittee, "Oversight of A.I.: Principles for Regulation", 25 Jul 2023, S. Hrg. 118-108, official transcript (govinfo CHRG-118shrg53503)
+URL: https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/html/CHRG-118shrg53503.htm
+READ: 2026-12-29 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+Mr. Amodei. Yes. Google was an investor in Anthropic. They
+don't control any board seats, but yes, Google is an investor
+in Anthropic.
+Senator Hawley. Well, the press has reported it at $300
+million in investment, with at least a 10 percent stake in the
+company. Does that sound broadly correct?
+these models, you need to purchase chips. And, you know, this
+investment came with a commitment to spend on the cloud. And

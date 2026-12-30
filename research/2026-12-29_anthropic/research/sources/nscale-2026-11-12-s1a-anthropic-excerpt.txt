@@ -1,0 +1,6 @@
+SOURCE: Nscale plc, Form S-1/A (draft prospectus), filed 12 Nov 2026, accession 0001193125-26-458722
+URL: https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+We are required to use best efforts to obtain qualifying financing for the required GPU equipment and data center infrastructure within a specified period following the effective date (or such later date as may be mutually agreed and subject to additional negotiation), and are developing a plan involving multiple financing sources to support this transaction. As of the date of this prospectus, we have not obtained binding commitments for any of the financings required to fund performance under the Anthropic Services Agreements.

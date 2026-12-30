@@ -1,0 +1,6 @@
+SOURCE: Deccan Herald, "Anthropic's CEO says it could grow by 80 times this year", 7 May 2026 (remarks at Anthropic's developer conference, San Francisco, 6 May 2026)
+URL: https://www.deccanherald.com/business/companies/anthropics-ceo-says-it-could-grow-by-80-times-this-year-3994372
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+
+EXCERPT (only the lines the ledger rests on):
+“I hope that 80-times growth doesn’t continue because that’s just crazy and it’s too hard to handle,” Amodei said. “I’m hoping for some more normal numbers.”
